@@ -278,3 +278,20 @@ def finish(x, peak_db: float = -1.0, fade_out: float = 0.02, highpass_hz: float 
 def write_wav(path: str, x: np.ndarray):
     import soundfile as sf
     sf.write(path, x, SR, subtype="PCM_16")
+
+
+def colour(x, pitch: float = 1.0, tilt: float = 0.0, drive: float = 0.0):
+    """Couleur propre à une catégorie : transposition (rééchantillonnage), pente spectrale
+    (tilt > 0 : plus brillant, < 0 : plus sourd) et saturation légère. Appliquée en dernier."""
+    from math import gcd
+    if abs(pitch - 1.0) > 0.005:
+        num, den = int(round(pitch * 1000)), 1000
+        g = gcd(num, den)
+        x = signal.resample_poly(x, den // g, num // g).astype(np.float32)
+    if tilt > 0:
+        x = x + 0.6 * tilt * highpass(x, 3500, 2)
+    elif tilt < 0:
+        x = x * (1 + tilt * 0.4) + (-tilt) * 0.9 * lowpass(x, 900, 2)
+    if drive > 0:
+        x = saturate(x, 1 + drive * 3)
+    return x.astype(np.float32)

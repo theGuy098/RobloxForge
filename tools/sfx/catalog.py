@@ -25,6 +25,14 @@ IDENT = {
     "batons_damnes":  dict(weight=0.6, bright=0.35, swing="staff_cast", hit="magic_hit", hits=4, elem="ombre",),
 }
 
+# Couleur propre à chaque catégorie : (transposition, pente spectrale, saturation).
+COLOUR = {
+    "epees": (1.0, 0.25, 0.0), "dagues": (1.28, 0.5, 0.0), "lances": (1.05, 0.1, 0.0),
+    "haches": (0.82, -0.2, 0.25), "masses": (0.66, -0.5, 0.35), "fleaux": (0.9, 0.0, 0.2),
+    "arcs": (1.12, 0.3, 0.0), "arbaletes": (0.95, 0.1, 0.3), "batons_feu": (0.9, -0.1, 0.3),
+    "batons_givre": (1.22, 0.6, 0.0), "batons_lumiere": (1.1, 0.4, 0.0), "batons_damnes": (0.76, -0.4, 0.2),
+}
+
 SEED = {c: 1000 * (i + 1) for i, c in enumerate(IDENT)}
 
 
@@ -146,6 +154,11 @@ FAMILY = {"epees": "melee", "dagues": "melee", "lances": "melee", "haches": "mel
           "batons_givre": "staff", "batons_lumiere": "staff", "batons_damnes": "staff"}
 
 
+def coloured(cat, fn):
+    pitch, tilt, drive = COLOUR[cat]
+    return lambda: S.colour(fn(), pitch, tilt, drive)
+
+
 def catalog():
     """Renvoie {nom: fonction() -> signal}. Les noms sont stables : ils servent de clés dans le jeu."""
     out = {}
@@ -155,11 +168,11 @@ def catalog():
         n = d["hits"]
         for i in range(1, n + 1):
             last = i == n
-            out[f"{cat}.m1_{i}.swing"] = (lambda i=i, last=last: _swing(d["swing"], i, last, w, b, base + i))
-            out[f"{cat}.m1_{i}.hit"] = (lambda i=i, last=last: _hit(d["hit"], i, last, w, b, base + 50 + i))
+            out[f"{cat}.m1_{i}.swing"] = coloured(cat, lambda i=i, last=last: _swing(d["swing"], i, last, w, b, base + i))
+            out[f"{cat}.m1_{i}.hit"] = coloured(cat, lambda i=i, last=last: _hit(d["hit"], i, last, w, b, base + 50 + i))
         for j, (brick, kind) in enumerate(BRICK_KIND[FAMILY[cat]].items()):
             for k, phase in enumerate(("cast", "release", "impact")):
-                out[f"{cat}.{brick}.{phase}"] = (lambda kind=kind, phase=phase, j=j:
+                out[f"{cat}.{brick}.{phase}"] = coloured(cat, lambda kind=kind, phase=phase, j=j, k=k:
                                                  _skill(kind, phase, w, b, base + 200 + 10 * j + (k * 3), d.get("elem")))
     for t, fns in THEMES.items():
         for k, (phase, fn) in enumerate(fns.items()):
