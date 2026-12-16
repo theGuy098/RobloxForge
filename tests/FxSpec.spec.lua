@@ -48,7 +48,9 @@ return function()
 			expect(#FxSpec.check({ t = 0, fx = "flash", at = "ciel" })).to.equal(1)
 			expect(#FxSpec.check({ t = 0, fx = "flash", size = 999 })).to.equal(1)
 			expect(#FxSpec.check({ t = 2, fx = "flash" })).to.equal(1)
-			expect(#FxSpec.check({ t = 0.1, fx = "flash", size = 5, c = "primary", at = "tip" })).to.equal(0)
+			expect(#FxSpec.check({ t = 0.1, fx = "flash", size = 5, c = "primary", at = "tip" })).to.equal(
+				0
+			)
 		end)
 
 		it("donne un défaut à chaque paramètre et borne les valeurs", function()
@@ -91,7 +93,9 @@ return function()
 						local layers = move[phase].layers
 						local minimum = MIN_LAYERS[phase]
 						if #layers < minimum then
-							error(`{categoryId}.{entry.key}.{phase} : {#layers} couches, il en faut au moins {minimum}`)
+							error(
+								`{categoryId}.{entry.key}.{phase} : {#layers} couches, il en faut au moins {minimum}`
+							)
 						end
 						local screens = 0
 						local white = false
@@ -103,15 +107,26 @@ return function()
 							if layer.c == "white" or layer.c2 == "white" or layer.fx == "flash" then
 								white = true
 							end
-							if layer.c == "primary" or layer.c == "secondary" or layer.c == "dark" then
+							if
+								layer.c == "primary"
+								or layer.c == "secondary"
+								or layer.c == "dark"
+							then
 								tinted = true
 							end
 						end
 						if screens > 3 then
-							error(`{categoryId}.{entry.key}.{phase} : {screens} effets d'écran (max 3)`)
+							error(
+								`{categoryId}.{entry.key}.{phase} : {screens} effets d'écran (max 3)`
+							)
 						end
-						if (phase == "hit" or phase == "impact" or phase == "release") and not (white and tinted) then
-							error(`{categoryId}.{entry.key}.{phase} : il faut un cœur blanc ET une teinte (3 tons)`)
+						if
+							(phase == "hit" or phase == "impact" or phase == "release")
+							and not (white and tinted)
+						then
+							error(
+								`{categoryId}.{entry.key}.{phase} : il faut un cœur blanc ET une teinte (3 tons)`
+							)
 						end
 					end
 				end

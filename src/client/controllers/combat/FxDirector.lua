@@ -112,17 +112,13 @@ local function play(layer: FxSpec.Layer, env: Env)
 		return FxSpec.value(layer, name)
 	end
 	if fx == "flash" then
-		FxParticles.burst(
-			"flash",
-			1,
-			{
-				position = at,
-				color = color2,
-				color2 = color,
-				size = v("size") * look.scale,
-				life = v("life"),
-			}
-		)
+		FxParticles.burst("flash", 1, {
+			position = at,
+			color = color2,
+			color2 = color,
+			size = v("size") * look.scale,
+			life = v("life"),
+		})
 	elseif fx == "ring" then
 		FxParticles.burst(if v("flat") >= 0.5 then "groundRing" else "ring", 1, {
 			position = if v("flat") >= 0.5 then CombatFx.ground(at) + UP * 0.15 else at,

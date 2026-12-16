@@ -531,19 +531,15 @@ return {
 		cast = P(nil, {
 			L("charge", 0, { life = 0.35 }),
 			L("circle", 0, { at = "ground_front", n = 2, radius = 5, life = 0.5, c = "primary" }),
-			L(
-				"dust",
-				0,
-				{
-					at = "ground_front",
-					n = 1,
-					count = 6,
-					size = 3,
-					speed = 7,
-					life = 0.45,
-					c = "secondary",
-				}
-			),
+			L("dust", 0, {
+				at = "ground_front",
+				n = 1,
+				count = 6,
+				size = 3,
+				speed = 7,
+				life = 0.45,
+				c = "secondary",
+			}),
 		}),
 		release = P(nil, {
 			L("wave", 0, { at = "front", n = 1, range = 18, width = 9, speed = 60, c = "primary" }),
@@ -665,32 +661,24 @@ return {
 	rising = {
 		cast = P(nil, {
 			L("charge", 0, { life = 0.3 }),
-			L(
-				"dust",
-				0,
-				{
-					at = "ground_front",
-					n = 0,
-					count = 6,
-					size = 3,
-					speed = 8,
-					life = 0.4,
-					c = "secondary",
-				}
-			),
-			L(
-				"streaks",
-				0,
-				{
-					at = "self",
-					count = 8,
-					length = 3,
-					spread = 20,
-					speed = 50,
-					life = 0.2,
-					c = "glow",
-				}
-			),
+			L("dust", 0, {
+				at = "ground_front",
+				n = 0,
+				count = 6,
+				size = 3,
+				speed = 8,
+				life = 0.4,
+				c = "secondary",
+			}),
+			L("streaks", 0, {
+				at = "self",
+				count = 8,
+				length = 3,
+				spread = 20,
+				speed = 50,
+				life = 0.2,
+				c = "glow",
+			}),
 		}),
 		release = P(nil, {
 			L("flash", 0, { at = "tip", size = 6, life = 0.12, c = "white", c2 = "glow" }),
@@ -744,19 +732,15 @@ return {
 				0,
 				{ at = "tip", radius = 4, flat = 0, life = 0.25, c = "glow", c2 = "primary" }
 			),
-			L(
-				"sparks",
-				0,
-				{
-					at = "tip",
-					count = 8,
-					speed = 24,
-					spread = 30,
-					life = 0.2,
-					c = "glow",
-					c2 = "primary",
-				}
-			),
+			L("sparks", 0, {
+				at = "tip",
+				count = 8,
+				speed = 24,
+				spread = 30,
+				life = 0.2,
+				c = "glow",
+				c2 = "primary",
+			}),
 		}),
 		release = P(nil, {
 			L("flash", 0, { at = "tip", size = 5, life = 0.1, c = "white", c2 = "glow" }),
