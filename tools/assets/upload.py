@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Envoi des assets VFX/SFX vers Roblox (Open Cloud Assets API).
+
+Usage :
+  ROBLOX_API_KEY=... ROBLOX_CREATOR_ID=... python3 tools/assets/upload.py audio|textures [--group]
+
+La clé n'est JAMAIS écrite dans un fichier : elle vient de l'environnement.
+Résultat : art/audio/asset_ids.json ou art/vfx/texture_ids.json (nom -> "rbxassetid://ID"),
+repris ensuite par tools/sfx/export_lua.py.
+"""
+import json, os, sys, time, pathlib, urllib.request, uuid
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+API = "https://apis.roblox.com/assets/v1/assets"
+KINDS = {
+    "audio": (ROOT / "art/audio/sfx", "*.ogg", "Audio", "audio/ogg", ROOT / "art/audio/asset_ids.json"),
+    "textures": (ROOT / "art/vfx/textures", "*.png", "Decal", "image/png", ROOT / "art/vfx/texture_ids.json"),
+}
+
+
+def req(url, key, data=None, headers=None, method="GET"):
+    h = {"x-api-key": key, **(headers or {})}
+    r = urllib.request.Request(url, data=data, headers=h, method=method)
+    with urllib.request.urlopen(r, timeout=60) as resp:
+        return json.loads(resp.read() or b"{}")
+
+
+def upload(path, atype, mime, key, creator, group):
+    b = uuid.uuid4().hex
+    owner = {"groupId": creator} if group else {"userId": creator}
+    meta = {"assetType": atype, "displayName": path.stem[:50], "description": "RobloxForge FX",
+            "creationContext": {"creator": owner}}
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="request"\r\nContent-Type: application/json\r\n\r\n'
+            f'{json.dumps(meta)}\r\n--{b}\r\nContent-Disposition: form-data; name="fileContent"; '
+            f'filename="{path.name}"\r\nContent-Type: {mime}\r\n\r\n').encode() + path.read_bytes() + f"\r\n--{b}--\r\n".encode()
+    op = req(API, key, body, {"Content-Type": f"multipart/form-data; boundary={b}"}, "POST")
+    for _ in range(40):
+        if op.get("done"):
+            return op["response"]["assetId"]
+        time.sleep(1.5)
+        op = req(f"https://apis.roblox.com/assets/v1/{op['path']}", key)
+    raise RuntimeError(f"délai dépassé : {path.name}")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in KINDS:
+        sys.exit(__doc__)
+    key, creator = os.environ.get("ROBLOX_API_KEY"), os.environ.get("ROBLOX_CREATOR_ID")
+    if not key or not creator:
+        sys.exit("Définir ROBLOX_API_KEY et ROBLOX_CREATOR_ID dans l'environnement.")
+    folder, pat, atype, mime, out = KINDS[sys.argv[1]]
+    ids = json.loads(out.read_text()) if out.exists() else {}
+    for f in sorted(folder.glob(pat)):
+        if f.stem in ids:
+            continue
+        try:
+            ids[f.stem] = f"rbxassetid://{upload(f, atype, mime, key, int(creator), '--group' in sys.argv)}"
+            print("ok", f.stem, ids[f.stem])
+        except Exception as e:  # on continue : relancer reprend où ça s'est arrêté
+            print("ÉCHEC", f.stem, e)
+        out.write_text(json.dumps(ids, indent=1, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
