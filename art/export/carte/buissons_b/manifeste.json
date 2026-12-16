@@ -1,0 +1,1246 @@
+{
+ "version": 1,
+ "domaine": "buissons_b",
+ "unite": "1 unité = 1 stud, base à z = 0, Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Trunk": "tiges, rameaux, épines (couleur de bois)",
+  "Foliage_A": "feuillage sombre",
+  "Foliage_B": "feuillage clair",
+  "Accent": "fleurs, fruits, épillets",
+  "Glow": "cristaux lumineux (futur Neon)"
+ },
+ "modeles": [
+  {
+   "nom": "BuissonB_fougeres_01",
+   "fichier": "BuissonB_fougeres_01.glb",
+   "lod_fichier": "BuissonB_fougeres_01_LOD1.glb",
+   "triangles": {
+    "total": 1348,
+    "Trunk": 369,
+    "Foliage_A": 352,
+    "Foliage_B": 528,
+    "Accent": 99
+   },
+   "triangles_lod1": {
+    "total": 364,
+    "Trunk": 151,
+    "Foliage_A": 72,
+    "Foliage_B": 108,
+    "Accent": 33
+   },
+   "taille": [
+    8.8,
+    7.82,
+    5.03
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     62,
+     44
+    ],
+    "Foliage_A": [
+     34,
+     100,
+     46
+    ],
+    "Foliage_B": [
+     86,
+     172,
+     66
+    ],
+    "Accent": [
+     160,
+     204,
+     96
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "archipel_tropical",
+    "foret_bambous"
+   ],
+   "notes": "Fougère arborescente : stipe fibreux, couronne de grandes frondes pennées."
+  },
+  {
+   "nom": "BuissonB_fougeres_02",
+   "fichier": "BuissonB_fougeres_02.glb",
+   "lod_fichier": "BuissonB_fougeres_02_LOD1.glb",
+   "triangles": {
+    "total": 1382,
+    "Trunk": 351,
+    "Foliage_A": 212,
+    "Foliage_B": 720,
+    "Accent": 99
+   },
+   "triangles_lod1": {
+    "total": 318,
+    "Trunk": 105,
+    "Foliage_A": 72,
+    "Foliage_B": 108,
+    "Accent": 33
+   },
+   "taille": [
+    6.68,
+    7.02,
+    2.28
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     80,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     42,
+     110,
+     50
+    ],
+    "Foliage_B": [
+     98,
+     178,
+     72
+    ],
+    "Accent": [
+     160,
+     204,
+     96
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga",
+    "marais_tempere",
+    "vallee_fluviale"
+   ],
+   "notes": "Fougère commune en touffe, frondes arquées."
+  },
+  {
+   "nom": "BuissonB_fougeres_03",
+   "fichier": "BuissonB_fougeres_03.glb",
+   "lod_fichier": "BuissonB_fougeres_03_LOD1.glb",
+   "triangles": {
+    "total": 1374,
+    "Trunk": 351,
+    "Foliage_A": 372,
+    "Foliage_B": 552,
+    "Accent": 99
+   },
+   "triangles_lod1": {
+    "total": 318,
+    "Trunk": 105,
+    "Foliage_A": 36,
+    "Foliage_B": 144,
+    "Accent": 33
+   },
+   "taille": [
+    7.5,
+    7.72,
+    2.85
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     84,
+     66,
+     46
+    ],
+    "Foliage_A": [
+     48,
+     114,
+     52
+    ],
+    "Foliage_B": [
+     110,
+     184,
+     80
+    ],
+    "Accent": [
+     170,
+     210,
+     100
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bois_feerique",
+    "foret_nuages",
+    "marais_tempere"
+   ],
+   "notes": "Osmonde : frondes plus dressées et folioles larges."
+  },
+  {
+   "nom": "BuissonB_lande_01",
+   "fichier": "BuissonB_lande_01.glb",
+   "lod_fichier": "BuissonB_lande_01_LOD1.glb",
+   "triangles": {
+    "total": 1487,
+    "Trunk": 651,
+    "Foliage_A": 208,
+    "Foliage_B": 268,
+    "Accent": 360
+   },
+   "triangles_lod1": {
+    "total": 426,
+    "Trunk": 150,
+    "Foliage_A": 36,
+    "Foliage_B": 132,
+    "Accent": 108
+   },
+   "taille": [
+    3.43,
+    4.06,
+    3.15
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     84,
+     60,
+     46
+    ],
+    "Foliage_A": [
+     66,
+     94,
+     58
+    ],
+    "Foliage_B": [
+     116,
+     150,
+     84
+    ],
+    "Accent": [
+     176,
+     80,
+     176
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "toundra",
+    "falaises_calcaires",
+    "cote_rocheuse"
+   ],
+   "notes": "Bruyère : tiges ligneuses ramifiées, aiguilles, clochettes pourpres."
+  },
+  {
+   "nom": "BuissonB_lande_02",
+   "fichier": "BuissonB_lande_02.glb",
+   "lod_fichier": "BuissonB_lande_02_LOD1.glb",
+   "triangles": {
+    "total": 1463,
+    "Trunk": 639,
+    "Foliage_A": 236,
+    "Foliage_B": 300,
+    "Accent": 288
+   },
+   "triangles_lod1": {
+    "total": 439,
+    "Trunk": 195,
+    "Foliage_A": 84,
+    "Foliage_B": 72,
+    "Accent": 88
+   },
+   "taille": [
+    4.84,
+    5.08,
+    3.34
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     86,
+     64,
+     40
+    ],
+    "Foliage_A": [
+     40,
+     80,
+     42
+    ],
+    "Foliage_B": [
+     84,
+     128,
+     48
+    ],
+    "Accent": [
+     252,
+     212,
+     30
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "steppe"
+   ],
+   "notes": "Ajonc épineux : rameaux anguleux, épines vertes, fleurs jaunes."
+  },
+  {
+   "nom": "BuissonB_lande_03",
+   "fichier": "BuissonB_lande_03.glb",
+   "lod_fichier": "BuissonB_lande_03_LOD1.glb",
+   "triangles": {
+    "total": 1489,
+    "Trunk": 637,
+    "Foliage_A": 204,
+    "Foliage_B": 208,
+    "Accent": 440
+   },
+   "triangles_lod1": {
+    "total": 439,
+    "Trunk": 195,
+    "Foliage_A": 44,
+    "Foliage_B": 68,
+    "Accent": 132
+   },
+   "taille": [
+    3.67,
+    3.29,
+    2.56
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     64,
+     50
+    ],
+    "Foliage_A": [
+     72,
+     98,
+     64
+    ],
+    "Foliage_B": [
+     124,
+     156,
+     92
+    ],
+    "Accent": [
+     230,
+     110,
+     150
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "toundra",
+    "hauts_pics_enneiges",
+    "lacs_altitude"
+   ],
+   "notes": "Bruyère fleurie, port plus bas et étalé."
+  },
+  {
+   "nom": "BuissonB_steppe_01",
+   "fichier": "BuissonB_steppe_01.glb",
+   "lod_fichier": "BuissonB_steppe_01_LOD1.glb",
+   "triangles": {
+    "total": 1488,
+    "Trunk": 584,
+    "Foliage_A": 336,
+    "Foliage_B": 408,
+    "Accent": 160
+   },
+   "triangles_lod1": {
+    "total": 433,
+    "Trunk": 105,
+    "Foliage_A": 136,
+    "Foliage_B": 144,
+    "Accent": 48
+   },
+   "taille": [
+    4.29,
+    4.05,
+    2.34
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     96,
+     76
+    ],
+    "Foliage_A": [
+     100,
+     128,
+     102
+    ],
+    "Foliage_B": [
+     156,
+     180,
+     150
+    ],
+    "Accent": [
+     124,
+     104,
+     204
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "desert_rocheux",
+    "savane",
+    "canyons_mesas"
+   ],
+   "notes": "Sauge : tiges ligneuses, feuilles ovales grises par paires, épis violets."
+  },
+  {
+   "nom": "BuissonB_steppe_02",
+   "fichier": "BuissonB_steppe_02.glb",
+   "lod_fichier": "BuissonB_steppe_02_LOD1.glb",
+   "triangles": {
+    "total": 1486,
+    "Trunk": 762,
+    "Foliage_A": 228,
+    "Foliage_B": 360,
+    "Accent": 136
+   },
+   "triangles_lod1": {
+    "total": 436,
+    "Trunk": 180,
+    "Foliage_A": 60,
+    "Foliage_B": 156,
+    "Accent": 40
+   },
+   "taille": [
+    4.07,
+    4.07,
+    3.63
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     104,
+     84
+    ],
+    "Foliage_A": [
+     118,
+     140,
+     112
+    ],
+    "Foliage_B": [
+     186,
+     198,
+     164
+    ],
+    "Accent": [
+     232,
+     200,
+     80
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "salines",
+    "desert_dunes",
+    "desert_rocheux"
+   ],
+   "notes": "Armoise : feuilles argentées découpées, petits capitules jaunes."
+  },
+  {
+   "nom": "BuissonB_steppe_03",
+   "fichier": "BuissonB_steppe_03.glb",
+   "lod_fichier": "BuissonB_steppe_03_LOD1.glb",
+   "triangles": {
+    "total": 1464,
+    "Trunk": 760,
+    "Foliage_A": 280,
+    "Foliage_B": 232,
+    "Accent": 192
+   },
+   "triangles_lod1": {
+    "total": 440,
+    "Trunk": 240,
+    "Foliage_A": 68,
+    "Foliage_B": 76,
+    "Accent": 56
+   },
+   "taille": [
+    4.28,
+    3.86,
+    2.27
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     106,
+     84,
+     60
+    ],
+    "Foliage_A": [
+     62,
+     100,
+     58
+    ],
+    "Foliage_B": [
+     112,
+     142,
+     74
+    ],
+    "Accent": [
+     120,
+     150,
+     230
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "falaises_calcaires",
+    "canyons_mesas"
+   ],
+   "notes": "Garrigue : romarin en dôme, aiguilles par paires, fleurs bleutées."
+  },
+  {
+   "nom": "BuissonB_succulentes_01",
+   "fichier": "BuissonB_succulentes_01.glb",
+   "lod_fichier": "BuissonB_succulentes_01_LOD1.glb",
+   "triangles": {
+    "total": 1276,
+    "Trunk": 528,
+    "Foliage_A": 224,
+    "Foliage_B": 480,
+    "Accent": 44
+   },
+   "triangles_lod1": {
+    "total": 160,
+    "Foliage_A": 56,
+    "Foliage_B": 88,
+    "Accent": 16
+   },
+   "taille": [
+    5.56,
+    5.64,
+    4.52
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     238,
+     228,
+     190
+    ],
+    "Foliage_A": [
+     46,
+     116,
+     78
+    ],
+    "Foliage_B": [
+     92,
+     170,
+     100
+    ],
+    "Accent": [
+     240,
+     80,
+     120
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Cactus buissonnant à raquettes, touffes d'épines, fruits rouges."
+  },
+  {
+   "nom": "BuissonB_succulentes_02",
+   "fichier": "BuissonB_succulentes_02.glb",
+   "lod_fichier": "BuissonB_succulentes_02_LOD1.glb",
+   "triangles": {
+    "total": 480,
+    "Trunk": 240,
+    "Foliage_A": 128,
+    "Foliage_B": 112
+   },
+   "triangles_lod1": {
+    "total": 150,
+    "Trunk": 30,
+    "Foliage_A": 64,
+    "Foliage_B": 56
+   },
+   "taille": [
+    4.0,
+    3.95,
+    2.56
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     110,
+     62,
+     52
+    ],
+    "Foliage_A": [
+     60,
+     114,
+     108
+    ],
+    "Foliage_B": [
+     118,
+     176,
+     150
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "plateau_foudroye"
+   ],
+   "notes": "Agave bleuté : rosette de feuilles charnues dentées, pointe épineuse."
+  },
+  {
+   "nom": "BuissonB_succulentes_03",
+   "fichier": "BuissonB_succulentes_03.glb",
+   "lod_fichier": "BuissonB_succulentes_03_LOD1.glb",
+   "triangles": {
+    "total": 1012,
+    "Trunk": 280,
+    "Foliage_A": 344,
+    "Foliage_B": 280,
+    "Accent": 108
+   },
+   "triangles_lod1": {
+    "total": 150,
+    "Trunk": 30,
+    "Foliage_A": 64,
+    "Foliage_B": 56
+   },
+   "taille": [
+    4.69,
+    3.55,
+    5.47
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     118,
+     70,
+     54
+    ],
+    "Foliage_A": [
+     70,
+     120,
+     100
+    ],
+    "Foliage_B": [
+     130,
+     182,
+     146
+    ],
+    "Accent": [
+     252,
+     214,
+     70
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "savane",
+    "volcan_actif"
+   ],
+   "notes": "Agave en fleur : hampe florale à grappes jaunes, deux rejets."
+  },
+  {
+   "nom": "BuissonB_givre_01",
+   "fichier": "BuissonB_givre_01.glb",
+   "lod_fichier": "BuissonB_givre_01_LOD1.glb",
+   "triangles": {
+    "total": 1488,
+    "Trunk": 1184,
+    "Foliage_A": 8,
+    "Foliage_B": 164,
+    "Glow": 132
+   },
+   "triangles_lod1": {
+    "total": 297,
+    "Trunk": 195,
+    "Foliage_B": 60,
+    "Glow": 42
+   },
+   "taille": [
+    5.47,
+    5.66,
+    3.65
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     124,
+     120
+    ],
+    "Foliage_A": [
+     150,
+     184,
+     206
+    ],
+    "Foliage_B": [
+     226,
+     240,
+     248
+    ],
+    "Glow": [
+     120,
+     200,
+     255
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "foret_givree",
+    "toundra",
+    "taiga"
+   ],
+   "notes": "Buisson de givre : branches nues grises, quelques aiguilles gelées, cristaux Glow bleutés."
+  },
+  {
+   "nom": "BuissonB_givre_02",
+   "fichier": "BuissonB_givre_02.glb",
+   "lod_fichier": "BuissonB_givre_02_LOD1.glb",
+   "triangles": {
+    "total": 1487,
+    "Trunk": 1183,
+    "Foliage_B": 136,
+    "Glow": 168
+   },
+   "triangles_lod1": {
+    "total": 288,
+    "Trunk": 180,
+    "Foliage_A": 4,
+    "Foliage_B": 56,
+    "Glow": 48
+   },
+   "taille": [
+    4.71,
+    6.34,
+    3.17
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     128,
+     118,
+     118
+    ],
+    "Foliage_B": [
+     220,
+     238,
+     248
+    ],
+    "Glow": [
+     110,
+     190,
+     255
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "fjords",
+    "lacs_altitude"
+   ],
+   "notes": "Givre dense : plus de rameaux, cristaux plus nombreux."
+  },
+  {
+   "nom": "BuissonB_givre_03",
+   "fichier": "BuissonB_givre_03.glb",
+   "lod_fichier": "BuissonB_givre_03_LOD1.glb",
+   "triangles": {
+    "total": 1490,
+    "Trunk": 1174,
+    "Foliage_A": 4,
+    "Foliage_B": 204,
+    "Glow": 108
+   },
+   "triangles_lod1": {
+    "total": 375,
+    "Trunk": 285,
+    "Foliage_B": 60,
+    "Glow": 30
+   },
+   "taille": [
+    5.4,
+    6.25,
+    5.18
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     142,
+     128,
+     124
+    ],
+    "Foliage_A": [
+     156,
+     190,
+     210
+    ],
+    "Foliage_B": [
+     230,
+     242,
+     250
+    ],
+    "Glow": [
+     130,
+     210,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "toundra",
+    "glacier"
+   ],
+   "notes": "Givre élancé : tiges hautes, cristaux longs."
+  },
+  {
+   "nom": "BuissonB_tropical_01",
+   "fichier": "BuissonB_tropical_01.glb",
+   "lod_fichier": "BuissonB_tropical_01_LOD1.glb",
+   "triangles": {
+    "total": 1360,
+    "Trunk": 576,
+    "Foliage_A": 252,
+    "Foliage_B": 444,
+    "Accent": 88
+   },
+   "triangles_lod1": {
+    "total": 352,
+    "Trunk": 124,
+    "Foliage_A": 72,
+    "Foliage_B": 132,
+    "Accent": 24
+   },
+   "taille": [
+    5.35,
+    5.12,
+    3.48
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     82,
+     58
+    ],
+    "Foliage_A": [
+     28,
+     106,
+     54
+    ],
+    "Foliage_B": [
+     74,
+     170,
+     76
+    ],
+    "Accent": [
+     255,
+     70,
+     90
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "archipel_tropical",
+    "mangrove",
+    "oasis"
+   ],
+   "notes": "Hibiscus : tiges épaisses, grandes feuilles nervurées, fleurs rouges."
+  },
+  {
+   "nom": "BuissonB_tropical_02",
+   "fichier": "BuissonB_tropical_02.glb",
+   "lod_fichier": "BuissonB_tropical_02_LOD1.glb",
+   "triangles": {
+    "total": 500,
+    "Trunk": 120,
+    "Foliage_A": 144,
+    "Foliage_B": 216,
+    "Accent": 20
+   },
+   "triangles_lod1": {
+    "total": 160,
+    "Trunk": 40,
+    "Foliage_A": 36,
+    "Foliage_B": 84
+   },
+   "taille": [
+    6.07,
+    5.9,
+    4.71
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     150,
+     70
+    ],
+    "Foliage_A": [
+     36,
+     114,
+     56
+    ],
+    "Foliage_B": [
+     88,
+     180,
+     78
+    ],
+    "Accent": [
+     250,
+     214,
+     60
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "archipel_tropical",
+    "foret_nuages",
+    "mangrove"
+   ],
+   "notes": "Bananier nain : trois pseudo-troncs, grandes palmes arquées, régime."
+  },
+  {
+   "nom": "BuissonB_tropical_03",
+   "fichier": "BuissonB_tropical_03.glb",
+   "lod_fichier": "BuissonB_tropical_03_LOD1.glb",
+   "triangles": {
+    "total": 1378,
+    "Trunk": 646,
+    "Foliage_A": 288,
+    "Foliage_B": 348,
+    "Accent": 96
+   },
+   "triangles_lod1": {
+    "total": 360,
+    "Trunk": 124,
+    "Foliage_A": 120,
+    "Foliage_B": 84,
+    "Accent": 32
+   },
+   "taille": [
+    4.94,
+    5.68,
+    3.03
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     106,
+     78,
+     54
+    ],
+    "Foliage_A": [
+     32,
+     112,
+     58
+    ],
+    "Foliage_B": [
+     82,
+     176,
+     80
+    ],
+    "Accent": [
+     255,
+     200,
+     40
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "oasis",
+    "archipel_tropical"
+   ],
+   "notes": "Hibiscus jaune, port plus buissonnant."
+  },
+  {
+   "nom": "BuissonB_roseaux_01",
+   "fichier": "BuissonB_roseaux_01.glb",
+   "lod_fichier": "BuissonB_roseaux_01_LOD1.glb",
+   "triangles": {
+    "total": 627,
+    "Trunk": 189,
+    "Foliage_A": 228,
+    "Foliage_B": 138,
+    "Accent": 72
+   },
+   "triangles_lod1": {
+    "total": 171,
+    "Trunk": 63,
+    "Foliage_A": 60,
+    "Foliage_B": 24,
+    "Accent": 24
+   },
+   "taille": [
+    7.25,
+    6.45,
+    6.78
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     104,
+     66
+    ],
+    "Foliage_A": [
+     88,
+     120,
+     58
+    ],
+    "Foliage_B": [
+     150,
+     178,
+     80
+    ],
+    "Accent": [
+     196,
+     170,
+     120
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "vallee_fluviale",
+    "mangrove",
+    "oasis"
+   ],
+   "notes": "Roseaux : chaumes avec feuilles aux nœuds, panicules plumeuses."
+  },
+  {
+   "nom": "BuissonB_roseaux_02",
+   "fichier": "BuissonB_roseaux_02.glb",
+   "lod_fichier": "BuissonB_roseaux_02_LOD1.glb",
+   "triangles": {
+    "total": 504,
+    "Foliage_A": 192,
+    "Foliage_B": 72,
+    "Accent": 240
+   },
+   "triangles_lod1": {
+    "total": 142,
+    "Foliage_A": 60,
+    "Foliage_B": 18,
+    "Accent": 64
+   },
+   "taille": [
+    6.08,
+    6.6,
+    4.94
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     80,
+     118,
+     64
+    ],
+    "Foliage_B": [
+     136,
+     170,
+     84
+    ],
+    "Accent": [
+     120,
+     80,
+     50
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "lacs_altitude",
+    "vallee_fluviale",
+    "salines"
+   ],
+   "notes": "Joncs : brins fins et longs, épillets bruns."
+  },
+  {
+   "nom": "BuissonB_roseaux_03",
+   "fichier": "BuissonB_roseaux_03.glb",
+   "lod_fichier": "BuissonB_roseaux_03_LOD1.glb",
+   "triangles": {
+    "total": 591,
+    "Trunk": 196,
+    "Foliage_A": 132,
+    "Foliage_B": 126,
+    "Accent": 137
+   },
+   "triangles_lod1": {
+    "total": 151,
+    "Trunk": 53,
+    "Foliage_A": 36,
+    "Foliage_B": 24,
+    "Accent": 38
+   },
+   "taille": [
+    6.1,
+    5.93,
+    6.76
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     118,
+     102,
+     64
+    ],
+    "Foliage_A": [
+     92,
+     124,
+     60
+    ],
+    "Foliage_B": [
+     154,
+     180,
+     82
+    ],
+    "Accent": [
+     112,
+     72,
+     44
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "mangrove",
+    "vallee_fluviale",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Roseaux et massettes brunes."
+  },
+  {
+   "nom": "BuissonB_epineux_01",
+   "fichier": "BuissonB_epineux_01.glb",
+   "lod_fichier": "BuissonB_epineux_01_LOD1.glb",
+   "triangles": {
+    "total": 1010,
+    "Trunk": 952,
+    "Accent": 28,
+    "Glow": 30
+   },
+   "triangles_lod1": {
+    "total": 320,
+    "Trunk": 276,
+    "Foliage_A": 24,
+    "Accent": 8,
+    "Glow": 12
+   },
+   "taille": [
+    4.2,
+    4.81,
+    2.76
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     98,
+     64,
+     96
+    ],
+    "Accent": [
+     230,
+     70,
+     120
+    ],
+    "Glow": [
+     176,
+     96,
+     255
+    ]
+   },
+   "biomes": [
+    "terres_corrompues",
+    "champ_bataille_ancien",
+    "plaine_cendres",
+    "gouffres_profonds"
+   ],
+   "notes": "Épineux tordu : cannes noueuses hérissées d'épines, cristaux violets discrets."
+  },
+  {
+   "nom": "BuissonB_epineux_02",
+   "fichier": "BuissonB_epineux_02.glb",
+   "lod_fichier": "BuissonB_epineux_02_LOD1.glb",
+   "triangles": {
+    "total": 996,
+    "Trunk": 944,
+    "Accent": 28,
+    "Glow": 24
+   },
+   "triangles_lod1": {
+    "total": 328,
+    "Trunk": 274,
+    "Foliage_A": 32,
+    "Foliage_B": 8,
+    "Accent": 8,
+    "Glow": 6
+   },
+   "taille": [
+    5.69,
+    6.31,
+    3.01
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     60,
+     90
+    ],
+    "Accent": [
+     226,
+     64,
+     116
+    ],
+    "Glow": [
+     170,
+     90,
+     250
+    ]
+   },
+   "biomes": [
+    "terres_corrompues",
+    "foret_petrifiee",
+    "champ_bataille_ancien",
+    "plaine_cendres"
+   ],
+   "notes": "Épineux tordu, port plus ouvert et épines longues."
+  },
+  {
+   "nom": "BuissonB_epineux_03",
+   "fichier": "BuissonB_epineux_03.glb",
+   "lod_fichier": "BuissonB_epineux_03_LOD1.glb",
+   "triangles": {
+    "total": 1023,
+    "Trunk": 959,
+    "Accent": 28,
+    "Glow": 36
+   },
+   "triangles_lod1": {
+    "total": 330,
+    "Trunk": 278,
+    "Foliage_A": 20,
+    "Foliage_B": 12,
+    "Accent": 8,
+    "Glow": 12
+   },
+   "taille": [
+    3.55,
+    5.19,
+    1.97
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     102,
+     66,
+     98
+    ],
+    "Accent": [
+     236,
+     76,
+     126
+    ],
+    "Glow": [
+     186,
+     100,
+     255
+    ]
+   },
+   "biomes": [
+    "terres_corrompues",
+    "gouffres_profonds",
+    "plaine_cendres",
+    "foret_petrifiee"
+   ],
+   "notes": "Épineux compact et dense, tiges tombantes."
+  }
+ ]
+}

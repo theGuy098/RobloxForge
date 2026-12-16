@@ -1,0 +1,101 @@
+# Rapport du plan de régions (étape 2)
+
+Généré par `simulations/carte/plan.py` (graine 20261214). Plan **schématique** : le relief réel, l'érosion et le tracé final des fleuves viennent aux étapes 3 et 4.
+
+## Vérifications
+
+- OK : Chaîne du Midi : tous ses points sont à plus de 12 000 studs de la côte (min 21,896)
+- OK : Chaîne du Midi : 2 col(s) de traversée
+- OK : Dorsale Boréale : tous ses points sont à plus de 12 000 studs de la côte (min 13,201)
+- OK : Dorsale Boréale : 2 col(s) de traversée
+- OK : Épine Orientale : tous ses points sont à plus de 12 000 studs de la côte (min 20,091)
+- OK : Épine Orientale : 1 col(s) de traversée
+- OK : Arête Occidentale : tous ses points sont à plus de 12 000 studs de la côte (min 13,043)
+- OK : Arête Occidentale : 2 col(s) de traversée
+- OK : Massif de Braise : tous ses points sont à plus de 12 000 studs de la côte (min 28,598)
+- OK : Massif de Braise : 2 col(s) de traversée
+- OK : Fleuve d'Aube : finit dans Grande Oasis (écart 1,500)
+- OK : Fleuve d'Aube : plus forte montée locale 736 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Rivière de la Sylve : rejoint Fleuve d'Aube (écart 0)
+- OK : Rivière de la Sylve : plus forte montée locale 156 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Fleuve des Brisants : embouchure à -240 studs de la côte
+- OK : Fleuve des Brisants : plus forte montée locale -26 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Rivière d'Ocre : finit dans Lac des Salines (écart 1,500)
+- OK : Rivière d'Ocre : plus forte montée locale -130 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Rivière Verte : embouchure à -175 studs de la côte
+- OK : Rivière Verte : plus forte montée locale -18 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Fleuve des Fanges : embouchure à -4,024 studs de la côte
+- OK : Fleuve des Fanges : plus forte montée locale 13 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Rivière Blanche : embouchure à -4,421 studs de la côte
+- OK : Rivière Blanche : plus forte montée locale 0 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Oued des Dunes : finit dans Grande Oasis (écart 1,655)
+- OK : Oued des Dunes : plus forte montée locale -26 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Ruisseau des Titans : embouchure à -1,696 studs de la côte
+- OK : Ruisseau des Titans : plus forte montée locale 0 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Rivière de Braise : finit dans Lac des Fanges (écart 0)
+- OK : Rivière de Braise : plus forte montée locale 671 studs (le tracé final sera recalculé par l'écoulement à l'étape 3)
+- OK : Val d'Aube : surface 634 millions de studs² (688 min²)
+- OK : Val d'Aube : repère géant défini
+- OK : Val d'Aube : un cours d'eau la traverse
+- OK : Marches Sylvestres : surface 786 millions de studs² (853 min²)
+- OK : Marches Sylvestres : repère géant défini
+- OK : Marches Sylvestres : un cours d'eau la traverse
+- OK : Côte des Brisants : surface 1,005 millions de studs² (1,091 min²)
+- OK : Côte des Brisants : repère géant défini
+- OK : Côte des Brisants : un cours d'eau la traverse
+- OK : Steppes d'Ocre : surface 1,030 millions de studs² (1,118 min²)
+- OK : Steppes d'Ocre : repère géant défini
+- OK : Steppes d'Ocre : un cours d'eau la traverse
+- OK : Mer de Sable : surface 1,339 millions de studs² (1,453 min²)
+- OK : Mer de Sable : repère géant défini
+- OK : Mer de Sable : un cours d'eau la traverse
+- OK : Basses-Fanges : surface 1,225 millions de studs² (1,329 min²)
+- OK : Basses-Fanges : repère géant défini
+- OK : Basses-Fanges : un cours d'eau la traverse
+- OK : Terres de Braise : surface 688 millions de studs² (746 min²)
+- OK : Terres de Braise : repère géant défini
+- OK : Terres de Braise : un cours d'eau la traverse
+- OK : Couronne Blanche : surface 844 millions de studs² (916 min²)
+- OK : Couronne Blanche : repère géant défini
+- OK : Couronne Blanche : un cours d'eau la traverse
+- OK : Verte Démesure : surface 1,778 millions de studs² (1,929 min²)
+- OK : Verte Démesure : repère géant défini
+- OK : Verte Démesure : un cours d'eau la traverse
+- OK : Confins Brisés : surface 1,306 millions de studs² (1,417 min²)
+- OK : Confins Brisés : repère géant défini
+- OK : Confins Brisés : un cours d'eau la traverse
+- OK : Lieu « coeur » : 31,582 x 63,422 studs (limite 64 000)
+- OK : Lieu « ouest » : 25,008 x 61,359 studs (limite 64 000)
+- OK : Lieu « steppes » : 26,684 x 59,941 studs (limite 64 000)
+- OK : Lieu « sud » : 57,363 x 34,676 studs (limite 64 000)
+- OK : Lieu « sud_est » : 55,301 x 57,105 studs (limite 64 000)
+- OK : Lieu « nord » : 52,723 x 33,773 studs (limite 64 000)
+- OK : Lieu « est » : 46,793 x 59,426 studs (limite 64 000)
+- OK : Lieu « confins » : 50,789 x 44,344 studs (limite 64 000)
+- OK : Repère « L'Arbre-Monde (provisoire) » sur la terre ferme
+- OK : Repère « Cime des Hérons » sur la terre ferme
+- OK : Repère « Phare des Brisants » sur la terre ferme
+- OK : Repère « Kourgane du Premier Khan » sur la terre ferme
+- OK : Repère « Sphinge Ensablée » sur la terre ferme
+- OK : Repère « Souche Noyée » sur la terre ferme
+- OK : Repère « Mont Ardent » sur la terre ferme
+- OK : Repère « Pic Sans-Nom » sur la terre ferme
+- OK : Repère « Temple-Colosse » sur la terre ferme
+- OK : Repère « Épée du Titan » sur la terre ferme
+- OK : Lac Miroir sur la terre ferme
+- OK : Grande Oasis sur la terre ferme
+- OK : Lac des Salines sur la terre ferme
+- OK : Lac de Cime sur la terre ferme
+- OK : Lac des Fanges sur la terre ferme
+- OK : Surface terrestre : 61 % de la grille de travail
+
+## Lieux de téléportation (option A)
+
+- **coeur** : val_d_aube, marches_sylvestres
+- **ouest** : cote_des_brisants
+- **steppes** : steppes_d_ocre
+- **sud** : mer_de_sable
+- **sud_est** : basses_fanges, terres_de_braise
+- **nord** : couronne_blanche
+- **est** : verte_demesure
+- **confins** : confins_brises

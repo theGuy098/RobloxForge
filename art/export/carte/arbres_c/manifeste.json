@@ -1,0 +1,953 @@
+{
+ "version": 1,
+ "domaine": "arbres_c",
+ "unite": "1 unite = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Trunk": "bois, pierre, chaumes, racines, epines",
+  "Foliage_A": "feuillage sombre, lianes",
+  "Foliage_B": "feuillage clair",
+  "Accent": "fruits, fleurs, gousses, cristaux, pousses",
+  "Glow": "lucioles, fleurs et lanternes lumineuses (futur Neon)"
+ },
+ "modeles": [
+  {
+   "nom": "Arbre_bambou_01",
+   "fichier": "Arbre_bambou_01.glb",
+   "lod_fichier": "Arbre_bambou_01_LOD1.glb",
+   "espece": "bambou",
+   "graine": 1,
+   "triangles": {
+    "total": 6624,
+    "Trunk": 4544,
+    "Foliage_A": 680,
+    "Foliage_B": 1360,
+    "Accent": 40
+   },
+   "triangles_lod1": {
+    "total": 1632,
+    "Trunk": 784,
+    "Foliage_A": 296,
+    "Foliage_B": 512,
+    "Accent": 40
+   },
+   "taille": [
+    24.41,
+    25.3,
+    17.75
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     132,
+     168,
+     66
+    ],
+    "Foliage_A": [
+     50,
+     128,
+     52
+    ],
+    "Foliage_B": [
+     120,
+     196,
+     72
+    ],
+    "Accent": [
+     214,
+     222,
+     140
+    ]
+   },
+   "biomes": [
+    "foret_bambous",
+    "foret_nuages",
+    "jungle"
+   ],
+   "notes": "Touffe de chaumes segmentes arques, rameaux et feuilles lancees, jeunes pousses (Accent)."
+  },
+  {
+   "nom": "Arbre_bambou_02",
+   "fichier": "Arbre_bambou_02.glb",
+   "lod_fichier": "Arbre_bambou_02_LOD1.glb",
+   "espece": "bambou",
+   "graine": 2,
+   "triangles": {
+    "total": 8059,
+    "Trunk": 5507,
+    "Foliage_A": 908,
+    "Foliage_B": 1604,
+    "Accent": 40
+   },
+   "triangles_lod1": {
+    "total": 1976,
+    "Trunk": 940,
+    "Foliage_A": 340,
+    "Foliage_B": 656,
+    "Accent": 40
+   },
+   "taille": [
+    26.94,
+    25.69,
+    18.57
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     132,
+     168,
+     66
+    ],
+    "Foliage_A": [
+     50,
+     128,
+     52
+    ],
+    "Foliage_B": [
+     120,
+     196,
+     72
+    ],
+    "Accent": [
+     214,
+     222,
+     140
+    ]
+   },
+   "biomes": [
+    "foret_bambous",
+    "foret_nuages",
+    "jungle"
+   ],
+   "notes": "Touffe de chaumes segmentes arques, rameaux et feuilles lancees, jeunes pousses (Accent)."
+  },
+  {
+   "nom": "Arbre_bambou_03",
+   "fichier": "Arbre_bambou_03.glb",
+   "lod_fichier": "Arbre_bambou_03_LOD1.glb",
+   "espece": "bambou",
+   "graine": 3,
+   "triangles": {
+    "total": 10084,
+    "Trunk": 6916,
+    "Foliage_A": 1180,
+    "Foliage_B": 1948,
+    "Accent": 40
+   },
+   "triangles_lod1": {
+    "total": 2464,
+    "Trunk": 1184,
+    "Foliage_A": 464,
+    "Foliage_B": 776,
+    "Accent": 40
+   },
+   "taille": [
+    24.97,
+    29.3,
+    19.16
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     132,
+     168,
+     66
+    ],
+    "Foliage_A": [
+     50,
+     128,
+     52
+    ],
+    "Foliage_B": [
+     120,
+     196,
+     72
+    ],
+    "Accent": [
+     214,
+     222,
+     140
+    ]
+   },
+   "biomes": [
+    "foret_bambous",
+    "foret_nuages",
+    "jungle"
+   ],
+   "notes": "Touffe de chaumes segmentes arques, rameaux et feuilles lancees, jeunes pousses (Accent)."
+  },
+  {
+   "nom": "Arbre_banian_01",
+   "fichier": "Arbre_banian_01.glb",
+   "lod_fichier": "Arbre_banian_01_LOD1.glb",
+   "espece": "banian",
+   "graine": 1,
+   "triangles": {
+    "total": 10453,
+    "Trunk": 3117,
+    "Foliage_A": 3064,
+    "Foliage_B": 4160,
+    "Accent": 112
+   },
+   "triangles_lod1": {
+    "total": 4110,
+    "Trunk": 1889,
+    "Foliage_A": 913,
+    "Foliage_B": 1264,
+    "Accent": 44
+   },
+   "taille": [
+    35.28,
+    36.86,
+    22.62
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     30,
+     92,
+     52
+    ],
+    "Foliage_B": [
+     88,
+     160,
+     62
+    ],
+    "Accent": [
+     200,
+     90,
+     64
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Canopee plate tres large, racines aeriennes en piliers, lianes, figues (Accent)."
+  },
+  {
+   "nom": "Arbre_banian_02",
+   "fichier": "Arbre_banian_02.glb",
+   "lod_fichier": "Arbre_banian_02_LOD1.glb",
+   "espece": "banian",
+   "graine": 2,
+   "triangles": {
+    "total": 10630,
+    "Trunk": 3326,
+    "Foliage_A": 2876,
+    "Foliage_B": 4316,
+    "Accent": 112
+   },
+   "triangles_lod1": {
+    "total": 4235,
+    "Trunk": 2026,
+    "Foliage_A": 945,
+    "Foliage_B": 1220,
+    "Accent": 44
+   },
+   "taille": [
+    35.91,
+    37.87,
+    23.01
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     30,
+     92,
+     52
+    ],
+    "Foliage_B": [
+     88,
+     160,
+     62
+    ],
+    "Accent": [
+     200,
+     90,
+     64
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Canopee plate tres large, racines aeriennes en piliers, lianes, figues (Accent)."
+  },
+  {
+   "nom": "Arbre_banian_03",
+   "fichier": "Arbre_banian_03.glb",
+   "lod_fichier": "Arbre_banian_03_LOD1.glb",
+   "espece": "banian",
+   "graine": 3,
+   "triangles": {
+    "total": 10682,
+    "Trunk": 3326,
+    "Foliage_A": 3056,
+    "Foliage_B": 4188,
+    "Accent": 112
+   },
+   "triangles_lod1": {
+    "total": 4255,
+    "Trunk": 2026,
+    "Foliage_A": 941,
+    "Foliage_B": 1244,
+    "Accent": 44
+   },
+   "taille": [
+    43.99,
+    37.82,
+    24.35
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     30,
+     92,
+     52
+    ],
+    "Foliage_B": [
+     88,
+     160,
+     62
+    ],
+    "Accent": [
+     200,
+     90,
+     64
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Canopee plate tres large, racines aeriennes en piliers, lianes, figues (Accent)."
+  },
+  {
+   "nom": "Arbre_baobab_01",
+   "fichier": "Arbre_baobab_01.glb",
+   "lod_fichier": "Arbre_baobab_01_LOD1.glb",
+   "espece": "baobab",
+   "graine": 1,
+   "triangles": {
+    "total": 6405,
+    "Trunk": 1715,
+    "Foliage_A": 1952,
+    "Foliage_B": 2628,
+    "Accent": 110
+   },
+   "triangles_lod1": {
+    "total": 2474,
+    "Trunk": 892,
+    "Foliage_A": 668,
+    "Foliage_B": 864,
+    "Accent": 50
+   },
+   "taille": [
+    26.96,
+    25.85,
+    25.06
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     124,
+     98
+    ],
+    "Foliage_A": [
+     86,
+     120,
+     50
+    ],
+    "Foliage_B": [
+     150,
+     180,
+     74
+    ],
+    "Accent": [
+     112,
+     86,
+     58
+    ]
+   },
+   "biomes": [
+    "savane",
+    "desert_rocheux",
+    "steppe",
+    "oasis"
+   ],
+   "notes": "Fut en bouteille a lobes fusionnes, branches courtes en racines, gousses pendantes (Accent)."
+  },
+  {
+   "nom": "Arbre_baobab_02",
+   "fichier": "Arbre_baobab_02.glb",
+   "lod_fichier": "Arbre_baobab_02_LOD1.glb",
+   "espece": "baobab",
+   "graine": 2,
+   "triangles": {
+    "total": 6598,
+    "Trunk": 1848,
+    "Foliage_A": 2204,
+    "Foliage_B": 2436,
+    "Accent": 110
+   },
+   "triangles_lod1": {
+    "total": 2728,
+    "Trunk": 978,
+    "Foliage_A": 776,
+    "Foliage_B": 924,
+    "Accent": 50
+   },
+   "taille": [
+    26.03,
+    29.55,
+    27.4
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     124,
+     98
+    ],
+    "Foliage_A": [
+     86,
+     120,
+     50
+    ],
+    "Foliage_B": [
+     150,
+     180,
+     74
+    ],
+    "Accent": [
+     112,
+     86,
+     58
+    ]
+   },
+   "biomes": [
+    "savane",
+    "desert_rocheux",
+    "steppe",
+    "oasis"
+   ],
+   "notes": "Fut en bouteille a lobes fusionnes, branches courtes en racines, gousses pendantes (Accent)."
+  },
+  {
+   "nom": "Arbre_baobab_03",
+   "fichier": "Arbre_baobab_03.glb",
+   "lod_fichier": "Arbre_baobab_03_LOD1.glb",
+   "espece": "baobab",
+   "graine": 3,
+   "triangles": {
+    "total": 6598,
+    "Trunk": 1848,
+    "Foliage_A": 2144,
+    "Foliage_B": 2496,
+    "Accent": 110
+   },
+   "triangles_lod1": {
+    "total": 2728,
+    "Trunk": 978,
+    "Foliage_A": 632,
+    "Foliage_B": 1068,
+    "Accent": 50
+   },
+   "taille": [
+    30.83,
+    27.12,
+    27.88
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     124,
+     98
+    ],
+    "Foliage_A": [
+     86,
+     120,
+     50
+    ],
+    "Foliage_B": [
+     150,
+     180,
+     74
+    ],
+    "Accent": [
+     112,
+     86,
+     58
+    ]
+   },
+   "biomes": [
+    "savane",
+    "desert_rocheux",
+    "steppe",
+    "oasis"
+   ],
+   "notes": "Fut en bouteille a lobes fusionnes, branches courtes en racines, gousses pendantes (Accent)."
+  },
+  {
+   "nom": "Arbre_ceiba_01",
+   "fichier": "Arbre_ceiba_01.glb",
+   "lod_fichier": "Arbre_ceiba_01_LOD1.glb",
+   "espece": "ceiba",
+   "graine": 1,
+   "triangles": {
+    "total": 7717,
+    "Trunk": 1442,
+    "Foliage_A": 2723,
+    "Foliage_B": 3352,
+    "Accent": 200
+   },
+   "triangles_lod1": {
+    "total": 2844,
+    "Trunk": 988,
+    "Foliage_A": 724,
+    "Foliage_B": 1052,
+    "Accent": 80
+   },
+   "taille": [
+    47.39,
+    48.7,
+    43.01
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     118,
+     92
+    ],
+    "Foliage_A": [
+     30,
+     100,
+     52
+    ],
+    "Foliage_B": [
+     80,
+     164,
+     66
+    ],
+    "Accent": [
+     222,
+     62,
+     92
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "archipel_tropical"
+   ],
+   "notes": "Contreforts en voiles, fut epineux, couronne en parasol tres haute, lianes, fleurs rouges (Accent)."
+  },
+  {
+   "nom": "Arbre_ceiba_02",
+   "fichier": "Arbre_ceiba_02.glb",
+   "lod_fichier": "Arbre_ceiba_02_LOD1.glb",
+   "espece": "ceiba",
+   "graine": 2,
+   "triangles": {
+    "total": 7781,
+    "Trunk": 1506,
+    "Foliage_A": 2459,
+    "Foliage_B": 3616,
+    "Accent": 200
+   },
+   "triangles_lod1": {
+    "total": 2920,
+    "Trunk": 1052,
+    "Foliage_A": 824,
+    "Foliage_B": 964,
+    "Accent": 80
+   },
+   "taille": [
+    47.33,
+    48.86,
+    45.1
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     118,
+     92
+    ],
+    "Foliage_A": [
+     30,
+     100,
+     52
+    ],
+    "Foliage_B": [
+     80,
+     164,
+     66
+    ],
+    "Accent": [
+     222,
+     62,
+     92
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "archipel_tropical"
+   ],
+   "notes": "Contreforts en voiles, fut epineux, couronne en parasol tres haute, lianes, fleurs rouges (Accent)."
+  },
+  {
+   "nom": "Arbre_ceiba_03",
+   "fichier": "Arbre_ceiba_03.glb",
+   "lod_fichier": "Arbre_ceiba_03_LOD1.glb",
+   "espece": "ceiba",
+   "graine": 3,
+   "triangles": {
+    "total": 7635,
+    "Trunk": 1412,
+    "Foliage_A": 2267,
+    "Foliage_B": 3756,
+    "Accent": 200
+   },
+   "triangles_lod1": {
+    "total": 2839,
+    "Trunk": 987,
+    "Foliage_A": 792,
+    "Foliage_B": 980,
+    "Accent": 80
+   },
+   "taille": [
+    44.21,
+    44.94,
+    42.39
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     118,
+     92
+    ],
+    "Foliage_A": [
+     30,
+     100,
+     52
+    ],
+    "Foliage_B": [
+     80,
+     164,
+     66
+    ],
+    "Accent": [
+     222,
+     62,
+     92
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "archipel_tropical"
+   ],
+   "notes": "Contreforts en voiles, fut epineux, couronne en parasol tres haute, lianes, fleurs rouges (Accent)."
+  },
+  {
+   "nom": "Arbre_lumiere_01",
+   "fichier": "Arbre_lumiere_01.glb",
+   "lod_fichier": "Arbre_lumiere_01_LOD1.glb",
+   "espece": "lumiere",
+   "graine": 1,
+   "triangles": {
+    "total": 8359,
+    "Trunk": 1833,
+    "Foliage_A": 2456,
+    "Foliage_B": 3348,
+    "Glow": 722
+   },
+   "triangles_lod1": {
+    "total": 3024,
+    "Trunk": 1068,
+    "Foliage_A": 692,
+    "Foliage_B": 994,
+    "Glow": 270
+   },
+   "taille": [
+    28.34,
+    32.35,
+    32.56
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     212,
+     206,
+     228
+    ],
+    "Foliage_A": [
+     116,
+     188,
+     172
+    ],
+    "Foliage_B": [
+     212,
+     246,
+     230
+    ],
+    "Glow": [
+     255,
+     242,
+     156
+    ]
+   },
+   "biomes": [
+    "bois_feerique",
+    "iles_flottantes",
+    "foret_champignons"
+   ],
+   "notes": "Ecorce argentee en spirale, arcs retombants, lanternes, fleurs et lucioles en Glow."
+  },
+  {
+   "nom": "Arbre_lumiere_02",
+   "fichier": "Arbre_lumiere_02.glb",
+   "lod_fichier": "Arbre_lumiere_02_LOD1.glb",
+   "espece": "lumiere",
+   "graine": 2,
+   "triangles": {
+    "total": 8367,
+    "Trunk": 1833,
+    "Foliage_A": 2532,
+    "Foliage_B": 3280,
+    "Glow": 722
+   },
+   "triangles_lod1": {
+    "total": 3032,
+    "Trunk": 1068,
+    "Foliage_A": 700,
+    "Foliage_B": 994,
+    "Glow": 270
+   },
+   "taille": [
+    34.7,
+    36.18,
+    27.91
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     212,
+     206,
+     228
+    ],
+    "Foliage_A": [
+     116,
+     188,
+     172
+    ],
+    "Foliage_B": [
+     212,
+     246,
+     230
+    ],
+    "Glow": [
+     255,
+     242,
+     156
+    ]
+   },
+   "biomes": [
+    "bois_feerique",
+    "iles_flottantes",
+    "foret_champignons"
+   ],
+   "notes": "Ecorce argentee en spirale, arcs retombants, lanternes, fleurs et lucioles en Glow."
+  },
+  {
+   "nom": "Arbre_lumiere_03",
+   "fichier": "Arbre_lumiere_03.glb",
+   "lod_fichier": "Arbre_lumiere_03_LOD1.glb",
+   "espece": "lumiere",
+   "graine": 3,
+   "triangles": {
+    "total": 8363,
+    "Trunk": 1833,
+    "Foliage_A": 2464,
+    "Foliage_B": 3344,
+    "Glow": 722
+   },
+   "triangles_lod1": {
+    "total": 3028,
+    "Trunk": 1068,
+    "Foliage_A": 676,
+    "Foliage_B": 1014,
+    "Glow": 270
+   },
+   "taille": [
+    30.74,
+    28.89,
+    29.08
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     212,
+     206,
+     228
+    ],
+    "Foliage_A": [
+     116,
+     188,
+     172
+    ],
+    "Foliage_B": [
+     212,
+     246,
+     230
+    ],
+    "Glow": [
+     255,
+     242,
+     156
+    ]
+   },
+   "biomes": [
+    "bois_feerique",
+    "iles_flottantes",
+    "foret_champignons"
+   ],
+   "notes": "Ecorce argentee en spirale, arcs retombants, lanternes, fleurs et lucioles en Glow."
+  },
+  {
+   "nom": "Arbre_petrifie_01",
+   "fichier": "Arbre_petrifie_01.glb",
+   "lod_fichier": "Arbre_petrifie_01_LOD1.glb",
+   "espece": "petrifie",
+   "graine": 1,
+   "triangles": {
+    "total": 2995,
+    "Trunk": 2239,
+    "Accent": 756
+   },
+   "triangles_lod1": {
+    "total": 1508,
+    "Trunk": 1292,
+    "Accent": 216
+   },
+   "taille": [
+    20.37,
+    18.06,
+    22.67
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     138,
+     124
+    ],
+    "Accent": [
+     236,
+     170,
+     72
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee",
+    "plateau_foudroye",
+    "terres_corrompues",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Pierre stratifiee et fissuree, cime et branches brisees, gravats, cristaux (Accent). Sans feuillage."
+  },
+  {
+   "nom": "Arbre_petrifie_02",
+   "fichier": "Arbre_petrifie_02.glb",
+   "lod_fichier": "Arbre_petrifie_02_LOD1.glb",
+   "espece": "petrifie",
+   "graine": 2,
+   "triangles": {
+    "total": 3112,
+    "Trunk": 2356,
+    "Accent": 756
+   },
+   "triangles_lod1": {
+    "total": 1589,
+    "Trunk": 1373,
+    "Accent": 216
+   },
+   "taille": [
+    19.86,
+    16.53,
+    20.53
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     138,
+     124
+    ],
+    "Accent": [
+     236,
+     170,
+     72
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee",
+    "plateau_foudroye",
+    "terres_corrompues",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Pierre stratifiee et fissuree, cime et branches brisees, gravats, cristaux (Accent). Sans feuillage."
+  },
+  {
+   "nom": "Arbre_petrifie_03",
+   "fichier": "Arbre_petrifie_03.glb",
+   "lod_fichier": "Arbre_petrifie_03_LOD1.glb",
+   "espece": "petrifie",
+   "graine": 3,
+   "triangles": {
+    "total": 3112,
+    "Trunk": 2356,
+    "Accent": 756
+   },
+   "triangles_lod1": {
+    "total": 1589,
+    "Trunk": 1373,
+    "Accent": 216
+   },
+   "taille": [
+    17.74,
+    18.29,
+    17.59
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     138,
+     124
+    ],
+    "Accent": [
+     236,
+     170,
+     72
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee",
+    "plateau_foudroye",
+    "terres_corrompues",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Pierre stratifiee et fissuree, cime et branches brisees, gravats, cristaux (Accent). Sans feuillage."
+  }
+ ]
+}

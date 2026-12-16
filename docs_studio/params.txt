@@ -1,0 +1,130 @@
+{
+  "_commentaire": "Source unique des chiffres de la phase 2. Les modules Luau de données (phases 4 à 8) reprendront ces valeurs.",
+  "xp": {
+    "minutes_niveau_1": 10.0,
+    "minutes_niveau_300": 240.0,
+    "niveau_reference": 300,
+    "plateau_apres_niveau": 300,
+    "echelle_s": 30.0,
+    "xp_par_minute_base": 40.0,
+    "xp_par_minute_par_niveau": 4.0,
+    "monstres_par_minute": 6.0,
+    "ecart_niveau": {
+      "gratuit_en_dessous": 10,
+      "malus_par_niveau": 0.1,
+      "plancher": 0.1,
+      "bonus_par_niveau": 0.05,
+      "bonus_max": 0.5
+    }
+  },
+  "stats": {
+    "noms": ["Force", "Agilite", "Intelligence", "Endurance", "Esprit", "Concentration"],
+    "plafond_part_par_stat": 0.6,
+    "affinite_classe": {"specialite": 1.0, "hybride": 0.7, "metier_en_combat": 0.6, "hors_domaine": 0.4},
+    "points_par_niveau": 3,
+    "points_depart_par_stat": 10,
+    "base_stat": 10.0,
+    "croissance_base_par_niveau": 0.05,
+    "gain_relatif_par_point": 0.0035
+  },
+  "avancements": {
+    "premier_niveau": 100,
+    "pas_niveaux": 100,
+    "bonus_depart": 0.15,
+    "bonus_pas": 0.03,
+    "bonus_max": 0.30,
+    "rotation_stats": ["Force", "Agilite", "Intelligence", "Endurance", "Esprit", "Concentration"]
+  },
+  "classes": {
+    "nombre": {"commune": 30, "rare": 20, "epique": 10, "legendaire": 3},
+    "poids_tirage": {"commune": 0.99, "rare": 0.006, "epique": 0.003, "legendaire": 0.001},
+    "tolerance_points": 0.05,
+    "joueurs_actifs_par_quete": 50,
+    "quetes_par_semaine_et_par_groupe": 1,
+    "probabilite_livre_par_quete": 0.01,
+    "duree_detention_moyenne_semaines": 52,
+    "cooldown_changement_secondes": 600,
+    "repartition_non_commun": {"rare": 0.6, "epique": 0.3, "legendaire": 0.1},
+    "bareme": {
+      "commune": {"actives": 1, "passives": 1, "bonus_stats": 0.05, "nombre_stats": 2, "debloque": 1},
+      "rare": {"actives": 2, "passives": 1, "bonus_stats": 0.10, "nombre_stats": 2, "debloque": 2},
+      "epique": {"actives": 3, "passives": 2, "bonus_stats": 0.15, "nombre_stats": 3, "debloque": 3},
+      "legendaire": {"actives": 4, "passives": 2, "bonus_stats": 0.25, "nombre_stats": 3, "debloque": 5}
+    },
+    "composition_communes": {"combat": 12, "hybride": 6, "metier": 12},
+    "nombre_maximum_livres_par_joueur": 100
+  },
+  "equipement": {
+    "poids_base": {"commun": 0.99, "rare": 0.008, "epique": 0.0019, "legendaire": 0.0001},
+    "tolerance_points": 0.05,
+    "forge_demi_saturation": 100.0,
+    "forge_gain_max": {"rare": 2.0, "epique": 5.0, "legendaire": 10.0},
+    "bonus_classe_forge": {"aucune": 0, "artisan_commune": 10, "legendaire_forge": 60},
+    "multiplicateur_stats": {"commun": 1.0, "rare": 1.15, "epique": 1.35, "legendaire": 1.7},
+    "multiplicateur_prix": {"commun": 1, "rare": 6, "epique": 30, "legendaire": 150},
+    "echec_malus_stats": 0.40,
+    "echec_perte_materiaux": 0.40,
+    "puissance_base": 20.0,
+    "puissance_croissance_par_niveau": 0.05,
+    "poids_niveau_materiaux": 2
+  },
+  "forge": {
+    "xp_coefficient_rarete": {"commun": 1, "rare": 5, "epique": 25, "legendaire": 125},
+    "xp_base": 40,
+    "xp_exposant": 1.2,
+    "echec_base": 0.30,
+    "echec_pente": 0.004,
+    "echec_min": 0.02,
+    "echec_max": 0.60,
+    "reduction_max": 0.12,
+    "poids_concentration": 0.7,
+    "poids_intelligence": 0.3,
+    "specialisation_gain_max": 0.5
+  },
+  "artisanat": {
+    "niveau_max": 100,
+    "xp_base": 40,
+    "xp_exposant": 1.2,
+    "xp_recette_base": 10,
+    "xp_recette_par_niveau": 4,
+    "trivial_gratuit": 10,
+    "trivial_baisse_par_niveau": 0.1,
+    "plafond_xp_heure_base": 600,
+    "plafond_xp_heure_par_niveau": 90,
+    "fenetre_secondes": 3600,
+    "ratio_vente_pnj": 0.4,
+    "valeur_materiau_base": 6
+  },
+  "economie": {
+    "revenu_horaire_base": 300.0,
+    "revenu_horaire_niveau_pivot": 20.0,
+    "prix_livre_commun": 300,
+    "prix_base_en_heures_de_farm": 1.5,
+    "taxe_vente": 0.12,
+    "frais_annonce": 0.025,
+    "vip_taxe_vente": 0.06,
+    "vip_frais_annonce": 0.01,
+    "vip_facturation": "mensuelle",
+    "duree_annonce_heures": 48,
+    "reattribution_complete_en_heures_de_farm": 2.0,
+    "reattribution_une_stat_en_heures_de_farm": 0.6,
+    "multiplicateur_boss_zone": 15,
+    "multiplicateur_quete_combat": 1.5
+  },
+  "maitrise": {
+    "niveau_max": 100,
+    "heures_maitrise_categorie": 40,
+    "heures_specialisation_arme": 60,
+    "heures_specialisation_craft": 50,
+    "echelle_courbe": 40,
+    "exposant_courbe": 1.2,
+    "puissance_min": 0.55,
+    "poids_maitrise": 0.4,
+    "poids_specialisation": 0.6,
+    "rapport_min_max_sur_zero": 1.6,
+    "seuils_capacites": [1, 10, 25, 45, 70, 100],
+    "seuil_passif": 30,
+    "seuil_ultime": 60,
+    "nombre_armes": 312
+  }
+}

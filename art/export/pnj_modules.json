@@ -1,0 +1,3428 @@
+{
+ "slots_fixes": {
+  "blanc": [
+   232,
+   228,
+   220
+  ],
+  "pupille": [
+   22,
+   16,
+   16
+  ],
+  "metal": [
+   158,
+   160,
+   166
+  ],
+  "bois": [
+   122,
+   86,
+   54
+  ],
+  "lin": [
+   224,
+   214,
+   190
+  ],
+  "paille": [
+   210,
+   178,
+   104
+  ],
+  "rouge": [
+   176,
+   54,
+   60
+  ],
+  "vert": [
+   86,
+   128,
+   68
+  ],
+  "bleu": [
+   60,
+   124,
+   168
+  ],
+  "flamme": [
+   255,
+   196,
+   92
+  ]
+ },
+ "slots_derives_de_la_peau": [
+  "peau_ombre",
+  "levres",
+  "bouche"
+ ],
+ "pivots": {
+  "Head": [
+   0.0,
+   0.02,
+   4.45
+  ],
+  "UpperTorso": [
+   0.0,
+   0.0,
+   3.0
+  ],
+  "LowerTorso": [
+   0.0,
+   0.0,
+   2.7
+  ],
+  "RightUpperArm": [
+   -0.655,
+   0.02,
+   4.08
+  ],
+  "RightLowerArm": [
+   -0.805,
+   0.04,
+   3.27
+  ],
+  "RightHand": [
+   -0.895,
+   -0.08,
+   2.54
+  ],
+  "RightUpperLeg": [
+   -0.235,
+   0.01,
+   2.62
+  ],
+  "RightLowerLeg": [
+   -0.27,
+   -0.01,
+   1.47
+  ],
+  "RightFoot": [
+   -0.295,
+   0.04,
+   0.3
+  ],
+  "LeftUpperArm": [
+   0.655,
+   0.02,
+   4.08
+  ],
+  "LeftLowerArm": [
+   0.805,
+   0.04,
+   3.27
+  ],
+  "LeftHand": [
+   0.895,
+   -0.08,
+   2.54
+  ],
+  "LeftUpperLeg": [
+   0.235,
+   0.01,
+   2.62
+  ],
+  "LeftLowerLeg": [
+   0.27,
+   -0.01,
+   1.47
+  ],
+  "LeftFoot": [
+   0.295,
+   0.04,
+   0.3
+  ]
+ },
+ "pieces": {
+  "faces": {
+   "f_douce": {
+    "tris": 1970,
+    "objects": [
+     "f_douce__Head__peau",
+     "f_douce__Head__blanc",
+     "f_douce__Head__yeux",
+     "f_douce__Head__pupille",
+     "f_douce__Head__cheveux",
+     "f_douce__Head__bouche",
+     "f_douce__Head__levres",
+     "f_douce__Head__peau_ombre"
+    ]
+   },
+   "f_vive": {
+    "tris": 1969,
+    "objects": [
+     "f_vive__Head__peau",
+     "f_vive__Head__blanc",
+     "f_vive__Head__yeux",
+     "f_vive__Head__pupille",
+     "f_vive__Head__cheveux",
+     "f_vive__Head__bouche",
+     "f_vive__Head__levres",
+     "f_vive__Head__peau_ombre"
+    ]
+   },
+   "f_ronde": {
+    "tris": 1970,
+    "objects": [
+     "f_ronde__Head__peau",
+     "f_ronde__Head__blanc",
+     "f_ronde__Head__yeux",
+     "f_ronde__Head__pupille",
+     "f_ronde__Head__cheveux",
+     "f_ronde__Head__bouche",
+     "f_ronde__Head__levres",
+     "f_ronde__Head__peau_ombre"
+    ]
+   },
+   "f_fiere": {
+    "tris": 1970,
+    "objects": [
+     "f_fiere__Head__peau",
+     "f_fiere__Head__blanc",
+     "f_fiere__Head__yeux",
+     "f_fiere__Head__pupille",
+     "f_fiere__Head__cheveux",
+     "f_fiere__Head__bouche",
+     "f_fiere__Head__levres",
+     "f_fiere__Head__peau_ombre"
+    ]
+   },
+   "f_reveuse": {
+    "tris": 1969,
+    "objects": [
+     "f_reveuse__Head__peau",
+     "f_reveuse__Head__blanc",
+     "f_reveuse__Head__yeux",
+     "f_reveuse__Head__pupille",
+     "f_reveuse__Head__cheveux",
+     "f_reveuse__Head__bouche",
+     "f_reveuse__Head__levres",
+     "f_reveuse__Head__peau_ombre"
+    ]
+   },
+   "f_franche": {
+    "tris": 1970,
+    "objects": [
+     "f_franche__Head__peau",
+     "f_franche__Head__blanc",
+     "f_franche__Head__yeux",
+     "f_franche__Head__pupille",
+     "f_franche__Head__cheveux",
+     "f_franche__Head__bouche",
+     "f_franche__Head__levres",
+     "f_franche__Head__peau_ombre"
+    ]
+   },
+   "f_aquiline": {
+    "tris": 1969,
+    "objects": [
+     "f_aquiline__Head__peau",
+     "f_aquiline__Head__blanc",
+     "f_aquiline__Head__yeux",
+     "f_aquiline__Head__pupille",
+     "f_aquiline__Head__cheveux",
+     "f_aquiline__Head__bouche",
+     "f_aquiline__Head__levres",
+     "f_aquiline__Head__peau_ombre"
+    ]
+   },
+   "f_large": {
+    "tris": 1969,
+    "objects": [
+     "f_large__Head__peau",
+     "f_large__Head__blanc",
+     "f_large__Head__yeux",
+     "f_large__Head__pupille",
+     "f_large__Head__cheveux",
+     "f_large__Head__bouche",
+     "f_large__Head__levres",
+     "f_large__Head__peau_ombre"
+    ]
+   },
+   "f_fine": {
+    "tris": 1969,
+    "objects": [
+     "f_fine__Head__peau",
+     "f_fine__Head__blanc",
+     "f_fine__Head__yeux",
+     "f_fine__Head__pupille",
+     "f_fine__Head__cheveux",
+     "f_fine__Head__bouche",
+     "f_fine__Head__levres",
+     "f_fine__Head__peau_ombre"
+    ]
+   },
+   "f_severe": {
+    "tris": 1970,
+    "objects": [
+     "f_severe__Head__peau",
+     "f_severe__Head__blanc",
+     "f_severe__Head__yeux",
+     "f_severe__Head__pupille",
+     "f_severe__Head__cheveux",
+     "f_severe__Head__bouche",
+     "f_severe__Head__levres",
+     "f_severe__Head__peau_ombre"
+    ]
+   },
+   "f_joviale": {
+    "tris": 1970,
+    "objects": [
+     "f_joviale__Head__peau",
+     "f_joviale__Head__blanc",
+     "f_joviale__Head__yeux",
+     "f_joviale__Head__pupille",
+     "f_joviale__Head__cheveux",
+     "f_joviale__Head__bouche",
+     "f_joviale__Head__levres",
+     "f_joviale__Head__peau_ombre"
+    ]
+   },
+   "f_mure": {
+    "tris": 1970,
+    "objects": [
+     "f_mure__Head__peau",
+     "f_mure__Head__blanc",
+     "f_mure__Head__yeux",
+     "f_mure__Head__pupille",
+     "f_mure__Head__cheveux",
+     "f_mure__Head__peau_ombre",
+     "f_mure__Head__bouche",
+     "f_mure__Head__levres"
+    ]
+   },
+   "f_doyenne": {
+    "tris": 1970,
+    "objects": [
+     "f_doyenne__Head__peau",
+     "f_doyenne__Head__blanc",
+     "f_doyenne__Head__yeux",
+     "f_doyenne__Head__pupille",
+     "f_doyenne__Head__cheveux",
+     "f_doyenne__Head__peau_ombre",
+     "f_doyenne__Head__bouche",
+     "f_doyenne__Head__levres"
+    ]
+   },
+   "f_ancienne": {
+    "tris": 1969,
+    "objects": [
+     "f_ancienne__Head__peau",
+     "f_ancienne__Head__blanc",
+     "f_ancienne__Head__yeux",
+     "f_ancienne__Head__pupille",
+     "f_ancienne__Head__cheveux",
+     "f_ancienne__Head__peau_ombre",
+     "f_ancienne__Head__bouche",
+     "f_ancienne__Head__levres"
+    ]
+   },
+   "h_jeune": {
+    "tris": 1970,
+    "objects": [
+     "h_jeune__Head__peau",
+     "h_jeune__Head__blanc",
+     "h_jeune__Head__yeux",
+     "h_jeune__Head__pupille",
+     "h_jeune__Head__cheveux",
+     "h_jeune__Head__bouche",
+     "h_jeune__Head__levres",
+     "h_jeune__Head__peau_ombre"
+    ]
+   },
+   "h_carre": {
+    "tris": 1970,
+    "objects": [
+     "h_carre__Head__peau",
+     "h_carre__Head__blanc",
+     "h_carre__Head__yeux",
+     "h_carre__Head__pupille",
+     "h_carre__Head__cheveux",
+     "h_carre__Head__bouche",
+     "h_carre__Head__levres",
+     "h_carre__Head__peau_ombre"
+    ]
+   },
+   "h_maigre": {
+    "tris": 1970,
+    "objects": [
+     "h_maigre__Head__peau",
+     "h_maigre__Head__blanc",
+     "h_maigre__Head__yeux",
+     "h_maigre__Head__pupille",
+     "h_maigre__Head__cheveux",
+     "h_maigre__Head__bouche",
+     "h_maigre__Head__levres",
+     "h_maigre__Head__peau_ombre"
+    ]
+   },
+   "h_rond": {
+    "tris": 1969,
+    "objects": [
+     "h_rond__Head__peau",
+     "h_rond__Head__blanc",
+     "h_rond__Head__yeux",
+     "h_rond__Head__pupille",
+     "h_rond__Head__cheveux",
+     "h_rond__Head__bouche",
+     "h_rond__Head__levres",
+     "h_rond__Head__peau_ombre"
+    ]
+   },
+   "h_beau": {
+    "tris": 1970,
+    "objects": [
+     "h_beau__Head__peau",
+     "h_beau__Head__blanc",
+     "h_beau__Head__yeux",
+     "h_beau__Head__pupille",
+     "h_beau__Head__cheveux",
+     "h_beau__Head__bouche",
+     "h_beau__Head__levres",
+     "h_beau__Head__peau_ombre"
+    ]
+   },
+   "h_solide": {
+    "tris": 1969,
+    "objects": [
+     "h_solide__Head__peau",
+     "h_solide__Head__blanc",
+     "h_solide__Head__yeux",
+     "h_solide__Head__pupille",
+     "h_solide__Head__cheveux",
+     "h_solide__Head__bouche",
+     "h_solide__Head__levres",
+     "h_solide__Head__peau_ombre"
+    ]
+   },
+   "h_aigle": {
+    "tris": 1970,
+    "objects": [
+     "h_aigle__Head__peau",
+     "h_aigle__Head__blanc",
+     "h_aigle__Head__yeux",
+     "h_aigle__Head__pupille",
+     "h_aigle__Head__cheveux",
+     "h_aigle__Head__bouche",
+     "h_aigle__Head__levres",
+     "h_aigle__Head__peau_ombre"
+    ]
+   },
+   "h_bonhomme": {
+    "tris": 1970,
+    "objects": [
+     "h_bonhomme__Head__peau",
+     "h_bonhomme__Head__blanc",
+     "h_bonhomme__Head__yeux",
+     "h_bonhomme__Head__pupille",
+     "h_bonhomme__Head__cheveux",
+     "h_bonhomme__Head__bouche",
+     "h_bonhomme__Head__levres",
+     "h_bonhomme__Head__peau_ombre"
+    ]
+   },
+   "h_calme": {
+    "tris": 1970,
+    "objects": [
+     "h_calme__Head__peau",
+     "h_calme__Head__blanc",
+     "h_calme__Head__yeux",
+     "h_calme__Head__pupille",
+     "h_calme__Head__cheveux",
+     "h_calme__Head__bouche",
+     "h_calme__Head__levres",
+     "h_calme__Head__peau_ombre"
+    ]
+   },
+   "h_large": {
+    "tris": 1969,
+    "objects": [
+     "h_large__Head__peau",
+     "h_large__Head__blanc",
+     "h_large__Head__yeux",
+     "h_large__Head__pupille",
+     "h_large__Head__cheveux",
+     "h_large__Head__bouche",
+     "h_large__Head__levres",
+     "h_large__Head__peau_ombre"
+    ]
+   },
+   "h_ruse": {
+    "tris": 1970,
+    "objects": [
+     "h_ruse__Head__peau",
+     "h_ruse__Head__blanc",
+     "h_ruse__Head__yeux",
+     "h_ruse__Head__pupille",
+     "h_ruse__Head__cheveux",
+     "h_ruse__Head__bouche",
+     "h_ruse__Head__levres",
+     "h_ruse__Head__peau_ombre"
+    ]
+   },
+   "h_burine": {
+    "tris": 1970,
+    "objects": [
+     "h_burine__Head__peau",
+     "h_burine__Head__blanc",
+     "h_burine__Head__yeux",
+     "h_burine__Head__pupille",
+     "h_burine__Head__cheveux",
+     "h_burine__Head__peau_ombre",
+     "h_burine__Head__bouche",
+     "h_burine__Head__levres"
+    ]
+   },
+   "h_sage": {
+    "tris": 1970,
+    "objects": [
+     "h_sage__Head__peau",
+     "h_sage__Head__blanc",
+     "h_sage__Head__yeux",
+     "h_sage__Head__pupille",
+     "h_sage__Head__cheveux",
+     "h_sage__Head__peau_ombre",
+     "h_sage__Head__bouche",
+     "h_sage__Head__levres"
+    ]
+   },
+   "h_ancien": {
+    "tris": 1969,
+    "objects": [
+     "h_ancien__Head__peau",
+     "h_ancien__Head__blanc",
+     "h_ancien__Head__yeux",
+     "h_ancien__Head__pupille",
+     "h_ancien__Head__cheveux",
+     "h_ancien__Head__peau_ombre",
+     "h_ancien__Head__bouche",
+     "h_ancien__Head__levres"
+    ]
+   }
+  },
+  "hairs": {
+   "cheveux_rase": {
+    "tris": 440,
+    "objects": [
+     "cheveux_rase__Head__cheveux"
+    ]
+   },
+   "cheveux_ras_haut": {
+    "tris": 440,
+    "objects": [
+     "cheveux_ras_haut__Head__cheveux"
+    ]
+   },
+   "cheveux_couronne": {
+    "tris": 336,
+    "objects": [
+     "cheveux_couronne__Head__cheveux"
+    ]
+   },
+   "cheveux_tonsure": {
+    "tris": 496,
+    "objects": [
+     "cheveux_tonsure__Head__cheveux"
+    ]
+   },
+   "cheveux_court": {
+    "tris": 596,
+    "objects": [
+     "cheveux_court__Head__cheveux"
+    ]
+   },
+   "cheveux_court_raie": {
+    "tris": 596,
+    "objects": [
+     "cheveux_court_raie__Head__cheveux"
+    ]
+   },
+   "cheveux_brosse": {
+    "tris": 856,
+    "objects": [
+     "cheveux_brosse__Head__cheveux"
+    ]
+   },
+   "cheveux_arriere": {
+    "tris": 440,
+    "objects": [
+     "cheveux_arriere__Head__cheveux"
+    ]
+   },
+   "cheveux_plaque": {
+    "tris": 440,
+    "objects": [
+     "cheveux_plaque__Head__cheveux"
+    ]
+   },
+   "cheveux_meche": {
+    "tris": 492,
+    "objects": [
+     "cheveux_meche__Head__cheveux"
+    ]
+   },
+   "cheveux_ebouriffe": {
+    "tris": 886,
+    "objects": [
+     "cheveux_ebouriffe__Head__cheveux"
+    ]
+   },
+   "cheveux_herisse": {
+    "tris": 824,
+    "objects": [
+     "cheveux_herisse__Head__cheveux"
+    ]
+   },
+   "cheveux_crete": {
+    "tris": 664,
+    "objects": [
+     "cheveux_crete__Head__cheveux"
+    ]
+   },
+   "cheveux_bol": {
+    "tris": 886,
+    "objects": [
+     "cheveux_bol__Head__cheveux"
+    ]
+   },
+   "cheveux_boucles_courtes": {
+    "tris": 886,
+    "objects": [
+     "cheveux_boucles_courtes__Head__cheveux"
+    ]
+   },
+   "cheveux_boucles_rondes": {
+    "tris": 885,
+    "objects": [
+     "cheveux_boucles_rondes__Head__cheveux"
+    ]
+   },
+   "cheveux_boucles_longues": {
+    "tris": 886,
+    "objects": [
+     "cheveux_boucles_longues__Head__cheveux"
+    ]
+   },
+   "cheveux_ondule_court": {
+    "tris": 596,
+    "objects": [
+     "cheveux_ondule_court__Head__cheveux"
+    ]
+   },
+   "cheveux_mi_long": {
+    "tris": 886,
+    "objects": [
+     "cheveux_mi_long__Head__cheveux"
+    ]
+   },
+   "cheveux_long_lisse": {
+    "tris": 886,
+    "objects": [
+     "cheveux_long_lisse__Head__cheveux"
+    ]
+   },
+   "cheveux_long_ondule": {
+    "tris": 885,
+    "objects": [
+     "cheveux_long_ondule__Head__cheveux"
+    ]
+   },
+   "cheveux_long_frange": {
+    "tris": 886,
+    "objects": [
+     "cheveux_long_frange__Head__cheveux"
+    ]
+   },
+   "cheveux_long_cote": {
+    "tris": 886,
+    "objects": [
+     "cheveux_long_cote__Head__cheveux"
+    ]
+   },
+   "cheveux_long_homme": {
+    "tris": 884,
+    "objects": [
+     "cheveux_long_homme__Head__cheveux"
+    ]
+   },
+   "cheveux_carre": {
+    "tris": 886,
+    "objects": [
+     "cheveux_carre__Head__cheveux"
+    ]
+   },
+   "cheveux_carre_frange": {
+    "tris": 886,
+    "objects": [
+     "cheveux_carre_frange__Head__cheveux"
+    ]
+   },
+   "cheveux_chignon_haut": {
+    "tris": 724,
+    "objects": [
+     "cheveux_chignon_haut__Head__cheveux",
+     "cheveux_chignon_haut__Head__tissu2"
+    ]
+   },
+   "cheveux_chignon_bas": {
+    "tris": 724,
+    "objects": [
+     "cheveux_chignon_bas__Head__cheveux",
+     "cheveux_chignon_bas__Head__tissu2"
+    ]
+   },
+   "cheveux_deux_chignons": {
+    "tris": 886,
+    "objects": [
+     "cheveux_deux_chignons__Head__cheveux"
+    ]
+   },
+   "cheveux_chignon_homme": {
+    "tris": 592,
+    "objects": [
+     "cheveux_chignon_homme__Head__cheveux",
+     "cheveux_chignon_homme__Head__tissu2"
+    ]
+   },
+   "cheveux_queue_haute": {
+    "tris": 658,
+    "objects": [
+     "cheveux_queue_haute__Head__cheveux",
+     "cheveux_queue_haute__Head__tissu2"
+    ]
+   },
+   "cheveux_queue_basse": {
+    "tris": 512,
+    "objects": [
+     "cheveux_queue_basse__Head__cheveux",
+     "cheveux_queue_basse__Head__tissu2"
+    ]
+   },
+   "cheveux_couettes": {
+    "tris": 820,
+    "objects": [
+     "cheveux_couettes__Head__cheveux",
+     "cheveux_couettes__Head__tissu2"
+    ]
+   },
+   "cheveux_tresse_cote": {
+    "tris": 885,
+    "objects": [
+     "cheveux_tresse_cote__Head__cheveux",
+     "cheveux_tresse_cote__Head__tissu2"
+    ]
+   },
+   "cheveux_tresse_dos": {
+    "tris": 886,
+    "objects": [
+     "cheveux_tresse_dos__Head__cheveux",
+     "cheveux_tresse_dos__Head__tissu2"
+    ]
+   },
+   "cheveux_deux_tresses": {
+    "tris": 886,
+    "objects": [
+     "cheveux_deux_tresses__Head__cheveux",
+     "cheveux_deux_tresses__Head__tissu2"
+    ]
+   },
+   "cheveux_couronne_tressee": {
+    "tris": 886,
+    "objects": [
+     "cheveux_couronne_tressee__Head__cheveux"
+    ]
+   },
+   "cheveux_demi_attache": {
+    "tris": 886,
+    "objects": [
+     "cheveux_demi_attache__Head__cheveux",
+     "cheveux_demi_attache__Head__tissu2"
+    ]
+   },
+   "cheveux_locks_longues": {
+    "tris": 860,
+    "objects": [
+     "cheveux_locks_longues__Head__cheveux"
+    ]
+   },
+   "cheveux_locks_courtes": {
+    "tris": 886,
+    "objects": [
+     "cheveux_locks_courtes__Head__cheveux"
+    ]
+   },
+   "cheveux_nattes_collees": {
+    "tris": 852,
+    "objects": [
+     "cheveux_nattes_collees__Head__cheveux",
+     "cheveux_nattes_collees__Head__tissu2"
+    ]
+   }
+  },
+  "beards": {
+   "barbe_naissante": {
+    "tris": 420,
+    "objects": [
+     "barbe_naissante__Head__cheveux"
+    ]
+   },
+   "barbe_moustache": {
+    "tris": 72,
+    "objects": [
+     "barbe_moustache__Head__cheveux"
+    ]
+   },
+   "barbe_guidon": {
+    "tris": 72,
+    "objects": [
+     "barbe_guidon__Head__cheveux"
+    ]
+   },
+   "barbe_fine": {
+    "tris": 72,
+    "objects": [
+     "barbe_fine__Head__cheveux"
+    ]
+   },
+   "barbe_tombante": {
+    "tris": 72,
+    "objects": [
+     "barbe_tombante__Head__cheveux"
+    ]
+   },
+   "barbe_mouche": {
+    "tris": 20,
+    "objects": [
+     "barbe_mouche__Head__cheveux"
+    ]
+   },
+   "barbe_bouc": {
+    "tris": 442,
+    "objects": [
+     "barbe_bouc__Head__cheveux"
+    ]
+   },
+   "barbe_bouc_pointu": {
+    "tris": 116,
+    "objects": [
+     "barbe_bouc_pointu__Head__cheveux"
+    ]
+   },
+   "barbe_collier": {
+    "tris": 128,
+    "objects": [
+     "barbe_collier__Head__cheveux"
+    ]
+   },
+   "barbe_favoris": {
+    "tris": 112,
+    "objects": [
+     "barbe_favoris__Head__cheveux"
+    ]
+   },
+   "barbe_courte": {
+    "tris": 442,
+    "objects": [
+     "barbe_courte__Head__cheveux"
+    ]
+   },
+   "barbe_fournie": {
+    "tris": 442,
+    "objects": [
+     "barbe_fournie__Head__cheveux"
+    ]
+   },
+   "barbe_longue": {
+    "tris": 442,
+    "objects": [
+     "barbe_longue__Head__cheveux"
+    ]
+   },
+   "barbe_fourchue": {
+    "tris": 442,
+    "objects": [
+     "barbe_fourchue__Head__cheveux"
+    ]
+   },
+   "barbe_tressee": {
+    "tris": 442,
+    "objects": [
+     "barbe_tressee__Head__cheveux",
+     "barbe_tressee__Head__tissu2"
+    ]
+   }
+  },
+  "outfits": {
+   "forge_h": {
+    "tris": 3532,
+    "objects": [
+     "forge_h__UpperTorso__tissu1",
+     "forge_h__UpperTorso__tissu2",
+     "forge_h__UpperTorso__cuir",
+     "forge_h__UpperTorso__metal",
+     "forge_h__LowerTorso__cuir",
+     "forge_h__LowerTorso__tissu1",
+     "forge_h__LowerTorso__tissu2",
+     "forge_h__LowerTorso__metal",
+     "forge_h__LeftUpperArm__tissu1",
+     "forge_h__LeftLowerArm__peau",
+     "forge_h__LeftLowerArm__tissu1",
+     "forge_h__LeftHand__peau",
+     "forge_h__RightUpperArm__tissu1",
+     "forge_h__RightLowerArm__peau",
+     "forge_h__RightLowerArm__tissu1",
+     "forge_h__RightHand__peau",
+     "forge_h__LeftUpperLeg__cuir",
+     "forge_h__LeftLowerLeg__cuir",
+     "forge_h__LeftLowerLeg__metal",
+     "forge_h__LeftFoot__cuir",
+     "forge_h__RightUpperLeg__cuir",
+     "forge_h__RightLowerLeg__cuir",
+     "forge_h__RightLowerLeg__metal",
+     "forge_h__RightFoot__cuir"
+    ]
+   },
+   "forge_f": {
+    "tris": 3530,
+    "objects": [
+     "forge_f__UpperTorso__tissu1",
+     "forge_f__UpperTorso__tissu2",
+     "forge_f__UpperTorso__cuir",
+     "forge_f__UpperTorso__metal",
+     "forge_f__LowerTorso__cuir",
+     "forge_f__LowerTorso__tissu1",
+     "forge_f__LowerTorso__tissu2",
+     "forge_f__LowerTorso__metal",
+     "forge_f__LeftUpperArm__tissu1",
+     "forge_f__LeftUpperArm__peau",
+     "forge_f__LeftUpperArm__tissu2",
+     "forge_f__LeftLowerArm__peau",
+     "forge_f__LeftLowerArm__cuir",
+     "forge_f__LeftHand__peau",
+     "forge_f__RightUpperArm__tissu1",
+     "forge_f__RightUpperArm__peau",
+     "forge_f__RightUpperArm__tissu2",
+     "forge_f__RightLowerArm__peau",
+     "forge_f__RightLowerArm__cuir",
+     "forge_f__RightHand__peau",
+     "forge_f__LeftUpperLeg__cuir",
+     "forge_f__LeftLowerLeg__cuir",
+     "forge_f__LeftLowerLeg__metal",
+     "forge_f__LeftFoot__cuir",
+     "forge_f__RightUpperLeg__cuir",
+     "forge_f__RightLowerLeg__cuir",
+     "forge_f__RightLowerLeg__metal",
+     "forge_f__RightFoot__cuir"
+    ]
+   },
+   "chantier_h": {
+    "tris": 3532,
+    "objects": [
+     "chantier_h__UpperTorso__tissu2",
+     "chantier_h__UpperTorso__tissu1",
+     "chantier_h__UpperTorso__metal",
+     "chantier_h__LowerTorso__cuir",
+     "chantier_h__LowerTorso__tissu2",
+     "chantier_h__LowerTorso__metal",
+     "chantier_h__LeftUpperArm__tissu2",
+     "chantier_h__LeftLowerArm__peau",
+     "chantier_h__LeftLowerArm__tissu2",
+     "chantier_h__LeftLowerArm__cuir",
+     "chantier_h__LeftHand__peau",
+     "chantier_h__RightUpperArm__tissu2",
+     "chantier_h__RightLowerArm__peau",
+     "chantier_h__RightLowerArm__tissu2",
+     "chantier_h__RightLowerArm__cuir",
+     "chantier_h__RightHand__peau",
+     "chantier_h__LeftUpperLeg__cuir",
+     "chantier_h__LeftLowerLeg__cuir",
+     "chantier_h__LeftLowerLeg__metal",
+     "chantier_h__LeftFoot__cuir",
+     "chantier_h__RightUpperLeg__cuir",
+     "chantier_h__RightLowerLeg__cuir",
+     "chantier_h__RightLowerLeg__metal",
+     "chantier_h__RightFoot__cuir"
+    ]
+   },
+   "chantier_f": {
+    "tris": 3532,
+    "objects": [
+     "chantier_f__UpperTorso__tissu2",
+     "chantier_f__UpperTorso__tissu1",
+     "chantier_f__UpperTorso__metal",
+     "chantier_f__LowerTorso__tissu1",
+     "chantier_f__LowerTorso__cuir",
+     "chantier_f__LowerTorso__tissu2",
+     "chantier_f__LowerTorso__metal",
+     "chantier_f__LeftUpperArm__tissu2",
+     "chantier_f__LeftLowerArm__peau",
+     "chantier_f__LeftLowerArm__tissu2",
+     "chantier_f__LeftLowerArm__cuir",
+     "chantier_f__LeftHand__peau",
+     "chantier_f__RightUpperArm__tissu2",
+     "chantier_f__RightLowerArm__peau",
+     "chantier_f__RightLowerArm__tissu2",
+     "chantier_f__RightLowerArm__cuir",
+     "chantier_f__RightHand__peau",
+     "chantier_f__LeftUpperLeg__tissu1",
+     "chantier_f__LeftLowerLeg__tissu1",
+     "chantier_f__LeftLowerLeg__cuir",
+     "chantier_f__LeftLowerLeg__metal",
+     "chantier_f__LeftFoot__cuir",
+     "chantier_f__RightUpperLeg__tissu1",
+     "chantier_f__RightLowerLeg__tissu1",
+     "chantier_f__RightLowerLeg__cuir",
+     "chantier_f__RightLowerLeg__metal",
+     "chantier_f__RightFoot__cuir"
+    ]
+   },
+   "atelier_h": {
+    "tris": 3533,
+    "objects": [
+     "atelier_h__UpperTorso__tissu1",
+     "atelier_h__UpperTorso__tissu2",
+     "atelier_h__UpperTorso__cuir",
+     "atelier_h__UpperTorso__metal",
+     "atelier_h__LowerTorso__tissu2",
+     "atelier_h__LowerTorso__tissu1",
+     "atelier_h__LowerTorso__cuir",
+     "atelier_h__LowerTorso__metal",
+     "atelier_h__LeftUpperArm__tissu1",
+     "atelier_h__LeftUpperArm__peau",
+     "atelier_h__LeftUpperArm__tissu2",
+     "atelier_h__LeftLowerArm__peau",
+     "atelier_h__LeftHand__peau",
+     "atelier_h__RightUpperArm__tissu1",
+     "atelier_h__RightUpperArm__peau",
+     "atelier_h__RightUpperArm__tissu2",
+     "atelier_h__RightLowerArm__peau",
+     "atelier_h__RightHand__peau",
+     "atelier_h__LeftUpperLeg__tissu2",
+     "atelier_h__LeftLowerLeg__tissu2",
+     "atelier_h__LeftLowerLeg__cuir",
+     "atelier_h__LeftLowerLeg__metal",
+     "atelier_h__LeftFoot__cuir",
+     "atelier_h__RightUpperLeg__tissu2",
+     "atelier_h__RightLowerLeg__tissu2",
+     "atelier_h__RightLowerLeg__cuir",
+     "atelier_h__RightLowerLeg__metal",
+     "atelier_h__RightFoot__cuir"
+    ]
+   },
+   "atelier_f": {
+    "tris": 3535,
+    "objects": [
+     "atelier_f__UpperTorso__tissu1",
+     "atelier_f__UpperTorso__tissu2",
+     "atelier_f__UpperTorso__lin",
+     "atelier_f__UpperTorso__cuir",
+     "atelier_f__UpperTorso__metal",
+     "atelier_f__LowerTorso__cuir",
+     "atelier_f__LowerTorso__tissu1",
+     "atelier_f__LowerTorso__tissu2",
+     "atelier_f__LowerTorso__metal",
+     "atelier_f__LeftUpperArm__tissu1",
+     "atelier_f__LeftLowerArm__peau",
+     "atelier_f__LeftLowerArm__tissu1",
+     "atelier_f__LeftHand__peau",
+     "atelier_f__RightUpperArm__tissu1",
+     "atelier_f__RightLowerArm__peau",
+     "atelier_f__RightLowerArm__tissu1",
+     "atelier_f__RightHand__peau",
+     "atelier_f__LeftUpperLeg__cuir",
+     "atelier_f__LeftLowerLeg__cuir",
+     "atelier_f__LeftLowerLeg__metal",
+     "atelier_f__LeftFoot__cuir",
+     "atelier_f__RightUpperLeg__cuir",
+     "atelier_f__RightLowerLeg__cuir",
+     "atelier_f__RightLowerLeg__metal",
+     "atelier_f__RightFoot__cuir"
+    ]
+   },
+   "contremaitre_manteau": {
+    "tris": 3536,
+    "objects": [
+     "contremaitre_manteau__UpperTorso__tissu1",
+     "contremaitre_manteau__UpperTorso__tissu2",
+     "contremaitre_manteau__UpperTorso__metal",
+     "contremaitre_manteau__LowerTorso__cuir",
+     "contremaitre_manteau__LowerTorso__tissu1",
+     "contremaitre_manteau__LowerTorso__tissu2",
+     "contremaitre_manteau__LowerTorso__metal",
+     "contremaitre_manteau__LeftUpperArm__tissu1",
+     "contremaitre_manteau__LeftLowerArm__tissu1",
+     "contremaitre_manteau__LeftLowerArm__peau",
+     "contremaitre_manteau__LeftLowerArm__tissu2",
+     "contremaitre_manteau__LeftHand__cuir",
+     "contremaitre_manteau__RightUpperArm__tissu1",
+     "contremaitre_manteau__RightLowerArm__tissu1",
+     "contremaitre_manteau__RightLowerArm__peau",
+     "contremaitre_manteau__RightLowerArm__tissu2",
+     "contremaitre_manteau__RightHand__cuir",
+     "contremaitre_manteau__LeftUpperLeg__cuir",
+     "contremaitre_manteau__LeftLowerLeg__cuir",
+     "contremaitre_manteau__LeftLowerLeg__metal",
+     "contremaitre_manteau__LeftFoot__cuir",
+     "contremaitre_manteau__RightUpperLeg__cuir",
+     "contremaitre_manteau__RightLowerLeg__cuir",
+     "contremaitre_manteau__RightLowerLeg__metal",
+     "contremaitre_manteau__RightFoot__cuir"
+    ]
+   },
+   "fournil_h": {
+    "tris": 3533,
+    "objects": [
+     "fournil_h__UpperTorso__tissu1",
+     "fournil_h__UpperTorso__tissu2",
+     "fournil_h__UpperTorso__cuir",
+     "fournil_h__UpperTorso__lin",
+     "fournil_h__UpperTorso__metal",
+     "fournil_h__LowerTorso__tissu2",
+     "fournil_h__LowerTorso__tissu1",
+     "fournil_h__LowerTorso__cuir",
+     "fournil_h__LowerTorso__metal",
+     "fournil_h__LowerTorso__lin",
+     "fournil_h__LeftUpperArm__tissu1",
+     "fournil_h__LeftLowerArm__peau",
+     "fournil_h__LeftLowerArm__tissu1",
+     "fournil_h__LeftHand__peau",
+     "fournil_h__RightUpperArm__tissu1",
+     "fournil_h__RightLowerArm__peau",
+     "fournil_h__RightLowerArm__tissu1",
+     "fournil_h__RightHand__peau",
+     "fournil_h__LeftUpperLeg__tissu2",
+     "fournil_h__LeftLowerLeg__tissu2",
+     "fournil_h__LeftLowerLeg__cuir",
+     "fournil_h__LeftLowerLeg__metal",
+     "fournil_h__LeftFoot__cuir",
+     "fournil_h__RightUpperLeg__tissu2",
+     "fournil_h__RightLowerLeg__tissu2",
+     "fournil_h__RightLowerLeg__cuir",
+     "fournil_h__RightLowerLeg__metal",
+     "fournil_h__RightFoot__cuir"
+    ]
+   },
+   "fournil_f": {
+    "tris": 3535,
+    "objects": [
+     "fournil_f__UpperTorso__tissu1",
+     "fournil_f__UpperTorso__tissu2",
+     "fournil_f__UpperTorso__lin",
+     "fournil_f__UpperTorso__cuir",
+     "fournil_f__UpperTorso__metal",
+     "fournil_f__LowerTorso__cuir",
+     "fournil_f__LowerTorso__tissu1",
+     "fournil_f__LowerTorso__tissu2",
+     "fournil_f__LowerTorso__metal",
+     "fournil_f__LowerTorso__lin",
+     "fournil_f__LeftUpperArm__tissu1",
+     "fournil_f__LeftLowerArm__peau",
+     "fournil_f__LeftLowerArm__tissu1",
+     "fournil_f__LeftHand__peau",
+     "fournil_f__RightUpperArm__tissu1",
+     "fournil_f__RightLowerArm__peau",
+     "fournil_f__RightLowerArm__tissu1",
+     "fournil_f__RightHand__peau",
+     "fournil_f__LeftUpperLeg__cuir",
+     "fournil_f__LeftLowerLeg__cuir",
+     "fournil_f__LeftLowerLeg__metal",
+     "fournil_f__LeftFoot__cuir",
+     "fournil_f__RightUpperLeg__cuir",
+     "fournil_f__RightLowerLeg__cuir",
+     "fournil_f__RightLowerLeg__metal",
+     "fournil_f__RightFoot__cuir"
+    ]
+   },
+   "comptoir_h": {
+    "tris": 3528,
+    "objects": [
+     "comptoir_h__UpperTorso__tissu2",
+     "comptoir_h__UpperTorso__tissu1",
+     "comptoir_h__UpperTorso__metal",
+     "comptoir_h__LowerTorso__cuir",
+     "comptoir_h__LowerTorso__tissu2",
+     "comptoir_h__LowerTorso__metal",
+     "comptoir_h__LowerTorso__lin",
+     "comptoir_h__LeftUpperArm__tissu2",
+     "comptoir_h__LeftLowerArm__tissu2",
+     "comptoir_h__LeftLowerArm__peau",
+     "comptoir_h__LeftHand__peau",
+     "comptoir_h__RightUpperArm__tissu2",
+     "comptoir_h__RightLowerArm__tissu2",
+     "comptoir_h__RightLowerArm__peau",
+     "comptoir_h__RightHand__peau",
+     "comptoir_h__LeftUpperLeg__cuir",
+     "comptoir_h__LeftLowerLeg__cuir",
+     "comptoir_h__LeftLowerLeg__metal",
+     "comptoir_h__LeftFoot__cuir",
+     "comptoir_h__RightUpperLeg__cuir",
+     "comptoir_h__RightLowerLeg__cuir",
+     "comptoir_h__RightLowerLeg__metal",
+     "comptoir_h__RightFoot__cuir"
+    ]
+   },
+   "comptoir_f": {
+    "tris": 3532,
+    "objects": [
+     "comptoir_f__UpperTorso__tissu1",
+     "comptoir_f__UpperTorso__tissu2",
+     "comptoir_f__UpperTorso__lin",
+     "comptoir_f__LowerTorso__cuir",
+     "comptoir_f__LowerTorso__tissu1",
+     "comptoir_f__LowerTorso__tissu2",
+     "comptoir_f__LowerTorso__metal",
+     "comptoir_f__LowerTorso__lin",
+     "comptoir_f__LeftUpperArm__tissu2",
+     "comptoir_f__LeftLowerArm__tissu2",
+     "comptoir_f__LeftLowerArm__peau",
+     "comptoir_f__LeftHand__peau",
+     "comptoir_f__RightUpperArm__tissu2",
+     "comptoir_f__RightLowerArm__tissu2",
+     "comptoir_f__RightLowerArm__peau",
+     "comptoir_f__RightHand__peau",
+     "comptoir_f__LeftUpperLeg__cuir",
+     "comptoir_f__LeftLowerLeg__cuir",
+     "comptoir_f__LeftLowerLeg__metal",
+     "comptoir_f__LeftFoot__cuir",
+     "comptoir_f__RightUpperLeg__cuir",
+     "comptoir_f__RightLowerLeg__cuir",
+     "comptoir_f__RightLowerLeg__metal",
+     "comptoir_f__RightFoot__cuir"
+    ]
+   },
+   "etal_h": {
+    "tris": 3532,
+    "objects": [
+     "etal_h__UpperTorso__tissu1",
+     "etal_h__UpperTorso__tissu2",
+     "etal_h__UpperTorso__cuir",
+     "etal_h__UpperTorso__lin",
+     "etal_h__UpperTorso__metal",
+     "etal_h__LowerTorso__cuir",
+     "etal_h__LowerTorso__tissu1",
+     "etal_h__LowerTorso__tissu2",
+     "etal_h__LowerTorso__metal",
+     "etal_h__LowerTorso__lin",
+     "etal_h__LeftUpperArm__tissu1",
+     "etal_h__LeftUpperArm__peau",
+     "etal_h__LeftUpperArm__tissu2",
+     "etal_h__LeftLowerArm__peau",
+     "etal_h__LeftHand__peau",
+     "etal_h__RightUpperArm__tissu1",
+     "etal_h__RightUpperArm__peau",
+     "etal_h__RightUpperArm__tissu2",
+     "etal_h__RightLowerArm__peau",
+     "etal_h__RightHand__peau",
+     "etal_h__LeftUpperLeg__cuir",
+     "etal_h__LeftLowerLeg__cuir",
+     "etal_h__LeftLowerLeg__metal",
+     "etal_h__LeftFoot__cuir",
+     "etal_h__RightUpperLeg__cuir",
+     "etal_h__RightLowerLeg__cuir",
+     "etal_h__RightLowerLeg__metal",
+     "etal_h__RightFoot__cuir"
+    ]
+   },
+   "etal_f": {
+    "tris": 3531,
+    "objects": [
+     "etal_f__UpperTorso__tissu1",
+     "etal_f__UpperTorso__tissu2",
+     "etal_f__UpperTorso__lin",
+     "etal_f__UpperTorso__cuir",
+     "etal_f__UpperTorso__metal",
+     "etal_f__LowerTorso__cuir",
+     "etal_f__LowerTorso__tissu1",
+     "etal_f__LowerTorso__tissu2",
+     "etal_f__LowerTorso__lin",
+     "etal_f__LeftUpperArm__tissu1",
+     "etal_f__LeftUpperArm__peau",
+     "etal_f__LeftUpperArm__tissu2",
+     "etal_f__LeftLowerArm__peau",
+     "etal_f__LeftHand__peau",
+     "etal_f__RightUpperArm__tissu1",
+     "etal_f__RightUpperArm__peau",
+     "etal_f__RightUpperArm__tissu2",
+     "etal_f__RightLowerArm__peau",
+     "etal_f__RightHand__peau",
+     "etal_f__LeftUpperLeg__cuir",
+     "etal_f__LeftLowerLeg__cuir",
+     "etal_f__LeftLowerLeg__metal",
+     "etal_f__LeftFoot__cuir",
+     "etal_f__RightUpperLeg__cuir",
+     "etal_f__RightLowerLeg__cuir",
+     "etal_f__RightLowerLeg__metal",
+     "etal_f__RightFoot__cuir"
+    ]
+   },
+   "marchand_riche_h": {
+    "tris": 3536,
+    "objects": [
+     "marchand_riche_h__UpperTorso__tissu1",
+     "marchand_riche_h__UpperTorso__tissu2",
+     "marchand_riche_h__UpperTorso__metal",
+     "marchand_riche_h__LowerTorso__cuir",
+     "marchand_riche_h__LowerTorso__tissu1",
+     "marchand_riche_h__LowerTorso__tissu2",
+     "marchand_riche_h__LowerTorso__metal",
+     "marchand_riche_h__LeftUpperArm__tissu1",
+     "marchand_riche_h__LeftLowerArm__tissu1",
+     "marchand_riche_h__LeftLowerArm__peau",
+     "marchand_riche_h__LeftLowerArm__tissu2",
+     "marchand_riche_h__LeftHand__peau",
+     "marchand_riche_h__RightUpperArm__tissu1",
+     "marchand_riche_h__RightLowerArm__tissu1",
+     "marchand_riche_h__RightLowerArm__peau",
+     "marchand_riche_h__RightLowerArm__tissu2",
+     "marchand_riche_h__RightHand__peau",
+     "marchand_riche_h__LeftUpperLeg__cuir",
+     "marchand_riche_h__LeftLowerLeg__cuir",
+     "marchand_riche_h__LeftLowerLeg__metal",
+     "marchand_riche_h__LeftFoot__cuir",
+     "marchand_riche_h__RightUpperLeg__cuir",
+     "marchand_riche_h__RightLowerLeg__cuir",
+     "marchand_riche_h__RightLowerLeg__metal",
+     "marchand_riche_h__RightFoot__cuir"
+    ]
+   },
+   "marchand_riche_f": {
+    "tris": 3538,
+    "objects": [
+     "marchand_riche_f__UpperTorso__tissu1",
+     "marchand_riche_f__UpperTorso__tissu2",
+     "marchand_riche_f__UpperTorso__lin",
+     "marchand_riche_f__UpperTorso__metal",
+     "marchand_riche_f__LowerTorso__cuir",
+     "marchand_riche_f__LowerTorso__tissu1",
+     "marchand_riche_f__LowerTorso__tissu2",
+     "marchand_riche_f__LeftUpperArm__tissu2",
+     "marchand_riche_f__LeftLowerArm__tissu2",
+     "marchand_riche_f__LeftLowerArm__peau",
+     "marchand_riche_f__LeftHand__peau",
+     "marchand_riche_f__RightUpperArm__tissu2",
+     "marchand_riche_f__RightLowerArm__tissu2",
+     "marchand_riche_f__RightLowerArm__peau",
+     "marchand_riche_f__RightHand__peau",
+     "marchand_riche_f__LeftUpperLeg__cuir",
+     "marchand_riche_f__LeftLowerLeg__cuir",
+     "marchand_riche_f__LeftLowerLeg__metal",
+     "marchand_riche_f__LeftFoot__cuir",
+     "marchand_riche_f__RightUpperLeg__cuir",
+     "marchand_riche_f__RightLowerLeg__cuir",
+     "marchand_riche_f__RightLowerLeg__metal",
+     "marchand_riche_f__RightFoot__cuir"
+    ]
+   },
+   "tailleur_h": {
+    "tris": 3536,
+    "objects": [
+     "tailleur_h__UpperTorso__tissu2",
+     "tailleur_h__UpperTorso__tissu1",
+     "tailleur_h__UpperTorso__metal",
+     "tailleur_h__LowerTorso__tissu1",
+     "tailleur_h__LowerTorso__cuir",
+     "tailleur_h__LowerTorso__tissu2",
+     "tailleur_h__LowerTorso__metal",
+     "tailleur_h__LeftUpperArm__tissu2",
+     "tailleur_h__LeftLowerArm__tissu2",
+     "tailleur_h__LeftLowerArm__peau",
+     "tailleur_h__LeftHand__peau",
+     "tailleur_h__RightUpperArm__tissu2",
+     "tailleur_h__RightLowerArm__tissu2",
+     "tailleur_h__RightLowerArm__peau",
+     "tailleur_h__RightHand__peau",
+     "tailleur_h__LeftUpperLeg__tissu1",
+     "tailleur_h__LeftLowerLeg__tissu1",
+     "tailleur_h__LeftLowerLeg__cuir",
+     "tailleur_h__LeftLowerLeg__metal",
+     "tailleur_h__LeftFoot__cuir",
+     "tailleur_h__RightUpperLeg__tissu1",
+     "tailleur_h__RightLowerLeg__tissu1",
+     "tailleur_h__RightLowerLeg__cuir",
+     "tailleur_h__RightLowerLeg__metal",
+     "tailleur_h__RightFoot__cuir"
+    ]
+   },
+   "tailleur_f": {
+    "tris": 3533,
+    "objects": [
+     "tailleur_f__UpperTorso__tissu1",
+     "tailleur_f__UpperTorso__tissu2",
+     "tailleur_f__UpperTorso__lin",
+     "tailleur_f__LowerTorso__cuir",
+     "tailleur_f__LowerTorso__tissu1",
+     "tailleur_f__LowerTorso__tissu2",
+     "tailleur_f__LowerTorso__metal",
+     "tailleur_f__LowerTorso__lin",
+     "tailleur_f__LeftUpperArm__tissu2",
+     "tailleur_f__LeftLowerArm__tissu2",
+     "tailleur_f__LeftLowerArm__peau",
+     "tailleur_f__LeftHand__peau",
+     "tailleur_f__RightUpperArm__tissu2",
+     "tailleur_f__RightLowerArm__tissu2",
+     "tailleur_f__RightLowerArm__peau",
+     "tailleur_f__RightHand__peau",
+     "tailleur_f__LeftUpperLeg__cuir",
+     "tailleur_f__LeftLowerLeg__cuir",
+     "tailleur_f__LeftLowerLeg__metal",
+     "tailleur_f__LeftFoot__cuir",
+     "tailleur_f__RightUpperLeg__cuir",
+     "tailleur_f__RightLowerLeg__cuir",
+     "tailleur_f__RightLowerLeg__metal",
+     "tailleur_f__RightFoot__cuir"
+    ]
+   },
+   "lavoir_h": {
+    "tris": 3535,
+    "objects": [
+     "lavoir_h__UpperTorso__tissu1",
+     "lavoir_h__UpperTorso__tissu2",
+     "lavoir_h__UpperTorso__cuir",
+     "lavoir_h__LowerTorso__tissu2",
+     "lavoir_h__LowerTorso__tissu1",
+     "lavoir_h__LeftUpperArm__tissu1",
+     "lavoir_h__LeftLowerArm__peau",
+     "lavoir_h__LeftLowerArm__tissu1",
+     "lavoir_h__LeftHand__peau",
+     "lavoir_h__RightUpperArm__tissu1",
+     "lavoir_h__RightLowerArm__peau",
+     "lavoir_h__RightLowerArm__tissu1",
+     "lavoir_h__RightHand__peau",
+     "lavoir_h__LeftUpperLeg__tissu2",
+     "lavoir_h__LeftLowerLeg__tissu2",
+     "lavoir_h__LeftLowerLeg__cuir",
+     "lavoir_h__LeftLowerLeg__metal",
+     "lavoir_h__LeftFoot__cuir",
+     "lavoir_h__RightUpperLeg__tissu2",
+     "lavoir_h__RightLowerLeg__tissu2",
+     "lavoir_h__RightLowerLeg__cuir",
+     "lavoir_h__RightLowerLeg__metal",
+     "lavoir_h__RightFoot__cuir"
+    ]
+   },
+   "lavoir_f": {
+    "tris": 3534,
+    "objects": [
+     "lavoir_f__UpperTorso__tissu1",
+     "lavoir_f__UpperTorso__tissu2",
+     "lavoir_f__UpperTorso__lin",
+     "lavoir_f__UpperTorso__cuir",
+     "lavoir_f__UpperTorso__metal",
+     "lavoir_f__LowerTorso__cuir",
+     "lavoir_f__LowerTorso__tissu1",
+     "lavoir_f__LowerTorso__tissu2",
+     "lavoir_f__LowerTorso__metal",
+     "lavoir_f__LowerTorso__lin",
+     "lavoir_f__LeftUpperArm__tissu1",
+     "lavoir_f__LeftLowerArm__peau",
+     "lavoir_f__LeftLowerArm__tissu1",
+     "lavoir_f__LeftHand__peau",
+     "lavoir_f__RightUpperArm__tissu1",
+     "lavoir_f__RightLowerArm__peau",
+     "lavoir_f__RightLowerArm__tissu1",
+     "lavoir_f__RightHand__peau",
+     "lavoir_f__LeftUpperLeg__cuir",
+     "lavoir_f__LeftLowerLeg__cuir",
+     "lavoir_f__LeftLowerLeg__metal",
+     "lavoir_f__LeftFoot__cuir",
+     "lavoir_f__RightUpperLeg__cuir",
+     "lavoir_f__RightLowerLeg__cuir",
+     "lavoir_f__RightLowerLeg__metal",
+     "lavoir_f__RightFoot__cuir"
+    ]
+   },
+   "simples_h": {
+    "tris": 3530,
+    "objects": [
+     "simples_h__UpperTorso__tissu1",
+     "simples_h__UpperTorso__tissu2",
+     "simples_h__LowerTorso__cuir",
+     "simples_h__LowerTorso__tissu1",
+     "simples_h__LowerTorso__tissu2",
+     "simples_h__LeftUpperArm__tissu1",
+     "simples_h__LeftLowerArm__peau",
+     "simples_h__LeftLowerArm__tissu1",
+     "simples_h__LeftHand__peau",
+     "simples_h__RightUpperArm__tissu1",
+     "simples_h__RightLowerArm__peau",
+     "simples_h__RightLowerArm__tissu1",
+     "simples_h__RightHand__peau",
+     "simples_h__LeftUpperLeg__cuir",
+     "simples_h__LeftLowerLeg__cuir",
+     "simples_h__LeftLowerLeg__metal",
+     "simples_h__LeftFoot__cuir",
+     "simples_h__RightUpperLeg__cuir",
+     "simples_h__RightLowerLeg__cuir",
+     "simples_h__RightLowerLeg__metal",
+     "simples_h__RightFoot__cuir"
+    ]
+   },
+   "simples_f": {
+    "tris": 3533,
+    "objects": [
+     "simples_f__UpperTorso__tissu1",
+     "simples_f__UpperTorso__tissu2",
+     "simples_f__UpperTorso__lin",
+     "simples_f__UpperTorso__metal",
+     "simples_f__LowerTorso__cuir",
+     "simples_f__LowerTorso__tissu1",
+     "simples_f__LowerTorso__tissu2",
+     "simples_f__LowerTorso__metal",
+     "simples_f__LowerTorso__lin",
+     "simples_f__LeftUpperArm__tissu1",
+     "simples_f__LeftLowerArm__tissu1",
+     "simples_f__LeftLowerArm__peau",
+     "simples_f__LeftLowerArm__tissu2",
+     "simples_f__LeftHand__peau",
+     "simples_f__RightUpperArm__tissu1",
+     "simples_f__RightLowerArm__tissu1",
+     "simples_f__RightLowerArm__peau",
+     "simples_f__RightLowerArm__tissu2",
+     "simples_f__RightHand__peau",
+     "simples_f__LeftUpperLeg__cuir",
+     "simples_f__LeftLowerLeg__cuir",
+     "simples_f__LeftLowerLeg__metal",
+     "simples_f__LeftFoot__cuir",
+     "simples_f__RightUpperLeg__cuir",
+     "simples_f__RightLowerLeg__cuir",
+     "simples_f__RightLowerLeg__metal",
+     "simples_f__RightFoot__cuir"
+    ]
+   },
+   "soignant": {
+    "tris": 3532,
+    "objects": [
+     "soignant__UpperTorso__tissu1",
+     "soignant__UpperTorso__tissu2",
+     "soignant__UpperTorso__metal",
+     "soignant__LowerTorso__cuir",
+     "soignant__LowerTorso__tissu1",
+     "soignant__LowerTorso__tissu2",
+     "soignant__LeftUpperArm__tissu1",
+     "soignant__LeftLowerArm__tissu1",
+     "soignant__LeftLowerArm__peau",
+     "soignant__LeftLowerArm__tissu2",
+     "soignant__LeftHand__peau",
+     "soignant__RightUpperArm__tissu1",
+     "soignant__RightLowerArm__tissu1",
+     "soignant__RightLowerArm__peau",
+     "soignant__RightLowerArm__tissu2",
+     "soignant__RightHand__peau",
+     "soignant__LeftUpperLeg__cuir",
+     "soignant__LeftLowerLeg__cuir",
+     "soignant__LeftLowerLeg__metal",
+     "soignant__LeftFoot__cuir",
+     "soignant__RightUpperLeg__cuir",
+     "soignant__RightLowerLeg__cuir",
+     "soignant__RightLowerLeg__metal",
+     "soignant__RightFoot__cuir"
+    ]
+   },
+   "alchimie_f": {
+    "tris": 3534,
+    "objects": [
+     "alchimie_f__UpperTorso__tissu1",
+     "alchimie_f__UpperTorso__tissu2",
+     "alchimie_f__LowerTorso__cuir",
+     "alchimie_f__LowerTorso__tissu1",
+     "alchimie_f__LowerTorso__tissu2",
+     "alchimie_f__LowerTorso__metal",
+     "alchimie_f__LowerTorso__lin",
+     "alchimie_f__LeftUpperArm__tissu1",
+     "alchimie_f__LeftLowerArm__tissu1",
+     "alchimie_f__LeftLowerArm__peau",
+     "alchimie_f__LeftLowerArm__tissu2",
+     "alchimie_f__LeftLowerArm__cuir",
+     "alchimie_f__LeftHand__peau",
+     "alchimie_f__RightUpperArm__tissu1",
+     "alchimie_f__RightLowerArm__tissu1",
+     "alchimie_f__RightLowerArm__peau",
+     "alchimie_f__RightLowerArm__tissu2",
+     "alchimie_f__RightLowerArm__cuir",
+     "alchimie_f__RightHand__peau",
+     "alchimie_f__LeftUpperLeg__cuir",
+     "alchimie_f__LeftLowerLeg__cuir",
+     "alchimie_f__LeftLowerLeg__metal",
+     "alchimie_f__LeftFoot__cuir",
+     "alchimie_f__RightUpperLeg__cuir",
+     "alchimie_f__RightLowerLeg__cuir",
+     "alchimie_f__RightLowerLeg__metal",
+     "alchimie_f__RightFoot__cuir"
+    ]
+   },
+   "lettre_h": {
+    "tris": 3529,
+    "objects": [
+     "lettre_h__UpperTorso__tissu1",
+     "lettre_h__UpperTorso__tissu2",
+     "lettre_h__UpperTorso__metal",
+     "lettre_h__LowerTorso__cuir",
+     "lettre_h__LowerTorso__tissu1",
+     "lettre_h__LowerTorso__tissu2",
+     "lettre_h__LowerTorso__metal",
+     "lettre_h__LeftUpperArm__tissu1",
+     "lettre_h__LeftLowerArm__tissu1",
+     "lettre_h__LeftLowerArm__peau",
+     "lettre_h__LeftLowerArm__tissu2",
+     "lettre_h__LeftHand__peau",
+     "lettre_h__RightUpperArm__tissu1",
+     "lettre_h__RightLowerArm__tissu1",
+     "lettre_h__RightLowerArm__peau",
+     "lettre_h__RightLowerArm__tissu2",
+     "lettre_h__RightHand__peau",
+     "lettre_h__LeftUpperLeg__cuir",
+     "lettre_h__LeftLowerLeg__cuir",
+     "lettre_h__LeftLowerLeg__metal",
+     "lettre_h__LeftFoot__cuir",
+     "lettre_h__RightUpperLeg__cuir",
+     "lettre_h__RightLowerLeg__cuir",
+     "lettre_h__RightLowerLeg__metal",
+     "lettre_h__RightFoot__cuir"
+    ]
+   },
+   "lettre_f": {
+    "tris": 3532,
+    "objects": [
+     "lettre_f__UpperTorso__tissu1",
+     "lettre_f__UpperTorso__tissu2",
+     "lettre_f__UpperTorso__metal",
+     "lettre_f__LowerTorso__cuir",
+     "lettre_f__LowerTorso__tissu1",
+     "lettre_f__LowerTorso__tissu2",
+     "lettre_f__LeftUpperArm__tissu1",
+     "lettre_f__LeftLowerArm__tissu1",
+     "lettre_f__LeftLowerArm__peau",
+     "lettre_f__LeftLowerArm__tissu2",
+     "lettre_f__LeftHand__peau",
+     "lettre_f__RightUpperArm__tissu1",
+     "lettre_f__RightLowerArm__tissu1",
+     "lettre_f__RightLowerArm__peau",
+     "lettre_f__RightLowerArm__tissu2",
+     "lettre_f__RightHand__peau",
+     "lettre_f__LeftUpperLeg__cuir",
+     "lettre_f__LeftLowerLeg__cuir",
+     "lettre_f__LeftLowerLeg__metal",
+     "lettre_f__LeftFoot__cuir",
+     "lettre_f__RightUpperLeg__cuir",
+     "lettre_f__RightLowerLeg__cuir",
+     "lettre_f__RightLowerLeg__metal",
+     "lettre_f__RightFoot__cuir"
+    ]
+   },
+   "erudit": {
+    "tris": 3533,
+    "objects": [
+     "erudit__UpperTorso__tissu1",
+     "erudit__UpperTorso__tissu2",
+     "erudit__UpperTorso__metal",
+     "erudit__LowerTorso__cuir",
+     "erudit__LowerTorso__tissu1",
+     "erudit__LowerTorso__tissu2",
+     "erudit__LowerTorso__metal",
+     "erudit__LeftUpperArm__tissu1",
+     "erudit__LeftLowerArm__tissu1",
+     "erudit__LeftLowerArm__peau",
+     "erudit__LeftLowerArm__tissu2",
+     "erudit__LeftHand__peau",
+     "erudit__RightUpperArm__tissu1",
+     "erudit__RightLowerArm__tissu1",
+     "erudit__RightLowerArm__peau",
+     "erudit__RightLowerArm__tissu2",
+     "erudit__RightHand__peau",
+     "erudit__LeftUpperLeg__cuir",
+     "erudit__LeftLowerLeg__cuir",
+     "erudit__LeftLowerLeg__metal",
+     "erudit__LeftFoot__cuir",
+     "erudit__RightUpperLeg__cuir",
+     "erudit__RightLowerLeg__cuir",
+     "erudit__RightLowerLeg__metal",
+     "erudit__RightFoot__cuir"
+    ]
+   },
+   "conteur_h": {
+    "tris": 3531,
+    "objects": [
+     "conteur_h__UpperTorso__tissu1",
+     "conteur_h__UpperTorso__tissu2",
+     "conteur_h__UpperTorso__metal",
+     "conteur_h__LowerTorso__tissu2",
+     "conteur_h__LowerTorso__tissu1",
+     "conteur_h__LeftUpperArm__tissu1",
+     "conteur_h__LeftLowerArm__tissu1",
+     "conteur_h__LeftLowerArm__peau",
+     "conteur_h__LeftLowerArm__tissu2",
+     "conteur_h__LeftHand__peau",
+     "conteur_h__RightUpperArm__tissu1",
+     "conteur_h__RightLowerArm__tissu1",
+     "conteur_h__RightLowerArm__peau",
+     "conteur_h__RightLowerArm__tissu2",
+     "conteur_h__RightHand__peau",
+     "conteur_h__LeftUpperLeg__tissu2",
+     "conteur_h__LeftLowerLeg__tissu2",
+     "conteur_h__LeftLowerLeg__cuir",
+     "conteur_h__LeftLowerLeg__metal",
+     "conteur_h__LeftFoot__cuir",
+     "conteur_h__RightUpperLeg__tissu2",
+     "conteur_h__RightLowerLeg__tissu2",
+     "conteur_h__RightLowerLeg__cuir",
+     "conteur_h__RightLowerLeg__metal",
+     "conteur_h__RightFoot__cuir"
+    ]
+   },
+   "crieur_f": {
+    "tris": 3532,
+    "objects": [
+     "crieur_f__UpperTorso__tissu1",
+     "crieur_f__UpperTorso__tissu2",
+     "crieur_f__UpperTorso__metal",
+     "crieur_f__LowerTorso__tissu2",
+     "crieur_f__LowerTorso__tissu1",
+     "crieur_f__LowerTorso__cuir",
+     "crieur_f__LowerTorso__metal",
+     "crieur_f__LeftUpperArm__tissu1",
+     "crieur_f__LeftLowerArm__tissu1",
+     "crieur_f__LeftLowerArm__peau",
+     "crieur_f__LeftLowerArm__tissu2",
+     "crieur_f__LeftHand__peau",
+     "crieur_f__RightUpperArm__tissu1",
+     "crieur_f__RightLowerArm__tissu1",
+     "crieur_f__RightLowerArm__peau",
+     "crieur_f__RightLowerArm__tissu2",
+     "crieur_f__RightHand__peau",
+     "crieur_f__LeftUpperLeg__tissu2",
+     "crieur_f__LeftLowerLeg__tissu2",
+     "crieur_f__LeftLowerLeg__cuir",
+     "crieur_f__LeftLowerLeg__metal",
+     "crieur_f__LeftFoot__cuir",
+     "crieur_f__RightUpperLeg__tissu2",
+     "crieur_f__RightLowerLeg__tissu2",
+     "crieur_f__RightLowerLeg__cuir",
+     "crieur_f__RightLowerLeg__metal",
+     "crieur_f__RightFoot__cuir"
+    ]
+   },
+   "crieur_h": {
+    "tris": 3532,
+    "objects": [
+     "crieur_h__UpperTorso__tissu1",
+     "crieur_h__UpperTorso__tissu2",
+     "crieur_h__UpperTorso__metal",
+     "crieur_h__LowerTorso__tissu2",
+     "crieur_h__LowerTorso__tissu1",
+     "crieur_h__LowerTorso__cuir",
+     "crieur_h__LowerTorso__metal",
+     "crieur_h__LeftUpperArm__tissu1",
+     "crieur_h__LeftLowerArm__tissu1",
+     "crieur_h__LeftLowerArm__peau",
+     "crieur_h__LeftLowerArm__tissu2",
+     "crieur_h__LeftHand__peau",
+     "crieur_h__RightUpperArm__tissu1",
+     "crieur_h__RightLowerArm__tissu1",
+     "crieur_h__RightLowerArm__peau",
+     "crieur_h__RightLowerArm__tissu2",
+     "crieur_h__RightHand__peau",
+     "crieur_h__LeftUpperLeg__tissu2",
+     "crieur_h__LeftLowerLeg__tissu2",
+     "crieur_h__LeftLowerLeg__cuir",
+     "crieur_h__LeftLowerLeg__metal",
+     "crieur_h__LeftFoot__cuir",
+     "crieur_h__RightUpperLeg__tissu2",
+     "crieur_h__RightLowerLeg__tissu2",
+     "crieur_h__RightLowerLeg__cuir",
+     "crieur_h__RightLowerLeg__metal",
+     "crieur_h__RightFoot__cuir"
+    ]
+   },
+   "berger_h": {
+    "tris": 3532,
+    "objects": [
+     "berger_h__UpperTorso__tissu1",
+     "berger_h__UpperTorso__tissu2",
+     "berger_h__UpperTorso__cuir",
+     "berger_h__UpperTorso__metal",
+     "berger_h__LowerTorso__cuir",
+     "berger_h__LowerTorso__tissu1",
+     "berger_h__LowerTorso__tissu2",
+     "berger_h__LowerTorso__metal",
+     "berger_h__LeftUpperArm__tissu1",
+     "berger_h__LeftLowerArm__tissu1",
+     "berger_h__LeftLowerArm__peau",
+     "berger_h__LeftLowerArm__tissu2",
+     "berger_h__LeftHand__peau",
+     "berger_h__RightUpperArm__tissu1",
+     "berger_h__RightLowerArm__tissu1",
+     "berger_h__RightLowerArm__peau",
+     "berger_h__RightLowerArm__tissu2",
+     "berger_h__RightHand__peau",
+     "berger_h__LeftUpperLeg__cuir",
+     "berger_h__LeftLowerLeg__cuir",
+     "berger_h__LeftLowerLeg__metal",
+     "berger_h__LeftFoot__cuir",
+     "berger_h__RightUpperLeg__cuir",
+     "berger_h__RightLowerLeg__cuir",
+     "berger_h__RightLowerLeg__metal",
+     "berger_h__RightFoot__cuir"
+    ]
+   },
+   "berger_f": {
+    "tris": 3536,
+    "objects": [
+     "berger_f__UpperTorso__tissu1",
+     "berger_f__UpperTorso__tissu2",
+     "berger_f__UpperTorso__lin",
+     "berger_f__UpperTorso__metal",
+     "berger_f__LowerTorso__cuir",
+     "berger_f__LowerTorso__tissu1",
+     "berger_f__LowerTorso__tissu2",
+     "berger_f__LowerTorso__metal",
+     "berger_f__LeftUpperArm__tissu1",
+     "berger_f__LeftLowerArm__tissu1",
+     "berger_f__LeftLowerArm__peau",
+     "berger_f__LeftLowerArm__tissu2",
+     "berger_f__LeftHand__peau",
+     "berger_f__RightUpperArm__tissu1",
+     "berger_f__RightLowerArm__tissu1",
+     "berger_f__RightLowerArm__peau",
+     "berger_f__RightLowerArm__tissu2",
+     "berger_f__RightHand__peau",
+     "berger_f__LeftUpperLeg__cuir",
+     "berger_f__LeftLowerLeg__cuir",
+     "berger_f__LeftLowerLeg__metal",
+     "berger_f__LeftFoot__cuir",
+     "berger_f__RightUpperLeg__cuir",
+     "berger_f__RightLowerLeg__cuir",
+     "berger_f__RightLowerLeg__metal",
+     "berger_f__RightFoot__cuir"
+    ]
+   },
+   "potager_h": {
+    "tris": 3530,
+    "objects": [
+     "potager_h__UpperTorso__tissu2",
+     "potager_h__UpperTorso__tissu1",
+     "potager_h__UpperTorso__metal",
+     "potager_h__LowerTorso__tissu1",
+     "potager_h__LowerTorso__cuir",
+     "potager_h__LowerTorso__tissu2",
+     "potager_h__LowerTorso__metal",
+     "potager_h__LeftUpperArm__tissu2",
+     "potager_h__LeftLowerArm__peau",
+     "potager_h__LeftLowerArm__tissu2",
+     "potager_h__LeftHand__peau",
+     "potager_h__RightUpperArm__tissu2",
+     "potager_h__RightLowerArm__peau",
+     "potager_h__RightLowerArm__tissu2",
+     "potager_h__RightHand__peau",
+     "potager_h__LeftUpperLeg__tissu1",
+     "potager_h__LeftLowerLeg__tissu1",
+     "potager_h__LeftLowerLeg__cuir",
+     "potager_h__LeftLowerLeg__metal",
+     "potager_h__LeftFoot__cuir",
+     "potager_h__RightUpperLeg__tissu1",
+     "potager_h__RightLowerLeg__tissu1",
+     "potager_h__RightLowerLeg__cuir",
+     "potager_h__RightLowerLeg__metal",
+     "potager_h__RightFoot__cuir"
+    ]
+   },
+   "potager_f": {
+    "tris": 3533,
+    "objects": [
+     "potager_f__UpperTorso__tissu1",
+     "potager_f__UpperTorso__tissu2",
+     "potager_f__UpperTorso__lin",
+     "potager_f__UpperTorso__cuir",
+     "potager_f__UpperTorso__metal",
+     "potager_f__LowerTorso__cuir",
+     "potager_f__LowerTorso__tissu1",
+     "potager_f__LowerTorso__tissu2",
+     "potager_f__LowerTorso__metal",
+     "potager_f__LowerTorso__lin",
+     "potager_f__LeftUpperArm__tissu1",
+     "potager_f__LeftLowerArm__peau",
+     "potager_f__LeftLowerArm__tissu1",
+     "potager_f__LeftHand__peau",
+     "potager_f__RightUpperArm__tissu1",
+     "potager_f__RightLowerArm__peau",
+     "potager_f__RightLowerArm__tissu1",
+     "potager_f__RightHand__peau",
+     "potager_f__LeftUpperLeg__cuir",
+     "potager_f__LeftLowerLeg__cuir",
+     "potager_f__LeftLowerLeg__metal",
+     "potager_f__LeftFoot__cuir",
+     "potager_f__RightUpperLeg__cuir",
+     "potager_f__RightLowerLeg__cuir",
+     "potager_f__RightLowerLeg__metal",
+     "potager_f__RightFoot__cuir"
+    ]
+   },
+   "ecurie_f": {
+    "tris": 3534,
+    "objects": [
+     "ecurie_f__UpperTorso__tissu2",
+     "ecurie_f__UpperTorso__tissu1",
+     "ecurie_f__UpperTorso__metal",
+     "ecurie_f__LowerTorso__cuir",
+     "ecurie_f__LowerTorso__tissu2",
+     "ecurie_f__LowerTorso__metal",
+     "ecurie_f__LeftUpperArm__tissu2",
+     "ecurie_f__LeftLowerArm__tissu2",
+     "ecurie_f__LeftLowerArm__peau",
+     "ecurie_f__LeftLowerArm__cuir",
+     "ecurie_f__LeftHand__cuir",
+     "ecurie_f__RightUpperArm__tissu2",
+     "ecurie_f__RightLowerArm__tissu2",
+     "ecurie_f__RightLowerArm__peau",
+     "ecurie_f__RightLowerArm__cuir",
+     "ecurie_f__RightHand__cuir",
+     "ecurie_f__LeftUpperLeg__cuir",
+     "ecurie_f__LeftLowerLeg__cuir",
+     "ecurie_f__LeftLowerLeg__metal",
+     "ecurie_f__LeftFoot__cuir",
+     "ecurie_f__RightUpperLeg__cuir",
+     "ecurie_f__RightLowerLeg__cuir",
+     "ecurie_f__RightLowerLeg__metal",
+     "ecurie_f__RightFoot__cuir"
+    ]
+   },
+   "pecheur_h": {
+    "tris": 3531,
+    "objects": [
+     "pecheur_h__UpperTorso__tissu1",
+     "pecheur_h__UpperTorso__tissu2",
+     "pecheur_h__UpperTorso__cuir",
+     "pecheur_h__LowerTorso__tissu2",
+     "pecheur_h__LowerTorso__tissu1",
+     "pecheur_h__LowerTorso__cuir",
+     "pecheur_h__LowerTorso__metal",
+     "pecheur_h__LeftUpperArm__tissu1",
+     "pecheur_h__LeftLowerArm__peau",
+     "pecheur_h__LeftLowerArm__tissu1",
+     "pecheur_h__LeftHand__peau",
+     "pecheur_h__RightUpperArm__tissu1",
+     "pecheur_h__RightLowerArm__peau",
+     "pecheur_h__RightLowerArm__tissu1",
+     "pecheur_h__RightHand__peau",
+     "pecheur_h__LeftUpperLeg__tissu2",
+     "pecheur_h__LeftLowerLeg__tissu2",
+     "pecheur_h__LeftLowerLeg__cuir",
+     "pecheur_h__LeftLowerLeg__metal",
+     "pecheur_h__LeftFoot__cuir",
+     "pecheur_h__RightUpperLeg__tissu2",
+     "pecheur_h__RightLowerLeg__tissu2",
+     "pecheur_h__RightLowerLeg__cuir",
+     "pecheur_h__RightLowerLeg__metal",
+     "pecheur_h__RightFoot__cuir"
+    ]
+   },
+   "pecheur_f": {
+    "tris": 3531,
+    "objects": [
+     "pecheur_f__UpperTorso__tissu1",
+     "pecheur_f__UpperTorso__tissu2",
+     "pecheur_f__UpperTorso__cuir",
+     "pecheur_f__LowerTorso__tissu2",
+     "pecheur_f__LowerTorso__tissu1",
+     "pecheur_f__LowerTorso__cuir",
+     "pecheur_f__LowerTorso__metal",
+     "pecheur_f__LeftUpperArm__tissu1",
+     "pecheur_f__LeftLowerArm__peau",
+     "pecheur_f__LeftLowerArm__tissu1",
+     "pecheur_f__LeftLowerArm__cuir",
+     "pecheur_f__LeftHand__peau",
+     "pecheur_f__RightUpperArm__tissu1",
+     "pecheur_f__RightLowerArm__peau",
+     "pecheur_f__RightLowerArm__tissu1",
+     "pecheur_f__RightLowerArm__cuir",
+     "pecheur_f__RightHand__peau",
+     "pecheur_f__LeftUpperLeg__tissu2",
+     "pecheur_f__LeftLowerLeg__tissu2",
+     "pecheur_f__LeftLowerLeg__cuir",
+     "pecheur_f__LeftLowerLeg__metal",
+     "pecheur_f__LeftFoot__cuir",
+     "pecheur_f__RightUpperLeg__tissu2",
+     "pecheur_f__RightLowerLeg__tissu2",
+     "pecheur_f__RightLowerLeg__cuir",
+     "pecheur_f__RightLowerLeg__metal",
+     "pecheur_f__RightFoot__cuir"
+    ]
+   },
+   "chasse_h": {
+    "tris": 3531,
+    "objects": [
+     "chasse_h__UpperTorso__tissu1",
+     "chasse_h__UpperTorso__tissu2",
+     "chasse_h__UpperTorso__cuir",
+     "chasse_h__UpperTorso__metal",
+     "chasse_h__LowerTorso__cuir",
+     "chasse_h__LowerTorso__tissu1",
+     "chasse_h__LowerTorso__tissu2",
+     "chasse_h__LowerTorso__metal",
+     "chasse_h__LeftUpperArm__tissu1",
+     "chasse_h__LeftLowerArm__tissu1",
+     "chasse_h__LeftLowerArm__peau",
+     "chasse_h__LeftLowerArm__tissu2",
+     "chasse_h__LeftLowerArm__cuir",
+     "chasse_h__LeftHand__cuir",
+     "chasse_h__RightUpperArm__tissu1",
+     "chasse_h__RightLowerArm__tissu1",
+     "chasse_h__RightLowerArm__peau",
+     "chasse_h__RightLowerArm__tissu2",
+     "chasse_h__RightLowerArm__cuir",
+     "chasse_h__RightHand__cuir",
+     "chasse_h__LeftUpperLeg__cuir",
+     "chasse_h__LeftLowerLeg__cuir",
+     "chasse_h__LeftLowerLeg__metal",
+     "chasse_h__LeftFoot__cuir",
+     "chasse_h__RightUpperLeg__cuir",
+     "chasse_h__RightLowerLeg__cuir",
+     "chasse_h__RightLowerLeg__metal",
+     "chasse_h__RightFoot__cuir"
+    ]
+   },
+   "chasse_f": {
+    "tris": 3531,
+    "objects": [
+     "chasse_f__UpperTorso__tissu1",
+     "chasse_f__UpperTorso__tissu2",
+     "chasse_f__UpperTorso__cuir",
+     "chasse_f__UpperTorso__metal",
+     "chasse_f__LowerTorso__cuir",
+     "chasse_f__LowerTorso__tissu1",
+     "chasse_f__LowerTorso__tissu2",
+     "chasse_f__LowerTorso__metal",
+     "chasse_f__LeftUpperArm__tissu1",
+     "chasse_f__LeftLowerArm__tissu1",
+     "chasse_f__LeftLowerArm__peau",
+     "chasse_f__LeftLowerArm__tissu2",
+     "chasse_f__LeftLowerArm__cuir",
+     "chasse_f__LeftHand__cuir",
+     "chasse_f__RightUpperArm__tissu1",
+     "chasse_f__RightLowerArm__tissu1",
+     "chasse_f__RightLowerArm__peau",
+     "chasse_f__RightLowerArm__tissu2",
+     "chasse_f__RightLowerArm__cuir",
+     "chasse_f__RightHand__cuir",
+     "chasse_f__LeftUpperLeg__cuir",
+     "chasse_f__LeftLowerLeg__cuir",
+     "chasse_f__LeftLowerLeg__metal",
+     "chasse_f__LeftFoot__cuir",
+     "chasse_f__RightUpperLeg__cuir",
+     "chasse_f__RightLowerLeg__cuir",
+     "chasse_f__RightLowerLeg__metal",
+     "chasse_f__RightFoot__cuir"
+    ]
+   },
+   "peaux": {
+    "tris": 3530,
+    "objects": [
+     "peaux__UpperTorso__tissu1",
+     "peaux__UpperTorso__tissu2",
+     "peaux__UpperTorso__cuir",
+     "peaux__UpperTorso__lin",
+     "peaux__LowerTorso__cuir",
+     "peaux__LowerTorso__tissu1",
+     "peaux__LowerTorso__tissu2",
+     "peaux__LowerTorso__metal",
+     "peaux__LowerTorso__lin",
+     "peaux__LeftUpperArm__tissu1",
+     "peaux__LeftLowerArm__tissu1",
+     "peaux__LeftLowerArm__peau",
+     "peaux__LeftLowerArm__tissu2",
+     "peaux__LeftLowerArm__cuir",
+     "peaux__LeftLowerArm__lin",
+     "peaux__LeftHand__cuir",
+     "peaux__RightUpperArm__tissu1",
+     "peaux__RightLowerArm__tissu1",
+     "peaux__RightLowerArm__peau",
+     "peaux__RightLowerArm__tissu2",
+     "peaux__RightLowerArm__cuir",
+     "peaux__RightLowerArm__lin",
+     "peaux__RightHand__cuir",
+     "peaux__LeftUpperLeg__cuir",
+     "peaux__LeftLowerLeg__cuir",
+     "peaux__LeftLowerLeg__metal",
+     "peaux__LeftFoot__cuir",
+     "peaux__RightUpperLeg__cuir",
+     "peaux__RightLowerLeg__cuir",
+     "peaux__RightLowerLeg__metal",
+     "peaux__RightFoot__cuir"
+    ]
+   },
+   "route_h": {
+    "tris": 3530,
+    "objects": [
+     "route_h__UpperTorso__tissu2",
+     "route_h__UpperTorso__tissu1",
+     "route_h__UpperTorso__metal",
+     "route_h__LowerTorso__cuir",
+     "route_h__LowerTorso__tissu2",
+     "route_h__LowerTorso__metal",
+     "route_h__LeftUpperArm__tissu2",
+     "route_h__LeftLowerArm__tissu2",
+     "route_h__LeftLowerArm__peau",
+     "route_h__LeftLowerArm__cuir",
+     "route_h__LeftHand__peau",
+     "route_h__RightUpperArm__tissu2",
+     "route_h__RightLowerArm__tissu2",
+     "route_h__RightLowerArm__peau",
+     "route_h__RightLowerArm__cuir",
+     "route_h__RightHand__peau",
+     "route_h__LeftUpperLeg__cuir",
+     "route_h__LeftLowerLeg__cuir",
+     "route_h__LeftLowerLeg__metal",
+     "route_h__LeftFoot__cuir",
+     "route_h__RightUpperLeg__cuir",
+     "route_h__RightLowerLeg__cuir",
+     "route_h__RightLowerLeg__metal",
+     "route_h__RightFoot__cuir"
+    ]
+   },
+   "route_f": {
+    "tris": 3537,
+    "objects": [
+     "route_f__UpperTorso__tissu1",
+     "route_f__UpperTorso__tissu2",
+     "route_f__UpperTorso__cuir",
+     "route_f__UpperTorso__metal",
+     "route_f__LowerTorso__cuir",
+     "route_f__LowerTorso__tissu1",
+     "route_f__LowerTorso__tissu2",
+     "route_f__LowerTorso__metal",
+     "route_f__LeftUpperArm__tissu1",
+     "route_f__LeftLowerArm__tissu1",
+     "route_f__LeftLowerArm__peau",
+     "route_f__LeftLowerArm__tissu2",
+     "route_f__LeftHand__peau",
+     "route_f__RightUpperArm__tissu1",
+     "route_f__RightLowerArm__tissu1",
+     "route_f__RightLowerArm__peau",
+     "route_f__RightLowerArm__tissu2",
+     "route_f__RightHand__peau",
+     "route_f__LeftUpperLeg__cuir",
+     "route_f__LeftLowerLeg__cuir",
+     "route_f__LeftLowerLeg__metal",
+     "route_f__LeftFoot__cuir",
+     "route_f__RightUpperLeg__cuir",
+     "route_f__RightLowerLeg__cuir",
+     "route_f__RightLowerLeg__metal",
+     "route_f__RightFoot__cuir"
+    ]
+   },
+   "caravane": {
+    "tris": 3531,
+    "objects": [
+     "caravane__UpperTorso__tissu1",
+     "caravane__UpperTorso__tissu2",
+     "caravane__LowerTorso__cuir",
+     "caravane__LowerTorso__tissu1",
+     "caravane__LowerTorso__tissu2",
+     "caravane__LeftUpperArm__tissu1",
+     "caravane__LeftLowerArm__tissu1",
+     "caravane__LeftLowerArm__peau",
+     "caravane__LeftLowerArm__tissu2",
+     "caravane__LeftHand__peau",
+     "caravane__RightUpperArm__tissu1",
+     "caravane__RightLowerArm__tissu1",
+     "caravane__RightLowerArm__peau",
+     "caravane__RightLowerArm__tissu2",
+     "caravane__RightHand__peau",
+     "caravane__LeftUpperLeg__cuir",
+     "caravane__LeftLowerLeg__cuir",
+     "caravane__LeftLowerLeg__metal",
+     "caravane__LeftFoot__cuir",
+     "caravane__RightUpperLeg__cuir",
+     "caravane__RightLowerLeg__cuir",
+     "caravane__RightLowerLeg__metal",
+     "caravane__RightFoot__cuir"
+    ]
+   },
+   "garde_h": {
+    "tris": 3530,
+    "objects": [
+     "garde_h__UpperTorso__tissu2",
+     "garde_h__UpperTorso__metal",
+     "garde_h__UpperTorso__tissu1",
+     "garde_h__LowerTorso__cuir",
+     "garde_h__LowerTorso__tissu1",
+     "garde_h__LowerTorso__tissu2",
+     "garde_h__LowerTorso__metal",
+     "garde_h__LeftUpperArm__tissu1",
+     "garde_h__LeftUpperArm__metal",
+     "garde_h__LeftLowerArm__tissu1",
+     "garde_h__LeftLowerArm__peau",
+     "garde_h__LeftLowerArm__tissu2",
+     "garde_h__LeftLowerArm__metal",
+     "garde_h__LeftHand__cuir",
+     "garde_h__RightUpperArm__tissu1",
+     "garde_h__RightUpperArm__metal",
+     "garde_h__RightLowerArm__tissu1",
+     "garde_h__RightLowerArm__peau",
+     "garde_h__RightLowerArm__tissu2",
+     "garde_h__RightLowerArm__metal",
+     "garde_h__RightHand__cuir",
+     "garde_h__LeftUpperLeg__cuir",
+     "garde_h__LeftLowerLeg__cuir",
+     "garde_h__LeftLowerLeg__metal",
+     "garde_h__LeftFoot__cuir",
+     "garde_h__RightUpperLeg__cuir",
+     "garde_h__RightLowerLeg__cuir",
+     "garde_h__RightLowerLeg__metal",
+     "garde_h__RightFoot__cuir"
+    ]
+   },
+   "garde_f": {
+    "tris": 3530,
+    "objects": [
+     "garde_f__UpperTorso__tissu2",
+     "garde_f__UpperTorso__metal",
+     "garde_f__UpperTorso__tissu1",
+     "garde_f__LowerTorso__cuir",
+     "garde_f__LowerTorso__tissu1",
+     "garde_f__LowerTorso__tissu2",
+     "garde_f__LowerTorso__metal",
+     "garde_f__LeftUpperArm__tissu1",
+     "garde_f__LeftUpperArm__metal",
+     "garde_f__LeftLowerArm__tissu1",
+     "garde_f__LeftLowerArm__peau",
+     "garde_f__LeftLowerArm__tissu2",
+     "garde_f__LeftLowerArm__metal",
+     "garde_f__LeftHand__cuir",
+     "garde_f__RightUpperArm__tissu1",
+     "garde_f__RightUpperArm__metal",
+     "garde_f__RightLowerArm__tissu1",
+     "garde_f__RightLowerArm__peau",
+     "garde_f__RightLowerArm__tissu2",
+     "garde_f__RightLowerArm__metal",
+     "garde_f__RightHand__cuir",
+     "garde_f__LeftUpperLeg__cuir",
+     "garde_f__LeftLowerLeg__cuir",
+     "garde_f__LeftLowerLeg__metal",
+     "garde_f__LeftFoot__cuir",
+     "garde_f__RightUpperLeg__cuir",
+     "garde_f__RightLowerLeg__cuir",
+     "garde_f__RightLowerLeg__metal",
+     "garde_f__RightFoot__cuir"
+    ]
+   },
+   "officier": {
+    "tris": 3532,
+    "objects": [
+     "officier__UpperTorso__tissu2",
+     "officier__UpperTorso__metal",
+     "officier__UpperTorso__tissu1",
+     "officier__LowerTorso__cuir",
+     "officier__LowerTorso__tissu1",
+     "officier__LowerTorso__tissu2",
+     "officier__LowerTorso__metal",
+     "officier__LeftUpperArm__tissu1",
+     "officier__LeftUpperArm__metal",
+     "officier__LeftLowerArm__tissu1",
+     "officier__LeftLowerArm__peau",
+     "officier__LeftLowerArm__tissu2",
+     "officier__LeftLowerArm__metal",
+     "officier__LeftHand__cuir",
+     "officier__RightUpperArm__tissu1",
+     "officier__RightUpperArm__metal",
+     "officier__RightLowerArm__tissu1",
+     "officier__RightLowerArm__peau",
+     "officier__RightLowerArm__tissu2",
+     "officier__RightLowerArm__metal",
+     "officier__RightHand__cuir",
+     "officier__LeftUpperLeg__cuir",
+     "officier__LeftLowerLeg__cuir",
+     "officier__LeftLowerLeg__metal",
+     "officier__LeftFoot__cuir",
+     "officier__RightUpperLeg__cuir",
+     "officier__RightLowerLeg__cuir",
+     "officier__RightLowerLeg__metal",
+     "officier__RightFoot__cuir"
+    ]
+   },
+   "milice": {
+    "tris": 3533,
+    "objects": [
+     "milice__UpperTorso__tissu1",
+     "milice__UpperTorso__tissu2",
+     "milice__UpperTorso__metal",
+     "milice__LowerTorso__cuir",
+     "milice__LowerTorso__tissu1",
+     "milice__LowerTorso__tissu2",
+     "milice__LowerTorso__metal",
+     "milice__LeftUpperArm__tissu1",
+     "milice__LeftLowerArm__tissu1",
+     "milice__LeftLowerArm__peau",
+     "milice__LeftLowerArm__tissu2",
+     "milice__LeftLowerArm__cuir",
+     "milice__LeftHand__cuir",
+     "milice__RightUpperArm__tissu1",
+     "milice__RightLowerArm__tissu1",
+     "milice__RightLowerArm__peau",
+     "milice__RightLowerArm__tissu2",
+     "milice__RightLowerArm__cuir",
+     "milice__RightHand__cuir",
+     "milice__LeftUpperLeg__cuir",
+     "milice__LeftLowerLeg__cuir",
+     "milice__LeftLowerLeg__metal",
+     "milice__LeftFoot__cuir",
+     "milice__RightUpperLeg__cuir",
+     "milice__RightLowerLeg__cuir",
+     "milice__RightLowerLeg__metal",
+     "milice__RightFoot__cuir"
+    ]
+   },
+   "ronde_h": {
+    "tris": 3529,
+    "objects": [
+     "ronde_h__UpperTorso__tissu1",
+     "ronde_h__UpperTorso__tissu2",
+     "ronde_h__UpperTorso__metal",
+     "ronde_h__LowerTorso__cuir",
+     "ronde_h__LowerTorso__tissu1",
+     "ronde_h__LowerTorso__tissu2",
+     "ronde_h__LowerTorso__metal",
+     "ronde_h__LeftUpperArm__tissu1",
+     "ronde_h__LeftLowerArm__tissu1",
+     "ronde_h__LeftLowerArm__peau",
+     "ronde_h__LeftLowerArm__tissu2",
+     "ronde_h__LeftHand__peau",
+     "ronde_h__RightUpperArm__tissu1",
+     "ronde_h__RightLowerArm__tissu1",
+     "ronde_h__RightLowerArm__peau",
+     "ronde_h__RightLowerArm__tissu2",
+     "ronde_h__RightHand__peau",
+     "ronde_h__LeftUpperLeg__cuir",
+     "ronde_h__LeftLowerLeg__cuir",
+     "ronde_h__LeftLowerLeg__metal",
+     "ronde_h__LeftFoot__cuir",
+     "ronde_h__RightUpperLeg__cuir",
+     "ronde_h__RightLowerLeg__cuir",
+     "ronde_h__RightLowerLeg__metal",
+     "ronde_h__RightFoot__cuir"
+    ]
+   },
+   "ronde_f": {
+    "tris": 3535,
+    "objects": [
+     "ronde_f__UpperTorso__tissu1",
+     "ronde_f__UpperTorso__tissu2",
+     "ronde_f__UpperTorso__lin",
+     "ronde_f__UpperTorso__metal",
+     "ronde_f__LowerTorso__cuir",
+     "ronde_f__LowerTorso__tissu1",
+     "ronde_f__LowerTorso__tissu2",
+     "ronde_f__LowerTorso__metal",
+     "ronde_f__LeftUpperArm__tissu1",
+     "ronde_f__LeftLowerArm__tissu1",
+     "ronde_f__LeftLowerArm__peau",
+     "ronde_f__LeftLowerArm__tissu2",
+     "ronde_f__LeftHand__cuir",
+     "ronde_f__RightUpperArm__tissu1",
+     "ronde_f__RightLowerArm__tissu1",
+     "ronde_f__RightLowerArm__peau",
+     "ronde_f__RightLowerArm__tissu2",
+     "ronde_f__RightHand__cuir",
+     "ronde_f__LeftUpperLeg__cuir",
+     "ronde_f__LeftLowerLeg__cuir",
+     "ronde_f__LeftLowerLeg__metal",
+     "ronde_f__LeftFoot__cuir",
+     "ronde_f__RightUpperLeg__cuir",
+     "ronde_f__RightLowerLeg__cuir",
+     "ronde_f__RightLowerLeg__metal",
+     "ronde_f__RightFoot__cuir"
+    ]
+   },
+   "suie_h": {
+    "tris": 3532,
+    "objects": [
+     "suie_h__UpperTorso__tissu1",
+     "suie_h__UpperTorso__tissu2",
+     "suie_h__UpperTorso__cuir",
+     "suie_h__LowerTorso__tissu2",
+     "suie_h__LowerTorso__tissu1",
+     "suie_h__LowerTorso__cuir",
+     "suie_h__LowerTorso__metal",
+     "suie_h__LeftUpperArm__tissu1",
+     "suie_h__LeftLowerArm__tissu1",
+     "suie_h__LeftLowerArm__peau",
+     "suie_h__LeftLowerArm__tissu2",
+     "suie_h__LeftHand__cuir",
+     "suie_h__RightUpperArm__tissu1",
+     "suie_h__RightLowerArm__tissu1",
+     "suie_h__RightLowerArm__peau",
+     "suie_h__RightLowerArm__tissu2",
+     "suie_h__RightHand__cuir",
+     "suie_h__LeftUpperLeg__tissu2",
+     "suie_h__LeftLowerLeg__tissu2",
+     "suie_h__LeftLowerLeg__cuir",
+     "suie_h__LeftLowerLeg__metal",
+     "suie_h__LeftFoot__cuir",
+     "suie_h__RightUpperLeg__tissu2",
+     "suie_h__RightLowerLeg__tissu2",
+     "suie_h__RightLowerLeg__cuir",
+     "suie_h__RightLowerLeg__metal",
+     "suie_h__RightFoot__cuir"
+    ]
+   },
+   "suie_f": {
+    "tris": 3536,
+    "objects": [
+     "suie_f__UpperTorso__tissu2",
+     "suie_f__UpperTorso__tissu1",
+     "suie_f__UpperTorso__metal",
+     "suie_f__LowerTorso__tissu1",
+     "suie_f__LowerTorso__cuir",
+     "suie_f__LowerTorso__tissu2",
+     "suie_f__LowerTorso__metal",
+     "suie_f__LeftUpperArm__tissu2",
+     "suie_f__LeftLowerArm__tissu2",
+     "suie_f__LeftLowerArm__peau",
+     "suie_f__LeftHand__cuir",
+     "suie_f__RightUpperArm__tissu2",
+     "suie_f__RightLowerArm__tissu2",
+     "suie_f__RightLowerArm__peau",
+     "suie_f__RightHand__cuir",
+     "suie_f__LeftUpperLeg__tissu1",
+     "suie_f__LeftLowerLeg__tissu1",
+     "suie_f__LeftLowerLeg__cuir",
+     "suie_f__LeftLowerLeg__metal",
+     "suie_f__LeftFoot__cuir",
+     "suie_f__RightUpperLeg__tissu1",
+     "suie_f__RightLowerLeg__tissu1",
+     "suie_f__RightLowerLeg__cuir",
+     "suie_f__RightLowerLeg__metal",
+     "suie_f__RightFoot__cuir"
+    ]
+   },
+   "cire_f": {
+    "tris": 3528,
+    "objects": [
+     "cire_f__UpperTorso__tissu1",
+     "cire_f__UpperTorso__tissu2",
+     "cire_f__UpperTorso__lin",
+     "cire_f__UpperTorso__cuir",
+     "cire_f__UpperTorso__metal",
+     "cire_f__LowerTorso__cuir",
+     "cire_f__LowerTorso__tissu1",
+     "cire_f__LowerTorso__tissu2",
+     "cire_f__LowerTorso__metal",
+     "cire_f__LowerTorso__lin",
+     "cire_f__LeftUpperArm__tissu1",
+     "cire_f__LeftLowerArm__tissu1",
+     "cire_f__LeftLowerArm__peau",
+     "cire_f__LeftLowerArm__tissu2",
+     "cire_f__LeftHand__peau",
+     "cire_f__RightUpperArm__tissu1",
+     "cire_f__RightLowerArm__tissu1",
+     "cire_f__RightLowerArm__peau",
+     "cire_f__RightLowerArm__tissu2",
+     "cire_f__RightHand__peau",
+     "cire_f__LeftUpperLeg__cuir",
+     "cire_f__LeftLowerLeg__cuir",
+     "cire_f__LeftLowerLeg__metal",
+     "cire_f__LeftFoot__cuir",
+     "cire_f__RightUpperLeg__cuir",
+     "cire_f__RightLowerLeg__cuir",
+     "cire_f__RightLowerLeg__metal",
+     "cire_f__RightFoot__cuir"
+    ]
+   },
+   "deuil": {
+    "tris": 3528,
+    "objects": [
+     "deuil__UpperTorso__tissu1",
+     "deuil__UpperTorso__tissu2",
+     "deuil__UpperTorso__metal",
+     "deuil__LowerTorso__cuir",
+     "deuil__LowerTorso__tissu1",
+     "deuil__LowerTorso__tissu2",
+     "deuil__LowerTorso__metal",
+     "deuil__LeftUpperArm__tissu1",
+     "deuil__LeftLowerArm__tissu1",
+     "deuil__LeftLowerArm__peau",
+     "deuil__LeftLowerArm__tissu2",
+     "deuil__LeftHand__cuir",
+     "deuil__RightUpperArm__tissu1",
+     "deuil__RightLowerArm__tissu1",
+     "deuil__RightLowerArm__peau",
+     "deuil__RightLowerArm__tissu2",
+     "deuil__RightHand__cuir",
+     "deuil__LeftUpperLeg__cuir",
+     "deuil__LeftLowerLeg__cuir",
+     "deuil__LeftLowerLeg__metal",
+     "deuil__LeftFoot__cuir",
+     "deuil__RightUpperLeg__cuir",
+     "deuil__RightLowerLeg__cuir",
+     "deuil__RightLowerLeg__metal",
+     "deuil__RightFoot__cuir"
+    ]
+   },
+   "pauvre_h": {
+    "tris": 3535,
+    "objects": [
+     "pauvre_h__UpperTorso__tissu1",
+     "pauvre_h__UpperTorso__tissu2",
+     "pauvre_h__UpperTorso__cuir",
+     "pauvre_h__LowerTorso__tissu2",
+     "pauvre_h__LowerTorso__tissu1",
+     "pauvre_h__LowerTorso__cuir",
+     "pauvre_h__LowerTorso__metal",
+     "pauvre_h__LeftUpperArm__tissu1",
+     "pauvre_h__LeftUpperArm__peau",
+     "pauvre_h__LeftUpperArm__tissu2",
+     "pauvre_h__LeftLowerArm__peau",
+     "pauvre_h__LeftHand__peau",
+     "pauvre_h__RightUpperArm__tissu1",
+     "pauvre_h__RightUpperArm__peau",
+     "pauvre_h__RightUpperArm__tissu2",
+     "pauvre_h__RightLowerArm__peau",
+     "pauvre_h__RightHand__peau",
+     "pauvre_h__LeftUpperLeg__tissu2",
+     "pauvre_h__LeftLowerLeg__tissu2",
+     "pauvre_h__LeftLowerLeg__cuir",
+     "pauvre_h__LeftFoot__cuir",
+     "pauvre_h__RightUpperLeg__tissu2",
+     "pauvre_h__RightLowerLeg__tissu2",
+     "pauvre_h__RightLowerLeg__cuir",
+     "pauvre_h__RightFoot__cuir"
+    ]
+   },
+   "pauvre_f": {
+    "tris": 3536,
+    "objects": [
+     "pauvre_f__UpperTorso__tissu1",
+     "pauvre_f__UpperTorso__tissu2",
+     "pauvre_f__UpperTorso__lin",
+     "pauvre_f__UpperTorso__cuir",
+     "pauvre_f__LowerTorso__cuir",
+     "pauvre_f__LowerTorso__tissu1",
+     "pauvre_f__LowerTorso__tissu2",
+     "pauvre_f__LowerTorso__metal",
+     "pauvre_f__LeftUpperArm__tissu1",
+     "pauvre_f__LeftUpperArm__peau",
+     "pauvre_f__LeftUpperArm__tissu2",
+     "pauvre_f__LeftLowerArm__peau",
+     "pauvre_f__LeftHand__peau",
+     "pauvre_f__RightUpperArm__tissu1",
+     "pauvre_f__RightUpperArm__peau",
+     "pauvre_f__RightUpperArm__tissu2",
+     "pauvre_f__RightLowerArm__peau",
+     "pauvre_f__RightHand__peau",
+     "pauvre_f__LeftUpperLeg__cuir",
+     "pauvre_f__LeftLowerLeg__cuir",
+     "pauvre_f__LeftFoot__cuir",
+     "pauvre_f__RightUpperLeg__cuir",
+     "pauvre_f__RightLowerLeg__cuir",
+     "pauvre_f__RightFoot__cuir"
+    ]
+   },
+   "simple_h": {
+    "tris": 3531,
+    "objects": [
+     "simple_h__UpperTorso__tissu1",
+     "simple_h__UpperTorso__tissu2",
+     "simple_h__UpperTorso__cuir",
+     "simple_h__LowerTorso__cuir",
+     "simple_h__LowerTorso__tissu1",
+     "simple_h__LowerTorso__tissu2",
+     "simple_h__LowerTorso__metal",
+     "simple_h__LeftUpperArm__tissu1",
+     "simple_h__LeftLowerArm__tissu1",
+     "simple_h__LeftLowerArm__peau",
+     "simple_h__LeftLowerArm__tissu2",
+     "simple_h__LeftHand__peau",
+     "simple_h__RightUpperArm__tissu1",
+     "simple_h__RightLowerArm__tissu1",
+     "simple_h__RightLowerArm__peau",
+     "simple_h__RightLowerArm__tissu2",
+     "simple_h__RightHand__peau",
+     "simple_h__LeftUpperLeg__cuir",
+     "simple_h__LeftLowerLeg__cuir",
+     "simple_h__LeftLowerLeg__metal",
+     "simple_h__LeftFoot__cuir",
+     "simple_h__RightUpperLeg__cuir",
+     "simple_h__RightLowerLeg__cuir",
+     "simple_h__RightLowerLeg__metal",
+     "simple_h__RightFoot__cuir"
+    ]
+   },
+   "simple_f": {
+    "tris": 3535,
+    "objects": [
+     "simple_f__UpperTorso__tissu1",
+     "simple_f__UpperTorso__tissu2",
+     "simple_f__UpperTorso__lin",
+     "simple_f__LowerTorso__cuir",
+     "simple_f__LowerTorso__tissu1",
+     "simple_f__LowerTorso__tissu2",
+     "simple_f__LowerTorso__metal",
+     "simple_f__LeftUpperArm__tissu1",
+     "simple_f__LeftLowerArm__tissu1",
+     "simple_f__LeftLowerArm__peau",
+     "simple_f__LeftLowerArm__tissu2",
+     "simple_f__LeftHand__peau",
+     "simple_f__RightUpperArm__tissu1",
+     "simple_f__RightLowerArm__tissu1",
+     "simple_f__RightLowerArm__peau",
+     "simple_f__RightLowerArm__tissu2",
+     "simple_f__RightHand__peau",
+     "simple_f__LeftUpperLeg__cuir",
+     "simple_f__LeftLowerLeg__cuir",
+     "simple_f__LeftLowerLeg__metal",
+     "simple_f__LeftFoot__cuir",
+     "simple_f__RightUpperLeg__cuir",
+     "simple_f__RightLowerLeg__cuir",
+     "simple_f__RightLowerLeg__metal",
+     "simple_f__RightFoot__cuir"
+    ]
+   },
+   "quotidien_h": {
+    "tris": 3530,
+    "objects": [
+     "quotidien_h__UpperTorso__tissu2",
+     "quotidien_h__UpperTorso__tissu1",
+     "quotidien_h__UpperTorso__metal",
+     "quotidien_h__LowerTorso__tissu1",
+     "quotidien_h__LowerTorso__cuir",
+     "quotidien_h__LowerTorso__tissu2",
+     "quotidien_h__LowerTorso__metal",
+     "quotidien_h__LeftUpperArm__tissu2",
+     "quotidien_h__LeftLowerArm__peau",
+     "quotidien_h__LeftLowerArm__tissu2",
+     "quotidien_h__LeftHand__peau",
+     "quotidien_h__RightUpperArm__tissu2",
+     "quotidien_h__RightLowerArm__peau",
+     "quotidien_h__RightLowerArm__tissu2",
+     "quotidien_h__RightHand__peau",
+     "quotidien_h__LeftUpperLeg__tissu1",
+     "quotidien_h__LeftLowerLeg__tissu1",
+     "quotidien_h__LeftLowerLeg__cuir",
+     "quotidien_h__LeftLowerLeg__metal",
+     "quotidien_h__LeftFoot__cuir",
+     "quotidien_h__RightUpperLeg__tissu1",
+     "quotidien_h__RightLowerLeg__tissu1",
+     "quotidien_h__RightLowerLeg__cuir",
+     "quotidien_h__RightLowerLeg__metal",
+     "quotidien_h__RightFoot__cuir"
+    ]
+   },
+   "quotidien_f": {
+    "tris": 3537,
+    "objects": [
+     "quotidien_f__UpperTorso__tissu1",
+     "quotidien_f__UpperTorso__tissu2",
+     "quotidien_f__UpperTorso__lin",
+     "quotidien_f__LowerTorso__cuir",
+     "quotidien_f__LowerTorso__tissu1",
+     "quotidien_f__LowerTorso__tissu2",
+     "quotidien_f__LeftUpperArm__tissu2",
+     "quotidien_f__LeftLowerArm__tissu2",
+     "quotidien_f__LeftLowerArm__peau",
+     "quotidien_f__LeftHand__peau",
+     "quotidien_f__RightUpperArm__tissu2",
+     "quotidien_f__RightLowerArm__tissu2",
+     "quotidien_f__RightLowerArm__peau",
+     "quotidien_f__RightHand__peau",
+     "quotidien_f__LeftUpperLeg__cuir",
+     "quotidien_f__LeftLowerLeg__cuir",
+     "quotidien_f__LeftLowerLeg__metal",
+     "quotidien_f__LeftFoot__cuir",
+     "quotidien_f__RightUpperLeg__cuir",
+     "quotidien_f__RightLowerLeg__cuir",
+     "quotidien_f__RightLowerLeg__metal",
+     "quotidien_f__RightFoot__cuir"
+    ]
+   },
+   "bourgeois_h": {
+    "tris": 3528,
+    "objects": [
+     "bourgeois_h__UpperTorso__tissu1",
+     "bourgeois_h__UpperTorso__tissu2",
+     "bourgeois_h__UpperTorso__metal",
+     "bourgeois_h__LowerTorso__tissu2",
+     "bourgeois_h__LowerTorso__tissu1",
+     "bourgeois_h__LowerTorso__cuir",
+     "bourgeois_h__LowerTorso__metal",
+     "bourgeois_h__LeftUpperArm__tissu1",
+     "bourgeois_h__LeftLowerArm__tissu1",
+     "bourgeois_h__LeftLowerArm__peau",
+     "bourgeois_h__LeftLowerArm__tissu2",
+     "bourgeois_h__LeftHand__peau",
+     "bourgeois_h__RightUpperArm__tissu1",
+     "bourgeois_h__RightLowerArm__tissu1",
+     "bourgeois_h__RightLowerArm__peau",
+     "bourgeois_h__RightLowerArm__tissu2",
+     "bourgeois_h__RightHand__peau",
+     "bourgeois_h__LeftUpperLeg__tissu2",
+     "bourgeois_h__LeftLowerLeg__tissu2",
+     "bourgeois_h__LeftLowerLeg__cuir",
+     "bourgeois_h__LeftLowerLeg__metal",
+     "bourgeois_h__LeftFoot__cuir",
+     "bourgeois_h__RightUpperLeg__tissu2",
+     "bourgeois_h__RightLowerLeg__tissu2",
+     "bourgeois_h__RightLowerLeg__cuir",
+     "bourgeois_h__RightLowerLeg__metal",
+     "bourgeois_h__RightFoot__cuir"
+    ]
+   },
+   "bourgeois_f": {
+    "tris": 3535,
+    "objects": [
+     "bourgeois_f__UpperTorso__tissu1",
+     "bourgeois_f__UpperTorso__tissu2",
+     "bourgeois_f__UpperTorso__lin",
+     "bourgeois_f__UpperTorso__metal",
+     "bourgeois_f__LowerTorso__cuir",
+     "bourgeois_f__LowerTorso__tissu1",
+     "bourgeois_f__LowerTorso__tissu2",
+     "bourgeois_f__LowerTorso__metal",
+     "bourgeois_f__LeftUpperArm__tissu1",
+     "bourgeois_f__LeftLowerArm__tissu1",
+     "bourgeois_f__LeftLowerArm__peau",
+     "bourgeois_f__LeftLowerArm__tissu2",
+     "bourgeois_f__LeftHand__peau",
+     "bourgeois_f__RightUpperArm__tissu1",
+     "bourgeois_f__RightLowerArm__tissu1",
+     "bourgeois_f__RightLowerArm__peau",
+     "bourgeois_f__RightLowerArm__tissu2",
+     "bourgeois_f__RightHand__peau",
+     "bourgeois_f__LeftUpperLeg__cuir",
+     "bourgeois_f__LeftLowerLeg__cuir",
+     "bourgeois_f__LeftLowerLeg__metal",
+     "bourgeois_f__LeftFoot__cuir",
+     "bourgeois_f__RightUpperLeg__cuir",
+     "bourgeois_f__RightLowerLeg__cuir",
+     "bourgeois_f__RightLowerLeg__metal",
+     "bourgeois_f__RightFoot__cuir"
+    ]
+   },
+   "noble_h": {
+    "tris": 3535,
+    "objects": [
+     "noble_h__UpperTorso__tissu1",
+     "noble_h__UpperTorso__tissu2",
+     "noble_h__UpperTorso__metal",
+     "noble_h__UpperTorso__rouge",
+     "noble_h__LowerTorso__cuir",
+     "noble_h__LowerTorso__tissu1",
+     "noble_h__LowerTorso__tissu2",
+     "noble_h__LowerTorso__metal",
+     "noble_h__LeftUpperArm__tissu1",
+     "noble_h__LeftLowerArm__tissu1",
+     "noble_h__LeftLowerArm__peau",
+     "noble_h__LeftLowerArm__tissu2",
+     "noble_h__LeftHand__peau",
+     "noble_h__RightUpperArm__tissu1",
+     "noble_h__RightLowerArm__tissu1",
+     "noble_h__RightLowerArm__peau",
+     "noble_h__RightLowerArm__tissu2",
+     "noble_h__RightHand__peau",
+     "noble_h__LeftUpperLeg__cuir",
+     "noble_h__LeftLowerLeg__cuir",
+     "noble_h__LeftLowerLeg__metal",
+     "noble_h__LeftFoot__cuir",
+     "noble_h__RightUpperLeg__cuir",
+     "noble_h__RightLowerLeg__cuir",
+     "noble_h__RightLowerLeg__metal",
+     "noble_h__RightFoot__cuir"
+    ]
+   },
+   "noble_f": {
+    "tris": 3531,
+    "objects": [
+     "noble_f__UpperTorso__tissu1",
+     "noble_f__UpperTorso__tissu2",
+     "noble_f__UpperTorso__lin",
+     "noble_f__UpperTorso__metal",
+     "noble_f__UpperTorso__rouge",
+     "noble_f__LowerTorso__cuir",
+     "noble_f__LowerTorso__tissu1",
+     "noble_f__LowerTorso__tissu2",
+     "noble_f__LeftUpperArm__tissu2",
+     "noble_f__LeftLowerArm__tissu2",
+     "noble_f__LeftLowerArm__peau",
+     "noble_f__LeftHand__peau",
+     "noble_f__RightUpperArm__tissu2",
+     "noble_f__RightLowerArm__tissu2",
+     "noble_f__RightLowerArm__peau",
+     "noble_f__RightHand__peau",
+     "noble_f__LeftUpperLeg__cuir",
+     "noble_f__LeftLowerLeg__cuir",
+     "noble_f__LeftLowerLeg__metal",
+     "noble_f__LeftFoot__cuir",
+     "noble_f__RightUpperLeg__cuir",
+     "noble_f__RightLowerLeg__cuir",
+     "noble_f__RightLowerLeg__metal",
+     "noble_f__RightFoot__cuir"
+    ]
+   },
+   "grand_froid_h": {
+    "tris": 3535,
+    "objects": [
+     "grand_froid_h__UpperTorso__tissu1",
+     "grand_froid_h__UpperTorso__tissu2",
+     "grand_froid_h__UpperTorso__metal",
+     "grand_froid_h__UpperTorso__lin",
+     "grand_froid_h__LowerTorso__cuir",
+     "grand_froid_h__LowerTorso__tissu1",
+     "grand_froid_h__LowerTorso__tissu2",
+     "grand_froid_h__LowerTorso__metal",
+     "grand_froid_h__LowerTorso__lin",
+     "grand_froid_h__LeftUpperArm__tissu1",
+     "grand_froid_h__LeftLowerArm__tissu1",
+     "grand_froid_h__LeftLowerArm__peau",
+     "grand_froid_h__LeftLowerArm__tissu2",
+     "grand_froid_h__LeftLowerArm__lin",
+     "grand_froid_h__LeftHand__cuir",
+     "grand_froid_h__RightUpperArm__tissu1",
+     "grand_froid_h__RightLowerArm__tissu1",
+     "grand_froid_h__RightLowerArm__peau",
+     "grand_froid_h__RightLowerArm__tissu2",
+     "grand_froid_h__RightLowerArm__lin",
+     "grand_froid_h__RightHand__cuir",
+     "grand_froid_h__LeftUpperLeg__cuir",
+     "grand_froid_h__LeftLowerLeg__cuir",
+     "grand_froid_h__LeftLowerLeg__metal",
+     "grand_froid_h__LeftFoot__cuir",
+     "grand_froid_h__RightUpperLeg__cuir",
+     "grand_froid_h__RightLowerLeg__cuir",
+     "grand_froid_h__RightLowerLeg__metal",
+     "grand_froid_h__RightFoot__cuir"
+    ]
+   },
+   "grand_froid_f": {
+    "tris": 3531,
+    "objects": [
+     "grand_froid_f__UpperTorso__tissu1",
+     "grand_froid_f__UpperTorso__tissu2",
+     "grand_froid_f__UpperTorso__lin",
+     "grand_froid_f__UpperTorso__metal",
+     "grand_froid_f__LowerTorso__cuir",
+     "grand_froid_f__LowerTorso__tissu1",
+     "grand_froid_f__LowerTorso__tissu2",
+     "grand_froid_f__LowerTorso__metal",
+     "grand_froid_f__LowerTorso__lin",
+     "grand_froid_f__LeftUpperArm__tissu1",
+     "grand_froid_f__LeftLowerArm__tissu1",
+     "grand_froid_f__LeftLowerArm__peau",
+     "grand_froid_f__LeftLowerArm__tissu2",
+     "grand_froid_f__LeftLowerArm__lin",
+     "grand_froid_f__LeftHand__cuir",
+     "grand_froid_f__RightUpperArm__tissu1",
+     "grand_froid_f__RightLowerArm__tissu1",
+     "grand_froid_f__RightLowerArm__peau",
+     "grand_froid_f__RightLowerArm__tissu2",
+     "grand_froid_f__RightLowerArm__lin",
+     "grand_froid_f__RightHand__cuir",
+     "grand_froid_f__LeftUpperLeg__cuir",
+     "grand_froid_f__LeftLowerLeg__cuir",
+     "grand_froid_f__LeftLowerLeg__metal",
+     "grand_froid_f__LeftFoot__cuir",
+     "grand_froid_f__RightUpperLeg__cuir",
+     "grand_froid_f__RightLowerLeg__cuir",
+     "grand_froid_f__RightLowerLeg__metal",
+     "grand_froid_f__RightFoot__cuir"
+    ]
+   },
+   "desert_h": {
+    "tris": 3534,
+    "objects": [
+     "desert_h__UpperTorso__tissu1",
+     "desert_h__UpperTorso__tissu2",
+     "desert_h__LowerTorso__cuir",
+     "desert_h__LowerTorso__tissu1",
+     "desert_h__LowerTorso__tissu2",
+     "desert_h__LeftUpperArm__tissu1",
+     "desert_h__LeftLowerArm__peau",
+     "desert_h__LeftLowerArm__tissu1",
+     "desert_h__LeftHand__peau",
+     "desert_h__RightUpperArm__tissu1",
+     "desert_h__RightLowerArm__peau",
+     "desert_h__RightLowerArm__tissu1",
+     "desert_h__RightHand__peau",
+     "desert_h__LeftUpperLeg__cuir",
+     "desert_h__LeftLowerLeg__cuir",
+     "desert_h__LeftFoot__cuir",
+     "desert_h__RightUpperLeg__cuir",
+     "desert_h__RightLowerLeg__cuir",
+     "desert_h__RightFoot__cuir"
+    ]
+   },
+   "desert_f": {
+    "tris": 3533,
+    "objects": [
+     "desert_f__UpperTorso__tissu1",
+     "desert_f__UpperTorso__tissu2",
+     "desert_f__UpperTorso__lin",
+     "desert_f__LowerTorso__cuir",
+     "desert_f__LowerTorso__tissu1",
+     "desert_f__LowerTorso__tissu2",
+     "desert_f__LeftUpperArm__tissu1",
+     "desert_f__LeftUpperArm__peau",
+     "desert_f__LeftUpperArm__tissu2",
+     "desert_f__LeftLowerArm__peau",
+     "desert_f__LeftHand__peau",
+     "desert_f__RightUpperArm__tissu1",
+     "desert_f__RightUpperArm__peau",
+     "desert_f__RightUpperArm__tissu2",
+     "desert_f__RightLowerArm__peau",
+     "desert_f__RightHand__peau",
+     "desert_f__LeftUpperLeg__cuir",
+     "desert_f__LeftLowerLeg__cuir",
+     "desert_f__LeftFoot__cuir",
+     "desert_f__RightUpperLeg__cuir",
+     "desert_f__RightLowerLeg__cuir",
+     "desert_f__RightFoot__cuir"
+    ]
+   },
+   "ete": {
+    "tris": 3531,
+    "objects": [
+     "ete__UpperTorso__tissu1",
+     "ete__UpperTorso__tissu2",
+     "ete__UpperTorso__cuir",
+     "ete__LowerTorso__tissu2",
+     "ete__LowerTorso__tissu1",
+     "ete__LeftUpperArm__tissu1",
+     "ete__LeftUpperArm__peau",
+     "ete__LeftUpperArm__tissu2",
+     "ete__LeftLowerArm__peau",
+     "ete__LeftHand__peau",
+     "ete__RightUpperArm__tissu1",
+     "ete__RightUpperArm__peau",
+     "ete__RightUpperArm__tissu2",
+     "ete__RightLowerArm__peau",
+     "ete__RightHand__peau",
+     "ete__LeftUpperLeg__tissu2",
+     "ete__LeftLowerLeg__tissu2",
+     "ete__LeftLowerLeg__cuir",
+     "ete__LeftFoot__cuir",
+     "ete__RightUpperLeg__tissu2",
+     "ete__RightLowerLeg__tissu2",
+     "ete__RightLowerLeg__cuir",
+     "ete__RightFoot__cuir"
+    ]
+   }
+  },
+  "hats": {
+   "coiffe_feutre": {
+    "tris": 412,
+    "objects": [
+     "coiffe_feutre__Head__tissu1",
+     "coiffe_feutre__Head__cuir"
+    ]
+   },
+   "coiffe_grand_bord": {
+    "tris": 412,
+    "objects": [
+     "coiffe_grand_bord__Head__tissu1",
+     "coiffe_grand_bord__Head__cuir"
+    ]
+   },
+   "coiffe_paille": {
+    "tris": 412,
+    "objects": [
+     "coiffe_paille__Head__paille",
+     "coiffe_paille__Head__tissu2"
+    ]
+   },
+   "coiffe_conique": {
+    "tris": 412,
+    "objects": [
+     "coiffe_conique__Head__paille",
+     "coiffe_conique__Head__tissu2"
+    ]
+   },
+   "coiffe_beret": {
+    "tris": 236,
+    "objects": [
+     "coiffe_beret__Head__tissu1",
+     "coiffe_beret__Head__cuir"
+    ]
+   },
+   "coiffe_beret_plume": {
+    "tris": 308,
+    "objects": [
+     "coiffe_beret_plume__Head__tissu1",
+     "coiffe_beret_plume__Head__cuir",
+     "coiffe_beret_plume__Head__tissu2",
+     "coiffe_beret_plume__Head__lin"
+    ]
+   },
+   "coiffe_bonnet_laine": {
+    "tris": 396,
+    "objects": [
+     "coiffe_bonnet_laine__Head__tissu1",
+     "coiffe_bonnet_laine__Head__tissu2"
+    ]
+   },
+   "coiffe_toque_fourrure": {
+    "tris": 382,
+    "objects": [
+     "coiffe_toque_fourrure__Head__cuir",
+     "coiffe_toque_fourrure__Head__tissu1"
+    ]
+   },
+   "coiffe_toque_blanche": {
+    "tris": 276,
+    "objects": [
+     "coiffe_toque_blanche__Head__lin"
+    ]
+   },
+   "coiffe_chapeau_noble": {
+    "tris": 442,
+    "objects": [
+     "coiffe_chapeau_noble__Head__tissu1",
+     "coiffe_chapeau_noble__Head__metal",
+     "coiffe_chapeau_noble__Head__tissu2"
+    ]
+   },
+   "coiffe_haut_de_forme": {
+    "tris": 412,
+    "objects": [
+     "coiffe_haut_de_forme__Head__tissu1",
+     "coiffe_haut_de_forme__Head__tissu2"
+    ]
+   },
+   "coiffe_pointu": {
+    "tris": 442,
+    "objects": [
+     "coiffe_pointu__Head__tissu1",
+     "coiffe_pointu__Head__tissu2"
+    ]
+   },
+   "coiffe_tricorne": {
+    "tris": 442,
+    "objects": [
+     "coiffe_tricorne__Head__tissu1",
+     "coiffe_tricorne__Head__metal"
+    ]
+   },
+   "coiffe_diademe": {
+    "tris": 136,
+    "objects": [
+     "coiffe_diademe__Head__metal",
+     "coiffe_diademe__Head__rouge"
+    ]
+   },
+   "coiffe_bandeau": {
+    "tris": 156,
+    "objects": [
+     "coiffe_bandeau__Head__tissu2"
+    ]
+   },
+   "coiffe_couronne_fleurs": {
+    "tris": 442,
+    "objects": [
+     "coiffe_couronne_fleurs__Head__vert",
+     "coiffe_couronne_fleurs__Head__rouge",
+     "coiffe_couronne_fleurs__Head__paille",
+     "coiffe_couronne_fleurs__Head__lin",
+     "coiffe_couronne_fleurs__Head__tissu2"
+    ]
+   },
+   "coiffe_capuche": {
+    "tris": 443,
+    "objects": [
+     "coiffe_capuche__Head__tissu1"
+    ]
+   },
+   "coiffe_capuche_fourrure": {
+    "tris": 442,
+    "objects": [
+     "coiffe_capuche_fourrure__Head__cuir",
+     "coiffe_capuche_fourrure__Head__lin"
+    ]
+   },
+   "coiffe_coiffe_lin": {
+    "tris": 442,
+    "objects": [
+     "coiffe_coiffe_lin__Head__lin"
+    ]
+   },
+   "coiffe_fichu": {
+    "tris": 442,
+    "objects": [
+     "coiffe_fichu__Head__tissu2"
+    ]
+   },
+   "coiffe_turban": {
+    "tris": 442,
+    "objects": [
+     "coiffe_turban__Head__tissu1",
+     "coiffe_turban__Head__tissu2",
+     "coiffe_turban__Head__metal"
+    ]
+   },
+   "coiffe_voile": {
+    "tris": 443,
+    "objects": [
+     "coiffe_voile__Head__lin",
+     "coiffe_voile__Head__tissu2"
+    ]
+   },
+   "coiffe_casque": {
+    "tris": 443,
+    "objects": [
+     "coiffe_casque__Head__metal"
+    ]
+   },
+   "coiffe_chapel_de_fer": {
+    "tris": 443,
+    "objects": [
+     "coiffe_chapel_de_fer__Head__metal"
+    ]
+   },
+   "coiffe_casque_cuir": {
+    "tris": 442,
+    "objects": [
+     "coiffe_casque_cuir__Head__cuir",
+     "coiffe_casque_cuir__Head__metal"
+    ]
+   },
+   "coiffe_casque_mineur": {
+    "tris": 282,
+    "objects": [
+     "coiffe_casque_mineur__Head__cuir",
+     "coiffe_casque_mineur__Head__metal",
+     "coiffe_casque_mineur__Head__flamme"
+    ]
+   }
+  },
+  "accessories": {
+   "acc_marteau": {
+    "tris": 76,
+    "objects": [
+     "acc_marteau__RightHand__bois",
+     "acc_marteau__RightHand__metal",
+     "acc_marteau__RightHand__cuir"
+    ]
+   },
+   "acc_pinces": {
+    "tris": 76,
+    "objects": [
+     "acc_pinces__LowerTorso__metal"
+    ]
+   },
+   "acc_bourse": {
+    "tris": 192,
+    "objects": [
+     "acc_bourse__LowerTorso__cuir",
+     "acc_bourse__LowerTorso__metal"
+    ]
+   },
+   "acc_sacoche": {
+    "tris": 252,
+    "objects": [
+     "acc_sacoche__UpperTorso__cuir",
+     "acc_sacoche__LowerTorso__cuir",
+     "acc_sacoche__LowerTorso__metal"
+    ]
+   },
+   "acc_pelle_a_pain": {
+    "tris": 180,
+    "objects": [
+     "acc_pelle_a_pain__RightHand__bois",
+     "acc_pelle_a_pain__RightHand__paille"
+    ]
+   },
+   "acc_panier_pain": {
+    "tris": 294,
+    "objects": [
+     "acc_panier_pain__LeftHand__paille",
+     "acc_panier_pain__LeftHand__bois"
+    ]
+   },
+   "acc_panier_fruits": {
+    "tris": 294,
+    "objects": [
+     "acc_panier_fruits__LeftHand__paille",
+     "acc_panier_fruits__LeftHand__bois",
+     "acc_panier_fruits__LeftHand__vert",
+     "acc_panier_fruits__LeftHand__rouge"
+    ]
+   },
+   "acc_panier_herbes": {
+    "tris": 294,
+    "objects": [
+     "acc_panier_herbes__LeftHand__paille",
+     "acc_panier_herbes__LeftHand__bois",
+     "acc_panier_herbes__LeftHand__vert",
+     "acc_panier_herbes__LeftHand__rouge",
+     "acc_panier_herbes__LeftHand__lin"
+    ]
+   },
+   "acc_lance": {
+    "tris": 94,
+    "objects": [
+     "acc_lance__RightHand__bois",
+     "acc_lance__RightHand__metal",
+     "acc_lance__RightHand__tissu2"
+    ]
+   },
+   "acc_bouclier": {
+    "tris": 246,
+    "objects": [
+     "acc_bouclier__LeftLowerArm__metal",
+     "acc_bouclier__LeftLowerArm__tissu2"
+    ]
+   },
+   "acc_epee": {
+    "tris": 132,
+    "objects": [
+     "acc_epee__LowerTorso__cuir",
+     "acc_epee__LowerTorso__metal"
+    ]
+   },
+   "acc_baton_cristal": {
+    "tris": 188,
+    "objects": [
+     "acc_baton_cristal__RightHand__bois",
+     "acc_baton_cristal__RightHand__metal",
+     "acc_baton_cristal__RightHand__bleu"
+    ]
+   },
+   "acc_houlette": {
+    "tris": 112,
+    "objects": [
+     "acc_houlette__RightHand__bois"
+    ]
+   },
+   "acc_perche_lanterne": {
+    "tris": 208,
+    "objects": [
+     "acc_perche_lanterne__RightHand__bois",
+     "acc_perche_lanterne__RightHand__metal",
+     "acc_perche_lanterne__RightHand__flamme"
+    ]
+   },
+   "acc_perche": {
+    "tris": 96,
+    "objects": [
+     "acc_perche__RightHand__bois",
+     "acc_perche__RightHand__metal"
+    ]
+   },
+   "acc_lanterne": {
+    "tris": 160,
+    "objects": [
+     "acc_lanterne__LeftHand__metal",
+     "acc_lanterne__LeftHand__flamme"
+    ]
+   },
+   "acc_livre": {
+    "tris": 92,
+    "objects": [
+     "acc_livre__LeftHand__tissu2",
+     "acc_livre__LeftHand__lin",
+     "acc_livre__LeftHand__metal"
+    ]
+   },
+   "acc_parchemin": {
+    "tris": 104,
+    "objects": [
+     "acc_parchemin__RightHand__lin",
+     "acc_parchemin__RightHand__bois",
+     "acc_parchemin__RightHand__rouge"
+    ]
+   },
+   "acc_etui_cartes": {
+    "tris": 200,
+    "objects": [
+     "acc_etui_cartes__UpperTorso__cuir",
+     "acc_etui_cartes__UpperTorso__metal",
+     "acc_etui_cartes__UpperTorso__lin"
+    ]
+   },
+   "acc_fioles": {
+    "tris": 292,
+    "objects": [
+     "acc_fioles__LowerTorso__rouge",
+     "acc_fioles__LowerTorso__lin",
+     "acc_fioles__LowerTorso__bois",
+     "acc_fioles__LowerTorso__cuir",
+     "acc_fioles__LowerTorso__bleu",
+     "acc_fioles__LowerTorso__vert",
+     "acc_fioles__LeftHand__vert",
+     "acc_fioles__LeftHand__lin",
+     "acc_fioles__LeftHand__bois"
+    ]
+   },
+   "acc_herbes": {
+    "tris": 294,
+    "objects": [
+     "acc_herbes__LowerTorso__vert",
+     "acc_herbes__LowerTorso__tissu2",
+     "acc_herbes__LowerTorso__paille"
+    ]
+   },
+   "acc_fourche": {
+    "tris": 100,
+    "objects": [
+     "acc_fourche__RightHand__bois",
+     "acc_fourche__RightHand__metal"
+    ]
+   },
+   "acc_beche": {
+    "tris": 84,
+    "objects": [
+     "acc_beche__RightHand__bois",
+     "acc_beche__RightHand__metal"
+    ]
+   },
+   "acc_balai": {
+    "tris": 220,
+    "objects": [
+     "acc_balai__RightHand__bois",
+     "acc_balai__RightHand__paille",
+     "acc_balai__RightHand__cuir"
+    ]
+   },
+   "acc_canne_a_peche": {
+    "tris": 90,
+    "objects": [
+     "acc_canne_a_peche__RightHand__bois",
+     "acc_canne_a_peche__RightHand__cuir",
+     "acc_canne_a_peche__RightHand__lin",
+     "acc_canne_a_peche__RightHand__rouge"
+    ]
+   },
+   "acc_poissons": {
+    "tris": 260,
+    "objects": [
+     "acc_poissons__LeftHand__lin",
+     "acc_poissons__LeftHand__metal",
+     "acc_poissons__LeftHand__pupille"
+    ]
+   },
+   "acc_maillet": {
+    "tris": 136,
+    "objects": [
+     "acc_maillet__RightHand__bois",
+     "acc_maillet__RightHand__metal"
+    ]
+   },
+   "acc_scie": {
+    "tris": 88,
+    "objects": [
+     "acc_scie__RightHand__bois",
+     "acc_scie__RightHand__metal"
+    ]
+   },
+   "acc_canne": {
+    "tris": 124,
+    "objects": [
+     "acc_canne__RightHand__cuir",
+     "acc_canne__RightHand__metal",
+     "acc_canne__RightHand__rouge"
+    ]
+   },
+   "acc_trousseau": {
+    "tris": 202,
+    "objects": [
+     "acc_trousseau__LowerTorso__metal"
+    ]
+   },
+   "acc_medaillon": {
+    "tris": 100,
+    "objects": [
+     "acc_medaillon__UpperTorso__metal",
+     "acc_medaillon__UpperTorso__rouge"
+    ]
+   },
+   "acc_carquois": {
+    "tris": 204,
+    "objects": [
+     "acc_carquois__UpperTorso__cuir",
+     "acc_carquois__UpperTorso__bois",
+     "acc_carquois__UpperTorso__tissu2"
+    ]
+   },
+   "acc_arc": {
+    "tris": 94,
+    "objects": [
+     "acc_arc__LeftHand__bois",
+     "acc_arc__LeftHand__lin",
+     "acc_arc__LeftHand__cuir"
+    ]
+   },
+   "acc_cisailles": {
+    "tris": 148,
+    "objects": [
+     "acc_cisailles__RightHand__metal"
+    ]
+   },
+   "acc_metre_ruban": {
+    "tris": 72,
+    "objects": [
+     "acc_metre_ruban__UpperTorso__paille"
+    ]
+   },
+   "acc_seau": {
+    "tris": 180,
+    "objects": [
+     "acc_seau__LeftHand__bois",
+     "acc_seau__LeftHand__metal",
+     "acc_seau__LeftHand__bleu"
+    ]
+   },
+   "acc_cloche": {
+    "tris": 100,
+    "objects": [
+     "acc_cloche__RightHand__bois",
+     "acc_cloche__RightHand__metal"
+    ]
+   },
+   "acc_chope": {
+    "tris": 164,
+    "objects": [
+     "acc_chope__RightHand__bois",
+     "acc_chope__RightHand__metal",
+     "acc_chope__RightHand__lin"
+    ]
+   },
+   "acc_hotte": {
+    "tris": 294,
+    "objects": [
+     "acc_hotte__UpperTorso__cuir",
+     "acc_hotte__UpperTorso__lin",
+     "acc_hotte__UpperTorso__metal"
+    ]
+   },
+   "acc_pioche": {
+    "tris": 76,
+    "objects": [
+     "acc_pioche__RightHand__bois",
+     "acc_pioche__RightHand__metal"
+    ]
+   },
+   "acc_lunettes": {
+    "tris": 178,
+    "objects": [
+     "acc_lunettes__Head__metal"
+    ]
+   },
+   "acc_collier": {
+    "tris": 294,
+    "objects": [
+     "acc_collier__UpperTorso__rouge",
+     "acc_collier__UpperTorso__metal"
+    ]
+   },
+   "acc_gourde": {
+    "tris": 132,
+    "objects": [
+     "acc_gourde__LowerTorso__cuir",
+     "acc_gourde__LowerTorso__bois"
+    ]
+   },
+   "acc_besace_droite": {
+    "tris": 192,
+    "objects": [
+     "acc_besace_droite__LowerTorso__cuir",
+     "acc_besace_droite__LowerTorso__metal"
+    ]
+   }
+  }
+ }
+}

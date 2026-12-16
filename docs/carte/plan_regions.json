@@ -1,0 +1,729 @@
+{
+ "graine": 20261214,
+ "unite": "studs",
+ "marche_studs_par_minute": 960.0,
+ "centre": [
+  0,
+  0
+ ],
+ "nord": "-z",
+ "rayon_moyen": 60000.0,
+ "regions": [
+  {
+   "id": "val_d_aube",
+   "nom": "Val d'Aube",
+   "x": 0,
+   "z": -1000,
+   "poids": 0.95,
+   "niveaux": [
+    1,
+    20
+   ],
+   "lieu": "coeur"
+  },
+  {
+   "id": "marches_sylvestres",
+   "nom": "Marches Sylvestres",
+   "x": -2000,
+   "z": -19000,
+   "poids": 0.86,
+   "niveaux": [
+    15,
+    40
+   ],
+   "lieu": "coeur"
+  },
+  {
+   "id": "cote_des_brisants",
+   "nom": "Côte des Brisants",
+   "x": -50000,
+   "z": 4000,
+   "poids": 0.9,
+   "niveaux": [
+    20,
+    50
+   ],
+   "lieu": "ouest"
+  },
+  {
+   "id": "steppes_d_ocre",
+   "nom": "Steppes d'Ocre",
+   "x": -30000,
+   "z": 6000,
+   "poids": 0.88,
+   "niveaux": [
+    45,
+    80
+   ],
+   "lieu": "steppes"
+  },
+  {
+   "id": "mer_de_sable",
+   "nom": "Mer de Sable",
+   "x": -1000,
+   "z": 42000,
+   "poids": 0.8,
+   "niveaux": [
+    70,
+    105
+   ],
+   "lieu": "sud"
+  },
+  {
+   "id": "basses_fanges",
+   "nom": "Basses-Fanges",
+   "x": 30000,
+   "z": 33000,
+   "poids": 1.05,
+   "niveaux": [
+    35,
+    65
+   ],
+   "lieu": "sud_est"
+  },
+  {
+   "id": "terres_de_braise",
+   "nom": "Terres de Braise",
+   "x": 22000,
+   "z": 11000,
+   "poids": 0.75,
+   "niveaux": [
+    120,
+    165
+   ],
+   "lieu": "sud_est"
+  },
+  {
+   "id": "couronne_blanche",
+   "nom": "Couronne Blanche",
+   "x": 2000,
+   "z": -46000,
+   "poids": 0.95,
+   "niveaux": [
+    90,
+    135
+   ],
+   "lieu": "nord"
+  },
+  {
+   "id": "verte_demesure",
+   "nom": "Verte Démesure",
+   "x": 41000,
+   "z": -12000,
+   "poids": 1.05,
+   "niveaux": [
+    100,
+    140
+   ],
+   "lieu": "est"
+  },
+  {
+   "id": "confins_brises",
+   "nom": "Confins Brisés",
+   "x": -37000,
+   "z": -33000,
+   "poids": 1.15,
+   "niveaux": [
+    160,
+    200
+   ],
+   "lieu": "confins"
+  }
+ ],
+ "lieux": {
+  "coeur": [
+   "val_d_aube",
+   "marches_sylvestres"
+  ],
+  "ouest": [
+   "cote_des_brisants"
+  ],
+  "steppes": [
+   "steppes_d_ocre"
+  ],
+  "sud": [
+   "mer_de_sable"
+  ],
+  "sud_est": [
+   "basses_fanges",
+   "terres_de_braise"
+  ],
+  "nord": [
+   "couronne_blanche"
+  ],
+  "est": [
+   "verte_demesure"
+  ],
+  "confins": [
+   "confins_brises"
+  ]
+ },
+ "chaines": [
+  {
+   "id": "chaine_du_midi",
+   "nom": "Chaîne du Midi",
+   "pts": [
+    [
+     -22000,
+     22500
+    ],
+    [
+     -14000,
+     23500
+    ],
+    [
+     4000,
+     22000
+    ],
+    [
+     20000,
+     24000
+    ],
+    [
+     31000,
+     20000
+    ]
+   ],
+   "cols": [
+    [
+     -9000,
+     23000
+    ],
+    [
+     14000,
+     23000
+    ]
+   ],
+   "h": 1.0
+  },
+  {
+   "id": "dorsale_boreale",
+   "nom": "Dorsale Boréale",
+   "pts": [
+    [
+     -36000,
+     -30000
+    ],
+    [
+     -18000,
+     -33000
+    ],
+    [
+     0,
+     -32000
+    ],
+    [
+     18000,
+     -34000
+    ],
+    [
+     33000,
+     -29000
+    ]
+   ],
+   "cols": [
+    [
+     -12000,
+     -32500
+    ],
+    [
+     12000,
+     -33500
+    ]
+   ],
+   "h": 1.15
+  },
+  {
+   "id": "epine_orientale",
+   "nom": "Épine Orientale",
+   "pts": [
+    [
+     31000,
+     -25000
+    ],
+    [
+     34000,
+     -14000
+    ],
+    [
+     35000,
+     -2000
+    ],
+    [
+     33000,
+     9000
+    ]
+   ],
+   "cols": [
+    [
+     34500,
+     -8000
+    ]
+   ],
+   "h": 0.9
+  },
+  {
+   "id": "arete_occidentale",
+   "nom": "Arête Occidentale",
+   "pts": [
+    [
+     -43000,
+     -22000
+    ],
+    [
+     -41000,
+     -8000
+    ],
+    [
+     -41500,
+     8000
+    ],
+    [
+     -38000,
+     22000
+    ]
+   ],
+   "cols": [
+    [
+     -41300,
+     -14000
+    ],
+    [
+     -41000,
+     14000
+    ]
+   ],
+   "h": 0.8
+  },
+  {
+   "id": "massif_de_braise",
+   "nom": "Massif de Braise",
+   "pts": [
+    [
+     17000,
+     5000
+    ],
+    [
+     23000,
+     8000
+    ],
+    [
+     26000,
+     14000
+    ],
+    [
+     21000,
+     17000
+    ]
+   ],
+   "cols": [
+    [
+     19500,
+     12500
+    ],
+    [
+     24500,
+     5800
+    ]
+   ],
+   "h": 1.2
+  }
+ ],
+ "lacs": [
+  {
+   "id": "lac_miroir",
+   "nom": "Lac Miroir",
+   "c": [
+    -9000,
+    -13000
+   ],
+   "r": 2600
+  },
+  {
+   "id": "oasis_centrale",
+   "nom": "Grande Oasis",
+   "c": [
+    -7000,
+    41500
+   ],
+   "r": 1800
+  },
+  {
+   "id": "lac_des_salines",
+   "nom": "Lac des Salines",
+   "c": [
+    -29500,
+    29000
+   ],
+   "r": 3200
+  },
+  {
+   "id": "lac_de_cime",
+   "nom": "Lac de Cime",
+   "c": [
+    8000,
+    -42500
+   ],
+   "r": 1800
+  },
+  {
+   "id": "lac_des_fanges",
+   "nom": "Lac des Fanges",
+   "c": [
+    30000,
+    20500
+   ],
+   "r": 2200
+  }
+ ],
+ "fleuves": [
+  {
+   "id": "fleuve_d_aube",
+   "nom": "Fleuve d'Aube",
+   "region": "val_d_aube",
+   "fin": "lac:oasis_centrale",
+   "pts": [
+    [
+     1500,
+     -33000
+    ],
+    [
+     1000,
+     -26000
+    ],
+    [
+     -9000,
+     -15500
+    ],
+    [
+     -4000,
+     -6000
+    ],
+    [
+     -3000,
+     4000
+    ],
+    [
+     -8500,
+     15000
+    ],
+    [
+     -9500,
+     23000
+    ],
+    [
+     -8500,
+     32000
+    ],
+    [
+     -7000,
+     40000
+    ]
+   ]
+  },
+  {
+   "id": "riviere_de_la_sylve",
+   "nom": "Rivière de la Sylve",
+   "region": "marches_sylvestres",
+   "fin": "fleuve:fleuve_d_aube",
+   "pts": [
+    [
+     -14000,
+     -32000
+    ],
+    [
+     -11000,
+     -22000
+    ],
+    [
+     -9000,
+     -15500
+    ]
+   ]
+  },
+  {
+   "id": "fleuve_des_brisants",
+   "nom": "Fleuve des Brisants",
+   "region": "cote_des_brisants",
+   "fin": "mer",
+   "pts": [
+    [
+     -41000,
+     -16000
+    ],
+    [
+     -45000,
+     -9000
+    ],
+    [
+     -50000,
+     -3000
+    ],
+    [
+     -55500,
+     1500
+    ],
+    [
+     -57357.49751808797,
+     3019.77069661743
+    ]
+   ]
+  },
+  {
+   "id": "riviere_d_ocre",
+   "nom": "Rivière d'Ocre",
+   "region": "steppes_d_ocre",
+   "fin": "lac:lac_des_salines",
+   "pts": [
+    [
+     -40500,
+     12000
+    ],
+    [
+     -36000,
+     17000
+    ],
+    [
+     -32000,
+     23000
+    ],
+    [
+     -29500,
+     27500
+    ]
+   ]
+  },
+  {
+   "id": "riviere_verte",
+   "nom": "Rivière Verte",
+   "region": "verte_demesure",
+   "fin": "mer",
+   "pts": [
+    [
+     34800,
+     -11000
+    ],
+    [
+     40000,
+     -9000
+    ],
+    [
+     47000,
+     -6500
+    ],
+    [
+     54000,
+     -5000
+    ],
+    [
+     57500,
+     -4500
+    ],
+    [
+     59281.909088590095,
+     -4245.441558772844
+    ]
+   ]
+  },
+  {
+   "id": "fleuve_des_fanges",
+   "nom": "Fleuve des Fanges",
+   "region": "basses_fanges",
+   "fin": "mer",
+   "pts": [
+    [
+     30500,
+     21500
+    ],
+    [
+     32000,
+     28000
+    ],
+    [
+     36000,
+     35000
+    ],
+    [
+     41000,
+     41000
+    ],
+    [
+     44500,
+     46500
+    ],
+    [
+     44500,
+     46500
+    ]
+   ]
+  },
+  {
+   "id": "riviere_blanche",
+   "nom": "Rivière Blanche",
+   "region": "couronne_blanche",
+   "fin": "mer",
+   "pts": [
+    [
+     8000,
+     -41000
+    ],
+    [
+     10500,
+     -48000
+    ],
+    [
+     13000,
+     -54000
+    ],
+    [
+     13500,
+     -57500
+    ],
+    [
+     13500,
+     -57500
+    ]
+   ]
+  },
+  {
+   "id": "oued_des_dunes",
+   "nom": "Oued des Dunes",
+   "region": "mer_de_sable",
+   "fin": "lac:oasis_centrale",
+   "pts": [
+    [
+     14000,
+     24000
+    ],
+    [
+     11000,
+     31000
+    ],
+    [
+     4000,
+     37000
+    ],
+    [
+     -5500,
+     40800
+    ]
+   ]
+  },
+  {
+   "id": "ruisseau_des_titans",
+   "nom": "Ruisseau des Titans",
+   "region": "confins_brises",
+   "fin": "mer",
+   "pts": [
+    [
+     -30000,
+     -31000
+    ],
+    [
+     -37000,
+     -38000
+    ],
+    [
+     -43000,
+     -44000
+    ],
+    [
+     -43000,
+     -44000
+    ]
+   ]
+  },
+  {
+   "id": "riviere_de_braise",
+   "nom": "Rivière de Braise",
+   "region": "terres_de_braise",
+   "fin": "lac:lac_des_fanges",
+   "pts": [
+    [
+     26500,
+     14500
+    ],
+    [
+     28500,
+     17500
+    ],
+    [
+     30000,
+     20500
+    ]
+   ]
+  }
+ ],
+ "reperes": [
+  {
+   "region": "val_d_aube",
+   "nom": "L'Arbre-Monde (provisoire)",
+   "x": 4000,
+   "z": -3000,
+   "genre": "arbre colossal"
+  },
+  {
+   "region": "marches_sylvestres",
+   "nom": "Cime des Hérons",
+   "x": -6000,
+   "z": -24000,
+   "genre": "arbre géant"
+  },
+  {
+   "region": "cote_des_brisants",
+   "nom": "Phare des Brisants",
+   "x": -54000,
+   "z": 7000,
+   "genre": "phare"
+  },
+  {
+   "region": "steppes_d_ocre",
+   "nom": "Kourgane du Premier Khan",
+   "x": -29000,
+   "z": 4000,
+   "genre": "tertre"
+  },
+  {
+   "region": "mer_de_sable",
+   "nom": "Sphinge Ensablée",
+   "x": 6000,
+   "z": 45000,
+   "genre": "statue"
+  },
+  {
+   "region": "basses_fanges",
+   "nom": "Souche Noyée",
+   "x": 37000,
+   "z": 33000,
+   "genre": "souche"
+  },
+  {
+   "region": "terres_de_braise",
+   "nom": "Mont Ardent",
+   "x": 22000,
+   "z": 10500,
+   "genre": "volcan"
+  },
+  {
+   "region": "couronne_blanche",
+   "nom": "Pic Sans-Nom",
+   "x": 2000,
+   "z": -45500,
+   "genre": "pic"
+  },
+  {
+   "region": "verte_demesure",
+   "nom": "Temple-Colosse",
+   "x": 45000,
+   "z": -12000,
+   "genre": "ruine"
+  },
+  {
+   "region": "confins_brises",
+   "nom": "Épée du Titan",
+   "x": -41000,
+   "z": -40000,
+   "genre": "ruine titanesque"
+  }
+ ]
+}

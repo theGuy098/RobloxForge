@@ -1,0 +1,436 @@
+--!nocheck
+-- Effets visuels d'armure. Données uniquement ; le client les joue (format : shared/logic/Vfx.lua).
+-- Identités : leger = tissu/cuir, feuilles et plumes, vert clair ; moyen = mailles, étincelles bleutées ;
+-- lourd = métal, éclats et anneau au sol, orange/doré.
+
+return {
+	-- Auras permanentes (loop = true, count <= 20, somme <= 80) : rare 1 couche, epique 2, legendaire 3.
+	aura_leger_rare = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "leaf",
+				color = { 120, 220, 150 },
+				size = 0.4,
+				duration = 1.5,
+				count = 5,
+				loop = true,
+			},
+		},
+	},
+	aura_leger_epique = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "leaf",
+				color = { 120, 220, 150 },
+				color2 = { 200, 255, 190 },
+				size = 0.4,
+				duration = 1.5,
+				count = 6,
+				loop = true,
+			},
+			{
+				kind = "orbit",
+				anchor = "caster",
+				texture = "feather",
+				color = { 170, 235, 160 },
+				size = 0.3,
+				duration = 2,
+				count = 4,
+				speed = 6,
+				loop = true,
+			},
+		},
+	},
+	aura_leger_legendaire = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "leaf",
+				color = { 120, 220, 150 },
+				color2 = { 200, 255, 190 },
+				size = 0.4,
+				duration = 1.5,
+				count = 5,
+				loop = true,
+			},
+			{
+				kind = "orbit",
+				anchor = "caster",
+				texture = "feather",
+				color = { 170, 235, 160 },
+				size = 0.3,
+				duration = 2,
+				count = 4,
+				speed = 6,
+				loop = true,
+			},
+			{
+				kind = "ring",
+				anchor = "ground",
+				texture = "leaf",
+				color = { 220, 255, 200 },
+				size = 3,
+				duration = 2,
+				count = 3,
+				loop = true,
+			},
+		},
+	},
+	aura_moyen_rare = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "spark",
+				color = { 150, 200, 255 },
+				size = 0.4,
+				duration = 1.2,
+				count = 6,
+				loop = true,
+			},
+		},
+	},
+	aura_moyen_epique = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "spark",
+				color = { 150, 200, 255 },
+				color2 = { 210, 230, 255 },
+				size = 0.4,
+				duration = 1.2,
+				count = 6,
+				loop = true,
+			},
+			{
+				kind = "orbit",
+				anchor = "caster",
+				texture = "bolt",
+				color = { 120, 170, 255 },
+				size = 0.3,
+				duration = 1.5,
+				count = 4,
+				speed = 8,
+				loop = true,
+			},
+		},
+	},
+	aura_moyen_legendaire = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "spark",
+				color = { 150, 200, 255 },
+				color2 = { 210, 230, 255 },
+				size = 0.4,
+				duration = 1.2,
+				count = 6,
+				loop = true,
+			},
+			{
+				kind = "orbit",
+				anchor = "caster",
+				texture = "bolt",
+				color = { 120, 170, 255 },
+				size = 0.3,
+				duration = 1.5,
+				count = 4,
+				speed = 8,
+				loop = true,
+			},
+			{
+				kind = "ring",
+				anchor = "ground",
+				texture = "rune",
+				color = { 120, 170, 255 },
+				size = 3.5,
+				duration = 2,
+				count = 4,
+				loop = true,
+			},
+		},
+	},
+	aura_lourd_rare = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 170, 60 },
+				size = 0.5,
+				duration = 1.5,
+				count = 5,
+				loop = true,
+			},
+		},
+	},
+	aura_lourd_epique = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 170, 60 },
+				color2 = { 255, 215, 110 },
+				size = 0.5,
+				duration = 1.5,
+				count = 5,
+				loop = true,
+			},
+			{
+				kind = "orbit",
+				anchor = "caster",
+				texture = "spark",
+				color = { 255, 215, 110 },
+				size = 0.3,
+				duration = 1.5,
+				count = 4,
+				speed = 8,
+				loop = true,
+			},
+		},
+	},
+	aura_lourd_legendaire = {
+		layers = {
+			{
+				kind = "aura",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 170, 60 },
+				color2 = { 255, 215, 110 },
+				size = 0.5,
+				duration = 1.5,
+				count = 5,
+				loop = true,
+			},
+			{
+				kind = "orbit",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 215, 110 },
+				size = 0.4,
+				duration = 2,
+				count = 4,
+				speed = 10,
+				loop = true,
+			},
+			{
+				kind = "ring",
+				anchor = "ground",
+				texture = "spark",
+				color = { 255, 200, 100 },
+				size = 4,
+				duration = 2,
+				count = 6,
+				loop = true,
+			},
+		},
+	},
+
+	-- Coup encaissé (pas de loop).
+	hit_leger = {
+		layers = {
+			{
+				kind = "burst",
+				anchor = "caster",
+				texture = "leaf",
+				color = { 120, 220, 150 },
+				size = 0.4,
+				duration = 0.4,
+				count = 8,
+				speed = 8,
+			},
+			{
+				kind = "shake",
+				anchor = "caster",
+				texture = "leaf",
+				color = { 255, 255, 255 },
+				size = 0.2,
+				duration = 0.12,
+			},
+		},
+	},
+	hit_moyen = {
+		layers = {
+			{
+				kind = "burst",
+				anchor = "caster",
+				texture = "spark",
+				color = { 150, 200, 255 },
+				size = 0.4,
+				duration = 0.3,
+				count = 12,
+				speed = 12,
+			},
+			{
+				kind = "shake",
+				anchor = "caster",
+				texture = "spark",
+				color = { 255, 255, 255 },
+				size = 0.3,
+				duration = 0.15,
+			},
+		},
+	},
+	hit_lourd = {
+		layers = {
+			{
+				kind = "burst",
+				anchor = "caster",
+				texture = "spark",
+				color = { 255, 200, 120 },
+				size = 0.5,
+				duration = 0.2,
+				count = 12,
+				speed = 14,
+			},
+			{
+				kind = "shake",
+				anchor = "caster",
+				texture = "spark",
+				color = { 255, 255, 255 },
+				size = 0.4,
+				duration = 0.15,
+			},
+		},
+	},
+
+	-- Parade (pas de loop).
+	block_leger = {
+		layers = {
+			{
+				kind = "flash",
+				anchor = "caster",
+				texture = "feather",
+				color = { 170, 235, 160 },
+				size = 2,
+				duration = 0.2,
+			},
+		},
+	},
+	block_moyen = {
+		layers = {
+			{
+				kind = "flash",
+				anchor = "caster",
+				texture = "spark",
+				color = { 150, 200, 255 },
+				size = 2.5,
+				duration = 0.2,
+			},
+			{
+				kind = "shockwave",
+				anchor = "caster",
+				texture = "spark",
+				color = { 150, 200, 255 },
+				size = 3,
+				duration = 0.3,
+			},
+		},
+	},
+	block_lourd = {
+		layers = {
+			{
+				kind = "flash",
+				anchor = "caster",
+				texture = "orb",
+				color = { 255, 215, 110 },
+				size = 3,
+				duration = 0.2,
+			},
+			{
+				kind = "shockwave",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 170, 60 },
+				size = 4,
+				duration = 0.35,
+			},
+			{
+				kind = "shake",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 255, 255 },
+				size = 0.4,
+				duration = 0.15,
+			},
+		},
+	},
+
+	-- Bris d'armure (pas de loop).
+	break_leger = {
+		layers = {
+			{
+				kind = "burst",
+				anchor = "caster",
+				texture = "feather",
+				color = { 120, 220, 150 },
+				color2 = { 200, 255, 190 },
+				size = 0.3,
+				duration = 0.8,
+				count = 15,
+				speed = 10,
+			},
+		},
+	},
+	break_moyen = {
+		layers = {
+			{
+				kind = "burst",
+				anchor = "caster",
+				texture = "spark",
+				color = { 150, 200, 255 },
+				size = 0.3,
+				duration = 0.6,
+				count = 20,
+				speed = 14,
+			},
+			{
+				kind = "shake",
+				anchor = "caster",
+				texture = "spark",
+				color = { 255, 255, 255 },
+				size = 0.3,
+				duration = 0.2,
+			},
+		},
+	},
+	break_lourd = {
+		layers = {
+			{
+				kind = "burst",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 170, 60 },
+				color2 = { 255, 215, 110 },
+				size = 0.5,
+				duration = 0.8,
+				count = 25,
+				speed = 16,
+			},
+			{
+				kind = "shockwave",
+				anchor = "ground",
+				texture = "shard",
+				color = { 255, 200, 100 },
+				size = 5,
+				duration = 0.5,
+			},
+			{
+				kind = "shake",
+				anchor = "caster",
+				texture = "shard",
+				color = { 255, 255, 255 },
+				size = 0.5,
+				duration = 0.25,
+			},
+		},
+	},
+}

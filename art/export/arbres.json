@@ -1,0 +1,190 @@
+{
+ "Arbre_chene": {
+  "bois": {
+   "tris": 248,
+   "rgb": [
+    88,
+    64,
+    46
+   ]
+  },
+  "feuillage": {
+   "tris": 1360,
+   "rgb": [
+    74,
+    104,
+    46
+   ]
+  }
+ },
+ "Arbre_bouleau": {
+  "bois": {
+   "tris": 232,
+   "rgb": [
+    206,
+    200,
+    188
+   ]
+  },
+  "feuillage": {
+   "tris": 1190,
+   "rgb": [
+    126,
+    150,
+    62
+   ]
+  },
+  "marques": {
+   "tris": 48,
+   "rgb": [
+    50,
+    44,
+    40
+   ]
+  }
+ },
+ "Arbre_erable": {
+  "bois": {
+   "tris": 232,
+   "rgb": [
+    88,
+    64,
+    46
+   ]
+  },
+  "feuillage": {
+   "tris": 1190,
+   "rgb": [
+    170,
+    92,
+    40
+   ]
+  }
+ },
+ "Arbre_pommier": {
+  "bois": {
+   "tris": 232,
+   "rgb": [
+    88,
+    64,
+    46
+   ]
+  },
+  "feuillage": {
+   "tris": 1190,
+   "rgb": [
+    86,
+    118,
+    48
+   ]
+  },
+  "fruits": {
+   "tris": 700,
+   "rgb": [
+    176,
+    48,
+    38
+   ]
+  }
+ },
+ "Arbre_saule": {
+  "bois": {
+   "tris": 248,
+   "rgb": [
+    88,
+    64,
+    46
+   ]
+  },
+  "feuillage": {
+   "tris": 1274,
+   "rgb": [
+    122,
+    142,
+    70
+   ]
+  }
+ },
+ "Arbre_peuplier": {
+  "bois": {
+   "tris": 136,
+   "rgb": [
+    88,
+    64,
+    46
+   ]
+  },
+  "feuillage": {
+   "tris": 1120,
+   "rgb": [
+    82,
+    112,
+    52
+   ]
+  }
+ },
+ "Arbre_sapin": {
+  "bois": {
+   "tris": 136,
+   "rgb": [
+    88,
+    64,
+    46
+   ]
+  },
+  "feuillage": {
+   "tris": 256,
+   "rgb": [
+    40,
+    76,
+    50
+   ]
+  }
+ },
+ "Arbre_epicea": {
+  "bois": {
+   "tris": 136,
+   "rgb": [
+    88,
+    64,
+    46
+   ]
+  },
+  "feuillage": {
+   "tris": 384,
+   "rgb": [
+    52,
+    84,
+    62
+   ]
+  }
+ },
+ "Arbre_pin_parasol": {
+  "bois": {
+   "tris": 232,
+   "rgb": [
+    112,
+    72,
+    50
+   ]
+  },
+  "feuillage": {
+   "tris": 1190,
+   "rgb": [
+    66,
+    96,
+    52
+   ]
+  }
+ },
+ "Arbre_arbre_mort": {
+  "bois": {
+   "tris": 484,
+   "rgb": [
+    104,
+    94,
+    84
+   ]
+  }
+ }
+}

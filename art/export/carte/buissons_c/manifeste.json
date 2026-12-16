@@ -1,0 +1,1302 @@
+{
+ "version": 1,
+ "domaine": "buissons_c",
+ "unite": "1 unité = 1 stud, base à z = 0, Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Trunk": "tiges, rameaux, épines, tiges mortes (couleur de bois)",
+  "Foliage_A": "feuilles sombres (dessous, intérieur)",
+  "Foliage_B": "feuilles claires (dessus, extérieur)",
+  "Accent": "fleurs et baies"
+ },
+ "modeles": [
+  {
+   "nom": "BuissonC_troene_01",
+   "fichier": "BuissonC_troene_01.glb",
+   "lod_fichier": "BuissonC_troene_01_LOD1.glb",
+   "triangles": {
+    "total": 1974,
+    "Trunk": 486,
+    "Foliage_A": 344,
+    "Foliage_B": 760,
+    "Accent": 384
+   },
+   "triangles_lod1": {
+    "total": 587,
+    "Trunk": 135,
+    "Foliage_A": 136,
+    "Foliage_B": 220,
+    "Accent": 96
+   },
+   "taille": [
+    4.41,
+    3.37,
+    3.63
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     98,
+     76,
+     58
+    ],
+    "Foliage_A": [
+     34,
+     90,
+     46
+    ],
+    "Foliage_B": [
+     84,
+     152,
+     62
+    ],
+    "Accent": [
+     246,
+     240,
+     224
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "foret_feuillus",
+    "vallee_fluviale"
+   ],
+   "notes": "Troène commun : feuilles ovales opposées, grappes coniques de fleurs blanches."
+  },
+  {
+   "nom": "BuissonC_troene_02",
+   "fichier": "BuissonC_troene_02.glb",
+   "lod_fichier": "BuissonC_troene_02_LOD1.glb",
+   "triangles": {
+    "total": 1973,
+    "Trunk": 405,
+    "Foliage_A": 280,
+    "Foliage_B": 1032,
+    "Accent": 256
+   },
+   "triangles_lod1": {
+    "total": 589,
+    "Trunk": 173,
+    "Foliage_A": 104,
+    "Foliage_B": 216,
+    "Accent": 96
+   },
+   "taille": [
+    4.36,
+    2.61,
+    3.46
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     72,
+     56
+    ],
+    "Foliage_A": [
+     28,
+     80,
+     44
+    ],
+    "Foliage_B": [
+     72,
+     140,
+     58
+    ],
+    "Accent": [
+     40,
+     36,
+     64
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "foret_feuillus",
+    "vallee_fluviale"
+   ],
+   "notes": "Troène en baies : grappes de baies noir bleuté, feuillage sombre."
+  },
+  {
+   "nom": "BuissonC_troene_03",
+   "fichier": "BuissonC_troene_03.glb",
+   "lod_fichier": "BuissonC_troene_03_LOD1.glb",
+   "triangles": {
+    "total": 1974,
+    "Trunk": 488,
+    "Foliage_A": 544,
+    "Foliage_B": 678,
+    "Accent": 264
+   },
+   "triangles_lod1": {
+    "total": 585,
+    "Trunk": 181,
+    "Foliage_A": 72,
+    "Foliage_B": 236,
+    "Accent": 96
+   },
+   "taille": [
+    3.12,
+    4.42,
+    4.03
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     104,
+     82,
+     58
+    ],
+    "Foliage_A": [
+     74,
+     120,
+     44
+    ],
+    "Foliage_B": [
+     150,
+     192,
+     66
+    ],
+    "Accent": [
+     250,
+     244,
+     214
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "foret_feuillus",
+    "vallee_fluviale"
+   ],
+   "notes": "Troène doré : feuillage jaune-vert, fleurs crème."
+  },
+  {
+   "nom": "BuissonC_eglantier_01",
+   "fichier": "BuissonC_eglantier_01.glb",
+   "lod_fichier": "BuissonC_eglantier_01_LOD1.glb",
+   "triangles": {
+    "total": 1978,
+    "Trunk": 826,
+    "Foliage_A": 408,
+    "Foliage_B": 504,
+    "Accent": 240
+   },
+   "triangles_lod1": {
+    "total": 568,
+    "Trunk": 184,
+    "Foliage_A": 48,
+    "Foliage_B": 216,
+    "Accent": 120
+   },
+   "taille": [
+    5.43,
+    5.9,
+    4.15
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     68,
+     58
+    ],
+    "Foliage_A": [
+     44,
+     102,
+     52
+    ],
+    "Foliage_B": [
+     96,
+     158,
+     70
+    ],
+    "Accent": [
+     240,
+     132,
+     172
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "foret_feuillus",
+    "lande_bruyere",
+    "falaises_calcaires"
+   ],
+   "notes": "Églantier : cannes arquées épineuses, feuilles composées, fleurs roses à cinq pétales."
+  },
+  {
+   "nom": "BuissonC_eglantier_02",
+   "fichier": "BuissonC_eglantier_02.glb",
+   "lod_fichier": "BuissonC_eglantier_02_LOD1.glb",
+   "triangles": {
+    "total": 1978,
+    "Trunk": 826,
+    "Foliage_A": 264,
+    "Foliage_B": 648,
+    "Accent": 240
+   },
+   "triangles_lod1": {
+    "total": 588,
+    "Trunk": 176,
+    "Foliage_A": 72,
+    "Foliage_B": 240,
+    "Accent": 100
+   },
+   "taille": [
+    6.04,
+    4.78,
+    3.62
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     62,
+     56
+    ],
+    "Foliage_A": [
+     40,
+     96,
+     50
+    ],
+    "Foliage_B": [
+     90,
+     150,
+     66
+    ],
+    "Accent": [
+     226,
+     84,
+     140
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "foret_feuillus",
+    "lande_bruyere",
+    "falaises_calcaires"
+   ],
+   "notes": "Églantier rose vif, port plus étalé."
+  },
+  {
+   "nom": "BuissonC_eglantier_03",
+   "fichier": "BuissonC_eglantier_03.glb",
+   "lod_fichier": "BuissonC_eglantier_03_LOD1.glb",
+   "triangles": {
+    "total": 1964,
+    "Trunk": 820,
+    "Foliage_A": 336,
+    "Foliage_B": 504,
+    "Accent": 304
+   },
+   "triangles_lod1": {
+    "total": 584,
+    "Trunk": 176,
+    "Foliage_A": 72,
+    "Foliage_B": 240,
+    "Accent": 96
+   },
+   "taille": [
+    4.91,
+    4.92,
+    3.72
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     72,
+     60
+    ],
+    "Foliage_A": [
+     48,
+     104,
+     54
+    ],
+    "Foliage_B": [
+     100,
+     160,
+     72
+    ],
+    "Accent": [
+     214,
+     52,
+     44
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "foret_feuillus",
+    "lande_bruyere",
+    "falaises_calcaires"
+   ],
+   "notes": "Églantier à cynorrhodons : baies rouges oblongues, quelques fleurs pâles."
+  },
+  {
+   "nom": "BuissonC_buisson_ardent_01",
+   "fichier": "BuissonC_buisson_ardent_01.glb",
+   "lod_fichier": "BuissonC_buisson_ardent_01_LOD1.glb",
+   "triangles": {
+    "total": 1974,
+    "Trunk": 534,
+    "Foliage_A": 344,
+    "Foliage_B": 680,
+    "Accent": 416
+   },
+   "triangles_lod1": {
+    "total": 589,
+    "Trunk": 165,
+    "Foliage_A": 72,
+    "Foliage_B": 232,
+    "Accent": 120
+   },
+   "taille": [
+    3.51,
+    3.94,
+    3.28
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     76,
+     58
+    ],
+    "Foliage_A": [
+     30,
+     84,
+     44
+    ],
+    "Foliage_B": [
+     72,
+     142,
+     56
+    ],
+    "Accent": [
+     224,
+     46,
+     30
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "steppe",
+    "foret_feuillus"
+   ],
+   "notes": "Buisson ardent : tiges épineuses, petites feuilles luisantes, grappes de baies rouges."
+  },
+  {
+   "nom": "BuissonC_buisson_ardent_02",
+   "fichier": "BuissonC_buisson_ardent_02.glb",
+   "lod_fichier": "BuissonC_buisson_ardent_02_LOD1.glb",
+   "triangles": {
+    "total": 1971,
+    "Trunk": 451,
+    "Foliage_A": 448,
+    "Foliage_B": 656,
+    "Accent": 416
+   },
+   "triangles_lod1": {
+    "total": 589,
+    "Trunk": 165,
+    "Foliage_A": 104,
+    "Foliage_B": 200,
+    "Accent": 120
+   },
+   "taille": [
+    2.36,
+    3.2,
+    3.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     74,
+     56
+    ],
+    "Foliage_A": [
+     34,
+     88,
+     46
+    ],
+    "Foliage_B": [
+     78,
+     148,
+     58
+    ],
+    "Accent": [
+     242,
+     130,
+     32
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "steppe",
+    "foret_feuillus"
+   ],
+   "notes": "Buisson ardent orangé."
+  },
+  {
+   "nom": "BuissonC_buisson_ardent_03",
+   "fichier": "BuissonC_buisson_ardent_03.glb",
+   "lod_fichier": "BuissonC_buisson_ardent_03_LOD1.glb",
+   "triangles": {
+    "total": 1974,
+    "Trunk": 534,
+    "Foliage_A": 296,
+    "Foliage_B": 728,
+    "Accent": 416
+   },
+   "triangles_lod1": {
+    "total": 589,
+    "Trunk": 189,
+    "Foliage_A": 112,
+    "Foliage_B": 168,
+    "Accent": 120
+   },
+   "taille": [
+    5.73,
+    3.8,
+    3.41
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     102,
+     80,
+     60
+    ],
+    "Foliage_A": [
+     36,
+     90,
+     44
+    ],
+    "Foliage_B": [
+     82,
+     150,
+     56
+    ],
+    "Accent": [
+     246,
+     196,
+     40
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "steppe",
+    "foret_feuillus"
+   ],
+   "notes": "Buisson ardent jaune d'or."
+  },
+  {
+   "nom": "BuissonC_rhododendron_01",
+   "fichier": "BuissonC_rhododendron_01.glb",
+   "lod_fichier": "BuissonC_rhododendron_01_LOD1.glb",
+   "triangles": {
+    "total": 1966,
+    "Trunk": 428,
+    "Foliage_A": 416,
+    "Foliage_B": 912,
+    "Accent": 210
+   },
+   "triangles_lod1": {
+    "total": 590,
+    "Trunk": 158,
+    "Foliage_A": 120,
+    "Foliage_B": 272,
+    "Accent": 40
+   },
+   "taille": [
+    4.72,
+    4.47,
+    3.53
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     68,
+     56
+    ],
+    "Foliage_A": [
+     22,
+     74,
+     48
+    ],
+    "Foliage_B": [
+     54,
+     126,
+     68
+    ],
+    "Accent": [
+     206,
+     66,
+     156
+    ]
+   },
+   "biomes": [
+    "foret_nuages",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude",
+    "fjords",
+    "bois_feerique"
+   ],
+   "notes": "Rhododendron : grandes feuilles lisses coriaces, bouquets de fleurs en entonnoir."
+  },
+  {
+   "nom": "BuissonC_rhododendron_02",
+   "fichier": "BuissonC_rhododendron_02.glb",
+   "lod_fichier": "BuissonC_rhododendron_02_LOD1.glb",
+   "triangles": {
+    "total": 1975,
+    "Trunk": 357,
+    "Foliage_A": 368,
+    "Foliage_B": 1040,
+    "Accent": 210
+   },
+   "triangles_lod1": {
+    "total": 590,
+    "Trunk": 158,
+    "Foliage_A": 120,
+    "Foliage_B": 272,
+    "Accent": 40
+   },
+   "taille": [
+    4.05,
+    3.94,
+    3.19
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     72,
+     58
+    ],
+    "Foliage_A": [
+     24,
+     78,
+     50
+    ],
+    "Foliage_B": [
+     60,
+     132,
+     72
+    ],
+    "Accent": [
+     246,
+     224,
+     232
+    ]
+   },
+   "biomes": [
+    "foret_nuages",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude",
+    "fjords",
+    "bois_feerique"
+   ],
+   "notes": "Rhododendron blanc rosé."
+  },
+  {
+   "nom": "BuissonC_rhododendron_03",
+   "fichier": "BuissonC_rhododendron_03.glb",
+   "lod_fichier": "BuissonC_rhododendron_03_LOD1.glb",
+   "triangles": {
+    "total": 1972,
+    "Trunk": 428,
+    "Foliage_A": 320,
+    "Foliage_B": 944,
+    "Accent": 280
+   },
+   "triangles_lod1": {
+    "total": 591,
+    "Trunk": 151,
+    "Foliage_A": 120,
+    "Foliage_B": 280,
+    "Accent": 40
+   },
+   "taille": [
+    6.54,
+    4.56,
+    3.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     64,
+     54
+    ],
+    "Foliage_A": [
+     20,
+     70,
+     46
+    ],
+    "Foliage_B": [
+     50,
+     120,
+     64
+    ],
+    "Accent": [
+     206,
+     36,
+     64
+    ]
+   },
+   "biomes": [
+    "foret_nuages",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude",
+    "fjords",
+    "bois_feerique"
+   ],
+   "notes": "Rhododendron rouge sombre."
+  },
+  {
+   "nom": "BuissonC_laurier_01",
+   "fichier": "BuissonC_laurier_01.glb",
+   "lod_fichier": "BuissonC_laurier_01_LOD1.glb",
+   "triangles": {
+    "total": 1975,
+    "Trunk": 471,
+    "Foliage_A": 424,
+    "Foliage_B": 888,
+    "Accent": 192
+   },
+   "triangles_lod1": {
+    "total": 590,
+    "Trunk": 150,
+    "Foliage_A": 80,
+    "Foliage_B": 288,
+    "Accent": 72
+   },
+   "taille": [
+    4.83,
+    5.53,
+    4.56
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     70,
+     52
+    ],
+    "Foliage_A": [
+     26,
+     84,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     160,
+     66
+    ],
+    "Accent": [
+     46,
+     28,
+     62
+    ]
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "oasis",
+    "bocage_agricole",
+    "archipel_tropical",
+    "vallee_fluviale"
+   ],
+   "notes": "Laurier : feuilles lancéolées brillantes, baies noires."
+  },
+  {
+   "nom": "BuissonC_laurier_02",
+   "fichier": "BuissonC_laurier_02.glb",
+   "lod_fichier": "BuissonC_laurier_02_LOD1.glb",
+   "triangles": {
+    "total": 1969,
+    "Trunk": 457,
+    "Foliage_A": 568,
+    "Foliage_B": 736,
+    "Accent": 208
+   },
+   "triangles_lod1": {
+    "total": 590,
+    "Trunk": 158,
+    "Foliage_A": 88,
+    "Foliage_B": 280,
+    "Accent": 64
+   },
+   "taille": [
+    4.0,
+    4.59,
+    4.34
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     72,
+     54
+    ],
+    "Foliage_A": [
+     30,
+     88,
+     50
+    ],
+    "Foliage_B": [
+     96,
+     166,
+     68
+    ],
+    "Accent": [
+     238,
+     224,
+     120
+    ]
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "oasis",
+    "bocage_agricole",
+    "archipel_tropical",
+    "vallee_fluviale"
+   ],
+   "notes": "Laurier fleuri : ombelles jaune pâle."
+  },
+  {
+   "nom": "BuissonC_laurier_03",
+   "fichier": "BuissonC_laurier_03.glb",
+   "lod_fichier": "BuissonC_laurier_03_LOD1.glb",
+   "triangles": {
+    "total": 1971,
+    "Trunk": 451,
+    "Foliage_A": 360,
+    "Foliage_B": 976,
+    "Accent": 184
+   },
+   "triangles_lod1": {
+    "total": 590,
+    "Trunk": 174,
+    "Foliage_A": 128,
+    "Foliage_B": 216,
+    "Accent": 72
+   },
+   "taille": [
+    5.58,
+    5.48,
+    4.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     68,
+     50
+    ],
+    "Foliage_A": [
+     24,
+     80,
+     46
+    ],
+    "Foliage_B": [
+     84,
+     154,
+     62
+    ],
+    "Accent": [
+     90,
+     44,
+     100
+    ]
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "oasis",
+    "bocage_agricole",
+    "archipel_tropical",
+    "vallee_fluviale"
+   ],
+   "notes": "Laurier large : feuilles plus longues, baies vertes et violettes."
+  },
+  {
+   "nom": "BuissonC_the_01",
+   "fichier": "BuissonC_the_01.glb",
+   "lod_fichier": "BuissonC_the_01_LOD1.glb",
+   "triangles": {
+    "total": 1970,
+    "Trunk": 430,
+    "Foliage_A": 576,
+    "Foliage_B": 784,
+    "Accent": 180
+   },
+   "triangles_lod1": {
+    "total": 590,
+    "Trunk": 158,
+    "Foliage_A": 120,
+    "Foliage_B": 272,
+    "Accent": 40
+   },
+   "taille": [
+    4.09,
+    2.82,
+    3.72
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     74,
+     56
+    ],
+    "Foliage_A": [
+     22,
+     72,
+     46
+    ],
+    "Foliage_B": [
+     62,
+     126,
+     62
+    ],
+    "Accent": [
+     240,
+     118,
+     150
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "bois_feerique",
+    "archipel_tropical",
+    "foret_bambous"
+   ],
+   "notes": "Camélia rose : feuilles ovales vernissées, fleurs doubles."
+  },
+  {
+   "nom": "BuissonC_the_02",
+   "fichier": "BuissonC_the_02.glb",
+   "lod_fichier": "BuissonC_the_02_LOD1.glb",
+   "triangles": {
+    "total": 1966,
+    "Trunk": 426,
+    "Foliage_A": 592,
+    "Foliage_B": 768,
+    "Accent": 180
+   },
+   "triangles_lod1": {
+    "total": 590,
+    "Trunk": 150,
+    "Foliage_A": 88,
+    "Foliage_B": 312,
+    "Accent": 40
+   },
+   "taille": [
+    3.31,
+    3.77,
+    3.09
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     78,
+     58
+    ],
+    "Foliage_A": [
+     24,
+     76,
+     48
+    ],
+    "Foliage_B": [
+     66,
+     130,
+     64
+    ],
+    "Accent": [
+     248,
+     242,
+     238
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "bois_feerique",
+    "archipel_tropical",
+    "foret_bambous"
+   ],
+   "notes": "Camélia blanc."
+  },
+  {
+   "nom": "BuissonC_the_03",
+   "fichier": "BuissonC_the_03.glb",
+   "lod_fichier": "BuissonC_the_03_LOD1.glb",
+   "triangles": {
+    "total": 1971,
+    "Trunk": 339,
+    "Foliage_A": 384,
+    "Foliage_B": 968,
+    "Accent": 280
+   },
+   "triangles_lod1": {
+    "total": 586,
+    "Trunk": 150,
+    "Foliage_A": 88,
+    "Foliage_B": 248,
+    "Accent": 100
+   },
+   "taille": [
+    2.36,
+    3.01,
+    2.44
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     104,
+     82,
+     60
+    ],
+    "Foliage_A": [
+     34,
+     90,
+     46
+    ],
+    "Foliage_B": [
+     88,
+     150,
+     58
+    ],
+    "Accent": [
+     250,
+     246,
+     236
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "bois_feerique",
+    "archipel_tropical",
+    "foret_bambous"
+   ],
+   "notes": "Théier : petites feuilles serrées, fleurs blanches à cinq pétales."
+  },
+  {
+   "nom": "BuissonC_bruyere_01",
+   "fichier": "BuissonC_bruyere_01.glb",
+   "lod_fichier": "BuissonC_bruyere_01_LOD1.glb",
+   "triangles": {
+    "total": 1973,
+    "Trunk": 387,
+    "Foliage_A": 288,
+    "Foliage_B": 978,
+    "Accent": 320
+   },
+   "triangles_lod1": {
+    "total": 592,
+    "Trunk": 157,
+    "Foliage_A": 162,
+    "Foliage_B": 168,
+    "Accent": 105
+   },
+   "taille": [
+    3.09,
+    2.93,
+    3.19
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     98,
+     72,
+     54
+    ],
+    "Foliage_A": [
+     62,
+     92,
+     50
+    ],
+    "Foliage_B": [
+     112,
+     152,
+     66
+    ],
+    "Accent": [
+     244,
+     238,
+     226
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "toundra",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "foret_coniferes"
+   ],
+   "notes": "Bruyère arborescente : touffe dense d'aiguilles, clochettes blanches."
+  },
+  {
+   "nom": "BuissonC_bruyere_02",
+   "fichier": "BuissonC_bruyere_02.glb",
+   "lod_fichier": "BuissonC_bruyere_02_LOD1.glb",
+   "triangles": {
+    "total": 1973,
+    "Trunk": 381,
+    "Foliage_A": 528,
+    "Foliage_B": 744,
+    "Accent": 320
+   },
+   "triangles_lod1": {
+    "total": 588,
+    "Trunk": 165,
+    "Foliage_A": 66,
+    "Foliage_B": 252,
+    "Accent": 105
+   },
+   "taille": [
+    2.45,
+    2.77,
+    2.59
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     94,
+     68,
+     52
+    ],
+    "Foliage_A": [
+     60,
+     90,
+     52
+    ],
+    "Foliage_B": [
+     108,
+     150,
+     68
+    ],
+    "Accent": [
+     236,
+     164,
+     196
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "toundra",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "foret_coniferes"
+   ],
+   "notes": "Bruyère rose pâle."
+  },
+  {
+   "nom": "BuissonC_bruyere_03",
+   "fichier": "BuissonC_bruyere_03.glb",
+   "lod_fichier": "BuissonC_bruyere_03_LOD1.glb",
+   "triangles": {
+    "total": 1971,
+    "Trunk": 373,
+    "Foliage_A": 216,
+    "Foliage_B": 1062,
+    "Accent": 320
+   },
+   "triangles_lod1": {
+    "total": 586,
+    "Trunk": 157,
+    "Foliage_A": 90,
+    "Foliage_B": 234,
+    "Accent": 105
+   },
+   "taille": [
+    2.77,
+    2.34,
+    2.93
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     74,
+     56
+    ],
+    "Foliage_A": [
+     66,
+     94,
+     54
+    ],
+    "Foliage_B": [
+     116,
+     154,
+     70
+    ],
+    "Accent": [
+     178,
+     130,
+     216
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "toundra",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "foret_coniferes"
+   ],
+   "notes": "Bruyère lilas, port plus bas."
+  },
+  {
+   "nom": "BuissonC_myrtilles_01",
+   "fichier": "BuissonC_myrtilles_01.glb",
+   "lod_fichier": "BuissonC_myrtilles_01_LOD1.glb",
+   "triangles": {
+    "total": 1972,
+    "Trunk": 380,
+    "Foliage_A": 248,
+    "Foliage_B": 952,
+    "Accent": 392
+   },
+   "triangles_lod1": {
+    "total": 589,
+    "Trunk": 157,
+    "Foliage_A": 96,
+    "Foliage_B": 216,
+    "Accent": 120
+   },
+   "taille": [
+    2.15,
+    2.56,
+    2.73
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     128,
+     72,
+     58
+    ],
+    "Foliage_A": [
+     48,
+     108,
+     56
+    ],
+    "Foliage_B": [
+     104,
+     168,
+     70
+    ],
+    "Accent": [
+     58,
+     80,
+     176
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "toundra",
+    "foret_givree",
+    "lacs_altitude"
+   ],
+   "notes": "Myrtillier : petites feuilles ovales, baies bleu-nuit en grappes."
+  },
+  {
+   "nom": "BuissonC_myrtilles_02",
+   "fichier": "BuissonC_myrtilles_02.glb",
+   "lod_fichier": "BuissonC_myrtilles_02_LOD1.glb",
+   "triangles": {
+    "total": 1974,
+    "Trunk": 310,
+    "Foliage_A": 752,
+    "Foliage_B": 912
+   },
+   "triangles_lod1": {
+    "total": 589,
+    "Trunk": 141,
+    "Foliage_A": 144,
+    "Foliage_B": 304
+   },
+   "taille": [
+    2.49,
+    3.15,
+    2.76
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     122,
+     70,
+     56
+    ],
+    "Foliage_A": [
+     52,
+     112,
+     58
+    ],
+    "Foliage_B": [
+     110,
+     172,
+     74
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "toundra",
+    "foret_givree",
+    "lacs_altitude"
+   ],
+   "notes": "Myrtillier aux baies bleu poudré."
+  },
+  {
+   "nom": "BuissonC_myrtilles_03",
+   "fichier": "BuissonC_myrtilles_03.glb",
+   "lod_fichier": "BuissonC_myrtilles_03_LOD1.glb",
+   "triangles": {
+    "total": 1971,
+    "Trunk": 395,
+    "Foliage_A": 432,
+    "Foliage_B": 768,
+    "Accent": 376
+   },
+   "triangles_lod1": {
+    "total": 589,
+    "Trunk": 157,
+    "Foliage_A": 88,
+    "Foliage_B": 224,
+    "Accent": 120
+   },
+   "taille": [
+    2.87,
+    2.77,
+    2.18
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     44,
+     100,
+     54
+    ],
+    "Foliage_B": [
+     98,
+     160,
+     68
+    ],
+    "Accent": [
+     46,
+     52,
+     130
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "toundra",
+    "foret_givree",
+    "lacs_altitude"
+   ],
+   "notes": "Myrtillier sombre, baies presque noires."
+  }
+ ]
+}

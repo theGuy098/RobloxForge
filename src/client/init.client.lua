@@ -1,0 +1,63 @@
+--!strict
+-- Point d'entrée client : état du joueur, interface (carte, menu, pages) et contrôle du combat.
+
+local CombatController = require(script.controllers.combat.CombatController)
+local NpcMarcheController = require(script.controllers.NpcMarcheController)
+local Cinematic = require(script.ui.Cinematic)
+local RemoteClient = require(script.controllers.RemoteClient)
+local State = require(script.controllers.State)
+local VfxController = require(script.controllers.VfxController)
+local SkillBar = require(script.ui.SkillBar)
+local DialoguePanel = require(script.ui.DialoguePanel)
+local Hud = require(script.ui.Hud)
+local Minimap = require(script.ui.Minimap)
+local CombatHud = require(script.ui.CombatHud)
+local MainMenu = require(script.ui.MainMenu)
+local SfxController = require(script.controllers.SfxController)
+local MapAnimController = require(script.controllers.MapAnimController)
+local FinisherPlayer = require(script.controllers.FinisherPlayer)
+local LightQualityController = require(script.controllers.LightQualityController)
+local MouseLockController = require(script.controllers.MouseLockController)
+local MovementController = require(script.controllers.MovementController)
+local MonsterVisuals = require(script.controllers.MonsterVisuals)
+
+task.spawn(function()
+	local ok, info = RemoteClient.invoke("GetServerInfo")
+	if ok then
+		print(
+			string.format(
+				"[RobloxForge] connecté : %d/%d joueurs sur ce serveur",
+				info.players,
+				info.maxPlayers
+			)
+		)
+	else
+		warn("[RobloxForge] le serveur n'a pas répondu à GetServerInfo")
+	end
+	State.start()
+	Hud.start()
+	Minimap.start()
+	DialoguePanel.start()
+	CombatController.start()
+	CombatHud.start()
+	VfxController.start()
+	MonsterVisuals.start()
+	SkillBar.start()
+	NpcMarcheController.start()
+	SfxController.start()
+	MapAnimController.start()
+	FinisherPlayer.start()
+	LightQualityController.start()
+	MouseLockController.start()
+	MovementController.start()
+	MainMenu.show(function()
+		-- Première arrivée : cinématique du slime, puis on note qu'elle a été vue.
+		if State.player ~= nil and State.player.introSeen == false then
+			task.delay(1.5, function()
+				Cinematic.play(function()
+					RemoteClient.fire("IntroSeen")
+				end)
+			end)
+		end
+	end)
+end)

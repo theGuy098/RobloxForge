@@ -1,0 +1,227 @@
+--!strict
+-- Haches : « Taillade lourde » (§16.5). Deux mains, hache armée derrière l'épaule droite.
+
+local Keys = require("../Keys")
+
+local poses = {
+	guard = {
+		hips = { yaw = -22, lean = 6, roll = 0, x = 0, y = -0.56, z = 0.15 },
+		chest = { yaw = -26, lean = 4, tilt = 0 },
+		head = "target",
+		space = "world",
+		air = 0,
+		-- Arme écartée de la tête : en partant vers l'avant, la lame passe à côté et non à travers.
+		hand = { 1.05, -0.5, -0.6 },
+		blade = { 0.5, 0.8, 0.33 },
+		off = { grip = -0.7 },
+		feet = { L = { -0.6, -0.75, 5, 0 }, R = { 0.75, 0.65, -35, 0 } },
+	},
+	w1 = {
+		hips = { yaw = -34, z = 0.25 },
+		chest = { yaw = -45, lean = -6, tilt = 6 },
+		hand = { 0.95, 0.55, 0.15 },
+		blade = { 0.35, 0.8, 0.5 },
+	},
+	s1 = {
+		hips = { yaw = 5, lean = 16, y = -0.75, z = -0.2 },
+		chest = { yaw = 8, lean = 20, tilt = -8 },
+		hand = { 0.15, -0.6, -1.35 },
+		blade = { -0.3, -0.25, -0.92 },
+		feet = { L = { -0.6, -1.15, 5 } },
+	},
+	f1 = {
+		hips = { yaw = 20 },
+		chest = { yaw = 34, lean = 24 },
+		hand = { -0.5, -1.15, -0.85 },
+		blade = { -0.55, -0.7, -0.45 },
+	},
+	T1 = {
+		hips = { yaw = 14, y = -0.65 },
+		chest = { yaw = 30, lean = 14, tilt = 0 },
+		hand = { -0.45, -0.85, -0.85 },
+		blade = { -0.75, -0.25, -0.6 },
+	},
+	w2 = {
+		hips = { yaw = 26, lean = 8, z = 0 },
+		chest = { yaw = 55, lean = 8 },
+		hand = { -0.5, -0.45, -0.55 },
+		blade = { -0.65, 0.1, 0.75 },
+	},
+	s2 = {
+		hips = { yaw = -5, lean = 12, y = -0.75, z = -0.2 },
+		chest = { yaw = -5, lean = 14 },
+		hand = { 0.4, -0.4, -1.35 },
+		blade = { 0.05, 0, -1 },
+		feet = { L = { -0.55, -1.0, 10 } },
+	},
+	f2 = {
+		hips = { yaw = -30 },
+		chest = { yaw = -55, lean = 10 },
+		hand = { 1.2, -0.45, -0.5 },
+		blade = { 0.7, 0, 0.72 },
+	},
+	T2 = {
+		hips = { yaw = -24, y = -0.55 },
+		chest = { yaw = -38, lean = 4 },
+		hand = { 0.95, -0.35, -0.35 },
+		blade = { 0.5, 0.5, 0.7 },
+	},
+	w3 = {
+		hips = { yaw = 0, lean = -10, y = -0.35, z = 0.1 },
+		chest = { yaw = 0, lean = -18 },
+		hand = { 0.15, 0.95, 0.15 },
+		blade = { 0.05, 0.7, 0.72 },
+		off = { grip = -0.6 },
+		feet = { L = { -0.65, -0.85, 5 }, R = { 0.75, 0.6, -30 } },
+	},
+	w3h = { hips = { lean = -12 }, hand = { 0.15, 1.0, 0.25 }, blade = { 0.05, 0.55, 0.83 } },
+	s3 = {
+		hips = { lean = 22, y = -1.0, z = -0.25 },
+		chest = { lean = 32 },
+		hand = { 0.2, -1.15, -1.35 },
+		blade = { 0, -0.75, -0.66 },
+		feet = { L = { -0.7, -1.0, 5 } },
+	},
+	f3 = { chest = { lean = 34 }, hand = { 0.2, -1.2, -1.3 } },
+	-- Vocabulaire des briques.
+	windR = {
+		hips = { yaw = -32, lean = 8, y = -0.65 },
+		chest = { yaw = -45, lean = 6 },
+		hand = { 1.2, -0.3, 0.3 },
+		blade = { 0.6, 0.1, 0.8 },
+		off = { grip = -0.65 },
+	},
+	windL = {
+		hips = { yaw = 26, lean = 8, y = -0.65 },
+		chest = { yaw = 48, lean = 8 },
+		hand = { -0.5, -0.35, -0.55 },
+		blade = { -0.7, 0.15, 0.7 },
+		off = { grip = -0.65 },
+	},
+	windUp = {
+		hips = { yaw = 0, lean = -10, y = -0.38 },
+		chest = { yaw = 0, lean = -16 },
+		hand = { 0.15, 0.95, 0.15 },
+		blade = { 0.05, 0.65, 0.76 },
+		off = { grip = -0.6 },
+	},
+	front = {
+		hips = { yaw = 0, lean = 14, y = -0.72 },
+		chest = { yaw = 0, lean = 16 },
+		hand = { 0.35, -0.4, -1.35 },
+		blade = { 0, 0.05, -1 },
+		off = { grip = -0.65 },
+	},
+	throughL = {
+		hips = { yaw = 22, lean = 16, y = -0.75 },
+		chest = { yaw = 34, lean = 22 },
+		hand = { -0.5, -1.0, -0.85 },
+		blade = { -0.65, -0.5, -0.57 },
+		off = { grip = -0.7 },
+	},
+	throughR = {
+		hips = { yaw = -30, lean = 12, y = -0.72 },
+		chest = { yaw = -55, lean = 10 },
+		hand = { 1.2, -0.45, -0.5 },
+		blade = { 0.7, 0, 0.72 },
+		off = { grip = -0.7 },
+	},
+	thrustWind = {
+		hips = { yaw = -30, lean = 12, y = -0.75 },
+		chest = { yaw = -30, lean = 10 },
+		hand = { 0.95, -0.7, 0.35 },
+		blade = { 0, 0.2, -1 },
+		off = { grip = -0.65 },
+	},
+	thrust = {
+		hips = { yaw = 4, lean = 18, y = -0.85 },
+		chest = { yaw = 8, lean = 18 },
+		hand = { 0.45, -0.45, -1.45 },
+		blade = { 0, 0.05, -1 },
+		off = { grip = -0.6 },
+		feet = { L = { -0.55, -1.2, 0 }, R = { 0.65, 0.8, -35 } },
+	},
+	low = {
+		hips = { yaw = 0, lean = 20, y = -0.95 },
+		chest = { yaw = 0, lean = 24 },
+		hand = { 0.5, -1.2, -1.0 },
+		blade = { 0.1, -0.3, -0.95 },
+		off = { grip = -0.6 },
+	},
+	slam = {
+		hips = { yaw = 0, lean = 22, y = -1.0 },
+		chest = { yaw = 0, lean = 30 },
+		hand = { 0.2, -1.15, -1.35 },
+		blade = { 0, -0.75, -0.66 },
+		off = { grip = -0.6 },
+		feet = { L = { -0.7, -1.0, 5 }, R = { 0.75, 0.6, -30 } },
+	},
+	side = {
+		space = "body",
+		head = "follow",
+		hips = { lean = 10, y = -0.65 },
+		chest = { yaw = -12, lean = 12 },
+		hand = { 1.45, -0.45, -0.5 },
+		blade = { 1, 0, -0.1 },
+		off = { grip = -0.7 },
+		feet = { R = { 0.7, 0.2, -15, 0 }, L = { -0.7, -0.25, 15, 0 } },
+	},
+	block = {
+		hips = { yaw = -12, lean = 10, y = -0.7 },
+		chest = { yaw = -4, lean = 8 },
+		hand = { 0.65, -0.35, -0.95 },
+		blade = { -0.8, 0.55, -0.1 },
+		off = { grip = -0.9 },
+	},
+}
+
+return {
+	id = "haches",
+	prefix = "HAC",
+	family = "melee",
+	weaponSide = "Right",
+	weaponLength = 2.6,
+	poses = poses,
+	combo = {
+		{
+			duration = 0.52,
+			hits = { 0.24 },
+			advance = 1.2,
+			keys = Keys.swing(0.52, 0.24, "guard", "w1", "s1", "f1", "T1"),
+		},
+		{
+			duration = 0.56,
+			hits = { 0.26 },
+			advance = 1.2,
+			keys = Keys.swing(0.56, 0.26, "T1", "w2", "s2", "f2", "T2"),
+		},
+		{
+			duration = 0.80,
+			hits = { 0.42 },
+			advance = 1.5,
+			finisher = true,
+			keys = {
+				{ t = 0, pose = "T2" },
+				{ t = 0.28, pose = "w3", ease = { "Sine", "Out" } },
+				{ t = 0.35, pose = "w3h", ease = { "Sine", "InOut" } },
+				{ t = 0.42, pose = "s3", ease = { "Cubic", "In" } },
+				{ t = 0.55, pose = "f3", ease = { "Quad", "Out" } },
+				{ t = 0.80, pose = "guard", ease = { "Sine", "InOut" } },
+			},
+		},
+	},
+	skills = {
+		{
+			id = "tournoyant",
+			name = "Fendoir tournoyant",
+			steps = { { brick = "whirlwind", params = { turns = 2, radius = 7 } } },
+		},
+		{
+			id = "fracas",
+			name = "Fracas",
+			steps = {
+				{ brick = "leap_slam", params = { distance = 10, radius = 8, fissures = 5 } },
+			},
+		},
+	} :: { any },
+}

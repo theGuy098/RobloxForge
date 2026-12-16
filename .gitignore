@@ -1,0 +1,17 @@
+Packages/
+ServerPackages/
+DevPackages/
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+sourcemap.json
+roblox.yml
+__pycache__/
+*.pyc
+simulations/out/
+.vscode/*.log
+sourcemap.json
+tools/luau/globalTypes.d.luau
+
+# Sauvegardes locales avant refonte
+backups/

@@ -1,0 +1,385 @@
+"""Étape 3 de la refonte de la carte : relief, érosion, hydrographie, rapport anti-plaine.
+
+Entrées  : simulations/carte/sortie/plan_champs.npz (produit par plan.py) et docs/carte/plan_regions.json.
+Sorties  : simulations/carte/sortie/hauteur.npy (float32, studs), eau.npy (uint8 : 0 terre, 1 mer, 2 lac,
+           3 rivière), docs/carte/relief_ombre.png, docs/carte/hauteur16.png, docs/carte/rapport_antiplaine.md,
+           docs/carte/rivieres.json.
+Déterministe : même graine, même carte. Unités : studs, x = est, z = sud (nord = -z). Grille N x N sur
+[-EXT, EXT]. Marche : 16 studs/s.
+"""
+import heapq
+import json
+import math
+import os
+
+import numpy as np
+from scipy import ndimage as ndi
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..")
+SORTIE = os.path.join(HERE, "sortie")
+DOCS = os.path.join(ROOT, "docs", "carte")
+SEED = 20261215
+RNG = np.random.default_rng(SEED)
+
+champs = np.load(os.path.join(SORTIE, "plan_champs.npz"))
+land = champs["land"]
+region_idx = champs["region_idx"]
+dist_coast = champs["dist_coast"].astype(np.float64)
+dist_sea = champs["dist_sea"].astype(np.float64)
+chain = champs["chain"].astype(np.float64)
+EXT = float(champs["ext"][0])
+N = land.shape[0]
+CELL = 2 * EXT / (N - 1)
+plan = json.load(open(os.path.join(DOCS, "plan_regions.json"), encoding="utf-8"))
+REG_IDS = [r["id"] for r in plan["regions"]]
+WALK_MIN = 960.0  # studs par minute
+xs = np.linspace(-EXT, EXT, N)
+X, Z = np.meshgrid(xs, xs)
+
+
+def fbm(beta=2.2, kmin=2, kmax=None, seed_off=0):
+    """Bruit spectral (loi de puissance), normalisé à écart-type 1."""
+    rng = np.random.default_rng(SEED + seed_off)
+    kx = np.fft.fftfreq(N)[:, None]
+    ky = np.fft.fftfreq(N)[None, :]
+    k = np.hypot(kx, ky) * N
+    k[0, 0] = 1
+    amp = k ** (-beta / 2.0)
+    amp[k < kmin] = 0
+    if kmax:
+        amp[k > kmax] = 0
+    f = np.fft.ifft2(amp * np.exp(2j * np.pi * rng.random((N, N)))).real
+    return f / f.std()
+
+
+def warp(field, amount_studs, seed_off):
+    dx = fbm(2.6, 2, 24, seed_off) * amount_studs / CELL
+    dz = fbm(2.6, 2, 24, seed_off + 1) * amount_studs / CELL
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float64)
+    return ndi.map_coordinates(field, [yy + dz, xx + dx], order=1, mode="reflect")
+
+
+# --- Amplitude du relief de fond par région (studs), lissée pour des transitions douces ---------------
+AMP = {"val_d_aube": 330, "marches_sylvestres": 520, "cote_des_brisants": 420, "steppes_d_ocre": 420,
+       "mer_de_sable": 400, "basses_fanges": 300, "terres_de_braise": 650, "couronne_blanche": 780,
+       "verte_demesure": 620, "confins_brises": 700}
+amp_map = np.zeros((N, N))
+for i, rid in enumerate(REG_IDS):
+    amp_map[region_idx == i] = AMP[rid]
+amp_map = np.where(land, amp_map, 150.0)
+amp_map = ndi.gaussian_filter(amp_map, 45)
+
+# --- Relief de base ------------------------------------------------------------------------------------
+base = fbm(1.15, 5, 56, 10)
+ridged = 1.0 - np.abs(fbm(2.0, 3, 60, 20)) * 0.9
+ridged = warp(ridged, 5000, 30)
+hills = warp(base, 3500, 40)
+detail = fbm(1.0, 24, 150, 50)
+
+h = 160.0 + amp_map * (1.0 * hills + 0.55 * (ridged - 0.5)) + amp_map * 0.22 * detail
+h += 1750.0 * chain * (0.55 + 0.9 * np.clip(ridged, 0, 1.4)) * (1 + 0.12 * detail)
+
+# Plateaux en terrasses (Steppes d'Ocre, Terres de Braise) : quantification douce de l'altitude.
+terr = np.isin(region_idx, [REG_IDS.index("steppes_d_ocre"), REG_IDS.index("terres_de_braise")])
+step = 140.0
+hq = np.round(h / step) * step
+h = np.where(terr, 0.55 * h + 0.45 * hq, h)
+
+# Volcan : Mont Ardent (repère de Terres de Braise).
+vx, vz = [lm for lm in plan["reperes"] if lm["nom"] == "Mont Ardent"][0]["x"], \
+         [lm for lm in plan["reperes"] if lm["nom"] == "Mont Ardent"][0]["z"]
+rv = np.hypot(X - vx, Z - vz)
+cone = 1700.0 * np.exp(-(rv / 3800.0) ** 1.6) * (1 + 0.12 * detail)
+crater = 520.0 * np.exp(-(rv / 750.0) ** 2)
+h += cone - crater
+
+# Côtes : relief qui descend vers la mer. Largeur de la pente côtière modulée (falaises ou plages).
+cliff = np.clip(fbm(2.0, 2, 14, 60), -1.5, 1.5)
+width = np.where(np.isin(region_idx, [REG_IDS.index("cote_des_brisants"), REG_IDS.index("confins_brises")]), 1600.0, 5200.0)
+width = width * np.exp(0.5 * cliff)
+taper = np.clip(dist_coast / width, 0, 1) ** 0.85
+h = np.where(land, 6.0 + (h - 6.0) * taper, h)
+h = np.where(land, np.maximum(h, 4.0 + dist_coast * 0.004), h)
+sea = -40.0 - np.clip(dist_sea / 9000.0, 0, 1) * 420.0
+h = np.where(land, h, sea)
+
+# --- Érosion thermique (vectorisée) : adoucit les pentes au-delà de l'angle d'éboulis ---------------
+TALUS = math.tan(math.radians(38)) * CELL
+
+
+def thermal(hh, iters, k=0.35):
+    for _ in range(iters):
+        delta = np.zeros_like(hh)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb = np.roll(hh, (dy, dx), axis=(0, 1))
+            diff = hh - nb
+            move = np.where(diff > TALUS, (diff - TALUS) * k * 0.25, 0)
+            delta -= move
+            delta += np.roll(move, (-dy, -dx), axis=(0, 1))
+        hh = hh + delta
+    return hh
+
+
+h = thermal(h, 14)
+
+# --- Érosion hydraulique (écoulement + creusement) sur une grille grossière ----------------------------
+C = 4  # facteur de réduction : cellules de 4 x 129 = 516 studs
+n2 = N // C
+
+
+def fill_depressions(z):
+    """Remplissage des cuvettes (priority-flood) : garantit un écoulement vers la mer."""
+    n = z.shape[0]
+    out = z.copy()
+    seen = np.zeros(z.shape, bool)
+    heap = []
+    for i in range(n):
+        for j in (0, n - 1):
+            heapq.heappush(heap, (out[i, j], i, j))
+            seen[i, j] = True
+    for j in range(n):
+        for i in (0, n - 1):
+            if not seen[i, j]:
+                heapq.heappush(heap, (out[i, j], i, j))
+                seen[i, j] = True
+    while heap:
+        zc, i, j = heapq.heappop(heap)
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            a, b = i + di, j + dj
+            if 0 <= a < n and 0 <= b < n and not seen[a, b]:
+                seen[a, b] = True
+                out[a, b] = max(out[a, b], zc + 1e-3)
+                heapq.heappush(heap, (out[a, b], a, b))
+    return out
+
+
+def flow_accumulation(z):
+    n = z.shape[0]
+    order = np.argsort(-z, axis=None)
+    acc = np.ones(z.shape)
+    for idx in order:
+        i, j = divmod(int(idx), n)
+        best, bi, bj = 0.0, -1, -1
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            a, b = i + di, j + dj
+            if 0 <= a < n and 0 <= b < n:
+                d = (z[i, j] - z[a, b]) / (1.41 if di and dj else 1.0)
+                if d > best:
+                    best, bi, bj = d, a, b
+        if bi >= 0:
+            acc[bi, bj] += acc[i, j]
+    return acc
+
+
+for _ in range(3):
+    coarse = h.reshape(n2, C, n2, C).mean(axis=(1, 3))
+    filled = fill_depressions(coarse)
+    acc = flow_accumulation(filled)
+    carve = np.clip(np.log1p(acc) - 3.0, 0, None) ** 1.5 * 14.0
+    carve = np.where(coarse > 5, carve, 0)
+    carve = ndi.zoom(carve, C, order=1)
+    carve = ndi.gaussian_filter(carve, 2.0)
+    h = np.where(land, np.maximum(h - carve, 3.0 + dist_coast * 0.003), h)
+    h = thermal(h, 4)
+
+# Micro-relief (ondulations de 500 à 1 500 studs) : casse les dernières plaines, sans toucher aux côtes.
+micro = fbm(0.7, 70, 260, 70) * 34.0 * np.clip(dist_coast / 2500.0, 0, 1)
+h = np.where(land, np.maximum(h + micro, 2.0 + dist_coast * 0.002), h)
+
+# --- Fleuves du plan : lit descendant, vallée, lacs ---------------------------------------------------
+water = np.zeros((N, N), np.uint8)
+water[~land] = 1
+
+
+def to_cell(px, pz):
+    return (pz + EXT) / (2 * EXT) * (N - 1), (px + EXT) / (2 * EXT) * (N - 1)
+
+
+def sample(arr, px, pz):
+    i, j = to_cell(px, pz)
+    return float(ndi.map_coordinates(arr, [[i], [j]], order=1, mode="nearest")[0])
+
+
+lake_level = {}
+for lk in plan["lacs"]:
+    cx, cz = lk["c"]
+    r = lk["r"]
+    ring = (np.hypot(X - cx, Z - cz) > r) & (np.hypot(X - cx, Z - cz) < r * 1.7)
+    level = float(np.percentile(h[ring], 18))
+    level = max(level, 12.0)
+    d = np.hypot(X - cx, Z - cz)
+    inside = d < r
+    bowl = level - 45.0 * (1 - (d / r) ** 2)
+    h = np.where(inside, np.minimum(h, bowl), h)
+    # rive adoucie autour du lac
+    rim = (d >= r) & (d < r * 1.6)
+    h = np.where(rim, np.minimum(h, level + 25.0 + (d - r) * 0.12), h)
+    water[inside & land] = 2
+    lake_level[lk["id"]] = level
+
+river_bed = {}
+river_paths = {}
+order = ["fleuve_d_aube", "riviere_de_braise", "riviere_de_la_sylve", "fleuve_des_brisants", "riviere_d_ocre",
+         "riviere_verte", "fleuve_des_fanges", "riviere_blanche", "oued_des_dunes", "ruisseau_des_titans"]
+rivers = {r["id"]: r for r in plan["fleuves"]}
+for rid in order:
+    rv_ = rivers[rid]
+    pts = [tuple(p) for p in rv_["pts"]]
+    dense = []
+    for (ax, az), (bx, bz) in zip(pts[:-1], pts[1:]):
+        m = max(2, int(math.hypot(bx - ax, bz - az) / (CELL * 0.8)))
+        for t in np.linspace(0, 1, m, endpoint=False):
+            dense.append((ax + (bx - ax) * t, az + (bz - az) * t))
+    dense.append(pts[-1])
+    # méandres doux (déplacement latéral par bruit), qui ne touchent pas les extrémités
+    arr = np.array(dense)
+    L = len(arr)
+    tang = np.gradient(arr, axis=0)
+    tang /= np.maximum(np.linalg.norm(tang, axis=1, keepdims=True), 1e-6)
+    normal = np.stack([-tang[:, 1], tang[:, 0]], axis=1)
+    phase = RNG.uniform(0, 6.28)
+    wob = np.sin(np.linspace(0, 6.28 * max(1.0, L / 60.0), L) + phase) * 520.0
+    wob *= np.sin(np.linspace(0, math.pi, L)) ** 0.5
+    arr = arr + normal * wob[:, None]
+    # altitude du lit : descend de la source vers l'embouchure
+    fin = rv_["fin"]
+    if fin == "mer":
+        end_h = 2.0
+    elif fin.startswith("lac:"):
+        end_h = lake_level[fin[4:]]
+    else:
+        tgt = river_paths[fin[7:]]
+        dmin = np.argmin(np.hypot(tgt[:, 0] - arr[-1, 0], tgt[:, 1] - arr[-1, 1]))
+        end_h = float(river_bed[fin[7:]][dmin]) + 3.0
+        arr[-1] = tgt[dmin]
+    terrain = np.array([sample(h, px, pz) for px, pz in arr])
+    smooth = ndi.uniform_filter1d(terrain, 15, mode="nearest")
+    src_h = max(float(smooth[0]) - 15.0, end_h + 20.0)
+    t = np.linspace(0, 1, L)
+    bed = end_h + (src_h - end_h) * (1 - t) ** 1.25
+    bed = np.minimum(bed, np.maximum(smooth - 6.0, end_h))
+    bed = np.minimum.accumulate(np.maximum(bed, end_h))
+    river_bed[rid] = bed
+    river_paths[rid] = arr
+    # carte du lit : raster du tracé, indice du point le plus proche, distance
+    mask = np.ones((N, N), bool)
+    ci = np.clip(np.round(np.array([to_cell(px, pz)[0] for px, pz in arr])).astype(int), 0, N - 1)
+    cj = np.clip(np.round(np.array([to_cell(px, pz)[1] for px, pz in arr])).astype(int), 0, N - 1)
+    mask[ci, cj] = False
+    dist, (ni, nj) = ndi.distance_transform_edt(mask, return_indices=True)
+    pid = np.full((N, N), -1)
+    pid[ci, cj] = np.arange(L)
+    nearest_bed = bed[np.clip(pid[ni, nj], 0, L - 1)]
+    dstuds = dist * CELL
+    wide = 70.0 + 190.0 * t  # largeur de l'eau (studs) croissante vers l'aval
+    near_w = wide[np.clip(pid[ni, nj], 0, L - 1)]
+    valley = nearest_bed + np.maximum(0, dstuds - near_w * 0.5) * 0.28
+    zone = dstuds < 3200
+    h = np.where(zone & land, np.minimum(h, valley), h)
+    wet = (dstuds < np.maximum(near_w * 0.5, CELL * 0.75)) & land & (water != 2)
+    water[wet] = 3
+
+h = ndi.gaussian_filter(h, 0.8)
+h = np.where(land, np.maximum(h, 1.0), h)
+np.save(os.path.join(SORTIE, "hauteur.npy"), h.astype(np.float32))
+np.save(os.path.join(SORTIE, "eau.npy"), water)
+json.dump({k: {"points": [[round(float(a), 1), round(float(b), 1), round(float(c), 1)] for (a, b), c in
+                           zip(river_paths[k], river_bed[k])]} for k in river_paths},
+          open(os.path.join(DOCS, "rivieres.json"), "w"), ensure_ascii=False)
+
+# --- Analyse : pente, formes de relief, vérifications du doc 05 (section 3 et 11) ----------------------
+gy, gx = np.gradient(h, CELL)
+slope = np.hypot(gx, gy)  # pente = dz/dx
+hv = np.where(land, h, np.nan)
+land_cells = int(land.sum())
+walk_studs = lambda cells: cells * CELL  # noqa: E731
+flat = (slope < 0.045) & land & (water == 0)
+flat_share = float(flat.sum() / land_cells * 100)
+# Zone plate continue : diamètre du plus grand disque entièrement inscrit dans le terrain quasi plat
+# (transformée de distance), en minutes de marche.
+max_flat_min = float(ndi.distance_transform_edt(flat).max() * 2 * CELL / WALK_MIN)
+alt = h[land]
+lo, hi = float(alt.min()), float(np.percentile(alt, 99.9))
+bins = np.histogram(alt, bins=20, range=(0, max(hi, 1)))[0] / alt.size
+usage = float((bins > 0.001).mean() * 100)
+# formes de relief : crête, vallée, plateau, versant, bassin, falaise, dôme, plaine
+smooth_h = ndi.gaussian_filter(h, 6)
+tpi = h - smooth_h
+formes = {
+    "crête": (tpi > 25) & (slope > 0.12),
+    "vallée": (tpi < -25) & (slope > 0.05),
+    "plateau": (slope < 0.06) & (h > 700),
+    "versant": (slope > 0.2) & (slope < 0.6),
+    "falaise": slope > 0.6,
+    "colline": (slope >= 0.06) & (slope <= 0.2),
+    "plaine": slope < 0.045,
+    "cuvette": (tpi < -12) & (slope < 0.1),
+}
+rapport = ["# Rapport anti-plaine (étape 3)", "", f"Généré par `simulations/carte/relief.py` (graine {SEED}). Grille {N} x {N}, cellule {CELL:.0f} studs. Pente = dz/dx, quasi plat si pente < 4,5 % (environ 2,6 degrés).", ""]
+fails = []
+
+
+def verdict(ok, msg):
+    rapport.append(("- OK : " if ok else "- **ÉCHEC** : ") + msg)
+    if not ok:
+        fails.append(msg)
+
+
+verdict(flat_share <= 30, f"terrain quasi plat : {flat_share:.1f} % de la terre (limite 30 %)")
+verdict(max_flat_min <= 3.0, f"plus grande zone plate continue : environ {max_flat_min:.1f} min de marche (limite 3 min)")
+verdict(usage >= 70, f"plage d'altitude utilisée : {usage:.0f} % de 20 tranches de 0 à {hi:,.0f} studs (limite 70 %)")
+border = ~ndi.binary_erosion(land, iterations=int(9000 / CELL)) & land
+mountain_border = float(np.mean(h[border] > 1100) * 100)
+verdict(mountain_border < 25, f"bordure côtière en montagne : {mountain_border:.0f} % (le continent est bordé de côtes)")
+rapport += ["", "## Régions (≥ 4 formes de relief à plus de 2 % de leur surface)", ""]
+for i, rid in enumerate(REG_IDS):
+    m = region_idx == i
+    n = int(m.sum())
+    present = [k for k, v in formes.items() if (v & m).sum() / max(n, 1) > 0.02]
+    verdict(len(present) >= 4, f"{rid} : {len(present)} formes ({', '.join(present)}) ; altitude {h[m].min():,.0f} à {np.percentile(h[m], 99):,.0f}")
+rapport += ["", "## Rivières", ""]
+for rid in order:
+    cells = river_paths[rid]
+    end_h = river_bed[rid][-1]
+    rise = float(np.max(np.diff(river_bed[rid]))) if len(cells) > 1 else 0
+    verdict(rise <= 0.01, f"{rid} : lit strictement descendant (source {river_bed[rid][0]:,.0f} -> {end_h:,.0f} studs)")
+total_len = sum(len(river_paths[r]) for r in order) * CELL * 0.8 / 1000
+rapport.append(f"- Longueur cumulée des rivières : environ {total_len:,.0f} km-studs")
+rapport += ["", "## Part des formes (terre)", ""]
+for k, v in formes.items():
+    rapport.append(f"- {k} : {float((v & land).sum() / land_cells * 100):.1f} %")
+rapport += ["", "Remarque : la hauteur de la carte est schématique-réelle (max "
+            f"{float(h.max()):,.0f} studs). L'import terrain Roblox est limité à ±32 000 studs de côté : chaque lieu (option A) "
+            "est découpé à l'étape 5."]
+open(os.path.join(DOCS, "rapport_antiplaine.md"), "w", encoding="utf-8").write("\n".join(rapport) + "\n")
+
+# --- Images --------------------------------------------------------------------------------------------
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.colors import LightSource, LinearSegmentedColormap  # noqa: E402
+
+cmap = LinearSegmentedColormap.from_list("alt", ["#3d7a3a", "#8fb04a", "#d8c476", "#b08a5a", "#8a7a70", "#f2f2f2"])
+ls = LightSource(azdeg=315, altdeg=38)
+rgb = cmap(np.clip(h / 3200.0, 0, 1))[..., :3]
+rgb[~land] = (0.20, 0.45, 0.65)
+rgb[water == 2] = (0.25, 0.55, 0.85)
+rgb[water == 3] = (0.2, 0.5, 0.9)
+shaded = ls.shade_rgb(rgb, np.where(land, h, 0), vert_exag=0.012, blend_mode="soft")
+fig, ax = plt.subplots(figsize=(13, 13), dpi=110)
+ax.imshow(shaded, extent=[-EXT, EXT, EXT, -EXT], origin="upper")
+ax.set_title(f"Relief ombré (étape 3) · altitude max {h.max():,.0f} studs · rivières et lacs en bleu · nord en haut", fontsize=11)
+fig.tight_layout()
+fig.savefig(os.path.join(DOCS, "relief_ombre.png"))
+plt.close(fig)
+try:
+    from PIL import Image
+    h16 = np.clip(h / max(h.max(), 1) * 65535, 0, 65535).astype(np.uint16)
+    Image.fromarray(h16).save(os.path.join(DOCS, "hauteur16.png"))
+except Exception as exc:  # noqa: BLE001
+    print("hauteur16.png non écrit :", exc)
+print(f"quasi-plat {flat_share:.1f} % ; zone plate max {max_flat_min:.1f} min ; altitude {usage:.0f} % ; échecs {len(fails)}")
+for m in fails:
+    print("ECHEC:", m)

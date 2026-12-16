@@ -1,0 +1,354 @@
+{
+ "domaine": "reperes_b",
+ "unite": "1 unité = 1 stud, origine au centre de la base (z = 0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Rock": "roche sombre (masse)",
+  "RockB": "roche, variation de ton",
+  "Snow": "neige, glace, cendre figée (grise pour le volcan)",
+  "Stone": "maçonnerie taillée",
+  "Wood": "charpente, planches, marches",
+  "Trunk": "écorce, racines, lianes",
+  "Foliage_A": "mousse, feuillage sombre",
+  "Foliage_B": "feuillage clair",
+  "Trim": "métal, ornements, cordages, toitures",
+  "Glow": "lumière, runes, lave, aurore (Neon en jeu)",
+  "Accent": "champignons, glace, or, eau sacrée selon le modèle (voir notes)"
+ },
+ "modeles": [
+  {
+   "nom": "souche_noyee",
+   "fichier": "souche_noyee.glb",
+   "lod_fichier": "souche_noyee_LOD1.glb",
+   "triangles": {
+    "Trunk": 8577,
+    "Wood": 7260,
+    "Glow": 1080,
+    "Accent": 2312,
+    "Foliage_A": 2736,
+    "Foliage_B": 5250,
+    "total": 27215
+   },
+   "taille": [
+    319.1,
+    366.2,
+    223.3
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     84,
+     66,
+     52
+    ],
+    "Wood": [
+     150,
+     112,
+     70
+    ],
+    "Glow": [
+     196,
+     255,
+     150
+    ],
+    "Accent": [
+     206,
+     84,
+     62
+    ],
+    "Foliage_A": [
+     50,
+     88,
+     56
+    ],
+    "Foliage_B": [
+     112,
+     156,
+     70
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "mangrove",
+    "foret_champignons"
+   ],
+   "notes": "Souche Noyée (Basses-Fanges) : souche colossale creuse (~200 studs), racines plongeant dans l'eau, porte et dock, escalier en colimaçon intérieur, passerelle et poutres, fenêtres à balcon, champignons en console et lanternes (Glow), mousse (Foliage_A/B).",
+   "lod_avant_decimation": 2906,
+   "triangles_lod1": {
+    "Accent": 220,
+    "Foliage_A": 616,
+    "Foliage_B": 104,
+    "Glow": 66,
+    "Trunk": 823,
+    "Wood": 166,
+    "total": 1995
+   }
+  },
+  {
+   "nom": "mont_ardent",
+   "fichier": "mont_ardent.glb",
+   "lod_fichier": "mont_ardent_LOD1.glb",
+   "triangles": {
+    "Rock": 7782,
+    "Snow": 6321,
+    "RockB": 3365,
+    "Glow": 1640,
+    "Stone": 1732,
+    "Trim": 536,
+    "total": 21376
+   },
+   "taille": [
+    1900.0,
+    1900.0,
+    1113.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     48,
+     40,
+     44
+    ],
+    "Snow": [
+     126,
+     120,
+     118
+    ],
+    "RockB": [
+     104,
+     78,
+     66
+    ],
+    "Glow": [
+     255,
+     110,
+     22
+    ],
+    "Stone": [
+     150,
+     126,
+     104
+    ],
+    "Trim": [
+     54,
+     48,
+     58
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "",
+   "lod_avant_decimation": 3076,
+   "triangles_lod1": {
+    "Glow": 167,
+    "Rock": 1043,
+    "RockB": 394,
+    "Snow": 184,
+    "Stone": 141,
+    "Trim": 64,
+    "total": 1993
+   }
+  },
+  {
+   "nom": "pic_sans_nom",
+   "fichier": "pic_sans_nom.glb",
+   "lod_fichier": "pic_sans_nom_LOD1.glb",
+   "triangles": {
+    "RockB": 3002,
+    "Rock": 2592,
+    "Snow": 2084,
+    "Accent": 1275,
+    "Wood": 8014,
+    "Glow": 856,
+    "total": 17823
+   },
+   "taille": [
+    1425.0,
+    1350.0,
+    1264.8
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     120,
+     116,
+     118
+    ],
+    "Rock": [
+     70,
+     72,
+     82
+    ],
+    "Snow": [
+     244,
+     247,
+     252
+    ],
+    "Accent": [
+     150,
+     214,
+     240
+    ],
+    "Wood": [
+     122,
+     90,
+     58
+    ],
+    "Glow": [
+     110,
+     255,
+     200
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "taiga"
+   ],
+   "notes": "",
+   "lod_avant_decimation": 3061,
+   "triangles_lod1": {
+    "Accent": 122,
+    "Glow": 47,
+    "Rock": 274,
+    "RockB": 494,
+    "Snow": 211,
+    "Wood": 838,
+    "total": 1986
+   }
+  },
+  {
+   "nom": "temple_colosse",
+   "fichier": "temple_colosse.glb",
+   "lod_fichier": "temple_colosse_LOD1.glb",
+   "triangles": {
+    "Stone": 3900,
+    "Glow": 96,
+    "Accent": 72,
+    "Trunk": 3993,
+    "Foliage_A": 9200,
+    "Foliage_B": 5576,
+    "total": 22837
+   },
+   "taille": [
+    509.9,
+    596.9,
+    496.7
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     150,
+     142,
+     122
+    ],
+    "Glow": [
+     255,
+     214,
+     96
+    ],
+    "Accent": [
+     64,
+     190,
+     196
+    ],
+    "Trunk": [
+     82,
+     62,
+     44
+    ],
+    "Foliage_A": [
+     36,
+     92,
+     46
+    ],
+    "Foliage_B": [
+     96,
+     168,
+     62
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "bois_feerique"
+   ],
+   "notes": "",
+   "lod_avant_decimation": 2990,
+   "triangles_lod1": {
+    "Accent": 48,
+    "Foliage_A": 377,
+    "Foliage_B": 186,
+    "Glow": 40,
+    "Stone": 1063,
+    "Trunk": 281,
+    "total": 1995
+   }
+  },
+  {
+   "nom": "epee_du_titan",
+   "fichier": "epee_du_titan.glb",
+   "lod_fichier": "epee_du_titan_LOD1.glb",
+   "triangles": {
+    "Trim": 1154,
+    "Glow": 5388,
+    "Stone": 5816,
+    "Accent": 336,
+    "RockB": 1475,
+    "Rock": 1749,
+    "total": 15918
+   },
+   "taille": [
+    737.8,
+    720.0,
+    707.0
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     66,
+     72,
+     86
+    ],
+    "Glow": [
+     120,
+     230,
+     255
+    ],
+    "Stone": [
+     138,
+     128,
+     114
+    ],
+    "Accent": [
+     232,
+     186,
+     70
+    ],
+    "RockB": [
+     112,
+     94,
+     80
+    ],
+    "Rock": [
+     60,
+     54,
+     56
+    ]
+   },
+   "biomes": [
+    "terres_corrompues",
+    "champ_bataille_ancien",
+    "plateau_foudroye"
+   ],
+   "notes": "",
+   "lod_avant_decimation": 4071,
+   "triangles_lod1": {
+    "Accent": 98,
+    "Glow": 529,
+    "Rock": 223,
+    "RockB": 151,
+    "Stone": 716,
+    "Trim": 239,
+    "total": 1956
+   }
+  }
+ ]
+}

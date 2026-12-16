@@ -1,0 +1,4130 @@
+{
+ "version": 1,
+ "domaine": "mobilier",
+ "unite": "1 unite = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut), face avant vers -Y",
+ "pieces": {
+  "Stone": "pierre",
+  "Wood": "bois",
+  "Trim": "fer, bronze, ferrures",
+  "Glass": "eau et vitres",
+  "Glow": "lueur (futur Neon)",
+  "Accent": "mousse, marchandises, feuillage, cordes",
+  "Wall": "marbre, enduit, mur",
+  "Roof": "toit, toile"
+ },
+ "modeles": [
+  {
+   "nom": "fontaine_vasque",
+   "categorie": "fontaines",
+   "fichier": "fontaine_vasque.glb",
+   "lod_fichier": "fontaine_vasque_LOD1.glb",
+   "triangles": {
+    "total": 8598,
+    "Stone": 1226,
+    "Glass": 4736,
+    "Wall": 2192,
+    "Trim": 304,
+    "Accent": 140
+   },
+   "triangles_lod1": {
+    "total": 2501,
+    "Accent": 41,
+    "Glass": 1420,
+    "Stone": 310,
+    "Trim": 90,
+    "Wall": 640
+   },
+   "taille": [
+    28.0,
+    28.0,
+    25.1
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Wall": [
+     224,
+     216,
+     198
+    ],
+    "Trim": [
+     156,
+     112,
+     58
+    ],
+    "Accent": [
+     86,
+     114,
+     58
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Fontaine a trois vasques gadronnees sur bassin octogonal, quatre mascarons de lion, nappes et jets (eau = Glass), mousse (Accent), bronze (Trim)."
+  },
+  {
+   "nom": "fontaine_murale",
+   "categorie": "fontaines",
+   "fichier": "fontaine_murale.glb",
+   "lod_fichier": "fontaine_murale_LOD1.glb",
+   "triangles": {
+    "total": 4052,
+    "Stone": 1400,
+    "Wall": 1810,
+    "Trim": 296,
+    "Glass": 486,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 1176,
+    "Accent": 18,
+    "Glass": 144,
+    "Stone": 400,
+    "Trim": 76,
+    "Wall": 538
+   },
+   "taille": [
+    20.4,
+    13.4,
+    20.6
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     222,
+     212,
+     190
+    ],
+    "Trim": [
+     150,
+     108,
+     58
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Accent": [
+     86,
+     112,
+     58
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Fontaine adossee : niche a voussoirs, coquille, mascaron, vasque et auge, pilastres cannelures, fronton."
+  },
+  {
+   "nom": "fontaine_statue",
+   "categorie": "fontaines",
+   "fichier": "fontaine_statue.glb",
+   "lod_fichier": "fontaine_statue_LOD1.glb",
+   "triangles": {
+    "total": 4996,
+    "Stone": 1006,
+    "Wall": 3492,
+    "Glass": 306,
+    "Trim": 112,
+    "Accent": 80
+   },
+   "triangles_lod1": {
+    "total": 1379,
+    "Accent": 24,
+    "Glass": 90,
+    "Stone": 216,
+    "Trim": 32,
+    "Wall": 1017
+   },
+   "taille": [
+    21.6,
+    20.8,
+    18.0
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     226,
+     220,
+     204
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Trim": [
+     150,
+     108,
+     58
+    ],
+    "Accent": [
+     86,
+     112,
+     58
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Bassin octogonal, socle a gradins et porteuse d'eau en marbre versant sa cruche (bronze) ; mousse."
+  },
+  {
+   "nom": "fontaine_dragon",
+   "categorie": "fontaines",
+   "fichier": "fontaine_dragon.glb",
+   "lod_fichier": "fontaine_dragon_LOD1.glb",
+   "triangles": {
+    "total": 4264,
+    "Stone": 1564,
+    "Glass": 396,
+    "Wall": 1868,
+    "Accent": 80,
+    "Trim": 300,
+    "Roof": 56
+   },
+   "triangles_lod1": {
+    "total": 1233,
+    "Accent": 24,
+    "Glass": 118,
+    "Roof": 16,
+    "Stone": 452,
+    "Trim": 65,
+    "Wall": 558
+   },
+   "taille": [
+    40.0,
+    40.0,
+    24.0
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Wall": [
+     170,
+     160,
+     140
+    ],
+    "Accent": [
+     90,
+     120,
+     62
+    ],
+    "Trim": [
+     150,
+     108,
+     58
+    ],
+    "Roof": [
+     150,
+     78,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale",
+    "volcan_actif"
+   ],
+   "notes": "Fontaine de place : bassin rond, ile rocheuse et dragon enroule crachant l'eau (ecailles, epines, ailes), jets et gargouilles."
+  },
+  {
+   "nom": "abreuvoir",
+   "categorie": "fontaines",
+   "fichier": "abreuvoir.glb",
+   "lod_fichier": "abreuvoir_LOD1.glb",
+   "triangles": {
+    "total": 1072,
+    "Stone": 396,
+    "Glass": 28,
+    "Trim": 348,
+    "Wood": 132,
+    "Accent": 168
+   },
+   "triangles_lod1": {
+    "total": 312,
+    "Accent": 47,
+    "Glass": 7,
+    "Stone": 118,
+    "Trim": 102,
+    "Wood": 38
+   },
+   "taille": [
+    17.4,
+    9.4,
+    6.2
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Trim": [
+     54,
+     56,
+     62
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Accent": [
+     176,
+     150,
+     84
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Abreuvoir de pierre monobloc avec bec verseur de fer, barre d'attache, bloc de montee et paille."
+  },
+  {
+   "nom": "fontaine_bassin_jets",
+   "categorie": "fontaines",
+   "fichier": "fontaine_bassin_jets.glb",
+   "lod_fichier": "fontaine_bassin_jets_LOD1.glb",
+   "triangles": {
+    "total": 3124,
+    "Stone": 540,
+    "Wall": 672,
+    "Glass": 1852,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 934,
+    "Accent": 18,
+    "Glass": 554,
+    "Stone": 162,
+    "Wall": 200
+   },
+   "taille": [
+    25.6,
+    20.0,
+    10.4
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     224,
+     218,
+     200
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Accent": [
+     86,
+     112,
+     58
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Bassin rectangulaire a margelle, vingt jets paraboliques et quatre poteaux a boules, gradins d'angle."
+  },
+  {
+   "nom": "puits_pierre",
+   "categorie": "puits",
+   "fichier": "puits_pierre.glb",
+   "lod_fichier": "puits_pierre_LOD1.glb",
+   "triangles": {
+    "total": 3870,
+    "Stone": 2584,
+    "Wall": 240,
+    "Glass": 84,
+    "Wood": 398,
+    "Trim": 504,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 1151,
+    "Accent": 18,
+    "Glass": 24,
+    "Stone": 774,
+    "Trim": 145,
+    "Wall": 72,
+    "Wood": 118
+   },
+   "taille": [
+    12.8,
+    9.9,
+    11.8
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     200,
+     190,
+     166
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     86,
+     112,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Puits en blocs de pierre appareilles, margelle, deux poteaux, poulie, corde et seau ; mousse (Accent)."
+  },
+  {
+   "nom": "puits_bois",
+   "categorie": "puits",
+   "fichier": "puits_bois.glb",
+   "lod_fichier": "puits_bois_LOD1.glb",
+   "triangles": {
+    "total": 1930,
+    "Wood": 1438,
+    "Glass": 12,
+    "Trim": 360,
+    "Stone": 60,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 570,
+    "Accent": 18,
+    "Glass": 1,
+    "Stone": 18,
+    "Trim": 104,
+    "Wood": 429
+   },
+   "taille": [
+    12.5,
+    10.6,
+    11.8
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Accent": [
+     82,
+     110,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Puits a caisson de rondins entrecroises, treuil a manivelle, seau cercle de fer, couvercle de planches."
+  },
+  {
+   "nom": "puits_couvert",
+   "categorie": "puits",
+   "fichier": "puits_couvert.glb",
+   "lod_fichier": "puits_couvert_LOD1.glb",
+   "triangles": {
+    "total": 5182,
+    "Stone": 3008,
+    "Glass": 56,
+    "Wood": 1416,
+    "Roof": 238,
+    "Trim": 424,
+    "Accent": 40
+   },
+   "triangles_lod1": {
+    "total": 1546,
+    "Accent": 12,
+    "Glass": 16,
+    "Roof": 70,
+    "Stone": 902,
+    "Trim": 122,
+    "Wood": 424
+   },
+   "taille": [
+    12.1,
+    14.0,
+    18.9
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Roof": [
+     112,
+     70,
+     58
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     86,
+     112,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Puits a toit hexagonal en bardeaux sur six poteaux, margelle de pierre, treuil, chaine et seau, lanterne."
+  },
+  {
+   "nom": "statue_heros",
+   "categorie": "statues",
+   "fichier": "statue_heros.glb",
+   "lod_fichier": "statue_heros_LOD1.glb",
+   "triangles": {
+    "total": 3012,
+    "Stone": 176,
+    "Wall": 1356,
+    "Trim": 1480
+   },
+   "triangles_lod1": {
+    "total": 891,
+    "Stone": 52,
+    "Trim": 438,
+    "Wall": 401
+   },
+   "taille": [
+    11.2,
+    10.4,
+    24.6
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     138,
+     132,
+     122
+    ],
+    "Wall": [
+     218,
+     212,
+     196
+    ],
+    "Trim": [
+     150,
+     108,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Heros en marbre sur socle a plaque : cuirasse, jambieres, casque a crete, epee levee (bronze), bouclier, cape drapee."
+  },
+  {
+   "nom": "statue_deesse",
+   "categorie": "statues",
+   "fichier": "statue_deesse.glb",
+   "lod_fichier": "statue_deesse_LOD1.glb",
+   "triangles": {
+    "total": 3160,
+    "Stone": 400,
+    "Trim": 684,
+    "Wall": 2028,
+    "Glow": 48
+   },
+   "triangles_lod1": {
+    "total": 927,
+    "Glow": 14,
+    "Stone": 120,
+    "Trim": 190,
+    "Wall": 603
+   },
+   "taille": [
+    12.8,
+    12.8,
+    22.4
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     142,
+     136,
+     126
+    ],
+    "Trim": [
+     158,
+     118,
+     60
+    ],
+    "Wall": [
+     228,
+     224,
+     212
+    ],
+    "Glow": [
+     255,
+     198,
+     106
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Deesse en marbre aux bras leves, diademe de lumiere (Glow), halo a rayons de bronze, robe a plis et voile, socle rond a degres."
+  },
+  {
+   "nom": "statue_titan",
+   "categorie": "statues",
+   "fichier": "statue_titan.glb",
+   "lod_fichier": "statue_titan_LOD1.glb",
+   "triangles": {
+    "total": 4058,
+    "Stone": 3846,
+    "Accent": 80,
+    "Glow": 132
+   },
+   "triangles_lod1": {
+    "total": 1192,
+    "Accent": 24,
+    "Glow": 37,
+    "Stone": 1131
+   },
+   "taille": [
+    36.1,
+    33.7,
+    46.6
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     132,
+     128,
+     120
+    ],
+    "Accent": [
+     84,
+     114,
+     56
+    ],
+    "Glow": [
+     120,
+     220,
+     255
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Titan agenouille de 41 studs, sculpte dans la roche : barbe, couronne d'epines, epee plantee, pagne de pierre, yeux et runes (Glow), mousse."
+  },
+  {
+   "nom": "statue_lion",
+   "categorie": "statues",
+   "fichier": "statue_lion.glb",
+   "lod_fichier": "statue_lion_LOD1.glb",
+   "triangles": {
+    "total": 1824,
+    "Stone": 176,
+    "Wall": 1552,
+    "Trim": 76,
+    "Accent": 20
+   },
+   "triangles_lod1": {
+    "total": 506,
+    "Accent": 6,
+    "Stone": 52,
+    "Trim": 19,
+    "Wall": 429
+   },
+   "taille": [
+    9.4,
+    17.4,
+    14.5
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     204,
+     190,
+     160
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     84,
+     112,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Lion assis en calcaire sur socle : crinière en pointes, griffes, queue enroulee, mousse."
+  },
+  {
+   "nom": "statue_cavalier",
+   "categorie": "statues",
+   "fichier": "statue_cavalier.glb",
+   "lod_fichier": "statue_cavalier_LOD1.glb",
+   "triangles": {
+    "total": 2340,
+    "Stone": 176,
+    "Wall": 1870,
+    "Trim": 294
+   },
+   "triangles_lod1": {
+    "total": 682,
+    "Stone": 52,
+    "Trim": 84,
+    "Wall": 546
+   },
+   "taille": [
+    11.4,
+    23.4,
+    21.2
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     208,
+     200,
+     180
+    ],
+    "Trim": [
+     150,
+     110,
+     60
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Cavalier a la lance sur cheval cabre : selle, harnais, cape au vent, casque a crete (bronze), long socle."
+  },
+  {
+   "nom": "etal_fruits",
+   "categorie": "etals",
+   "fichier": "etal_fruits.glb",
+   "lod_fichier": "etal_fruits_LOD1.glb",
+   "triangles": {
+    "total": 4788,
+    "Wood": 2876,
+    "Trim": 80,
+    "Roof": 256,
+    "Wall": 256,
+    "Accent": 1320
+   },
+   "triangles_lod1": {
+    "total": 1410,
+    "Accent": 396,
+    "Roof": 72,
+    "Trim": 16,
+    "Wall": 72,
+    "Wood": 854
+   },
+   "taille": [
+    16.8,
+    8.5,
+    9.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     168,
+     62,
+     48
+    ],
+    "Wall": [
+     232,
+     222,
+     196
+    ],
+    "Accent": [
+     200,
+     62,
+     44
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Etal de fruits : cageots, paniers et pyramides de pommes, toile rayee a festons."
+  },
+  {
+   "nom": "etal_poisson",
+   "categorie": "etals",
+   "fichier": "etal_poisson.glb",
+   "lod_fichier": "etal_poisson_LOD1.glb",
+   "triangles": {
+    "total": 5688,
+    "Wood": 2020,
+    "Trim": 1672,
+    "Roof": 256,
+    "Wall": 256,
+    "Glass": 12,
+    "Accent": 1472
+   },
+   "triangles_lod1": {
+    "total": 1637,
+    "Accent": 394,
+    "Glass": 1,
+    "Roof": 72,
+    "Trim": 498,
+    "Wall": 72,
+    "Wood": 600
+   },
+   "taille": [
+    16.1,
+    8.5,
+    9.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     66,
+     106,
+     132
+    ],
+    "Wall": [
+     226,
+     224,
+     210
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Accent": [
+     150,
+     168,
+     178
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "lacs_altitude",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "vallee_fluviale"
+   ],
+   "notes": "Etal du poissonnier : bac de glace (Glass), poissons alignes et suspendus, seaux, toile bleue."
+  },
+  {
+   "nom": "etal_tissus",
+   "categorie": "etals",
+   "fichier": "etal_tissus.glb",
+   "lod_fichier": "etal_tissus_LOD1.glb",
+   "triangles": {
+    "total": 2908,
+    "Wood": 992,
+    "Trim": 132,
+    "Roof": 256,
+    "Wall": 1032,
+    "Accent": 496
+   },
+   "triangles_lod1": {
+    "total": 855,
+    "Accent": 148,
+    "Roof": 72,
+    "Trim": 35,
+    "Wall": 304,
+    "Wood": 296
+   },
+   "taille": [
+    13.9,
+    8.5,
+    9.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     70,
+     100,
+     130
+    ],
+    "Wall": [
+     236,
+     226,
+     200
+    ],
+    "Accent": [
+     150,
+     70,
+     100
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Etal du drapier : rouleaux d'etoffe en pile, pieces suspendues, perche et balance."
+  },
+  {
+   "nom": "etal_armes",
+   "categorie": "etals",
+   "fichier": "etal_armes.glb",
+   "lod_fichier": "etal_armes_LOD1.glb",
+   "triangles": {
+    "total": 2340,
+    "Wood": 1032,
+    "Trim": 684,
+    "Roof": 256,
+    "Wall": 256,
+    "Accent": 112
+   },
+   "triangles_lod1": {
+    "total": 675,
+    "Accent": 32,
+    "Roof": 72,
+    "Trim": 191,
+    "Wall": 72,
+    "Wood": 308
+   },
+   "taille": [
+    14.6,
+    8.5,
+    9.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     92,
+     60,
+     50
+    ],
+    "Wall": [
+     200,
+     190,
+     166
+    ],
+    "Accent": [
+     150,
+     54,
+     44
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Etal d'armurier : epees et haches sur rateliers, boucliers peints, heaumes, enclumette."
+  },
+  {
+   "nom": "etal_herbes",
+   "categorie": "etals",
+   "fichier": "etal_herbes.glb",
+   "lod_fichier": "etal_herbes_LOD1.glb",
+   "triangles": {
+    "total": 3452,
+    "Wood": 1188,
+    "Trim": 180,
+    "Roof": 256,
+    "Wall": 628,
+    "Accent": 672,
+    "Glass": 528
+   },
+   "triangles_lod1": {
+    "total": 1019,
+    "Accent": 200,
+    "Glass": 158,
+    "Roof": 72,
+    "Trim": 52,
+    "Wall": 184,
+    "Wood": 353
+   },
+   "taille": [
+    15.0,
+    8.5,
+    9.5
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     84,
+     112,
+     70
+    ],
+    "Wall": [
+     226,
+     216,
+     190
+    ],
+    "Accent": [
+     86,
+     130,
+     60
+    ],
+    "Glass": [
+     150,
+     200,
+     170
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_champignons",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Etal d'herboriste : bottes d'herbes suspendues, flacons (Glass), mortier, sacs et bocaux."
+  },
+  {
+   "nom": "etal_boulanger",
+   "categorie": "etals",
+   "fichier": "etal_boulanger.glb",
+   "lod_fichier": "etal_boulanger_LOD1.glb",
+   "triangles": {
+    "total": 3428,
+    "Wood": 1628,
+    "Trim": 16,
+    "Roof": 256,
+    "Wall": 504,
+    "Accent": 1024
+   },
+   "triangles_lod1": {
+    "total": 1013,
+    "Accent": 306,
+    "Roof": 72,
+    "Trim": 2,
+    "Wall": 146,
+    "Wood": 487
+   },
+   "taille": [
+    16.1,
+    8.5,
+    9.5
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     196,
+     150,
+     70
+    ],
+    "Wall": [
+     240,
+     232,
+     208
+    ],
+    "Accent": [
+     196,
+     140,
+     70
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Etal de boulanger : miches, baguettes et pretzels sur planches, paniers, sacs de farine, toile creme."
+  },
+  {
+   "nom": "lampadaire_fer",
+   "categorie": "eclairage",
+   "fichier": "lampadaire_fer.glb",
+   "lod_fichier": "lampadaire_fer_LOD1.glb",
+   "triangles": {
+    "total": 1582,
+    "Stone": 92,
+    "Trim": 1400,
+    "Glass": 48,
+    "Glow": 42
+   },
+   "triangles_lod1": {
+    "total": 472,
+    "Glass": 20,
+    "Glow": 12,
+    "Stone": 26,
+    "Trim": 414
+   },
+   "taille": [
+    3.3,
+    3.3,
+    16.3
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Glow": [
+     255,
+     198,
+     106
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Lampadaire de fer forge : piedestal de pierre, fut cannele, volutes, lanterne vitree a coeur lumineux (Glow)."
+  },
+  {
+   "nom": "lampadaire_double",
+   "categorie": "eclairage",
+   "fichier": "lampadaire_double.glb",
+   "lod_fichier": "lampadaire_double_LOD1.glb",
+   "triangles": {
+    "total": 1888,
+    "Stone": 92,
+    "Trim": 1616,
+    "Glass": 96,
+    "Glow": 84
+   },
+   "triangles_lod1": {
+    "total": 554,
+    "Glass": 34,
+    "Glow": 24,
+    "Stone": 26,
+    "Trim": 470
+   },
+   "taille": [
+    8.9,
+    3.9,
+    15.4
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Glow": [
+     255,
+     198,
+     106
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Lampadaire a deux bras de fer a volutes, deux lanternes suspendues vitrees, fut cannele sur socle de pierre."
+  },
+  {
+   "nom": "lanterne_murale",
+   "categorie": "eclairage",
+   "fichier": "lanterne_murale.glb",
+   "lod_fichier": "lanterne_murale_LOD1.glb",
+   "triangles": {
+    "total": 1044,
+    "Wall": 44,
+    "Stone": 336,
+    "Trim": 574,
+    "Glass": 48,
+    "Glow": 42
+   },
+   "triangles_lod1": {
+    "total": 296,
+    "Glass": 16,
+    "Glow": 12,
+    "Stone": 94,
+    "Trim": 162,
+    "Wall": 12
+   },
+   "taille": [
+    5.0,
+    6.9,
+    9.0
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     214,
+     204,
+     180
+    ],
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Glow": [
+     255,
+     198,
+     106
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Potence murale de fer a volutes portant une lanterne suspendue, plaque d'ancrage sur pan de mur."
+  },
+  {
+   "nom": "lanterne_pierre",
+   "categorie": "eclairage",
+   "fichier": "lanterne_pierre.glb",
+   "lod_fichier": "lanterne_pierre_LOD1.glb",
+   "triangles": {
+    "total": 570,
+    "Stone": 558,
+    "Glow": 12
+   },
+   "triangles_lod1": {
+    "total": 166,
+    "Glow": 1,
+    "Stone": 165
+   },
+   "taille": [
+    7.8,
+    7.8,
+    12.3
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     150,
+     146,
+     136
+    ],
+    "Glow": [
+     255,
+     198,
+     106
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bois_feerique",
+    "foret_bambous",
+    "jungle",
+    "oasis",
+    "prairie_vallonnee",
+    "vallee_fluviale"
+   ],
+   "notes": "Lanterne de pierre a toit retrousse : socle, fut, chambre a feu lumineuse (Glow), chapeau a coussinets."
+  },
+  {
+   "nom": "brasero",
+   "categorie": "eclairage",
+   "fichier": "brasero.glb",
+   "lod_fichier": "brasero_LOD1.glb",
+   "triangles": {
+    "total": 946,
+    "Trim": 736,
+    "Stone": 60,
+    "Glow": 70,
+    "Wood": 80
+   },
+   "triangles_lod1": {
+    "total": 277,
+    "Glow": 15,
+    "Stone": 18,
+    "Trim": 220,
+    "Wood": 24
+   },
+   "taille": [
+    7.0,
+    6.4,
+    7.6
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Glow": [
+     255,
+     198,
+     106
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "glacier",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Brasero de fer sur trepied : cuve a ajours, braises et bois (Glow), pieds a volutes, pierres de calage."
+  },
+  {
+   "nom": "banc_bois",
+   "categorie": "bancs",
+   "fichier": "banc_bois.glb",
+   "lod_fichier": "banc_bois_LOD1.glb",
+   "triangles": {
+    "total": 1128,
+    "Wood": 396,
+    "Trim": 732
+   },
+   "triangles_lod1": {
+    "total": 327,
+    "Trim": 209,
+    "Wood": 118
+   },
+   "taille": [
+    8.1,
+    3.5,
+    5.2
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "foret_nuages",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Banc de parc : lattes chanfreinees, dossier galbe, accoudoirs, pieds de fer a volutes, vis apparentes."
+  },
+  {
+   "nom": "banc_pierre",
+   "categorie": "bancs",
+   "fichier": "banc_pierre.glb",
+   "lod_fichier": "banc_pierre_LOD1.glb",
+   "triangles": {
+    "total": 752,
+    "Stone": 692,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 222,
+    "Accent": 18,
+    "Stone": 204
+   },
+   "taille": [
+    8.1,
+    3.5,
+    4.8
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Accent": [
+     86,
+     112,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Banc de pierre massif : deux piles sculptees a volutes et pattes de lion, dalle epaisse, mousse."
+  },
+  {
+   "nom": "banc_fer",
+   "categorie": "bancs",
+   "fichier": "banc_fer.glb",
+   "lod_fichier": "banc_fer_LOD1.glb",
+   "triangles": {
+    "total": 1404,
+    "Wood": 484,
+    "Trim": 920
+   },
+   "triangles_lod1": {
+    "total": 420,
+    "Trim": 276,
+    "Wood": 144
+   },
+   "taille": [
+    7.5,
+    3.5,
+    5.5
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Banc de jardin en fer forge : assise et dossier a lattes de bois, montants a volutes et palmettes."
+  },
+  {
+   "nom": "tonneau",
+   "categorie": "stockage",
+   "fichier": "tonneau.glb",
+   "lod_fichier": "tonneau_LOD1.glb",
+   "triangles": {
+    "total": 1316,
+    "Wood": 488,
+    "Trim": 804,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 391,
+    "Accent": 5,
+    "Trim": 240,
+    "Wood": 146
+   },
+   "taille": [
+    3.6,
+    4.8,
+    4.0
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     214,
+     206,
+     184
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "champs_geothermiques",
+    "cote_rocheuse",
+    "desert_dunes",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "fjords",
+    "foret_bambous",
+    "foret_champignons",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "foret_nuages",
+    "foret_petrifiee",
+    "glacier",
+    "gouffres_profonds",
+    "grottes_cristallines",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "prairie_vallonnee",
+    "recifs",
+    "salines",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale",
+    "volcan_actif"
+   ],
+   "notes": "Tonneau a douelles cannelees, quatre cerceaux de fer, fond creux, bonde et robinet, marque a la craie."
+  },
+  {
+   "nom": "tonneaux_pile",
+   "categorie": "stockage",
+   "fichier": "tonneaux_pile.glb",
+   "lod_fichier": "tonneaux_pile_LOD1.glb",
+   "triangles": {
+    "total": 7816,
+    "Wood": 3208,
+    "Trim": 4608
+   },
+   "triangles_lod1": {
+    "total": 2341,
+    "Trim": 1382,
+    "Wood": 959
+   },
+   "taille": [
+    12.8,
+    4.4,
+    9.3
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "champs_geothermiques",
+    "cote_rocheuse",
+    "desert_dunes",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "fjords",
+    "foret_bambous",
+    "foret_champignons",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "foret_nuages",
+    "foret_petrifiee",
+    "glacier",
+    "gouffres_profonds",
+    "grottes_cristallines",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "prairie_vallonnee",
+    "recifs",
+    "salines",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale",
+    "volcan_actif"
+   ],
+   "notes": "Pile de six tonneaux couches (3-2-1) sur chantier de bois, cales en coin et sangle de fer."
+  },
+  {
+   "nom": "caisse",
+   "categorie": "stockage",
+   "fichier": "caisse.glb",
+   "lod_fichier": "caisse_LOD1.glb",
+   "triangles": {
+    "total": 836,
+    "Wood": 660,
+    "Trim": 32,
+    "Accent": 144
+   },
+   "triangles_lod1": {
+    "total": 244,
+    "Accent": 42,
+    "Trim": 4,
+    "Wood": 198
+   },
+   "taille": [
+    4.0,
+    4.0,
+    3.7
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     188,
+     64,
+     44
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "champs_geothermiques",
+    "cote_rocheuse",
+    "desert_dunes",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "fjords",
+    "foret_bambous",
+    "foret_champignons",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "foret_nuages",
+    "foret_petrifiee",
+    "glacier",
+    "gouffres_profonds",
+    "grottes_cristallines",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "prairie_vallonnee",
+    "recifs",
+    "salines",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale",
+    "volcan_actif"
+   ],
+   "notes": "Caisse de marchandise a cadre et lattes, couvercle entrouvert, croix de renfort, clous, poignees de corde, pommes."
+  },
+  {
+   "nom": "caisses_pile",
+   "categorie": "stockage",
+   "fichier": "caisses_pile.glb",
+   "lod_fichier": "caisses_pile_LOD1.glb",
+   "triangles": {
+    "total": 3016,
+    "Wood": 2256,
+    "Trim": 224,
+    "Wall": 372,
+    "Accent": 164
+   },
+   "triangles_lod1": {
+    "total": 883,
+    "Accent": 48,
+    "Trim": 49,
+    "Wall": 110,
+    "Wood": 676
+   },
+   "taille": [
+    11.7,
+    5.5,
+    6.1
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wall": [
+     214,
+     202,
+     172
+    ],
+    "Accent": [
+     176,
+     150,
+     100
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "champs_geothermiques",
+    "cote_rocheuse",
+    "desert_dunes",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "fjords",
+    "foret_bambous",
+    "foret_champignons",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "foret_nuages",
+    "foret_petrifiee",
+    "glacier",
+    "gouffres_profonds",
+    "grottes_cristallines",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "prairie_vallonnee",
+    "recifs",
+    "salines",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale",
+    "volcan_actif"
+   ],
+   "notes": "Empilement de caisses de tailles variees, sacs de toile noues, jarre ; la plus haute est cerclee de fer."
+  },
+  {
+   "nom": "charrette",
+   "categorie": "chariots",
+   "fichier": "charrette.glb",
+   "lod_fichier": "charrette_LOD1.glb",
+   "triangles": {
+    "total": 4230,
+    "Wood": 2500,
+    "Trim": 1332,
+    "Wall": 372,
+    "Accent": 26
+   },
+   "triangles_lod1": {
+    "total": 1259,
+    "Accent": 6,
+    "Trim": 394,
+    "Wall": 110,
+    "Wood": 749
+   },
+   "taille": [
+    15.3,
+    8.4,
+    7.0
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wall": [
+     212,
+     200,
+     170
+    ],
+    "Accent": [
+     182,
+     152,
+     96
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Charrette a bras : caisson de planches, deux roues a rayons et cercle de fer, brancards, chargement de sacs, tonnelet et cageot."
+  },
+  {
+   "nom": "charrette_foin",
+   "categorie": "chariots",
+   "fichier": "charrette_foin.glb",
+   "lod_fichier": "charrette_foin_LOD1.glb",
+   "triangles": {
+    "total": 4084,
+    "Wood": 2100,
+    "Trim": 1120,
+    "Accent": 864
+   },
+   "triangles_lod1": {
+    "total": 1198,
+    "Accent": 236,
+    "Trim": 333,
+    "Wood": 629
+   },
+   "taille": [
+    21.9,
+    8.6,
+    10.5
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     200,
+     172,
+     84
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "vallee_fluviale"
+   ],
+   "notes": "Chariot de foin a quatre roues : plateau, ridelles a claire-voie, gros chargement de foin hirsute ; timon et fourche."
+  },
+  {
+   "nom": "panneau_route",
+   "categorie": "signalisation",
+   "fichier": "panneau_route.glb",
+   "lod_fichier": "panneau_route_LOD1.glb",
+   "triangles": {
+    "total": 686,
+    "Stone": 100,
+    "Wood": 92,
+    "Trim": 436,
+    "Roof": 38,
+    "Accent": 20
+   },
+   "triangles_lod1": {
+    "total": 195,
+    "Accent": 6,
+    "Roof": 10,
+    "Stone": 30,
+    "Trim": 123,
+    "Wood": 26
+   },
+   "taille": [
+    6.4,
+    5.7,
+    14.5
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     150,
+     78,
+     56
+    ],
+    "Accent": [
+     160,
+     66,
+     52
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "champs_geothermiques",
+    "cote_rocheuse",
+    "desert_dunes",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "fjords",
+    "foret_bambous",
+    "foret_champignons",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "foret_nuages",
+    "foret_petrifiee",
+    "glacier",
+    "gouffres_profonds",
+    "grottes_cristallines",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "prairie_vallonnee",
+    "recifs",
+    "salines",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale",
+    "volcan_actif"
+   ],
+   "notes": "Poteau de carrefour : trois planches fleches ferrees aux inscriptions gravees, toit a bardeaux, base de pierres, gaine de fer."
+  },
+  {
+   "nom": "borne_milliaire",
+   "categorie": "signalisation",
+   "fichier": "borne_milliaire.glb",
+   "lod_fichier": "borne_milliaire_LOD1.glb",
+   "triangles": {
+    "total": 426,
+    "Stone": 318,
+    "Trim": 48,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 125,
+    "Accent": 18,
+    "Stone": 94,
+    "Trim": 13
+   },
+   "taille": [
+    3.9,
+    3.8,
+    7.0
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     86,
+     112,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "canyons_mesas",
+    "champ_bataille_ancien",
+    "champs_geothermiques",
+    "cote_rocheuse",
+    "desert_dunes",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "fjords",
+    "foret_bambous",
+    "foret_champignons",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "foret_nuages",
+    "foret_petrifiee",
+    "glacier",
+    "gouffres_profonds",
+    "grottes_cristallines",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle",
+    "lacs_altitude",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "prairie_vallonnee",
+    "recifs",
+    "salines",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale",
+    "volcan_actif"
+   ],
+   "notes": "Borne milliaire de pierre : fut tronconique, chapiteau arrondi, bandeaux graves, numero en creux, mousse."
+  },
+  {
+   "nom": "enseigne_auberge",
+   "categorie": "enseignes",
+   "fichier": "enseigne_auberge.glb",
+   "lod_fichier": "enseigne_auberge_LOD1.glb",
+   "triangles": {
+    "total": 1216,
+    "Wall": 204,
+    "Trim": 736,
+    "Wood": 32,
+    "Accent": 244
+   },
+   "triangles_lod1": {
+    "total": 344,
+    "Accent": 72,
+    "Trim": 204,
+    "Wall": 60,
+    "Wood": 8
+   },
+   "taille": [
+    3.2,
+    13.5,
+    10.7
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     214,
+     204,
+     180
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Accent": [
+     222,
+     168,
+     60
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Enseigne d'auberge ferronnee : chope ecumante et epis sur planche decoupee, bras a volutes, plaque d'ancrage murale."
+  },
+  {
+   "nom": "enseigne_forgeron",
+   "categorie": "enseignes",
+   "fichier": "enseigne_forgeron.glb",
+   "lod_fichier": "enseigne_forgeron_LOD1.glb",
+   "triangles": {
+    "total": 1268,
+    "Wall": 44,
+    "Trim": 1132,
+    "Wood": 32,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 351,
+    "Accent": 10,
+    "Trim": 321,
+    "Wall": 12,
+    "Wood": 8
+   },
+   "taille": [
+    3.2,
+    13.5,
+    10.7
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     214,
+     204,
+     180
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Accent": [
+     222,
+     168,
+     60
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Enseigne de forgeron : enclume et marteau en fer sur planche, bras ferronne, chaines et plaque murale."
+  },
+  {
+   "nom": "enseigne_apothicaire",
+   "categorie": "enseignes",
+   "fichier": "enseigne_apothicaire.glb",
+   "lod_fichier": "enseigne_apothicaire_LOD1.glb",
+   "triangles": {
+    "total": 1196,
+    "Wall": 44,
+    "Trim": 736,
+    "Wood": 32,
+    "Accent": 144,
+    "Glass": 240
+   },
+   "triangles_lod1": {
+    "total": 337,
+    "Accent": 42,
+    "Glass": 72,
+    "Trim": 203,
+    "Wall": 12,
+    "Wood": 8
+   },
+   "taille": [
+    3.2,
+    13.1,
+    11.1
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     214,
+     204,
+     180
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Accent": [
+     86,
+     150,
+     80
+    ],
+    "Glass": [
+     110,
+     200,
+     190
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Enseigne d'apothicaire : fiole (Glass) sur mortier en relief, feuille de soin, planche decoupee et bras a volutes."
+  },
+  {
+   "nom": "enseigne_boulanger",
+   "categorie": "enseignes",
+   "fichier": "enseigne_boulanger.glb",
+   "lod_fichier": "enseigne_boulanger_LOD1.glb",
+   "triangles": {
+    "total": 1436,
+    "Wall": 44,
+    "Trim": 736,
+    "Wood": 104,
+    "Accent": 552
+   },
+   "triangles_lod1": {
+    "total": 401,
+    "Accent": 162,
+    "Trim": 203,
+    "Wall": 12,
+    "Wood": 24
+   },
+   "taille": [
+    3.2,
+    13.1,
+    10.9
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     214,
+     204,
+     180
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Accent": [
+     214,
+     156,
+     70
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Enseigne de boulanger : miche et epi de ble en relief, planche decoupee, bras ferronne a volutes."
+  },
+  {
+   "nom": "pont_pierre_arc",
+   "categorie": "ponts",
+   "fichier": "pont_pierre_arc.glb",
+   "lod_fichier": "pont_pierre_arc_LOD1.glb",
+   "triangles": {
+    "total": 4136,
+    "Stone": 2436,
+    "Wall": 1620,
+    "Accent": 80
+   },
+   "triangles_lod1": {
+    "total": 1238,
+    "Accent": 24,
+    "Stone": 730,
+    "Wall": 484
+   },
+   "taille": [
+    29.2,
+    13.5,
+    16.4
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     190,
+     182,
+     164
+    ],
+    "Accent": [
+     84,
+     112,
+     54
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "steppe",
+    "vallee_fluviale"
+   ],
+   "notes": "Module de pont de pierre en arc (28 x 13 x 13) : voussoirs, clef, parapets a chaperon, parement appareille ; bout a bout sur piles de 8 studs. Longueur de module : 28 studs (axe X)."
+  },
+  {
+   "nom": "pont_bois_couvert",
+   "categorie": "ponts",
+   "fichier": "pont_bois_couvert.glb",
+   "lod_fichier": "pont_bois_couvert_LOD1.glb",
+   "triangles": {
+    "total": 4764,
+    "Stone": 88,
+    "Wood": 4224,
+    "Trim": 288,
+    "Roof": 124,
+    "Accent": 40
+   },
+   "triangles_lod1": {
+    "total": 1397,
+    "Accent": 12,
+    "Roof": 36,
+    "Stone": 26,
+    "Trim": 57,
+    "Wood": 1266
+   },
+   "taille": [
+    25.6,
+    12.4,
+    14.9
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     140,
+     134,
+     122
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Roof": [
+     120,
+     70,
+     50
+    ],
+    "Accent": [
+     84,
+     110,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "taiga",
+    "vallee_fluviale"
+   ],
+   "notes": "Module de pont de bois couvert (24 x 12 x 17) : fermes en treillis, tablier a lames, toit a bardeaux, chevrons apparents ; bout a bout. Longueur de module : 24 studs (axe X)."
+  },
+  {
+   "nom": "pont_bois_simple",
+   "categorie": "ponts",
+   "fichier": "pont_bois_simple.glb",
+   "lod_fichier": "pont_bois_simple_LOD1.glb",
+   "triangles": {
+    "total": 2936,
+    "Wood": 2468,
+    "Trim": 288,
+    "Stone": 120,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 851,
+    "Accent": 18,
+    "Stone": 36,
+    "Trim": 57,
+    "Wood": 740
+   },
+   "taille": [
+    20.2,
+    8.9,
+    9.9
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Accent": [
+     84,
+     110,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "falaises_calcaires",
+    "foret_bambous",
+    "foret_coniferes",
+    "foret_feuillus",
+    "jungle",
+    "lande_bruyere",
+    "mangrove",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Module de passerelle de bois (20 x 9 x 8) : planches clouees, longerons, garde-corps a lisses, chevalets en A, croix de Saint-Andre. Longueur de module : 20 studs (axe X)."
+  },
+  {
+   "nom": "pont_suspendu",
+   "categorie": "ponts",
+   "fichier": "pont_suspendu.glb",
+   "lod_fichier": "pont_suspendu_LOD1.glb",
+   "triangles": {
+    "total": 2928,
+    "Wood": 1504,
+    "Accent": 1424
+   },
+   "triangles_lod1": {
+    "total": 876,
+    "Accent": 426,
+    "Wood": 450
+   },
+   "taille": [
+    24.7,
+    5.1,
+    6.0
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     130,
+     94,
+     60
+    ],
+    "Accent": [
+     180,
+     150,
+     100
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bois_feerique",
+    "canyons_mesas",
+    "fjords",
+    "foret_bambous",
+    "foret_nuages",
+    "gouffres_profonds",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle"
+   ],
+   "notes": "Module de pont suspendu a cordes (24 x 6 x 9) : lames de bois sur cables, main courante et filets, suspentes ; se relie au pylone. Longueur de module : 24 studs (axe X)."
+  },
+  {
+   "nom": "pont_suspendu_pylone",
+   "categorie": "ponts",
+   "fichier": "pont_suspendu_pylone.glb",
+   "lod_fichier": "pont_suspendu_pylone_LOD1.glb",
+   "triangles": {
+    "total": 1576,
+    "Stone": 300,
+    "Wood": 424,
+    "Trim": 340,
+    "Accent": 512
+   },
+   "triangles_lod1": {
+    "total": 467,
+    "Accent": 152,
+    "Stone": 89,
+    "Trim": 100,
+    "Wood": 126
+   },
+   "taille": [
+    24.3,
+    8.3,
+    24.8
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wood": [
+     130,
+     94,
+     60
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     180,
+     150,
+     100
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bois_feerique",
+    "canyons_mesas",
+    "fjords",
+    "foret_bambous",
+    "foret_nuages",
+    "gouffres_profonds",
+    "hauts_pics_enneiges",
+    "iles_flottantes",
+    "jungle"
+   ],
+   "notes": "Pylone du pont suspendu : deux montants de bois a entretoises sur piles de pierre, selles de cables, base maconnee et tablier de raccord."
+  },
+  {
+   "nom": "rempart_droit",
+   "categorie": "remparts",
+   "fichier": "rempart_droit.glb",
+   "lod_fichier": "rempart_droit_LOD1.glb",
+   "triangles": {
+    "total": 4736,
+    "Wall": 264,
+    "Stone": 3972,
+    "Accent": 60,
+    "Wood": 440
+   },
+   "triangles_lod1": {
+    "total": 1418,
+    "Accent": 18,
+    "Stone": 1190,
+    "Wall": 78,
+    "Wood": 132
+   },
+   "taille": [
+    25.0,
+    9.0,
+    17.5
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     176,
+     168,
+     152
+    ],
+    "Stone": [
+     150,
+     143,
+     130
+    ],
+    "Accent": [
+     84,
+     110,
+     52
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Module de rempart (24 x 7 x 18) : parement appareille, chemin de ronde, merlons, corbeaux, contreforts ; bout a bout. Longueur de module : 24 studs (axe X)."
+  },
+  {
+   "nom": "rempart_tour",
+   "categorie": "remparts",
+   "fichier": "rempart_tour.glb",
+   "lod_fichier": "rempart_tour_LOD1.glb",
+   "triangles": {
+    "total": 5860,
+    "Wall": 280,
+    "Stone": 4160,
+    "Trim": 194,
+    "Wood": 396,
+    "Roof": 830
+   },
+   "triangles_lod1": {
+    "total": 1702,
+    "Roof": 248,
+    "Stone": 1200,
+    "Trim": 52,
+    "Wall": 84,
+    "Wood": 118
+   },
+   "taille": [
+    20.2,
+    20.2,
+    42.0
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     176,
+     168,
+     152
+    ],
+    "Stone": [
+     150,
+     143,
+     130
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Roof": [
+     130,
+     74,
+     54
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Tour de rempart ronde (diam. 18, haut. 42) : parement en anneaux, meurtrieres, couronne a creneaux, toit conique a bardeaux, hourd de bois."
+  },
+  {
+   "nom": "porte_ville",
+   "categorie": "remparts",
+   "fichier": "porte_ville.glb",
+   "lod_fichier": "porte_ville_LOD1.glb",
+   "triangles": {
+    "total": 10704,
+    "Wall": 428,
+    "Stone": 7680,
+    "Roof": 1284,
+    "Trim": 1160,
+    "Wood": 88,
+    "Glow": 64
+   },
+   "triangles_lod1": {
+    "total": 3127,
+    "Glow": 18,
+    "Roof": 384,
+    "Stone": 2304,
+    "Trim": 267,
+    "Wall": 128,
+    "Wood": 26
+   },
+   "taille": [
+    51.2,
+    20.4,
+    44.0
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     176,
+     168,
+     152
+    ],
+    "Stone": [
+     150,
+     143,
+     130
+    ],
+    "Roof": [
+     120,
+     70,
+     54
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Glow": [
+     255,
+     190,
+     90
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Porte de ville (46 x 20 x 44) : deux tours a cones, arc a voussoirs, vantaux cloutes a bandes de fer, herse levee, machicoulis, braseros (Glow)."
+  },
+  {
+   "nom": "escalier_monumental",
+   "categorie": "architecture",
+   "fichier": "escalier_monumental.glb",
+   "lod_fichier": "escalier_monumental_LOD1.glb",
+   "triangles": {
+    "total": 3884,
+    "Stone": 1388,
+    "Wall": 2192,
+    "Trim": 160,
+    "Glow": 64,
+    "Accent": 80
+   },
+   "triangles_lod1": {
+    "total": 1162,
+    "Accent": 24,
+    "Glow": 18,
+    "Stone": 416,
+    "Trim": 48,
+    "Wall": 656
+   },
+   "taille": [
+    36.0,
+    29.8,
+    18.2
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     214,
+     206,
+     186
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Glow": [
+     255,
+     190,
+     90
+    ],
+    "Accent": [
+     84,
+     110,
+     52
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Escalier monumental (36 x 30 x 15) : 28 marches, balustrades a balustres tournes, piles a urnes et braseros (Glow), mousse."
+  },
+  {
+   "nom": "tombe_croix",
+   "categorie": "funeraire",
+   "fichier": "tombe_croix.glb",
+   "lod_fichier": "tombe_croix_LOD1.glb",
+   "triangles": {
+    "total": 872,
+    "Stone": 556,
+    "Accent": 316
+   },
+   "triangles_lod1": {
+    "total": 250,
+    "Accent": 84,
+    "Stone": 166
+   },
+   "taille": [
+    5.7,
+    8.1,
+    9.8
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Accent": [
+     70,
+     100,
+     50
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "champ_bataille_ancien",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Tombe a croix celtique : dalle bordee, soubassement a degres, croix de pierre a anneau, lierre et mousse."
+  },
+  {
+   "nom": "tombe_stele",
+   "categorie": "funeraire",
+   "fichier": "tombe_stele.glb",
+   "lod_fichier": "tombe_stele_LOD1.glb",
+   "triangles": {
+    "total": 462,
+    "Stone": 276,
+    "Trim": 72,
+    "Wall": 30,
+    "Glow": 24,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 132,
+    "Accent": 18,
+    "Glow": 6,
+    "Stone": 82,
+    "Trim": 18,
+    "Wall": 8
+   },
+   "taille": [
+    4.2,
+    7.1,
+    6.9
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Trim": [
+     96,
+     92,
+     88
+    ],
+    "Wall": [
+     214,
+     204,
+     180
+    ],
+    "Glow": [
+     255,
+     200,
+     110
+    ],
+    "Accent": [
+     70,
+     100,
+     50
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "champ_bataille_ancien",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_givree",
+    "lande_bruyere",
+    "marais_tempere",
+    "prairie_vallonnee",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Stele funeraire a sommet arrondi : epitaphe en lignes, croix a anneau, dalle et petit autel de bougie (Glow), mousse."
+  },
+  {
+   "nom": "sarcophage",
+   "categorie": "funeraire",
+   "fichier": "sarcophage.glb",
+   "lod_fichier": "sarcophage_LOD1.glb",
+   "triangles": {
+    "total": 830,
+    "Stone": 264,
+    "Wall": 506,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 246,
+    "Accent": 18,
+    "Stone": 78,
+    "Wall": 150
+   },
+   "taille": [
+    10.3,
+    5.1,
+    5.8
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wall": [
+     190,
+     182,
+     164
+    ],
+    "Accent": [
+     80,
+     106,
+     50
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "champ_bataille_ancien",
+    "desert_dunes",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "foret_coniferes",
+    "foret_feuillus",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "prairie_vallonnee",
+    "terres_corrompues",
+    "vallee_fluviale"
+   ],
+   "notes": "Sarcophage de pierre au gisant sculpte : cuve a reliefs, couvercle entrouvert, pieds, mousse."
+  },
+  {
+   "nom": "mausolee",
+   "categorie": "funeraire",
+   "fichier": "mausolee.glb",
+   "lod_fichier": "mausolee_LOD1.glb",
+   "triangles": {
+    "total": 3068,
+    "Stone": 936,
+    "Wall": 1560,
+    "Glow": 80,
+    "Roof": 124,
+    "Trim": 308,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 889,
+    "Accent": 18,
+    "Glow": 24,
+    "Roof": 38,
+    "Stone": 279,
+    "Trim": 62,
+    "Wall": 468
+   },
+   "taille": [
+    28.0,
+    22.0,
+    21.8
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     150,
+     144,
+     132
+    ],
+    "Wall": [
+     214,
+     208,
+     192
+    ],
+    "Glow": [
+     150,
+     230,
+     255
+    ],
+    "Roof": [
+     110,
+     120,
+     110
+    ],
+    "Trim": [
+     120,
+     94,
+     56
+    ],
+    "Accent": [
+     80,
+     104,
+     52
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "terres_corrompues",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Mausolee a portique (28 x 22 x 26) : soubassement a degres, six colonnes cannelees, fronton, porte de bronze, lampes (Glow), toit a bardeaux."
+  },
+  {
+   "nom": "kiosque",
+   "categorie": "architecture",
+   "fichier": "kiosque.glb",
+   "lod_fichier": "kiosque_LOD1.glb",
+   "triangles": {
+    "total": 6702,
+    "Wall": 3880,
+    "Wood": 32,
+    "Trim": 2382,
+    "Roof": 318,
+    "Glass": 48,
+    "Glow": 42
+   },
+   "triangles_lod1": {
+    "total": 2000,
+    "Glass": 16,
+    "Glow": 12,
+    "Roof": 94,
+    "Trim": 706,
+    "Wall": 1164,
+    "Wood": 8
+   },
+   "taille": [
+    19.8,
+    20.6,
+    25.6
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     236,
+     230,
+     214
+    ],
+    "Wood": [
+     146,
+     100,
+     62
+    ],
+    "Trim": [
+     60,
+     70,
+     66
+    ],
+    "Roof": [
+     86,
+     120,
+     104
+    ],
+    "Glass": [
+     104,
+     176,
+     206
+    ],
+    "Glow": [
+     255,
+     198,
+     106
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Kiosque octogonal a musique (20 x 20 x 26) : estrade a degres, huit poteaux de fer, balustrade ajouree, toit a bardeaux, lanterne (Glow) et girouette."
+  },
+  {
+   "nom": "arbre_pot",
+   "categorie": "vegetation",
+   "fichier": "arbre_pot.glb",
+   "lod_fichier": "arbre_pot_LOD1.glb",
+   "triangles": {
+    "total": 1612,
+    "Stone": 220,
+    "Wood": 216,
+    "Accent": 1008,
+    "Roof": 168
+   },
+   "triangles_lod1": {
+    "total": 433,
+    "Accent": 254,
+    "Roof": 50,
+    "Stone": 66,
+    "Wood": 63
+   },
+   "taille": [
+    9.9,
+    8.7,
+    14.5
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wood": [
+     110,
+     80,
+     52
+    ],
+    "Accent": [
+     78,
+     126,
+     52
+    ],
+    "Roof": [
+     210,
+     70,
+     60
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Arbre en pot de pierre : tronc noueux, houppier en masses cabossees a feuilles en cartes, fruits (Roof), tuteur de bois."
+  },
+  {
+   "nom": "arbre_pot_topiaire",
+   "categorie": "vegetation",
+   "fichier": "arbre_pot_topiaire.glb",
+   "lod_fichier": "arbre_pot_topiaire_LOD1.glb",
+   "triangles": {
+    "total": 1562,
+    "Stone": 310,
+    "Wood": 68,
+    "Accent": 594,
+    "Trim": 590
+   },
+   "triangles_lod1": {
+    "total": 466,
+    "Accent": 178,
+    "Stone": 92,
+    "Trim": 176,
+    "Wood": 20
+   },
+   "taille": [
+    6.6,
+    6.3,
+    18.2
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     146,
+     139,
+     128
+    ],
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Accent": [
+     66,
+     112,
+     52
+    ],
+    "Trim": [
+     150,
+     108,
+     58
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Topiaire en spirale dans une vasque de pierre sur pied : cone a gradins de feuillage, boule sommitale, filet de bronze enroule."
+  },
+  {
+   "nom": "jardiniere",
+   "categorie": "vegetation",
+   "fichier": "jardiniere.glb",
+   "lod_fichier": "jardiniere_LOD1.glb",
+   "triangles": {
+    "total": 1724,
+    "Wood": 396,
+    "Trim": 56,
+    "Accent": 804,
+    "Roof": 260,
+    "Wall": 208
+   },
+   "triangles_lod1": {
+    "total": 468,
+    "Accent": 198,
+    "Roof": 78,
+    "Trim": 12,
+    "Wall": 62,
+    "Wood": 118
+   },
+   "taille": [
+    7.4,
+    3.2,
+    4.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     56
+    ],
+    "Trim": [
+     58,
+     60,
+     68
+    ],
+    "Accent": [
+     80,
+     128,
+     54
+    ],
+    "Roof": [
+     214,
+     72,
+     74
+    ],
+    "Wall": [
+     240,
+     232,
+     214
+    ]
+   },
+   "biomes": [
+    "archipel_tropical",
+    "bocage_agricole",
+    "bois_feerique",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "falaises_calcaires",
+    "fjords",
+    "foret_coniferes",
+    "foret_feuillus",
+    "foret_nuages",
+    "lacs_altitude",
+    "lande_bruyere",
+    "marais_tempere",
+    "oasis",
+    "plages_dunes_cotieres",
+    "prairie_vallonnee",
+    "savane",
+    "steppe",
+    "taiga",
+    "toundra",
+    "vallee_fluviale"
+   ],
+   "notes": "Jardiniere de bois cerclee de fer, pieds et frises de planches ; touffes de feuillage et fleurs (rouges : Roof, blanches : Wall)."
+  }
+ ]
+}

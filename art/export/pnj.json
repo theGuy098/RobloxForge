@@ -1,0 +1,9999 @@
+{
+ "forgeron": {
+  "name": "Kolven",
+  "job": "Forge-maître",
+  "role": "donneur",
+  "sex": "m",
+  "age": 46,
+  "file": "pnj/forgeron.glb",
+  "tris": 7890,
+  "height_studs": 5.7,
+  "slots": {
+   "skin": [
+    190,
+    142,
+    104
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    96,
+    57,
+    46
+   ],
+   "lips": [
+    183,
+    118,
+    93
+   ],
+   "skin_shade": [
+    184,
+    131,
+    97
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "cloth": [
+    122,
+    84,
+    70
+   ],
+   "cloth_dark": [
+    83,
+    57,
+    48
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    185,
+    159,
+    130
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "steel": [
+    158,
+    164,
+    172
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3206,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair"
+    ],
+    "pivot": [
+     0.0,
+     0.021,
+     4.583
+    ]
+   },
+   "UpperTorso": {
+    "tris": 786,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.09
+    ]
+   },
+   "LowerTorso": {
+    "tris": 1086,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "iron",
+     "steel"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.781
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 176,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.833,
+     0.021,
+     4.202
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 234,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     0.988,
+     0.041,
+     3.368
+    ]
+   },
+   "LeftHand": {
+    "tris": 300,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     1.08,
+     -0.082,
+     2.616
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 176,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.833,
+     0.021,
+     4.202
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 234,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     -0.988,
+     0.041,
+     3.368
+    ]
+   },
+   "RightHand": {
+    "tris": 400,
+    "slots": [
+     "skin",
+     "wood",
+     "iron",
+     "steel",
+     "leather"
+    ],
+    "pivot": [
+     -1.08,
+     -0.082,
+     2.616
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 176,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.282,
+     0.01,
+     2.699
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 306,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.318,
+     -0.01,
+     1.514
+    ]
+   },
+   "LeftFoot": {
+    "tris": 164,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.344,
+     0.041,
+     0.309
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 176,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.282,
+     0.01,
+     2.699
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 306,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.318,
+     -0.01,
+     1.514
+    ]
+   },
+   "RightFoot": {
+    "tris": 164,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.344,
+     0.041,
+     0.309
+    ]
+   }
+  }
+ },
+ "marchande": {
+  "name": "Daria",
+  "job": "Épicière",
+  "role": "marchand",
+  "sex": "f",
+  "age": 34,
+  "file": "pnj/marchande.glb",
+  "tris": 7886,
+  "height_studs": 5.48,
+  "slots": {
+   "skin": [
+    214,
+    170,
+    132
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    90,
+    112,
+    70
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    48,
+    31,
+    20
+   ],
+   "brow": [
+    67,
+    45,
+    30
+   ],
+   "mouth": [
+    103,
+    65,
+    54
+   ],
+   "lips": [
+    190,
+    114,
+    98
+   ],
+   "skin_shade": [
+    204,
+    155,
+    120
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "hair": [
+    92,
+    60,
+    36
+   ],
+   "accent": [
+    196,
+    98,
+    62
+   ],
+   "cloth": [
+    78,
+    134,
+    92
+   ],
+   "cloth2": [
+    224,
+    214,
+    190
+   ],
+   "cloth_dark": [
+    53,
+    91,
+    63
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "stitch": [
+    165,
+    181,
+    140
+   ],
+   "apron": [
+    224,
+    214,
+    190
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "green": [
+    86,
+    128,
+    68
+   ],
+   "red": [
+    176,
+    54,
+    60
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3595,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "gold",
+     "hair",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 747,
+    "slots": [
+     "cloth",
+     "cloth2",
+     "cloth_dark",
+     "accent",
+     "linen",
+     "stitch",
+     "apron",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 944,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "apron",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 132,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 166,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 818,
+    "slots": [
+     "skin",
+     "straw",
+     "wood",
+     "green",
+     "red"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 132,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 166,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 262,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 110,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 230,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 122,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 110,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 230,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 122,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "garde": {
+  "name": "Ulric",
+  "job": "Sergent des Veilleurs",
+  "role": "donneur",
+  "sex": "m",
+  "age": 38,
+  "file": "pnj/garde.glb",
+  "tris": 7884,
+  "height_studs": 5.83,
+  "slots": {
+   "skin": [
+    234,
+    196,
+    162
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    70,
+    100,
+    128
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    48,
+    31,
+    20
+   ],
+   "brow": [
+    67,
+    45,
+    30
+   ],
+   "mouth": [
+    109,
+    72,
+    63
+   ],
+   "lips": [
+    214,
+    156,
+    133
+   ],
+   "skin_shade": [
+    221,
+    176,
+    146
+   ],
+   "stubble": [
+    163,
+    128,
+    99
+   ],
+   "steel": [
+    158,
+    164,
+    172
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "cloth_dark": [
+    97,
+    39,
+    38
+   ],
+   "cloth": [
+    142,
+    58,
+    56
+   ],
+   "accent": [
+    150,
+    52,
+    50
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "legs": [
+    52,
+    58,
+    70
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    194,
+    147,
+    124
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3592,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "stubble",
+     "steel",
+     "iron",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.021,
+     4.583
+    ]
+   },
+   "UpperTorso": {
+    "tris": 898,
+    "slots": [
+     "cloth_dark",
+     "steel",
+     "brass",
+     "iron",
+     "cloth",
+     "accent",
+     "gold"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.09
+    ]
+   },
+   "LowerTorso": {
+    "tris": 588,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.781
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 274,
+    "slots": [
+     "cloth",
+     "steel",
+     "brass"
+    ],
+    "pivot": [
+     0.792,
+     0.021,
+     4.202
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 408,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "steel",
+     "iron",
+     "accent",
+     "gold",
+     "brass"
+    ],
+    "pivot": [
+     0.946,
+     0.041,
+     3.368
+    ]
+   },
+   "LeftHand": {
+    "tris": 260,
+    "slots": [
+     "leather"
+    ],
+    "pivot": [
+     1.039,
+     -0.082,
+     2.616
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 274,
+    "slots": [
+     "cloth",
+     "steel",
+     "brass"
+    ],
+    "pivot": [
+     -0.792,
+     0.021,
+     4.202
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 272,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "steel",
+     "iron"
+    ],
+    "pivot": [
+     -0.998,
+     0.052,
+     3.399
+    ]
+   },
+   "RightHand": {
+    "tris": 358,
+    "slots": [
+     "leather",
+     "wood",
+     "brass",
+     "steel",
+     "accent",
+     "iron"
+    ],
+    "pivot": [
+     -1.039,
+     -0.536,
+     3.255
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 130,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.267,
+     0.01,
+     2.699
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 228,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.303,
+     -0.01,
+     1.514
+    ]
+   },
+   "LeftFoot": {
+    "tris": 122,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.329,
+     0.041,
+     0.309
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 130,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.267,
+     0.01,
+     2.699
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 228,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.303,
+     -0.01,
+     1.514
+    ]
+   },
+   "RightFoot": {
+    "tris": 122,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.329,
+     0.041,
+     0.309
+    ]
+   }
+  }
+ },
+ "boulanger": {
+  "name": "Brenn",
+  "job": "Boulanger",
+  "role": "habitant",
+  "sex": "m",
+  "age": 52,
+  "file": "pnj/boulanger.glb",
+  "tris": 7884,
+  "height_studs": 5.65,
+  "slots": {
+   "skin": [
+    244,
+    212,
+    184
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    68,
+    47,
+    27
+   ],
+   "brow": [
+    98,
+    69,
+    40
+   ],
+   "mouth": [
+    112,
+    77,
+    69
+   ],
+   "lips": [
+    221,
+    167,
+    149
+   ],
+   "skin_shade": [
+    229,
+    190,
+    164
+   ],
+   "hair": [
+    150,
+    106,
+    56
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "cloth": [
+    196,
+    160,
+    112
+   ],
+   "cloth_dark": [
+    133,
+    109,
+    76
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    218,
+    193,
+    149
+   ],
+   "apron": [
+    224,
+    214,
+    190
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "legs": [
+    88,
+    76,
+    60
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "bread": [
+    196,
+    132,
+    62
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 2976,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.361
+    ]
+   },
+   "UpperTorso": {
+    "tris": 712,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "apron",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.94
+    ]
+   },
+   "LowerTorso": {
+    "tris": 932,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "apron",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.646
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 158,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.766,
+     0.02,
+     3.998
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 212,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     0.913,
+     0.039,
+     3.205
+    ]
+   },
+   "LeftHand": {
+    "tris": 894,
+    "slots": [
+     "skin",
+     "straw",
+     "wood",
+     "bread"
+    ],
+    "pivot": [
+     1.002,
+     -0.078,
+     2.489
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 158,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.766,
+     0.02,
+     3.998
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 212,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     -0.962,
+     0.049,
+     3.234
+    ]
+   },
+   "RightHand": {
+    "tris": 462,
+    "slots": [
+     "skin",
+     "wood",
+     "bread"
+    ],
+    "pivot": [
+     -1.002,
+     -0.51,
+     3.097
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 158,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.259,
+     0.01,
+     2.568
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 278,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.293,
+     -0.01,
+     1.441
+    ]
+   },
+   "LeftFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.318,
+     0.039,
+     0.294
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 158,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.259,
+     0.01,
+     2.568
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 278,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.293,
+     -0.01,
+     1.441
+    ]
+   },
+   "RightFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.318,
+     0.039,
+     0.294
+    ]
+   }
+  }
+ },
+ "erudite": {
+  "name": "Verane",
+  "job": "Grande Archiviste",
+  "role": "habitant",
+  "sex": "f",
+  "age": 68,
+  "file": "pnj/erudite.glb",
+  "tris": 7887,
+  "height_studs": 5.26,
+  "slots": {
+   "skin": [
+    234,
+    196,
+    162
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    100,
+    116,
+    130
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    94,
+    87,
+    82
+   ],
+   "skin_shade": [
+    221,
+    176,
+    146
+   ],
+   "brow": [
+    136,
+    128,
+    122
+   ],
+   "mouth": [
+    109,
+    72,
+    63
+   ],
+   "lips": [
+    200,
+    126,
+    112
+   ],
+   "hair": [
+    224,
+    220,
+    212
+   ],
+   "hair_shade": [
+    179,
+    176,
+    170
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "cloth": [
+    92,
+    82,
+    118
+   ],
+   "accent": [
+    196,
+    164,
+    92
+   ],
+   "cape": [
+    64,
+    54,
+    92
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "paper": [
+    232,
+    220,
+    188
+   ],
+   "legs": [
+    52,
+    58,
+    70
+   ],
+   "cloth_dark": [
+    63,
+    56,
+    80
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3320,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "hair_shade",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.019,
+     4.209
+    ]
+   },
+   "UpperTorso": {
+    "tris": 926,
+    "slots": [
+     "cloth",
+     "accent",
+     "cape",
+     "gold",
+     "leather",
+     "brass",
+     "paper"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.837
+    ]
+   },
+   "LowerTorso": {
+    "tris": 769,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.554
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 186,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.563,
+     0.019,
+     3.859
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 232,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     0.705,
+     0.038,
+     3.093
+    ]
+   },
+   "LeftHand": {
+    "tris": 426,
+    "slots": [
+     "skin",
+     "accent",
+     "paper",
+     "gold"
+    ],
+    "pivot": [
+     0.79,
+     -0.076,
+     2.402
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 186,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.563,
+     0.019,
+     3.859
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 232,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     -0.705,
+     0.038,
+     3.093
+    ]
+   },
+   "RightHand": {
+    "tris": 310,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.79,
+     -0.076,
+     2.402
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 154,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.218,
+     0.009,
+     2.478
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 324,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.251,
+     -0.009,
+     1.39
+    ]
+   },
+   "LeftFoot": {
+    "tris": 172,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.274,
+     0.038,
+     0.284
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 154,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.218,
+     0.009,
+     2.478
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 324,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.251,
+     -0.009,
+     1.39
+    ]
+   },
+   "RightFoot": {
+    "tris": 172,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.274,
+     0.038,
+     0.284
+    ]
+   }
+  }
+ },
+ "passeur": {
+  "name": "Aldo",
+  "job": "Passeur",
+  "role": "passeur",
+  "sex": "m",
+  "age": 57,
+  "file": "pnj/passeur.glb",
+  "tris": 7886,
+  "height_studs": 5.64,
+  "slots": {
+   "skin": [
+    160,
+    114,
+    82
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    61,
+    55,
+    52
+   ],
+   "skin_shade": [
+    158,
+    108,
+    78
+   ],
+   "brow": [
+    87,
+    81,
+    77
+   ],
+   "mouth": [
+    88,
+    49,
+    40
+   ],
+   "lips": [
+    162,
+    98,
+    77
+   ],
+   "hair": [
+    130,
+    128,
+    126
+   ],
+   "hat": [
+    92,
+    72,
+    52
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "cloth2": [
+    224,
+    214,
+    190
+   ],
+   "cloth": [
+    70,
+    90,
+    140
+   ],
+   "cloth_dark": [
+    48,
+    61,
+    95
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "stitch": [
+    161,
+    162,
+    162
+   ],
+   "accent": [
+    168,
+    76,
+    56
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3488,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "hat",
+     "leather"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.45
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1134,
+    "slots": [
+     "cloth2",
+     "cloth",
+     "cloth_dark",
+     "brass",
+     "stitch",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "LowerTorso": {
+    "tris": 438,
+    "slots": [
+     "legs",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.7
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 152,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     0.728,
+     0.02,
+     4.08
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 368,
+    "slots": [
+     "skin",
+     "cloth2",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     0.878,
+     0.04,
+     3.27
+    ]
+   },
+   "LeftHand": {
+    "tris": 280,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.968,
+     -0.08,
+     2.54
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 152,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     -0.728,
+     0.02,
+     4.08
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 368,
+    "slots": [
+     "skin",
+     "cloth2",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     -0.928,
+     0.05,
+     3.3
+    ]
+   },
+   "RightHand": {
+    "tris": 386,
+    "slots": [
+     "skin",
+     "wood",
+     "iron"
+    ],
+    "pivot": [
+     -0.968,
+     -0.52,
+     3.16
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 152,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.245,
+     0.01,
+     2.62
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 266,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.28,
+     -0.01,
+     1.47
+    ]
+   },
+   "LeftFoot": {
+    "tris": 142,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.305,
+     0.04,
+     0.3
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 152,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.245,
+     0.01,
+     2.62
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 266,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.28,
+     -0.01,
+     1.47
+    ]
+   },
+   "RightFoot": {
+    "tris": 142,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.305,
+     0.04,
+     0.3
+    ]
+   }
+  }
+ },
+ "paysanne": {
+  "name": "Honorine",
+  "job": "Paysanne",
+  "role": "habitant",
+  "sex": "f",
+  "age": 41,
+  "file": "pnj/paysanne.glb",
+  "tris": 7884,
+  "height_studs": 5.45,
+  "slots": {
+   "skin": [
+    190,
+    142,
+    104
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    68,
+    47,
+    27
+   ],
+   "brow": [
+    98,
+    69,
+    40
+   ],
+   "mouth": [
+    96,
+    57,
+    46
+   ],
+   "lips": [
+    179,
+    100,
+    84
+   ],
+   "skin_shade": [
+    184,
+    131,
+    97
+   ],
+   "hair": [
+    150,
+    106,
+    56
+   ],
+   "accent": [
+    168,
+    82,
+    66
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "cloth": [
+    150,
+    120,
+    90
+   ],
+   "cloth2": [
+    224,
+    214,
+    190
+   ],
+   "cloth_dark": [
+    102,
+    82,
+    61
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "stitch": [
+    197,
+    175,
+    140
+   ],
+   "apron": [
+    224,
+    214,
+    190
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "legs": [
+    88,
+    76,
+    60
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3918,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "accent",
+     "straw"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 769,
+    "slots": [
+     "cloth",
+     "cloth2",
+     "cloth_dark",
+     "accent",
+     "linen",
+     "stitch",
+     "apron",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 973,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "apron",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 136,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.612,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 182,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     0.759,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 266,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.846,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 136,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.612,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 182,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     -0.807,
+     0.049,
+     3.217
+    ]
+   },
+   "RightHand": {
+    "tris": 370,
+    "slots": [
+     "skin",
+     "wood",
+     "iron"
+    ],
+    "pivot": [
+     -0.846,
+     -0.507,
+     3.081
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 112,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.238,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 238,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.272,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 126,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.296,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 112,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.238,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 238,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.272,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 126,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.296,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "noble": {
+  "name": "Aliénor",
+  "job": "Dame des Halles",
+  "role": "habitant",
+  "sex": "f",
+  "age": 29,
+  "file": "pnj/noble.glb",
+  "tris": 7886,
+  "height_studs": 5.43,
+  "slots": {
+   "skin": [
+    244,
+    212,
+    184
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    70,
+    108,
+    130
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    112,
+    77,
+    69
+   ],
+   "lips": [
+    204,
+    134,
+    123
+   ],
+   "skin_shade": [
+    229,
+    190,
+    164
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "red": [
+    176,
+    54,
+    60
+   ],
+   "cloth": [
+    128,
+    42,
+    66
+   ],
+   "cloth2": [
+    236,
+    226,
+    208
+   ],
+   "cloth_dark": [
+    87,
+    29,
+    45
+   ],
+   "accent": [
+    214,
+    170,
+    70
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "stitch": [
+    187,
+    140,
+    129
+   ],
+   "cape": [
+    48,
+    40,
+    78
+   ],
+   "legs": [
+    44,
+    44,
+    46
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3394,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "gold",
+     "hair",
+     "red"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1278,
+    "slots": [
+     "cloth",
+     "cloth2",
+     "cloth_dark",
+     "accent",
+     "linen",
+     "stitch",
+     "cape",
+     "gold",
+     "red"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 678,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 168,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 212,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 294,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 168,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 212,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 294,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 140,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 296,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 158,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 140,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 296,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 158,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "pecheur": {
+  "name": "Anselme",
+  "job": "Pêcheur",
+  "role": "habitant",
+  "sex": "m",
+  "age": 63,
+  "file": "pnj/pecheur.glb",
+  "tris": 7888,
+  "height_studs": 5.38,
+  "slots": {
+   "skin": [
+    214,
+    170,
+    132
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    94,
+    87,
+    82
+   ],
+   "skin_shade": [
+    204,
+    155,
+    120
+   ],
+   "brow": [
+    136,
+    128,
+    122
+   ],
+   "mouth": [
+    103,
+    65,
+    54
+   ],
+   "lips": [
+    200,
+    138,
+    112
+   ],
+   "hair": [
+    224,
+    220,
+    212
+   ],
+   "hat": [
+    150,
+    84,
+    54
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "cloth": [
+    76,
+    112,
+    132
+   ],
+   "cloth_dark": [
+    52,
+    76,
+    90
+   ],
+   "stitch": [
+    164,
+    171,
+    158
+   ],
+   "legs": [
+    44,
+    44,
+    46
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "fish": [
+    126,
+    150,
+    160
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "red": [
+    176,
+    54,
+    60
+   ],
+   "boots": [
+    66,
+    72,
+    58
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3768,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "hat",
+     "leather"
+    ],
+    "pivot": [
+     0.0,
+     0.019,
+     4.316
+    ]
+   },
+   "UpperTorso": {
+    "tris": 540,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.91
+    ]
+   },
+   "LowerTorso": {
+    "tris": 762,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.619
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.694,
+     0.019,
+     3.958
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 200,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.839,
+     0.039,
+     3.172
+    ]
+   },
+   "LeftHand": {
+    "tris": 530,
+    "slots": [
+     "skin",
+     "linen",
+     "fish",
+     "pupil"
+    ],
+    "pivot": [
+     0.926,
+     -0.078,
+     2.464
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.694,
+     0.019,
+     3.958
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 200,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.888,
+     0.049,
+     3.201
+    ]
+   },
+   "RightHand": {
+    "tris": 392,
+    "slots": [
+     "skin",
+     "wood",
+     "leather",
+     "linen",
+     "red"
+    ],
+    "pivot": [
+     -0.926,
+     -0.504,
+     3.065
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 160,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.233,
+     0.01,
+     2.541
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.267,
+     -0.01,
+     1.426
+    ]
+   },
+   "LeftFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.291,
+     0.039,
+     0.291
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 160,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.233,
+     0.01,
+     2.541
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.267,
+     -0.01,
+     1.426
+    ]
+   },
+   "RightFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.291,
+     0.039,
+     0.291
+    ]
+   }
+  }
+ },
+ "alchimiste": {
+  "name": "Ysmé",
+  "job": "Apothicaire",
+  "role": "donneur",
+  "sex": "f",
+  "age": 36,
+  "file": "pnj/alchimiste.glb",
+  "tris": 7887,
+  "height_studs": 5.42,
+  "slots": {
+   "skin": [
+    122,
+    84,
+    62
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    70,
+    120,
+    80
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    77,
+    41,
+    35
+   ],
+   "lips": [
+    146,
+    73,
+    64
+   ],
+   "skin_shade": [
+    126,
+    82,
+    62
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "hair_shade": [
+    35,
+    26,
+    21
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "cloth": [
+    72,
+    122,
+    122
+   ],
+   "accent": [
+    190,
+    150,
+    80
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "legs": [
+    52,
+    58,
+    70
+   ],
+   "cloth_dark": [
+    49,
+    83,
+    83
+   ],
+   "stitch": [
+    162,
+    176,
+    154
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "apron": [
+    110,
+    76,
+    54
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "red": [
+    176,
+    54,
+    60
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "blue": [
+    60,
+    124,
+    168
+   ],
+   "green": [
+    86,
+    128,
+    68
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3165,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "gold",
+     "hair",
+     "hair_shade",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 460,
+    "slots": [
+     "cloth",
+     "accent",
+     "leather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 1404,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "apron",
+     "linen",
+     "red",
+     "wood",
+     "blue",
+     "green"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 158,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 370,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 414,
+    "slots": [
+     "skin",
+     "green",
+     "linen",
+     "wood"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 158,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 370,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 284,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 130,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 276,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 146,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 130,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 276,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 146,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "bucheronne": {
+  "name": "Maëlis",
+  "job": "Bûcheronne",
+  "role": "habitant",
+  "sex": "f",
+  "age": 33,
+  "file": "pnj/bucheronne.glb",
+  "tris": 7878,
+  "height_studs": 5.58,
+  "slots": {
+   "skin": [
+    214,
+    170,
+    132
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    80,
+    110,
+    70
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    68,
+    34,
+    22
+   ],
+   "brow": [
+    98,
+    48,
+    32
+   ],
+   "mouth": [
+    103,
+    65,
+    54
+   ],
+   "lips": [
+    190,
+    114,
+    98
+   ],
+   "skin_shade": [
+    204,
+    155,
+    120
+   ],
+   "hair": [
+    150,
+    66,
+    40
+   ],
+   "accent": [
+    80,
+    110,
+    70
+   ],
+   "cloth2": [
+    158,
+    74,
+    60
+   ],
+   "cloth": [
+    96,
+    98,
+    62
+   ],
+   "cloth_dark": [
+    65,
+    67,
+    42
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "stitch": [
+    173,
+    165,
+    127
+   ],
+   "legs": [
+    94,
+    62,
+    48
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "steel": [
+    158,
+    164,
+    172
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 2938,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.469
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1128,
+    "slots": [
+     "cloth2",
+     "cloth",
+     "cloth_dark",
+     "brass",
+     "stitch"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.013
+    ]
+   },
+   "LowerTorso": {
+    "tris": 522,
+    "slots": [
+     "legs",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.711
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 180,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     0.653,
+     0.02,
+     4.097
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 440,
+    "slots": [
+     "skin",
+     "cloth2",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     0.803,
+     0.04,
+     3.284
+    ]
+   },
+   "LeftHand": {
+    "tris": 306,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.894,
+     -0.08,
+     2.551
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 180,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     -0.653,
+     0.02,
+     4.097
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 440,
+    "slots": [
+     "skin",
+     "cloth2",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     -0.803,
+     0.04,
+     3.284
+    ]
+   },
+   "RightHand": {
+    "tris": 416,
+    "slots": [
+     "skin",
+     "wood",
+     "steel"
+    ],
+    "pivot": [
+     -0.894,
+     -0.08,
+     2.551
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 180,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.254,
+     0.01,
+     2.631
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 316,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.289,
+     -0.01,
+     1.476
+    ]
+   },
+   "LeftFoot": {
+    "tris": 168,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.314,
+     0.04,
+     0.301
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 180,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.254,
+     0.01,
+     2.631
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 316,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.289,
+     -0.01,
+     1.476
+    ]
+   },
+   "RightFoot": {
+    "tris": 168,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.314,
+     0.04,
+     0.301
+    ]
+   }
+  }
+ },
+ "chasseuse": {
+  "name": "Rédan",
+  "job": "Chasseuse",
+  "role": "donneur",
+  "sex": "f",
+  "age": 27,
+  "file": "pnj/chasseuse.glb",
+  "tris": 7882,
+  "height_studs": 5.53,
+  "slots": {
+   "skin": [
+    160,
+    114,
+    82
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    88,
+    49,
+    40
+   ],
+   "lips": [
+    164,
+    87,
+    74
+   ],
+   "skin_shade": [
+    158,
+    108,
+    78
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "accent": [
+    176,
+    100,
+    58
+   ],
+   "cape": [
+    66,
+    76,
+    46
+   ],
+   "cloth": [
+    86,
+    102,
+    62
+   ],
+   "cloth_dark": [
+    58,
+    69,
+    42
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    168,
+    167,
+    127
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3529,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "accent",
+     "cape"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 988,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "cape",
+     "accent",
+     "gold",
+     "dleather",
+     "wood"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 689,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 144,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 340,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 376,
+    "slots": [
+     "dleather",
+     "wood",
+     "linen",
+     "leather"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 144,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 340,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 272,
+    "slots": [
+     "dleather"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 144,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 252,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 134,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 144,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 252,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 134,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "noble_homme": {
+  "name": "Paolo Reis",
+  "job": "Maître des Halles",
+  "role": "marchand",
+  "sex": "m",
+  "age": 48,
+  "file": "pnj/noble_homme.glb",
+  "tris": 7885,
+  "height_studs": 5.87,
+  "slots": {
+   "skin": [
+    214,
+    170,
+    132
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    103,
+    65,
+    54
+   ],
+   "lips": [
+    200,
+    138,
+    112
+   ],
+   "skin_shade": [
+    204,
+    155,
+    120
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "hat": [
+    110,
+    40,
+    52
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "accent": [
+    214,
+    170,
+    70
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "cloth": [
+    52,
+    70,
+    112
+   ],
+   "stitch": [
+    153,
+    152,
+    149
+   ],
+   "cape": [
+    120,
+    44,
+    56
+   ],
+   "red": [
+    176,
+    54,
+    60
+   ],
+   "legs": [
+    44,
+    44,
+    46
+   ],
+   "cloth_dark": [
+    35,
+    48,
+    76
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "boots": [
+    40,
+    32,
+    30
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3462,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "hat",
+     "gold",
+     "accent",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.45
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1190,
+    "slots": [
+     "cloth",
+     "accent",
+     "gold",
+     "stitch",
+     "cape",
+     "red"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "LowerTorso": {
+    "tris": 631,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.7
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.715,
+     0.02,
+     4.08
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 200,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     0.865,
+     0.04,
+     3.27
+    ]
+   },
+   "LeftHand": {
+    "tris": 286,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.955,
+     -0.08,
+     2.54
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.715,
+     0.02,
+     4.08
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 200,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     -0.865,
+     0.04,
+     3.27
+    ]
+   },
+   "RightHand": {
+    "tris": 420,
+    "slots": [
+     "skin",
+     "dleather",
+     "gold",
+     "red"
+    ],
+    "pivot": [
+     -0.955,
+     -0.08,
+     2.54
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 160,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.24,
+     0.01,
+     2.62
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.275,
+     -0.01,
+     1.47
+    ]
+   },
+   "LeftFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.3,
+     0.04,
+     0.3
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 160,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.24,
+     0.01,
+     2.62
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.275,
+     -0.01,
+     1.47
+    ]
+   },
+   "RightFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.3,
+     0.04,
+     0.3
+    ]
+   }
+  }
+ },
+ "herboriste": {
+  "name": "Corvane",
+  "job": "Herboriste",
+  "role": "marchand",
+  "sex": "f",
+  "age": 72,
+  "file": "pnj/herboriste.glb",
+  "tris": 7885,
+  "height_studs": 5.08,
+  "slots": {
+   "skin": [
+    190,
+    142,
+    104
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    61,
+    55,
+    52
+   ],
+   "skin_shade": [
+    184,
+    131,
+    97
+   ],
+   "brow": [
+    87,
+    81,
+    77
+   ],
+   "mouth": [
+    96,
+    57,
+    46
+   ],
+   "lips": [
+    179,
+    100,
+    84
+   ],
+   "hair": [
+    130,
+    128,
+    126
+   ],
+   "cape": [
+    110,
+    94,
+    62
+   ],
+   "cloth": [
+    96,
+    128,
+    74
+   ],
+   "cloth2": [
+    224,
+    214,
+    190
+   ],
+   "cloth_dark": [
+    65,
+    87,
+    50
+   ],
+   "accent": [
+    186,
+    108,
+    140
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "stitch": [
+    173,
+    179,
+    132
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "legs": [
+    88,
+    76,
+    60
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "green": [
+    86,
+    128,
+    68
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "red": [
+    176,
+    54,
+    60
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3114,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "cape"
+    ],
+    "pivot": [
+     0.0,
+     0.018,
+     3.992
+    ]
+   },
+   "UpperTorso": {
+    "tris": 947,
+    "slots": [
+     "cloth",
+     "cloth2",
+     "cloth_dark",
+     "accent",
+     "linen",
+     "stitch",
+     "cape",
+     "gold"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.691
+    ]
+   },
+   "LowerTorso": {
+    "tris": 898,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "green",
+     "straw"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.422
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 156,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.534,
+     0.018,
+     3.66
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 196,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.668,
+     0.036,
+     2.933
+    ]
+   },
+   "LeftHand": {
+    "tris": 726,
+    "slots": [
+     "skin",
+     "straw",
+     "wood",
+     "green",
+     "red",
+     "linen"
+    ],
+    "pivot": [
+     0.749,
+     -0.072,
+     2.278
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 156,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.534,
+     0.018,
+     3.66
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 196,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.713,
+     0.045,
+     2.96
+    ]
+   },
+   "RightHand": {
+    "tris": 404,
+    "slots": [
+     "skin",
+     "wood"
+    ],
+    "pivot": [
+     -0.749,
+     -0.466,
+     2.835
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 130,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.206,
+     0.009,
+     2.35
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 272,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.238,
+     -0.009,
+     1.319
+    ]
+   },
+   "LeftFoot": {
+    "tris": 144,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.26,
+     0.036,
+     0.269
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 130,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.206,
+     0.009,
+     2.35
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 272,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.238,
+     -0.009,
+     1.319
+    ]
+   },
+   "RightFoot": {
+    "tris": 144,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.26,
+     0.036,
+     0.269
+    ]
+   }
+  }
+ },
+ "guerisseuse": {
+  "name": "Lunne",
+  "job": "Guérisseuse",
+  "role": "donneur",
+  "sex": "f",
+  "age": 45,
+  "file": "pnj/guerisseuse.glb",
+  "tris": 7882,
+  "height_studs": 5.45,
+  "slots": {
+   "skin": [
+    244,
+    212,
+    184
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    70,
+    112,
+    150
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    88,
+    71,
+    46
+   ],
+   "brow": [
+    126,
+    103,
+    67
+   ],
+   "mouth": [
+    112,
+    77,
+    69
+   ],
+   "lips": [
+    204,
+    134,
+    123
+   ],
+   "skin_shade": [
+    229,
+    190,
+    164
+   ],
+   "hair": [
+    206,
+    172,
+    108
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "cloth": [
+    190,
+    188,
+    176
+   ],
+   "accent": [
+    70,
+    124,
+    142
+   ],
+   "cape": [
+    70,
+    108,
+    132
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "legs": [
+    88,
+    76,
+    60
+   ],
+   "cloth_dark": [
+    129,
+    128,
+    120
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "green": [
+    86,
+    128,
+    68
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3104,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 784,
+    "slots": [
+     "cloth",
+     "accent",
+     "cape",
+     "gold"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 1194,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "dleather",
+     "brass",
+     "green",
+     "straw"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 188,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 236,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 314,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 188,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 236,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 314,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 156,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 330,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 176,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 156,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 330,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 176,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "scribe": {
+  "name": "Remi",
+  "job": "Scribe",
+  "role": "habitant",
+  "sex": "m",
+  "age": 24,
+  "file": "pnj/scribe.glb",
+  "tris": 7889,
+  "height_studs": 5.45,
+  "slots": {
+   "skin": [
+    234,
+    196,
+    162
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    68,
+    47,
+    27
+   ],
+   "brow": [
+    98,
+    69,
+    40
+   ],
+   "mouth": [
+    109,
+    72,
+    63
+   ],
+   "lips": [
+    214,
+    156,
+    133
+   ],
+   "skin_shade": [
+    221,
+    176,
+    146
+   ],
+   "hair": [
+    150,
+    106,
+    56
+   ],
+   "hair_shade": [
+    120,
+    85,
+    45
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "cloth": [
+    92,
+    82,
+    118
+   ],
+   "accent": [
+    188,
+    156,
+    82
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "stitch": [
+    171,
+    158,
+    152
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "legs": [
+    52,
+    58,
+    70
+   ],
+   "cloth_dark": [
+    63,
+    56,
+    80
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "paper": [
+    232,
+    220,
+    188
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "red": [
+    176,
+    54,
+    60
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3882,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "hair_shade",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.361
+    ]
+   },
+   "UpperTorso": {
+    "tris": 738,
+    "slots": [
+     "cloth",
+     "accent",
+     "gold",
+     "stitch",
+     "leather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.94
+    ]
+   },
+   "LowerTorso": {
+    "tris": 735,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.646
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 156,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.635,
+     0.02,
+     3.998
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 196,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     0.782,
+     0.039,
+     3.205
+    ]
+   },
+   "LeftHand": {
+    "tris": 284,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.87,
+     -0.078,
+     2.489
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 156,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.635,
+     0.02,
+     3.998
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 196,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     -0.782,
+     0.039,
+     3.205
+    ]
+   },
+   "RightHand": {
+    "tris": 398,
+    "slots": [
+     "skin",
+     "paper",
+     "wood",
+     "red"
+    ],
+    "pivot": [
+     -0.87,
+     -0.078,
+     2.489
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 156,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.212,
+     0.01,
+     2.568
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 272,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.246,
+     -0.01,
+     1.441
+    ]
+   },
+   "LeftFoot": {
+    "tris": 146,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.27,
+     0.039,
+     0.294
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 156,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.212,
+     0.01,
+     2.568
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 272,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.246,
+     -0.01,
+     1.441
+    ]
+   },
+   "RightFoot": {
+    "tris": 146,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.27,
+     0.039,
+     0.294
+    ]
+   }
+  }
+ },
+ "tisserande": {
+  "name": "Oriane",
+  "job": "Lavandière",
+  "role": "habitant",
+  "sex": "f",
+  "age": 55,
+  "file": "pnj/tisserande.glb",
+  "tris": 7878,
+  "height_studs": 5.27,
+  "slots": {
+   "skin": [
+    122,
+    84,
+    62
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    61,
+    55,
+    52
+   ],
+   "skin_shade": [
+    126,
+    82,
+    62
+   ],
+   "brow": [
+    87,
+    81,
+    77
+   ],
+   "mouth": [
+    77,
+    41,
+    35
+   ],
+   "lips": [
+    146,
+    73,
+    64
+   ],
+   "hair": [
+    130,
+    128,
+    126
+   ],
+   "accent": [
+    224,
+    214,
+    190
+   ],
+   "cloth": [
+    130,
+    160,
+    190
+   ],
+   "cloth2": [
+    224,
+    214,
+    190
+   ],
+   "cloth_dark": [
+    88,
+    109,
+    129
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "stitch": [
+    188,
+    193,
+    184
+   ],
+   "apron": [
+    224,
+    214,
+    190
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "blue": [
+    60,
+    124,
+    168
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3178,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.019,
+     4.165
+    ]
+   },
+   "UpperTorso": {
+    "tris": 941,
+    "slots": [
+     "cloth",
+     "cloth2",
+     "cloth_dark",
+     "accent",
+     "linen",
+     "stitch",
+     "apron",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.808
+    ]
+   },
+   "LowerTorso": {
+    "tris": 1053,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "apron",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.527
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 166,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.619,
+     0.019,
+     3.819
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 222,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     0.759,
+     0.037,
+     3.061
+    ]
+   },
+   "LeftHand": {
+    "tris": 474,
+    "slots": [
+     "skin",
+     "wood",
+     "iron",
+     "blue"
+    ],
+    "pivot": [
+     0.843,
+     -0.075,
+     2.377
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 166,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.619,
+     0.019,
+     3.819
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 222,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     -0.759,
+     0.037,
+     3.061
+    ]
+   },
+   "RightHand": {
+    "tris": 292,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.843,
+     -0.075,
+     2.377
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 138,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.241,
+     0.009,
+     2.452
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 290,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.274,
+     -0.009,
+     1.376
+    ]
+   },
+   "LeftFoot": {
+    "tris": 154,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.297,
+     0.037,
+     0.281
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 138,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.241,
+     0.009,
+     2.452
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 290,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.274,
+     -0.009,
+     1.376
+    ]
+   },
+   "RightFoot": {
+    "tris": 154,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.297,
+     0.037,
+     0.281
+    ]
+   }
+  }
+ },
+ "colporteur": {
+  "name": "Tam",
+  "job": "Colporteur",
+  "role": "marchand",
+  "sex": "m",
+  "age": 31,
+  "file": "pnj/colporteur.glb",
+  "tris": 7886,
+  "height_studs": 5.64,
+  "slots": {
+   "skin": [
+    190,
+    142,
+    104
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    48,
+    31,
+    20
+   ],
+   "brow": [
+    67,
+    45,
+    30
+   ],
+   "mouth": [
+    96,
+    57,
+    46
+   ],
+   "lips": [
+    183,
+    118,
+    93
+   ],
+   "skin_shade": [
+    184,
+    131,
+    97
+   ],
+   "stubble": [
+    141,
+    101,
+    70
+   ],
+   "hair": [
+    92,
+    60,
+    36
+   ],
+   "hat": [
+    104,
+    78,
+    50
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "cloth2": [
+    224,
+    214,
+    190
+   ],
+   "cloth": [
+    158,
+    118,
+    66
+   ],
+   "cloth_dark": [
+    107,
+    80,
+    45
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "stitch": [
+    201,
+    174,
+    129
+   ],
+   "accent": [
+    78,
+    120,
+    92
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "legs": [
+    94,
+    62,
+    48
+   ],
+   "flame": [
+    255,
+    196,
+    92
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3336,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "stubble",
+     "hair",
+     "hat",
+     "leather"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.45
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1458,
+    "slots": [
+     "cloth2",
+     "cloth",
+     "cloth_dark",
+     "brass",
+     "stitch",
+     "accent",
+     "leather",
+     "linen",
+     "dleather",
+     "iron"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "LowerTorso": {
+    "tris": 462,
+    "slots": [
+     "legs",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.7
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     0.682,
+     0.02,
+     4.08
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 200,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.831,
+     0.04,
+     3.27
+    ]
+   },
+   "LeftHand": {
+    "tris": 448,
+    "slots": [
+     "skin",
+     "iron",
+     "flame"
+    ],
+    "pivot": [
+     0.922,
+     -0.08,
+     2.54
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     -0.682,
+     0.02,
+     4.08
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 200,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.831,
+     0.04,
+     3.27
+    ]
+   },
+   "RightHand": {
+    "tris": 286,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.922,
+     -0.08,
+     2.54
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 160,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.228,
+     0.01,
+     2.62
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.263,
+     -0.01,
+     1.47
+    ]
+   },
+   "LeftFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.288,
+     0.04,
+     0.3
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 160,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.228,
+     0.01,
+     2.62
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.263,
+     -0.01,
+     1.47
+    ]
+   },
+   "RightFoot": {
+    "tris": 148,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.288,
+     0.04,
+     0.3
+    ]
+   }
+  }
+ },
+ "eclaireur": {
+  "name": "Joss",
+  "job": "Éclaireur",
+  "role": "passeur",
+  "sex": "m",
+  "age": 26,
+  "file": "pnj/eclaireur.glb",
+  "tris": 7886,
+  "height_studs": 5.56,
+  "slots": {
+   "skin": [
+    160,
+    114,
+    82
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    88,
+    49,
+    40
+   ],
+   "lips": [
+    162,
+    98,
+    77
+   ],
+   "skin_shade": [
+    158,
+    108,
+    78
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "accent": [
+    178,
+    130,
+    62
+   ],
+   "cloth": [
+    112,
+    96,
+    66
+   ],
+   "cloth_dark": [
+    76,
+    65,
+    45
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    180,
+    164,
+    129
+   ],
+   "cape": [
+    72,
+    86,
+    56
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "legs": [
+    64,
+    74,
+    58
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 2884,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.45
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1236,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "cape",
+     "accent",
+     "gold"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "LowerTorso": {
+    "tris": 870,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.7
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 164,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.682,
+     0.02,
+     4.08
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 386,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     0.831,
+     0.04,
+     3.27
+    ]
+   },
+   "LeftHand": {
+    "tris": 292,
+    "slots": [
+     "leather"
+    ],
+    "pivot": [
+     0.922,
+     -0.08,
+     2.54
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 164,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.682,
+     0.02,
+     4.08
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 386,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     -0.831,
+     0.04,
+     3.27
+    ]
+   },
+   "RightHand": {
+    "tris": 292,
+    "slots": [
+     "leather"
+    ],
+    "pivot": [
+     -0.922,
+     -0.08,
+     2.54
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 164,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.228,
+     0.01,
+     2.62
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 288,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.263,
+     -0.01,
+     1.47
+    ]
+   },
+   "LeftFoot": {
+    "tris": 154,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.288,
+     0.04,
+     0.3
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 164,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.228,
+     0.01,
+     2.62
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 288,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.263,
+     -0.01,
+     1.47
+    ]
+   },
+   "RightFoot": {
+    "tris": 154,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.288,
+     0.04,
+     0.3
+    ]
+   }
+  }
+ },
+ "sentinelle": {
+  "name": "Thessa",
+  "job": "Maréchale",
+  "role": "donneur",
+  "sex": "f",
+  "age": 44,
+  "file": "pnj/sentinelle.glb",
+  "tris": 7884,
+  "height_studs": 5.59,
+  "slots": {
+   "skin": [
+    214,
+    170,
+    132
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    90,
+    130,
+    160
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    88,
+    71,
+    46
+   ],
+   "brow": [
+    126,
+    103,
+    67
+   ],
+   "mouth": [
+    103,
+    65,
+    54
+   ],
+   "lips": [
+    190,
+    114,
+    98
+   ],
+   "skin_shade": [
+    204,
+    155,
+    120
+   ],
+   "hair": [
+    206,
+    172,
+    108
+   ],
+   "accent": [
+    56,
+    86,
+    140
+   ],
+   "cloth_dark": [
+    42,
+    53,
+    72
+   ],
+   "steel": [
+    158,
+    164,
+    172
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "cloth": [
+    62,
+    78,
+    106
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "cape": [
+    40,
+    56,
+    96
+   ],
+   "legs": [
+    44,
+    44,
+    46
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    158,
+    156,
+    147
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3399,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.469
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1222,
+    "slots": [
+     "cloth_dark",
+     "steel",
+     "brass",
+     "iron",
+     "cloth",
+     "accent",
+     "gold",
+     "cape"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     3.013
+    ]
+   },
+   "LowerTorso": {
+    "tris": 581,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.711
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 272,
+    "slots": [
+     "cloth",
+     "steel",
+     "brass"
+    ],
+    "pivot": [
+     0.631,
+     0.02,
+     4.097
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 404,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "steel",
+     "iron",
+     "accent",
+     "gold",
+     "brass"
+    ],
+    "pivot": [
+     0.781,
+     0.04,
+     3.284
+    ]
+   },
+   "LeftHand": {
+    "tris": 258,
+    "slots": [
+     "dleather"
+    ],
+    "pivot": [
+     0.872,
+     -0.08,
+     2.551
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 272,
+    "slots": [
+     "cloth",
+     "steel",
+     "brass"
+    ],
+    "pivot": [
+     -0.631,
+     0.02,
+     4.097
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 270,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark",
+     "steel",
+     "iron"
+    ],
+    "pivot": [
+     -0.781,
+     0.04,
+     3.284
+    ]
+   },
+   "RightHand": {
+    "tris": 258,
+    "slots": [
+     "dleather"
+    ],
+    "pivot": [
+     -0.872,
+     -0.08,
+     2.551
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 128,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.245,
+     0.01,
+     2.631
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 226,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.28,
+     -0.01,
+     1.476
+    ]
+   },
+   "LeftFoot": {
+    "tris": 120,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.305,
+     0.04,
+     0.301
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 128,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.245,
+     0.01,
+     2.631
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 226,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.28,
+     -0.01,
+     1.476
+    ]
+   },
+   "RightFoot": {
+    "tris": 120,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.305,
+     0.04,
+     0.301
+    ]
+   }
+  }
+ },
+ "aubergiste": {
+  "name": "Ruben",
+  "job": "Cantinier",
+  "role": "marchand",
+  "sex": "m",
+  "age": 58,
+  "file": "pnj/aubergiste.glb",
+  "tris": 7886,
+  "height_studs": 5.34,
+  "slots": {
+   "skin": [
+    234,
+    196,
+    162
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    68,
+    34,
+    22
+   ],
+   "skin_shade": [
+    221,
+    176,
+    146
+   ],
+   "brow": [
+    98,
+    48,
+    32
+   ],
+   "mouth": [
+    109,
+    72,
+    63
+   ],
+   "lips": [
+    214,
+    156,
+    133
+   ],
+   "hair": [
+    150,
+    66,
+    40
+   ],
+   "cloth2": [
+    224,
+    214,
+    190
+   ],
+   "cloth": [
+    152,
+    74,
+    66
+   ],
+   "cloth_dark": [
+    103,
+    50,
+    45
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "stitch": [
+    198,
+    154,
+    129
+   ],
+   "apron": [
+    224,
+    214,
+    190
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3158,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.361
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1206,
+    "slots": [
+     "cloth2",
+     "cloth",
+     "cloth_dark",
+     "brass",
+     "stitch",
+     "apron",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.94
+    ]
+   },
+   "LowerTorso": {
+    "tris": 798,
+    "slots": [
+     "legs",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "apron",
+     "linen",
+     "iron"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.646
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 164,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     0.793,
+     0.02,
+     3.998
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 220,
+    "slots": [
+     "skin",
+     "cloth2"
+    ],
+    "pivot": [
+     0.94,
+     0.039,
+     3.205
+    ]
+   },
+   "LeftHand": {
+    "tris": 290,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     1.028,
+     -0.078,
+     2.489
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 164,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     -0.793,
+     0.02,
+     3.998
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 220,
+    "slots": [
+     "skin",
+     "cloth2"
+    ],
+    "pivot": [
+     -0.989,
+     0.049,
+     3.234
+    ]
+   },
+   "RightHand": {
+    "tris": 458,
+    "slots": [
+     "skin",
+     "wood",
+     "iron",
+     "linen"
+    ],
+    "pivot": [
+     -1.028,
+     -0.51,
+     3.097
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 164,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.268,
+     0.01,
+     2.568
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 288,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.302,
+     -0.01,
+     1.441
+    ]
+   },
+   "LeftFoot": {
+    "tris": 152,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.327,
+     0.039,
+     0.294
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 164,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.268,
+     0.01,
+     2.568
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 288,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.302,
+     -0.01,
+     1.441
+    ]
+   },
+   "RightFoot": {
+    "tris": 152,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.327,
+     0.039,
+     0.294
+    ]
+   }
+  }
+ },
+ "charpentiere": {
+  "name": "Isaure",
+  "job": "Charpentière",
+  "role": "habitant",
+  "sex": "f",
+  "age": 39,
+  "file": "pnj/charpentiere.glb",
+  "tris": 7886,
+  "height_studs": 5.44,
+  "slots": {
+   "skin": [
+    244,
+    212,
+    184
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    68,
+    47,
+    27
+   ],
+   "brow": [
+    98,
+    69,
+    40
+   ],
+   "mouth": [
+    112,
+    77,
+    69
+   ],
+   "lips": [
+    204,
+    134,
+    123
+   ],
+   "skin_shade": [
+    229,
+    190,
+    164
+   ],
+   "hair": [
+    150,
+    106,
+    56
+   ],
+   "cloth": [
+    140,
+    102,
+    66
+   ],
+   "cloth_dark": [
+    95,
+    69,
+    45
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    193,
+    167,
+    129
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "legs": [
+    52,
+    58,
+    70
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3210,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 706,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 1052,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 222,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 302,
+    "slots": [
+     "skin",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 284,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 222,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 302,
+    "slots": [
+     "skin",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 426,
+    "slots": [
+     "skin",
+     "wood",
+     "iron"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 158,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 276,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 146,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 158,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 276,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 146,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "veilleur": {
+  "name": "Dorn",
+  "job": "Veilleur de nuit",
+  "role": "habitant",
+  "sex": "m",
+  "age": 66,
+  "file": "pnj/veilleur.glb",
+  "tris": 7884,
+  "height_studs": 5.61,
+  "slots": {
+   "skin": [
+    122,
+    84,
+    62
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    94,
+    87,
+    82
+   ],
+   "skin_shade": [
+    126,
+    82,
+    62
+   ],
+   "brow": [
+    136,
+    128,
+    122
+   ],
+   "mouth": [
+    77,
+    41,
+    35
+   ],
+   "lips": [
+    136,
+    77,
+    63
+   ],
+   "hair": [
+    224,
+    220,
+    212
+   ],
+   "cape": [
+    46,
+    52,
+    74
+   ],
+   "cloth": [
+    64,
+    72,
+    98
+   ],
+   "accent": [
+    186,
+    140,
+    62
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "legs": [
+    44,
+    44,
+    46
+   ],
+   "cloth_dark": [
+    44,
+    49,
+    67
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    159,
+    153,
+    143
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "flame": [
+    255,
+    196,
+    92
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3552,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "cape"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.405
+    ]
+   },
+   "UpperTorso": {
+    "tris": 836,
+    "slots": [
+     "cloth",
+     "accent",
+     "cape",
+     "gold"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.97
+    ]
+   },
+   "LowerTorso": {
+    "tris": 868,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "iron"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.673
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.708,
+     0.02,
+     4.039
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 202,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     0.856,
+     0.04,
+     3.237
+    ]
+   },
+   "LeftHand": {
+    "tris": 288,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.945,
+     -0.079,
+     2.515
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 160,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.708,
+     0.02,
+     4.039
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 202,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     -0.906,
+     0.049,
+     3.267
+    ]
+   },
+   "RightHand": {
+    "tris": 488,
+    "slots": [
+     "skin",
+     "wood",
+     "iron",
+     "flame"
+    ],
+    "pivot": [
+     -0.945,
+     -0.515,
+     3.128
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 134,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.238,
+     0.01,
+     2.594
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.272,
+     -0.01,
+     1.455
+    ]
+   },
+   "LeftFoot": {
+    "tris": 150,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.297,
+     0.04,
+     0.297
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 134,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.238,
+     0.01,
+     2.594
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 280,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.272,
+     -0.01,
+     1.455
+    ]
+   },
+   "RightFoot": {
+    "tris": 150,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.297,
+     0.04,
+     0.297
+    ]
+   }
+  }
+ },
+ "contremaitre": {
+  "name": "Barrak",
+  "job": "Chef de fosse",
+  "role": "donneur",
+  "sex": "m",
+  "age": 50,
+  "file": "pnj/contremaitre.glb",
+  "tris": 7888,
+  "height_studs": 5.18,
+  "slots": {
+   "skin": [
+    160,
+    114,
+    82
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    88,
+    49,
+    40
+   ],
+   "lips": [
+    162,
+    98,
+    77
+   ],
+   "skin_shade": [
+    158,
+    108,
+    78
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "cloth2": [
+    96,
+    90,
+    82
+   ],
+   "cloth": [
+    160,
+    102,
+    54
+   ],
+   "cloth_dark": [
+    109,
+    69,
+    37
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "stitch": [
+    202,
+    167,
+    123
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3222,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "gold",
+     "hair"
+    ],
+    "pivot": [
+     0.0,
+     0.019,
+     4.227
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1070,
+    "slots": [
+     "cloth2",
+     "cloth",
+     "cloth_dark",
+     "brass",
+     "stitch"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.85
+    ]
+   },
+   "LowerTorso": {
+    "tris": 496,
+    "slots": [
+     "legs",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.565
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 242,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.794,
+     0.019,
+     3.876
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 330,
+    "slots": [
+     "skin",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     0.936,
+     0.038,
+     3.106
+    ]
+   },
+   "LeftHand": {
+    "tris": 298,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     1.022,
+     -0.076,
+     2.413
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 242,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.794,
+     0.019,
+     3.876
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 330,
+    "slots": [
+     "skin",
+     "leather",
+     "dleather"
+    ],
+    "pivot": [
+     -0.936,
+     0.038,
+     3.106
+    ]
+   },
+   "RightHand": {
+    "tris": 394,
+    "slots": [
+     "skin",
+     "wood",
+     "iron"
+    ],
+    "pivot": [
+     -1.022,
+     -0.076,
+     2.413
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 172,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.269,
+     0.009,
+     2.489
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 300,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.302,
+     -0.009,
+     1.396
+    ]
+   },
+   "LeftFoot": {
+    "tris": 160,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.326,
+     0.038,
+     0.285
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 172,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.269,
+     0.009,
+     2.489
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 300,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.302,
+     -0.009,
+     1.396
+    ]
+   },
+   "RightFoot": {
+    "tris": 160,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.326,
+     0.038,
+     0.285
+    ]
+   }
+  }
+ },
+ "couturiere": {
+  "name": "Cyra",
+  "job": "Drapière",
+  "role": "marchand",
+  "sex": "f",
+  "age": 23,
+  "file": "pnj/couturiere.glb",
+  "tris": 7885,
+  "height_studs": 5.43,
+  "slots": {
+   "skin": [
+    190,
+    142,
+    104
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    96,
+    57,
+    46
+   ],
+   "lips": [
+    179,
+    100,
+    84
+   ],
+   "skin_shade": [
+    184,
+    131,
+    97
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "hair_shade": [
+    35,
+    26,
+    21
+   ],
+   "cloth": [
+    128,
+    78,
+    134
+   ],
+   "cloth2": [
+    238,
+    228,
+    212
+   ],
+   "cloth_dark": [
+    87,
+    53,
+    91
+   ],
+   "accent": [
+    232,
+    188,
+    92
+   ],
+   "linen": [
+    224,
+    214,
+    190
+   ],
+   "stitch": [
+    187,
+    156,
+    159
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "legs": [
+    66,
+    54,
+    44
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "apron": [
+    232,
+    200,
+    120
+   ],
+   "steel": [
+    158,
+    164,
+    172
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3717,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "gold",
+     "hair",
+     "hair_shade"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 716,
+    "slots": [
+     "cloth",
+     "cloth2",
+     "cloth_dark",
+     "accent",
+     "linen",
+     "stitch",
+     "straw"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 1054,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "apron",
+     "linen"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 148,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 184,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 276,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 148,
+    "slots": [
+     "cloth2"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 184,
+    "slots": [
+     "cloth2",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 422,
+    "slots": [
+     "skin",
+     "steel",
+     "iron",
+     "brass"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 122,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 258,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 138,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 122,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 258,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 138,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "jardinier": {
+  "name": "Pell",
+  "job": "Saunier",
+  "role": "habitant",
+  "sex": "m",
+  "age": 70,
+  "file": "pnj/jardinier.glb",
+  "tris": 7882,
+  "height_studs": 5.31,
+  "slots": {
+   "skin": [
+    214,
+    170,
+    132
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    94,
+    87,
+    82
+   ],
+   "skin_shade": [
+    204,
+    155,
+    120
+   ],
+   "brow": [
+    136,
+    128,
+    122
+   ],
+   "mouth": [
+    103,
+    65,
+    54
+   ],
+   "lips": [
+    200,
+    138,
+    112
+   ],
+   "hair": [
+    224,
+    220,
+    212
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "accent": [
+    88,
+    128,
+    74
+   ],
+   "cloth": [
+    170,
+    150,
+    112
+   ],
+   "cloth_dark": [
+    116,
+    102,
+    76
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "stitch": [
+    206,
+    188,
+    149
+   ],
+   "legs": [
+    88,
+    76,
+    60
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3530,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "straw",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.019,
+     4.227
+    ]
+   },
+   "UpperTorso": {
+    "tris": 786,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.85
+    ]
+   },
+   "LowerTorso": {
+    "tris": 814,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.565
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 170,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.628,
+     0.019,
+     3.876
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 230,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     0.771,
+     0.038,
+     3.106
+    ]
+   },
+   "LeftHand": {
+    "tris": 296,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.856,
+     -0.076,
+     2.413
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 170,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.628,
+     0.019,
+     3.876
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 230,
+    "slots": [
+     "skin",
+     "cloth"
+    ],
+    "pivot": [
+     -0.818,
+     0.047,
+     3.135
+    ]
+   },
+   "RightHand": {
+    "tris": 400,
+    "slots": [
+     "skin",
+     "wood",
+     "iron"
+    ],
+    "pivot": [
+     -0.856,
+     -0.494,
+     3.002
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 170,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.21,
+     0.009,
+     2.489
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 298,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.243,
+     -0.009,
+     1.396
+    ]
+   },
+   "LeftFoot": {
+    "tris": 160,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.267,
+     0.038,
+     0.285
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 170,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.21,
+     0.009,
+     2.489
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 298,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.243,
+     -0.009,
+     1.396
+    ]
+   },
+   "RightFoot": {
+    "tris": 160,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.267,
+     0.038,
+     0.285
+    ]
+   }
+  }
+ },
+ "crieuse": {
+  "name": "Ilda",
+  "job": "Crieuse publique",
+  "role": "habitant",
+  "sex": "f",
+  "age": 31,
+  "file": "pnj/crieuse.glb",
+  "tris": 7884,
+  "height_studs": 5.41,
+  "slots": {
+   "skin": [
+    234,
+    196,
+    162
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    80,
+    114,
+    80
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    68,
+    34,
+    22
+   ],
+   "brow": [
+    98,
+    48,
+    32
+   ],
+   "mouth": [
+    109,
+    72,
+    63
+   ],
+   "lips": [
+    200,
+    126,
+    112
+   ],
+   "skin_shade": [
+    221,
+    176,
+    146
+   ],
+   "hair": [
+    150,
+    66,
+    40
+   ],
+   "accent": [
+    224,
+    190,
+    100
+   ],
+   "hat": [
+    60,
+    72,
+    108
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "cloth": [
+    176,
+    78,
+    52
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "stitch": [
+    209,
+    156,
+    122
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "paper": [
+    232,
+    220,
+    188
+   ],
+   "legs": [
+    52,
+    58,
+    70
+   ],
+   "cloth_dark": [
+    120,
+    53,
+    35
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 2988,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "accent",
+     "hat",
+     "leather"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1034,
+    "slots": [
+     "cloth",
+     "accent",
+     "gold",
+     "stitch",
+     "leather",
+     "brass",
+     "paper"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 772,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 196,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 246,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 320,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 196,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 246,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 446,
+    "slots": [
+     "skin",
+     "wood",
+     "brass",
+     "iron"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 196,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 342,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 182,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 196,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 342,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 182,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ },
+ "ramoneur": {
+  "name": "Yuu",
+  "job": "Cendrier",
+  "role": "habitant",
+  "sex": "m",
+  "age": 21,
+  "file": "pnj/ramoneur.glb",
+  "tris": 7885,
+  "height_studs": 5.38,
+  "slots": {
+   "skin": [
+    234,
+    196,
+    162
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    31,
+    22,
+    17
+   ],
+   "brow": [
+    42,
+    30,
+    25
+   ],
+   "mouth": [
+    109,
+    72,
+    63
+   ],
+   "lips": [
+    214,
+    156,
+    133
+   ],
+   "skin_shade": [
+    221,
+    176,
+    146
+   ],
+   "hair": [
+    44,
+    32,
+    26
+   ],
+   "hat": [
+    46,
+    42,
+    42
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "cloth": [
+    78,
+    72,
+    70
+   ],
+   "cloth_dark": [
+    53,
+    49,
+    48
+   ],
+   "stitch": [
+    165,
+    153,
+    130
+   ],
+   "accent": [
+    196,
+    98,
+    52
+   ],
+   "legs": [
+    44,
+    44,
+    46
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "wood": [
+    122,
+    86,
+    54
+   ],
+   "straw": [
+    210,
+    178,
+    104
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 2898,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "brow",
+     "mouth",
+     "lips",
+     "skin_shade",
+     "hair",
+     "hat",
+     "leather"
+    ],
+    "pivot": [
+     0.0,
+     0.019,
+     4.316
+    ]
+   },
+   "UpperTorso": {
+    "tris": 892,
+    "slots": [
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "accent"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.91
+    ]
+   },
+   "LowerTorso": {
+    "tris": 923,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.619
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 194,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.629,
+     0.019,
+     3.958
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 244,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     0.774,
+     0.039,
+     3.172
+    ]
+   },
+   "LeftHand": {
+    "tris": 318,
+    "slots": [
+     "dleather"
+    ],
+    "pivot": [
+     0.861,
+     -0.078,
+     2.464
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 194,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.629,
+     0.019,
+     3.958
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 244,
+    "slots": [
+     "cloth",
+     "skin",
+     "cloth_dark"
+    ],
+    "pivot": [
+     -0.823,
+     0.049,
+     3.201
+    ]
+   },
+   "RightHand": {
+    "tris": 550,
+    "slots": [
+     "dleather",
+     "wood",
+     "straw"
+    ],
+    "pivot": [
+     -0.861,
+     -0.504,
+     3.065
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 194,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.21,
+     0.01,
+     2.541
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 340,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.243,
+     -0.01,
+     1.426
+    ]
+   },
+   "LeftFoot": {
+    "tris": 180,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.268,
+     0.039,
+     0.291
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 194,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.21,
+     0.01,
+     2.541
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 340,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.243,
+     -0.01,
+     1.426
+    ]
+   },
+   "RightFoot": {
+    "tris": 180,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.268,
+     0.039,
+     0.291
+    ]
+   }
+  }
+ },
+ "fossoyeuse": {
+  "name": "Moire",
+  "job": "Intendante",
+  "role": "donneur",
+  "sex": "f",
+  "age": 61,
+  "file": "pnj/fossoyeuse.glb",
+  "tris": 7888,
+  "height_studs": 5.42,
+  "slots": {
+   "skin": [
+    160,
+    114,
+    82
+   ],
+   "eye_white": [
+    232,
+    228,
+    220
+   ],
+   "iris": [
+    84,
+    58,
+    40
+   ],
+   "pupil": [
+    22,
+    16,
+    16
+   ],
+   "lash": [
+    61,
+    55,
+    52
+   ],
+   "skin_shade": [
+    158,
+    108,
+    78
+   ],
+   "brow": [
+    87,
+    81,
+    77
+   ],
+   "mouth": [
+    88,
+    49,
+    40
+   ],
+   "lips": [
+    164,
+    87,
+    74
+   ],
+   "hair": [
+    130,
+    128,
+    126
+   ],
+   "hair_shade": [
+    104,
+    102,
+    101
+   ],
+   "brass": [
+    176,
+    138,
+    74
+   ],
+   "cloth": [
+    108,
+    76,
+    118
+   ],
+   "accent": [
+    196,
+    164,
+    92
+   ],
+   "gold": [
+    214,
+    170,
+    70
+   ],
+   "stitch": [
+    178,
+    155,
+    152
+   ],
+   "cape": [
+    62,
+    48,
+    70
+   ],
+   "legs": [
+    44,
+    44,
+    46
+   ],
+   "cloth_dark": [
+    73,
+    52,
+    80
+   ],
+   "leather": [
+    104,
+    70,
+    46
+   ],
+   "dleather": [
+    62,
+    44,
+    34
+   ],
+   "iron": [
+    86,
+    88,
+    94
+   ],
+   "paper": [
+    232,
+    220,
+    188
+   ],
+   "boots": [
+    62,
+    44,
+    34
+   ],
+   "sole": [
+    34,
+    28,
+    26
+   ]
+  },
+  "parts": {
+   "Head": {
+    "tris": 3254,
+    "slots": [
+     "skin",
+     "eye_white",
+     "iris",
+     "pupil",
+     "lash",
+     "skin_shade",
+     "brow",
+     "mouth",
+     "lips",
+     "hair",
+     "hair_shade",
+     "brass"
+    ],
+    "pivot": [
+     0.0,
+     0.02,
+     4.339
+    ]
+   },
+   "UpperTorso": {
+    "tris": 1000,
+    "slots": [
+     "cloth",
+     "accent",
+     "gold",
+     "stitch",
+     "cape"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.925
+    ]
+   },
+   "LowerTorso": {
+    "tris": 944,
+    "slots": [
+     "legs",
+     "cloth",
+     "cloth_dark",
+     "accent",
+     "leather",
+     "stitch",
+     "brass",
+     "dleather",
+     "iron"
+    ],
+    "pivot": [
+     0.0,
+     0.0,
+     2.633
+    ]
+   },
+   "LeftUpperArm": {
+    "tris": 168,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "LeftLowerArm": {
+    "tris": 210,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "LeftHand": {
+    "tris": 404,
+    "slots": [
+     "skin",
+     "accent",
+     "paper",
+     "gold"
+    ],
+    "pivot": [
+     0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "RightUpperArm": {
+    "tris": 168,
+    "slots": [
+     "cloth"
+    ],
+    "pivot": [
+     -0.58,
+     0.02,
+     3.978
+    ]
+   },
+   "RightLowerArm": {
+    "tris": 210,
+    "slots": [
+     "cloth",
+     "skin",
+     "accent"
+    ],
+    "pivot": [
+     -0.726,
+     0.039,
+     3.188
+    ]
+   },
+   "RightHand": {
+    "tris": 294,
+    "slots": [
+     "skin"
+    ],
+    "pivot": [
+     -0.814,
+     -0.078,
+     2.477
+    ]
+   },
+   "LeftUpperLeg": {
+    "tris": 168,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "LeftLowerLeg": {
+    "tris": 294,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "LeftFoot": {
+    "tris": 156,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     0.283,
+     0.039,
+     0.293
+    ]
+   },
+   "RightUpperLeg": {
+    "tris": 168,
+    "slots": [
+     "legs"
+    ],
+    "pivot": [
+     -0.224,
+     0.01,
+     2.554
+    ]
+   },
+   "RightLowerLeg": {
+    "tris": 294,
+    "slots": [
+     "legs",
+     "boots",
+     "leather",
+     "dleather",
+     "brass"
+    ],
+    "pivot": [
+     -0.258,
+     -0.01,
+     1.433
+    ]
+   },
+   "RightFoot": {
+    "tris": 156,
+    "slots": [
+     "boots",
+     "sole",
+     "dleather"
+    ],
+    "pivot": [
+     -0.283,
+     0.039,
+     0.293
+    ]
+   }
+  }
+ }
+}

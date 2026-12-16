@@ -1,0 +1,3917 @@
+{
+ "Monstre_gelatin": {
+  "id": "gelatin",
+  "region": "rives",
+  "boss": false,
+  "silhouette": "slime",
+  "file": "monstres/rives.glb",
+  "tris": 748,
+  "size_studs": {
+   "width": 3.13,
+   "depth": 2.78,
+   "height": 2.8
+  },
+  "parts": {
+   "corps": {
+    "tris": 400,
+    "rgb": [
+     96,
+     190,
+     112
+    ],
+    "area": 33.51
+   },
+   "second": {
+    "tris": 108,
+    "rgb": [
+     170,
+     230,
+     170
+    ],
+    "area": 1.31
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.96
+   },
+   "sombre": {
+    "tris": 80,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.56
+   }
+  }
+ },
+ "Monstre_crabe_de_roche": {
+  "id": "crabe_de_roche",
+  "region": "rives",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/rives.glb",
+  "tris": 984,
+  "size_studs": {
+   "width": 4.11,
+   "depth": 3.64,
+   "height": 2.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 320,
+    "rgb": [
+     178,
+     86,
+     60
+    ],
+    "area": 18.23
+   },
+   "second": {
+    "tris": 376,
+    "rgb": [
+     226,
+     170,
+     130
+    ],
+    "area": 18.06
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.66
+   },
+   "sombre": {
+    "tris": 88,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.95
+   },
+   "detail": {
+    "tris": 40,
+    "rgb": [
+     52,
+     40,
+     38
+    ],
+    "area": 0.22
+   }
+  }
+ },
+ "Monstre_mouette_charognarde": {
+  "id": "mouette_charognarde",
+  "region": "rives",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/rives.glb",
+  "tris": 662,
+  "size_studs": {
+   "width": 8.35,
+   "depth": 4.42,
+   "height": 3.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 244,
+    "rgb": [
+     222,
+     220,
+     208
+    ],
+    "area": 28.25
+   },
+   "second": {
+    "tris": 98,
+    "rgb": [
+     92,
+     90,
+     92
+    ],
+    "area": 9.06
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.62
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.16
+   },
+   "detail": {
+    "tris": 120,
+    "rgb": [
+     226,
+     158,
+     48
+    ],
+    "area": 2.55
+   }
+  }
+ },
+ "Monstre_rat_des_cales": {
+  "id": "rat_des_cales",
+  "region": "rives",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/rives.glb",
+  "tris": 1108,
+  "size_studs": {
+   "width": 1.09,
+   "depth": 3.81,
+   "height": 1.9
+  },
+  "parts": {
+   "corps": {
+    "tris": 428,
+    "rgb": [
+     104,
+     82,
+     70
+    ],
+    "area": 14.31
+   },
+   "second": {
+    "tris": 380,
+    "rgb": [
+     214,
+     150,
+     140
+    ],
+    "area": 4.42
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.84
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.11
+   }
+  }
+ },
+ "Monstre_lamproie_des_marees": {
+  "id": "lamproie_des_marees",
+  "region": "rives",
+  "boss": false,
+  "silhouette": "serpent",
+  "file": "monstres/rives.glb",
+  "tris": 1396,
+  "size_studs": {
+   "width": 2.95,
+   "depth": 5.3,
+   "height": 3.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 896,
+    "rgb": [
+     72,
+     96,
+     108
+    ],
+    "area": 54.25
+   },
+   "second": {
+    "tris": 120,
+    "rgb": [
+     168,
+     150,
+     128
+    ],
+    "area": 10.33
+   },
+   "detail": {
+    "tris": 240,
+    "rgb": [
+     190,
+     70,
+     70
+    ],
+    "area": 1.53
+   },
+   "sombre": {
+    "tris": 20,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.37
+   },
+   "ivoire": {
+    "tris": 120,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.84
+   }
+  }
+ },
+ "Monstre_naufrage_errant": {
+  "id": "naufrage_errant",
+  "region": "rives",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/rives.glb",
+  "tris": 854,
+  "size_studs": {
+   "width": 3.8,
+   "depth": 2.01,
+   "height": 5.2
+  },
+  "parts": {
+   "second": {
+    "tris": 170,
+    "rgb": [
+     92,
+     70,
+     52
+    ],
+    "area": 22.21
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 2.92
+   },
+   "corps": {
+    "tris": 416,
+    "rgb": [
+     110,
+     128,
+     112
+    ],
+    "area": 36.62
+   },
+   "detail": {
+    "tris": 160,
+    "rgb": [
+     150,
+     200,
+     170
+    ],
+    "area": 0.42
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 0.73
+   },
+   "metal": {
+    "tris": 48,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 1.01
+   }
+  }
+ },
+ "Monstre_vieux_crabe_roi": {
+  "id": "vieux_crabe_roi",
+  "region": "rives",
+  "boss": true,
+  "silhouette": "carapace",
+  "file": "monstres/rives.glb",
+  "tris": 1900,
+  "size_studs": {
+   "width": 18.66,
+   "depth": 20.66,
+   "height": 8.5
+  },
+  "parts": {
+   "corps": {
+    "tris": 320,
+    "rgb": [
+     146,
+     52,
+     44
+    ],
+    "area": 309.11
+   },
+   "second": {
+    "tris": 488,
+    "rgb": [
+     214,
+     160,
+     92
+    ],
+    "area": 313.31
+   },
+   "ivoire": {
+    "tris": 256,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 31.72
+   },
+   "sombre": {
+    "tris": 280,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 85.34
+   },
+   "detail": {
+    "tris": 240,
+    "rgb": [
+     230,
+     190,
+     70
+    ],
+    "area": 16.36
+   },
+   "or": {
+    "tris": 316,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 123.31
+   }
+  }
+ },
+ "Monstre_epouvantail_cendre": {
+  "id": "epouvantail_cendre",
+  "region": "champs_de_sel",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 988,
+  "size_studs": {
+   "width": 3.72,
+   "depth": 2.4,
+   "height": 5.8
+  },
+  "parts": {
+   "second": {
+    "tris": 152,
+    "rgb": [
+     88,
+     74,
+     62
+    ],
+    "area": 14.38
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 2.46
+   },
+   "corps": {
+    "tris": 416,
+    "rgb": [
+     156,
+     130,
+     80
+    ],
+    "area": 30.79
+   },
+   "detail": {
+    "tris": 240,
+    "rgb": [
+     232,
+     150,
+     50
+    ],
+    "area": 4.29
+   },
+   "bois": {
+    "tris": 134,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 22.19
+   },
+   "metal": {
+    "tris": 6,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 1.09
+   }
+  }
+ },
+ "Monstre_loup_gris": {
+  "id": "loup_gris",
+  "region": "champs_de_sel",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 1384,
+  "size_studs": {
+   "width": 2.11,
+   "depth": 6.94,
+   "height": 3.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 532,
+    "rgb": [
+     112,
+     112,
+     118
+    ],
+    "area": 60.74
+   },
+   "second": {
+    "tris": 552,
+    "rgb": [
+     176,
+     172,
+     166
+    ],
+    "area": 22.64
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 2.73
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.35
+   }
+  }
+ },
+ "Monstre_heron_de_sel": {
+  "id": "heron_de_sel",
+  "region": "champs_de_sel",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 800,
+  "size_studs": {
+   "width": 8.66,
+   "depth": 4.02,
+   "height": 5.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 316,
+    "rgb": [
+     232,
+     228,
+     224
+    ],
+    "area": 30.95
+   },
+   "second": {
+    "tris": 92,
+    "rgb": [
+     170,
+     184,
+     196
+    ],
+    "area": 7.91
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.27
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.07
+   },
+   "detail": {
+    "tris": 192,
+    "rgb": [
+     216,
+     110,
+     70
+    ],
+    "area": 4.99
+   }
+  }
+ },
+ "Monstre_saunier_creux": {
+  "id": "saunier_creux",
+  "region": "champs_de_sel",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 1236,
+  "size_studs": {
+   "width": 4.09,
+   "depth": 2.79,
+   "height": 5.4
+  },
+  "parts": {
+   "second": {
+    "tris": 268,
+    "rgb": [
+     112,
+     92,
+     72
+    ],
+    "area": 41.84
+   },
+   "sombre": {
+    "tris": 120,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 6.25
+   },
+   "corps": {
+    "tris": 436,
+    "rgb": [
+     196,
+     190,
+     178
+    ],
+    "area": 51.77
+   },
+   "detail": {
+    "tris": 320,
+    "rgb": [
+     120,
+     200,
+     220
+    ],
+    "area": 0.7
+   },
+   "bois": {
+    "tris": 92,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 4.51
+   }
+  }
+ },
+ "Monstre_croute_vive": {
+  "id": "croute_vive",
+  "region": "champs_de_sel",
+  "boss": false,
+  "silhouette": "slime",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 1008,
+  "size_studs": {
+   "width": 3.47,
+   "depth": 2.91,
+   "height": 3.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 400,
+    "rgb": [
+     214,
+     208,
+     200
+    ],
+    "area": 36.63
+   },
+   "second": {
+    "tris": 388,
+    "rgb": [
+     240,
+     236,
+     232
+    ],
+    "area": 7.22
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.05
+   },
+   "sombre": {
+    "tris": 60,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.43
+   }
+  }
+ },
+ "Monstre_mulot_meunier": {
+  "id": "mulot_meunier",
+  "region": "champs_de_sel",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 1172,
+  "size_studs": {
+   "width": 1.26,
+   "depth": 4.42,
+   "height": 2.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 428,
+    "rgb": [
+     168,
+     128,
+     84
+    ],
+    "area": 19.19
+   },
+   "second": {
+    "tris": 380,
+    "rgb": [
+     232,
+     212,
+     180
+    ],
+    "area": 5.93
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.13
+   },
+   "ivoire": {
+    "tris": 224,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.63
+   }
+  }
+ },
+ "Monstre_meunier_fendu": {
+  "id": "meunier_fendu",
+  "region": "champs_de_sel",
+  "boss": true,
+  "silhouette": "golem",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 1552,
+  "size_studs": {
+   "width": 11.59,
+   "depth": 8.12,
+   "height": 11.0
+  },
+  "parts": {
+   "second": {
+    "tris": 424,
+    "rgb": [
+     96,
+     70,
+     50
+    ],
+    "area": 136.37
+   },
+   "corps": {
+    "tris": 204,
+    "rgb": [
+     176,
+     160,
+     132
+    ],
+    "area": 136.08
+   },
+   "detail": {
+    "tris": 504,
+    "rgb": [
+     238,
+     160,
+     52
+    ],
+    "area": 15.24
+   },
+   "ivoire": {
+    "tris": 8,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 21.91
+   },
+   "or": {
+    "tris": 316,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 29.89
+   },
+   "sombre": {
+    "tris": 96,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 27.1
+   }
+  }
+ },
+ "Monstre_sanglier_cuirasse": {
+  "id": "sanglier_cuirasse",
+  "region": "sylve_grise",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 1404,
+  "size_studs": {
+   "width": 2.31,
+   "depth": 5.73,
+   "height": 3.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 448,
+    "rgb": [
+     94,
+     72,
+     58
+    ],
+    "area": 64.34
+   },
+   "second": {
+    "tris": 592,
+    "rgb": [
+     126,
+     128,
+     128
+    ],
+    "area": 48.72
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 3.26
+   },
+   "ivoire": {
+    "tris": 224,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.82
+   }
+  }
+ },
+ "Monstre_araignee_de_bruine": {
+  "id": "araignee_de_bruine",
+  "region": "sylve_grise",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 860,
+  "size_studs": {
+   "width": 6.22,
+   "depth": 4.88,
+   "height": 2.8
+  },
+  "parts": {
+   "corps": {
+    "tris": 416,
+    "rgb": [
+     72,
+     78,
+     92
+    ],
+    "area": 62.32
+   },
+   "second": {
+    "tris": 60,
+    "rgb": [
+     150,
+     170,
+     184
+    ],
+    "area": 1.68
+   },
+   "detail": {
+    "tris": 384,
+    "rgb": [
+     170,
+     230,
+     240
+    ],
+    "area": 2.73
+   }
+  }
+ },
+ "Monstre_cerf_spectre": {
+  "id": "cerf_spectre",
+  "region": "sylve_grise",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 1220,
+  "size_studs": {
+   "width": 3.55,
+   "depth": 4.59,
+   "height": 5.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 448,
+    "rgb": [
+     150,
+     180,
+     176
+    ],
+    "area": 35.3
+   },
+   "second": {
+    "tris": 352,
+    "rgb": [
+     206,
+     226,
+     220
+    ],
+    "area": 10.6
+   },
+   "sombre": {
+    "tris": 100,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.85
+   },
+   "detail": {
+    "tris": 320,
+    "rgb": [
+     120,
+     240,
+     220
+    ],
+    "area": 1.17
+   }
+  }
+ },
+ "Monstre_souche_marcheuse": {
+  "id": "souche_marcheuse",
+  "region": "sylve_grise",
+  "boss": false,
+  "silhouette": "golem",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 1236,
+  "size_studs": {
+   "width": 5.16,
+   "depth": 2.69,
+   "height": 5.4
+  },
+  "parts": {
+   "second": {
+    "tris": 720,
+    "rgb": [
+     86,
+     112,
+     58
+    ],
+    "area": 29.78
+   },
+   "corps": {
+    "tris": 344,
+    "rgb": [
+     98,
+     74,
+     52
+    ],
+    "area": 46.95
+   },
+   "detail": {
+    "tris": 172,
+    "rgb": [
+     190,
+     220,
+     90
+    ],
+    "area": 0.45
+   }
+  }
+ },
+ "Monstre_chouette_grise": {
+  "id": "chouette_grise",
+  "region": "sylve_grise",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 666,
+  "size_studs": {
+   "width": 8.36,
+   "depth": 4.43,
+   "height": 3.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 248,
+    "rgb": [
+     128,
+     122,
+     116
+    ],
+    "area": 29.19
+   },
+   "second": {
+    "tris": 98,
+    "rgb": [
+     200,
+     192,
+     178
+    ],
+    "area": 9.08
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.62
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.16
+   },
+   "detail": {
+    "tris": 120,
+    "rgb": [
+     240,
+     170,
+     40
+    ],
+    "area": 2.56
+   }
+  }
+ },
+ "Monstre_spore_errante": {
+  "id": "spore_errante",
+  "region": "sylve_grise",
+  "boss": false,
+  "silhouette": "spectre",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 938,
+  "size_studs": {
+   "width": 3.17,
+   "depth": 2.6,
+   "height": 3.8
+  },
+  "parts": {
+   "corps": {
+    "tris": 276,
+    "rgb": [
+     150,
+     110,
+     130
+    ],
+    "area": 29.02
+   },
+   "second": {
+    "tris": 242,
+    "rgb": [
+     214,
+     196,
+     170
+    ],
+    "area": 11.84
+   },
+   "detail": {
+    "tris": 280,
+    "rgb": [
+     180,
+     240,
+     150
+    ],
+    "area": 1.14
+   },
+   "ivoire": {
+    "tris": 140,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.78
+   }
+  }
+ },
+ "Monstre_cerf_blanc_des_brumes": {
+  "id": "cerf_blanc_des_brumes",
+  "region": "sylve_grise",
+  "boss": true,
+  "silhouette": "bete",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 2120,
+  "size_studs": {
+   "width": 10.16,
+   "depth": 10.05,
+   "height": 12.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 448,
+    "rgb": [
+     228,
+     232,
+     228
+    ],
+    "area": 117.91
+   },
+   "second": {
+    "tris": 448,
+    "rgb": [
+     172,
+     196,
+     196
+    ],
+    "area": 48.59
+   },
+   "sombre": {
+    "tris": 196,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 27.02
+   },
+   "detail": {
+    "tris": 520,
+    "rgb": [
+     140,
+     240,
+     230
+    ],
+    "area": 8.38
+   },
+   "or": {
+    "tris": 508,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 39.61
+   }
+  }
+ },
+ "Monstre_crapaud_de_tourbe": {
+  "id": "crapaud_de_tourbe",
+  "region": "brume_noire",
+  "boss": false,
+  "silhouette": "slime",
+  "file": "monstres/brume_noire.glb",
+  "tris": 1412,
+  "size_studs": {
+   "width": 5.58,
+   "depth": 4.12,
+   "height": 3.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 680,
+    "rgb": [
+     88,
+     102,
+     52
+    ],
+    "area": 86.98
+   },
+   "second": {
+    "tris": 520,
+    "rgb": [
+     170,
+     156,
+     86
+    ],
+    "area": 18.42
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 2.15
+   },
+   "sombre": {
+    "tris": 52,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.26
+   }
+  }
+ },
+ "Monstre_noye": {
+  "id": "noye",
+  "region": "brume_noire",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/brume_noire.glb",
+  "tris": 978,
+  "size_studs": {
+   "width": 3.94,
+   "depth": 2.09,
+   "height": 5.4
+  },
+  "parts": {
+   "second": {
+    "tris": 170,
+    "rgb": [
+     62,
+     66,
+     58
+    ],
+    "area": 23.95
+   },
+   "sombre": {
+    "tris": 232,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 10.41
+   },
+   "corps": {
+    "tris": 416,
+    "rgb": [
+     94,
+     124,
+     116
+    ],
+    "area": 39.49
+   },
+   "detail": {
+    "tris": 160,
+    "rgb": [
+     190,
+     240,
+     200
+    ],
+    "area": 0.45
+   }
+  }
+ },
+ "Monstre_feu_follet": {
+  "id": "feu_follet",
+  "region": "brume_noire",
+  "boss": false,
+  "silhouette": "spectre",
+  "file": "monstres/brume_noire.glb",
+  "tris": 960,
+  "size_studs": {
+   "width": 3.54,
+   "depth": 2.51,
+   "height": 3.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 320,
+    "rgb": [
+     96,
+     200,
+     190
+    ],
+    "area": 7.52
+   },
+   "detail": {
+    "tris": 380,
+    "rgb": [
+     236,
+     255,
+     236
+    ],
+    "area": 6.88
+   },
+   "second": {
+    "tris": 240,
+    "rgb": [
+     180,
+     240,
+     220
+    ],
+    "area": 2.29
+   },
+   "sombre": {
+    "tris": 20,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.15
+   }
+  }
+ },
+ "Monstre_sangsue_geante": {
+  "id": "sangsue_geante",
+  "region": "brume_noire",
+  "boss": false,
+  "silhouette": "serpent",
+  "file": "monstres/brume_noire.glb",
+  "tris": 1616,
+  "size_studs": {
+   "width": 2.78,
+   "depth": 5.18,
+   "height": 3.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 896,
+    "rgb": [
+     70,
+     44,
+     50
+    ],
+    "area": 51.68
+   },
+   "second": {
+    "tris": 340,
+    "rgb": [
+     140,
+     84,
+     84
+    ],
+    "area": 7.55
+   },
+   "detail": {
+    "tris": 240,
+    "rgb": [
+     210,
+     90,
+     80
+    ],
+    "area": 1.46
+   },
+   "sombre": {
+    "tris": 20,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.36
+   },
+   "ivoire": {
+    "tris": 120,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.8
+   }
+  }
+ },
+ "Monstre_libellule_des_vases": {
+  "id": "libellule_des_vases",
+  "region": "brume_noire",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/brume_noire.glb",
+  "tris": 760,
+  "size_studs": {
+   "width": 5.5,
+   "depth": 4.43,
+   "height": 3.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 320,
+    "rgb": [
+     52,
+     112,
+     104
+    ],
+    "area": 10.97
+   },
+   "second": {
+    "tris": 184,
+    "rgb": [
+     180,
+     220,
+     224
+    ],
+    "area": 10.56
+   },
+   "detail": {
+    "tris": 176,
+    "rgb": [
+     220,
+     200,
+     60
+    ],
+    "area": 0.87
+   },
+   "sombre": {
+    "tris": 80,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.4
+   }
+  }
+ },
+ "Monstre_tortue_de_fange": {
+  "id": "tortue_de_fange",
+  "region": "brume_noire",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/brume_noire.glb",
+  "tris": 992,
+  "size_studs": {
+   "width": 5.0,
+   "depth": 4.97,
+   "height": 3.4
+  },
+  "parts": {
+   "second": {
+    "tris": 700,
+    "rgb": [
+     96,
+     120,
+     70
+    ],
+    "area": 54.1
+   },
+   "corps": {
+    "tris": 80,
+    "rgb": [
+     92,
+     80,
+     58
+    ],
+    "area": 24.74
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.38
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.1
+   },
+   "detail": {
+    "tris": 12,
+    "rgb": [
+     180,
+     160,
+     90
+    ],
+    "area": 0.2
+   }
+  }
+ },
+ "Monstre_mere_des_noyes": {
+  "id": "mere_des_noyes",
+  "region": "brume_noire",
+  "boss": true,
+  "silhouette": "spectre",
+  "file": "monstres/brume_noire.glb",
+  "tris": 1974,
+  "size_studs": {
+   "width": 15.35,
+   "depth": 12.79,
+   "height": 12.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 292,
+    "rgb": [
+     66,
+     104,
+     100
+    ],
+    "area": 194.94
+   },
+   "second": {
+    "tris": 362,
+    "rgb": [
+     40,
+     52,
+     56
+    ],
+    "area": 134.97
+   },
+   "sombre": {
+    "tris": 176,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 69.37
+   },
+   "detail": {
+    "tris": 620,
+    "rgb": [
+     170,
+     245,
+     205
+    ],
+    "area": 25.56
+   },
+   "metal": {
+    "tris": 208,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 20.31
+   },
+   "or": {
+    "tris": 316,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 50.95
+   }
+  }
+ },
+ "Monstre_gobelin_mineur": {
+  "id": "gobelin_mineur",
+  "region": "col_noir",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/col_noir.glb",
+  "tris": 996,
+  "size_studs": {
+   "width": 3.36,
+   "depth": 1.76,
+   "height": 3.8
+  },
+  "parts": {
+   "second": {
+    "tris": 152,
+    "rgb": [
+     102,
+     76,
+     52
+    ],
+    "area": 7.49
+   },
+   "sombre": {
+    "tris": 80,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.57
+   },
+   "corps": {
+    "tris": 436,
+    "rgb": [
+     112,
+     146,
+     70
+    ],
+    "area": 21.13
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.45
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 0.87
+   },
+   "metal": {
+    "tris": 128,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 5.75
+   },
+   "detail": {
+    "tris": 20,
+    "rgb": [
+     250,
+     200,
+     60
+    ],
+    "area": 0.24
+   }
+  }
+ },
+ "Monstre_golem_de_schiste": {
+  "id": "golem_de_schiste",
+  "region": "col_noir",
+  "boss": false,
+  "silhouette": "golem",
+  "file": "monstres/col_noir.glb",
+  "tris": 832,
+  "size_studs": {
+   "width": 6.16,
+   "depth": 3.83,
+   "height": 6.4
+  },
+  "parts": {
+   "second": {
+    "tris": 168,
+    "rgb": [
+     56,
+     60,
+     70
+    ],
+    "area": 45.43
+   },
+   "corps": {
+    "tris": 196,
+    "rgb": [
+     84,
+     90,
+     102
+    ],
+    "area": 50.39
+   },
+   "detail": {
+    "tris": 468,
+    "rgb": [
+     120,
+     180,
+     240
+    ],
+    "area": 24.48
+   }
+  }
+ },
+ "Monstre_chauve_souris_de_fosse": {
+  "id": "chauve_souris_de_fosse",
+  "region": "col_noir",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/col_noir.glb",
+  "tris": 684,
+  "size_studs": {
+   "width": 5.35,
+   "depth": 2.44,
+   "height": 3.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 164,
+    "rgb": [
+     66,
+     52,
+     60
+    ],
+    "area": 9.6
+   },
+   "second": {
+    "tris": 120,
+    "rgb": [
+     130,
+     86,
+     90
+    ],
+    "area": 11.78
+   },
+   "detail": {
+    "tris": 160,
+    "rgb": [
+     240,
+     80,
+     60
+    ],
+    "area": 0.32
+   },
+   "sombre": {
+    "tris": 216,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 6.48
+   },
+   "ivoire": {
+    "tris": 24,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.14
+   }
+  }
+ },
+ "Monstre_scolopendre_de_veine": {
+  "id": "scolopendre_de_veine",
+  "region": "col_noir",
+  "boss": false,
+  "silhouette": "serpent",
+  "file": "monstres/col_noir.glb",
+  "tris": 1364,
+  "size_studs": {
+   "width": 2.67,
+   "depth": 3.88,
+   "height": 2.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 476,
+    "rgb": [
+     128,
+     66,
+     44
+    ],
+    "area": 24.17
+   },
+   "second": {
+    "tris": 240,
+    "rgb": [
+     220,
+     160,
+     70
+    ],
+    "area": 8.73
+   },
+   "sombre": {
+    "tris": 424,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 3.61
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.21
+   },
+   "detail": {
+    "tris": 64,
+    "rgb": [
+     40,
+     30,
+     28
+    ],
+    "area": 0.78
+   }
+  }
+ },
+ "Monstre_bouquetin_ferreux": {
+  "id": "bouquetin_ferreux",
+  "region": "col_noir",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/col_noir.glb",
+  "tris": 1044,
+  "size_studs": {
+   "width": 2.37,
+   "depth": 5.88,
+   "height": 4.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 448,
+    "rgb": [
+     122,
+     108,
+     96
+    ],
+    "area": 67.95
+   },
+   "second": {
+    "tris": 160,
+    "rgb": [
+     78,
+     82,
+     90
+    ],
+    "area": 12.66
+   },
+   "sombre": {
+    "tris": 156,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 4.08
+   },
+   "ivoire": {
+    "tris": 280,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 6.58
+   }
+  }
+ },
+ "Monstre_cloporte_de_minerai": {
+  "id": "cloporte_de_minerai",
+  "region": "col_noir",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/col_noir.glb",
+  "tris": 1208,
+  "size_studs": {
+   "width": 3.79,
+   "depth": 2.98,
+   "height": 2.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 240,
+    "rgb": [
+     70,
+     76,
+     86
+    ],
+    "area": 12.79
+   },
+   "second": {
+    "tris": 392,
+    "rgb": [
+     150,
+     110,
+     80
+    ],
+    "area": 19.44
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.73
+   },
+   "sombre": {
+    "tris": 88,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.05
+   },
+   "detail": {
+    "tris": 328,
+    "rgb": [
+     230,
+     140,
+     60
+    ],
+    "area": 5.65
+   }
+  }
+ },
+ "Monstre_contremaitre_de_fer": {
+  "id": "contremaitre_de_fer",
+  "region": "col_noir",
+  "boss": true,
+  "silhouette": "golem",
+  "file": "monstres/col_noir.glb",
+  "tris": 1608,
+  "size_studs": {
+   "width": 14.48,
+   "depth": 9.79,
+   "height": 12.5
+  },
+  "parts": {
+   "second": {
+    "tris": 252,
+    "rgb": [
+     140,
+     92,
+     56
+    ],
+    "area": 190.77
+   },
+   "corps": {
+    "tris": 196,
+    "rgb": [
+     92,
+     94,
+     102
+    ],
+    "area": 178.31
+   },
+   "detail": {
+    "tris": 632,
+    "rgb": [
+     255,
+     150,
+     40
+    ],
+    "area": 40.19
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 10.09
+   },
+   "metal": {
+    "tris": 72,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 43.54
+   },
+   "or": {
+    "tris": 340,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 67.0
+   },
+   "sombre": {
+    "tris": 96,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 42.33
+   }
+  }
+ },
+ "Monstre_matriarche_des_galeries": {
+  "id": "matriarche_des_galeries",
+  "region": "col_noir",
+  "boss": true,
+  "silhouette": "volant",
+  "file": "monstres/col_noir.glb",
+  "tris": 1360,
+  "size_studs": {
+   "width": 14.77,
+   "depth": 11.27,
+   "height": 9.5
+  },
+  "parts": {
+   "corps": {
+    "tris": 164,
+    "rgb": [
+     52,
+     38,
+     50
+    ],
+    "area": 70.62
+   },
+   "second": {
+    "tris": 120,
+    "rgb": [
+     150,
+     70,
+     80
+    ],
+    "area": 86.65
+   },
+   "detail": {
+    "tris": 360,
+    "rgb": [
+     255,
+     90,
+     50
+    ],
+    "area": 8.99
+   },
+   "sombre": {
+    "tris": 312,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 91.5
+   },
+   "ivoire": {
+    "tris": 88,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 9.16
+   },
+   "or": {
+    "tris": 316,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 47.63
+   }
+  }
+ },
+ "Monstre_scorpion_de_verre": {
+  "id": "scorpion_de_verre",
+  "region": "sablerune",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/sablerune.glb",
+  "tris": 1352,
+  "size_studs": {
+   "width": 4.8,
+   "depth": 5.25,
+   "height": 3.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 392,
+    "rgb": [
+     120,
+     196,
+     190
+    ],
+    "area": 30.5
+   },
+   "second": {
+    "tris": 436,
+    "rgb": [
+     210,
+     240,
+     232
+    ],
+    "area": 27.42
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.9
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.19
+   },
+   "detail": {
+    "tris": 324,
+    "rgb": [
+     240,
+     120,
+     60
+    ],
+    "area": 7.49
+   }
+  }
+ },
+ "Monstre_momie_de_sel": {
+  "id": "momie_de_sel",
+  "region": "sablerune",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/sablerune.glb",
+  "tris": 1388,
+  "size_studs": {
+   "width": 4.09,
+   "depth": 2.17,
+   "height": 5.6
+  },
+  "parts": {
+   "second": {
+    "tris": 170,
+    "rgb": [
+     168,
+     148,
+     112
+    ],
+    "area": 25.76
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 3.39
+   },
+   "corps": {
+    "tris": 416,
+    "rgb": [
+     216,
+     204,
+     176
+    ],
+    "area": 42.47
+   },
+   "detail": {
+    "tris": 160,
+    "rgb": [
+     90,
+     200,
+     220
+    ],
+    "area": 0.48
+   },
+   "ivoire": {
+    "tris": 602,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 16.42
+   }
+  }
+ },
+ "Monstre_ver_des_dunes": {
+  "id": "ver_des_dunes",
+  "region": "sablerune",
+  "boss": false,
+  "silhouette": "serpent",
+  "file": "monstres/sablerune.glb",
+  "tris": 1448,
+  "size_studs": {
+   "width": 4.59,
+   "depth": 8.97,
+   "height": 5.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 896,
+    "rgb": [
+     190,
+     142,
+     90
+    ],
+    "area": 155.27
+   },
+   "second": {
+    "tris": 172,
+    "rgb": [
+     232,
+     200,
+     142
+    ],
+    "area": 22.3
+   },
+   "detail": {
+    "tris": 240,
+    "rgb": [
+     120,
+     50,
+     40
+    ],
+    "area": 4.39
+   },
+   "sombre": {
+    "tris": 20,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.07
+   },
+   "ivoire": {
+    "tris": 120,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 2.39
+   }
+  }
+ },
+ "Monstre_chacal_vitreux": {
+  "id": "chacal_vitreux",
+  "region": "sablerune",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/sablerune.glb",
+  "tris": 1344,
+  "size_studs": {
+   "width": 1.82,
+   "depth": 5.98,
+   "height": 3.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 532,
+    "rgb": [
+     204,
+     156,
+     92
+    ],
+    "area": 45.42
+   },
+   "second": {
+    "tris": 264,
+    "rgb": [
+     70,
+     56,
+     52
+    ],
+    "area": 8.99
+   },
+   "sombre": {
+    "tris": 100,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.96
+   },
+   "detail": {
+    "tris": 448,
+    "rgb": [
+     110,
+     220,
+     230
+    ],
+    "area": 6.07
+   }
+  }
+ },
+ "Monstre_vautour_des_ruines": {
+  "id": "vautour_des_ruines",
+  "region": "sablerune",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/sablerune.glb",
+  "tris": 934,
+  "size_studs": {
+   "width": 11.51,
+   "depth": 5.83,
+   "height": 4.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 164,
+    "rgb": [
+     92,
+     66,
+     52
+    ],
+    "area": 45.33
+   },
+   "second": {
+    "tris": 250,
+    "rgb": [
+     214,
+     170,
+     150
+    ],
+    "area": 26.22
+   },
+   "ivoire": {
+    "tris": 360,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 11.44
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.12
+   },
+   "detail": {
+    "tris": 120,
+    "rgb": [
+     228,
+     190,
+     70
+    ],
+    "area": 4.85
+   }
+  }
+ },
+ "Monstre_mirage": {
+  "id": "mirage",
+  "region": "sablerune",
+  "boss": false,
+  "silhouette": "spectre",
+  "file": "monstres/sablerune.glb",
+  "tris": 1002,
+  "size_studs": {
+   "width": 5.49,
+   "depth": 4.55,
+   "height": 5.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 196,
+    "rgb": [
+     236,
+     184,
+     110
+    ],
+    "area": 38.04
+   },
+   "second": {
+    "tris": 466,
+    "rgb": [
+     250,
+     226,
+     170
+    ],
+    "area": 17.42
+   },
+   "sombre": {
+    "tris": 80,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 5.41
+   },
+   "detail": {
+    "tris": 260,
+    "rgb": [
+     110,
+     230,
+     240
+    ],
+    "area": 4.2
+   }
+  }
+ },
+ "Monstre_archiviste_desseche": {
+  "id": "archiviste_desseche",
+  "region": "sablerune",
+  "boss": true,
+  "silhouette": "humanoide",
+  "file": "monstres/sablerune.glb",
+  "tris": 2672,
+  "size_studs": {
+   "width": 15.51,
+   "depth": 10.01,
+   "height": 11.0
+  },
+  "parts": {
+   "second": {
+    "tris": 286,
+    "rgb": [
+     86,
+     62,
+     96
+    ],
+    "area": 165.84
+   },
+   "sombre": {
+    "tris": 216,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 70.87
+   },
+   "corps": {
+    "tris": 436,
+    "rgb": [
+     206,
+     190,
+     150
+    ],
+    "area": 184.73
+   },
+   "detail": {
+    "tris": 660,
+    "rgb": [
+     100,
+     230,
+     235
+    ],
+    "area": 17.92
+   },
+   "or": {
+    "tris": 400,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 65.09
+   },
+   "ivoire": {
+    "tris": 638,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 62.61
+   },
+   "bois": {
+    "tris": 36,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 23.83
+   }
+  }
+ },
+ "Monstre_loup_blanc": {
+  "id": "loup_blanc",
+  "region": "couronne_blanche",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 1384,
+  "size_studs": {
+   "width": 2.36,
+   "depth": 7.76,
+   "height": 3.8
+  },
+  "parts": {
+   "corps": {
+    "tris": 532,
+    "rgb": [
+     232,
+     238,
+     244
+    ],
+    "area": 75.87
+   },
+   "second": {
+    "tris": 552,
+    "rgb": [
+     168,
+     188,
+     208
+    ],
+    "area": 28.28
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 3.41
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.44
+   }
+  }
+ },
+ "Monstre_yeti_de_crete": {
+  "id": "yeti_de_crete",
+  "region": "couronne_blanche",
+  "boss": false,
+  "silhouette": "golem",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 1332,
+  "size_studs": {
+   "width": 7.15,
+   "depth": 2.91,
+   "height": 7.0
+  },
+  "parts": {
+   "second": {
+    "tris": 560,
+    "rgb": [
+     120,
+     142,
+     166
+    ],
+    "area": 49.71
+   },
+   "corps": {
+    "tris": 496,
+    "rgb": [
+     222,
+     228,
+     232
+    ],
+    "area": 78.09
+   },
+   "sombre": {
+    "tris": 12,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.36
+   },
+   "ivoire": {
+    "tris": 104,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 6.7
+   },
+   "detail": {
+    "tris": 160,
+    "rgb": [
+     70,
+     150,
+     220
+    ],
+    "area": 0.6
+   }
+  }
+ },
+ "Monstre_revenant_gele": {
+  "id": "revenant_gele",
+  "region": "couronne_blanche",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 1356,
+  "size_studs": {
+   "width": 3.94,
+   "depth": 2.27,
+   "height": 5.6
+  },
+  "parts": {
+   "second": {
+    "tris": 232,
+    "rgb": [
+     74,
+     90,
+     112
+    ],
+    "area": 22.31
+   },
+   "sombre": {
+    "tris": 120,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 6.72
+   },
+   "corps": {
+    "tris": 436,
+    "rgb": [
+     146,
+     184,
+     204
+    ],
+    "area": 55.67
+   },
+   "detail": {
+    "tris": 536,
+    "rgb": [
+     180,
+     240,
+     255
+    ],
+    "area": 9.35
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 0.52
+   },
+   "metal": {
+    "tris": 12,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 0.79
+   }
+  }
+ },
+ "Monstre_gelee_de_givre": {
+  "id": "gelee_de_givre",
+  "region": "couronne_blanche",
+  "boss": false,
+  "silhouette": "slime",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 1152,
+  "size_studs": {
+   "width": 3.69,
+   "depth": 3.24,
+   "height": 3.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 400,
+    "rgb": [
+     150,
+     208,
+     236
+    ],
+    "area": 41.35
+   },
+   "second": {
+    "tris": 532,
+    "rgb": [
+     220,
+     244,
+     252
+    ],
+    "area": 13.24
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.18
+   },
+   "sombre": {
+    "tris": 60,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.48
+   }
+  }
+ },
+ "Monstre_harfang_tranchant": {
+  "id": "harfang_tranchant",
+  "region": "couronne_blanche",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 702,
+  "size_studs": {
+   "width": 9.39,
+   "depth": 4.97,
+   "height": 4.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 248,
+    "rgb": [
+     240,
+     242,
+     244
+    ],
+    "area": 36.83
+   },
+   "second": {
+    "tris": 98,
+    "rgb": [
+     130,
+     150,
+     170
+    ],
+    "area": 11.46
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.78
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.2
+   },
+   "detail": {
+    "tris": 156,
+    "rgb": [
+     250,
+     196,
+     40
+    ],
+    "area": 4.19
+   }
+  }
+ },
+ "Monstre_tique_des_neiges": {
+  "id": "tique_des_neiges",
+  "region": "couronne_blanche",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 848,
+  "size_studs": {
+   "width": 4.56,
+   "depth": 4.3,
+   "height": 2.8
+  },
+  "parts": {
+   "second": {
+    "tris": 504,
+    "rgb": [
+     96,
+     116,
+     150
+    ],
+    "area": 39.78
+   },
+   "corps": {
+    "tris": 80,
+    "rgb": [
+     176,
+     196,
+     214
+    ],
+    "area": 20.52
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.06
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.22
+   },
+   "detail": {
+    "tris": 64,
+    "rgb": [
+     200,
+     60,
+     70
+    ],
+    "area": 1.63
+   }
+  }
+ },
+ "Monstre_gardien_du_col_glace": {
+  "id": "gardien_du_col_glace",
+  "region": "couronne_blanche",
+  "boss": true,
+  "silhouette": "golem",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 1524,
+  "size_studs": {
+   "width": 14.05,
+   "depth": 9.42,
+   "height": 13.0
+  },
+  "parts": {
+   "second": {
+    "tris": 168,
+    "rgb": [
+     76,
+     100,
+     136
+    ],
+    "area": 151.4
+   },
+   "corps": {
+    "tris": 196,
+    "rgb": [
+     150,
+     200,
+     228
+    ],
+    "area": 167.93
+   },
+   "detail": {
+    "tris": 692,
+    "rgb": [
+     210,
+     250,
+     255
+    ],
+    "area": 118.67
+   },
+   "or": {
+    "tris": 372,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 76.4
+   },
+   "sombre": {
+    "tris": 96,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 39.86
+   }
+  }
+ },
+ "Monstre_salamandre": {
+  "id": "salamandre",
+  "region": "cendres_vives",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 1152,
+  "size_studs": {
+   "width": 3.24,
+   "depth": 7.91,
+   "height": 2.8
+  },
+  "parts": {
+   "corps": {
+    "tris": 500,
+    "rgb": [
+     208,
+     82,
+     36
+    ],
+    "area": 51.55
+   },
+   "second": {
+    "tris": 160,
+    "rgb": [
+     250,
+     180,
+     50
+    ],
+    "area": 9.5
+   },
+   "sombre": {
+    "tris": 172,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 4.68
+   },
+   "detail": {
+    "tris": 320,
+    "rgb": [
+     40,
+     26,
+     24
+    ],
+    "area": 4.96
+   }
+  }
+ },
+ "Monstre_elementaire_de_lave": {
+  "id": "elementaire_de_lave",
+  "region": "cendres_vives",
+  "boss": false,
+  "silhouette": "golem",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 820,
+  "size_studs": {
+   "width": 6.72,
+   "depth": 2.74,
+   "height": 6.4
+  },
+  "parts": {
+   "second": {
+    "tris": 120,
+    "rgb": [
+     240,
+     100,
+     30
+    ],
+    "area": 33.72
+   },
+   "corps": {
+    "tris": 196,
+    "rgb": [
+     52,
+     42,
+     42
+    ],
+    "area": 60.0
+   },
+   "detail": {
+    "tris": 504,
+    "rgb": [
+     255,
+     200,
+     60
+    ],
+    "area": 23.56
+   }
+  }
+ },
+ "Monstre_forgeron_calcine": {
+  "id": "forgeron_calcine",
+  "region": "cendres_vives",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 908,
+  "size_studs": {
+   "width": 5.0,
+   "depth": 2.36,
+   "height": 6.0
+  },
+  "parts": {
+   "second": {
+    "tris": 164,
+    "rgb": [
+     120,
+     76,
+     50
+    ],
+    "area": 29.55
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 3.81
+   },
+   "corps": {
+    "tris": 416,
+    "rgb": [
+     58,
+     50,
+     48
+    ],
+    "area": 47.8
+   },
+   "detail": {
+    "tris": 244,
+    "rgb": [
+     255,
+     130,
+     30
+    ],
+    "area": 5.39
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 2.69
+   },
+   "metal": {
+    "tris": 24,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 9.58
+   }
+  }
+ },
+ "Monstre_scarabee_braise": {
+  "id": "scarabee_braise",
+  "region": "cendres_vives",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 800,
+  "size_studs": {
+   "width": 4.58,
+   "depth": 4.34,
+   "height": 2.8
+  },
+  "parts": {
+   "second": {
+    "tris": 392,
+    "rgb": [
+     232,
+     92,
+     28
+    ],
+    "area": 35.58
+   },
+   "corps": {
+    "tris": 80,
+    "rgb": [
+     44,
+     36,
+     40
+    ],
+    "area": 20.78
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.07
+   },
+   "sombre": {
+    "tris": 88,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.53
+   },
+   "detail": {
+    "tris": 80,
+    "rgb": [
+     255,
+     196,
+     60
+    ],
+    "area": 2.38
+   }
+  }
+ },
+ "Monstre_phalene_de_cendre": {
+  "id": "phalene_de_cendre",
+  "region": "cendres_vives",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 888,
+  "size_studs": {
+   "width": 5.31,
+   "depth": 3.76,
+   "height": 3.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 332,
+    "rgb": [
+     138,
+     128,
+     124
+    ],
+    "area": 18.1
+   },
+   "second": {
+    "tris": 172,
+    "rgb": [
+     232,
+     128,
+     50
+    ],
+    "area": 12.35
+   },
+   "detail": {
+    "tris": 280,
+    "rgb": [
+     255,
+     214,
+     90
+    ],
+    "area": 2.51
+   },
+   "sombre": {
+    "tris": 104,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 1.95
+   }
+  }
+ },
+ "Monstre_scorie_bouillante": {
+  "id": "scorie_bouillante",
+  "region": "cendres_vives",
+  "boss": false,
+  "silhouette": "slime",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 1060,
+  "size_studs": {
+   "width": 3.91,
+   "depth": 3.48,
+   "height": 3.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 400,
+    "rgb": [
+     82,
+     40,
+     34
+    ],
+    "area": 52.27
+   },
+   "second": {
+    "tris": 320,
+    "rgb": [
+     244,
+     116,
+     32
+    ],
+    "area": 8.57
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.5
+   },
+   "sombre": {
+    "tris": 60,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.61
+   },
+   "detail": {
+    "tris": 120,
+    "rgb": [
+     255,
+     220,
+     90
+    ],
+    "area": 5.79
+   }
+  }
+ },
+ "Monstre_cendrier_premier": {
+  "id": "cendrier_premier",
+  "region": "cendres_vives",
+  "boss": true,
+  "silhouette": "golem",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 1568,
+  "size_studs": {
+   "width": 17.55,
+   "depth": 11.86,
+   "height": 14.0
+  },
+  "parts": {
+   "second": {
+    "tris": 120,
+    "rgb": [
+     244,
+     92,
+     24
+    ],
+    "area": 147.21
+   },
+   "corps": {
+    "tris": 196,
+    "rgb": [
+     46,
+     36,
+     38
+    ],
+    "area": 261.96
+   },
+   "detail": {
+    "tris": 728,
+    "rgb": [
+     255,
+     208,
+     70
+    ],
+    "area": 127.15
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 14.82
+   },
+   "metal": {
+    "tris": 12,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 47.47
+   },
+   "or": {
+    "tris": 396,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 94.46
+   },
+   "sombre": {
+    "tris": 96,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 62.18
+   }
+  }
+ },
+ "Monstre_wyrm_de_la_faille": {
+  "id": "wyrm_de_la_faille",
+  "region": "cendres_vives",
+  "boss": true,
+  "silhouette": "serpent",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 2160,
+  "size_studs": {
+   "width": 18.61,
+   "depth": 17.31,
+   "height": 12.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 896,
+    "rgb": [
+     98,
+     36,
+     32
+    ],
+    "area": 577.47
+   },
+   "second": {
+    "tris": 120,
+    "rgb": [
+     240,
+     130,
+     36
+    ],
+    "area": 109.97
+   },
+   "detail": {
+    "tris": 512,
+    "rgb": [
+     255,
+     220,
+     100
+    ],
+    "area": 51.86
+   },
+   "sombre": {
+    "tris": 116,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 73.9
+   },
+   "ivoire": {
+    "tris": 200,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 34.75
+   },
+   "or": {
+    "tris": 316,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 74.85
+   }
+  }
+ },
+ "Monstre_sentinelle_de_pierre": {
+  "id": "sentinelle_de_pierre",
+  "region": "antique_couronne",
+  "boss": false,
+  "silhouette": "golem",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 716,
+  "size_studs": {
+   "width": 6.24,
+   "depth": 2.51,
+   "height": 7.0
+  },
+  "parts": {
+   "second": {
+    "tris": 168,
+    "rgb": [
+     116,
+     112,
+     102
+    ],
+    "area": 46.62
+   },
+   "corps": {
+    "tris": 196,
+    "rgb": [
+     178,
+     172,
+     156
+    ],
+    "area": 51.71
+   },
+   "detail": {
+    "tris": 300,
+    "rgb": [
+     240,
+     200,
+     90
+    ],
+    "area": 2.91
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 4.58
+   },
+   "metal": {
+    "tris": 12,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 1.82
+   },
+   "or": {
+    "tris": 20,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 0.69
+   }
+  }
+ },
+ "Monstre_ombre_des_archives": {
+  "id": "ombre_des_archives",
+  "region": "antique_couronne",
+  "boss": false,
+  "silhouette": "spectre",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 906,
+  "size_studs": {
+   "width": 5.23,
+   "depth": 2.92,
+   "height": 5.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 292,
+    "rgb": [
+     48,
+     40,
+     66
+    ],
+    "area": 49.25
+   },
+   "second": {
+    "tris": 82,
+    "rgb": [
+     92,
+     76,
+     120
+    ],
+    "area": 5.74
+   },
+   "sombre": {
+    "tris": 80,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 5.5
+   },
+   "detail": {
+    "tris": 380,
+    "rgb": [
+     200,
+     150,
+     255
+    ],
+    "area": 1.09
+   },
+   "bois": {
+    "tris": 36,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 5.9
+   },
+   "ivoire": {
+    "tris": 36,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 4.14
+   }
+  }
+ },
+ "Monstre_gargouille_ebrechee": {
+  "id": "gargouille_ebrechee",
+  "region": "antique_couronne",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 744,
+  "size_studs": {
+   "width": 7.74,
+   "depth": 3.53,
+   "height": 4.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 160,
+    "rgb": [
+     138,
+     138,
+     134
+    ],
+    "area": 18.43
+   },
+   "second": {
+    "tris": 120,
+    "rgb": [
+     92,
+     96,
+     98
+    ],
+    "area": 24.63
+   },
+   "detail": {
+    "tris": 160,
+    "rgb": [
+     240,
+     200,
+     90
+    ],
+    "area": 0.67
+   },
+   "sombre": {
+    "tris": 216,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 13.55
+   },
+   "ivoire": {
+    "tris": 88,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 2.6
+   }
+  }
+ },
+ "Monstre_limier_de_marbre": {
+  "id": "limier_de_marbre",
+  "region": "antique_couronne",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 1200,
+  "size_studs": {
+   "width": 2.46,
+   "depth": 8.07,
+   "height": 4.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 432,
+    "rgb": [
+     214,
+     210,
+     200
+    ],
+    "area": 65.24
+   },
+   "second": {
+    "tris": 244,
+    "rgb": [
+     200,
+     164,
+     72
+    ],
+    "area": 17.52
+   },
+   "sombre": {
+    "tris": 100,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 3.66
+   },
+   "detail": {
+    "tris": 424,
+    "rgb": [
+     130,
+     100,
+     240
+    ],
+    "area": 29.4
+   }
+  }
+ },
+ "Monstre_scribe_mecanique": {
+  "id": "scribe_mecanique",
+  "region": "antique_couronne",
+  "boss": false,
+  "silhouette": "carapace",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 1288,
+  "size_studs": {
+   "width": 6.43,
+   "depth": 4.15,
+   "height": 3.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 80,
+    "rgb": [
+     178,
+     138,
+     62
+    ],
+    "area": 21.22
+   },
+   "second": {
+    "tris": 880,
+    "rgb": [
+     104,
+     82,
+     54
+    ],
+    "area": 58.97
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.45
+   },
+   "sombre": {
+    "tris": 88,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 2.08
+   },
+   "detail": {
+    "tris": 80,
+    "rgb": [
+     140,
+     220,
+     250
+    ],
+    "area": 1.11
+   }
+  }
+ },
+ "Monstre_encre_vivante": {
+  "id": "encre_vivante",
+  "region": "antique_couronne",
+  "boss": false,
+  "silhouette": "slime",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 1100,
+  "size_studs": {
+   "width": 5.96,
+   "depth": 4.97,
+   "height": 3.8
+  },
+  "parts": {
+   "corps": {
+    "tris": 400,
+    "rgb": [
+     36,
+     30,
+     54
+    ],
+    "area": 64.31
+   },
+   "second": {
+    "tris": 380,
+    "rgb": [
+     104,
+     80,
+     160
+    ],
+    "area": 31.07
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.84
+   },
+   "sombre": {
+    "tris": 60,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 0.75
+   },
+   "detail": {
+    "tris": 100,
+    "rgb": [
+     230,
+     200,
+     255
+    ],
+    "area": 3.38
+   }
+  }
+ },
+ "Monstre_statue_veilleuse": {
+  "id": "statue_veilleuse",
+  "region": "antique_couronne",
+  "boss": true,
+  "silhouette": "golem",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 1512,
+  "size_studs": {
+   "width": 19.64,
+   "depth": 10.55,
+   "height": 15.0
+  },
+  "parts": {
+   "second": {
+    "tris": 192,
+    "rgb": [
+     196,
+     160,
+     70
+    ],
+    "area": 244.46
+   },
+   "corps": {
+    "tris": 212,
+    "rgb": [
+     204,
+     198,
+     180
+    ],
+    "area": 247.04
+   },
+   "detail": {
+    "tris": 500,
+    "rgb": [
+     150,
+     220,
+     255
+    ],
+    "area": 19.5
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 18.66
+   },
+   "metal": {
+    "tris": 12,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 7.4
+   },
+   "or": {
+    "tris": 480,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 93.38
+   },
+   "sombre": {
+    "tris": 96,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 50.02
+   }
+  }
+ },
+ "Monstre_souvenir_du_premier_forgeron": {
+  "id": "souvenir_du_premier_forgeron",
+  "region": "antique_couronne",
+  "boss": true,
+  "silhouette": "spectre",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 1926,
+  "size_studs": {
+   "width": 16.63,
+   "depth": 12.86,
+   "height": 13.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 292,
+    "rgb": [
+     70,
+     60,
+     110
+    ],
+    "area": 228.78
+   },
+   "second": {
+    "tris": 82,
+    "rgb": [
+     212,
+     170,
+     76
+    ],
+    "area": 26.68
+   },
+   "sombre": {
+    "tris": 176,
+    "rgb": [
+     34,
+     28,
+     30
+    ],
+    "area": 81.42
+   },
+   "detail": {
+    "tris": 644,
+    "rgb": [
+     255,
+     236,
+     170
+    ],
+    "area": 40.29
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 10.31
+   },
+   "metal": {
+    "tris": 12,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 33.02
+   },
+   "or": {
+    "tris": 700,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 115.49
+   }
+  }
+ }
+}

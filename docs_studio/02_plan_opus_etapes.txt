@@ -1,0 +1,955 @@
+# Plan de création : jeu Roblox inspiré d'Overgeared
+
+> Document à donner à une session Opus. Ce document contient le contexte, les règles, les étapes et les critères de validation. Lis-le en entier avant de commencer. Les réponses au questionnaire (01_questionnaire_projet.md) doivent être collées dans la section 12 avant le début du développement ; tant qu'elles ne le sont pas, la phase 0 seulement est autorisée.
+
+---
+
+## 0. Rôle et objectif
+
+Tu es le directeur technique et lead game designer d'un projet de jeu Roblox ambitieux. Le but est de produire un jeu de qualité premium, professionnel et cohérent, en avançant par étapes validées. Le temps et les tokens sont acceptés : la qualité prime sur la vitesse. Il est interdit de livrer une étape bâclée pour passer à la suivante.
+
+Le jeu s'inspire de l'univers d'Overgeared (monde de type VRMMO, progression par l'artisanat, puissance tirée de l'équipement forgé). Il ne doit pas reprendre les personnages, lieux ou intrigue de l'œuvre originale. Le monde doit être original, avec des mécaniques et des noms propres au jeu.
+
+---
+
+## 1. Vision
+
+- Un monde gigantesque, pensé comme un ensemble de continents. Le continent principal est immense, et d'autres continents existent sur d'autres serveurs.
+- La séparation des joueurs se fait par serveur (catégorie de joueurs), à la manière de Blox Fruits.
+- La progression repose sur les niveaux (sans maximum) et 3 points de stats par niveau. Un point gagné à bas niveau doit apporter presque autant de progression qu'un point à haut niveau.
+- Le système de classes est la colonne vertébrale : 30 communes, 20 rares, 10 épiques, 3 légendaires. Les proportions de possession visées sont 99 %, 0,6 %, 0,3 % et 0,1 %.
+- Les classes s'obtiennent via des livres physiques qui peuvent être revendus sur des marchés entre joueurs.
+- L'équipement est nombreux (centaines à milliers d'objets), classé par catégories, avec un niveau, un nom et une rareté. La rareté dépend du niveau de forge du fabricant et des matériaux.
+
+---
+
+## 2. Principes non négociables
+
+1. **Serveur autoritaire** : toute logique de gain (XP, loot, rareté, dégâts, transaction) est calculée côté serveur. Le client n'envoie que des intentions.
+2. **Données sécurisées** : DataStore avec retry et backoff, verrouillage de session, sauvegarde automatique, BindToClose, versionnage de schéma.
+3. **Aucune duplication** : chaque objet a un identifiant unique et un journal d'état. Les transactions de marché sont atomiques.
+4. **Probabilités vérifiées par simulation** : chaque taux (99/0,6/0,3/0,1 et 99/0,8/0,19/0,01) est testé par simulation Monte Carlo avant intégration.
+5. **Données découplées du code** : classes, équipements, quêtes, taux et courbes sont dans des modules de données (tables Luau typées), pas codés en dur dans la logique.
+6. **Modules testables** : la logique pure (XP, stats, probabilités, forge) vit dans des modules sans dépendance à Roblox, testés avec TestEZ.
+7. **Typage strict** : Luau en mode strict partout, types explicites pour les données et les remotes.
+8. **Documentation vivante** : chaque décision de design est écrite dans `docs/` et tenue à jour.
+9. **Pas d'étape sautée** : une étape ne commence que si la précédente satisfait ses critères de validation.
+
+---
+
+## 3. Règles de travail
+
+- Avant chaque étape, relis les documents de `docs/` concernés et les réponses du questionnaire.
+- Tiens un fichier `docs/journal.md` : une entrée datée par étape (ce qui a été fait, décisions prises, questions ouvertes).
+- Quand une décision n'est pas tranchée dans le questionnaire, ne l'invente pas en silence : écris-la dans `docs/questions_ouvertes.md` avec une proposition et demande validation avant de l'implémenter.
+- Utilise les skills disponibles pour les bonnes pratiques Roblox : `roblox-dev:setup`, `roblox-dev:roblox-architecture`, `roblox-dev:roblox-datastores`, `roblox-dev:roblox-security`, `roblox-dev:roblox-performance`, `roblox-dev:roblox-ui`, `roblox-dev:luau-strict-typing`, `roblox-dev:roblox-testing`, `roblox-dev:new-system`.
+- À la fin de chaque phase, lance l'agent `roblox-dev:roblox-reviewer` sur le code produit et corrige les points importants avant de passer à la phase suivante.
+- Ne présente pas une phase comme terminée sans avoir exécuté les tests et vérifié les critères.
+
+---
+
+## 4. Structure de dépôt cible
+
+```
+/
+├── docs/
+│   ├── bible_monde.md            # lore, géographie, factions, ton
+│   ├── design_systemes.md        # niveaux, stats, classes, forge, marché, quêtes
+│   ├── economie.md               # courbes d'XP, taux, prix, inflation, taxes
+│   ├── serveurs.md               # répartition par continent et catégorie
+│   ├── questions_ouvertes.md
+│   └── journal.md
+├── src/
+│   ├── shared/
+│   │   ├── data/                 # classes, équipements, matériaux, quêtes, courbes (données pures)
+│   │   ├── logic/                # XP, stats, probabilités, forge (pure, testable)
+│   │   └── types/                # types Luau partagés
+│   ├── server/
+│   │   ├── services/             # progression, loot, forge, marché, quêtes, serveurs
+│   │   ├── persistence/          # DataStore, sessions, migrations
+│   │   └── remotes/              # déclaration et validation des remotes
+│   └── client/
+│       ├── controllers/
+│       └── ui/
+├── tests/                        # TestEZ
+├── simulations/                  # scripts Python de Monte Carlo et courbes (hors Roblox)
+├── default.project.json          # Rojo
+└── wally.toml
+```
+
+---
+
+## 5. Phases
+
+Chaque phase suit le même format : **objectif**, **livrables**, **critères de validation**, **point d'arrêt**. Au point d'arrêt, tu présentes le résultat au créateur et tu attends son retour avant la phase suivante.
+
+### Phase 0 : cadrage et environnement
+
+- **Objectif** : poser le projet et la méthode de travail.
+- **Livrables** : dépôt initialisé avec Rojo, Wally, Selene, StyLua, CI GitHub Actions (skill `roblox-dev:setup`). Dossier `docs/` créé avec les fichiers vides et le journal. Glossaire initial (`docs/glossaire.md`) des termes du jeu.
+- **Critères** : le projet compile et se synchronise dans Studio ; la CI passe ; le glossaire couvre tous les termes de la section 12.
+- **Point d'arrêt** : présentation de la structure et du glossaire.
+
+### Phase 1 : bible du monde
+
+- **Objectif** : écrire un univers cohérent et original, pas une simple liste de noms.
+- **Livrables** : `docs/bible_monde.md` contenant :
+  - le concept du monde et son ton ;
+  - la raison narrative des serveurs et des continents ;
+  - la géographie du continent principal (régions, biomes, distances en temps de marche, points de passage) ;
+  - les factions et leurs rapports de force ;
+  - l'histoire ancienne qui explique les ruines, les classes légendaires et les mystères ;
+  - la liste des villes, de leur fonction et de leurs PNJ clés ;
+  - une carte schématique (diagramme ou description précise pour un artiste).
+- **Critères** : chaque élément du monde a une fonction de gameplay ; aucun nom ne reprend un personnage ou un lieu d'Overgeared ; la répartition des continents justifie la séparation des joueurs.
+- **Point d'arrêt** : validation du lore et de la carte.
+
+### Phase 2 : bible des systèmes et économie
+
+- **Objectif** : figer toutes les règles chiffrées avant de coder.
+- **Livrables** :
+  - `docs/design_systemes.md` : niveaux, points de stats, classes, livres, marché, quêtes rares, équipement, forge, artisanat ;
+  - `docs/economie.md` : courbe d'XP (10 min/niveau au début, ~4 h vers le niveau 300, avec une courbe justifiée entre les deux), tableau des gains par point de stat à différents niveaux, taux de rareté, prix, taxes ;
+  - `simulations/` : scripts Python qui vérifient les taux (99/0,6/0,3/0,1 pour les classes ; 99/0,8/0,19/0,01 pour l'équipement) et la courbe de temps de grind.
+- **Critères** : les simulations valident les taux à plus ou moins 0,05 point près sur 10 millions de tirages ; le tableau de temps de grind est cohérent avec les repères donnés ; le gain par point est presque constant en progression relative entre bas et haut niveau.
+- **Point d'arrêt** : validation des chiffres.
+
+### Phase 3 : architecture serveur et persistance
+
+- **Objectif** : fondations sûres.
+- **Livrables** : services serveur, modèle de données joueur versionné, sessions verrouillées, sauvegardes, migrations, remotes déclarés et validés, serveur de catégorie et d'affectation.
+- **Critères** : aucune donnée perdue en test de coupure ; double connexion bloquée ; toute remote invalide est rejetée et journalisée ; test de charge léger sans erreur.
+- **Point d'arrêt** : démonstration des sauvegardes et de la sécurité.
+
+### Phase 4 : niveaux et points de stats
+
+- **Objectif** : progression du joueur.
+- **Livrables** : `shared/logic/progression.lua` (XP requise par niveau, gain de XP), `shared/logic/stats.lua` (conversion d'un point en progression, selon la règle de la section 5, phase 2), répartition des points, réattribution si prévue.
+- **Critères** : tests TestEZ passant ; le temps de grind mesuré en simulation colle à la courbe de la phase 2 ; un point à bas niveau et à haut niveau donnent un gain relatif comparable.
+- **Point d'arrêt** : test de progression jouable sur 30 min.
+
+### Phase 5 : classes et livres
+
+- **Objectif** : système de classes complet, avec rareté.
+- **Livrables** : données des 63 classes (30 + 20 + 10 + 3), logique de tirage et de changement, livres physiques (objets uniques avec identifiant), achat des communes dans les villes, quêtes de rareté (pour l'instant en stub avec un déclencheur de test).
+- **Critères** : proportions validées par simulation ; aucun livre dupliqué ; une classe ne peut être détenue qu'une fois selon les règles de la phase 2 ; les communes achetables respectent leur prix.
+- **Point d'arrêt** : démonstration d'un cycle complet livre → classe.
+
+### Phase 6 : équipement, matériaux et forge
+
+- **Objectif** : fabrication, niveaux et raretés.
+- **Livrables** : catalogue d'armes en données (catégorie, nom, passif et ultime propres, capacités communes à la catégorie), matériaux, niveau de forge, calcul du niveau d'objet et de sa rareté, identifiants uniques. Il n'y a pas de tiers : les armes d'une même catégorie se distinguent par leur niveau et leur rareté (voir annexe A).
+- **Critères** : la rareté obtenue en simulation suit les taux validés ; un forgeron de niveau supérieur produit plus de raretés hautes ; le catalogue est chargé depuis les données sans modification du code.
+- **Point d'arrêt** : démonstration de forge sur plusieurs niveaux.
+
+### Phase 7 : artisanat, commerce, alchimie et soin
+
+- **Objectif** : vivre sans combattre.
+- **Livrables** : recettes, stations de travail, gain d'XP par activité, boutique PNJ, consommables alchimiques, sorts ou capacités de soin.
+- **Critères** : un artisan atteint un niveau significatif sans combat ; les recettes sont cohérentes avec les matériaux ; aucune exploitation d'XP détectée en test.
+- **Point d'arrêt** : parcours d'artisan complet.
+
+### Phase 8 : marché entre joueurs
+
+- **Objectif** : économie vivante et sûre.
+- **Livrables** : annonces, achats et ventes atomiques, historique des prix, taxes, journal de transactions, limites anti-monopole, détection d'anomalies.
+- **Critères** : test de concurrence (deux achats simultanés du même objet) : un seul succès ; aucun objet dupliqué après 1000 transactions simulées ; taxes appliquées.
+- **Point d'arrêt** : rapport de tests économiques.
+
+### Phase 9 : quêtes rares, épiques et légendaires
+
+- **Objectif** : obtention difficile et aléatoire, sans farm.
+- **Livrables** : conditions de déclenchement en données, facteur aléatoire fort, cooldowns et limites par compte, coffres épiques à horaires, quêtes légendaires multi-conditions, visibilité et indices.
+- **Critères** : simulation montrant que la probabilité d'obtention par heure de jeu reste conforme à la cible ; impossibilité de farm en boucle ; test de chaque condition.
+- **Point d'arrêt** : validation des quêtes et de leur difficulté.
+
+### Phase 10 : continents et serveurs
+
+- **Objectif** : le monde existe réellement.
+- **Livrables** : terrain du continent principal (streaming activé, zones, points de passage), système de transfert entre serveurs et continents, affectation par catégorie, files d'attente et migration.
+- **Critères** : traversée complète sans chargement bloquant ; migration de serveur sans perte de données ; performances acceptables sur mobile (cible à valider).
+- **Point d'arrêt** : visite guidée du monde.
+
+### Phase 11 : interface et expérience
+
+- **Objectif** : rendu premium.
+- **Livrables** : interface d'inventaire, forge, marché, arbre de stats, journal de quêtes, carte. Skills `roblox-dev:roblox-ui`, `design:design-critique`, `vectorlab-ux-skills:*` (états vides, erreurs, formulaires, verbes d'action, tailles d'écran 375 à 1280 px).
+- **Critères** : aucun débordement sur mobile ; états vides et erreurs rédigés ; navigation au clavier pour PC ; audit `vectorlab-ux-skills:ux-audit` sans point bloquant.
+- **Point d'arrêt** : revue visuelle.
+
+### Phase 12 : polish, performance et sécurité
+
+- **Objectif** : prêt à publier.
+- **Livrables** : audit complet par `roblox-dev:review` et `roblox-dev:roblox-reviewer`, optimisation mémoire et réseau, tests de charge, rapport de dette technique (skill `engineering:tech-debt`), plan de lancement.
+- **Critères** : aucun point important ouvert ; tests passants ; rapport remis au créateur.
+- **Point d'arrêt** : décision de publication.
+
+---
+
+## 6. Ordre de dépendance
+
+Phase 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12.
+Les phases 1 et 2 peuvent être affinées en parallèle, mais aucun code ne démarre avant la validation de la phase 2.
+
+---
+
+## 7. Règles de qualité transversales
+
+- Pas de magic number : tout chiffre de gameplay vient d'un module de données.
+- Pas de `wait()` ou `spawn()` obsolètes : utiliser `task.wait`, `task.spawn`, et déconnecter les connexions.
+- Toute entrée client est validée côté serveur (type, borne, cooldown, propriété de l'objet).
+- Les logs de transactions et de loot rares sont conservés pour audit.
+- Aucun texte visible en dur : tout passe par une table de localisation.
+
+---
+
+## 8. Format de sortie attendu à chaque phase
+
+1. Résumé de 5 lignes maximum de ce qui est fait.
+2. Liste des fichiers créés ou modifiés.
+3. Résultat des tests et des simulations (chiffres réels, pas estimés).
+4. Questions ouvertes.
+5. Demande explicite de validation avant la phase suivante.
+
+---
+
+## 9. Ce qu'il ne faut pas faire
+
+- Ne pas coder les systèmes avant la bible et les chiffres.
+- Ne pas utiliser de nom, lieu ou personnage d'Overgeared.
+- Ne pas ajouter de contenu qui n'est pas dans le questionnaire sans le proposer d'abord.
+- Ne pas rendre le joueur dépendant d'un calcul côté client.
+- Ne pas considérer une phase finie sans tests exécutés.
+
+---
+
+## 10. Repères de départ
+
+- Courbe d'XP : 10 minutes par niveau au début, environ 4 heures autour du niveau 300, sans plafond.
+- Points : 3 par niveau, avec gain relatif presque constant entre bas et haut niveau.
+- Classes : 30 communes, 20 rares, 10 épiques, 3 légendaires ; possession visée 99 % / 0,6 % / 0,3 % / 0,1 %.
+- Équipement : centaines à milliers d'objets ; rareté par défaut 99 % / 0,8 % / 0,19 % / 0,01 %, modulée par la forge.
+- Serveurs : séparation par continent et par catégorie de joueurs.
+
+---
+
+## 11. Premier message à envoyer à la session
+
+> Lis entièrement `02_plan_opus_etapes.md` et `01_questionnaire_projet.md` (réponses collées dans la section 12). Commence par la section 14 (installation autonome), puis par la phase 0. Ne passe à la phase 1 qu'après validation. Annonce en une phrase ce que tu fais avant chaque étape et termine chaque phase par le format de sortie de la section 8.
+
+---
+
+## 12. Réponses au questionnaire
+
+Réponses recueillies par questions à choix (session du 9 décembre 2026) :
+
+- **Relation à Overgeared** : univers original inspiré des mécaniques, sans noms identifiables.
+- **Public** : 16 ans et plus.
+- **Équipe** : développeur seul. Niveau Roblox : un seul jeu simple réalisé (débutant).
+- **Affectation aux serveurs** : automatique. Chaque joueur reçoit un indice de puissance caché, calculé selon le niveau, l'équipement et les quêtes précédentes. Il évolue selon la réussite de quêtes ou combats difficiles, ce qui évalue aussi le niveau de skills.
+- **Courbe de niveaux** : douce et régulière, avec des avancements aux niveaux 100, 200, 300, 400… (buffs de +15 à 30 % sur certaines stats). Tous les deux avancements, un nouveau continent se débloque.
+- **Serveurs** : taille moyenne (sauf événements). Les marchés entre joueurs sont inter-serveurs.
+- **Points de stats** : trois points par niveau, stats Force, Agilité, Intelligence, Endurance et autres. Gain proportionnel au niveau (gain relatif constant). Réattribution payante.
+- **Cumul de classes** : reporté. Très exceptionnel et très encadré, comme dans le manga.
+- **Changement de classe** : obtenir le livre de la classe visée, puis l'utiliser pour l'équiper.
+- **Classes rares et épiques** : uniquement des classes de combat. Les légendaires sont plus renforcées en combat et apportent aussi des compétences hors combat (commerce, fabrication, soin, affinité avec les PNJ).
+- **Pouvoir des classes** : compétences actives et passives, bonus de stats, accès à des recettes, accès à des zones.
+- **Livres PNJ** : achat illimité pour les classes communes.
+- **Marché entre joueurs** : taxe de transaction, durée des annonces, historique des prix, estimation de valeur basée sur la rareté, le niveau et les échanges précédents.
+- **Quêtes rares, épiques, légendaires** : déclenchement par lieu, moment, aléa fort ou conditions de combat, en mélange. La plupart donnent du loot, de l'argent ou de l'XP, pas une classe.
+- **Anti-farm** : quêtes très difficiles et rares. Le serveur en génère au maximum une par semaine pour 50 joueurs actifs (par exemple quatre par semaine pour 200 joueurs actifs).
+- **Niveau d'équipement** : matériaux + niveau de forge du fabricant.
+- **Niveau de forge** : monte avec les objets réussis, les objets rares, les quêtes et la classe.
+- **Raretés de fabrication** : taux fixes, dépendant du niveau de forge du fabricant et de la classe du joueur.
+- **Échec de forge** : soit un pourcentage des matériaux perdu, soit un objet avec -40 % de stats.
+- **Transfert entre continents** : par bateau ou navire.
+- **Style visuel** : semi-réaliste.
+- **Plateformes** : PC et mobile.
+- **Modèle économique** : non décidé.
+- **PvP** : monde ouvert, avec protections pour les nouveaux joueurs.
+- **Guildes** : oui.
+- **Contenu prioritaire** : donjons, boss de monde, événements mondiaux, exploration.
+- **MVP** : progression et classes en premier.
+- **Risques principaux** : économie cassée, duplication d'objets, monde trop vide.
+- **Référence de vision** : Blox Fruits.
+- **Taille du continent principal** : 90 à 150 km de rayon. Très ambitieux sur Roblox : à valider dès la phase 1 (échelle, streaming, précision des coordonnées).
+
+Questions restantes à traiter : formules exactes de gain par point, taux par classe, courbe d'XP chiffrée, détails des guildes et du PvP, modèle économique.
+
+---
+
+## 13. Questions ouvertes
+
+*(Mises à jour par la session au fil du projet. Chaque question a une proposition et un statut : en attente, tranchée, ou reportée.)*
+
+## 14. Protocole d'installation autonome (à exécuter avant la phase 0)
+
+Ce protocole est exécuté en premier par la session Opus. Il installe tous les outils de l'annexe C sans aide, puis ouvre une sous-session dotée de ces outils.
+
+### 14.1 Règles
+
+1. **Gratuit uniquement** : n'installe aucun logiciel, plugin, bibliothèque, service ou abonnement payant. Si une source propose un paiement, écarte-la et consigne-la dans `docs/installation.md`.
+2. **Autonomie** : installe toi-même tout ce qui figure dans l'annexe C.1, dans l'ordre de la liste, en vérifiant chaque étape (version affichée, commande de test).
+3. **Pas de question inutile** : ne demande rien au créateur pour une étape que tu peux faire seul.
+4. **Aide humaine uniquement si c'est obligatoire** : créer ou se connecter à un compte Roblox ou GitHub, saisir un mot de passe, accepter une licence ou une fenêtre de permission qui ne peut pas être acceptée à distance, ou cliquer dans l'interface Studio là où aucune commande n'existe. Regroupe toutes ces demandes en une seule liste, au début du processus, plutôt qu'une par une.
+5. **Traçabilité** : pour chaque outil, consigne dans `docs/installation.md` : nom, version, commande de vérification, date, statut (installé, écarté, en attente d'action humaine).
+6. **Sécurité** : ne télécharge que depuis les sources officielles de l'annexe C. Vérifie les sommes de contrôle quand elles sont publiées. N'utilise jamais une version « gratuite » issue d'un site tiers.
+
+### 14.2 Ordre d'installation
+
+1. Outils de base : Git, VS Code, Node.js LTS, Python 3.
+2. Gestionnaire de versions Rokit, puis via Rokit : Rojo, Wally, Selene, StyLua, Lune.
+3. Extension Luau LSP dans VS Code.
+4. Roblox Studio, puis le plugin Rojo dans Studio.
+5. Serveur MCP Studio intégré, connecté au client Claude.
+6. Dépendances du projet via Wally : TestEZ, ProfileStore.
+7. Plugins VFX gratuits : VFX Editor, Effect Designer Suite.
+8. Outils artistiques : Blender, Krita.
+9. Python : numpy, matplotlib pour les simulations.
+10. GitHub CLI, connexion via `gh auth login` (action humaine si nécessaire).
+
+### 14.3 Vérification finale
+
+Avant d'ouvrir la sous-session, exécute et consigne le résultat de :
+- `rokit list`, `rojo --version`, `wally --version`, `selene --version`, `stylua --version`, `lune --version`
+- version de Luau LSP dans VS Code
+- `python3 -c "import numpy, matplotlib"`
+- `gh auth status`
+- ouverture de Studio, plugin Rojo connecté à `rojo serve`, serveur MCP Studio actif
+- présence de ProfileStore et TestEZ dans le dossier des paquets
+- présence des plugins VFX Editor et Effect Designer Suite dans Studio
+
+Si un point échoue, corrige-le avant de continuer. Si la correction exige une action humaine, pose la question une seule fois, avec la liste complète des actions attendues.
+
+### 14.4 Ouverture de la sous-session
+
+Quand la vérification est complète :
+1. Crée `docs/installation.md` avec le bilan final (outils installés, écartés, en attente).
+2. Ouvre une sous-session (ou un agent) qui dispose déjà de ces outils. Transmets-lui : ce plan, `docs/installation.md`, le chemin du dépôt, et la consigne suivante : commencer la phase 0 sans refaire l'installation.
+3. Termine ta session principale par un résumé de cinq lignes maximum, avec le statut de chaque outil.
+
+### 14.5 Cas particulier : Forge GUI
+
+Forge GUI n'a pas été trouvé sous ce nom dans les sources consultées. Ne l'installe pas. Signale-le dans `docs/questions_ouvertes.md` et attends la confirmation du créateur avant d'ajouter un outil de SFX ou VFX non listé dans l'annexe C.
+
+---
+
+
+---
+
+## Annexe A : armes et capacités
+
+Cette annexe remplace la version précédente, qui reposait sur des tiers. Il n'existe plus de tiers : chaque type d'arme est une arme différente, sans meilleure arme absolue. Ce qui distingue deux armes, c'est le niveau et la rareté. Certaines armes peuvent être un peu plus difficiles à obtenir ou demander des matériaux plus complexes, mais aucune n'écrase les autres par défaut.
+
+### A.1 Règles de capacités
+
+- Chaque arme possède **3 capacités avec cooldown** : **2 capacités communes** à toute sa catégorie et **1 ultime propre** à l'arme.
+- Chaque arme possède **1 passif propre**.
+- Les **auto-attaques** sont communes à toute la catégorie.
+- Deux armes d'une même catégorie partagent donc le même socle, mais leur ultime et leur passif les rendent distinctes.
+
+### A.2 Capacités communes par catégorie
+
+| Catégorie | Capacité commune 1 | Capacité commune 2 | Auto-attaque |
+|---|---|---|---|
+| Épées | Estocade | Garde tournoyante | Enchaînement de taille |
+| Haches | Abattage | Balayage brisant | Taillade lourde |
+| Lances | Charge perforante | Pointe vive | Estoc répété |
+| Dagues | Dérobade | Lacération | Entailles rapides |
+| Arcs | Tir posé | Pluie de flèches | Décoche continue |
+| Arbalètes | Carreau ancré | Recul maîtrisé | Tir de suppression |
+| Bâtons de feu | Boule ardente | Souffle braisé | Étincelles |
+| Bâtons de givre | Éclat gelé | Champ de rime | Gel progressif |
+| Bâtons de lumière | Rayon sacré | Bouclier d'aube | Lueur continue |
+| Bâtons damnés | Drain d'âme | Malédiction | Murmure corrompu |
+| Masses | Choc sonore | Frappe écrasante | Martèlement |
+| Fléaux | Fouet enchaîné | Entrave | Moulinet |
+
+### A.3 Armes par catégorie
+
+Convention d'identifiant : `PRÉFIXE-NN` (par exemple `EPE-01`). Les noms sont originaux et suivent le même principe que les noms d'Albion Online : un type de base évident, suivi d'un nom unique qui évoque une origine, un lieu ou un mythe. Le ton, lui, reste propre à ton univers.
+
+#### Épées (26)
+
+| ID | Nom |
+|---|---|
+| EPE-01 | Serment de Brume |
+| EPE-02 | Croc du Veilleur |
+| EPE-03 | Lame de Sel |
+| EPE-04 | Faucheuse d'Aube |
+| EPE-05 | Mémoire d'Acier |
+| EPE-06 | Glaive du Passeur |
+| EPE-07 | Trancheuse Blême |
+| EPE-08 | Verdict |
+| EPE-09 | Lame Sans Écho |
+| EPE-10 | Couperet Royal |
+| EPE-11 | Sabre des Cendres |
+| EPE-12 | Dernier Jour |
+| EPE-13 | Fil de Corbeau |
+| EPE-14 | Rayon d'Argent |
+| EPE-15 | Ombre Tranchante |
+| EPE-16 | Gardienne de Pierre |
+| EPE-17 | Éclat Brisé |
+| EPE-18 | Porte-Chagrin |
+| EPE-19 | Lame de l'Horloger |
+| EPE-20 | Sceau de Fer |
+| EPE-21 | Pleureuse |
+| EPE-22 | Silence d'Acier |
+| EPE-23 | Lame du Pèlerin |
+| EPE-24 | Croix de Bronze |
+| EPE-25 | Vigile Tranchant |
+| EPE-26 | Veuve de Lame |
+
+#### Haches (26)
+
+| ID | Nom |
+|---|---|
+| HAC-01 | Fendoir des Marais |
+| HAC-02 | Cognée du Bûcheron Gris |
+| HAC-03 | Mordeuse de Chêne |
+| HAC-04 | Tranche-Lune |
+| HAC-05 | Marteau du Col Noir |
+| HAC-06 | Ravageuse |
+| HAC-07 | Fer de Lune Rompue |
+| HAC-08 | Croc des Forges Basses |
+| HAC-09 | Faucheur de Racines |
+| HAC-10 | Hachoir Funèbre |
+| HAC-11 | Coupe-Gorge du Nord |
+| HAC-12 | Brise-Tempête |
+| HAC-13 | Ébréchure |
+| HAC-14 | Sceau de Charbon |
+| HAC-15 | Tonnerre du Col |
+| HAC-16 | Griffe de Fer |
+| HAC-17 | Hache du Pèlerin |
+| HAC-18 | Dent de Loup |
+| HAC-19 | Fendeur de Brumes |
+| HAC-20 | Hachette des Gouffres |
+| HAC-21 | Éclat de Mine |
+| HAC-22 | Fracasse-Crâne |
+| HAC-23 | Mâchoire d'Ours |
+| HAC-24 | Tombe de Chêne |
+| HAC-25 | Hache de la Veuve Rouge |
+| HAC-26 | Gueule de Taïga |
+
+#### Lances (26)
+
+| ID | Nom |
+|---|---|
+| LAN-01 | Pique de l'Aube Noire |
+| LAN-02 | Harpon des Mers Mortes |
+| LAN-03 | Épieu du Chasseur d'Ombre |
+| LAN-04 | Lance Sentinelle |
+| LAN-05 | Javeline du Vent |
+| LAN-06 | Trident de Cendre |
+| LAN-07 | Hallebarde du Gardien Vert |
+| LAN-08 | Croc-Bleu |
+| LAN-09 | Lance du Pèlerin Ailé |
+| LAN-10 | Flèche de Fer |
+| LAN-11 | Épieu Dentelé |
+| LAN-12 | Sceptre-Pique |
+| LAN-13 | Serre d'Aigle |
+| LAN-14 | Corbeau Perçant |
+| LAN-15 | Aiguille des Glaces |
+| LAN-16 | Lance du Fossoyeur |
+| LAN-17 | Pique de Vigie |
+| LAN-18 | Vrille de Tempête |
+| LAN-19 | Lance Fendue |
+| LAN-20 | Ronce Rouge |
+| LAN-21 | Estoc de Brume |
+| LAN-22 | Traverse Sanglante |
+| LAN-23 | Crocs de Bête |
+| LAN-24 | Éperon des Plaines |
+| LAN-25 | Lance du Dernier Rempart |
+| LAN-26 | Chant de la Pointe |
+
+#### Dagues (26)
+
+| ID | Nom |
+|---|---|
+| DAG-01 | Stylet de Veuve |
+| DAG-02 | Mord-Silence |
+| DAG-03 | Jumelles du Chat |
+| DAG-04 | Crochet de Nuit |
+| DAG-05 | Sourire de Rasoir |
+| DAG-06 | Pointe de Verre |
+| DAG-07 | Griffe d'Ombre |
+| DAG-08 | Épine Noire |
+| DAG-09 | Coupure Fine |
+| DAG-10 | Lame du Marchand Aveugle |
+| DAG-11 | Murmure |
+| DAG-12 | Pénitent |
+| DAG-13 | Morsure d'Argent |
+| DAG-14 | Faux-Croissant |
+| DAG-15 | Lèche-Lame |
+| DAG-16 | Éclat de Minuit |
+| DAG-17 | Corne Acide |
+| DAG-18 | Dent de Serpent |
+| DAG-19 | Tranche-Veine |
+| DAG-20 | Clou de Fer |
+| DAG-21 | Serrure Brisée |
+| DAG-22 | Passe-Lame |
+| DAG-23 | Ronce d'Ardoise |
+| DAG-24 | Fil d'Araignée |
+| DAG-25 | Silence des Rues |
+| DAG-26 | Lame du Coupe-Bourse |
+
+#### Arcs (26)
+
+| ID | Nom |
+|---|---|
+| ARC-01 | Veilleur des Cimes |
+| ARC-02 | Chant de Corde |
+| ARC-03 | Arc-Ronceux |
+| ARC-04 | Souffle de Faucon |
+| ARC-05 | Forêt Morte |
+| ARC-06 | Flèche-Lune |
+| ARC-07 | Braconnier |
+| ARC-08 | Viperine |
+| ARC-09 | Ébène Blanche |
+| ARC-10 | Arc-Ciel Brisé |
+| ARC-11 | Murmure d'If |
+| ARC-12 | Longue Veille |
+| ARC-13 | Reine Sylve |
+| ARC-14 | Plume de Corbeau |
+| ARC-15 | Corne de Cerf |
+| ARC-16 | Trappeur |
+| ARC-17 | Respiration du Vent |
+| ARC-18 | Vipère Dorée |
+| ARC-19 | Frêne Noir |
+| ARC-20 | Sentinelle des Ravines |
+| ARC-21 | Éclat d'If |
+| ARC-22 | Cantique |
+| ARC-23 | Sylvain |
+| ARC-24 | Serment de Cordes |
+| ARC-25 | Hurleur |
+| ARC-26 | Arc des Brumes Basses |
+
+#### Arbalètes (26)
+
+| ID | Nom |
+|---|---|
+| ARB-01 | Verrou de Fer |
+| ARB-02 | Gueule de Hérisson |
+| ARB-03 | Carreau Sanglant |
+| ARB-04 | Geôlier |
+| ARB-05 | Aiguille Lourde |
+| ARB-06 | Piège à Tonnerre |
+| ARB-07 | Dame de Verre |
+| ARB-08 | Bouche-Fer |
+| ARB-09 | Tonnerre Muet |
+| ARB-10 | Rempart |
+| ARB-11 | Marteau de Carreau |
+| ARB-12 | Clé des Murailles |
+| ARB-13 | Rouage Cassé |
+| ARB-14 | Pointe Blême |
+| ARB-15 | Complainte d'Acier |
+| ARB-16 | Carreau d'Obsidienne |
+| ARB-17 | Chasse-Tonnerre |
+| ARB-18 | Sentinelle de Fer |
+| ARB-19 | Ferrure |
+| ARB-20 | Crochet du Gibet |
+| ARB-21 | Dernier Mot |
+| ARB-22 | Répétition des Mines |
+| ARB-23 | Gardien d'Acier |
+| ARB-24 | Bouche de Forge |
+| ARB-25 | Murmure de Plomb |
+| ARB-26 | Rempart Nord |
+
+#### Bâtons de feu (26)
+
+| ID | Nom |
+|---|---|
+| BFE-01 | Braise Éternelle |
+| BFE-02 | Sceptre du Brasier |
+| BFE-03 | Flambeau du Pèlerin |
+| BFE-04 | Crépitement |
+| BFE-05 | Cendre Rougeoyante |
+| BFE-06 | Volcan Ancien |
+| BFE-07 | Souffle de Forge |
+| BFE-08 | Lueur Carmin |
+| BFE-09 | Ardeur Muette |
+| BFE-10 | Fournaise Sainte |
+| BFE-11 | Étincelle Première |
+| BFE-12 | Brûle-Lune |
+| BFE-13 | Aurore Rouge |
+| BFE-14 | Pyre du Veilleur |
+| BFE-15 | Griffe de Braise |
+| BFE-16 | Chandelle du Deuil |
+| BFE-17 | Vipère de Feu |
+| BFE-18 | Brasero Errant |
+| BFE-19 | Cœur de Magma |
+| BFE-20 | Torchère Sanglante |
+| BFE-21 | Salamandre |
+| BFE-22 | Chant du Brasier |
+| BFE-23 | Lueur d'Argile |
+| BFE-24 | Tisonnier Royal |
+| BFE-25 | Halo Ardent |
+| BFE-26 | Pyromane Silencieux |
+
+#### Bâtons de givre (26)
+
+| ID | Nom |
+|---|---|
+| BGI-01 | Hiver Silencieux |
+| BGI-02 | Givre-Sépulture |
+| BGI-03 | Sceptre de Glace Noire |
+| BGI-04 | Cristal du Nord |
+| BGI-05 | Aiguille Gelée |
+| BGI-06 | Brume Blanche |
+| BGI-07 | Couronne de Neige |
+| BGI-08 | Éclat Gelé |
+| BGI-09 | Sentence de Givre |
+| BGI-10 | Dernier Hiver |
+| BGI-11 | Gel des Anciens |
+| BGI-12 | Stalactite |
+| BGI-13 | Congère |
+| BGI-14 | Brise-Glace |
+| BGI-15 | Souffle Polaire |
+| BGI-16 | Cloche de Givre |
+| BGI-17 | Reliquaire Gelé |
+| BGI-18 | Fracas Blanc |
+| BGI-19 | Verglas |
+| BGI-20 | Cristal Dormant |
+| BGI-21 | Frimas du Passeur |
+| BGI-22 | Griffe de Givre |
+| BGI-23 | Tombe de Neige |
+| BGI-24 | Rime Éternelle |
+| BGI-25 | Silence Blanc |
+| BGI-26 | Pointe de Gel |
+
+#### Bâtons de lumière (26)
+
+| ID | Nom |
+|---|---|
+| BLU-01 | Sceptre d'Aube |
+| BLU-02 | Aurore Sacrée |
+| BLU-03 | Veilleur Radieux |
+| BLU-04 | Phare du Pèlerin |
+| BLU-05 | Chant de Lumière |
+| BLU-06 | Ostensoir |
+| BLU-07 | Lumière Première |
+| BLU-08 | Flamme Blanche |
+| BLU-09 | Reliquaire Solaire |
+| BLU-10 | Sceptre du Juste |
+| BLU-11 | Halo de Verre |
+| BLU-12 | Lueur d'Ange |
+| BLU-13 | Étoile Tombée |
+| BLU-14 | Cierge d'Or |
+| BLU-15 | Tocsin d'Or |
+| BLU-16 | Requiem Lumineux |
+| BLU-17 | Pureté Brisée |
+| BLU-18 | Rayon Sacré |
+| BLU-19 | Sentinelle d'Azur |
+| BLU-20 | Auréole |
+| BLU-21 | Clarté du Matin |
+| BLU-22 | Bénédiction Brûlée |
+| BLU-23 | Lanterne du Culte |
+| BLU-24 | Voix de l'Aube |
+| BLU-25 | Croix Lumineuse |
+| BLU-26 | Aube Dorée |
+
+#### Bâtons damnés (26)
+
+| ID | Nom |
+|---|---|
+| BDA-01 | Bâton Maudit |
+| BDA-02 | Sceptre des Âmes Perdues |
+| BDA-03 | Murmure Noir |
+| BDA-04 | Reliquaire Damné |
+| BDA-05 | Crâne-Sceptre |
+| BDA-06 | Chant du Gouffre |
+| BDA-07 | Cierge Noir |
+| BDA-08 | Pacte Sanglant |
+| BDA-09 | Sanctuaire Rompu |
+| BDA-10 | Lueur Infernale |
+| BDA-11 | Griffe du Démon Muet |
+| BDA-12 | Bâton des Suppliants |
+| BDA-13 | Liturgie Noire |
+| BDA-14 | Ossuaire |
+| BDA-15 | Serment Damné |
+| BDA-16 | Sceptre du Chaos |
+| BDA-17 | Vigile Noire |
+| BDA-18 | Éclipse Vive |
+| BDA-19 | Âme Captive |
+| BDA-20 | Bouche de Charogne |
+| BDA-21 | Litanie Morte |
+| BDA-22 | Brûlure d'Âme |
+| BDA-23 | Sceptre d'Os |
+| BDA-24 | Vent Funèbre |
+| BDA-25 | Fer Damné |
+| BDA-26 | Stèle Noire |
+
+#### Masses (26)
+
+| ID | Nom |
+|---|---|
+| MAS-01 | Marteau du Juge |
+| MAS-02 | Frappe-Ciel |
+| MAS-03 | Ermite |
+| MAS-04 | Écraseur des Plaines |
+| MAS-05 | Brise-Os |
+| MAS-06 | Maillet de Pierre |
+| MAS-07 | Massue Sainte |
+| MAS-08 | Fléau des Carrières |
+| MAS-09 | Tonnerre de Fer |
+| MAS-10 | Marteau de Croyance |
+| MAS-11 | Pilon de Forge |
+| MAS-12 | Boulet Royal |
+| MAS-13 | Briseur de Tombes |
+| MAS-14 | Crâne de Plomb |
+| MAS-15 | Coup de Gong |
+| MAS-16 | Forgeron Gris |
+| MAS-17 | Concorde |
+| MAS-18 | Pierre Tombale |
+| MAS-19 | Bourrasque de Fer |
+| MAS-20 | Gardien Massif |
+| MAS-21 | Marteau Cloche |
+| MAS-22 | Chute Lourde |
+| MAS-23 | Brisure |
+| MAS-24 | Verdict Lourd |
+| MAS-25 | Haute Justice |
+| MAS-26 | Écho de Plomb |
+
+#### Fléaux (26)
+
+| ID | Nom |
+|---|---|
+| FLE-01 | Fléau des Veuves |
+| FLE-02 | Chaîne Vive |
+| FLE-03 | Fouet du Bagne |
+| FLE-04 | Serpent d'Acier |
+| FLE-05 | Mors de Chaîne |
+| FLE-06 | Ronce Mécanique |
+| FLE-07 | Sarment |
+| FLE-08 | Lierre de Fer |
+| FLE-09 | Chapelet de Fer |
+| FLE-10 | Fouet des Mines |
+| FLE-11 | Traîne-Vent |
+| FLE-12 | Crochet Errant |
+| FLE-13 | Marionnette |
+| FLE-14 | Griffe Enchaînée |
+| FLE-15 | Serpent des Marais |
+| FLE-16 | Liens du Juge |
+| FLE-17 | Harnais |
+| FLE-18 | Fléau du Pénitent |
+| FLE-19 | Tresse Sanglante |
+| FLE-20 | Chaîne du Tocsin |
+| FLE-21 | Fouet de Cuir Noir |
+| FLE-22 | Nœud Coulant |
+| FLE-23 | Ferraille |
+| FLE-24 | Chant de Chaîne |
+| FLE-25 | Queue de Scorpion |
+| FLE-26 | Épine Traînante |
+
+*Total : 312 armes réparties en 12 catégories. Armures, accessoires, outils et montures seront repris sur le même principe, sans tiers, dans une étape ultérieure.*
+
+---
+
+## Annexe B : armures, capacités et passifs
+
+Règle : chaque pièce d'armure a **une capacité propre** (avec cooldown) et **un passif propre**. Aucune capacité ni aucun passif ne se répète d'une pièce à l'autre, même au sein d'une même matière et d'un même emplacement. Cela permet de composer des builds et des équipements très variés. Comme pour les armes, il n'y a pas de tiers : la différence entre deux pièces tient au niveau et à la rareté.
+
+Convention d'identifiant : `MATIÈRE-EMPLACEMENT-NN` (ex. `PLQ-CAS-03`).
+
+### Tissu : Casque (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| TIS-CAS-01 | Capuche de Cendre | Voile d'Oubli | Veille Nocturne |
+| TIS-CAS-02 | Bandeau du Scribe | Écho Mental | Lecture des Runes |
+| TIS-CAS-03 | Coiffe de Brume | Pas de Brouillard | Respiration Sylvestre |
+| TIS-CAS-04 | Hennin Perlé | Mirage Blanc | Éclat Perlé |
+| TIS-CAS-05 | Capuche des Veilleurs | Signal Lointain | Ouïe Attentive |
+| TIS-CAS-06 | Couronne d'Ortie | Ronces Protectrices | Piqûre Persistante |
+| TIS-CAS-07 | Turban de Sable | Tempête de Poussière | Peau de Désert |
+| TIS-CAS-08 | Cagoule du Cendrier | Nuée Grise | Dernière Braise |
+| TIS-CAS-09 | Diadème Lunaire | Clair de Lune | Marée Nocturne |
+| TIS-CAS-10 | Béguin Cousu | Fil Protecteur | Points de Sûreté |
+| TIS-CAS-11 | Coiffe de l'Astronome | Carte Stellaire | Constellation Fidèle |
+| TIS-CAS-12 | Capuche Lichen | Croissance Rapide | Mousse Régénérante |
+
+### Tissu : Plastron (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| TIS-PLA-01 | Robe du Sablier | Temps Suspendu | Mémoire des Heures |
+| TIS-PLA-02 | Tunique des Cendres Vives | Brasier Intime | Chaleur Persistante |
+| TIS-PLA-03 | Robe Brodée de Rivière | Courant Doux | Fluidité Brodée |
+| TIS-PLA-04 | Manteau du Passeur d'Eau | Vague Retenue | Reflux Protecteur |
+| TIS-PLA-05 | Robe du Gardien des Sceaux | Sceau Protecteur | Marque Inviolée |
+| TIS-PLA-06 | Surplis de Givre Doux | Gel Léger | Vêtement de Neige |
+| TIS-PLA-07 | Robe d'Orage Cousu | Éclair Tissé | Charge Statique |
+| TIS-PLA-08 | Tunique du Scribe Aveugle | Lecture Muette | Savoir Intime |
+| TIS-PLA-09 | Robe de Lierre Vivant | Enlacement | Feuillage Mobile |
+| TIS-PLA-10 | Manteau de Veilleuse | Halo Sombre | Ombre Douce |
+| TIS-PLA-11 | Robe des Lamentations | Complainte | Écho Funèbre |
+| TIS-PLA-12 | Robe de l'Écho Lointain | Voix Répétée | Résonance |
+
+### Tissu : Bottes (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| TIS-BOT-01 | Sandales des Vents Calmes | Pas du Zéphyr | Légèreté Constante |
+| TIS-BOT-02 | Chaussons de Fumée | Pas Silencieux | Trace Floue |
+| TIS-BOT-03 | Sandales Tressées de Lin | Course Tissée | Pieds Légers |
+| TIS-BOT-04 | Bottines de Sable Fin | Glissade Dunaire | Sol Mouvant |
+| TIS-BOT-05 | Chaussons des Hérauts | Message Rapide | Pas de Messager |
+| TIS-BOT-06 | Sandales de la Dernière Route | Chemin Court | Fatigue Éloignée |
+| TIS-BOT-07 | Bottes de Coton Ciré | Flaque Traîtresse | Imperméable |
+| TIS-BOT-08 | Sandales du Passeur de Nuit | Ombre Mouvante | Sentier Nocturne |
+| TIS-BOT-09 | Chaussons de Brume Basse | Pas Flottant | Lévitation Légère |
+| TIS-BOT-10 | Sandales à Anneaux | Rebond Sourd | Ressort Discret |
+| TIS-BOT-11 | Chaussons du Dernier Fil | Fil Tendu | Trame Invisible |
+| TIS-BOT-12 | Bottines de Lichen | Racine Ancrée | Sol Accueillant |
+
+### Cuir : Casque (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| CUI-CAS-01 | Coiffe du Chasseur d'Orme | Piste Marquée | Œil du Traqueur |
+| CUI-CAS-02 | Capuche Tannée | Repli Furtif | Peau Dure |
+| CUI-CAS-03 | Masque de Renard | Feinte Rusée | Flair Vulpin |
+| CUI-CAS-04 | Serre-Tête de Peau de Loup | Hurlement Coupé | Meute Intérieure |
+| CUI-CAS-05 | Cagoule de Lande | Vent Contraire | Odeur de Terre |
+| CUI-CAS-06 | Bonnet du Mineur Errant | Veine Révélée | Lampe Frontale |
+| CUI-CAS-07 | Coiffe de Corne Polie | Charge Cornue | Crâne Dur |
+| CUI-CAS-08 | Capuche de Passe-Tranchée | Glissade Discrète | Angle Mort |
+| CUI-CAS-09 | Diadème de Cuir Tressé | Serre Vive | Tresse Résistante |
+| CUI-CAS-10 | Coiffe de Cerf Blanc | Bond de Cervidé | Ramure Sensible |
+| CUI-CAS-11 | Capuche de l'Écorcheur | Dépouille Rapide | Cuir Frais |
+| CUI-CAS-12 | Bandeau de Ronce Tannée | Épines Tannées | Piquant Permanent |
+
+### Cuir : Plastron (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| CUI-PLA-01 | Veste du Tanneur Gris | Peau Huilée | Cuir Assoupli |
+| CUI-PLA-02 | Cuirasse Souple de Sanglier | Charge Hérissée | Soies Réactives |
+| CUI-PLA-03 | Veste de Trappeur | Piège Léger | Nœud Sûr |
+| CUI-PLA-04 | Haubert de Peau de Loup | Morsure Retenue | Pelage Dense |
+| CUI-PLA-05 | Veste de Sentinelle des Crêtes | Vigie Haute | Vue Lointaine |
+| CUI-PLA-06 | Brigandine de Cuir Bouilli | Renfort Bouilli | Rigidité Moulée |
+| CUI-PLA-07 | Veste de Cavalier | Élan Ferme | Assise Solide |
+| CUI-PLA-08 | Tunique de la Fièvre Verte | Venin Doux | Sève Régénérante |
+| CUI-PLA-09 | Veste de Fourreur | Manteau d'Hiver | Fourrure Chaude |
+| CUI-PLA-10 | Cuirasse de Lanière | Corde Tissée | Lien Réparateur |
+| CUI-PLA-11 | Veste du Sacrifice Mort | Pacte de Cuir | Blessure Partagée |
+| CUI-PLA-12 | Veste d'Éclaireur | Repérage | Itinéraire Connu |
+
+### Cuir : Bottes (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| CUI-BOT-01 | Bottines de Piste | Trace Effacée | Empreinte Muette |
+| CUI-BOT-02 | Bottes de Crapaud Tanné | Saut Trapu | Pied Ventouse |
+| CUI-BOT-03 | Bottines de Garenne | Bond Lapin | Terrier Mouvant |
+| CUI-BOT-04 | Bottes du Rôdeur de Berges | Eau Traversée | Boue Amie |
+| CUI-BOT-05 | Bottines de Foulée Longue | Endurance Lente | Souffle Long |
+| CUI-BOT-06 | Bottines à Clous | Crampon Mordant | Adhérence |
+| CUI-BOT-07 | Bottes du Passe-Col | Pente Sûre | Équilibre Montagnard |
+| CUI-BOT-08 | Bottines de Glissade | Dérapage Contrôlé | Freinage |
+| CUI-BOT-09 | Bottes de Peau de Serpent | Ondulation | Démarche Glissante |
+| CUI-BOT-10 | Bottines du Coursier | Galop Court | Foulée Sèche |
+| CUI-BOT-11 | Bottines de Ronce Fauve | Épines au Pas | Piège Pieds |
+| CUI-BOT-12 | Bottines de Veille Nordique | Neige Serrée | Pas Sûrs |
+
+### Plaque : Casque (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| PLQ-CAS-01 | Heaume de la Garde Rouge | Charge Sanglante | Honneur Blessé |
+| PLQ-CAS-02 | Heaume à Visière Close | Silence d'Acier | Souffle Métallique |
+| PLQ-CAS-03 | Heaume du Ferrailleur | Écrasement | Ferraille Vive |
+| PLQ-CAS-04 | Casque du Chevalier Veuf | Deuil Protecteur | Voile Noir |
+| PLQ-CAS-05 | Heaume Fendu | Éclat Retourné | Clair-Voie |
+| PLQ-CAS-06 | Heaume de la Tour Noire | Forteresse | Mur de Métal |
+| PLQ-CAS-07 | Casque du Héraut d'Acier | Proclamation | Écho Métallique |
+| PLQ-CAS-08 | Heaume à Cimier | Plume Dressée | Présence Imposante |
+| PLQ-CAS-09 | Casque de Bronze Patiné | Patience Métallique | Oxydation Lente |
+| PLQ-CAS-10 | Heaume du Pénitent de Fer | Pénitence | Supplice Partagé |
+| PLQ-CAS-11 | Heaume d'Aurore Acier | Lever du Jour | Lumière Réfléchie |
+| PLQ-CAS-12 | Casque de l'Écuyer Sans Nom | Anonymat | Armure Discrète |
+
+### Plaque : Plastron (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| PLQ-PLA-01 | Cuirasse du Rempart | Mur de Fer | Ancrage Lourd |
+| PLQ-PLA-02 | Plastron de l'Armurier | Réparation Hâtive | Forge Portative |
+| PLQ-PLA-03 | Cuirasse à Plaques Lisses | Ricochet | Surface Glissante |
+| PLQ-PLA-04 | Plastron de Guerre Rouillé | Fureur Ancienne | Rouille Vengeresse |
+| PLQ-PLA-05 | Cuirasse du Protecteur | Bouclier Humain | Garde Dévouée |
+| PLQ-PLA-06 | Haubergeon de Plaques | Mailles Mobiles | Réactivité Métallique |
+| PLQ-PLA-07 | Cuirasse de Pierre Forgée | Roc Vivant | Résistance Minérale |
+| PLQ-PLA-08 | Plastron du Capitaine | Commandement | Solidarité Armée |
+| PLQ-PLA-09 | Cuirasse Émaillée | Reflet Trompeur | Lustre Aveuglant |
+| PLQ-PLA-10 | Plastron de la Forteresse Morte | Serment Figé | Immobilité Forcée |
+| PLQ-PLA-11 | Cuirasse Ciselée | Gravure Sacrée | Motif Protecteur |
+| PLQ-PLA-12 | Plastron de l'Ancien Cortège | Procession | Marche Lourde |
+
+### Plaque : Bottes (12)
+
+| ID | Nom | Capacité | Passif |
+|---|---|---|---|
+| PLQ-BOT-01 | Solerets du Piquier | Pas en Ligne | Assise Ferme |
+| PLQ-BOT-02 | Solerets de Fer Noir | Piétinement | Empreinte Lourde |
+| PLQ-BOT-03 | Sabatons Articulés | Mouvement Précis | Articulation Souple |
+| PLQ-BOT-04 | Solerets du Gardien Sourd | Sol Tremblant | Écho Sourd |
+| PLQ-BOT-05 | Bottes de Plaques Bouclées | Verrou de Pied | Ancrage Sûr |
+| PLQ-BOT-06 | Solerets de la Croisade | Marche Sainte | Avancée Inflexible |
+| PLQ-BOT-07 | Sabatons du Chevalier Errant | Galop Métallique | Virée Mécanique |
+| PLQ-BOT-08 | Solerets Ferrés | Crampons de Fer | Pas Adhérent |
+| PLQ-BOT-09 | Sabatons Lourds | Choc du Talon | Anti-Renversement |
+| PLQ-BOT-10 | Solerets du Mineur Blindé | Terre Frappée | Dalle Mouvante |
+| PLQ-BOT-11 | Bottes de Fer Rivetées | Rivetage | Solidité Renforcée |
+| PLQ-BOT-12 | Sabatons de Marbre Noir | Pierre Tombale | Sol Figé |
+
+*Total : 108 pièces d'armure, avec 108 capacités et 108 passifs uniques.*
+
+
+---
+
+## Annexe C : outils, plugins et connecteurs
+
+Liste établie à partir des pratiques publiées par la communauté Roblox et des documents officiels. Règle absolue : uniquement des outils gratuits. Chaque outil est à vérifier avant installation (licence, version, source officielle).
+
+### C.1 Outils à installer
+
+| Outil | Rôle | Gratuit ? | Source | Méthode d'installation | Action humaine requise ? |
+|---|---|---|---|---|---|
+| Roblox Studio | Éditeur du jeu | Gratuit | create.roblox.com | Installeur officiel | Oui, connexion au compte Roblox |
+| Serveur MCP Studio (intégré) | Pilotage de Studio par Claude | Gratuit | Documentation Roblox (MCP) | Assistant > Manage MCP Servers, puis connexion du client MCP | Oui, activation dans l'interface Studio si non automatisable |
+| Rokit | Gestionnaire de versions des outils, un fichier rokit.toml par projet | Gratuit, open source | github.com/rojo-rbx/rokit | Installeur officiel | Non |
+| Rojo | Synchronisation fichiers ↔ Studio | Gratuit, open source | github.com/rojo-rbx/rojo | Via Rokit, puis installation du plugin Rojo dans Studio | Non |
+| Wally | Gestionnaire de paquets Luau | Gratuit, open source | github.com/UpliftGames/wally | Via Rokit | Non |
+| Selene | Linter Luau | Gratuit, open source | github.com/Kampfkarren/selene | Via Rokit | Non |
+| StyLua | Formatteur Luau | Gratuit, open source | github.com/JohnnyMorganz/StyLua | Via Rokit | Non |
+| Luau LSP | Autocomplétion et typage Luau | Gratuit, open source | github.com/JohnnyMorganz/luau-lsp | Extension VS Code | Non |
+| Lune | Runtime Luau hors Studio, scripts et tests | Gratuit, open source | github.com/lune-org/lune | Via Rokit | Non |
+| TestEZ | Tests unitaires de la logique pure | Gratuit, licence à vérifier | Dépôt Roblox TestEZ | Via Wally | Non |
+| ProfileStore | Sauvegarde joueur, verrouillage de session, anti-duplication | Gratuit, Apache-2.0 | github.com/MadStudioRoblox/ProfileStore | Via Wally ou module fourni | Non |
+| VFX Editor | Création de VFX dans Studio | Gratuit via GitHub (version Marketplace à 4,99 $ à éviter) | github.com/VirtualButFake/vfx-editor | Release ou build depuis GitHub | Non |
+| Effect Designer Suite | Création de VFX, bibliothèque de textures | Gratuit, open source | Fil DevForum Effect Designer Suite | Téléchargement du plugin | Non (vérifier l'installation depuis le dépôt) |
+| Blender | Modélisation 3D, animations d'objets | Gratuit, open source | blender.org | Installeur officiel | Non |
+| Krita | Textures, icônes, illustrations d'interface | Gratuit, open source | krita.org | Installeur officiel | Non |
+| Git et GitHub CLI (gh) | Versionnage et publication | Gratuit | git-scm.com ; cli.github.com | Installeurs officiels | Oui, connexion au compte GitHub (gh auth login) |
+| VS Code | Éditeur de code | Gratuit | code.visualstudio.com | Installeur officiel | Non |
+| Python 3 + numpy + matplotlib | Simulations de taux et de courbes | Gratuit, open source | python.org ; pip | Installeur officiel puis pip | Non |
+| Node.js LTS | Outils MCP et scripts éventuels | Gratuit | nodejs.org | Installeur officiel | Non |
+
+### C.2 Outils écartés (payants ou non vérifiés)
+
+| Outil | Raison |
+|---|---|
+| Forge GUI | Introuvable sous ce nom dans les sources consultées. Le plugin le plus proche en SFX et VFX est VFX Forge, payant (16,67 $). Exclu. À confirmer par le créateur si un autre outil est visé. |
+| VFX Forge | Payant (16,67 $ sur itch.io). Exclu. |
+| Moon Animator 2 | Payant (29,99 $ sur le Creator Store). Exclu. Les « versions gratuites » trouvées sur des sites tiers ne sont pas à installer (risque de malware et de droits). |
+| Glitchless | Gratuité non vérifiée. Exclu tant que la gratuité n'est pas confirmée. |
+| Plugins d'addons VFX payants (Sine VFX, Beziers, VFX Suite) | Payants d'après les pages consultées. Exclus. |
+
+### C.3 À évaluer avant installation
+
+- Fusion, Knit, Janitor, Trove, Promise, Matter, Iris : bibliothèques populaires pour UI, architecture et ECS. Vérifier la licence (MIT ou équivalent) avant installation.
+- Sonniss GameAudioGDC et Freesound : banques de SFX. Vérifier la licence de chaque fichier avant usage commercial.
+- Figma (formule gratuite) : maquettes d'interface. Vérifier les limites de la formule gratuite.
+

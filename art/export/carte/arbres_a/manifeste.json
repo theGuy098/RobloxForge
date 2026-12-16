@@ -1,0 +1,963 @@
+{
+ "domaine": "arbres_a",
+ "unite": "1 unité = 1 stud, pied en (0,0,0) ; taille = [étendue x, étendue y, hauteur] (axes Blender, Z haut ; GLB : Y haut)",
+ "pieces": {
+  "Trunk": "bois : tronc, branches, racines, nœuds d'écorce",
+  "Foliage_A": "feuillage sombre (dessous, cœurs)",
+  "Foliage_B": "feuillage clair (dessus)",
+  "Accent": "fleurs, noix, samares, chandelles, champignons"
+ },
+ "modeles": [
+  {
+   "nom": "Arbre_frene_01",
+   "fichier": "Arbre_frene_01.glb",
+   "lod_fichier": "Arbre_frene_01_LOD1.glb",
+   "espece": "frene",
+   "graine": 1,
+   "triangles": {
+    "total": 14620,
+    "Trunk": 3538,
+    "Foliage_A": 5234,
+    "Foliage_B": 5760,
+    "Accent": 88
+   },
+   "triangles_lod1": {
+    "total": 4316,
+    "Trunk": 1066,
+    "Foliage_A": 2090,
+    "Foliage_B": 1140,
+    "Accent": 20
+   },
+   "taille": [
+    18.0,
+    19.22,
+    29.23
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     156,
+     146,
+     130
+    ],
+    "Foliage_A": [
+     76,
+     134,
+     54
+    ],
+    "Foliage_B": [
+     150,
+     196,
+     72
+    ],
+    "Accent": [
+     214,
+     196,
+     120
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "vallee_fluviale",
+    "falaises_calcaires"
+   ],
+   "notes": "Haut tronc droit clair à crêtes en losanges, houppier ovale et aéré à feuilles composées, grappes de samares en Accent."
+  },
+  {
+   "nom": "Arbre_frene_02",
+   "fichier": "Arbre_frene_02.glb",
+   "lod_fichier": "Arbre_frene_02_LOD1.glb",
+   "espece": "frene",
+   "graine": 2,
+   "triangles": {
+    "total": 14601,
+    "Trunk": 3367,
+    "Foliage_A": 5602,
+    "Foliage_B": 5560,
+    "Accent": 72
+   },
+   "triangles_lod1": {
+    "total": 4309,
+    "Trunk": 991,
+    "Foliage_A": 2000,
+    "Foliage_B": 1298,
+    "Accent": 20
+   },
+   "taille": [
+    18.32,
+    17.07,
+    27.43
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     156,
+     146,
+     130
+    ],
+    "Foliage_A": [
+     76,
+     134,
+     54
+    ],
+    "Foliage_B": [
+     150,
+     196,
+     72
+    ],
+    "Accent": [
+     214,
+     196,
+     120
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "vallee_fluviale",
+    "falaises_calcaires"
+   ],
+   "notes": "Haut tronc droit clair à crêtes en losanges, houppier ovale et aéré à feuilles composées, grappes de samares en Accent."
+  },
+  {
+   "nom": "Arbre_frene_03",
+   "fichier": "Arbre_frene_03.glb",
+   "lod_fichier": "Arbre_frene_03_LOD1.glb",
+   "espece": "frene",
+   "graine": 3,
+   "triangles": {
+    "total": 14616,
+    "Trunk": 3362,
+    "Foliage_A": 5388,
+    "Foliage_B": 5770,
+    "Accent": 96
+   },
+   "triangles_lod1": {
+    "total": 4318,
+    "Trunk": 1024,
+    "Foliage_A": 1968,
+    "Foliage_B": 1310,
+    "Accent": 16
+   },
+   "taille": [
+    18.85,
+    17.07,
+    28.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     156,
+     146,
+     130
+    ],
+    "Foliage_A": [
+     76,
+     134,
+     54
+    ],
+    "Foliage_B": [
+     150,
+     196,
+     72
+    ],
+    "Accent": [
+     214,
+     196,
+     120
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "vallee_fluviale",
+    "falaises_calcaires"
+   ],
+   "notes": "Haut tronc droit clair à crêtes en losanges, houppier ovale et aéré à feuilles composées, grappes de samares en Accent."
+  },
+  {
+   "nom": "Arbre_marronnier_01",
+   "fichier": "Arbre_marronnier_01.glb",
+   "lod_fichier": "Arbre_marronnier_01_LOD1.glb",
+   "espece": "marronnier",
+   "graine": 1,
+   "triangles": {
+    "total": 13424,
+    "Trunk": 3507,
+    "Foliage_A": 4656,
+    "Foliage_B": 5136,
+    "Accent": 125
+   },
+   "triangles_lod1": {
+    "total": 3970,
+    "Trunk": 948,
+    "Foliage_A": 1880,
+    "Foliage_B": 1090,
+    "Accent": 52
+   },
+   "taille": [
+    22.13,
+    25.07,
+    23.09
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     86,
+     64
+    ],
+    "Foliage_A": [
+     24,
+     98,
+     38
+    ],
+    "Foliage_B": [
+     70,
+     164,
+     48
+    ],
+    "Accent": [
+     250,
+     238,
+     236
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "foret_feuillus"
+   ],
+   "notes": "Pyramide d'étages plats à grandes feuilles palmées, chandelles de fleurs blanches en Accent."
+  },
+  {
+   "nom": "Arbre_marronnier_02",
+   "fichier": "Arbre_marronnier_02.glb",
+   "lod_fichier": "Arbre_marronnier_02_LOD1.glb",
+   "espece": "marronnier",
+   "graine": 2,
+   "triangles": {
+    "total": 13425,
+    "Trunk": 3912,
+    "Foliage_A": 4584,
+    "Foliage_B": 4784,
+    "Accent": 145
+   },
+   "triangles_lod1": {
+    "total": 3968,
+    "Trunk": 1086,
+    "Foliage_A": 1818,
+    "Foliage_B": 1020,
+    "Accent": 44
+   },
+   "taille": [
+    25.51,
+    21.34,
+    23.1
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     86,
+     64
+    ],
+    "Foliage_A": [
+     24,
+     98,
+     38
+    ],
+    "Foliage_B": [
+     70,
+     164,
+     48
+    ],
+    "Accent": [
+     250,
+     238,
+     236
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "foret_feuillus"
+   ],
+   "notes": "Pyramide d'étages plats à grandes feuilles palmées, chandelles de fleurs blanches en Accent."
+  },
+  {
+   "nom": "Arbre_marronnier_03",
+   "fichier": "Arbre_marronnier_03.glb",
+   "lod_fichier": "Arbre_marronnier_03_LOD1.glb",
+   "espece": "marronnier",
+   "graine": 3,
+   "triangles": {
+    "total": 13431,
+    "Trunk": 3417,
+    "Foliage_A": 4440,
+    "Foliage_B": 5464,
+    "Accent": 110
+   },
+   "triangles_lod1": {
+    "total": 3966,
+    "Trunk": 948,
+    "Foliage_A": 1804,
+    "Foliage_B": 1174,
+    "Accent": 40
+   },
+   "taille": [
+    22.44,
+    22.72,
+    19.91
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     86,
+     64
+    ],
+    "Foliage_A": [
+     24,
+     98,
+     38
+    ],
+    "Foliage_B": [
+     70,
+     164,
+     48
+    ],
+    "Accent": [
+     250,
+     238,
+     236
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "foret_feuillus"
+   ],
+   "notes": "Pyramide d'étages plats à grandes feuilles palmées, chandelles de fleurs blanches en Accent."
+  },
+  {
+   "nom": "Arbre_noyer_01",
+   "fichier": "Arbre_noyer_01.glb",
+   "lod_fichier": "Arbre_noyer_01_LOD1.glb",
+   "espece": "noyer",
+   "graine": 1,
+   "triangles": {
+    "total": 14388,
+    "Trunk": 4036,
+    "Foliage_A": 5008,
+    "Foliage_B": 5224,
+    "Accent": 120
+   },
+   "triangles_lod1": {
+    "total": 4247,
+    "Trunk": 1057,
+    "Foliage_A": 2020,
+    "Foliage_B": 1122,
+    "Accent": 48
+   },
+   "taille": [
+    32.99,
+    30.28,
+    24.76
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     88,
+     62
+    ],
+    "Foliage_A": [
+     30,
+     84,
+     30
+    ],
+    "Foliage_B": [
+     110,
+     182,
+     50
+    ],
+    "Accent": [
+     126,
+     138,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "foret_feuillus",
+    "prairie_vallonnee"
+   ],
+   "notes": "Dôme large sur tronc court et trapu, fourche basse en V, écorce sillonnée, noix vertes en Accent."
+  },
+  {
+   "nom": "Arbre_noyer_02",
+   "fichier": "Arbre_noyer_02.glb",
+   "lod_fichier": "Arbre_noyer_02_LOD1.glb",
+   "espece": "noyer",
+   "graine": 2,
+   "triangles": {
+    "total": 14394,
+    "Trunk": 3946,
+    "Foliage_A": 4992,
+    "Foliage_B": 5344,
+    "Accent": 112
+   },
+   "triangles_lod1": {
+    "total": 4253,
+    "Trunk": 1057,
+    "Foliage_A": 1952,
+    "Foliage_B": 1180,
+    "Accent": 64
+   },
+   "taille": [
+    29.01,
+    30.25,
+    22.22
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     88,
+     62
+    ],
+    "Foliage_A": [
+     30,
+     84,
+     30
+    ],
+    "Foliage_B": [
+     110,
+     182,
+     50
+    ],
+    "Accent": [
+     126,
+     138,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "foret_feuillus",
+    "prairie_vallonnee"
+   ],
+   "notes": "Dôme large sur tronc court et trapu, fourche basse en V, écorce sillonnée, noix vertes en Accent."
+  },
+  {
+   "nom": "Arbre_noyer_03",
+   "fichier": "Arbre_noyer_03.glb",
+   "lod_fichier": "Arbre_noyer_03_LOD1.glb",
+   "espece": "noyer",
+   "graine": 3,
+   "triangles": {
+    "total": 14398,
+    "Trunk": 4390,
+    "Foliage_A": 4908,
+    "Foliage_B": 5004,
+    "Accent": 96
+   },
+   "triangles_lod1": {
+    "total": 4257,
+    "Trunk": 1205,
+    "Foliage_A": 1976,
+    "Foliage_B": 1036,
+    "Accent": 40
+   },
+   "taille": [
+    30.53,
+    33.21,
+    22.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     88,
+     62
+    ],
+    "Foliage_A": [
+     30,
+     84,
+     30
+    ],
+    "Foliage_B": [
+     110,
+     182,
+     50
+    ],
+    "Accent": [
+     126,
+     138,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "foret_feuillus",
+    "prairie_vallonnee"
+   ],
+   "notes": "Dôme large sur tronc court et trapu, fourche basse en V, écorce sillonnée, noix vertes en Accent."
+  },
+  {
+   "nom": "Arbre_orme_01",
+   "fichier": "Arbre_orme_01.glb",
+   "lod_fichier": "Arbre_orme_01_LOD1.glb",
+   "espece": "orme",
+   "graine": 1,
+   "triangles": {
+    "total": 13861,
+    "Trunk": 4218,
+    "Foliage_A": 4883,
+    "Foliage_B": 4760
+   },
+   "triangles_lod1": {
+    "total": 4081,
+    "Trunk": 1341,
+    "Foliage_A": 1934,
+    "Foliage_B": 806
+   },
+   "taille": [
+    28.43,
+    32.34,
+    25.67
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     128,
+     98,
+     70
+    ],
+    "Foliage_A": [
+     44,
+     104,
+     28
+    ],
+    "Foliage_B": [
+     140,
+     192,
+     48
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "foret_feuillus",
+    "bocage_agricole"
+   ],
+   "notes": "Silhouette en vase : tronc qui se divise haut en trois maîtres-brins dressés, couronne large en parasol aux bords retombants."
+  },
+  {
+   "nom": "Arbre_orme_02",
+   "fichier": "Arbre_orme_02.glb",
+   "lod_fichier": "Arbre_orme_02_LOD1.glb",
+   "espece": "orme",
+   "graine": 2,
+   "triangles": {
+    "total": 13863,
+    "Trunk": 4102,
+    "Foliage_A": 5086,
+    "Foliage_B": 4675
+   },
+   "triangles_lod1": {
+    "total": 4085,
+    "Trunk": 1299,
+    "Foliage_A": 1938,
+    "Foliage_B": 848
+   },
+   "taille": [
+    29.62,
+    27.01,
+    26.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     128,
+     98,
+     70
+    ],
+    "Foliage_A": [
+     44,
+     104,
+     28
+    ],
+    "Foliage_B": [
+     140,
+     192,
+     48
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "foret_feuillus",
+    "bocage_agricole"
+   ],
+   "notes": "Silhouette en vase : tronc qui se divise haut en trois maîtres-brins dressés, couronne large en parasol aux bords retombants."
+  },
+  {
+   "nom": "Arbre_orme_03",
+   "fichier": "Arbre_orme_03.glb",
+   "lod_fichier": "Arbre_orme_03_LOD1.glb",
+   "espece": "orme",
+   "graine": 3,
+   "triangles": {
+    "total": 13870,
+    "Trunk": 4351,
+    "Foliage_A": 4829,
+    "Foliage_B": 4690
+   },
+   "triangles_lod1": {
+    "total": 4084,
+    "Trunk": 1362,
+    "Foliage_A": 1964,
+    "Foliage_B": 758
+   },
+   "taille": [
+    35.09,
+    32.42,
+    30.09
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     128,
+     98,
+     70
+    ],
+    "Foliage_A": [
+     44,
+     104,
+     28
+    ],
+    "Foliage_B": [
+     140,
+     192,
+     48
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "foret_feuillus",
+    "bocage_agricole"
+   ],
+   "notes": "Silhouette en vase : tronc qui se divise haut en trois maîtres-brins dressés, couronne large en parasol aux bords retombants."
+  },
+  {
+   "nom": "Arbre_poirier_fleurs_01",
+   "fichier": "Arbre_poirier_fleurs_01.glb",
+   "lod_fichier": "Arbre_poirier_fleurs_01_LOD1.glb",
+   "espece": "poirier_fleurs",
+   "graine": 1,
+   "triangles": {
+    "total": 11939,
+    "Trunk": 3045,
+    "Foliage_A": 3928,
+    "Foliage_B": 3894,
+    "Accent": 1072
+   },
+   "triangles_lod1": {
+    "total": 3522,
+    "Trunk": 796,
+    "Foliage_A": 1686,
+    "Foliage_B": 924,
+    "Accent": 116
+   },
+   "taille": [
+    12.23,
+    12.7,
+    13.98
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     88,
+     142,
+     62
+    ],
+    "Foliage_B": [
+     156,
+     204,
+     94
+    ],
+    "Accent": [
+     255,
+     246,
+     250
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "bois_feerique"
+   ],
+   "notes": "Petit arbre fruitier ovale et dressé, tronc sombre noueux, couvert de fleurs blanches à cinq pétales en Accent."
+  },
+  {
+   "nom": "Arbre_poirier_fleurs_02",
+   "fichier": "Arbre_poirier_fleurs_02.glb",
+   "lod_fichier": "Arbre_poirier_fleurs_02_LOD1.glb",
+   "espece": "poirier_fleurs",
+   "graine": 2,
+   "triangles": {
+    "total": 11931,
+    "Trunk": 3659,
+    "Foliage_A": 3848,
+    "Foliage_B": 3496,
+    "Accent": 928
+   },
+   "triangles_lod1": {
+    "total": 3516,
+    "Trunk": 996,
+    "Foliage_A": 1670,
+    "Foliage_B": 734,
+    "Accent": 116
+   },
+   "taille": [
+    15.46,
+    14.5,
+    16.72
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     88,
+     142,
+     62
+    ],
+    "Foliage_B": [
+     156,
+     204,
+     94
+    ],
+    "Accent": [
+     255,
+     246,
+     250
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "bois_feerique"
+   ],
+   "notes": "Petit arbre fruitier ovale et dressé, tronc sombre noueux, couvert de fleurs blanches à cinq pétales en Accent."
+  },
+  {
+   "nom": "Arbre_poirier_fleurs_03",
+   "fichier": "Arbre_poirier_fleurs_03.glb",
+   "lod_fichier": "Arbre_poirier_fleurs_03_LOD1.glb",
+   "espece": "poirier_fleurs",
+   "graine": 3,
+   "triangles": {
+    "total": 11941,
+    "Trunk": 3179,
+    "Foliage_A": 3720,
+    "Foliage_B": 4090,
+    "Accent": 952
+   },
+   "triangles_lod1": {
+    "total": 3520,
+    "Trunk": 898,
+    "Foliage_A": 1544,
+    "Foliage_B": 962,
+    "Accent": 116
+   },
+   "taille": [
+    12.9,
+    12.9,
+    15.38
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     88,
+     142,
+     62
+    ],
+    "Foliage_B": [
+     156,
+     204,
+     94
+    ],
+    "Accent": [
+     255,
+     246,
+     250
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "bois_feerique"
+   ],
+   "notes": "Petit arbre fruitier ovale et dressé, tronc sombre noueux, couvert de fleurs blanches à cinq pétales en Accent."
+  },
+  {
+   "nom": "Arbre_saule_tetard_01",
+   "fichier": "Arbre_saule_tetard_01.glb",
+   "lod_fichier": "Arbre_saule_tetard_01_LOD1.glb",
+   "espece": "saule_tetard",
+   "graine": 1,
+   "triangles": {
+    "total": 13134,
+    "Trunk": 2850,
+    "Foliage_A": 5204,
+    "Foliage_B": 4968,
+    "Accent": 112
+   },
+   "triangles_lod1": {
+    "total": 3873,
+    "Trunk": 795,
+    "Foliage_A": 2068,
+    "Foliage_B": 962,
+    "Accent": 48
+   },
+   "taille": [
+    15.91,
+    16.66,
+    17.93
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     100,
+     140,
+     62
+    ],
+    "Foliage_B": [
+     172,
+     202,
+     96
+    ],
+    "Accent": [
+     232,
+     212,
+     168
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "marais_tempere",
+    "bocage_agricole"
+   ],
+   "notes": "Têtard : tronc court, très épais et creusé, tête en boule d'où jaillit un balai de rejets droits à feuilles lancéolées, champignons-consoles en Accent."
+  },
+  {
+   "nom": "Arbre_saule_tetard_02",
+   "fichier": "Arbre_saule_tetard_02.glb",
+   "lod_fichier": "Arbre_saule_tetard_02_LOD1.glb",
+   "espece": "saule_tetard",
+   "graine": 2,
+   "triangles": {
+    "total": 13123,
+    "Trunk": 3329,
+    "Foliage_A": 5466,
+    "Foliage_B": 4216,
+    "Accent": 112
+   },
+   "triangles_lod1": {
+    "total": 3865,
+    "Trunk": 927,
+    "Foliage_A": 2096,
+    "Foliage_B": 802,
+    "Accent": 40
+   },
+   "taille": [
+    14.88,
+    17.03,
+    18.56
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     100,
+     140,
+     62
+    ],
+    "Foliage_B": [
+     172,
+     202,
+     96
+    ],
+    "Accent": [
+     232,
+     212,
+     168
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "marais_tempere",
+    "bocage_agricole"
+   ],
+   "notes": "Têtard : tronc court, très épais et creusé, tête en boule d'où jaillit un balai de rejets droits à feuilles lancéolées, champignons-consoles en Accent."
+  },
+  {
+   "nom": "Arbre_saule_tetard_03",
+   "fichier": "Arbre_saule_tetard_03.glb",
+   "lod_fichier": "Arbre_saule_tetard_03_LOD1.glb",
+   "espece": "saule_tetard",
+   "graine": 3,
+   "triangles": {
+    "total": 13132,
+    "Trunk": 2996,
+    "Foliage_A": 5564,
+    "Foliage_B": 4484,
+    "Accent": 88
+   },
+   "triangles_lod1": {
+    "total": 3876,
+    "Trunk": 828,
+    "Foliage_A": 2044,
+    "Foliage_B": 972,
+    "Accent": 32
+   },
+   "taille": [
+    15.21,
+    17.8,
+    19.16
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     100,
+     140,
+     62
+    ],
+    "Foliage_B": [
+     172,
+     202,
+     96
+    ],
+    "Accent": [
+     232,
+     212,
+     168
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "marais_tempere",
+    "bocage_agricole"
+   ],
+   "notes": "Têtard : tronc court, très épais et creusé, tête en boule d'où jaillit un balai de rejets droits à feuilles lancéolées, champignons-consoles en Accent."
+  }
+ ]
+}

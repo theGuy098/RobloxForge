@@ -1,0 +1,199 @@
+--!strict
+-- Page Statistiques : niveau et expérience, points disponibles, et pour chaque stat une zone de saisie
+-- (nombre de points à attribuer) et un bouton « Attribuer ». Le serveur décide de tout : une demande
+-- refusée (points insuffisants, plafond de 60 %) n'attribue rien et n'en débite aucun.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ProgressionData = require(Shared.data.ProgressionData)
+local Strings = require(Shared.data.Strings)
+local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
+local State = require(script.Parent.Parent.Parent.controllers.State)
+local PageManager = require(script.Parent.Parent.PageManager)
+local Theme = require(script.Parent.Parent.Theme)
+
+local CharacterPage = {}
+
+local PARCHMENT = Color3.fromRGB(233, 220, 190)
+local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
+local INK = Color3.fromRGB(40, 28, 18)
+local LEATHER = Color3.fromRGB(110, 72, 44)
+local MUTED = Color3.fromRGB(96, 74, 52)
+local GREEN = Color3.fromRGB(88, 128, 70)
+local RED = Color3.fromRGB(150, 40, 30)
+local GOLD = Color3.fromRGB(196, 140, 60)
+
+local message = ""
+local messageIsError = true
+
+-- Demande d'attribution : le message vient du serveur, qui n'a rien changé en cas de refus.
+local function allocate(stat: string, amount: number)
+	local ok, result = RemoteClient.invoke("AllocatePoint", stat, amount)
+	if not ok or result == nil then
+		message = Strings.get("hud_error_generic")
+		messageIsError = true
+	elseif result.ok == false then
+		message = Strings.get("hud_error_" .. tostring(result.reason))
+		messageIsError = true
+	else
+		message = Strings.get("stats_allocated", amount)
+		messageIsError = false
+	end
+	PageManager.refresh()
+end
+
+local function note(parent: Instance, text: string, size: number, color: Color3): TextLabel
+	local label = Theme.label(parent, text, size, color)
+	label.Font = Theme.fonts.body
+	return label
+end
+
+local function card(parent: Instance, order: number): Frame
+	local box = Theme.frame(parent, PARCHMENT_DARK, UDim2.new(1, 0, 0, 0))
+	box.AutomaticSize = Enum.AutomaticSize.Y
+	box.LayoutOrder = order
+	Theme.corner(box, 10)
+	Theme.stroke(box, LEATHER, 2)
+	Theme.padding(box, 12)
+	Theme.listLayout(box, 6)
+	return box
+end
+
+local function gauge(parent: Instance, ratio: number, color: Color3, order: number)
+	local back, set = Theme.bar(parent, color, 10)
+	back.LayoutOrder = order
+	set(ratio)
+end
+
+function CharacterPage.build(content: ScrollingFrame)
+	Theme.clear(content)
+	local window = content.Parent
+	if window ~= nil and window:IsA("Frame") then
+		window.BackgroundColor3 = PARCHMENT
+	end
+	content.BackgroundTransparency = 1
+	if content:FindFirstChildOfClass("UIListLayout") == nil then
+		Theme.listLayout(content, 10)
+	end
+	local state = State.player
+	if state == nil then
+		note(content, "Chargement…", 16, MUTED)
+		return
+	end
+
+	local title = Theme.title(content, Strings.get("stats_title"))
+	title.TextSize = 26
+	title.LayoutOrder = 0
+
+	local head = card(content, 1)
+	local level = Theme.title(head, Strings.get("hud_level", state.level))
+	level.TextSize = 22
+	level.LayoutOrder = 1
+	gauge(head, state.xp / math.max(1, state.xpRequired), GOLD, 2)
+	note(head, Strings.get("hud_xp", state.xp, state.xpRequired), 15, MUTED).LayoutOrder = 3
+	local points = note(
+		head,
+		Strings.get("char_points", state.unspentPoints, state.maxPointsPerStat),
+		18,
+		if state.unspentPoints > 0 then GREEN else INK
+	)
+	points.LayoutOrder = 4
+
+	if message ~= "" then
+		local feedback = note(content, message, 16, if messageIsError then RED else GREEN)
+		feedback.LayoutOrder = 2
+	end
+
+	for index, name in ProgressionData.stats.names do
+		local spent = state.stats[name] or 0
+		local box = card(content, 10 + index)
+
+		local line = Theme.frame(box, nil, UDim2.new(1, 0, 0, 40))
+		line.BackgroundTransparency = 1
+		line.LayoutOrder = 1
+		local label = Theme.title(line, Strings.get("stat_" .. name))
+		label.Size = UDim2.new(1, -20, 1, 0)
+		label.AutomaticSize = Enum.AutomaticSize.None
+		label.TextYAlignment = Enum.TextYAlignment.Center
+		label.TextSize = 22
+
+		note(
+			box,
+			Strings.get("char_stat_line", spent)
+				.. "  ·  "
+				.. Strings.get("char_stat_value", state.values[name] or 0),
+			16,
+			INK
+		).LayoutOrder =
+			2
+		gauge(box, spent / math.max(1, state.maxPointsPerStat), LEATHER, 3)
+		note(box, Strings.get("stats_bar_hint", spent, state.maxPointsPerStat), 14, MUTED).LayoutOrder =
+			4
+
+		-- Saisie : nombre de points à attribuer (1 par défaut), puis bouton.
+		local row = Theme.frame(box, nil, UDim2.new(1, 0, 0, 44))
+		row.BackgroundTransparency = 1
+		row.LayoutOrder = 5
+		local amountLabel = note(row, Strings.get("stats_amount_label"), 14, MUTED)
+		amountLabel.Size = UDim2.new(0.42, 0, 1, 0)
+		amountLabel.AutomaticSize = Enum.AutomaticSize.None
+		amountLabel.TextXAlignment = Enum.TextXAlignment.Left
+		amountLabel.TextYAlignment = Enum.TextYAlignment.Center
+
+		local input = Instance.new("TextBox")
+		input.Name = "Amount"
+		input.Text = "1"
+		input.PlaceholderText = "1"
+		input.ClearTextOnFocus = false
+		input.TextSize = 20
+		input.Font = Theme.fonts.body
+		input.TextColor3 = INK
+		input.BackgroundColor3 = PARCHMENT
+		input.BorderSizePixel = 0
+		input.AnchorPoint = Vector2.new(1, 0.5)
+		input.Position = UDim2.new(1, -116, 0.5, 0)
+		input.Size = UDim2.new(0.2, 0, 0, 36)
+		input.TextXAlignment = Enum.TextXAlignment.Center
+		input.Parent = row
+		Theme.corner(input, 8)
+		Theme.stroke(input, LEATHER, 1.5)
+
+		local button =
+			Theme.button(row, Strings.get("stats_allocate"), GREEN, UDim2.new(0, 104, 0, 36))
+		button.AnchorPoint = Vector2.new(1, 0.5)
+		button.Position = UDim2.new(1, 0, 0.5, 0)
+		button.Activated:Connect(function()
+			local amount = tonumber(input.Text)
+			if
+				amount == nil
+				or amount ~= amount
+				or amount ~= math.floor(amount)
+				or amount < 1
+				or amount > 1000
+			then
+				message = Strings.get("hud_error_invalid_amount")
+				messageIsError = true
+				PageManager.refresh()
+				return
+			end
+			allocate(name, math.floor(amount))
+		end)
+	end
+
+	local respec = Theme.button(content, Strings.get("char_respec", state.respecAllCost), RED)
+	respec.LayoutOrder = 99
+	respec.Activated:Connect(function()
+		local ok, result = RemoteClient.invoke("RespecAll")
+		if not ok or result == nil or result.ok == false then
+			message =
+				Strings.get("hud_error_" .. tostring(ok and result and result.reason or "generic"))
+			messageIsError = true
+		else
+			message = ""
+		end
+		PageManager.refresh()
+	end)
+end
+
+return CharacterPage

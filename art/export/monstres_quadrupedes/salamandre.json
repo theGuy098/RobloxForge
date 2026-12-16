@@ -1,0 +1,982 @@
+{
+ "id": "salamandre",
+ "model": "Monstre_salamandre",
+ "region": "cendres_vives",
+ "boss": false,
+ "morphotype": "Quadrupede",
+ "fichier": "salamandre.glb",
+ "hauteur": 2.8,
+ "tris": 1328,
+ "budget_tris": 3000,
+ "repere": "Blender : Z haut, avant -Y, gauche +X, origine Racine (sol, centre). origine_roblox = (-x, z, y) : avant -Z, haut +Y, gauche -X. GLB : Y haut (export glTF standard).",
+ "ordre_squelette": [
+  "Racine",
+  "Bassin",
+  "Colonne",
+  "Poitrine",
+  "Cou",
+  "Tete",
+  "Machoire",
+  "Queue1",
+  "Queue2",
+  "EpauleAvG",
+  "CoudeAvG",
+  "PatteAvG",
+  "HancheArG",
+  "GenouArG",
+  "PatteArG",
+  "EpauleAvD",
+  "CoudeAvD",
+  "PatteAvD",
+  "HancheArD",
+  "GenouArD",
+  "PatteArD"
+ ],
+ "pivots": {
+  "Racine": [
+   0,
+   0,
+   0
+  ],
+  "Bassin": [
+   0.0,
+   0.279,
+   1.123
+  ],
+  "Colonne": [
+   0.0,
+   -0.237,
+   1.282
+  ],
+  "Poitrine": [
+   0.0,
+   -1.11,
+   1.302
+  ],
+  "Cou": [
+   0.0,
+   -1.983,
+   1.361
+  ],
+  "Tete": [
+   0.0,
+   -2.36,
+   1.183
+  ],
+  "Machoire": [
+   0.0,
+   -3.054,
+   1.103
+  ],
+  "Queue1": [
+   0.0,
+   0.716,
+   1.321
+  ],
+  "Queue2": [
+   0.397,
+   1.986,
+   0.806
+  ],
+  "EpauleAvG": [
+   0.556,
+   -1.824,
+   1.202
+  ],
+  "CoudeAvG": [
+   1.31,
+   -1.943,
+   0.964
+  ],
+  "PatteAvG": [
+   1.389,
+   -2.141,
+   0.151
+  ],
+  "HancheArG": [
+   0.556,
+   0.279,
+   1.202
+  ],
+  "GenouArG": [
+   1.31,
+   0.16,
+   0.964
+  ],
+  "PatteArG": [
+   1.389,
+   -0.038,
+   0.151
+  ],
+  "EpauleAvD": [
+   -0.556,
+   -1.824,
+   1.202
+  ],
+  "CoudeAvD": [
+   -1.31,
+   -1.943,
+   0.964
+  ],
+  "PatteAvD": [
+   -1.389,
+   -2.141,
+   0.151
+  ],
+  "HancheArD": [
+   -0.556,
+   0.279,
+   1.202
+  ],
+  "GenouArD": [
+   -1.31,
+   0.16,
+   0.964
+  ],
+  "PatteArD": [
+   -1.389,
+   -0.038,
+   0.151
+  ]
+ },
+ "pieces": {
+  "Colonne": {
+   "origine": [
+    0.0,
+    -0.237,
+    1.282
+   ],
+   "origine_roblox": [
+    -0.0,
+    1.282,
+    -0.237
+   ],
+   "bbox_min": [
+    -0.83,
+    -2.26,
+    0.329
+   ],
+   "bbox_max": [
+    0.83,
+    0.835,
+    2.707
+   ],
+   "taille": [
+    1.66,
+    3.095,
+    2.378
+   ],
+   "tris": 288,
+   "maillages": {
+    "Colonne__corps": {
+     "role": "corps",
+     "tris": 80,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    },
+    "Colonne__detail": {
+     "role": "detail",
+     "tris": 80,
+     "rgb": [
+      40,
+      26,
+      24
+     ]
+    },
+    "Colonne__second": {
+     "role": "second",
+     "tris": 80,
+     "rgb": [
+      250,
+      180,
+      50
+     ]
+    },
+    "Colonne__sombre": {
+     "role": "sombre",
+     "tris": 48,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  },
+  "Cou": {
+   "origine": [
+    0.0,
+    -1.983,
+    1.361
+   ],
+   "origine_roblox": [
+    -0.0,
+    1.361,
+    -1.983
+   ],
+   "bbox_min": [
+    -0.675,
+    -2.723,
+    0.688
+   ],
+   "bbox_max": [
+    0.675,
+    -1.945,
+    2.035
+   ],
+   "taille": [
+    1.35,
+    0.778,
+    1.347
+   ],
+   "tris": 28,
+   "maillages": {
+    "Cou__corps": {
+     "role": "corps",
+     "tris": 28,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "CoudeAvD": {
+   "origine": [
+    -1.31,
+    -1.943,
+    0.964
+   ],
+   "origine_roblox": [
+    1.31,
+    0.964,
+    -1.943
+   ],
+   "bbox_min": [
+    -1.562,
+    -2.309,
+    0.109
+   ],
+   "bbox_max": [
+    -1.079,
+    -1.719,
+    1.202
+   ],
+   "taille": [
+    0.483,
+    0.59,
+    1.093
+   ],
+   "tris": 40,
+   "maillages": {
+    "CoudeAvD__corps": {
+     "role": "corps",
+     "tris": 40,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "CoudeAvG": {
+   "origine": [
+    1.31,
+    -1.943,
+    0.964
+   ],
+   "origine_roblox": [
+    -1.31,
+    0.964,
+    -1.943
+   ],
+   "bbox_min": [
+    1.081,
+    -2.308,
+    0.106
+   ],
+   "bbox_max": [
+    1.561,
+    -1.721,
+    1.202
+   ],
+   "taille": [
+    0.48,
+    0.587,
+    1.096
+   ],
+   "tris": 40,
+   "maillages": {
+    "CoudeAvG__corps": {
+     "role": "corps",
+     "tris": 40,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "EpauleAvD": {
+   "origine": [
+    -0.556,
+    -1.824,
+    1.202
+   ],
+   "origine_roblox": [
+    0.556,
+    1.202,
+    -1.824
+   ],
+   "bbox_min": [
+    -1.385,
+    -2.173,
+    0.744
+   ],
+   "bbox_max": [
+    -0.455,
+    -1.518,
+    1.496
+   ],
+   "taille": [
+    0.93,
+    0.655,
+    0.752
+   ],
+   "tris": 20,
+   "maillages": {
+    "EpauleAvD__corps": {
+     "role": "corps",
+     "tris": 20,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "EpauleAvG": {
+   "origine": [
+    0.556,
+    -1.824,
+    1.202
+   ],
+   "origine_roblox": [
+    -0.556,
+    1.202,
+    -1.824
+   ],
+   "bbox_min": [
+    0.455,
+    -2.173,
+    0.744
+   ],
+   "bbox_max": [
+    1.385,
+    -1.518,
+    1.496
+   ],
+   "taille": [
+    0.93,
+    0.655,
+    0.752
+   ],
+   "tris": 20,
+   "maillages": {
+    "EpauleAvG__corps": {
+     "role": "corps",
+     "tris": 20,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "GenouArD": {
+   "origine": [
+    -1.31,
+    0.16,
+    0.964
+   ],
+   "origine_roblox": [
+    1.31,
+    0.964,
+    0.16
+   ],
+   "bbox_min": [
+    -1.562,
+    -0.206,
+    0.109
+   ],
+   "bbox_max": [
+    -1.079,
+    0.384,
+    1.202
+   ],
+   "taille": [
+    0.483,
+    0.59,
+    1.093
+   ],
+   "tris": 40,
+   "maillages": {
+    "GenouArD__corps": {
+     "role": "corps",
+     "tris": 40,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "GenouArG": {
+   "origine": [
+    1.31,
+    0.16,
+    0.964
+   ],
+   "origine_roblox": [
+    -1.31,
+    0.964,
+    0.16
+   ],
+   "bbox_min": [
+    1.081,
+    -0.205,
+    0.106
+   ],
+   "bbox_max": [
+    1.561,
+    0.382,
+    1.202
+   ],
+   "taille": [
+    0.48,
+    0.587,
+    1.096
+   ],
+   "tris": 40,
+   "maillages": {
+    "GenouArG__corps": {
+     "role": "corps",
+     "tris": 40,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "HancheArD": {
+   "origine": [
+    -0.556,
+    0.279,
+    1.202
+   ],
+   "origine_roblox": [
+    0.556,
+    1.202,
+    0.279
+   ],
+   "bbox_min": [
+    -1.385,
+    -0.069,
+    0.744
+   ],
+   "bbox_max": [
+    -0.455,
+    0.586,
+    1.496
+   ],
+   "taille": [
+    0.93,
+    0.655,
+    0.752
+   ],
+   "tris": 20,
+   "maillages": {
+    "HancheArD__corps": {
+     "role": "corps",
+     "tris": 20,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "HancheArG": {
+   "origine": [
+    0.556,
+    0.279,
+    1.202
+   ],
+   "origine_roblox": [
+    -0.556,
+    1.202,
+    0.279
+   ],
+   "bbox_min": [
+    0.455,
+    -0.069,
+    0.744
+   ],
+   "bbox_max": [
+    1.385,
+    0.586,
+    1.496
+   ],
+   "taille": [
+    0.93,
+    0.655,
+    0.752
+   ],
+   "tris": 20,
+   "maillages": {
+    "HancheArG__corps": {
+     "role": "corps",
+     "tris": 20,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "Machoire": {
+   "origine": [
+    0.0,
+    -3.054,
+    1.103
+   ],
+   "origine_roblox": [
+    -0.0,
+    1.103,
+    -3.054
+   ],
+   "bbox_min": [
+    -0.327,
+    -3.841,
+    0.897
+   ],
+   "bbox_max": [
+    0.321,
+    -2.941,
+    1.103
+   ],
+   "taille": [
+    0.648,
+    0.9,
+    0.206
+   ],
+   "tris": 68,
+   "maillages": {
+    "Machoire__second": {
+     "role": "second",
+     "tris": 50,
+     "rgb": [
+      250,
+      180,
+      50
+     ]
+    },
+    "Machoire__sombre": {
+     "role": "sombre",
+     "tris": 18,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  },
+  "PatteArD": {
+   "origine": [
+    -1.389,
+    -0.038,
+    0.151
+   ],
+   "origine_roblox": [
+    1.389,
+    0.151,
+    -0.038
+   ],
+   "bbox_min": [
+    -1.62,
+    -0.404,
+    0.0
+   ],
+   "bbox_max": [
+    -1.158,
+    0.169,
+    0.302
+   ],
+   "taille": [
+    0.462,
+    0.573,
+    0.302
+   ],
+   "tris": 20,
+   "maillages": {
+    "PatteArD__sombre": {
+     "role": "sombre",
+     "tris": 20,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  },
+  "PatteArG": {
+   "origine": [
+    1.389,
+    -0.038,
+    0.151
+   ],
+   "origine_roblox": [
+    -1.389,
+    0.151,
+    -0.038
+   ],
+   "bbox_min": [
+    1.158,
+    -0.404,
+    0.0
+   ],
+   "bbox_max": [
+    1.62,
+    0.169,
+    0.302
+   ],
+   "taille": [
+    0.462,
+    0.573,
+    0.302
+   ],
+   "tris": 20,
+   "maillages": {
+    "PatteArG__sombre": {
+     "role": "sombre",
+     "tris": 20,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  },
+  "PatteAvD": {
+   "origine": [
+    -1.389,
+    -2.141,
+    0.151
+   ],
+   "origine_roblox": [
+    1.389,
+    0.151,
+    -2.141
+   ],
+   "bbox_min": [
+    -1.62,
+    -2.508,
+    0.0
+   ],
+   "bbox_max": [
+    -1.158,
+    -1.934,
+    0.302
+   ],
+   "taille": [
+    0.462,
+    0.574,
+    0.302
+   ],
+   "tris": 20,
+   "maillages": {
+    "PatteAvD__sombre": {
+     "role": "sombre",
+     "tris": 20,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  },
+  "PatteAvG": {
+   "origine": [
+    1.389,
+    -2.141,
+    0.151
+   ],
+   "origine_roblox": [
+    -1.389,
+    0.151,
+    -2.141
+   ],
+   "bbox_min": [
+    1.158,
+    -2.508,
+    0.0
+   ],
+   "bbox_max": [
+    1.62,
+    -1.934,
+    0.302
+   ],
+   "taille": [
+    0.462,
+    0.574,
+    0.302
+   ],
+   "tris": 20,
+   "maillages": {
+    "PatteAvG__sombre": {
+     "role": "sombre",
+     "tris": 20,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  },
+  "Poitrine": {
+   "origine": [
+    0.0,
+    -1.11,
+    1.302
+   ],
+   "origine_roblox": [
+    -0.0,
+    1.302,
+    -1.11
+   ],
+   "bbox_min": [
+    -0.887,
+    -2.459,
+    0.508
+   ],
+   "bbox_max": [
+    0.887,
+    -0.713,
+    2.8
+   ],
+   "taille": [
+    1.774,
+    1.746,
+    2.292
+   ],
+   "tris": 144,
+   "maillages": {
+    "Poitrine__corps": {
+     "role": "corps",
+     "tris": 80,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    },
+    "Poitrine__detail": {
+     "role": "detail",
+     "tris": 40,
+     "rgb": [
+      40,
+      26,
+      24
+     ]
+    },
+    "Poitrine__sombre": {
+     "role": "sombre",
+     "tris": 24,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  },
+  "Queue1": {
+   "origine": [
+    0.0,
+    0.716,
+    1.321
+   ],
+   "origine_roblox": [
+    -0.0,
+    1.321,
+    0.716
+   ],
+   "bbox_min": [
+    -0.492,
+    0.472,
+    0.466
+   ],
+   "bbox_max": [
+    0.755,
+    2.146,
+    1.812
+   ],
+   "taille": [
+    1.247,
+    1.674,
+    1.346
+   ],
+   "tris": 24,
+   "maillages": {
+    "Queue1__corps": {
+     "role": "corps",
+     "tris": 24,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    }
+   }
+  },
+  "Queue2": {
+   "origine": [
+    0.397,
+    1.986,
+    0.806
+   ],
+   "origine_roblox": [
+    -0.397,
+    0.806,
+    1.986
+   ],
+   "bbox_min": [
+    -0.416,
+    1.665,
+    0.429
+   ],
+   "bbox_max": [
+    0.734,
+    3.954,
+    1.931
+   ],
+   "taille": [
+    1.15,
+    2.289,
+    1.502
+   ],
+   "tris": 108,
+   "maillages": {
+    "Queue2__corps": {
+     "role": "corps",
+     "tris": 68,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    },
+    "Queue2__detail": {
+     "role": "detail",
+     "tris": 40,
+     "rgb": [
+      40,
+      26,
+      24
+     ]
+    }
+   }
+  },
+  "Tete": {
+   "origine": [
+    0.0,
+    -2.36,
+    1.183
+   ],
+   "origine_roblox": [
+    -0.0,
+    1.183,
+    -2.36
+   ],
+   "bbox_min": [
+    -0.623,
+    -3.954,
+    0.746
+   ],
+   "bbox_max": [
+    0.623,
+    -2.022,
+    1.897
+   ],
+   "taille": [
+    1.246,
+    1.932,
+    1.151
+   ],
+   "tris": 348,
+   "maillages": {
+    "Tete__corps": {
+     "role": "corps",
+     "tris": 80,
+     "rgb": [
+      208,
+      82,
+      36
+     ]
+    },
+    "Tete__detail": {
+     "role": "detail",
+     "tris": 160,
+     "rgb": [
+      40,
+      26,
+      24
+     ]
+    },
+    "Tete__second": {
+     "role": "second",
+     "tris": 70,
+     "rgb": [
+      250,
+      180,
+      50
+     ]
+    },
+    "Tete__sombre": {
+     "role": "sombre",
+     "tris": 38,
+     "rgb": [
+      34,
+      28,
+      30
+     ]
+    }
+   }
+  }
+ },
+ "sans_maillage": [
+  "Bassin"
+ ],
+ "avertissements": [
+  "articulation sans maillage : Bassin"
+ ],
+ "echecs": []
+}

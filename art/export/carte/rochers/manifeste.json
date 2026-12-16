@@ -1,0 +1,2276 @@
+{
+ "version": 1,
+ "domaine": "rochers",
+ "unite": "1 unite = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Rock": "masse de roche",
+  "RockB": "autre ton (bancs, veines)",
+  "Snow": "neige couvrante",
+  "Moss": "mousse couvrante",
+  "Sand": "sable couvrant"
+ },
+ "modeles": [
+  {
+   "nom": "pic_haut_80",
+   "categorie": "pic",
+   "fichier": "pic_haut_80.glb",
+   "lod_fichier": "pic_haut_80_LOD1.glb",
+   "triangles": {
+    "total": 3884,
+    "Rock": 2705,
+    "RockB": 857,
+    "Snow": 322
+   },
+   "triangles_lod1": {
+    "total": 1163,
+    "Rock": 810,
+    "RockB": 257,
+    "Snow": 96
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0004,
+    "pieces_identiques": true
+   },
+   "taille": [
+    97.4,
+    90.5,
+    81.7
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     124,
+     134
+    ],
+    "RockB": [
+     78,
+     84,
+     96
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "toundra",
+    "taiga"
+   ],
+   "notes": "Pic de 80 studs, flancs a contreforts, strates, calotte de neige."
+  },
+  {
+   "nom": "pic_haut_200",
+   "categorie": "pic",
+   "fichier": "pic_haut_200.glb",
+   "lod_fichier": "pic_haut_200_LOD1.glb",
+   "triangles": {
+    "total": 8021,
+    "Rock": 5399,
+    "RockB": 2210,
+    "Snow": 412
+   },
+   "triangles_lod1": {
+    "total": 2403,
+    "Rock": 1618,
+    "RockB": 662,
+    "Snow": 123
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0002,
+    "pieces_identiques": true
+   },
+   "taille": [
+    195.2,
+    190.8,
+    204.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     124,
+     134
+    ],
+    "RockB": [
+     78,
+     84,
+     96
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "fjords"
+   ],
+   "notes": "Pic de 200 studs avec deux epaulements et pieds d'eboulis."
+  },
+  {
+   "nom": "pic_haut_450",
+   "categorie": "pic",
+   "fichier": "pic_haut_450.glb",
+   "lod_fichier": "pic_haut_450_LOD1.glb",
+   "triangles": {
+    "total": 13785,
+    "Rock": 8660,
+    "RockB": 3723,
+    "Snow": 1402
+   },
+   "triangles_lod1": {
+    "total": 4133,
+    "Rock": 2598,
+    "RockB": 1115,
+    "Snow": 420
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0009,
+    "pieces_identiques": true
+   },
+   "taille": [
+    503.9,
+    512.1,
+    458.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     124,
+     134
+    ],
+    "RockB": [
+     78,
+     84,
+     96
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier"
+   ],
+   "notes": "Massif de 450 studs : fut central, trois pointes satellites, neige au-dessus de 40 %."
+  },
+  {
+   "nom": "aiguille_80",
+   "categorie": "aiguille",
+   "fichier": "aiguille_80.glb",
+   "lod_fichier": "aiguille_80_LOD1.glb",
+   "triangles": {
+    "total": 2569,
+    "Rock": 1836,
+    "RockB": 706,
+    "Snow": 27
+   },
+   "triangles_lod1": {
+    "total": 767,
+    "Rock": 549,
+    "RockB": 210,
+    "Snow": 8
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0011,
+    "pieces_identiques": true
+   },
+   "taille": [
+    44.2,
+    45.0,
+    81.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     128,
+     124,
+     118
+    ],
+    "RockB": [
+     90,
+     87,
+     85
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "lacs_altitude"
+   ],
+   "notes": "Aiguille de 80 studs, section cannelee, pointe inclinee."
+  },
+  {
+   "nom": "aiguille_200",
+   "categorie": "aiguille",
+   "fichier": "aiguille_200.glb",
+   "lod_fichier": "aiguille_200_LOD1.glb",
+   "triangles": {
+    "total": 6486,
+    "Rock": 4202,
+    "RockB": 2037,
+    "Snow": 247
+   },
+   "triangles_lod1": {
+    "total": 1942,
+    "Rock": 1259,
+    "RockB": 610,
+    "Snow": 73
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0008,
+    "pieces_identiques": true
+   },
+   "taille": [
+    73.0,
+    93.6,
+    203.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     128,
+     124,
+     118
+    ],
+    "RockB": [
+     90,
+     87,
+     85
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier"
+   ],
+   "notes": "Aiguille de 200 studs flanquee de deux gendarmes."
+  },
+  {
+   "nom": "aiguille_450",
+   "categorie": "aiguille",
+   "fichier": "aiguille_450.glb",
+   "lod_fichier": "aiguille_450_LOD1.glb",
+   "triangles": {
+    "total": 8719,
+    "Rock": 5863,
+    "RockB": 2552,
+    "Snow": 304
+   },
+   "triangles_lod1": {
+    "total": 2612,
+    "Rock": 1757,
+    "RockB": 764,
+    "Snow": 91
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0005,
+    "pieces_identiques": true
+   },
+   "taille": [
+    201.8,
+    234.7,
+    458.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     124,
+     134
+    ],
+    "RockB": [
+     78,
+     84,
+     96
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier"
+   ],
+   "notes": "Aiguille geante de 450 studs, dents et couloirs."
+  },
+  {
+   "nom": "arete_neige_260",
+   "categorie": "arete",
+   "fichier": "arete_neige_260.glb",
+   "lod_fichier": "arete_neige_260_LOD1.glb",
+   "triangles": {
+    "total": 1855,
+    "Rock": 1007,
+    "RockB": 777,
+    "Snow": 71
+   },
+   "triangles_lod1": {
+    "total": 555,
+    "Rock": 302,
+    "RockB": 232,
+    "Snow": 21
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0128,
+    "pieces_identiques": true
+   },
+   "taille": [
+    212.4,
+    75.8,
+    78.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     124,
+     134
+    ],
+    "RockB": [
+     78,
+     84,
+     96
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "lacs_altitude"
+   ],
+   "notes": "Arete de 260 studs, sommets alternes, selles et neige."
+  },
+  {
+   "nom": "arete_dentelee_150",
+   "categorie": "arete",
+   "fichier": "arete_dentelee_150.glb",
+   "lod_fichier": "arete_dentelee_150_LOD1.glb",
+   "triangles": {
+    "total": 1044,
+    "Rock": 712,
+    "RockB": 328,
+    "Snow": 4
+   },
+   "triangles_lod1": {
+    "total": 312,
+    "Rock": 213,
+    "RockB": 98,
+    "Snow": 1
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0212,
+    "pieces_identiques": true
+   },
+   "taille": [
+    170.0,
+    35.1,
+    51.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     100,
+     104,
+     114
+    ],
+    "RockB": [
+     68,
+     72,
+     82
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "desert_rocheux"
+   ],
+   "notes": "Crete tranchante en dents de scie, schiste fonce, neige legere."
+  },
+  {
+   "nom": "crete_herbeuse_120",
+   "categorie": "arete",
+   "fichier": "crete_herbeuse_120.glb",
+   "lod_fichier": "crete_herbeuse_120_LOD1.glb",
+   "triangles": {
+    "total": 6906,
+    "Rock": 2866,
+    "RockB": 1174,
+    "Moss": 2866
+   },
+   "triangles_lod1": {
+    "total": 2068,
+    "Moss": 858,
+    "Rock": 858,
+    "RockB": 352
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0052,
+    "pieces_identiques": true
+   },
+   "taille": [
+    140.2,
+    96.5,
+    53.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     146,
+     140,
+     128
+    ],
+    "RockB": [
+     106,
+     102,
+     94
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "toundra",
+    "lacs_altitude",
+    "lande_bruyere",
+    "prairie_vallonnee"
+   ],
+   "notes": "Crete moussue basse de 120 studs, arrondie, bancs a nu en dessous."
+  },
+  {
+   "nom": "falaise_calcaire_a",
+   "categorie": "falaise",
+   "fichier": "falaise_calcaire_a.glb",
+   "lod_fichier": "falaise_calcaire_a_LOD1.glb",
+   "triangles": {
+    "total": 7706,
+    "Rock": 5301,
+    "RockB": 2028,
+    "Moss": 377
+   },
+   "triangles_lod1": {
+    "total": 2311,
+    "Moss": 113,
+    "Rock": 1590,
+    "RockB": 608
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0011,
+    "pieces_identiques": true
+   },
+   "taille": [
+    239.6,
+    73.7,
+    74.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "fjords",
+    "lande_bruyere"
+   ],
+   "notes": "Pan de falaise de 170 studs, bancs regulier, diaclases verticales, sommet moussu."
+  },
+  {
+   "nom": "falaise_calcaire_b",
+   "categorie": "falaise",
+   "fichier": "falaise_calcaire_b.glb",
+   "lod_fichier": "falaise_calcaire_b_LOD1.glb",
+   "triangles": {
+    "total": 7097,
+    "Rock": 5147,
+    "RockB": 1631,
+    "Moss": 319
+   },
+   "triangles_lod1": {
+    "total": 2127,
+    "Moss": 95,
+    "Rock": 1544,
+    "RockB": 488
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0007,
+    "pieces_identiques": true
+   },
+   "taille": [
+    205.1,
+    111.1,
+    95.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "fjords"
+   ],
+   "notes": "Promontoire en gradins de 90 studs, evidements et eboulis au pied."
+  },
+  {
+   "nom": "falaise_arche_a",
+   "categorie": "falaise",
+   "fichier": "falaise_arche_a.glb",
+   "lod_fichier": "falaise_arche_a_LOD1.glb",
+   "triangles": {
+    "total": 5977,
+    "Rock": 3272,
+    "RockB": 2071,
+    "Moss": 634
+   },
+   "triangles_lod1": {
+    "total": 1791,
+    "Moss": 190,
+    "Rock": 980,
+    "RockB": 621
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0021,
+    "pieces_identiques": true
+   },
+   "taille": [
+    169.3,
+    79.4,
+    70.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "fjords",
+    "recifs"
+   ],
+   "notes": "Grande arche naturelle de 110 studs de portee, piliers massifs, linteau mince."
+  },
+  {
+   "nom": "falaise_arche_b",
+   "categorie": "falaise",
+   "fichier": "falaise_arche_b.glb",
+   "lod_fichier": "falaise_arche_b_LOD1.glb",
+   "triangles": {
+    "total": 4589,
+    "Rock": 2954,
+    "RockB": 1191,
+    "Moss": 444
+   },
+   "triangles_lod1": {
+    "total": 1375,
+    "Moss": 133,
+    "Rock": 885,
+    "RockB": 357
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0026,
+    "pieces_identiques": true
+   },
+   "taille": [
+    66.5,
+    37.7,
+    30.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "lande_bruyere"
+   ],
+   "notes": "Petite arche de 44 studs, passage pour joueurs."
+  },
+  {
+   "nom": "mesa_gres_large",
+   "categorie": "mesa",
+   "fichier": "mesa_gres_large.glb",
+   "lod_fichier": "mesa_gres_large_LOD1.glb",
+   "triangles": {
+    "total": 8176,
+    "Rock": 4833,
+    "RockB": 2950,
+    "Sand": 393
+   },
+   "triangles_lod1": {
+    "total": 2451,
+    "Rock": 1449,
+    "RockB": 885,
+    "Sand": 117
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0017,
+    "pieces_identiques": true
+   },
+   "taille": [
+    272.8,
+    169.1,
+    84.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     184,
+     98,
+     60
+    ],
+    "RockB": [
+     128,
+     62,
+     42
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "savane",
+    "steppe"
+   ],
+   "notes": "Mesa de 80 studs de haut sur 190 de large, bancs rouges alternes, talus et sable sur le plateau."
+  },
+  {
+   "nom": "mesa_gres_etroite",
+   "categorie": "mesa",
+   "fichier": "mesa_gres_etroite.glb",
+   "lod_fichier": "mesa_gres_etroite_LOD1.glb",
+   "triangles": {
+    "total": 7082,
+    "Rock": 3711,
+    "RockB": 3118,
+    "Sand": 253
+   },
+   "triangles_lod1": {
+    "total": 2123,
+    "Rock": 1113,
+    "RockB": 935,
+    "Sand": 75
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0016,
+    "pieces_identiques": true
+   },
+   "taille": [
+    159.8,
+    70.4,
+    120.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     184,
+     98,
+     60
+    ],
+    "RockB": [
+     128,
+     62,
+     42
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux"
+   ],
+   "notes": "Mesa etroite de 115 studs, murs verticaux, base evasee d'eboulis."
+  },
+  {
+   "nom": "butte_terrasses_a",
+   "categorie": "mesa",
+   "fichier": "butte_terrasses_a.glb",
+   "lod_fichier": "butte_terrasses_a_LOD1.glb",
+   "triangles": {
+    "total": 6367,
+    "Rock": 4063,
+    "RockB": 1906,
+    "Sand": 398
+   },
+   "triangles_lod1": {
+    "total": 1906,
+    "Rock": 1217,
+    "RockB": 570,
+    "Sand": 119
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0021,
+    "pieces_identiques": true
+   },
+   "taille": [
+    193.9,
+    157.8,
+    94.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     152,
+     92
+    ],
+    "RockB": [
+     164,
+     108,
+     64
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "steppe"
+   ],
+   "notes": "Butte a trois terrasses de 90 studs, ressauts larges."
+  },
+  {
+   "nom": "butte_terrasses_b",
+   "categorie": "mesa",
+   "fichier": "butte_terrasses_b.glb",
+   "lod_fichier": "butte_terrasses_b_LOD1.glb",
+   "triangles": {
+    "total": 5739,
+    "Rock": 3451,
+    "RockB": 1866,
+    "Sand": 422
+   },
+   "triangles_lod1": {
+    "total": 1719,
+    "Rock": 1035,
+    "RockB": 558,
+    "Sand": 126
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0018,
+    "pieces_identiques": true
+   },
+   "taille": [
+    113.0,
+    103.8,
+    62.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     152,
+     92
+    ],
+    "RockB": [
+     164,
+     108,
+     64
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "savane",
+    "desert_rocheux"
+   ],
+   "notes": "Butte ronde de 60 studs a quatre gradins fins."
+  },
+  {
+   "nom": "mesa_double",
+   "categorie": "mesa",
+   "fichier": "mesa_double.glb",
+   "lod_fichier": "mesa_double_LOD1.glb",
+   "triangles": {
+    "total": 9359,
+    "Rock": 5495,
+    "RockB": 3346,
+    "Sand": 518
+   },
+   "triangles_lod1": {
+    "total": 2806,
+    "Rock": 1648,
+    "RockB": 1003,
+    "Sand": 155
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0011,
+    "pieces_identiques": true
+   },
+   "taille": [
+    212.9,
+    116.1,
+    73.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     184,
+     98,
+     60
+    ],
+    "RockB": [
+     128,
+     62,
+     42
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "savane"
+   ],
+   "notes": "Deux mesas accolees (70 et 52 studs) separees par un col."
+  },
+  {
+   "nom": "piton_plateau_a",
+   "categorie": "piton",
+   "fichier": "piton_plateau_a.glb",
+   "lod_fichier": "piton_plateau_a_LOD1.glb",
+   "triangles": {
+    "total": 2784,
+    "Rock": 1764,
+    "RockB": 872,
+    "Sand": 148
+   },
+   "triangles_lod1": {
+    "total": 832,
+    "Rock": 528,
+    "RockB": 260,
+    "Sand": 44
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0027,
+    "pieces_identiques": true
+   },
+   "taille": [
+    46.9,
+    43.5,
+    61.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     152,
+     92
+    ],
+    "RockB": [
+     164,
+     108,
+     64
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "salines"
+   ],
+   "notes": "Piton de 60 studs a chapeau de gres plus large que le fut."
+  },
+  {
+   "nom": "piton_plateau_b",
+   "categorie": "piton",
+   "fichier": "piton_plateau_b.glb",
+   "lod_fichier": "piton_plateau_b_LOD1.glb",
+   "triangles": {
+    "total": 3316,
+    "Rock": 2312,
+    "RockB": 876,
+    "Moss": 128
+   },
+   "triangles_lod1": {
+    "total": 990,
+    "Moss": 37,
+    "Rock": 692,
+    "RockB": 261
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0019,
+    "pieces_identiques": true
+   },
+   "taille": [
+    47.8,
+    52.2,
+    92.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye",
+    "falaises_calcaires",
+    "lande_bruyere",
+    "steppe"
+   ],
+   "notes": "Piton de 90 studs, fut elance et chapeau moussu."
+  },
+  {
+   "nom": "piton_double",
+   "categorie": "piton",
+   "fichier": "piton_double.glb",
+   "lod_fichier": "piton_double_LOD1.glb",
+   "triangles": {
+    "total": 4396,
+    "Rock": 2262,
+    "RockB": 1861,
+    "Sand": 273
+   },
+   "triangles_lod1": {
+    "total": 1316,
+    "Rock": 678,
+    "RockB": 557,
+    "Sand": 81
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0014,
+    "pieces_identiques": true
+   },
+   "taille": [
+    53.4,
+    38.4,
+    71.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     184,
+     98,
+     60
+    ],
+    "RockB": [
+     128,
+     62,
+     42
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "plateau_foudroye"
+   ],
+   "notes": "Deux pitons jumeaux de 70 et 48 studs."
+  },
+  {
+   "nom": "rocher_petit_a",
+   "categorie": "rocher",
+   "fichier": "rocher_petit_a.glb",
+   "lod_fichier": "rocher_petit_a_LOD1.glb",
+   "triangles": {
+    "total": 1314,
+    "Rock": 1275,
+    "RockB": 39
+   },
+   "triangles_lod1": {
+    "total": 393,
+    "Rock": 382,
+    "RockB": 11
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0045,
+    "pieces_identiques": true
+   },
+   "taille": [
+    5.2,
+    5.0,
+    2.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     146,
+     140,
+     128
+    ],
+    "RockB": [
+     106,
+     102,
+     94
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "foret_feuillus",
+    "bocage_agricole",
+    "steppe"
+   ],
+   "notes": "Petit rocher de 4 studs, facettes et un eclat au pied."
+  },
+  {
+   "nom": "rocher_petit_b",
+   "categorie": "rocher",
+   "fichier": "rocher_petit_b.glb",
+   "lod_fichier": "rocher_petit_b_LOD1.glb",
+   "triangles": {
+    "total": 1773,
+    "Rock": 721,
+    "RockB": 594,
+    "Sand": 458
+   },
+   "triangles_lod1": {
+    "total": 529,
+    "Rock": 215,
+    "RockB": 177,
+    "Sand": 137
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.298,
+    "derive_bbox": 0.0045,
+    "pieces_identiques": true
+   },
+   "taille": [
+    7.5,
+    5.7,
+    2.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     152,
+     92
+    ],
+    "RockB": [
+     164,
+     108,
+     64
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "plages_dunes_cotieres",
+    "savane",
+    "desert_dunes"
+   ],
+   "notes": "Petit galet de gres de 5 studs, sable sur le dessus."
+  },
+  {
+   "nom": "rocher_moyen_a",
+   "categorie": "rocher",
+   "fichier": "rocher_moyen_a.glb",
+   "lod_fichier": "rocher_moyen_a_LOD1.glb",
+   "triangles": {
+    "total": 1756,
+    "Rock": 827,
+    "RockB": 522,
+    "Moss": 407
+   },
+   "triangles_lod1": {
+    "total": 524,
+    "Moss": 122,
+    "Rock": 247,
+    "RockB": 155
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.298,
+    "derive_bbox": 0.0046,
+    "pieces_identiques": true
+   },
+   "taille": [
+    13.1,
+    9.9,
+    4.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     128,
+     124,
+     118
+    ],
+    "RockB": [
+     90,
+     87,
+     85
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "prairie_vallonnee",
+    "marais_tempere",
+    "jungle"
+   ],
+   "notes": "Rocher moyen de 12 studs, mousse sur le dessus, deux tons."
+  },
+  {
+   "nom": "rocher_moyen_b",
+   "categorie": "rocher",
+   "fichier": "rocher_moyen_b.glb",
+   "lod_fichier": "rocher_moyen_b_LOD1.glb",
+   "triangles": {
+    "total": 1686,
+    "Rock": 857,
+    "RockB": 500,
+    "Snow": 329
+   },
+   "triangles_lod1": {
+    "total": 505,
+    "Rock": 257,
+    "RockB": 150,
+    "Snow": 98
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0201,
+    "pieces_identiques": true
+   },
+   "taille": [
+    14.7,
+    13.4,
+    6.7
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     124,
+     134
+    ],
+    "RockB": [
+     78,
+     84,
+     96
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "toundra",
+    "taiga",
+    "glacier",
+    "foret_givree"
+   ],
+   "notes": "Rocher moyen de 14 studs, calotte de neige."
+  },
+  {
+   "nom": "rocher_gros_a",
+   "categorie": "rocher",
+   "fichier": "rocher_gros_a.glb",
+   "lod_fichier": "rocher_gros_a_LOD1.glb",
+   "triangles": {
+    "total": 1846,
+    "Rock": 805,
+    "RockB": 574,
+    "Moss": 467
+   },
+   "triangles_lod1": {
+    "total": 553,
+    "Moss": 140,
+    "Rock": 241,
+    "RockB": 172
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0078,
+    "pieces_identiques": true
+   },
+   "taille": [
+    26.2,
+    27.2,
+    10.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     128,
+     124,
+     118
+    ],
+    "RockB": [
+     90,
+     87,
+     85
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "marais_tempere",
+    "cote_rocheuse",
+    "jungle"
+   ],
+   "notes": "Gros bloc de 28 studs, mousse, fissures et bancs a deux tons."
+  },
+  {
+   "nom": "rocher_gros_b",
+   "categorie": "rocher",
+   "fichier": "rocher_gros_b.glb",
+   "lod_fichier": "rocher_gros_b_LOD1.glb",
+   "triangles": {
+    "total": 1693,
+    "Rock": 1122,
+    "RockB": 235,
+    "Snow": 336
+   },
+   "triangles_lod1": {
+    "total": 504,
+    "Rock": 335,
+    "RockB": 69,
+    "Snow": 100
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.298,
+    "derive_bbox": 0.0052,
+    "pieces_identiques": true
+   },
+   "taille": [
+    35.7,
+    27.5,
+    13.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     100,
+     104,
+     114
+    ],
+    "RockB": [
+     68,
+     72,
+     82
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "toundra",
+    "glacier",
+    "taiga",
+    "hauts_pics_enneiges",
+    "foret_givree"
+   ],
+   "notes": "Gros bloc fendu de 30 studs, neige sur le dessus."
+  },
+  {
+   "nom": "rocher_gros_c",
+   "categorie": "rocher",
+   "fichier": "rocher_gros_c.glb",
+   "lod_fichier": "rocher_gros_c_LOD1.glb",
+   "triangles": {
+    "total": 1963,
+    "Rock": 858,
+    "RockB": 752,
+    "Sand": 353
+   },
+   "triangles_lod1": {
+    "total": 586,
+    "Rock": 256,
+    "RockB": 225,
+    "Sand": 105
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0104,
+    "pieces_identiques": true
+   },
+   "taille": [
+    31.2,
+    28.1,
+    11.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     152,
+     92
+    ],
+    "RockB": [
+     164,
+     108,
+     64
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "plages_dunes_cotieres",
+    "savane",
+    "desert_dunes"
+   ],
+   "notes": "Gros bloc de gres de 28 studs, bancs marques, sable accumule."
+  },
+  {
+   "nom": "eboulis_neige",
+   "categorie": "eboulis",
+   "fichier": "eboulis_neige.glb",
+   "lod_fichier": "eboulis_neige_LOD1.glb",
+   "triangles": {
+    "total": 2327,
+    "Rock": 1552,
+    "RockB": 263,
+    "Snow": 512
+   },
+   "triangles_lod1": {
+    "total": 695,
+    "Rock": 464,
+    "RockB": 78,
+    "Snow": 153
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0167,
+    "pieces_identiques": true
+   },
+   "taille": [
+    44.9,
+    35.8,
+    13.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     124,
+     134
+    ],
+    "RockB": [
+     78,
+     84,
+     96
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "glacier",
+    "taiga"
+   ],
+   "notes": "Eboulis de 22 blocs sous un pic, neige sur les faces hautes."
+  },
+  {
+   "nom": "eboulis_gres",
+   "categorie": "eboulis",
+   "fichier": "eboulis_gres.glb",
+   "lod_fichier": "eboulis_gres_LOD1.glb",
+   "triangles": {
+    "total": 1285,
+    "Rock": 624,
+    "RockB": 374,
+    "Sand": 287
+   },
+   "triangles_lod1": {
+    "total": 385,
+    "Rock": 187,
+    "RockB": 112,
+    "Sand": 86
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0177,
+    "pieces_identiques": true
+   },
+   "taille": [
+    32.1,
+    28.0,
+    9.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     152,
+     92
+    ],
+    "RockB": [
+     164,
+     108,
+     64
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane",
+    "plateau_foudroye"
+   ],
+   "notes": "Eboulis de 20 blocs de gres, sable dans les creux."
+  },
+  {
+   "nom": "eboulis_mousse",
+   "categorie": "eboulis",
+   "fichier": "eboulis_mousse.glb",
+   "lod_fichier": "eboulis_mousse_LOD1.glb",
+   "triangles": {
+    "total": 3029,
+    "Rock": 1751,
+    "RockB": 763,
+    "Moss": 515
+   },
+   "triangles_lod1": {
+    "total": 907,
+    "Moss": 154,
+    "Rock": 525,
+    "RockB": 228
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0076,
+    "pieces_identiques": true
+   },
+   "taille": [
+    46.9,
+    54.3,
+    14.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "foret_feuillus",
+    "cote_rocheuse",
+    "lande_bruyere",
+    "marais_tempere"
+   ],
+   "notes": "Eboulis de 16 gros blocs moussus au pied d'une falaise."
+  },
+  {
+   "nom": "menhir_grave",
+   "categorie": "menhir",
+   "fichier": "menhir_grave.glb",
+   "lod_fichier": "menhir_grave_LOD1.glb",
+   "triangles": {
+    "total": 2341,
+    "Rock": 1995,
+    "RockB": 166,
+    "Moss": 180
+   },
+   "triangles_lod1": {
+    "total": 700,
+    "Moss": 54,
+    "Rock": 597,
+    "RockB": 49
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0007,
+    "pieces_identiques": true
+   },
+   "taille": [
+    8.1,
+    4.5,
+    20.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     146,
+     140,
+     128
+    ],
+    "RockB": [
+     106,
+     102,
+     94
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "prairie_vallonnee",
+    "champ_bataille_ancien",
+    "cote_rocheuse"
+   ],
+   "notes": "Menhir de 20 studs a gravures en creux, mousse au sommet."
+  },
+  {
+   "nom": "menhir_incline",
+   "categorie": "menhir",
+   "fichier": "menhir_incline.glb",
+   "lod_fichier": "menhir_incline_LOD1.glb",
+   "triangles": {
+    "total": 2971,
+    "Rock": 1977,
+    "RockB": 680,
+    "Moss": 314
+   },
+   "triangles_lod1": {
+    "total": 890,
+    "Moss": 94,
+    "Rock": 592,
+    "RockB": 204
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0029,
+    "pieces_identiques": true
+   },
+   "taille": [
+    15.4,
+    10.0,
+    25.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     128,
+     124,
+     118
+    ],
+    "RockB": [
+     90,
+     87,
+     85
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "cote_rocheuse"
+   ],
+   "notes": "Menhir penche de 26 studs, sommet casse, eclats a terre."
+  },
+  {
+   "nom": "trilithe_dolmen",
+   "categorie": "menhir",
+   "fichier": "trilithe_dolmen.glb",
+   "lod_fichier": "trilithe_dolmen_LOD1.glb",
+   "triangles": {
+    "total": 5092,
+    "Rock": 3435,
+    "RockB": 899,
+    "Moss": 758
+   },
+   "triangles_lod1": {
+    "total": 1526,
+    "Moss": 227,
+    "Rock": 1030,
+    "RockB": 269
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.001,
+    "pieces_identiques": true
+   },
+   "taille": [
+    21.7,
+    12.8,
+    18.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     128,
+     124,
+     118
+    ],
+    "RockB": [
+     90,
+     87,
+     85
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "prairie_vallonnee",
+    "champ_bataille_ancien",
+    "cote_rocheuse",
+    "toundra"
+   ],
+   "notes": "Dolmen : deux piliers de 15 studs et une dalle de couverture."
+  },
+  {
+   "nom": "dalle_lande_plate",
+   "categorie": "dalle",
+   "fichier": "dalle_lande_plate.glb",
+   "lod_fichier": "dalle_lande_plate_LOD1.glb",
+   "triangles": {
+    "total": 1501,
+    "Rock": 788,
+    "RockB": 243,
+    "Moss": 470
+   },
+   "triangles_lod1": {
+    "total": 448,
+    "Moss": 140,
+    "Rock": 236,
+    "RockB": 72
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.298,
+    "derive_bbox": 0.0079,
+    "pieces_identiques": true
+   },
+   "taille": [
+    53.5,
+    39.5,
+    4.7
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     146,
+     140,
+     128
+    ],
+    "RockB": [
+     106,
+     102,
+     94
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "toundra",
+    "cote_rocheuse",
+    "steppe"
+   ],
+   "notes": "Dalle plate de 46 x 32 studs, fissures croisees, mousse."
+  },
+  {
+   "nom": "dalle_lande_inclinee",
+   "categorie": "dalle",
+   "fichier": "dalle_lande_inclinee.glb",
+   "lod_fichier": "dalle_lande_inclinee_LOD1.glb",
+   "triangles": {
+    "total": 1448,
+    "Rock": 710,
+    "RockB": 376,
+    "Snow": 362
+   },
+   "triangles_lod1": {
+    "total": 433,
+    "Rock": 213,
+    "RockB": 112,
+    "Snow": 108
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0062,
+    "pieces_identiques": true
+   },
+   "taille": [
+    42.8,
+    27.3,
+    16.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     100,
+     104,
+     114
+    ],
+    "RockB": [
+     68,
+     72,
+     82
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "toundra",
+    "lande_bruyere",
+    "taiga",
+    "glacier"
+   ],
+   "notes": "Dalle inclinee a 22 degres, a demi enterree, bords en escalier."
+  },
+  {
+   "nom": "dalles_empilees",
+   "categorie": "dalle",
+   "fichier": "dalles_empilees.glb",
+   "lod_fichier": "dalles_empilees_LOD1.glb",
+   "triangles": {
+    "total": 3254,
+    "Rock": 2490,
+    "RockB": 455,
+    "Moss": 309
+   },
+   "triangles_lod1": {
+    "total": 974,
+    "Moss": 92,
+    "Rock": 746,
+    "RockB": 136
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.0041,
+    "pieces_identiques": true
+   },
+   "taille": [
+    40.4,
+    26.5,
+    8.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "falaises_calcaires",
+    "cote_rocheuse",
+    "prairie_vallonnee"
+   ],
+   "notes": "Trois dalles empilees de 34, 26 et 18 studs."
+  },
+  {
+   "nom": "basalte_massif",
+   "categorie": "basalte",
+   "fichier": "basalte_massif.glb",
+   "lod_fichier": "basalte_massif_LOD1.glb",
+   "triangles": {
+    "total": 2348,
+    "Rock": 1637,
+    "RockB": 504,
+    "Moss": 207
+   },
+   "triangles_lod1": {
+    "total": 704,
+    "Moss": 62,
+    "Rock": 491,
+    "RockB": 151
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0054,
+    "pieces_identiques": true
+   },
+   "taille": [
+    41.6,
+    55.5,
+    27.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     74,
+     74,
+     82
+    ],
+    "RockB": [
+     46,
+     46,
+     54
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "volcan_actif",
+    "plateau_foudroye",
+    "champs_geothermiques"
+   ],
+   "notes": "Massif de colonnes hexagonales (jusqu'a 26 studs), colonnes tombees et lichens."
+  },
+  {
+   "nom": "basalte_orgue",
+   "categorie": "basalte",
+   "fichier": "basalte_orgue.glb",
+   "lod_fichier": "basalte_orgue_LOD1.glb",
+   "triangles": {
+    "total": 2525,
+    "Rock": 1661,
+    "RockB": 750,
+    "Snow": 114
+   },
+   "triangles_lod1": {
+    "total": 757,
+    "Rock": 498,
+    "RockB": 225,
+    "Snow": 34
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0035,
+    "pieces_identiques": true
+   },
+   "taille": [
+    38.6,
+    22.6,
+    39.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     74,
+     74,
+     82
+    ],
+    "RockB": [
+     46,
+     46,
+     54
+    ],
+    "Snow": [
+     240,
+     245,
+     252
+    ]
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "plaine_cendres",
+    "volcan_actif",
+    "glacier",
+    "terres_corrompues"
+   ],
+   "notes": "Orgue basaltique de 36 studs, colonnes serrees et neige sur les tetes."
+  },
+  {
+   "nom": "basalte_pavage",
+   "categorie": "basalte",
+   "fichier": "basalte_pavage.glb",
+   "lod_fichier": "basalte_pavage_LOD1.glb",
+   "triangles": {
+    "total": 1057,
+    "Rock": 619,
+    "RockB": 300,
+    "Sand": 138
+   },
+   "triangles_lod1": {
+    "total": 314,
+    "Rock": 184,
+    "RockB": 89,
+    "Sand": 41
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.297,
+    "derive_bbox": 0.0287,
+    "pieces_identiques": true
+   },
+   "taille": [
+    46.4,
+    34.2,
+    10.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     74,
+     74,
+     82
+    ],
+    "RockB": [
+     46,
+     46,
+     54
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "plaine_cendres",
+    "champs_geothermiques",
+    "desert_rocheux"
+   ],
+   "notes": "Pavage de colonnes courtes (8 studs), marches naturelles."
+  },
+  {
+   "nom": "champignon_pierre_a",
+   "categorie": "champignon",
+   "fichier": "champignon_pierre_a.glb",
+   "lod_fichier": "champignon_pierre_a_LOD1.glb",
+   "triangles": {
+    "total": 3910,
+    "Rock": 2079,
+    "RockB": 1364,
+    "Sand": 467
+   },
+   "triangles_lod1": {
+    "total": 1169,
+    "Rock": 622,
+    "RockB": 408,
+    "Sand": 139
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.299,
+    "derive_bbox": 0.003,
+    "pieces_identiques": true
+   },
+   "taille": [
+    26.5,
+    23.9,
+    27.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     152,
+     92
+    ],
+    "RockB": [
+     164,
+     108,
+     64
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "desert_dunes",
+    "salines"
+   ],
+   "notes": "Champignon de pierre de 26 studs, chapeau erode en bancs."
+  },
+  {
+   "nom": "champignon_pierre_b",
+   "categorie": "champignon",
+   "fichier": "champignon_pierre_b.glb",
+   "lod_fichier": "champignon_pierre_b_LOD1.glb",
+   "triangles": {
+    "total": 4690,
+    "Rock": 2200,
+    "RockB": 2002,
+    "Sand": 488
+   },
+   "triangles_lod1": {
+    "total": 1406,
+    "Rock": 660,
+    "RockB": 600,
+    "Sand": 146
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0019,
+    "pieces_identiques": true
+   },
+   "taille": [
+    41.6,
+    29.2,
+    43.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     184,
+     98,
+     60
+    ],
+    "RockB": [
+     128,
+     62,
+     42
+    ],
+    "Sand": [
+     218,
+     194,
+     142
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "salines",
+    "foret_petrifiee"
+   ],
+   "notes": "Haute roche en champignon de 42 studs, fut etroit et chapeau penche."
+  },
+  {
+   "nom": "champignon_pierre_c",
+   "categorie": "champignon",
+   "fichier": "champignon_pierre_c.glb",
+   "lod_fichier": "champignon_pierre_c_LOD1.glb",
+   "triangles": {
+    "total": 5901,
+    "Rock": 3298,
+    "RockB": 1837,
+    "Moss": 766
+   },
+   "triangles_lod1": {
+    "total": 1768,
+    "Moss": 229,
+    "Rock": 988,
+    "RockB": 551
+   },
+   "verification_lod1": {
+    "ok": true,
+    "ratio": 0.3,
+    "derive_bbox": 0.0014,
+    "pieces_identiques": true
+   },
+   "taille": [
+    33.3,
+    20.1,
+    23.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     180,
+     154
+    ],
+    "RockB": [
+     146,
+     136,
+     116
+    ],
+    "Moss": [
+     84,
+     124,
+     52
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee",
+    "desert_rocheux",
+    "plateau_foudroye",
+    "lande_bruyere"
+   ],
+   "notes": "Deux roches en champignon voisines (22 et 15 studs)."
+  }
+ ]
+}

@@ -1,0 +1,1893 @@
+{
+ "domaine": "volcan",
+ "unite": "1 unité = 1 stud, origine au centre de la base (z = 0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Rock": "roche sombre",
+  "RockB": "roche, variation de ton",
+  "Glow": "lave, braises (Neon en jeu)",
+  "Accent": "soufre, dépôts minéraux, cristaux",
+  "Ash": "cendre, suie",
+  "Sand": "travertin, sable brûlé",
+  "Glass": "verre de foudre, eau",
+  "Snow": "vapeur"
+ },
+ "modeles": [
+  {
+   "nom": "volcan_cone_150",
+   "fichier": "volcan_cone_150.glb",
+   "lod_fichier": "volcan_cone_150_LOD1.glb",
+   "triangles": {
+    "RockB": 2665,
+    "Rock": 2516,
+    "Ash": 644,
+    "Accent": 172,
+    "Glow": 1036,
+    "total": 7033
+   },
+   "taille": [
+    152.4,
+    156.2,
+    80.5
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ],
+    "Accent": [
+     226,
+     198,
+     46
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres"
+   ],
+   "notes": "Cône volcanique : 150 studs de diamètre de base, hauteur ~75. Cratère avec lac de lave (Glow), coulées en rubans plats (Glow), strates Rock/RockB, cendres (Ash) sur les flancs bas et la lèvre, soufre (Accent) dans le cratère.",
+   "triangles_lod1": {
+    "Accent": 51,
+    "Ash": 193,
+    "Glow": 309,
+    "Rock": 753,
+    "RockB": 797,
+    "total": 2103
+   }
+  },
+  {
+   "nom": "volcan_cone_400",
+   "fichier": "volcan_cone_400.glb",
+   "lod_fichier": "volcan_cone_400_LOD1.glb",
+   "triangles": {
+    "Ash": 2128,
+    "Rock": 5042,
+    "RockB": 2963,
+    "Accent": 964,
+    "Glow": 1670,
+    "total": 12767
+   },
+   "taille": [
+    414.3,
+    400.0,
+    211.0
+   ],
+   "couleurs_defaut": {
+    "Ash": [
+     82,
+     78,
+     78
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Accent": [
+     226,
+     198,
+     46
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres"
+   ],
+   "notes": "Cône volcanique : 400 studs de diamètre de base, hauteur ~200. Cratère avec lac de lave (Glow), coulées en rubans plats (Glow), strates Rock/RockB, cendres (Ash) sur les flancs bas et la lèvre, soufre (Accent) dans le cratère.",
+   "triangles_lod1": {
+    "Accent": 288,
+    "Ash": 637,
+    "Glow": 501,
+    "Rock": 1511,
+    "RockB": 888,
+    "total": 3825
+   }
+  },
+  {
+   "nom": "volcan_cone_900",
+   "fichier": "volcan_cone_900.glb",
+   "lod_fichier": "volcan_cone_900_LOD1.glb",
+   "triangles": {
+    "RockB": 5401,
+    "Rock": 6750,
+    "Ash": 2910,
+    "Accent": 704,
+    "Glow": 2784,
+    "total": 18549
+   },
+   "taille": [
+    932.6,
+    977.2,
+    479.5
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ],
+    "Accent": [
+     226,
+     198,
+     46
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif"
+   ],
+   "notes": "Cône volcanique : 900 studs de diamètre de base, hauteur ~450. Cratère avec lac de lave (Glow), coulées en rubans plats (Glow), strates Rock/RockB, cendres (Ash) sur les flancs bas et la lèvre, soufre (Accent) dans le cratère.",
+   "triangles_lod1": {
+    "Accent": 211,
+    "Ash": 873,
+    "Glow": 835,
+    "Rock": 2023,
+    "RockB": 1618,
+    "total": 5560
+   }
+  },
+  {
+   "nom": "lave_riviere_droite",
+   "fichier": "lave_riviere_droite.glb",
+   "lod_fichier": "lave_riviere_droite_LOD1.glb",
+   "triangles": {
+    "Ash": 1238,
+    "RockB": 2042,
+    "Rock": 3184,
+    "Glow": 470,
+    "total": 6934
+   },
+   "taille": [
+    48.0,
+    46.5,
+    5.8
+   ],
+   "couleurs_defaut": {
+    "Ash": [
+     82,
+     78,
+     78
+    ],
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres"
+   ],
+   "notes": "Module de rivière de lave, 48 studs de long, 44 de large : bords identiques aux deux extrémités (lave 12 de large, berges de basalte, Glow au niveau z = 0,3), se raccorde bout à bout.",
+   "triangles_lod1": {
+    "Ash": 371,
+    "Glow": 140,
+    "Rock": 952,
+    "RockB": 612,
+    "total": 2075
+   }
+  },
+  {
+   "nom": "lave_riviere_courbe",
+   "fichier": "lave_riviere_courbe.glb",
+   "lod_fichier": "lave_riviere_courbe_LOD1.glb",
+   "triangles": {
+    "RockB": 1976,
+    "Rock": 3431,
+    "Ash": 1057,
+    "Glow": 476,
+    "total": 6940
+   },
+   "taille": [
+    66.5,
+    47.8,
+    5.9
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres"
+   ],
+   "notes": "Module de rivière de lave, 48 studs de long, 44 de large : bords identiques aux deux extrémités (lave 12 de large, berges de basalte, Glow au niveau z = 0,3), se raccorde bout à bout ; arc de 55 degrés.",
+   "triangles_lod1": {
+    "Ash": 316,
+    "Glow": 142,
+    "Rock": 1028,
+    "RockB": 591,
+    "total": 2077
+   }
+  },
+  {
+   "nom": "lave_cascade_simple",
+   "fichier": "lave_cascade_simple.glb",
+   "lod_fichier": "lave_cascade_simple_LOD1.glb",
+   "triangles": {
+    "Rock": 2751,
+    "RockB": 2632,
+    "Ash": 1141,
+    "Glow": 364,
+    "total": 6888
+   },
+   "taille": [
+    48.0,
+    44.0,
+    23.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres"
+   ],
+   "notes": "Module de chute de lave, 48 x 44 studs : plateau amont (raccord au module rivière, z de référence +18.0), falaise striée, ruban Glow qui suit la paroi, bassin Glow au pied avec éclaboussures et blocs. Sens d'écoulement : +X.",
+   "triangles_lod1": {
+    "Ash": 342,
+    "Glow": 97,
+    "Rock": 823,
+    "RockB": 788,
+    "total": 2050
+   }
+  },
+  {
+   "nom": "lave_cascade_double",
+   "fichier": "lave_cascade_double.glb",
+   "lod_fichier": "lave_cascade_double_LOD1.glb",
+   "triangles": {
+    "Rock": 2546,
+    "RockB": 4151,
+    "Ash": 355,
+    "Glow": 460,
+    "total": 7512
+   },
+   "taille": [
+    49.2,
+    44.0,
+    22.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres"
+   ],
+   "notes": "Module de chute de lave, 48 x 44 studs : plateau amont (raccord au module rivière, z de référence +18.0), falaise striée, ruban Glow qui suit la paroi, bassin Glow au pied avec éclaboussures et blocs. Sens d'écoulement : +X.",
+   "triangles_lod1": {
+    "Ash": 106,
+    "Glow": 126,
+    "Rock": 763,
+    "RockB": 1245,
+    "total": 2240
+   }
+  },
+  {
+   "nom": "fumerolle_cheminee",
+   "fichier": "fumerolle_cheminee.glb",
+   "lod_fichier": "fumerolle_cheminee_LOD1.glb",
+   "triangles": {
+    "RockB": 2132,
+    "Rock": 5162,
+    "Accent": 1544,
+    "Glow": 22,
+    "total": 8860
+   },
+   "taille": [
+    16.9,
+    16.2,
+    23.9
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Accent": [
+     226,
+     198,
+     46
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "champs_geothermiques",
+    "plaine_cendres"
+   ],
+   "notes": "Cheminée de pierre haute (22 studs) à dépôts de soufre (Accent), bouche à braises (Glow), cristaux et traînées de soufre.",
+   "triangles_lod1": {
+    "Accent": 398,
+    "Glow": 6,
+    "Rock": 1540,
+    "RockB": 632,
+    "total": 2576
+   }
+  },
+  {
+   "nom": "fumerolle_double",
+   "fichier": "fumerolle_double.glb",
+   "lod_fichier": "fumerolle_double_LOD1.glb",
+   "triangles": {
+    "Sand": 505,
+    "RockB": 3774,
+    "Rock": 4097,
+    "Accent": 1898,
+    "Glow": 38,
+    "total": 10312
+   },
+   "taille": [
+    23.3,
+    23.1,
+    16.6
+   ],
+   "couleurs_defaut": {
+    "Sand": [
+     218,
+     202,
+     168
+    ],
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Accent": [
+     226,
+     198,
+     46
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "champs_geothermiques",
+    "plaine_cendres"
+   ],
+   "notes": "Deux cheminées de hauteurs différentes sur un monticule de dépôts, soufre et braises.",
+   "triangles_lod1": {
+    "Accent": 511,
+    "Glow": 11,
+    "Rock": 1220,
+    "RockB": 1125,
+    "Sand": 151,
+    "total": 3018
+   }
+  },
+  {
+   "nom": "fumerolle_fissure",
+   "fichier": "fumerolle_fissure.glb",
+   "lod_fichier": "fumerolle_fissure_LOD1.glb",
+   "triangles": {
+    "Rock": 6588,
+    "RockB": 2398,
+    "Accent": 1982,
+    "Glow": 51,
+    "total": 11019
+   },
+   "taille": [
+    36.5,
+    37.6,
+    6.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "RockB": [
+     74,
+     66,
+     62
+    ],
+    "Accent": [
+     226,
+     198,
+     46
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "champs_geothermiques",
+    "plaine_cendres"
+   ],
+   "notes": "Crête de fissure à lèvres encroûtées de soufre (18 studs de long), fente incandescente et trois petits évents.",
+   "triangles_lod1": {
+    "Accent": 501,
+    "Glow": 15,
+    "Rock": 1955,
+    "RockB": 695,
+    "total": 3166
+   }
+  },
+  {
+   "nom": "geyser_eruption",
+   "fichier": "geyser_eruption.glb",
+   "lod_fichier": "geyser_eruption_LOD1.glb",
+   "triangles": {
+    "RockB": 1547,
+    "Sand": 621,
+    "Accent": 148,
+    "Rock": 344,
+    "Snow": 1336,
+    "total": 3996
+   },
+   "taille": [
+    28.1,
+    28.0,
+    33.1
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     128,
+     110,
+     96
+    ],
+    "Sand": [
+     218,
+     202,
+     168
+    ],
+    "Accent": [
+     236,
+     150,
+     46
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Snow": [
+     244,
+     244,
+     248
+    ]
+   },
+   "biomes": [
+    "champs_geothermiques"
+   ],
+   "notes": "Geyser en éruption : monticule de travertin en terrasses, bouche d'eau (Glass), jet de vapeur (Snow) de 34 studs de haut.",
+   "triangles_lod1": {
+    "Accent": 44,
+    "Rock": 103,
+    "RockB": 464,
+    "Sand": 185,
+    "Snow": 386,
+    "total": 1182
+   }
+  },
+  {
+   "nom": "geyser_cratere",
+   "fichier": "geyser_cratere.glb",
+   "lod_fichier": "geyser_cratere_LOD1.glb",
+   "triangles": {
+    "RockB": 2266,
+    "Sand": 562,
+    "Rock": 246,
+    "Accent": 244,
+    "Glass": 30,
+    "Snow": 1120,
+    "total": 4468
+   },
+   "taille": [
+    34.5,
+    33.9,
+    13.2
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     128,
+     110,
+     96
+    ],
+    "Sand": [
+     218,
+     202,
+     168
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Accent": [
+     236,
+     150,
+     46
+    ],
+    "Glass": [
+     96,
+     186,
+     196
+    ],
+    "Snow": [
+     244,
+     244,
+     248
+    ]
+   },
+   "biomes": [
+    "champs_geothermiques"
+   ],
+   "notes": "Cratère de geyser dormant : grande vasque (Glass) à lèvre de travertin, dômes bouillonnants et panaches de vapeur (Snow).",
+   "triangles_lod1": {
+    "Accent": 73,
+    "Glass": 9,
+    "Rock": 72,
+    "RockB": 678,
+    "Sand": 168,
+    "Snow": 336,
+    "total": 1336
+   }
+  },
+  {
+   "nom": "bassin_terrasses",
+   "fichier": "bassin_terrasses.glb",
+   "lod_fichier": "bassin_terrasses_LOD1.glb",
+   "triangles": {
+    "Rock": 2722,
+    "RockB": 2728,
+    "Sand": 1264,
+    "Accent": 1142,
+    "Glass": 130,
+    "total": 7986
+   },
+   "taille": [
+    54.7,
+    50.9,
+    9.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "RockB": [
+     122,
+     102,
+     90
+    ],
+    "Sand": [
+     236,
+     226,
+     204
+    ],
+    "Accent": [
+     236,
+     150,
+     46
+    ],
+    "Glass": [
+     70,
+     196,
+     206
+    ]
+   },
+   "biomes": [
+    "champs_geothermiques"
+   ],
+   "notes": "Cinq vasques de travertin étagées sur une pente douce (Sand, parois orange Accent, eau Glass), sol brûlé et tapis minéraux.",
+   "triangles_lod1": {
+    "Accent": 342,
+    "Glass": 39,
+    "Rock": 815,
+    "RockB": 818,
+    "Sand": 378,
+    "total": 2392
+   }
+  },
+  {
+   "nom": "bassin_prismatique",
+   "fichier": "bassin_prismatique.glb",
+   "lod_fichier": "bassin_prismatique_LOD1.glb",
+   "triangles": {
+    "Rock": 3418,
+    "RockB": 2687,
+    "Sand": 440,
+    "Accent": 671,
+    "Glass": 44,
+    "total": 7260
+   },
+   "taille": [
+    49.0,
+    50.9,
+    2.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "RockB": [
+     122,
+     102,
+     90
+    ],
+    "Sand": [
+     236,
+     226,
+     204
+    ],
+    "Accent": [
+     236,
+     150,
+     46
+    ],
+    "Glass": [
+     70,
+     196,
+     206
+    ]
+   },
+   "biomes": [
+    "champs_geothermiques"
+   ],
+   "notes": "Grande source circulaire : lèvre de travertin, eau Glass au centre, anneaux de dépôts Sand puis Accent.",
+   "triangles_lod1": {
+    "Accent": 201,
+    "Glass": 13,
+    "Rock": 1025,
+    "RockB": 806,
+    "Sand": 132,
+    "total": 2177
+   }
+  },
+  {
+   "nom": "bassin_chapelet",
+   "fichier": "bassin_chapelet.glb",
+   "lod_fichier": "bassin_chapelet_LOD1.glb",
+   "triangles": {
+    "RockB": 3770,
+    "Rock": 2746,
+    "Sand": 1419,
+    "Accent": 1044,
+    "Glass": 96,
+    "Glow": 8,
+    "total": 9083
+   },
+   "taille": [
+    50.1,
+    50.4,
+    5.6
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     122,
+     102,
+     90
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Sand": [
+     236,
+     226,
+     204
+    ],
+    "Accent": [
+     236,
+     150,
+     46
+    ],
+    "Glass": [
+     70,
+     196,
+     206
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ]
+   },
+   "biomes": [
+    "champs_geothermiques"
+   ],
+   "notes": "Chapelet de quatre vasques de tailles différentes reliées par des seuils, évent fumant et blocs.",
+   "triangles_lod1": {
+    "Accent": 299,
+    "Glass": 28,
+    "Glow": 2,
+    "Rock": 820,
+    "RockB": 1124,
+    "Sand": 424,
+    "total": 2697
+   }
+  },
+  {
+   "nom": "basalte_colonnes_a",
+   "fichier": "basalte_colonnes_a.glb",
+   "lod_fichier": "basalte_colonnes_a_LOD1.glb",
+   "triangles": {
+    "RockB": 918,
+    "Rock": 1128,
+    "Accent": 300,
+    "Ash": 182,
+    "total": 2528
+   },
+   "taille": [
+    26.1,
+    28.2,
+    17.0
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     86,
+     80,
+     82
+    ],
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Accent": [
+     196,
+     170,
+     60
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "champs_geothermiques"
+   ],
+   "notes": "Orgue de basalte : amas dense de colonnes hexagonales (jusqu'à 17 studs), jointures décalées, éboulis et lichens de soufre.",
+   "triangles_lod1": {
+    "Accent": 90,
+    "Ash": 54,
+    "Rock": 338,
+    "RockB": 275,
+    "total": 757
+   }
+  },
+  {
+   "nom": "basalte_colonnes_b",
+   "fichier": "basalte_colonnes_b.glb",
+   "lod_fichier": "basalte_colonnes_b_LOD1.glb",
+   "triangles": {
+    "Rock": 1274,
+    "Accent": 280,
+    "RockB": 951,
+    "Ash": 195,
+    "total": 2700
+   },
+   "taille": [
+    39.2,
+    17.0,
+    14.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "Accent": [
+     196,
+     170,
+     60
+    ],
+    "RockB": [
+     86,
+     80,
+     82
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "champs_geothermiques"
+   ],
+   "notes": "Mur de colonnes basaltiques inclinées en croissant (24 studs de large), colonnes tombées et éclats au pied.",
+   "triangles_lod1": {
+    "Accent": 84,
+    "Ash": 58,
+    "Rock": 381,
+    "RockB": 284,
+    "total": 807
+   }
+  },
+  {
+   "nom": "basalte_bloc",
+   "fichier": "basalte_bloc.glb",
+   "lod_fichier": "basalte_bloc_LOD1.glb",
+   "triangles": {
+    "Rock": 1292,
+    "RockB": 589,
+    "Accent": 24,
+    "Ash": 175,
+    "total": 2080
+   },
+   "taille": [
+    27.4,
+    23.8,
+    9.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     56,
+     50,
+     54
+    ],
+    "RockB": [
+     86,
+     80,
+     82
+    ],
+    "Accent": [
+     196,
+     170,
+     60
+    ],
+    "Ash": [
+     82,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "plateau_foudroye",
+    "champs_geothermiques"
+   ],
+   "notes": "Gros bloc de basalte fracturé, formé de blocs anguleux, strates et lichens (Accent).",
+   "triangles_lod1": {
+    "Accent": 7,
+    "Ash": 52,
+    "Rock": 386,
+    "RockB": 175,
+    "total": 620
+   }
+  },
+  {
+   "nom": "obsidienne_eclats",
+   "fichier": "obsidienne_eclats.glb",
+   "lod_fichier": "obsidienne_eclats_LOD1.glb",
+   "triangles": {
+    "Rock": 360,
+    "RockB": 150,
+    "total": 510
+   },
+   "taille": [
+    16.6,
+    15.0,
+    14.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     26,
+     24,
+     36
+    ],
+    "RockB": [
+     66,
+     62,
+     96
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plateau_foudroye",
+    "plaine_cendres"
+   ],
+   "notes": "Grappe d'éclats d'obsidienne (jusqu'à 16 studs), pointes à reflets RockB, esquilles au sol.",
+   "triangles_lod1": {
+    "Rock": 100,
+    "RockB": 40,
+    "total": 140
+   }
+  },
+  {
+   "nom": "obsidienne_dalle",
+   "fichier": "obsidienne_dalle.glb",
+   "lod_fichier": "obsidienne_dalle_LOD1.glb",
+   "triangles": {
+    "Rock": 487,
+    "RockB": 317,
+    "total": 804
+   },
+   "taille": [
+    35.8,
+    29.6,
+    7.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     26,
+     24,
+     36
+    ],
+    "RockB": [
+     66,
+     62,
+     96
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plateau_foudroye",
+    "plaine_cendres"
+   ],
+   "notes": "Grande dalle d'obsidienne brisée : face supérieure brillante (RockB), éclats dressés et esquilles.",
+   "triangles_lod1": {
+    "Rock": 138,
+    "RockB": 86,
+    "total": 224
+   }
+  },
+  {
+   "nom": "fulgurite_arbre",
+   "fichier": "fulgurite_arbre.glb",
+   "lod_fichier": "fulgurite_arbre_LOD1.glb",
+   "triangles": {
+    "Ash": 1372,
+    "Sand": 276,
+    "Glass": 1482,
+    "total": 3130
+   },
+   "taille": [
+    16.2,
+    15.6,
+    20.3
+   ],
+   "couleurs_defaut": {
+    "Ash": [
+     60,
+     56,
+     56
+    ],
+    "Sand": [
+     178,
+     150,
+     112
+    ],
+    "Glass": [
+     170,
+     188,
+     170
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye",
+    "desert_rocheux",
+    "plaine_cendres"
+   ],
+   "notes": "Fulgurite ramifiée (tubes de verre de foudre, 15 studs) dressée sur un monticule de sable vitrifié.",
+   "triangles_lod1": {
+    "Ash": 410,
+    "Glass": 444,
+    "Sand": 81,
+    "total": 935
+   }
+  },
+  {
+   "nom": "fulgurite_touffe",
+   "fichier": "fulgurite_touffe.glb",
+   "lod_fichier": "fulgurite_touffe_LOD1.glb",
+   "triangles": {
+    "Sand": 1488,
+    "Glass": 3588,
+    "Ash": 160,
+    "total": 5236
+   },
+   "taille": [
+    17.0,
+    16.4,
+    8.7
+   ],
+   "couleurs_defaut": {
+    "Sand": [
+     178,
+     150,
+     112
+    ],
+    "Glass": [
+     170,
+     188,
+     170
+    ],
+    "Ash": [
+     60,
+     56,
+     56
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye",
+    "desert_rocheux",
+    "plaine_cendres"
+   ],
+   "notes": "Touffe de cinq fulgurites courtes sortant d'un sable brûlé fissuré.",
+   "triangles_lod1": {
+    "Ash": 48,
+    "Glass": 1076,
+    "Sand": 446,
+    "total": 1570
+   }
+  },
+  {
+   "nom": "fulgurite_reseau",
+   "fichier": "fulgurite_reseau.glb",
+   "lod_fichier": "fulgurite_reseau_LOD1.glb",
+   "triangles": {
+    "Ash": 660,
+    "Sand": 988,
+    "Glass": 4056,
+    "total": 5704
+   },
+   "taille": [
+    28.5,
+    28.3,
+    14.3
+   ],
+   "couleurs_defaut": {
+    "Ash": [
+     60,
+     56,
+     56
+    ],
+    "Sand": [
+     178,
+     150,
+     112
+    ],
+    "Glass": [
+     170,
+     188,
+     170
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye",
+    "desert_rocheux",
+    "plaine_cendres"
+   ],
+   "notes": "Réseau de fulgurites couché sur le sable : branches étalées en étoile, partiellement affleurantes.",
+   "triangles_lod1": {
+    "Ash": 197,
+    "Glass": 1215,
+    "Sand": 296,
+    "total": 1708
+   }
+  },
+  {
+   "nom": "piton_foudroye_a",
+   "fichier": "piton_foudroye_a.glb",
+   "lod_fichier": "piton_foudroye_a_LOD1.glb",
+   "triangles": {
+    "RockB": 947,
+    "Rock": 1163,
+    "Ash": 480,
+    "Glow": 20,
+    "Glass": 440,
+    "total": 3050
+   },
+   "taille": [
+    32.3,
+    35.2,
+    50.0
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     118,
+     104,
+     92
+    ],
+    "Rock": [
+     70,
+     64,
+     66
+    ],
+    "Ash": [
+     34,
+     30,
+     32
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ],
+    "Glass": [
+     190,
+     206,
+     190
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye"
+   ],
+   "notes": "Piton rocheux de 46 studs fendu par la foudre : fente brûlée (Ash) avec lueur (Glow), veine de verre de foudre (Glass) en zigzag, éclats au pied.",
+   "triangles_lod1": {
+    "Ash": 143,
+    "Glass": 132,
+    "Glow": 6,
+    "Rock": 346,
+    "RockB": 280,
+    "total": 907
+   }
+  },
+  {
+   "nom": "piton_foudroye_b",
+   "fichier": "piton_foudroye_b.glb",
+   "lod_fichier": "piton_foudroye_b_LOD1.glb",
+   "triangles": {
+    "RockB": 1041,
+    "Rock": 1719,
+    "Ash": 496,
+    "Glow": 36,
+    "Glass": 848,
+    "total": 4140
+   },
+   "taille": [
+    30.2,
+    29.8,
+    37.7
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     118,
+     104,
+     92
+    ],
+    "Rock": [
+     70,
+     64,
+     66
+    ],
+    "Ash": [
+     34,
+     30,
+     32
+    ],
+    "Glow": [
+     255,
+     112,
+     24
+    ],
+    "Glass": [
+     190,
+     206,
+     190
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye"
+   ],
+   "notes": "Deux pitons jumeaux (34 et 26 studs) pontés par une arche de verre fondu (Glass), flancs calcinés (Ash), fente incandescente.",
+   "triangles_lod1": {
+    "Ash": 148,
+    "Glass": 254,
+    "Glow": 10,
+    "Rock": 511,
+    "RockB": 307,
+    "total": 1230
+   }
+  },
+  {
+   "nom": "roche_aimantee_a",
+   "fichier": "roche_aimantee_a.glb",
+   "lod_fichier": "roche_aimantee_a_LOD1.glb",
+   "triangles": {
+    "Ash": 710,
+    "Rock": 4576,
+    "RockB": 1389,
+    "Accent": 874,
+    "Glow": 1577,
+    "total": 9126
+   },
+   "taille": [
+    24.9,
+    23.1,
+    17.4
+   ],
+   "couleurs_defaut": {
+    "Ash": [
+     40,
+     36,
+     38
+    ],
+    "Rock": [
+     52,
+     50,
+     58
+    ],
+    "RockB": [
+     92,
+     86,
+     98
+    ],
+    "Accent": [
+     160,
+     78,
+     54
+    ],
+    "Glow": [
+     110,
+     190,
+     255
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye",
+    "volcan_actif"
+   ],
+   "notes": "Bloc aimanté de 12 studs en lévitation à 3 studs du sol, anneaux d'énergie (Glow bleu), filons de minerai (Accent), satellites flottants.",
+   "triangles_lod1": {
+    "Accent": 261,
+    "Ash": 213,
+    "Glow": 473,
+    "Rock": 1343,
+    "RockB": 416,
+    "total": 2706
+   }
+  },
+  {
+   "nom": "roche_aimantee_b",
+   "fichier": "roche_aimantee_b.glb",
+   "lod_fichier": "roche_aimantee_b_LOD1.glb",
+   "triangles": {
+    "Ash": 969,
+    "Rock": 1879,
+    "Accent": 49,
+    "RockB": 1636,
+    "Glow": 1425,
+    "total": 5958
+   },
+   "taille": [
+    22.2,
+    22.8,
+    19.8
+   ],
+   "couleurs_defaut": {
+    "Ash": [
+     40,
+     36,
+     38
+    ],
+    "Rock": [
+     52,
+     50,
+     58
+    ],
+    "Accent": [
+     160,
+     78,
+     54
+    ],
+    "RockB": [
+     92,
+     86,
+     98
+    ],
+    "Glow": [
+     110,
+     190,
+     255
+    ]
+   },
+   "biomes": [
+    "plateau_foudroye",
+    "volcan_actif"
+   ],
+   "notes": "Totem de quatre dalles aimantées superposées en apesanteur (1,2 stud d'écart), anneaux Glow entre les dalles, socle brûlé.",
+   "triangles_lod1": {
+    "Accent": 14,
+    "Ash": 290,
+    "Glow": 427,
+    "Rock": 563,
+    "RockB": 489,
+    "total": 1783
+   }
+  },
+  {
+   "nom": "tronc_petrifie_a",
+   "fichier": "tronc_petrifie_a.glb",
+   "lod_fichier": "tronc_petrifie_a_LOD1.glb",
+   "triangles": {
+    "RockB": 1934,
+    "Rock": 3886,
+    "Accent": 1347,
+    "total": 7167
+   },
+   "taille": [
+    23.9,
+    22.1,
+    26.5
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     168,
+     148,
+     124
+    ],
+    "Rock": [
+     112,
+     98,
+     86
+    ],
+    "Accent": [
+     214,
+     120,
+     96
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee"
+   ],
+   "notes": "Tronc pétrifié debout (24 studs), deux fractures décalées avec cristaux, trois branches cassées à coupe agatisée (Accent/RockB), racines de pierre.",
+   "triangles_lod1": {
+    "Accent": 370,
+    "Rock": 1162,
+    "RockB": 577,
+    "total": 2109
+   }
+  },
+  {
+   "nom": "tronc_petrifie_b",
+   "fichier": "tronc_petrifie_b.glb",
+   "lod_fichier": "tronc_petrifie_b_LOD1.glb",
+   "triangles": {
+    "RockB": 2320,
+    "Rock": 3158,
+    "Accent": 1147,
+    "total": 6625
+   },
+   "taille": [
+    25.9,
+    23.0,
+    23.1
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     168,
+     148,
+     124
+    ],
+    "Rock": [
+     112,
+     98,
+     86
+    ],
+    "Accent": [
+     214,
+     120,
+     96
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee"
+   ],
+   "notes": "Tronc pétrifié penché (20 studs) : encoche fissurée, grande branche arquée cassée, éclats au sol.",
+   "triangles_lod1": {
+    "Accent": 326,
+    "Rock": 940,
+    "RockB": 691,
+    "total": 1957
+   }
+  },
+  {
+   "nom": "tronc_petrifie_c",
+   "fichier": "tronc_petrifie_c.glb",
+   "lod_fichier": "tronc_petrifie_c_LOD1.glb",
+   "triangles": {
+    "RockB": 1990,
+    "Rock": 2330,
+    "Accent": 480,
+    "total": 4800
+   },
+   "taille": [
+    35.1,
+    23.5,
+    12.2
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     168,
+     148,
+     124
+    ],
+    "Rock": [
+     112,
+     98,
+     86
+    ],
+    "Accent": [
+     214,
+     120,
+     96
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee"
+   ],
+   "notes": "Tronc pétrifié couché (28 studs) : une extrémité sectionnée avec cernes concentriques, l'autre brisée, moignons de branches.",
+   "triangles_lod1": {
+    "Accent": 123,
+    "Rock": 695,
+    "RockB": 597,
+    "total": 1415
+   }
+  },
+  {
+   "nom": "tronc_petrifie_d",
+   "fichier": "tronc_petrifie_d.glb",
+   "lod_fichier": "tronc_petrifie_d_LOD1.glb",
+   "triangles": {
+    "Rock": 2875,
+    "RockB": 2719,
+    "Accent": 1093,
+    "total": 6687
+   },
+   "taille": [
+    38.0,
+    31.3,
+    17.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     112,
+     98,
+     86
+    ],
+    "RockB": [
+     168,
+     148,
+     124
+    ],
+    "Accent": [
+     214,
+     120,
+     96
+    ]
+   },
+   "biomes": [
+    "foret_petrifiee"
+   ],
+   "notes": "Souche géante pétrifiée (13 studs) : racines élargies, brèche béante, deux branches brisées dressées.",
+   "triangles_lod1": {
+    "Accent": 317,
+    "Rock": 858,
+    "RockB": 811,
+    "total": 1986
+   }
+  },
+  {
+   "nom": "tronc_calcine_a",
+   "fichier": "tronc_calcine_a.glb",
+   "lod_fichier": "tronc_calcine_a_LOD1.glb",
+   "triangles": {
+    "Rock": 2857,
+    "Ash": 1215,
+    "RockB": 2538,
+    "Glow": 260,
+    "total": 6870
+   },
+   "taille": [
+    18.9,
+    17.7,
+    18.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     34,
+     30,
+     30
+    ],
+    "Ash": [
+     132,
+     128,
+     126
+    ],
+    "RockB": [
+     84,
+     78,
+     76
+    ],
+    "Glow": [
+     255,
+     98,
+     20
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif",
+    "foret_petrifiee"
+   ],
+   "notes": "Tronc calciné debout (17 studs), écorce en plaques craquelées avec braises (Glow) dans les fissures, sommet brisé incandescent, cendres au pied.",
+   "triangles_lod1": {
+    "Ash": 360,
+    "Glow": 70,
+    "Rock": 850,
+    "RockB": 752,
+    "total": 2032
+   }
+  },
+  {
+   "nom": "tronc_calcine_b",
+   "fichier": "tronc_calcine_b.glb",
+   "lod_fichier": "tronc_calcine_b_LOD1.glb",
+   "triangles": {
+    "Ash": 767,
+    "Rock": 815,
+    "RockB": 370,
+    "Glow": 146,
+    "total": 2098
+   },
+   "taille": [
+    25.9,
+    27.3,
+    8.6
+   ],
+   "couleurs_defaut": {
+    "Ash": [
+     132,
+     128,
+     126
+    ],
+    "Rock": [
+     34,
+     30,
+     30
+    ],
+    "RockB": [
+     84,
+     78,
+     76
+    ],
+    "Glow": [
+     255,
+     98,
+     20
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif",
+    "foret_petrifiee"
+   ],
+   "notes": "Tronc calciné abattu (21 studs) et fendu : plaques d'écorce, braises entre les crevasses, branches brisées, cendres.",
+   "triangles_lod1": {
+    "Ash": 229,
+    "Glow": 27,
+    "Rock": 240,
+    "RockB": 110,
+    "total": 606
+   }
+  },
+  {
+   "nom": "souche_fendue",
+   "fichier": "souche_fendue.glb",
+   "lod_fichier": "souche_fendue_LOD1.glb",
+   "triangles": {
+    "Rock": 1008,
+    "Ash": 305,
+    "RockB": 393,
+    "Glow": 120,
+    "total": 1826
+   },
+   "taille": [
+    16.5,
+    16.1,
+    9.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     34,
+     30,
+     30
+    ],
+    "Ash": [
+     132,
+     128,
+     126
+    ],
+    "RockB": [
+     84,
+     78,
+     76
+    ],
+    "Glow": [
+     255,
+     98,
+     20
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif",
+    "foret_petrifiee"
+   ],
+   "notes": "Souche calcinée fendue en trois éclats divergents (5 à 7 studs), braises (Glow) au cœur de la fente, racines et cendres.",
+   "triangles_lod1": {
+    "Ash": 91,
+    "Glow": 26,
+    "Rock": 300,
+    "RockB": 117,
+    "total": 534
+   }
+  },
+  {
+   "nom": "ossements_brules",
+   "fichier": "ossements_brules.glb",
+   "lod_fichier": "ossements_brules_LOD1.glb",
+   "triangles": {
+    "Rock": 4123,
+    "Ash": 1004,
+    "RockB": 5189,
+    "Glow": 40,
+    "total": 10356
+   },
+   "taille": [
+    35.0,
+    34.9,
+    7.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     46,
+     40,
+     38
+    ],
+    "Ash": [
+     92,
+     88,
+     86
+    ],
+    "RockB": [
+     208,
+     196,
+     174
+    ],
+    "Glow": [
+     255,
+     110,
+     30
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif",
+    "foret_petrifiee",
+    "plateau_foudroye"
+   ],
+   "notes": "Dépouille d'une grande bête : cage thoracique à demi effondrée (RockB os, Rock calciné), colonne, crâne à crocs et cornes, os épars, sol brûlé (Ash) et braises.",
+   "triangles_lod1": {
+    "Ash": 300,
+    "Glow": 10,
+    "Rock": 1233,
+    "RockB": 1513,
+    "total": 3056
+   }
+  },
+  {
+   "nom": "forge_naturelle",
+   "fichier": "forge_naturelle.glb",
+   "lod_fichier": "forge_naturelle_LOD1.glb",
+   "triangles": {
+    "Rock": 2772,
+    "Ash": 572,
+    "RockB": 1285,
+    "Glow": 147,
+    "Accent": 329,
+    "total": 5105
+   },
+   "taille": [
+    41.1,
+    39.6,
+    16.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     44,
+     40,
+     46
+    ],
+    "Ash": [
+     70,
+     66,
+     68
+    ],
+    "RockB": [
+     86,
+     78,
+     84
+    ],
+    "Glow": [
+     255,
+     120,
+     26
+    ],
+    "Accent": [
+     196,
+     98,
+     52
+    ]
+   },
+   "biomes": [
+    "volcan_actif"
+   ],
+   "notes": "Forge naturelle : arche de basalte (colonnes hexagonales rayonnantes sur trois rangées), chambre de braises (Glow), cheminée de tirage, enclume de roche et minerai (Accent).",
+   "triangles_lod1": {
+    "Accent": 84,
+    "Ash": 170,
+    "Glow": 26,
+    "Rock": 831,
+    "RockB": 384,
+    "total": 1495
+   }
+  }
+ ]
+}

@@ -1,0 +1,1137 @@
+{
+ "Fontaine": {
+  "triangles": 716,
+  "dimensions": [
+   18.16,
+   18.16,
+   12.5
+  ],
+  "couleurs": {
+   "pierre_sombre": [
+    112,
+    108,
+    102
+   ],
+   "pierre": [
+    150,
+    142,
+    128
+   ],
+   "margelle": [
+    190,
+    182,
+    164
+   ],
+   "eau": [
+    74,
+    138,
+    162
+   ]
+  }
+ },
+ "Lampadaire": {
+  "triangles": 182,
+  "dimensions": [
+   1.85,
+   1.85,
+   11.9
+  ],
+  "couleurs": {
+   "pierre": [
+    112,
+    108,
+    102
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "lueur": [
+    255,
+    206,
+    112
+   ]
+  }
+ },
+ "Lampadaire_double": {
+  "triangles": 266,
+  "dimensions": [
+   6.43,
+   2.22,
+   13.6
+  ],
+  "couleurs": {
+   "pierre": [
+    112,
+    108,
+    102
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "lueur": [
+    255,
+    206,
+    112
+   ]
+  }
+ },
+ "Etal_fruits": {
+  "triangles": 780,
+  "dimensions": [
+   8.8,
+   6.35,
+   7.9
+  ],
+  "couleurs": {
+   "bois_sombre": [
+    80,
+    56,
+    38
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ],
+   "planches": [
+    170,
+    130,
+    86
+   ],
+   "toile": [
+    156,
+    66,
+    52
+   ],
+   "toile_claire": [
+    224,
+    212,
+    184
+   ],
+   "rouge": [
+    176,
+    52,
+    40
+   ],
+   "orange": [
+    212,
+    130,
+    44
+   ],
+   "vert": [
+    120,
+    144,
+    52
+   ]
+  }
+ },
+ "Etal_tissus": {
+  "triangles": 492,
+  "dimensions": [
+   8.8,
+   6.35,
+   7.9
+  ],
+  "couleurs": {
+   "bois_sombre": [
+    80,
+    56,
+    38
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ],
+   "planches": [
+    170,
+    130,
+    86
+   ],
+   "toile": [
+    62,
+    98,
+    122
+   ],
+   "toile_claire": [
+    224,
+    212,
+    184
+   ],
+   "pourpre": [
+    116,
+    70,
+    104
+   ],
+   "ocre": [
+    188,
+    142,
+    62
+   ],
+   "sauge": [
+    104,
+    128,
+    104
+   ]
+  }
+ },
+ "Banc": {
+  "triangles": 152,
+  "dimensions": [
+   6.8,
+   2.57,
+   4.01
+  ],
+  "couleurs": {
+   "pierre": [
+    150,
+    142,
+    128
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ]
+  }
+ },
+ "Puits": {
+  "triangles": 384,
+  "dimensions": [
+   8.88,
+   7.9,
+   11.4
+  ],
+  "couleurs": {
+   "pierre": [
+    150,
+    142,
+    128
+   ],
+   "margelle": [
+    190,
+    182,
+    164
+   ],
+   "eau": [
+    44,
+    84,
+    100
+   ],
+   "bois_sombre": [
+    80,
+    56,
+    38
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ],
+   "corde": [
+    176,
+    150,
+    104
+   ],
+   "seau": [
+    170,
+    130,
+    86
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "toit": [
+    128,
+    60,
+    44
+   ]
+  }
+ },
+ "Tonneau": {
+  "triangles": 534,
+  "dimensions": [
+   3.17,
+   3.17,
+   3.56
+  ],
+  "couleurs": {
+   "bois": [
+    122,
+    86,
+    54
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "couvercle": [
+    170,
+    130,
+    86
+   ]
+  }
+ },
+ "Tonneaux_pile": {
+  "triangles": 1644,
+  "dimensions": [
+   8.2,
+   3.56,
+   6.03
+  ],
+  "couleurs": {
+   "bois": [
+    122,
+    86,
+    54
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "couvercle": [
+    170,
+    130,
+    86
+   ],
+   "cale": [
+    80,
+    56,
+    38
+   ]
+  }
+ },
+ "Caisse": {
+  "triangles": 164,
+  "dimensions": [
+   3.0,
+   3.0,
+   3.0
+  ],
+  "couleurs": {
+   "planches": [
+    170,
+    130,
+    86
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ]
+  }
+ },
+ "Caisses_pile": {
+  "triangles": 672,
+  "dimensions": [
+   6.87,
+   5.13,
+   5.2
+  ],
+  "couleurs": {
+   "planches": [
+    170,
+    130,
+    86
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ]
+  }
+ },
+ "Charrette": {
+  "triangles": 1082,
+  "dimensions": [
+   7.1,
+   11.73,
+   4.69
+  ],
+  "couleurs": {
+   "bois_sombre": [
+    80,
+    56,
+    38
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "planches": [
+    170,
+    130,
+    86
+   ],
+   "sacs": [
+    176,
+    150,
+    104
+   ]
+  }
+ },
+ "Panneau_indicateur": {
+  "triangles": 371,
+  "dimensions": [
+   7.49,
+   3.3,
+   9.1
+  ],
+  "couleurs": {
+   "pierre": [
+    150,
+    142,
+    128
+   ],
+   "bois_sombre": [
+    80,
+    56,
+    38
+   ],
+   "fer": [
+    52,
+    54,
+    60
+   ],
+   "planches": [
+    170,
+    130,
+    86
+   ],
+   "bois": [
+    122,
+    86,
+    54
+   ]
+  }
+ },
+ "Pont_pierre": {
+  "triangles": 1768,
+  "dimensions": [
+   15.0,
+   42.2,
+   10.5
+  ],
+  "couleurs": {
+   "pierre": [
+    150,
+    142,
+    128
+   ],
+   "paves": [
+    190,
+    182,
+    164
+   ],
+   "pierre_sombre": [
+    112,
+    108,
+    102
+   ]
+  }
+ },
+ "Ponton": {
+  "triangles": 1188,
+  "dimensions": [
+   9.55,
+   28.74,
+   5.2
+  ],
+  "couleurs": {
+   "bois": [
+    122,
+    86,
+    54
+   ],
+   "planches": [
+    170,
+    130,
+    86
+   ],
+   "bois_sombre": [
+    80,
+    56,
+    38
+   ],
+   "corde": [
+    176,
+    150,
+    104
+   ]
+  }
+ },
+ "Pierre_teleportation": {
+  "triangles": 886,
+  "dimensions": [
+   19.32,
+   19.32,
+   29.0
+  ],
+  "couleurs": {
+   "pierre_sombre": [
+    112,
+    108,
+    102
+   ],
+   "pierre": [
+    150,
+    142,
+    128
+   ],
+   "lueur": [
+    92,
+    236,
+    232
+   ],
+   "monolithe": [
+    86,
+    92,
+    110
+   ],
+   "or": [
+    212,
+    172,
+    80
+   ]
+  }
+ },
+ "Rocher_petit": {
+  "triangles": 94,
+  "dimensions": [
+   4.42,
+   3.0,
+   2.06
+  ],
+  "couleurs": {
+   "roche": [
+    124,
+    118,
+    108
+   ],
+   "roche_sombre": [
+    98,
+    94,
+    88
+   ]
+  }
+ },
+ "Rocher_moyen": {
+  "triangles": 170,
+  "dimensions": [
+   9.8,
+   6.5,
+   5.51
+  ],
+  "couleurs": {
+   "roche": [
+    124,
+    118,
+    108
+   ],
+   "roche_sombre": [
+    98,
+    94,
+    88
+   ]
+  }
+ },
+ "Rocher_grand": {
+  "triangles": 513,
+  "dimensions": [
+   20.02,
+   12.15,
+   13.77
+  ],
+  "couleurs": {
+   "roche": [
+    124,
+    118,
+    108
+   ],
+   "roche_sombre": [
+    98,
+    94,
+    88
+   ],
+   "mousse": [
+    86,
+    110,
+    52
+   ]
+  }
+ },
+ "Rocher_mousse": {
+  "triangles": 294,
+  "dimensions": [
+   7.82,
+   5.94,
+   4.35
+  ],
+  "couleurs": {
+   "roche": [
+    106,
+    106,
+    96
+   ],
+   "mousse": [
+    86,
+    110,
+    52
+   ],
+   "pied": [
+    224,
+    212,
+    184
+   ],
+   "chapeau": [
+    166,
+    70,
+    50
+   ]
+  }
+ },
+ "Buisson": {
+  "triangles": 618,
+  "dimensions": [
+   7.6,
+   5.82,
+   3.72
+  ],
+  "couleurs": {
+   "feuillage": [
+    78,
+    110,
+    48
+   ]
+  }
+ },
+ "Buisson_baies": {
+  "triangles": 1344,
+  "dimensions": [
+   7.68,
+   5.76,
+   4.12
+  ],
+  "couleurs": {
+   "feuillage": [
+    64,
+    98,
+    54
+   ],
+   "baies": [
+    172,
+    44,
+    54
+   ]
+  }
+ },
+ "Buisson_sec": {
+  "triangles": 588,
+  "dimensions": [
+   4.72,
+   4.37,
+   3.71
+  ],
+  "couleurs": {
+   "bois_sec": [
+    140,
+    108,
+    72
+   ],
+   "feuilles_seches": [
+    168,
+    148,
+    88
+   ]
+  }
+ },
+ "Roseaux": {
+  "triangles": 580,
+  "dimensions": [
+   5.98,
+   5.8,
+   6.42
+  ],
+  "couleurs": {
+   "tige_seche": [
+    162,
+    148,
+    88
+   ],
+   "tige": [
+    112,
+    128,
+    62
+   ],
+   "quenouille": [
+    96,
+    62,
+    40
+   ]
+  }
+ },
+ "Roseaux_touffe": {
+  "triangles": 175,
+  "dimensions": [
+   4.6,
+   4.42,
+   5.89
+  ],
+  "couleurs": {
+   "tige_seche": [
+    162,
+    148,
+    88
+   ],
+   "tige": [
+    112,
+    128,
+    62
+   ],
+   "vase": [
+    82,
+    70,
+    52
+   ]
+  }
+ },
+ "Champignon_geant": {
+  "triangles": 712,
+  "dimensions": [
+   14.98,
+   13.52,
+   17.62
+  ],
+  "couleurs": {
+   "pied": [
+    214,
+    204,
+    178
+   ],
+   "lamelles": [
+    168,
+    150,
+    124
+   ],
+   "chapeau": [
+    122,
+    72,
+    112
+   ],
+   "taches": [
+    224,
+    212,
+    184
+   ]
+  }
+ },
+ "Champignons_grappe": {
+  "triangles": 1424,
+  "dimensions": [
+   10.08,
+   7.37,
+   7.85
+  ],
+  "couleurs": {
+   "pied": [
+    214,
+    204,
+    178
+   ],
+   "lamelles": [
+    168,
+    150,
+    124
+   ],
+   "chapeau": [
+    64,
+    126,
+    128
+   ],
+   "taches": [
+    224,
+    212,
+    184
+   ]
+  }
+ },
+ "Cactus_colonne": {
+  "triangles": 644,
+  "dimensions": [
+   7.17,
+   4.35,
+   12.7
+  ],
+  "couleurs": {
+   "cactus": [
+    88,
+    122,
+    72
+   ],
+   "fleur": [
+    212,
+    100,
+    108
+   ],
+   "sable": [
+    196,
+    176,
+    134
+   ]
+  }
+ },
+ "Cactus_rond": {
+  "triangles": 894,
+  "dimensions": [
+   6.89,
+   4.51,
+   3.55
+  ],
+  "couleurs": {
+   "cactus": [
+    96,
+    128,
+    70
+   ],
+   "epines": [
+    224,
+    212,
+    184
+   ],
+   "fleur": [
+    212,
+    100,
+    108
+   ]
+  }
+ },
+ "Cristal_sel": {
+  "triangles": 125,
+  "dimensions": [
+   5.32,
+   4.84,
+   5.07
+  ],
+  "couleurs": {
+   "sel": [
+    236,
+    226,
+    218
+   ],
+   "sel_rose": [
+    222,
+    184,
+    176
+   ],
+   "croute": [
+    206,
+    198,
+    182
+   ]
+  }
+ },
+ "Cristal_sel_amas": {
+  "triangles": 266,
+  "dimensions": [
+   10.56,
+   10.42,
+   5.56
+  ],
+  "couleurs": {
+   "sel_rose": [
+    222,
+    184,
+    176
+   ],
+   "sel": [
+    236,
+    226,
+    218
+   ],
+   "croute": [
+    206,
+    198,
+    182
+   ]
+  }
+ },
+ "Cristal_glace": {
+  "triangles": 148,
+  "dimensions": [
+   8.36,
+   6.07,
+   11.07
+  ],
+  "couleurs": {
+   "glace": [
+    150,
+    206,
+    236
+   ],
+   "glace_claire": [
+    206,
+    236,
+    248
+   ],
+   "neige": [
+    232,
+    238,
+    244
+   ]
+  }
+ },
+ "Cristal_glace_amas": {
+  "triangles": 282,
+  "dimensions": [
+   10.89,
+   10.51,
+   7.45
+  ],
+  "couleurs": {
+   "glace_claire": [
+    206,
+    236,
+    248
+   ],
+   "glace": [
+    150,
+    206,
+    236
+   ],
+   "neige": [
+    232,
+    238,
+    244
+   ]
+  }
+ },
+ "Rocher_neige": {
+  "triangles": 312,
+  "dimensions": [
+   9.86,
+   7.29,
+   6.53
+  ],
+  "couleurs": {
+   "roche": [
+    104,
+    112,
+    124
+   ],
+   "neige": [
+    232,
+    238,
+    244
+   ]
+  }
+ },
+ "Rocher_volcanique": {
+  "triangles": 412,
+  "dimensions": [
+   11.19,
+   8.68,
+   5.89
+  ],
+  "couleurs": {
+   "basalte": [
+    52,
+    46,
+    46
+   ],
+   "lave": [
+    255,
+    108,
+    28
+   ]
+  }
+ },
+ "Colonnes_basalte": {
+  "triangles": 435,
+  "dimensions": [
+   9.48,
+   7.94,
+   10.0
+  ],
+  "couleurs": {
+   "basalte_clair": [
+    80,
+    72,
+    70
+   ],
+   "basalte": [
+    58,
+    52,
+    52
+   ],
+   "lave": [
+    255,
+    108,
+    28
+   ]
+  }
+ },
+ "Ruine_colonne": {
+  "triangles": 396,
+  "dimensions": [
+   12.4,
+   6.86,
+   12.38
+  ],
+  "couleurs": {
+   "pierre_sombre": [
+    112,
+    108,
+    102
+   ],
+   "pierre": [
+    190,
+    182,
+    164
+   ],
+   "mousse": [
+    86,
+    110,
+    52
+   ]
+  }
+ },
+ "Ruine_arche": {
+  "triangles": 664,
+  "dimensions": [
+   16.02,
+   6.31,
+   20.06
+  ],
+  "couleurs": {
+   "pierre_sombre": [
+    112,
+    108,
+    102
+   ],
+   "pierre": [
+    190,
+    182,
+    164
+   ],
+   "pierre_claire": [
+    204,
+    196,
+    178
+   ],
+   "mousse": [
+    86,
+    110,
+    52
+   ]
+  }
+ },
+ "Ruine_mur": {
+  "triangles": 550,
+  "dimensions": [
+   18.71,
+   5.76,
+   9.57
+  ],
+  "couleurs": {
+   "pierre_claire": [
+    190,
+    182,
+    164
+   ],
+   "pierre": [
+    150,
+    142,
+    128
+   ],
+   "mousse": [
+    86,
+    110,
+    52
+   ]
+  }
+ },
+ "Souche": {
+  "triangles": 403,
+  "dimensions": [
+   7.35,
+   7.21,
+   4.07
+  ],
+  "couleurs": {
+   "ecorce": [
+    92,
+    68,
+    48
+   ],
+   "coupe": [
+    182,
+    142,
+    96
+   ],
+   "cerne": [
+    138,
+    100,
+    66
+   ],
+   "mousse": [
+    86,
+    110,
+    52
+   ]
+  }
+ },
+ "Tronc_couche": {
+  "triangles": 420,
+  "dimensions": [
+   14.34,
+   5.91,
+   4.82
+  ],
+  "couleurs": {
+   "ecorce": [
+    92,
+    68,
+    48
+   ],
+   "coupe": [
+    182,
+    142,
+    96
+   ],
+   "cerne": [
+    138,
+    100,
+    66
+   ],
+   "mousse": [
+    86,
+    110,
+    52
+   ],
+   "champignon": [
+    206,
+    150,
+    90
+   ]
+  }
+ }
+}

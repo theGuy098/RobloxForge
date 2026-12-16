@@ -1,0 +1,16 @@
+---
+globals:
+  describe:
+    args:
+      - type: string
+      - type: function
+  it:
+    args:
+      - type: string
+      - type: function
+  beforeEach:
+    args:
+      - type: function
+  expect:
+    args:
+      - type: any

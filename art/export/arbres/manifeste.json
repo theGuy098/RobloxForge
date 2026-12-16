@@ -1,0 +1,3303 @@
+{
+ "version": 1,
+ "unite": "1 unité = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Trunk": "bois : tronc, branches, racines, tiges",
+  "Foliage_A": "feuillage de base (sombre)",
+  "Foliage_B": "feuillage éclairé (clair)",
+  "Accent": "facultatif : fruits, fleurs, marques, braises"
+ },
+ "modeles": [
+  {
+   "id": "Arbre_acacia_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_acacia_01.glb",
+   "espece": "acacia",
+   "famille": "cotiers",
+   "graine": 1,
+   "regions": [
+    "sablerune",
+    "sahrane"
+   ],
+   "triangles": {
+    "total": 2970,
+    "Trunk": 850,
+    "Foliage_A": 990,
+    "Foliage_B": 1130
+   },
+   "taille": {
+    "hauteur": 16.12,
+    "pied": -0.77,
+    "rayon_max": 15.29
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     78,
+     58
+    ],
+    "Foliage_A": [
+     104,
+     128,
+     50
+    ],
+    "Foliage_B": [
+     160,
+     180,
+     74
+    ]
+   }
+  },
+  {
+   "id": "Arbre_acacia_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_acacia_02.glb",
+   "espece": "acacia",
+   "famille": "cotiers",
+   "graine": 2,
+   "regions": [
+    "sablerune",
+    "sahrane"
+   ],
+   "triangles": {
+    "total": 2966,
+    "Trunk": 850,
+    "Foliage_A": 1022,
+    "Foliage_B": 1094
+   },
+   "taille": {
+    "hauteur": 16.84,
+    "pied": -1.0,
+    "rayon_max": 16.0
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     78,
+     58
+    ],
+    "Foliage_A": [
+     104,
+     128,
+     50
+    ],
+    "Foliage_B": [
+     160,
+     180,
+     74
+    ]
+   }
+  },
+  {
+   "id": "Arbre_bouleau_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_bouleau_01.glb",
+   "espece": "bouleau",
+   "famille": "feuillus",
+   "graine": 1,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise",
+    "ysmark",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 2967,
+    "Trunk": 903,
+    "Foliage_A": 1222,
+    "Foliage_B": 802,
+    "Accent": 40
+   },
+   "taille": {
+    "hauteur": 25.27,
+    "pied": -1.06,
+    "rayon_max": 12.25
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     224,
+     218,
+     206
+    ],
+    "Foliage_A": [
+     88,
+     144,
+     52
+    ],
+    "Foliage_B": [
+     152,
+     198,
+     72
+    ],
+    "Accent": [
+     40,
+     36,
+     34
+    ]
+   }
+  },
+  {
+   "id": "Arbre_bouleau_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_bouleau_02.glb",
+   "espece": "bouleau",
+   "famille": "feuillus",
+   "graine": 2,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise",
+    "ysmark",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 2962,
+    "Trunk": 982,
+    "Foliage_A": 1192,
+    "Foliage_B": 752,
+    "Accent": 36
+   },
+   "taille": {
+    "hauteur": 27.72,
+    "pied": -0.93,
+    "rayon_max": 10.01
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     224,
+     218,
+     206
+    ],
+    "Foliage_A": [
+     88,
+     144,
+     52
+    ],
+    "Foliage_B": [
+     152,
+     198,
+     72
+    ],
+    "Accent": [
+     40,
+     36,
+     34
+    ]
+   }
+  },
+  {
+   "id": "Arbre_bouleau_03",
+   "categorie": "arbre",
+   "fichier": "Arbre_bouleau_03.glb",
+   "espece": "bouleau",
+   "famille": "feuillus",
+   "graine": 3,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise",
+    "ysmark",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 2961,
+    "Trunk": 875,
+    "Foliage_A": 1258,
+    "Foliage_B": 790,
+    "Accent": 38
+   },
+   "taille": {
+    "hauteur": 24.7,
+    "pied": -0.87,
+    "rayon_max": 13.59
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     224,
+     218,
+     206
+    ],
+    "Foliage_A": [
+     88,
+     144,
+     52
+    ],
+    "Foliage_B": [
+     152,
+     198,
+     72
+    ],
+    "Accent": [
+     40,
+     36,
+     34
+    ]
+   }
+  },
+  {
+   "id": "Arbre_brume_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_brume_01.glb",
+   "espece": "brume",
+   "famille": "elances",
+   "graine": 1,
+   "regions": [
+    "sylve_grise",
+    "brume_noire"
+   ],
+   "triangles": {
+    "total": 2962,
+    "Trunk": 694,
+    "Foliage_A": 926,
+    "Foliage_B": 1306,
+    "Accent": 36
+   },
+   "taille": {
+    "hauteur": 19.83,
+    "pied": -3.68,
+    "rayon_max": 16.37
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     70,
+     64,
+     74
+    ],
+    "Foliage_A": [
+     86,
+     108,
+     124
+    ],
+    "Foliage_B": [
+     160,
+     188,
+     202
+    ],
+    "Accent": [
+     200,
+     236,
+     250
+    ]
+   }
+  },
+  {
+   "id": "Arbre_brume_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_brume_02.glb",
+   "espece": "brume",
+   "famille": "elances",
+   "graine": 2,
+   "regions": [
+    "sylve_grise",
+    "brume_noire"
+   ],
+   "triangles": {
+    "total": 2966,
+    "Trunk": 862,
+    "Foliage_A": 936,
+    "Foliage_B": 1120,
+    "Accent": 48
+   },
+   "taille": {
+    "hauteur": 21.19,
+    "pied": -7.53,
+    "rayon_max": 17.0
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     70,
+     64,
+     74
+    ],
+    "Foliage_A": [
+     86,
+     108,
+     124
+    ],
+    "Foliage_B": [
+     160,
+     188,
+     202
+    ],
+    "Accent": [
+     200,
+     236,
+     250
+    ]
+   }
+  },
+  {
+   "id": "Arbre_brume_03",
+   "categorie": "arbre",
+   "fichier": "Arbre_brume_03.glb",
+   "espece": "brume",
+   "famille": "elances",
+   "graine": 3,
+   "regions": [
+    "sylve_grise",
+    "brume_noire"
+   ],
+   "triangles": {
+    "total": 2976,
+    "Trunk": 722,
+    "Foliage_A": 932,
+    "Foliage_B": 1274,
+    "Accent": 48
+   },
+   "taille": {
+    "hauteur": 20.31,
+    "pied": -3.96,
+    "rayon_max": 15.47
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     70,
+     64,
+     74
+    ],
+    "Foliage_A": [
+     86,
+     108,
+     124
+    ],
+    "Foliage_B": [
+     160,
+     188,
+     202
+    ],
+    "Accent": [
+     200,
+     236,
+     250
+    ]
+   }
+  },
+  {
+   "id": "Arbre_cendre_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_cendre_01.glb",
+   "espece": "cendre",
+   "famille": "morts",
+   "graine": 1,
+   "regions": [
+    "cendres_vives",
+    "oryndel"
+   ],
+   "triangles": {
+    "total": 1680,
+    "Trunk": 1596,
+    "Accent": 84
+   },
+   "taille": {
+    "hauteur": 14.85,
+    "pied": -1.79,
+    "rayon_max": 10.36
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     50,
+     44,
+     46
+    ],
+    "Accent": [
+     250,
+     112,
+     30
+    ]
+   }
+  },
+  {
+   "id": "Arbre_cendre_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_cendre_02.glb",
+   "espece": "cendre",
+   "famille": "morts",
+   "graine": 2,
+   "regions": [
+    "cendres_vives",
+    "oryndel"
+   ],
+   "triangles": {
+    "total": 1291,
+    "Trunk": 1227,
+    "Accent": 64
+   },
+   "taille": {
+    "hauteur": 15.65,
+    "pied": -1.62,
+    "rayon_max": 6.76
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     50,
+     44,
+     46
+    ],
+    "Accent": [
+     250,
+     112,
+     30
+    ]
+   }
+  },
+  {
+   "id": "Arbre_cerisier_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_cerisier_01.glb",
+   "espece": "cerisier",
+   "famille": "fruitiers",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 2963,
+    "Trunk": 777,
+    "Foliage_A": 1228,
+    "Foliage_B": 934,
+    "Accent": 24
+   },
+   "taille": {
+    "hauteur": 14.61,
+    "pied": -1.18,
+    "rayon_max": 9.69
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     98,
+     66,
+     60
+    ],
+    "Foliage_A": [
+     226,
+     108,
+     154
+    ],
+    "Foliage_B": [
+     254,
+     192,
+     216
+    ],
+    "Accent": [
+     255,
+     244,
+     248
+    ]
+   }
+  },
+  {
+   "id": "Arbre_cerisier_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_cerisier_02.glb",
+   "espece": "cerisier",
+   "famille": "fruitiers",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 2954,
+    "Trunk": 850,
+    "Foliage_A": 1110,
+    "Foliage_B": 972,
+    "Accent": 22
+   },
+   "taille": {
+    "hauteur": 14.29,
+    "pied": -1.23,
+    "rayon_max": 9.76
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     98,
+     66,
+     60
+    ],
+    "Foliage_A": [
+     226,
+     108,
+     154
+    ],
+    "Foliage_B": [
+     254,
+     192,
+     216
+    ],
+    "Accent": [
+     255,
+     244,
+     248
+    ]
+   }
+  },
+  {
+   "id": "Arbre_chene_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_chene_01.glb",
+   "espece": "chene",
+   "famille": "feuillus",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 2972,
+    "Trunk": 730,
+    "Foliage_A": 1112,
+    "Foliage_B": 1130
+   },
+   "taille": {
+    "hauteur": 23.84,
+    "pied": -1.16,
+    "rayon_max": 17.0
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     122,
+     88,
+     56
+    ],
+    "Foliage_A": [
+     48,
+     108,
+     40
+    ],
+    "Foliage_B": [
+     96,
+     164,
+     54
+    ]
+   }
+  },
+  {
+   "id": "Arbre_chene_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_chene_02.glb",
+   "espece": "chene",
+   "famille": "feuillus",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 2964,
+    "Trunk": 848,
+    "Foliage_A": 1180,
+    "Foliage_B": 936
+   },
+   "taille": {
+    "hauteur": 24.61,
+    "pied": -1.2,
+    "rayon_max": 18.28
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     122,
+     88,
+     56
+    ],
+    "Foliage_A": [
+     48,
+     108,
+     40
+    ],
+    "Foliage_B": [
+     96,
+     164,
+     54
+    ]
+   }
+  },
+  {
+   "id": "Arbre_chene_03",
+   "categorie": "arbre",
+   "fichier": "Arbre_chene_03.glb",
+   "espece": "chene",
+   "famille": "feuillus",
+   "graine": 3,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 2974,
+    "Trunk": 870,
+    "Foliage_A": 1048,
+    "Foliage_B": 1056
+   },
+   "taille": {
+    "hauteur": 24.21,
+    "pied": -1.06,
+    "rayon_max": 18.22
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     122,
+     88,
+     56
+    ],
+    "Foliage_A": [
+     48,
+     108,
+     40
+    ],
+    "Foliage_B": [
+     96,
+     164,
+     54
+    ]
+   }
+  },
+  {
+   "id": "Arbre_cypres_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_cypres_01.glb",
+   "espece": "cypres",
+   "famille": "elances",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "sablerune",
+    "sahrane"
+   ],
+   "triangles": {
+    "total": 2641,
+    "Trunk": 137,
+    "Foliage_A": 1158,
+    "Foliage_B": 1346
+   },
+   "taille": {
+    "hauteur": 21.18,
+    "pied": -1.47,
+    "rayon_max": 4.16
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     76,
+     56
+    ],
+    "Foliage_A": [
+     28,
+     70,
+     48
+    ],
+    "Foliage_B": [
+     56,
+     110,
+     68
+    ]
+   }
+  },
+  {
+   "id": "Arbre_cypres_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_cypres_02.glb",
+   "espece": "cypres",
+   "famille": "elances",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "sablerune",
+    "sahrane"
+   ],
+   "triangles": {
+    "total": 2593,
+    "Trunk": 137,
+    "Foliage_A": 1136,
+    "Foliage_B": 1320
+   },
+   "taille": {
+    "hauteur": 21.22,
+    "pied": -1.34,
+    "rayon_max": 4.31
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     76,
+     56
+    ],
+    "Foliage_A": [
+     28,
+     70,
+     48
+    ],
+    "Foliage_B": [
+     56,
+     110,
+     68
+    ]
+   }
+  },
+  {
+   "id": "Arbre_epicea_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_epicea_01.glb",
+   "espece": "epicea",
+   "famille": "coniferes",
+   "graine": 1,
+   "regions": [
+    "sylve_grise",
+    "col_noir",
+    "ysmark",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 1214,
+    "Trunk": 185,
+    "Foliage_A": 517,
+    "Foliage_B": 512
+   },
+   "taille": {
+    "hauteur": 40.95,
+    "pied": -0.72,
+    "rayon_max": 6.94
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     62,
+     44
+    ],
+    "Foliage_A": [
+     30,
+     72,
+     56
+    ],
+    "Foliage_B": [
+     62,
+     116,
+     86
+    ]
+   }
+  },
+  {
+   "id": "Arbre_epicea_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_epicea_02.glb",
+   "espece": "epicea",
+   "famille": "coniferes",
+   "graine": 2,
+   "regions": [
+    "sylve_grise",
+    "col_noir",
+    "ysmark",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 1278,
+    "Trunk": 185,
+    "Foliage_A": 549,
+    "Foliage_B": 544
+   },
+   "taille": {
+    "hauteur": 42.89,
+    "pied": -0.68,
+    "rayon_max": 6.56
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     62,
+     44
+    ],
+    "Foliage_A": [
+     30,
+     72,
+     56
+    ],
+    "Foliage_B": [
+     62,
+     116,
+     86
+    ]
+   }
+  },
+  {
+   "id": "Arbre_epicea_03",
+   "categorie": "arbre",
+   "fichier": "Arbre_epicea_03.glb",
+   "espece": "epicea",
+   "famille": "coniferes",
+   "graine": 3,
+   "regions": [
+    "sylve_grise",
+    "col_noir",
+    "ysmark",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 1086,
+    "Trunk": 185,
+    "Foliage_A": 453,
+    "Foliage_B": 448
+   },
+   "taille": {
+    "hauteur": 43.93,
+    "pied": -0.66,
+    "rayon_max": 6.67
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     62,
+     44
+    ],
+    "Foliage_A": [
+     30,
+     72,
+     56
+    ],
+    "Foliage_B": [
+     62,
+     116,
+     86
+    ]
+   }
+  },
+  {
+   "id": "Arbre_erable_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_erable_01.glb",
+   "espece": "erable",
+   "famille": "feuillus",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 2966,
+    "Trunk": 904,
+    "Foliage_A": 1260,
+    "Foliage_B": 802
+   },
+   "taille": {
+    "hauteur": 21.76,
+    "pied": -1.2,
+    "rayon_max": 15.41
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     180,
+     124,
+     66
+    ],
+    "Foliage_A": [
+     36,
+     124,
+     30
+    ],
+    "Foliage_B": [
+     100,
+     194,
+     44
+    ]
+   }
+  },
+  {
+   "id": "Arbre_erable_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_erable_02.glb",
+   "espece": "erable",
+   "famille": "feuillus",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 2976,
+    "Trunk": 674,
+    "Foliage_A": 1034,
+    "Foliage_B": 1268
+   },
+   "taille": {
+    "hauteur": 21.16,
+    "pied": -0.86,
+    "rayon_max": 14.56
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     180,
+     124,
+     66
+    ],
+    "Foliage_A": [
+     36,
+     124,
+     30
+    ],
+    "Foliage_B": [
+     100,
+     194,
+     44
+    ]
+   }
+  },
+  {
+   "id": "Arbre_erable_automne_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_erable_automne_01.glb",
+   "espece": "erable_automne",
+   "famille": "feuillus",
+   "graine": 1,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise",
+    "ysmark"
+   ],
+   "triangles": {
+    "total": 2965,
+    "Trunk": 949,
+    "Foliage_A": 1086,
+    "Foliage_B": 930
+   },
+   "taille": {
+    "hauteur": 19.33,
+    "pied": -0.87,
+    "rayon_max": 9.56
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     170,
+     134,
+     94
+    ],
+    "Foliage_A": [
+     204,
+     80,
+     18
+    ],
+    "Foliage_B": [
+     250,
+     164,
+     34
+    ]
+   }
+  },
+  {
+   "id": "Arbre_erable_automne_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_erable_automne_02.glb",
+   "espece": "erable_automne",
+   "famille": "feuillus",
+   "graine": 2,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise",
+    "ysmark"
+   ],
+   "triangles": {
+    "total": 2966,
+    "Trunk": 876,
+    "Foliage_A": 1122,
+    "Foliage_B": 968
+   },
+   "taille": {
+    "hauteur": 17.67,
+    "pied": -0.86,
+    "rayon_max": 10.71
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     170,
+     134,
+     94
+    ],
+    "Foliage_A": [
+     204,
+     80,
+     18
+    ],
+    "Foliage_B": [
+     250,
+     164,
+     34
+    ]
+   }
+  },
+  {
+   "id": "Arbre_hetre_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_hetre_01.glb",
+   "espece": "hetre",
+   "famille": "feuillus",
+   "graine": 1,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": {
+    "total": 2963,
+    "Trunk": 839,
+    "Foliage_A": 1210,
+    "Foliage_B": 914
+   },
+   "taille": {
+    "hauteur": 23.22,
+    "pied": -0.84,
+    "rayon_max": 15.23
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     152,
+     140,
+     126
+    ],
+    "Foliage_A": [
+     44,
+     98,
+     50
+    ],
+    "Foliage_B": [
+     88,
+     152,
+     60
+    ]
+   }
+  },
+  {
+   "id": "Arbre_hetre_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_hetre_02.glb",
+   "espece": "hetre",
+   "famille": "feuillus",
+   "graine": 2,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": {
+    "total": 2968,
+    "Trunk": 822,
+    "Foliage_A": 1222,
+    "Foliage_B": 924
+   },
+   "taille": {
+    "hauteur": 25.14,
+    "pied": -0.98,
+    "rayon_max": 14.71
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     152,
+     140,
+     126
+    ],
+    "Foliage_A": [
+     44,
+     98,
+     50
+    ],
+    "Foliage_B": [
+     88,
+     152,
+     60
+    ]
+   }
+  },
+  {
+   "id": "Arbre_jungle_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_jungle_01.glb",
+   "espece": "jungle",
+   "famille": "marais_jungle",
+   "graine": 1,
+   "regions": [
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 2964,
+    "Trunk": 1028,
+    "Foliage_A": 1196,
+    "Foliage_B": 714,
+    "Accent": 26
+   },
+   "taille": {
+    "hauteur": 39.59,
+    "pied": -0.81,
+    "rayon_max": 26.36
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     92,
+     68
+    ],
+    "Foliage_A": [
+     22,
+     88,
+     46
+    ],
+    "Foliage_B": [
+     60,
+     150,
+     64
+    ],
+    "Accent": [
+     226,
+     64,
+     72
+    ]
+   }
+  },
+  {
+   "id": "Arbre_jungle_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_jungle_02.glb",
+   "espece": "jungle",
+   "famille": "marais_jungle",
+   "graine": 2,
+   "regions": [
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 2962,
+    "Trunk": 972,
+    "Foliage_A": 1224,
+    "Foliage_B": 736,
+    "Accent": 30
+   },
+   "taille": {
+    "hauteur": 36.53,
+    "pied": -1.12,
+    "rayon_max": 22.86
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     92,
+     68
+    ],
+    "Foliage_A": [
+     22,
+     88,
+     46
+    ],
+    "Foliage_B": [
+     60,
+     150,
+     64
+    ],
+    "Accent": [
+     226,
+     64,
+     72
+    ]
+   }
+  },
+  {
+   "id": "Arbre_meleze_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_meleze_01.glb",
+   "espece": "meleze",
+   "famille": "coniferes",
+   "graine": 1,
+   "regions": [
+    "col_noir",
+    "sylve_grise",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 806,
+    "Trunk": 185,
+    "Foliage_A": 313,
+    "Foliage_B": 308
+   },
+   "taille": {
+    "hauteur": 33.53,
+    "pied": -0.68,
+    "rayon_max": 6.27
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     82,
+     58
+    ],
+    "Foliage_A": [
+     150,
+     148,
+     52
+    ],
+    "Foliage_B": [
+     218,
+     198,
+     86
+    ]
+   }
+  },
+  {
+   "id": "Arbre_meleze_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_meleze_02.glb",
+   "espece": "meleze",
+   "famille": "coniferes",
+   "graine": 2,
+   "regions": [
+    "col_noir",
+    "sylve_grise",
+    "couronne_blanche"
+   ],
+   "triangles": {
+    "total": 894,
+    "Trunk": 185,
+    "Foliage_A": 357,
+    "Foliage_B": 352
+   },
+   "taille": {
+    "hauteur": 30.28,
+    "pied": -0.62,
+    "rayon_max": 7.11
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     82,
+     58
+    ],
+    "Foliage_A": [
+     150,
+     148,
+     52
+    ],
+    "Foliage_B": [
+     218,
+     198,
+     86
+    ]
+   }
+  },
+  {
+   "id": "Arbre_mort_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_mort_01.glb",
+   "espece": "mort",
+   "famille": "morts",
+   "graine": 1,
+   "regions": [
+    "brume_noire",
+    "sylve_grise",
+    "cendres_vives",
+    "couronne_blanche",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 1444,
+    "Trunk": 1444
+   },
+   "taille": {
+    "hauteur": 17.17,
+    "pied": -0.98,
+    "rayon_max": 9.32
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     108,
+     98
+    ]
+   }
+  },
+  {
+   "id": "Arbre_mort_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_mort_02.glb",
+   "espece": "mort",
+   "famille": "morts",
+   "graine": 2,
+   "regions": [
+    "brume_noire",
+    "sylve_grise",
+    "cendres_vives",
+    "couronne_blanche",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 1459,
+    "Trunk": 1459
+   },
+   "taille": {
+    "hauteur": 14.63,
+    "pied": -2.08,
+    "rayon_max": 11.21
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     108,
+     98
+    ]
+   }
+  },
+  {
+   "id": "Arbre_mort_03",
+   "categorie": "arbre",
+   "fichier": "Arbre_mort_03.glb",
+   "espece": "mort",
+   "famille": "morts",
+   "graine": 3,
+   "regions": [
+    "brume_noire",
+    "sylve_grise",
+    "cendres_vives",
+    "couronne_blanche",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 1326,
+    "Trunk": 1326
+   },
+   "taille": {
+    "hauteur": 15.37,
+    "pied": -1.71,
+    "rayon_max": 9.72
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     108,
+     98
+    ]
+   }
+  },
+  {
+   "id": "Arbre_olivier_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_olivier_01.glb",
+   "espece": "olivier",
+   "famille": "cotiers",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "sablerune"
+   ],
+   "triangles": {
+    "total": 2966,
+    "Trunk": 898,
+    "Foliage_A": 1142,
+    "Foliage_B": 926
+   },
+   "taille": {
+    "hauteur": 9.57,
+    "pied": -1.78,
+    "rayon_max": 8.16
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     124,
+     108,
+     92
+    ],
+    "Foliage_A": [
+     90,
+     116,
+     80
+    ],
+    "Foliage_B": [
+     160,
+     184,
+     128
+    ]
+   }
+  },
+  {
+   "id": "Arbre_olivier_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_olivier_02.glb",
+   "espece": "olivier",
+   "famille": "cotiers",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "sablerune"
+   ],
+   "triangles": {
+    "total": 2962,
+    "Trunk": 982,
+    "Foliage_A": 1122,
+    "Foliage_B": 858
+   },
+   "taille": {
+    "hauteur": 8.98,
+    "pied": -3.16,
+    "rayon_max": 10.06
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     124,
+     108,
+     92
+    ],
+    "Foliage_A": [
+     90,
+     116,
+     80
+    ],
+    "Foliage_B": [
+     160,
+     184,
+     128
+    ]
+   }
+  },
+  {
+   "id": "Arbre_paletuvier_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_paletuvier_01.glb",
+   "espece": "paletuvier",
+   "famille": "marais_jungle",
+   "graine": 1,
+   "regions": [
+    "brume_noire",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 2972,
+    "Trunk": 736,
+    "Foliage_A": 1072,
+    "Foliage_B": 1164
+   },
+   "taille": {
+    "hauteur": 14.85,
+    "pied": -1.01,
+    "rayon_max": 12.43
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     74,
+     58
+    ],
+    "Foliage_A": [
+     34,
+     84,
+     60
+    ],
+    "Foliage_B": [
+     78,
+     136,
+     84
+    ]
+   }
+  },
+  {
+   "id": "Arbre_paletuvier_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_paletuvier_02.glb",
+   "espece": "paletuvier",
+   "famille": "marais_jungle",
+   "graine": 2,
+   "regions": [
+    "brume_noire",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 2974,
+    "Trunk": 736,
+    "Foliage_A": 1064,
+    "Foliage_B": 1174
+   },
+   "taille": {
+    "hauteur": 16.35,
+    "pied": -1.03,
+    "rayon_max": 11.1
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     74,
+     58
+    ],
+    "Foliage_A": [
+     34,
+     84,
+     60
+    ],
+    "Foliage_B": [
+     78,
+     136,
+     84
+    ]
+   }
+  },
+  {
+   "id": "Arbre_palmier_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_palmier_01.glb",
+   "espece": "palmier",
+   "famille": "cotiers",
+   "graine": 1,
+   "regions": [
+    "sablerune",
+    "sahrane",
+    "thornavel",
+    "oryndel"
+   ],
+   "triangles": {
+    "total": 424,
+    "Trunk": 96,
+    "Foliage_A": 156,
+    "Foliage_B": 156,
+    "Accent": 16
+   },
+   "taille": {
+    "hauteur": 20.51,
+    "pied": -0.89,
+    "rayon_max": 14.72
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     152,
+     120,
+     86
+    ],
+    "Foliage_A": [
+     50,
+     124,
+     54
+    ],
+    "Foliage_B": [
+     104,
+     176,
+     72
+    ],
+    "Accent": [
+     98,
+     66,
+     40
+    ]
+   }
+  },
+  {
+   "id": "Arbre_palmier_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_palmier_02.glb",
+   "espece": "palmier",
+   "famille": "cotiers",
+   "graine": 2,
+   "regions": [
+    "sablerune",
+    "sahrane",
+    "thornavel",
+    "oryndel"
+   ],
+   "triangles": {
+    "total": 450,
+    "Trunk": 96,
+    "Foliage_A": 182,
+    "Foliage_B": 156,
+    "Accent": 16
+   },
+   "taille": {
+    "hauteur": 17.84,
+    "pied": -0.92,
+    "rayon_max": 12.86
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     152,
+     120,
+     86
+    ],
+    "Foliage_A": [
+     50,
+     124,
+     54
+    ],
+    "Foliage_B": [
+     104,
+     176,
+     72
+    ],
+    "Accent": [
+     98,
+     66,
+     40
+    ]
+   }
+  },
+  {
+   "id": "Arbre_peuplier_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_peuplier_01.glb",
+   "espece": "peuplier",
+   "famille": "elances",
+   "graine": 1,
+   "regions": [
+    "champs_de_sel",
+    "rives_mareval"
+   ],
+   "triangles": {
+    "total": 2773,
+    "Trunk": 137,
+    "Foliage_A": 1114,
+    "Foliage_B": 1522
+   },
+   "taille": {
+    "hauteur": 22.83,
+    "pied": -0.83,
+    "rayon_max": 4.76
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     152,
+     142,
+     124
+    ],
+    "Foliage_A": [
+     66,
+     118,
+     48
+    ],
+    "Foliage_B": [
+     130,
+     184,
+     66
+    ]
+   }
+  },
+  {
+   "id": "Arbre_peuplier_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_peuplier_02.glb",
+   "espece": "peuplier",
+   "famille": "elances",
+   "graine": 2,
+   "regions": [
+    "champs_de_sel",
+    "rives_mareval"
+   ],
+   "triangles": {
+    "total": 2745,
+    "Trunk": 137,
+    "Foliage_A": 1150,
+    "Foliage_B": 1458
+   },
+   "taille": {
+    "hauteur": 23.87,
+    "pied": -0.88,
+    "rayon_max": 4.91
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     152,
+     142,
+     124
+    ],
+    "Foliage_A": [
+     66,
+     118,
+     48
+    ],
+    "Foliage_B": [
+     130,
+     184,
+     66
+    ]
+   }
+  },
+  {
+   "id": "Arbre_pin_parasol_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_pin_parasol_01.glb",
+   "espece": "pin_parasol",
+   "famille": "cotiers",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "sablerune",
+    "sahrane"
+   ],
+   "triangles": {
+    "total": 2974,
+    "Trunk": 648,
+    "Foliage_A": 1102,
+    "Foliage_B": 1224
+   },
+   "taille": {
+    "hauteur": 22.1,
+    "pied": -1.18,
+    "rayon_max": 14.64
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     142,
+     92,
+     62
+    ],
+    "Foliage_A": [
+     50,
+     100,
+     62
+    ],
+    "Foliage_B": [
+     92,
+     144,
+     78
+    ]
+   }
+  },
+  {
+   "id": "Arbre_pin_parasol_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_pin_parasol_02.glb",
+   "espece": "pin_parasol",
+   "famille": "cotiers",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "sablerune",
+    "sahrane"
+   ],
+   "triangles": {
+    "total": 2975,
+    "Trunk": 519,
+    "Foliage_A": 988,
+    "Foliage_B": 1468
+   },
+   "taille": {
+    "hauteur": 20.83,
+    "pied": -0.72,
+    "rayon_max": 15.5
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     142,
+     92,
+     62
+    ],
+    "Foliage_A": [
+     50,
+     100,
+     62
+    ],
+    "Foliage_B": [
+     92,
+     144,
+     78
+    ]
+   }
+  },
+  {
+   "id": "Arbre_pin_sylvestre_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_pin_sylvestre_01.glb",
+   "espece": "pin_sylvestre",
+   "famille": "coniferes",
+   "graine": 1,
+   "regions": [
+    "col_noir",
+    "sylve_grise",
+    "rives_mareval"
+   ],
+   "triangles": {
+    "total": 2972,
+    "Trunk": 648,
+    "Foliage_A": 1118,
+    "Foliage_B": 1206
+   },
+   "taille": {
+    "hauteur": 26.31,
+    "pied": -0.89,
+    "rayon_max": 13.88
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     162,
+     100,
+     64
+    ],
+    "Foliage_A": [
+     38,
+     84,
+     58
+    ],
+    "Foliage_B": [
+     78,
+     134,
+     82
+    ]
+   }
+  },
+  {
+   "id": "Arbre_pin_sylvestre_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_pin_sylvestre_02.glb",
+   "espece": "pin_sylvestre",
+   "famille": "coniferes",
+   "graine": 2,
+   "regions": [
+    "col_noir",
+    "sylve_grise",
+    "rives_mareval"
+   ],
+   "triangles": {
+    "total": 2974,
+    "Trunk": 592,
+    "Foliage_A": 1028,
+    "Foliage_B": 1354
+   },
+   "taille": {
+    "hauteur": 28.45,
+    "pied": -0.97,
+    "rayon_max": 12.68
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     162,
+     100,
+     64
+    ],
+    "Foliage_A": [
+     38,
+     84,
+     58
+    ],
+    "Foliage_B": [
+     78,
+     134,
+     82
+    ]
+   }
+  },
+  {
+   "id": "Arbre_pommier_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_pommier_01.glb",
+   "espece": "pommier",
+   "famille": "fruitiers",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 2940,
+    "Trunk": 800,
+    "Foliage_A": 1140,
+    "Foliage_B": 928,
+    "Accent": 72
+   },
+   "taille": {
+    "hauteur": 13.26,
+    "pied": -1.05,
+    "rayon_max": 10.21
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     76,
+     50
+    ],
+    "Foliage_A": [
+     58,
+     116,
+     42
+    ],
+    "Foliage_B": [
+     110,
+     168,
+     58
+    ],
+    "Accent": [
+     200,
+     44,
+     38
+    ]
+   }
+  },
+  {
+   "id": "Arbre_pommier_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_pommier_02.glb",
+   "espece": "pommier",
+   "famille": "fruitiers",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 2968,
+    "Trunk": 648,
+    "Foliage_A": 1072,
+    "Foliage_B": 1156,
+    "Accent": 92
+   },
+   "taille": {
+    "hauteur": 11.42,
+    "pied": -0.97,
+    "rayon_max": 9.21
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     76,
+     50
+    ],
+    "Foliage_A": [
+     58,
+     116,
+     42
+    ],
+    "Foliage_B": [
+     110,
+     168,
+     58
+    ],
+    "Accent": [
+     200,
+     44,
+     38
+    ]
+   }
+  },
+  {
+   "id": "Arbre_sapin_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_sapin_01.glb",
+   "espece": "sapin",
+   "famille": "coniferes",
+   "graine": 1,
+   "regions": [
+    "sylve_grise",
+    "col_noir",
+    "ysmark"
+   ],
+   "triangles": {
+    "total": 1150,
+    "Trunk": 185,
+    "Foliage_A": 485,
+    "Foliage_B": 480
+   },
+   "taille": {
+    "hauteur": 29.57,
+    "pied": -0.69,
+    "rayon_max": 10.04
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     66,
+     44
+    ],
+    "Foliage_A": [
+     24,
+     76,
+     50
+    ],
+    "Foliage_B": [
+     52,
+     126,
+     76
+    ]
+   }
+  },
+  {
+   "id": "Arbre_sapin_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_sapin_02.glb",
+   "espece": "sapin",
+   "famille": "coniferes",
+   "graine": 2,
+   "regions": [
+    "sylve_grise",
+    "col_noir",
+    "ysmark"
+   ],
+   "triangles": {
+    "total": 1198,
+    "Trunk": 185,
+    "Foliage_A": 509,
+    "Foliage_B": 504
+   },
+   "taille": {
+    "hauteur": 30.61,
+    "pied": -0.67,
+    "rayon_max": 8.3
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     66,
+     44
+    ],
+    "Foliage_A": [
+     24,
+     76,
+     50
+    ],
+    "Foliage_B": [
+     52,
+     126,
+     76
+    ]
+   }
+  },
+  {
+   "id": "Arbre_sapin_03",
+   "categorie": "arbre",
+   "fichier": "Arbre_sapin_03.glb",
+   "espece": "sapin",
+   "famille": "coniferes",
+   "graine": 3,
+   "regions": [
+    "sylve_grise",
+    "col_noir",
+    "ysmark"
+   ],
+   "triangles": {
+    "total": 1198,
+    "Trunk": 185,
+    "Foliage_A": 509,
+    "Foliage_B": 504
+   },
+   "taille": {
+    "hauteur": 28.45,
+    "pied": -0.66,
+    "rayon_max": 9.76
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     66,
+     44
+    ],
+    "Foliage_A": [
+     24,
+     76,
+     50
+    ],
+    "Foliage_B": [
+     52,
+     126,
+     76
+    ]
+   }
+  },
+  {
+   "id": "Arbre_saule_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_saule_01.glb",
+   "espece": "saule",
+   "famille": "elances",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "brume_noire"
+   ],
+   "triangles": {
+    "total": 2974,
+    "Trunk": 764,
+    "Foliage_A": 890,
+    "Foliage_B": 1320
+   },
+   "taille": {
+    "hauteur": 16.03,
+    "pied": -2.96,
+    "rayon_max": 12.72
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     106,
+     90,
+     68
+    ],
+    "Foliage_A": [
+     98,
+     132,
+     62
+    ],
+    "Foliage_B": [
+     162,
+     190,
+     90
+    ]
+   }
+  },
+  {
+   "id": "Arbre_saule_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_saule_02.glb",
+   "espece": "saule",
+   "famille": "elances",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "brume_noire"
+   ],
+   "triangles": {
+    "total": 2974,
+    "Trunk": 842,
+    "Foliage_A": 994,
+    "Foliage_B": 1138
+   },
+   "taille": {
+    "hauteur": 15.2,
+    "pied": -1.72,
+    "rayon_max": 12.15
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     106,
+     90,
+     68
+    ],
+    "Foliage_A": [
+     98,
+     132,
+     62
+    ],
+    "Foliage_B": [
+     162,
+     190,
+     90
+    ]
+   }
+  },
+  {
+   "id": "Arbre_tilleul_01",
+   "categorie": "arbre",
+   "fichier": "Arbre_tilleul_01.glb",
+   "espece": "tilleul",
+   "famille": "fruitiers",
+   "graine": 1,
+   "regions": [
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 2964,
+    "Trunk": 794,
+    "Foliage_A": 1258,
+    "Foliage_B": 912
+   },
+   "taille": {
+    "hauteur": 23.72,
+    "pied": -0.69,
+    "rayon_max": 10.95
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     124,
+     102,
+     80
+    ],
+    "Foliage_A": [
+     62,
+     124,
+     52
+    ],
+    "Foliage_B": [
+     124,
+     178,
+     76
+    ]
+   }
+  },
+  {
+   "id": "Arbre_tilleul_02",
+   "categorie": "arbre",
+   "fichier": "Arbre_tilleul_02.glb",
+   "espece": "tilleul",
+   "famille": "fruitiers",
+   "graine": 2,
+   "regions": [
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 2969,
+    "Trunk": 867,
+    "Foliage_A": 1152,
+    "Foliage_B": 950
+   },
+   "taille": {
+    "hauteur": 21.11,
+    "pied": -0.72,
+    "rayon_max": 11.25
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     124,
+     102,
+     80
+    ],
+    "Foliage_A": [
+     62,
+     124,
+     52
+    ],
+    "Foliage_B": [
+     124,
+     178,
+     76
+    ]
+   }
+  },
+  {
+   "id": "Buisson_ajonc_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_ajonc_01.glb",
+   "espece": "ajonc",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "col_noir"
+   ],
+   "triangles": {
+    "total": 425,
+    "Foliage_A": 161,
+    "Foliage_B": 198,
+    "Accent": 66
+   },
+   "taille": {
+    "hauteur": 3.16,
+    "pied": 0.03,
+    "rayon_max": 2.59
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     44,
+     82,
+     44
+    ],
+    "Foliage_B": [
+     88,
+     130,
+     56
+    ],
+    "Accent": [
+     250,
+     208,
+     30
+    ]
+   }
+  },
+  {
+   "id": "Buisson_ajonc_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_ajonc_02.glb",
+   "espece": "ajonc",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "col_noir"
+   ],
+   "triangles": {
+    "total": 391,
+    "Foliage_A": 140,
+    "Foliage_B": 183,
+    "Accent": 68
+   },
+   "taille": {
+    "hauteur": 2.88,
+    "pied": 0.12,
+    "rayon_max": 2.7
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     44,
+     82,
+     44
+    ],
+    "Foliage_B": [
+     88,
+     130,
+     56
+    ],
+    "Accent": [
+     250,
+     208,
+     30
+    ]
+   }
+  },
+  {
+   "id": "Buisson_baies_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_baies_01.glb",
+   "espece": "baies",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise",
+    "col_noir"
+   ],
+   "triangles": {
+    "total": 762,
+    "Trunk": 100,
+    "Foliage_A": 296,
+    "Foliage_B": 254,
+    "Accent": 112
+   },
+   "taille": {
+    "hauteur": 3.89,
+    "pied": -0.38,
+    "rayon_max": 3.42
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     36,
+     92,
+     52
+    ],
+    "Foliage_B": [
+     78,
+     142,
+     66
+    ],
+    "Accent": [
+     200,
+     36,
+     44
+    ]
+   }
+  },
+  {
+   "id": "Buisson_baies_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_baies_02.glb",
+   "espece": "baies",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "champs_de_sel",
+    "sylve_grise",
+    "col_noir"
+   ],
+   "triangles": {
+    "total": 760,
+    "Trunk": 100,
+    "Foliage_A": 278,
+    "Foliage_B": 278,
+    "Accent": 104
+   },
+   "taille": {
+    "hauteur": 3.59,
+    "pied": -0.4,
+    "rayon_max": 3.22
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     36,
+     92,
+     52
+    ],
+    "Foliage_B": [
+     78,
+     142,
+     66
+    ],
+    "Accent": [
+     200,
+     36,
+     44
+    ]
+   }
+  },
+  {
+   "id": "Buisson_bruyere_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_bruyere_01.glb",
+   "espece": "bruyere",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "col_noir",
+    "couronne_blanche",
+    "sylve_grise"
+   ],
+   "triangles": {
+    "total": 766,
+    "Foliage_A": 282,
+    "Foliage_B": 392,
+    "Accent": 92
+   },
+   "taille": {
+    "hauteur": 1.36,
+    "pied": -0.48,
+    "rayon_max": 2.14
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     74,
+     96,
+     62
+    ],
+    "Foliage_B": [
+     116,
+     140,
+     90
+    ],
+    "Accent": [
+     154,
+     84,
+     168
+    ]
+   }
+  },
+  {
+   "id": "Buisson_bruyere_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_bruyere_02.glb",
+   "espece": "bruyere",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "col_noir",
+    "couronne_blanche",
+    "sylve_grise"
+   ],
+   "triangles": {
+    "total": 764,
+    "Foliage_A": 292,
+    "Foliage_B": 370,
+    "Accent": 102
+   },
+   "taille": {
+    "hauteur": 1.63,
+    "pied": -0.5,
+    "rayon_max": 2.47
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     74,
+     96,
+     62
+    ],
+    "Foliage_B": [
+     116,
+     140,
+     90
+    ],
+    "Accent": [
+     154,
+     84,
+     168
+    ]
+   }
+  },
+  {
+   "id": "Buisson_dense_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_dense_01.glb",
+   "espece": "dense",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "sylve_grise",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 760,
+    "Trunk": 140,
+    "Foliage_A": 376,
+    "Foliage_B": 244
+   },
+   "taille": {
+    "hauteur": 4.75,
+    "pied": -0.36,
+    "rayon_max": 3.0
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     48,
+     100,
+     44
+    ],
+    "Foliage_B": [
+     98,
+     154,
+     58
+    ]
+   }
+  },
+  {
+   "id": "Buisson_dense_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_dense_02.glb",
+   "espece": "dense",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "sylve_grise",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 764,
+    "Trunk": 120,
+    "Foliage_A": 344,
+    "Foliage_B": 300
+   },
+   "taille": {
+    "hauteur": 4.48,
+    "pied": -0.39,
+    "rayon_max": 3.05
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     48,
+     100,
+     44
+    ],
+    "Foliage_B": [
+     98,
+     154,
+     58
+    ]
+   }
+  },
+  {
+   "id": "Buisson_fougere_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_fougere_01.glb",
+   "espece": "fougere",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "sylve_grise",
+    "brume_noire",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 374,
+    "Foliage_A": 102,
+    "Foliage_B": 272
+   },
+   "taille": {
+    "hauteur": 3.37,
+    "pied": -0.1,
+    "rayon_max": 4.79
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     40,
+     106,
+     52
+    ],
+    "Foliage_B": [
+     88,
+     164,
+     72
+    ]
+   }
+  },
+  {
+   "id": "Buisson_fougere_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_fougere_02.glb",
+   "espece": "fougere",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "sylve_grise",
+    "brume_noire",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 408,
+    "Foliage_A": 102,
+    "Foliage_B": 306
+   },
+   "taille": {
+    "hauteur": 4.64,
+    "pied": -0.1,
+    "rayon_max": 5.65
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     40,
+     106,
+     52
+    ],
+    "Foliage_B": [
+     88,
+     164,
+     72
+    ]
+   }
+  },
+  {
+   "id": "Buisson_genet_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_genet_01.glb",
+   "espece": "genet",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "col_noir"
+   ],
+   "triangles": {
+    "total": 449,
+    "Trunk": 105,
+    "Foliage_A": 160,
+    "Foliage_B": 130,
+    "Accent": 54
+   },
+   "taille": {
+    "hauteur": 4.9,
+    "pied": -0.25,
+    "rayon_max": 3.51
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     76,
+     52
+    ],
+    "Foliage_A": [
+     78,
+     124,
+     50
+    ],
+    "Foliage_B": [
+     128,
+     172,
+     66
+    ],
+    "Accent": [
+     250,
+     214,
+     40
+    ]
+   }
+  },
+  {
+   "id": "Buisson_genet_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_genet_02.glb",
+   "espece": "genet",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "col_noir"
+   ],
+   "triangles": {
+    "total": 421,
+    "Trunk": 105,
+    "Foliage_A": 158,
+    "Foliage_B": 112,
+    "Accent": 46
+   },
+   "taille": {
+    "hauteur": 4.9,
+    "pied": -0.23,
+    "rayon_max": 4.01
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     76,
+     52
+    ],
+    "Foliage_A": [
+     78,
+     124,
+     50
+    ],
+    "Foliage_B": [
+     128,
+     172,
+     66
+    ],
+    "Accent": [
+     250,
+     214,
+     40
+    ]
+   }
+  },
+  {
+   "id": "Buisson_herbe_doree_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_herbe_doree_01.glb",
+   "espece": "herbe_doree",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "champs_de_sel",
+    "sablerune",
+    "sahrane"
+   ],
+   "triangles": {
+    "total": 592,
+    "Foliage_A": 210,
+    "Foliage_B": 342,
+    "Accent": 40
+   },
+   "taille": {
+    "hauteur": 3.86,
+    "pied": -0.1,
+    "rayon_max": 3.2
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     176,
+     150,
+     70
+    ],
+    "Foliage_B": [
+     224,
+     200,
+     110
+    ],
+    "Accent": [
+     250,
+     236,
+     170
+    ]
+   }
+  },
+  {
+   "id": "Buisson_herbe_haute_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_herbe_haute_01.glb",
+   "espece": "herbe_haute",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": {
+    "total": 586,
+    "Foliage_A": 192,
+    "Foliage_B": 378,
+    "Accent": 16
+   },
+   "taille": {
+    "hauteur": 4.62,
+    "pied": -0.1,
+    "rayon_max": 3.46
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     86,
+     134,
+     52
+    ],
+    "Foliage_B": [
+     150,
+     190,
+     74
+    ],
+    "Accent": [
+     214,
+     190,
+     120
+    ]
+   }
+  },
+  {
+   "id": "Buisson_herbe_haute_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_herbe_haute_02.glb",
+   "espece": "herbe_haute",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": {
+    "total": 606,
+    "Foliage_A": 228,
+    "Foliage_B": 360,
+    "Accent": 18
+   },
+   "taille": {
+    "hauteur": 4.26,
+    "pied": -0.1,
+    "rayon_max": 3.58
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     86,
+     134,
+     52
+    ],
+    "Foliage_B": [
+     150,
+     190,
+     74
+    ],
+    "Accent": [
+     214,
+     190,
+     120
+    ]
+   }
+  },
+  {
+   "id": "Buisson_massif_fleuri_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_massif_fleuri_01.glb",
+   "espece": "massif_fleuri",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 764,
+    "Foliage_A": 326,
+    "Foliage_B": 360,
+    "Accent": 78
+   },
+   "taille": {
+    "hauteur": 2.23,
+    "pied": -0.67,
+    "rayon_max": 2.14
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     50,
+     110,
+     52
+    ],
+    "Foliage_B": [
+     98,
+     164,
+     70
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   }
+  },
+  {
+   "id": "Buisson_massif_fleuri_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_massif_fleuri_02.glb",
+   "espece": "massif_fleuri",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 764,
+    "Foliage_A": 334,
+    "Foliage_B": 360,
+    "Accent": 70
+   },
+   "taille": {
+    "hauteur": 2.29,
+    "pied": -0.64,
+    "rayon_max": 2.3
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     50,
+     110,
+     52
+    ],
+    "Foliage_B": [
+     98,
+     164,
+     70
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   }
+  },
+  {
+   "id": "Buisson_massif_fleuri_03",
+   "categorie": "buisson",
+   "fichier": "Buisson_massif_fleuri_03.glb",
+   "espece": "massif_fleuri",
+   "famille": "buissons",
+   "graine": 3,
+   "regions": [
+    "rives_mareval",
+    "champs_de_sel"
+   ],
+   "triangles": {
+    "total": 764,
+    "Foliage_A": 330,
+    "Foliage_B": 356,
+    "Accent": 78
+   },
+   "taille": {
+    "hauteur": 2.11,
+    "pied": -0.78,
+    "rayon_max": 2.5
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     50,
+     110,
+     52
+    ],
+    "Foliage_B": [
+     98,
+     164,
+     70
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   }
+  },
+  {
+   "id": "Buisson_ronces_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_ronces_01.glb",
+   "espece": "ronces",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "sylve_grise",
+    "brume_noire",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 599,
+    "Trunk": 375,
+    "Foliage_A": 104,
+    "Foliage_B": 56,
+    "Accent": 64
+   },
+   "taille": {
+    "hauteur": 3.86,
+    "pied": -0.29,
+    "rayon_max": 5.42
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     60,
+     52
+    ],
+    "Foliage_A": [
+     56,
+     96,
+     46
+    ],
+    "Foliage_B": [
+     100,
+     144,
+     58
+    ],
+    "Accent": [
+     54,
+     26,
+     64
+    ]
+   }
+  },
+  {
+   "id": "Buisson_ronces_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_ronces_02.glb",
+   "espece": "ronces",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "sylve_grise",
+    "brume_noire",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 526,
+    "Trunk": 330,
+    "Foliage_A": 70,
+    "Foliage_B": 70,
+    "Accent": 56
+   },
+   "taille": {
+    "hauteur": 4.12,
+    "pied": -0.29,
+    "rayon_max": 6.23
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     60,
+     52
+    ],
+    "Foliage_A": [
+     56,
+     96,
+     46
+    ],
+    "Foliage_B": [
+     100,
+     144,
+     58
+    ],
+    "Accent": [
+     54,
+     26,
+     64
+    ]
+   }
+  },
+  {
+   "id": "Buisson_ronces_mortes_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_ronces_mortes_01.glb",
+   "espece": "ronces_mortes",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "brume_noire",
+    "cendres_vives",
+    "antique_couronne"
+   ],
+   "triangles": {
+    "total": 609,
+    "Trunk": 609
+   },
+   "taille": {
+    "hauteur": 4.61,
+    "pied": -0.29,
+    "rayon_max": 6.59
+   },
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     78,
+     70
+    ]
+   }
+  },
+  {
+   "id": "Buisson_roseaux_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_roseaux_01.glb",
+   "espece": "roseaux",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "rives_mareval",
+    "brume_noire",
+    "champs_de_sel",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 375,
+    "Foliage_A": 162,
+    "Foliage_B": 108,
+    "Accent": 105
+   },
+   "taille": {
+    "hauteur": 6.65,
+    "pied": -0.2,
+    "rayon_max": 3.5
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     96,
+     134,
+     62
+    ],
+    "Foliage_B": [
+     150,
+     180,
+     84
+    ],
+    "Accent": [
+     110,
+     70,
+     44
+    ]
+   }
+  },
+  {
+   "id": "Buisson_roseaux_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_roseaux_02.glb",
+   "espece": "roseaux",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "rives_mareval",
+    "brume_noire",
+    "champs_de_sel",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 348,
+    "Foliage_A": 162,
+    "Foliage_B": 96,
+    "Accent": 90
+   },
+   "taille": {
+    "hauteur": 6.38,
+    "pied": -0.2,
+    "rayon_max": 3.49
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     96,
+     134,
+     62
+    ],
+    "Foliage_B": [
+     150,
+     180,
+     84
+    ],
+    "Accent": [
+     110,
+     70,
+     44
+    ]
+   }
+  },
+  {
+   "id": "Buisson_sous_bois_01",
+   "categorie": "buisson",
+   "fichier": "Buisson_sous_bois_01.glb",
+   "espece": "sous_bois",
+   "famille": "buissons",
+   "graine": 1,
+   "regions": [
+    "sylve_grise",
+    "brume_noire",
+    "antique_couronne",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 296,
+    "Foliage_A": 112,
+    "Foliage_B": 176,
+    "Accent": 8
+   },
+   "taille": {
+    "hauteur": 1.03,
+    "pied": -0.01,
+    "rayon_max": 3.14
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     44,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     94,
+     150,
+     64
+    ],
+    "Accent": [
+     250,
+     248,
+     240
+    ]
+   }
+  },
+  {
+   "id": "Buisson_sous_bois_02",
+   "categorie": "buisson",
+   "fichier": "Buisson_sous_bois_02.glb",
+   "espece": "sous_bois",
+   "famille": "buissons",
+   "graine": 2,
+   "regions": [
+    "sylve_grise",
+    "brume_noire",
+    "antique_couronne",
+    "thornavel"
+   ],
+   "triangles": {
+    "total": 268,
+    "Foliage_A": 108,
+    "Foliage_B": 148,
+    "Accent": 12
+   },
+   "taille": {
+    "hauteur": 1.01,
+    "pied": -0.02,
+    "rayon_max": 2.74
+   },
+   "couleurs_defaut": {
+    "Foliage_A": [
+     44,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     94,
+     150,
+     64
+    ],
+    "Accent": [
+     250,
+     248,
+     240
+    ]
+   }
+  }
+ ],
+ "resume": {
+  "arbre": {
+   "modeles": 54,
+   "triangles_min": 424,
+   "triangles_max": 2976,
+   "budget": 3000,
+   "especes": 24
+  },
+  "buisson": {
+   "modeles": 25,
+   "types": 13,
+   "triangles_min": 268,
+   "triangles_max": 766,
+   "budget": 800
+  }
+ }
+}

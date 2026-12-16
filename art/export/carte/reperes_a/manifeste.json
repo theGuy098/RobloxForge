@@ -1,0 +1,353 @@
+{
+ "version": 1,
+ "domaine": "reperes_a",
+ "unite": "1 unite = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut), face avant vers -Y",
+ "pieces": {
+  "Trunk": "tronc, branches, racines",
+  "Foliage_A": "feuillage sombre",
+  "Foliage_B": "feuillage clair",
+  "Wood": "charpente, ponts, escaliers",
+  "Accent": "fleurs, nids, oiseaux, bandes peintes, etoffes",
+  "Glow": "lumieres (futur Neon)",
+  "Wall": "mur",
+  "Stone": "pierre taillee",
+  "Rock": "roche brute",
+  "RockB": "roche, autre ton",
+  "Moss": "couvert herbeux",
+  "Sand": "sable",
+  "Trim": "ferrures, metal, ornements"
+ },
+ "modeles": [
+  {
+   "nom": "Repere_ArbreMonde",
+   "fichier": "Repere_ArbreMonde.glb",
+   "lod_fichier": "Repere_ArbreMonde_LOD1.glb",
+   "region": "val_d_aube",
+   "triangles": {
+    "total": 33818,
+    "Trunk": 9548,
+    "Foliage_A": 3830,
+    "Foliage_B": 9598,
+    "Wood": 8778,
+    "Glow": 1312,
+    "Accent": 752
+   },
+   "triangles_lod1": {
+    "total": 2738,
+    "Trunk": 876,
+    "Foliage_A": 672,
+    "Foliage_B": 672,
+    "Wood": 442,
+    "Glow": 76
+   },
+   "taille": [
+    812.3,
+    739.2,
+    925.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     78,
+     52
+    ],
+    "Foliage_A": [
+     38,
+     112,
+     40
+    ],
+    "Foliage_B": [
+     116,
+     192,
+     58
+    ],
+    "Wood": [
+     156,
+     112,
+     66
+    ],
+    "Glow": [
+     255,
+     206,
+     96
+    ],
+    "Accent": [
+     248,
+     216,
+     206
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "foret_feuillus",
+    "vallee_fluviale"
+   ],
+   "notes": "Arbre colossal : tronc cannele a racines-arches et contreforts, couronne en 5 etages de plaques, terrasses, ponts de cordes, cabanes, escalier en colimacon (marches de 2,6), cascades de seve Glow."
+  },
+  {
+   "nom": "Repere_CimeHerons",
+   "fichier": "Repere_CimeHerons.glb",
+   "lod_fichier": "Repere_CimeHerons_LOD1.glb",
+   "region": "marches_sylvestres",
+   "triangles": {
+    "total": 22872,
+    "Trunk": 3594,
+    "Foliage_A": 3812,
+    "Foliage_B": 8870,
+    "Wood": 4898,
+    "Accent": 1218,
+    "Glow": 480
+   },
+   "triangles_lod1": {
+    "total": 1372,
+    "Trunk": 438,
+    "Foliage_A": 312,
+    "Foliage_B": 312,
+    "Wood": 262,
+    "Glow": 48
+   },
+   "taille": [
+    446.5,
+    432.5,
+    471.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     96,
+     74
+    ],
+    "Foliage_A": [
+     30,
+     88,
+     54
+    ],
+    "Foliage_B": [
+     92,
+     154,
+     72
+    ],
+    "Wood": [
+     146,
+     106,
+     66
+    ],
+    "Accent": [
+     240,
+     238,
+     228
+    ],
+    "Glow": [
+     255,
+     214,
+     120
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga"
+   ],
+   "notes": "Arbre geant : tronc a contreforts, escalier en colimacon, terrasse a la fourche, trois fuseaux en V, plaques de feuillage, nids de brindilles, herons geants, passerelles, cabanes."
+  },
+  {
+   "nom": "Repere_PharBrisants",
+   "fichier": "Repere_PharBrisants.glb",
+   "lod_fichier": "Repere_PharBrisants_LOD1.glb",
+   "region": "cote_des_brisants",
+   "triangles": {
+    "total": 8138,
+    "Wall": 2250,
+    "Stone": 1262,
+    "Rock": 600,
+    "Trim": 2252,
+    "Accent": 1638,
+    "Glow": 136
+   },
+   "triangles_lod1": {
+    "total": 706,
+    "Wall": 94,
+    "Stone": 262,
+    "Rock": 140,
+    "Trim": 24,
+    "Accent": 150,
+    "Glow": 36
+   },
+   "taille": [
+    264.5,
+    240.8,
+    220.5
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     238,
+     234,
+     224
+    ],
+    "Stone": [
+     154,
+     150,
+     142
+    ],
+    "Rock": [
+     96,
+     100,
+     106
+    ],
+    "Trim": [
+     38,
+     40,
+     46
+    ],
+    "Accent": [
+     196,
+     54,
+     44
+    ],
+    "Glow": [
+     255,
+     232,
+     150
+    ]
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "recifs",
+    "plages_dunes_cotieres",
+    "fjords"
+   ],
+   "notes": "Tour a bandes blanches et rouges sur un recif : soubassement en pierre, assises en relief, fenetres en spirale, escalier exterieur en colimacon, galerie a balustrade, lanterne Glow, toit, girouette, maison du gardien."
+  },
+  {
+   "nom": "Repere_KourganeKhan",
+   "fichier": "Repere_KourganeKhan.glb",
+   "lod_fichier": "Repere_KourganeKhan_LOD1.glb",
+   "region": "steppes_d_ocre",
+   "triangles": {
+    "total": 6988,
+    "Rock": 784,
+    "Stone": 3065,
+    "Moss": 1364,
+    "Wood": 460,
+    "Trim": 1083,
+    "Accent": 232
+   },
+   "triangles_lod1": {
+    "total": 976,
+    "Rock": 180,
+    "Stone": 446,
+    "Moss": 144,
+    "Wood": 176,
+    "Trim": 30
+   },
+   "taille": [
+    260.4,
+    341.6,
+    180.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     142,
+     136,
+     124
+    ],
+    "Stone": [
+     184,
+     174,
+     150
+    ],
+    "Moss": [
+     140,
+     152,
+     74
+    ],
+    "Wood": [
+     120,
+     88,
+     58
+    ],
+    "Trim": [
+     210,
+     166,
+     66
+    ],
+    "Accent": [
+     178,
+     52,
+     40
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "prairie_vallonnee"
+   ],
+   "notes": "Tertre monumental couvert d'herbe, bordure de pierres couchees, menhirs graves, escalier de procession borde de steles anthropomorphes (balbals), palissade, etendards, statue-cavalier en pierre sur soubassement a incrustations d'or."
+  },
+  {
+   "nom": "Repere_SphingeSable",
+   "fichier": "Repere_SphingeSable.glb",
+   "lod_fichier": "Repere_SphingeSable_LOD1.glb",
+   "region": "mer_de_sable",
+   "triangles": {
+    "total": 6361,
+    "Stone": 1164,
+    "RockB": 414,
+    "Sand": 3300,
+    "Trim": 1183,
+    "Accent": 276,
+    "Glow": 24
+   },
+   "triangles_lod1": {
+    "total": 840,
+    "Stone": 558,
+    "RockB": 22,
+    "Sand": 260
+   },
+   "taille": [
+    578.9,
+    794.7,
+    283.0
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     218,
+     180,
+     122
+    ],
+    "RockB": [
+     172,
+     130,
+     84
+    ],
+    "Sand": [
+     236,
+     210,
+     154
+    ],
+    "Trim": [
+     208,
+     168,
+     64
+    ],
+    "Accent": [
+     44,
+     98,
+     160
+    ],
+    "Glow": [
+     120,
+     238,
+     224
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "salines"
+   ],
+   "notes": "Statue colossale de lionne a coiffe rayee, a demi enfouie : derive de sable contre le flanc, pattes et griffes, tete aux yeux Glow, collier, glyphes incrustes le long des flancs, avant-cour dallee, obelisque et colonnes brisees."
+  }
+ ]
+}

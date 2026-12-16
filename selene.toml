@@ -1,0 +1,5 @@
+exclude = ["tools/luau/**"]
+std = "roblox+testez"
+
+[lints]
+mixed_table = "allow"

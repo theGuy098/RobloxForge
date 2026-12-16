@@ -1,0 +1,1224 @@
+{
+ "version": 1,
+ "unite": "1 unité = 1 stud ; taille = [largeur X, hauteur Y, profondeur Z] en axes Roblox/GLB (Y haut) ; pied en (0,0,0)",
+ "pieces": {
+  "Trunk": "bois, écorce en relief",
+  "Foliage_A": "feuillage sombre (dessous)",
+  "Foliage_B": "feuillage clair (dessus)",
+  "Accent": "fruits, bogues, chatons, cônes, baies ; neige et glaçons pour sapin_givre_v2"
+ },
+ "modeles": [
+  {
+   "nom": "Arbre_aulne_01",
+   "fichier": "Arbre_aulne_01.glb",
+   "lod_fichier": "Arbre_aulne_01_LOD1.glb",
+   "espece": "aulne",
+   "variante": 1,
+   "triangles": {
+    "total": 13443,
+    "Trunk": 1605,
+    "Foliage_A": 6180,
+    "Foliage_B": 5394,
+    "Accent": 264
+   },
+   "triangles_lod1": {
+    "total": 3829,
+    "Trunk": 853,
+    "Foliage_A": 1638,
+    "Foliage_B": 1116,
+    "Accent": 222
+   },
+   "taille": [
+    18.0,
+    20.1,
+    18.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     84,
+     66,
+     56
+    ],
+    "Foliage_A": [
+     22,
+     84,
+     42
+    ],
+    "Foliage_B": [
+     64,
+     140,
+     56
+    ],
+    "Accent": [
+     70,
+     46,
+     34
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "marais_tempere",
+    "foret_feuillus"
+   ],
+   "notes": "houppier pyramidal sombre, feuilles obovales échancrées, petits cônes en Accent ; v2 à trois troncs de cépée"
+  },
+  {
+   "nom": "Arbre_aulne_02",
+   "fichier": "Arbre_aulne_02.glb",
+   "lod_fichier": "Arbre_aulne_02_LOD1.glb",
+   "espece": "aulne",
+   "variante": 2,
+   "triangles": {
+    "total": 13354,
+    "Trunk": 1960,
+    "Foliage_A": 6048,
+    "Foliage_B": 5112,
+    "Accent": 234
+   },
+   "triangles_lod1": {
+    "total": 4116,
+    "Trunk": 1152,
+    "Foliage_A": 1818,
+    "Foliage_B": 882,
+    "Accent": 264
+   },
+   "taille": [
+    24.5,
+    24.0,
+    18.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     84,
+     66,
+     56
+    ],
+    "Foliage_A": [
+     22,
+     84,
+     42
+    ],
+    "Foliage_B": [
+     64,
+     140,
+     56
+    ],
+    "Accent": [
+     70,
+     46,
+     34
+    ]
+   },
+   "biomes": [
+    "vallee_fluviale",
+    "marais_tempere",
+    "foret_feuillus"
+   ],
+   "notes": "houppier pyramidal sombre, feuilles obovales échancrées, petits cônes en Accent ; v2 à trois troncs de cépée"
+  },
+  {
+   "nom": "Arbre_cedre_etage_v2_01",
+   "fichier": "Arbre_cedre_etage_v2_01.glb",
+   "lod_fichier": "Arbre_cedre_etage_v2_01_LOD1.glb",
+   "espece": "cedre_etage_v2",
+   "variante": 1,
+   "triangles": {
+    "total": 12921,
+    "Trunk": 2075,
+    "Foliage_A": 7874,
+    "Foliage_B": 2918,
+    "Accent": 54
+   },
+   "triangles_lod1": {
+    "total": 4023,
+    "Trunk": 1097,
+    "Foliage_A": 2077,
+    "Foliage_B": 789,
+    "Accent": 60
+   },
+   "taille": [
+    37.6,
+    28.2,
+    39.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     80,
+     60
+    ],
+    "Foliage_A": [
+     32,
+     82,
+     80
+    ],
+    "Foliage_B": [
+     92,
+     150,
+     138
+    ],
+    "Accent": [
+     130,
+     96,
+     66
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "fjords"
+   ],
+   "notes": "sept étages de grandes plaques plates en pagode, troncs et charpentières visibles entre les étages ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_cedre_etage_v2_02",
+   "fichier": "Arbre_cedre_etage_v2_02.glb",
+   "lod_fichier": "Arbre_cedre_etage_v2_02_LOD1.glb",
+   "espece": "cedre_etage_v2",
+   "variante": 2,
+   "triangles": {
+    "total": 12853,
+    "Trunk": 1805,
+    "Foliage_A": 8012,
+    "Foliage_B": 2976,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 4011,
+    "Trunk": 989,
+    "Foliage_A": 2157,
+    "Foliage_B": 817,
+    "Accent": 48
+   },
+   "taille": [
+    38.1,
+    29.4,
+    39.3
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     80,
+     60
+    ],
+    "Foliage_A": [
+     32,
+     82,
+     80
+    ],
+    "Foliage_B": [
+     92,
+     150,
+     138
+    ],
+    "Accent": [
+     130,
+     96,
+     66
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "fjords"
+   ],
+   "notes": "sept étages de grandes plaques plates en pagode, troncs et charpentières visibles entre les étages ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_charme_01",
+   "fichier": "Arbre_charme_01.glb",
+   "lod_fichier": "Arbre_charme_01_LOD1.glb",
+   "espece": "charme",
+   "variante": 1,
+   "triangles": {
+    "total": 12553,
+    "Trunk": 1935,
+    "Foliage_A": 5962,
+    "Foliage_B": 4656
+   },
+   "triangles_lod1": {
+    "total": 3701,
+    "Trunk": 913,
+    "Foliage_A": 1750,
+    "Foliage_B": 1038
+   },
+   "taille": [
+    25.8,
+    26.1,
+    23.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     142,
+     130,
+     118
+    ],
+    "Foliage_A": [
+     40,
+     104,
+     44
+    ],
+    "Foliage_B": [
+     100,
+     164,
+     56
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole"
+   ],
+   "notes": "tronc musclé cannelé gris, houppier ovale dense, petites feuilles pointues"
+  },
+  {
+   "nom": "Arbre_charme_02",
+   "fichier": "Arbre_charme_02.glb",
+   "lod_fichier": "Arbre_charme_02_LOD1.glb",
+   "espece": "charme",
+   "variante": 2,
+   "triangles": {
+    "total": 12790,
+    "Trunk": 2380,
+    "Foliage_A": 5592,
+    "Foliage_B": 4818
+   },
+   "triangles_lod1": {
+    "total": 3793,
+    "Trunk": 1303,
+    "Foliage_A": 1782,
+    "Foliage_B": 708
+   },
+   "taille": [
+    20.8,
+    24.6,
+    25.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     142,
+     130,
+     118
+    ],
+    "Foliage_A": [
+     40,
+     104,
+     44
+    ],
+    "Foliage_B": [
+     100,
+     164,
+     56
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole"
+   ],
+   "notes": "tronc musclé cannelé gris, houppier ovale dense, petites feuilles pointues"
+  },
+  {
+   "nom": "Arbre_chataignier_01",
+   "fichier": "Arbre_chataignier_01.glb",
+   "lod_fichier": "Arbre_chataignier_01_LOD1.glb",
+   "espece": "chataignier",
+   "variante": 1,
+   "triangles": {
+    "total": 13228,
+    "Trunk": 1660,
+    "Foliage_A": 6034,
+    "Foliage_B": 5350,
+    "Accent": 184
+   },
+   "triangles_lod1": {
+    "total": 3821,
+    "Trunk": 893,
+    "Foliage_A": 1814,
+    "Foliage_B": 930,
+    "Accent": 184
+   },
+   "taille": [
+    37.1,
+    30.5,
+    39.4
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     86,
+     62
+    ],
+    "Foliage_A": [
+     40,
+     92,
+     34
+    ],
+    "Foliage_B": [
+     100,
+     156,
+     44
+    ],
+    "Accent": [
+     170,
+     196,
+     64
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole",
+    "prairie_vallonnee"
+   ],
+   "notes": "gros tronc à écorce vrillée en relief, houppier massif, longues feuilles dentées, bogues en Accent"
+  },
+  {
+   "nom": "Arbre_chataignier_02",
+   "fichier": "Arbre_chataignier_02.glb",
+   "lod_fichier": "Arbre_chataignier_02_LOD1.glb",
+   "espece": "chataignier",
+   "variante": 2,
+   "triangles": {
+    "total": 13359,
+    "Trunk": 2335,
+    "Foliage_A": 5598,
+    "Foliage_B": 5250,
+    "Accent": 176
+   },
+   "triangles_lod1": {
+    "total": 4139,
+    "Trunk": 1227,
+    "Foliage_A": 1488,
+    "Foliage_B": 1240,
+    "Accent": 184
+   },
+   "taille": [
+    33.8,
+    32.6,
+    42.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     86,
+     62
+    ],
+    "Foliage_A": [
+     40,
+     92,
+     34
+    ],
+    "Foliage_B": [
+     100,
+     156,
+     44
+    ],
+    "Accent": [
+     170,
+     196,
+     64
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole",
+    "prairie_vallonnee"
+   ],
+   "notes": "gros tronc à écorce vrillée en relief, houppier massif, longues feuilles dentées, bogues en Accent"
+  },
+  {
+   "nom": "Arbre_cognassier_01",
+   "fichier": "Arbre_cognassier_01.glb",
+   "lod_fichier": "Arbre_cognassier_01_LOD1.glb",
+   "espece": "cognassier",
+   "variante": 1,
+   "triangles": {
+    "total": 13341,
+    "Trunk": 2045,
+    "Foliage_A": 5660,
+    "Foliage_B": 5508,
+    "Accent": 128
+   },
+   "triangles_lod1": {
+    "total": 4203,
+    "Trunk": 1003,
+    "Foliage_A": 1910,
+    "Foliage_B": 1146,
+    "Accent": 144
+   },
+   "taille": [
+    22.6,
+    13.7,
+    17.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     78,
+     112,
+     74
+    ],
+    "Foliage_B": [
+     150,
+     180,
+     110
+    ],
+    "Accent": [
+     236,
+     198,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "oasis"
+   ],
+   "notes": "petit arbre tordu à trois maîtres-brins, grandes feuilles gris-vert, coings dorés en Accent"
+  },
+  {
+   "nom": "Arbre_cognassier_02",
+   "fichier": "Arbre_cognassier_02.glb",
+   "lod_fichier": "Arbre_cognassier_02_LOD1.glb",
+   "espece": "cognassier",
+   "variante": 2,
+   "triangles": {
+    "total": 13385,
+    "Trunk": 1825,
+    "Foliage_A": 5850,
+    "Foliage_B": 5574,
+    "Accent": 136
+   },
+   "triangles_lod1": {
+    "total": 4170,
+    "Trunk": 866,
+    "Foliage_A": 1854,
+    "Foliage_B": 1314,
+    "Accent": 136
+   },
+   "taille": [
+    18.5,
+    14.3,
+    18.1
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     92,
+     70
+    ],
+    "Foliage_A": [
+     78,
+     112,
+     74
+    ],
+    "Foliage_B": [
+     150,
+     180,
+     110
+    ],
+    "Accent": [
+     236,
+     198,
+     52
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "oasis"
+   ],
+   "notes": "petit arbre tordu à trois maîtres-brins, grandes feuilles gris-vert, coings dorés en Accent"
+  },
+  {
+   "nom": "Arbre_epicea_tempete_v2_01",
+   "fichier": "Arbre_epicea_tempete_v2_01.glb",
+   "lod_fichier": "Arbre_epicea_tempete_v2_01_LOD1.glb",
+   "espece": "epicea_tempete_v2",
+   "variante": 1,
+   "triangles": {
+    "total": 13155,
+    "Trunk": 2925,
+    "Foliage_A": 7929,
+    "Foliage_B": 2217,
+    "Accent": 84
+   },
+   "triangles_lod1": {
+    "total": 3758,
+    "Trunk": 1360,
+    "Foliage_A": 1810,
+    "Foliage_B": 492,
+    "Accent": 96
+   },
+   "taille": [
+    15.9,
+    35.4,
+    13.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     62,
+     46
+    ],
+    "Foliage_A": [
+     28,
+     62,
+     54
+    ],
+    "Foliage_B": [
+     60,
+     108,
+     90
+    ],
+    "Accent": [
+     110,
+     78,
+     52
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "fjords",
+    "toundra",
+    "cote_rocheuse"
+   ],
+   "notes": "épicéa fouetté par la tempête : branches rejetées sous le vent, rideaux d'aiguilles retombants, tronc courbé ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_epicea_tempete_v2_02",
+   "fichier": "Arbre_epicea_tempete_v2_02.glb",
+   "lod_fichier": "Arbre_epicea_tempete_v2_02_LOD1.glb",
+   "espece": "epicea_tempete_v2",
+   "variante": 2,
+   "triangles": {
+    "total": 12258,
+    "Trunk": 2610,
+    "Foliage_A": 7475,
+    "Foliage_B": 2083,
+    "Accent": 90
+   },
+   "triangles_lod1": {
+    "total": 3940,
+    "Trunk": 1432,
+    "Foliage_A": 1887,
+    "Foliage_B": 525,
+    "Accent": 96
+   },
+   "taille": [
+    15.3,
+    31.4,
+    13.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     62,
+     46
+    ],
+    "Foliage_A": [
+     28,
+     62,
+     54
+    ],
+    "Foliage_B": [
+     60,
+     108,
+     90
+    ],
+    "Accent": [
+     110,
+     78,
+     52
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "fjords",
+    "toundra",
+    "cote_rocheuse"
+   ],
+   "notes": "épicéa fouetté par la tempête : branches rejetées sous le vent, rideaux d'aiguilles retombants, tronc courbé ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_erable_lobes_01",
+   "fichier": "Arbre_erable_lobes_01.glb",
+   "lod_fichier": "Arbre_erable_lobes_01_LOD1.glb",
+   "espece": "erable_lobes",
+   "variante": 1,
+   "triangles": {
+    "total": 13096,
+    "Trunk": 1616,
+    "Foliage_A": 5832,
+    "Foliage_B": 5648
+   },
+   "triangles_lod1": {
+    "total": 3925,
+    "Trunk": 805,
+    "Foliage_A": 1736,
+    "Foliage_B": 1384
+   },
+   "taille": [
+    31.0,
+    28.1,
+    32.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     190,
+     140,
+     80
+    ],
+    "Foliage_A": [
+     30,
+     140,
+     20
+    ],
+    "Foliage_B": [
+     60,
+     200,
+     30
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "érable à 5 lobes pointus (vert saturé de la photo) : v1 tronc fourchu en V, v2 tronc droit en pyramide d'étages, v3 trois maîtres-brins"
+  },
+  {
+   "nom": "Arbre_erable_lobes_02",
+   "fichier": "Arbre_erable_lobes_02.glb",
+   "lod_fichier": "Arbre_erable_lobes_02_LOD1.glb",
+   "espece": "erable_lobes",
+   "variante": 2,
+   "triangles": {
+    "total": 13286,
+    "Trunk": 1342,
+    "Foliage_A": 6328,
+    "Foliage_B": 5616
+   },
+   "triangles_lod1": {
+    "total": 4088,
+    "Trunk": 704,
+    "Foliage_A": 2008,
+    "Foliage_B": 1376
+   },
+   "taille": [
+    22.6,
+    26.5,
+    24.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     190,
+     140,
+     80
+    ],
+    "Foliage_A": [
+     30,
+     140,
+     20
+    ],
+    "Foliage_B": [
+     60,
+     200,
+     30
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "érable à 5 lobes pointus (vert saturé de la photo) : v1 tronc fourchu en V, v2 tronc droit en pyramide d'étages, v3 trois maîtres-brins"
+  },
+  {
+   "nom": "Arbre_erable_lobes_03",
+   "fichier": "Arbre_erable_lobes_03.glb",
+   "lod_fichier": "Arbre_erable_lobes_03_LOD1.glb",
+   "espece": "erable_lobes",
+   "variante": 3,
+   "triangles": {
+    "total": 13461,
+    "Trunk": 1805,
+    "Foliage_A": 5680,
+    "Foliage_B": 5976
+   },
+   "triangles_lod1": {
+    "total": 4139,
+    "Trunk": 923,
+    "Foliage_A": 1600,
+    "Foliage_B": 1616
+   },
+   "taille": [
+    32.1,
+    26.3,
+    27.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     190,
+     140,
+     80
+    ],
+    "Foliage_A": [
+     30,
+     140,
+     20
+    ],
+    "Foliage_B": [
+     60,
+     200,
+     30
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "érable à 5 lobes pointus (vert saturé de la photo) : v1 tronc fourchu en V, v2 tronc droit en pyramide d'étages, v3 trois maîtres-brins"
+  },
+  {
+   "nom": "Arbre_if_millenaire_v2_01",
+   "fichier": "Arbre_if_millenaire_v2_01.glb",
+   "lod_fichier": "Arbre_if_millenaire_v2_01_LOD1.glb",
+   "espece": "if_millenaire_v2",
+   "variante": 1,
+   "triangles": {
+    "total": 13288,
+    "Trunk": 2650,
+    "Foliage_A": 7878,
+    "Foliage_B": 2448,
+    "Accent": 312
+   },
+   "triangles_lod1": {
+    "total": 3984,
+    "Trunk": 1424,
+    "Foliage_A": 1733,
+    "Foliage_B": 555,
+    "Accent": 272
+   },
+   "taille": [
+    23.8,
+    16.5,
+    26.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     58,
+     46
+    ],
+    "Foliage_A": [
+     14,
+     48,
+     34
+    ],
+    "Foliage_B": [
+     44,
+     92,
+     54
+    ],
+    "Accent": [
+     204,
+     44,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "bois_feerique",
+    "champ_bataille_ancien"
+   ],
+   "notes": "tronc massif de cinq fûts cannelés soudés et branches basses visibles, dôme étagé de plaques retombantes ; baies rouges en Accent"
+  },
+  {
+   "nom": "Arbre_if_millenaire_v2_02",
+   "fichier": "Arbre_if_millenaire_v2_02.glb",
+   "lod_fichier": "Arbre_if_millenaire_v2_02_LOD1.glb",
+   "espece": "if_millenaire_v2",
+   "variante": 2,
+   "triangles": {
+    "total": 13687,
+    "Trunk": 2635,
+    "Foliage_A": 8168,
+    "Foliage_B": 2572,
+    "Accent": 312
+   },
+   "triangles_lod1": {
+    "total": 3930,
+    "Trunk": 1364,
+    "Foliage_A": 1751,
+    "Foliage_B": 567,
+    "Accent": 248
+   },
+   "taille": [
+    26.0,
+    19.5,
+    27.1
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     58,
+     46
+    ],
+    "Foliage_A": [
+     14,
+     48,
+     34
+    ],
+    "Foliage_B": [
+     44,
+     92,
+     54
+    ],
+    "Accent": [
+     204,
+     44,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "bois_feerique",
+    "champ_bataille_ancien"
+   ],
+   "notes": "tronc massif de cinq fûts cannelés soudés et branches basses visibles, dôme étagé de plaques retombantes ; baies rouges en Accent"
+  },
+  {
+   "nom": "Arbre_noisetier_arbre_01",
+   "fichier": "Arbre_noisetier_arbre_01.glb",
+   "lod_fichier": "Arbre_noisetier_arbre_01_LOD1.glb",
+   "espece": "noisetier_arbre",
+   "variante": 1,
+   "triangles": {
+    "total": 13324,
+    "Trunk": 1900,
+    "Foliage_A": 6032,
+    "Foliage_B": 5200,
+    "Accent": 192
+   },
+   "triangles_lod1": {
+    "total": 4021,
+    "Trunk": 1025,
+    "Foliage_A": 1808,
+    "Foliage_B": 1008,
+    "Accent": 180
+   },
+   "taille": [
+    24.4,
+    20.2,
+    24.3
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     118,
+     86
+    ],
+    "Foliage_A": [
+     46,
+     112,
+     48
+    ],
+    "Foliage_B": [
+     112,
+     172,
+     68
+    ],
+    "Accent": [
+     222,
+     206,
+     120
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole",
+    "lande_bruyere"
+   ],
+   "notes": "cépée arborescente en vase de cinq tiges, grandes feuilles cordées, chatons pendants en Accent"
+  },
+  {
+   "nom": "Arbre_noisetier_arbre_02",
+   "fichier": "Arbre_noisetier_arbre_02.glb",
+   "lod_fichier": "Arbre_noisetier_arbre_02_LOD1.glb",
+   "espece": "noisetier_arbre",
+   "variante": 2,
+   "triangles": {
+    "total": 13435,
+    "Trunk": 1789,
+    "Foliage_A": 6008,
+    "Foliage_B": 5416,
+    "Accent": 222
+   },
+   "triangles_lod1": {
+    "total": 4279,
+    "Trunk": 861,
+    "Foliage_A": 2080,
+    "Foliage_B": 1152,
+    "Accent": 186
+   },
+   "taille": [
+    25.9,
+    20.4,
+    20.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     150,
+     118,
+     86
+    ],
+    "Foliage_A": [
+     46,
+     112,
+     48
+    ],
+    "Foliage_B": [
+     112,
+     172,
+     68
+    ],
+    "Accent": [
+     222,
+     206,
+     120
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole",
+    "lande_bruyere"
+   ],
+   "notes": "cépée arborescente en vase de cinq tiges, grandes feuilles cordées, chatons pendants en Accent"
+  },
+  {
+   "nom": "Arbre_pin_noir_v2_01",
+   "fichier": "Arbre_pin_noir_v2_01.glb",
+   "lod_fichier": "Arbre_pin_noir_v2_01_LOD1.glb",
+   "espece": "pin_noir_v2",
+   "variante": 1,
+   "triangles": {
+    "total": 13214,
+    "Trunk": 1720,
+    "Foliage_A": 5746,
+    "Foliage_B": 5682,
+    "Accent": 66
+   },
+   "triangles_lod1": {
+    "total": 3904,
+    "Trunk": 978,
+    "Foliage_A": 1459,
+    "Foliage_B": 1395,
+    "Accent": 72
+   },
+   "taille": [
+    30.1,
+    30.4,
+    27.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     66,
+     54,
+     48
+    ],
+    "Foliage_A": [
+     18,
+     58,
+     40
+    ],
+    "Foliage_B": [
+     72,
+     124,
+     60
+    ],
+    "Accent": [
+     124,
+     84,
+     52
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "fût sombre profondément cannelé et nu sur le bas, houppier en disques d'aiguilles étagés ; v2 penché par le vent ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_pin_noir_v2_02",
+   "fichier": "Arbre_pin_noir_v2_02.glb",
+   "lod_fichier": "Arbre_pin_noir_v2_02_LOD1.glb",
+   "espece": "pin_noir_v2",
+   "variante": 2,
+   "triangles": {
+    "total": 13238,
+    "Trunk": 1630,
+    "Foliage_A": 5790,
+    "Foliage_B": 5734,
+    "Accent": 84
+   },
+   "triangles_lod1": {
+    "total": 3898,
+    "Trunk": 906,
+    "Foliage_A": 1494,
+    "Foliage_B": 1438,
+    "Accent": 60
+   },
+   "taille": [
+    30.4,
+    31.0,
+    32.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     66,
+     54,
+     48
+    ],
+    "Foliage_A": [
+     18,
+     58,
+     40
+    ],
+    "Foliage_B": [
+     72,
+     124,
+     60
+    ],
+    "Accent": [
+     124,
+     84,
+     52
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "fût sombre profondément cannelé et nu sur le bas, houppier en disques d'aiguilles étagés ; v2 penché par le vent ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_sapin_givre_v2_01",
+   "fichier": "Arbre_sapin_givre_v2_01.glb",
+   "lod_fichier": "Arbre_sapin_givre_v2_01_LOD1.glb",
+   "espece": "sapin_givre_v2",
+   "variante": 1,
+   "triangles": {
+    "total": 12850,
+    "Trunk": 3060,
+    "Foliage_A": 6222,
+    "Foliage_B": 2174,
+    "Accent": 1394
+   },
+   "triangles_lod1": {
+    "total": 4036,
+    "Trunk": 1504,
+    "Foliage_A": 1612,
+    "Foliage_B": 556,
+    "Accent": 364
+   },
+   "taille": [
+    19.6,
+    32.3,
+    21.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     22,
+     62,
+     56
+    ],
+    "Foliage_B": [
+     70,
+     128,
+     112
+    ],
+    "Accent": [
+     240,
+     246,
+     252
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "plaques plumeuses retombantes chargées de neige (Accent = neige et glaçons, pièce claire à ne pas teinter en vert)"
+  },
+  {
+   "nom": "Arbre_sapin_givre_v2_02",
+   "fichier": "Arbre_sapin_givre_v2_02.glb",
+   "lod_fichier": "Arbre_sapin_givre_v2_02_LOD1.glb",
+   "espece": "sapin_givre_v2",
+   "variante": 2,
+   "triangles": {
+    "total": 12880,
+    "Trunk": 3060,
+    "Foliage_A": 6228,
+    "Foliage_B": 2172,
+    "Accent": 1420
+   },
+   "triangles_lod1": {
+    "total": 4186,
+    "Trunk": 1684,
+    "Foliage_A": 1606,
+    "Foliage_B": 558,
+    "Accent": 338
+   },
+   "taille": [
+    18.5,
+    32.6,
+    17.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     22,
+     62,
+     56
+    ],
+    "Foliage_B": [
+     70,
+     128,
+     112
+    ],
+    "Accent": [
+     240,
+     246,
+     252
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "plaques plumeuses retombantes chargées de neige (Accent = neige et glaçons, pièce claire à ne pas teinter en vert)"
+  }
+ ]
+}

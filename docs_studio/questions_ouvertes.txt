@@ -1,0 +1,36 @@
+# Questions ouvertes
+
+| # | Question | Proposition | Statut |
+|---|---|---|---|
+| 1 | Forge GUI : outil SFX/VFX introuvable sous ce nom. Quel outil est visé ? | Rester sur VFX Editor + Effect Designer Suite (gratuits) | en attente |
+| 2 | Effect Designer Suite : pas de source automatisable. | Installation manuelle depuis le Creator Store | en attente |
+| 3 | Serveur MCP Studio incompatible (protocole 2026-07-28). | Mettre à jour Studio / client, sinon travailler via Rojo seul | en attente |
+| 4 | Dépôt de travail : `Documents\RobloxForge` convient-il ? | Conserver, `git init` en phase 0 | en attente |
+| 5 | Échelle du continent principal. | **Tranchée par le créateur** : carte immense (50 à 90 km), chargée autour du joueur ; retenu 60 km. Reste un prototype de précision des coordonnées en phase 10. | tranchée |
+| 8 | Relais de caravane (voyage rapide entre villes) et montures ×4 pour limiter 3 h 45 de marche. | Proposition à valider. | en attente |
+| 9 | Monstres normaux : XP et un peu d'argent, sans loot d'objets (loot = boss, coffres, marchés). | Conforme à votre description ; à confirmer pour l'argent des monstres normaux. | en attente |
+| 6 | Noms propres du monde (Orrevane, Valdrenne, Éclats, Cercles, Sceaux, factions, villes). | Conserver, ajuster selon vos retours. | en attente |
+| 7 | Découpage des 5 continents (déblocage aux niveaux 200/400/600/800). | Conserver ; fiches détaillées en phase 10. | en attente |
+| 10 | Temps de progression (61 h niveau 100, 240 h niveau 200, 561 h niveau 300). | **Tranchée** : conservé, plateau de 4 h par niveau au-delà de 300. | tranchée |
+| 11 | Builds extrêmes. | **Tranchée** : plafond de 60 % des points par stat (×3,91 au niveau 300). | tranchée |
+| 12 | Stats supplémentaires et effets selon classe et activité. | **Tranchée** : 6 stats (ajout de Concentration), effets par activité et affinité de classe (design_systemes §2). Cases et plafonds à calibrer en phases 4 et 7. | tranchée |
+| 13 | Livres de classe : libre / équipé, un exemplaire par classe et par joueur, cooldown 10 min. | **Validé** par le créateur. | tranchée |
+| 14 | Composition des 30 communes : 12 combat, 6 hybrides, 12 métiers. | **Validé** ; noms en phase 5. | tranchée |
+| 15 | Barème de puissance des classes par rareté. | **Validé** (design_systemes §4.2). | tranchée |
+| 16 | Taxes de marché. | **Tranchée** : vente 12 %, annonce 2,5 % ; VIP : 6 % et 1 %. Durée 48 h. Réattribution 2 h de farm. | tranchée |
+| 17 | Échec de forge : choix entre objet à -40 % de stats ou perte de 40 % des matériaux. | **Validé**. | tranchée |
+| 18 | Taux de classe uniforme dans chaque rareté. | **Validé**. | tranchée |
+| 19 | PvP, guildes : toujours non décidés. | À traiter avant les phases concernées. | en attente |
+| 20 | Au-delà du niveau 300, l'avantage d'un build spécialisé continue de croître (×9,69 au niveau 500). | Atténuer c ou rendre le plafond dégressif, à tester en phase 4. | en attente |
+| 21 | VIP mensuel : Roblox facture un abonnement via « Subscriptions » (un Game Pass est un achat unique). | Utiliser un abonnement Roblox ; prix à fixer en phase 12. | en attente |
+| 22 | Maîtrise de catégorie et spécialisation d'arme (1 à 100) : courbes 40 h / 60 h, puissance x1,8 au maximum. | Proposé et simulé ; à valider. | en attente |
+| 23 | Niveaux au-delà de 100 (« éveil » jusqu'à 120, comme un palier d'élite) ? | À décider avant la phase 6. | en attente |
+| 24 | Maîtrise des armures : même principe que pour les armes ? | Proposition : oui, par famille et par pièce. | en attente |
+| 25 | Génération 3D : Studio MCP officiel. | **Résolue le 2026-12-09** : connecté après mise à jour ; 40 outils disponibles (génération de mesh, texture, scène, animation, capture d'écran…). | tranchée |
+| 26 | Droits et coût des outils de génération IA de Studio (generate_mesh, etc.). | À vérifier dans les conditions Roblox avant usage en production. | en attente |
+| 27 | Compétences actives et passives des 63 classes : seuls leurs nombres sont fixés (phase 5). Le contenu (noms, effets) se définit en phase 6. | À valider avec les capacités d'arme de la section 7b. | en attente |
+| 28 | Prix des livres rares, épiques et légendaires à la revente (phase 8) : aucun prix plancher. | À trancher avec le marché. | en attente |
+| 29 | Les 30 classes communes et les 33 non communes portent des noms provisoires (originaux, sans nom Overgeared). | Relire la liste dans docs/classes.md. | en attente |
+| 30 | Style visuel de la zone de départ : jour ensoleillé (références 2 et 3) ou sombre (référence 1) ? | Proposition : selon la région (plaines claires, cendres sombres). | en attente |
+| 31 | Points de départ : 10 par stat offerts (60 au total), plafond de 60 % calculé avec eux. | **Validé par le joueur** (2026-12-09) ; avantage x4,29 au niveau 300. | tranchée |
+| 32 | Effets des classes de commerce : taux de réduction de taxe, capacité de stockage de transport (par ville / par continent). | À chiffrer en phase 8 avec une simulation d'économie. | en attente |

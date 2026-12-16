@@ -1,0 +1,70 @@
+--!strict
+-- Réglages serveur : persistance, sécurité des remotes, affectation par catégorie.
+-- Les chiffres marqués (proposition) sont à valider (voir docs/serveurs.md).
+
+export type Category = { id: string, minIndex: number }
+
+export type ServerConfig = {
+	storeName: string,
+	sessionKeyPrefix: string,
+	useLiveStoreInStudio: boolean,
+	kickMessages: { [string]: string },
+	remotes: {
+		maxStrikes: number,
+		strikeWindowSeconds: number,
+		maxDrops: number,
+		dropWindowSeconds: number,
+	},
+	matchmaking: {
+		categories: { Category },
+		hysteresis: number,
+		serverSize: number,
+		weightLevel: number,
+		weightEquipment: number,
+		weightQuest: number,
+		levelScoreScale: number,
+		questGain: number,
+		questLoss: number,
+		listingTtlSeconds: number,
+		listingRefreshSeconds: number,
+		mapName: string,
+	},
+	audit: { bufferSize: number },
+}
+
+local ServerConfig: ServerConfig = {
+	storeName = "PlayerData_v1",
+	sessionKeyPrefix = "Player_",
+	useLiveStoreInStudio = false,
+	kickMessages = {
+		sessionStartFailed = "Impossible de charger vos données. Reconnectez-vous dans un instant.",
+		sessionEnded = "Votre session a été reprise par un autre serveur.",
+		dataInvalid = "Vos données sont dans un état inattendu. Aucun changement n'a été enregistré.",
+		tooManyViolations = "Trop de requêtes invalides.",
+	},
+	-- Les excès de cadence (clics rapides) sont ignorés sans sanction ; seul un déluge de 300 requêtes
+	-- ignorées en 10 s est traité comme une attaque.
+	remotes = { maxStrikes = 8, strikeWindowSeconds = 60, maxDrops = 300, dropWindowSeconds = 10 },
+	matchmaking = {
+		categories = {
+			{ id = "cendre", minIndex = 0 },
+			{ id = "fer", minIndex = 25 },
+			{ id = "argent", minIndex = 50 },
+			{ id = "aube", minIndex = 75 },
+		},
+		hysteresis = 5,
+		serverSize = 40, -- (proposition) « taille moyenne » du questionnaire
+		weightLevel = 0.5,
+		weightEquipment = 0.3,
+		weightQuest = 0.2,
+		levelScoreScale = 150,
+		questGain = 8,
+		questLoss = 4,
+		listingTtlSeconds = 90,
+		listingRefreshSeconds = 30,
+		mapName = "ServerListings",
+	},
+	audit = { bufferSize = 500 },
+}
+
+return ServerConfig

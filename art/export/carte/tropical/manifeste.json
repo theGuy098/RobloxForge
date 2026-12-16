@@ -1,0 +1,2894 @@
+{
+ "version": 1,
+ "domaine": "tropical",
+ "unite": "1 unite = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Trunk": "bois : troncs, racines, lianes epaisses, pilotis",
+  "Foliage_A": "feuillage sombre : dessous des feuilles, tiges de lianes",
+  "Foliage_B": "feuillage clair : dessus des feuilles",
+  "Accent": "fleurs, champignons, fruits, cordages, corail, coquille, ecume",
+  "Rock": "pierre, boue, sable, socle",
+  "RockB": "pierre ou calcaire d'un autre ton",
+  "Moss": "mousse et algues couvrantes",
+  "Wood": "planches, bambou, bois travaille",
+  "Glow": "elements lumineux (futur Neon)"
+ },
+ "modeles": [
+  {
+   "nom": "racine_geante_a",
+   "categorie": "racines",
+   "fichier": "racine_geante_a.glb",
+   "lod_fichier": "racine_geante_a_LOD1.glb",
+   "triangles": {
+    "total": 4118,
+    "Trunk": 1954,
+    "Moss": 532,
+    "Foliage_A": 720,
+    "Foliage_B": 804,
+    "Accent": 108
+   },
+   "triangles_lod1": {
+    "total": 1234,
+    "Accent": 32,
+    "Foliage_A": 216,
+    "Foliage_B": 241,
+    "Moss": 159,
+    "Trunk": 586
+   },
+   "taille": [
+    51.6,
+    48.3,
+    40.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     68,
+     46
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     232,
+     140,
+     48
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove"
+   ],
+   "notes": "Base de tronc geant de 34 studs : 6 contreforts en ailerons, racines arquees, mousse, consoles de champignon."
+  },
+  {
+   "nom": "racine_geante_b",
+   "categorie": "racines",
+   "fichier": "racine_geante_b.glb",
+   "lod_fichier": "racine_geante_b_LOD1.glb",
+   "triangles": {
+    "total": 5941,
+    "Trunk": 2495,
+    "Moss": 502,
+    "Foliage_A": 1368,
+    "Foliage_B": 1480,
+    "Accent": 96
+   },
+   "triangles_lod1": {
+    "total": 1780,
+    "Accent": 28,
+    "Foliage_A": 410,
+    "Foliage_B": 444,
+    "Moss": 150,
+    "Trunk": 748
+   },
+   "taille": [
+    49.1,
+    49.4,
+    26.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     68,
+     46
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     232,
+     140,
+     48
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove"
+   ],
+   "notes": "Souche brisee de 11 studs et 6 grandes racines en arches (jusqu'a 20 studs de haut), a poser en cluster."
+  },
+  {
+   "nom": "contrefort_module",
+   "categorie": "racines",
+   "fichier": "contrefort_module.glb",
+   "lod_fichier": "contrefort_module_LOD1.glb",
+   "triangles": {
+    "total": 2492,
+    "Trunk": 964,
+    "Moss": 248,
+    "Foliage_A": 576,
+    "Foliage_B": 632,
+    "Accent": 72
+   },
+   "triangles_lod1": {
+    "total": 745,
+    "Accent": 21,
+    "Foliage_A": 172,
+    "Foliage_B": 189,
+    "Moss": 74,
+    "Trunk": 289
+   },
+   "taille": [
+    34.7,
+    34.9,
+    27.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     68,
+     46
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     232,
+     140,
+     48
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages"
+   ],
+   "notes": "Module de pied d'arbre (tronc de 22 studs, 3 ailerons, 5 racines) a empiler sous un tronc."
+  },
+  {
+   "nom": "portail_racines",
+   "categorie": "racines",
+   "fichier": "portail_racines.glb",
+   "lod_fichier": "portail_racines_LOD1.glb",
+   "triangles": {
+    "total": 6405,
+    "Trunk": 3378,
+    "Moss": 703,
+    "Foliage_A": 1152,
+    "Foliage_B": 1040,
+    "Accent": 132
+   },
+   "triangles_lod1": {
+    "total": 1918,
+    "Accent": 39,
+    "Foliage_A": 345,
+    "Foliage_B": 312,
+    "Moss": 210,
+    "Trunk": 1012
+   },
+   "taille": [
+    47.7,
+    29.1,
+    28.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     68,
+     46
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     232,
+     140,
+     48
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages"
+   ],
+   "notes": "Passage naturel : deux piliers de racines tressees qui se rejoignent a 22 studs."
+  },
+  {
+   "nom": "rideau_lianes_20",
+   "categorie": "lianes",
+   "fichier": "rideau_lianes_20.glb",
+   "lod_fichier": "rideau_lianes_20_LOD1.glb",
+   "triangles": {
+    "total": 3849,
+    "Trunk": 237,
+    "Foliage_A": 2528,
+    "Foliage_B": 964,
+    "Accent": 120
+   },
+   "triangles_lod1": {
+    "total": 1154,
+    "Accent": 36,
+    "Foliage_A": 758,
+    "Foliage_B": 289,
+    "Trunk": 71
+   },
+   "taille": [
+    33.5,
+    7.6,
+    26.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     46
+    ],
+    "Foliage_A": [
+     30,
+     88,
+     44
+    ],
+    "Foliage_B": [
+     92,
+     168,
+     62
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove"
+   ],
+   "notes": "Rideau de lianes de 20 studs sous une branche de 26 studs de large (suspendre sous la canopee)."
+  },
+  {
+   "nom": "rideau_lianes_40",
+   "categorie": "lianes",
+   "fichier": "rideau_lianes_40.glb",
+   "lod_fichier": "rideau_lianes_40_LOD1.glb",
+   "triangles": {
+    "total": 5665,
+    "Trunk": 237,
+    "Foliage_A": 3768,
+    "Foliage_B": 1500,
+    "Accent": 160
+   },
+   "triangles_lod1": {
+    "total": 1699,
+    "Accent": 48,
+    "Foliage_A": 1130,
+    "Foliage_B": 450,
+    "Trunk": 71
+   },
+   "taille": [
+    37.5,
+    6.9,
+    45.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     46
+    ],
+    "Foliage_A": [
+     30,
+     88,
+     44
+    ],
+    "Foliage_B": [
+     92,
+     168,
+     62
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages"
+   ],
+   "notes": "Rideau de lianes de 40 studs, lianes tressees et fleurs roses."
+  },
+  {
+   "nom": "rideau_lianes_60",
+   "categorie": "lianes",
+   "fichier": "rideau_lianes_60.glb",
+   "lod_fichier": "rideau_lianes_60_LOD1.glb",
+   "triangles": {
+    "total": 8281,
+    "Trunk": 237,
+    "Foliage_A": 5508,
+    "Foliage_B": 2356,
+    "Accent": 180
+   },
+   "triangles_lod1": {
+    "total": 2483,
+    "Accent": 54,
+    "Foliage_A": 1652,
+    "Foliage_B": 706,
+    "Trunk": 71
+   },
+   "taille": [
+    41.5,
+    8.0,
+    65.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     46
+    ],
+    "Foliage_A": [
+     30,
+     88,
+     44
+    ],
+    "Foliage_B": [
+     92,
+     168,
+     62
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages"
+   ],
+   "notes": "Grand rideau de lianes de 60 studs pour les falaises et les grands arbres."
+  },
+  {
+   "nom": "pont_lianes_a",
+   "categorie": "lianes",
+   "fichier": "pont_lianes_a.glb",
+   "lod_fichier": "pont_lianes_a_LOD1.glb",
+   "triangles": {
+    "total": 3750,
+    "Wood": 564,
+    "Trunk": 1370,
+    "Foliage_A": 872,
+    "Foliage_B": 760,
+    "Moss": 104,
+    "Accent": 80
+   },
+   "triangles_lod1": {
+    "total": 1124,
+    "Accent": 24,
+    "Foliage_A": 261,
+    "Foliage_B": 228,
+    "Moss": 31,
+    "Trunk": 411,
+    "Wood": 169
+   },
+   "taille": [
+    45.6,
+    11.5,
+    15.3
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     150,
+     110,
+     70
+    ],
+    "Trunk": [
+     104,
+     78,
+     50
+    ],
+    "Foliage_A": [
+     30,
+     88,
+     44
+    ],
+    "Foliage_B": [
+     92,
+     168,
+     62
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages"
+   ],
+   "notes": "Pont de lianes et de planches de 40 studs (largeur 6), 9 studs au-dessus du sol, axe X."
+  },
+  {
+   "nom": "pont_lianes_b",
+   "categorie": "lianes",
+   "fichier": "pont_lianes_b.glb",
+   "lod_fichier": "pont_lianes_b_LOD1.glb",
+   "triangles": {
+    "total": 4744,
+    "Wood": 802,
+    "Trunk": 1884,
+    "Foliage_A": 984,
+    "Foliage_B": 816,
+    "Moss": 138,
+    "Accent": 120
+   },
+   "triangles_lod1": {
+    "total": 1421,
+    "Accent": 36,
+    "Foliage_A": 295,
+    "Foliage_B": 244,
+    "Moss": 41,
+    "Trunk": 565,
+    "Wood": 240
+   },
+   "taille": [
+    61.9,
+    10.0,
+    18.3
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     150,
+     110,
+     70
+    ],
+    "Trunk": [
+     104,
+     78,
+     50
+    ],
+    "Foliage_A": [
+     30,
+     88,
+     44
+    ],
+    "Foliage_B": [
+     92,
+     168,
+     62
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Accent": [
+     240,
+     120,
+     170
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages"
+   ],
+   "notes": "Pont de lianes de 56 studs en deux travees avec plate-forme de relais, axe X."
+  },
+  {
+   "nom": "tronc_couche_a",
+   "categorie": "troncs",
+   "fichier": "tronc_couche_a.glb",
+   "lod_fichier": "tronc_couche_a_LOD1.glb",
+   "triangles": {
+    "total": 3364,
+    "Trunk": 1130,
+    "Moss": 386,
+    "Wood": 432,
+    "Foliage_A": 576,
+    "Foliage_B": 576,
+    "Accent": 264
+   },
+   "triangles_lod1": {
+    "total": 1006,
+    "Accent": 79,
+    "Foliage_A": 172,
+    "Foliage_B": 172,
+    "Moss": 115,
+    "Trunk": 339,
+    "Wood": 129
+   },
+   "taille": [
+    50.6,
+    17.1,
+    17.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     64,
+     44
+    ],
+    "Moss": [
+     72,
+     128,
+     50
+    ],
+    "Wood": [
+     178,
+     136,
+     88
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     236,
+     150,
+     60
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages"
+   ],
+   "notes": "Tronc couche de 40 studs (rayon 3), motte de racines d'un cote, cassure en echardes de l'autre, mousse, consoles."
+  },
+  {
+   "nom": "tronc_couche_b",
+   "categorie": "troncs",
+   "fichier": "tronc_couche_b.glb",
+   "lod_fichier": "tronc_couche_b_LOD1.glb",
+   "triangles": {
+    "total": 5753,
+    "Trunk": 1182,
+    "Moss": 791,
+    "Wood": 948,
+    "Foliage_A": 1152,
+    "Foliage_B": 1152,
+    "Accent": 528
+   },
+   "triangles_lod1": {
+    "total": 1723,
+    "Accent": 158,
+    "Foliage_A": 345,
+    "Foliage_B": 345,
+    "Moss": 237,
+    "Trunk": 354,
+    "Wood": 284
+   },
+   "taille": [
+    38.0,
+    18.6,
+    18.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     64,
+     44
+    ],
+    "Moss": [
+     72,
+     128,
+     50
+    ],
+    "Wood": [
+     178,
+     136,
+     88
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     236,
+     150,
+     60
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove"
+   ],
+   "notes": "Tronc brise en deux troncons de 15 et 12 studs, cassure fraiche, motte de racines."
+  },
+  {
+   "nom": "tronc_couche_c",
+   "categorie": "troncs",
+   "fichier": "tronc_couche_c.glb",
+   "lod_fichier": "tronc_couche_c_LOD1.glb",
+   "triangles": {
+    "total": 2554,
+    "Trunk": 460,
+    "Moss": 188,
+    "Wood": 490,
+    "Foliage_A": 576,
+    "Foliage_B": 576,
+    "Accent": 264
+   },
+   "triangles_lod1": {
+    "total": 764,
+    "Accent": 79,
+    "Foliage_A": 172,
+    "Foliage_B": 172,
+    "Moss": 56,
+    "Trunk": 138,
+    "Wood": 147
+   },
+   "taille": [
+    56.4,
+    11.7,
+    12.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     64,
+     44
+    ],
+    "Moss": [
+     72,
+     128,
+     50
+    ],
+    "Wood": [
+     178,
+     136,
+     88
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     236,
+     150,
+     60
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages"
+   ],
+   "notes": "Tronc creux de 56 studs (rayon 5) : une extremite ouverte forme un tunnel de 16 studs praticable."
+  },
+  {
+   "nom": "souche_creuse_a",
+   "categorie": "souches",
+   "fichier": "souche_creuse_a.glb",
+   "lod_fichier": "souche_creuse_a_LOD1.glb",
+   "triangles": {
+    "total": 4345,
+    "Trunk": 1082,
+    "Wood": 620,
+    "Moss": 455,
+    "Foliage_A": 1096,
+    "Foliage_B": 984,
+    "Accent": 108
+   },
+   "triangles_lod1": {
+    "total": 1301,
+    "Accent": 32,
+    "Foliage_A": 328,
+    "Foliage_B": 295,
+    "Moss": 136,
+    "Trunk": 324,
+    "Wood": 186
+   },
+   "taille": [
+    50.9,
+    46.1,
+    17.3
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     64,
+     44
+    ],
+    "Wood": [
+     170,
+     128,
+     82
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     236,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages",
+    "mangrove"
+   ],
+   "notes": "Souche creuse de 18 studs de diametre, 11 de haut, porte basse, interieur praticable."
+  },
+  {
+   "nom": "souche_creuse_b",
+   "categorie": "souches",
+   "fichier": "souche_creuse_b.glb",
+   "lod_fichier": "souche_creuse_b_LOD1.glb",
+   "triangles": {
+    "total": 4726,
+    "Trunk": 1082,
+    "Wood": 888,
+    "Moss": 472,
+    "Foliage_A": 1160,
+    "Foliage_B": 1016,
+    "Accent": 108
+   },
+   "triangles_lod1": {
+    "total": 1415,
+    "Accent": 32,
+    "Foliage_A": 348,
+    "Foliage_B": 304,
+    "Moss": 141,
+    "Trunk": 324,
+    "Wood": 266
+   },
+   "taille": [
+    71.0,
+    69.4,
+    26.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     64,
+     44
+    ],
+    "Wood": [
+     170,
+     128,
+     82
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ],
+    "Accent": [
+     236,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "foret_nuages"
+   ],
+   "notes": "Grande souche creuse de 30 studs de diametre, 20 de haut, escalier en spirale exterieur, large porte."
+  },
+  {
+   "nom": "pyramide_degres_a",
+   "categorie": "temples",
+   "fichier": "pyramide_degres_a.glb",
+   "lod_fichier": "pyramide_degres_a_LOD1.glb",
+   "triangles": {
+    "total": 14546,
+    "Rock": 3789,
+    "RockB": 3382,
+    "Moss": 2485,
+    "Trunk": 1750,
+    "Foliage_A": 2960,
+    "Accent": 180
+   },
+   "triangles_lod1": {
+    "total": 4362,
+    "Accent": 54,
+    "Foliage_A": 888,
+    "Moss": 745,
+    "Rock": 1136,
+    "RockB": 1014,
+    "Trunk": 525
+   },
+   "taille": [
+    60.6,
+    67.1,
+    54.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     138,
+     136,
+     120
+    ],
+    "RockB": [
+     104,
+     108,
+     98
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Trunk": [
+     94,
+     68,
+     46
+    ],
+    "Foliage_A": [
+     42,
+     108,
+     54
+    ],
+    "Accent": [
+     214,
+     170,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Pyramide a 5 degres de 56 studs de cote et 47 de haut, escalier axial, sanctuaire sommital, racines et mousse."
+  },
+  {
+   "nom": "pyramide_degres_b",
+   "categorie": "temples",
+   "fichier": "pyramide_degres_b.glb",
+   "lod_fichier": "pyramide_degres_b_LOD1.glb",
+   "triangles": {
+    "total": 17877,
+    "Rock": 6413,
+    "RockB": 4318,
+    "Moss": 3956,
+    "Trunk": 870,
+    "Foliage_A": 2200,
+    "Accent": 120
+   },
+   "triangles_lod1": {
+    "total": 5361,
+    "Accent": 36,
+    "Foliage_A": 660,
+    "Moss": 1186,
+    "Rock": 1923,
+    "RockB": 1295,
+    "Trunk": 261
+   },
+   "taille": [
+    92.8,
+    102.0,
+    94.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     138,
+     136,
+     120
+    ],
+    "RockB": [
+     104,
+     108,
+     98
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Trunk": [
+     94,
+     68,
+     46
+    ],
+    "Foliage_A": [
+     42,
+     108,
+     54
+    ],
+    "Accent": [
+     214,
+     170,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Pyramide a 7 degres de 84 studs de cote et 56 de haut, sommet effondre, arbre sur la plate-forme."
+  },
+  {
+   "nom": "facade_temple",
+   "categorie": "temples",
+   "fichier": "facade_temple.glb",
+   "lod_fichier": "facade_temple_LOD1.glb",
+   "triangles": {
+    "total": 9279,
+    "Rock": 2915,
+    "RockB": 1050,
+    "Moss": 968,
+    "Trunk": 1350,
+    "Foliage_A": 2816,
+    "Accent": 180
+   },
+   "triangles_lod1": {
+    "total": 2782,
+    "Accent": 54,
+    "Foliage_A": 844,
+    "Moss": 290,
+    "Rock": 874,
+    "RockB": 315,
+    "Trunk": 405
+   },
+   "taille": [
+    62.2,
+    61.6,
+    35.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     138,
+     136,
+     120
+    ],
+    "RockB": [
+     104,
+     108,
+     98
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Trunk": [
+     94,
+     68,
+     46
+    ],
+    "Foliage_A": [
+     42,
+     108,
+     54
+    ],
+    "Accent": [
+     214,
+     170,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Facade de temple de 62 studs : deux pylones a reliefs de 29 studs, quatre colonnes, porte, perron, racines."
+  },
+  {
+   "nom": "escalier_temple",
+   "categorie": "temples",
+   "fichier": "escalier_temple.glb",
+   "lod_fichier": "escalier_temple_LOD1.glb",
+   "triangles": {
+    "total": 7973,
+    "Rock": 1284,
+    "RockB": 1293,
+    "Moss": 673,
+    "Trunk": 2275,
+    "Foliage_A": 2328,
+    "Accent": 120
+   },
+   "triangles_lod1": {
+    "total": 2388,
+    "Accent": 36,
+    "Foliage_A": 698,
+    "Moss": 200,
+    "Rock": 385,
+    "RockB": 387,
+    "Trunk": 682
+   },
+   "taille": [
+    52.1,
+    80.1,
+    33.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     138,
+     136,
+     120
+    ],
+    "RockB": [
+     104,
+     108,
+     98
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Trunk": [
+     94,
+     68,
+     46
+    ],
+    "Foliage_A": [
+     42,
+     108,
+     54
+    ],
+    "Accent": [
+     214,
+     170,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Grand escalier de 34 studs de large, 28 marches (19 studs), parapets, terrasse a colonnes, racines sur les marches."
+  },
+  {
+   "nom": "idole_geante",
+   "categorie": "temples",
+   "fichier": "idole_geante.glb",
+   "lod_fichier": "idole_geante_LOD1.glb",
+   "triangles": {
+    "total": 4561,
+    "Rock": 883,
+    "RockB": 576,
+    "Moss": 476,
+    "Trunk": 950,
+    "Foliage_A": 1592,
+    "Glow": 84
+   },
+   "triangles_lod1": {
+    "total": 1364,
+    "Foliage_A": 476,
+    "Glow": 25,
+    "Moss": 142,
+    "Rock": 264,
+    "RockB": 172,
+    "Trunk": 285
+   },
+   "taille": [
+    19.0,
+    26.0,
+    35.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     138,
+     136,
+     120
+    ],
+    "RockB": [
+     104,
+     108,
+     98
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Trunk": [
+     94,
+     68,
+     46
+    ],
+    "Foliage_A": [
+     42,
+     108,
+     54
+    ],
+    "Glow": [
+     110,
+     255,
+     190
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Idole assise de 36 studs de haut sur piedestal : visage a yeux lumineux (Glow), coiffe a pointes, runes."
+  },
+  {
+   "nom": "arche_temple",
+   "categorie": "temples",
+   "fichier": "arche_temple.glb",
+   "lod_fichier": "arche_temple_LOD1.glb",
+   "triangles": {
+    "total": 6033,
+    "Rock": 1443,
+    "RockB": 668,
+    "Moss": 370,
+    "Trunk": 1200,
+    "Foliage_A": 2220,
+    "Accent": 132
+   },
+   "triangles_lod1": {
+    "total": 1808,
+    "Accent": 39,
+    "Foliage_A": 666,
+    "Moss": 111,
+    "Rock": 432,
+    "RockB": 200,
+    "Trunk": 360
+   },
+   "taille": [
+    33.9,
+    24.9,
+    40.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     138,
+     136,
+     120
+    ],
+    "RockB": [
+     104,
+     108,
+     98
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Trunk": [
+     94,
+     68,
+     46
+    ],
+    "Foliage_A": [
+     42,
+     108,
+     54
+    ],
+    "Accent": [
+     214,
+     170,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Arche a encorbellement de 38 studs de haut, deux piles de 24 studs, clef de voute doree."
+  },
+  {
+   "nom": "colonnes_ruinees",
+   "categorie": "temples",
+   "fichier": "colonnes_ruinees.glb",
+   "lod_fichier": "colonnes_ruinees_LOD1.glb",
+   "triangles": {
+    "total": 5039,
+    "Rock": 1546,
+    "RockB": 320,
+    "Moss": 505,
+    "Trunk": 800,
+    "Foliage_A": 1832,
+    "Accent": 36
+   },
+   "triangles_lod1": {
+    "total": 1508,
+    "Accent": 10,
+    "Foliage_A": 549,
+    "Moss": 151,
+    "Rock": 462,
+    "RockB": 96,
+    "Trunk": 240
+   },
+   "taille": [
+    32.0,
+    25.1,
+    21.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     138,
+     136,
+     120
+    ],
+    "RockB": [
+     104,
+     108,
+     98
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Trunk": [
+     94,
+     68,
+     46
+    ],
+    "Foliage_A": [
+     42,
+     108,
+     54
+    ],
+    "Accent": [
+     214,
+     170,
+     70
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Terrasse de six colonnes brisees (7 a 16 studs) et tambours tombes."
+  },
+  {
+   "nom": "pont_bambou",
+   "categorie": "bambou",
+   "fichier": "pont_bambou.glb",
+   "lod_fichier": "pont_bambou_LOD1.glb",
+   "triangles": {
+    "total": 5175,
+    "Wood": 2900,
+    "Accent": 728,
+    "Foliage_A": 672,
+    "Foliage_B": 672,
+    "Rock": 140,
+    "Moss": 63
+   },
+   "triangles_lod1": {
+    "total": 1550,
+    "Accent": 218,
+    "Foliage_A": 201,
+    "Foliage_B": 201,
+    "Moss": 18,
+    "Rock": 42,
+    "Wood": 870
+   },
+   "taille": [
+    43.7,
+    10.6,
+    10.0
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     178,
+     170,
+     96
+    ],
+    "Accent": [
+     196,
+     60,
+     52
+    ],
+    "Foliage_A": [
+     46,
+     112,
+     50
+    ],
+    "Foliage_B": [
+     116,
+     176,
+     70
+    ],
+    "Rock": [
+     128,
+     126,
+     114
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ]
+   },
+   "biomes": [
+    "foret_bambous",
+    "jungle",
+    "archipel_tropical"
+   ],
+   "notes": "Pont de bambou de 30 studs sur chevalets croises, rambardes, ligatures rouges, deux socles de pierre."
+  },
+  {
+   "nom": "sanctuaire_bambou",
+   "categorie": "bambou",
+   "fichier": "sanctuaire_bambou.glb",
+   "lod_fichier": "sanctuaire_bambou_LOD1.glb",
+   "triangles": {
+    "total": 8574,
+    "Wood": 2584,
+    "Accent": 254,
+    "Foliage_A": 3540,
+    "Foliage_B": 1492,
+    "Rock": 506,
+    "Moss": 198
+   },
+   "triangles_lod1": {
+    "total": 2570,
+    "Accent": 76,
+    "Foliage_A": 1062,
+    "Foliage_B": 447,
+    "Moss": 59,
+    "Rock": 151,
+    "Wood": 775
+   },
+   "taille": [
+    28.1,
+    31.2,
+    21.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     178,
+     170,
+     96
+    ],
+    "Accent": [
+     196,
+     60,
+     52
+    ],
+    "Foliage_A": [
+     46,
+     112,
+     50
+    ],
+    "Foliage_B": [
+     116,
+     176,
+     70
+    ],
+    "Rock": [
+     128,
+     126,
+     114
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ]
+   },
+   "biomes": [
+    "foret_bambous",
+    "jungle",
+    "archipel_tropical"
+   ],
+   "notes": "Pavillon de bambou sur pilotis (14 studs de cote, 17 de haut), toit de chaume a quatre pans, portique et perron."
+  },
+  {
+   "nom": "terrasse_bambou_a",
+   "categorie": "bambou",
+   "fichier": "terrasse_bambou_a.glb",
+   "lod_fichier": "terrasse_bambou_a_LOD1.glb",
+   "triangles": {
+    "total": 8428,
+    "Wood": 6988,
+    "Accent": 152,
+    "Foliage_A": 588,
+    "Foliage_B": 588,
+    "Rock": 96,
+    "Moss": 16
+   },
+   "triangles_lod1": {
+    "total": 2525,
+    "Accent": 45,
+    "Foliage_A": 175,
+    "Foliage_B": 175,
+    "Moss": 6,
+    "Rock": 28,
+    "Wood": 2096
+   },
+   "taille": [
+    29.3,
+    34.3,
+    15.0
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     178,
+     170,
+     96
+    ],
+    "Accent": [
+     196,
+     60,
+     52
+    ],
+    "Foliage_A": [
+     46,
+     112,
+     50
+    ],
+    "Foliage_B": [
+     116,
+     176,
+     70
+    ],
+    "Rock": [
+     128,
+     126,
+     114
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ]
+   },
+   "biomes": [
+    "foret_bambous",
+    "jungle",
+    "archipel_tropical"
+   ],
+   "notes": "Terrasse de bambou de 24 x 24 studs a 6 studs du sol, rambardes, escalier de pierre, jardinieres."
+  },
+  {
+   "nom": "terrasse_bambou_b",
+   "categorie": "bambou",
+   "fichier": "terrasse_bambou_b.glb",
+   "lod_fichier": "terrasse_bambou_b_LOD1.glb",
+   "triangles": {
+    "total": 10136,
+    "Wood": 3894,
+    "Accent": 768,
+    "Foliage_A": 2096,
+    "Foliage_B": 1816,
+    "Rock": 1170,
+    "Moss": 392
+   },
+   "triangles_lod1": {
+    "total": 3038,
+    "Accent": 230,
+    "Foliage_A": 628,
+    "Foliage_B": 544,
+    "Moss": 117,
+    "Rock": 351,
+    "Wood": 1168
+   },
+   "taille": [
+    36.1,
+    29.2,
+    15.0
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     178,
+     170,
+     96
+    ],
+    "Accent": [
+     196,
+     60,
+     52
+    ],
+    "Foliage_A": [
+     46,
+     112,
+     50
+    ],
+    "Foliage_B": [
+     116,
+     176,
+     70
+    ],
+    "Rock": [
+     128,
+     126,
+     114
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ]
+   },
+   "biomes": [
+    "foret_bambous",
+    "jungle",
+    "archipel_tropical"
+   ],
+   "notes": "Trois terrasses de bambou en gradins devant un mur de soutenement de pierre moussue de 14 studs."
+  },
+  {
+   "nom": "cascade_levre_a",
+   "categorie": "cascades",
+   "fichier": "cascade_levre_a.glb",
+   "lod_fichier": "cascade_levre_a_LOD1.glb",
+   "triangles": {
+    "total": 6628,
+    "Rock": 2277,
+    "RockB": 1751,
+    "Moss": 1152,
+    "Accent": 208,
+    "Foliage_A": 676,
+    "Foliage_B": 564
+   },
+   "triangles_lod1": {
+    "total": 1986,
+    "Accent": 62,
+    "Foliage_A": 202,
+    "Foliage_B": 169,
+    "Moss": 345,
+    "Rock": 683,
+    "RockB": 525
+   },
+   "taille": [
+    50.1,
+    36.1,
+    19.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     122,
+     120,
+     108
+    ],
+    "RockB": [
+     88,
+     90,
+     84
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Accent": [
+     214,
+     238,
+     246
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "lacs_altitude",
+    "foret_bambous"
+   ],
+   "notes": "Levre rocheuse de cascade, 50 studs de large, 18 de haut, un chenal d'eau (ruban Accent a teinter, Transparency en jeu), ecume au pied."
+  },
+  {
+   "nom": "cascade_levre_b",
+   "categorie": "cascades",
+   "fichier": "cascade_levre_b.glb",
+   "lod_fichier": "cascade_levre_b_LOD1.glb",
+   "triangles": {
+    "total": 7343,
+    "Rock": 2396,
+    "RockB": 2286,
+    "Moss": 1205,
+    "Accent": 416,
+    "Foliage_A": 576,
+    "Foliage_B": 464
+   },
+   "triangles_lod1": {
+    "total": 2199,
+    "Accent": 124,
+    "Foliage_A": 172,
+    "Foliage_B": 139,
+    "Moss": 361,
+    "Rock": 718,
+    "RockB": 685
+   },
+   "taille": [
+    70.0,
+    46.8,
+    30.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     122,
+     120,
+     108
+    ],
+    "RockB": [
+     88,
+     90,
+     84
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Accent": [
+     214,
+     238,
+     246
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "lacs_altitude",
+    "foret_bambous"
+   ],
+   "notes": "Levre rocheuse en deux gradins, 70 studs de large, 28 de haut, deux chenaux d'eau, ecume au pied."
+  },
+  {
+   "nom": "bassin_cascade",
+   "categorie": "cascades",
+   "fichier": "bassin_cascade.glb",
+   "lod_fichier": "bassin_cascade_LOD1.glb",
+   "triangles": {
+    "total": 5228,
+    "Rock": 1714,
+    "RockB": 596,
+    "Moss": 390,
+    "Accent": 288,
+    "Foliage_A": 1120,
+    "Foliage_B": 1120
+   },
+   "triangles_lod1": {
+    "total": 1567,
+    "Accent": 86,
+    "Foliage_A": 336,
+    "Foliage_B": 336,
+    "Moss": 117,
+    "Rock": 514,
+    "RockB": 178
+   },
+   "taille": [
+    66.0,
+    65.8,
+    14.7
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     122,
+     120,
+     108
+    ],
+    "RockB": [
+     88,
+     90,
+     84
+    ],
+    "Moss": [
+     76,
+     132,
+     52
+    ],
+    "Accent": [
+     214,
+     238,
+     246
+    ],
+    "Foliage_A": [
+     34,
+     96,
+     48
+    ],
+    "Foliage_B": [
+     90,
+     162,
+     60
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_nuages",
+    "lacs_altitude",
+    "foret_bambous"
+   ],
+   "notes": "Bassin de reception de 44 studs de diametre : margelle rocheuse, eau (disques Accent), rochers, fougeres, arrivee d'eau cote +Y."
+  },
+  {
+   "nom": "fougere_arbre_a",
+   "categorie": "fougeres",
+   "fichier": "fougere_arbre_a.glb",
+   "lod_fichier": "fougere_arbre_a_LOD1.glb",
+   "triangles": {
+    "total": 3894,
+    "Trunk": 1114,
+    "Moss": 504,
+    "Foliage_A": 976,
+    "Foliage_B": 976,
+    "Accent": 324
+   },
+   "triangles_lod1": {
+    "total": 1165,
+    "Accent": 97,
+    "Foliage_A": 292,
+    "Foliage_B": 292,
+    "Moss": 151,
+    "Trunk": 333
+   },
+   "taille": [
+    25.0,
+    26.4,
+    28.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     104,
+     78,
+     52
+    ],
+    "Moss": [
+     84,
+     140,
+     62
+    ],
+    "Foliage_A": [
+     30,
+     92,
+     56
+    ],
+    "Foliage_B": [
+     96,
+     170,
+     70
+    ],
+    "Accent": [
+     240,
+     128,
+     56
+    ]
+   },
+   "biomes": [
+    "foret_nuages",
+    "jungle"
+   ],
+   "notes": "Fougere arborescente de 18 studs : fut a cicatrices, couronne de 16 frondes arquees, crosses."
+  },
+  {
+   "nom": "fougere_arbre_b",
+   "categorie": "fougeres",
+   "fichier": "fougere_arbre_b.glb",
+   "lod_fichier": "fougere_arbre_b_LOD1.glb",
+   "triangles": {
+    "total": 6298,
+    "Trunk": 1566,
+    "Moss": 976,
+    "Foliage_A": 1440,
+    "Foliage_B": 1272,
+    "Accent": 1044
+   },
+   "triangles_lod1": {
+    "total": 1887,
+    "Accent": 313,
+    "Foliage_A": 432,
+    "Foliage_B": 381,
+    "Moss": 292,
+    "Trunk": 469
+   },
+   "taille": [
+    36.0,
+    34.6,
+    41.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     104,
+     78,
+     52
+    ],
+    "Moss": [
+     84,
+     140,
+     62
+    ],
+    "Foliage_A": [
+     30,
+     92,
+     56
+    ],
+    "Foliage_B": [
+     96,
+     170,
+     70
+    ],
+    "Accent": [
+     240,
+     128,
+     56
+    ]
+   },
+   "biomes": [
+    "foret_nuages",
+    "jungle"
+   ],
+   "notes": "Fougere arborescente de 28 studs, couronne de 22 frondes, tronc moussu et epiphytes."
+  },
+  {
+   "nom": "fougere_arbre_c",
+   "categorie": "fougeres",
+   "fichier": "fougere_arbre_c.glb",
+   "lod_fichier": "fougere_arbre_c_LOD1.glb",
+   "triangles": {
+    "total": 14146,
+    "Trunk": 4430,
+    "Moss": 2768,
+    "Foliage_A": 2712,
+    "Foliage_B": 2544,
+    "Accent": 1692
+   },
+   "triangles_lod1": {
+    "total": 4242,
+    "Accent": 507,
+    "Foliage_A": 813,
+    "Foliage_B": 763,
+    "Moss": 830,
+    "Trunk": 1329
+   },
+   "taille": [
+    54.4,
+    48.3,
+    61.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     104,
+     78,
+     52
+    ],
+    "Moss": [
+     84,
+     140,
+     62
+    ],
+    "Foliage_A": [
+     30,
+     92,
+     56
+    ],
+    "Foliage_B": [
+     96,
+     170,
+     70
+    ],
+    "Accent": [
+     240,
+     128,
+     56
+    ]
+   },
+   "biomes": [
+    "foret_nuages",
+    "jungle"
+   ],
+   "notes": "Trois fougeres geantes accolees (45, 34 et 27 studs), troncs moussus, rideaux de mousse pendants."
+  },
+  {
+   "nom": "nenuphar_geant",
+   "categorie": "nenuphars",
+   "fichier": "nenuphar_geant.glb",
+   "lod_fichier": "nenuphar_geant_LOD1.glb",
+   "triangles": {
+    "total": 1210,
+    "Foliage_A": 308,
+    "Foliage_B": 308,
+    "Accent": 504,
+    "Glow": 90
+   },
+   "triangles_lod1": {
+    "total": 362,
+    "Accent": 151,
+    "Foliage_A": 92,
+    "Foliage_B": 92,
+    "Glow": 27
+   },
+   "taille": [
+    17.9,
+    17.9,
+    3.6
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     30,
+     92,
+     56
+    ],
+    "Foliage_B": [
+     80,
+     160,
+     72
+    ],
+    "Accent": [
+     246,
+     150,
+     190
+    ],
+    "Glow": [
+     255,
+     224,
+     90
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "marais_tempere",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Feuille de nenuphar de 18 studs de diametre, bord releve, fente, veines, fleur de lotus (Accent) et coeur Glow."
+  },
+  {
+   "nom": "groupe_nenuphars",
+   "categorie": "nenuphars",
+   "fichier": "groupe_nenuphars.glb",
+   "lod_fichier": "groupe_nenuphars_LOD1.glb",
+   "triangles": {
+    "total": 3232,
+    "Foliage_A": 1022,
+    "Foliage_B": 990,
+    "Accent": 1040,
+    "Glow": 180
+   },
+   "triangles_lod1": {
+    "total": 969,
+    "Accent": 312,
+    "Foliage_A": 306,
+    "Foliage_B": 297,
+    "Glow": 54
+   },
+   "taille": [
+    31.8,
+    26.4,
+    7.3
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     30,
+     92,
+     56
+    ],
+    "Foliage_B": [
+     80,
+     160,
+     72
+    ],
+    "Accent": [
+     246,
+     150,
+     190
+    ],
+    "Glow": [
+     255,
+     224,
+     90
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "marais_tempere",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Groupe de cinq nenuphars (8 a 15 studs), deux fleurs, quatre boutons sur tige."
+  },
+  {
+   "nom": "grande_feuille",
+   "categorie": "fleurs",
+   "fichier": "grande_feuille.glb",
+   "lod_fichier": "grande_feuille_LOD1.glb",
+   "triangles": {
+    "total": 2924,
+    "Foliage_A": 1754,
+    "Foliage_B": 1170
+   },
+   "triangles_lod1": {
+    "total": 877,
+    "Foliage_A": 526,
+    "Foliage_B": 351
+   },
+   "taille": [
+    24.6,
+    20.7,
+    15.1
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     30,
+     92,
+     56
+    ],
+    "Foliage_B": [
+     70,
+     154,
+     64
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "marais_tempere",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Touffe de cinq feuilles geantes en coeur (jusqu'a 14 studs de haut, limbes de 16 studs), crosses."
+  },
+  {
+   "nom": "fleur_geante_a",
+   "categorie": "fleurs",
+   "fichier": "fleur_geante_a.glb",
+   "lod_fichier": "fleur_geante_a_LOD1.glb",
+   "triangles": {
+    "total": 810,
+    "Accent": 320,
+    "Trunk": 266,
+    "Foliage_B": 104,
+    "Foliage_A": 120
+   },
+   "triangles_lod1": {
+    "total": 242,
+    "Accent": 96,
+    "Foliage_A": 36,
+    "Foliage_B": 31,
+    "Trunk": 79
+   },
+   "taille": [
+    30.2,
+    30.5,
+    5.3
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     190,
+     40,
+     50
+    ],
+    "Trunk": [
+     70,
+     38,
+     34
+    ],
+    "Foliage_B": [
+     236,
+     214,
+     176
+    ],
+    "Foliage_A": [
+     34,
+     90,
+     48
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "marais_tempere",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Fleur charnue au sol de 24 studs (type rafflesie) : cinq petales, coupe sombre a cornes, verrues claires, deux boutons."
+  },
+  {
+   "nom": "fleur_geante_b",
+   "categorie": "fleurs",
+   "fichier": "fleur_geante_b.glb",
+   "lod_fichier": "fleur_geante_b_LOD1.glb",
+   "triangles": {
+    "total": 1063,
+    "Foliage_A": 244,
+    "Foliage_B": 112,
+    "Accent": 464,
+    "Glow": 243
+   },
+   "triangles_lod1": {
+    "total": 317,
+    "Accent": 139,
+    "Foliage_A": 73,
+    "Foliage_B": 33,
+    "Glow": 72
+   },
+   "taille": [
+    12.4,
+    11.9,
+    26.9
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     34,
+     94,
+     50
+    ],
+    "Foliage_B": [
+     84,
+     164,
+     62
+    ],
+    "Accent": [
+     250,
+     120,
+     160
+    ],
+    "Glow": [
+     255,
+     224,
+     90
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "mangrove",
+    "marais_tempere",
+    "archipel_tropical",
+    "foret_nuages"
+   ],
+   "notes": "Fleur en trompette de 28 studs de haut sur tige, feuilles, etamines Glow, deux boutons."
+  },
+  {
+   "nom": "ponton_mangrove",
+   "categorie": "mangrove",
+   "fichier": "ponton_mangrove.glb",
+   "lod_fichier": "ponton_mangrove_LOD1.glb",
+   "triangles": {
+    "total": 3920,
+    "Wood": 472,
+    "Trunk": 576,
+    "Moss": 300,
+    "Accent": 736,
+    "Foliage_A": 1824,
+    "Glow": 12
+   },
+   "triangles_lod1": {
+    "total": 1175,
+    "Accent": 219,
+    "Foliage_A": 547,
+    "Glow": 6,
+    "Moss": 90,
+    "Trunk": 172,
+    "Wood": 141
+   },
+   "taille": [
+    37.0,
+    9.4,
+    11.7
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     140,
+     104,
+     66
+    ],
+    "Trunk": [
+     82,
+     60,
+     42
+    ],
+    "Moss": [
+     66,
+     120,
+     56
+    ],
+    "Accent": [
+     196,
+     170,
+     120
+    ],
+    "Foliage_A": [
+     34,
+     92,
+     54
+    ],
+    "Glow": [
+     255,
+     200,
+     110
+    ]
+   },
+   "biomes": [
+    "mangrove",
+    "archipel_tropical",
+    "marais_tempere"
+   ],
+   "notes": "Ponton de 36 studs sur pilotis moussus, planches usees, garde-corps de corde, tonneaux, caisses, lanterne (Glow)."
+  },
+  {
+   "nom": "epave_mangrove",
+   "categorie": "mangrove",
+   "fichier": "epave_mangrove.glb",
+   "lod_fichier": "epave_mangrove_LOD1.glb",
+   "triangles": {
+    "total": 5393,
+    "Wood": 3085,
+    "Trunk": 1008,
+    "Moss": 780,
+    "Accent": 28,
+    "Foliage_A": 434,
+    "Rock": 58
+   },
+   "triangles_lod1": {
+    "total": 1616,
+    "Accent": 8,
+    "Foliage_A": 130,
+    "Moss": 234,
+    "Rock": 17,
+    "Trunk": 302,
+    "Wood": 925
+   },
+   "taille": [
+    30.8,
+    23.9,
+    18.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     126,
+     94,
+     62
+    ],
+    "Trunk": [
+     88,
+     64,
+     44
+    ],
+    "Moss": [
+     66,
+     120,
+     56
+    ],
+    "Accent": [
+     206,
+     196,
+     168
+    ],
+    "Foliage_A": [
+     34,
+     92,
+     54
+    ],
+    "Rock": [
+     140,
+     126,
+     96
+    ]
+   },
+   "biomes": [
+    "mangrove",
+    "archipel_tropical",
+    "marais_tempere",
+    "recifs"
+   ],
+   "notes": "Epave de 28 studs a demi enlisee : membrures, bordages manquants, mat brise, voile en lambeaux, racines."
+  },
+  {
+   "nom": "paletuvier_echasses_a",
+   "categorie": "mangrove",
+   "fichier": "paletuvier_echasses_a.glb",
+   "lod_fichier": "paletuvier_echasses_a_LOD1.glb",
+   "triangles": {
+    "total": 4453,
+    "Trunk": 2558,
+    "Foliage_A": 296,
+    "Foliage_B": 272,
+    "Accent": 144,
+    "Moss": 897,
+    "Rock": 286
+   },
+   "triangles_lod1": {
+    "total": 1333,
+    "Accent": 43,
+    "Foliage_A": 88,
+    "Foliage_B": 81,
+    "Moss": 269,
+    "Rock": 85,
+    "Trunk": 767
+   },
+   "taille": [
+    30.4,
+    30.5,
+    25.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     62,
+     42
+    ],
+    "Foliage_A": [
+     30,
+     96,
+     52
+    ],
+    "Foliage_B": [
+     84,
+     164,
+     62
+    ],
+    "Accent": [
+     150,
+     170,
+     60
+    ],
+    "Moss": [
+     66,
+     120,
+     56
+    ],
+    "Rock": [
+     108,
+     96,
+     76
+    ]
+   },
+   "biomes": [
+    "mangrove",
+    "archipel_tropical",
+    "marais_tempere"
+   ],
+   "notes": "Palétuvier de 15 studs sur 14 racines-echasses (portee 14 studs), pneumatophores, propagules, boue."
+  },
+  {
+   "nom": "paletuviers_grappe_b",
+   "categorie": "mangrove",
+   "fichier": "paletuviers_grappe_b.glb",
+   "lod_fichier": "paletuviers_grappe_b_LOD1.glb",
+   "triangles": {
+    "total": 9866,
+    "Trunk": 5514,
+    "Foliage_A": 890,
+    "Foliage_B": 814,
+    "Accent": 432,
+    "Moss": 2101,
+    "Rock": 115
+   },
+   "triangles_lod1": {
+    "total": 2958,
+    "Accent": 129,
+    "Foliage_A": 267,
+    "Foliage_B": 244,
+    "Moss": 630,
+    "Rock": 34,
+    "Trunk": 1654
+   },
+   "taille": [
+    38.5,
+    36.3,
+    24.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     88,
+     62,
+     42
+    ],
+    "Foliage_A": [
+     30,
+     96,
+     52
+    ],
+    "Foliage_B": [
+     84,
+     164,
+     62
+    ],
+    "Accent": [
+     150,
+     170,
+     60
+    ],
+    "Moss": [
+     66,
+     120,
+     56
+    ],
+    "Rock": [
+     108,
+     96,
+     76
+    ]
+   },
+   "biomes": [
+    "mangrove",
+    "archipel_tropical",
+    "marais_tempere"
+   ],
+   "notes": "Grappe de trois palétuviers (14, 12 et 11 studs) aux racines entrelacees sur un banc de vase de 40 studs."
+  },
+  {
+   "nom": "corail_branchu_a",
+   "categorie": "recifs",
+   "fichier": "corail_branchu_a.glb",
+   "lod_fichier": "corail_branchu_a_LOD1.glb",
+   "triangles": {
+    "total": 6553,
+    "Rock": 38,
+    "RockB": 250,
+    "Accent": 6025,
+    "Moss": 240
+   },
+   "triangles_lod1": {
+    "total": 1965,
+    "Accent": 1807,
+    "Moss": 72,
+    "Rock": 11,
+    "RockB": 75
+   },
+   "taille": [
+    20.5,
+    20.3,
+    15.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     196,
+     184,
+     150
+    ],
+    "RockB": [
+     150,
+     140,
+     120
+    ],
+    "Accent": [
+     240,
+     110,
+     90
+    ],
+    "Moss": [
+     60,
+     130,
+     90
+    ]
+   },
+   "biomes": [
+    "recifs",
+    "archipel_tropical"
+   ],
+   "notes": "Corail branchu de 18 studs : cinq troncs, quatre generations de ramifications arrondies, socle de sable, algues."
+  },
+  {
+   "nom": "corail_branchu_b",
+   "categorie": "recifs",
+   "fichier": "corail_branchu_b.glb",
+   "lod_fichier": "corail_branchu_b_LOD1.glb",
+   "triangles": {
+    "total": 4078,
+    "Rock": 74,
+    "RockB": 244,
+    "Accent": 3520,
+    "Moss": 240
+   },
+   "triangles_lod1": {
+    "total": 1223,
+    "Accent": 1056,
+    "Moss": 72,
+    "Rock": 22,
+    "RockB": 73
+   },
+   "taille": [
+    22.7,
+    17.9,
+    19.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     200,
+     188,
+     156
+    ],
+    "RockB": [
+     150,
+     140,
+     120
+    ],
+    "Accent": [
+     255,
+     170,
+     60
+    ],
+    "Moss": [
+     60,
+     130,
+     90
+    ]
+   },
+   "biomes": [
+    "recifs",
+    "archipel_tropical"
+   ],
+   "notes": "Corail en bois de cerf de 22 studs : trois troncs, ramifications ecartees et hautes."
+  },
+  {
+   "nom": "corail_table_a",
+   "categorie": "recifs",
+   "fichier": "corail_table_a.glb",
+   "lod_fichier": "corail_table_a_LOD1.glb",
+   "triangles": {
+    "total": 1511,
+    "Rock": 145,
+    "RockB": 970,
+    "Accent": 396
+   },
+   "triangles_lod1": {
+    "total": 452,
+    "Accent": 118,
+    "Rock": 43,
+    "RockB": 291
+   },
+   "taille": [
+    21.2,
+    21.3,
+    5.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     196,
+     184,
+     150
+    ],
+    "RockB": [
+     150,
+     140,
+     120
+    ],
+    "Accent": [
+     120,
+     120,
+     230
+    ]
+   },
+   "biomes": [
+    "recifs",
+    "archipel_tropical"
+   ],
+   "notes": "Corail en table de 20 studs de diametre a 6 studs du fond, dessus (Accent), dessous a lamelles (RockB), fut de pierre."
+  },
+  {
+   "nom": "corail_table_b",
+   "categorie": "recifs",
+   "fichier": "corail_table_b.glb",
+   "lod_fichier": "corail_table_b_LOD1.glb",
+   "triangles": {
+    "total": 2619,
+    "Rock": 139,
+    "RockB": 1688,
+    "Accent": 792
+   },
+   "triangles_lod1": {
+    "total": 783,
+    "Accent": 237,
+    "Rock": 41,
+    "RockB": 505
+   },
+   "taille": [
+    25.7,
+    25.3,
+    12.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     196,
+     184,
+     150
+    ],
+    "RockB": [
+     150,
+     140,
+     120
+    ],
+    "Accent": [
+     230,
+     100,
+     170
+    ]
+   },
+   "biomes": [
+    "recifs",
+    "archipel_tropical"
+   ],
+   "notes": "Deux tables de corail superposees (24 et 14 studs) a 7 et 12 studs du fond."
+  },
+  {
+   "nom": "corail_cerveau_a",
+   "categorie": "recifs",
+   "fichier": "corail_cerveau_a.glb",
+   "lod_fichier": "corail_cerveau_a_LOD1.glb",
+   "triangles": {
+    "total": 4350,
+    "Rock": 69,
+    "RockB": 249,
+    "Accent": 3840,
+    "Moss": 192
+   },
+   "triangles_lod1": {
+    "total": 1303,
+    "Accent": 1152,
+    "Moss": 57,
+    "Rock": 20,
+    "RockB": 74
+   },
+   "taille": [
+    26.4,
+    27.1,
+    6.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     196,
+     184,
+     150
+    ],
+    "RockB": [
+     150,
+     140,
+     120
+    ],
+    "Accent": [
+     232,
+     200,
+     90
+    ],
+    "Moss": [
+     60,
+     130,
+     90
+    ]
+   },
+   "biomes": [
+    "recifs",
+    "archipel_tropical"
+   ],
+   "notes": "Groupe de trois corail-cerveaux (15, 9 et 8 studs) aux circonvolutions en creux."
+  },
+  {
+   "nom": "coquillage_conque",
+   "categorie": "recifs",
+   "fichier": "coquillage_conque.glb",
+   "lod_fichier": "coquillage_conque_LOD1.glb",
+   "triangles": {
+    "total": 2283,
+    "Accent": 1920,
+    "RockB": 336,
+    "Rock": 27
+   },
+   "triangles_lod1": {
+    "total": 684,
+    "Accent": 576,
+    "Rock": 8,
+    "RockB": 100
+   },
+   "taille": [
+    19.5,
+    18.6,
+    16.2
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     240,
+     190,
+     150
+    ],
+    "RockB": [
+     252,
+     214,
+     206
+    ],
+    "Rock": [
+     214,
+     196,
+     150
+    ]
+   },
+   "biomes": [
+    "recifs",
+    "archipel_tropical",
+    "cote_rocheuse",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Conque spiralee de 14 studs, epines d'epaule, levre evasee, interieur clair (RockB), socle de sable."
+  },
+  {
+   "nom": "coquillage_peigne",
+   "categorie": "recifs",
+   "fichier": "coquillage_peigne.glb",
+   "lod_fichier": "coquillage_peigne_LOD1.glb",
+   "triangles": {
+    "total": 1454,
+    "Accent": 572,
+    "RockB": 596,
+    "Glow": 80,
+    "Rock": 62,
+    "Moss": 144
+   },
+   "triangles_lod1": {
+    "total": 434,
+    "Accent": 171,
+    "Glow": 24,
+    "Moss": 43,
+    "Rock": 18,
+    "RockB": 178
+   },
+   "taille": [
+    25.5,
+    23.7,
+    7.1
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     236,
+     120,
+     100
+    ],
+    "RockB": [
+     250,
+     226,
+     214
+    ],
+    "Glow": [
+     255,
+     250,
+     230
+    ],
+    "Rock": [
+     214,
+     196,
+     150
+    ],
+    "Moss": [
+     60,
+     130,
+     90
+    ]
+   },
+   "biomes": [
+    "recifs",
+    "archipel_tropical",
+    "cote_rocheuse",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Coquille Saint-Jacques ouverte de 18 studs, 22 cotes, perle lumineuse (Glow) dans la valve basse."
+  }
+ ]
+}

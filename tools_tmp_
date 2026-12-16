@@ -1,0 +1,3 @@
+return function()
+  describe('x', function() print('in spec', type(describe)) end)
+end

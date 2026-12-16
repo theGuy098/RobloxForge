@@ -1,0 +1,2247 @@
+{
+ "version": 1,
+ "domaine": "glace_cristaux",
+ "unite": "1 unité = 1 stud, base en z = 0, Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Ice": "glace, cristal, sel (translucide en jeu)",
+  "Rock": "roche, os",
+  "RockB": "roche, os, variation de ton",
+  "Snow": "neige",
+  "Glow": "lumière (Neon)",
+  "Wood": "bois",
+  "Accent": "fissures, cordages, ferrures, pièce d'accent"
+ },
+ "modeles": [
+  {
+   "nom": "serac_petit",
+   "fichier": "serac_petit.glb",
+   "lod_fichier": "serac_petit_LOD1.glb",
+   "triangles": {
+    "Accent": 44,
+    "Snow": 92,
+    "Ice": 868,
+    "Rock": 32,
+    "total": 1036
+   },
+   "triangles_lod1": {
+    "Accent": 44,
+    "Snow": 46,
+    "Ice": 260,
+    "Rock": 32,
+    "total": 382
+   },
+   "taille": [
+    7.37,
+    7.77,
+    9.83
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "fjords",
+    "lacs_altitude"
+   ],
+   "notes": "Petit sérac de 7 à 10 studs : tour à facettes, satellites, neige, fissures, glaçons."
+  },
+  {
+   "nom": "serac_moyen",
+   "fichier": "serac_moyen.glb",
+   "lod_fichier": "serac_moyen_LOD1.glb",
+   "triangles": {
+    "Accent": 110,
+    "Snow": 262,
+    "Ice": 4188,
+    "RockB": 24,
+    "Rock": 34,
+    "total": 4618
+   },
+   "triangles_lod1": {
+    "Accent": 55,
+    "Snow": 131,
+    "Ice": 1256,
+    "RockB": 24,
+    "Rock": 34,
+    "total": 1500
+   },
+   "taille": [
+    20.7,
+    18.48,
+    23.82
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "fjords",
+    "lacs_altitude"
+   ],
+   "notes": "Sérac moyen de 16 à 21 studs, nageoires de glace et dalle appuyée."
+  },
+  {
+   "nom": "serac_grand",
+   "fichier": "serac_grand.glb",
+   "lod_fichier": "serac_grand_LOD1.glb",
+   "triangles": {
+    "Accent": 260,
+    "Rock": 92,
+    "Snow": 725,
+    "Ice": 4800,
+    "RockB": 36,
+    "total": 5913
+   },
+   "triangles_lod1": {
+    "Accent": 130,
+    "Rock": 45,
+    "Snow": 217,
+    "Ice": 1430,
+    "RockB": 36,
+    "total": 1858
+   },
+   "taille": [
+    38.74,
+    40.24,
+    49.4
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "fjords"
+   ],
+   "notes": "Grand sérac de 36 à 46 studs, moraine prise dans la glace, 8 nageoires."
+  },
+  {
+   "nom": "bloc_glace_petit",
+   "fichier": "bloc_glace_petit.glb",
+   "lod_fichier": "bloc_glace_petit_LOD1.glb",
+   "triangles": {
+    "Accent": 20,
+    "Snow": 92,
+    "Ice": 392,
+    "Rock": 12,
+    "total": 516
+   },
+   "triangles_lod1": {
+    "Accent": 20,
+    "Snow": 46,
+    "Ice": 116,
+    "Rock": 12,
+    "total": 194
+   },
+   "taille": [
+    5.92,
+    5.44,
+    2.37
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "foret_givree",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "Bloc de glace de 4 studs, plans de clivage."
+  },
+  {
+   "nom": "bloc_glace_moyen",
+   "fichier": "bloc_glace_moyen.glb",
+   "lod_fichier": "bloc_glace_moyen_LOD1.glb",
+   "triangles": {
+    "Accent": 72,
+    "Rock": 50,
+    "Snow": 170,
+    "Ice": 694,
+    "total": 986
+   },
+   "triangles_lod1": {
+    "Accent": 36,
+    "Rock": 50,
+    "Snow": 85,
+    "Ice": 208,
+    "total": 379
+   },
+   "taille": [
+    19.22,
+    20.06,
+    5.05
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "foret_givree",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "Bloc de glace de 10 studs avec blocs satellites."
+  },
+  {
+   "nom": "bloc_glace_grand",
+   "fichier": "bloc_glace_grand.glb",
+   "lod_fichier": "bloc_glace_grand_LOD1.glb",
+   "triangles": {
+    "Accent": 174,
+    "Rock": 74,
+    "Snow": 317,
+    "Ice": 1312,
+    "RockB": 32,
+    "total": 1909
+   },
+   "triangles_lod1": {
+    "Accent": 87,
+    "Rock": 36,
+    "Snow": 95,
+    "Ice": 392,
+    "RockB": 32,
+    "total": 642
+   },
+   "taille": [
+    35.12,
+    26.25,
+    11.79
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "Bloc de glace de 20 studs, dalle et bloc posé en équilibre."
+  },
+  {
+   "nom": "arche_glace_a",
+   "fichier": "arche_glace_a.glb",
+   "lod_fichier": "arche_glace_a_LOD1.glb",
+   "triangles": {
+    "Accent": 160,
+    "Rock": 60,
+    "RockB": 50,
+    "Snow": 834,
+    "Ice": 6254,
+    "Glow": 276,
+    "total": 7634
+   },
+   "triangles_lod1": {
+    "Accent": 80,
+    "Rock": 29,
+    "RockB": 50,
+    "Snow": 250,
+    "Ice": 1873,
+    "Glow": 138,
+    "total": 2420
+   },
+   "taille": [
+    53.84,
+    14.75,
+    28.49
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Arche de glace de 34 studs de portée, pieds plats à z = 0, glaçons sous la voûte."
+  },
+  {
+   "nom": "arche_glace_b",
+   "fichier": "arche_glace_b.glb",
+   "lod_fichier": "arche_glace_b_LOD1.glb",
+   "triangles": {
+    "Accent": 218,
+    "RockB": 14,
+    "Rock": 84,
+    "Snow": 1003,
+    "Ice": 3976,
+    "Glow": 322,
+    "total": 5617
+   },
+   "triangles_lod1": {
+    "Accent": 109,
+    "RockB": 14,
+    "Rock": 42,
+    "Snow": 300,
+    "Ice": 1169,
+    "Glow": 96,
+    "total": 1730
+   },
+   "taille": [
+    80.16,
+    25.52,
+    37.43
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "fjords"
+   ],
+   "notes": "Grande arche asymétrique de 52 studs."
+  },
+  {
+   "nom": "tunnel_glace",
+   "fichier": "tunnel_glace.glb",
+   "lod_fichier": "tunnel_glace_LOD1.glb",
+   "triangles": {
+    "Ice": 9132,
+    "Glow": 1334,
+    "Accent": 266,
+    "Snow": 2900,
+    "Rock": 102,
+    "RockB": 46,
+    "total": 13780
+   },
+   "triangles_lod1": {
+    "Ice": 2699,
+    "Glow": 400,
+    "Accent": 133,
+    "Snow": 870,
+    "Rock": 50,
+    "RockB": 46,
+    "total": 4198
+   },
+   "taille": [
+    32.41,
+    98.5,
+    15.48
+   ],
+   "couleurs_defaut": {
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ],
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Tunnel de glace de 66 studs, nervures, cristaux de givre Glow dans les parois, sol de neige."
+  },
+  {
+   "nom": "stalagmites_glace_a",
+   "fichier": "stalagmites_glace_a.glb",
+   "lod_fichier": "stalagmites_glace_a_LOD1.glb",
+   "triangles": {
+    "Accent": 52,
+    "Snow": 334,
+    "Ice": 4798,
+    "Rock": 76,
+    "RockB": 10,
+    "Glow": 230,
+    "total": 5500
+   },
+   "triangles_lod1": {
+    "Accent": 52,
+    "Snow": 100,
+    "Ice": 1438,
+    "Rock": 37,
+    "RockB": 10,
+    "Glow": 114,
+    "total": 1751
+   },
+   "taille": [
+    17.72,
+    23.65,
+    20.2
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "glacier"
+   ],
+   "notes": "Groupe de 8 stalagmites de glace de 5 à 23 studs."
+  },
+  {
+   "nom": "stalagmites_glace_b",
+   "fichier": "stalagmites_glace_b.glb",
+   "lod_fichier": "stalagmites_glace_b_LOD1.glb",
+   "triangles": {
+    "Accent": 40,
+    "Snow": 354,
+    "Ice": 6500,
+    "Rock": 64,
+    "RockB": 36,
+    "Glow": 184,
+    "total": 7178
+   },
+   "triangles_lod1": {
+    "Accent": 40,
+    "Snow": 106,
+    "Ice": 1950,
+    "Rock": 32,
+    "RockB": 36,
+    "Glow": 92,
+    "total": 2256
+   },
+   "taille": [
+    21.61,
+    22.31,
+    31.98
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "glacier"
+   ],
+   "notes": "Flèche vrillée de 31 studs avec 6 éperons."
+  },
+  {
+   "nom": "stalagmites_glace_c",
+   "fichier": "stalagmites_glace_c.glb",
+   "lod_fichier": "stalagmites_glace_c_LOD1.glb",
+   "triangles": {
+    "Accent": 94,
+    "Snow": 530,
+    "Ice": 3676,
+    "Rock": 44,
+    "RockB": 12,
+    "Glow": 184,
+    "total": 4540
+   },
+   "triangles_lod1": {
+    "Accent": 47,
+    "Snow": 159,
+    "Ice": 1102,
+    "Rock": 44,
+    "RockB": 12,
+    "Glow": 92,
+    "total": 1456
+   },
+   "taille": [
+    24.88,
+    23.55,
+    14.85
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Cascade gelée en terrasses couronnée de pointes."
+  },
+  {
+   "nom": "langue_glace_60",
+   "fichier": "langue_glace_60.glb",
+   "lod_fichier": "langue_glace_60_LOD1.glb",
+   "triangles": {
+    "Ice": 6377,
+    "Accent": 510,
+    "Snow": 1965,
+    "RockB": 32,
+    "Rock": 60,
+    "total": 8944
+   },
+   "triangles_lod1": {
+    "Ice": 1912,
+    "Accent": 153,
+    "Snow": 589,
+    "RockB": 32,
+    "Rock": 30,
+    "total": 2716
+   },
+   "taille": [
+    35.99,
+    60.0,
+    20.24
+   ],
+   "couleurs_defaut": {
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Module de langue de glace 34 x 60, crevasses (Accent), séracs, moraine. Profil de bord commun aux deux extrémités."
+  },
+  {
+   "nom": "langue_glace_90",
+   "fichier": "langue_glace_90.glb",
+   "lod_fichier": "langue_glace_90_LOD1.glb",
+   "triangles": {
+    "Ice": 5415,
+    "Snow": 3574,
+    "Accent": 831,
+    "RockB": 78,
+    "Rock": 82,
+    "total": 9980
+   },
+   "triangles_lod1": {
+    "Ice": 1588,
+    "Snow": 1072,
+    "Accent": 249,
+    "RockB": 38,
+    "Rock": 40,
+    "total": 2987
+   },
+   "taille": [
+    43.7,
+    90.0,
+    21.31
+   ],
+   "couleurs_defaut": {
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Module de langue de glace 42 x 90."
+  },
+  {
+   "nom": "langue_glace_120",
+   "fichier": "langue_glace_120.glb",
+   "lod_fichier": "langue_glace_120_LOD1.glb",
+   "triangles": {
+    "Ice": 8498,
+    "Snow": 4989,
+    "Accent": 1195,
+    "Rock": 186,
+    "RockB": 18,
+    "total": 14886
+   },
+   "triangles_lod1": {
+    "Ice": 2492,
+    "Snow": 1496,
+    "Accent": 358,
+    "Rock": 92,
+    "RockB": 18,
+    "total": 4456
+   },
+   "taille": [
+    50.19,
+    120.0,
+    21.52
+   ],
+   "couleurs_defaut": {
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Module de langue de glace 50 x 120."
+  },
+  {
+   "nom": "iceberg_a",
+   "fichier": "iceberg_a.glb",
+   "lod_fichier": "iceberg_a_LOD1.glb",
+   "triangles": {
+    "Accent": 266,
+    "RockB": 36,
+    "Snow": 789,
+    "Ice": 3328,
+    "total": 4419
+   },
+   "triangles_lod1": {
+    "Accent": 133,
+    "RockB": 36,
+    "Snow": 236,
+    "Ice": 988,
+    "total": 1393
+   },
+   "taille": [
+    56.18,
+    48.76,
+    24.11
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ]
+   },
+   "biomes": [
+    "fjords",
+    "lacs_altitude",
+    "glacier"
+   ],
+   "notes": "Iceberg tabulaire à terrasses, base au niveau de l'eau (à enfoncer d'environ 25 % en jeu)."
+  },
+  {
+   "nom": "iceberg_b",
+   "fichier": "iceberg_b.glb",
+   "lod_fichier": "iceberg_b_LOD1.glb",
+   "triangles": {
+    "Accent": 284,
+    "Snow": 396,
+    "Ice": 6492,
+    "Rock": 12,
+    "total": 7184
+   },
+   "triangles_lod1": {
+    "Accent": 142,
+    "Snow": 118,
+    "Ice": 1935,
+    "Rock": 12,
+    "total": 2207
+   },
+   "taille": [
+    56.95,
+    49.7,
+    51.89
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ]
+   },
+   "biomes": [
+    "fjords",
+    "lacs_altitude",
+    "glacier"
+   ],
+   "notes": "Iceberg à cinq aiguilles, jusqu'à 46 studs."
+  },
+  {
+   "nom": "iceberg_c",
+   "fichier": "iceberg_c.glb",
+   "lod_fichier": "iceberg_c_LOD1.glb",
+   "triangles": {
+    "Accent": 236,
+    "Rock": 46,
+    "Snow": 514,
+    "Ice": 4238,
+    "RockB": 12,
+    "total": 5046
+   },
+   "triangles_lod1": {
+    "Accent": 118,
+    "Rock": 46,
+    "Snow": 154,
+    "Ice": 1261,
+    "RockB": 12,
+    "total": 1591
+   },
+   "taille": [
+    43.81,
+    53.01,
+    34.96
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     34,
+     88,
+     190
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ]
+   },
+   "biomes": [
+    "fjords",
+    "lacs_altitude",
+    "glacier"
+   ],
+   "notes": "Iceberg fracturé : deux tours en V sur un socle."
+  },
+  {
+   "nom": "givre_amas_a",
+   "fichier": "givre_amas_a.glb",
+   "lod_fichier": "givre_amas_a_LOD1.glb",
+   "triangles": {
+    "Snow": 263,
+    "Rock": 42,
+    "RockB": 68,
+    "Glow": 1626,
+    "Ice": 1636,
+    "total": 3635
+   },
+   "triangles_lod1": {
+    "Snow": 131,
+    "Rock": 42,
+    "RockB": 34,
+    "Glow": 486,
+    "Ice": 483,
+    "total": 1176
+   },
+   "taille": [
+    16.4,
+    16.07,
+    12.04
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "toundra",
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Rosace basse de cristaux de givre lumineux (Glow) sur germe rocheux, 18 prismes couchés et 5 dressés."
+  },
+  {
+   "nom": "givre_amas_b",
+   "fichier": "givre_amas_b.glb",
+   "lod_fichier": "givre_amas_b_LOD1.glb",
+   "triangles": {
+    "Snow": 161,
+    "Rock": 80,
+    "RockB": 44,
+    "Ice": 1224,
+    "Glow": 1158,
+    "total": 2667
+   },
+   "triangles_lod1": {
+    "Snow": 80,
+    "Rock": 40,
+    "RockB": 44,
+    "Ice": 357,
+    "Glow": 344,
+    "total": 865
+   },
+   "taille": [
+    15.09,
+    19.09,
+    22.82
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Glow": [
+     128,
+     226,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "toundra",
+    "glacier"
+   ],
+   "notes": "Gerbe haute de givre lumineux, jusqu'à 18 studs."
+  },
+  {
+   "nom": "cristal_grotte_prisme",
+   "fichier": "cristal_grotte_prisme.glb",
+   "lod_fichier": "cristal_grotte_prisme_LOD1.glb",
+   "triangles": {
+    "Snow": 234,
+    "Rock": 146,
+    "Ice": 994,
+    "Glow": 846,
+    "total": 2220
+   },
+   "triangles_lod1": {
+    "Snow": 117,
+    "Rock": 69,
+    "Ice": 290,
+    "Glow": 251,
+    "total": 727
+   },
+   "taille": [
+    27.23,
+    25.97,
+    39.88
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Ice": [
+     150,
+     150,
+     240
+    ],
+    "Glow": [
+     120,
+     230,
+     255
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Famille prisme : colonne centrale de 33 studs, satellites, petits cristaux, coeurs Glow visibles par la glace translucide."
+  },
+  {
+   "nom": "cristal_grotte_aiguille",
+   "fichier": "cristal_grotte_aiguille.glb",
+   "lod_fichier": "cristal_grotte_aiguille_LOD1.glb",
+   "triangles": {
+    "Snow": 169,
+    "Rock": 80,
+    "Ice": 1724,
+    "Glow": 1324,
+    "RockB": 34,
+    "total": 3331
+   },
+   "triangles_lod1": {
+    "Snow": 84,
+    "Rock": 38,
+    "Ice": 507,
+    "Glow": 396,
+    "RockB": 34,
+    "total": 1059
+   },
+   "taille": [
+    48.1,
+    39.3,
+    37.8
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Ice": [
+     150,
+     150,
+     240
+    ],
+    "Glow": [
+     120,
+     230,
+     255
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Famille aiguille : 22 aiguilles fines de 16 à 38 studs en éventail."
+  },
+  {
+   "nom": "cristal_grotte_gerbe",
+   "fichier": "cristal_grotte_gerbe.glb",
+   "lod_fichier": "cristal_grotte_gerbe_LOD1.glb",
+   "triangles": {
+    "Snow": 276,
+    "Rock": 96,
+    "RockB": 36,
+    "Glow": 1976,
+    "Ice": 1556,
+    "total": 3940
+   },
+   "triangles_lod1": {
+    "Snow": 138,
+    "Rock": 47,
+    "RockB": 36,
+    "Glow": 589,
+    "Ice": 461,
+    "total": 1271
+   },
+   "taille": [
+    26.98,
+    26.9,
+    18.52
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Glow": [
+     120,
+     230,
+     255
+    ],
+    "Ice": [
+     150,
+     150,
+     240
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Famille gerbe : 28 cristaux rayonnant d'une géode."
+  },
+  {
+   "nom": "cristal_grotte_trapu",
+   "fichier": "cristal_grotte_trapu.glb",
+   "lod_fichier": "cristal_grotte_trapu_LOD1.glb",
+   "triangles": {
+    "Snow": 294,
+    "Rock": 100,
+    "RockB": 48,
+    "Ice": 1100,
+    "Glow": 846,
+    "total": 2388
+   },
+   "triangles_lod1": {
+    "Snow": 147,
+    "Rock": 50,
+    "RockB": 48,
+    "Ice": 321,
+    "Glow": 248,
+    "total": 814
+   },
+   "taille": [
+    28.45,
+    23.3,
+    17.3
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Ice": [
+     150,
+     150,
+     240
+    ],
+    "Glow": [
+     120,
+     230,
+     255
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Famille trapue : gros prismes à pointe courte, bandes de croissance, deux cristaux couchés."
+  },
+  {
+   "nom": "sel_cubes",
+   "fichier": "sel_cubes.glb",
+   "lod_fichier": "sel_cubes_LOD1.glb",
+   "triangles": {
+    "Rock": 24,
+    "Ice": 800,
+    "Accent": 35,
+    "total": 859
+   },
+   "triangles_lod1": {
+    "Rock": 24,
+    "Ice": 240,
+    "Accent": 35,
+    "total": 299
+   },
+   "taille": [
+    14.44,
+    14.54,
+    5.61
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     150,
+     128,
+     108
+    ],
+    "Ice": [
+     232,
+     232,
+     226
+    ],
+    "Accent": [
+     214,
+     160,
+     150
+    ]
+   },
+   "biomes": [
+    "salines"
+   ],
+   "notes": "Amas de cristaux de sel cubiques en entonnoir (pièce Ice, blanche) sur croûte, coulées teintées (Accent)."
+  },
+  {
+   "nom": "sel_tours",
+   "fichier": "sel_tours.glb",
+   "lod_fichier": "sel_tours_LOD1.glb",
+   "triangles": {
+    "Rock": 24,
+    "Ice": 744,
+    "Accent": 35,
+    "total": 803
+   },
+   "triangles_lod1": {
+    "Rock": 24,
+    "Ice": 221,
+    "Accent": 35,
+    "total": 280
+   },
+   "taille": [
+    14.66,
+    14.68,
+    13.92
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     150,
+     128,
+     108
+    ],
+    "Ice": [
+     232,
+     232,
+     226
+    ],
+    "Accent": [
+     214,
+     160,
+     150
+    ]
+   },
+   "biomes": [
+    "salines"
+   ],
+   "notes": "Tours de sel à gradins de 5 à 15 studs."
+  },
+  {
+   "nom": "sel_croute",
+   "fichier": "sel_croute.glb",
+   "lod_fichier": "sel_croute_LOD1.glb",
+   "triangles": {
+    "Rock": 28,
+    "Ice": 1420,
+    "Accent": 35,
+    "total": 1483
+   },
+   "triangles_lod1": {
+    "Rock": 28,
+    "Ice": 426,
+    "Accent": 35,
+    "total": 489
+   },
+   "taille": [
+    18.89,
+    17.44,
+    2.84
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     150,
+     128,
+     108
+    ],
+    "Ice": [
+     232,
+     232,
+     226
+    ],
+    "Accent": [
+     214,
+     160,
+     150
+    ]
+   },
+   "biomes": [
+    "salines"
+   ],
+   "notes": "Croûte de sel en plaques hexagonales à rebord relevé et cubes."
+  },
+  {
+   "nom": "cairn_petit",
+   "fichier": "cairn_petit.glb",
+   "lod_fichier": "cairn_petit_LOD1.glb",
+   "triangles": {
+    "Snow": 146,
+    "Rock": 102,
+    "RockB": 80,
+    "total": 328
+   },
+   "triangles_lod1": {
+    "Snow": 73,
+    "Rock": 49,
+    "RockB": 38,
+    "total": 160
+   },
+   "taille": [
+    7.12,
+    3.01,
+    4.97
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Rock": [
+     130,
+     128,
+     134
+    ],
+    "RockB": [
+     96,
+     98,
+     108
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "glacier",
+    "taiga"
+   ],
+   "notes": "Cairn de six pierres plates, neige."
+  },
+  {
+   "nom": "cairn_grand",
+   "fichier": "cairn_grand.glb",
+   "lod_fichier": "cairn_grand_LOD1.glb",
+   "triangles": {
+    "Snow": 586,
+    "RockB": 218,
+    "Rock": 388,
+    "Wood": 40,
+    "Accent": 280,
+    "total": 1512
+   },
+   "triangles_lod1": {
+    "Snow": 175,
+    "RockB": 104,
+    "Rock": 109,
+    "Wood": 40,
+    "Accent": 140,
+    "total": 568
+   },
+   "taille": [
+    15.69,
+    13.71,
+    29.63
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "RockB": [
+     96,
+     98,
+     108
+    ],
+    "Rock": [
+     130,
+     128,
+     134
+    ],
+    "Wood": [
+     124,
+     88,
+     58
+    ],
+    "Accent": [
+     196,
+     52,
+     44
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "glacier",
+    "taiga"
+   ],
+   "notes": "Grand cairn de repère : couronne de blocs, 12 pierres, mât, ligatures et fanion (Accent)."
+  },
+  {
+   "nom": "cabane_trappeur_a",
+   "fichier": "cabane_trappeur_a.glb",
+   "lod_fichier": "cabane_trappeur_a_LOD1.glb",
+   "triangles": {
+    "Wood": 5296,
+    "Snow": 1094,
+    "Ice": 484,
+    "Accent": 180,
+    "Rock": 708,
+    "Glow": 60,
+    "total": 7822
+   },
+   "triangles_lod1": {
+    "Wood": 1570,
+    "Snow": 326,
+    "Ice": 144,
+    "Accent": 90,
+    "Rock": 211,
+    "Glow": 30,
+    "total": 2371
+   },
+   "taille": [
+    14.54,
+    19.09,
+    14.37
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     122,
+     86,
+     56
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Accent": [
+     60,
+     56,
+     60
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Glow": [
+     255,
+     196,
+     110
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_givree",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "Cabane de trappeur 10 x 13 en rondins à encoches, pignons, toit de planches enneigé, cheminée de pierre, fenêtres lumineuses (Glow), tas de bois, souche et hache."
+  },
+  {
+   "nom": "cabane_trappeur_b",
+   "fichier": "cabane_trappeur_b.glb",
+   "lod_fichier": "cabane_trappeur_b_LOD1.glb",
+   "triangles": {
+    "Wood": 6642,
+    "Snow": 1278,
+    "Ice": 484,
+    "Accent": 258,
+    "Rock": 846,
+    "Glow": 84,
+    "total": 9592
+   },
+   "triangles_lod1": {
+    "Wood": 1964,
+    "Snow": 380,
+    "Ice": 144,
+    "Accent": 129,
+    "Rock": 251,
+    "Glow": 42,
+    "total": 2910
+   },
+   "taille": [
+    16.76,
+    23.4,
+    16.13
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     122,
+     86,
+     56
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Accent": [
+     130,
+     82,
+     56
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Glow": [
+     255,
+     196,
+     110
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_givree",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "Grande cabane 12 x 16 avec porche, séchoir à peaux (Accent), trois fenêtres par côté."
+  },
+  {
+   "nom": "pont_suspendu_module",
+   "fichier": "pont_suspendu_module.glb",
+   "lod_fichier": "pont_suspendu_module_LOD1.glb",
+   "triangles": {
+    "Wood": 328,
+    "Accent": 2288,
+    "Snow": 76,
+    "Ice": 154,
+    "total": 2846
+   },
+   "triangles_lod1": {
+    "Wood": 92,
+    "Accent": 625,
+    "Snow": 37,
+    "Ice": 76,
+    "total": 830
+   },
+   "taille": [
+    6.7,
+    16.2,
+    6.7
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     124,
+     88,
+     58
+    ],
+    "Accent": [
+     150,
+     120,
+     84
+    ],
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "fjords",
+    "taiga"
+   ],
+   "notes": "Module de pont suspendu 16 x 5,6 : 16 planches, longerons, 4 poteaux, mains courantes, suspentes, câbles porteurs (Accent). Point bas des câbles à z = 0, tablier à z = 2,7 environ (soustraire en jeu), modules aboutables sur l'axe Y."
+  },
+  {
+   "nom": "pont_suspendu_poteau",
+   "fichier": "pont_suspendu_poteau.glb",
+   "lod_fichier": "pont_suspendu_poteau_LOD1.glb",
+   "triangles": {
+    "Snow": 544,
+    "RockB": 70,
+    "Rock": 144,
+    "Wood": 296,
+    "Accent": 1408,
+    "Ice": 230,
+    "total": 2692
+   },
+   "triangles_lod1": {
+    "Snow": 159,
+    "RockB": 34,
+    "Rock": 71,
+    "Wood": 148,
+    "Accent": 410,
+    "Ice": 114,
+    "total": 936
+   },
+   "taille": [
+    12.54,
+    30.18,
+    14.0
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Wood": [
+     124,
+     88,
+     58
+    ],
+    "Accent": [
+     150,
+     120,
+     84
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "fjords",
+    "taiga"
+   ],
+   "notes": "Pylône en A de 13 studs sur socle de pierres : traverses, croix de Saint-André, échelle, selle et haubans (Accent)."
+  },
+  {
+   "nom": "pont_suspendu_ancrage",
+   "fichier": "pont_suspendu_ancrage.glb",
+   "lod_fichier": "pont_suspendu_ancrage_LOD1.glb",
+   "triangles": {
+    "Snow": 472,
+    "RockB": 100,
+    "Rock": 184,
+    "Wood": 300,
+    "Accent": 1220,
+    "Ice": 188,
+    "total": 2464
+   },
+   "triangles_lod1": {
+    "Snow": 141,
+    "RockB": 48,
+    "Rock": 89,
+    "Wood": 150,
+    "Accent": 366,
+    "Ice": 94,
+    "total": 888
+   },
+   "taille": [
+    21.59,
+    26.21,
+    4.91
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "Wood": [
+     124,
+     88,
+     58
+    ],
+    "Accent": [
+     150,
+     120,
+     84
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "glacier",
+    "fjords",
+    "taiga"
+   ],
+   "notes": "Ancrage de pont : lest de roches, poutre d'amarrage enroulée de cordage, rampe de planches, piquets et rouleau de corde."
+  },
+  {
+   "nom": "os_cotes",
+   "fichier": "os_cotes.glb",
+   "lod_fichier": "os_cotes_LOD1.glb",
+   "triangles": {
+    "Snow": 816,
+    "Rock": 3490,
+    "RockB": 444,
+    "Accent": 232,
+    "total": 4982
+   },
+   "triangles_lod1": {
+    "Snow": 244,
+    "Rock": 1046,
+    "RockB": 115,
+    "Accent": 116,
+    "total": 1521
+   },
+   "taille": [
+    26.34,
+    26.88,
+    17.66
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     246,
+     250
+    ],
+    "Rock": [
+     226,
+     218,
+     196
+    ],
+    "RockB": [
+     188,
+     176,
+     150
+    ],
+    "Accent": [
+     46,
+     38,
+     34
+    ]
+   },
+   "biomes": [
+    "toundra",
+    "glacier",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Cage thoracique géante de 7 paires de côtes (jusqu'à 15 studs), vertèbres à demi enterrées, extrémités brisées (moelle Accent)."
+  },
+  {
+   "nom": "os_crane",
+   "fichier": "os_crane.glb",
+   "lod_fichier": "os_crane_LOD1.glb",
+   "triangles": {
+    "Snow": 868,
+    "Accent": 216,
+    "Rock": 770,
+    "RockB": 874,
+    "total": 2728
+   },
+   "triangles_lod1": {
+    "Snow": 260,
+    "Accent": 108,
+    "Rock": 228,
+    "RockB": 261,
+    "total": 857
+   },
+   "taille": [
+    25.01,
+    30.17,
+    10.52
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     246,
+     250
+    ],
+    "Accent": [
+     46,
+     38,
+     34
+    ],
+    "Rock": [
+     226,
+     218,
+     196
+    ],
+    "RockB": [
+     188,
+     176,
+     150
+    ]
+   },
+   "biomes": [
+    "toundra",
+    "glacier",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Crâne colossal de 25 studs : crête, orbites sombres, défenses annelées, mâchoire dentée."
+  },
+  {
+   "nom": "os_vertebres",
+   "fichier": "os_vertebres.glb",
+   "lod_fichier": "os_vertebres_LOD1.glb",
+   "triangles": {
+    "Snow": 456,
+    "Rock": 892,
+    "RockB": 362,
+    "Accent": 248,
+    "total": 1958
+   },
+   "triangles_lod1": {
+    "Snow": 136,
+    "Rock": 262,
+    "RockB": 83,
+    "Accent": 124,
+    "total": 605
+   },
+   "taille": [
+    29.15,
+    26.15,
+    10.78
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     246,
+     250
+    ],
+    "Rock": [
+     226,
+     218,
+     196
+    ],
+    "RockB": [
+     188,
+     176,
+     150
+    ],
+    "Accent": [
+     46,
+     38,
+     34
+    ]
+   },
+   "biomes": [
+    "toundra",
+    "glacier",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Colonne de 8 vertèbres décroissantes et fémur géant."
+  },
+  {
+   "nom": "congere_a",
+   "fichier": "congere_a.glb",
+   "lod_fichier": "congere_a_LOD1.glb",
+   "triangles": {
+    "Snow": 1235,
+    "Ice": 469,
+    "RockB": 44,
+    "Rock": 26,
+    "total": 1774
+   },
+   "triangles_lod1": {
+    "Snow": 370,
+    "Ice": 130,
+    "RockB": 44,
+    "Rock": 26,
+    "total": 570
+   },
+   "taille": [
+    20.0,
+    34.0,
+    5.99
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "toundra",
+    "taiga",
+    "foret_givree",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Congère de 20 x 34 : crête sous le vent, sastrugi, croûte de glace, éclats et pierres."
+  },
+  {
+   "nom": "congere_b",
+   "fichier": "congere_b.glb",
+   "lod_fichier": "congere_b_LOD1.glb",
+   "triangles": {
+    "Snow": 1145,
+    "Ice": 175,
+    "Rock": 86,
+    "RockB": 80,
+    "total": 1486
+   },
+   "triangles_lod1": {
+    "Snow": 343,
+    "Ice": 83,
+    "Rock": 41,
+    "RockB": 40,
+    "total": 507
+   },
+   "taille": [
+    26.0,
+    23.08,
+    7.83
+   ],
+   "couleurs_defaut": {
+    "Snow": [
+     240,
+     247,
+     252
+    ],
+    "Ice": [
+     150,
+     206,
+     242
+    ],
+    "Rock": [
+     128,
+     126,
+     134
+    ],
+    "RockB": [
+     96,
+     96,
+     108
+    ]
+   },
+   "biomes": [
+    "glacier",
+    "toundra",
+    "taiga",
+    "foret_givree",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Congère en croissant derrière un rocher de 26 x 24."
+  }
+ ]
+}

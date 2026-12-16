@@ -1,0 +1,73 @@
+{
+ "iles_flottantes": [
+  {
+   "x": -38000,
+   "z": -52000,
+   "y": 2600,
+   "r": 1800
+  },
+  {
+   "x": -46000,
+   "z": -43000,
+   "y": 3000,
+   "r": 1400
+  },
+  {
+   "x": 52000,
+   "z": 52000,
+   "y": 2800,
+   "r": 1600
+  }
+ ],
+ "archipel_tropical": [
+  {
+   "x": 61000,
+   "z": 8000,
+   "r": 2800
+  },
+  {
+   "x": 63000,
+   "z": 18000,
+   "r": 2200
+  },
+  {
+   "x": 56000,
+   "z": 54000,
+   "r": 2600
+  }
+ ],
+ "grottes_cristallines": [
+  {
+   "x": 31000,
+   "z": 15000,
+   "entree": "Massif de Braise"
+  },
+  {
+   "x": -41000,
+   "z": -5000,
+   "entree": "Arête Occidentale"
+  },
+  {
+   "x": 2000,
+   "z": -34000,
+   "entree": "Dorsale Boréale"
+  }
+ ],
+ "gouffres_profonds": [
+  {
+   "x": -3000,
+   "z": 23000,
+   "entree": "Col du Midi"
+  },
+  {
+   "x": 33000,
+   "z": -14000,
+   "entree": "Épine Orientale"
+  },
+  {
+   "x": -9000,
+   "z": -15000,
+   "entree": "Lac Miroir (puits)"
+  }
+ ]
+}

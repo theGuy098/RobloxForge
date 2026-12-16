@@ -1,0 +1,243 @@
+--!strict
+-- Progression d'un joueur côté serveur : gain d'XP et d'Écus, montée de niveau, répartition et
+-- réattribution des points. Toute la logique chiffrée vient de shared/logic (Progression, Stats).
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Progression = require(Shared.logic.Progression)
+local ProgressionData = require(Shared.data.ProgressionData)
+local Classes = require(Shared.logic.Classes)
+local ClassData = require(Shared.data.ClassData)
+local Stats = require(Shared.logic.Stats)
+local AuditLog = require(script.Parent.AuditLog)
+local DataService = require(script.Parent.Parent.persistence.DataService)
+local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+
+local progression = Progression.new(ProgressionData.xp)
+local classes = Classes.new(ClassData, ProgressionData.stats.affinity)
+local stats =
+	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
+
+local ProgressionService = {}
+
+type KillListener = (player: Player, monsterLevel: number) -> ()
+local killListeners: { KillListener } = {}
+
+-- Photographie publique de l'état de progression, envoyée au client.
+local function snapshot(data: DataService.PlayerData): { [string]: any }
+	local values: { [string]: number } = {}
+	for _, name in ProgressionData.stats.names do
+		values[name] = stats.effectiveValue(data.level, name, data.stats[name] or 0)
+			* (1 + classes.statBonus(data.classId, name))
+	end
+	return {
+		level = data.level,
+		xp = data.xp,
+		xpRequired = progression.xpRequired(data.level),
+		unspentPoints = data.unspentPoints,
+		maxPointsPerStat = stats.maxPointsPerStat(data.level),
+		stats = data.stats,
+		values = values,
+		ecus = data.ecus,
+		introSeen = data.introSeen,
+		respecAllCost = stats.respecCost(data.level, false),
+		respecOneCost = stats.respecCost(data.level, true),
+	}
+end
+
+local function push(player: Player, data: DataService.PlayerData)
+	RemoteService.push(player, "StateChanged", snapshot(data))
+end
+
+function ProgressionService.snapshotOf(player: Player): { [string]: any }?
+	local data = DataService.get(player)
+	if data == nil then
+		return nil
+	end
+	return snapshot(data)
+end
+
+-- Valeur de dégâts d'un coup, selon la Force du joueur (avancements inclus).
+function ProgressionService.damageOf(player: Player): number
+	local data = DataService.get(player)
+	if data == nil then
+		return 0
+	end
+	return stats.effectiveValue(data.level, "Force", data.stats.Force or 0)
+		* (1 + classes.statBonus(data.classId, "Force"))
+end
+
+function ProgressionService.levelOf(player: Player): number
+	local data = DataService.get(player)
+	return if data then data.level else 0
+end
+
+-- Dégâts de référence d'un joueur au même niveau avec des points répartis également.
+function ProgressionService.referenceDamage(level: number): number
+	local balanced = math.floor(stats.totalPoints(level) / #ProgressionData.stats.names)
+	return stats.statValue(level, balanced)
+end
+
+-- Ajoute de l'XP et des Écus. Renvoie le nombre de niveaux gagnés.
+function ProgressionService.grant(player: Player, xpAmount: number, ecuAmount: number): number
+	local data = DataService.get(player)
+	if data == nil then
+		return 0
+	end
+	local result = progression.applyXp(data.level, data.xp, xpAmount)
+	data.level = result.level
+	data.xp = result.xp
+	data.ecus += math.max(0, math.floor(ecuAmount))
+	if result.levelsGained > 0 then
+		local points = result.levelsGained * ProgressionData.stats.pointsPerLevel
+		data.unspentPoints += points
+		AuditLog.record("level_up", { userId = player.UserId, level = data.level, points = points })
+		print(
+			string.format(
+				"[RobloxForge] %s : niveau %d (+%d points à répartir)",
+				player.Name,
+				data.level,
+				points
+			)
+		)
+	end
+	push(player, data)
+	return result.levelsGained
+end
+
+-- Abonnement aux morts de monstres : `callback(player, monsterLevel)` est appelé après chaque
+-- récompense accordée. Renvoie une fonction qui annule l'abonnement.
+function ProgressionService.onKill(callback: KillListener): () -> ()
+	table.insert(killListeners, callback)
+	return function()
+		local index = table.find(killListeners, callback)
+		if index ~= nil then
+			table.remove(killListeners, index)
+		end
+	end
+end
+
+-- XP et Écus gagnés sur un monstre.
+function ProgressionService.rewardKill(player: Player, monsterLevel: number): (number, number)
+	local data = DataService.get(player)
+	if data == nil then
+		return 0, 0
+	end
+	local xp = progression.monsterXp(data.level, monsterLevel)
+	local ecus = math.max(
+		1,
+		math.floor(
+			stats.hourlyIncome(monsterLevel)
+					/ (60 * ProgressionData.xp.monstersPerMinute)
+					* progression.gapMultiplier(data.level, monsterLevel)
+				+ 0.5
+		)
+	)
+	ProgressionService.grant(player, xp, ecus)
+	-- Un abonné qui échoue ne doit ni annuler la récompense ni empêcher les autres.
+	for _, callback in table.clone(killListeners) do
+		local ok, err = (pcall :: any)(callback, player, monsterLevel)
+		if not ok then
+			warn("[ProgressionService] abonné onKill en erreur : " .. tostring(err))
+		end
+	end
+	return xp, ecus
+end
+
+function ProgressionService.start()
+	RemoteService.on("GetPlayerState", function(player: Player): any
+		return ProgressionService.snapshotOf(player)
+	end)
+
+	RemoteService.on("IntroSeen", function(player: Player): any
+		local data = DataService.get(player)
+		if data ~= nil then
+			data.introSeen = true
+		end
+		return nil
+	end)
+
+	RemoteService.on("AllocatePoint", function(player: Player, stat: string, amount: number): any
+		local data = DataService.get(player)
+		if data == nil then
+			return nil
+		end
+		local ok, reason = stats.allocate(data, stat, amount)
+		if not ok then
+			AuditLog.record(
+				"allocate_refused",
+				{ userId = player.UserId, stat = stat, reason = reason }
+			)
+		end
+		push(player, data)
+		return { ok = ok, reason = reason, state = snapshot(data) }
+	end)
+
+	RemoteService.on("RespecAll", function(player: Player): any
+		local data = DataService.get(player)
+		if data == nil then
+			return nil
+		end
+		local ok, reason, cost = stats.respec(data, nil)
+		if ok then
+			AuditLog.record("respec", { userId = player.UserId, scope = "all", cost = cost })
+		end
+		push(player, data)
+		return { ok = ok, reason = reason, state = snapshot(data) }
+	end)
+
+	RemoteService.on("RespecStat", function(player: Player, stat: string): any
+		local data = DataService.get(player)
+		if data == nil then
+			return nil
+		end
+		local ok, reason, cost = stats.respec(data, stat)
+		if ok then
+			AuditLog.record("respec", { userId = player.UserId, scope = stat, cost = cost })
+		end
+		push(player, data)
+		return { ok = ok, reason = reason, state = snapshot(data) }
+	end)
+
+	-- Outil de test : fixe une variable (niveau, XP, Écus, points, délai de changement de classe).
+	RemoteService.on("DebugSetVar", function(player: Player, name: string, value: number): any
+		local data = DataService.get(player)
+		if data == nil then
+			return nil
+		end
+		if name == "level" then
+			data.level = math.max(1, value)
+			data.xp = 0
+			for stat in data.stats do
+				data.stats[stat] = ProgressionData.stats.startingPointsPerStat
+			end
+			data.unspentPoints = ProgressionData.stats.pointsPerLevel * data.level
+		elseif name == "xp" then
+			data.xp = math.min(value, progression.xpRequired(data.level) - 1)
+		elseif name == "ecus" then
+			data.ecus = value
+		elseif name == "points" then
+			data.unspentPoints = value
+		elseif name == "cooldown" then
+			data.classChangedAt = os.time() + value - ClassData.changeCooldownSeconds
+		end
+		AuditLog.record("debug_set", { userId = player.UserId, var = name, value = value })
+		push(player, data)
+		return ProgressionService.snapshotOf(player)
+	end)
+
+	RemoteService.on("DebugGrantXp", function(player: Player, amount: number): any
+		ProgressionService.grant(player, amount, 0)
+		return ProgressionService.snapshotOf(player)
+	end)
+end
+
+function ProgressionService.pushInitial(player: Player)
+	local data = DataService.get(player)
+	if data ~= nil then
+		push(player, data)
+	end
+end
+
+return ProgressionService

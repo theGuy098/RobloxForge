@@ -1,0 +1,486 @@
+--!strict
+-- Joue les bruitages, les ambiances et la musique avec l'API audio (AudioPlayer, Wire, AudioEmitter).
+-- Écoute les mêmes événements que VfxController, l'état du joueur et l'interface. Les sons et les
+-- règles sont dans shared/data/SfxData.lua. Réglages : attributs « VolumeMusique » et
+-- « VolumeEffets » du joueur local.
+
+local ContentProvider = game:GetService("ContentProvider")
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Bestiary = require(Shared.data.Bestiary)
+local ContinentData = require(Shared.data.ContinentData)
+local SfxData = require(Shared.data.SfxData)
+local SkillData = require(Shared.data.SkillData)
+local RemoteClient = require(script.Parent.RemoteClient)
+local State = require(script.Parent.State)
+
+local TICK = 0.1
+local SENSE_EVERY = 1
+local MAX_LENGTH = 6
+local REWARD_INTERVAL = 0.6
+
+local SfxController = {}
+
+local SCAN_BATCH = 200
+
+local localPlayer = Players.LocalPlayer
+local folder: Folder
+local output: AudioDeviceOutput
+local mobile = false
+local active = 0
+local lastPlayed: { [string]: number } = {}
+local fires: { [Fire]: boolean } = {}
+
+local function setting(name: "VolumeMusique" | "VolumeEffets"): number
+	return SfxData.volume(localPlayer:GetAttribute(name), SfxData.defaults[name])
+end
+
+local function wire(source: Instance, target: Instance)
+	local link = Instance.new("Wire")
+	link.SourceInstance = source
+	link.TargetInstance = target
+	link.Parent = target
+end
+
+local function audioPlayer(soundKey: string): AudioPlayer
+	local audio = Instance.new("AudioPlayer")
+	audio.Name = soundKey
+	audio.Asset = SfxData.sounds[soundKey].asset
+	return audio
+end
+
+local function localRoot(): BasePart?
+	local character = localPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	return if root and root:IsA("BasePart") then root else nil
+end
+
+-- `position` nil : son à plat (joueur local, interface, ambiance).
+local function playNow(part: SfxData.Part, position: Vector3?, own: boolean, scale: number)
+	local volume = part.volume * scale * setting("VolumeEffets")
+	if volume <= 0.001 then
+		return
+	end
+	local camera = Workspace.CurrentCamera
+	local distance = if position and camera
+		then (camera.CFrame.Position - position).Magnitude
+		else 0
+	if not SfxData.canPlay(mobile, distance, active, own) then
+		return
+	end
+	local now = os.clock()
+	if now - (lastPlayed[part.sound] or 0) < SfxData.limits.minInterval then
+		return
+	end
+	lastPlayed[part.sound] = now
+	active += 1
+
+	local audio = audioPlayer(part.sound)
+	audio.Volume = volume
+	audio.PlaybackSpeed = SfxData.pitch(part.pitch or 1, SfxData.pitchSpread, math.random())
+	local holder: Instance = audio
+	if position then
+		local attachment = Instance.new("Attachment")
+		attachment.Name = "Sfx"
+		attachment.Parent = Workspace.Terrain
+		attachment.WorldPosition = position
+		local emitter = Instance.new("AudioEmitter")
+		emitter:SetDistanceAttenuation({
+			[0] = 1,
+			[12] = 1,
+			[40] = 0.45,
+			[80] = 0.15,
+			[SfxData.limits.pc.maxDistance] = 0,
+		})
+		emitter.Parent = attachment
+		audio.Parent = attachment
+		wire(audio, emitter)
+		holder = attachment
+	else
+		audio.Parent = folder
+		wire(audio, output)
+	end
+
+	local done = false
+	local function finish()
+		if done then
+			return
+		end
+		done = true
+		active -= 1
+		holder:Destroy()
+	end
+	audio.Ended:Connect(finish)
+	task.delay(part.length or MAX_LENGTH, finish)
+	audio:Play()
+end
+
+local function play(cue: SfxData.Cue?, position: Vector3?, own: boolean)
+	if cue == nil then
+		return
+	end
+	for _, part in cue do
+		if part.delay then
+			task.delay(part.delay, playNow, part, position, own, 1)
+		else
+			playNow(part, position, own, 1)
+		end
+	end
+end
+
+-- Bruitage d'une action de combat (recettes SfxData.combat). `position` nil : son du joueur local.
+function SfxController.combat(name: string, position: Vector3?, own: boolean)
+	if folder then
+		play(SfxData.combat[name], position, own)
+	end
+end
+
+---------------------------------------------------------------------------------------------------
+-- Combat : mêmes événements que les effets visuels.
+
+local skillsById: { [string]: any } = {}
+for _, list in SkillData.classes do
+	for _, skill in list do
+		skillsById[skill.id] = skill
+	end
+end
+local bosses = SfxData.bossIds(Bestiary)
+
+local function onEvent(event: any)
+	if
+		type(event) ~= "table"
+		or type(event.key) ~= "string"
+		or typeof(event.casterPosition) ~= "Vector3"
+	then
+		return
+	end
+	local root = localRoot()
+	local mine = root ~= nil and event.caster == root
+	local atMe = root ~= nil and event.target == root
+	local cue: SfxData.Cue? = nil
+	if event.source == "weapon" then
+		cue = SfxData.weaponCue(event.key, event.target ~= nil)
+	elseif event.source == "skill" then
+		local skill = skillsById[event.key]
+		cue = if skill then SfxData.skills[SfxData.skillFamily(skill)] else nil
+	elseif event.source == "monster" then
+		cue = SfxData.monsterCue(event.key, bosses)
+	elseif event.source == "armor" then
+		cue = SfxData.armorCue(event.key)
+	end
+	local position: Vector3? = if mine then nil else event.casterPosition
+	play(cue, position, mine or atMe)
+end
+
+---------------------------------------------------------------------------------------------------
+-- Interface : clics, pages, récompenses et niveaux.
+
+local hooked: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+
+local function hook(object: Instance)
+	if hooked[object] then
+		return
+	end
+	if object.Name == "PageBackdrop" and object:IsA("GuiObject") then
+		hooked[object] = true
+		object:GetPropertyChangedSignal("Visible"):Connect(function()
+			if not object.Visible then
+				play(SfxData.ui.close, nil, true)
+			end
+		end)
+	elseif object:IsA("Frame") and object.Parent and object.Parent.Name == "PageBackdrop" then
+		hooked[object] = true
+		object:GetPropertyChangedSignal("Visible"):Connect(function()
+			if object.Visible then
+				play(SfxData.ui.open, nil, true)
+			end
+		end)
+	elseif object:IsA("GuiButton") then
+		hooked[object] = true
+		object.Activated:Connect(function()
+			-- Les boutons de combat ont déjà le son de l'action.
+			if object:GetAttribute("Silent") then
+				return
+			end
+			play(SfxData.ui.click, nil, true)
+		end)
+	end
+end
+
+local function watchInterface(playerGui: Instance)
+	playerGui.DescendantAdded:Connect(hook)
+	for _, object in playerGui:GetDescendants() do
+		hook(object)
+	end
+end
+
+local function watchProgress()
+	local level: number? = nil
+	local ecus: number? = nil
+	local lastReward = 0
+	local function check()
+		local player = State.player
+		if player == nil then
+			return
+		end
+		if level and player.level > level then
+			play(SfxData.ui.level, nil, true)
+		elseif ecus and player.ecus > ecus and os.clock() - lastReward > REWARD_INTERVAL then
+			lastReward = os.clock()
+			play(SfxData.ui.reward, nil, true)
+		end
+		level, ecus = player.level, player.ecus
+	end
+	State.onChange(check)
+	check()
+end
+
+---------------------------------------------------------------------------------------------------
+-- Ambiances et musique.
+
+type Track = { audio: AudioPlayer, level: number, volume: number }
+
+local function track(part: SfxData.Part): Track
+	local audio = audioPlayer(part.sound)
+	audio.Looping = true
+	audio.PlaybackSpeed = part.pitch or 1
+	audio.Volume = 0
+	audio.Parent = folder
+	wire(audio, output)
+	return { audio = audio, level = 0, volume = part.volume }
+end
+
+local function updateTrack(entry: Track, target: number, master: number)
+	entry.level = SfxData.fade(entry.level, target, TICK, SfxData.fadeSeconds)
+	entry.audio.Volume = entry.volume * entry.level * master
+	local audible = entry.level > 0 and master > 0
+	if audible and not entry.audio.IsPlaying then
+		entry.audio:Play()
+	elseif not audible and entry.audio.IsPlaying then
+		entry.audio:Stop()
+	end
+end
+
+local function flatDistance(a: Vector3, x: number, z: number): number
+	return math.sqrt((a.X - x) ^ 2 + (a.Z - z) ^ 2)
+end
+
+local function nearestFire(position: Vector3): (number?, Vector3?)
+	local best: number? = nil
+	local where: Vector3? = nil
+	for fire in fires do
+		local parent = fire.Parent
+		if parent == nil then
+			fires[fire] = nil
+			continue
+		end
+		local at = if parent:IsA("BasePart")
+			then parent.Position
+			elseif parent:IsA("Attachment") then parent.WorldPosition
+			else nil
+		if at and fire.Enabled then
+			local distance = (at - position).Magnitude
+			if best == nil or distance < best then
+				best, where = distance, at
+			end
+		end
+	end
+	return best, where
+end
+
+local waterParams = RaycastParams.new()
+waterParams.FilterType = Enum.RaycastFilterType.Include
+waterParams.FilterDescendantsInstances = { Workspace.Terrain }
+waterParams.IgnoreWater = false
+
+-- Fontaine d'une ville ou eau du terrain autour du joueur.
+local function nearestWater(position: Vector3): number?
+	local best: number? = nil
+	for _, city in ContinentData.cities do
+		local distance = flatDistance(position, city.x, city.z)
+		if distance < SfxData.waterRange and (best == nil or distance < best) then
+			best = distance
+		end
+	end
+	for _, radius in { 0, 20, 40 } do
+		for step = 0, if radius == 0 then 0 else 7 do
+			local angle = step * math.pi / 4
+			local from = position
+				+ Vector3.new(math.cos(angle) * radius, 20, math.sin(angle) * radius)
+			local hit = Workspace:Raycast(from, Vector3.new(0, -80, 0), waterParams)
+			if hit and hit.Material == Enum.Material.Water and (best == nil or radius < best) then
+				best = radius
+			end
+		end
+	end
+	return best
+end
+
+local function inTown(position: Vector3): boolean
+	for _, city in ContinentData.cities do
+		if flatDistance(position, city.x, city.z) <= city.radius + 20 then
+			return true
+		end
+	end
+	for _, hamlet in SfxData.hamlets do
+		if flatDistance(position, hamlet.x, hamlet.z) <= hamlet.radius then
+			return true
+		end
+	end
+	return false
+end
+
+-- Le menu d'arrivée est reconnu à son ScreenGui actif.
+local function menuOpen(playerGui: Instance): boolean
+	local menu = playerGui:FindFirstChild("MainMenu")
+	return menu ~= nil and menu:IsA("ScreenGui") and menu.Enabled
+end
+
+local function runAmbience(playerGui: Instance)
+	local loops: { [string]: Track } = {}
+	for name, part in SfxData.loops do
+		loops[name] = track(part)
+	end
+	local music: { [string]: Track } = {}
+	for name, part in SfxData.music do
+		music[name] = track(part)
+	end
+	local levels: { [string]: number } = {}
+	local targets: { [string]: number } = {}
+	local nextScatter: { [string]: number } = {}
+	local firePosition: Vector3? = nil
+	local sinceSense = SENSE_EVERY
+
+	while true do
+		sinceSense += TICK
+		if sinceSense >= SENSE_EVERY then
+			sinceSense = 0
+			local root = localRoot()
+			if root then
+				local fire, where = nearestFire(root.Position)
+				firePosition = where
+				targets = SfxData.ambience({
+					night = SfxData.isNight(Lighting.ClockTime),
+					town = inTown(root.Position),
+					fire = fire,
+					water = nearestWater(root.Position),
+				})
+			end
+		end
+
+		local menu = menuOpen(playerGui)
+		local effects = setting("VolumeEffets")
+		for name, target in targets do
+			levels[name] = SfxData.fade(
+				levels[name] or 0,
+				if menu then 0 else target,
+				TICK,
+				SfxData.fadeSeconds
+			)
+		end
+		for name, entry in loops do
+			updateTrack(entry, if menu then 0 else targets[name] or 0, effects)
+		end
+		local current = if menu then "menu" else "exploration"
+		-- Le réglage 0.5 par défaut correspond au volume prévu dans SfxData.
+		local musicVolume = setting("VolumeMusique") / SfxData.defaults.VolumeMusique
+		for name, entry in music do
+			updateTrack(entry, if name == current then 1 else 0, musicVolume)
+		end
+
+		local now = os.clock()
+		for name, layer in SfxData.scatter do
+			local level = levels[name] or 0
+			if level > 0.05 and now >= (nextScatter[name] or 0) then
+				nextScatter[name] = now + layer.min + math.random() * (layer.max - layer.min)
+				local part = layer.parts[math.random(#layer.parts)]
+				playNow(part, if name == "feu" then firePosition else nil, false, level)
+			end
+		end
+		task.wait(TICK)
+	end
+end
+
+---------------------------------------------------------------------------------------------------
+
+local function setup()
+	folder = Instance.new("Folder")
+	folder.Name = "Sfx"
+	folder.Parent = SoundService
+	output = Instance.new("AudioDeviceOutput")
+	output.Player = localPlayer
+	output.Parent = folder
+
+	-- Les sons 3D ont besoin d'un auditeur. Le réglage DefaultListenerLocation n'est pas lisible
+	-- par un script de jeu : on regarde si le moteur en a déjà posé un.
+	local camera = Workspace.CurrentCamera
+	local character = localPlayer.Character
+	local existing = (camera and camera:FindFirstChildWhichIsA("AudioListener", true))
+		or (character and character:FindFirstChildWhichIsA("AudioListener", true))
+	if camera and not existing then
+		local listener = Instance.new("AudioListener")
+		listener.Parent = camera
+		local heard = Instance.new("AudioDeviceOutput")
+		heard.Player = localPlayer
+		heard.Parent = listener
+		wire(listener, heard)
+	end
+
+	-- Précharge les sons pour que le premier coup ne soit pas muet.
+	local preload: { Instance } = {}
+	for key in SfxData.sounds do
+		local audio = audioPlayer(key)
+		audio.Parent = folder
+		table.insert(preload, audio)
+	end
+	task.spawn(function()
+		ContentProvider:PreloadAsync(preload)
+	end)
+end
+
+function SfxController.start()
+	mobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	setup()
+	task.spawn(function()
+		RemoteClient.listen("PlayVfx", onEvent)
+	end)
+	task.spawn(function()
+		RemoteClient.listen("NpcNotice", function()
+			play(SfxData.ui.notice, nil, true)
+		end)
+	end)
+	watchProgress()
+
+	local function addFire(object: Instance)
+		if object:IsA("Fire") then
+			fires[object] = true
+		end
+	end
+	Workspace.DescendantAdded:Connect(addFire)
+	-- Aucun tag n'est posé sur les feux : le parcours initial est découpé par lots pour ne pas
+	-- bloquer une image. DescendantAdded est déjà connecté, donc rien n'est manqué.
+	task.spawn(function()
+		local count = 0
+		for _, object in Workspace:GetDescendants() do
+			addFire(object)
+			count += 1
+			if count % SCAN_BATCH == 0 then
+				task.wait()
+			end
+		end
+	end)
+
+	task.spawn(function()
+		local playerGui = localPlayer:WaitForChild("PlayerGui")
+		watchInterface(playerGui)
+		runAmbience(playerGui)
+	end)
+end
+
+return SfxController

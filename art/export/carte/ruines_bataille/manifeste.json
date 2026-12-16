@@ -1,0 +1,2671 @@
+{
+ "version": 1,
+ "domaine": "ruines_bataille",
+ "unite": "1 unite = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Stone": "pierre taillee, os, dalles",
+  "Rock": "roche brute, tertres, gravats",
+  "Wood": "bois : hampes, poutres, planches",
+  "Trim": "metal : lames, ferrures, cerclages",
+  "Accent": "rouille, cuir, etoffe, mousse",
+  "Glow": "runes faibles (futur Neon)",
+  "Wall": "maconnerie, murs"
+ },
+ "modeles": [
+  {
+   "nom": "epee_geante_droite",
+   "categorie": "arme_geante",
+   "fichier": "epee_geante_droite.glb",
+   "lod_fichier": "epee_geante_droite_LOD1.glb",
+   "triangles": {
+    "total": 4522,
+    "Trim": 2246,
+    "Accent": 1496,
+    "Glow": 188,
+    "Rock": 160,
+    "Stone": 432
+   },
+   "triangles_lod1": {
+    "total": 1348,
+    "Accent": 447,
+    "Glow": 53,
+    "Rock": 48,
+    "Stone": 128,
+    "Trim": 672
+   },
+   "taille": [
+    40.1,
+    39.2,
+    148.6
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Epee geante plantee de 150 studs, lame ebrechee, rouille, runes sur la gouttiere."
+  },
+  {
+   "nom": "epee_geante_claymore",
+   "categorie": "arme_geante",
+   "fichier": "epee_geante_claymore.glb",
+   "lod_fichier": "epee_geante_claymore_LOD1.glb",
+   "triangles": {
+    "total": 5815,
+    "Trim": 3286,
+    "Accent": 1541,
+    "Glow": 252,
+    "Rock": 160,
+    "Stone": 576
+   },
+   "triangles_lod1": {
+    "total": 1738,
+    "Accent": 462,
+    "Glow": 72,
+    "Rock": 48,
+    "Stone": 172,
+    "Trim": 984
+   },
+   "taille": [
+    81.7,
+    87.3,
+    233.6
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Claymore de 240 studs inclinee, quillons recourbes, grande lame fendue."
+  },
+  {
+   "nom": "epee_geante_brisee",
+   "categorie": "arme_geante",
+   "fichier": "epee_geante_brisee.glb",
+   "lod_fichier": "epee_geante_brisee_LOD1.glb",
+   "triangles": {
+    "total": 4734,
+    "Trim": 2382,
+    "Accent": 1568,
+    "Glow": 192,
+    "Rock": 160,
+    "Stone": 432
+   },
+   "triangles_lod1": {
+    "total": 1414,
+    "Accent": 470,
+    "Glow": 54,
+    "Rock": 48,
+    "Stone": 128,
+    "Trim": 714
+   },
+   "taille": [
+    55.8,
+    75.7,
+    126.9
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "desert_rocheux"
+   ],
+   "notes": "Epee geante brisee a mi-lame (110 studs), eclat de lame couche au sol."
+  },
+  {
+   "nom": "epees_croisees_geantes",
+   "categorie": "arme_geante",
+   "fichier": "epees_croisees_geantes.glb",
+   "lod_fichier": "epees_croisees_geantes_LOD1.glb",
+   "triangles": {
+    "total": 8046,
+    "Trim": 4092,
+    "Accent": 2974,
+    "Glow": 340,
+    "Rock": 160,
+    "Stone": 480
+   },
+   "triangles_lod1": {
+    "total": 2405,
+    "Accent": 891,
+    "Glow": 96,
+    "Rock": 48,
+    "Stone": 144,
+    "Trim": 1226
+   },
+   "taille": [
+    69.6,
+    31.9,
+    130.9
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Deux epees geantes croisees plantees (130 studs), garde a garde."
+  },
+  {
+   "nom": "hache_geante_double",
+   "categorie": "arme_geante",
+   "fichier": "hache_geante_double.glb",
+   "lod_fichier": "hache_geante_double_LOD1.glb",
+   "triangles": {
+    "total": 3992,
+    "Wood": 476,
+    "Accent": 1568,
+    "Trim": 1296,
+    "Glow": 108,
+    "Rock": 160,
+    "Stone": 384
+   },
+   "triangles_lod1": {
+    "total": 1192,
+    "Accent": 469,
+    "Glow": 32,
+    "Rock": 47,
+    "Stone": 114,
+    "Trim": 388,
+    "Wood": 142
+   },
+   "taille": [
+    85.5,
+    51.4,
+    176.1
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     76,
+     50
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Hache geante a double fer (180 studs), tranchants ebreches, manche cercle, runes."
+  },
+  {
+   "nom": "hache_geante_barbue",
+   "categorie": "arme_geante",
+   "fichier": "hache_geante_barbue.glb",
+   "lod_fichier": "hache_geante_barbue_LOD1.glb",
+   "triangles": {
+    "total": 2944,
+    "Wood": 436,
+    "Accent": 1136,
+    "Trim": 628,
+    "Glow": 56,
+    "Rock": 160,
+    "Stone": 528
+   },
+   "triangles_lod1": {
+    "total": 879,
+    "Accent": 339,
+    "Glow": 16,
+    "Rock": 48,
+    "Stone": 158,
+    "Trim": 188,
+    "Wood": 130
+   },
+   "taille": [
+    53.2,
+    48.5,
+    154.8
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     76,
+     50
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Hache barbue de 130 studs plantee tete en bas, lame a demi enterree, ebrechures."
+  },
+  {
+   "nom": "lance_geante",
+   "categorie": "arme_geante",
+   "fichier": "lance_geante.glb",
+   "lod_fichier": "lance_geante_LOD1.glb",
+   "triangles": {
+    "total": 4356,
+    "Wood": 596,
+    "Accent": 1460,
+    "Trim": 1756,
+    "Rock": 160,
+    "Stone": 384
+   },
+   "triangles_lod1": {
+    "total": 1303,
+    "Accent": 438,
+    "Rock": 47,
+    "Stone": 114,
+    "Trim": 526,
+    "Wood": 178
+   },
+   "taille": [
+    53.8,
+    44.9,
+    275.6
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     76,
+     50
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "steppe"
+   ],
+   "notes": "Lance geante de 260 studs plantee par le talon, fer feuille ebreche, banderole en lambeaux."
+  },
+  {
+   "nom": "hallebarde_geante",
+   "categorie": "arme_geante",
+   "fichier": "hallebarde_geante.glb",
+   "lod_fichier": "hallebarde_geante_LOD1.glb",
+   "triangles": {
+    "total": 3570,
+    "Wood": 516,
+    "Accent": 1136,
+    "Trim": 1318,
+    "Glow": 56,
+    "Rock": 160,
+    "Stone": 384
+   },
+   "triangles_lod1": {
+    "total": 1066,
+    "Accent": 340,
+    "Glow": 16,
+    "Rock": 48,
+    "Stone": 114,
+    "Trim": 394,
+    "Wood": 154
+   },
+   "taille": [
+    50.5,
+    56.7,
+    198.9
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     76,
+     50
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Hallebarde geante de 200 studs : fer de hache, pointe et crochet, manche cercle."
+  },
+  {
+   "nom": "marteau_geant",
+   "categorie": "arme_geante",
+   "fichier": "marteau_geant.glb",
+   "lod_fichier": "marteau_geant_LOD1.glb",
+   "triangles": {
+    "total": 2905,
+    "Wood": 396,
+    "Accent": 1307,
+    "Trim": 430,
+    "Glow": 84,
+    "Rock": 160,
+    "Stone": 528
+   },
+   "triangles_lod1": {
+    "total": 864,
+    "Accent": 392,
+    "Glow": 25,
+    "Rock": 47,
+    "Stone": 158,
+    "Trim": 124,
+    "Wood": 118
+   },
+   "taille": [
+    54.8,
+    64.9,
+    134.1
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     76,
+     50
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Marteau de guerre geant (140 studs) plante tete en bas, tete bosselee, pointe et runes."
+  },
+  {
+   "nom": "bouclier_geant_rond",
+   "categorie": "arme_geante",
+   "fichier": "bouclier_geant_rond.glb",
+   "lod_fichier": "bouclier_geant_rond_LOD1.glb",
+   "triangles": {
+    "total": 6197,
+    "Wood": 3596,
+    "Trim": 1668,
+    "Accent": 81,
+    "Glow": 116,
+    "Rock": 160,
+    "Stone": 576
+   },
+   "triangles_lod1": {
+    "total": 1832,
+    "Accent": 24,
+    "Glow": 34,
+    "Rock": 48,
+    "Stone": 172,
+    "Trim": 476,
+    "Wood": 1078
+   },
+   "taille": [
+    84.7,
+    59.9,
+    84.9
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     76,
+     50
+    ],
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Bouclier rond geant (90 studs) fiche sur la tranche, planches, bossage, jante ebrechee, runes."
+  },
+  {
+   "nom": "bouclier_geant_ecu",
+   "categorie": "arme_geante",
+   "fichier": "bouclier_geant_ecu.glb",
+   "lod_fichier": "bouclier_geant_ecu_LOD1.glb",
+   "triangles": {
+    "total": 4436,
+    "Wood": 1868,
+    "Trim": 1808,
+    "Accent": 76,
+    "Glow": 44,
+    "Rock": 160,
+    "Stone": 480
+   },
+   "triangles_lod1": {
+    "total": 1307,
+    "Accent": 22,
+    "Glow": 12,
+    "Rock": 48,
+    "Stone": 144,
+    "Trim": 521,
+    "Wood": 560
+   },
+   "taille": [
+    72.9,
+    66.9,
+    121.6
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     70,
+     48
+    ],
+    "Trim": [
+     120,
+     127,
+     138
+    ],
+    "Accent": [
+     146,
+     86,
+     50
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     112,
+     106,
+     96
+    ],
+    "Stone": [
+     150,
+     144,
+     132
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Ecu geant (120 studs) fiche en terre, enfonce a demi, fente et clous."
+  },
+  {
+   "nom": "crane_titan",
+   "categorie": "squelette_titan",
+   "fichier": "crane_titan.glb",
+   "lod_fichier": "crane_titan_LOD1.glb",
+   "triangles": {
+    "total": 3706,
+    "Stone": 2928,
+    "Trim": 180,
+    "Accent": 54,
+    "Rock": 544
+   },
+   "triangles_lod1": {
+    "total": 1110,
+    "Accent": 16,
+    "Rock": 162,
+    "Stone": 878,
+    "Trim": 54
+   },
+   "taille": [
+    123.5,
+    118.6,
+    149.8
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     214,
+     205,
+     182
+    ],
+    "Trim": [
+     38,
+     32,
+     30
+    ],
+    "Accent": [
+     84,
+     122,
+     54
+    ],
+    "Rock": [
+     112,
+     98,
+     78
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "terres_corrompues"
+   ],
+   "notes": "Crane de titan de 140 studs, orbites creuses, cornes, machoire entrouverte, fissures, mousse."
+  },
+  {
+   "nom": "crane_titan_penche",
+   "categorie": "squelette_titan",
+   "fichier": "crane_titan_penche.glb",
+   "lod_fichier": "crane_titan_penche_LOD1.glb",
+   "triangles": {
+    "total": 4090,
+    "Stone": 3264,
+    "Trim": 180,
+    "Accent": 54,
+    "Rock": 592
+   },
+   "triangles_lod1": {
+    "total": 1224,
+    "Accent": 16,
+    "Rock": 176,
+    "Stone": 978,
+    "Trim": 54
+   },
+   "taille": [
+    150.3,
+    138.3,
+    94.1
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     214,
+     205,
+     182
+    ],
+    "Trim": [
+     38,
+     32,
+     30
+    ],
+    "Accent": [
+     84,
+     122,
+     54
+    ],
+    "Rock": [
+     112,
+     98,
+     78
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Crane de titan couche sur le flanc (110 studs), ccorne brisee, machoire detachee a cote."
+  },
+  {
+   "nom": "cage_thoracique_titan",
+   "categorie": "squelette_titan",
+   "fichier": "cage_thoracique_titan.glb",
+   "lod_fichier": "cage_thoracique_titan_LOD1.glb",
+   "triangles": {
+    "total": 5202,
+    "Stone": 4472,
+    "Accent": 90,
+    "Rock": 640
+   },
+   "triangles_lod1": {
+    "total": 1559,
+    "Accent": 27,
+    "Rock": 192,
+    "Stone": 1340
+   },
+   "taille": [
+    169.1,
+    93.8,
+    176.2
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     214,
+     205,
+     182
+    ],
+    "Accent": [
+     84,
+     122,
+     54
+    ],
+    "Rock": [
+     112,
+     98,
+     78
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Cage thoracique de titan (160 studs) : colonne, 10 paires de cotes dont plusieurs rompues, sternum, claviculess."
+  },
+  {
+   "nom": "colonne_vertebrale_titan",
+   "categorie": "squelette_titan",
+   "fichier": "colonne_vertebrale_titan.glb",
+   "lod_fichier": "colonne_vertebrale_titan_LOD1.glb",
+   "triangles": {
+    "total": 7920,
+    "Stone": 6468,
+    "Accent": 108,
+    "Rock": 1344
+   },
+   "triangles_lod1": {
+    "total": 2374,
+    "Accent": 32,
+    "Rock": 402,
+    "Stone": 1940
+   },
+   "taille": [
+    221.6,
+    45.9,
+    73.5
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     214,
+     205,
+     182
+    ],
+    "Accent": [
+     84,
+     122,
+     54
+    ],
+    "Rock": [
+     112,
+     98,
+     78
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Colonne vertebrale de titan (190 studs) emergeant du sol en arc, vertebres a apophyses."
+  },
+  {
+   "nom": "bras_titan",
+   "categorie": "squelette_titan",
+   "fichier": "bras_titan.glb",
+   "lod_fichier": "bras_titan_LOD1.glb",
+   "triangles": {
+    "total": 2486,
+    "Stone": 1404,
+    "Accent": 90,
+    "Rock": 992
+   },
+   "triangles_lod1": {
+    "total": 740,
+    "Accent": 27,
+    "Rock": 296,
+    "Stone": 417
+   },
+   "taille": [
+    244.4,
+    76.7,
+    28.9
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     214,
+     205,
+     182
+    ],
+    "Accent": [
+     84,
+     122,
+     54
+    ],
+    "Rock": [
+     112,
+     98,
+     78
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "desert_rocheux"
+   ],
+   "notes": "Bras de titan (240 studs) : humerus, cubitus, radius, main aux cinq doigts, gisant a demi enfoui."
+  },
+  {
+   "nom": "cote_titan_arc",
+   "categorie": "squelette_titan",
+   "fichier": "cote_titan_arc.glb",
+   "lod_fichier": "cote_titan_arc_LOD1.glb",
+   "triangles": {
+    "total": 1396,
+    "Stone": 804,
+    "Rock": 592
+   },
+   "triangles_lod1": {
+    "total": 416,
+    "Rock": 176,
+    "Stone": 240
+   },
+   "taille": [
+    158.9,
+    135.1,
+    111.6
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     214,
+     205,
+     182
+    ],
+    "Rock": [
+     112,
+     98,
+     78
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Deux cotes de titan dressees en arc (120 studs), vertebres isolees, ossements epars."
+  },
+  {
+   "nom": "palissade_droite",
+   "categorie": "palissade",
+   "fichier": "palissade_droite.glb",
+   "lod_fichier": "palissade_droite_LOD1.glb",
+   "triangles": {
+    "total": 4782,
+    "Wood": 1930,
+    "Trim": 132,
+    "Accent": 2024,
+    "Rock": 696
+   },
+   "triangles_lod1": {
+    "total": 1414,
+    "Accent": 606,
+    "Rock": 208,
+    "Trim": 22,
+    "Wood": 578
+   },
+   "taille": [
+    46.4,
+    31.0,
+    27.3
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Module de palissade de 40 studs : 11 pieux tailles, 2 lisses clouees, ligatures, pieds caillouteux."
+  },
+  {
+   "nom": "palissade_brisee",
+   "categorie": "palissade",
+   "fichier": "palissade_brisee.glb",
+   "lod_fichier": "palissade_brisee_LOD1.glb",
+   "triangles": {
+    "total": 2660,
+    "Wood": 1940,
+    "Trim": 48,
+    "Rock": 672
+   },
+   "triangles_lod1": {
+    "total": 790,
+    "Rock": 200,
+    "Trim": 8,
+    "Wood": 582
+   },
+   "taille": [
+    45.3,
+    35.4,
+    25.8
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Palissade de 40 studs enfoncee : pieux couches, rompus a des hauteurs variees, lisse tombee."
+  },
+  {
+   "nom": "palissade_angle",
+   "categorie": "palissade",
+   "fichier": "palissade_angle.glb",
+   "lod_fichier": "palissade_angle_LOD1.glb",
+   "triangles": {
+    "total": 3276,
+    "Wood": 2670,
+    "Trim": 30,
+    "Rock": 576
+   },
+   "triangles_lod1": {
+    "total": 977,
+    "Rock": 172,
+    "Trim": 5,
+    "Wood": 800
+   },
+   "taille": [
+    54.4,
+    52.0,
+    41.2
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Angle de palissade a 90 degres, avec poteau d'angle haut et plateforme de guet effondree."
+  },
+  {
+   "nom": "tranchee_droite",
+   "categorie": "tranchee",
+   "fichier": "tranchee_droite.glb",
+   "lod_fichier": "tranchee_droite_LOD1.glb",
+   "triangles": {
+    "total": 6690,
+    "Rock": 2214,
+    "Wood": 3620,
+    "Accent": 580,
+    "Trim": 180,
+    "Stone": 96
+   },
+   "triangles_lod1": {
+    "total": 1973,
+    "Accent": 168,
+    "Rock": 663,
+    "Stone": 26,
+    "Trim": 30,
+    "Wood": 1086
+   },
+   "taille": [
+    45.1,
+    34.0,
+    10.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     104,
+     90,
+     70
+    ],
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Stone": [
+     128,
+     122,
+     110
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Module de tranchee de 44 studs (remblai de 7 studs), parois de planches, caillebotis, sacs, chevaux de frise."
+  },
+  {
+   "nom": "tranchee_effondree",
+   "categorie": "tranchee",
+   "fichier": "tranchee_effondree.glb",
+   "lod_fichier": "tranchee_effondree_LOD1.glb",
+   "triangles": {
+    "total": 8410,
+    "Rock": 2614,
+    "Wood": 3980,
+    "Accent": 580,
+    "Trim": 180,
+    "Stone": 1056
+   },
+   "triangles_lod1": {
+    "total": 2492,
+    "Accent": 170,
+    "Rock": 782,
+    "Stone": 316,
+    "Trim": 30,
+    "Wood": 1194
+   },
+   "taille": [
+    45.1,
+    34.0,
+    10.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     104,
+     90,
+     70
+    ],
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Stone": [
+     128,
+     122,
+     110
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Tranchee de 44 studs effondree : eboulis dans le fond, parois brisees, planches couchees."
+  },
+  {
+   "nom": "chariot_guerre_brise",
+   "categorie": "chariot",
+   "fichier": "chariot_guerre_brise.glb",
+   "lod_fichier": "chariot_guerre_brise_LOD1.glb",
+   "triangles": {
+    "total": 7706,
+    "Wood": 5084,
+    "Trim": 1622,
+    "Accent": 480,
+    "Rock": 424,
+    "Stone": 96
+   },
+   "triangles_lod1": {
+    "total": 2291,
+    "Accent": 144,
+    "Rock": 126,
+    "Stone": 28,
+    "Trim": 469,
+    "Wood": 1524
+   },
+   "taille": [
+    50.7,
+    37.8,
+    26.7
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ],
+    "Stone": [
+     128,
+     122,
+     110
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "steppe"
+   ],
+   "notes": "Chariot de guerre de 40 studs : essieu rompu, roue manquante, bache dechiree, timon casse, fleches fichees."
+  },
+  {
+   "nom": "chariot_renverse",
+   "categorie": "chariot",
+   "fichier": "chariot_renverse.glb",
+   "lod_fichier": "chariot_renverse_LOD1.glb",
+   "triangles": {
+    "total": 8174,
+    "Wood": 5110,
+    "Trim": 2272,
+    "Accent": 408,
+    "Rock": 384
+   },
+   "triangles_lod1": {
+    "total": 2437,
+    "Accent": 122,
+    "Rock": 114,
+    "Trim": 668,
+    "Wood": 1533
+   },
+   "taille": [
+    57.4,
+    35.0,
+    17.5
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "steppe"
+   ],
+   "notes": "Chariot de guerre de 36 studs renverse sur le flanc : roues en l'air, caisse eventree, chargement epars."
+  },
+  {
+   "nom": "banniere_dechiree",
+   "categorie": "banniere",
+   "fichier": "banniere_dechiree.glb",
+   "lod_fichier": "banniere_dechiree_LOD1.glb",
+   "triangles": {
+    "total": 2390,
+    "Wood": 328,
+    "Trim": 274,
+    "Accent": 1444,
+    "Glow": 16,
+    "Rock": 40,
+    "Stone": 288
+   },
+   "triangles_lod1": {
+    "total": 713,
+    "Accent": 432,
+    "Glow": 4,
+    "Rock": 12,
+    "Stone": 86,
+    "Trim": 81,
+    "Wood": 98
+   },
+   "taille": [
+    29.5,
+    14.7,
+    83.4
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ],
+    "Stone": [
+     128,
+     122,
+     110
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires"
+   ],
+   "notes": "Banniere de 70 studs plantee de guingois, toile dechiree et trouee, rune, franges, pointe de fer."
+  },
+  {
+   "nom": "banniere_double_dechiree",
+   "categorie": "banniere",
+   "fichier": "banniere_double_dechiree.glb",
+   "lod_fichier": "banniere_double_dechiree_LOD1.glb",
+   "triangles": {
+    "total": 4612,
+    "Wood": 656,
+    "Trim": 548,
+    "Accent": 3004,
+    "Glow": 28,
+    "Rock": 40,
+    "Stone": 336
+   },
+   "triangles_lod1": {
+    "total": 1380,
+    "Accent": 900,
+    "Glow": 8,
+    "Rock": 12,
+    "Stone": 100,
+    "Trim": 164,
+    "Wood": 196
+   },
+   "taille": [
+    42.3,
+    19.2,
+    93.9
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ],
+    "Stone": [
+     128,
+     122,
+     110
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Deux hampes de banniere (80 et 60 studs) pieds a pied, l'une a terre, toiles en lambeaux."
+  },
+  {
+   "nom": "casque_geant",
+   "categorie": "armure_geante",
+   "fichier": "casque_geant.glb",
+   "lod_fichier": "casque_geant_LOD1.glb",
+   "triangles": {
+    "total": 3000,
+    "Trim": 1740,
+    "Rock": 692,
+    "Accent": 264,
+    "Glow": 16,
+    "Stone": 288
+   },
+   "triangles_lod1": {
+    "total": 875,
+    "Accent": 78,
+    "Glow": 4,
+    "Rock": 207,
+    "Stone": 86,
+    "Trim": 500
+   },
+   "taille": [
+    89.2,
+    89.4,
+    78.7
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     118,
+     124,
+     134
+    ],
+    "Rock": [
+     36,
+     32,
+     34
+    ],
+    "Accent": [
+     142,
+     84,
+     50
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Stone": [
+     96,
+     100,
+     110
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Heaume geant de 90 studs couche sur le flanc : visiere a fentes, crete, rivets, gorgerin, plumet dechire, bosses."
+  },
+  {
+   "nom": "armure_geante_agenouillee",
+   "categorie": "armure_geante",
+   "fichier": "armure_geante_agenouillee.glb",
+   "lod_fichier": "armure_geante_agenouillee_LOD1.glb",
+   "triangles": {
+    "total": 9859,
+    "Trim": 6390,
+    "Accent": 2325,
+    "Stone": 376,
+    "Rock": 656,
+    "Glow": 112
+   },
+   "triangles_lod1": {
+    "total": 2937,
+    "Accent": 697,
+    "Glow": 30,
+    "Rock": 196,
+    "Stone": 112,
+    "Trim": 1902
+   },
+   "taille": [
+    120.7,
+    112.4,
+    127.8
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     118,
+     124,
+     134
+    ],
+    "Accent": [
+     142,
+     84,
+     50
+    ],
+    "Stone": [
+     96,
+     100,
+     110
+    ],
+    "Rock": [
+     36,
+     32,
+     34
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "desert_rocheux"
+   ],
+   "notes": "Armure geante vide agenouillee (140 studs) : plastron, epaulieres, tassettes, cnemides, heaume pose, epee plantee entre les mains."
+  },
+  {
+   "nom": "catapulte_ruinee",
+   "categorie": "siege",
+   "fichier": "catapulte_ruinee.glb",
+   "lod_fichier": "catapulte_ruinee_LOD1.glb",
+   "triangles": {
+    "total": 8084,
+    "Wood": 3932,
+    "Trim": 1812,
+    "Accent": 1620,
+    "Rock": 720
+   },
+   "triangles_lod1": {
+    "total": 2403,
+    "Accent": 486,
+    "Rock": 216,
+    "Trim": 522,
+    "Wood": 1179
+   },
+   "taille": [
+    102.6,
+    60.6,
+    61.3
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "steppe"
+   ],
+   "notes": "Catapulte a torsion en ruine (65 studs) : cadre, treuil, bras rompu, godet, cordages, pierres de jet, roue manquante."
+  },
+  {
+   "nom": "belier_ruine",
+   "categorie": "siege",
+   "fichier": "belier_ruine.glb",
+   "lod_fichier": "belier_ruine_LOD1.glb",
+   "triangles": {
+    "total": 12106,
+    "Wood": 7304,
+    "Trim": 3986,
+    "Accent": 336,
+    "Rock": 480
+   },
+   "triangles_lod1": {
+    "total": 3609,
+    "Accent": 100,
+    "Rock": 144,
+    "Trim": 1174,
+    "Wood": 2191
+   },
+   "taille": [
+    79.6,
+    65.2,
+    32.8
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     112,
+     116,
+     124
+    ],
+    "Accent": [
+     160,
+     134,
+     88
+    ],
+    "Rock": [
+     104,
+     90,
+     70
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Bélier de siege sous mantelet (60 studs) : toit de planches troue, tronc cercle, tete de fer en museau, chaines, roues."
+  },
+  {
+   "nom": "cairn_tombe_epee",
+   "categorie": "cairn",
+   "fichier": "cairn_tombe_epee.glb",
+   "lod_fichier": "cairn_tombe_epee_LOD1.glb",
+   "triangles": {
+    "total": 9433,
+    "Stone": 1872,
+    "Rock": 1900,
+    "Accent": 1559,
+    "Trim": 3914,
+    "Glow": 188
+   },
+   "triangles_lod1": {
+    "total": 2813,
+    "Accent": 467,
+    "Glow": 53,
+    "Rock": 569,
+    "Stone": 560,
+    "Trim": 1164
+   },
+   "taille": [
+    42.1,
+    42.3,
+    49.1
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     150,
+     146,
+     138
+    ],
+    "Rock": [
+     110,
+     108,
+     102
+    ],
+    "Accent": [
+     84,
+     122,
+     54
+    ],
+    "Trim": [
+     122,
+     128,
+     138
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "lande_bruyere",
+    "toundra"
+   ],
+   "notes": "Cairn de 30 studs coiffe d'une epee fichee et d'un heaume : pierres a facettes, mousse, offrande de bois."
+  },
+  {
+   "nom": "cairn_tombe_grand",
+   "categorie": "cairn",
+   "fichier": "cairn_tombe_grand.glb",
+   "lod_fichier": "cairn_tombe_grand_LOD1.glb",
+   "triangles": {
+    "total": 10713,
+    "Stone": 2736,
+    "Rock": 1288,
+    "Wood": 3752,
+    "Trim": 2242,
+    "Accent": 523,
+    "Glow": 172
+   },
+   "triangles_lod1": {
+    "total": 3183,
+    "Accent": 156,
+    "Glow": 51,
+    "Rock": 386,
+    "Stone": 819,
+    "Trim": 647,
+    "Wood": 1124
+   },
+   "taille": [
+    72.8,
+    68.1,
+    78.5
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     150,
+     146,
+     138
+    ],
+    "Rock": [
+     110,
+     108,
+     102
+    ],
+    "Wood": [
+     108,
+     80,
+     54
+    ],
+    "Trim": [
+     122,
+     128,
+     138
+    ],
+    "Accent": [
+     150,
+     90,
+     54
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Grand cairn de 50 studs : lance plantee, ecu appuye, banderole dechiree, tertre et pierres couchees."
+  },
+  {
+   "nom": "colonne_cannelee_haute",
+   "categorie": "ruine",
+   "fichier": "colonne_cannelee_haute.glb",
+   "lod_fichier": "colonne_cannelee_haute_LOD1.glb",
+   "triangles": {
+    "total": 2238,
+    "Wall": 240,
+    "Stone": 1372,
+    "Accent": 146,
+    "Rock": 480
+   },
+   "triangles_lod1": {
+    "total": 668,
+    "Accent": 42,
+    "Rock": 144,
+    "Stone": 410,
+    "Wall": 72
+   },
+   "taille": [
+    28.1,
+    26.7,
+    64.8
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires"
+   ],
+   "notes": "Colonne cannelee de 62 studs sur gradins : socle a tores, tambours, chapiteau dorique, chapiteau ebreche, mousse."
+  },
+  {
+   "nom": "colonnade_ruinee",
+   "categorie": "ruine",
+   "fichier": "colonnade_ruinee.glb",
+   "lod_fichier": "colonnade_ruinee_LOD1.glb",
+   "triangles": {
+    "total": 8904,
+    "Wall": 960,
+    "Stone": 7032,
+    "Accent": 144,
+    "Rock": 768
+   },
+   "triangles_lod1": {
+    "total": 2669,
+    "Accent": 43,
+    "Rock": 230,
+    "Stone": 2108,
+    "Wall": 288
+   },
+   "taille": [
+    95.9,
+    92.1,
+    59.8
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires"
+   ],
+   "notes": "Colonnade de 5 fut (jusqu'a 50 studs) sur stylobate dallee : architrave partielle, futs rompus, tambours roules."
+  },
+  {
+   "nom": "colonne_brisee_couchee",
+   "categorie": "ruine",
+   "fichier": "colonne_brisee_couchee.glb",
+   "lod_fichier": "colonne_brisee_couchee_LOD1.glb",
+   "triangles": {
+    "total": 2356,
+    "Stone": 1672,
+    "Accent": 108,
+    "Rock": 576
+   },
+   "triangles_lod1": {
+    "total": 704,
+    "Accent": 32,
+    "Rock": 172,
+    "Stone": 500
+   },
+   "taille": [
+    95.9,
+    59.2,
+    15.9
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires"
+   ],
+   "notes": "Colonne de 70 studs renversee, rompue en cinq tambours disjoints avec chapiteau, socle encore dresse."
+  },
+  {
+   "nom": "arc_brise",
+   "categorie": "ruine",
+   "fichier": "arc_brise.glb",
+   "lod_fichier": "arc_brise_LOD1.glb",
+   "triangles": {
+    "total": 6492,
+    "Wall": 4848,
+    "Stone": 864,
+    "Accent": 108,
+    "Rock": 672
+   },
+   "triangles_lod1": {
+    "total": 1944,
+    "Accent": 32,
+    "Rock": 200,
+    "Stone": 258,
+    "Wall": 1454
+   },
+   "taille": [
+    59.7,
+    31.2,
+    48.8
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires"
+   ],
+   "notes": "Arc de pierre brise (46 studs) : deux piles en grand appareil, claveaux d'un cote, clef tombee au sol."
+  },
+  {
+   "nom": "escalier_ruine",
+   "categorie": "ruine",
+   "fichier": "escalier_ruine.glb",
+   "lod_fichier": "escalier_ruine_LOD1.glb",
+   "triangles": {
+    "total": 3972,
+    "Stone": 456,
+    "Wall": 2976,
+    "Accent": 108,
+    "Rock": 432
+   },
+   "triangles_lod1": {
+    "total": 1095,
+    "Accent": 32,
+    "Rock": 128,
+    "Stone": 123,
+    "Wall": 812
+   },
+   "taille": [
+    47.0,
+    86.2,
+    40.4
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires"
+   ],
+   "notes": "Escalier monumental de 14 marches (34 de large, 36 de haut) : marches ebreches et decalees, joues brisees."
+  },
+  {
+   "nom": "statue_sans_tete",
+   "categorie": "ruine",
+   "fichier": "statue_sans_tete.glb",
+   "lod_fichier": "statue_sans_tete_LOD1.glb",
+   "triangles": {
+    "total": 1654,
+    "Stone": 870,
+    "Wall": 96,
+    "Accent": 108,
+    "Rock": 520,
+    "Trim": 60
+   },
+   "triangles_lod1": {
+    "total": 493,
+    "Accent": 32,
+    "Rock": 156,
+    "Stone": 259,
+    "Trim": 18,
+    "Wall": 28
+   },
+   "taille": [
+    37.1,
+    31.9,
+    63.7
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ],
+    "Trim": [
+     110,
+     114,
+     122
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Statue de guerrier decapite (60 studs) : cuirasse, robe a plis, bras droit rompu, tete et epee brisee au pied du socle."
+  },
+  {
+   "nom": "dalle_gravee",
+   "categorie": "ruine",
+   "fichier": "dalle_gravee.glb",
+   "lod_fichier": "dalle_gravee_LOD1.glb",
+   "triangles": {
+    "total": 1934,
+    "Stone": 688,
+    "Glow": 472,
+    "Rock": 684,
+    "Accent": 90
+   },
+   "triangles_lod1": {
+    "total": 578,
+    "Accent": 27,
+    "Glow": 141,
+    "Rock": 204,
+    "Stone": 206
+   },
+   "taille": [
+    63.7,
+    39.6,
+    34.7
+   ],
+   "couleurs_defaut": {
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Glow": [
+     104,
+     214,
+     196
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye",
+    "terres_corrompues"
+   ],
+   "notes": "Grande dalle commemorative (50 x 34 studs) a demi enfoncee : bordure en relief, spirale de runes faibles, fissures."
+  },
+  {
+   "nom": "mur_fenetre_ruine",
+   "categorie": "ruine",
+   "fichier": "mur_fenetre_ruine.glb",
+   "lod_fichier": "mur_fenetre_ruine_LOD1.glb",
+   "triangles": {
+    "total": 8304,
+    "Wall": 6480,
+    "Stone": 912,
+    "Accent": 144,
+    "Rock": 768
+   },
+   "triangles_lod1": {
+    "total": 2489,
+    "Accent": 43,
+    "Rock": 230,
+    "Stone": 272,
+    "Wall": 1944
+   },
+   "taille": [
+    60.0,
+    57.9,
+    34.0
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires"
+   ],
+   "notes": "Pan de mur de 60 studs : fenetre en arc brisee, porte basse, contrefort, sommet erode, lierre."
+  },
+  {
+   "nom": "rempart_bresche",
+   "categorie": "ruine",
+   "fichier": "rempart_bresche.glb",
+   "lod_fichier": "rempart_bresche_LOD1.glb",
+   "triangles": {
+    "total": 11742,
+    "Wall": 9420,
+    "Stone": 432,
+    "Rock": 1728,
+    "Accent": 162
+   },
+   "triangles_lod1": {
+    "total": 3520,
+    "Accent": 48,
+    "Rock": 518,
+    "Stone": 128,
+    "Wall": 2826
+   },
+   "taille": [
+    88.1,
+    68.8,
+    33.0
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plaine_cendres",
+    "lande_bruyere",
+    "plateau_foudroye"
+   ],
+   "notes": "Rempart de 80 studs a creneaux, bresche centrale effondree en talus d'eboulis, tourelle d'escalier et chemin de ronde."
+  },
+  {
+   "nom": "porte_col_ruinee",
+   "categorie": "ruine",
+   "fichier": "porte_col_ruinee.glb",
+   "lod_fichier": "porte_col_ruinee_LOD1.glb",
+   "triangles": {
+    "total": 8991,
+    "Wall": 6720,
+    "Stone": 488,
+    "Trim": 850,
+    "Wood": 132,
+    "Rock": 684,
+    "Accent": 117
+   },
+   "triangles_lod1": {
+    "total": 2560,
+    "Accent": 35,
+    "Rock": 204,
+    "Stone": 146,
+    "Trim": 254,
+    "Wall": 1883,
+    "Wood": 38
+   },
+   "taille": [
+    125.8,
+    100.5,
+    68.3
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Trim": [
+     110,
+     114,
+     122
+    ],
+    "Wood": [
+     104,
+     78,
+     52
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "terres_corrompues",
+    "plateau_foudroye",
+    "foret_petrifiee",
+    "desert_rocheux",
+    "falaises_calcaires",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "Porte fortifiee de col en ruine (100 x 60 studs) : deux tours rondes dont l'une ecroulee, arc de passage brise, herse tordue, courtines."
+  },
+  {
+   "nom": "pont_antique_arches",
+   "categorie": "pont",
+   "fichier": "pont_antique_arches.glb",
+   "lod_fichier": "pont_antique_arches_LOD1.glb",
+   "triangles": {
+    "total": 10532,
+    "Wall": 5616,
+    "Stone": 3968,
+    "Accent": 252,
+    "Rock": 696
+   },
+   "triangles_lod1": {
+    "total": 3157,
+    "Accent": 75,
+    "Rock": 208,
+    "Stone": 1190,
+    "Wall": 1684
+   },
+   "taille": [
+    98.5,
+    71.5,
+    31.5
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "vallee_fluviale",
+    "falaises_calcaires"
+   ],
+   "notes": "Pont antique de 110 studs a trois arches : piles a avant-becs, tympans en moellons, tablier dalle, parapets ebreches."
+  },
+  {
+   "nom": "pont_effondre",
+   "categorie": "pont",
+   "fichier": "pont_effondre.glb",
+   "lod_fichier": "pont_effondre_LOD1.glb",
+   "triangles": {
+    "total": 8348,
+    "Wall": 3984,
+    "Stone": 3584,
+    "Accent": 108,
+    "Rock": 672
+   },
+   "triangles_lod1": {
+    "total": 2500,
+    "Accent": 32,
+    "Rock": 200,
+    "Stone": 1074,
+    "Wall": 1194
+   },
+   "taille": [
+    91.5,
+    75.5,
+    29.6
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     150,
+     142,
+     126
+    ],
+    "Stone": [
+     176,
+     168,
+     150
+    ],
+    "Accent": [
+     88,
+     124,
+     58
+    ],
+    "Rock": [
+     118,
+     108,
+     92
+    ]
+   },
+   "biomes": [
+    "champ_bataille_ancien",
+    "prairie_vallonnee",
+    "lande_bruyere",
+    "desert_rocheux",
+    "steppe",
+    "falaises_calcaires",
+    "vallee_fluviale",
+    "foret_petrifiee"
+   ],
+   "notes": "Pont de 80 studs effondre en son milieu : deux arches restantes, claveaux et dalles tombes, parapets rompus."
+  }
+ ]
+}

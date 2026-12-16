@@ -1,0 +1,334 @@
+{
+ "version": 1,
+ "domaine": "fantastique",
+ "unite": "1 unite = 1 stud, base en z=0 (Blender, Z haut ; GLB : Y haut). Stalactites : ancrage au plafond a z=0, pendent vers -Z",
+ "pieces": {
+  "Trunk": "pieds, racines, cordes, bois",
+  "Foliage_A": "dessous, lamelles, ailes",
+  "Foliage_B": "chapeaux, feuillage",
+  "Accent": "pois, ecailles, cristaux sombres, minerai, eau",
+  "Glow": "lumineux (Neon) : spores, cristaux, runes",
+  "Rock": "roche",
+  "RockB": "roche, autre ton",
+  "Moss": "mousse, herbe"
+ },
+ "modeles": [
+  {
+   "nom": "champi_lamelles_geant",
+   "fichier": "champi_lamelles_geant.glb",
+   "lod_fichier": "champi_lamelles_geant_LOD1.glb",
+   "triangles": {
+    "total": 5377,
+    "Trunk": 1059,
+    "Moss": 320,
+    "Foliage_A": 1882,
+    "Foliage_B": 1400,
+    "Accent": 372,
+    "Glow": 344
+   },
+   "triangles_lod1": {
+    "total": 1569,
+    "Accent": 111,
+    "Foliage_A": 564,
+    "Foliage_B": 420,
+    "Glow": 62,
+    "Moss": 96,
+    "Trunk": 316
+   },
+   "taille": [
+    98.3,
+    84.1,
+    106.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     226,
+     208,
+     194
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Foliage_A": [
+     206,
+     150,
+     176
+    ],
+    "Foliage_B": [
+     122,
+     62,
+     130
+    ],
+    "Accent": [
+     216,
+     176,
+     214
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique"
+   ],
+   "notes": "Champignon geant 90 studs a chapeau a lamelles, jupe au pied, ecailles (Accent), spores Glow violettes. [mode rapide]"
+  },
+  {
+   "nom": "champi_pois_geant",
+   "fichier": "champi_pois_geant.glb",
+   "lod_fichier": "champi_pois_geant_LOD1.glb",
+   "triangles": {
+    "total": 4243,
+    "Trunk": 776,
+    "Moss": 320,
+    "Foliage_A": 1230,
+    "Foliage_B": 1221,
+    "Accent": 400,
+    "Glow": 296
+   },
+   "triangles_lod1": {
+    "total": 1237,
+    "Accent": 120,
+    "Foliage_A": 369,
+    "Foliage_B": 366,
+    "Glow": 54,
+    "Moss": 96,
+    "Trunk": 232
+   },
+   "taille": [
+    73.5,
+    66.5,
+    81.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     238,
+     228,
+     210
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Foliage_A": [
+     240,
+     214,
+     200
+    ],
+    "Foliage_B": [
+     198,
+     54,
+     92
+    ],
+    "Accent": [
+     252,
+     240,
+     226
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique"
+   ],
+   "notes": "Champignon geant 70 studs a chapeau a pois (Accent), pied ecailleux, lamelles, spores Glow. [mode rapide]"
+  },
+  {
+   "nom": "champi_parasol_geant",
+   "fichier": "champi_parasol_geant.glb",
+   "lod_fichier": "champi_parasol_geant_LOD1.glb",
+   "triangles": {
+    "total": 5422,
+    "Trunk": 986,
+    "Moss": 240,
+    "Foliage_A": 2168,
+    "Foliage_B": 1400,
+    "Accent": 284,
+    "Glow": 344
+   },
+   "triangles_lod1": {
+    "total": 1582,
+    "Accent": 85,
+    "Foliage_A": 649,
+    "Foliage_B": 420,
+    "Glow": 62,
+    "Moss": 72,
+    "Trunk": 294
+   },
+   "taille": [
+    119.0,
+    122.6,
+    177.3
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     232,
+     222,
+     200
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Foliage_A": [
+     244,
+     232,
+     214
+    ],
+    "Foliage_B": [
+     214,
+     188,
+     156
+    ],
+    "Accent": [
+     130,
+     90,
+     74
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique"
+   ],
+   "notes": "Champignon geant 150 studs en parasol : pied tres haut et fin, jupe, chapeau plat a umbo et rayons (Accent). [mode rapide]"
+  },
+  {
+   "nom": "champi_cloche_geant",
+   "fichier": "champi_cloche_geant.glb",
+   "lod_fichier": "champi_cloche_geant_LOD1.glb",
+   "triangles": {
+    "total": 4106,
+    "Trunk": 545,
+    "Moss": 320,
+    "Foliage_A": 1090,
+    "Foliage_B": 1295,
+    "Glow": 856
+   },
+   "triangles_lod1": {
+    "total": 1191,
+    "Foliage_A": 327,
+    "Foliage_B": 387,
+    "Glow": 218,
+    "Moss": 96,
+    "Trunk": 163
+   },
+   "taille": [
+    38.3,
+    39.6,
+    70.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     216,
+     226,
+     214
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Foliage_A": [
+     176,
+     220,
+     214
+    ],
+    "Foliage_B": [
+     64,
+     146,
+     160
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique"
+   ],
+   "notes": "Champignon geant 60 studs en cloche creuse cannelee, lamelles internes, gouttes de spores Glow sous le bord. [mode rapide]"
+  },
+  {
+   "nom": "champi_grappe_geante",
+   "fichier": "champi_grappe_geante.glb",
+   "lod_fichier": "champi_grappe_geante_LOD1.glb",
+   "triangles": {
+    "total": 9980,
+    "Trunk": 2998,
+    "Moss": 1280,
+    "Foliage_A": 1664,
+    "Foliage_B": 2906,
+    "Accent": 444,
+    "Glow": 688
+   },
+   "triangles_lod1": {
+    "total": 2910,
+    "Accent": 133,
+    "Foliage_A": 499,
+    "Foliage_B": 870,
+    "Glow": 126,
+    "Moss": 384,
+    "Trunk": 898
+   },
+   "taille": [
+    71.6,
+    65.4,
+    110.1
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     230,
+     212,
+     196
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Foliage_A": [
+     222,
+     180,
+     190
+    ],
+    "Foliage_B": [
+     178,
+     80,
+     120
+    ],
+    "Accent": [
+     246,
+     226,
+     216
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_champignons"
+   ],
+   "notes": "Grappe geante de 9 champignons (100 a 26 studs) sur un tapis de mousse et de racines, pois et ecailles. [mode rapide]"
+  }
+ ]
+}

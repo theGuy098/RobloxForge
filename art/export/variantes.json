@@ -1,0 +1,20 @@
+{
+  "devantures": [
+    "boulangerie",
+    "forge",
+    "apothicaire",
+    "tisserand",
+    "fleuriste"
+  ],
+  "largeurs": [
+    18,
+    24,
+    30,
+    38
+  ],
+  "cheminee": [
+    true,
+    false
+  ],
+  "regle": "devanture seulement si le rez-de-chaussée est 'boutiques' ou 'atelier'; étages entre 1 et le maximum du modèle"
+}

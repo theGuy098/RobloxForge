@@ -1,0 +1,1775 @@
+{
+ "version": 1,
+ "domaine": "archi_b",
+ "unite": "1 unite = 1 stud, Z haut dans Blender (GLB : Y haut)",
+ "grille": {
+  "cellule_studs": 8.0,
+  "hauteur_etage_studs": 12.0,
+  "epaisseur_mur_studs": 1.0,
+  "origine": "coin bas : x min, y min du premier module, z = 0 ; face exterieure vers -Y ; debords de toit possibles",
+  "assemblage": "modules a poser sur la grille de 8 studs, rotation par quarts de tour (axe Z) autour du coin du module"
+ },
+ "pieces": {
+  "Wall": "murs, remplissages",
+  "Roof": "couvertures (toit, auvent, feutre)",
+  "Wood": "bois, charpente, poteaux",
+  "Stone": "pierre (socles, marches, appareil)",
+  "Trim": "ferrures, cordes, bordures",
+  "Glass": "vitrages",
+  "Glow": "parties lumineuses (futur Neon)",
+  "Accent": "peinture, tissus, vegetation, ornements"
+ },
+ "styles": {
+  "steppes": {
+   "nom": "Steppes d'Ocre",
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ]
+  },
+  "sable": {
+   "nom": "Mer de Sable",
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "oasis",
+    "salines"
+   ]
+  },
+  "verte": {
+   "nom": "Verte Demesure",
+   "biomes": [
+    "jungle",
+    "foret_bambous",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ]
+  },
+  "fanges": {
+   "nom": "Basses-Fanges",
+   "biomes": [
+    "marais_tempere",
+    "mangrove",
+    "vallee_fluviale",
+    "foret_petrifiee",
+    "jungle"
+   ]
+  }
+ },
+ "modeles": [
+  {
+   "nom": "steppes_mur",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "mur",
+   "fichier": "steppes_mur.glb",
+   "lod_fichier": "steppes_mur_LOD1.glb",
+   "triangles": {
+    "total": 548,
+    "Wood": 116,
+    "Wall": 348,
+    "Trim": 84
+   },
+   "triangles_lod1": {
+    "total": 264,
+    "Wood": 36,
+    "Wall": 204,
+    "Trim": 24
+   },
+   "taille": [
+    8.0,
+    2.0,
+    12.0
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 1.5
+   },
+   "emprise": {
+    "x": [
+     0.0,
+     8.0
+    ],
+    "y": [
+     -0.8,
+     1.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Paroi de planches aboutees, joints decales, clous, ferrures et montant central. [mode rapide]"
+  },
+  {
+   "nom": "steppes_mur_porte",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "porte",
+   "fichier": "steppes_mur_porte.glb",
+   "lod_fichier": "steppes_mur_porte_LOD1.glb",
+   "triangles": {
+    "total": 1016,
+    "Wood": 288,
+    "Wall": 360,
+    "Accent": 12,
+    "Trim": 332,
+    "Stone": 24
+   },
+   "triangles_lod1": {
+    "total": 660,
+    "Wood": 208,
+    "Wall": 228,
+    "Accent": 12,
+    "Trim": 188,
+    "Stone": 24
+   },
+   "taille": [
+    8.0,
+    3.0,
+    12.0
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 1.5
+   },
+   "emprise": {
+    "x": [
+     0.0,
+     8.0
+    ],
+    "y": [
+     -1.7,
+     1.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Paroi avec porte a deux vantaux ferres, linteau peint de losanges, perron de pierre. [mode rapide]"
+  },
+  {
+   "nom": "steppes_mur_fenetre",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "fenetre",
+   "fichier": "steppes_mur_fenetre.glb",
+   "lod_fichier": "steppes_mur_fenetre_LOD1.glb",
+   "triangles": {
+    "total": 712,
+    "Wood": 208,
+    "Wall": 432,
+    "Trim": 60,
+    "Accent": 12
+   },
+   "triangles_lod1": {
+    "total": 464,
+    "Wood": 128,
+    "Wall": 276,
+    "Trim": 48,
+    "Accent": 12
+   },
+   "taille": [
+    8.0,
+    4.2,
+    12.0
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 1.5
+   },
+   "emprise": {
+    "x": [
+     0.0,
+     8.0
+    ],
+    "y": [
+     -2.9,
+     1.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Paroi avec fenetre a barreaux et volet de feutre releve sur etais. [mode rapide]"
+  },
+  {
+   "nom": "steppes_angle",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "angle",
+   "fichier": "steppes_angle.glb",
+   "lod_fichier": "steppes_angle_LOD1.glb",
+   "triangles": {
+    "total": 102,
+    "Stone": 12,
+    "Wood": 24,
+    "Trim": 54,
+    "Accent": 12
+   },
+   "triangles_lod1": {
+    "total": 84,
+    "Stone": 12,
+    "Wood": 24,
+    "Trim": 36,
+    "Accent": 12
+   },
+   "taille": [
+    2.7,
+    2.7,
+    13.3
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 1.66
+   },
+   "emprise": {
+    "x": [
+     -0.6,
+     2.0
+    ],
+    "y": [
+     -0.6,
+     2.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Poteau d'angle a cerclages de fer, chapiteau peint, semelle de pierre. [mode rapide]"
+  },
+  {
+   "nom": "steppes_toit_pente",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "toit",
+   "fichier": "steppes_toit_pente.glb",
+   "lod_fichier": "steppes_toit_pente_LOD1.glb",
+   "triangles": {
+    "total": 972,
+    "Roof": 864,
+    "Wood": 60,
+    "Accent": 48
+   },
+   "triangles_lod1": {
+    "total": 480,
+    "Roof": 468,
+    "Wood": 12
+   },
+   "taille": [
+    8.2,
+    9.7,
+    6.2
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 0.78
+   },
+   "emprise": {
+    "x": [
+     -0.1,
+     8.1
+    ],
+    "y": [
+     -1.6,
+     8.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Roof": [
+     156,
+     108,
+     68
+    ],
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Pan de toit en bardeaux a rangees epaisses, avant-toit peint, queues de chevrons. [mode rapide]"
+  },
+  {
+   "nom": "steppes_toit_faitage",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "toit",
+   "fichier": "steppes_toit_faitage.glb",
+   "lod_fichier": "steppes_toit_faitage_LOD1.glb",
+   "triangles": {
+    "total": 56,
+    "Roof": 32,
+    "Wood": 12,
+    "Accent": 12
+   },
+   "triangles_lod1": {
+    "total": 56,
+    "Roof": 32,
+    "Wood": 12,
+    "Accent": 12
+   },
+   "taille": [
+    8.1,
+    2.5,
+    1.8
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 0.23
+   },
+   "emprise": {
+    "x": [
+     0.0,
+     8.1
+    ],
+    "y": [
+     -1.2,
+     1.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Roof": [
+     156,
+     108,
+     68
+    ],
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Faitage a chapeaux de bardeaux, poutre et liseret peint. [mode rapide]"
+  },
+  {
+   "nom": "steppes_pignon",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "toit",
+   "fichier": "steppes_pignon.glb",
+   "lod_fichier": "steppes_pignon_LOD1.glb",
+   "triangles": {
+    "total": 128,
+    "Wall": 68,
+    "Wood": 36,
+    "Accent": 12,
+    "Trim": 12
+   },
+   "triangles_lod1": {
+    "total": 104,
+    "Wall": 44,
+    "Wood": 36,
+    "Accent": 12,
+    "Trim": 12
+   },
+   "taille": [
+    17.3,
+    1.9,
+    6.4
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     2,
+     1
+    ],
+    "hauteur_cases": 0.81
+   },
+   "emprise": {
+    "x": [
+     -0.7,
+     16.7
+    ],
+    "y": [
+     -0.9,
+     1.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Pignon de planches (16 studs de large) avec losange peint. [mode rapide]"
+  },
+  {
+   "nom": "steppes_escalier",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "escalier",
+   "fichier": "steppes_escalier.glb",
+   "lod_fichier": "steppes_escalier_LOD1.glb",
+   "triangles": {
+    "total": 244,
+    "Wood": 200,
+    "Trim": 32,
+    "Stone": 12
+   },
+   "triangles_lod1": {
+    "total": 244,
+    "Wood": 200,
+    "Trim": 32,
+    "Stone": 12
+   },
+   "taille": [
+    8.6,
+    8.5,
+    6.7
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 0.84
+   },
+   "emprise": {
+    "x": [
+     -0.3,
+     8.3
+    ],
+    "y": [
+     -0.5,
+     8.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Escalier plein de cinq marches, joues, rampes de corde, semelle de pierre. [mode rapide]"
+  },
+  {
+   "nom": "steppes_plancher",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "terrasse",
+   "fichier": "steppes_plancher.glb",
+   "lod_fichier": "steppes_plancher_LOD1.glb",
+   "triangles": {
+    "total": 420,
+    "Wood": 168,
+    "Wall": 72,
+    "Stone": 60,
+    "Trim": 120
+   },
+   "triangles_lod1": {
+    "total": 408,
+    "Wood": 168,
+    "Wall": 60,
+    "Stone": 60,
+    "Trim": 120
+   },
+   "taille": [
+    9.4,
+    9.4,
+    2.4
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 0.3
+   },
+   "emprise": {
+    "x": [
+     -0.7,
+     8.7
+    ],
+    "y": [
+     -0.7,
+     8.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Plancher sur pilotis bas (hauteur 2,4) : lambourdes, lames, cinq piles a semelle de pierre. [mode rapide]"
+  },
+  {
+   "nom": "steppes_terrasse",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "balcon",
+   "fichier": "steppes_terrasse.glb",
+   "lod_fichier": "steppes_terrasse_LOD1.glb",
+   "triangles": {
+    "total": 668,
+    "Wood": 308,
+    "Wall": 72,
+    "Stone": 60,
+    "Trim": 168,
+    "Accent": 60
+   },
+   "triangles_lod1": {
+    "total": 608,
+    "Wood": 308,
+    "Wall": 60,
+    "Stone": 60,
+    "Trim": 120,
+    "Accent": 60
+   },
+   "taille": [
+    9.4,
+    9.4,
+    6.0
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 0.75
+   },
+   "emprise": {
+    "x": [
+     -0.7,
+     8.7
+    ],
+    "y": [
+     -0.7,
+     8.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Plancher sur pilotis avec garde-corps a balustres et chapeaux peints. [mode rapide]"
+  },
+  {
+   "nom": "steppes_pilier",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "pilier",
+   "fichier": "steppes_pilier.glb",
+   "lod_fichier": "steppes_pilier_LOD1.glb",
+   "triangles": {
+    "total": 536,
+    "Stone": 24,
+    "Wood": 196,
+    "Accent": 212,
+    "Trim": 104
+   },
+   "triangles_lod1": {
+    "total": 368,
+    "Stone": 24,
+    "Wood": 176,
+    "Accent": 80,
+    "Trim": 88
+   },
+   "taille": [
+    4.1,
+    2.9,
+    16.7
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 2.09
+   },
+   "emprise": {
+    "x": [
+     2.0,
+     6.1
+    ],
+    "y": [
+     2.5,
+     5.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Totem de bois peint : bandeaux, roue solaire, queue de cheval, base de pierre. [mode rapide]"
+  },
+  {
+   "nom": "steppes_enseigne",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "enseigne",
+   "fichier": "steppes_enseigne.glb",
+   "lod_fichier": "steppes_enseigne_LOD1.glb",
+   "triangles": {
+    "total": 412,
+    "Wood": 80,
+    "Stone": 48,
+    "Accent": 104,
+    "Trim": 180
+   },
+   "triangles_lod1": {
+    "total": 256,
+    "Wood": 32,
+    "Stone": 48,
+    "Accent": 32,
+    "Trim": 144
+   },
+   "taille": [
+    7.1,
+    7.1,
+    17.6
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 2.2
+   },
+   "emprise": {
+    "x": [
+     0.4,
+     7.6
+    ],
+    "y": [
+     0.6,
+     7.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Etendard de clan : deux bannieres a losanges, pique, queue de cheval, cairn et haubans. [mode rapide]"
+  },
+  {
+   "nom": "steppes_cloture",
+   "type": "module",
+   "style": "steppes",
+   "categorie": "cloture",
+   "fichier": "steppes_cloture.glb",
+   "lod_fichier": "steppes_cloture_LOD1.glb",
+   "triangles": {
+    "total": 492,
+    "Wood": 216,
+    "Trim": 216,
+    "Stone": 36,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 468,
+    "Wood": 216,
+    "Trim": 216,
+    "Stone": 36
+   },
+   "taille": [
+    8.2,
+    1.4,
+    5.3
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 0.66
+   },
+   "emprise": {
+    "x": [
+     -0.1,
+     8.1
+    ],
+    "y": [
+     0.5,
+     1.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Enclos : poteaux ligatures a pointe, trois lisses rondes, semelles de pierre. [mode rapide]"
+  },
+  {
+   "nom": "steppes_yourte",
+   "type": "batiment",
+   "style": "steppes",
+   "categorie": "maison",
+   "fichier": "steppes_yourte.glb",
+   "lod_fichier": "steppes_yourte_LOD1.glb",
+   "triangles": {
+    "total": 2428,
+    "Wood": 452,
+    "Wall": 220,
+    "Trim": 1260,
+    "Accent": 276,
+    "Roof": 220
+   },
+   "triangles_lod1": {
+    "total": 1620,
+    "Wood": 368,
+    "Wall": 148,
+    "Trim": 752,
+    "Accent": 204,
+    "Roof": 148
+   },
+   "taille": [
+    15.6,
+    16.0,
+    13.5
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     2,
+     2
+    ],
+    "hauteur_cases": 1.69
+   },
+   "emprise": {
+    "x": [
+     0.2,
+     15.8
+    ],
+    "y": [
+     -0.2,
+     15.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     126,
+     88,
+     54
+    ],
+    "Wall": [
+     234,
+     226,
+     206
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Accent": [
+     178,
+     54,
+     40
+    ],
+    "Roof": [
+     222,
+     212,
+     188
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Yourte de feutre : mur lie de cordes, bande peinte a losanges, toit conique a cordes, couronne, porte peinte, poele, marmite. [mode rapide]"
+  },
+  {
+   "nom": "steppes_grande_tente",
+   "type": "batiment",
+   "style": "steppes",
+   "categorie": "grande_maison",
+   "fichier": "steppes_grande_tente.glb",
+   "lod_fichier": "steppes_grande_tente_LOD1.glb",
+   "triangles": {
+    "total": 4572,
+    "Wood": 684,
+    "Wall": 220,
+    "Trim": 2668,
+    "Accent": 636,
+    "Roof": 244,
+    "Stone": 120
+   },
+   "triangles_lod1": {
+    "total": 2800,
+    "Wood": 492,
+    "Wall": 148,
+    "Trim": 1448,
+    "Accent": 420,
+    "Roof": 172,
+    "Stone": 120
+   },
+   "taille": [
+    32.7,
+    22.9,
+    20.6
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     4,
+     3
+    ],
+    "hauteur_cases": 2.58
+   },
+   "emprise": {
+    "x": [
+     -0.4,
+     32.4
+    ],
+    "y": [
+     0.6,
+     23.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     126,
+     88,
+     54
+    ],
+    "Wall": [
+     234,
+     226,
+     206
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Accent": [
+     178,
+     54,
+     40
+    ],
+    "Roof": [
+     222,
+     212,
+     188
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Grande tente ovale du chef : lanterneau, porche a auvent raye, etendards, cordes et motifs. [mode rapide]"
+  },
+  {
+   "nom": "steppes_halle",
+   "type": "batiment",
+   "style": "steppes",
+   "categorie": "boutique",
+   "fichier": "steppes_halle.glb",
+   "lod_fichier": "steppes_halle_LOD1.glb",
+   "triangles": {
+    "total": 18696,
+    "Wood": 4536,
+    "Wall": 4632,
+    "Stone": 600,
+    "Trim": 2876,
+    "Accent": 760,
+    "Roof": 5292
+   },
+   "triangles_lod1": {
+    "total": 12428,
+    "Wood": 3424,
+    "Wall": 3024,
+    "Stone": 600,
+    "Trim": 1992,
+    "Accent": 472,
+    "Roof": 2916
+   },
+   "taille": [
+    30.9,
+    28.1,
+    22.7
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     3,
+     4
+    ],
+    "hauteur_cases": 2.84
+   },
+   "emprise": {
+    "x": [
+     -2.9,
+     28.0
+    ],
+    "y": [
+     -9.2,
+     18.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ],
+    "Roof": [
+     156,
+     108,
+     68
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Halle de bois sur pilotis bas : porche, comptoir, peaux, cheminee de forge, enclume, toit de bardeaux. [mode rapide]"
+  },
+  {
+   "nom": "steppes_caravanserail",
+   "type": "batiment",
+   "style": "steppes",
+   "categorie": "public",
+   "fichier": "steppes_caravanserail.glb",
+   "lod_fichier": "steppes_caravanserail_LOD1.glb",
+   "triangles": {
+    "total": 13348,
+    "Stone": 236,
+    "Trim": 2624,
+    "Wood": 3712,
+    "Wall": 5936,
+    "Accent": 524,
+    "Roof": 316
+   },
+   "triangles_lod1": {
+    "total": 9092,
+    "Stone": 232,
+    "Wood": 2520,
+    "Wall": 3884,
+    "Trim": 1856,
+    "Accent": 356,
+    "Roof": 244
+   },
+   "taille": [
+    45.8,
+    45.8,
+    28.0
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     5,
+     5
+    ],
+    "hauteur_cases": 3.5
+   },
+   "emprise": {
+    "x": [
+     -2.9,
+     42.9
+    ],
+    "y": [
+     -2.9,
+     42.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     142,
+     130,
+     110
+    ],
+    "Trim": [
+     54,
+     48,
+     44
+    ],
+    "Wood": [
+     112,
+     78,
+     48
+    ],
+    "Wall": [
+     206,
+     178,
+     128
+    ],
+    "Accent": [
+     172,
+     50,
+     38
+    ],
+    "Roof": [
+     156,
+     108,
+     68
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "lande_bruyere",
+    "salines",
+    "desert_rocheux"
+   ],
+   "notes": "Caravanserail : enceinte de planches, quatre tours coniques, portail, ecuries, puits, enclos. [mode rapide]"
+  },
+  {
+   "nom": "verte_grande_maison_bambou",
+   "type": "batiment",
+   "style": "verte",
+   "categorie": "grande_maison",
+   "fichier": "verte_grande_maison_bambou.glb",
+   "lod_fichier": "verte_grande_maison_bambou_LOD1.glb",
+   "triangles": {
+    "total": 18832,
+    "Wood": 5600,
+    "Wall": 6040,
+    "Trim": 1920,
+    "Accent": 1220,
+    "Roof": 3892,
+    "Glow": 160
+   },
+   "triangles_lod1": {
+    "total": 5832,
+    "Accent": 96,
+    "Glow": 66,
+    "Roof": 1134,
+    "Trim": 420,
+    "Wall": 1838,
+    "Wood": 2278
+   },
+   "taille": [
+    40.3,
+    36.9,
+    28.6
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     4,
+     4
+    ],
+    "hauteur_cases": 3.57
+   },
+   "emprise": {
+    "x": [
+     -3.7,
+     36.6
+    ],
+    "y": [
+     -16.6,
+     20.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     150,
+     148,
+     66
+    ],
+    "Wall": [
+     206,
+     186,
+     112
+    ],
+    "Trim": [
+     92,
+     64,
+     40
+    ],
+    "Accent": [
+     226,
+     92,
+     118
+    ],
+    "Roof": [
+     76,
+     130,
+     54
+    ],
+    "Glow": [
+     110,
+     236,
+     176
+    ]
+   },
+   "biomes": [
+    "jungle",
+    "foret_bambous",
+    "foret_nuages",
+    "mangrove",
+    "archipel_tropical"
+   ],
+   "notes": "Maison longue de bambou sur pilotis : veranda a auvent de palmes, lanternes de jade, escalier. [pieces fusionnees : {'Stone': 'Wall'}] [mode rapide]"
+  },
+  {
+   "nom": "fanges_mur",
+   "type": "module",
+   "style": "fanges",
+   "categorie": "mur",
+   "fichier": "fanges_mur.glb",
+   "lod_fichier": "fanges_mur_LOD1.glb",
+   "triangles": {
+    "total": 216,
+    "Wood": 60,
+    "Wall": 144,
+    "Accent": 12
+   },
+   "triangles_lod1": {
+    "total": 120,
+    "Wood": 48,
+    "Wall": 72
+   },
+   "taille": [
+    8.0,
+    1.6,
+    12.0
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 1.5
+   },
+   "emprise": {
+    "x": [
+     0.0,
+     8.0
+    ],
+    "y": [
+     -0.4,
+     1.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     70,
+     58,
+     46
+    ],
+    "Wall": [
+     120,
+     114,
+     100
+    ],
+    "Accent": [
+     90,
+     118,
+     52
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "mangrove",
+    "vallee_fluviale",
+    "foret_petrifiee",
+    "jungle"
+   ],
+   "notes": "Paroi de planches verticales grises, gauchies, clouees ; mousse au pied, croix de renfort. [mode rapide]"
+  },
+  {
+   "nom": "fanges_toit_chaume",
+   "type": "module",
+   "style": "fanges",
+   "categorie": "toit",
+   "fichier": "fanges_toit_chaume.glb",
+   "lod_fichier": "fanges_toit_chaume_LOD1.glb",
+   "triangles": {
+    "total": 804,
+    "Roof": 732,
+    "Wood": 36,
+    "Accent": 36
+   },
+   "triangles_lod1": {
+    "total": 348,
+    "Roof": 336,
+    "Wood": 12
+   },
+   "taille": [
+    9.0,
+    10.2,
+    10.1
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     1,
+     1
+    ],
+    "hauteur_cases": 1.26
+   },
+   "emprise": {
+    "x": [
+     -0.5,
+     8.5
+    ],
+    "y": [
+     -2.0,
+     8.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Roof": [
+     74,
+     62,
+     42
+    ],
+    "Wood": [
+     70,
+     58,
+     46
+    ],
+    "Accent": [
+     90,
+     118,
+     52
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "mangrove",
+    "vallee_fluviale",
+    "foret_petrifiee",
+    "jungle"
+   ],
+   "notes": "Pan de chaume sombre tres incline : bottes a bord irregulier, liens, plaques de mousse. [mode rapide]"
+  },
+  {
+   "nom": "fanges_cabane",
+   "type": "batiment",
+   "style": "fanges",
+   "categorie": "maison",
+   "fichier": "fanges_cabane.glb",
+   "lod_fichier": "fanges_cabane_LOD1.glb",
+   "triangles": {
+    "total": 10024,
+    "Wood": 2472,
+    "Wall": 2064,
+    "Accent": 1144,
+    "Trim": 1256,
+    "Glow": 32,
+    "Roof": 3056
+   },
+   "triangles_lod1": {
+    "total": 6920,
+    "Wood": 2268,
+    "Wall": 1500,
+    "Accent": 540,
+    "Trim": 1108,
+    "Glow": 32,
+    "Roof": 1472
+   },
+   "taille": [
+    26.1,
+    26.8,
+    29.6
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     2,
+     3
+    ],
+    "hauteur_cases": 3.7
+   },
+   "emprise": {
+    "x": [
+     -8.7,
+     17.4
+    ],
+    "y": [
+     -8.8,
+     18.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     70,
+     58,
+     46
+    ],
+    "Wall": [
+     120,
+     114,
+     100
+    ],
+    "Accent": [
+     90,
+     118,
+     52
+    ],
+    "Trim": [
+     96,
+     74,
+     62
+    ],
+    "Glow": [
+     198,
+     238,
+     112
+    ],
+    "Roof": [
+     74,
+     62,
+     42
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "mangrove",
+    "vallee_fluviale",
+    "foret_petrifiee",
+    "jungle"
+   ],
+   "notes": "Cabane sur pilotis : planches grises, chaume sombre, escalier, ponton et barque. [pieces fusionnees : {'Glass': 'Trim'}] [mode rapide]"
+  },
+  {
+   "nom": "fanges_halle",
+   "type": "batiment",
+   "style": "fanges",
+   "categorie": "public",
+   "fichier": "fanges_halle.glb",
+   "lod_fichier": "fanges_halle_LOD1.glb",
+   "triangles": {
+    "total": 19134,
+    "Wood": 5094,
+    "Wall": 3708,
+    "Accent": 2080,
+    "Trim": 2296,
+    "Glow": 288,
+    "Roof": 5668
+   },
+   "triangles_lod1": {
+    "total": 5928,
+    "Accent": 442,
+    "Glow": 122,
+    "Roof": 1352,
+    "Trim": 900,
+    "Wall": 1140,
+    "Wood": 1972
+   },
+   "taille": [
+    53.0,
+    37.0,
+    35.9
+   ],
+   "grille": {
+    "cellule_studs": 8.0,
+    "cases": [
+     4,
+     4
+    ],
+    "hauteur_cases": 4.49
+   },
+   "emprise": {
+    "x": [
+     -16.0,
+     37.0
+    ],
+    "y": [
+     -16.8,
+     20.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     70,
+     58,
+     46
+    ],
+    "Wall": [
+     120,
+     114,
+     100
+    ],
+    "Accent": [
+     90,
+     118,
+     52
+    ],
+    "Trim": [
+     96,
+     74,
+     62
+    ],
+    "Glow": [
+     198,
+     238,
+     112
+    ],
+    "Roof": [
+     74,
+     62,
+     42
+    ]
+   },
+   "biomes": [
+    "marais_tempere",
+    "mangrove",
+    "vallee_fluviale",
+    "foret_petrifiee",
+    "jungle"
+   ],
+   "notes": "Halle du village : grande maison longue sur pilotis, clocheton a cloche et lanterne, porche, pontons. [pieces fusionnees : {'Glass': 'Trim'}] [mode rapide]"
+  }
+ ]
+}

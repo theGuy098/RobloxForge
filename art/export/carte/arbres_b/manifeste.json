@@ -1,0 +1,1006 @@
+{
+ "version": 1,
+ "unite": "1 unité = 1 stud ; taille = [largeur X, hauteur Y, profondeur Z] en axes Roblox/GLB (Y haut) ; pied en (0,0,0)",
+ "pieces": {
+  "Trunk": "bois",
+  "Foliage_A": "feuillage sombre / fût des cristaux",
+  "Foliage_B": "feuillage clair / pointe des cristaux",
+  "Accent": "neige, baies, cônes, givre pendant",
+  "Glow": "cristaux lumineux bleutés (futur Neon), givre_cristal seulement"
+ },
+ "modeles": [
+  {
+   "nom": "Arbre_cedre_etage_01",
+   "fichier": "Arbre_cedre_etage_01.glb",
+   "lod_fichier": "Arbre_cedre_etage_01_LOD1.glb",
+   "espece": "cedre_etage",
+   "variante": 1,
+   "triangles": {
+    "total": 10176,
+    "Trunk": 2260,
+    "Foliage_A": 2954,
+    "Foliage_B": 4938,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 3145,
+    "Trunk": 863,
+    "Foliage_A": 1124,
+    "Foliage_B": 1152,
+    "Accent": 6
+   },
+   "taille": [
+    24.7,
+    27.4,
+    23.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     80,
+     60
+    ],
+    "Foliage_A": [
+     34,
+     84,
+     82
+    ],
+    "Foliage_B": [
+     92,
+     148,
+     138
+    ],
+    "Accent": [
+     130,
+     96,
+     66
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "fjords"
+   ],
+   "notes": "6-7 étages de plateaux horizontaux, silhouette de pagode ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_cedre_etage_02",
+   "fichier": "Arbre_cedre_etage_02.glb",
+   "lod_fichier": "Arbre_cedre_etage_02_LOD1.glb",
+   "espece": "cedre_etage",
+   "variante": 2,
+   "triangles": {
+    "total": 11978,
+    "Trunk": 2520,
+    "Foliage_A": 3560,
+    "Foliage_B": 5874,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 3726,
+    "Trunk": 947,
+    "Foliage_A": 1348,
+    "Foliage_B": 1425,
+    "Accent": 6
+   },
+   "taille": [
+    26.5,
+    27.7,
+    23.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     80,
+     60
+    ],
+    "Foliage_A": [
+     34,
+     84,
+     82
+    ],
+    "Foliage_B": [
+     92,
+     148,
+     138
+    ],
+    "Accent": [
+     130,
+     96,
+     66
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "fjords"
+   ],
+   "notes": "6-7 étages de plateaux horizontaux, silhouette de pagode ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_cedre_etage_03",
+   "fichier": "Arbre_cedre_etage_03.glb",
+   "lod_fichier": "Arbre_cedre_etage_03_LOD1.glb",
+   "espece": "cedre_etage",
+   "variante": 3,
+   "triangles": {
+    "total": 10206,
+    "Trunk": 2290,
+    "Foliage_A": 2948,
+    "Foliage_B": 4944,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 3175,
+    "Trunk": 893,
+    "Foliage_A": 1097,
+    "Foliage_B": 1179,
+    "Accent": 6
+   },
+   "taille": [
+    24.7,
+    31.9,
+    26.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     80,
+     60
+    ],
+    "Foliage_A": [
+     34,
+     84,
+     82
+    ],
+    "Foliage_B": [
+     92,
+     148,
+     138
+    ],
+    "Accent": [
+     130,
+     96,
+     66
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "fjords"
+   ],
+   "notes": "6-7 étages de plateaux horizontaux, silhouette de pagode ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_givre_cristal_01",
+   "fichier": "Arbre_givre_cristal_01.glb",
+   "lod_fichier": "Arbre_givre_cristal_01_LOD1.glb",
+   "espece": "givre_cristal",
+   "variante": 1,
+   "triangles": {
+    "total": 4927,
+    "Trunk": 1006,
+    "Foliage_A": 2446,
+    "Foliage_B": 1223,
+    "Accent": 168,
+    "Glow": 84
+   },
+   "triangles_lod1": {
+    "total": 1521,
+    "Trunk": 711,
+    "Foliage_A": 486,
+    "Foliage_B": 243,
+    "Accent": 57,
+    "Glow": 24
+   },
+   "taille": [
+    18.2,
+    23.8,
+    19.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     176,
+     192,
+     208
+    ],
+    "Foliage_A": [
+     108,
+     164,
+     214
+    ],
+    "Foliage_B": [
+     206,
+     236,
+     252
+    ],
+    "Accent": [
+     238,
+     246,
+     254
+    ],
+    "Glow": [
+     110,
+     200,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "glacier"
+   ],
+   "notes": "branches anguleuses, grappes de cristaux prismatiques, givre pendant (Accent), cristaux lumineux bleutés (Glow, futur Neon)"
+  },
+  {
+   "nom": "Arbre_givre_cristal_02",
+   "fichier": "Arbre_givre_cristal_02.glb",
+   "lod_fichier": "Arbre_givre_cristal_02_LOD1.glb",
+   "espece": "givre_cristal",
+   "variante": 2,
+   "triangles": {
+    "total": 4461,
+    "Trunk": 948,
+    "Foliage_A": 2194,
+    "Foliage_B": 1097,
+    "Accent": 150,
+    "Glow": 72
+   },
+   "triangles_lod1": {
+    "total": 1392,
+    "Trunk": 660,
+    "Foliage_A": 438,
+    "Foliage_B": 219,
+    "Accent": 51,
+    "Glow": 24
+   },
+   "taille": [
+    19.7,
+    32.4,
+    16.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     176,
+     192,
+     208
+    ],
+    "Foliage_A": [
+     108,
+     164,
+     214
+    ],
+    "Foliage_B": [
+     206,
+     236,
+     252
+    ],
+    "Accent": [
+     238,
+     246,
+     254
+    ],
+    "Glow": [
+     110,
+     200,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "glacier"
+   ],
+   "notes": "branches anguleuses, grappes de cristaux prismatiques, givre pendant (Accent), cristaux lumineux bleutés (Glow, futur Neon)"
+  },
+  {
+   "nom": "Arbre_givre_cristal_03",
+   "fichier": "Arbre_givre_cristal_03.glb",
+   "lod_fichier": "Arbre_givre_cristal_03_LOD1.glb",
+   "espece": "givre_cristal",
+   "variante": 3,
+   "triangles": {
+    "total": 4897,
+    "Trunk": 976,
+    "Foliage_A": 2446,
+    "Foliage_B": 1223,
+    "Accent": 168,
+    "Glow": 84
+   },
+   "triangles_lod1": {
+    "total": 1491,
+    "Trunk": 681,
+    "Foliage_A": 486,
+    "Foliage_B": 243,
+    "Accent": 57,
+    "Glow": 24
+   },
+   "taille": [
+    19.4,
+    25.2,
+    24.4
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     176,
+     192,
+     208
+    ],
+    "Foliage_A": [
+     108,
+     164,
+     214
+    ],
+    "Foliage_B": [
+     206,
+     236,
+     252
+    ],
+    "Accent": [
+     238,
+     246,
+     254
+    ],
+    "Glow": [
+     110,
+     200,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "glacier"
+   ],
+   "notes": "branches anguleuses, grappes de cristaux prismatiques, givre pendant (Accent), cristaux lumineux bleutés (Glow, futur Neon)"
+  },
+  {
+   "nom": "Arbre_if_millenaire_01",
+   "fichier": "Arbre_if_millenaire_01.glb",
+   "lod_fichier": "Arbre_if_millenaire_01_LOD1.glb",
+   "espece": "if_millenaire",
+   "variante": 1,
+   "triangles": {
+    "total": 8133,
+    "Trunk": 1479,
+    "Foliage_A": 2152,
+    "Foliage_B": 4326,
+    "Accent": 176
+   },
+   "triangles_lod1": {
+    "total": 3094,
+    "Trunk": 785,
+    "Foliage_A": 886,
+    "Foliage_B": 1371,
+    "Accent": 52
+   },
+   "taille": [
+    21.6,
+    19.5,
+    22.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     58,
+     46
+    ],
+    "Foliage_A": [
+     18,
+     52,
+     40
+    ],
+    "Foliage_B": [
+     48,
+     94,
+     58
+    ],
+    "Accent": [
+     204,
+     44,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "tronc massif de 4 à 6 fûts cannelés soudés, dôme dense, grosses racines ; baies rouges en Accent"
+  },
+  {
+   "nom": "Arbre_if_millenaire_02",
+   "fichier": "Arbre_if_millenaire_02.glb",
+   "lod_fichier": "Arbre_if_millenaire_02_LOD1.glb",
+   "espece": "if_millenaire",
+   "variante": 2,
+   "triangles": {
+    "total": 9772,
+    "Trunk": 1762,
+    "Foliage_A": 2629,
+    "Foliage_B": 5205,
+    "Accent": 176
+   },
+   "triangles_lod1": {
+    "total": 3753,
+    "Trunk": 970,
+    "Foliage_A": 1150,
+    "Foliage_B": 1581,
+    "Accent": 52
+   },
+   "taille": [
+    23.2,
+    19.1,
+    24.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     58,
+     46
+    ],
+    "Foliage_A": [
+     18,
+     52,
+     40
+    ],
+    "Foliage_B": [
+     48,
+     94,
+     58
+    ],
+    "Accent": [
+     204,
+     44,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "tronc massif de 4 à 6 fûts cannelés soudés, dôme dense, grosses racines ; baies rouges en Accent"
+  },
+  {
+   "nom": "Arbre_if_millenaire_03",
+   "fichier": "Arbre_if_millenaire_03.glb",
+   "lod_fichier": "Arbre_if_millenaire_03_LOD1.glb",
+   "espece": "if_millenaire",
+   "variante": 3,
+   "triangles": {
+    "total": 11291,
+    "Trunk": 1925,
+    "Foliage_A": 3043,
+    "Foliage_B": 6147,
+    "Accent": 176
+   },
+   "triangles_lod1": {
+    "total": 4292,
+    "Trunk": 1035,
+    "Foliage_A": 1357,
+    "Foliage_B": 1848,
+    "Accent": 52
+   },
+   "taille": [
+    23.8,
+    19.0,
+    24.3
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     108,
+     58,
+     46
+    ],
+    "Foliage_A": [
+     18,
+     52,
+     40
+    ],
+    "Foliage_B": [
+     48,
+     94,
+     58
+    ],
+    "Accent": [
+     204,
+     44,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "tronc massif de 4 à 6 fûts cannelés soudés, dôme dense, grosses racines ; baies rouges en Accent"
+  },
+  {
+   "nom": "Arbre_pin_cembro_01",
+   "fichier": "Arbre_pin_cembro_01.glb",
+   "lod_fichier": "Arbre_pin_cembro_01_LOD1.glb",
+   "espece": "pin_cembro",
+   "variante": 1,
+   "triangles": {
+    "total": 4270,
+    "Trunk": 1273,
+    "Foliage_A": 1218,
+    "Foliage_B": 1755,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 1763,
+    "Trunk": 659,
+    "Foliage_A": 576,
+    "Foliage_B": 522,
+    "Accent": 6
+   },
+   "taille": [
+    18.6,
+    15.1,
+    15.4
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     84,
+     62
+    ],
+    "Foliage_A": [
+     46,
+     84,
+     74
+    ],
+    "Foliage_B": [
+     106,
+     146,
+     112
+    ],
+    "Accent": [
+     104,
+     66,
+     84
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "tronc vrillé penché par le vent, houppets en pompons côté sous le vent ; variante 02 à deux troncs, variante 03 couchée (krummholz) ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_pin_cembro_02",
+   "fichier": "Arbre_pin_cembro_02.glb",
+   "lod_fichier": "Arbre_pin_cembro_02_LOD1.glb",
+   "espece": "pin_cembro",
+   "variante": 2,
+   "triangles": {
+    "total": 6685,
+    "Trunk": 1364,
+    "Foliage_A": 2108,
+    "Foliage_B": 3189,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 2688,
+    "Trunk": 727,
+    "Foliage_A": 1016,
+    "Foliage_B": 939,
+    "Accent": 6
+   },
+   "taille": [
+    17.9,
+    18.2,
+    17.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     84,
+     62
+    ],
+    "Foliage_A": [
+     46,
+     84,
+     74
+    ],
+    "Foliage_B": [
+     106,
+     146,
+     112
+    ],
+    "Accent": [
+     104,
+     66,
+     84
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "tronc vrillé penché par le vent, houppets en pompons côté sous le vent ; variante 02 à deux troncs, variante 03 couchée (krummholz) ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_pin_cembro_03",
+   "fichier": "Arbre_pin_cembro_03.glb",
+   "lod_fichier": "Arbre_pin_cembro_03_LOD1.glb",
+   "espece": "pin_cembro",
+   "variante": 3,
+   "triangles": {
+    "total": 5360,
+    "Trunk": 1185,
+    "Foliage_A": 1637,
+    "Foliage_B": 2514,
+    "Accent": 24
+   },
+   "triangles_lod1": {
+    "total": 2164,
+    "Trunk": 614,
+    "Foliage_A": 818,
+    "Foliage_B": 726,
+    "Accent": 6
+   },
+   "taille": [
+    17.6,
+    14.1,
+    19.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     120,
+     84,
+     62
+    ],
+    "Foliage_A": [
+     46,
+     84,
+     74
+    ],
+    "Foliage_B": [
+     106,
+     146,
+     112
+    ],
+    "Accent": [
+     104,
+     66,
+     84
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "lacs_altitude"
+   ],
+   "notes": "tronc vrillé penché par le vent, houppets en pompons côté sous le vent ; variante 02 à deux troncs, variante 03 couchée (krummholz) ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_pin_noir_01",
+   "fichier": "Arbre_pin_noir_01.glb",
+   "lod_fichier": "Arbre_pin_noir_01_LOD1.glb",
+   "espece": "pin_noir",
+   "variante": 1,
+   "triangles": {
+    "total": 11460,
+    "Trunk": 1702,
+    "Foliage_A": 2693,
+    "Foliage_B": 7023,
+    "Accent": 42
+   },
+   "triangles_lod1": {
+    "total": 4486,
+    "Trunk": 932,
+    "Foliage_A": 1409,
+    "Foliage_B": 2133,
+    "Accent": 12
+   },
+   "taille": [
+    25.3,
+    31.5,
+    29.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     66,
+     54,
+     48
+    ],
+    "Foliage_A": [
+     20,
+     58,
+     44
+    ],
+    "Foliage_B": [
+     62,
+     108,
+     62
+    ],
+    "Accent": [
+     124,
+     84,
+     52
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "fût sombre cannelé nu sur la moitié basse, plateaux plats de longues aiguilles ; variante 03 : tronc cassé en éclats et cime tombée au sol ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_pin_noir_02",
+   "fichier": "Arbre_pin_noir_02.glb",
+   "lod_fichier": "Arbre_pin_noir_02_LOD1.glb",
+   "espece": "pin_noir",
+   "variante": 2,
+   "triangles": {
+    "total": 10931,
+    "Trunk": 1717,
+    "Foliage_A": 2560,
+    "Foliage_B": 6612,
+    "Accent": 42
+   },
+   "triangles_lod1": {
+    "total": 4293,
+    "Trunk": 947,
+    "Foliage_A": 1351,
+    "Foliage_B": 1983,
+    "Accent": 12
+   },
+   "taille": [
+    32.2,
+    29.4,
+    25.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     66,
+     54,
+     48
+    ],
+    "Foliage_A": [
+     20,
+     58,
+     44
+    ],
+    "Foliage_B": [
+     62,
+     108,
+     62
+    ],
+    "Accent": [
+     124,
+     84,
+     52
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "fût sombre cannelé nu sur la moitié basse, plateaux plats de longues aiguilles ; variante 03 : tronc cassé en éclats et cime tombée au sol ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_pin_noir_03",
+   "fichier": "Arbre_pin_noir_03.glb",
+   "lod_fichier": "Arbre_pin_noir_03_LOD1.glb",
+   "espece": "pin_noir",
+   "variante": 3,
+   "triangles": {
+    "total": 5216,
+    "Trunk": 1518,
+    "Foliage_A": 1112,
+    "Foliage_B": 2544,
+    "Accent": 42
+   },
+   "triangles_lod1": {
+    "total": 2210,
+    "Trunk": 813,
+    "Foliage_A": 578,
+    "Foliage_B": 807,
+    "Accent": 12
+   },
+   "taille": [
+    24.0,
+    26.3,
+    26.4
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     66,
+     54,
+     48
+    ],
+    "Foliage_A": [
+     20,
+     58,
+     44
+    ],
+    "Foliage_B": [
+     62,
+     108,
+     62
+    ],
+    "Accent": [
+     124,
+     84,
+     52
+    ]
+   },
+   "biomes": [
+    "taiga",
+    "foret_coniferes",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "fût sombre cannelé nu sur la moitié basse, plateaux plats de longues aiguilles ; variante 03 : tronc cassé en éclats et cime tombée au sol ; cônes en Accent"
+  },
+  {
+   "nom": "Arbre_sapin_givre_01",
+   "fichier": "Arbre_sapin_givre_01.glb",
+   "lod_fichier": "Arbre_sapin_givre_01_LOD1.glb",
+   "espece": "sapin_givre",
+   "variante": 1,
+   "triangles": {
+    "total": 13399,
+    "Trunk": 3337,
+    "Foliage_A": 4419,
+    "Foliage_B": 4620,
+    "Accent": 1023
+   },
+   "triangles_lod1": {
+    "total": 4485,
+    "Trunk": 1386,
+    "Foliage_A": 1608,
+    "Foliage_B": 1260,
+    "Accent": 231
+   },
+   "taille": [
+    19.5,
+    32.5,
+    20.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     22,
+     62,
+     52
+    ],
+    "Foliage_B": [
+     52,
+     112,
+     90
+    ],
+    "Accent": [
+     240,
+     246,
+     252
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "ramures retombantes chargées de neige ; Accent = neige (pièce claire, à ne pas teinter en vert)"
+  },
+  {
+   "nom": "Arbre_sapin_givre_02",
+   "fichier": "Arbre_sapin_givre_02.glb",
+   "lod_fichier": "Arbre_sapin_givre_02_LOD1.glb",
+   "espece": "sapin_givre",
+   "variante": 2,
+   "triangles": {
+    "total": 14467,
+    "Trunk": 3634,
+    "Foliage_A": 4812,
+    "Foliage_B": 5040,
+    "Accent": 981
+   },
+   "triangles_lod1": {
+    "total": 4884,
+    "Trunk": 1539,
+    "Foliage_A": 1752,
+    "Foliage_B": 1380,
+    "Accent": 213
+   },
+   "taille": [
+    20.2,
+    35.3,
+    20.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     22,
+     62,
+     52
+    ],
+    "Foliage_B": [
+     52,
+     112,
+     90
+    ],
+    "Accent": [
+     240,
+     246,
+     252
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "ramures retombantes chargées de neige ; Accent = neige (pièce claire, à ne pas teinter en vert)"
+  },
+  {
+   "nom": "Arbre_sapin_givre_03",
+   "fichier": "Arbre_sapin_givre_03.glb",
+   "lod_fichier": "Arbre_sapin_givre_03_LOD1.glb",
+   "espece": "sapin_givre",
+   "variante": 3,
+   "triangles": {
+    "total": 14493,
+    "Trunk": 3604,
+    "Foliage_A": 4812,
+    "Foliage_B": 5040,
+    "Accent": 1037
+   },
+   "triangles_lod1": {
+    "total": 4884,
+    "Trunk": 1509,
+    "Foliage_A": 1752,
+    "Foliage_B": 1380,
+    "Accent": 243
+   },
+   "taille": [
+    18.0,
+    31.5,
+    19.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     66,
+     54
+    ],
+    "Foliage_A": [
+     22,
+     62,
+     52
+    ],
+    "Foliage_B": [
+     52,
+     112,
+     90
+    ],
+    "Accent": [
+     240,
+     246,
+     252
+    ]
+   },
+   "biomes": [
+    "foret_givree",
+    "taiga",
+    "glacier",
+    "hauts_pics_enneiges"
+   ],
+   "notes": "ramures retombantes chargées de neige ; Accent = neige (pièce claire, à ne pas teinter en vert)"
+  }
+ ]
+}

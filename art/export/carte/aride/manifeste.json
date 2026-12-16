@@ -1,0 +1,2624 @@
+{
+ "version": 1,
+ "domaine": "aride",
+ "unite": "1 unite = 1 stud, pied en (0,0,0), Z haut dans Blender (GLB : Y haut)",
+ "pieces": {
+  "Sand": "sable, terre, paille, herbe seche",
+  "Rock": "gres ou pierre (ton principal)",
+  "RockB": "second ton de pierre, orbites, creux",
+  "Wood": "bois",
+  "Wall": "briques de terre, enduit, feutre de mur",
+  "Roof": "toile ou feutre de toit",
+  "Trim": "os, fer, cordes, epines, frises",
+  "Accent": "fleurs, ocre, tapis, tuiles",
+  "Moss": "chair verte des cactus et plantes"
+ },
+ "modeles": [
+  {
+   "nom": "cactus_colonne",
+   "categorie": "cactus",
+   "fichier": "cactus_colonne.glb",
+   "lod_fichier": "cactus_colonne_LOD1.glb",
+   "triangles": {
+    "total": 2860,
+    "Moss": 2232,
+    "Trim": 396,
+    "Accent": 72,
+    "Sand": 80,
+    "Rock": 80
+   },
+   "triangles_lod1": {
+    "total": 855,
+    "Accent": 21,
+    "Moss": 668,
+    "Rock": 24,
+    "Sand": 24,
+    "Trim": 118
+   },
+   "taille": [
+    16.4,
+    9.9,
+    32.8
+   ],
+   "couleurs_defaut": {
+    "Moss": [
+     86,
+     140,
+     72
+    ],
+    "Trim": [
+     240,
+     230,
+     196
+    ],
+    "Accent": [
+     232,
+     96,
+     122
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Saguaro a deux bras, cotes et epines (Trim), fleurs en couronne. Moss = chair verte."
+  },
+  {
+   "nom": "cactus_candelabre",
+   "categorie": "cactus",
+   "fichier": "cactus_candelabre.glb",
+   "lod_fichier": "cactus_candelabre_LOD1.glb",
+   "triangles": {
+    "total": 4052,
+    "Moss": 3264,
+    "Trim": 528,
+    "Accent": 100,
+    "Sand": 80,
+    "Rock": 80
+   },
+   "triangles_lod1": {
+    "total": 1214,
+    "Accent": 30,
+    "Moss": 978,
+    "Rock": 24,
+    "Sand": 24,
+    "Trim": 158
+   },
+   "taille": [
+    15.3,
+    15.0,
+    21.3
+   ],
+   "couleurs_defaut": {
+    "Moss": [
+     74,
+     128,
+     84
+    ],
+    "Trim": [
+     240,
+     230,
+     196
+    ],
+    "Accent": [
+     214,
+     70,
+     60
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Candelabre a sept bras, aretes vives."
+  },
+  {
+   "nom": "cactus_raquettes",
+   "categorie": "cactus",
+   "fichier": "cactus_raquettes.glb",
+   "lod_fichier": "cactus_raquettes_LOD1.glb",
+   "triangles": {
+    "total": 1748,
+    "Moss": 880,
+    "Trim": 528,
+    "Accent": 180,
+    "Sand": 80,
+    "Rock": 80
+   },
+   "triangles_lod1": {
+    "total": 524,
+    "Accent": 54,
+    "Moss": 264,
+    "Rock": 24,
+    "Sand": 24,
+    "Trim": 158
+   },
+   "taille": [
+    21.9,
+    15.6,
+    20.8
+   ],
+   "couleurs_defaut": {
+    "Moss": [
+     92,
+     146,
+     90
+    ],
+    "Trim": [
+     240,
+     230,
+     196
+    ],
+    "Accent": [
+     214,
+     52,
+     82
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane",
+    "steppe"
+   ],
+   "notes": "Figuier de barbarie : raquettes en cascade, fruits Accent."
+  },
+  {
+   "nom": "cactus_boule",
+   "categorie": "cactus",
+   "fichier": "cactus_boule.glb",
+   "lod_fichier": "cactus_boule_LOD1.glb",
+   "triangles": {
+    "total": 1838,
+    "Moss": 1090,
+    "Trim": 420,
+    "Accent": 168,
+    "Sand": 80,
+    "Rock": 80
+   },
+   "triangles_lod1": {
+    "total": 550,
+    "Accent": 50,
+    "Moss": 326,
+    "Rock": 24,
+    "Sand": 24,
+    "Trim": 126
+   },
+   "taille": [
+    11.8,
+    10.8,
+    8.2
+   ],
+   "couleurs_defaut": {
+    "Moss": [
+     80,
+     134,
+     76
+    ],
+    "Trim": [
+     244,
+     226,
+     170
+    ],
+    "Accent": [
+     246,
+     200,
+     52
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Cactus tonneau a cotes, couronne de fleurs Accent."
+  },
+  {
+   "nom": "cactus_fleuri",
+   "categorie": "cactus",
+   "fichier": "cactus_fleuri.glb",
+   "lod_fichier": "cactus_fleuri_LOD1.glb",
+   "triangles": {
+    "total": 3004,
+    "Moss": 1944,
+    "Trim": 324,
+    "Accent": 576,
+    "Sand": 80,
+    "Rock": 80
+   },
+   "triangles_lod1": {
+    "total": 899,
+    "Accent": 172,
+    "Moss": 582,
+    "Rock": 24,
+    "Sand": 24,
+    "Trim": 97
+   },
+   "taille": [
+    13.0,
+    12.2,
+    18.0
+   ],
+   "couleurs_defaut": {
+    "Moss": [
+     96,
+     150,
+     92
+    ],
+    "Trim": [
+     240,
+     230,
+     196
+    ],
+    "Accent": [
+     240,
+     96,
+     150
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane",
+    "oasis"
+   ],
+   "notes": "Touffe de colonnes fleuries (Accent)."
+  },
+  {
+   "nom": "cactus_amas_fleuri",
+   "categorie": "cactus",
+   "fichier": "cactus_amas_fleuri.glb",
+   "lod_fichier": "cactus_amas_fleuri_LOD1.glb",
+   "triangles": {
+    "total": 3898,
+    "Moss": 2758,
+    "Trim": 616,
+    "Accent": 364,
+    "Sand": 80,
+    "Rock": 80
+   },
+   "triangles_lod1": {
+    "total": 1167,
+    "Accent": 109,
+    "Moss": 826,
+    "Rock": 24,
+    "Sand": 24,
+    "Trim": 184
+   },
+   "taille": [
+    15.9,
+    13.8,
+    6.5
+   ],
+   "couleurs_defaut": {
+    "Moss": [
+     88,
+     140,
+     80
+    ],
+    "Trim": [
+     240,
+     230,
+     196
+    ],
+    "Accent": [
+     250,
+     120,
+     70
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane",
+    "steppe"
+   ],
+   "notes": "Amas de petits cactus boules en fleurs (Accent)."
+  },
+  {
+   "nom": "squelette_bete",
+   "categorie": "os",
+   "fichier": "squelette_bete.glb",
+   "lod_fichier": "squelette_bete_LOD1.glb",
+   "triangles": {
+    "total": 4225,
+    "Trim": 3905,
+    "RockB": 60,
+    "Sand": 160,
+    "Rock": 100
+   },
+   "triangles_lod1": {
+    "total": 1238,
+    "Rock": 29,
+    "RockB": 18,
+    "Sand": 48,
+    "Trim": 1143
+   },
+   "taille": [
+    24.3,
+    13.2,
+    7.2
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     236,
+     228,
+     206
+    ],
+    "RockB": [
+     58,
+     46,
+     40
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "savane",
+    "steppe",
+    "salines",
+    "canyons_mesas"
+   ],
+   "notes": "Squelette de boeuf a demi ensable. Trim = os, RockB = orbites."
+  },
+  {
+   "nom": "squelette_gazelle",
+   "categorie": "os",
+   "fichier": "squelette_gazelle.glb",
+   "lod_fichier": "squelette_gazelle_LOD1.glb",
+   "triangles": {
+    "total": 3893,
+    "Trim": 3693,
+    "RockB": 60,
+    "Sand": 80,
+    "Rock": 60
+   },
+   "triangles_lod1": {
+    "total": 1141,
+    "Rock": 18,
+    "RockB": 18,
+    "Sand": 24,
+    "Trim": 1081
+   },
+   "taille": [
+    13.8,
+    11.2,
+    5.1
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     236,
+     228,
+     206
+    ],
+    "RockB": [
+     58,
+     46,
+     40
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "savane",
+    "steppe",
+    "salines",
+    "canyons_mesas"
+   ],
+   "notes": "Squelette de gazelle a cornes en lyre."
+  },
+  {
+   "nom": "squelette_geant",
+   "categorie": "os",
+   "fichier": "squelette_geant.glb",
+   "lod_fichier": "squelette_geant_LOD1.glb",
+   "triangles": {
+    "total": 4090,
+    "Trim": 3750,
+    "RockB": 60,
+    "Sand": 160,
+    "Rock": 120
+   },
+   "triangles_lod1": {
+    "total": 1192,
+    "Rock": 35,
+    "RockB": 17,
+    "Sand": 48,
+    "Trim": 1092
+   },
+   "taille": [
+    45.4,
+    26.4,
+    13.3
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     236,
+     228,
+     206
+    ],
+    "RockB": [
+     58,
+     46,
+     40
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "salines",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Geant couche : crane, cotes, bras et main, a demi ensable."
+  },
+  {
+   "nom": "cotes_geantes",
+   "categorie": "os",
+   "fichier": "cotes_geantes.glb",
+   "lod_fichier": "cotes_geantes_LOD1.glb",
+   "triangles": {
+    "total": 3252,
+    "Trim": 3052,
+    "RockB": 20,
+    "Sand": 80,
+    "Rock": 100
+   },
+   "triangles_lod1": {
+    "total": 967,
+    "Rock": 30,
+    "RockB": 6,
+    "Sand": 24,
+    "Trim": 907
+   },
+   "taille": [
+    32.7,
+    24.2,
+    18.6
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     236,
+     228,
+     206
+    ],
+    "RockB": [
+     58,
+     46,
+     40
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "salines"
+   ],
+   "notes": "Cotes de leviathan dressees hors du sable (arche de 15 studs)."
+  },
+  {
+   "nom": "crane_geant",
+   "categorie": "os",
+   "fichier": "crane_geant.glb",
+   "lod_fichier": "crane_geant_LOD1.glb",
+   "triangles": {
+    "total": 1341,
+    "Trim": 1081,
+    "RockB": 60,
+    "Sand": 80,
+    "Rock": 120
+   },
+   "triangles_lod1": {
+    "total": 379,
+    "Rock": 35,
+    "RockB": 18,
+    "Sand": 24,
+    "Trim": 302
+   },
+   "taille": [
+    37.8,
+    31.0,
+    24.9
+   ],
+   "couleurs_defaut": {
+    "Trim": [
+     236,
+     228,
+     206
+    ],
+    "RockB": [
+     58,
+     46,
+     40
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "salines",
+    "canyons_mesas"
+   ],
+   "notes": "Crane de bete geante a defenses, ensable."
+  },
+  {
+   "nom": "ruine_mur_sable",
+   "categorie": "ruine",
+   "fichier": "ruine_mur_sable.glb",
+   "lod_fichier": "ruine_mur_sable_LOD1.glb",
+   "triangles": {
+    "total": 1884,
+    "Rock": 780,
+    "RockB": 228,
+    "Sand": 240,
+    "Trim": 636
+   },
+   "triangles_lod1": {
+    "total": 513,
+    "Rock": 213,
+    "RockB": 62,
+    "Sand": 72,
+    "Trim": 166
+   },
+   "taille": [
+    36.3,
+    24.3,
+    8.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Trim": [
+     176,
+     152,
+     118
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Mur ecrete avec retour et porte, frise en relief, blocs tombes."
+  },
+  {
+   "nom": "ruine_colonnes_sable",
+   "categorie": "ruine",
+   "fichier": "ruine_colonnes_sable.glb",
+   "lod_fichier": "ruine_colonnes_sable_LOD1.glb",
+   "triangles": {
+    "total": 3956,
+    "Rock": 2448,
+    "RockB": 1112,
+    "Sand": 240,
+    "Trim": 156
+   },
+   "triangles_lod1": {
+    "total": 1182,
+    "Rock": 734,
+    "RockB": 333,
+    "Sand": 72,
+    "Trim": 43
+   },
+   "taille": [
+    47.0,
+    19.1,
+    19.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Trim": [
+     176,
+     152,
+     118
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Colonnade brisee, architrave, stylobate, tambours tombes."
+  },
+  {
+   "nom": "ruine_arche_sable",
+   "categorie": "ruine",
+   "fichier": "ruine_arche_sable.glb",
+   "lod_fichier": "ruine_arche_sable_LOD1.glb",
+   "triangles": {
+    "total": 1042,
+    "Rock": 512,
+    "RockB": 194,
+    "Sand": 240,
+    "Trim": 96
+   },
+   "triangles_lod1": {
+    "total": 302,
+    "Rock": 146,
+    "RockB": 58,
+    "Sand": 72,
+    "Trim": 26
+   },
+   "taille": [
+    34.6,
+    18.5,
+    18.7
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Trim": [
+     176,
+     152,
+     118
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Arche en voussoirs partiellement effondree."
+  },
+  {
+   "nom": "ruine_escalier_sable",
+   "categorie": "ruine",
+   "fichier": "ruine_escalier_sable.glb",
+   "lod_fichier": "ruine_escalier_sable_LOD1.glb",
+   "triangles": {
+    "total": 2488,
+    "Rock": 1068,
+    "RockB": 436,
+    "Sand": 240,
+    "Trim": 744
+   },
+   "triangles_lod1": {
+    "total": 711,
+    "Rock": 309,
+    "RockB": 129,
+    "Sand": 72,
+    "Trim": 201
+   },
+   "taille": [
+    24.1,
+    39.6,
+    11.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Trim": [
+     176,
+     152,
+     118
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Grand escalier a murs de cote, palier a colonnes, a demi enfoui."
+  },
+  {
+   "nom": "ruine_pylone_sable",
+   "categorie": "ruine",
+   "fichier": "ruine_pylone_sable.glb",
+   "lod_fichier": "ruine_pylone_sable_LOD1.glb",
+   "triangles": {
+    "total": 1168,
+    "Rock": 198,
+    "RockB": 238,
+    "Sand": 240,
+    "Trim": 492
+   },
+   "triangles_lod1": {
+    "total": 307,
+    "Rock": 44,
+    "RockB": 62,
+    "Sand": 72,
+    "Trim": 129
+   },
+   "taille": [
+    47.1,
+    26.6,
+    18.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Trim": [
+     176,
+     152,
+     118
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "canyons_mesas",
+    "savane"
+   ],
+   "notes": "Porte monumentale a deux tours en fruit, linteau et frise."
+  },
+  {
+   "nom": "dune_crete_longue",
+   "categorie": "dune",
+   "fichier": "dune_crete_longue.glb",
+   "lod_fichier": "dune_crete_longue_LOD1.glb",
+   "triangles": {
+    "total": 4880,
+    "Sand": 4638,
+    "RockB": 2,
+    "Rock": 240
+   },
+   "triangles_lod1": {
+    "total": 1462,
+    "Rock": 70,
+    "RockB": 2,
+    "Sand": 1390
+   },
+   "taille": [
+    64.0,
+    44.0,
+    12.8
+   ],
+   "couleurs_defaut": {
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "RockB": [
+     190,
+     158,
+     108
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Module de dune a crete sinueuse, rides, bords a 0 pour raccord."
+  },
+  {
+   "nom": "dune_barkhane",
+   "categorie": "dune",
+   "fichier": "dune_barkhane.glb",
+   "lod_fichier": "dune_barkhane_LOD1.glb",
+   "triangles": {
+    "total": 4724,
+    "Sand": 4636,
+    "RockB": 8,
+    "Rock": 80
+   },
+   "triangles_lod1": {
+    "total": 1416,
+    "Rock": 24,
+    "RockB": 2,
+    "Sand": 1390
+   },
+   "taille": [
+    60.0,
+    48.0,
+    12.0
+   ],
+   "couleurs_defaut": {
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "RockB": [
+     190,
+     158,
+     108
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Module de dune en croissant (barkhane)."
+  },
+  {
+   "nom": "dune_etoile",
+   "categorie": "dune",
+   "fichier": "dune_etoile.glb",
+   "lod_fichier": "dune_etoile_LOD1.glb",
+   "triangles": {
+    "total": 5000,
+    "Sand": 5000
+   },
+   "triangles_lod1": {
+    "total": 1499,
+    "Sand": 1499
+   },
+   "taille": [
+    60.0,
+    60.0,
+    12.7
+   ],
+   "couleurs_defaut": {
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Module de dune etoile a trois bras."
+  },
+  {
+   "nom": "dune_ondulee",
+   "categorie": "dune",
+   "fichier": "dune_ondulee.glb",
+   "lod_fichier": "dune_ondulee_LOD1.glb",
+   "triangles": {
+    "total": 4800,
+    "Sand": 4636,
+    "RockB": 4,
+    "Rock": 160
+   },
+   "triangles_lod1": {
+    "total": 1438,
+    "Rock": 48,
+    "RockB": 1,
+    "Sand": 1389
+   },
+   "taille": [
+    64.0,
+    44.0,
+    7.5
+   ],
+   "couleurs_defaut": {
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "RockB": [
+     190,
+     158,
+     108
+    ],
+    "Rock": [
+     198,
+     128,
+     80
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "plages_dunes_cotieres",
+    "desert_rocheux"
+   ],
+   "notes": "Module de sable ondule bas."
+  },
+  {
+   "nom": "arche_gres",
+   "categorie": "gres",
+   "fichier": "arche_gres.glb",
+   "lod_fichier": "arche_gres_LOD1.glb",
+   "triangles": {
+    "total": 1524,
+    "Rock": 866,
+    "RockB": 418,
+    "Sand": 240
+   },
+   "triangles_lod1": {
+    "total": 436,
+    "Rock": 247,
+    "RockB": 117,
+    "Sand": 72
+   },
+   "taille": [
+    48.6,
+    32.1,
+    25.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     198,
+     128,
+     80
+    ],
+    "RockB": [
+     156,
+     92,
+     58
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "savane"
+   ],
+   "notes": "Arche naturelle de gres a strates, piliers annexes, eboulis."
+  },
+  {
+   "nom": "falaise_troglodyte_a",
+   "categorie": "troglodyte",
+   "fichier": "falaise_troglodyte_a.glb",
+   "lod_fichier": "falaise_troglodyte_a_LOD1.glb",
+   "triangles": {
+    "total": 6072,
+    "Rock": 2254,
+    "RockB": 868,
+    "Sand": 400,
+    "Wood": 1764,
+    "Wall": 70,
+    "Trim": 716
+   },
+   "triangles_lod1": {
+    "total": 1710,
+    "Rock": 644,
+    "RockB": 250,
+    "Sand": 120,
+    "Trim": 196,
+    "Wall": 18,
+    "Wood": 482
+   },
+   "taille": [
+    50.6,
+    39.0,
+    33.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     198,
+     128,
+     80
+    ],
+    "RockB": [
+     156,
+     92,
+     58
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Wall": [
+     214,
+     176,
+     128
+    ],
+    "Trim": [
+     96,
+     78,
+     66
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "oasis"
+   ],
+   "notes": "Falaise habitee : portes, fenetres, enduit, balcon, echelle, auvent."
+  },
+  {
+   "nom": "falaise_troglodyte_b",
+   "categorie": "troglodyte",
+   "fichier": "falaise_troglodyte_b.glb",
+   "lod_fichier": "falaise_troglodyte_b_LOD1.glb",
+   "triangles": {
+    "total": 9320,
+    "Rock": 2738,
+    "RockB": 2294,
+    "Sand": 400,
+    "Wood": 3604,
+    "Wall": 264,
+    "Roof": 20
+   },
+   "triangles_lod1": {
+    "total": 2620,
+    "Rock": 792,
+    "RockB": 664,
+    "Roof": 6,
+    "Sand": 120,
+    "Wall": 66,
+    "Wood": 972
+   },
+   "taille": [
+    62.9,
+    52.3,
+    43.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     206,
+     138,
+     92
+    ],
+    "RockB": [
+     164,
+     98,
+     66
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Wall": [
+     226,
+     190,
+     140
+    ],
+    "Roof": [
+     196,
+     74,
+     58
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "oasis"
+   ],
+   "notes": "Grande falaise a trois niveaux, balcons, escalier taille, annexe en briques."
+  },
+  {
+   "nom": "pilier_troglodyte",
+   "categorie": "troglodyte",
+   "fichier": "pilier_troglodyte.glb",
+   "lod_fichier": "pilier_troglodyte_LOD1.glb",
+   "triangles": {
+    "total": 4720,
+    "Rock": 1952,
+    "RockB": 1350,
+    "Sand": 240,
+    "Wood": 932,
+    "Wall": 60,
+    "Trim": 186
+   },
+   "triangles_lod1": {
+    "total": 1291,
+    "Rock": 537,
+    "RockB": 357,
+    "Sand": 72,
+    "Trim": 51,
+    "Wall": 17,
+    "Wood": 257
+   },
+   "taille": [
+    31.3,
+    29.0,
+    38.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     198,
+     128,
+     80
+    ],
+    "RockB": [
+     156,
+     92,
+     58
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Wall": [
+     214,
+     176,
+     128
+    ],
+    "Trim": [
+     96,
+     78,
+     66
+    ]
+   },
+   "biomes": [
+    "canyons_mesas",
+    "desert_rocheux",
+    "oasis"
+   ],
+   "notes": "Pilier de gres creuse : portes, fenetres, escalier en colimacon, balcon."
+  },
+  {
+   "nom": "termitiere_cathedrale",
+   "categorie": "termitiere",
+   "fichier": "termitiere_cathedrale.glb",
+   "lod_fichier": "termitiere_cathedrale_LOD1.glb",
+   "triangles": {
+    "total": 3656,
+    "Rock": 1978,
+    "RockB": 1518,
+    "Sand": 160
+   },
+   "triangles_lod1": {
+    "total": 1079,
+    "Rock": 593,
+    "RockB": 438,
+    "Sand": 48
+   },
+   "taille": [
+    25.5,
+    23.9,
+    30.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     176,
+     112,
+     74
+    ],
+    "RockB": [
+     132,
+     80,
+     54
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "savane",
+    "desert_rocheux"
+   ],
+   "notes": "Termitiere cathedrale a six fleches, tunnels au pied."
+  },
+  {
+   "nom": "termitiere_amas",
+   "categorie": "termitiere",
+   "fichier": "termitiere_amas.glb",
+   "lod_fichier": "termitiere_amas_LOD1.glb",
+   "triangles": {
+    "total": 1234,
+    "Rock": 879,
+    "RockB": 115,
+    "Sand": 80,
+    "Moss": 160
+   },
+   "triangles_lod1": {
+    "total": 369,
+    "Moss": 48,
+    "Rock": 263,
+    "RockB": 34,
+    "Sand": 24
+   },
+   "taille": [
+    26.6,
+    21.4,
+    9.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     186,
+     126,
+     82
+    ],
+    "RockB": [
+     140,
+     88,
+     58
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Moss": [
+     150,
+     140,
+     84
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe"
+   ],
+   "notes": "Amas de petites termitieres et herbe seche (Moss)."
+  },
+  {
+   "nom": "kourgane_tertre",
+   "categorie": "tertre",
+   "fichier": "kourgane_tertre.glb",
+   "lod_fichier": "kourgane_tertre_LOD1.glb",
+   "triangles": {
+    "total": 2836,
+    "Moss": 556,
+    "Rock": 1015,
+    "RockB": 401,
+    "Sand": 120,
+    "Accent": 732,
+    "Wood": 12
+   },
+   "triangles_lod1": {
+    "total": 779,
+    "Accent": 201,
+    "Moss": 166,
+    "Rock": 271,
+    "RockB": 106,
+    "Sand": 34,
+    "Wood": 1
+   },
+   "taille": [
+    47.8,
+    53.6,
+    18.5
+   ],
+   "couleurs_defaut": {
+    "Moss": [
+     126,
+     138,
+     70
+    ],
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Sand": [
+     190,
+     158,
+     108
+    ],
+    "Accent": [
+     178,
+     62,
+     40
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Kourgane herbeux : bordure de blocs, cercle de menhirs, porche, mat a fanions."
+  },
+  {
+   "nom": "tertre_cairn",
+   "categorie": "tertre",
+   "fichier": "tertre_cairn.glb",
+   "lod_fichier": "tertre_cairn_LOD1.glb",
+   "triangles": {
+    "total": 2214,
+    "Rock": 1258,
+    "RockB": 568,
+    "Wood": 60,
+    "Trim": 216,
+    "Accent": 32,
+    "Sand": 80
+   },
+   "triangles_lod1": {
+    "total": 643,
+    "Accent": 9,
+    "Rock": 366,
+    "RockB": 165,
+    "Sand": 24,
+    "Trim": 64,
+    "Wood": 15
+   },
+   "taille": [
+    23.6,
+    23.7,
+    17.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     176,
+     150,
+     110
+    ],
+    "Accent": [
+     196,
+     52,
+     48
+    ],
+    "Sand": [
+     190,
+     158,
+     108
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "champ_bataille_ancien",
+    "desert_rocheux"
+   ],
+   "notes": "Cairn de pierres avec perche, cordons de fanions et menhir penche."
+  },
+  {
+   "nom": "pierres_dressees",
+   "categorie": "tertre",
+   "fichier": "pierres_dressees.glb",
+   "lod_fichier": "pierres_dressees_LOD1.glb",
+   "triangles": {
+    "total": 1400,
+    "Rock": 391,
+    "RockB": 257,
+    "Moss": 240,
+    "Accent": 432,
+    "Sand": 80
+   },
+   "triangles_lod1": {
+    "total": 401,
+    "Accent": 120,
+    "Moss": 72,
+    "Rock": 117,
+    "RockB": 68,
+    "Sand": 24
+   },
+   "taille": [
+    52.1,
+    26.3,
+    13.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Moss": [
+     130,
+     142,
+     74
+    ],
+    "Accent": [
+     180,
+     64,
+     42
+    ],
+    "Sand": [
+     190,
+     158,
+     108
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Alignement de menhirs peints a l'ocre, un tombe."
+  },
+  {
+   "nom": "yourte_nomade_a",
+   "categorie": "nomade",
+   "fichier": "yourte_nomade_a.glb",
+   "lod_fichier": "yourte_nomade_a_LOD1.glb",
+   "triangles": {
+    "total": 2030,
+    "Wall": 138,
+    "Roof": 172,
+    "Wood": 596,
+    "Trim": 1032,
+    "Accent": 24,
+    "Sand": 68
+   },
+   "triangles_lod1": {
+    "total": 555,
+    "Accent": 5,
+    "Roof": 51,
+    "Sand": 20,
+    "Trim": 288,
+    "Wall": 40,
+    "Wood": 151
+   },
+   "taille": [
+    17.8,
+    19.4,
+    6.6
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     232,
+     222,
+     196
+    ],
+    "Roof": [
+     228,
+     214,
+     184
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     150,
+     112,
+     74
+    ],
+    "Accent": [
+     176,
+     48,
+     44
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "desert_rocheux"
+   ],
+   "notes": "Yourte de feutre : toit conique, cordes, porte peinte, tapis, piquets."
+  },
+  {
+   "nom": "yourte_nomade_b",
+   "categorie": "nomade",
+   "fichier": "yourte_nomade_b.glb",
+   "lod_fichier": "yourte_nomade_b_LOD1.glb",
+   "triangles": {
+    "total": 3038,
+    "Wall": 198,
+    "Roof": 248,
+    "Wood": 800,
+    "Trim": 1260,
+    "Accent": 464,
+    "Sand": 68
+   },
+   "triangles_lod1": {
+    "total": 840,
+    "Accent": 127,
+    "Roof": 74,
+    "Sand": 20,
+    "Trim": 356,
+    "Wall": 59,
+    "Wood": 204
+   },
+   "taille": [
+    21.7,
+    23.9,
+    8.2
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     232,
+     222,
+     196
+    ],
+    "Roof": [
+     228,
+     214,
+     184
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     150,
+     112,
+     74
+    ],
+    "Accent": [
+     176,
+     48,
+     44
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane"
+   ],
+   "notes": "Grande yourte a auvent, frise peinte."
+  },
+  {
+   "nom": "tente_toile_a",
+   "categorie": "nomade",
+   "fichier": "tente_toile_a.glb",
+   "lod_fichier": "tente_toile_a_LOD1.glb",
+   "triangles": {
+    "total": 2074,
+    "Wall": 8,
+    "Roof": 404,
+    "Wood": 276,
+    "Trim": 1082,
+    "Accent": 244,
+    "Sand": 60
+   },
+   "triangles_lod1": {
+    "total": 609,
+    "Accent": 72,
+    "Roof": 121,
+    "Sand": 18,
+    "Trim": 324,
+    "Wall": 2,
+    "Wood": 72
+   },
+   "taille": [
+    24.0,
+    17.2,
+    7.7
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     232,
+     222,
+     196
+    ],
+    "Roof": [
+     228,
+     214,
+     184
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     150,
+     112,
+     74
+    ],
+    "Accent": [
+     176,
+     48,
+     44
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "desert_dunes",
+    "desert_rocheux",
+    "savane"
+   ],
+   "notes": "Tente a faitiere, rabats noues, piquets, tapis."
+  },
+  {
+   "nom": "tente_toile_b",
+   "categorie": "nomade",
+   "fichier": "tente_toile_b.glb",
+   "lod_fichier": "tente_toile_b_LOD1.glb",
+   "triangles": {
+    "total": 1736,
+    "Roof": 688,
+    "Wood": 204,
+    "Trim": 680,
+    "Accent": 96,
+    "Sand": 68
+   },
+   "triangles_lod1": {
+    "total": 487,
+    "Accent": 28,
+    "Roof": 206,
+    "Sand": 20,
+    "Trim": 180,
+    "Wood": 53
+   },
+   "taille": [
+    24.3,
+    24.4,
+    11.8
+   ],
+   "couleurs_defaut": {
+    "Roof": [
+     228,
+     214,
+     184
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     150,
+     112,
+     74
+    ],
+    "Accent": [
+     176,
+     48,
+     44
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "oasis",
+    "steppe"
+   ],
+   "notes": "Tente cloche a auvent releve, coussins, table basse."
+  },
+  {
+   "nom": "enclos_steppe",
+   "categorie": "steppe",
+   "fichier": "enclos_steppe.glb",
+   "lod_fichier": "enclos_steppe_LOD1.glb",
+   "triangles": {
+    "total": 2220,
+    "Wood": 1350,
+    "Trim": 180,
+    "Rock": 300,
+    "Sand": 200,
+    "Accent": 10,
+    "RockB": 180
+   },
+   "triangles_lod1": {
+    "total": 665,
+    "Accent": 3,
+    "Rock": 90,
+    "RockB": 54,
+    "Sand": 60,
+    "Trim": 54,
+    "Wood": 404
+   },
+   "taille": [
+    42.2,
+    27.4,
+    5.8
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     170,
+     140,
+     96
+    ],
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "Sand": [
+     190,
+     158,
+     108
+    ],
+    "Accent": [
+     186,
+     56,
+     44
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "champ_bataille_ancien"
+   ],
+   "notes": "Enclos de pieux et lisses avec portail et cairns d'angle."
+  },
+  {
+   "nom": "abreuvoir_steppe",
+   "categorie": "steppe",
+   "fichier": "abreuvoir_steppe.glb",
+   "lod_fichier": "abreuvoir_steppe_LOD1.glb",
+   "triangles": {
+    "total": 446,
+    "Wood": 138,
+    "Trim": 92,
+    "Rock": 40,
+    "RockB": 84,
+    "Sand": 80,
+    "Accent": 12
+   },
+   "triangles_lod1": {
+    "total": 117,
+    "Accent": 1,
+    "Rock": 12,
+    "RockB": 22,
+    "Sand": 24,
+    "Trim": 23,
+    "Wood": 35
+   },
+   "taille": [
+    20.0,
+    12.0,
+    2.9
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     74,
+     70,
+     72
+    ],
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Sand": [
+     190,
+     158,
+     108
+    ],
+    "Accent": [
+     66,
+     120,
+     150
+    ]
+   },
+   "biomes": [
+    "steppe",
+    "savane",
+    "champ_bataille_ancien",
+    "oasis"
+   ],
+   "notes": "Abreuvoir en planches cerclees de fer, seau, boue pietinee."
+  },
+  {
+   "nom": "puits_oasis",
+   "categorie": "oasis",
+   "fichier": "puits_oasis.glb",
+   "lod_fichier": "puits_oasis_LOD1.glb",
+   "triangles": {
+    "total": 2374,
+    "Rock": 1024,
+    "RockB": 424,
+    "Wood": 362,
+    "Trim": 68,
+    "Sand": 160,
+    "Accent": 336
+   },
+   "triangles_lod1": {
+    "total": 661,
+    "Accent": 94,
+    "Rock": 291,
+    "RockB": 118,
+    "Sand": 48,
+    "Trim": 20,
+    "Wood": 90
+   },
+   "taille": [
+    22.9,
+    24.3,
+    12.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     74,
+     70,
+     72
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Accent": [
+     56,
+     140,
+     160
+    ]
+   },
+   "biomes": [
+    "oasis",
+    "desert_dunes"
+   ],
+   "notes": "Puits de pierre a treuil, toit de planches, emmarchement circulaire."
+  },
+  {
+   "nom": "jardin_oasis_muret",
+   "categorie": "oasis",
+   "fichier": "jardin_oasis_muret.glb",
+   "lod_fichier": "jardin_oasis_muret_LOD1.glb",
+   "triangles": {
+    "total": 2208,
+    "Wall": 216,
+    "Rock": 348,
+    "Moss": 1280,
+    "Accent": 272,
+    "Sand": 80,
+    "Wood": 12
+   },
+   "triangles_lod1": {
+    "total": 629,
+    "Accent": 75,
+    "Moss": 371,
+    "Rock": 98,
+    "Sand": 24,
+    "Wall": 60,
+    "Wood": 1
+   },
+   "taille": [
+    28.0,
+    6.0,
+    6.9
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     214,
+     176,
+     128
+    ],
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "Moss": [
+     80,
+     142,
+     70
+    ],
+    "Accent": [
+     232,
+     116,
+     150
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Mur de briques de terre avec porte en arc, vigne, arbustes."
+  },
+  {
+   "nom": "jardin_oasis_canal",
+   "categorie": "oasis",
+   "fichier": "jardin_oasis_canal.glb",
+   "lod_fichier": "jardin_oasis_canal_LOD1.glb",
+   "triangles": {
+    "total": 2592,
+    "Rock": 576,
+    "RockB": 252,
+    "Moss": 584,
+    "Accent": 460,
+    "Sand": 552,
+    "Wood": 168
+   },
+   "triangles_lod1": {
+    "total": 740,
+    "Accent": 138,
+    "Moss": 175,
+    "Rock": 154,
+    "RockB": 62,
+    "Sand": 164,
+    "Wood": 47
+   },
+   "taille": [
+    30.4,
+    17.7,
+    4.3
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     110,
+     100,
+     84
+    ],
+    "Moss": [
+     80,
+     142,
+     70
+    ],
+    "Accent": [
+     232,
+     116,
+     150
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Canal d'irrigation a vanne et pont, planches cultivees."
+  },
+  {
+   "nom": "jardin_oasis_parterre",
+   "categorie": "oasis",
+   "fichier": "jardin_oasis_parterre.glb",
+   "lod_fichier": "jardin_oasis_parterre_LOD1.glb",
+   "triangles": {
+    "total": 2504,
+    "Wall": 360,
+    "Rock": 552,
+    "Moss": 760,
+    "Accent": 240,
+    "Sand": 472,
+    "Wood": 120
+   },
+   "triangles_lod1": {
+    "total": 701,
+    "Accent": 72,
+    "Moss": 202,
+    "Rock": 152,
+    "Sand": 140,
+    "Wall": 101,
+    "Wood": 34
+   },
+   "taille": [
+    20.7,
+    21.8,
+    5.7
+   ],
+   "couleurs_defaut": {
+    "Wall": [
+     214,
+     176,
+     128
+    ],
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "Moss": [
+     80,
+     142,
+     70
+    ],
+    "Accent": [
+     232,
+     116,
+     150
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ],
+    "Wood": [
+     122,
+     84,
+     54
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Jardin clos en quatre carres, bassin central, treille."
+  },
+  {
+   "nom": "carcasse_chariot_a",
+   "categorie": "epave",
+   "fichier": "carcasse_chariot_a.glb",
+   "lod_fichier": "carcasse_chariot_a_LOD1.glb",
+   "triangles": {
+    "total": 2716,
+    "Wood": 1728,
+    "Trim": 716,
+    "Roof": 12,
+    "Accent": 20,
+    "Sand": 240
+   },
+   "triangles_lod1": {
+    "total": 756,
+    "Accent": 6,
+    "Roof": 3,
+    "Sand": 72,
+    "Trim": 214,
+    "Wood": 461
+   },
+   "taille": [
+    24.0,
+    20.2,
+    11.2
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     74,
+     70,
+     72
+    ],
+    "Roof": [
+     228,
+     214,
+     184
+    ],
+    "Accent": [
+     170,
+     44,
+     40
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "steppe",
+    "salines",
+    "savane"
+   ],
+   "notes": "Chariot incline, roue arrachee, cerceaux et toile en lambeaux."
+  },
+  {
+   "nom": "carcasse_chariot_b",
+   "categorie": "epave",
+   "fichier": "carcasse_chariot_b.glb",
+   "lod_fichier": "carcasse_chariot_b_LOD1.glb",
+   "triangles": {
+    "total": 2460,
+    "Wood": 1472,
+    "Trim": 696,
+    "Roof": 52,
+    "Accent": 80,
+    "Sand": 160
+   },
+   "triangles_lod1": {
+    "total": 688,
+    "Accent": 24,
+    "Roof": 13,
+    "Sand": 48,
+    "Trim": 208,
+    "Wood": 395
+   },
+   "taille": [
+    22.7,
+    25.6,
+    13.0
+   ],
+   "couleurs_defaut": {
+    "Wood": [
+     122,
+     84,
+     54
+    ],
+    "Trim": [
+     74,
+     70,
+     72
+    ],
+    "Roof": [
+     228,
+     214,
+     184
+    ],
+    "Accent": [
+     170,
+     44,
+     40
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "steppe",
+    "salines",
+    "savane"
+   ],
+   "notes": "Chariot renverse et cargaison eparpillee."
+  },
+  {
+   "nom": "obelisque_balise",
+   "categorie": "repere",
+   "fichier": "obelisque_balise.glb",
+   "lod_fichier": "obelisque_balise_LOD1.glb",
+   "triangles": {
+    "total": 1786,
+    "Rock": 144,
+    "RockB": 212,
+    "Trim": 1264,
+    "Accent": 6,
+    "Sand": 160
+   },
+   "triangles_lod1": {
+    "total": 493,
+    "Accent": 1,
+    "Rock": 37,
+    "RockB": 62,
+    "Sand": 48,
+    "Trim": 345
+   },
+   "taille": [
+    17.3,
+    17.2,
+    41.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Trim": [
+     84,
+     70,
+     58
+    ],
+    "Accent": [
+     216,
+     168,
+     62
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "savane",
+    "canyons_mesas"
+   ],
+   "notes": "Obelisque-balise de 34 studs, glyphes, pyramidion dore."
+  },
+  {
+   "nom": "obelisque_brise",
+   "categorie": "repere",
+   "fichier": "obelisque_brise.glb",
+   "lod_fichier": "obelisque_brise_LOD1.glb",
+   "triangles": {
+    "total": 1394,
+    "Rock": 274,
+    "RockB": 170,
+    "Trim": 784,
+    "Accent": 6,
+    "Sand": 160
+   },
+   "triangles_lod1": {
+    "total": 384,
+    "Accent": 1,
+    "Rock": 73,
+    "RockB": 48,
+    "Sand": 48,
+    "Trim": 214
+   },
+   "taille": [
+    33.2,
+    30.5,
+    17.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     190,
+     176,
+     150
+    ],
+    "RockB": [
+     150,
+     136,
+     112
+    ],
+    "Trim": [
+     84,
+     70,
+     58
+    ],
+    "Accent": [
+     216,
+     168,
+     62
+    ],
+    "Sand": [
+     226,
+     200,
+     146
+    ]
+   },
+   "biomes": [
+    "desert_dunes",
+    "desert_rocheux",
+    "salines",
+    "savane"
+   ],
+   "notes": "Obelisque brise, troncon tombe."
+  },
+  {
+   "nom": "croute_sel_a",
+   "categorie": "sel",
+   "fichier": "croute_sel_a.glb",
+   "lod_fichier": "croute_sel_a_LOD1.glb",
+   "triangles": {
+    "total": 1203,
+    "Rock": 171,
+    "RockB": 1020,
+    "Sand": 12
+   },
+   "triangles_lod1": {
+    "total": 358,
+    "Rock": 51,
+    "RockB": 306,
+    "Sand": 1
+   },
+   "taille": [
+    44.0,
+    36.0,
+    1.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     238,
+     236,
+     226
+    ],
+    "RockB": [
+     196,
+     190,
+     176
+    ],
+    "Sand": [
+     134,
+     112,
+     90
+    ]
+   },
+   "biomes": [
+    "salines"
+   ],
+   "notes": "Croute de sel en grandes plaques craquelees."
+  },
+  {
+   "nom": "croute_sel_b",
+   "categorie": "sel",
+   "fichier": "croute_sel_b.glb",
+   "lod_fichier": "croute_sel_b_LOD1.glb",
+   "triangles": {
+    "total": 5963,
+    "Rock": 1907,
+    "RockB": 4044,
+    "Sand": 12
+   },
+   "triangles_lod1": {
+    "total": 1632,
+    "Rock": 418,
+    "RockB": 1213,
+    "Sand": 1
+   },
+   "taille": [
+    44.0,
+    36.0,
+    2.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     238,
+     236,
+     226
+    ],
+    "RockB": [
+     196,
+     190,
+     176
+    ],
+    "Sand": [
+     134,
+     112,
+     90
+    ]
+   },
+   "biomes": [
+    "salines"
+   ],
+   "notes": "Croute de sel en petites plaques relevees, cristaux."
+  }
+ ]
+}

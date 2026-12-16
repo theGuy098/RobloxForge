@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CompeyDev/setup-rokit@v0.1.2
+      - name: Dépendances Wally
+        run: wally install
+      - name: Format (StyLua)
+        run: stylua --check src tests
+      - name: Lint (Selene)
+        run: |
+          selene generate-roblox-std
+          selene src tests
+      - name: Typage strict (luau-lsp)
+        run: |
+          mkdir -p tools/luau
+          curl -sSL -o tools/luau/globalTypes.d.luau https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau
+          rojo sourcemap default.project.json -o sourcemap.json
+          luau-lsp analyze --definitions=tools/luau/globalTypes.d.luau --sourcemap=sourcemap.json --base-luaurc=.luaurc src
+      - name: Tests de logique pure (Lune)
+        run: lune run tools/lune/run_tests
+      - name: Build Rojo
+        run: rojo build default.project.json -o build.rbxl
+  simulations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy matplotlib
+      - name: Simulations Monte Carlo (taux, XP, stats)
+        run: python simulations/run_all.py

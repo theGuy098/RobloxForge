@@ -1,0 +1,1262 @@
+{
+ "version": 1,
+ "domaine": "buissons_a",
+ "unite": "1 unité = 1 stud, pied en z=0 (Blender, Z haut ; GLB Y haut)",
+ "budget": {
+  "modele": 1500,
+  "lod1": 450
+ },
+ "modeles": [
+  {
+   "nom": "Buisson_noisetier_01",
+   "fichier": "Buisson_noisetier_01.glb",
+   "lod_fichier": "Buisson_noisetier_01_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 540,
+    "Foliage_A": 348,
+    "Foliage_B": 576,
+    "Accent": 28
+   },
+   "taille": [
+    6.8,
+    6.8,
+    8.14
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     104,
+     78,
+     54
+    ],
+    "Foliage_A": [
+     44,
+     92,
+     34
+    ],
+    "Foliage_B": [
+     96,
+     144,
+     48
+    ],
+    "Accent": [
+     206,
+     190,
+     110
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Plusieurs tiges arquées, grandes feuilles dentées, chatons jaunes en Accent.",
+   "pied_z": -0.21,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 159,
+    "Foliage_A": 76,
+    "Foliage_B": 200,
+    "Accent": 10
+   }
+  },
+  {
+   "nom": "Buisson_noisetier_02",
+   "fichier": "Buisson_noisetier_02.glb",
+   "lod_fichier": "Buisson_noisetier_02_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 540,
+    "Foliage_A": 318,
+    "Foliage_B": 606,
+    "Accent": 28
+   },
+   "taille": [
+    8.1,
+    7.67,
+    8.06
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     118,
+     92,
+     68
+    ],
+    "Foliage_A": [
+     58,
+     106,
+     48
+    ],
+    "Foliage_B": [
+     110,
+     158,
+     62
+    ],
+    "Accent": [
+     206,
+     190,
+     110
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Plusieurs tiges arquées, grandes feuilles dentées, chatons jaunes en Accent.",
+   "pied_z": -0.2,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 159,
+    "Foliage_A": 92,
+    "Foliage_B": 184,
+    "Accent": 10
+   }
+  },
+  {
+   "nom": "Buisson_noisetier_03",
+   "fichier": "Buisson_noisetier_03.glb",
+   "lod_fichier": "Buisson_noisetier_03_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 540,
+    "Foliage_A": 306,
+    "Foliage_B": 618,
+    "Accent": 28
+   },
+   "taille": [
+    7.23,
+    6.48,
+    7.54
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     116,
+     90,
+     66
+    ],
+    "Foliage_A": [
+     56,
+     104,
+     46
+    ],
+    "Foliage_B": [
+     108,
+     156,
+     60
+    ],
+    "Accent": [
+     206,
+     190,
+     110
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Plusieurs tiges arquées, grandes feuilles dentées, chatons jaunes en Accent.",
+   "pied_z": -0.23,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 159,
+    "Foliage_A": 68,
+    "Foliage_B": 208,
+    "Accent": 10
+   }
+  },
+  {
+   "nom": "Buisson_buis_01",
+   "fichier": "Buisson_buis_01.glb",
+   "lod_fichier": "Buisson_buis_01_LOD1.glb",
+   "triangles": {
+    "total": 1496,
+    "Trunk": 540,
+    "Foliage_A": 248,
+    "Foliage_B": 708
+   },
+   "taille": [
+    3.73,
+    3.98,
+    2.53
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     98,
+     76,
+     52
+    ],
+    "Foliage_A": [
+     24,
+     74,
+     42
+    ],
+    "Foliage_B": [
+     60,
+     124,
+     56
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "falaises_calcaires"
+   ],
+   "notes": "Buis taillé en dôme (rameaux et feuilles ramenés sur l'ellipsoïde), petites feuilles opposées.",
+   "pied_z": -0.2,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 198,
+    "Foliage_A": 72,
+    "Foliage_B": 176
+   }
+  },
+  {
+   "nom": "Buisson_buis_02",
+   "fichier": "Buisson_buis_02.glb",
+   "lod_fichier": "Buisson_buis_02_LOD1.glb",
+   "triangles": {
+    "total": 1496,
+    "Trunk": 540,
+    "Foliage_A": 328,
+    "Foliage_B": 628
+   },
+   "taille": [
+    3.74,
+    3.06,
+    2.58
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     107,
+     85,
+     61
+    ],
+    "Foliage_A": [
+     33,
+     83,
+     51
+    ],
+    "Foliage_B": [
+     69,
+     133,
+     65
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "falaises_calcaires"
+   ],
+   "notes": "Buis taillé en dôme (rameaux et feuilles ramenés sur l'ellipsoïde), petites feuilles opposées.",
+   "pied_z": -0.21,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 198,
+    "Foliage_A": 72,
+    "Foliage_B": 176
+   }
+  },
+  {
+   "nom": "Buisson_buis_03",
+   "fichier": "Buisson_buis_03.glb",
+   "lod_fichier": "Buisson_buis_03_LOD1.glb",
+   "triangles": {
+    "total": 1496,
+    "Trunk": 540,
+    "Foliage_A": 332,
+    "Foliage_B": 624
+   },
+   "taille": [
+    4.26,
+    3.64,
+    2.46
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     111,
+     89,
+     65
+    ],
+    "Foliage_A": [
+     37,
+     87,
+     55
+    ],
+    "Foliage_B": [
+     73,
+     137,
+     69
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "falaises_calcaires"
+   ],
+   "notes": "Buis taillé en dôme (rameaux et feuilles ramenés sur l'ellipsoïde), petites feuilles opposées.",
+   "pied_z": -0.21,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 198,
+    "Foliage_A": 74,
+    "Foliage_B": 174
+   }
+  },
+  {
+   "nom": "Buisson_houx_01",
+   "fichier": "Buisson_houx_01.glb",
+   "lod_fichier": "Buisson_houx_01_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 504,
+    "Foliage_A": 264,
+    "Foliage_B": 660,
+    "Accent": 64
+   },
+   "taille": [
+    6.48,
+    5.33,
+    5.67
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     100,
+     84,
+     68
+    ],
+    "Foliage_A": [
+     24,
+     74,
+     42
+    ],
+    "Foliage_B": [
+     54,
+     120,
+     58
+    ],
+    "Accent": [
+     212,
+     40,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "lande_bruyere",
+    "bocage_agricole"
+   ],
+   "notes": "Feuilles à pointes (houx), baies rouges en Accent.",
+   "pied_z": -0.22,
+   "triangles_lod1": {
+    "total": 444,
+    "Trunk": 144,
+    "Foliage_A": 88,
+    "Foliage_B": 188,
+    "Accent": 24
+   }
+  },
+  {
+   "nom": "Buisson_houx_02",
+   "fichier": "Buisson_houx_02.glb",
+   "lod_fichier": "Buisson_houx_02_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 504,
+    "Foliage_A": 300,
+    "Foliage_B": 624,
+    "Accent": 64
+   },
+   "taille": [
+    4.91,
+    5.44,
+    5.61
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     74,
+     58
+    ],
+    "Foliage_A": [
+     14,
+     64,
+     32
+    ],
+    "Foliage_B": [
+     44,
+     110,
+     48
+    ],
+    "Accent": [
+     212,
+     40,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "lande_bruyere",
+    "bocage_agricole"
+   ],
+   "notes": "Feuilles à pointes (houx), baies rouges en Accent.",
+   "pied_z": -0.22,
+   "triangles_lod1": {
+    "total": 443,
+    "Trunk": 159,
+    "Foliage_A": 52,
+    "Foliage_B": 208,
+    "Accent": 24
+   }
+  },
+  {
+   "nom": "Buisson_houx_03",
+   "fichier": "Buisson_houx_03.glb",
+   "lod_fichier": "Buisson_houx_03_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 504,
+    "Foliage_A": 324,
+    "Foliage_B": 600,
+    "Accent": 64
+   },
+   "taille": [
+    4.5,
+    4.8,
+    5.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     90,
+     74,
+     58
+    ],
+    "Foliage_A": [
+     14,
+     64,
+     32
+    ],
+    "Foliage_B": [
+     44,
+     110,
+     48
+    ],
+    "Accent": [
+     212,
+     40,
+     44
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "lande_bruyere",
+    "bocage_agricole"
+   ],
+   "notes": "Feuilles à pointes (houx), baies rouges en Accent.",
+   "pied_z": -0.19,
+   "triangles_lod1": {
+    "total": 444,
+    "Trunk": 144,
+    "Foliage_A": 56,
+    "Foliage_B": 220,
+    "Accent": 24
+   }
+  },
+  {
+   "nom": "Buisson_rosier_sauvage_01",
+   "fichier": "Buisson_rosier_sauvage_01.glb",
+   "lod_fichier": "Buisson_rosier_sauvage_01_LOD1.glb",
+   "triangles": {
+    "total": 1495,
+    "Trunk": 639,
+    "Foliage_A": 210,
+    "Foliage_B": 576,
+    "Accent": 70
+   },
+   "taille": [
+    6.82,
+    6.34,
+    4.82
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     113,
+     73,
+     61
+    ],
+    "Foliage_A": [
+     49,
+     103,
+     53
+    ],
+    "Foliage_B": [
+     95,
+     153,
+     67
+    ],
+    "Accent": [
+     238,
+     130,
+     170
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Cannes arquées épineuses, feuilles composées à 5 folioles, fleurs roses en Accent.",
+   "pied_z": -0.2,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 225,
+    "Foliage_A": 74,
+    "Foliage_B": 122,
+    "Accent": 25
+   }
+  },
+  {
+   "nom": "Buisson_rosier_sauvage_02",
+   "fichier": "Buisson_rosier_sauvage_02.glb",
+   "lod_fichier": "Buisson_rosier_sauvage_02_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 594,
+    "Foliage_A": 234,
+    "Foliage_B": 594,
+    "Accent": 70
+   },
+   "taille": [
+    6.67,
+    6.47,
+    5.12
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     118,
+     78,
+     66
+    ],
+    "Foliage_A": [
+     54,
+     108,
+     58
+    ],
+    "Foliage_B": [
+     100,
+     158,
+     72
+    ],
+    "Accent": [
+     238,
+     130,
+     170
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Cannes arquées épineuses, feuilles composées à 5 folioles, fleurs roses en Accent.",
+   "pied_z": -0.2,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 213,
+    "Foliage_A": 58,
+    "Foliage_B": 150,
+    "Accent": 25
+   }
+  },
+  {
+   "nom": "Buisson_rosier_sauvage_03",
+   "fichier": "Buisson_rosier_sauvage_03.glb",
+   "lod_fichier": "Buisson_rosier_sauvage_03_LOD1.glb",
+   "triangles": {
+    "total": 1494,
+    "Trunk": 548,
+    "Foliage_A": 300,
+    "Foliage_B": 576,
+    "Accent": 70
+   },
+   "taille": [
+    6.1,
+    6.77,
+    4.23
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     105,
+     65,
+     53
+    ],
+    "Foliage_A": [
+     41,
+     95,
+     45
+    ],
+    "Foliage_B": [
+     87,
+     145,
+     59
+    ],
+    "Accent": [
+     238,
+     130,
+     170
+    ]
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Cannes arquées épineuses, feuilles composées à 5 folioles, fleurs roses en Accent.",
+   "pied_z": -0.2,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 204,
+    "Foliage_A": 58,
+    "Foliage_B": 158,
+    "Accent": 25
+   }
+  },
+  {
+   "nom": "Buisson_genet_01",
+   "fichier": "Buisson_genet_01.glb",
+   "lod_fichier": "Buisson_genet_01_LOD1.glb",
+   "triangles": {
+    "total": 1496,
+    "Trunk": 528,
+    "Foliage_A": 318,
+    "Foliage_B": 530,
+    "Accent": 120
+   },
+   "taille": [
+    4.16,
+    4.49,
+    4.15
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     84,
+     122,
+     48
+    ],
+    "Foliage_A": [
+     58,
+     104,
+     40
+    ],
+    "Foliage_B": [
+     108,
+     160,
+     58
+    ],
+    "Accent": [
+     250,
+     214,
+     40
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "prairie_vallonnee",
+    "falaises_calcaires"
+   ],
+   "notes": "Tiges vertes fines en gerbe (Trunk vert), feuilles aiguilles, fleurs jaunes.",
+   "pied_z": -0.17,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 255,
+    "Foliage_A": 42,
+    "Foliage_B": 106,
+    "Accent": 42
+   }
+  },
+  {
+   "nom": "Buisson_genet_02",
+   "fichier": "Buisson_genet_02.glb",
+   "lod_fichier": "Buisson_genet_02_LOD1.glb",
+   "triangles": {
+    "total": 1495,
+    "Trunk": 555,
+    "Foliage_A": 310,
+    "Foliage_B": 510,
+    "Accent": 120
+   },
+   "taille": [
+    4.55,
+    5.47,
+    4.37
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     99,
+     137,
+     63
+    ],
+    "Foliage_A": [
+     73,
+     119,
+     55
+    ],
+    "Foliage_B": [
+     123,
+     175,
+     73
+    ],
+    "Accent": [
+     250,
+     214,
+     40
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "prairie_vallonnee",
+    "falaises_calcaires"
+   ],
+   "notes": "Tiges vertes fines en gerbe (Trunk vert), feuilles aiguilles, fleurs jaunes.",
+   "pied_z": -0.18,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 270,
+    "Foliage_A": 50,
+    "Foliage_B": 84,
+    "Accent": 42
+   }
+  },
+  {
+   "nom": "Buisson_genet_03",
+   "fichier": "Buisson_genet_03.glb",
+   "lod_fichier": "Buisson_genet_03_LOD1.glb",
+   "triangles": {
+    "total": 1496,
+    "Trunk": 528,
+    "Foliage_A": 330,
+    "Foliage_B": 518,
+    "Accent": 120
+   },
+   "taille": [
+    4.86,
+    4.02,
+    5.04
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     92,
+     130,
+     56
+    ],
+    "Foliage_A": [
+     66,
+     112,
+     48
+    ],
+    "Foliage_B": [
+     116,
+     168,
+     66
+    ],
+    "Accent": [
+     250,
+     214,
+     40
+    ]
+   },
+   "biomes": [
+    "lande_bruyere",
+    "prairie_vallonnee",
+    "falaises_calcaires"
+   ],
+   "notes": "Tiges vertes fines en gerbe (Trunk vert), feuilles aiguilles, fleurs jaunes.",
+   "pied_z": -0.18,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 255,
+    "Foliage_A": 72,
+    "Foliage_B": 76,
+    "Accent": 42
+   }
+  },
+  {
+   "nom": "Buisson_framboisier_01",
+   "fichier": "Buisson_framboisier_01.glb",
+   "lod_fichier": "Buisson_framboisier_01_LOD1.glb",
+   "triangles": {
+    "total": 1495,
+    "Trunk": 507,
+    "Foliage_A": 228,
+    "Foliage_B": 696,
+    "Accent": 64
+   },
+   "taille": [
+    6.7,
+    5.84,
+    7.05
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     122,
+     92,
+     68
+    ],
+    "Foliage_A": [
+     54,
+     106,
+     48
+    ],
+    "Foliage_B": [
+     108,
+     158,
+     64
+    ],
+    "Accent": [
+     200,
+     34,
+     64
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "marais_tempere",
+    "bocage_agricole"
+   ],
+   "notes": "Cannes dressées épineuses, feuilles à 3 folioles, framboises en Accent.",
+   "pied_z": -0.17,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 189,
+    "Foliage_A": 60,
+    "Foliage_B": 172,
+    "Accent": 24
+   }
+  },
+  {
+   "nom": "Buisson_framboisier_02",
+   "fichier": "Buisson_framboisier_02.glb",
+   "lod_fichier": "Buisson_framboisier_02_LOD1.glb",
+   "triangles": {
+    "total": 1493,
+    "Trunk": 505,
+    "Foliage_A": 258,
+    "Foliage_B": 666,
+    "Accent": 64
+   },
+   "taille": [
+    5.7,
+    7.83,
+    6.63
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     122,
+     92,
+     68
+    ],
+    "Foliage_A": [
+     54,
+     106,
+     48
+    ],
+    "Foliage_B": [
+     108,
+     158,
+     64
+    ],
+    "Accent": [
+     200,
+     34,
+     64
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "marais_tempere",
+    "bocage_agricole"
+   ],
+   "notes": "Cannes dressées épineuses, feuilles à 3 folioles, framboises en Accent.",
+   "pied_z": -0.18,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 195,
+    "Foliage_A": 48,
+    "Foliage_B": 178,
+    "Accent": 24
+   }
+  },
+  {
+   "nom": "Buisson_framboisier_03",
+   "fichier": "Buisson_framboisier_03.glb",
+   "lod_fichier": "Buisson_framboisier_03_LOD1.glb",
+   "triangles": {
+    "total": 1493,
+    "Trunk": 511,
+    "Foliage_A": 330,
+    "Foliage_B": 588,
+    "Accent": 64
+   },
+   "taille": [
+    5.31,
+    5.41,
+    5.59
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     82,
+     58
+    ],
+    "Foliage_A": [
+     44,
+     96,
+     38
+    ],
+    "Foliage_B": [
+     98,
+     148,
+     54
+    ],
+    "Accent": [
+     200,
+     34,
+     64
+    ]
+   },
+   "biomes": [
+    "foret_feuillus",
+    "marais_tempere",
+    "bocage_agricole"
+   ],
+   "notes": "Cannes dressées épineuses, feuilles à 3 folioles, framboises en Accent.",
+   "pied_z": -0.19,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 186,
+    "Foliage_A": 82,
+    "Foliage_B": 154,
+    "Accent": 24
+   }
+  },
+  {
+   "nom": "Buisson_lilas_01",
+   "fichier": "Buisson_lilas_01.glb",
+   "lod_fichier": "Buisson_lilas_01_LOD1.glb",
+   "triangles": {
+    "total": 1496,
+    "Trunk": 504,
+    "Foliage_A": 216,
+    "Foliage_B": 680,
+    "Accent": 96
+   },
+   "taille": [
+    6.72,
+    7.55,
+    8.43
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     105,
+     87,
+     69
+    ],
+    "Foliage_A": [
+     41,
+     91,
+     47
+    ],
+    "Foliage_B": [
+     91,
+     143,
+     65
+    ],
+    "Accent": [
+     176,
+     130,
+     206
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "vallee_fluviale",
+    "prairie_vallonnee"
+   ],
+   "notes": "Feuilles en coeur opposées, grappes violettes (Accent) en bout de rameaux.",
+   "pied_z": -0.2,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 165,
+    "Foliage_A": 58,
+    "Foliage_B": 186,
+    "Accent": 36
+   }
+  },
+  {
+   "nom": "Buisson_lilas_02",
+   "fichier": "Buisson_lilas_02.glb",
+   "lod_fichier": "Buisson_lilas_02_LOD1.glb",
+   "triangles": {
+    "total": 1496,
+    "Trunk": 504,
+    "Foliage_A": 248,
+    "Foliage_B": 648,
+    "Accent": 96
+   },
+   "taille": [
+    7.18,
+    6.33,
+    8.4
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     107,
+     89,
+     71
+    ],
+    "Foliage_A": [
+     43,
+     93,
+     49
+    ],
+    "Foliage_B": [
+     93,
+     145,
+     67
+    ],
+    "Accent": [
+     176,
+     130,
+     206
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "vallee_fluviale",
+    "prairie_vallonnee"
+   ],
+   "notes": "Feuilles en coeur opposées, grappes violettes (Accent) en bout de rameaux.",
+   "pied_z": -0.21,
+   "triangles_lod1": {
+    "total": 446,
+    "Trunk": 174,
+    "Foliage_A": 60,
+    "Foliage_B": 176,
+    "Accent": 36
+   }
+  },
+  {
+   "nom": "Buisson_lilas_03",
+   "fichier": "Buisson_lilas_03.glb",
+   "lod_fichier": "Buisson_lilas_03_LOD1.glb",
+   "triangles": {
+    "total": 1494,
+    "Trunk": 510,
+    "Foliage_A": 260,
+    "Foliage_B": 628,
+    "Accent": 96
+   },
+   "taille": [
+    7.29,
+    7.22,
+    7.76
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     117,
+     99,
+     81
+    ],
+    "Foliage_A": [
+     53,
+     103,
+     59
+    ],
+    "Foliage_B": [
+     103,
+     155,
+     77
+    ],
+    "Accent": [
+     176,
+     130,
+     206
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "vallee_fluviale",
+    "prairie_vallonnee"
+   ],
+   "notes": "Feuilles en coeur opposées, grappes violettes (Accent) en bout de rameaux.",
+   "pied_z": -0.21,
+   "triangles_lod1": {
+    "total": 445,
+    "Trunk": 165,
+    "Foliage_A": 60,
+    "Foliage_B": 184,
+    "Accent": 36
+   }
+  },
+  {
+   "nom": "Buisson_aubepine_01",
+   "fichier": "Buisson_aubepine_01.glb",
+   "lod_fichier": "Buisson_aubepine_01_LOD1.glb",
+   "triangles": {
+    "total": 1494,
+    "Trunk": 510,
+    "Foliage_A": 216,
+    "Foliage_B": 678,
+    "Accent": 90
+   },
+   "taille": [
+    7.74,
+    6.61,
+    4.84
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     87,
+     67,
+     53
+    ],
+    "Foliage_A": [
+     35,
+     83,
+     35
+    ],
+    "Foliage_B": [
+     85,
+     135,
+     47
+    ],
+    "Accent": [
+     250,
+     246,
+     236
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "lande_bruyere"
+   ],
+   "notes": "Rameaux tortueux épineux, feuilles lobées, fleurs blanches en Accent.",
+   "pied_z": -0.25,
+   "triangles_lod1": {
+    "total": 443,
+    "Trunk": 144,
+    "Foliage_A": 68,
+    "Foliage_B": 196,
+    "Accent": 35
+   }
+  },
+  {
+   "nom": "Buisson_aubepine_02",
+   "fichier": "Buisson_aubepine_02.glb",
+   "lod_fichier": "Buisson_aubepine_02_LOD1.glb",
+   "triangles": {
+    "total": 1492,
+    "Trunk": 532,
+    "Foliage_A": 210,
+    "Foliage_B": 660,
+    "Accent": 90
+   },
+   "taille": [
+    3.96,
+    5.35,
+    5.55
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     97,
+     77,
+     63
+    ],
+    "Foliage_A": [
+     45,
+     93,
+     45
+    ],
+    "Foliage_B": [
+     95,
+     145,
+     57
+    ],
+    "Accent": [
+     250,
+     246,
+     236
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "lande_bruyere"
+   ],
+   "notes": "Rameaux tortueux épineux, feuilles lobées, fleurs blanches en Accent.",
+   "pied_z": -0.26,
+   "triangles_lod1": {
+    "total": 443,
+    "Trunk": 144,
+    "Foliage_A": 68,
+    "Foliage_B": 196,
+    "Accent": 35
+   }
+  },
+  {
+   "nom": "Buisson_aubepine_03",
+   "fichier": "Buisson_aubepine_03.glb",
+   "lod_fichier": "Buisson_aubepine_03_LOD1.glb",
+   "triangles": {
+    "total": 1491,
+    "Trunk": 531,
+    "Foliage_A": 192,
+    "Foliage_B": 678,
+    "Accent": 90
+   },
+   "taille": [
+    6.98,
+    6.1,
+    5.84
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     91,
+     71,
+     57
+    ],
+    "Foliage_A": [
+     39,
+     87,
+     39
+    ],
+    "Foliage_B": [
+     89,
+     139,
+     51
+    ],
+    "Accent": [
+     250,
+     246,
+     236
+    ]
+   },
+   "biomes": [
+    "bocage_agricole",
+    "prairie_vallonnee",
+    "lande_bruyere"
+   ],
+   "notes": "Rameaux tortueux épineux, feuilles lobées, fleurs blanches en Accent.",
+   "pied_z": -0.21,
+   "triangles_lod1": {
+    "total": 443,
+    "Trunk": 144,
+    "Foliage_A": 76,
+    "Foliage_B": 188,
+    "Accent": 35
+   }
+  }
+ ]
+}
