@@ -16,6 +16,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
 local ContinentData = require(Shared.data.ContinentData)
 local SfxData = require(Shared.data.SfxData)
+local SfxCustom = require(Shared.data.SfxCustom)
 local SkillData = require(Shared.data.SkillData)
 local RemoteClient = require(script.Parent.RemoteClient)
 local State = require(script.Parent.State)
@@ -51,7 +52,7 @@ end
 local function audioPlayer(soundKey: string): AudioPlayer
 	local audio = Instance.new("AudioPlayer")
 	audio.Name = soundKey
-	audio.Asset = SfxData.sounds[soundKey].asset
+	audio.Asset = (SfxData.sounds[soundKey] or SfxCustom.sounds[soundKey]).asset
 	return audio
 end
 
@@ -132,6 +133,21 @@ local function play(cue: SfxData.Cue?, position: Vector3?, own: boolean)
 			playNow(part, position, own, 1)
 		end
 	end
+end
+
+-- Son synthétisé propre à un coup (data/SfxCustom.lua) ; sans envoi Roblox il n'existe pas et rien ne
+-- joue : le son historique de la phase reste alors en place. `volume` : 0 à 1.
+function SfxController.custom(
+	name: string,
+	position: Vector3?,
+	own: boolean,
+	volume: number?
+): boolean
+	if not folder or not SfxCustom.sounds[name] then
+		return false
+	end
+	play({ { sound = name, volume = volume or 0.8, pitch = 1 } }, position, own)
+	return true
 end
 
 -- Bruitage d'une action de combat (recettes SfxData.combat). `position` nil : son du joueur local.

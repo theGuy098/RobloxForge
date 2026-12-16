@@ -23,6 +23,7 @@ local Performer = require(script.Parent.Performer)
 local MovementController = require(script.Parent.Parent.MovementController)
 local RemoteClient = require(script.Parent.Parent.RemoteClient)
 local SfxController = require(script.Parent.Parent.SfxController)
+local FxDirector = require(script.Parent.FxDirector)
 local VfxPlayer = require(script.Parent.Parent.VfxPlayer)
 local DialoguePanel = require(script.Parent.Parent.Parent.ui.DialoguePanel)
 local PageManager = require(script.Parent.Parent.Parent.ui.PageManager)
@@ -296,6 +297,9 @@ local function lunge(distance: number, duration: number)
 	end
 end
 
+-- Thème de l'arme du joueur local (renseigné à chaque action) : couche de timbre des impacts.
+local ownTheme: string? = nil
+
 local function hitstop(category: string, finisher: boolean): number
 	local stop = Balance.hitstop
 	if finisher then
@@ -337,7 +341,9 @@ local function predict(shape: any, finisher: boolean, aim: Vector3, look: any, c
 					+ (if toward.Magnitude > 0.1 then toward.Unit else Vector3.yAxis)
 						* monster.Size.X
 						* 0.42
-				CombatFx.impact(at, look, finisher, true)
+				if not FxDirector.hit(character, look, ownTheme, at, true) then
+					CombatFx.impact(at, look, finisher, true)
+				end
 			end
 		end
 	end
@@ -363,6 +369,7 @@ local function contextFor(
 	aim: Vector3
 ): Performer.Context
 	local context = Performer.context(character, category, weaponId, aim)
+	ownTheme = context.theme
 	context.onMove = lunge
 	return context
 end
@@ -587,7 +594,17 @@ local function onHits(event: any)
 					at += toward.Unit * (hit.size or 3) * 0.42
 				end
 			end
-			CombatFx.impact(at, look, event.finisher == true, own)
+			if
+				not FxDirector.hit(
+					character,
+					look,
+					Profiles.get(event.weaponId, event.category).theme,
+					at,
+					own
+				)
+			then
+				CombatFx.impact(at, look, event.finisher == true, own)
+			end
 			SfxController.combat(
 				if event.finisher then "hitHeavy" else "hit",
 				if own then nil else at,

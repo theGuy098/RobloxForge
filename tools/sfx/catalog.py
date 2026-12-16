@@ -11,30 +11,18 @@ from . import recipes as R, synth as S
 
 # poids 0-1, brillance 0-1, recettes de base
 IDENT = {
-    "epees":   dict(weight=0.35, bright=0.75, swing="blade_slash", hit="metal_hit", hits=4,
-                    skills=[("percee", "dash"), ("croix", "wave"), ("tempete_lame", "spin")]),
-    "dagues":  dict(weight=0.15, bright=0.9, swing="blade_slash", hit="blade_flesh", hits=5,
-                    skills=[("ombre", "dash"), ("rafale", "flurry"), ("lacerer", "wave")]),
-    "lances":  dict(weight=0.45, bright=0.6, swing="spear", hit="metal_hit", hits=4,
-                    skills=[("charge", "dash"), ("cercle", "spin"), ("javeline", "wave")]),
-    "haches":  dict(weight=0.7, bright=0.4, swing="axe", hit="heavy_hit", hits=3,
-                    skills=[("tournoyant", "spin"), ("fracas", "slam"), ("fendre", "wave")]),
-    "masses":  dict(weight=0.95, bright=0.25, swing="mace", hit="heavy_hit", hits=3,
-                    skills=[("onde", "slam"), ("balayage", "charged"), ("ecrasement", "spin")]),
-    "fleaux":  dict(weight=0.6, bright=0.5, swing="chain", hit="heavy_hit", hits=4,
-                    skills=[("tempete", "spin"), ("lancer", "wave"), ("entrave", "slam")]),
-    "arcs":    dict(weight=0.2, bright=0.7, swing="bow", hit="arrow_hit", hits=4,
-                    skills=[("pluie", "rain"), ("perforante", "charged"), ("salve_arc", "flurry")]),
-    "arbaletes": dict(weight=0.5, bright=0.55, swing="crossbow", hit="arrow_hit", hits=2,
-                    skills=[("bond", "dash"), ("salve", "flurry"), ("carreau_lourd", "charged")]),
-    "batons_feu":     dict(weight=0.5, bright=0.6, swing="staff_cast", hit="magic_hit", hits=4, elem="braise",
-                    skills=[("pilier", "slam"), ("brasier", "beam"), ("comete", "wave")]),
-    "batons_givre":   dict(weight=0.4, bright=0.85, swing="staff_cast", hit="magic_hit", hits=4, elem="givre",
-                    skills=[("pics", "slam"), ("javelot", "beam"), ("blizzard", "rain")]),
-    "batons_lumiere": dict(weight=0.3, bright=0.9, swing="staff_cast", hit="magic_hit", hits=4, elem="lumiere",
-                    skills=[("colonne", "slam"), ("rayon", "beam"), ("jugement", "rain")]),
-    "batons_damnes":  dict(weight=0.6, bright=0.35, swing="staff_cast", hit="magic_hit", hits=4, elem="ombre",
-                    skills=[("cercle", "slam"), ("ombres", "wave"), ("invocation", "summon")]),
+    "epees":   dict(weight=0.35, bright=0.75, swing="blade_slash", hit="metal_hit", hits=4,),
+    "dagues":  dict(weight=0.15, bright=0.9, swing="blade_slash", hit="blade_flesh", hits=5,),
+    "lances":  dict(weight=0.45, bright=0.6, swing="spear", hit="metal_hit", hits=4,),
+    "haches":  dict(weight=0.7, bright=0.4, swing="axe", hit="heavy_hit", hits=3,),
+    "masses":  dict(weight=0.95, bright=0.25, swing="mace", hit="heavy_hit", hits=3,),
+    "fleaux":  dict(weight=0.6, bright=0.5, swing="chain", hit="heavy_hit", hits=4,),
+    "arcs":    dict(weight=0.2, bright=0.7, swing="bow", hit="arrow_hit", hits=4,),
+    "arbaletes": dict(weight=0.5, bright=0.55, swing="crossbow", hit="arrow_hit", hits=4,),
+    "batons_feu":     dict(weight=0.5, bright=0.6, swing="staff_cast", hit="magic_hit", hits=4, elem="braise",),
+    "batons_givre":   dict(weight=0.4, bright=0.85, swing="staff_cast", hit="magic_hit", hits=4, elem="givre",),
+    "batons_lumiere": dict(weight=0.3, bright=0.9, swing="staff_cast", hit="magic_hit", hits=4, elem="lumiere",),
+    "batons_damnes":  dict(weight=0.6, bright=0.35, swing="staff_cast", hit="magic_hit", hits=4, elem="ombre",),
 }
 
 SEED = {c: 1000 * (i + 1) for i, c in enumerate(IDENT)}
@@ -143,6 +131,21 @@ THEMES = {
 }
 
 
+# Briques de chaque famille (data/combat/Bricks.lua) et type de mouvement sonore associé.
+BRICK_KIND = {
+    "melee": {"dash_slash": "dash", "leap_slam": "slam", "whirlwind": "spin", "flurry": "flurry",
+              "wave": "wave", "charged_strike": "charged", "rising": "charged", "pierce": "dash"},
+    "bow": {"volley": "flurry", "charged_shot": "charged", "backflip_shot": "dash", "rain": "rain",
+            "fan_shot": "flurry", "kneel_shot": "charged", "spin_shot": "spin", "ground_shot": "slam"},
+    "staff": {"bolt": "wave", "channel": "beam", "nova": "slam", "meteor": "slam", "beam": "beam",
+              "whirl": "spin", "leap_cast": "dash", "summon": "summon"},
+}
+BRICK_KIND["crossbow"] = BRICK_KIND["bow"]
+FAMILY = {"epees": "melee", "dagues": "melee", "lances": "melee", "haches": "melee", "masses": "melee",
+          "fleaux": "melee", "arcs": "bow", "arbaletes": "crossbow", "batons_feu": "staff",
+          "batons_givre": "staff", "batons_lumiere": "staff", "batons_damnes": "staff"}
+
+
 def catalog():
     """Renvoie {nom: fonction() -> signal}. Les noms sont stables : ils servent de clés dans le jeu."""
     out = {}
@@ -154,10 +157,10 @@ def catalog():
             last = i == n
             out[f"{cat}.m1_{i}.swing"] = (lambda i=i, last=last: _swing(d["swing"], i, last, w, b, base + i))
             out[f"{cat}.m1_{i}.hit"] = (lambda i=i, last=last: _hit(d["hit"], i, last, w, b, base + 50 + i))
-        for j, (sid, kind) in enumerate(d["skills"]):
+        for j, (brick, kind) in enumerate(BRICK_KIND[FAMILY[cat]].items()):
             for k, phase in enumerate(("cast", "release", "impact")):
-                out[f"{cat}.{sid}.{phase}"] = (lambda kind=kind, phase=phase, j=j:
-                                              _skill(kind, phase, w, b, base + 200 + 10 * j + (k * 3), d.get("elem")))
+                out[f"{cat}.{brick}.{phase}"] = (lambda kind=kind, phase=phase, j=j:
+                                                 _skill(kind, phase, w, b, base + 200 + 10 * j + (k * 3), d.get("elem")))
     for t, fns in THEMES.items():
         for k, (phase, fn) in enumerate(fns.items()):
             out[f"elem.{t}.{phase}"] = (lambda fn=fn, k=k, t=t: fn(9000 + 17 * k + len(t)))

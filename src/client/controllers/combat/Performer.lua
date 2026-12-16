@@ -13,6 +13,7 @@ local Moveset = require(Shared.logic.combat.Moveset)
 local Profiles = require(Shared.logic.combat.Profiles)
 local AnimPlayer = require(script.Parent.AnimPlayer)
 local CombatFx = require(script.Parent.CombatFx)
+local FxDirector = require(script.Parent.FxDirector)
 local SfxController = require(script.Parent.Parent.SfxController)
 local VfxPlayer = require(script.Parent.Parent.VfxPlayer)
 
@@ -24,6 +25,11 @@ export type Context = {
 	side: string, -- main qui tient l'arme dans l'animation
 	length: number,
 	sounds: string,
+	theme: string?,
+	fxKey: string?, -- "m1_n" (coup de l'enchaînement) ou identifiant de brique
+	fxKind: string?, -- "m1" | "brick"
+	hitCount: number?,
+	hitTotal: number?,
 	look: CombatFx.Look,
 	aim: Vector3,
 	heavy: boolean,
@@ -81,6 +87,21 @@ local function sound(context: Context, name: string)
 		if context.own then nil elseif root then root.Position else nil,
 		context.own
 	)
+end
+
+-- Environnement des mises en scène : personnage, palette, bout de l'arme et point visé.
+local function fxEnv(context: Context, target: Vector3?): FxDirector.Env
+	return {
+		category = context.category,
+		theme = context.theme,
+		character = context.character,
+		own = context.own,
+		look = context.look,
+		target = target,
+		tip = function()
+			return Performer.tip(context.character)
+		end,
+	}
 end
 
 local function number(context: Context, field: string, default: number): number
@@ -376,23 +397,46 @@ local function handle(context: Context, action: Moveset.Action, marker: any)
 	elseif name == "SlashVfx" then
 		if context.family == "melee" then
 			local from = math.max(0, marker.t - 0.11)
+			local staged = if context.fxKey and context.fxKind == "m1"
+				then FxDirector.phase(context.category, context.fxKey, "swing")
+				else nil
+			local arcLook = context.look
+			if staged and staged.arc then
+				arcLook = table.clone(arcLook)
+				arcLook.arc = staged.arc :: string
+			end
 			CombatFx.arc(
 				context.character,
 				action.anim,
 				from,
 				math.min(action.duration, marker.t + 0.035),
-				context.look,
+				arcLook,
 				context.side,
 				context.length,
 				context.heavy
 			)
-			sound(context, if context.heavy then "slashHeavy" else "slashLight")
-			sound(context, context.sounds)
+			if context.fxKey and context.fxKind == "m1" then
+				if not FxDirector.fire(fxEnv(context, nil), context.fxKey, "swing") then
+					sound(context, if context.heavy then "slashHeavy" else "slashLight")
+					sound(context, context.sounds)
+				end
+			else
+				sound(context, if context.heavy then "slashHeavy" else "slashLight")
+				sound(context, context.sounds)
+			end
 		end
 	elseif name == "ImpactVfx" then
 		local effect = EFFECTS[marker.param]
 		if effect then
 			effect(context, root, look)
+		end
+		if
+			context.fxKind == "m1"
+			and context.family ~= "melee"
+			and context.fxKey
+			and marker.param == "projectile"
+		then
+			FxDirector.fire(fxEnv(context, context.aim), context.fxKey, "swing")
 		end
 	elseif name == "RootMotion" then
 		if context.onMove then
@@ -403,6 +447,21 @@ local function handle(context: Context, action: Moveset.Action, marker: any)
 	elseif name == "Hit" then
 		if context.onHit then
 			context.onHit(marker.param)
+		end
+		-- Briques (compétences et ultimes) : déclenchement au premier impact, éclat final au dernier.
+		if context.fxKey and context.fxKind == "brick" then
+			context.hitCount = (context.hitCount or 0) + 1
+			local target = if AIMED[context.brick or ""] then context.aim else nil
+			if context.hitCount == 1 then
+				FxDirector.fire(fxEnv(context, target), context.fxKey, "release")
+			end
+			if context.hitCount == (context.hitTotal or 1) then
+				FxDirector.fire(
+					fxEnv(context, target or (root.Position + look * 5)),
+					context.fxKey,
+					"impact"
+				)
+			end
 		end
 	end
 end
@@ -436,7 +495,12 @@ local function playAction(
 	onDone: ((interrupted: boolean) -> ())?
 )
 	nock(context, action, speed, token)
+	if context.fxKey and context.fxKind == "brick" then
+		FxDirector.fire(fxEnv(context, nil), context.fxKey, "cast")
+	end
 	local live = table.clone(context)
+	live.hitCount = 0
+	live.hitTotal = #action.hits
 	live.speed = speed
 	live.alive = function()
 		return tokens[context.character] == token
@@ -475,6 +539,7 @@ function Performer.context(
 		side = moveset.weaponSide,
 		length = moveset.weaponLength,
 		sounds = profile.sounds,
+		theme = profile.theme,
 		look = CombatFx.palette(profile),
 		aim = aim,
 		heavy = false,
@@ -492,6 +557,10 @@ function Performer.combo(context: Context, index: number, speed: number)
 		return
 	end
 	context.heavy = action.finisher == true
+	local fxKey = `m1_{index}`
+	context.fxKey = fxKey
+	context.fxKind = "m1"
+	FxDirector.remember(context.character, context.category, fxKey, "m1")
 	playAction(context, action, speed, renew(context.character))
 end
 
@@ -520,6 +589,9 @@ function Performer.sequence(
 		local stepContext = table.clone(context)
 		stepContext.params = params
 		stepContext.brick = entry.brick
+		stepContext.fxKey = entry.brick
+		stepContext.fxKind = "brick"
+		FxDirector.remember(context.character, context.category, entry.brick, "brick")
 		stepContext.heavy = true
 		playAction(stepContext, action, entry.speed or speed, token, function(interrupted: boolean)
 			if not interrupted then
