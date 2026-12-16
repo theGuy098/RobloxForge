@@ -38,6 +38,7 @@ return {
 					c2 = "primary",
 				}
 			),
+			L("flash", 0, { at = "tip", size = 2.5, life = 0.08, c = "white", c2 = "glow" }),
 		}),
 		hit = P(nil, {
 			L("flash", 0, { at = "target", size = 3.5, life = 0.1, c = "white", c2 = "glow" }),
@@ -101,6 +102,7 @@ return {
 					c = "glow",
 				}
 			),
+			L("flash", 0, { at = "tip", size = 2.5, life = 0.08, c = "white", c2 = "glow" }),
 		}),
 		hit = P(nil, {
 			L("flash", 0, { at = "target", size = 3.5, life = 0.1, c = "white", c2 = "glow" }),
@@ -390,6 +392,7 @@ return {
 				0.05,
 				{ at = "ground_front", n = 5, radius = 5, life = 0.3, c = "glow", c2 = "primary" }
 			),
+			L("flash", 0, { at = "self", size = 5, life = 0.1, c = "white", c2 = "glow" }),
 		}),
 		impact = P(nil, {
 			L("shock", 0, { at = "ground_front", n = 7, radius = 11 }),
@@ -444,6 +447,7 @@ return {
 					c = "glow",
 				}
 			),
+			L("light", 0, { at = "tip", range = 10, brightness = 2, life = 0.25, c = "glow" }),
 		}),
 		release = P(nil, {
 			L("afterimage", 0, {}),
@@ -525,6 +529,8 @@ return {
 			),
 			L("flash", 0, { at = "self", size = 8, life = 0.14, c = "white", c2 = "glow" }),
 			L("shake", 0, { power = 0.28, life = 0.2 }),
+			L("shock", 0.05, { at = "ground_front", n = 0, radius = 9 }),
+			L("debris", 0.05, { at = "ground_front", n = 0, count = 10, power = 24 }),
 		}),
 	},
 	-- Rafale (flurry) : six coups rapides.
@@ -548,6 +554,7 @@ return {
 				0,
 				{ at = "ground_front", n = 0, radius = 3.5, life = 0.2, c = "glow", c2 = "primary" }
 			),
+			L("light", 0, { at = "tip", range = 10, brightness = 2, life = 0.25, c = "glow" }),
 		}),
 		release = P(nil, {
 			L(
@@ -656,6 +663,8 @@ return {
 				{ at = "target", length = 8, width = 0.22, life = 0.22, c = "primary", c2 = "white" }
 			),
 			L("shake", 0, { power = 0.2, life = 0.12 }),
+			L("shock", 0.04, { at = "ground_target", radius = 6 }),
+			L("light", 0, { at = "target", range = 16, brightness = 3, life = 0.18, c = "glow" }),
 		}),
 	},
 	-- Croix d'acier (wave).
@@ -675,6 +684,7 @@ return {
 				}
 			),
 			L("charge", 0, { life = 0.35 }),
+			L("light", 0, { at = "tip", range = 10, brightness = 2, life = 0.25, c = "glow" }),
 		}),
 		release = P(nil, {
 			L("wave", 0, { range = 22, width = 6, speed = 90, cross = 1 }),
@@ -728,6 +738,8 @@ return {
 				}
 			),
 			L("shake", 0, { power = 0.24, life = 0.15 }),
+			L("shock", 0.04, { at = "ground_target", radius = 8 }),
+			L("shards", 0, { at = "target", count = 12, length = 3, speed = 40, life = 0.4, c = "glow" }),
 		}),
 	},
 	-- Frappe chargée (charged_strike).
@@ -756,6 +768,7 @@ return {
 					lift = 3,
 				}
 			),
+			L("shake", 0, { power = 0.2, life = 0.12 }),
 		}),
 		impact = P(nil, {
 			L("shock", 0, { at = "ground_front", n = 5, radius = 12 }),
@@ -796,6 +809,7 @@ return {
 				0,
 				{ at = "ground_front", n = 0, radius = 3.5, life = 0.2, c = "glow", c2 = "primary" }
 			),
+			L("light", 0, { at = "tip", range = 10, brightness = 2, life = 0.25, c = "glow" }),
 		}),
 		release = P(nil, {
 			L(
@@ -828,6 +842,7 @@ return {
 				}
 			),
 			L("fov", 0, { amount = 4, life = 0.2 }),
+			L("sparks", 0, { at = "tip", count = 14, speed = 40, spread = 40, gravity = 10, life = 0.28, c = "glow", c2 = "primary" }),
 		}),
 		impact = P(nil, {
 			L("flash", 0, { at = "target", size = 6, life = 0.14, c = "white", c2 = "glow" }),
@@ -852,6 +867,7 @@ return {
 			),
 			L("shake", 0, { power = 0.22, life = 0.14 }),
 			L("hitstop", 0, { life = 0.07 }),
+			L("light", 0, { at = "target", range = 16, brightness = 3, life = 0.18, c = "glow" }),
 		}),
 	},
 	-- Percée de pointe (pierce).
@@ -871,6 +887,7 @@ return {
 				}
 			),
 			L("charge", 0, { life = 0.3 }),
+			L("light", 0, { at = "tip", range = 10, brightness = 2, life = 0.25, c = "glow" }),
 		}),
 		release = P(nil, {
 			L(
@@ -902,6 +919,7 @@ return {
 				}
 			),
 			L("fov", 0, { amount = 6, life = 0.22 }),
+			L("ring", 0.1, { at = "front", n = 8, radius = 3, life = 0.22, flat = 0, c = "glow", c2 = "primary" }),
 		}),
 		impact = P(nil, {
 			L("flash", 0, { at = "target", size = 7, life = 0.14, c = "white", c2 = "glow" }),
@@ -926,6 +944,7 @@ return {
 			L("shock", 0.02, { at = "ground_target", radius = 6 }),
 			L("shake", 0, { power = 0.3, life = 0.16 }),
 			L("hitstop", 0, { life = 0.09 }),
+			L("light", 0, { at = "target", range = 16, brightness = 3, life = 0.18, c = "glow" }),
 		}),
 	},
 }

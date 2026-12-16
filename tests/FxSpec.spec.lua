@@ -25,6 +25,9 @@ local function signature(phase)
 	return table.concat(parts, "|")
 end
 
+local MIN_LAYERS = { swing = 3, hit = 4, cast = 3, release = 4, impact = 6 }
+local SCREEN = { shake = true, hitstop = true, fov = true, tint = true, vignette = true }
+
 -- Clés et phases attendues pour une catégorie.
 local function expected(categoryId)
 	local category = Categories.byId[categoryId]
@@ -85,8 +88,30 @@ return function()
 						if not move[phase] then
 							error(`{categoryId}.{entry.key} : phase « {phase} » manquante`)
 						end
-						if #move[phase].layers < 2 then
-							error(`{categoryId}.{entry.key}.{phase} : moins de 2 couches (trop pauvre)`)
+						local layers = move[phase].layers
+						local minimum = MIN_LAYERS[phase]
+						if #layers < minimum then
+							error(`{categoryId}.{entry.key}.{phase} : {#layers} couches, il en faut au moins {minimum}`)
+						end
+						local screens = 0
+						local white = false
+						local tinted = false
+						for _, layer in layers do
+							if SCREEN[layer.fx] then
+								screens += 1
+							end
+							if layer.c == "white" or layer.c2 == "white" or layer.fx == "flash" then
+								white = true
+							end
+							if layer.c == "primary" or layer.c == "secondary" or layer.c == "dark" then
+								tinted = true
+							end
+						end
+						if screens > 3 then
+							error(`{categoryId}.{entry.key}.{phase} : {screens} effets d'écran (max 3)`)
+						end
+						if (phase == "hit" or phase == "impact" or phase == "release") and not (white and tinted) then
+							error(`{categoryId}.{entry.key}.{phase} : il faut un cœur blanc ET une teinte (3 tons)`)
 						end
 					end
 				end
