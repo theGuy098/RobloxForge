@@ -640,9 +640,16 @@ local function simulate(
 		return
 	end
 
+	if part:GetAttribute("Flying") then
+		-- Les oiseaux suivent leur trajectoire dans le ciel (WorldService), pas de poursuite au sol.
+		return
+	end
 	local position = part.Position
 	local targets: { MonsterAI.Target } = {}
-	for _, item in seen do
+	-- Faune pacifique : ne remarque personne tant qu'on ne l'a pas attaquée.
+	local passive = part:GetAttribute("Passive") == true and body.brain.mode ~= "chase"
+	local watched: { Seen } = if passive then {} else seen
+	for _, item in watched do
 		table.insert(targets, {
 			id = item.player.UserId,
 			x = item.position.X,

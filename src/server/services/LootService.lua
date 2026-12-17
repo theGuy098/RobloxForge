@@ -7,6 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
 local Loot = require(Shared.logic.Loot)
+local MaterialData = require(Shared.data.MaterialData)
+local MaterialData = require(Shared.data.MaterialData)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
@@ -96,6 +98,97 @@ function LootService.bossDrop(player: Player, speciesId: string, level: number)
 		chance *= 0.4
 	end
 	return LootService.apply(player, "boss", reward)
+end
+
+-- Matériaux de chasse par animal et de monstre par silhouette (MaterialData).
+local animalDrops: { [string]: { any } } = {}
+local silhouetteDrops: { [string]: { any } } = {}
+local essences: { any } = {}
+for _, material in MaterialData.materials do
+	if material.source == "chasse" and material.animal then
+		animalDrops[material.animal] = animalDrops[material.animal] or {}
+		table.insert(animalDrops[material.animal], material)
+	elseif material.source == "monstre" and material.animal then
+		silhouetteDrops[material.animal] = silhouetteDrops[material.animal] or {}
+		table.insert(silhouetteDrops[material.animal], material)
+	elseif material.source == "monstre" and material.family == "essence" then
+		table.insert(essences, material)
+	end
+end
+
+-- Chance de chaque famille de dépouille d'animal et quantité maximale.
+local ANIMAL_CHANCE: { [string]: { number } } = {
+	viande = { 0.85, 3 },
+	cuir = { 0.5, 2 },
+	fourrure = { 0.4, 2 },
+	os = { 0.35, 2 },
+	griffe = { 0.3, 2 },
+	plume = { 0.6, 3 },
+	trophee = { 0.06, 1 },
+}
+
+-- Dépouille d'un animal sauvage (sanglier, oiseau...). Renvoie ce qui a été donné, ou nil.
+function LootService.wildlifeDrop(
+	player: Player,
+	animal: string,
+	_level: number
+): { [string]: any }?
+	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
+	local list: { any } = animalDrops[animal] or {}
+	for _, material in list do
+		local rule = ANIMAL_CHANCE[material.family]
+		if rule and rng() < rule[1] then
+			table.insert(
+				reward.materials,
+				{ id = material.id, count = random:NextInteger(1, rule[2]) }
+			)
+		end
+	end
+	if #reward.materials == 0 then
+		return nil
+	end
+	return LootService.apply(player, "gibier", reward)
+end
+
+-- Butin d'un monstre ordinaire : un matériau de sa silhouette (niveau suivant le sien), parfois une essence.
+function LootService.monsterDrop(
+	player: Player,
+	silhouette: string,
+	level: number
+): { [string]: any }?
+	local tier = math.clamp(math.ceil(level / 25), 1, 8)
+	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
+	if rng() < 0.45 then
+		local pool = {}
+		local list: { any } = silhouetteDrops[silhouette] or {}
+		for _, material in list do
+			if material.level <= tier * 2 and material.level >= tier * 2 - 3 then
+				table.insert(pool, material)
+			end
+		end
+		if #pool > 0 then
+			local pick = pool[random:NextInteger(1, #pool)]
+			table.insert(reward.materials, { id = pick.id, count = random:NextInteger(1, 2) })
+		end
+	end
+	if rng() < 0.05 and #essences > 0 then
+		local pool = {}
+		for _, material in essences do
+			if material.level <= tier then
+				table.insert(pool, material)
+			end
+		end
+		if #pool > 0 then
+			table.insert(
+				reward.materials,
+				{ id = pool[random:NextInteger(1, #pool)].id, count = 1 }
+			)
+		end
+	end
+	if #reward.materials == 0 then
+		return nil
+	end
+	return LootService.apply(player, "monstre", reward)
 end
 
 return LootService

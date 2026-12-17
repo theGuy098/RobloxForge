@@ -14,6 +14,8 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
+local WildlifeData = require(Shared.data.WildlifeData)
+local WildlifeData = require(Shared.data.WildlifeData)
 local Catalogue = require(Shared.data.monstres.catalogue)
 local Performance = require(Shared.data.monstres.performance)
 local Types = require(Shared.data.monstres.types)
@@ -32,6 +34,9 @@ for _, zone in Bestiary.zones do
 			Species[entry.id] = entry :: any
 		end
 	end
+end
+for _, entry in WildlifeData.species do
+	Species[entry.id] = entry :: any
 end
 
 local MonsterVisuals = {}

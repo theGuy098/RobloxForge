@@ -19,6 +19,7 @@ local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
 local ForgeService = require(script.Parent.ForgeService)
 local LootService = require(script.Parent.LootService)
+local WildlifeData = require(Shared.data.WildlifeData)
 local CombatService = require(script.Parent.CombatService)
 local FinisherService = require(script.Parent.FinisherService)
 local MonsterService = require(script.Parent.MonsterService)
@@ -44,6 +45,17 @@ local DESPAWN_DISTANCE = 520
 local CITY_MARGIN = 60
 local BOSS_ONE_IN = 45
 local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
+-- Oiseaux du ciel : trajectoire circulaire autour d'un point, au-dessus du sol.
+type Flier = {
+	cx: number,
+	cz: number,
+	groundY: number,
+	altitude: number,
+	radius: number,
+	speed: number,
+	phase: number,
+}
+local fliers: { [Monster]: Flier } = setmetatable({}, { __mode = "k" }) :: any
 local packs: { [string]: { x: number, z: number, list: { Monster } } } = {}
 
 local function addLabel(part: BasePart, text: string, height: number): TextLabel
@@ -285,12 +297,14 @@ local function sizeOfSpecies(id: string): number?
 	return nil
 end
 
+local random = Random.new()
+
 -- Volume provisoire d'un monstre du bestiaire (en attendant l'import des modèles).
 local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number): Monster
 	local species = spawn.species
 	local main = species.colors[1]
 	local color = Color3.fromRGB(main[1], main[2], main[3])
-	local scale = math.clamp(species.size, 2, 16)
+	local scale = math.clamp(species.size, if species.flying then 3 else 2, 16)
 	local size = Vector3.new(scale, scale * 0.8, scale)
 	local part = Instance.new("Part")
 	part.Name = species.id
@@ -308,9 +322,20 @@ local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number)
 	part.Color = color
 	part.Material = Enum.Material.SmoothPlastic
 	part.Anchored = true
-	part.CFrame = CFrame.new(ground + Vector3.new(0, size.Y / 2, 0)) * CFrame.Angles(0, yaw, 0)
+	local lift = if species.flying then (spawn.altitude or 20) else 0
+	part.CFrame = CFrame.new(ground + Vector3.new(0, size.Y / 2 + lift, 0))
+		* CFrame.Angles(0, yaw, 0)
 	part:SetAttribute("Level", level)
 	part:SetAttribute("Boss", spawn.boss == true)
+	part:SetAttribute("Silhouette", species.silhouette)
+	-- Faune sauvage : pacifique tant qu'on ne l'attaque pas ; les oiseaux volent vraiment.
+	if species.animal then
+		part:SetAttribute("Wildlife", species.animal)
+		part:SetAttribute("Passive", true)
+		if species.flying then
+			part:SetAttribute("Flying", true)
+		end
+	end
 	part:SetAttribute("DisplayName", species.name)
 	local mesh = Instance.new("SpecialMesh")
 	mesh.MeshType = Enum.MeshType.Sphere
@@ -341,6 +366,18 @@ local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number)
 	}
 	addLabel(part, "", size.Y / 2 + 1.6)
 	refreshLabel(monster)
+	if species.flying then
+		local radius = random:NextNumber(WildlifeData.skyRadius[1], WildlifeData.skyRadius[2])
+		fliers[monster] = {
+			cx = ground.X,
+			cz = ground.Z,
+			groundY = ground.Y,
+			altitude = lift,
+			radius = radius,
+			speed = random:NextNumber(7, 12) * (if random:NextNumber() < 0.5 then -1 else 1),
+			phase = random:NextNumber(0, math.pi * 2),
+		}
+	end
 	return monster
 end
 
@@ -374,6 +411,30 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 	local seed = (cx * 73856093 + cz * 19349663) % 2147483647
 	local random = Random.new(seed)
 	local spawns: { any } = {}
+	-- Faune sauvage (niveaux 10 à 25), plus présente en prairie, champs et forêt.
+	local habitat = (WildlifeData.habitat :: any)[zone.region] or 0.3
+	local totalWeight = 0
+	for _, species in WildlifeData.species do
+		totalWeight += species.weight
+	end
+	for _ = 1, random:NextInteger(0, math.ceil(habitat * 3)) do
+		local at = random:NextNumber() * totalWeight
+		for _, species in WildlifeData.species do
+			at -= species.weight
+			if at <= 0 then
+				table.insert(spawns, {
+					species = species,
+					level = random:NextInteger(species.minLevel, species.maxLevel),
+					boss = false,
+					altitude = random:NextNumber(
+						WildlifeData.skyAltitude[1],
+						WildlifeData.skyAltitude[2]
+					),
+				})
+				break
+			end
+		end
+	end
 	if seed % BOSS_ONE_IN == 0 then
 		local bosses = spawning.bosses(zone.id)
 		table.insert(spawns, bosses[1 + seed % #bosses])
@@ -392,7 +453,7 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 		end
 		local level = spawn.level
 		-- Autour du village de départ, les niveaux montent avec la distance.
-		if zone.minLevel == 1 and not spawn.boss then
+		if zone.minLevel == 1 and not spawn.boss and not spawn.species.animal then
 			local start = ContinentData.start
 			local away = math.sqrt((x - start.x) ^ 2 + (z - start.z) ^ 2)
 			level = math.min(level, math.max(3, math.floor(away / 350)))
@@ -482,6 +543,28 @@ local function kill(monster: Monster, player: Player)
 	)
 	if monster.body.boss then
 		LootService.bossDrop(player, monster.vfxId, monster.level)
+	end
+	-- Butin : dépouille du gibier, ou matériau de silhouette des monstres ordinaires.
+	local wildlife = monster.part:GetAttribute("Wildlife")
+	if type(wildlife) == "string" then
+		LootService.wildlifeDrop(player, wildlife, monster.level)
+	elseif not monster.body.boss then
+		local silhouette = monster.part:GetAttribute("Silhouette")
+		if type(silhouette) == "string" then
+			LootService.monsterDrop(player, silhouette, monster.level)
+		end
+	end
+	-- Un oiseau touché tombe au sol avant de disparaître.
+	if monster.part:GetAttribute("Flying") then
+		local ray = RaycastParams.new()
+		ray.FilterType = Enum.RaycastFilterType.Include
+		ray.FilterDescendantsInstances = { Workspace.Terrain }
+		local hit = Workspace:Raycast(monster.part.Position, Vector3.new(0, -400, 0), ray)
+		if hit then
+			monster.part:PivotTo(
+				CFrame.new(hit.Position + Vector3.new(0, monster.part.Size.Y / 2, 0))
+			)
+		end
 	end
 	-- Avant de cacher et de replacer le monstre : la finition en prend une copie.
 	FinisherService.onMonsterKill(player, monster.part, monster.body.boss)
@@ -598,6 +681,28 @@ function WorldService.start(world: Instance)
 			end
 		end)
 	end
+	task.spawn(function()
+		while true do
+			task.wait(0.12)
+			local t = os.clock()
+			for monster, f in fliers do
+				if monster.part.Parent == nil then
+					fliers[monster] = nil
+				elseif monster.health > 0 then
+					local a = f.phase + t * f.speed / f.radius
+					local y = f.groundY
+						+ f.altitude
+						+ math.sin(t * 0.7 + f.phase) * 2
+						+ monster.part.Size.Y / 2
+					local position =
+						Vector3.new(f.cx + math.cos(a) * f.radius, y, f.cz + math.sin(a) * f.radius)
+					local sign = if f.speed < 0 then -1 else 1
+					local ahead = position + Vector3.new(-math.sin(a) * sign, 0, math.cos(a) * sign)
+					monster.part:PivotTo(CFrame.lookAt(position, ahead))
+				end
+			end
+		end
+	end)
 	CombatService.registerFoes(foes)
 	AuditLog.record("world_ready", { monsters = #monsters })
 end
