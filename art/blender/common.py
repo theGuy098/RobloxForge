@@ -107,6 +107,9 @@ class Builder:
             mesh = bpy.data.meshes.new(f"{self.name}_{key}")
             bm.to_mesh(mesh)
             bm.free()
+            if getattr(self, "smooth", False):
+                for poly in mesh.polygons:
+                    poly.use_smooth = True
             mesh.materials.append(material(f"{self.name}_{key}", rgb))
             obj = bpy.data.objects.new(f"{self.name}_{key}", mesh)
             bpy.context.scene.collection.objects.link(obj)

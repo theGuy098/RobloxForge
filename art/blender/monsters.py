@@ -25,6 +25,7 @@ import sys
 import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from organic import Skeleton, inject  # noqa: E402
 from common import EXPORT, PREVIEW, ROOT, Builder, material, reset  # noqa: E402
 import bmesh  # noqa: E402
 import bpy  # noqa: E402
@@ -32,7 +33,7 @@ from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.geometry import area_tri  # noqa: E402
 
 BESTIARY = os.path.join(ROOT, "..", "src", "shared", "data", "Bestiary.lua")
-MAX_TRIS = 3000
+MAX_TRIS = 9000
 RIGS_LUA = os.path.join(ROOT, "..", "src", "shared", "data", "monstres", "rigs.lua")
 INSTALLEUR = os.path.join(ROOT, "..", "tools", "studio", "installer_rigs.luau")
 
@@ -89,6 +90,7 @@ class Monster(Builder):
         super().__init__(spec["model"])
         self.spec = spec
         self.boss = boss
+        self.smooth = True      # ombrage lisse : plus de facettes visibles
         self.rig = rig          # True : un bmesh par (articulation, couleur) au lieu d'un par couleur
         self.art = "Racine"     # articulation des primitives à venir (sans effet hors rig)
         self.pivots = {}
@@ -134,6 +136,8 @@ class Monster(Builder):
         before = len(bm.verts)
         if isinstance(radii, (int, float)):
             radii = (radii, radii, radii)
+        if sub >= 2:
+            sub += 1   # sphères plus fines : silhouettes rondes
         self.blob(key, rgb, (0, 0, 0), 1, 1.0, rough, sub, seed)
         bm.verts.ensure_lookup_table()
         c = Vector(center)
@@ -141,11 +145,16 @@ class Monster(Builder):
             v = bm.verts[i]
             v.co = c + Vector((v.co.x * radii[0], v.co.y * radii[1], v.co.z * radii[2]))
 
+    def skin(self, skeleton):
+        """Surface organique continue (voir organic.py)."""
+        inject(self, skeleton)
+
     def color(self, key):
         return {"corps": self.c1, "second": self.c2, "detail": self.c3,
                 "sombre": DARK, "ivoire": IVORY, "or": GOLD, "bois": WOOD, "metal": METAL}[key]
 
     def rod(self, key, a, b, r1, r2=None, sides=6):
+        sides = sides + 4 if sides >= 6 else sides + 2   # sections plus rondes
         self.tube(key, self.color(key), a, b, r1, r1 if r2 is None else r2, sides)
 
     def spike(self, key, base, direction, length, radius, sides=5):
@@ -157,8 +166,15 @@ class Monster(Builder):
             self.rod(key, points[i], points[i + 1], radii[i], radii[i + 1], sides)
 
     def cube(self, key, center, size, rot=(0, 0, 0)):
+        """Bloc aux arêtes adoucies (biseau arrondi) au lieu d'un cube sec."""
         tilt = Matrix.Rotation(rot[1], 4, "Y") @ Matrix.Rotation(rot[0], 4, "X")
+        bm = self.bm(key, self.color(key))
+        before = set(bm.faces)
         self.box(key, self.color(key), center, size, rot[2], tilt)
+        fresh = [f for f in bm.faces if f not in before]
+        edges = list({e for f in fresh for e in f.edges})
+        offset = min(size) * 0.22
+        bmesh.ops.bevel(bm, geom=edges, offset=offset, segments=2, profile=0.62, affect="EDGES")
 
     def plate(self, key, points):
         """Plaque mince visible des deux côtés."""
@@ -501,38 +517,57 @@ def bete(m):
 
 def humanoide(m):
     small = m.has("pioche")  # gobelin : grosse tête, corps court
+    hands = []
     robe = m.has("capuche") and m.has("sceptre", "rateau")
     rag = m.has("haillons", "bandelettes", "paille")
     hip = 3.0 if small else 4.0
-    for s in (-1, 1):
-        m.limb("second", [(s * 0.9, 0, hip), (s * 1.2, -0.2, hip * 0.5), (s * 1.25, 0, 0.5)], [0.85, 0.62, 0.5])
-        m.ball("sombre", (s * 1.25, -0.45, 0.42), (0.7, 1.1, 0.45), 1)
     chest = hip + 2.3
-    m.limb("corps", [(0, 0, hip - 0.3), (0, 0, hip + 1.0), (0, -0.15, chest), (0, -0.1, chest + 0.9)],
-           [1.35, 1.25, 1.75, 0.9], 9)
-    if robe:
-        m.limb("second", [(0, 0, 0.6), (0, 0, hip + 0.7)], [2.8, 1.3], 10)
-    m.rod("second", (0, 0, hip + 0.1), (0, 0, hip + 0.7), 1.5, 1.45, 9)
     hr = 1.75 if small else 1.35
     head = Vector((0, -0.35, chest + 0.8 + hr))
     skin = "second" if m.has("capuche") else "corps"
-    m.ball(skin, head, (hr, hr * 0.95, hr))
-    if m.has("capuche"):
-        m.ball("sombre", head + Vector((0, -hr * 0.45, -0.1)), (hr * 0.85, hr * 0.7, hr * 0.9))
-    m.eyes(head + Vector((0, -hr * 1.08, 0.1)), hr * 0.42, hr * 0.24, not small)
-    hands = []
+    sk = Skeleton(subdiv=2)
+    pelvis = sk.node((0, 0, hip), (1.15, 0.8), "second")
+    waist = sk.node((0, 0, hip + 1.1), (1.0, 0.7), "corps", link=pelvis)
+    ribs = sk.node((0, -0.05, chest - 0.2), (1.3, 0.85), "corps", link=waist)
+    top = sk.node((0, -0.1, chest + 0.5), (1.5, 0.8), "corps", link=ribs)
+    neck = sk.node((0, -0.2, chest + 1.1), 0.5, skin, link=top)
+    skull = sk.node(head + Vector((0, 0.1, 0.05)), (hr * 0.9, hr * 0.95), skin, link=neck)
+    sk.node(head + Vector((0, -hr * 0.55, -hr * 0.25)), (hr * 0.5, hr * 0.4), skin, link=skull)       # museau / bouche
+    sk.node(head + Vector((0, -hr * 0.95, -hr * 0.05)), (hr * 0.17, hr * 0.17), skin, link=skull)      # nez
+    sk.node(head + Vector((0, -hr * 0.6, -hr * 0.8)), (hr * 0.38, hr * 0.3), skin, link=skull)         # menton
+    sk.node(head + Vector((0, -hr * 0.65, hr * 0.28)), (hr * 0.6, hr * 0.22), skin, link=skull)        # arcade sourcilière
     for s in (-1, 1):
-        shoulder = Vector((s * 1.75, 0, chest + 0.1))
+        # jambes : hanche, cuisse, genou, mollet, cheville, pied
+        hipn = sk.node((s * 0.75, 0, hip - 0.35), 0.75, "second", link=pelvis)
+        knee = sk.node((s * 0.95, -0.25, hip * 0.5), 0.62, "second", link=hipn)
+        calf = sk.node((s * 1.05, 0.05, hip * 0.28), 0.52, "second", link=knee)
+        ank = sk.node((s * 1.1, 0, 0.45), 0.4, "sombre", link=calf)
+        sk.node((s * 1.15, -0.85, 0.3), (0.5, 0.55), "sombre", link=ank)
+        sk.node((s * 1.1, 0.35, 0.35), 0.38, "sombre", link=ank)
+        # bras : épaule, bras, coude, avant-bras, poignet, main, doigts
+        shoulder = sk.node((s * 1.75, -0.05, chest + 0.2), 0.8, "corps", link=top)
         if s == 1:
             hand = Vector((3.4, -1.5, hip + 1.1))
             elbow = Vector((3.0, -0.1, hip + 1.2))
         else:
             hand = Vector((-2.7, -0.7, hip - 0.4))
             elbow = Vector((-2.8, 0.1, hip + 1.1))
-        m.ball("corps", shoulder, 0.85)
-        m.limb("corps", [shoulder, elbow, hand], [0.65, 0.5, 0.4])
-        m.ball("second", hand, 0.55, 1)
+        upper = sk.node((Vector((s * 1.75, 0, chest + 0.1)) + elbow) / 2, 0.62, "corps", link=shoulder)
+        el = sk.node(elbow, 0.5, "corps", link=upper)
+        fore = sk.node((elbow + hand) / 2, 0.46, "corps", link=el)
+        wr = sk.node(hand, 0.34, "second", link=fore)
+        palm = sk.node(hand + Vector((0, -0.2, -0.3)), (0.45, 0.3), "second", link=wr)
+        for k in (-1, 0, 1):
+            sk.chain([hand + Vector((k * 0.25, -0.35 - abs(k) * 0.05, -0.65)), hand + Vector((k * 0.3, -0.5, -1.0))],
+                     [0.15, 0.1], "second", start=palm)
+        sk.node(hand + Vector((-s * 0.4, -0.3, -0.2)), 0.14, "second", link=palm)
         hands.append(hand)
+    if robe:
+        sk.node((0, 0, 1.2), (2.4, 1.8), "second", link=pelvis)
+    m.skin(sk)
+    m.eyes(head + Vector((0, -hr * 1.0, 0.1)), hr * 0.42, hr * 0.24, not small)
+    if m.has("capuche"):
+        m.ball("sombre", head + Vector((0, -hr * 0.2, 0.1)), (hr * 1.02, hr * 0.95, hr * 1.0))
     m.weapon(hands[1], 0.95)
 
     if rag:
@@ -1470,6 +1505,7 @@ def main():
                     print("ECHEC", spec["id"], "build :", e)
         decouper_quadrupedes(entries)
         return
+    only = os.environ.get("MONSTRES_FILTRE")
     out = os.path.join(EXPORT, "monstres")
     os.makedirs(out, exist_ok=True)
     os.makedirs(PREVIEW, exist_ok=True)
@@ -1477,6 +1513,8 @@ def main():
     for zone in read_zones():
         creatures, x = [], 0.0
         for spec, boss in [(s, False) for s in zone["species"]] + [(s, True) for s in zone["bosses"]]:
+            if only and spec["id"] not in only.split(","):
+                continue
             root, report, dims, tris, rig_transform = build(spec, boss)
             if spec["silhouette"] == "bete":
                 quadrupeds.append((zone["region"], spec, boss, dims, rig_transform))
@@ -1492,9 +1530,12 @@ def main():
                 "parts": report,
             }
             print(spec["id"], tris)
-        if not rigs_only:
+        if not rigs_only and not only:
             export_zone([c[1] for c in creatures], os.path.join(out, zone["region"] + ".glb"))
         rows.append((zone, creatures))
+    if only:   # essai : rien n'est écrit sauf la planche demandée
+        render_board(rows, os.environ["MONSTRES_SORTIE"], pages=1, columns=5)
+        return
     if not rigs_only:
         with open(os.path.join(EXPORT, "monstres.json"), "w", encoding="utf-8") as f:
             json.dump(manifest, f, indent=1)
