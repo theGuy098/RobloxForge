@@ -8,7 +8,7 @@ La clé n'est JAMAIS écrite dans un fichier : elle vient de l'environnement.
 Résultat : art/audio/asset_ids.json ou art/vfx/texture_ids.json (nom -> "rbxassetid://ID"),
 repris ensuite par tools/sfx/export_lua.py.
 """
-import json, os, sys, time, pathlib, urllib.request, uuid
+import json, os, sys, time, pathlib, urllib.error, urllib.request, uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 API = "https://apis.roblox.com/assets/v1/assets"
@@ -35,7 +35,16 @@ def upload(path, atype, mime, key, creator, group):
     body = (f'--{b}\r\nContent-Disposition: form-data; name="request"\r\nContent-Type: application/json\r\n\r\n'
             f'{json.dumps(meta)}\r\n--{b}\r\nContent-Disposition: form-data; name="fileContent"; '
             f'filename="{path.name}"\r\nContent-Type: {mime}\r\n\r\n').encode() + path.read_bytes() + f"\r\n--{b}--\r\n".encode()
-    op = req(API, key, body, {"Content-Type": f"multipart/form-data; boundary={b}"}, "POST")
+    op = None
+    for essai in range(8):  # 429 : trop de requêtes, on attend de plus en plus longtemps puis on réessaie
+        try:
+            op = req(API, key, body, {"Content-Type": f"multipart/form-data; boundary={b}"}, "POST")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or essai == 7:
+                raise
+            time.sleep(min(60, 5 * 2 ** essai))
+    time.sleep(1.5)  # cadence modérée entre deux envois
     for _ in range(40):
         if op.get("done"):
             return op["response"]["assetId"]

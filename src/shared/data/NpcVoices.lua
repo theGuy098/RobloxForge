@@ -15,46 +15,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/alice__adieu__see_you_soon.mp3",
 						text = "See you soon!",
-						asset = "",
+						asset = "121081377044984",
 					},
 				},
 				donneur = {
 					{
 						file = "femme_adulte/alice__donneur__i_need_a_brave_soul.mp3",
 						text = "I need a brave soul.",
-						asset = "",
+						asset = "132327152539075",
 					},
 					{
 						file = "femme_adulte/alice__donneur__please_i_need_your_help.mp3",
 						text = "Please, I need your help.",
-						asset = "",
+						asset = "88707450408070",
 					},
 					{
 						file = "femme_adulte/alice__donneur__there_s_a_reward_for_you.mp3",
 						text = "There's a reward for you.",
-						asset = "",
+						asset = "75081604685202",
 					},
 					{
 						file = "femme_adulte/alice__donneur__will_you_accept_this_quest.mp3",
 						text = "Will you accept this quest?",
-						asset = "",
+						asset = "119522272232831",
 					},
 				},
 				salut = {
 					{
 						file = "femme_adulte/alice__salut__ah_a_new_face.mp3",
 						text = "Ah, a new face.",
-						asset = "",
+						asset = "120438707751416",
 					},
 					{
 						file = "femme_adulte/alice__salut__oh_hello_how_are_you.mp3",
 						text = "Oh, hello! How are you?",
-						asset = "",
+						asset = "98935094930214",
 					},
 					{
 						file = "femme_adulte/alice__salut__welcome_welcome.mp3",
 						text = "Welcome, welcome!",
-						asset = "",
+						asset = "71927131497598",
 					},
 				},
 			},
@@ -66,17 +66,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/alice__marchand__looking_to_buy_something_today.mp3",
 						text = "Looking to buy something today?",
-						asset = "",
+						asset = "124904296920296",
 					},
 					{
 						file = "femme_adulte/alice__marchand__take_a_look_at_my_wares_friend.mp3",
 						text = "Take a look at my wares, friend.",
-						asset = "",
+						asset = "86912467585384",
 					},
 					{
 						file = "femme_adulte/alice__marchand__welcome_browse_as_long_as_you_like.mp3",
 						text = "Welcome! Browse as long as you like.",
-						asset = "",
+						asset = "105813537521714",
 					},
 				},
 			},
@@ -88,46 +88,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/bella__adieu__safe_travels_friend.mp3",
 						text = "Safe travels, friend.",
-						asset = "",
+						asset = "103496563056265",
 					},
 				},
 				donneur = {
 					{
 						file = "femme_adulte/bella__donneur__could_you_help_me.mp3",
 						text = "Could you help me?",
-						asset = "",
+						asset = "72499594450975",
 					},
 					{
 						file = "femme_adulte/bella__donneur__i_have_a_task_for_you.mp3",
 						text = "I have a task for you.",
-						asset = "",
+						asset = "75723062627155",
 					},
 					{
 						file = "femme_adulte/bella__donneur__i_need_a_brave_soul.mp3",
 						text = "I need a brave soul.",
-						asset = "",
+						asset = "110499147561861",
 					},
 					{
 						file = "femme_adulte/bella__donneur__there_s_a_reward_for_you.mp3",
 						text = "There's a reward for you.",
-						asset = "",
+						asset = "134241115974062",
 					},
 				},
 				salut = {
 					{
 						file = "femme_adulte/bella__salut__good_day_to_you.mp3",
 						text = "Good day to you.",
-						asset = "",
+						asset = "94402464838148",
 					},
 					{
 						file = "femme_adulte/bella__salut__hello_there_traveler.mp3",
 						text = "Hello there, traveler.",
-						asset = "",
+						asset = "73035895575530",
 					},
 					{
 						file = "femme_adulte/bella__salut__well_met_friend.mp3",
 						text = "Well met, friend!",
-						asset = "",
+						asset = "114615215825584",
 					},
 				},
 			},
@@ -139,17 +139,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/bella__marchand__hello_want_to_see_what_i_have_in_stock.mp3",
 						text = "Hello, want to see what I have in stock?",
-						asset = "",
+						asset = "90455439796963",
 					},
 					{
 						file = "femme_adulte/bella__marchand__looking_to_buy_something_today.mp3",
 						text = "Looking to buy something today?",
-						asset = "",
+						asset = "72992580432713",
 					},
 					{
 						file = "femme_adulte/bella__marchand__take_a_look_at_my_wares_friend.mp3",
 						text = "Take a look at my wares, friend.",
-						asset = "",
+						asset = "100341043197213",
 					},
 				},
 			},
@@ -161,46 +161,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/lily__adieu__farewell_adventurer.mp3",
 						text = "Farewell, adventurer.",
-						asset = "",
+						asset = "76941701131685",
 					},
 				},
 				donneur = {
 					{
 						file = "femme_adulte/lily__donneur__come_back_when_it_s_done.mp3",
 						text = "Come back when it's done.",
-						asset = "",
+						asset = "82775437102379",
 					},
 					{
 						file = "femme_adulte/lily__donneur__thank_you_truly.mp3",
 						text = "Thank you, truly.",
-						asset = "",
+						asset = "97336815174212",
 					},
 					{
 						file = "femme_adulte/lily__donneur__the_village_is_counting_on_you.mp3",
 						text = "The village is counting on you.",
-						asset = "",
+						asset = "92807244166957",
 					},
 					{
 						file = "femme_adulte/lily__donneur__you_re_just_the_hero_we_need.mp3",
 						text = "You're just the hero we need.",
-						asset = "",
+						asset = "96582217535473",
 					},
 				},
 				salut = {
 					{
 						file = "femme_adulte/lily__salut__come_closer_don_t_be_shy.mp3",
 						text = "Come closer, don't be shy.",
-						asset = "",
+						asset = "126471243320524",
 					},
 					{
 						file = "femme_adulte/lily__salut__good_to_see_you_again.mp3",
 						text = "Good to see you again.",
-						asset = "",
+						asset = "139461542178739",
 					},
 					{
 						file = "femme_adulte/lily__salut__hello_how_are_you_today.mp3",
 						text = "Hello, how are you today?",
-						asset = "",
+						asset = "70688492890771",
 					},
 				},
 			},
@@ -212,17 +212,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/lily__marchand__hello_want_to_see_what_i_have_in_stock.mp3",
 						text = "Hello, want to see what I have in stock?",
-						asset = "",
+						asset = "104016974624561",
 					},
 					{
 						file = "femme_adulte/lily__marchand__looking_to_buy_something_today.mp3",
 						text = "Looking to buy something today?",
-						asset = "",
+						asset = "127292047085583",
 					},
 					{
 						file = "femme_adulte/lily__marchand__take_a_look_at_my_wares_friend.mp3",
 						text = "Take a look at my wares, friend.",
-						asset = "",
+						asset = "78138739657254",
 					},
 				},
 			},
@@ -234,46 +234,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/matilda__adieu__take_care_out_there.mp3",
 						text = "Take care out there.",
-						asset = "",
+						asset = "84879892199570",
 					},
 				},
 				donneur = {
 					{
 						file = "femme_adulte/matilda__donneur__come_back_when_it_s_done.mp3",
 						text = "Come back when it's done.",
-						asset = "",
+						asset = "118783080077654",
 					},
 					{
 						file = "femme_adulte/matilda__donneur__please_i_need_your_help.mp3",
 						text = "Please, I need your help.",
-						asset = "",
+						asset = "124818872407233",
 					},
 					{
 						file = "femme_adulte/matilda__donneur__the_village_is_counting_on_you.mp3",
 						text = "The village is counting on you.",
-						asset = "",
+						asset = "90995222525430",
 					},
 					{
 						file = "femme_adulte/matilda__donneur__will_you_accept_this_quest.mp3",
 						text = "Will you accept this quest?",
-						asset = "",
+						asset = "107179096827019",
 					},
 				},
 				salut = {
 					{
 						file = "femme_adulte/matilda__salut__fine_weather_today_isn_t_it.mp3",
 						text = "Fine weather today, isn't it?",
-						asset = "",
+						asset = "74479548030680",
 					},
 					{
 						file = "femme_adulte/matilda__salut__greetings_adventurer.mp3",
 						text = "Greetings, adventurer.",
-						asset = "",
+						asset = "109893028538521",
 					},
 					{
 						file = "femme_adulte/matilda__salut__hey_nice_to_see_you.mp3",
 						text = "Hey! Nice to see you.",
-						asset = "",
+						asset = "98886580046075",
 					},
 				},
 			},
@@ -285,17 +285,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "femme_adulte/matilda__marchand__need_supplies_for_the_road.mp3",
 						text = "Need supplies for the road?",
-						asset = "",
+						asset = "139097731805524",
 					},
 					{
 						file = "femme_adulte/matilda__marchand__take_a_look_at_my_wares_friend.mp3",
 						text = "Take a look at my wares, friend.",
-						asset = "",
+						asset = "77987021018126",
 					},
 					{
 						file = "femme_adulte/matilda__marchand__welcome_browse_as_long_as_you_like.mp3",
 						text = "Welcome! Browse as long as you like.",
-						asset = "",
+						asset = "79293507566359",
 					},
 				},
 			},
@@ -309,46 +309,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/adam__adieu__see_you_soon.mp3",
 						text = "See you soon!",
-						asset = "",
+						asset = "96305036041376",
 					},
 				},
 				forgeron = {
 					{
 						file = "forgeron/adam__forgeron__bring_me_ore_i_ll_bring_you_a_sword.mp3",
 						text = "Bring me ore, I'll bring you a sword.",
-						asset = "",
+						asset = "97111543045111",
 					},
 					{
 						file = "forgeron/adam__forgeron__honest_work_honest_iron.mp3",
 						text = "Honest work, honest iron.",
-						asset = "",
+						asset = "140193990774266",
 					},
 					{
 						file = "forgeron/adam__forgeron__mind_the_sparks.mp3",
 						text = "Mind the sparks!",
-						asset = "",
+						asset = "122630738589859",
 					},
 					{
 						file = "forgeron/adam__forgeron__need_a_blade.mp3",
 						text = "Need a blade?",
-						asset = "",
+						asset = "87887790098289",
 					},
 				},
 				salut = {
 					{
 						file = "forgeron/adam__salut__ah_a_new_face.mp3",
 						text = "Ah, a new face.",
-						asset = "",
+						asset = "136958380167988",
 					},
 					{
 						file = "forgeron/adam__salut__oh_hello_how_are_you.mp3",
 						text = "Oh, hello! How are you?",
-						asset = "",
+						asset = "83670305384184",
 					},
 					{
 						file = "forgeron/adam__salut__welcome_welcome.mp3",
 						text = "Welcome, welcome!",
-						asset = "",
+						asset = "97568903593877",
 					},
 				},
 			},
@@ -360,17 +360,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/adam__forgeron__bring_me_your_gear_i_ll_fix_it.mp3",
 						text = "Bring me your gear, I'll fix it.",
-						asset = "",
+						asset = "127497709822485",
 					},
 					{
 						file = "forgeron/adam__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3",
 						text = "Hello! Looking for steel, or a sharp blade?",
-						asset = "",
+						asset = "125539596477282",
 					},
 					{
 						file = "forgeron/adam__forgeron__want_to_see_my_latest_work.mp3",
 						text = "Want to see my latest work?",
-						asset = "",
+						asset = "78449751654732",
 					},
 				},
 			},
@@ -382,46 +382,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/callenord__adieu__farewell_adventurer.mp3",
 						text = "Farewell, adventurer.",
-						asset = "",
+						asset = "74685670798993",
 					},
 				},
 				forgeron = {
 					{
 						file = "forgeron/callenord__forgeron__hammer_and_heat_that_s_all_it_is.mp3",
 						text = "Hammer and heat, that's all it is.",
-						asset = "",
+						asset = "120162390839326",
 					},
 					{
 						file = "forgeron/callenord__forgeron__i_ll_sharpen_that_for_you.mp3",
 						text = "I'll sharpen that for you.",
-						asset = "",
+						asset = "72364997903619",
 					},
 					{
 						file = "forgeron/callenord__forgeron__quality_takes_time.mp3",
 						text = "Quality takes time.",
-						asset = "",
+						asset = "134220761724783",
 					},
 					{
 						file = "forgeron/callenord__forgeron__your_armor_needs_mending.mp3",
 						text = "Your armor needs mending.",
-						asset = "",
+						asset = "112166875051854",
 					},
 				},
 				salut = {
 					{
 						file = "forgeron/callenord__salut__come_closer_don_t_be_shy.mp3",
 						text = "Come closer, don't be shy.",
-						asset = "",
+						asset = "87953096049252",
 					},
 					{
 						file = "forgeron/callenord__salut__good_to_see_you_again.mp3",
 						text = "Good to see you again.",
-						asset = "",
+						asset = "96766935644697",
 					},
 					{
 						file = "forgeron/callenord__salut__hello_how_are_you_today.mp3",
 						text = "Hello, how are you today?",
-						asset = "",
+						asset = "88617934722877",
 					},
 				},
 			},
@@ -433,17 +433,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/callenord__forgeron__bring_me_your_gear_i_ll_fix_it.mp3",
 						text = "Bring me your gear, I'll fix it.",
-						asset = "",
+						asset = "91997831703558",
 					},
 					{
 						file = "forgeron/callenord__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3",
 						text = "Hello! Looking for steel, or a sharp blade?",
-						asset = "",
+						asset = "110190920735372",
 					},
 					{
 						file = "forgeron/callenord__forgeron__want_to_see_my_latest_work.mp3",
 						text = "Want to see my latest work?",
-						asset = "",
+						asset = "127918513916884",
 					},
 				},
 			},
@@ -455,46 +455,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/callum__adieu__safe_travels_friend.mp3",
 						text = "Safe travels, friend.",
-						asset = "",
+						asset = "126751325836459",
 					},
 				},
 				forgeron = {
 					{
 						file = "forgeron/callum__forgeron__finest_steel_in_the_realm.mp3",
 						text = "Finest steel in the realm.",
-						asset = "",
+						asset = "111260883195792",
 					},
 					{
 						file = "forgeron/callum__forgeron__honest_work_honest_iron.mp3",
 						text = "Honest work, honest iron.",
-						asset = "",
+						asset = "96660915181452",
 					},
 					{
 						file = "forgeron/callum__forgeron__need_a_blade.mp3",
 						text = "Need a blade?",
-						asset = "",
+						asset = "124195614195162",
 					},
 					{
 						file = "forgeron/callum__forgeron__the_fire_never_lies.mp3",
 						text = "The fire never lies.",
-						asset = "",
+						asset = "85544426101484",
 					},
 				},
 				salut = {
 					{
 						file = "forgeron/callum__salut__good_day_to_you.mp3",
 						text = "Good day to you.",
-						asset = "",
+						asset = "127571660648166",
 					},
 					{
 						file = "forgeron/callum__salut__hello_there_traveler.mp3",
 						text = "Hello there, traveler.",
-						asset = "",
+						asset = "116158107633085",
 					},
 					{
 						file = "forgeron/callum__salut__well_met_friend.mp3",
 						text = "Well met, friend!",
-						asset = "",
+						asset = "132837785691327",
 					},
 				},
 			},
@@ -506,17 +506,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/callum__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3",
 						text = "Hello! Looking for steel, or a sharp blade?",
-						asset = "",
+						asset = "134920307764501",
 					},
 					{
 						file = "forgeron/callum__forgeron__need_something_forged_or_repaired.mp3",
 						text = "Need something forged or repaired?",
-						asset = "",
+						asset = "133160125522122",
 					},
 					{
 						file = "forgeron/callum__forgeron__want_to_see_my_latest_work.mp3",
 						text = "Want to see my latest work?",
-						asset = "",
+						asset = "119113100292482",
 					},
 				},
 			},
@@ -528,46 +528,46 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/jeff__adieu__take_care_out_there.mp3",
 						text = "Take care out there.",
-						asset = "",
+						asset = "94859120440463",
 					},
 				},
 				forgeron = {
 					{
 						file = "forgeron/jeff__forgeron__bring_me_ore_i_ll_bring_you_a_sword.mp3",
 						text = "Bring me ore, I'll bring you a sword.",
-						asset = "",
+						asset = "130569105134859",
 					},
 					{
 						file = "forgeron/jeff__forgeron__mind_the_sparks.mp3",
 						text = "Mind the sparks!",
-						asset = "",
+						asset = "82830431559916",
 					},
 					{
 						file = "forgeron/jeff__forgeron__quality_takes_time.mp3",
 						text = "Quality takes time.",
-						asset = "",
+						asset = "107231650167930",
 					},
 					{
 						file = "forgeron/jeff__forgeron__your_armor_needs_mending.mp3",
 						text = "Your armor needs mending.",
-						asset = "",
+						asset = "101070145636751",
 					},
 				},
 				salut = {
 					{
 						file = "forgeron/jeff__salut__fine_weather_today_isn_t_it.mp3",
 						text = "Fine weather today, isn't it?",
-						asset = "",
+						asset = "101744730449857",
 					},
 					{
 						file = "forgeron/jeff__salut__greetings_adventurer.mp3",
 						text = "Greetings, adventurer.",
-						asset = "",
+						asset = "135918565715636",
 					},
 					{
 						file = "forgeron/jeff__salut__hey_nice_to_see_you.mp3",
 						text = "Hey! Nice to see you.",
-						asset = "",
+						asset = "89666841768110",
 					},
 				},
 			},
@@ -579,17 +579,17 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "forgeron/jeff__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3",
 						text = "Hello! Looking for steel, or a sharp blade?",
-						asset = "",
+						asset = "131832999427996",
 					},
 					{
 						file = "forgeron/jeff__forgeron__need_something_forged_or_repaired.mp3",
 						text = "Need something forged or repaired?",
-						asset = "",
+						asset = "72064559353549",
 					},
 					{
 						file = "forgeron/jeff__forgeron__want_to_see_my_latest_work.mp3",
 						text = "Want to see my latest work?",
-						asset = "",
+						asset = "118334921524644",
 					},
 				},
 			},
@@ -603,41 +603,41 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "garde/alan__adieu__safe_travels_friend.mp3",
 						text = "Safe travels, friend.",
-						asset = "",
+						asset = "108177007895104",
 					},
 				},
 				garde = {
 					{
 						file = "garde/alan__garde__all_quiet_on_my_watch.mp3",
 						text = "All quiet on my watch.",
-						asset = "",
+						asset = "73440639297913",
 					},
 					{
 						file = "garde/alan__garde__halt_state_your_business.mp3",
 						text = "Halt! State your business.",
-						asset = "",
+						asset = "94915818700283",
 					},
 					{
 						file = "garde/alan__garde__keep_the_peace.mp3",
 						text = "Keep the peace.",
-						asset = "",
+						asset = "124444402274606",
 					},
 					{
 						file = "garde/alan__garde__move_along_citizen.mp3",
 						text = "Move along, citizen.",
-						asset = "",
+						asset = "80315041348254",
 					},
 				},
 				salut = {
 					{
 						file = "garde/alan__salut__good_day_to_you.mp3",
 						text = "Good day to you.",
-						asset = "",
+						asset = "92577953119608",
 					},
 					{
 						file = "garde/alan__salut__hello_there_traveler.mp3",
 						text = "Hello there, traveler.",
-						asset = "",
+						asset = "106341083112519",
 					},
 					{
 						file = "garde/alan__salut__well_met_friend.mp3",
@@ -1852,7 +1852,7 @@ local NpcVoices: { [string]: { Voice } } = {
 					{
 						file = "vieil_homme/bill__salut__hello_there_traveler.mp3",
 						text = "Hello there, traveler.",
-						asset = "",
+						asset = "99293320646248",
 					},
 					{
 						file = "vieil_homme/bill__salut__well_met_friend.mp3",
