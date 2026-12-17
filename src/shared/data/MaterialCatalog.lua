@@ -2,7 +2,7 @@
 -- GÉNÉRÉ par tools/gen/gen_materials.py : ne pas modifier à la main.
 -- Colonnes : id, famille, niveau (1 à 8), nom, source, région, animal ou silhouette.
 
-export type Row = { string | number }
+export type Row = { any }
 
 local rows: { Row } = {
 	{

@@ -186,7 +186,7 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8") as f:
     f.write("--!strict\n-- GÉNÉRÉ par tools/gen/gen_materials.py : ne pas modifier à la main.\n")
     f.write("-- Colonnes : id, famille, niveau (1 à 8), nom, source, région, animal ou silhouette.\n\n")
-    f.write("export type Row = { string | number }\n\nlocal rows: { Row } = {\n")
+    f.write("export type Row = { any }\n\nlocal rows: { Row } = {\n")
     for i, fam, lv, name, src, reg, an in rows:
         extra = f', "{reg}"' if reg else ", false"
         extra += f', "{an}"' if an else ", false"
