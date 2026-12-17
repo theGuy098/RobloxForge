@@ -3,16 +3,16 @@
 -- « famille_big » pour les compétences lourdes et les ultimes. Cinq fichiers de trois familles
 -- (fx/classes/groupeN.lua), fusionnés ici.
 local groups = {
-	require("./classes/groupe1"),
-	require("./classes/groupe2"),
-	require("./classes/groupe3"),
-	require("./classes/groupe4"),
-	require("./classes/groupe5"),
+	require("./classes/groupe1") :: any,
+	require("./classes/groupe2") :: any,
+	require("./classes/groupe3") :: any,
+	require("./classes/groupe4") :: any,
+	require("./classes/groupe5") :: any,
 }
 
 local all: { [string]: any } = {}
 for _, group in groups do
-	for key, move in group do
+	for key, move in group :: { [string]: any } do
 		all[key] = move
 	end
 end
