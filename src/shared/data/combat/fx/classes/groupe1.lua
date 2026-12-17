@@ -281,18 +281,14 @@ return {
 				c = "primary",
 				c2 = "glow",
 			}),
-			L(
-				"ring",
-				0.13,
-				{
-					at = "ground_target",
-					radius = 17,
-					life = 0.5,
-					flat = 1,
-					c = "dark",
-					c2 = "white",
-				}
-			),
+			L("ring", 0.13, {
+				at = "ground_target",
+				radius = 17,
+				life = 0.5,
+				flat = 1,
+				c = "dark",
+				c2 = "white",
+			}),
 			L("sparks", 0.1, {
 				at = "target",
 				count = 34,

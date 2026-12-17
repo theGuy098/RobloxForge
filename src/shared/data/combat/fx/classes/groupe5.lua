@@ -51,18 +51,14 @@ return {
 				{ at = "target", radius = 8, life = 0.4, flat = 0, c = "primary", c2 = "glow" }
 			),
 			L("light", 0, { at = "target", range = 24, brightness = 3, life = 0.25, c = "glow" }),
-			L(
-				"ring",
-				0.08,
-				{
-					at = "target",
-					radius = 6.5,
-					life = 0.35,
-					flat = 1,
-					c = "secondary",
-					c2 = "white",
-				}
-			),
+			L("ring", 0.08, {
+				at = "target",
+				radius = 6.5,
+				life = 0.35,
+				flat = 1,
+				c = "secondary",
+				c2 = "white",
+			}),
 			L(
 				"shards",
 				0.1,
@@ -276,19 +272,15 @@ return {
 				0.02,
 				{ at = "ground_front", n = 0, radius = 8, life = 0.55, c = "primary" }
 			),
-			L(
-				"ring",
-				0.12,
-				{
-					at = "front",
-					n = 2,
-					radius = 10,
-					life = 0.45,
-					flat = 0,
-					c = "glow",
-					c2 = "white",
-				}
-			),
+			L("ring", 0.12, {
+				at = "front",
+				n = 2,
+				radius = 10,
+				life = 0.45,
+				flat = 0,
+				c = "glow",
+				c2 = "white",
+			}),
 			L("ring", 0.2, {
 				at = "front",
 				n = 2,
