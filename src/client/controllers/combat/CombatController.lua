@@ -218,6 +218,47 @@ function CombatController.aimPoint(): Vector3
 	return if hit then hit.Position else ray.Origin + ray.Direction * 60
 end
 
+-- Une compétence qui demande plus d'une seconde d'incantation se verrouille toute seule : la cible
+-- la plus proche du viseur (écran), sinon la plus proche du joueur, sinon un point devant lui.
+-- Les compétences plus rapides gardent la visée manuelle.
+local LOCK_ON_SECONDS = 1.0
+local LOCK_ON_RANGE = 70
+
+local function lockOn(character: Model, root: BasePart): Vector3
+	local camera = Workspace.CurrentCamera
+	local center = if camera then camera.ViewportSize / 2 else Vector2.zero
+	if camera and UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then
+		center = UserInputService:GetMouseLocation()
+	end
+	local nearestToCrosshair: BasePart? = nil
+	local crosshairGap = math.huge
+	local nearestToPlayer: BasePart? = nil
+	local playerGap = math.huge
+	for _, monster in monsters() do
+		local distance = (monster.Position - root.Position).Magnitude
+		if distance > LOCK_ON_RANGE then
+			continue
+		end
+		if distance < playerGap then
+			nearestToPlayer, playerGap = monster, distance
+		end
+		if camera then
+			local screen, onScreen = camera:WorldToViewportPoint(monster.Position)
+			if onScreen then
+				local gap = (Vector2.new(screen.X, screen.Y) - center).Magnitude
+				if gap < crosshairGap then
+					nearestToCrosshair, crosshairGap = monster, gap
+				end
+			end
+		end
+	end
+	local chosen = nearestToCrosshair or nearestToPlayer
+	if chosen then
+		return chosen.Position
+	end
+	return root.Position + root.CFrame.LookVector * 14
+end
+
 -- Oriente le personnage vers la visée (0,05 s) et renvoie l'angle envoyé au serveur.
 local function face(root: BasePart, humanoid: Humanoid, aim: Vector3, hold: number): number
 	local flat = Vector3.new(aim.X - root.Position.X, 0, aim.Z - root.Position.Z)
@@ -414,6 +455,10 @@ function CombatController.attack()
 	tryAttack()
 end
 
+-- Clé de mise en scène de chaque touche de compétence (data/combat/fx/slots).
+local SLOT_KEYS: { [string]: string } =
+	{ skill1 = "slot_r", skill2 = "slot_f", ultimate = "slot_g" }
+
 -- Capacité 1, capacité 2 ou ultime.
 function CombatController.use(slot: string)
 	local character, humanoid, root = living()
@@ -466,11 +511,14 @@ function CombatController.use(slot: string)
 	busyUntil = now + total * 0.9
 	ComboMachine.reset(machine)
 
-	local aim = CombatController.aimPoint()
+	local aim = if total > LOCK_ON_SECONDS
+		then lockOn(character, root)
+		else CombatController.aimPoint()
 	local yaw = face(root, humanoid, aim, total)
 	send(slot, yaw, aim)
 
 	local context = contextFor(character, data.id, weaponId, aim)
+	context.slot = SLOT_KEYS[slot]
 	context.onHit = function(kind: string)
 		local shape = table.clone(Balance.bricks[kind] or {}) :: any
 		if shape.kind == "Box" and shape.behind then
@@ -639,6 +687,7 @@ local function onAction(event: any)
 	if event.kind == "combo" then
 		Performer.combo(context, event.step, event.speed or 1)
 	elseif event.kind == "skill1" or event.kind == "skill2" or event.kind == "ultimate" then
+		context.slot = SLOT_KEYS[event.kind]
 		Performer.sequence(context, event.steps, event.speed or 1)
 	elseif event.kind == "dodge" or event.kind == "roll" then
 		Performer.dodge(context, event.direction or "front", event.kind == "roll")

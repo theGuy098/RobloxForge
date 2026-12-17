@@ -20,6 +20,29 @@ local modules: { [string]: any } = {
 	batons_damnes = require("./fx/batons_damnes"),
 }
 
+local slotModules: { [string]: any } = {
+	epees = require("./fx/slots/epees"),
+	dagues = require("./fx/slots/dagues"),
+	lances = require("./fx/slots/lances"),
+	haches = require("./fx/slots/haches"),
+	masses = require("./fx/slots/masses"),
+	fleaux = require("./fx/slots/fleaux"),
+	arcs = require("./fx/slots/arcs"),
+	arbaletes = require("./fx/slots/arbaletes"),
+	batons_feu = require("./fx/slots/batons_feu"),
+	batons_givre = require("./fx/slots/batons_givre"),
+	batons_lumiere = require("./fx/slots/batons_lumiere"),
+	batons_damnes = require("./fx/slots/batons_damnes"),
+}
+
+-- Signature de chaque touche (R, F, G) : clés "slot_r", "slot_f", "slot_g", phases cast (ouverture)
+-- et impact (finale), jouées autour de la chaîne de briques (fx/slots/<catégorie>.lua).
+for category, set in modules do
+	for key, move in slotModules[category] do
+		set[key] = move
+	end
+end
+
 local FxData = {}
 
 FxData.categories = modules

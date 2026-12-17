@@ -38,8 +38,18 @@ local function expected(categoryId)
 	for _, brick in Bricks.families[category.moveset.family] do
 		table.insert(list, { key = brick, phases = { "cast", "release", "impact" } })
 	end
+	for _, key in { "slot_r", "slot_f", "slot_g" } do
+		table.insert(list, { key = key, phases = { "cast", "impact" } })
+	end
 	return list
 end
+
+-- Les touches ont une signature plus riche que les briques (G : la plus spectaculaire).
+local SLOT_MIN = {
+	slot_r = { cast = 4, impact = 7 },
+	slot_f = { cast = 4, impact = 7 },
+	slot_g = { cast = 6, impact = 10 },
+}
 
 return function()
 	describe("FxSpec : vocabulaire", function()
@@ -91,7 +101,9 @@ return function()
 							error(`{categoryId}.{entry.key} : phase « {phase} » manquante`)
 						end
 						local layers = move[phase].layers
-						local minimum = MIN_LAYERS[phase]
+						local minimum = if SLOT_MIN[entry.key]
+							then SLOT_MIN[entry.key][phase]
+							else MIN_LAYERS[phase]
 						if #layers < minimum then
 							error(
 								`{categoryId}.{entry.key}.{phase} : {#layers} couches, il en faut au moins {minimum}`

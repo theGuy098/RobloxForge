@@ -28,6 +28,7 @@ export type Context = {
 	theme: string?,
 	fxKey: string?, -- "m1_n" (coup de l'enchaînement) ou identifiant de brique
 	fxKind: string?, -- "m1" | "brick"
+	slot: string?, -- "slot_r" | "slot_f" | "slot_g" : touche de la compétence en cours
 	hitCount: number?,
 	hitTotal: number?,
 	look: CombatFx.Look,
@@ -572,9 +573,16 @@ function Performer.sequence(
 	onDone: (() -> ())?
 )
 	local token = renew(context.character)
+	-- Signature de la touche (R, F ou G) : ouverture avant la première brique, finale après la dernière.
+	if context.slot then
+		FxDirector.fire(fxEnv(context, context.aim), context.slot, "cast")
+	end
 	local function step(index: number)
 		local entry = steps[index]
 		if not entry or tokens[context.character] ~= token then
+			if context.slot and entry == nil and tokens[context.character] == token then
+				FxDirector.fire(fxEnv(context, context.aim), context.slot, "impact")
+			end
 			if onDone then
 				onDone()
 			end

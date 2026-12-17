@@ -113,6 +113,29 @@ def _skill(kind, phase, w, b, seed, elem=None):
     raise ValueError(phase)
 
 
+# Type de mouvement sonore de R, F et G pour chaque catégorie (d'après leurs compétences).
+SLOT_KIND = {
+    "epees": ("dash", "wave", "charged"), "dagues": ("dash", "flurry", "spin"),
+    "lances": ("dash", "spin", "charged"), "haches": ("spin", "slam", "charged"),
+    "masses": ("slam", "charged", "slam"), "fleaux": ("spin", "wave", "spin"),
+    "arcs": ("rain", "charged", "rain"), "arbaletes": ("dash", "flurry", "charged"),
+    "batons_feu": ("wave", "slam", "slam"), "batons_givre": ("wave", "beam", "slam"),
+    "batons_lumiere": ("beam", "wave", "summon"), "batons_damnes": ("summon", "wave", "summon"),
+}
+
+
+def _slot(index, phase, kind, w, b, seed):
+    """Signature d'une touche : le mouvement de base + un accent propre à R, F ou G (G : le plus grand)."""
+    base = _skill(kind, phase, w, b, seed)
+    if index < 2:
+        accent = (R.pop_flash(0.3, seed + 5, b) if index == 0 else R.shock_ring(0.5, 3600, 500, seed + 5, b))
+        return S.mix([(base, 0, 0), (accent, 0.02 if phase == "cast" else 0.0, -5)])
+    if phase == "cast":
+        return S.mix([(base, 0, 0), (R.summon_pulse(1.2, seed + 6, 70), 0, -4), (R.magic_charge(1.2, seed + 7, 200, 1400, b), 0, -6)])
+    return S.mix([(base, 0, 0), (R.heavy_boom(1.4, 0.9, seed + 6, True), 0, -3), (R.thunder_crack(1.4, seed + 7, 0.7), 0.05, -7),
+                  (R.holy_chime(1.6, seed + 8, 440 + 90 * b), 0.1, -10)])
+
+
 THEMES = {
     "acier": dict(swing=lambda s: R.blade_slash(0.2, 0.9, s, 0.1, True, 3000, 9000), hit=lambda s: R.metal_hit(0.3, 0.25, 0.95, s, 1800),
                   cast=lambda s: R.magic_charge(0.5, s, 500, 1600, 0.8), impact=lambda s: R.shock_ring(0.5, 5000, 800, s, 1.0)),
@@ -174,6 +197,11 @@ def catalog():
             for k, phase in enumerate(("cast", "release", "impact")):
                 out[f"{cat}.{brick}.{phase}"] = coloured(cat, lambda kind=kind, phase=phase, j=j, k=k:
                                                  _skill(kind, phase, w, b, base + 200 + 10 * j + (k * 3), d.get("elem")))
+    for cat, d in IDENT.items():
+        base, w, b = SEED[cat] + 700, d["weight"], d["bright"]
+        for si, slot in enumerate(("slot_r", "slot_f", "slot_g")):
+            out[f"{cat}.{slot}.cast"] = coloured(cat, lambda si=si, base=base, w=w, b=b: _slot(si, "cast", SLOT_KIND[cat][si], w, b, base + 40 * si))
+            out[f"{cat}.{slot}.impact"] = coloured(cat, lambda si=si, base=base, w=w, b=b: _slot(si, "impact", SLOT_KIND[cat][si], w, b, base + 40 * si + 11))
     for t, fns in THEMES.items():
         for k, (phase, fn) in enumerate(fns.items()):
             out[f"elem.{t}.{phase}"] = (lambda fn=fn, k=k, t=t: fn(9000 + 17 * k + len(t)))
