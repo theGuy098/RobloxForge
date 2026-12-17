@@ -24,6 +24,7 @@ type Attaque = {
 	preparation: number,
 	duree: number,
 	numero: number,
+	variante: string?,
 }
 
 export type Lecteur = {
@@ -198,6 +199,10 @@ local function observer(l: Lecteur, anchor: BasePart)
 				preparation = nombre(anchor:GetAttribute("AttackPrepare"), 0.5),
 				duree = nombre(anchor:GetAttribute("AttackDuration"), 1),
 				numero = compte,
+				variante = (function()
+					local v = anchor:GetAttribute("AttackVariant")
+					return if type(v) == "string" and v ~= "" then v else nil
+				end)(),
 			}
 		end
 	end
@@ -277,9 +282,11 @@ function Lecteur.mettreAJour(
 				preparation = attaque.preparation,
 				duree = attaque.duree,
 				numero = attaque.numero,
+				variante = attaque.variante,
 			}
 			else nil,
 	})
+	l.params.variante = if attaque then attaque.variante else nil
 	local fondu = if choix.bref then Performance.fonduBref else Performance.fondu
 	return Lecteur.jouer(l, choix.anim, choix.t, choix.duree, choix.cle, fondu, dt)
 end

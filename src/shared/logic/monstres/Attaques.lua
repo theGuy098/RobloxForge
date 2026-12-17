@@ -23,8 +23,22 @@ export type Profil = {
 		tir: boolean,
 		degats: number, -- par coup
 	},
-	charge: { longueur: number, preparation: number, recuperation: number, degats: number },
-	cone: { rayon: number, angle: number, preparation: number, degats: number },
+	charge: {
+		longueur: number,
+		preparation: number,
+		recuperation: number,
+		degats: number,
+		variante: string?,
+		effet: string?,
+	},
+	cone: {
+		rayon: number,
+		angle: number,
+		preparation: number,
+		degats: number,
+		variante: string?,
+		effet: string?,
+	},
 }
 
 export type Attaque = {
@@ -245,17 +259,21 @@ function Attaques.new(reglages: any): Attaques
 				),
 				preparation = preparation(defCharge.preparation, repli.charge.preparation),
 				recuperation = selon(charge.recuperation),
-				degats = charge.degats,
+				degats = charge.degats * math.clamp(defCharge.degats or 1, 0.5, 2.5),
+				variante = defCharge.variante,
+				effet = defCharge.effet,
 			},
 			cone = {
 				rayon = largeur / 2 + (defCone.portee or repli.cone.portee),
 				angle = math.clamp(
 					defCone.angle or repli.cone.angle,
 					cone.angle.min,
-					cone.angle.max
+					if defCone.variante == "onde" then 360 else cone.angle.max
 				),
 				preparation = preparation(defCone.preparation, repli.cone.preparation),
-				degats = cone.degats,
+				degats = cone.degats * math.clamp(defCone.degats or 1, 0.5, 2.5),
+				variante = defCone.variante,
+				effet = defCone.effet,
 			},
 		}
 	end

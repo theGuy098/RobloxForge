@@ -17,6 +17,7 @@ local Catalogue = require(Shared.data.monstres.catalogue)
 local Equilibrage = require(Shared.data.monstres.equilibrage)
 local MonsterAI = require(Shared.logic.MonsterAI)
 local Attaques = require(Shared.logic.monstres.Attaques)
+local Styles = require(Shared.logic.monstres.Styles)
 local Skills = require(Shared.logic.Skills)
 local VfxRules = require(Shared.logic.VfxRules)
 local VfxZone = require(Shared.logic.VfxZone)
@@ -26,6 +27,17 @@ local VfxService = require(script.Parent.VfxService)
 
 local MARKER_NAME = "AttackWarning" -- un Model : retiré aussi des copies de la finition
 local MARKER_COLOR = Color3.fromRGB(230, 50, 40)
+-- Teinte du marqueur selon l'effet de la compétence (feu, glace, venin...).
+local EFFECT_COLORS: { [string]: Color3 } = {
+	brulure = Color3.fromRGB(255, 120, 30),
+	gel = Color3.fromRGB(110, 190, 255),
+	poison = Color3.fromRGB(110, 210, 70),
+	attire = Color3.fromRGB(190, 70, 220),
+	repousse = Color3.fromRGB(240, 200, 60),
+	etourdit = Color3.fromRGB(255, 240, 120),
+	saignement = Color3.fromRGB(170, 20, 40),
+}
+local markerColor = MARKER_COLOR
 local MARKER_SLICE = math.rad(15) -- tranche d'un marqueur en cône
 
 local ai = MonsterAI.new(MonsterAIData)
@@ -127,6 +139,11 @@ function MonsterService.newBody(part: Part, boss: boolean, damageFactor: number)
 	part.CanCollide = false
 	local species = part:GetAttribute("Species")
 	local def = if type(species) == "string" then Catalogue[species] else nil
+	local variantOf = part:GetAttribute("VariantOf")
+	local style = if type(species) == "string"
+		then Styles.pour(species, if type(variantOf) == "string" then variantOf else nil)
+		else nil
+	def = Styles.appliquer(def, style)
 	local body: Body = {
 		brain = ai.newBrain(),
 		home = part.CFrame,
@@ -192,7 +209,7 @@ local function markerPart(model: Model, part: BasePart, size: Vector3, cframe: C
 	part.Name = "Zone"
 	part.Size = size
 	part.CFrame = cframe
-	part.Color = MARKER_COLOR
+	part.Color = markerColor
 	part.Material = Enum.Material.Neon
 	part.Transparency = 0.65
 	part.Anchored = true
@@ -204,8 +221,9 @@ local function markerPart(model: Model, part: BasePart, size: Vector3, cframe: C
 end
 
 -- Marqueur rouge au sol, à la forme exacte de la zone testée. Il dure le temps de la préparation.
-local function showMarker(body: Body, zone: VfxZone.Zone, duration: number)
+local function showMarker(body: Body, zone: VfxZone.Zone, duration: number, effet: string?)
 	clearMarker(body)
+	markerColor = (if effet then EFFECT_COLORS[effet] else nil) or MARKER_COLOR
 	local part = body.part
 	local start = body.origin - Vector3.new(0, part.Size.Y / 2 - 0.25, 0)
 	local extent = VfxZone.extent(zone)
@@ -359,6 +377,28 @@ local function damagePlayer(monster: Monster, item: Seen, scale: number, unavoid
 	})
 end
 
+-- Effet de position d'une compétence : « attire » ramène le joueur vers le monstre (main qui
+-- attrape), « repousse » l'éloigne. Les autres effets (brûlure, gel...) sont de la mise en scène.
+local function applyEffect(monster: Monster, item: Seen, effet: string?)
+	if effet ~= "attire" and effet ~= "repousse" then
+		return
+	end
+	local part = monster.part
+	local offset = flatten(item.root.Position - part.Position)
+	if offset.Magnitude < 0.1 then
+		return
+	end
+	local keep = part.Size.X / 2 + 3
+	local target = if effet == "attire"
+		then part.Position + offset.Unit * math.min(offset.Magnitude, keep)
+		else item.root.Position + offset.Unit * 12
+	if isSafe(target.X, target.Z) or groundAt(target.X, item.root.Position.Y, target.Z) == nil then
+		return
+	end
+	item.root.CFrame = CFrame.new(target.X, item.root.Position.Y, target.Z)
+		* item.root.CFrame.Rotation
+end
+
 -- M1 : portée et angle vérifiés à l'instant de l'impact ; l'esquive ne protège pas.
 local function strikeM1(monster: Monster)
 	local body, part = monster.body, monster.part
@@ -421,6 +461,7 @@ local function strikeCone(monster: Monster)
 		then
 			playVfx(monster, "attack", item.root)
 			damagePlayer(monster, item, body.profil.cone.degats, false)
+			applyEffect(monster, item, body.profil.cone.effet)
 		end
 	end
 end
@@ -464,6 +505,7 @@ local function advanceCharge(monster: Monster, attaque: Attaques.Attaque, now: n
 			body.touched[item.player] = true
 			playVfx(monster, "attack", item.root)
 			damagePlayer(monster, item, body.profil.charge.degats, false)
+			applyEffect(monster, item, body.profil.charge.effet)
 		end
 	end
 	body.covered = distance
@@ -565,12 +607,31 @@ local function launch(
 	body.travel, body.covered = travel, 0
 	table.clear(body.touched)
 	if genre == "charge" then
-		showMarker(body, Attaques.zoneCharge(body.profil, travel), attaque.preparation)
+		showMarker(
+			body,
+			Attaques.zoneCharge(body.profil, travel),
+			attaque.preparation,
+			body.profil.charge.effet
+		)
 	elseif genre == "cone" then
-		showMarker(body, Attaques.zoneCone(body.profil), attaque.preparation)
+		showMarker(
+			body,
+			Attaques.zoneCone(body.profil),
+			attaque.preparation,
+			body.profil.cone.effet
+		)
 	end
 	part:SetAttribute("AnimState", "idle")
 	part:SetAttribute("AttackKind", genre)
+	part:SetAttribute(
+		"AttackVariant",
+		(
+			if genre == "charge"
+				then body.profil.charge.variante
+				elseif genre == "cone" then body.profil.cone.variante
+				else nil
+		) or ""
+	)
 	part:SetAttribute("AttackStart", Workspace:GetServerTimeNow())
 	part:SetAttribute("AttackPrepare", attaque.preparation)
 	part:SetAttribute("AttackDuration", attaque.duree)

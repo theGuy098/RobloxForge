@@ -1,11 +1,15 @@
 --!strict
--- Construit les armures en Parts sur la poupée R15 (personnage ou mannequin d'aperçu) à partir des
--- primitives de data/ArmorLooks.lua. Aucune dépendance à un service : le serveur l'utilise pour habiller
--- les joueurs, le client pour les aperçus de l'inventaire.
+-- Construit les armures sur la poupée R15 (personnage ou mannequin d'aperçu). Deux chemins :
+--  - MeshPart (optionnel) : si ReplicatedStorage.ArmorVisuals.<id> contient des MeshPart nommés
+--    « <id>__<Os>__<rôle> » (voir docs/armures_meshpart.md), ils sont clonés et soudés à leur os ;
+--  - Parts (repli, comportement d'origine) : primitives de data/ArmorLooks.lua.
+-- Le serveur l'utilise pour habiller les joueurs, le client pour les aperçus de l'inventaire.
+-- Seul le chemin MeshPart lit ReplicatedStorage ; les primitives n'ont aucune dépendance à un service.
 
 local ArmorData = require("../data/ArmorData")
 local ArmorLooks = require("../data/ArmorLooks")
 local ArmorTextures = require("../data/ArmorTextures")
+local ArmorMeshPlan = require("./ArmorMeshPlan")
 
 local ArmorBuilder = {}
 
@@ -201,23 +205,102 @@ function ArmorBuilder.clear(character: Model, slot: string)
 	end
 end
 
+-- Modèle-patron ReplicatedStorage.ArmorVisuals.<id> et sa planification, ou nil, nil si aucun MeshPart exploitable.
+local function patron(pieceId: string): (Instance?, ArmorMeshPlan.Plan?)
+	local dossier = game:GetService("ReplicatedStorage"):FindFirstChild("ArmorVisuals")
+	if dossier == nil then
+		return nil, nil
+	end
+	local modele = dossier:FindFirstChild(pieceId)
+	if modele == nil or not (modele:IsA("Model") or modele:IsA("Folder")) then
+		return nil, nil
+	end
+	local noms: { string } = {}
+	for _, enfant in modele:GetChildren() do
+		if enfant:IsA("MeshPart") then
+			table.insert(noms, enfant.Name)
+		end
+	end
+	local plan = ArmorMeshPlan.plan(pieceId, noms)
+	if #plan.entrees == 0 then
+		return nil, nil
+	end
+	return modele, plan
+end
+
+-- Chemin MeshPart : clone chaque MeshPart du patron et le soude à son os. Convention : le pivot du MeshPart
+-- est le centre de son os (décalage nul) ; l'attribut « Decalage » (Vector3, en studs à l'échelle 1) corrige
+-- ce décalage. Taille et décalage suivent l'échelle du personnage (Model:ScaleTo).
+local function attachMaillages(
+	character: Model,
+	folder: Folder,
+	modele: Instance,
+	plan: ArmorMeshPlan.Plan
+)
+	local facteur = ArmorMeshPlan.facteur(character:GetScale())
+	for _, entree in plan.entrees do
+		local os = character:FindFirstChild(entree.bone)
+		local gabarit = modele:FindFirstChild(entree.name)
+		if os and os:IsA("BasePart") and gabarit and gabarit:IsA("MeshPart") then
+			local decalage = gabarit:GetAttribute("Decalage")
+			local dec = if typeof(decalage) == "Vector3" then decalage :: Vector3 else Vector3.zero
+			local piece = gabarit:Clone()
+			piece.Name = "ArmorPart"
+			piece.Size = gabarit.Size * facteur
+			piece.CFrame = os.CFrame * CFrame.new(dec * facteur)
+			piece.CanCollide = false
+			piece.CanQuery = false
+			piece.CanTouch = false
+			piece.Massless = true
+			piece.Anchored = false
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = os
+			weld.Part1 = piece
+			weld.Parent = piece
+			piece.Parent = folder
+		end
+	end
+end
+
+-- Vrai si la pièce a un patron de maillages (ReplicatedStorage.ArmorVisuals.<id>) exploitable.
+function ArmorBuilder.aMaillage(id: string): boolean
+	local _, plan = patron(id)
+	return plan ~= nil
+end
+
 -- Habille `character` (R15) avec la pièce `pieceId` ; remplace l'armure déjà posée à cet emplacement.
--- Renvoie le dossier créé, nil si la pièce est inconnue.
+-- Prend le chemin MeshPart si le patron existe, sinon les primitives. Renvoie le dossier créé,
+-- nil si la pièce est inconnue (ni patron ni primitives).
 function ArmorBuilder.attach(character: Model, pieceId: string): Folder?
 	local piece = ArmorData.byId[pieceId]
+	if piece == nil then
+		return nil
+	end
+	local modele, plan = patron(pieceId)
 	local looks = (ArmorLooks :: any)[pieceId]
-	if piece == nil or looks == nil then
+	if plan == nil and looks == nil then
 		return nil
 	end
 	ArmorBuilder.clear(character, piece.slot)
 	local folder = Instance.new("Folder")
 	folder.Name = FOLDER_PREFIX .. piece.slot
-	local palette = colors(piece.material, piece.theme)
-	for _, spec in looks do
-		local bone = character:FindFirstChild(spec.bone)
-		if bone and bone:IsA("BasePart") then
-			partFor(spec, bone, piece.material, palette, piece.theme, ArmorTextures.ids[pieceId]).Parent =
-				folder
+	if modele ~= nil and plan ~= nil then
+		attachMaillages(character, folder, modele, plan)
+	else
+		local palette = colors(piece.material, piece.theme)
+		for _, spec in looks do
+			local bone = character:FindFirstChild(spec.bone)
+			if bone and bone:IsA("BasePart") then
+				partFor(
+					spec,
+					bone,
+					piece.material,
+					palette,
+					piece.theme,
+					ArmorTextures.ids[pieceId]
+				).Parent =
+					folder
+			end
 		end
 	end
 	for _, part in folder:GetChildren() do

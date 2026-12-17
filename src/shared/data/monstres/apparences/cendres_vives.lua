@@ -16,6 +16,7 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			corps = { rgb = { 186, 78, 44 }, materiau = "Leather" },
 			second = { rgb = { 236, 168, 62 }, materiau = "Leather" },
 			sombre = { rgb = { 58, 44, 42 }, materiau = "Basalt" },
@@ -27,6 +28,7 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			detail = { rgb = { 170, 130, 40 }, materiau = "Rock" },
 			corps = { rgb = { 82, 50, 47 }, materiau = "Basalt" },
 			second = { rgb = { 236, 98, 34 }, materiau = "Rock" },
@@ -85,6 +87,7 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 255, 120, 40 }, materiau = "Sandstone" },
 			corps = { rgb = { 82, 28, 35 }, materiau = "Basalt" },
 			detail = { rgb = { 116, 56, 40 }, materiau = "Rock" },
@@ -122,8 +125,9 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 24, 158, 158 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 113, 147, 171 }, materiau = "Leather" },
+			corps = { rgb = { 24, 158, 158 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 250, 144, 37 }, materiau = "Sandstone" },
 		},
@@ -135,10 +139,11 @@ local apparences: { [string]: Apparence } = {
 		roles = {
 			second = { rgb = { 173, 217, 206 }, materiau = "Leather" },
 			corps = { rgb = { 102, 204, 136 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			detail = { rgb = { 250, 37, 73 }, materiau = "Sandstone" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
+			["or"] = { rgb = { 226, 178, 58 }, materiau = "Slate" },
 		},
 	},
 	naga_des_forges = {
@@ -146,10 +151,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 108, 80, 250 }, materiau = "Plaster" },
 			second = { rgb = { 186, 203, 255 }, materiau = "Leather" },
-			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			corps = { rgb = { 108, 80, 250 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
 	paon_des_crateres = {
@@ -157,10 +162,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 104, 51, 158 }, materiau = "Plaster" },
-			second = { rgb = { 167, 124, 171 }, materiau = "Leather" },
 			detail = { rgb = { 145, 250, 37 }, materiau = "Sandstone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 167, 124, 171 }, materiau = "Leather" },
+			corps = { rgb = { 104, 51, 158 }, materiau = "Plaster" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
@@ -169,11 +174,11 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 250, 137, 80 }, materiau = "Plaster" },
 			second = { rgb = { 255, 238, 186 }, materiau = "Leather" },
-			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 37, 179, 250 }, materiau = "Sandstone" },
+			corps = { rgb = { 250, 137, 80 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
 	vautour_ardent = {
@@ -181,10 +186,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 158, 105, 79 }, materiau = "Plaster" },
-			second = { rgb = { 171, 137, 140 }, materiau = "Leather" },
 			detail = { rgb = { 37, 74, 250 }, materiau = "Sandstone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 171, 137, 140 }, materiau = "Leather" },
+			corps = { rgb = { 158, 105, 79 }, materiau = "Plaster" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
@@ -193,10 +198,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 80, 250, 137 }, materiau = "Plaster" },
-			second = { rgb = { 186, 255, 238 }, materiau = "Leather" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			corps = { rgb = { 80, 250, 137 }, materiau = "Plaster" },
+			second = { rgb = { 186, 255, 238 }, materiau = "Leather" },
 			detail = { rgb = { 215, 37, 250 }, materiau = "Sandstone" },
 		},
 	},
@@ -205,10 +210,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 125, 250, 208 }, materiau = "Plaster" },
-			second = { rgb = { 204, 251, 255 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 204, 251, 255 }, materiau = "Leather" },
+			corps = { rgb = { 125, 250, 208 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 		},
 	},
 	crabe_du_magma = {
@@ -227,10 +232,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 229, 125, 250 }, materiau = "Plaster" },
-			second = { rgb = { 225, 204, 255 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 225, 204, 255 }, materiau = "Leather" },
+			corps = { rgb = { 229, 125, 250 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 37, 250, 108 }, materiau = "Sandstone" },
 		},
 	},
@@ -240,12 +245,12 @@ local apparences: { [string]: Apparence } = {
 		accent = "detail",
 		roles = {
 			second = { rgb = { 162, 171, 137 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			corps = { rgb = { 158, 145, 79 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 109, 37, 250 }, materiau = "Sandstone" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
+			["or"] = { rgb = { 226, 178, 58 }, materiau = "Slate" },
 		},
 	},
 	fantome_des_crateres = {
@@ -254,10 +259,10 @@ local apparences: { [string]: Apparence } = {
 		accent = "detail",
 		roles = {
 			corps = { rgb = { 125, 250, 229 }, materiau = "Plaster" },
-			second = { rgb = { 204, 242, 255 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 204, 242, 255 }, materiau = "Leather" },
 			detail = { rgb = { 250, 37, 179 }, materiau = "Sandstone" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
 		},
 	},
 	crapaud_des_cendres = {
@@ -265,21 +270,22 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 31, 60, 204 }, materiau = "Plaster" },
-			second = { rgb = { 143, 186, 217 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 143, 186, 217 }, materiau = "Leather" },
+			corps = { rgb = { 31, 60, 204 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 		},
 	},
 	gelee_des_crateres = {
 		dominante = "corps",
 		secondaire = "second",
-		accent = "ivoire",
+		accent = "detail",
 		roles = {
-			corps = { rgb = { 51, 122, 158 }, materiau = "Plaster" },
 			second = { rgb = { 124, 171, 167 }, materiau = "Leather" },
+			corps = { rgb = { 51, 122, 158 }, materiau = "Plaster" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			detail = { rgb = { 250, 37, 72 }, materiau = "Sandstone" },
 		},
 	},
 	hibou_des_geysers = {
@@ -287,10 +293,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 51, 158, 104 }, materiau = "Plaster" },
-			second = { rgb = { 124, 171, 167 }, materiau = "Leather" },
 			detail = { rgb = { 249, 37, 250 }, materiau = "Sandstone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 124, 171, 167 }, materiau = "Leather" },
+			corps = { rgb = { 51, 158, 104 }, materiau = "Plaster" },
 		},
 	},
 	lezard_du_magma = {
@@ -298,10 +304,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 119, 204, 102 }, materiau = "Plaster" },
-			second = { rgb = { 173, 217, 184 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 173, 217, 184 }, materiau = "Leather" },
+			corps = { rgb = { 119, 204, 102 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 108, 37, 250 }, materiau = "Sandstone" },
 		},
 	},
@@ -310,8 +316,9 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 125, 125, 250 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 204, 225, 255 }, materiau = "Leather" },
+			corps = { rgb = { 125, 125, 250 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 144, 250, 37 }, materiau = "Sandstone" },
 		},
@@ -321,10 +328,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 250, 250, 125 }, materiau = "Plaster" },
-			second = { rgb = { 234, 255, 204 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 234, 255, 204 }, materiau = "Leather" },
+			corps = { rgb = { 250, 250, 125 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 		},
 	},
 	tapir_des_crateres = {
@@ -332,8 +339,9 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 158, 158, 79 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 157, 171, 137 }, materiau = "Leather" },
+			corps = { rgb = { 158, 158, 79 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 37, 144, 250 }, materiau = "Sandstone" },
 		},
@@ -345,10 +353,11 @@ local apparences: { [string]: Apparence } = {
 		roles = {
 			second = { rgb = { 168, 255, 233 }, materiau = "Leather" },
 			corps = { rgb = { 37, 214, 250 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			detail = { rgb = { 250, 37, 108 }, materiau = "Sandstone" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
+			["or"] = { rgb = { 226, 178, 58 }, materiau = "Slate" },
 		},
 	},
 	faucheur_incandescent = {
@@ -356,11 +365,11 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
+			corps = { rgb = { 80, 250, 108 }, materiau = "Plaster" },
 			second = { rgb = { 186, 255, 226 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
-			corps = { rgb = { 80, 250, 108 }, materiau = "Plaster" },
 			detail = { rgb = { 250, 37, 109 }, materiau = "Sandstone" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
 		},
 	},
 	esprit_ardent = {
@@ -369,9 +378,9 @@ local apparences: { [string]: Apparence } = {
 		accent = "detail",
 		roles = {
 			corps = { rgb = { 204, 119, 102 }, materiau = "Plaster" },
-			detail = { rgb = { 37, 214, 250 }, materiau = "Sandstone" },
-			second = { rgb = { 217, 199, 173 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 217, 199, 173 }, materiau = "Leather" },
+			detail = { rgb = { 37, 214, 250 }, materiau = "Sandstone" },
 		},
 	},
 	pelerin_des_crateres = {
@@ -379,13 +388,13 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			second = { rgb = { 255, 204, 234 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			corps = { rgb = { 250, 125, 250 }, materiau = "Plaster" },
+			second = { rgb = { 255, 204, 234 }, materiau = "Leather" },
 			detail = { rgb = { 144, 250, 37 }, materiau = "Sandstone" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
+			["or"] = { rgb = { 226, 178, 58 }, materiau = "Slate" },
 		},
 	},
 	barde_de_lave = {
@@ -394,10 +403,10 @@ local apparences: { [string]: Apparence } = {
 		accent = "detail",
 		roles = {
 			second = { rgb = { 156, 113, 171 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			corps = { rgb = { 69, 24, 158 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 250, 215, 37 }, materiau = "Sandstone" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
 		},
 	},
 	serpent_des_fumerolles = {
@@ -405,10 +414,10 @@ local apparences: { [string]: Apparence } = {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 146, 204, 31 }, materiau = "Plaster" },
 			second = { rgb = { 161, 217, 143 }, materiau = "Leather" },
-			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			corps = { rgb = { 146, 204, 31 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
 	-- GEN:END

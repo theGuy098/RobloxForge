@@ -32,6 +32,7 @@ export type Entree = {
 		preparation: number,
 		duree: number,
 		numero: number,
+		variante: string?,
 	}?,
 }
 
@@ -75,6 +76,8 @@ function Poses.params(morphotype: string, animParams: AnimParams?, phase: number
 		amplitude = if animParams then animParams.amplitude else 1,
 		posture = if module == Generique or module == Volant then posture + 1 else posture,
 		phase = phase,
+		style = if animParams then animParams.style else nil,
+		allure = if animParams then animParams.allure else nil,
 	}
 end
 

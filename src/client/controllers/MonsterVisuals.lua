@@ -15,10 +15,10 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
 local WildlifeData = require(Shared.data.WildlifeData)
-local WildlifeData = require(Shared.data.WildlifeData)
 local Catalogue = require(Shared.data.monstres.catalogue)
 local Performance = require(Shared.data.monstres.performance)
 local Types = require(Shared.data.monstres.types)
+local Styles = require(Shared.logic.monstres.Styles)
 local Lecteur = require(script.Parent.monstres.Lecteur)
 local MonsterBuilder = require(script.Parent.monstres.MonsterBuilder)
 local ModelAnimator = require(script.Parent.ModelAnimator)
@@ -150,9 +150,17 @@ local function create(anchor: BasePart)
 	place(model, anchor)
 	local rig = ModelAnimator.new(model)
 	local def = Catalogue[source :: string]
+	local style = Styles.pour(species :: string, source :: string)
+	local animParams = if def then table.clone(def.animParams) else nil
+	if animParams and style then
+		animParams.style = Styles.geste(style, def.m1.membre)
+		animParams.allure = style.allure
+	elseif animParams then
+		animParams.style = Styles.geste(nil, def.m1.membre)
+	end
 	local lecteur = Lecteur.nouveau(
 		if def then def.morphotype else "Generique",
-		if def then def.animParams else nil,
+		animParams,
 		rig.hauteur,
 		random:NextNumber()
 	)

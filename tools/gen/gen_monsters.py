@@ -185,7 +185,7 @@ def phase1():
         print(zid, count, "espèces")
     open(BEST, "w", encoding="utf-8").write(s)
 
-MAT = {"corps": "Plaster", "second": "Leather", "detail": "Sandstone", "ivoire": "Limestone", "sombre": "Basalt", "or": "Metal", "metal": "Metal", "bois": "Wood"}
+MAT = {"corps": "Plaster", "second": "Leather", "detail": "Sandstone", "ivoire": "Limestone", "sombre": "Basalt", "or": "Slate", "metal": "Slate", "bois": "Wood"}  # non brillant : Metal dépasserait 20 % de surface
 FAM = {"bete": "ANIMAL", "volant": "ANIMAL", "humanoide": "SPECTRE", "golem": "PIERRE", "carapace": "PIERRE", "serpent": "MARAIS", "spectre": "SPECTRE", "slime": "MARAIS"}
 
 def phase2():

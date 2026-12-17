@@ -8,6 +8,7 @@ return {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
+			detail = { rgb = { 30, 50, 36 }, materiau = "Sandstone" },
 			corps = { rgb = { 96, 190, 112 }, materiau = "Plaster" },
 			second = { rgb = { 170, 230, 170 }, materiau = "Plaster" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
@@ -103,10 +104,10 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 222, 80, 250 }, materiau = "Plaster" },
-			second = { rgb = { 255, 186, 238 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 255, 186, 238 }, materiau = "Leather" },
+			corps = { rgb = { 222, 80, 250 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 179, 250, 37 }, materiau = "Sandstone" },
 		},
 	},
@@ -115,13 +116,13 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			second = { rgb = { 217, 184, 173 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			corps = { rgb = { 204, 170, 102 }, materiau = "Plaster" },
+			second = { rgb = { 217, 184, 173 }, materiau = "Leather" },
 			detail = { rgb = { 37, 214, 250 }, materiau = "Sandstone" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
+			["or"] = { rgb = { 226, 178, 58 }, materiau = "Slate" },
 		},
 	},
 	perroquet_des_dunes = {
@@ -129,10 +130,10 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 80, 250, 250 }, materiau = "Plaster" },
-			second = { rgb = { 186, 255, 226 }, materiau = "Leather" },
 			detail = { rgb = { 250, 37, 37 }, materiau = "Sandstone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 186, 255, 226 }, materiau = "Leather" },
+			corps = { rgb = { 80, 250, 250 }, materiau = "Plaster" },
 		},
 	},
 	harpie_de_sable = {
@@ -140,10 +141,10 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 37, 73, 250 }, materiau = "Plaster" },
-			second = { rgb = { 168, 219, 255 }, materiau = "Leather" },
 			detail = { rgb = { 250, 108, 37 }, materiau = "Sandstone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 168, 219, 255 }, materiau = "Leather" },
+			corps = { rgb = { 37, 73, 250 }, materiau = "Plaster" },
 		},
 	},
 	ours_brumeux = {
@@ -151,10 +152,10 @@ return {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 250, 187, 125 }, materiau = "Plaster" },
-			second = { rgb = { 255, 208, 204 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 255, 208, 204 }, materiau = "Leather" },
+			corps = { rgb = { 250, 187, 125 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 		},
 	},
 	serpent_cotier = {
@@ -162,11 +163,11 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 31, 175, 204 }, materiau = "Plaster" },
 			second = { rgb = { 143, 174, 217 }, materiau = "Leather" },
-			detail = { rgb = { 250, 73, 37 }, materiau = "Sandstone" },
+			corps = { rgb = { 31, 175, 204 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			detail = { rgb = { 250, 73, 37 }, materiau = "Sandstone" },
 		},
 	},
 	mangouste_salee = {
@@ -174,10 +175,10 @@ return {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 158, 24, 113 }, materiau = "Plaster" },
-			second = { rgb = { 171, 113, 127 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 171, 113, 127 }, materiau = "Leather" },
+			corps = { rgb = { 158, 24, 113 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 		},
 	},
 	ours_de_l_ecume = {
@@ -185,8 +186,9 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 88, 31, 204 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 143, 150, 217 }, materiau = "Leather" },
+			corps = { rgb = { 88, 31, 204 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 74, 250, 37 }, materiau = "Sandstone" },
 		},
@@ -197,10 +199,10 @@ return {
 		accent = "detail",
 		roles = {
 			corps = { rgb = { 125, 250, 229 }, materiau = "Plaster" },
-			second = { rgb = { 204, 242, 255 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 204, 242, 255 }, materiau = "Leather" },
 			detail = { rgb = { 250, 108, 37 }, materiau = "Sandstone" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
 		},
 	},
 	scorpion_des_falaises = {
@@ -208,8 +210,8 @@ return {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 79, 105, 158 }, materiau = "Plaster" },
 			second = { rgb = { 137, 162, 171 }, materiau = "Leather" },
+			corps = { rgb = { 79, 105, 158 }, materiau = "Plaster" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 		},
@@ -220,8 +222,8 @@ return {
 		accent = "detail",
 		roles = {
 			corps = { rgb = { 204, 119, 102 }, materiau = "Plaster" },
-			second = { rgb = { 217, 173, 184 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			second = { rgb = { 217, 173, 184 }, materiau = "Leather" },
 			detail = { rgb = { 37, 108, 250 }, materiau = "Sandstone" },
 		},
 	},
@@ -230,8 +232,9 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 80, 80, 250 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 186, 215, 255 }, materiau = "Leather" },
+			corps = { rgb = { 80, 80, 250 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 250, 144, 37 }, materiau = "Sandstone" },
 		},
@@ -239,12 +242,13 @@ return {
 	mucilage_de_l_ecume = {
 		dominante = "corps",
 		secondaire = "second",
-		accent = "ivoire",
+		accent = "detail",
 		roles = {
-			corps = { rgb = { 250, 73, 37 }, materiau = "Plaster" },
 			second = { rgb = { 255, 168, 190 }, materiau = "Leather" },
+			corps = { rgb = { 250, 73, 37 }, materiau = "Plaster" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			detail = { rgb = { 37, 108, 250 }, materiau = "Sandstone" },
 		},
 	},
 	menhir_des_recifs = {
@@ -254,6 +258,7 @@ return {
 		roles = {
 			second = { rgb = { 186, 238, 255 }, materiau = "Leather" },
 			corps = { rgb = { 80, 137, 250 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			detail = { rgb = { 215, 250, 37 }, materiau = "Sandstone" },
 		},
 	},
@@ -262,10 +267,10 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 51, 158, 158 }, materiau = "Plaster" },
-			second = { rgb = { 124, 151, 171 }, materiau = "Leather" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			corps = { rgb = { 51, 158, 158 }, materiau = "Plaster" },
+			second = { rgb = { 124, 151, 171 }, materiau = "Leather" },
 			detail = { rgb = { 250, 37, 37 }, materiau = "Sandstone" },
 		},
 	},
@@ -274,8 +279,9 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 51, 158, 104 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 124, 171, 128 }, materiau = "Leather" },
+			corps = { rgb = { 51, 158, 104 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 250, 37, 38 }, materiau = "Sandstone" },
 		},
@@ -285,11 +291,11 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 204, 65, 204 }, materiau = "Plaster" },
 			second = { rgb = { 217, 158, 192 }, materiau = "Leather" },
-			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 37, 250, 144 }, materiau = "Sandstone" },
+			corps = { rgb = { 204, 65, 204 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
 	chasseur_du_phare = {
@@ -297,13 +303,13 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			second = { rgb = { 255, 186, 249 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			corps = { rgb = { 250, 80, 165 }, materiau = "Plaster" },
+			second = { rgb = { 255, 186, 249 }, materiau = "Leather" },
 			detail = { rgb = { 37, 250, 37 }, materiau = "Sandstone" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
+			["or"] = { rgb = { 226, 178, 58 }, materiau = "Slate" },
 		},
 	},
 	lancier_sale = {
@@ -311,11 +317,11 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
+			corps = { rgb = { 102, 170, 204 }, materiau = "Plaster" },
 			second = { rgb = { 173, 217, 213 }, materiau = "Leather" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
-			corps = { rgb = { 102, 170, 204 }, materiau = "Plaster" },
 			detail = { rgb = { 250, 108, 37 }, materiau = "Sandstone" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
 		},
 	},
 	sorciere_des_dunes = {
@@ -324,10 +330,10 @@ return {
 		accent = "detail",
 		roles = {
 			second = { rgb = { 217, 174, 143 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			corps = { rgb = { 204, 31, 31 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 37, 250, 250 }, materiau = "Sandstone" },
-			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Slate" },
 		},
 	},
 	pie_des_marees = {
@@ -335,10 +341,10 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 179, 37, 250 }, materiau = "Plaster" },
-			second = { rgb = { 190, 168, 255 }, materiau = "Leather" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			corps = { rgb = { 179, 37, 250 }, materiau = "Plaster" },
+			second = { rgb = { 190, 168, 255 }, materiau = "Leather" },
 			detail = { rgb = { 37, 250, 73 }, materiau = "Sandstone" },
 		},
 	},
@@ -349,6 +355,7 @@ return {
 		roles = {
 			second = { rgb = { 249, 186, 255 }, materiau = "Leather" },
 			corps = { rgb = { 165, 80, 250 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			detail = { rgb = { 144, 250, 37 }, materiau = "Sandstone" },
 		},
 	},
@@ -357,10 +364,10 @@ return {
 		secondaire = "second",
 		accent = "ivoire",
 		roles = {
-			corps = { rgb = { 250, 80, 137 }, materiau = "Plaster" },
-			second = { rgb = { 255, 186, 238 }, materiau = "Leather" },
-			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			second = { rgb = { 255, 186, 238 }, materiau = "Leather" },
+			corps = { rgb = { 250, 80, 137 }, materiau = "Plaster" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 		},
 	},
 	singe_des_recifs = {
@@ -368,8 +375,9 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 80, 250, 165 }, materiau = "Plaster" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			second = { rgb = { 186, 255, 191 }, materiau = "Leather" },
+			corps = { rgb = { 80, 250, 165 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			detail = { rgb = { 250, 37, 144 }, materiau = "Sandstone" },
 		},
@@ -379,11 +387,11 @@ return {
 		secondaire = "second",
 		accent = "detail",
 		roles = {
-			corps = { rgb = { 105, 79, 158 }, materiau = "Plaster" },
 			second = { rgb = { 162, 137, 171 }, materiau = "Leather" },
-			detail = { rgb = { 180, 250, 37 }, materiau = "Sandstone" },
+			corps = { rgb = { 105, 79, 158 }, materiau = "Plaster" },
 			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			detail = { rgb = { 180, 250, 37 }, materiau = "Sandstone" },
 		},
 	},
 	-- GEN:END

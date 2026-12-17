@@ -114,6 +114,23 @@ return function()
 				local report = `{path.id} pente {slope} en {where}`
 				expect(if slope < 0.8 then "ok" else report).to.equal("ok")
 			end
+
+			it(
+				"raccorde sans couture les régions de plaine (sablerune, capitale, cendres)",
+				function()
+					-- Traversée ouest-est à z = -6000 : aucune marche de plus de 0,8 par stud.
+					local worst, previous = 0, nil
+					for s = -36000, 36000, 4 do
+						local h = world.sample(s, -6000)
+						if previous then
+							worst = math.max(worst, math.abs(h - previous) / 4)
+						end
+						previous = h
+					end
+					local report = `pente max {worst}`
+					expect(if worst < 0.8 then "ok" else report).to.equal("ok")
+				end
+			)
 		end)
 	end)
 end

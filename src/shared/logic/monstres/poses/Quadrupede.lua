@@ -5,6 +5,8 @@
 -- Champs facultatifs lus en plus de PoseParams (posés par le moteur) :
 --   membre : m1.membre du catalogue (« Tete » donne un coup de tête, sinon une morsure) ;
 --   angle : cone.angle en degrés, que le balayage couvre.
+-- Champs de PoseParams : `style` (geste du m1), `allure` (marche et course), `variante` (cône et
+-- charge). Absents ou inconnus : le comportement de base, inchangé.
 
 local Types = require("../../../data/monstres/types")
 
@@ -29,6 +31,9 @@ type Corps = {
 	cote: number, -- 1 ou -1, propre à l'individu
 	membre: string?,
 	angle: number,
+	style: string?,
+	allure: string?,
+	roule: boolean?,
 }
 
 local Quadrupede = {}
@@ -249,6 +254,163 @@ local function charge(c: Corps)
 end
 
 ---------------------------------------------------------------------------------------------------
+-- Allures (`allure`), ajoutées au mouvement de base. Appuis et balancements restent ceux de MARCHE
+-- et TROT : la foulée de `foulee` reste juste. Seuls la levée, la hauteur, les roulis, tangages,
+-- lacets, ondulations, impulsions et micro-vibrations changent.
+type Allure = {
+	lev: number, -- multiplicateur de la levée des pattes
+	flex: number, -- flexion ajoutée à toutes les pattes : corps bas
+	affaisse: number, -- creux vertical à chaque appui (quatre par cycle)
+	posY: number, -- décalage vertical du bassin
+	roulis: number, -- roulis (rz), suit les diagonales
+	tangage: number, -- tangage (rx), en radians
+	lacet: number, -- lacet (ry), en radians
+	ondul: number, -- ondulation de la colonne et de la queue
+	vol: number, -- impulsion verticale avec phase aérienne (pattes repliées en l'air)
+	tremble: number, -- micro-vibrations
+	boiteux: number, -- asymétrie : le côté gauche lève d'autant moins
+}
+
+local ALLURES: { [string]: Allure } = {
+	trot = {
+		lev = 1,
+		flex = 0,
+		affaisse = 0,
+		posY = 0,
+		roulis = 0.02,
+		tangage = 0,
+		lacet = 0.03,
+		ondul = 0,
+		vol = 0,
+		tremble = 0,
+		boiteux = 0,
+	},
+	lourd = {
+		lev = 0.45,
+		flex = 0.22,
+		affaisse = 0.025,
+		posY = -0.02,
+		roulis = 0.03,
+		tangage = 0.04,
+		lacet = 0.04,
+		ondul = 0,
+		vol = 0,
+		tremble = 0,
+		boiteux = 0,
+	},
+	rampant = {
+		lev = 0.6,
+		flex = 0.45,
+		affaisse = 0,
+		posY = -0.04,
+		roulis = 0.02,
+		tangage = 0.04,
+		lacet = 0.02,
+		ondul = 0.12,
+		vol = 0,
+		tremble = 0,
+		boiteux = 0,
+	},
+	bondissant = {
+		lev = 1.3,
+		flex = 0.15,
+		affaisse = 0,
+		posY = 0,
+		roulis = 0,
+		tangage = 0.05,
+		lacet = 0,
+		ondul = 0,
+		vol = 0.1,
+		tremble = 0,
+		boiteux = 0,
+	},
+	glissant = {
+		lev = 0.15,
+		flex = 0.1,
+		affaisse = 0,
+		posY = -0.01,
+		roulis = 0.05,
+		tangage = 0,
+		lacet = 0.04,
+		ondul = 0.07,
+		vol = 0,
+		tremble = 0,
+		boiteux = 0,
+	},
+	furtif = {
+		lev = 0.55,
+		flex = 0.25,
+		affaisse = 0,
+		posY = -0.03,
+		roulis = 0,
+		tangage = 0,
+		lacet = 0.01,
+		ondul = 0,
+		vol = 0,
+		tremble = 0,
+		boiteux = 0,
+	},
+	boiteux = {
+		lev = 1,
+		flex = 0.05,
+		affaisse = 0.03,
+		posY = 0,
+		roulis = 0.03,
+		tangage = 0,
+		lacet = 0.03,
+		ondul = 0,
+		vol = 0,
+		tremble = 0,
+		boiteux = 1,
+	},
+	tremblant = {
+		lev = 1,
+		flex = 0.05,
+		affaisse = 0,
+		posY = 0,
+		roulis = 0,
+		tangage = 0,
+		lacet = 0,
+		ondul = 0,
+		vol = 0,
+		tremble = 0.015,
+		boiteux = 0,
+	},
+}
+
+-- Pose d'une allure par-dessus la marche ou la course de base. `cycle` : position dans le cycle.
+local function appliqueAllure(c: Corps, cycle: number)
+	local m = ALLURES[c.allure or ""]
+	if m == nil then
+		return
+	end
+	local w = TAU * cycle
+	local pose = c.pose
+	-- Phase aérienne : la moitié du cycle où le corps quitte le sol.
+	local air = math.max(0, math.sin(w))
+	local vib = m.tremble * math.sin(TAU * cycle * 40)
+	ajoute(pose, "Racine", {
+		y = m.vol * air,
+		rx = m.tangage * math.sin(w),
+		ry = m.lacet * math.sin(w),
+		rz = m.roulis * math.sin(2 * w) + 0.04 * m.boiteux + 0.5 * vib,
+	})
+	ajoute(pose, "Bassin", { y = m.posY - m.affaisse * math.cos(2 * w) ^ 2 })
+	ajoute(pose, "Colonne", { ry = m.ondul * math.sin(w - 0.8) })
+	ajoute(pose, "Queue1", { ry = 1.5 * m.ondul * math.sin(w - 1.6) })
+	ajoute(pose, "Queue2", { ry = 2 * m.ondul * math.sin(w - 2.4) })
+	ajoute(pose, "Cou", { rx = 0.5 * vib })
+	ajoute(pose, "Tete", { rx = vib, ry = 0.7 * vib })
+	local tuck = if m.vol > 0 then 0.6 * air else 0
+	for nom, geste in c.pattes :: any do
+		local gauche = string.sub(nom, 3) == "G"
+		local lev = if gauche then m.lev * (1 - 0.65 * m.boiteux) else m.lev
+		geste.pli *= lev
+		geste.flechi += m.flex + tuck
+	end
+end
+
+---------------------------------------------------------------------------------------------------
 -- Repos, coups reçus, mort
 
 local function repos(c: Corps)
@@ -401,13 +563,208 @@ local function coupDeTete(c: Corps, u: number)
 	end
 end
 
-local function m1(c: Corps)
+-- Gestes du M1 selon `style`. Chacun garde l'impact à u = 0.5, là où Poses.decoupeM1 le place.
+-- Les antérieurs AvG et AvD servent de membres (bras, griffes, pinces).
+
+local function griffes(c: Corps, u: number)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local gauche = courbe(u, { 0, 0, 0.25, 1, 0.42, 0 })
+	local droite = courbe(u, { 0.25, 0, 0.5, 1, 0.66, 0 })
+	local torse = math.sin(TAU * u)
+	ajoute(pose, "Racine", { z = -0.05 * a * (gauche + droite), ry = 0.04 * a * torse })
+	ajoute(pose, "Poitrine", { ry = 0.16 * a * torse, rz = 0.03 * a * torse })
+	ajoute(pose, "Cou", { rx = 0.12 * a * (gauche + droite), ry = -0.12 * a * torse })
+	ajoute(pose, "Tete", { rx = -0.08 * a * droite, ry = -0.1 * a * torse })
+	ajoute(pose, "Machoire", { rx = -0.2 * droite })
+	pattes.AvG.angle = 0.6 * gauche
+	pattes.AvG.pli = 0.25 * a * gauche
+	pattes.AvG.flechi = 0.5 * gauche
+	pattes.AvD.angle = 0.6 * droite
+	pattes.AvD.pli = 0.25 * a * droite
+	pattes.AvD.flechi = 0.5 * droite
+end
+
+-- Écrasement : les deux membres montent, puis frappent le sol ; le corps s'affaisse.
+local function ecrasement(c: Corps, u: number)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local leve = courbe(u, { 0, 0, 0.3, 1, 0.5, 0 })
+	local frappe = courbe(u, { 0.3, 0, 0.5, 1, 0.7, 0 })
+	ajoute(pose, "Racine", { rx = 0.03 * frappe })
+	ajoute(pose, "Bassin", { y = -0.04 * a * frappe })
+	ajoute(pose, "Colonne", { rx = -0.06 * a * leve + 0.05 * a * frappe })
+	ajoute(pose, "Cou", { rx = 0.2 * a * leve - 0.2 * a * frappe })
+	ajoute(pose, "Tete", { rx = -0.1 * a * frappe })
+	ajoute(pose, "Machoire", { rx = -0.3 * frappe })
+	for _, patte in { pattes.AvG, pattes.AvD } do
+		patte.pli = 1.1 * a * leve
+		patte.flechi = 0.4 * leve
+		patte.angle = 0.3 * frappe
+	end
+	pattes.ArG.flechi = 0.2 * frappe
+	pattes.ArD.flechi = 0.2 * frappe
+end
+
+-- Coup de poing : jab droit, épaules qui tournent, poids qui passe sur l'avant.
+local function coupPoing(c: Corps, u: number)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local recul = courbe(u, { 0, 0, 0.25, 1, 0.5, 0 })
+	local jab = courbe(u, { 0.25, 0, 0.5, 1, 0.7, 0 })
+	ajoute(pose, "Racine", { z = a * (0.04 * recul - 0.12 * jab) })
+	ajoute(pose, "Poitrine", { ry = a * (0.2 * recul - 0.22 * jab), rz = 0.03 * a * jab })
+	ajoute(pose, "Bassin", { y = -0.03 * jab, ry = -0.06 * a * jab })
+	ajoute(pose, "Cou", { rx = a * (0.08 * recul - 0.12 * jab) })
+	ajoute(pose, "Tete", { rx = -0.1 * jab })
+	ajoute(pose, "Machoire", { rx = -0.1 * jab })
+	pattes.AvD.angle = 0.6 * jab - 0.25 * recul
+	pattes.AvD.pli = 0.25 * a * recul
+	pattes.AvD.flechi = 0.2 * recul
+	pattes.AvG.angle = -0.12 * jab
+	pattes.AvG.flechi = 0.25 * jab
+	pattes.ArD.angle = 0.15 * jab
+	pattes.ArD.flechi = 0.25 * jab
+end
+
+-- Coup de queue : la queue s'enroule, puis fouette latéralement ; le corps contre-tourne.
+local function coupQueue(c: Corps, u: number)
+	local a, pose = c.amplitude, c.pose
+	local enroule = courbe(u, { 0, 0, 0.3, 1, 0.5, 0 })
+	local fouet = courbe(u, { 0.3, 0, 0.5, 1, 0.7, 0 })
+	ajoute(pose, "Racine", { ry = a * (-0.08 * enroule + 0.1 * fouet) })
+	ajoute(pose, "Bassin", { ry = a * (-0.1 * enroule + 0.12 * fouet) })
+	ajoute(pose, "Colonne", { ry = a * (-0.12 * enroule + 0.15 * fouet) })
+	ajoute(pose, "Queue1", { rx = -0.4 * enroule, ry = a * (0.9 * enroule - 1.3 * fouet) })
+	ajoute(pose, "Queue2", { rx = -0.2 * enroule, ry = a * (0.7 * enroule - 1.5 * fouet) })
+end
+
+-- Corne : la tête s'abaisse, puis se relève d'un coup sec.
+local function corne(c: Corps, u: number)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local baisse = courbe(u, { 0, 0, 0.3, 1, 0.42, 1, 0.5, 0 })
+	local releve = courbe(u, { 0.42, 0, 0.5, 1, 0.62, 0 })
+	ajoute(pose, "Racine", { rx = -0.03 * baisse })
+	ajoute(pose, "Cou", { rx = a * (-0.7 * baisse + 0.55 * releve) })
+	ajoute(pose, "Tete", { rx = a * (-0.35 * baisse + 0.3 * releve) })
+	ajoute(pose, "Machoire", { rx = -0.15 * baisse - 0.2 * releve })
+	pattes.AvG.flechi = 0.3 * baisse
+	pattes.AvD.flechi = 0.3 * baisse
+end
+
+-- Piqûre : l'aiguillon de la queue s'arme vers le haut, puis frappe d'un estoc rapide.
+local function piqure(c: Corps, u: number)
+	local a, pose = c.amplitude, c.pose
+	local arme = courbe(u, { 0, 0, 0.3, 1, 0.5, 0 })
+	local estoc = courbe(u, { 0.3, 0, 0.5, 1, 0.62, 0 })
+	ajoute(pose, "Racine", { z = -0.05 * a * estoc, rx = -0.03 * estoc })
+	ajoute(pose, "Cou", { rx = -0.1 * estoc })
+	ajoute(pose, "Queue1", { rx = -0.9 * arme + 1.2 * estoc, ry = 0.1 * a * arme })
+	ajoute(pose, "Queue2", { rx = -0.6 * arme + 0.9 * estoc })
+end
+
+-- Bec : deux coups de tête rapides vers le sol ; le second frappe.
+local function bec(c: Corps, u: number)
+	local a, pose = c.amplitude, c.pose
+	local coup1 = courbe(u, { 0.08, 0, 0.22, 1, 0.36, 0 })
+	local coup2 = courbe(u, { 0.36, 0, 0.5, 1, 0.64, 0 })
+	local plonge = coup1 + coup2
+	ajoute(pose, "Racine", { rx = -0.02 * plonge })
+	ajoute(pose, "Colonne", { rx = -0.05 * a * plonge })
+	ajoute(pose, "Cou", { rx = -0.55 * a * plonge })
+	ajoute(pose, "Tete", { rx = -0.5 * a * plonge })
+	ajoute(pose, "Machoire", { rx = -0.35 * plonge })
+end
+
+-- Lame : la tête lève, puis tranche en diagonale dans une fente.
+local function lame(c: Corps, u: number)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local leve = courbe(u, { 0, 0, 0.3, 1, 0.42, 1, 0.5, 0 })
+	local tranche = courbe(u, { 0.3, 0, 0.5, 1, 0.62, 0 })
+	ajoute(pose, "Racine", { z = -0.12 * a * tranche, rx = -0.05 * tranche, y = -0.03 * tranche })
+	ajoute(pose, "Poitrine", { ry = a * (0.12 * leve - 0.2 * tranche), rz = 0.05 * a * tranche })
+	ajoute(
+		pose,
+		"Cou",
+		{ rx = a * (0.35 * leve - 0.2 * tranche), ry = a * (0.25 * leve - 0.4 * tranche) }
+	)
+	ajoute(pose, "Tete", {
+		rx = a * (0.2 * leve - 0.15 * tranche),
+		ry = a * (0.2 * leve - 0.35 * tranche),
+		rz = a * (-0.2 * leve + 0.3 * tranche),
+	})
+	pattes.AvG.angle = 0.5 * tranche
+	pattes.AvG.pli = 0.25 * a * leve
+	pattes.AvD.angle = -0.25 * tranche
+	pattes.ArD.angle = -0.3 * tranche
+end
+
+-- Pince : les pinces s'ouvrent, puis se referment d'un coup sec.
+local function pince(c: Corps, u: number)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local ouvert = courbe(u, { 0, 0, 0.3, 1, 0.44, 1, 0.5, 0 })
+	local ferme = courbe(u, { 0.3, 0, 0.5, 1, 0.62, 0 })
+	ajoute(pose, "Racine", { z = -0.04 * a * ferme })
+	ajoute(pose, "Cou", { rx = -0.18 * ferme })
+	ajoute(pose, "Tete", { rx = -0.1 * ferme })
+	ajoute(pose, "Machoire", { rx = -0.15 * ouvert })
+	for _, patte in { pattes.AvG, pattes.AvD } do
+		patte.ecart = 0.5 * ouvert
+		patte.pli = 0.3 * a * ouvert
+		patte.angle = 0.35 * ferme
+	end
+end
+
+-- Tentacule : une lanière sinueuse qui se propage de la tête à la queue.
+local function tentacule(c: Corps, u: number)
+	local a, pose = c.amplitude, c.pose
+	local env = courbe(u, { 0, 0, 0.5, 1, 1, 0 })
+	local onde = TAU * 2 * u
+	ajoute(pose, "Colonne", { ry = 0.2 * a * env * math.sin(onde - 0.9) })
+	ajoute(pose, "Cou", { rx = -0.1 * env, ry = 0.35 * a * env * math.sin(onde) })
+	ajoute(pose, "Tete", { rx = -0.15 * env, ry = 0.3 * a * env * math.sin(onde - 0.6) })
+	ajoute(pose, "Queue1", { rx = -0.2 * env, ry = 0.8 * a * env * math.sin(onde - 1.5) })
+	ajoute(pose, "Queue2", { rx = -0.1 * env, ry = a * env * math.sin(onde - 2.2) })
+end
+
+-- Crachat : le corps se gonfle, puis la tête part vers l'avant, gueule ouverte.
+local function crachat(c: Corps, u: number): Echelle
+	local a, pose = c.amplitude, c.pose
+	local gonfle = courbe(u, { 0, 0, 0.35, 1, 0.5, 0 })
+	local projette = courbe(u, { 0.35, 0, 0.5, 1, 0.66, 0 })
+	ajoute(pose, "Racine", { z = -0.04 * projette })
+	ajoute(pose, "Poitrine", { y = 0.03 * a * gonfle })
+	ajoute(pose, "Cou", { z = -0.1 * projette, rx = a * (0.15 * gonfle - 0.35 * projette) })
+	ajoute(pose, "Tete", { rx = a * (0.1 * gonfle - 0.25 * projette) })
+	ajoute(pose, "Machoire", { rx = -0.3 * gonfle - 0.55 * projette })
+	return { x = 1 + 0.06 * gonfle, y = 1 + 0.05 * gonfle, z = 1 + 0.06 * gonfle }
+end
+
+-- Geste par nom de `style`. Un style inconnu donne le geste de base.
+local GESTES_M1: { [string]: any } = {
+	griffes = griffes,
+	morsure = morsure,
+	ecrasement = ecrasement,
+	coup_poing = coupPoing,
+	coup_queue = coupQueue,
+	corne = corne,
+	piqure = piqure,
+	bec = bec,
+	lame = lame,
+	pince = pince,
+	tentacule = tentacule,
+	crachat = crachat,
+}
+
+local function m1(c: Corps): Echelle?
 	local u = borne(c.t / c.duree)
+	local geste = if c.style ~= nil then GESTES_M1[c.style] else nil
+	if geste ~= nil then
+		return geste(c, u)
+	end
 	if c.membre == "Tete" then
 		coupDeTete(c, u)
 	else
 		morsure(c, u)
 	end
+	return nil
 end
 
 local function chargePrepare(c: Corps): Echelle
@@ -505,6 +862,283 @@ local function coneFrappe(c: Corps)
 end
 
 ---------------------------------------------------------------------------------------------------
+-- Variantes des compétences (`variante`). Chaque préparation, frappe ou charge repart de la pose de
+-- la phase précédente, pour qu'il n'y ait pas de saut à la transition.
+
+-- Cône, variante « souffle » : inspiration, corps gonflé, puis tête projetée gueule ouverte.
+local function conePrepareSouffle(c: Corps): Echelle
+	local k = lisse(borne(c.t / c.duree) / 0.7)
+	local a, pose = c.amplitude, c.pose
+	ajoute(pose, "Cou", { rx = 0.25 * a * k })
+	ajoute(pose, "Tete", { rx = 0.2 * a * k })
+	ajoute(pose, "Machoire", { rx = -0.1 * k })
+	for _, patte in c.pattes :: any do
+		patte.flechi = 0.15 * k
+	end
+	return { x = 1 + 0.03 * k, y = 1 + 0.05 * k, z = 1 + 0.05 * k }
+end
+
+local function coneSouffle(c: Corps): Echelle
+	local a, pose = c.amplitude, c.pose
+	local s = lisse(c.t / (0.85 * c.duree))
+	local monte = 1 - s
+	local tenue = 1 - lisse((c.t - c.duree) / 0.35)
+	ajoute(pose, "Racine", { z = -0.03 * s * tenue })
+	ajoute(pose, "Cou", { z = -0.1 * s * tenue, rx = a * (0.25 * monte - 0.7 * s) * tenue })
+	ajoute(pose, "Tete", { rx = a * (0.2 * monte - 0.5 * s) * tenue })
+	-- La gueule reste ouverte jusqu'à la fin de la frappe.
+	ajoute(pose, "Machoire", { rx = -(0.1 * monte + 0.75 * s) })
+	return { x = 1 + 0.03 * monte, y = 1 + 0.05 * monte, z = 1 + 0.05 * monte }
+end
+
+-- Cône, variante « jet » : recul, puis projection vers l'avant.
+local function conePrepareJet(c: Corps)
+	local k = lisse(borne(c.t / c.duree) / 0.6)
+	local a, pose = c.amplitude, c.pose
+	ajoute(pose, "Racine", { z = 0.07 * k })
+	ajoute(pose, "Cou", { rx = 0.1 * a * k })
+	ajoute(pose, "Machoire", { rx = -0.05 * k })
+	for _, patte in c.pattes :: any do
+		patte.flechi = 0.25 * k
+	end
+end
+
+local function coneJet(c: Corps)
+	local a, pose = c.amplitude, c.pose
+	local s = lisse(c.t / (0.85 * c.duree))
+	local tenue = 1 - lisse((c.t - c.duree) / 0.35)
+	ajoute(pose, "Racine", { z = mix(0.07, -0.1, s) * tenue })
+	ajoute(pose, "Cou", { z = -0.1 * s * tenue, rx = a * (0.1 * (1 - s) - 0.3 * s) * tenue })
+	ajoute(pose, "Tete", { rx = -0.25 * s * tenue })
+	ajoute(pose, "Machoire", { rx = -(0.05 * (1 - s) + 0.5 * s) * tenue })
+end
+
+-- Cône, variante « cri » : tête en arrière, corps qui vibre, puis tête en avant.
+local function conePrepareCri(c: Corps)
+	local k = lisse(borne(c.t / c.duree) / 0.6)
+	local a, pose = c.amplitude, c.pose
+	ajoute(pose, "Cou", { rx = 0.5 * a * k })
+	ajoute(pose, "Tete", { rx = 0.3 * a * k })
+	ajoute(pose, "Machoire", { rx = -0.15 * k })
+	ajoute(pose, "Racine", { rz = 0.012 * a * k * math.sin(c.t * 40) })
+end
+
+local function coneCri(c: Corps)
+	local a, pose = c.amplitude, c.pose
+	local s = lisse(c.t / (0.85 * c.duree))
+	local monte = 1 - s
+	local tenue = 1 - lisse((c.t - c.duree) / 0.35)
+	ajoute(pose, "Cou", { z = -0.08 * s * tenue, rx = a * (0.5 * monte - 0.4 * s) * tenue })
+	ajoute(pose, "Tete", { rx = a * (0.3 * monte - 0.35 * s) * tenue })
+	ajoute(pose, "Machoire", { rx = -(0.15 * monte + 0.6 * s) * tenue })
+	ajoute(pose, "Racine", { rz = 0.02 * a * math.sin(c.t * 50) * tenue })
+end
+
+-- Cône, variante « onde » : deux membres levés, puis frappe au sol avec tassement du corps.
+local function conePrepareOnde(c: Corps)
+	local k = lisse(borne(c.t / c.duree) / 0.7)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	ajoute(pose, "Cou", { rx = 0.2 * a * k })
+	pattes.AvG.pli = a * k
+	pattes.AvD.pli = a * k
+	pattes.AvG.flechi = 0.3 * k
+	pattes.AvD.flechi = 0.3 * k
+end
+
+local function coneOnde(c: Corps): Echelle
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local s = lisse(c.t / (0.85 * c.duree))
+	local monte = 1 - s
+	local tenue = 1 - lisse((c.t - c.duree) / 0.35)
+	ajoute(pose, "Bassin", { y = -0.06 * s * tenue })
+	ajoute(pose, "Poitrine", { y = -0.03 * s * tenue })
+	ajoute(pose, "Racine", { rx = 0.03 * s * tenue })
+	for _, patte in { pattes.AvG, pattes.AvD } do
+		patte.pli = a * monte * tenue
+		patte.angle = 0.35 * s * tenue
+		patte.flechi = (0.3 * monte + 0.4 * s) * tenue
+	end
+	return { x = 1 + 0.05 * s * tenue, y = 1 - 0.08 * s * tenue, z = 1 + 0.05 * s * tenue }
+end
+
+-- Cône, variante « attrape » : un membre avant se tend, se referme et saisit ; torse penché.
+local function conePrepareAttrape(c: Corps)
+	local k = lisse(borne(c.t / c.duree) / 0.7)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	ajoute(pose, "Poitrine", { rx = -0.12 * k })
+	ajoute(pose, "Cou", { rx = -0.1 * k })
+	pattes.AvD.angle = 0.55 * k
+	pattes.AvD.ecart = 0.25 * k
+	pattes.AvD.pli = 0.15 * a * k
+end
+
+local function coneAttrape(c: Corps)
+	local s = lisse(c.t / (0.85 * c.duree))
+	local tenue = 1 - lisse((c.t - c.duree) / 0.35)
+	local pose, pattes = c.pose, c.pattes
+	ajoute(pose, "Poitrine", { rx = (-0.12 - 0.05 * s) * tenue })
+	ajoute(pose, "Cou", { rx = -(0.1 + 0.2 * s) * tenue })
+	pattes.AvD.angle = (0.55 + 0.05 * s) * tenue
+	pattes.AvD.flechi = 0.7 * s * tenue
+	pattes.AvD.ecart = mix(0.25, -0.1, s) * tenue
+	pattes.AvG.angle = 0.4 * s * tenue
+	pattes.AvG.flechi = 0.5 * s * tenue
+end
+
+-- Cône, variante « tourbillon » : le corps tourne d'un tour complet pendant la préparation,
+-- puis reste orienté le temps de la frappe, avant de revenir.
+local function conePrepareTourbillon(c: Corps)
+	local k = lisse(borne(c.t / c.duree) / 0.6)
+	local pose = c.pose
+	ajoute(pose, "Racine", { ry = TAU * borne(c.t / c.duree) })
+	ajoute(pose, "Bassin", { y = -0.03 * k })
+	for _, patte in c.pattes :: any do
+		patte.flechi = 0.25 * k
+	end
+end
+
+local function coneTourbillon(c: Corps)
+	local tenue = 1 - lisse((c.t - c.duree) / 0.35)
+	local pose = c.pose
+	ajoute(pose, "Racine", { ry = TAU * tenue })
+	ajoute(pose, "Bassin", { y = -0.03 * tenue })
+	for _, patte in c.pattes :: any do
+		patte.flechi = 0.25 * tenue
+	end
+end
+
+-- Cône, variante « rayon » : pose tendue, membre avant pointé vers l'avant, immobile.
+local function conePrepareRayon(c: Corps)
+	local k = lisse(borne(c.t / c.duree) / 0.6)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	ajoute(pose, "Colonne", { rx = 0.04 * k })
+	ajoute(pose, "Cou", { rx = 0.12 * a * k })
+	ajoute(pose, "Tete", { rx = 0.05 * k })
+	pattes.AvD.angle = 0.7 * k
+	for _, patte in { pattes.AvG, pattes.ArG, pattes.ArD } do
+		patte.flechi = 0.1 * k
+	end
+end
+
+local function coneRayon(c: Corps)
+	local a, pose, pattes = c.amplitude, c.pose, c.pattes
+	local tenue = 1 - lisse((c.t - c.duree) / 0.35)
+	ajoute(pose, "Colonne", { rx = 0.04 * tenue })
+	ajoute(pose, "Cou", { rx = 0.12 * a * tenue })
+	ajoute(pose, "Tete", { rx = 0.05 * tenue, ry = 0.01 * a * math.sin(c.t * 60) * tenue })
+	pattes.AvD.angle = 0.7 * tenue
+	for _, patte in { pattes.AvG, pattes.ArG, pattes.ArD } do
+		patte.flechi = 0.1 * tenue
+	end
+end
+
+-- Charge, variante « bond » : accroupissement profond, puis sauts avec phase aérienne.
+local function chargePrepareBond(c: Corps): Echelle
+	local k = lisse(borne(c.t / c.duree) / 0.6)
+	local pose = c.pose
+	ajoute(pose, "Bassin", { y = -0.08 * k, rx = 0.04 * k })
+	ajoute(pose, "Cou", { rx = -0.3 * k })
+	ajoute(pose, "Tete", { rx = -0.1 * k })
+	for _, patte in c.pattes :: any do
+		patte.flechi = 0.9 * k
+	end
+	return { x = 1 + 0.03 * k, y = 1 - 0.1 * k, z = 1 + 0.02 * k }
+end
+
+local function chargeBond(c: Corps)
+	charge(c)
+	local saut = (c.t * 1.6 + c.phase) % 1
+	local air = math.sin(PI * saut)
+	ajoute(c.pose, "Racine", { y = 0.1 * c.amplitude * air, rx = -0.06 * air })
+	for _, patte in c.pattes :: any do
+		patte.flechi += 0.7 * air
+	end
+end
+
+local function chargeFinBond(c: Corps)
+	chargeFin(c)
+	local u = borne(c.t / c.duree)
+	ajoute(c.pose, "Bassin", { y = -0.06 * courbe(u, { 0, 1, 0.5, 0 }) })
+end
+
+-- Charge, variante « roulade » : le corps roule en avant, tangage continu ; pattes repliées et
+-- solidaires du corps (pas de compensation).
+local function chargeRoulade(c: Corps)
+	c.roule = true
+	local pose = c.pose
+	ajoute(pose, "Racine", { rx = TAU * 0.8 * c.t })
+	ajoute(pose, "Cou", { rx = -0.2 })
+	ajoute(pose, "Tete", { rx = -0.1 })
+	for _, patte in c.pattes :: any do
+		patte.flechi = 0.8
+	end
+end
+
+-- Charge, variante « plongeon » : montée en préparation, puis piqué pendant la charge.
+local function chargePreparePlongeon(c: Corps)
+	local k = lisse(borne(c.t / c.duree) / 0.6)
+	local pose, pattes = c.pose, c.pattes
+	ajoute(pose, "Racine", { rx = 0.22 * k })
+	ajoute(pose, "Cou", { rx = 0.3 * k })
+	ajoute(pose, "Tete", { rx = 0.1 * k })
+	pattes.ArG.angle = -0.25 * k
+	pattes.ArD.angle = -0.25 * k
+end
+
+local function chargePlongeon(c: Corps)
+	charge(c)
+	local piquage = lisse(c.t / 0.3)
+	ajoute(c.pose, "Racine", { rx = mix(0.22, -0.3, piquage) })
+	ajoute(c.pose, "Cou", { rx = mix(0.3, -0.2, piquage) })
+end
+
+local function chargeFinPlongeon(c: Corps)
+	chargeFin(c)
+	local u = borne(c.t / c.duree)
+	ajoute(c.pose, "Racine", { rx = -0.25 * courbe(u, { 0, 1, 0.5, 0 }) })
+end
+
+-- Table des variantes par animation. Variante absente ou inconnue : la fonction de base.
+local VARIANTES: { [string]: { [string]: any } } = {
+	cone_prepare = {
+		balayage = conePrepare,
+		souffle = conePrepareSouffle,
+		jet = conePrepareJet,
+		cri = conePrepareCri,
+		onde = conePrepareOnde,
+		attrape = conePrepareAttrape,
+		tourbillon = conePrepareTourbillon,
+		rayon = conePrepareRayon,
+	},
+	cone_frappe = {
+		balayage = coneFrappe,
+		souffle = coneSouffle,
+		jet = coneJet,
+		cri = coneCri,
+		onde = coneOnde,
+		attrape = coneAttrape,
+		tourbillon = coneTourbillon,
+		rayon = coneRayon,
+	},
+	charge_prepare = {
+		ruee = chargePrepare,
+		bond = chargePrepareBond,
+		plongeon = chargePreparePlongeon,
+	},
+	charge = {
+		ruee = charge,
+		bond = chargeBond,
+		roulade = chargeRoulade,
+		plongeon = chargePlongeon,
+	},
+	charge_fin = {
+		ruee = chargeFin,
+		bond = chargeFinBond,
+		plongeon = chargeFinPlongeon,
+	},
+}
+
+---------------------------------------------------------------------------------------------------
 -- Pattes : appliquées en dernier, elles compensent le tangage du dos pour rester d'aplomb.
 
 local function appliquePattes(c: Corps)
@@ -513,6 +1147,10 @@ local function appliquePattes(c: Corps)
 	local base = math.max(0, -c.posture) * 1.5
 	local penteArriere = tangage(pose, "Racine") + tangage(pose, "Bassin")
 	local penteAvant = penteArriere + tangage(pose, "Colonne") + tangage(pose, "Poitrine")
+	-- Pendant un roulé, les pattes tournent avec le corps : pas de compensation.
+	if c.roule then
+		penteArriere, penteAvant = 0, 0
+	end
 	local affaissement = 0
 
 	for nom, geste in c.pattes :: any do
@@ -574,9 +1212,19 @@ function Quadrupede.sample(anim: AnimName, t: number, params: PoseParams): (Pose
 		cote = if params.phase < 0.5 then 1 else -1,
 		membre = extra.membre,
 		angle = extra.angle or 90,
+		style = params.style,
+		allure = params.allure,
 	}
 	local animation = ANIMATIONS[anim] or repos
+	local variante = params.variante
+	local variantes = VARIANTES[anim]
+	if variante ~= nil and variantes ~= nil and variantes[variante] ~= nil then
+		animation = variantes[variante]
+	end
 	local echelle: Echelle? = animation(corps)
+	if (anim == "marche" or anim == "course") and corps.allure ~= nil then
+		appliqueAllure(corps, (t + params.phase) % 1)
+	end
 	if anim ~= "mort" then
 		-- Hauteur de la tête propre à l'espèce.
 		ajoute(corps.pose, "Cou", { rx = params.posture * 1.5 })

@@ -305,3 +305,11 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 - UI : `ItemIcon` (miniature 3D fixe ou pictogramme + contour de rareté `RarityFrame`), `ItemDetail` (fiche, compétences : appui long = page à 80 % d'opacité). Branchés dans inventaire, boutiques, marché, forge, atelier.
 - Descriptions : `MaterialLore` (généré par tools/gen/gen_lore.py), `ItemLore` (armes, compétences d'arme).
 - Non vérifié dans Studio (icônes 3D, contours, appui long).
+
+## Refonte 3D, animations individuelles et relief
+
+- Modélisation organique des monstres (`art/blender/organic.py` : Skin + Subsurf, un squelette de nœuds donne une surface continue) pour les 8 silhouettes ; budget 16 000 triangles pour les bêtes (rig conservé), 9 000 pour les autres.
+- Armures : export par os et par rôle (`<id>__<Os>__<rôle>`), déformation anatomique (arrondi, effilements), chemin MeshPart dans `ArmorBuilder` (`ReplicatedStorage.ArmorVisuals`, voir `docs/armures_meshpart.md`). Rien n'est importé dans Studio : à faire par l'utilisateur.
+- Styles individuels (`data/monstres/styles/<zone>.lua`, `logic/monstres/Styles.lua`) : geste du M1, allure, variantes de cône/charge avec effet pour les 297 monstres ; boss : compétences nommées. Les modules de poses (`poses/*`) varient selon style, allure et variante ; marqueurs de zone teintés selon l'effet ; « attire »/« repousse » appliqués côté serveur.
+- Relief (`logic/Relief.lua`, `data/ReliefStyle.lua`) : crêtes, plateaux, dunes, caldeira, lacs, côtes ; rendu de contrôle `docs/captures/relief_continent.png`.
+- Limites : rien vérifié dans Studio (rendu en jeu, animations, perfs) ; les GLB doivent être importés par l'utilisateur.

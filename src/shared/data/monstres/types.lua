@@ -28,7 +28,16 @@ export type MembreAttaque =
 	| "Tir"
 	| "Sort"
 
-export type AnimParams = { vitesse: number, amplitude: number, posture: number }
+-- `style` : geste du M1 (griffes, morsure, ecrasement, coup_poing, coup_queue, corne, piqure, bec, lame,
+-- pince, tentacule, crachat) ; `allure` : manière de se déplacer (standard, trot, lourd, rampant,
+-- bondissant, glissant, furtif, boiteux, tremblant). Voir data/monstres/styles.lua.
+export type AnimParams = {
+	vitesse: number,
+	amplitude: number,
+	posture: number,
+	style: string?,
+	allure: string?,
+}
 
 export type MonstreDef = {
 	id: string,
@@ -82,6 +91,9 @@ export type PoseParams = {
 	posture: number,
 	phase: number, -- décalage propre à l'individu, 0 à 1
 	duree: number?, -- durée de l'animation en secondes (préparations, frappes)
+	style: string?, -- geste du M1 de l'espèce
+	allure: string?, -- manière de marcher et de courir
+	variante: string?, -- variante de la compétence en cours (souffle, onde, attrape, bond...)
 }
 
 -- Interface de chaque module src/shared/logic/monstres/poses/<Nom>.lua :
@@ -96,6 +108,7 @@ export type PoseModule = {
 --   Species (string)      identifiant d'espèce
 --   AnimState (string)    "idle" | "walk" | "run" | "stunned" | "recover"
 --   AttackKind (string)   "m1" | "charge" | "cone", posé avant d'incrémenter AttackCount
+--   AttackVariant (string) variante de la compétence ("" : aucune), posée avec AttackKind
 --   AttackCount (number)  +1 à chaque nouvelle attaque
 --   AttackStart (number)  workspace:GetServerTimeNow() au début
 --   AttackPrepare (number) secondes avant l'impact
