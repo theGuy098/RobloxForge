@@ -183,6 +183,10 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 		end
 		local isCritical = critical and index == 1
 		local amount = base * if isCritical then Balance.critical.multiplier else 1
+		-- Tir à distance sur un monstre qui n'a rien remarqué : attaque surprise, dégâts doublés.
+		if strike.shape.kind == "Target" and foe.engaged and not foe.engaged() then
+			amount *= Balance.surpriseMultiplier
+		end
 		local at = foe.part.Position
 		if strike.knockback > 0 then
 			push(foe, strike.origin, strike.knockback)
@@ -226,22 +230,7 @@ local function target(strike: Strike, candidates: { CombatService.Foe }): Combat
 			best, bestGap = foe, gap
 		end
 	end
-	if best then
-		return best
-	end
-	local bestDistance = math.huge
-	for _, foe in candidates do
-		local offset = foe.part.Position - strike.origin
-		local flat = Vector3.new(offset.X, 0, offset.Z)
-		local distance = flat.Magnitude
-		if
-			distance < bestDistance
-			and distance <= range
-			and (distance < 2 or flat.Unit:Dot(strike.look) > 0.82)
-		then
-			best, bestDistance = foe, distance
-		end
-	end
+	-- Pas de repli automatique : il faut que le viseur soit sur le monstre (visée manuelle).
 	return best
 end
 
@@ -367,6 +356,10 @@ local function attack(actor: Actor, yaw: number, aim: Vector3)
 	end
 	local autoCooldown = (CombatConfig.autoAttack[category.id] or CombatConfig.autoAttack.epees).cooldown
 	local units = cycle / autoCooldown * data.weights[index] / weights / #step.hits / speed
+	-- Contrepartie de la visée manuelle : +15 % de dégâts sur les attaques normales à distance.
+	if data.steps[index].kind == "Target" then
+		units *= Balance.rangedBonus
+	end
 
 	local shape = data.steps[index]
 	local look = direction(yaw)

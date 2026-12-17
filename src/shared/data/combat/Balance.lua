@@ -162,7 +162,9 @@ local Balance = {
 	ultimate = { cooldown = 40, total = 9 },
 	critical = { chance = 0.12, multiplier = 1.5 },
 	projectileSpeed = { arrow = 170, bolt = 210, magic = 110 },
-	aimAssist = 8, -- rayon de capture autour du point visé (studs)
+	aimAssist = 1.5, -- marge autour de la silhouette du monstre sous le viseur (studs)
+	rangedBonus = 1.15, -- dégâts des attaques normales à distance
+	surpriseMultiplier = 2, -- tir à distance sur un monstre qui n'a pas engagé le combat
 
 	categories = categories,
 

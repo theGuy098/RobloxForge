@@ -517,6 +517,9 @@ local function foes(): { CombatService.Foe }
 			damage = function(amount: number, player: Player)
 				damageMonster(monster, amount, player)
 			end,
+			engaged = function(): boolean
+				return MonsterService.isEngaged(monster)
+			end,
 		})
 	end
 	return list

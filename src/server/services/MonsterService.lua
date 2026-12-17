@@ -301,6 +301,11 @@ function MonsterService.playDeath(monster: Monster)
 	})
 end
 
+-- Vrai si le monstre a déjà un adversaire (combat engagé) ; faux = il n'a rien remarqué.
+function MonsterService.isEngaged(monster: Monster): boolean
+	return (monster.body.brain :: any).targetId ~= nil
+end
+
 function MonsterService.provoke(monster: Monster, player: Player)
 	ai.provoke(monster.body.brain, player.UserId)
 end

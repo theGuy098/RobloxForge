@@ -14,6 +14,7 @@ local DialoguePanel = require(script.Parent.Parent.ui.DialoguePanel)
 local MouseLockController = {}
 
 local BIND = "MouseLockApply"
+local SHOULDER = Vector3.new(2.4, 0.3, 0)
 local altHeld = false
 -- Verrouillage actif : Shift le bascule. Vrai par défaut, comme avant.
 local lockOn = true
@@ -93,6 +94,13 @@ function MouseLockController.start()
 			UserInputService.MouseIconEnabled = true
 		end
 		dot.Visible = locked
+		-- Caméra à l'épaule (comme Fortnite) : le personnage reste à gauche du viseur pour bien voir devant.
+		local character = Players.LocalPlayer.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			local goal = if locked then SHOULDER else Vector3.zero
+			humanoid.CameraOffset = humanoid.CameraOffset:Lerp(goal, 0.15)
+		end
 	end)
 end
 

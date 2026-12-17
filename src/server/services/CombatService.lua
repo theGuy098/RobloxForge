@@ -23,6 +23,8 @@ export type Foe = {
 	effects: Skills.Effects,
 	alive: () -> boolean,
 	damage: (amount: number, player: Player) -> (),
+	-- Faux si le monstre n'a pas encore engagé le combat (attaque surprise à distance).
+	engaged: (() -> boolean)?,
 }
 
 -- "coup" : dégât direct ; "brulure" et "pulsation" : dégât dans la durée.
