@@ -22,6 +22,18 @@ local NAMES: { [string]: string } = {
 	casque = "Casque",
 	plastron = "Plastron",
 	bottes = "Bottes",
+	maitrise_epees = "Épées",
+	maitrise_dagues = "Dagues",
+	maitrise_lances = "Lances",
+	maitrise_haches = "Haches",
+	maitrise_masses = "Masses",
+	maitrise_fleaux = "Fléaux",
+	maitrise_arcs = "Arcs",
+	maitrise_arbaletes = "Arbalètes",
+	maitrise_batons_feu = "Bâtons de feu",
+	maitrise_batons_givre = "Bâtons de givre",
+	maitrise_batons_lumiere = "Bâtons de lumière",
+	maitrise_batons_damnes = "Bâtons damnés",
 }
 local BONUS: { [string]: string } = {
 	degats = "dégâts infligés",
@@ -37,8 +49,8 @@ local COLORS: { [string]: Color3 } = {
 }
 
 local selected = "chasse"
-local RADIUS = { 118, 205 }
-local SIZE = 520
+local RADIUS = { 118, 205, 292 }
+local SIZE = 700
 
 local function percent(value: number): string
 	return string.format("%.1f %%", value * 100)
@@ -111,7 +123,7 @@ function DestinyPage.build(content: ScrollingFrame)
 			info.level,
 			DestinyData.maxLevel,
 			percent(track.perLevel),
-			BONUS[track.bonus],
+			BONUS[track.bonus] .. (if track.category then " avec cette arme" else ""),
 			percent(info.level * track.perLevel),
 			if info.need > 0
 				then `XP de branche : {info.xp} / {info.need}`

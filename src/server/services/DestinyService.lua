@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Destiny = require(Shared.logic.Destiny)
 local DestinyData = require(Shared.data.DestinyData)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local LoadoutService = require(script.Parent.LoadoutService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -85,6 +86,7 @@ function DestinyService.start()
 		DestinyService.award(player, "chasse", gain)
 		if data.equippedWeaponId ~= nil then
 			DestinyService.award(player, "arme", gain)
+			DestinyService.award(player, "maitrise_" .. LoadoutService.weaponCategory(player), gain)
 		end
 		local worn: { [string]: string } = data.equipment or {}
 		for slot in worn do

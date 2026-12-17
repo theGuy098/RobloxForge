@@ -34,6 +34,15 @@ return function()
 			expect(destiny.bonus(nil, "degats")).to.equal(0)
 		end)
 
+		it("sépare les bonus généraux de ceux d'une catégorie d'arme", function()
+			local store = { chasse = 10 ^ 9, maitrise_arcs = 10 ^ 9 }
+			expect(math.abs(destiny.bonus(store, "degats") - 30 * 0.004) < 1e-9).to.equal(true)
+			expect(math.abs(destiny.bonus(store, "degats", "arcs") - 30 * 0.006) < 1e-9).to.equal(
+				true
+			)
+			expect(destiny.bonus(store, "degats", "epees")).to.equal(0)
+		end)
+
 		it("n'utilise que des types de bonus connus", function()
 			for _, track in DestinyData.tracks do
 				expect(table.find(DestinyData.bonusKinds, track.bonus) ~= nil).to.equal(true)

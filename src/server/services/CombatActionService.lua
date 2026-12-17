@@ -175,7 +175,9 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 		return
 	end
 	local critical = random:NextNumber() < Balance.critical.chance
-	local base = ProgressionService.damageOf(actor.player) * strike.units
+	local base = ProgressionService.damageOf(actor.player)
+		* strike.units
+		* (1 + ProgressionService.destinyBonus(actor.player, "degats", actor.category))
 	local hits = {}
 	for index, foe in targets do
 		if not foe.alive() then

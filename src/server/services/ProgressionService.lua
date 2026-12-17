@@ -26,9 +26,9 @@ local destiny = Destiny.new(DestinyData)
 local ProgressionService = {}
 
 -- Bonus du panneau du destin d'un joueur pour un type (degats, defense, xp, ecus), en fraction.
-function ProgressionService.destinyBonus(player: Player, kind: string): number
+function ProgressionService.destinyBonus(player: Player, kind: string, category: string?): number
 	local data = DataService.get(player)
-	return if data then destiny.bonus(data.destiny, kind) else 0
+	return if data then destiny.bonus(data.destiny, kind, category) else 0
 end
 
 type KillListener = (player: Player, monsterLevel: number) -> ()

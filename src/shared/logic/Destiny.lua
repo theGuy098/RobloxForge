@@ -16,6 +16,7 @@ type Data = {
 			ring: number,
 			bonus: string,
 			perLevel: number,
+			category: string?,
 		}
 	},
 }
@@ -61,13 +62,14 @@ function Destiny.new(data: Data)
 	end
 
 	-- Bonus total d'un type (degats, defense, xp, ecus), plafonné.
-	function self.bonus(store: { [string]: number }?, kind: string): number
+	-- Sans `category` : branches générales ; avec : seulement les branches de cette catégorie d'arme.
+	function self.bonus(store: { [string]: number }?, kind: string, category: string?): number
 		if store == nil then
 			return 0
 		end
 		local total = 0
 		for _, track in data.tracks do
-			if track.bonus == kind then
+			if track.bonus == kind and track.category == category then
 				total += (self.levelOf(store[track.id] or 0)) * track.perLevel
 			end
 		end
