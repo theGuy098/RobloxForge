@@ -16,6 +16,7 @@ local Strings = require(Shared.data.Strings)
 local State = require(script.Parent.Parent.controllers.State)
 local CharacterPage = require(script.Parent.pages.CharacterPage)
 local ClassesPage = require(script.Parent.pages.ClassesPage)
+local DestinyPage = require(script.Parent.pages.DestinyPage)
 local ForgePage = require(script.Parent.pages.ForgePage)
 local WorkshopPage = require(script.Parent.pages.WorkshopPage)
 local ShopPage = require(script.Parent.pages.ShopPage)
@@ -48,6 +49,7 @@ local MENU = {
 		build = CharacterPage.build,
 	},
 	{ id = "classes", key = "menu_classes", shortcut = Enum.KeyCode.K, build = ClassesPage.build },
+	{ id = "destiny", key = "menu_destiny", shortcut = Enum.KeyCode.N, build = DestinyPage.build },
 	{
 		id = "forge",
 		key = "menu_forge",

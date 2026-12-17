@@ -165,7 +165,8 @@ function TerrainService.start()
 			local positions = playerPositions()
 			queue = wanted(positions)
 			-- Sans personnage (mort, réapparition) on garde tout : rien ne s'efface le temps du retour.
-			for id, folder in (if #positions > 0 then loaded else {}) do
+			local keep: { [string]: Folder } = if #positions > 0 then loaded else {}
+			for id, folder in keep do
 				local x = (folder:GetAttribute("X") :: number) + CHUNK / 2
 				local z = (folder:GetAttribute("Z") :: number) + CHUNK / 2
 				local near = false

@@ -8,6 +8,7 @@ local State = {
 	player = nil :: any,
 	classes = nil :: any,
 	forge = nil :: any,
+	destiny = nil :: any,
 	crafting = nil :: any,
 	-- Boutique ouverte (dernier stock reçu d'un marchand).
 	shop = nil :: any,
@@ -43,6 +44,10 @@ function State.start()
 		State.classes = payload
 		notify()
 	end)
+	RemoteClient.listen("DestinyChanged", function(payload: any)
+		State.destiny = payload
+		notify()
+	end)
 	RemoteClient.listen("ForgeChanged", function(payload: any)
 		State.forge = payload
 		notify()
@@ -54,6 +59,10 @@ function State.start()
 	local okCrafting, craftingState = RemoteClient.invoke("GetCraftingState")
 	if okCrafting then
 		State.crafting = craftingState
+	end
+	local okDestiny, destinyState = RemoteClient.invoke("GetDestinyState")
+	if okDestiny then
+		State.destiny = destinyState
 	end
 	local okForge, forgeState = RemoteClient.invoke("GetForgeState")
 	if okForge then

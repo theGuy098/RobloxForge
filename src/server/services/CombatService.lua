@@ -188,7 +188,7 @@ function CombatService.hitPlayer(
 		armorVfx(humanoid, "block")
 		return
 	end
-	fraction *= multiplier
+	fraction *= multiplier * (1 - ProgressionService.destinyBonus(player, "defense"))
 	local effects = CombatService.effectsOf(player)
 	local now = os.clock()
 	local pool = CombatService.healthPool(player)

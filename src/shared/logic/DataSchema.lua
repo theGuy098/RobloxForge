@@ -53,6 +53,8 @@ export type PlayerData = {
 	shopBuys: { [string]: { day: number, count: number } }?,
 	-- Coffres ouverts : identifiant du coffre -> instant (os.time) où il sera de nouveau disponible. Facultatif.
 	chests: { [string]: number }?,
+	-- Panneau du destin : XP cumulée par branche de spécialisation. Facultatif.
+	destiny: { [string]: number }?,
 	-- Marché : ce qu'il détient pour le joueur, par ville (voir logic/MarketLedger). Facultatif.
 	market: {
 		[string]: {
@@ -458,6 +460,16 @@ function DataSchema.new(defaults: Defaults): Schema
 			for key, readyAt in d.chests :: { [any]: any } do
 				if type(key) ~= "string" or type(readyAt) ~= "number" then
 					return false, "invalid chest entry"
+				end
+			end
+		end
+		if d.destiny ~= nil then
+			if type(d.destiny) ~= "table" then
+				return false, "invalid destiny"
+			end
+			for key, xp in d.destiny :: { [any]: any } do
+				if type(key) ~= "string" or type(xp) ~= "number" or xp < 0 then
+					return false, "invalid destiny entry"
 				end
 			end
 		end

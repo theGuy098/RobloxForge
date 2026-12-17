@@ -23,6 +23,7 @@ local Smithing = require(Shared.logic.Smithing)
 local Stats = require(Shared.logic.Stats)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ArmorData = require(Shared.data.ArmorData)
+local DestinyService = require(script.Parent.DestinyService)
 local Loot = require(Shared.logic.Loot)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -479,6 +480,9 @@ function ForgeService.start()
 			affinity = affinity,
 			onFailure = onFailure,
 		})
+		if result.ok then
+			DestinyService.action(player, "forge")
+		end
 		AuditLog.record("craft", {
 			userId = player.UserId,
 			recipe = recipeId,

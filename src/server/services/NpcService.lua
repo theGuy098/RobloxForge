@@ -35,6 +35,7 @@ local CraftingService = require(script.Parent.CraftingService)
 local ForgeService = require(script.Parent.ForgeService)
 local NpcAssembler = require(script.Parent.NpcAssembler)
 local NpcOutfit = require(script.Parent.NpcOutfit)
+local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
@@ -382,6 +383,7 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 		ok, reason, reward = sideQuests.turnIn(state, questId, npcId, data.materials)
 		if ok and reward ~= nil then
 			ProgressionService.grant(player, reward.xp, reward.ecus)
+			DestinyService.action(player, "quest")
 			refreshInventory(player)
 			message = SideQuestData.byId[questId].thanks
 				.. " "
@@ -766,6 +768,7 @@ local function discoverPlaces()
 			local discovered = ensure(data)
 			for _, id in travel.discover(discovered, root.Position.X, root.Position.Z) do
 				notice(player, Strings.get("place_discovered", placeName(id)))
+				DestinyService.action(player, "discover")
 				AuditLog.record("place_discovered", { userId = player.UserId, place = id })
 			end
 		end

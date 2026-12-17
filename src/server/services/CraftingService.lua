@@ -14,6 +14,7 @@ local CraftingData = require(Shared.data.CraftingData)
 local MaterialData = require(Shared.data.MaterialData)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -141,6 +142,9 @@ function CraftingService.start()
 			return reply(player, data, false, "too_far")
 		end
 		local result = crafting.craft(data :: any, recipeId, os.time())
+		if result.ok then
+			DestinyService.action(player, "craft")
+		end
 		AuditLog.record(
 			"craft_recipe",
 			{ userId = player.UserId, recipe = recipeId, ok = result.ok, xp = result.xpGained }

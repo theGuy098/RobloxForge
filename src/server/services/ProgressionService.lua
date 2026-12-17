@@ -10,6 +10,8 @@ local ProgressionData = require(Shared.data.ProgressionData)
 local Classes = require(Shared.logic.Classes)
 local ClassData = require(Shared.data.ClassData)
 local Stats = require(Shared.logic.Stats)
+local Destiny = require(Shared.logic.Destiny)
+local DestinyData = require(Shared.data.DestinyData)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
@@ -19,7 +21,15 @@ local classes = Classes.new(ClassData, ProgressionData.stats.affinity)
 local stats =
 	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
 
+local destiny = Destiny.new(DestinyData)
+
 local ProgressionService = {}
+
+-- Bonus du panneau du destin d'un joueur pour un type (degats, defense, xp, ecus), en fraction.
+function ProgressionService.destinyBonus(player: Player, kind: string): number
+	local data = DataService.get(player)
+	return if data then destiny.bonus(data.destiny, kind) else 0
+end
 
 type KillListener = (player: Player, monsterLevel: number) -> ()
 local killListeners: { KillListener } = {}
@@ -66,6 +76,7 @@ function ProgressionService.damageOf(player: Player): number
 	end
 	return stats.effectiveValue(data.level, "Force", data.stats.Force or 0)
 		* (1 + classes.statBonus(data.classId, "Force"))
+		* (1 + destiny.bonus(data.destiny, "degats"))
 end
 
 function ProgressionService.levelOf(player: Player): number
@@ -124,7 +135,10 @@ function ProgressionService.rewardKill(player: Player, monsterLevel: number): (n
 	if data == nil then
 		return 0, 0
 	end
-	local xp = progression.monsterXp(data.level, monsterLevel)
+	local xp = math.floor(
+		progression.monsterXp(data.level, monsterLevel) * (1 + destiny.bonus(data.destiny, "xp"))
+			+ 0.5
+	)
 	local ecus = math.max(
 		1,
 		math.floor(
@@ -134,6 +148,7 @@ function ProgressionService.rewardKill(player: Player, monsterLevel: number): (n
 				+ 0.5
 		)
 	)
+	ecus = math.floor(ecus * (1 + destiny.bonus(data.destiny, "ecus")) + 0.5)
 	ProgressionService.grant(player, xp, ecus)
 	-- Un abonné qui échoue ne doit ni annuler la récompense ni empêcher les autres.
 	for _, callback in table.clone(killListeners) do

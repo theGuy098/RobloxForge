@@ -139,6 +139,18 @@ function RemoteDefinitions.build(
 			rate = { capacity = 1, refill = 1 },
 		},
 		{
+			name = "GetDestinyState",
+			kind = "function",
+			args = {},
+			rate = { capacity = 5, refill = 1 },
+		},
+		{
+			name = "DestinyChanged",
+			kind = "serverEvent",
+			args = {},
+			rate = { capacity = 1, refill = 1 },
+		},
+		{
 			name = "ChestOpened",
 			kind = "serverEvent",
 			args = {},

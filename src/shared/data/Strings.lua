@@ -149,6 +149,7 @@ local Strings: { [string]: string } = {
 	stats_title = "Statistiques",
 	stats_bar_hint = "%d / %d points",
 	menu_classes = "Classes",
+	menu_destiny = "Destin",
 	menu_test = "Test",
 	menu_arsenal = "Arsenal",
 	arsenal_equip = "Équiper",
