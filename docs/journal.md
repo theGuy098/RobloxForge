@@ -283,3 +283,10 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 ## Modèles carte : ciel, terres corrompues, souterrain ; sons des capacités d'armure
 - Scripts `ciel.py` (11), `terres_corrompues.py` (13), `souterrain.py` (14), écrits par des agents Haiku sur brief précis puis relus (stalactites corrigées à la main). Défauts connus : `cascade_ciel` invisible dans l'aperçu, îles vues du dessus seulement vérifiées.
 - Sons des capacités d'armure : `SfxData.armorCue("skill_...")` (socle par emplacement, couche par thème), test `SfxArmor.spec`.
+
+## Bêta jouable : interface, destin, poses, combat à distance, boss
+- Interface : `StatusBar` (bas-centre : niveau, classe, écus, XP, vie, énergie), `ZoneTitle` (intitulé sous la minimap + bandeau à l'entrée d'une ville ou zone), ancien cadre de stats masqué, barre de compétences remontée sur mobile. Non vérifié sur téléphone réel ; positions à régler à l'œil.
+- Panneau du destin : `DestinyData`/`Destiny` (9 branches : chasse, exploration, forge, artisanat, villageois, arme, casque, plastron, bottes ; niveau max 30 ; bonus dégâts / défense / XP / écus plafonnés à 50 %), `DestinyService` (XP de branche sur kills, coffres, découvertes, craft, forge, quêtes), champ facultatif `destiny` du profil (sans changement de version), page en roue `DestinyPage` (touche N). Bonus appliqués dans `ProgressionService` et `CombatService`.
+- Poses d'armure : `ArmorPoses` (cast, raise, slam, guard, thrust), jouées par `VfxController` via `Performer.armorPose`, indépendantes de l'arme. Signes des angles déduits du rig, non vérifiés visuellement.
+- Combat à distance (visée, +15 %, surprise ×2, caméra épaule), boss = variante agrandie d'un monstre (barre de vie en haut), correctifs apparition/respawn (bâtiments, arbres).
+- Reste : modèles monstres refaits d'après les vidéos (seul le style runtime est appliqué), import des GLB de la carte, audit en Play.
