@@ -41,18 +41,14 @@ return {
 				c = "primary",
 				c2 = "white",
 			}),
-			L(
-				"cross",
-				0,
-				{
-					at = "target",
-					length = 14,
-					width = 0.3,
-					life = 0.26,
-					c = "primary",
-					c2 = "white",
-				}
-			),
+			L("cross", 0, {
+				at = "target",
+				length = 14,
+				width = 0.3,
+				life = 0.26,
+				c = "primary",
+				c2 = "white",
+			}),
 			L("light", 0, { at = "target", range = 28, brightness = 4, life = 0.25, c = "glow" }),
 			L(
 				"ring",
@@ -301,18 +297,14 @@ return {
 				c = "primary",
 				c2 = "glow",
 			}),
-			L(
-				"ring",
-				0.18,
-				{
-					at = "ground_target",
-					radius = 24,
-					life = 0.5,
-					flat = 1,
-					c = "glow",
-					c2 = "white",
-				}
-			),
+			L("ring", 0.18, {
+				at = "ground_target",
+				radius = 24,
+				life = 0.5,
+				flat = 1,
+				c = "glow",
+				c2 = "white",
+			}),
 			L("dust", 0.25, {
 				at = "ground_target",
 				count = 14,

@@ -1,7 +1,6 @@
 # Brief (sous-agents) : mises en scène des compétences de classe, quelques FAMILLES
 
-Fichier : `src/shared/data/combat/fx/classes.lua` (partagé entre agents : tu modifies UNIQUEMENT les
-entrées de tes familles, rien d'autre, et tu laisses les autres intactes). Chaque famille F a deux entrées :
+Fichier : `src/shared/data/combat/fx/classes/groupeN.lua` (N donné dans ton message ; tu es seul sur ce fichier ; il contient tes 3 familles). Chaque famille F a deux entrées :
 `F` (compétence normale) et `F_big` (lourde / ultime), chacune avec `cast` et `impact`.
 `cast` = préparation sur le lanceur ; `impact` = arrivée sur la cible. Couleurs = celles de la classe
 (`primary`, `secondary`, `glow`), donc RIEN de spécifique à une couleur dans tes choix.
@@ -28,8 +27,8 @@ entrées de tes familles, rien d'autre, et tu laisses les autres intactes). Chaq
 
 ## Étapes
 1. Lis `FxSpec.lua`, `fx/epees.lua` (densité), ce fichier-brief, et les entrées actuelles de tes familles dans `classes.lua`.
-2. Réécris tes entrées à la main (remplace seulement ces blocs).
-3. `export PATH=$PATH:~/bin; stylua src/shared/data/combat/fx/classes.lua`
+2. Réécris ton fichier à la main (garde l'en-tête et la forme `return { famille = {cast, impact}, famille_big = {...}, ... }`).
+3. `export PATH=$PATH:~/bin; stylua src/shared/data/combat/fx/classes/groupeN.lua`
 4. `lune run tools/lune/run_tests FxSpec 2>&1 | grep -E "classes|Total"` ; corrige jusqu'à ce qu'aucun ÉCHEC
    « compétences de classe » ne mentionne tes familles.
 5. Réponds : couches de chacune de tes phases + « tests de mes familles : verts ». Rien d'autre.

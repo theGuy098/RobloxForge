@@ -143,18 +143,14 @@ return {
 				c = "primary",
 				c2 = "glow",
 			}),
-			L(
-				"dust",
-				0.4,
-				{
-					at = "ground_target",
-					count = 6,
-					size = 3,
-					speed = 8,
-					life = 0.6,
-					c = "secondary",
-				}
-			),
+			L("dust", 0.4, {
+				at = "ground_target",
+				count = 6,
+				size = 3,
+				speed = 8,
+				life = 0.6,
+				c = "secondary",
+			}),
 			L("light", 0, { at = "target", range = 28, brightness = 5, life = 0.25, c = "glow" }),
 			L("shake", 0, { power = 0.25, life = 0.18 }),
 			L("hitstop", 0, { life = 0.06 }),
@@ -204,30 +200,22 @@ return {
 				c = "primary",
 				c2 = "glow",
 			}),
-			L(
-				"ring",
-				0.14,
-				{
-					at = "ground_target",
-					radius = 18,
-					life = 0.5,
-					flat = 1,
-					c = "dark",
-					c2 = "white",
-				}
-			),
-			L(
-				"ring",
-				0.22,
-				{
-					at = "ground_target",
-					radius = 22,
-					life = 0.6,
-					flat = 1,
-					c = "dark",
-					c2 = "white",
-				}
-			),
+			L("ring", 0.14, {
+				at = "ground_target",
+				radius = 18,
+				life = 0.5,
+				flat = 1,
+				c = "dark",
+				c2 = "white",
+			}),
+			L("ring", 0.22, {
+				at = "ground_target",
+				radius = 22,
+				life = 0.6,
+				flat = 1,
+				c = "dark",
+				c2 = "white",
+			}),
 			L("sparks", 0.08, {
 				at = "target",
 				count = 35,

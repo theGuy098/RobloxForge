@@ -5,7 +5,7 @@ Usage : python3 -m tools.vfx.classes_fx"""
 import os
 from .slots import L, cast_layers, impact_layers, clamp
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "shared", "data", "combat", "fx", "classes.lua")
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "shared", "data", "combat", "fx", "classes")
 
 # famille -> (archétype, accent, échelle, angle, ancrage anneau, teinte, extras cast, extras impact)
 FAM = {
@@ -47,13 +47,17 @@ def phase(layers):
     return "P(nil, {\n\t\t" + ",\n\t\t".join(layers[:14]) + ",\n\t})"
 
 
-def build():
+GROUPS = [ORDER[i:i + 3] for i in range(0, len(ORDER), 3)]
+
+
+def build(families):
     out = ["--!strict",
            "-- Mises en scène des compétences de classe : une entrée par famille de motif (VfxMotifs), et",
            "-- « famille_big » pour les compétences lourdes et les ultimes. cast = préparation (sur le lanceur),",
            "-- impact = arrivée (sur la cible). Généré par tools/vfx/classes_fx.py puis retravaillé.",
-           'local FxDsl = require("../FxDsl")', "local P, L = FxDsl.P, FxDsl.L", "", "return {"]
-    for i, fam in enumerate(ORDER):
+           'local FxDsl = require("../../FxDsl")', "local P, L = FxDsl.P, FxDsl.L", "", "return {"]
+    for fam in families:
+        i = ORDER.index(fam)
         kind, acc, sc, ang, ring, tint = FAM[fam]
         p = dict(sc=sc, acc=acc, ang=ang, ring=ring, tint=tint)
         for big in (False, True):
@@ -69,5 +73,7 @@ def build():
 
 
 if __name__ == "__main__":
-    open(OUT, "w").write(build())
-    print("ok")
+    os.makedirs(OUT, exist_ok=True)
+    for n, fams in enumerate(GROUPS, 1):
+        open(os.path.join(OUT, f"groupe{n}.lua"), "w").write(build(fams))
+    print(len(GROUPS), "fichiers")

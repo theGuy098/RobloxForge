@@ -276,18 +276,14 @@ return {
 				c2 = "glow",
 			}),
 			L("light", 0, { at = "target", range = 40, brightness = 6, life = 0.35, c = "glow" }),
-			L(
-				"ring",
-				0.21,
-				{
-					at = "ground_target",
-					radius = 20,
-					life = 0.5,
-					flat = 1,
-					c = "glow",
-					c2 = "white",
-				}
-			),
+			L("ring", 0.21, {
+				at = "ground_target",
+				radius = 20,
+				life = 0.5,
+				flat = 1,
+				c = "glow",
+				c2 = "white",
+			}),
 			L("dust", 0.25, {
 				at = "ground_target",
 				count = 12,

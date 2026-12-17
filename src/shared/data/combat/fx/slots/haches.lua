@@ -225,18 +225,14 @@ return {
 				0.08,
 				{ at = "target", count = 24, length = 6, speed = 46, life = 0.4, c = "primary" }
 			),
-			L(
-				"ring",
-				0.14,
-				{
-					at = "ground_target",
-					radius = 25,
-					life = 0.6,
-					flat = 1,
-					c = "glow",
-					c2 = "white",
-				}
-			),
+			L("ring", 0.14, {
+				at = "ground_target",
+				radius = 25,
+				life = 0.6,
+				flat = 1,
+				c = "glow",
+				c2 = "white",
+			}),
 			L("vignette", 0.05, { strength = 0.45, life = 0.6 }),
 			L("shake", 0, { power = 0.5, life = 0.4 }),
 			L("fissure", 0.25, { at = "ground_target", length = 30, branches = 8 }),

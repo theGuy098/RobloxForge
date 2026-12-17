@@ -116,18 +116,14 @@ return {
 				0,
 				{ at = "target", range = 30, width = 2, life = 0.15, c = "primary", c2 = "white" }
 			),
-			L(
-				"cross",
-				0.06,
-				{
-					at = "target",
-					length = 14,
-					width = 0.3,
-					life = 0.25,
-					c = "white",
-					c2 = "primary",
-				}
-			),
+			L("cross", 0.06, {
+				at = "target",
+				length = 14,
+				width = 0.3,
+				life = 0.25,
+				c = "white",
+				c2 = "primary",
+			}),
 			L(
 				"shards",
 				0.06,
