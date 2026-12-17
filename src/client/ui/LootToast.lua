@@ -7,6 +7,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
+local ItemIcon = require(script.Parent.ItemIcon)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
@@ -34,7 +35,7 @@ local function itemName(defId: string): string
 end
 
 local function materialName(id: string): string
-	local ok, text = pcall(Strings.get, "material_" .. id)
+	local ok, text = pcall(ItemIcon.materialName, id)
 	return if ok then text else id
 end
 

@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
+local ItemIcon = require(script.Parent.Parent.ItemIcon)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
 
@@ -25,14 +26,20 @@ local function row(
 	order: number,
 	text: string,
 	caption: string,
-	action: () -> ()
+	action: () -> (),
+	icon: ItemIcon.Spec?
 )
-	local line = Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 44))
+	local line = Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 52))
 	line.LayoutOrder = order
 	Theme.corner(line)
+	local indent = 12
+	if icon then
+		ItemIcon.create(line, icon, 44).Position = UDim2.fromOffset(4, 4)
+		indent = 54
+	end
 	local label = Theme.label(line, text, 13)
-	label.Position = UDim2.fromOffset(12, 0)
-	label.Size = UDim2.new(1, -140, 1, 0)
+	label.Position = UDim2.fromOffset(indent, 0)
+	label.Size = UDim2.new(1, -128 - indent, 1, 0)
 	label.AutomaticSize = Enum.AutomaticSize.None
 	label.TextWrapped = true
 	local button = Theme.button(line, caption, Theme.colors.accent, UDim2.fromOffset(110, 30))
@@ -121,7 +128,8 @@ function WorkshopPage.build(content: ScrollingFrame)
 			Strings.get("workshop_craft"),
 			function()
 				call("CraftRecipe", recipe.id)
-			end
+			end,
+			{ kind = recipe.output.kind, id = recipe.output.id }
 		)
 	end
 
@@ -138,7 +146,8 @@ function WorkshopPage.build(content: ScrollingFrame)
 			Strings.get("workshop_use"),
 			function()
 				call("UseConsumable", owned.id)
-			end
+			end,
+			{ kind = "consumable", id = owned.id, count = owned.count }
 		)
 	end
 end

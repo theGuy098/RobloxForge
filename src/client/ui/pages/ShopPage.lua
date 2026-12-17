@@ -12,6 +12,8 @@ local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
+local ItemDetail = require(script.Parent.Parent.ItemDetail)
+local ItemIcon = require(script.Parent.Parent.ItemIcon)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
 
@@ -25,13 +27,6 @@ local MUTED = Color3.fromRGB(128, 102, 78)
 local GREEN = Color3.fromRGB(88, 128, 70)
 local RED = Color3.fromRGB(160, 62, 48)
 
-local RARITY_COLOR: { [string]: Color3 } = {
-	commun = Color3.fromRGB(150, 140, 120),
-	rare = Color3.fromRGB(70, 130, 220),
-	epique = Color3.fromRGB(160, 80, 220),
-	legendaire = Color3.fromRGB(240, 160, 40),
-}
-local KIND_GLYPH = { consumable = "Po", material = "Ma", armor = "Ar", weapon = "Ep" }
 local KIND_LABEL = {
 	consumable = "Consommable",
 	material = "Matériau",
@@ -40,6 +35,7 @@ local KIND_LABEL = {
 }
 
 local tab = "buy"
+local detailOfferId: string? = nil
 local message = ""
 local messageIsError = false
 local receivedAt = os.clock()
@@ -54,7 +50,7 @@ local function nameOf(offer: any): string
 	if offer.kind == "consumable" then
 		return Strings.get("consumable_" .. offer.ref)
 	elseif offer.kind == "material" then
-		return Strings.get("material_" .. offer.ref)
+		return ItemIcon.materialName(offer.ref)
 	elseif offer.kind == "armor" then
 		local piece = ArmorData.byId[offer.ref]
 		return if piece then piece.name else offer.ref
@@ -127,18 +123,25 @@ local function offerCard(parent: Instance, offer: any, order: number)
 		Theme.frame(parent, if soldOut then PARCHMENT_DARK else PARCHMENT, UDim2.new(1, 0, 0, 78))
 	card.LayoutOrder = order
 	Theme.corner(card, 8)
-	Theme.stroke(card, RARITY_COLOR[offer.rarity or "commun"] or LEATHER, 2)
+	Theme.stroke(card, LEATHER, 1.5)
 
-	local tile = Theme.frame(card, PARCHMENT_DARK, UDim2.fromOffset(56, 56))
-	tile.Position = UDim2.fromOffset(10, 11)
-	Theme.corner(tile, 8)
-	Theme.stroke(tile, LEATHER, 1.5)
-	local glyph = Theme.label(tile, KIND_GLYPH[offer.kind] or "?", 22, INK)
-	glyph.Font = Theme.fonts.title
-	glyph.TextXAlignment = Enum.TextXAlignment.Center
-	glyph.TextYAlignment = Enum.TextYAlignment.Center
-	glyph.Size = UDim2.fromScale(1, 1)
-	glyph.AutomaticSize = Enum.AutomaticSize.None
+	local icon = ItemIcon.create(card, {
+		kind = offer.kind,
+		id = offer.ref,
+		rarity = offer.rarity,
+		itemLevel = offer.itemLevel,
+	}, 60)
+	icon.Position = UDim2.fromOffset(10, 9)
+	local hit = Instance.new("TextButton")
+	hit.BackgroundTransparency = 1
+	hit.Text = ""
+	hit.Size = UDim2.fromScale(1, 1)
+	hit.ZIndex = 30
+	hit.Parent = icon
+	hit.Activated:Connect(function()
+		detailOfferId = if detailOfferId == offer.id then nil else offer.id
+		PageManager.refresh()
+	end)
 
 	local title = Theme.label(card, nameOf(offer), 17, if soldOut then MUTED else INK)
 	title.Font = Theme.fonts.title
@@ -286,7 +289,17 @@ function ShopPage.build(content: ScrollingFrame)
 
 	if tab == "buy" then
 		for index, offer in shop.offers do
-			offerCard(content, offer, 10 + index)
+			offerCard(content, offer, 10 + index * 2)
+			if detailOfferId == offer.id then
+				local detail = ItemDetail.build(content, {
+					kind = offer.kind,
+					id = offer.ref,
+					rarity = offer.rarity,
+					itemLevel = offer.itemLevel,
+					playerLevel = if State.player then State.player.level else 1,
+				})
+				detail.LayoutOrder = 11 + index * 2
+			end
 		end
 	else
 		local materials = if State.crafting then State.crafting.materials else {}
@@ -301,12 +314,14 @@ function ShopPage.build(content: ScrollingFrame)
 			Theme.stroke(line, LEATHER, 1)
 			local label = Theme.label(
 				line,
-				`{Strings.get("material_" .. material.id)}  ×{material.count}`,
+				`{ItemIcon.materialName(material.id)}  ×{material.count}`,
 				16,
 				INK
 			)
-			label.Position = UDim2.fromOffset(10, 0)
-			label.Size = UDim2.new(1, -250, 1, 0)
+			local mIcon = ItemIcon.create(line, { kind = "material", id = material.id }, 40)
+			mIcon.Position = UDim2.fromOffset(4, 3)
+			label.Position = UDim2.fromOffset(52, 0)
+			label.Size = UDim2.new(1, -302, 1, 0)
 			label.AutomaticSize = Enum.AutomaticSize.None
 			label.TextYAlignment = Enum.TextYAlignment.Center
 			local one = Theme.button(

@@ -114,20 +114,23 @@ return function()
 			expect(Shop.secondsToRestock(86400 * 7 + 100)).to.equal(86300)
 		end)
 
-		it("vend des équipements au niveau du joueur (dizaines, 14 niveaux sous lui au plus)", function()
-			local count = 0
-			for day = 20000, 20040 do
-				for _, o in Shop.offers(ctx, "aureval_marchand", "Armurier", 60, day, 260) do
-					if o.kind == "armor" or o.kind == "weapon" then
-						expect(o.itemLevel % 10 == 0).to.equal(true)
-						expect(o.itemLevel >= 240 and o.itemLevel <= 260).to.equal(true)
-						expect(o.variant >= 1 and o.variant <= 26).to.equal(true)
-						expect(o.rarity == "commun" or o.rarity == "rare").to.equal(true)
-						count += 1
+		it(
+			"vend des équipements au niveau du joueur (dizaines, 14 niveaux sous lui au plus)",
+			function()
+				local count = 0
+				for day = 20000, 20040 do
+					for _, o in Shop.offers(ctx, "aureval_marchand", "Armurier", 60, day, 260) do
+						if o.kind == "armor" or o.kind == "weapon" then
+							expect(o.itemLevel % 10 == 0).to.equal(true)
+							expect(o.itemLevel >= 240 and o.itemLevel <= 260).to.equal(true)
+							expect(o.variant >= 1 and o.variant <= 26).to.equal(true)
+							expect(o.rarity == "commun" or o.rarity == "rare").to.equal(true)
+							count += 1
+						end
 					end
 				end
+				expect(count > 20).to.equal(true)
 			end
-			expect(count > 20).to.equal(true)
-		end)
+		)
 	end)
 end

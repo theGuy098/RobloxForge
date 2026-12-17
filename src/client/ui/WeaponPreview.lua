@@ -78,6 +78,12 @@ local function show(viewport: ViewportFrame, folder: Instance, source: Instance,
 	frame()
 end
 
+-- Vrai si le modèle 3D de l'arme est importé (sinon les icônes retombent sur un pictogramme).
+function WeaponPreview.has(weaponId: string): boolean
+	local folder = ReplicatedStorage:FindFirstChild("WeaponVisuals")
+	return folder ~= nil and WeaponAccess.findModel(folder, weaponId) ~= nil
+end
+
 function WeaponPreview.create(parent: Instance, weaponId: string, category: string): ViewportFrame
 	local viewport = Instance.new("ViewportFrame")
 	viewport.BackgroundColor3 = BACKGROUND

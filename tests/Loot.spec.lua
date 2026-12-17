@@ -41,6 +41,22 @@ return function()
 			expect(Loot.itemLevel(30, -5) >= 1).to.equal(true)
 		end)
 
+		it("les équipements du butin sont par dizaines, dans la fourchette du joueur", function()
+			local rng = newRng(31)
+			local ctx = context()
+			for _ = 1, 200 do
+				local drop = Loot.equipment(ctx, 260, function()
+					return "commun"
+				end, function()
+					return rng:NextNumber()
+				end)
+				expect(drop ~= nil).to.equal(true)
+				expect(drop.itemLevel % 10 == 0).to.equal(true)
+				expect(drop.itemLevel >= 240 and drop.itemLevel <= 260).to.equal(true)
+				expect(drop.variant >= 1 and drop.variant <= 26).to.equal(true)
+			end
+		end)
+
 		it("choisit l'armure d'un emplacement au niveau le plus proche", function()
 			local piece = Smithing.pickArmor(ArmorData.pieces, "casque", "plaque", 11, function()
 				return 0

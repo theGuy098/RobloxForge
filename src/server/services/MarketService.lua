@@ -18,6 +18,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ClassData = require(Shared.data.ClassData)
 local ConsumableData = require(Shared.data.ConsumableData)
 local ContinentData = require(Shared.data.ContinentData)
+local ItemStats = require(Shared.logic.ItemStats)
 local Market = require(Shared.logic.Market)
 local MarketData = require(Shared.data.MarketData)
 local MarketLedger = require(Shared.logic.MarketLedger)
@@ -44,7 +45,9 @@ local stats =
 local catalogue: { string } = {}
 local stackable: { [string]: boolean } = {}
 for _, material in MaterialData.materials do
-	table.insert(catalogue, "material:" .. material.id)
+	for _, rarity in ItemStats.rarityOrder do
+		table.insert(catalogue, "material:" .. ItemStats.materialKey(material.id, rarity))
+	end
 end
 for _, consumable in ConsumableData.consumables do
 	table.insert(catalogue, "consumable:" .. consumable.id)

@@ -8,6 +8,9 @@ local ArmorData = require(Shared.data.ArmorData)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
+local ItemDetail = require(script.Parent.Parent.ItemDetail)
+local ItemIcon = require(script.Parent.Parent.ItemIcon)
+local ItemStats = require(Shared.logic.ItemStats)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
 
@@ -40,6 +43,8 @@ local message = ""
 local messageIsError = false
 local categoryIndex = 1
 local materialsText = "fer_brut:3,lingot_fer:2"
+local levelChoice: number? = nil -- niveau d'objet voulu (dizaine) ; nil = le plus haut permis
+local selectedStack: string? = nil
 
 local function setMessage(text: string, isError: boolean)
 	message = text
@@ -114,6 +119,22 @@ function ForgePage.build(content: ScrollingFrame)
 		PageManager.refresh()
 	end)
 
+	-- Niveau de l'objet forgé : de 10 à son niveau de forgeron, par dizaines.
+	local levels: { number } = state.forgeLevels or { ItemStats.MIN_LEVEL }
+	local chosen = ItemStats.clampForgeLevel(levelChoice, state.forgeLevel)
+	local levelButton = add(
+		Theme.button(
+			content,
+			`Niveau de l'objet : {chosen}  (de {levels[1]} à {levels[#levels]})  — toucher pour changer`,
+			Theme.colors.panelAlt
+		)
+	) :: TextButton
+	levelButton.Activated:Connect(function()
+		local index = table.find(levels, chosen) or #levels
+		levelChoice = levels[index % #levels + 1]
+		PageManager.refresh()
+	end)
+
 	local box = Instance.new("TextBox")
 	box.Name = "Materials"
 	box.Text = materialsText
@@ -138,7 +159,7 @@ function ForgePage.build(content: ScrollingFrame)
 	) :: TextButton
 	forgeButton.Activated:Connect(function()
 		materialsText = box.Text
-		local ok, result = RemoteClient.invoke("ForgeFree", category, materialsText)
+		local ok, result = RemoteClient.invoke("ForgeFree", category, materialsText, chosen)
 		local failure = reasonOf(ok, result)
 		if failure then
 			setMessage(failure, true)
@@ -157,19 +178,48 @@ function ForgePage.build(content: ScrollingFrame)
 		PageManager.refresh()
 	end)
 
-	-- Matériaux disponibles.
-	local lines = {}
-	for _, material in state.materials do
-		table.insert(lines, string.format("%s %d", material.id, material.count))
+	-- Matériaux disponibles : une icône par pile de 1000 ; toucher une icône l'ajoute à la forge.
+	if #state.materials == 0 then
+		add(Theme.label(content, Strings.get("forge_empty"), 14, Theme.colors.muted))
+	else
+		local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
+		grid.BackgroundTransparency = 1
+		grid.AutomaticSize = Enum.AutomaticSize.Y
+		local layout = Instance.new("UIGridLayout")
+		layout.CellSize = UDim2.fromOffset(64, 64)
+		layout.CellPadding = UDim2.fromOffset(6, 6)
+		layout.SortOrder = Enum.SortOrder.LayoutOrder
+		layout.Parent = grid
+		for index, material in state.materials do
+			for _, size in ItemStats.splitStacks(material.count, ItemStats.OTHER_STACK) do
+				local cell = Instance.new("TextButton")
+				cell.Text = ""
+				cell.BackgroundTransparency = 1
+				cell.LayoutOrder = index
+				cell.Parent = grid
+				ItemIcon.create(cell, { kind = "material", id = material.id, count = size }, 64)
+				cell.Activated:Connect(function()
+					local current = box.Text
+					local pattern = material.id .. ":(%d+)"
+					local have = string.match(current, pattern)
+					if have then
+						current = string.gsub(
+							current,
+							material.id .. ":%d+",
+							material.id .. ":" .. (tonumber(have) :: number) + 1,
+							1
+						)
+					else
+						current = if current == ""
+							then material.id .. ":1"
+							else current .. "," .. material.id .. ":1"
+					end
+					materialsText = current
+					box.Text = current
+				end)
+			end
+		end
 	end
-	add(
-		Theme.label(
-			content,
-			if #lines > 0 then table.concat(lines, "  -  ") else Strings.get("forge_empty"),
-			14,
-			Theme.colors.muted
-		)
-	)
 
 	-- Forgeron : armes communes les plus simples, à l'achat.
 	add(Theme.title(content, Strings.get("forge_shop_title")))
@@ -182,8 +232,10 @@ function ForgePage.build(content: ScrollingFrame)
 			string.format("%s  (%s)", offer.name, CATEGORY_LABELS[offer.category] or offer.category),
 			15
 		)
-		label.Position = UDim2.fromOffset(12, 0)
-		label.Size = UDim2.new(0.6, 0, 1, 0)
+		local offerIcon = ItemIcon.create(row, { kind = "weapon", id = offer.id }, 38)
+		offerIcon.Position = UDim2.fromOffset(4, 3)
+		label.Position = UDim2.fromOffset(50, 0)
+		label.Size = UDim2.new(0.6, -40, 1, 0)
 		label.AutomaticSize = Enum.AutomaticSize.None
 		label.TextYAlignment = Enum.TextYAlignment.Center
 		local buy = Theme.button(
@@ -211,22 +263,45 @@ function ForgePage.build(content: ScrollingFrame)
 	if #state.items == 0 then
 		add(Theme.label(content, Strings.get("forge_empty"), 14, Theme.colors.muted))
 	end
-	for _, item in state.items do
-		add(
-			Theme.label(
-				content,
-				Strings.get(
-					"forge_item_line",
-					weaponName(item.defId),
-					item.itemLevel,
-					Strings.get("item_rarity_" .. item.rarity),
-					math.floor(item.power + 0.5),
-					if item.damaged then Strings.get("forge_damaged_suffix") else ""
-				),
-				15,
-				Theme.colors.rarityItem[item.rarity]
-			)
-		)
+	local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
+	grid.BackgroundTransparency = 1
+	grid.AutomaticSize = Enum.AutomaticSize.Y
+	local itemLayout = Instance.new("UIGridLayout")
+	itemLayout.CellSize = UDim2.fromOffset(72, 72)
+	itemLayout.CellPadding = UDim2.fromOffset(6, 6)
+	itemLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	itemLayout.Parent = grid
+	local picked: any = nil
+	for index, stack in ItemStats.groupItems(state.items) do
+		local cell = Instance.new("TextButton")
+		cell.Text = ""
+		cell.BackgroundTransparency = 1
+		cell.LayoutOrder = index
+		cell.Parent = grid
+		ItemIcon.create(cell, {
+			kind = if ArmorData.byId[stack.defId] then "armor" else "weapon",
+			id = stack.defId,
+			rarity = stack.rarity,
+			itemLevel = stack.itemLevel,
+			count = stack.count,
+		}, 72)
+		if selectedStack == stack.key then
+			picked = stack
+		end
+		cell.Activated:Connect(function()
+			selectedStack = if selectedStack == stack.key then nil else stack.key
+			PageManager.refresh()
+		end)
+	end
+	if picked then
+		add(ItemDetail.build(content, {
+			kind = if ArmorData.byId[picked.defId] then "armor" else "weapon",
+			id = picked.defId,
+			rarity = picked.rarity,
+			itemLevel = picked.itemLevel,
+			count = picked.count,
+			playerLevel = state.playerLevel,
+		}))
 	end
 end
 

@@ -145,6 +145,7 @@ local Strings: { [string]: string } = {
 	equip_none_button = "Retirer l'arme équipée",
 	equip_done = "Arme équipée : %s.",
 	equip_err_unknown_item = "Objet introuvable.",
+	equip_err_level_too_low = "Niveau insuffisant : il faut au moins 20 niveaux de moins que l'objet.",
 	menu_stats = "Statistiques",
 	stats_title = "Statistiques",
 	stats_bar_hint = "%d / %d points",

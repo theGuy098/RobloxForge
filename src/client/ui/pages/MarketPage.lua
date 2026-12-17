@@ -7,12 +7,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorData = require(Shared.data.ArmorData)
 local Market = require(Shared.logic.Market)
 local MarketData = require(Shared.data.MarketData)
 local Strings = require(Shared.data.Strings)
 local Texts = require(Shared.data.MarketStrings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
+local ItemIcon = require(script.Parent.Parent.ItemIcon)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
 
@@ -63,10 +65,10 @@ local RARITIES = {
 	{ "legendaire", "Légendaire" },
 }
 local LEVEL_BANDS: { { any } } = {
-	{ "1-10", 1, 10 },
-	{ "11-20", 11, 20 },
-	{ "21-30", 21, 30 },
-	{ "31+", 31, 999 },
+	{ "10-100", 1, 100 },
+	{ "110-200", 101, 200 },
+	{ "210-300", 201, 300 },
+	{ "310+", 301, 99999 },
 }
 local SORTS = {
 	{ "price_asc", "Prix ↑" },
@@ -141,14 +143,18 @@ end
 
 local function nameOf(itemKey: string, detail: any): string
 	local kind, id = string.match(itemKey, "^(%a+):(.+)$")
-	if kind == "material" or kind == "consumable" then
-		return Strings.get(kind .. "_" .. (id :: string))
+	if kind == "material" then
+		return ItemIcon.materialName(id :: string)
+	elseif kind == "consumable" then
+		return Strings.get("consumable_" .. (id :: string))
 	elseif kind == "book" and detail ~= nil then
 		return Texts.get("book_name", Strings.get("class_" .. detail.classId))
 	elseif kind == "item" and detail ~= nil then
 		local text = Texts.get(
 			"item_name",
-			Strings.get("weapon_" .. detail.defId),
+			if ArmorData.byId[detail.defId]
+				then ArmorData.byId[detail.defId].name
+				else Strings.get("weapon_" .. detail.defId),
 			Strings.get("item_rarity_" .. detail.rarity),
 			detail.itemLevel
 		)
@@ -332,20 +338,47 @@ local function stepper(
 end
 
 -- Une ligne d'objet ou d'annonce : texte à gauche, bouton à droite, et un formulaire si elle est ouverte.
+-- Icône d'une marchandise : matériau, consommable, arme ou armure (livre : sans icône).
+local function iconSpec(itemKey: string, detail: any): ItemIcon.Spec?
+	local kind, id = string.match(itemKey, "^(%a+):(.+)$")
+	if kind == "material" or kind == "consumable" then
+		return { kind = kind :: string, id = id :: string }
+	elseif kind == "item" and detail ~= nil then
+		return {
+			kind = if ArmorData.byId[detail.defId] then "armor" else "weapon",
+			id = detail.defId,
+			rarity = detail.rarity,
+			itemLevel = detail.itemLevel,
+		}
+	end
+	return nil
+end
+
 local function entryRow(
 	content: Instance,
 	text: string,
 	caption: string,
 	color: Color3,
-	action: () -> ()
+	action: () -> (),
+	itemKey: string?,
+	detail: any?
 )
-	local line = place(Theme.frame(content, PARCHMENT_DARK, UDim2.new(1, 0, 0, 58)))
+	local line = place(Theme.frame(content, PARCHMENT_DARK, UDim2.new(1, 0, 0, 62)))
 	Theme.corner(line, 8)
 	Theme.stroke(line, LEATHER, 1)
+	local indent = 12
+	if itemKey ~= nil then
+		local spec = iconSpec(itemKey, detail)
+		if spec then
+			local icon = ItemIcon.create(line, spec, 50)
+			icon.Position = UDim2.fromOffset(6, 6)
+			indent = 62
+		end
+	end
 	local label = Theme.label(line, text, 16, INK)
 	label.Font = Theme.fonts.body
-	label.Position = UDim2.fromOffset(12, 0)
-	label.Size = UDim2.new(1, -150, 1, 0)
+	label.Position = UDim2.fromOffset(indent, 0)
+	label.Size = UDim2.new(1, -150 - (indent - 12), 1, 0)
 	label.AutomaticSize = Enum.AutomaticSize.None
 	label.TextYAlignment = Enum.TextYAlignment.Center
 	local button = Theme.button(line, caption, color, UDim2.fromOffset(124, Theme.touchSize))
@@ -497,7 +530,7 @@ local function sellListings(content: Instance, state: any)
 				send(function()
 					return "Annonce retirée."
 				end, "MarketCancel", listing.id)
-			end)
+			end, listing.itemKey, listing.detail)
 		else
 			entryRow(
 				content,
@@ -506,7 +539,9 @@ local function sellListings(content: Instance, state: any)
 				GREEN,
 				function()
 					toggle(key, 1, listing.unitPrice)
-				end
+				end,
+				listing.itemKey,
+				listing.detail
 			)
 		end
 		if selected == key and not listing.owner then
@@ -566,7 +601,7 @@ local function buyListings(content: Instance, state: any)
 				send(function()
 					return "Demande retirée."
 				end, "MarketCancel", listing.id)
-			end)
+			end, listing.itemKey, listing.detail)
 		else
 			entryRow(
 				content,
@@ -575,7 +610,9 @@ local function buyListings(content: Instance, state: any)
 				LEATHER,
 				function()
 					toggle(key, 1, listing.unitPrice)
-				end
+				end,
+				listing.itemKey,
+				listing.detail
 			)
 		end
 		if selected == key and not listing.owner then
@@ -628,7 +665,7 @@ local function inventoryTab(content: Instance, state: any)
 		end
 		entryRow(content, text, if selected == key then "Fermer" else "Vendre", LEATHER, function()
 			toggle(key, owned.count, owned.bestSell or owned.bestBuy or 10)
-		end)
+		end, owned.itemKey, owned.detail)
 		if selected == key then
 			if not unique and owned.count > 1 then
 				quantity = math.min(quantity, owned.count)
@@ -692,7 +729,9 @@ local function ordersTab(content: Instance, state: any)
 				send(function()
 					return Texts.get("done_cancel")
 				end, "MarketCancel", order.id)
-			end
+			end,
+			order.itemKey,
+			order.detail
 		)
 	end
 end
@@ -727,7 +766,9 @@ local function depositTab(content: Instance, state: any)
 				GREEN,
 				function()
 					send(claimed, "MarketClaimGoods", stored.itemKey, stored.acceptable)
-				end
+				end,
+				stored.itemKey,
+				stored.detail
 			)
 		else
 			note(content, Texts.get("deposit_heavy", name, stored.count))

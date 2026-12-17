@@ -296,3 +296,12 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 - 300 créatures au bestiaire, 5 planches d'aperçu (art/preview/monstres_1..5.png).
 - 502 recettes de transformation/cuisine/alchimie, 240 consommables. Générés par tools/gen/*.py.
 - Non vérifié dans Studio. Pêche non implémentée.
+
+## Stats d'équipement, niveaux par dizaines, piles, fiches d'objet, rareté des matériaux
+- `logic/ItemStats.lua` : le niveau de l'objet (dizaines) fait la puissance ; le modèle (1 à 26) ne donne que +25 % au plus ; équipable à partir de 20 niveaux sous l'objet ; stats bridées au niveau du porteur ; dégâts d'arme = facteur (niveau bridé, rareté, modèle).
+- Forge libre : le forgeron choisit le niveau (10 → son niveau) ; la rareté se tire indépendamment du modèle. Butin et boutiques : niveau dans la fourchette du joueur (jusqu'à 14 niveaux sous lui).
+- Matériaux : rareté 99 / 0,6 / 0,3 / 0,1 % (clé `id@rare`…), acceptée par les recettes (communs d'abord), vendable plus cher, boost de rareté en forge libre. Boutiques PNJ : communs, quelques objets rares seulement le temps du stock.
+- Piles : équipements par 50, le reste par 1000 (affichage groupé ; le stockage compte toujours chaque objet).
+- UI : `ItemIcon` (miniature 3D fixe ou pictogramme + contour de rareté `RarityFrame`), `ItemDetail` (fiche, compétences : appui long = page à 80 % d'opacité). Branchés dans inventaire, boutiques, marché, forge, atelier.
+- Descriptions : `MaterialLore` (généré par tools/gen/gen_lore.py), `ItemLore` (armes, compétences d'arme).
+- Non vérifié dans Studio (icônes 3D, contours, appui long).

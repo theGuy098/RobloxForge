@@ -11,6 +11,9 @@ local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
 local InventoryDoll = require(script.Parent.Parent.InventoryDoll)
+local ItemDetail = require(script.Parent.Parent.ItemDetail)
+local ItemIcon = require(script.Parent.Parent.ItemIcon)
+local ItemStats = require(Shared.logic.ItemStats)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
 
@@ -30,6 +33,8 @@ for _, def in ClassData.classes do
 end
 
 local message = ""
+local pickedMaterial: string? = nil
+local pickedConsumable: string? = nil
 
 local function note(parent: Instance, text: string, size: number?, color: Color3?): TextLabel
 	local label = Theme.label(parent, text, size or 15, color or MUTED)
@@ -88,40 +93,102 @@ local function use(id: string)
 	PageManager.refresh()
 end
 
-local function consumablesZone(parent: Instance, order: number)
-	local box = zone(parent, "Consommables", order)
-	local list = if State.crafting then State.crafting.consumables else {}
-	local shown = 0
-	for index, item in list do
-		if (item.count or 0) > 0 then
-			shown += 1
-			local line = row(
-				box,
-				Strings.get("consumable_" .. item.id) .. "  ×" .. item.count,
-				"Utiliser",
-				GREEN,
-				function()
-					use(item.id)
-				end
-			)
-			line.LayoutOrder = index
+-- Grille d'icônes : une pile par tranche de 1000 exemplaires.
+local function stackGrid(
+	parent: Instance,
+	entries: { any },
+	kind: string,
+	picked: string?,
+	onPick: (string) -> ()
+)
+	local grid = Theme.frame(parent, nil, UDim2.new(1, 0, 0, 0))
+	grid.BackgroundTransparency = 1
+	grid.AutomaticSize = Enum.AutomaticSize.Y
+	grid.LayoutOrder = 5
+	local layout = Instance.new("UIGridLayout")
+	layout.CellSize = UDim2.fromOffset(68, 68)
+	layout.CellPadding = UDim2.fromOffset(6, 6)
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Parent = grid
+	for index, entry in entries do
+		for _, size in ItemStats.splitStacks(entry.count, ItemStats.OTHER_STACK) do
+			local cell = Instance.new("TextButton")
+			cell.Text = ""
+			cell.BackgroundTransparency = 1
+			cell.LayoutOrder = index
+			cell.Parent = grid
+			ItemIcon.create(cell, { kind = kind, id = entry.id, count = size }, 68)
+			if picked == entry.id then
+				Theme.stroke(cell, Color3.new(1, 1, 1), 3)
+			end
+			cell.Activated:Connect(function()
+				onPick(entry.id)
+			end)
 		end
 	end
-	if shown == 0 then
+end
+
+local function consumablesZone(parent: Instance, order: number)
+	local box = zone(parent, "Consommables", order)
+	local list = {}
+	for _, item in if State.crafting then State.crafting.consumables else {} do
+		if (item.count or 0) > 0 then
+			table.insert(list, item)
+		end
+	end
+	if #list == 0 then
 		note(box, "Aucun consommable. Le marchand et l'atelier en fabriquent.")
+		return
+	end
+	stackGrid(box, list, "consumable", pickedConsumable, function(id: string)
+		pickedConsumable = if pickedConsumable == id then nil else id
+		PageManager.refresh()
+	end)
+	if pickedConsumable then
+		local id = pickedConsumable
+		local detail = ItemDetail.build(box, {
+			kind = "consumable",
+			id = id,
+			actions = {
+				{
+					caption = "Utiliser",
+					color = GREEN,
+					onClick = function()
+						use(id)
+					end,
+				},
+			},
+		})
+		detail.LayoutOrder = 6
 	end
 end
 
 local function storageZone(parent: Instance, order: number)
 	local box = zone(parent, "Matériaux", order)
-	note(box, "Le stockage compte pour le prix des trajets.", 13, MUTED).LayoutOrder = 1
+	note(box, "Le stockage compte pour le prix des trajets. Piles de 1000.", 13, MUTED).LayoutOrder =
+		1
 	local materials = if State.crafting then State.crafting.materials else {}
 	if #materials == 0 then
 		note(box, "Aucun matériau.").LayoutOrder = 3
+		return
 	end
-	for index, material in materials do
-		row(box, Strings.get("material_" .. material.id) .. "  ×" .. material.count).LayoutOrder = 10
-			+ index
+	stackGrid(box, materials, "material", pickedMaterial, function(id: string)
+		pickedMaterial = if pickedMaterial == id then nil else id
+		PageManager.refresh()
+	end)
+	if pickedMaterial then
+		local count = 0
+		for _, material in materials do
+			if material.id == pickedMaterial then
+				count = material.count
+			end
+		end
+		local detail = ItemDetail.build(box, {
+			kind = "material",
+			id = pickedMaterial,
+			count = count,
+		})
+		detail.LayoutOrder = 6
 	end
 end
 

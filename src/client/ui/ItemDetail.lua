@@ -1,0 +1,308 @@
+--!strict
+-- Fiche d'objet (inventaire, boutiques, marché, forge) : icône, nom, rareté, niveau, conditions
+-- d'équipement, stats, description et compétences. Maintenir appuyé sur une compétence ouvre par-dessus
+-- une page de description à 80 % d'opacité ; un toucher la referme.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorData = require(Shared.data.ArmorData)
+local Categories = require(Shared.data.combat.Categories)
+local ConsumableData = require(Shared.data.ConsumableData)
+local ItemLore = require(Shared.data.ItemLore)
+local ItemStats = require(Shared.logic.ItemStats)
+local MaterialData = require(Shared.data.MaterialData)
+local MaterialLore = require(Shared.data.MaterialLore)
+local Strings = require(Shared.data.Strings)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
+local ItemIcon = require(script.Parent.ItemIcon)
+local RarityFrame = require(script.Parent.RarityFrame)
+local Theme = require(script.Parent.Theme)
+
+local ItemDetail = {}
+
+export type Action = { caption: string, color: Color3?, onClick: () -> () }
+export type Spec = {
+	kind: string, -- weapon | armor | material | consumable
+	id: string,
+	rarity: string?,
+	itemLevel: number?,
+	count: number?,
+	damaged: boolean?,
+	playerLevel: number?,
+	actions: { Action }?,
+}
+
+local HOLD_SECONDS = 0.3
+local INK = Color3.fromRGB(70, 48, 30)
+local MUTED = Color3.fromRGB(128, 102, 78)
+local LEATHER = Color3.fromRGB(110, 72, 44)
+
+local weaponById: { [string]: any } = {}
+for _, weapon in WeaponCatalog.weapons do
+	weaponById[weapon.id] = weapon
+end
+local materialById: { [string]: any } = {}
+for _, material in MaterialData.materials do
+	materialById[material.id] = material
+end
+
+local function consumableOf(id: string): any
+	for _, consumable in ConsumableData.consumables do
+		if consumable.id == id then
+			return consumable
+		end
+	end
+	return nil
+end
+
+local function line(parent: Instance, text: string, color: Color3?, size: number?): TextLabel
+	local label = Theme.label(parent, text, size or 15, color or INK)
+	label.Font = Theme.fonts.body
+	return label
+end
+
+-- Page de description posée par-dessus la fiche : 80 % d'opacité, se ferme au toucher.
+local function showOverlay(anchor: Instance, title: string, text: string)
+	local host: Instance = anchor:FindFirstAncestorOfClass("ScreenGui") or anchor
+	local old = host:FindFirstChild("ItemDetailOverlay")
+	if old then
+		old:Destroy()
+	end
+	local overlay = Instance.new("TextButton")
+	overlay.Name = "ItemDetailOverlay"
+	overlay.Text = ""
+	overlay.AutoButtonColor = false
+	overlay.AnchorPoint = Vector2.new(0.5, 0.5)
+	overlay.Position = UDim2.fromScale(0.5, 0.5)
+	overlay.Size = UDim2.new(0.8, 0, 0, 0)
+	overlay.AutomaticSize = Enum.AutomaticSize.Y
+	overlay.BackgroundColor3 = Color3.fromRGB(28, 20, 14)
+	overlay.BackgroundTransparency = 0.2 -- 80 % d'opacité
+	overlay.BorderSizePixel = 0
+	overlay.ZIndex = 200
+	overlay.Parent = host
+	Theme.corner(overlay, 12)
+	Theme.stroke(overlay, Color3.fromRGB(240, 220, 160), 2)
+	Theme.padding(overlay, 14)
+	local layout = Theme.listLayout(overlay, 8)
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
+	local head = Theme.label(overlay, title, 22, Color3.fromRGB(255, 232, 150))
+	head.Font = Theme.fonts.title
+	head.ZIndex = 201
+	local body = Theme.label(overlay, text, 17, Color3.fromRGB(245, 240, 225))
+	body.ZIndex = 201
+	local hint = Theme.label(overlay, "Touchez pour fermer", 14, Color3.fromRGB(190, 180, 160))
+	hint.ZIndex = 201
+	overlay.Activated:Connect(function()
+		overlay:Destroy()
+	end)
+end
+
+-- Ligne de compétence : un appui long (0,3 s) ouvre la description.
+local function skillRow(parent: Instance, name: string, text: string)
+	local button = Instance.new("TextButton")
+	button.Size = UDim2.new(1, 0, 0, 40)
+	button.BackgroundColor3 = Color3.fromRGB(233, 220, 190)
+	button.AutoButtonColor = false
+	button.Text = "  " .. name .. "   (maintenir pour lire)"
+	button.Font = Theme.fonts.body
+	button.TextSize = 16
+	button.TextColor3 = INK
+	button.TextXAlignment = Enum.TextXAlignment.Left
+	button.Parent = parent
+	Theme.corner(button, 6)
+	Theme.stroke(button, LEATHER, 1)
+	local holding = 0
+	button.InputBegan:Connect(function(input: InputObject)
+		if
+			input.UserInputType ~= Enum.UserInputType.MouseButton1
+			and input.UserInputType ~= Enum.UserInputType.Touch
+		then
+			return
+		end
+		holding += 1
+		local mine = holding
+		task.delay(HOLD_SECONDS, function()
+			if holding == mine and button.Parent ~= nil then
+				showOverlay(button, name, text)
+			end
+		end)
+	end)
+	button.InputEnded:Connect(function()
+		holding += 1
+	end)
+end
+
+-- Construit la fiche dans `parent` et renvoie son cadre (hauteur automatique).
+function ItemDetail.build(parent: Instance, spec: Spec): Frame
+	local rarity = spec.rarity or "commun"
+	local playerLevel = spec.playerLevel or 1
+	local root = Theme.frame(parent, Color3.fromRGB(233, 220, 190), UDim2.new(1, 0, 0, 0))
+	root.Name = "ItemDetail"
+	root.AutomaticSize = Enum.AutomaticSize.Y
+	Theme.corner(root, 8)
+	Theme.stroke(root, LEATHER, 1.5)
+	Theme.padding(root, 10)
+	Theme.listLayout(root, 6)
+
+	-- En-tête : icône + nom.
+	local head = Theme.frame(root, nil, UDim2.new(1, 0, 0, 92))
+	head.BackgroundTransparency = 1
+	head.LayoutOrder = 1
+	local base, materialRarity = ItemStats.parseMaterialKey(spec.id)
+	local iconRarity = if spec.kind == "material" then materialRarity else rarity
+	local icon = ItemIcon.create(head, {
+		kind = spec.kind,
+		id = spec.id,
+		rarity = iconRarity,
+		itemLevel = spec.itemLevel,
+		count = spec.count,
+	}, 84)
+	icon.Position = UDim2.fromOffset(4, 4)
+	local name: string
+	local weapon = weaponById[spec.id]
+	local piece = ArmorData.byId[spec.id]
+	if spec.kind == "material" then
+		name = ItemIcon.materialName(spec.id)
+	elseif spec.kind == "consumable" then
+		name = Strings.get("consumable_" .. spec.id)
+	elseif piece then
+		name = piece.name
+	else
+		name = if weapon then weapon.name else spec.id
+	end
+	if spec.damaged then
+		name ..= " (abîmé)"
+	end
+	local title = Theme.label(head, name, 20, INK)
+	title.Font = Theme.fonts.title
+	title.Position = UDim2.fromOffset(100, 6)
+	title.Size = UDim2.new(1, -108, 0, 0)
+	local rarityLabel = Theme.label(
+		head,
+		Strings.get("item_rarity_" .. iconRarity),
+		17,
+		RarityFrame.color(iconRarity):Lerp(Color3.new(0, 0, 0), 0.25)
+	)
+	rarityLabel.Font = Theme.fonts.title
+	rarityLabel.Position = UDim2.fromOffset(100, 56)
+	rarityLabel.Size = UDim2.new(1, -108, 0, 0)
+
+	if spec.kind == "weapon" or spec.kind == "armor" then
+		local itemLevel = spec.itemLevel or ItemStats.MIN_LEVEL
+		local variant = if piece then piece.level elseif weapon then weapon.itemLevel else 1
+		local usable = ItemStats.canEquip(playerLevel, itemLevel)
+		line(root, `Niveau de l'objet : {itemLevel}`, INK, 16).LayoutOrder = 2
+		local req = line(
+			root,
+			if usable
+				then `Équipable (niveau requis : {ItemStats.minEquipLevel(itemLevel)})`
+				else `Niveau requis : {ItemStats.minEquipLevel(itemLevel)} (vous : {playerLevel})`,
+			if usable then Theme.colors.good else Theme.colors.bad,
+			15
+		)
+		req.LayoutOrder = 3
+		local power = ItemStats.effectivePower(itemLevel, rarity, variant, playerLevel)
+		local capped = itemLevel > playerLevel
+		line(
+			root,
+			`Puissance : {math.floor(power + 0.5)}`
+				.. if capped then `  (bridée à votre niveau {playerLevel})` else "",
+			INK,
+			16
+		).LayoutOrder =
+			4
+		line(
+			root,
+			`Bonus du modèle : +{math.floor((ItemStats.variantBonus(variant) - 1) * 100 + 0.5)} %  ·  Rareté : x{ItemStats.rarityMultiplier[rarity] or 1}`,
+			MUTED,
+			14
+		).LayoutOrder =
+			5
+		line(root, ItemLore.rules.variant .. " " .. ItemLore.rules.cap, MUTED, 13).LayoutOrder = 6
+		local order = 7
+		if weapon then
+			local info = ItemLore.categories[weapon.category]
+			if info then
+				line(root, info.name .. " — " .. info.text, INK, 15).LayoutOrder = order
+				order += 1
+			end
+			local category = Categories.byId[weapon.category]
+			if category then
+				local heading = line(root, "Compétences", INK, 16)
+				heading.Font = Theme.fonts.title
+				heading.LayoutOrder = order
+				order += 1
+				for _, skill in category.skills do
+					local text = ItemLore.skills[weapon.category .. "." .. skill.id]
+						or "Une technique propre à cette arme."
+					local holder = Theme.frame(root, nil, UDim2.new(1, 0, 0, 40))
+					holder.BackgroundTransparency = 1
+					holder.LayoutOrder = order
+					order += 1
+					skillRow(holder, skill.name, text)
+				end
+			end
+		elseif piece then
+			line(root, `{piece.name} — {piece.material}, thème {piece.theme}.`, INK, 15).LayoutOrder =
+				order
+			order += 1
+			local heading = line(root, "Compétence", INK, 16)
+			heading.Font = Theme.fonts.title
+			heading.LayoutOrder = order
+			order += 1
+			local holder = Theme.frame(root, nil, UDim2.new(1, 0, 0, 40))
+			holder.BackgroundTransparency = 1
+			holder.LayoutOrder = order
+			order += 1
+			skillRow(holder, piece.skillName, piece.skillText)
+		end
+	elseif spec.kind == "material" then
+		local material = materialById[base]
+		local text = (MaterialLore :: any)[base]
+			or (
+				"Un matériau de niveau "
+				.. tostring(if material then material.level else 1)
+				.. ". Sert à l'artisanat."
+			)
+		line(root, text, INK, 15).LayoutOrder = 2
+		if materialRarity ~= "commun" then
+			line(
+				root,
+				"Variante "
+					.. Strings.get("item_rarity_" .. materialRarity):lower()
+					.. " : elle remplace sans souci le matériau commun et relève la rareté en forge libre.",
+				MUTED,
+				14
+			).LayoutOrder =
+				3
+		end
+	else
+		local consumable = consumableOf(spec.id)
+		if consumable then
+			line(
+				root,
+				`Rend {math.floor(consumable.amount * 100 + 0.5)} % de la vie maximale. Délai entre deux usages : {consumable.cooldown} s.`,
+				INK,
+				15
+			).LayoutOrder =
+				2
+		end
+	end
+
+	if spec.actions and #spec.actions > 0 then
+		local bar = Theme.frame(root, nil, UDim2.new(1, 0, 0, 40))
+		bar.BackgroundTransparency = 1
+		bar.LayoutOrder = 50
+		Theme.listLayout(bar, 6, true)
+		for _, action in spec.actions do
+			local button =
+				Theme.button(bar, action.caption, action.color, UDim2.fromOffset(140, 36))
+			button.Activated:Connect(action.onClick)
+		end
+	end
+	return root
+end
+
+return ItemDetail
