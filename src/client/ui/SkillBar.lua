@@ -66,10 +66,10 @@ function SkillBar.start()
 	if touch then
 		-- À gauche du bouton d'attaque.
 		holder.AnchorPoint = Vector2.new(1, 1)
-		holder.Position = UDim2.new(1, -148, 1, -76)
+		holder.Position = UDim2.new(1, -12, 1, -350)
 	else
 		holder.AnchorPoint = Vector2.new(0.5, 1)
-		holder.Position = UDim2.new(0.5, 0, 1, -74)
+		holder.Position = UDim2.new(0.5, 0, 1, -96)
 	end
 
 	local message = Theme.label(holder, "", 14, Theme.colors.warn)
@@ -79,6 +79,8 @@ function SkillBar.start()
 	message.TextStrokeTransparency = 0.4
 
 	local energyBack, setEnergy = Theme.bar(holder, Color3.fromRGB(80, 180, 235), 14)
+	-- L'énergie s'affiche dans la barre d'état (StatusBar) ; cette barre-ci reste cachée.
+	energyBack.Visible = false
 	energyBack.Position = UDim2.fromOffset(0, side + 8)
 	local energyText = Theme.label(energyBack, "", 11)
 	energyText.Size = UDim2.fromScale(1, 1)
@@ -231,6 +233,7 @@ function SkillBar.start()
 		skills.regen(caster, now)
 		local maximum = SkillData.resource.max
 		setEnergy(caster.resource / maximum)
+		Players.LocalPlayer:SetAttribute("EnergyRatio", caster.resource / maximum)
 		energyText.Text = Strings.get("skill_energy", math.floor(caster.resource), maximum)
 		local level = playerLevel()
 		for _, slot in slots do

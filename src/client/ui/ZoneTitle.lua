@@ -1,0 +1,133 @@
+--!strict
+-- Nom du lieu : petit intitulé sous la minimap en permanence, et grand bandeau qui s'efface quand on
+-- entre dans une nouvelle ville ou une nouvelle zone de chasse (comme dans Albion Online).
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Bestiary = require(Shared.data.Bestiary)
+local ContinentData = require(Shared.data.ContinentData)
+local NpcData = require(Shared.data.NpcData)
+local Spawning = require(Shared.logic.Spawning)
+local Theme = require(script.Parent.Theme)
+
+local ZoneTitle = {}
+
+local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
+
+local function prettify(id: string): string
+	local words = string.gsub(id, "_", " ")
+	return (string.gsub(words, "^%l", string.upper))
+end
+
+-- Nom du lieu et mention (ville, zone de chasse) à une position.
+local function placeAt(x: number, z: number): (string, string)
+	local start = ContinentData.start
+	for index, town in ContinentData.startZone.towns do
+		local dx, dz = x - (start.x + town[1]), z - (start.z + town[2])
+		if dx * dx + dz * dz < town[3] ^ 2 then
+			return `Village {index}`, "Zone sûre"
+		end
+	end
+	for _, city in ContinentData.cities do
+		local dx, dz = x - city.x, z - city.z
+		if dx * dx + dz * dz < (city.radius + 40) ^ 2 then
+			return (NpcData.placeNames :: any)[city.id] or prettify(city.id), "Zone sûre"
+		end
+	end
+	local zone = spawning.zoneAt(x, z)
+	if zone then
+		return zone.name, `Niveaux {zone.minLevel} à {zone.maxLevel}`
+	end
+	return "Haute mer", "Terres inconnues"
+end
+
+function ZoneTitle.start()
+	local touch = UserInputService.TouchEnabled
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "ZoneTitle"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 4
+	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+	-- Petit intitulé sous la minimap.
+	local small = Theme.label(gui, "", if touch then 12 else 15, Color3.fromRGB(255, 240, 205))
+	small.Font = Theme.fonts.title
+	small.AnchorPoint = Vector2.new(1, 0)
+	small.Position = UDim2.new(1, -14, 0, if touch then 96 else 292)
+	small.Size = UDim2.fromOffset(if touch then 140 else 230, 20)
+	small.AutomaticSize = Enum.AutomaticSize.None
+	small.TextXAlignment = Enum.TextXAlignment.Center
+	small.TextStrokeTransparency = 0.2
+
+	-- Grand bandeau d'arrivée.
+	local banner = Instance.new("Frame")
+	banner.BackgroundTransparency = 1
+	banner.AnchorPoint = Vector2.new(0.5, 0)
+	banner.Position = UDim2.fromScale(0.5, 0.14)
+	banner.Size = UDim2.fromOffset(520, 90)
+	banner.Parent = gui
+	local title = Theme.label(banner, "", if touch then 30 else 40, Color3.fromRGB(255, 236, 190))
+	title.Font = Enum.Font.Fondamento
+	title.AutomaticSize = Enum.AutomaticSize.None
+	title.Size = UDim2.new(1, 0, 0, 52)
+	title.TextXAlignment = Enum.TextXAlignment.Center
+	title.TextStrokeTransparency = 0.1
+	title.TextTransparency = 1
+	local sub = Theme.label(banner, "", 16, Color3.fromRGB(236, 214, 170))
+	sub.Font = Theme.fonts.title
+	sub.AutomaticSize = Enum.AutomaticSize.None
+	sub.Size = UDim2.new(1, 0, 0, 22)
+	sub.Position = UDim2.fromOffset(0, 54)
+	sub.TextXAlignment = Enum.TextXAlignment.Center
+	sub.TextStrokeTransparency = 0.2
+	sub.TextTransparency = 1
+	local line = Theme.frame(banner, Color3.fromRGB(230, 190, 110), UDim2.fromOffset(0, 2))
+	line.AnchorPoint = Vector2.new(0.5, 0)
+	line.Position = UDim2.new(0.5, 0, 0, 50)
+	line.BackgroundTransparency = 1
+
+	local current = ""
+	local function announce(name: string, mention: string)
+		title.Text, sub.Text = name, mention
+		title.TextTransparency, sub.TextTransparency, line.BackgroundTransparency = 1, 1, 1
+		line.Size = UDim2.fromOffset(0, 2)
+		local fade = TweenInfo.new(0.7)
+		TweenService:Create(title, fade, { TextTransparency = 0 }):Play()
+		TweenService:Create(sub, fade, { TextTransparency = 0 }):Play()
+		TweenService
+			:Create(line, fade, { BackgroundTransparency = 0.2, Size = UDim2.fromOffset(300, 2) })
+			:Play()
+		task.delay(3.2, function()
+			if title.Text ~= name then
+				return
+			end
+			local out = TweenInfo.new(1.2)
+			TweenService:Create(title, out, { TextTransparency = 1 }):Play()
+			TweenService:Create(sub, out, { TextTransparency = 1 }):Play()
+			TweenService:Create(line, out, { BackgroundTransparency = 1 }):Play()
+		end)
+	end
+
+	task.spawn(function()
+		while true do
+			local character = Players.LocalPlayer.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") then
+				local name, mention = placeAt(root.Position.X, root.Position.Z)
+				small.Text = name
+				if name ~= current then
+					current = name
+					announce(name, mention)
+				end
+			end
+			task.wait(1)
+		end
+	end)
+end
+
+return ZoneTitle

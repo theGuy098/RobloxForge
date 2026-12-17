@@ -119,6 +119,8 @@ function Hud.start()
 	stats.Size = UDim2.fromOffset(280, 0)
 	stats.AutomaticSize = Enum.AutomaticSize.Y
 	stats.Parent = gui
+	-- Remplacé par la barre d'état en bas au milieu (StatusBar) ; gardé caché pour ses mises à jour.
+	stats.Visible = false
 	Theme.listLayout(stats, 2)
 	local levelLabel = statLine(stats, 1, 24, CREAM)
 	local classLabel = statLine(stats, 2, 15, Color3.fromRGB(225, 215, 190))
