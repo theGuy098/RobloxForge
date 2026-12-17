@@ -5,6 +5,7 @@ local FxDsl = require("../../FxDsl")
 local P, L = FxDsl.P, FxDsl.L
 
 return {
+	-- R : « Pilier de feu » : cercle au sol, scorch, colonne qui tombe puis éruption verticale.
 	slot_r = {
 		cast = P(nil, {
 			L(
@@ -12,278 +13,233 @@ return {
 				0,
 				{ at = "ground_front", n = 0, radius = 9.1, life = 0.9, c = "secondary" }
 			),
-			L("charge", 0, { life = 0.7 }),
 			L("fov", 0, { amount = -8, life = 0.3 }),
-			L(
-				"dust",
-				0.1,
-				{
-					at = "ground_front",
-					n = 0,
-					count = 10,
-					size = 4.3,
-					speed = 10,
-					life = 0.7,
-					c = "secondary",
-				}
-			),
+			L("dust", 0.1, {
+				at = "ground_front",
+				n = 0,
+				count = 10,
+				size = 4.3,
+				speed = 10,
+				life = 0.7,
+				c = "secondary",
+			}),
 			L(
 				"light",
-				0.1,
-				{ at = "self", range = 26.4, brightness = 4.3, life = 0.35, c = "primary" }
+				0.15,
+				{ at = "self", range = 22, brightness = 3.5, life = 0.35, c = "primary" }
 			),
+			L("sparks", 0.2, {
+				at = "ground_front",
+				n = 0,
+				count = 12,
+				speed = 20,
+				spread = 30,
+				life = 0.5,
+				c = "primary",
+				c2 = "glow",
+				gravity = -12,
+			}),
 		}),
 		impact = P(nil, {
 			L("flash", 0, { at = "target", size = 9.9, life = 0.16, c = "white", c2 = "glow" }),
+			L("meteor", 0, { at = "target", radius = 7, fall = 0.6 }),
 			L("shock", 0, { at = "ground_target", radius = 11.2 }),
-			L("fissure", 0, { at = "ground_target", length = 19.8, branches = 5 }),
-			L("debris", 0.03, { at = "ground_target", count = 18, power = 40.4 }),
-			L(
-				"ring",
-				0.05,
-				{
-					at = "ground_target",
-					radius = 8.96,
-					life = 0.4,
-					flat = 1,
-					c = "primary",
-					c2 = "glow",
-				}
-			),
-			L(
-				"sparks",
-				0.03,
-				{
-					at = "target",
-					count = 27,
-					speed = 50,
-					spread = 60,
-					life = 0.35,
-					c = "primary",
-					c2 = "glow",
-				}
-			),
-			L("light", 0, { at = "target", range = 30.4, brightness = 4, life = 0.3, c = "glow" }),
-			L(
-				"dust",
-				0.08,
-				{
-					at = "ground_target",
-					count = 10,
-					size = 4.8,
-					speed = 12,
-					life = 0.7,
-					c = "secondary",
-				}
-			),
-			L("shake", 0, { power = 0.298, life = 0.22 }),
-			L("hitstop", 0, { life = 0.06 }),
+			L("ring", 0.08, {
+				at = "ground_target",
+				radius = 8.96,
+				life = 0.4,
+				flat = 1,
+				c = "primary",
+				c2 = "glow",
+			}),
+			L("sparks", 0.1, {
+				at = "target",
+				count = 24,
+				speed = 50,
+				spread = 40,
+				life = 0.4,
+				c = "primary",
+				c2 = "glow",
+				gravity = -10,
+			}),
+			L("scorch", 0.2, { at = "ground_target", radius = 8 }),
+			L("fissure", 0.25, { at = "ground_target", length = 19.8, branches = 5 }),
+			L("dust", 0.35, {
+				at = "ground_target",
+				count = 10,
+				size = 4.8,
+				speed = 12,
+				life = 0.7,
+				c = "secondary",
+			}),
+			L("shake", 0, { power = 0.3, life = 0.22 }),
 		}),
 	},
+	-- F : « Brasier canalisé » : canalisation 1,2 s (charge, cercle, rayon au bout, flammes qui montent).
 	slot_f = {
 		cast = P(nil, {
-			L("flash", 0, { at = "tip", size = 5.6, life = 0.14, c = "white", c2 = "glow" }),
-			L(
-				"sparks",
-				0,
-				{
-					at = "tip",
-					count = 14,
-					speed = 40,
-					spread = 79,
-					life = 0.25,
-					c = "primary",
-					c2 = "glow",
-					gravity = -6,
-				}
-			),
+			L("charge", 0, { life = 1.1 }),
 			L(
 				"circle",
-				0.03,
-				{ at = "ground_front", n = 2, radius = 7.64, life = 0.6, c = "secondary" }
+				0,
+				{ at = "ground_front", n = 1.5, radius = 6.2, life = 1.2, c = "secondary" }
 			),
-			L(
-				"streaks",
-				0.05,
-				{
-					at = "front",
-					n = 3,
-					count = 8,
-					length = 4.3,
-					spread = 22,
-					speed = 100,
-					life = 0.2,
-					c = "primary",
-				}
-			),
+			L("tint", 0, { strength = 0.15, life = 0.8 }),
+			L("beam", 0.2, { at = "tip", range = 26, width = 2.2, life = 1, c = "glow" }),
+			L("flash", 0.2, { at = "tip", size = 5, life = 0.14, c = "white", c2 = "glow" }),
+			L("sparks", 0.3, {
+				at = "tip",
+				count = 18,
+				speed = 22,
+				spread = 60,
+				life = 0.5,
+				c = "primary",
+				c2 = "glow",
+				gravity = -18,
+			}),
 		}),
 		impact = P(nil, {
-			L("flash", 0, { at = "target", size = 9.9, life = 0.16, c = "white", c2 = "glow" }),
-			L(
-				"ring",
-				0,
-				{ at = "target", radius = 11.2, life = 0.4, flat = 1, c = "primary", c2 = "glow" }
-			),
-			L(
-				"ring",
-				0.07,
-				{
-					at = "target",
-					radius = 7.84,
-					life = 0.35,
-					flat = 0,
-					c = "secondary",
-					c2 = "white",
-				}
-			),
-			L(
-				"streaks",
-				0,
-				{
-					at = "target",
-					count = 22,
-					length = 5,
-					spread = 140,
-					speed = 85,
-					life = 0.25,
-					c = "glow",
-				}
-			),
-			L(
-				"sparks",
-				0.03,
-				{
-					at = "target",
-					count = 31,
-					speed = 56,
-					spread = 75,
-					life = 0.35,
-					c = "primary",
-					c2 = "glow",
-				}
-			),
-			L("light", 0, { at = "target", range = 30.4, brightness = 5, life = 0.3, c = "glow" }),
-			L(
-				"dust",
-				0.08,
-				{
-					at = "ground_target",
-					count = 10,
-					size = 4.8,
-					speed = 12,
-					life = 0.7,
-					c = "secondary",
-				}
-			),
-			L("shake", 0, { power = 0.298, life = 0.22 }),
-			L("hitstop", 0, { life = 0.06 }),
+			L("flash", 0, { at = "target", size = 8, life = 0.16, c = "white", c2 = "glow" }),
+			L("streaks", 0, {
+				at = "target",
+				count = 20,
+				length = 5,
+				spread = 120,
+				speed = 90,
+				life = 0.25,
+				c = "glow",
+			}),
+			L("light", 0, { at = "target", range = 30, brightness = 5, life = 0.3, c = "glow" }),
+			L("ring", 0.07, {
+				at = "target",
+				radius = 9,
+				life = 0.35,
+				flat = 0,
+				c = "primary",
+				c2 = "glow",
+			}),
+			L("sparks", 0.1, {
+				at = "target",
+				count = 30,
+				speed = 50,
+				spread = 70,
+				life = 0.4,
+				c = "primary",
+				c2 = "glow",
+				gravity = -15,
+			}),
+			L("scorch", 0.25, { at = "ground_target", radius = 6 }),
+			L("dust", 0.3, {
+				at = "ground_target",
+				count = 9,
+				size = 4,
+				speed = 10,
+				life = 0.6,
+				c = "secondary",
+			}),
+			L("sparks", 0.35, {
+				at = "target",
+				count = 12,
+				speed = 18,
+				spread = 40,
+				life = 0.5,
+				c = "secondary",
+				c2 = "glow",
+				gravity = 15,
+			}),
+			L("shake", 0, { power = 0.25, life = 0.2 }),
 		}),
 	},
+	-- G : « Éruption volcanique » : trois anneaux de feu au sol, scorch large, lumière forte, vignette et teinte chaudes.
 	slot_g = {
 		cast = P(nil, {
-			L(
-				"circle",
-				0,
-				{ at = "ground_front", n = 0, radius = 13, life = 0.9, c = "secondary" }
-			),
-			L("charge", 0, { life = 0.7 }),
-			L("fov", 0, { amount = -8, life = 0.3 }),
-			L(
-				"dust",
-				0.1,
-				{
-					at = "ground_front",
-					n = 0,
-					count = 10,
-					size = 4.3,
-					speed = 10,
-					life = 0.7,
-					c = "secondary",
-				}
-			),
-			L(
-				"light",
-				0.1,
-				{ at = "self", range = 26.4, brightness = 4.3, life = 0.35, c = "primary" }
-			),
+			L("circle", 0, { at = "ground_front", n = 0, radius = 14, life = 1, c = "secondary" }),
+			L("charge", 0, { life = 0.9 }),
 			L("vignette", 0, { strength = 0.4, life = 0.7 }),
-			L(
-				"ring",
-				0.12,
-				{
-					at = "ground_front",
-					n = 0,
-					radius = 15.6,
-					life = 0.6,
-					flat = 1,
-					c = "secondary",
-					c2 = "white",
-				}
-			),
-			L(
-				"light",
-				0.05,
-				{ at = "self", range = 34, brightness = 5, life = 0.5, c = "primary" }
-			),
+			L("tint", 0, { strength = 0.25, life = 0.6 }),
+			L("dust", 0.1, {
+				at = "ground_front",
+				n = 0,
+				count = 14,
+				size = 5,
+				speed = 9,
+				life = 0.8,
+				c = "secondary",
+			}),
+			L("light", 0.1, { at = "self", range = 30, brightness = 5, life = 0.4, c = "primary" }),
+			L("scorch", 0.15, { at = "ground_front", n = 0, radius = 10 }),
+			L("sparks", 0.15, {
+				at = "ground_front",
+				n = 0,
+				count = 20,
+				speed = 25,
+				spread = 90,
+				life = 0.5,
+				c = "primary",
+				c2 = "glow",
+				gravity = -20,
+			}),
 		}),
 		impact = P(nil, {
 			L("flash", 0, { at = "target", size = 13.9, life = 0.16, c = "white", c2 = "glow" }),
 			L("shock", 0, { at = "ground_target", radius = 16.8 }),
-			L("fissure", 0, { at = "ground_target", length = 19.8, branches = 7 }),
-			L("debris", 0.03, { at = "ground_target", count = 26, power = 40.4 }),
-			L(
-				"ring",
-				0.05,
-				{
-					at = "ground_target",
-					radius = 13.44,
-					life = 0.4,
-					flat = 1,
-					c = "primary",
-					c2 = "glow",
-				}
-			),
-			L(
-				"sparks",
-				0.03,
-				{
-					at = "target",
-					count = 35,
-					speed = 62,
-					spread = 90,
-					life = 0.35,
-					c = "primary",
-					c2 = "glow",
-				}
-			),
-			L("light", 0, { at = "target", range = 40.4, brightness = 6, life = 0.3, c = "glow" }),
-			L(
-				"dust",
-				0.08,
-				{
-					at = "ground_target",
-					count = 10,
-					size = 4.8,
-					speed = 12,
-					life = 0.7,
-					c = "secondary",
-				}
-			),
-			L("shake", 0, { power = 0.478, life = 0.22 }),
-			L("hitstop", 0, { life = 0.1 }),
-			L("vignette", 0.05, { strength = 0.45, life = 0.6 }),
-			L(
-				"ring",
-				0.14,
-				{
-					at = "ground_target",
-					radius = 20.16,
-					life = 0.6,
-					flat = 1,
-					c = "secondary",
-					c2 = "white",
-				}
-			),
+			L("light", 0, { at = "target", range = 44, brightness = 6, life = 0.45, c = "glow" }),
+			L("shake", 0, { power = 0.5, life = 0.3 }),
+			L("ring", 0, {
+				at = "ground_target",
+				radius = 16,
+				life = 0.5,
+				flat = 1,
+				c = "primary",
+				c2 = "glow",
+			}),
+			L("ring", 0.07, {
+				at = "ground_target",
+				radius = 22,
+				life = 0.55,
+				flat = 1,
+				c = "secondary",
+				c2 = "white",
+			}),
+			L("ring", 0.14, {
+				at = "ground_target",
+				radius = 28,
+				life = 0.6,
+				flat = 1,
+				c = "primary",
+				c2 = "white",
+			}),
+			L("sparks", 0.09, {
+				at = "target",
+				count = 40,
+				speed = 70,
+				spread = 120,
+				life = 0.4,
+				c = "primary",
+				c2 = "glow",
+				gravity = -12,
+			}),
+			L("debris", 0.25, { at = "ground_target", count = 30, power = 50 }),
+			L("fissure", 0.3, { at = "ground_target", length = 30, branches = 8 }),
+			L("scorch", 0.35, { at = "ground_target", radius = 13 }),
+			L("dust", 0.45, {
+				at = "ground_target",
+				count = 16,
+				size = 6,
+				speed = 14,
+				life = 1,
+				c = "secondary",
+			}),
+			L("sparks", 0.5, {
+				at = "target",
+				count = 26,
+				speed = 20,
+				spread = 100,
+				life = 0.6,
+				c = "secondary",
+				c2 = "glow",
+				gravity = 40,
+			}),
 		}),
 	},
 }

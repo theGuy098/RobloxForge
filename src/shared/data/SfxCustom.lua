@@ -9,7 +9,6 @@ local SfxCustom = {}
 
 SfxCustom.sounds = {} :: { [string]: Sound }
 
-
 SfxCustom.catalog = {
 	["arbaletes.backflip_shot.cast"] = 0.368,
 	["arbaletes.backflip_shot.impact"] = 0.313,
