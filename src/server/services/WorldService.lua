@@ -148,6 +148,9 @@ local function setupHarvest(world: Instance)
 end
 
 local function refreshLabel(monster: Monster)
+	-- Lus par le client (barre de vie des boss en haut de l'écran).
+	monster.part:SetAttribute("Health", math.max(0, monster.health))
+	monster.part:SetAttribute("MaxHealth", monster.maxHealth)
 	local gui = monster.part:FindFirstChildOfClass("BillboardGui")
 	local label = gui and gui:FindFirstChildOfClass("TextLabel")
 	if label then
@@ -270,6 +273,18 @@ local function setupMonsters(world: Instance, folder: Instance)
 	end
 end
 
+-- Taille d'une espèce du bestiaire (pour l'échelle des boss, variantes agrandies d'une espèce normale).
+local function sizeOfSpecies(id: string): number?
+	for _, zone in Bestiary.zones :: any do
+		for _, species in zone.species do
+			if species.id == id then
+				return species.size
+			end
+		end
+	end
+	return nil
+end
+
 -- Volume provisoire d'un monstre du bestiaire (en attendant l'import des modèles).
 local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number): Monster
 	local species = spawn.species
@@ -281,12 +296,22 @@ local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number)
 	part.Name = species.id
 	-- Identifiant d'espèce : le client y cherche le modèle animé (ReplicatedStorage.MonsterVisuals).
 	part:SetAttribute("Species", species.id)
+	-- Un boss est la variante agrandie et plus énervée d'une espèce normale : le client reprend son modèle.
+	if species.variantOf then
+		part:SetAttribute("VariantOf", species.variantOf)
+		local baseSize = sizeOfSpecies(species.variantOf)
+		if baseSize then
+			part:SetAttribute("VariantScale", species.size / baseSize)
+		end
+	end
 	part.Size = size
 	part.Color = color
 	part.Material = Enum.Material.SmoothPlastic
 	part.Anchored = true
 	part.CFrame = CFrame.new(ground + Vector3.new(0, size.Y / 2, 0)) * CFrame.Angles(0, yaw, 0)
 	part:SetAttribute("Level", level)
+	part:SetAttribute("Boss", spawn.boss == true)
+	part:SetAttribute("DisplayName", species.name)
 	local mesh = Instance.new("SpecialMesh")
 	mesh.MeshType = Enum.MeshType.Sphere
 	mesh.Parent = part

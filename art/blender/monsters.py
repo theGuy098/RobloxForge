@@ -42,7 +42,7 @@ QUADRUPEDE = (
     + [n + c for c in "GD" for n in ("EpauleAv", "CoudeAv", "PatteAv", "HancheAr", "GenouAr", "PatteAr")]
 )
 
-DARK = (34, 28, 30)
+DARK = (72, 56, 96)
 IVORY = (232, 224, 200)
 GOLD = (226, 178, 58)
 WOOD = (104, 74, 48)
@@ -1081,8 +1081,7 @@ def modeler(spec, boss, rig=False):
     random.seed(zlib.crc32(spec["id"].encode()))
     m = Monster(spec, boss, rig)
     top, radius = SILHOUETTES[spec["silhouette"]](m)
-    if boss:
-        ornaments(m, top, radius * 1.15)
+    # Un boss n'a plus d'ornements : c'est une variante agrandie d'une espèce normale (voir Bestiary.variantOf).
     return m
 
 

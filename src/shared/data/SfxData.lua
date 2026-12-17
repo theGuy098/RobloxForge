@@ -398,7 +398,7 @@ function SfxData.armorCue(key: string): Cue?
 		if material == nil then
 			return nil
 		end
-		local base = ARMOR_SKILL_BASE[slot] or ARMOR_SKILL_BASE.casque
+		local base = ARMOR_SKILL_BASE[slot :: string] or ARMOR_SKILL_BASE.casque
 		local cue: Cue = table.clone(base)
 		table.insert(cue, ARMOR_SKILL_THEME[tonumber(number) or 1] or ARMOR_SKILL_THEME[1])
 		if material == "plaque" then

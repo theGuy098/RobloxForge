@@ -140,4 +140,15 @@
 
 ## Contrôles automatiques
 
-Aucune incohérence entre `Bestiary.lua` et `monstres.json`.
+- `vieux_crabe_roi` : hauteur JSON 8.5 pour une taille Bestiary de 9.4
+- `meunier_fendu` : hauteur JSON 11 pour une taille Bestiary de 10.4
+- `cerf_blanc_des_brumes` : hauteur JSON 12 pour une taille Bestiary de 10.1
+- `mere_des_noyes` : hauteur JSON 12 pour une taille Bestiary de 9.7
+- `contremaitre_de_fer` : hauteur JSON 12.5 pour une taille Bestiary de 11.5
+- `matriarche_des_galeries` : hauteur JSON 9.5 pour une taille Bestiary de 7.6
+- `archiviste_desseche` : hauteur JSON 11 pour une taille Bestiary de 10.1
+- `gardien_du_col_glace` : hauteur JSON 13 pour une taille Bestiary de 12.6
+- `cendrier_premier` : hauteur JSON 14 pour une taille Bestiary de 11.5
+- `wyrm_de_la_faille` : hauteur JSON 12 pour une taille Bestiary de 10.8
+- `statue_veilleuse` : hauteur JSON 15 pour une taille Bestiary de 12.6
+- `souvenir_du_premier_forgeron` : hauteur JSON 13 pour une taille Bestiary de 9.7

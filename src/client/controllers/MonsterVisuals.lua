@@ -77,17 +77,48 @@ local function sol(anchor: BasePart, cap: number): CFrame
 	return CFrame.new(p.X, p.Y - anchor.Size.Y / 2, p.Z) * CFrame.Angles(0, cap, 0)
 end
 
+-- Couleurs franches et claires (jamais noires), matière mate sans reflet ; les boss tirent vers le rouge.
+local ANGRY = Color3.fromRGB(230, 70, 50)
+local function restyle(model: Model, angry: boolean)
+	for _, item in model:GetDescendants() do
+		if item:IsA("BasePart") then
+			local h, s, v = item.Color:ToHSV()
+			if s > 0.12 or v < 0.5 then
+				s = math.max(s, 0.45)
+			end
+			v = math.max(v, 0.74)
+			local color = Color3.fromHSV(h, math.min(s, 1), math.min(v, 1))
+			if angry then
+				color = color:Lerp(ANGRY, 0.2)
+			end
+			item.Color = color
+			item.Material = Enum.Material.Plastic
+			item.Reflectance = 0
+		end
+	end
+end
+
 local function create(anchor: BasePart)
 	local species = anchor:GetAttribute("Species")
-	local template = if type(species) == "string" then Templates:FindFirstChild(species) else nil
+	-- Boss : variante agrandie d'une espèce normale (même modèle, plus grand, teinte plus chaude).
+	local variant = anchor:GetAttribute("VariantOf")
+	local scale = anchor:GetAttribute("VariantScale")
+	local source = if type(variant) == "string" and Templates:FindFirstChild(variant)
+		then variant
+		else species
+	local template = if type(source) == "string" then Templates:FindFirstChild(source) else nil
 	if template == nil or not template:IsA("Model") or container == nil then
 		skipped[anchor] = true
 		return
 	end
 	local model = template:Clone()
+	restyle(model, source ~= species)
+	if source ~= species and type(scale) == "number" then
+		model:ScaleTo(model:GetScale() * math.clamp(scale, 1.2, 3))
+	end
 	place(model, anchor)
 	local rig = ModelAnimator.new(model)
-	local def = Catalogue[species :: string]
+	local def = Catalogue[source :: string]
 	local lecteur = Lecteur.nouveau(
 		if def then def.morphotype else "Generique",
 		if def then def.animParams else nil,
