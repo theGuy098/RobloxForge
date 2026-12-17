@@ -246,6 +246,9 @@ function ChestPlan.new(continent: any, config: any)
 			return out
 		end,
 		roadDistance = roadDistance,
+		inTown = inTown,
+		regionAt = regionAt,
+		onLand = onLand,
 	}
 end
 

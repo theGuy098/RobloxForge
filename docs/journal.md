@@ -269,3 +269,6 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 ## Coffres, boutiques PNJ, armures (obtention)
 - Coffres : ~4000 sur le continent (commun/rare/épique/légendaire), placement déterministe (`ChestPlan`), apparition par flux autour des joueurs (`ChestService`), ouverture personnelle avec réapparition (20/36/60/96 h), butin `Loot.chest` (matériaux, écus, équipement selon rareté et niveau du joueur).
 - Non vérifié dans Studio : placement réel sur le terrain, rendu des coffres.
+
+## Lieux à explorer (grottes, bosquets enchantés, forteresses, ruines)
+- `PoiData` / `PoiPlan` (placement déterministe par case de 1 400 studs, hors villes et routes, plus fréquent en montagne et sylve) / `PoiBuilder` (construction en Parts) / `PoiService` (apparition autour des joueurs, gardes d'élite, boss des forteresses, coffres 2 à 3 par lieu). Non vérifié dans Studio : rendu, collisions, performances.

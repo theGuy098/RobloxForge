@@ -419,6 +419,33 @@ local function updateWild(folder: Instance, params: RaycastParams)
 	end
 end
 
+-- Monstre posé à la demande (lieux à explorer) : même corps et mêmes règles que les meutes du continent.
+function WorldService.spawnSpecial(
+	spawn: any,
+	level: number,
+	ground: Vector3,
+	yaw: number,
+	parent: Instance,
+	displayName: string?
+): Monster
+	local monster = makeWild(spawn, level, ground, yaw)
+	if displayName then
+		monster.name = displayName
+		refreshLabel(monster)
+	end
+	monster.part.Parent = parent
+	table.insert(monsters, monster)
+	return monster
+end
+
+function WorldService.removeMonster(monster: Monster)
+	local index = table.find(monsters, monster)
+	if index then
+		table.remove(monsters, index)
+	end
+	monster.part:Destroy()
+end
+
 local function kill(monster: Monster, player: Player)
 	local xp, ecus = ProgressionService.rewardKill(player, monster.level)
 	AuditLog.record(

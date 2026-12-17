@@ -109,26 +109,37 @@ local function onTrigger(model: Model, id: string, rarity: string, player: Playe
 	RemoteService.push(player, "ChestOpened", { id = id, readyAt = readyAt })
 end
 
-local function spawn(spot: ChestPlan.Spot, position: Vector3)
-	local model = ChestBuilder.build(spot.rarity)
-	local yaw = Random.new(#spot.id * 977 + math.floor(spot.x)):NextNumber(0, math.pi * 2)
+-- Pose un coffre (modèle + invite d'ouverture) ; sert au flux automatique et aux lieux à explorer.
+function ChestService.place(
+	id: string,
+	rarity: string,
+	position: Vector3,
+	yaw: number,
+	parent: Instance
+): Model
+	local model = ChestBuilder.build(rarity)
 	model:PivotTo(CFrame.new(position - Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, yaw, 0))
-	model:SetAttribute("ChestId", spot.id)
-	model:SetAttribute("Rarity", spot.rarity)
+	model:SetAttribute("ChestId", id)
+	model:SetAttribute("Rarity", rarity)
 	CollectionService:AddTag(model, TAG)
 	local base = model.PrimaryPart :: BasePart
 	local prompt = Instance.new("ProximityPrompt")
-	prompt.ObjectText = "Coffre " .. rarityLabels[spot.rarity]
+	prompt.ObjectText = "Coffre " .. rarityLabels[rarity]
 	prompt.ActionText = "Ouvrir"
 	prompt.HoldDuration = 0.5
 	prompt.MaxActivationDistance = ChestData.openRange
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = base
 	prompt.Triggered:Connect(function(player: Player)
-		onTrigger(model, spot.id, spot.rarity, player)
+		onTrigger(model, id, rarity, player)
 	end)
-	model.Parent = folder
-	spawned[spot.id] = model
+	model.Parent = parent
+	return model
+end
+
+local function spawn(spot: ChestPlan.Spot, position: Vector3)
+	local yaw = Random.new(#spot.id * 977 + math.floor(spot.x)):NextNumber(0, math.pi * 2)
+	spawned[spot.id] = ChestService.place(spot.id, spot.rarity, position, yaw, folder :: Folder)
 end
 
 local function stream()
