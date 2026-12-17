@@ -4,7 +4,7 @@
 
 local NpcVoice = {}
 
-export type Line = { file: string, text: string, asset: string }
+export type Line = { file: string, text: string, asset: string, start: number?, length: number? }
 export type Voice = { name: string, lines: { [string]: { Line } } }
 export type Library = { [string]: { Voice } }
 

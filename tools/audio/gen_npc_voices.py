@@ -34,6 +34,20 @@ def main() -> int:
     if os.path.exists(chemin_assets):
         with open(chemin_assets, encoding="utf-8") as f:
             assets = json.load(f)
+    # Répliques regroupées en planches : fichier -> {pack, start, length} ; identifiant de la planche dans voix_packs/asset_ids.json.
+    packs: dict = {}
+    ids_planches: dict = {}
+    dossier_packs = os.path.join(RACINE, "art", "audio", "voix_packs")
+    if os.path.exists(os.path.join(dossier_packs, "packs.json")):
+        with open(os.path.join(dossier_packs, "packs.json"), encoding="utf-8") as f:
+            packs = json.load(f)
+    if os.path.exists(os.path.join(dossier_packs, "asset_ids.json")):
+        with open(os.path.join(dossier_packs, "asset_ids.json"), encoding="utf-8") as f:
+            ids_planches = json.load(f)
+    for fichier, info in packs.items():
+        if fichier not in assets and ids_planches.get(info["pack"] + ".mp3") or ids_planches.get(info["pack"]):
+            assets[fichier] = ids_planches.get(info["pack"] + ".mp3") or ids_planches.get(info["pack"])
+    dedies = set(json.load(open(chemin_assets, encoding="utf-8"))) if os.path.exists(chemin_assets) else set()
     # archetype -> voix -> catégorie -> lignes
     arbre: dict = {}
     for fichier, info in sorted(manifeste.items()):
@@ -42,14 +56,14 @@ def main() -> int:
         archetype = fichier.split("/")[0]
         arbre.setdefault(archetype, {}).setdefault(info["voice"], {}).setdefault(
             info["category"], []
-        ).append((fichier, info["text"], assets.get(fichier, "")))
+        ).append((fichier, info["text"], assets.get(fichier, ""), packs.get(fichier)))
     sortie = [
         "--!strict",
         "-- GÉNÉRÉ par tools/audio/gen_npc_voices.py : ne pas modifier à la main.",
         "-- Répliques parlées des PNJ (anglais ; accent ou mots français pour les PNJ d'origine française).",
         "-- Chaque ligne : fichier source, texte, identifiant d'asset Roblox (vide tant que l'audio n'est pas envoyé).",
         "",
-        "export type Line = { file: string, text: string, asset: string }",
+        "export type Line = { file: string, text: string, asset: string, start: number?, length: number? }",
         "export type Voice = { name: string, lines: { [string]: { Line } } }",
         "",
         "local NpcVoices: { [string]: { Voice } } = {",
@@ -61,10 +75,13 @@ def main() -> int:
             sortie.append(f"\t\t{{ name = {lua(nom)}, lines = {{")
             for cat, lignes in sorted(cats.items()):
                 sortie.append(f"\t\t\t{cat} = {{")
-                for fichier, texte, asset in lignes:
+                for fichier, texte, asset, planche in lignes:
                     total += 1
+                    extra = ""
+                    if planche and fichier not in dedies:
+                        extra = f", start = {planche['start']}, length = {planche['length']}"
                     sortie.append(
-                        f"\t\t\t\t{{ file = {lua(fichier)}, text = {lua(texte)}, asset = {lua(str(asset))} }},"
+                        f"\t\t\t\t{{ file = {lua(fichier)}, text = {lua(texte)}, asset = {lua(str(asset))}{extra} }},"
                     )
                 sortie.append("\t\t\t},")
             sortie.append("\t\t} },")

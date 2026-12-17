@@ -45,6 +45,15 @@ local function say(root: Instance?, line: NpcVoice.Line)
 	sound.Ended:Connect(function()
 		sound:Destroy()
 	end)
+	if line.start ~= nil then
+		-- Réplique tirée d'une planche audio : on se place au bon endroit puis on coupe à la fin de la réplique.
+		sound.TimePosition = line.start
+		task.delay((line.length or 2) + 0.05, function()
+			if sound.Parent ~= nil then
+				sound:Destroy()
+			end
+		end)
+	end
 	sound:Play()
 	current = sound
 end

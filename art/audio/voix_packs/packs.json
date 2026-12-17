@@ -1,0 +1,1097 @@
+{
+ "garde/alan__salut__well_met_friend.mp3": {
+  "pack": "pack_1",
+  "start": 0.0,
+  "length": 1.44
+ },
+ "garde/jacob__garde__move_along_now.mp3": {
+  "pack": "pack_1",
+  "start": 1.79,
+  "length": 1.04
+ },
+ "garde/jacob__salut__fine_weather_today_isn_t_it.mp3": {
+  "pack": "pack_1",
+  "start": 3.18,
+  "length": 1.92
+ },
+ "garde/olivierfr__adieu__au_revoir_my_friend.mp3": {
+  "pack": "pack_1",
+  "start": 5.45,
+  "length": 1.68
+ },
+ "garde/olivierfr__garde__move_along_s_il_vous_pla_t.mp3": {
+  "pack": "pack_1",
+  "start": 7.48,
+  "length": 1.76
+ },
+ "garde/olivierfr__salut__good_day_to_you_mon_ami.mp3": {
+  "pack": "pack_1",
+  "start": 9.59,
+  "length": 1.92
+ },
+ "garde/victor__garde__all_quiet_on_my_watch.mp3": {
+  "pack": "pack_1",
+  "start": 11.86,
+  "length": 1.68
+ },
+ "garde/victor__garde__the_city_is_under_my_protection.mp3": {
+  "pack": "pack_1",
+  "start": 13.89,
+  "length": 2.48
+ },
+ "garde/victor__salut__welcome_welcome.mp3": {
+  "pack": "pack_1",
+  "start": 16.72,
+  "length": 1.6
+ },
+ "homme_adulte/chris__donneur__thank_you_truly.mp3": {
+  "pack": "pack_1",
+  "start": 18.67,
+  "length": 1.68
+ },
+ "homme_adulte/chris__salut__come_closer_don_t_be_shy.mp3": {
+  "pack": "pack_1",
+  "start": 20.7,
+  "length": 2.08
+ },
+ "homme_adulte/eric__adieu__take_care_out_there.mp3": {
+  "pack": "pack_1",
+  "start": 23.13,
+  "length": 1.36
+ },
+ "homme_adulte/eric__donneur__the_village_is_counting_on_you.mp3": {
+  "pack": "pack_1",
+  "start": 24.84,
+  "length": 2.0
+ },
+ "homme_adulte/eric__salut__greetings_adventurer.mp3": {
+  "pack": "pack_1",
+  "start": 27.19,
+  "length": 1.84
+ },
+ "homme_adulte/george__donneur__i_need_a_brave_soul.mp3": {
+  "pack": "pack_1",
+  "start": 29.38,
+  "length": 1.92
+ },
+ "homme_adulte/george__donneur__will_you_accept_this_quest.mp3": {
+  "pack": "pack_1",
+  "start": 31.65,
+  "length": 1.84
+ },
+ "homme_adulte/george__salut__welcome_welcome.mp3": {
+  "pack": "pack_1",
+  "start": 33.84,
+  "length": 1.92
+ },
+ "homme_adulte/roger__donneur__i_have_a_task_for_you.mp3": {
+  "pack": "pack_1",
+  "start": 36.11,
+  "length": 1.68
+ },
+ "homme_adulte/roger__salut__good_day_to_you.mp3": {
+  "pack": "pack_1",
+  "start": 38.14,
+  "length": 1.28
+ },
+ "jeune_fille/jessica__adieu__take_care_out_there.mp3": {
+  "pack": "pack_1",
+  "start": 39.77,
+  "length": 1.2
+ },
+ "jeune_fille/jessica__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_1",
+  "start": 41.32,
+  "length": 2.24
+ },
+ "jeune_fille/jessica__salut__hey_nice_to_see_you.mp3": {
+  "pack": "pack_1",
+  "start": 43.91,
+  "length": 1.92
+ },
+ "jeune_fille/laura__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_1",
+  "start": 46.18,
+  "length": 2.24
+ },
+ "jeune_fille/laura__salut__oh_hello_how_are_you.mp3": {
+  "pack": "pack_1",
+  "start": 48.77,
+  "length": 2.24
+ },
+ "jeune_fille/leafr__habitant__bonjour_isn_t_it_lovely_today.mp3": {
+  "pack": "pack_1",
+  "start": 51.36,
+  "length": 2.64
+ },
+ "jeune_fille/leafr__salut__ah_welcome_welcome_bienvenue.mp3": {
+  "pack": "pack_1",
+  "start": 54.35,
+  "length": 3.2
+ },
+ "jeune_fille/mary__adieu__farewell_adventurer.mp3": {
+  "pack": "pack_1",
+  "start": 57.9,
+  "length": 1.84
+ },
+ "jeune_fille/mary__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_1",
+  "start": 60.09,
+  "length": 2.32
+ },
+ "jeune_fille/mary__salut__hello_how_are_you_today.mp3": {
+  "pack": "pack_1",
+  "start": 62.76,
+  "length": 1.92
+ },
+ "jeune_fille/sarah__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_1",
+  "start": 65.03,
+  "length": 1.84
+ },
+ "jeune_fille/sarah__salut__hello_there_traveler.mp3": {
+  "pack": "pack_1",
+  "start": 67.22,
+  "length": 1.52
+ },
+ "jeune_homme/charlieau__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_1",
+  "start": 69.09,
+  "length": 1.44
+ },
+ "jeune_homme/charlieau__salut__fine_weather_today_isn_t_it.mp3": {
+  "pack": "pack_1",
+  "start": 70.88,
+  "length": 1.92
+ },
+ "jeune_homme/harry__adieu__farewell_adventurer.mp3": {
+  "pack": "pack_1",
+  "start": 73.15,
+  "length": 1.92
+ },
+ "jeune_homme/harry__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_1",
+  "start": 75.42,
+  "length": 2.16
+ },
+ "jeune_homme/harry__salut__hello_how_are_you_today.mp3": {
+  "pack": "pack_1",
+  "start": 77.93,
+  "length": 1.76
+ },
+ "jeune_homme/liam__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_1",
+  "start": 80.04,
+  "length": 1.68
+ },
+ "jeune_homme/liam__salut__hello_there_traveler.mp3": {
+  "pack": "pack_1",
+  "start": 82.07,
+  "length": 1.52
+ },
+ "jeune_homme/will__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_1",
+  "start": 83.94,
+  "length": 1.52
+ },
+ "jeune_homme/will__salut__ah_a_new_face.mp3": {
+  "pack": "pack_1",
+  "start": 85.81,
+  "length": 1.92
+ },
+ "marchand/brian__adieu__see_you_soon.mp3": {
+  "pack": "pack_1",
+  "start": 88.08,
+  "length": 1.04
+ },
+ "marchand/brian__marchand__coin_first_goods_after.mp3": {
+  "pack": "pack_1",
+  "start": 89.47,
+  "length": 2.32
+ },
+ "marchand/brian__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "pack": "pack_1",
+  "start": 92.14,
+  "length": 2.0
+ },
+ "marchand/brian__salut__oh_hello_how_are_you.mp3": {
+  "pack": "pack_1",
+  "start": 94.49,
+  "length": 2.0
+ },
+ "marchand/charlietheatre__marchand__anything_catch_your_eye.mp3": {
+  "pack": "pack_1",
+  "start": 96.84,
+  "length": 1.36
+ },
+ "marchand/charlietheatre__marchand__hello_want_to_see_what_i_have_in_stock.mp3": {
+  "pack": "pack_1",
+  "start": 98.55,
+  "length": 2.32
+ },
+ "marchand/charlietheatre__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "pack": "pack_1",
+  "start": 101.22,
+  "length": 2.0
+ },
+ "marchand/charlietheatre__salut__well_met_friend.mp3": {
+  "pack": "pack_1",
+  "start": 103.57,
+  "length": 1.52
+ },
+ "marchand/daniel__marchand__buy_two_i_ll_give_you_a_discount.mp3": {
+  "pack": "pack_1",
+  "start": 105.44,
+  "length": 2.32
+ },
+ "marchand/daniel__marchand__rare_finds_right_here.mp3": {
+  "pack": "pack_1",
+  "start": 108.11,
+  "length": 2.32
+ },
+ "marchand/daniel__salut__fine_weather_today_isn_t_it.mp3": {
+  "pack": "pack_1",
+  "start": 110.78,
+  "length": 2.08
+ },
+ "marchand/julienfr__adieu__au_revoir_my_friend.mp3": {
+  "pack": "pack_1",
+  "start": 113.21,
+  "length": 1.68
+ },
+ "marchand/julienfr__marchand__hello_want_to_see_what_i_have_in_stock.mp3": {
+  "pack": "pack_1",
+  "start": 115.24,
+  "length": 2.24
+ },
+ "marchand/julienfr__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "pack": "pack_1",
+  "start": 117.83,
+  "length": 2.16
+ },
+ "marchand/julienfr__salut__good_day_to_you_mon_ami.mp3": {
+  "pack": "pack_1",
+  "start": 120.34,
+  "length": 1.92
+ },
+ "vieil_homme/bestfield__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_1",
+  "start": 122.61,
+  "length": 1.68
+ },
+ "vieil_homme/bestfield__salut__fine_weather_today_isn_t_it.mp3": {
+  "pack": "pack_1",
+  "start": 124.64,
+  "length": 2.0
+ },
+ "vieil_homme/bill__adieu__safe_travels_friend.mp3": {
+  "pack": "pack_1",
+  "start": 126.99,
+  "length": 1.6
+ },
+ "vieil_homme/bill__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_1",
+  "start": 128.94,
+  "length": 2.32
+ },
+ "vieil_homme/earl__adieu__farewell_adventurer.mp3": {
+  "pack": "pack_1",
+  "start": 131.61,
+  "length": 1.92
+ },
+ "vieil_homme/earl__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_1",
+  "start": 133.88,
+  "length": 2.32
+ },
+ "vieil_homme/earl__salut__hello_how_are_you_today.mp3": {
+  "pack": "pack_1",
+  "start": 136.55,
+  "length": 2.0
+ },
+ "vieil_homme/mcgrodes__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_1",
+  "start": 138.9,
+  "length": 2.16
+ },
+ "vieil_homme/mcgrodes__salut__oh_hello_how_are_you.mp3": {
+  "pack": "pack_1",
+  "start": 141.41,
+  "length": 2.16
+ },
+ "vieille_femme/dolly__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_1",
+  "start": 143.92,
+  "length": 1.68
+ },
+ "vieille_femme/dolly__salut__ah_a_new_face.mp3": {
+  "pack": "pack_1",
+  "start": 145.95,
+  "length": 2.0
+ },
+ "vieille_femme/ilonade__adieu__farewell_adventurer.mp3": {
+  "pack": "pack_1",
+  "start": 148.3,
+  "length": 1.92
+ },
+ "vieille_femme/ilonade__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_1",
+  "start": 150.57,
+  "length": 2.4
+ },
+ "vieille_femme/ilonade__salut__hello_how_are_you_today.mp3": {
+  "pack": "pack_1",
+  "start": 153.32,
+  "length": 2.0
+ },
+ "vieille_femme/nan__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_1",
+  "start": 155.67,
+  "length": 1.84
+ },
+ "vieille_femme/nan__salut__hello_there_traveler.mp3": {
+  "pack": "pack_1",
+  "start": 157.86,
+  "length": 1.52
+ },
+ "vieille_femme/sherry__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_1",
+  "start": 159.73,
+  "length": 1.76
+ },
+ "vieille_femme/sherry__salut__fine_weather_today_isn_t_it.mp3": {
+  "pack": "pack_1",
+  "start": 161.84,
+  "length": 2.08
+ },
+ "garde/jacob__adieu__take_care_out_there.mp3": {
+  "pack": "pack_2",
+  "start": 0.0,
+  "length": 1.2
+ },
+ "garde/jacob__garde__stay_out_of_trouble.mp3": {
+  "pack": "pack_2",
+  "start": 1.55,
+  "length": 1.28
+ },
+ "garde/jacob__salut__greetings_adventurer.mp3": {
+  "pack": "pack_2",
+  "start": 3.18,
+  "length": 1.76
+ },
+ "garde/olivierfr__garde__all_is_calm_mon_ami.mp3": {
+  "pack": "pack_2",
+  "start": 5.29,
+  "length": 1.84
+ },
+ "garde/olivierfr__garde__stay_out_of_trouble_d_accord.mp3": {
+  "pack": "pack_2",
+  "start": 7.48,
+  "length": 2.08
+ },
+ "garde/olivierfr__salut__oh_bonjour_how_are_you.mp3": {
+  "pack": "pack_2",
+  "start": 9.91,
+  "length": 2.24
+ },
+ "garde/victor__garde__halt_state_your_business.mp3": {
+  "pack": "pack_2",
+  "start": 12.5,
+  "length": 1.92
+ },
+ "garde/victor__salut__ah_a_new_face.mp3": {
+  "pack": "pack_2",
+  "start": 14.77,
+  "length": 1.84
+ },
+ "homme_adulte/chris__adieu__farewell_adventurer.mp3": {
+  "pack": "pack_2",
+  "start": 16.96,
+  "length": 2.0
+ },
+ "homme_adulte/chris__donneur__the_village_is_counting_on_you.mp3": {
+  "pack": "pack_2",
+  "start": 19.31,
+  "length": 2.0
+ },
+ "homme_adulte/chris__salut__good_to_see_you_again.mp3": {
+  "pack": "pack_2",
+  "start": 21.66,
+  "length": 1.28
+ },
+ "homme_adulte/eric__donneur__come_back_when_it_s_done.mp3": {
+  "pack": "pack_2",
+  "start": 23.29,
+  "length": 1.44
+ },
+ "homme_adulte/eric__donneur__will_you_accept_this_quest.mp3": {
+  "pack": "pack_2",
+  "start": 25.08,
+  "length": 1.76
+ },
+ "homme_adulte/eric__salut__hey_nice_to_see_you.mp3": {
+  "pack": "pack_2",
+  "start": 27.19,
+  "length": 1.76
+ },
+ "homme_adulte/george__donneur__please_i_need_your_help.mp3": {
+  "pack": "pack_2",
+  "start": 29.3,
+  "length": 2.08
+ },
+ "homme_adulte/george__salut__ah_a_new_face.mp3": {
+  "pack": "pack_2",
+  "start": 31.73,
+  "length": 1.84
+ },
+ "homme_adulte/roger__adieu__safe_travels_friend.mp3": {
+  "pack": "pack_2",
+  "start": 33.92,
+  "length": 1.44
+ },
+ "homme_adulte/roger__donneur__i_need_a_brave_soul.mp3": {
+  "pack": "pack_2",
+  "start": 35.71,
+  "length": 1.76
+ },
+ "homme_adulte/roger__salut__hello_there_traveler.mp3": {
+  "pack": "pack_2",
+  "start": 37.82,
+  "length": 1.36
+ },
+ "jeune_fille/jessica__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_2",
+  "start": 39.53,
+  "length": 1.6
+ },
+ "jeune_fille/jessica__salut__fine_weather_today_isn_t_it.mp3": {
+  "pack": "pack_2",
+  "start": 41.48,
+  "length": 2.16
+ },
+ "jeune_fille/laura__adieu__see_you_soon.mp3": {
+  "pack": "pack_2",
+  "start": 43.99,
+  "length": 0.96
+ },
+ "jeune_fille/laura__habitant__the_harvest_looks_good.mp3": {
+  "pack": "pack_2",
+  "start": 45.3,
+  "length": 1.52
+ },
+ "jeune_fille/laura__salut__welcome_welcome.mp3": {
+  "pack": "pack_2",
+  "start": 47.17,
+  "length": 1.36
+ },
+ "jeune_fille/leafr__habitant__oh_l_l_a_visitor.mp3": {
+  "pack": "pack_2",
+  "start": 48.88,
+  "length": 2.24
+ },
+ "jeune_fille/leafr__salut__bonjour_my_friend.mp3": {
+  "pack": "pack_2",
+  "start": 51.47,
+  "length": 1.6
+ },
+ "jeune_fille/mary__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_2",
+  "start": 53.42,
+  "length": 1.84
+ },
+ "jeune_fille/mary__salut__come_closer_don_t_be_shy.mp3": {
+  "pack": "pack_2",
+  "start": 55.61,
+  "length": 2.24
+ },
+ "jeune_fille/sarah__adieu__safe_travels_friend.mp3": {
+  "pack": "pack_2",
+  "start": 58.2,
+  "length": 1.6
+ },
+ "jeune_fille/sarah__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_2",
+  "start": 60.15,
+  "length": 2.24
+ },
+ "jeune_fille/sarah__salut__well_met_friend.mp3": {
+  "pack": "pack_2",
+  "start": 62.74,
+  "length": 1.68
+ },
+ "jeune_homme/charlieau__habitant__i_just_want_some_peace.mp3": {
+  "pack": "pack_2",
+  "start": 64.77,
+  "length": 1.92
+ },
+ "jeune_homme/charlieau__salut__greetings_adventurer.mp3": {
+  "pack": "pack_2",
+  "start": 67.04,
+  "length": 1.68
+ },
+ "jeune_homme/harry__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_2",
+  "start": 69.07,
+  "length": 1.76
+ },
+ "jeune_homme/harry__salut__come_closer_don_t_be_shy.mp3": {
+  "pack": "pack_2",
+  "start": 71.18,
+  "length": 2.08
+ },
+ "jeune_homme/liam__adieu__safe_travels_friend.mp3": {
+  "pack": "pack_2",
+  "start": 73.61,
+  "length": 1.36
+ },
+ "jeune_homme/liam__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_2",
+  "start": 75.32,
+  "length": 2.0
+ },
+ "jeune_homme/liam__salut__well_met_friend.mp3": {
+  "pack": "pack_2",
+  "start": 77.67,
+  "length": 1.52
+ },
+ "jeune_homme/will__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_2",
+  "start": 79.54,
+  "length": 2.32
+ },
+ "jeune_homme/will__salut__oh_hello_how_are_you.mp3": {
+  "pack": "pack_2",
+  "start": 82.21,
+  "length": 2.08
+ },
+ "marchand/brian__marchand__a_fair_price_i_promise.mp3": {
+  "pack": "pack_2",
+  "start": 84.64,
+  "length": 2.32
+ },
+ "marchand/brian__marchand__fresh_stock_just_arrived.mp3": {
+  "pack": "pack_2",
+  "start": 87.31,
+  "length": 2.08
+ },
+ "marchand/brian__marchand__welcome_browse_as_long_as_you_like.mp3": {
+  "pack": "pack_2",
+  "start": 89.74,
+  "length": 2.48
+ },
+ "marchand/brian__salut__welcome_welcome.mp3": {
+  "pack": "pack_2",
+  "start": 92.57,
+  "length": 1.84
+ },
+ "marchand/charlietheatre__marchand__best_prices_in_the_land.mp3": {
+  "pack": "pack_2",
+  "start": 94.76,
+  "length": 2.0
+ },
+ "marchand/charlietheatre__marchand__looking_to_buy_something_today.mp3": {
+  "pack": "pack_2",
+  "start": 97.11,
+  "length": 1.68
+ },
+ "marchand/charlietheatre__salut__good_day_to_you.mp3": {
+  "pack": "pack_2",
+  "start": 99.14,
+  "length": 1.12
+ },
+ "marchand/daniel__adieu__take_care_out_there.mp3": {
+  "pack": "pack_2",
+  "start": 100.61,
+  "length": 1.44
+ },
+ "marchand/daniel__marchand__coin_first_goods_after.mp3": {
+  "pack": "pack_2",
+  "start": 102.4,
+  "length": 2.4
+ },
+ "marchand/daniel__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "pack": "pack_2",
+  "start": 105.15,
+  "length": 2.24
+ },
+ "marchand/daniel__salut__greetings_adventurer.mp3": {
+  "pack": "pack_2",
+  "start": 107.74,
+  "length": 1.68
+ },
+ "marchand/julienfr__marchand__a_fair_price_mon_ami.mp3": {
+  "pack": "pack_2",
+  "start": 109.77,
+  "length": 1.92
+ },
+ "marchand/julienfr__marchand__looking_to_buy_something_today.mp3": {
+  "pack": "pack_2",
+  "start": 112.04,
+  "length": 1.6
+ },
+ "marchand/julienfr__marchand__voil_only_the_best.mp3": {
+  "pack": "pack_2",
+  "start": 113.99,
+  "length": 2.24
+ },
+ "marchand/julienfr__salut__oh_bonjour_how_are_you.mp3": {
+  "pack": "pack_2",
+  "start": 116.58,
+  "length": 2.24
+ },
+ "vieil_homme/bestfield__habitant__i_just_want_some_peace.mp3": {
+  "pack": "pack_2",
+  "start": 119.17,
+  "length": 2.08
+ },
+ "vieil_homme/bestfield__salut__greetings_adventurer.mp3": {
+  "pack": "pack_2",
+  "start": 121.6,
+  "length": 1.68
+ },
+ "vieil_homme/bill__habitant__careful_on_the_road.mp3": {
+  "pack": "pack_2",
+  "start": 123.63,
+  "length": 1.6
+ },
+ "vieil_homme/bill__salut__good_day_to_you.mp3": {
+  "pack": "pack_2",
+  "start": 125.58,
+  "length": 1.36
+ },
+ "vieil_homme/earl__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_2",
+  "start": 127.29,
+  "length": 1.84
+ },
+ "vieil_homme/earl__salut__come_closer_don_t_be_shy.mp3": {
+  "pack": "pack_2",
+  "start": 129.48,
+  "length": 2.4
+ },
+ "vieil_homme/mcgrodes__adieu__see_you_soon.mp3": {
+  "pack": "pack_2",
+  "start": 132.23,
+  "length": 1.2
+ },
+ "vieil_homme/mcgrodes__habitant__the_harvest_looks_good.mp3": {
+  "pack": "pack_2",
+  "start": 133.78,
+  "length": 1.76
+ },
+ "vieil_homme/mcgrodes__salut__welcome_welcome.mp3": {
+  "pack": "pack_2",
+  "start": 135.89,
+  "length": 1.84
+ },
+ "vieille_femme/dolly__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_2",
+  "start": 138.08,
+  "length": 2.16
+ },
+ "vieille_femme/dolly__salut__oh_hello_how_are_you.mp3": {
+  "pack": "pack_2",
+  "start": 140.59,
+  "length": 2.24
+ },
+ "vieille_femme/ilonade__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_2",
+  "start": 143.18,
+  "length": 1.92
+ },
+ "vieille_femme/ilonade__salut__come_closer_don_t_be_shy.mp3": {
+  "pack": "pack_2",
+  "start": 145.45,
+  "length": 2.4
+ },
+ "vieille_femme/nan__adieu__safe_travels_friend.mp3": {
+  "pack": "pack_2",
+  "start": 148.2,
+  "length": 1.6
+ },
+ "vieille_femme/nan__habitant__monsters_are_getting_bolder.mp3": {
+  "pack": "pack_2",
+  "start": 150.15,
+  "length": 2.16
+ },
+ "vieille_femme/nan__salut__well_met_friend.mp3": {
+  "pack": "pack_2",
+  "start": 152.66,
+  "length": 1.6
+ },
+ "vieille_femme/sherry__habitant__i_just_want_some_peace.mp3": {
+  "pack": "pack_2",
+  "start": 154.61,
+  "length": 2.08
+ },
+ "vieille_femme/sherry__salut__greetings_adventurer.mp3": {
+  "pack": "pack_2",
+  "start": 157.04,
+  "length": 1.6
+ },
+ "garde/jacob__garde__beware_the_roads_at_night.mp3": {
+  "pack": "pack_3",
+  "start": 0.0,
+  "length": 1.84
+ },
+ "garde/jacob__garde__the_city_is_under_my_protection.mp3": {
+  "pack": "pack_3",
+  "start": 2.19,
+  "length": 2.4
+ },
+ "garde/jacob__salut__hey_nice_to_see_you.mp3": {
+  "pack": "pack_3",
+  "start": 4.94,
+  "length": 1.76
+ },
+ "garde/olivierfr__garde__halt_who_goes_there.mp3": {
+  "pack": "pack_3",
+  "start": 7.05,
+  "length": 1.68
+ },
+ "garde/olivierfr__salut__ah_voil_a_visitor.mp3": {
+  "pack": "pack_3",
+  "start": 9.08,
+  "length": 2.4
+ },
+ "garde/victor__adieu__see_you_soon.mp3": {
+  "pack": "pack_3",
+  "start": 11.83,
+  "length": 0.96
+ },
+ "garde/victor__garde__stay_out_of_trouble.mp3": {
+  "pack": "pack_3",
+  "start": 13.14,
+  "length": 1.36
+ },
+ "garde/victor__salut__oh_hello_how_are_you.mp3": {
+  "pack": "pack_3",
+  "start": 14.85,
+  "length": 2.08
+ },
+ "homme_adulte/chris__donneur__come_back_when_it_s_done.mp3": {
+  "pack": "pack_3",
+  "start": 17.28,
+  "length": 1.2
+ },
+ "homme_adulte/chris__donneur__you_re_just_the_hero_we_need.mp3": {
+  "pack": "pack_3",
+  "start": 18.83,
+  "length": 2.0
+ },
+ "homme_adulte/chris__salut__hello_how_are_you_today.mp3": {
+  "pack": "pack_3",
+  "start": 21.18,
+  "length": 1.76
+ },
+ "homme_adulte/eric__donneur__please_i_need_your_help.mp3": {
+  "pack": "pack_3",
+  "start": 23.29,
+  "length": 2.16
+ },
+ "homme_adulte/eric__salut__fine_weather_today_isn_t_it.mp3": {
+  "pack": "pack_3",
+  "start": 25.8,
+  "length": 2.0
+ },
+ "homme_adulte/george__adieu__see_you_soon.mp3": {
+  "pack": "pack_3",
+  "start": 28.15,
+  "length": 0.96
+ },
+ "homme_adulte/george__donneur__there_s_a_reward_for_you.mp3": {
+  "pack": "pack_3",
+  "start": 29.46,
+  "length": 1.6
+ },
+ "homme_adulte/george__salut__oh_hello_how_are_you.mp3": {
+  "pack": "pack_3",
+  "start": 31.41,
+  "length": 2.08
+ },
+ "homme_adulte/roger__donneur__could_you_help_me.mp3": {
+  "pack": "pack_3",
+  "start": 33.84,
+  "length": 1.12
+ },
+ "homme_adulte/roger__donneur__there_s_a_reward_for_you.mp3": {
+  "pack": "pack_3",
+  "start": 35.31,
+  "length": 1.52
+ },
+ "homme_adulte/roger__salut__well_met_friend.mp3": {
+  "pack": "pack_3",
+  "start": 37.18,
+  "length": 1.6
+ },
+ "jeune_fille/jessica__habitant__i_just_want_some_peace.mp3": {
+  "pack": "pack_3",
+  "start": 39.13,
+  "length": 1.92
+ },
+ "jeune_fille/jessica__salut__greetings_adventurer.mp3": {
+  "pack": "pack_3",
+  "start": 41.4,
+  "length": 1.76
+ },
+ "jeune_fille/laura__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_3",
+  "start": 43.51,
+  "length": 1.6
+ },
+ "jeune_fille/laura__salut__ah_a_new_face.mp3": {
+  "pack": "pack_3",
+  "start": 45.46,
+  "length": 1.92
+ },
+ "jeune_fille/leafr__adieu__take_care_mon_ami.mp3": {
+  "pack": "pack_3",
+  "start": 47.73,
+  "length": 1.68
+ },
+ "jeune_fille/leafr__habitant__voil_here_i_am.mp3": {
+  "pack": "pack_3",
+  "start": 49.76,
+  "length": 1.92
+ },
+ "jeune_fille/leafr__salut__hello_traveler_salut.mp3": {
+  "pack": "pack_3",
+  "start": 52.03,
+  "length": 2.16
+ },
+ "jeune_fille/mary__habitant__nice_weather_we_re_having.mp3": {
+  "pack": "pack_3",
+  "start": 54.54,
+  "length": 1.68
+ },
+ "jeune_fille/mary__salut__good_to_see_you_again.mp3": {
+  "pack": "pack_3",
+  "start": 56.57,
+  "length": 1.36
+ },
+ "jeune_fille/sarah__habitant__careful_on_the_road.mp3": {
+  "pack": "pack_3",
+  "start": 58.28,
+  "length": 1.68
+ },
+ "jeune_fille/sarah__salut__good_day_to_you.mp3": {
+  "pack": "pack_3",
+  "start": 60.31,
+  "length": 1.36
+ },
+ "jeune_homme/charlieau__adieu__take_care_out_there.mp3": {
+  "pack": "pack_3",
+  "start": 62.02,
+  "length": 1.36
+ },
+ "jeune_homme/charlieau__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_3",
+  "start": 63.73,
+  "length": 2.16
+ },
+ "jeune_homme/charlieau__salut__hey_nice_to_see_you.mp3": {
+  "pack": "pack_3",
+  "start": 66.24,
+  "length": 1.84
+ },
+ "jeune_homme/harry__habitant__nice_weather_we_re_having.mp3": {
+  "pack": "pack_3",
+  "start": 68.43,
+  "length": 1.6
+ },
+ "jeune_homme/harry__salut__good_to_see_you_again.mp3": {
+  "pack": "pack_3",
+  "start": 70.38,
+  "length": 1.44
+ },
+ "jeune_homme/liam__habitant__careful_on_the_road.mp3": {
+  "pack": "pack_3",
+  "start": 72.17,
+  "length": 1.52
+ },
+ "jeune_homme/liam__salut__good_day_to_you.mp3": {
+  "pack": "pack_3",
+  "start": 74.04,
+  "length": 1.12
+ },
+ "jeune_homme/will__adieu__see_you_soon.mp3": {
+  "pack": "pack_3",
+  "start": 75.51,
+  "length": 0.96
+ },
+ "jeune_homme/will__habitant__the_harvest_looks_good.mp3": {
+  "pack": "pack_3",
+  "start": 76.82,
+  "length": 1.6
+ },
+ "jeune_homme/will__salut__welcome_welcome.mp3": {
+  "pack": "pack_3",
+  "start": 78.77,
+  "length": 1.6
+ },
+ "marchand/brian__marchand__anything_catch_your_eye.mp3": {
+  "pack": "pack_3",
+  "start": 80.72,
+  "length": 1.36
+ },
+ "marchand/brian__marchand__looking_to_buy_something_today.mp3": {
+  "pack": "pack_3",
+  "start": 82.43,
+  "length": 1.6
+ },
+ "marchand/brian__salut__ah_a_new_face.mp3": {
+  "pack": "pack_3",
+  "start": 84.38,
+  "length": 1.92
+ },
+ "marchand/charlietheatre__adieu__safe_travels_friend.mp3": {
+  "pack": "pack_3",
+  "start": 86.65,
+  "length": 1.52
+ },
+ "marchand/charlietheatre__marchand__fresh_stock_just_arrived.mp3": {
+  "pack": "pack_3",
+  "start": 88.52,
+  "length": 2.08
+ },
+ "marchand/charlietheatre__marchand__take_a_look_at_my_wares.mp3": {
+  "pack": "pack_3",
+  "start": 90.95,
+  "length": 1.68
+ },
+ "marchand/charlietheatre__salut__hello_there_traveler.mp3": {
+  "pack": "pack_3",
+  "start": 92.98,
+  "length": 1.52
+ },
+ "marchand/daniel__marchand__a_fair_price_i_promise.mp3": {
+  "pack": "pack_3",
+  "start": 94.85,
+  "length": 2.16
+ },
+ "marchand/daniel__marchand__need_supplies_for_the_road.mp3": {
+  "pack": "pack_3",
+  "start": 97.36,
+  "length": 1.76
+ },
+ "marchand/daniel__marchand__welcome_browse_as_long_as_you_like.mp3": {
+  "pack": "pack_3",
+  "start": 99.47,
+  "length": 2.64
+ },
+ "marchand/daniel__salut__hey_nice_to_see_you.mp3": {
+  "pack": "pack_3",
+  "start": 102.46,
+  "length": 1.92
+ },
+ "marchand/julienfr__marchand__come_come_look_at_this.mp3": {
+  "pack": "pack_3",
+  "start": 104.73,
+  "length": 2.24
+ },
+ "marchand/julienfr__marchand__magnifique_goods_just_for_you.mp3": {
+  "pack": "pack_3",
+  "start": 107.32,
+  "length": 2.4
+ },
+ "marchand/julienfr__salut__ah_voil_a_visitor.mp3": {
+  "pack": "pack_3",
+  "start": 110.07,
+  "length": 2.48
+ },
+ "vieil_homme/bestfield__adieu__take_care_out_there.mp3": {
+  "pack": "pack_3",
+  "start": 112.9,
+  "length": 1.28
+ },
+ "vieil_homme/bestfield__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_3",
+  "start": 114.53,
+  "length": 2.16
+ },
+ "vieil_homme/bestfield__salut__hey_nice_to_see_you.mp3": {
+  "pack": "pack_3",
+  "start": 117.04,
+  "length": 1.84
+ },
+ "vieil_homme/bill__habitant__lovely_day_for_a_walk.mp3": {
+  "pack": "pack_3",
+  "start": 119.23,
+  "length": 2.0
+ },
+ "vieil_homme/bill__salut__well_met_friend.mp3": {
+  "pack": "pack_3",
+  "start": 121.58,
+  "length": 1.6
+ },
+ "vieil_homme/earl__habitant__nice_weather_we_re_having.mp3": {
+  "pack": "pack_3",
+  "start": 123.53,
+  "length": 1.68
+ },
+ "vieil_homme/earl__salut__good_to_see_you_again.mp3": {
+  "pack": "pack_3",
+  "start": 125.56,
+  "length": 1.52
+ },
+ "vieil_homme/mcgrodes__habitant__have_you_heard_the_rumors.mp3": {
+  "pack": "pack_3",
+  "start": 127.43,
+  "length": 1.6
+ },
+ "vieil_homme/mcgrodes__salut__ah_a_new_face.mp3": {
+  "pack": "pack_3",
+  "start": 129.38,
+  "length": 1.92
+ },
+ "vieille_femme/dolly__adieu__see_you_soon.mp3": {
+  "pack": "pack_3",
+  "start": 131.65,
+  "length": 1.28
+ },
+ "vieille_femme/dolly__habitant__the_harvest_looks_good.mp3": {
+  "pack": "pack_3",
+  "start": 133.28,
+  "length": 1.68
+ },
+ "vieille_femme/dolly__salut__welcome_welcome.mp3": {
+  "pack": "pack_3",
+  "start": 135.31,
+  "length": 2.08
+ },
+ "vieille_femme/ilonade__habitant__nice_weather_we_re_having.mp3": {
+  "pack": "pack_3",
+  "start": 137.74,
+  "length": 1.68
+ },
+ "vieille_femme/ilonade__salut__good_to_see_you_again.mp3": {
+  "pack": "pack_3",
+  "start": 139.77,
+  "length": 1.6
+ },
+ "vieille_femme/nan__habitant__careful_on_the_road.mp3": {
+  "pack": "pack_3",
+  "start": 141.72,
+  "length": 1.52
+ },
+ "vieille_femme/nan__salut__good_day_to_you.mp3": {
+  "pack": "pack_3",
+  "start": 143.59,
+  "length": 1.28
+ },
+ "vieille_femme/sherry__adieu__take_care_out_there.mp3": {
+  "pack": "pack_3",
+  "start": 145.22,
+  "length": 1.52
+ },
+ "vieille_femme/sherry__habitant__the_forest_is_dangerous_now.mp3": {
+  "pack": "pack_3",
+  "start": 147.09,
+  "length": 2.4
+ },
+ "vieille_femme/sherry__salut__hey_nice_to_see_you.mp3": {
+  "pack": "pack_3",
+  "start": 149.84,
+  "length": 1.92
+ }
+}

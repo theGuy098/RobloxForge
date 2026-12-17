@@ -191,3 +191,11 @@ git commit -m "Identifiants d'assets des voix" && git push
 - [ ] `ROBLOX_CREATOR_ID` défini ; `ROBLOX_API_KEY=placeholder`
 - [ ] Test sur 1 fichier OK → envoi complet → `gen_npc_voices.py` → tests → commit
 - [ ] Clé révoquée après usage
+
+---
+
+## 12. Retour d'expérience (envoi réel du 17/12)
+
+- **Modèles 3D** : les 108 GLB d'armures (`armormodels`) et les 9 GLB de monstres par zone (`monstres`) ont été envoyés (`art/armor/model_ids.json`, `art/export/monstres_model_ids.json`). `quadrupedes.glb` (60 Mo) est refusé : il faudra le découper par espèce. Les armures se chargent en jeu avec `ArmorModelService` (InsertService:LoadAsset). Le chargement des monstres n'est **pas** encore écrit.
+- **Audio** : après environ 96 envois, l'API répond `429` à tous les audios (plafond mensuel du compte, probablement) tandis que les modèles passent. Contournement : `python3 tools/audio/pack_voices.py 3` regroupe les répliques restantes en 3 planches (`art/audio/voix_packs/`) ; `python3 tools/assets/upload.py voixpacks` les envoie (3 envois seulement) puis `python3 tools/audio/gen_npc_voices.py` active les 219 répliques (le jeu joue la bonne portion de la planche).
+- La clé utilisée a été collée dans le chat : **révoque-la** et recrée-en une si besoin.
