@@ -453,18 +453,14 @@ return {
 				c2 = "primary",
 			}),
 			L("debris", 0.03, { at = "target", count = 8, power = 26 }),
-			L(
-				"cross",
-				0,
-				{
-					at = "target",
-					length = 12,
-					width = 0.5,
-					life = 0.24,
-					c = "primary",
-					c2 = "white",
-				}
-			),
+			L("cross", 0, {
+				at = "target",
+				length = 12,
+				width = 0.5,
+				life = 0.24,
+				c = "primary",
+				c2 = "white",
+			}),
 			L("shake", 0, { power = 0.25, life = 0.12 }),
 		}),
 	},

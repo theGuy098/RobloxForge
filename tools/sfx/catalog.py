@@ -177,4 +177,6 @@ def catalog():
     for t, fns in THEMES.items():
         for k, (phase, fn) in enumerate(fns.items()):
             out[f"elem.{t}.{phase}"] = (lambda fn=fn, k=k, t=t: fn(9000 + 17 * k + len(t)))
+    from . import classes
+    out.update(classes.catalog())
     return out

@@ -370,18 +370,14 @@ return {
 				0,
 				{ at = "target", count = 16, length = 4, speed = 50, life = 0.5, c = "primary" }
 			),
-			L(
-				"cross",
-				0,
-				{
-					at = "target",
-					length = 9,
-					width = 0.25,
-					life = 0.26,
-					c = "primary",
-					c2 = "white",
-				}
-			),
+			L("cross", 0, {
+				at = "target",
+				length = 9,
+				width = 0.25,
+				life = 0.26,
+				c = "primary",
+				c2 = "white",
+			}),
 			L("sparks", 0.05, {
 				at = "target",
 				count = 14,
@@ -453,18 +449,14 @@ return {
 			),
 			L("shock", 0, { at = "ground_target", radius = 6 }),
 			L("light", 0, { at = "target", range = 16, brightness = 3, life = 0.2, c = "glow" }),
-			L(
-				"dust",
-				0.05,
-				{
-					at = "ground_target",
-					count = 8,
-					size = 3,
-					speed = 9,
-					life = 0.6,
-					c = "secondary",
-				}
-			),
+			L("dust", 0.05, {
+				at = "ground_target",
+				count = 8,
+				size = 3,
+				speed = 9,
+				life = 0.6,
+				c = "secondary",
+			}),
 		}),
 	},
 	-- Pluie de carreaux (rain) : cercle au sol, averse, impact au sol.

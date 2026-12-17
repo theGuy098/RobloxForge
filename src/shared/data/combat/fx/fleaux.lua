@@ -387,18 +387,14 @@ return {
 				0,
 				{ at = "ground_front", n = 5, size = 11, life = 0.17, c = "white", c2 = "glow" }
 			),
-			L(
-				"light",
-				0,
-				{
-					at = "ground_front",
-					n = 5,
-					range = 30,
-					brightness = 4.5,
-					life = 0.26,
-					c = "glow",
-				}
-			),
+			L("light", 0, {
+				at = "ground_front",
+				n = 5,
+				range = 30,
+				brightness = 4.5,
+				life = 0.26,
+				c = "glow",
+			}),
 			L("shake", 0, { power = 0.5, life = 0.27 }),
 			L("hitstop", 0, { life = 0.12 }),
 		}),

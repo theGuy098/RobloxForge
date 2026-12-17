@@ -182,19 +182,15 @@ return {
 				c = "primary",
 				c2 = "white",
 			}),
-			L(
-				"ring",
-				0,
-				{
-					at = "front",
-					n = 6,
-					radius = 4,
-					flat = 0,
-					life = 0.3,
-					c = "glow",
-					c2 = "primary",
-				}
-			),
+			L("ring", 0, {
+				at = "front",
+				n = 6,
+				radius = 4,
+				flat = 0,
+				life = 0.3,
+				c = "glow",
+				c2 = "primary",
+			}),
 			L("ring", 0.05, {
 				at = "front",
 				n = 12,
@@ -286,19 +282,15 @@ return {
 				c = "primary",
 				c2 = "white",
 			}),
-			L(
-				"ring",
-				0,
-				{
-					at = "front",
-					n = 8,
-					radius = 8,
-					flat = 0,
-					life = 0.3,
-					c = "glow",
-					c2 = "primary",
-				}
-			),
+			L("ring", 0, {
+				at = "front",
+				n = 8,
+				radius = 8,
+				flat = 0,
+				life = 0.3,
+				c = "glow",
+				c2 = "primary",
+			}),
 			L("fov", 0, { amount = 8, life = 0.2 }),
 			L("tint", 0, { strength = 0.25, life = 0.25 }),
 		}),
@@ -473,18 +465,14 @@ return {
 			}),
 			L("shock", 0, { at = "ground_target", radius = 9 }),
 			L("flash", 0, { at = "target", size = 6, life = 0.16, c = "white", c2 = "glow" }),
-			L(
-				"cross",
-				0,
-				{
-					at = "target",
-					length = 14,
-					width = 0.28,
-					life = 0.3,
-					c = "primary",
-					c2 = "white",
-				}
-			),
+			L("cross", 0, {
+				at = "target",
+				length = 14,
+				width = 0.28,
+				life = 0.3,
+				c = "primary",
+				c2 = "white",
+			}),
 			L("shards", 0.04, {
 				at = "target",
 				count = 10,
@@ -754,19 +742,15 @@ return {
 				c = "primary",
 				c2 = "white",
 			}),
-			L(
-				"ring",
-				0,
-				{
-					at = "front",
-					n = 4,
-					radius = 5,
-					flat = 0,
-					life = 0.3,
-					c = "glow",
-					c2 = "primary",
-				}
-			),
+			L("ring", 0, {
+				at = "front",
+				n = 4,
+				radius = 5,
+				flat = 0,
+				life = 0.3,
+				c = "glow",
+				c2 = "primary",
+			}),
 		}),
 		impact = P(nil, {
 			L("shock", 0, { at = "ground_target", radius = 12 }),
@@ -863,18 +847,14 @@ return {
 				c = "primary",
 				c2 = "white",
 			}),
-			L(
-				"cross",
-				0,
-				{
-					at = "target",
-					length = 12,
-					width = 0.3,
-					life = 0.24,
-					c = "primary",
-					c2 = "white",
-				}
-			),
+			L("cross", 0, {
+				at = "target",
+				length = 12,
+				width = 0.3,
+				life = 0.24,
+				c = "primary",
+				c2 = "white",
+			}),
 			L(
 				"ring",
 				0,
@@ -887,19 +867,15 @@ return {
 	pierce = {
 		cast = P(nil, {
 			L("charge", 0, { at = "self", life = 0.4, c = "glow" }),
-			L(
-				"ring",
-				0,
-				{
-					at = "front",
-					n = 4,
-					radius = 3,
-					flat = 0,
-					life = 0.2,
-					c = "glow",
-					c2 = "primary",
-				}
-			),
+			L("ring", 0, {
+				at = "front",
+				n = 4,
+				radius = 3,
+				flat = 0,
+				life = 0.2,
+				c = "glow",
+				c2 = "primary",
+			}),
 			L("streaks", 0, {
 				at = "self",
 				count = 10,

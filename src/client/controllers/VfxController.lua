@@ -13,6 +13,7 @@ local SkillData = require(Shared.data.SkillData)
 local VfxRules = require(Shared.logic.VfxRules)
 local VfxZone = require(Shared.logic.VfxZone)
 local RemoteClient = require(script.Parent.RemoteClient)
+local SfxController = require(script.Parent.SfxController)
 local VfxIndicator = require(script.Parent.VfxIndicator)
 local VfxMotifs = require(script.Parent.VfxMotifs)
 local VfxPlayer = require(script.Parent.VfxPlayer)
@@ -173,6 +174,10 @@ local function stage(
 	target: Vector3,
 	tempo: number
 )
+	-- Son sur mesure de la mise en scène (silencieux tant que l'asset n'est pas envoyé à Roblox).
+	if motif.weight then
+		SfxController.custom(`cls.{motif.family}.{motif.weight}`, target, false, 0.9)
+	end
 	VfxMotifs.play(motif.family, {
 		area = area,
 		frame = frame,
@@ -217,6 +222,7 @@ local function playSkill(effect: any, def: any, context: VfxPlayer.Context)
 			return VfxPlayer.ground(position, context)
 		end
 	)
+	SfxController.custom(`cls.{motif.family}.cast`, context.casterPosition, false, 0.7)
 	local character = context.caster and context.caster.Parent
 	if character and character:IsA("Model") then
 		Performer.pose(character, def.animation.pose, windup)
