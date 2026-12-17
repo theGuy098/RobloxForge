@@ -65,7 +65,7 @@ local MENU = {
 	{
 		id = "shop",
 		key = "menu_shop",
-		shortcut = Enum.KeyCode.Unknown,
+		shortcut = (Enum.KeyCode :: any).Unknown,
 		build = ShopPage.build,
 		hidden = true,
 	},
