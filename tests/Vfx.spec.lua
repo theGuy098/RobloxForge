@@ -4,6 +4,7 @@ local Loader = (require :: any)(
 )
 local Vfx = Loader.load("logic", "Vfx")
 local WeaponVfx = Loader.load("data", "WeaponVfx")
+local ArmorData = Loader.load("data", "ArmorData")
 local ArmorVfx = Loader.load("data", "ArmorVfx")
 local SkillVfx = Loader.load("data", "SkillVfx")
 local MonsterVfx = Loader.load("data", "MonsterVfx")
@@ -73,6 +74,17 @@ return function()
 					table.insert(ids, `{event}_{armor}`)
 				end
 			end
+			expect(check(ArmorVfx, ids, false)).to.equal(0)
+		end)
+	end)
+
+	describe("capacités d'armure", function()
+		it("a un effet valide pour chacune des 108 pièces", function()
+			local ids = {}
+			for _, piece in ArmorData.pieces do
+				table.insert(ids, "skill_" .. piece.id)
+			end
+			expect(#ids).to.equal(108)
 			expect(check(ArmorVfx, ids, false)).to.equal(0)
 		end)
 	end)

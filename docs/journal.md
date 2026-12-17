@@ -276,3 +276,6 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 ## Carte : modèles Blender terminés (reprise)
 - `fantastique.py` (bug de l'enveloppe convexe Blender 5.3 et 7e pièce corrigés : 13 modèles au lieu de 5), `archi_b.py` (aperçu corrigé, 77 modèles), aperçus produits pour fantastique, archi_b, côtes, mobilier, ruines, tropical. Lancer avec le contournement : importer `bpy` avant le script (`runpy`).
 - Ces GLB ne sont pas encore dans le jeu (import Roblox / upload par le créateur nécessaire) ; les lieux à explorer sont construits en Parts par `PoiBuilder`.
+
+## Capacités d'armure
+- Serveur : `UseArmorSkill(slot)` dans `SkillService` (instance `Skills` séparée sur `ArmorData.skillData`, énergie et recharges à part, vérifie que la pièce est portée à l'emplacement). Client : `ArmorSkillBar` (touches Z, X, Y). Effets : `ArmorVfx` `skill_<pièce>` (108, thème = couleur/texture, emplacement = mise en scène, matière = taille). Non fait : poses d'animation propres, sons dédiés ; non vérifié en Play.

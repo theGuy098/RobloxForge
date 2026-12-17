@@ -7,6 +7,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorData = require(Shared.data.ArmorData)
 local SkillData = require(Shared.data.SkillData)
 local SkillTargeting = require(Shared.logic.SkillTargeting)
 local Skills = require(Shared.logic.Skills)
@@ -20,10 +21,13 @@ local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local TICK_SECONDS = 0.25
 
 local skills = CombatService.skills
+-- Capacités des pièces d'armure : mêmes règles, instance séparée (énergie et recharges à part).
+local armorSkills = Skills.new(ArmorData.skillData :: any)
 
 local SkillService = {}
 
 local casters: { [Player]: Skills.Caster } = {}
+local armorCasters: { [Player]: Skills.Caster } = {}
 -- Monstres portant des effets dans la durée, avec le joueur qui les a posés.
 local burning: { [any]: { foe: CombatService.Foe, source: Player } } = {}
 
@@ -37,9 +41,23 @@ local function aliveParts(player: Player): (BasePart?, Humanoid?)
 	return root :: BasePart, humanoid
 end
 
-local function use(player: Player, skillId: string): any
+local function use(player: Player, skillId: string, slot: string?): any
+	local armor = slot ~= nil
 	local data = DataService.get(player)
+	-- selene: allow(shadowing)
+	local skills = if armor then armorSkills else skills
+	-- selene: allow(shadowing)
+	local casters = if armor then armorCasters else casters
 	local def = skills.get(skillId)
+	if armor and data then
+		-- La capacité doit être celle d'une pièce réellement portée à cet emplacement.
+		local uid = if data.equipment then data.equipment[slot :: string] else nil
+		local item = if uid then data.items[uid] else nil
+		local piece = if item then ArmorData.piece(item.defId) else nil
+		if piece == nil or piece.skillId ~= skillId or piece.slot ~= slot then
+			return { ok = false, reason = "unavailable" }
+		end
+	end
 	local root, humanoid = aliveParts(player)
 	if data == nil or def == nil or root == nil or humanoid == nil then
 		return { ok = false, reason = "unavailable" }
@@ -97,8 +115,8 @@ local function use(player: Player, skillId: string): any
 	)
 	local casterEffects = CombatService.effectsOf(player)
 	local ok, reason = skills.use(caster, {
-		classId = data.classId or "",
-		level = data.level,
+		classId = if armor then "armure" else (data.classId or ""),
+		level = if armor then 1 else data.level,
 		skillId = skillId,
 		now = now,
 		distance = plan.distance,
@@ -141,8 +159,8 @@ local function use(player: Player, skillId: string): any
 	local ground = origin.Y - 2.8
 	local aim = Vector3.new(plan.aim.x, ground, plan.aim.z)
 	VfxService.broadcast({
-		source = "skill",
-		key = skillId,
+		source = if armor then "armor" else "skill",
+		key = if armor then "skill_" .. skillId:sub(8) else skillId,
 		caster = root,
 		casterPosition = origin,
 		target = targetPart,
@@ -191,6 +209,7 @@ end
 
 function SkillService.forget(player: Player)
 	casters[player] = nil
+	armorCasters[player] = nil
 end
 
 function SkillService.start()
@@ -200,6 +219,27 @@ function SkillService.start()
 			AuditLog.record(
 				"skill_used",
 				{ userId = player.UserId, skill = skillId, hits = result.hits }
+			)
+		end
+		return result
+	end)
+	RemoteService.on("UseArmorSkill", function(player: Player, slot: string): any
+		local data = DataService.get(player)
+		local uid = if data
+				and data.equipment
+				and type(slot) == "string"
+			then data.equipment[slot]
+			else nil
+		local item = if uid and data then data.items[uid] else nil
+		local piece = if item then ArmorData.piece(item.defId) else nil
+		if piece == nil then
+			return { ok = false, reason = "unavailable" }
+		end
+		local result = use(player, piece.skillId, slot)
+		if result.ok then
+			AuditLog.record(
+				"armor_skill_used",
+				{ userId = player.UserId, skill = piece.skillId, hits = result.hits }
 			)
 		end
 		return result

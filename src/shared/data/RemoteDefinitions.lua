@@ -321,6 +321,13 @@ function RemoteDefinitions.build(
 			args = { skillValidator },
 			rate = { capacity = 6, refill = 3 },
 		},
+		-- Capacité de la pièce d'armure portée à cet emplacement (casque, plastron, bottes).
+		{
+			name = "UseArmorSkill",
+			kind = "function",
+			args = { validators.oneOf({ "casque", "plastron", "bottes" }) },
+			rate = { capacity = 6, refill = 3 },
+		},
 		-- Effet visuel à jouer (famille, clé, positions).
 		{
 			name = "PlayVfx",
