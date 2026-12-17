@@ -10,6 +10,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DataSchema = require(Shared.logic.DataSchema)
+local DataHealth = require(Shared.logic.DataHealth)
 local SessionRegistry = require(Shared.logic.SessionRegistry)
 local PlayerDefaults = require(Shared.data.PlayerDefaults)
 local ServerConfig = require(Shared.data.ServerConfig)
@@ -47,6 +48,25 @@ local function replaceContents(target: { [any]: any }, source: { [any]: any })
 	end
 end
 
+-- Répare les valeurs corrompues AVANT la validation : sans cela, un seul champ abîmé (NaN, négatif)
+-- renverrait le joueur à chaque connexion. Travaille sur une copie ; une erreur ne bloque pas la
+-- connexion, les données sont alors validées telles quelles.
+local function repairLoaded(userId: number, data: any): (any, { string })
+	local ok, repaired, repairs = pcall(DataHealth.repair, data)
+	if not ok then
+		AuditLog.record(
+			"data_repair_failed",
+			{ userId = userId, error = tostring(repaired) },
+			"warn"
+		)
+		return data, {}
+	end
+	if #repairs > 0 then
+		AuditLog.record("data_repaired", { userId = userId, repairs = repairs }, "warn")
+	end
+	return repaired, repairs
+end
+
 -- Charge le profil du joueur. Renvoie nil si le joueur doit être refusé (il est alors expulsé
 -- et aucune donnée n'a été modifiée).
 function DataService.loadAsync(player: Player): PlayerData?
@@ -80,7 +100,9 @@ function DataService.loadAsync(player: Player): PlayerData?
 
 	local migrated, steps, migrationError = schema.migrate(profile.Data, os.time())
 	local reason = migrationError
+	local repairs: { string } = {}
 	if migrated ~= nil then
+		migrated, repairs = repairLoaded(userId, migrated)
 		local valid, validationError = schema.validate(migrated)
 		if not valid then
 			migrated = nil
@@ -96,8 +118,10 @@ function DataService.loadAsync(player: Player): PlayerData?
 		return nil
 	end
 
-	if #steps > 0 then
+	if #steps > 0 or #repairs > 0 then
 		replaceContents(profile.Data, migrated)
+	end
+	if #steps > 0 then
 		AuditLog.record("data_migrated", { userId = userId, steps = steps })
 	end
 	profile.Data.lastSeen = os.time()

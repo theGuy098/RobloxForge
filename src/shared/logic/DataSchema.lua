@@ -245,9 +245,11 @@ function DataSchema.new(defaults: Defaults): Schema
 		return data :: PlayerData, steps, nil
 	end
 
+	-- L'infini passe le test « entier » (math.floor(inf) == inf) : il est donc refusé à part.
 	local function isNonNegativeInteger(value: any): boolean
 		return type(value) == "number"
 			and value == value
+			and value ~= math.huge
 			and value >= 0
 			and math.floor(value) == value
 	end

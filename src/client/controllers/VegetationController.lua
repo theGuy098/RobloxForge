@@ -10,6 +10,7 @@ local Workspace = game:GetService("Workspace")
 
 local ContinentData = require(ReplicatedStorage:WaitForChild("Shared").data.ContinentData)
 local PlateauDensity = require(ReplicatedStorage:WaitForChild("Shared").logic.PlateauDensity)
+local QualityController = require(script.Parent.QualityController)
 
 local CELL = 32
 local SNOW_LINE, PINE_LINE = 520, 150
@@ -453,7 +454,8 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 		-- Sur le dessus du plateau, le secteur fixe la densité (voir PlateauDensity).
 		local rule = PlateauDensity.at(x0 + CELL / 2, z0 + CELL / 2, if home then 0.4 else 0.55)
 		-- Les arbres sont tirés avant les détails : ils ne bougent pas quand on s'approche.
-		local chance = if rule then rule.treeChance else (if home then 0.4 else 0.55)
+		local chance = (if rule then rule.treeChance else (if home then 0.4 else 0.55))
+			* QualityController.densityScale()
 		if r:NextNumber() < chance then
 			local ground, m = at(5)
 			if ground then
@@ -477,7 +479,7 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 				clearance: number,
 				make: (Instance, Vector3, Random) -> Plant
 			)
-				for _ = 1, count do
+				for _ = 1, math.floor(count * QualityController.densityScale() + 0.5) do
 					local ground, m = at(clearance)
 					if ground and m ~= Enum.Material.Snow then
 						table.insert(cell.anchors, { x = ground.X, y = ground.Y, z = ground.Z })

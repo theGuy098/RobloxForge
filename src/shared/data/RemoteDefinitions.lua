@@ -484,6 +484,12 @@ function RemoteDefinitions.build(
 			rate = { capacity = 1, refill = 1 },
 		},
 		{
+			name = "ReportClientError",
+			kind = "event",
+			args = { validators.string(1, 300), validators.string(0, 800) },
+			rate = { capacity = 5, refill = 0.2 },
+		},
+		{
 			name = "DebugEcho",
 			kind = "function",
 			args = { validators.string(1, 64), validators.integer(0, 1000) },

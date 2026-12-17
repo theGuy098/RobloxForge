@@ -124,9 +124,34 @@ return function()
 			expect(result.level).to.equal(1)
 			expect(result.ecus).to.equal(0)
 		end)
+
+		it(
+			"migre un profil v5 seul vers v6 : compétences et consommables vides ajoutés",
+			function()
+				local v5 = schema.default(1000)
+				v5.schemaVersion = 5
+				v5.skills = nil
+				v5.consumables = nil
+				local result, steps, err = schema.migrate(v5, 2000)
+				expect(err).to.equal(nil)
+				expect(#steps).to.equal(1)
+				expect(steps[1]).to.equal("v5->v6")
+				expect(next(result.skills)).to.equal(nil)
+				expect(next(result.consumables)).to.equal(nil)
+				expect(schema.validate(result)).to.equal(true)
+			end
+		)
 	end)
 
 	describe("validate", function()
+		it("refuse un écu NaN ou infini (une valeur corrompue bloque le profil)", function()
+			local data = schema.default(0)
+			data.ecus = 0 / 0
+			expect(schema.validate(data)).to.equal(false)
+			data.ecus = math.huge
+			expect(schema.validate(data)).to.equal(false)
+		end)
+
 		it("refuse un total de points incohérent", function()
 			local data = schema.default(0)
 			data.unspentPoints = 2

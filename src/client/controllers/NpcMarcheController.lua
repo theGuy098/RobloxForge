@@ -13,6 +13,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local NpcMarcheData = require(Shared.data.NpcMarcheData)
 local Marche = require(Shared.logic.npc.Marche)
+local QualityController = require(script.Parent.QualityController)
 
 -- Au-delà de cet écart (studs), le PNJ est replacé d'un coup plutôt que rattrapé.
 local SNAP_DISTANCE = 3
@@ -264,7 +265,7 @@ local function refresh()
 	table.sort(near, function(a: Model, b: Model)
 		return (distances[a] or 0) < (distances[b] or 0)
 	end)
-	for i = 1, math.min(settings.maxAnimated, #near) do
+	for i = 1, math.min(settings.maxAnimated, QualityController.maxNpcAnimated(), #near) do
 		animated[near[i]] = true
 	end
 end

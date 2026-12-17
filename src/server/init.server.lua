@@ -10,6 +10,8 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local StatusReport = require(Shared.logic.StatusReport)
 
 local AuditLog = require(script.services.AuditLog)
+local AntiCheatService = require(script.services.AntiCheatService)
+local ErrorTelemetryService = require(script.services.ErrorTelemetryService)
 local BridgeService = require(script.services.BridgeService)
 local FinisherService = require(script.services.FinisherService)
 local ClassService = require(script.services.ClassService)
@@ -45,6 +47,11 @@ end
 AuditLog.configure(ServerConfig.audit.bufferSize)
 
 RemoteService.start({ enableDebug = RunService:IsStudio() })
+AntiCheatService.start()
+ErrorTelemetryService.start()
+RemoteService.on("ReportClientError", function(player: Player, message: string, trace: string)
+	ErrorTelemetryService.recordClient(player, message, trace)
+end)
 
 -- Informations publiques du serveur. La catégorie (Cercle) reste cachée au joueur.
 RemoteService.on("GetServerInfo", function(_: Player): any

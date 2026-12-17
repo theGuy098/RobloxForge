@@ -4,6 +4,7 @@
 
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
+local QualityController = require(script.Parent.QualityController)
 
 local RANGE = 45
 local MAX_ANIMATED = 16
@@ -64,7 +65,7 @@ local function refresh()
 		return a.distance < b.distance
 	end)
 	local keep: { [Model]: boolean } = {}
-	for i = 1, math.min(MAX_ANIMATED, #near) do
+	for i = 1, math.min(MAX_ANIMATED, QualityController.maxNpcAnimated(), #near) do
 		local model = near[i].model
 		keep[model] = true
 		if animated[model] == nil then

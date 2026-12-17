@@ -53,7 +53,15 @@ for _, zone in Bestiary.zones do
 				if s.allure == nil or not ALLURES[s.allure] then
 					err(`{id}: allure invalide ({tostring(s.allure)})`)
 				end
-				if boss and (s.cone == nil or s.charge == nil or s.cone.nom == nil or s.charge.nom == nil) then
+				if
+					boss
+					and (
+						s.cone == nil
+						or s.charge == nil
+						or s.cone.nom == nil
+						or s.charge.nom == nil
+					)
+				then
 					err(`{id}: un boss doit avoir cone et charge avec un nom`)
 				end
 				if s.cone then
@@ -65,7 +73,12 @@ for _, zone in Bestiary.zones do
 						err(`{id}: effet inconnu {c.effet}`)
 					end
 					borne(id, "cone.angle", c.angle, 15, 360)
-					if c.angle and c.angle > 120 and c.variante ~= "onde" and c.variante ~= "tourbillon" then
+					if
+						c.angle
+						and c.angle > 120
+						and c.variante ~= "onde"
+						and c.variante ~= "tourbillon"
+					then
 						err(`{id}: cone.angle > 120 réservé à onde/tourbillon`)
 					end
 					borne(id, "cone.portee", c.portee, 4, 32)

@@ -13,6 +13,7 @@ local Workspace = game:GetService("Workspace")
 
 local VfxRules = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxRules)
 local VfxPool = require(script.Parent.VfxPool)
+local QualityController = require(script.Parent.QualityController)
 
 export type Context = {
 	caster: BasePart?,
@@ -495,7 +496,7 @@ function KINDS.shockwave(build: Build)
 	dust.EmissionDirection = Enum.NormalId.Front
 	dust.Transparency = fade(0.5)
 	dust.Drag = 3
-	dust:Emit(VfxRules.scaleCount(14, quality.particleScale))
+	dust:Emit(VfxRules.scaleCount(14, quality.particleScale * QualityController.particleScale()))
 	local light = glow(part, build.color, radius * 2, 3)
 	animate(build.duration, function(alpha)
 		local eased = 1 - (1 - alpha) ^ 3
@@ -780,7 +781,12 @@ function KINDS.projectile(build: Build)
 		if alpha >= 1 then
 			ball.Transparency = 1
 			wake.Enabled = false
-			burstAt(build, to, VfxRules.scaleCount(12, quality.particleScale), 2)
+			burstAt(
+				build,
+				to,
+				VfxRules.scaleCount(12, quality.particleScale * QualityController.particleScale()),
+				2
+			)
 		end
 		return nil
 	end)
@@ -957,7 +963,10 @@ local function run(layer: any, context: Context, keep: (Instance, number) -> (),
 		color2 = toColor(layer.color2, color:Lerp(Color3.new(1, 1, 1), 0.35)),
 		size = num(layer.size, 2),
 		duration = math.clamp(num(layer.duration, 0.5), 0.05, 6),
-		count = VfxRules.scaleCount(num(layer.count, 0), quality.particleScale),
+		count = VfxRules.scaleCount(
+			num(layer.count, 0),
+			quality.particleScale * QualityController.particleScale()
+		),
 		speed = num(layer.speed, 0),
 		loop = loop,
 		keep = keep,
