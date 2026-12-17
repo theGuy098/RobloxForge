@@ -62,7 +62,7 @@ return function()
 			everyCreature(function()
 				expected += 1
 			end)
-			expect(count).to.equal(66)
+			expect(count).to.equal(75)
 			expect(count).to.equal(expected)
 		end)
 

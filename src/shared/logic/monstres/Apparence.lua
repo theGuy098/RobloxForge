@@ -26,7 +26,8 @@ local BRILLANTS: { [string]: boolean } = {
 }
 
 local VALEUR_MIN = 0.30
-local VALEUR_MAX = 0.85
+-- Style des vidéos de référence : pelages clairs autorisés (jusqu'au blanc), jamais noirs.
+local VALEUR_MAX = 1.0
 local SOMBRE_V = 0.15
 local SOMBRE_MAX = 0.15
 local BRILLANT_MAX = 0.20
@@ -200,7 +201,7 @@ function Apparence.verifier(
 				.. fiche.dominante
 				.. " » : valeur HSV "
 				.. decimal(valeur, 2)
-				.. ", attendue entre 0,30 et 0,85"
+				.. ", attendue entre 0,30 et 1,00"
 		)
 	end
 	if mesures.sombre > SOMBRE_MAX then

@@ -83,7 +83,6 @@ return {
 			corps = { rgb = { 92, 94, 102 }, materiau = "Rock" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
 			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			sombre = { rgb = { 34, 28, 30 }, materiau = "Basalt" },
 		},
 	},
 	matriarche_des_galeries = {
@@ -92,10 +91,20 @@ return {
 		accent = "detail",
 		roles = {
 			detail = { rgb = { 156, 40, 72 }, materiau = "Leather" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Sandstone" },
 			second = { rgb = { 110, 84, 112 }, materiau = "Leather" },
 			corps = { rgb = { 52, 38, 50 }, materiau = "Basalt" },
 			sombre = { rgb = { 76, 58, 72 }, materiau = "Fabric" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+		},
+	},
+	yack_blanc = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "ivoire",
+		roles = {
+			corps = { rgb = { 245, 245, 250 }, materiau = "Plaster" },
+			second = { rgb = { 190, 220, 255 }, materiau = "Leather" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},

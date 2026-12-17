@@ -95,7 +95,6 @@ local apparences: { [string]: Apparence } = {
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
 			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
 			["or"] = { rgb = { 210, 170, 76 }, materiau = "Sandstone" },
-			sombre = { rgb = { 34, 28, 30 }, materiau = "Basalt" },
 		},
 	},
 	souvenir_du_premier_forgeron = {
@@ -110,6 +109,20 @@ local apparences: { [string]: Apparence } = {
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
 			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
 			["or"] = { rgb = { 110, 128, 60 }, materiau = "Sandstone" },
+		},
+	},
+	chevalier_azur = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "detail",
+		roles = {
+			second = { rgb = { 245, 245, 255 }, materiau = "Leather" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			corps = { rgb = { 90, 100, 230 }, materiau = "Plaster" },
+			detail = { rgb = { 255, 200, 60 }, materiau = "Sandstone" },
+			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
+			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
+			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
 		},
 	},
 }

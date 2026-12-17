@@ -42,9 +42,9 @@
    "sombre": {
     "tris": 80,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.56
    }
@@ -93,9 +93,9 @@
    "sombre": {
     "tris": 88,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.95
    },
@@ -153,9 +153,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.16
    },
@@ -204,9 +204,9 @@
    "sombre": {
     "tris": 140,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.84
    },
@@ -264,9 +264,9 @@
    "sombre": {
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.37
    },
@@ -306,9 +306,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 2.92
    },
@@ -350,17 +350,68 @@
    }
   }
  },
+ "Monstre_rainette_perlee": {
+  "id": "rainette_perlee",
+  "region": "rives",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/rives.glb",
+  "tris": 936,
+  "size_studs": {
+   "width": 1.12,
+   "depth": 2.77,
+   "height": 1.8
+  },
+  "parts": {
+   "corps": {
+    "tris": 452,
+    "rgb": [
+     60,
+     170,
+     200
+    ],
+    "area": 15.33
+   },
+   "second": {
+    "tris": 184,
+    "rgb": [
+     255,
+     240,
+     160
+    ],
+    "area": 2.94
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 0.77
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.1
+   }
+  }
+ },
  "Monstre_vieux_crabe_roi": {
   "id": "vieux_crabe_roi",
   "region": "rives",
   "boss": true,
   "silhouette": "carapace",
   "file": "monstres/rives.glb",
-  "tris": 1900,
+  "tris": 1288,
   "size_studs": {
-   "width": 18.66,
-   "depth": 20.66,
-   "height": 8.5
+   "width": 18.84,
+   "depth": 18.02,
+   "height": 9.4
   },
   "parts": {
    "corps": {
@@ -370,7 +421,7 @@
      52,
      44
     ],
-    "area": 309.11
+    "area": 402.65
    },
    "second": {
     "tris": 488,
@@ -379,7 +430,7 @@
      160,
      92
     ],
-    "area": 313.31
+    "area": 408.12
    },
    "ivoire": {
     "tris": 256,
@@ -388,34 +439,25 @@
      224,
      200
     ],
-    "area": 31.72
+    "area": 41.32
    },
    "sombre": {
-    "tris": 280,
+    "tris": 184,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
-    "area": 85.34
+    "area": 19.61
    },
    "detail": {
-    "tris": 240,
+    "tris": 40,
     "rgb": [
      230,
      190,
      70
     ],
-    "area": 16.36
-   },
-   "or": {
-    "tris": 316,
-    "rgb": [
-     226,
-     178,
-     58
-    ],
-    "area": 123.31
+    "area": 4.01
    }
   }
  },
@@ -444,9 +486,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 2.46
    },
@@ -522,9 +564,9 @@
    "sombre": {
     "tris": 140,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 2.73
    },
@@ -582,9 +624,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.07
    },
@@ -624,9 +666,9 @@
    "sombre": {
     "tris": 120,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 6.25
    },
@@ -702,9 +744,9 @@
    "sombre": {
     "tris": 60,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.43
    }
@@ -744,9 +786,9 @@
    "sombre": {
     "tris": 140,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.13
    },
@@ -761,17 +803,77 @@
    }
   }
  },
+ "Monstre_paon_de_cristal": {
+  "id": "paon_de_cristal",
+  "region": "champs_de_sel",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/champs_de_sel.glb",
+  "tris": 658,
+  "size_studs": {
+   "width": 7.51,
+   "depth": 3.58,
+   "height": 3.2
+  },
+  "parts": {
+   "corps": {
+    "tris": 244,
+    "rgb": [
+     200,
+     70,
+     190
+    ],
+    "area": 22.87
+   },
+   "second": {
+    "tris": 98,
+    "rgb": [
+     250,
+     250,
+     255
+    ],
+    "area": 7.33
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.5
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 0.13
+   },
+   "detail": {
+    "tris": 116,
+    "rgb": [
+     255,
+     200,
+     70
+    ],
+    "area": 1.84
+   }
+  }
+ },
  "Monstre_meunier_fendu": {
   "id": "meunier_fendu",
   "region": "champs_de_sel",
   "boss": true,
   "silhouette": "golem",
   "file": "monstres/champs_de_sel.glb",
-  "tris": 1552,
+  "tris": 940,
   "size_studs": {
-   "width": 11.59,
-   "depth": 8.12,
-   "height": 11.0
+   "width": 9.04,
+   "depth": 4.83,
+   "height": 10.4
   },
   "parts": {
    "second": {
@@ -781,7 +883,7 @@
      70,
      50
     ],
-    "area": 136.37
+    "area": 122.86
    },
    "corps": {
     "tris": 204,
@@ -790,16 +892,16 @@
      160,
      132
     ],
-    "area": 136.08
+    "area": 122.59
    },
    "detail": {
-    "tris": 504,
+    "tris": 304,
     "rgb": [
      238,
      160,
      52
     ],
-    "area": 15.24
+    "area": 10.01
    },
    "ivoire": {
     "tris": 8,
@@ -808,25 +910,7 @@
      224,
      200
     ],
-    "area": 21.91
-   },
-   "or": {
-    "tris": 316,
-    "rgb": [
-     226,
-     178,
-     58
-    ],
-    "area": 29.89
-   },
-   "sombre": {
-    "tris": 96,
-    "rgb": [
-     34,
-     28,
-     30
-    ],
-    "area": 27.1
+    "area": 19.74
    }
   }
  },
@@ -864,9 +948,9 @@
    "sombre": {
     "tris": 140,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 3.26
    },
@@ -957,9 +1041,9 @@
    "sombre": {
     "tris": 100,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.85
    },
@@ -1059,9 +1143,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.16
    },
@@ -1127,17 +1211,68 @@
    }
   }
  },
+ "Monstre_mage_des_brumes": {
+  "id": "mage_des_brumes",
+  "region": "sylve_grise",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/sylve_grise.glb",
+  "tris": 1108,
+  "size_studs": {
+   "width": 3.35,
+   "depth": 2.03,
+   "height": 5.0
+  },
+  "parts": {
+   "second": {
+    "tris": 232,
+    "rgb": [
+     150,
+     190,
+     240
+    ],
+    "area": 17.79
+   },
+   "sombre": {
+    "tris": 120,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 5.36
+   },
+   "corps": {
+    "tris": 436,
+    "rgb": [
+     120,
+     100,
+     200
+    ],
+    "area": 44.38
+   },
+   "detail": {
+    "tris": 320,
+    "rgb": [
+     255,
+     180,
+     90
+    ],
+    "area": 0.6
+   }
+  }
+ },
  "Monstre_cerf_blanc_des_brumes": {
   "id": "cerf_blanc_des_brumes",
   "region": "sylve_grise",
   "boss": true,
   "silhouette": "bete",
   "file": "monstres/sylve_grise.glb",
-  "tris": 2120,
+  "tris": 1508,
   "size_studs": {
-   "width": 10.16,
-   "depth": 10.05,
-   "height": 12.0
+   "width": 7.88,
+   "depth": 7.1,
+   "height": 10.1
   },
   "parts": {
    "corps": {
@@ -1147,7 +1282,7 @@
      232,
      228
     ],
-    "area": 117.91
+    "area": 84.77
    },
    "second": {
     "tris": 448,
@@ -1156,34 +1291,34 @@
      196,
      196
     ],
-    "area": 48.59
+    "area": 34.93
    },
    "sombre": {
-    "tris": 196,
+    "tris": 100,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
-    "area": 27.02
+    "area": 4.44
    },
    "detail": {
-    "tris": 520,
+    "tris": 320,
     "rgb": [
      140,
      240,
      230
     ],
-    "area": 8.38
+    "area": 3.77
    },
    "or": {
-    "tris": 508,
+    "tris": 192,
     "rgb": [
      226,
      178,
      58
     ],
-    "area": 39.61
+    "area": 12.44
    }
   }
  },
@@ -1230,9 +1365,9 @@
    "sombre": {
     "tris": 52,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.26
    }
@@ -1263,9 +1398,9 @@
    "sombre": {
     "tris": 232,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 10.41
    },
@@ -1332,9 +1467,9 @@
    "sombre": {
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.15
    }
@@ -1383,9 +1518,9 @@
    "sombre": {
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.36
    },
@@ -1443,9 +1578,9 @@
    "sombre": {
     "tris": 80,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.4
    }
@@ -1494,9 +1629,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.1
    },
@@ -1511,17 +1646,77 @@
    }
   }
  },
+ "Monstre_heron_pale": {
+  "id": "heron_pale",
+  "region": "brume_noire",
+  "boss": false,
+  "silhouette": "volant",
+  "file": "monstres/brume_noire.glb",
+  "tris": 620,
+  "size_studs": {
+   "width": 10.82,
+   "depth": 3.78,
+   "height": 4.4
+  },
+  "parts": {
+   "corps": {
+    "tris": 248,
+    "rgb": [
+     235,
+     240,
+     250
+    ],
+    "area": 48.88
+   },
+   "second": {
+    "tris": 92,
+    "rgb": [
+     130,
+     180,
+     230
+    ],
+    "area": 12.35
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 1.03
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 0.26
+   },
+   "detail": {
+    "tris": 80,
+    "rgb": [
+     250,
+     170,
+     60
+    ],
+    "area": 2.55
+   }
+  }
+ },
  "Monstre_mere_des_noyes": {
   "id": "mere_des_noyes",
   "region": "brume_noire",
   "boss": true,
   "silhouette": "spectre",
   "file": "monstres/brume_noire.glb",
-  "tris": 1974,
+  "tris": 1362,
   "size_studs": {
-   "width": 15.35,
-   "depth": 12.79,
-   "height": 12.0
+   "width": 10.04,
+   "depth": 9.65,
+   "height": 9.7
   },
   "parts": {
    "corps": {
@@ -1531,7 +1726,7 @@
      104,
      100
     ],
-    "area": 194.94
+    "area": 158.93
    },
    "second": {
     "tris": 362,
@@ -1540,25 +1735,25 @@
      52,
      56
     ],
-    "area": 134.97
+    "area": 110.03
    },
    "sombre": {
-    "tris": 176,
+    "tris": 80,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
-    "area": 69.37
+    "area": 17.76
    },
    "detail": {
-    "tris": 620,
+    "tris": 420,
     "rgb": [
      170,
      245,
      205
     ],
-    "area": 25.56
+    "area": 15.0
    },
    "metal": {
     "tris": 208,
@@ -1567,16 +1762,7 @@
      154,
      162
     ],
-    "area": 20.31
-   },
-   "or": {
-    "tris": 316,
-    "rgb": [
-     226,
-     178,
-     58
-    ],
-    "area": 50.95
+    "area": 16.56
    }
   }
  },
@@ -1605,9 +1791,9 @@
    "sombre": {
     "tris": 80,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.57
    },
@@ -1743,9 +1929,9 @@
    "sombre": {
     "tris": 216,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 6.48
    },
@@ -1794,9 +1980,9 @@
    "sombre": {
     "tris": 424,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 3.61
    },
@@ -1854,9 +2040,9 @@
    "sombre": {
     "tris": 156,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 4.08
    },
@@ -1914,9 +2100,9 @@
    "sombre": {
     "tris": 88,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.05
    },
@@ -1931,17 +2117,68 @@
    }
   }
  },
+ "Monstre_yack_blanc": {
+  "id": "yack_blanc",
+  "region": "col_noir",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/col_noir.glb",
+  "tris": 1316,
+  "size_studs": {
+   "width": 2.6,
+   "depth": 6.44,
+   "height": 4.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 448,
+    "rgb": [
+     245,
+     245,
+     250
+    ],
+    "area": 81.51
+   },
+   "second": {
+    "tris": 448,
+    "rgb": [
+     190,
+     220,
+     255
+    ],
+    "area": 31.44
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 4.13
+   },
+   "ivoire": {
+    "tris": 280,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 7.89
+   }
+  }
+ },
  "Monstre_contremaitre_de_fer": {
   "id": "contremaitre_de_fer",
   "region": "col_noir",
   "boss": true,
   "silhouette": "golem",
   "file": "monstres/col_noir.glb",
-  "tris": 1608,
+  "tris": 996,
   "size_studs": {
-   "width": 14.48,
-   "depth": 9.79,
-   "height": 12.5
+   "width": 11.62,
+   "depth": 5.66,
+   "height": 11.5
   },
   "parts": {
    "second": {
@@ -1951,7 +2188,7 @@
      92,
      56
     ],
-    "area": 190.77
+    "area": 162.86
    },
    "corps": {
     "tris": 196,
@@ -1960,16 +2197,16 @@
      94,
      102
     ],
-    "area": 178.31
+    "area": 152.23
    },
    "detail": {
-    "tris": 632,
+    "tris": 432,
     "rgb": [
      255,
      150,
      40
     ],
-    "area": 40.19
+    "area": 28.8
    },
    "bois": {
     "tris": 20,
@@ -1978,7 +2215,7 @@
      74,
      48
     ],
-    "area": 10.09
+    "area": 8.61
    },
    "metal": {
     "tris": 72,
@@ -1987,25 +2224,16 @@
      154,
      162
     ],
-    "area": 43.54
+    "area": 37.17
    },
    "or": {
-    "tris": 340,
+    "tris": 24,
     "rgb": [
      226,
      178,
      58
     ],
-    "area": 67.0
-   },
-   "sombre": {
-    "tris": 96,
-    "rgb": [
-     34,
-     28,
-     30
-    ],
-    "area": 42.33
+    "area": 17.35
    }
   }
  },
@@ -2015,11 +2243,11 @@
   "boss": true,
   "silhouette": "volant",
   "file": "monstres/col_noir.glb",
-  "tris": 1360,
+  "tris": 748,
   "size_studs": {
-   "width": 14.77,
-   "depth": 11.27,
-   "height": 9.5
+   "width": 13.36,
+   "depth": 6.09,
+   "height": 7.6
   },
   "parts": {
    "corps": {
@@ -2029,7 +2257,7 @@
      38,
      50
     ],
-    "area": 70.62
+    "area": 59.89
    },
    "second": {
     "tris": 120,
@@ -2038,25 +2266,25 @@
      70,
      80
     ],
-    "area": 86.65
+    "area": 73.48
    },
    "detail": {
-    "tris": 360,
+    "tris": 160,
     "rgb": [
      255,
      90,
      50
     ],
-    "area": 8.99
+    "area": 1.99
    },
    "sombre": {
-    "tris": 312,
+    "tris": 216,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
-    "area": 91.5
+    "area": 40.42
    },
    "ivoire": {
     "tris": 88,
@@ -2065,16 +2293,7 @@
      224,
      200
     ],
-    "area": 9.16
-   },
-   "or": {
-    "tris": 316,
-    "rgb": [
-     226,
-     178,
-     58
-    ],
-    "area": 47.63
+    "area": 7.77
    }
   }
  },
@@ -2121,9 +2340,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.19
    },
@@ -2163,9 +2382,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 3.39
    },
@@ -2241,9 +2460,9 @@
    "sombre": {
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.07
    },
@@ -2292,9 +2511,9 @@
    "sombre": {
     "tris": 100,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.96
    },
@@ -2352,9 +2571,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.12
    },
@@ -2403,9 +2622,9 @@
    "sombre": {
     "tris": 80,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 5.41
    },
@@ -2420,17 +2639,68 @@
    }
   }
  },
+ "Monstre_renard_flamboyant": {
+  "id": "renard_flamboyant",
+  "region": "sablerune",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/sablerune.glb",
+  "tris": 1176,
+  "size_studs": {
+   "width": 1.56,
+   "depth": 5.11,
+   "height": 2.6
+  },
+  "parts": {
+   "corps": {
+    "tris": 532,
+    "rgb": [
+     235,
+     70,
+     60
+    ],
+    "area": 32.91
+   },
+   "second": {
+    "tris": 264,
+    "rgb": [
+     255,
+     235,
+     200
+    ],
+    "area": 6.44
+   },
+   "sombre": {
+    "tris": 100,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 1.43
+   },
+   "detail": {
+    "tris": 280,
+    "rgb": [
+     255,
+     200,
+     60
+    ],
+    "area": 2.15
+   }
+  }
+ },
  "Monstre_archiviste_desseche": {
   "id": "archiviste_desseche",
   "region": "sablerune",
   "boss": true,
   "silhouette": "humanoide",
   "file": "monstres/sablerune.glb",
-  "tris": 2672,
+  "tris": 2060,
   "size_studs": {
-   "width": 15.51,
-   "depth": 10.01,
-   "height": 11.0
+   "width": 10.01,
+   "depth": 5.2,
+   "height": 10.1
   },
   "parts": {
    "second": {
@@ -2440,16 +2710,16 @@
      62,
      96
     ],
-    "area": 165.84
+    "area": 161.5
    },
    "sombre": {
-    "tris": 216,
+    "tris": 120,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
-    "area": 70.87
+    "area": 21.71
    },
    "corps": {
     "tris": 436,
@@ -2458,25 +2728,25 @@
      190,
      150
     ],
-    "area": 184.73
+    "area": 179.9
    },
    "detail": {
-    "tris": 660,
+    "tris": 460,
     "rgb": [
      100,
      230,
      235
     ],
-    "area": 17.92
+    "area": 10.36
    },
    "or": {
-    "tris": 400,
+    "tris": 84,
     "rgb": [
      226,
      178,
      58
     ],
-    "area": 65.09
+    "area": 13.33
    },
    "ivoire": {
     "tris": 638,
@@ -2485,7 +2755,7 @@
      224,
      200
     ],
-    "area": 62.61
+    "area": 60.97
    },
    "bois": {
     "tris": 36,
@@ -2494,7 +2764,7 @@
      74,
      48
     ],
-    "area": 23.83
+    "area": 23.2
    }
   }
  },
@@ -2532,9 +2802,9 @@
    "sombre": {
     "tris": 140,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 3.41
    },
@@ -2583,9 +2853,9 @@
    "sombre": {
     "tris": 12,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.36
    },
@@ -2634,9 +2904,9 @@
    "sombre": {
     "tris": 120,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 6.72
    },
@@ -2721,9 +2991,9 @@
    "sombre": {
     "tris": 60,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.48
    }
@@ -2772,9 +3042,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.2
    },
@@ -2832,9 +3102,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.22
    },
@@ -2849,17 +3119,68 @@
    }
   }
  },
+ "Monstre_lion_de_cristal": {
+  "id": "lion_de_cristal",
+  "region": "couronne_blanche",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/couronne_blanche.glb",
+  "tris": 1444,
+  "size_studs": {
+   "width": 2.14,
+   "depth": 5.31,
+   "height": 4.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 448,
+    "rgb": [
+     170,
+     110,
+     230
+    ],
+    "area": 55.35
+   },
+   "second": {
+    "tris": 448,
+    "rgb": [
+     250,
+     245,
+     255
+    ],
+    "area": 21.35
+   },
+   "sombre": {
+    "tris": 100,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 2.72
+   },
+   "detail": {
+    "tris": 448,
+    "rgb": [
+     120,
+     220,
+     255
+    ],
+    "area": 8.4
+   }
+  }
+ },
  "Monstre_gardien_du_col_glace": {
   "id": "gardien_du_col_glace",
   "region": "couronne_blanche",
   "boss": true,
   "silhouette": "golem",
   "file": "monstres/couronne_blanche.glb",
-  "tris": 1524,
+  "tris": 912,
   "size_studs": {
-   "width": 14.05,
-   "depth": 9.42,
-   "height": 13.0
+   "width": 11.7,
+   "depth": 6.8,
+   "height": 12.6
   },
   "parts": {
    "second": {
@@ -2869,7 +3190,7 @@
      100,
      136
     ],
-    "area": 151.4
+    "area": 143.37
    },
    "corps": {
     "tris": 196,
@@ -2878,34 +3199,25 @@
      200,
      228
     ],
-    "area": 167.93
+    "area": 159.03
    },
    "detail": {
-    "tris": 692,
+    "tris": 492,
     "rgb": [
      210,
      250,
      255
     ],
-    "area": 118.67
+    "area": 106.63
    },
    "or": {
-    "tris": 372,
+    "tris": 56,
     "rgb": [
      226,
      178,
      58
     ],
-    "area": 76.4
-   },
-   "sombre": {
-    "tris": 96,
-    "rgb": [
-     34,
-     28,
-     30
-    ],
-    "area": 39.86
+    "area": 30.72
    }
   }
  },
@@ -2943,9 +3255,9 @@
    "sombre": {
     "tris": 172,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 4.68
    },
@@ -3027,9 +3339,9 @@
    "sombre": {
     "tris": 40,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 3.81
    },
@@ -3114,9 +3426,9 @@
    "sombre": {
     "tris": 88,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.53
    },
@@ -3174,9 +3486,9 @@
    "sombre": {
     "tris": 104,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 1.95
    }
@@ -3225,9 +3537,9 @@
    "sombre": {
     "tris": 60,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.61
    },
@@ -3242,17 +3554,68 @@
    }
   }
  },
+ "Monstre_loup_rose": {
+  "id": "loup_rose",
+  "region": "cendres_vives",
+  "boss": false,
+  "silhouette": "bete",
+  "file": "monstres/cendres_vives.glb",
+  "tris": 1096,
+  "size_studs": {
+   "width": 1.86,
+   "depth": 6.13,
+   "height": 3.0
+  },
+  "parts": {
+   "corps": {
+    "tris": 532,
+    "rgb": [
+     250,
+     170,
+     200
+    ],
+    "area": 47.29
+   },
+   "second": {
+    "tris": 264,
+    "rgb": [
+     255,
+     245,
+     250
+    ],
+    "area": 9.25
+   },
+   "sombre": {
+    "tris": 140,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 2.13
+   },
+   "ivoire": {
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ],
+    "area": 0.27
+   }
+  }
+ },
  "Monstre_cendrier_premier": {
   "id": "cendrier_premier",
   "region": "cendres_vives",
   "boss": true,
   "silhouette": "golem",
   "file": "monstres/cendres_vives.glb",
-  "tris": 1568,
+  "tris": 956,
   "size_studs": {
-   "width": 17.55,
-   "depth": 11.86,
-   "height": 14.0
+   "width": 12.58,
+   "depth": 5.15,
+   "height": 11.5
   },
   "parts": {
    "second": {
@@ -3262,7 +3625,7 @@
      92,
      24
     ],
-    "area": 147.21
+    "area": 100.26
    },
    "corps": {
     "tris": 196,
@@ -3271,16 +3634,16 @@
      36,
      38
     ],
-    "area": 261.96
+    "area": 178.41
    },
    "detail": {
-    "tris": 728,
+    "tris": 528,
     "rgb": [
      255,
      208,
      70
     ],
-    "area": 127.15
+    "area": 80.14
    },
    "bois": {
     "tris": 20,
@@ -3289,7 +3652,7 @@
      74,
      48
     ],
-    "area": 14.82
+    "area": 10.09
    },
    "metal": {
     "tris": 12,
@@ -3298,25 +3661,16 @@
      154,
      162
     ],
-    "area": 47.47
+    "area": 32.33
    },
    "or": {
-    "tris": 396,
+    "tris": 80,
     "rgb": [
      226,
      178,
      58
     ],
-    "area": 94.46
-   },
-   "sombre": {
-    "tris": 96,
-    "rgb": [
-     34,
-     28,
-     30
-    ],
-    "area": 62.18
+    "area": 17.63
    }
   }
  },
@@ -3326,11 +3680,11 @@
   "boss": true,
   "silhouette": "serpent",
   "file": "monstres/cendres_vives.glb",
-  "tris": 2160,
+  "tris": 1548,
   "size_studs": {
-   "width": 18.61,
-   "depth": 17.31,
-   "height": 12.0
+   "width": 8.69,
+   "depth": 15.64,
+   "height": 10.8
   },
   "parts": {
    "corps": {
@@ -3340,7 +3694,7 @@
      36,
      32
     ],
-    "area": 577.47
+    "area": 471.57
    },
    "second": {
     "tris": 120,
@@ -3349,25 +3703,25 @@
      130,
      36
     ],
-    "area": 109.97
+    "area": 89.8
    },
    "detail": {
-    "tris": 512,
+    "tris": 312,
     "rgb": [
      255,
      220,
      100
     ],
-    "area": 51.86
+    "area": 33.74
    },
    "sombre": {
-    "tris": 116,
+    "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
-    "area": 73.9
+    "area": 3.26
    },
    "ivoire": {
     "tris": 200,
@@ -3376,16 +3730,7 @@
      224,
      200
     ],
-    "area": 34.75
-   },
-   "or": {
-    "tris": 316,
-    "rgb": [
-     226,
-     178,
-     58
-    ],
-    "area": 74.85
+    "area": 28.37
    }
   }
  },
@@ -3492,9 +3837,9 @@
    "sombre": {
     "tris": 80,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 5.5
    },
@@ -3570,9 +3915,9 @@
    "sombre": {
     "tris": 216,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 13.55
    },
@@ -3621,9 +3966,9 @@
    "sombre": {
     "tris": 100,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 3.66
    },
@@ -3681,9 +4026,9 @@
    "sombre": {
     "tris": 88,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 2.08
    },
@@ -3741,9 +4086,9 @@
    "sombre": {
     "tris": 60,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
     "area": 0.75
    },
@@ -3758,17 +4103,95 @@
    }
   }
  },
+ "Monstre_chevalier_azur": {
+  "id": "chevalier_azur",
+  "region": "antique_couronne",
+  "boss": false,
+  "silhouette": "humanoide",
+  "file": "monstres/antique_couronne.glb",
+  "tris": 820,
+  "size_studs": {
+   "width": 3.24,
+   "depth": 1.62,
+   "height": 5.4
+  },
+  "parts": {
+   "second": {
+    "tris": 152,
+    "rgb": [
+     245,
+     245,
+     255
+    ],
+    "area": 12.44
+   },
+   "sombre": {
+    "tris": 40,
+    "rgb": [
+     72,
+     56,
+     96
+    ],
+    "area": 2.12
+   },
+   "corps": {
+    "tris": 416,
+    "rgb": [
+     90,
+     100,
+     230
+    ],
+    "area": 26.63
+   },
+   "detail": {
+    "tris": 160,
+    "rgb": [
+     255,
+     200,
+     60
+    ],
+    "area": 0.3
+   },
+   "bois": {
+    "tris": 20,
+    "rgb": [
+     104,
+     74,
+     48
+    ],
+    "area": 2.35
+   },
+   "metal": {
+    "tris": 12,
+    "rgb": [
+     150,
+     154,
+     162
+    ],
+    "area": 0.94
+   },
+   "or": {
+    "tris": 20,
+    "rgb": [
+     226,
+     178,
+     58
+    ],
+    "area": 0.36
+   }
+  }
+ },
  "Monstre_statue_veilleuse": {
   "id": "statue_veilleuse",
   "region": "antique_couronne",
   "boss": true,
   "silhouette": "golem",
   "file": "monstres/antique_couronne.glb",
-  "tris": 1512,
+  "tris": 900,
   "size_studs": {
-   "width": 19.64,
-   "depth": 10.55,
-   "height": 15.0
+   "width": 16.5,
+   "depth": 4.97,
+   "height": 12.6
   },
   "parts": {
    "second": {
@@ -3778,7 +4201,7 @@
      160,
      70
     ],
-    "area": 244.46
+    "area": 172.49
    },
    "corps": {
     "tris": 212,
@@ -3787,16 +4210,16 @@
      198,
      180
     ],
-    "area": 247.04
+    "area": 174.31
    },
    "detail": {
-    "tris": 500,
+    "tris": 300,
     "rgb": [
      150,
      220,
      255
     ],
-    "area": 19.5
+    "area": 8.38
    },
    "bois": {
     "tris": 20,
@@ -3805,7 +4228,7 @@
      74,
      48
     ],
-    "area": 18.66
+    "area": 13.16
    },
    "metal": {
     "tris": 12,
@@ -3814,25 +4237,16 @@
      154,
      162
     ],
-    "area": 7.4
+    "area": 5.22
    },
    "or": {
-    "tris": 480,
+    "tris": 164,
     "rgb": [
      226,
      178,
      58
     ],
-    "area": 93.38
-   },
-   "sombre": {
-    "tris": 96,
-    "rgb": [
-     34,
-     28,
-     30
-    ],
-    "area": 50.02
+    "area": 26.96
    }
   }
  },
@@ -3842,11 +4256,11 @@
   "boss": true,
   "silhouette": "spectre",
   "file": "monstres/antique_couronne.glb",
-  "tris": 1926,
+  "tris": 1314,
   "size_studs": {
-   "width": 16.63,
-   "depth": 12.86,
-   "height": 13.0
+   "width": 10.15,
+   "depth": 8.24,
+   "height": 9.7
   },
   "parts": {
    "corps": {
@@ -3856,7 +4270,7 @@
      60,
      110
     ],
-    "area": 228.78
+    "area": 158.93
    },
    "second": {
     "tris": 82,
@@ -3865,25 +4279,25 @@
      170,
      76
     ],
-    "area": 26.68
+    "area": 18.53
    },
    "sombre": {
-    "tris": 176,
+    "tris": 80,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ],
-    "area": 81.42
+    "area": 17.76
    },
    "detail": {
-    "tris": 644,
+    "tris": 444,
     "rgb": [
      255,
      236,
      170
     ],
-    "area": 40.29
+    "area": 22.14
    },
    "bois": {
     "tris": 20,
@@ -3892,7 +4306,7 @@
      74,
      48
     ],
-    "area": 10.31
+    "area": 7.16
    },
    "metal": {
     "tris": 12,
@@ -3901,16 +4315,16 @@
      154,
      162
     ],
-    "area": 33.02
+    "area": 22.94
    },
    "or": {
-    "tris": 700,
+    "tris": 384,
     "rgb": [
      226,
      178,
      58
     ],
-    "area": 115.49
+    "area": 38.69
    }
   }
  }

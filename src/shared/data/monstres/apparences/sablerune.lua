@@ -85,4 +85,15 @@ return {
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
 		},
 	},
+	renard_flamboyant = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "detail",
+		roles = {
+			corps = { rgb = { 235, 70, 60 }, materiau = "Plaster" },
+			second = { rgb = { 255, 235, 200 }, materiau = "Leather" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			detail = { rgb = { 255, 200, 60 }, materiau = "Sandstone" },
+		},
+	},
 }

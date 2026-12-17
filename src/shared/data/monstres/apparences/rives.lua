@@ -84,7 +84,17 @@ return {
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 			sombre = { rgb = { 52, 36, 34 }, materiau = "Basalt" },
 			detail = { rgb = { 214, 160, 92 }, materiau = "Sandstone" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Metal" },
+		},
+	},
+	rainette_perlee = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "ivoire",
+		roles = {
+			corps = { rgb = { 60, 170, 200 }, materiau = "Plaster" },
+			second = { rgb = { 255, 240, 160 }, materiau = "Leather" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
 }

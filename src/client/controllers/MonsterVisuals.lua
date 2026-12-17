@@ -13,12 +13,26 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Bestiary = require(Shared.data.Bestiary)
 local Catalogue = require(Shared.data.monstres.catalogue)
 local Performance = require(Shared.data.monstres.performance)
 local Types = require(Shared.data.monstres.types)
 local Lecteur = require(script.Parent.monstres.Lecteur)
+local MonsterBuilder = require(script.Parent.monstres.MonsterBuilder)
 local ModelAnimator = require(script.Parent.ModelAnimator)
-local Templates = ReplicatedStorage:WaitForChild("MonsterVisuals")
+-- Dossier des modèles importés (peut manquer tant que rien n'est importé dans Studio).
+local Templates: Instance = ReplicatedStorage:FindFirstChild("MonsterVisuals")
+	or Instance.new("Folder")
+
+-- Espèces du bestiaire par identifiant (pour construire un modèle en Parts à défaut d'import).
+local Species: { [string]: MonsterBuilder.Spec } = {}
+for _, zone in Bestiary.zones do
+	for _, list in { zone.species :: any, zone.bosses :: any } do
+		for _, entry in list do
+			Species[entry.id] = entry :: any
+		end
+	end
+end
 
 local MonsterVisuals = {}
 
@@ -103,15 +117,27 @@ local function create(anchor: BasePart)
 	-- Boss : variante agrandie d'une espèce normale (même modèle, plus grand, teinte plus chaude).
 	local variant = anchor:GetAttribute("VariantOf")
 	local scale = anchor:GetAttribute("VariantScale")
-	local source = if type(variant) == "string" and Templates:FindFirstChild(variant)
+	local source = if type(variant) == "string"
+			and (Templates:FindFirstChild(variant) or Species[variant])
 		then variant
 		else species
 	local template = if type(source) == "string" then Templates:FindFirstChild(source) else nil
-	if template == nil or not template:IsA("Model") or container == nil then
+	if container == nil or type(source) ~= "string" then
 		skipped[anchor] = true
 		return
 	end
-	local model = template:Clone()
+	local model: Model? = nil
+	if template ~= nil and template:IsA("Model") then
+		model = template:Clone()
+	else
+		-- Pas de modèle importé : on le construit en Parts d'après le bestiaire (style des vidéos de référence).
+		local entry = Species[source]
+		model = if entry then MonsterBuilder.build(entry) else nil
+	end
+	if model == nil then
+		skipped[anchor] = true
+		return
+	end
 	restyle(model, source ~= species)
 	if source ~= species and type(scale) == "number" then
 		model:ScaleTo(model:GetScale() * math.clamp(scale, 1.2, 3))

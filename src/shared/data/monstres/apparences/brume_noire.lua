@@ -79,7 +79,18 @@ return {
 			sombre = { rgb = { 34, 28, 30 }, materiau = "Basalt" },
 			detail = { rgb = { 120, 190, 170 }, materiau = "Fabric" },
 			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Sandstone" },
+		},
+	},
+	heron_pale = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "detail",
+		roles = {
+			corps = { rgb = { 235, 240, 250 }, materiau = "Plaster" },
+			second = { rgb = { 130, 180, 230 }, materiau = "Leather" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			detail = { rgb = { 250, 170, 60 }, materiau = "Sandstone" },
 		},
 	},
 }

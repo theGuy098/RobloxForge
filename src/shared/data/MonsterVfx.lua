@@ -353,4 +353,23 @@ return {
 		"foudre",
 		"couronne"
 	),
+	-- Espèces de style « vidéos de référence »
+	["attack_rainette_perlee"] = attaque(MARAIS, { 96, 200, 96 }),
+	["death_rainette_perlee"] = mort(MARAIS, { 96, 200, 96 }),
+	["attack_paon_de_cristal"] = attaque(ANIMAL, { 60, 190, 200 }),
+	["death_paon_de_cristal"] = mort(ANIMAL, { 60, 190, 200 }),
+	["attack_mage_des_brumes"] = attaque(SPECTRE, { 120, 100, 200 }),
+	["death_mage_des_brumes"] = mort(SPECTRE, { 120, 100, 200 }),
+	["attack_heron_pale"] = attaque(ANIMAL, { 235, 240, 250 }),
+	["death_heron_pale"] = mort(ANIMAL, { 235, 240, 250 }),
+	["attack_yack_blanc"] = attaque(ANIMAL, { 245, 245, 250 }),
+	["death_yack_blanc"] = mort(ANIMAL, { 245, 245, 250 }),
+	["attack_renard_flamboyant"] = attaque(ANIMAL, { 255, 150, 60 }),
+	["death_renard_flamboyant"] = mort(ANIMAL, { 255, 150, 60 }),
+	["attack_lion_de_cristal"] = attaque(ANIMAL, { 170, 110, 230 }),
+	["death_lion_de_cristal"] = mort(ANIMAL, { 170, 110, 230 }),
+	["attack_loup_rose"] = attaque(ANIMAL, { 250, 170, 200 }),
+	["death_loup_rose"] = mort(ANIMAL, { 250, 170, 200 }),
+	["attack_chevalier_azur"] = attaque(PIERRE, { 240, 170, 60 }),
+	["death_chevalier_azur"] = mort(PIERRE, { 240, 170, 60 }),
 }

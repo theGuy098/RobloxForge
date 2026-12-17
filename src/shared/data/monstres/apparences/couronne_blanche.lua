@@ -91,7 +91,17 @@ local apparences: { [string]: Apparence } = {
 			corps = { rgb = { 183, 176, 214 }, materiau = "Slate" },
 			detail = { rgb = { 60, 72, 120 }, materiau = "Rock" },
 			["or"] = { rgb = { 222, 172, 80 }, materiau = "Sandstone" },
-			sombre = { rgb = { 40, 44, 58 }, materiau = "Basalt" },
+		},
+	},
+	lion_de_cristal = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "detail",
+		roles = {
+			corps = { rgb = { 170, 110, 230 }, materiau = "Plaster" },
+			second = { rgb = { 250, 245, 255 }, materiau = "Leather" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			detail = { rgb = { 120, 220, 255 }, materiau = "Sandstone" },
 		},
 	},
 }

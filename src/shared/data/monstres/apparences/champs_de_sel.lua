@@ -82,8 +82,18 @@ return {
 			corps = { rgb = { 176, 160, 132 }, materiau = "Plaster" },
 			detail = { rgb = { 86, 62, 42 }, materiau = "Wood" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
-			["or"] = { rgb = { 226, 178, 58 }, materiau = "Sandstone" },
-			sombre = { rgb = { 34, 28, 30 }, materiau = "Basalt" },
+		},
+	},
+	paon_de_cristal = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "detail",
+		roles = {
+			corps = { rgb = { 200, 70, 190 }, materiau = "Plaster" },
+			second = { rgb = { 250, 250, 255 }, materiau = "Leather" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			detail = { rgb = { 255, 200, 70 }, materiau = "Sandstone" },
 		},
 	},
 }

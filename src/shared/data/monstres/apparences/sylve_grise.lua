@@ -80,4 +80,15 @@ return {
 			["or"] = { rgb = { 226, 178, 58 }, materiau = "Sandstone" },
 		},
 	},
+	mage_des_brumes = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "detail",
+		roles = {
+			second = { rgb = { 150, 190, 240 }, materiau = "Leather" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			corps = { rgb = { 120, 100, 200 }, materiau = "Plaster" },
+			detail = { rgb = { 255, 180, 90 }, materiau = "Sandstone" },
+		},
+	},
 }

@@ -228,9 +228,9 @@
     ],
     "tris": 78,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_rat_des_cales__Machoire__second": {
@@ -258,9 +258,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_rat_des_cales__Queue1__second": {
@@ -333,9 +333,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_rat_des_cales__HancheArG__corps": {
@@ -378,9 +378,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_rat_des_cales__EpauleAvD__corps": {
@@ -423,9 +423,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_rat_des_cales__HancheArD__corps": {
@@ -468,9 +468,470 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
+    ]
+   }
+  }
+ },
+ "Monstre_rainette_perlee": {
+  "id": "rainette_perlee",
+  "region": "rives",
+  "boss": false,
+  "file": "rigs/quadrupedes.glb",
+  "height": 1.8,
+  "pivots": {
+   "Racine": [
+    0,
+    0,
+    0
+   ],
+   "Bassin": [
+    0.0,
+    0.918,
+    0.957
+   ],
+   "Colonne": [
+    0.0,
+    0.637,
+    1.043
+   ],
+   "Poitrine": [
+    0.0,
+    0.162,
+    1.054
+   ],
+   "Cou": [
+    0.0,
+    -0.313,
+    1.087
+   ],
+   "Tete": [
+    0.0,
+    -0.518,
+    1.184
+   ],
+   "Machoire": [
+    0.0,
+    -0.897,
+    1.141
+   ],
+   "Queue1": [
+    0.0,
+    1.156,
+    1.065
+   ],
+   "Queue2": [
+    0.0,
+    1.264,
+    1.184
+   ],
+   "EpauleAvG": [
+    0.302,
+    -0.227,
+    0.914
+   ],
+   "CoudeAvG": [
+    0.356,
+    -0.248,
+    0.454
+   ],
+   "PatteAvG": [
+    0.356,
+    -0.27,
+    0.093
+   ],
+   "HancheArG": [
+    0.302,
+    0.918,
+    0.914
+   ],
+   "GenouArG": [
+    0.356,
+    1.026,
+    0.454
+   ],
+   "PatteArG": [
+    0.356,
+    0.875,
+    0.093
+   ],
+   "EpauleAvD": [
+    -0.302,
+    -0.227,
+    0.914
+   ],
+   "CoudeAvD": [
+    -0.356,
+    -0.248,
+    0.454
+   ],
+   "PatteAvD": [
+    -0.356,
+    -0.27,
+    0.093
+   ],
+   "HancheArD": [
+    -0.302,
+    0.918,
+    0.914
+   ],
+   "GenouArD": [
+    -0.356,
+    1.026,
+    0.454
+   ],
+   "PatteArD": [
+    -0.356,
+    0.875,
+    0.093
+   ]
+  },
+  "parts": {
+   "Monstre_rainette_perlee__Colonne__corps": {
+    "art": "Colonne",
+    "role": "corps",
+    "center": [
+     0.0,
+     0.378,
+     1.0
+    ],
+    "tris": 80,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__Colonne__second": {
+    "art": "Colonne",
+    "role": "second",
+    "center": [
+     0.0,
+     0.357,
+     0.806
+    ],
+    "tris": 80,
+    "rgb": [
+     255,
+     240,
+     160
+    ]
+   },
+   "Monstre_rainette_perlee__Poitrine__corps": {
+    "art": "Poitrine",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.097,
+     1.054
+    ],
+    "tris": 80,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__Cou__corps": {
+    "art": "Cou",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.486,
+     1.124
+    ],
+    "tris": 28,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__Tete__corps": {
+    "art": "Tete",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.702,
+     1.373
+    ],
+    "tris": 84,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__Tete__ivoire": {
+    "art": "Tete",
+    "role": "ivoire",
+    "center": [
+     0.0,
+     -1.015,
+     1.357
+    ],
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__Tete__second": {
+    "art": "Tete",
+    "role": "second",
+    "center": [
+     -0.0,
+     -0.992,
+     1.419
+    ],
+    "tris": 94,
+    "rgb": [
+     255,
+     240,
+     160
+    ]
+   },
+   "Monstre_rainette_perlee__Tete__sombre": {
+    "art": "Tete",
+    "role": "sombre",
+    "center": [
+     0.0,
+     -1.111,
+     1.271
+    ],
+    "tris": 78,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_rainette_perlee__Machoire__second": {
+    "art": "Machoire",
+    "role": "second",
+    "center": [
+     -0.002,
+     -1.08,
+     1.085
+    ],
+    "tris": 50,
+    "rgb": [
+     255,
+     240,
+     160
+    ]
+   },
+   "Monstre_rainette_perlee__Machoire__sombre": {
+    "art": "Machoire",
+    "role": "sombre",
+    "center": [
+     -0.002,
+     -1.08,
+     1.141
+    ],
+    "tris": 18,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_rainette_perlee__Queue1__corps": {
+    "art": "Queue1",
+    "role": "corps",
+    "center": [
+     0.0,
+     1.235,
+     1.157
+    ],
+    "tris": 20,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__EpauleAvG__corps": {
+    "art": "EpauleAvG",
+    "role": "corps",
+    "center": [
+     0.302,
+     -0.227,
+     0.69
+    ],
+    "tris": 20,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__CoudeAvG__corps": {
+    "art": "CoudeAvG",
+    "role": "corps",
+    "center": [
+     0.356,
+     -0.248,
+     0.352
+    ],
+    "tris": 40,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__PatteAvG__sombre": {
+    "art": "PatteAvG",
+    "role": "sombre",
+    "center": [
+     0.356,
+     -0.346,
+     0.082
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_rainette_perlee__HancheArG__corps": {
+    "art": "HancheArG",
+    "role": "corps",
+    "center": [
+     0.302,
+     0.924,
+     0.696
+    ],
+    "tris": 20,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__GenouArG__corps": {
+    "art": "GenouArG",
+    "role": "corps",
+    "center": [
+     0.356,
+     0.973,
+     0.335
+    ],
+    "tris": 40,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__PatteArG__sombre": {
+    "art": "PatteArG",
+    "role": "sombre",
+    "center": [
+     0.356,
+     0.799,
+     0.082
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_rainette_perlee__EpauleAvD__corps": {
+    "art": "EpauleAvD",
+    "role": "corps",
+    "center": [
+     -0.302,
+     -0.227,
+     0.69
+    ],
+    "tris": 20,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__CoudeAvD__corps": {
+    "art": "CoudeAvD",
+    "role": "corps",
+    "center": [
+     -0.356,
+     -0.248,
+     0.352
+    ],
+    "tris": 40,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__PatteAvD__sombre": {
+    "art": "PatteAvD",
+    "role": "sombre",
+    "center": [
+     -0.356,
+     -0.346,
+     0.082
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_rainette_perlee__HancheArD__corps": {
+    "art": "HancheArD",
+    "role": "corps",
+    "center": [
+     -0.302,
+     0.924,
+     0.697
+    ],
+    "tris": 20,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__GenouArD__corps": {
+    "art": "GenouArD",
+    "role": "corps",
+    "center": [
+     -0.356,
+     0.973,
+     0.335
+    ],
+    "tris": 40,
+    "rgb": [
+     60,
+     170,
+     200
+    ]
+   },
+   "Monstre_rainette_perlee__PatteArD__sombre": {
+    "art": "PatteArD",
+    "role": "sombre",
+    "center": [
+     -0.356,
+     0.799,
+     0.082
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
     ]
    }
   }
@@ -734,9 +1195,9 @@
     ],
     "tris": 78,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_gris__Machoire__second": {
@@ -764,9 +1225,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_gris__Queue1__corps": {
@@ -854,9 +1315,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_gris__HancheArG__corps": {
@@ -899,9 +1360,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_gris__EpauleAvD__corps": {
@@ -944,9 +1405,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_gris__HancheArD__corps": {
@@ -989,9 +1450,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    }
   }
@@ -1225,9 +1686,9 @@
     ],
     "tris": 78,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_mulot_meunier__Machoire__ivoire": {
@@ -1270,9 +1731,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_mulot_meunier__Queue1__second": {
@@ -1345,9 +1806,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_mulot_meunier__HancheArG__corps": {
@@ -1390,9 +1851,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_mulot_meunier__EpauleAvD__corps": {
@@ -1435,9 +1896,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_mulot_meunier__HancheArD__corps": {
@@ -1480,9 +1941,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    }
   }
@@ -1746,9 +2207,9 @@
     ],
     "tris": 78,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_sanglier_cuirasse__Machoire__ivoire": {
@@ -1791,9 +2252,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_sanglier_cuirasse__Queue1__corps": {
@@ -1851,9 +2312,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_sanglier_cuirasse__HancheArG__corps": {
@@ -1896,9 +2357,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_sanglier_cuirasse__EpauleAvD__corps": {
@@ -1941,9 +2402,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_sanglier_cuirasse__HancheArD__corps": {
@@ -1986,9 +2447,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    }
   }
@@ -2252,9 +2713,9 @@
     ],
     "tris": 38,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_spectre__Machoire__second": {
@@ -2282,9 +2743,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_spectre__Queue1__corps": {
@@ -2342,9 +2803,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_spectre__HancheArG__corps": {
@@ -2387,9 +2848,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_spectre__EpauleAvD__corps": {
@@ -2432,9 +2893,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_spectre__HancheArD__corps": {
@@ -2477,9 +2938,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    }
   }
@@ -2489,7 +2950,7 @@
   "region": "sylve_grise",
   "boss": true,
   "file": "rigs/quadrupedes.glb",
-  "height": 12.0,
+  "height": 10.1,
   "pivots": {
    "Racine": [
     0,
@@ -2498,158 +2959,113 @@
    ],
    "Bassin": [
     0.0,
-    2.002,
-    3.724
+    2.406,
+    3.083
    ],
    "Colonne": [
     0.0,
-    1.191,
-    3.974
+    1.719,
+    3.294
    ],
    "Poitrine": [
     0.0,
-    -0.181,
-    4.005
+    0.555,
+    3.321
    ],
    "Cou": [
     0.0,
-    -1.553,
-    4.348
+    -0.608,
+    3.612
    ],
    "Tete": [
     0.0,
-    -2.675,
-    6.094
+    -1.56,
+    5.092
    ],
    "Machoire": [
     0.0,
-    -3.611,
-    6.001
+    -2.353,
+    5.013
    ],
    "Queue1": [
     0.0,
-    2.688,
-    4.036
+    2.988,
+    3.347
    ],
    "Queue2": [
     0.0,
-    3.0,
-    4.379
+    3.252,
+    3.638
    ],
    "EpauleAvG": [
-    0.873,
-    -1.303,
-    3.599
+    0.74,
+    -0.397,
+    2.977
    ],
    "CoudeAvG": [
-    1.029,
-    -1.366,
-    1.791
+    0.873,
+    -0.449,
+    1.444
    ],
    "PatteAvG": [
-    1.029,
-    -1.428,
-    0.356
+    0.873,
+    -0.502,
+    0.227
    ],
    "HancheArG": [
-    0.873,
-    2.002,
-    3.599
+    0.74,
+    2.406,
+    2.977
    ],
    "GenouArG": [
-    1.029,
-    2.314,
-    1.791
+    0.873,
+    2.671,
+    1.444
    ],
    "PatteArG": [
-    1.029,
-    1.877,
-    0.356
+    0.873,
+    2.3,
+    0.227
    ],
    "EpauleAvD": [
-    -0.873,
-    -1.303,
-    3.599
+    -0.74,
+    -0.397,
+    2.977
    ],
    "CoudeAvD": [
-    -1.029,
-    -1.366,
-    1.791
+    -0.873,
+    -0.449,
+    1.444
    ],
    "PatteAvD": [
-    -1.029,
-    -1.428,
-    0.356
+    -0.873,
+    -0.502,
+    0.227
    ],
    "HancheArD": [
-    -0.873,
-    2.002,
-    3.599
+    -0.74,
+    2.406,
+    2.977
    ],
    "GenouArD": [
-    -1.029,
-    2.314,
-    1.791
+    -0.873,
+    2.671,
+    1.444
    ],
    "PatteArD": [
-    -1.029,
-    1.877,
-    0.356
+    -0.873,
+    2.3,
+    0.227
    ]
   },
   "parts": {
-   "Monstre_cerf_blanc_des_brumes__Racine__detail": {
-    "art": "Racine",
-    "role": "detail",
-    "center": [
-     -0.101,
-     3.53,
-     2.508
-    ],
-    "tris": 120,
-    "rgb": [
-     140,
-     240,
-     230
-    ]
-   },
-   "Monstre_cerf_blanc_des_brumes__Racine__or": {
-    "art": "Racine",
-    "role": "or",
-    "center": [
-     0.0,
-     3.324,
-     0.263
-    ],
-    "tris": 120,
-    "rgb": [
-     226,
-     178,
-     58
-    ]
-   },
-   "Monstre_cerf_blanc_des_brumes__Racine__sombre": {
-    "art": "Racine",
-    "role": "sombre",
-    "center": [
-     -0.084,
-     3.301,
-     1.293
-    ],
-    "tris": 96,
-    "rgb": [
-     34,
-     28,
-     30
-    ]
-   },
    "Monstre_cerf_blanc_des_brumes__Colonne__corps": {
     "art": "Colonne",
     "role": "corps",
     "center": [
      0.0,
-     0.443,
-     3.849
+     1.084,
+     3.189
     ],
     "tris": 80,
     "rgb": [
@@ -2663,8 +3079,8 @@
     "role": "detail",
     "center": [
      0.0,
-     0.848,
-     4.192
+     1.428,
+     3.479
     ],
     "tris": 80,
     "rgb": [
@@ -2678,8 +3094,8 @@
     "role": "second",
     "center": [
      0.0,
-     0.381,
-     4.358
+     1.031,
+     3.62
     ],
     "tris": 152,
     "rgb": [
@@ -2693,8 +3109,8 @@
     "role": "corps",
     "center": [
      0.0,
-     -0.929,
-     4.005
+     -0.079,
+     3.321
     ],
     "tris": 80,
     "rgb": [
@@ -2708,8 +3124,8 @@
     "role": "detail",
     "center": [
      0.0,
-     -0.555,
-     4.036
+     0.238,
+     3.347
     ],
     "tris": 40,
     "rgb": [
@@ -2723,8 +3139,8 @@
     "role": "second",
     "center": [
      0.001,
-     -0.396,
-     6.079
+     0.373,
+     5.079
     ],
     "tris": 72,
     "rgb": [
@@ -2738,8 +3154,8 @@
     "role": "corps",
     "center": [
      0.0,
-     -1.944,
-     5.112
+     -0.94,
+     4.259
     ],
     "tris": 28,
     "rgb": [
@@ -2753,8 +3169,8 @@
     "role": "second",
     "center": [
      0.001,
-     -1.615,
-     6.643
+     -0.661,
+     5.558
     ],
     "tris": 108,
     "rgb": [
@@ -2768,8 +3184,8 @@
     "role": "corps",
     "center": [
      0.0,
-     -3.049,
-     6.344
+     -1.877,
+     5.304
     ],
     "tris": 80,
     "rgb": [
@@ -2783,10 +3199,10 @@
     "role": "detail",
     "center": [
      0.0,
-     -3.106,
-     9.233
+     -2.147,
+     7.753
     ],
-    "tris": 280,
+    "tris": 200,
     "rgb": [
      140,
      240,
@@ -2798,10 +3214,10 @@
     "role": "or",
     "center": [
      0.0,
-     -2.877,
-     9.226
+     -1.578,
+     7.748
     ],
-    "tris": 388,
+    "tris": 192,
     "rgb": [
      226,
      178,
@@ -2813,8 +3229,8 @@
     "role": "second",
     "center": [
      0.001,
-     -3.525,
-     6.838
+     -2.281,
+     5.724
     ],
     "tris": 106,
     "rgb": [
@@ -2827,24 +3243,24 @@
     "art": "Tete",
     "role": "sombre",
     "center": [
-     -0.005,
-     -4.229,
-     6.209
+     -0.004,
+     -2.878,
+     5.19
     ],
     "tris": 38,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_blanc_des_brumes__Machoire__second": {
     "art": "Machoire",
     "role": "second",
     "center": [
-     -0.005,
-     -4.141,
-     5.838
+     -0.004,
+     -2.803,
+     4.875
     ],
     "tris": 50,
     "rgb": [
@@ -2857,15 +3273,15 @@
     "art": "Machoire",
     "role": "sombre",
     "center": [
-     -0.005,
-     -4.141,
-     6.001
+     -0.004,
+     -2.803,
+     5.013
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_blanc_des_brumes__Queue1__corps": {
@@ -2873,8 +3289,8 @@
     "role": "corps",
     "center": [
      0.0,
-     2.915,
-     4.302
+     3.18,
+     3.573
     ],
     "tris": 20,
     "rgb": [
@@ -2887,9 +3303,9 @@
     "art": "EpauleAvG",
     "role": "corps",
     "center": [
-     0.873,
-     -1.303,
-     2.704
+     0.74,
+     -0.397,
+     2.218
     ],
     "tris": 20,
     "rgb": [
@@ -2902,9 +3318,9 @@
     "art": "CoudeAvG",
     "role": "corps",
     "center": [
-     1.029,
-     -1.366,
-     1.231
+     0.873,
+     -0.449,
+     0.969
     ],
     "tris": 40,
     "rgb": [
@@ -2917,24 +3333,24 @@
     "art": "PatteAvG",
     "role": "sombre",
     "center": [
-     1.029,
-     -1.646,
-     0.325
+     0.873,
+     -0.687,
+     0.201
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_blanc_des_brumes__HancheArG__corps": {
     "art": "HancheArG",
     "role": "corps",
     "center": [
-     0.873,
-     2.062,
-     2.713
+     0.74,
+     2.456,
+     2.226
     ],
     "tris": 20,
     "rgb": [
@@ -2947,9 +3363,9 @@
     "art": "GenouArG",
     "role": "corps",
     "center": [
-     1.029,
-     2.142,
-     1.205
+     0.873,
+     2.525,
+     0.947
     ],
     "tris": 40,
     "rgb": [
@@ -2962,24 +3378,24 @@
     "art": "PatteArG",
     "role": "sombre",
     "center": [
-     1.029,
-     1.659,
-     0.325
+     0.873,
+     2.115,
+     0.201
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_blanc_des_brumes__EpauleAvD__corps": {
     "art": "EpauleAvD",
     "role": "corps",
     "center": [
-     -0.873,
-     -1.303,
-     2.704
+     -0.74,
+     -0.397,
+     2.218
     ],
     "tris": 20,
     "rgb": [
@@ -2992,9 +3408,9 @@
     "art": "CoudeAvD",
     "role": "corps",
     "center": [
-     -1.029,
-     -1.366,
-     1.231
+     -0.873,
+     -0.449,
+     0.969
     ],
     "tris": 40,
     "rgb": [
@@ -3007,24 +3423,24 @@
     "art": "PatteAvD",
     "role": "sombre",
     "center": [
-     -1.029,
-     -1.646,
-     0.325
+     -0.873,
+     -0.687,
+     0.201
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_cerf_blanc_des_brumes__HancheArD__corps": {
     "art": "HancheArD",
     "role": "corps",
     "center": [
-     -0.873,
-     2.062,
-     2.714
+     -0.74,
+     2.457,
+     2.226
     ],
     "tris": 20,
     "rgb": [
@@ -3037,9 +3453,9 @@
     "art": "GenouArD",
     "role": "corps",
     "center": [
-     -1.029,
-     2.142,
-     1.205
+     -0.873,
+     2.525,
+     0.947
     ],
     "tris": 40,
     "rgb": [
@@ -3052,15 +3468,15 @@
     "art": "PatteArD",
     "role": "sombre",
     "center": [
-     -1.029,
-     1.659,
-     0.325
+     -0.873,
+     2.115,
+     0.201
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    }
   }
@@ -3294,9 +3710,9 @@
     ],
     "tris": 78,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_bouquetin_ferreux__Machoire__second": {
@@ -3324,9 +3740,9 @@
     ],
     "tris": 34,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_bouquetin_ferreux__Queue1__corps": {
@@ -3384,9 +3800,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_bouquetin_ferreux__HancheArG__corps": {
@@ -3429,9 +3845,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_bouquetin_ferreux__EpauleAvD__corps": {
@@ -3474,9 +3890,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_bouquetin_ferreux__HancheArD__corps": {
@@ -3519,9 +3935,500 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
+    ]
+   }
+  }
+ },
+ "Monstre_yack_blanc": {
+  "id": "yack_blanc",
+  "region": "col_noir",
+  "boss": false,
+  "file": "rigs/quadrupedes.glb",
+  "height": 4.6,
+  "pivots": {
+   "Racine": [
+    0,
+    0,
+    0
+   ],
+   "Bassin": [
+    0.0,
+    2.132,
+    2.222
+   ],
+   "Colonne": [
+    0.0,
+    1.48,
+    2.423
+   ],
+   "Poitrine": [
+    0.0,
+    0.376,
+    2.448
+   ],
+   "Cou": [
+    0.0,
+    -0.727,
+    2.523
+   ],
+   "Tete": [
+    0.0,
+    -1.204,
+    2.749
+   ],
+   "Machoire": [
+    0.0,
+    -2.082,
+    2.649
+   ],
+   "Queue1": [
+    0.0,
+    2.684,
+    2.473
+   ],
+   "Queue2": [
+    0.0,
+    2.935,
+    2.749
+   ],
+   "EpauleAvG": [
+    0.702,
+    -0.527,
+    2.122
+   ],
+   "CoudeAvG": [
+    0.828,
+    -0.577,
+    1.054
+   ],
+   "PatteAvG": [
+    0.828,
+    -0.627,
+    0.216
+   ],
+   "HancheArG": [
+    0.702,
+    2.132,
+    2.122
+   ],
+   "GenouArG": [
+    0.828,
+    2.383,
+    1.054
+   ],
+   "PatteArG": [
+    0.828,
+    2.032,
+    0.216
+   ],
+   "EpauleAvD": [
+    -0.702,
+    -0.527,
+    2.122
+   ],
+   "CoudeAvD": [
+    -0.828,
+    -0.577,
+    1.054
+   ],
+   "PatteAvD": [
+    -0.828,
+    -0.627,
+    0.216
+   ],
+   "HancheArD": [
+    -0.702,
+    2.132,
+    2.122
+   ],
+   "GenouArD": [
+    -0.828,
+    2.383,
+    1.054
+   ],
+   "PatteArD": [
+    -0.828,
+    2.032,
+    0.216
+   ]
+  },
+  "parts": {
+   "Monstre_yack_blanc__Colonne__corps": {
+    "art": "Colonne",
+    "role": "corps",
+    "center": [
+     0.0,
+     0.878,
+     2.323
+    ],
+    "tris": 80,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__Colonne__second": {
+    "art": "Colonne",
+    "role": "second",
+    "center": [
+     0.0,
+     0.828,
+     2.636
+    ],
+    "tris": 152,
+    "rgb": [
+     190,
+     220,
+     255
+    ]
+   },
+   "Monstre_yack_blanc__Poitrine__corps": {
+    "art": "Poitrine",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.226,
+     2.448
+    ],
+    "tris": 80,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__Poitrine__second": {
+    "art": "Poitrine",
+    "role": "second",
+    "center": [
+     0.001,
+     0.132,
+     3.583
+    ],
+    "tris": 108,
+    "rgb": [
+     190,
+     220,
+     255
+    ]
+   },
+   "Monstre_yack_blanc__Cou__corps": {
+    "art": "Cou",
+    "role": "corps",
+    "center": [
+     0.0,
+     -1.128,
+     2.61
+    ],
+    "tris": 28,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__Cou__second": {
+    "art": "Cou",
+    "role": "second",
+    "center": [
+     0.001,
+     -0.731,
+     3.535
+    ],
+    "tris": 72,
+    "rgb": [
+     190,
+     220,
+     255
+    ]
+   },
+   "Monstre_yack_blanc__Tete__corps": {
+    "art": "Tete",
+    "role": "corps",
+    "center": [
+     0.0,
+     -1.63,
+     2.925
+    ],
+    "tris": 80,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__Tete__ivoire": {
+    "art": "Tete",
+    "role": "ivoire",
+    "center": [
+     0.0,
+     -1.263,
+     3.79
+    ],
+    "tris": 280,
+    "rgb": [
+     232,
+     224,
+     200
+    ]
+   },
+   "Monstre_yack_blanc__Tete__second": {
+    "art": "Tete",
+    "role": "second",
+    "center": [
+     0.001,
+     -2.013,
+     3.323
+    ],
+    "tris": 106,
+    "rgb": [
+     190,
+     220,
+     255
+    ]
+   },
+   "Monstre_yack_blanc__Tete__sombre": {
+    "art": "Tete",
+    "role": "sombre",
+    "center": [
+     0.0,
+     -2.58,
+     2.951
+    ],
+    "tris": 78,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_yack_blanc__Machoire__second": {
+    "art": "Machoire",
+    "role": "second",
+    "center": [
+     -0.004,
+     -2.508,
+     2.518
+    ],
+    "tris": 50,
+    "rgb": [
+     190,
+     220,
+     255
+    ]
+   },
+   "Monstre_yack_blanc__Machoire__sombre": {
+    "art": "Machoire",
+    "role": "sombre",
+    "center": [
+     -0.004,
+     -2.508,
+     2.649
+    ],
+    "tris": 18,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_yack_blanc__Queue1__corps": {
+    "art": "Queue1",
+    "role": "corps",
+    "center": [
+     0.0,
+     2.867,
+     2.687
+    ],
+    "tris": 20,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__EpauleAvG__corps": {
+    "art": "EpauleAvG",
+    "role": "corps",
+    "center": [
+     0.702,
+     -0.527,
+     1.603
+    ],
+    "tris": 20,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__CoudeAvG__corps": {
+    "art": "CoudeAvG",
+    "role": "corps",
+    "center": [
+     0.828,
+     -0.577,
+     0.818
+    ],
+    "tris": 40,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__PatteAvG__sombre": {
+    "art": "PatteAvG",
+    "role": "sombre",
+    "center": [
+     0.828,
+     -0.803,
+     0.191
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_yack_blanc__HancheArG__corps": {
+    "art": "HancheArG",
+    "role": "corps",
+    "center": [
+     0.702,
+     2.145,
+     1.617
+    ],
+    "tris": 20,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__GenouArG__corps": {
+    "art": "GenouArG",
+    "role": "corps",
+    "center": [
+     0.828,
+     2.26,
+     0.777
+    ],
+    "tris": 40,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__PatteArG__sombre": {
+    "art": "PatteArG",
+    "role": "sombre",
+    "center": [
+     0.828,
+     1.856,
+     0.191
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_yack_blanc__EpauleAvD__corps": {
+    "art": "EpauleAvD",
+    "role": "corps",
+    "center": [
+     -0.702,
+     -0.527,
+     1.602
+    ],
+    "tris": 20,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__CoudeAvD__corps": {
+    "art": "CoudeAvD",
+    "role": "corps",
+    "center": [
+     -0.828,
+     -0.577,
+     0.818
+    ],
+    "tris": 40,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__PatteAvD__sombre": {
+    "art": "PatteAvD",
+    "role": "sombre",
+    "center": [
+     -0.828,
+     -0.803,
+     0.191
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_yack_blanc__HancheArD__corps": {
+    "art": "HancheArD",
+    "role": "corps",
+    "center": [
+     -0.702,
+     2.146,
+     1.618
+    ],
+    "tris": 20,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__GenouArD__corps": {
+    "art": "GenouArD",
+    "role": "corps",
+    "center": [
+     -0.828,
+     2.26,
+     0.777
+    ],
+    "tris": 40,
+    "rgb": [
+     245,
+     245,
+     250
+    ]
+   },
+   "Monstre_yack_blanc__PatteArD__sombre": {
+    "art": "PatteArD",
+    "role": "sombre",
+    "center": [
+     -0.828,
+     1.856,
+     0.191
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
     ]
    }
   }
@@ -3785,9 +4692,9 @@
     ],
     "tris": 38,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_chacal_vitreux__Machoire__second": {
@@ -3815,9 +4722,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_chacal_vitreux__Queue1__corps": {
@@ -3905,9 +4812,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_chacal_vitreux__HancheArG__corps": {
@@ -3950,9 +4857,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_chacal_vitreux__EpauleAvD__corps": {
@@ -3995,9 +4902,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_chacal_vitreux__HancheArD__corps": {
@@ -4040,9 +4947,530 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
+    ]
+   }
+  }
+ },
+ "Monstre_renard_flamboyant": {
+  "id": "renard_flamboyant",
+  "region": "sablerune",
+  "boss": false,
+  "file": "rigs/quadrupedes.glb",
+  "height": 2.6,
+  "pivots": {
+   "Racine": [
+    0,
+    0,
+    0
+   ],
+   "Bassin": [
+    0.0,
+    0.649,
+    1.331
+   ],
+   "Colonne": [
+    0.0,
+    0.258,
+    1.451
+   ],
+   "Poitrine": [
+    0.0,
+    -0.402,
+    1.466
+   ],
+   "Cou": [
+    0.0,
+    -1.063,
+    1.511
+   ],
+   "Tete": [
+    0.0,
+    -1.349,
+    1.646
+   ],
+   "Machoire": [
+    0.0,
+    -1.874,
+    1.586
+   ],
+   "Queue1": [
+    0.0,
+    0.979,
+    1.481
+   ],
+   "Queue2": [
+    0.0,
+    1.49,
+    1.706
+   ],
+   "EpauleAvG": [
+    0.421,
+    -0.943,
+    1.271
+   ],
+   "CoudeAvG": [
+    0.496,
+    -0.973,
+    0.631
+   ],
+   "PatteAvG": [
+    0.496,
+    -1.003,
+    0.129
+   ],
+   "HancheArG": [
+    0.421,
+    0.649,
+    1.271
+   ],
+   "GenouArG": [
+    0.496,
+    0.799,
+    0.631
+   ],
+   "PatteArG": [
+    0.496,
+    0.589,
+    0.129
+   ],
+   "EpauleAvD": [
+    -0.421,
+    -0.943,
+    1.271
+   ],
+   "CoudeAvD": [
+    -0.496,
+    -0.973,
+    0.631
+   ],
+   "PatteAvD": [
+    -0.496,
+    -1.003,
+    0.129
+   ],
+   "HancheArD": [
+    -0.421,
+    0.649,
+    1.271
+   ],
+   "GenouArD": [
+    -0.496,
+    0.799,
+    0.631
+   ],
+   "PatteArD": [
+    -0.496,
+    0.589,
+    0.129
+   ]
+  },
+  "parts": {
+   "Monstre_renard_flamboyant__Colonne__corps": {
+    "art": "Colonne",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.102,
+     1.391
+    ],
+    "tris": 80,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Colonne__detail": {
+    "art": "Colonne",
+    "role": "detail",
+    "center": [
+     -0.006,
+     0.323,
+     2.164
+    ],
+    "tris": 80,
+    "rgb": [
+     255,
+     200,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Colonne__second": {
+    "art": "Colonne",
+    "role": "second",
+    "center": [
+     0.0,
+     -0.132,
+     1.12
+    ],
+    "tris": 80,
+    "rgb": [
+     255,
+     235,
+     200
+    ]
+   },
+   "Monstre_renard_flamboyant__Poitrine__corps": {
+    "art": "Poitrine",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.763,
+     1.466
+    ],
+    "tris": 80,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Poitrine__detail": {
+    "art": "Poitrine",
+    "role": "detail",
+    "center": [
+     -0.007,
+     -0.579,
+     2.235
+    ],
+    "tris": 40,
+    "rgb": [
+     255,
+     200,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Cou__corps": {
+    "art": "Cou",
+    "role": "corps",
+    "center": [
+     0.0,
+     -1.303,
+     1.562
+    ],
+    "tris": 28,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Tete__corps": {
+    "art": "Tete",
+    "role": "corps",
+    "center": [
+     0.0,
+     -1.604,
+     1.909
+    ],
+    "tris": 84,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Tete__detail": {
+    "art": "Tete",
+    "role": "detail",
+    "center": [
+     0.0,
+     -2.039,
+     1.886
+    ],
+    "tris": 160,
+    "rgb": [
+     255,
+     200,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Tete__second": {
+    "art": "Tete",
+    "role": "second",
+    "center": [
+     -0.0,
+     -2.007,
+     1.972
+    ],
+    "tris": 94,
+    "rgb": [
+     255,
+     235,
+     200
+    ]
+   },
+   "Monstre_renard_flamboyant__Tete__sombre": {
+    "art": "Tete",
+    "role": "sombre",
+    "center": [
+     -0.002,
+     -2.172,
+     1.687
+    ],
+    "tris": 38,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_renard_flamboyant__Machoire__second": {
+    "art": "Machoire",
+    "role": "second",
+    "center": [
+     -0.002,
+     -2.13,
+     1.508
+    ],
+    "tris": 50,
+    "rgb": [
+     255,
+     235,
+     200
+    ]
+   },
+   "Monstre_renard_flamboyant__Machoire__sombre": {
+    "art": "Machoire",
+    "role": "sombre",
+    "center": [
+     -0.002,
+     -2.13,
+     1.586
+    ],
+    "tris": 18,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_renard_flamboyant__Queue1__corps": {
+    "art": "Queue1",
+    "role": "corps",
+    "center": [
+     0.0,
+     1.306,
+     1.675
+    ],
+    "tris": 20,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Queue2__corps": {
+    "art": "Queue2",
+    "role": "corps",
+    "center": [
+     -0.013,
+     1.865,
+     1.928
+    ],
+    "tris": 80,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__Queue2__second": {
+    "art": "Queue2",
+    "role": "second",
+    "center": [
+     -0.008,
+     2.25,
+     2.11
+    ],
+    "tris": 80,
+    "rgb": [
+     255,
+     235,
+     200
+    ]
+   },
+   "Monstre_renard_flamboyant__EpauleAvG__corps": {
+    "art": "EpauleAvG",
+    "role": "corps",
+    "center": [
+     0.421,
+     -0.943,
+     0.96
+    ],
+    "tris": 20,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__CoudeAvG__corps": {
+    "art": "CoudeAvG",
+    "role": "corps",
+    "center": [
+     0.496,
+     -0.973,
+     0.49
+    ],
+    "tris": 40,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__PatteAvG__sombre": {
+    "art": "PatteAvG",
+    "role": "sombre",
+    "center": [
+     0.496,
+     -1.108,
+     0.114
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_renard_flamboyant__HancheArG__corps": {
+    "art": "HancheArG",
+    "role": "corps",
+    "center": [
+     0.421,
+     0.657,
+     0.968
+    ],
+    "tris": 20,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__GenouArG__corps": {
+    "art": "GenouArG",
+    "role": "corps",
+    "center": [
+     0.496,
+     0.725,
+     0.465
+    ],
+    "tris": 40,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__PatteArG__sombre": {
+    "art": "PatteArG",
+    "role": "sombre",
+    "center": [
+     0.496,
+     0.484,
+     0.114
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_renard_flamboyant__EpauleAvD__corps": {
+    "art": "EpauleAvD",
+    "role": "corps",
+    "center": [
+     -0.421,
+     -0.943,
+     0.959
+    ],
+    "tris": 20,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__CoudeAvD__corps": {
+    "art": "CoudeAvD",
+    "role": "corps",
+    "center": [
+     -0.496,
+     -0.973,
+     0.49
+    ],
+    "tris": 40,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__PatteAvD__sombre": {
+    "art": "PatteAvD",
+    "role": "sombre",
+    "center": [
+     -0.496,
+     -1.108,
+     0.114
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_renard_flamboyant__HancheArD__corps": {
+    "art": "HancheArD",
+    "role": "corps",
+    "center": [
+     -0.421,
+     0.657,
+     0.968
+    ],
+    "tris": 20,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__GenouArD__corps": {
+    "art": "GenouArD",
+    "role": "corps",
+    "center": [
+     -0.496,
+     0.725,
+     0.465
+    ],
+    "tris": 40,
+    "rgb": [
+     235,
+     70,
+     60
+    ]
+   },
+   "Monstre_renard_flamboyant__PatteArD__sombre": {
+    "art": "PatteArD",
+    "role": "sombre",
+    "center": [
+     -0.496,
+     0.484,
+     0.114
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
     ]
    }
   }
@@ -4306,9 +5734,9 @@
     ],
     "tris": 78,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_blanc__Machoire__second": {
@@ -4336,9 +5764,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_blanc__Queue1__corps": {
@@ -4426,9 +5854,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_blanc__HancheArG__corps": {
@@ -4471,9 +5899,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_blanc__EpauleAvD__corps": {
@@ -4516,9 +5944,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_loup_blanc__HancheArD__corps": {
@@ -4561,9 +5989,530 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
+    ]
+   }
+  }
+ },
+ "Monstre_lion_de_cristal": {
+  "id": "lion_de_cristal",
+  "region": "couronne_blanche",
+  "boss": false,
+  "file": "rigs/quadrupedes.glb",
+  "height": 4.0,
+  "pivots": {
+   "Racine": [
+    0,
+    0,
+    0
+   ],
+   "Bassin": [
+    0.0,
+    1.757,
+    1.831
+   ],
+   "Colonne": [
+    0.0,
+    1.22,
+    1.997
+   ],
+   "Poitrine": [
+    0.0,
+    0.31,
+    2.018
+   ],
+   "Cou": [
+    0.0,
+    -0.599,
+    2.08
+   ],
+   "Tete": [
+    0.0,
+    -0.992,
+    2.266
+   ],
+   "Machoire": [
+    0.0,
+    -1.716,
+    2.183
+   ],
+   "Queue1": [
+    0.0,
+    2.212,
+    2.038
+   ],
+   "Queue2": [
+    0.0,
+    2.419,
+    2.266
+   ],
+   "EpauleAvG": [
+    0.579,
+    -0.434,
+    1.749
+   ],
+   "CoudeAvG": [
+    0.682,
+    -0.475,
+    0.868
+   ],
+   "PatteAvG": [
+    0.682,
+    -0.517,
+    0.178
+   ],
+   "HancheArG": [
+    0.579,
+    1.757,
+    1.749
+   ],
+   "GenouArG": [
+    0.682,
+    1.964,
+    0.868
+   ],
+   "PatteArG": [
+    0.682,
+    1.674,
+    0.178
+   ],
+   "EpauleAvD": [
+    -0.579,
+    -0.434,
+    1.749
+   ],
+   "CoudeAvD": [
+    -0.682,
+    -0.475,
+    0.868
+   ],
+   "PatteAvD": [
+    -0.682,
+    -0.517,
+    0.178
+   ],
+   "HancheArD": [
+    -0.579,
+    1.757,
+    1.749
+   ],
+   "GenouArD": [
+    -0.682,
+    1.964,
+    0.868
+   ],
+   "PatteArD": [
+    -0.682,
+    1.674,
+    0.178
+   ]
+  },
+  "parts": {
+   "Monstre_lion_de_cristal__Colonne__corps": {
+    "art": "Colonne",
+    "role": "corps",
+    "center": [
+     0.0,
+     0.724,
+     1.914
+    ],
+    "tris": 80,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__Colonne__detail": {
+    "art": "Colonne",
+    "role": "detail",
+    "center": [
+     0.07,
+     1.57,
+     3.107
+    ],
+    "tris": 192,
+    "rgb": [
+     120,
+     220,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Colonne__second": {
+    "art": "Colonne",
+    "role": "second",
+    "center": [
+     0.0,
+     0.682,
+     2.172
+    ],
+    "tris": 152,
+    "rgb": [
+     250,
+     245,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Poitrine__corps": {
+    "art": "Poitrine",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.186,
+     2.018
+    ],
+    "tris": 80,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__Poitrine__detail": {
+    "art": "Poitrine",
+    "role": "detail",
+    "center": [
+     0.035,
+     -0.072,
+     3.325
+    ],
+    "tris": 96,
+    "rgb": [
+     120,
+     220,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Poitrine__second": {
+    "art": "Poitrine",
+    "role": "second",
+    "center": [
+     0.0,
+     0.108,
+     2.953
+    ],
+    "tris": 108,
+    "rgb": [
+     250,
+     245,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Cou__corps": {
+    "art": "Cou",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.93,
+     2.151
+    ],
+    "tris": 28,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__Cou__second": {
+    "art": "Cou",
+    "role": "second",
+    "center": [
+     0.0,
+     -0.602,
+     2.913
+    ],
+    "tris": 72,
+    "rgb": [
+     250,
+     245,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Tete__corps": {
+    "art": "Tete",
+    "role": "corps",
+    "center": [
+     0.0,
+     -1.344,
+     2.41
+    ],
+    "tris": 80,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__Tete__detail": {
+    "art": "Tete",
+    "role": "detail",
+    "center": [
+     0.0,
+     -1.943,
+     2.596
+    ],
+    "tris": 160,
+    "rgb": [
+     120,
+     220,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Tete__second": {
+    "art": "Tete",
+    "role": "second",
+    "center": [
+     0.0,
+     -1.659,
+     2.738
+    ],
+    "tris": 106,
+    "rgb": [
+     250,
+     245,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Tete__sombre": {
+    "art": "Tete",
+    "role": "sombre",
+    "center": [
+     -0.003,
+     -2.126,
+     2.321
+    ],
+    "tris": 38,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_lion_de_cristal__Machoire__second": {
+    "art": "Machoire",
+    "role": "second",
+    "center": [
+     -0.003,
+     -2.067,
+     2.075
+    ],
+    "tris": 50,
+    "rgb": [
+     250,
+     245,
+     255
+    ]
+   },
+   "Monstre_lion_de_cristal__Machoire__sombre": {
+    "art": "Machoire",
+    "role": "sombre",
+    "center": [
+     -0.003,
+     -2.067,
+     2.183
+    ],
+    "tris": 18,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_lion_de_cristal__Queue1__corps": {
+    "art": "Queue1",
+    "role": "corps",
+    "center": [
+     0.0,
+     2.363,
+     2.215
+    ],
+    "tris": 20,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__EpauleAvG__corps": {
+    "art": "EpauleAvG",
+    "role": "corps",
+    "center": [
+     0.579,
+     -0.434,
+     1.321
+    ],
+    "tris": 20,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__CoudeAvG__corps": {
+    "art": "CoudeAvG",
+    "role": "corps",
+    "center": [
+     0.682,
+     -0.475,
+     0.674
+    ],
+    "tris": 40,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__PatteAvG__sombre": {
+    "art": "PatteAvG",
+    "role": "sombre",
+    "center": [
+     0.682,
+     -0.661,
+     0.157
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_lion_de_cristal__HancheArG__corps": {
+    "art": "HancheArG",
+    "role": "corps",
+    "center": [
+     0.579,
+     1.768,
+     1.332
+    ],
+    "tris": 20,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__GenouArG__corps": {
+    "art": "GenouArG",
+    "role": "corps",
+    "center": [
+     0.682,
+     1.862,
+     0.64
+    ],
+    "tris": 40,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__PatteArG__sombre": {
+    "art": "PatteArG",
+    "role": "sombre",
+    "center": [
+     0.682,
+     1.53,
+     0.157
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_lion_de_cristal__EpauleAvD__corps": {
+    "art": "EpauleAvD",
+    "role": "corps",
+    "center": [
+     -0.579,
+     -0.434,
+     1.32
+    ],
+    "tris": 20,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__CoudeAvD__corps": {
+    "art": "CoudeAvD",
+    "role": "corps",
+    "center": [
+     -0.682,
+     -0.475,
+     0.674
+    ],
+    "tris": 40,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__PatteAvD__sombre": {
+    "art": "PatteAvD",
+    "role": "sombre",
+    "center": [
+     -0.682,
+     -0.661,
+     0.157
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_lion_de_cristal__HancheArD__corps": {
+    "art": "HancheArD",
+    "role": "corps",
+    "center": [
+     -0.579,
+     1.769,
+     1.333
+    ],
+    "tris": 20,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__GenouArD__corps": {
+    "art": "GenouArD",
+    "role": "corps",
+    "center": [
+     -0.682,
+     1.862,
+     0.64
+    ],
+    "tris": 40,
+    "rgb": [
+     170,
+     110,
+     230
+    ]
+   },
+   "Monstre_lion_de_cristal__PatteArD__sombre": {
+    "art": "PatteArD",
+    "role": "sombre",
+    "center": [
+     -0.682,
+     1.53,
+     0.157
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
     ]
    }
   }
@@ -4737,9 +6686,9 @@
     ],
     "tris": 48,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_salamandre__Poitrine__corps": {
@@ -4782,9 +6731,9 @@
     ],
     "tris": 24,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_salamandre__Cou__corps": {
@@ -4857,9 +6806,9 @@
     ],
     "tris": 38,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_salamandre__Machoire__second": {
@@ -4887,9 +6836,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_salamandre__Queue1__corps": {
@@ -4977,9 +6926,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_salamandre__HancheArG__corps": {
@@ -5022,9 +6971,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_salamandre__EpauleAvD__corps": {
@@ -5067,9 +7016,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_salamandre__HancheArD__corps": {
@@ -5112,9 +7061,500 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
+    ]
+   }
+  }
+ },
+ "Monstre_loup_rose": {
+  "id": "loup_rose",
+  "region": "cendres_vives",
+  "boss": false,
+  "file": "rigs/quadrupedes.glb",
+  "height": 3.0,
+  "pivots": {
+   "Racine": [
+    0,
+    0,
+    0
+   ],
+   "Bassin": [
+    0.0,
+    0.778,
+    1.595
+   ],
+   "Colonne": [
+    0.0,
+    0.31,
+    1.739
+   ],
+   "Poitrine": [
+    0.0,
+    -0.482,
+    1.757
+   ],
+   "Cou": [
+    0.0,
+    -1.275,
+    1.811
+   ],
+   "Tete": [
+    0.0,
+    -1.617,
+    1.973
+   ],
+   "Machoire": [
+    0.0,
+    -2.247,
+    1.901
+   ],
+   "Queue1": [
+    0.0,
+    1.174,
+    1.775
+   ],
+   "Queue2": [
+    0.0,
+    1.786,
+    2.045
+   ],
+   "EpauleAvG": [
+    0.504,
+    -1.131,
+    1.523
+   ],
+   "CoudeAvG": [
+    0.594,
+    -1.167,
+    0.756
+   ],
+   "PatteAvG": [
+    0.594,
+    -1.203,
+    0.155
+   ],
+   "HancheArG": [
+    0.504,
+    0.778,
+    1.523
+   ],
+   "GenouArG": [
+    0.594,
+    0.958,
+    0.756
+   ],
+   "PatteArG": [
+    0.594,
+    0.706,
+    0.155
+   ],
+   "EpauleAvD": [
+    -0.504,
+    -1.131,
+    1.523
+   ],
+   "CoudeAvD": [
+    -0.594,
+    -1.167,
+    0.756
+   ],
+   "PatteAvD": [
+    -0.594,
+    -1.203,
+    0.155
+   ],
+   "HancheArD": [
+    -0.504,
+    0.778,
+    1.523
+   ],
+   "GenouArD": [
+    -0.594,
+    0.958,
+    0.756
+   ],
+   "PatteArD": [
+    -0.594,
+    0.706,
+    0.155
+   ]
+  },
+  "parts": {
+   "Monstre_loup_rose__Colonne__corps": {
+    "art": "Colonne",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.122,
+     1.667
+    ],
+    "tris": 80,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__Colonne__second": {
+    "art": "Colonne",
+    "role": "second",
+    "center": [
+     0.0,
+     -0.158,
+     1.343
+    ],
+    "tris": 80,
+    "rgb": [
+     255,
+     245,
+     250
+    ]
+   },
+   "Monstre_loup_rose__Poitrine__corps": {
+    "art": "Poitrine",
+    "role": "corps",
+    "center": [
+     0.0,
+     -0.914,
+     1.757
+    ],
+    "tris": 80,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__Cou__corps": {
+    "art": "Cou",
+    "role": "corps",
+    "center": [
+     0.0,
+     -1.562,
+     1.873
+    ],
+    "tris": 28,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__Tete__corps": {
+    "art": "Tete",
+    "role": "corps",
+    "center": [
+     0.0,
+     -1.923,
+     2.289
+    ],
+    "tris": 84,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__Tete__ivoire": {
+    "art": "Tete",
+    "role": "ivoire",
+    "center": [
+     0.0,
+     -2.445,
+     2.261
+    ],
+    "tris": 160,
+    "rgb": [
+     232,
+     224,
+     200
+    ]
+   },
+   "Monstre_loup_rose__Tete__second": {
+    "art": "Tete",
+    "role": "second",
+    "center": [
+     -0.0,
+     -2.405,
+     2.364
+    ],
+    "tris": 94,
+    "rgb": [
+     255,
+     245,
+     250
+    ]
+   },
+   "Monstre_loup_rose__Tete__sombre": {
+    "art": "Tete",
+    "role": "sombre",
+    "center": [
+     0.0,
+     -2.604,
+     2.118
+    ],
+    "tris": 78,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_loup_rose__Machoire__second": {
+    "art": "Machoire",
+    "role": "second",
+    "center": [
+     -0.003,
+     -2.553,
+     1.808
+    ],
+    "tris": 50,
+    "rgb": [
+     255,
+     245,
+     250
+    ]
+   },
+   "Monstre_loup_rose__Machoire__sombre": {
+    "art": "Machoire",
+    "role": "sombre",
+    "center": [
+     -0.003,
+     -2.553,
+     1.901
+    ],
+    "tris": 18,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_loup_rose__Queue1__corps": {
+    "art": "Queue1",
+    "role": "corps",
+    "center": [
+     0.0,
+     1.566,
+     2.008
+    ],
+    "tris": 20,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__Queue2__corps": {
+    "art": "Queue2",
+    "role": "corps",
+    "center": [
+     -0.016,
+     2.236,
+     2.311
+    ],
+    "tris": 80,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__Queue2__second": {
+    "art": "Queue2",
+    "role": "second",
+    "center": [
+     -0.01,
+     2.697,
+     2.529
+    ],
+    "tris": 80,
+    "rgb": [
+     255,
+     245,
+     250
+    ]
+   },
+   "Monstre_loup_rose__EpauleAvG__corps": {
+    "art": "EpauleAvG",
+    "role": "corps",
+    "center": [
+     0.504,
+     -1.131,
+     1.15
+    ],
+    "tris": 20,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__CoudeAvG__corps": {
+    "art": "CoudeAvG",
+    "role": "corps",
+    "center": [
+     0.594,
+     -1.167,
+     0.587
+    ],
+    "tris": 40,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__PatteAvG__sombre": {
+    "art": "PatteAvG",
+    "role": "sombre",
+    "center": [
+     0.594,
+     -1.329,
+     0.137
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_loup_rose__HancheArG__corps": {
+    "art": "HancheArG",
+    "role": "corps",
+    "center": [
+     0.504,
+     0.787,
+     1.16
+    ],
+    "tris": 20,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__GenouArG__corps": {
+    "art": "GenouArG",
+    "role": "corps",
+    "center": [
+     0.594,
+     0.87,
+     0.558
+    ],
+    "tris": 40,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__PatteArG__sombre": {
+    "art": "PatteArG",
+    "role": "sombre",
+    "center": [
+     0.594,
+     0.58,
+     0.137
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_loup_rose__EpauleAvD__corps": {
+    "art": "EpauleAvD",
+    "role": "corps",
+    "center": [
+     -0.504,
+     -1.131,
+     1.149
+    ],
+    "tris": 20,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__CoudeAvD__corps": {
+    "art": "CoudeAvD",
+    "role": "corps",
+    "center": [
+     -0.594,
+     -1.167,
+     0.587
+    ],
+    "tris": 40,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__PatteAvD__sombre": {
+    "art": "PatteAvD",
+    "role": "sombre",
+    "center": [
+     -0.594,
+     -1.329,
+     0.137
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
+    ]
+   },
+   "Monstre_loup_rose__HancheArD__corps": {
+    "art": "HancheArD",
+    "role": "corps",
+    "center": [
+     -0.504,
+     0.788,
+     1.161
+    ],
+    "tris": 20,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__GenouArD__corps": {
+    "art": "GenouArD",
+    "role": "corps",
+    "center": [
+     -0.594,
+     0.87,
+     0.558
+    ],
+    "tris": 40,
+    "rgb": [
+     250,
+     170,
+     200
+    ]
+   },
+   "Monstre_loup_rose__PatteArD__sombre": {
+    "art": "PatteArD",
+    "role": "sombre",
+    "center": [
+     -0.594,
+     0.58,
+     0.137
+    ],
+    "tris": 20,
+    "rgb": [
+     72,
+     56,
+     96
     ]
    }
   }
@@ -5378,9 +7818,9 @@
     ],
     "tris": 38,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_limier_de_marbre__Machoire__second": {
@@ -5408,9 +7848,9 @@
     ],
     "tris": 18,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_limier_de_marbre__Queue1__second": {
@@ -5483,9 +7923,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_limier_de_marbre__HancheArG__corps": {
@@ -5528,9 +7968,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_limier_de_marbre__EpauleAvD__corps": {
@@ -5573,9 +8013,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    },
    "Monstre_limier_de_marbre__HancheArD__corps": {
@@ -5618,9 +8058,9 @@
     ],
     "tris": 20,
     "rgb": [
-     34,
-     28,
-     30
+     72,
+     56,
+     96
     ]
    }
   }

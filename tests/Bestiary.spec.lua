@@ -64,9 +64,9 @@ return function()
 			end
 		end)
 
-		it("chaque zone a 5 à 6 espèces et au moins 4 silhouettes différentes", function()
+		it("chaque zone a 5 à 8 espèces et au moins 4 silhouettes différentes", function()
 			for _, zone in Bestiary.zones do
-				expect(#zone.species >= 5 and #zone.species <= 6).to.equal(true)
+				expect(#zone.species >= 5 and #zone.species <= 8).to.equal(true)
 				local seen, count = {}, 0
 				for _, species in zone.species do
 					if not seen[species.silhouette] then
@@ -142,7 +142,7 @@ return function()
 					expect(#species.loot).to.equal(0)
 				end
 			end)
-			expect(count).to.equal(54)
+			expect(count).to.equal(63)
 		end)
 
 		it("les 12 boss ont un butin", function()

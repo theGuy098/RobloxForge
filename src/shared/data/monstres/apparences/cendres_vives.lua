@@ -89,7 +89,6 @@ local apparences: { [string]: Apparence } = {
 			corps = { rgb = { 82, 28, 35 }, materiau = "Basalt" },
 			detail = { rgb = { 116, 56, 40 }, materiau = "Rock" },
 			["or"] = { rgb = { 222, 170, 70 }, materiau = "Sandstone" },
-			sombre = { rgb = { 40, 34, 36 }, materiau = "Basalt" },
 			bois = { rgb = { 104, 74, 48 }, materiau = "Wood" },
 			metal = { rgb = { 150, 154, 162 }, materiau = "Metal" },
 		},
@@ -103,8 +102,18 @@ local apparences: { [string]: Apparence } = {
 			second = { rgb = { 240, 130, 36 }, materiau = "Leather" },
 			detail = { rgb = { 206, 96, 46 }, materiau = "Slate" },
 			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
-			["or"] = { rgb = { 220, 168, 70 }, materiau = "Sandstone" },
 			sombre = { rgb = { 46, 36, 38 }, materiau = "Basalt" },
+		},
+	},
+	loup_rose = {
+		dominante = "corps",
+		secondaire = "second",
+		accent = "ivoire",
+		roles = {
+			corps = { rgb = { 250, 170, 200 }, materiau = "Plaster" },
+			second = { rgb = { 255, 245, 250 }, materiau = "Leather" },
+			sombre = { rgb = { 72, 56, 96 }, materiau = "Basalt" },
+			ivoire = { rgb = { 232, 224, 200 }, materiau = "Limestone" },
 		},
 	},
 }
