@@ -1,0 +1,204 @@
+--!strict
+-- Construit les armures en Parts sur la poupée R15 (personnage ou mannequin d'aperçu) à partir des
+-- primitives de data/ArmorLooks.lua. Aucune dépendance à un service : le serveur l'utilise pour habiller
+-- les joueurs, le client pour les aperçus de l'inventaire.
+
+local ArmorData = require("../data/ArmorData")
+local ArmorLooks = require("../data/ArmorLooks")
+
+local ArmorBuilder = {}
+
+local FOLDER_PREFIX = "Armor_"
+
+-- Palette de chaque thème : teinte principale, accent, lueur.
+local PALETTE: { [string]: { Color3 } } = {
+	braise = {
+		Color3.fromRGB(150, 60, 40),
+		Color3.fromRGB(235, 130, 50),
+		Color3.fromRGB(255, 170, 70),
+	},
+	givre = {
+		Color3.fromRGB(120, 160, 200),
+		Color3.fromRGB(200, 230, 250),
+		Color3.fromRGB(150, 220, 255),
+	},
+	foudre = {
+		Color3.fromRGB(110, 110, 150),
+		Color3.fromRGB(230, 220, 120),
+		Color3.fromRGB(255, 245, 140),
+	},
+	ombre = {
+		Color3.fromRGB(60, 50, 80),
+		Color3.fromRGB(130, 90, 170),
+		Color3.fromRGB(190, 110, 255),
+	},
+	lumiere = {
+		Color3.fromRGB(225, 215, 180),
+		Color3.fromRGB(255, 220, 130),
+		Color3.fromRGB(255, 244, 190),
+	},
+	sang = { Color3.fromRGB(120, 30, 40), Color3.fromRGB(190, 50, 60), Color3.fromRGB(255, 70, 80) },
+	vent = {
+		Color3.fromRGB(150, 190, 170),
+		Color3.fromRGB(210, 240, 230),
+		Color3.fromRGB(170, 255, 220),
+	},
+	nature = {
+		Color3.fromRGB(80, 110, 60),
+		Color3.fromRGB(150, 120, 70),
+		Color3.fromRGB(150, 230, 100),
+	},
+	pierre = {
+		Color3.fromRGB(130, 120, 110),
+		Color3.fromRGB(180, 165, 140),
+		Color3.fromRGB(220, 190, 120),
+	},
+	acier = {
+		Color3.fromRGB(150, 156, 168),
+		Color3.fromRGB(205, 210, 220),
+		Color3.fromRGB(220, 235, 255),
+	},
+	arcane = {
+		Color3.fromRGB(70, 70, 140),
+		Color3.fromRGB(160, 130, 230),
+		Color3.fromRGB(150, 180, 255),
+	},
+	venin = {
+		Color3.fromRGB(70, 90, 50),
+		Color3.fromRGB(120, 150, 60),
+		Color3.fromRGB(150, 255, 90),
+	},
+}
+
+local MATERIAL: { [string]: Enum.Material } = {
+	tissu = Enum.Material.Fabric,
+	cuir = Enum.Material.Leather,
+	plaque = Enum.Material.Metal,
+}
+local DARK = Color3.fromRGB(32, 28, 34)
+
+-- Couleur de chaque rôle (main, trim, glow, dark) pour une pièce.
+local function colors(material: string, theme: string): { [string]: Color3 }
+	local palette = PALETTE[theme] or PALETTE.acier
+	local base = if material == "plaque"
+		then Color3.fromRGB(150, 156, 168)
+		elseif material == "cuir" then Color3.fromRGB(110, 76, 50)
+		else Color3.fromRGB(200, 192, 170)
+	return {
+		main = base:Lerp(palette[1], if material == "plaque" then 0.35 else 0.5),
+		trim = palette[2],
+		glow = palette[3],
+		dark = DARK:Lerp(palette[1], 0.25),
+	}
+end
+
+local function partFor(
+	spec: any,
+	bone: BasePart,
+	material: string,
+	palette: { [string]: Color3 }
+): BasePart
+	local size = Vector3.new(
+		math.max(0.05, spec.size[1] * bone.Size.X),
+		math.max(0.05, spec.size[2] * bone.Size.Y),
+		math.max(0.05, spec.size[3] * bone.Size.Z)
+	)
+	local part: BasePart
+	if spec.shape == "wedge" then
+		part = Instance.new("WedgePart")
+	else
+		local plain = Instance.new("Part")
+		plain.Shape = if spec.shape == "ball"
+			then Enum.PartType.Ball
+			elseif spec.shape == "cylinder" then Enum.PartType.Cylinder
+			else Enum.PartType.Block
+		part = plain
+	end
+	part.Size = size
+	part.Color = palette[spec.col] or palette.main
+	part.Material = if spec.glow then Enum.Material.Neon else MATERIAL[material]
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.Massless = true
+	part.Anchored = false
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	local rot = spec.rot
+	local offset =
+		CFrame.new(spec.pos[1] * reference.X, spec.pos[2] * reference.Y, spec.pos[3] * reference.Z)
+	if rot then
+		offset = offset * CFrame.Angles(math.rad(rot[1]), math.rad(rot[2]), math.rad(rot[3]))
+	end
+	part.CFrame = bone.CFrame * offset
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = bone
+	weld.Part1 = part
+	weld.Parent = part
+	return part
+end
+
+-- Retire l'armure de cet emplacement.
+function ArmorBuilder.clear(character: Model, slot: string)
+	local folder = character:FindFirstChild(FOLDER_PREFIX .. slot)
+	if folder then
+		folder:Destroy()
+	end
+end
+
+-- Habille `character` (R15) avec la pièce `pieceId` ; remplace l'armure déjà posée à cet emplacement.
+-- Renvoie le dossier créé, nil si la pièce est inconnue.
+function ArmorBuilder.attach(character: Model, pieceId: string): Folder?
+	local piece = ArmorData.byId[pieceId]
+	local looks = (ArmorLooks :: any)[pieceId]
+	if piece == nil or looks == nil then
+		return nil
+	end
+	ArmorBuilder.clear(character, piece.slot)
+	local folder = Instance.new("Folder")
+	folder.Name = FOLDER_PREFIX .. piece.slot
+	local palette = colors(piece.material, piece.theme)
+	for _, spec in looks do
+		local bone = character:FindFirstChild(spec.bone)
+		if bone and bone:IsA("BasePart") then
+			partFor(spec, bone, piece.material, palette).Parent = folder
+		end
+	end
+	for _, part in folder:GetChildren() do
+		if part:IsA("BasePart") then
+			part.Name = "ArmorPart"
+		end
+	end
+	folder.Parent = character
+	return folder
+end
+
+-- Mannequin R15 minimal (os seulement, aux proportions standard) pour les aperçus.
+function ArmorBuilder.mannequin(): Model
+	local model = Instance.new("Model")
+	model.Name = "Mannequin"
+	local function bone(name: string, size: Vector3, at: Vector3): Part
+		local part = Instance.new("Part")
+		part.Name = name
+		part.Size = size
+		part.Position = at
+		part.Anchored = true
+		part.CanCollide = false
+		part.Material = Enum.Material.SmoothPlastic
+		part.Color = Color3.fromRGB(120, 110, 100)
+		part.Parent = model
+		return part
+	end
+	bone("Head", Vector3.new(2, 1, 1), Vector3.new(0, 4.5, 0))
+	bone("UpperTorso", Vector3.new(2, 1.6, 1), Vector3.new(0, 3.2, 0))
+	bone("LowerTorso", Vector3.new(2, 0.4, 1), Vector3.new(0, 2.2, 0))
+	bone("LeftUpperArm", Vector3.new(1, 1.2, 1), Vector3.new(1.5, 3.5, 0))
+	bone("RightUpperArm", Vector3.new(1, 1.2, 1), Vector3.new(-1.5, 3.5, 0))
+	bone("LeftLowerLeg", Vector3.new(1, 1.2, 1), Vector3.new(0.5, 0.8, 0))
+	bone("RightLowerLeg", Vector3.new(1, 1.2, 1), Vector3.new(-0.5, 0.8, 0))
+	bone("LeftFoot", Vector3.new(1, 0.3, 1), Vector3.new(0.5, 0.05, 0))
+	bone("RightFoot", Vector3.new(1, 0.3, 1), Vector3.new(-0.5, 0.05, 0))
+	return model
+end
+
+return ArmorBuilder
