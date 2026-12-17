@@ -4,6 +4,7 @@
 -- (voir shared/data/ShopData et le contexte construit par ShopService).
 
 local Loot = require("./Loot")
+local Seeded = require("./Seeded")
 local Smithing = require("./Smithing")
 
 local Shop = {}
@@ -40,24 +41,7 @@ function Shop.secondsToRestock(now: number): number
 	return DAY - (now % DAY)
 end
 
--- Générateur déterministe (LCG) : même graine, mêmes tirages, sur tous les serveurs.
-local function seeded(text: string): () -> number
-	-- FNV-1a exact sur 32 bits (le produit par 16777619 est découpé pour rester entier).
-	local hash = 2166136261
-	for i = 1, #text do
-		hash = bit32.bxor(hash, string.byte(text, i))
-		hash = ((hash % 256) * 16777216 + hash * 403) % 4294967296
-	end
-	local state = hash % 2147483646 + 1
-	local function step(): number
-		state = (state * 48271) % 2147483647
-		return state / 2147483647
-	end
-	for _ = 1, 8 do
-		step()
-	end
-	return step
-end
+local seeded = Seeded.new
 Shop.seeded = seeded
 
 local function pick<T>(list: { T }, rng: () -> number): T

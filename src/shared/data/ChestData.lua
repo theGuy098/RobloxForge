@@ -60,16 +60,17 @@ local ChestData = {
 	},
 	-- Répartition des emplacements : par catégorie de lieu, poids de rareté. Les légendaires sont cachés
 	-- (loin des routes, en montagne, dans la sylve profonde) ; les communs bordent routes et villes.
+	-- Ordre des raretés pour les tirages d'emplacement.
 	placement = {
 		ville = { commun = 60, rare = 30, epique = 9, legendaire = 1 },
 		route = { commun = 70, rare = 24, epique = 5, legendaire = 1 },
-		sauvage = { commun = 45, rare = 35, epique = 16, legendaire = 4 },
-		cache = { commun = 6, rare = 24, epique = 40, legendaire = 30 },
+		sauvage = { commun = 46, rare = 37, epique = 15, legendaire = 2 },
+		cache = { commun = 4, rare = 22, epique = 50, legendaire = 24 },
 	},
 	-- Densité : un coffre de plaine pour environ cellSize x cellSize studs avec cette probabilité.
 	cellSize = 1500,
 	wildChance = 0.55,
-	cacheChance = 0.25,
+	cacheChance = 0.14,
 	cityPerStuds = 38,
 	routeSpacing = 160,
 	routeChance = 0.16,

@@ -62,7 +62,13 @@ local MENU = {
 		build = WorkshopPage.build,
 		hidden = true,
 	},
-	{ id = "shop", key = "menu_shop", build = ShopPage.build, hidden = true },
+	{
+		id = "shop",
+		key = "menu_shop",
+		shortcut = Enum.KeyCode.Unknown,
+		build = ShopPage.build,
+		hidden = true,
+	},
 	{
 		id = "market",
 		key = MarketStrings.get("menu"),
