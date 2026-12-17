@@ -290,3 +290,9 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 - Poses d'armure : `ArmorPoses` (cast, raise, slam, guard, thrust), jouées par `VfxController` via `Performer.armorPose`, indépendantes de l'arme. Signes des angles déduits du rig, non vérifiés visuellement.
 - Combat à distance (visée, +15 %, surprise ×2, caméra épaule), boss = variante agrandie d'un monstre (barre de vie en haut), correctifs apparition/respawn (bâtiments, arbres).
 - Reste : modèles monstres refaits d'après les vidéos (seul le style runtime est appliqué), import des GLB de la carte, audit en Play.
+
+## Contenu massif : matériaux, gibier, oiseaux, monstres, recettes
+- 1306 matériaux (28 familles), récolte (mines, arbres, herbes, champs), faune sauvage niv. 10–25 avec oiseaux réels dans le ciel.
+- 300 créatures au bestiaire, 5 planches d'aperçu (art/preview/monstres_1..5.png).
+- 502 recettes de transformation/cuisine/alchimie, 240 consommables. Générés par tools/gen/*.py.
+- Non vérifié dans Studio. Pêche non implémentée.

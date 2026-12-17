@@ -29,20 +29,25 @@ return function()
 			end
 		end)
 
-		it("compte des oiseaux du ciel et des animaux terrestres, tous les habitats définis", function()
-			local flying, ground = 0, 0
-			for _, species in WildlifeData.species do
-				if species.flying then
-					flying += 1
-				else
-					ground += 1
+		it(
+			"compte des oiseaux du ciel et des animaux terrestres, tous les habitats définis",
+			function()
+				local flying, ground = 0, 0
+				for _, species in WildlifeData.species do
+					if species.flying then
+						flying += 1
+					else
+						ground += 1
+					end
+				end
+				expect(flying >= 8 and ground >= 20).to.equal(true)
+				for _ = 1, 1 do
+					expect(WildlifeData.habitat.sylve_grise > WildlifeData.habitat.sablerune).to.equal(
+						true
+					)
 				end
 			end
-			expect(flying >= 8 and ground >= 20).to.equal(true)
-			for _ = 1, 1 do
-				expect(WildlifeData.habitat.sylve_grise > WildlifeData.habitat.sablerune).to.equal(true)
-			end
-		end)
+		)
 
 		it("les matériaux sont assez nombreux et uniques", function()
 			expect(#MaterialData.materials > 1000).to.equal(true)

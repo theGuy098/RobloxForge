@@ -2,7 +2,7 @@
 -- Recettes d'artisanat hors forge (données) : station, niveau, ingrédients et résultat.
 -- `output.kind` vaut "material" ou "consumable".
 
-local CraftRecipeData = {
+local CraftRecipeData: any = {
 	recipes = {
 		{
 			id = "c_lingot_fer",
@@ -119,5 +119,20 @@ local CraftRecipeData = {
 		},
 	},
 }
+
+-- Recettes générées (tools/gen/gen_recipes.py) : transformations, plats et potions.
+for _, row in require("./CraftRecipeCatalog") do
+	local inputs = {}
+	for _, input in row[4] do
+		table.insert(inputs, { material = input[1], count = input[2] })
+	end
+	table.insert(CraftRecipeData.recipes, {
+		id = row[1],
+		station = row[2],
+		level = row[3],
+		inputs = inputs,
+		output = { kind = row[5], id = row[6], count = row[7] },
+	})
+end
 
 return CraftRecipeData

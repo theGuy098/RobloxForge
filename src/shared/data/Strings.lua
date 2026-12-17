@@ -416,6 +416,11 @@ for id, name in MaterialData.names do
 	Strings["material_" .. id] = name
 end
 
+local ConsumableData = require("./ConsumableData")
+for id, name in ConsumableData.names do
+	Strings["consumable_" .. id] = name
+end
+
 local Localizer = {}
 
 function Localizer.get(key: string, ...: any): string

@@ -1136,24 +1136,15 @@ def label(text, location, size, tilt):
     bpy.context.scene.collection.objects.link(obj)
 
 
-def render_board(rows, path):
-    """Une ligne par zone, caméra orthographique ; chaque monstre est ajusté à sa case."""
-    cell_x, cell_y, elevation = 13.0, 31.0, math.radians(24)
+def render_board(rows, path, pages=5, columns=10):
+    """Planches de preview : tous les monstres répartis sur `pages` images (monstres_1.png...), en grille.
+    Chaque case porte le nom du monstre et sa zone ; caméra orthographique, monstre ajusté à sa case."""
+    cell_x, cell_y, elevation = 13.0, 17.0, math.radians(24)
     tilt = math.radians(90) - elevation
-    columns = max(len(r[1]) for r in rows)
-    for j, (zone, creatures) in enumerate(rows):
-        y = (len(rows) - 1 - j) * cell_y
-        for i, (spec, root, dims, boss) in enumerate(creatures):
-            x = i * cell_x + (2.0 if boss else 0)
-            fit = (10.5 if boss else 8.0) / max(dims[2], dims[0] * 0.8, dims[1] * 0.75)
-            root.location = (x, y, 0)
-            root.scale = (fit, fit, fit)
-            root.rotation_euler = (0, 0, math.radians(62 if spec["silhouette"] == "serpent" else 28))
-            kind = "BOSS " if boss else ""
-            label(kind + spec["name"], (x, y - 8.5, 0.4), 0.95 if len(spec["name"]) < 22 else 0.75, tilt)
-        title = "%s  (niv. %d-%d)" % (zone["name"], zone["minLevel"], zone["maxLevel"])
-        label(title, (-13.5, y, 3.0), 1.0, tilt)
-
+    items = []
+    for zone, creatures in rows:
+        for spec, root, dims, boss in creatures:
+            items.append((zone, spec, root, dims, boss))
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 24
@@ -1169,32 +1160,59 @@ def render_board(rows, path):
     sun.rotation_euler = (math.radians(45), 0, math.radians(30))
     scene.collection.objects.link(sun)
     ground = bpy.data.meshes.new("sol")
-    s = 2000
-    ground.from_pydata([(-s, -s, -0.05), (s, -s, -0.05), (s, s, -0.05), (-s, s, -0.05)], [], [(0, 1, 2, 3)])
+    big = 4000
+    ground.from_pydata([(-big, -big, -0.05), (big, -big, -0.05), (big, big, -0.05), (-big, big, -0.05)], [], [(0, 1, 2, 3)])
     ground.materials.append(material("sol", (128, 134, 112)))
     scene.collection.objects.link(bpy.data.objects.new("sol", ground))
-
-    left, right = -22.0, (columns - 1) * cell_x + 10.0
-    width = right - left
-    top = (len(rows) - 1) * cell_y * math.sin(elevation) + 13.0
-    bottom = -7.0
-    height = top - bottom
-    res_x = 2200
-    scene.render.resolution_x = res_x
-    scene.render.resolution_y = int(res_x * height / width)
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     cam.data.type = "ORTHO"
-    cam.data.ortho_scale = max(width, height)
-    cam.data.clip_end = 5000
-    forward = Vector((0, math.cos(elevation), -math.sin(elevation)))
-    up = Vector((0, math.sin(elevation), math.cos(elevation)))
-    center = Vector(((left + right) / 2, 0, 0)) + up * ((top + bottom) / 2)
-    cam.location = center - forward * 600
+    cam.data.clip_end = 9000
     cam.rotation_euler = (tilt, 0, 0)
     scene.collection.objects.link(cam)
     scene.camera = cam
-    scene.render.filepath = path
-    bpy.ops.render.render(write_still=True)
+    forward = Vector((0, math.cos(elevation), -math.sin(elevation)))
+    up = Vector((0, math.sin(elevation), math.cos(elevation)))
+
+    per_page = -(-len(items) // pages)
+    base, ext = os.path.splitext(path)
+    for page in range(pages):
+        chunk = items[page * per_page:(page + 1) * per_page]
+        if not chunk:
+            break
+        rows_n = -(-len(chunk) // columns)
+        for root_item in items:
+            root_item[2].hide_render = True
+            for child in root_item[2].children_recursive:
+                child.hide_render = True
+        labels_before = set(bpy.data.objects)
+        for k, (zone, spec, root, dims, boss) in enumerate(chunk):
+            col, row = k % columns, k // columns
+            x, y = col * cell_x + (2.0 if boss else 0), (rows_n - 1 - row) * cell_y
+            fit = (10.5 if boss else 8.0) / max(dims[2], dims[0] * 0.8, dims[1] * 0.75)
+            root.hide_render = False
+            for child in root.children_recursive:
+                child.hide_render = False
+            root.location = (x, y, 0)
+            root.scale = (fit, fit, fit)
+            root.rotation_euler = (0, 0, math.radians(62 if spec["silhouette"] == "serpent" else 28))
+            kind = "BOSS " if boss else ""
+            label(kind + spec["name"], (x, y - 5.0, 0.4), 0.8 if len(spec["name"]) < 22 else 0.62, tilt)
+            label(zone["name"], (x, y - 6.6, 0.4), 0.5, tilt)
+        left, right = -8.0, (columns - 1) * cell_x + 9.0
+        width = right - left
+        top = (rows_n - 1) * cell_y * math.sin(elevation) + 11.0
+        bottom = -8.0
+        height = top - bottom
+        res_x = 2200
+        scene.render.resolution_x = res_x
+        scene.render.resolution_y = int(res_x * height / width)
+        cam.data.ortho_scale = max(width, height)
+        center = Vector(((left + right) / 2, 0, 0)) + up * ((top + bottom) / 2)
+        cam.location = center - forward * 600
+        scene.render.filepath = "%s_%d%s" % (base, page + 1, ext)
+        bpy.ops.render.render(write_still=True)
+        for obj in set(bpy.data.objects) - labels_before:
+            bpy.data.objects.remove(obj, do_unlink=True)
 
 
 # ---------------------------------------------------------------- rigs par articulation

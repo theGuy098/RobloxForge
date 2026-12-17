@@ -1,7 +1,7 @@
 --!strict
 -- Consommables (données) : effet et délai de réutilisation. `amount` est une fraction de la santé maximale.
 
-local ConsumableData = {
+local ConsumableData: any = {
 	consumables = {
 		{ id = "potion_soin", effect = "heal", amount = 0.35, cooldown = 10, price = 40 },
 		{ id = "potion_soin_sup", effect = "heal", amount = 0.6, cooldown = 15, price = 160 },
@@ -14,5 +14,18 @@ local ConsumableData = {
 		{ id = "banquet", effect = "heal", amount = 0.8, cooldown = 20, price = 900 },
 	},
 }
+
+-- Plats et potions générés (tools/gen/gen_recipes.py).
+ConsumableData.names = {} :: { [string]: string }
+for _, row in require("./ConsumableCatalog") do
+	table.insert(ConsumableData.consumables, {
+		id = row[1],
+		effect = "heal",
+		amount = row[3],
+		cooldown = row[4],
+		price = row[5],
+	})
+	ConsumableData.names[row[1]] = row[2]
+end
 
 return ConsumableData

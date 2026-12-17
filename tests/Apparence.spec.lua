@@ -101,11 +101,14 @@ return function()
 			local erreurs = {}
 			for _, zone in Bestiary.zones do
 				local membres = {}
+				-- Deux espèces de même silhouette dans une même région doivent se distinguer par la couleur
+				-- (des silhouettes différentes se reconnaissent déjà à la forme).
 				local function ajouter(species)
 					local fiche = Apparence.get(species.id)
 					if fiche ~= nil and fiche.roles[fiche.dominante] ~= nil then
+						membres[species.silhouette] = membres[species.silhouette] or {}
 						table.insert(
-							membres,
+							membres[species.silhouette],
 							{ id = species.id, rgb = fiche.roles[fiche.dominante].rgb }
 						)
 					end
@@ -116,8 +119,10 @@ return function()
 				for _, boss in zone.bosses do
 					ajouter(boss)
 				end
-				for _, message in Apparence.verifierRegion(zone.region, membres) do
-					table.insert(erreurs, message)
+				for _, groupe in membres do
+					for _, message in Apparence.verifierRegion(zone.region, groupe) do
+						table.insert(erreurs, message)
+					end
 				end
 			end
 			expect(table.concat(erreurs, " | ")).to.equal("")

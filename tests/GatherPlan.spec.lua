@@ -18,7 +18,8 @@ return function()
 			for cx = -40, 40 do
 				for cz = -40, 40 do
 					local a = plan.cell(cx, cz)
-					local b = GatherPlan.new(ChestPlan.new(ContinentData, ChestData), GatherData).cell(cx, cz)
+					local b = GatherPlan.new(ChestPlan.new(ContinentData, ChestData), GatherData)
+						.cell(cx, cz)
 					expect(#a).to.equal(#b)
 					total += #a
 				end
@@ -35,7 +36,8 @@ return function()
 			for region in GatherData.regionLevel do
 				for _, kind in GatherData.order do
 					if kind ~= "minerai" or true then
-						local material = GatherPlan.pick(GatherData, MaterialData.bySource, kind, region, rng)
+						local material =
+							GatherPlan.pick(GatherData, MaterialData.bySource, kind, region, rng)
 						expect(material ~= nil).to.equal(true)
 					end
 				end
@@ -48,7 +50,8 @@ return function()
 			end or function()
 				return 0.5
 			end
-			local material = GatherPlan.pick(GatherData, MaterialData.bySource, "arbre", "sylve_grise", rng)
+			local material =
+				GatherPlan.pick(GatherData, MaterialData.bySource, "arbre", "sylve_grise", rng)
 			expect(GatherPlan.matches("arbre", material.family)).to.equal(true)
 		end)
 	end)
