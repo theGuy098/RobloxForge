@@ -81,14 +81,17 @@ local DARK = Color3.fromRGB(32, 28, 34)
 local function colors(material: string, theme: string): { [string]: Color3 }
 	local palette = PALETTE[theme] or PALETTE.acier
 	local base = if material == "plaque"
-		then Color3.fromRGB(150, 156, 168)
+		then Color3.fromRGB(125, 132, 148)
 		elseif material == "cuir" then Color3.fromRGB(110, 76, 50)
 		else Color3.fromRGB(200, 192, 170)
 	return {
-		main = base:Lerp(palette[1], if material == "plaque" then 0.35 else 0.5),
+		main = base:Lerp(palette[1], if material == "plaque" then 0.22 else 0.45),
 		trim = palette[2],
 		glow = palette[3],
 		dark = DARK:Lerp(palette[1], 0.25),
+		cloth = palette[1]:Lerp(Color3.new(0, 0, 0), 0.15),
+		gold = Color3.fromRGB(214, 176, 80),
+		metal = Color3.fromRGB(150, 156, 168),
 	}
 end
 
@@ -125,7 +128,11 @@ local function partFor(
 	end
 	part.Size = size
 	part.Color = palette[spec.col] or palette.main
-	part.Material = if spec.glow then Enum.Material.Neon else MATERIAL[material]
+	part.Material = if spec.glow
+		then Enum.Material.Neon
+		elseif spec.col == "gold" or spec.col == "metal" then Enum.Material.Metal
+		elseif spec.col == "cloth" then Enum.Material.Fabric
+		else MATERIAL[material]
 	part.CanCollide = false
 	part.CanQuery = false
 	part.CanTouch = false
@@ -205,6 +212,12 @@ function ArmorBuilder.mannequin(): Model
 	bone("RightUpperArm", Vector3.new(1, 1.2, 1), Vector3.new(-1.5, 3.5, 0))
 	bone("LeftLowerLeg", Vector3.new(1, 1.2, 1), Vector3.new(0.5, 0.8, 0))
 	bone("RightLowerLeg", Vector3.new(1, 1.2, 1), Vector3.new(-0.5, 0.8, 0))
+	bone("LeftUpperLeg", Vector3.new(1, 0.8, 1), Vector3.new(0.5, 1.7, 0))
+	bone("RightUpperLeg", Vector3.new(1, 0.8, 1), Vector3.new(-0.5, 1.7, 0))
+	bone("LeftLowerArm", Vector3.new(1, 1.1, 1), Vector3.new(1.5, 2.5, 0))
+	bone("RightLowerArm", Vector3.new(1, 1.1, 1), Vector3.new(-1.5, 2.5, 0))
+	bone("LeftHand", Vector3.new(1, 0.3, 1), Vector3.new(1.5, 1.85, 0))
+	bone("RightHand", Vector3.new(1, 0.3, 1), Vector3.new(-1.5, 1.85, 0))
 	bone("LeftFoot", Vector3.new(1, 0.3, 1), Vector3.new(0.5, 0.05, 0))
 	bone("RightFoot", Vector3.new(1, 0.3, 1), Vector3.new(-0.5, 0.05, 0))
 	return model

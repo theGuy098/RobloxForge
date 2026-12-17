@@ -15,8 +15,11 @@ BONES = {
     "LeftUpperArm": ((1, 1.2, 1), (1.5, 3.5, 0)), "RightUpperArm": ((1, 1.2, 1), (-1.5, 3.5, 0)),
     "LeftLowerLeg": ((1, 1.2, 1), (0.5, 0.8, 0)), "RightLowerLeg": ((1, 1.2, 1), (-0.5, 0.8, 0)),
     "LeftFoot": ((1, 0.3, 1), (0.5, 0.05, 0)), "RightFoot": ((1, 0.3, 1), (-0.5, 0.05, 0)),
+    "LeftUpperLeg": ((1, 0.8, 1), (0.5, 1.7, 0)), "RightUpperLeg": ((1, 0.8, 1), (-0.5, 1.7, 0)),
+    "LeftLowerArm": ((1, 1.1, 1), (1.5, 2.5, 0)), "RightLowerArm": ((1, 1.1, 1), (-1.5, 2.5, 0)),
+    "LeftHand": ((1, 0.3, 1), (1.5, 1.85, 0)), "RightHand": ((1, 0.3, 1), (-1.5, 1.85, 0)),
 }
-BASE = {"tissu": (0.78, 0.75, 0.66), "cuir": (0.43, 0.30, 0.20), "plaque": (0.59, 0.61, 0.66)}
+BASE = {"tissu": (0.78, 0.75, 0.66), "cuir": (0.43, 0.30, 0.20), "plaque": (0.49, 0.52, 0.58)}
 PAL = {  # main teinte, accent, lueur (sRGB 0-1)
     "braise": ((.59, .24, .16), (.92, .51, .20), (1, .67, .27)), "givre": ((.47, .63, .78), (.78, .90, .98), (.59, .86, 1)),
     "foudre": ((.43, .43, .59), (.90, .86, .47), (1, .96, .55)), "ombre": ((.24, .20, .31), (.51, .35, .67), (.75, .43, 1)),
@@ -43,7 +46,7 @@ def mat(name, color, glow=False, rough=0.6, metal=0.0):
     b.inputs["Metallic"].default_value = metal
     if glow:
         b.inputs["Emission Color"].default_value = (*color, 1)
-        b.inputs["Emission Strength"].default_value = 3.0
+        b.inputs["Emission Strength"].default_value = 1.6
     return m
 
 
@@ -76,17 +79,20 @@ def make_part(p, material, theme):
         bev.segments = 3
     bpy.ops.object.shade_smooth()
     pal = PAL[theme]
-    col = {"main": tuple(a * 0.5 + b * 0.5 for a, b in zip(BASE[material], pal[0])) if material != "plaque" else tuple(a * 0.65 + b * 0.35 for a, b in zip(BASE[material], pal[0])),
-           "trim": pal[1], "glow": pal[2], "dark": tuple(0.13 * 0.75 + c * 0.25 for c in pal[0])}[p["col"]]
+    col = {"main": tuple(a * 0.5 + b * 0.5 for a, b in zip(BASE[material], pal[0])) if material != "plaque" else tuple(a * 0.78 + b * 0.22 for a, b in zip(BASE[material], pal[0])),
+           "trim": pal[1], "glow": pal[2], "dark": tuple(0.13 * 0.75 + c * 0.25 for c in pal[0]),
+           "cloth": tuple(c * 0.85 for c in pal[0]), "gold": (0.84, 0.69, 0.31), "metal": BASE["plaque"]}[p["col"]]
+    metallic = p["col"] in ("gold", "metal") or (material == "plaque" and not p["glow"] and p["col"] != "cloth")
     o.data.materials.append(mat(f"{material}_{theme}_{p['col']}_{int(p['glow'])}", col, p["glow"], 0.35 if material == "plaque" else 0.8,
-                                0.7 if (material == "plaque" and not p["glow"]) else 0.0))
+                                0.7 if metallic else 0.0))
     return o
 
 
-def build(pid, parts):
-    for o in list(bpy.data.objects):
-        if o.name not in ("sun", "cam"):
-            bpy.data.objects.remove(o, do_unlink=True)
+def build(pid, parts, clear=True):
+    if clear:
+        for o in list(bpy.data.objects):
+            if o.name not in ("sun", "cam"):
+                bpy.data.objects.remove(o, do_unlink=True)
     _, material, _, idx = pid.split("_")
     theme = spec.THEMES[int(idx) - 1]
     objs = [make_part(p, material, theme) for p in parts]
@@ -114,7 +120,67 @@ def sheets():
             render_sheet(ids, os.path.join(ROOT, "preview", f"{mat}_{slot}.png"), 224)
 
 
+def render_sets(out_dir, size=520):
+    """Rendu d'ensembles complets (casque + plastron + bottes) sur mannequin, vus de trois quarts."""
+    from PIL import Image
+    os.makedirs(out_dir, exist_ok=True)
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 32
+    scene.cycles.use_denoising = False
+    scene.render.resolution_x = scene.render.resolution_y = size
+    scene.world = scene.world or bpy.data.worlds.new("w")
+    scene.world.use_nodes = True
+    bg = scene.world.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (0.16, 0.17, 0.2, 1)
+    bg.inputs["Strength"].default_value = 1.2
+    if "sun" not in bpy.data.objects:
+        sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+        sun.data.energy = 4
+        sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
+        scene.collection.objects.link(sun)
+    allp = spec.pieces()
+    tiles = []
+    for mat_name in spec.MATERIALS:
+        for idx in (1, 2, 5, 11):
+            first = True
+            for slot in spec.SLOTS:
+                pid = f"armure_{mat_name}_{slot}_{idx:02d}"
+                build(pid, allp[pid], clear=first)
+                first = False
+            for name, (sz, ct) in BONES.items():
+                bpy.ops.mesh.primitive_cube_add(size=1)
+                m = bpy.context.object
+                m.name = "mannequin_" + name
+                m.scale = (sz[0], sz[2], sz[1])
+                m.location = to_blender(ct)
+                m.data.materials.append(mat("mannequin", (0.35, 0.33, 0.32)))
+            cam = bpy.data.objects.get("cam") or bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+            if "cam" not in scene.objects:
+                scene.collection.objects.link(cam)
+            cam.data.type = "ORTHO"
+            cam.data.ortho_scale = 7.2
+            center = Vector((0, 0, 2.6))
+            cam.location = center + Vector((-4.5, 8.0, 1.2))
+            cam.rotation_euler = (center - cam.location).to_track_quat("-Z", "Y").to_euler()
+            scene.camera = cam
+            path = os.path.join(out_dir, f"_{mat_name}_{idx}.png")
+            scene.render.filepath = path
+            bpy.ops.render.render(write_still=True)
+            tiles.append(Image.open(path).convert("RGB"))
+            os.remove(path)
+    cols = 4
+    sheet = Image.new("RGB", (cols * size, ((len(tiles) + cols - 1) // cols) * size))
+    for i, t in enumerate(tiles):
+        sheet.paste(t, ((i % cols) * size, (i // cols) * size))
+    sheet.save(os.path.join(out_dir, "ensembles.png"))
+
+
 def main():
+    if "--sets" in sys.argv:
+        render_sets(os.path.join(ROOT, "preview"))
+        return
     if "--sheets" in sys.argv:
         sheets()
         return
