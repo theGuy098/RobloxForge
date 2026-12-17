@@ -25,7 +25,7 @@ function Smithing.parseMaterials(text: string): { { id: string, count: number } 
 	local list = {}
 	local total = 0
 	for entry in string.gmatch(text, "[^,]+") do
-		local id, count = string.match(entry, "^([%w_]+):(%d+)$")
+		local id, count = string.match(entry, "^([%w_@]+):(%d+)$")
 		if id == nil or count == nil then
 			return nil
 		end
@@ -69,6 +69,21 @@ function Smithing.pickWeapon(
 			if weapon.itemLevel > level then
 				distance += 0.5
 			end
+			if distance < bestDistance then
+				best, bestDistance = weapon, distance
+			end
+		end
+	end
+	return best
+end
+
+-- Arme d'une catégorie au numéro de modèle donné (1 à 26), quelle que soit sa rareté de catalogue.
+function Smithing.pickVariant(weapons: { any }, category: string, variant: number): any?
+	local best = nil
+	local bestDistance = math.huge
+	for _, weapon in weapons do
+		if weapon.category == category then
+			local distance = math.abs(weapon.itemLevel - variant)
 			if distance < bestDistance then
 				best, bestDistance = weapon, distance
 			end
@@ -127,6 +142,11 @@ function Smithing.price(itemLevel: number): number
 	return 30 + 20 * (itemLevel - 1)
 end
 
+-- Prix d'un équipement : le niveau (par dizaines) compte le plus, le modèle (1 à 26) un peu.
+function Smithing.priceFor(itemLevel: number, variant: number): number
+	return math.floor((30 + 3 * (itemLevel - 1)) * (1 + 0.25 * (variant - 1) / 25))
+end
+
 -- Offres du forgeron : les 3 armes communes les plus simples de chaque catégorie.
 function Smithing.shopOffers(weapons: { any }, categories: { string }): { any }
 	local offers = {}
@@ -147,7 +167,7 @@ function Smithing.shopOffers(weapons: { any }, categories: { string }): { any }
 				name = weapon.name,
 				category = category,
 				itemLevel = weapon.itemLevel,
-				price = Smithing.price(weapon.itemLevel),
+				price = Smithing.priceFor(10, weapon.itemLevel),
 			})
 		end
 	end

@@ -12,6 +12,8 @@ local ClassData = require(Shared.data.ClassData)
 local Stats = require(Shared.logic.Stats)
 local Destiny = require(Shared.logic.Destiny)
 local DestinyData = require(Shared.data.DestinyData)
+local ItemStats = require(Shared.logic.ItemStats)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
@@ -29,6 +31,30 @@ local ProgressionService = {}
 function ProgressionService.destinyBonus(player: Player, kind: string, category: string?): number
 	local data = DataService.get(player)
 	return if data then destiny.bonus(data.destiny, kind, category) else 0
+end
+
+local variantByWeapon: { [string]: number } = {}
+for _, weapon in WeaponCatalog.weapons do
+	variantByWeapon[weapon.id] = weapon.itemLevel
+end
+
+-- Facteur de dégâts de l'arme équipée : niveau de l'arme (bridé au niveau du joueur), rareté, modèle.
+-- Sans arme forgée équipée : 1 (aucun malus).
+function ProgressionService.weaponFactor(player: Player): number
+	local data = DataService.get(player)
+	if data == nil or data.equippedWeaponId == nil then
+		return 1
+	end
+	local item = data.items[data.equippedWeaponId]
+	if item == nil then
+		return 1
+	end
+	return ItemStats.damageFactor(
+		item.itemLevel,
+		item.rarity,
+		variantByWeapon[item.defId] or 1,
+		data.level
+	)
 end
 
 type KillListener = (player: Player, monsterLevel: number) -> ()

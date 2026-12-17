@@ -7,7 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
 local Loot = require(Shared.logic.Loot)
-local MaterialData = require(Shared.data.MaterialData)
+local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -46,8 +46,21 @@ function LootService.apply(
 		given.ecus = reward.ecus
 	end
 	for _, material in reward.materials do
-		if ForgeService.addMaterial(player, material.id, material.count) then
-			table.insert(given.materials, material)
+		-- Chaque exemplaire tire sa rareté (99 % commun, 0,6 % rare, 0,3 % épique, 0,1 % légendaire).
+		local byRarity: { [string]: number } = {}
+		for _ = 1, math.min(material.count, 200) do
+			local rarity = ItemStats.rollMaterialRarity(rng)
+			byRarity[rarity] = (byRarity[rarity] or 0) + 1
+		end
+		byRarity.commun = (byRarity.commun or 0) + math.max(0, material.count - 200)
+		for _, rarity in ItemStats.rarityOrder do
+			local n = byRarity[rarity]
+			if n and n > 0 then
+				local key = ItemStats.materialKey(material.id, rarity)
+				if ForgeService.addMaterial(player, key, n) then
+					table.insert(given.materials, { id = key, count = n })
+				end
+			end
 		end
 	end
 	for _, drop in reward.equipment do
@@ -89,8 +102,7 @@ function LootService.bossDrop(player: Player, speciesId: string, level: number)
 	local chance = 0.45
 	for _ = 1, 3 do
 		if rng() < chance then
-			local drop =
-				Loot.equipment(ForgeService.lootContext, Loot.itemLevel(level), rollRarity, rng)
+			local drop = Loot.equipment(ForgeService.lootContext, level, rollRarity, rng)
 			if drop then
 				table.insert(reward.equipment, drop)
 			end

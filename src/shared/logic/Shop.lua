@@ -3,7 +3,7 @@
 -- d'achat PERSONNELLES qui se renouvellent chaque jour. Aucun accès aux données du jeu : tout est injecté
 -- (voir shared/data/ShopData et le contexte construit par ShopService).
 
-local Loot = require("./Loot")
+local ItemStats = require("./ItemStats")
 local Seeded = require("./Seeded")
 local Smithing = require("./Smithing")
 
@@ -17,6 +17,7 @@ export type Offer = {
 	limit: number, -- achats permis par jour pour un joueur
 	rarity: string?,
 	itemLevel: number?,
+	variant: number?,
 	rotating: boolean,
 }
 
@@ -102,13 +103,14 @@ function Shop.offers(
 	npcId: string,
 	name: string,
 	level: number,
-	day: number
+	day: number,
+	playerLevel: number?
 ): { Offer }
 	local data = ctx.data
 	local profile = data.profiles[Shop.profile(data, npcId, name)]
 	local out: { Offer } = {}
 	local taken: { [string]: boolean } = {}
-	local itemLevel = Loot.itemLevel(level)
+	local equipLevel = playerLevel or level
 
 	local function limitFor(kind: string, rng: () -> number): number
 		local range = data.limits[kind]
@@ -155,36 +157,45 @@ function Shop.offers(
 				end
 			elseif spec.kind == "armor" then
 				local slots = { "casque", "plastron", "bottes" }
-				local target = math.max(1, itemLevel + math.floor(rng() * 5) - 2)
+				local variant = 1
+					+ math.floor(rng() * ItemStats.VARIANT_MAX) % ItemStats.VARIANT_MAX
 				local piece =
-					Smithing.pickArmor(ctx.armor, pick(slots, rng), spec.material, target, rng)
+					Smithing.pickArmor(ctx.armor, pick(slots, rng), spec.material, variant, rng)
 				if piece then
 					local rarity = if spec.tier == "rare" then "rare" else "commun"
+					local itemLevel = ItemStats.dropLevel(equipLevel, rng)
 					offer = {
-						id = "a:" .. piece.id .. ":" .. rarity,
+						id = "a:" .. piece.id .. ":" .. rarity .. ":" .. itemLevel,
 						kind = "armor",
 						ref = piece.id,
 						rarity = rarity,
-						itemLevel = piece.level,
-						price = math.floor(piece.price * (ctx.priceMultiplier[rarity] or 1)),
+						itemLevel = itemLevel,
+						variant = piece.level,
+						price = math.floor(
+							piece.price
+								* (0.5 + itemLevel / 20)
+								* (ctx.priceMultiplier[rarity] or 1)
+						),
 					}
 				end
 			else
 				local category = pick(ctx.categories, rng)
 				local rarity = if spec.tier == "rare" then "rare" else "commun"
-				local target = math.max(1, itemLevel + math.floor(rng() * 3) - 1)
-				local weapon = Smithing.pickWeapon(ctx.weapons, category, rarity, target)
-					or Smithing.pickWeapon(ctx.weapons, category, "commun", target)
+				local variant = 1
+					+ math.floor(rng() * ItemStats.VARIANT_MAX) % ItemStats.VARIANT_MAX
+				local weapon = Smithing.pickVariant(ctx.weapons, category, variant)
 				if weapon then
+					local itemLevel = ItemStats.dropLevel(equipLevel, rng)
 					offer = {
-						id = "w:" .. weapon.id,
+						id = "w:" .. weapon.id .. ":" .. rarity .. ":" .. itemLevel,
 						kind = "weapon",
 						ref = weapon.id,
-						rarity = weapon.rarity,
-						itemLevel = weapon.itemLevel,
+						rarity = rarity,
+						itemLevel = itemLevel,
+						variant = weapon.itemLevel,
 						price = math.floor(
-							Smithing.price(weapon.itemLevel)
-								* (ctx.priceMultiplier[weapon.rarity] or 1)
+							Smithing.priceFor(itemLevel, weapon.itemLevel)
+								* (ctx.priceMultiplier[rarity] or 1)
 						),
 					}
 				end

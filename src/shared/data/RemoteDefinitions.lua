@@ -19,6 +19,7 @@ type ValidatorsModule = {
 	oneOf: (options: { string }) -> Validator,
 	guid: () -> Validator,
 	number: (min: number?, max: number?) -> Validator,
+	optional: (inner: Validator) -> Validator,
 }
 
 local RemoteDefinitions = {}
@@ -47,7 +48,23 @@ function RemoteDefinitions.build(
 		or { recipes = { "none" }, consumables = { "none" }, materials = { "none" } }
 	local craftRecipeValidator = validators.oneOf(craftIds.recipes)
 	local consumableValidator = validators.oneOf(craftIds.consumables)
-	local materialValidator = validators.oneOf(craftIds.materials)
+	local baseMaterial = validators.oneOf(craftIds.materials)
+	-- Un matériau peut porter une rareté : « id », « id@rare », « id@epique » ou « id@legendaire ».
+	local function materialValidator(value: any): (boolean, string?)
+		if type(value) ~= "string" then
+			return false, "expected string"
+		end
+		local base = string.match(value :: string, "^(.-)@%a+$") or value
+		if
+			base ~= value
+			and not string.match(value :: string, "@(rare)$")
+			and not string.match(value :: string, "@(epique)$")
+			and not string.match(value :: string, "@(legendaire)$")
+		then
+			return false, "value not allowed"
+		end
+		return baseMaterial(base)
+	end
 	local failureValidator = validators.oneOf({ "salvage", "lose" })
 	local npcIds = npc or { npcs = { "none" }, quests = { "none" }, places = { "none" } }
 	local npcValidator = validators.oneOf(npcIds.npcs)
@@ -226,7 +243,11 @@ function RemoteDefinitions.build(
 		{
 			name = "ForgeFree",
 			kind = "function",
-			args = { validators.string(1, 300), validators.string(1, 300) },
+			args = {
+				validators.string(1, 300),
+				validators.string(1, 300),
+				validators.optional(validators.integer(1, 100000)),
+			},
 			rate = { capacity = 5, refill = 2 },
 		},
 		{

@@ -4,6 +4,7 @@
 -- (la même fonction que la forge : mêmes probabilités qu'à l'artisanat).
 
 local Smithing = require("./Smithing")
+local ItemStats = require("./ItemStats")
 
 local Loot = {}
 
@@ -14,7 +15,7 @@ export type Context = {
 	materials: { { id: string, level: number } },
 }
 
-export type Drop = { defId: string, itemLevel: number, rarity: string }
+export type Drop = { defId: string, itemLevel: number, rarity: string, variant: number }
 
 -- Les armes et armures vont de 1 à 26 ; les joueurs et les boss montent jusqu'à ~90.
 Loot.MAX_ITEM_LEVEL = 26
@@ -27,7 +28,8 @@ local function pick<T>(list: { T }, rng: () -> number): T
 	return list[1 + math.floor(rng() * #list) % #list]
 end
 
--- Un équipement au niveau visé : une arme ou une pièce d'armure, une fois sur deux.
+-- Un équipement : une arme ou une pièce d'armure, au niveau (par dizaines) de la fourchette du joueur.
+-- Le modèle (1 à 26) est tiré au hasard : il ne change les stats que de 25 % au plus.
 function Loot.equipment(
 	ctx: Context,
 	level: number,
@@ -35,20 +37,26 @@ function Loot.equipment(
 	rng: () -> number
 ): Drop?
 	local rarity = rollRarity()
+	local itemLevel = ItemStats.dropLevel(level, rng)
+	local variant = 1 + math.floor(rng() * ItemStats.VARIANT_MAX) % ItemStats.VARIANT_MAX
 	if rng() < 0.5 then
 		local slots = { "casque", "plastron", "bottes" }
-		local piece = Smithing.pickArmor(ctx.armor, pick(slots, rng), nil, level, rng)
+		local piece = Smithing.pickArmor(ctx.armor, pick(slots, rng), nil, variant, rng)
 		if piece then
-			return { defId = piece.id, itemLevel = piece.level, rarity = rarity }
+			return {
+				defId = piece.id,
+				itemLevel = itemLevel,
+				rarity = rarity,
+				variant = piece.level,
+			}
 		end
 	end
 	local category = pick(ctx.categories, rng)
-	local weapon = Smithing.pickWeapon(ctx.weapons, category, rarity, level)
-		or Smithing.pickWeapon(ctx.weapons, category, "commun", level)
+	local weapon = Smithing.pickVariant(ctx.weapons, category, variant)
 	if weapon == nil then
 		return nil
 	end
-	return { defId = weapon.id, itemLevel = weapon.itemLevel, rarity = weapon.rarity }
+	return { defId = weapon.id, itemLevel = itemLevel, rarity = rarity, variant = weapon.itemLevel }
 end
 
 export type ChestReward = {
@@ -100,8 +108,7 @@ function Loot.chest(
 	local chance = spec.equipChance
 	for _ = 1, spec.equipMax do
 		if rng() < chance then
-			local drop =
-				Loot.equipment(ctx, Loot.itemLevel(playerLevel, spec.levelBonus), rollRarity, rng)
+			local drop = Loot.equipment(ctx, playerLevel + spec.levelBonus * 5, rollRarity, rng)
 			if drop then
 				table.insert(reward.equipment, drop)
 			end

@@ -65,8 +65,8 @@ local function merchant(npcId: string): any?
 	return if npc and npc.role == "marchand" then npc else nil
 end
 
-local function offersOf(npc: any, day: number): { Shop.Offer }
-	return Shop.offers(context, npc.id, npc.name, levelOf(npc), day)
+local function offersOf(npc: any, day: number, playerLevel: number?): { Shop.Offer }
+	return Shop.offers(context, npc.id, npc.name, levelOf(npc), day, playerLevel)
 end
 
 local function view(player: Player, npc: any, now: number): { [string]: any }?
@@ -76,7 +76,7 @@ local function view(player: Player, npc: any, now: number): { [string]: any }?
 	end
 	local day = Shop.dayNumber(now)
 	local list = {}
-	for _, offer in offersOf(npc, day) do
+	for _, offer in offersOf(npc, day, data.level) do
 		local bought = Shop.bought(data.shopBuys, Shop.key(npc.id, offer.id), day)
 		table.insert(list, {
 			id = offer.id,
@@ -87,6 +87,7 @@ local function view(player: Player, npc: any, now: number): { [string]: any }?
 			bought = bought,
 			rarity = offer.rarity,
 			itemLevel = offer.itemLevel,
+			variant = offer.variant,
 			rotating = offer.rotating,
 		})
 	end
@@ -116,7 +117,7 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	local now = os.time()
 	local day = Shop.dayNumber(now)
 	local offer: Shop.Offer? = nil
-	for _, candidate in offersOf(npc, day) do
+	for _, candidate in offersOf(npc, day, data.level) do
 		if candidate.id == offerId then
 			offer = candidate
 		end
@@ -148,8 +149,9 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	else
 		local given = ForgeService.grantDrop(player, {
 			defId = offer.ref,
-			itemLevel = offer.itemLevel or 1,
+			itemLevel = offer.itemLevel or 10,
 			rarity = offer.rarity or "commun",
+			variant = offer.variant or 1,
 		})
 		if not given then
 			return reply(player, npc, false, "inventory_full")

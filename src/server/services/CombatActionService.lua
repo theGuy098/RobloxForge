@@ -178,6 +178,7 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 	local base = ProgressionService.damageOf(actor.player)
 		* strike.units
 		* (1 + ProgressionService.destinyBonus(actor.player, "degats", actor.category))
+		* ProgressionService.weaponFactor(actor.player)
 	local hits = {}
 	for index, foe in targets do
 		if not foe.alive() then

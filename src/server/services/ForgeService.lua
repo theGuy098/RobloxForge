@@ -25,6 +25,7 @@ local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ArmorData = require(Shared.data.ArmorData)
 local DestinyService = require(script.Parent.DestinyService)
 local Loot = require(Shared.logic.Loot)
+local ItemStats = require(Shared.logic.ItemStats)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local LoadoutService = require(script.Parent.LoadoutService)
@@ -54,6 +55,8 @@ for _, material in MaterialData.materials do
 end
 -- Forge d'armure : catégories « armure_<emplacement> » à côté des catégories d'armes.
 local ARMOR_PREFIX = "armure_"
+-- Bonus de forge (rareté de l'objet) apporté par un matériau rare, épique ou légendaire.
+local MATERIAL_RARITY_FORGE: { [string]: number } = { rare = 4, epique = 12, legendaire = 30 }
 
 local weaponById: { [string]: any } = {}
 for _, weapon in WeaponCatalog.weapons do
@@ -131,6 +134,15 @@ local function context(data: DataService.PlayerData): (number, number, number)
 	return effective, statScore(data), classes.affinity(data.classId, "craft")
 end
 
+local function variantOf(defId: string): number
+	local piece = ArmorData.byId[defId]
+	if piece then
+		return piece.level
+	end
+	local weapon = weaponById[defId]
+	return if weapon then weapon.itemLevel else 1
+end
+
 local function snapshot(data: DataService.PlayerData): { [string]: any }
 	local effective, score, affinity = context(data)
 	local materials = {}
@@ -151,6 +163,7 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			rarity = item.rarity,
 			power = item.power,
 			damaged = item.damaged,
+			variant = variantOf(item.defId),
 		})
 	end
 	table.sort(items, function(a, b)
@@ -167,6 +180,8 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 	end
 	return {
 		forgeLevel = data.forgeLevel,
+		forgeLevels = ItemStats.forgeLevels(data.forgeLevel),
+		playerLevel = data.level,
 		forgeXp = data.forgeXp,
 		xpToNext = forge.xpToNext(data.forgeLevel),
 		materials = materials,
@@ -187,7 +202,11 @@ end
 -- Ajoute des matériaux (butin, achat, démontage). Renvoie false si le matériau est inconnu.
 function ForgeService.addMaterial(player: Player, materialId: string, count: number): boolean
 	local data = DataService.get(player)
-	if data == nil or catalog.material(materialId) == nil or count < 1 then
+	if
+		data == nil
+		or catalog.material((ItemStats.parseMaterialKey(materialId))) == nil
+		or count < 1
+	then
 		return false
 	end
 	data.materials[materialId] = (data.materials[materialId] or 0) + count
@@ -222,7 +241,7 @@ function ForgeService.grantDrop(player: Player, drop: Loot.Drop): boolean
 		defId = drop.defId,
 		itemLevel = drop.itemLevel,
 		rarity = drop.rarity,
-		power = forge.itemPower(drop.itemLevel, drop.rarity),
+		power = ItemStats.power(drop.itemLevel, drop.rarity, drop.variant or 1),
 		damaged = false,
 	}
 	push(player, data)
@@ -238,7 +257,12 @@ end
 
 -- Forge libre : aucune recette. Les matériaux donnent le niveau visé, la forge et le savoir-faire
 -- donnent la rareté, et une catégorie techniques relève le niveau visé.
-local function forgeFree(player: Player, category: string, text: string): any
+local function forgeFree(
+	player: Player,
+	category: string,
+	text: string,
+	requestedLevel: number?
+): any
 	local data = DataService.get(player)
 	if data == nil then
 		return nil
@@ -264,19 +288,23 @@ local function forgeFree(player: Player, category: string, text: string): any
 		return { ok = false, reason = "invalid_materials", state = snapshot(data) }
 	end
 	local weightedLevel, total = 0, 0
+	local rarityBonus = 0
 	local families: { [string]: number } = {}
 	for _, entry in list do
-		if materialLevel[entry.id] == nil then
+		local baseId, materialRarity = ItemStats.parseMaterialKey(entry.id)
+		if materialLevel[baseId] == nil then
 			return { ok = false, reason = "unknown_material", state = snapshot(data) }
 		end
 		if (data.materials[entry.id] or 0) < entry.count then
 			return { ok = false, reason = "not_enough_materials", state = snapshot(data) }
 		end
-		weightedLevel += materialLevel[entry.id] * entry.count
+		weightedLevel += materialLevel[baseId] * entry.count
 		total += entry.count
-		families[materialFamily[entry.id]] = (families[materialFamily[entry.id]] or 0) + entry.count
+		rarityBonus += (MATERIAL_RARITY_FORGE[materialRarity] or 0) * entry.count
+		families[materialFamily[baseId]] = (families[materialFamily[baseId]] or 0) + entry.count
 	end
 	local effective, score, affinity = context(data)
+	local itemLevel = ItemStats.clampForgeLevel(requestedLevel, data.forgeLevel)
 	local target = forge.itemLevel(weightedLevel / total, data.forgeLevel)
 		+ (Smithing.hardness[category] or 0)
 
@@ -293,7 +321,7 @@ local function forgeFree(player: Player, category: string, text: string): any
 		return { ok = false, reason = "failed", state = snapshot(data) }
 	end
 
-	local rarity = forge.rollRarity(effective, function()
+	local rarity = forge.rollRarity(effective + rarityBonus / math.max(1, total), function()
 		return random:NextNumber()
 	end)
 	if armorSlot ~= nil then
@@ -313,19 +341,19 @@ local function forgeFree(player: Player, category: string, text: string): any
 		local armorId = HttpService:GenerateGUID(false)
 		data.items[armorId] = {
 			defId = piece.id,
-			itemLevel = piece.level,
+			itemLevel = itemLevel,
 			rarity = rarity,
-			power = forge.itemPower(piece.level, rarity),
+			power = ItemStats.power(itemLevel, rarity, piece.level),
 			damaged = false,
 		}
 		local aLevel, aXp =
-			forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(piece.level, rarity))
+			forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 		data.forgeLevel, data.forgeXp = aLevel, aXp
 		AuditLog.record("forge_free", {
 			userId = player.UserId,
 			category = category,
 			rarity = rarity,
-			itemLevel = piece.level,
+			itemLevel = itemLevel,
 		})
 		push(player, data)
 		return {
@@ -336,37 +364,33 @@ local function forgeFree(player: Player, category: string, text: string): any
 			state = snapshot(data),
 		}
 	end
-	local weapon = Smithing.pickWeapon(WeaponCatalog.weapons, category, rarity, target)
-		or Smithing.pickWeapon(WeaponCatalog.weapons, category, "commun", target)
+	local weapon = Smithing.pickVariant(WeaponCatalog.weapons, category, target)
 	if weapon == nil then
 		return { ok = false, reason = "no_weapon", state = snapshot(data) }
 	end
 	local itemId = HttpService:GenerateGUID(false)
 	data.items[itemId] = {
 		defId = weapon.id,
-		itemLevel = weapon.itemLevel,
-		rarity = weapon.rarity,
-		power = forge.itemPower(weapon.itemLevel, weapon.rarity),
+		itemLevel = itemLevel,
+		rarity = rarity,
+		power = ItemStats.power(itemLevel, rarity, weapon.itemLevel),
 		damaged = false,
 	}
-	local level, xp = forge.addForgeXp(
-		data.forgeLevel,
-		data.forgeXp,
-		forge.xpForItem(weapon.itemLevel, weapon.rarity)
-	)
+	local level, xp =
+		forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 	data.forgeLevel, data.forgeXp = level, xp
 	AuditLog.record("forge_free", {
 		userId = player.UserId,
 		category = category,
-		rarity = weapon.rarity,
-		itemLevel = weapon.itemLevel,
+		rarity = rarity,
+		itemLevel = itemLevel,
 	})
 	push(player, data)
 	return {
 		ok = true,
 		itemId = itemId,
 		weaponId = weapon.id,
-		rarity = weapon.rarity,
+		rarity = rarity,
 		state = snapshot(data),
 	}
 end
@@ -377,9 +401,12 @@ function ForgeService.start()
 		return if data then snapshot(data) else nil
 	end)
 
-	RemoteService.on("ForgeFree", function(player: Player, category: string, text: string): any
-		return forgeFree(player, category, text)
-	end)
+	RemoteService.on(
+		"ForgeFree",
+		function(player: Player, category: string, text: string, level: number?): any
+			return forgeFree(player, category, text, level)
+		end
+	)
 
 	-- Achat chez le forgeron : armes communes les plus simples, prix fixe, objet ajouté au stockage.
 	RemoteService.on("BuyWeapon", function(player: Player, weaponId: string): any
@@ -409,9 +436,9 @@ function ForgeService.start()
 		data.ecus -= offer.price
 		data.items[HttpService:GenerateGUID(false)] = {
 			defId = weapon.id,
-			itemLevel = weapon.itemLevel,
-			rarity = weapon.rarity,
-			power = forge.itemPower(weapon.itemLevel, weapon.rarity),
+			itemLevel = ItemStats.MIN_LEVEL,
+			rarity = "commun",
+			power = ItemStats.power(ItemStats.MIN_LEVEL, "commun", weapon.itemLevel),
 			damaged = false,
 		}
 		AuditLog.record(
@@ -434,6 +461,9 @@ function ForgeService.start()
 			local item = data.items[itemId]
 			if item == nil or weaponById[item.defId] == nil then
 				return { ok = false, reason = "unknown_item", state = snapshot(data) }
+			end
+			if not ItemStats.canEquip(data.level, item.itemLevel) then
+				return { ok = false, reason = "level_too_low", state = snapshot(data) }
 			end
 			data.equippedWeaponId = itemId
 		end
@@ -514,6 +544,9 @@ function ForgeService.start()
 			return { ok = false, reason = "unknown_item", state = snapshot(data) }
 		end
 		local equipment = data.equipment or {}
+		if not ItemStats.canEquip(data.level, item.itemLevel) then
+			return { ok = false, reason = "level_too_low", state = snapshot(data) }
+		end
 		equipment[piece.slot] = itemId
 		data.equipment = equipment
 		refreshEquipmentScore(data)

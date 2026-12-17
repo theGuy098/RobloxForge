@@ -3,6 +3,8 @@
 -- triviales sans gain, plafond d'XP par heure), consommables et boutique PNJ.
 -- Logique pure : données et horloge injectées (`now` en secondes).
 
+local ItemStats = require("./ItemStats")
+
 export type Skill = { level: number, xp: number, windowStart: number, windowXp: number }
 export type State = {
 	skills: { [string]: Skill },
@@ -32,6 +34,29 @@ export type Crafting = {
 }
 
 local Crafting = {}
+
+-- Un matériau « commun » se retrouve aussi sous ses variantes rares : une recette les accepte toutes
+-- (les communs d'abord, les plus précieux en dernier).
+local function ownedWithRarities(state: State, id: string): number
+	local total = 0
+	for _, rarity in ItemStats.rarityOrder do
+		total += state.materials[ItemStats.materialKey(id, rarity)] or 0
+	end
+	return total
+end
+
+local function takeWithRarities(state: State, id: string, count: number)
+	local left = count
+	for _, rarity in ItemStats.rarityOrder do
+		local key = ItemStats.materialKey(id, rarity)
+		local have = state.materials[key] or 0
+		local used = math.min(have, left)
+		if used > 0 then
+			state.materials[key] = have - used
+			left -= used
+		end
+	end
+end
 
 function Crafting.new(data: any, materialData: any, consumableData: any, recipeData: any): Crafting
 	local materials: { [string]: any } = {}
@@ -77,8 +102,14 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		return entry
 	end
 	local function materialValue(materialId: string): number
-		local material = materials[materialId]
-		return if material then data.materialBaseValue * material.level else 0
+		local base, rarity = ItemStats.parseMaterialKey(materialId)
+		local material = materials[base]
+		return if material
+			then data.materialBaseValue
+				* material.level
+				* (ItemStats.rarityMultiplier[rarity] or 1)
+				* (if rarity == "commun" then 1 else 3)
+			else 0
 	end
 
 	local function craft(state: State, recipeId: string, now: number): Result
@@ -91,12 +122,12 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 			return { ok = false, reason = "level_too_low" }
 		end
 		for _, input in recipe.inputs do
-			if (state.materials[input.material] or 0) < input.count then
+			if ownedWithRarities(state, input.material) < input.count then
 				return { ok = false, reason = "missing_materials" }
 			end
 		end
 		for _, input in recipe.inputs do
-			state.materials[input.material] = (state.materials[input.material] or 0) - input.count
+			takeWithRarities(state, input.material, input.count)
 		end
 		local output = recipe.output
 		if output.kind == "material" then
@@ -158,7 +189,7 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		materialId: string,
 		count: number
 	): (boolean, string?, number)
-		if materials[materialId] == nil or count < 1 then
+		if materials[(ItemStats.parseMaterialKey(materialId))] == nil or count < 1 then
 			return false, "unknown_item", 0
 		end
 		if (state.materials[materialId] or 0) < count then
