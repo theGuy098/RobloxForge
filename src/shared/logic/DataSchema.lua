@@ -41,6 +41,8 @@ export type PlayerData = {
 	books: { [string]: { classId: string, state: string } },
 	ecus: number,
 	equippedWeaponId: string?,
+	-- Armures portées : emplacement (casque, plastron, bottes) -> identifiant d'objet. Facultatif.
+	equipment: { [string]: string }?,
 	vip: { active: boolean, expiresAt: number },
 	matchmaking: { equipmentScore: number, questScore: number, category: string },
 	-- PNJ : lieux découverts et quêtes secondaires. Facultatifs (absents des profils plus anciens),
@@ -293,6 +295,16 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if d.equippedWeaponId ~= nil and type(d.equippedWeaponId) ~= "string" then
 			return false, "invalid equipped weapon"
+		end
+		if d.equipment ~= nil then
+			if type(d.equipment) ~= "table" then
+				return false, "invalid equipment"
+			end
+			for slot, uid in d.equipment :: { [any]: any } do
+				if type(slot) ~= "string" or type(uid) ~= "string" then
+					return false, "invalid equipment slot"
+				end
+			end
 		end
 		if not isNonNegativeInteger(d.forgeLevel) or not isNonNegativeInteger(d.forgeXp) then
 			return false, "invalid forge"

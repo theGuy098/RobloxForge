@@ -12,6 +12,8 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ClassData = require(Shared.data.ClassData)
+local ArmorBuilder = require(Shared.logic.ArmorBuilder)
+local ArmorData = require(Shared.data.ArmorData)
 local VfxRules = require(Shared.logic.VfxRules)
 local WeaponAccess = require(Shared.logic.WeaponAccess)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
@@ -501,7 +503,29 @@ local function refresh(player: Player)
 		return
 	end
 	local items = (data :: any).items
-	local armorType, armorRarity = VfxRules.pickArmor(items)
+	-- Armures portées : habille le personnage (visible de tous) et publie type et rareté pour les auras.
+	local worn: { [string]: any } = {}
+	for _, slot in ArmorData.slots do
+		local uid = if data.equipment then data.equipment[slot] else nil
+		local item = if uid then items[uid] else nil
+		local pieceId = if item and ArmorData.byId[item.defId] then item.defId else nil
+		if pieceId then
+			worn[slot] = item
+		end
+		local attr = "Worn_" .. slot
+		if
+			character:GetAttribute(attr) ~= pieceId
+			or (pieceId and character:FindFirstChild("Armor_" .. slot) == nil)
+		then
+			character:SetAttribute(attr, pieceId)
+			if pieceId then
+				ArmorBuilder.attach(character, pieceId)
+			else
+				ArmorBuilder.clear(character, slot)
+			end
+		end
+	end
+	local armorType, armorRarity = VfxRules.pickArmor(worn)
 	character:SetAttribute("ArmorType", armorType)
 	character:SetAttribute("ArmorRarity", armorRarity)
 
@@ -549,6 +573,11 @@ end
 
 LoadoutService.refresh = safeRefresh
 LoadoutService.carry = carry
+
+-- Le créateur (ou tout joueur en Studio) peut se donner des pièces d'essai.
+function LoadoutService.canUseDebug(player: Player): boolean
+	return canUseArsenal(player)
+end
 
 function LoadoutService.weaponCategory(player: Player): string
 	local category = player.Character and player.Character:GetAttribute("WeaponCategory")

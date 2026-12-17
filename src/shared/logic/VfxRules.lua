@@ -16,6 +16,8 @@ local VfxRules = {}
 
 local RARITY_RANK: { [string]: number } = { commun = 1, rare = 2, epique = 3, legendaire = 4 }
 local ARMOR_TYPES: { [string]: boolean } = { leger = true, moyen = true, lourd = true }
+-- Les pièces d'armure s'appellent armure_<matière>_… : la matière donne la catégorie.
+local MATERIAL_TYPE: { [string]: string } = { tissu = "leger", cuir = "moyen", plaque = "lourd" }
 local DEFAULT_WEAPON = "epees"
 local DEFAULT_ARMOR = "moyen"
 
@@ -154,6 +156,7 @@ function VfxRules.pickArmor(items: { [string]: any }?): (string?, string?)
 	local bestRarity: string? = nil
 	for _, item in owned do
 		local kind = string.match(tostring(item.defId), "^armure_(%a+)")
+		kind = if kind then MATERIAL_TYPE[kind] or kind else nil
 		if kind == nil or not ARMOR_TYPES[kind] then
 			continue
 		end

@@ -206,6 +206,24 @@ function RemoteDefinitions.build(
 			rate = { capacity = 5, refill = 2 },
 		},
 		{
+			name = "EquipArmor",
+			kind = "function",
+			args = { validators.string(1, 60) },
+			rate = { capacity = 8, refill = 4 },
+		},
+		{
+			name = "UnequipArmor",
+			kind = "function",
+			args = { validators.string(1, 20) },
+			rate = { capacity = 8, refill = 4 },
+		},
+		{
+			name = "DebugGrantArmor",
+			kind = "function",
+			args = {},
+			rate = { capacity = 3, refill = 1 },
+		},
+		{
 			name = "ForgeChanged",
 			kind = "serverEvent",
 			args = {},

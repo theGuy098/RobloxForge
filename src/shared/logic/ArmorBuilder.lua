@@ -92,16 +92,25 @@ local function colors(material: string, theme: string): { [string]: Color3 }
 	}
 end
 
+-- Dimensions de référence d'un os : la tête R15 mesure 2×1×1 mais paraît ~1,3 cube, comme dans l'export Blender.
+local function basis(bone: BasePart): Vector3
+	if bone.Name == "Head" then
+		return Vector3.one * 1.3
+	end
+	return bone.Size
+end
+
 local function partFor(
 	spec: any,
 	bone: BasePart,
 	material: string,
 	palette: { [string]: Color3 }
 ): BasePart
+	local reference = basis(bone)
 	local size = Vector3.new(
-		math.max(0.05, spec.size[1] * bone.Size.X),
-		math.max(0.05, spec.size[2] * bone.Size.Y),
-		math.max(0.05, spec.size[3] * bone.Size.Z)
+		math.max(0.05, spec.size[1] * reference.X),
+		math.max(0.05, spec.size[2] * reference.Y),
+		math.max(0.05, spec.size[3] * reference.Z)
 	)
 	local part: BasePart
 	if spec.shape == "wedge" then

@@ -22,6 +22,7 @@ local ServerAssignment = require(Shared.logic.ServerAssignment)
 local Smithing = require(Shared.logic.Smithing)
 local Stats = require(Shared.logic.Stats)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
+local ArmorData = require(Shared.data.ArmorData)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local LoadoutService = require(script.Parent.LoadoutService)
@@ -96,6 +97,12 @@ local function refreshEquipmentScore(data: DataService.PlayerData)
 	if equipped ~= nil then
 		table.insert(rarities, equipped.rarity)
 	end
+	for _, uid in (data.equipment or {}) :: { [string]: string } do
+		local worn = data.items[uid]
+		if worn ~= nil then
+			table.insert(rarities, worn.rarity)
+		end
+	end
 	data.matchmaking.equipmentScore =
 		ServerAssignment.equipmentScore(EquipmentData.rarityOrder, rarities, EQUIPMENT_SLOTS)
 end
@@ -159,6 +166,7 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 		recipes = recipes,
 		ecus = data.ecus,
 		equippedWeaponId = data.equippedWeaponId,
+		equipment = data.equipment or {},
 		shop = shopOffers,
 		failureChance = forge.failureChance(effective, 1, score, affinity),
 	}
@@ -398,6 +406,69 @@ function ForgeService.start()
 			levelsGained = result.levelsGained,
 			state = snapshot(data),
 		}
+	end)
+
+	-- Équipe une armure possédée : l'objet doit exister et correspondre à l'emplacement demandé.
+	RemoteService.on("EquipArmor", function(player: Player, itemId: string): any
+		local data = DataService.get(player)
+		if data == nil then
+			return nil
+		end
+		local item = data.items[itemId]
+		local piece = if item then ArmorData.byId[item.defId] else nil
+		if piece == nil then
+			return { ok = false, reason = "unknown_item", state = snapshot(data) }
+		end
+		local equipment = data.equipment or {}
+		equipment[piece.slot] = itemId
+		data.equipment = equipment
+		refreshEquipmentScore(data)
+		LoadoutService.refresh(player)
+		push(player, data)
+		return { ok = true, state = snapshot(data) }
+	end)
+
+	RemoteService.on("UnequipArmor", function(player: Player, slot: string): any
+		local data = DataService.get(player)
+		if data == nil then
+			return nil
+		end
+		if data.equipment ~= nil and table.find(ArmorData.slots, slot) ~= nil then
+			data.equipment[slot] = nil
+		end
+		refreshEquipmentScore(data)
+		LoadoutService.refresh(player)
+		push(player, data)
+		return { ok = true, state = snapshot(data) }
+	end)
+
+	-- Pièces d'essai (aucune source de butin n'en produit encore) : réservé au créateur / Studio.
+	RemoteService.on("DebugGrantArmor", function(player: Player): any
+		local data = DataService.get(player)
+		if data == nil then
+			return nil
+		end
+		if not LoadoutService.canUseDebug(player) then
+			return { ok = false, reason = "denied", state = snapshot(data) }
+		end
+		local owned: { [string]: boolean } = {}
+		for _, item in data.items do
+			owned[item.defId] = true
+		end
+		local rarities = { "commun", "rare", "epique", "legendaire" }
+		for index, piece in ArmorData.pieces do
+			if not owned[piece.id] and not isInventoryFull(data) then
+				data.items[HttpService:GenerateGUID(false)] = {
+					defId = piece.id,
+					itemLevel = 10,
+					rarity = rarities[(index % 4) + 1],
+					power = 10,
+					damaged = false,
+				}
+			end
+		end
+		push(player, data)
+		return { ok = true, state = snapshot(data) }
 	end)
 
 	RemoteService.on("DebugGrantMaterials", function(player: Player): any
