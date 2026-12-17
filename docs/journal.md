@@ -313,3 +313,10 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 - Styles individuels (`data/monstres/styles/<zone>.lua`, `logic/monstres/Styles.lua`) : geste du M1, allure, variantes de cône/charge avec effet pour les 297 monstres ; boss : compétences nommées. Les modules de poses (`poses/*`) varient selon style, allure et variante ; marqueurs de zone teintés selon l'effet ; « attire »/« repousse » appliqués côté serveur.
 - Relief (`logic/Relief.lua`, `data/ReliefStyle.lua`) : crêtes, plateaux, dunes, caldeira, lacs, côtes ; rendu de contrôle `docs/captures/relief_continent.png`.
 - Limites : rien vérifié dans Studio (rendu en jeu, animations, perfs) ; les GLB doivent être importés par l'utilisateur.
+
+
+## Voix des PNJ, plateau central (grottes, contenu) et guide Open Cloud
+- 315 répliques anglaises (ElevenLabs eleven_v4, 9 types de voix, 3 voix françaises à accent), module `NpcVoices.lua`, lecteur client, `docs/voix_pnj.md`.
+- Plateau : falaise de 120, 4 rampes en épingles, secteurs, 7 villages, grottes creusées (`CavePlan`, `CaveService`, boss dans la chambre centrale), champs/forêts/prairie/rochers de falaise (`PlateauService`, `CliffLedges`, `PlateauPlan`, `PlateauDensity`). Non vérifié dans Studio.
+- `tools/assets/upload.py voix` (envoi des mp3) ; guide `docs/open_cloud.md`.
+- Tests : 862 passés, 0 échoué.

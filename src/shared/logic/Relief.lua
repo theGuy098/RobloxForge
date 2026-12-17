@@ -624,6 +624,7 @@ function Relief.new(continent: any, layout: any)
 		local paved = ford or path <= -2 or (onLand and road < 7 and cityDistance > -20)
 		local trodden = path <= 1.5 or (onLand and (river < 45 or cityDistance < 0 or road < 10))
 		local material: string = zone.ground
+		-- selene: allow(if_same_then_else)
 		if paved then
 			material = "Cobblestone"
 		elseif trodden then

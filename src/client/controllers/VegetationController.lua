@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local ContinentData = require(ReplicatedStorage:WaitForChild("Shared").data.ContinentData)
+local PlateauDensity = require(ReplicatedStorage:WaitForChild("Shared").logic.PlateauDensity)
 
 local CELL = 32
 local SNOW_LINE, PINE_LINE = 520, 150
@@ -142,9 +143,15 @@ end
 
 -- Arbre à tronc ramifié : le tronc effilé se divise en branches étalées qui portent des
 -- touffes de feuillage séparées, pour une silhouette lobée et aérée.
-local function roundTree(folder: Instance, ground: Vector3, r: Random, colors: { Color3 }): Plant
+local function roundTree(
+	folder: Instance,
+	ground: Vector3,
+	r: Random,
+	colors: { Color3 },
+	scale: number?
+): Plant
 	local plant = newPlant(ground, 0.014)
-	local s = r:NextNumber(0.8, 1.3)
+	local s = r:NextNumber(0.8, 1.3) * (scale or 1)
 	local turn = r:NextNumber(0, math.pi * 2)
 	local node = CFrame.new(ground)
 		* CFrame.Angles(r:NextNumber(-0.06, 0.06), turn, r:NextNumber(-0.06, 0.06))
@@ -320,6 +327,66 @@ local function tuft(folder: Instance, ground: Vector3, r: Random): Plant
 	return plant
 end
 
+-- Fleur de champignon : pied blanc, chapeau rouge à points (forêt dense, sous-bois).
+local function mushroom(folder: Instance, ground: Vector3, r: Random): Plant
+	local plant = newPlant(ground, 0.02)
+	local s = r:NextNumber(0.7, 1.1)
+	sway(
+		plant,
+		piece(
+			folder,
+			Vector3.new(0.5 * s, 1.1 * s, 0.5 * s),
+			CFrame.new(ground + Vector3.new(0, 0.55 * s, 0)),
+			Color3.fromRGB(240, 232, 214),
+			Enum.PartType.Cylinder
+		)
+	)
+	local cap = piece(
+		folder,
+		Vector3.new(1.9 * s, 0.9 * s, 1.9 * s),
+		CFrame.new(ground + Vector3.new(0, 1.3 * s, 0)),
+		Color3.fromRGB(210, 66, 58),
+		Enum.PartType.Ball
+	)
+	sway(plant, cap)
+	sway(
+		plant,
+		piece(
+			folder,
+			Vector3.one * 0.25,
+			CFrame.new(ground + Vector3.new(0.4, 1.6 * s, 0.2)),
+			Color3.fromRGB(250, 246, 236),
+			Enum.PartType.Ball
+		)
+	)
+	return plant
+end
+
+-- Rocher posé au sol (prairie, sous-bois) : pierre irrégulière, sans animation.
+local function boulder(folder: Instance, ground: Vector3, r: Random)
+	local s = r:NextNumber(1.2, 2.6)
+	local part = piece(
+		folder,
+		Vector3.new(s * 1.3, s * 0.8, s),
+		CFrame.new(ground + Vector3.new(0, s * 0.3, 0)) * CFrame.Angles(0, r:NextNumber(0, 3), 0),
+		Color3.fromRGB(150, 146, 140),
+		Enum.PartType.Ball
+	)
+	part.Material = Enum.Material.Rock
+	part.CanCollide = false
+end
+
+-- Bûche couchée au sol (forêt dense).
+local function fallenLog(folder: Instance, ground: Vector3, r: Random)
+	local length = r:NextNumber(6, 10)
+	local turn = r:NextNumber(0, math.pi * 2)
+	local from = ground + Vector3.new(math.cos(turn), 0.6, math.sin(turn)) * (length / 2)
+	local to = ground + Vector3.new(-math.cos(turn), 0.6, -math.sin(turn)) * (length / 2)
+	local part = limb(folder, from, to, 1.1, TRUNK)
+	part.Material = Enum.Material.Wood
+	part.CanCollide = false
+end
+
 local function nearStart(x: number, z: number): boolean
 	local start = ContinentData.start
 	local half = ContinentData.startHalfSize + 400
@@ -383,8 +450,11 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 		local function at(clearance: number): (Vector3?, Enum.Material?)
 			return spot(x0 + r:NextNumber(0, CELL), z0 + r:NextNumber(0, CELL), clearance)
 		end
+		-- Sur le dessus du plateau, le secteur fixe la densité (voir PlateauDensity).
+		local rule = PlateauDensity.at(x0 + CELL / 2, z0 + CELL / 2, if home then 0.4 else 0.55)
 		-- Les arbres sont tirés avant les détails : ils ne bougent pas quand on s'approche.
-		if r:NextNumber() < (if home then 0.4 else 0.55) then
+		local chance = if rule then rule.treeChance else (if home then 0.4 else 0.55)
+		if r:NextNumber() < chance then
 			local ground, m = at(5)
 			if ground then
 				table.insert(cell.anchors, { x = ground.X, y = ground.Y, z = ground.Z })
@@ -394,7 +464,10 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 				else
 					local cherry = r:NextNumber() < (if home then 0.55 else 0.06)
 					local colors = if cherry then PINKS else GREENS
-					table.insert(cell.plants, roundTree(folder, ground, r, colors))
+					table.insert(
+						cell.plants,
+						roundTree(folder, ground, r, colors, if rule then rule.scale else nil)
+					)
 				end
 			end
 		end
@@ -412,9 +485,26 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 					end
 				end
 			end
-			scatter(1, 2, bush)
-			scatter(if home then 4 else 2, 1, flowers)
-			scatter(4, 0.8, tuft)
+			scatter(if rule and rule.undergrowth then 4 else 1, 2, bush)
+			scatter(if rule then rule.flowers elseif home then 4 else 2, 1, flowers)
+			scatter(if rule then rule.tufts else 4, 0.8, tuft)
+			if rule and rule.mushrooms then
+				scatter(2, 1.5, mushroom)
+			end
+			if rule and rule.logs and r:NextNumber() < 0.3 then
+				local ground = at(2)
+				if ground then
+					table.insert(cell.anchors, { x = ground.X, y = ground.Y, z = ground.Z })
+					fallenLog(folder, ground, r)
+				end
+			end
+			if rule and rule.boulders and r:NextNumber() < 0.25 then
+				local ground = at(2)
+				if ground then
+					table.insert(cell.anchors, { x = ground.X, y = ground.Y, z = ground.Z })
+					boulder(folder, ground, r)
+				end
+			end
 		end
 	end
 	folder.Parent = root

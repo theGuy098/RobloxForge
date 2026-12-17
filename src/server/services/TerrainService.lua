@@ -12,6 +12,7 @@ local Data = require(Shared.data.ContinentData)
 local MapLayout = require(Shared.data.MapLayout)
 local TerrainStyle = require(Shared.data.TerrainStyle)
 local Relief = require(Shared.logic.Relief)
+local CavePlan = require(Shared.logic.CavePlan)
 local HighVillageService = require(script.Parent.HighVillageService)
 local SceneryStyle = require(script.Parent.SceneryStyle)
 
@@ -24,6 +25,83 @@ local relief = Relief.new(Data, MapLayout)
 local TerrainService = {}
 
 local loaded: { [string]: Folder } = {}
+
+local CAVE_FLOOR = 3 -- épaisseur de roche sous le fond d'une galerie (studs)
+local CAVE_LAYER = 8 -- hauteur d'une tranche du dôme de la chambre (studs)
+
+-- Galerie ou bouche : des sphères d'air le long du segment, puis un sol de roche sous le fond.
+local function carveCapsule(p: any)
+	local a, b, r = p.a, p.b, p.radius
+	local dx, dy, dz = b.x - a.x, b.y - a.y, b.z - a.z
+	local len = math.sqrt(dx * dx + dy * dy + dz * dz)
+	local count = math.max(1, math.ceil(len / math.max(2, r * 0.6)))
+	for k = 0, count do
+		local t = k / count
+		TERRAIN:FillBall(
+			Vector3.new(a.x + dx * t, a.y + dy * t, a.z + dz * t),
+			r,
+			Enum.Material.Air
+		)
+	end
+	local steps = math.max(1, math.ceil(len / 4))
+	for k = 0, steps do
+		local t = k / steps
+		TERRAIN:FillBlock(
+			CFrame.new(a.x + dx * t, a.y + dy * t - r - CAVE_FLOOR / 2, a.z + dz * t),
+			Vector3.new(r * 1.2, CAVE_FLOOR, r * 1.2),
+			Enum.Material.Slate
+		)
+	end
+end
+
+-- Dôme de la chambre : demi-ellipsoïde approché par des tranches carrées inscrites dans le disque.
+local function carveDome(p: any)
+	local height = p.b.y - p.a.y
+	local h = 0
+	while h < height do
+		local thickness = math.min(CAVE_LAYER, height - h)
+		local mid = h + thickness / 2
+		local ring = p.radius * math.sqrt(math.max(0, 1 - (mid / height) ^ 2))
+		local side = ring * 1.4
+		if side > 0 then
+			TERRAIN:FillBlock(
+				CFrame.new(p.a.x, p.a.y + mid, p.a.z),
+				Vector3.new(side, thickness, side),
+				Enum.Material.Air
+			)
+		end
+		h += thickness
+	end
+end
+
+-- Pilier laissé debout : rempli de nouveau après le dôme.
+local function fillPillar(p: any)
+	local side = p.radius * 1.4
+	TERRAIN:FillBlock(
+		CFrame.new(p.x, (p.y0 + p.y1) / 2, p.z),
+		Vector3.new(side, p.y1 - p.y0, side),
+		Enum.Material.Slate
+	)
+end
+
+-- Creuse les grottes qui touchent ce chunk. Chaque chunk traite toutes les primitives qui le
+-- touchent, y compris celles qui débordent : l'ordre d'écriture des chunks n'y change rien.
+local function carveCaves(cx: number, cz: number)
+	local minX, minZ, maxX, maxZ = cx, cz, cx + CHUNK, cz + CHUNK
+	for _, prim in CavePlan.chunkPrimitives(minX, minZ, maxX, maxZ) do
+		local carve = if prim.kind == "dome" then carveDome else carveCapsule
+		local ok, err = pcall(carve, prim)
+		if not ok then
+			warn("[Grottes] creusement impossible : " .. tostring(err))
+		end
+	end
+	for _, pillar in CavePlan.chunkPillars(minX, minZ, maxX, maxZ) do
+		local ok, err = pcall(fillPillar, pillar)
+		if not ok then
+			warn("[Grottes] pilier impossible : " .. tostring(err))
+		end
+	end
+end
 
 -- Altitude et matériau en un point du continent (voir shared/logic/Relief).
 function TerrainService.sample(x: number, z: number): (number, Enum.Material)
@@ -52,6 +130,11 @@ function TerrainService.writeChunk(cx: number, cz: number): (number, number)
 	end
 	-- En altitude, seule une coque est remplie : inutile d'écrire des centaines de studs enfouis.
 	local bottom = if lo > 80 then lo - 48 else math.min(lo, 0) - 16
+	-- Les grottes ont besoin de roche sous leurs galeries : la coque descend jusqu'à elles.
+	local caveBottom = CavePlan.chunkBottom(cx, cz, cx + CHUNK, cz + CHUNK)
+	if caveBottom then
+		bottom = math.min(bottom, caveBottom)
+	end
 	local y0 = math.floor(bottom / VOXEL) * VOXEL
 	local y1 = math.ceil((math.max(hi, 0) + 8) / VOXEL) * VOXEL
 	local ny = (y1 - y0) // VOXEL
@@ -82,6 +165,7 @@ function TerrainService.writeChunk(cx: number, cz: number): (number, number)
 		SolidOccupancy = occupancy,
 		LiquidOccupancy = liquid,
 	})
+	carveCaves(cx, cz)
 	return y0, y1
 end
 

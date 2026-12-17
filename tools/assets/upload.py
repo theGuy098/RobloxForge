@@ -2,7 +2,7 @@
 """Envoi des assets VFX/SFX vers Roblox (Open Cloud Assets API).
 
 Usage :
-  ROBLOX_API_KEY=... ROBLOX_CREATOR_ID=... python3 tools/assets/upload.py audio|textures|armor [--group]
+  ROBLOX_API_KEY=... ROBLOX_CREATOR_ID=... python3 tools/assets/upload.py audio|voix|textures|armor [--group]
 
 La clé n'est JAMAIS écrite dans un fichier : elle vient de l'environnement.
 Résultat : art/audio/asset_ids.json ou art/vfx/texture_ids.json (nom -> "rbxassetid://ID"),
@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 API = "https://apis.roblox.com/assets/v1/assets"
 KINDS = {
     "audio": (ROOT / "art/audio/sfx", "*.ogg", "Audio", "audio/ogg", ROOT / "art/audio/asset_ids.json"),
+    "voix": (ROOT / "art/audio/voix", "**/*.mp3", "Audio", "audio/mpeg", ROOT / "art/audio/voix/assets.json"),
     "armor": (ROOT / "art/armor/textures", "*.png", "Decal", "image/png", ROOT / "art/armor/texture_ids.json"),
     "textures": (ROOT / "art/vfx/textures", "*.png", "Decal", "image/png", ROOT / "art/vfx/texture_ids.json"),
 }
@@ -51,14 +52,17 @@ def main():
         sys.exit("Définir ROBLOX_API_KEY et ROBLOX_CREATOR_ID dans l'environnement.")
     folder, pat, atype, mime, out = KINDS[sys.argv[1]]
     ids = json.loads(out.read_text()) if out.exists() else {}
+    voix = sys.argv[1] == "voix"  # voix : clé = chemin relatif, valeur = identifiant nu (voir gen_npc_voices.py)
     for f in sorted(folder.glob(pat)):
-        if f.stem in ids:
+        name = str(f.relative_to(folder)) if voix else f.stem
+        if name in ids:
             continue
         try:
-            ids[f.stem] = f"rbxassetid://{upload(f, atype, mime, key, int(creator), '--group' in sys.argv)}"
-            print("ok", f.stem, ids[f.stem])
+            asset_id = upload(f, atype, mime, key, int(creator), "--group" in sys.argv)
+            ids[name] = str(asset_id) if voix else f"rbxassetid://{asset_id}"
+            print("ok", name, ids[name])
         except Exception as e:  # on continue : relancer reprend où ça s'est arrêté
-            print("ÉCHEC", f.stem, e)
+            print("ÉCHEC", name, e)
         out.write_text(json.dumps(ids, indent=1, sort_keys=True))
 
 
