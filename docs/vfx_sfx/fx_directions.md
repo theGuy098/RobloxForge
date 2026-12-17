@@ -84,3 +84,13 @@ plusieurs `streaks` à angles), `kneel_shot` (tir lourd précis : `beam`/`projec
 Bâtons : `bolt` éclairs/traits, `channel` canalisation (`charge`, `circle`, `beam`), `nova` onde, `meteor`
 chute (météores/colonnes), `beam` faisceau, `whirl` tourbillon, `leap_cast` bond puis sort, `summon`
 invocation. Teinte et motif viennent de l'élément (voir tableau §4).
+
+## 6. Touches R, F, G et verrouillage automatique
+
+- Chaque catégorie a trois signatures (`fx/slots/<cat>.lua`) : `slot_r` (capacité 1), `slot_f` (capacité 2),
+  `slot_g` (ultime). `cast` joue avant la chaîne de briques, `impact` après la dernière. Les briques gardent
+  leurs propres phases ; seule la palette de l'arme change.
+- Une compétence dont l'action dure plus d'une seconde (`LOCK_ON_SECONDS` dans `CombatController`) se
+  verrouille seule : cible la plus proche du viseur (écran), sinon la plus proche du joueur (70 studs),
+  sinon un point à 14 studs devant lui. Les plus rapides gardent la visée manuelle. Les compétences de
+  classe sont déjà visées par le serveur (`SkillTargeting` : ennemi le plus proche).
