@@ -410,6 +410,12 @@ for _, weapon in WeaponCatalog.weapons do
 	Strings[key] = Strings[key] or weapon.name
 end
 
+-- Les matériaux générés portent leur nom dans le catalogue.
+local MaterialData = require("./MaterialData")
+for id, name in MaterialData.names do
+	Strings["material_" .. id] = name
+end
+
 local Localizer = {}
 
 function Localizer.get(key: string, ...: any): string
