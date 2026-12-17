@@ -42,7 +42,7 @@ Règles :
 5. Renomme chaque MeshPart selon la convention de la section 2.
 6. Répète pour les autres pièces (108 fichiers au total, un par pièce).
 
-**Attention :** les .glb actuels contiennent **toute la pièce dans un seul maillage** (le script d'export `tools/armor/blender_export.py` joint toutes les parties). Le chemin MeshPart a donc besoin de maillages **séparés par os et par rôle**. Tant que les .glb sont découpés par os et par rôle, l'import donne un seul MeshPart par pièce : son nom n'a pas la forme `<id>__<Os>__<rôle>`, et le jeu garde les Parts d'origine. Le découpage doit être fait à l'export (une pièce Blender par couple os/rôle, nommée selon la convention) ; c'est une modification de `tools/armor/`, à décider séparément.
+**Note :** les .glb sont découpés **par os et par rôle** (`tools/armor/blender_export.py`) : chaque maillage s'appelle `<id>__<Os>__<rôle>`. Si Roblox renomme les MeshPart à l'import ou range les pièces dans des sous-modèles, la pièce garde ses Parts d'origine et un avertissement le signale (non vérifié dans Studio).
 
 ## 4. Où doit se trouver le pivot de chaque MeshPart
 
@@ -79,3 +79,19 @@ Limite : seule l'échelle globale est prise en compte. Les curseurs de proportio
 - Les .glb actuels sont découpés par os et par rôle (voir section 3) : le chemin MeshPart est prêt, mais pas encore utilisé pour les 108 pièces.
 - Le rôle (`main`, `trim`, …) sert au nommage et à la vérification ; le code ne recolore pas le MeshPart, il garde ses matériaux importés.
 - Aucune interaction avec les textures des Parts (`ArmorTextures`) : elles ne s'appliquent qu'au chemin Parts.
+
+## 9. Chargement automatique par identifiants
+
+Une fois les 108 maillages uploadés sur Roblox (`tools/assets/upload.py armormodels`), l'import manuel dans Studio n'est plus nécessaire. Le serveur charge lui-même les modèles au démarrage :
+
+1. `tools/armor/gen_model_ids.py` lit `art/armor/model_ids.json` (identifiant de pièce → `rbxassetid://<n>`) et écrit `src/shared/data/ArmorModelIds.lua`. À relancer dès que le JSON change.
+2. `src/server/services/ArmorModelService.lua` crée `ReplicatedStorage.ArmorVisuals` s'il manque, puis charge chaque pièce absente du dossier avec `InsertService:LoadAsset`. Quatre chargements au plus en même temps, jusqu'à trois nouvelles tentatives espacées de 2 s. Un modèle sans MeshPart nommé `<id>__<Os>__<rôle>` est rejeté, avec un avertissement dans la console ; la pièce garde alors ses Parts d'origine.
+3. Le modèle reçu est renommé à l'identifiant de la pièce et rangé dans `ArmorVisuals`. Le client voit ce dossier une fois le serveur prêt, et `ArmorBuilder` l'utilise sans autre réglage.
+4. Une ligne de bilan est affichée à la fin : nombre de pièces chargées, en échec, et déjà présentes.
+
+La logique pure (liste des identifiants, pièces à charger, validation des noms) est dans `src/shared/logic/ArmorModelLoader.lua`, testée par `lune run tools/lune/run_tests ArmorModelLoader`.
+
+Limites honnêtes :
+- `InsertService:LoadAsset` ne charge que les assets appartenant au créateur du jeu ou publics. Un asset privé d'un autre compte échoue.
+- Rien de cela n'a été vérifié dans Studio : le chargement réel, les noms des MeshPart après import et l'échelle restent à tester en jeu.
+- Si les noms des MeshPart issus du .glb ne suivent pas la convention, la pièce reste sur ses Parts d'origine : c'est le cas à surveiller en premier (voir la section 7).
