@@ -18,6 +18,7 @@ local CharacterPage = require(script.Parent.pages.CharacterPage)
 local ClassesPage = require(script.Parent.pages.ClassesPage)
 local ForgePage = require(script.Parent.pages.ForgePage)
 local WorkshopPage = require(script.Parent.pages.WorkshopPage)
+local ShopPage = require(script.Parent.pages.ShopPage)
 local InventoryPage = require(script.Parent.pages.InventoryPage)
 local ArsenalPage = require(script.Parent.pages.ArsenalPage)
 local MarketPage = require(script.Parent.pages.MarketPage)
@@ -61,6 +62,7 @@ local MENU = {
 		build = WorkshopPage.build,
 		hidden = true,
 	},
+	{ id = "shop", key = "menu_shop", build = ShopPage.build, hidden = true },
 	{
 		id = "market",
 		key = MarketStrings.get("menu"),

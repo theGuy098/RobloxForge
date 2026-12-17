@@ -772,6 +772,12 @@ local function discoverPlaces()
 	end
 end
 
+-- Le joueur est-il assez près de ce PNJ pour lui parler (marchand : ouvrir sa boutique) ?
+function NpcService.isNearNpc(player: Player, npcId: string): boolean
+	local npc = NpcData.byId[npcId]
+	return npc ~= nil and isNear(player, npc)
+end
+
 -- Remotes et suivi des quêtes de chasse.
 function NpcService.start()
 	RemoteService.on("NpcTalk", onTalk)

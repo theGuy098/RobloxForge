@@ -1,0 +1,348 @@
+--!strict
+-- Page Boutique d'un PNJ marchand : son stock (offres fixes et offres du jour), les limites d'achat
+-- PERSONNELLES du jour, le temps avant le renouvellement, et la vente de matériaux. Le serveur décide
+-- de tout ; la page n'envoie que des intentions.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorData = require(Shared.data.ArmorData)
+local Strings = require(Shared.data.Strings)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
+local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
+local State = require(script.Parent.Parent.Parent.controllers.State)
+local PageManager = require(script.Parent.Parent.PageManager)
+local Theme = require(script.Parent.Parent.Theme)
+
+local ShopPage = {}
+
+local PARCHMENT = Color3.fromRGB(233, 220, 190)
+local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
+local INK = Color3.fromRGB(70, 48, 30)
+local LEATHER = Color3.fromRGB(110, 72, 44)
+local MUTED = Color3.fromRGB(128, 102, 78)
+local GREEN = Color3.fromRGB(88, 128, 70)
+local RED = Color3.fromRGB(160, 62, 48)
+
+local RARITY_COLOR: { [string]: Color3 } = {
+	commun = Color3.fromRGB(150, 140, 120),
+	rare = Color3.fromRGB(70, 130, 220),
+	epique = Color3.fromRGB(160, 80, 220),
+	legendaire = Color3.fromRGB(240, 160, 40),
+}
+local KIND_GLYPH = { consumable = "Po", material = "Ma", armor = "Ar", weapon = "Ep" }
+local KIND_LABEL = {
+	consumable = "Consommable",
+	material = "Matériau",
+	armor = "Armure",
+	weapon = "Arme",
+}
+
+local tab = "buy"
+local message = ""
+local messageIsError = false
+local receivedAt = os.clock()
+local tick: RBXScriptConnection? = nil
+
+local weaponById: { [string]: any } = {}
+for _, weapon in WeaponCatalog.weapons do
+	weaponById[weapon.id] = weapon
+end
+
+local function nameOf(offer: any): string
+	if offer.kind == "consumable" then
+		return Strings.get("consumable_" .. offer.ref)
+	elseif offer.kind == "material" then
+		return Strings.get("material_" .. offer.ref)
+	elseif offer.kind == "armor" then
+		local piece = ArmorData.byId[offer.ref]
+		return if piece then piece.name else offer.ref
+	end
+	local weapon = weaponById[offer.ref]
+	return if weapon then weapon.name else offer.ref
+end
+
+local function subtitle(offer: any): string
+	local text = KIND_LABEL[offer.kind] or offer.kind
+	if offer.kind == "armor" then
+		local piece = ArmorData.byId[offer.ref]
+		if piece then
+			text = `{string.gsub(piece.slot, "^%l", string.upper)} en {piece.material}`
+			text ..= `  ·  capacité : {piece.skillName}`
+		end
+	end
+	if offer.itemLevel then
+		text ..= `  ·  niveau {offer.itemLevel}`
+	end
+	if offer.rarity then
+		text ..= `  ·  {Strings.get("item_rarity_" .. offer.rarity)}`
+	end
+	return text
+end
+
+local function clock(seconds: number): string
+	seconds = math.max(0, math.floor(seconds))
+	return string.format("%02d:%02d:%02d", seconds // 3600, (seconds % 3600) // 60, seconds % 60)
+end
+
+local function apply(result: any)
+	if result and result.shop then
+		State.shop = result.shop
+		receivedAt = os.clock()
+	end
+end
+
+local function buy(offer: any, count: number)
+	local shop = State.shop
+	local ok, result = RemoteClient.invoke("ShopBuy", shop.npcId, offer.id, count)
+	if not ok or result == nil then
+		message, messageIsError = Strings.get("forge_err_generic"), true
+	else
+		apply(result)
+		if result.ok then
+			message, messageIsError = `Acheté : {nameOf(offer)}.`, false
+		else
+			message, messageIsError = Strings.get("shop_err_" .. tostring(result.reason)), true
+		end
+	end
+	PageManager.refresh()
+end
+
+local function sell(materialId: string, count: number)
+	local ok, result = RemoteClient.invoke("SellMaterial", materialId, count)
+	if ok and result ~= nil and result.ok then
+		message, messageIsError = "Vendu.", false
+	else
+		message, messageIsError =
+			Strings.get("shop_err_" .. tostring(result and result.reason or "generic")), true
+	end
+	PageManager.refresh()
+end
+
+local function offerCard(parent: Instance, offer: any, order: number)
+	local left = offer.limit - offer.bought
+	local soldOut = left < 1
+	local card =
+		Theme.frame(parent, if soldOut then PARCHMENT_DARK else PARCHMENT, UDim2.new(1, 0, 0, 78))
+	card.LayoutOrder = order
+	Theme.corner(card, 8)
+	Theme.stroke(card, RARITY_COLOR[offer.rarity or "commun"] or LEATHER, 2)
+
+	local tile = Theme.frame(card, PARCHMENT_DARK, UDim2.fromOffset(56, 56))
+	tile.Position = UDim2.fromOffset(10, 11)
+	Theme.corner(tile, 8)
+	Theme.stroke(tile, LEATHER, 1.5)
+	local glyph = Theme.label(tile, KIND_GLYPH[offer.kind] or "?", 22, INK)
+	glyph.Font = Theme.fonts.title
+	glyph.TextXAlignment = Enum.TextXAlignment.Center
+	glyph.TextYAlignment = Enum.TextYAlignment.Center
+	glyph.Size = UDim2.fromScale(1, 1)
+	glyph.AutomaticSize = Enum.AutomaticSize.None
+
+	local title = Theme.label(card, nameOf(offer), 17, if soldOut then MUTED else INK)
+	title.Font = Theme.fonts.title
+	title.Position = UDim2.fromOffset(76, 8)
+	title.Size = UDim2.new(1, -250, 0, 22)
+	title.AutomaticSize = Enum.AutomaticSize.None
+	title.TextTruncate = Enum.TextTruncate.AtEnd
+	local sub = Theme.label(card, subtitle(offer), 13, MUTED)
+	sub.Position = UDim2.fromOffset(76, 31)
+	sub.Size = UDim2.new(1, -250, 0, 34)
+	sub.AutomaticSize = Enum.AutomaticSize.None
+	sub.TextYAlignment = Enum.TextYAlignment.Top
+
+	local limit = Theme.label(
+		card,
+		if soldOut then "Épuisé pour aujourd'hui" else `Restant : {left} / {offer.limit}`,
+		13,
+		if soldOut then RED else GREEN
+	)
+	limit.TextXAlignment = Enum.TextXAlignment.Right
+	limit.AnchorPoint = Vector2.new(1, 0)
+	limit.Position = UDim2.new(1, -12, 0, 6)
+	limit.Size = UDim2.fromOffset(150, 16)
+	limit.AutomaticSize = Enum.AutomaticSize.None
+	if offer.rotating then
+		local tag = Theme.label(card, "Offre du jour", 12, Color3.fromRGB(190, 120, 40))
+		tag.TextXAlignment = Enum.TextXAlignment.Right
+		tag.AnchorPoint = Vector2.new(1, 0)
+		tag.Position = UDim2.new(1, -12, 0, 22)
+		tag.Size = UDim2.fromOffset(150, 14)
+		tag.AutomaticSize = Enum.AutomaticSize.None
+	end
+
+	if not soldOut then
+		local ecus = State.shop.ecus
+		local one = Theme.button(
+			card,
+			`Acheter ({offer.price})`,
+			if ecus >= offer.price then GREEN else MUTED,
+			UDim2.fromOffset(110, 30)
+		)
+		one.AnchorPoint = Vector2.new(1, 1)
+		one.Position = UDim2.new(
+			1,
+			if left >= 5 and offer.kind ~= "armor" and offer.kind ~= "weapon" then -100 else -10,
+			1,
+			-8
+		)
+		one.TextSize = 14
+		one.Activated:Connect(function()
+			buy(offer, 1)
+		end)
+		if left >= 5 and offer.kind ~= "armor" and offer.kind ~= "weapon" then
+			local five = Theme.button(card, "×5", LEATHER, UDim2.fromOffset(80, 30))
+			five.AnchorPoint = Vector2.new(1, 1)
+			five.Position = UDim2.new(1, -10, 1, -8)
+			five.TextSize = 14
+			five.Activated:Connect(function()
+				buy(offer, 5)
+			end)
+		end
+	end
+end
+
+local function tabButton(parent: Instance, caption: string, id: string)
+	local button = Theme.button(
+		parent,
+		caption,
+		if tab == id then LEATHER else MUTED,
+		UDim2.fromOffset(140, 34)
+	)
+	button.Activated:Connect(function()
+		tab = id
+		PageManager.refresh()
+	end)
+end
+
+function ShopPage.build(content: ScrollingFrame)
+	if tick then
+		tick:Disconnect()
+		tick = nil
+	end
+	Theme.clear(content)
+	local window = content.Parent
+	if window ~= nil and window:IsA("Frame") then
+		window.BackgroundColor3 = PARCHMENT
+	end
+	content.BackgroundTransparency = 1
+	if content:FindFirstChildOfClass("UIListLayout") == nil then
+		Theme.listLayout(content, 8)
+	end
+	local shop = State.shop
+	if shop == nil then
+		local wait =
+			Theme.label(content, "Approche-toi d'un marchand pour voir sa boutique.", 15, MUTED)
+		wait.LayoutOrder = 1
+		return
+	end
+
+	local head = Theme.title(content, `{shop.name}  ·  {shop.profile}`)
+	head.TextSize = 24
+	head.LayoutOrder = 0
+	local money = Theme.label(content, Strings.get("hud_ecus_short", shop.ecus), 17, INK)
+	money.Font = Theme.fonts.title
+	money.LayoutOrder = 1
+	local timer = Theme.label(content, "", 14, MUTED)
+	timer.LayoutOrder = 2
+	local function updateTimer()
+		local remaining = shop.restockSeconds - (os.clock() - receivedAt)
+		if remaining <= 0 then
+			timer.Text = "Le stock se renouvelle : rouvre la boutique."
+		else
+			timer.Text =
+				`Renouvellement des offres et des limites dans {clock(remaining)}  (tes limites sont personnelles)`
+		end
+	end
+	updateTimer()
+	local last = 0
+	tick = RunService.Heartbeat:Connect(function()
+		if timer.Parent == nil then
+			if tick then
+				tick:Disconnect()
+				tick = nil
+			end
+			return
+		end
+		local now = os.clock()
+		if now - last >= 1 then
+			last = now
+			updateTimer()
+		end
+	end)
+
+	if message ~= "" then
+		local note = Theme.label(content, message, 15, if messageIsError then RED else GREEN)
+		note.LayoutOrder = 3
+	end
+
+	local tabs = Theme.frame(content, nil, UDim2.new(1, 0, 0, 36))
+	tabs.BackgroundTransparency = 1
+	tabs.LayoutOrder = 4
+	Theme.listLayout(tabs, 8, true)
+	tabButton(tabs, "Acheter", "buy")
+	tabButton(tabs, "Vendre", "sell")
+
+	if tab == "buy" then
+		for index, offer in shop.offers do
+			offerCard(content, offer, 10 + index)
+		end
+	else
+		local materials = if State.crafting then State.crafting.materials else {}
+		if #materials == 0 then
+			local empty = Theme.label(content, "Tu n'as aucun matériau à vendre.", 15, MUTED)
+			empty.LayoutOrder = 10
+		end
+		for index, material in materials do
+			local line = Theme.frame(content, PARCHMENT, UDim2.new(1, 0, 0, 46))
+			line.LayoutOrder = 10 + index
+			Theme.corner(line, 8)
+			Theme.stroke(line, LEATHER, 1)
+			local label = Theme.label(
+				line,
+				`{Strings.get("material_" .. material.id)}  ×{material.count}`,
+				16,
+				INK
+			)
+			label.Position = UDim2.fromOffset(10, 0)
+			label.Size = UDim2.new(1, -250, 1, 0)
+			label.AutomaticSize = Enum.AutomaticSize.None
+			label.TextYAlignment = Enum.TextYAlignment.Center
+			local one = Theme.button(
+				line,
+				`Vendre ({material.sellValue})`,
+				GREEN,
+				UDim2.fromOffset(120, 34)
+			)
+			one.AnchorPoint = Vector2.new(1, 0.5)
+			one.Position = UDim2.new(1, -100, 0.5, 0)
+			one.Activated:Connect(function()
+				sell(material.id, 1)
+			end)
+			local all = Theme.button(line, "Tout", LEATHER, UDim2.fromOffset(80, 34))
+			all.AnchorPoint = Vector2.new(1, 0.5)
+			all.Position = UDim2.new(1, -10, 0.5, 0)
+			all.Activated:Connect(function()
+				sell(material.id, math.min(material.count, 999))
+			end)
+		end
+	end
+end
+
+-- Ouvre la boutique d'un marchand (appelée par le dialogue) : charge son stock, puis affiche la page.
+function ShopPage.open(npcId: string)
+	local ok, result = RemoteClient.invoke("ShopOpen", npcId)
+	if not ok or result == nil or not result.ok then
+		message = Strings.get("shop_err_" .. tostring(result and result.reason or "generic"))
+		messageIsError = true
+		State.shop = nil
+	else
+		message = ""
+		apply(result)
+	end
+	tab = "buy"
+	PageManager.open("shop")
+end
+
+return ShopPage

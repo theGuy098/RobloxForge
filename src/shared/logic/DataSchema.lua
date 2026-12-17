@@ -49,6 +49,10 @@ export type PlayerData = {
 	-- donc sans changement de version.
 	discovered: { [string]: boolean }?,
 	quests: { active: { [string]: number }, done: { [string]: boolean } }?,
+	-- Achats du jour chez les marchands PNJ : clé "<pnj>|<offre>" -> { day, count }. Facultatif.
+	shopBuys: { [string]: { day: number, count: number } }?,
+	-- Coffres ouverts : identifiant du coffre -> instant (os.time) où il sera de nouveau disponible. Facultatif.
+	chests: { [string]: number }?,
 	-- Marché : ce qu'il détient pour le joueur, par ville (voir logic/MarketLedger). Facultatif.
 	market: {
 		[string]: {
@@ -429,6 +433,31 @@ function DataSchema.new(defaults: Defaults): Schema
 					if type(itemKey) ~= "string" or not isNonNegativeInteger(count) then
 						return false, "invalid market good"
 					end
+				end
+			end
+		end
+		if d.shopBuys ~= nil then
+			if type(d.shopBuys) ~= "table" then
+				return false, "invalid shopBuys"
+			end
+			for key, entry in d.shopBuys :: { [any]: any } do
+				if
+					type(key) ~= "string"
+					or type(entry) ~= "table"
+					or not isNonNegativeInteger(entry.day)
+					or not isNonNegativeInteger(entry.count)
+				then
+					return false, "invalid shopBuys entry"
+				end
+			end
+		end
+		if d.chests ~= nil then
+			if type(d.chests) ~= "table" then
+				return false, "invalid chests"
+			end
+			for key, readyAt in d.chests :: { [any]: any } do
+				if type(key) ~= "string" or type(readyAt) ~= "number" then
+					return false, "invalid chest entry"
 				end
 			end
 		end

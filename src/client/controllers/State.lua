@@ -9,6 +9,8 @@ local State = {
 	classes = nil :: any,
 	forge = nil :: any,
 	crafting = nil :: any,
+	-- Boutique ouverte (dernier stock reçu d'un marchand).
+	shop = nil :: any,
 }
 
 local listeners: { () -> () } = {}

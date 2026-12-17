@@ -175,25 +175,6 @@ function CraftingService.start()
 	end)
 
 	RemoteService.on(
-		"BuyConsumable",
-		function(player: Player, consumableId: string, count: number): any
-			local data = DataService.get(player)
-			if data == nil then
-				return nil
-			end
-			if not isNear(player, SHOP_TAG) then
-				return reply(player, data, false, "too_far")
-			end
-			local ok, reason = crafting.buy(data :: any, consumableId, count)
-			AuditLog.record(
-				"consumable_bought",
-				{ userId = player.UserId, id = consumableId, count = count, ok = ok }
-			)
-			return reply(player, data, ok, reason)
-		end
-	)
-
-	RemoteService.on(
 		"SellMaterial",
 		function(player: Player, materialId: string, count: number): any
 			local data = DataService.get(player)

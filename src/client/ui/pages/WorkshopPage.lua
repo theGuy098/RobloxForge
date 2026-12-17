@@ -1,5 +1,5 @@
 --!strict
--- Page Atelier : métiers, recettes d'artisanat, consommables (utiliser) et marchand (acheter, vendre).
+-- Page Atelier : métiers, recettes d'artisanat et consommables (utiliser). La boutique des marchands est dans la page Boutique.
 -- Le serveur décide de tout ; la page n'envoie que des intentions.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -138,30 +138,6 @@ function WorkshopPage.build(content: ScrollingFrame)
 			Strings.get("workshop_use"),
 			function()
 				call("UseConsumable", owned.id)
-			end
-		)
-	end
-
-	section(Strings.get("workshop_shop", state.ecus))
-	for _, item in state.shop do
-		row(
-			content,
-			nextOrder(),
-			nameOf("consumable", item.id),
-			Strings.get("workshop_buy", item.price),
-			function()
-				call("BuyConsumable", item.id, 1)
-			end
-		)
-	end
-	for _, material in state.materials do
-		row(
-			content,
-			nextOrder(),
-			string.format("%s x%d", nameOf("material", material.id), material.count),
-			Strings.get("workshop_sell", material.sellValue),
-			function()
-				call("SellMaterial", material.id, 1)
 			end
 		)
 	end

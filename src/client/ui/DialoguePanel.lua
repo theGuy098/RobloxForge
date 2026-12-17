@@ -11,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local PageManager = require(script.Parent.PageManager)
+local ShopPage = require(script.Parent.pages.ShopPage)
 local Theme = require(script.Parent.Theme)
 
 -- Au-delà de cette distance du PNJ (studs), le panneau se ferme tout seul.
@@ -187,7 +188,7 @@ render = function()
 			color = LEATHER,
 			action = function()
 				DialoguePanel.close()
-				PageManager.open("workshop")
+				ShopPage.open(view.npcId)
 			end,
 		})
 	end

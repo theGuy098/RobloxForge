@@ -115,10 +115,16 @@ function RemoteDefinitions.build(
 			rate = { capacity = 5, refill = 2 },
 		},
 		{
-			name = "BuyConsumable",
+			name = "ShopOpen",
 			kind = "function",
-			args = { consumableValidator, validators.integer(1, 99) },
-			rate = { capacity = 5, refill = 2 },
+			args = { validators.string(1, 60) },
+			rate = { capacity = 6, refill = 2 },
+		},
+		{
+			name = "ShopBuy",
+			kind = "function",
+			args = { validators.string(1, 60), validators.string(1, 80), validators.integer(1, 99) },
+			rate = { capacity = 10, refill = 4 },
 		},
 		{
 			name = "SellMaterial",
