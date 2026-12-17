@@ -16,6 +16,7 @@ Généré par `tools/fusion_manifestes_carte.py` à partir des `art/export/carte
 | buissons_a | 24 | 1496 | 0 |
 | buissons_b | 24 | 1490 | 0 |
 | buissons_c | 24 | 1978 | 0 |
+| ciel | 11 | 1376 | 0 |
 | cotes | 20 | 19727 | 0 |
 | fantastique | 13 | 16750 | 0 |
 | glace_cristaux | 39 | 14886 | 0 |
@@ -24,9 +25,11 @@ Généré par `tools/fusion_manifestes_carte.py` à partir des `art/export/carte
 | reperes_b | 5 | 27215 | 0 |
 | rochers | 43 | 13785 | 0 |
 | ruines_bataille | 44 | 12106 | 0 |
+| souterrain | 14 | 1135 | 0 |
+| terres_corrompues | 13 | 1143 | 0 |
 | tropical | 47 | 17877 | 0 |
 | volcan | 36 | 18549 | 0 |
-| **Total** | **607** | **33818** | **0** |
+| **Total** | **645** | **33818** | **0** |
 
 Aucun fichier manquant.
 

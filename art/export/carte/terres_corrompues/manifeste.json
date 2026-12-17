@@ -1,0 +1,618 @@
+{
+ "version": 1,
+ "domaine": "terres_corrompues",
+ "unite": "1 unite = 1 stud, base en z=0 (Blender, Z haut ; GLB : Y haut). Stalactites : ancrage au plafond a z=0, pendent vers -Z",
+ "pieces": {
+  "Trunk": "pieds, racines, cordes, bois",
+  "Foliage_A": "dessous, lamelles, ailes",
+  "Foliage_B": "chapeaux, feuillage",
+  "Accent": "pois, ecailles, cristaux sombres, minerai, eau",
+  "Glow": "lumineux (Neon) : spores, cristaux, runes",
+  "Rock": "roche",
+  "RockB": "roche, autre ton",
+  "Moss": "mousse, herbe"
+ },
+ "modeles": [
+  {
+   "nom": "arbre_tordu_a",
+   "fichier": "arbre_tordu_a.glb",
+   "lod_fichier": "arbre_tordu_a_LOD1.glb",
+   "triangles": {
+    "total": 404,
+    "Trunk": 304,
+    "Accent": 80,
+    "RockB": 20
+   },
+   "triangles_lod1": {
+    "total": 120,
+    "Accent": 24,
+    "RockB": 6,
+    "Trunk": 90
+   },
+   "taille": [
+    10.1,
+    7.7,
+    18.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     52,
+     38,
+     52
+    ],
+    "Accent": [
+     176,
+     40,
+     76
+    ],
+    "RockB": [
+     40,
+     34,
+     48
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Arbre mort tordu de 18 studs, 3 branches, pointes Accent, base de roche."
+  },
+  {
+   "nom": "arbre_tordu_b",
+   "fichier": "arbre_tordu_b.glb",
+   "lod_fichier": "arbre_tordu_b_LOD1.glb",
+   "triangles": {
+    "total": 470,
+    "Trunk": 350,
+    "Accent": 100,
+    "RockB": 20
+   },
+   "triangles_lod1": {
+    "total": 140,
+    "Accent": 30,
+    "RockB": 6,
+    "Trunk": 104
+   },
+   "taille": [
+    11.4,
+    11.9,
+    25.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     52,
+     38,
+     52
+    ],
+    "Accent": [
+     176,
+     40,
+     76
+    ],
+    "RockB": [
+     40,
+     34,
+     48
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Arbre mort tordu de 24 studs, 4 branches, pointes Accent, base de roche."
+  },
+  {
+   "nom": "arbre_tordu_c",
+   "fichier": "arbre_tordu_c.glb",
+   "lod_fichier": "arbre_tordu_c_LOD1.glb",
+   "triangles": {
+    "total": 536,
+    "Trunk": 396,
+    "Accent": 120,
+    "RockB": 20
+   },
+   "triangles_lod1": {
+    "total": 160,
+    "Accent": 36,
+    "RockB": 6,
+    "Trunk": 118
+   },
+   "taille": [
+    15.5,
+    15.1,
+    34.4
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     52,
+     38,
+     52
+    ],
+    "Accent": [
+     176,
+     40,
+     76
+    ],
+    "RockB": [
+     40,
+     34,
+     48
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Arbre mort tordu de 30 studs, 5 branches, pointes Accent, base de roche."
+  },
+  {
+   "nom": "pic_corrompu_a",
+   "fichier": "pic_corrompu_a.glb",
+   "lod_fichier": "pic_corrompu_a_LOD1.glb",
+   "triangles": {
+    "total": 315,
+    "RockB": 20,
+    "Rock": 80,
+    "Glow": 176,
+    "Moss": 39
+   },
+   "triangles_lod1": {
+    "total": 92,
+    "Glow": 52,
+    "Moss": 10,
+    "Rock": 24,
+    "RockB": 6
+   },
+   "taille": [
+    9.5,
+    8.9,
+    25.5
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     40,
+     34,
+     48
+    ],
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Pique de roche de 25 studs, veines Glow et mousse corrompue."
+  },
+  {
+   "nom": "pic_corrompu_b",
+   "fichier": "pic_corrompu_b.glb",
+   "lod_fichier": "pic_corrompu_b_LOD1.glb",
+   "triangles": {
+    "total": 280,
+    "RockB": 16,
+    "Rock": 80,
+    "Glow": 176,
+    "Moss": 8
+   },
+   "triangles_lod1": {
+    "total": 82,
+    "Glow": 52,
+    "Moss": 2,
+    "Rock": 24,
+    "RockB": 4
+   },
+   "taille": [
+    15.7,
+    15.2,
+    40.8
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     40,
+     34,
+     48
+    ],
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Pique de roche de 40 studs, veines Glow et mousse corrompue."
+  },
+  {
+   "nom": "cristal_corrompu_amas",
+   "fichier": "cristal_corrompu_amas.glb",
+   "lod_fichier": "cristal_corrompu_amas_LOD1.glb",
+   "triangles": {
+    "total": 434,
+    "Rock": 80,
+    "Glow": 276,
+    "Moss": 78
+   },
+   "triangles_lod1": {
+    "total": 129,
+    "Glow": 82,
+    "Moss": 23,
+    "Rock": 24
+   },
+   "taille": [
+    9.7,
+    11.8,
+    12.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Amas de 6 cristaux Glow de 8 a 18 studs sur un socle de roche."
+  },
+  {
+   "nom": "faille_corrompue",
+   "fichier": "faille_corrompue.glb",
+   "lod_fichier": "faille_corrompue_LOD1.glb",
+   "triangles": {
+    "total": 1005,
+    "Glow": 52,
+    "Rock": 390,
+    "RockB": 280,
+    "Moss": 283
+   },
+   "triangles_lod1": {
+    "total": 298,
+    "Glow": 14,
+    "Moss": 84,
+    "Rock": 116,
+    "RockB": 84
+   },
+   "taille": [
+    36.9,
+    14.5,
+    3.0
+   ],
+   "couleurs_defaut": {
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "RockB": [
+     40,
+     34,
+     48
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Dalles de roche basses de part et d'autre d'une fissure Glow de 30 studs."
+  },
+  {
+   "nom": "autel_corrompu",
+   "fichier": "autel_corrompu.glb",
+   "lod_fichier": "autel_corrompu_LOD1.glb",
+   "triangles": {
+    "total": 332,
+    "Rock": 44,
+    "Accent": 112,
+    "Glow": 96,
+    "RockB": 80
+   },
+   "triangles_lod1": {
+    "total": 96,
+    "Accent": 32,
+    "Glow": 28,
+    "Rock": 12,
+    "RockB": 24
+   },
+   "taille": [
+    17.7,
+    17.6,
+    12.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Accent": [
+     176,
+     40,
+     76
+    ],
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "RockB": [
+     40,
+     34,
+     48
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Socle de 14 studs, 4 piques Accent, 3 runes Glow sur la face avant."
+  },
+  {
+   "nom": "epines_geantes",
+   "fichier": "epines_geantes.glb",
+   "lod_fichier": "epines_geantes_LOD1.glb",
+   "triangles": {
+    "total": 1143,
+    "Accent": 702,
+    "Glow": 180,
+    "Rock": 180,
+    "Moss": 81
+   },
+   "triangles_lod1": {
+    "total": 342,
+    "Accent": 210,
+    "Glow": 54,
+    "Moss": 24,
+    "Rock": 54
+   },
+   "taille": [
+    19.3,
+    20.3,
+    16.3
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     176,
+     40,
+     76
+    ],
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "9 epines Accent courbees de 6 a 16 studs sortant du sol, pointes Glow."
+  },
+  {
+   "nom": "cotes_geantes",
+   "fichier": "cotes_geantes.glb",
+   "lod_fichier": "cotes_geantes_LOD1.glb",
+   "triangles": {
+    "total": 930,
+    "Accent": 640,
+    "Rock": 200,
+    "Moss": 90
+   },
+   "triangles_lod1": {
+    "total": 279,
+    "Accent": 192,
+    "Moss": 27,
+    "Rock": 60
+   },
+   "taille": [
+    25.6,
+    23.1,
+    13.8
+   ],
+   "couleurs_defaut": {
+    "Accent": [
+     176,
+     40,
+     76
+    ],
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "5 grandes cotes Accent en arc de 20 studs plantees dans le sol."
+  },
+  {
+   "nom": "racines_noires",
+   "fichier": "racines_noires.glb",
+   "lod_fichier": "racines_noires_LOD1.glb",
+   "triangles": {
+    "total": 842,
+    "Rock": 80,
+    "Trunk": 708,
+    "Moss": 54
+   },
+   "triangles_lod1": {
+    "total": 250,
+    "Moss": 16,
+    "Rock": 24,
+    "Trunk": 210
+   },
+   "taille": [
+    38.5,
+    37.9,
+    1.9
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Trunk": [
+     52,
+     38,
+     52
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "6 racines Trunk de 20 studs rampant au sol autour d'un monticule de roche."
+  },
+  {
+   "nom": "monolithe_runique",
+   "fichier": "monolithe_runique.glb",
+   "lod_fichier": "monolithe_runique_LOD1.glb",
+   "triangles": {
+    "total": 230,
+    "Rock": 28,
+    "Glow": 160,
+    "RockB": 40,
+    "Moss": 2
+   },
+   "triangles_lod1": {
+    "total": 70,
+    "Glow": 48,
+    "Moss": 2,
+    "Rock": 8,
+    "RockB": 12
+   },
+   "taille": [
+    7.5,
+    2.7,
+    29.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "RockB": [
+     40,
+     34,
+     48
+    ],
+    "Moss": [
+     92,
+     52,
+     112
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "Monolithe de 28 studs avec 5 runes Glow, blocs de base et mousse."
+  },
+  {
+   "nom": "brasier_corrompu",
+   "fichier": "brasier_corrompu.glb",
+   "lod_fichier": "brasier_corrompu_LOD1.glb",
+   "triangles": {
+    "total": 272,
+    "Glow": 128,
+    "Rock": 64,
+    "RockB": 80
+   },
+   "triangles_lod1": {
+    "total": 74,
+    "Glow": 32,
+    "Rock": 18,
+    "RockB": 24
+   },
+   "taille": [
+    12.3,
+    12.4,
+    5.8
+   ],
+   "couleurs_defaut": {
+    "Glow": [
+     205,
+     85,
+     255
+    ],
+    "Rock": [
+     68,
+     60,
+     74
+    ],
+    "RockB": [
+     40,
+     34,
+     48
+    ]
+   },
+   "biomes": [
+    "terres_corrompues"
+   ],
+   "notes": "4 piques de roche en cercle autour d'un coeur Glow de 3 studs, etincelles."
+  }
+ ]
+}

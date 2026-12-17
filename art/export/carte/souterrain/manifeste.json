@@ -1,0 +1,577 @@
+{
+ "version": 1,
+ "domaine": "souterrain",
+ "unite": "1 unite = 1 stud, base en z=0 (Blender, Z haut ; GLB : Y haut). Stalactites : ancrage au plafond a z=0, pendent vers -Z",
+ "pieces": {
+  "Trunk": "pieds, racines, cordes, bois",
+  "Foliage_A": "dessous, lamelles, ailes",
+  "Foliage_B": "chapeaux, feuillage",
+  "Accent": "pois, ecailles, cristaux sombres, minerai, eau",
+  "Glow": "lumineux (Neon) : spores, cristaux, runes",
+  "Rock": "roche",
+  "RockB": "roche, autre ton",
+  "Moss": "mousse, herbe"
+ },
+ "modeles": [
+  {
+   "nom": "stalagmite_a",
+   "fichier": "stalagmite_a.glb",
+   "lod_fichier": "stalagmite_a_LOD1.glb",
+   "triangles": {
+    "total": 154,
+    "Rock": 94,
+    "RockB": 60
+   },
+   "triangles_lod1": {
+    "total": 46,
+    "Rock": 28,
+    "RockB": 18
+   },
+   "taille": [
+    5.1,
+    5.5,
+    6.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "gouffres_profonds"
+   ],
+   "notes": "Stalagmite basse de 6 studs, base au sol, mousse sur les faces hautes et cailloux RockB."
+  },
+  {
+   "nom": "stalagmite_b",
+   "fichier": "stalagmite_b.glb",
+   "lod_fichier": "stalagmite_b_LOD1.glb",
+   "triangles": {
+    "total": 178,
+    "Rock": 118,
+    "RockB": 60
+   },
+   "triangles_lod1": {
+    "total": 52,
+    "Rock": 34,
+    "RockB": 18
+   },
+   "taille": [
+    9.7,
+    7.7,
+    11.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "gouffres_profonds"
+   ],
+   "notes": "Stalagmite moyenne de 11 studs, base au sol, mousse sur les faces hautes et cailloux RockB."
+  },
+  {
+   "nom": "stalagmite_c",
+   "fichier": "stalagmite_c.glb",
+   "lod_fichier": "stalagmite_c_LOD1.glb",
+   "triangles": {
+    "total": 202,
+    "Rock": 142,
+    "RockB": 60
+   },
+   "triangles_lod1": {
+    "total": 60,
+    "Rock": 42,
+    "RockB": 18
+   },
+   "taille": [
+    12.7,
+    11.2,
+    18.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "gouffres_profonds"
+   ],
+   "notes": "Grande stalagmite de 18 studs, base au sol, mousse sur les faces hautes et cailloux RockB."
+  },
+  {
+   "nom": "stalactite_a",
+   "fichier": "stalactite_a.glb",
+   "lod_fichier": "stalactite_a_LOD1.glb",
+   "triangles": {
+    "total": 94,
+    "Rock": 94
+   },
+   "triangles_lod1": {
+    "total": 28,
+    "Rock": 28
+   },
+   "taille": [
+    4.4,
+    4.4,
+    8.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "gouffres_profonds"
+   ],
+   "notes": "Stalactite de 8 studs, ancrage au plafond a z=0, pend vers -Z."
+  },
+  {
+   "nom": "stalactite_b",
+   "fichier": "stalactite_b.glb",
+   "lod_fichier": "stalactite_b_LOD1.glb",
+   "triangles": {
+    "total": 118,
+    "Rock": 118
+   },
+   "triangles_lod1": {
+    "total": 34,
+    "Rock": 34
+   },
+   "taille": [
+    6.4,
+    6.2,
+    14.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "gouffres_profonds"
+   ],
+   "notes": "Stalactite de 14 studs, ancrage au plafond a z=0, pend vers -Z."
+  },
+  {
+   "nom": "stalactite_c",
+   "fichier": "stalactite_c.glb",
+   "lod_fichier": "stalactite_c_LOD1.glb",
+   "triangles": {
+    "total": 142,
+    "Rock": 142
+   },
+   "triangles_lod1": {
+    "total": 42,
+    "Rock": 42
+   },
+   "taille": [
+    9.1,
+    9.2,
+    22.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "gouffres_profonds"
+   ],
+   "notes": "Stalactite de 22 studs, ancrage au plafond a z=0, pend vers -Z."
+  },
+  {
+   "nom": "colonne_calcaire",
+   "fichier": "colonne_calcaire.glb",
+   "lod_fichier": "colonne_calcaire_LOD1.glb",
+   "triangles": {
+    "total": 276,
+    "Rock": 196,
+    "RockB": 80
+   },
+   "triangles_lod1": {
+    "total": 82,
+    "Rock": 58,
+    "RockB": 24
+   },
+   "taille": [
+    11.6,
+    11.8,
+    26.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines",
+    "gouffres_profonds"
+   ],
+   "notes": "Colonne calcaire de 26 studs : stalagmite et stalactite jointes au milieu, mousse et cailloux RockB."
+  },
+  {
+   "nom": "amas_cristaux_bleus",
+   "fichier": "amas_cristaux_bleus.glb",
+   "lod_fichier": "amas_cristaux_bleus_LOD1.glb",
+   "triangles": {
+    "total": 685,
+    "Rock": 80,
+    "Glow": 368,
+    "Accent": 184,
+    "Moss": 53
+   },
+   "triangles_lod1": {
+    "total": 203,
+    "Accent": 54,
+    "Glow": 110,
+    "Moss": 15,
+    "Rock": 24
+   },
+   "taille": [
+    12.0,
+    10.9,
+    17.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "Glow": [
+     120,
+     225,
+     255
+    ],
+    "Accent": [
+     112,
+     150,
+     225
+    ],
+    "Moss": [
+     72,
+     112,
+     102
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Amas de 8 cristaux bleus Glow de 5 a 16 studs sur roche, cristaux sombres Accent, mousse."
+  },
+  {
+   "nom": "amas_cristaux_violets",
+   "fichier": "amas_cristaux_violets.glb",
+   "lod_fichier": "amas_cristaux_violets_LOD1.glb",
+   "triangles": {
+    "total": 693,
+    "Rock": 80,
+    "Glow": 368,
+    "Accent": 184,
+    "Moss": 61
+   },
+   "triangles_lod1": {
+    "total": 206,
+    "Accent": 54,
+    "Glow": 110,
+    "Moss": 18,
+    "Rock": 24
+   },
+   "taille": [
+    13.7,
+    8.8,
+    19.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "Glow": [
+     200,
+     120,
+     255
+    ],
+    "Accent": [
+     110,
+     60,
+     160
+    ],
+    "Moss": [
+     72,
+     112,
+     102
+    ]
+   },
+   "biomes": [
+    "gouffres_profonds"
+   ],
+   "notes": "Amas de 8 cristaux violets Glow de 5 a 16 studs sur roche, cristaux sombres Accent, mousse."
+  },
+  {
+   "nom": "geode_geante",
+   "fichier": "geode_geante.glb",
+   "lod_fichier": "geode_geante_LOD1.glb",
+   "triangles": {
+    "total": 958,
+    "Rock": 176,
+    "RockB": 176,
+    "Glow": 552,
+    "Moss": 54
+   },
+   "triangles_lod1": {
+    "total": 284,
+    "Glow": 164,
+    "Moss": 16,
+    "Rock": 52,
+    "RockB": 52
+   },
+   "taille": [
+    16.1,
+    16.5,
+    13.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ],
+    "Glow": [
+     120,
+     225,
+     255
+    ],
+    "Moss": [
+     72,
+     112,
+     102
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Geode geante de 16 studs : coque de roche ouverte sur le dessus, 12 cristaux Glow au fond, mousse au bord."
+  },
+  {
+   "nom": "bord_gouffre",
+   "fichier": "bord_gouffre.glb",
+   "lod_fichier": "bord_gouffre_LOD1.glb",
+   "triangles": {
+    "total": 386,
+    "Rock": 240,
+    "RockB": 80,
+    "Moss": 66
+   },
+   "triangles_lod1": {
+    "total": 115,
+    "Moss": 19,
+    "Rock": 72,
+    "RockB": 24
+   },
+   "taille": [
+    16.6,
+    27.2,
+    6.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ],
+    "Moss": [
+     72,
+     112,
+     102
+    ]
+   },
+   "biomes": [
+    "gouffres_profonds"
+   ],
+   "notes": "Bord de gouffre : arc de trois blocs de roche de 30 studs, eboulis RockB et mousse sur le dessus."
+  },
+  {
+   "nom": "pont_corde",
+   "fichier": "pont_corde.glb",
+   "lod_fichier": "pont_corde_LOD1.glb",
+   "triangles": {
+    "total": 616,
+    "Rock": 160,
+    "Trunk": 416,
+    "RockB": 40
+   },
+   "triangles_lod1": {
+    "total": 184,
+    "Rock": 48,
+    "RockB": 12,
+    "Trunk": 124
+   },
+   "taille": [
+    32.8,
+    6.0,
+    15.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "Trunk": [
+     126,
+     104,
+     84
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ]
+   },
+   "biomes": [
+    "gouffres_profonds"
+   ],
+   "notes": "Pont de corde de 24 studs : deux cordes, 12 planches, deux piliers de roche et blocs RockB."
+  },
+  {
+   "nom": "arche_grotte",
+   "fichier": "arche_grotte.glb",
+   "lod_fichier": "arche_grotte_LOD1.glb",
+   "triangles": {
+    "total": 1135,
+    "Rock": 880,
+    "RockB": 44,
+    "Moss": 211
+   },
+   "triangles_lod1": {
+    "total": 338,
+    "Moss": 62,
+    "Rock": 264,
+    "RockB": 12
+   },
+   "taille": [
+    31.7,
+    8.1,
+    33.6
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     98,
+     94,
+     108
+    ],
+    "RockB": [
+     66,
+     62,
+     80
+    ],
+    "Moss": [
+     72,
+     112,
+     102
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Grande arche de roche de 30 studs, ouverture de 14 studs, clef en bloc chanfreine et mousse."
+  },
+  {
+   "nom": "champignons_grotte",
+   "fichier": "champignons_grotte.glb",
+   "lod_fichier": "champignons_grotte_LOD1.glb",
+   "triangles": {
+    "total": 710,
+    "Trunk": 130,
+    "Glow": 520,
+    "Moss": 60
+   },
+   "triangles_lod1": {
+    "total": 197,
+    "Glow": 141,
+    "Moss": 18,
+    "Trunk": 38
+   },
+   "taille": [
+    18.8,
+    18.3,
+    5.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     126,
+     104,
+     84
+    ],
+    "Glow": [
+     120,
+     225,
+     255
+    ],
+    "Moss": [
+     72,
+     112,
+     102
+    ]
+   },
+   "biomes": [
+    "grottes_cristallines"
+   ],
+   "notes": "Cinq petits champignons Glow de 2 a 6 studs (cape blob, pied balaye, spores et touffes)."
+  }
+ ]
+}

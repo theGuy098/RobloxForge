@@ -1,0 +1,560 @@
+{
+ "version": 1,
+ "domaine": "ciel",
+ "unite": "1 unite = 1 stud, base en z=0 (Blender, Z haut ; GLB : Y haut). Stalactites : ancrage au plafond a z=0, pendent vers -Z",
+ "pieces": {
+  "Trunk": "pieds, racines, cordes, bois",
+  "Foliage_A": "dessous, lamelles, ailes",
+  "Foliage_B": "chapeaux, feuillage",
+  "Accent": "pois, ecailles, cristaux sombres, minerai, eau",
+  "Glow": "lumineux (Neon) : spores, cristaux, runes",
+  "Rock": "roche",
+  "RockB": "roche, autre ton",
+  "Moss": "mousse, herbe"
+ },
+ "modeles": [
+  {
+   "nom": "ile_flottante_petite",
+   "fichier": "ile_flottante_petite.glb",
+   "lod_fichier": "ile_flottante_petite_LOD1.glb",
+   "triangles": {
+    "total": 762,
+    "Rock": 390,
+    "Trunk": 234,
+    "Glow": 138
+   },
+   "triangles_lod1": {
+    "total": 226,
+    "Glow": 40,
+    "Rock": 116,
+    "Trunk": 70
+   },
+   "taille": [
+    39.9,
+    39.5,
+    22.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "Trunk": [
+     130,
+     100,
+     80
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Ile flottante petite : socle en cone inverse de 40 studs, dessus couvert de mousse, 3 racines pendantes, 3 cristaux Glow."
+  },
+  {
+   "nom": "ile_flottante_moyenne",
+   "fichier": "ile_flottante_moyenne.glb",
+   "lod_fichier": "ile_flottante_moyenne_LOD1.glb",
+   "triangles": {
+    "total": 1132,
+    "Rock": 470,
+    "Moss": 54,
+    "Trunk": 390,
+    "RockB": 80,
+    "Glow": 138
+   },
+   "triangles_lod1": {
+    "total": 336,
+    "Glow": 40,
+    "Moss": 16,
+    "Rock": 140,
+    "RockB": 24,
+    "Trunk": 116
+   },
+   "taille": [
+    81.1,
+    80.7,
+    33.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ],
+    "Trunk": [
+     130,
+     100,
+     80
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Ile flottante moyenne : socle de 80 studs, 2 rochers, touffes de mousse, cascade de racines, 3 cristaux Glow."
+  },
+  {
+   "nom": "ile_flottante_grande",
+   "fichier": "ile_flottante_grande.glb",
+   "lod_fichier": "ile_flottante_grande_LOD1.glb",
+   "triangles": {
+    "total": 1376,
+    "Rock": 498,
+    "Moss": 90,
+    "Trunk": 468,
+    "RockB": 136,
+    "Glow": 184
+   },
+   "triangles_lod1": {
+    "total": 409,
+    "Glow": 54,
+    "Moss": 27,
+    "Rock": 148,
+    "RockB": 40,
+    "Trunk": 140
+   },
+   "taille": [
+    137.6,
+    137.8,
+    52.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ],
+    "Trunk": [
+     130,
+     100,
+     80
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Ile flottante grande : socle de 140 studs, arche en ruine de 3 dalles de pierre, 4 cristaux Glow, touffes de mousse."
+  },
+  {
+   "nom": "pierre_flottante_a",
+   "fichier": "pierre_flottante_a.glb",
+   "lod_fichier": "pierre_flottante_a_LOD1.glb",
+   "triangles": {
+    "total": 172,
+    "Rock": 80,
+    "RockB": 20,
+    "Moss": 26,
+    "Glow": 46
+   },
+   "triangles_lod1": {
+    "total": 49,
+    "Glow": 12,
+    "Moss": 7,
+    "Rock": 24,
+    "RockB": 6
+   },
+   "taille": [
+    5.2,
+    5.3,
+    6.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Pierre flottante de 6 studs : rocher, plaque d'herbe, petit cristal Glow."
+  },
+  {
+   "nom": "pierre_flottante_b",
+   "fichier": "pierre_flottante_b.glb",
+   "lod_fichier": "pierre_flottante_b_LOD1.glb",
+   "triangles": {
+    "total": 158,
+    "Rock": 80,
+    "RockB": 20,
+    "Moss": 12,
+    "Glow": 46
+   },
+   "triangles_lod1": {
+    "total": 45,
+    "Glow": 12,
+    "Moss": 3,
+    "Rock": 24,
+    "RockB": 6
+   },
+   "taille": [
+    8.0,
+    9.0,
+    10.4
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Pierre flottante de 9 studs : rocher, plaque d'herbe, cristal Glow."
+  },
+  {
+   "nom": "pierre_flottante_c",
+   "fichier": "pierre_flottante_c.glb",
+   "lod_fichier": "pierre_flottante_c_LOD1.glb",
+   "triangles": {
+    "total": 155,
+    "Rock": 80,
+    "RockB": 20,
+    "Moss": 9,
+    "Glow": 46
+   },
+   "triangles_lod1": {
+    "total": 44,
+    "Glow": 12,
+    "Moss": 2,
+    "Rock": 24,
+    "RockB": 6
+   },
+   "taille": [
+    11.0,
+    10.2,
+    14.7
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Pierre flottante de 12 studs : rocher, plaque d'herbe, cristal Glow."
+  },
+  {
+   "nom": "arbre_ile",
+   "fichier": "arbre_ile.glb",
+   "lod_fichier": "arbre_ile_LOD1.glb",
+   "triangles": {
+    "total": 644,
+    "Rock": 80,
+    "Trunk": 164,
+    "Foliage_B": 400
+   },
+   "triangles_lod1": {
+    "total": 192,
+    "Foliage_B": 120,
+    "Rock": 24,
+    "Trunk": 48
+   },
+   "taille": [
+    11.0,
+    10.0,
+    22.1
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "Trunk": [
+     130,
+     100,
+     80
+    ],
+    "Foliage_B": [
+     150,
+     215,
+     130
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Arbre d'ile : tronc de 14 studs sur un petit socle, cinq masses de feuillage Foliage_B."
+  },
+  {
+   "nom": "cristal_ciel_geant",
+   "fichier": "cristal_ciel_geant.glb",
+   "lod_fichier": "cristal_ciel_geant_LOD1.glb",
+   "triangles": {
+    "total": 580,
+    "Rock": 80,
+    "RockB": 80,
+    "Moss": 18,
+    "Glow": 322,
+    "Accent": 80
+   },
+   "triangles_lod1": {
+    "total": 164,
+    "Accent": 15,
+    "Glow": 96,
+    "Moss": 5,
+    "Rock": 24,
+    "RockB": 24
+   },
+   "taille": [
+    22.6,
+    28.8,
+    42.8
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ],
+    "Accent": [
+     210,
+     235,
+     250
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Amas geant de 7 cristaux Glow de 20 a 35 studs sur un socle de roche, spores Accent."
+  },
+  {
+   "nom": "pont_dalles_flottantes",
+   "fichier": "pont_dalles_flottantes.glb",
+   "lod_fichier": "pont_dalles_flottantes_LOD1.glb",
+   "triangles": {
+    "total": 285,
+    "Rock": 140,
+    "RockB": 100,
+    "Moss": 45
+   },
+   "triangles_lod1": {
+    "total": 85,
+    "Moss": 13,
+    "Rock": 42,
+    "RockB": 30
+   },
+   "taille": [
+    49.0,
+    11.7,
+    7.2
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Pont de 5 dalles de pierre alignees sur 40 studs, hauteurs legerement differentes, mousse sur les dalles."
+  },
+  {
+   "nom": "obelisque_ciel",
+   "fichier": "obelisque_ciel.glb",
+   "lod_fichier": "obelisque_ciel_LOD1.glb",
+   "triangles": {
+    "total": 250,
+    "RockB": 80,
+    "Rock": 28,
+    "Glow": 142
+   },
+   "triangles_lod1": {
+    "total": 74,
+    "Glow": 42,
+    "Rock": 8,
+    "RockB": 24
+   },
+   "taille": [
+    6.7,
+    5.6,
+    35.4
+   ],
+   "couleurs_defaut": {
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "Glow": [
+     150,
+     225,
+     255
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Obelisque de pierre de 30 studs avec trois runes Glow sur ses faces et un cristal au sommet."
+  },
+  {
+   "nom": "cascade_ciel",
+   "fichier": "cascade_ciel.glb",
+   "lod_fichier": "cascade_ciel_LOD1.glb",
+   "triangles": {
+    "total": 301,
+    "Rock": 80,
+    "RockB": 80,
+    "Moss": 33,
+    "Accent": 108
+   },
+   "triangles_lod1": {
+    "total": 89,
+    "Accent": 32,
+    "Moss": 9,
+    "Rock": 24,
+    "RockB": 24
+   },
+   "taille": [
+    20.5,
+    13.7,
+    30.0
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     172,
+     162,
+     150
+    ],
+    "RockB": [
+     122,
+     116,
+     128
+    ],
+    "Moss": [
+     104,
+     172,
+     88
+    ],
+    "Accent": [
+     210,
+     235,
+     250
+    ]
+   },
+   "biomes": [
+    "iles_flottantes"
+   ],
+   "notes": "Cascade d'eau (ruban Accent) tombant de 30 studs depuis le bord d'un rocher flottant."
+  }
+ ]
+}

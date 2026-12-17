@@ -279,3 +279,7 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 
 ## Capacités d'armure
 - Serveur : `UseArmorSkill(slot)` dans `SkillService` (instance `Skills` séparée sur `ArmorData.skillData`, énergie et recharges à part, vérifie que la pièce est portée à l'emplacement). Client : `ArmorSkillBar` (touches Z, X, Y). Effets : `ArmorVfx` `skill_<pièce>` (108, thème = couleur/texture, emplacement = mise en scène, matière = taille). Non fait : poses d'animation propres, sons dédiés ; non vérifié en Play.
+
+## Modèles carte : ciel, terres corrompues, souterrain ; sons des capacités d'armure
+- Scripts `ciel.py` (11), `terres_corrompues.py` (13), `souterrain.py` (14), écrits par des agents Haiku sur brief précis puis relus (stalactites corrigées à la main). Défauts connus : `cascade_ciel` invisible dans l'aperçu, îles vues du dessus seulement vérifiées.
+- Sons des capacités d'armure : `SfxData.armorCue("skill_...")` (socle par emplacement, couche par thème), test `SfxArmor.spec`.

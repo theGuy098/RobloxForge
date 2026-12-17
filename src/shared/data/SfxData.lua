@@ -140,6 +140,27 @@ local armor: { [string]: Cue } = {
 	["break"] = { p("glass", 0.6, 0.9, nil, 1.5), p("thud", 0.4, 0.8) },
 }
 
+-- Capacités d'armure : socle par emplacement, couche par thème (ordre de ArmorData.themes).
+local ARMOR_SKILL_BASE: { [string]: Cue } = {
+	casque = { p("flash", 0.4, 1.1), p("whoosh", 0.3, 1.3, 0.05) },
+	plastron = { p("aura", 0.45, 1), p("ping", 0.25, 1.4, 0.1) },
+	bottes = { p("explosion", 0.35, 0.8, nil, 1.2), p("thud", 0.6, 0.6) },
+}
+local ARMOR_SKILL_THEME: { Part } = {
+	p("rocket", 0.4, 0.8, nil, 1.1),
+	p("glass", 0.45, 1.25),
+	p("lightning", 0.45, 1),
+	p("groan", 0.45, 0.7),
+	p("ping", 0.45, 1.2),
+	p("slash", 0.45, 0.9),
+	p("whoosh", 0.45, 1.1),
+	p("equip", 0.45, 1),
+	p("thud", 0.5, 0.9),
+	p("collide", 0.45, 1.2),
+	p("flash", 0.45, 0.8),
+	p("splat", 0.45, 1),
+}
+
 -- Combat piloté par les données : frappes, impacts, défense, et couche propre à chaque thème.
 local combat: { [string]: Cue } = {
 	swingLight = { p("swoosh", 0.3, 1.3) },
@@ -371,6 +392,20 @@ end
 -- Recette d'un événement "armor" (clé "<hit|block|break>_<type>").
 function SfxData.armorCue(key: string): Cue?
 	local event = string.match(key, "^(%a+)_")
+	if event == "skill" then
+		-- "skill_armure_<matière>_<emplacement>_<NN>" : socle selon l'emplacement, couche selon le thème.
+		local material, slot, number = string.match(key, "^skill_armure_(%a+)_(%a+)_(%d+)$")
+		if material == nil then
+			return nil
+		end
+		local base = ARMOR_SKILL_BASE[slot] or ARMOR_SKILL_BASE.casque
+		local cue: Cue = table.clone(base)
+		table.insert(cue, ARMOR_SKILL_THEME[tonumber(number) or 1] or ARMOR_SKILL_THEME[1])
+		if material == "plaque" then
+			table.insert(cue, p("thud", 0.5, 0.7, 0.05))
+		end
+		return cue
+	end
 	return if event then armor[event] else nil
 end
 

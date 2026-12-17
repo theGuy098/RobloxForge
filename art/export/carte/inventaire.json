@@ -50,6 +50,11 @@
       "triangles_max": 1978,
       "manquants": []
     },
+    "ciel": {
+      "modeles": 11,
+      "triangles_max": 1376,
+      "manquants": []
+    },
     "cotes": {
       "modeles": 20,
       "triangles_max": 19727,
@@ -88,6 +93,16 @@
     "ruines_bataille": {
       "modeles": 44,
       "triangles_max": 12106,
+      "manquants": []
+    },
+    "souterrain": {
+      "modeles": 14,
+      "triangles_max": 1135,
+      "manquants": []
+    },
+    "terres_corrompues": {
+      "modeles": 13,
+      "triangles_max": 1143,
       "manquants": []
     },
     "tropical": {
@@ -19816,6 +19831,604 @@
       "lod_existe": true
     },
     {
+      "nom": "ile_flottante_petite",
+      "fichier": "ile_flottante_petite.glb",
+      "lod_fichier": "ile_flottante_petite_LOD1.glb",
+      "triangles": {
+        "total": 762,
+        "Rock": 390,
+        "Trunk": 234,
+        "Glow": 138
+      },
+      "triangles_lod1": {
+        "total": 226,
+        "Glow": 40,
+        "Rock": 116,
+        "Trunk": 70
+      },
+      "taille": [
+        39.9,
+        39.5,
+        22.1
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "Trunk": [
+          130,
+          100,
+          80
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Ile flottante petite : socle en cone inverse de 40 studs, dessus couvert de mousse, 3 racines pendantes, 3 cristaux Glow.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/ile_flottante_petite.glb",
+      "chemin_lod": "art/export/carte/ciel/ile_flottante_petite_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "ile_flottante_moyenne",
+      "fichier": "ile_flottante_moyenne.glb",
+      "lod_fichier": "ile_flottante_moyenne_LOD1.glb",
+      "triangles": {
+        "total": 1132,
+        "Rock": 470,
+        "Moss": 54,
+        "Trunk": 390,
+        "RockB": 80,
+        "Glow": 138
+      },
+      "triangles_lod1": {
+        "total": 336,
+        "Glow": 40,
+        "Moss": 16,
+        "Rock": 140,
+        "RockB": 24,
+        "Trunk": 116
+      },
+      "taille": [
+        81.1,
+        80.7,
+        33.0
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ],
+        "Trunk": [
+          130,
+          100,
+          80
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Ile flottante moyenne : socle de 80 studs, 2 rochers, touffes de mousse, cascade de racines, 3 cristaux Glow.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/ile_flottante_moyenne.glb",
+      "chemin_lod": "art/export/carte/ciel/ile_flottante_moyenne_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "ile_flottante_grande",
+      "fichier": "ile_flottante_grande.glb",
+      "lod_fichier": "ile_flottante_grande_LOD1.glb",
+      "triangles": {
+        "total": 1376,
+        "Rock": 498,
+        "Moss": 90,
+        "Trunk": 468,
+        "RockB": 136,
+        "Glow": 184
+      },
+      "triangles_lod1": {
+        "total": 409,
+        "Glow": 54,
+        "Moss": 27,
+        "Rock": 148,
+        "RockB": 40,
+        "Trunk": 140
+      },
+      "taille": [
+        137.6,
+        137.8,
+        52.8
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ],
+        "Trunk": [
+          130,
+          100,
+          80
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Ile flottante grande : socle de 140 studs, arche en ruine de 3 dalles de pierre, 4 cristaux Glow, touffes de mousse.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/ile_flottante_grande.glb",
+      "chemin_lod": "art/export/carte/ciel/ile_flottante_grande_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "pierre_flottante_a",
+      "fichier": "pierre_flottante_a.glb",
+      "lod_fichier": "pierre_flottante_a_LOD1.glb",
+      "triangles": {
+        "total": 172,
+        "Rock": 80,
+        "RockB": 20,
+        "Moss": 26,
+        "Glow": 46
+      },
+      "triangles_lod1": {
+        "total": 49,
+        "Glow": 12,
+        "Moss": 7,
+        "Rock": 24,
+        "RockB": 6
+      },
+      "taille": [
+        5.2,
+        5.3,
+        6.8
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Pierre flottante de 6 studs : rocher, plaque d'herbe, petit cristal Glow.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/pierre_flottante_a.glb",
+      "chemin_lod": "art/export/carte/ciel/pierre_flottante_a_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "pierre_flottante_b",
+      "fichier": "pierre_flottante_b.glb",
+      "lod_fichier": "pierre_flottante_b_LOD1.glb",
+      "triangles": {
+        "total": 158,
+        "Rock": 80,
+        "RockB": 20,
+        "Moss": 12,
+        "Glow": 46
+      },
+      "triangles_lod1": {
+        "total": 45,
+        "Glow": 12,
+        "Moss": 3,
+        "Rock": 24,
+        "RockB": 6
+      },
+      "taille": [
+        8.0,
+        9.0,
+        10.4
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Pierre flottante de 9 studs : rocher, plaque d'herbe, cristal Glow.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/pierre_flottante_b.glb",
+      "chemin_lod": "art/export/carte/ciel/pierre_flottante_b_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "pierre_flottante_c",
+      "fichier": "pierre_flottante_c.glb",
+      "lod_fichier": "pierre_flottante_c_LOD1.glb",
+      "triangles": {
+        "total": 155,
+        "Rock": 80,
+        "RockB": 20,
+        "Moss": 9,
+        "Glow": 46
+      },
+      "triangles_lod1": {
+        "total": 44,
+        "Glow": 12,
+        "Moss": 2,
+        "Rock": 24,
+        "RockB": 6
+      },
+      "taille": [
+        11.0,
+        10.2,
+        14.7
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Pierre flottante de 12 studs : rocher, plaque d'herbe, cristal Glow.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/pierre_flottante_c.glb",
+      "chemin_lod": "art/export/carte/ciel/pierre_flottante_c_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "arbre_ile",
+      "fichier": "arbre_ile.glb",
+      "lod_fichier": "arbre_ile_LOD1.glb",
+      "triangles": {
+        "total": 644,
+        "Rock": 80,
+        "Trunk": 164,
+        "Foliage_B": 400
+      },
+      "triangles_lod1": {
+        "total": 192,
+        "Foliage_B": 120,
+        "Rock": 24,
+        "Trunk": 48
+      },
+      "taille": [
+        11.0,
+        10.0,
+        22.1
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "Trunk": [
+          130,
+          100,
+          80
+        ],
+        "Foliage_B": [
+          150,
+          215,
+          130
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Arbre d'ile : tronc de 14 studs sur un petit socle, cinq masses de feuillage Foliage_B.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/arbre_ile.glb",
+      "chemin_lod": "art/export/carte/ciel/arbre_ile_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "cristal_ciel_geant",
+      "fichier": "cristal_ciel_geant.glb",
+      "lod_fichier": "cristal_ciel_geant_LOD1.glb",
+      "triangles": {
+        "total": 580,
+        "Rock": 80,
+        "RockB": 80,
+        "Moss": 18,
+        "Glow": 322,
+        "Accent": 80
+      },
+      "triangles_lod1": {
+        "total": 164,
+        "Accent": 15,
+        "Glow": 96,
+        "Moss": 5,
+        "Rock": 24,
+        "RockB": 24
+      },
+      "taille": [
+        22.6,
+        28.8,
+        42.8
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ],
+        "Accent": [
+          210,
+          235,
+          250
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Amas geant de 7 cristaux Glow de 20 a 35 studs sur un socle de roche, spores Accent.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/cristal_ciel_geant.glb",
+      "chemin_lod": "art/export/carte/ciel/cristal_ciel_geant_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "pont_dalles_flottantes",
+      "fichier": "pont_dalles_flottantes.glb",
+      "lod_fichier": "pont_dalles_flottantes_LOD1.glb",
+      "triangles": {
+        "total": 285,
+        "Rock": 140,
+        "RockB": 100,
+        "Moss": 45
+      },
+      "triangles_lod1": {
+        "total": 85,
+        "Moss": 13,
+        "Rock": 42,
+        "RockB": 30
+      },
+      "taille": [
+        49.0,
+        11.7,
+        7.2
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Pont de 5 dalles de pierre alignees sur 40 studs, hauteurs legerement differentes, mousse sur les dalles.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/pont_dalles_flottantes.glb",
+      "chemin_lod": "art/export/carte/ciel/pont_dalles_flottantes_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "obelisque_ciel",
+      "fichier": "obelisque_ciel.glb",
+      "lod_fichier": "obelisque_ciel_LOD1.glb",
+      "triangles": {
+        "total": 250,
+        "RockB": 80,
+        "Rock": 28,
+        "Glow": 142
+      },
+      "triangles_lod1": {
+        "total": 74,
+        "Glow": 42,
+        "Rock": 8,
+        "RockB": 24
+      },
+      "taille": [
+        6.7,
+        5.6,
+        35.4
+      ],
+      "couleurs_defaut": {
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "Glow": [
+          150,
+          225,
+          255
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Obelisque de pierre de 30 studs avec trois runes Glow sur ses faces et un cristal au sommet.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/obelisque_ciel.glb",
+      "chemin_lod": "art/export/carte/ciel/obelisque_ciel_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "cascade_ciel",
+      "fichier": "cascade_ciel.glb",
+      "lod_fichier": "cascade_ciel_LOD1.glb",
+      "triangles": {
+        "total": 301,
+        "Rock": 80,
+        "RockB": 80,
+        "Moss": 33,
+        "Accent": 108
+      },
+      "triangles_lod1": {
+        "total": 89,
+        "Accent": 32,
+        "Moss": 9,
+        "Rock": 24,
+        "RockB": 24
+      },
+      "taille": [
+        20.5,
+        13.7,
+        30.0
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          172,
+          162,
+          150
+        ],
+        "RockB": [
+          122,
+          116,
+          128
+        ],
+        "Moss": [
+          104,
+          172,
+          88
+        ],
+        "Accent": [
+          210,
+          235,
+          250
+        ]
+      },
+      "biomes": [
+        "iles_flottantes"
+      ],
+      "notes": "Cascade d'eau (ruban Accent) tombant de 30 studs depuis le bord d'un rocher flottant.",
+      "domaine": "ciel",
+      "chemin": "art/export/carte/ciel/cascade_ciel.glb",
+      "chemin_lod": "art/export/carte/ciel/cascade_ciel_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
       "nom": "phare_trapu_40",
       "categorie": "phare",
       "fichier": "phare_trapu_40.glb",
@@ -34875,6 +35488,1302 @@
       "domaine": "ruines_bataille",
       "chemin": "art/export/carte/ruines_bataille/pont_effondre.glb",
       "chemin_lod": "art/export/carte/ruines_bataille/pont_effondre_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "stalagmite_a",
+      "fichier": "stalagmite_a.glb",
+      "lod_fichier": "stalagmite_a_LOD1.glb",
+      "triangles": {
+        "total": 154,
+        "Rock": 94,
+        "RockB": 60
+      },
+      "triangles_lod1": {
+        "total": 46,
+        "Rock": 28,
+        "RockB": 18
+      },
+      "taille": [
+        5.1,
+        5.5,
+        6.4
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines",
+        "gouffres_profonds"
+      ],
+      "notes": "Stalagmite basse de 6 studs, base au sol, mousse sur les faces hautes et cailloux RockB.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/stalagmite_a.glb",
+      "chemin_lod": "art/export/carte/souterrain/stalagmite_a_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "stalagmite_b",
+      "fichier": "stalagmite_b.glb",
+      "lod_fichier": "stalagmite_b_LOD1.glb",
+      "triangles": {
+        "total": 178,
+        "Rock": 118,
+        "RockB": 60
+      },
+      "triangles_lod1": {
+        "total": 52,
+        "Rock": 34,
+        "RockB": 18
+      },
+      "taille": [
+        9.7,
+        7.7,
+        11.5
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines",
+        "gouffres_profonds"
+      ],
+      "notes": "Stalagmite moyenne de 11 studs, base au sol, mousse sur les faces hautes et cailloux RockB.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/stalagmite_b.glb",
+      "chemin_lod": "art/export/carte/souterrain/stalagmite_b_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "stalagmite_c",
+      "fichier": "stalagmite_c.glb",
+      "lod_fichier": "stalagmite_c_LOD1.glb",
+      "triangles": {
+        "total": 202,
+        "Rock": 142,
+        "RockB": 60
+      },
+      "triangles_lod1": {
+        "total": 60,
+        "Rock": 42,
+        "RockB": 18
+      },
+      "taille": [
+        12.7,
+        11.2,
+        18.5
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines",
+        "gouffres_profonds"
+      ],
+      "notes": "Grande stalagmite de 18 studs, base au sol, mousse sur les faces hautes et cailloux RockB.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/stalagmite_c.glb",
+      "chemin_lod": "art/export/carte/souterrain/stalagmite_c_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "stalactite_a",
+      "fichier": "stalactite_a.glb",
+      "lod_fichier": "stalactite_a_LOD1.glb",
+      "triangles": {
+        "total": 94,
+        "Rock": 94
+      },
+      "triangles_lod1": {
+        "total": 28,
+        "Rock": 28
+      },
+      "taille": [
+        4.4,
+        4.4,
+        8.0
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines",
+        "gouffres_profonds"
+      ],
+      "notes": "Stalactite de 8 studs, ancrage au plafond a z=0, pend vers -Z.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/stalactite_a.glb",
+      "chemin_lod": "art/export/carte/souterrain/stalactite_a_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "stalactite_b",
+      "fichier": "stalactite_b.glb",
+      "lod_fichier": "stalactite_b_LOD1.glb",
+      "triangles": {
+        "total": 118,
+        "Rock": 118
+      },
+      "triangles_lod1": {
+        "total": 34,
+        "Rock": 34
+      },
+      "taille": [
+        6.4,
+        6.2,
+        14.0
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines",
+        "gouffres_profonds"
+      ],
+      "notes": "Stalactite de 14 studs, ancrage au plafond a z=0, pend vers -Z.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/stalactite_b.glb",
+      "chemin_lod": "art/export/carte/souterrain/stalactite_b_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "stalactite_c",
+      "fichier": "stalactite_c.glb",
+      "lod_fichier": "stalactite_c_LOD1.glb",
+      "triangles": {
+        "total": 142,
+        "Rock": 142
+      },
+      "triangles_lod1": {
+        "total": 42,
+        "Rock": 42
+      },
+      "taille": [
+        9.1,
+        9.2,
+        22.0
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines",
+        "gouffres_profonds"
+      ],
+      "notes": "Stalactite de 22 studs, ancrage au plafond a z=0, pend vers -Z.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/stalactite_c.glb",
+      "chemin_lod": "art/export/carte/souterrain/stalactite_c_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "colonne_calcaire",
+      "fichier": "colonne_calcaire.glb",
+      "lod_fichier": "colonne_calcaire_LOD1.glb",
+      "triangles": {
+        "total": 276,
+        "Rock": 196,
+        "RockB": 80
+      },
+      "triangles_lod1": {
+        "total": 82,
+        "Rock": 58,
+        "RockB": 24
+      },
+      "taille": [
+        11.6,
+        11.8,
+        26.8
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines",
+        "gouffres_profonds"
+      ],
+      "notes": "Colonne calcaire de 26 studs : stalagmite et stalactite jointes au milieu, mousse et cailloux RockB.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/colonne_calcaire.glb",
+      "chemin_lod": "art/export/carte/souterrain/colonne_calcaire_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "amas_cristaux_bleus",
+      "fichier": "amas_cristaux_bleus.glb",
+      "lod_fichier": "amas_cristaux_bleus_LOD1.glb",
+      "triangles": {
+        "total": 685,
+        "Rock": 80,
+        "Glow": 368,
+        "Accent": 184,
+        "Moss": 53
+      },
+      "triangles_lod1": {
+        "total": 203,
+        "Accent": 54,
+        "Glow": 110,
+        "Moss": 15,
+        "Rock": 24
+      },
+      "taille": [
+        12.0,
+        10.9,
+        17.0
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "Glow": [
+          120,
+          225,
+          255
+        ],
+        "Accent": [
+          112,
+          150,
+          225
+        ],
+        "Moss": [
+          72,
+          112,
+          102
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines"
+      ],
+      "notes": "Amas de 8 cristaux bleus Glow de 5 a 16 studs sur roche, cristaux sombres Accent, mousse.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/amas_cristaux_bleus.glb",
+      "chemin_lod": "art/export/carte/souterrain/amas_cristaux_bleus_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "amas_cristaux_violets",
+      "fichier": "amas_cristaux_violets.glb",
+      "lod_fichier": "amas_cristaux_violets_LOD1.glb",
+      "triangles": {
+        "total": 693,
+        "Rock": 80,
+        "Glow": 368,
+        "Accent": 184,
+        "Moss": 61
+      },
+      "triangles_lod1": {
+        "total": 206,
+        "Accent": 54,
+        "Glow": 110,
+        "Moss": 18,
+        "Rock": 24
+      },
+      "taille": [
+        13.7,
+        8.8,
+        19.1
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "Glow": [
+          200,
+          120,
+          255
+        ],
+        "Accent": [
+          110,
+          60,
+          160
+        ],
+        "Moss": [
+          72,
+          112,
+          102
+        ]
+      },
+      "biomes": [
+        "gouffres_profonds"
+      ],
+      "notes": "Amas de 8 cristaux violets Glow de 5 a 16 studs sur roche, cristaux sombres Accent, mousse.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/amas_cristaux_violets.glb",
+      "chemin_lod": "art/export/carte/souterrain/amas_cristaux_violets_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "geode_geante",
+      "fichier": "geode_geante.glb",
+      "lod_fichier": "geode_geante_LOD1.glb",
+      "triangles": {
+        "total": 958,
+        "Rock": 176,
+        "RockB": 176,
+        "Glow": 552,
+        "Moss": 54
+      },
+      "triangles_lod1": {
+        "total": 284,
+        "Glow": 164,
+        "Moss": 16,
+        "Rock": 52,
+        "RockB": 52
+      },
+      "taille": [
+        16.1,
+        16.5,
+        13.4
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ],
+        "Glow": [
+          120,
+          225,
+          255
+        ],
+        "Moss": [
+          72,
+          112,
+          102
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines"
+      ],
+      "notes": "Geode geante de 16 studs : coque de roche ouverte sur le dessus, 12 cristaux Glow au fond, mousse au bord.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/geode_geante.glb",
+      "chemin_lod": "art/export/carte/souterrain/geode_geante_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "bord_gouffre",
+      "fichier": "bord_gouffre.glb",
+      "lod_fichier": "bord_gouffre_LOD1.glb",
+      "triangles": {
+        "total": 386,
+        "Rock": 240,
+        "RockB": 80,
+        "Moss": 66
+      },
+      "triangles_lod1": {
+        "total": 115,
+        "Moss": 19,
+        "Rock": 72,
+        "RockB": 24
+      },
+      "taille": [
+        16.6,
+        27.2,
+        6.6
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ],
+        "Moss": [
+          72,
+          112,
+          102
+        ]
+      },
+      "biomes": [
+        "gouffres_profonds"
+      ],
+      "notes": "Bord de gouffre : arc de trois blocs de roche de 30 studs, eboulis RockB et mousse sur le dessus.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/bord_gouffre.glb",
+      "chemin_lod": "art/export/carte/souterrain/bord_gouffre_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "pont_corde",
+      "fichier": "pont_corde.glb",
+      "lod_fichier": "pont_corde_LOD1.glb",
+      "triangles": {
+        "total": 616,
+        "Rock": 160,
+        "Trunk": 416,
+        "RockB": 40
+      },
+      "triangles_lod1": {
+        "total": 184,
+        "Rock": 48,
+        "RockB": 12,
+        "Trunk": 124
+      },
+      "taille": [
+        32.8,
+        6.0,
+        15.5
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "Trunk": [
+          126,
+          104,
+          84
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ]
+      },
+      "biomes": [
+        "gouffres_profonds"
+      ],
+      "notes": "Pont de corde de 24 studs : deux cordes, 12 planches, deux piliers de roche et blocs RockB.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/pont_corde.glb",
+      "chemin_lod": "art/export/carte/souterrain/pont_corde_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "arche_grotte",
+      "fichier": "arche_grotte.glb",
+      "lod_fichier": "arche_grotte_LOD1.glb",
+      "triangles": {
+        "total": 1135,
+        "Rock": 880,
+        "RockB": 44,
+        "Moss": 211
+      },
+      "triangles_lod1": {
+        "total": 338,
+        "Moss": 62,
+        "Rock": 264,
+        "RockB": 12
+      },
+      "taille": [
+        31.7,
+        8.1,
+        33.6
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          98,
+          94,
+          108
+        ],
+        "RockB": [
+          66,
+          62,
+          80
+        ],
+        "Moss": [
+          72,
+          112,
+          102
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines"
+      ],
+      "notes": "Grande arche de roche de 30 studs, ouverture de 14 studs, clef en bloc chanfreine et mousse.",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/arche_grotte.glb",
+      "chemin_lod": "art/export/carte/souterrain/arche_grotte_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "champignons_grotte",
+      "fichier": "champignons_grotte.glb",
+      "lod_fichier": "champignons_grotte_LOD1.glb",
+      "triangles": {
+        "total": 710,
+        "Trunk": 130,
+        "Glow": 520,
+        "Moss": 60
+      },
+      "triangles_lod1": {
+        "total": 197,
+        "Glow": 141,
+        "Moss": 18,
+        "Trunk": 38
+      },
+      "taille": [
+        18.8,
+        18.3,
+        5.6
+      ],
+      "couleurs_defaut": {
+        "Trunk": [
+          126,
+          104,
+          84
+        ],
+        "Glow": [
+          120,
+          225,
+          255
+        ],
+        "Moss": [
+          72,
+          112,
+          102
+        ]
+      },
+      "biomes": [
+        "grottes_cristallines"
+      ],
+      "notes": "Cinq petits champignons Glow de 2 a 6 studs (cape blob, pied balaye, spores et touffes).",
+      "domaine": "souterrain",
+      "chemin": "art/export/carte/souterrain/champignons_grotte.glb",
+      "chemin_lod": "art/export/carte/souterrain/champignons_grotte_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "arbre_tordu_a",
+      "fichier": "arbre_tordu_a.glb",
+      "lod_fichier": "arbre_tordu_a_LOD1.glb",
+      "triangles": {
+        "total": 404,
+        "Trunk": 304,
+        "Accent": 80,
+        "RockB": 20
+      },
+      "triangles_lod1": {
+        "total": 120,
+        "Accent": 24,
+        "RockB": 6,
+        "Trunk": 90
+      },
+      "taille": [
+        10.1,
+        7.7,
+        18.8
+      ],
+      "couleurs_defaut": {
+        "Trunk": [
+          52,
+          38,
+          52
+        ],
+        "Accent": [
+          176,
+          40,
+          76
+        ],
+        "RockB": [
+          40,
+          34,
+          48
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Arbre mort tordu de 18 studs, 3 branches, pointes Accent, base de roche.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/arbre_tordu_a.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/arbre_tordu_a_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "arbre_tordu_b",
+      "fichier": "arbre_tordu_b.glb",
+      "lod_fichier": "arbre_tordu_b_LOD1.glb",
+      "triangles": {
+        "total": 470,
+        "Trunk": 350,
+        "Accent": 100,
+        "RockB": 20
+      },
+      "triangles_lod1": {
+        "total": 140,
+        "Accent": 30,
+        "RockB": 6,
+        "Trunk": 104
+      },
+      "taille": [
+        11.4,
+        11.9,
+        25.8
+      ],
+      "couleurs_defaut": {
+        "Trunk": [
+          52,
+          38,
+          52
+        ],
+        "Accent": [
+          176,
+          40,
+          76
+        ],
+        "RockB": [
+          40,
+          34,
+          48
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Arbre mort tordu de 24 studs, 4 branches, pointes Accent, base de roche.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/arbre_tordu_b.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/arbre_tordu_b_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "arbre_tordu_c",
+      "fichier": "arbre_tordu_c.glb",
+      "lod_fichier": "arbre_tordu_c_LOD1.glb",
+      "triangles": {
+        "total": 536,
+        "Trunk": 396,
+        "Accent": 120,
+        "RockB": 20
+      },
+      "triangles_lod1": {
+        "total": 160,
+        "Accent": 36,
+        "RockB": 6,
+        "Trunk": 118
+      },
+      "taille": [
+        15.5,
+        15.1,
+        34.4
+      ],
+      "couleurs_defaut": {
+        "Trunk": [
+          52,
+          38,
+          52
+        ],
+        "Accent": [
+          176,
+          40,
+          76
+        ],
+        "RockB": [
+          40,
+          34,
+          48
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Arbre mort tordu de 30 studs, 5 branches, pointes Accent, base de roche.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/arbre_tordu_c.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/arbre_tordu_c_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "pic_corrompu_a",
+      "fichier": "pic_corrompu_a.glb",
+      "lod_fichier": "pic_corrompu_a_LOD1.glb",
+      "triangles": {
+        "total": 315,
+        "RockB": 20,
+        "Rock": 80,
+        "Glow": 176,
+        "Moss": 39
+      },
+      "triangles_lod1": {
+        "total": 92,
+        "Glow": 52,
+        "Moss": 10,
+        "Rock": 24,
+        "RockB": 6
+      },
+      "taille": [
+        9.5,
+        8.9,
+        25.5
+      ],
+      "couleurs_defaut": {
+        "RockB": [
+          40,
+          34,
+          48
+        ],
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Pique de roche de 25 studs, veines Glow et mousse corrompue.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/pic_corrompu_a.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/pic_corrompu_a_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "pic_corrompu_b",
+      "fichier": "pic_corrompu_b.glb",
+      "lod_fichier": "pic_corrompu_b_LOD1.glb",
+      "triangles": {
+        "total": 280,
+        "RockB": 16,
+        "Rock": 80,
+        "Glow": 176,
+        "Moss": 8
+      },
+      "triangles_lod1": {
+        "total": 82,
+        "Glow": 52,
+        "Moss": 2,
+        "Rock": 24,
+        "RockB": 4
+      },
+      "taille": [
+        15.7,
+        15.2,
+        40.8
+      ],
+      "couleurs_defaut": {
+        "RockB": [
+          40,
+          34,
+          48
+        ],
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Pique de roche de 40 studs, veines Glow et mousse corrompue.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/pic_corrompu_b.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/pic_corrompu_b_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "cristal_corrompu_amas",
+      "fichier": "cristal_corrompu_amas.glb",
+      "lod_fichier": "cristal_corrompu_amas_LOD1.glb",
+      "triangles": {
+        "total": 434,
+        "Rock": 80,
+        "Glow": 276,
+        "Moss": 78
+      },
+      "triangles_lod1": {
+        "total": 129,
+        "Glow": 82,
+        "Moss": 23,
+        "Rock": 24
+      },
+      "taille": [
+        9.7,
+        11.8,
+        12.9
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Amas de 6 cristaux Glow de 8 a 18 studs sur un socle de roche.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/cristal_corrompu_amas.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/cristal_corrompu_amas_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "faille_corrompue",
+      "fichier": "faille_corrompue.glb",
+      "lod_fichier": "faille_corrompue_LOD1.glb",
+      "triangles": {
+        "total": 1005,
+        "Glow": 52,
+        "Rock": 390,
+        "RockB": 280,
+        "Moss": 283
+      },
+      "triangles_lod1": {
+        "total": 298,
+        "Glow": 14,
+        "Moss": 84,
+        "Rock": 116,
+        "RockB": 84
+      },
+      "taille": [
+        36.9,
+        14.5,
+        3.0
+      ],
+      "couleurs_defaut": {
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "RockB": [
+          40,
+          34,
+          48
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Dalles de roche basses de part et d'autre d'une fissure Glow de 30 studs.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/faille_corrompue.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/faille_corrompue_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "autel_corrompu",
+      "fichier": "autel_corrompu.glb",
+      "lod_fichier": "autel_corrompu_LOD1.glb",
+      "triangles": {
+        "total": 332,
+        "Rock": 44,
+        "Accent": 112,
+        "Glow": 96,
+        "RockB": 80
+      },
+      "triangles_lod1": {
+        "total": 96,
+        "Accent": 32,
+        "Glow": 28,
+        "Rock": 12,
+        "RockB": 24
+      },
+      "taille": [
+        17.7,
+        17.6,
+        12.8
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Accent": [
+          176,
+          40,
+          76
+        ],
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "RockB": [
+          40,
+          34,
+          48
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Socle de 14 studs, 4 piques Accent, 3 runes Glow sur la face avant.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/autel_corrompu.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/autel_corrompu_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "epines_geantes",
+      "fichier": "epines_geantes.glb",
+      "lod_fichier": "epines_geantes_LOD1.glb",
+      "triangles": {
+        "total": 1143,
+        "Accent": 702,
+        "Glow": 180,
+        "Rock": 180,
+        "Moss": 81
+      },
+      "triangles_lod1": {
+        "total": 342,
+        "Accent": 210,
+        "Glow": 54,
+        "Moss": 24,
+        "Rock": 54
+      },
+      "taille": [
+        19.3,
+        20.3,
+        16.3
+      ],
+      "couleurs_defaut": {
+        "Accent": [
+          176,
+          40,
+          76
+        ],
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "9 epines Accent courbees de 6 a 16 studs sortant du sol, pointes Glow.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/epines_geantes.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/epines_geantes_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "cotes_geantes",
+      "fichier": "cotes_geantes.glb",
+      "lod_fichier": "cotes_geantes_LOD1.glb",
+      "triangles": {
+        "total": 930,
+        "Accent": 640,
+        "Rock": 200,
+        "Moss": 90
+      },
+      "triangles_lod1": {
+        "total": 279,
+        "Accent": 192,
+        "Moss": 27,
+        "Rock": 60
+      },
+      "taille": [
+        25.6,
+        23.1,
+        13.8
+      ],
+      "couleurs_defaut": {
+        "Accent": [
+          176,
+          40,
+          76
+        ],
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "5 grandes cotes Accent en arc de 20 studs plantees dans le sol.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/cotes_geantes.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/cotes_geantes_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "racines_noires",
+      "fichier": "racines_noires.glb",
+      "lod_fichier": "racines_noires_LOD1.glb",
+      "triangles": {
+        "total": 842,
+        "Rock": 80,
+        "Trunk": 708,
+        "Moss": 54
+      },
+      "triangles_lod1": {
+        "total": 250,
+        "Moss": 16,
+        "Rock": 24,
+        "Trunk": 210
+      },
+      "taille": [
+        38.5,
+        37.9,
+        1.9
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Trunk": [
+          52,
+          38,
+          52
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "6 racines Trunk de 20 studs rampant au sol autour d'un monticule de roche.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/racines_noires.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/racines_noires_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "monolithe_runique",
+      "fichier": "monolithe_runique.glb",
+      "lod_fichier": "monolithe_runique_LOD1.glb",
+      "triangles": {
+        "total": 230,
+        "Rock": 28,
+        "Glow": 160,
+        "RockB": 40,
+        "Moss": 2
+      },
+      "triangles_lod1": {
+        "total": 70,
+        "Glow": 48,
+        "Moss": 2,
+        "Rock": 8,
+        "RockB": 12
+      },
+      "taille": [
+        7.5,
+        2.7,
+        29.5
+      ],
+      "couleurs_defaut": {
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "RockB": [
+          40,
+          34,
+          48
+        ],
+        "Moss": [
+          92,
+          52,
+          112
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "Monolithe de 28 studs avec 5 runes Glow, blocs de base et mousse.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/monolithe_runique.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/monolithe_runique_LOD1.glb",
+      "existe": true,
+      "lod_existe": true
+    },
+    {
+      "nom": "brasier_corrompu",
+      "fichier": "brasier_corrompu.glb",
+      "lod_fichier": "brasier_corrompu_LOD1.glb",
+      "triangles": {
+        "total": 272,
+        "Glow": 128,
+        "Rock": 64,
+        "RockB": 80
+      },
+      "triangles_lod1": {
+        "total": 74,
+        "Glow": 32,
+        "Rock": 18,
+        "RockB": 24
+      },
+      "taille": [
+        12.3,
+        12.4,
+        5.8
+      ],
+      "couleurs_defaut": {
+        "Glow": [
+          205,
+          85,
+          255
+        ],
+        "Rock": [
+          68,
+          60,
+          74
+        ],
+        "RockB": [
+          40,
+          34,
+          48
+        ]
+      },
+      "biomes": [
+        "terres_corrompues"
+      ],
+      "notes": "4 piques de roche en cercle autour d'un coeur Glow de 3 studs, etincelles.",
+      "domaine": "terres_corrompues",
+      "chemin": "art/export/carte/terres_corrompues/brasier_corrompu.glb",
+      "chemin_lod": "art/export/carte/terres_corrompues/brasier_corrompu_LOD1.glb",
       "existe": true,
       "lod_existe": true
     },
