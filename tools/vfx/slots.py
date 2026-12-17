@@ -16,9 +16,9 @@ CATS = {
     "fleaux": dict(kinds=("spin", "wave", "spin"), acc="secondary", sc=1.2, ang=-45, ring="self", tint="secondary"),
     "arcs": dict(kinds=("rain", "charged", "rain"), acc="glow", sc=0.9, ang=10, ring="tip", tint="primary"),
     "arbaletes": dict(kinds=("dash", "flurry", "charged"), acc="secondary", sc=0.95, ang=-20, ring="tip", tint="secondary"),
-    "batons_feu": dict(kinds=("wave", "slam", "slam"), acc="secondary", sc=1.3, ang=0, ring="ground_front", tint="primary"),
-    "batons_givre": dict(kinds=("wave", "beam", "slam"), acc="glow", sc=1.1, ang=15, ring="ground_front", tint="glow"),
-    "batons_lumiere": dict(kinds=("beam", "wave", "summon"), acc="glow", sc=1.2, ang=0, ring="front", tint="glow"),
+    "batons_feu": dict(kinds=("slam", "beam", "slam"), acc="secondary", sc=1.3, ang=0, ring="ground_front", tint="primary"),
+    "batons_givre": dict(kinds=("spin", "beam", "slam"), acc="glow", sc=1.1, ang=15, ring="ground_front", tint="glow"),
+    "batons_lumiere": dict(kinds=("slam", "beam", "summon"), acc="glow", sc=1.2, ang=0, ring="front", tint="glow"),
     "batons_damnes": dict(kinds=("summon", "wave", "summon"), acc="dark", sc=1.25, ang=-30, ring="ground_front", tint="dark"),
 }
 ORDER = list(CATS)

@@ -119,8 +119,8 @@ SLOT_KIND = {
     "lances": ("dash", "spin", "charged"), "haches": ("spin", "slam", "charged"),
     "masses": ("slam", "charged", "slam"), "fleaux": ("spin", "wave", "spin"),
     "arcs": ("rain", "charged", "rain"), "arbaletes": ("dash", "flurry", "charged"),
-    "batons_feu": ("wave", "slam", "slam"), "batons_givre": ("wave", "beam", "slam"),
-    "batons_lumiere": ("beam", "wave", "summon"), "batons_damnes": ("summon", "wave", "summon"),
+    "batons_feu": ("slam", "beam", "slam"), "batons_givre": ("spin", "beam", "slam"),
+    "batons_lumiere": ("slam", "beam", "summon"), "batons_damnes": ("summon", "wave", "summon"),
 }
 
 
