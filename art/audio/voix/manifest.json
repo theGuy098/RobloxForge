@@ -1,0 +1,2207 @@
+{
+ "femme_adulte/alice__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "adieu",
+  "generation_id": "aYejg1Eh30BjTCPwKkdn"
+ },
+ "femme_adulte/alice__donneur__i_need_a_brave_soul.mp3": {
+  "text": "I need a brave soul.",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "donneur",
+  "generation_id": "edI4GTu6EwRRAWLQNtTc"
+ },
+ "femme_adulte/alice__donneur__please_i_need_your_help.mp3": {
+  "text": "Please, I need your help.",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "donneur",
+  "generation_id": "4gBAfG2pqCb9Pg6eUUvy"
+ },
+ "femme_adulte/alice__donneur__there_s_a_reward_for_you.mp3": {
+  "text": "There's a reward for you.",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "donneur",
+  "generation_id": "mwa1LxzZoIBNBWsT9mAb"
+ },
+ "femme_adulte/alice__donneur__will_you_accept_this_quest.mp3": {
+  "text": "Will you accept this quest?",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "donneur",
+  "generation_id": "ri9I9dZX0VaSQKnrcdlv"
+ },
+ "femme_adulte/alice__marchand__looking_to_buy_something_today.mp3": {
+  "text": "Looking to buy something today?",
+  "voice": "Alice marchand",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "femme_adulte",
+  "generation_id": "2QAj2DIK6ZZqp0u3Bqfr"
+ },
+ "femme_adulte/alice__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "Alice marchand",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "femme_adulte",
+  "generation_id": "AkHP52Tkn8a8ZIME1JJx"
+ },
+ "femme_adulte/alice__marchand__welcome_browse_as_long_as_you_like.mp3": {
+  "text": "Welcome! Browse as long as you like.",
+  "voice": "Alice marchand",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "femme_adulte",
+  "generation_id": "aMRLCJqhwR3ECKKQ238W"
+ },
+ "femme_adulte/alice__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "salut",
+  "generation_id": "f8PBSYm3Wh4VPgp2fNB7"
+ },
+ "femme_adulte/alice__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "salut",
+  "generation_id": "8IT3cdiXiI5Gy1w3N71e"
+ },
+ "femme_adulte/alice__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "Alice",
+  "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+  "category": "salut",
+  "generation_id": "nroH92PJJUmIrblTaemh"
+ },
+ "femme_adulte/bella__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "adieu",
+  "generation_id": "zc52ounTRqiNQUYcfbm7"
+ },
+ "femme_adulte/bella__donneur__could_you_help_me.mp3": {
+  "text": "Could you help me?",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "donneur",
+  "generation_id": "gLKJg3H88CCu5ZocUO8A"
+ },
+ "femme_adulte/bella__donneur__i_have_a_task_for_you.mp3": {
+  "text": "I have a task for you.",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "donneur",
+  "generation_id": "2yxLqmuGawL78Ogk0aiz"
+ },
+ "femme_adulte/bella__donneur__i_need_a_brave_soul.mp3": {
+  "text": "I need a brave soul.",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "donneur",
+  "generation_id": "vQ9Wzha4dVfqIxhp6NTc"
+ },
+ "femme_adulte/bella__donneur__there_s_a_reward_for_you.mp3": {
+  "text": "There's a reward for you.",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "donneur",
+  "generation_id": "QJ1Y7BgB3QSs4gaLcQqk"
+ },
+ "femme_adulte/bella__marchand__hello_want_to_see_what_i_have_in_stock.mp3": {
+  "text": "Hello, want to see what I have in stock?",
+  "voice": "Bella marchand",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "femme_adulte",
+  "generation_id": "yTW1I2dE80KP4EKVGMm4"
+ },
+ "femme_adulte/bella__marchand__looking_to_buy_something_today.mp3": {
+  "text": "Looking to buy something today?",
+  "voice": "Bella marchand",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "femme_adulte",
+  "generation_id": "j7QQGXBEIS8LySZoBqyD"
+ },
+ "femme_adulte/bella__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "Bella marchand",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "femme_adulte",
+  "generation_id": "bohDaBytGnuOZ1UzZXPe"
+ },
+ "femme_adulte/bella__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "salut",
+  "generation_id": "OMitEY5KZzSW2b2Qv5T6"
+ },
+ "femme_adulte/bella__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "salut",
+  "generation_id": "0DYaXnOb3PFuOwY9zlUo"
+ },
+ "femme_adulte/bella__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Bella",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "category": "salut",
+  "generation_id": "TwJGeMx6q1rWDWKNrgEx"
+ },
+ "femme_adulte/lily__adieu__farewell_adventurer.mp3": {
+  "text": "Farewell, adventurer.",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "adieu",
+  "generation_id": "jAfPCupf6jVE2xobaNMf"
+ },
+ "femme_adulte/lily__donneur__come_back_when_it_s_done.mp3": {
+  "text": "Come back when it's done.",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "donneur",
+  "generation_id": "nyddIjYcLn6kOYPAQnf9"
+ },
+ "femme_adulte/lily__donneur__thank_you_truly.mp3": {
+  "text": "Thank you, truly.",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "donneur",
+  "generation_id": "FkEYpy6QmEzgTR1zG8IS"
+ },
+ "femme_adulte/lily__donneur__the_village_is_counting_on_you.mp3": {
+  "text": "The village is counting on you.",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "donneur",
+  "generation_id": "gtkL24LqtjVWpPBNvN8J"
+ },
+ "femme_adulte/lily__donneur__you_re_just_the_hero_we_need.mp3": {
+  "text": "You're just the hero we need.",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "donneur",
+  "generation_id": "zKw68c3hancRGXDcSd1D"
+ },
+ "femme_adulte/lily__marchand__hello_want_to_see_what_i_have_in_stock.mp3": {
+  "text": "Hello, want to see what I have in stock?",
+  "voice": "Lily marchand",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "femme_adulte",
+  "generation_id": "jIDDKuB7dYoYtqPWlvul"
+ },
+ "femme_adulte/lily__marchand__looking_to_buy_something_today.mp3": {
+  "text": "Looking to buy something today?",
+  "voice": "Lily marchand",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "femme_adulte",
+  "generation_id": "jtRBnYZt2bU7Tu11EkD3"
+ },
+ "femme_adulte/lily__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "Lily marchand",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "femme_adulte",
+  "generation_id": "yL7rRgZnXtZMzB0qi6AZ"
+ },
+ "femme_adulte/lily__salut__come_closer_don_t_be_shy.mp3": {
+  "text": "Come closer, don't be shy.",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "salut",
+  "generation_id": "AJeonA1JcHHvy0r01PTn"
+ },
+ "femme_adulte/lily__salut__good_to_see_you_again.mp3": {
+  "text": "Good to see you again.",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "salut",
+  "generation_id": "JFUayJ3torsMENXR3QJA"
+ },
+ "femme_adulte/lily__salut__hello_how_are_you_today.mp3": {
+  "text": "Hello, how are you today?",
+  "voice": "Lily",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "category": "salut",
+  "generation_id": "Z8VIm2Y9XSfv0OS5I1hJ"
+ },
+ "femme_adulte/matilda__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "adieu",
+  "generation_id": "qapVuRGPNjQ0z3E5kDFN"
+ },
+ "femme_adulte/matilda__donneur__come_back_when_it_s_done.mp3": {
+  "text": "Come back when it's done.",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "donneur",
+  "generation_id": "68YVNmBPhYtOBES2lpOK"
+ },
+ "femme_adulte/matilda__donneur__please_i_need_your_help.mp3": {
+  "text": "Please, I need your help.",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "donneur",
+  "generation_id": "lUSC6bkv7OLi5bvtOwnd"
+ },
+ "femme_adulte/matilda__donneur__the_village_is_counting_on_you.mp3": {
+  "text": "The village is counting on you.",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "donneur",
+  "generation_id": "N5ffkwPDpgdM4rsnObqp"
+ },
+ "femme_adulte/matilda__donneur__will_you_accept_this_quest.mp3": {
+  "text": "Will you accept this quest?",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "donneur",
+  "generation_id": "czNzoUDUa09upQoTRPn3"
+ },
+ "femme_adulte/matilda__marchand__need_supplies_for_the_road.mp3": {
+  "text": "Need supplies for the road?",
+  "voice": "Matilda marchand",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "femme_adulte",
+  "generation_id": "IoUZWpr0Yq4DLiU2KNoQ"
+ },
+ "femme_adulte/matilda__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "Matilda marchand",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "femme_adulte",
+  "generation_id": "AdXAMtJDtYkOvpIad5Lp"
+ },
+ "femme_adulte/matilda__marchand__welcome_browse_as_long_as_you_like.mp3": {
+  "text": "Welcome! Browse as long as you like.",
+  "voice": "Matilda marchand",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "femme_adulte",
+  "generation_id": "JeQVALxCxiyQ6foUSwB5"
+ },
+ "femme_adulte/matilda__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "salut",
+  "generation_id": "OpqZzVxkwr1OZguRLx9u"
+ },
+ "femme_adulte/matilda__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "salut",
+  "generation_id": "PFwrYzXh1ZqidfnUFipQ"
+ },
+ "femme_adulte/matilda__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Matilda",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
+  "category": "salut",
+  "generation_id": "dvZe5dA5b88qmledOyoF"
+ },
+ "forgeron/adam__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "adieu",
+  "generation_id": "rqm5zSQ5z72xnekBmGxB"
+ },
+ "forgeron/adam__forgeron__bring_me_ore_i_ll_bring_you_a_sword.mp3": {
+  "text": "Bring me ore, I'll bring you a sword.",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "forgeron",
+  "generation_id": "VqPAXBl3u5z3sddFhgQW"
+ },
+ "forgeron/adam__forgeron__bring_me_your_gear_i_ll_fix_it.mp3": {
+  "text": "Bring me your gear, I'll fix it.",
+  "voice": "Adam forgeron",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "forgeron",
+  "generation_id": "qOdsQUxwdxPJEPNWRObm"
+ },
+ "forgeron/adam__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3": {
+  "text": "Hello! Looking for steel, or a sharp blade?",
+  "voice": "Adam forgeron",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "forgeron",
+  "generation_id": "qYHkKqeXHFPL7b16h2YZ"
+ },
+ "forgeron/adam__forgeron__honest_work_honest_iron.mp3": {
+  "text": "Honest work, honest iron.",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "forgeron",
+  "generation_id": "GkG0PfWTqE8MriFY8Stz"
+ },
+ "forgeron/adam__forgeron__mind_the_sparks.mp3": {
+  "text": "Mind the sparks!",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "forgeron",
+  "generation_id": "uYAjgI2g9q7UrkVpTJo4"
+ },
+ "forgeron/adam__forgeron__need_a_blade.mp3": {
+  "text": "Need a blade?",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "forgeron",
+  "generation_id": "tgju0ebBcmwz8hQ3msKj"
+ },
+ "forgeron/adam__forgeron__want_to_see_my_latest_work.mp3": {
+  "text": "Want to see my latest work?",
+  "voice": "Adam forgeron",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "forgeron",
+  "generation_id": "3uMKCVOJN6CWDvVboDbp"
+ },
+ "forgeron/adam__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "salut",
+  "generation_id": "TJll8swExg0YmpqzO6xa"
+ },
+ "forgeron/adam__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "salut",
+  "generation_id": "Fev1BfkMWIPUoxEvMI0x"
+ },
+ "forgeron/adam__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "category": "salut",
+  "generation_id": "vz6Xb7kBLK3YYzndFIGQ"
+ },
+ "forgeron/callenord__adieu__farewell_adventurer.mp3": {
+  "text": "Farewell, adventurer.",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "adieu",
+  "generation_id": "4ytENi6NYik2CniCbSHa"
+ },
+ "forgeron/callenord__forgeron__bring_me_your_gear_i_ll_fix_it.mp3": {
+  "text": "Bring me your gear, I'll fix it.",
+  "voice": "CalleNord forgeron",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "forgeron",
+  "generation_id": "LpNkVrp3zmWspgpJiPcN"
+ },
+ "forgeron/callenord__forgeron__hammer_and_heat_that_s_all_it_is.mp3": {
+  "text": "Hammer and heat, that's all it is.",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "forgeron",
+  "generation_id": "I0jLozxZwa7jhL413vKt"
+ },
+ "forgeron/callenord__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3": {
+  "text": "Hello! Looking for steel, or a sharp blade?",
+  "voice": "CalleNord forgeron",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "forgeron",
+  "generation_id": "GKsKR62Zm2XcYeVYPFut"
+ },
+ "forgeron/callenord__forgeron__i_ll_sharpen_that_for_you.mp3": {
+  "text": "I'll sharpen that for you.",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "forgeron",
+  "generation_id": "Vexx5oKfK1rsDEnvV2Cw"
+ },
+ "forgeron/callenord__forgeron__quality_takes_time.mp3": {
+  "text": "Quality takes time.",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "forgeron",
+  "generation_id": "WiUchAaWPfMHEgcpRusT"
+ },
+ "forgeron/callenord__forgeron__want_to_see_my_latest_work.mp3": {
+  "text": "Want to see my latest work?",
+  "voice": "CalleNord forgeron",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "forgeron",
+  "generation_id": "JO8povDGZsfZMY8H86p8"
+ },
+ "forgeron/callenord__forgeron__your_armor_needs_mending.mp3": {
+  "text": "Your armor needs mending.",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "forgeron",
+  "generation_id": "Si7Cx2IhLwPRH8DXOaQ5"
+ },
+ "forgeron/callenord__salut__come_closer_don_t_be_shy.mp3": {
+  "text": "Come closer, don't be shy.",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "salut",
+  "generation_id": "GjFnIY9P4pSUILg2bw9k"
+ },
+ "forgeron/callenord__salut__good_to_see_you_again.mp3": {
+  "text": "Good to see you again.",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "salut",
+  "generation_id": "amaNBi8F9mENdXEIMpnP"
+ },
+ "forgeron/callenord__salut__hello_how_are_you_today.mp3": {
+  "text": "Hello, how are you today?",
+  "voice": "CalleNord",
+  "voice_id": "vO9TtGt7v153VHuvDNO8",
+  "category": "salut",
+  "generation_id": "Et2QQzXB8TV7max3WLSC"
+ },
+ "forgeron/callum__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "adieu",
+  "generation_id": "cVRBy62urf92AKtXLxoj"
+ },
+ "forgeron/callum__forgeron__finest_steel_in_the_realm.mp3": {
+  "text": "Finest steel in the realm.",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "forgeron",
+  "generation_id": "lGI94rUcf6rcVJGf6D4O"
+ },
+ "forgeron/callum__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3": {
+  "text": "Hello! Looking for steel, or a sharp blade?",
+  "voice": "Callum forgeron",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "forgeron",
+  "generation_id": "95mgdq7S0RMU1AafD0yg"
+ },
+ "forgeron/callum__forgeron__honest_work_honest_iron.mp3": {
+  "text": "Honest work, honest iron.",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "forgeron",
+  "generation_id": "W24EMbcmWkJ8VGWzJsFm"
+ },
+ "forgeron/callum__forgeron__need_a_blade.mp3": {
+  "text": "Need a blade?",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "forgeron",
+  "generation_id": "ftwW5OQxas4dqi624AmU"
+ },
+ "forgeron/callum__forgeron__need_something_forged_or_repaired.mp3": {
+  "text": "Need something forged or repaired?",
+  "voice": "Callum forgeron",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "forgeron",
+  "generation_id": "We2Zt2NKHmh6PDtd9PFg"
+ },
+ "forgeron/callum__forgeron__the_fire_never_lies.mp3": {
+  "text": "The fire never lies.",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "forgeron",
+  "generation_id": "9nIaKrwWfWTtpvuDeGFm"
+ },
+ "forgeron/callum__forgeron__want_to_see_my_latest_work.mp3": {
+  "text": "Want to see my latest work?",
+  "voice": "Callum forgeron",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "forgeron",
+  "generation_id": "dVJMS8PgzYJr2VoNsLME"
+ },
+ "forgeron/callum__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "salut",
+  "generation_id": "2TW6V2GYCUOqYQzoPrZs"
+ },
+ "forgeron/callum__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "salut",
+  "generation_id": "stZtNeNIa3FpwFHjqtqV"
+ },
+ "forgeron/callum__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Callum",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "category": "salut",
+  "generation_id": "SkOtWQ5hmmPRszKp2Bq9"
+ },
+ "forgeron/jeff__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "adieu",
+  "generation_id": "wYfksPCaUnsB3xrPYgCf"
+ },
+ "forgeron/jeff__forgeron__bring_me_ore_i_ll_bring_you_a_sword.mp3": {
+  "text": "Bring me ore, I'll bring you a sword.",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "forgeron",
+  "generation_id": "0BOqhF3Xd5OgdPVGl1fJ"
+ },
+ "forgeron/jeff__forgeron__hello_looking_for_steel_or_a_sharp_blade.mp3": {
+  "text": "Hello! Looking for steel, or a sharp blade?",
+  "voice": "Jeff forgeron",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "forgeron",
+  "generation_id": "E1t3Z2Qy173mPouwVMhk"
+ },
+ "forgeron/jeff__forgeron__mind_the_sparks.mp3": {
+  "text": "Mind the sparks!",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "forgeron",
+  "generation_id": "m3Smp1NwrzSGTJGt3AIV"
+ },
+ "forgeron/jeff__forgeron__need_something_forged_or_repaired.mp3": {
+  "text": "Need something forged or repaired?",
+  "voice": "Jeff forgeron",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "forgeron",
+  "generation_id": "swaZeXTYARvU2aA8uQ05"
+ },
+ "forgeron/jeff__forgeron__quality_takes_time.mp3": {
+  "text": "Quality takes time.",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "forgeron",
+  "generation_id": "Fg0jmbc075PGK9PmPhhv"
+ },
+ "forgeron/jeff__forgeron__want_to_see_my_latest_work.mp3": {
+  "text": "Want to see my latest work?",
+  "voice": "Jeff forgeron",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "forgeron",
+  "generation_id": "leHoWDEjXQeyMJSaGjh5"
+ },
+ "forgeron/jeff__forgeron__your_armor_needs_mending.mp3": {
+  "text": "Your armor needs mending.",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "forgeron",
+  "generation_id": "O0S0DYaRtJcqOZkbCUJP"
+ },
+ "forgeron/jeff__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "salut",
+  "generation_id": "PRGmC8cAniHbKwSQPToG"
+ },
+ "forgeron/jeff__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "salut",
+  "generation_id": "ZbDmddCDhrHunCvFvgVo"
+ },
+ "forgeron/jeff__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Jeff",
+  "voice_id": "vb8RH49e0si1kbXLLYLI",
+  "category": "salut",
+  "generation_id": "AHX7UsaOliUWGUiHuIGl"
+ },
+ "garde/alan__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "adieu",
+  "generation_id": "kq6lfy2sKyZRwU6MZZSE"
+ },
+ "garde/alan__garde__all_quiet_on_my_watch.mp3": {
+  "text": "All quiet on my watch.",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "garde",
+  "generation_id": "p5DMFfFVay0rXd6dOOV7"
+ },
+ "garde/alan__garde__halt_state_your_business.mp3": {
+  "text": "Halt! State your business.",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "garde",
+  "generation_id": "nNCfPmnAiSjN01LovpKl"
+ },
+ "garde/alan__garde__keep_the_peace.mp3": {
+  "text": "Keep the peace.",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "garde",
+  "generation_id": "cIB5PS8hqM1ILDlhFcbK"
+ },
+ "garde/alan__garde__move_along_citizen.mp3": {
+  "text": "Move along, citizen.",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "garde",
+  "generation_id": "u24WkYrVycbXGhN3r9bs"
+ },
+ "garde/alan__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "salut",
+  "generation_id": "EYysjyMfKwCbvmUojMQ9"
+ },
+ "garde/alan__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "salut",
+  "generation_id": "3qxYZoiuXDn77WOhkb1q"
+ },
+ "garde/alan__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Alan",
+  "voice_id": "ezK7D7tSRUv1olFgpHa0",
+  "category": "salut",
+  "generation_id": "j4ap9KWlnDu4Uq60xCDV"
+ },
+ "garde/jacob__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "adieu",
+  "generation_id": "nd5wsg1h4rEisRqC4yqb"
+ },
+ "garde/jacob__garde__beware_the_roads_at_night.mp3": {
+  "text": "Beware the roads at night.",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "garde",
+  "generation_id": "uLD8CLjdOsajDBYdq95M"
+ },
+ "garde/jacob__garde__move_along_now.mp3": {
+  "text": "Move along now.",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "garde",
+  "generation_id": "hjcPHRn06LlSRt4Gr4tD"
+ },
+ "garde/jacob__garde__stay_out_of_trouble.mp3": {
+  "text": "Stay out of trouble.",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "garde",
+  "generation_id": "1mYaFGxxRmQTKNAJc7Io"
+ },
+ "garde/jacob__garde__the_city_is_under_my_protection.mp3": {
+  "text": "The city is under my protection.",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "garde",
+  "generation_id": "O6bE18cyQ2qeHTiUTMkT"
+ },
+ "garde/jacob__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "salut",
+  "generation_id": "uLnwmItquataCp4XRDcR"
+ },
+ "garde/jacob__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "salut",
+  "generation_id": "wUExf6lpTnYItvuDxNBN"
+ },
+ "garde/jacob__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Jacob",
+  "voice_id": "MLmBbCIDVDZvIlWwWvFk",
+  "category": "salut",
+  "generation_id": "JZlzo4WypNKIOy0cwD4H"
+ },
+ "garde/olivierfr__adieu__au_revoir_my_friend.mp3": {
+  "text": "Au revoir, my friend!",
+  "voice": "Olivier",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "adieu",
+  "generation_id": "Z5TSChgFJnviZZcTXASg"
+ },
+ "garde/olivierfr__garde__all_is_calm_mon_ami.mp3": {
+  "text": "All is calm, mon ami.",
+  "voice": "OlivierFR",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "garde",
+  "generation_id": "qRQWPQCCiQULgUbdkuBl"
+ },
+ "garde/olivierfr__garde__halt_who_goes_there.mp3": {
+  "text": "Halt! Who goes there?",
+  "voice": "OlivierFR",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "garde",
+  "generation_id": "1tAkoZPRUvb7Rn3YSrdL"
+ },
+ "garde/olivierfr__garde__move_along_s_il_vous_pla_t.mp3": {
+  "text": "Move along, s'il vous plaît.",
+  "voice": "OlivierFR",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "garde",
+  "generation_id": "CIYOlSPLwUfkiCLxI3X6"
+ },
+ "garde/olivierfr__garde__stay_out_of_trouble_d_accord.mp3": {
+  "text": "Stay out of trouble, d'accord?",
+  "voice": "OlivierFR",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "garde",
+  "generation_id": "NkopLa9TjnA9gMc8IhsD"
+ },
+ "garde/olivierfr__salut__ah_voil_a_visitor.mp3": {
+  "text": "Ah, voilà! A visitor!",
+  "voice": "OlivierFR",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "salut",
+  "generation_id": "fsWy7xQmm8TMh1P4hNiX"
+ },
+ "garde/olivierfr__salut__good_day_to_you_mon_ami.mp3": {
+  "text": "Good day to you, mon ami.",
+  "voice": "OlivierFR",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "salut",
+  "generation_id": "jPX6Qdc3b3AXIEcsn3ok"
+ },
+ "garde/olivierfr__salut__oh_bonjour_how_are_you.mp3": {
+  "text": "Oh, bonjour! How are you?",
+  "voice": "OlivierFR",
+  "voice_id": "gO1r4MmLnceuxMZ8USun",
+  "category": "salut",
+  "generation_id": "GSDGq0RGI8ZB1blXUuBE"
+ },
+ "garde/victor__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "adieu",
+  "generation_id": "u13EWHO0ZRRUP2kRxE6J"
+ },
+ "garde/victor__garde__all_quiet_on_my_watch.mp3": {
+  "text": "All quiet on my watch.",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "garde",
+  "generation_id": "UPAdVIJerPOmTJdqoLqX"
+ },
+ "garde/victor__garde__halt_state_your_business.mp3": {
+  "text": "Halt! State your business.",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "garde",
+  "generation_id": "9gfEi266IKOWzeZWpyrt"
+ },
+ "garde/victor__garde__stay_out_of_trouble.mp3": {
+  "text": "Stay out of trouble.",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "garde",
+  "generation_id": "EqplGbW2jC8iq8iUSxkD"
+ },
+ "garde/victor__garde__the_city_is_under_my_protection.mp3": {
+  "text": "The city is under my protection.",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "garde",
+  "generation_id": "IvujvyfRbd2aCo6gZVeC"
+ },
+ "garde/victor__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "salut",
+  "generation_id": "vm8wBRS3S0eRXq9O4WOM"
+ },
+ "garde/victor__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "salut",
+  "generation_id": "9OL8ez2SQSTZa4maGHHm"
+ },
+ "garde/victor__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "Victor",
+  "voice_id": "sBGQFOfbfOjUg9c5sLi1",
+  "category": "salut",
+  "generation_id": "ntZ1a9rqJfq9fjOLkeoO"
+ },
+ "homme_adulte/chris__adieu__farewell_adventurer.mp3": {
+  "text": "Farewell, adventurer.",
+  "voice": "Chris",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "adieu",
+  "generation_id": "LPLoiDr4Q8dO81Abdg36"
+ },
+ "homme_adulte/chris__donneur__come_back_when_it_s_done.mp3": {
+  "text": "Come back when it's done.",
+  "voice": "Chris",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "donneur",
+  "generation_id": "VetvZRx886QYBIcKSXTy"
+ },
+ "homme_adulte/chris__donneur__thank_you_truly.mp3": {
+  "text": "Thank you, truly.",
+  "voice": "Chris",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "donneur",
+  "generation_id": "PEtRqM3PyMcXg3UDftXZ"
+ },
+ "homme_adulte/chris__donneur__the_village_is_counting_on_you.mp3": {
+  "text": "The village is counting on you.",
+  "voice": "Chris",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "donneur",
+  "generation_id": "yrBHEdXFZzIaqivtbRlA"
+ },
+ "homme_adulte/chris__donneur__you_re_just_the_hero_we_need.mp3": {
+  "text": "You're just the hero we need.",
+  "voice": "Chris",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "donneur",
+  "generation_id": "2oZvEHaURH7htKJu5FW4"
+ },
+ "homme_adulte/chris__salut__come_closer_don_t_be_shy.mp3": {
+  "text": "Come closer, don't be shy.",
+  "voice": "Chris salut",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "salut",
+  "generation_id": "ClrjbZwuUik6R67iPHeA"
+ },
+ "homme_adulte/chris__salut__good_to_see_you_again.mp3": {
+  "text": "Good to see you again.",
+  "voice": "Chris salut",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "salut",
+  "generation_id": "ITGLotpHxdJWjJP4wXEq"
+ },
+ "homme_adulte/chris__salut__hello_how_are_you_today.mp3": {
+  "text": "Hello, how are you today?",
+  "voice": "Chris",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "category": "salut",
+  "generation_id": "y0ZjAVotZYALgFneIGNH"
+ },
+ "homme_adulte/eric__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Eric",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "adieu",
+  "generation_id": "9o6jRT0F8d4UsSSWgv0M"
+ },
+ "homme_adulte/eric__donneur__come_back_when_it_s_done.mp3": {
+  "text": "Come back when it's done.",
+  "voice": "Eric",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "donneur",
+  "generation_id": "sR7434Uqc0J8enT8BNjp"
+ },
+ "homme_adulte/eric__donneur__please_i_need_your_help.mp3": {
+  "text": "Please, I need your help.",
+  "voice": "Eric",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "donneur",
+  "generation_id": "Bm9BB0mZTzCkOJDycoag"
+ },
+ "homme_adulte/eric__donneur__the_village_is_counting_on_you.mp3": {
+  "text": "The village is counting on you.",
+  "voice": "Eric",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "donneur",
+  "generation_id": "8jLocwNgQDbxUWX7QZHJ"
+ },
+ "homme_adulte/eric__donneur__will_you_accept_this_quest.mp3": {
+  "text": "Will you accept this quest?",
+  "voice": "Eric",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "donneur",
+  "generation_id": "ZEa0aZE37sFK234140RU"
+ },
+ "homme_adulte/eric__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Eric salut",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "salut",
+  "generation_id": "esZrtWjHUMbi8T9eQQAO"
+ },
+ "homme_adulte/eric__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Eric",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "salut",
+  "generation_id": "KhhqqA92MlYiaqbwbOEm"
+ },
+ "homme_adulte/eric__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Eric salut",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "category": "salut",
+  "generation_id": "k4VI5uROWC3h4P7cCLo2"
+ },
+ "homme_adulte/george__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "George",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "adieu",
+  "generation_id": "a7tEAOMRZkEcZkHAIsZk"
+ },
+ "homme_adulte/george__donneur__i_need_a_brave_soul.mp3": {
+  "text": "I need a brave soul.",
+  "voice": "George",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "donneur",
+  "generation_id": "dmE3BNgRLZpPINwGWdGV"
+ },
+ "homme_adulte/george__donneur__please_i_need_your_help.mp3": {
+  "text": "Please, I need your help.",
+  "voice": "George",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "donneur",
+  "generation_id": "xmce2wmqu4E5H3PKwqDM"
+ },
+ "homme_adulte/george__donneur__there_s_a_reward_for_you.mp3": {
+  "text": "There's a reward for you.",
+  "voice": "George",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "donneur",
+  "generation_id": "YjLcgZzuKa2y8M3zGfQ7"
+ },
+ "homme_adulte/george__donneur__will_you_accept_this_quest.mp3": {
+  "text": "Will you accept this quest?",
+  "voice": "George",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "donneur",
+  "generation_id": "udubHFaCGfhCyWn9ZEk9"
+ },
+ "homme_adulte/george__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "George salut",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "salut",
+  "generation_id": "Vv0WkMQZUPQkraO1mph9"
+ },
+ "homme_adulte/george__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "George",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "salut",
+  "generation_id": "L0pn6WjkiRKDsGOdJu06"
+ },
+ "homme_adulte/george__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "George salut",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "category": "salut",
+  "generation_id": "fj2TbQQK2XG78j32ew6B"
+ },
+ "homme_adulte/roger__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Roger",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "adieu",
+  "generation_id": "kWtVfk6cLqHMcuaVjKi8"
+ },
+ "homme_adulte/roger__donneur__could_you_help_me.mp3": {
+  "text": "Could you help me?",
+  "voice": "Roger",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "donneur",
+  "generation_id": "m9zKg7MAeD7qZoW2klQk"
+ },
+ "homme_adulte/roger__donneur__i_have_a_task_for_you.mp3": {
+  "text": "I have a task for you.",
+  "voice": "Roger",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "donneur",
+  "generation_id": "mjyKUDjvE3oVFYuenyya"
+ },
+ "homme_adulte/roger__donneur__i_need_a_brave_soul.mp3": {
+  "text": "I need a brave soul.",
+  "voice": "Roger",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "donneur",
+  "generation_id": "Exgqey0XqKKCjsvkD7SE"
+ },
+ "homme_adulte/roger__donneur__there_s_a_reward_for_you.mp3": {
+  "text": "There's a reward for you.",
+  "voice": "Roger",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "donneur",
+  "generation_id": "utf27EWUtgr183stqASq"
+ },
+ "homme_adulte/roger__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Roger salut",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "salut",
+  "generation_id": "KMpBsQfP8EkwgV8J5LzW"
+ },
+ "homme_adulte/roger__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Roger",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "salut",
+  "generation_id": "2ZUg8S7FnP6LuxwhnlIo"
+ },
+ "homme_adulte/roger__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Roger salut",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "category": "salut",
+  "generation_id": "oUuBjSlwZF7EnqrTSBdl"
+ },
+ "jeune_fille/jessica__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "category": "adieu",
+  "generation_id": "VKYyGfIDsdnDrQDmLD8h"
+ },
+ "jeune_fille/jessica__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "category": "habitant",
+  "generation_id": "Pq7clw2s0mxvuSIlJe0A"
+ },
+ "jeune_fille/jessica__habitant__i_just_want_some_peace.mp3": {
+  "text": "I just want some peace.",
+  "voice": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "category": "habitant",
+  "generation_id": "5hvfEh6gBGvdrmC7jSyz"
+ },
+ "jeune_fille/jessica__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "category": "habitant",
+  "generation_id": "llQ5yPlnyJg8alCvhb2W"
+ },
+ "jeune_fille/jessica__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "category": "salut",
+  "generation_id": "SXukHPFu2P3Fw4jhScEa"
+ },
+ "jeune_fille/jessica__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "category": "salut",
+  "generation_id": "NFYZhiA2FvvCcgH1FIqk"
+ },
+ "jeune_fille/jessica__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "category": "salut",
+  "generation_id": "mVaeqmhcchOrcPf2m4AY"
+ },
+ "jeune_fille/laura__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+  "category": "adieu",
+  "generation_id": "woXI072VKKp0Ensom420"
+ },
+ "jeune_fille/laura__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+  "category": "habitant",
+  "generation_id": "cbEnM6wNd4DAicXyrW8h"
+ },
+ "jeune_fille/laura__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+  "category": "habitant",
+  "generation_id": "XjbsSbyN36KSYgJZx2IT"
+ },
+ "jeune_fille/laura__habitant__the_harvest_looks_good.mp3": {
+  "text": "The harvest looks good.",
+  "voice": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+  "category": "habitant",
+  "generation_id": "VpnYbAtHayqfxpwumdfS"
+ },
+ "jeune_fille/laura__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+  "category": "salut",
+  "generation_id": "IhCh9GsBrJl9Ufy0rCqK"
+ },
+ "jeune_fille/laura__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+  "category": "salut",
+  "generation_id": "EmHTaM3qNiqMXIKaDuR7"
+ },
+ "jeune_fille/laura__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+  "category": "salut",
+  "generation_id": "8ga4SbfakLGq9H2ePfhV"
+ },
+ "jeune_fille/leafr__adieu__take_care_mon_ami.mp3": {
+  "text": "Take care, mon ami.",
+  "voice": "LeaFR",
+  "voice_id": "wfDtV888aGZ8ogLCfmeT",
+  "category": "adieu",
+  "generation_id": "sEt1gsQtZ2gxj94d7O8U"
+ },
+ "jeune_fille/leafr__habitant__bonjour_isn_t_it_lovely_today.mp3": {
+  "text": "Bonjour! Isn't it lovely today?",
+  "voice": "LeaFR",
+  "voice_id": "wfDtV888aGZ8ogLCfmeT",
+  "category": "habitant",
+  "generation_id": "eV4W7fmWD2qsffnFFxvn"
+ },
+ "jeune_fille/leafr__habitant__oh_l_l_a_visitor.mp3": {
+  "text": "Oh là là, a visitor!",
+  "voice": "LeaFR",
+  "voice_id": "wfDtV888aGZ8ogLCfmeT",
+  "category": "habitant",
+  "generation_id": "AKe8SlG7V00UIl78INqZ"
+ },
+ "jeune_fille/leafr__habitant__voil_here_i_am.mp3": {
+  "text": "Voilà, here I am!",
+  "voice": "LeaFR",
+  "voice_id": "wfDtV888aGZ8ogLCfmeT",
+  "category": "habitant",
+  "generation_id": "XNZOiEss0bX94BtqM5VI"
+ },
+ "jeune_fille/leafr__salut__ah_welcome_welcome_bienvenue.mp3": {
+  "text": "Ah, welcome, welcome! Bienvenue!",
+  "voice": "LeaFR",
+  "voice_id": "wfDtV888aGZ8ogLCfmeT",
+  "category": "salut",
+  "generation_id": "SRk6BmFWebmW7LmCx3aQ"
+ },
+ "jeune_fille/leafr__salut__bonjour_my_friend.mp3": {
+  "text": "Bonjour, my friend!",
+  "voice": "LeaFR",
+  "voice_id": "wfDtV888aGZ8ogLCfmeT",
+  "category": "salut",
+  "generation_id": "167XKE881X9hhgvx5QSW"
+ },
+ "jeune_fille/leafr__salut__hello_traveler_salut.mp3": {
+  "text": "Hello, traveler. Salut!",
+  "voice": "LeaFR",
+  "voice_id": "wfDtV888aGZ8ogLCfmeT",
+  "category": "salut",
+  "generation_id": "h8X2mtZRqeyQT9SRhcU9"
+ },
+ "jeune_fille/mary__adieu__farewell_adventurer.mp3": {
+  "text": "Farewell, adventurer.",
+  "voice": "Mary",
+  "voice_id": "pp21kgdBvMyqnWg2wM1C",
+  "category": "adieu",
+  "generation_id": "oDhfHBXhjKA8V0CSMwA1"
+ },
+ "jeune_fille/mary__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "Mary",
+  "voice_id": "pp21kgdBvMyqnWg2wM1C",
+  "category": "habitant",
+  "generation_id": "IHq4a0XUA5PYuAySJM44"
+ },
+ "jeune_fille/mary__habitant__nice_weather_we_re_having.mp3": {
+  "text": "Nice weather we're having.",
+  "voice": "Mary",
+  "voice_id": "pp21kgdBvMyqnWg2wM1C",
+  "category": "habitant",
+  "generation_id": "UrVLu1Xal4ok8HiCmvxu"
+ },
+ "jeune_fille/mary__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "Mary",
+  "voice_id": "pp21kgdBvMyqnWg2wM1C",
+  "category": "habitant",
+  "generation_id": "UoEkkDVk8L3HN00yJnTg"
+ },
+ "jeune_fille/mary__salut__come_closer_don_t_be_shy.mp3": {
+  "text": "Come closer, don't be shy.",
+  "voice": "Mary",
+  "voice_id": "pp21kgdBvMyqnWg2wM1C",
+  "category": "salut",
+  "generation_id": "spmgucMcL7tGZZbdKLxo"
+ },
+ "jeune_fille/mary__salut__good_to_see_you_again.mp3": {
+  "text": "Good to see you again.",
+  "voice": "Mary",
+  "voice_id": "pp21kgdBvMyqnWg2wM1C",
+  "category": "salut",
+  "generation_id": "vUQHFmHmVxBV0Jxy0RLF"
+ },
+ "jeune_fille/mary__salut__hello_how_are_you_today.mp3": {
+  "text": "Hello, how are you today?",
+  "voice": "Mary",
+  "voice_id": "pp21kgdBvMyqnWg2wM1C",
+  "category": "salut",
+  "generation_id": "buaBr7tsHmWRQvv0SDR1"
+ },
+ "jeune_fille/sarah__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "category": "adieu",
+  "generation_id": "3rR1LBTuPjAZU11rYKtV"
+ },
+ "jeune_fille/sarah__habitant__careful_on_the_road.mp3": {
+  "text": "Careful on the road.",
+  "voice": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "category": "habitant",
+  "generation_id": "1Wcr3yyHv4hFYbWvbdi8"
+ },
+ "jeune_fille/sarah__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "category": "habitant",
+  "generation_id": "GH0r9KceHt3yVVvLm8Gy"
+ },
+ "jeune_fille/sarah__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "category": "habitant",
+  "generation_id": "sE0BlgNe3hVX78knm5xB"
+ },
+ "jeune_fille/sarah__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "category": "salut",
+  "generation_id": "RZvQUqJdTo7pa8Qtbs8I"
+ },
+ "jeune_fille/sarah__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "category": "salut",
+  "generation_id": "bc5U4Cs13u4lO9mK4i3E"
+ },
+ "jeune_fille/sarah__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "category": "salut",
+  "generation_id": "U22NZKWOEMRbX4osIkXO"
+ },
+ "jeune_homme/charlieau__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "CharlieAu",
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "category": "adieu",
+  "generation_id": "Nap93RsfiopWxDquSCqD"
+ },
+ "jeune_homme/charlieau__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "CharlieAu",
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "category": "habitant",
+  "generation_id": "WWDHUw39NoIeZ2VN3ttX"
+ },
+ "jeune_homme/charlieau__habitant__i_just_want_some_peace.mp3": {
+  "text": "I just want some peace.",
+  "voice": "CharlieAu",
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "category": "habitant",
+  "generation_id": "TocnIqMlW1zxES1cFuG0"
+ },
+ "jeune_homme/charlieau__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "CharlieAu",
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "category": "habitant",
+  "generation_id": "eoeUV00F4LISUL3jCOj2"
+ },
+ "jeune_homme/charlieau__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "CharlieAu",
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "category": "salut",
+  "generation_id": "64OvlwIXRWx4uE9CoAA8"
+ },
+ "jeune_homme/charlieau__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "CharlieAu",
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "category": "salut",
+  "generation_id": "lerwBVQF0yCVlK7P5Qm9"
+ },
+ "jeune_homme/charlieau__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "CharlieAu",
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "category": "salut",
+  "generation_id": "XNQKxtxWZqhlOs428sg0"
+ },
+ "jeune_homme/harry__adieu__farewell_adventurer.mp3": {
+  "text": "Farewell, adventurer.",
+  "voice": "Harry",
+  "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+  "category": "adieu",
+  "generation_id": "EYbUND5KuSGBeMhVKMri"
+ },
+ "jeune_homme/harry__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "Harry",
+  "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+  "category": "habitant",
+  "generation_id": "dk8cyi3z0KRWoMXyI8eN"
+ },
+ "jeune_homme/harry__habitant__nice_weather_we_re_having.mp3": {
+  "text": "Nice weather we're having.",
+  "voice": "Harry",
+  "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+  "category": "habitant",
+  "generation_id": "CIdVbs74UZVKqUtffUwb"
+ },
+ "jeune_homme/harry__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "Harry",
+  "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+  "category": "habitant",
+  "generation_id": "WRdGWcbQfgi5IMtb9Iso"
+ },
+ "jeune_homme/harry__salut__come_closer_don_t_be_shy.mp3": {
+  "text": "Come closer, don't be shy.",
+  "voice": "Harry",
+  "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+  "category": "salut",
+  "generation_id": "g7XGulorZYWf5qRR8HcX"
+ },
+ "jeune_homme/harry__salut__good_to_see_you_again.mp3": {
+  "text": "Good to see you again.",
+  "voice": "Harry",
+  "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+  "category": "salut",
+  "generation_id": "DUzyDclAPTLpcdejBZ3s"
+ },
+ "jeune_homme/harry__salut__hello_how_are_you_today.mp3": {
+  "text": "Hello, how are you today?",
+  "voice": "Harry",
+  "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+  "category": "salut",
+  "generation_id": "GWx4fWmVGWWbaY0gQE8u"
+ },
+ "jeune_homme/liam__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Liam",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "category": "adieu",
+  "generation_id": "awIGaFeEMGQIlD61A8Ba"
+ },
+ "jeune_homme/liam__habitant__careful_on_the_road.mp3": {
+  "text": "Careful on the road.",
+  "voice": "Liam habitant",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "category": "habitant",
+  "generation_id": "0t7Uj7jG3PGWHfar3fgH"
+ },
+ "jeune_homme/liam__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "Liam habitant",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "category": "habitant",
+  "generation_id": "xn0iCur76Kg4O1zYNCUG"
+ },
+ "jeune_homme/liam__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "Liam habitant",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "category": "habitant",
+  "generation_id": "m4AsKUskHuuVS3MM28k7"
+ },
+ "jeune_homme/liam__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Liam salut",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "category": "salut",
+  "generation_id": "ye5UPmuf1uoa6Nvckgsz"
+ },
+ "jeune_homme/liam__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Liam",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "category": "salut",
+  "generation_id": "dT6a19XDLP6wUyFCGVVC"
+ },
+ "jeune_homme/liam__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Liam salut",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "category": "salut",
+  "generation_id": "1p01nsxhLdbL4VdbxWd8"
+ },
+ "jeune_homme/will__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "Will",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "category": "adieu",
+  "generation_id": "f8i9DB44D8AqF1z5yEqx"
+ },
+ "jeune_homme/will__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "Will",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "category": "habitant",
+  "generation_id": "A2R8rt5FVw9s8HXuOtIn"
+ },
+ "jeune_homme/will__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "Will",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "category": "habitant",
+  "generation_id": "lHCQUFoT4BZiJo0oX8Md"
+ },
+ "jeune_homme/will__habitant__the_harvest_looks_good.mp3": {
+  "text": "The harvest looks good.",
+  "voice": "Will",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "category": "habitant",
+  "generation_id": "ETEp6snDZZEpsjNKVZLe"
+ },
+ "jeune_homme/will__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "Will",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "category": "salut",
+  "generation_id": "5ZJkZlpi3999oPlL5d3h"
+ },
+ "jeune_homme/will__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "Will",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "category": "salut",
+  "generation_id": "FGBLWHovhExJrRRUm3Ox"
+ },
+ "jeune_homme/will__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "Will",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "category": "salut",
+  "generation_id": "nKG8qjFvc7Uw3R1UNTlB"
+ },
+ "marchand/brian__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "adieu",
+  "generation_id": "5LjCBgkb0ugwKqvmHprH"
+ },
+ "marchand/brian__marchand__a_fair_price_i_promise.mp3": {
+  "text": "A fair price, I promise.",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "marchand",
+  "generation_id": "7Tqy1wdjoz5gIIY1xrJU"
+ },
+ "marchand/brian__marchand__anything_catch_your_eye.mp3": {
+  "text": "Anything catch your eye?",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "marchand",
+  "generation_id": "NPtXyPxjabXAOhOpmaYg"
+ },
+ "marchand/brian__marchand__coin_first_goods_after.mp3": {
+  "text": "Coin first, goods after.",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "marchand",
+  "generation_id": "mRGffc8vu3hzzQXxbSKo"
+ },
+ "marchand/brian__marchand__fresh_stock_just_arrived.mp3": {
+  "text": "Fresh stock, just arrived.",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "marchand",
+  "generation_id": "5GOMgzpVV3UnimTZBgck"
+ },
+ "marchand/brian__marchand__looking_to_buy_something_today.mp3": {
+  "text": "Looking to buy something today?",
+  "voice": "Brian marchand",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "marchand",
+  "generation_id": "iznPO11NVjZYb1jHSAQn"
+ },
+ "marchand/brian__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "Brian marchand",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "marchand",
+  "generation_id": "MnO2CnCtEYVlzlhzNifV"
+ },
+ "marchand/brian__marchand__welcome_browse_as_long_as_you_like.mp3": {
+  "text": "Welcome! Browse as long as you like.",
+  "voice": "Brian marchand",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "marchand",
+  "generation_id": "QwfzQDYYn9rHvB7NQigI"
+ },
+ "marchand/brian__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "salut",
+  "generation_id": "TC57TDIxXfwJASpAYeWm"
+ },
+ "marchand/brian__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "salut",
+  "generation_id": "DHjHTRgzbmmH1Ap1tXWA"
+ },
+ "marchand/brian__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "category": "salut",
+  "generation_id": "QdHffOfPjJ2HJlEjzqvD"
+ },
+ "marchand/charlietheatre__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "adieu",
+  "generation_id": "OLvof2tDfA7xSr0FTbhU"
+ },
+ "marchand/charlietheatre__marchand__anything_catch_your_eye.mp3": {
+  "text": "Anything catch your eye?",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "marchand",
+  "generation_id": "VVwtG1qMIAzaXiY1oPq0"
+ },
+ "marchand/charlietheatre__marchand__best_prices_in_the_land.mp3": {
+  "text": "Best prices in the land!",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "marchand",
+  "generation_id": "ls25OLkVJEt2A5MkVZvi"
+ },
+ "marchand/charlietheatre__marchand__fresh_stock_just_arrived.mp3": {
+  "text": "Fresh stock, just arrived.",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "marchand",
+  "generation_id": "uTJuT5LKrmrDX2ARfytQ"
+ },
+ "marchand/charlietheatre__marchand__hello_want_to_see_what_i_have_in_stock.mp3": {
+  "text": "Hello, want to see what I have in stock?",
+  "voice": "CharlieTheatre marchand",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "marchand",
+  "generation_id": "0nfrokmJfOCk6LLUi5da"
+ },
+ "marchand/charlietheatre__marchand__looking_to_buy_something_today.mp3": {
+  "text": "Looking to buy something today?",
+  "voice": "CharlieTheatre marchand",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "marchand",
+  "generation_id": "hbAG9UkIhqInTWFSSyyJ"
+ },
+ "marchand/charlietheatre__marchand__take_a_look_at_my_wares.mp3": {
+  "text": "Take a look at my wares.",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "marchand",
+  "generation_id": "jW2AFVafRksVZ15hACJG"
+ },
+ "marchand/charlietheatre__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "CharlieTheatre marchand",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "marchand",
+  "generation_id": "pK7eES9FImmEfiRl9PUG"
+ },
+ "marchand/charlietheatre__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "salut",
+  "generation_id": "n4kYHyecF4dmGSJ8Af0Q"
+ },
+ "marchand/charlietheatre__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "salut",
+  "generation_id": "qiDpZRsCM8S7xMBPnq23"
+ },
+ "marchand/charlietheatre__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "CharlieTheatre",
+  "voice_id": "V1ThYH2bR7pWHIpXpKPj",
+  "category": "salut",
+  "generation_id": "IqkCtz6JrpwKPFY8yIeF"
+ },
+ "marchand/daniel__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "adieu",
+  "generation_id": "lag7P57tTxw76krhRmze"
+ },
+ "marchand/daniel__marchand__a_fair_price_i_promise.mp3": {
+  "text": "A fair price, I promise.",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "marchand",
+  "generation_id": "QCaDSOTexJqrXd6HvEAN"
+ },
+ "marchand/daniel__marchand__buy_two_i_ll_give_you_a_discount.mp3": {
+  "text": "Buy two, I'll give you a discount.",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "marchand",
+  "generation_id": "9tZz9ATdVCoOITzrT2BV"
+ },
+ "marchand/daniel__marchand__coin_first_goods_after.mp3": {
+  "text": "Coin first, goods after.",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "marchand",
+  "generation_id": "UwqXSLJGySntvevTbi5i"
+ },
+ "marchand/daniel__marchand__need_supplies_for_the_road.mp3": {
+  "text": "Need supplies for the road?",
+  "voice": "Daniel marchand",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "marchand",
+  "generation_id": "sxeyuPeenL7shLmvR9uX"
+ },
+ "marchand/daniel__marchand__rare_finds_right_here.mp3": {
+  "text": "Rare finds, right here!",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "marchand",
+  "generation_id": "kUfJ5gg78bQcDHFsOnbR"
+ },
+ "marchand/daniel__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "Daniel marchand",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "marchand",
+  "generation_id": "ZMDZuBnmGGcloWiFn1Xl"
+ },
+ "marchand/daniel__marchand__welcome_browse_as_long_as_you_like.mp3": {
+  "text": "Welcome! Browse as long as you like.",
+  "voice": "Daniel marchand",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "marchand",
+  "generation_id": "auzFiRpNcFcQG2UQgq5X"
+ },
+ "marchand/daniel__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "salut",
+  "generation_id": "vO5uwsl0tY0FxN2dclYD"
+ },
+ "marchand/daniel__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "salut",
+  "generation_id": "vU4kRqkTBRve318v4Xjt"
+ },
+ "marchand/daniel__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Daniel",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "category": "salut",
+  "generation_id": "PJ2i9iRQ6X6Cz4IIMvKz"
+ },
+ "marchand/julienfr__adieu__au_revoir_my_friend.mp3": {
+  "text": "Au revoir, my friend!",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "adieu",
+  "generation_id": "wzfpPxcz1xKsMP1ODcxT"
+ },
+ "marchand/julienfr__marchand__a_fair_price_mon_ami.mp3": {
+  "text": "A fair price, mon ami.",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "marchand",
+  "generation_id": "TNzGVL2FqMzZuu0jggAZ"
+ },
+ "marchand/julienfr__marchand__come_come_look_at_this.mp3": {
+  "text": "Come, come, look at this!",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "marchand",
+  "generation_id": "x2CW8ilhACuwUNh4pbpI"
+ },
+ "marchand/julienfr__marchand__hello_want_to_see_what_i_have_in_stock.mp3": {
+  "text": "Hello, want to see what I have in stock?",
+  "voice": "JulienFR marchand",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "marchand",
+  "generation_id": "5f4q9efTHmZifbVmRkOH"
+ },
+ "marchand/julienfr__marchand__looking_to_buy_something_today.mp3": {
+  "text": "Looking to buy something today?",
+  "voice": "JulienFR marchand",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "marchand",
+  "generation_id": "I3nCEd16pt55ubw05iO3"
+ },
+ "marchand/julienfr__marchand__magnifique_goods_just_for_you.mp3": {
+  "text": "Magnifique goods, just for you.",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "marchand",
+  "generation_id": "RSf6aCtwc313fvXGc0Zf"
+ },
+ "marchand/julienfr__marchand__take_a_look_at_my_wares_friend.mp3": {
+  "text": "Take a look at my wares, friend.",
+  "voice": "JulienFR marchand",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "marchand",
+  "generation_id": "JJrTgjjQcmuUNUItpYyf"
+ },
+ "marchand/julienfr__marchand__voil_only_the_best.mp3": {
+  "text": "Voilà, only the best!",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "marchand",
+  "generation_id": "Rw3t3mRZf6n1Yr3jDoBu"
+ },
+ "marchand/julienfr__salut__ah_voil_a_visitor.mp3": {
+  "text": "Ah, voilà! A visitor!",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "salut",
+  "generation_id": "UCs5THMAyr40F1TH4Df1"
+ },
+ "marchand/julienfr__salut__good_day_to_you_mon_ami.mp3": {
+  "text": "Good day to you, mon ami.",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "salut",
+  "generation_id": "l6rz40RSNBiBJvJvIM7L"
+ },
+ "marchand/julienfr__salut__oh_bonjour_how_are_you.mp3": {
+  "text": "Oh, bonjour! How are you?",
+  "voice": "JulienFR",
+  "voice_id": "5iqSFfrXyOVzS8uFpMB7",
+  "category": "salut",
+  "generation_id": "xImjyNOntaIk2vk08ih9"
+ },
+ "vieil_homme/bestfield__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Bestfield",
+  "voice_id": "HH6Geddqgxuyy8tMZxuB",
+  "category": "adieu",
+  "generation_id": "2ijyIRaJ4JoHsMo6OEIX"
+ },
+ "vieil_homme/bestfield__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "Bestfield - Mature",
+  "voice_id": "HH6Geddqgxuyy8tMZxuB",
+  "category": "habitant",
+  "generation_id": "YUAalOBUdnwefs2jmHGh"
+ },
+ "vieil_homme/bestfield__habitant__i_just_want_some_peace.mp3": {
+  "text": "I just want some peace.",
+  "voice": "Bestfield - Mature",
+  "voice_id": "HH6Geddqgxuyy8tMZxuB",
+  "category": "habitant",
+  "generation_id": "8aIoWnG6yVTpiykv2ZVg"
+ },
+ "vieil_homme/bestfield__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "Bestfield - Mature",
+  "voice_id": "HH6Geddqgxuyy8tMZxuB",
+  "category": "habitant",
+  "generation_id": "oq6xJFQcy34PgY49raH1"
+ },
+ "vieil_homme/bestfield__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Bestfield",
+  "voice_id": "HH6Geddqgxuyy8tMZxuB",
+  "category": "salut",
+  "generation_id": "6uuKWeIpMkExdnrB2tnA"
+ },
+ "vieil_homme/bestfield__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Bestfield",
+  "voice_id": "HH6Geddqgxuyy8tMZxuB",
+  "category": "salut",
+  "generation_id": "qzsZJbhJYfQIhiPqNnB2"
+ },
+ "vieil_homme/bestfield__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Bestfield",
+  "voice_id": "HH6Geddqgxuyy8tMZxuB",
+  "category": "salut",
+  "generation_id": "e6pY1At3Is2H4GcVmgHF"
+ },
+ "vieil_homme/bill__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "category": "adieu",
+  "generation_id": "Mvf0vjk5xUIlKf28RVC4"
+ },
+ "vieil_homme/bill__habitant__careful_on_the_road.mp3": {
+  "text": "Careful on the road.",
+  "voice": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "category": "habitant",
+  "generation_id": "Dn2Rn6hg3Y4Ezzls6uUX"
+ },
+ "vieil_homme/bill__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "category": "habitant",
+  "generation_id": "DODGkkAwOPkesBwpG9u1"
+ },
+ "vieil_homme/bill__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "category": "habitant",
+  "generation_id": "Wgd2O7RpptLxtkE3vGFA"
+ },
+ "vieil_homme/bill__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "category": "salut",
+  "generation_id": "sjHTV49C6YMTAYvUboiR"
+ },
+ "vieil_homme/bill__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "category": "salut",
+  "generation_id": "ztYlnO4kzad7ZBDzb6gp"
+ },
+ "vieil_homme/bill__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "category": "salut",
+  "generation_id": "9j0kW844wRZ6OsiNvmL4"
+ },
+ "vieil_homme/earl__adieu__farewell_adventurer.mp3": {
+  "text": "Farewell, adventurer.",
+  "voice": "Earl",
+  "voice_id": "Zww7Vk68Pv9fU5HAxzk9",
+  "category": "adieu",
+  "generation_id": "MUGaiDkmPIbWGG7Bh2Pl"
+ },
+ "vieil_homme/earl__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "Earl habitant",
+  "voice_id": "Zww7Vk68Pv9fU5HAxzk9",
+  "category": "habitant",
+  "generation_id": "3t8Xd9WJoKbc7cNTXXlj"
+ },
+ "vieil_homme/earl__habitant__nice_weather_we_re_having.mp3": {
+  "text": "Nice weather we're having.",
+  "voice": "Earl habitant",
+  "voice_id": "Zww7Vk68Pv9fU5HAxzk9",
+  "category": "habitant",
+  "generation_id": "GRVZy8UDAj6Mwm5AmnYB"
+ },
+ "vieil_homme/earl__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "Earl habitant",
+  "voice_id": "Zww7Vk68Pv9fU5HAxzk9",
+  "category": "habitant",
+  "generation_id": "0W9p7EoLAXRAS7LH0nX1"
+ },
+ "vieil_homme/earl__salut__come_closer_don_t_be_shy.mp3": {
+  "text": "Come closer, don't be shy.",
+  "voice": "Earl salut",
+  "voice_id": "Zww7Vk68Pv9fU5HAxzk9",
+  "category": "salut",
+  "generation_id": "86zZJSQCgCS4a26s01Gu"
+ },
+ "vieil_homme/earl__salut__good_to_see_you_again.mp3": {
+  "text": "Good to see you again.",
+  "voice": "Earl salut",
+  "voice_id": "Zww7Vk68Pv9fU5HAxzk9",
+  "category": "salut",
+  "generation_id": "5HhHHhXjRTtpUBNkryNy"
+ },
+ "vieil_homme/earl__salut__hello_how_are_you_today.mp3": {
+  "text": "Hello, how are you today?",
+  "voice": "Earl",
+  "voice_id": "Zww7Vk68Pv9fU5HAxzk9",
+  "category": "salut",
+  "generation_id": "dsb9MqVY8IG0NflMga1o"
+ },
+ "vieil_homme/mcgrodes__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "McGrodes",
+  "voice_id": "X4sf75bYOJOaWo48R0jY",
+  "category": "adieu",
+  "generation_id": "8gkvZvYcVomVMV0Frq9A"
+ },
+ "vieil_homme/mcgrodes__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "McGrodes",
+  "voice_id": "X4sf75bYOJOaWo48R0jY",
+  "category": "habitant",
+  "generation_id": "YQhD8P9hEQ96QzMP6gVx"
+ },
+ "vieil_homme/mcgrodes__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "McGrodes",
+  "voice_id": "X4sf75bYOJOaWo48R0jY",
+  "category": "habitant",
+  "generation_id": "H7fiTG62177o9wBAcx4k"
+ },
+ "vieil_homme/mcgrodes__habitant__the_harvest_looks_good.mp3": {
+  "text": "The harvest looks good.",
+  "voice": "McGrodes",
+  "voice_id": "X4sf75bYOJOaWo48R0jY",
+  "category": "habitant",
+  "generation_id": "0Xcw30fzLWDSK0fLrwEy"
+ },
+ "vieil_homme/mcgrodes__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "McGrodes",
+  "voice_id": "X4sf75bYOJOaWo48R0jY",
+  "category": "salut",
+  "generation_id": "RCMdzjQ1Sdx875ZSVM3e"
+ },
+ "vieil_homme/mcgrodes__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "McGrodes",
+  "voice_id": "X4sf75bYOJOaWo48R0jY",
+  "category": "salut",
+  "generation_id": "k5n3zqcSaZ7NMHxRlNfz"
+ },
+ "vieil_homme/mcgrodes__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "McGrodes",
+  "voice_id": "X4sf75bYOJOaWo48R0jY",
+  "category": "salut",
+  "generation_id": "xQ0sxLNulG6b63w8cmJM"
+ },
+ "vieille_femme/dolly__adieu__see_you_soon.mp3": {
+  "text": "See you soon!",
+  "voice": "Dolly",
+  "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+  "category": "adieu",
+  "generation_id": "weNcULUTuBS45euqeK6K"
+ },
+ "vieille_femme/dolly__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "Dolly",
+  "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+  "category": "habitant",
+  "generation_id": "PASbGn018docTOTwZ20F"
+ },
+ "vieille_femme/dolly__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "Dolly",
+  "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+  "category": "habitant",
+  "generation_id": "JMY9DuZxPHkxLEu2EifW"
+ },
+ "vieille_femme/dolly__habitant__the_harvest_looks_good.mp3": {
+  "text": "The harvest looks good.",
+  "voice": "Dolly",
+  "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+  "category": "habitant",
+  "generation_id": "I4GuU9lexsywh82d8AqG"
+ },
+ "vieille_femme/dolly__salut__ah_a_new_face.mp3": {
+  "text": "Ah, a new face.",
+  "voice": "Dolly",
+  "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+  "category": "salut",
+  "generation_id": "ZfbH2kvB0ywgfxYhKg6W"
+ },
+ "vieille_femme/dolly__salut__oh_hello_how_are_you.mp3": {
+  "text": "Oh, hello! How are you?",
+  "voice": "Dolly",
+  "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+  "category": "salut",
+  "generation_id": "QkAkMZSMM59ewbULVuRY"
+ },
+ "vieille_femme/dolly__salut__welcome_welcome.mp3": {
+  "text": "Welcome, welcome!",
+  "voice": "Dolly",
+  "voice_id": "nyQ6Ftl3gFwx4EgtQvN1",
+  "category": "salut",
+  "generation_id": "6YhDB2tszIgZFXEycOYY"
+ },
+ "vieille_femme/ilonade__adieu__farewell_adventurer.mp3": {
+  "text": "Farewell, adventurer.",
+  "voice": "IlonaDE",
+  "voice_id": "SDm2FQORi7Hju7z9CyTa",
+  "category": "adieu",
+  "generation_id": "hMUt9RzYbT1mMzQNHgdR"
+ },
+ "vieille_femme/ilonade__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "IlonaDE",
+  "voice_id": "SDm2FQORi7Hju7z9CyTa",
+  "category": "habitant",
+  "generation_id": "95WIKgjbOX9IBIuPYbQI"
+ },
+ "vieille_femme/ilonade__habitant__nice_weather_we_re_having.mp3": {
+  "text": "Nice weather we're having.",
+  "voice": "IlonaDE",
+  "voice_id": "SDm2FQORi7Hju7z9CyTa",
+  "category": "habitant",
+  "generation_id": "zg0vWrInxkhRWaMYVxkQ"
+ },
+ "vieille_femme/ilonade__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "IlonaDE",
+  "voice_id": "SDm2FQORi7Hju7z9CyTa",
+  "category": "habitant",
+  "generation_id": "ShqQbeJKmNr44iJXKRgd"
+ },
+ "vieille_femme/ilonade__salut__come_closer_don_t_be_shy.mp3": {
+  "text": "Come closer, don't be shy.",
+  "voice": "IlonaDE",
+  "voice_id": "SDm2FQORi7Hju7z9CyTa",
+  "category": "salut",
+  "generation_id": "c3zCtnuMfdls0bqXVSI8"
+ },
+ "vieille_femme/ilonade__salut__good_to_see_you_again.mp3": {
+  "text": "Good to see you again.",
+  "voice": "IlonaDE",
+  "voice_id": "SDm2FQORi7Hju7z9CyTa",
+  "category": "salut",
+  "generation_id": "vUH7eGDudMPnjLkrZYgK"
+ },
+ "vieille_femme/ilonade__salut__hello_how_are_you_today.mp3": {
+  "text": "Hello, how are you today?",
+  "voice": "IlonaDE",
+  "voice_id": "SDm2FQORi7Hju7z9CyTa",
+  "category": "salut",
+  "generation_id": "P3CuVDvyfRjvXnKh9yah"
+ },
+ "vieille_femme/nan__adieu__safe_travels_friend.mp3": {
+  "text": "Safe travels, friend.",
+  "voice": "Nan",
+  "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+  "category": "adieu",
+  "generation_id": "P9muOGJcK1d4xCyYLLwe"
+ },
+ "vieille_femme/nan__habitant__careful_on_the_road.mp3": {
+  "text": "Careful on the road.",
+  "voice": "Nan",
+  "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+  "category": "habitant",
+  "generation_id": "wsPBJ0G026ukiVnDGoRP"
+ },
+ "vieille_femme/nan__habitant__lovely_day_for_a_walk.mp3": {
+  "text": "Lovely day for a walk.",
+  "voice": "Nan",
+  "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+  "category": "habitant",
+  "generation_id": "3JNtISSzUHexjmDhysI0"
+ },
+ "vieille_femme/nan__habitant__monsters_are_getting_bolder.mp3": {
+  "text": "Monsters are getting bolder.",
+  "voice": "Nan",
+  "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+  "category": "habitant",
+  "generation_id": "xhbVdDcPTdmhnaZDQCkR"
+ },
+ "vieille_femme/nan__salut__good_day_to_you.mp3": {
+  "text": "Good day to you.",
+  "voice": "Nan",
+  "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+  "category": "salut",
+  "generation_id": "U984w6i8IvIRSvkNFdxl"
+ },
+ "vieille_femme/nan__salut__hello_there_traveler.mp3": {
+  "text": "Hello there, traveler.",
+  "voice": "Nan",
+  "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+  "category": "salut",
+  "generation_id": "V2Fx5zvWo242frNgp6cB"
+ },
+ "vieille_femme/nan__salut__well_met_friend.mp3": {
+  "text": "Well met, friend!",
+  "voice": "Nan",
+  "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+  "category": "salut",
+  "generation_id": "xe1jgyurWTNXaOMZYTVs"
+ },
+ "vieille_femme/sherry__adieu__take_care_out_there.mp3": {
+  "text": "Take care out there.",
+  "voice": "Sherry",
+  "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+  "category": "adieu",
+  "generation_id": "BXqhOk99gfZU0QbeXQKK"
+ },
+ "vieille_femme/sherry__habitant__have_you_heard_the_rumors.mp3": {
+  "text": "Have you heard the rumors?",
+  "voice": "Sherry",
+  "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+  "category": "habitant",
+  "generation_id": "dvHzlu3qwlvm86xLsY7t"
+ },
+ "vieille_femme/sherry__habitant__i_just_want_some_peace.mp3": {
+  "text": "I just want some peace.",
+  "voice": "Sherry",
+  "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+  "category": "habitant",
+  "generation_id": "ecBmYoQ6xaOaBp4ob5Wq"
+ },
+ "vieille_femme/sherry__habitant__the_forest_is_dangerous_now.mp3": {
+  "text": "The forest is dangerous now.",
+  "voice": "Sherry",
+  "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+  "category": "habitant",
+  "generation_id": "QQaS8glflQxxRH44Jd9S"
+ },
+ "vieille_femme/sherry__salut__fine_weather_today_isn_t_it.mp3": {
+  "text": "Fine weather today, isn't it?",
+  "voice": "Sherry",
+  "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+  "category": "salut",
+  "generation_id": "36W3FCgd26MOojEYIpPf"
+ },
+ "vieille_femme/sherry__salut__greetings_adventurer.mp3": {
+  "text": "Greetings, adventurer.",
+  "voice": "Sherry",
+  "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+  "category": "salut",
+  "generation_id": "lMCH3OHPfx62YvDpKA95"
+ },
+ "vieille_femme/sherry__salut__hey_nice_to_see_you.mp3": {
+  "text": "Hey! Nice to see you.",
+  "voice": "Sherry",
+  "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+  "category": "salut",
+  "generation_id": "782usQRMKnfyzeG9noiI"
+ }
+}

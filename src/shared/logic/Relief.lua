@@ -14,6 +14,14 @@ local ReliefStyle = (require :: any)(
 			:WaitForChild("ReliefStyle")
 		else "../data/ReliefStyle"
 )
+local PlateauData = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("data")
+			:WaitForChild("PlateauData")
+		else "../data/PlateauData"
+)
 
 local PATH_MARGIN = 3 -- replat au-delà de la largeur du chemin (les voxels font 4 studs)
 local MAX_SHOULDER = 90 -- raccord latéral le plus large entre un chemin et la montagne
@@ -24,6 +32,11 @@ local TUNING = ReliefStyle.tuning
 local LIMITS = ReliefStyle.limits
 local LAKES = ReliefStyle.lakes
 local GRAD = LIMITS.noiseGradient
+local PLATEAU = ReliefStyle.plateau
+local TOP_R = PlateauData.topRadius
+local FOOT_R = PlateauData.footRadius
+local TOP_Y = PlateauData.topY
+local CARDINALS = { 0, 90, 180, -90 } -- axes des rampes (degrés, comme atan2)
 
 type Segment = {
 	ax: number,
@@ -116,6 +129,72 @@ local function segDist(px: number, pz: number, line: { { number } }): number
 	return best
 end
 
+-- Plateau central (PlateauData). Angle (degrés) entre (x, z) et l'axe de rampe le plus proche.
+local function cardinalGap(x: number, z: number): number
+	local a = math.deg(math.atan2(z, x))
+	local best = 180
+	for _, c in CARDINALS do
+		best = math.min(best, math.abs((a - c + 540) % 360 - 180))
+	end
+	return best
+end
+
+-- Poids du plateau (1 = dans la falaise ou sur le dessus, 0 = terrain normal), altitude imposée,
+-- matériau. Le bord et la falaise sont décalés par un bruit, sauf à l'axe des rampes (chemin exact).
+local function plateauAt(x: number, z: number): (number, number, string)
+	local r = math.sqrt(x * x + z * z)
+	if r > FOOT_R + 100 then
+		return 0, 0, ""
+	end
+	local irregular =
+		smooth(PLATEAU.cardinalGap, PLATEAU.cardinalGap + PLATEAU.cardinalFade, cardinalGap(x, z))
+	local q = r + irregular * m(x, z, PLATEAU.edgeScale, 41) * PLATEAU.edgeNoise * 2
+	local w = 1 - smooth(FOOT_R, FOOT_R + 50, q)
+	if w <= 0 then
+		return 0, 0, ""
+	end
+	local sector = PlateauData.sectorAt(x, z)
+	local kind: string = if sector then sector.kind else "prairie"
+	if q <= TOP_R then
+		local amp: number = if r < 1000
+			then PLATEAU.topMicro.capitale
+			else (PLATEAU.topMicro[kind] or 2)
+		local h = TOP_Y + amp * m(x, z, 260, 43) + 1.5 * n(x, z, 1400, 44)
+		local patch = n(x, z, 120, 45)
+		local material: string
+		if kind == "champs" then
+			material = if patch > 0.2 then "Ground" else "Grass"
+		elseif kind == "prairie" then
+			material = if patch > 0.3 then "LeafyGrass" else "Grass"
+		else
+			material = if patch > 0.25 then "Grass" else "LeafyGrass"
+		end
+		return w, h, material
+	end
+	if q >= FOOT_R then
+		return w, PlateauData.footY, "Slate"
+	end
+	-- Falaise : marches (paliers plats en Ground/Grass, contremarches en Rock), sauf au bord et au pied.
+	local base = PlateauData.cliffHeight(q)
+	local k = base / PLATEAU.march
+	local floor = math.floor(k)
+	local f = k - floor
+	local stepped = (floor + smooth(1 - PLATEAU.riser, 1, f)) * PLATEAU.march
+	local mask = smooth(TOP_R, TOP_R + 15, q) * (1 - smooth(FOOT_R - 30, FOOT_R, q))
+	local h = base + (stepped - base) * PLATEAU.marchMix * mask
+	local material: string
+	if mask < 0.5 then
+		material = "Slate"
+	elseif f >= 1 - PLATEAU.riser then
+		material = "Rock"
+	elseif n(x, z, 90, 46) > 0 then
+		material = "Ground"
+	else
+		material = "Grass"
+	end
+	return w, h, material
+end
+
 -- Range les tronçons des chemins dans une grille pour ne tester que les voisins.
 local function buildGrid(paths: { any }): { [string]: { Segment } }
 	local grid: { [string]: { Segment } } = {}
@@ -151,7 +230,24 @@ local function buildGrid(paths: { any }): { [string]: { Segment } }
 end
 
 function Relief.new(continent: any, layout: any)
-	local grid = buildGrid(layout.paths)
+	-- Les rampes du plateau sont des chemins comme les autres (aplanissement exact, pente <= 0,28).
+	local allPaths: { any } = table.clone(layout.paths)
+	for _, ramp in PlateauData.ramps do
+		table.insert(allPaths, ramp)
+	end
+	local grid = buildGrid(allPaths)
+	-- Villages du dessus : posés à l'altitude du plateau.
+	local villageList: { any } = table.clone(layout.villages)
+	for _, village in PlateauData.villages do
+		table.insert(villageList, {
+			id = village.id,
+			name = village.name,
+			x = village.x,
+			z = village.z,
+			y = TOP_Y,
+			radius = village.radius,
+		})
+	end
 	local startZone = continent.startZone
 	local massif = layout.massif
 	local blend = continent.regionBlend * TUNING.regionBlendScale
@@ -212,7 +308,7 @@ function Relief.new(continent: any, layout: any)
 
 	local function villages(x: number, z: number, h: number): (number, number)
 		local nearest = 1e9
-		for _, village in layout.villages do
+		for _, village in villageList do
 			local d = math.sqrt((x - village.x) ^ 2 + (z - village.z) ^ 2) - village.radius
 			nearest = math.min(nearest, d)
 			if d < 120 then
@@ -495,6 +591,12 @@ function Relief.new(continent: any, layout: any)
 			ford = road < 12 and river < 160
 		end
 
+		-- Plateau central : la falaise et le dessus remplacent le relief des régions (routes et lacs compris).
+		local pw, ph, pm = plateauAt(x, z)
+		if pw > 0 then
+			h += (ph - h) * pw
+		end
+
 		local village: number
 		h, village = villages(x, z, h)
 		local below = h
@@ -555,6 +657,9 @@ function Relief.new(continent: any, layout: any)
 			material = "Slate"
 		elseif n(x, z, 90, 4.4) > 0.22 then
 			material = zone.patch
+		end
+		if pw > 0.5 and not paved and not trodden and village >= 0 then
+			material = pm
 		end
 		return h, material
 	end

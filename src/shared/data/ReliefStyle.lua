@@ -78,10 +78,23 @@ ReliefStyle.tuning = {
 
 -- Lacs : centre et rayon (studs). Choisis loin des routes, villes, chemins et du fleuve.
 ReliefStyle.lakes = {
-	{ x = -10000, z = 0, r = 2400 },
+	{ x = -14000, z = 0, r = 2400 }, -- à l'ouest du plateau central (PlateauData)
 	{ x = 8000, z = 36000, r = 1800 },
 	{ x = 26000, z = 22000, r = 2600 },
 	{ x = -12000, z = 40000, r = 1700 },
+}
+
+-- Plateau central (PlateauData) : micro-relief du dessus par type de secteur, falaise irrégulière et
+-- marches de roche (paliers de `march` studs de dénivelé, avec une contremarche de `riser` du palier).
+ReliefStyle.plateau = {
+	topMicro = { champs = 1.5, foret_dense = 3, foret_claire = 2.5, prairie = 2, capitale = 0.5 }, -- studs
+	edgeNoise = 35, -- irrégularité du bord de la falaise (studs, de part et d'autre)
+	edgeScale = 700, -- échelle de cette irrégularité
+	march = 11, -- dénivelé entre deux marches
+	marchMix = 0.25, -- part des marches dans le profil (0 = falaise lisse)
+	riser = 0.4, -- fraction de chaque palier occupée par la contremarche
+	cardinalGap = 3.5, -- degrés autour d'une rampe : falaise régulière (le chemin y est posé)
+	cardinalFade = 7, -- degrés de transition vers l'irrégularité
 }
 
 ReliefStyle.defaults = {

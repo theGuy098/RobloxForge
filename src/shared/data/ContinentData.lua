@@ -168,7 +168,7 @@ local ContinentData = {
 		{ id = "hautepine", x = 300, z = 36500, y = 34, radius = 460, kind = "ville" },
 		{ id = "croquevase", x = 14000, z = 23500, y = 10, radius = 420, kind = "ville" },
 		{ id = "cruxmont", x = -13500, z = 23500, y = 70, radius = 420, kind = "ville" },
-		{ id = "aureval", x = -420, z = 0, y = 28, radius = 900, kind = "capitale" },
+		{ id = "aureval", x = -420, z = 0, y = 144, radius = 900, kind = "capitale" }, -- sur le plateau (PlateauData.topY)
 		{ id = "cantelame", x = -35000, z = -5500, y = 26, radius = 460, kind = "ville" },
 		{ id = "brasillon", x = 35000, z = -5500, y = 52, radius = 420, kind = "ville" },
 		{ id = "vigile_sur_neige", x = -200, z = -34000, y = 90, radius = 420, kind = "ville" },
@@ -190,7 +190,10 @@ local ContinentData = {
 			{ 300, 36500 },
 			{ 100, 29000 },
 			{ -300, 14000 },
-			{ -420, 0 },
+			{ 230, 7340 }, -- pied de la rampe sud (PlateauData)
+		},
+		{
+			{ -230, -7340 }, -- pied de la rampe nord (PlateauData)
 			{ -200, -16000 },
 			{ -200, -34000 },
 		},
@@ -207,8 +210,11 @@ local ContinentData = {
 	river = {
 		{ 600, -37000 },
 		{ 1800, -18000 },
-		{ 700, -2000 },
-		{ 1100, 6000 },
+		-- contourne le plateau central (PlateauData) par l'est, à plus de 9 000 studs du centre
+		{ 6500, -12000 },
+		{ 9000, -3000 },
+		{ 9200, 4000 },
+		{ 7000, 14000 },
 		{ 2600, 21000 },
 		{ 1500, 34000 },
 		{ 2100, 45000 },
