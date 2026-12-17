@@ -104,3 +104,20 @@ PlayerService.start()
 print(
 	"[RobloxForge] Phases 3 à 7 : persistance, remotes, progression, classes, forge, artisanat et prototype gris démarrés"
 )
+
+-- À chaque (ré)apparition, le moteur charge d'abord ce qui entoure le personnage : sans cela, après une
+-- mort et un retour au village de départ, les bâtiments mettent longtemps à revenir côté client.
+local function streamAroundSpawn(player: Player)
+	player.CharacterAdded:Connect(function(character: Model)
+		local root = character:WaitForChild("HumanoidRootPart", 10)
+		if root and root:IsA("BasePart") and (player :: any).RequestStreamAroundAsync then
+			pcall(function()
+				(player :: any):RequestStreamAroundAsync(root.Position, 4)
+			end)
+		end
+	end)
+end
+game:GetService("Players").PlayerAdded:Connect(streamAroundSpawn)
+for _, existing in game:GetService("Players"):GetPlayers() do
+	streamAroundSpawn(existing)
+end

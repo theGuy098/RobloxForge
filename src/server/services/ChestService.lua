@@ -155,6 +155,9 @@ local function stream()
 			-- Les personnages, les coffres et les monstres ne comptent ni comme sol ni comme obstacle.
 		end
 	end
+	if #positions == 0 then
+		return
+	end
 	local excluded: { Instance } = { folder :: Folder }
 	for _, player in Players:GetPlayers() do
 		if player.Character then

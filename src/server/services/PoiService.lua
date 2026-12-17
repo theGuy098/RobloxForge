@@ -159,6 +159,9 @@ local function stream()
 			table.insert(positions, character:GetPivot().Position)
 		end
 	end
+	if #positions == 0 then
+		return
+	end
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Include
 	ray.FilterDescendantsInstances = { Workspace.Terrain }

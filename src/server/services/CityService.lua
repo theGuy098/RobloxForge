@@ -320,7 +320,12 @@ function CityService.start()
 				local current: Model? = built[city.id]
 				if current == nil and distance < city.radius + LOAD_MARGIN then
 					buildCity(city, index, root)
-				elseif current ~= nil and distance > city.radius + UNLOAD_MARGIN then
+				-- Sans personnage (mort, réapparition), la distance est infinie : on ne décharge rien.
+				elseif
+					current ~= nil
+					and distance ~= math.huge
+					and distance > city.radius + UNLOAD_MARGIN
+				then
 					current:Destroy()
 					built[city.id] = nil
 				end

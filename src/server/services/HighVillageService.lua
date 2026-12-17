@@ -302,7 +302,7 @@ function HighVillageService.start(relief: any)
 		if current == nil and distance < load then
 			built[item] = build(item, relief, root)
 			task.wait()
-		elseif current ~= nil and distance > unload then
+		elseif current ~= nil and distance ~= math.huge and distance > unload then
 			current:Destroy()
 			built[item] = nil
 		end

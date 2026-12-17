@@ -399,6 +399,9 @@ local function updateWild(folder: Instance, params: RaycastParams)
 			end
 		end
 	end
+	if #positions == 0 then
+		return
+	end
 	for key, pack in packs do
 		local near = false
 		for _, p in positions do

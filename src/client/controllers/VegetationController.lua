@@ -53,7 +53,18 @@ type Plant = {
 	strength: number,
 	parts: { Sway },
 }
-type Cell = { folder: Folder, plants: { Plant }, detail: boolean, x: number, z: number }
+type Anchor = { x: number, y: number, z: number }
+type Cell = {
+	folder: Folder,
+	plants: { Plant },
+	detail: boolean,
+	x: number,
+	z: number,
+	-- Pieds des plantes et dates de contrôle : le terrain arrive par morceaux et peut changer sous la plante.
+	anchors: { Anchor },
+	born: number,
+	checks: number,
+}
 
 local VegetationController = {}
 
@@ -356,7 +367,16 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 		return nil
 	end
 	local folder = Instance.new("Folder")
-	local cell: Cell = { folder = folder, plants = {}, detail = detail, x = x0, z = z0 }
+	local cell: Cell = {
+		folder = folder,
+		plants = {},
+		detail = detail,
+		x = x0,
+		z = z0,
+		anchors = {},
+		born = os.clock(),
+		checks = 0,
+	}
 	if not inCity(x0, z0) then
 		local r = Random.new((cx * 73856093 + cz * 19349663) % 2147483647)
 		local home = nearStart(x0, z0)
@@ -367,6 +387,7 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 		if r:NextNumber() < (if home then 0.4 else 0.55) then
 			local ground, m = at(5)
 			if ground then
+				table.insert(cell.anchors, { x = ground.X, y = ground.Y, z = ground.Z })
 				local snowy = m == Enum.Material.Snow or ground.Y > SNOW_LINE
 				if snowy or ground.Y > PINE_LINE then
 					table.insert(cell.plants, pine(folder, ground, r, snowy))
@@ -386,6 +407,7 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 				for _ = 1, count do
 					local ground, m = at(clearance)
 					if ground and m ~= Enum.Material.Snow then
+						table.insert(cell.anchors, { x = ground.X, y = ground.Y, z = ground.Z })
 						table.insert(cell.plants, make(folder, ground, r))
 					end
 				end
@@ -422,8 +444,30 @@ local function refresh(center: Vector3, budget: typeof(DESKTOP))
 	local function distance(x: number, z: number): number
 		return math.sqrt((x + CELL / 2 - center.X) ^ 2 + (z + CELL / 2 - center.Z) ^ 2)
 	end
+	local now = os.clock()
 	for id, cell in cells do
 		local d = distance(cell.x, cell.z)
+		-- Contrôle du sol à 2 s puis 12 s : si le terrain a bougé ou n'était pas définitif, la case repousse.
+		local due = (cell.checks == 0 and now - cell.born > 2)
+			or (cell.checks == 1 and now - cell.born > 12)
+		if due then
+			cell.checks += 1
+			for _, anchor in cell.anchors do
+				local hit = cast(anchor.x, anchor.z)
+				if
+					hit == nil
+					or hit.Instance ~= Workspace.Terrain
+					or math.abs(hit.Position.Y - anchor.y) > 0.8
+				then
+					cell.folder:Destroy()
+					cells[id] = nil
+					break
+				end
+			end
+			if cells[id] == nil then
+				continue
+			end
+		end
 		-- Trop loin, ou assez près pour recevoir ses fleurs : on reconstruit.
 		if d > budget.near + CELL or (not cell.detail and d < budget.detail) then
 			cell.folder:Destroy()
