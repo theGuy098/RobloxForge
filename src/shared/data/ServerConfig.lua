@@ -8,6 +8,7 @@ export type ServerConfig = {
 	storeName: string,
 	sessionKeyPrefix: string,
 	useLiveStoreInStudio: boolean,
+	bootstrapWorld: boolean,
 	kickMessages: { [string]: string },
 	remotes: {
 		maxStrikes: number,
@@ -36,6 +37,8 @@ local ServerConfig: ServerConfig = {
 	storeName = "PlayerData_v1",
 	sessionKeyPrefix = "Player_",
 	useLiveStoreInStudio = false,
+	-- Lieu sans Workspace.World : générer le continent depuis le code (voir BootstrapService).
+	bootstrapWorld = true,
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",
 		sessionEnded = "Votre session a été reprise par un autre serveur.",

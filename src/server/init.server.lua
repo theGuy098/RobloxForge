@@ -12,6 +12,7 @@ local StatusReport = require(Shared.logic.StatusReport)
 local AuditLog = require(script.services.AuditLog)
 local AntiCheatService = require(script.services.AntiCheatService)
 local ErrorTelemetryService = require(script.services.ErrorTelemetryService)
+local BootstrapService = require(script.services.BootstrapService)
 local BridgeService = require(script.services.BridgeService)
 local FinisherService = require(script.services.FinisherService)
 local ClassService = require(script.services.ClassService)
@@ -103,10 +104,17 @@ FinisherService.start()
 NpcService.start()
 MapTeleportService.start()
 local world = workspace:FindFirstChild("World")
+local bootstrapped = false
+if world == nil and ServerConfig.bootstrapWorld then
+	world, bootstrapped = BootstrapService.ensureWorld()
+end
 if world then
 	WorldService.start(world)
 	if world:GetAttribute("Continent") then
-		TerrainService.start()
+		TerrainService.start({ generateStart = bootstrapped })
+		if bootstrapped then
+			BootstrapService.start(TerrainService)
+		end
 		PlateauService.start()
 		CaveService.start()
 		CityService.start()

@@ -170,7 +170,13 @@ function TerrainService.writeChunk(cx: number, cz: number): (number, number)
 end
 
 -- La zone de départ est enregistrée dans le lieu : jamais regénérée ni effacée.
+-- Sans lieu Studio préparé (mode « bootstrap »), elle est générée comme le reste du continent.
+local generateStart = false
+
 local function isPrebuilt(cx: number, cz: number): boolean
+	if generateStart then
+		return false
+	end
 	local lx, lz = cx - Data.start.x, cz - Data.start.z
 	local half = Data.startHalfSize
 	return lx >= -half and lx + CHUNK <= half and lz >= -half and lz + CHUNK <= half
@@ -209,8 +215,19 @@ local function wanted(positions: { Vector3 }): { { cx: number, cz: number, d: nu
 	return list
 end
 
+-- Points d'intérêt sans personnage (zone d'apparition préchargée avant l'arrivée du premier joueur).
+local extraPositions: { Vector3 } = {}
+
+function TerrainService.preload(position: Vector3)
+	table.insert(extraPositions, position)
+end
+
+function TerrainService.releasePreload()
+	table.clear(extraPositions)
+end
+
 local function playerPositions(): { Vector3 }
-	local positions = {}
+	local positions = table.clone(extraPositions)
 	for _, player in Players:GetPlayers() do
 		local character = player.Character
 		if character then
@@ -220,7 +237,18 @@ local function playerPositions(): { Vector3 }
 	return positions
 end
 
-function TerrainService.start()
+-- Vrai quand le tronçon sous (x, z) est écrit (ou enregistré dans le lieu).
+function TerrainService.isReady(x: number, z: number): boolean
+	local cx, cz = math.floor(x / CHUNK) * CHUNK, math.floor(z / CHUNK) * CHUNK
+	if loaded[key(cx, cz)] then
+		return true
+	end
+	return isPrebuilt(cx, cz)
+end
+
+-- options.generateStart : génère aussi la zone de départ (lieu sans terrain enregistré).
+function TerrainService.start(options: { generateStart: boolean? }?)
+	generateStart = options ~= nil and options.generateStart == true
 	local root = Instance.new("Folder")
 	root.Name = "Continent"
 	root.Parent = Workspace
