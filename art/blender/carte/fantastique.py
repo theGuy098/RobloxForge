@@ -1188,7 +1188,7 @@ def update_manifest(entries, partial):
     for e in entries:
         old[e["nom"]] = e
     data = {
-        "version": 1, "domaine": "fantastique",
+        "version": 1, "domaine": os.path.basename(OUT),
         "unite": "1 unite = 1 stud, base en z=0 (Blender, Z haut ; GLB : Y haut). Stalactites : ancrage au plafond a z=0, pendent vers -Z",
         "pieces": {"Trunk": "pieds, racines, cordes, bois", "Foliage_A": "dessous, lamelles, ailes", "Foliage_B": "chapeaux, feuillage",
                    "Accent": "pois, ecailles, cristaux sombres, minerai, eau", "Glow": "lumineux (Neon) : spores, cristaux, runes",
