@@ -684,6 +684,12 @@ function Performer.pose(character: Model, pose: string, windup: number)
 	AnimPlayer.play(character, action.anim, { speed = speed, fade = 0.08, tag = "combat" })
 end
 
+-- Posture d'une compétence d'armure (voir ArmorPoses) : joue l'animation déjà construite.
+function Performer.armorPose(character: Model, def: any)
+	renew(character)
+	AnimPlayer.play(character, def, { fade = 0.1, tag = "combat" })
+end
+
 -- Interrompt tout (mort, changement d'arme). Le dégainage, lui, se termine.
 function Performer.cancel(character: Model)
 	renew(character)

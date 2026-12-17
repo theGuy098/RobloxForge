@@ -8,6 +8,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorData = require(Shared.data.ArmorData)
+local ArmorPoses = require(Shared.logic.combat.ArmorPoses)
 local MonsterAIData = require(Shared.data.MonsterAIData)
 local SkillData = require(Shared.data.SkillData)
 local VfxRules = require(Shared.logic.VfxRules)
@@ -311,10 +313,34 @@ local function playMonster(effect: any, context: VfxPlayer.Context)
 end
 
 -- Joue l'effet `key` de la famille `source` (aussi utilisé par l'aperçu des effets).
+-- Posture d'une compétence d'armure : indépendante de l'arme, tenue pendant la préparation.
+local armorPoseOf: { [string]: any }? = nil
+local function playArmorPose(key: string, context: VfxPlayer.Context)
+	local poses: { [string]: any } = armorPoseOf or {}
+	if armorPoseOf == nil then
+		for _, def in ArmorData.skillData.classes.armure do
+			poses[def.id] = def.animation
+		end
+		armorPoseOf = poses
+	end
+	local animation = poses["armure." .. string.sub(key, 7)]
+	local character = context.caster and context.caster.Parent
+	if animation == nil or character == nil or not character:IsA("Model") then
+		return
+	end
+	local def = ArmorPoses.build(animation.pose, animation.windup, 0.7)
+	if def then
+		Performer.armorPose(character, def)
+	end
+end
+
 function VfxController.play(source: string, key: string, context: VfxPlayer.Context)
 	local effect = VfxController.effect(source, key)
 	if type(effect) ~= "table" then
 		return
+	end
+	if source == "armor" then
+		playArmorPose(key, context)
 	end
 	local def = if source == "skill" then skillDefs[key] else nil
 	if def and effect.motif then
