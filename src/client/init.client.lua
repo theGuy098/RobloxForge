@@ -20,6 +20,7 @@ local LightQualityController = require(script.controllers.LightQualityController
 local MouseLockController = require(script.controllers.MouseLockController)
 local MovementController = require(script.controllers.MovementController)
 local MonsterVisuals = require(script.controllers.MonsterVisuals)
+local LootToast = require(script.ui.LootToast)
 
 task.spawn(function()
 	local ok, info = RemoteClient.invoke("GetServerInfo")
@@ -36,6 +37,7 @@ task.spawn(function()
 	end
 	State.start()
 	Hud.start()
+	LootToast.start()
 	Minimap.start()
 	DialoguePanel.start()
 	CombatController.start()

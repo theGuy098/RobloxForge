@@ -77,6 +77,51 @@ function Smithing.pickWeapon(
 	return best
 end
 
+-- Matière d'armure déduite des matériaux envoyés : tissu et cuir si ce sont les familles dominantes,
+-- sinon plaque (minerai, métal, bois, essences...). `families` : famille -> quantité.
+function Smithing.armorMaterial(families: { [string]: number }): string
+	local tissu, cuir = families.tissu or 0, families.cuir or 0
+	local other = 0
+	for family, count in families do
+		if family ~= "tissu" and family ~= "cuir" then
+			other += count
+		end
+	end
+	if tissu > cuir and tissu >= other then
+		return "tissu"
+	elseif cuir >= tissu and cuir > 0 and cuir >= other then
+		return "cuir"
+	end
+	return "plaque"
+end
+
+-- Pièce d'armure d'un emplacement et d'une matière, au niveau le plus proche du niveau visé.
+-- Les égalités sont départagées par `rng` (thème au hasard).
+function Smithing.pickArmor(
+	pieces: { any },
+	slot: string,
+	material: string?,
+	level: number,
+	rng: () -> number
+): any?
+	local best: { any } = {}
+	local bestDistance = math.huge
+	for _, piece in pieces do
+		if piece.slot == slot and (material == nil or piece.material == material) then
+			local distance = math.abs(piece.level - level)
+			if distance < bestDistance - 1e-9 then
+				best, bestDistance = { piece }, distance
+			elseif math.abs(distance - bestDistance) < 1e-9 then
+				table.insert(best, piece)
+			end
+		end
+	end
+	if #best == 0 then
+		return nil
+	end
+	return best[1 + math.floor(rng() * #best) % #best]
+end
+
 -- Prix chez le forgeron : 30 Écus au niveau 1, +20 par niveau.
 function Smithing.price(itemLevel: number): number
 	return 30 + 20 * (itemLevel - 1)

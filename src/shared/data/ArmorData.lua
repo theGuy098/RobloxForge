@@ -21,6 +21,10 @@ export type Piece = {
 	theme: string,
 	index: number,
 	armorType: string, -- leger | moyen | lourd (auras : ArmorVfx)
+	level: number, -- niveau d'objet (même échelle que les armes : 1 à 26)
+	price: number, -- prix de base (rareté commune) chez l'armurier
+	setId: string, -- tenue : matière + thème (3 pièces : casque, plastron, bottes)
+	setName: string,
 	skillId: string,
 	skillName: string,
 	skillText: string,
@@ -237,8 +241,12 @@ local function describe(effect: Effect?): string
 	return names[effect.type] or ""
 end
 
+local SLOT_PRICE: { [string]: number } = { casque = 0.8, plastron = 1.4, bottes = 0.8 }
+
 ArmorData.pieces = {} :: { Piece }
 ArmorData.byId = {} :: { [string]: Piece }
+-- Tenues complètes : setId -> { casque, plastron, bottes } (identifiants de pièces).
+ArmorData.sets = {} :: { [string]: { [string]: string } }
 -- Capacités au format SkillData, sous la classe fictive « armure ».
 local defs: { any } = {}
 
@@ -262,11 +270,17 @@ for _, material in ArmorData.materials do
 				theme = theme.id,
 				index = index,
 				armorType = ArmorData.armorTypes[material],
+				level = index * 2,
+				price = 40 + index * 2 * 22 * (SLOT_PRICE[slot] or 1),
+				setId = `{material}_{theme.id}`,
+				setName = `Tenue {theme.of} ({material})`,
 				skillId = skillId,
 				skillName = skillName,
 				skillText = form.text .. describe(extra) .. ".",
 			}
 			table.insert(ArmorData.pieces, piece)
+			ArmorData.sets[piece.setId] = ArmorData.sets[piece.setId] or {}
+			ArmorData.sets[piece.setId][slot] = id
 			ArmorData.byId[id] = piece
 			table.insert(defs, {
 				id = skillId,

@@ -18,6 +18,7 @@ local WorldData = require(Shared.data.WorldData)
 local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
 local ForgeService = require(script.Parent.ForgeService)
+local LootService = require(script.Parent.LootService)
 local CombatService = require(script.Parent.CombatService)
 local FinisherService = require(script.Parent.FinisherService)
 local MonsterService = require(script.Parent.MonsterService)
@@ -424,6 +425,9 @@ local function kill(monster: Monster, player: Player)
 		"kill",
 		{ userId = player.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
 	)
+	if monster.body.boss then
+		LootService.bossDrop(player, monster.vfxId, monster.level)
+	end
 	-- Avant de cacher et de replacer le monstre : la finition en prend une copie.
 	FinisherService.onMonsterKill(player, monster.part, monster.body.boss)
 	MonsterService.playDeath(monster)

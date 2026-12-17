@@ -1,0 +1,109 @@
+--!strict
+-- Bandeau de butin : liste ce qu'on vient de recevoir (boss, coffre), puis s'efface.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorData = require(Shared.data.ArmorData)
+local Strings = require(Shared.data.Strings)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
+local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
+
+local LootToast = {}
+
+local COLORS: { [string]: Color3 } = {
+	commun = Color3.fromRGB(235, 228, 210),
+	rare = Color3.fromRGB(110, 170, 255),
+	epique = Color3.fromRGB(205, 140, 255),
+	legendaire = Color3.fromRGB(255, 190, 80),
+}
+
+local function itemName(defId: string): string
+	local piece = ArmorData.byId[defId]
+	if piece then
+		return piece.name
+	end
+	for _, weapon in WeaponCatalog.weapons do
+		if weapon.id == defId then
+			return weapon.name
+		end
+	end
+	return defId
+end
+
+local function materialName(id: string): string
+	local ok, text = pcall(Strings.get, "material_" .. id)
+	return if ok then text else id
+end
+
+function LootToast.start()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "LootToast"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 20
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	local list = Instance.new("Frame")
+	list.AnchorPoint = Vector2.new(0.5, 1)
+	list.Position = UDim2.fromScale(0.5, 0.82)
+	list.Size = UDim2.fromOffset(420, 0)
+	list.AutomaticSize = Enum.AutomaticSize.Y
+	list.BackgroundTransparency = 1
+	list.Parent = gui
+	local layout = Instance.new("UIListLayout")
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+	layout.Padding = UDim.new(0, 4)
+	layout.Parent = list
+	local counter = 0
+
+	local function line(text: string, color: Color3)
+		counter += 1
+		local label = Instance.new("TextLabel")
+		label.LayoutOrder = counter
+		label.Size = UDim2.new(1, 0, 0, 24)
+		label.BackgroundColor3 = Color3.fromRGB(40, 28, 20)
+		label.BackgroundTransparency = 0.25
+		label.TextColor3 = color
+		label.Font = Enum.Font.GothamBold
+		label.TextSize = 17
+		label.Text = text
+		label.Parent = list
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 6)
+		corner.Parent = label
+		task.delay(5, function()
+			local tween = TweenService:Create(
+				label,
+				TweenInfo.new(0.6),
+				{ TextTransparency = 1, BackgroundTransparency = 1 }
+			)
+			tween:Play()
+			tween.Completed:Wait()
+			label:Destroy()
+		end)
+	end
+
+	RemoteClient.listen("LootReceived", function(payload: any)
+		local title = if payload.source == "boss" then "Butin du boss" else "Coffre ouvert"
+		line(title, Color3.fromRGB(255, 225, 150))
+		if payload.ecus > 0 then
+			line(`+{payload.ecus} écus`, Color3.fromRGB(255, 215, 90))
+		end
+		for _, material in payload.materials do
+			line(`+{material.count} {materialName(material.id)}`, COLORS.commun)
+		end
+		for _, item in payload.items do
+			line(
+				`{itemName(item.defId)} ({Strings.get("item_rarity_" .. item.rarity)})`,
+				COLORS[item.rarity] or COLORS.commun
+			)
+		end
+		if payload.full then
+			line("Sac plein : certains équipements sont perdus.", Color3.fromRGB(255, 120, 100))
+		end
+	end)
+end
+
+return LootToast

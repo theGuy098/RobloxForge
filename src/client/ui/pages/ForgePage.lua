@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local ArmorData = require(Shared.data.ArmorData)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
@@ -27,6 +28,14 @@ local CATEGORY_LABELS: { [string]: string } = {
 	fleaux = "Fléaux",
 }
 
+local ALL_CATEGORIES: { string } = table.clone(WeaponCatalog.categories)
+for _, slot in ArmorData.slots do
+	table.insert(ALL_CATEGORIES, "armure_" .. slot)
+end
+CATEGORY_LABELS.armure_casque = "Armure : casque"
+CATEGORY_LABELS.armure_plastron = "Armure : plastron"
+CATEGORY_LABELS.armure_bottes = "Armure : bottes"
+
 local message = ""
 local messageIsError = false
 local categoryIndex = 1
@@ -38,6 +47,10 @@ local function setMessage(text: string, isError: boolean)
 end
 
 local function weaponName(defId: string): string
+	local piece = ArmorData.byId[defId]
+	if piece then
+		return piece.name
+	end
 	for _, weapon in WeaponCatalog.weapons do
 		if weapon.id == defId then
 			return weapon.name
@@ -88,7 +101,7 @@ function ForgePage.build(content: ScrollingFrame)
 
 	-- Forge libre : catégorie, matériaux envoyés, bouton. Aucune recette.
 	add(Theme.title(content, Strings.get("forge_free_title")))
-	local category = WeaponCatalog.categories[categoryIndex]
+	local category = ALL_CATEGORIES[categoryIndex]
 	local categoryButton = add(
 		Theme.button(
 			content,
@@ -97,7 +110,7 @@ function ForgePage.build(content: ScrollingFrame)
 		)
 	) :: TextButton
 	categoryButton.Activated:Connect(function()
-		categoryIndex = categoryIndex % #WeaponCatalog.categories + 1
+		categoryIndex = categoryIndex % #ALL_CATEGORIES + 1
 		PageManager.refresh()
 	end)
 

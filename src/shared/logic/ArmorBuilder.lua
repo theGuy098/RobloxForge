@@ -5,6 +5,7 @@
 
 local ArmorData = require("../data/ArmorData")
 local ArmorLooks = require("../data/ArmorLooks")
+local ArmorTextures = require("../data/ArmorTextures")
 
 local ArmorBuilder = {}
 
@@ -77,6 +78,29 @@ local MATERIAL: { [string]: Enum.Material } = {
 }
 local DARK = Color3.fromRGB(32, 28, 34)
 
+-- Matière Roblox de la partie principale d'une armure en plaque, propre à son thème (sans image envoyée).
+local THEME_PLATE: { [string]: Enum.Material } = {
+	braise = Enum.Material.CorrodedMetal,
+	givre = Enum.Material.Ice,
+	foudre = Enum.Material.DiamondPlate,
+	ombre = Enum.Material.Slate,
+	lumiere = Enum.Material.Marble,
+	sang = Enum.Material.Granite,
+	vent = Enum.Material.Metal,
+	nature = Enum.Material.Basalt,
+	pierre = Enum.Material.Rock,
+	acier = Enum.Material.Metal,
+	arcane = Enum.Material.Glacier,
+	venin = Enum.Material.Pebble,
+}
+local TEXTURE_FACES = {
+	Enum.NormalId.Front,
+	Enum.NormalId.Back,
+	Enum.NormalId.Left,
+	Enum.NormalId.Right,
+	Enum.NormalId.Top,
+}
+
 -- Couleur de chaque rôle (main, trim, glow, dark) pour une pièce.
 local function colors(material: string, theme: string): { [string]: Color3 }
 	local palette = PALETTE[theme] or PALETTE.acier
@@ -107,7 +131,9 @@ local function partFor(
 	spec: any,
 	bone: BasePart,
 	material: string,
-	palette: { [string]: Color3 }
+	palette: { [string]: Color3 },
+	theme: string,
+	texture: string?
 ): BasePart
 	local reference = basis(bone)
 	local size = Vector3.new(
@@ -132,7 +158,20 @@ local function partFor(
 		then Enum.Material.Neon
 		elseif spec.col == "gold" or spec.col == "metal" then Enum.Material.Metal
 		elseif spec.col == "cloth" then Enum.Material.Fabric
+		elseif material == "plaque" and spec.col == "main" then THEME_PLATE[theme]
+			or MATERIAL[material]
 		else MATERIAL[material]
+	-- Image propre à la pièce (une fois envoyée sur Roblox) sur la matière principale.
+	if texture and spec.col == "main" and not spec.glow and spec.shape ~= "ball" then
+		for _, face in TEXTURE_FACES do
+			local decal = Instance.new("Texture")
+			decal.Texture = texture
+			decal.Face = face
+			decal.StudsPerTileU = 3
+			decal.StudsPerTileV = 3
+			decal.Parent = part
+		end
+	end
 	part.CanCollide = false
 	part.CanQuery = false
 	part.CanTouch = false
@@ -177,7 +216,8 @@ function ArmorBuilder.attach(character: Model, pieceId: string): Folder?
 	for _, spec in looks do
 		local bone = character:FindFirstChild(spec.bone)
 		if bone and bone:IsA("BasePart") then
-			partFor(spec, bone, piece.material, palette).Parent = folder
+			partFor(spec, bone, piece.material, palette, piece.theme, ArmorTextures.ids[pieceId]).Parent =
+				folder
 		end
 	end
 	for _, part in folder:GetChildren() do

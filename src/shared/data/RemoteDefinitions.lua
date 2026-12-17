@@ -127,6 +127,12 @@ function RemoteDefinitions.build(
 			rate = { capacity = 5, refill = 2 },
 		},
 		{
+			name = "LootReceived",
+			kind = "serverEvent",
+			args = {},
+			rate = { capacity = 1, refill = 1 },
+		},
+		{
 			name = "CraftingChanged",
 			kind = "serverEvent",
 			args = {},
