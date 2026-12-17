@@ -18,6 +18,7 @@ local VfxIndicator = require(script.Parent.VfxIndicator)
 local VfxMotifs = require(script.Parent.VfxMotifs)
 local VfxPlayer = require(script.Parent.VfxPlayer)
 local Performer = require(script.Parent.combat.Performer)
+local FxDirector = require(script.Parent.combat.FxDirector)
 
 local AURA_REFRESH = 1
 local AURA_ATTRIBUTES = { "WeaponCategory", "WeaponRarity", "ArmorType", "ArmorRarity" }
@@ -166,6 +167,37 @@ local function color3(value: { number }): Color3
 	return Color3.fromRGB(value[1], value[2], value[3])
 end
 
+-- Mise en scène « vidéo » de la famille du motif (data/combat/fx/classes.lua), aux couleurs de la classe.
+-- Clés : la famille, ou « famille_big » pour les compétences lourdes et les ultimes.
+local function classFx(motif: any, context: VfxPlayer.Context, target: Vector3?, phase: string)
+	local caster = context.caster
+	local character = caster and caster.Parent
+	if not character or not character:IsA("Model") or not motif.family then
+		return
+	end
+	local primary = color3(motif.color)
+	local secondary = color3(motif.color2)
+	local look: any = {
+		primary = primary,
+		secondary = secondary,
+		glow = secondary:Lerp(Color3.new(1, 1, 1), 0.5),
+		trail = "",
+		arc = "",
+		impact = "",
+		scale = 1,
+	}
+	local key = if motif.big then motif.family .. "_big" else motif.family
+	FxDirector.fire({
+		category = "classes",
+		theme = nil,
+		character = character,
+		own = character == Players.LocalPlayer.Character,
+		look = look,
+		target = target,
+		tip = nil,
+	}, key, phase)
+end
+
 local function stage(
 	motif: any,
 	area: VfxZone.Zone,
@@ -174,6 +206,7 @@ local function stage(
 	target: Vector3,
 	tempo: number
 )
+	classFx(motif, context, target, "impact")
 	-- Son sur mesure de la mise en scène (silencieux tant que l'asset n'est pas envoyé à Roblox).
 	if motif.weight then
 		SfxController.custom(`cls.{motif.family}.{motif.weight}`, target, false, 0.9)
@@ -223,6 +256,7 @@ local function playSkill(effect: any, def: any, context: VfxPlayer.Context)
 		end
 	)
 	SfxController.custom(`cls.{motif.family}.cast`, context.casterPosition, false, 0.7)
+	classFx(motif, context, context.casterPosition, "cast")
 	local character = context.caster and context.caster.Parent
 	if character and character:IsA("Model") then
 		Performer.pose(character, def.animation.pose, windup)

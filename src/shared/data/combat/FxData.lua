@@ -18,6 +18,8 @@ local modules: { [string]: any } = {
 	batons_givre = require("./fx/batons_givre"),
 	batons_lumiere = require("./fx/batons_lumiere"),
 	batons_damnes = require("./fx/batons_damnes"),
+	-- Compétences de classe : clés = familles de motif (VfxMotifs), pas des catégories d'armes.
+	classes = require("./fx/classes"),
 }
 
 local slotModules: { [string]: any } = {
@@ -38,7 +40,7 @@ local slotModules: { [string]: any } = {
 -- Signature de chaque touche (R, F, G) : clés "slot_r", "slot_f", "slot_g", phases cast (ouverture)
 -- et impact (finale), jouées autour de la chaîne de briques (fx/slots/<catégorie>.lua).
 for category, set in modules do
-	for key, move in slotModules[category] do
+	for key, move in slotModules[category] or {} do
 		set[key] = move
 	end
 end

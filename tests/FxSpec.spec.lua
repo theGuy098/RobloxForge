@@ -194,6 +194,78 @@ return function()
 		end)
 	end)
 
+	describe("FxData : compétences de classe", function()
+		local set = FxData.get("classes")
+		local SkillVfx = Loader.load("data", "SkillVfx")
+		local families = {}
+		for _, skill in SkillVfx do
+			if skill.motif then
+				families[skill.motif.family] = true
+			end
+		end
+
+		it("couvre chaque famille de motif, normale et lourde, en cast et impact", function()
+			for family in families do
+				for _, key in { family, family .. "_big" } do
+					local move = set[key]
+					if not move then
+						error(`classes : mise en scène manquante pour « {key} »`)
+					end
+					local heavy = string.sub(key, -4) == "_big"
+					local needs = { cast = if heavy then 5 else 4, impact = if heavy then 9 else 7 }
+					for phase, minimum in needs do
+						local entry = move[phase]
+						if not entry then
+							error(`classes.{key} : phase « {phase} » manquante`)
+						end
+						local errors = FxSpec.checkPhase(entry)
+						if #errors > 0 then
+							error(`classes.{key}.{phase} : {errors[1]}`)
+						end
+						if #entry.layers < minimum then
+							error(
+								`classes.{key}.{phase} : {#entry.layers} couches, il en faut {minimum}`
+							)
+						end
+						local screens, white, tinted = 0, false, false
+						for _, layer in entry.layers do
+							if SCREEN[layer.fx] then
+								screens += 1
+							end
+							if layer.c == "white" or layer.c2 == "white" or layer.fx == "flash" then
+								white = true
+							end
+							if
+								layer.c == "primary"
+								or layer.c == "secondary"
+								or layer.c == "dark"
+							then
+								tinted = true
+							end
+						end
+						if screens > 3 then
+							error(`classes.{key}.{phase} : {screens} effets d'écran (max 3)`)
+						end
+						if phase == "impact" and not (white and tinted) then
+							error(`classes.{key}.{phase} : il faut un cœur blanc ET une teinte`)
+						end
+					end
+				end
+			end
+		end)
+
+		it("n'a pas deux familles identiques", function()
+			local seen = {}
+			for key, move in set do
+				local text = signature(move.impact) .. signature(move.cast)
+				if seen[text] then
+					error(`classes : {key} est identique à {seen[text]}`)
+				end
+				seen[text] = key
+			end
+		end)
+	end)
+
 	describe("SfxCustom", function()
 		it("a un catalogue par coup et par élément", function()
 			expect(SfxCustom.catalog["epees.m1_1.swing"]).to.be.ok()
