@@ -25,19 +25,19 @@
    "fichier": "phare_trapu_40.glb",
    "lod_fichier": "phare_trapu_40_LOD1.glb",
    "triangles": {
-    "total": 9036,
+    "total": 9636,
     "Stone": 2332,
     "Wall": 892,
     "Accent": 480,
     "Trim": 3400,
     "Glow": 756,
-    "Roof": 1176
+    "Roof": 1776
    },
    "triangles_lod1": {
-    "total": 2542,
+    "total": 2722,
     "Accent": 128,
     "Glow": 226,
-    "Roof": 352,
+    "Roof": 532,
     "Stone": 630,
     "Trim": 939,
     "Wall": 267
@@ -82,7 +82,7 @@
    "biomes": [
     "cote_rocheuse"
    ],
-   "notes": "Phare rond trapu, pierre et chaux, toit d'ardoise. [mode rapide]"
+   "notes": "Phare rond trapu, pierre et chaux, toit d'ardoise."
   },
   {
    "nom": "phare_tour_80",
@@ -90,27 +90,27 @@
    "fichier": "phare_tour_80.glb",
    "lod_fichier": "phare_tour_80_LOD1.glb",
    "triangles": {
-    "total": 14176,
+    "total": 14848,
     "Stone": 1456,
     "Wall": 2728,
     "Accent": 3100,
     "Trim": 4768,
     "Glow": 852,
-    "Roof": 1272
+    "Roof": 1944
    },
    "triangles_lod1": {
-    "total": 4086,
+    "total": 4287,
     "Accent": 925,
     "Glow": 254,
-    "Roof": 381,
-    "Stone": 364,
-    "Trim": 1344,
+    "Roof": 583,
+    "Stone": 362,
+    "Trim": 1345,
     "Wall": 818
    },
    "taille": [
-    32.2,
-    37.0,
-    77.7
+    31.0,
+    36.3,
+    77.6
    ],
    "couleurs_defaut": {
     "Stone": [
@@ -148,7 +148,7 @@
     "cote_rocheuse",
     "falaises_calcaires"
    ],
-   "notes": "Tour octogonale a bandes rouges. [mode rapide]"
+   "notes": "Tour octogonale a bandes rouges."
   },
   {
    "nom": "phare_fer_120",
@@ -156,19 +156,19 @@
    "fichier": "phare_fer_120.glb",
    "lod_fichier": "phare_fer_120_LOD1.glb",
    "triangles": {
-    "total": 13512,
+    "total": 13872,
     "Stone": 480,
     "Wall": 2348,
     "Accent": 308,
     "Trim": 8552,
     "Glow": 744,
-    "Roof": 1080
+    "Roof": 1440
    },
    "triangles_lod1": {
-    "total": 3745,
+    "total": 3853,
     "Accent": 89,
     "Glow": 223,
-    "Roof": 324,
+    "Roof": 432,
     "Stone": 118,
     "Trim": 2287,
     "Wall": 704
@@ -214,7 +214,7 @@
     "cote_rocheuse",
     "fjords"
    ],
-   "notes": "Phare de fer ajoure. [mode rapide]"
+   "notes": "Phare de fer ajoure."
   },
   {
    "nom": "epave_barque_14",
@@ -222,23 +222,23 @@
    "fichier": "epave_barque_14.glb",
    "lod_fichier": "epave_barque_14_LOD1.glb",
    "triangles": {
-    "total": 4420,
-    "Wood": 1512,
-    "Trim": 1604,
+    "total": 5408,
+    "Wood": 2698,
+    "Trim": 1832,
     "Sand": 648,
-    "Moss": 656
+    "Moss": 230
    },
    "triangles_lod1": {
-    "total": 1306,
-    "Moss": 196,
-    "Sand": 194,
-    "Trim": 480,
-    "Wood": 436
+    "total": 1585,
+    "Moss": 69,
+    "Sand": 193,
+    "Trim": 547,
+    "Wood": 776
    },
    "taille": [
-    19.2,
-    16.0,
-    7.2
+    15.0,
+    12.0,
+    6.1
    ],
    "couleurs_defaut": {
     "Wood": [
@@ -266,7 +266,7 @@
     "cote_rocheuse",
     "plages_dunes_cotieres"
    ],
-   "notes": "Petite epave de barque. [mode rapide]"
+   "notes": "Petite epave de barque."
   },
   {
    "nom": "epave_sloop_30",
@@ -274,25 +274,25 @@
    "fichier": "epave_sloop_30.glb",
    "lod_fichier": "epave_sloop_30_LOD1.glb",
    "triangles": {
-    "total": 6736,
-    "Wood": 3172,
-    "Trim": 2286,
-    "Accent": 344,
+    "total": 7516,
+    "Wood": 3592,
+    "Trim": 2510,
+    "Accent": 316,
     "Sand": 648,
-    "Moss": 286
+    "Moss": 450
    },
    "triangles_lod1": {
-    "total": 1948,
-    "Accent": 103,
-    "Moss": 85,
+    "total": 2185,
+    "Accent": 94,
+    "Moss": 135,
     "Sand": 194,
-    "Trim": 679,
-    "Wood": 887
+    "Trim": 753,
+    "Wood": 1009
    },
    "taille": [
     37.0,
-    17.6,
-    17.4
+    21.7,
+    17.6
    ],
    "couleurs_defaut": {
     "Wood": [
@@ -325,7 +325,7 @@
     "cote_rocheuse",
     "plages_dunes_cotieres"
    ],
-   "notes": "Epave de sloop, mat brise. [mode rapide]"
+   "notes": "Epave de sloop, mat brise."
   },
   {
    "nom": "epave_galion_60",
@@ -333,24 +333,24 @@
    "fichier": "epave_galion_60.glb",
    "lod_fichier": "epave_galion_60_LOD1.glb",
    "triangles": {
-    "total": 13107,
-    "Wood": 6233,
-    "Trim": 5392,
-    "Accent": 320,
+    "total": 14585,
+    "Wood": 7353,
+    "Trim": 5656,
+    "Accent": 316,
     "Sand": 648,
-    "Moss": 514
+    "Moss": 612
    },
    "triangles_lod1": {
-    "total": 3707,
-    "Accent": 96,
-    "Moss": 154,
+    "total": 4132,
+    "Accent": 94,
+    "Moss": 183,
     "Sand": 194,
-    "Trim": 1559,
-    "Wood": 1704
+    "Trim": 1634,
+    "Wood": 2027
    },
    "taille": [
     72.1,
-    27.7,
+    38.6,
     28.2
    ],
    "couleurs_defaut": {
@@ -384,7 +384,7 @@
     "recifs",
     "cote_rocheuse"
    ],
-   "notes": "Epave de galion. [mode rapide]"
+   "notes": "Epave de galion."
   },
   {
    "nom": "epave_vaisseau_100",
@@ -392,25 +392,25 @@
    "fichier": "epave_vaisseau_100.glb",
    "lod_fichier": "epave_vaisseau_100_LOD1.glb",
    "triangles": {
-    "total": 18643,
-    "Wood": 7307,
-    "Trim": 6998,
-    "Accent": 1080,
+    "total": 19727,
+    "Wood": 9187,
+    "Trim": 8084,
+    "Accent": 1092,
     "Sand": 648,
-    "Moss": 2610
+    "Moss": 716
    },
    "triangles_lod1": {
-    "total": 5274,
-    "Accent": 324,
-    "Moss": 783,
-    "Sand": 193,
-    "Trim": 2092,
-    "Wood": 1882
+    "total": 5561,
+    "Accent": 327,
+    "Moss": 214,
+    "Sand": 194,
+    "Trim": 2403,
+    "Wood": 2423
    },
    "taille": [
-    127.5,
-    68.3,
-    49.1
+    119.4,
+    41.3,
+    51.4
    ],
    "couleurs_defaut": {
     "Wood": [
@@ -443,7 +443,7 @@
     "recifs",
     "plages_dunes_cotieres"
    ],
-   "notes": "Epave de vaisseau de ligne. [mode rapide]"
+   "notes": "Epave de vaisseau de ligne."
   },
   {
    "nom": "ponton_droit_16",
@@ -451,19 +451,21 @@
    "fichier": "ponton_droit_16.glb",
    "lod_fichier": "ponton_droit_16_LOD1.glb",
    "triangles": {
-    "total": 5172,
+    "total": 5556,
     "Wood": 2180,
     "Trim": 2980,
+    "Moss": 384,
     "Glow": 12
    },
    "triangles_lod1": {
-    "total": 1462,
+    "total": 1577,
     "Glow": 1,
+    "Moss": 115,
     "Trim": 893,
     "Wood": 568
    },
    "taille": [
-    16.0,
+    16.2,
     5.8,
     7.4
    ],
@@ -478,6 +480,11 @@
      60,
      66
     ],
+    "Moss": [
+     82,
+     120,
+     58
+    ],
     "Glow": [
      255,
      212,
@@ -490,7 +497,7 @@
     "lacs_altitude",
     "marais_tempere"
    ],
-   "notes": "Module de ponton droit 16 x 5, pilotis, cordages, tonneaux, filet, lanterne. [mode rapide]"
+   "notes": "Module de ponton droit 16 x 5, pilotis, cordages, tonneaux, filet, lanterne."
   },
   {
    "nom": "ponton_angle_12",
@@ -498,16 +505,18 @@
    "fichier": "ponton_angle_12.glb",
    "lod_fichier": "ponton_angle_12_LOD1.glb",
    "triangles": {
-    "total": 6540,
+    "total": 7116,
     "Wood": 2996,
     "Trim": 3532,
+    "Moss": 576,
     "Glow": 12
    },
    "triangles_lod1": {
-    "total": 1830,
+    "total": 2001,
     "Glow": 1,
+    "Moss": 172,
     "Trim": 1058,
-    "Wood": 771
+    "Wood": 770
    },
    "taille": [
     12.3,
@@ -525,6 +534,11 @@
      60,
      66
     ],
+    "Moss": [
+     82,
+     120,
+     58
+    ],
     "Glow": [
      255,
      212,
@@ -536,7 +550,7 @@
     "vallee_fluviale",
     "lacs_altitude"
    ],
-   "notes": "Module de ponton en angle droit. [mode rapide]"
+   "notes": "Module de ponton en angle droit."
   },
   {
    "nom": "ponton_embarcadere_24",
@@ -544,14 +558,16 @@
    "fichier": "ponton_embarcadere_24.glb",
    "lod_fichier": "ponton_embarcadere_24_LOD1.glb",
    "triangles": {
-    "total": 11944,
+    "total": 13096,
     "Wood": 5948,
     "Trim": 5984,
+    "Moss": 1152,
     "Glow": 12
    },
    "triangles_lod1": {
-    "total": 3449,
+    "total": 3794,
     "Glow": 1,
+    "Moss": 345,
     "Trim": 1794,
     "Wood": 1654
    },
@@ -571,6 +587,11 @@
      60,
      66
     ],
+    "Moss": [
+     82,
+     120,
+     58
+    ],
     "Glow": [
      255,
      212,
@@ -582,7 +603,7 @@
     "fjords",
     "plages_dunes_cotieres"
    ],
-   "notes": "Embarcadere en T avec bittes et lanterne. [mode rapide]"
+   "notes": "Embarcadere en T avec bittes et lanterne."
   },
   {
    "nom": "pilotis_groupe",
@@ -643,7 +664,7 @@
     "marais_tempere",
     "recifs"
    ],
-   "notes": "Groupe de pilotis, balanes, entretoises, filet. [mode rapide]"
+   "notes": "Groupe de pilotis, balanes, entretoises, filet."
   },
   {
    "nom": "cabane_pecheur_pilotis",
@@ -651,19 +672,19 @@
    "fichier": "cabane_pecheur_pilotis.glb",
    "lod_fichier": "cabane_pecheur_pilotis_LOD1.glb",
    "triangles": {
-    "total": 9492,
+    "total": 10596,
     "Wood": 3504,
     "Trim": 3904,
     "Wall": 460,
-    "Roof": 1368,
+    "Roof": 2472,
     "Accent": 208,
     "Glow": 48
    },
    "triangles_lod1": {
-    "total": 2702,
+    "total": 3033,
     "Accent": 62,
     "Glow": 13,
-    "Roof": 410,
+    "Roof": 741,
     "Trim": 1156,
     "Wall": 121,
     "Wood": 940
@@ -711,7 +732,7 @@
     "lacs_altitude",
     "fjords"
    ],
-   "notes": "Cabane de pecheur sur pilotis, bardeaux, filets, poissons secs. [mode rapide]"
+   "notes": "Cabane de pecheur sur pilotis, bardeaux, filets, poissons secs."
   },
   {
    "nom": "cabane_marais_pilotis",
@@ -719,26 +740,26 @@
    "fichier": "cabane_marais_pilotis.glb",
    "lod_fichier": "cabane_marais_pilotis_LOD1.glb",
    "triangles": {
-    "total": 10536,
+    "total": 11928,
     "Wood": 3420,
     "Trim": 3664,
     "Wall": 412,
-    "Roof": 2784,
+    "Roof": 4176,
     "Accent": 208,
     "Glow": 48
    },
    "triangles_lod1": {
-    "total": 3023,
+    "total": 3440,
     "Accent": 62,
     "Glow": 13,
-    "Roof": 835,
-    "Trim": 1082,
+    "Roof": 1252,
+    "Trim": 1083,
     "Wall": 105,
-    "Wood": 926
+    "Wood": 925
    },
    "taille": [
     20.4,
-    26.7,
+    26.8,
     16.0
    ],
    "couleurs_defaut": {
@@ -777,7 +798,7 @@
     "marais_tempere",
     "mangrove"
    ],
-   "notes": "Cabane de marais, toit de chaume epais, pilotis de travers. [mode rapide]"
+   "notes": "Cabane de marais, toit de chaume epais, pilotis de travers."
   },
   {
    "nom": "barque_pecheur_12",
@@ -837,7 +858,7 @@
     "plages_dunes_cotieres",
     "vallee_fluviale"
    ],
-   "notes": "Barque de peche a clin tiree sur la plage : bancs, avirons, nasse, lanterne. [mode rapide]"
+   "notes": "Barque de peche a clin tiree sur la plage : bancs, avirons, nasse, lanterne."
   },
   {
    "nom": "canoe_8",
@@ -891,7 +912,7 @@
     "marais_tempere",
     "mangrove"
    ],
-   "notes": "Canoe sur tasseaux avec pagaies. [mode rapide]"
+   "notes": "Canoe sur tasseaux avec pagaies."
   },
   {
    "nom": "ancre_12",
@@ -951,7 +972,7 @@
     "plages_dunes_cotieres",
     "recifs"
    ],
-   "notes": "Grande ancre a jas de bois plantee dans le sable, chaine et cordage. [mode rapide]"
+   "notes": "Grande ancre a jas de bois plantee dans le sable, chaine et cordage."
   },
   {
    "nom": "bouee_cloche_15",
@@ -1018,7 +1039,7 @@
     "recifs",
     "plages_dunes_cotieres"
    ],
-   "notes": "Bouee a cloche et feu sur sa tour d'acier. [mode rapide]"
+   "notes": "Bouee a cloche et feu sur sa tour d'acier."
   },
   {
    "nom": "bouees_flotteurs",
@@ -1071,7 +1092,7 @@
     "plages_dunes_cotieres",
     "archipel_tropical"
    ],
-   "notes": "Tas de flotteurs et filet echoues. [mode rapide]"
+   "notes": "Tas de flotteurs et filet echoues."
   },
   {
    "nom": "tonneaux_port",
@@ -1117,7 +1138,7 @@
     "plages_dunes_cotieres",
     "vallee_fluviale"
    ],
-   "notes": "Palette de tonneaux de port, debout, couches et empiles. [mode rapide]"
+   "notes": "Palette de tonneaux de port, debout, couches et empiles."
   },
   {
    "nom": "caisses_port",
@@ -1170,7 +1191,7 @@
     "plages_dunes_cotieres",
     "vallee_fluviale"
    ],
-   "notes": "Caisses, sacs, bache et cordages sur palette. [mode rapide]"
+   "notes": "Caisses, sacs, bache et cordages sur palette."
   }
  ]
 }

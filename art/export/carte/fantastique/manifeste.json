@@ -18,27 +18,27 @@
    "fichier": "champi_lamelles_geant.glb",
    "lod_fichier": "champi_lamelles_geant_LOD1.glb",
    "triangles": {
-    "total": 5377,
-    "Trunk": 1059,
-    "Moss": 320,
-    "Foliage_A": 1882,
-    "Foliage_B": 1400,
-    "Accent": 372,
-    "Glow": 344
+    "total": 11840,
+    "Trunk": 2080,
+    "Moss": 560,
+    "Foliage_A": 4520,
+    "Foliage_B": 3520,
+    "Accent": 600,
+    "Glow": 560
    },
    "triangles_lod1": {
-    "total": 1569,
-    "Accent": 111,
-    "Foliage_A": 564,
-    "Foliage_B": 420,
-    "Glow": 62,
-    "Moss": 96,
-    "Trunk": 316
+    "total": 3486,
+    "Accent": 180,
+    "Foliage_A": 1356,
+    "Foliage_B": 1055,
+    "Glow": 103,
+    "Moss": 168,
+    "Trunk": 624
    },
    "taille": [
-    98.3,
-    84.1,
-    106.9
+    97.6,
+    95.8,
+    108.6
    ],
    "couleurs_defaut": {
     "Trunk": [
@@ -76,34 +76,34 @@
     "foret_champignons",
     "bois_feerique"
    ],
-   "notes": "Champignon geant 90 studs a chapeau a lamelles, jupe au pied, ecailles (Accent), spores Glow violettes. [mode rapide]"
+   "notes": "Champignon geant 90 studs a chapeau a lamelles, jupe au pied, ecailles (Accent), spores Glow violettes."
   },
   {
    "nom": "champi_pois_geant",
    "fichier": "champi_pois_geant.glb",
    "lod_fichier": "champi_pois_geant_LOD1.glb",
    "triangles": {
-    "total": 4243,
-    "Trunk": 776,
-    "Moss": 320,
-    "Foliage_A": 1230,
-    "Foliage_B": 1221,
-    "Accent": 400,
-    "Glow": 296
+    "total": 9426,
+    "Trunk": 1566,
+    "Moss": 480,
+    "Foliage_A": 3200,
+    "Foliage_B": 3060,
+    "Accent": 640,
+    "Glow": 480
    },
    "triangles_lod1": {
-    "total": 1237,
-    "Accent": 120,
-    "Foliage_A": 369,
-    "Foliage_B": 366,
-    "Glow": 54,
-    "Moss": 96,
-    "Trunk": 232
+    "total": 2769,
+    "Accent": 192,
+    "Foliage_A": 959,
+    "Foliage_B": 918,
+    "Glow": 88,
+    "Moss": 144,
+    "Trunk": 468
    },
    "taille": [
-    73.5,
-    66.5,
-    81.9
+    72.5,
+    75.8,
+    84.7
    ],
    "couleurs_defaut": {
     "Trunk": [
@@ -141,34 +141,34 @@
     "foret_champignons",
     "bois_feerique"
    ],
-   "notes": "Champignon geant 70 studs a chapeau a pois (Accent), pied ecailleux, lamelles, spores Glow. [mode rapide]"
+   "notes": "Champignon geant 70 studs a chapeau a pois (Accent), pied ecailleux, lamelles, spores Glow."
   },
   {
    "nom": "champi_parasol_geant",
    "fichier": "champi_parasol_geant.glb",
    "lod_fichier": "champi_parasol_geant_LOD1.glb",
    "triangles": {
-    "total": 5422,
-    "Trunk": 986,
-    "Moss": 240,
-    "Foliage_A": 2168,
-    "Foliage_B": 1400,
-    "Accent": 284,
-    "Glow": 344
+    "total": 12766,
+    "Trunk": 1968,
+    "Moss": 400,
+    "Foliage_A": 5864,
+    "Foliage_B": 3520,
+    "Accent": 454,
+    "Glow": 560
    },
    "triangles_lod1": {
-    "total": 1582,
-    "Accent": 85,
-    "Foliage_A": 649,
-    "Foliage_B": 420,
-    "Glow": 62,
-    "Moss": 72,
-    "Trunk": 294
+    "total": 3764,
+    "Accent": 136,
+    "Foliage_A": 1759,
+    "Foliage_B": 1056,
+    "Glow": 103,
+    "Moss": 120,
+    "Trunk": 590
    },
    "taille": [
-    119.0,
-    122.6,
-    177.3
+    115.8,
+    126.4,
+    174.4
    ],
    "couleurs_defaut": {
     "Trunk": [
@@ -206,32 +206,32 @@
     "foret_champignons",
     "bois_feerique"
    ],
-   "notes": "Champignon geant 150 studs en parasol : pied tres haut et fin, jupe, chapeau plat a umbo et rayons (Accent). [mode rapide]"
+   "notes": "Champignon geant 150 studs en parasol : pied tres haut et fin, jupe, chapeau plat a umbo et rayons (Accent)."
   },
   {
    "nom": "champi_cloche_geant",
    "fichier": "champi_cloche_geant.glb",
    "lod_fichier": "champi_cloche_geant_LOD1.glb",
    "triangles": {
-    "total": 4106,
-    "Trunk": 545,
-    "Moss": 320,
-    "Foliage_A": 1090,
-    "Foliage_B": 1295,
-    "Glow": 856
+    "total": 8728,
+    "Trunk": 1128,
+    "Moss": 480,
+    "Foliage_A": 2456,
+    "Foliage_B": 3304,
+    "Glow": 1360
    },
    "triangles_lod1": {
-    "total": 1191,
-    "Foliage_A": 327,
-    "Foliage_B": 387,
-    "Glow": 218,
-    "Moss": 96,
-    "Trunk": 163
+    "total": 2552,
+    "Foliage_A": 736,
+    "Foliage_B": 990,
+    "Glow": 344,
+    "Moss": 144,
+    "Trunk": 338
    },
    "taille": [
-    38.3,
-    39.6,
-    70.0
+    38.5,
+    40.8,
+    69.7
    ],
    "couleurs_defaut": {
     "Trunk": [
@@ -264,34 +264,34 @@
     "foret_champignons",
     "bois_feerique"
    ],
-   "notes": "Champignon geant 60 studs en cloche creuse cannelee, lamelles internes, gouttes de spores Glow sous le bord. [mode rapide]"
+   "notes": "Champignon geant 60 studs en cloche creuse cannelee, lamelles internes, gouttes de spores Glow sous le bord."
   },
   {
    "nom": "champi_grappe_geante",
    "fichier": "champi_grappe_geante.glb",
    "lod_fichier": "champi_grappe_geante_LOD1.glb",
    "triangles": {
-    "total": 9980,
-    "Trunk": 2998,
-    "Moss": 1280,
-    "Foliage_A": 1664,
-    "Foliage_B": 2906,
-    "Accent": 444,
-    "Glow": 688
+    "total": 16658,
+    "Trunk": 3658,
+    "Moss": 1360,
+    "Foliage_A": 4704,
+    "Foliage_B": 5448,
+    "Accent": 688,
+    "Glow": 800
    },
    "triangles_lod1": {
-    "total": 2910,
-    "Accent": 133,
-    "Foliage_A": 499,
-    "Foliage_B": 870,
-    "Glow": 126,
-    "Moss": 384,
-    "Trunk": 898
+    "total": 4900,
+    "Accent": 206,
+    "Foliage_A": 1410,
+    "Foliage_B": 1633,
+    "Glow": 147,
+    "Moss": 408,
+    "Trunk": 1096
    },
    "taille": [
-    71.6,
-    65.4,
-    110.1
+    73.5,
+    69.3,
+    112.7
    ],
    "couleurs_defaut": {
     "Trunk": [
@@ -328,7 +328,522 @@
    "biomes": [
     "foret_champignons"
    ],
-   "notes": "Grappe geante de 9 champignons (100 a 26 studs) sur un tapis de mousse et de racines, pois et ecailles. [mode rapide]"
+   "notes": "Grappe geante de 9 champignons (100 a 26 studs) sur un tapis de mousse et de racines, pois et ecailles."
+  },
+  {
+   "nom": "champi_petit_amas",
+   "fichier": "champi_petit_amas.glb",
+   "lod_fichier": "champi_petit_amas_LOD1.glb",
+   "triangles": {
+    "total": 15342,
+    "Trunk": 2912,
+    "Foliage_A": 5944,
+    "Foliage_B": 5292,
+    "Accent": 320,
+    "Glow": 64,
+    "Moss": 810
+   },
+   "triangles_lod1": {
+    "total": 4589,
+    "Accent": 96,
+    "Foliage_A": 1782,
+    "Foliage_B": 1586,
+    "Glow": 11,
+    "Moss": 242,
+    "Trunk": 872
+   },
+   "taille": [
+    13.4,
+    13.5,
+    12.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     236,
+     222,
+     198
+    ],
+    "Foliage_A": [
+     226,
+     196,
+     170
+    ],
+    "Foliage_B": [
+     176,
+     96,
+     66
+    ],
+    "Accent": [
+     250,
+     236,
+     214
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique"
+   ],
+   "notes": "Amas de 7 petits champignons (3 a 11 studs) avec mousse et brins d'herbe."
+  },
+  {
+   "nom": "champi_petit_ombrelle",
+   "fichier": "champi_petit_ombrelle.glb",
+   "lod_fichier": "champi_petit_ombrelle_LOD1.glb",
+   "triangles": {
+    "total": 15842,
+    "Trunk": 3440,
+    "Foliage_A": 7168,
+    "Foliage_B": 4216,
+    "Accent": 256,
+    "Glow": 80,
+    "Moss": 682
+   },
+   "triangles_lod1": {
+    "total": 4741,
+    "Accent": 76,
+    "Foliage_A": 2150,
+    "Foliage_B": 1264,
+    "Glow": 15,
+    "Moss": 204,
+    "Trunk": 1032
+   },
+   "taille": [
+    18.0,
+    15.0,
+    16.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     236,
+     224,
+     204
+    ],
+    "Foliage_A": [
+     244,
+     230,
+     210
+    ],
+    "Foliage_B": [
+     206,
+     176,
+     138
+    ],
+    "Accent": [
+     122,
+     84,
+     68
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique"
+   ],
+   "notes": "Quatre coulemelles : pieds fins annelés, chapeaux plats a umbo, lamelles (6 a 15 studs)."
+  },
+  {
+   "nom": "mycelium_reseau",
+   "fichier": "mycelium_reseau.glb",
+   "lod_fichier": "mycelium_reseau_LOD1.glb",
+   "triangles": {
+    "total": 16750,
+    "Trunk": 6742,
+    "Moss": 1460,
+    "Glow": 1048,
+    "Foliage_A": 3360,
+    "Foliage_B": 3990,
+    "Accent": 150
+   },
+   "triangles_lod1": {
+    "total": 4980,
+    "Accent": 45,
+    "Foliage_A": 1008,
+    "Foliage_B": 1196,
+    "Glow": 271,
+    "Moss": 438,
+    "Trunk": 2022
+   },
+   "taille": [
+    44.7,
+    43.2,
+    9.3
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     210,
+     196,
+     178
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ],
+    "Foliage_A": [
+     214,
+     190,
+     210
+    ],
+    "Foliage_B": [
+     150,
+     92,
+     150
+    ],
+    "Accent": [
+     240,
+     224,
+     236
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique",
+    "grottes_cristallines"
+   ],
+   "notes": "Dalle 44x44 : reseau de cordons mycéliens ramifies, noeuds bioluminescents Glow, petits champignons, coussins de mousse."
+  },
+  {
+   "nom": "champi_etagere",
+   "fichier": "champi_etagere.glb",
+   "lod_fichier": "champi_etagere_LOD1.glb",
+   "triangles": {
+    "total": 4956,
+    "Trunk": 1352,
+    "Foliage_B": 1372,
+    "Foliage_A": 1372,
+    "Accent": 196,
+    "Moss": 504,
+    "Glow": 160
+   },
+   "triangles_lod1": {
+    "total": 1464,
+    "Accent": 58,
+    "Foliage_A": 411,
+    "Foliage_B": 411,
+    "Glow": 30,
+    "Moss": 150,
+    "Trunk": 404
+   },
+   "taille": [
+    27.6,
+    26.7,
+    20.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     96,
+     74,
+     62
+    ],
+    "Foliage_B": [
+     176,
+     108,
+     62
+    ],
+    "Foliage_A": [
+     238,
+     220,
+     190
+    ],
+    "Accent": [
+     248,
+     238,
+     214
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ]
+   },
+   "biomes": [
+    "foret_champignons",
+    "bois_feerique",
+    "marais_tempere"
+   ],
+   "notes": "Souche de 17 studs couverte de polypores en etageres (dessus, pores, bord Accent), mousse et spores Glow."
+  },
+  {
+   "nom": "cercle_fees_champignons",
+   "fichier": "cercle_fees_champignons.glb",
+   "lod_fichier": "cercle_fees_champignons_LOD1.glb",
+   "triangles": {
+    "total": 16595,
+    "Trunk": 3136,
+    "Foliage_A": 4816,
+    "Foliage_B": 5827,
+    "Accent": 550,
+    "Glow": 432,
+    "Moss": 1834
+   },
+   "triangles_lod1": {
+    "total": 4924,
+    "Accent": 165,
+    "Foliage_A": 1444,
+    "Foliage_B": 1747,
+    "Glow": 78,
+    "Moss": 550,
+    "Trunk": 940
+   },
+   "taille": [
+    34.4,
+    33.3,
+    8.8
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     244,
+     234,
+     218
+    ],
+    "Foliage_A": [
+     246,
+     226,
+     214
+    ],
+    "Foliage_B": [
+     210,
+     70,
+     90
+    ],
+    "Accent": [
+     255,
+     248,
+     238
+    ],
+    "Glow": [
+     186,
+     112,
+     255
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ]
+   },
+   "biomes": [
+    "bois_feerique",
+    "foret_champignons"
+   ],
+   "notes": "Anneau de 22 champignons (2 a 10 studs) de 26 studs de diametre, herbe et spores Glow au-dessus du cercle."
+  },
+  {
+   "nom": "cercle_fees_pierres",
+   "fichier": "cercle_fees_pierres.glb",
+   "lod_fichier": "cercle_fees_pierres_LOD1.glb",
+   "triangles": {
+    "total": 10677,
+    "Rock": 222,
+    "RockB": 560,
+    "Glow": 850,
+    "Trunk": 1984,
+    "Accent": 6720,
+    "Moss": 341
+   },
+   "triangles_lod1": {
+    "total": 3162,
+    "Accent": 2016,
+    "Glow": 216,
+    "Moss": 102,
+    "Rock": 66,
+    "RockB": 168,
+    "Trunk": 594
+   },
+   "taille": [
+    27.6,
+    27.9,
+    13.7
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     122,
+     120,
+     116
+    ],
+    "RockB": [
+     92,
+     90,
+     90
+    ],
+    "Glow": [
+     150,
+     240,
+     200
+    ],
+    "Trunk": [
+     236,
+     226,
+     208
+    ],
+    "Accent": [
+     230,
+     110,
+     140
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ]
+   },
+   "biomes": [
+    "bois_feerique"
+   ],
+   "notes": "Cercle de 8 pierres dressees (8 a 13 studs, runes Glow), dalle centrale, cristaux Glow, petits champignons Accent."
+  },
+  {
+   "nom": "luciole_balise_a",
+   "fichier": "luciole_balise_a.glb",
+   "lod_fichier": "luciole_balise_a_LOD1.glb",
+   "triangles": {
+    "total": 3143,
+    "Rock": 320,
+    "RockB": 80,
+    "Moss": 211,
+    "Trunk": 1260,
+    "Foliage_B": 472,
+    "Glow": 800
+   },
+   "triangles_lod1": {
+    "total": 835,
+    "Foliage_B": 141,
+    "Glow": 181,
+    "Moss": 63,
+    "Rock": 96,
+    "RockB": 24,
+    "Trunk": 330
+   },
+   "taille": [
+    24.3,
+    26.6,
+    37.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     112,
+     108,
+     116
+    ],
+    "RockB": [
+     84,
+     80,
+     92
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Trunk": [
+     96,
+     130,
+     84
+    ],
+    "Foliage_B": [
+     88,
+     160,
+     96
+    ],
+    "Glow": [
+     255,
+     236,
+     130
+    ]
+   },
+   "biomes": [
+    "bois_feerique",
+    "foret_champignons"
+   ],
+   "notes": "Balise : tige de 30 studs portant un bulbe Glow dans une corolle, six lucioles en orbite et spores."
+  },
+  {
+   "nom": "luciole_balise_b",
+   "fichier": "luciole_balise_b.glb",
+   "lod_fichier": "luciole_balise_b_LOD1.glb",
+   "triangles": {
+    "total": 3449,
+    "Rock": 480,
+    "Moss": 235,
+    "Trunk": 1768,
+    "Glow": 930,
+    "Foliage_B": 36
+   },
+   "triangles_lod1": {
+    "total": 897,
+    "Foliage_B": 10,
+    "Glow": 215,
+    "Moss": 70,
+    "Rock": 144,
+    "Trunk": 458
+   },
+   "taille": [
+    21.6,
+    23.2,
+    31.5
+   ],
+   "couleurs_defaut": {
+    "Rock": [
+     118,
+     114,
+     112
+    ],
+    "Moss": [
+     78,
+     118,
+     80
+    ],
+    "Trunk": [
+     60,
+     50,
+     44
+    ],
+    "Glow": [
+     255,
+     214,
+     110
+    ],
+    "Foliage_B": [
+     126,
+     66,
+     132
+    ]
+   },
+   "biomes": [
+    "bois_feerique",
+    "foret_champignons",
+    "iles_flottantes"
+   ],
+   "notes": "Balise en essaim : cairn, chaine, noyau Glow a 25 studs, neuf lucioles en orbite et spirale de lueurs."
   }
  ]
 }

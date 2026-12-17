@@ -272,3 +272,7 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 
 ## Lieux à explorer (grottes, bosquets enchantés, forteresses, ruines)
 - `PoiData` / `PoiPlan` (placement déterministe par case de 1 400 studs, hors villes et routes, plus fréquent en montagne et sylve) / `PoiBuilder` (construction en Parts) / `PoiService` (apparition autour des joueurs, gardes d'élite, boss des forteresses, coffres 2 à 3 par lieu). Non vérifié dans Studio : rendu, collisions, performances.
+
+## Carte : modèles Blender terminés (reprise)
+- `fantastique.py` (bug de l'enveloppe convexe Blender 5.3 et 7e pièce corrigés : 13 modèles au lieu de 5), `archi_b.py` (aperçu corrigé, 77 modèles), aperçus produits pour fantastique, archi_b, côtes, mobilier, ruines, tropical. Lancer avec le contournement : importer `bpy` avant le script (`runpy`).
+- Ces GLB ne sont pas encore dans le jeu (import Roblox / upload par le créateur nécessaire) ; les lieux à explorer sont construits en Parts par `PoiBuilder`.
