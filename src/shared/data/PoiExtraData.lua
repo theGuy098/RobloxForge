@@ -1,0 +1,207 @@
+--!strict
+-- Points d'intérêt supplémentaires (données pures), en complément de PoiData sans le modifier.
+-- Chaque entrée a une zone RÉELLE : `region` est un identifiant de ContinentData.regions, et `zone`
+-- est un rectangle (minX, maxX, minZ, maxZ) centré sur le centre de cette région. Les identifiants
+-- ne doivent jamais reprendre ceux de PoiData.kinds (grotte, bosquet, forteresse, ruines).
+-- Placement : shared/logic/PoiExtra.lua (déterministe par graine). Coûts et récompenses : écus et
+-- matériaux réels de shared/data/MaterialData.lua.
+
+local PoiExtraData = {
+	-- Distance minimale entre deux points d'une même zone, en studs.
+	spacing = 160,
+	-- Types de points. guards : nombre de monstres d'élite qui gardent le point.
+	kinds = {
+		vestiges = { label = "Vestiges", guards = 2 },
+		camp = { label = "Camp de monstres", guards = 6 },
+		tour = { label = "Tour de guet", guards = 0 },
+		tresor = { label = "Trésor caché", guards = 1 },
+		enigme = { label = "Énigme", guards = 0 },
+		autel = { label = "Autel", guards = 0 },
+		source = { label = "Source de soin", guards = 0 },
+	},
+	-- reward : écus (ecus), matériau (material) et quantité (count). healPct : soin en pourcentage
+	-- des points de vie max, pour les sources uniquement.
+	list = {
+		{
+			id = "vestiges_rives",
+			kind = "vestiges",
+			region = "rives",
+			zone = { minX = -1200, maxX = 1200, minZ = 54800, maxZ = 57200 },
+			level = 5,
+			reward = { ecus = 60, material = "fil_lin", count = 3 },
+		},
+		{
+			id = "source_rives",
+			kind = "source",
+			region = "rives",
+			zone = { minX = -1200, maxX = 1200, minZ = 54800, maxZ = 57200 },
+			level = 5,
+			healPct = 40,
+			reward = { ecus = 10, material = "herbe_pale", count = 2 },
+		},
+		{
+			id = "camp_champs",
+			kind = "camp",
+			region = "champs_de_sel",
+			zone = { minX = -1200, maxX = 1200, minZ = 45800, maxZ = 48200 },
+			level = 9,
+			reward = { ecus = 120, material = "fer_brut", count = 4 },
+		},
+		{
+			id = "tour_champs",
+			kind = "tour",
+			region = "champs_de_sel",
+			zone = { minX = -1200, maxX = 1200, minZ = 45800, maxZ = 48200 },
+			level = 8,
+			reward = { ecus = 80, material = "cuir_gris", count = 2 },
+		},
+		{
+			id = "enigme_sylve",
+			kind = "enigme",
+			region = "sylve_grise",
+			zone = { minX = -1200, maxX = 1200, minZ = 34800, maxZ = 37200 },
+			level = 12,
+			reward = { ecus = 200, material = "cristal_givre", count = 1 },
+		},
+		{
+			id = "autel_sylve",
+			kind = "autel",
+			region = "sylve_grise",
+			zone = { minX = -1200, maxX = 1200, minZ = 34800, maxZ = 37200 },
+			level = 12,
+			reward = { ecus = 150, material = "braise_pure", count = 1 },
+		},
+		{
+			id = "tresor_sylve",
+			kind = "tresor",
+			region = "sylve_grise",
+			zone = { minX = -1200, maxX = 1200, minZ = 34800, maxZ = 37200 },
+			level = 11,
+			reward = { ecus = 260, material = "tissu_lin", count = 4 },
+		},
+		{
+			id = "camp_brume",
+			kind = "camp",
+			region = "brume_noire",
+			zone = { minX = 13800, maxX = 16200, minZ = 21800, maxZ = 24200 },
+			level = 16,
+			reward = { ecus = 350, material = "lingot_fer", count = 4 },
+		},
+		{
+			id = "vestiges_brume",
+			kind = "vestiges",
+			region = "brume_noire",
+			zone = { minX = 13800, maxX = 16200, minZ = 21800, maxZ = 24200 },
+			level = 15,
+			reward = { ecus = 280, material = "planche_cendre", count = 4 },
+		},
+		{
+			id = "source_brume",
+			kind = "source",
+			region = "brume_noire",
+			zone = { minX = 13800, maxX = 16200, minZ = 21800, maxZ = 24200 },
+			level = 15,
+			healPct = 35,
+			reward = { ecus = 40, material = "herbe_pale", count = 3 },
+		},
+		{
+			id = "tour_col",
+			kind = "tour",
+			region = "col_noir",
+			zone = { minX = -16200, maxX = -13800, minZ = 21800, maxZ = 24200 },
+			level = 18,
+			reward = { ecus = 420, material = "fer_brut", count = 6 },
+		},
+		{
+			id = "tresor_col",
+			kind = "tresor",
+			region = "col_noir",
+			zone = { minX = -16200, maxX = -13800, minZ = 21800, maxZ = 24200 },
+			level = 19,
+			reward = { ecus = 500, material = "braise_pure", count = 2 },
+		},
+		{
+			id = "autel_col",
+			kind = "autel",
+			region = "col_noir",
+			zone = { minX = -16200, maxX = -13800, minZ = 21800, maxZ = 24200 },
+			level = 20,
+			reward = { ecus = 450, material = "cristal_givre", count = 2 },
+		},
+		{
+			id = "vestiges_sable",
+			kind = "vestiges",
+			region = "sablerune",
+			zone = { minX = -37200, maxX = -34800, minZ = -7200, maxZ = -4800 },
+			level = 22,
+			reward = { ecus = 600, material = "cuir_tanne", count = 4 },
+		},
+		{
+			id = "enigme_sable",
+			kind = "enigme",
+			region = "sablerune",
+			zone = { minX = -37200, maxX = -34800, minZ = -7200, maxZ = -4800 },
+			level = 23,
+			reward = { ecus = 650, material = "braise_pure", count = 2 },
+		},
+		{
+			id = "camp_cendres",
+			kind = "camp",
+			region = "cendres_vives",
+			zone = { minX = 34800, maxX = 37200, minZ = -7200, maxZ = -4800 },
+			level = 26,
+			reward = { ecus = 800, material = "lingot_fer", count = 6 },
+		},
+		{
+			id = "source_cendres",
+			kind = "source",
+			region = "cendres_vives",
+			zone = { minX = 34800, maxX = 37200, minZ = -7200, maxZ = -4800 },
+			level = 25,
+			healPct = 30,
+			reward = { ecus = 80, material = "farine_cendre", count = 3 },
+		},
+		{
+			id = "tour_couronne",
+			kind = "tour",
+			region = "couronne_blanche",
+			zone = { minX = -1200, maxX = 1200, minZ = -36200, maxZ = -33800 },
+			level = 30,
+			reward = { ecus = 900, material = "cristal_givre", count = 3 },
+		},
+		{
+			id = "enigme_couronne",
+			kind = "enigme",
+			region = "couronne_blanche",
+			zone = { minX = -1200, maxX = 1200, minZ = -36200, maxZ = -33800 },
+			level = 31,
+			reward = { ecus = 1000, material = "braise_pure", count = 3 },
+		},
+		{
+			id = "tresor_couronne",
+			kind = "tresor",
+			region = "couronne_blanche",
+			zone = { minX = -1200, maxX = 1200, minZ = -36200, maxZ = -33800 },
+			level = 32,
+			reward = { ecus = 1200, material = "cristal_givre", count = 4 },
+		},
+		{
+			id = "autel_antique",
+			kind = "autel",
+			region = "antique_couronne",
+			zone = { minX = -1200, maxX = 1200, minZ = -1200, maxZ = 1200 },
+			level = 14,
+			reward = { ecus = 240, material = "tissu_lin", count = 5 },
+		},
+		{
+			id = "vestiges_antique",
+			kind = "vestiges",
+			region = "antique_couronne",
+			zone = { minX = -1200, maxX = 1200, minZ = -1200, maxZ = 1200 },
+			level = 13,
+			reward = { ecus = 220, material = "bois_cendre", count = 6 },
+		},
+	},
+}
+
+return PoiExtraData

@@ -86,6 +86,11 @@ export type Condition = {
 
 local DialogueTree = {}
 
+-- Liste lue sans risque : une liste absente se lit comme une liste vide.
+local function items<T>(list: { T }?): { T }
+	return list or {}
+end
+
 -- Un écran de téléphone ne lit pas davantage : au-delà, le texte est rejeté par validate.
 DialogueTree.MAX_TEXT = 160
 DialogueTree.MAX_CHOICES = 5
@@ -129,14 +134,14 @@ function DialogueTree.parse(text: string): (Condition?, string?)
 		return { kind = "level", key = "", value = tonumber(level) }, nil
 	end
 	local questId, questState = string.match(text, "^quest:([%w_]+)=([%w_]+)$")
-	if questId ~= nil then
+	if questId ~= nil and questState ~= nil then
 		if not DialogueTree.QUEST_STATES[questState] then
 			return nil, "état de quête inconnu : " .. questState
 		end
 		return { kind = "quest", key = questId, value = questState }, nil
 	end
 	local city, rank = string.match(text, "^reputation:([%w_]+)>=([%w_]+)$")
-	if city ~= nil then
+	if city ~= nil and rank ~= nil then
 		if rankIndex(rank) == nil then
 			return nil, "rang de réputation inconnu : " .. rank
 		end
@@ -178,7 +183,7 @@ local function holds(condition: Condition, context: Context): boolean
 end
 
 local function requirementsMet(requires: { string }?, context: Context): boolean
-	for _, text in requires or {} do
+	for _, text in items(requires) do
 		local condition = DialogueTree.parse(text)
 		if condition == nil or not holds(condition, context) then
 			return false
@@ -188,7 +193,7 @@ local function requirementsMet(requires: { string }?, context: Context): boolean
 end
 
 local function copyEffects(list: { Effect }?, out: { Effect }): { Effect }
-	for _, effect in list or {} do
+	for _, effect in items(list) do
 		table.insert(out, effect)
 	end
 	return out
@@ -368,17 +373,17 @@ function DialogueTree.validate(tree: Tree): { string }
 			if choice.next ~= nil and tree.nodes[choice.next] == nil then
 				report(choiceWhere .. " : cible absente « " .. choice.next .. " »")
 			end
-			for _, text in choice.requires or {} do
+			for _, text in items(choice.requires) do
 				local _, reason = DialogueTree.parse(text)
 				if reason ~= nil then
 					report(choiceWhere .. " : " .. reason)
 				end
 			end
-			for _, effect in choice.effects or {} do
+			for _, effect in items(choice.effects) do
 				checkEffect(effect, choiceWhere, report)
 			end
 		end
-		for _, effect in node.onEnter or {} do
+		for _, effect in items(node.onEnter) do
 			checkEffect(effect, where .. ", à l'entrée", report)
 		end
 	end

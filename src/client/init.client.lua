@@ -19,6 +19,8 @@ local MapAnimController = require(script.controllers.MapAnimController)
 local FinisherPlayer = require(script.controllers.FinisherPlayer)
 local LightQualityController = require(script.controllers.LightQualityController)
 local QualityController = require(script.controllers.QualityController)
+local DiagnosticController = require(script.controllers.DiagnosticController)
+local DiagnosticOverlay = require(script.ui.DiagnosticOverlay)
 local MouseLockController = require(script.controllers.MouseLockController)
 local MovementController = require(script.controllers.MovementController)
 local MonsterVisuals = require(script.controllers.MonsterVisuals)
@@ -30,6 +32,9 @@ local ArmorSkillBar = require(script.ui.ArmorSkillBar)
 local ChestController = require(script.controllers.ChestController)
 
 task.spawn(function()
+	-- Diagnostic en premier : il capte les erreurs des autres contrôleurs (surcouche masquée par défaut :
+	-- 4 appuis dans le coin supérieur gauche, ou F9 sur PC). Ne doit jamais empêcher le démarrage.
+	pcall(DiagnosticController.start)
 	local ok, info = RemoteClient.invoke("GetServerInfo")
 	if ok then
 		print(
@@ -42,7 +47,11 @@ task.spawn(function()
 	else
 		warn("[RobloxForge] le serveur n'a pas répondu à GetServerInfo")
 	end
-	QualityController.start()
+	local qualityOk, qualityError = pcall(QualityController.start)
+	if not qualityOk then
+		warn("[RobloxForge] QualityController : " .. tostring(qualityError))
+	end
+	pcall(DiagnosticOverlay.start)
 	State.start()
 	Hud.start()
 	LootToast.start()
