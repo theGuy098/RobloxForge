@@ -371,7 +371,7 @@ out()
 out("## Tableau C : monstre normal, toutes les classes")
 out()
 out(
-	"| Niveau | PV monstre | TTK réaliste (min – max, s) | TTK réaliste médian (s) | Temps avant mort (s) | Rapport du boss de référence (facteur 1, min – max) |"
+	"| Niveau | PV monstre | TTK réaliste (min – max, s) | TTK réaliste médian (s) | Temps avant mort (s) | Rapport du boss de référence (min – max) |"
 )
 out("|---:|---:|---:|---:|---:|---:|")
 for _, level in MILESTONES do
@@ -535,7 +535,9 @@ out(
 	"- Armure : aucune réduction chiffrée dans les données ; le paramètre existe mais ne change pas le résultat."
 )
 out(
-	"- Le boss de référence (facteur 1) des tableaux A à C mesure la sensibilité du modèle ; les boss réels du tableau D ont leurs propres facteurs et sont les seuls à juger le jeu."
+	"- Le boss de référence (vie du bestiaire, dégâts = médiane des boss réels : facteur "
+		.. fr(BalanceSim.REFERENCE_BOSS_DAMAGE_FACTOR, 2)
+		.. ") des tableaux A à C mesure la sensibilité du modèle ; les boss réels du tableau D ont leurs propres facteurs."
 )
 out(
 	"- `referenceDamage` et la santé des monstres sont recopiés dans `BalanceSim` car leurs originaux sont dans des services Roblox."

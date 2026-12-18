@@ -3,7 +3,7 @@
 -- Lecture seule sur les données de butin (MaterialData, Bestiary, EquipmentData) : seul LootTuning.lua est écrit.
 -- Deux corrections, chacune plafonnée :
 --  1. quantité de matériaux des monstres par tranche de niveau : multiplicateur = référence / mesure,
---     borné à [1 ; 4]. Le plafond compte : une quantité multipliée ne crée pas un matériau absent du catalogue.
+--     borné à [1 ; 15]. Le plafond reste explicite : au-delà, la correction fabriquerait trop de butin.
 --  2. pitié des raretés d'équipement des boss : choisie pour que l'espérance de kills d'un légendaire reste
 --     sous KILL_TARGET, et que le pire cas (garantie atteinte) y reste aussi.
 -- Les règles de monstre et de boss sont RECOPIÉES de LootService (service Roblox, non chargeable hors Studio) :
@@ -28,7 +28,11 @@ local MAX_TIER = 8
 -- de matériaux (le niveau 120 mesuré dans l'audit est dans cette tranche).
 local REFERENCE_TIER = 5
 local MIN_MULTIPLIER = 1
-local MAX_MULTIPLIER = 4
+-- Plafond relevé de 4 à 15 (décision utilisateur, « monter les probabilités jusqu'à ce que ce soit correct »).
+-- Le monstre de tranche 6+ n'a plus de matériau de silhouette : seul le canal essence (5 %, quantité 1)
+-- alimente le butin, donc il faut un multiplicateur d'au moins 14 pour atteindre 0,70 matériau par tirage.
+-- 15 laisse une marge et reste borné. Voir docs/butin_correction.md, section 1.
+local MAX_MULTIPLIER = 15
 -- Écart toléré avec la référence (bruit d'échantillonnage) : en dessous, la tranche est jugée conforme
 -- et son multiplicateur reste 1. Une tranche qui dépasse la référence n'est jamais réduite.
 local TOLERANCE = 0.05
@@ -153,9 +157,16 @@ end
 local reference = before[REFERENCE_TIER]
 
 local multipliers: { [number]: number } = {}
-local after: { [number]: number } = {}
 for tier = MIN_TIER, MAX_TIER do
 	multipliers[tier] = tierMultiplier(before[tier], reference)
+	-- Une tranche plus haute n'a jamais un multiplicateur plus bas : le bruit d'échantillonnage ne doit pas
+	-- faire baisser une tranche (tranches 6 à 8 au contenu identique, mesures qui fluctuent d'une graine à l'autre).
+	if tier > MIN_TIER then
+		multipliers[tier] = math.max(multipliers[tier], multipliers[tier - 1])
+	end
+end
+local after: { [number]: number } = {}
+for tier = MIN_TIER, MAX_TIER do
 	after[tier] = monsterUnitsPerDrop(tier, multipliers[tier])
 end
 
@@ -258,7 +269,7 @@ local lines: { string } = {
 	"--!strict",
 	"-- Correction du butin (GÉNÉRÉE par tools/lune/gen_loot_tuning : ne pas éditer à la main).",
 	"-- tierMultipliers : multiplicateur de quantité de matériaux par tranche de niveau de monstre (tranche = ceil(niveau / 25)).",
-	"-- Chaque valeur est dans [1 ; 4], à deux décimales. Les tranches sans écart avec la référence restent à 1.",
+	"-- Chaque valeur est dans [1 ; 15], à deux décimales. Les tranches sans écart avec la référence restent à 1.",
 	"-- pity : configuration de LootPity pour la table de butin des boss (rare et épique : valeurs par défaut).",
 	"-- calibration : mesures de la génération (kills en moyenne, au pire, objets par kill de boss), pour les tests.",
 	"local LootTuning = {",

@@ -101,6 +101,26 @@ for _, zone in Bestiary.zones do
 end
 BalanceSim.MAX_LEVEL = maxLevel
 
+-- Facteur de dégâts du boss de référence : la médiane des facteurs des boss réels du bestiaire.
+-- Il valait 1 (dégâts d'un monstre normal) alors que les boss réels frappent à 2,2 et plus : la
+-- référence encaissait donc deux fois moins de dégâts que n'importe quel vrai boss, et les classes
+-- fortes étaient signalées « boss non dangereux » à tort. La médiane suit le bestiaire sans chiffre
+-- figé, et sans toucher aux données de boss.
+local function referenceBossDamageFactor(): number
+	local factors: { number } = {}
+	for _, zone in Bestiary.zones do
+		for _, boss in zone.bosses do
+			table.insert(factors, boss.damageFactor)
+		end
+	end
+	if #factors == 0 then
+		return 1
+	end
+	table.sort(factors)
+	return factors[math.ceil(#factors / 2)]
+end
+BalanceSim.REFERENCE_BOSS_DAMAGE_FACTOR = referenceBossDamageFactor()
+
 local stats =
 	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
 local progression = Progression.new(ProgressionData.xp)
@@ -180,11 +200,13 @@ local function makeMonster(
 	}
 end
 
--- Monstre de référence (facteurs 1 ; boss = facteur de boss du bestiaire), sans espèce.
+-- Monstre de référence sans espèce. Normal : facteurs 1. Boss : vie du bestiaire et dégâts du boss
+-- de référence (médiane des boss réels), pour qu'il se comporte comme un vrai boss.
 function BalanceSim.referenceMonster(level: number, boss: boolean): MonsterProfile
 	checkLevel(level)
 	local healthFactor = if boss then Bestiary.bossHealthFactor else 1
-	return makeMonster(level, healthFactor, 1, boss, nil)
+	local damageFactor = if boss then BalanceSim.REFERENCE_BOSS_DAMAGE_FACTOR else 1
+	return makeMonster(level, healthFactor, damageFactor, boss, nil)
 end
 
 -- Profil d'une espèce réelle du bestiaire. Niveau par défaut : le bas de sa zone (espèce normale)

@@ -180,29 +180,21 @@ return function()
 		)
 
 		it(
-			"BUG CONNU : à niveau égal, les classes les plus fortes sont signalées « boss non dangereux » (anomalie d'équilibrage, pas de crash)",
+			"à niveau égal, aucune classe n'est signalée « boss non dangereux » (régression du bug 2 : boss de référence)",
 			function()
-				-- Constat : à niveau 30 contre le boss de référence (sans espèce), les classes à dps élevé
-				-- dépassent le rapport de sécurité. La sim le signale proprement : on vérifie le format et la liste.
-				local flagged = {}
+				-- Le boss de référence frappe comme les vrais boss (médiane du bestiaire) : pour toutes les classes
+				-- et les niveaux jalons, le temps avant mort reste sous le seuil de sécurité, donc rien n'est signalé.
 				for _, classId in allClasses() do
-					local ev = BalanceSim.evaluate(30, classId, {})
-					for _, anomaly in ev.anomalies do
-						expect(
-							anomaly.severity == "grave"
-								or anomaly.severity == "moyenne"
-								or anomaly.severity == "faible"
-						).to.equal(true)
-						expect(type(anomaly.message)).to.equal("string")
-						expect(string.find(anomaly.message, "boss non dangereux", 1, true) ~= nil).to.equal(
-							true
-						)
-						flagged[classId] = true
+					for _, level in PLAYER_LEVELS do
+						local ev = BalanceSim.evaluate(level, classId, {})
+						expect(ev.boss.ratio <= BalanceSim.BOSS_SAFETY_RATIO).to.equal(true)
+						for _, anomaly in ev.anomalies do
+							expect(
+								string.find(anomaly.message, "boss non dangereux", 1, true) == nil
+							).to.equal(true)
+						end
 					end
 				end
-				-- Le constat est réel (au moins une classe), et les classes les moins fortes ne sont pas signalées.
-				expect(flagged.epeiste).to.equal(true)
-				expect(flagged.assassin == nil).to.equal(true)
 			end
 		)
 

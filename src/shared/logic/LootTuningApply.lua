@@ -17,10 +17,11 @@ local LootTuningApply = {}
 LootTuningApply.TIER_SIZE = 25
 LootTuningApply.MIN_TIER = 1
 LootTuningApply.MAX_TIER = 8
--- Bornes de la correction : 1 = aucune correction ; 4 = plafond, au-delà on crée des matériaux
--- artificiellement, ce que le catalogue ne justifie pas (voir docs/butin_correction.md).
+-- Bornes de la correction : 1 = aucune correction ; 15 = plafond explicite. Il est relevé de 4 à 15 car
+-- les tranches 150+ n'ont plus que le canal essence (voir docs/butin_correction.md) : au-delà de 15, la
+-- correction fabriquerait trop de butin pour l'économie. Aucune valeur infinie n'est possible.
 LootTuningApply.MIN_MULTIPLIER = 1
-LootTuningApply.MAX_MULTIPLIER = 4
+LootTuningApply.MAX_MULTIPLIER = 15
 
 -- Erreur explicite, réservée aux entrées invalides (jamais à une tranche simplement absente de la table).
 local function fail(message: string)

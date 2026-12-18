@@ -47,10 +47,10 @@ return function()
 			end
 		end)
 
-		it("borne chaque multiplicateur dans [1 ; 4]", function()
+		it("borne chaque multiplicateur dans [1 ; 15]", function()
 			for _, multiplier in LootTuning.tierMultipliers do
 				expect(multiplier >= 1).to.be.ok()
-				expect(multiplier <= 4).to.be.ok()
+				expect(multiplier <= 15).to.be.ok()
 			end
 		end)
 
@@ -70,15 +70,30 @@ return function()
 		end)
 
 		it(
-			"atteint le plafond de 4 sur les tranches 6 à 8 : le catalogue n'a plus de matériau",
+			"porte les tranches 6 à 8 à environ 15 : le seul canal restant est l'essence",
 			function()
-				-- Limite connue : une quantité multipliée ne recrée pas les matériaux absents (voir docs/butin_correction.md).
+				-- Les tranches 6 à 8 n'ont aucun matériau de silhouette (catalogue limité au niveau 8) : seule l'essence
+				-- (5 % par tirage, quantité 1) reste. Le multiplicateur doit donc être proche du plafond de 15.
 				for tier = 6, 8 do
-					expect(LootTuning.tierMultipliers[tier]).to.equal(4)
+					expect(LootTuning.tierMultipliers[tier] >= 14).to.be.ok()
+					expect(LootTuning.tierMultipliers[tier] <= 15).to.be.ok()
 				end
 			end
 		)
 
+		it(
+			"atteint au moins 0,70 matériau par tirage sur les tranches 150+ (critère 1)",
+			function()
+				-- Taux d'essence par tirage (5 %, LootService) ; la quantité arrondie est celle de LootTuningApply.scaleCount.
+				local ESSENCE_RATE = 0.05
+				local TARGET = 0.70
+				for tier = 6, 8 do
+					local count = math.floor(1 * LootTuning.tierMultipliers[tier] + 0.5)
+					local perDrop = ESSENCE_RATE * count
+					expect(perDrop >= TARGET).to.be.ok()
+				end
+			end
+		)
 		it("déclare la tranche de référence 5 et des chiffres de calibration entiers", function()
 			expect(LootTuning.calibration.referenceTier).to.equal(5)
 			expect(LootTuning.calibration.legendaryKillTarget).to.equal(1500)

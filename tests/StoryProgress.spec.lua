@@ -69,6 +69,19 @@ local function questIndex(id)
 	error("quête absente des données : " .. id)
 end
 
+local function questById(id)
+	return StoryChapters.quests[questIndex(id)]
+end
+
+local function chapterIndex(id)
+	for index, chapter in StoryChapters.chapters do
+		if chapter.id == id then
+			return index
+		end
+	end
+	error("chapitre absent des données : " .. id)
+end
+
 -- Événement qui réalise un objectif tel quel.
 local function eventsFor(objective)
 	return {
@@ -155,14 +168,16 @@ return function()
 			expect(#errors).to.equal(0)
 		end)
 
-		it("contiennent six chapitres dans l'ordre des régions", function()
+		it("contiennent huit chapitres : deux intermédiaires, puis les six de la bible", function()
 			local ids = {}
 			for _, chapter in StoryChapters.chapters do
 				table.insert(ids, chapter.id .. ":" .. chapter.regionName)
 			end
-			expect(#ids).to.equal(6)
-			expect(ids[1]).to.equal("ch1:Brume-Noire")
-			expect(ids[6]).to.equal("ch6:Antique Couronne")
+			expect(#ids).to.equal(8)
+			expect(ids[1]).to.equal("ch7:Champs de Sel")
+			expect(ids[2]).to.equal("ch8:Sylve Grise")
+			expect(ids[3]).to.equal("ch1:Brume-Noire")
+			expect(ids[8]).to.equal("ch6:Antique Couronne")
 		end)
 
 		it("ont entre 8 et 12 quêtes par chapitre", function()
@@ -190,7 +205,7 @@ return function()
 			expect(MainQuestData.quests[#MainQuestData.quests].id).to.equal(
 				StoryChapters.startAfter
 			)
-			expect(StoryChapters.firstId).to.equal("ch1_q1")
+			expect(StoryChapters.firstId).to.equal("ch7_q1")
 		end)
 
 		it(
@@ -280,7 +295,7 @@ return function()
 			expect(hasKind(changes, "storyDone")).to.equal(true)
 		end)
 
-		it("émettent six récompenses de chapitre et quarante-huit de quête", function()
+		it("émettent une récompense par chapitre et par quête", function()
 			local progress = StoryProgress.new(StoryChapters)
 			local changes = playAll(progress)
 			local chapters, quests = 0, 0
@@ -291,7 +306,7 @@ return function()
 					quests += 1
 				end
 			end
-			expect(chapters).to.equal(6)
+			expect(chapters).to.equal(#StoryChapters.chapters)
 			expect(quests).to.equal(#StoryChapters.quests)
 		end)
 	end)
@@ -351,7 +366,7 @@ return function()
 
 		it("signale un boss final qui n'est pas dans la zone du chapitre", function()
 			local data = deepCopy(StoryChapters)
-			data.chapters[1].boss = "meunier_fendu"
+			data.chapters[chapterIndex("ch1")].boss = "meunier_fendu"
 			expect(#StoryProgress.validate(data, catalog) > 0).to.be.ok()
 		end)
 
@@ -510,13 +525,179 @@ return function()
 		end)
 	end)
 
+	describe("intermédiaires : continuité du prologue au chapitre 1", function()
+		local catalog = realCatalog()
+		local prologueEnd = MainQuestData.quests[#MainQuestData.quests].level
+
+		it("placent les deux chapitres intermédiaires avant le chapitre 1", function()
+			expect(chapterIndex("ch7")).to.equal(1)
+			expect(chapterIndex("ch8")).to.equal(2)
+			expect(chapterIndex("ch1")).to.equal(3)
+		end)
+
+		it("commencent au niveau qui suit la fin du prologue", function()
+			expect(StoryChapters.chapters[1].levelMin).to.equal(prologueEnd + 1)
+		end)
+
+		it("se succèdent sans trou ni chevauchement de plages de niveaux", function()
+			local ch7 = StoryChapters.chapters[chapterIndex("ch7")]
+			local ch8 = StoryChapters.chapters[chapterIndex("ch8")]
+			local ch1 = StoryChapters.chapters[chapterIndex("ch1")]
+			expect(ch8.levelMin).to.equal(ch7.levelMax + 1)
+			expect(ch1.levelMin).to.equal(ch8.levelMax + 1)
+		end)
+
+		it("placent la première quête intermédiaire à 8 niveaux au plus du prologue", function()
+			local gap = questById("ch7_q1").level - prologueEnd
+			expect(gap > 0).to.be.ok()
+			expect(gap <= StoryProgress.MAX_LEVEL_GAP).to.be.ok()
+		end)
+
+		it(
+			"rejoignent le chapitre 1 par une chaîne intacte et un écart de niveau faible",
+			function()
+				local last = questById("ch8_q8")
+				local first = questById("ch1_q1")
+				expect(first.prev).to.equal("ch8_q8")
+				expect(first.level - last.level > 0).to.be.ok()
+				expect(first.level - last.level <= StoryProgress.MAX_LEVEL_GAP).to.be.ok()
+			end
+		)
+
+		it("gardent chaque quête intermédiaire dans la plage de son chapitre", function()
+			for _, quest in StoryChapters.quests do
+				if quest.chapter == "ch7" or quest.chapter == "ch8" then
+					local chapter = StoryChapters.chapters[chapterIndex(quest.chapter)]
+					expect(quest.level >= chapter.levelMin).to.be.ok()
+					expect(quest.level <= chapter.levelMax).to.be.ok()
+				end
+			end
+		end)
+
+		it("n'ont aucune quête intermédiaire marquée placeholder", function()
+			for _, quest in StoryChapters.quests do
+				if quest.chapter == "ch7" or quest.chapter == "ch8" then
+					expect(quest.placeholder).to.never.be.ok()
+				end
+			end
+		end)
+
+		it("n'attribuent qu'une zone de farm à chaque chapitre", function()
+			local seen = {}
+			for _, chapter in StoryChapters.chapters do
+				expect(seen[chapter.zone]).to.never.be.ok()
+				seen[chapter.zone] = true
+			end
+		end)
+
+		it("n'utilisent que des PNJ, lieux, zones, boss et matériaux réels", function()
+			for _, quest in StoryChapters.quests do
+				if quest.chapter == "ch7" or quest.chapter == "ch8" then
+					expect(catalog.npcs[quest.giver] ~= nil).to.be.ok()
+					for _, objective in quest.objectives do
+						local target = objective.target
+						if objective.type == "talk" or objective.type == "deliver" then
+							expect(catalog.npcs[target] ~= nil).to.be.ok()
+						elseif objective.type == "reach" then
+							expect(catalog.places[target] ~= nil).to.be.ok()
+						elseif objective.type == "kill" then
+							expect(catalog.zones[target] ~= nil or catalog.bosses[target] ~= nil).to.be.ok()
+						else
+							expect(catalog.materials[target] ~= nil).to.be.ok()
+						end
+						if objective.item ~= nil then
+							expect(catalog.materials[objective.item] ~= nil).to.be.ok()
+						end
+					end
+				end
+			end
+		end)
+
+		it("donnent des récompenses croissantes de chapitre en chapitre", function()
+			local ch7 = StoryChapters.chapters[chapterIndex("ch7")].reward
+			local ch8 = StoryChapters.chapters[chapterIndex("ch8")].reward
+			local ch1 = StoryChapters.chapters[chapterIndex("ch1")].reward
+			expect(ch7.xp < ch8.xp).to.be.ok()
+			expect(ch8.xp < ch1.xp).to.be.ok()
+			expect(ch7.ecus < ch8.ecus).to.be.ok()
+			expect(ch8.ecus < ch1.ecus).to.be.ok()
+		end)
+
+		it(
+			"bloquent la première quête intermédiaire tant que le niveau 25 n'est pas atteint",
+			function()
+				local progress = StoryProgress.new(StoryChapters)
+				progress:advance({ type = "level", level = 24 })
+				local changes = progress:advance({ type = "reach", target = "brechemoulin" })
+				expect(changes[1].kind).to.equal("locked")
+				expect(changes[1].level).to.equal(25)
+			end
+		)
+
+		it("passent du dernier objectif intermédiaire au chapitre 1 sans saut", function()
+			local progress = StoryProgress.new(StoryChapters)
+			progress:advance({ type = "level", level = 200 })
+			for index = 1, questIndex("ch1_q1") - 1 do
+				for _, objective in StoryChapters.quests[index].objectives do
+					progress:advance(eventsFor(objective))
+				end
+			end
+			expect(progress:currentObjective().questId).to.equal("ch1_q1")
+			local status = progress:chapterStatus()
+			expect(status[1].status).to.equal("done")
+			expect(status[2].status).to.equal("done")
+			expect(status[3].status).to.equal("active")
+		end)
+
+		it("restaurent une sauvegarde prise en plein chapitre 8", function()
+			local progress = StoryProgress.new(StoryChapters)
+			progress:advance({ type = "level", level = 200 })
+			for index = 1, questIndex("ch8_q2") - 1 do
+				for _, objective in StoryChapters.quests[index].objectives do
+					progress:advance(eventsFor(objective))
+				end
+			end
+			local saved = progress:serialize()
+			local restored = StoryProgress.new(StoryChapters, saved)
+			expect(restored:serialize()).to.equal(saved)
+			expect(restored:currentObjective().questId).to.equal("ch8_q2")
+		end)
+
+		it(
+			"signalent un écart de niveau de plus de 8 entre le chapitre 8 et le chapitre 1",
+			function()
+				local data = deepCopy(StoryChapters)
+				data.quests[questIndex("ch1_q1")].level = questById("ch8_q8").level + 9
+				expect(#StoryProgress.validate(data, catalog) > 0).to.be.ok()
+			end
+		)
+
+		it("signalent une quête intermédiaire hors de la plage de son chapitre", function()
+			local data = deepCopy(StoryChapters)
+			data.chapters[chapterIndex("ch8")].levelMax = 50
+			expect(#StoryProgress.validate(data, catalog) > 0).to.be.ok()
+		end)
+
+		it("signalent un chaînage rompu entre le chapitre 8 et le chapitre 1", function()
+			local data = deepCopy(StoryChapters)
+			data.quests[questIndex("ch1_q1")].prev = nil
+			expect(#StoryProgress.validate(data, catalog) > 0).to.be.ok()
+		end)
+
+		it("signalent un boss intermédiaire placé hors de sa zone", function()
+			local data = deepCopy(StoryChapters)
+			data.chapters[chapterIndex("ch7")].boss = "cerf_blanc_des_brumes"
+			expect(#StoryProgress.validate(data, catalog) > 0).to.be.ok()
+		end)
+	end)
+
 	describe("état, sauvegarde et chapitres", function()
 		it("démarre au premier objectif de la première quête", function()
 			local current = StoryProgress.new(StoryChapters):currentObjective()
-			expect(current.questId).to.equal("ch1_q1")
+			expect(current.questId).to.equal("ch7_q1")
 			expect(current.index).to.equal(1)
 			expect(current.objective.type).to.equal("reach")
-			expect(current.objective.target).to.equal("croquevase")
+			expect(current.objective.target).to.equal("brechemoulin")
 		end)
 
 		it("ne déclare le premier chapitre actif qu'au départ", function()
@@ -544,11 +725,11 @@ return function()
 		it("reprend exactement où elle s'était arrêtée après sérialisation", function()
 			local progress = StoryProgress.new(StoryChapters)
 			progress:advance({ type = "level", level = 200 })
-			progress:advance({ type = "reach", target = "croquevase" })
+			progress:advance({ type = "reach", target = "brechemoulin" })
 			local saved = progress:serialize()
 			local restored = StoryProgress.new(StoryChapters, saved)
 			expect(restored:serialize()).to.equal(saved)
-			expect(restored:currentObjective().questId).to.equal("ch1_q1")
+			expect(restored:currentObjective().questId).to.equal("ch7_q1")
 			expect(restored:currentObjective().index).to.equal(2)
 		end)
 
@@ -567,12 +748,12 @@ return function()
 				"v1|1|99|0|1",
 				"v1|1|1|99|1",
 				"v1|1|1|0|0",
-				"v1|49|2|0|1",
+				string.format("v1|%d|2|0|1", #StoryChapters.quests + 1),
 				"v1|1|1|0",
 			}
 			for _, saved in bad do
 				local current = StoryProgress.new(StoryChapters, saved):currentObjective()
-				expect(current.questId).to.equal("ch1_q1")
+				expect(current.questId).to.equal("ch7_q1")
 			end
 		end)
 

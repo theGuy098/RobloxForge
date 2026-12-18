@@ -1,6 +1,7 @@
 --!strict
--- Intrigue principale, chapitres 1 à 6 (données). Elle prolonge le prologue (MainQuestData) à partir
--- d'Auréval : un chapitre par région principale de la bible (Brume-Noire, Col Noir, Sablerune, Couronne
+-- Intrigue principale (données). Elle prolonge le prologue (MainQuestData) à partir d'Auréval, par deux
+-- chapitres intermédiaires (7 et 8, niveaux 25 à 54) qui comblent le trou de niveaux avant le chapitre 1,
+-- puis un chapitre par région principale de la bible (Brume-Noire, Col Noir, Sablerune, Couronne
 -- Blanche, Cendres Vives, Antique Couronne). Le fil conducteur est le mystère de la Rupture : pourquoi les
 -- Revenants reviennent, et qui a brisé le premier Sceau. Texte et choix : voir docs/histoire_principale.md.
 --
@@ -10,6 +11,9 @@
 --     Le dernier objectif de chaque chapitre vise le boss final du chapitre.
 --   - `placeholder = true` : la quête désigne un lieu ou un PNJ qui n'existe pas encore dans le monde.
 --     Ces identifiants sont listés dans docs/histoire_principale.md et doivent être créés côté monde.
+--
+-- Les identifiants ch7 et ch8 ne suivent pas l'ordre de jeu : l'ordre réel est celui des listes `chapters`
+-- et `quests`. Les identifiants existants (ch1 à ch6) restent inchangés.
 --
 -- Toutes les répliques font au plus 160 caractères ; les quêtes se suivent par `prev` (une seule chaîne).
 
@@ -74,6 +78,58 @@ export type Data = {
 }
 
 local chapters: { Chapter } = {
+	-- Chapitre intermédiaire 7 : niveaux 25 à 39, dans les Champs de Sel (bible §3, bestiaire 21 à 50).
+	{
+		id = "ch7",
+		title = "Le moulin des Sillons",
+		regionName = "Champs de Sel",
+		zone = "zone_champs_de_sel",
+		levelMin = 25,
+		levelMax = 39,
+		boss = "meunier_fendu",
+		synopsis = {
+			"Les Champs de Sel nourrissent Valdrenne : les moulins de Brèchemoulin broient le grain de tout le continent.",
+			"Depuis une semaine, les meules se sont arrêtées. Les digues cèdent, et les Veilleurs ont perdu deux patrouilles.",
+			"La Meunière Jorna dit que le vent ne tourne plus, et que la vieille cave sous le moulin respire la nuit.",
+			"Le Sergent Ulric manque de bras. Il ne demande pas qui tu es : il veut tenir les digues jusqu'à la relève.",
+			"Dans les salines, des épouvantails de cendre se lèvent sans qu'on les appelle, et marchent vers les meules.",
+			"Le Meunier Fendu règne sur les moulins morts. Il attend que le grain revienne, et ne laisse personne moudre à sa place.",
+		},
+		reveal = "Pendant la Rupture, les moulins de Brèchemoulin nourrissaient les armées ; leurs gardiens n'ont jamais cessé de veiller.",
+		epilogue = "Les meules tournent à nouveau, mais la cave du moulin est restée ouverte, et personne ne sait ce qui y dort (à valider).",
+		reward = {
+			xp = 2500,
+			ecus = 800,
+			materials = { farine_cendre = 4 },
+			title = "titre_vainqueur_meunier_fendu",
+		},
+	},
+	-- Chapitre intermédiaire 8 : niveaux 40 à 54, dans la Sylve Grise (bible §3, bestiaire 40 à 69).
+	{
+		id = "ch8",
+		title = "Le cerf des Futaies grises",
+		regionName = "Sylve Grise",
+		zone = "zone_sylve_grise",
+		levelMin = 40,
+		levelMax = 54,
+		boss = "cerf_blanc_des_brumes",
+		synopsis = {
+			"La Sylve Grise est une forêt de brume où les pins cachent des sentiers que les chasseurs ne reconnaissent plus.",
+			"Hautépine vit du bois et de la chasse. Ses ateliers fournissent les arcs de Valdrenne, et ses pistes se font rares.",
+			"Le Bûcheron Maëlis dit que les bêtes fuient la lisière, comme si elles sentaient quelque chose d'anormal.",
+			"La Chasseuse Rédan suit une trace qui ne ressemble à aucune bête : un cerf blanc, lumineux dans la brume.",
+			"Sangliers, araignées et cerfs-spectres ont pris les sentiers. Le cerf blanc semble les conduire.",
+			"Le Cerf Blanc des Brumes ne fuit pas. Il attend qu'on le suive jusqu'à l'endroit où les ombres se rassemblent.",
+		},
+		reveal = "Le Cerf Blanc des Brumes n'est pas une bête : il marque les anciennes routes que la Rupture a fermées.",
+		epilogue = "Le cerf a disparu dans la brume, mais Hautépine dit qu'il revient chaque hiver, toujours au même endroit (à valider).",
+		reward = {
+			xp = 4000,
+			ecus = 1200,
+			materials = { bois_cendre = 6 },
+			title = "titre_vainqueur_cerf_blanc_des_brumes",
+		},
+	},
 	{
 		id = "ch1",
 		title = "Les eaux de Brume-Noire",
@@ -227,12 +283,389 @@ local chapters: { Chapter } = {
 }
 
 local quests: { Quest } = {
+	-- Chapitre intermédiaire 7 : Champs de Sel, niveaux 25 à 39. Zone de farm et boss dans les Champs de Sel.
+	{
+		id = "ch7_q1",
+		chapter = "ch7",
+		title = "Les digues du sel",
+		level = 25,
+		giver = "brechemoulin_donneur",
+		dialogue = {
+			"Les Veilleurs manquent de bras, et les digues cèdent à chaque marée. Tu en as deux, ça tombe bien.",
+			"Gagne Brèchemoulin, puis retrouve-moi au poste des digues. Je t'expliquerai le reste sur place.",
+		},
+		objectives = {
+			{
+				type = "reach",
+				target = "brechemoulin",
+				label = "Gagner Brèchemoulin, le moulin des Sillons",
+			},
+			{
+				type = "talk",
+				target = "brechemoulin_donneur",
+				label = "Rencontrer le Sergent Ulric",
+			},
+		},
+		reward = { xp = 300, ecus = 60 },
+	},
+	{
+		id = "ch7_q2",
+		chapter = "ch7",
+		title = "Le grain perdu",
+		level = 27,
+		prev = "ch7_q1",
+		giver = "brechemoulin_habitant",
+		dialogue = {
+			"Sans meules, le grain pourrit dans les sacs. Il faut de la farine fraîche avant la fin de la semaine.",
+			"Récolte-m'en cinq. Je te paierai en écus, et tu auras de quoi manger ce soir.",
+		},
+		objectives = {
+			{
+				type = "gather",
+				target = "farine_cendre",
+				count = 5,
+				label = "Récolter cinq sacs de farine de cendre",
+			},
+			{
+				type = "deliver",
+				target = "brechemoulin_habitant",
+				item = "farine_cendre",
+				count = 5,
+				label = "Remettre la farine à la Meunière Jorna",
+			},
+		},
+		reward = { xp = 350, ecus = 70 },
+	},
+	{
+		id = "ch7_q3",
+		chapter = "ch7",
+		title = "Les pillards des salines",
+		level = 29,
+		prev = "ch7_q2",
+		giver = "brechemoulin_donneur",
+		dialogue = {
+			"Des pillards ont pris les sentiers des salines. Ils volent les charrettes et laissent les blessés.",
+			"Huit d'entre eux, et les digues seront de nouveau gardées. Ne les poursuis pas dans les bassins.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "zone_champs_de_sel",
+				count = 8,
+				label = "Abattre huit pillards des salines",
+			},
+		},
+		reward = { xp = 400, ecus = 80 },
+	},
+	{
+		id = "ch7_q4",
+		chapter = "ch7",
+		title = "Les épouvantails",
+		level = 31,
+		prev = "ch7_q3",
+		giver = "brechemoulin_habitant",
+		dialogue = {
+			"Les épouvantails de cendre quittent leurs piquets la nuit. Ils ont la forme des hommes qui gardaient les champs.",
+			"Abats-en dix, puis reviens me dire s'ils ont laissé quelque chose dans les sillons.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "zone_champs_de_sel",
+				count = 10,
+				label = "Abattre dix épouvantails de cendre",
+			},
+			{
+				type = "talk",
+				target = "brechemoulin_habitant",
+				label = "Rendre compte à la Meunière Jorna",
+			},
+		},
+		reward = { xp = 450, ecus = 90 },
+	},
+	{
+		id = "ch7_q5",
+		chapter = "ch7",
+		title = "Des lés pour les digues",
+		level = 33,
+		prev = "ch7_q4",
+		giver = "brechemoulin_marchand",
+		dialogue = {
+			"Les digues demandent des toiles goudronnées, et le lin manque. Tisse-moi deux lés.",
+			"Une fois tissés, porte-les au Colporteur Brenn. Il les rachète au juste prix.",
+		},
+		objectives = {
+			{ type = "craft", target = "tissu_lin", count = 2, label = "Tisser deux lés de lin" },
+			{
+				type = "talk",
+				target = "brechemoulin_marchand",
+				label = "Livrer les lés au Colporteur Brenn",
+			},
+		},
+		reward = { xp = 500, ecus = 100 },
+	},
+	{
+		id = "ch7_q6",
+		chapter = "ch7",
+		title = "Les hérons de sel",
+		level = 35,
+		prev = "ch7_q5",
+		giver = "brechemoulin_donneur",
+		dialogue = {
+			"Les hérons de sel se posent sur les vannes et les font grincer. Les écluses ne tiennent plus.",
+			"Douze d'entre eux suffiront pour que les vannes retrouvent leur place. Fais vite.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "zone_champs_de_sel",
+				count = 12,
+				label = "Abattre douze hérons de sel",
+			},
+		},
+		reward = { xp = 550, ecus = 110 },
+	},
+	{
+		id = "ch7_q7",
+		chapter = "ch7",
+		title = "Les gardiens des bassins",
+		level = 37,
+		prev = "ch7_q6",
+		giver = "brechemoulin_donneur",
+		dialogue = {
+			"Les gardiens des bassins ne quittent jamais leur poste. Ils barrent l'accès au moulin.",
+			"Quatorze d'entre eux, et la route vers le moulin sera libre. Ne reste pas près de l'eau.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "zone_champs_de_sel",
+				count = 14,
+				label = "Abattre quatorze gardiens des bassins",
+			},
+			{
+				type = "talk",
+				target = "brechemoulin_donneur",
+				label = "Rendre compte au Sergent Ulric",
+			},
+		},
+		reward = { xp = 600, ecus = 120 },
+	},
+	{
+		id = "ch7_q8",
+		chapter = "ch7",
+		title = "Le Meunier Fendu",
+		level = 39,
+		prev = "ch7_q7",
+		giver = "brechemoulin_donneur",
+		dialogue = {
+			"Le Meunier Fendu tient la meule depuis que le vent s'est arrêté. Il ne sait plus qu'il est mort.",
+			"Ne le laisse pas moudre. Une fois vaincu, le moulin tournera de nouveau, et la digue tiendra.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "meunier_fendu",
+				count = 1,
+				label = "Vaincre le Meunier Fendu",
+			},
+		},
+		reward = { xp = 900, ecus = 200 },
+	},
+
+	-- Chapitre intermédiaire 8 : Sylve Grise, niveaux 40 à 54. Zone de farm et boss dans la Sylve Grise.
+	{
+		id = "ch8_q1",
+		chapter = "ch8",
+		title = "Les pistes de Hautépine",
+		level = 40,
+		prev = "ch7_q8",
+		giver = "hautepine_donneur",
+		dialogue = {
+			"Les pistes de la Sylve Grise ont changé depuis la brume. Les bêtes passent où elles ne passaient jamais.",
+			"Gagne Hautépine, puis retrouve-moi. Je te montrerai la piste la plus fraîche.",
+		},
+		objectives = {
+			{
+				type = "reach",
+				target = "hautepine",
+				label = "Gagner Hautépine, à la lisière des futaies",
+			},
+			{
+				type = "talk",
+				target = "hautepine_donneur",
+				label = "Rencontrer la Chasseuse Rédan",
+			},
+		},
+		reward = { xp = 700, ecus = 150 },
+	},
+	{
+		id = "ch8_q2",
+		chapter = "ch8",
+		title = "Le bois de cendre",
+		level = 42,
+		prev = "ch8_q1",
+		giver = "hautepine_habitant",
+		dialogue = {
+			"Le bois de cendre ne brûle plus dans nos fours : il faut le fendre et le sécher avant la saison.",
+			"Récolte-m'en six morceaux, et porte-les au Fourreur Osvin. Il sait les préparer.",
+		},
+		objectives = {
+			{
+				type = "gather",
+				target = "bois_cendre",
+				count = 6,
+				label = "Récolter six morceaux de bois de cendre",
+			},
+			{
+				type = "deliver",
+				target = "hautepine_marchand",
+				item = "bois_cendre",
+				count = 6,
+				label = "Livrer le bois au Fourreur Osvin",
+			},
+		},
+		reward = { xp = 750, ecus = 160 },
+	},
+	{
+		id = "ch8_q3",
+		chapter = "ch8",
+		title = "Les bêtes de la futaie",
+		level = 44,
+		prev = "ch8_q2",
+		giver = "hautepine_donneur",
+		dialogue = {
+			"Les sangliers cuirassés ont défoncé la palissade du chemin. Les chasseurs ne passent plus seuls.",
+			"Douze bêtes abattues, et les convois repasseront par la futaie sans escorte.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "zone_sylve_grise",
+				count = 12,
+				label = "Abattre douze bêtes de la futaie",
+			},
+		},
+		reward = { xp = 800, ecus = 170 },
+	},
+	{
+		id = "ch8_q4",
+		chapter = "ch8",
+		title = "Des planches pour la lisière",
+		level = 46,
+		prev = "ch8_q3",
+		giver = "hautepine_marchand",
+		dialogue = {
+			"Les palissades tombent sous les coups. Il faut retailler les planches du chemin.",
+			"Deux planches de cendre suffiront. Rapporte-les-moi, je les poserai moi-même.",
+		},
+		objectives = {
+			{
+				type = "craft",
+				target = "planche_cendre",
+				count = 2,
+				label = "Tailler deux planches de cendre",
+			},
+			{
+				type = "talk",
+				target = "hautepine_marchand",
+				label = "Montrer les planches au Fourreur Osvin",
+			},
+		},
+		reward = { xp = 850, ecus = 180 },
+	},
+	{
+		id = "ch8_q5",
+		chapter = "ch8",
+		title = "Le fil des araignées",
+		level = 48,
+		prev = "ch8_q4",
+		giver = "hautepine_habitant",
+		dialogue = {
+			"Les araignées de bruine tendent leurs fils entre les pins. Les bêtes s'y prennent et y meurent.",
+			"Quatorze créatures de la brume, et la route de la lisière redeviendra sûre pour les bûcherons.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "zone_sylve_grise",
+				count = 14,
+				label = "Abattre quatorze bêtes de la brume",
+			},
+		},
+		reward = { xp = 900, ecus = 190 },
+	},
+	{
+		id = "ch8_q6",
+		chapter = "ch8",
+		title = "La piste du guide",
+		level = 50,
+		prev = "ch8_q5",
+		giver = "hautepine_passeur",
+		dialogue = {
+			"Le cerf blanc a été vu près du relais. Je ne sais pas ce qu'il cherche, mais il laisse des traces.",
+			"Suis la piste jusqu'au relais de la Sylve, puis dis-moi ce que tu as vu.",
+		},
+		objectives = {
+			{
+				type = "reach",
+				target = "relais_de_la_sylve",
+				label = "Suivre la piste jusqu'au relais de la Sylve",
+			},
+			{ type = "talk", target = "hautepine_passeur", label = "Rendre compte au Guide Fenn" },
+		},
+		reward = { xp = 950, ecus = 200 },
+	},
+	{
+		id = "ch8_q7",
+		chapter = "ch8",
+		title = "Les cerfs-spectres",
+		level = 52,
+		prev = "ch8_q6",
+		giver = "hautepine_donneur",
+		dialogue = {
+			"Les cerfs-spectres se tiennent en lisière, immobiles comme des statues. Ils ne fuient plus.",
+			"Quatorze créatures de la lisière, et le cerf blanc ne trouvera plus de troupeau pour le suivre.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "zone_sylve_grise",
+				count = 14,
+				label = "Abattre quatorze créatures de la lisière",
+			},
+		},
+		reward = { xp = 1000, ecus = 220 },
+	},
+	{
+		id = "ch8_q8",
+		chapter = "ch8",
+		title = "Le Cerf Blanc des Brumes",
+		level = 54,
+		prev = "ch8_q7",
+		giver = "hautepine_donneur",
+		dialogue = {
+			"Le cerf blanc marche dans la brume et ne s'arrête jamais. Plusieurs chasseurs l'ont suivi sans revenir.",
+			"Ne le suis pas seul. S'il tombe, dis-nous ce qu'il protégeait sous les pins.",
+		},
+		objectives = {
+			{
+				type = "kill",
+				target = "cerf_blanc_des_brumes",
+				count = 1,
+				label = "Vaincre le Cerf Blanc des Brumes",
+			},
+		},
+		reward = { xp = 1100, ecus = 260 },
+	},
+
 	-- Chapitre 1 : Brume-Noire
 	{
 		id = "ch1_q1",
 		chapter = "ch1",
 		title = "Les mains qui se souviennent",
 		level = 55,
+		prev = "ch8_q8",
 		giver = "croquevase_habitant",
 		dialogue = {
 			"Tes paumes ont des cals de forge. Ici, on n'a que de la boue sous les ongles.",
@@ -1312,7 +1745,7 @@ local quests: { Quest } = {
 
 local StoryChapters: Data = {
 	startAfter = "prologue_aureval",
-	firstId = "ch1_q1",
+	firstId = "ch7_q1",
 	chapters = chapters,
 	quests = quests,
 }

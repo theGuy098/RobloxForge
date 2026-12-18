@@ -367,6 +367,8 @@ function StoryProgress.advance(self: any, event: any): { Change }
 end
 
 -- Sérialise tout l'avancement en une chaîne compacte (quelques dizaines de caractères).
+-- Le numéro de quête est sa position dans `quests` : insérer une quête avant une autre décale les
+-- sauvegardes déjà écrites. Toute insertion doit donc être accompagnée d'une migration de version.
 function StoryProgress.serialize(self: any): string
 	return string.format(
 		"%s|%d|%d|%d|%d",

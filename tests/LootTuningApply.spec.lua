@@ -40,7 +40,7 @@ return function()
 	end)
 
 	describe("multiplierFor", function()
-		it("reste dans [1 ; 4] pour tous les niveaux, avec la table générée", function()
+		it("reste dans [1 ; 15] pour tous les niveaux, avec la table générée", function()
 			for level = 1, 300, 7 do
 				local multiplier = LootTuningApply.multiplierFor(level)
 				expect(multiplier >= LootTuningApply.MIN_MULTIPLIER).to.be.ok()
@@ -48,10 +48,10 @@ return function()
 			end
 		end)
 
-		it("borne une valeur trop forte au plafond de 4 sans la modifier dans la table", function()
-			local tuning = tuningWith({ [6] = 9 })
-			expect(LootTuningApply.multiplierFor(150, tuning)).to.equal(4)
-			expect(tuning.tierMultipliers[6]).to.equal(9)
+		it("borne une valeur trop forte au plafond de 15 sans la modifier dans la table", function()
+			local tuning = tuningWith({ [6] = 40 })
+			expect(LootTuningApply.multiplierFor(150, tuning)).to.equal(15)
+			expect(tuning.tierMultipliers[6]).to.equal(40)
 		end)
 
 		it("ne descend jamais sous 1 et traite une tranche absente ou illisible comme 1", function()
@@ -67,10 +67,14 @@ return function()
 			expect(LootTuningApply.scaleCount(0, 150)).to.equal(0)
 		end)
 
-		it("multiplie l'essence unitaire des niveaux 150+ par le plafond de la tranche", function()
-			expect(LootTuningApply.scaleCount(1, 150)).to.equal(4)
-			expect(LootTuningApply.scaleCount(2, 150)).to.equal(8)
-		end)
+		it(
+			"multiplie l'essence unitaire des niveaux 150+ par le multiplicateur de la tranche (environ 15)",
+			function()
+				-- Table générée : tranche 6 = 14,63, donc 1 unité -> 15 et 2 unités -> 29 (demi vers le haut).
+				expect(LootTuningApply.scaleCount(1, 150)).to.equal(15)
+				expect(LootTuningApply.scaleCount(2, 150)).to.equal(29)
+			end
+		)
 
 		it("laisse la quantité inchangée dans les tranches de référence", function()
 			expect(LootTuningApply.scaleCount(1, 20)).to.equal(1)

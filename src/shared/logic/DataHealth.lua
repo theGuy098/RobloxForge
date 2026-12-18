@@ -39,8 +39,8 @@ local COUNT: Rule = { integer = true, min = 0 }
 local LEVEL: Rule = { integer = true, min = 1, max = DataHealth.MAX_PLAUSIBLE_LEVEL }
 -- Nombre fini sans contrainte de signe ni d'entier (dates, scores de matchmaking, puissance d'objet).
 local FINITE: Rule = {}
--- Nombre fini positif ou nul, sans exigence d'entier (XP de branche du destin).
-local NON_NEGATIVE: Rule = { min = 0 }
+-- XP de branche du destin : nombre fini positif ou nul, borné par le compteur général (pas d'entier exigé).
+local BRANCH_POINTS: Rule = { min = 0, max = DataSchema.LIMITS.counter }
 
 -- Bornes des champs de la version 7 : mêmes valeurs que DataSchema.LIMITS, pour qu'une réparation rende
 -- le profil valide.
@@ -339,12 +339,6 @@ local function checkChests(entries: { Entry }, data: { [any]: any })
 				false
 			)
 		end
-	end)
-end
-
-local function checkDestiny(entries: { Entry }, data: { [any]: any })
-	checkMap(entries, data, "destiny", "destiny", true, function(_, map, id, path)
-		checkNumber(entries, map, id, path, NON_NEGATIVE)
 	end)
 end
 
@@ -834,6 +828,51 @@ local function checkDialogueRewarded(entries: { Entry }, data: { [any]: any })
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Panneau du destin : `destiny` (XP de branche) et `specialization` (version 10).
+-- Les points de branche sont une progression : une table illisible ou trop grande n'est jamais remplacée
+-- par une table vide (ce serait effacer l'XP). Une valeur numérique hors bornes est ramenée à la borne,
+-- comme les autres compteurs. La spécialisation n'est qu'un choix : illisible, elle revient à « aucune ».
+-- ---------------------------------------------------------------------------
+
+local function checkDestiny(entries: { Entry }, data: { [any]: any })
+	local destiny = data.destiny
+	-- Facultatif : un joueur qui n'a encore gagné aucune XP de branche n'a pas de table.
+	if destiny == nil then
+		return
+	end
+	if type(destiny) ~= "table" then
+		unrepairable(entries, "destiny", destiny)
+		return
+	end
+	for id in destiny do
+		if not isIdText(id) then
+			unrepairable(entries, "destiny", "clé " .. show(id))
+			return
+		end
+	end
+	if countEntries(destiny) > DataSchema.LIMITS.destinyEntries then
+		unrepairable(
+			entries,
+			"destiny",
+			"liste de " .. tostring(countEntries(destiny)) .. " entrées"
+		)
+		return
+	end
+	for id in destiny do
+		checkNumber(entries, destiny, id, "destiny." .. id, BRANCH_POINTS)
+	end
+end
+
+local function checkSpecialization(entries: { Entry }, data: { [any]: any })
+	local value = data.specialization
+	if type(value) == "string" and (value == "" or isIdText(value)) then
+		return
+	end
+	data.specialization = ""
+	note(entries, "specialization : identifiant illisible, remis à « aucune »", true)
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
@@ -886,6 +925,10 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	-- Champ de la version 9 : même règle, un champ absent est ajouté par `migrate`.
 	if data.dialogueRewarded ~= nil then
 		checkDialogueRewarded(entries, data)
+	end
+	-- Champ de la version 10 : même règle, un champ absent est ajouté par `migrate`.
+	if data.specialization ~= nil then
+		checkSpecialization(entries, data)
 	end
 end
 

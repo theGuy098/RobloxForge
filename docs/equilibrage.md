@@ -66,22 +66,22 @@ Logique : `src/shared/logic/BalanceSim.lua`. Aucune donnée de jeu n'est modifi�
 
 ## Tableau C : monstre normal, toutes les classes
 
-| Niveau | PV monstre | TTK réaliste (min – max, s) | TTK réaliste médian (s) | Temps avant mort (s) | Rapport du boss de référence (facteur 1, min – max) |
+| Niveau | PV monstre | TTK réaliste (min – max, s) | TTK réaliste médian (s) | Temps avant mort (s) | Rapport du boss de référence (min – max) |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 92 | 5,0 – 6,3 | 6,3 | 37,4 | 2,88 – 3,61 |
-| 5 | 111 | 5,0 – 6,3 | 6,3 | 37,4 | 2,88 – 3,60 |
-| 10 | 136 | 5,0 – 6,3 | 6,3 | 37,4 | 2,88 – 3,60 |
-| 20 | 186 | 5,0 – 6,3 | 6,3 | 37,4 | 2,88 – 3,60 |
-| 30 | 238 | 5,0 – 6,3 | 6,3 | 37,4 | 2,89 – 3,61 |
-| 40 | 291 | 5,0 – 6,3 | 6,3 | 37,4 | 2,88 – 3,60 |
-| 60 | 404 | 5,0 – 6,3 | 6,3 | 37,4 | 2,88 – 3,60 |
-| 80 | 524 | 5,0 – 6,3 | 6,3 | 37,4 | 2,88 – 3,60 |
-| 100 | 652 | 4,4 – 5,5 | 5,5 | 37,4 | 3,32 – 4,15 |
-| 120 | 789 | 4,4 – 5,5 | 5,5 | 37,4 | 3,32 – 4,15 |
-| 140 | 935 | 4,4 – 5,5 | 5,5 | 37,4 | 3,32 – 4,14 |
-| 160 | 1090 | 4,4 – 5,5 | 5,5 | 37,4 | 3,32 – 4,15 |
-| 180 | 1254 | 4,4 – 5,5 | 5,5 | 37,4 | 3,32 – 4,15 |
-| 199 | 1418 | 4,4 – 5,5 | 5,5 | 37,4 | 3,32 – 4,14 |
+| 1 | 92 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 5 | 111 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 10 | 136 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 20 | 186 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 30 | 238 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 40 | 291 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 60 | 404 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 80 | 524 | 5,0 – 6,3 | 6,3 | 37,4 | 1,44 – 1,80 |
+| 100 | 652 | 4,4 – 5,5 | 5,5 | 37,4 | 1,66 – 2,07 |
+| 120 | 789 | 4,4 – 5,5 | 5,5 | 37,4 | 1,66 – 2,07 |
+| 140 | 935 | 4,4 – 5,5 | 5,5 | 37,4 | 1,66 – 2,07 |
+| 160 | 1090 | 4,4 – 5,5 | 5,5 | 37,4 | 1,66 – 2,07 |
+| 180 | 1254 | 4,4 – 5,5 | 5,5 | 37,4 | 1,66 – 2,07 |
+| 199 | 1418 | 4,4 – 5,5 | 5,5 | 37,4 | 1,66 – 2,07 |
 
 ## Tableau D : boss réels (niveau de zone + 20)
 
@@ -247,6 +247,6 @@ Les 12 plus faibles (sur 91) ; augmenter la vie d'environ 1 / ratio - 1 pour rej
 - Simulation sans Studio : les TTK réels dépendent de la latence, de la portée, des esquives et des gardes, non modélisées.
 - Compétences actives (SkillData) non prises en compte : leurs dégâts dépendent de l'exécution.
 - Armure : aucune réduction chiffrée dans les données ; le paramètre existe mais ne change pas le résultat.
-- Le boss de référence (facteur 1) des tableaux A à C mesure la sensibilité du modèle ; les boss réels du tableau D ont leurs propres facteurs et sont les seuls à juger le jeu.
+- Le boss de référence (vie du bestiaire, dégâts = médiane des boss réels : facteur 2,20) des tableaux A à C mesure la sensibilité du modèle ; les boss réels du tableau D ont leurs propres facteurs.
 - `referenceDamage` et la santé des monstres sont recopiés dans `BalanceSim` car leurs originaux sont dans des services Roblox.
 

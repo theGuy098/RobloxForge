@@ -1,21 +1,34 @@
 --!strict
 -- Panneau du destin côté serveur : donne de l'XP de branche selon les actions du joueur
 -- (chasse, coffres, exploration, forge, artisanat, quêtes de villageois, arme et armures portées),
--- et envoie l'état au client. Les bonus eux-mêmes sont appliqués par ProgressionService / CombatService.
+-- et envoie l'état au client, y compris les bonus de la spécialisation choisie.
+-- Les bonus de branche sont appliqués par ProgressionService / CombatService. Les bonus de spécialisation
+-- sont calculés ici par `Destiny` (qui délègue à DestinyBalance) et remontent dans l'état du panneau.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Destiny = require(Shared.logic.Destiny)
+local DestinyBalance = require(Shared.logic.DestinyBalance)
 local DestinyData = require(Shared.data.DestinyData)
+local DestinyTuning = require(Shared.data.DestinyTuning)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local LoadoutService = require(script.Parent.LoadoutService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
-local destiny = Destiny.new(DestinyData)
+-- Un seul point d'entrée : `destiny` porte à la fois la progression des branches et le calcul de la
+-- spécialisation. ProgressionService garde sa propre instance (sans calcul de spécialisation).
+local destiny = Destiny.new(DestinyData, DestinyBalance.new(DestinyTuning))
 
 local DestinyService = {}
+
+-- Bonus de la spécialisation du profil, ou nil et la raison (« no_specialization » pour un joueur sans choix).
+function DestinyService.specializationBonuses(
+	data: DataService.PlayerData
+): ({ [string]: number }?, string?)
+	return destiny.specializationBonuses(data :: any)
+end
 
 local function snapshot(data: DataService.PlayerData): { [string]: any }
 	local store = data.destiny or {}
@@ -28,7 +41,19 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 	for _, kind in DestinyData.bonusKinds do
 		bonuses[kind] = destiny.bonus(store, kind)
 	end
-	return { branches = branches, bonuses = bonuses }
+	local specBonuses, specReason = DestinyService.specializationBonuses(data)
+	return {
+		branches = branches,
+		bonuses = bonuses,
+		-- `reason` n'est renseigné que si la spécialisation n'a pas pu être calculée (données refusées).
+		specialization = {
+			id = data.specialization,
+			bonuses = specBonuses,
+			reason = if specBonuses == nil and specReason ~= "no_specialization"
+				then specReason
+				else nil,
+		},
+	}
 end
 
 function DestinyService.pushInitial(player: Player)

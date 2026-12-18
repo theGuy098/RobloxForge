@@ -17,6 +17,8 @@ l'atelier du Premier Forgeron, sous le plateau d'Auréval. Chaque chapitre ajout
 
 | Chapitre | Pièce trouvée | Lien avec la bible |
 |---|---|---|
+| 7 Champs de Sel (intermédiaire) | Aucune pièce : le moulin tient les digues, le Meunier Fendu garde la meule | Veilleurs, Brèchemoulin (bible §3) |
+| 8 Sylve Grise (intermédiaire) | Aucune pièce : le Cerf Blanc des Brumes marque les anciennes routes | Hautépine, Sylve Grise (bible §3) |
 | 1 Brume-Noire | Fragment du **Sceau du Pacte**, gardé dans l'eau | Murmurants, « Voix de Brume-Noire » (§5, §7) |
 | 2 Col Noir | Trace du **Sceau de la Forge**, refondu dans les lingots | Forge, Cruxmont (§3.3, §6) |
 | 3 Sablerune | **Archives** : la Rupture était un choix, pas une guerre | Archives enfouies de Sablerune (§5) |
@@ -27,7 +29,10 @@ l'atelier du Premier Forgeron, sous le plateau d'Auréval. Chaque chapitre ajout
 Les trois Sceaux ne sont pas des objets : ce sont des fragments narratifs. Aucun n'est encore un objet du
 jeu, ce qui doit être décidé côté monde (voir §7).
 
-## 2. Les six chapitres
+## 2. Les huit chapitres
+
+Les chapitres 7 et 8 sont intermédiaires : ils comblent les niveaux 25 à 54 entre le prologue et le chapitre 1.
+Leur numéro est un identifiant stable, pas l'ordre de jeu : l'ordre réel est celui de la liste des chapitres.
 
 | # | Titre | Région (niveaux bible) | Zone de farm | Boss final | Récompense de chapitre |
 |---|---|---|---|---|---|

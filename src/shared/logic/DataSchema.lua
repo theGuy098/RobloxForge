@@ -118,6 +118,10 @@ export type PlayerData = {
 	-- Champ de la version 9 : toujours présent après migration (voir `dialogueDefaults`).
 	-- Récompenses de dialogue déjà accordées : un identifiant par effet de gain (voir DialogueFlow.claimRewards).
 	dialogueRewarded: { string },
+	-- Champ de la version 10 : toujours présent après migration (voir `specializationDefaults`).
+	-- Spécialisation du panneau du destin choisie par le joueur (identifiant de DestinyTuning), « » = aucune.
+	-- Les points d'activité sont ceux de `destiny` (même source que la progression des branches).
+	specialization: string,
 }
 
 export type Schema = {
@@ -127,7 +131,7 @@ export type Schema = {
 	validate: (data: any) -> (boolean, string?),
 }
 
-local CURRENT_VERSION = 9
+local CURRENT_VERSION = 10
 
 local DataSchema = {}
 
@@ -174,6 +178,9 @@ DataSchema.LIMITS = {
 	-- Identifiants de récompenses de dialogue déjà accordées (DialogueFlow.claimRewards). Le contenu actuel
 	-- en compte bien moins : au-delà, le profil est corrompu. Chaque identifiant tient dans idLength.
 	dialogueRewards = 500,
+	-- Branches du panneau du destin (DestinyData : 5 d'activité, 4 d'équipement, 12 de maîtrise d'arme).
+	-- Le contenu actuel en compte 21 : 64 laissent de la marge sans permettre de gonfler le profil.
+	destinyEntries = 64,
 }
 
 -- Contenu des champs de la version 7 pour un joueur neuf. Une seule source : `default` et la migration 7
@@ -251,6 +258,17 @@ end
 
 -- Exposé pour les tests et DataHealth.
 DataSchema.dialogueDefaults = dialogueDefaults
+
+-- Contenu du champ de la version 10 pour un joueur neuf : aucune spécialisation choisie. Source unique pour
+-- `default` et la migration 10. Le vide est sûr : il ne donne aucun bonus et ne retire rien.
+local function specializationDefaults(): { [string]: any }
+	return {
+		specialization = "",
+	}
+end
+
+-- Exposé pour les tests et DataHealth.
+DataSchema.specializationDefaults = specializationDefaults
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -433,6 +451,18 @@ local function isStorage(value: any): boolean
 	return isMapOf(value, DataSchema.LIMITS.storageEntries, isCounter)
 end
 
+-- Spécialisation : « » (aucune) ou un identifiant borné. Le schéma ne charge pas DestinyTuning : un identifiant
+-- inconnu mais bien formé reste accepté, et DestinyBalance le refuse sans planter.
+local function isSpecialization(value: any): boolean
+	return type(value) == "string" and (value == "" or isId(value))
+end
+
+-- Points du panneau du destin (XP de branche) : nombre fini, positif ou nul, et borné par un compteur.
+-- Une valeur NaN ou infinie ne passe ni la borne basse ni la haute, donc elle est refusée.
+local function isBranchPoints(value: any): boolean
+	return isNumberIn(value, 0, DataSchema.LIMITS.counter)
+end
+
 -- Récompenses de dialogue : liste séquentielle (pas de trou, pas de clé autre qu'un indice) d'identifiants
 -- textuels, bornée. Un doublon est toléré ici : DataHealth le retire avant la validation.
 local function isDialogueRewarded(value: any): boolean
@@ -567,6 +597,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		for key, value in dialogueDefaults() do
 			profile[key] = value
 		end
+		for key, value in specializationDefaults() do
+			profile[key] = value
+		end
 		return profile :: PlayerData
 	end
 
@@ -676,6 +709,18 @@ function DataSchema.new(defaults: Defaults): Schema
 			local upgraded = data :: { [string]: any }
 			upgraded.schemaVersion = 9
 			for key, value in dialogueDefaults() do
+				if upgraded[key] == nil then
+					upgraded[key] = value
+				end
+			end
+			return upgraded
+		end,
+		-- Version 10 : spécialisation du panneau du destin. Même règle : seul le champ absent reçoit « »,
+		-- et les points de `destiny` déjà gagnés ne sont pas touchés.
+		[10] = function(data: any, _now: number): any
+			local upgraded = data :: { [string]: any }
+			upgraded.schemaVersion = 10
+			for key, value in specializationDefaults() do
 				if upgraded[key] == nil then
 					upgraded[key] = value
 				end
@@ -942,13 +987,8 @@ function DataSchema.new(defaults: Defaults): Schema
 			end
 		end
 		if d.destiny ~= nil then
-			if type(d.destiny) ~= "table" then
+			if not isMapOf(d.destiny, DataSchema.LIMITS.destinyEntries, isBranchPoints) then
 				return false, "invalid destiny"
-			end
-			for key, xp in d.destiny :: { [any]: any } do
-				if type(key) ~= "string" or type(xp) ~= "number" or xp < 0 then
-					return false, "invalid destiny entry"
-				end
 			end
 		end
 		if d.discovered ~= nil then
@@ -989,6 +1029,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if not isDialogueRewarded(d.dialogueRewarded) then
 			return false, "invalid dialogueRewarded"
+		end
+		if not isSpecialization(d.specialization) then
+			return false, "invalid specialization"
 		end
 		return true, nil
 	end

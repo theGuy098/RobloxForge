@@ -213,6 +213,56 @@ return function()
 		end)
 	end)
 
+	describe("boss de référence (bug 2 : « boss non dangereux » à niveau égal)", function()
+		-- Facteurs de dégâts des boss réels du bestiaire, triés.
+		local function bossDamageFactors(): { number }
+			local factors = {}
+			for _, zone in Bestiary.zones do
+				for _, boss in zone.bosses do
+					table.insert(factors, boss.damageFactor)
+				end
+			end
+			table.sort(factors)
+			return factors
+		end
+
+		it(
+			"frappe avec la médiane des boss réels, pas avec les dégâts d'un monstre normal",
+			function()
+				local factors = bossDamageFactors()
+				local median = factors[math.ceil(#factors / 2)]
+				expect(BalanceSim.REFERENCE_BOSS_DAMAGE_FACTOR).to.equal(median)
+				expect(median > 1).to.equal(true)
+				expect(BalanceSim.referenceMonster(30, true).damageFactor).to.equal(median)
+			end
+		)
+
+		it("garde un facteur de dégâts de 1 pour le monstre normal de référence", function()
+			expect(BalanceSim.referenceMonster(30, false).damageFactor).to.equal(1)
+		end)
+
+		it("garde la vie du bestiaire pour le boss de référence", function()
+			local boss = BalanceSim.referenceMonster(30, true)
+			expect(boss.healthFactor).to.equal(Bestiary.bossHealthFactor)
+		end)
+
+		it(
+			"ne signale aucune classe « non dangereuse » à niveau égal, aux niveaux jalons",
+			function()
+				for _, classId in BalanceSim.classIds() do
+					for _, level in { 1, 30, 100, BalanceSim.MAX_LEVEL } do
+						local evaluation = BalanceSim.evaluate(level, classId)
+						expect(evaluation.boss.ratio <= BalanceSim.BOSS_SAFETY_RATIO).to.equal(true)
+					end
+				end
+			end
+		)
+
+		it("donne un facteur de dégâts fini et strictement positif", function()
+			assertFinite(BalanceSim.REFERENCE_BOSS_DAMAGE_FACTOR)
+		end)
+	end)
+
 	describe("courbes et données", function()
 		it("ne contient aucune anomalie de monotonie pour une classe", function()
 			expect(#BalanceSim.monotonyAnomalies(CLASS)).to.equal(0)
