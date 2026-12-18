@@ -38,5 +38,13 @@ return function(_validators: any): { Definition }
 			args = {},
 			rate = { capacity = 1, refill = 1 },
 		},
+		-- Progression des succès (serveur vers client) : liste compacte {id, current, target, obtained}, bornée
+		-- à 300 entrées. Envoyée à la connexion puis au plus une fois toutes les 2 s (cadence dans RewardService).
+		{
+			name = "AchievementProgress",
+			kind = "serverEvent",
+			args = {},
+			rate = { capacity = 1, refill = 0.5 },
+		},
 	}
 end

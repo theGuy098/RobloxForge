@@ -371,4 +371,184 @@ return function()
 			expect(view.tutorial.step).to.equal(nil)
 		end)
 	end)
+
+	describe("journal complet et progression des succès envoyés au client", function()
+		-- Enregistrement de journal tel que QuestJournal:entries() le renvoie (champs internes compris).
+		local function entry(id: string, overrides: { [string]: any }?): any
+			local record: { [string]: any } = {
+				id = id,
+				source = "main",
+				title = "Quête " .. id,
+				level = 1,
+				status = "available",
+				lastReset = 123,
+			}
+			for key, value in overrides or {} do
+				record[key] = value
+			end
+			return record
+		end
+
+		local function row(id: string, overrides: { [string]: any }?): any
+			local record: { [string]: any } = {
+				id = id,
+				current = 2,
+				target = 5,
+				obtained = false,
+			}
+			for key, value in overrides or {} do
+				record[key] = value
+			end
+			return record
+		end
+
+		it("le journal compact ne garde que les champs utiles, sans champs internes", function()
+			local result = QuestFlow.compactJournal({
+				entry("prologue_port", { label = "Parler à Halvard", count = 0, required = 1 }),
+			}, nil)
+			local compact = result.journal[1]
+			expect(compact.id).to.equal("prologue_port")
+			expect(compact.label).to.equal("Parler à Halvard")
+			expect(compact.count).to.equal(0)
+			expect(compact.required).to.equal(1)
+			expect(compact.lastReset).to.equal(nil)
+		end)
+
+		it("une quête sans identifiant, sans titre ou au statut inconnu est écartée", function()
+			local result = QuestFlow.compactJournal({
+				entry("", {}),
+				entry("sans_titre", { title = "" }),
+				entry("statut_bizarre", { status = "gagnee" }),
+				entry("source_bizarre", { source = "mystere" }),
+				entry("valide"),
+			}, nil)
+			expect(#result.journal).to.equal(1)
+			expect(result.journal[1].id).to.equal("valide")
+		end)
+
+		it("le journal est borné à 50 quêtes, dans l'ordre reçu", function()
+			local entries = {}
+			for i = 1, 80 do
+				table.insert(entries, entry("quete_" .. i))
+			end
+			local result = QuestFlow.compactJournal(entries, nil)
+			expect(#result.journal).to.equal(50)
+			expect(result.journal[50].id).to.equal("quete_50")
+		end)
+
+		it("un titre trop long est tronqué à 80 caractères sans couper un accent", function()
+			local title = string.rep("é", 100)
+			local result = QuestFlow.compactJournal({ entry("longue", { title = title }) }, nil)
+			expect(utf8.len(result.journal[1].title)).to.equal(80)
+			expect(result.journal[1].title).to.equal(string.rep("é", 80))
+		end)
+
+		it(
+			"une chaîne UTF-8 invalide fait écarter la quête au lieu d'être transmise",
+			function()
+				local result = QuestFlow.compactJournal({
+					entry("titre_casse", { title = "\255\254" }),
+				}, nil)
+				expect(#result.journal).to.equal(0)
+			end
+		)
+
+		it(
+			"un niveau, un compteur ou une période aberrants sont omis ou remis à zéro",
+			function()
+				local result = QuestFlow.compactJournal({
+					entry(
+						"bizarre",
+						{ level = -3, count = 1.5, required = 0, period = "mensuelle" }
+					),
+				}, nil)
+				local compact = result.journal[1]
+				expect(compact.level).to.equal(0)
+				expect(compact.count).to.equal(nil)
+				expect(compact.required).to.equal(nil)
+				expect(compact.period).to.equal(nil)
+			end
+		)
+
+		it("la quête suivie est renvoyée si elle figure dans le journal envoyé", function()
+			local result = QuestFlow.compactJournal({ entry("a"), entry("b") }, "b")
+			expect(result.trackedId).to.equal("b")
+		end)
+
+		it("la quête suivie n'est pas renvoyée si elle est absente ou hors borne", function()
+			local entries = {}
+			for i = 1, 60 do
+				table.insert(entries, entry("quete_" .. i))
+			end
+			expect(QuestFlow.compactJournal(entries, "quete_55").trackedId).to.equal(nil)
+			expect(QuestFlow.compactJournal(entries, "inconnue").trackedId).to.equal(nil)
+		end)
+
+		it(
+			"sans journal reçu, la liste est vide (compatibilité avec l'ancien serveur)",
+			function()
+				local result = QuestFlow.compactJournal(nil, nil)
+				expect(#result.journal).to.equal(0)
+				expect(result.trackedId).to.equal(nil)
+			end
+		)
+
+		it("la progression des succès garde id, progression, seuil et obtention", function()
+			local list =
+				QuestFlow.compactAchievements({ row("monstres_tues", { obtained = true }) })
+			expect(list[1].id).to.equal("monstres_tues")
+			expect(list[1].current).to.equal(2)
+			expect(list[1].target).to.equal(5)
+			expect(list[1].obtained).to.equal(true)
+		end)
+
+		it("les lignes de progression mal formées sont écartées", function()
+			local list = QuestFlow.compactAchievements({
+				row("", {}),
+				row("negatif", { current = -1 }),
+				row("seuil_nul", { target = 0 }),
+				row("obtenu_texte", { obtained = "oui" }),
+				row("fraction", { current = 1.5 }),
+				row("valide"),
+			})
+			expect(#list).to.equal(1)
+			expect(list[1].id).to.equal("valide")
+		end)
+
+		it("la progression des succès est bornée à 300 entrées", function()
+			local rows = {}
+			for i = 1, 350 do
+				table.insert(rows, row("succes_" .. i))
+			end
+			expect(#QuestFlow.compactAchievements(rows)).to.equal(300)
+		end)
+
+		it("sans liste de progression, aucune entrée (compatibilité)", function()
+			expect(#QuestFlow.compactAchievements(nil)).to.equal(0)
+			expect(#QuestFlow.compactAchievements("pas une liste")).to.equal(0)
+		end)
+
+		it("un premier envoi est toujours permis", function()
+			expect(QuestFlow.mayPush(nil, 100, 2)).to.equal(true)
+			expect(QuestFlow.pushDelay(nil, 100, 2)).to.equal(0)
+		end)
+
+		it("un envoi trop récent est refusé, avec le délai restant", function()
+			expect(QuestFlow.mayPush(10, 11.5, 2)).to.equal(false)
+			expect(QuestFlow.pushDelay(10, 11.5, 2)).to.equal(0.5)
+		end)
+
+		it("un envoi est permis exactement à l'échéance de l'intervalle", function()
+			expect(QuestFlow.mayPush(10, 12, 2)).to.equal(true)
+			expect(QuestFlow.pushDelay(10, 12, 2)).to.equal(0)
+		end)
+
+		it("une horloge qui recule ne bloque pas l'envoi", function()
+			expect(QuestFlow.mayPush(50, 10, 2)).to.equal(true)
+		end)
+
+		it("l'intervalle de cadence des succès vaut 2 secondes", function()
+			expect(QuestFlow.ACHIEVEMENT_PUSH_INTERVAL).to.equal(2)
+		end)
+	end)
 end

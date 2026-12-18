@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local QuestViewModel = require(Shared.logic.QuestViewModel)
+local Strings = require(Shared.data.Strings)
 local QuestController = require(script.Parent.Parent.Parent.controllers.QuestController)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
@@ -69,8 +70,8 @@ local function questRow(content: ScrollingFrame, order: number, row: QuestViewMo
 	local status = Theme.label(
 		column,
 		if row.tracked
-			then `{row.sourceLabel} · {row.statusLabel} · suivie`
-			else `{row.sourceLabel} · {row.statusLabel}`,
+			then Strings.get("ui_quetes_suivie", row.sourceLabel, row.statusLabel)
+			else Strings.get("ui_quetes_statut", row.sourceLabel, row.statusLabel),
 		15,
 		Theme.colors.muted
 	)
@@ -83,7 +84,12 @@ local function questRow(content: ScrollingFrame, order: number, row: QuestViewMo
 		local bar, setRatio = Theme.bar(column, Theme.colors.good, PERCENT_BAR_HEIGHT)
 		bar.LayoutOrder = 4
 		setRatio(row.percent / 100)
-		local percent = Theme.label(column, `{row.percent} %`, 15, Theme.colors.muted)
+		local percent = Theme.label(
+			column,
+			Strings.get("ui_quetes_pourcentage", row.percent),
+			15,
+			Theme.colors.muted
+		)
 		percent.LayoutOrder = 5
 	end
 
@@ -91,7 +97,9 @@ local function questRow(content: ScrollingFrame, order: number, row: QuestViewMo
 	if row.tracked or row.trackable then
 		local button = Theme.button(
 			card,
-			if row.tracked then "Ne plus suivre" else "Suivre",
+			if row.tracked
+				then Strings.get("ui_quetes_ne_plus_suivre")
+				else Strings.get("ui_quetes_suivre"),
 			if row.tracked then Theme.colors.bad else Theme.colors.accent,
 			UDim2.fromOffset(BUTTON_WIDTH, Theme.touchSize)
 		)
@@ -101,7 +109,7 @@ local function questRow(content: ScrollingFrame, order: number, row: QuestViewMo
 		button.Activated:Connect(function()
 			-- Chaîne vide = ne plus rien suivre ; sinon l'identifiant de la quête. Le serveur valide.
 			local sent = QuestController.track(if row.tracked then "" else row.id)
-			message = if sent then "" else "Action indisponible pour le moment."
+			message = if sent then "" else Strings.get("ui_quetes_action_indisponible")
 			PageManager.refresh()
 		end)
 	end
@@ -123,7 +131,7 @@ local function render(content: ScrollingFrame)
 	-- Étape du tutoriel, tant qu'il reste en cours.
 	local tutorial = QuestViewModel.tutorial(state)
 	if tutorial.visible then
-		heading(content, nextOrder(), "Tutoriel")
+		heading(content, nextOrder(), Strings.get("ui_quetes_tutoriel"))
 		if tutorial.stepTitle ~= nil then
 			note(content, nextOrder(), tutorial.stepTitle, Theme.colors.text)
 		end
@@ -133,7 +141,7 @@ local function render(content: ScrollingFrame)
 		if tutorial.canSkipStep then
 			local skip = Theme.button(
 				content,
-				"Passer l'étape",
+				Strings.get("ui_quetes_passer_etape"),
 				Theme.colors.accent,
 				UDim2.new(1, 0, 0, Theme.touchSize)
 			)
@@ -144,7 +152,7 @@ local function render(content: ScrollingFrame)
 		end
 		local skipAll = Theme.button(
 			content,
-			"Passer le tutoriel",
+			Strings.get("ui_quetes_passer_tutoriel"),
 			Theme.colors.accent,
 			UDim2.new(1, 0, 0, Theme.touchSize)
 		)
@@ -159,7 +167,7 @@ local function render(content: ScrollingFrame)
 		then state.tracked
 		else nil
 	if tracked ~= nil and tracked ~= "" then
-		note(content, nextOrder(), `Suivi : {tracked}`, Theme.colors.text)
+		note(content, nextOrder(), Strings.get("ui_quetes_suivi", tracked), Theme.colors.text)
 	end
 
 	local trackedId = if type(state) == "table" and type(state.trackedId) == "string"
@@ -167,16 +175,25 @@ local function render(content: ScrollingFrame)
 		else nil
 	local view = QuestViewModel.journal(QuestViewModel.entriesFromState(state), trackedId)
 	if view.invalid then
-		note(content, nextOrder(), "Journal indisponible pour le moment.", Theme.colors.muted)
+		note(
+			content,
+			nextOrder(),
+			Strings.get("ui_quetes_journal_indisponible"),
+			Theme.colors.muted
+		)
 		return
 	end
 	if view.empty then
-		note(content, nextOrder(), "Aucune quête active", Theme.colors.muted)
+		note(content, nextOrder(), Strings.get("ui_quetes_aucune"), Theme.colors.muted)
 		return
 	end
 
 	for _, section in view.sections do
-		heading(content, nextOrder(), `{section.title} ({#section.rows})`)
+		heading(
+			content,
+			nextOrder(),
+			Strings.get("ui_quetes_section", section.title, #section.rows)
+		)
 		for _, row in section.rows do
 			questRow(content, nextOrder(), row)
 		end
@@ -191,7 +208,7 @@ function QuestJournalPage.build(content: ScrollingFrame)
 	if not ok then
 		warn("[RobloxForge] QuestJournalPage : affichage impossible : " .. tostring(err))
 		Theme.clear(content)
-		note(content, 1, "Journal indisponible pour le moment.", Theme.colors.muted)
+		note(content, 1, Strings.get("ui_quetes_journal_indisponible"), Theme.colors.muted)
 	end
 end
 

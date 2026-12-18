@@ -1,0 +1,151 @@
+--!nocheck
+local Loader = (require :: any)(
+	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
+)
+local MenuEntries = Loader.load("logic", "MenuEntries")
+
+-- Touches déjà prises par le HUD (Hud.lua, table MENU) et par le combat : L et U ne doivent jamais y figurer.
+local TOUCHES_RESERVEES = { "I", "C", "K", "N", "F", "J", "M", "B", "T", "Q" }
+
+local function contientTouche(liste, touche)
+	for _, valeur in liste do
+		if valeur == touche then
+			return true
+		end
+	end
+	return false
+end
+
+local function identifiants(entrees)
+	local ids = {}
+	for _, entree in entrees do
+		table.insert(ids, entree.id)
+	end
+	return ids
+end
+
+return function()
+	describe("MenuEntries : drapeaux absents ou invalides", function()
+		it("ne renvoie aucune entrée si les drapeaux sont nil", function()
+			expect(#MenuEntries.optional(nil)).to.equal(0)
+		end)
+
+		it("ne renvoie aucune entrée si les drapeaux ne sont pas une table", function()
+			expect(#MenuEntries.optional("quests")).to.equal(0)
+			expect(#MenuEntries.optional(42)).to.equal(0)
+		end)
+
+		it("ne renvoie aucune entrée si les deux drapeaux sont à false", function()
+			local entrees = MenuEntries.optional({ quests = false, rewards = false })
+			expect(#entrees).to.equal(0)
+		end)
+
+		it("ne renvoie aucune entrée si les drapeaux sont absents de la table", function()
+			expect(#MenuEntries.optional({})).to.equal(0)
+		end)
+
+		it("traite une valeur non booléenne comme désactivée", function()
+			-- Un 1 ou une chaîne « true » ne doivent pas activer une page non validée.
+			expect(#MenuEntries.optional({ quests = 1, rewards = "true" })).to.equal(0)
+			expect(MenuEntries.isEnabled({ quests = 1 }, "quests")).to.equal(false)
+		end)
+	end)
+
+	describe("MenuEntries : activation de chaque drapeau", function()
+		it("ajoute seulement la page Quêtes quand le drapeau quests est actif", function()
+			local entrees = MenuEntries.optional({ quests = true, rewards = false })
+			expect(#entrees).to.equal(1)
+			expect(entrees[1].id).to.equal("quests")
+			expect(entrees[1].key).to.equal("menu_quests")
+			expect(entrees[1].shortcut).to.equal("L")
+		end)
+
+		it("ajoute seulement la page Succès quand le drapeau rewards est actif", function()
+			local entrees = MenuEntries.optional({ quests = false, rewards = true })
+			expect(#entrees).to.equal(1)
+			expect(entrees[1].id).to.equal("achievements")
+			expect(entrees[1].key).to.equal("menu_achievements")
+			expect(entrees[1].shortcut).to.equal("U")
+		end)
+
+		it("ajoute les deux pages dans l'ordre Quêtes puis Succès", function()
+			local entrees = MenuEntries.optional({ quests = true, rewards = true })
+			expect(#entrees).to.equal(2)
+			expect(entrees[1].id).to.equal("quests")
+			expect(entrees[2].id).to.equal("achievements")
+		end)
+
+		it("ignore les autres drapeaux de ServerConfig", function()
+			local entrees =
+				MenuEntries.optional({ social = true, cinematics = true, dialogue = true })
+			expect(#entrees).to.equal(0)
+		end)
+
+		it("indique le drapeau de chaque entrée", function()
+			local entrees = MenuEntries.optional({ quests = true, rewards = true })
+			expect(entrees[1].feature).to.equal("quests")
+			expect(entrees[2].feature).to.equal("rewards")
+		end)
+	end)
+
+	describe("MenuEntries : cohérence des touches et des identifiants", function()
+		it("n'utilise jamais une touche déjà prise par le HUD", function()
+			local entrees = MenuEntries.optional({ quests = true, rewards = true })
+			for _, entree in entrees do
+				expect(contientTouche(TOUCHES_RESERVEES, entree.shortcut)).to.equal(false)
+			end
+		end)
+
+		it("donne des touches différentes à chaque page", function()
+			local entrees = MenuEntries.optional({ quests = true, rewards = true })
+			expect(entrees[1].shortcut).to.never.equal(entrees[2].shortcut)
+		end)
+
+		it("donne des identifiants uniques", function()
+			local ids = identifiants(MenuEntries.optional({ quests = true, rewards = true }))
+			expect(ids[1]).to.never.equal(ids[2])
+		end)
+
+		it("donne des clés de traduction qui commencent par menu_", function()
+			local entrees = MenuEntries.optional({ quests = true, rewards = true })
+			for _, entree in entrees do
+				expect(string.sub(entree.key, 1, 5)).to.equal("menu_")
+			end
+		end)
+	end)
+
+	describe("MenuEntries : comportement pur", function()
+		it("renvoie le même résultat pour les mêmes drapeaux (déterminisme)", function()
+			local premier = MenuEntries.optional({ quests = true, rewards = false })
+			local second = MenuEntries.optional({ quests = true, rewards = false })
+			expect(#premier).to.equal(#second)
+			expect(premier[1].id).to.equal(second[1].id)
+			expect(premier[1].shortcut).to.equal(second[1].shortcut)
+		end)
+
+		it("ne laisse pas un appelant modifier les appels suivants", function()
+			local premier = MenuEntries.optional({ quests = true })
+			premier[1].shortcut = "Z"
+			table.insert(premier, { id = "intrus" })
+			local suivant = MenuEntries.optional({ quests = true })
+			expect(#suivant).to.equal(1)
+			expect(suivant[1].shortcut).to.equal("L")
+		end)
+
+		it("ne modifie pas le drapeau passé en paramètre", function()
+			local drapeaux = { quests = true }
+			MenuEntries.optional(drapeaux)
+			expect(drapeaux.quests).to.equal(true)
+			expect(drapeaux.rewards).to.equal(nil)
+		end)
+
+		it("isEnabled renvoie false pour un drapeau inconnu", function()
+			expect(MenuEntries.isEnabled({ quests = true }, "inconnu")).to.equal(false)
+		end)
+
+		it("isEnabled renvoie true seulement si le drapeau vaut exactement true", function()
+			expect(MenuEntries.isEnabled({ rewards = true }, "rewards")).to.equal(true)
+			expect(MenuEntries.isEnabled({ rewards = false }, "rewards")).to.equal(false)
+		end)
+	end)
+end

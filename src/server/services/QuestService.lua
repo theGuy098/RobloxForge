@@ -87,10 +87,16 @@ local function pushState(player: Player, data: DataService.PlayerData, messages:
 	local progress = progressOf(player, data)
 	local journal = journalOf(data)
 	local view = QuestFlow.view(progress, journal:trackedLine())
+	-- Journal complet et quête suivie : la liste est bornée et nettoyée par QuestFlow.compactJournal.
+	local tracked = journal:tracked()
+	local compact =
+		QuestFlow.compactJournal(journal:entries(), if tracked ~= nil then tracked.id else nil)
 	local payload = {
 		tutorial = view.tutorial,
 		quest = view.quest,
 		tracked = view.tracked,
+		journal = compact.journal,
+		trackedId = compact.trackedId,
 		messages = messages,
 	}
 	RemoteService.push(player, "QuestState", payload)

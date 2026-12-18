@@ -13,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AchievementData = require(Shared.data.AchievementData)
+local Strings = require(Shared.data.Strings)
 local QuestViewModel = require(Shared.logic.QuestViewModel)
 local PageManager = require(script.Parent.Parent.PageManager)
 local RewardController = require(script.Parent.Parent.Parent.controllers.RewardController)
@@ -85,14 +86,19 @@ local function achievementCard(
 	local tier = Theme.label(
 		card,
 		if row.completed
-			then `{row.tierLabel} · Terminé`
-			else `{row.tierLabel} · {row.progressText}`,
+			then Strings.get("ui_succes_termine", row.tierLabel)
+			else Strings.get("ui_succes_progression", row.tierLabel, row.progressText),
 		15,
 		Theme.colors.text
 	)
 	tier.LayoutOrder = 3
 	if row.nextTarget ~= nil and not row.completed then
-		local next = Theme.label(card, `Prochain palier : {row.nextTarget}`, 15, Theme.colors.muted)
+		local next = Theme.label(
+			card,
+			Strings.get("ui_succes_prochain_palier", row.nextTarget),
+			15,
+			Theme.colors.muted
+		)
 		next.LayoutOrder = 4
 	end
 	if row.percent ~= nil then
@@ -114,29 +120,28 @@ local function render(content: ScrollingFrame)
 		return order
 	end
 
+	note(content, nextOrder(), Strings.get("ui_succes_paliers_avant_connexion"), Theme.colors.muted)
 	note(
 		content,
 		nextOrder(),
-		"Les paliers obtenus avant cette connexion ne sont pas encore transmis par le serveur.",
-		Theme.colors.muted
-	)
-	note(
-		content,
-		nextOrder(),
-		`Succès débloqués : {view.unlocked} / {view.total} · terminés : {view.completed}`,
+		Strings.get("ui_succes_bilan", view.unlocked, view.total, view.completed),
 		Theme.colors.text
 	)
 	if view.hiddenRemaining > 0 then
 		note(
 			content,
 			nextOrder(),
-			`{view.hiddenRemaining} succès secrets restent à découvrir.`,
+			Strings.get("ui_succes_secrets", view.hiddenRemaining),
 			Theme.colors.muted
 		)
 	end
 
 	for _, section in view.sections do
-		heading(content, nextOrder(), `{section.label} ({section.unlocked} / {section.total})`)
+		heading(
+			content,
+			nextOrder(),
+			Strings.get("ui_succes_section", section.label, section.unlocked, section.total)
+		)
 		for _, row in section.rows do
 			achievementCard(content, nextOrder(), row)
 		end
@@ -151,7 +156,7 @@ function AchievementsPage.build(content: ScrollingFrame)
 	if not ok then
 		warn("[RobloxForge] AchievementsPage : affichage impossible : " .. tostring(err))
 		Theme.clear(content)
-		note(content, 1, "Succès indisponibles pour le moment.", Theme.colors.muted)
+		note(content, 1, Strings.get("ui_succes_indisponible"), Theme.colors.muted)
 	end
 end
 

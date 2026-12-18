@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AchievementData = require(Shared.data.AchievementData)
 local ReputationData = require(Shared.data.ReputationData)
 local Achievements = require(Shared.logic.Achievements)
+local QuestFlow = require(Shared.logic.QuestFlow)
 local RewardFlow = require(Shared.logic.RewardFlow)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -33,6 +34,67 @@ local function trackerOf(player: Player, data: DataService.PlayerData): any
 		trackers[player] = tracker
 	end
 	return tracker
+end
+
+-- Horloge de la cadence d'envoi de la progression des succès (secondes, monotone). Injectable pour les tests.
+RewardService.progressClock = os.clock :: () -> number
+
+-- Dernier envoi de la progression des succès, et envoi différé en attente, par joueur.
+local progressSentAt: { [Player]: number } = {}
+local progressPending: { [Player]: boolean } = {}
+
+-- Progression de chaque succès, dans l'ordre des données. Le seuil est le prochain palier, ou le dernier
+-- si tous les paliers sont acquis : le client affiche ainsi toujours une cible.
+local function achievementRows(tracker: any): { any }
+	local rows = {}
+	for _, def in AchievementData.achievements do
+		local progress = tracker:progress(def.id)
+		if progress ~= nil then
+			local lastTier = def.tiers[#def.tiers]
+			table.insert(rows, {
+				id = def.id,
+				current = progress.current,
+				target = progress.nextTarget or lastTier.target,
+				obtained = progress.tiersUnlocked > 0,
+			})
+		end
+	end
+	return rows
+end
+
+-- Envoie la progression des succès maintenant, et note l'heure de l'envoi pour la cadence suivante.
+local function sendProgress(player: Player, data: DataService.PlayerData)
+	progressSentAt[player] = RewardService.progressClock()
+	progressPending[player] = nil
+	local rows = achievementRows(trackerOf(player, data))
+	RemoteService.push(player, "AchievementProgress", {
+		entries = QuestFlow.compactAchievements(rows),
+	})
+end
+
+-- Demande un envoi de la progression. Si la cadence l'interdit, un seul envoi différé est programmé à
+-- l'échéance : le dernier état est lu à ce moment-là, donc aucune mise à jour n'est perdue ni dupliquée.
+local function requestProgress(player: Player, data: DataService.PlayerData)
+	local now = RewardService.progressClock()
+	local interval = QuestFlow.ACHIEVEMENT_PUSH_INTERVAL
+	if QuestFlow.mayPush(progressSentAt[player], now, interval) then
+		sendProgress(player, data)
+		return
+	end
+	if progressPending[player] == true then
+		return
+	end
+	progressPending[player] = true
+	task.delay(QuestFlow.pushDelay(progressSentAt[player], now, interval), function()
+		-- Joueur parti entre-temps (forget a effacé le suivi) : on n'envoie rien.
+		if progressPending[player] ~= true or trackers[player] == nil then
+			return
+		end
+		local current = DataService.get(player)
+		if current ~= nil then
+			sendProgress(player, current)
+		end
+	end)
 end
 
 local function pushDailyState(player: Player, data: DataService.PlayerData, now: number)
@@ -105,6 +167,10 @@ function RewardService.notifyStat(player: Player, statName: string, delta: numbe
 		return
 	end
 	data.achievements = tracker:serialize()
+	-- Un montant accepté peut avoir fait progresser un succès sans franchir de palier : on le signale au client.
+	if reason == nil then
+		requestProgress(player, data)
+	end
 	if #unlocks == 0 then
 		return
 	end
@@ -168,12 +234,16 @@ function RewardService.pushInitial(player: Player)
 	local data = DataService.get(player)
 	if data ~= nil then
 		pushDailyState(player, data, RewardService.clock())
+		-- Première progression de la session : jamais envoyée auparavant, donc toujours permise.
+		sendProgress(player, data)
 	end
 end
 
--- À appeler quand le joueur quitte : libère le suivi des succès de la session.
+-- À appeler quand le joueur quitte : libère le suivi des succès et la cadence d'envoi de la session.
 function RewardService.forget(player: Player)
 	trackers[player] = nil
+	progressSentAt[player] = nil
+	progressPending[player] = nil
 end
 
 function RewardService.start()

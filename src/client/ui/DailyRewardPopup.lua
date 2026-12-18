@@ -11,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local QuestViewModel = require(Shared.logic.QuestViewModel)
+local Strings = require(Shared.data.Strings)
 local ItemIcon = require(script.Parent.ItemIcon)
 local RewardController = require(script.Parent.Parent.controllers.RewardController)
 local Theme = require(script.Parent.Theme)
@@ -62,7 +63,7 @@ local function render()
 	Theme.clear(target)
 	local view = QuestViewModel.daily(lastState, materialName)
 	if view == nil then
-		line(target, 1, "Récompense indisponible pour le moment.", 15, Theme.colors.muted)
+		line(target, 1, Strings.get("ui_recompense_indisponible"), 15, Theme.colors.muted)
 		if claimButton ~= nil then
 			claimButton.Visible = false
 		end
@@ -71,12 +72,13 @@ local function render()
 
 	line(target, 1, view.streakText, 15, Theme.colors.muted)
 	if view.canClaim then
-		line(target, 2, "Récompense du jour", 18, Theme.colors.text).Font = Theme.fonts.title
+		line(target, 2, Strings.get("ui_recompense_du_jour"), 18, Theme.colors.text).Font =
+			Theme.fonts.title
 		for index, text in view.rewardLines do
 			line(target, 2 + index, text, 17, Theme.colors.text)
 		end
 	else
-		line(target, 2, "Récompense du jour reçue", 18, Theme.colors.text).Font =
+		line(target, 2, Strings.get("ui_recompense_recue"), 18, Theme.colors.text).Font =
 			Theme.fonts.title
 		if view.countdownText ~= nil then
 			line(target, 3, view.countdownText, 15, Theme.colors.muted)
@@ -85,7 +87,9 @@ local function render()
 
 	if claimButton ~= nil then
 		claimButton.Visible = view.canClaim
-		claimButton.Text = if awaitingClaim then "Réclamation en cours…" else "Réclamer"
+		claimButton.Text = if awaitingClaim
+			then Strings.get("ui_recompense_reclamation_cours")
+			else Strings.get("ui_recompense_reclamer")
 		claimButton.AutoButtonColor = false
 	end
 end
@@ -129,7 +133,7 @@ local function build()
 	content.AutomaticSize = Enum.AutomaticSize.Y
 	Theme.listLayout(content, 8)
 
-	local heading = Theme.title(content, "Récompense quotidienne")
+	local heading = Theme.title(content, Strings.get("ui_recompense_titre"))
 	heading.LayoutOrder = 0
 
 	local inner = Theme.frame(content, Theme.colors.panel, UDim2.fromScale(1, 0))
@@ -141,7 +145,7 @@ local function build()
 
 	local claim = Theme.button(
 		content,
-		"Réclamer",
+		Strings.get("ui_recompense_reclamer"),
 		Theme.colors.good,
 		UDim2.new(1, 0, 0, Theme.touchSize + 4)
 	)
@@ -161,8 +165,12 @@ local function build()
 	end)
 	claimButton = claim
 
-	local later =
-		Theme.button(content, "Plus tard", Theme.colors.accent, UDim2.new(1, 0, 0, Theme.touchSize))
+	local later = Theme.button(
+		content,
+		Strings.get("ui_recompense_plus_tard"),
+		Theme.colors.accent,
+		UDim2.new(1, 0, 0, Theme.touchSize)
+	)
 	later.LayoutOrder = 3
 	later.Activated:Connect(close)
 end

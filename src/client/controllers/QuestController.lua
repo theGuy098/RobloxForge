@@ -72,6 +72,23 @@ function QuestController.onChanged(callback: (any) -> ()): () -> ()
 	end
 end
 
+-- Journal complet reçu (toutes les quêtes connues du serveur). Compatibilité : un état sans `journal`
+-- (ancienne version du serveur) donne simplement une liste vide.
+function QuestController.getJournal(): { any }
+	if state ~= nil and typeof(state.journal) == "table" then
+		return state.journal
+	end
+	return {}
+end
+
+-- Identifiant de la quête suivie, ou nil si rien n'est suivi ou si le serveur ne le transmet pas.
+function QuestController.getTrackedId(): string?
+	if state ~= nil and typeof(state.trackedId) == "string" then
+		return state.trackedId
+	end
+	return nil
+end
+
 -- Demande de passer l'étape en cours (« step ») ou tout le tutoriel (« tutorial »).
 function QuestController.skipTutorial(choice: string): boolean
 	local ok, sent = pcall(RemoteClient.fire, "TutorialSkip", choice)

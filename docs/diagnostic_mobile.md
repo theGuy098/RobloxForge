@@ -64,3 +64,15 @@ Chaque ligne a la forme `[E] 12 s message`.
 - La zone affichée est lue sur l'intitulé de zone à l'écran. Si cet intitulé change de structure, la zone affiche `?`.
 - Rien de ce qui concerne l'affichage n'a été testé sur un téléphone réel : la logique est testée sous Lune,
   l'interface reste à valider sur appareil.
+
+## Avant un essai Studio : drapeaux et test de fumée
+
+Cette surcouche n'est pas derrière un drapeau : elle est toujours chargée. Les fonctions récentes, elles, sont
+activées ou coupées dans `ServerConfig.features`.
+
+- Pour voir l'état de chaque drapeau sans ouvrir Studio : `lune run tools/lune/check_flags`. Le tableau indique
+  les drapeaux actifs et marque « risqué » ceux qui n'ont pas encore été validés en Studio.
+- Le test de fumée (`tools/studio/smoke_test.luau`) vérifie aussi que les modules de chaque drapeau **actif** se
+  chargent sans erreur. Il ne démarre rien : un drapeau actif dont le module casse apparaît en « ÉCHEC ».
+- Les drapeaux risqués restent à `false` par défaut. La suite `tests/FeatureFlags.spec.lua` échoue si l'un d'eux
+  est activé, pour que l'activation soit un choix délibéré.

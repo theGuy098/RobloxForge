@@ -2,6 +2,7 @@
 -- Interface permanente : statistiques en bas à gauche (sans fond), menu latéral à droite qui glisse
 -- depuis le bord (ouvert par une petite flèche), bouton d'attaque sur mobile.
 -- Raccourcis : I inventaire, C personnage, K classes, B arsenal (créateur du jeu), T test (Studio).
+-- L quêtes et U succès : seulement si leur drapeau est actif dans ServerConfig.features.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,6 +14,7 @@ local ProximityPromptService = game:GetService("ProximityPromptService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MarketStrings = require(Shared.data.MarketStrings)
 local Strings = require(Shared.data.Strings)
+local MenuEntries = require(Shared.logic.MenuEntries)
 local State = require(script.Parent.Parent.controllers.State)
 local CharacterPage = require(script.Parent.pages.CharacterPage)
 local ClassesPage = require(script.Parent.pages.ClassesPage)
@@ -95,6 +97,35 @@ local MENU = {
 	},
 }
 
+-- Pages optionnelles (drapeau dans ServerConfig.features). Le require reste dans une fonction : sans drapeau,
+-- le module n'est jamais chargé et le HUD se comporte exactement comme avant.
+local OPTIONAL_PAGES: { [string]: () -> any } = {
+	quests = function()
+		return require(script.Parent.pages.QuestJournalPage)
+	end,
+	achievements = function()
+		return require(script.Parent.pages.AchievementsPage)
+	end,
+}
+
+-- Chargement protégé : une erreur retire seulement ce panneau, le reste du HUD démarre normalement.
+local function requireOptional(name: string, load: () -> any): any?
+	local ok, result = pcall(load)
+	if ok then
+		return result
+	end
+	warn("[RobloxForge] " .. name .. " : " .. tostring(result))
+	return nil
+end
+
+-- Démarrage protégé d'un panneau : un échec n'empêche ni les autres panneaux ni le HUD.
+local function startPanel(name: string, panel: any)
+	local ok, err = pcall(panel.start)
+	if not ok then
+		warn("[RobloxForge] " .. name .. ".start : " .. tostring(err))
+	end
+end
+
 local function statLine(parent: Instance, order: number, size: number, color: Color3): TextLabel
 	local label = Theme.label(parent, "", size, color)
 	label.LayoutOrder = order
@@ -174,8 +205,37 @@ function Hud.start()
 	column.Parent = gui
 	Theme.listLayout(column, 8)
 
+	-- Menu effectif : la table MENU, avec les pages optionnelles activées insérées juste après « Classes ».
+	-- Sans drapeau actif, le menu est exactement MENU.
+	local features = require(Shared.data.ServerConfig).features
+	local optionalSpecs = MenuEntries.optional(features)
+	local optionalPages: { [string]: any } = {}
+	for _, spec in optionalSpecs do
+		local load = OPTIONAL_PAGES[spec.id]
+		if load ~= nil then
+			optionalPages[spec.id] = requireOptional(spec.id, load)
+		end
+	end
+	local menu: { any } = {}
+	for _, entry in MENU do
+		table.insert(menu, entry)
+		if entry.id == "classes" then
+			for _, spec in optionalSpecs do
+				local page = optionalPages[spec.id]
+				if page ~= nil then
+					table.insert(menu, {
+						id = spec.id,
+						key = spec.key,
+						shortcut = (Enum.KeyCode :: any)[spec.shortcut],
+						build = page.build,
+					})
+				end
+			end
+		end
+	end
+
 	local menuButtons: { [string]: TextButton } = {}
-	for index, entry in MENU do
+	for index, entry in menu do
 		if entry.studioOnly ~= true or studio then
 			PageManager.register(gui, entry.id, entry.key, entry.build)
 		end
@@ -204,6 +264,22 @@ function Hud.start()
 	TestPage.setRefresh(PageManager.refresh)
 	ArsenalPage.start()
 	MarketPage.start()
+	-- Pages optionnelles chargées plus haut : seules celles dont le require a réussi sont démarrées.
+	for _, spec in optionalSpecs do
+		local page = optionalPages[spec.id]
+		if page ~= nil then
+			startPanel(spec.id, page)
+		end
+	end
+	-- Récompense quotidienne : son module n'est chargé et démarré que si le drapeau rewards est actif.
+	if MenuEntries.isEnabled(features, "rewards") then
+		local popup = requireOptional("DailyRewardPopup", function()
+			return require(script.Parent.DailyRewardPopup)
+		end)
+		if popup ~= nil then
+			startPanel("DailyRewardPopup", popup)
+		end
+	end
 
 	local open = false
 	local tween = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -244,7 +320,7 @@ function Hud.start()
 			end
 			focused:ReleaseFocus()
 		end
-		for _, entry in MENU do
+		for _, entry in menu do
 			local button: TextButton? = menuButtons[entry.id]
 			if input.KeyCode == entry.shortcut and button ~= nil and button.Visible then
 				PageManager.toggle(entry.id)

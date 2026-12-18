@@ -18,11 +18,25 @@ client et ce qui reste à brancher. Rien n'est encore branché dans `init.server
 
 | Nom | Type | Arguments validés | Rôle |
 |---|---|---|---|
-| `QuestState` | serverEvent | aucun | État compact (tutoriel, quête, ligne suivie, messages) |
+| `QuestState` | serverEvent | aucun | État compact : tutoriel, quête principale, ligne suivie, messages, **journal** (`journal`, ≤ 50 quêtes) et **quête suivie** (`trackedId`) |
 | `TutorialSkip` | event | `oneOf {"step","tutorial"}` | Passe l'étape (refusée avant le délai) ou tout le tutoriel |
 | `QuestTrack` | event | chaîne 0 à 64 caractères | Suit une quête du journal ; chaîne vide = ne plus suivre |
 
 Le client ne peut jamais valider une étape : aucun remote ne le permet.
+
+### Contenu de `QuestState` (W12_T2)
+
+| Champ | Contenu | Borne |
+|---|---|---|
+| `journal` | liste de quêtes `{ id, source, title, level, status, label?, count?, required?, period? }`, triée comme `QuestJournal` (quête suivie d'abord) | ≤ 50 quêtes, titres et libellés ≤ 80 caractères |
+| `trackedId` | identifiant de la quête suivie ; absent si rien n'est suivi ou si la quête n'est pas dans `journal` | — |
+
+Le nettoyage est fait par `QuestFlow.compactJournal` (logique pure) : une quête sans identifiant, sans titre
+ou au statut inconnu est écartée, une chaîne UTF-8 invalide aussi. Un client qui reçoit un état sans `journal`
+(ancien serveur) affiche une liste vide : `QuestController.getJournal()` et `getTrackedId()` ne lèvent jamais d'erreur.
+
+Côté client, `QuestController.getJournal()` renvoie la liste reçue et `QuestController.getTrackedId()` l'identifiant
+suivi. `QuestViewModel.entriesFromState` lit déjà `journal` et retombe sur la quête principale si le champ manque.
 
 ## 3. Événements à émettre (côté serveur)
 

@@ -422,4 +422,178 @@ function QuestFlow.view(progress: Progress, trackedLine: string?, options: Optio
 	}
 end
 
+-- ---------------------------------------------------------------------------------------------
+-- État complet envoyé au client : journal de quêtes, quête suivie et progression des succès.
+-- Toutes les listes sont bornées et nettoyées ici, car elles viennent de la sauvegarde du joueur.
+-- ---------------------------------------------------------------------------------------------
+
+-- Nombre maximal de quêtes dans le journal transmis (le journal complet reste côté serveur).
+QuestFlow.MAX_JOURNAL_ENTRIES = 50
+-- Nombre maximal de lignes de progression de succès transmises en une fois.
+QuestFlow.MAX_ACHIEVEMENT_ENTRIES = 300
+-- Longueur maximale, en caractères, d'un titre, d'un libellé d'objectif ou d'un message.
+QuestFlow.MAX_TEXT_CHARS = 80
+-- Intervalle minimal entre deux envois de la progression des succès à un même joueur, en secondes.
+-- Il protège le remote : un joueur qui enchaîne les actions ne fait pas partir un envoi par action.
+QuestFlow.ACHIEVEMENT_PUSH_INTERVAL = 2
+
+-- Plafond des compteurs de progression. Au-delà, la valeur est aberrante et la ligne est écartée.
+local MAX_PROGRESS = 1000000
+local JOURNAL_SOURCES = { "main", "side", "periodic" }
+local JOURNAL_STATUSES = { "available", "active", "locked", "done" }
+local JOURNAL_PERIODS = { "daily", "weekly" }
+
+-- Tronque un texte à `maxChars` caractères, et non à `maxChars` octets : un accent ne doit jamais être
+-- coupé en deux. Renvoie nil si la chaîne n'est pas de l'UTF-8 valide, ce qui évite de transmettre un
+-- texte illisible au client.
+local function clipText(value: any, maxChars: number): string?
+	if typeof(value) ~= "string" then
+		return nil
+	end
+	local length = utf8.len(value)
+	if length == nil then
+		return nil
+	end
+	if length <= maxChars then
+		return value
+	end
+	-- Octet de départ du caractère qui suit la limite : tout ce qui précède tient dans la limite.
+	local cut = utf8.offset(value, maxChars + 1) or (#value + 1)
+	return string.sub(value, 1, cut - 1)
+end
+
+-- Ligne compacte d'une quête. Une quête sans identifiant, sans titre ou au statut inconnu est écartée.
+-- Les champs facultatifs mal typés sont simplement omis : la quête reste affichable.
+local function compactEntry(entry: any): { [string]: any }?
+	if typeof(entry) ~= "table" then
+		return nil
+	end
+	local fields = entry :: { [string]: any }
+	local title = clipText(fields.title, QuestFlow.MAX_TEXT_CHARS)
+	if not isIdentifier(fields.id) or title == nil or title == "" then
+		return nil
+	end
+	if table.find(JOURNAL_SOURCES, fields.source) == nil then
+		return nil
+	end
+	if table.find(JOURNAL_STATUSES, fields.status) == nil then
+		return nil
+	end
+
+	local compact: { [string]: any } = {
+		id = fields.id,
+		source = fields.source,
+		title = title,
+		-- Niveau absent ou aberrant : 0, ce qui classe la quête au début sans la rendre fausse.
+		level = if isInteger(fields.level, 0, MAX_LEVEL) then fields.level else 0,
+		status = fields.status,
+	}
+	if typeof(fields.label) == "string" then
+		compact.label = clipText(fields.label, QuestFlow.MAX_TEXT_CHARS)
+	end
+	if isInteger(fields.count, 0, MAX_PROGRESS) then
+		compact.count = fields.count
+	end
+	if isInteger(fields.required, 1, MAX_PROGRESS) then
+		compact.required = fields.required
+	end
+	if table.find(JOURNAL_PERIODS, fields.period) ~= nil then
+		compact.period = fields.period
+	end
+	return compact
+end
+
+-- Journal compact et quête suivie, prêts pour le remote QuestState. `entries` est la liste triée par
+-- QuestJournal (quête suivie d'abord) : la borne garde donc toujours la quête suivie si elle existe.
+-- L'identifiant suivi n'est renvoyé que s'il figure dans la liste envoyée, pour que le client ne pointe
+-- jamais vers une quête absente.
+function QuestFlow.compactJournal(
+	entries: any,
+	trackedId: any
+): { journal: { any }, trackedId: string? }
+	local list: { any } = {}
+	if typeof(entries) == "table" then
+		for _, entry in entries do
+			if #list >= QuestFlow.MAX_JOURNAL_ENTRIES then
+				break
+			end
+			local compact = compactEntry(entry)
+			if compact ~= nil then
+				table.insert(list, compact)
+			end
+		end
+	end
+
+	local tracked: string? = nil
+	if isIdentifier(trackedId) then
+		for _, compact in list do
+			if compact.id == trackedId then
+				tracked = trackedId :: string
+				break
+			end
+		end
+	end
+	return { journal = list, trackedId = tracked }
+end
+
+-- Progression d'un succès, prête pour le remote AchievementProgress.
+-- `current` : progression exacte. `target` : seuil du prochain palier (ou du dernier si tout est acquis).
+-- `obtained` : au moins un palier franchi.
+export type AchievementProgressEntry = {
+	id: string,
+	current: number,
+	target: number,
+	obtained: boolean,
+}
+
+-- Bilan de progression des succès. `rows` contient des lignes déjà calculées par le service ; cette
+-- fonction ne garde que les lignes bien formées et s'arrête à MAX_ACHIEVEMENT_ENTRIES. Une ligne au seuil
+-- nul ou à la progression négative est écartée, pour qu'un calcul fautif ne s'affiche pas.
+function QuestFlow.compactAchievements(rows: any): { AchievementProgressEntry }
+	local list: { AchievementProgressEntry } = {}
+	if typeof(rows) ~= "table" then
+		return list
+	end
+	for _, row in rows do
+		if #list >= QuestFlow.MAX_ACHIEVEMENT_ENTRIES then
+			break
+		end
+		if typeof(row) == "table" then
+			local fields = row :: { [string]: any }
+			if
+				isIdentifier(fields.id)
+				and isInteger(fields.current, 0, MAX_PROGRESS)
+				and isInteger(fields.target, 1, MAX_PROGRESS)
+				and typeof(fields.obtained) == "boolean"
+			then
+				table.insert(list, {
+					id = fields.id,
+					current = fields.current,
+					target = fields.target,
+					obtained = fields.obtained,
+				})
+			end
+		end
+	end
+	return list
+end
+
+-- Vrai si un envoi est permis à l'instant `now`, sachant le dernier envoi `lastSentAt` (nil = jamais).
+-- Une horloge qui recule (lastSentAt dans le futur) autorise l'envoi : on repart de `now` au lieu de
+-- bloquer le joueur jusqu'au retour de l'ancienne date.
+function QuestFlow.mayPush(lastSentAt: number?, now: number, minInterval: number): boolean
+	if lastSentAt == nil or now < lastSentAt then
+		return true
+	end
+	return now - lastSentAt >= minInterval
+end
+
+-- Délai, en secondes, avant le prochain envoi permis. Zéro si l'envoi est déjà permis.
+function QuestFlow.pushDelay(lastSentAt: number?, now: number, minInterval: number): number
+	if QuestFlow.mayPush(lastSentAt, now, minInterval) then
+		return 0
+	end
+	return minInterval - (now - (lastSentAt :: number))
+end
+
 return QuestFlow

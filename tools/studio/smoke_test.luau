@@ -94,9 +94,132 @@ for _, root in roots do
 	end
 end
 
+-- Drapeaux actifs : pour chacun, on vérifie que ses services et contrôleurs se chargent, sans rien démarrer.
+-- Chaque entrée donne le dossier de départ (server, client ou shared) puis le chemin jusqu'au ModuleScript.
+-- Un drapeau absent de cette table, mais actif, est signalé : il faut déclarer son module ici.
+local FEATURE_MODULES = {
+	cliffWalls = { { "server", "services", "CliffWallService" } },
+	caveAmbience = { { "client", "controllers", "CaveAmbienceController" } },
+	music = { { "client", "controllers", "MusicController" } },
+	dayNightWeather = { { "client", "controllers", "AtmosphereController" } },
+	audioMix = { { "client", "controllers", "AudioMixController" } },
+	bossTelegraph = {
+		{ "server", "services", "BossPhaseService" },
+		{ "client", "controllers", "BossTelegraphController" },
+	},
+	settingsScreen = { { "client", "ui", "SettingsScreen" } },
+	loadingScreen = { { "client", "ui", "LoadingScreenView" } },
+	dialogue = {
+		{ "server", "services", "DialogueService" },
+		{ "client", "controllers", "DialogueController" },
+	},
+	monetisation = { { "server", "services", "PurchaseService" } },
+	quests = {
+		{ "server", "services", "QuestService" },
+		{ "client", "controllers", "QuestController" },
+	},
+	rewards = {
+		{ "server", "services", "RewardService" },
+		{ "client", "controllers", "RewardController" },
+	},
+	cinematics = {
+		{ "server", "services", "CinematicService" },
+		{ "client", "controllers", "CinematicController" },
+	},
+	social = {
+		{ "server", "services", "PartyService" },
+		{ "server", "services", "ChatService" },
+		{ "client", "controllers", "SocialController" },
+	},
+}
+
+-- Suit un chemin de noms à partir d'un dossier ; renvoie nil dès qu'un maillon manque.
+local function findPath(start: Instance?, path: { string }): Instance?
+	local node = start
+	for _, childName in path do
+		if node == nil then
+			return nil
+		end
+		node = node:FindFirstChild(childName)
+	end
+	return node
+end
+
+local featureRoots = {
+	server = ServerScriptService:FindFirstChild("Server"),
+	client = StarterPlayer:FindFirstChild("StarterPlayerScripts")
+		and StarterPlayer.StarterPlayerScripts:FindFirstChild("Client"),
+	shared = ReplicatedStorage:FindFirstChild("Shared"),
+}
+
+local flagsActive = 0
+local flagModulesChecked = 0
+local configModule = findPath(featureRoots.shared, { "data", "ServerConfig" })
+local okConfig, ServerConfigModule = pcall(function()
+	return if configModule then require(configModule :: any) else nil
+end)
+
+if
+	not okConfig
+	or type(ServerConfigModule) ~= "table"
+	or type(ServerConfigModule.features) ~= "table"
+then
+	record("ServerConfig.features : configuration illisible, drapeaux non vérifiés")
+else
+	local flagNames = {}
+	for flagName in ServerConfigModule.features do
+		table.insert(flagNames, flagName)
+	end
+	table.sort(flagNames)
+	for _, flagName in flagNames do
+		if ServerConfigModule.features[flagName] == true then
+			flagsActive += 1
+			local entries = FEATURE_MODULES[flagName]
+			if entries == nil then
+				record(
+					"drapeau « "
+						.. flagName
+						.. " » actif sans module déclaré dans smoke_test.luau"
+				)
+			else
+				for _, entry in entries do
+					-- Le premier élément est le dossier de départ ; le reste est le chemin. La table déclarée
+					-- n'est pas modifiée, pour que le script reste relançable dans la même session.
+					local rootName = entry[1]
+					local path = table.move(entry, 2, #entry, 1, {})
+					local moduleInstance = findPath(featureRoots[rootName], path)
+					local label = "drapeau « "
+						.. flagName
+						.. " » : "
+						.. rootName
+						.. "."
+						.. table.concat(path, ".")
+					if moduleInstance == nil or not moduleInstance:IsA("ModuleScript") then
+						record(label .. " : module introuvable")
+					else
+						flagModulesChecked += 1
+						local okFeature, featureError = pcall(require, moduleInstance)
+						if not okFeature then
+							record(label .. " : " .. tostring(featureError))
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
 for _, message in failures do
 	warn(PREFIX .. "ÉCHEC  " .. message)
 end
+print(
+	string.format(
+		"%sDrapeaux actifs : %d, modules de drapeaux vérifiés : %d",
+		PREFIX,
+		flagsActive,
+		flagModulesChecked
+	)
+)
 print(
 	string.format(
 		"%s%d modules chargés, %d échecs (%d validate() appelés)",

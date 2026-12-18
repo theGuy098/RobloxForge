@@ -21,6 +21,7 @@ local AccessibilityData = require(Shared.data.AccessibilityData)
 local AudioMix = require(Shared.logic.AudioMix)
 local Locale = require(Shared.logic.Locale)
 local SettingsModel = require(Shared.logic.SettingsModel)
+local Strings = require(Shared.data.Strings)
 local AudioMixController = require(script.Parent.Parent.controllers.AudioMixController)
 local LanguageController = require(script.Parent.Parent.controllers.LanguageController)
 local QualityController = require(script.Parent.Parent.controllers.QualityController)
@@ -29,40 +30,40 @@ local Theme = require(script.Parent.Theme)
 
 local SettingsScreen = {}
 
-local TITLE = "Réglages"
 -- Attributs du joueur gardant le choix de qualité et la langue pendant la session.
 local QUALITY_ATTRIBUTE = "QualiteChoix"
 local LANGUAGE_ATTRIBUTE = "Language"
 
-local VOLUME_LABELS: { [string]: string } = {
-	master = "Volume général",
-	music = "Musique",
-	effects = "Effets sonores",
-	voices = "Voix des PNJ",
-	ambience = "Ambiance",
-	ui = "Interface",
+-- Clés de traduction des libellés (voir Strings.lua). Une valeur absente de la table garde son identifiant.
+local VOLUME_KEYS: { [string]: string } = {
+	master = "ui_reglages_volume_general",
+	music = "ui_reglages_volume_musique",
+	effects = "ui_reglages_volume_effets",
+	voices = "ui_reglages_volume_voix",
+	ambience = "ui_reglages_volume_ambiance",
+	ui = "ui_reglages_volume_interface",
 }
 -- Un appui sur « - » ou « + » change le volume de 10 %.
 local VOLUME_STEP = 0.1
 -- Volumes arrondis au 5 % près : évite les flottants du type 0,30000000004 à l'affichage.
 local VOLUME_GRID = 20
 
-local QUALITY_LABELS: { [string]: string } = {
-	auto = "Auto",
-	bas = "Bas",
-	moyen = "Moyen",
-	haut = "Haut",
+local QUALITY_KEYS: { [string]: string } = {
+	auto = "ui_reglages_qualite_auto",
+	bas = "ui_reglages_qualite_bas",
+	moyen = "ui_reglages_qualite_moyen",
+	haut = "ui_reglages_qualite_haut",
 }
 local LANGUAGE_LABELS: { [string]: string } = {
 	fr = "Français",
 	en = "English",
 }
 -- Libellés courts pour tenir dans un bouton sur petit écran.
-local MODE_SHORT_LABELS: { [string]: string } = {
-	none = "Aucun",
-	protanopia = "Protanopie",
-	deuteranopia = "Deutéranopie",
-	tritanopia = "Tritanopie",
+local MODE_KEYS: { [string]: string } = {
+	none = "ui_reglages_daltonisme_aucun",
+	protanopia = "ui_reglages_daltonisme_protanopie",
+	deuteranopia = "ui_reglages_daltonisme_deuteranopie",
+	tritanopia = "ui_reglages_daltonisme_tritanopie",
 }
 
 -- Largeur du libellé et du bouton d'une ligne, en fraction de la largeur de la rangée.
@@ -91,12 +92,21 @@ local function safely(what: string, action: () -> ())
 	end
 end
 
+-- Libellé traduit d'une valeur, à partir de la table de clés. Une valeur inconnue s'affiche telle quelle.
+local function labelOf(keys: { [string]: string }, value: string): string
+	local key = keys[value]
+	if key == nil then
+		return value
+	end
+	return Strings.get(key)
+end
+
 local function percentOf(scale: number): string
 	return string.format("%d %%", math.round(scale * 100))
 end
 
 local function yesNo(value: boolean): string
-	return if value then "Oui" else "Non"
+	return if value then Strings.get("ui_reglages_oui") else Strings.get("ui_reglages_non")
 end
 
 -- Relit les réglages depuis les attributs et les contrôleurs, pour que le panneau reflète l'état réel.
@@ -149,7 +159,7 @@ local function ensureGui(): ScreenGui
 	sizeLimit.MaxSize = PANEL_MAX_SIZE
 	sizeLimit.Parent = panel
 
-	local header = Theme.title(panel, TITLE)
+	local header = Theme.title(panel, Strings.get("ui_reglages_titre"))
 	header.AutomaticSize = Enum.AutomaticSize.None
 	header.Position = UDim2.fromOffset(14, 0)
 	header.Size = UDim2.new(1, -(Theme.touchSize + 28), 0, Theme.touchSize)
@@ -260,7 +270,7 @@ end
 
 -- Ligne de volume : nom, « - », pourcentage, « + ».
 local function volumeRow(target: ScrollingFrame, order: number, group: string)
-	local frame = row(target, order, VOLUME_LABELS[group] or group)
+	local frame = row(target, order, labelOf(VOLUME_KEYS, group))
 
 	local box = Instance.new("Frame")
 	box.BackgroundTransparency = 1
@@ -362,9 +372,9 @@ function render()
 	end
 	local current = model
 
-	heading(target, nextOrder(), "Accessibilité")
+	heading(target, nextOrder(), Strings.get("ui_reglages_accessibilite"))
 	do
-		local frame = row(target, nextOrder(), "Taille du texte")
+		local frame = row(target, nextOrder(), Strings.get("ui_reglages_taille_texte"))
 		rowButton(frame, percentOf(current.accessibility.textScale), Theme.colors.accent, function()
 			setAccessibility(
 				"textScale",
@@ -374,34 +384,34 @@ function render()
 		end)
 	end
 	do
-		local frame = row(target, nextOrder(), "Daltonisme")
+		local frame = row(target, nextOrder(), Strings.get("ui_reglages_daltonisme"))
 		local mode: string = current.accessibility.colorblind
-		rowButton(frame, MODE_SHORT_LABELS[mode] or mode, Theme.colors.accent, function()
+		rowButton(frame, labelOf(MODE_KEYS, mode), Theme.colors.accent, function()
 			setAccessibility("colorblind", Accessibility.nextMode(model.accessibility.colorblind))
 			render()
 		end)
 	end
 	do
-		local frame = row(target, nextOrder(), "Réduire les mouvements")
+		local frame = row(target, nextOrder(), Strings.get("ui_reglages_reduire_mouvements"))
 		rowButton(frame, yesNo(current.accessibility.reduceMotion), Theme.colors.accent, function()
 			setAccessibility("reduceMotion", not model.accessibility.reduceMotion)
 			render()
 		end)
 	end
 
-	heading(target, nextOrder(), "Volumes")
+	heading(target, nextOrder(), Strings.get("ui_reglages_volumes"))
 	for _, group in AudioMix.groups do
 		volumeRow(target, nextOrder(), group)
 	end
 
-	heading(target, nextOrder(), "Qualité graphique")
+	heading(target, nextOrder(), Strings.get("ui_reglages_qualite"))
 	local qualityOptions = {}
 	for _, choice in SettingsModel.QUALITY_CHOICES do
-		table.insert(qualityOptions, { value = choice, label = QUALITY_LABELS[choice] or choice })
+		table.insert(qualityOptions, { value = choice, label = labelOf(QUALITY_KEYS, choice) })
 	end
 	segmentedRow(target, nextOrder(), qualityOptions, current.quality, setQuality)
 
-	heading(target, nextOrder(), "Langue")
+	heading(target, nextOrder(), Strings.get("ui_reglages_langue"))
 	local languageOptions = {}
 	for _, code in Locale.SUPPORTED do
 		table.insert(languageOptions, { value = code, label = LANGUAGE_LABELS[code] or code })

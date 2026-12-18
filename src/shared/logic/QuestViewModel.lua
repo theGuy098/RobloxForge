@@ -16,6 +16,19 @@ local function load(group: string, name: string): any
 end
 
 local QuestJournal = load("logic", "QuestJournal")
+-- Table de textes : chaque libellé affiché passe par elle. Le viewmodel ne fabrique aucun texte français.
+local Strings = load("data", "Strings")
+
+-- Traducteur : une clé de Strings et ses arguments de format, renvoie le texte affiché. Les pages injectent
+-- Strings.get. Sans traducteur, Strings.get est utilisé : la langue choisie s'applique alors aussi ici.
+export type Translator = (key: string, ...any) -> string
+
+local function resolve(translate: Translator?): Translator
+	if translate ~= nil then
+		return translate
+	end
+	return Strings.get
+end
 
 -- Enregistrement d'une quête (même forme que QuestJournal.Entry).
 export type Entry = {
@@ -128,37 +141,38 @@ export type DailyRewardView = {
 
 local QuestViewModel = {}
 
+-- Les valeurs sont des CLÉS de Strings (et non des textes) : le texte dépend de la langue choisie.
 local SECTION_ORDER = { "active", "available", "locked", "done" }
-local SECTION_TITLES: { [string]: string } = {
-	active = "En cours",
-	available = "Disponibles",
-	locked = "Verrouillées",
-	done = "Terminées",
+local SECTION_KEYS: { [string]: string } = {
+	active = "ui_quetes_vm_section_active",
+	available = "ui_quetes_vm_section_available",
+	locked = "ui_quetes_vm_section_locked",
+	done = "ui_quetes_vm_section_done",
 }
-local SOURCE_LABELS: { [string]: string } = {
-	main = "Intrigue",
-	side = "Secondaire",
-	periodic = "Périodique",
+local SOURCE_KEYS: { [string]: string } = {
+	main = "ui_quetes_vm_source_main",
+	side = "ui_quetes_vm_source_side",
+	periodic = "ui_quetes_vm_source_periodic",
 }
-local STATUS_LABELS: { [string]: string } = {
-	active = "En cours",
-	available = "Disponible",
-	locked = "Verrouillée",
-	done = "Terminée",
+-- « Verrouillée » n'a pas de clé : une quête verrouillée affiche son niveau requis (voir journal).
+local STATUS_KEYS: { [string]: string } = {
+	active = "ui_quetes_vm_status_active",
+	available = "ui_quetes_vm_status_available",
+	done = "ui_quetes_vm_status_done",
 }
-local CATEGORY_LABELS: { [string]: string } = {
-	combat = "Combat",
-	exploration = "Exploration",
-	artisanat = "Artisanat",
-	recolte = "Récolte",
-	social = "Social",
-	histoire = "Histoire",
-	collection = "Collection",
+local CATEGORY_KEYS: { [string]: string } = {
+	combat = "ui_quetes_vm_categorie_combat",
+	exploration = "ui_quetes_vm_categorie_exploration",
+	artisanat = "ui_quetes_vm_categorie_artisanat",
+	recolte = "ui_quetes_vm_categorie_recolte",
+	social = "ui_quetes_vm_categorie_social",
+	histoire = "ui_quetes_vm_categorie_histoire",
+	collection = "ui_quetes_vm_categorie_collection",
 }
-local TIER_LABELS: { [string]: string } = {
-	bronze = "Bronze",
-	argent = "Argent",
-	["or"] = "Or",
+local TIER_KEYS: { [string]: string } = {
+	bronze = "ui_quetes_vm_palier_bronze",
+	argent = "ui_quetes_vm_palier_argent",
+	["or"] = "ui_quetes_vm_palier_or",
 }
 
 -- Nombre fini et positif ou nul : refuse NaN, l'infini et les valeurs négatives.
@@ -189,7 +203,12 @@ end
 
 -- Quêtes du journal, groupées par statut et triées (la quête suivie d'abord, voir QuestJournal).
 -- Les enregistrements incohérents donnent une vue marquée `invalid`, sans jamais lever d'erreur.
-function QuestViewModel.journal(entries: { Entry }?, trackedId: string?): JournalView
+function QuestViewModel.journal(
+	entries: { Entry }?,
+	trackedId: string?,
+	translate: Translator?
+): JournalView
+	local tr = resolve(translate)
 	local list = if type(entries) == "table" then entries else {}
 	local okNew, journal = pcall(QuestJournal.new, list, { tracked = trackedId })
 	if not okNew then
@@ -202,20 +221,22 @@ function QuestViewModel.journal(entries: { Entry }?, trackedId: string?): Journa
 	local groups: { [string]: { JournalRow } } = {}
 	local total = 0
 	for _, entry in journal:entries() do
+		local sourceKey = SOURCE_KEYS[entry.source]
+		local statusKey = STATUS_KEYS[entry.status]
 		local row: JournalRow = {
 			id = entry.id,
 			title = entry.title,
-			sourceLabel = SOURCE_LABELS[entry.source] or entry.source,
-			statusLabel = STATUS_LABELS[entry.status] or entry.status,
+			sourceLabel = if sourceKey ~= nil then tr(sourceKey) else entry.source,
+			statusLabel = if statusKey ~= nil then tr(statusKey) else entry.status,
 			status = entry.status,
 			objective = QuestJournal.objectiveLine(entry.label, entry.count, entry.required),
 			percent = entryPercent(entry),
 			tracked = entry.id == trackedKey,
 			trackable = entry.status == "available" or entry.status == "active",
 		}
-		-- Une quête verrouillée affiche son niveau requis à la place de son objectif.
+		-- Une quête verrouillée affiche son niveau requis à la place de son statut.
 		if entry.status == "locked" then
-			row.statusLabel = `Niveau {math.floor(entry.level)} requis`
+			row.statusLabel = tr("ui_quetes_vm_status_locked_level", math.floor(entry.level))
 		end
 		local group = groups[entry.status]
 		if group == nil then
@@ -229,7 +250,10 @@ function QuestViewModel.journal(entries: { Entry }?, trackedId: string?): Journa
 	for _, status in SECTION_ORDER do
 		local rows = groups[status]
 		if rows ~= nil then
-			table.insert(sections, { status = status, title = SECTION_TITLES[status], rows = rows })
+			table.insert(
+				sections,
+				{ status = status, title = tr(SECTION_KEYS[status]), rows = rows }
+			)
 		end
 	end
 
@@ -319,7 +343,8 @@ end
 
 local function achievementRow(
 	def: AchievementDefinition,
-	input: AchievementInput
+	input: AchievementInput,
+	tr: Translator
 ): (AchievementRow, boolean)
 	local tierCount = #def.tiers
 	local highest = if input.highestTier ~= nil then input.highestTier[def.id] else nil
@@ -339,13 +364,16 @@ local function achievementRow(
 	if exact and lastTarget > 0 then
 		percent = toPercent((current :: number) / lastTarget)
 	end
-	local tierLabel = "Aucun palier"
+	local tierLabel = tr("ui_quetes_vm_palier_aucun")
 	if tiersUnlocked > 0 then
-		tierLabel = TIER_LABELS[def.tiers[tiersUnlocked].tier] or def.tiers[tiersUnlocked].tier
+		local tierName = def.tiers[tiersUnlocked].tier
+		local tierKey = TIER_KEYS[tierName]
+		-- Un palier inconnu de la table s'affiche tel quel : mieux vaut son nom brut que rien.
+		tierLabel = if tierKey ~= nil then tr(tierKey) else tierName
 	end
 	local progressText = if exact
 		then `{math.floor(current :: number)} / {lastTarget}`
-		else `Palier {tiersUnlocked} sur {tierCount}`
+		else tr("ui_quetes_vm_palier_sur", tiersUnlocked, tierCount)
 
 	local row: AchievementRow = {
 		id = def.id,
@@ -365,8 +393,10 @@ end
 -- Succès groupés par catégorie. Un succès caché non commencé n'est pas listé (seul son compte reste).
 function QuestViewModel.achievements(
 	definitions: { AchievementDefinition }?,
-	input: AchievementInput?
+	input: AchievementInput?,
+	translate: Translator?
 ): AchievementsView
+	local tr = resolve(translate)
 	local defs: { AchievementDefinition } = if type(definitions) == "table" then definitions else {}
 	local safeInput: AchievementInput = if type(input) == "table" then input else {}
 
@@ -380,9 +410,10 @@ function QuestViewModel.achievements(
 	for _, def in defs do
 		local section = sectionsByCategory[def.category]
 		if section == nil then
+			local categoryKey = CATEGORY_KEYS[def.category]
 			section = {
 				category = def.category,
-				label = CATEGORY_LABELS[def.category] or def.category,
+				label = if categoryKey ~= nil then tr(categoryKey) else def.category,
 				total = 0,
 				unlocked = 0,
 				rows = {},
@@ -391,7 +422,7 @@ function QuestViewModel.achievements(
 			table.insert(categoryOrder, def.category)
 		end
 
-		local row, started = achievementRow(def, safeInput)
+		local row, started = achievementRow(def, safeInput, tr)
 		total += 1
 		section.total += 1
 		if started then
@@ -423,22 +454,28 @@ function QuestViewModel.achievements(
 end
 
 -- Durée restante formatée : « 5 h 12 min », « 42 min » ou « moins d'une minute ».
-function QuestViewModel.formatDuration(seconds: number): string
+function QuestViewModel.formatDuration(seconds: number, translate: Translator?): string
+	local tr = resolve(translate)
 	local safe = if isNonNegative(seconds) then math.floor(seconds) else 0
 	if safe < 60 then
-		return "moins d'une minute"
+		return tr("ui_quetes_vm_duree_moins_minute")
 	end
 	local hours = math.floor(safe / 3600)
 	local minutes = math.floor((safe % 3600) / 60)
 	if hours > 0 then
-		return `{hours} h {minutes} min`
+		return tr("ui_quetes_vm_duree_heures_minutes", hours, minutes)
 	end
-	return `{minutes} min`
+	return tr("ui_quetes_vm_duree_minutes", minutes)
 end
 
 -- Vue de la récompense quotidienne telle que le serveur l'a envoyée. `nameOf` donne le nom affiché d'un
 -- matériau (défaut : l'identifiant). Renvoie nil si l'état reçu n'a pas la forme attendue.
-function QuestViewModel.daily(state: any, nameOf: ((string) -> string)?): DailyRewardView?
+function QuestViewModel.daily(
+	state: any,
+	nameOf: ((string) -> string)?,
+	translate: Translator?
+): DailyRewardView?
+	local tr = resolve(translate)
 	if type(state) ~= "table" or type(state.claimable) ~= "boolean" then
 		return nil
 	end
@@ -453,7 +490,7 @@ function QuestViewModel.daily(state: any, nameOf: ((string) -> string)?): DailyR
 	local ecus = 0
 	if hasReward then
 		ecus = math.floor(reward.ecus)
-		table.insert(lines, `+{ecus} écus`)
+		table.insert(lines, tr("ui_quetes_vm_ecus", ecus))
 		local materials = if type(reward.materials) == "table" then reward.materials else {}
 		local ids = {}
 		for id in materials do
@@ -472,7 +509,7 @@ function QuestViewModel.daily(state: any, nameOf: ((string) -> string)?): DailyR
 						label = named
 					end
 				end
-				table.insert(lines, `+{math.floor(count)} {label}`)
+				table.insert(lines, tr("ui_quetes_vm_materiau", math.floor(count), label))
 			end
 		end
 	end
@@ -480,12 +517,15 @@ function QuestViewModel.daily(state: any, nameOf: ((string) -> string)?): DailyR
 	local canClaim = state.claimable == true and hasReward
 	return {
 		canClaim = canClaim,
-		streakText = if streak == 1 then "Série : 1 jour" else `Série : {streak} jours`,
+		streakText = if streak == 1
+			then tr("ui_quetes_vm_serie_un_jour")
+			else tr("ui_quetes_vm_serie_jours", streak),
 		countdownText = if state.claimable
 			then nil
-			else `Prochaine récompense dans {QuestViewModel.formatDuration(
-				state.secondsUntilNext
-			)}`,
+			else tr(
+				"ui_quetes_vm_prochaine_recompense",
+				QuestViewModel.formatDuration(state.secondsUntilNext, tr)
+			),
 		ecus = ecus,
 		rewardLines = lines,
 	}

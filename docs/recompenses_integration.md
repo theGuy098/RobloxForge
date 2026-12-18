@@ -97,6 +97,22 @@ d'une métrique d'`AchievementData` ; `key` est la partie après (optionnelle).
 Un `statName` qui n'est pas une métrique d'`AchievementData` est ignoré sans bruit (cas normal).
 Un montant négatif, décimal ou NaN est journalisé et refusé.
 
+### Progression des succès (W12_T2)
+
+Le remote serveur vers client `AchievementProgress` envoie `{ entries = { { id, current, target, obtained }, … } }` :
+
+- `current` : progression exacte du succès ; `target` : seuil du prochain palier (ou du dernier, si tout est acquis) ;
+  `obtained` : au moins un palier franchi.
+- Envoi à la connexion (dans `RewardService.pushInitial`), puis après chaque statistique acceptée
+  (`RewardService.notifyStat`). La liste est bornée à 300 entrées.
+- Cadence : au plus un envoi toutes les 2 secondes par joueur (`QuestFlow.ACHIEVEMENT_PUSH_INTERVAL`). Un changement
+  pendant ce délai n'est pas perdu : un envoi unique est programmé à l'échéance et lit l'état à ce moment-là.
+- Côté client, `RewardController.getAchievementProgress()` renvoie la table par identifiant, et
+  `RewardController.onAchievementProgress(callback)` s'abonne aux envois. Sans ce remote (ancien serveur), la table reste vide.
+
+Le remote `AchievementProgress` est déclaré dans `src/shared/data/remotes/Rewards.lua`, déjà branché via
+`RemoteDefinitionsExtra` : aucune ligne de branchement supplémentaire n'est nécessaire pour ce point.
+
 Réputation : `RewardService.addReputation(player, cityId, source)`, avec `source` parmi `quest`, `delivery`,
 `monster` (voir `ReputationData.gains`) et `cityId` parmi `ReputationData.cities`.
 

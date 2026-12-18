@@ -6,7 +6,7 @@ Statut : le routage est en place pour `Strings.get` (langue réglée par `String
 
 | Fichier | Rôle |
 |---|---|
-| `src/shared/data/Strings.lua` | Table française de l'interface (399 clés). Référence. Ne pas éditer pour une traduction. `get` lit la langue active ; `setLanguage` / `getLanguage` la règlent. |
+| `src/shared/data/Strings.lua` | Table française de l'interface. Référence. Ne pas éditer pour une traduction. `get` lit la langue active ; `setLanguage` / `getLanguage` la règlent. |
 | `src/shared/data/StringsEn.lua` | Table anglaise : mêmes clés, mêmes spécificateurs de format. |
 | `src/shared/data/MarketStrings.lua` | Textes français du marché (69 clés). Pas encore routé par langue. |
 | `src/shared/data/MarketStringsEn.lua` | Textes anglais du marché : mêmes clés. |
@@ -14,6 +14,7 @@ Statut : le routage est en place pour `Strings.get` (langue réglée par `String
 | `src/client/controllers/LanguageController.lua` | Choix de la langue côté client au démarrage (`start`), puis `getLanguage` / `setLanguage`. Ne dépend d'aucun autre contrôleur. |
 | `tests/Locale.spec.lua` | Tests du module Locale, dont la comparaison réelle FR/EN des quatre tables. |
 | `tests/StringsRouting.spec.lua` | Tests du routage de `Strings.get` : langue, repli, formatage, langue invalide. |
+| `tests/UiStringsCoverage.spec.lua` | Couverture des écrans traduits (préfixes `ui_quetes_`, `ui_succes_`, `ui_recompense_`, `ui_reglages_`) : chaque clé existe en FR et EN, non vide, mêmes paramètres de format. Sous Lune, balaye aussi `Strings.lua`. |
 | `tools/lune/verifier_traductions.luau` | Contrôle de complétude, à lancer avant chaque livraison de texte. |
 
 ## Langue active
@@ -45,6 +46,23 @@ Le vérificateur relit `Strings.lua` et `MarketStrings.lua` comme texte, car ces
 4. **Noms propres du monde conservés en français** : Orrevane, Gélatin, villes (Brèchemoulin, Hautepine, Croquevase, Cruxmont, Aureval, Cantelame, Brasillon, Vigile-sur-Neige), **Écus**, noms de classes (Épéiste, Hacheur…), titre « O R R E V A N E ». Raison : ce sont des identifiants de design (`docs/classes.md`, `docs/bible_monde.md`) et des noms de lieux ; les traduire demanderait une décision de direction artistique (à trancher par l'auteur du jeu, voir « Questions ouvertes »).
 5. **Identifiants de code non traduits** : exemples de saisie contenant des identifiants (`fer_brut:3,lingot_fer:2`) restent tels quels.
 6. **Un `%` isolé** (non suivi d'un `%`) est lu par Luau comme un spécificateur de format (`% d`, `% a`). Dans un gabarit formaté, écrire `%%`. Un gabarit jamais formaté peut contenir un `%` simple, mais il doit alors être listé dans `Locale.FORMAT_EXCEPTIONS` (voir ci-dessous).
+
+## Écrans traduits (W12_T6)
+
+Ces écrans n'ont plus de texte en dur : chaque libellé passe par `Strings.get("<clé>")`, et le français reste identique.
+
+| Écran | Fichier | Préfixe de clé |
+|---|---|---|
+| Journal de quêtes | `src/client/ui/pages/QuestJournalPage.lua` | `ui_quetes_` |
+| Succès | `src/client/ui/pages/AchievementsPage.lua` | `ui_succes_` |
+| Récompense quotidienne | `src/client/ui/DailyRewardPopup.lua` | `ui_recompense_` |
+| Réglages | `src/client/ui/SettingsScreen.lua` | `ui_reglages_` |
+
+- `src/client/ui/LoadingScreenView.lua` ne contient aucun texte affiché (seulement des journaux de débogage). Le titre de `LoadingScreen.lua` (« ORREVANE ») est un nom propre et reste tel quel.
+- Les noms des langues (« Français », « English ») restent écrits dans leur propre langue, comme dans tous les sélecteurs de langue.
+- Les libellés « X », « + », « - » sont des symboles : ils ne sont pas traduits.
+- Les libellés de réglages (volumes, qualité, daltonisme) sont lus au moment de l'affichage, pas à l'ouverture du module : un changement de langue est donc pris en compte à la prochaine ouverture du panneau.
+- Les messages `warn` (journaux de débogage) restent en français, selon la convention du projet.
 
 ## Glossaire FR -> EN
 
@@ -107,6 +125,7 @@ Volumes approximatifs, comptés par guillemets dans les fichiers. Ils restent en
 | `src/shared/data/WeaponCatalog.lua` | 31 noms | Noms des armes hors armes de départ (les départs sont dans `Strings`). |
 | `src/shared/data/ConsumableData.lua` | 11 noms | Noms des consommables (les principaux sont dans `Strings`). |
 | `src/shared/data/NpcVoices.lua` | 315 répliques | Déjà en anglais côté voix (fichiers audio). Le texte affiché à l'écran reste à aligner. |
+| `src/shared/logic/QuestViewModel.lua` | quelques dizaines de chaînes | Titres de sections (« Verrouillées », « Terminées », « Périodique », « Récolte »), étiquettes de statut et « Série : N jours ». Construits dans la logique, hors périmètre de W12_T6 : ils restent en français en anglais. |
 
 Ces contenus massifs demandent un traitement par lot (génération ou relecture), pas une table à la main. Ils sont à traiter dans une tâche dédiée.
 

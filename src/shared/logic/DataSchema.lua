@@ -110,6 +110,11 @@ export type PlayerData = {
 	cinematicSeen: string,
 	-- Dernière version de notes de patch vue (« M.m.p »), chaîne vide si aucune.
 	patchNotesSeen: string,
+	-- Champs de la version 8 : toujours présents après migration (voir `houseDefaults`).
+	-- Maison : état de HousePlan sérialisé (« niveau;index,x,z,rot;... », « 1 » = maison vide au niveau de base).
+	house: string,
+	-- Coffre personnel : quantité par objet (identifiant d'objet -> nombre, voir logic/HouseFlow).
+	storage: { [string]: number },
 }
 
 export type Schema = {
@@ -119,7 +124,7 @@ export type Schema = {
 	validate: (data: any) -> (boolean, string?),
 }
 
-local CURRENT_VERSION = 7
+local CURRENT_VERSION = 8
 
 local DataSchema = {}
 
@@ -158,6 +163,11 @@ DataSchema.LIMITS = {
 	patchText = 32,
 	-- Niveau de maîtrise maximal (CraftingData.maxLevel).
 	masteryLevel = 100,
+	-- Plan de maison (HousePlan.encode) : 60 meubles tiennent très largement sous 2 Ko.
+	houseText = 2048,
+	-- Objets rangés au coffre : au plus autant d'entrées qu'il y a d'emplacements dans le plus grand coffre
+	-- (HouseData.tiers, 200 emplacements). Un objet occupe au moins un emplacement, donc la borne est exacte.
+	storageEntries = 200,
 }
 
 -- Contenu des champs de la version 7 pour un joueur neuf. Une seule source : `default` et la migration 7
@@ -208,6 +218,22 @@ end
 
 -- Exposé pour DataHealth : il remplace un champ de mauvais type par sa valeur par défaut.
 DataSchema.extensionDefaults = extensionDefaults
+
+-- Plan de la maison vide au niveau de base : c'est HousePlan.encode(HousePlan.empty(1)). Le schéma ne
+-- requiert pas HousePlan (il reste pur et léger) : un test vérifie que les deux valeurs concordent.
+local EMPTY_HOUSE = "1"
+
+-- Contenu des champs de la version 8 pour un joueur neuf : maison vide, coffre vide. Source unique pour
+-- `default` et la migration 8, comme `extensionDefaults` pour la version 7.
+local function houseDefaults(): { [string]: any }
+	return {
+		house = EMPTY_HOUSE,
+		storage = {},
+	}
+end
+
+-- Exposé pour les tests et DataHealth.
+DataSchema.houseDefaults = houseDefaults
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -373,6 +399,23 @@ local function isSettings(value: any): boolean
 		and isId(value.quality)
 end
 
+-- Plan de maison : texte non vide, borné, qui commence par le niveau. Seule la forme est vérifiée ici ;
+-- la validité complète (meubles, porte, rotation) relève de HousePlan.decode, appelé par HouseService.
+local function isHouse(text: any): boolean
+	return type(text) == "string"
+		and #text > 0
+		and #text <= DataSchema.LIMITS.houseText
+		and string.match(text, "^%d+") ~= nil
+end
+
+-- Exposé pour DataHealth, qui refuse de réparer un plan de maison illisible (un meuble payé serait perdu).
+DataSchema.isHouse = isHouse
+
+-- Coffre : au plus storageEntries objets, chacun avec une quantité entière positive ou nulle.
+local function isStorage(value: any): boolean
+	return isMapOf(value, DataSchema.LIMITS.storageEntries, isCounter)
+end
+
 -- Liste des succès : une table séquentielle (pas de trou, pas de clé autre qu'un indice) de compteurs.
 local function isAchievements(value: any): boolean
 	if type(value) ~= "table" then
@@ -479,8 +522,11 @@ function DataSchema.new(defaults: Defaults): Schema
 			discovered = {},
 			quests = { active = {}, done = {} },
 		}
-		-- Les champs de la version 7 viennent de la même source que la migration 7.
+		-- Les champs des versions 7 et 8 viennent des mêmes sources que les migrations 7 et 8.
 		for key, value in extensionDefaults() do
+			profile[key] = value
+		end
+		for key, value in houseDefaults() do
 			profile[key] = value
 		end
 		return profile :: PlayerData
@@ -568,6 +614,18 @@ function DataSchema.new(defaults: Defaults): Schema
 			local upgraded = data :: { [string]: any }
 			upgraded.schemaVersion = 7
 			for key, value in extensionDefaults() do
+				if upgraded[key] == nil then
+					upgraded[key] = value
+				end
+			end
+			return upgraded
+		end,
+		-- Version 8 : maison personnelle et coffre. Même règle : seuls les champs absents sont ajoutés, donc
+		-- une maison déjà posée n'est jamais écrasée.
+		[8] = function(data: any, _now: number): any
+			local upgraded = data :: { [string]: any }
+			upgraded.schemaVersion = 8
+			for key, value in houseDefaults() do
 				if upgraded[key] == nil then
 					upgraded[key] = value
 				end
@@ -872,6 +930,12 @@ function DataSchema.new(defaults: Defaults): Schema
 		local extensionError = extensionProblem(d)
 		if extensionError ~= nil then
 			return false, extensionError
+		end
+		if not isHouse(d.house) then
+			return false, "invalid house"
+		end
+		if not isStorage(d.storage) then
+			return false, "invalid storage"
 		end
 		return true, nil
 	end

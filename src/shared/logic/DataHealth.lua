@@ -721,6 +721,44 @@ local function checkExtension(entries: { Entry }, data: { [any]: any })
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Champs de la version 8 (maison et coffre).
+-- Le plan de maison porte des meubles déjà payés : une valeur illisible n'est jamais remplacée par une
+-- maison vide (ce serait perdre les meubles), elle est signalée et `validate` refuse le profil.
+-- Le coffre porte des objets : une quantité impossible (NaN, infini) ne peut pas être devinée, elle est
+-- donc signalée ; une quantité finie est seulement ramenée dans les bornes (arrondi vers le bas).
+-- ---------------------------------------------------------------------------
+
+local function checkHouse(entries: { Entry }, data: { [any]: any })
+	if not DataSchema.isHouse(data.house) then
+		unrepairable(entries, "house", show(data.house))
+	end
+end
+
+local function checkStorage(entries: { Entry }, data: { [any]: any })
+	local storage = data.storage
+	if type(storage) ~= "table" then
+		unrepairable(entries, "storage", storage)
+		return
+	end
+	-- Un coffre trop grand ne se tronque pas : les objets retirés seraient perdus.
+	if countEntries(storage) > DataSchema.LIMITS.storageEntries then
+		unrepairable(
+			entries,
+			"storage",
+			"liste de " .. tostring(countEntries(storage)) .. " entrées"
+		)
+		return
+	end
+	for id, count in storage do
+		if not isIdText(id) or not isFinite(count) then
+			unrepairable(entries, "storage." .. show(id), count)
+			return
+		end
+		checkNumber(entries, storage, id, "storage." .. id, COUNTER)
+	end
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
@@ -763,6 +801,13 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkMap(entries, data, "discovered", "discovered", true, booleanEntry)
 	checkQuests(entries, data)
 	checkExtension(entries, data)
+	-- Un champ absent n'est pas signalé ici : `migrate` l'ajoute, et `validate` le refuse s'il manque encore.
+	if data.house ~= nil then
+		checkHouse(entries, data)
+	end
+	if data.storage ~= nil then
+		checkStorage(entries, data)
+	end
 end
 
 -- Parcourt le profil sur une copie et renvoie cette copie avec la liste des anomalies.
