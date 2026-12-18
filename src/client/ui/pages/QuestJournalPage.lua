@@ -170,10 +170,13 @@ local function render(content: ScrollingFrame)
 		note(content, nextOrder(), Strings.get("ui_quetes_suivi", tracked), Theme.colors.text)
 	end
 
-	local trackedId = if type(state) == "table" and type(state.trackedId) == "string"
-		then state.trackedId
-		else nil
-	local view = QuestViewModel.journal(QuestViewModel.entriesFromState(state), trackedId)
+	-- Journal complet (toutes les quêtes connues du serveur) et quête suivie. Un serveur qui ne transmet pas
+	-- encore le journal donne une liste vide : on retombe alors sur la quête principale, seule connue.
+	local entries = QuestController.getJournal()
+	if #entries == 0 then
+		entries = QuestViewModel.entriesFromState(state)
+	end
+	local view = QuestViewModel.journal(entries, QuestController.getTrackedId(), Strings.get)
 	if view.invalid then
 		note(
 			content,

@@ -20,6 +20,7 @@ local RISQUES = {
 	loadingScreen = true,
 	dayNightWeather = true,
 	audioMix = true,
+	characterSheet = true,
 }
 
 local noms = {}

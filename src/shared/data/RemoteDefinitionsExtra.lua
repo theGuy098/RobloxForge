@@ -19,6 +19,8 @@ local builders: { Builder } = {
 	require("./remotes/Quests") :: any,
 	require("./remotes/Cinematics") :: any,
 	require("./remotes/Dialogue") :: any,
+	require("./remotes/Mounts") :: any,
+	require("./remotes/House") :: any,
 }
 
 return function(validators: any): { Definition }

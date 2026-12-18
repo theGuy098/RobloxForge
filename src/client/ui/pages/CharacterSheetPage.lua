@@ -224,6 +224,10 @@ local function lineRow(
 	end
 end
 
+-- Rien à démarrer : la page lit State à chaque redessin. Présent pour que Hud (startPanel) l'appelle sans
+-- avertissement, comme les autres pages optionnelles.
+function CharacterSheetPage.start() end
+
 function CharacterSheetPage.build(content: ScrollingFrame)
 	if content:FindFirstChildOfClass("UIListLayout") == nil then
 		Theme.listLayout(content, 10)

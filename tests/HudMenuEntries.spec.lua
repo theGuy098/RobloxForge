@@ -4,8 +4,10 @@ local Loader = (require :: any)(
 )
 local MenuEntries = Loader.load("logic", "MenuEntries")
 
--- Touches déjà prises par le HUD (Hud.lua, table MENU) et par le combat : L et U ne doivent jamais y figurer.
-local TOUCHES_RESERVEES = { "I", "C", "K", "N", "F", "J", "M", "B", "T", "Q" }
+-- Touches déjà prises par le HUD (Hud.lua, table MENU) et par le combat (CombatController : R, F, G, V, Q) ou
+-- par l'armure (ArmorSkillBar : Z, X, Y). Une page optionnelle ne doit jamais en reprendre une.
+local TOUCHES_RESERVEES =
+	{ "I", "C", "K", "N", "F", "J", "M", "B", "T", "Q", "R", "G", "V", "Z", "X", "Y" }
 
 local function contientTouche(liste, touche)
 	for _, valeur in liste do
@@ -75,6 +77,33 @@ return function()
 			expect(entrees[2].id).to.equal("achievements")
 		end)
 
+		it("ajoute seulement la fiche quand le drapeau characterSheet est actif", function()
+			local entrees = MenuEntries.optional({ characterSheet = true })
+			expect(#entrees).to.equal(1)
+			expect(entrees[1].id).to.equal("characterSheet")
+			expect(entrees[1].key).to.equal("menu_fiche")
+			expect(entrees[1].shortcut).to.equal("P")
+			expect(entrees[1].feature).to.equal("characterSheet")
+		end)
+
+		it(
+			"ne met la fiche qu'après Quêtes et Succès quand les trois drapeaux sont actifs",
+			function()
+				local entrees =
+					MenuEntries.optional({ quests = true, rewards = true, characterSheet = true })
+				expect(#entrees).to.equal(3)
+				expect(entrees[1].id).to.equal("quests")
+				expect(entrees[2].id).to.equal("achievements")
+				expect(entrees[3].id).to.equal("characterSheet")
+			end
+		)
+
+		it("ne renvoie pas la fiche si characterSheet vaut autre chose que true", function()
+			expect(#MenuEntries.optional({ characterSheet = false })).to.equal(0)
+			expect(#MenuEntries.optional({ characterSheet = 1 })).to.equal(0)
+			expect(#MenuEntries.optional({ characterSheet = "true" })).to.equal(0)
+		end)
+
 		it("ignore les autres drapeaux de ServerConfig", function()
 			local entrees =
 				MenuEntries.optional({ social = true, cinematics = true, dialogue = true })
@@ -89,8 +118,10 @@ return function()
 	end)
 
 	describe("MenuEntries : cohérence des touches et des identifiants", function()
-		it("n'utilise jamais une touche déjà prise par le HUD", function()
-			local entrees = MenuEntries.optional({ quests = true, rewards = true })
+		it("n'utilise jamais une touche déjà prise par le HUD ou le combat", function()
+			local entrees =
+				MenuEntries.optional({ quests = true, rewards = true, characterSheet = true })
+			expect(#entrees).to.equal(3)
 			for _, entree in entrees do
 				expect(contientTouche(TOUCHES_RESERVEES, entree.shortcut)).to.equal(false)
 			end
@@ -99,6 +130,10 @@ return function()
 		it("donne des touches différentes à chaque page", function()
 			local entrees = MenuEntries.optional({ quests = true, rewards = true })
 			expect(entrees[1].shortcut).to.never.equal(entrees[2].shortcut)
+			local toutes =
+				MenuEntries.optional({ quests = true, rewards = true, characterSheet = true })
+			expect(toutes[1].shortcut).to.never.equal(toutes[3].shortcut)
+			expect(toutes[2].shortcut).to.never.equal(toutes[3].shortcut)
 		end)
 
 		it("donne des identifiants uniques", function()

@@ -159,7 +159,8 @@ function MountFlow.requestSummon(
 	if flow.glider ~= nil and flow.glider.gliding then
 		return flow, "gliding"
 	end
-	-- Pendant une invocation, la cadence refuse déjà : elle dure plus longtemps (3 s) que l'invocation (2 s).
+	-- La cadence (3 s) dure plus longtemps que l'invocation (2 s) : pendant une invocation,
+	-- une nouvelle demande est donc toujours refusée ici.
 	if now < flow.cooldownUntil then
 		return flow, "cooldown"
 	end

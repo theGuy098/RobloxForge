@@ -9,7 +9,7 @@ applique les lignes ci-dessous.
 | Fichier | Rôle |
 |---|---|
 | `src/shared/logic/QuestViewModel.lua` | Pur : transforme les états reçus en listes groupées, triées et formatées |
-| `tests/QuestViewModel.spec.lua` | 49 tests (journal, tutoriel, succès, durée, récompense quotidienne) |
+| `tests/QuestViewModel.spec.lua` | 61 tests (journal, tutoriel, succès, durée, récompense quotidienne, traduction par clés) |
 | `src/client/ui/pages/QuestJournalPage.lua` | Page « Quêtes » : tutoriel, ligne suivie, quêtes par statut, bouton « Suivre » |
 | `src/client/ui/pages/AchievementsPage.lua` | Page « Succès » : bilan, succès par catégorie, paliers et progression |
 | `src/client/ui/DailyRewardPopup.lua` | Fenêtre « Récompense quotidienne » ; s'ouvre sur un état réclamable |
@@ -81,10 +81,11 @@ prochaine récompense. Un état déjà reçu avant `start()` est pris en compte.
 
 | Écran | Donnée | Source actuelle | Limite |
 |---|---|---|---|
-| Journal | Quête principale en cours, ligne suivie | `QuestState` : `quest`, `tracked` | Voir 5.1 |
+| Journal | Toutes les quêtes par statut, quête suivie | `QuestState` : `journal`, `trackedId` (`QuestController.getJournal()`, `getTrackedId()`) | Repli sur `quest` si `journal` est absent (ancien serveur) |
 | Journal | Étape du tutoriel, « Passer » | `QuestState` : `tutorial` | Aucune |
 | Journal | Suivre / ne plus suivre | `QuestTrack` (chaîne vide = arrêter) | Aucune |
-| Succès | Déblocages reçus pendant la session | `AchievementUnlocked` | Voir 5.2 |
+| Succès | Progression exacte (barre, palier, prochain palier) | `AchievementProgress` (`RewardController.getAchievementProgress()`) | Vide sur un ancien serveur |
+| Succès | Déblocages reçus pendant la session | `AchievementUnlocked` | Complète le palier affiché |
 | Récompense | Aperçu, série, délai, « Réclamer » | `DailyRewardState`, `DailyRewardClaim` (sans argument) | Aucune |
 
 Le client n'invente aucun montant : l'aperçu de récompense vient du serveur, et le bouton « Réclamer » n'envoie
@@ -92,25 +93,23 @@ que l'intention.
 
 ## 5. Ce qui manque côté serveur (à décider, non implémenté ici)
 
-### 5.1 Journal complet
+### 5.1 Journal complet : réalisé (W12_T2)
 
-`QuestService.pushState` n'envoie que la quête principale en cours. Pour afficher toutes les quêtes du journal,
-le serveur doit ajouter deux champs à la charge utile de `QuestState` :
+`QuestState` transmet `journal` et `trackedId` (voir `docs/quetes_integration.md`). `QuestJournalPage` lit
+`QuestController.getJournal()` et `getTrackedId()`, et ne retombe sur la quête principale que si `journal` est vide.
 
-- `journal` : la liste `journal:entries()` (enregistrements `QuestJournal`, déjà sérialisables) ;
-- `trackedId` : `journal:tracked()` → son `id`, ou `nil`.
+### 5.2 Progression des succès : réalisé (W12_T2)
 
-`QuestViewModel.entriesFromState` et `QuestJournalPage` utilisent déjà ces champs s'ils existent ; sinon ils
-retombent sur la seule quête principale. Les champs ne sont pas ajoutés ici car `QuestService.lua` n'appartient pas à
-cette tâche.
+`AchievementProgress` transmet la progression exacte de chaque succès. `AchievementsPage` la lit via
+`RewardController.getAchievementProgress()` et la passe à `QuestViewModel.achievements` (champ `current`). Les
+paliers acquis avant la connexion apparaissent ainsi. La page se redessine à chaque envoi.
 
-### 5.2 Progression des succès
+## 5 bis. Textes et langue
 
-Le serveur ne transmet que les déblocages. Un palier obtenu avant la connexion n'apparaît donc pas, et la barre de
-progression n'est pas affichée (aucune valeur n'est devinée). Pour corriger : un remote serveur vers client
-(par exemple `AchievementsState`) qui envoie la progression de chaque succès (`Achievements:progress`), à brancher
-dans `RewardService`. Le module `QuestViewModel.achievements` accepte déjà `current` (progression exacte par
-identifiant) : il suffit de le renseigner.
+`QuestViewModel` ne fabrique aucun texte affiché : il renvoie des clés `ui_quetes_vm_*` de `Strings`, traduites par un
+traducteur injecté. Les pages passent `Strings.get`, qui choisit le français ou l'anglais. Sans traducteur, la
+fonction utilise `Strings.get` elle-même. Les clés sont définies dans `Strings.lua` et `StringsEn.lua` (vérifiées par
+`lune run tools/lune/verifier_traductions`). Les noms de quêtes, de succès et de matériaux restent ceux du contenu.
 
 ## 6. Accessibilité et bible UI
 

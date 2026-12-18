@@ -61,7 +61,7 @@ local function render()
 		return
 	end
 	Theme.clear(target)
-	local view = QuestViewModel.daily(lastState, materialName)
+	local view = QuestViewModel.daily(lastState, materialName, Strings.get)
 	if view == nil then
 		line(target, 1, Strings.get("ui_recompense_indisponible"), 15, Theme.colors.muted)
 		if claimButton ~= nil then

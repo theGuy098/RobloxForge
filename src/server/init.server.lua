@@ -129,6 +129,12 @@ if ServerConfig.features.monetisation then
 		warn("[RobloxForge] PurchaseService : " .. tostring(err))
 	end
 end
+startFeature("mounts", "MountService", function()
+	return require(script.services.MountService)
+end)
+startFeature("house", "HouseService", function()
+	return require(script.services.HouseService)
+end)
 startFeature("quests", "QuestService", function()
 	return require(script.services.QuestService)
 end)

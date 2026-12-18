@@ -13,10 +13,12 @@ export type Spec = {
 }
 
 -- Ordre d'affichage dans le menu. Chaque id correspond à l'identifiant de la page (QuestJournalPage.id, etc.)
--- et chaque touche doit rester libre : L et U ne sont utilisées par aucune autre page.
+-- et chaque touche doit rester libre : ni le HUD ni le combat (G = ultime, R, V, Z, X, Y, etc.) ne l'utilisent.
+-- Les pages optionnelles s'insèrent après « Classes » : c'est la boucle de Hud qui les place.
 local SPECS: { Spec } = {
 	{ id = "quests", key = "menu_quests", shortcut = "L", feature = "quests" },
 	{ id = "achievements", key = "menu_achievements", shortcut = "U", feature = "rewards" },
+	{ id = "characterSheet", key = "menu_fiche", shortcut = "P", feature = "characterSheet" },
 }
 
 local MenuEntries = {}

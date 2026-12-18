@@ -2,10 +2,10 @@
 -- Page Succès : bilan, puis les succès groupés par catégorie avec leur palier et leur progression.
 -- Les succès cachés non commencés ne sont pas listés (seul leur nombre est indiqué).
 --
--- Limite connue : le serveur ne transmet que les déblocages (AchievementUnlocked), pas la progression
--- complète. Ce module retient donc les paliers reçus pendant la session ; les paliers acquis avant la
--- connexion n'apparaissent pas tant que le serveur ne les enverra pas (voir docs/ui_quetes_integration.md).
--- Aucune valeur n'est devinée : sans progression exacte, la barre n'est pas affichée.
+-- Source des données : la progression exacte envoyée par le serveur (AchievementProgress, via
+-- RewardController.getAchievementProgress), qui couvre aussi les paliers acquis avant la connexion. Les
+-- déblocages de la session (AchievementUnlocked) complètent le palier affiché. Un serveur plus ancien, sans
+-- progression, n'affiche que les déblocages reçus ; aucune barre n'est alors devinée.
 --
 -- Enregistrement : PageManager.register(gui, AchievementsPage.id, AchievementsPage.titleKey, AchievementsPage.build).
 
@@ -111,8 +111,19 @@ end
 -- Le rendu proprement dit. Toute erreur est rattrapée par build().
 local function render(content: ScrollingFrame)
 	local definitions: { any } = AchievementData.achievements
-	local input = { highestTier = highestTier }
-	local view = QuestViewModel.achievements(definitions, input)
+	-- Progression exacte par succès. Un envoi vide ou absent donne une table vide, jamais une erreur.
+	local progress: { [string]: any } = RewardController.getAchievementProgress() or {}
+	local current: { [string]: number } = {}
+	for id, entry in progress do
+		if type(entry) == "table" and type(entry.current) == "number" then
+			current[id] = entry.current
+		end
+	end
+	local view = QuestViewModel.achievements(
+		definitions,
+		{ highestTier = highestTier, current = current },
+		Strings.get
+	)
 
 	local order = 0
 	local function nextOrder(): number
@@ -120,7 +131,15 @@ local function render(content: ScrollingFrame)
 		return order
 	end
 
-	note(content, nextOrder(), Strings.get("ui_succes_paliers_avant_connexion"), Theme.colors.muted)
+	-- Sans aucune progression reçue, le serveur est probablement plus ancien : on le signale au joueur.
+	if next(progress) == nil then
+		note(
+			content,
+			nextOrder(),
+			Strings.get("ui_succes_paliers_avant_connexion"),
+			Theme.colors.muted
+		)
+	end
 	note(
 		content,
 		nextOrder(),
@@ -160,18 +179,22 @@ function AchievementsPage.build(content: ScrollingFrame)
 	end
 end
 
--- Écoute les déblocages et redessine la page si elle est ouverte. Idempotent.
+-- Écoute les déblocages et la progression, et redessine la page si elle est ouverte. Idempotent.
 function AchievementsPage.start()
 	if hooked then
 		return
 	end
 	hooked = true
-	RewardController.onAchievementUnlocked(function(unlock)
-		rememberUnlock(unlock)
+	local function refreshIfOpen()
 		if PageManager.current() == AchievementsPage.id then
 			PageManager.refresh()
 		end
+	end
+	RewardController.onAchievementUnlocked(function(unlock)
+		rememberUnlock(unlock)
+		refreshIfOpen()
 	end)
+	RewardController.onAchievementProgress(refreshIfOpen)
 end
 
 return AchievementsPage

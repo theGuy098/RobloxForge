@@ -21,6 +21,9 @@ local RISKY_FLAGS = {
 	"audioMix",
 	"footsteps",
 	"preload",
+	"characterSheet",
+	"mounts",
+	"house",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -45,6 +48,9 @@ local EXPECTED_FLAGS = {
 	"social",
 	"footsteps",
 	"preload",
+	"characterSheet",
+	"mounts",
+	"house",
 }
 
 local function keysOf(map: { [string]: any }): { string }

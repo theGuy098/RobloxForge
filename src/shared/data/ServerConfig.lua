@@ -50,6 +50,8 @@ local ServerConfig: ServerConfig = {
 		bossTelegraph = false, -- annonces de phase et télégraphes des boss : à valider en Studio
 		settingsScreen = false, -- panneau de réglages (à ouvrir via SettingsScreen.toggle)
 		loadingScreen = false, -- écran de chargement avec astuces (fermeture auto 20 s)
+		mounts = false, -- montures et planeur : champ de profil `mounts` à définir avant activation
+		house = false, -- maison et coffre de stockage (profil v8)
 		footsteps = false, -- bruits de pas (aucun son renseigné pour l'instant)
 		preload = false, -- préchargement des assets en arrière-plan
 		dialogue = false, -- arbres de dialogue serveur : à valider en Studio
@@ -58,6 +60,7 @@ local ServerConfig: ServerConfig = {
 		rewards = false, -- récompense quotidienne, succès, réputation : à valider en Studio
 		cinematics = false, -- cinématiques (caméra scriptée) : à valider en Studio
 		social = false, -- groupe + chat filtré (TextService) : à valider en Studio avant activation
+		characterSheet = false, -- fiche du personnage (touche P) : à valider en Studio
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",

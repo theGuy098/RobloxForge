@@ -1,12 +1,12 @@
-# Profil joueur, schéma version 7
+# Profil joueur, schéma version 8
 
 Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/shared/logic/DataSchema.lua`
-(version courante : **7**). Il sert de référence pour brancher les systèmes qui persistent leur état.
+(version courante : **8**). Il sert de référence pour brancher les systèmes qui persistent leur état.
 
 ## Principes
 
 - Le profil est chargé par `src/server/persistence/DataService.lua`, dans cet ordre :
-  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 7 ;
+  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 8 ;
   2. `DataHealth.repair` répare les valeurs impossibles, sur une copie ;
   3. `DataSchema.validate` refuse le profil s'il reste incohérent (le joueur est alors expulsé sans écriture).
 - Un champ n'est jamais un objet Roblox ni une fonction : nombres, chaînes, booléens et tables de ces types.
@@ -25,7 +25,8 @@ Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/s
 | 3 -> 4 | Cinématique d'arrivée (`introSeen`) |
 | 4 -> 5 | Forge, matériaux et objets fabriqués |
 | 5 -> 6 | Artisanat hors forge (`skills`) et consommables |
-| 6 -> 7 | Tous les champs ci-dessous, avec leur valeur par défaut |
+| 6 -> 7 | Tous les champs « version 7 » ci-dessous, avec leur valeur par défaut |
+| 7 -> 8 | Maison personnelle (`house`) et coffre (`storage`), voir « Champs de la version 8 » |
 
 La migration 7 n'ajoute que les champs **absents** (`upgraded[key] == nil`) : un champ déjà présent n'est
 jamais réécrit. Migrer un profil déjà à jour ne produit aucune étape. Un profil écrit par une version
@@ -56,6 +57,21 @@ Chaque champ est **obligatoire** après migration : `validate` le refuse s'il ma
 | `cinematicSeen` | chaîne | `""` | 2048 caractères max | `CinematicPlan.serialize` |
 | `patchNotesSeen` | chaîne | `""` | 32 caractères max (« M.m.p ») | `PatchNotes` |
 
+## Champs de la version 8
+
+| Champ | Forme | Défaut | Bornes | Module |
+|---|---|---|---|---|
+| `house` | chaîne | `"1"` (maison vide, niveau de base) | 2 048 caractères max ; commence par le niveau (chiffre) | `HousePlan.encode` (relecture `HousePlan.decode`, qui valide les meubles) |
+| `storage` | `{ [objet] = quantité }` | `{}` | au plus 200 objets ; clé textuelle de 64 car. max ; quantité entière 0 à 1 000 000 000 | `HouseFlow` (coffre : `Storage`, voir ci-dessous) |
+
+`"1"` est `HousePlan.encode(HousePlan.empty(1))` : un test vérifie que les deux valeurs concordent.
+
+La migration 8 n'ajoute que les champs **absents**, comme la migration 7. Une maison déjà posée n'est jamais réécrite.
+
+`storage` ne contient que le coffre. Le sac reste `materials`. `HouseFlow` relit les deux pour construire un état
+plat `sac:<objet>` / `coffre:<objet>` (format de `Storage`) et les sépare à nouveau après chaque transfert.
+Ainsi un objet n'apparaît ni ne disparaît entre le sac et le coffre.
+
 `settings` contient :
 
 - `accessibility` : `{ colorblind = "none", textScale = 1, reduceMotion = false, subtitles = false, highContrast = false }`.
@@ -79,6 +95,8 @@ permettrait de réclamer deux fois une récompense.
 | Compteurs | `lootPity`, `mastery`, `reputation`, `season.dayXp`, `streak`, `season.xp`, `season.day` | Ramenés dans les bornes ; une entrée illisible est retirée ; au-delà du plafond, les clés en fin d'ordre alphabétique sont retirées |
 | Indicateurs d'acquis | `tutorial.done`, `mainQuest.done`, `season.claimedFree`, `season.claimedPremium` | Valeur illisible comptée comme **accomplie** ; clé non textuelle ou carte trop longue : non réparable |
 | Progression | `dailyReward.lastClaimDay`, `tutorial.index`, `mainQuest.index/count/current`, `achievements`, `season` (table, identifiant) | Non réparable : laissé tel quel et signalé ; `validate` refuse le profil |
+| Maison | `house` | Non réparable : un plan illisible n'est jamais remplacé par une maison vide, ce qui perdrait des meubles payés |
+| Coffre | `storage` | Quantité finie ramenée dans les bornes (arrondi vers le bas, négatif ramené à 0) ; quantité NaN ou infinie, clé trop longue, plus de 200 entrées : non réparable |
 | Monétisation | `monetisation` | Non réparable ; jamais remis à vide (cela oublierait les reçus traités) |
 
 Un champ **absent** n'est pas signalé par `DataHealth` : `migrate` l'ajoute, et `validate` refuse un profil qui
@@ -116,6 +134,8 @@ Ces étapes relèvent des services, qui ne font pas partie de ce schéma. Elles 
 
 - `tests/DataExtension.spec.lua` : migration depuis chaque version (v1 à v6), défauts, validation des bornes,
   taille du profil (approximation JSON, car le module `serde` n'est pas disponible hors Lune), réparation.
+- `tests/DataExtensionHouse.spec.lua` : migration v7 vers v8 et profil vide, maison et coffre (bornes, réparation).
+- `tests/HouseFlow.spec.lua` : pose, retrait, déplacement, coffre (capacité, retrait inexistant, duplication).
 - `tests/DataSchema.spec.lua` et `tests/DataHealth.spec.lua` : chaîne complète v0 -> v7.
-- Suites liées : `DataSchema`, `DataHealth`, `DataExtension`, `SessionRegistry`, `Consistency`,
-  `IntegrationEconomie`.
+- Suites liées : `DataSchema`, `DataHealth`, `DataExtension`, `DataExtensionHouse`, `HouseFlow`, `SessionRegistry`,
+  `Consistency`, `IntegrationEconomie`.

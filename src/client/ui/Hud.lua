@@ -106,6 +106,9 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	achievements = function()
 		return require(script.Parent.pages.AchievementsPage)
 	end,
+	characterSheet = function()
+		return require(script.Parent.pages.CharacterSheetPage)
+	end,
 }
 
 -- Chargement protégé : une erreur retire seulement ce panneau, le reste du HUD démarre normalement.

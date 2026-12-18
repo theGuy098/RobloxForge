@@ -168,12 +168,13 @@ return function()
 		it("ajoute tous les champs v7 à un profil v6, avec leurs valeurs par défaut", function()
 			local result, steps, err = schema.migrate(legacyAt(6), 2000)
 			expect(err).to.equal(nil)
-			expect(#steps).to.equal(1)
+			expect(#steps).to.equal(2)
 			expect(steps[1]).to.equal("v6->v7")
+			expect(steps[2]).to.equal("v7->v8")
 			for _, key in EXTENSION_KEYS do
 				expect(result[key] ~= nil).to.equal(true)
 			end
-			expect(result.schemaVersion).to.equal(7)
+			expect(result.schemaVersion).to.equal(8)
 			expect(schema.validate(result)).to.equal(true)
 		end)
 
@@ -181,9 +182,9 @@ return function()
 			for version = 1, 6 do
 				local result, steps, err = schema.migrate(legacyAt(version), 2000)
 				expect(err).to.equal(nil)
-				expect(#steps).to.equal(7 - version)
-				expect(steps[#steps]).to.equal("v6->v7")
-				expect(result.schemaVersion).to.equal(7)
+				expect(#steps).to.equal(8 - version)
+				expect(steps[#steps]).to.equal("v7->v8")
+				expect(result.schemaVersion).to.equal(8)
 				expect(schema.validate(result)).to.equal(true)
 			end
 		end)

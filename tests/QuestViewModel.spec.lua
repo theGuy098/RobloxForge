@@ -3,6 +3,8 @@ local Loader = (require :: any)(
 	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
 )
 local QuestViewModel = Loader.load("logic", "QuestViewModel")
+local Strings = Loader.load("data", "Strings")
+local StringsEn = Loader.load("data", "StringsEn")
 
 -- Jeu de données minimal : deux quêtes de l'intrigue, une secondaire et une périodique.
 local function entry(overrides)
@@ -60,6 +62,19 @@ end
 -- Repères de formatage : écus et matériaux sans nom réel.
 local function nameFromId(id)
 	return "Nom de " .. id
+end
+
+-- Traducteur de test : renvoie la clé suivie de ses arguments, par exemple « clé[7] ». Permet de vérifier
+-- quelle clé le viewmodel demande et avec quels nombres, sans dépendre des textes.
+local function echo(key: string, ...: any): string
+	local parts = {}
+	for index = 1, select("#", ...) do
+		table.insert(parts, tostring((select(index, ...))))
+	end
+	if #parts == 0 then
+		return key
+	end
+	return key .. "[" .. table.concat(parts, ";") .. "]"
 end
 
 return function()
@@ -510,6 +525,214 @@ return function()
 			local second = QuestViewModel.daily(state, nameFromId)
 			expect(first.rewardLines[2]).to.equal(second.rewardLines[2])
 			expect(first.rewardLines[2]).to.equal("+2 Nom de a")
+		end)
+	end)
+
+	describe("traduction par clés", function()
+		beforeEach(function()
+			Strings.setLanguage("fr")
+		end)
+
+		it("le journal demande chaque titre de section par sa clé, dans l'ordre", function()
+			local view = QuestViewModel.journal({
+				entry({ id = "a", status = "active" }),
+				entry({ id = "b", status = "available" }),
+				entry({ id = "c", status = "locked", level = 4 }),
+				entry({ id = "d", status = "done" }),
+			}, nil, echo)
+			local titles = {}
+			for _, section in view.sections do
+				table.insert(titles, section.title)
+			end
+			expect(table.concat(titles, "|")).to.equal(
+				"ui_quetes_vm_section_active|ui_quetes_vm_section_available|ui_quetes_vm_section_locked|ui_quetes_vm_section_done"
+			)
+		end)
+
+		it("une quête verrouillée reçoit son niveau requis en argument de clé", function()
+			local view = QuestViewModel.journal(
+				{ entry({ id = "a", status = "locked", level = 7 }) },
+				nil,
+				echo
+			)
+			expect(view.sections[1].rows[1].statusLabel).to.equal(
+				"ui_quetes_vm_status_locked_level[7]"
+			)
+		end)
+
+		it("les étiquettes de source et de statut passent par des clés", function()
+			local view = QuestViewModel.journal({
+				entry({ id = "a", source = "main", status = "active" }),
+				entry({ id = "b", source = "side", status = "available" }),
+				entry({ id = "c", source = "periodic", status = "done", period = "daily" }),
+			}, nil, echo)
+			local labels = {}
+			for _, section in view.sections do
+				for _, row in section.rows do
+					table.insert(labels, row.id .. "=" .. row.sourceLabel .. "/" .. row.statusLabel)
+				end
+			end
+			expect(table.concat(labels, ",")).to.equal(
+				"a=ui_quetes_vm_source_main/ui_quetes_vm_status_active,"
+					.. "b=ui_quetes_vm_source_side/ui_quetes_vm_status_available,"
+					.. "c=ui_quetes_vm_source_periodic/ui_quetes_vm_status_done"
+			)
+		end)
+
+		it("catégorie, palier et progression des succès passent par des clés", function()
+			local view = QuestViewModel.achievements(
+				{ def({ id = "a" }) },
+				{ highestTier = { a = "argent" } },
+				echo
+			)
+			local row = view.sections[1].rows[1]
+			expect(view.sections[1].label).to.equal("ui_quetes_vm_categorie_combat")
+			expect(row.tierLabel).to.equal("ui_quetes_vm_palier_argent")
+			expect(row.progressText).to.equal("ui_quetes_vm_palier_sur[2;3]")
+		end)
+
+		it("sans palier obtenu, le libellé de palier est la clé « aucun palier »", function()
+			local view = QuestViewModel.achievements({ def({ id = "a" }) }, nil, echo)
+			expect(view.sections[1].rows[1].tierLabel).to.equal("ui_quetes_vm_palier_aucun")
+			expect(view.sections[1].rows[1].progressText).to.equal("ui_quetes_vm_palier_sur[0;3]")
+		end)
+
+		it("un palier de nom inconnu s'affiche tel que le contenu le donne", function()
+			local view = QuestViewModel.achievements({
+				def({ id = "a", tiers = { { target = 5, tier = "diamant", ecus = 1 } } }),
+			}, { highestTier = { a = "diamant" } }, echo)
+			expect(view.sections[1].rows[1].tierLabel).to.equal("diamant")
+		end)
+
+		it("la durée passe par des clés, avec ses heures et minutes en argument", function()
+			expect(QuestViewModel.formatDuration(5 * 3600 + 12 * 60, echo)).to.equal(
+				"ui_quetes_vm_duree_heures_minutes[5;12]"
+			)
+			expect(QuestViewModel.formatDuration(42 * 60, echo)).to.equal(
+				"ui_quetes_vm_duree_minutes[42]"
+			)
+			expect(QuestViewModel.formatDuration(30, echo)).to.equal(
+				"ui_quetes_vm_duree_moins_minute"
+			)
+		end)
+
+		it("la récompense quotidienne passe par des clés avec ses montants", function()
+			local view = QuestViewModel.daily({
+				claimable = true,
+				streak = 1,
+				secondsUntilNext = 0,
+				reward = { ecus = 150, materials = { planche = 2 } },
+			}, nameFromId, echo)
+			expect(view.streakText).to.equal("ui_quetes_vm_serie_un_jour")
+			expect(view.rewardLines[1]).to.equal("ui_quetes_vm_ecus[150]")
+			expect(view.rewardLines[2]).to.equal("ui_quetes_vm_materiau[2;Nom de planche]")
+		end)
+
+		it("le délai avant la récompense suivante imbrique la durée traduite", function()
+			local view = QuestViewModel.daily(
+				{ claimable = false, streak = 5, secondsUntilNext = 7200 },
+				nil,
+				echo
+			)
+			expect(view.streakText).to.equal("ui_quetes_vm_serie_jours[5]")
+			expect(view.countdownText).to.equal(
+				"ui_quetes_vm_prochaine_recompense[ui_quetes_vm_duree_heures_minutes[2;0]]"
+			)
+		end)
+
+		it("sans traducteur explicite, les textes suivent la langue choisie", function()
+			Strings.setLanguage("en")
+			local view =
+				QuestViewModel.daily({ claimable = false, streak = 5, secondsUntilNext = 7200 })
+			expect(view.streakText).to.equal("Streak: 5 days")
+			expect(view.countdownText).to.equal("Next reward in 2 h 0 min")
+		end)
+
+		it("en anglais, sections, niveau requis, catégorie et paliers sont traduits", function()
+			Strings.setLanguage("en")
+			local journal =
+				QuestViewModel.journal({ entry({ id = "a", status = "locked", level = 7 }) }, nil)
+			expect(journal.sections[1].title).to.equal("Locked")
+			expect(journal.sections[1].rows[1].statusLabel).to.equal("Level 7 required")
+
+			local achievements = QuestViewModel.achievements(
+				{ def({ id = "a" }) },
+				{ highestTier = { a = "or" } }
+			)
+			local row = achievements.sections[1].rows[1]
+			expect(achievements.sections[1].label).to.equal("Combat")
+			expect(row.tierLabel).to.equal("Gold")
+			expect(row.progressText).to.equal("Tier 3 of 3")
+		end)
+
+		it("chaque clé produite existe en français et en anglais", function()
+			-- Un viewmodel qui appelle une clé absente des deux tables afficherait la clé brute au joueur.
+			local seen: { [string]: boolean } = {}
+			local function collect(key: string): string
+				seen[key] = true
+				return key
+			end
+
+			local categories = {
+				"combat",
+				"exploration",
+				"artisanat",
+				"recolte",
+				"social",
+				"histoire",
+				"collection",
+			}
+			local defs = {}
+			for _, category in categories do
+				table.insert(defs, def({ id = category, category = category }))
+			end
+			table.insert(defs, def({ id = "secret", category = "social", hidden = true }))
+			QuestViewModel.achievements(defs, {
+				highestTier = { combat = "bronze", exploration = "argent", artisanat = "or" },
+				current = { recolte = 3 },
+			}, collect)
+
+			local entries = {
+				entry({ id = "a", source = "main", status = "active" }),
+				entry({ id = "b", source = "side", status = "available" }),
+				entry({
+					id = "c",
+					source = "periodic",
+					status = "locked",
+					level = 3,
+					period = "weekly",
+				}),
+				entry({ id = "d", source = "main", status = "done" }),
+			}
+			local journalView = QuestViewModel.journal(entries, nil, collect)
+			-- Sans ce contrôle, un journal rejeté donnerait un balayage vide qui passerait à tort.
+			expect(journalView.invalid).to.equal(false)
+
+			QuestViewModel.daily({
+				claimable = true,
+				streak = 1,
+				secondsUntilNext = 0,
+				reward = { ecus = 100, materials = { planche = 1 } },
+			}, nameFromId, collect)
+			QuestViewModel.daily(
+				{ claimable = false, streak = 3, secondsUntilNext = 90 },
+				nil,
+				collect
+			)
+			QuestViewModel.daily(
+				{ claimable = false, streak = 1, secondsUntilNext = 7200 },
+				nil,
+				collect
+			)
+
+			local count = 0
+			for key in seen do
+				count += 1
+				expect(Strings.has(key)).to.equal(true)
+				expect(StringsEn[key] ~= nil).to.equal(true)
+			end
+			-- Garde-fou : le balayage a bien couvert les sections, catégories, paliers, durées et récompenses.
+			expect(count >= 25).to.equal(true)
 		end)
 	end)
 end
