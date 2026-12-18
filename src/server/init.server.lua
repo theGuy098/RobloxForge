@@ -10,8 +10,21 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local StatusReport = require(Shared.logic.StatusReport)
 
 local AuditLog = require(script.services.AuditLog)
-local AntiCheatService = require(script.services.AntiCheatService)
-local ErrorTelemetryService = require(script.services.ErrorTelemetryService)
+-- Services récents, non encore éprouvés en Studio : leur échec ne doit jamais empêcher le serveur de démarrer.
+local function optional(name: string, loader: () -> any): any
+	local ok, result = pcall(loader)
+	if not ok then
+		warn("[RobloxForge] service optionnel indisponible : " .. name .. " : " .. tostring(result))
+		return nil
+	end
+	return result
+end
+local AntiCheatService = optional("AntiCheatService", function()
+	return require(script.services.AntiCheatService)
+end)
+local ErrorTelemetryService = optional("ErrorTelemetryService", function()
+	return require(script.services.ErrorTelemetryService)
+end)
 local BootstrapService = require(script.services.BootstrapService)
 local BridgeService = require(script.services.BridgeService)
 local FinisherService = require(script.services.FinisherService)
@@ -48,11 +61,21 @@ end
 AuditLog.configure(ServerConfig.audit.bufferSize)
 
 RemoteService.start({ enableDebug = RunService:IsStudio() })
-AntiCheatService.start()
-ErrorTelemetryService.start()
-RemoteService.on("ReportClientError", function(player: Player, message: string, trace: string)
-	ErrorTelemetryService.recordClient(player, message, trace)
-end)
+if AntiCheatService then
+	local ok, err = pcall(AntiCheatService.start)
+	if not ok then
+		warn("[RobloxForge] AntiCheatService : " .. tostring(err))
+	end
+end
+if ErrorTelemetryService then
+	local ok, err = pcall(ErrorTelemetryService.start)
+	if not ok then
+		warn("[RobloxForge] ErrorTelemetryService : " .. tostring(err))
+	end
+	RemoteService.on("ReportClientError", function(player: Player, message: string, trace: string)
+		pcall(ErrorTelemetryService.recordClient, player, message, trace)
+	end)
+end
 
 -- Informations publiques du serveur. La catégorie (Cercle) reste cachée au joueur.
 RemoteService.on("GetServerInfo", function(_: Player): any

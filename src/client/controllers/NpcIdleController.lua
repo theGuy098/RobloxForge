@@ -4,7 +4,7 @@
 
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
-local QualityController = require(script.Parent.QualityController)
+local QualityController = require(script.Parent.QualitySafe)
 
 local RANGE = 45
 local MAX_ANIMATED = 16

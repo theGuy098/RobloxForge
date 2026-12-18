@@ -13,7 +13,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local NpcMarcheData = require(Shared.data.NpcMarcheData)
 local Marche = require(Shared.logic.npc.Marche)
-local QualityController = require(script.Parent.QualityController)
+local QualityController = require(script.Parent.QualitySafe)
 
 -- Au-delà de cet écart (studs), le PNJ est replacé d'un coup plutôt que rattrapé.
 local SNAP_DISTANCE = 3

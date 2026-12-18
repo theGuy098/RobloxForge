@@ -654,7 +654,8 @@ function DungeonGen.validate(plan: any): { string }
 		local queue = { start }
 		local head = 1
 		while head <= #queue do
-			for _, neighbour in adjacency[queue[head]] or {} do
+			local neighbours: { string } = adjacency[queue[head]] or {}
+			for _, neighbour in neighbours do
 				if not reached[neighbour] then
 					reached[neighbour] = true
 					table.insert(queue, neighbour)

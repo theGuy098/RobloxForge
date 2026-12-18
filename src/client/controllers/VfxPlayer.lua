@@ -13,7 +13,7 @@ local Workspace = game:GetService("Workspace")
 
 local VfxRules = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxRules)
 local VfxPool = require(script.Parent.VfxPool)
-local QualityController = require(script.Parent.QualityController)
+local QualityController = require(script.Parent.QualitySafe)
 
 export type Context = {
 	caster: BasePart?,

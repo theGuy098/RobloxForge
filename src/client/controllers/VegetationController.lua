@@ -10,7 +10,7 @@ local Workspace = game:GetService("Workspace")
 
 local ContinentData = require(ReplicatedStorage:WaitForChild("Shared").data.ContinentData)
 local PlateauDensity = require(ReplicatedStorage:WaitForChild("Shared").logic.PlateauDensity)
-local QualityController = require(script.Parent.QualityController)
+local QualityController = require(script.Parent.QualitySafe)
 
 local CELL = 32
 local SNOW_LINE, PINE_LINE = 520, 150
