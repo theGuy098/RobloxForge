@@ -51,15 +51,12 @@ local function problemOf(list, width, height, insets, leftHanded)
 		if left < minX - 0.5 or top < minY - 0.5 or right > maxX + 0.5 or bottom > maxY + 0.5 then
 			return `{button.id} hors de la zone sûre ({width}x{height})`
 		end
-		table.insert(
-			centers,
-			{
-				id = button.id,
-				x = (left + right) / 2,
-				y = (top + bottom) / 2,
-				r = button.sizePx / 2,
-			}
-		)
+		table.insert(centers, {
+			id = button.id,
+			x = (left + right) / 2,
+			y = (top + bottom) / 2,
+			r = button.sizePx / 2,
+		})
 	end
 	for index, first in centers do
 		for other = index + 1, #centers do
