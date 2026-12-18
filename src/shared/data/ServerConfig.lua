@@ -9,6 +9,7 @@ export type ServerConfig = {
 	sessionKeyPrefix: string,
 	useLiveStoreInStudio: boolean,
 	bootstrapWorld: boolean,
+	features: { [string]: boolean },
 	kickMessages: { [string]: string },
 	remotes: {
 		maxStrikes: number,
@@ -39,6 +40,14 @@ local ServerConfig: ServerConfig = {
 	useLiveStoreInStudio = false,
 	-- Lieu sans Workspace.World : générer le continent depuis le code (voir BootstrapService).
 	bootstrapWorld = true,
+	-- Fonctions récentes, jamais validées en Studio : chacune se coupe ici sans toucher au code.
+	features = {
+		cliffWalls = true, -- parois de roche du plateau
+		caveAmbience = true, -- ambiance des grottes
+		music = true, -- musique par région (silencieuse tant qu'aucun asset n'est renseigné)
+		dayNightWeather = false, -- cycle jour/nuit et météo : à régler à l'oeil avant activation
+		audioMix = false, -- groupes de volumes ; SfxController gère déjà les volumes
+	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",
 		sessionEnded = "Votre session a été reprise par un autre serveur.",

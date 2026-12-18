@@ -140,6 +140,14 @@ if world then
 		end
 		PlateauService.start()
 		CaveService.start()
+		if ServerConfig.features.cliffWalls then
+			local ok, err = pcall(function()
+				require(script.services.CliffWallService).start()
+			end)
+			if not ok then
+				warn("[RobloxForge] CliffWallService : " .. tostring(err))
+			end
+		end
 		CityService.start()
 		NpcService.spawnWorld()
 		BridgeService.start()

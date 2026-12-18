@@ -52,6 +52,31 @@ task.spawn(function()
 		warn("[RobloxForge] QualityController : " .. tostring(qualityError))
 	end
 	pcall(DiagnosticOverlay.start)
+	-- Fonctions récentes activables dans ServerConfig.features (chargées en protégé).
+	local features = require(game:GetService("ReplicatedStorage").Shared.data.ServerConfig).features
+	local function startOptional(flag: string, path: string, loader: () -> any)
+		if not features[flag] then
+			return
+		end
+		local loaded, result = pcall(function()
+			return loader().start()
+		end)
+		if not loaded then
+			warn("[RobloxForge] " .. path .. " : " .. tostring(result))
+		end
+	end
+	startOptional("caveAmbience", "CaveAmbienceController", function()
+		return require(script.controllers.CaveAmbienceController)
+	end)
+	startOptional("music", "MusicController", function()
+		return require(script.controllers.MusicController)
+	end)
+	startOptional("dayNightWeather", "AtmosphereController", function()
+		return require(script.controllers.AtmosphereController)
+	end)
+	startOptional("audioMix", "AudioMixController", function()
+		return require(script.controllers.AudioMixController)
+	end)
 	State.start()
 	Hud.start()
 	LootToast.start()
