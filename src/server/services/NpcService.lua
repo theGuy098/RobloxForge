@@ -445,6 +445,10 @@ local function teleport(player: Player, root: BasePart, place: any): boolean
 	return true
 end
 
+-- Règle du trajet guidé, branchée par QuestService quand le drapeau `guide` est actif : renvoie vrai si le
+-- trajet vers `placeId` est celui que le guidage propose (il est alors gratuit). Absente = aucun trajet gratuit.
+local guidedRule: ((Player, string, Vector3) -> boolean)? = nil
+
 local function onTravel(player: Player, npcId: string, placeId: string): any
 	local data = DataService.get(player)
 	local npc = NpcData.byId[npcId]
@@ -471,7 +475,17 @@ local function onTravel(player: Player, npcId: string, placeId: string): any
 	end
 	-- Le paiement est calculé sur une copie : data.ecus n'est touché qu'une fois le voyage parti.
 	local traveller = { discovered = discovered, ecus = data.ecus }
-	local ok, reason, price = travel.pay(traveller, npc.place, placeId)
+	-- Trajet proposé par le guidage : gratuit, seulement vers un lieu déjà découvert.
+	local rule = guidedRule
+	local guided = rule ~= nil
+		and discovered[placeId] == true
+		and rule(player, placeId, root.Position)
+	local ok: boolean, reason: string?, price: number
+	if guided then
+		ok, reason, price = true, nil, 0
+	else
+		ok, reason, price = travel.pay(traveller, npc.place, placeId)
+	end
 	if ok and not teleport(player, root, destination) then
 		ok, reason = false, "travel_failed"
 	end
@@ -842,6 +856,11 @@ function NpcService.spawnWorld()
 end
 
 -- Exposé pour DialogueService (distance joueur/PNJ).
+-- Branche la règle du trajet guidé (appelée par QuestService au démarrage, si `guide` est actif).
+function NpcService.setGuidedRule(rule: ((Player, string, Vector3) -> boolean)?)
+	guidedRule = rule
+end
+
 function NpcService.positionOfId(npcId: string): Vector3?
 	local npc = NpcData.byId[npcId]
 	if npc == nil then

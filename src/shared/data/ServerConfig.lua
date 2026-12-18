@@ -77,6 +77,9 @@ local ServerConfig: ServerConfig = {
 		tutorialHints = false,
 		-- Évènements mondiaux (boss mondial à horaire fixe, saisons) : annonce et bandeau, à valider en Studio.
 		worldEvents = false,
+		-- Guidage vers l'objectif de la quête principale (flèche à l'écran, passage gratuit par le passeur,
+		-- désactivable). Dépend de `quests` : ne jamais l'activer seul. À valider en Studio.
+		guide = false,
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",

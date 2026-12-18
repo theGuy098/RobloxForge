@@ -21,6 +21,13 @@ local ForgeService = require(script.Parent.ForgeService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local TutorialService = require(script.Parent.TutorialService)
+local ServerConfig = require(Shared.data.ServerConfig)
+local ContinentData = require(Shared.data.ContinentData)
+local MainQuestData = require(Shared.data.MainQuestData)
+local NpcData = require(Shared.data.NpcData)
+local Guide = require(Shared.logic.Guide)
+local MainQuest = require(Shared.logic.MainQuest)
+local NpcService = require(script.Parent.NpcService)
 
 -- Période de contrôle des délais du tutoriel : l'indice et le bouton « passer » apparaissent sans
 -- qu'un événement de jeu soit nécessaire, donc le serveur doit pousser le changement lui-même.
@@ -93,6 +100,92 @@ local function grantReward(player: Player, data: DataService.PlayerData, reward:
 	end
 end
 
+-- Guidage (drapeau `guide`) : cible de l'objectif courant, lieux découverts avec leur passeur, note de
+-- niveau. Le client recalcule la direction en direct ; la cible et les lieux viennent d'ici, jamais du client.
+local function passeurPoint(placeId: string): Guide.Point?
+	local position = NpcService.positionOfId(placeId .. "_passeur")
+	if position == nil then
+		return nil
+	end
+	return { x = position.X, z = position.Z }
+end
+
+local function targetOf(objective: any): Guide.Point?
+	if type(objective) ~= "table" or type(objective.target) ~= "string" then
+		return nil
+	end
+	local lookup: Guide.Lookup = { places = {}, npcs = {}, zones = {} }
+	for _, city in ContinentData.cities do
+		lookup.places[city.id] = { x = city.x, z = city.z }
+	end
+	for _, region in ContinentData.regions do
+		lookup.zones[region.id] = { x = region.x, z = region.z }
+	end
+	local position = NpcService.positionOfId(objective.target)
+	if position ~= nil then
+		lookup.npcs[objective.target] = { x = position.X, z = position.Z }
+	end
+	return Guide.targetOf(objective, lookup)
+end
+
+local function discoveredPlaces(data: any): { Guide.Place }
+	local list: { Guide.Place } = {}
+	local discovered: { [string]: boolean } = data.discovered or {}
+	for _, city in ContinentData.cities do
+		if discovered[city.id] == true then
+			local place = NpcData.placeNames[city.id] or city.id
+			table.insert(
+				list,
+				{
+					id = city.id,
+					name = place,
+					x = city.x,
+					z = city.z,
+					passeur = passeurPoint(city.id),
+				} :: any
+			)
+		end
+	end
+	return list
+end
+
+local function guideOf(data: DataService.PlayerData, progress: any): any?
+	if not ServerConfig.features.guide then
+		return nil
+	end
+	local current = MainQuest.current(progress.mainQuest, MainQuestData)
+	if current == nil then
+		return nil
+	end
+	local quest = MainQuest.find(current.questId, MainQuestData)
+	return {
+		label = current.objective.label,
+		target = targetOf(current.objective),
+		places = discoveredPlaces(data),
+		level = if quest ~= nil then Guide.levelNote(quest.level, (data :: any).level) else nil,
+	}
+end
+
+-- Règle du trajet gratuit, branchée sur NpcService : vrai seulement si le lieu choisi est celui que le
+-- guidage propose depuis la position réelle du joueur.
+local function guidedRide(player: Player, placeId: string, position: Vector3): boolean
+	local data = DataService.get(player)
+	if data == nil then
+		return false
+	end
+	local progress = progressOf(player, data)
+	local current = MainQuest.current(progress.mainQuest, MainQuestData)
+	if current == nil then
+		return false
+	end
+	return Guide.freeRide(
+		placeId,
+		targetOf(current.objective),
+		{ x = position.X, z = position.Z },
+		discoveredPlaces(data)
+	)
+end
+
 -- Envoie la vue compacte au client, avec les messages à afficher.
 local function pushState(player: Player, data: DataService.PlayerData, messages: { string })
 	local progress = progressOf(player, data)
@@ -109,6 +202,7 @@ local function pushState(player: Player, data: DataService.PlayerData, messages:
 		journal = compact.journal,
 		trackedId = compact.trackedId,
 		messages = messages,
+		guide = guideOf(data, progress),
 	}
 	RemoteService.push(player, "QuestState", payload)
 	lastStage[player] = view.tutorial.stage
@@ -224,6 +318,10 @@ function QuestService.start()
 
 	RemoteService.on("TutorialSkip", onTutorialSkip)
 	RemoteService.on("QuestTrack", onQuestTrack)
+	-- Trajet gratuit proposé par le guidage : branché seulement si le drapeau est actif.
+	if ServerConfig.features.guide then
+		NpcService.setGuidedRule(guidedRide)
+	end
 
 	Players.PlayerAdded:Connect(announce)
 	for _, player in Players:GetPlayers() do
