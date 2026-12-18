@@ -1,0 +1,27 @@
+--!strict
+-- Remotes ajoutés par les fonctions récentes. Chaque fonction déclare les siens dans son propre module
+-- `data/remotes/<Fonction>.lua` (une fonction `(validators) -> { Definition }`), listé ci-dessous : ainsi
+-- plusieurs chantiers peuvent ajouter des remotes sans modifier le même fichier.
+
+type Validator = (value: any) -> (boolean, string?)
+type Definition = {
+	name: string,
+	kind: string,
+	args: { Validator },
+	rate: { capacity: number, refill: number },
+}
+type Builder = (validators: any) -> { Definition }
+
+local builders: { Builder } = {
+	-- require("./remotes/Exemple"),
+}
+
+return function(validators: any): { Definition }
+	local all: { Definition } = {}
+	for _, build in builders do
+		for _, definition in build(validators) do
+			table.insert(all, definition)
+		end
+	end
+	return all
+end

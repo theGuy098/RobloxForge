@@ -22,6 +22,8 @@ type ValidatorsModule = {
 	optional: (inner: Validator) -> Validator,
 }
 
+local RemoteDefinitionsExtra = require("./RemoteDefinitionsExtra")
+
 local RemoteDefinitions = {}
 
 function RemoteDefinitions.build(
@@ -71,7 +73,7 @@ function RemoteDefinitions.build(
 	local questValidator = validators.oneOf(npcIds.quests)
 	local placeValidator = validators.oneOf(npcIds.places)
 	local skillValidator = validators.oneOf(skillIds or { "none" })
-	return {
+	local definitions: { Definition } = {
 		-- État public du serveur (nombre de joueurs). Aucune donnée sensible.
 		{
 			name = "GetServerInfo",
@@ -496,6 +498,11 @@ function RemoteDefinitions.build(
 			rate = { capacity = 5, refill = 1 },
 		},
 	}
+	-- Remotes des fonctions récentes : déclarés dans RemoteDefinitionsExtra (un fichier par fonction).
+	for _, definition in RemoteDefinitionsExtra(validators) do
+		table.insert(definitions, definition)
+	end
+	return definitions
 end
 
 return RemoteDefinitions
