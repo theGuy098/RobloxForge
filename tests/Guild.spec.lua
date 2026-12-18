@@ -84,6 +84,36 @@ return function()
 			expect((Guild.validateName("Moddoo"))).to.equal(false)
 		end)
 
+		it("accepte un nom qui contient un terme interdit dans un mot plus long", function()
+			expect(Guild.validateName("Badminton Club")).to.equal(true)
+			expect(Guild.validateName("Passadmiration")).to.equal(true)
+		end)
+
+		it("refuse « Admin » seul, quelle que soit la casse", function()
+			local ok, reason = Guild.validateName("Admin")
+			expect(ok).to.equal(false)
+			expect(reason).to.equal("nom interdit")
+			expect((Guild.validateName("ADMIN"))).to.equal(false)
+		end)
+
+		it("refuse un terme interdit comme mot d'un nom composé", function()
+			expect((Guild.validateName("ADMIN guild"))).to.equal(false)
+			expect((Guild.validateName("admin-team"))).to.equal(false)
+			expect((Guild.validateName("Le Modérateur"))).to.equal(false)
+		end)
+
+		it("refuse le pluriel d'un terme interdit", function()
+			expect((Guild.validateName("Les Admins"))).to.equal(false)
+		end)
+
+		it(
+			"sépare les mots aux tirets : « Club-Modo » est refusé, « Modo-Club » aussi",
+			function()
+				expect((Guild.validateName("Club-Modo"))).to.equal(false)
+				expect((Guild.validateName("Modo-Club"))).to.equal(false)
+			end
+		)
+
 		it("compare sans tenir compte de la casse ni des accents", function()
 			expect(Guild.comparisonKey("Éclair")).to.equal(Guild.comparisonKey("eclair"))
 		end)

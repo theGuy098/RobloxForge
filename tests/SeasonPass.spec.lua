@@ -344,4 +344,157 @@ return function()
 			expect(state.xp).to.equal(1800)
 		end)
 	end)
+
+	describe("sérialisation", function()
+		-- Un état riche : XP, un compteur journalier, un palier de chaque piste réclamé.
+		local function richState()
+			local state = SeasonPass.refresh(SeasonPass.empty(), MID_SEASON)
+			-- 1300 XP : tier 2 atteint, donc le palier premium 2 est réclamable ; sous le plafond de chaque source.
+			state = addOk(state, "quest", 1000, MID_SEASON)
+			state = addOk(state, "explore", 300, MID_SEASON)
+			local _, claimedFree = SeasonPass.claim(state, 1, "free", false)
+			local _, claimedBoth = SeasonPass.claim(claimedFree, 2, "premium", true)
+			return claimedBoth
+		end
+
+		it("convertit les paliers numériques en clés textuelles", function()
+			local saved = SeasonPass.serialize(richState())
+			expect(saved.claimedFree["1"]).to.equal(true)
+			expect(saved.claimedPremium["2"]).to.equal(true)
+			expect(saved.claimedFree[1]).to.equal(nil)
+		end)
+
+		it("relit exactement l'état sérialisé (aller-retour)", function()
+			local state = richState()
+			local restored = SeasonPass.deserialize(SeasonPass.serialize(state))
+			expect(restored).to.be.ok()
+			expect(restored.seasonId).to.equal(state.seasonId)
+			expect(restored.xp).to.equal(state.xp)
+			expect(restored.day).to.equal(state.day)
+			expect(restored.dayXp.quest).to.equal(state.dayXp.quest)
+			expect(restored.dayXp.explore).to.equal(state.dayXp.explore)
+			expect(restored.claimedFree[1]).to.equal(true)
+			expect(restored.claimedPremium[2]).to.equal(true)
+		end)
+
+		it("une réclamation relue reste refusée après rechargement", function()
+			local restored = SeasonPass.deserialize(SeasonPass.serialize(richState()))
+			local ok, reason = SeasonPass.claim(restored, 1, "free", false)
+			expect(ok).to.equal(false)
+			expect(string.find(reason, "déjà", 1, true)).to.be.ok()
+		end)
+
+		it("ne modifie pas l'état sérialisé ni ne partage de table avec lui", function()
+			local state = richState()
+			local saved = SeasonPass.serialize(state)
+			saved.dayXp.quest = 0
+			saved.claimedFree["9"] = true
+			expect(state.dayXp.quest).to.equal(1000)
+			expect(state.claimedFree[9]).to.equal(nil)
+		end)
+
+		it("relit le format par défaut d'un joueur neuf (saison vide)", function()
+			local restored = SeasonPass.deserialize({
+				seasonId = "",
+				xp = 0,
+				day = 0,
+				dayXp = {},
+				claimedFree = {},
+				claimedPremium = {},
+			})
+			expect(restored).to.be.ok()
+			expect(restored.seasonId).to.equal("")
+			expect(restored.xp).to.equal(0)
+		end)
+
+		it("refuse ce qui n'est pas une table", function()
+			expect(SeasonPass.deserialize(nil)).to.equal(nil)
+			expect(SeasonPass.deserialize("saison1")).to.equal(nil)
+			expect(SeasonPass.deserialize(42)).to.equal(nil)
+		end)
+
+		it("refuse un identifiant de saison mal formé", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.seasonId = "saison 1"
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+			saved.seasonId = "../secret"
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+		end)
+
+		it("refuse un XP négatif, fractionnaire ou au-delà du compteur", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.xp = -1
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+			saved.xp = 2.5
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+			saved.xp = 1000000001
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+		end)
+
+		it("refuse un jour hors bornes (sauf le -1 de l'état vide)", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.day = -2
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+			saved.day = 10000001
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+			saved.day = -1
+			expect(SeasonPass.deserialize(saved)).to.be.ok()
+		end)
+
+		it("refuse un compteur journalier au-delà du plafond de sa source", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.dayXp.explore = MonetisationData.season.xpDailyCap.explore + 1
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+		end)
+
+		it("accepte un compteur journalier exactement au plafond", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.dayXp.explore = MonetisationData.season.xpDailyCap.explore
+			local restored = SeasonPass.deserialize(saved)
+			expect(restored).to.be.ok()
+			expect(restored.dayXp.explore).to.equal(MonetisationData.season.xpDailyCap.explore)
+		end)
+
+		it("écarte un compteur d'une source retirée du catalogue", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.dayXp.loterie = 10
+			local restored = SeasonPass.deserialize(saved)
+			expect(restored).to.be.ok()
+			expect(restored.dayXp.loterie).to.equal(nil)
+			expect(restored.dayXp.quest).to.equal(1000)
+		end)
+
+		it("refuse une clé de palier non canonique", function()
+			for _, badKey in { "05", "5.0", "x", "1e1", "0x5" } do
+				local saved = SeasonPass.serialize(richState())
+				saved.claimedFree = { [badKey] = true }
+				expect(SeasonPass.deserialize(saved)).to.equal(nil)
+			end
+		end)
+
+		it("refuse une valeur de palier qui n'est pas true", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.claimedPremium = { ["2"] = false }
+			expect(SeasonPass.deserialize(saved)).to.equal(nil)
+		end)
+
+		it("écarte un palier hors catalogue sans refuser la sauvegarde", function()
+			local saved = SeasonPass.serialize(richState())
+			saved.claimedFree["0"] = true
+			saved.claimedFree["51"] = true
+			local restored = SeasonPass.deserialize(saved)
+			expect(restored).to.be.ok()
+			expect(restored.claimedFree[0]).to.equal(nil)
+			expect(restored.claimedFree[51]).to.equal(nil)
+			expect(restored.claimedFree[1]).to.equal(true)
+		end)
+
+		it("ne modifie pas la table lue depuis le profil", function()
+			local saved = SeasonPass.serialize(richState())
+			local before = table.clone(saved.claimedFree)
+			SeasonPass.deserialize(saved)
+			expect(saved.claimedFree["1"]).to.equal(before["1"])
+			expect(saved.xp).to.equal(1300)
+		end)
+	end)
 end

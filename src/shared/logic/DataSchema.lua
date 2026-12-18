@@ -63,6 +63,53 @@ export type PlayerData = {
 			details: { [string]: any },
 		},
 	}?,
+	-- Champs de la version 7 : toujours présents après migration (voir `extensionDefaults`).
+	-- Récompense quotidienne : jour UTC de la dernière réclamation (-1 = jamais) et position dans la série.
+	dailyReward: { lastClaimDay: number, streak: number },
+	-- Tutoriel : étape atteinte, étapes accomplies et tutoriel passé.
+	tutorial: { index: number, done: { [string]: boolean }, skipped: boolean },
+	-- Quête principale : quête en cours (absente tant qu'elle n'a pas été initialisée), objectif, progression.
+	mainQuest: { current: string?, index: number, count: number, done: { [string]: boolean } },
+	-- Quêtes suivies à l'écran (identifiant de la quête, absent si aucune).
+	questJournal: { tracked: string? },
+	-- Succès : un entier par succès, dans l'ordre des données (voir Achievements:serialize).
+	achievements: { number },
+	-- Réputation par ville : { points, day, gained, lost } (voir Reputation).
+	reputation: { [string]: { points: number, day: number, gained: number, lost: number } },
+	-- Journal de lore : bitset encodé (voir LoreJournal.serialize). Chaîne vide = rien débloqué.
+	loreJournal: string,
+	-- Achats et droits (voir Receipt.serialize). Chaîne vide = joueur neuf.
+	monetisation: string,
+	-- Passe de saison. Les paliers réclamés sont indexés par leur numéro converti en texte,
+	-- car une table JSON n'a que des clés textuelles.
+	season: {
+		seasonId: string,
+		xp: number,
+		day: number,
+		dayXp: { [string]: number },
+		claimedFree: { [string]: boolean },
+		claimedPremium: { [string]: boolean },
+	},
+	-- Réglages du joueur : accessibilité, volumes par groupe audio, qualité graphique choisie.
+	settings: {
+		accessibility: {
+			colorblind: string,
+			textScale: number,
+			reduceMotion: boolean,
+			subtitles: boolean,
+			highContrast: boolean,
+		},
+		audioMix: { [string]: number },
+		quality: string,
+	},
+	-- Compteurs de pitié du butin, par rareté (voir LootPity.encode / decode).
+	lootPity: { [string]: number },
+	-- Maîtrise de métier : niveau et XP par métier.
+	mastery: { [string]: { level: number, xp: number } },
+	-- Cinématiques déjà vues : identifiants séparés par des virgules (voir CinematicPlan.serialize).
+	cinematicSeen: string,
+	-- Dernière version de notes de patch vue (« M.m.p »), chaîne vide si aucune.
+	patchNotesSeen: string,
 }
 
 export type Schema = {
@@ -72,12 +119,95 @@ export type Schema = {
 	validate: (data: any) -> (boolean, string?),
 }
 
-local CURRENT_VERSION = 6
+local CURRENT_VERSION = 7
 
 local DataSchema = {}
 
 -- Plafond d'objets fabriqués ou achetés par profil (limite DataStore de 4 Mo). Très généreux.
 DataSchema.MAX_ITEMS = 2000
+
+-- Bornes des champs de la version 7. Un profil qui les dépasse est corrompu ou forgé : `validate` le refuse,
+-- et `DataHealth` tronque les listes à ces plafonds avant. Elles protègent aussi la taille du profil
+-- (limite DataStore) : un client ne peut donc jamais le gonfler sans borne.
+DataSchema.LIMITS = {
+	-- Longueur maximale d'un identifiant (quête, succès, ville, métier, groupe audio, réglage).
+	idLength = 64,
+	-- Index d'étape (tutoriel, quête principale) et nombre d'objectifs : aucune donnée n'en a autant.
+	step = 1000,
+	-- Entrées d'une carte d'identifiants accomplis (étapes du tutoriel, quêtes principales).
+	doneEntries = 500,
+	-- Petites cartes par identifiant : villes, métiers, groupes audio, raretés, XP journalière.
+	groupEntries = 32,
+	-- Succès : un entier par succès de la liste de données.
+	achievements = 500,
+	-- Paliers de passe de saison, réclamés gratuitement ou en premium.
+	seasonTiers = 200,
+	-- Compteur généraliste (XP, points de réputation, succès, compteurs de pitié, stats de métier).
+	counter = 1000000000,
+	-- Jour UTC (entier). 10 millions de jours dépassent largement toute date plausible.
+	day = 10000000,
+	-- Texte du journal de lore encodé (un caractère par six entrées du catalogue : très largement suffisant).
+	loreText = 1024,
+	-- Identifiants de cinématiques déjà vues, séparés par des virgules.
+	cinematicText = 2048,
+	-- Achats et droits : au plus MAX_REMEMBERED identifiants d'achat (Receipt) plus les droits.
+	monetisationText = 16384,
+	-- Mémoire des reçus d'achat (Receipt.MAX_REMEMBERED) : le plus ancien est oublié au-delà.
+	receiptIds = 200,
+	-- Version de notes de patch « M.m.p ».
+	patchText = 32,
+	-- Niveau de maîtrise maximal (CraftingData.maxLevel).
+	masteryLevel = 100,
+}
+
+-- Contenu des champs de la version 7 pour un joueur neuf. Une seule source : `default` et la migration 7
+-- s'en servent. Chaque valeur est sûre : rien n'est débloqué, réclamé ni acheté.
+local function extensionDefaults(): { [string]: any }
+	return {
+		-- Jamais réclamée, série vide.
+		dailyReward = { lastClaimDay = -1, streak = 0 },
+		-- Première étape, aucune étape accomplie, tutoriel non sauté.
+		tutorial = { index = 0, done = {}, skipped = false },
+		-- Pas de quête en cours : elle est initialisée par MainQuest.newState au premier chargement.
+		mainQuest = { index = 0, count = 0, done = {} },
+		-- Aucune quête suivie.
+		questJournal = {},
+		achievements = {},
+		reputation = {},
+		loreJournal = "",
+		-- Vide : Receipt.deserialize("") rend un état de joueur neuf.
+		monetisation = "",
+		-- Aucune saison commencée (seasonId vide avant le premier passage de refresh).
+		season = {
+			seasonId = "",
+			xp = 0,
+			day = 0,
+			dayXp = {},
+			claimedFree = {},
+			claimedPremium = {},
+		},
+		-- Valeurs de AccessibilityData.defaults, et « auto » pour la qualité. Les volumes vides
+		-- reprennent les valeurs par défaut de AudioMix.
+		settings = {
+			accessibility = {
+				colorblind = "none",
+				textScale = 1,
+				reduceMotion = false,
+				subtitles = false,
+				highContrast = false,
+			},
+			audioMix = {},
+			quality = "auto",
+		},
+		lootPity = {},
+		mastery = {},
+		cinematicSeen = "",
+		patchNotesSeen = "",
+	}
+end
+
+-- Exposé pour DataHealth : il remplace un champ de mauvais type par sa valeur par défaut.
+DataSchema.extensionDefaults = extensionDefaults
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -88,6 +218,226 @@ local function deepCopy(value: any): any
 		copy[k] = deepCopy(v)
 	end
 	return copy
+end
+
+-- Entier dans [min, max]. NaN échoue à chaque comparaison, et les infinis dépassent toujours une borne finie.
+local function isIntegerIn(value: any, min: number, max: number): boolean
+	return type(value) == "number" and value >= min and value <= max and math.floor(value) == value
+end
+
+local function isNumberIn(value: any, min: number, max: number): boolean
+	return type(value) == "number" and value >= min and value <= max
+end
+
+local function isTextUpTo(value: any, maxLength: number): boolean
+	return type(value) == "string" and #value <= maxLength
+end
+
+-- Identifiant non vide et de longueur bornée : une clé de table ou un nom sans séparateur ni texte libre.
+local function isId(value: any): boolean
+	return type(value) == "string" and #value > 0 and #value <= DataSchema.LIMITS.idLength
+end
+
+local function countEntries(map: { [any]: any }): number
+	local count = 0
+	for _ in map do
+		count += 1
+	end
+	return count
+end
+
+-- Table dont les clés sont des identifiants (au plus `maxEntries`) et dont chaque valeur passe `isValue`.
+local function isMapOf(value: any, maxEntries: number, isValue: (any) -> boolean): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local map = value :: { [any]: any }
+	if countEntries(map) > maxEntries then
+		return false
+	end
+	for key, item in map do
+		if not isId(key) or not isValue(item) then
+			return false
+		end
+	end
+	return true
+end
+
+local function isFlag(value: any): boolean
+	return type(value) == "boolean"
+end
+
+local function isCounter(value: any): boolean
+	return isIntegerIn(value, 0, DataSchema.LIMITS.counter)
+end
+
+local function isDay(value: any): boolean
+	return isIntegerIn(value, 0, DataSchema.LIMITS.day)
+end
+
+local function isVolume(value: any): boolean
+	return isNumberIn(value, 0, 1)
+end
+
+-- Achats : « p=<id1>,<id2>|<droits> » (Receipt.serialize), ou chaîne vide pour un joueur neuf.
+-- La mémoire des reçus est bornée : plus de receiptIds identifiants serait une sauvegarde gonflée.
+local function isMonetisation(text: any): boolean
+	if type(text) ~= "string" or #text > DataSchema.LIMITS.monetisationText then
+		return false
+	end
+	if text == "" then
+		return true
+	end
+	if string.sub(text, 1, 2) ~= "p=" then
+		return false
+	end
+	local bar = string.find(text, "|", 1, true)
+	if bar == nil then
+		return false
+	end
+	local ids = string.sub(text, 3, bar - 1)
+	local count = 0
+	if ids ~= "" then
+		count = 1
+		for _ in string.gmatch(ids, ",") do
+			count += 1
+		end
+	end
+	return count <= DataSchema.LIMITS.receiptIds
+end
+
+-- Exposé pour DataHealth, qui refuse de réparer un champ de droits ou d'achats invalide.
+DataSchema.isMonetisation = isMonetisation
+
+local function isDailyReward(value: any): boolean
+	return type(value) == "table"
+		and isIntegerIn(value.lastClaimDay, -1, DataSchema.LIMITS.day)
+		and isCounter(value.streak)
+end
+
+local function isTutorial(value: any): boolean
+	local L = DataSchema.LIMITS
+	return type(value) == "table"
+		and isIntegerIn(value.index, 0, L.step)
+		and type(value.skipped) == "boolean"
+		and isMapOf(value.done, L.doneEntries, isFlag)
+end
+
+local function isMainQuest(value: any): boolean
+	local L = DataSchema.LIMITS
+	return type(value) == "table"
+		and (value.current == nil or isId(value.current))
+		and isIntegerIn(value.index, 0, L.step)
+		and isIntegerIn(value.count, 0, L.step)
+		and isMapOf(value.done, L.doneEntries, isFlag)
+end
+
+local function isReputationEntry(entry: any): boolean
+	return type(entry) == "table"
+		and isCounter(entry.points)
+		and isDay(entry.day)
+		and isCounter(entry.gained)
+		and isCounter(entry.lost)
+end
+
+local function isMastery(entry: any): boolean
+	return type(entry) == "table"
+		and isIntegerIn(entry.level, 1, DataSchema.LIMITS.masteryLevel)
+		and isCounter(entry.xp)
+end
+
+local function isSeason(value: any): boolean
+	local L = DataSchema.LIMITS
+	return type(value) == "table"
+		and isTextUpTo(value.seasonId, L.idLength)
+		and isCounter(value.xp)
+		and isDay(value.day)
+		and isMapOf(value.dayXp, L.groupEntries, isCounter)
+		and isMapOf(value.claimedFree, L.seasonTiers, isFlag)
+		and isMapOf(value.claimedPremium, L.seasonTiers, isFlag)
+end
+
+local function isSettings(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local acc = value.accessibility
+	-- L'échelle de texte réelle va de 0,9 à 1,3 ; des bornes plus larges évitent de refuser une future valeur.
+	return type(acc) == "table"
+		and isId(acc.colorblind)
+		and isNumberIn(acc.textScale, 0.5, 2)
+		and type(acc.reduceMotion) == "boolean"
+		and type(acc.subtitles) == "boolean"
+		and type(acc.highContrast) == "boolean"
+		and isMapOf(value.audioMix, DataSchema.LIMITS.groupEntries, isVolume)
+		and isId(value.quality)
+end
+
+-- Liste des succès : une table séquentielle (pas de trou, pas de clé autre qu'un indice) de compteurs.
+local function isAchievements(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local list = value :: { any }
+	if countEntries(list) ~= #list or #list > DataSchema.LIMITS.achievements then
+		return false
+	end
+	for _, item in list do
+		if not isCounter(item) then
+			return false
+		end
+	end
+	return true
+end
+
+-- Renvoie le nom du premier champ de la version 7 invalide, ou nil si tous sont valides.
+-- Les champs sont obligatoires ici : `migrate` les a déjà ajoutés aux anciens profils.
+local function extensionProblem(d: { [string]: any }): string?
+	local L = DataSchema.LIMITS
+	if not isDailyReward(d.dailyReward) then
+		return "invalid dailyReward"
+	end
+	if not isTutorial(d.tutorial) then
+		return "invalid tutorial"
+	end
+	if not isMainQuest(d.mainQuest) then
+		return "invalid mainQuest"
+	end
+	local journal = d.questJournal
+	if type(journal) ~= "table" or (journal.tracked ~= nil and not isId(journal.tracked)) then
+		return "invalid questJournal"
+	end
+	if not isAchievements(d.achievements) then
+		return "invalid achievements"
+	end
+	if not isMapOf(d.reputation, L.groupEntries, isReputationEntry) then
+		return "invalid reputation"
+	end
+	if not isTextUpTo(d.loreJournal, L.loreText) then
+		return "invalid loreJournal"
+	end
+	if not isMonetisation(d.monetisation) then
+		return "invalid monetisation"
+	end
+	if not isSeason(d.season) then
+		return "invalid season"
+	end
+	if not isSettings(d.settings) then
+		return "invalid settings"
+	end
+	if not isMapOf(d.lootPity, L.groupEntries, isCounter) then
+		return "invalid lootPity"
+	end
+	if not isMapOf(d.mastery, L.groupEntries, isMastery) then
+		return "invalid mastery"
+	end
+	if not isTextUpTo(d.cinematicSeen, L.cinematicText) then
+		return "invalid cinematicSeen"
+	end
+	if not isTextUpTo(d.patchNotesSeen, L.patchText) then
+		return "invalid patchNotesSeen"
+	end
+	return nil
 end
 
 function DataSchema.new(defaults: Defaults): Schema
@@ -101,7 +451,7 @@ function DataSchema.new(defaults: Defaults): Schema
 		for _, name in defaults.statNames do
 			stats[name] = defaults.startingStatPoints
 		end
-		return {
+		local profile: any = {
 			schemaVersion = CURRENT_VERSION,
 			createdAt = now,
 			lastSeen = now,
@@ -129,6 +479,11 @@ function DataSchema.new(defaults: Defaults): Schema
 			discovered = {},
 			quests = { active = {}, done = {} },
 		}
+		-- Les champs de la version 7 viennent de la même source que la migration 7.
+		for key, value in extensionDefaults() do
+			profile[key] = value
+		end
+		return profile :: PlayerData
 	end
 
 	-- migrations[n] transforme un profil de version n - 1 en profil de version n.
@@ -204,6 +559,19 @@ function DataSchema.new(defaults: Defaults): Schema
 			upgraded.schemaVersion = 6
 			upgraded.skills = upgraded.skills or {}
 			upgraded.consumables = upgraded.consumables or {}
+			return upgraded
+		end,
+		-- Version 7 : récompense quotidienne, tutoriel, quêtes, succès, réputation, monétisation,
+		-- passe de saison, réglages, pitié du butin, maîtrise, cinématiques et notes de patch.
+		-- Seuls les champs absents reçoivent leur valeur par défaut : rien d'existant n'est modifié.
+		[7] = function(data: any, _now: number): any
+			local upgraded = data :: { [string]: any }
+			upgraded.schemaVersion = 7
+			for key, value in extensionDefaults() do
+				if upgraded[key] == nil then
+					upgraded[key] = value
+				end
+			end
 			return upgraded
 		end,
 	}
@@ -500,6 +868,10 @@ function DataSchema.new(defaults: Defaults): Schema
 					return false, "invalid done quest"
 				end
 			end
+		end
+		local extensionError = extensionProblem(d)
+		if extensionError ~= nil then
+			return false, extensionError
 		end
 		return true, nil
 	end

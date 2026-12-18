@@ -210,8 +210,10 @@ function ChatChannels.reaches(channel: string, message: Message, recipient: Reci
 	if channel == "guild" then
 		return message.guildId ~= nil and recipient.guildId == message.guildId
 	end
-	-- « trade » : tout le serveur.
-	return channel == "trade"
+	-- « trade » : tout le serveur. « system » : annonces serveur (maintenance, événements), elles
+	-- aussi destinées à tous les joueurs connectés. Aucune commande ne mène à ce canal : seul le
+	-- serveur peut l'émettre, la distance et le groupe du destinataire n'entrent donc pas en jeu.
+	return channel == "trade" or channel == "system"
 end
 
 return ChatChannels

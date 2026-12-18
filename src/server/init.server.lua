@@ -61,6 +61,27 @@ end
 AuditLog.configure(ServerConfig.audit.bufferSize)
 
 RemoteService.start({ enableDebug = RunService:IsStudio() })
+-- Services activables par drapeau (ServerConfig.features), chargés et démarrés en protégé.
+local function startFeature(flag: string, name: string, loader: () -> any)
+	if not ServerConfig.features[flag] then
+		return
+	end
+	local ok, err = pcall(function()
+		loader().start()
+	end)
+	if not ok then
+		warn("[RobloxForge] " .. name .. " : " .. tostring(err))
+	end
+end
+startFeature("social", "PartyService", function()
+	return require(script.services.PartyService)
+end)
+startFeature("social", "ChatService", function()
+	return require(script.services.ChatService)
+end)
+startFeature("bossTelegraph", "BossPhaseService", function()
+	return require(script.services.BossPhaseService)
+end)
 if AntiCheatService then
 	local ok, err = pcall(AntiCheatService.start)
 	if not ok then

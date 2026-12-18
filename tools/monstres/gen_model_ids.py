@@ -6,13 +6,20 @@ Entrées :
 - art/export/monstres.json : manifeste des 297 monstres (clé « Monstre_<id> », champs « file » et « region ») ;
 - art/export/monstres/<zone>.glb : en-tête JSON de chaque GLB, lu pour vérifier les noms de nœuds réels.
 
-Sortie : une entrée par zone, avec le numéro d'asset et les nœuds « Monstre_<id> » que le GLB contient.
-Les pièces d'un monstre (« Monstre_<id>_corps », « …_detail », etc.) ne sont pas listées : seul le nœud
-racine de chaque monstre sert à le retrouver dans le modèle chargé.
+- art/export/quadrupedes_model_ids.json : fichier découpé -> « rbxassetid://<n> » (9 GLB de quadrupèdes envoyés) ;
+- art/export/rigs/quadrupedes_split/manifest.json : fichier découpé -> liste des espèces qu'il contient.
+
+Sortie : deux familles dans le module.
+- « zones » : une entrée par zone, avec le numéro d'asset et les nœuds « Monstre_<id> » que le GLB contient.
+  Les pièces d'un monstre (« Monstre_<id>_corps », « …_detail », etc.) ne sont pas listées : seul le nœud
+  racine de chaque monstre sert à le retrouver dans le modèle chargé.
+- « quadrupedes » : une entrée par espèce quadrupède, avec le numéro d'asset du fichier qui la contient, ce
+  fichier et le nœud racine « Monstre_<id> » à l'intérieur (les quadrupèdes sont découpés en fichiers séparés).
 
 Le script s'arrête sans rien écrire si une incohérence bloque la génération (asset mal formé, monstre du
-manifeste absent de son GLB, zone sans GLB). Un nœud « Monstre_ » du GLB absent du manifeste n'arrête pas
-la génération : il est signalé en avertissement.
+manifeste absent de son GLB, zone sans GLB, espèce quadrupède absente de son fichier découpé ou présente
+deux fois). Un nœud « Monstre_ » du GLB absent du manifeste n'arrête pas la génération : il est signalé en
+avertissement.
 
 Usage : python3 tools/monstres/gen_model_ids.py
 """
@@ -26,10 +33,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 ENTREE_ASSETS = ROOT / "art" / "export" / "monstres_model_ids.json"
 ENTREE_MANIFESTE = ROOT / "art" / "export" / "monstres.json"
 DOSSIER_GLB = ROOT / "art" / "export"
+ENTREE_QUADRUPEDES_ASSETS = ROOT / "art" / "export" / "quadrupedes_model_ids.json"
+DOSSIER_QUADRUPEDES = ROOT / "art" / "export" / "rigs" / "quadrupedes_split"
+ENTREE_QUADRUPEDES_MANIFESTE = DOSSIER_QUADRUPEDES / "manifest.json"
 SORTIE = ROOT / "src" / "shared" / "data" / "MonsterModelIds.lua"
 
 PREFIXE = "Monstre_"
 # Identifiant de zone : nom de région tel que dans Bestiary.lua (« rives », « champs_de_sel »…).
+# Le même format vaut pour une espèce quadrupède (« limier_de_marbre »).
 ID_ZONE = re.compile(r"[a-z][a-z_]*")
 # Nom de nœud racine : Monstre_ suivi d'un identifiant en minuscules, sans chiffre ni espace.
 ID_NOEUD = re.compile(r"Monstre_[a-z][a-z_]*")
@@ -107,27 +118,98 @@ def contenu_des_zones(assets, manifeste):
     return contenu, erreurs, avertissements
 
 
-def generer(contenu):
-    """Texte du module MonsterModelIds.lua, zones triées."""
+def quadrupedes_par_espece(assets_fichiers, manifeste_split, manifeste_monstres):
+    """Pour chaque espèce quadrupède : (assetId, fichier découpé, nœud racine), plus la liste des erreurs.
+
+    Le manifeste découpé dit quel fichier contient quelle espèce ; le JSON des assets donne le numéro d'asset
+    de chaque fichier. Le nœud racine « Monstre_<espèce> » est cherché dans le GLB lui-même, car c'est lui que
+    le chargeur retrouvera une fois le modèle inséré.
+    """
+    erreurs = []
+    resultat = {}
+    fichiers = manifeste_split.get("files", [])
+    noms_manifeste = {fichier["name"] for fichier in fichiers}
+    if noms_manifeste != set(assets_fichiers):
+        erreurs.append(
+            "fichiers quadrupèdes différents entre quadrupedes_model_ids.json et le manifeste découpé : "
+            f"{sorted(noms_manifeste ^ set(assets_fichiers))}"
+        )
+
+    for fichier in fichiers:
+        nom = fichier["name"]
+        valeur = assets_fichiers.get(nom)
+        correspondance = ID_ROBLOX.fullmatch(valeur) if isinstance(valeur, str) else None
+        if correspondance is None:
+            erreurs.append(f"asset non « rbxassetid://<n> » pour {nom} : {valeur!r}")
+            continue
+        numero = int(correspondance.group(1))
+        if numero <= 0 or numero >= LIMITE:
+            erreurs.append(f"numéro d'asset hors limites pour {nom} : {numero}")
+            continue
+
+        chemin = DOSSIER_QUADRUPEDES / nom
+        if not chemin.is_file():
+            erreurs.append(f"fichier découpé absent : {chemin.relative_to(ROOT)}")
+            continue
+        try:
+            noeuds = set(noeuds_du_glb(chemin))
+        except (ValueError, json.JSONDecodeError) as exc:
+            erreurs.append(f"GLB quadrupède illisible pour {nom} : {exc}")
+            continue
+
+        for espece in fichier["species"]:
+            noeud = PREFIXE + espece
+            if not ID_ZONE.fullmatch(espece):
+                erreurs.append(f"identifiant d'espèce quadrupède inattendu : {espece}")
+            if espece in resultat:
+                erreurs.append(f"espèce quadrupède « {espece} » listée dans deux fichiers")
+                continue
+            if noeud not in manifeste_monstres:
+                erreurs.append(f"« {noeud} » absent de art/export/monstres.json")
+            if noeud not in noeuds:
+                erreurs.append(f"« {noeud} » absent du GLB {nom}")
+                continue
+            resultat[espece] = (numero, nom, noeud)
+    return resultat, erreurs
+
+
+def generer(contenu, quadrupedes):
+    """Texte du module MonsterModelIds.lua : zones triées, puis espèces quadrupèdes triées."""
     lignes = [
         "--!strict",
         "-- GÉNÉRÉ par tools/monstres/gen_model_ids.py : ne pas modifier à la main.",
-        "-- Un GLB par zone de monstres : numéro d'asset Roblox et nœuds « Monstre_<id> » qu'il contient.",
-        "-- Sources : art/export/monstres_model_ids.json (assets) et art/export/monstres.json (contenu).",
+        "-- « zones » : un GLB par zone de monstres (numéro d'asset Roblox et nœuds « Monstre_<id> » qu'il contient).",
+        "-- « quadrupedes » : une entrée par espèce quadrupède (numéro d'asset du fichier découpé qui la contient,",
+        "-- nom de ce fichier et nœud racine « Monstre_<id> » à l'intérieur).",
+        "-- Sources : art/export/monstres_model_ids.json, art/export/monstres.json,",
+        "-- art/export/quadrupedes_model_ids.json et art/export/rigs/quadrupedes_split/manifest.json.",
         "-- Lu par MonsterModelLoader (serveur : MonsterModelService).",
         "",
-        "local MonsterModelIds: { [string]: { assetId: number, monsters: { string } } } = {",
+        "local MonsterModelIds: {",
+        "\tzones: { [string]: { assetId: number, monsters: { string } } },",
+        "\tquadrupedes: { [string]: { assetId: number, fichier: string, noeud: string } },",
+        "} = {",
+        "\tzones = {",
     ]
     for zone in sorted(contenu):
         numero, monstres = contenu[zone]
-        lignes.append(f'\t["{zone}"] = {{')
-        lignes.append(f"\t\tassetId = {numero},")
-        lignes.append("\t\tmonsters = {")
+        lignes.append(f'\t\t["{zone}"] = {{')
+        lignes.append(f"\t\t\tassetId = {numero},")
+        lignes.append("\t\t\tmonsters = {")
         for nom in monstres:
-            lignes.append(f'\t\t\t"{nom}",')
+            lignes.append(f'\t\t\t\t"{nom}",')
+        lignes.append("\t\t\t},")
         lignes.append("\t\t},")
-        lignes.append("\t},")
-    lignes += ["}", "", "return MonsterModelIds", ""]
+    lignes.append("\t},")
+    lignes.append("\tquadrupedes = {")
+    for espece in sorted(quadrupedes):
+        numero, fichier, noeud = quadrupedes[espece]
+        lignes.append(f'\t\t["{espece}"] = {{')
+        lignes.append(f"\t\t\tassetId = {numero},")
+        lignes.append(f'\t\t\tfichier = "{fichier}",')
+        lignes.append(f'\t\t\tnoeud = "{noeud}",')
+        lignes.append("\t\t},")
+    lignes += ["\t},", "}", "", "return MonsterModelIds", ""]
     return "\n".join(lignes)
 
 
@@ -142,15 +224,25 @@ def main():
         if valeur.get("region") not in zones_avec_asset:
             erreurs.append(f"« {cle} » dans une zone sans asset : {valeur.get('region')}")
 
+    quadrupedes_assets = json.loads(ENTREE_QUADRUPEDES_ASSETS.read_text(encoding="utf-8"))
+    quadrupedes_manifeste = json.loads(ENTREE_QUADRUPEDES_MANIFESTE.read_text(encoding="utf-8"))
+    quadrupedes, erreurs_quadrupedes = quadrupedes_par_espece(
+        quadrupedes_assets, quadrupedes_manifeste, manifeste
+    )
+    erreurs += erreurs_quadrupedes
+
     for avertissement in avertissements:
         print("AVERTISSEMENT :", avertissement, file=sys.stderr)
     if erreurs:
         for erreur in erreurs:
             print("ERREUR :", erreur, file=sys.stderr)
         return 1
-    SORTIE.write_text(generer(contenu), encoding="utf-8")
+    SORTIE.write_text(generer(contenu, quadrupedes), encoding="utf-8")
     nombre = sum(len(monstres) for _, monstres in contenu.values())
-    print(f"{len(contenu)} zones et {nombre} monstres écrits dans {SORTIE.relative_to(ROOT)}")
+    print(
+        f"{len(contenu)} zones et {nombre} monstres, {len(quadrupedes)} espèces quadrupèdes "
+        f"écrits dans {SORTIE.relative_to(ROOT)}"
+    )
     return 0
 
 

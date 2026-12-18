@@ -21,6 +21,7 @@ local LightQualityController = require(script.controllers.LightQualityController
 local QualityController = require(script.controllers.QualityController)
 local DiagnosticController = require(script.controllers.DiagnosticController)
 local DiagnosticOverlay = require(script.ui.DiagnosticOverlay)
+local LanguageController = require(script.controllers.LanguageController)
 local MouseLockController = require(script.controllers.MouseLockController)
 local MovementController = require(script.controllers.MovementController)
 local MonsterVisuals = require(script.controllers.MonsterVisuals)
@@ -35,6 +36,7 @@ task.spawn(function()
 	-- Diagnostic en premier : il capte les erreurs des autres contrôleurs (surcouche masquée par défaut :
 	-- 4 appuis dans le coin supérieur gauche, ou F9 sur PC). Ne doit jamais empêcher le démarrage.
 	pcall(DiagnosticController.start)
+	pcall(LanguageController.start)
 	local ok, info = RemoteClient.invoke("GetServerInfo")
 	if ok then
 		print(
@@ -76,6 +78,12 @@ task.spawn(function()
 	end)
 	startOptional("audioMix", "AudioMixController", function()
 		return require(script.controllers.AudioMixController)
+	end)
+	startOptional("bossTelegraph", "BossTelegraphController", function()
+		return require(script.controllers.BossTelegraphController)
+	end)
+	startOptional("social", "SocialController", function()
+		return require(script.controllers.SocialController)
 	end)
 	State.start()
 	Hud.start()

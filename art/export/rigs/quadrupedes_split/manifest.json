@@ -1,0 +1,162 @@
+{
+ "source": {
+  "name": "quadrupedes.glb",
+  "bytes": 60345360,
+  "species": 85,
+  "nodes": 2974,
+  "meshes": 2889,
+  "materials": 388
+ },
+ "plafond_octets": 7500000,
+ "files": [
+  {
+   "name": "quadrupedes_01.glb",
+   "bytes": 6919340,
+   "species": [
+    "limier_de_marbre",
+    "lemur_des_marecages",
+    "fennec_de_glace",
+    "panthere_des_chenes",
+    "cerf_des_tombes",
+    "mulot_meunier",
+    "rat_des_cales",
+    "lezard_du_magma"
+   ],
+   "nodes": 276
+  },
+  {
+   "name": "quadrupedes_02.glb",
+   "bytes": 7026192,
+   "species": [
+    "mangouste_des_neiges",
+    "chat_des_marees",
+    "lemur_des_eboulis",
+    "pangolin_enchante",
+    "herisson_des_digues",
+    "pangolin_des_forges",
+    "chacal_des_brumes",
+    "cerf_du_phare",
+    "grenouille_des_neiges"
+   ],
+   "nodes": 317
+  },
+  {
+   "name": "quadrupedes_03.glb",
+   "bytes": 6951716,
+   "species": [
+    "tapir_des_digues",
+    "chat_incandescent",
+    "cerf_blanc_des_brumes",
+    "chacal_vitreux",
+    "lezard_des_mosaiques",
+    "lynx_des_congeres",
+    "buffle_des_canyons",
+    "crapaud_cristallin",
+    "singe_des_recifs"
+   ],
+   "nodes": 317
+  },
+  {
+   "name": "quadrupedes_04.glb",
+   "bytes": 7429428,
+   "species": [
+    "chacal_des_fougeres",
+    "rat_des_glaciers",
+    "loutre_incandescente",
+    "loup_des_cimes",
+    "lion_de_braise",
+    "mouflon_des_dunes",
+    "rainette_cristalline",
+    "chevre_egaree",
+    "marmotte_blanche",
+    "antilope_de_l_ergs"
+   ],
+   "nodes": 349
+  },
+  {
+   "name": "quadrupedes_05.glb",
+   "bytes": 7232540,
+   "species": [
+    "loup_gris",
+    "cerf_spectre",
+    "loup_blanc",
+    "mangouste_salee",
+    "antilope_solaire",
+    "lionne_de_la_couronne",
+    "grenouille_alpine",
+    "ours_des_igloos",
+    "renard_flamboyant",
+    "loup_rose"
+   ],
+   "nodes": 357
+  },
+  {
+   "name": "quadrupedes_06.glb",
+   "bytes": 6976400,
+   "species": [
+    "chevre_royale",
+    "mouflon_des_bassins",
+    "blaireau_scintillant",
+    "tapir_des_crateres",
+    "sanglier_cuirasse",
+    "tortue_des_catacombes",
+    "gazelle_des_colonnes",
+    "antilope_des_chenes",
+    "taureau_des_mosaiques",
+    "ours_brumeux"
+   ],
+   "nodes": 346
+  },
+  {
+   "name": "quadrupedes_07.glb",
+   "bytes": 7301052,
+   "species": [
+    "rainette_perlee",
+    "mouflon_cristallin",
+    "salamandre",
+    "tamanoir_des_marees",
+    "taureau_des_racines",
+    "pangolin_des_gorges",
+    "marmotte_des_arenes",
+    "marmotte_des_ruines",
+    "cerf_des_nenuphars",
+    "ours_de_l_ecume",
+    "rat_des_pics"
+   ],
+   "nodes": 372
+  },
+  {
+   "name": "quadrupedes_08.glb",
+   "bytes": 6915208,
+   "species": [
+    "lion_de_cristal",
+    "renard_des_mosaiques",
+    "renard_luisant",
+    "lezard_des_canyons",
+    "rainette_du_phare",
+    "tamanoir_alpin",
+    "antilope_des_neiges",
+    "yack_blanc",
+    "singe_runique",
+    "antilope_des_tourbieres",
+    "ours_des_fougeres"
+   ],
+   "nodes": 393
+  },
+  {
+   "name": "quadrupedes_09.glb",
+   "bytes": 4299248,
+   "species": [
+    "lemur_des_tourbieres",
+    "tamanoir_des_tombes",
+    "tapir_fantomatique",
+    "tigre_du_magma",
+    "yack_moussu",
+    "crapaud_des_cendres",
+    "bouquetin_ferreux"
+   ],
+   "nodes": 247
+  }
+ ],
+ "skipped": []
+}

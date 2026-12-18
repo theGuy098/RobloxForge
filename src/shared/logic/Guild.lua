@@ -162,6 +162,31 @@ function Guild.comparisonKey(name: string): string
 	return text
 end
 
+-- Filtre de mots interdits, MOT PAR MOT. Une comparaison par sous-chaîne refuserait « Badminton »
+-- (qui contient « admin ») ; ici chaque mot du nom (séparé par un espace ou un tiret) est comparé à
+-- chaque terme interdit après normalisation. Le pluriel d'un terme interdit (« admins ») est refusé
+-- aussi, pour ne pas contourner la liste par un simple « s ». Le nom est déjà validé en [%w -] à ce stade.
+local function containsBannedWord(folded: string): boolean
+	local bannedKeys: { [string]: boolean } = {}
+	for _, word in SocialConfig.guild.bannedWords do
+		bannedKeys[Guild.comparisonKey(word)] = true
+	end
+	for token in string.gmatch(folded, "[^ %-]+") do
+		local wordKey = Guild.comparisonKey(token)
+		if bannedKeys[wordKey] == true then
+			return true
+		end
+		local lastIndex = #wordKey
+		if
+			string.sub(wordKey, lastIndex) == "s"
+			and bannedKeys[string.sub(wordKey, 1, lastIndex - 1)] == true
+		then
+			return true
+		end
+	end
+	return false
+end
+
 -- Vérifie le nom d'une guilde. Renvoie (true, nil) ou (false, raison).
 function Guild.validateName(name: any): (boolean, string?)
 	if type(name) ~= "string" then
@@ -182,11 +207,8 @@ function Guild.validateName(name: any): (boolean, string?)
 	then
 		return false, "caractères ou espaces non autorisés"
 	end
-	local key = Guild.comparisonKey(name :: string)
-	for _, word in SocialConfig.guild.bannedWords do
-		if string.find(key, Guild.comparisonKey(word), 1, true) ~= nil then
-			return false, "nom interdit"
-		end
+	if containsBannedWord(folded) then
+		return false, "nom interdit"
 	end
 	return true, nil
 end

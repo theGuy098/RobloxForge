@@ -68,7 +68,9 @@ return function()
 				expect(steps[3]).to.equal("v3->v4")
 				expect(steps[4]).to.equal("v4->v5")
 				expect(steps[5]).to.equal("v5->v6")
-				expect(result.schemaVersion).to.equal(6)
+				expect(steps[6]).to.equal("v6->v7")
+				expect(#steps).to.equal(6)
+				expect(result.schemaVersion).to.equal(7)
 				expect(result.forgeLevel).to.equal(0)
 				expect(next(result.items)).to.equal(nil)
 				expect(result.introSeen).to.equal(false)
@@ -126,7 +128,7 @@ return function()
 		end)
 
 		it(
-			"migre un profil v5 seul vers v6 : compétences et consommables vides ajoutés",
+			"migre un profil v5 seul vers la version courante : compétences, consommables, champs v7",
 			function()
 				local v5 = schema.default(1000)
 				v5.schemaVersion = 5
@@ -134,10 +136,12 @@ return function()
 				v5.consumables = nil
 				local result, steps, err = schema.migrate(v5, 2000)
 				expect(err).to.equal(nil)
-				expect(#steps).to.equal(1)
+				expect(#steps).to.equal(2)
 				expect(steps[1]).to.equal("v5->v6")
+				expect(steps[2]).to.equal("v6->v7")
 				expect(next(result.skills)).to.equal(nil)
 				expect(next(result.consumables)).to.equal(nil)
+				expect(result.schemaVersion).to.equal(7)
 				expect(schema.validate(result)).to.equal(true)
 			end
 		)

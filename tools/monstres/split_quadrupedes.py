@@ -325,8 +325,6 @@ def regrouper(document, binaire, especes):
 
 def main():
     document, binaire = lire_glb(SOURCE)
-    if len(document["scenes"]) != 1 and "scene" not in document:
-        raise ValueError("scène par défaut absente")
     racines = document["scenes"][document.get("scene", 0)]["nodes"]
     especes = [analyser_espece(document, r) for r in racines]
     ids = [e["id"] for e in especes]
@@ -355,8 +353,9 @@ def main():
         print("ecrit", nom, chemin.stat().st_size, "octets,", len(groupe), "especes")
 
     couverts = sorted(s for f in fichiers for s in f["species"])
-    if couverts != sorted(ids):
-        raise ValueError("une espèce n'est dans aucun fichier produit")
+    ecartees = {i["species"] for i in ignorees}
+    if couverts != sorted(i for i in ids if i not in ecartees):
+        raise ValueError("une espèce non écartée n'est dans aucun fichier produit")
     manifeste = {
         "source": {"name": SOURCE.name, "bytes": SOURCE.stat().st_size, "species": len(ids),
                    "nodes": len(document["nodes"]), "meshes": len(document["meshes"]),

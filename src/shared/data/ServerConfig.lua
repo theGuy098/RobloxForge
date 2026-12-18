@@ -47,6 +47,8 @@ local ServerConfig: ServerConfig = {
 		music = true, -- musique par région (silencieuse tant qu'aucun asset n'est renseigné)
 		dayNightWeather = false, -- cycle jour/nuit et météo : à régler à l'oeil avant activation
 		audioMix = false, -- groupes de volumes ; SfxController gère déjà les volumes
+		bossTelegraph = false, -- annonces de phase et télégraphes des boss : à valider en Studio
+		social = false, -- groupe + chat filtré (TextService) : à valider en Studio avant activation
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",

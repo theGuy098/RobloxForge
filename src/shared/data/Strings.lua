@@ -1,6 +1,11 @@
 --!strict
 -- Table de localisation : tout texte visible passe par ici (jamais en dur dans l'interface).
--- Langue actuelle : français.
+-- Langue par défaut : français. Après Strings.setLanguage("en"), Strings.get lit d'abord StringsEn
+-- puis MarketStringsEn ; une clé absente de ces tables anglaises reste en français, comme avant.
+
+local Locale = require("../logic/Locale")
+local StringsEn = require("./StringsEn")
+local MarketStringsEn = require("./MarketStringsEn")
 
 local Strings: { [string]: string } = {
 	stat_Force = "Force",
@@ -424,7 +429,61 @@ end
 
 local Localizer = {}
 
+-- Langue d'affichage. Tant que rien n'a été choisi (ou si le choix est invalide), elle reste « fr » :
+-- Localizer.get se comporte alors exactement comme avant l'ajout de la localisation.
+local currentLanguage: string = Locale.DEFAULT
+
+-- Tables anglaises consultées dans l'ordre. Si une clé figure dans les deux, StringsEn l'emporte.
+local englishTables: { { [string]: string } } = { StringsEn, MarketStringsEn }
+
+-- Gabarit anglais de `key`, ou nil si aucune table anglaise ne le connaît (on repasse alors au français).
+local function englishTemplate(key: string): string?
+	for _, dictionary in englishTables do
+		local template = dictionary[key]
+		if template ~= nil then
+			return template
+		end
+	end
+	return nil
+end
+
+-- Choisit la langue d'affichage (« fr » ou « en », casse ignorée). Renvoie false et ne change rien
+-- pour une langue non prise en charge ou une valeur qui n'est pas du texte : une mauvaise préférence
+-- joueur ne doit jamais casser l'affichage.
+function Localizer.setLanguage(code: any): boolean
+	if type(code) ~= "string" then
+		return false
+	end
+	local normalized = string.lower(code)
+	if not Locale.isSupported(normalized) then
+		return false
+	end
+	currentLanguage = normalized
+	return true
+end
+
+function Localizer.getLanguage(): string
+	return currentLanguage
+end
+
 function Localizer.get(key: string, ...: any): string
+	if currentLanguage == "en" then
+		local englishText = englishTemplate(key)
+		if englishText ~= nil then
+			-- En anglais, des arguments incompatibles ne doivent pas faire planter l'affichage : on renvoie
+			-- le gabarit brut, lisible, comme le fait Locale.get. Le chemin français ci-dessous n'a pas
+			-- cette protection, pour rester identique à son comportement d'origine.
+			if select("#", ...) == 0 then
+				return englishText
+			end
+			local ok, result = pcall(string.format, englishText, ...)
+			if ok then
+				return result :: string
+			end
+			return englishText
+		end
+	end
+
 	local template = Strings[key]
 	if template == nil then
 		return key

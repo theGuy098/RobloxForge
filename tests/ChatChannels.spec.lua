@@ -168,6 +168,30 @@ return function()
 			expect(has(delivered, 5)).to.equal(true)
 		end)
 
+		it(
+			"atteint tous les joueurs connectés avec le canal système, sans distance ni groupe",
+			function()
+				local announcement = { senderId = 0, text = "maintenance", sentAt = 0 }
+				expect(ChatChannels.reaches("system", announcement, { userId = 2, distance = 1 })).to.equal(
+					true
+				)
+				expect(ChatChannels.reaches("system", announcement, { userId = 3, distance = 999 })).to.equal(
+					true
+				)
+				expect(ChatChannels.reaches("system", announcement, { userId = 5 })).to.equal(true)
+			end
+		)
+
+		it(
+			"n'atteint pas le canal système par un message de joueur qui n'a pas de commande",
+			function()
+				-- Le texte d'un joueur part toujours sur le canal local : « système » n'est jamais atteint.
+				local delivered =
+					ChatChannels.route(message("/s annonce"), ChatChannels.newState(0), crowd())
+				expect(has(delivered, 5)).to.equal(false)
+			end
+		)
+
 		it("n'offre aucune commande vers le canal système", function()
 			-- « /s » n'est pas une commande : le texte part sur le canal local, jamais sur « système ».
 			local delivered, reason =

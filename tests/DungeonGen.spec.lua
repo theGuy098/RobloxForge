@@ -33,15 +33,6 @@ local function dungeon(index)
 	return DungeonData.dungeons[index]
 end
 
-local function dungeonById(id)
-	for _, def in DungeonData.dungeons do
-		if def.id == id then
-			return def
-		end
-	end
-	return nil
-end
-
 local function zoneById(id)
 	for _, zone in Bestiary.zones do
 		if zone.id == id then
@@ -194,10 +185,7 @@ return function()
 		end)
 
 		it("refuse une définition invalide (zone inconnue)", function()
-			local broken = {}
-			for key, value in dungeon(1) do
-				broken[key] = value
-			end
+			local broken = table.clone(dungeon(1))
 			broken.zone = "zone_inexistante"
 			local plan, reason = DungeonGen.generate(broken, "x", "normal")
 			expect(plan).to.equal(nil)

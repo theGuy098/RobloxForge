@@ -275,4 +275,126 @@ function SeasonPass.status(state: SeasonState, now: number, hasPremium: boolean?
 	}
 end
 
+-- Forme stockée dans le profil (champ `season`, voir DataSchema) : une table aux clés textuelles, car une
+-- sauvegarde JSON ne connaît pas les clés numériques. Les paliers réclamés sont donc indexés par "5", "25"...
+export type SavedSeason = {
+	seasonId: string,
+	xp: number,
+	day: number,
+	dayXp: { [string]: number },
+	claimedFree: { [string]: boolean },
+	claimedPremium: { [string]: boolean },
+}
+
+-- Bornes des valeurs relues depuis le profil : une sauvegarde hors de ces bornes est corrompue ou forgée.
+-- Elles reprennent les bornes de DataSchema (compteurs à 1 000 000 000, jours à 10 000 000).
+local MAX_STORED_COUNTER = 1000000000
+local MAX_STORED_DAY = 10000000
+local MAX_SEASON_ID_LENGTH = 64
+
+local function claimedToText(claimed: { [number]: boolean }): { [string]: boolean }
+	local text: { [string]: boolean } = {}
+	for tier, value in claimed do
+		if value == true then
+			text[tostring(tier)] = true
+		end
+	end
+	return text
+end
+
+-- Convertit l'état en table prête pour le profil. Ne modifie pas `state` et ne partage aucune table avec lui.
+function SeasonPass.serialize(state: SeasonState): SavedSeason
+	return {
+		seasonId = state.seasonId,
+		xp = state.xp,
+		day = state.day,
+		dayXp = table.clone(state.dayXp),
+		claimedFree = claimedToText(state.claimedFree),
+		claimedPremium = claimedToText(state.claimedPremium),
+	}
+end
+
+-- Vrai pour "" (aucune saison) ou une saison au format « saisonN ».
+local function isSeasonIdText(value: any): boolean
+	return type(value) == "string"
+		and #value <= MAX_SEASON_ID_LENGTH
+		and (value == "" or string.match(value, "^saison%d+$") ~= nil)
+end
+
+-- Relit les compteurs journaliers. Une source retirée du catalogue est écartée, pas une erreur.
+local function readDayXp(saved: any): { [string]: number }?
+	if type(saved) ~= "table" then
+		return nil
+	end
+	local dayXp: { [string]: number } = {}
+	for source, value in saved do
+		if type(source) ~= "string" then
+			return nil
+		end
+		local cap = season.xpDailyCap[source]
+		if cap ~= nil then
+			-- Un compteur journalier ne peut dépasser le plafond de sa source : au-delà, la sauvegarde est forgée.
+			if not isInteger(value) or value < 0 or value > cap then
+				return nil
+			end
+			dayXp[source] = value
+		end
+	end
+	return dayXp
+end
+
+-- Relit une liste de paliers réclamés. Seule la forme canonique d'un entier est acceptée ("5", pas "05" ni
+-- "5.0") : deux clés pour un même palier fausseraient la réclamation. Un palier hors catalogue est écarté.
+local function readClaimed(saved: any): { [number]: boolean }?
+	if type(saved) ~= "table" then
+		return nil
+	end
+	local claimed: { [number]: boolean } = {}
+	for key, value in saved do
+		local tier = if type(key) == "string" then tonumber(key) else nil
+		if tier == nil or not isInteger(tier) or tostring(tier) ~= key or value ~= true then
+			return nil
+		end
+		if tier >= 1 and tier <= season.tierCount then
+			claimed[tier] = true
+		end
+	end
+	return claimed
+end
+
+-- Relit la table du profil. Renvoie nil si un champ est mal formé. L'appelant ne doit alors PAS remplacer la
+-- saison par une saison vide : ce serait effacer silencieusement des paliers déjà réclamés.
+function SeasonPass.deserialize(saved: any): SeasonState?
+	if type(saved) ~= "table" then
+		return nil
+	end
+	if
+		not isSeasonIdText(saved.seasonId)
+		or not isInteger(saved.xp)
+		or saved.xp < 0
+		or saved.xp > MAX_STORED_COUNTER
+		or not isInteger(saved.day)
+		or saved.day < -1
+		or saved.day > MAX_STORED_DAY
+	then
+		return nil
+	end
+
+	local dayXp = readDayXp(saved.dayXp)
+	local claimedFree = readClaimed(saved.claimedFree)
+	local claimedPremium = readClaimed(saved.claimedPremium)
+	if dayXp == nil or claimedFree == nil or claimedPremium == nil then
+		return nil
+	end
+
+	return {
+		seasonId = saved.seasonId,
+		xp = saved.xp,
+		day = saved.day,
+		dayXp = dayXp,
+		claimedFree = claimedFree,
+		claimedPremium = claimedPremium,
+	}
+end
+
 return SeasonPass

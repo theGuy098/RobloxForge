@@ -223,7 +223,7 @@ return function()
 		it("ignore les lignes qui ne sont pas des entrées", function()
 			local entrees = Locale.parseTable(source)
 			local count = 0
-			for _ in table_ do
+			for _ in entrees do
 				count += 1
 			end
 			expect(count).to.equal(3)
@@ -286,6 +286,32 @@ return function()
 			local exceptions = Locale.FORMAT_EXCEPTIONS
 			expect(exceptions.forge_failure_lose).to.equal(true)
 			expect(exceptions.stat_Force).never.to.be.ok()
+		end)
+	end)
+
+	describe("Locale.SUPPORTED et Locale.isSupported : langues affichables", function()
+		it("prend en charge le français et l'anglais, dans cet ordre", function()
+			expect(Locale.SUPPORTED[1]).to.equal("fr")
+			expect(Locale.SUPPORTED[2]).to.equal("en")
+			expect(#Locale.SUPPORTED).to.equal(2)
+		end)
+
+		it("accepte les langues prises en charge, sans tenir compte de la casse", function()
+			expect(Locale.isSupported("fr")).to.equal(true)
+			expect(Locale.isSupported("en")).to.equal(true)
+			expect(Locale.isSupported("EN")).to.equal(true)
+			expect(Locale.isSupported("Fr")).to.equal(true)
+		end)
+
+		it("refuse une langue non prise en charge ou vide", function()
+			expect(Locale.isSupported("de")).to.equal(false)
+			expect(Locale.isSupported("")).to.equal(false)
+			expect(Locale.isSupported("en_us")).to.equal(false)
+		end)
+
+		it("donne le même résultat à chaque appel", function()
+			expect(Locale.isSupported("en")).to.equal(Locale.isSupported("en"))
+			expect(Locale.isSupported("de")).to.equal(Locale.isSupported("de"))
 		end)
 	end)
 end

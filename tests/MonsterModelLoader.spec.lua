@@ -3,7 +3,7 @@ local Loader = (require :: any)(
 	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
 )
 local MonsterModelLoader = Loader.load("logic", "MonsterModelLoader")
-local MonsterModelIds = Loader.load("data", "MonsterModelIds")
+local MonsterModelIds = Loader.load("data", "MonsterModelIds").zones
 local Bestiary = Loader.load("data", "Bestiary")
 
 -- Identifiants de zone attendus : les 9 GLB envoyés (art/export/monstres_model_ids.json).

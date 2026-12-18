@@ -1,0 +1,121 @@
+# Profil joueur, schéma version 7
+
+Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/shared/logic/DataSchema.lua`
+(version courante : **7**). Il sert de référence pour brancher les systèmes qui persistent leur état.
+
+## Principes
+
+- Le profil est chargé par `src/server/persistence/DataService.lua`, dans cet ordre :
+  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 7 ;
+  2. `DataHealth.repair` répare les valeurs impossibles, sur une copie ;
+  3. `DataSchema.validate` refuse le profil s'il reste incohérent (le joueur est alors expulsé sans écriture).
+- Un champ n'est jamais un objet Roblox ni une fonction : nombres, chaînes, booléens et tables de ces types.
+- Toutes les tables ont des **plafonds** (`DataSchema.LIMITS`). Un client ne peut donc jamais gonfler le
+  profil : la taille est bornée et reste sous 8 Ko à la création d'un joueur.
+- Les clés des tables persistées sont **textuelles** : une table JSON n'a pas de clés numériques.
+  Les paliers de passe de saison sont donc indexés par leur numéro converti en texte (`"3"`).
+
+## Migrations
+
+| Version | Contenu |
+|---|---|
+| 0 -> 1 | Prototype d'avant la phase 3 (clés `Level`, `Gold`, `LastSeen`) |
+| 1 -> 2 | Livres de classe, date du dernier changement de classe |
+| 2 -> 3 | 10 points de départ offerts dans chaque stat |
+| 3 -> 4 | Cinématique d'arrivée (`introSeen`) |
+| 4 -> 5 | Forge, matériaux et objets fabriqués |
+| 5 -> 6 | Artisanat hors forge (`skills`) et consommables |
+| 6 -> 7 | Tous les champs ci-dessous, avec leur valeur par défaut |
+
+La migration 7 n'ajoute que les champs **absents** (`upgraded[key] == nil`) : un champ déjà présent n'est
+jamais réécrit. Migrer un profil déjà à jour ne produit aucune étape. Un profil écrit par une version
+plus récente est refusé.
+
+Les valeurs par défaut viennent d'une seule fonction, `extensionDefaults()`. `DataSchema.default` et la
+migration 7 s'en servent toutes deux, et chaque appel renvoie des tables neuves.
+
+## Champs de la version 7
+
+Chaque champ est **obligatoire** après migration : `validate` le refuse s'il manque. La colonne
+« Module » indique l'état qui y est sérialisé.
+
+| Champ | Forme | Défaut | Bornes | Module |
+|---|---|---|---|---|
+| `dailyReward` | `{ lastClaimDay, streak }` | `{ -1, 0 }` | `lastClaimDay` entier de -1 à 10 000 000 ; `streak` entier 0 à 1 000 000 000 | `DailyReward` |
+| `tutorial` | `{ index, done, skipped }` | `{ 0, {}, false }` | `index` entier 0 à 1000 ; `done` au plus 500 clés textuelles, valeurs booléennes | `TutorialPlan` (`:serialize()`) |
+| `mainQuest` | `{ current?, index, count, done }` | `{ index 0, count 0, done {} }` | `current` identifiant (64 car. max) ou absent ; `index`, `count` entiers 0 à 1000 ; `done` au plus 500 entrées | `MainQuest` |
+| `questJournal` | `{ tracked? }` | `{}` | `tracked` identifiant ou absent | `QuestJournal` (`:serialize()`) |
+| `achievements` | tableau d'entiers | `{}` | au plus 500 entrées, chacune entier 0 à 1 000 000 000, sans trou | `Achievements:serialize()` |
+| `reputation` | `{ [ville] = { points, day, gained, lost } }` | `{}` | au plus 32 villes ; compteurs entiers 0 à 1 000 000 000 ; `day` 0 à 10 000 000 | `Reputation` |
+| `loreJournal` | chaîne | `""` | 1024 caractères max | `LoreJournal.serialize` (`""` = rien débloqué) |
+| `monetisation` | chaîne | `""` | 16 384 caractères max ; `p=<ids>|<droits>` avec au plus 200 identifiants d'achat | `Receipt.serialize` (inclut `Entitlements`) |
+| `season` | `{ seasonId, xp, day, dayXp, claimedFree, claimedPremium }` | `{ "", 0, 0, {}, {}, {} }` | `seasonId` 64 car. max ; `xp` compteur ; `dayXp` au plus 32 entrées ; paliers réclamés au plus 200 clés textuelles | `SeasonPass` (à brancher) |
+| `settings` | `{ accessibility, audioMix, quality }` | voir ci-dessous | voir ci-dessous | `Accessibility`, `AudioMix`, `QualityProfile` |
+| `lootPity` | `{ [rareté] = compteur }` | `{}` | au plus 32 entrées ; compteur 0 à 1 000 000 000 | `LootPity` (table `Counters`) |
+| `mastery` | `{ [métier] = { level, xp } }` | `{}` | au plus 32 entrées ; `level` entier 1 à 100 ; `xp` compteur | `Mastery` |
+| `cinematicSeen` | chaîne | `""` | 2048 caractères max | `CinematicPlan.serialize` |
+| `patchNotesSeen` | chaîne | `""` | 32 caractères max (« M.m.p ») | `PatchNotes` |
+
+`settings` contient :
+
+- `accessibility` : `{ colorblind = "none", textScale = 1, reduceMotion = false, subtitles = false, highContrast = false }`.
+  `textScale` est un nombre entre 0,5 et 2 ; `colorblind` un identifiant.
+- `audioMix` : table `{ [groupe] = volume }`, volumes entre 0 et 1. Vide par défaut : `AudioMix` applique
+  ses volumes par défaut pour chaque groupe absent.
+- `quality` : identifiant, `"auto"` par défaut. Un préréglage explicite (par exemple `"tres_bas"`) est gardé
+  tel quel par `QualityProfile`.
+
+`Funnel` n'est pas persisté. `Durability` n'est pas un champ global : elle reste par objet.
+
+## Réparation (`DataHealth`)
+
+Règle générale : une réparation ne crée jamais de richesse. Un champ de **réglage ou de confort** se répare
+ou revient à sa valeur par défaut. Un champ qui porte un **acquis** n'est jamais remis à zéro, car cela
+permettrait de réclamer deux fois une récompense.
+
+| Catégorie | Champs | Traitement |
+|---|---|---|
+| Réglages et textes de confort | `settings`, `loreJournal`, `cinematicSeen`, `patchNotesSeen`, `questJournal.tracked` | Valeur invalide remplacée par la valeur par défaut (texte trop long vidé) |
+| Compteurs | `lootPity`, `mastery`, `reputation`, `season.dayXp`, `streak`, `season.xp`, `season.day` | Ramenés dans les bornes ; une entrée illisible est retirée ; au-delà du plafond, les clés en fin d'ordre alphabétique sont retirées |
+| Indicateurs d'acquis | `tutorial.done`, `mainQuest.done`, `season.claimedFree`, `season.claimedPremium` | Valeur illisible comptée comme **accomplie** ; clé non textuelle ou carte trop longue : non réparable |
+| Progression | `dailyReward.lastClaimDay`, `tutorial.index`, `mainQuest.index/count/current`, `achievements`, `season` (table, identifiant) | Non réparable : laissé tel quel et signalé ; `validate` refuse le profil |
+| Monétisation | `monetisation` | Non réparable ; jamais remis à vide (cela oublierait les reçus traités) |
+
+Un champ **absent** n'est pas signalé par `DataHealth` : `migrate` l'ajoute, et `validate` refuse un profil qui
+en manque encore. Cela suit le traitement des champs facultatifs déjà présents (`discovered`, `market`…).
+
+Un profil dont un champ d'acquis est non réparable est **refusé** (`dataInvalid`), sans écriture. C'est un
+choix de produit : mieux vaut bloquer un profil rare qu'offrir une récompense en double.
+
+## Branchement des modules
+
+Ces étapes relèvent des services, qui ne font pas partie de ce schéma. Elles sont listées pour l'orchestrateur.
+
+- `DailyReward` : `data.dailyReward = { lastClaimDay = state.lastClaimDay, streak = state.streak }`.
+- `TutorialPlan` : `TutorialPlan.new(data, data.tutorial, os.clock)` ; sauvegarde `data.tutorial = plan:serialize()`
+  (`{ index, done, skipped }` ; `skipped` vaut `false` si le SavedState ne le donne pas).
+- `MainQuest` : état via `MainQuest.newState(data)` puis `data.mainQuest = state` (`current` nil est permis).
+- `QuestJournal` : `QuestJournal.new(entries, data.questJournal)` ; `data.questJournal = journal:serialize()`.
+- `Achievements` : `Achievements.new(AchievementData, data.achievements)` ; `data.achievements = achievements:serialize()`.
+- `Reputation` : `data.reputation = state` (tables `{ points, day, gained, lost }` par ville).
+- `LoreJournal` : `data.loreJournal = LoreJournal.serialize(state, catalog)` ; relecture
+  `LoreJournal.deserialize(data.loreJournal, catalog)`.
+- `Receipt` : `data.monetisation = Receipt.serialize(state)` ; relecture `Receipt.deserialize(data.monetisation)`
+  (rend un état neuf pour `""`). Les droits (`Entitlements`) sont inclus dans cette chaîne.
+- `SeasonPass` : aucune sérialisation existante. Il faut convertir les paliers entre clés numériques et clés
+  textuelles (`tostring(tier)`) avant de les écrire dans `data.season`.
+- `Accessibility`, `AudioMix`, `QualityProfile` : `data.settings` ; relire avec `Accessibility.sanitize`,
+  `AudioMix.sanitize` et la valeur `quality`.
+- `LootPity` : persister directement la table `Counters` (`data.lootPity`). `LootPity.encode` produit une chaîne
+  compacte, utile seulement pour un format texte.
+- `Mastery` : `data.mastery = { [métier] = { level, xp } }`.
+- `CinematicPlan` : `data.cinematicSeen = CinematicPlan.serialize(seen)` ; relecture `CinematicPlan.deserialize`.
+- `PatchNotes` : `data.patchNotesSeen` reçoit la version la plus récente vue (chaîne « M.m.p ») ; `""` = aucune.
+
+## Tests
+
+- `tests/DataExtension.spec.lua` : migration depuis chaque version (v1 à v6), défauts, validation des bornes,
+  taille du profil (approximation JSON, car le module `serde` n'est pas disponible hors Lune), réparation.
+- `tests/DataSchema.spec.lua` et `tests/DataHealth.spec.lua` : chaîne complète v0 -> v7.
+- Suites liées : `DataSchema`, `DataHealth`, `DataExtension`, `SessionRegistry`, `Consistency`,
+  `IntegrationEconomie`.

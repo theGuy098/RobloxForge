@@ -12,8 +12,15 @@
 -- Passes de jeu : vérifiés à la demande via UserOwnsGamePassAsync, avec un cache de 300 secondes. Une erreur
 -- réseau ne compte ni comme possédé ni comme non possédé : on ne touche alors pas à l'état.
 --
--- Branchement : PurchaseService.start(deps) une seule fois, depuis le serveur principal (voir le rapport d'agent).
--- deps = { load = (userId) -> Receipt.State, save = (userId, state) -> (), now = (() -> number)? }
+-- Branchement : PurchaseService.start(deps) une seule fois, depuis le serveur principal (voir
+-- docs/monetisation_integration.md). Aucun produit n'est vendable tant que les productId sont vides.
+--
+-- Décision et ordre (PurchaseFlow) : aucune réponse « livré » sans sauvegarde confirmée.
+-- deps = {
+--   load = (userId) -> Receipt.State?   nil si le profil n'est pas chargé sur ce serveur
+--   save = (userId, state) -> boolean    true SEULEMENT si la sauvegarde est confirmée durable
+--   now = (() -> number)?                horloge injectable, os.time() par défaut
+-- }
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -22,11 +29,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MonetisationData = require(Shared.data.MonetisationData)
 local Entitlements = require(Shared.logic.Entitlements)
 local Receipt = require(Shared.logic.Receipt)
+local PurchaseFlow = require(Shared.logic.PurchaseFlow)
 local SeasonPass = require(Shared.logic.SeasonPass)
 
 export type Deps = {
-	load: (userId: number) -> Receipt.State,
-	save: (userId: number, state: Receipt.State) -> (),
+	load: (userId: number) -> Receipt.State?,
+	save: (userId: number, state: Receipt.State) -> boolean,
 	now: (() -> number)?,
 }
 
@@ -53,26 +61,27 @@ local function release(userId: number)
 end
 
 -- Traite un reçu dans le verrou du joueur. Toute exception remonte à processReceipt.
+-- La décision (et donc l'ordre « sauvegarder avant de répondre ») est prise par PurchaseFlow.
 local function handleReceipt(deps: Deps, receiptInfo: any): Enum.ProductPurchaseDecision
-	local userId = receiptInfo.PlayerId
-	local state = deps.load(userId)
+	local userId: number = receiptInfo.PlayerId
 	local now = if deps.now ~= nil then deps.now() else os.time()
-	local decision, newState = Receipt.process(state, receiptInfo, SeasonPass.currentSeasonId(now))
+	local result = PurchaseFlow.run(
+		deps.load(userId),
+		receiptInfo,
+		SeasonPass.currentSeasonId(now),
+		function(newState: Receipt.State): boolean
+			return deps.save(userId, newState)
+		end
+	)
 
-	if decision == "granted" then
-		-- Sauvegarder AVANT de répondre : sans cela, Roblox considérerait l'achat livré alors qu'il serait perdu.
-		deps.save(userId, newState)
-		return Enum.ProductPurchaseDecision.PurchaseGranted
-	elseif decision == "already" then
-		-- Déjà accordé lors d'un passage précédent : répondre « livré » arrête les nouvelles tentatives.
+	if result.outcome == "granted" then
 		return Enum.ProductPurchaseDecision.PurchaseGranted
 	end
-
 	warn(
 		string.format(
-			"[Achats] reçu non traité (%s) pour le produit %s",
-			decision,
-			tostring(receiptInfo.ProductId)
+			"[Achats] reçu non traité pour le produit %s : %s",
+			tostring(receiptInfo.ProductId),
+			result.reason
 		)
 	)
 	return Enum.ProductPurchaseDecision.NotProcessedYet

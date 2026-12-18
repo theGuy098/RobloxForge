@@ -508,10 +508,17 @@ function StoryProgress.validate(chapters: Data?, catalog: any?): { string }
 				fail(label .. " : ligne de synopsis vide ou trop longue")
 			end
 		end
-		if typeof(chapter.reveal) ~= "string" or chapter.reveal == "" or lengthOf(chapter.reveal) > MAX_LONG_TEXT_LENGTH then
+		if
+			typeof(chapter.reveal) ~= "string"
+			or chapter.reveal == ""
+			or lengthOf(chapter.reveal) > MAX_LONG_TEXT_LENGTH
+		then
 			fail(label .. " : révélation vide ou trop longue")
 		end
-		if typeof(chapter.epilogue) ~= "string" or lengthOf(chapter.epilogue) > MAX_LONG_TEXT_LENGTH then
+		if
+			typeof(chapter.epilogue) ~= "string"
+			or lengthOf(chapter.epilogue) > MAX_LONG_TEXT_LENGTH
+		then
 			fail(label .. " : épilogue trop long")
 		end
 		if not known("zones", chapter.zone) then
@@ -538,7 +545,7 @@ function StoryProgress.validate(chapters: Data?, catalog: any?): { string }
 		if not known("titles", reward.title) then
 			fail(label .. " : titre de récompense inconnu « " .. tostring(reward.title) .. " »")
 		end
-		for id, amount in reward.materials or {} do
+		for id, amount in (reward.materials or {}) :: { [string]: number } do
 			if typeof(amount) ~= "number" or amount < 1 or not known("materials", id) then
 				fail(label .. " : récompense en matériau invalide « " .. id .. " »")
 			end
@@ -555,7 +562,11 @@ function StoryProgress.validate(chapters: Data?, catalog: any?): { string }
 	for index, quest in data.quests do
 		local label = "quête " .. tostring(quest.id)
 		if typeof(quest.id) ~= "string" or string.match(quest.id, "^ch%d+_q%d+$") == nil then
-			fail("quête sans identifiant de la forme ch<N>_q<M> : « " .. tostring(quest.id) .. " »")
+			fail(
+				"quête sans identifiant de la forme ch<N>_q<M> : « "
+					.. tostring(quest.id)
+					.. " »"
+			)
 			continue
 		end
 		if questIds[quest.id] then
@@ -581,7 +592,11 @@ function StoryProgress.validate(chapters: Data?, catalog: any?): { string }
 		end
 		previousChapter = quest.chapter
 
-		if typeof(quest.title) ~= "string" or quest.title == "" or lengthOf(quest.title) > MAX_TITLE_LENGTH then
+		if
+			typeof(quest.title) ~= "string"
+			or quest.title == ""
+			or lengthOf(quest.title) > MAX_TITLE_LENGTH
+		then
 			fail(label .. " : titre vide ou trop long")
 		end
 		local level = quest.level
@@ -602,7 +617,11 @@ function StoryProgress.validate(chapters: Data?, catalog: any?): { string }
 		end
 
 		local placeholder = quest.placeholder == true
-		if not placeholder and typeof(quest.giver) == "string" and not known("npcs", quest.giver) then
+		if
+			not placeholder
+			and typeof(quest.giver) == "string"
+			and not known("npcs", quest.giver)
+		then
 			fail(label .. " : donneur inconnu « " .. quest.giver .. " »")
 		elseif typeof(quest.giver) ~= "string" or quest.giver == "" then
 			fail(label .. " : donneur manquant")
@@ -641,7 +660,7 @@ function StoryProgress.validate(chapters: Data?, catalog: any?): { string }
 		then
 			fail(label .. " : récompense négative ou invalide")
 		else
-			for id, amount in reward.materials or {} do
+			for id, amount in (reward.materials or {}) :: { [string]: number } do
 				if typeof(amount) ~= "number" or amount < 1 or not known("materials", id) then
 					fail(label .. " : récompense en matériau invalide « " .. id .. " »")
 				end
@@ -665,14 +684,24 @@ function StoryProgress.validate(chapters: Data?, catalog: any?): { string }
 	for _, chapter in data.chapters do
 		local count = questsPerChapter[chapter.id] or 0
 		if count < MIN_QUESTS_PER_CHAPTER or count > MAX_QUESTS_PER_CHAPTER then
-			fail("chapitre " .. tostring(chapter.id) .. " : de 8 à 12 quêtes attendues, " .. count .. " trouvée(s)")
+			fail(
+				"chapitre "
+					.. tostring(chapter.id)
+					.. " : de 8 à 12 quêtes attendues, "
+					.. count
+					.. " trouvée(s)"
+			)
 		end
 		local last = lastQuestOf[chapter.id]
 		if last ~= nil then
 			local objectives = last.objectives
 			local final = objectives[#objectives]
 			if final == nil or final.type ~= "kill" or final.target ~= chapter.boss then
-				fail("chapitre " .. tostring(chapter.id) .. " : le boss final doit être l'objectif final de la dernière quête")
+				fail(
+					"chapitre "
+						.. tostring(chapter.id)
+						.. " : le boss final doit être l'objectif final de la dernière quête"
+				)
 			end
 		end
 	end

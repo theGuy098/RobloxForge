@@ -8,6 +8,10 @@ local Locale = {}
 -- Langue de référence : c'est celle du jeu d'origine, et le repli ultime quand une clé manque.
 Locale.DEFAULT = "fr"
 
+-- Langues que l'interface sait afficher. Le français est la référence ; l'anglais est la seconde.
+-- Toute autre langue demandée est ignorée (voir Locale.isSupported et Strings.setLanguage).
+Locale.SUPPORTED = { "fr", "en" }
+
 -- Clés dont le gabarit français contient un « % » isolé : « 40 % des matériaux » est lu par Luau comme
 -- un spécificateur (« % d »). Ce gabarit n'est jamais formaté (il est passé en argument), donc il
 -- s'affiche bien ; on l'exclut seulement de la comparaison de format. À corriger côté Strings.lua
@@ -28,6 +32,11 @@ local function contains(list: { string }, value: string): boolean
 		end
 	end
 	return false
+end
+
+-- Vrai si `code` est une langue prise en charge. La casse est ignorée : « EN » désigne l'anglais.
+function Locale.isSupported(code: string): boolean
+	return contains(Locale.SUPPORTED, string.lower(code))
 end
 
 -- Renvoie le gabarit `key` de la langue `lang`, ou nil si absent.

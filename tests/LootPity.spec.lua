@@ -138,7 +138,10 @@ return function()
 			expect(adjusted.legendaire).to.be.greaterThan(0.05)
 			expect(adjusted.epique).to.be.near(0.15, 1e-12)
 			expect(adjusted.rare).to.be.near(0.3, 1e-12)
-			expect(ALL_RARITIES.commun - adjusted.commun).to.be.near(adjusted.legendaire - 0.05, 1e-12)
+			expect(ALL_RARITIES.commun - adjusted.commun).to.be.near(
+				adjusted.legendaire - 0.05,
+				1e-12
+			)
 		end)
 
 		it("ne laisse jamais une hausse vider une rareté plus haute", function()

@@ -13,7 +13,8 @@ type Definition = {
 type Builder = (validators: any) -> { Definition }
 
 local builders: { Builder } = {
-	-- require("./remotes/Exemple"),
+	require("./remotes/Social") :: any,
+	require("./remotes/BossPhases") :: any,
 }
 
 return function(validators: any): { Definition }

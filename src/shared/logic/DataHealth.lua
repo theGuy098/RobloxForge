@@ -12,6 +12,12 @@
 
 export type Report = { ok: boolean, problems: { string } }
 
+-- Valeurs et bornes des champs de la version 7 : les mêmes que DataSchema, pour qu'une réparation rende
+-- le profil valide. Le repli d'un champ de mauvais type vient de DataSchema.extensionDefaults.
+local DataSchema = if script ~= nil
+	then require(script.Parent.DataSchema)
+	else (require :: any)("./DataSchema")
+
 -- Une anomalie détectée. `fixed` indique si la réparation l'a corrigée.
 type Entry = { message: string, fixed: boolean }
 
@@ -19,6 +25,9 @@ type Entry = { message: string, fixed: boolean }
 type Rule = { integer: boolean?, min: number?, max: number? }
 
 local DataHealth = {}
+
+-- Valeurs par défaut des champs de la version 7 (un champ de mauvais type reprend la sienne).
+local EXTENSION_DEFAULTS = DataSchema.extensionDefaults()
 
 -- Niveau au-delà duquel la valeur est forcément une corruption. Ce n'est PAS un plafond de jeu :
 -- la progression n'a pas de niveau maximum (docs/design_systemes.md). Atteindre ce niveau demanderait
@@ -32,6 +41,15 @@ local LEVEL: Rule = { integer = true, min = 1, max = DataHealth.MAX_PLAUSIBLE_LE
 local FINITE: Rule = {}
 -- Nombre fini positif ou nul, sans exigence d'entier (XP de branche du destin).
 local NON_NEGATIVE: Rule = { min = 0 }
+
+-- Bornes des champs de la version 7 : mêmes valeurs que DataSchema.LIMITS, pour qu'une réparation rende
+-- le profil valide.
+local DAY_OR_NEVER: Rule = { integer = true, min = -1, max = DataSchema.LIMITS.day }
+local DAY: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.day }
+local COUNTER: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.counter }
+local STEP: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.step }
+local MASTERY_LEVEL: Rule = { integer = true, min = 1, max = DataSchema.LIMITS.masteryLevel }
+local VOLUME: Rule = { min = 0, max = 1 }
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -339,6 +357,370 @@ local function checkQuests(entries: { Entry }, data: { [any]: any })
 	checkMap(entries, quests, "done", "quests.done", false, booleanEntry)
 end
 
+-- ---------------------------------------------------------------------------
+-- Champs de la version 7.
+-- Règle centrale : un champ qui porte un acquis (récompense réclamée, étape ou quête accomplie, palier
+-- réclamé, achat reçu) n'est JAMAIS remis à sa valeur par défaut ni abaissé. Une remise à zéro permettrait
+-- de réclamer deux fois. Ces champs sont donc laissés tels quels et signalés (réparation impossible) :
+-- `validate` refuse alors le profil, ce qui vaut mieux qu'un gain créé.
+-- Les réglages, textes de confort et compteurs de pitié se réparent normalement : les remettre à zéro ne
+-- crée aucune richesse.
+-- ---------------------------------------------------------------------------
+
+local function countEntries(map: { [any]: any }): number
+	local count = 0
+	for _ in map do
+		count += 1
+	end
+	return count
+end
+
+local function isIdText(value: any): boolean
+	return type(value) == "string" and #value > 0 and #value <= DataSchema.LIMITS.idLength
+end
+
+-- Signale un champ dont la valeur ne peut pas être corrigée sans risque. Il reste dans la copie.
+local function unrepairable(entries: { Entry }, path: string, value: any)
+	note(
+		entries,
+		string.format(
+			"%s : %s invalide, non réparable sans risque (laissé tel quel)",
+			path,
+			show(value)
+		),
+		false
+	)
+end
+
+-- Carte d'acquis : chaque valeur doit être un booléen. Une valeur illisible compte comme accomplie
+-- (jamais comme non accomplie, ce qui rouvrirait la récompense). Clés non textuelles ou carte trop grande :
+-- impossible à réparer sans perdre un acquis.
+local function checkAcquiredMap(
+	entries: { Entry },
+	container: { [any]: any },
+	key: any,
+	path: string,
+	maxEntries: number
+)
+	local map = container[key]
+	if type(map) ~= "table" then
+		unrepairable(entries, path, map)
+		return
+	end
+	for id in map do
+		if not isIdText(id) then
+			unrepairable(entries, path, "clé " .. show(id))
+			return
+		end
+	end
+	if countEntries(map) > maxEntries then
+		unrepairable(entries, path, "liste de " .. tostring(countEntries(map)) .. " entrées")
+		return
+	end
+	for id in map do
+		if type(map[id]) ~= "boolean" then
+			map[id] = true
+			note(
+				entries,
+				path .. "." .. id .. " : indicateur illisible, considéré comme accompli",
+				true
+			)
+		end
+	end
+end
+
+-- Garde au plus `max` entrées d'une carte de simple compteur. Les clés en trop (ordre alphabétique) sont
+-- retirées : perdre une entrée ne crée jamais de richesse.
+local function capEntries(entries: { Entry }, map: { [any]: any }, max: number, path: string)
+	local keys: { string } = {}
+	for key in map do
+		table.insert(keys, key)
+	end
+	if #keys <= max then
+		return
+	end
+	table.sort(keys)
+	for i = max + 1, #keys do
+		map[keys[i]] = nil
+	end
+	note(
+		entries,
+		string.format(
+			"%s : %d entrées au-delà du plafond de %d retirées",
+			path,
+			#keys - max,
+			max
+		),
+		true
+	)
+end
+
+-- Section de réglages : une section absente ou de mauvais type reprend ses valeurs par défaut.
+local function checkSettings(entries: { Entry }, data: { [any]: any })
+	local settings = data.settings
+	if type(settings) ~= "table" then
+		data.settings = deepCopy(EXTENSION_DEFAULTS.settings)
+		settings = data.settings
+		note(entries, "settings : table attendue, valeurs par défaut", true)
+	end
+	local acc = settings.accessibility
+	if type(acc) ~= "table" then
+		settings.accessibility = deepCopy(EXTENSION_DEFAULTS.settings.accessibility)
+		acc = settings.accessibility
+		note(entries, "settings.accessibility : table attendue, valeurs par défaut", true)
+	end
+	local defaultAcc = EXTENSION_DEFAULTS.settings.accessibility
+	if not isIdText(acc.colorblind) then
+		acc.colorblind = defaultAcc.colorblind
+		note(entries, "settings.accessibility.colorblind : texte attendu, valeur par défaut", true)
+	end
+	local scale = acc.textScale
+	if not (type(scale) == "number" and scale >= 0.5 and scale <= 2) then
+		acc.textScale = defaultAcc.textScale
+		note(
+			entries,
+			"settings.accessibility.textScale : "
+				.. show(scale)
+				.. " remplacé par la valeur par défaut",
+			true
+		)
+	end
+	checkBoolean(entries, acc, "reduceMotion", "settings.accessibility.reduceMotion", false)
+	checkBoolean(entries, acc, "subtitles", "settings.accessibility.subtitles", false)
+	checkBoolean(entries, acc, "highContrast", "settings.accessibility.highContrast", false)
+	checkMap(entries, settings, "audioMix", "settings.audioMix", false, function(_, map, id, path)
+		-- Un volume illisible est retiré : AudioMix applique alors le volume par défaut du groupe.
+		if isFinite(map[id]) then
+			checkNumber(entries, map, id, path, VOLUME)
+		else
+			map[id] = nil
+			note(entries, path .. " : volume illisible, valeur par défaut", true)
+		end
+	end)
+	capEntries(entries, settings.audioMix, DataSchema.LIMITS.groupEntries, "settings.audioMix")
+	if not isIdText(settings.quality) then
+		settings.quality = EXTENSION_DEFAULTS.settings.quality
+		note(entries, "settings.quality : texte attendu, valeur par défaut", true)
+	end
+end
+
+local function checkDailyReward(entries: { Entry }, data: { [any]: any })
+	local daily = data.dailyReward
+	if type(daily) ~= "table" then
+		unrepairable(entries, "dailyReward", daily)
+		return
+	end
+	-- Une date de réclamation inconnue, ramenée à « jamais », permettrait une seconde récompense du jour.
+	if not fitsRule(daily.lastClaimDay, DAY_OR_NEVER) then
+		unrepairable(entries, "dailyReward.lastClaimDay", daily.lastClaimDay)
+	end
+	checkNumber(entries, daily, "streak", "dailyReward.streak", COUNTER)
+end
+
+local function checkTutorial(entries: { Entry }, data: { [any]: any })
+	local tutorial = data.tutorial
+	if type(tutorial) ~= "table" then
+		unrepairable(entries, "tutorial", tutorial)
+		return
+	end
+	-- Un index ramené en arrière rejouerait des étapes déjà récompensées.
+	if not fitsRule(tutorial.index, STEP) then
+		unrepairable(entries, "tutorial.index", tutorial.index)
+	end
+	checkBoolean(entries, tutorial, "skipped", "tutorial.skipped", false)
+	checkAcquiredMap(entries, tutorial, "done", "tutorial.done", DataSchema.LIMITS.doneEntries)
+end
+
+local function checkMainQuest(entries: { Entry }, data: { [any]: any })
+	local main = data.mainQuest
+	if type(main) ~= "table" then
+		unrepairable(entries, "mainQuest", main)
+		return
+	end
+	if main.current ~= nil and not isIdText(main.current) then
+		unrepairable(entries, "mainQuest.current", main.current)
+	end
+	if not fitsRule(main.index, STEP) then
+		unrepairable(entries, "mainQuest.index", main.index)
+	end
+	if not fitsRule(main.count, STEP) then
+		unrepairable(entries, "mainQuest.count", main.count)
+	end
+	checkAcquiredMap(entries, main, "done", "mainQuest.done", DataSchema.LIMITS.doneEntries)
+end
+
+local function checkQuestJournal(entries: { Entry }, data: { [any]: any })
+	local journal = data.questJournal
+	if type(journal) ~= "table" then
+		data.questJournal = {}
+		note(entries, "questJournal : table attendue, remplacée par une table vide", true)
+		return
+	end
+	if journal.tracked ~= nil and not isIdText(journal.tracked) then
+		journal.tracked = nil
+		note(entries, "questJournal.tracked : texte attendu, retiré", true)
+	end
+end
+
+-- Chaque succès est un acquis (progression qui déclenche des récompenses) : la liste n'est jamais tronquée
+-- ni réparée. Elle est seulement vérifiée.
+local function checkAchievements(entries: { Entry }, data: { [any]: any })
+	local list = data.achievements
+	if type(list) ~= "table" then
+		unrepairable(entries, "achievements", list)
+		return
+	end
+	local ok = countEntries(list) == #list and #list <= DataSchema.LIMITS.achievements
+	for _, item in list do
+		if not fitsRule(item, COUNTER) then
+			ok = false
+		end
+	end
+	if not ok then
+		unrepairable(entries, "achievements", "liste illisible ou trop longue")
+	end
+end
+
+-- Réputation : une ville illisible est retirée (elle perd des points, sans en créer).
+local function checkReputation(entries: { Entry }, data: { [any]: any })
+	checkMap(entries, data, "reputation", "reputation", false, function(_, map, id, path)
+		local entry = map[id]
+		if type(entry) ~= "table" then
+			map[id] = nil
+			note(entries, path .. " : entrée illisible, retirée", true)
+			return
+		end
+		checkNumber(entries, entry, "points", path .. ".points", COUNTER)
+		checkNumber(entries, entry, "day", path .. ".day", DAY)
+		checkNumber(entries, entry, "gained", path .. ".gained", COUNTER)
+		checkNumber(entries, entry, "lost", path .. ".lost", COUNTER)
+	end)
+	capEntries(entries, data.reputation, DataSchema.LIMITS.groupEntries, "reputation")
+end
+
+local function checkTextField(
+	entries: { Entry },
+	data: { [any]: any },
+	key: string,
+	maxLength: number
+)
+	local value = data[key]
+	if type(value) ~= "string" or #value > maxLength then
+		data[key] = ""
+		note(entries, key .. " : texte invalide, remis à vide", true)
+	end
+end
+
+-- La monétisation n'est jamais remise à vide : cela oublierait les reçus déjà traités.
+local function checkMonetisation(entries: { Entry }, data: { [any]: any })
+	if not DataSchema.isMonetisation(data.monetisation) then
+		unrepairable(entries, "monetisation", data.monetisation)
+	end
+end
+
+local function checkSeason(entries: { Entry }, data: { [any]: any })
+	local season = data.season
+	if type(season) ~= "table" then
+		unrepairable(entries, "season", season)
+		return
+	end
+	-- Un identifiant de saison inconnu relancerait une saison : les paliers réclamés seraient remis à zéro.
+	if type(season.seasonId) ~= "string" or #season.seasonId > DataSchema.LIMITS.idLength then
+		unrepairable(entries, "season.seasonId", season.seasonId)
+	end
+	checkNumber(entries, season, "xp", "season.xp", COUNTER)
+	checkNumber(entries, season, "day", "season.day", DAY)
+	checkAcquiredMap(
+		entries,
+		season,
+		"claimedFree",
+		"season.claimedFree",
+		DataSchema.LIMITS.seasonTiers
+	)
+	checkAcquiredMap(
+		entries,
+		season,
+		"claimedPremium",
+		"season.claimedPremium",
+		DataSchema.LIMITS.seasonTiers
+	)
+	-- XP journalière : sans effet sur les paliers déjà réclamés, donc réparable.
+	checkMap(entries, season, "dayXp", "season.dayXp", false, function(_, map, id, path)
+		checkNumber(entries, map, id, path, COUNTER)
+	end)
+	capEntries(entries, season.dayXp, DataSchema.LIMITS.groupEntries, "season.dayXp")
+end
+
+local function checkLootPity(entries: { Entry }, data: { [any]: any })
+	-- Compteurs de pitié : les réduire allonge la série de tirages, sans donner d'objet.
+	checkMap(entries, data, "lootPity", "lootPity", false, function(_, map, id, path)
+		checkNumber(entries, map, id, path, COUNTER)
+	end)
+	capEntries(entries, data.lootPity, DataSchema.LIMITS.groupEntries, "lootPity")
+end
+
+local function checkMastery(entries: { Entry }, data: { [any]: any })
+	checkMap(entries, data, "mastery", "mastery", false, function(_, map, id, path)
+		local entry = map[id]
+		if type(entry) ~= "table" then
+			map[id] = nil
+			note(entries, path .. " : entrée illisible, retirée", true)
+			return
+		end
+		checkNumber(entries, entry, "level", path .. ".level", MASTERY_LEVEL)
+		checkNumber(entries, entry, "xp", path .. ".xp", COUNTER)
+	end)
+	capEntries(entries, data.mastery, DataSchema.LIMITS.groupEntries, "mastery")
+end
+
+-- Un champ v7 absent n'est pas signalé ici : `migrate` l'ajoute aux anciens profils, et `validate`
+-- refuse un profil qui en manque encore. Comme pour les champs facultatifs, DataHealth ne crée rien.
+local function checkExtension(entries: { Entry }, data: { [any]: any })
+	local L = DataSchema.LIMITS
+	if data.dailyReward ~= nil then
+		checkDailyReward(entries, data)
+	end
+	if data.tutorial ~= nil then
+		checkTutorial(entries, data)
+	end
+	if data.mainQuest ~= nil then
+		checkMainQuest(entries, data)
+	end
+	if data.questJournal ~= nil then
+		checkQuestJournal(entries, data)
+	end
+	if data.achievements ~= nil then
+		checkAchievements(entries, data)
+	end
+	if data.reputation ~= nil then
+		checkReputation(entries, data)
+	end
+	if data.loreJournal ~= nil then
+		checkTextField(entries, data, "loreJournal", L.loreText)
+	end
+	if data.cinematicSeen ~= nil then
+		checkTextField(entries, data, "cinematicSeen", L.cinematicText)
+	end
+	if data.patchNotesSeen ~= nil then
+		checkTextField(entries, data, "patchNotesSeen", L.patchText)
+	end
+	if data.monetisation ~= nil then
+		checkMonetisation(entries, data)
+	end
+	if data.season ~= nil then
+		checkSeason(entries, data)
+	end
+	if data.settings ~= nil then
+		checkSettings(entries, data)
+	end
+	if data.lootPity ~= nil then
+		checkLootPity(entries, data)
+	end
+	if data.mastery ~= nil then
+		checkMastery(entries, data)
+	end
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
@@ -380,6 +762,7 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkDestiny(entries, data)
 	checkMap(entries, data, "discovered", "discovered", true, booleanEntry)
 	checkQuests(entries, data)
+	checkExtension(entries, data)
 end
 
 -- Parcourt le profil sur une copie et renvoie cette copie avec la liste des anomalies.

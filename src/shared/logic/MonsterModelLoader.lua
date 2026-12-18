@@ -8,6 +8,11 @@
 local Bestiary = require("../data/Bestiary")
 local MonsterModelIds = require("../data/MonsterModelIds")
 
+-- Deux familles dans les données : les GLB de zone (une zone = un fichier) et les espèces quadrupèdes
+-- (une espèce = une entrée, dans le fichier découpé qui la contient). Les alias évitent de répéter le chemin.
+local ZONES = MonsterModelIds.zones
+local QUADRUPEDES = MonsterModelIds.quadrupedes
+
 local MonsterModelLoader = {}
 
 -- Dossier replicated où vivent les modèles de zone (ReplicatedStorage.MonsterModels.<zoneId>).
@@ -71,7 +76,7 @@ end
 -- Identifiants de zone ayant un GLB, triés (ordre stable pour les tests et les journaux).
 function MonsterModelLoader.zones(): { string }
 	local liste: { string } = {}
-	for zoneId in MonsterModelIds do
+	for zoneId in ZONES do
 		table.insert(liste, zoneId)
 	end
 	table.sort(liste)
@@ -80,7 +85,7 @@ end
 
 -- Numéro d'asset Roblox d'une zone, ou nil si elle n'a pas de GLB.
 function MonsterModelLoader.assetFor(zoneId: string): number?
-	local entree = MonsterModelIds[zoneId]
+	local entree = ZONES[zoneId]
 	if entree == nil then
 		return nil
 	end
@@ -89,7 +94,7 @@ end
 
 -- Noms des nœuds « Monstre_<id> » attendus dans le GLB d'une zone (copie), ou nil si la zone est inconnue.
 function MonsterModelLoader.expectedNames(zoneId: string): { string }?
-	local entree = MonsterModelIds[zoneId]
+	local entree = ZONES[zoneId]
 	if entree == nil then
 		return nil
 	end
@@ -98,6 +103,33 @@ function MonsterModelLoader.expectedNames(zoneId: string): { string }?
 		table.insert(copie, nom)
 	end
 	return copie
+end
+
+-- Identifiants des espèces quadrupèdes découpées, triés (ordre stable pour les tests et les journaux).
+function MonsterModelLoader.quadrupedSpecies(): { string }
+	local liste: { string } = {}
+	for espece in QUADRUPEDES do
+		table.insert(liste, espece)
+	end
+	table.sort(liste)
+	return liste
+end
+
+-- Modèle d'une espèce quadrupède : numéro d'asset du fichier découpé qui la contient, nom de ce fichier et
+-- nom du nœud racine « Monstre_<id> » à l'intérieur. Accepte l'identifiant avec ou sans préfixe, en toute casse.
+-- Renvoie une copie, ou nil si l'espèce n'a pas de fichier découpé (espèce d'une autre famille ou inconnue).
+function MonsterModelLoader.quadrupedFor(
+	monsterId: string
+): { assetId: number, fichier: string, noeud: string }?
+	local cle = cleMonstre(monsterId)
+	if cle == "" then
+		return nil
+	end
+	local entree = QUADRUPEDES[cle]
+	if entree == nil then
+		return nil
+	end
+	return { assetId = entree.assetId, fichier = entree.fichier, noeud = entree.noeud }
 end
 
 -- Zone d'un monstre du Bestiaire (espèce ou boss), ou nil s'il n'y figure pas.
@@ -130,14 +162,14 @@ function MonsterModelLoader.findMonsterNode(
 	monsterId: string,
 	nomsPresents: { string }?
 ): string?
-	if MonsterModelIds[zoneId] == nil then
+	if ZONES[zoneId] == nil then
 		return nil
 	end
 	local cle = cleMonstre(monsterId)
 	if cle == "" then
 		return nil
 	end
-	local liste = nomsPresents or MonsterModelIds[zoneId].monsters
+	local liste = nomsPresents or ZONES[zoneId].monsters
 	for _, nom in liste do
 		if cleMonstre(nom) == cle then
 			return nom
@@ -152,7 +184,7 @@ function MonsterModelLoader.plan(ids: { string }): { string }
 	local vues: { [string]: boolean } = {}
 	local aCharger: { string } = {}
 	for _, zoneId in ids do
-		if type(zoneId) == "string" and MonsterModelIds[zoneId] ~= nil and not vues[zoneId] then
+		if type(zoneId) == "string" and ZONES[zoneId] ~= nil and not vues[zoneId] then
 			vues[zoneId] = true
 			table.insert(aCharger, zoneId)
 		end
@@ -209,6 +241,35 @@ function MonsterModelLoader.validate(ids: { string }?): { problems: { string } }
 		end
 	end
 
+	-- Espèces quadrupèdes : contrôlées une fois pour toutes quand on valide l'ensemble du contenu. Chacune doit
+	-- être une espèce du Bestiaire (sinon elle ne serait jamais demandée), avoir un numéro d'asset entier
+	-- positif et un nœud racine « Monstre_<id> » qui porte son propre identifiant.
+	if ids == nil then
+		for espece, entree in QUADRUPEDES do
+			local asset: any = entree.assetId
+			if
+				type(asset) ~= "number"
+				or asset <= 0
+				or asset >= LIMITE_ASSET
+				or asset ~= math.floor(asset)
+			then
+				table.insert(
+					problemes,
+					`espèce quadrupède « {espece} » : numéro d'asset hors limites ({asset})`
+				)
+			end
+			if entree.noeud ~= "Monstre_" .. espece then
+				table.insert(
+					problemes,
+					`espèce quadrupède « {espece} » : nœud « {entree.noeud} » inattendu`
+				)
+			end
+			if dejaVus[espece] == nil then
+				table.insert(problemes, `espèce quadrupède « {espece} » absente du Bestiaire`)
+			end
+		end
+	end
+
 	local controlees: { [string]: boolean } = {}
 	for _, zoneId in aControler do
 		if controlees[zoneId] then
@@ -216,7 +277,7 @@ function MonsterModelLoader.validate(ids: { string }?): { problems: { string } }
 		end
 		controlees[zoneId] = true
 
-		local entree = MonsterModelIds[zoneId]
+		local entree = ZONES[zoneId]
 		if entree == nil then
 			table.insert(problemes, `zone « {zoneId} » : aucun GLB dans MonsterModelIds`)
 			continue
