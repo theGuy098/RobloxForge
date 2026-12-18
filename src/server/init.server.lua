@@ -79,6 +79,70 @@ end)
 startFeature("social", "ChatService", function()
 	return require(script.services.ChatService)
 end)
+local RewardService: any = nil
+if ServerConfig.features.rewards then
+	local okLoad, loaded = pcall(function()
+		return require(script.services.RewardService)
+	end)
+	if okLoad then
+		RewardService = loaded
+	else
+		warn("[RobloxForge] RewardService : " .. tostring(loaded))
+	end
+end
+startFeature("rewards", "RewardService", function()
+	return RewardService
+end)
+-- Achats : démarrés seulement derrière le drapeau (aucun produit n'est configuré tant que MonetisationData est vide).
+if ServerConfig.features.monetisation then
+	local ok, err = pcall(function()
+		local DataService = require(script.persistence.DataService)
+		local Receipt = require(Shared.logic.Receipt)
+		local PurchaseService = require(script.services.PurchaseService)
+		PurchaseService.start({
+			load = function(userId: number)
+				local player = Players:GetPlayerByUserId(userId)
+				local data = if player ~= nil then DataService.get(player) else nil
+				if data == nil then
+					return nil -- profil non chargé : Roblox rejouera le reçu
+				end
+				return Receipt.deserialize((data :: any).monetisation)
+			end,
+			save = function(userId: number, state): boolean
+				local player = Players:GetPlayerByUserId(userId)
+				local data: any = if player ~= nil then DataService.get(player) else nil
+				if player == nil or data == nil then
+					return false
+				end
+				local previous = data.monetisation
+				data.monetisation = Receipt.serialize(state)
+				local flushOk, confirmed = pcall(DataService.flush, player)
+				if flushOk and confirmed == true then
+					return true
+				end
+				data.monetisation = previous -- annule : un rejeu doit pouvoir réussir
+				return false
+			end,
+		})
+	end)
+	if not ok then
+		warn("[RobloxForge] PurchaseService : " .. tostring(err))
+	end
+end
+startFeature("quests", "QuestService", function()
+	return require(script.services.QuestService)
+end)
+startFeature("dialogue", "DialogueService", function()
+	local DialogueService = require(script.services.DialogueService)
+	return {
+		start = function()
+			DialogueService.start({ positionOf = NpcService.positionOfId })
+		end,
+	}
+end)
+startFeature("cinematics", "CinematicService", function()
+	return require(script.services.CinematicService)
+end)
 startFeature("bossTelegraph", "BossPhaseService", function()
 	return require(script.services.BossPhaseService)
 end)
@@ -120,6 +184,9 @@ PlayerService.onReady(function(player, data)
 	CraftingService.pushInitial(player)
 	ChestService.pushInitial(player)
 	DestinyService.pushInitial(player)
+	if RewardService then
+		pcall(RewardService.pushInitial, player)
+	end
 end)
 
 PlayerService.onLeaving(function(player)
@@ -128,6 +195,9 @@ PlayerService.onLeaving(function(player)
 	SkillService.forget(player)
 	CraftingService.forget(player)
 	ServerCategoryService.playerLeft(player)
+	if RewardService then
+		pcall(RewardService.forget, player)
+	end
 end)
 
 ProgressionService.start()

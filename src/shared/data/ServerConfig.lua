@@ -48,6 +48,13 @@ local ServerConfig: ServerConfig = {
 		dayNightWeather = false, -- cycle jour/nuit et météo : à régler à l'oeil avant activation
 		audioMix = false, -- groupes de volumes ; SfxController gère déjà les volumes
 		bossTelegraph = false, -- annonces de phase et télégraphes des boss : à valider en Studio
+		settingsScreen = false, -- panneau de réglages (à ouvrir via SettingsScreen.toggle)
+		loadingScreen = false, -- écran de chargement avec astuces (fermeture auto 20 s)
+		dialogue = false, -- arbres de dialogue serveur : à valider en Studio
+		monetisation = false, -- achats : seulement après renseignement des productId (MonetisationData)
+		quests = false, -- tutoriel + quête principale : les appels notify() ne sont pas encore posés
+		rewards = false, -- récompense quotidienne, succès, réputation : à valider en Studio
+		cinematics = false, -- cinématiques (caméra scriptée) : à valider en Studio
 		social = false, -- groupe + chat filtré (TextService) : à valider en Studio avant activation
 	},
 	kickMessages = {

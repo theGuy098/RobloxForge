@@ -18,6 +18,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local DestinyService = require(script.Parent.DestinyService)
 local ForgeService = require(script.Parent.ForgeService)
 local LootService = require(script.Parent.LootService)
+local GameEvents = require(script.Parent.GameEvents)
 
 local GatherService = {}
 
@@ -97,6 +98,13 @@ local function onTrigger(model: Model, node: GatherPlan.Node, player: Player)
 		player,
 		"recolte",
 		{ ecus = 0, materials = { { id = material.id, count = count } }, equipment = {} }
+	)
+	-- Après le butin : un fait de quête ou de succès ne doit jamais précéder la récolte réelle.
+	pcall(
+		GameEvents.emit,
+		player,
+		"resourceGathered",
+		{ target = material.id, amount = count, kind = node.kind }
 	)
 	DestinyService.award(player, "exploration", 2)
 end

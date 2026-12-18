@@ -16,6 +16,7 @@ local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
+local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local crafting = Crafting.new(CraftingData, MaterialData, ConsumableData, CraftRecipeData)
@@ -120,6 +121,16 @@ local function reply(
 	return { ok = ok, reason = reason, extra = extra, state = snapshot(data) }
 end
 
+-- Sortie d'une recette : les objectifs de quête « fabriquer » visent l'objet produit, pas la recette.
+local function outputOf(recipeId: string): any?
+	for _, recipe in CraftRecipeData.recipes do
+		if recipe.id == recipeId then
+			return recipe.output
+		end
+	end
+	return nil
+end
+
 function CraftingService.pushInitial(player: Player)
 	local data = DataService.get(player)
 	if data ~= nil then
@@ -144,6 +155,15 @@ function CraftingService.start()
 		local result = crafting.craft(data :: any, recipeId, os.time())
 		if result.ok then
 			DestinyService.action(player, "craft")
+			local output = outputOf(recipeId)
+			if output ~= nil then
+				pcall(
+					GameEvents.emit,
+					player,
+					"itemCrafted",
+					{ target = output.id, amount = output.count }
+				)
+			end
 		end
 		AuditLog.record(
 			"craft_recipe",

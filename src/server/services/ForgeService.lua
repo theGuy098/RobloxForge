@@ -28,6 +28,7 @@ local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local GameEvents = require(script.Parent.GameEvents)
 local LoadoutService = require(script.Parent.LoadoutService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -404,7 +405,12 @@ function ForgeService.start()
 	RemoteService.on(
 		"ForgeFree",
 		function(player: Player, category: string, text: string, level: number?): any
-			return forgeFree(player, category, text, level)
+			local result = forgeFree(player, category, text, level)
+			-- Seules les armes comptent pour le succès « armes forgées » : les armures ont leur propre préfixe.
+			if result.ok and string.sub(category, 1, #ARMOR_PREFIX) ~= ARMOR_PREFIX then
+				pcall(GameEvents.emit, player, "weaponForged")
+			end
+			return result
 		end
 	)
 

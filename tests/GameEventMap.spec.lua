@@ -1,0 +1,195 @@
+--!nocheck
+local Loader = (require :: any)(
+	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
+)
+local GameEventMap = Loader.load("logic", "GameEventMap")
+
+-- Renvoie le nom des évènements de quête du plan, dans l'ordre.
+local function questNames(plan: any): { string }
+	local names = {}
+	for _, signal in plan.quests do
+		table.insert(names, signal.name)
+	end
+	return names
+end
+
+-- Renvoie le signal de quête portant ce nom (ou nil).
+local function questNamed(plan: any, name: string): any
+	for _, signal in plan.quests do
+		if signal.name == name then
+			return signal
+		end
+	end
+	return nil
+end
+
+-- Renvoie le signal de succès portant ce nom et cette clé (clé absente = nil).
+local function statNamed(plan: any, stat: string, key: string?): any
+	for _, signal in plan.stats do
+		if signal.stat == stat and signal.key == key then
+			return signal
+		end
+	end
+	return nil
+end
+
+return function()
+	describe("GameEventMap.plan", function()
+		it("refuse un nom d'évènement inconnu", function()
+			local plan, reason = GameEventMap.plan("inconnu", {})
+			expect(plan).to.never.be.ok()
+			expect(reason).to.equal("unknown_event")
+		end)
+
+		it("refuse une charge utile qui n'est pas une table", function()
+			local plan, reason = GameEventMap.plan("chestOpened", "texte")
+			expect(plan).to.never.be.ok()
+			expect(reason).to.equal("invalid_payload")
+		end)
+
+		it("accepte une charge utile absente et la traite comme une table vide", function()
+			local plan = GameEventMap.plan("chestOpened", nil)
+			expect(plan).to.be.ok()
+			expect(statNamed(plan, "chests_opened", nil).delta).to.equal(1)
+		end)
+
+		it(
+			"un monstre ordinaire compte pour le total, sans objectif de zone faute de zone",
+			function()
+				local plan = GameEventMap.plan("monsterKilled", nil)
+				expect(plan).to.be.ok()
+				expect(#plan.quests).to.equal(0)
+				expect(statNamed(plan, "monsters_killed", nil).delta).to.equal(1)
+			end
+		)
+
+		it("un monstre abattu avec sa zone envoie l'objectif « abattre » de la zone", function()
+			local plan = GameEventMap.plan("monsterKilled", { target = "zone_rives" })
+			expect(questNames(plan)[1]).to.equal("kill")
+			expect(questNamed(plan, "kill").payload.target).to.equal("zone_rives")
+		end)
+
+		it(
+			"un boss envoie l'objectif « abattre » et les deux succès (global et par boss)",
+			function()
+				local plan = GameEventMap.plan("bossKilled", { target = "vieux_crabe_roi" })
+				expect(questNamed(plan, "kill").payload.target).to.equal("vieux_crabe_roi")
+				expect(statNamed(plan, "bosses_killed", nil).delta).to.equal(1)
+				expect(statNamed(plan, "boss_killed", "vieux_crabe_roi").delta).to.equal(1)
+			end
+		)
+
+		it("un boss sans identifiant est refusé, sans rien signaler", function()
+			local plan, reason = GameEventMap.plan("bossKilled", {})
+			expect(plan).to.never.be.ok()
+			expect(reason).to.equal("invalid_payload")
+		end)
+
+		it("une récolte envoie « récolté » et « récolter » avec la quantité", function()
+			local plan = GameEventMap.plan(
+				"resourceGathered",
+				{ target = "fer_brut", amount = 3, kind = "minerai" }
+			)
+			expect(questNames(plan)[1]).to.equal("gathered")
+			expect(questNames(plan)[2]).to.equal("gather")
+			expect(questNamed(plan, "gather").payload.target).to.equal("fer_brut")
+			expect(questNamed(plan, "gather").payload.amount).to.equal(3)
+			expect(statNamed(plan, "materials_gathered", nil).delta).to.equal(3)
+		end)
+
+		it("une récolte ajoute le succès de la catégorie traduite depuis son type", function()
+			local mine = GameEventMap.plan(
+				"resourceGathered",
+				{ target = "fer_brut", amount = 1, kind = "minerai" }
+			)
+			local herb = GameEventMap.plan(
+				"resourceGathered",
+				{ target = "menthe", amount = 2, kind = "herbe" }
+			)
+			local mushroom = GameEventMap.plan(
+				"resourceGathered",
+				{ target = "cep", amount = 1, kind = "champignon" }
+			)
+			expect(statNamed(mine, "materials_gathered", "mine").delta).to.equal(1)
+			expect(statNamed(herb, "materials_gathered", "cueillette").delta).to.equal(2)
+			expect(statNamed(mushroom, "materials_gathered", "cueillette").delta).to.equal(1)
+		end)
+
+		it("une récolte de type inconnu ne compte que pour le total", function()
+			local plan = GameEventMap.plan(
+				"resourceGathered",
+				{ target = "x", amount = 1, kind = "inconnu" }
+			)
+			expect(plan).to.be.ok()
+			expect(#plan.stats).to.equal(1)
+			expect(statNamed(plan, "materials_gathered", nil).delta).to.equal(1)
+		end)
+
+		it("une récolte sans matériau ou avec une quantité invalide est refusée", function()
+			expect(GameEventMap.plan("resourceGathered", { amount = 1 })).to.never.be.ok()
+			expect(GameEventMap.plan("resourceGathered", { target = "fer_brut", amount = 0 })).to.never.be.ok()
+			expect(GameEventMap.plan("resourceGathered", { target = "fer_brut", amount = 1.5 })).to.never.be.ok()
+			expect(GameEventMap.plan("resourceGathered", { target = "fer_brut", amount = 0 / 0 })).to.never.be.ok()
+			expect(GameEventMap.plan("resourceGathered", { target = "fer_brut", amount = 1001 })).to.never.be.ok()
+		end)
+
+		it("un identifiant vide ou trop long est refusé", function()
+			expect(GameEventMap.plan("npcConversation", { target = "" })).to.never.be.ok()
+			expect(GameEventMap.plan("npcConversation", { target = string.rep("a", 65) })).to.never.be.ok()
+			expect(GameEventMap.plan("npcConversation", { target = string.rep("a", 64) })).to.be.ok()
+		end)
+
+		it("un coffre ouvert envoie « butin ramassé » et compte le coffre", function()
+			local plan = GameEventMap.plan("chestOpened", { target = "coffre_1" })
+			expect(questNames(plan)[1]).to.equal("lootPicked")
+			expect(statNamed(plan, "chests_opened", nil).delta).to.equal(1)
+		end)
+
+		it("une conversation envoie deux évènements distincts, tutoriel et intrigue", function()
+			local plan = GameEventMap.plan("npcConversation", { target = "forgeron" })
+			expect(questNames(plan)[1]).to.equal("npcTalked")
+			expect(questNames(plan)[2]).to.equal("talk")
+			expect(questNamed(plan, "talk").payload.target).to.equal("forgeron")
+			expect(statNamed(plan, "npc_conversations", nil).delta).to.equal(1)
+		end)
+
+		it(
+			"une fabrication envoie « fabriqué » et « fabriquer » avec la quantité produite",
+			function()
+				local plan = GameEventMap.plan("itemCrafted", { target = "lingot_fer", amount = 2 })
+				expect(questNames(plan)[1]).to.equal("crafted")
+				expect(questNames(plan)[2]).to.equal("craft")
+				expect(questNamed(plan, "craft").payload.target).to.equal("lingot_fer")
+				expect(questNamed(plan, "craft").payload.amount).to.equal(2)
+				expect(statNamed(plan, "items_crafted", nil).delta).to.equal(2)
+			end
+		)
+
+		it("une fabrication sans quantité en produit une seule", function()
+			local plan = GameEventMap.plan("itemCrafted", { target = "lingot_fer" })
+			expect(questNamed(plan, "craft").payload.amount).to.equal(1)
+		end)
+
+		it("une arme forgée n'envoie aucun objectif de quête, seulement le succès", function()
+			local plan = GameEventMap.plan("weaponForged", nil)
+			expect(#plan.quests).to.equal(0)
+			expect(statNamed(plan, "weapons_forged", nil).delta).to.equal(1)
+		end)
+
+		it("ne modifie jamais la charge utile reçue", function()
+			local payload = { target = "fer_brut", amount = 3, kind = "minerai" }
+			GameEventMap.plan("resourceGathered", payload)
+			expect(payload.target).to.equal("fer_brut")
+			expect(payload.amount).to.equal(3)
+			expect(payload.kind).to.equal("minerai")
+		end)
+
+		it("est déterministe : le même fait donne le même plan", function()
+			local first = GameEventMap.plan("bossKilled", { target = "vieux_crabe_roi" })
+			local second = GameEventMap.plan("bossKilled", { target = "vieux_crabe_roi" })
+			expect(questNames(first)[1]).to.equal(questNames(second)[1])
+			expect(#first.stats).to.equal(#second.stats)
+			expect(first.stats[2].key).to.equal(second.stats[2].key)
+		end)
+	end)
+end

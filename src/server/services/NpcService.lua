@@ -38,6 +38,7 @@ local NpcOutfit = require(script.Parent.NpcOutfit)
 local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local sideQuests = SideQuests.new(SideQuestData)
@@ -348,10 +349,16 @@ local function onTalk(player: Player, npcId: string, nodeId: string): any
 	if not isNear(player, npc) then
 		return { ok = false, reason = "too_far" }
 	end
+	-- Chaque réplique rappelle NpcTalk : seule l'ouverture de la conversation compte comme un fait de jeu.
+	local previous = listeners[npc.id]
+	local opening = previous == nil or previous.player ~= player
 	attend(player, npc)
 	local result = view(data, npc, nodeId)
 	if result == nil then
 		return { ok = false, reason = "unknown_node" }
+	end
+	if opening then
+		pcall(GameEvents.emit, player, "npcConversation", { target = npc.id })
 	end
 	return { ok = true, view = result }
 end
@@ -832,6 +839,15 @@ function NpcService.spawnWorld()
 			task.wait(NpcMarcheData.server.interval)
 		end
 	end)
+end
+
+-- Exposé pour DialogueService (distance joueur/PNJ).
+function NpcService.positionOfId(npcId: string): Vector3?
+	local npc = NpcData.byId[npcId]
+	if npc == nil then
+		return nil
+	end
+	return positionOf(npc)
 end
 
 return NpcService

@@ -15,6 +15,10 @@ type Builder = (validators: any) -> { Definition }
 local builders: { Builder } = {
 	require("./remotes/Social") :: any,
 	require("./remotes/BossPhases") :: any,
+	require("./remotes/Rewards") :: any,
+	require("./remotes/Quests") :: any,
+	require("./remotes/Cinematics") :: any,
+	require("./remotes/Dialogue") :: any,
 }
 
 return function(validators: any): { Definition }

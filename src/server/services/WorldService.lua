@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local BalanceTuningApply = require(Shared.logic.BalanceTuningApply)
 local Bestiary = require(Shared.data.Bestiary)
 local CombatConfig = require(Shared.data.CombatConfig)
 local ContinentData = require(Shared.data.ContinentData)
@@ -23,6 +24,7 @@ local WildlifeData = require(Shared.data.WildlifeData)
 local CombatService = require(script.Parent.CombatService)
 local FinisherService = require(script.Parent.FinisherService)
 local MonsterService = require(script.Parent.MonsterService)
+local GameEvents = require(script.Parent.GameEvents)
 local ProgressionService = require(script.Parent.ProgressionService)
 
 type Monster = MonsterService.Monster
@@ -348,13 +350,23 @@ local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number)
 			Color3.new(0.05, 0.05, 0.05)
 		)
 	end
-	local maxHealth = math.floor(
+	local baseHealth = math.floor(
 		ProgressionService.referenceDamage(level)
 				* CombatConfig.killSecondsTarget
 				/ CombatConfig.attackCooldown
 				* species.healthFactor
 			+ 0.5
 	)
+	-- Correction d'équilibrage des espèces trop faibles (docs/equilibrage_correction.md) : repli sur les
+	-- valeurs de base si la table de correction ne peut pas s'appliquer.
+	local maxHealth, damageFactor = baseHealth, species.damageFactor
+	local okTuned, tuned = pcall(BalanceTuningApply.scaledStats, species.id, {
+		hp = baseHealth,
+		damage = species.damageFactor,
+	})
+	if okTuned then
+		maxHealth, damageFactor = tuned.hp, tuned.damage
+	end
 	local monster: Monster = {
 		part = part,
 		name = species.name,
@@ -362,7 +374,7 @@ local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number)
 		health = maxHealth,
 		maxHealth = maxHealth,
 		vfxId = species.id,
-		body = MonsterService.newBody(part, spawn.boss, species.damageFactor),
+		body = MonsterService.newBody(part, spawn.boss, damageFactor),
 	}
 	addLabel(part, "", size.Y / 2 + 1.6)
 	refreshLabel(monster)
@@ -541,8 +553,13 @@ local function kill(monster: Monster, player: Player)
 		"kill",
 		{ userId = player.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
 	)
+	-- Les boss ont leur identifiant (succès par boss, objectif « abattre ») ; un monstre ordinaire ne compte
+	-- que pour le total, faute de connaître ici sa zone.
 	if monster.body.boss then
+		pcall(GameEvents.emit, player, "bossKilled", { target = monster.vfxId })
 		LootService.bossDrop(player, monster.vfxId, monster.level)
+	else
+		pcall(GameEvents.emit, player, "monsterKilled")
 	end
 	-- Butin : dépouille du gibier, ou matériau de silhouette des monstres ordinaires.
 	local wildlife = monster.part:GetAttribute("Wildlife")

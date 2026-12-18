@@ -21,6 +21,7 @@ local DestinyService = require(script.Parent.DestinyService)
 local ForgeService = require(script.Parent.ForgeService)
 local LootService = require(script.Parent.LootService)
 local ProgressionService = require(script.Parent.ProgressionService)
+local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local ChestService = {}
@@ -108,6 +109,7 @@ local function onTrigger(model: Model, id: string, rarity: string, player: Playe
 	LootService.apply(player, "coffre", reward)
 	DestinyService.action(player, "chest")
 	AuditLog.record("chest_open", { userId = player.UserId, chest = id, rarity = rarity })
+	pcall(GameEvents.emit, player, "chestOpened", { target = id })
 	RemoteService.push(player, "ChestOpened", { id = id, readyAt = readyAt })
 end
 

@@ -363,6 +363,161 @@ return function()
 		end)
 	end)
 
+	describe("plafond de vitesse par joueur", function()
+		-- Pas simulés avec un plafond explicite, comme le transmet le service pour un joueur donné.
+		local function stepCapped(detector, clock, dt, dx, grounded, cap)
+			clock.t += dt
+			clock.x += dx
+			return detector:check(
+				PLAYER,
+				clock.t,
+				{ x = clock.x, y = clock.y, z = clock.z },
+				grounded,
+				dt,
+				cap
+			)
+		end
+
+		local function runCapped(detector, clock, count, vx, grounded, cap)
+			local reasons = {}
+			local actions = {}
+			local last = nil
+			for _ = 1, count do
+				last = stepCapped(detector, clock, DT, vx * DT, grounded, cap)
+				table.insert(actions, last.action)
+				if last.reason ~= nil then
+					table.insert(reasons, last.reason)
+				end
+			end
+			return last, actions, reasons
+		end
+
+		it("garde le plafond de base sans information sur le joueur", function()
+			expect(AntiCheat.speedCapFor(nil)).to.equal(26)
+			expect(AntiCheat.speedCapFor({})).to.equal(26)
+			expect(AntiCheat.speedCapFor({ gliding = false, speedBoost = nil })).to.equal(26)
+		end)
+
+		it("relève le plafond à la vitesse de la monture montée", function()
+			expect(AntiCheat.speedCapFor({ mountSpeed = 38.4 })).to.equal(38.4)
+		end)
+
+		it("ne descend jamais sous le plafond de base pour une monture plus lente", function()
+			-- La mule (24 studs/s) est plus lente que la course : le plafond reste celui de la course.
+			expect(AntiCheat.speedCapFor({ mountSpeed = 24 })).to.equal(26)
+		end)
+
+		it("relève le plafond au planeur sans le réduire pour une monture plus lente", function()
+			expect(AntiCheat.speedCapFor({ gliding = true })).to.equal(40)
+			expect(AntiCheat.speedCapFor({ gliding = true, mountSpeed = 35.2 })).to.equal(40)
+		end)
+
+		it("multiplie le plafond par un boost et borne ce boost", function()
+			expect(AntiCheat.speedCapFor({ speedBoost = 1.25 })).to.equal(32.5)
+			-- Un boost demandé à 10 ne dépasse jamais 1,5 fois le plafond de base.
+			expect(AntiCheat.speedCapFor({ speedBoost = 10 })).to.equal(39)
+			-- Un ralentissement (boost inférieur à 1) ne fait pas baisser le plafond.
+			expect(AntiCheat.speedCapFor({ speedBoost = 0.5 })).to.equal(26)
+		end)
+
+		it("ignore les valeurs aberrantes sans ouvrir la détection", function()
+			expect(AntiCheat.speedCapFor({ mountSpeed = -5 })).to.equal(26)
+			expect(AntiCheat.speedCapFor({ mountSpeed = 0 })).to.equal(26)
+			expect(AntiCheat.speedCapFor({ mountSpeed = 0 / 0 })).to.equal(26)
+			expect(AntiCheat.speedCapFor({ mountSpeed = math.huge })).to.equal(26)
+			expect(AntiCheat.speedCapFor({ speedBoost = 0 / 0 })).to.equal(26)
+			-- Une monture absurde (1e9 studs/s) est bornée à 50 studs/s, jamais illimitée.
+			expect(AntiCheat.speedCapFor({ mountSpeed = 1e9 })).to.equal(50)
+		end)
+
+		it("accepte à cheval un galop qui serait signalé au plafond de base", function()
+			local mounted = AntiCheat.new()
+			local clockMounted = newClock()
+			local _, _, mountedReasons = runCapped(mounted, clockMounted, 40, 60, true, 38.4)
+			expect(#mountedReasons).to.equal(0)
+
+			local base = AntiCheat.new()
+			local clockBase = newClock()
+			local _, _, baseReasons = runCapped(base, clockBase, 40, 60, true, nil)
+			expect(contains(baseReasons, "speed")).to.equal(true)
+		end)
+
+		it("accepte au planeur une vitesse qui serait signalée au plafond de base", function()
+			local gliding = AntiCheat.new()
+			local clockGliding = newClock()
+			local _, _, glideReasons = runCapped(gliding, clockGliding, 40, 70, false, 40)
+			expect(#glideReasons).to.equal(0)
+
+			local base = AntiCheat.new()
+			local clockBase = newClock()
+			local _, _, baseReasons = runCapped(base, clockBase, 40, 70, false, nil)
+			expect(contains(baseReasons, "speed")).to.equal(true)
+		end)
+
+		it("signale quand même une vitesse au-delà du plafond du joueur", function()
+			-- Au planeur, le seuil effectif est près de 80 studs/s : 95 studs/s est une triche.
+			local detector = AntiCheat.new()
+			local clock = newClock()
+			local _, actions, reasons = runCapped(detector, clock, 40, 95, true, 40)
+			expect(contains(reasons, "speed")).to.equal(true)
+			expect(contains(actions, "snapback")).to.equal(true)
+		end)
+
+		it("ne fait confiance à aucun plafond invalide passé en argument", function()
+			-- Un plafond nul, négatif ou non fini retombe sur le plafond de base (seuil près de 52 studs/s).
+			for _, badCap in ipairs({ 0, -10, 0 / 0, math.huge }) do
+				local detector = AntiCheat.new()
+				local clock = newClock()
+				local _, _, reasons = runCapped(detector, clock, 40, 60, true, badCap)
+				expect(contains(reasons, "speed")).to.equal(true)
+			end
+		end)
+
+		it("accorde la grâce à une téléportation légitime d'un joueur monté", function()
+			local detector = AntiCheat.new()
+			local clock = newClock()
+			runCapped(detector, clock, 4, 0, true, 38.4)
+			detector:grantGrace(PLAYER, 2)
+			local verdict = stepCapped(detector, clock, DT, 200, true, 38.4)
+			expect(verdict.ok).to.equal(true)
+			expect(verdict.action).to.equal("none")
+		end)
+
+		it("garde la course normale après une téléportation légitime en monture", function()
+			local detector = AntiCheat.new()
+			local clock = newClock()
+			runCapped(detector, clock, 4, 0, true, 38.4)
+			detector:grantGrace(PLAYER, 1)
+			stepCapped(detector, clock, DT, 500, true, 38.4)
+			local after = runCapped(detector, clock, 20, 38.4, true, 38.4)
+			expect(after.action).to.equal("none")
+			expect(detector:suspicion(PLAYER)).to.equal(0)
+		end)
+
+		it("rejette une téléportation sans grâce, même avec un plafond relevé", function()
+			local detector = AntiCheat.new()
+			local clock = newClock()
+			runCapped(detector, clock, 4, 0, true, 40)
+			local verdict = stepCapped(detector, clock, DT, 200, true, 40)
+			expect(verdict.reason).to.equal("teleport")
+			expect(verdict.action).to.equal("snapback")
+		end)
+
+		it(
+			"garde l'équivalence avec l'appel sans plafond quand il vaut le plafond de base",
+			function()
+				local explicit = AntiCheat.new()
+				local implicit = AntiCheat.new()
+				local clockA = newClock()
+				local clockB = newClock()
+				local _, actionsA =
+					runCapped(explicit, clockA, 30, 30, true, AntiCheat.DEFAULTS.maxSpeed)
+				local _, actionsB = runCapped(implicit, clockB, 30, 30, true, nil)
+				expect(table.concat(actionsA, ",")).to.equal(table.concat(actionsB, ","))
+			end
+		)
+	end)
+
 	describe("garde de cadence", function()
 		it("accepte la première action", function()
 			local guard = AntiCheat.cooldownGuard(2)

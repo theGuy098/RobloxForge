@@ -78,4 +78,34 @@ function AdminPolicy.fromLegacy(names: { string }?, userIds: { number }?): Migra
 	}
 end
 
+-- Identifiants administrateurs valides de la configuration (src/shared/data/AdminConfig.lua), sans
+-- doublon et dans l'ordre de la liste. Une entrée non valide (nom, décimal, zéro, négatif) est écartée
+-- sans erreur : une liste mal saisie ne peut donc jamais donner plus de droits qu'elle n'en contient.
+function AdminPolicy.adminIdsFrom(adminConfig: any): { number }
+	local ids: { number } = {}
+	if type(adminConfig) ~= "table" or type(adminConfig.adminUserIds) ~= "table" then
+		return ids
+	end
+	local seen: { [number]: boolean } = {}
+	for _, value in adminConfig.adminUserIds do
+		if isUserId(value) and not seen[value] then
+			seen[value] = true
+			table.insert(ids, value)
+		end
+	end
+	return ids
+end
+
+-- Vrai seulement si au moins un administrateur valide est configuré. Sans administrateur, aucune
+-- commande d'administration n'est activée : c'est l'état livré, la liste d'AdminConfig étant vide.
+function AdminPolicy.commandsEnabled(adminConfig: any): boolean
+	return #AdminPolicy.adminIdsFrom(adminConfig) > 0
+end
+
+-- Politique (Config) construite depuis AdminConfig, à passer à isAdmin, canUseDebug ou
+-- AdminCommands.authorize. Les remotes de test restent réservés à Studio, plus les administrateurs.
+function AdminPolicy.fromAdminConfig(adminConfig: any): Config
+	return { userIds = AdminPolicy.adminIdsFrom(adminConfig), studioOnlyDebug = true }
+end
+
 return AdminPolicy

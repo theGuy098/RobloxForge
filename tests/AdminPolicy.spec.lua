@@ -3,6 +3,7 @@ local Loader = (require :: any)(
 	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
 )
 local AdminPolicy = Loader.load("logic", "AdminPolicy")
+local AdminConfig = Loader.load("data", "AdminConfig")
 
 local config = { userIds = { 1001, 2002 }, studioOnlyDebug = true }
 
@@ -94,6 +95,77 @@ return function()
 			local migration = AdminPolicy.fromLegacy({ "", "valide", 42 } :: any, nil)
 			expect(#migration.unmappedNames).to.equal(1)
 			expect(migration.unmappedNames[1]).to.equal("valide")
+		end)
+	end)
+
+	describe("configuration d'administration livrée vide", function()
+		it("ne contient aucun administrateur au départ", function()
+			expect(#AdminConfig.adminUserIds).to.equal(0)
+		end)
+
+		it("n'active aucune commande tant que la liste est vide", function()
+			expect(AdminPolicy.commandsEnabled(AdminConfig)).to.equal(false)
+		end)
+
+		it("ne reconnaît aucun administrateur depuis la configuration vide", function()
+			local policy = AdminPolicy.fromAdminConfig(AdminConfig)
+			expect(AdminPolicy.isAdmin(1, policy)).to.equal(false)
+			expect(AdminPolicy.isAdmin(1001, policy)).to.equal(false)
+			expect(AdminPolicy.isAdmin(2002, policy)).to.equal(false)
+		end)
+
+		it("garde les remotes de test à Studio seul tant que la liste est vide", function()
+			local policy = AdminPolicy.fromAdminConfig(AdminConfig)
+			expect(AdminPolicy.canUseDebug(1001, policy, false)).to.equal(false)
+			expect(AdminPolicy.canUseDebug(1001, policy, true)).to.equal(true)
+		end)
+	end)
+
+	describe("configuration d'administration renseignée", function()
+		local adminConfig = { adminUserIds = { 1001, 2002 } }
+
+		it("active les commandes dès qu'un UserId valide est configuré", function()
+			expect(AdminPolicy.commandsEnabled(adminConfig)).to.equal(true)
+		end)
+
+		it("n'active rien avec seulement des entrées invalides", function()
+			expect(AdminPolicy.commandsEnabled({ adminUserIds = { "Admin", 0, -3, 2.5 } })).to.equal(
+				false
+			)
+		end)
+
+		it("garde les UserId valides, sans doublon, dans l'ordre", function()
+			local ids = AdminPolicy.adminIdsFrom({
+				adminUserIds = { 1001, 1001, "Admin", 0, -3, 2.5, 0 / 0, 2002 },
+			})
+			expect(#ids).to.equal(2)
+			expect(ids[1]).to.equal(1001)
+			expect(ids[2]).to.equal(2002)
+		end)
+
+		it("renvoie une liste vide pour une configuration absente ou mal formée", function()
+			expect(#AdminPolicy.adminIdsFrom(nil)).to.equal(0)
+			expect(#AdminPolicy.adminIdsFrom({})).to.equal(0)
+			expect(#AdminPolicy.adminIdsFrom({ adminUserIds = "1001" })).to.equal(0)
+		end)
+
+		it("reconnaît les administrateurs configurés et refuse les autres", function()
+			local policy = AdminPolicy.fromAdminConfig(adminConfig)
+			expect(AdminPolicy.isAdmin(1001, policy)).to.equal(true)
+			expect(AdminPolicy.isAdmin(3003, policy)).to.equal(false)
+		end)
+
+		it("ne donne jamais de droit à un nom de compte, même configuré", function()
+			local policy = AdminPolicy.fromAdminConfig({ adminUserIds = { "Admin" } })
+			expect(AdminPolicy.commandsEnabled({ adminUserIds = { "Admin" } })).to.equal(false)
+			expect(AdminPolicy.isAdmin("Admin" :: any, policy)).to.equal(false)
+		end)
+
+		it("ouvre les remotes de test à un administrateur hors Studio seulement", function()
+			local policy = AdminPolicy.fromAdminConfig(adminConfig)
+			expect(AdminPolicy.canUseDebug(1001, policy, false)).to.equal(true)
+			expect(AdminPolicy.canUseDebug(3003, policy, false)).to.equal(false)
+			expect(AdminPolicy.canUseDebug(3003, policy, true)).to.equal(true)
 		end)
 	end)
 end

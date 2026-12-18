@@ -1,0 +1,425 @@
+--!strict
+-- Pont pur entre les événements du jeu et les deux avancements de départ : le tutoriel (TutorialPlan)
+-- et l'intrigue du prologue (MainQuest). `apply` route un nom d'événement vers la bonne progression et
+-- renvoie les récompenses et les messages à afficher. Aucun service Roblox ici : le serveur applique
+-- le résultat (voir src/server/services/QuestService.lua).
+--
+-- Les noms d'événements ne se chevauchent pas : « gather » (intrigue) et « gathered » (tutoriel),
+-- « craft » et « crafted »... Un même geste de jeu qui compte pour les deux envoie donc deux événements.
+
+-- Chargement d'un module voisin, dans Roblox comme dans les tests Lune.
+local function load(group: string, name: string): any
+	if game ~= nil then
+		return (require :: any)((script :: any).Parent.Parent[group][name])
+	end
+	return (require :: any)("../" .. group .. "/" .. name)
+end
+
+local MainQuest = load("logic", "MainQuest")
+local TutorialData = load("data", "TutorialData")
+local MainQuestData = load("data", "MainQuestData")
+
+export type Reward = {
+	xp: number,
+	ecus: number,
+	materials: { [string]: number },
+	consumables: { [string]: number },
+}
+
+-- État de l'intrigue du prologue, niveau compris (le niveau vient du profil, pas de la sauvegarde).
+export type MainState = {
+	current: string?,
+	index: number,
+	count: number,
+	done: { [string]: boolean },
+	level: number,
+}
+
+-- Avancement complet d'un joueur. `plan` est une machine TutorialPlan, mutée en place (elle garde les
+-- délais d'indice). `mainQuest` est renvoyé neuf à chaque événement : l'état reçu n'est jamais muté.
+export type Progress = {
+	plan: any,
+	mainQuest: MainState,
+}
+
+export type Options = {
+	tutorialData: any?,
+	mainData: any?,
+}
+
+export type Outcome = {
+	accepted: boolean,
+	-- Raison d'un refus : « unknown_event », « invalid_payload », « invalid_choice » ou raison de passage.
+	reason: string?,
+	progress: Progress,
+	-- Récompenses accordées par cet événement seulement (zéro si rien ne vient d'être accompli).
+	reward: Reward,
+	-- Messages à afficher au joueur, en français, dans l'ordre des évènements.
+	messages: { string },
+}
+
+-- Vue compacte envoyée au client (remote QuestState). Ne contient aucune donnée de sauvegarde brute.
+export type View = {
+	tutorial: {
+		finished: boolean,
+		skipped: boolean,
+		stage: number,
+		hint: string?,
+		canSkipStep: boolean,
+		step: { id: string, title: string, pc: string, touch: string }?,
+	},
+	quest: {
+		questId: string,
+		title: string,
+		index: number,
+		total: number,
+		label: string,
+		count: number,
+		required: number,
+	}?,
+	tracked: string?,
+}
+
+-- Événements de l'intrigue : tout autre nom relève du tutoriel.
+local QUEST_EVENTS = { "talk", "reach", "kill", "gather", "craft", "deliver", "level" }
+local SKIP_CHOICES = { "step", "tutorial" }
+local ZONE_PREFIX = "zoneEntered:"
+
+-- Bornes des charges utiles : elles protègent les calculs et les messages d'un contenu trop grand.
+local MAX_IDENTIFIER_LENGTH = 64
+local MAX_AMOUNT = 1000
+local MAX_LEVEL = 9999
+
+local QuestFlow = {}
+
+local function emptyReward(): Reward
+	return { xp = 0, ecus = 0, materials = {}, consumables = {} }
+end
+
+local function addCounts(total: { [string]: number }, extra: { [string]: number }?)
+	if extra == nil then
+		return
+	end
+	for id, count in extra do
+		total[id] = (total[id] or 0) + count
+	end
+end
+
+-- Additionne une récompense à un total. Les champs absents comptent pour zéro.
+local function addReward(total: Reward, extra: any)
+	if typeof(extra) ~= "table" then
+		return
+	end
+	total.xp += extra.xp or 0
+	total.ecus += extra.ecus or 0
+	addCounts(total.materials, extra.materials)
+	addCounts(total.consumables, extra.consumables)
+end
+
+-- Entier fini et borné. Un nombre NaN, infini ou fractionnaire est refusé.
+local function isInteger(value: any, min: number, max: number): boolean
+	return typeof(value) == "number"
+		and value == value
+		and value == math.floor(value)
+		and value >= min
+		and value <= max
+end
+
+local function isIdentifier(value: any): boolean
+	return typeof(value) == "string" and value ~= "" and #(value :: string) <= MAX_IDENTIFIER_LENGTH
+end
+
+-- Vérifie la forme d'une charge utile venant du serveur (ou d'un test). Une charge absente est valide.
+local function validPayload(payload: any): boolean
+	if payload == nil then
+		return true
+	end
+	if typeof(payload) ~= "table" then
+		return false
+	end
+	local fields = payload :: { [string]: any }
+	if fields.target ~= nil and not isIdentifier(fields.target) then
+		return false
+	end
+	if fields.item ~= nil and not isIdentifier(fields.item) then
+		return false
+	end
+	if fields.amount ~= nil and not isInteger(fields.amount, 1, MAX_AMOUNT) then
+		return false
+	end
+	if fields.level ~= nil and not isInteger(fields.level, 1, MAX_LEVEL) then
+		return false
+	end
+	return true
+end
+
+-- Vrai si le nom appartient au tutoriel : un événement fixe, ou « zoneEntered:<identifiant> ».
+local function isTutorialTrigger(name: string, tutorialData: any): boolean
+	if string.sub(name, 1, #ZONE_PREFIX) == ZONE_PREFIX then
+		return #name > #ZONE_PREFIX
+	end
+	return table.find(tutorialData.fixedTriggers, name) ~= nil
+end
+
+-- Entier affiché sans décimale (les récompenses sont déjà entières, ceci protège l'affichage).
+local function show(value: number): string
+	return tostring(math.floor(value))
+end
+
+local function newOutcome(progress: Progress): Outcome
+	return {
+		accepted = false,
+		reason = nil,
+		progress = { plan = progress.plan, mainQuest = progress.mainQuest },
+		reward = emptyReward(),
+		messages = {},
+	}
+end
+
+-- Tutoriel : relaie l'événement à la machine d'état. Les étapes validées donnent leur récompense.
+local function applyTutorial(outcome: Outcome, eventName: string, payload: { [string]: any })
+	local plan = outcome.progress.plan
+	local wasFinished = plan:isFinished()
+	local result = plan:onEvent(eventName, { target = payload.target })
+	outcome.accepted = true
+	for _, step in result.completedSteps do
+		addReward(outcome.reward, step.reward)
+		table.insert(
+			outcome.messages,
+			"Tutoriel : " .. step.title .. " (+" .. show(step.reward.xp) .. " XP)"
+		)
+	end
+	if not wasFinished and result.finished then
+		table.insert(outcome.messages, "Tutoriel terminé. Les quêtes t'attendent.")
+	end
+end
+
+-- Intrigue : fait avancer le prologue, puis traduit chaque changement en récompense et en message.
+local function applyQuest(
+	outcome: Outcome,
+	eventName: string,
+	payload: { [string]: any },
+	mainData: any
+)
+	local event = {
+		type = eventName,
+		target = payload.target,
+		item = payload.item,
+		amount = payload.amount,
+		level = payload.level,
+	}
+	local nextState, changes = MainQuest.advance(outcome.progress.mainQuest, event, mainData)
+	outcome.accepted = true
+	outcome.progress = { plan = outcome.progress.plan, mainQuest = nextState }
+	for _, change in changes do
+		if change.kind == "objectiveDone" then
+			local quest = MainQuest.find(change.questId, mainData)
+			local objective = if quest ~= nil then quest.objectives[change.index] else nil
+			if objective ~= nil then
+				table.insert(outcome.messages, "Objectif accompli : " .. objective.label)
+			end
+		elseif change.kind == "questDone" then
+			addReward(outcome.reward, change.reward)
+			local quest = MainQuest.find(change.questId, mainData)
+			local title = if quest ~= nil then quest.title else change.questId
+			table.insert(
+				outcome.messages,
+				"Quête terminée : "
+					.. title
+					.. " (+"
+					.. show(change.reward.xp)
+					.. " XP, +"
+					.. show(change.reward.ecus)
+					.. " écus)"
+			)
+		elseif change.kind == "questStarted" then
+			local quest = MainQuest.find(change.questId, mainData)
+			if quest ~= nil then
+				table.insert(outcome.messages, "Nouvelle quête : " .. quest.title)
+			end
+		elseif change.kind == "chapterDone" then
+			table.insert(outcome.messages, "Le prologue est terminé. La suite t'attend.")
+		end
+	end
+end
+
+-- Fait avancer tout l'avancement avec un événement. `options` (facultatif) remplace les données par
+-- défaut : utile aux tests. Un événement refusé ne modifie rien et renvoie la raison.
+function QuestFlow.apply(
+	progress: Progress,
+	eventName: any,
+	payload: any,
+	options: Options?
+): Outcome
+	local outcome = newOutcome(progress)
+	local tutorialData = if options ~= nil and options.tutorialData ~= nil
+		then options.tutorialData
+		else TutorialData
+	local mainData = if options ~= nil and options.mainData ~= nil
+		then options.mainData
+		else MainQuestData
+
+	if typeof(eventName) ~= "string" or eventName == "" then
+		outcome.reason = "unknown_event"
+		return outcome
+	end
+	if not validPayload(payload) then
+		outcome.reason = "invalid_payload"
+		return outcome
+	end
+	local fields = (payload or {}) :: { [string]: any }
+
+	if table.find(QUEST_EVENTS, eventName) ~= nil then
+		applyQuest(outcome, eventName, fields, mainData)
+		return outcome
+	end
+	if not isTutorialTrigger(eventName, tutorialData) then
+		outcome.reason = "unknown_event"
+		return outcome
+	end
+	applyTutorial(outcome, eventName, fields)
+	return outcome
+end
+
+-- Passe le tutoriel : « step » passe l'étape en cours (refusé tant que le bouton n'est pas proposé),
+-- « tutorial » arrête tout le tutoriel. Aucune récompense : passer n'est jamais rentable.
+-- Renvoie (accepté, raison, message).
+function QuestFlow.skip(plan: any, choice: any): (boolean, string?, string?)
+	if typeof(choice) ~= "string" or table.find(SKIP_CHOICES, choice) == nil then
+		return false, "invalid_choice", nil
+	end
+	local wasFinished = plan:isFinished()
+	if choice == "tutorial" then
+		plan:skip()
+		return true, nil, "Tutoriel passé. Les quêtes restent disponibles."
+	end
+	local ok, reason = plan:skipStep()
+	if not ok then
+		return false, reason or "refused", nil
+	end
+	if not wasFinished and plan:isFinished() then
+		return true, nil, "Étape passée, sans récompense. Tutoriel terminé."
+	end
+	return true, nil, "Étape passée, sans récompense."
+end
+
+-- Reconstruit l'intrigue du prologue depuis le profil. `saved` vient de `profile.mainQuest` ; un
+-- profil neuf (index 0) démarre à la première quête. Un état abîmé est rejeté champ par champ.
+function QuestFlow.mainFromSaved(saved: any, level: any, options: Options?): MainState
+	local mainData = if options ~= nil and options.mainData ~= nil
+		then options.mainData
+		else MainQuestData
+	local safeLevel = if isInteger(level, 1, MAX_LEVEL) then level else 1
+	local index = if typeof(saved) == "table" then saved.index else nil
+	if typeof(index) ~= "number" or index < 1 then
+		local fresh = MainQuest.newState(mainData)
+		fresh.level = safeLevel
+		return { current = fresh.current, index = 1, count = 0, done = {}, level = safeLevel }
+	end
+
+	local done: { [string]: boolean } = {}
+	if typeof(saved.done) == "table" then
+		for id, value in saved.done do
+			if typeof(id) == "string" and value == true then
+				done[id] = true
+			end
+		end
+	end
+	local count = if typeof(saved.count) == "number" and saved.count >= 0
+		then math.floor(saved.count)
+		else 0
+	return {
+		current = if typeof(saved.current) == "string" then saved.current else nil,
+		index = math.floor(index),
+		count = count,
+		done = done,
+		level = safeLevel,
+	}
+end
+
+-- Forme sauvegardée de l'intrigue : le niveau n'est pas stocké ici (il appartient au profil).
+function QuestFlow.mainToSaved(state: MainState): {
+	current: string?,
+	index: number,
+	count: number,
+	done: { [string]: boolean },
+}
+	return {
+		current = state.current,
+		index = state.index,
+		count = state.count,
+		done = table.clone(state.done),
+	}
+end
+
+-- Entrées du journal pour les quêtes du prologue (format de QuestJournal.new). Une quête n'est suivable
+-- que si son niveau est atteint : les autres sont « locked ».
+function QuestFlow.journalEntries(mainState: MainState, options: Options?): { any }
+	local mainData = if options ~= nil and options.mainData ~= nil
+		then options.mainData
+		else MainQuestData
+	local entries = {}
+	for _, quest in mainData.quests do
+		local entry: { [string]: any } = {
+			id = quest.id,
+			source = "main",
+			title = quest.title,
+			level = quest.level,
+			status = "locked",
+		}
+		if mainState.done[quest.id] == true then
+			entry.status = "done"
+		elseif mainState.current == quest.id and mainState.level >= quest.level then
+			entry.status = "active"
+			local objective = quest.objectives[mainState.index]
+			if objective ~= nil then
+				entry.label = objective.label
+				entry.count = mainState.count
+				entry.required = MainQuest.required(objective)
+			end
+		end
+		table.insert(entries, entry)
+	end
+	return entries
+end
+
+-- Vue compacte pour le client : étape du tutoriel avec son indice, objectif de quête, ligne de suivi.
+function QuestFlow.view(progress: Progress, trackedLine: string?, options: Options?): View
+	local plan = progress.plan
+	local status = plan:status()
+	local step = plan:current()
+	local mainData = if options ~= nil and options.mainData ~= nil
+		then options.mainData
+		else MainQuestData
+
+	local questView = nil
+	local current = MainQuest.current(progress.mainQuest, mainData)
+	if current ~= nil then
+		questView = {
+			questId = current.questId,
+			title = current.title,
+			index = current.index,
+			total = current.total,
+			label = current.objective.label,
+			count = current.count,
+			required = current.required,
+		}
+	end
+
+	return {
+		tutorial = {
+			finished = plan:isFinished(),
+			skipped = plan:isSkipped(),
+			stage = status.stage,
+			hint = status.hint,
+			canSkipStep = status.canSkipStep,
+			step = if step ~= nil
+				then { id = step.id, title = step.title, pc = step.pc, touch = step.touch }
+				else nil,
+		},
+		quest = questView,
+		tracked = trackedLine,
+	}
+end
+
+return QuestFlow

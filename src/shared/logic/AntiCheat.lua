@@ -74,6 +74,25 @@ local AntiCheat = {}
 
 AntiCheat.DEFAULTS = DEFAULTS
 
+-- État de vitesse d'un joueur, fourni par le service à partir de ses attributs. Tous les champs sont
+-- optionnels : un joueur sans information est jugé au plafond de base (course, 26 studs/s).
+export type SpeedState = {
+	-- Vitesse maximale de la monture montée (studs/s). nil à pied.
+	mountSpeed: number?,
+	-- Vrai pendant un vol au planeur.
+	gliding: boolean?,
+	-- Multiplicateur accordé par un autre système (1 = aucun). Borné : un boost ne lève jamais le contrôle.
+	speedBoost: number?,
+}
+
+-- Vitesse maximale du planeur (studs/s), alignée sur Glider.CONFIG.maxSpeedStudsPerSecond (40).
+local GLIDE_SPEED = 40
+-- Une vitesse de monture au-delà de ce seuil est une erreur de configuration : elle est bornée ici,
+-- pour qu'une valeur aberrante ne désactive pas la détection.
+local MAX_MOUNT_SPEED = 50
+-- Un boost ne peut pas multiplier le plafond au-delà de 50 %, quelle que soit la valeur demandée.
+local MAX_SPEED_BOOST = 1.5
+
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
 end
@@ -128,7 +147,8 @@ export type Detector = {
 		now: number,
 		position: Position,
 		grounded: boolean,
-		sampleDt: number
+		sampleDt: number,
+		speedCap: number?
 	) -> Verdict,
 	grantGrace: (self: Detector, userId: number, seconds: number) -> boolean,
 	reset: (self: Detector, userId: number) -> (),
@@ -167,7 +187,14 @@ function AntiCheat.new(options: Options?): Detector
 
 	-- Fenêtre glissante : déplacement horizontal cumulé sur `windowSeconds` (rafales de lag comprises).
 	-- Un saut de position (`jumped`, admis ou non) ne compte jamais dans la vitesse : il repart la fenêtre.
-	local function evaluateSpeed(track: Track, now: number, hDist: number, jumped: boolean): boolean
+	-- `cap` est le plafond du joueur pour ce pas (studs/s), sans effet sur la logique de fenêtre.
+	local function evaluateSpeed(
+		track: Track,
+		now: number,
+		hDist: number,
+		jumped: boolean,
+		cap: number
+	): boolean
 		if jumped then
 			track.samples = {}
 			track.windowStart = now
@@ -189,8 +216,7 @@ function AntiCheat.new(options: Options?): Detector
 		for _, sample in kept do
 			total += sample.d
 		end
-		local allowed = config.maxSpeed * config.tolerance * windowTime
-			+ config.maxSpeed * config.latencySeconds
+		local allowed = cap * config.tolerance * windowTime + cap * config.latencySeconds
 		return total > allowed
 	end
 
@@ -200,7 +226,8 @@ function AntiCheat.new(options: Options?): Detector
 		now: number,
 		position: Position,
 		grounded: boolean,
-		sampleDt: number
+		sampleDt: number,
+		speedCap: number?
 	): Verdict
 		local track = trackOf(userId, if isFiniteNumber(now) then now else 0)
 		if
@@ -251,7 +278,13 @@ function AntiCheat.new(options: Options?): Detector
 			table.insert(violations, { reason = "teleport", weight = config.weightTeleport })
 		end
 
-		if evaluateSpeed(track, now, hDist, jumped) then
+		-- Plafond du joueur pour ce pas : celui fourni par l'appelant (voir speedCapFor), sinon le plafond
+		-- de base. Une valeur absente ou invalide retombe sur le plafond de base, jamais sur l'infini.
+		local cap = config.maxSpeed
+		if speedCap ~= nil and isFiniteNumber(speedCap) and speedCap > 0 then
+			cap = speedCap
+		end
+		if evaluateSpeed(track, now, hDist, jumped, cap) then
 			table.insert(violations, { reason = "speed", weight = config.weightSpeed })
 		end
 
@@ -342,6 +375,36 @@ function AntiCheat.new(options: Options?): Detector
 	end
 
 	return detector
+end
+
+-- Plafond de vitesse (studs/s) d'un joueur, à passer au détecteur. Sans information (nil, ou aucun
+-- champ), c'est le plafond de base. Une monture ou le planeur relèvent le plafond ; un boost le multiplie.
+-- Une valeur absente ou invalide (non finie, nulle ou négative) est ignorée : elle ne peut jamais
+-- ouvrir le plafond au-delà de ce que la monture ou le planeur permet.
+function AntiCheat.speedCapFor(state: SpeedState?): number
+	local cap: number = DEFAULTS.maxSpeed
+	if state == nil then
+		return cap
+	end
+
+	local mountSpeed = state.mountSpeed
+	if mountSpeed ~= nil and isFiniteNumber(mountSpeed) and mountSpeed > 0 then
+		-- Le plafond ne descend jamais sous la course : une monture plus lente ne rend pas le joueur suspect.
+		cap = math.max(cap, math.min(mountSpeed, MAX_MOUNT_SPEED))
+	end
+
+	-- Le vol au planeur autorise la vitesse de piqué, au plus haut de ce que le planeur produit.
+	if state.gliding == true then
+		cap = math.max(cap, GLIDE_SPEED)
+	end
+
+	local boost = state.speedBoost
+	if boost ~= nil and isFiniteNumber(boost) then
+		-- Un boost inférieur à 1 (ralentissement) ne baisse pas le plafond : il reste au niveau de base.
+		cap *= math.clamp(boost, 1, MAX_SPEED_BOOST)
+	end
+
+	return cap
 end
 
 export type CooldownGuard = {

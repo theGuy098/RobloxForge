@@ -45,6 +45,21 @@ local function readCharacter(player: Player): (Model?, BasePart?, boolean)
 	return character, root, grounded
 end
 
+-- Lit l'état de vitesse du joueur depuis ses attributs, posés par les autres services :
+--   `Mounted` (nombre) : vitesse maximale de la monture montée, absent à pied ;
+--   `Gliding` (booléen) : vrai pendant un vol au planeur ;
+--   `SpeedBoost` (nombre) : multiplicateur accordé, 1 ou absent = aucun.
+-- Un attribut de type inattendu est ignoré : le joueur retombe alors sur le plafond de base.
+local function speedStateOf(player: Player): AntiCheat.SpeedState
+	local mounted = player:GetAttribute("Mounted")
+	local boost = player:GetAttribute("SpeedBoost")
+	return {
+		mountSpeed = if type(mounted) == "number" then mounted else nil,
+		gliding = player:GetAttribute("Gliding") == true,
+		speedBoost = if type(boost) == "number" then boost else nil,
+	}
+end
+
 -- Ramène le personnage à `target` en gardant son orientation, et annule sa vitesse résiduelle.
 local function snapBack(
 	character: Model,
@@ -74,13 +89,16 @@ local function sample(player: Player, now: number)
 		return
 	end
 
+	-- Plafond propre au joueur : monture, planeur ou boost relèvent le seuil ; à pied, c'est le plafond de base.
+	local speedCap = AntiCheat.speedCapFor(speedStateOf(player))
 	local position = root.Position
 	local verdict = detector:check(
 		player.UserId,
 		now,
 		{ x = position.X, y = position.Y, z = position.Z },
 		grounded,
-		elapsed
+		elapsed,
+		speedCap
 	)
 	if verdict.action == "none" then
 		return
