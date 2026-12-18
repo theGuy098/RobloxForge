@@ -190,4 +190,35 @@ return function()
 			expect(CinematicFlow.parseContext({ groupSize = "3" }).groupSize).to.equal(1)
 		end)
 	end)
+	-- Correctif W15 (M3) : une fin de lecture n'est acceptée que si une lecture a été envoyée.
+	describe("lecture envoyée avant la fin signalée", function()
+		it("refuse une fin qui n'a pas été précédée d'une lecture", function()
+			expect(CinematicFlow.consumePending({}, TOWN)).to.equal(false)
+		end)
+
+		it("accepte la fin d'une lecture envoyée, une seule fois", function()
+			local pending = {}
+			CinematicFlow.markPending(pending, TOWN)
+			expect(CinematicFlow.consumePending(pending, TOWN)).to.equal(true)
+			expect(CinematicFlow.consumePending(pending, TOWN)).to.equal(false)
+		end)
+
+		it("ne met pas en attente un identifiant inconnu", function()
+			local pending = {}
+			CinematicFlow.markPending(pending, UNKNOWN)
+			expect(pending[UNKNOWN]).to.equal(nil)
+		end)
+
+		it("suit chaque cinématique séparément", function()
+			local pending = {}
+			CinematicFlow.markPending(pending, TOWN)
+			expect(CinematicFlow.consumePending(pending, TOWN_B)).to.equal(false)
+			expect(CinematicFlow.consumePending(pending, TOWN)).to.equal(true)
+		end)
+
+		it("ne lève pas d'erreur sans table ou avec un identifiant non texte", function()
+			expect(CinematicFlow.consumePending(nil, TOWN)).to.equal(false)
+			expect(CinematicFlow.consumePending({}, 3)).to.equal(false)
+		end)
+	end)
 end

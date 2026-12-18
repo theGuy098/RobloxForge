@@ -12,14 +12,23 @@ local PlayerDefaults = Loader.load("data", "PlayerDefaults")
 local CinematicData = Loader.load("data", "CinematicData")
 
 -- Modules « builder » de src/shared/data/remotes/, dans l'ordre de RemoteDefinitionsExtra.
-local BUILDER_NAMES = { "Social", "BossPhases", "Rewards", "Quests", "Cinematics", "Dialogue" }
+local BUILDER_NAMES = {
+	"Social",
+	"BossPhases",
+	"Rewards",
+	"Quests",
+	"Cinematics",
+	"Dialogue",
+	"LiveOps",
+	"WorldEvents",
+}
 
 -- Types de remote reconnus par RemoteDefinitions : client vers serveur (filtrés), serveur vers client.
 local VALID_KINDS = { ["function"] = true, event = true, serverEvent = true }
 
 -- Remotes client vers serveur qui n'ont vraiment aucun argument. Toute autre remote client vers serveur doit
 -- déclarer au moins un validateur. Toute modification de cette liste doit être volontaire.
-local NO_ARGUMENT_REMOTES = { "DailyRewardClaim", "PartyLeave" }
+local NO_ARGUMENT_REMOTES = { "DailyRewardClaim", "PartyLeave", "PatchNotesRequest" }
 
 -- Charge un builder. Dans Studio les modules sont sous data/remotes, Lune lit le fichier directement.
 local function loadBuilder(name: string): any

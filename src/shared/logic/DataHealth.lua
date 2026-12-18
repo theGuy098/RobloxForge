@@ -759,6 +759,81 @@ local function checkStorage(entries: { Entry }, data: { [any]: any })
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Champ de la version 9 (récompenses de dialogue déjà accordées).
+-- Chaque identifiant est une récompense déjà donnée : une entrée illisible ou un doublon ne doit ni rouvrir
+-- une récompense (ce qui créerait de la richesse), ni bloquer le joueur. Les entrées illisibles sont retirées,
+-- les doublons fusionnés (l'ordre est conservé), et la liste est ramenée au plafond en gardant les premières.
+-- Une liste qui n'est pas une table est signalée : rien ne peut être reconstruit à partir de rien.
+-- ---------------------------------------------------------------------------
+
+local function checkDialogueRewarded(entries: { Entry }, data: { [any]: any })
+	local list = data.dialogueRewarded
+	if type(list) ~= "table" then
+		unrepairable(entries, "dialogueRewarded", list)
+		return
+	end
+	-- Les indices entiers, dans l'ordre : une clé non entière n'est pas un identifiant de liste.
+	local indices: { number } = {}
+	local removed = 0
+	for key in list do
+		if type(key) == "number" then
+			table.insert(indices, key)
+		else
+			removed += 1
+		end
+	end
+	table.sort(indices)
+	local seen: { [string]: boolean } = {}
+	local kept: { string } = {}
+	local duplicates = 0
+	for _, index in indices do
+		local id = list[index]
+		if not isIdText(id) then
+			removed += 1
+		elseif seen[id :: string] == true then
+			duplicates += 1
+		else
+			seen[id :: string] = true
+			table.insert(kept, id :: string)
+		end
+	end
+	local overflow = math.max(0, #kept - DataSchema.LIMITS.dialogueRewards)
+	if overflow > 0 then
+		for i = #kept, DataSchema.LIMITS.dialogueRewards + 1, -1 do
+			table.remove(kept, i)
+		end
+	end
+	if removed > 0 then
+		note(
+			entries,
+			string.format("dialogueRewarded : %d entrée(s) illisible(s) retirée(s)", removed),
+			true
+		)
+	end
+	if duplicates > 0 then
+		note(
+			entries,
+			string.format("dialogueRewarded : %d doublon(s) fusionné(s)", duplicates),
+			true
+		)
+	end
+	if overflow > 0 then
+		note(
+			entries,
+			string.format(
+				"dialogueRewarded : %d entrée(s) au-delà du plafond de %d retirée(s)",
+				overflow,
+				DataSchema.LIMITS.dialogueRewards
+			),
+			true
+		)
+	end
+	if removed > 0 or duplicates > 0 or overflow > 0 then
+		data.dialogueRewarded = kept
+	end
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
@@ -807,6 +882,10 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	end
 	if data.storage ~= nil then
 		checkStorage(entries, data)
+	end
+	-- Champ de la version 9 : même règle, un champ absent est ajouté par `migrate`.
+	if data.dialogueRewarded ~= nil then
+		checkDialogueRewarded(entries, data)
 	end
 end
 

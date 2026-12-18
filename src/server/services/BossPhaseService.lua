@@ -227,7 +227,13 @@ local function announce(entry: Entry, now: number, nearby: { Nearby }, target: N
 		zones = zonesPayload(plan.zones),
 	}
 	for _, recipient in nearby do
-		pcall(RemoteService.push, recipient.player, "BossTelegraph", payload)
+		local ok, err = pcall(function(): any
+			RemoteService.push(recipient.player, "BossTelegraph", payload)
+			return nil
+		end)
+		if not ok then
+			warn("[RobloxForge] BossPhaseService : télégraphe non envoyé : " .. tostring(err))
+		end
 	end
 	-- Cadence de la phase courante : un boss plus rapide annonce plus souvent.
 	entry.nextAnnounce = now + ANNOUNCE_INTERVAL / entry.machine:modifiers(now).attackSpeed
@@ -248,7 +254,16 @@ local function publish(entry: Entry, events: { BossPhases.Event })
 				endsAt = event.endsAt,
 			}
 			for _, recipient in playersNear(part.Position) do
-				pcall(RemoteService.push, recipient.player, "BossPhaseChanged", payload)
+				local ok, err = pcall(function(): any
+					RemoteService.push(recipient.player, "BossPhaseChanged", payload)
+					return nil
+				end)
+				if not ok then
+					warn(
+						"[RobloxForge] BossPhaseService : changement de phase non envoyé : "
+							.. tostring(err)
+					)
+				end
 			end
 		elseif event.kind == "enrage" then
 			part:SetAttribute("BossEnraged", true)

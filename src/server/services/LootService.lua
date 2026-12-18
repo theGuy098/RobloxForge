@@ -9,6 +9,8 @@ local Bestiary = require(Shared.data.Bestiary)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
+local ServerConfig = require(Shared.data.ServerConfig)
+local LootTuningGate = require(Shared.logic.LootTuningGate)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
@@ -28,6 +30,13 @@ end
 
 local function rng(): number
 	return random:NextNumber()
+end
+
+-- Lit le drapeau au moment du tirage (et non au chargement) : une désactivation prend effet sans relancer
+-- le serveur. La lecture est protégée : si la configuration est illisible, la correction reste coupée.
+local function lootTuningEnabled(): boolean
+	local ok, enabled = pcall(LootTuningGate.isEnabled, (ServerConfig :: any).features)
+	return ok and enabled
 end
 
 -- Applique une récompense (ecus, materials, equipment) et renvoie ce qui a réellement été donné.
@@ -169,6 +178,7 @@ function LootService.monsterDrop(
 	level: number
 ): { [string]: any }?
 	local tier = math.clamp(math.ceil(level / 25), 1, 8)
+	local tuned = lootTuningEnabled()
 	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
 	if rng() < 0.45 then
 		local pool = {}
@@ -180,7 +190,8 @@ function LootService.monsterDrop(
 		end
 		if #pool > 0 then
 			local pick = pool[random:NextInteger(1, #pool)]
-			table.insert(reward.materials, { id = pick.id, count = random:NextInteger(1, 2) })
+			local count = LootTuningGate.monsterCount(tuned, random:NextInteger(1, 2), level)
+			table.insert(reward.materials, { id = pick.id, count = count })
 		end
 	end
 	if rng() < 0.05 and #essences > 0 then
@@ -191,10 +202,11 @@ function LootService.monsterDrop(
 			end
 		end
 		if #pool > 0 then
-			table.insert(
-				reward.materials,
-				{ id = pool[random:NextInteger(1, #pool)].id, count = 1 }
-			)
+			-- Essence : quantité 1 de base, multipliée seulement si la correction est active.
+			table.insert(reward.materials, {
+				id = pool[random:NextInteger(1, #pool)].id,
+				count = LootTuningGate.monsterCount(tuned, 1, level),
+			})
 		end
 	end
 	if #reward.materials == 0 then

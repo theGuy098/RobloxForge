@@ -25,7 +25,7 @@ actuelle, mais ils doivent être corrigés avant toute activation.
 
 ## 2. Constats CRITIQUES
 
-### C1. XP de dialogue répétable sans limite (farm)
+### C1. XP de dialogue répétable sans limite (farm) — CORRIGÉ (W15_T1)
 
 - `src/server/services/DialogueService.lua:127-153` (`onOpen`) : chaque `DialogueOpen` relance l'arbre avec
   `DialogueFlow.open`, puis applique `result.effects` (l.149-151).
@@ -45,7 +45,7 @@ activer le drapeau `dialogue` avant cette correction.
 
 ## 3. Constats MOYENS
 
-### M1. Consommables de quête jamais accordés (récompense perdue)
+### M1. Consommables de quête jamais accordés (récompense perdue) — CORRIGÉ (W15_T1)
 
 - `src/server/services/QuestService.lua:76-82` (`grantReward`) : les consommables ne font que
   `AuditLog.record("reward_pending", ...)`. La quête est pourtant marquée terminée (`commit`, l.125).
@@ -55,7 +55,7 @@ activer le drapeau `dialogue` avant cette correction.
 Correctif : stocker les récompenses en attente dans le profil (`data.pendingRewards`) et les rejouer à
 l'arrivée d'une API d'attribution, ou ne pas proposer les quêtes à consommables tant que l'attribution n'existe pas.
 
-### M2. Boucle de contrôle du tutoriel sans protection d'erreur
+### M2. Boucle de contrôle du tutoriel sans protection d'erreur — CORRIGÉ (W15_T1)
 
 - `src/server/services/QuestService.lua:189-202` (`heartbeat`) : `while true` sans `pcall`, lancée par
   `task.spawn(heartbeat)` (l.223). Une erreur dans `TutorialService.peek`, `plan:status()` ou `pushState` pour
@@ -64,7 +64,7 @@ l'arrivée d'une API d'attribution, ou ne pas proposer les quêtes à consommabl
 Correctif : envelopper le corps de la boucle (ou le traitement de chaque joueur) dans `pcall`, journaliser
 l'erreur avec `AuditLog.record` et continuer la boucle.
 
-### M3. Cinématique marquée « vue » sans lecture préalable
+### M3. Cinématique marquée « vue » sans lecture préalable — CORRIGÉ (W15_T1)
 
 - `src/server/services/CinematicService.lua:62-72` : `CinematicSeen` accepte tout identifiant livré
   (validateur `oneOf(knownIds)` dans `src/shared/data/remotes/Cinematics.lua`) et l'inscrit dans
@@ -77,7 +77,7 @@ l'erreur avec `AuditLog.record` et continuer la boucle.
 Correctif : `CinematicService.play` enregistre `pendingPlay[userId][id] = now` ; `CinematicSeen` n'accepte
 l'identifiant que s'il est en attente, puis le retire.
 
-### M4. Position client utilisée pour les portées
+### M4. Position client utilisée pour les portées — NON CORRIGÉ (W15_T1, dépend d'AntiCheatService)
 
 - `src/server/services/ChatService.lua:46-65` (portée « local »), `src/server/services/DialogueService.lua:43-54`
   (`playerPoint`), `src/server/services/BossPhaseService.lua:59-77` (`playersNear`) : toutes les distances
@@ -89,7 +89,7 @@ l'identifiant que s'il est en attente, puis le retire.
 Correctif : brancher `AntiCheatService` avant d'activer `dialogue` et `social` ; pour le dialogue, borner la
 distance par une vérification de cohérence (dernière position serveur connue) en plus de la portée.
 
-### M5. Annulation du profil après une sauvegarde non confirmée (à valider)
+### M5. Annulation du profil après une sauvegarde non confirmée (à valider) — NON CORRIGÉ (W15_T1, hors périmètre)
 
 - `src/server/init.server.lua` (`PurchaseService.start`, `save`) : si `DataService.flush` ne confirme pas
   (l.119-121), `data.monetisation` est remis à son ancienne valeur (l.123) et le reçu reçoit `NotProcessedYet`.
@@ -101,7 +101,7 @@ distance par une vérification de cohérence (dernière position serveur connue)
 Correctif : ne pas annuler `data.monetisation` ; marquer le reçu « en attente de confirmation » et, au rejeu,
 relire l'état confirmé du magasin avant toute décision. À valider avec la documentation ProfileStore et en Studio.
 
-### M6. Remotes de montures déclarés nulle part (handlers orphelins)
+### M6. Remotes de montures déclarés nulle part (handlers orphelins) — CORRIGÉ en amont (branchement déjà présent, vérifié par test)
 
 - `src/shared/data/RemoteDefinitionsExtra.lua` (l.15-22, liste `builders`) ne contient pas `./remotes/Mounts`. Les remotes
   `MountSummon`, `MountDismiss`, `GliderToggle` et `MountChanged` de `src/shared/data/remotes/Mounts.lua`
@@ -118,7 +118,7 @@ ajouter `require("./remotes/Mounts") :: any,` après la ligne 21 (`require("./re
 
 ## 4. Constats FAIBLES
 
-- **F1. Erreurs d'envoi avalées** : `src/server/services/BossPhaseService.lua:230` et `:251`,
+- **F1. Erreurs d'envoi avalées** — CORRIGÉ (W15_T1) : `src/server/services/BossPhaseService.lua:230` et `:251`,
   `pcall(RemoteService.push, ...)` sans journal. Correctif : `local ok, err = pcall(...)` puis `warn` si `not ok`.
 - **F2. Cache de propriété des passes jamais purgé** : `src/server/services/PurchaseService.lua:50`, `:116`,
   `:133`. Les clés `userId:passId` restent après le départ du joueur. Correctif : purger à la déconnexion ou
@@ -126,7 +126,7 @@ ajouter `require("./remotes/Mounts") :: any,` après la ligne 21 (`require("./re
 - **F3. Rejeu d'un très vieux reçu** : `src/shared/logic/Receipt.lua` (l.7) ne retient que les 200 derniers
   `PurchaseId`. Un reçu non acquitté, rejoué après 200 achats ultérieurs, serait accordé une seconde fois. Rare
   (Roblox rejoue dans l'ordre), mais à traiter avant l'activation de `monetisation`.
-- **F4. Balayage des dialogues sans protection** : `src/server/services/DialogueService.lua:190-195`. Une erreur
+- **F4. Balayage des dialogues sans protection** — CORRIGÉ (W15_T1) : `src/server/services/DialogueService.lua:190-195`. Une erreur
   arrête le balayage, les sessions expirées ne sont plus retirées (`choose` les refuse déjà). Correctif : `pcall`
   dans la boucle.
 - **F5. Journal saturé par QuestTrack** : `src/server/services/QuestService.lua:159-163`. Un identifiant de quête
@@ -140,6 +140,24 @@ ajouter `require("./remotes/Mounts") :: any,` après la ligne 21 (`require("./re
 - **F8. Coût réseau du chat** : `src/server/services/ChatService.lua:137-147`. Chaque message fait un
   `GetChatForUserAsync` par destinataire, en plus du `FilterStringAsync`. Cadence limitée à 6 messages puis 1 par
   seconde, mais le coût croît avec le nombre de joueurs. À mesurer en Studio avant d'activer `social`.
+
+## 4 bis. Corrections W15_T1
+
+Tableau constat -> correction -> test (les tests sont dans les suites citées, toutes passent).
+
+| Constat | Correction | Test de non-régression |
+|---|---|---|
+| C1 | `DialogueFlow.claimRewards` : chaque effet de gain (`giveXp`, `giveItem`, `reputation`) ne s'applique qu'une fois par joueur, mémorisé par identité de l'effet déclaré dans l'arbre. `DialogueService` applique ce filtre à l'ouverture et au choix, purge à la déconnexion (`DialogueFlow.forget`). Limite : mémoire du serveur, perdue à une reconnexion, tant que le profil n'a pas de champ dédié (`docs/profil_joueur.md` ne le prévoit pas). Le drapeau `dialogue` doit rester coupé jusqu'à cette persistance. | `tests/DialogueFlow.spec.lua` : « récompenses de dialogue accordées une seule fois » (8 tests, dont une conversation rejouée trois fois) |
+| M1 | `RewardFlow.creditConsumables` : les consommables d'une quête entrent dans `data.consumables` (champ existant du profil, sauvegardé avec le reste). Seuls les identifiants de `ConsumableData` sont acceptés ; les refus sont journalisés (`reward_consumable_refused`) sans bloquer le reste de la récompense. | `tests/RewardFlow.spec.lua` : « consommables accordés par une quête » (7 tests) |
+| M2 | `QuestFlow.forEachIsolated` : le contrôle du tutoriel est fait joueur par joueur sous `pcall` ; une erreur est journalisée (`heartbeat_failed`) sans arrêter les autres. | `tests/QuestFlow.spec.lua` : « isolation des erreurs par élément » (4 tests) |
+| M3 | `CinematicFlow.markPending` / `consumePending` : `CinematicService.play` enregistre la lecture envoyée ; `CinematicSeen` n'est accepté que pour une lecture en attente, puis la retire. Table purgée à la déconnexion. | `tests/CinematicFlow.spec.lua` : « lecture envoyée avant la fin signalée » (5 tests) |
+| M4 | Non corrigé ici : les portées partent de `HumanoidRootPart`. Correction réelle = brancher `AntiCheatService` (hors périmètre W15_T1). | Aucun |
+| M5 | Non corrigé ici : la correction se situe dans `src/server/init.server.lua` (annulation de `data.monetisation` après flush non confirmé) et `PurchaseService`, hors périmètre. Décision à prendre après lecture de ProfileStore. | Aucun |
+| M6 | Déjà branché dans `RemoteDefinitionsExtra.lua` (`./remotes/Mounts` et `./remotes/House`) : le constat décrit un état antérieur. Test de garde ajouté. | `tests/RemotesAudit.spec.lua` : « déclare les remotes des montures et de la maison » |
+| F1 | `pcall` des envois de `BossPhaseService` remplacé par une vérification et un `warn`. | Pas de test pur (service Roblox). |
+| F4 | Balayage des dialogues sous `pcall`, erreur journalisée (`dialogue_sweep_failed`). | Pas de test pur (service Roblox). |
+
+Non traités dans W15_T1 : F2, F3, F7 (`PurchaseService`, `Receipt`, `DataService` hors périmètre) ; F5 (`QuestService`, journal saturé : non traité) et F6 (`Social.lua`, hors périmètre) ; F8 (à mesurer en Studio).
 
 ## 5. Vérifications par service (points OK)
 

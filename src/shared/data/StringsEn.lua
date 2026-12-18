@@ -517,6 +517,34 @@ local StringsEn: { [string]: string } = {
 	ui_reglages_qualite_moyen = "Medium",
 	ui_reglages_qualite_haut = "High",
 	ui_reglages_langue = "Language",
+	-- What's new (patch notes): window shown at login after an update.
+	ui_notes_titre = "What's new",
+	ui_notes_compris = "Got it",
+	ui_notes_masquees = "Older versions not shown: %d",
+	-- Tutorial hint banner: title, buttons, then one text per step (key ui_tuto_etape_<id>).
+	ui_tuto_titre = "Hint",
+	ui_tuto_fermer = "Close",
+	ui_tuto_passer = "Skip step",
+	ui_tuto_etape_deplacement = "The thumbstick, or the arrow keys on PC, move your character.",
+	ui_tuto_etape_camera = "The camera follows the mouse, or a finger swipe away from the buttons.",
+	ui_tuto_etape_attaque = "Get close to a creature, then strike it.",
+	ui_tuto_etape_esquive = "Dodge while the creature raises its attack: the right moment is brief.",
+	ui_tuto_etape_competence = "Skills are used with R and F on PC.",
+	ui_tuto_etape_recolte = "Stay near the resource and hold the action for about a second.",
+	ui_tuto_etape_butin = "Loot is found in chests and after bosses; move close to pick it up.",
+	ui_tuto_etape_inventaire = "On PC, the I key opens the inventory; on mobile, use the on-screen menu.",
+	ui_tuto_etape_equiper = "An equipped item improves your stats: open it, then choose Equip.",
+	ui_tuto_etape_pnj = "The blacksmith Dagur stands near the forge post, by the harbour.",
+	ui_tuto_etape_artisanat = "Two raw iron pieces make an ingot; the Forge is at the blacksmith's.",
+	ui_tuto_etape_potion = "Potions are in the inventory; a healing potion restores health points.",
+	ui_tuto_etape_carte = "The map shows towns and relays; it is in the interface.",
+	ui_tuto_etape_ville = "Follow the road leading north from the harbour; the city appears at the end of the path.",
+	-- World events: arguments in the order given by docs/evenements_integration.md.
+	ui_evenement_prealerte = "World boss in %d min: %s",
+	ui_evenement_alerte = "World boss in less than a minute: %s",
+	ui_evenement_apparition = "World boss: %s is here, %d min left",
+	ui_evenement_mort = "World boss: %s was defeated",
+	ui_evenement_saison = "Event in progress: %s",
 }
 
 return StringsEn

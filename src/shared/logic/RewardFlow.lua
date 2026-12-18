@@ -134,4 +134,35 @@ function RewardFlow.reputationGain(
 	}
 end
 
+-- Plafond d'un stock de consommables : la même borne que le profil (DataSchema.LIMITS.counter), pour qu'une
+-- récompense ne puisse jamais faire dépasser au profil une valeur qu'il refuserait à la validation.
+RewardFlow.MAX_STOCK = 1000000000
+
+-- Ajoute les consommables d'une récompense à un stock. Renvoie un NOUVEAU stock (l'entrée n'est pas modifiée)
+-- et la liste des identifiants refusés : inconnus, ou quantité qui n'est pas un entier entre 1 et MAX_STOCK.
+-- Un stock absent se lit comme vide. Un refus n'efface rien : le reste de la récompense est tout de même accordé.
+function RewardFlow.creditConsumables(
+	stock: { [string]: number }?,
+	grants: { [string]: number },
+	known: { [string]: boolean }
+): ({ [string]: number }, { string })
+	-- Copie superficielle : les valeurs sont des nombres, le stock reçu reste donc intact.
+	local result: { [string]: number } = table.clone(stock or {})
+	local refused: { string } = {}
+	for id, count in grants do
+		-- NaN ne vaut pas lui-même : le test `count == count` l'écarte avec l'infini et les fractions.
+		local valid = type(count) == "number"
+			and count == count
+			and count >= 1
+			and count <= RewardFlow.MAX_STOCK
+			and math.floor(count) == count
+		if known[id] ~= true or not valid then
+			table.insert(refused, id)
+		else
+			result[id] = math.min((result[id] or 0) + count, RewardFlow.MAX_STOCK)
+		end
+	end
+	return result, refused
+end
+
 return RewardFlow

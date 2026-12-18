@@ -9,7 +9,7 @@ Le drapeau `ServerConfig.features.dialogue` reste à `false`.
 | Fichier | Rôle |
 | --- | --- |
 | `src/shared/logic/DialogueFlow.lua` | Sessions par joueur : ouverture, choix, expiration, distance, nettoyage. Pur. |
-| `tests/DialogueFlow.spec.lua` | 26 tests (choix invalide, hors de portée, nœud final, boucle, conversations concurrentes, état expiré). |
+| `tests/DialogueFlow.spec.lua` | 41 tests (choix invalide, hors de portée, nœud final, boucle, conversations concurrentes, état expiré). |
 | `src/shared/data/remotes/Dialogue.lua` | Trois remotes : `DialogueOpen`, `DialogueChoose`, `DialogueNode`. |
 | `src/server/services/DialogueService.lua` | Remotes serveur, contrôle de distance, effets, nettoyage à la déconnexion. |
 | `src/client/controllers/DialogueController.lua` | Réception du nœud, `open`, `choose`, `getNode`, `onNode`, `forget`. |
@@ -60,6 +60,15 @@ Branchements à faire pour les autres effets, à ajouter dans `applyEffects` de 
 - `reputation` : `Reputation.gain` ou `Reputation.loss` (signatures dans `shared/logic/Reputation.lua`).
 - `startQuest` : `MainQuest`, via `QuestService`.
 - `openShop` : côté client, à l'ouverture de la boutique du PNJ.
+
+Les récompenses déjà données (`giveXp`, `giveItem`, `reputation`) sont inscrites dans le profil, champ
+`dialogueRewarded` (profil v9, voir `docs/profil_joueur.md`). Une reconnexion ne peut donc pas les redonner.
+Le serveur ne garde plus aucune mémoire de récompense par joueur. Si le profil n'est pas chargé, la récompense
+est refusée (rien n'est donné ni inscrit).
+
+Point à traiter avant d'activer le drapeau : `giveItem` et `reputation` sont inscrits comme accordés dès le
+passage, alors que `applyEffects` ne les applique pas encore (ils sont seulement journalisés). Une fois inscrit,
+un tel gain ne sera plus jamais redonné. Il faut donc brancher ces deux effets avant d'activer le drapeau.
 
 ## 5. Contexte des conditions
 

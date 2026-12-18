@@ -13,6 +13,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local QuestFlow = require(Shared.logic.QuestFlow)
 local QuestJournal = require(Shared.logic.QuestJournal)
+local RewardFlow = require(Shared.logic.RewardFlow)
+local ConsumableData = require(Shared.data.ConsumableData)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
@@ -53,9 +55,15 @@ local function commit(data: DataService.PlayerData, progress: any)
 	data.mainQuest = QuestFlow.mainToSaved(progress.mainQuest)
 end
 
--- Applique une récompense. Les écus et l'XP passent par la progression ; les matériaux par la forge.
--- Les consommables n'ont pas encore d'API d'attribution : ils sont journalisés, jamais perdus en silence.
-local function grantReward(player: Player, reward: any)
+-- Identifiants de consommables livrés : seuls ceux-ci peuvent entrer dans le stock d'un joueur.
+local knownConsumables: { [string]: boolean } = {}
+for _, consumable in ConsumableData.consumables do
+	knownConsumables[consumable.id] = true
+end
+
+-- Applique une récompense. Les écus et l'XP passent par la progression ; les matériaux par la forge ; les
+-- consommables entrent dans le stock du profil (`data.consumables`), sauvegardé avec le reste (correctif M1).
+local function grantReward(player: Player, data: DataService.PlayerData, reward: any)
 	local ok, err = pcall(function()
 		if reward.xp > 0 or reward.ecus > 0 then
 			ProgressionService.grant(player, reward.xp, reward.ecus)
@@ -73,10 +81,13 @@ local function grantReward(player: Player, reward: any)
 	if not ok then
 		AuditLog.record("reward_failed", { userId = player.UserId, error = tostring(err) }, "warn")
 	end
-	for id, count in reward.consumables do
+	local stock, refused =
+		RewardFlow.creditConsumables(data.consumables, reward.consumables, knownConsumables)
+	data.consumables = stock
+	for _, id in refused do
 		AuditLog.record(
-			"reward_pending",
-			{ userId = player.UserId, consumable = id, count = count },
+			"reward_consumable_refused",
+			{ userId = player.UserId, consumable = id },
 			"warn"
 		)
 	end
@@ -123,7 +134,7 @@ function QuestService.notify(player: Player, eventName: string, payload: any): b
 		return false
 	end
 	commit(data, outcome.progress)
-	grantReward(player, outcome.reward)
+	grantReward(player, data, outcome.reward)
 	pushState(player, data, outcome.messages)
 	return true
 end
@@ -186,19 +197,24 @@ local function announce(player: Player)
 end
 
 -- Relance le contrôle des délais : un palier qui change (indice, bouton « passer ») est poussé.
+-- Un joueur dont le contrôle échoue est journalisé, sans arrêter celui des autres (correctif M2).
+local function checkPlayer(player: Player)
+	local plan = TutorialService.peek(player)
+	local data = DataService.get(player)
+	if plan ~= nil and data ~= nil then
+		local stage = plan:status().stage
+		if stage ~= lastStage[player] then
+			pushState(player, data, {})
+		end
+	end
+end
+
 local function heartbeat()
 	while true do
 		task.wait(HEARTBEAT_SECONDS)
-		for _, player in Players:GetPlayers() do
-			local plan = TutorialService.peek(player)
-			local data = DataService.get(player)
-			if plan ~= nil and data ~= nil then
-				local stage = plan:status().stage
-				if stage ~= lastStage[player] then
-					pushState(player, data, {})
-				end
-			end
-		end
+		QuestFlow.forEachIsolated(Players:GetPlayers(), checkPlayer, function(player, message)
+			AuditLog.record("heartbeat_failed", { userId = player.UserId, error = message }, "warn")
+		end)
 	end
 end
 

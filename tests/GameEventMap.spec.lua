@@ -192,4 +192,107 @@ return function()
 			expect(first.stats[2].key).to.equal(second.stats[2].key)
 		end)
 	end)
+
+	describe("GameEventMap.worldBossKill (fait « kill », boss mondial)", function()
+		local ANNOUNCED = { "vieux_crabe_roi", "meunier_fendu", "cerf_blanc_des_brumes" }
+
+		it("ne fait rien quand le drapeau worldEvents est coupé", function()
+			local bossId, reason =
+				GameEventMap.worldBossKill({ target = "vieux_crabe_roi" }, ANNOUNCED, false, true)
+			expect(bossId).to.never.be.ok()
+			expect(reason).to.equal("disabled")
+		end)
+
+		it("le drapeau coupé l'emporte même sur une charge invalide", function()
+			local _, reason = GameEventMap.worldBossKill(42, ANNOUNCED, false, true)
+			expect(reason).to.equal("disabled")
+		end)
+
+		it("ne fait rien si WorldEventService est absent, même drapeau activé", function()
+			local bossId, reason =
+				GameEventMap.worldBossKill({ target = "vieux_crabe_roi" }, ANNOUNCED, true, false)
+			expect(bossId).to.never.be.ok()
+			expect(reason).to.equal("no_service")
+		end)
+
+		it("un monstre ordinaire, sans charge, ne compte pas pour un boss", function()
+			local bossId, reason = GameEventMap.worldBossKill(nil, ANNOUNCED, true, true)
+			expect(bossId).to.never.be.ok()
+			expect(reason).to.equal("no_boss")
+		end)
+
+		it("une charge sans identifiant de boss ne compte pas pour un boss", function()
+			local bossId, reason = GameEventMap.worldBossKill({}, ANNOUNCED, true, true)
+			expect(bossId).to.never.be.ok()
+			expect(reason).to.equal("no_boss")
+		end)
+
+		it("refuse une charge qui n'est pas une table", function()
+			local bossId, reason =
+				GameEventMap.worldBossKill("vieux_crabe_roi", ANNOUNCED, true, true)
+			expect(bossId).to.never.be.ok()
+			expect(reason).to.equal("invalid_payload")
+		end)
+
+		it("refuse un identifiant vide, trop long ou qui n'est pas un texte", function()
+			for _, target in { "", string.rep("a", 65), 12, true } do
+				local bossId, reason =
+					GameEventMap.worldBossKill({ target = target }, ANNOUNCED, true, true)
+				expect(bossId).to.never.be.ok()
+				expect(reason).to.equal("invalid_payload")
+			end
+		end)
+
+		it("ignore un identifiant valide qui n'est pas un boss annoncé", function()
+			local bossId, reason =
+				GameEventMap.worldBossKill({ target = "boss_inconnu" }, ANNOUNCED, true, true)
+			expect(bossId).to.never.be.ok()
+			expect(reason).to.equal("not_announced")
+		end)
+
+		it("ignore tout boss quand la liste des boss annoncés est vide", function()
+			local bossId, reason = GameEventMap.worldBossKill(
+				{ target = "vieux_crabe_roi" },
+				{},
+				true,
+				true
+			)
+			expect(bossId).to.never.be.ok()
+			expect(reason).to.equal("not_announced")
+		end)
+
+		it("renvoie l'identifiant d'un boss mondial annoncé, sans raison", function()
+			local bossId, reason =
+				GameEventMap.worldBossKill({ target = "meunier_fendu" }, ANNOUNCED, true, true)
+			expect(bossId).to.equal("meunier_fendu")
+			expect(reason).to.never.be.ok()
+		end)
+
+		it("accepte un identifiant de boss à la longueur maximale", function()
+			local longId = string.rep("b", 64)
+			local bossId = GameEventMap.worldBossKill({ target = longId }, { longId }, true, true)
+			expect(bossId).to.equal(longId)
+		end)
+
+		it(
+			"un double appel donne le même résultat, sans état gardé d'un appel à l'autre",
+			function()
+				local payload = { target = "cerf_blanc_des_brumes" }
+				local firstId, firstReason =
+					GameEventMap.worldBossKill(payload, ANNOUNCED, true, true)
+				local secondId, secondReason =
+					GameEventMap.worldBossKill(payload, ANNOUNCED, true, true)
+				expect(secondId).to.equal(firstId)
+				expect(secondReason).to.equal(firstReason)
+			end
+		)
+
+		it("ne modifie ni la charge ni la liste des boss annoncés", function()
+			local payload = { target = "vieux_crabe_roi" }
+			GameEventMap.worldBossKill(payload, ANNOUNCED, true, true)
+			expect(payload.target).to.equal("vieux_crabe_roi")
+			expect(#ANNOUNCED).to.equal(3)
+			expect(ANNOUNCED[1]).to.equal("vieux_crabe_roi")
+		end)
+	end)
 end

@@ -557,6 +557,7 @@ local function kill(monster: Monster, player: Player)
 	-- que pour le total, faute de connaître ici sa zone.
 	if monster.body.boss then
 		pcall(GameEvents.emit, player, "bossKilled", { target = monster.vfxId })
+		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
 		LootService.bossDrop(player, monster.vfxId, monster.level)
 	else
 		pcall(GameEvents.emit, player, "monsterKilled")

@@ -43,9 +43,26 @@ partagent pas les mêmes noms.
 | `CraftingService.lua` (`CraftRecipe`) | `itemCrafted` | `result.ok` ; cible = sortie de la recette (`output.id`, `output.count`) |
 | `ForgeService.lua` (`ForgeFree`) | `weaponForged` | `result.ok` et catégorie non armure (préfixe `armure_`) |
 | `NpcService.lua` (`onTalk`) | `npcConversation` | seulement à l'ouverture (une réplique rappelle `NpcTalk` ; le joueur déjà à l'écoute ne recompte pas) |
-| `WorldService.lua` (`kill`) | `bossKilled` si boss, sinon `monsterKilled` | après `ProgressionService.rewardKill` |
+| `WorldService.lua` (`kill`) | `bossKilled` si boss, sinon `monsterKilled` ; pour un boss, aussi `kill` (W16_T3) | après `ProgressionService.rewardKill` |
 
 Chaque appel est écrit `pcall(GameEvents.emit, player, ...)` et placé après que l'action a réussi.
+
+## 3 bis. Fait « kill » : boss mondial vers WorldEventService (W16_T3)
+
+`GameEvents.emit(player, "kill", { target = bossId })` n'est pas un fait de quête ni de succès : le hub le traite
+à part, avant `GameEventMap.plan`, et appelle `WorldEventService.recordKill(bossId, os.time())`. Ainsi la fenêtre du
+boss mondial (`docs/evenements_integration.md`) affiche « vaincu ».
+
+- Seul un identifiant présent dans le planning `WorldEventFlow.bosses` est enregistré. Un monstre ordinaire, une
+  charge absente ou mal formée, un boss inconnu : rien ne se passe, sans avertissement.
+- Ordre des refus (`GameEventMap.worldBossKill`) : `disabled` (drapeau `worldEvents` coupé, qui prime sur tout le
+  reste), `no_service` (service absent), `no_boss`, `invalid_payload`, `not_announced`.
+- Le service est résolu paresseusement (`script.Parent:FindFirstChild`, `pcall(require)`) seulement si le drapeau est
+  activé. L'appel est en `pcall`.
+- `WorldService.kill` émet `kill` juste après `bossKilled`, dans la branche boss uniquement (une ligne).
+- Drapeau `ServerConfig.features.worldEvents` : toujours `false`. Tant qu'il est coupé, aucun appel n'atteint le service.
+- `WorldEventService.recordKill` ignore un identifiant vide ou non textuel, et remplace un instant NaN ou infini par
+  l'horloge du service. Une seconde mort enregistrée écrase la première (même créneau : même affichage).
 
 ## 4. Non branché (à faire ou à décider)
 
@@ -59,7 +76,7 @@ Chaque appel est écrit `pcall(GameEvents.emit, player, ...)` et placé après q
 - **`GreyboxService`** : tue aussi des monstres, mais n'est pas démarré par `init.server.lua`. Non branché.
 - **`potionUsed`, `attacked`, `dodged`, `skillUsed`, `moved`, `itemEquipped`, `deliver`** : hors du périmètre
   de cette tâche (services non listés). `deliver` relève de `NpcService` (débit de l'inventaire) et reste à faire.
-- **Identifiant de boss** : `target` = `monster.vfxId`. Doit correspondre aux identifiants de `AchievementData`
+- **Identifiant de boss** : `target` = `monster.vfxId`. Le fait `kill` (§3 bis) suppose que `vfxId` vaut un identifiant de `WorldEventFlow.bosses` (`vieux_crabe_roi`, `meunier_fendu`, `cerf_blanc_des_brumes`) : à vérifier en données. Doit correspondre aux identifiants de `AchievementData`
   (`boss_killed:<id>`) et aux cibles de quête. À vérifier en données.
 - **Succès de niveau** : `level_reached` n'est pas alimenté (`Achievements.record` additionne, un niveau
   atteint ne s'additionne pas).

@@ -230,4 +230,102 @@ function DialogueFlow.sweep(sessions: Sessions, now: number): number
 	return removed
 end
 
+-- Effets qui donnent quelque chose au joueur : chacun ne s'applique qu'une fois par joueur (correctif C1).
+-- Les autres effets (drapeaux, quêtes, boutique) ne sont pas des gains et restent renvoyés à chaque passage.
+local REWARD_KINDS: { [string]: boolean } = { giveXp = true, giveItem = true, reputation = true }
+
+-- Identifiant stable de chaque effet de récompense d'un arbre, sous la forme « npcId/nodeId/emplacement » :
+-- « e<i> » pour le i-ème effet d'entrée du nœud, « c<k>.<i> » pour le i-ème effet de la réponse k.
+-- Ces identifiants sont écrits dans le profil (champ dialogueRewarded) : ils ne dépendent que des données de
+-- l'arbre, jamais de l'ordre des appels ni de la mémoire du serveur. Renvoie une table effet -> identifiant.
+local function rewardIds(tree: any): { [any]: string }
+	local ids: { [any]: string } = {}
+	if type(tree) ~= "table" or type(tree.nodes) ~= "table" then
+		return ids
+	end
+	local nodeIds: { string } = {}
+	for nodeId in tree.nodes do
+		if type(nodeId) == "string" then
+			table.insert(nodeIds, nodeId)
+		end
+	end
+	-- Ordre trié : si une même table d'effet figurait deux fois, son identifiant ne dépendrait pas de l'ordre
+	-- de parcours de la table (qui n'est pas garanti).
+	table.sort(nodeIds)
+	for _, nodeId in nodeIds do
+		local node = tree.nodes[nodeId]
+		if type(node) == "table" then
+			local base = tostring(tree.npcId) .. "/" .. nodeId .. "/"
+			for i, effect in node.onEnter or {} do
+				if type(effect) == "table" and ids[effect] == nil then
+					ids[effect] = base .. "e" .. tostring(i)
+				end
+			end
+			for k, choice in node.choices or {} do
+				for i, effect in (type(choice) == "table" and choice.effects or {}) do
+					if type(effect) == "table" and ids[effect] == nil then
+						ids[effect] = base .. "c" .. tostring(k) .. "." .. tostring(i)
+					end
+				end
+			end
+		end
+	end
+	return ids
+end
+
+-- Renvoie les effets à appliquer maintenant. Les récompenses déjà inscrites dans `rewarded` ne sont pas
+-- renvoyées ; les nouvelles y sont ajoutées, sur place : c'est la liste d'identifiants du profil, donc elle
+-- survit à une reconnexion. Règles :
+-- - un effet qui n'est pas une récompense est renvoyé à chaque passage ;
+-- - une récompense absente de l'arbre n'a pas d'identifiant : elle n'est jamais accordée, car sans trace elle
+--   pourrait l'être à chaque passage ;
+-- - profil non chargé (`rewarded` nil) : aucune récompense n'est accordée, les autres effets sont renvoyés.
+-- La liste d'effets reçue n'est pas modifiée.
+function DialogueFlow.claimRewards(rewarded: { string }?, tree: any, effects: { any }): { any }
+	local kept: { any } = {}
+	local ids = rewardIds(tree)
+	local known: { [string]: boolean } = {}
+	if rewarded ~= nil then
+		for _, id in rewarded do
+			known[id] = true
+		end
+	end
+	for _, effect in effects do
+		if type(effect) == "table" and REWARD_KINDS[effect.kind] == true then
+			local id = ids[effect]
+			if rewarded ~= nil and id ~= nil and known[id] ~= true then
+				known[id] = true
+				table.insert(rewarded, id)
+				table.insert(kept, effect)
+			end
+		else
+			table.insert(kept, effect)
+		end
+	end
+	return kept
+end
+
+-- Vrai si la liste d'effets contient au moins une récompense (gain) : sert à journaliser un refus.
+function DialogueFlow.hasReward(effects: { any }): boolean
+	for _, effect in effects do
+		if type(effect) == "table" and REWARD_KINDS[effect.kind] == true then
+			return true
+		end
+	end
+	return false
+end
+
+-- Identifiants de toutes les récompenses d'un arbre (une entrée par effet de gain, triés). Sert aux tests :
+-- chaque identifiant doit tenir dans une clé de profil (DataSchema.LIMITS.idLength).
+function DialogueFlow.rewardIdsOf(tree: any): { string }
+	local list: { string } = {}
+	for effect, id in rewardIds(tree) do
+		if REWARD_KINDS[effect.kind] == true then
+			table.insert(list, id)
+		end
+	end
+	table.sort(list)
+	return list
+end
+
 return DialogueFlow

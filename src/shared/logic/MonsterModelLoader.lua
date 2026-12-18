@@ -309,4 +309,89 @@ function MonsterModelLoader.validate(ids: { string }?): { problems: { string } }
 	return { problems = problemes }
 end
 
+-- Une demande de modèle : clé de cache, nombre de joueurs, genre (« zone » ou « fichier ») et référence
+-- (identifiant de zone, ou numéro d'asset du fichier découpé).
+export type Demande = {
+	cle: string,
+	joueurs: number,
+	genre: string,
+	ref: string | number,
+}
+
+-- Clé de cache d'un GLB de zone (« zone:rives »), ou nil si la zone n'a pas de GLB.
+function MonsterModelLoader.cleZone(zoneId: string): string?
+	if ZONES[zoneId] == nil then
+		return nil
+	end
+	return "zone:" .. zoneId
+end
+
+-- Clé de cache d'un fichier découpé de quadrupèdes (« fichier:77823517278881 »). Le format %.0f garde
+-- les chiffres exacts d'un numéro d'asset, sans notation scientifique.
+function MonsterModelLoader.cleFichier(assetId: number): string
+	return string.format("fichier:%.0f", assetId)
+end
+
+-- Demandes de modèles à partir de ce que font les joueurs :
+-- - activite.zones : zone -> nombre de joueurs qui s'y trouvent ;
+-- - activite.especes : identifiant de monstre -> nombre de joueurs qui s'en approchent.
+-- Un quadrupède demande le fichier découpé qui le contient, les autres demandent le GLB de leur zone.
+-- Les signalements d'une même clé s'additionnent. Un nombre non positif, une zone ou un monstre inconnu sont
+-- ignorés. Renvoie une liste triée par clé, pour que les journaux et les tests restent stables.
+function MonsterModelLoader.demandes(activite: {
+	zones: { [string]: number },
+	especes: { [string]: number },
+}): { Demande }
+	local totaux: { [string]: Demande } = {}
+
+	local function ajouter(cle: string, joueurs: number, genre: string, ref: string | number)
+		-- Un nombre non fini ou non positif ne compte pour rien : il ne doit jamais déclencher de chargement.
+		if type(joueurs) ~= "number" or not (joueurs > 0) or joueurs == math.huge then
+			return
+		end
+		local existante = totaux[cle]
+		if existante == nil then
+			totaux[cle] = { cle = cle, joueurs = joueurs, genre = genre, ref = ref }
+		else
+			existante.joueurs += joueurs
+		end
+	end
+
+	for zoneId, joueurs in activite.zones do
+		local cle = MonsterModelLoader.cleZone(zoneId)
+		if cle ~= nil then
+			ajouter(cle, joueurs, "zone", zoneId)
+		end
+	end
+
+	for monstreId, joueurs in activite.especes do
+		local quadrupede = MonsterModelLoader.quadrupedFor(monstreId)
+		if quadrupede ~= nil then
+			ajouter(
+				MonsterModelLoader.cleFichier(quadrupede.assetId),
+				joueurs,
+				"fichier",
+				quadrupede.assetId
+			)
+		else
+			local zoneId = MonsterModelLoader.zoneOf(monstreId)
+			if zoneId ~= nil then
+				local cle = MonsterModelLoader.cleZone(zoneId)
+				if cle ~= nil then
+					ajouter(cle, joueurs, "zone", zoneId)
+				end
+			end
+		end
+	end
+
+	local liste: { Demande } = {}
+	for _, demande in totaux do
+		table.insert(liste, demande)
+	end
+	table.sort(liste, function(a: Demande, b: Demande): boolean
+		return a.cle < b.cle
+	end)
+	return liste
+end
+
 return MonsterModelLoader

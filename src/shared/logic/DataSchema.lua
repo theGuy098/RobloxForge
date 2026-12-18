@@ -115,6 +115,9 @@ export type PlayerData = {
 	house: string,
 	-- Coffre personnel : quantité par objet (identifiant d'objet -> nombre, voir logic/HouseFlow).
 	storage: { [string]: number },
+	-- Champ de la version 9 : toujours présent après migration (voir `dialogueDefaults`).
+	-- Récompenses de dialogue déjà accordées : un identifiant par effet de gain (voir DialogueFlow.claimRewards).
+	dialogueRewarded: { string },
 }
 
 export type Schema = {
@@ -124,7 +127,7 @@ export type Schema = {
 	validate: (data: any) -> (boolean, string?),
 }
 
-local CURRENT_VERSION = 8
+local CURRENT_VERSION = 9
 
 local DataSchema = {}
 
@@ -168,6 +171,9 @@ DataSchema.LIMITS = {
 	-- Objets rangés au coffre : au plus autant d'entrées qu'il y a d'emplacements dans le plus grand coffre
 	-- (HouseData.tiers, 200 emplacements). Un objet occupe au moins un emplacement, donc la borne est exacte.
 	storageEntries = 200,
+	-- Identifiants de récompenses de dialogue déjà accordées (DialogueFlow.claimRewards). Le contenu actuel
+	-- en compte bien moins : au-delà, le profil est corrompu. Chaque identifiant tient dans idLength.
+	dialogueRewards = 500,
 }
 
 -- Contenu des champs de la version 7 pour un joueur neuf. Une seule source : `default` et la migration 7
@@ -234,6 +240,17 @@ end
 
 -- Exposé pour les tests et DataHealth.
 DataSchema.houseDefaults = houseDefaults
+
+-- Contenu du champ de la version 9 pour un joueur neuf : aucune récompense de dialogue accordée. Source unique
+-- pour `default` et la migration 9, comme pour les versions précédentes.
+local function dialogueDefaults(): { [string]: any }
+	return {
+		dialogueRewarded = {},
+	}
+end
+
+-- Exposé pour les tests et DataHealth.
+DataSchema.dialogueDefaults = dialogueDefaults
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -416,6 +433,24 @@ local function isStorage(value: any): boolean
 	return isMapOf(value, DataSchema.LIMITS.storageEntries, isCounter)
 end
 
+-- Récompenses de dialogue : liste séquentielle (pas de trou, pas de clé autre qu'un indice) d'identifiants
+-- textuels, bornée. Un doublon est toléré ici : DataHealth le retire avant la validation.
+local function isDialogueRewarded(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local list = value :: { any }
+	if countEntries(list) ~= #list or #list > DataSchema.LIMITS.dialogueRewards then
+		return false
+	end
+	for _, id in list do
+		if not isId(id) then
+			return false
+		end
+	end
+	return true
+end
+
 -- Liste des succès : une table séquentielle (pas de trou, pas de clé autre qu'un indice) de compteurs.
 local function isAchievements(value: any): boolean
 	if type(value) ~= "table" then
@@ -529,6 +564,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		for key, value in houseDefaults() do
 			profile[key] = value
 		end
+		for key, value in dialogueDefaults() do
+			profile[key] = value
+		end
 		return profile :: PlayerData
 	end
 
@@ -626,6 +664,18 @@ function DataSchema.new(defaults: Defaults): Schema
 			local upgraded = data :: { [string]: any }
 			upgraded.schemaVersion = 8
 			for key, value in houseDefaults() do
+				if upgraded[key] == nil then
+					upgraded[key] = value
+				end
+			end
+			return upgraded
+		end,
+		-- Version 9 : récompenses de dialogue déjà accordées, persistées (plus de mémoire RAM du serveur).
+		-- Même règle : seul le champ absent reçoit sa valeur par défaut, rien d'existant n'est modifié.
+		[9] = function(data: any, _now: number): any
+			local upgraded = data :: { [string]: any }
+			upgraded.schemaVersion = 9
+			for key, value in dialogueDefaults() do
 				if upgraded[key] == nil then
 					upgraded[key] = value
 				end
@@ -936,6 +986,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if not isStorage(d.storage) then
 			return false, "invalid storage"
+		end
+		if not isDialogueRewarded(d.dialogueRewarded) then
+			return false, "invalid dialogueRewarded"
 		end
 		return true, nil
 	end

@@ -70,6 +70,24 @@ function CinematicFlow.markSeenText(seenText: any, id: any): string?
 	return text
 end
 
+-- Enregistre une lecture envoyée au joueur, en attente de sa fin signalée. Un identifiant inconnu n'est pas mis
+-- en attente : il n'a jamais de lecture à terminer. `pending` est la table propre à ce joueur.
+function CinematicFlow.markPending(pending: { [any]: boolean }, id: any)
+	if CinematicFlow.isKnown(id) then
+		pending[id] = true
+	end
+end
+
+-- Consomme la lecture en attente de `id` : vrai si elle existait, et elle est alors retirée. Une fin ne compte
+-- donc qu'une fois, et seulement si le serveur a effectivement envoyé la lecture.
+function CinematicFlow.consumePending(pending: { [any]: boolean }?, id: any): boolean
+	if pending == nil or type(id) ~= "string" or pending[id] ~= true then
+		return false
+	end
+	pending[id] = nil
+	return true
+end
+
 -- Vrai si le joueur peut passer la cinématique (bouton, Espace, Entrée). Un identifiant inconnu
 -- ne se passe pas : il n'a pas de lecture à interrompre.
 function CinematicFlow.skipAllowed(id: any): boolean

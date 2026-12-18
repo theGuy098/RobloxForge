@@ -382,4 +382,200 @@ return function()
 			expect(first.view.options[1].text).to.equal(second.view.options[1].text)
 		end)
 	end)
+
+	-- Correctif W15 (C1) et profil v9 : une récompense de dialogue ne s'accorde qu'une fois par joueur. L'état est
+	-- la liste d'identifiants `rewarded` du profil (champ dialogueRewarded) : elle survit à une reconnexion.
+	describe("récompenses de dialogue accordées une seule fois", function()
+		-- Arbre à une réponse qui donne `amount` d'XP. Renvoie l'arbre et la table d'effet qu'il contient : c'est
+		-- cette table, et non une copie, qui désigne la récompense.
+		local function xpTree(npcId: string, amount: number)
+			local effect = { kind = "giveXp", amount = amount }
+			local tree = {
+				npcId = npcId,
+				start = "a",
+				nodes = {
+					a = {
+						id = "a",
+						speaker = "PNJ",
+						text = "Bonjour",
+						choices = { { text = "Merci", effects = { effect } } },
+					},
+				},
+			}
+			return tree, effect
+		end
+
+		-- Joue une conversation complète (ouverture, puis réponse 1) et renvoie le nombre de récompenses appliquées.
+		local function playThrough(tree: any, rewarded: { string }?): number
+			local sessions = {}
+			DialogueFlow.open(sessions, 1, tree, request())
+			local result = DialogueFlow.choose(sessions, 1, 1, request())
+			return #DialogueFlow.claimRewards(rewarded, tree, result.effects)
+		end
+
+		it("n'accorde une récompense d'XP qu'à la première demande", function()
+			local tree, effect = xpTree("test_xp_unique", 20)
+			local rewarded = {}
+			expect(#DialogueFlow.claimRewards(rewarded, tree, { effect })).to.equal(1)
+			expect(#DialogueFlow.claimRewards(rewarded, tree, { effect })).to.equal(0)
+		end)
+
+		it("inscrit l'identifiant de la récompense dans la liste du profil", function()
+			local tree, effect = xpTree("test_xp_inscrit", 20)
+			local rewarded = {}
+			DialogueFlow.claimRewards(rewarded, tree, { effect })
+			expect(#rewarded).to.equal(1)
+			expect(rewarded[1]).to.equal("test_xp_inscrit/a/c1.1")
+		end)
+
+		it(
+			"garde une récompense distincte pour chaque emplacement, même de même montant",
+			function()
+				local tree = {
+					npcId = "test_deux_gains",
+					start = "a",
+					nodes = {
+						a = {
+							id = "a",
+							speaker = "PNJ",
+							text = "Bonjour",
+							choices = {
+								{ text = "Un", effects = { { kind = "giveXp", amount = 20 } } },
+								{ text = "Deux", effects = { { kind = "giveXp", amount = 20 } } },
+							},
+						},
+					},
+				}
+				local rewarded = {}
+				local effects =
+					{ tree.nodes.a.choices[1].effects[1], tree.nodes.a.choices[2].effects[1] }
+				expect(#DialogueFlow.claimRewards(rewarded, tree, effects)).to.equal(2)
+				expect(#rewarded).to.equal(2)
+			end
+		)
+
+		it("laisse passer les effets qui ne sont pas des récompenses à chaque fois", function()
+			local tree = {
+				npcId = "test_drapeau",
+				start = "a",
+				nodes = {
+					a = {
+						id = "a",
+						speaker = "PNJ",
+						text = "Bonjour",
+						choices = {
+							{ text = "Ok", effects = { { kind = "setFlag", flag = "vu" } } },
+						},
+					},
+				},
+			}
+			local rewarded = {}
+			local flag = tree.nodes.a.choices[1].effects[1]
+			expect(#DialogueFlow.claimRewards(rewarded, tree, { flag })).to.equal(1)
+			expect(#DialogueFlow.claimRewards(rewarded, tree, { flag })).to.equal(1)
+			expect(#rewarded).to.equal(0)
+		end)
+
+		it("ne modifie pas la liste d'effets reçue", function()
+			local tree, effect = xpTree("test_liste", 20)
+			local effects = { effect }
+			DialogueFlow.claimRewards({}, tree, effects)
+			expect(#effects).to.equal(1)
+		end)
+
+		it("une liste vide ne donne rien et ne marque rien", function()
+			local tree = xpTree("test_vide", 20)
+			local rewarded = {}
+			expect(#DialogueFlow.claimRewards(rewarded, tree, {})).to.equal(0)
+			expect(#rewarded).to.equal(0)
+		end)
+
+		it(
+			"refuse les récompenses quand le profil n'est pas chargé, mais garde les autres effets",
+			function()
+				local tree, effect = xpTree("test_hors_profil", 20)
+				local flag = { kind = "setFlag", flag = "vu" }
+				local kept = DialogueFlow.claimRewards(nil, tree, { effect, flag })
+				expect(#kept).to.equal(1)
+				expect(kept[1]).to.equal(flag)
+			end
+		)
+
+		it("n'accorde jamais une récompense absente de l'arbre, faute d'identifiant", function()
+			local tree = xpTree("test_absente", 20)
+			local rewarded = {}
+			local stranger = { kind = "giveXp", amount = 20 }
+			expect(#DialogueFlow.claimRewards(rewarded, tree, { stranger })).to.equal(0)
+			expect(#rewarded).to.equal(0)
+		end)
+
+		it("ne donne rien pour un arbre absent", function()
+			local _, effect = xpTree("test_arbre_absent", 20)
+			local rewarded = {}
+			expect(#DialogueFlow.claimRewards(rewarded, nil, { effect })).to.equal(0)
+		end)
+
+		it(
+			"suit chaque conversation par sa liste : un autre joueur garde sa propre liste",
+			function()
+				local tree, effect = xpTree("test_joueurs", 20)
+				local first, second = {}, {}
+				expect(#DialogueFlow.claimRewards(first, tree, { effect })).to.equal(1)
+				expect(#DialogueFlow.claimRewards(second, tree, { effect })).to.equal(1)
+			end
+		)
+
+		it("une conversation rejouée n'accorde pas deux fois la même réponse", function()
+			local tree = xpTree("test_rejeu", 15)
+			local rewarded = {}
+			local total = 0
+			for _ = 1, 3 do
+				total += playThrough(tree, rewarded)
+			end
+			expect(total).to.equal(1)
+		end)
+
+		it(
+			"après une reconnexion (profil relu), la récompense déjà donnée n'est pas redonnée",
+			function()
+				local tree = xpTree("test_reconnexion", 15)
+				local rewarded = {}
+				expect(playThrough(tree, rewarded)).to.equal(1)
+				-- Sauvegarde puis relecture du profil : la liste est recopiée, et le serveur n'a plus aucune session.
+				local reloaded = table.move(rewarded, 1, #rewarded, 1, {})
+				expect(playThrough(tree, reloaded)).to.equal(0)
+			end
+		)
+
+		it("les identifiants d'un arbre sont stables d'un appel à l'autre", function()
+			local tree = xpTree("test_stable", 15)
+			local first = DialogueFlow.rewardIdsOf(tree)
+			local second = DialogueFlow.rewardIdsOf(tree)
+			expect(#first).to.equal(1)
+			expect(first[1]).to.equal(second[1])
+		end)
+
+		it("distingue une récompense d'un simple effet de drapeau", function()
+			expect(DialogueFlow.hasReward({ { kind = "giveXp", amount = 1 } })).to.equal(true)
+			expect(DialogueFlow.hasReward({ { kind = "setFlag", flag = "x" } })).to.equal(false)
+			expect(DialogueFlow.hasReward({})).to.equal(false)
+		end)
+
+		it(
+			"les identifiants de toutes les récompenses des arbres livrés sont courts et uniques",
+			function()
+				local seen: { [string]: boolean } = {}
+				local count = 0
+				for _, tree in DialogueTrees.trees do
+					for _, id in DialogueFlow.rewardIdsOf(tree) do
+						count += 1
+						expect(#id <= 64).to.equal(true)
+						expect(seen[id] == nil).to.equal(true)
+						seen[id] = true
+					end
+				end
+				expect(count > 0).to.equal(true)
+			end
+		)
+	end)
 end

@@ -517,6 +517,34 @@ local Strings: { [string]: string } = {
 	ui_reglages_qualite_moyen = "Moyen",
 	ui_reglages_qualite_haut = "Haut",
 	ui_reglages_langue = "Langue",
+	-- Notes de patch (« Nouveautés ») : fenêtre à la connexion après une mise à jour.
+	ui_notes_titre = "Nouveautés",
+	ui_notes_compris = "Compris",
+	ui_notes_masquees = "Autres versions non affichées : %d",
+	-- Bandeau d'indice du tutoriel : titre, boutons, puis un texte par étape (clé ui_tuto_etape_<identifiant>).
+	ui_tuto_titre = "Indice",
+	ui_tuto_fermer = "Fermer",
+	ui_tuto_passer = "Passer l'étape",
+	ui_tuto_etape_deplacement = "Le joystick, ou les touches de direction sur PC, font avancer ton personnage.",
+	ui_tuto_etape_camera = "La caméra suit la souris, ou un glissement du doigt hors des boutons.",
+	ui_tuto_etape_attaque = "Approche-toi d'une créature, puis frappe-la.",
+	ui_tuto_etape_esquive = "Esquive pendant que la créature lève son coup : le moment juste est court.",
+	ui_tuto_etape_competence = "Les compétences se lancent avec R et F sur PC.",
+	ui_tuto_etape_recolte = "Reste près de la ressource et maintiens l'action environ une seconde.",
+	ui_tuto_etape_butin = "Le butin se trouve dans les coffres et après les boss ; approche-toi pour le prendre.",
+	ui_tuto_etape_inventaire = "Sur PC, la touche I ouvre l'inventaire ; sur mobile, utilise le menu de l'écran.",
+	ui_tuto_etape_equiper = "Un objet équipé améliore tes statistiques : ouvre-le puis choisis Équiper.",
+	ui_tuto_etape_pnj = "Le forgeron Dagur se tient près du poste de forge, au bord du port.",
+	ui_tuto_etape_artisanat = "Deux morceaux de fer brut donnent un lingot ; la Forge se trouve chez le forgeron.",
+	ui_tuto_etape_potion = "Les potions se trouvent dans l'inventaire ; une potion de soin rend des points de vie.",
+	ui_tuto_etape_carte = "La carte montre les villes et les relais ; elle se trouve dans l'interface.",
+	ui_tuto_etape_ville = "Suis la route qui part du port vers le nord ; la cité apparaît au bout du chemin.",
+	-- Évènements mondiaux : arguments dans l'ordre indiqué par docs/evenements_integration.md.
+	ui_evenement_prealerte = "Boss mondial dans %d min : %s",
+	ui_evenement_alerte = "Boss mondial dans moins d'une minute : %s",
+	ui_evenement_apparition = "Boss mondial : %s est là, il reste %d min",
+	ui_evenement_mort = "Boss mondial : %s a été vaincu",
+	ui_evenement_saison = "Événement en cours : %s",
 }
 
 -- Les armes du catalogue portent déjà leur nom : la table les reprend sans le recopier.

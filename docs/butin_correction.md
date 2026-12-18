@@ -77,3 +77,12 @@ Régénérer : `lune run tools/lune/gen_loot_tuning` puis `stylua src/shared/dat
 - La pitié demande une persistance par joueur et par boss (`DataService` / `DataSchema`), hors de ce périmètre.
 - La pitié suppose le niveau de forge 0 : les bonus de forge et de classe de `ForgeService.rollRarity` ne sont pas inclus dans les poids ajustés.
 - Rien n'a été testé en Studio : tout est vérifié avec Lune, luau-lsp, stylua et selene.
+
+## 7. Activation
+
+- Drapeau : `ServerConfig.features.lootTuning`, **à `false`**. Drapeau coupé = les tirages de monstres sont exactement ceux d'avant (test `tests/LootServiceTuning.spec.lua`).
+- Branchement : `LootService.monsterDrop` applique `LootTuningGate.monsterCount` aux deux quantités (matériau de silhouette, essence). Le drapeau est lu à chaque tirage, protégé par `pcall`.
+- Porte pure : `src/shared/logic/LootTuningGate.lua` (`isEnabled`, `monsterCount`). Seul le drapeau égal à `true` active la correction ; toute autre valeur la laisse coupée.
+- **La pitié des boss n'est pas branchée** (`LootService.bossDrop` inchangé) : elle change les taux de tout le jeu et demande une persistance par joueur (section 3 et `docs/rapports_agents/W12_T5_loot.md`, point b).
+- Avant d'activer : valider en Studio la quantité des monstres de niveau 150 et plus, puis passer `lootTuning` à `true` dans `ServerConfig`. `FeatureFlags.spec.lua` range le drapeau parmi les risqués : il faut modifier ce test volontairement pour l'activer.
+- Désactiver : remettre `false`. Aucune donnée joueur n'est écrite par la correction des quantités, donc aucune migration n'est nécessaire.

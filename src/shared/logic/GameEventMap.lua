@@ -207,4 +207,47 @@ function GameEventMap.plan(eventName: string, payload: any): (Plan?, string?)
 	return nil, "unknown_event"
 end
 
+-- Fait « kill » : un boss mondial vient d'être tué. Ce n'est ni un fait de quête ni un fait de succès : il
+-- alimente WorldEventService.recordKill, qui fait afficher « vaincu » dans la fenêtre du boss. Il ne passe donc
+-- pas par `plan`. Renvoie l'identifiant du boss à enregistrer, ou nil et la raison :
+--   `disabled`        : drapeau worldEvents coupé (le drapeau l'emporte sur tout le reste, charge comprise) ;
+--   `no_service`      : WorldEventService absent ou non chargeable ;
+--   `no_boss`         : pas d'identifiant de boss dans la charge (monstre ordinaire, cas normal) ;
+--   `invalid_payload` : charge non table, ou identifiant vide, trop long ou non textuel ;
+--   `not_announced`   : identifiant valide, mais absent du planning des boss mondiaux annoncés.
+-- `enabled` et `serviceReady` sont passés en paramètre pour que ce module reste pur et testable sous Lune.
+function GameEventMap.worldBossKill(
+	payload: any,
+	announcedIds: { string },
+	enabled: boolean,
+	serviceReady: boolean
+): (string?, string?)
+	if not enabled then
+		return nil, "disabled"
+	end
+	if not serviceReady then
+		return nil, "no_service"
+	end
+	if payload == nil then
+		return nil, "no_boss"
+	end
+	if type(payload) ~= "table" then
+		return nil, "invalid_payload"
+	end
+	local target = payload.target
+	if target == nil then
+		return nil, "no_boss"
+	end
+	local bossId = validId(target)
+	if bossId == nil then
+		return nil, "invalid_payload"
+	end
+	for _, announced in announcedIds do
+		if announced == bossId then
+			return bossId, nil
+		end
+	end
+	return nil, "not_announced"
+end
+
 return GameEventMap

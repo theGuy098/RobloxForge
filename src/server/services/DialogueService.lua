@@ -3,7 +3,9 @@
 -- les choix (DialogueChoose) et renvoie le nœud courant (DialogueNode). Il garde une session par joueur
 -- (shared/logic/DialogueFlow.lua) et contrôle la distance au PNJ à chaque action. L'arbre et ses règles
 -- viennent de shared/logic/DialogueTree.lua ; le serveur ne fait qu'appliquer les effets qu'il sait
--- appliquer. Désactivé par défaut : ServerConfig.features.dialogue (voir docs/dialogues_integration.md).
+-- appliquer. Les récompenses déjà données sont inscrites dans le profil (champ dialogueRewarded, profil v9) :
+-- une reconnexion ne peut donc pas les redonner. Désactivé par défaut : ServerConfig.features.dialogue
+-- (voir docs/dialogues_integration.md).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -124,6 +126,26 @@ local function push(player: Player, npcId: string?, result: DialogueFlow.Result)
 	RemoteService.push(player, "DialogueNode", payload)
 end
 
+-- Applique le résultat d'une ouverture ou d'un choix. Les récompenses ne sont accordées que si le profil est
+-- chargé : sans profil, elles sont refusées (rien n'est donné ni inscrit). Les récompenses déjà inscrites dans
+-- le profil ne sont pas renvoyées, et les nouvelles y sont inscrites avant d'être appliquées (correctif C1).
+local function applyResult(player: Player, npcId: string, result: DialogueFlow.Result)
+	if not result.ok then
+		return
+	end
+	local data = DataService.get(player)
+	local rewarded = if data ~= nil then data.dialogueRewarded else nil
+	if rewarded == nil and DialogueFlow.hasReward(result.effects) then
+		AuditLog.record(
+			"dialogue_reward_refused",
+			{ userId = player.UserId, npcId = npcId, reason = "profile_missing" },
+			"warn"
+		)
+	end
+	local tree = DialogueTrees.trees[npcId]
+	applyEffects(player, DialogueFlow.claimRewards(rewarded, tree, result.effects))
+end
+
 local function onOpen(player: Player, npcId: string)
 	local tree = DialogueTrees.trees[npcId]
 	local context = contextOf(player)
@@ -146,9 +168,7 @@ local function onOpen(player: Player, npcId: string)
 		player = at,
 		npc = npc,
 	})
-	if result.ok then
-		applyEffects(player, result.effects)
-	end
+	applyResult(player, npcId, result)
 	push(player, npcId, result)
 end
 
@@ -172,9 +192,7 @@ local function onChoose(player: Player, index: number)
 		player = at,
 		npc = npc,
 	})
-	if result.ok then
-		applyEffects(player, result.effects)
-	end
+	applyResult(player, npcId, result)
 	push(player, npcId, result)
 end
 
@@ -182,15 +200,19 @@ function DialogueService.start(config: Options?)
 	options = config or {}
 	RemoteService.on("DialogueOpen", onOpen)
 	RemoteService.on("DialogueChoose", onChoose)
-	-- Une conversation ne survit pas à la déconnexion du joueur.
+	-- Une conversation ne survit pas à la déconnexion du joueur. Les récompenses, elles, sont dans le profil.
 	Players.PlayerRemoving:Connect(function(player: Player)
 		DialogueFlow.close(sessions, player.UserId)
 	end)
 	-- Filet de sécurité : les conversations inactives depuis trop longtemps sont retirées périodiquement.
+	-- Une erreur de balayage est journalisée sans arrêter la boucle (F4).
 	task.spawn(function()
 		while true do
 			task.wait(SWEEP_SECONDS)
-			DialogueFlow.sweep(sessions, os.clock())
+			local ok, err = pcall(DialogueFlow.sweep, sessions, os.clock())
+			if not ok then
+				AuditLog.record("dialogue_sweep_failed", { error = tostring(err) }, "warn")
+			end
 		end
 	end)
 end

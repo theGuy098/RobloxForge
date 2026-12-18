@@ -596,4 +596,29 @@ function QuestFlow.pushDelay(lastSentAt: number?, now: number, minInterval: numb
 	return minInterval - (now - (lastSentAt :: number))
 end
 
+-- Applique `work` à chaque élément sans qu'une erreur n'interrompe les suivants : un joueur dont le traitement
+-- échoue ne doit pas arrêter la boucle des autres. Chaque erreur est transmise à `onError` avec son message.
+-- Renvoie le nombre d'éléments en échec.
+function QuestFlow.forEachIsolated<T>(
+	items: { T },
+	work: (T) -> (),
+	onError: ((T, string) -> ())?
+): number
+	local failures = 0
+	for _, item in items do
+		-- Le travail ne renvoie rien : l'enveloppe type son retour pour que pcall donne bien le message d'erreur.
+		local ok, err = pcall(function(): any
+			work(item)
+			return nil
+		end)
+		if not ok then
+			failures += 1
+			if onError ~= nil then
+				onError(item, tostring(err))
+			end
+		end
+	end
+	return failures
+end
+
 return QuestFlow

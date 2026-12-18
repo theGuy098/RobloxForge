@@ -90,6 +90,24 @@ return function()
 			end
 		end)
 
+		-- Correctif W15 (M6) : montures et maison doivent être déclarées, sinon leurs gestionnaires sont orphelins.
+		it("déclare les remotes des montures et de la maison", function()
+			local expected = {
+				"MountSummon",
+				"MountDismiss",
+				"GliderToggle",
+				"MountChanged",
+				"HousePlace",
+				"HouseRemove",
+				"StorageDeposit",
+				"StorageWithdraw",
+				"HouseState",
+			}
+			for _, name in expected do
+				expect(definitionNamed(name) ~= nil).to.equal(true)
+			end
+		end)
+
 		it("donne à chaque remote un type connu et une cadence positive", function()
 			for _, definition in definitions do
 				local kindOk = definition.kind == "event"
@@ -135,10 +153,15 @@ return function()
 		end)
 
 		it("aucun validateur client vers serveur n'accepte une table", function()
+			-- Exceptions volontaires : une liste d'objets vide est une offre légitime (« rien »), le serveur
+			-- vérifie le reste (TradeOffer, position 1).
+			local emptyTableAllowed = { TradeOffer = { [1] = true } }
 			for _, definition in clientToServer() do
 				for position = 1, #definition.args do
 					local ok = definition.args[position]({})
-					expect(ok).to.equal(false)
+					local allowed = emptyTableAllowed[definition.name] ~= nil
+						and emptyTableAllowed[definition.name][position] == true
+					expect(ok).to.equal(allowed)
 				end
 			end
 		end)

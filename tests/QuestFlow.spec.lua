@@ -551,4 +551,51 @@ return function()
 			expect(QuestFlow.ACHIEVEMENT_PUSH_INTERVAL).to.equal(2)
 		end)
 	end)
+	-- Correctif W15 (M2) : une erreur sur un joueur n'interrompt pas le traitement des autres.
+	describe("isolation des erreurs par élément", function()
+		it("poursuit le traitement après une erreur sur un élément", function()
+			local visited = {}
+			local failed = {}
+			local errors = QuestFlow.forEachIsolated({ 1, 2, 3 }, function(item)
+				if item == 2 then
+					error("panne")
+				end
+				table.insert(visited, item)
+			end, function(item)
+				table.insert(failed, item)
+			end)
+			expect(#visited).to.equal(2)
+			expect(visited[2]).to.equal(3)
+			expect(#failed).to.equal(1)
+			expect(failed[1]).to.equal(2)
+			expect(errors).to.equal(1)
+		end)
+
+		it("transmet le message d'erreur à onError", function()
+			local message = nil
+			QuestFlow.forEachIsolated({ "a" }, function()
+				error("panne tutoriel")
+			end, function(_, text)
+				message = text
+			end)
+			expect(message ~= nil and string.find(message, "panne tutoriel", 1, true) ~= nil).to.equal(
+				true
+			)
+		end)
+
+		it("ne compte aucune erreur sans échec, et accepte une liste vide", function()
+			local calls = 0
+			expect(QuestFlow.forEachIsolated({ 1, 2 }, function()
+				calls += 1
+			end)).to.equal(0)
+			expect(calls).to.equal(2)
+			expect(QuestFlow.forEachIsolated({}, function() end)).to.equal(0)
+		end)
+
+		it("ne lève pas d'erreur sans onError", function()
+			expect(QuestFlow.forEachIsolated({ 1 }, function()
+				error("panne")
+			end)).to.equal(1)
+		end)
+	end)
 end

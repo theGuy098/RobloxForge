@@ -1,12 +1,12 @@
-# Profil joueur, schéma version 8
+# Profil joueur, schéma version 9
 
 Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/shared/logic/DataSchema.lua`
-(version courante : **8**). Il sert de référence pour brancher les systèmes qui persistent leur état.
+(version courante : **9**). Il sert de référence pour brancher les systèmes qui persistent leur état.
 
 ## Principes
 
 - Le profil est chargé par `src/server/persistence/DataService.lua`, dans cet ordre :
-  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 8 ;
+  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 9 ;
   2. `DataHealth.repair` répare les valeurs impossibles, sur une copie ;
   3. `DataSchema.validate` refuse le profil s'il reste incohérent (le joueur est alors expulsé sans écriture).
 - Un champ n'est jamais un objet Roblox ni une fonction : nombres, chaînes, booléens et tables de ces types.
@@ -27,6 +27,7 @@ Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/s
 | 5 -> 6 | Artisanat hors forge (`skills`) et consommables |
 | 6 -> 7 | Tous les champs « version 7 » ci-dessous, avec leur valeur par défaut |
 | 7 -> 8 | Maison personnelle (`house`) et coffre (`storage`), voir « Champs de la version 8 » |
+| 8 -> 9 | Récompenses de dialogue déjà accordées (`dialogueRewarded`), voir « Champs de la version 9 » |
 
 La migration 7 n'ajoute que les champs **absents** (`upgraded[key] == nil`) : un champ déjà présent n'est
 jamais réécrit. Migrer un profil déjà à jour ne produit aucune étape. Un profil écrit par une version
@@ -83,6 +84,24 @@ Ainsi un objet n'apparaît ni ne disparaît entre le sac et le coffre.
 
 `Funnel` n'est pas persisté. `Durability` n'est pas un champ global : elle reste par objet.
 
+## Champs de la version 9
+
+| Champ | Forme | Défaut | Bornes | Module |
+|---|---|---|---|---|
+| `dialogueRewarded` | tableau de chaînes | `{}` | au plus 500 entrées ; chaque entrée est un identifiant (64 car. max) | `DialogueFlow.claimRewards` |
+
+Chaque entrée identifie **un effet de gain** d'une conversation : `npcId/nodeId/emplacement`, où l'emplacement est
+`e<i>` (i-ème effet d'entrée du nœud) ou `c<k>.<i>` (i-ème effet de la réponse k). Exemple :
+`anse_aux_mouettes_maitre_guilde/start/c1.1`. Les effets de gain sont `giveXp`, `giveItem` et `reputation` ; les
+autres effets (drapeaux, quêtes, boutique) ne sont jamais inscrits.
+
+Ces identifiants ne dépendent que des données de l'arbre. Le serveur ne garde plus de mémoire par joueur : une
+reconnexion ne peut donc pas redonner une récompense. Si la liste est absente d'un profil ancien, la migration 9
+la crée vide et ne touche à aucun autre champ.
+
+Quand le profil n'est pas chargé, aucune récompense n'est accordée ni inscrite ; seuls les autres effets restent renvoyés.
+Une récompense absente de l'arbre n'a pas d'identifiant et n'est jamais accordée.
+
 ## Réparation (`DataHealth`)
 
 Règle générale : une réparation ne crée jamais de richesse. Un champ de **réglage ou de confort** se répare
@@ -98,6 +117,7 @@ permettrait de réclamer deux fois une récompense.
 | Maison | `house` | Non réparable : un plan illisible n'est jamais remplacé par une maison vide, ce qui perdrait des meubles payés |
 | Coffre | `storage` | Quantité finie ramenée dans les bornes (arrondi vers le bas, négatif ramené à 0) ; quantité NaN ou infinie, clé trop longue, plus de 200 entrées : non réparable |
 | Monétisation | `monetisation` | Non réparable ; jamais remis à vide (cela oublierait les reçus traités) |
+| Récompenses de dialogue | `dialogueRewarded` | Entrées illisibles (non textuelles, vides, trop longues) retirées ; doublons fusionnés (première occurrence gardée) ; au-delà de 500, les entrées en fin de liste sont retirées. Liste non table : non réparable |
 
 Un champ **absent** n'est pas signalé par `DataHealth` : `migrate` l'ajoute, et `validate` refuse un profil qui
 en manque encore. Cela suit le traitement des champs facultatifs déjà présents (`discovered`, `market`…).
@@ -127,6 +147,7 @@ Ces étapes relèvent des services, qui ne font pas partie de ce schéma. Elles 
 - `LootPity` : persister directement la table `Counters` (`data.lootPity`). `LootPity.encode` produit une chaîne
   compacte, utile seulement pour un format texte.
 - `Mastery` : `data.mastery = { [métier] = { level, xp } }`.
+- `DialogueService` : lit et écrit `data.dialogueRewarded` directement (pas de module de sérialisation à brancher).
 - `CinematicPlan` : `data.cinematicSeen = CinematicPlan.serialize(seen)` ; relecture `CinematicPlan.deserialize`.
 - `PatchNotes` : `data.patchNotesSeen` reçoit la version la plus récente vue (chaîne « M.m.p ») ; `""` = aucune.
 
@@ -135,6 +156,8 @@ Ces étapes relèvent des services, qui ne font pas partie de ce schéma. Elles 
 - `tests/DataExtension.spec.lua` : migration depuis chaque version (v1 à v6), défauts, validation des bornes,
   taille du profil (approximation JSON, car le module `serde` n'est pas disponible hors Lune), réparation.
 - `tests/DataExtensionHouse.spec.lua` : migration v7 vers v8 et profil vide, maison et coffre (bornes, réparation).
+- `tests/DataExtensionDialogue.spec.lua` : migration v8 vers v9 et profil vide, bornes, réparation des récompenses.
+- `tests/DialogueFlow.spec.lua` (groupe « récompenses de dialogue ») : récompense unique, reconnexion, identifiants stables.
 - `tests/HouseFlow.spec.lua` : pose, retrait, déplacement, coffre (capacité, retrait inexistant, duplication).
 - `tests/DataSchema.spec.lua` et `tests/DataHealth.spec.lua` : chaîne complète v0 -> v7.
 - Suites liées : `DataSchema`, `DataHealth`, `DataExtension`, `DataExtensionHouse`, `HouseFlow`, `SessionRegistry`,

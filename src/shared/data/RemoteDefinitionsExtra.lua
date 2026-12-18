@@ -19,8 +19,15 @@ local builders: { Builder } = {
 	require("./remotes/Quests") :: any,
 	require("./remotes/Cinematics") :: any,
 	require("./remotes/Dialogue") :: any,
+	require("./remotes/Admin") :: any,
+	require("./remotes/Trade") :: any,
+	require("./remotes/Death") :: any,
+	require("./remotes/Leaderboards") :: any,
+	require("./remotes/Training") :: any,
 	require("./remotes/Mounts") :: any,
 	require("./remotes/House") :: any,
+	require("./remotes/LiveOps") :: any,
+	require("./remotes/WorldEvents") :: any,
 }
 
 return function(validators: any): { Definition }

@@ -1,0 +1,72 @@
+--!strict
+-- Bandeau des évènements mondiaux : « Boss mondial dans 10 min », puis « est là », « vaincu », ou le nom de la
+-- saison en cours quand aucun boss n'est annoncé. Ne fait que lire WorldEventController. Les textes passent
+-- par Strings.get (clés ui_evenement_*). Désactivé par défaut (ServerConfig.features.worldEvents).
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
+local Theme = require(script.Parent.Theme)
+local WorldEventController = require(script.Parent.Parent.controllers.WorldEventController)
+
+local WorldEventBanner = {}
+
+-- Affichage sous le bandeau de zone et la barre de boss (BossBar, DisplayOrder 5) : il ne les masque jamais.
+local DISPLAY_ORDER = 3
+
+-- Texte du bandeau pour un état, ou nil s'il n'y a rien à montrer.
+local function textOf(state: WorldEventController.WorldEventState): string?
+	local boss = state.boss
+	if boss ~= nil then
+		if boss.phase == "prealerte" then
+			return Strings.get("ui_evenement_prealerte", boss.minutesLeft, boss.name)
+		elseif boss.phase == "alerte" then
+			return Strings.get("ui_evenement_alerte", boss.name)
+		elseif boss.phase == "apparition" then
+			return Strings.get("ui_evenement_apparition", boss.name, boss.minutesLeft)
+		elseif boss.phase == "mort" then
+			return Strings.get("ui_evenement_mort", boss.name)
+		end
+	end
+	local season = state.seasons[1]
+	if season ~= nil then
+		return Strings.get("ui_evenement_saison", season.name)
+	end
+	return nil
+end
+
+function WorldEventBanner.start()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "WorldEventBanner"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = DISPLAY_ORDER
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+	local holder = Theme.frame(gui, Color3.fromRGB(20, 14, 12), UDim2.new(0.4, 0, 0, 36))
+	holder.AnchorPoint = Vector2.new(0.5, 0)
+	holder.Position = UDim2.new(0.5, 0, 0, 62)
+	holder.BackgroundTransparency = 0.3
+	holder.Visible = false
+	Theme.corner(holder, 10)
+	Theme.stroke(holder, Color3.fromRGB(214, 170, 90), 2)
+
+	local label = Theme.label(holder, "", 15, Color3.fromRGB(255, 232, 190))
+	label.Size = UDim2.new(1, -16, 1, 0)
+	label.Position = UDim2.fromOffset(8, 0)
+	label.AutomaticSize = Enum.AutomaticSize.None
+	label.TextXAlignment = Enum.TextXAlignment.Center
+	label.Font = Theme.fonts.title
+	label.TextStrokeTransparency = 0.5
+
+	WorldEventController.onChanged(function(state: WorldEventController.WorldEventState)
+		local text = textOf(state)
+		holder.Visible = text ~= nil
+		if text ~= nil then
+			label.Text = text
+		end
+	end)
+end
+
+return WorldEventBanner

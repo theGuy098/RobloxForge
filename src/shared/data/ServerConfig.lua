@@ -54,6 +54,13 @@ local ServerConfig: ServerConfig = {
 		house = false, -- maison et coffre de stockage (profil v8)
 		footsteps = false, -- bruits de pas (aucun son renseigné pour l'instant)
 		preload = false, -- préchargement des assets en arrière-plan
+		monsterModels = false, -- modèles 3D de monstres chargés à la demande : à valider en Studio
+		leaderboards = false, -- classements (OrderedDataStore) : à valider en Studio
+		death = false, -- pénalité de mort douce : DeathService attend des champs de profil (durabilité) non créés
+		trade = false, -- échanges : TradeService attend des fonctions atomiques d'inventaire (non écrites)
+		keyBindings = false, -- remappage des touches (aucun contrôleur ne lit encore le registre)
+		admin = false, -- console d'administration : inactive tant que AdminConfig.adminUserIds est vide
+		training = false, -- mannequin d'entraînement + mode spectateur
 		dialogue = false, -- arbres de dialogue serveur : à valider en Studio
 		monetisation = false, -- achats : seulement après renseignement des productId (MonetisationData)
 		quests = false, -- tutoriel + quête principale : les appels notify() ne sont pas encore posés
@@ -61,6 +68,15 @@ local ServerConfig: ServerConfig = {
 		cinematics = false, -- cinématiques (caméra scriptée) : à valider en Studio
 		social = false, -- groupe + chat filtré (TextService) : à valider en Studio avant activation
 		characterSheet = false, -- fiche du personnage (touche P) : à valider en Studio
+		-- Correction du butin des monstres (LootTuning, quantités par tranche) : désactivée tant que la
+		-- correction n'a pas été validée. Drapeau coupé = tirages identiques à ceux d'avant la correction.
+		lootTuning = false,
+		-- Évènements en direct : notes de patch et retours joueurs (filtrage TextService à valider en Studio).
+		liveOps = false,
+		-- Bandeau d'indice du tutoriel : dépend de `quests`, ne jamais l'activer seul.
+		tutorialHints = false,
+		-- Évènements mondiaux (boss mondial à horaire fixe, saisons) : annonce et bandeau, à valider en Studio.
+		worldEvents = false,
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",

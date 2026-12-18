@@ -365,4 +365,62 @@ return function()
 			expect(next(state)).to.equal(nil)
 		end)
 	end)
+	-- Correctif W15 (M1) : les consommables d'une quête entrent réellement dans le stock du joueur.
+	describe("consommables accordés par une quête", function()
+		local known = { potion_soin = true, pain_cuit = true }
+
+		it("ajoute la quantité au stock existant", function()
+			local stock, refused = RewardFlow.creditConsumables(
+				{ potion_soin = 1 },
+				{ potion_soin = 2 },
+				known
+			)
+			expect(stock.potion_soin).to.equal(3)
+			expect(#refused).to.equal(0)
+		end)
+
+		it("crée une entrée absente du stock", function()
+			local stock = RewardFlow.creditConsumables({}, { pain_cuit = 1 }, known)
+			expect(stock.pain_cuit).to.equal(1)
+		end)
+
+		it("ne modifie pas le stock reçu", function()
+			local before = { potion_soin = 1 }
+			RewardFlow.creditConsumables(before, { potion_soin = 2 }, known)
+			expect(before.potion_soin).to.equal(1)
+		end)
+
+		it("refuse un identifiant inconnu et le signale", function()
+			local stock, refused = RewardFlow.creditConsumables({}, { inconnu = 1 }, known)
+			expect(stock.inconnu).to.equal(nil)
+			expect(refused[1]).to.equal("inconnu")
+		end)
+
+		it("refuse une quantité nulle, négative ou non entière", function()
+			for _, count in { 0, -1, 1.5, 0 / 0 } do
+				local stock, refused = RewardFlow.creditConsumables(
+					{},
+					{ potion_soin = count },
+					known
+				)
+				expect(stock.potion_soin).to.equal(nil)
+				expect(#refused).to.equal(1)
+			end
+		end)
+
+		it("plafonne le stock au maximum du profil", function()
+			local stock = RewardFlow.creditConsumables(
+				{ potion_soin = RewardFlow.MAX_STOCK },
+				{ potion_soin = 5 },
+				known
+			)
+			expect(stock.potion_soin).to.equal(RewardFlow.MAX_STOCK)
+		end)
+
+		it("accepte une liste de gains vide et un stock absent", function()
+			local stock, refused = RewardFlow.creditConsumables(nil, {}, known)
+			expect(next(stock)).to.equal(nil)
+			expect(#refused).to.equal(0)
+		end)
+	end)
 end
