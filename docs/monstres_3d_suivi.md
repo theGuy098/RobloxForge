@@ -26,10 +26,10 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 
 | # | Dossier | Nom | Catégorie | Statut | Notes |
 |---|---|---|---|---|---|
-| 01 | `01_cerbere_couronne` | Cerbère à trois têtes couronnées | quadrupede | à faire | essai Sonnet non retenu (proportions) |
-| 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | à retravailler | 1re passe Opus faite (golem_02.blend) : écarts connus (gantelet noir, jambes, lueur de l'œil, couleurs) |
-| 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | à faire |  |
-| 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | à faire |  |
+| 01 | `01_cerbere_couronne` | Cerbère à trois têtes couronnées | quadrupede | en cours | agent Opus afbbd8b7a3b2fb155 (lancé 2026-12-19 22:00 UTC) ; essai Sonnet non retenu |
+| 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | à valider | 1re passe Opus faite (assets_src/monstres/02_golem_duo_noir_blanc) ; silhouette à 10-15 px ; écarts : gantelet noir, jambes, lueur de l'œil, couleurs ; agent a5b64bab815ecd91b |
+| 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | en cours | agent Opus a281260c8504f4bdc (lancé 2026-12-19 22:00 UTC) |
+| 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | en cours | agent Opus afd8b1026f44f7da5 (lancé 2026-12-19 22:00 UTC) |
 | 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | à faire |  |
 | 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | à faire |  |
 | 07 | `07_dino_champignon` | Dinosaure champignon | quadrupede | à faire |  |
@@ -64,3 +64,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 36 | `36_pegase_mecanique` | Pégase mécanique | volant | à faire |  |
 | 37 | `37_golem_pierre_bleu` | Golem de pierre bleu | bipede | à faire |  |
 | 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | à faire |  |
+
+## Limites d'usage
+- Limite 5 h : reset à 2026-12-20 01:20 UTC (utilisation 62 % à 21:56 UTC) ; limite 7 j : 2026-12-26 20:00 UTC (9 %).
+- Réveils planifiés : 2026-12-20 01:21 UTC et 06:22 UTC (send_later) ; tâche récurrente trig_01VDWuPJiY2BRJZd5T1HUJQW (toutes les 5 h, reprise idempotente).
