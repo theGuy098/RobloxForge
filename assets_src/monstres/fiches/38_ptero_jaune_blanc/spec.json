@@ -1,0 +1,803 @@
+{
+ "id": "38",
+ "slug": "ptero_jaune_blanc",
+ "name": "Ptéro jaune/blanc",
+ "reference_image": "refs/38.jpg",
+ "category": "volant",
+ "summary": "Ptérodactyle blanc crème à ailes jaune doré tachetées de blanc, en vol. Bec turquoise recourbé, crête jaune à taches blanches, pattes blanches aux pieds turquoise, petite queue en éventail jaune. Éclats lumineux autour des ailes.",
+ "dimensions": {
+  "width": 4.1,
+  "depth": 3.1,
+  "height": 1.73
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Corps blanc en poire étroite, cou court qui tient une tête ronde ; deux ailes larges tenues en V légèrement relevé (bout des ailes plus haut que l'épaule) ; crête jaune qui dépasse au-dessus de la tête ; bec turquoise pointé vers le bas-avant.",
+  "side": "Tête avancée à -Y avec bec long et fin, corps horizontal, queue en éventail jaune à +Y, pattes repliées sous le ventre avec pieds turquoise. Ailes vues en biais, bord d'attaque jaune.",
+  "back": "Dos blanc arrondi, deux ailes jaunes qui s'étendent de chaque côté avec des taches blanches, crête jaune dressée au-dessus de la nuque, queue en éventail à l'arrière. (déduit)",
+  "top": "Forme en croix : corps central court, ailes qui s'ouvrent à ±20° par rapport à l'axe X, bec pointé vers -Y, queue vers +Y. Crête visible au centre sur la tête."
+ },
+ "palette": [
+  {
+   "id": "white_body",
+   "name": "Blanc crème",
+   "hex": "#FFFBEA",
+   "use": "Corps, tête, cou, bras des ailes, shoulders, pattes",
+   "finish": "matte"
+  },
+  {
+   "id": "cream_belly",
+   "name": "Crème ventre",
+   "hex": "#F6EBC4",
+   "use": "Ventre et arrière-train, légèrement plus chaud que le dos",
+   "finish": "matte"
+  },
+  {
+   "id": "yellow_wing",
+   "name": "Jaune doré",
+   "hex": "#F7C93B",
+   "use": "Membranes des ailes, pointes d'ailes, queue",
+   "finish": "glossy"
+  },
+  {
+   "id": "yellow_crest",
+   "name": "Jaune crête",
+   "hex": "#F2D23C",
+   "use": "Crête, sourcils, éventail de queue",
+   "finish": "glossy"
+  },
+  {
+   "id": "white_spot",
+   "name": "Tache blanche",
+   "hex": "#FFFFFF",
+   "use": "Taches sur ailes et crête",
+   "finish": "matte"
+  },
+  {
+   "id": "beak_teal",
+   "name": "Turquoise bec",
+   "hex": "#4DC3BE",
+   "use": "Bec supérieur et inférieur",
+   "finish": "glossy"
+  },
+  {
+   "id": "feet_teal",
+   "name": "Turquoise pied",
+   "hex": "#3FB39A",
+   "use": "Pieds et griffes",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_amber",
+   "name": "Ambre œil",
+   "hex": "#E8A030",
+   "use": "Iris des yeux",
+   "finish": "glossy"
+  },
+  {
+   "id": "pupil_dark",
+   "name": "Pupille sombre",
+   "hex": "#1C1C1C",
+   "use": "Pupilles",
+   "finish": "matte"
+  },
+  {
+   "id": "spark_glow",
+   "name": "Éclat jaune pâle",
+   "hex": "#FFF6C2",
+   "use": "Éclats lumineux autour des ailes et de la crête",
+   "finish": "emissive"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    1.7
+   ],
+   "size": [
+    0.7,
+    1.3,
+    0.62
+   ],
+   "color": "white_body",
+   "detail": "Corps en poire allongé d'avant en arrière, icosphère facettée : racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.05,
+    1.5
+   ],
+   "size": [
+    0.56,
+    1.0,
+    0.5
+   ],
+   "color": "cream_belly",
+   "detail": "Ventre légèrement plus bas et plus crème que le dos, qui casse le blanc.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Arrière-train",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.65,
+    1.72
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "color": "white_body",
+   "detail": "Croupe ronde qui fait la transition vers la queue.",
+   "subdiv": 1
+  },
+  {
+   "id": "tail_fin",
+   "name": "Éventail de queue",
+   "group": "queue",
+   "parent": "rump",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.2,
+    1.72
+   ],
+   "size": [
+    0.34,
+    0.1,
+    0.7
+   ],
+   "color": "yellow_crest",
+   "detail": "Plume de queue triangulaire, pointe vers +Y, fine et plate (déduite, non visible).",
+   "rot": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "tete",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.55,
+    1.8
+   ],
+   "size": [
+    0.34,
+    0.4,
+    0.36
+   ],
+   "color": "white_body",
+   "detail": "Cou court incliné vers l'avant-haut, de même largeur que la tête.",
+   "rot": [
+    -35,
+    0,
+    0
+   ],
+   "taper": 0.9
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.85,
+    1.9
+   ],
+   "size": [
+    0.48,
+    0.52,
+    0.46
+   ],
+   "color": "white_body",
+   "detail": "Tête ronde plus haute que large, sert de support au bec, aux yeux et à la crête.",
+   "subdiv": 1
+  },
+  {
+   "id": "beak_up",
+   "name": "Bec supérieur",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    -1.18,
+    1.93
+   ],
+   "size": [
+    0.16,
+    0.22,
+    0.72
+   ],
+   "color": "beak_teal",
+   "detail": "Bec long et fin turquoise, pointe vers -Y ; épaisseur verticale plus grande que la largeur.",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "beak_low",
+   "name": "Bec inférieur",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    -1.1,
+    1.8
+   ],
+   "size": [
+    0.13,
+    0.16,
+    0.5
+   ],
+   "color": "beak_teal",
+   "detail": "Mandibule plus courte, entrouverte d'environ 10°, même turquoise.",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.2,
+    -0.99,
+    2.0
+   ],
+   "size": [
+    0.12,
+    0.05,
+    0.1
+   ],
+   "color": "eye_amber",
+   "detail": "Œil ambre en amande, légèrement incliné vers l'arrière.",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "pupil",
+   "name": "Pupille",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.22,
+    -1.015,
+    2.0
+   ],
+   "size": [
+    0.05,
+    0.02,
+    0.06
+   ],
+   "color": "pupil_dark",
+   "detail": "Pupille noire posée sur l'iris, côté avant de l'œil.",
+   "mirror_x": true
+  },
+  {
+   "id": "brow",
+   "name": "Sourcil jaune",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.18,
+    -0.97,
+    2.1
+   ],
+   "size": [
+    0.2,
+    0.1,
+    0.07
+   ],
+   "color": "yellow_crest",
+   "detail": "Bande jaune au-dessus de l'œil, prolonge la crête vers l'avant.",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "crest",
+   "name": "Crête",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    -0.72,
+    2.2
+   ],
+   "size": [
+    0.62,
+    0.12,
+    0.5
+   ],
+   "color": "yellow_crest",
+   "detail": "Crête dressée en lame jaune, base le long de la tête, pointe vers le haut ; fine dans l'axe X.",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "crest_spot_a",
+   "name": "Tache de crête A",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "octa",
+   "pos": [
+    0.06,
+    -0.7,
+    2.25
+   ],
+   "size": [
+    0.08,
+    0.1,
+    0.08
+   ],
+   "color": "white_spot",
+   "detail": "Tache blanche sur la crête, première moitié.",
+   "mirror_x": true
+  },
+  {
+   "id": "crest_spot_b",
+   "name": "Tache de crête B",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "octa",
+   "pos": [
+    0.06,
+    -0.9,
+    2.15
+   ],
+   "size": [
+    0.08,
+    0.1,
+    0.08
+   ],
+   "color": "white_spot",
+   "detail": "Tache blanche sur la crête, plus basse et plus arrière.",
+   "mirror_x": true
+  },
+  {
+   "id": "shoulder",
+   "name": "Épaule",
+   "group": "ailes",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0.25,
+    -0.2,
+    1.78
+   ],
+   "size": [
+    0.3,
+    0.36,
+    0.3
+   ],
+   "color": "white_body",
+   "detail": "Petite masse d'épaule qui porte l'attache de l'aile, icosphère basse résolution.",
+   "subdiv": 0,
+   "mirror_x": true
+  },
+  {
+   "id": "wing_arm_1",
+   "name": "Bras d'aile",
+   "group": "ailes",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    0.62,
+    -0.05,
+    1.8
+   ],
+   "size": [
+    0.74,
+    0.08,
+    0.08
+   ],
+   "color": "white_body",
+   "detail": "Os du bras, monte d'environ 10° vers le poignet.",
+   "rot": [
+    0,
+    -22,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_arm_2",
+   "name": "Avant-bras d'aile",
+   "group": "ailes",
+   "parent": "wing_arm_1",
+   "primitive": "box",
+   "pos": [
+    1.3,
+    0.0,
+    2.0
+   ],
+   "size": [
+    0.72,
+    0.07,
+    0.07
+   ],
+   "color": "white_body",
+   "detail": "Avant-bras plus fin, monte d'environ 18° jusqu'au bout de l'aile.",
+   "rot": [
+    0,
+    -32,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_finger",
+   "name": "Doigt d'aile",
+   "group": "ailes",
+   "parent": "wing_arm_2",
+   "primitive": "box",
+   "pos": [
+    1.25,
+    0.62,
+    2.0
+   ],
+   "size": [
+    0.85,
+    0.05,
+    0.05
+   ],
+   "color": "white_body",
+   "detail": "Long doigt blanc qui tend la membrane vers l'arrière (+Y).",
+   "rot": [
+    0,
+    -26,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_membrane_in",
+   "name": "Membrane interne",
+   "group": "ailes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.85,
+    0.32,
+    1.85
+   ],
+   "size": [
+    1.0,
+    0.62,
+    0.025
+   ],
+   "color": "yellow_wing",
+   "detail": "Membrane jaune doré entre le corps et le bras, fine (2.5 cm), inclinée comme l'aile.",
+   "rot": [
+    0,
+    -24,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_membrane_out",
+   "name": "Membrane externe",
+   "group": "ailes",
+   "parent": "wing_arm_2",
+   "primitive": "box",
+   "pos": [
+    1.4,
+    0.42,
+    2.0
+   ],
+   "size": [
+    0.6,
+    0.55,
+    0.025
+   ],
+   "color": "yellow_wing",
+   "detail": "Membrane externe jaune, plus étroite, qui va jusqu'au bout de l'aile.",
+   "rot": [
+    0,
+    -32,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_membrane_low",
+   "name": "Membrane basse",
+   "group": "ailes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.55,
+    0.8,
+    1.72
+   ],
+   "size": [
+    0.55,
+    0.3,
+    0.02
+   ],
+   "color": "yellow_wing",
+   "detail": "Bord arrière de la membrane, jaune, qui retombe vers l'arrière-train.",
+   "rot": [
+    0,
+    -8,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_tip",
+   "name": "Pointe d'aile",
+   "group": "ailes",
+   "parent": "wing_arm_2",
+   "primitive": "triprism",
+   "pos": [
+    1.8,
+    0.25,
+    2.12
+   ],
+   "size": [
+    0.26,
+    0.34,
+    0.5
+   ],
+   "color": "yellow_wing",
+   "detail": "Pointe triangulaire jaune qui termine l'aile, orientée dans l'axe de l'aile.",
+   "rot": [
+    0,
+    58,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_spot_a",
+   "name": "Tache d'aile A",
+   "group": "ailes",
+   "parent": "wing_membrane_in",
+   "primitive": "octa",
+   "pos": [
+    0.7,
+    0.28,
+    1.9
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.05
+   ],
+   "color": "white_spot",
+   "detail": "Tache blanche ronde sur la membrane interne, posée légèrement au-dessus.",
+   "mirror_x": true
+  },
+  {
+   "id": "wing_spot_b",
+   "name": "Tache d'aile B",
+   "group": "ailes",
+   "parent": "wing_membrane_out",
+   "primitive": "octa",
+   "pos": [
+    1.35,
+    0.3,
+    2.08
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.05
+   ],
+   "color": "white_spot",
+   "detail": "Tache blanche plus petite sur la membrane externe.",
+   "mirror_x": true
+  },
+  {
+   "id": "spark_1",
+   "name": "Éclat d'aile",
+   "group": "effets",
+   "parent": "wing_tip",
+   "primitive": "octa",
+   "pos": [
+    1.92,
+    0.2,
+    2.25
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "color": "spark_glow",
+   "detail": "Petit éclat émissif près de la pointe d'aile (effet, faible taille).",
+   "mirror_x": true
+  },
+  {
+   "id": "spark_2",
+   "name": "Éclat de crête",
+   "group": "effets",
+   "parent": "crest",
+   "primitive": "octa",
+   "pos": [
+    0.9,
+    -0.4,
+    2.35
+   ],
+   "size": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "color": "spark_glow",
+   "detail": "Éclat émissif au-dessus de la crête, côté aile (effet, faible taille).",
+   "mirror_x": true
+  },
+  {
+   "id": "leg",
+   "name": "Patte",
+   "group": "pattes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.22,
+    0.02,
+    1.2
+   ],
+   "size": [
+    0.12,
+    0.14,
+    0.5
+   ],
+   "color": "white_body",
+   "detail": "Patte repliée sous le ventre, blanche, un peu plus courte que la hauteur du corps.",
+   "mirror_x": true
+  },
+  {
+   "id": "foot",
+   "name": "Pied",
+   "group": "pattes",
+   "parent": "leg",
+   "primitive": "box",
+   "pos": [
+    0.22,
+    -0.1,
+    0.9
+   ],
+   "size": [
+    0.16,
+    0.28,
+    0.12
+   ],
+   "color": "feet_teal",
+   "detail": "Pied turquoise plat qui dépasse vers l'avant (-Y).",
+   "mirror_x": true
+  },
+  {
+   "id": "claw",
+   "name": "Griffe",
+   "group": "pattes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [
+    0.22,
+    -0.2,
+    0.8
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.16
+   ],
+   "color": "feet_teal",
+   "detail": "Griffe turquoise pointant vers le bas, à 5 côtés.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_38_ptero_jaune_blanc`. Importer `reference.jpg` comme image de fond (Front) pour contrôle visuel. Créer les 10 matériaux de la palette (`mat_white_body`, `mat_cream_belly`, …) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 0.7×1.3×0.62, centre (0,0.1,1.7)). Appliquer l'échelle (Ctrl+A) ; shading **Flat**. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `belly` (icosphère crème, 0.56×1.0×0.5 à (0,0.05,1.5)) puis `rump` (icosphère blanche 0.5 cube à (0,0.65,1.72)). Le ventre est un peu plus bas que le dos pour garder le contraste.",
+  "Ajouter `tail_fin` (prisme triangulaire jaune, rot [-90,0,0], pointe vers +Y) accrochée à `rump`. Elle reste fine : épaisseur 0.1 m.",
+  "Construire le cou `neck` (boîte blanche, rot [-35,0,0], taper 0.9) puis la tête `head` (icosphère 0.48×0.52×0.46 à (0,-0.85,1.9)). La tête doit dépasser du cou vers -Y.",
+  "Ajouter le bec : `beak_up` (prisme triangulaire turquoise 0.16×0.22×0.72, rot [90,0,0], pointe vers -Y) puis `beak_low` (plus court, 0.13×0.16×0.5, légèrement plus bas).",
+  "Yeux : `eye` (boîte ambre 0.12×0.05×0.1 à x=+0.2, rot [0,10,0], miroir), `pupil` (boîte noire 0.05×0.02×0.06 posée devant l'iris) et `brow` (sourcil jaune au-dessus de l'œil). Chaque élément est mis en miroir X.",
+  "Crête : `crest` (prisme triangulaire jaune 0.62×0.12×0.5, rot [0,0,90]) sur le dessus de la tête. Puis `crest_spot_a` et `crest_spot_b` (octaèdres blancs 0.08×0.1×0.08, miroir X) posés sur la crête.",
+  "Épaules : `shoulder` (icosphère basse subdiv 0, 0.3×0.36×0.3 à x=+0.25, miroir X), attachée au corps. Vérifier qu'elle dépasse légèrement du flanc.",
+  "Bras d'aile : `wing_arm_1` (boîte blanche 0.74×0.08×0.08, rot [0,-10,0]) puis `wing_arm_2` (boîte blanche 0.72×0.07×0.07, rot [0,-18,0]) qui prolonge le bras jusqu'au poignet. Le bout des ailes doit être plus haut que l'épaule.",
+  "Doigt et membranes : `wing_finger` (doigt blanc 0.85 m, rot [0,-14,0]), `wing_membrane_in` (membrane jaune 1.0×0.62×0.025 entre corps et bras), `wing_membrane_out` (membrane externe 0.6×0.55×0.025) et `wing_membrane_low` (bord arrière 0.55×0.3×0.02, rot [0,-8,0]). Toutes en miroir X, épaisseur fine.",
+  "Pointes et taches d'aile : `wing_tip` (prisme jaune 0.26×0.34×0.5, rot [0,72,0], dans l'axe de l'aile), puis `wing_spot_a` (octaèdre blanc sur la membrane interne) et `wing_spot_b` (plus petit, sur la membrane externe). Tous en miroir X.",
+  "Éclats : `spark_1` (petit octaèdre émissif près de la pointe d'aile, parenté à `wing_tip`) et `spark_2` (octaèdre émissif au-dessus de la crête, parenté à `crest`). Ces deux pièces sont des effets : taille 0.08 à 0.1 m, pas plus.",
+  "Pattes : `leg` (boîte blanche 0.12×0.14×0.5 repliée sous le ventre, miroir X), `foot` (pied turquoise plat qui dépasse vers -Y) et `claw` (cône turquoise à 5 côtés, rot [180,0,0], pointe vers le bas). Vérifier que les pieds sont au-dessus de z=0.7.",
+  "Contrôle d'ensemble : comparer Front, Profil et Dessus à la capture ; vérifier que tout est en shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent. Le monstre vole : base des pieds à z≈0.7, pas au sol."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, corps en vol à z≈1.7 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `spark_glow` (éclats) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "Les membranes d'aile ont une épaisseur de 2 à 3 cm maximum ; les ailes restent planes et symétriques.",
+  "Envergure totale ≈ 4.1 m (pointes d'aile à ±2.05 m) ; corps (du bec à la queue) ≈ 3.1 m de long.",
+  "Le bec est plus haut que large : épaisseur verticale ≈ 0.2 m pour une largeur ≈ 0.15 m à la base.",
+  "Budget : ≤ 1500 triangles au total ; une icosphère = subdiv 1 maximum, l'épaule est en subdiv 0.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Les pieds et griffes sont turquoise, les griffes dirigées vers le bas ; aucune patte n'est plus basse que z=0.7.",
+  "Livrer le modèle avec rotation/échelle appliquées (Ctrl+A) sur tous les objets, origine au centre du corps."
+ ],
+ "pose_animation": {
+  "notes": "Pose de vol statique, ailes déployées en V à environ 20° au-dessus de l'horizontale, bec pointé vers l'avant, queue en éventail, pieds repliés sous le ventre.",
+  "idle": "Battement lent : ailes (`wing_arm_1`, `wing_arm_2`) en rotation Y de ±8° sur 1.6 s, membranes suivent avec 0.1 s de retard ; crête et sourcils oscillent de ±3° en Z ; éclats (`spark_1`, `spark_2`) clignotent en émission 1→3.",
+  "attack": "Piqué : tout le corps (`body_core`) tourne de 25° en X pour pointer le bec (`beak_up`, `beak_low`) vers le bas-avant ; ailes repliées de 30° en Y ; pieds (`foot`, `claw`) s'ouvrent vers l'avant en 0.2 s."
+ },
+ "floating_vfx": [
+  "Vol en l'air : le monstre flotte à z≈1.7 m, pas de contact avec le sol. Option VFX (moteur de jeu, pas Blender) : traînées jaunes très courtes derrière les pointes d'aile et petites étincelles blanches au-dessus de la crête."
+ ],
+ "checklist": [
+  "Vue Front : ailes en V relevé, pointes d'aile plus hautes que les épaules, symétrie parfaite.",
+  "Vue Front : crête jaune centrée en X=0, avec deux taches blanches visibles.",
+  "Vue Profil : bec turquoise pointé vers -Y, queue en éventail vers +Y, pieds turquoise sous le ventre.",
+  "Vue Dessus : envergure ≈ 4.1 m, corps court et large au centre, bec fin devant.",
+  "Pieds au-dessus de z≈0.7 ; aucune pièce sous z=0 (le monstre vole).",
+  "Palette identique à la fiche (10 matériaux, 1 émissif pour les éclats).",
+  "Shading Flat, 0 modificateur, ≤ 1500 triangles, noms d'objets = ids.",
+  "Crête et sourcils jaunes distincts du corps blanc ; taches blanches sur la crête et les membranes."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour le prisme triangulaire du bec, l'épaisseur est en Y avant rotation et devient verticale après rot [90,0,0].",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Les membranes jaunes doivent rester fines (≈ 2.5 cm) : une membrane trop épaisse fait disparaître le bras et casse le profil de l'aile.",
+  "Le blanc du corps et le blanc des taches sont distincts : le corps est crème-blanc (#FFFBEA), les taches sont blanc pur (#FFFFFF)."
+ ]
+}

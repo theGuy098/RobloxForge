@@ -1,0 +1,841 @@
+{
+ "id": "15",
+ "slug": "orque_dino_magma",
+ "name": "Orque-dino magma",
+ "reference_image": "refs/15.jpg",
+ "category": "quadrupede",
+ "summary": "Petit quadrupède trapu violet foncé en forme d'orque : aileron dorsal triangulaire, queue relevée à nageoire rouge et jaune, gueule ouverte pleine de crocs crème, ventre et mâchoire inférieure blanc-gris, bande rouge et jaune sur les pattes avant et arrière, griffes crème.",
+ "dimensions": {
+  "width": 1.5,
+  "depth": 4.26,
+  "height": 1.7
+ },
+ "poly_budget": 1600,
+ "silhouette": {
+  "front": "Tête large et plate qui occupe presque toute la largeur du corps, gueule ouverte en V avec mâchoire inférieure blanche ; deux pattes avant trapues et écartées, chacune avec trois griffes crème ; aileron dorsal visible en pointe au-dessus du dos.",
+  "side": "Corps allongé et bas, tête avancée vers -Y avec la gueule ouverte, poitrail qui descend vers le sol, aileron dorsal triangulaire au milieu du dos, queue qui se redresse fortement à l'arrière et se termine par une nageoire plate.",
+  "back": "Dos sombre et arrondi, aileron dorsal triangulaire centré, queue relevée qui dépasse nettement au-dessus de la croupe, nageoire rouge et jaune au bout de la queue, pattes arrière trapues de chaque côté.",
+  "top": "Silhouette en forme de goutte allongée vers l'arrière : tête large et arrondie à l'avant, corps étroit au centre, queue qui part du centre vers l'arrière et se termine par une nageoire horizontale élargie."
+ },
+ "palette": [
+  {
+   "id": "fur_dark",
+   "name": "Violet nuit",
+   "hex": "#2A2350",
+   "use": "Corps, tête, pattes, queue",
+   "finish": "matte"
+  },
+  {
+   "id": "fur_mid",
+   "name": "Violet ardoise",
+   "hex": "#3E3670",
+   "use": "Croupe, aileron dorsal",
+   "finish": "matte"
+  },
+  {
+   "id": "belly",
+   "name": "Blanc gris",
+   "hex": "#D9D9E2",
+   "use": "Ventre, mâchoire inférieure, joue blanche",
+   "finish": "matte"
+  },
+  {
+   "id": "red",
+   "name": "Rouge magma",
+   "hex": "#C42232",
+   "use": "Bandes des pattes, nageoire de queue",
+   "finish": "glossy"
+  },
+  {
+   "id": "yellow",
+   "name": "Jaune vif",
+   "hex": "#F4CF1E",
+   "use": "Liserés jaunes sur les bandes et la nageoire",
+   "finish": "glossy"
+  },
+  {
+   "id": "eye_orange",
+   "name": "Orange œil",
+   "hex": "#F5A623",
+   "use": "Yeux",
+   "finish": "emissive"
+  },
+  {
+   "id": "mouth_red",
+   "name": "Rouge gueule",
+   "hex": "#B8304A",
+   "use": "Intérieur de la gueule",
+   "finish": "matte"
+  },
+  {
+   "id": "cream",
+   "name": "Crème croc",
+   "hex": "#F3EBD0",
+   "use": "Crocs et griffes",
+   "finish": "matte"
+  },
+  {
+   "id": "black_mask",
+   "name": "Noir masque",
+   "hex": "#141220",
+   "use": "Bandeau noir au-dessus des yeux",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    0.6
+   ],
+   "size": [
+    1.0,
+    2.0,
+    0.9
+   ],
+   "color": "fur_dark",
+   "detail": "Masse allongée et aplatie, icosphère facettée : racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.15,
+    0.42
+   ],
+   "size": [
+    0.82,
+    1.6,
+    0.5
+   ],
+   "color": "belly",
+   "detail": "Plaque blanc-gris sous le corps, qui affleure entre les pattes et remonte jusqu'à la gorge.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.7,
+    0.6
+   ],
+   "size": [
+    1.1,
+    0.8,
+    0.95
+   ],
+   "color": "fur_dark",
+   "detail": "Poitrail large qui avance vers -Y et porte la tête ; plus haut que le ventre.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Croupe",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.6,
+    0.62
+   ],
+   "size": [
+    0.95,
+    0.8,
+    0.85
+   ],
+   "color": "fur_mid",
+   "detail": "Arrière-train arrondi, violet plus clair pour séparer le dos de la queue.",
+   "subdiv": 1
+  },
+  {
+   "id": "dorsal_fin",
+   "name": "Aileron dorsal",
+   "group": "nageoires",
+   "parent": "body_core",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    0.3,
+    1.4
+   ],
+   "size": [
+    0.9,
+    0.12,
+    0.6
+   ],
+   "color": "fur_mid",
+   "detail": "Aileron triangulaire d'orque, base le long de Y, pointe vers le haut au milieu du dos (rot Z 90 pour que la base suive Y).",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "tail_1",
+   "name": "Queue, segment bas",
+   "group": "queue",
+   "parent": "rump",
+   "primitive": "cylinder",
+   "pos": [
+    0,
+    1.2,
+    1.0
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.7
+   ],
+   "color": "fur_dark",
+   "detail": "Queue épaisse qui part de la croupe et monte vers l'arrière à 60°, à 6 côtés, s'affine vers le haut.",
+   "rot": [
+    -55,
+    0,
+    0
+   ],
+   "sides": 6,
+   "taper": 0.6
+  },
+  {
+   "id": "tail_2",
+   "name": "Queue, segment haut",
+   "group": "queue",
+   "parent": "tail_1",
+   "primitive": "cylinder",
+   "pos": [
+    0,
+    1.8,
+    1.3
+   ],
+   "size": [
+    0.4,
+    0.4,
+    0.5
+   ],
+   "color": "fur_dark",
+   "detail": "Segment final plus fin, presque vertical (-80°), qui porte la nageoire.",
+   "rot": [
+    -75,
+    0,
+    0
+   ],
+   "sides": 6,
+   "taper": 0.8
+  },
+  {
+   "id": "tail_fin",
+   "name": "Nageoire de queue",
+   "group": "queue",
+   "parent": "tail_2",
+   "primitive": "box",
+   "pos": [
+    0,
+    1.95,
+    1.4
+   ],
+   "size": [
+    0.9,
+    0.12,
+    0.5
+   ],
+   "color": "red",
+   "detail": "Nageoire plate et large en rouge, qui s'élargit en éventail au bout de la queue.",
+   "rot": [
+    -75,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fin_stripe",
+   "name": "Liseré de nageoire",
+   "group": "queue",
+   "parent": "tail_fin",
+   "primitive": "box",
+   "pos": [
+    0,
+    1.95,
+    1.48
+   ],
+   "size": [
+    0.92,
+    0.05,
+    0.08
+   ],
+   "color": "yellow",
+   "detail": "Liseré jaune posé sur le bord supérieur de la nageoire, qui suit la même inclinaison.",
+   "rot": [
+    -75,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -1.25,
+    0.7
+   ],
+   "size": [
+    1.1,
+    1.0,
+    0.85
+   ],
+   "color": "fur_dark",
+   "detail": "Tête large et aplatie, plus haute que large en vue de côté ; icosphère facettée.",
+   "subdiv": 1
+  },
+  {
+   "id": "upper_jaw",
+   "name": "Mâchoire supérieure",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.6,
+    0.85
+   ],
+   "size": [
+    0.85,
+    0.9,
+    0.36
+   ],
+   "color": "fur_dark",
+   "detail": "Museau large en tronc de pyramide, rétréci vers l'avant, porte la rangée de crocs du haut.",
+   "taper": 0.85
+  },
+  {
+   "id": "mouth_in",
+   "name": "Intérieur de gueule",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.45,
+    0.66
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.1
+   ],
+   "color": "mouth_red",
+   "detail": "Plaque rouge-rose entre les deux mâchoires, visible gueule ouverte."
+  },
+  {
+   "id": "lower_jaw",
+   "name": "Mâchoire inférieure",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.55,
+    0.5
+   ],
+   "size": [
+    0.78,
+    0.8,
+    0.16
+   ],
+   "color": "belly",
+   "detail": "Mâchoire blanc-gris basculée de 15° vers le bas à l'avant : bouche ouverte.",
+   "rot": [
+    15,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tooth_up",
+   "name": "Crocs du haut",
+   "group": "tete",
+   "parent": "upper_jaw",
+   "primitive": "cone",
+   "pos": [
+    0.28,
+    -1.9,
+    0.6
+   ],
+   "size": [
+    0.08,
+    0.08,
+    0.16
+   ],
+   "color": "cream",
+   "detail": "Petit croc crème pointant vers le bas, rangée du haut ; copie miroir (pyramide 4 côtés).",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_low",
+   "name": "Crocs du bas",
+   "group": "tete",
+   "parent": "lower_jaw",
+   "primitive": "cone",
+   "pos": [
+    0.25,
+    -1.85,
+    0.6
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.14
+   ],
+   "color": "cream",
+   "detail": "Croc crème pointant vers le haut, sorti de la mâchoire blanche ; miroir à gauche.",
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "face_white",
+   "name": "Joue blanche",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.52,
+    -1.7,
+    0.98
+   ],
+   "size": [
+    0.3,
+    0.4,
+    0.1
+   ],
+   "color": "belly",
+   "detail": "Plaque blanc-gris en biseau sur la joue, juste devant l'œil ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "brow_mask",
+   "name": "Bandeau noir",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.35,
+    1.08
+   ],
+   "size": [
+    0.95,
+    0.5,
+    0.14
+   ],
+   "color": "black_mask",
+   "detail": "Bandeau noir qui barre le haut de la tête au-dessus des yeux, centré en X=0.",
+   "taper": 0.9
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.38,
+    -1.3,
+    0.96
+   ],
+   "size": [
+    0.2,
+    0.06,
+    0.1
+   ],
+   "color": "eye_orange",
+   "detail": "Œil orange en fente étroite, légèrement incliné vers l'intérieur ; émissif ; miroir à gauche.",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "fl_leg",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.6,
+    0.35
+   ],
+   "size": [
+    0.42,
+    0.5,
+    0.7
+   ],
+   "color": "fur_dark",
+   "detail": "Patte avant trapue, légèrement conique, descend du poitrail au sol ; miroir à gauche.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "fl_paw",
+   "name": "Pied avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.85,
+    0.12
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.24
+   ],
+   "color": "fur_dark",
+   "detail": "Pied large et plat qui dépasse vers l'avant (-Y) ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "claw_in",
+   "name": "Griffe avant interne",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.36,
+    -1.27,
+    0.1
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.24
+   ],
+   "color": "cream",
+   "detail": "Griffe crème côté interne, pointe vers l'avant (-Y) ; pyramide 5 côtés.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_mid",
+   "name": "Griffe avant centrale",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.5,
+    -1.28,
+    0.1
+   ],
+   "size": [
+    0.11,
+    0.11,
+    0.28
+   ],
+   "color": "cream",
+   "detail": "Griffe centrale, la plus longue des trois ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_out",
+   "name": "Griffe avant externe",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.64,
+    -1.27,
+    0.1
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.24
+   ],
+   "color": "cream",
+   "detail": "Griffe crème côté externe, identique à la griffe interne ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "band_fl",
+   "name": "Bande rouge avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.6,
+    0.6
+   ],
+   "size": [
+    0.46,
+    0.54,
+    0.16
+   ],
+   "color": "red",
+   "detail": "Bande rouge qui entoure la patte avant à mi-hauteur ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "stripe_fl",
+   "name": "Liseré jaune avant",
+   "group": "pattes",
+   "parent": "band_fl",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.6,
+    0.69
+   ],
+   "size": [
+    0.47,
+    0.56,
+    0.03
+   ],
+   "color": "yellow",
+   "detail": "Fine lame jaune posée sur le dessus de la bande rouge, légèrement plus large ; miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_leg",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.45,
+    0.55,
+    0.35
+   ],
+   "size": [
+    0.46,
+    0.6,
+    0.7
+   ],
+   "color": "fur_dark",
+   "detail": "Patte arrière trapue, un peu plus courte et plus large en haut ; miroir à gauche.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "rl_paw",
+   "name": "Pied arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.46,
+    0.6,
+    0.12
+   ],
+   "size": [
+    0.5,
+    0.7,
+    0.24
+   ],
+   "color": "fur_dark",
+   "detail": "Pied arrière plat, dépasse vers l'avant de la patte ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_claw_a",
+   "name": "Griffe arrière interne",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.32,
+    0.2,
+    0.1
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "color": "cream",
+   "detail": "Griffe crème pointant vers l'avant (-Y), côté interne ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "rl_claw_b",
+   "name": "Griffe arrière externe",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.6,
+    0.2,
+    0.1
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "color": "cream",
+   "detail": "Griffe crème côté externe, même taille que la précédente ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "band_rl",
+   "name": "Bande rouge arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.45,
+    0.55,
+    0.55
+   ],
+   "size": [
+    0.5,
+    0.64,
+    0.16
+   ],
+   "color": "red",
+   "detail": "Bande rouge sur la cuisse arrière, à mi-hauteur de la patte ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "stripe_rl",
+   "name": "Liseré jaune arrière",
+   "group": "pattes",
+   "parent": "band_rl",
+   "primitive": "box",
+   "pos": [
+    0.45,
+    0.55,
+    0.65
+   ],
+   "size": [
+    0.5,
+    0.64,
+    0.03
+   ],
+   "color": "yellow",
+   "detail": "Lame jaune au-dessus de la bande rouge de la cuisse ; miroir à gauche.",
+   "mirror_x": true
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_15_orque_dino_magma`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 9 matériaux de la palette (`mat_fur_dark`, `mat_fur_mid`, `mat_belly`, `mat_red`, `mat_yellow`, `mat_eye_orange`, `mat_mouth_red`, `mat_cream`, `mat_black_mask`) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 1.0×2.0×0.9, centre (0,0.1,0.6)). Appliquer l'échelle (Ctrl+A) ; shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `belly` (icosphère 0.82×1.6×0.5 en (0,-0.15,0.42), matériau blanc-gris) puis `chest` (icosphère 1.1×0.8×0.95 en (0,-0.7,0.6)) et `rump` (icosphère 0.95×0.8×0.85 en (0,0.6,0.62), violet ardoise) : le poitrail avance vers -Y et la croupe reste plus claire que le dos.",
+  "Poser l'aileron `dorsal_fin` : prisme triangulaire 0.9×0.12×0.6 en (0,0.3,1.4), rot [0,0,90] pour que la base suive Y, couleur `fur_mid`. Sa base repose sur le dos (z≈1.1) ; la pointe monte à z≈1.7.",
+  "Construire la queue : `tail_1` (cylindre 6 côtés, taper 0.6, rot [-60,0,0], centre (0,1.43,1.05)) part de la croupe et monte vers l'arrière ; `tail_2` (cylindre 6 côtés, taper 0.8, rot [-80,0,0], centre (0,2.19,1.35)) prolonge le segment presque à la verticale.",
+  "Ajouter la nageoire `tail_fin` (boîte rouge 0.9×0.12×0.5 en (0,2.4,1.42), rot [-80,0,0]) au bout de `tail_2`, puis le liseré `fin_stripe` (boîte jaune fine 0.92×0.05×0.08, rot [-80,0,0]) sur son bord supérieur.",
+  "Construire la tête : `head` (icosphère 1.1×1.0×0.85 en (0,-1.25,0.7), parentée à `chest`), puis `upper_jaw` (boîte taper 0.85, 0.85×0.9×0.36 en (0,-1.6,0.85)) pour le museau large.",
+  "Ouvrir la gueule : `mouth_in` (plaque rouge 0.7×0.7×0.1 en (0,-1.45,0.66)) entre les deux mâchoires, puis `lower_jaw` (boîte blanc-gris 0.78×0.8×0.16 en (0,-1.55,0.5), rot [15,0,0]) basculée vers le bas à l'avant.",
+  "Poser les crocs : `tooth_up` (cône 4 côtés, rot [180,0,0], pointe vers le bas, en (0.28,-1.9,0.6), miroir) sur la mâchoire du haut, et `tooth_low` (cône 4 côtés pointant vers le haut en (0.25,-1.85,0.6), miroir) sur la mâchoire du bas.",
+  "Poser le bandeau `brow_mask` (boîte noire 0.95×0.5×0.14 en (0,-1.35,1.08), taper 0.9) qui barre le haut de la tête, puis les yeux `eye` (boîte orange émissive 0.2×0.06×0.1, rot [0,10,0], miroir) juste en dessous.",
+  "Ajouter la joue blanche `face_white` (boîte 0.3×0.4×0.1 en (0.52,-1.7,0.98), rot [0,0,15], miroir) entre l'œil et le museau, pour casser le noir de la tête.",
+  "Construire la patte avant `fl_leg` (boîte taper 0.85, 0.42×0.5×0.7 en (0.5,-0.6,0.35), miroir) puis le pied `fl_paw` (boîte plate 0.5×0.7×0.24 en (0.5,-0.85,0.12)) qui dépasse vers -Y. Toujours créer le côté +X d'abord.",
+  "Ajouter les trois griffes crème de chaque patte avant : `claw_in` (x=0.36), `claw_mid` (x=0.5, la plus longue, 0.28) et `claw_out` (x=0.64), cônes 5 côtés en rot [90,0,0] pour pointer vers -Y, parentés à `fl_paw`.",
+  "Poser les bandes des pattes avant : `band_fl` (boîte rouge 0.46×0.54×0.16 en (0.5,-0.6,0.6), miroir) puis la lame jaune `stripe_fl` (0.47×0.56×0.03 en z=0.69) sur le dessus de la bande.",
+  "Construire la patte arrière `rl_leg` (boîte taper 0.85, 0.46×0.6×0.7 en (0.45,0.55,0.35), parentée à `rump`, miroir), puis le pied `rl_paw` (boîte plate 0.5×0.7×0.24 en (0.46,0.6,0.12)).",
+  "Ajouter les deux griffes crème arrière `rl_claw_a` (x=0.32) et `rl_claw_b` (x=0.6), cônes 5 côtés de 0.2 en rot [90,0,0], puis la bande `band_rl` (boîte rouge 0.5×0.64×0.16 en (0.45,0.55,0.55)) et son liseré jaune `stripe_rl` (z=0.65).",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la fiche (superposer les vues), vérifier que tout est en shading Flat, appliquer échelles/rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (yeux orange) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "Les deux côtés de chaque patte doivent avoir exactement les mêmes proportions : patte avant 0.42×0.5×0.7, patte arrière 0.46×0.6×0.7, pied avant 0.5×0.7×0.24.",
+  "Le bandeau noir `brow_mask` et l'aileron `dorsal_fin` sont centrés en X=0 : pas de copie miroir pour ces deux pièces.",
+  "La mâchoire inférieure et la gueule restent visibles de face : la gueule doit rester ouverte (rot +15° sur X) ; aucune pièce de la tête ne dépasse la largeur de 1.1 m.",
+  "Les pièces se chevauchent volontairement (pas d'espace visible entre poitrail, tête et ventre) ; aucune géométrie n'est détachée du parent sans raison.",
+  "Budget : ≤ 1600 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Griffes et crocs = cônes nets : crocs 4 côtés, griffes 5 côtés ; aucune pointe arrondie."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique, face caméra légèrement en plongée ; gueule ouverte, pattes avant écartées, queue relevée. Pas de pose de combat dans la capture.",
+  "idle": "Respiration : poitrail (`chest`) ±2 % en Z sur 1.6 s ; queue (`tail_1`) oscille ±5° en X sur 2.4 s ; aileron dorsal fixe.",
+  "attack": "La mâchoire `lower_jaw` s'ouvre à +25° en 0.15 s, la tête `head` avance de 0.2 m vers -Y, la queue (`tail_1`) se redresse de 10° en X."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petites braises orange autour de la gueule et des bandes rouges."
+ ],
+ "checklist": [
+  "Vue Front : gueule ouverte visible, mâchoire inférieure blanche, deux yeux orange symétriques sous le bandeau noir.",
+  "Vue Front : aileron dorsal triangulaire centré en X=0 au milieu du dos.",
+  "Vue Profil : tête la plus avancée (-Y), queue relevée qui dépasse la croupe avec sa nageoire rouge au bout.",
+  "Vue Dessus : nageoire de queue large et horizontale, corps étroit au centre.",
+  "Les 4 pieds touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Toutes les griffes sont crème et pointent vers l'avant (-Y) ; crocs crème visibles dans la gueule.",
+  "Palette identique à la fiche (9 couleurs, 1 émissif orange sur les yeux).",
+  "Shading Flat, 0 modificateur, ≤ 1600 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : ne pas échanger X/Z après avoir tourné un cylindre ou un prisme (rot [-60,0,0] pour la queue, rot [0,0,90] pour l'aileron).",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "La queue et l'aileron ne sont pas symétriques par rapport à X : la queue part du centre, l'aileron est centré ; ne pas les dupliquer en miroir.",
+  "Les bandes rouges des pattes doivent dépasser la patte de quelques millimètres sinon elles disparaissent dans le volume."
+ ]
+}

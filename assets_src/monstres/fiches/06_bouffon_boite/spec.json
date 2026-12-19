@@ -1,0 +1,823 @@
+{
+ "id": "06",
+ "slug": "bouffon_boite",
+ "name": "Bouffon dans sa boîte à surprise",
+ "reference_image": "refs/06.jpg",
+ "category": "objet",
+ "summary": "Tête de bouffon blanche et rouge à bonnet rouge et noir violacé recourbé, collerette crème à pointes rouges, grelot doré au bout de la corne ; il sort d'une boîte rouge bordeaux à losanges crème, sur un ressort doré, avec manivelle dorée sur le flanc droit.",
+ "dimensions": {
+  "width": 1.5,
+  "depth": 1.15,
+  "height": 2.2
+ },
+ "poly_budget": 1400,
+ "silhouette": {
+  "front": "Boîte carrée large et basse au sol ; ressort doré qui monte au centre ; tête blanche plus haute avec bonnet rouge penché vers la gauche de l'image (côté -X) ; collerette crème en disque sous la tête, bordée de pointes rouges ; corne noire qui part vers la droite (+X) puis se recourbe, grelot doré pendant au bout.",
+  "side": "Boîte rectangulaire à couvercle ouvert basculé vers l'arrière, ressort vertical bien visible, tête avancée vers -Y avec gueule en dents de scie, corne sombre tendue vers +X puis enroulée, manivelle dorée qui dépasse du flanc droit.",
+  "back": "Dos de la caisse bordeaux avec filets dorés en haut et en bas, ressort en hélice couvrant le centre, arrière du bonnet rouge, corne noire qui enjambe la droite du modèle ; déduit, non visible sur la capture.",
+  "top": "Ouverture carrée de la caisse vue d'en haut avec son intérieur bordeaux foncé ; tête ronde et ressort au centre ; bonnet rouge décalé à gauche et corne qui file vers la droite avec le grelot au bout ; déduit en partie."
+ },
+ "palette": [
+  {
+   "id": "box_red",
+   "name": "Rouge bordeaux",
+   "hex": "#A61E3E",
+   "use": "Caisse, couvercle, flancs",
+   "finish": "matte"
+  },
+  {
+   "id": "hat_red",
+   "name": "Rouge vif",
+   "hex": "#D42A4E",
+   "use": "Bonnet, liseré de collerette, losanges des joues",
+   "finish": "matte"
+  },
+  {
+   "id": "hat_dark",
+   "name": "Noir violacé",
+   "hex": "#2A1F33",
+   "use": "Corne du bonnet, boucle de la corne",
+   "finish": "glossy"
+  },
+  {
+   "id": "face_cream",
+   "name": "Crème blanc",
+   "hex": "#F4EBDD",
+   "use": "Visage, collerette, dents, losanges de la caisse",
+   "finish": "matte"
+  },
+  {
+   "id": "ink_dark",
+   "name": "Encre noire",
+   "hex": "#1E1A24",
+   "use": "Sourcils et contours sombres",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_pink",
+   "name": "Rose magenta",
+   "hex": "#E0307A",
+   "use": "Yeux en fente",
+   "finish": "emissive"
+  },
+  {
+   "id": "mouth_red",
+   "name": "Rouge sombre",
+   "hex": "#6E0F24",
+   "use": "Bouche, intérieur de la caisse",
+   "finish": "matte"
+  },
+  {
+   "id": "gold",
+   "name": "Or",
+   "hex": "#E7B33C",
+   "use": "Ressort, grelot, manivelle, clous, étoile du front, filets",
+   "finish": "metal"
+  }
+ ],
+ "parts": [
+  {
+   "id": "box_base",
+   "name": "Caisse",
+   "group": "boite",
+   "parent": null,
+   "primitive": "box",
+   "pos": [
+    0,
+    0,
+    0.25
+   ],
+   "size": [
+    0.9,
+    0.8,
+    0.5
+   ],
+   "color": "box_red",
+   "detail": "Caisse carrée basse, racine de toute la hiérarchie, pleine largeur 0.9 m, posée sur z=0."
+  },
+  {
+   "id": "box_lid",
+   "name": "Couvercle ouvert",
+   "group": "boite",
+   "parent": "box_base",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.5,
+    0.62
+   ],
+   "size": [
+    0.9,
+    0.05,
+    0.3
+   ],
+   "color": "box_red",
+   "detail": "Couvercle plat basculé d'environ 60° vers l'arrière, charnière sur l'arête haute du dos.",
+   "rot": [
+    -60,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "box_inner",
+   "name": "Intérieur de caisse",
+   "group": "boite",
+   "parent": "box_base",
+   "primitive": "box",
+   "pos": [
+    0,
+    0,
+    0.49
+   ],
+   "size": [
+    0.8,
+    0.7,
+    0.02
+   ],
+   "color": "mouth_red",
+   "detail": "Plaque bordeaux foncé qui simule l'intérieur visible par l'ouverture du dessus."
+  },
+  {
+   "id": "diamond_c",
+   "name": "Losange central",
+   "group": "boite",
+   "parent": "box_base",
+   "primitive": "octa",
+   "pos": [
+    0,
+    -0.41,
+    0.25
+   ],
+   "size": [
+    0.14,
+    0.02,
+    0.24
+   ],
+   "color": "face_cream",
+   "detail": "Losange crème centré sur la face avant (-Y), allongé en hauteur."
+  },
+  {
+   "id": "diamond_s",
+   "name": "Losange latéral",
+   "group": "boite",
+   "parent": "box_base",
+   "primitive": "octa",
+   "pos": [
+    0.26,
+    -0.41,
+    0.25
+   ],
+   "size": [
+    0.14,
+    0.02,
+    0.24
+   ],
+   "color": "face_cream",
+   "detail": "Losange crème identique au central, décalé à x=+0.26 ; copie miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "gold_rail_front",
+   "name": "Filet doré avant",
+   "group": "ferrures",
+   "parent": "box_base",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.41,
+    0.5
+   ],
+   "size": [
+    0.92,
+    0.04,
+    0.06
+   ],
+   "color": "gold",
+   "detail": "Filet doré horizontal qui borde l'arête haute de la face avant."
+  },
+  {
+   "id": "gold_rail_back",
+   "name": "Filet doré arrière",
+   "group": "ferrures",
+   "parent": "box_base",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.41,
+    0.5
+   ],
+   "size": [
+    0.92,
+    0.04,
+    0.06
+   ],
+   "color": "gold",
+   "detail": "Même filet doré sur l'arête haute arrière, symétrique du précédent."
+  },
+  {
+   "id": "stud_front",
+   "name": "Clou d'angle avant",
+   "group": "ferrures",
+   "parent": "box_base",
+   "primitive": "box",
+   "pos": [
+    0.45,
+    -0.41,
+    0.25
+   ],
+   "size": [
+    0.08,
+    0.04,
+    0.5
+   ],
+   "color": "gold",
+   "detail": "Bande dorée verticale sur l'arête avant, aux coins ; copie miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "stud_back",
+   "name": "Clou d'angle arrière",
+   "group": "ferrures",
+   "parent": "box_base",
+   "primitive": "box",
+   "pos": [
+    0.45,
+    0.41,
+    0.25
+   ],
+   "size": [
+    0.08,
+    0.04,
+    0.5
+   ],
+   "color": "gold",
+   "detail": "Bande dorée verticale sur l'arête arrière, miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "crank_rod",
+   "name": "Axe de manivelle",
+   "group": "mecanisme",
+   "parent": "box_base",
+   "primitive": "cylinder",
+   "pos": [
+    0.6,
+    0.1,
+    0.25
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.3
+   ],
+   "color": "gold",
+   "detail": "Tige dorée horizontale sortant du flanc droit (+X), axe selon X.",
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "crank_knob",
+   "name": "Poignée de manivelle",
+   "group": "mecanisme",
+   "parent": "crank_rod",
+   "primitive": "ico",
+   "pos": [
+    0.78,
+    0.1,
+    0.25
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "color": "gold",
+   "detail": "Petite boule dorée au bout de l'axe, icosphère basse résolution.",
+   "subdiv": 0
+  },
+  {
+   "id": "spring_1",
+   "name": "Spire du ressort 1",
+   "group": "ressort",
+   "parent": "box_base",
+   "primitive": "torus",
+   "pos": [
+    0,
+    0,
+    0.6
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Première spire dorée horizontale, sortie du fond de la caisse ; axe selon Z.",
+   "sides": 10,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "spring_2",
+   "name": "Spire du ressort 2",
+   "group": "ressort",
+   "parent": "spring_1",
+   "primitive": "torus",
+   "pos": [
+    0.04,
+    0.02,
+    0.73
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Spire décalée de 4 cm vers +X pour suggérer l'hélice inclinée.",
+   "sides": 10,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "spring_3",
+   "name": "Spire du ressort 3",
+   "group": "ressort",
+   "parent": "spring_2",
+   "primitive": "torus",
+   "pos": [
+    -0.03,
+    -0.02,
+    0.86
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Spire qui repart vers -X, contrepoids de la précédente.",
+   "sides": 10,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "spring_4",
+   "name": "Spire du ressort 4",
+   "group": "ressort",
+   "parent": "spring_3",
+   "primitive": "torus",
+   "pos": [
+    0.03,
+    0.01,
+    0.99
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Quatrième spire, légèrement plus près de l'axe central.",
+   "sides": 10,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "spring_5",
+   "name": "Spire du ressort 5",
+   "group": "ressort",
+   "parent": "spring_4",
+   "primitive": "torus",
+   "pos": [
+    -0.02,
+    0,
+    1.12
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Dernière spire sous la tête, c'est elle qui porte le bouffon.",
+   "sides": 10,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "head_core",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "spring_5",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0,
+    1.5
+   ],
+   "size": [
+    0.52,
+    0.46,
+    0.5
+   ],
+   "color": "face_cream",
+   "detail": "Crâne blanc facetté, légèrement plus large que haut, icosphère subdiv 1.",
+   "subdiv": 1
+  },
+  {
+   "id": "face_plate",
+   "name": "Masque du visage",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.2,
+    1.5
+   ],
+   "size": [
+    0.44,
+    0.12,
+    0.44
+   ],
+   "color": "face_cream",
+   "detail": "Plaque blanche en trapèze qui avance vers -Y, rétrécie vers le menton.",
+   "taper": 0.8
+  },
+  {
+   "id": "hat_cap",
+   "name": "Bonnet rouge",
+   "group": "bonnet",
+   "parent": "head_core",
+   "primitive": "cone",
+   "pos": [
+    -0.12,
+    0.02,
+    1.9
+   ],
+   "size": [
+    0.42,
+    0.4,
+    0.42
+   ],
+   "color": "hat_red",
+   "detail": "Pointe rouge du bonnet, penchée vers -X et l'arrière (rot Y=-20).",
+   "rot": [
+    0,
+    -20,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "horn_1",
+   "name": "Corne du bonnet",
+   "group": "bonnet",
+   "parent": "head_core",
+   "primitive": "cone",
+   "pos": [
+    0.3,
+    0,
+    1.86
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.5
+   ],
+   "color": "hat_dark",
+   "detail": "Corne noire violacée qui part vers +X, pointe effilée, axe selon X.",
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "horn_curl",
+   "name": "Boucle de la corne",
+   "group": "bonnet",
+   "parent": "horn_1",
+   "primitive": "torus",
+   "pos": [
+    0.78,
+    0,
+    1.72
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.12
+   ],
+   "color": "hat_dark",
+   "detail": "Enroulement final de la corne, anneau dans le plan XZ, redescend vers le bas.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 8,
+   "ring_ratio": 0.25
+  },
+  {
+   "id": "bell",
+   "name": "Grelot",
+   "group": "bonnet",
+   "parent": "horn_curl",
+   "primitive": "ico",
+   "pos": [
+    0.98,
+    0,
+    1.4
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "color": "gold",
+   "detail": "Petit grelot doré pendant sous la boucle de la corne.",
+   "subdiv": 0
+  },
+  {
+   "id": "collar_ruff",
+   "name": "Collerette",
+   "group": "collerette",
+   "parent": "head_core",
+   "primitive": "cylinder",
+   "pos": [
+    0,
+    0,
+    1.22
+   ],
+   "size": [
+    0.8,
+    0.75,
+    0.2
+   ],
+   "color": "face_cream",
+   "detail": "Disque crème horizontal sous la tête, plus large que la tête, à 12 côtés.",
+   "sides": 12
+  },
+  {
+   "id": "collar_edge",
+   "name": "Liseré de collerette",
+   "group": "collerette",
+   "parent": "collar_ruff",
+   "primitive": "torus",
+   "pos": [
+    0,
+    0,
+    1.13
+   ],
+   "size": [
+    0.82,
+    0.77,
+    0.08
+   ],
+   "color": "hat_red",
+   "detail": "Anneau rouge autour du bord bas de la collerette, souligne sa forme ronde.",
+   "sides": 12,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "ruff_spike",
+   "name": "Pointe de collerette",
+   "group": "collerette",
+   "parent": "collar_ruff",
+   "primitive": "triprism",
+   "pos": [
+    0.38,
+    -0.26,
+    1.08
+   ],
+   "size": [
+    0.16,
+    0.08,
+    0.22
+   ],
+   "color": "hat_red",
+   "detail": "Dent triangulaire rouge pendant vers le bas au bord de la collerette ; copie miroir.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "eye_pink",
+   "name": "Œil",
+   "group": "visage",
+   "parent": "face_plate",
+   "primitive": "box",
+   "pos": [
+    0.13,
+    -0.3,
+    1.56
+   ],
+   "size": [
+    0.14,
+    0.03,
+    0.07
+   ],
+   "color": "eye_pink",
+   "detail": "Fente rose en amande, légèrement inclinée ; copie miroir à gauche.",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "brow",
+   "name": "Sourcil",
+   "group": "visage",
+   "parent": "face_plate",
+   "primitive": "box",
+   "pos": [
+    0.14,
+    -0.31,
+    1.66
+   ],
+   "size": [
+    0.17,
+    0.03,
+    0.04
+   ],
+   "color": "ink_dark",
+   "detail": "Sourcil noir oblique, bas côté intérieur, donne l'air méchant ; miroir à gauche.",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "mouth_grin",
+   "name": "Bouche",
+   "group": "visage",
+   "parent": "face_plate",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.27,
+    1.36
+   ],
+   "size": [
+    0.36,
+    0.03,
+    0.14
+   ],
+   "color": "mouth_red",
+   "detail": "Large sourire rouge sombre qui occupe toute la largeur du masque."
+  },
+  {
+   "id": "tooth_u",
+   "name": "Dent du haut",
+   "group": "visage",
+   "parent": "mouth_grin",
+   "primitive": "cone",
+   "pos": [
+    0.1,
+    -0.3,
+    1.39
+   ],
+   "size": [
+    0.07,
+    0.04,
+    0.12
+   ],
+   "color": "face_cream",
+   "detail": "Dent pointue crème qui pend du bord supérieur de la bouche ; miroir à gauche.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_l",
+   "name": "Dent du bas",
+   "group": "visage",
+   "parent": "mouth_grin",
+   "primitive": "cone",
+   "pos": [
+    0.1,
+    -0.3,
+    1.33
+   ],
+   "size": [
+    0.06,
+    0.04,
+    0.1
+   ],
+   "color": "face_cream",
+   "detail": "Dent crème pointant vers le haut depuis le bord inférieur ; miroir à gauche.",
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "star_gold",
+   "name": "Étoile du front",
+   "group": "visage",
+   "parent": "face_plate",
+   "primitive": "octa",
+   "pos": [
+    0.1,
+    -0.27,
+    1.72
+   ],
+   "size": [
+    0.08,
+    0.03,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Petit losange doré sur le front, au-dessus du sourcil ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "cheek_diamond",
+   "name": "Losange de joue",
+   "group": "visage",
+   "parent": "face_plate",
+   "primitive": "octa",
+   "pos": [
+    0.22,
+    -0.24,
+    1.4
+   ],
+   "size": [
+    0.1,
+    0.03,
+    0.12
+   ],
+   "color": "hat_red",
+   "detail": "Losange rouge sur la pommette, à l'extérieur de la bouche ; copie miroir.",
+   "mirror_x": true
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1). Créer une collection `monster_06_bouffon_boite`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 8 matériaux de la palette (`mat_box_red`, `mat_hat_red`, `mat_hat_dark`, `mat_face_cream`, `mat_ink_dark`, `mat_eye_pink`, `mat_mouth_red`, `mat_gold`) avant tout objet.",
+  "Créer `box_base` (cube 0.9 × 0.8 × 0.5, centre (0,0,0.25)). Appliquer l'échelle (Ctrl+A), shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Ajouter `box_inner` (plaque 0.8 × 0.7 × 0.02 à z=0.49, matériau mouth_red) pour l'intérieur sombre, puis `box_lid` (plaque 0.9 × 0.05 × 0.3 basculée de -60° sur X) à l'arrière de la caisse, charnière sur l'arête haute du dos.",
+  "Poser les losanges de la face avant : `diamond_c` (octaèdre crème au centre, y=-0.41) puis `diamond_s` (même octaèdre à x=+0.26, miroir à gauche). Ces losanges sont posés à plat contre la face, pas en relief.",
+  "Ajouter les ferrures dorées : `gold_rail_front` et `gold_rail_back` (filets 0.92 × 0.04 × 0.06 sur les arêtes hautes avant et arrière), puis `stud_front` et `stud_back` (bandes verticales 0.08 × 0.04 × 0.5 aux coins x=±0.45, Ctrl+A après miroir).",
+  "Monter la manivelle : `crank_rod` (cylindre 8 côtés, axe X, centre (0.6,0.1,0.25)) qui sort du flanc droit, puis `crank_knob` (petite icosphère dorée subdiv 0 au bout, x=0.78) parentée à `crank_rod`.",
+  "Construire le ressort : `spring_1` (tore horizontal 0.42 m, ring_ratio 0.2, axe Z) posé dans le fond de la caisse à z=0.6, puis `spring_2`, `spring_3`, `spring_4` et `spring_5` empilés tous les 0.13 m, en décalant chaque spire de quelques centimètres en X et Y pour suggérer l'hélice.",
+  "Créer le crâne `head_core` (icosphère subdiv 1, 0.52 × 0.46 × 0.5 à (0,0,1.5)), parenté à `spring_5`. Vérifier que la base de la tête repose sur la dernière spire sans la traverser.",
+  "Ajouter le masque `face_plate` (boîte taper 0.8, 0.44 × 0.12 × 0.44, centre (0,-0.2,1.5)) collée sur la face avant de `head_core`, en crème.",
+  "Poser la bouche : `mouth_grin` (boîte rouge sombre 0.36 × 0.03 × 0.14 à (0,-0.27,1.36)), puis les dents `tooth_u` (cône 4 côtés pointe vers le bas, copie miroir) et `tooth_l` (cône 4 côtés pointe vers le haut, copie miroir) fixées au bord de la bouche.",
+  "Placer les yeux et sourcils : `eye_pink` (fente émissive 0.14 × 0.03 × 0.07, rot Z=-15°, miroir) et `brow` (sourcil noir 0.17 × 0.03 × 0.04, rot Z=-20°, miroir), tous deux parentés à `face_plate`.",
+  "Ajouter les décors du visage : `star_gold` (petit losange doré sur le front, miroir) et `cheek_diamond` (losange rouge sur la pommette, miroir), parentés à `face_plate`.",
+  "Construire le bonnet : `hat_cap` (cône 6 côtés, 0.45 × 0.42 × 0.5, rot Y=-20°, penché vers -X) posé sur `head_core`, puis `horn_1` (cône 6 côtés couché sur X, rot Y=90°, pointe vers +X).",
+  "Courber la corne : `horn_curl` (tore de 0.42 m, rot X=90°, ring_ratio 0.25, plan XZ) parenté à `horn_1`, puis `bell` (petite icosphère dorée 0.14 m, subdiv 0) pendue sous la boucle, parentée à `horn_curl`.",
+  "Monter la collerette : `collar_ruff` (cylindre 12 côtés 1.1 × 1.0 × 0.25 à z=1.25, sous la tête) puis `collar_edge` (tore rouge ring_ratio 0.12 à z=1.12, parenté à `collar_ruff`) pour souligner le bord.",
+  "Ajouter les pointes de la collerette : `ruff_spike` (prisme triangulaire rouge 0.16 × 0.08 × 0.22, rot X=180° pour pointer vers le bas, à x=0.5, y=-0.32, copie miroir) répartis le long du bord, parentés à `collar_ruff`.",
+  "Contrôle d'ensemble : comparer Front, Profil droit et Dessus à la capture (superposer les vues), vérifier que tout est en shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "La boîte est la racine : sa face avant regarde vers -Y, centrée en X=0, base posée exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (yeux roses) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "La tête reste plus haute que la caisse : crâne centré à z=1.5, bonnet culminant près de z=2.2 ; la caisse fait 0.5 m de haut, le ressort relie les deux sans trou.",
+  "La corne s'étend vers +X seulement : pas de copie miroir pour `horn_1`, `horn_curl` ni `bell`, ce sont des pièces uniques.",
+  "Les pièces se chevauchent volontairement (base de la tête dans la dernière spire, collerette sous le crâne) ; aucune géométrie n'est détachée du parent sans raison.",
+  "Budget : ≤ 1400 triangles au total ; une icosphère = subdiv 1 maximum, seule `head_core` est subdivisée.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Les losanges et étoiles sont des octaèdres aplatis sur l'axe Y ; les dents sont des cônes 4 côtés, le bonnet un cône 6 côtés."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra, bouffon sorti de la boîte, bouche ouverte en sourire, corne recourbée vers la droite, grelot pendant.",
+  "idle": "Ressort qui oscille : `spring_1` à `spring_5` en pendule ±3° sur X en décalé de 0.1 s ; tête `head_core` qui se balance ±4° en Z ; grelot `bell` qui tinte ±6° sur Z.",
+  "attack": "Le bouffon saute hors de la boîte : `head_core` monte de 0.4 m en 0.2 s et avance vers -Y de 0.2 m, le ressort se comprime puis se détend (`spring_5` monte de 0.2 m) ; yeux `eye_pink` qui pulsent (emission 2→6)."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petites étoiles dorées autour de la tête au moment du surgissement."
+ ],
+ "checklist": [
+  "Vue Front : tête blanche centrée, bonnet rouge penché à gauche, corne noire qui part à droite avec le grelot doré pendant.",
+  "Vue Front : caisse bordeaux large avec trois losanges crème centrés et deux filets dorés en haut.",
+  "Vue Profil : la face de la tête avance vers -Y, la caisse est basse et le ressort vertical au centre.",
+  "Vue Dessus : ouverture carrée de la caisse visible, ressort au centre, corne qui file vers +X.",
+  "La base de la caisse touche z=0 ; aucune pièce n'est sous le sol.",
+  "Collerette crème bordée de pointes rouges, symétrique en X.",
+  "Palette identique à la fiche (8 matériaux, 1 émissif).",
+  "Shading Flat, 0 modificateur, ≤ 1400 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour la corne, bien tourner le cône de 90° sur Y pour qu'il pointe vers +X, sans échanger X et Z.",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle, y compris la tête.",
+  "La corne et le bonnet ne sont pas symétriques : ne jamais appliquer `mirror_x` à `hat_cap`, `horn_1`, `horn_curl` ou `bell`, sinon on obtient deux cornes."
+ ]
+}

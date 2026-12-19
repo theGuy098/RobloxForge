@@ -1,0 +1,551 @@
+{
+ "id": "31",
+ "slug": "corbeau_turquoise",
+ "name": "Corbeau turquoise",
+ "reference_image": "refs/31.jpg",
+ "category": "bipede",
+ "summary": "Oiseau trapu turquoise posé sur deux pattes jaune-vert, poitrail dégradé menthe puis jaune-vert, grosse aile repliée vert-olive sur le flanc droit (la plus visible), bec jaune pointu, yeux fermés en fente, petite touffe blanche-cyan sur le front et scintillements autour de la tête.",
+ "dimensions": {
+  "width": 0.95,
+  "depth": 2.2,
+  "height": 1.4
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Tête turquoise ronde et haute, bec jaune pointu qui sort vers le spectateur à gauche, petite touffe blanc-cyan sur le sommet du crâne ; poitrail large en forme de goutte, deux pattes courtes et écartées. Côté droit de l'image : la grande aile verte-olive forme une masse plus haute que la tête, qui descend jusqu'au niveau des pattes (déduit pour la symétrie : l'aile gauche est plus petite et plus basse).",
+  "side": "Profil : bec jaune qui pointe vers -Y, tête arrondie au-dessus d'un corps en ovale incliné, poitrail qui avance légèrement, aile repliée très haute qui recouvre le flanc puis descend en pointes vers l'arrière, queue courte qui se relève en pointes vers +Y.",
+  "back": "Dos (déduit, non visible) : grosse masse verte-olive en ovale, dégradé vert foncé en haut vers olive en bas, pointes de plumes en triangles étagés qui dépassent du dos, queue en éventail de deux pointes vert-turquoise, deux pattes jaune-vert.",
+  "top": "Vue de dessus (déduite) : ovale allongé d'environ 0.95 m de large pour 2.2 m de long, tête en avant (-Y) et petite touffe au centre-avant, grande aile verte qui couvre presque toute la moitié droite, moitié gauche plus claire, queue en pointe à l'arrière."
+ },
+ "palette": [
+  {
+   "id": "body_teal",
+   "name": "Turquoise corps",
+   "hex": "#3CC9C6",
+   "use": "Tête, cou, corps central",
+   "finish": "matte"
+  },
+  {
+   "id": "body_deep",
+   "name": "Turquoise profond",
+   "hex": "#1E9EA0",
+   "use": "Dos, plumes de dessous de la tête, ombre",
+   "finish": "matte"
+  },
+  {
+   "id": "mint",
+   "name": "Menthe claire",
+   "hex": "#B6F0D0",
+   "use": "Poitrail haut, écailles de poitrail",
+   "finish": "matte"
+  },
+  {
+   "id": "belly_lime",
+   "name": "Vert-jaune pâle",
+   "hex": "#D4F09A",
+   "use": "Bas de poitrail, ventre, écailles basses",
+   "finish": "matte"
+  },
+  {
+   "id": "wing_green",
+   "name": "Vert aile",
+   "hex": "#3F8F5E",
+   "use": "Haut de l'aile principale et aile gauche",
+   "finish": "matte"
+  },
+  {
+   "id": "wing_olive",
+   "name": "Olive",
+   "hex": "#9AA53C",
+   "use": "Bas de l'aile principale, pointes de plumes",
+   "finish": "matte"
+  },
+  {
+   "id": "wing_dark",
+   "name": "Vert sombre",
+   "hex": "#2F6E4F",
+   "use": "Ombre sous l'aile, petites plumes du flanc",
+   "finish": "matte"
+  },
+  {
+   "id": "tail_green",
+   "name": "Vert queue",
+   "hex": "#2F7F5B",
+   "use": "Plumes de queue",
+   "finish": "matte"
+  },
+  {
+   "id": "beak_yellow",
+   "name": "Jaune bec",
+   "hex": "#F5DC4E",
+   "use": "Bec supérieur",
+   "finish": "glossy"
+  },
+  {
+   "id": "beak_deep",
+   "name": "Jaune ocre",
+   "hex": "#D9A93A",
+   "use": "Bec inférieur",
+   "finish": "glossy"
+  },
+  {
+   "id": "leg_yellow",
+   "name": "Jaune-vert pattes",
+   "hex": "#C8EB5C",
+   "use": "Pattes et pieds",
+   "finish": "matte"
+  },
+  {
+   "id": "ink",
+   "name": "Encre",
+   "hex": "#1C2B2E",
+   "use": "Yeux fermés en fente",
+   "finish": "matte"
+  },
+  {
+   "id": "cap_white",
+   "name": "Blanc-cyan",
+   "hex": "#E9FFF8",
+   "use": "Touffe du front",
+   "finish": "glossy"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [0, 0.1, 0.6],
+   "size": [0.6, 1.0, 0.7],
+   "color": "body_teal",
+   "detail": "Ovale turquoise trapu, grand axe en Y ; racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [0, -0.2, 0.98],
+   "size": [0.4, 0.4, 0.36],
+   "color": "body_teal",
+   "detail": "Court cou épais qui relie la tête au corps, sans espace visible.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [0, -0.22, 0.6],
+   "size": [0.5, 0.55, 0.55],
+   "color": "mint",
+   "detail": "Poitrail menthe pâle qui avance vers -Y, bombé, prolonge le cou vers le bas.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [0, -0.05, 0.3],
+   "size": [0.5, 0.7, 0.4],
+   "color": "belly_lime",
+   "detail": "Bas du corps vert-jaune pâle, qui sort sous le poitrail menthe.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest_scale_1",
+   "name": "Écaille de poitrail haute",
+   "group": "pelage",
+   "parent": "chest",
+   "primitive": "triprism",
+   "pos": [0, -0.42, 0.78],
+   "size": [0.26, 0.14, 0.22],
+   "color": "mint",
+   "detail": "Plume triangulaire pointe en bas, centrée sur le poitrail haut.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "chest_scale_2",
+   "name": "Écaille de poitrail médiane",
+   "group": "pelage",
+   "parent": "chest",
+   "primitive": "triprism",
+   "pos": [0, -0.4, 0.56],
+   "size": [0.3, 0.14, 0.22],
+   "color": "belly_lime",
+   "detail": "Plume pointe en bas, en dessous de la première, couleur qui vire au jaune.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "chest_scale_3",
+   "name": "Écaille de ventre",
+   "group": "pelage",
+   "parent": "belly",
+   "primitive": "triprism",
+   "pos": [0, -0.3, 0.36],
+   "size": [0.3, 0.14, 0.22],
+   "color": "belly_lime",
+   "detail": "Dernière rangée d'écailles au bas du ventre, pointe vers le bas, centrée.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "ico",
+   "pos": [0, -0.32, 1.12],
+   "size": [0.44, 0.46, 0.42],
+   "color": "body_teal",
+   "detail": "Tête ronde turquoise, légèrement plus haute que large ; c'est le point le plus haut du corps après la touffe.",
+   "subdiv": 1
+  },
+  {
+   "id": "cap_top",
+   "name": "Touffe du front",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [0, -0.28, 1.36],
+   "size": [0.14, 0.2, 0.07],
+   "color": "cap_white",
+   "detail": "Petit bloc blanc-cyan posé sur le sommet du crâne, incliné vers l'avant.",
+   "rot": [-10, 0, 0],
+   "taper": 0.85
+  },
+  {
+   "id": "beak_upper",
+   "name": "Bec supérieur",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "cone",
+   "pos": [0, -0.66, 1.12],
+   "size": [0.18, 0.18, 0.4],
+   "color": "beak_yellow",
+   "detail": "Bec en pyramide à 4 côtés, pointe vers -Y ; la base est enfoncée dans la tête.",
+   "rot": [90, 0, 0],
+   "sides": 4
+  },
+  {
+   "id": "beak_lower",
+   "name": "Bec inférieur",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [0, -0.58, 1.02],
+   "size": [0.12, 0.3, 0.07],
+   "color": "beak_deep",
+   "detail": "Mandibule inférieure plus fine, jaune ocre, sous le bec supérieur."
+  },
+  {
+   "id": "eye",
+   "name": "Œil fermé",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [0.19, -0.36, 1.14],
+   "size": [0.07, 0.05, 0.03],
+   "color": "ink",
+   "detail": "Fente horizontale sombre, paupière fermée, placée sur le côté de la tête (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "wing_big",
+   "name": "Grande aile",
+   "group": "ailes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [0.33, 0.25, 0.9],
+   "size": [0.12, 0.85, 0.95],
+   "color": "wing_green",
+   "detail": "Aile repliée principale côté droit de la capture : plaque verte qui va du haut du cou jusque vers le milieu du flanc, très visible."
+  },
+  {
+   "id": "wing_big_lower",
+   "name": "Aile olive basse",
+   "group": "ailes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [0.35, 0.4, 0.55],
+   "size": [0.12, 0.6, 0.45],
+   "color": "wing_olive",
+   "detail": "Partie basse de la grande aile, plus jaune-olive, qui casse le vert du haut."
+  },
+  {
+   "id": "wing_tip",
+   "name": "Pointe d'aile",
+   "group": "ailes",
+   "parent": "wing_big_lower",
+   "primitive": "triprism",
+   "pos": [0.36, 0.55, 0.3],
+   "size": [0.14, 0.5, 0.4],
+   "color": "wing_olive",
+   "detail": "Pointe triangulaire tournée vers le bas et l'arrière, bord de fuite de l'aile.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "wing_feather_1",
+   "name": "Plume d'aile 1",
+   "group": "ailes",
+   "parent": "wing_big",
+   "primitive": "triprism",
+   "pos": [0.37, -0.05, 1.3],
+   "size": [0.14, 0.3, 0.36],
+   "color": "wing_green",
+   "detail": "Première plume en haut de l'aile, près du cou, pointe vers le bas.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "wing_feather_2",
+   "name": "Plume d'aile 2",
+   "group": "ailes",
+   "parent": "wing_big",
+   "primitive": "triprism",
+   "pos": [0.37, 0.2, 1.05],
+   "size": [0.14, 0.36, 0.4],
+   "color": "wing_green",
+   "detail": "Deuxième plume, chevauche la première d'environ un tiers.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "wing_feather_3",
+   "name": "Plume d'aile 3",
+   "group": "ailes",
+   "parent": "wing_big",
+   "primitive": "triprism",
+   "pos": [0.37, 0.5, 0.8],
+   "size": [0.14, 0.4, 0.4],
+   "color": "wing_olive",
+   "detail": "Troisième plume, passe au olive, pointe vers le bas et l'arrière.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "wing_feather_4",
+   "name": "Plume d'aile 4",
+   "group": "ailes",
+   "parent": "wing_big",
+   "primitive": "triprism",
+   "pos": [0.37, 0.8, 0.55],
+   "size": [0.14, 0.36, 0.36],
+   "color": "wing_olive",
+   "detail": "Dernière plume de l'aile, plus courte, dépasse à l'arrière du corps.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "wing_small",
+   "name": "Petite aile gauche",
+   "group": "ailes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [-0.3, 0.2, 0.6],
+   "size": [0.1, 0.7, 0.6],
+   "color": "wing_green",
+   "detail": "Aile du côté opposé, plus courte et plus basse, sans copie miroir (côté peu visible sur la capture)."
+  },
+  {
+   "id": "wing_small_tip",
+   "name": "Pointe d'aile gauche",
+   "group": "ailes",
+   "parent": "wing_small",
+   "primitive": "triprism",
+   "pos": [-0.3, 0.25, 0.35],
+   "size": [0.1, 0.4, 0.3],
+   "color": "wing_dark",
+   "detail": "Pointe sombre qui termine l'aile gauche vers le bas.",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "wing_small_feather",
+   "name": "Plume d'aile gauche",
+   "group": "ailes",
+   "parent": "wing_small",
+   "primitive": "triprism",
+   "pos": [-0.31, -0.05, 0.8],
+   "size": [0.1, 0.3, 0.3],
+   "color": "wing_dark",
+   "detail": "Plume haute de l'aile gauche, pointe vers le bas (déduit).",
+   "rot": [180, 0, 0]
+  },
+  {
+   "id": "tail_main",
+   "name": "Queue",
+   "group": "queue",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [0, 0.9, 0.6],
+   "size": [0.34, 0.5, 0.14],
+   "color": "tail_green",
+   "detail": "Base de la queue, plate, qui se relève vers l'arrière (déduite, peu visible).",
+   "rot": [-25, 0, 0]
+  },
+  {
+   "id": "tail_feather_1",
+   "name": "Plume de queue 1",
+   "group": "queue",
+   "parent": "tail_main",
+   "primitive": "triprism",
+   "pos": [0.1, 1.05, 0.5],
+   "size": [0.14, 0.4, 0.36],
+   "color": "tail_green",
+   "detail": "Plume de queue à droite, pointe vers l'arrière.",
+   "rot": [-25, 0, 0]
+  },
+  {
+   "id": "tail_feather_2",
+   "name": "Plume de queue 2",
+   "group": "queue",
+   "parent": "tail_main",
+   "primitive": "triprism",
+   "pos": [-0.1, 1.05, 0.5],
+   "size": [0.14, 0.4, 0.36],
+   "color": "wing_dark",
+   "detail": "Plume de queue à gauche, un peu plus sombre pour casser l'ensemble.",
+   "rot": [-25, 0, 0]
+  },
+  {
+   "id": "leg",
+   "name": "Patte",
+   "group": "pattes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [0.13, 0.05, 0.25],
+   "size": [0.07, 0.08, 0.5],
+   "color": "leg_yellow",
+   "detail": "Patte fine jaune-vert, descend du ventre au sol (copie miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "foot",
+   "name": "Pied",
+   "group": "pattes",
+   "parent": "leg",
+   "primitive": "box",
+   "pos": [0.13, -0.08, 0.04],
+   "size": [0.12, 0.26, 0.08],
+   "color": "leg_yellow",
+   "detail": "Pied plat dont la base touche z=0, il dépasse vers l'avant (-Y).",
+   "mirror_x": true
+  },
+  {
+   "id": "toe_mid",
+   "name": "Doigt central",
+   "group": "pattes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [0.13, -0.25, 0.04],
+   "size": [0.07, 0.07, 0.16],
+   "color": "leg_yellow",
+   "detail": "Doigt central pointe vers -Y, le plus long.",
+   "rot": [90, 0, 0],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "toe_side",
+   "name": "Doigt externe",
+   "group": "pattes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [0.22, -0.2, 0.04],
+   "size": [0.07, 0.07, 0.12],
+   "color": "leg_yellow",
+   "detail": "Doigt tourné vers l'extérieur de 20° autour de Z.",
+   "rot": [90, 0, 20],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "toe_in",
+   "name": "Doigt interne",
+   "group": "pattes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [0.05, -0.2, 0.04],
+   "size": [0.07, 0.07, 0.12],
+   "color": "leg_yellow",
+   "detail": "Doigt rentré de 15° vers le centre, copie miroir.",
+   "rot": [90, 0, -15],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "back_scale",
+   "name": "Écaille du dos",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "triprism",
+   "pos": [0, 0.35, 1.1],
+   "size": [0.26, 0.26, 0.26],
+   "color": "body_deep",
+   "detail": "Petite plume triangulaire sur la nuque arrière, sous le bord de l'aile (déduite du dos)."
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1). Créer une collection `monster_31_corbeau_turquoise`. Importer `reference.jpg` comme image de fond (vue 3/4 ou profil) uniquement pour contrôle visuel. Créer les 13 matériaux de la palette (`mat_body_teal`, `mat_mint`, …) avant tout objet.",
+  "Créer la racine `body_core` (icosphère subdiv 1, scale 0.6×1.0×0.7 à (0,0.1,0.6)). Appliquer l'échelle (Ctrl+A), shading Flat. Parenter ensuite `neck` (cou, racine du haut), `chest` (poitrail menthe), `belly` (ventre jaune-vert) avec Keep Transform.",
+  "Poser les écailles de poitrail : `chest_scale_1` (triprism pointe en bas, x=+0 puis copie miroir), `chest_scale_2` (idem, plus bas, couleur belly_lime), et `chest_scale_3` parentée au ventre `belly`. Vérifier qu'elles dépassent du poitrail de 1 à 2 cm seulement.",
+  "Construire la tête : `head` (icosphère subdiv 1, 0.44×0.46×0.42 à (0,-0.32,1.12)), parentée à `neck`. Ajouter la touffe blanche `cap_top` (boîte taper 0.85, rot [-10,0,0]) sur le sommet du crâne.",
+  "Créer le bec : `beak_upper` (cône 4 côtés, rot [90,0,0], pointe vers -Y, jaune) puis `beak_lower` (boîte fine ocre, sous le bec). Le bec doit dépasser de la tête de 0.25 m vers l'avant.",
+  "Poser l'œil fermé `eye` : boîte sombre 0.07×0.05×0.03 à (0.19,-0.36,1.14), miroir en X. C'est une fente horizontale, pas un œil ouvert, et elle reste au niveau du bec.",
+  "Construire la grande aile droite `wing_big` (boîte verte 0.14×1.0×1.0 à (0.34,0.3,0.9), parent `body_core`) puis `wing_big_lower` (boîte olive plus basse à x=0.36) qui la complète vers le bas.",
+  "Ajouter la pointe `wing_tip` (triprism rot [180,0,0], olive) au bout de `wing_big_lower` pour que le bord de fuite de l'aile descende vers l'arrière.",
+  "Poser les quatre plumes d'aile en escalier, parentées à `wing_big` : `wing_feather_1` (près du cou, vert), `wing_feather_2` (vert), `wing_feather_3` (olive), `wing_feather_4` (olive, plus courte, à l'arrière). Toutes en triprism rot [180,0,0].",
+  "Construire l'aile gauche plus petite : `wing_small` (boîte verte 0.1×0.7×0.6 à x=-0.3, sans miroir), puis sa pointe sombre `wing_small_tip` et sa plume `wing_small_feather` (triprisms vers le bas, couleur wing_dark).",
+  "Construire la queue : `tail_main` (boîte plate tournée de -25° sur X, parent `body_core`), puis `tail_feather_1` (vert) et `tail_feather_2` (vert sombre) parentées à `tail_main`, pointe vers l'arrière.",
+  "Poser les pattes : `leg` (boîte jaune-vert 0.07×0.08×0.5 à x=0.13, miroir) puis `foot` (boîte plate 0.12×0.26×0.08 parentée à `leg`). Vérifier que la base des deux pieds est exactement à z=0.",
+  "Ajouter les doigts : `toe_mid` (cône 5 côtés central, le plus long, rot [90,0,0]), `toe_side` (doigt externe, rot [90,0,20]) et `toe_in` (doigt interne, rot [90,0,-15]), tous parentés à `foot` avec copie miroir.",
+  "Ajouter la plume dorsale `back_scale` (triprism 0.26 cube, couleur body_deep) parentée à `body_core`, juste derrière le bord de l'aile, pour fermer la silhouette du dos.",
+  "Contrôle d'ensemble : comparer Front, Profil et Dessus à la capture ; vérifier que la touffe `cap_top` est la pointe la plus haute de la tête ; vérifier que la grande aile `wing_big` est bien plus haute que la tête et plus visible que `wing_small`.",
+  "Finitions : appliquer toutes les rotations et échelles (Ctrl+A), shading Flat partout, vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe .R/.L pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "L'oiseau regarde vers -Y, pieds posés exactement sur z=0 ; le bec pointe vers -Y, la queue vers +Y.",
+  "La grande aile est côté +X (droite de la capture) et n'est pas symétrique : l'aile gauche `wing_small` est plus courte et sans copie miroir.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments émissifs ne sont pas utilisés : les scintillements autour de la tête sont des effets visuels, pas des pièces.",
+  "Le poitrail est dégradé du menthe (haut) au vert-jaune pâle (bas) : les écailles `chest_scale_*` et le ventre `belly` servent à ce dégradé.",
+  "La tête est la pièce la plus haute après la touffe `cap_top` ; le sommet de la touffe est à environ 1.4 m.",
+  "Les pièces se chevauchent volontairement (cou/tête/poitrail/ventre sans espace visible) ; aucune géométrie n'est détachée de son parent.",
+  "Budget : environ 800 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Les plumes et pointes sont des triprisms (faces planes nettes), les doigts et le bec des cônes (4 ou 5 côtés), jamais de cône lisse.",
+  "Les écailles de poitrail `chest_scale_1` et `chest_scale_2` sont centrées sur X=0 : pas de copie miroir (sinon doublon superposé).",
+  "Le bec et la touffe ne doivent pas dépasser de plus de 0.3 m de la silhouette de la tête ; vérifier en vue de dessus.",
+  "Les fentes d'yeux restent sombres (`ink`) et mates : ne pas les émissifier."
+ ],
+ "pose_animation": {
+  "notes": "Pose statique debout, profil légèrement tourné vers la caméra, bec vers -Y, grande aile repliée sur le flanc droit, pattes à plat sur le sol.",
+  "idle": "Respiration : poitrail (`chest`) ±2 % en Z sur 1.5 s ; tête (`head`) qui oscille de ±4° en Z ; touffe `cap_top` suit la tête avec 0.1 s de retard ; plumes d'aile `wing_feather_1` à `wing_feather_4` qui frémissent de ±2°.",
+  "attack": "Bec (`beak_upper`, `beak_lower`) qui s'ouvre de 25° en 0.15 s, tête (`head`) qui avance de 0.2 m vers -Y, aile `wing_big` qui se soulève de 15° sur X, puis retour en 0.4 s."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petites étoiles blanches scintillantes autour de la touffe `cap_top` et du bord de l'aile `wing_big`."
+ ],
+ "checklist": [
+  "Vue Profil : le bec `beak_upper` est la partie la plus avancée (-Y) ; la queue `tail_main` est la plus reculée (+Y).",
+  "Vue Front : la grande aile `wing_big` est visible à droite, au-dessus de la tête ; la petite aile `wing_small` est à gauche et plus basse.",
+  "Vue Front : la touffe `cap_top` est centrée sur X=0 et dépasse le sommet de la tête.",
+  "Les 2 pieds `foot` touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Les doigts `toe_mid`, `toe_side`, `toe_in` pointent vers l'avant (-Y) ; le central est le plus long.",
+  "Palette identique à la capture : turquoise corps, menthe poitrail, olive aile, jaune bec et pattes (13 matériaux).",
+  "Shading Flat, 0 modificateur, environ 800 triangles, noms d'objets = ids.",
+  "Vue Dessus : le corps est un ovale allongé, la grande aile couvre la moitié droite, la queue ferme la silhouette à l'arrière.",
+  "Vue Front : les écailles `chest_scale_1` et `chest_scale_2` sont centrées sous le cou, pointes vers le bas.",
+  "Les doigts `toe_side` et `toe_in` sont symétriques de part et d'autre de `toe_mid` (20° et -15°)."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour pointer un cône vers -Y utiliser rot [90,0,0] et ne pas échanger X et Z.",
+  "Copies miroir : ne pas mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz] ou le modificateur Mirror avec Recalculate Normals.",
+  "L'aile est asymétrique : ne pas mettre `wing_big` en miroir, sinon les deux côtés ressemblent à la grande aile et la silhouette de la capture est perdue.",
+  "Les triprisms de plume doivent avoir la pointe vers le bas (rot [180,0,0]) ; sans rotation, les plumes se retrouvent dressées comme des crêtes."
+ ]
+}

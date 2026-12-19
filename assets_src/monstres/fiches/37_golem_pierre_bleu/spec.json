@@ -1,0 +1,800 @@
+{
+ "id": "37",
+ "slug": "golem_pierre_bleu",
+ "name": "Golem de pierre bleu",
+ "reference_image": "refs/37.jpg",
+ "category": "bipede",
+ "summary": "Golem trapu crème à épaules bleues, poings gris-violet, yeux jaunes émissifs dans une arcade sombre, et grand bloc de pierre crème collé au dos. Pattes sombres violettes avec plaques crème sur les genoux et griffes crème aux pieds.",
+ "dimensions": {
+  "width": 1.8,
+  "depth": 1.6,
+  "height": 2.1
+ },
+ "poly_budget": 1200,
+ "silhouette": {
+  "front": "Tête carrée crème très large, légèrement plus haute que les épaules, arcade sombre horizontale avec deux yeux jaunes ; épaules bleues rondes qui débordent nettement du torse ; bras sombres pendants avec poings grisés ; large bloc de pierre crème visible derrière l'épaule gauche de l'image.",
+  "side": "Corps trapu et compact, tête avancée vers -Y, mâchoire en saillie ; bloc de pierre dorsal qui remonte jusqu'au niveau du sommet de la tête ; jambes courtes sombres avec plaque crème sur le genou et pied qui dépasse vers l'avant avec griffes.",
+  "back": "Grand bloc de pierre crème occupant presque toute la largeur du dos, à facettes planes ; une bande gris-beige sur la face arrière (déduit) ; épaules bleues visibles de part et d'autre ; tête crème sans détail.",
+  "top": "Silhouette en rectangle arrondi : tête et torse alignés sur l'axe central, épaules bleues en saillie de chaque côté, bloc de pierre qui déborde vers +Y au-delà du torse ; poings en retrait de chaque côté."
+ },
+ "palette": [
+  {
+   "id": "stone_cream",
+   "name": "Crème pierre",
+   "hex": "#EFE6CF",
+   "use": "Torse, tête, mâchoire, bloc dorsal, plaques de genou, bracelets d'avant-bras",
+   "finish": "matte"
+  },
+  {
+   "id": "stone_shade",
+   "name": "Beige ombré",
+   "hex": "#D5C8A8",
+   "use": "Faces ombrées, ventre, cou, fissure du bloc, plaque de hanche",
+   "finish": "matte"
+  },
+  {
+   "id": "armor_blue",
+   "name": "Bleu épaule",
+   "hex": "#4F7FD8",
+   "use": "Épaulières et crête d'épaule, plaque haute du bras",
+   "finish": "glossy"
+  },
+  {
+   "id": "fist_dark",
+   "name": "Gris-violet poing",
+   "hex": "#5A5470",
+   "use": "Bras, avant-bras, poings",
+   "finish": "matte"
+  },
+  {
+   "id": "leg_dark",
+   "name": "Violet nuit",
+   "hex": "#3B3650",
+   "use": "Hanches, jambes, pieds, recess de l'arcade",
+   "finish": "matte"
+  },
+  {
+   "id": "brow_dark",
+   "name": "Ombre d'arcade",
+   "hex": "#2B2638",
+   "use": "Fente de l'arcade et de la bouche",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_yellow",
+   "name": "Jaune œil",
+   "hex": "#FFD21F",
+   "use": "Yeux",
+   "finish": "emissive"
+  },
+  {
+   "id": "claw_cream",
+   "name": "Crème griffe",
+   "hex": "#E9DFC4",
+   "use": "Griffes des pieds",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "torso",
+   "name": "Torse",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.05,
+    1.0
+   ],
+   "size": [
+    1.0,
+    0.9,
+    0.95
+   ],
+   "color": "stone_cream",
+   "detail": "Masse de pierre trapue, icosphère facettée aplatie : racine de la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.32,
+    0.95
+   ],
+   "size": [
+    0.7,
+    0.22,
+    0.6
+   ],
+   "color": "stone_shade",
+   "detail": "Plaque ventrale plus ombrée, avance vers -Y sous la poitrine."
+  },
+  {
+   "id": "chest_crack",
+   "name": "Fissure de poitrine",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.46,
+    1.1
+   ],
+   "size": [
+    0.2,
+    0.04,
+    0.4
+   ],
+   "color": "stone_shade",
+   "detail": "Petite fente beige en relief sur le plastron, dans l'axe central."
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.15,
+    1.45
+   ],
+   "size": [
+    0.5,
+    0.45,
+    0.3
+   ],
+   "color": "stone_shade",
+   "detail": "Cou court et plus étroit que la tête, relie le torse au bloc de tête.",
+   "taper": 0.9
+  },
+  {
+   "id": "neck_ring",
+   "name": "Collerette du cou",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -0.15,
+    1.25
+   ],
+   "size": [
+    0.62,
+    0.62,
+    0.1
+   ],
+   "color": "stone_shade",
+   "detail": "Anneau beige qui marque la jonction torse / cou (aucune trace nette sur la capture, déduit).",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 10,
+   "ring_ratio": 0.2
+  },
+  {
+   "id": "hips",
+   "name": "Bassin",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0,
+    0,
+    0.45
+   ],
+   "size": [
+    0.8,
+    0.6,
+    0.3
+   ],
+   "color": "leg_dark",
+   "detail": "Bloc sombre sous le torse qui fait la transition vers les jambes."
+  },
+  {
+   "id": "hip_plate",
+   "name": "Plaque de hanche",
+   "group": "corps",
+   "parent": "hips",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.25,
+    0.62
+   ],
+   "size": [
+    0.7,
+    0.1,
+    0.14
+   ],
+   "color": "stone_shade",
+   "detail": "Lisière beige sur le devant du bassin, sous le ventre."
+  },
+  {
+   "id": "back_stone",
+   "name": "Bloc de pierre dorsal",
+   "group": "dos",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.5,
+    1.2
+   ],
+   "size": [
+    0.9,
+    0.4,
+    1.3
+   ],
+   "color": "stone_cream",
+   "detail": "Grand bloc de pierre collé au dos, plus haut que les épaules ; légèrement rétréci vers le haut (déduit, dos non visible).",
+   "taper": [
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "id": "back_stone_base",
+   "name": "Socle du bloc",
+   "group": "dos",
+   "parent": "back_stone",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.5,
+    0.62
+   ],
+   "size": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "color": "stone_shade",
+   "detail": "Lisière basse du bloc, un peu plus large que lui (déduit)."
+  },
+  {
+   "id": "back_stone_cap",
+   "name": "Chapeau du bloc",
+   "group": "dos",
+   "parent": "back_stone",
+   "primitive": "wedge",
+   "pos": [
+    0,
+    0.5,
+    1.76
+   ],
+   "size": [
+    0.9,
+    0.4,
+    0.18
+   ],
+   "color": "stone_cream",
+   "detail": "Biseau plat qui casse l'arête supérieure du bloc (déduit)."
+  },
+  {
+   "id": "stone_crack",
+   "name": "Fissure du bloc",
+   "group": "dos",
+   "parent": "back_stone",
+   "primitive": "box",
+   "pos": [
+    0.15,
+    0.71,
+    1.2
+   ],
+   "size": [
+    0.4,
+    0.04,
+    0.9
+   ],
+   "color": "stone_shade",
+   "detail": "Panneau beige en relief sur la face arrière du bloc, décalé vers la droite."
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "torso",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.3,
+    1.72
+   ],
+   "size": [
+    0.74,
+    0.68,
+    0.6
+   ],
+   "color": "stone_cream",
+   "detail": "Tête carrée facettée, la plus large du monstre après les épaules.",
+   "subdiv": 1
+  },
+  {
+   "id": "head_cap",
+   "name": "Dessus de tête",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.25,
+    2.02
+   ],
+   "size": [
+    0.62,
+    0.55,
+    0.16
+   ],
+   "color": "stone_cream",
+   "detail": "Dalle plate sur le sommet du crâne qui rend la tête carrée.",
+   "taper": 0.9
+  },
+  {
+   "id": "head_back_plate",
+   "name": "Plaque arrière de tête",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.2,
+    1.7
+   ],
+   "size": [
+    0.6,
+    0.2,
+    0.5
+   ],
+   "color": "stone_shade",
+   "detail": "Bloc beige à l'arrière du crâne, dans la continuité de la nuque."
+  },
+  {
+   "id": "brow_recess",
+   "name": "Recess de l'arcade",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.6,
+    1.86
+   ],
+   "size": [
+    0.6,
+    0.08,
+    0.18
+   ],
+   "color": "brow_dark",
+   "detail": "Bande sombre horizontale dans laquelle se logent les yeux."
+  },
+  {
+   "id": "brow",
+   "name": "Arcade crème",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.62,
+    1.97
+   ],
+   "size": [
+    0.62,
+    0.14,
+    0.1
+   ],
+   "color": "stone_cream",
+   "detail": "Surplomb crème au-dessus de la bande sombre, légèrement incliné vers le bas.",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "jaw",
+   "name": "Mâchoire",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.6,
+    1.5
+   ],
+   "size": [
+    0.42,
+    0.22,
+    0.22
+   ],
+   "color": "stone_cream",
+   "detail": "Bloc de menton crème sous le visage, rétréci vers le bas.",
+   "taper": 0.85
+  },
+  {
+   "id": "mouth_slit",
+   "name": "Fente de bouche",
+   "group": "tete",
+   "parent": "jaw",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.72,
+    1.6
+   ],
+   "size": [
+    0.3,
+    0.04,
+    0.05
+   ],
+   "color": "brow_dark",
+   "detail": "Fente sombre horizontale sur le devant du menton."
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.17,
+    -0.66,
+    1.76
+   ],
+   "size": [
+    0.16,
+    0.05,
+    0.09
+   ],
+   "color": "eye_yellow",
+   "detail": "Œil jaune émissif en fente, incliné vers le centre (copie miroir).",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "shoulder",
+   "name": "Épaulière",
+   "group": "bras",
+   "parent": "torso",
+   "primitive": "ico",
+   "pos": [
+    0.62,
+    -0.02,
+    1.4
+   ],
+   "size": [
+    0.5,
+    0.55,
+    0.42
+   ],
+   "color": "armor_blue",
+   "detail": "Épaulière bleue arrondie, plus haute que le torse à la jonction ; copie miroir à gauche.",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "shoulder_ridge",
+   "name": "Crête d'épaulière",
+   "group": "bras",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    0.66,
+    0.0,
+    1.62
+   ],
+   "size": [
+    0.34,
+    0.42,
+    0.1
+   ],
+   "color": "armor_blue",
+   "detail": "Crête plate qui couronne l'épaulière bleue.",
+   "mirror_x": true
+  },
+  {
+   "id": "upper_arm",
+   "name": "Bras supérieur",
+   "group": "bras",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0.8,
+    -0.05,
+    1.0
+   ],
+   "size": [
+    0.34,
+    0.36,
+    0.62
+   ],
+   "color": "fist_dark",
+   "detail": "Bras sombre qui descend de l'épaule, légèrement rétréci vers le coude (copie miroir).",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "mirror_x": true,
+   "taper": 0.9
+  },
+  {
+   "id": "upper_arm_plate",
+   "name": "Plaque de bras",
+   "group": "bras",
+   "parent": "upper_arm",
+   "primitive": "box",
+   "pos": [
+    0.82,
+    -0.05,
+    1.14
+   ],
+   "size": [
+    0.36,
+    0.38,
+    0.14
+   ],
+   "color": "armor_blue",
+   "detail": "Petite plaque bleue sur le dessus du bras, prolonge l'épaulière.",
+   "mirror_x": true
+  },
+  {
+   "id": "forearm",
+   "name": "Avant-bras",
+   "group": "bras",
+   "parent": "upper_arm",
+   "primitive": "box",
+   "pos": [
+    0.84,
+    -0.12,
+    0.66
+   ],
+   "size": [
+    0.32,
+    0.34,
+    0.42
+   ],
+   "color": "fist_dark",
+   "detail": "Avant-bras plus fin, légèrement incliné vers l'avant (copie miroir).",
+   "rot": [
+    -25,
+    0,
+    -6
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "forearm_cuff",
+   "name": "Bracelet crème",
+   "group": "bras",
+   "parent": "forearm",
+   "primitive": "box",
+   "pos": [
+    0.86,
+    -0.2,
+    0.64
+   ],
+   "size": [
+    0.36,
+    0.16,
+    0.3
+   ],
+   "color": "stone_cream",
+   "detail": "Brassard crème qui marque le poignet, visible sous le coude.",
+   "mirror_x": true
+  },
+  {
+   "id": "fist",
+   "name": "Poing",
+   "group": "bras",
+   "parent": "forearm",
+   "primitive": "box",
+   "pos": [
+    0.88,
+    -0.26,
+    0.42
+   ],
+   "size": [
+    0.4,
+    0.4,
+    0.36
+   ],
+   "color": "fist_dark",
+   "detail": "Gros poing gris-violet facetté, un peu plus large que l'avant-bras (copie miroir).",
+   "mirror_x": true,
+   "taper": 0.9
+  },
+  {
+   "id": "knuckle",
+   "name": "Jointures du poing",
+   "group": "bras",
+   "parent": "fist",
+   "primitive": "box",
+   "pos": [
+    0.88,
+    -0.46,
+    0.46
+   ],
+   "size": [
+    0.38,
+    0.08,
+    0.24
+   ],
+   "color": "leg_dark",
+   "detail": "Bande sombre des jointures, en saillie vers -Y.",
+   "mirror_x": true
+  },
+  {
+   "id": "leg",
+   "name": "Jambe",
+   "group": "jambes",
+   "parent": "hips",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    0.0,
+    0.42
+   ],
+   "size": [
+    0.36,
+    0.38,
+    0.84
+   ],
+   "color": "leg_dark",
+   "detail": "Jambe courte et trapue qui descend jusqu'au sol (copie miroir).",
+   "mirror_x": true,
+   "taper": 0.9
+  },
+  {
+   "id": "leg_calf",
+   "name": "Mollet",
+   "group": "jambes",
+   "parent": "leg",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    0.22,
+    0.5
+   ],
+   "size": [
+    0.32,
+    0.2,
+    0.6
+   ],
+   "color": "leg_dark",
+   "detail": "Masse de mollet à l'arrière de la jambe, pour épaissir le profil.",
+   "mirror_x": true
+  },
+  {
+   "id": "knee_plate",
+   "name": "Plaque de genou",
+   "group": "jambes",
+   "parent": "leg",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -0.22,
+    0.6
+   ],
+   "size": [
+    0.4,
+    0.14,
+    0.36
+   ],
+   "color": "stone_cream",
+   "detail": "Plaque crème sur le devant du genou, dépasse vers -Y (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "foot",
+   "name": "Pied",
+   "group": "jambes",
+   "parent": "leg",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -0.12,
+    0.1
+   ],
+   "size": [
+    0.42,
+    0.56,
+    0.2
+   ],
+   "color": "leg_dark",
+   "detail": "Pied sombre plat qui touche le sol à z=0 et dépasse vers l'avant (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "foot_claw",
+   "name": "Griffe de pied",
+   "group": "jambes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [
+    0.3,
+    -0.5,
+    0.12
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "color": "claw_cream",
+   "detail": "Pointe crème dirigée vers -Y au bout du pied (copie miroir).",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_37_golem_pierre_bleu`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 8 matériaux de la palette (`mat_stone_cream`, `mat_stone_shade`, `mat_armor_blue`, `mat_fist_dark`, `mat_leg_dark`, `mat_brow_dark`, `mat_eye_yellow` émissif, `mat_claw_cream`) avant tout objet.",
+  "Créer `torso` (icosphère subdiv 1, échelle 1.0×0.9×0.95, centre (0,0.05,1.0)). Appliquer l'échelle (Ctrl+A) ; shading **Flat**. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `belly`, `chest_crack` et `neck` (boîtes) puis `neck_ring` (tore 10 segments, ring_ratio 0.2, rot [90,0,0]) autour du cou. `neck` est légèrement rétréci vers le haut (taper 0.9).",
+  "Construire le bassin : `hips` (boîte sombre à z=0.45), puis `hip_plate` (lisière beige sur le devant) et `leg_calf` ; les deux sont enfants de leurs parents respectifs.",
+  "Construire les jambes : `leg` (boîte taper 0.9, x=+0.3, z centre 0.42, sol à z=0), `leg_calf` à l'arrière, `knee_plate` sur le devant du genou, puis `foot` (plat, pointe vers -Y) et `foot_claw` (cône 4 côtés, rot [90,0,0]). Créer le côté +X d'abord puis la copie miroir X. Vérifier que les pieds touchent exactement z=0.",
+  "Créer le bloc dorsal : `back_stone` (boîte 1.1×0.5×1.5 à (0,0.6,1.3), taper [0.85,1.0]), `back_stone_base` (lisière basse), `back_stone_cap` (biseau wedge au sommet) et `stone_crack` (panneau beige en relief sur la face arrière). Le bloc doit dépasser nettement la hauteur des épaules.",
+  "Construire la tête : `head` (icosphère subdiv 1, 0.74×0.68×0.6 à (0,-0.3,1.72)), puis `head_cap` (dalle plate du dessus), `head_back_plate` (bloc arrière) et `jaw` (menton taper 0.85 sous le visage).",
+  "Dessiner l'arcade : `brow_recess` (bande sombre à z=1.86), `brow` (surplomb crème incliné de -10° sur X) et `mouth_slit` (fente sombre, enfant de `jaw`).",
+  "Poser les yeux : `eye` (boîte jaune émissive 0.16×0.05×0.09, rot [0,0,-8], à x=0.17, z=1.76, copie miroir), à l'intérieur de la bande `brow_recess`.",
+  "Construire l'épaulière : `shoulder` (icosphère subdiv 1, 0.5×0.55×0.42 à (0.62,-0.02,1.4), bleu), puis `shoulder_ridge` (crête plate qui la couronne). Créer le côté +X et la copie miroir X.",
+  "Construire le bras : `upper_arm` (boîte taper 0.9 à (0.8,-0.05,1.0), rot [0,0,-8]), `upper_arm_plate` (plaque bleue sur le dessus), `forearm` (rot [-25,0,-6]) et `forearm_cuff` (bracelet crème au poignet). Miroir X sur chacun.",
+  "Construire les poings : `fist` (boîte taper 0.9 à (0.88,-0.26,0.42), enfant de `forearm`) puis `knuckle` (bande sombre des jointures, en saillie vers -Y). Les poings doivent être plus larges que l'avant-bras.",
+  "Vérifier la symétrie : tous les objets marqués `mirror_x` doivent exister en +X et -X avec `shoulder`, `shoulder_ridge`, `upper_arm`, `upper_arm_plate`, `forearm`, `forearm_cuff`, `fist`, `knuckle`, `leg`, `leg_calf`, `knee_plate`, `foot`, `foot_claw`, `eye`.",
+  "Contrôle d'ensemble : comparer Front, Profil gauche, Dessus et Dos à la fiche (superposer les vues), vérifier que tout est en shading Flat, appliquer échelles/rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (yeux uniquement) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "La tête est plus large que haute : largeur ≈ 0.74 m pour une hauteur de 0.68 m ; les épaulières dépassent de la tête d'environ 0.15 m de chaque côté.",
+  "Le bloc dorsal est le plus haut élément : son sommet (≈ 2.1 m) doit égaler ou dépasser la dalle de tête (≈ 2.1 m).",
+  "Les pièces se chevauchent volontairement (pas d'espace visible entre cou, tête et torse) ; aucune géométrie n'est détachée du parent sans raison.",
+  "Budget : ≤ 1200 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra, bras pendants légèrement écartés, poings au niveau des cuisses, pieds écartés à ±0.3 m.",
+  "idle": "Respiration : torse ±2 % en Z sur 1.8 s ; tête oscille de ±3° en Z ; bloc dorsal reste fixe.",
+  "attack": "Coup de poing : `forearm` et `fist` du bras droit tournent de -40° sur X en 0.2 s vers -Y ; les yeux `eye` passent de 2 à 6 en émission."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : poussière beige au sol sous les pieds à chaque pas."
+ ],
+ "checklist": [
+  "Vue Front : tête crème carrée au-dessus des épaules bleues, arcade sombre et deux yeux jaunes visibles, symétrie parfaite.",
+  "Vue Front : épaulières bleues arrondies de chaque côté, bras sombres pendant jusqu'aux poings gris-violet.",
+  "Vue Profil : le bloc dorsal crème occupe tout le dos et dépasse la tête en hauteur ; le menton est la partie la plus avancée (-Y).",
+  "Vue Dessus : torse large avec épaulières bleues en saillie, bloc dorsal qui déborde vers +Y.",
+  "Les 4 pieds touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Les pieds portent des griffes crème pointant vers -Y ; les plaques de genou crème sont visibles sur le devant.",
+  "Palette identique à la fiche (8 matériaux, 1 émissif).",
+  "Shading Flat, 0 modificateur, ≤ 1200 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour les pièces inclinées (`upper_arm`, `forearm`), ne pas échanger X/Z après rotation.",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Le bloc dorsal n'est visible que de côté sur la capture : son dos et son dessous sont déduits, à vérifier sur la vue Dos avant de figer les dimensions."
+ ]
+}

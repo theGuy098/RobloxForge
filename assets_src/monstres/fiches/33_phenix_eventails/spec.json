@@ -1,0 +1,879 @@
+{
+ "id": "33",
+ "slug": "phenix_eventails",
+ "name": "Phénix éventails",
+ "reference_image": "refs/33.jpg",
+ "category": "volant",
+ "summary": "Oiseau rouge magenta en vol, bec et serres jaunes, crête rose dressée sur la tête. Deux énormes ailes en éventail jaunes à motifs rouges, déployées vers le haut et l'extérieur, qui dépassent largement le corps. Poitrail crème à plastron jaune.",
+ "dimensions": {
+  "width": 3.3,
+  "depth": 2.0,
+  "height": 1.6
+ },
+ "poly_budget": 1200,
+ "silhouette": {
+  "front": "Corps rouge étroit au centre, tête surmontée d'une crête en trois pointes ; ailes qui partent des épaules à hauteur de poitrine et s'ouvrent en éventail dont la lame du haut dépasse la hauteur de la tête ; deux pattes jaunes fines sous le corps, serres bien écartées.",
+  "side": "Corps incliné vers l'avant (-Y), cou penché, bec pointé vers l'avant ; aile en éventail vue de biais, ses lames s'étagent du bas (presque horizontales) jusqu'au dessus (presque verticales) ; queue en deux plumes qui descendent vers l'arrière-bas.",
+  "back": "Dos rouge arrondi, large éventail d'ailes qui s'élargit vers les côtés, plumes de queue jaunes visibles sous le bassin, crête qui se couche vers l'arrière (déduit).",
+  "top": "Corps en losange étroit ; deux éventails qui rayonnent vers l'extérieur à partir des épaules, comme deux demi-disques ouverts ; bec et crête alignés sur l'axe central (-Y vers l'avant)."
+ },
+ "palette": [
+  {
+   "id": "body_red",
+   "name": "Rouge magenta",
+   "hex": "#D8284F",
+   "use": "Corps, cou, tête, bras",
+   "finish": "matte"
+  },
+  {
+   "id": "crest_pink",
+   "name": "Rose crête",
+   "hex": "#EE4F7A",
+   "use": "Crête dressée sur la tête",
+   "finish": "matte"
+  },
+  {
+   "id": "gold_yellow",
+   "name": "Jaune doré",
+   "hex": "#F5B82E",
+   "use": "Bec, serres, pattes, plumes de queue, plastron",
+   "finish": "glossy"
+  },
+  {
+   "id": "wing_yellow",
+   "name": "Jaune éventail",
+   "hex": "#F9D04A",
+   "use": "Lames des ailes en éventail",
+   "finish": "glossy"
+  },
+  {
+   "id": "pattern_red",
+   "name": "Rouge motif",
+   "hex": "#E2453A",
+   "use": "Motifs en volutes sur les lames d'éventail",
+   "finish": "glossy"
+  },
+  {
+   "id": "cream",
+   "name": "Crème",
+   "hex": "#FBF1D2",
+   "use": "Poitrail",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_dark",
+   "name": "Noir oeil",
+   "hex": "#2A0F1E",
+   "use": "Yeux",
+   "finish": "glossy"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "name": "Corps",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.05,
+    1.55
+   ],
+   "size": [
+    0.55,
+    0.75,
+    0.6
+   ],
+   "color": "body_red",
+   "detail": "Masse centrale ovale, icosphère facettée allongée sur Y ; racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.28,
+    1.5
+   ],
+   "size": [
+    0.38,
+    0.36,
+    0.42
+   ],
+   "color": "cream",
+   "detail": "Poitrail crème bombé vers l'avant, dépasse de 15 cm devant le corps.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest_bib",
+   "name": "Plastron jaune",
+   "group": "corps",
+   "parent": "chest",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.5,
+    1.45
+   ],
+   "size": [
+    0.22,
+    0.1,
+    0.32
+   ],
+   "color": "gold_yellow",
+   "detail": "Plaque jaune en V au centre du poitrail, légèrement en avant du crème."
+  },
+  {
+   "id": "rump",
+   "name": "Arrière-train",
+   "group": "corps",
+   "parent": "body",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.4,
+    1.4
+   ],
+   "size": [
+    0.45,
+    0.5,
+    0.45
+   ],
+   "color": "body_red",
+   "detail": "Bassin rouge arrondi à l'arrière, racine des plumes de queue.",
+   "subdiv": 1
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "tete",
+   "parent": "body",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.45,
+    1.85
+   ],
+   "size": [
+    0.28,
+    0.26,
+    0.4
+   ],
+   "color": "body_red",
+   "detail": "Cou court incliné vers l'avant de 25° sur X.",
+   "rot": [
+    25,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.55,
+    2.05
+   ],
+   "size": [
+    0.36,
+    0.36,
+    0.34
+   ],
+   "color": "body_red",
+   "detail": "Tête ronde facettée, légèrement plus haute que large.",
+   "subdiv": 1
+  },
+  {
+   "id": "crest_a",
+   "name": "Crête centrale",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -0.35,
+    2.3
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.32
+   ],
+   "color": "crest_pink",
+   "detail": "Pointe de crête centrale, inclinée de 20° vers l'arrière.",
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "crest_b",
+   "name": "Crête latérale",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "cone",
+   "pos": [
+    0.1,
+    -0.45,
+    2.27
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.26
+   ],
+   "color": "crest_pink",
+   "detail": "Pointe de crête plus courte, écartée de 10 cm, tournée de 15° vers l'extérieur (miroir à gauche).",
+   "rot": [
+    -20,
+    0,
+    15
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "crest_c",
+   "name": "Crête frontale",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "cone",
+   "pos": [
+    0.06,
+    -0.6,
+    2.2
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "color": "crest_pink",
+   "detail": "Petite pointe devant la crête, presque collée au front (miroir à gauche).",
+   "rot": [
+    -10,
+    0,
+    8
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "beak",
+   "name": "Bec",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -0.82,
+    2.02
+   ],
+   "size": [
+    0.16,
+    0.16,
+    0.3
+   ],
+   "color": "gold_yellow",
+   "detail": "Bec conique jaune, pointe vers -Y (rot X = 90).",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "eye",
+   "name": "Oeil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.15,
+    -0.7,
+    2.1
+   ],
+   "size": [
+    0.07,
+    0.05,
+    0.07
+   ],
+   "color": "eye_dark",
+   "detail": "Petit oeil noir carré sur le côté de la tête (miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "arm",
+   "name": "Bras",
+   "group": "ailes",
+   "parent": "body",
+   "primitive": "box",
+   "pos": [
+    0.45,
+    -0.02,
+    1.72
+   ],
+   "size": [
+    0.38,
+    0.26,
+    0.22
+   ],
+   "color": "body_red",
+   "detail": "Bras rouge horizontal qui relie le flanc à l'épaule (miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "shoulder",
+   "name": "Articulation d'épaule",
+   "group": "ailes",
+   "parent": "arm",
+   "primitive": "ico",
+   "pos": [
+    0.66,
+    0.0,
+    1.78
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "color": "gold_yellow",
+   "detail": "Boule jaune qui sert de pivot aux six lames de l'éventail (miroir à gauche).",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "slat_1",
+   "name": "Lame d'éventail 1",
+   "group": "ailes",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    1.045,
+    0,
+    1.6
+   ],
+   "size": [
+    0.85,
+    0.05,
+    0.3
+   ],
+   "color": "wing_yellow",
+   "detail": "Lame la plus basse, pointe presque horizontale vers l'extérieur et légèrement vers le bas (-25°).",
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "slat_2",
+   "name": "Lame d'éventail 2",
+   "group": "ailes",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    1.133,
+    0,
+    1.739
+   ],
+   "size": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "color": "wing_yellow",
+   "detail": "Lame longue, quasi horizontale (-5°), la plus large vers l'extérieur.",
+   "rot": [
+    0,
+    5,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "slat_3",
+   "name": "Lame d'éventail 3",
+   "group": "ailes",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    1.143,
+    0,
+    1.909
+   ],
+   "size": [
+    1.0,
+    0.05,
+    0.3
+   ],
+   "color": "wing_yellow",
+   "detail": "Lame la plus longue de l'éventail, montée à +15°.",
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "slat_4",
+   "name": "Lame d'éventail 4",
+   "group": "ailes",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    1.049,
+    0,
+    2.052
+   ],
+   "size": [
+    0.95,
+    0.05,
+    0.3
+   ],
+   "color": "wing_yellow",
+   "detail": "Lame montée à +35°.",
+   "rot": [
+    0,
+    -35,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "slat_5",
+   "name": "Lame d'éventail 5",
+   "group": "ailes",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    0.904,
+    0,
+    2.128
+   ],
+   "size": [
+    0.85,
+    0.05,
+    0.3
+   ],
+   "color": "wing_yellow",
+   "detail": "Lame montée à +55°, presque en diagonale.",
+   "rot": [
+    0,
+    -55,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "slat_6",
+   "name": "Lame d'éventail 6",
+   "group": "ailes",
+   "parent": "shoulder",
+   "primitive": "box",
+   "pos": [
+    0.751,
+    0,
+    2.118
+   ],
+   "size": [
+    0.7,
+    0.05,
+    0.3
+   ],
+   "color": "wing_yellow",
+   "detail": "Lame du haut, presque verticale (+75°) ; c'est elle qui dépasse la tête.",
+   "rot": [
+    0,
+    -75,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "inlay_1",
+   "name": "Motif lame 1",
+   "group": "ailes",
+   "parent": "slat_1",
+   "primitive": "box",
+   "pos": [
+    1.122,
+    0,
+    1.565
+   ],
+   "size": [
+    0.34,
+    0.07,
+    0.16
+   ],
+   "color": "pattern_red",
+   "detail": "Plaque rouge en volute collée sur le milieu de la lame 1 (miroir à gauche).",
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "inlay_2",
+   "name": "Motif lame 2",
+   "group": "ailes",
+   "parent": "slat_2",
+   "primitive": "box",
+   "pos": [
+    1.228,
+    0,
+    1.73
+   ],
+   "size": [
+    0.38,
+    0.07,
+    0.16
+   ],
+   "color": "pattern_red",
+   "detail": "Motif rouge sur la lame 2, à 60 % de sa longueur.",
+   "rot": [
+    0,
+    5,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "inlay_3",
+   "name": "Motif lame 3",
+   "group": "ailes",
+   "parent": "slat_3",
+   "primitive": "box",
+   "pos": [
+    1.24,
+    0,
+    1.935
+   ],
+   "size": [
+    0.4,
+    0.07,
+    0.16
+   ],
+   "color": "pattern_red",
+   "detail": "Motif rouge le plus large, sur la lame la plus longue.",
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "inlay_4",
+   "name": "Motif lame 4",
+   "group": "ailes",
+   "parent": "slat_4",
+   "primitive": "box",
+   "pos": [
+    1.127,
+    0,
+    2.107
+   ],
+   "size": [
+    0.38,
+    0.07,
+    0.16
+   ],
+   "color": "pattern_red",
+   "detail": "Motif rouge sur la lame 4.",
+   "rot": [
+    0,
+    -35,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "inlay_5",
+   "name": "Motif lame 5",
+   "group": "ailes",
+   "parent": "slat_5",
+   "primitive": "box",
+   "pos": [
+    0.953,
+    0,
+    2.198
+   ],
+   "size": [
+    0.34,
+    0.07,
+    0.16
+   ],
+   "color": "pattern_red",
+   "detail": "Motif rouge sur la lame 5.",
+   "rot": [
+    0,
+    -55,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "inlay_6",
+   "name": "Motif lame 6",
+   "group": "ailes",
+   "parent": "slat_6",
+   "primitive": "box",
+   "pos": [
+    0.769,
+    0,
+    2.185
+   ],
+   "size": [
+    0.28,
+    0.07,
+    0.16
+   ],
+   "color": "pattern_red",
+   "detail": "Petit motif rouge sur la lame du haut.",
+   "rot": [
+    0,
+    -75,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "leg",
+   "name": "Patte",
+   "group": "pattes",
+   "parent": "body",
+   "primitive": "box",
+   "pos": [
+    0.18,
+    0.0,
+    1.22
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.42
+   ],
+   "color": "gold_yellow",
+   "detail": "Patte jaune fine, verticale, dépasse du corps (miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "foot",
+   "name": "Pied",
+   "group": "pattes",
+   "parent": "leg",
+   "primitive": "box",
+   "pos": [
+    0.18,
+    -0.1,
+    1.0
+   ],
+   "size": [
+    0.12,
+    0.28,
+    0.06
+   ],
+   "color": "gold_yellow",
+   "detail": "Pied plat jaune, légèrement tourné vers l'avant (miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "toe_mid",
+   "name": "Serre centrale",
+   "group": "pattes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [
+    0.18,
+    -0.28,
+    0.99
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.22
+   ],
+   "color": "gold_yellow",
+   "detail": "Serre centrale la plus longue, pointe vers -Y (rot X = 90).",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "toe_out",
+   "name": "Serre externe",
+   "group": "pattes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [
+    0.26,
+    -0.24,
+    0.99
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.18
+   ],
+   "color": "gold_yellow",
+   "detail": "Serre externe écartée de 25° vers l'extérieur.",
+   "rot": [
+    90,
+    0,
+    25
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "toe_in",
+   "name": "Serre interne",
+   "group": "pattes",
+   "parent": "foot",
+   "primitive": "cone",
+   "pos": [
+    0.1,
+    -0.24,
+    0.99
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.18
+   ],
+   "color": "gold_yellow",
+   "detail": "Serre interne écartée de 25° vers l'intérieur.",
+   "rot": [
+    90,
+    0,
+    -25
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "tail_mid",
+   "name": "Plume de queue centrale",
+   "group": "queue",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.85,
+    1.15
+   ],
+   "size": [
+    0.16,
+    0.04,
+    0.55
+   ],
+   "color": "gold_yellow",
+   "detail": "Plume jaune plate, descend vers l'arrière-bas à 45° (rot X = -135).",
+   "rot": [
+    -135,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tail_side",
+   "name": "Plume de queue latérale",
+   "group": "queue",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.13,
+    0.8,
+    1.2
+   ],
+   "size": [
+    0.14,
+    0.04,
+    0.5
+   ],
+   "color": "gold_yellow",
+   "detail": "Plume latérale qui s'écarte de 15° de la plume centrale (miroir à gauche).",
+   "rot": [
+    -135,
+    0,
+    -15
+   ],
+   "mirror_x": true
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1) puis Profil (Num3). Créer une collection `monster_33_phenix_eventails`. Importer `refs/33.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 7 matériaux de la palette (`mat_body_red`, `mat_crest_pink`, `mat_gold_yellow`, `mat_wing_yellow`, `mat_pattern_red`, `mat_cream`, `mat_eye_dark`) avant tout objet.",
+  "Créer `body` (icosphère subdiv 1, mise à l'échelle 0.55×0.75×0.6, centre (0,0.05,1.55)). Appliquer l'échelle (Ctrl+A) ; shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `chest` (icosphère crème, 0.38×0.36×0.42 à (0,-0.28,1.5)) puis `chest_bib` (boîte jaune 0.22×0.1×0.32 à (0,-0.5,1.45)) parentée au poitrail. Ajouter `rump` (icosphère rouge 0.45×0.5×0.45 à (0,0.4,1.4)) à l'arrière du corps.",
+  "Construire le cou `neck` (boîte rot [25,0,0] penchée vers l'avant), puis la tête `head` (icosphère 0.36×0.36×0.34 à (0,-0.55,2.05)) parentée au cou.",
+  "Crête : `crest_a` (cône 4 côtés central, rot [-20,0,0]), `crest_b` (cône 4 côtés latéral, rot [-20,0,15], miroir X) et `crest_c` (petit cône frontal rot [-10,0,8], miroir X) ; toutes rose crête, parentées à `head`.",
+  "Bec et yeux : `beak` (cône 4 côtés jaune, rot [90,0,0], pointe vers -Y, centre (0,-0.82,2.02)) puis `eye` (boîte noire 0.07×0.05×0.07 à x=±0.15, y=-0.7, z=2.1).",
+  "Construire le bras `arm` (boîte rouge horizontale 0.38×0.26×0.22 à x=+0.45, z=1.72, miroir X) puis la boule d'épaule `shoulder` (icosphère jaune 0.18 à x=+0.66, z=1.78, miroir X) qui sert de pivot aux six lames.",
+  "Lames d'éventail côté +X : `slat_1` (rot [0,25,0], pointe la plus basse), `slat_2` (rot [0,5,0]), `slat_3` (rot [0,-15,0], la plus longue à 1.0 m), `slat_4` (rot [0,-35,0]), `slat_5` (rot [0,-55,0]) puis `slat_6` (rot [0,-75,0], la plus haute). Toutes parentées à `shoulder`, copie miroir en x<0.",
+  "Motifs rouges sur les lames : `inlay_1`, `inlay_2`, `inlay_3`, `inlay_4`, `inlay_5`, `inlay_6` (boîtes fines 0.07 d'épaisseur, orientées comme leur lame, placées à environ 60 % de sa longueur). Chacune est parentée à sa lame `slat_1` à `slat_6` ; copie miroir.",
+  "Pattes : `leg` (boîte jaune 0.1×0.1×0.42 à x=+0.18, z=1.22, miroir X), puis `foot` (boîte plate 0.12×0.28×0.06 à z=1.0) parentée à la patte.",
+  "Serres : `toe_mid` (cône 5 côtés, rot [90,0,0], pointe vers l'avant), `toe_out` (rot [90,0,25]) et `toe_in` (rot [90,0,-25]) ; les trois parentées à `foot`, copie miroir pour chaque patte. Vérifier que le bas des serres est à z≈0.92.",
+  "Queue : `tail_mid` (boîte jaune plate 0.16×0.04×0.55 à (0,0.85,1.15), rot [-135,0,0]) puis `tail_side` (même boîte, rot [-135,0,-15], miroir X), parentées à `rump`.",
+  "Contrôle de forme : comparer Front, Profil et Dessus à la capture : éventails bien ouverts, pointe de la lame 6 au-dessus de la crête, pattes et serres en dessous. Corriger les angles des lames si l'éventail est trop plat ou trop vertical.",
+  "Vérifier le Flat shading, appliquer toutes les échelles et rotations (Ctrl+A), contrôler les normales (Shift+N) sur les miroirs, puis nommer chaque objet exactement par son `id` (suffixe `.L` pour les copies miroir) et hiérarchiser selon la colonne `parent`."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des primitives de `primitives.py` (box, ico, cone) : aucune sculpture, pas de détails au-delà de la liste.",
+  "Le phénix regarde vers -Y, centré en X=0, vol stationnaire : base des serres à z≈0.92 m, pas de contact avec le sol.",
+  "Symétrie parfaite en X pour toutes les pièces marquées `mirror_x` (ailes, crêtes, yeux, pattes, serres, plumes de queue).",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les lames d'éventail ont la même épaisseur (0.05) et la même largeur (0.30) ; seule la longueur varie (0.70 à 1.00).",
+  "Les six lames partent toutes du même pivot `shoulder` ; l'écart angulaire entre deux lames voisines est de 20° à 30°.",
+  "Les motifs `inlay_*` sont à 0.07 d'épaisseur, plus épais que la lame, pour rester visibles des deux côtés.",
+  "La lame la plus haute (`slat_6`) dépasse la crête `crest_a` ; la hauteur totale est d'environ 1.55 m.",
+  "Budget : ≤ 1200 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`."
+ ],
+ "pose_animation": {
+  "notes": "Pose de vol stationnaire face caméra, ailes entièrement déployées en éventail, bec ouvert vers -Y, serres repliées sous le corps.",
+  "idle": "Battement lent : les deux `shoulder` tournent de ±8° en Y sur 1.2 s avec les lames qui suivent ; `body` monte et descend de ±0.03 m en Z ; `tail_mid` et `tail_side` oscillent de ±5° en X.",
+  "attack": "Ailes repliées en 0.2 s (`slat_1` à `slat_6` tournent de -40° en Y vers le corps), `body` avance de 0.25 m en -Y, `beak` et `head` plongent de 15° en X ; serres `toe_mid`, `toe_out`, `toe_in` s'écartent de 20°."
+ },
+ "floating_vfx": [
+  "Vol stationnaire : pas d'objet flottant dans le modèle. Option VFX (moteur de jeu, pas Blender) : petites plumes rouges et dorées qui tombent sous les ailes, lueur chaude derrière les lames."
+ ],
+ "checklist": [
+  "Vue Front : deux éventails symétriques, la lame `slat_6` dépasse la crête.",
+  "Vue Front : plastron jaune centré en X=0, poitrail crème visible sous le bec.",
+  "Vue Profil : le bec est la partie la plus avancée (-Y), les plumes de queue sont les plus reculées.",
+  "Vue Dessus : éventails qui rayonnent depuis les épaules ; angle entre `slat_1` et `slat_6` ≈ 100°.",
+  "Serres au-dessous du corps, base à z≈0.92 m ; aucune pièce sous z=0.9.",
+  "Toutes les lames ont le même matériau `wing_yellow` et chaque motif `pattern_red` est sur sa lame.",
+  "Palette identique à la fiche (7 matériaux, 0 émissif).",
+  "Shading Flat, 0 modificateur, ≤ 1200 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour une lame, la longueur est l'axe X local, il faut la tourner en Y pour l'éventail (et non en Z).",
+  "Copies miroir des lames : ne pas simplement mettre l'échelle X à -1 ; utiliser la formule rot = [rx,-ry,-rz] pour que les lames gauches s'écartent vers l'extérieur.",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Ne pas placer les motifs rouges au même angle que la lame sans décalage : ils doivent être à 60 % de la longueur pour rester visibles."
+ ]
+}

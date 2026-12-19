@@ -1,0 +1,848 @@
+{
+ "id": "14",
+ "slug": "kitsune_trois_queues",
+ "name": "Kitsune à trois queues",
+ "reference_image": "refs/14.jpg",
+ "category": "quadrupede",
+ "summary": "Renard blanc lavande sur quatre pattes, bien campé, avec trois grandes queues en flamme dégradé rouge-orange vers jaune doré, rayées de filets dorés. Visage marqué de traits rouges, yeux vert émeraude lumineux, corde dorée au cou avec clochette et pompon rouge, bracelets dorés aux chevilles, pattes arrière et avant sombres terminées par des pieds blancs.",
+ "dimensions": {
+  "width": 1.6,
+  "depth": 2.4,
+  "height": 2.0
+ },
+ "poly_budget": 1600,
+ "silhouette": {
+  "front": "Tête haute et large au centre, deux oreilles pointues dressées (intérieur rouge), poitrail blanc arrondi, rope dorée horizontale au cou avec clochette centrale ; les trois queues dépassent derrière le corps : la centrale au-dessus de la tête (pointe vers l'avant-haut), les deux latérales écartées en éventail vers l'extérieur à ±30°.",
+  "side": "Corps allongé et trapu sur quatre pattes ; tête avancée vers -Y, museau pointu ; pattes avant sombres et verticales, pattes arrière sombres un peu plus courtes ; les trois queues se dressent à l'arrière en pales inclinées vers +Y, la pointe dorée recourbée vers l'arrière.",
+  "back": "Masse blanc-lavande arrondie, dos marqué d'une ligne grise ; les trois queues forment un éventail de flammes dressées, la centrale plus haute et plus large, les deux latérales légèrement plus basses ; les pieds arrière blancs dépassent sous la croupe (déduit).",
+  "top": "Corps en ovale allongé (≈ 0.8 × 1.2 m) ; tête en avant au centre (-Y), deux oreilles de part et d'autre, trois queues rayonnant vers l'arrière (+Y) en éventail : la centrale droite, les deux latérales à environ 30° de l'axe (déduit)."
+ },
+ "palette": [
+  {
+   "id": "fur_white",
+   "name": "Blanc lavande",
+   "hex": "#EAE8F1",
+   "use": "Tête, corps, poitrail, museau, oreilles",
+   "finish": "matte"
+  },
+  {
+   "id": "fur_grey",
+   "name": "Gris lavande",
+   "hex": "#B7BBCB",
+   "use": "Joues, épaules, croupe, ligne de dos",
+   "finish": "matte"
+  },
+  {
+   "id": "dark_leg",
+   "name": "Gris anthracite",
+   "hex": "#2B2A36",
+   "use": "Pattes avant et arrière",
+   "finish": "matte"
+  },
+  {
+   "id": "paw_white",
+   "name": "Blanc pied",
+   "hex": "#F6F6F9",
+   "use": "Pieds avant et arrière",
+   "finish": "matte"
+  },
+  {
+   "id": "tail_red",
+   "name": "Rouge braise",
+   "hex": "#E2452B",
+   "use": "Base des queues",
+   "finish": "matte"
+  },
+  {
+   "id": "tail_orange",
+   "name": "Orange flamme",
+   "hex": "#F48A2A",
+   "use": "Corps des trois queues",
+   "finish": "matte"
+  },
+  {
+   "id": "tail_gold",
+   "name": "Jaune doré",
+   "hex": "#F7C23A",
+   "use": "Pointes des queues",
+   "finish": "glossy"
+  },
+  {
+   "id": "stripe_gold",
+   "name": "Filet doré clair",
+   "hex": "#FFE38A",
+   "use": "Filets lumineux sur les queues",
+   "finish": "glossy"
+  },
+  {
+   "id": "gold",
+   "name": "Or",
+   "hex": "#D9A234",
+   "use": "Corde, clochette, bracelets",
+   "finish": "metal"
+  },
+  {
+   "id": "red_mark",
+   "name": "Rouge marque",
+   "hex": "#D3263A",
+   "use": "Traits du visage, pompon, intérieur des oreilles",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_green",
+   "name": "Vert émeraude",
+   "hex": "#4FF2C2",
+   "use": "Yeux",
+   "finish": "emissive"
+  },
+  {
+   "id": "nose_dark",
+   "name": "Noir truffe",
+   "hex": "#1C1B22",
+   "use": "Truffe, ligne de bouche",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    0.8
+   ],
+   "size": [
+    0.8,
+    1.15,
+    0.6
+   ],
+   "color": "fur_white",
+   "detail": "Masse principale allongée en Y, icosphère facettée ; racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest_fluff",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.4,
+    0.8
+   ],
+   "size": [
+    0.7,
+    0.55,
+    0.62
+   ],
+   "color": "fur_white",
+   "detail": "Poitrail bombé qui avance vers -Y, porte la corde et la tête.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Croupe",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.55,
+    0.8
+   ],
+   "size": [
+    0.72,
+    0.6,
+    0.58
+   ],
+   "color": "fur_grey",
+   "detail": "Croupe un peu plus grise pour casser le blanc ; porte les trois queues.",
+   "subdiv": 1
+  },
+  {
+   "id": "shoulder_ruff",
+   "name": "Ruff d'épaule",
+   "group": "corps",
+   "parent": "chest_fluff",
+   "primitive": "ico",
+   "pos": [
+    0.42,
+    -0.25,
+    1.0
+   ],
+   "size": [
+    0.3,
+    0.45,
+    0.4
+   ],
+   "color": "fur_grey",
+   "detail": "Touffe grise anguleuse sur l'épaule, copie miroir à gauche.",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "head_c",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "chest_fluff",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.72,
+    1.3
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.52
+   ],
+   "color": "fur_white",
+   "detail": "Tête ronde-triangulaire, légèrement plus haute que large.",
+   "subdiv": 1
+  },
+  {
+   "id": "muzzle",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.0,
+    1.2
+   ],
+   "size": [
+    0.26,
+    0.32,
+    0.2
+   ],
+   "color": "fur_white",
+   "detail": "Museau en tronc de pyramide rétréci vers l'avant (taper 0.7).",
+   "taper": 0.7
+  },
+  {
+   "id": "nose",
+   "name": "Truffe",
+   "group": "tete",
+   "parent": "muzzle",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -1.18,
+    1.25
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.08
+   ],
+   "color": "nose_dark",
+   "detail": "Petite truffe noire à l'extrémité du museau.",
+   "subdiv": 0
+  },
+  {
+   "id": "mouth_line",
+   "name": "Ligne de bouche",
+   "group": "tete",
+   "parent": "muzzle",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.08,
+    1.1
+   ],
+   "size": [
+    0.14,
+    0.03,
+    0.02
+   ],
+   "color": "nose_dark",
+   "detail": "Fine ligne sombre de la bouche, sous le museau."
+  },
+  {
+   "id": "cheek_ruff",
+   "name": "Joue",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "triprism",
+   "pos": [
+    0.27,
+    -0.8,
+    1.18
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.26
+   ],
+   "color": "fur_grey",
+   "detail": "Pointe de fourrure grise qui pend de la joue, pointe vers le bas-extérieur.",
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "ear",
+   "name": "Oreille",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "triprism",
+   "pos": [
+    0.17,
+    -0.7,
+    1.62
+   ],
+   "size": [
+    0.22,
+    0.14,
+    0.44
+   ],
+   "color": "fur_white",
+   "detail": "Oreille triangulaire dressée, légèrement inclinée vers l'extérieur ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "ear_inner",
+   "name": "Intérieur d'oreille",
+   "group": "tete",
+   "parent": "ear",
+   "primitive": "triprism",
+   "pos": [
+    0.17,
+    -0.75,
+    1.6
+   ],
+   "size": [
+    0.13,
+    0.03,
+    0.3
+   ],
+   "color": "red_mark",
+   "detail": "Liseré rouge au centre de l'oreille, plaqué sur la face avant.",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0.16,
+    -0.96,
+    1.33
+   ],
+   "size": [
+    0.13,
+    0.04,
+    0.07
+   ],
+   "color": "eye_green",
+   "detail": "Œil vert émeraude en amande, légèrement incliné vers l'intérieur ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "eye_mark",
+   "name": "Trait sous l'œil",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0.19,
+    -0.97,
+    1.3
+   ],
+   "size": [
+    0.22,
+    0.03,
+    0.04
+   ],
+   "color": "red_mark",
+   "detail": "Trait rouge fin qui part du coin de l'œil vers l'oreille ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    24
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "forehead_mark",
+   "name": "Marque du front",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.92,
+    1.52
+   ],
+   "size": [
+    0.06,
+    0.03,
+    0.16
+   ],
+   "color": "red_mark",
+   "detail": "Trait rouge vertical au milieu du front, entre les deux oreilles."
+  },
+  {
+   "id": "rope",
+   "name": "Corde du cou",
+   "group": "accessoires",
+   "parent": "chest_fluff",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -0.6,
+    1.0
+   ],
+   "size": [
+    0.66,
+    0.5,
+    0.14
+   ],
+   "color": "gold",
+   "detail": "Corde dorée torsadée qui fait le tour du cou, inclinée vers l'avant ; axe Z.",
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "sides": 10,
+   "ring_ratio": 0.3
+  },
+  {
+   "id": "rope_knot",
+   "name": "Nœud de corde",
+   "group": "accessoires",
+   "parent": "rope",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.92,
+    0.92
+   ],
+   "size": [
+    0.14,
+    0.12,
+    0.14
+   ],
+   "color": "gold",
+   "detail": "Petit nœud doré au point bas de la corde, sur le poitrail.",
+   "subdiv": 0
+  },
+  {
+   "id": "bell",
+   "name": "Clochette",
+   "group": "accessoires",
+   "parent": "rope",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.96,
+    0.8
+   ],
+   "size": [
+    0.13,
+    0.13,
+    0.13
+   ],
+   "color": "gold",
+   "detail": "Clochette dorée suspendue sous le nœud.",
+   "subdiv": 0
+  },
+  {
+   "id": "tassel",
+   "name": "Pompon rouge",
+   "group": "accessoires",
+   "parent": "bell",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -0.97,
+    0.62
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "color": "red_mark",
+   "detail": "Pompon rouge pointe vers le bas, accroché sous la clochette.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "sides": 5
+  },
+  {
+   "id": "fl_leg",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "chest_fluff",
+   "primitive": "box",
+   "pos": [
+    0.22,
+    -0.3,
+    0.36
+   ],
+   "size": [
+    0.2,
+    0.22,
+    0.5
+   ],
+   "color": "dark_leg",
+   "detail": "Patte fine et sombre, légèrement plus étroite en bas (taper 0.85) ; copie miroir.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "fl_cuff",
+   "name": "Bracelet avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "cylinder",
+   "pos": [
+    0.22,
+    -0.3,
+    0.2
+   ],
+   "size": [
+    0.26,
+    0.26,
+    0.1
+   ],
+   "color": "gold",
+   "detail": "Anneau doré à 8 côtés juste au-dessus du pied ; copie miroir.",
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "fl_paw",
+   "name": "Pied avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.22,
+    -0.4,
+    0.08
+   ],
+   "size": [
+    0.24,
+    0.36,
+    0.16
+   ],
+   "color": "paw_white",
+   "detail": "Pied blanc arrondi qui dépasse légèrement vers l'avant (-Y) ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_leg",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.24,
+    0.5,
+    0.36
+   ],
+   "size": [
+    0.2,
+    0.24,
+    0.5
+   ],
+   "color": "dark_leg",
+   "detail": "Patte arrière sombre, un peu plus épaisse en haut (taper 0.85) ; copie miroir.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "rl_cuff",
+   "name": "Bracelet arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "cylinder",
+   "pos": [
+    0.24,
+    0.5,
+    0.2
+   ],
+   "size": [
+    0.26,
+    0.26,
+    0.1
+   ],
+   "color": "gold",
+   "detail": "Anneau doré à 8 côtés au-dessus du pied arrière ; copie miroir.",
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "rl_paw",
+   "name": "Pied arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.24,
+    0.44,
+    0.08
+   ],
+   "size": [
+    0.24,
+    0.36,
+    0.16
+   ],
+   "color": "paw_white",
+   "detail": "Pied blanc arrière, plat, dépasse vers l'avant ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "tail_root",
+   "name": "Base des queues",
+   "group": "queues",
+   "parent": "rump",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.9,
+    1.2
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.45
+   ],
+   "color": "tail_red",
+   "detail": "Noyau rouge braise où s'attachent les trois queues, caché entre les épaules et la croupe.",
+   "subdiv": 0
+  },
+  {
+   "id": "tail_c_core",
+   "name": "Queue centrale",
+   "group": "queues",
+   "parent": "rump",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.0,
+    1.45
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.9
+   ],
+   "color": "tail_orange",
+   "detail": "Queue centrale en pale de flamme, dressée et inclinée de 25° vers +Y.",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tail_c_tip",
+   "name": "Pointe de queue centrale",
+   "group": "queues",
+   "parent": "tail_c_core",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.28,
+    1.92
+   ],
+   "size": [
+    0.3,
+    0.22,
+    0.42
+   ],
+   "color": "tail_gold",
+   "detail": "Pointe jaune dorée qui se recourbe vers l'arrière au sommet de la queue centrale.",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tail_c_stripe",
+   "name": "Filet de queue centrale",
+   "group": "queues",
+   "parent": "tail_c_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.87,
+    1.45
+   ],
+   "size": [
+    0.025,
+    0.03,
+    0.85
+   ],
+   "color": "stripe_gold",
+   "detail": "Filet doré fin posé sur la face avant de la queue centrale.",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tail_r_core",
+   "name": "Queue latérale",
+   "group": "queues",
+   "parent": "rump",
+   "primitive": "triprism",
+   "pos": [
+    0.5,
+    0.95,
+    1.3
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.9
+   ],
+   "color": "tail_orange",
+   "detail": "Queue latérale écartée à 30° vers l'extérieur ; copie miroir à gauche.",
+   "rot": [
+    -20,
+    0,
+    -30
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "tail_r_tip",
+   "name": "Pointe de queue latérale",
+   "group": "queues",
+   "parent": "tail_r_core",
+   "primitive": "triprism",
+   "pos": [
+    0.78,
+    1.05,
+    1.82
+   ],
+   "size": [
+    0.3,
+    0.2,
+    0.42
+   ],
+   "color": "tail_gold",
+   "detail": "Pointe dorée recourbée vers l'extérieur ; copie miroir.",
+   "rot": [
+    -20,
+    0,
+    -50
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "tail_r_stripe",
+   "name": "Filet de queue latérale",
+   "group": "queues",
+   "parent": "tail_r_core",
+   "primitive": "box",
+   "pos": [
+    0.48,
+    0.82,
+    1.3
+   ],
+   "size": [
+    0.025,
+    0.03,
+    0.85
+   ],
+   "color": "stripe_gold",
+   "detail": "Filet doré fin sur la face avant de la queue latérale ; copie miroir.",
+   "rot": [
+    -20,
+    0,
+    -30
+   ],
+   "mirror_x": true
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1). Créer une collection `monster_14_kitsune_trois_queues`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 12 matériaux de la palette (`mat_fur_white`, …) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 0.8×1.15×0.6, centre (0,0.1,0.8)). Appliquer l'échelle (Ctrl+A) ; shading **Flat**. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `chest_fluff` (icosphère, poitrail vers -Y) puis `rump` (icosphère, couleur `fur_grey`, en arrière). Ajouter `shoulder_ruff` (icosphère basse résolution à x=+0.42, copie miroir) et vérifier qu'elle ne dépasse pas le poitrail de plus de 5 cm.",
+  "Construire la tête : `head_c` (icosphère 0.5×0.5×0.46 à (0,-0.72,1.3)), `muzzle` (boîte taper 0.7 vers -Y), `nose` (petite icosphère noire au bout du museau) et `mouth_line` (fine boîte sombre sous le museau).",
+  "Ajouter les joues `cheek_ruff` (prisme triangulaire gris, rot Z=180°, copie miroir) et les oreilles `ear` (prisme triangulaire blanc, rot [0,0,-8], miroir) puis `ear_inner` (prisme rouge très fin plaqué sur la face avant de l'oreille, miroir).",
+  "Poser les yeux : `eye` (boîte vert émeraude 0.13×0.04×0.07, rot [0,0,-12], miroir), `eye_mark` (trait rouge horizontal de 0.22 m, rot Z=24°, miroir) et `forehead_mark` (petite boîte rouge verticale sur le front entre les deux oreilles).",
+  "Construire la corde : `rope` (tore 10 côtés, ring_ratio 0.3, rot [-20,0,0], autour du cou), `rope_knot` (petite icosphère dorée au point bas de la corde) puis `bell` (icosphère dorée 0.13 m sous le nœud).",
+  "Ajouter `tassel` (cône 5 côtés rouge, rot [180,0,0], pointe vers le bas) accroché sous la clochette `bell` ; vérifier qu'il ne traverse pas le poitrail.",
+  "Construire les pattes avant : `fl_leg` (boîte taper 0.85 à x=+0.22, z=0.42, couleur `dark_leg`), `fl_cuff` (cylindre 8 côtés doré à z=0.2), `fl_paw` (boîte blanche plate qui dépasse vers -Y). Toujours créer le côté +X puis la copie miroir.",
+  "Construire les pattes arrière : `rl_leg` (boîte taper 0.85 à x=+0.24, y=0.5, parentée à `rump`), `rl_cuff` (cylindre doré 8 côtés à z=0.2), `rl_paw` (boîte blanche plate). Vérifier que les quatre pieds touchent exactement z=0.",
+  "Créer la base des queues `tail_root` (icosphère rouge braise 0.5×0.5×0.45 à (0,0.9,1.2)) qui cache la jonction entre les trois queues et le corps.",
+  "Dresser la queue centrale : `tail_c_core` (prisme triangulaire orange, rot [-25,0,0], pointe vers le haut/arrière), `tail_c_tip` (prisme doré recourbé, rot [-40,0,0]) et `tail_c_stripe` (fin filet doré collé sur la face avant de la queue).",
+  "Dresser les queues latérales : `tail_r_core` (prisme orange, rot [-20,0,-30], écarté vers +X, copie miroir à gauche), `tail_r_tip` (prisme doré, rot [-20,0,-50], miroir) puis `tail_r_stripe` (filet doré, miroir). Les queues latérales doivent être un peu plus basses que la centrale.",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la capture (superposer les vues), vérifier que tout est en shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le renard regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "L'élément `emissive` (yeux) utilise Emission (strength 2.0), pas de lumière de scène.",
+  "Les trois queues doivent garder les mêmes proportions : la queue centrale mesure ≈ 2 m de haut au sommet de sa pointe, les latérales ≈ 1.8 m ; leurs pales font 0.24 à 0.34 m d'épaisseur.",
+  "La tête est la partie la plus haute du corps sans queue : le sommet des oreilles ≈ 1.75 m, la pointe de la queue centrale ≈ 2.0 m.",
+  "Les pièces se chevauchent volontairement (pas d'espace visible entre cou, tête et poitrail) ; aucune géométrie n'est détachée du parent sans raison.",
+  "Budget : ≤ 1600 triangles au total ; une icosphère = subdiv 1 maximum, les petites pièces (nœud, clochette, truffe) = subdiv 0.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Corde, clochette et bracelets sont dorés et métalliques ; le pompon est rouge, pas doré."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra, quatre pattes bien écartées, tête haute, trois queues déployées en éventail.",
+  "idle": "Respiration : poitrail (`chest_fluff`) ±2 % en Z sur 1.6 s ; les trois queues ondulent ±5° en Z en décalé de 0.2 s ; clochette (`bell`) qui oscille ±6° avec la corde.",
+  "attack": "Tête (`head_c`) en avant de 0.2 m, mâchoire fermée qui se redresse ; queues qui s'écartent de 10° ; yeux (`eye`) qui s'intensifient (emission 2→5)."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petites particules dorées autour de la pointe des queues et de la clochette."
+ ],
+ "checklist": [
+  "Vue Front : tête centrale au milieu, deux oreilles pointues symétriques, trois queues visibles au-dessus et derrière.",
+  "Vue Front : corde dorée qui fait le tour du cou, clochette et pompon rouge centrés en X=0.",
+  "Vue Profil : tête avancée vers -Y, queues dressées vers l'arrière (+Y).",
+  "Vue Dessus : trois queues en éventail, les latérales à environ 30° de l'axe.",
+  "Les 4 pieds touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Yeux vert émeraude émissifs ; traits rouges sur le front et sous les yeux.",
+  "Palette identique à la fiche (12 matériaux, 1 émissif : les yeux).",
+  "Shading Flat, 0 modificateur, ≤ 1600 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour les queues en prisme, ne pas échanger X/Z après rotation (rot [-25,0,0] les incline vers +Y).",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Les trois queues ne sont PAS identiques : la centrale est la plus haute et la plus droite ; les latérales sont tournées de 30° vers l'extérieur et un peu plus basses.",
+  "La corde est dorée mais le pompon est rouge : ne pas étendre la couleur or au pompon."
+ ]
+}

@@ -1,0 +1,891 @@
+{
+ "id": "36",
+ "slug": "pegase_mecanique",
+ "name": "Pégase mécanique",
+ "reference_image": "refs/36.jpg",
+ "category": "volant",
+ "summary": "Créature blanche et noire en vol stationnaire, vue de face, avec deux ailes mécaniques articulées dorées et blanches : deux bras dorés (épaule, coude, avant-bras) portent des panneaux de plumes plats superposés. Corps noir et blanc, ceinture dorée en V sur le poitrail, tête blanche à crête grise, queue en plumes blanches pointant vers le bas.",
+ "dimensions": {
+  "width": 3.0,
+  "depth": 1.0,
+  "height": 1.7
+ },
+ "poly_budget": 1200,
+ "silhouette": {
+  "front": "Envergure d'environ 3.0 m, presque symétrique : deux bras dorés qui montent légèrement vers l'extérieur (≈ 15-20°), trois panneaux de plumes blancs superposés par aile (haut, milieu, bas) et une pointe blanche au bout. Corps étroit au centre (≈ 0.5 m), tête blanche au sommet (≈ 2.6 m), queue en pointe vers le bas (≈ 1.0 m).",
+  "side": "Corps allongé, tête légèrement avancée vers -Y avec un bec gris pointu, poitrail noir qui bombe, dos arrondi (déduit), queue en plumes triangulaires qui pendent vers le bas et légèrement vers l'arrière (déduit).",
+  "back": "Dos noir arrondi (déduit), deux épaulières noires symétriques, les bras dorés se prolongent en travers, la queue blanche dépasse vers le bas, la crête grise se voit au sommet de la tête (déduit).",
+  "top": "Forme en X : les deux ailes déployées forment une ligne horizontale de 3.0 m, les panneaux blancs se chevauchent en éventail vers -Y, le corps est une petite ellipse noire au centre avec la tête blanche à l'avant."
+ },
+ "palette": [
+  {
+   "id": "white_plate",
+   "name": "Blanc plume",
+   "hex": "#EDF0F3",
+   "use": "Panneaux d'ailes, tête, plumes de queue, ventre",
+   "finish": "matte"
+  },
+  {
+   "id": "grey_shade",
+   "name": "Gris ardoise",
+   "hex": "#9AA3B0",
+   "use": "Crête, bec, panneau d'aile inférieur (ombre)",
+   "finish": "matte"
+  },
+  {
+   "id": "black_navy",
+   "name": "Noir bleuté",
+   "hex": "#1B2130",
+   "use": "Corps, poitrail, épaulières, plaque noire d'aile",
+   "finish": "matte"
+  },
+  {
+   "id": "visor_dark",
+   "name": "Visière sombre",
+   "hex": "#262B38",
+   "use": "Visière de la tête",
+   "finish": "matte"
+  },
+  {
+   "id": "gold",
+   "name": "Or",
+   "hex": "#E8B43A",
+   "use": "Bras, coudes, nervures, ceinture en V, collier, griffes et pointe de queue",
+   "finish": "metal"
+  }
+ ],
+ "parts": [
+  {
+   "id": "torso",
+   "name": "Torse",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0,
+    1.95
+   ],
+   "size": [
+    0.5,
+    0.38,
+    0.75
+   ],
+   "color": "black_navy",
+   "detail": "Masse centrale noire bleutée, icosphère facettée allongée en hauteur : racine de la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "torso_back",
+   "name": "Dos",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.22,
+    2.0
+   ],
+   "size": [
+    0.44,
+    0.28,
+    0.6
+   ],
+   "color": "black_navy",
+   "detail": "Masse arrière qui arrondit le dos, décalée vers +Y (non visible sur la capture, déduite).",
+   "subdiv": 1
+  },
+  {
+   "id": "hips",
+   "name": "Bassin",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.02,
+    1.62
+   ],
+   "size": [
+    0.34,
+    0.3,
+    0.3
+   ],
+   "color": "black_navy",
+   "detail": "Bassin noir sous le torse, point d'attache de la queue.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre blanc",
+   "group": "corps",
+   "parent": "hips",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.12,
+    1.6
+   ],
+   "size": [
+    0.2,
+    0.1,
+    0.25
+   ],
+   "color": "white_plate",
+   "detail": "Petite plaque blanche sous le poitrail, visible entre les plumes de queue."
+  },
+  {
+   "id": "chest_plate",
+   "name": "Plastron",
+   "group": "corps",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.2,
+    2.02
+   ],
+   "size": [
+    0.38,
+    0.2,
+    0.5
+   ],
+   "color": "black_navy",
+   "detail": "Plastron noir qui bombe vers -Y, support de la ceinture dorée."
+  },
+  {
+   "id": "belt_disc",
+   "name": "Médaillon de poitrail",
+   "group": "ceinture",
+   "parent": "chest_plate",
+   "primitive": "cylinder",
+   "pos": [
+    0,
+    -0.32,
+    1.92
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.06
+   ],
+   "color": "gold",
+   "detail": "Disque doré à 8 côtés, axe vers -Y, au centre du plastron, point bas du V.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "belt_band",
+   "name": "Bande de ceinture",
+   "group": "ceinture",
+   "parent": "chest_plate",
+   "primitive": "box",
+   "pos": [
+    0.13,
+    -0.27,
+    2.02
+   ],
+   "size": [
+    0.42,
+    0.06,
+    0.07
+   ],
+   "color": "gold",
+   "detail": "Bande dorée qui monte en diagonale depuis le médaillon vers l'épaule (copie miroir) : forme le V de la ceinture.",
+   "rot": [
+    0,
+    0,
+    55
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "tete",
+   "parent": "torso",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.04,
+    2.3
+   ],
+   "size": [
+    0.22,
+    0.2,
+    0.3
+   ],
+   "color": "black_navy",
+   "detail": "Cou court et noir qui relie le torse à la tête."
+  },
+  {
+   "id": "neck_collar",
+   "name": "Collier du cou",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -0.06,
+    2.2
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.06
+   ],
+   "color": "gold",
+   "detail": "Anneau doré autour du cou, axe vers -Y, légèrement plus grand que le cou.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 10,
+   "ring_ratio": 0.3
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.03,
+    2.44
+   ],
+   "size": [
+    0.28,
+    0.28,
+    0.34
+   ],
+   "color": "white_plate",
+   "detail": "Tête blanche facettée, légèrement plus haute que large.",
+   "subdiv": 1
+  },
+  {
+   "id": "crest",
+   "name": "Crête",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    0.02,
+    2.6
+   ],
+   "size": [
+    0.1,
+    0.3,
+    0.22
+   ],
+   "color": "grey_shade",
+   "detail": "Crête grise en triangle dressé sur le sommet du crâne, allongée vers l'arrière."
+  },
+  {
+   "id": "crest_side",
+   "name": "Plume de crête",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "triprism",
+   "pos": [
+    0.12,
+    0.0,
+    2.46
+   ],
+   "size": [
+    0.1,
+    0.22,
+    0.2
+   ],
+   "color": "grey_shade",
+   "detail": "Petite plume grise latérale, inclinée vers l'extérieur (copie miroir).",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "visor",
+   "name": "Visière",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.16,
+    2.46
+   ],
+   "size": [
+    0.22,
+    0.05,
+    0.07
+   ],
+   "color": "visor_dark",
+   "detail": "Bande sombre horizontale sur le front, qui fait le regard."
+  },
+  {
+   "id": "beak",
+   "name": "Bec",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -0.3,
+    2.4
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "color": "grey_shade",
+   "detail": "Bec pyramidal à 4 côtés pointant vers -Y.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "shoulder_pad",
+   "name": "Épaulière",
+   "group": "epaules",
+   "parent": "torso",
+   "primitive": "ico",
+   "pos": [
+    0.36,
+    0,
+    2.14
+   ],
+   "size": [
+    0.2,
+    0.22,
+    0.2
+   ],
+   "color": "black_navy",
+   "detail": "Épaulière noire facettée, à la base du bras (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "shoulder_mount",
+   "name": "Articulation d'épaule",
+   "group": "ailes",
+   "parent": "torso",
+   "primitive": "cylinder",
+   "pos": [
+    0.36,
+    0.0,
+    2.2
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "color": "gold",
+   "detail": "Disque doré à 8 côtés, axe vers -Y, qui fixe le bras sur l'épaulière.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "arm_upper",
+   "name": "Bras supérieur",
+   "group": "ailes",
+   "parent": "shoulder_mount",
+   "primitive": "box",
+   "pos": [
+    0.52,
+    0,
+    2.25
+   ],
+   "size": [
+    0.5,
+    0.05,
+    0.06
+   ],
+   "color": "gold",
+   "detail": "Bras doré mécanique qui monte de 14° vers l'extérieur (copie miroir).",
+   "rot": [
+    0,
+    -14,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_black",
+   "name": "Plaque noire d'aile",
+   "group": "ailes",
+   "parent": "arm_upper",
+   "primitive": "box",
+   "pos": [
+    0.55,
+    0,
+    2.36
+   ],
+   "size": [
+    0.4,
+    0.05,
+    0.12
+   ],
+   "color": "black_navy",
+   "detail": "Plaque noire courte collée au-dessus du bras près de l'épaule, qui casse le blanc.",
+   "rot": [
+    0,
+    -14,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_upper_feather",
+   "name": "Plume haute",
+   "group": "ailes",
+   "parent": "arm_upper",
+   "primitive": "wedge",
+   "pos": [
+    0.6,
+    0,
+    2.62
+   ],
+   "size": [
+    0.3,
+    0.035,
+    0.16
+   ],
+   "color": "white_plate",
+   "detail": "Plume blanche en biseau, pointe vers l'extérieur, au-dessus du bras.",
+   "rot": [
+    0,
+    -22,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "elbow",
+   "name": "Coude",
+   "group": "ailes",
+   "parent": "arm_upper",
+   "primitive": "torus",
+   "pos": [
+    0.78,
+    0,
+    2.32
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.07
+   ],
+   "color": "gold",
+   "detail": "Anneau doré du coude, axe vers -Y, visible de face comme un cercle.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 10,
+   "ring_ratio": 0.35
+  },
+  {
+   "id": "elbow_pin",
+   "name": "Axe du coude",
+   "group": "ailes",
+   "parent": "elbow",
+   "primitive": "cylinder",
+   "pos": [
+    0.78,
+    0,
+    2.32
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.1
+   ],
+   "color": "gold",
+   "detail": "Petit cylindre doré au centre du coude, axe vers -Y.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "arm_lower",
+   "name": "Avant-bras",
+   "group": "ailes",
+   "parent": "elbow",
+   "primitive": "box",
+   "pos": [
+    1.12,
+    0,
+    2.42
+   ],
+   "size": [
+    0.7,
+    0.05,
+    0.05
+   ],
+   "color": "gold",
+   "detail": "Avant-bras doré qui monte de 20° jusqu'à l'extrémité de l'aile (copie miroir).",
+   "rot": [
+    0,
+    -20,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_top",
+   "name": "Panneau d'aile haut",
+   "group": "ailes",
+   "parent": "arm_lower",
+   "primitive": "box",
+   "pos": [
+    0.98,
+    0,
+    2.52
+   ],
+   "size": [
+    0.8,
+    0.035,
+    0.26
+   ],
+   "color": "white_plate",
+   "detail": "Grand panneau de plumes blanc plat, posé au-dessus de l'avant-bras, qui suit sa pente.",
+   "rot": [
+    0,
+    -20,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_rib_top",
+   "name": "Nervure du panneau haut",
+   "group": "ailes",
+   "parent": "arm_lower",
+   "primitive": "box",
+   "pos": [
+    0.98,
+    -0.01,
+    2.65
+   ],
+   "size": [
+    0.8,
+    0.03,
+    0.03
+   ],
+   "color": "gold",
+   "detail": "Fine nervure dorée le long du bord supérieur du panneau haut.",
+   "rot": [
+    0,
+    -20,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_tip",
+   "name": "Pointe d'aile",
+   "group": "ailes",
+   "parent": "arm_lower",
+   "primitive": "wedge",
+   "pos": [
+    1.42,
+    0,
+    2.46
+   ],
+   "size": [
+    0.26,
+    0.035,
+    0.22
+   ],
+   "color": "white_plate",
+   "detail": "Plume en biseau au bout de l'aile, qui prolonge l'avant-bras.",
+   "rot": [
+    0,
+    -20,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "strut_down",
+   "name": "Tirant d'aile",
+   "group": "ailes",
+   "parent": "elbow",
+   "primitive": "box",
+   "pos": [
+    0.82,
+    0,
+    2.05
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.36
+   ],
+   "color": "gold",
+   "detail": "Fin tirant doré qui descend du coude vers le panneau bas.",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_mid",
+   "name": "Panneau d'aile milieu",
+   "group": "ailes",
+   "parent": "elbow",
+   "primitive": "box",
+   "pos": [
+    0.95,
+    0,
+    2.24
+   ],
+   "size": [
+    0.82,
+    0.035,
+    0.22
+   ],
+   "color": "white_plate",
+   "detail": "Panneau blanc du milieu, légèrement incliné vers le bas vers l'extérieur.",
+   "rot": [
+    0,
+    8,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_rib_mid",
+   "name": "Nervure du panneau milieu",
+   "group": "ailes",
+   "parent": "elbow",
+   "primitive": "box",
+   "pos": [
+    0.95,
+    -0.01,
+    2.27
+   ],
+   "size": [
+    0.82,
+    0.03,
+    0.03
+   ],
+   "color": "gold",
+   "detail": "Nervure dorée sur le bord supérieur du panneau milieu.",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_low",
+   "name": "Panneau d'aile bas",
+   "group": "ailes",
+   "parent": "elbow",
+   "primitive": "box",
+   "pos": [
+    0.7,
+    0,
+    2.02
+   ],
+   "size": [
+    0.6,
+    0.035,
+    0.2
+   ],
+   "color": "grey_shade",
+   "detail": "Panneau gris ardoise plus sombre sous le panneau milieu (ombre), plus incliné vers le bas.",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_feather_low",
+   "name": "Plume basse",
+   "group": "ailes",
+   "parent": "wing_low",
+   "primitive": "triprism",
+   "pos": [
+    0.55,
+    0,
+    1.72
+   ],
+   "size": [
+    0.2,
+    0.04,
+    0.3
+   ],
+   "color": "white_plate",
+   "detail": "Petite plume blanche triangulaire qui pointe vers le bas sous le panneau bas.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "tail_center",
+   "name": "Queue centrale",
+   "group": "queue",
+   "parent": "hips",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    0.1,
+    1.42
+   ],
+   "size": [
+    0.24,
+    0.12,
+    0.5
+   ],
+   "color": "white_plate",
+   "detail": "Plume de queue blanche centrale en triangle, pointe vers le bas.",
+   "rot": [
+    180,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tail_side",
+   "name": "Queue latérale",
+   "group": "queue",
+   "parent": "hips",
+   "primitive": "triprism",
+   "pos": [
+    0.16,
+    0.05,
+    1.45
+   ],
+   "size": [
+    0.2,
+    0.1,
+    0.42
+   ],
+   "color": "white_plate",
+   "detail": "Plume de queue latérale inclinée vers l'extérieur (copie miroir).",
+   "rot": [
+    180,
+    0,
+    -18
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "tail_tip",
+   "name": "Pointe de queue",
+   "group": "queue",
+   "parent": "tail_center",
+   "primitive": "cone",
+   "pos": [
+    0,
+    0.1,
+    1.1
+   ],
+   "size": [
+    0.08,
+    0.08,
+    0.2
+   ],
+   "color": "gold",
+   "detail": "Petite pointe dorée au bout de la queue, pointe vers le bas.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "sides": 5
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.25 m, caméra orthographique Front (Num1), image de référence `refs/36.jpg` en fond (contrôle uniquement). Créer une collection `monster_36_pegase_mecanique` et les 5 matériaux de la palette (`mat_white_plate`, `mat_grey_shade`, `mat_black_navy`, `mat_visor_dark`, `mat_gold`) avant tout objet.",
+  "Créer `torso` (icosphère subdiv 1, mise à l'échelle 0.5×0.38×0.75, centre (0,0,1.95)). Appliquer l'échelle (Ctrl+A), shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent`.",
+  "Ajouter `torso_back` (icosphère, 0.44×0.28×0.6, y=+0.22) et `hips` (icosphère 0.34×0.3×0.3 à z=1.62), puis `belly` (boîte blanche, enfant de `hips`).",
+  "Poser le poitrail : `chest_plate` (boîte noire 0.38×0.2×0.5, enfant de `torso`) puis `belt_disc` (cylindre 8 côtés, rot [90,0,0], doré, au point bas du V).",
+  "Ceinture en V : `belt_band` (boîte dorée 0.42×0.06×0.07, rot [0,0,55], x=+0.13, z=2.02) avec sa copie miroir en x=-0.13 (rot Z négatif). Les deux bandes se rejoignent au médaillon.",
+  "Construire le cou et le collier : `neck` (boîte noire 0.22×0.2×0.3 à z=2.3, enfant de `torso`) puis `neck_collar` (tore doré 10 côtés, ring_ratio 0.3, rot [90,0,0], z=2.2).",
+  "Construire la tête : `head` (icosphère subdiv 1, 0.28×0.28×0.34 à (0,-0.03,2.44), enfant de `neck`). Ajouter `visor` (boîte sombre 0.22×0.05×0.07 au front, y=-0.16).",
+  "Crête et bec : `crest` (prisme triangulaire gris 0.1×0.3×0.22 au sommet du crâne, z=2.6), `crest_side` (même prisme, rot [0,0,-20], x=+0.12, copie miroir) et `beak` (cône 4 côtés gris, rot [90,0,0], pointe vers -Y à y=-0.3).",
+  "Épaulières et articulations : `shoulder_pad` (icosphère noire 0.2×0.22×0.2 à x=+0.36, z=2.14, miroir) puis `shoulder_mount` (cylindre doré 8 côtés, rot [90,0,0], x=+0.36, z=2.2, miroir).",
+  "Bras supérieur : `arm_upper` (boîte dorée 0.5×0.05×0.06, rot [0,-14,0], centre (0.52,0,2.25), miroir), puis `wing_black` (plaque noire 0.4×0.05×0.12, enfant de `arm_upper`) et `wing_upper_feather` (biseau blanc 0.3×0.035×0.16, rot [0,-22,0], enfant de `arm_upper`).",
+  "Coude : `elbow` (tore doré ring_ratio 0.35, rot [90,0,0], à (0.78,0,2.32), miroir) et `elbow_pin` (petit cylindre doré au centre du coude, enfant de `elbow`).",
+  "Avant-bras : `arm_lower` (boîte dorée 0.7×0.05×0.05, rot [0,-20,0], centre (1.12,0,2.42), enfant de `elbow`, miroir). Vérifier que son extrémité est vers x≈1.45, z≈2.54.",
+  "Panneaux du haut : `wing_top` (boîte blanche 0.8×0.035×0.26, rot [0,-20,0], enfant de `arm_lower`), `wing_rib_top` (nervure dorée 0.8×0.03×0.03 sur son bord supérieur) et `wing_tip` (biseau blanc 0.26×0.035×0.22 au bout, x=1.42).",
+  "Panneaux du milieu : `wing_mid` (boîte blanche 0.82×0.035×0.22, rot [0,12,0], enfant de `elbow`) et `wing_rib_mid` (nervure dorée 0.82×0.03×0.03 sur son bord supérieur, même rotation).",
+  "Panneau du bas et tirant : `wing_low` (boîte gris ardoise 0.6×0.035×0.2, rot [0,22,0], enfant de `elbow`), `wing_feather_low` (prisme blanc rot [180,0,0] sous le panneau) et `strut_down` (fin tirant doré 0.04×0.04×0.36, rot [0,0,-15], enfant de `elbow`).",
+  "Queue : `tail_center` (prisme blanc 0.24×0.12×0.5, rot [180,0,0], enfant de `hips`), `tail_side` (prisme blanc, rot [180,0,-18], x=+0.16, miroir) puis `tail_tip` (cône doré 5 côtés, rot [180,0,0], enfant de `tail_center`).",
+  "Contrôle d'ensemble : comparer Front et Profil à la capture (envergure ≈ 3.0 m, tête ≈ 2.6 m, queue ≈ 1.0 m), appliquer rotations et échelles (Ctrl+A), shading Flat partout, vérifier que les miroirs sont en place et que chaque objet porte le nom de son `id`."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x` (les ailes gauche et droite sont identiques, la capture est légèrement inclinée).",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les deux ailes sont déployées à plat dans le plan XZ : les bras dorés montent de 14° (bras supérieur) et 20° (avant-bras), les panneaux suivent la même pente.",
+  "Les panneaux d'aile sont des boîtes très fines (épaisseur 0.035 m) : ne jamais les mettre en épaisseur sur Y.",
+  "Le corps reste compact : largeur du torse 0.5 m, aucune pièce du corps ne dépasse la largeur des épaulières (x ≤ 0.46).",
+  "Budget : ≤ 1200 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Pas d'élément émissif : aucune gemme, aucun œil lumineux dans la capture ; ne pas ajouter de lumière de scène.",
+  "Livrer le modèle centré sur X=0, avec rotation et échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose de vol stationnaire, face caméra : ailes déployées à plat, tête droite, queue pendante. Le modèle est présenté en l'air (pas de contact avec le sol).",
+  "idle": "Battement lent : les bras (`arm_upper`, `arm_lower`) et les panneaux montent et descendent de ±6° autour de l'articulation d'épaule (`shoulder_mount`) sur 1.2 s ; les panneaux `wing_mid` et `wing_low` suivent avec 0.15 s de retard ; la queue (`tail_center`, `tail_side`) oscille de ±4° en Z.",
+  "attack": "Les ailes se replient : `elbow` et `arm_lower` pivotent vers le corps de 30° en 0.2 s, `wing_top`, `wing_mid` et `wing_low` se redressent pour former une lame avant (`head` avance de 0.2 m vers -Y)."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : traînées blanches légères derrière les bouts d'aile lors du battement."
+ ],
+ "checklist": [
+  "Vue Front : envergure ≈ 3.0 m, symétrie parfaite des deux ailes, tête blanche au sommet avec crête grise.",
+  "Vue Front : ceinture dorée en V centrée en X=0 avec médaillon doré au point bas.",
+  "Vue Front : trois panneaux blancs par aile (haut, milieu, bas) avec le panneau bas en gris ardoise.",
+  "Vue Profil : bec gris pointé vers -Y, queue blanche pendante vers le bas, bassin noir au centre.",
+  "Vue Dessus : ailes en ligne horizontale, panneaux qui se chevauchent légèrement en éventail vers -Y.",
+  "Palette identique à la fiche (5 couleurs, aucune émissive), shading Flat, 0 modificateur, ≤ 1200 triangles.",
+  "Noms d'objets = ids, miroirs nommés avec le suffixe `.L` ou `.R`.",
+  "Vue 3/4 : les panneaux se superposent sans se traverser, les bras restent visibles devant les panneaux."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour les bras et panneaux inclinés, vérifier la pente après rotation Y (ry négatif pour monter vers +X).",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Les panneaux d'aile ne doivent pas être plus épais que 0.035 m, sinon ils paraissent pleins de profil.",
+  "Ne pas confondre les panneaux blancs du haut et du milieu avec le panneau gris du bas : le gris est l'ombre, le blanc est la lumière.",
+  "La capture est légèrement inclinée : la symétrie est un choix de modélisation, pas une mesure exacte."
+ ]
+}

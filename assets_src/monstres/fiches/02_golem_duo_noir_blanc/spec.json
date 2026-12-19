@@ -1,0 +1,929 @@
+{
+ "id": "02",
+ "slug": "golem_duo_noir_blanc",
+ "name": "Golem moitié noir / moitié blanc",
+ "reference_image": "refs/02.jpg",
+ "category": "bipede",
+ "summary": "Golem bipède coupé en deux dans l'axe X : moitié gauche (x<0) noir violacé à veines orange, moitié droite (x>0) blanc cassé à veines cyan. Gros œil-anneau doré à pupille noire au torse, plaques d'épaules dorées, poings massifs à bracelets dorés, petite tête casquée en pointe avec un œil jaune côté noir et un œil cyan côté blanc.",
+ "dimensions": {
+  "width": 2.6,
+  "depth": 1.3,
+  "height": 2.0
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Tronc massif en deux demi-volumes arrondis (noir à gauche, blanc à droite) ; anneau doré au centre exact du torse, plaques dorées horizontales qui débordent aux épaules ; bras pendants bien écartés, poings à hauteur de hanche ; jambes courtes et trapues. Tête étroite au sommet en pointe, séparée en deux par la couleur. Déduit en partie : l'angle de la capture est de trois quarts.",
+  "side": "Corps plutôt épais d'avant en arrière (≈ 1.3 m), pieds et bassin avancés vers -Y ; bras pendant devant le tronc avec les poings avancés vers -Y de 0.5 m environ ; tête petite placée presque au-dessus du torse, pointe orientée vers le haut et très légèrement vers l'arrière.",
+  "back": "Déduit (non visible sur la capture) : dos arrondi en deux teintes, plaques dorées visibles sur les épaules, bassin plus étroit que le torse, pieds qui dépassent moins vers l'arrière que vers l'avant.",
+  "top": "Silhouette en ovale allongé 2.6 m × 1.3 m, avec les deux poings qui débordent vers l'avant (-Y) de chaque côté ; plaques d'épaules dorées en barres horizontales ; tête au centre de l'ovale, pointe visible."
+ },
+ "palette": [
+  {
+   "id": "dark_body",
+   "name": "Noir violacé",
+   "hex": "#2B2836",
+   "use": "Moitié noire : torse, bassin, jambes, bras, tête gauche",
+   "finish": "matte"
+  },
+  {
+   "id": "dark_shade",
+   "name": "Noir ardoise",
+   "hex": "#3F3A4E",
+   "use": "Pieds, poing et pointe de tête côté noir (un peu plus clairs que le corps)",
+   "finish": "matte"
+  },
+  {
+   "id": "white_body",
+   "name": "Blanc cassé",
+   "hex": "#E8E4DC",
+   "use": "Moitié blanche : torse, bassin, jambes, bras, tête droite",
+   "finish": "matte"
+  },
+  {
+   "id": "white_shade",
+   "name": "Blanc gris",
+   "hex": "#BFBAB2",
+   "use": "Pieds, poing et pointe de tête côté blanc (un peu plus gris)",
+   "finish": "matte"
+  },
+  {
+   "id": "gold",
+   "name": "Or",
+   "hex": "#E8B234",
+   "use": "Anneau de l'œil, plaques d'épaules, bracelets de poignet",
+   "finish": "metal"
+  },
+  {
+   "id": "steel",
+   "name": "Acier clair",
+   "hex": "#8C8C98",
+   "use": "Logement circulaire de l'œil, derrière l'anneau doré",
+   "finish": "metal"
+  },
+  {
+   "id": "ring_black",
+   "name": "Noir pupille",
+   "hex": "#0D0D12",
+   "use": "Pupille centrale de l'œil-anneau",
+   "finish": "matte"
+  },
+  {
+   "id": "vein_orange",
+   "name": "Orange veine",
+   "hex": "#FF8A1F",
+   "use": "Veines lumineuses de la moitié noire (bras, jambe, torse)",
+   "finish": "emissive"
+  },
+  {
+   "id": "vein_cyan",
+   "name": "Cyan veine",
+   "hex": "#3CE6E0",
+   "use": "Veines lumineuses de la moitié blanche et œil droit",
+   "finish": "emissive"
+  },
+  {
+   "id": "eye_yellow",
+   "name": "Jaune œil",
+   "hex": "#FFD93A",
+   "use": "Œil de la tête côté noir",
+   "finish": "emissive"
+  }
+ ],
+ "parts": [
+  {
+   "id": "torso_dark",
+   "name": "Torse moitié noire",
+   "group": "tronc",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    -0.4,
+    0.0,
+    1.15
+   ],
+   "size": [
+    0.85,
+    0.85,
+    0.95
+   ],
+   "color": "dark_body",
+   "detail": "Demi-torse gauche (x<0), icosphère facettée subdiv 1 ; c'est la racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "torso_white",
+   "name": "Torse moitié blanche",
+   "group": "tronc",
+   "parent": "torso_dark",
+   "primitive": "ico",
+   "pos": [
+    0.4,
+    0.0,
+    1.15
+   ],
+   "size": [
+    0.85,
+    0.85,
+    0.95
+   ],
+   "color": "white_body",
+   "detail": "Demi-torse droit (x>0), même taille que le noir ; les deux demi-sphères se chevauchent de 5 cm au centre pour ne laisser aucun vide.",
+   "subdiv": 1
+  },
+  {
+   "id": "eye_housing",
+   "name": "Logement de l'œil",
+   "group": "oeil",
+   "parent": "torso_dark",
+   "primitive": "cylinder",
+   "pos": [
+    0.0,
+    -0.45,
+    1.18
+   ],
+   "size": [
+    0.84,
+    0.84,
+    0.18
+   ],
+   "color": "steel",
+   "detail": "Disque acier à 12 côtés, axe selon Y, centré sur le torse et dépassant de 0.1 m vers -Y.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 12
+  },
+  {
+   "id": "eye_ring",
+   "name": "Anneau doré de l'œil",
+   "group": "oeil",
+   "parent": "eye_housing",
+   "primitive": "torus",
+   "pos": [
+    0.0,
+    -0.56,
+    1.18
+   ],
+   "size": [
+    0.72,
+    0.72,
+    0.1
+   ],
+   "color": "gold",
+   "detail": "Gros anneau doré épais qui entoure la pupille ; c'est l'élément le plus visible de la capture.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 12,
+   "ring_ratio": 0.2
+  },
+  {
+   "id": "eye_pupil",
+   "name": "Pupille de l'œil",
+   "group": "oeil",
+   "parent": "eye_housing",
+   "primitive": "cylinder",
+   "pos": [
+    0.0,
+    -0.52,
+    1.18
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "color": "ring_black",
+   "detail": "Disque noir plein au centre de l'anneau, légèrement en retrait de l'anneau.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 12
+  },
+  {
+   "id": "shoulder_plate",
+   "name": "Plaque d'épaule dorée",
+   "group": "epaules",
+   "parent": "torso_dark",
+   "primitive": "box",
+   "pos": [
+    0.8,
+    0.0,
+    1.48
+   ],
+   "size": [
+    0.55,
+    0.5,
+    0.1
+   ],
+   "color": "gold",
+   "detail": "Plaque dorée horizontale posée sur le haut de chaque épaule (copie miroir à gauche) ; elle déborde de l'épaule vers l'extérieur.",
+   "mirror_x": true
+  },
+  {
+   "id": "head_dark",
+   "name": "Tête moitié noire",
+   "group": "tete",
+   "parent": "torso_dark",
+   "primitive": "box",
+   "pos": [
+    -0.1,
+    -0.02,
+    1.78
+   ],
+   "size": [
+    0.3,
+    0.34,
+    0.3
+   ],
+   "color": "dark_body",
+   "detail": "Demi-tête gauche, étroite, qui se resserre vers le haut (taper).",
+   "taper": [
+    0.7,
+    0.8
+   ]
+  },
+  {
+   "id": "head_white",
+   "name": "Tête moitié blanche",
+   "group": "tete",
+   "parent": "torso_white",
+   "primitive": "box",
+   "pos": [
+    0.1,
+    -0.02,
+    1.78
+   ],
+   "size": [
+    0.3,
+    0.34,
+    0.3
+   ],
+   "color": "white_body",
+   "detail": "Demi-tête droite, identique à la gauche ; le joint vertical forme la ligne de séparation de la capture.",
+   "taper": [
+    0.7,
+    0.8
+   ]
+  },
+  {
+   "id": "head_tip_dark",
+   "name": "Pointe de casque noire",
+   "group": "tete",
+   "parent": "head_dark",
+   "primitive": "pyramid",
+   "pos": [
+    -0.06,
+    0.0,
+    1.93
+   ],
+   "size": [
+    0.12,
+    0.16,
+    0.16
+   ],
+   "color": "dark_shade",
+   "detail": "Pyramide à base carrée qui forme la pointe du casque, côté noir."
+  },
+  {
+   "id": "head_tip_white",
+   "name": "Pointe de casque blanche",
+   "group": "tete",
+   "parent": "head_white",
+   "primitive": "pyramid",
+   "pos": [
+    0.06,
+    0.0,
+    1.93
+   ],
+   "size": [
+    0.12,
+    0.16,
+    0.16
+   ],
+   "color": "white_shade",
+   "detail": "Même pyramide côté blanc, légèrement plus grise."
+  },
+  {
+   "id": "eye_dark",
+   "name": "Œil jaune de la tête noire",
+   "group": "tete",
+   "parent": "head_dark",
+   "primitive": "box",
+   "pos": [
+    -0.1,
+    -0.19,
+    1.8
+   ],
+   "size": [
+    0.14,
+    0.04,
+    0.05
+   ],
+   "color": "eye_yellow",
+   "detail": "Fente jaune émissive sur la face avant de la demi-tête noire, légèrement inclinée.",
+   "rot": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "id": "eye_white",
+   "name": "Œil cyan de la tête blanche",
+   "group": "tete",
+   "parent": "head_white",
+   "primitive": "box",
+   "pos": [
+    0.1,
+    -0.19,
+    1.8
+   ],
+   "size": [
+    0.14,
+    0.04,
+    0.05
+   ],
+   "color": "vein_cyan",
+   "detail": "Fente cyan émissive sur la face avant de la demi-tête blanche, inclinée à l'inverse de l'œil jaune.",
+   "rot": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "id": "vein_torso_dark",
+   "name": "Veine du torse noir",
+   "group": "veines",
+   "parent": "torso_dark",
+   "primitive": "box",
+   "pos": [
+    -0.55,
+    -0.4,
+    1.05
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.42
+   ],
+   "color": "vein_orange",
+   "detail": "Filet orange vertical collé sur le flanc du torse noir, en bordure de l'anneau."
+  },
+  {
+   "id": "vein_torso_white",
+   "name": "Veine du torse blanc",
+   "group": "veines",
+   "parent": "torso_white",
+   "primitive": "box",
+   "pos": [
+    0.55,
+    -0.4,
+    1.0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.5
+   ],
+   "color": "vein_cyan",
+   "detail": "Filet cyan vertical collé sur le flanc du torse blanc, symétrique du filet orange."
+  },
+  {
+   "id": "hip_dark",
+   "name": "Bassin noir",
+   "group": "bassin",
+   "parent": "torso_dark",
+   "primitive": "box",
+   "pos": [
+    -0.32,
+    0.0,
+    0.66
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.22
+   ],
+   "color": "dark_body",
+   "detail": "Bloc de bassin côté noir, sous le torse, large et plat."
+  },
+  {
+   "id": "hip_white",
+   "name": "Bassin blanc",
+   "group": "bassin",
+   "parent": "torso_white",
+   "primitive": "box",
+   "pos": [
+    0.32,
+    0.0,
+    0.66
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.22
+   ],
+   "color": "white_body",
+   "detail": "Bloc de bassin côté blanc, symétrique du noir."
+  },
+  {
+   "id": "leg_dark",
+   "name": "Jambe noire",
+   "group": "jambes",
+   "parent": "hip_dark",
+   "primitive": "box",
+   "pos": [
+    -0.3,
+    0.0,
+    0.35
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.45
+   ],
+   "color": "dark_body",
+   "detail": "Jambe trapue légèrement plus étroite en haut (taper 0.9), du bassin jusqu'à 10 cm du sol.",
+   "taper": 0.9
+  },
+  {
+   "id": "leg_white",
+   "name": "Jambe blanche",
+   "group": "jambes",
+   "parent": "hip_white",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    0.0,
+    0.35
+   ],
+   "size": [
+    0.56,
+    0.56,
+    0.45
+   ],
+   "color": "white_body",
+   "detail": "Jambe blanche identique à la noire.",
+   "taper": 0.9
+  },
+  {
+   "id": "foot_dark",
+   "name": "Pied noir",
+   "group": "pieds",
+   "parent": "leg_dark",
+   "primitive": "box",
+   "pos": [
+    -0.3,
+    -0.12,
+    0.1
+   ],
+   "size": [
+    0.6,
+    0.74,
+    0.2
+   ],
+   "color": "dark_shade",
+   "detail": "Pied large et plat (0.2 m de haut) qui dépasse vers -Y ; posé exactement sur z=0."
+  },
+  {
+   "id": "foot_white",
+   "name": "Pied blanc",
+   "group": "pieds",
+   "parent": "leg_white",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -0.12,
+    0.1
+   ],
+   "size": [
+    0.6,
+    0.74,
+    0.2
+   ],
+   "color": "white_shade",
+   "detail": "Pied blanc gris, symétrique du pied noir, posé sur z=0."
+  },
+  {
+   "id": "toes_dark",
+   "name": "Orteils noirs",
+   "group": "pieds",
+   "parent": "foot_dark",
+   "primitive": "box",
+   "pos": [
+    -0.3,
+    -0.5,
+    0.1
+   ],
+   "size": [
+    0.56,
+    0.1,
+    0.16
+   ],
+   "color": "dark_body",
+   "detail": "Bande d'orteils en bloc à l'avant du pied, qui crée les crans visibles sur la capture."
+  },
+  {
+   "id": "toes_white",
+   "name": "Orteils blancs",
+   "group": "pieds",
+   "parent": "foot_white",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -0.5,
+    0.1
+   ],
+   "size": [
+    0.56,
+    0.1,
+    0.16
+   ],
+   "color": "white_body",
+   "detail": "Bande d'orteils blancs, symétrique du noir."
+  },
+  {
+   "id": "leg_vein_dark",
+   "name": "Veine de jambe noire",
+   "group": "veines",
+   "parent": "leg_dark",
+   "primitive": "box",
+   "pos": [
+    -0.2,
+    -0.27,
+    0.35
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.4
+   ],
+   "color": "vein_orange",
+   "detail": "Filet orange vertical sur la face avant de la jambe noire."
+  },
+  {
+   "id": "leg_vein_white",
+   "name": "Veine de jambe blanche",
+   "group": "veines",
+   "parent": "leg_white",
+   "primitive": "box",
+   "pos": [
+    0.2,
+    -0.25,
+    0.35
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.4
+   ],
+   "color": "vein_cyan",
+   "detail": "Filet cyan vertical sur la face avant de la jambe blanche."
+  },
+  {
+   "id": "arm_up_dark",
+   "name": "Bras haut noir",
+   "group": "bras_noir",
+   "parent": "torso_dark",
+   "primitive": "box",
+   "pos": [
+    -1.0,
+    -0.02,
+    1.2
+   ],
+   "size": [
+    0.3,
+    0.36,
+    0.48
+   ],
+   "color": "dark_body",
+   "detail": "Bras pendant qui sort de l'épaule noire, légèrement plus étroit en bas (taper 0.9).",
+   "taper": 0.9
+  },
+  {
+   "id": "forearm_dark",
+   "name": "Avant-bras noir",
+   "group": "bras_noir",
+   "parent": "arm_up_dark",
+   "primitive": "box",
+   "pos": [
+    -1.02,
+    -0.36,
+    0.98
+   ],
+   "size": [
+    0.3,
+    0.52,
+    0.3
+   ],
+   "color": "dark_body",
+   "detail": "Avant-bras horizontal qui part vers l'avant (-Y) depuis le coude."
+  },
+  {
+   "id": "hand_dark",
+   "name": "Poing noir",
+   "group": "bras_noir",
+   "parent": "forearm_dark",
+   "primitive": "ico",
+   "pos": [
+    -1.06,
+    -0.72,
+    0.9
+   ],
+   "size": [
+    0.36,
+    0.4,
+    0.3
+   ],
+   "color": "dark_shade",
+   "detail": "Poing facetté massif, icosphère subdiv 1, légèrement plus large que l'avant-bras.",
+   "subdiv": 1
+  },
+  {
+   "id": "fingers_dark",
+   "name": "Doigts noirs",
+   "group": "bras_noir",
+   "parent": "hand_dark",
+   "primitive": "box",
+   "pos": [
+    -1.08,
+    -0.92,
+    0.86
+   ],
+   "size": [
+    0.3,
+    0.1,
+    0.2
+   ],
+   "color": "dark_body",
+   "detail": "Bloc de doigts replié à l'avant du poing, qui forme la prise visible sur la capture."
+  },
+  {
+   "id": "cuff_dark",
+   "name": "Bracelet doré noir",
+   "group": "ornements",
+   "parent": "forearm_dark",
+   "primitive": "cylinder",
+   "pos": [
+    -1.02,
+    -0.6,
+    0.98
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Anneau doré à 10 côtés au poignet, axe selon Y.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 10
+  },
+  {
+   "id": "arm_vein_dark",
+   "name": "Veine de bras noir",
+   "group": "veines",
+   "parent": "arm_up_dark",
+   "primitive": "box",
+   "pos": [
+    -1.16,
+    -0.2,
+    1.2
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.42
+   ],
+   "color": "vein_orange",
+   "detail": "Filet orange sur le côté extérieur du bras haut noir."
+  },
+  {
+   "id": "forearm_vein_dark",
+   "name": "Veine d'avant-bras noir",
+   "group": "veines",
+   "parent": "forearm_dark",
+   "primitive": "box",
+   "pos": [
+    -1.18,
+    -0.3,
+    0.98
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.3
+   ],
+   "color": "vein_orange",
+   "detail": "Filet orange sur le côté extérieur de l'avant-bras noir."
+  },
+  {
+   "id": "arm_up_white",
+   "name": "Bras haut blanc",
+   "group": "bras_blanc",
+   "parent": "torso_white",
+   "primitive": "box",
+   "pos": [
+    1.0,
+    -0.02,
+    1.2
+   ],
+   "size": [
+    0.3,
+    0.36,
+    0.48
+   ],
+   "color": "white_body",
+   "detail": "Bras pendant blanc, symétrique du noir, légèrement plus étroit en bas (taper 0.9).",
+   "taper": 0.9
+  },
+  {
+   "id": "forearm_white",
+   "name": "Avant-bras blanc",
+   "group": "bras_blanc",
+   "parent": "arm_up_white",
+   "primitive": "box",
+   "pos": [
+    1.06,
+    -0.42,
+    0.95
+   ],
+   "size": [
+    0.32,
+    0.56,
+    0.3
+   ],
+   "color": "white_body",
+   "detail": "Avant-bras blanc un peu plus avancé que le noir (-Y), le poing se tend vers le spectateur."
+  },
+  {
+   "id": "hand_white",
+   "name": "Poing blanc",
+   "group": "bras_blanc",
+   "parent": "forearm_white",
+   "primitive": "ico",
+   "pos": [
+    1.1,
+    -0.78,
+    0.9
+   ],
+   "size": [
+    0.4,
+    0.44,
+    0.36
+   ],
+   "color": "white_shade",
+   "detail": "Poing facetté blanc gris, légèrement plus gros que le noir.",
+   "subdiv": 1
+  },
+  {
+   "id": "fingers_white",
+   "name": "Doigts blancs",
+   "group": "bras_blanc",
+   "parent": "hand_white",
+   "primitive": "box",
+   "pos": [
+    1.1,
+    -0.98,
+    0.86
+   ],
+   "size": [
+    0.32,
+    0.12,
+    0.24
+   ],
+   "color": "white_body",
+   "detail": "Bloc de doigts blancs empilés à l'avant du poing (les lignes de doigts de la capture)."
+  },
+  {
+   "id": "cuff_white",
+   "name": "Bracelet doré blanc",
+   "group": "ornements",
+   "parent": "forearm_white",
+   "primitive": "cylinder",
+   "pos": [
+    1.06,
+    -0.68,
+    0.98
+   ],
+   "size": [
+    0.36,
+    0.36,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Anneau doré à 10 côtés au poignet blanc, axe selon Y.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 10
+  },
+  {
+   "id": "arm_vein_white",
+   "name": "Veine de bras blanc",
+   "group": "veines",
+   "parent": "arm_up_white",
+   "primitive": "box",
+   "pos": [
+    1.16,
+    -0.2,
+    1.2
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.42
+   ],
+   "color": "vein_cyan",
+   "detail": "Filet cyan sur le côté extérieur du bras haut blanc."
+  },
+  {
+   "id": "forearm_vein_white",
+   "name": "Veine d'avant-bras blanc",
+   "group": "veines",
+   "parent": "forearm_white",
+   "primitive": "box",
+   "pos": [
+    1.19,
+    -0.4,
+    0.95
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.3
+   ],
+   "color": "vein_cyan",
+   "detail": "Filet cyan sur le côté extérieur de l'avant-bras blanc."
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_02_golem_duo_noir_blanc`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 10 matériaux de la palette (`mat_dark_body`, `mat_dark_shade`, `mat_white_body`, `mat_white_shade`, `mat_gold`, `mat_steel`, `mat_ring_black`, `mat_vein_orange`, `mat_vein_cyan`, `mat_eye_yellow`) avant tout objet ; les quatre émissifs ont Emission strength 2.0.",
+  "Créer `torso_dark` (icosphère subdiv 1, échelle 0.85×0.85×0.95, centre (-0.4,0,1.15)) : c'est la racine, parent null. Appliquer l'échelle (Ctrl+A), shading Flat. Créer `torso_white` (même réglages, centre (0.4,0,1.15)) puis le parenter à `torso_dark` (Ctrl+P, Keep Transform).",
+  "Poser le logement de l'œil `eye_housing` (cylindre 12 côtés, rot [90,0,0], centre (0,-0.45,1.18)), puis `eye_ring` (tore ring_ratio 0.2, 12 segments, 0.72 m) et `eye_pupil` (disque noir 0.5 m). Les trois sont parentés à `eye_housing` pour l'anneau et la pupille, et `eye_housing` à `torso_dark`.",
+  "Ajouter les deux plaques d'épaule `shoulder_plate` (boîte dorée 0.7×0.6×0.12 à x=+0.85, z=1.5, parent `torso_dark`) puis créer la copie miroir X en x=-0.85 avec la formule de `fiche.md` (rot = [rx,-ry,-rz]).",
+  "Construire la tête : `head_dark` (boîte taper [0.7,0.8], 0.22×0.4×0.4 à (-0.1,-0.02,1.78)) et `head_white` (même boîte à x=+0.1, parent `torso_white`). Ajouter les pointes `head_tip_dark` (pyramide à x=-0.06, z=2.0) et `head_tip_white` (pyramide à x=+0.06, z=2.0).",
+  "Poser les deux yeux de tête : `eye_dark` (fente jaune émissive, rot [0,0,-10], parent `head_dark`) et `eye_white` (fente cyan émissive, rot [0,0,10], parent `head_white`). Vérifier qu'ils dépassent de la face avant de 1 cm, pas plus.",
+  "Ajouter les veines du torse : `vein_torso_dark` (filet orange 0.03×0.03×0.42, x=-0.55, y=-0.4) et `vein_torso_white` (filet cyan 0.03×0.03×0.5, x=+0.55, y=-0.4), chacun parenté à son demi-torse.",
+  "Créer le bassin : `hip_dark` (boîte 0.6×0.6×0.22 à (-0.32,0,0.66)) et `hip_white` (même boîte à x=+0.32, parent `torso_white`).",
+  "Construire les jambes : `leg_dark` (boîte taper 0.9, 0.5×0.52×0.5 à (-0.3,0,0.35), parent `hip_dark`) et `leg_white` (même à x=+0.3). Puis les pieds `foot_dark` et `foot_white` (boîtes plates 0.6×0.74×0.2 à y=-0.12, z=0.1) et les bandes d'orteils `toes_dark` et `toes_white` (0.56×0.1×0.16, y=-0.5). Tous les pieds touchent z=0.",
+  "Ajouter les veines de jambe `leg_vein_dark` (orange, x=-0.2, y=-0.27) et `leg_vein_white` (cyan, x=+0.2, y=-0.25), chacune collée sur la face avant de sa jambe.",
+  "Construire le bras noir : `arm_up_dark` (boîte taper 0.9, 0.3×0.36×0.48 à (-1.0,-0.02,1.2), parent `torso_dark`), puis `forearm_dark` (0.3×0.52×0.3 à (-1.02,-0.36,0.98)) et `hand_dark` (icosphère 0.36×0.4×0.3 à (-1.06,-0.72,0.9)), enfin `fingers_dark` (0.3×0.1×0.2 à (-1.08,-0.92,0.86)).",
+  "Finir le bras noir : `cuff_dark` (cylindre doré 10 côtés, rot [90,0,0], à (-1.02,-0.6,0.98)), `arm_vein_dark` (orange sur le côté extérieur du bras haut) et `forearm_vein_dark` (orange sur l'avant-bras).",
+  "Construire le bras blanc, en miroir mais plus avancé : `arm_up_white` (boîte taper 0.9 à (1.0,-0.02,1.2), parent `torso_white`), `forearm_white` (0.32×0.56×0.3 à (1.06,-0.42,0.95)), `hand_white` (icosphère 0.4×0.44×0.36 à (1.1,-0.78,0.9)) et `fingers_white` (0.32×0.12×0.24 à (1.1,-0.98,0.86)).",
+  "Finir le bras blanc : `cuff_white` (cylindre doré 10 côtés, rot [90,0,0], à (1.06,-0.68,0.98)), `arm_vein_white` (cyan sur le bras haut) et `forearm_vein_white` (cyan sur l'avant-bras).",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la fiche (superposer les vues sur la capture). Vérifier que les deux demi-corps ont la même forme et que la ligne de séparation noir/blanc passe par l'anneau et la tête.",
+  "Finition : tout en shading Flat, aucun modificateur, appliquer échelles et rotations (Ctrl+A) sur chaque objet, vérifier les normales (Shift+N), nommer chaque objet exactement par son id de pièce et hiérarchiser selon la colonne parent. Exporter avec l'origine au sol."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter ni ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; la moitié noire est en x<0 et la moitié blanche en x>0, la ligne de séparation passe par l'axe X=0.",
+  "Les pièces ne sont PAS en miroir là où les couleurs diffèrent : chaque demi-corps est décrit explicitement avec sa couleur. Seules les plaques d'épaule dorées utilisent mirror_x.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments émissifs (veines orange et cyan, yeux jaune et cyan) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "Les deux moitiés doivent avoir exactement les mêmes proportions : tête noire = tête blanche, bras noir = bras blanc (le blanc avance de 5 cm vers -Y).",
+  "L'anneau doré de l'œil est centré sur X=0 et Z=1.18 ; son diamètre (0.72 m) est le plus grand détail visible de face.",
+  "Budget : ≤ 1500 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Les pieds, poings et pointes de casque sont en teintes proches mais distinctes de leur corps (dark_shade et white_shade)."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra : bras pendants écartés, poings à hauteur de hanche, tête droite. Les deux demi-corps restent symétriques sur X sauf pour les couleurs.",
+  "idle": "Respiration : torse (`torso_dark` et `torso_white`) ±2 % en Z sur 1.8 s ; l'anneau de l'œil (`eye_ring`) pulse en émission de 2 à 3 ; les yeux de tête clignotent toutes les 4 s (`eye_dark` et `eye_white`).",
+  "attack": "Les deux poings (`hand_dark`, `hand_white`) se relèvent de 0.2 m en Z puis avancent de 0.3 m vers -Y en 0.2 s ; l'anneau (`eye_ring`) passe en émission 6 et la pupille reste noire."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petites étincelles orange du côté noir et cyan du côté blanc autour des veines."
+ ],
+ "checklist": [
+  "Vue Front : moitié noire à gauche (x<0), moitié blanche à droite (x>0), séparation nette au centre de la tête et du torse.",
+  "Vue Front : anneau doré centré en X=0 et Z=1.18, pupille noire visible au centre.",
+  "Vue Front : plaques dorées symétriques au-dessus des épaules, débordant vers l'extérieur.",
+  "Vue Profil : les poings et les pieds sont les parties les plus avancées (-Y) ; le bassin est le plus reculé.",
+  "Vue Dessus : silhouette ovale 2.6 m × 1.3 m, poings qui débordent vers l'avant.",
+  "Les quatre pieds touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Yeux : jaune côté noir, cyan côté blanc ; veines orange côté noir, cyan côté blanc.",
+  "Palette identique à la fiche (10 matériaux, 4 émissifs), shading Flat, 0 modificateur, ≤ 1500 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Ne pas utiliser mirror_x sur les pièces de couleur différente : la copie miroir reprendrait la couleur de l'autre côté. Les demi-corps sont décrits deux fois.",
+  "Oublier que `size` est donné AVANT rotation : pour un cylindre dont l'axe est Y, utiliser rot [90,0,0] et garder la hauteur dans size[2].",
+  "Ne pas lisser les icosphères : la facette est l'identité visuelle du modèle.",
+  "Les deux demi-torses se chevauchent au centre ; si on les écarte, une fente noire ou blanche apparaît entre eux et l'anneau de l'œil perd son point d'attache."
+ ]
+}

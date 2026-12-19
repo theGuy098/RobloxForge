@@ -9,9 +9,9 @@ Le but est un rendu qu'on confond avec la capture : même silhouette, mêmes pro
 
 ## Entrées et sorties
 
-- **Fiche** (lecture seule, ne jamais modifier ce dossier ni rien écrire dedans) : `.../monstres_roblox_fiches/fiches/NN_slug/` avec `reference.jpg`, `spec.json`, `fiche.md` et `fiche.png`.
-- **Lanceur** : `/tmp/claude-0/s/968063736133/scratchpad/bin/blender --background --python <script.py> -- <args>`. C'est le module bpy, Blender 5.3, avec un émulateur de ligne de commande. Si ce chemin n'existe plus, cherche un `blender` ou un Python qui importe `bpy`.
-- **Sorties** : un dossier par monstre, `<scratchpad>/essais/<agent>_NN/`, sauf si on t'en donne un autre. Il contient :
+- **Fiche** (lecture seule, ne jamais modifier ce dossier ni rien écrire dedans) : `assets_src/monstres/fiches/NN_slug/` (dans le dépôt RobloxForge) avec `reference.jpg`, `spec.json` et `fiche.md`. La planche `fiche.png` n'est pas dans le dépôt : elle est dans les archives extraites sous le scratchpad, si elles y sont encore.
+- **Lanceur** : `tools/blender/blender --background --python <script.py> -- <args>` (dans le dépôt RobloxForge). C'est le module bpy, Blender 5.3, avec un émulateur de ligne de commande. S'il n'est pas installé, lance `sh tools/blender/setup.sh` (une minute, réseau PyPI autorisé).
+- **Sorties** : un dossier par monstre, `assets_src/monstres/NN_slug/` (dans le dépôt RobloxForge), sauf si on t'en donne un autre. Garde les fichiers intermédiaires (zooms, essais) dans le scratchpad, pas dans le dépôt. Les livrables du dossier sont :
   - `NN_slug.py` : le script de construction et de rendu, autonome ;
   - `golem_NN.blend`, ou `<slug>.blend` ;
   - `capture.png` (même cadrage que `reference.jpg`) et `capture_alpha.png` ;

@@ -1,0 +1,851 @@
+{
+ "id": "11",
+ "slug": "fee_etoile_violette",
+ "name": "Fée étoile violette",
+ "reference_image": "refs/11.jpg",
+ "category": "flottant",
+ "summary": "Humanoïde flottant violet foncé, sans sol, bras écartés, six ailes en losanges violets (3 par côté, du plus haut au plus bas) ornées d'étoiles dorées à quatre branches ; casque à visage losange doré incandescent, deux cornes lilas dressées vers l'arrière, jambes repliées avec bracelets dorés et crème, pointes de traîne en triprisme sous les chevilles.",
+ "dimensions": {
+  "width": 2.5,
+  "depth": 0.52,
+  "height": 2.5
+ },
+ "poly_budget": 1200,
+ "silhouette": {
+  "front": "Silhouette en X : les trois ailes de chaque côté s'ouvrent en éventail, la plus haute remonte au-dessus des épaules, la basse retombe sous la taille ; corps étroit et haut, casque losange au centre, bras tendus à environ 35 % de la largeur totale et coudes légèrement pliés ; pointes des jambes sous les hanches.",
+  "side": "Corps droit et fin, tête légèrement avancée vers -Y, ailes en plan vertical derrière le dos (+Y) avec un léger recul ; jambes repliées vers l'avant, pointes de traîne qui descendent presque à la verticale sous les genoux.",
+  "back": "Plaque des ailes en losanges empilés, dont les trois de chaque côté se chevauchent ; deux cornes lilas qui dépassent de la tête ; bassin avec deux ailerons triangulaires pointant vers l'arrière (déduit).",
+  "top": "Le corps se réduit à un petit losange (≈ 0.4 × 0.3 m) ; les six ailes forment deux bandes fines qui s'étendent de chaque côté (en X) sur ≈ 1.25 m. Les cornes se lisent comme deux petits triangles vers l'arrière (déduit)."
+ },
+ "palette": [
+  {
+   "id": "body_dark",
+   "name": "Violet nuit",
+   "hex": "#2E2450",
+   "use": "Torse, bassin, cou, bras, jambes",
+   "finish": "matte"
+  },
+  {
+   "id": "armor_purple",
+   "name": "Violet armure",
+   "hex": "#5A36A0",
+   "use": "Plastron, épaulettes",
+   "finish": "matte"
+  },
+  {
+   "id": "helmet_purple",
+   "name": "Violet casque",
+   "hex": "#4A2A8A",
+   "use": "Tête et crête du casque",
+   "finish": "glossy"
+  },
+  {
+   "id": "wing_purple",
+   "name": "Violet aile",
+   "hex": "#7A3FCB",
+   "use": "Ailes hautes et médianes, pointes de traîne",
+   "finish": "glossy"
+  },
+  {
+   "id": "wing_dark",
+   "name": "Violet aile sombre",
+   "hex": "#4B2A8C",
+   "use": "Aile basse, ailerons de hanche, pointes de jambes",
+   "finish": "glossy"
+  },
+  {
+   "id": "gold",
+   "name": "Or",
+   "hex": "#E8B93C",
+   "use": "Étoiles, liserés d'ailes, ceinture, bracelets, collier",
+   "finish": "metal"
+  },
+  {
+   "id": "visor_glow",
+   "name": "Ambre visage",
+   "hex": "#FFB347",
+   "use": "Visage losange du casque",
+   "finish": "emissive"
+  },
+  {
+   "id": "gem_blue",
+   "name": "Bleu cristal",
+   "hex": "#8FE3FF",
+   "use": "Petites gemmes sur les ailes et le plastron",
+   "finish": "emissive"
+  },
+  {
+   "id": "horn_pale",
+   "name": "Lilas pâle",
+   "hex": "#D9BDF0",
+   "use": "Cornes latérales",
+   "finish": "matte"
+  },
+  {
+   "id": "cream_cuff",
+   "name": "Crème rosé",
+   "hex": "#F0D9E8",
+   "use": "Anneaux de genoux",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "torso_core",
+   "name": "Torse",
+   "group": "corps",
+   "parent": null,
+   "primitive": "box",
+   "pos": [
+    0,
+    0,
+    1.8
+   ],
+   "size": [
+    0.4,
+    0.28,
+    0.62
+   ],
+   "color": "body_dark",
+   "detail": "Torse fin, racine de toute la hiérarchie ; légèrement plus étroit en haut (taper 0.8). Centre à 1.80 m (le monstre flotte).",
+   "taper": 0.8
+  },
+  {
+   "id": "chest_plate",
+   "name": "Plastron",
+   "group": "corps",
+   "parent": "torso_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.15,
+    1.88
+   ],
+   "size": [
+    0.34,
+    0.07,
+    0.36
+   ],
+   "color": "armor_purple",
+   "detail": "Plaque violette plus claire posée sur le devant du torse, qui s'évase vers le bas.",
+   "taper": 0.85
+  },
+  {
+   "id": "star_chest",
+   "name": "Étoile du plastron",
+   "group": "corps",
+   "parent": "chest_plate",
+   "primitive": "octa",
+   "pos": [
+    0,
+    -0.2,
+    1.9
+   ],
+   "size": [
+    0.16,
+    0.03,
+    0.2
+   ],
+   "color": "gold",
+   "detail": "Étoile dorée à quatre branches : octaèdre aplati, face tournée vers -Y, au centre du plastron."
+  },
+  {
+   "id": "chest_gem",
+   "name": "Gemme du plastron",
+   "group": "corps",
+   "parent": "chest_plate",
+   "primitive": "octa",
+   "pos": [
+    0,
+    -0.21,
+    1.76
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.09
+   ],
+   "color": "gem_blue",
+   "detail": "Petite gemme bleue émissive sous l'étoile, au bas du plastron."
+  },
+  {
+   "id": "waist_gold",
+   "name": "Ceinture dorée",
+   "group": "corps",
+   "parent": "torso_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.1,
+    1.42
+   ],
+   "size": [
+    0.4,
+    0.2,
+    0.08
+   ],
+   "color": "gold",
+   "detail": "Large ceinture dorée à la taille, pleine largeur du torse."
+  },
+  {
+   "id": "hip_core",
+   "name": "Bassin",
+   "group": "corps",
+   "parent": "torso_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0,
+    1.4
+   ],
+   "size": [
+    0.34,
+    0.26,
+    0.24
+   ],
+   "color": "body_dark",
+   "detail": "Bassin facetté, icosphère aplatie sous la ceinture.",
+   "subdiv": 1
+  },
+  {
+   "id": "hip_fin",
+   "name": "Aileron de hanche",
+   "group": "corps",
+   "parent": "hip_core",
+   "primitive": "triprism",
+   "pos": [
+    0.2,
+    0.14,
+    1.4
+   ],
+   "size": [
+    0.1,
+    0.28,
+    0.3
+   ],
+   "color": "wing_dark",
+   "detail": "Aileron triangulaire couché, pointe vers +Y (arrière), copie miroir ; rot [-90,0,0] fait pivoter la pointe vers l'arrière.",
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "tete",
+   "parent": "torso_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0,
+    2.02
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "color": "body_dark",
+   "detail": "Court cou carré qui relie le torse au casque."
+  },
+  {
+   "id": "collar",
+   "name": "Collier doré",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.02,
+    2.05
+   ],
+   "size": [
+    0.22,
+    0.2,
+    0.06
+   ],
+   "color": "gold",
+   "detail": "Col doré plat posé sur les épaules, au-dessus du cou."
+  },
+  {
+   "id": "head_core",
+   "name": "Casque",
+   "group": "tete",
+   "parent": "torso_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.02,
+    2.27
+   ],
+   "size": [
+    0.26,
+    0.26,
+    0.3
+   ],
+   "color": "helmet_purple",
+   "detail": "Casque facetté, icosphère plus haute que large (0.30 en Z) ; racine du visage et des cornes.",
+   "subdiv": 1
+  },
+  {
+   "id": "visor_face",
+   "name": "Visage losange",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "octa",
+   "pos": [
+    0,
+    -0.14,
+    2.27
+   ],
+   "size": [
+    0.16,
+    0.05,
+    0.22
+   ],
+   "color": "visor_glow",
+   "detail": "Visage en losange ambre émissif, incrusté sur la face avant du casque, pointe vers le haut."
+  },
+  {
+   "id": "crest",
+   "name": "Crête du casque",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    0.02,
+    2.5
+   ],
+   "size": [
+    0.08,
+    0.2,
+    0.22
+   ],
+   "color": "helmet_purple",
+   "detail": "Petite crête triangulaire dressée au sommet du casque (apex vers +Z)."
+  },
+  {
+   "id": "horn_side",
+   "name": "Corne latérale",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "triprism",
+   "pos": [
+    0.16,
+    0.04,
+    2.36
+   ],
+   "size": [
+    0.1,
+    0.14,
+    0.3
+   ],
+   "color": "horn_pale",
+   "detail": "Corne lilas pâle, apex incliné vers l'extérieur (+X) de 25° ; copie miroir.",
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_up",
+   "name": "Aile haute",
+   "group": "ailes",
+   "parent": "torso_core",
+   "primitive": "octa",
+   "pos": [
+    0.5,
+    0.24,
+    2.3
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.9
+   ],
+   "color": "wing_purple",
+   "detail": "Losange plat dans le plan XZ, pointe haute inclinée vers l'extérieur de 22° (rot Y +22) ; derrière le dos (y=+0.24). Copie miroir.",
+   "rot": [
+    0,
+    22,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_trim_up",
+   "name": "Liseré aile haute",
+   "group": "ailes",
+   "parent": "wing_up",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    0.2,
+    2.3
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.6
+   ],
+   "color": "gold",
+   "detail": "Fin liseré doré qui suit la diagonale de l'aile, légèrement en avant de la face.",
+   "rot": [
+    0,
+    22,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_star_up",
+   "name": "Étoile aile haute",
+   "group": "ailes",
+   "parent": "wing_up",
+   "primitive": "octa",
+   "pos": [
+    0.45,
+    0.19,
+    2.45
+   ],
+   "size": [
+    0.16,
+    0.02,
+    0.2
+   ],
+   "color": "gold",
+   "detail": "Étoile dorée à quatre branches sur la moitié haute de l'aile, copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "wing_mid",
+   "name": "Aile médiane",
+   "group": "ailes",
+   "parent": "torso_core",
+   "primitive": "octa",
+   "pos": [
+    0.66,
+    0.26,
+    1.85
+   ],
+   "size": [
+    1.2,
+    0.06,
+    0.42
+   ],
+   "color": "wing_purple",
+   "detail": "Aile la plus longue, quasi horizontale (rot Y -6) : elle s'étend jusqu'à X ≈ 1.25 m. Copie miroir.",
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_trim_mid",
+   "name": "Liseré aile médiane",
+   "group": "ailes",
+   "parent": "wing_mid",
+   "primitive": "box",
+   "pos": [
+    0.66,
+    0.22,
+    1.9
+   ],
+   "size": [
+    1.0,
+    0.02,
+    0.02
+   ],
+   "color": "gold",
+   "detail": "Liseré doré horizontal qui traverse l'aile médiane, de l'étoile au bout.",
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_star_mid",
+   "name": "Étoile aile médiane",
+   "group": "ailes",
+   "parent": "wing_mid",
+   "primitive": "octa",
+   "pos": [
+    0.85,
+    0.2,
+    1.88
+   ],
+   "size": [
+    0.22,
+    0.02,
+    0.22],
+   "color": "gold",
+   "detail": "Grande étoile dorée au centre de l'aile médiane, copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "wing_gem",
+   "name": "Gemme d'aile",
+   "group": "ailes",
+   "parent": "wing_mid",
+   "primitive": "octa",
+   "pos": [
+    1.12,
+    0.2,
+    1.9
+   ],
+   "size": [
+    0.05,
+    0.03,
+    0.05],
+   "color": "gem_blue",
+   "detail": "Petit point bleu émissif au bout de l'aile médiane, copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "wing_low",
+   "name": "Aile basse",
+   "group": "ailes",
+   "parent": "torso_core",
+   "primitive": "octa",
+   "pos": [
+    0.45,
+    0.22,
+    1.4
+   ],
+   "size": [
+    0.7,
+    0.06,
+    0.5
+   ],
+   "color": "wing_dark",
+   "detail": "Losange plus petit et plus sombre, qui retombe vers le bas-extérieur (rot Y +18). Copie miroir.",
+   "rot": [
+    0,
+    18,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "wing_star_low",
+   "name": "Étoile aile basse",
+   "group": "ailes",
+   "parent": "wing_low",
+   "primitive": "octa",
+   "pos": [
+    0.4,
+    0.19,
+    1.4
+   ],
+   "size": [
+    0.14,
+    0.02,
+    0.16],
+   "color": "gold",
+   "detail": "Petite étoile dorée au centre de l'aile basse, copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "shoulder_pad",
+   "name": "Épaulette",
+   "group": "bras",
+   "parent": "torso_core",
+   "primitive": "box",
+   "pos": [
+    0.25,
+    -0.02,
+    2.0
+   ],
+   "size": [
+    0.18,
+    0.26,
+    0.16
+   ],
+   "color": "armor_purple",
+   "detail": "Épaulette violette, légèrement inclinée vers l'extérieur (rot Z -15) ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "arm_upper",
+   "name": "Bras haut",
+   "group": "bras",
+   "parent": "shoulder_pad",
+   "primitive": "box",
+   "pos": [
+    0.38,
+    -0.02,
+    1.72
+   ],
+   "size": [
+    0.12,
+    0.14,
+    0.44
+   ],
+   "color": "body_dark",
+   "detail": "Bras fin, tendu vers l'extérieur et le bas : rot Y -22 fait descendre l'extrémité vers +X. Copie miroir.",
+   "rot": [
+    0,
+    -22,
+    0
+   ],
+   "mirror_x": true,
+   "taper": 0.8
+  },
+  {
+   "id": "elbow_gold",
+   "name": "Anneau de coude",
+   "group": "bras",
+   "parent": "arm_upper",
+   "primitive": "cylinder",
+   "pos": [
+    0.46,
+    -0.03,
+    1.5
+   ],
+   "size": [
+    0.16,
+    0.16,
+    0.05
+   ],
+   "color": "gold",
+   "detail": "Anneau doré à 8 côtés au coude, axe aligné sur le bras (rot Y -22) ; copie miroir.",
+   "rot": [
+    0,
+    -22,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "forearm",
+   "name": "Avant-bras",
+   "group": "bras",
+   "parent": "arm_upper",
+   "primitive": "box",
+   "pos": [
+    0.6,
+    -0.04,
+    1.38
+   ],
+   "size": [
+    0.11,
+    0.11,
+    0.36
+   ],
+   "color": "body_dark",
+   "detail": "Avant-bras presque horizontal, dirigé vers l'extérieur (rot Y -55) ; copie miroir.",
+   "rot": [
+    0,
+    -55,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "hand",
+   "name": "Main",
+   "group": "bras",
+   "parent": "forearm",
+   "primitive": "ico",
+   "pos": [
+    0.74,
+    -0.04,
+    1.16
+   ],
+   "size": [
+    0.16,
+    0.16,
+    0.16],
+   "color": "armor_purple",
+   "detail": "Main gantée, petite icosphère facettée ; copie miroir.",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "thigh",
+   "name": "Cuisse",
+   "group": "jambes",
+   "parent": "hip_core",
+   "primitive": "box",
+   "pos": [
+    0.14,
+    0,
+    1.2
+   ],
+   "size": [
+    0.16,
+    0.16,
+    0.44
+   ],
+   "color": "body_dark",
+   "detail": "Cuisse verticale, qui part de la hanche ; copie miroir.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "thigh_band",
+   "name": "Bracelet de cuisse",
+   "group": "jambes",
+   "parent": "thigh",
+   "primitive": "cylinder",
+   "pos": [
+    0.14,
+    0,
+    1.28
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.05
+   ],
+   "color": "gold",
+   "detail": "Anneau doré à 8 côtés au milieu de la cuisse ; copie miroir.",
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "knee_cuff",
+   "name": "Anneau de genou",
+   "group": "jambes",
+   "parent": "thigh",
+   "primitive": "cylinder",
+   "pos": [
+    0.14,
+    0,
+    0.98
+   ],
+   "size": [
+    0.19,
+    0.19,
+    0.07
+   ],
+   "color": "cream_cuff",
+   "detail": "Anneau crème rosé au genou, à 8 côtés ; copie miroir.",
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "shin",
+   "name": "Tibia",
+   "group": "jambes",
+   "parent": "thigh",
+   "primitive": "box",
+   "pos": [
+    0.15,
+    -0.04,
+    0.72
+   ],
+   "size": [
+    0.13,
+    0.13,
+    0.44
+   ],
+   "color": "body_dark",
+   "detail": "Tibia replié vers l'avant (rot X -14) ; copie miroir.",
+   "rot": [
+    -14,
+    0,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "shin_spike",
+   "name": "Pointe de traîne",
+   "group": "jambes",
+   "parent": "shin",
+   "primitive": "triprism",
+   "pos": [
+    0.15,
+    0.02,
+    0.56
+   ],
+   "size": [
+    0.1,
+    0.2,
+    0.28
+   ],
+   "color": "wing_dark",
+   "detail": "Pointe triangulaire qui descend sous la cheville (rot X 180, apex vers le bas) ; copie miroir.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_11_fee_etoile_violette`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 10 matériaux de la palette (`mat_body_dark`, …) avant tout objet. Le monstre flotte : aucun objet ne touche z=0.",
+  "Créer `torso_core` (boîte 0.40×0.28×0.62 centrée à (0,0,1.80), taper 0.8 : haut plus étroit). Appliquer l'échelle (Ctrl+A) ; shading **Flat**. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `chest_plate` (plastron, boîte taper 0.85 à (0,-0.15,1.88)), puis `star_chest` (octaèdre doré aplati, face vers -Y) et `chest_gem` (petit octaèdre bleu émissif sous l'étoile).",
+  "Poser `waist_gold` (ceinture dorée 0.40×0.20×0.08 à z=1.42) puis `hip_core` (icosphère 0.34×0.26×0.24 à (0,0,1.40), subdiv 1) et `hip_fin` (triprism rot [-90,0,0], pointe vers +Y, miroir X).",
+  "Construire `neck` (petit cube 0.14 à z=2.02) puis `collar` (col doré plat 0.22×0.20×0.06 à z=2.05, enfant du cou).",
+  "Créer `head_core` (icosphère 0.26×0.26×0.30 à (0,-0.02,2.27), subdiv 1, plus haute que large) puis `visor_face` (octaèdre ambre émissif 0.16×0.05×0.22 incrusté sur la face avant, à y=-0.14).",
+  "Ajouter `crest` (triprism 0.08×0.20×0.22, apex vers +Z, au sommet du casque) puis `horn_side` (triprism lilas, rot [0,25,0], miroir X) : les cornes doivent s'ouvrir vers l'extérieur.",
+  "Construire l'aile haute : `wing_up` (losange octa 0.75×0.06×0.90 à (0.5,0.24,2.30), rot [0,22,0]), puis `wing_trim_up` (liseré doré fin suivant la diagonale) et `wing_star_up` (étoile dorée plate, miroir X). Toutes ces pièces sont derrière le dos (y>0.2).",
+  "Construire l'aile médiane : `wing_mid` (losange 1.20×0.06×0.42 à (0.66,0.26,1.85), rot [0,-6,0], miroir X), `wing_trim_mid` (liseré horizontal doré), `wing_star_mid` (grande étoile dorée au centre de l'aile) puis `wing_gem` (petit point bleu émissif au bout de l'aile).",
+  "Construire l'aile basse : `wing_low` (losange 0.70×0.06×0.50 à (0.45,0.22,1.40), rot [0,18,0] : elle retombe), puis `wing_star_low` (petite étoile dorée, miroir X). Vérifier que les trois ailes d'un côté se chevauchent sans se traverser.",
+  "Poser `shoulder_pad` (épaulette 0.18×0.26×0.16 à (0.25,-0.02,2.00), rot [0,0,-15], miroir X), puis `arm_upper` (bras 0.12×0.14×0.44, enfant de l'épaulette, rot [0,-22,0] : l'extrémité descend vers l'extérieur) et `elbow_gold` (anneau doré à 8 côtés au coude, même rotation).",
+  "Construire `forearm` (avant-bras 0.11×0.11×0.36 à (0.60,-0.04,1.38), rot [0,-55,0], enfant du bras haut) puis `hand` (icosphère gantée 0.16 au bout de l'avant-bras, miroir X).",
+  "Construire la cuisse `thigh` (boîte 0.16×0.16×0.44 à (0.14,0,1.20), enfant de `hip_core`, miroir X), puis `thigh_band` (anneau doré à 8 côtés à z=1.28) et `knee_cuff` (anneau crème rosé à 8 côtés au genou, z=0.98).",
+  "Construire le tibia `shin` (boîte 0.13×0.13×0.44 à (0.15,-0.04,0.72), rot [-14,0,0] : replié vers l'avant, enfant de `thigh`) puis `shin_spike` (triprism rot [180,0,0], apex vers le bas, sous la cheville, miroir X).",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la fiche (superposer les vues), vérifier que tout est en shading Flat, appliquer échelles/rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent. Vérifier que le point le plus bas (pointe de traîne) reste au-dessus de z=0."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, flottant : point le plus bas (pointes de traîne) à z ≈ 0.32 m ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (visage, gemmes bleues) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "Les six ailes sont des losanges plats dans le plan XZ, derrière le dos (y ≥ 0.20) ; aucune aile ne doit être tournée sur l'axe Z (sinon elle sort du plan).",
+  "Le casque est la pièce la plus haute hors crête : son sommet de crête ≈ 2.5 m ; les épaules sont à z ≈ 2.0 et le bassin à z ≈ 1.4.",
+  "Les pièces se chevauchent volontairement (cou/casque, épaulette/bras, cuisse/tibia) ; aucune géométrie n'est détachée du parent sans raison.",
+  "Budget : ≤ 1200 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Ailes et étoiles = faces planes nettes (octaèdres aplatis) ; cornes, crête et pointes de traîne = prismes triangulaires, sans lissage.",
+  "Livrer le modèle avec rotation/échelle appliquées (Ctrl+A) sur tous les objets ; origine au centre du torse, à z=0 pour le sol de référence de la fiche."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra, bras écartés en léger arc, coudes pliés, jambes repliées vers l'avant, six ailes déployées en éventail.",
+  "idle": "Flottement : le torse monte et descend de ±3 % en Z sur 2.0 s ; les six ailes battent en ouverture de ±6° (rot Y) en décalé de 0.15 s entre le haut et le bas ; étoiles qui pulsent doucement (emission 1.5→2.5).",
+  "attack": "Les bras s'ouvrent de +20° (rot Y) en 0.2 s, les ailes se redressent à leur angle maximal, le visage émissif passe de 2 à 6 de puissance et la pointe de traîne bascule de 15° vers l'arrière."
+ },
+ "floating_vfx": [
+  "Vol sans sol : aucune ombre au sol nécessaire dans la fiche. Option VFX (moteur de jeu, pas Blender) : traînée de petites étoiles dorées sous les pointes de traîne, léger halo violet autour des ailes."
+ ],
+ "checklist": [
+  "Vue Front : six ailes visibles (trois par côté), la haute dépasse les épaules, la basse retombe sous la taille ; symétrie parfaite.",
+  "Vue Front : visage losange ambre centré en X=0, au milieu du casque, pointe vers le haut.",
+  "Vue Profil : le corps est droit ; les ailes sont en plan derrière le dos (+Y) ; les pointes de traîne descendent sous les genoux.",
+  "Vue Dessus : le corps est un petit losange, les ailes forment deux bandes qui s'étendent de chaque côté.",
+  "Le point le plus bas (pointe de traîne) est à z ≈ 0.32 m ; rien n'est sous le sol.",
+  "Les étoiles dorées sont visibles sur chaque aile et sur le plastron ; les anneaux de genou sont crème rosé.",
+  "Palette identique à la fiche (10 matériaux, 2 émissifs principaux).",
+  "Shading Flat, 0 modificateur, ≤ 1200 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : une aile en octaèdre aplati doit avoir sa faible épaisseur sur Y (0.06), sinon elle sort du plan XZ.",
+  "Rotation des ailes : tourner autour de Y (rot [0,θ,0]) pour les garder dans le plan XZ ; une rotation Z les ferait basculer.",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Les ailes ne doivent pas passer devant le corps : elles restent à y ≥ 0.20, derrière le torse."
+ ]
+}

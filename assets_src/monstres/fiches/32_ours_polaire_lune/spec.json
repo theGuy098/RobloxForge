@@ -1,0 +1,752 @@
+{
+ "id": "32",
+ "slug": "ours_polaire_lune",
+ "name": "Ours polaire croissant de lune",
+ "reference_image": "refs/32.jpg",
+ "category": "quadrupede",
+ "summary": "Gros ours polaire trapu, fourrure blanche sur le dessus et les épaules, poitrail et pattes bleu clair, pieds, museau et oreilles bleu marine. Croissant de lune cyan sur le front, yeux cyan lumineux, bande cyan sur l'épaule, griffes blanches (3 par patte).",
+ "dimensions": {
+  "width": 2.0,
+  "depth": 2.3,
+  "height": 1.8
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Tête large posée sur un dos bombé ; le museau bleu marine dépasse sous le front blanc ; épaules blanches en plaques qui débordent sur les côtés ; deux oreilles hexagonales bleu marine dressées sur le crâne ; pattes avant bleu clair terminées par des pieds bleu marine larges, dont trois griffes blanches pointent vers l'avant.",
+  "side": "Corps allongé et bas, dos en trois lobes blancs successifs (épaules, milieu, croupe), tête légèrement avancée par rapport au poitrail, pattes avant verticales à peine tapées, pattes arrière en retrait ; le pied arrière dépasse vers l'avant avec ses griffes blanches. Queue courte blanche (déduite).",
+  "back": "Masse blanche arrondie en trois lobes alignés, plaques d'épaules symétriques débordant vers l'extérieur, croupe blanche, petite queue blanche relevée (déduite, non visible sur la capture). Les oreilles bleu marine sont visibles sur le crâne.",
+  "top": "Ovale large et trapu : corps bleu clair/blanc entouré des plaques d'épaules, tête blanche au centre avant avec museau bleu marine qui sort vers -Y, croissant cyan au front, deux oreilles arrondies de chaque côté du crâne ; les 4 pieds bleu marine débordent aux 4 coins."
+ },
+ "palette": [
+  {
+   "id": "fur_white",
+   "name": "Blanc givré",
+   "hex": "#F4F8FC",
+   "use": "Crâne, dos, lobes de fourrure, plaques d'épaules",
+   "finish": "matte"
+  },
+  {
+   "id": "fur_ice",
+   "name": "Bleu glace",
+   "hex": "#A9DDF5",
+   "use": "Poitrail, ventre, pattes avant et arrière",
+   "finish": "matte"
+  },
+  {
+   "id": "bear_navy",
+   "name": "Bleu marine",
+   "hex": "#2C4C94",
+   "use": "Pieds, museau, mâchoire, oreilles",
+   "finish": "matte"
+  },
+  {
+   "id": "navy_deep",
+   "name": "Bleu nuit",
+   "hex": "#1F2F63",
+   "use": "Truffe, sourcils, contours des yeux",
+   "finish": "matte"
+  },
+  {
+   "id": "cyan_glow",
+   "name": "Cyan lumineux",
+   "hex": "#35E6F2",
+   "use": "Croissant de lune, yeux, bande d'épaule",
+   "finish": "emissive"
+  },
+  {
+   "id": "claw_white",
+   "name": "Blanc griffe",
+   "hex": "#FFFFFF",
+   "use": "Griffes des 4 pattes",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    0.95
+   ],
+   "size": [
+    1.3,
+    1.3,
+    0.95
+   ],
+   "color": "fur_white",
+   "detail": "Masse blanche trapue, icosphère facettée aplatie : racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    0.6
+   ],
+   "size": [
+    1.1,
+    1.1,
+    0.55
+   ],
+   "color": "fur_ice",
+   "detail": "Ventre bleu clair sous la masse blanche ; il ressort entre les pattes.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.5,
+    0.7
+   ],
+   "size": [
+    1.0,
+    0.8,
+    0.7
+   ],
+   "color": "fur_ice",
+   "detail": "Poitrail bleu clair qui avance vers -Y sous la tête.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Croupe",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.65,
+    0.85
+   ],
+   "size": [
+    1.2,
+    0.8,
+    0.8
+   ],
+   "color": "fur_white",
+   "detail": "Croupe blanche arrondie, légèrement plus basse que le dos.",
+   "subdiv": 1
+  },
+  {
+   "id": "fluff_1",
+   "name": "Lobe de fourrure avant",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.0,
+    1.3
+   ],
+   "size": [
+    0.9,
+    0.8,
+    0.5
+   ],
+   "color": "fur_white",
+   "detail": "Premier lobe blanc du dos, entre le cou et le milieu du dos (déduit pour la vue de dos).",
+   "subdiv": 1
+  },
+  {
+   "id": "fluff_2",
+   "name": "Lobe de fourrure arrière",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.6,
+    1.25
+   ],
+   "size": [
+    0.9,
+    0.6,
+    0.45
+   ],
+   "color": "fur_white",
+   "detail": "Second lobe blanc, décalé vers la croupe ; les trois lobes forment la bosse du dos.",
+   "subdiv": 1
+  },
+  {
+   "id": "shoulder_ball",
+   "name": "Épaule",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0.6,
+    -0.2,
+    1.05
+   ],
+   "size": [
+    0.6,
+    0.7,
+    0.6
+   ],
+   "color": "fur_white",
+   "detail": "Masse d'épaule blanche qui déborde du corps (copie miroir à gauche).",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "shoulder_plate",
+   "name": "Plaque d'épaule",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.72,
+    -0.1,
+    0.95
+   ],
+   "size": [
+    0.36,
+    0.9,
+    0.5
+   ],
+   "color": "fur_white",
+   "detail": "Plaque blanche en pan incliné qui descend du dos sur le flanc (miroir à gauche).",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "shoulder_stripe",
+   "name": "Bande cyan d'épaule",
+   "group": "pelage",
+   "parent": "shoulder_plate",
+   "primitive": "box",
+   "pos": [
+    0.92,
+    -0.2,
+    1.0
+   ],
+   "size": [
+    0.06,
+    0.55,
+    0.2
+   ],
+   "color": "cyan_glow",
+   "detail": "Fine bande émissive cyan, inclinée sur la plaque, longue d'environ 60 % de la plaque (miroir).",
+   "rot": [
+    0,
+    0,
+    -25
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "tail_stub",
+   "name": "Queue",
+   "group": "corps",
+   "parent": "rump",
+   "primitive": "cone",
+   "pos": [
+    0,
+    1.1,
+    0.95
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.4
+   ],
+   "color": "fur_white",
+   "detail": "Petite queue blanche pointée vers +Y (non visible sur la capture, déduite).",
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "sides": 5
+  },
+  {
+   "id": "head_c",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.9,
+    1.3
+   ],
+   "size": [
+    0.9,
+    0.8,
+    0.75
+   ],
+   "color": "fur_white",
+   "detail": "Crâne blanc, large et un peu plus haut que la largeur du poitrail ; icosphère facettée.",
+   "subdiv": 1
+  },
+  {
+   "id": "jaw_navy",
+   "name": "Mâchoire bleu marine",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.0,
+    1.0
+   ],
+   "size": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "color": "bear_navy",
+   "detail": "Bas du visage bleu marine : joues et mâchoire forment un bloc sous le museau."
+  },
+  {
+   "id": "muzzle",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.2,
+    1.05
+   ],
+   "size": [
+    0.5,
+    0.4,
+    0.36
+   ],
+   "color": "bear_navy",
+   "detail": "Museau bleu marine en tronc de pyramide, légèrement rétréci vers l'avant.",
+   "taper": 0.9
+  },
+  {
+   "id": "nose",
+   "name": "Truffe",
+   "group": "tete",
+   "parent": "muzzle",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.42,
+    1.15
+   ],
+   "size": [
+    0.2,
+    0.08,
+    0.12
+   ],
+   "color": "navy_deep",
+   "detail": "Truffe bleu nuit, épaisse de 8 cm, posée sur le bout du museau."
+  },
+  {
+   "id": "brow_dark",
+   "name": "Sourcil bleu nuit",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0.22,
+    -1.12,
+    1.42
+   ],
+   "size": [
+    0.24,
+    0.07,
+    0.1
+   ],
+   "color": "navy_deep",
+   "detail": "Bande bleu nuit au-dessus de l'œil, légèrement inclinée vers l'intérieur (miroir à gauche).",
+   "rot": [
+    0,
+    12,
+    -8
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "eye",
+   "name": "Œil cyan",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0.2,
+    -1.22,
+    1.3
+   ],
+   "size": [
+    0.16,
+    0.05,
+    0.12
+   ],
+   "color": "cyan_glow",
+   "detail": "Œil cyan émissif en fente, incliné de 12° vers l'intérieur (miroir à gauche).",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "moon",
+   "name": "Croissant de lune",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -1.2,
+    1.52
+   ],
+   "size": [
+    0.32,
+    0.32,
+    0.06
+   ],
+   "color": "cyan_glow",
+   "detail": "Marque cyan émissive sur le front, centrée sur l'axe X=0 ; approximée par un anneau fin (un vrai croissant demanderait un masque).",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "sides": 12,
+   "ring_ratio": 0.22
+  },
+  {
+   "id": "ear",
+   "name": "Oreille",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "cylinder",
+   "pos": [
+    0.32,
+    -0.85,
+    1.7
+   ],
+   "size": [
+    0.26,
+    0.24,
+    0.14
+   ],
+   "color": "bear_navy",
+   "detail": "Oreille ronde à 6 côtés, bleu marine, posée sur le crâne (miroir à gauche).",
+   "mirror_x": true,
+   "sides": 6
+  },
+  {
+   "id": "fl_leg",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.55,
+    -0.45,
+    0.3
+   ],
+   "size": [
+    0.5,
+    0.55,
+    0.6
+   ],
+   "color": "fur_ice",
+   "detail": "Patte bleu clair, légèrement plus fine en haut (taper 0.85), descend jusqu'au sol (miroir à gauche).",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "fl_paw",
+   "name": "Pied avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.55,
+    -0.6,
+    0.14
+   ],
+   "size": [
+    0.6,
+    0.75,
+    0.28
+   ],
+   "color": "bear_navy",
+   "detail": "Gros pied bleu marine, large et plat, qui dépasse vers l'avant (-Y) (miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "fl_claw_in",
+   "name": "Griffe avant interne",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.36,
+    -1.04,
+    0.12
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.28
+   ],
+   "color": "claw_white",
+   "detail": "Griffe blanche, pointe vers l'avant et un peu vers le bas (rot X=120).",
+   "rot": [
+    120,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "fl_claw_mid",
+   "name": "Griffe avant centrale",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.55,
+    -1.08,
+    0.12
+   ],
+   "size": [
+    0.13,
+    0.13,
+    0.32
+   ],
+   "color": "claw_white",
+   "detail": "Griffe centrale, la plus longue (0.32 contre 0.28 pour les autres), rot X=120.",
+   "rot": [
+    120,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "fl_claw_out",
+   "name": "Griffe avant externe",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.74,
+    -1.04,
+    0.12
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.28
+   ],
+   "color": "claw_white",
+   "detail": "Griffe externe, même angle que l'interne.",
+   "rot": [
+    120,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "rl_leg",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    0.7,
+    0.3
+   ],
+   "size": [
+    0.5,
+    0.55,
+    0.6
+   ],
+   "color": "fur_ice",
+   "detail": "Patte arrière bleu clair, taper 0.85, en retrait par rapport aux pattes avant (miroir à gauche).",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "rl_paw",
+   "name": "Pied arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    0.55,
+    0.14
+   ],
+   "size": [
+    0.6,
+    0.65,
+    0.28
+   ],
+   "color": "bear_navy",
+   "detail": "Pied arrière bleu marine, plat, sa face avant affleure à y ≈ 0.22 (miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_claw_in",
+   "name": "Griffe arrière interne",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.36,
+    0.12,
+    0.12
+   ],
+   "size": [
+    0.11,
+    0.11,
+    0.24
+   ],
+   "color": "claw_white",
+   "detail": "Griffe blanche dépassant vers -Y (rot X=90).",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "rl_claw_mid",
+   "name": "Griffe arrière centrale",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.5,
+    0.12,
+    0.12
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.27
+   ],
+   "color": "claw_white",
+   "detail": "Griffe arrière centrale, légèrement plus longue que les deux autres.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "rl_claw_out",
+   "name": "Griffe arrière externe",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.64,
+    0.12,
+    0.12
+   ],
+   "size": [
+    0.11,
+    0.11,
+    0.24
+   ],
+   "color": "claw_white",
+   "detail": "Griffe blanche externe, rot X=90.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1). Créer une collection `monster_32_ours_polaire_lune`. Importer `reference.jpg` en image de fond (Front) uniquement pour le contrôle visuel. Créer les 6 matériaux de la palette (`mat_fur_white`, `mat_fur_ice`, `mat_bear_navy`, `mat_navy_deep`, `mat_cyan_glow`, `mat_claw_white`) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 1.3×1.3×0.95, centre (0,0.1,0.95)). Appliquer l'échelle (Ctrl+A), shading **Flat**. C'est la racine : tous les autres objets sont parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `belly` (icosphère, bleu clair, centre (0,0.1,0.6)) puis `chest` (icosphère bleu clair, avance vers -Y, centre (0,-0.5,0.7)). Les deux se chevauchent volontairement avec `body_core` pour ne laisser aucun vide visible.",
+  "Créer `rump` (icosphère blanche, centre (0,0.65,0.85)), puis les lobes du dos `fluff_1` (centre (0,0,1.3)) et `fluff_2` (centre (0,0.6,1.25)), icosphères blanches plus petites qui gonflent la ligne du dos.",
+  "Poser les épaules : `shoulder_ball` (icosphère blanche à x=+0.6, centre (0.6,-0.2,1.05)) puis `shoulder_plate` (boîte blanche à x=+0.72, rot Z=-12°) ; créer la copie miroir X en utilisant la formule de `fiche.md` (rot = [rx,-ry,-rz]).",
+  "Ajouter `shoulder_stripe` (boîte fine 0.06×0.55×0.2, émissive `mat_cyan_glow`, rot Z=-25°) collée sur la face externe de `shoulder_plate`, puis sa copie miroir. Elle sert de repère visuel : sa longueur vaut environ 60 % de la plaque.",
+  "Créer `tail_stub` (cône 5 côtés blanc, rot [-90,0,0] : pointe vers +Y) à l'arrière de `rump`. Précision : la queue est déduite, car la capture ne la montre pas.",
+  "Construire la tête : `head_c` (icosphère blanche 0.9×0.8×0.75 à (0,-0.9,1.3)) en tant que pièce de référence du visage. Vérifier que le sommet du crâne est à z≈1.68 et que le front est à y≈-1.3.",
+  "Ajouter le bas du visage : `jaw_navy` (boîte bleu marine 0.8×0.5×0.3 à (0,-1.0,1.0)), puis `muzzle` (boîte bleu marine taper 0.9 à (0,-1.2,1.05)) et `nose` (petite boîte bleu nuit 0.2×0.08×0.12 au bout du museau, enfant de `muzzle`).",
+  "Poser les sourcils et les yeux : `brow_dark` (boîte bleu nuit, rot [0,12,-8], miroir), `eye` (boîte cyan émissive 0.16×0.05×0.12 à x=±0.2, rot Z=12°, miroir). Les sourcils doivent couvrir le haut de chaque œil.",
+  "Marquer le front : `moon` (tore cyan émissif, ring_ratio 0.22, 12 côtés, rot [90,0,0], centre (0,-1.2,1.52)). Il est approximé par un anneau, ce qui suffit pour la capture. Puis `ear` (cylindre 6 côtés bleu marine à x=±0.32, z=1.7) sur le crâne.",
+  "Construire les pattes avant : `fl_leg` (boîte bleu clair taper 0.85 à x=±0.55, z 0→0.9), puis `fl_paw` (boîte bleu marine plate 0.6×0.75×0.28 qui dépasse vers -Y). Toujours créer le côté +X d'abord, puis la copie miroir.",
+  "Poser les griffes avant : `fl_claw_in` (x=±0.36), `fl_claw_mid` (x=±0.55, la plus longue, 0.32) et `fl_claw_out` (x=±0.74), cônes 5 côtés blancs, rot [120,0,0] pour pointer vers l'avant et un peu vers le bas. Elles sont enfants de `fl_paw`.",
+  "Construire les pattes arrière : `rl_leg` (boîte bleu clair taper 0.85 à x=±0.5, y=0.7), puis `rl_paw` (boîte bleu marine plate à x=±0.5, y=0.55). Vérifier que les 4 pieds touchent exactement z=0.",
+  "Poser les griffes arrière : `rl_claw_in` (x=±0.36), `rl_claw_mid` (x=±0.5, légèrement plus longue) et `rl_claw_out` (x=±0.64), cônes 5 côtés blancs, rot [90,0,0] ; elles dépassent de la face avant de `rl_paw`.",
+  "Contrôle d'ensemble : comparer Front, Profil gauche, Dessus et Dos à la capture ; vérifier que tous les objets sont en shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne rien ajouter au-delà de cette liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (croissant, yeux, bande d'épaule) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "Les deux pattes avant et les deux pattes arrière sont de même taille et de même couleur : seul leur placement change (avant en y≈-0.6, arrière en y≈0.55).",
+  "Les pieds bleu marine dépassent toujours de la patte bleu clair ; les pattes bleu clair ne doivent jamais être plus foncées que le poitrail.",
+  "Budget : ≤ 1500 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Les pièces se chevauchent volontairement (pas d'espace visible entre cou, tête et poitrail) ; aucune géométrie n'est détachée du parent sans raison.",
+  "Les griffes sont des cônes 5 côtés blancs, pas de dents séparées ni de crocs.",
+  "Livrer le modèle avec origine au sol (0,0,0) et rotation/échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra, museau légèrement baissé, pattes avant écartées, griffes vers l'avant.",
+  "idle": "Respiration : poitrail (`chest`) ±2 % en Z sur 1.6 s ; la tête (`head_c`) oscille ±3° en Z ; le croissant (`moon`) et les yeux (`eye`) pulsent très légèrement (emission 2→2.5).",
+  "attack": "`head_c` s'abaisse de 10° en X et avance de 0.2 m vers -Y, la mâchoire (`jaw_navy`) suit ; les griffes `fl_claw_mid` et `rl_claw_mid` pointent davantage vers le bas ; l'émission des yeux et de `shoulder_stripe` monte de 2 à 6."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petits éclats de givre cyan autour du croissant de lune."
+ ],
+ "checklist": [
+  "Vue Front : tête centrale visible, oreilles bleu marine symétriques de chaque côté du crâne, croissant cyan centré sur X=0.",
+  "Vue Front : yeux cyan symétriques, sourcils bleu nuit au-dessus, truffe bleu nuit au centre du museau.",
+  "Vue Profil : tête légèrement en avant du poitrail, trois lobes blancs visibles sur le dos.",
+  "Vue Dessus : plaques d'épaules blanches qui débordent, bande cyan visible sur chaque plaque.",
+  "Les 4 pieds bleu marine touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Toutes les griffes sont blanches : 3 par pied avant, 3 par pied arrière.",
+  "Palette identique à la fiche (6 matériaux, 3 émissifs : croissant, yeux, bande d'épaule).",
+  "Shading Flat, 0 modificateur, ≤ 1500 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : ne pas échanger X/Z après avoir tourné un cône (rot [120,0,0] ou [90,0,0] pour pointer vers l'avant).",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Le croissant de lune est approximé par un anneau : un vrai croissant (anneau partiellement masqué) n'est pas reproductible avec les 10 primitives.",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Ne pas confondre le bleu clair (poitrail, pattes) et le blanc (dos, plaques) : le bleu clair ne doit apparaître que sous le corps et sur les pattes."
+ ]
+}

@@ -1,0 +1,829 @@
+{
+ "id": "23",
+ "slug": "requin_violet_planete",
+ "name": "Requin violet à planète",
+ "reference_image": "refs/23.jpg",
+ "category": "volant",
+ "summary": "Requin volant violet et rose : corps trapu violet foncé, gueule géante ouverte avec lèvres gris lilas et rangées de dents crème, planète violette cerclée d'orange entre les mâchoires, grosse aileron dorsal rose vif, nageoires pectorales en aile, branchies roses émissives sur les flancs, œil jaune.",
+ "dimensions": {
+  "width": 2.2,
+  "depth": 3.2,
+  "height": 1.3
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Tête large et plate avec une gueule énorme occupant presque toute la largeur ; lèvre supérieure gris lilas, planète violette au centre de la bouche, deux rangées de crocs crème ; yeux jaunes en amande sous des sourcils inclinés ; aileron dorsal rose dressé au-dessus, pectorales en aile écartées sur les flancs.",
+  "side": "Corps fuselé en forme de requin : tête massive et haute à l'avant, gueule ouverte vers -Y, flancs bombés avec trois fentes de branchies roses lumineuses, ventre plus clair, queue qui s'effile vers +Y avec aileron caudal rose relevé ; la pectorale descend en oblique.",
+  "back": "Dos violet très foncé, aileron dorsal rose au tiers avant plus haut que le dos, petit second aileron rose près de la queue ; l'arrière s'amincit en pédoncule caudal et les deux nageoires pectorales dépassent de chaque côté comme des ailes.",
+  "top": "Silhouette en fuseau : tête élargie en arc, museau court et large qui s'ouvre en V vers -Y, pectorales en aile dépliées de part et d'autre du corps, queue étroite pointant vers +Y avec deux lobes roses, aileron dorsal au milieu."
+ },
+ "palette": [
+  {
+   "id": "shark_dark",
+   "name": "Violet nuit",
+   "hex": "#3A2A5A",
+   "use": "Tête, corps, pédoncule caudal, nageoires",
+   "finish": "matte"
+  },
+  {
+   "id": "shark_mid",
+   "name": "Violet gris",
+   "hex": "#5E4A82",
+   "use": "Ventre, pectorales, nageoires pelviennes",
+   "finish": "matte"
+  },
+  {
+   "id": "lip_grey",
+   "name": "Gris lilas",
+   "hex": "#B9B2D0",
+   "use": "Lèvre supérieure, mâchoire inférieure",
+   "finish": "matte"
+  },
+  {
+   "id": "mouth_dark",
+   "name": "Rouge gueule",
+   "hex": "#8E1F4F",
+   "use": "Intérieur de la gueule",
+   "finish": "matte"
+  },
+  {
+   "id": "fang_cream",
+   "name": "Crème croc",
+   "hex": "#F4EEDF",
+   "use": "Dents",
+   "finish": "matte"
+  },
+  {
+   "id": "planet_purple",
+   "name": "Violet planète",
+   "hex": "#6B2FB8",
+   "use": "Planète entre les dents",
+   "finish": "glossy"
+  },
+  {
+   "id": "ring_orange",
+   "name": "Orange anneau",
+   "hex": "#F59E2B",
+   "use": "Anneau de la planète",
+   "finish": "metal"
+  },
+  {
+   "id": "fin_pink",
+   "name": "Rose vif",
+   "hex": "#E8268F",
+   "use": "Aileron dorsal, aileron caudal, bout des pectorales",
+   "finish": "glossy"
+  },
+  {
+   "id": "gill_glow",
+   "name": "Rose néon",
+   "hex": "#FF4FC3",
+   "use": "Branchies lumineuses",
+   "finish": "emissive"
+  },
+  {
+   "id": "eye_yellow",
+   "name": "Jaune œil",
+   "hex": "#F2C200",
+   "use": "Yeux",
+   "finish": "glossy"
+  },
+  {
+   "id": "pupil_dark",
+   "name": "Noir pupille",
+   "hex": "#1A1024",
+   "use": "Pupilles",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.05,
+    1.2
+   ],
+   "size": [
+    1.0,
+    1.9,
+    0.9
+   ],
+   "color": "shark_dark",
+   "detail": "Fuselage allongé en icosphère facettée aplatie : racine de toute la hiérarchie. Plus large au tiers avant, effilé vers la queue.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.0,
+    0.98
+   ],
+   "size": [
+    0.82,
+    1.7,
+    0.5
+   ],
+   "color": "shark_mid",
+   "detail": "Dessous plus clair, icosphère aplatie qui dépasse sous le corps pour casser le violet foncé.",
+   "subdiv": 1
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.85,
+    1.2
+   ],
+   "size": [
+    1.05,
+    0.85,
+    0.82
+   ],
+   "color": "shark_dark",
+   "detail": "Tête massive et haute, icosphère facettée ; c'est elle qui porte la gueule, les yeux et la planète.",
+   "subdiv": 1
+  },
+  {
+   "id": "snout",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.28,
+    1.3
+   ],
+   "size": [
+    0.9,
+    0.5,
+    0.36
+   ],
+   "color": "shark_dark",
+   "detail": "Museau court et large en tronc de pyramide, rétréci vers l'avant (-Y), dépasse de la lèvre.",
+   "taper": [
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "id": "brow",
+   "name": "Sourcil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    -0.95,
+    1.56
+   ],
+   "size": [
+    0.42,
+    0.2,
+    0.12
+   ],
+   "color": "shark_dark",
+   "detail": "Sourcil en bloc incliné, bord intérieur plus bas : regard méchant. Copie miroir à gauche.",
+   "rot": [
+    0,
+    0,
+    15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "upper_lip",
+   "name": "Lèvre supérieure",
+   "group": "gueule",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.12,
+    1.2
+   ],
+   "size": [
+    0.98,
+    0.62,
+    0.16
+   ],
+   "color": "lip_grey",
+   "detail": "Bande gris lilas qui forme le haut de la gueule ; légèrement basculée vers le haut à l'avant.",
+   "rot": [
+    -8,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lower_jaw",
+   "name": "Mâchoire inférieure",
+   "group": "gueule",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.1,
+    0.92
+   ],
+   "size": [
+    0.92,
+    0.66,
+    0.18
+   ],
+   "color": "lip_grey",
+   "detail": "Mâchoire ouverte basculée de 16° vers le bas, même couleur gris lilas que la lèvre.",
+   "rot": [
+    16,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mouth_inside",
+   "name": "Intérieur de gueule",
+   "group": "gueule",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.98,
+    1.07
+   ],
+   "size": [
+    0.8,
+    0.55,
+    0.4
+   ],
+   "color": "mouth_dark",
+   "detail": "Bloc rouge-magenta sombre qui remplit la gueule entre lèvre et mâchoire ; porte la planète."
+  },
+  {
+   "id": "planet",
+   "name": "Planète",
+   "group": "planete",
+   "parent": "mouth_inside",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -1.0,
+    1.06
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.42
+   ],
+   "color": "planet_purple",
+   "detail": "Sphère violette centrée dans la gueule, entre les deux rangées de dents. Icosphère facettée.",
+   "subdiv": 1
+  },
+  {
+   "id": "planet_ring",
+   "name": "Anneau de la planète",
+   "group": "planete",
+   "parent": "planet",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -1.0,
+    1.06
+   ],
+   "size": [
+    0.78,
+    0.78,
+    0.07
+   ],
+   "color": "ring_orange",
+   "detail": "Anneau orange incliné en diagonale autour de la planète, comme sur la capture ; 12 côtés.",
+   "rot": [
+    60,
+    0,
+    -30
+   ],
+   "sides": 12,
+   "ring_ratio": 0.14
+  },
+  {
+   "id": "fang_up_c",
+   "name": "Croc supérieur central",
+   "group": "dents",
+   "parent": "upper_lip",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -1.22,
+    1.08
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.26
+   ],
+   "color": "fang_cream",
+   "detail": "Croc crème pointe vers le bas (rot x=180), 4 côtés, au centre de la lèvre.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "fang_up_s",
+   "name": "Croc supérieur latéral",
+   "group": "dents",
+   "parent": "upper_lip",
+   "primitive": "cone",
+   "pos": [
+    0.3,
+    -1.1,
+    1.08
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.24
+   ],
+   "color": "fang_cream",
+   "detail": "Deuxième croc de la rangée haute, un peu plus court ; copie miroir.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "fang_up_b",
+   "name": "Croc supérieur arrière",
+   "group": "dents",
+   "parent": "upper_lip",
+   "primitive": "cone",
+   "pos": [
+    0.56,
+    -0.92,
+    1.06
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.2
+   ],
+   "color": "fang_cream",
+   "detail": "Plus petit croc du fond de la rangée haute, près des commissures ; copie miroir.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "fang_low_c",
+   "name": "Croc inférieur central",
+   "group": "dents",
+   "parent": "lower_jaw",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -1.22,
+    0.98
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.24
+   ],
+   "color": "fang_cream",
+   "detail": "Croc crème qui pointe vers le haut, au centre de la mâchoire.",
+   "sides": 4
+  },
+  {
+   "id": "fang_low_s",
+   "name": "Croc inférieur latéral",
+   "group": "dents",
+   "parent": "lower_jaw",
+   "primitive": "cone",
+   "pos": [
+    0.3,
+    -1.06,
+    1.0
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "color": "fang_cream",
+   "detail": "Croc pointant vers le haut, décalé vers l'arrière de la rangée basse ; copie miroir.",
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "fang_low_b",
+   "name": "Croc inférieur arrière",
+   "group": "dents",
+   "parent": "lower_jaw",
+   "primitive": "cone",
+   "pos": [
+    0.56,
+    -0.9,
+    1.0
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.2
+   ],
+   "color": "fang_cream",
+   "detail": "Petit croc du fond de la mâchoire, pointe vers le haut ; copie miroir.",
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "ico",
+   "pos": [
+    0.4,
+    -0.82,
+    1.42
+   ],
+   "size": [
+    0.3,
+    0.22,
+    0.28
+   ],
+   "color": "eye_yellow",
+   "detail": "Gros œil jaune sphérique légèrement aplati, placé sous le sourcil ; copie miroir.",
+   "subdiv": 0,
+   "mirror_x": true
+  },
+  {
+   "id": "pupil",
+   "name": "Pupille",
+   "group": "tete",
+   "parent": "eye",
+   "primitive": "box",
+   "pos": [
+    0.44,
+    -0.97,
+    1.43
+   ],
+   "size": [
+    0.1,
+    0.06,
+    0.14
+   ],
+   "color": "pupil_dark",
+   "detail": "Pupille noire en fente verticale, collée sur l'avant de l'œil ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "dorsal_fin",
+   "name": "Aileron dorsal",
+   "group": "nageoires",
+   "parent": "body_core",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    -0.2,
+    1.65
+   ],
+   "size": [
+    0.9,
+    0.14,
+    0.7
+   ],
+   "color": "fin_pink",
+   "detail": "Grand aileron triangulaire rose, base posée sur le dos au tiers avant, pointe vers le haut ; orienté dans le plan vertical (rot z=90).",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "dorsal_back",
+   "name": "Petit aileron dorsal",
+   "group": "nageoires",
+   "parent": "body_core",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    0.6,
+    1.5
+   ],
+   "size": [
+    0.5,
+    0.12,
+    0.36
+   ],
+   "color": "fin_pink",
+   "detail": "Second aileron, plus petit, sur le dos vers le milieu du corps.",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "tail_stub",
+   "name": "Pédoncule caudal",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0,
+    1.0,
+    1.15
+   ],
+   "size": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "color": "shark_dark",
+   "detail": "Queue effilée en cône à 6 côtés, pointe vers +Y (rot x=-90) ; sort de l'arrière du corps.",
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "tail_fin_up",
+   "name": "Aileron caudal supérieur",
+   "group": "nageoires",
+   "parent": "tail_stub",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.42,
+    1.38
+   ],
+   "size": [
+    0.62,
+    0.1,
+    0.5
+   ],
+   "color": "fin_pink",
+   "detail": "Lobe rose relevé en haut de la queue, pointe vers le haut.",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "tail_fin_low",
+   "name": "Aileron caudal inférieur",
+   "group": "nageoires",
+   "parent": "tail_stub",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.3,
+    0.98
+   ],
+   "size": [
+    0.5,
+    0.1,
+    0.36
+   ],
+   "color": "fin_pink",
+   "detail": "Petit lobe rose sous la queue, pointe vers le bas (rot x=180).",
+   "rot": [
+    180,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "pec_fin",
+   "name": "Nageoire pectorale",
+   "group": "nageoires",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.7,
+    -0.22,
+    0.95
+   ],
+   "size": [
+    0.6,
+    0.42,
+    0.07
+   ],
+   "color": "shark_mid",
+   "detail": "Aile latérale plate, qui part du flanc et descend légèrement vers l'extérieur (rot z=-15) ; copie miroir à gauche.",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "pec_fin_tip",
+   "name": "Bout de pectorale",
+   "group": "nageoires",
+   "parent": "pec_fin",
+   "primitive": "box",
+   "pos": [
+    0.98,
+    -0.3,
+    0.85
+   ],
+   "size": [
+    0.22,
+    0.44,
+    0.07
+   ],
+   "color": "fin_pink",
+   "detail": "Extrémité rose de l'aile, dans le prolongement de la pectorale ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "pelvic_fin",
+   "name": "Nageoire pelvienne",
+   "group": "nageoires",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.55,
+    0.45,
+    0.72
+   ],
+   "size": [
+    0.4,
+    0.3,
+    0.06
+   ],
+   "color": "shark_mid",
+   "detail": "Petite nageoire ventrale plate vers le milieu du corps ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    -25
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "gill_1",
+   "name": "Branchie 1",
+   "group": "branchies",
+   "parent": "body_core",
+   "primitive": "triprism",
+   "pos": [
+    0.5,
+    0.1,
+    1.2
+   ],
+   "size": [
+    0.28,
+    0.05,
+    0.45
+   ],
+   "color": "gill_glow",
+   "detail": "Fente de branchie émissive rose en chevron, collée sur le flanc avant ; pointe vers le haut ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "gill_2",
+   "name": "Branchie 2",
+   "group": "branchies",
+   "parent": "body_core",
+   "primitive": "triprism",
+   "pos": [
+    0.5,
+    0.36,
+    1.14
+   ],
+   "size": [
+    0.28,
+    0.05,
+    0.42
+   ],
+   "color": "gill_glow",
+   "detail": "Deuxième fente, décalée vers l'arrière de 0.26 m ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "gill_3",
+   "name": "Branchie 3",
+   "group": "branchies",
+   "parent": "body_core",
+   "primitive": "triprism",
+   "pos": [
+    0.5,
+    0.6,
+    1.08
+   ],
+   "size": [
+    0.22,
+    0.05,
+    0.36
+   ],
+   "color": "gill_glow",
+   "detail": "Troisième fente, la plus petite, juste avant le pédoncule ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "mirror_x": true
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1), Side (Num3) et Top (Num7). Créer la collection `monster_23_requin_violet_planete`. Importer `reference.jpg` comme image de fond uniquement pour contrôle visuel. Créer les 11 matériaux de la palette (`mat_shark_dark`, `mat_shark_mid`, `mat_lip_grey`, `mat_mouth_dark`, `mat_fang_cream`, `mat_planet_purple`, `mat_ring_orange`, `mat_fin_pink`, `mat_gill_glow`, `mat_eye_yellow`, `mat_pupil_dark`) avant tout objet ; `mat_gill_glow` en Emission.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 1.0×1.9×0.9, centre (0,0.05,1.2)). Appliquer l'échelle (Ctrl+A), shading **Flat**. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `belly` (icosphère 0.82×1.7×0.5 à (0,0,0.98), mat `shark_mid`) pour former le ventre plus clair sous `body_core`.",
+  "Créer `head` (icosphère subdiv 1, 1.05×0.85×0.82 à (0,-0.85,1.2)) puis `snout` (boîte, taper [0.8,1.0], centre (0,-1.28,1.3)) qui prolonge le museau vers -Y.",
+  "Construire la gueule : `upper_lip` (boîte gris lilas basculée de -8° sur X) et `lower_jaw` (boîte basculée de +16° sur X, ouverte), puis `mouth_inside` (boîte rouge-magenta entre les deux) pour remplir l'espace.",
+  "Créer la planète : `planet` (icosphère subdiv 1, 0.42 de côté, centre (0,-1.0,1.06), parentée à `mouth_inside`), puis `planet_ring` (tore 12 côtés, ring_ratio 0.14, rot [60,0,-30]) autour de la planète, couleur orange métal.",
+  "Dents hautes : `fang_up_c` (cône 4 côtés, rot [180,0,0], centre), `fang_up_s` (x=+0.30) et `fang_up_b` (x=+0.56) avec leurs copies miroir X ; toutes parentées à `upper_lip`.",
+  "Dents basses : `fang_low_c` (cône 4 côtés pointe vers le haut, centre), `fang_low_s` (x=+0.30) et `fang_low_b` (x=+0.56) avec copies miroir, parentées à `lower_jaw`. Vérifier que les pointes des deux rangées se croisent sans se traverser.",
+  "Yeux et sourcils : `eye` (icosphère subdiv 0, 0.30×0.22×0.28 à (0.4,-0.82,1.42), jaune brillant, copie miroir) puis `pupil` (boîte noire 0.10×0.06×0.14 collée sur l'avant de l'œil, miroir) et `brow` (boîte 0.42×0.20×0.12, rot z=+15°, miroir) : tous parentés à `head`.",
+  "Aileron dorsal : `dorsal_fin` (triprism 0.9×0.14×0.7 à (0,-0.2,1.65), rot [0,0,90], rose glossy) puis `dorsal_back` (triprism plus petit à (0,0.6,1.5)) ; les deux sont parentés à `body_core`.",
+  "Pédoncule caudal : `tail_stub` (cône 6 côtés 0.7×0.7×1.0 à (0,1.0,1.15), rot [-90,0,0], pointe vers +Y) puis son aileron supérieur `tail_fin_up` (triprism rose à (0,1.42,1.38), rot [0,0,90]) et inférieur `tail_fin_low` (triprism rot [180,0,90] à (0,1.3,0.98)).",
+  "Nageoires pectorales : `pec_fin` (boîte plate 0.95×0.42×0.07 à (0.85,-0.22,0.92), rot z=-15°, copie miroir), puis `pec_fin_tip` (boîte rose 0.3×0.44×0.07 dans son prolongement, parentée à `pec_fin`, miroir).",
+  "Nageoire pelvienne : `pelvic_fin` (boîte 0.4×0.3×0.06 à (0.55,0.45,0.72), rot z=-25°, miroir), parentée à `body_core`, couleur `shark_mid`.",
+  "Branchies lumineuses : `gill_1` (triprism 0.28×0.05×0.45 à (0.5,0.1,1.2)), `gill_2` (à (0.5,0.36,1.14)) et `gill_3` (à (0.5,0.6,1.08)), toutes rot [0,0,90], matériau `gill_glow` émissif (Emission strength 2.0), copies miroir ; collées au flanc, dépassent de 1 cm maximum.",
+  "Contrôle d'ensemble : comparer Front, Profil et Dessus à la fiche (superposer les vues). Vérifier que la planète est bien entre les deux rangées de dents, que l'aileron dorsal dépasse du dos, et que la queue sort vers +Y. Shading Flat partout, appliquer échelles/rotations (Ctrl+A), nommer chaque objet par son `id` (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne `parent`."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, pas de détail au-delà de cette liste.",
+  "Le monstre regarde vers -Y : la gueule est la partie la plus avancée, la queue sort vers +Y, symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Le monstre est en vol : le point le plus bas du corps est à z≈0.75 m, l'aileron dorsal culmine à z≈2.0 m. Ne pas poser le modèle sur le sol.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (branchies) utilisent Emission (strength 2.0), pas de lumière de scène. L'œil et les nageoires roses sont brillants (glossy), pas émissifs.",
+  "La planète est un objet à part entière, sphère facettée violette cerclée d'un anneau orange en diagonale ; elle se trouve dans la gueule, jamais en dehors.",
+  "Les dents sont des cônes 4 côtés (pyramides) : crème, sans reflet. Pointes hautes vers le bas, pointes basses vers le haut.",
+  "Les nageoires plates (pectorales, pelviennes) sont des boîtes fines de 0.06 à 0.07 m d'épaisseur, jamais plus épaisses.",
+  "Budget : ≤ 1500 triangles au total ; une icosphère = subdiv 1 maximum, et l'œil est en subdiv 0.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Livrer le modèle avec rotation et échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique en vol, face caméra légèrement de biais : gueule ouverte, planète visible entre les dents, pectorales dépliées en aile, queue légèrement relevée.",
+  "idle": "Battement de nageoires : les pectorales (`pec_fin`) oscillent de ±8° sur Z en 1.2 s ; l'aileron dorsal `dorsal_fin` oscille de ±3° ; la planète `planet` tourne lentement autour de Z avec son anneau `planet_ring` (un tour toutes les 6 s).",
+  "attack": "La mâchoire inférieure `lower_jaw` s'ouvre de +20° en 0.15 s, le corps avance de 0.3 m vers -Y, la planète `planet` sort de la gueule de 0.2 m vers -Y et les branchies `gill_1`, `gill_2`, `gill_3` pulsent (emission 2→6)."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : sillage de particules roses derrière la queue, halo violet autour de la planète."
+ ],
+ "checklist": [
+  "Vue Front : gueule large centrée en X=0, planète violette visible au milieu avec son anneau orange, aileron dorsal rose au-dessus.",
+  "Vue Front : pectorales dépliées de part et d'autre, symétrie parfaite en X pour toutes les pièces `mirror_x`.",
+  "Vue Profil : gueule la partie la plus avancée (-Y), queue la plus reculée (+Y), aileron dorsal au tiers avant.",
+  "Vue Profil : trois branchies roses lumineuses alignées sur le flanc, en chevron pointant vers le haut.",
+  "Vue Dessus : tête élargie, museau court en V, pectorales en aile, lobes roses au bout de la queue.",
+  "Les dents hautes pointent vers le bas, les basses vers le haut ; rangées qui se croisent sans se traverser.",
+  "Palette identique à la fiche (11 couleurs, 1 émissif : `gill_glow`).",
+  "Shading Flat, 0 modificateur, ≤ 1500 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : un triprism tourné de 90° sur Z a sa base selon Y et sa pointe selon Z ; ne pas inverser X et Z.",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "La planète ne doit pas être posée sur la face avant des dents : elle est au centre de la gueule, entre les deux rangées.",
+  "Les pectorales sont plates : une épaisseur de plus de 0.07 m les fait ressembler à des planches et casse la silhouette en aile.",
+  "Les branchies sont émissives mais ne doivent pas être trop épaisses : 0.05 m maximum, sinon elles masquent les flancs."
+ ]
+}

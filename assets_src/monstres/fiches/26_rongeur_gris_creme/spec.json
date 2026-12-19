@@ -1,0 +1,719 @@
+{
+ "id": "26",
+ "slug": "rongeur_gris_creme",
+ "name": "Rongeur gris-crème",
+ "reference_image": "refs/26.jpg",
+ "category": "quadrupede",
+ "summary": "Petit rongeur crème au museau court, dos et tête couverts d'un gris-bleu, pattes et pieds bleu foncé, longues moustaches blanches fines et une queue rose qui dépasse de la croupe.",
+ "dimensions": {
+  "width": 0.85,
+  "depth": 1.5,
+  "height": 1.0
+ },
+ "poly_budget": 1200,
+ "silhouette": {
+  "front": "Tête large et ronde avec une calotte gris-bleu sur le front, deux oreilles arrondies dressées sur les côtés de la calotte, museau court crème avec nez noir au centre, poitrail crème étroit et pattes avant courtes écartées ; moustaches blanches qui sortent des joues.",
+  "side": "Corps allongé et bas : tête avancée vers -Y et légèrement relevée, dos qui monte doucement jusqu'à la croupe, pattes courtes et pieds bleu foncé qui dépassent, queue rose relevée vers l'arrière-haut (non visible en totalité sur la capture, déduite).",
+  "back": "Dos gris-bleu couvrant toute la largeur, du sommet de la tête jusqu'à la base de la queue ; les épaules et la croupe sont bleu-gris, les flancs crème sont visibles de part et d'autre. Pieds arrière bleu foncé visibles sous le corps (déduit).",
+  "top": "Forme ovale allongée : tête arrondie à l'avant, corps large au centre, croupe légèrement plus étroite ; calotte bleue au centre de la tête, oreilles en saillie sur les côtés, queue rose qui dépasse à l'arrière (déduit)."
+ },
+ "palette": [
+  {
+   "id": "cream",
+   "name": "Crème",
+   "hex": "#F3E2BF",
+   "use": "Corps, poitrail, tête, museau, pattes arrière",
+   "finish": "matte"
+  },
+  {
+   "id": "blue_grey",
+   "name": "Gris-bleu",
+   "hex": "#7074AD",
+   "use": "Dos, calotte de la tête, croupe, épaules, cuisses",
+   "finish": "matte"
+  },
+  {
+   "id": "paw_navy",
+   "name": "Bleu nuit",
+   "hex": "#3D4280",
+   "use": "Pattes avant, pieds, orteils",
+   "finish": "matte"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "hex": "#D9456B",
+   "use": "Queue",
+   "finish": "matte"
+  },
+  {
+   "id": "ear_pink",
+   "name": "Rose pâle",
+   "hex": "#E9B8A6",
+   "use": "Intérieur des oreilles",
+   "finish": "matte"
+  },
+  {
+   "id": "black",
+   "name": "Noir",
+   "hex": "#1C1C26",
+   "use": "Nez, bouche, yeux",
+   "finish": "glossy"
+  },
+  {
+   "id": "white",
+   "name": "Blanc",
+   "hex": "#F7F7F7",
+   "use": "Moustaches, reflet des yeux",
+   "finish": "emissive"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "name": "Corps",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.0,
+    0.36
+   ],
+   "size": [
+    0.42,
+    0.6,
+    0.38
+   ],
+   "color": "cream",
+   "detail": "Masse centrale allongée, icosphère facettée aplatie ; racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.22,
+    0.36
+   ],
+   "size": [
+    0.36,
+    0.3,
+    0.34
+   ],
+   "color": "cream",
+   "detail": "Poitrail crème qui avance vers -Y et relie le corps à la tête.",
+   "subdiv": 1
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "corps",
+   "parent": "body",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.36,
+    0.5
+   ],
+   "size": [
+    0.3,
+    0.22,
+    0.26
+   ],
+   "color": "cream",
+   "detail": "Petit cou crème, relie la tête au poitrail sans trait visible.",
+   "subdiv": 1
+  },
+  {
+   "id": "back_saddle",
+   "name": "Selle du dos",
+   "group": "pelage",
+   "parent": "body",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.0,
+    0.52
+   ],
+   "size": [
+    0.44,
+    0.62,
+    0.2
+   ],
+   "color": "blue_grey",
+   "detail": "Bande gris-bleu qui couvre le dessus du corps d'une épaule à l'autre, aplatie en dessus.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Croupe",
+   "group": "corps",
+   "parent": "body",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.16,
+    0.4
+   ],
+   "size": [
+    0.42,
+    0.36,
+    0.34
+   ],
+   "color": "blue_grey",
+   "detail": "Arrière-train gris-bleu plus rond, qui porte la queue et les pattes arrière.",
+   "subdiv": 1
+  },
+  {
+   "id": "shoulder",
+   "name": "Épaule",
+   "group": "pelage",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0.18,
+    -0.18,
+    0.46
+   ],
+   "size": [
+    0.2,
+    0.28,
+    0.22
+   ],
+   "color": "blue_grey",
+   "detail": "Épaule gris-bleu qui descend sur le flanc avant (copie miroir à gauche).",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "thigh",
+   "name": "Cuisse",
+   "group": "pelage",
+   "parent": "rump",
+   "primitive": "ico",
+   "pos": [
+    0.2,
+    0.18,
+    0.36
+   ],
+   "size": [
+    0.26,
+    0.36,
+    0.3
+   ],
+   "color": "blue_grey",
+   "detail": "Cuisse gris-bleu arrondie qui recouvre le haut de la patte arrière (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "tail",
+   "name": "Queue rose",
+   "group": "queue",
+   "parent": "rump",
+   "primitive": "cone",
+   "pos": [
+    0,
+    0.36,
+    0.48
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.3
+   ],
+   "color": "rose",
+   "detail": "Queue rose en pointe, inclinée de 60 degrés vers l'arrière-haut et sortie de la croupe.",
+   "rot": [
+    -60,
+    0,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.52,
+    0.66
+   ],
+   "size": [
+    0.4,
+    0.36,
+    0.34
+   ],
+   "color": "cream",
+   "detail": "Tête ronde et large, la plus grosse pièce du haut du corps ; icosphère facettée.",
+   "subdiv": 1
+  },
+  {
+   "id": "head_cap",
+   "name": "Calotte",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.46,
+    0.8
+   ],
+   "size": [
+    0.4,
+    0.3,
+    0.16
+   ],
+   "color": "blue_grey",
+   "detail": "Calotte gris-bleu qui couvre le dessus et l'arrière de la tête, arrêtée au niveau des yeux.",
+   "subdiv": 1
+  },
+  {
+   "id": "muzzle",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.78,
+    0.6
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.18
+   ],
+   "color": "cream",
+   "detail": "Museau court en tronc de pyramide, rétréci vers l'avant (-Y).",
+   "taper": 0.8
+  },
+  {
+   "id": "nose",
+   "name": "Nez",
+   "group": "tete",
+   "parent": "muzzle",
+   "primitive": "octa",
+   "pos": [
+    0,
+    -0.9,
+    0.64
+   ],
+   "size": [
+    0.08,
+    0.05,
+    0.06
+   ],
+   "color": "black",
+   "detail": "Petit nez noir en losange, planté sur le bout du museau."
+  },
+  {
+   "id": "mouth_line",
+   "name": "Ligne de bouche",
+   "group": "tete",
+   "parent": "muzzle",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.89,
+    0.56
+   ],
+   "size": [
+    0.1,
+    0.01,
+    0.01
+   ],
+   "color": "black",
+   "detail": "Trait noir fin sous le nez, qui marque la bouche fermée."
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.12,
+    -0.65,
+    0.74
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.09
+   ],
+   "color": "black",
+   "detail": "Œil noir ovale, légèrement incliné ; placé sur la limite entre calotte et joue (copie miroir).",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "eye_glint",
+   "name": "Reflet de l'œil",
+   "group": "tete",
+   "parent": "eye",
+   "primitive": "box",
+   "pos": [
+    0.14,
+    -0.665,
+    0.76
+   ],
+   "size": [
+    0.025,
+    0.01,
+    0.03
+   ],
+   "color": "white",
+   "detail": "Petit point blanc émissif en haut à l'intérieur de l'œil, donne le regard vif.",
+   "mirror_x": true
+  },
+  {
+   "id": "ear",
+   "name": "Oreille",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "ico",
+   "pos": [
+    0.17,
+    -0.48,
+    0.9
+   ],
+   "size": [
+    0.18,
+    0.1,
+    0.18
+   ],
+   "color": "cream",
+   "detail": "Oreille arrondie plate, posée sur le côté de la calotte (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "ear_inner",
+   "name": "Intérieur d'oreille",
+   "group": "tete",
+   "parent": "ear",
+   "primitive": "ico",
+   "pos": [
+    0.17,
+    -0.5,
+    0.9
+   ],
+   "size": [
+    0.1,
+    0.04,
+    0.1
+   ],
+   "color": "ear_pink",
+   "detail": "Disque rose pâle sur la face avant de l'oreille (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "whisker_a",
+   "name": "Moustache haute",
+   "group": "moustaches",
+   "parent": "muzzle",
+   "primitive": "box",
+   "pos": [
+    0.27,
+    -0.86,
+    0.6
+   ],
+   "size": [
+    0.3,
+    0.01,
+    0.01
+   ],
+   "color": "white",
+   "detail": "Moustache blanche la plus haute, fine comme un fil, qui sort de la joue vers l'extérieur (copie miroir).",
+   "rot": [
+    0,
+    0,
+    6
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "whisker_b",
+   "name": "Moustache médiane",
+   "group": "moustaches",
+   "parent": "muzzle",
+   "primitive": "box",
+   "pos": [
+    0.26,
+    -0.87,
+    0.56
+   ],
+   "size": [
+    0.28,
+    0.01,
+    0.01
+   ],
+   "color": "white",
+   "detail": "Moustache du milieu, quasi horizontale, légèrement plus courte que la haute (copie miroir).",
+   "rot": [
+    0,
+    0,
+    -2
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "whisker_c",
+   "name": "Moustache basse",
+   "group": "moustaches",
+   "parent": "muzzle",
+   "primitive": "box",
+   "pos": [
+    0.25,
+    -0.86,
+    0.52
+   ],
+   "size": [
+    0.26,
+    0.01,
+    0.01
+   ],
+   "color": "white",
+   "detail": "Moustache basse, qui tombe légèrement vers le bas à l'extérieur (copie miroir).",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "fl_leg",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "chest",
+   "primitive": "box",
+   "pos": [
+    0.2,
+    -0.22,
+    0.16
+   ],
+   "size": [
+    0.16,
+    0.2,
+    0.32
+   ],
+   "color": "paw_navy",
+   "detail": "Patte avant courte et légèrement conique, descend du poitrail au sol (copie miroir).",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "fl_paw",
+   "name": "Pied avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.2,
+    -0.36,
+    0.06
+   ],
+   "size": [
+    0.2,
+    0.3,
+    0.12
+   ],
+   "color": "paw_navy",
+   "detail": "Pied bleu nuit plat qui dépasse vers l'avant (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "fl_toe_1",
+   "name": "Orteil avant interne",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "box",
+   "pos": [
+    0.13,
+    -0.5,
+    0.05
+   ],
+   "size": [
+    0.07,
+    0.06,
+    0.07
+   ],
+   "color": "paw_navy",
+   "detail": "Petit bloc bleu nuit qui forme le premier orteil, côté intérieur (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "fl_toe_2",
+   "name": "Orteil avant externe",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "box",
+   "pos": [
+    0.27,
+    -0.5,
+    0.05
+   ],
+   "size": [
+    0.07,
+    0.06,
+    0.07
+   ],
+   "color": "paw_navy",
+   "detail": "Petit bloc bleu nuit qui forme le second orteil, côté extérieur (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_leg",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.2,
+    0.2,
+    0.16
+   ],
+   "size": [
+    0.18,
+    0.24,
+    0.32
+   ],
+   "color": "cream",
+   "detail": "Patte arrière crème, un peu plus fine que la patte avant (copie miroir).",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "rl_paw",
+   "name": "Pied arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.2,
+    0.26,
+    0.06
+   ],
+   "size": [
+    0.22,
+    0.3,
+    0.12
+   ],
+   "color": "paw_navy",
+   "detail": "Pied arrière bleu nuit plat, posé sous la cuisse (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_toe_1",
+   "name": "Orteil arrière interne",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "box",
+   "pos": [
+    0.13,
+    0.12,
+    0.05
+   ],
+   "size": [
+    0.07,
+    0.05,
+    0.07
+   ],
+   "color": "paw_navy",
+   "detail": "Orteil bleu nuit côté intérieur, à l'avant du pied arrière (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_toe_2",
+   "name": "Orteil arrière externe",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "box",
+   "pos": [
+    0.27,
+    0.12,
+    0.05
+   ],
+   "size": [
+    0.07,
+    0.05,
+    0.07
+   ],
+   "color": "paw_navy",
+   "detail": "Orteil bleu nuit côté extérieur, à l'avant du pied arrière (copie miroir).",
+   "mirror_x": true
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques en mètres, grille 0.1 m, caméra orthographique Front (Num1) avec la capture importée en fond pour contrôle visuel. Créer une collection `monster_26_rongeur_gris_creme` et les 7 matériaux de la palette (`mat_cream`, `mat_blue_grey`, `mat_paw_navy`, `mat_rose`, `mat_ear_pink`, `mat_black`, `mat_white`) avant tout objet.",
+  "Créer `body` (icosphère subdiv 1, mise à l'échelle 0.42×0.6×0.38, centre (0,0,0.36)). Appliquer l'échelle (Ctrl+A) et passer le shading en Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `chest` (icosphère 0.36×0.3×0.34 à y=-0.22) puis `neck` (icosphère 0.3×0.22×0.26 à y=-0.36, z=0.5) pour relier le corps à la tête, tous deux en crème.",
+  "Poser les volumes gris-bleu du dessus : `back_saddle` (icosphère 0.44×0.62×0.2, z=0.52) couvre le dos d'une épaule à l'autre, puis `rump` (icosphère 0.42×0.36×0.34 à y=0.16) forme la croupe.",
+  "Ajouter `shoulder` (icosphère 0.2×0.28×0.22 à x=+0.18, enfant de `chest`) puis sa copie miroir en x=-0.18 ; et `thigh` (icosphère 0.26×0.36×0.3 à x=+0.2, enfant de `rump`) avec sa copie miroir.",
+  "Créer la queue `tail` : cône 6 côtés de 0.16×0.16×0.4 centré en (0,0.38,0.5), rot [-60,0,0] pour pointer vers l'arrière-haut, couleur rose. Sa base doit être enfoncée dans `rump` d'au moins 0.05 m.",
+  "Construire la tête : `head` (icosphère 0.4×0.36×0.34 à (0,-0.52,0.66), enfant de `neck`), puis `head_cap` (icosphère gris-bleu 0.42×0.34×0.2 à z=0.8) pour la calotte qui couvre le dessus.",
+  "Ajouter le museau `muzzle` (boîte 0.22×0.22×0.18, taper 0.8, centre (0,-0.78,0.6)), puis le nez `nose` (octaèdre noir 0.08×0.05×0.06 à (0,-0.9,0.64)) et la ligne de bouche `mouth_line` (boîte noire 0.1×0.01×0.01 à y=-0.89).",
+  "Placer les yeux `eye` (boîte noire 0.07×0.03×0.09, rot [0,12,0], à x=0.12 et y=-0.65, miroir) et leur reflet blanc `eye_glint` (boîte émissive 0.025×0.01×0.03 collée en haut à l'intérieur de l'œil, miroir).",
+  "Créer les oreilles `ear` (icosphère subdiv 0, 0.18×0.1×0.18 à x=0.17, z=0.9, miroir) puis `ear_inner` (icosphère subdiv 0 rose pâle 0.1×0.04×0.1, enfant de `ear`, miroir) pour le disque intérieur.",
+  "Tracer les moustaches : `whisker_a` (boîte blanche fine 0.42×0.01×0.01, rot Z=+6°, à z=0.6), `whisker_b` (0.4 de long, rot Z=-2°, à z=0.56) et `whisker_c` (0.38 de long, rot Z=-12°, à z=0.52), toutes enfants de `muzzle` avec copie miroir.",
+  "Construire les pattes avant : `fl_leg` (boîte taper 0.85, 0.16×0.2×0.32 à x=0.2, y=-0.22, z=0.16, enfant de `chest`, miroir), puis `fl_paw` (boîte bleu nuit 0.2×0.3×0.12 à y=-0.36, z=0.06) qui dépasse vers l'avant.",
+  "Ajouter les orteils avant `fl_toe_1` (boîte 0.07×0.06×0.07 à x=0.13, y=-0.5) et `fl_toe_2` (même boîte à x=0.27), enfants de `fl_paw`, avec leur copie miroir ; ils doivent toucher z=0.",
+  "Construire les pattes arrière : `rl_leg` (boîte taper 0.85, 0.18×0.24×0.32 à x=0.2, y=0.2, enfant de `rump`, miroir) et `rl_paw` (boîte bleu nuit 0.22×0.3×0.12 à y=0.26, z=0.06, enfant de `rl_leg`).",
+  "Ajouter les orteils arrière `rl_toe_1` (x=0.13, y=0.12) et `rl_toe_2` (x=0.27, y=0.12), enfants de `rl_paw`, avec leur copie miroir. Vérifier que les 4 pieds touchent exactement z=0.",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la capture (superposer les vues), vérifier que toutes les pièces sont en shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments émissifs (reflet de l'œil, moustaches blanches) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "Les moustaches sont très fines (0.01 m) et ne doivent jamais dépasser 0.52 m de l'axe central ; elles ne sont pas parentées à la tête mais à `muzzle`.",
+  "Les pattes avant et arrière sont courtes : la hauteur de la patte visible sous le poitrail ne dépasse pas 0.3 m, le poitrail reste à 0.15 m du sol au minimum.",
+  "Les pieds bleu nuit touchent le sol : leur base est à z=0 exactement, et les orteils dépassent le pied vers l'avant de 0.03 m au maximum.",
+  "Les pièces se chevauchent volontairement (pas d'espace visible entre cou, tête, corps et croupe) ; aucune géométrie n'est détachée du parent sans raison.",
+  "Budget : ≤ 1200 triangles au total ; une icosphère = subdiv 1 maximum, les oreilles sont en subdiv 0.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Livrer le modèle avec origine au sol (0,0,0) et rotation/échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique, face caméra, tête légèrement relevée, moustaches tendues vers l'extérieur, queue rose relevée vers l'arrière.",
+  "idle": "Respiration : poitrail (`chest`) ±2 % en Z sur 1.4 s ; tête (`head`) qui oscille de ±3° en Z ; moustaches qui vibrent de ±4° en Z avec un décalage de 0.1 s entre haute et basse.",
+  "attack": "Le museau (`muzzle`) s'avance de 0.05 m vers -Y, le nez `nose` se relève de 10° ; la queue (`tail`) se dresse de 20° en 0.15 s et les moustaches se déploient d'un bloc."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : quelques particules roses autour de la queue lors de l'attaque."
+ ],
+ "checklist": [
+  "Vue Front : la tête est large, la calotte gris-bleu est centrée et les deux oreilles sont symétriques de part et d'autre.",
+  "Vue Front : le nez noir est centré en X=0 et les trois moustaches de chaque côté sont visibles et blanches.",
+  "Vue Profil : le museau est la partie la plus avancée (-Y) ; la queue rose est la plus reculée et la plus haute à l'arrière.",
+  "Vue Profil : le dos gris-bleu monte de la tête jusqu'à la croupe, les flancs crème sont visibles entre les épaules et les cuisses.",
+  "Vue Dessus : le corps est allongé, la tête est plus étroite que la croupe n'est large, et la queue dépasse à l'arrière.",
+  "Les 4 pieds touchent z=0 ; les orteils bleu nuit sont visibles et aucune pièce n'est sous le sol.",
+  "Palette identique à la capture (7 matériaux, dont 2 émissifs de faible surface).",
+  "Shading Flat, 0 modificateur, ≤ 1200 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour la queue, la rotation de -60° sur X doit être appliquée après la mise à l'échelle, sinon la pointe se retrouve à plat.",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz] pour les moustaches et les oreilles.",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle, et le dos gris-bleu doit rester net.",
+  "La calotte gris-bleu ne doit pas descendre sur les joues ni couvrir les yeux : elle s'arrête à la hauteur des yeux, sinon la tête devient entièrement bleue.",
+  "Les moustaches sont trop fines pour être vues de loin : ne pas les épaissir au-delà de 0.01 m, sinon elles donnent l'impression de barres."
+ ]
+}

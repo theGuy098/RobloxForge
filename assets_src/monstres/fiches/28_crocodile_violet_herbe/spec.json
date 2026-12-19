@@ -1,0 +1,1183 @@
+{
+ "id": "28",
+ "slug": "crocodile_violet_herbe",
+ "name": "Crocodile violet à herbe",
+ "reference_image": "refs/28.jpg",
+ "category": "quadrupede",
+ "summary": "Crocodile-tortue violet trapu et bas sur pattes courtes, gueule large à dents blanches visibles, yeux blancs lumineux. Crête dorsale de brins d'herbe : tufs orange dressés sur la tête et le cou, brins verts couchés vers l'arrière. Queue longue et aplatie à lamelles dorsales en dents de scie.",
+ "dimensions": {
+  "width": 1.4,
+  "depth": 3.6,
+  "height": 1.6
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Corps large et bas, tête élargie en trapèze avec gueule plate qui occupe environ 60 % de la largeur de la tête ; deux yeux blancs sous un bourrelet sombre ; tufs orange dressés au sommet de la tête, écartés symétriquement ; pattes avant courtes et écartées, pieds plats avec trois griffes blanches chacun.",
+  "side": "Corps bas (dos à environ 0,9 m du sol), tête avancée vers -Y, mâchoire inférieure pâle ouverte d'environ 12°, crête de brins verts qui descend du cou vers la queue, queue qui se relève légèrement à partir de la hanche et se termine en pointe.",
+  "back": "Déduit : dos violet à quatre plaques superposées, crête de brins verts et orange sur toute la ligne dorsale, queue large à trois ou quatre lamelles en dents de scie qui décroissent vers la pointe.",
+  "top": "Ovale aplati, plus large à l'arrière des épaules qu'au museau ; tête en trapèze avec museau fin à l'avant (-Y) ; crête d'herbe centrée ; queue visible comme une pointe aplatie vers +Y ; pattes arrière dépassant légèrement de chaque côté."
+ },
+ "palette": [
+  {
+   "id": "hide_purple",
+   "name": "Violet écaille",
+   "hex": "#6A3D8F",
+   "use": "Corps, tête, pattes avant et arrière",
+   "finish": "matte"
+  },
+  {
+   "id": "hide_dark",
+   "name": "Violet nuit",
+   "hex": "#3F2259",
+   "use": "Ombres, sourcils, pieds, queue, flancs",
+   "finish": "matte"
+  },
+  {
+   "id": "hide_light",
+   "name": "Violet clair",
+   "hex": "#8C5FB0",
+   "use": "Plaques dorsales, lamelles de la queue, épines",
+   "finish": "matte"
+  },
+  {
+   "id": "belly",
+   "name": "Ventre brun gris",
+   "hex": "#5A4B52",
+   "use": "Dessous du corps",
+   "finish": "matte"
+  },
+  {
+   "id": "jaw_pale",
+   "name": "Mâchoire rose pâle",
+   "hex": "#D8BCC4",
+   "use": "Mâchoire inférieure",
+   "finish": "matte"
+  },
+  {
+   "id": "mouth_red",
+   "name": "Intérieur gueule",
+   "hex": "#8E2A4A",
+   "use": "Plaque de gueule entre museau et mâchoire",
+   "finish": "matte"
+  },
+  {
+   "id": "tooth_white",
+   "name": "Blanc dent",
+   "hex": "#F4F1EA",
+   "use": "Dents et griffes",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_white",
+   "name": "Blanc œil lumineux",
+   "hex": "#F2F6FF",
+   "use": "Yeux",
+   "finish": "emissive"
+  },
+  {
+   "id": "pupil",
+   "name": "Pupille noire",
+   "hex": "#140C1C",
+   "use": "Pupilles",
+   "finish": "matte"
+  },
+  {
+   "id": "grass_green",
+   "name": "Herbe verte",
+   "hex": "#8DC43A",
+   "use": "Brins d'herbe couchés sur le dos",
+   "finish": "matte"
+  },
+  {
+   "id": "grass_orange",
+   "name": "Herbe orange",
+   "hex": "#E9A23B",
+   "use": "Tufs dressés sur la tête et le cou",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.2,
+    0.5
+   ],
+   "size": [
+    1.1,
+    1.2,
+    0.6
+   ],
+   "color": "hide_purple",
+   "detail": "Masse du tronc, icosphère facettée aplatie et allongée sur Y : racine de toute la hiérarchie. Dessus à environ 0,9 m.",
+   "subdiv": 1
+  },
+  {
+   "id": "belly",
+   "name": "Ventre",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.1,
+    0.24
+   ],
+   "size": [
+    0.8,
+    1.1,
+    0.22
+   ],
+   "color": "belly",
+   "detail": "Plaque brun gris qui dépasse sous le tronc de 5 cm ; le ventre reste visible en vue de face entre les pattes."
+  },
+  {
+   "id": "plate_d1",
+   "name": "Plaque dorsale 1",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.25,
+    0.95
+   ],
+   "size": [
+    0.55,
+    0.3,
+    0.1
+   ],
+   "color": "hide_light",
+   "detail": "Plaque fine posée sur le dos, légèrement inclinée vers l'arrière, premier élément de la carapace.",
+   "rot": [
+    -8,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "plate_d2",
+   "name": "Plaque dorsale 2",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.1,
+    0.98
+   ],
+   "size": [
+    0.6,
+    0.32,
+    0.1
+   ],
+   "color": "hide_light",
+   "detail": "Plaque la plus large du dos, au-dessus du centre du corps.",
+   "rot": [
+    -6,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "plate_d3",
+   "name": "Plaque dorsale 3",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.45,
+    0.94
+   ],
+   "size": [
+    0.56,
+    0.3,
+    0.1
+   ],
+   "color": "hide_light",
+   "detail": "Plaque qui recouvre l'arrière de la plaque 2 ; même inclinaison.",
+   "rot": [
+    -6,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "plate_d4",
+   "name": "Plaque dorsale 4",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.78,
+    0.85
+   ],
+   "size": [
+    0.46,
+    0.26,
+    0.1
+   ],
+   "color": "hide_light",
+   "detail": "Dernière plaque avant la hanche, plus petite et plus basse.",
+   "rot": [
+    -6,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tail_base",
+   "name": "Base de queue",
+   "group": "queue",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0,
+    1.25,
+    0.62
+   ],
+   "size": [
+    0.4,
+    0.3,
+    1.2
+   ],
+   "color": "hide_dark",
+   "detail": "Cône 6 côtés, base large dans la hanche, pointe vers +Y et relevée de 10° ; longueur de queue environ 1,2 m.",
+   "rot": [
+    -80,
+    0,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "tail_fin_1",
+   "name": "Lamelle de queue 1",
+   "group": "queue",
+   "parent": "tail_base",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    0.95,
+    0.84
+   ],
+   "size": [
+    0.08,
+    0.26,
+    0.28
+   ],
+   "color": "hide_light",
+   "detail": "Lamelle triangulaire dressée sur le dessus de la queue, la plus haute, près de la hanche."
+  },
+  {
+   "id": "tail_fin_2",
+   "name": "Lamelle de queue 2",
+   "group": "queue",
+   "parent": "tail_base",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.2,
+    0.86
+   ],
+   "size": [
+    0.07,
+    0.24,
+    0.24
+   ],
+   "color": "hide_light",
+   "detail": "Deuxième lamelle, 20 % plus basse que la première."
+  },
+  {
+   "id": "tail_fin_3",
+   "name": "Lamelle de queue 3",
+   "group": "queue",
+   "parent": "tail_base",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.45,
+    0.8
+   ],
+   "size": [
+    0.06,
+    0.2,
+    0.18
+   ],
+   "color": "hide_light",
+   "detail": "Troisième lamelle, réduite de moitié par rapport à la première."
+  },
+  {
+   "id": "tail_fin_4",
+   "name": "Lamelle de queue 4",
+   "group": "queue",
+   "parent": "tail_base",
+   "primitive": "triprism",
+   "pos": [
+    0,
+    1.65,
+    0.8
+   ],
+   "size": [
+    0.05,
+    0.16,
+    0.14
+   ],
+   "color": "hide_light",
+   "detail": "Dernière petite lamelle vers la pointe de la queue."
+  },
+  {
+   "id": "head_c",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.9,
+    0.6
+   ],
+   "size": [
+    0.9,
+    0.85,
+    0.5
+   ],
+   "color": "hide_purple",
+   "detail": "Tête large et plate, icosphère facettée ; sommet à 0,85 m, légèrement plus basse que le dos.",
+   "subdiv": 1
+  },
+  {
+   "id": "snout_c",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.45,
+    0.5
+   ],
+   "size": [
+    0.62,
+    0.6,
+    0.28
+   ],
+   "color": "hide_purple",
+   "detail": "Museau en tronc de pyramide, rétréci de 20 % vers l'avant (-Y) ; le bout du museau est à y = -1,75.",
+   "taper": 0.8
+  },
+  {
+   "id": "jaw_c",
+   "name": "Mâchoire inférieure",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.38,
+    0.3
+   ],
+   "size": [
+    0.56,
+    0.62,
+    0.1
+   ],
+   "color": "jaw_pale",
+   "detail": "Mâchoire basse pâle, basculée de 12° pour que l'avant descende : gueule entrouverte.",
+   "rot": [
+    12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mouth_c",
+   "name": "Plaque de gueule",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.3,
+    0.37
+   ],
+   "size": [
+    0.46,
+    0.46,
+    0.04
+   ],
+   "color": "mouth_red",
+   "detail": "Plaque rouge sombre entre le museau et la mâchoire, visible seulement par la fente de la gueule."
+  },
+  {
+   "id": "tooth_u1",
+   "name": "Dent haute 1",
+   "group": "dents",
+   "parent": "snout_c",
+   "primitive": "cone",
+   "pos": [
+    0.2,
+    -1.55,
+    0.36
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.14
+   ],
+   "color": "tooth_white",
+   "detail": "Dent blanche qui pend du museau, pointe vers le bas (rot x=180) ; copie miroir.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_u2",
+   "name": "Dent haute 2",
+   "group": "dents",
+   "parent": "snout_c",
+   "primitive": "cone",
+   "pos": [
+    0.36,
+    -1.32,
+    0.36
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.14
+   ],
+   "color": "tooth_white",
+   "detail": "Deuxième dent haute, plus en arrière, même orientation.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_u3",
+   "name": "Dent haute 3",
+   "group": "dents",
+   "parent": "head_c",
+   "primitive": "cone",
+   "pos": [
+    0.46,
+    -1.08,
+    0.38
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "color": "tooth_white",
+   "detail": "Plus petite dent du fond de gueule, pointe vers le bas.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_l1",
+   "name": "Dent basse 1",
+   "group": "dents",
+   "parent": "jaw_c",
+   "primitive": "cone",
+   "pos": [
+    0.2,
+    -1.5,
+    0.28
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.13
+   ],
+   "color": "tooth_white",
+   "detail": "Dent blanche qui monte de la mâchoire, pointe vers le haut ; elle s'intercale avec les dents hautes.",
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_l2",
+   "name": "Dent basse 2",
+   "group": "dents",
+   "parent": "jaw_c",
+   "primitive": "cone",
+   "pos": [
+    0.34,
+    -1.24,
+    0.3
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "color": "tooth_white",
+   "detail": "Deuxième dent basse, vers le fond de la gueule.",
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_front",
+   "name": "Dent centrale",
+   "group": "dents",
+   "parent": "snout_c",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -1.7,
+    0.34
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.14
+   ],
+   "color": "tooth_white",
+   "detail": "Dent centrale du bout du museau, pointe vers le bas, non miroitée.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "brow_ridge",
+   "name": "Bourrelet sourcilier",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -1.0,
+    0.98
+   ],
+   "size": [
+    0.3,
+    0.42,
+    0.1
+   ],
+   "color": "hide_dark",
+   "detail": "Bourrelet sombre au-dessus de l'œil, donne l'expression renfrognée ; copie miroir.",
+   "rot": [
+    0,
+    0,
+    -10
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "eye_w",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -1.05,
+    0.86
+   ],
+   "size": [
+    0.16,
+    0.12,
+    0.1
+   ],
+   "color": "eye_white",
+   "detail": "Œil blanc lumineux posé sur le haut de la tête, sous le bourrelet ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "pupil",
+   "name": "Pupille",
+   "group": "tete",
+   "parent": "eye_w",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -1.12,
+    0.86
+   ],
+   "size": [
+    0.06,
+    0.04,
+    0.09
+   ],
+   "color": "pupil",
+   "detail": "Petite pupille noire collée sur l'avant de l'œil ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "cheek_spike",
+   "name": "Épine de joue",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "cone",
+   "pos": [
+    0.48,
+    -0.95,
+    0.45
+   ],
+   "size": [
+    0.08,
+    0.08,
+    0.2
+   ],
+   "color": "hide_light",
+   "detail": "Petite pointe latérale sur la joue, dirigée vers l'extérieur (+X) ; copie miroir.",
+   "rot": [
+    0,
+    80,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "grass_o1",
+   "name": "Tuf orange 1",
+   "group": "herbe",
+   "parent": "head_c",
+   "primitive": "cone",
+   "pos": [
+    0.12,
+    -0.8,
+    1.05
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.5
+   ],
+   "color": "grass_orange",
+   "detail": "Brin orange dressé sur le sommet de la tête, légèrement incliné vers l'avant ; copie miroir.",
+   "rot": [
+    10,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "grass_o2",
+   "name": "Tuf orange 2",
+   "group": "herbe",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0.2,
+    -0.2,
+    0.95
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.42
+   ],
+   "color": "grass_orange",
+   "detail": "Brin orange sur le cou, dressé et incliné vers l'arrière ; copie miroir.",
+   "rot": [
+    -10,
+    0,
+    8
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "grass_o3",
+   "name": "Tuf orange 3",
+   "group": "herbe",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0,
+    0.05,
+    1.2
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.55
+   ],
+   "color": "grass_orange",
+   "detail": "Brin orange central le plus haut du dos, au-dessus de la plaque 2.",
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "grass_o4",
+   "name": "Tuf orange 4",
+   "group": "herbe",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0.28,
+    0.5,
+    1.0
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.46
+   ],
+   "color": "grass_orange",
+   "detail": "Brin orange vers le milieu du dos, incliné vers l'arrière ; copie miroir.",
+   "rot": [
+    -18,
+    0,
+    -10
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "grass_g1",
+   "name": "Brin vert 1",
+   "group": "herbe",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0.3,
+    0.4,
+    1.02
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.6
+   ],
+   "color": "grass_green",
+   "detail": "Long brin vert couché vers l'arrière, qui part du dos et pointe vers +Y ; copie miroir.",
+   "rot": [
+    -55,
+    0,
+    18
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "grass_g2",
+   "name": "Brin vert 2",
+   "group": "herbe",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0.22,
+    0.8,
+    0.92
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.55
+   ],
+   "color": "grass_green",
+   "detail": "Brin vert plus bas, près de la hanche, couché à -60° ; copie miroir.",
+   "rot": [
+    -60,
+    0,
+    15
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "grass_g3",
+   "name": "Brin vert 3",
+   "group": "herbe",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0,
+    0.65,
+    1.12
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.5
+   ],
+   "color": "grass_green",
+   "detail": "Brin vert central, couché sur la ligne dorsale.",
+   "rot": [
+    -50,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "grass_g4",
+   "name": "Brin vert 4",
+   "group": "herbe",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -0.35,
+    1.2
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.44
+   ],
+   "color": "grass_green",
+   "detail": "Brin vert court au-dessus du cou, presque droit, à la jonction avec la tête.",
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "flank_spike",
+   "name": "Pointe de flanc",
+   "group": "pelage",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0.42,
+    0.05,
+    0.82
+   ],
+   "size": [
+    0.08,
+    0.08,
+    0.2
+   ],
+   "color": "hide_dark",
+   "detail": "Pointe courte sur le flanc, dirigée vers l'extérieur (+X) ; copie miroir.",
+   "rot": [
+    0,
+    80,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "fl_leg",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.42,
+    -0.5,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.34,
+    0.5
+   ],
+   "color": "hide_purple",
+   "detail": "Patte courte et trapue, légèrement conique (haut 15 % plus étroit), descend du corps au sol ; copie miroir.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "fl_foot",
+   "name": "Pied avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.42,
+    -0.62,
+    0.07
+   ],
+   "size": [
+    0.36,
+    0.5,
+    0.14
+   ],
+   "color": "hide_dark",
+   "detail": "Pied plat qui dépasse de 15 cm vers l'avant (-Y) ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "fl_claw_o",
+   "name": "Griffe avant externe",
+   "group": "pattes",
+   "parent": "fl_foot",
+   "primitive": "cone",
+   "pos": [
+    0.58,
+    -0.9,
+    0.07
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.16
+   ],
+   "color": "tooth_white",
+   "detail": "Griffe blanche côté extérieur, pointe vers -Y (rot x=90) ; copie miroir.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "fl_claw_m",
+   "name": "Griffe avant centrale",
+   "group": "pattes",
+   "parent": "fl_foot",
+   "primitive": "cone",
+   "pos": [
+    0.42,
+    -0.9,
+    0.07
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.18
+   ],
+   "color": "tooth_white",
+   "detail": "Griffe centrale, la plus longue des trois (0,18 m contre 0,16 et 0,14).",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "fl_claw_i",
+   "name": "Griffe avant interne",
+   "group": "pattes",
+   "parent": "fl_foot",
+   "primitive": "cone",
+   "pos": [
+    0.26,
+    -0.86,
+    0.07
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.14
+   ],
+   "color": "tooth_white",
+   "detail": "Griffe côté intérieur, la plus courte ; copie miroir.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "rl_leg",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.44,
+    0.45,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "color": "hide_purple",
+   "detail": "Patte arrière un peu plus large que l'avant, conique (haut 15 % plus étroit) ; copie miroir.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "rl_foot",
+   "name": "Pied arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.44,
+    0.36,
+    0.07
+   ],
+   "size": [
+    0.36,
+    0.44,
+    0.14
+   ],
+   "color": "hide_dark",
+   "detail": "Pied arrière plat, dépasse légèrement de l'arrière du corps ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_claw_o",
+   "name": "Griffe arrière externe",
+   "group": "pattes",
+   "parent": "rl_foot",
+   "primitive": "cone",
+   "pos": [
+    0.58,
+    0.64,
+    0.07
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.14
+   ],
+   "color": "tooth_white",
+   "detail": "Griffe blanche vers l'arrière (rot x=-90, pointe vers +Y) ; copie miroir.",
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "rl_claw_m",
+   "name": "Griffe arrière centrale",
+   "group": "pattes",
+   "parent": "rl_foot",
+   "primitive": "cone",
+   "pos": [
+    0.44,
+    0.66,
+    0.07
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.16
+   ],
+   "color": "tooth_white",
+   "detail": "Griffe arrière centrale, la plus longue ; copie miroir.",
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "rl_claw_i",
+   "name": "Griffe arrière interne",
+   "group": "pattes",
+   "parent": "rl_foot",
+   "primitive": "cone",
+   "pos": [
+    0.3,
+    0.64,
+    0.07
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.14
+   ],
+   "color": "tooth_white",
+   "detail": "Griffe arrière côté intérieur ; copie miroir.",
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1). Créer une collection `monster_28_crocodile_violet_herbe`. Importer `reference.jpg` en fond (Front) uniquement pour le contrôle visuel. Créer les 11 matériaux de la palette (`hide_purple`, `hide_dark`, `hide_light`, `belly`, `jaw_pale`, `mouth_red`, `tooth_white`, `eye_white`, `pupil`, `grass_green`, `grass_orange`) avant tout objet ; `eye_white` en Emission strength 2.0.",
+  "Créer `body_core` (icosphère subdiv 1, échelle 0.95×1.2×0.7, centre (0,0.2,0.55)). Appliquer l'échelle (Ctrl+A) et mettre le shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `belly` (boîte 0.8×1.1×0.22 au centre (0,0.1,0.24), couleur `belly`) puis les quatre plaques dorsales `plate_d1`, `plate_d2`, `plate_d3`, `plate_d4` (boîtes fines `hide_light`, inclinées de -6° à -8° sur X), de l'avant vers l'arrière, en les chevauchant légèrement.",
+  "Construire la queue : `tail_base` (cône 6 côtés, rot [-80,0,0], pointe vers +Y, base dans la hanche) puis les quatre lamelles `tail_fin_1`, `tail_fin_2`, `tail_fin_3`, `tail_fin_4` (prismes triangulaires `hide_light`, de plus en plus petites vers la pointe), toutes parentées à `tail_base`.",
+  "Construire la tête : `head_c` (icosphère subdiv 1, 0.9×0.85×0.5 à (0,-0.9,0.6)), puis `snout_c` (boîte taper 0.8 vers -Y, bout du museau à y=-1.75). Vérifier que le museau et la tête se recouvrent sans trou visible.",
+  "Mâchoire et gueule : `jaw_c` (boîte pâle `jaw_pale` basculée de 12° sur X pour que l'avant descende) et `mouth_c` (plaque `mouth_red` de 0.04 m d'épaisseur, entre museau et mâchoire, visible uniquement par la fente).",
+  "Dents hautes : `tooth_u1` et `tooth_u2` (cônes 4 côtés blancs, rot [180,0,0], pointe vers le bas, copies miroir sur `snout_c`), `tooth_u3` (plus petite, sur `head_c`) puis `tooth_front` (dent centrale du bout du museau, sans miroir).",
+  "Dents basses : `tooth_l1` et `tooth_l2` (cônes 4 côtés blancs, pointe vers le haut, copies miroir sur `jaw_c`). Elles doivent se placer entre les dents hautes sans les traverser : vérifier en vue de face que les deux rangées alternent.",
+  "Yeux et sourcils : `eye_w` (boîte émissive `eye_white` 0.16×0.12×0.1 à (0.3,-1.05,0.86)), `pupil` (petite boîte `pupil` parentée à `eye_w`, collée à l'avant), puis `brow_ridge` (bourrelet `hide_dark` incliné de -10° sur Z), chacun avec sa copie miroir.",
+  "Épines de joue : `cheek_spike` (cône 4 côtés `hide_light`, rot [0,80,0], dirigé vers +X, copie miroir sur `head_c`).",
+  "Tufs orange de la tête et du cou : `grass_o1` (sur le sommet de `head_c`, incliné de 10° vers l'avant), `grass_o2` (sur le cou, rot [-10,0,8], miroir), `grass_o3` (brin central le plus haut au-dessus de `plate_d2`), `grass_o4` (rot [-18,0,-10], miroir, milieu du dos).",
+  "Brins verts couchés : `grass_g1` (rot [-55,0,18], miroir), `grass_g2` (rot [-60,0,15], miroir, près de la hanche), `grass_g3` (rot [-50,0,0], ligne dorsale), `grass_g4` (rot [-20,0,0], court, à la jonction tête-cou). Tous `grass_green` et parentés à `body_core`.",
+  "Pointes de flanc : `flank_spike` (cône 4 côtés `hide_dark`, rot [0,80,0], posé sur le flanc à x=+0.42, copie miroir sur `body_core`).",
+  "Pattes avant : `fl_leg` (boîte taper 0.85 à (0.42,-0.5,0.25), côté +X puis copie miroir), `fl_foot` (boîte plate qui dépasse de 15 cm vers -Y, parentée à `fl_leg`). Vérifier que les pieds touchent exactement z=0.",
+  "Griffes avant : `fl_claw_o`, `fl_claw_m` et `fl_claw_i` (cônes 4 côtés blancs rot [90,0,0], pointe vers -Y, parentés à `fl_foot`). `fl_claw_m` (0.18) est plus longue que `fl_claw_o` (0.16) et `fl_claw_i` (0.14).",
+  "Pattes arrière : `rl_leg` (boîte taper 0.85 à (0.44,0.45,0.25), miroir), `rl_foot` (boîte plate parentée à `rl_leg`, dépasse légèrement de l'arrière), puis les griffes `rl_claw_o`, `rl_claw_m`, `rl_claw_i` (cônes blancs rot [-90,0,0], pointe vers +Y, parentées à `rl_foot`).",
+  "Contrôle d'ensemble : comparer Front, Profil gauche, Dessus et Dos à la fiche (superposer les vues). Vérifier que tout est en shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : pas de sculpture, pas de détail supplémentaire.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "L'élément émissif (yeux `eye_w`) utilise Emission strength 2.0, pas de lumière de scène.",
+  "Les deux pattes avant sont à 0.84 m d'écart entre leurs centres (x=±0.42) ; les pattes arrière à x=±0.44 : la largeur totale hors griffes reste d'environ 1.4 m.",
+  "La crête d'herbe orange (`grass_o1` à `grass_o4`) dépasse la ligne du dos d'au moins 0.4 m ; les brins verts (`grass_g1` à `grass_g4`) sont couchés vers +Y, jamais dressés plus haut que le sommet de la tête.",
+  "La queue reste dans le plan médian (x=0) pour `tail_base` ; seules ses lamelles restent centrées. Les lamelles décroissent de 0.26 m à 0.16 m de haut.",
+  "Les dents ne dépassent pas de la gueule de plus de 0.14 m ; les griffes ne dépassent pas de la patte de plus de 0.18 m.",
+  "Budget : ≤ 1500 triangles au total ; une icosphère = subdiv 1 maximum (`body_core`, `head_c` seulement).",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Livrer le modèle avec origine au sol (0,0,0) et rotation/échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique : crocodile posé sur ses quatre pattes, gueule entrouverte, tête basse vers -Y, queue détendue relevée à 10°.",
+  "idle": "Respiration : `body_core` ±2 % en Z sur 1.6 s ; `grass_g1` à `grass_g4` oscillent de ±5° sur X en décalé de 0.2 s ; la queue (`tail_base`) bouge de ±3° sur Z.",
+  "attack": "`jaw_c` s'ouvre à +25° en 0.15 s, tête (`head_c`) avancée de 0.3 m vers -Y, `eye_w` pulse (émission 2 → 5), `grass_o1` à `grass_o4` se redressent de 15°."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : une poussière brune au contact des pieds à chaque pas."
+ ],
+ "checklist": [
+  "Vue Front : tête large et plate, deux yeux blancs sous les bourrelets, tufs orange dressés symétriques au sommet de la tête.",
+  "Vue Front : quatre pieds touchent z=0 ; les griffes blanches sont visibles sous les pieds.",
+  "Vue Profil : tête avancée vers -Y, mâchoire pâle entrouverte, queue qui part à l'arrière et se relève légèrement.",
+  "Vue Profil : crête verte couchée vers l'arrière, de l'arrière de la tête jusqu'à la hanche.",
+  "Vue Dessus : museau en pointe, plaques dorsales alignées sur l'axe X=0, queue centrée.",
+  "Vue Dessus : les pattes arrière dépassent légèrement du corps de chaque côté.",
+  "Palette identique à la fiche (11 matériaux, 1 émissif).",
+  "Shading Flat, 0 modificateur, ≤ 1500 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour pointer un cône vers -Y utiliser rot [90,0,0], pas un échange X/Z.",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Les tufs orange (`grass_o*`) sont dressés et les brins verts (`grass_g*`) sont couchés : ne pas inverser les rotations X, sinon la crête part vers l'avant.",
+  "Dents hautes et basses : elles doivent alterner. Si `tooth_l1` est placée à la même position que `tooth_u1`, la gueule paraît bourrée de dents."
+ ]
+}

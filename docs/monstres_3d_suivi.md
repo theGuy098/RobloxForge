@@ -1,0 +1,66 @@
+# Suivi de la modélisation 3D des monstres (fiches -> Blender fidèle à la capture)
+
+Fichier de reprise : à lire en premier après une pause (limite d'usage, conteneur récupéré).
+
+## Procédure
+- Skill : `.claude/skills/monstres-blender/SKILL.md` (à suivre exactement).
+- Lanceur Blender : `tools/blender/blender` (installation : `sh tools/blender/setup.sh`).
+- Fiches (lecture seule) : `assets_src/monstres/fiches/NN_slug/` (reference.jpg, spec.json, fiche.md).
+- Livrables par monstre : `assets_src/monstres/NN_slug/` (script .py, .blend, capture.png, _compare.png, 4 vues).
+- Agents : sous-agents Opus, un par monstre ; je relis chaque résultat et je renvoie l'agent si le rendu n'est pas sensiblement similaire à la capture.
+- Concurrence limitée à 3 agents à la fois, pour ménager la limite d'usage de l'abonnement.
+
+## Reprise après une limite d'usage (5 h)
+1. Lire ce fichier et `ListAgents`.
+2. Un agent arrêté par `rate_limit` se reprend avec `SendMessage` (même identifiant) : il continue son travail.
+3. Relancer les monstres « en cours » dont l'agent a disparu ; ne jamais en lancer plus de 3 en parallèle.
+4. Relire les résultats terminés (capture vs rendu) avant de les marquer « validé ».
+5. Réarmer la tâche planifiée suivante (reset + 1 min) à partir de `resetsAt` des événements `rate_limit_event`.
+
+## Étapes suivantes (après les 38 rendus)
+- Intégrer chaque monstre dans le jeu : niveau, zone d'apparition, compétences avec animations.
+- Refaire la modélisation 3D des monstres déjà présents dans le jeu, avec le même skill.
+
+## État
+Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
+
+| # | Dossier | Nom | Catégorie | Statut | Notes |
+|---|---|---|---|---|---|
+| 01 | `01_cerbere_couronne` | Cerbère à trois têtes couronnées | quadrupede | à faire | essai Sonnet non retenu (proportions) |
+| 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | à retravailler | 1re passe Opus faite (golem_02.blend) : écarts connus (gantelet noir, jambes, lueur de l'œil, couleurs) |
+| 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | à faire |  |
+| 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | à faire |  |
+| 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | à faire |  |
+| 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | à faire |  |
+| 07 | `07_dino_champignon` | Dinosaure champignon | quadrupede | à faire |  |
+| 08 | `08_dragon_lune_orange` | Dragon lune et soleil | volant | à faire |  |
+| 09 | `09_mage_horloge` | Mage horloge flottant | flottant | à faire |  |
+| 10 | `10_elephant_cirque` | Éléphant de cirque | quadrupede | à faire |  |
+| 11 | `11_fee_etoile_violette` | Fée étoile violette | flottant | à faire |  |
+| 12 | `12_fleur_carnivore` | Fleur carnivore | plante | à faire |  |
+| 13 | `13_baleine_harpe` | Baleine harpe | volant | à faire |  |
+| 14 | `14_kitsune_trois_queues` | Kitsune à trois queues | quadrupede | à faire |  |
+| 15 | `15_orque_dino_magma` | Orque-dino magma | quadrupede | à faire |  |
+| 16 | `16_smilodon_rose` | Smilodon rose | quadrupede | à faire |  |
+| 17 | `17_chauve_souris_geode` | Bête géode améthyste | volant | à faire |  |
+| 18 | `18_loup_cristal_violet` | Loup cristal violet | quadrupede | à faire |  |
+| 19 | `19_baleine_navire_squelette` | Baleine-navire squelette | flottant | à faire |  |
+| 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | à faire |  |
+| 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | à faire |  |
+| 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | à faire |  |
+| 23 | `23_requin_violet_planete` | Requin violet à planète | volant | à faire |  |
+| 24 | `24_loup_etoile_bleu` | Loup étoile bleu | quadrupede | à faire |  |
+| 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | à faire |  |
+| 26 | `26_rongeur_gris_creme` | Rongeur gris-crème | quadrupede | à faire |  |
+| 27 | `27_dragon_sakura_blanc` | Dragon sakura blanc | bipede | à faire |  |
+| 28 | `28_crocodile_violet_herbe` | Crocodile violet à herbe | quadrupede | à faire |  |
+| 29 | `29_dino_noir_croissants` | Dino noir à croissants rouges | bipede | à faire |  |
+| 30 | `30_dragonnet_rouge_ailes_beige` | Dragonnet rouge ailes beige | volant | à faire |  |
+| 31 | `31_corbeau_turquoise` | Corbeau turquoise | bipede | à faire |  |
+| 32 | `32_ours_polaire_lune` | Ours polaire croissant de lune | quadrupede | à faire |  |
+| 33 | `33_phenix_eventails` | Phénix éventails | volant | à faire |  |
+| 34 | `34_golem_livre_rose` | Golem livre rose | bipede | à faire |  |
+| 35 | `35_taupe_geode_violette` | Sanglier-taupe aux oreilles géode | quadrupede | à faire |  |
+| 36 | `36_pegase_mecanique` | Pégase mécanique | volant | à faire |  |
+| 37 | `37_golem_pierre_bleu` | Golem de pierre bleu | bipede | à faire |  |
+| 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | à faire |  |

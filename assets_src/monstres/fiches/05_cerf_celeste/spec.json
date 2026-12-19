@@ -1,0 +1,895 @@
+{
+ "id": "05",
+ "slug": "cerf_celeste",
+ "name": "Cerf céleste",
+ "reference_image": "refs/05.jpg",
+ "category": "quadrupede",
+ "summary": "Cerf quadrupède violet et blanc, corps trapu à crinière lavande, tête blanche au masque violet, bois dorés en anneau horizontal au-dessus de la tête, planète violette à anneau en sommet, sabots cyan lumineux, constellation dorée sur le flanc et longue queue flottante.",
+ "dimensions": {
+  "width": 1.4,
+  "depth": 3.0,
+  "height": 2.6
+ },
+ "poly_budget": 1800,
+ "silhouette": {
+  "front": "Tête blanche étroite portée haut, oreilles violettes dressées vers l'extérieur, large anneau doré horizontal au-dessus de la tête (bois en arc) avec la planète violette au centre ; poitrail blanc-lavande, pattes avant fines et violet sombre qui finissent en sabots cyan.",
+  "side": "Corps horizontal allongé, dos bombé par la crinière lavande qui monte à l'épaule, croupe sombre plus basse, longue queue qui se relève en flamme vers l'arrière ; tête avancée vers -Y, museau fin incliné vers le bas ; quatre pattes fines, sabots cyan à la base.",
+  "back": "Croupe violet très sombre, crinière lavande en S sur les épaules, queue en flamme qui remonte d'un côté ; l'anneau doré et la planète se lisent au-dessus de la tête, les oreilles violettes dépassent de chaque côté. Dos et dessous déduits de la capture (non visibles).",
+  "top": "Corps en ellipse allongée ; tête étroite en pointe vers -Y, anneau doré circulaire de 1.5 m de diamètre centré sur la tête, planète au centre de l'anneau, queue en flamme qui sort latéralement sur +X. Vue de dessus déduite."
+ },
+ "palette": [
+  {
+   "id": "fur_dark",
+   "name": "Violet nuit",
+   "hex": "#3A2764",
+   "use": "Corps arrière, croupe, pattes arrière, bas des pattes avant",
+   "finish": "matte"
+  },
+  {
+   "id": "fur_purple",
+   "name": "Lavande violette",
+   "hex": "#7B55B8",
+   "use": "Crinière, oreilles, queue, pattes avant hautes, masque",
+   "finish": "matte"
+  },
+  {
+   "id": "fur_light",
+   "name": "Blanc lavande",
+   "hex": "#E9E1F6",
+   "use": "Poitrail, cou, tête",
+   "finish": "matte"
+  },
+  {
+   "id": "gold",
+   "name": "Or des bois",
+   "hex": "#E9B23C",
+   "use": "Bois en anneau, prongs, petite boule dorée",
+   "finish": "metal"
+  },
+  {
+   "id": "planet_purple",
+   "name": "Planète violette",
+   "hex": "#8A5BD0",
+   "use": "Sphère de la planète au sommet",
+   "finish": "glossy"
+  },
+  {
+   "id": "planet_ring",
+   "name": "Anneau lilas",
+   "hex": "#CDB8F5",
+   "use": "Anneau autour de la planète",
+   "finish": "glossy"
+  },
+  {
+   "id": "hoof_cyan",
+   "name": "Cyan sabot",
+   "hex": "#8FEFF7",
+   "use": "Sabots et bas de pattes",
+   "finish": "emissive"
+  },
+  {
+   "id": "orb_cyan",
+   "name": "Orbe cyan",
+   "hex": "#66E0F2",
+   "use": "Petite orbe au bout du bois droit",
+   "finish": "emissive"
+  },
+  {
+   "id": "constel_gold",
+   "name": "Étoile dorée",
+   "hex": "#FFE07A",
+   "use": "Étoiles et traits de constellation sur le flanc",
+   "finish": "emissive"
+  },
+  {
+   "id": "eye_dark",
+   "name": "Trait d'œil",
+   "hex": "#2A1E45",
+   "use": "Yeux mi-clos",
+   "finish": "matte"
+  },
+  {
+   "id": "nose_dark",
+   "name": "Truffe sombre",
+   "hex": "#1E1430",
+   "use": "Truffe",
+   "finish": "matte"
+  },
+  {
+   "id": "sparkle_white",
+   "name": "Éclat blanc",
+   "hex": "#FFFFFF",
+   "use": "Étincelle blanche à côté de la patte arrière",
+   "finish": "emissive"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    0.95
+   ],
+   "size": [
+    0.8,
+    1.5,
+    0.8
+   ],
+   "color": "fur_dark",
+   "detail": "Masse centrale allongée en Y, icosphère facettée ; racine de toute la hiérarchie. Centre à 0.95 m, base vers z≈0.55.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.6,
+    0.95
+   ],
+   "size": [
+    0.8,
+    0.65,
+    0.8
+   ],
+   "color": "fur_light",
+   "detail": "Poitrail blanc-lavande qui avance vers -Y, porte le cou et les pattes avant.",
+   "subdiv": 1
+  },
+  {
+   "id": "mane_back",
+   "name": "Crinière d'épaule",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.15,
+    1.22
+   ],
+   "size": [
+    0.9,
+    0.7,
+    0.55
+   ],
+   "color": "fur_purple",
+   "detail": "Grosse masse lavande posée sur le dos des épaules : c'est la crinière qui fait la bosse de la silhouette.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Croupe",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.65,
+    0.95
+   ],
+   "size": [
+    0.85,
+    0.6,
+    0.7
+   ],
+   "color": "fur_dark",
+   "detail": "Croupe violet nuit, plus basse que l'épaule, sert d'attache aux pattes arrière.",
+   "subdiv": 1
+  },
+  {
+   "id": "tail_flow_1",
+   "name": "Queue en flamme 1",
+   "group": "queue",
+   "parent": "rump",
+   "primitive": "triprism",
+   "pos": [
+    0.1,
+    0.95,
+    1.25
+   ],
+   "size": [
+    0.22,
+    0.6,
+    0.3
+   ],
+   "color": "fur_purple",
+   "detail": "Premier pan de la queue, prisme triangulaire qui part de la croupe et s'élève vers l'arrière.",
+   "rot": [
+    -50,
+    0,
+    -20
+   ]
+  },
+  {
+   "id": "tail_flow_2",
+   "name": "Queue en flamme 2",
+   "group": "queue",
+   "parent": "tail_flow_1",
+   "primitive": "triprism",
+   "pos": [
+    0.35,
+    1.25,
+    1.45
+   ],
+   "size": [
+    0.18,
+    0.5,
+    0.25
+   ],
+   "color": "fur_purple",
+   "detail": "Second pan, plus petit, qui se courbe vers le côté droit en pointe (déduit pour la partie arrière).",
+   "rot": [
+    -70,
+    0,
+    -35
+   ]
+  },
+  {
+   "id": "crest_1",
+   "name": "Épine de crinière 1",
+   "group": "crinière",
+   "parent": "mane_back",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -0.25,
+    1.55
+   ],
+   "size": [
+    0.24,
+    0.26,
+    0.42
+   ],
+   "color": "fur_purple",
+   "detail": "Pointe de fourrure dressée sur le dos des épaules, pointe vers le haut et l'arrière.",
+   "rot": [
+    -15,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "crest_2",
+   "name": "Épine de crinière 2",
+   "group": "crinière",
+   "parent": "mane_back",
+   "primitive": "cone",
+   "pos": [
+    0.15,
+    0.1,
+    1.5
+   ],
+   "size": [
+    0.2,
+    0.22,
+    0.34
+   ],
+   "color": "fur_purple",
+   "detail": "Seconde pointe, plus petite, décalée vers la croupe.",
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "tete",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.95,
+    1.5
+   ],
+   "size": [
+    0.6,
+    0.55,
+    0.7
+   ],
+   "color": "fur_light",
+   "detail": "Cou blanc-lavande incliné ; relie le poitrail à la tête portée haut.",
+   "subdiv": 1
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -1.25,
+    1.72
+   ],
+   "size": [
+    0.5,
+    0.62,
+    0.46
+   ],
+   "color": "fur_light",
+   "detail": "Tête blanche allongée, facettée, plus haute que le cou ; ancre de l'anneau doré.",
+   "subdiv": 1
+  },
+  {
+   "id": "muzzle",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.6,
+    1.62
+   ],
+   "size": [
+    0.22,
+    0.4,
+    0.22
+   ],
+   "color": "fur_light",
+   "detail": "Museau fin en tronc de pyramide, pointe vers -Y, légèrement incliné vers le bas.",
+   "rot": [
+    10,
+    0,
+    0
+   ],
+   "taper": 0.8
+  },
+  {
+   "id": "nose",
+   "name": "Truffe",
+   "group": "tete",
+   "parent": "muzzle",
+   "primitive": "octa",
+   "pos": [
+    0,
+    -1.82,
+    1.62
+   ],
+   "size": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "color": "nose_dark",
+   "detail": "Petite truffe sombre au bout du museau."
+  },
+  {
+   "id": "face_mask",
+   "name": "Masque violet",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.13,
+    -1.38,
+    1.8
+   ],
+   "size": [
+    0.18,
+    0.22,
+    0.1
+   ],
+   "color": "fur_purple",
+   "detail": "Plaque violette qui couvre le haut de la joue et l'arcade, de chaque côté.",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "eye",
+   "name": "Œil mi-clos",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.14,
+    -1.5,
+    1.8
+   ],
+   "size": [
+    0.12,
+    0.04,
+    0.04
+   ],
+   "color": "eye_dark",
+   "detail": "Œil fermé en trait fin, légèrement incliné vers le bas à l'intérieur (miroir à gauche).",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "ear",
+   "name": "Oreille",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "triprism",
+   "pos": [
+    0.18,
+    -1.2,
+    2.02
+   ],
+   "size": [
+    0.16,
+    0.12,
+    0.32
+   ],
+   "color": "fur_purple",
+   "detail": "Oreille violette en pointe, dressée et tournée vers l'extérieur (miroir à gauche).",
+   "rot": [
+    -25,
+    0,
+    12
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "antler_halo",
+   "name": "Anneau des bois",
+   "group": "bois",
+   "parent": "head",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -0.9,
+    2.1
+   ],
+   "size": [
+    1.1,
+    1.0,
+    0.1
+   ],
+   "color": "gold",
+   "detail": "Arc doré horizontal de 1.5 m de diamètre qui entoure la tête par-dessus, ring_ratio 0.1 pour un fil fin.",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "sides": 12,
+   "ring_ratio": 0.1
+  },
+  {
+   "id": "antler_prong_f",
+   "name": "Dard de bois avant",
+   "group": "bois",
+   "parent": "antler_halo",
+   "primitive": "cone",
+   "pos": [
+    0.45,
+    -1.05,
+    2.25
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.45
+   ],
+   "color": "gold",
+   "detail": "Dard doré sorti de l'anneau vers l'avant, incliné vers l'extérieur (miroir à gauche).",
+   "rot": [
+    0,
+    35,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "antler_prong_b",
+   "name": "Dard de bois arrière",
+   "group": "bois",
+   "parent": "antler_halo",
+   "primitive": "cone",
+   "pos": [
+    0.38,
+    -0.5,
+    2.2
+   ],
+   "size": [
+    0.11,
+    0.11,
+    0.4
+   ],
+   "color": "gold",
+   "detail": "Dard doré arrière, plus court, qui pointe vers l'extérieur et un peu vers l'arrière (miroir à gauche).",
+   "rot": [
+    -20,
+    30,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "planet_core",
+   "name": "Planète",
+   "group": "planète",
+   "parent": "antler_halo",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.9,
+    2.45
+   ],
+   "size": [
+    0.36,
+    0.36,
+    0.36
+   ],
+   "color": "planet_purple",
+   "detail": "Sphère violette au sommet, au centre exact de l'anneau doré.",
+   "subdiv": 1
+  },
+  {
+   "id": "planet_ring",
+   "name": "Anneau de la planète",
+   "group": "planète",
+   "parent": "planet_core",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -0.9,
+    2.45
+   ],
+   "size": [
+    0.55,
+    0.55,
+    0.08
+   ],
+   "color": "planet_ring",
+   "detail": "Anneau lilas incliné autour de la planète, ring_ratio 0.2, rotation X de 70° pour le voir en biais.",
+   "rot": [
+    70,
+    0,
+    0
+   ],
+   "sides": 12,
+   "ring_ratio": 0.2
+  },
+  {
+   "id": "orb_cyan",
+   "name": "Orbe cyan",
+   "group": "planète",
+   "parent": "antler_halo",
+   "primitive": "ico",
+   "pos": [
+    0.5,
+    -0.6,
+    2.25
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "color": "orb_cyan",
+   "detail": "Petite orbe cyan émissive posée sur le bord droit de l'anneau, à mi-chemin du dard arrière.",
+   "subdiv": 0
+  },
+  {
+   "id": "fl_upper",
+   "name": "Patte avant haute",
+   "group": "pattes",
+   "parent": "chest",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    -0.72,
+    0.5
+   ],
+   "size": [
+    0.24,
+    0.26,
+    0.7
+   ],
+   "color": "fur_purple",
+   "detail": "Haut de patte avant violet, fin, légèrement conique (miroir à gauche).",
+   "taper": 0.85,
+   "mirror_x": true
+  },
+  {
+   "id": "fl_lower",
+   "name": "Patte avant basse",
+   "group": "pattes",
+   "parent": "fl_upper",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    -0.74,
+    0.18
+   ],
+   "size": [
+    0.2,
+    0.22,
+    0.36
+   ],
+   "color": "fur_dark",
+   "detail": "Bas de patte violet nuit qui s'affine vers le sabot.",
+   "taper": 0.85,
+   "mirror_x": true
+  },
+  {
+   "id": "fl_hoof",
+   "name": "Sabot avant",
+   "group": "pattes",
+   "parent": "fl_lower",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    -0.78,
+    0.07
+   ],
+   "size": [
+    0.24,
+    0.28,
+    0.14
+   ],
+   "color": "hoof_cyan",
+   "detail": "Sabot cyan lumineux posé au sol (z=0), miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_upper",
+   "name": "Patte arrière haute",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    0.8,
+    0.5
+   ],
+   "size": [
+    0.26,
+    0.3,
+    0.7
+   ],
+   "color": "fur_dark",
+   "detail": "Cuisse violet nuit de la patte arrière, plus large en haut (miroir à gauche).",
+   "taper": 0.85,
+   "mirror_x": true
+  },
+  {
+   "id": "rl_lower",
+   "name": "Patte arrière basse",
+   "group": "pattes",
+   "parent": "rl_upper",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    0.82,
+    0.18
+   ],
+   "size": [
+    0.2,
+    0.24,
+    0.36
+   ],
+   "color": "fur_dark",
+   "detail": "Canon fin de la patte arrière qui descend vers le sabot.",
+   "taper": 0.85,
+   "mirror_x": true
+  },
+  {
+   "id": "rl_hoof",
+   "name": "Sabot arrière",
+   "group": "pattes",
+   "parent": "rl_lower",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    0.84,
+    0.07
+   ],
+   "size": [
+    0.22,
+    0.26,
+    0.14
+   ],
+   "color": "hoof_cyan",
+   "detail": "Sabot cyan lumineux au sol, miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "star_a",
+   "name": "Étoile A",
+   "group": "constellation",
+   "parent": "body_core",
+   "primitive": "octa",
+   "pos": [
+    0.46,
+    0.1,
+    1.02
+   ],
+   "size": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "color": "constel_gold",
+   "detail": "Petite étoile dorée émissive sur le flanc droit, côté +X seulement."
+  },
+  {
+   "id": "constel_line_1",
+   "name": "Trait de constellation 1",
+   "group": "constellation",
+   "parent": "star_a",
+   "primitive": "box",
+   "pos": [
+    0.48,
+    0.2,
+    1.05
+   ],
+   "size": [
+    0.015,
+    0.22,
+    0.015
+   ],
+   "color": "constel_gold",
+   "detail": "Trait fin doré qui relie les étoiles A et B, incliné d'environ 20° par rapport au flanc.",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "id": "star_b",
+   "name": "Étoile B",
+   "group": "constellation",
+   "parent": "star_a",
+   "primitive": "octa",
+   "pos": [
+    0.5,
+    0.3,
+    1.1
+   ],
+   "size": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "color": "constel_gold",
+   "detail": "Étoile dorée émissive, un peu plus haute sur le flanc."
+  },
+  {
+   "id": "star_c",
+   "name": "Étoile C",
+   "group": "constellation",
+   "parent": "star_b",
+   "primitive": "octa",
+   "pos": [
+    0.48,
+    0.45,
+    1.0
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "color": "constel_gold",
+   "detail": "Étoile dorée émissive, en bas de la constellation vers le ventre."
+  },
+  {
+   "id": "constel_line_2",
+   "name": "Trait de constellation 2",
+   "group": "constellation",
+   "parent": "star_c",
+   "primitive": "box",
+   "pos": [
+    0.49,
+    0.38,
+    1.05
+   ],
+   "size": [
+    0.015,
+    0.2,
+    0.015
+   ],
+   "color": "constel_gold",
+   "detail": "Trait fin doré qui relie les étoiles B et C.",
+   "rot": [
+    0,
+    0,
+    35
+   ]
+  },
+  {
+   "id": "sparkle_1",
+   "name": "Éclat blanc",
+   "group": "effets",
+   "parent": "rl_lower",
+   "primitive": "octa",
+   "pos": [
+    0.75,
+    0.8,
+    0.72
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "color": "sparkle_white",
+   "detail": "Étincelle blanche émissive à côté de la patte arrière droite, hors du corps."
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_05_cerf_celeste`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 12 matériaux de la palette (`mat_fur_dark`, `mat_fur_purple`, …) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 0.8×1.5×0.8, centre (0,0.1,0.95)). Appliquer l'échelle (Ctrl+A) ; shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `chest` (icosphère, 0.8×0.65×0.8, centre (0,-0.6,0.95)) puis `rump` (icosphère, 0.85×0.6×0.7, centre (0,0.65,0.95)). Les deux se chevauchent volontairement avec `body_core`. Puis `mane_back` (icosphère 0.9×0.7×0.55 posée sur les épaules) pour la bosse lavande.",
+  "Poser la queue : `tail_flow_1` (prisme triangulaire, rot [-50,0,-20], attaché à `rump`) puis `tail_flow_2` (prisme plus petit, rot [-70,0,-35], attaché à `tail_flow_1`). La queue doit se relever en flamme vers l'arrière-droite.",
+  "Ajouter les deux épines de crinière `crest_1` (cône 4 côtés, pointe vers le haut, sur `mane_back`) et `crest_2` (plus petite, décalée vers la croupe, sur `mane_back`).",
+  "Construire le cou `neck` (icosphère 0.6×0.55×0.7, centre (0,-0.95,1.5)), puis la tête `head` (icosphère 0.5×0.62×0.46, centre (0,-1.25,1.72)). Le cou doit être incliné et la tête portée haut, plus haute que le poitrail.",
+  "Museau : `muzzle` (boîte taper 0.8, rot [10,0,0], vers -Y), puis la truffe `nose` (octaèdre sombre au bout du museau). Le museau est fin, pas plus large que 0.22 m.",
+  "Masque et yeux : `face_mask` (boîte violette à rot Z=12°, miroir), `eye` (trait sombre 0.12×0.04×0.04, rot [0,10,0], miroir). Les yeux sont mi-clos, pas ouverts.",
+  "Oreilles : `ear` (prisme triangulaire violet, rot [-25,0,12], miroir) attaché à `head`. Elles sont dressées et tournées vers l'extérieur, pas plates sur le crâne.",
+  "Anneau doré : `antler_halo` (tore horizontal 1.5×1.4×0.14, ring_ratio 0.1, 12 côtés) placé au-dessus de la tête à z=2.2, parenté à `head`. C'est le repère de tous les dards dorés.",
+  "Dards dorés : `antler_prong_f` (cône 5 côtés, rot [0,35,0], miroir) puis `antler_prong_b` (cône plus court, rot [-20,30,0], miroir), tous deux parentés à `antler_halo` pour que le bois suive l'anneau.",
+  "Planète : `planet_core` (icosphère 0.36 cubes, centre (0,-0.9,2.6), parentée à `antler_halo`) puis `planet_ring` (tore lilas ring_ratio 0.2, rot [70,0,0], parenté à `planet_core`). Le tout est centré sur l'anneau doré.",
+  "Orbe : `orb_cyan` (petite icosphère subdiv 0, 0.14 m, émissive cyan) posée sur le bord droit de `antler_halo` à (0.7,-0.6,2.35). Une seule orbe, pas de copie miroir.",
+  "Pattes avant : `fl_upper` (boîte taper 0.85, x=+0.36, z=0.5, miroir) sur `chest`, puis `fl_lower` (plus fine, sur `fl_upper`) puis `fl_hoof` (boîte cyan émissive posée à z=0, sur `fl_lower`). Créer le côté +X puis le miroir.",
+  "Pattes arrière : `rl_upper` (boîte taper 0.85, x=+0.36, y=0.8, sur `rump`, miroir), `rl_lower` (sur `rl_upper`) et `rl_hoof` (sabot cyan à z=0, sur `rl_lower`). Vérifier que les quatre sabots touchent exactement z=0.",
+  "Constellation sur le flanc droit : `star_a` (octaèdre doré à (0.46,0.1,1.02)), `constel_line_1` (trait fin rot Z=-20° relié à `star_a`), `star_b` (à (0.5,0.3,1.1)), `star_c` (à (0.48,0.45,1.0)) et `constel_line_2` (trait rot Z=35°). Un seul côté, pas de miroir.",
+  "Éclat blanc : `sparkle_1` (petite octaèdre blanche émissive à (0.75,0.8,0.72), hors du corps, parentée à `rl_lower`). Une seule étincelle.",
+  "Contrôle d'ensemble : comparer Front, Profil et Dessus à la fiche, vérifier shading Flat, appliquer échelles/rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : pas de sculpture, pas de détail hors de cette liste.",
+  "Le cerf regarde vers -Y, centré en X=0, sabots posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments émissifs (`orb_cyan`, `hoof_cyan`, `constel_gold`, `sparkle_1`) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "L'anneau doré `antler_halo` a un diamètre de 1.5 m et reste horizontal : il ne doit jamais être incliné de plus de 5°.",
+  "La planète `planet_core` est au centre exact de l'anneau doré (x=0, y=-0.9) ; le sommet de la planète reste la pièce la plus haute, environ 2.6 m.",
+  "Les constellations sont uniquement sur le flanc +X ; le côté -X reste uni.",
+  "Les pièces se chevauchent volontairement (pas d'espace visible entre cou/tête, poitrail/corps) ; aucune géométrie détachée sans raison.",
+  "Budget : ≤ 1800 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`."
+ ],
+ "pose_animation": {
+  "notes": "Pose statique de trois-quarts face caméra, tête portée haut, anneau doré horizontal au-dessus, queue en flamme relevée, sabots cyan au sol.",
+  "idle": "Respiration : `chest` ±2 % en Z sur 1.8 s ; la planète `planet_core` tourne sur Z à 20°/s ; l'anneau `planet_ring` oscille de ±5° en X ; les étoiles `star_a`, `star_b`, `star_c` pulsent (emission 1 → 2).",
+  "attack": "La tête `head` s'abaisse de 15° sur X ; l'anneau `antler_halo` se dresse de 10 cm en Z ; `orb_cyan` et `planet_core` s'allument (emission 2 → 6) ; la queue `tail_flow_1` et `tail_flow_2` se déploie vers l'arrière."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant au sens strict ; la planète `planet_core` est portée par l'anneau. Option VFX (moteur de jeu, pas Blender) : petites étincelles blanches autour de `antler_halo`."
+ ],
+ "checklist": [
+  "Vue Front : anneau doré horizontal bien centré au-dessus de la tête, planète au centre, symétrie parfaite.",
+  "Vue Front : orbe cyan visible sur le bord droit de l'anneau, pas de copie à gauche.",
+  "Vue Profil : tête portée haut et avancée vers -Y ; queue en flamme relevée vers l'arrière.",
+  "Vue Dessus : anneau circulaire, planète au centre, queue qui sort vers +X.",
+  "Les 4 sabots cyan touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Constellation présente sur le flanc +X seulement, 4 étoiles et 2 traits.",
+  "Palette identique à la fiche (12 matériaux, 5 émissifs).",
+  "Shading Flat, 0 modificateur, ≤ 1800 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : un prisme `tail_flow_1` tourné de -50° n'a plus sa base horizontale.",
+  "Copies miroir : ne pas mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz] de `primitives.py`.",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Ne pas poser l'anneau `antler_halo` en cylindre plat : c'est un tore fin, sinon la silhouette devient un disque opaque.",
+  "Les étoiles de `constellation` ne sont pas des points lumineux posés au hasard : elles doivent suivre le tracé des deux traits."
+ ]
+}

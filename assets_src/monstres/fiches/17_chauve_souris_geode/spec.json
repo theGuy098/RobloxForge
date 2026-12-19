@@ -1,0 +1,853 @@
+{
+ "id": "17",
+ "slug": "chauve_souris_geode",
+ "name": "Bête géode améthyste",
+ "reference_image": "refs/17.jpg",
+ "category": "volant",
+ "summary": "Créature basse violette posée sur le sol, tête large avec yeux vert-jaune et gueule rose à dents blanches ; deux grandes coques de géode ouvertes, remplies de cristaux d'améthyste, lui servent d'ailes et se dressent de part et d'autre de la tête. Pattes avant en lavande avec trois griffes blanc crème chacune.",
+ "dimensions": {
+  "width": 2.3,
+  "depth": 2.5,
+  "height": 1.6
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Masse trapue et basse, tête large au centre ; deux coques de géode en forme de bol qui montent en V vers l'extérieur jusqu'à environ 1.6 m, leur intérieur améthyste face au spectateur ; deux pattes avant lavande bien écartées, avec trois griffes blanches chacune pointant vers le bas.",
+  "side": "Corps horizontal et bas, tête avancée vers -Y avec la gueule ouverte, coque d'aile dressée presque verticale à l'arrière de la tête, inclinée vers +Y ; queue en pointe très courte à l'arrière (déduite).",
+  "back": "Dos violet sombre, deux coques de géode arrondies dépassant de chaque côté, la pointe centrale en cristal qui sort entre elles ; pattes arrière cachées (déduites).",
+  "top": "Ovale large et bas, la tête au tiers avant ; les deux coques forment deux arcs symétriques écartés d'environ 1.2 m, leurs intérieurs violets tournés vers l'avant (-Y) à environ 20° vers le centre."
+ },
+ "palette": [
+  {
+   "id": "body_dark",
+   "name": "Violet ardoise",
+   "hex": "#4B3F66",
+   "use": "Corps, tête, cou, museau, pattes arrière",
+   "finish": "matte"
+  },
+  {
+   "id": "body_mid",
+   "name": "Lavande",
+   "hex": "#8E6CC4",
+   "use": "Coussinets des pattes avant, oreilles, épines latérales, queue",
+   "finish": "matte"
+  },
+  {
+   "id": "shell_rim",
+   "name": "Bord de géode",
+   "hex": "#6A5A8C",
+   "use": "Coque extérieure et anneau du bord de la géode",
+   "finish": "matte"
+  },
+  {
+   "id": "amethyst_mid",
+   "name": "Améthyste",
+   "hex": "#9B4FE0",
+   "use": "Fond de la géode, épine centrale",
+   "finish": "glossy"
+  },
+  {
+   "id": "amethyst_bright",
+   "name": "Améthyste claire",
+   "hex": "#C77DFF",
+   "use": "Cristaux du bord de la géode",
+   "finish": "glossy"
+  },
+  {
+   "id": "eye_yellow",
+   "name": "Vert-jaune œil",
+   "hex": "#C8F03A",
+   "use": "Yeux en fente",
+   "finish": "emissive"
+  },
+  {
+   "id": "claw_cream",
+   "name": "Blanc crème",
+   "hex": "#EEE8F5",
+   "use": "Griffes",
+   "finish": "matte"
+  },
+  {
+   "id": "tooth_white",
+   "name": "Dent blanche",
+   "hex": "#F7F4FA",
+   "use": "Dents de la gueule",
+   "finish": "matte"
+  },
+  {
+   "id": "mouth_pink",
+   "name": "Rose langue",
+   "hex": "#E0559B",
+   "use": "Intérieur de la gueule et langue",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    0.55
+   ],
+   "size": [
+    1.3,
+    1.5,
+    0.8
+   ],
+   "color": "body_dark",
+   "detail": "Masse basse et large, icosphère facettée aplatie ; racine de toute la hiérarchie. Le dessus n'est pas visible sous les coques (déduit).",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Arrière-train",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.55,
+    0.5
+   ],
+   "size": [
+    1.25,
+    0.8,
+    0.7
+   ],
+   "color": "body_dark",
+   "detail": "Croupe arrondie à l'arrière (déduite, cachée par les coques).",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.4,
+    0.5
+   ],
+   "size": [
+    1.15,
+    0.7,
+    0.75
+   ],
+   "color": "body_dark",
+   "detail": "Poitrail large qui avance vers -Y et porte la tête et les pattes avant.",
+   "subdiv": 1
+  },
+  {
+   "id": "neck",
+   "name": "Cou",
+   "group": "corps",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.62,
+    0.78
+   ],
+   "size": [
+    0.8,
+    0.5,
+    0.55
+   ],
+   "color": "body_dark",
+   "detail": "Court cou épais qui relie le poitrail à la tête, sans espace visible.",
+   "subdiv": 1
+  },
+  {
+   "id": "head_c",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "neck",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.85,
+    0.82
+   ],
+   "size": [
+    0.72,
+    0.64,
+    0.6
+   ],
+   "color": "body_dark",
+   "detail": "Tête large et trapue, légèrement plus haute que large ; facettes visibles.",
+   "subdiv": 1
+  },
+  {
+   "id": "snout_c",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.2,
+    0.72
+   ],
+   "size": [
+    0.44,
+    0.36,
+    0.3
+   ],
+   "color": "body_dark",
+   "detail": "Museau en tronc de pyramide, rétréci vers l'avant, gueule ouverte en dessous.",
+   "taper": 0.8
+  },
+  {
+   "id": "jaw_c",
+   "name": "Mâchoire inférieure",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.14,
+    0.5
+   ],
+   "size": [
+    0.4,
+    0.34,
+    0.12
+   ],
+   "color": "body_dark",
+   "detail": "Mâchoire basse, légèrement basculée de 15° vers l'avant (bouche ouverte).",
+   "rot": [
+    15,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mouth_c",
+   "name": "Intérieur de gueule",
+   "group": "tete",
+   "parent": "snout_c",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.3,
+    0.56
+   ],
+   "size": [
+    0.34,
+    0.3,
+    0.1
+   ],
+   "color": "mouth_pink",
+   "detail": "Plaque rose entre le museau et la mâchoire, avec la langue visible."
+  },
+  {
+   "id": "tooth_up",
+   "name": "Dent supérieure",
+   "group": "tete",
+   "parent": "snout_c",
+   "primitive": "cone",
+   "pos": [
+    0.12,
+    -1.36,
+    0.6
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.14
+   ],
+   "color": "tooth_white",
+   "detail": "Dent pointant vers le bas (rot x=180), à la lisière du museau ; copie miroir.",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tooth_low",
+   "name": "Dent inférieure",
+   "group": "tete",
+   "parent": "jaw_c",
+   "primitive": "cone",
+   "pos": [
+    0.1,
+    -1.3,
+    0.5
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.12
+   ],
+   "color": "tooth_white",
+   "detail": "Petite dent pointant vers le haut sur la mâchoire ; copie miroir.",
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "eye_c",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "box",
+   "pos": [
+    0.24,
+    -1.06,
+    0.9
+   ],
+   "size": [
+    0.14,
+    0.05,
+    0.09
+   ],
+   "color": "eye_yellow",
+   "detail": "Œil en fente vert-jaune émissif, incliné vers le centre ; copie miroir.",
+   "rot": [
+    0,
+    20,
+    -15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "ear_c",
+   "name": "Oreille dressée",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "cone",
+   "pos": [
+    0.2,
+    -0.7,
+    1.3
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.5
+   ],
+   "color": "body_mid",
+   "detail": "Pointe lavande dressée, inclinée vers l'extérieur de 15° ; copie miroir.",
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "cheek_spike",
+   "name": "Épine de joue",
+   "group": "tete",
+   "parent": "head_c",
+   "primitive": "cone",
+   "pos": [
+    0.38,
+    -0.9,
+    0.66
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.26
+   ],
+   "color": "body_mid",
+   "detail": "Petite pointe lavande qui sort latéralement de la joue, pointe vers l'extérieur (rot y=90) ; copie miroir.",
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "tail_spine",
+   "name": "Pointe de queue",
+   "group": "corps",
+   "parent": "rump",
+   "primitive": "cone",
+   "pos": [
+    0,
+    1.0,
+    0.7
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.45
+   ],
+   "color": "body_mid",
+   "detail": "Courte queue en pointe vers +Y (rot x=-90) ; non visible sur la capture, déduite.",
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "crest_crystal",
+   "name": "Épine centrale",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "crystal",
+   "pos": [
+    0,
+    0.2,
+    1.2
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.5
+   ],
+   "color": "amethyst_mid",
+   "detail": "Cristal d'améthyste dressé entre les deux coques, dans l'axe du dos (déduit de la capture).",
+   "sides": 6
+  },
+  {
+   "id": "wing_shell",
+   "name": "Coque de géode",
+   "group": "ailes",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0.72,
+    0.2,
+    0.9
+   ],
+   "size": [
+    0.9,
+    0.5,
+    1.0
+   ],
+   "color": "shell_rim",
+   "detail": "Coque de géode en bol aplati (profondeur Y 0.5) ; tilt de 18° vers l'extérieur par la rotation y ; copie miroir.",
+   "rot": [
+    0,
+    18,
+    0
+   ],
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "wing_core",
+   "name": "Intérieur de géode",
+   "group": "ailes",
+   "parent": "wing_shell",
+   "primitive": "ico",
+   "pos": [
+    0.66,
+    -0.14,
+    1.0
+   ],
+   "size": [
+    0.72,
+    0.3,
+    1.0
+   ],
+   "color": "amethyst_mid",
+   "detail": "Bombement violet qui remplit le bol côté avant : c'est la face améthyste visible de face ; copie miroir.",
+   "rot": [
+    0,
+    18,
+    0
+   ],
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "wing_rim",
+   "name": "Anneau de bord",
+   "group": "ailes",
+   "parent": "wing_shell",
+   "primitive": "torus",
+   "pos": [
+    0.72,
+    -0.1,
+    1.0
+   ],
+   "size": [
+    0.85,
+    0.85,
+    0.1
+   ],
+   "color": "shell_rim",
+   "detail": "Bord arrondi de la coque, dans un plan perpendiculaire à Y ; ouvre la silhouette en bol ; copie miroir.",
+   "rot": [
+    90,
+    18,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 12,
+   "ring_ratio": 0.14
+  },
+  {
+   "id": "gem_1",
+   "name": "Cristal intérieur 1",
+   "group": "ailes",
+   "parent": "wing_core",
+   "primitive": "crystal",
+   "pos": [
+    0.5,
+    -0.3,
+    0.82
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.55
+   ],
+   "color": "amethyst_bright",
+   "detail": "Cristal bas du bol, pointe vers l'avant (-Y) et légèrement vers le haut ; copie miroir.",
+   "rot": [
+    60,
+    0,
+    15
+   ],
+   "mirror_x": true,
+   "sides": 6
+  },
+  {
+   "id": "gem_2",
+   "name": "Cristal intérieur 2",
+   "group": "ailes",
+   "parent": "wing_core",
+   "primitive": "crystal",
+   "pos": [
+    0.82,
+    -0.3,
+    1.12
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.5
+   ],
+   "color": "amethyst_bright",
+   "detail": "Cristal de l'arrière du bol, incliné vers l'extérieur ; copie miroir.",
+   "rot": [
+    60,
+    0,
+    -30
+   ],
+   "mirror_x": true,
+   "sides": 6
+  },
+  {
+   "id": "gem_3",
+   "name": "Cristal intérieur 3",
+   "group": "ailes",
+   "parent": "wing_core",
+   "primitive": "crystal",
+   "pos": [
+    0.5,
+    -0.3,
+    1.3
+   ],
+   "size": [
+    0.16,
+    0.16,
+    0.44
+   ],
+   "color": "amethyst_bright",
+   "detail": "Cristal haut du bol, presque vertical ; copie miroir.",
+   "rot": [
+    50,
+    0,
+    10
+   ],
+   "mirror_x": true,
+   "sides": 6
+  },
+  {
+   "id": "gem_4",
+   "name": "Cristal intérieur 4",
+   "group": "ailes",
+   "parent": "wing_core",
+   "primitive": "crystal",
+   "pos": [
+    0.92,
+    -0.3,
+    0.88
+   ],
+   "size": [
+    0.16,
+    0.16,
+    0.42
+   ],
+   "color": "amethyst_bright",
+   "detail": "Petit cristal sur le bord extérieur du bol ; copie miroir.",
+   "rot": [
+    70,
+    0,
+    -45
+   ],
+   "mirror_x": true,
+   "sides": 6
+  },
+  {
+   "id": "gem_5",
+   "name": "Cristal intérieur 5",
+   "group": "ailes",
+   "parent": "wing_core",
+   "primitive": "crystal",
+   "pos": [
+    0.7,
+    -0.34,
+    0.98
+   ],
+   "size": [
+    0.24,
+    0.24,
+    0.6
+   ],
+   "color": "amethyst_bright",
+   "detail": "Plus gros cristal, au centre du bol, qui domine la face améthyste ; copie miroir.",
+   "rot": [
+    80,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 6
+  },
+  {
+   "id": "paw_fl",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "chest",
+   "primitive": "box",
+   "pos": [
+    0.75,
+    -0.5,
+    0.15
+   ],
+   "size": [
+    0.56,
+    0.62,
+    0.3
+   ],
+   "color": "body_dark",
+   "detail": "Patte avant trapue, pose plate au sol (z=0) ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "pad_fl",
+   "name": "Coussinet de patte",
+   "group": "pattes",
+   "parent": "paw_fl",
+   "primitive": "cylinder",
+   "pos": [
+    0.75,
+    -0.5,
+    0.3
+   ],
+   "size": [
+    0.62,
+    0.66,
+    0.12
+   ],
+   "color": "body_mid",
+   "detail": "Disque lavande à 8 côtés posé sur le dessus de la patte, qui la fait ressembler à une épaulière ; copie miroir.",
+   "mirror_x": true,
+   "sides": 8
+  },
+  {
+   "id": "claw_fl_1",
+   "name": "Griffe avant interne",
+   "group": "pattes",
+   "parent": "paw_fl",
+   "primitive": "cone",
+   "pos": [
+    0.55,
+    -0.9,
+    0.12
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.3
+   ],
+   "color": "claw_cream",
+   "detail": "Griffe blanche pointant vers l'avant et le bas (rot x=120) ; copie miroir.",
+   "rot": [
+    120,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_fl_2",
+   "name": "Griffe avant centrale",
+   "group": "pattes",
+   "parent": "paw_fl",
+   "primitive": "cone",
+   "pos": [
+    0.75,
+    -0.95,
+    0.1
+   ],
+   "size": [
+    0.13,
+    0.13,
+    0.34
+   ],
+   "color": "claw_cream",
+   "detail": "Griffe centrale, la plus longue de la patte ; copie miroir.",
+   "rot": [
+    120,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_fl_3",
+   "name": "Griffe avant externe",
+   "group": "pattes",
+   "parent": "paw_fl",
+   "primitive": "cone",
+   "pos": [
+    0.95,
+    -0.9,
+    0.12
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.3
+   ],
+   "color": "claw_cream",
+   "detail": "Griffe externe, un peu plus courte ; copie miroir.",
+   "rot": [
+    120,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "paw_rl",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.55,
+    0.45,
+    0.2
+   ],
+   "size": [
+    0.46,
+    0.5,
+    0.4
+   ],
+   "color": "body_dark",
+   "detail": "Patte arrière plate, cachée en grande partie (déduite) ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "claw_rl",
+   "name": "Griffe arrière",
+   "group": "pattes",
+   "parent": "paw_rl",
+   "primitive": "cone",
+   "pos": [
+    0.55,
+    0.75,
+    0.08
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "color": "claw_cream",
+   "detail": "Griffe blanche pointant vers l'arrière et le bas (rot x=-120), déduite ; copie miroir.",
+   "rot": [
+    -120,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1). Créer une collection `monster_17_chauve_souris_geode`. Importer `reference.jpg` (refs/17.jpg) comme image de fond (Front) uniquement pour contrôle visuel. Créer les 9 matériaux de la palette (`mat_body_dark`, `mat_body_mid`, `mat_shell_rim`, `mat_amethyst_mid`, `mat_amethyst_bright`, `mat_eye_yellow`, `mat_claw_cream`, `tooth_white`, `mouth_pink`) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 1.3×1.5×0.8, centre (0,0.1,0.55)). Appliquer l'échelle (Ctrl+A) ; shading **Flat**. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `rump` (arrière-train, icosphère) et `chest` (poitrail, icosphère qui avance vers -Y), tous deux parentés à `body_core`. Les deux se chevauchent volontairement.",
+  "Créer `neck` (cou, icosphère, parent `chest`) puis `head_c` (tête, icosphère 0.72×0.64×0.6 à (0,-0.85,0.82), parent `neck`) : aucun espace visible entre le cou et la tête.",
+  "Construire le museau `snout_c` (boîte taper 0.8, parent `head_c`) puis la mâchoire `jaw_c` (boîte basculée de +15° sur X, parent `head_c`).",
+  "Poser la plaque rose `mouth_c` (boîte rose, parent `snout_c`) entre le museau et la mâchoire : elle doit être visible quand la gueule est ouverte.",
+  "Ajouter les dents : `tooth_up` (cône 4 côtés, rot [180,0,0], parent `snout_c`, miroir X) pointe vers le bas, `tooth_low` (cône 4 côtés, parent `jaw_c`, miroir X) pointe vers le haut.",
+  "Placer les yeux `eye_c` (boîte vert-jaune émissive 0.14×0.05×0.09, rot [0,20,-15], parent `head_c`, miroir X). Ils doivent être en fente, à la même hauteur que la partie haute du museau.",
+  "Ajouter `ear_c` (cône 4 côtés lavande dressé, rot [0,15,0], parent `head_c`, miroir X) et `cheek_spike` (cône 4 côtés lavande, rot [0,90,0], parent `head_c`, miroir X) sur les côtés de la tête.",
+  "Ajouter `tail_spine` (cône 4 côtés, rot [-90,0,0], pointe vers +Y, parent `rump`) à l'arrière et `crest_crystal` (cristal 6 côtés améthyste, parent `body_core`) dressé dans l'axe du dos entre les deux coques.",
+  "Créer `wing_shell` (icosphère 0.9×0.5×1.2 à (0.72,0.2,1.0), rot [0,18,0], couleur bord de géode, parent `body_core`) puis sa copie miroir X : c'est la coque extérieure, en bol aplati.",
+  "Créer `wing_core` (icosphère 0.72×0.3×1.0 à (0.66,-0.14,1.0), rot [0,18,0], améthyste, parent `wing_shell`, miroir X) qui bombe la face violette côté avant, et `wing_rim` (tore ring_ratio 0.14, 12 côtés, rot [90,18,0], parent `wing_shell`, miroir X) pour le bord arrondi.",
+  "Fixer `gem_1` (cristal 6 côtés, rot [60,0,15], parent `wing_core`, miroir X) au bas du bol et `gem_2` (cristal, rot [60,0,-30]) à l'arrière du bol.",
+  "Ajouter `gem_3` (cristal presque vertical, rot [50,0,10], parent `wing_core`, miroir X) en haut du bol et `gem_4` (rot [70,0,-45]) sur le bord extérieur.",
+  "Placer le gros cristal `gem_5` (rot [80,0,0], 0.24×0.24×0.6, parent `wing_core`, miroir X) au centre du bol, qui domine la face améthyste.",
+  "Construire les pattes avant : `paw_fl` (boîte 0.56×0.62×0.5 à (0.75,-0.5,0.25), parent `chest`, miroir X) puis `pad_fl` (cylindre 8 côtés lavande 0.62×0.66×0.12 à z=0.5, parent `paw_fl`, miroir X).",
+  "Fixer les griffes blanches `claw_fl_1`, `claw_fl_2`, `claw_fl_3` (cônes 5 côtés, rot [120,0,0], parent `paw_fl`, miroir X) : `claw_fl_2` est la plus longue (0.34) ; les deux autres font 0.30.",
+  "Construire les pattes arrière `paw_rl` (boîte 0.46×0.5×0.4 à (0.55,0.45,0.2), parent `rump`, miroir X) et sa griffe `claw_rl` (cône 5 côtés, rot [-120,0,0], parent `paw_rl`, miroir X), déduites et cachées.",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la fiche (superposer les vues), vérifier que tout est en shading Flat, appliquer échelles/rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter les coques, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (yeux vert-jaune) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "Les deux coques de géode sont strictement symétriques : même taille, même tilt de 18° ; les cristaux intérieurs (`gem_1` à `gem_5`) gardent leurs positions relatives.",
+  "Les cristaux de la géode pointent vers l'avant (-Y) : leur rotation X doit rester entre 50° et 80° (valeur 60° par défaut).",
+  "La hauteur de la coque (sommet) ≈ 1.6 m ; le sommet de la tête ≈ 1.1 m ; la tête est la partie la plus avancée côté -Y hormis les griffes.",
+  "Les pièces se chevauchent volontairement (pas d'espace visible entre cou, tête et poitrail) ; aucune géométrie n'est détachée de son parent sans raison.",
+  "Budget : ≤ 1500 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Livrer le modèle avec origine au sol (0,0,0) et rotation/échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra, gueule ouverte, pattes avant écartées et posées au sol, coques ouvertes vers l'avant.",
+  "idle": "Respiration : poitrail (`chest`) ±2 % en Z sur 1.6 s ; les yeux (`eye_c`) clignotent (scale Z 1 → 0.2 → 1) toutes les 4 s ; les cristaux (`gem_1` à `gem_5`) oscillent de ±3° en X en décalé.",
+  "attack": "La mâchoire (`jaw_c`) s'ouvre à +35° en 0.15 s, la tête (`head_c`) avance de 0.3 m vers -Y, les dents (`tooth_up`, `tooth_low`) s'écartent ; les cristaux de la géode se redressent de 15° et la gemme `gem_5` pulse (emission 2→6)."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petites particules violettes qui tombent des bords des coques (`wing_rim`)."
+ ],
+ "checklist": [
+  "Vue Front : les deux coques sont symétriques, sommet ≈ 1.6 m, face améthyste visible à l'intérieur de chacune.",
+  "Vue Front : deux yeux vert-jaune en fente à la même hauteur, de part et d'autre du museau.",
+  "Vue Front : six dents blanches visibles dans la gueule rose (deux au museau, quatre sur la mâchoire).",
+  "Vue Front : pattes avant lavande avec coussinet clair sur le dessus et trois griffes blanches par patte.",
+  "Vue Profil : la tête est la partie la plus avancée (-Y) ; la queue est la plus reculée (déduite).",
+  "Vue Dessus : deux coques en arc écartées d'environ 1.2 m, intérieur tourné vers l'avant (-Y).",
+  "Les 4 pieds touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Palette identique à la fiche (9 matériaux, 1 émissif), shading Flat, 0 modificateur, ≤ 1500 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour pointer un cône vers -Y, utiliser rot [90,0,0] (ou [120,0,0] pour une griffe qui descend) et non échanger X et Z.",
+  "Copies miroir : ne pas mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz] pour les pièces tournées sur Y.",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle, y compris pour les coques.",
+  "Les coques ne sont PAS des sphères pleines : le côté avant doit laisser voir la face améthyste (`wing_core`), sinon la géode ressemble à une simple bosse violette.",
+  "Les griffes blanches ne doivent pas être dorées ni lavande : garder le blanc crème de la palette, sinon le contraste avec les pattes disparaît."
+ ]
+}

@@ -1,0 +1,855 @@
+{
+ "id": "21",
+ "slug": "rhinoceros_corne_or",
+ "name": "Rhinocéros corne d'or",
+ "reference_image": "refs/21.jpg",
+ "category": "quadrupede",
+ "summary": "Rhinocéros trapu orange et rouge rayé, à grosse corne dorée pointue portée vers l'avant, entourée de deux anneaux crème flottants qui se terminent par une boule rouge. Museau crème à deux narines sombres, petits yeux verts, oreilles roses, épaulières et plaque de rump ornées d'une spirale orange, pieds gris en sabots.",
+ "dimensions": {
+  "width": 1.7,
+  "depth": 3.3,
+  "height": 2.4
+ },
+ "poly_budget": 1600,
+ "silhouette": {
+  "front": "Masse trapue large et basse : le museau crème carré occupe le centre bas, la corne dorée pointe au-dessus du museau (base ≈ 0.42 m, hauteur ≈ 1.0 m) et dépasse le sommet de la tête. Deux anneaux crème flottent autour de la corne, la boule rouge à gauche en haut. Épaulières orange de chaque côté, pattes avant rouges écartées, sabots gris au ras du sol.",
+  "side": "Corps long et bas, poitrail qui avance vers -Y, tête basse à l'avant, corne inclinée de 15° vers l'avant (-Y). Crêtes rouges en pointes sur le dos, queue courte relevée vers l'arrière, pattes trapues en légère colonne.",
+  "back": "Dos large et arrondi en orange et rouge, trois crêtes rouges en pointes alignées sur la ligne du dos, plaque spirale orange visible sur chaque épaule et sur la croupe (déduit).",
+  "top": "Ovale allongé : corps large (≈ 1.4 m) qui se rétrécit vers le museau ; corne et deux anneaux au centre avant ; épaulières et plaque de croupe visibles de chaque côté ; sabots gris visibles aux quatre coins (déduit)."
+ },
+ "palette": [
+  {
+   "id": "hide_orange",
+   "name": "Orange peau",
+   "hex": "#E8863A",
+   "use": "Poitrail, arrière-train",
+   "finish": "matte"
+  },
+  {
+   "id": "hide_light",
+   "name": "Orange clair",
+   "hex": "#F2A45C",
+   "use": "Épaulières et plaque de croupe",
+   "finish": "matte"
+  },
+  {
+   "id": "hide_red",
+   "name": "Rouge brique",
+   "hex": "#B9452C",
+   "use": "Corps central, pattes, crêtes, tête, queue",
+   "finish": "matte"
+  },
+  {
+   "id": "hide_dark",
+   "name": "Rouge sombre",
+   "hex": "#7E2A22",
+   "use": "Rayures des pattes",
+   "finish": "matte"
+  },
+  {
+   "id": "spiral_red",
+   "name": "Spirale rouge",
+   "hex": "#D0553A",
+   "use": "Spirales des épaulières et de la croupe",
+   "finish": "matte"
+  },
+  {
+   "id": "gold",
+   "name": "Or corne",
+   "hex": "#E8B43A",
+   "use": "Corne",
+   "finish": "metal"
+  },
+  {
+   "id": "ring_cream",
+   "name": "Crème anneau",
+   "hex": "#F5EDD2",
+   "use": "Anneaux flottants autour de la corne",
+   "finish": "glossy"
+  },
+  {
+   "id": "ball_red",
+   "name": "Rouge boule",
+   "hex": "#E2432E",
+   "use": "Boule au bout de l'anneau",
+   "finish": "glossy"
+  },
+  {
+   "id": "hoof_grey",
+   "name": "Gris sabot",
+   "hex": "#7A7C8C",
+   "use": "Sabots des quatre pattes",
+   "finish": "matte"
+  },
+  {
+   "id": "face_cream",
+   "name": "Crème museau",
+   "hex": "#EDD6B0",
+   "use": "Museau et menton",
+   "finish": "matte"
+  },
+  {
+   "id": "nostril_dark",
+   "name": "Brun narine",
+   "hex": "#3A2420",
+   "use": "Narines",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_green",
+   "name": "Vert œil",
+   "hex": "#46F08A",
+   "use": "Yeux",
+   "finish": "emissive"
+  },
+  {
+   "id": "ear_pink",
+   "name": "Rose oreille",
+   "hex": "#E8907E",
+   "use": "Oreilles",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.2,
+    0.93
+   ],
+   "size": [
+    1.3,
+    1.9,
+    1.0
+   ],
+   "color": "hide_red",
+   "detail": "Masse centrale allongée, icosphère facettée aplatie : racine de toute la hiérarchie.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.75,
+    0.88
+   ],
+   "size": [
+    1.2,
+    0.95,
+    1.0
+   ],
+   "color": "hide_orange",
+   "detail": "Poitrail orange large qui avance vers -Y et porte les pattes avant, les épaulières et la tête.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Arrière-train",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.75,
+    0.88
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.95
+   ],
+   "color": "hide_orange",
+   "detail": "Croupe orange, légèrement plus basse que le poitrail, porte les pattes arrière.",
+   "subdiv": 1
+  },
+  {
+   "id": "crest_front",
+   "name": "Crête avant",
+   "group": "crete",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -0.3,
+    1.73
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.5
+   ],
+   "color": "hide_red",
+   "detail": "Pointe rouge sur le dos, derrière la corne, inclinée de 20° vers l'arrière.",
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "crest_mid",
+   "name": "Crête centrale",
+   "group": "crete",
+   "parent": "body_core",
+   "primitive": "cone",
+   "pos": [
+    0,
+    0.4,
+    1.68
+   ],
+   "size": [
+    0.36,
+    0.36,
+    0.55
+   ],
+   "color": "hide_red",
+   "detail": "Deuxième pointe, un peu plus haute que la crête avant ; même inclinaison.",
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "crest_rear",
+   "name": "Crête arrière",
+   "group": "crete",
+   "parent": "rump",
+   "primitive": "cone",
+   "pos": [
+    0,
+    1.0,
+    1.48
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.45
+   ],
+   "color": "hide_red",
+   "detail": "Troisième pointe, plus petite, posée sur la croupe.",
+   "rot": [
+    -25,
+    0,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "tail",
+   "name": "Queue",
+   "group": "corps",
+   "parent": "rump",
+   "primitive": "cone",
+   "pos": [
+    0,
+    1.35,
+    1.03
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.45
+   ],
+   "color": "hide_red",
+   "detail": "Petite queue rouge relevée vers l'arrière (déduite, non visible sur la capture).",
+   "rot": [
+    -60,
+    0,
+    0
+   ],
+   "sides": 5
+  },
+  {
+   "id": "shoulder_plate",
+   "name": "Épaulière",
+   "group": "plaques",
+   "parent": "chest",
+   "primitive": "box",
+   "pos": [
+    0.6,
+    -0.35,
+    1.13
+   ],
+   "size": [
+    0.22,
+    0.75,
+    0.8
+   ],
+   "color": "hide_light",
+   "detail": "Plaque orange clair sur l'épaule, plate, dépasse de la paroi du poitrail vers l'extérieur (copie miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "shoulder_spiral",
+   "name": "Spirale d'épaule",
+   "group": "plaques",
+   "parent": "shoulder_plate",
+   "primitive": "torus",
+   "pos": [
+    0.73,
+    -0.35,
+    1.13
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.06
+   ],
+   "color": "spiral_red",
+   "detail": "Anneau rouge orangé posé à plat sur la face extérieure de l'épaulière, imite la spirale ; axe selon X.",
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 10,
+   "ring_ratio": 0.35
+  },
+  {
+   "id": "rump_plate",
+   "name": "Plaque de croupe",
+   "group": "plaques",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.6,
+    0.75,
+    1.08
+   ],
+   "size": [
+    0.22,
+    0.8,
+    0.8
+   ],
+   "color": "hide_light",
+   "detail": "Plaque orange clair sur le flanc de la croupe, même épaisseur que l'épaulière (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "rump_spiral",
+   "name": "Spirale de croupe",
+   "group": "plaques",
+   "parent": "rump_plate",
+   "primitive": "torus",
+   "pos": [
+    0.73,
+    0.75,
+    1.08
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.06
+   ],
+   "color": "spiral_red",
+   "detail": "Deuxième spirale, identique à celle de l'épaule, sur la plaque de croupe.",
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 10,
+   "ring_ratio": 0.35
+  },
+  {
+   "id": "fl_leg",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "chest",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.7,
+    0.33
+   ],
+   "size": [
+    0.46,
+    0.5,
+    0.66
+   ],
+   "color": "hide_red",
+   "detail": "Patte trapue légèrement conique, descend du poitrail au sol (copie miroir à gauche).",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "fl_leg_band",
+   "name": "Rayure de patte avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.7,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.54,
+    0.12
+   ],
+   "color": "hide_dark",
+   "detail": "Bande rouge sombre qui fait le rayage horizontal de la patte, à mi-hauteur de l'avant-bras.",
+   "mirror_x": true
+  },
+  {
+   "id": "fl_hoof_in",
+   "name": "Sabot avant interne",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "ico",
+   "pos": [
+    0.3,
+    -0.82,
+    0.14
+   ],
+   "size": [
+    0.22,
+    0.3,
+    0.28
+   ],
+   "color": "hoof_grey",
+   "detail": "Sabot gris arrondi côté intérieur, dépasse vers l'avant (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "fl_hoof_mid",
+   "name": "Sabot avant central",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "ico",
+   "pos": [
+    0.5,
+    -0.9,
+    0.14
+   ],
+   "size": [
+    0.22,
+    0.32,
+    0.28
+   ],
+   "color": "hoof_grey",
+   "detail": "Sabot central, le plus avancé des trois (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "fl_hoof_out",
+   "name": "Sabot avant externe",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "ico",
+   "pos": [
+    0.7,
+    -0.8,
+    0.14
+   ],
+   "size": [
+    0.22,
+    0.3,
+    0.28
+   ],
+   "color": "hoof_grey",
+   "detail": "Sabot gris côté extérieur (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "rl_leg",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    0.85,
+    0.33
+   ],
+   "size": [
+    0.46,
+    0.5,
+    0.66
+   ],
+   "color": "hide_red",
+   "detail": "Patte arrière trapue, même gabarit que la patte avant (copie miroir à gauche).",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "rl_leg_band",
+   "name": "Rayure de patte arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    0.85,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.54,
+    0.12
+   ],
+   "color": "hide_dark",
+   "detail": "Bande rouge sombre à mi-hauteur, comme sur la patte avant.",
+   "mirror_x": true
+  },
+  {
+   "id": "rl_hoof_in",
+   "name": "Sabot arrière interne",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "ico",
+   "pos": [
+    0.36,
+    0.95,
+    0.14
+   ],
+   "size": [
+    0.24,
+    0.32,
+    0.28
+   ],
+   "color": "hoof_grey",
+   "detail": "Sabot gris arrière côté intérieur (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "rl_hoof_out",
+   "name": "Sabot arrière externe",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "ico",
+   "pos": [
+    0.64,
+    0.95,
+    0.14
+   ],
+   "size": [
+    0.24,
+    0.32,
+    0.28
+   ],
+   "color": "hoof_grey",
+   "detail": "Sabot gris arrière côté extérieur (copie miroir).",
+   "mirror_x": true,
+   "subdiv": 0
+  },
+  {
+   "id": "head_skull",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -1.4,
+    0.98
+   ],
+   "size": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "color": "hide_red",
+   "detail": "Crâne rouge brique, icosphère facettée, porte la corne et le museau.",
+   "subdiv": 1
+  },
+  {
+   "id": "snout",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head_skull",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.85,
+    0.83
+   ],
+   "size": [
+    0.8,
+    0.55,
+    0.55
+   ],
+   "color": "face_cream",
+   "detail": "Museau crème en bloc carré, face avant plate vers -Y, sans rétrécissement."
+  },
+  {
+   "id": "nostril",
+   "name": "Narine",
+   "group": "tete",
+   "parent": "snout",
+   "primitive": "box",
+   "pos": [
+    0.17,
+    -2.13,
+    0.83
+   ],
+   "size": [
+    0.14,
+    0.05,
+    0.12
+   ],
+   "color": "nostril_dark",
+   "detail": "Petit carré sombre sur la face avant du museau (copie miroir à gauche).",
+   "mirror_x": true
+  },
+  {
+   "id": "chin",
+   "name": "Menton",
+   "group": "tete",
+   "parent": "head_skull",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.85,
+    0.48
+   ],
+   "size": [
+    0.7,
+    0.5,
+    0.2
+   ],
+   "color": "face_cream",
+   "detail": "Mâchoire crème sous le museau, qui se prolonge jusqu'au bas du crâne."
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head_skull",
+   "primitive": "box",
+   "pos": [
+    0.42,
+    -1.65,
+    1.03
+   ],
+   "size": [
+    0.1,
+    0.14,
+    0.12
+   ],
+   "color": "eye_green",
+   "detail": "Petit œil vert émissif sur le flanc de la tête, légèrement à l'avant (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "ear",
+   "name": "Oreille",
+   "group": "tete",
+   "parent": "head_skull",
+   "primitive": "cone",
+   "pos": [
+    0.42,
+    -1.2,
+    1.38
+   ],
+   "size": [
+    0.26,
+    0.22,
+    0.34
+   ],
+   "color": "ear_pink",
+   "detail": "Oreille rose en pyramide, dressée et tournée de 25° vers l'extérieur (copie miroir).",
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 4
+  },
+  {
+   "id": "head_fin",
+   "name": "Aileron de tête",
+   "group": "tete",
+   "parent": "head_skull",
+   "primitive": "triprism",
+   "pos": [
+    0.5,
+    -1.0,
+    1.43
+   ],
+   "size": [
+    0.3,
+    0.55,
+    0.4
+   ],
+   "color": "hide_red",
+   "detail": "Petit aileron rouge en triangle sur le côté du crâne, derrière l'oreille (copie miroir).",
+   "mirror_x": true
+  },
+  {
+   "id": "horn",
+   "name": "Corne",
+   "group": "corne",
+   "parent": "head_skull",
+   "primitive": "cone",
+   "pos": [
+    0,
+    -1.98,
+    1.63
+   ],
+   "size": [
+    0.42,
+    0.42,
+    1.05
+   ],
+   "color": "gold",
+   "detail": "Grande corne dorée à 6 côtés, base posée sur le museau, pointe inclinée de 15° vers l'avant (-Y) ; pointe à ≈ 2.28 m.",
+   "rot": [
+    15,
+    0,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "horn_ring_1",
+   "name": "Anneau flottant haut",
+   "group": "corne",
+   "parent": "horn",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -2.05,
+    1.88
+   ],
+   "size": [
+    1.15,
+    1.15,
+    0.07
+   ],
+   "color": "ring_cream",
+   "detail": "Anneau crème de grand diamètre autour de la corne, incliné de 30°, sans contact avec la corne.",
+   "rot": [
+    30,
+    0,
+    0
+   ],
+   "sides": 12,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "horn_ring_2",
+   "name": "Anneau flottant bas",
+   "group": "corne",
+   "parent": "horn",
+   "primitive": "torus",
+   "pos": [
+    0,
+    -1.92,
+    1.48
+   ],
+   "size": [
+    0.95,
+    0.95,
+    0.07
+   ],
+   "color": "ring_cream",
+   "detail": "Second anneau crème plus petit, plus bas, incliné dans l'autre sens (-10° X, 12° Y).",
+   "rot": [
+    -10,
+    12,
+    0
+   ],
+   "sides": 12,
+   "ring_ratio": 0.12
+  },
+  {
+   "id": "ring_ball",
+   "name": "Boule rouge",
+   "group": "corne",
+   "parent": "horn_ring_1",
+   "primitive": "ico",
+   "pos": [
+    -0.5,
+    -2.05,
+    2.23
+   ],
+   "size": [
+    0.24,
+    0.24,
+    0.24
+   ],
+   "color": "ball_red",
+   "detail": "Petite boule rouge brillante au bord gauche de l'anneau haut, sphère facettée subdiv 0.",
+   "subdiv": 0
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_21_rhinoceros_corne_or`. Importer `reference.jpg` comme image de fond (Front) uniquement pour contrôle visuel. Créer les 13 matériaux de la palette (`mat_hide_orange`, `mat_hide_light`, `mat_hide_red`, `mat_hide_dark`, `mat_spiral_red`, `mat_gold`, `mat_ring_cream`, `mat_ball_red`, `mat_hoof_grey`, `mat_face_cream`, `mat_nostril_dark`, `mat_eye_green`, `mat_ear_pink`) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 1.3×1.9×1.0, centre (0,0.2,1.05)). Appliquer l'échelle (Ctrl+A) ; shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `chest` (icosphère 1.2×0.95×1.0 à (0,-0.75,1.0)) et `rump` (icosphère 1.2×0.9×0.95 à (0,0.75,1.0)), toutes deux orange. Le poitrail chevauche volontairement le corps central.",
+  "Poser les crêtes `crest_front` et `crest_mid` (cônes 4 côtés rouges, rot [-20,0,0] : pointe vers l'arrière), puis la crête `crest_rear` (cône 4 côtés, parenté à `rump`).",
+  "Ajouter la queue `tail` (cône 5 côtés rouge, rot [-60,0,0], parentée à `rump`) puis les épaulières `shoulder_plate` (boîte orange clair à x=+0.6, copie miroir).",
+  "Poser la spirale d'épaule `shoulder_spiral` (tore 10 côtés, ring_ratio 0.35, rot [0,90,0], parent `shoulder_plate`, copie miroir) ; l'anneau doit être à plat sur la face extérieure de l'épaulière.",
+  "Construire la plaque de croupe `rump_plate` (boîte orange clair à x=+0.6, parent `rump`, copie miroir) puis sa spirale `rump_spiral` (même tore que l'épaule, parent `rump_plate`, copie miroir).",
+  "Créer les pattes avant `fl_leg` (boîte taper 0.85 à x=+0.5, parent `chest`, copie miroir) puis leur rayure `fl_leg_band` (boîte rouge sombre 0.5×0.54×0.12 à z=0.62, parent `fl_leg`).",
+  "Ajouter les trois sabots gris de chaque patte avant : `fl_hoof_in` (x=0.3), `fl_hoof_mid` (x=0.5, le plus avancé à y=-0.9) et `fl_hoof_out` (x=0.7), icosphères subdiv 0 de 0.22×0.3×0.28 posées à z=0.14, copie miroir.",
+  "Construire les pattes arrière `rl_leg` (boîte taper 0.85 à x=+0.5, y=0.85, parent `rump`, copie miroir) puis sa rayure `rl_leg_band` (boîte rouge sombre à z=0.62, parent `rl_leg`).",
+  "Ajouter les deux sabots gris arrière `rl_hoof_in` (x=0.36) et `rl_hoof_out` (x=0.64), icosphères subdiv 0 de 0.24×0.32×0.28 à y=0.95, z=0.14, parentés à `rl_leg`, copie miroir. Vérifier que les quatre pattes touchent z=0.",
+  "Construire la tête : `head_skull` (icosphère subdiv 1, 0.95×0.9×0.8 à (0,-1.4,1.1), rouge, parent `chest`), puis le menton `chin` (boîte crème 0.7×0.5×0.2 à (0,-1.85,0.6), parent `head_skull`).",
+  "Poser le museau crème `snout` (boîte 0.8×0.55×0.55 à (0,-1.85,0.95), parent `head_skull`) et les deux narines sombres `nostril` (petits carrés 0.14×0.05×0.12 sur la face avant, copie miroir).",
+  "Ajouter les yeux verts `eye` (boîte émissive 0.1×0.14×0.12, copie miroir), les oreilles roses `ear` (cônes 4 côtés, rot [0,25,0], copie miroir) et les ailerons rouges `head_fin` (prismes triangulaires, copie miroir) sur le crâne.",
+  "Créer la corne dorée `horn` (cône 6 côtés 0.42×0.42×1.05 à (0,-1.98,1.75), rot [15,0,0], parent `head_skull`). Sa base doit tomber sur le museau, sa pointe à environ 2.28 m.",
+  "Ajouter les deux anneaux crème `horn_ring_1` (tore 12 côtés, rot [30,0,0], diamètre 1.15, parent `horn`) et `horn_ring_2` (rot [-10,12,0], diamètre 0.95, parent `horn`) sans les coller à la corne ; puis la boule rouge `ring_ball` au bord gauche de `horn_ring_1`.",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la capture (superposer les vues), vérifier que tout est en shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N) et nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs)."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments `emissive` (yeux) utilisent Emission (strength 2.0), pas de lumière de scène.",
+  "La corne `horn` est la pièce la plus haute du modèle au sommet de sa pointe (≈ 2.28 m) ; les anneaux `horn_ring_1` et `ring_ball` peuvent monter à ≈ 2.5 m mais ne touchent jamais la corne.",
+  "Les deux anneaux crème ne touchent pas la corne : laisser un écart d'au moins 0.2 m entre le tube de l'anneau et le cône.",
+  "Les deux spirales (`shoulder_spiral`, `rump_spiral`) sont des tores à plat sur les plaques, jamais des pièces qui traversent le corps.",
+  "Les quatre sabots gris `fl_hoof_*` et `rl_hoof_*` doivent toucher z=0 et ne jamais être sous le sol.",
+  "Les pièces se chevauchent volontairement (poitrail et corps, tête et poitrail) ; aucune géométrie n'est détachée de son parent sans raison, sauf les anneaux et la boule qui flottent.",
+  "Budget : ≤ 1600 triangles au total ; une icosphère = subdiv 1 maximum, les sabots en subdiv 0.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Livrer le modèle avec origine au sol (0,0,0) et rotation/échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra : tête basse, corne pointée vers l'avant, anneaux flottant à l'horizontale autour de la corne, pattes trapues écartées.",
+  "idle": "Respiration : poitrail (`chest`) ±2 % en Z sur 1.6 s ; les deux anneaux `horn_ring_1` et `horn_ring_2` tournent autour de l'axe de la corne à 20°/s ; la boule `ring_ball` suit l'anneau haut.",
+  "attack": "La tête (`head_skull`) s'abaisse de 15° vers -Y en 0.2 s, la corne reste inclinée vers l'avant ; les yeux `eye` passent de 2 à 6 d'émission ; les anneaux s'écartent de 0.1 m le long de l'axe."
+ },
+ "floating_vfx": [
+  "Les deux anneaux `horn_ring_1` et `horn_ring_2` et la boule `ring_ball` flottent autour de la corne sans la toucher. Option VFX (moteur de jeu, pas Blender) : une lueur dorée légère sur la corne et des petites étincelles blanches autour des anneaux."
+ ],
+ "checklist": [
+  "Vue Front : la corne dorée est centrée en X=0 et dépasse nettement le sommet de la tête.",
+  "Vue Front : les deux anneaux crème sont visibles autour de la corne, la boule rouge est à gauche en haut.",
+  "Vue Front : le museau crème est carré, deux narines sombres centrées sur la face avant.",
+  "Vue Profil : la corne est inclinée de 15° vers l'avant (-Y) ; les crêtes rouges sont sur le dos, la queue est la partie la plus reculée.",
+  "Vue Dessus : le corps est large et plat, les deux épaulières orange clair dépassent de chaque côté.",
+  "Les 8 sabots gris touchent z=0 ; aucun sabot n'est sous le sol.",
+  "Palette identique à la fiche (13 matériaux, 2 émissifs seulement : yeux ; anneaux et boule en glossy).",
+  "Shading Flat, 0 modificateur, ≤ 1600 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour la corne, la pointe monte vers +Z ; rot [15,0,0] la penche vers -Y sans la coucher.",
+  "Copies miroir : ne pas simplement mettre l'échelle X à -1 sans recalculer les normales ; utiliser la formule rot = [rx,-ry,-rz].",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Les anneaux crème ne doivent pas être collés à la corne : ils doivent flotter, sinon la silhouette devient un cône simple et perd son effet 'corne cerclée'."
+ ]
+}

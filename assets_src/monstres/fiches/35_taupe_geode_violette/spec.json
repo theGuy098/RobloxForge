@@ -1,0 +1,820 @@
+{
+ "id": "35",
+ "slug": "taupe_geode_violette",
+ "name": "Sanglier-taupe aux oreilles géode",
+ "reference_image": "refs/35.jpg",
+ "category": "quadrupede",
+ "summary": "Quadrupède trapu rose-marron, museau rose, couché bas sur ses pattes ; deux énormes oreilles de roche violette dressées à l'arrière du crâne, avec un intérieur de géode en anneaux rose pâle, magenta puis violet profond. Griffes et crocs crème, yeux jaunes, blocs de roche violet sombre sur les épaules et les hanches.",
+ "dimensions": {
+  "width": 2.2,
+  "depth": 3.0,
+  "height": 1.9
+ },
+ "poly_budget": 1500,
+ "silhouette": {
+  "front": "Tête large et basse au centre, museau rose qui pointe vers le spectateur ; deux oreilles en dôme violet qui dépassent largement de part et d'autre du crâne et montent plus haut que la tête ; deux blocs violets sombres sur les flancs des épaules ; pattes avant écartées avec trois griffes crème chacune.",
+  "side": "Corps long et bas, ventre presque au ras du sol ; tête avancée vers -Y avec museau rose en pointe légère ; oreille en dôme inclinée vers l'avant, dépassant du dos ; bloc violet sur l'épaule et sur la hanche ; petite queue courte relevée à l'arrière.",
+  "back": "Dos brun clair très arrondi, deux oreilles violettes en dôme qui se détachent nettement sur les côtés (déduit), une bosse de fourrure claire au centre du dos ; blocs violets de hanche visibles de part et d'autre de la queue (déduit).",
+  "top": "Ovale allongé : tête étroite à l'avant (-Y), corps large au milieu, deux grandes oreilles violettes disposées en V vers l'arrière, leurs ouvertures géodes tournées vers l'avant et vers le haut ; queue courte à l'arrière (déduite)."
+ },
+ "palette": [
+  {
+   "id": "rock_dark",
+   "name": "Roche violet sombre",
+   "hex": "#4A3B6B",
+   "use": "Coques des oreilles, blocs d'épaule et de hanche",
+   "finish": "matte"
+  },
+  {
+   "id": "geode_pale",
+   "name": "Géode rose pâle",
+   "hex": "#F4C2DC",
+   "use": "Anneau extérieur de l'intérieur des oreilles",
+   "finish": "matte"
+  },
+  {
+   "id": "geode_magenta",
+   "name": "Géode magenta",
+   "hex": "#D35FD0",
+   "use": "Anneau médian de l'intérieur des oreilles",
+   "finish": "matte"
+  },
+  {
+   "id": "geode_deep",
+   "name": "Géode violet profond",
+   "hex": "#8B2FB8",
+   "use": "Cœur de l'intérieur des oreilles",
+   "finish": "matte"
+  },
+  {
+   "id": "fur_brown",
+   "name": "Brun rosé",
+   "hex": "#C07A5E",
+   "use": "Corps, tête, pattes",
+   "finish": "matte"
+  },
+  {
+   "id": "fur_light",
+   "name": "Brun clair",
+   "hex": "#DB9C80",
+   "use": "Dos, arrière-train, bosse dorsale",
+   "finish": "matte"
+  },
+  {
+   "id": "snout_pink",
+   "name": "Museau rose",
+   "hex": "#D98FA3",
+   "use": "Museau en bloc",
+   "finish": "matte"
+  },
+  {
+   "id": "nose_dark",
+   "name": "Narines brun-rose foncé",
+   "hex": "#6B3A4C",
+   "use": "Narines",
+   "finish": "matte"
+  },
+  {
+   "id": "cream",
+   "name": "Crème",
+   "hex": "#F3E4C4",
+   "use": "Griffes, ruff des joues et du menton",
+   "finish": "matte"
+  },
+  {
+   "id": "eye_yellow",
+   "name": "Jaune œil",
+   "hex": "#F2C12E",
+   "use": "Yeux",
+   "finish": "emissive"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.1,
+    0.5
+   ],
+   "size": [
+    1.1,
+    1.5,
+    0.8
+   ],
+   "color": "fur_brown",
+   "detail": "Masse centrale trapue et plate, icosphère facettée allongée dans l'axe Y : racine de toute la hiérarchie. Le ventre frôle le sol vers z=0.3.",
+   "subdiv": 1
+  },
+  {
+   "id": "back_bump",
+   "name": "Bosse dorsale",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.3,
+    0.95
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.3
+   ],
+   "color": "fur_light",
+   "detail": "Bosse de fourrure brun clair au centre du dos, entre les deux oreilles, légèrement moins haute que les oreilles.",
+   "subdiv": 1
+  },
+  {
+   "id": "chest",
+   "name": "Poitrail",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.6,
+    0.5
+   ],
+   "size": [
+    1.0,
+    0.8,
+    0.8
+   ],
+   "color": "fur_brown",
+   "detail": "Poitrail large qui avance vers -Y et porte la tête, les épaules et les pattes avant.",
+   "subdiv": 1
+  },
+  {
+   "id": "neck_fold",
+   "name": "Pli de nuque",
+   "group": "corps",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.4,
+    0.8
+   ],
+   "size": [
+    0.8,
+    0.6,
+    0.5
+   ],
+   "color": "fur_light",
+   "detail": "Bourrelet clair qui fait la transition entre le poitrail et la tête, sous les oreilles.",
+   "subdiv": 1
+  },
+  {
+   "id": "rump",
+   "name": "Arrière-train",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    0.7,
+    0.52
+   ],
+   "size": [
+    1.0,
+    0.8,
+    0.75
+   ],
+   "color": "fur_light",
+   "detail": "Croupe brun clair, un peu plus haute que le poitrail (le dos descend vers l'avant).",
+   "subdiv": 1
+  },
+  {
+   "id": "tail_stub",
+   "name": "Queue courte",
+   "group": "corps",
+   "parent": "rump",
+   "primitive": "cone",
+   "pos": [
+    0,
+    1.2,
+    0.7
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.4
+   ],
+   "color": "fur_brown",
+   "detail": "Petit cône de queue incliné vers l'arrière (non visible sur la capture, déduit).",
+   "rot": [
+    -70,
+    0,
+    0
+   ],
+   "sides": 5
+  },
+  {
+   "id": "shoulder_rock_f",
+   "name": "Bloc d'épaule",
+   "group": "roche",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0.55,
+    -0.1,
+    0.7
+   ],
+   "size": [
+    0.5,
+    0.75,
+    0.6
+   ],
+   "color": "rock_dark",
+   "detail": "Bloc de roche violet sombre posé sur le flanc de l'épaule, miroir à gauche ; il déborde du corps de quelques centimètres.",
+   "rot": [
+    0,
+    0,
+    -10
+   ],
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "haunch_rock",
+   "name": "Bloc de hanche",
+   "group": "roche",
+   "parent": "rump",
+   "primitive": "ico",
+   "pos": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "size": [
+    0.45,
+    0.7,
+    0.55
+   ],
+   "color": "rock_dark",
+   "detail": "Second bloc de roche violet sombre sur le flanc arrière, miroir à gauche.",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "head",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "chest",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.95,
+    0.75
+   ],
+   "size": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "color": "fur_brown",
+   "detail": "Tête large et basse, icosphère facettée ; le sommet reste sous les oreilles.",
+   "subdiv": 1
+  },
+  {
+   "id": "snout",
+   "name": "Museau",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0,
+    -1.45,
+    0.6
+   ],
+   "size": [
+    0.5,
+    0.6,
+    0.42
+   ],
+   "color": "snout_pink",
+   "detail": "Museau rose en tronc de pyramide, rétréci vers l'avant (-Y) ; c'est le bloc le plus avancé de la tête.",
+   "taper": 0.8
+  },
+  {
+   "id": "nostril",
+   "name": "Narine",
+   "group": "tete",
+   "parent": "snout",
+   "primitive": "box",
+   "pos": [
+    0.12,
+    -1.76,
+    0.64
+   ],
+   "size": [
+    0.1,
+    0.05,
+    0.1
+   ],
+   "color": "nose_dark",
+   "detail": "Petite narine sombre sur la face avant du museau, miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "eye",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.28,
+    -1.15,
+    0.92
+   ],
+   "size": [
+    0.12,
+    0.05,
+    0.1
+   ],
+   "color": "eye_yellow",
+   "detail": "Œil jaune en fente, légèrement incliné vers l'intérieur, miroir à gauche.",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "brow",
+   "name": "Arcade",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "box",
+   "pos": [
+    0.28,
+    -1.13,
+    1.02
+   ],
+   "size": [
+    0.2,
+    0.08,
+    0.08
+   ],
+   "color": "fur_brown",
+   "detail": "Arcade brune qui surplombe l'œil et lui donne l'air fâché (inclinée vers l'intérieur), miroir à gauche.",
+   "rot": [
+    0,
+    10,
+    -15
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "cheek_ruff",
+   "name": "Ruff des joues",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "ico",
+   "pos": [
+    0.42,
+    -1.1,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.45
+   ],
+   "color": "cream",
+   "detail": "Touffe crème facettée de chaque côté du museau, au niveau de la mâchoire, miroir à gauche.",
+   "subdiv": 1,
+   "mirror_x": true
+  },
+  {
+   "id": "chin_ruff",
+   "name": "Ruff du menton",
+   "group": "tete",
+   "parent": "head",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -1.25,
+    0.46
+   ],
+   "size": [
+    0.45,
+    0.3,
+    0.3
+   ],
+   "color": "cream",
+   "detail": "Petite touffe crème sous le museau, entre les deux ruffs de joues.",
+   "subdiv": 1
+  },
+  {
+   "id": "ear_dome",
+   "name": "Oreille en dôme",
+   "group": "oreilles",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0.55,
+    0.45,
+    1.25
+   ],
+   "size": [
+    0.85,
+    0.7,
+    0.85
+   ],
+   "color": "rock_dark",
+   "detail": "Coque de roche violet sombre de l'oreille, en dôme incliné vers l'extérieur et l'avant ; miroir à gauche.",
+   "rot": [
+    20,
+    0,
+    20
+   ],
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "geode_pale",
+   "name": "Géode extérieure",
+   "group": "oreilles",
+   "parent": "ear_dome",
+   "primitive": "cylinder",
+   "pos": [
+    0.55,
+    0.25,
+    1.52
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.1
+   ],
+   "color": "geode_pale",
+   "detail": "Premier anneau rose pâle de la géode, disque à 10 côtés posé face à l'avant-haut (rot X=+35°) ; miroir à gauche.",
+   "rot": [
+    35,
+    0,
+    20
+   ],
+   "mirror_x": true,
+   "sides": 10
+  },
+  {
+   "id": "geode_magenta",
+   "name": "Géode médiane",
+   "group": "oreilles",
+   "parent": "geode_pale",
+   "primitive": "cylinder",
+   "pos": [
+    0.55,
+    0.22,
+    1.55
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.1
+   ],
+   "color": "geode_magenta",
+   "detail": "Anneau magenta, plus petit, collé devant l'anneau rose pâle ; miroir à gauche.",
+   "rot": [
+    35,
+    0,
+    20
+   ],
+   "mirror_x": true,
+   "sides": 10
+  },
+  {
+   "id": "geode_deep",
+   "name": "Cœur de géode",
+   "group": "oreilles",
+   "parent": "geode_magenta",
+   "primitive": "cylinder",
+   "pos": [
+    0.55,
+    0.19,
+    1.58
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.1
+   ],
+   "color": "geode_deep",
+   "detail": "Cœur violet profond au centre de l'oreille, le plus petit anneau ; miroir à gauche.",
+   "rot": [
+    35,
+    0,
+    20
+   ],
+   "mirror_x": true,
+   "sides": 10
+  },
+  {
+   "id": "fl_leg",
+   "name": "Patte avant",
+   "group": "pattes",
+   "parent": "chest",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.55,
+    0.2
+   ],
+   "size": [
+    0.42,
+    0.45,
+    0.4
+   ],
+   "color": "fur_brown",
+   "detail": "Patte avant trapue, légèrement plus étroite en haut (taper 0.85), descend du poitrail au sol ; miroir à gauche.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "fl_paw",
+   "name": "Pied avant",
+   "group": "pattes",
+   "parent": "fl_leg",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    -0.75,
+    0.07
+   ],
+   "size": [
+    0.5,
+    0.6,
+    0.14
+   ],
+   "color": "fur_brown",
+   "detail": "Pied plat qui dépasse vers l'avant (-Y), posé à z=0 ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "claw_fl_in",
+   "name": "Griffe avant interne",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.34,
+    -1.05,
+    0.05
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "color": "cream",
+   "detail": "Griffe crème pointant vers l'avant (-Y), côté interne ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_fl_mid",
+   "name": "Griffe avant centrale",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.5,
+    -1.08,
+    0.05
+   ],
+   "size": [
+    0.11,
+    0.11,
+    0.26
+   ],
+   "color": "cream",
+   "detail": "Griffe centrale, la plus longue des trois ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_fl_out",
+   "name": "Griffe avant externe",
+   "group": "pattes",
+   "parent": "fl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.66,
+    -1.05,
+    0.05
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "color": "cream",
+   "detail": "Griffe externe, identique à l'interne ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "rl_leg",
+   "name": "Patte arrière",
+   "group": "pattes",
+   "parent": "rump",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    0.7,
+    0.2
+   ],
+   "size": [
+    0.5,
+    0.6,
+    0.4
+   ],
+   "color": "fur_brown",
+   "detail": "Patte arrière trapue, taper 0.85 ; miroir à gauche.",
+   "mirror_x": true,
+   "taper": 0.85
+  },
+  {
+   "id": "rl_paw",
+   "name": "Pied arrière",
+   "group": "pattes",
+   "parent": "rl_leg",
+   "primitive": "box",
+   "pos": [
+    0.5,
+    0.45,
+    0.07
+   ],
+   "size": [
+    0.52,
+    0.55,
+    0.14
+   ],
+   "color": "fur_brown",
+   "detail": "Pied arrière plat posé à z=0 ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "claw_rl_in",
+   "name": "Griffe arrière interne",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.36,
+    0.2,
+    0.05
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "color": "cream",
+   "detail": "Griffe crème pointant vers -Y, côté interne ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_rl_mid",
+   "name": "Griffe arrière centrale",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.5,
+    0.18,
+    0.05
+   ],
+   "size": [
+    0.11,
+    0.11,
+    0.24
+   ],
+   "color": "cream",
+   "detail": "Griffe centrale arrière, la plus longue ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  },
+  {
+   "id": "claw_rl_out",
+   "name": "Griffe arrière externe",
+   "group": "pattes",
+   "parent": "rl_paw",
+   "primitive": "cone",
+   "pos": [
+    0.64,
+    0.2,
+    0.05
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "color": "cream",
+   "detail": "Griffe externe arrière, identique à l'interne ; miroir à gauche.",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "sides": 5
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.1 m, caméra orthographique Front (Num1) avec la capture refs/35.jpg en image de fond pour contrôle. Créer une collection `monster_35_taupe_geode_violette` et les 10 matériaux de la palette (`mat_rock_dark`, `mat_geode_pale`, `mat_geode_magenta`, `mat_geode_deep`, `mat_fur_brown`, `mat_fur_light`, `mat_snout_pink`, `mat_nose_dark`, `mat_cream`, `mat_eye_yellow`) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 1.1×1.5×0.8, centre (0,0.1,0.7)). Appliquer l'échelle (Ctrl+A), shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau.",
+  "Créer `chest` (icosphère 1.0×0.8×0.8 à (0,-0.6,0.7)), `neck_fold` (icosphère 0.8×0.6×0.5, parent `chest`) puis `rump` (icosphère 1.0×0.8×0.75 à (0,0.7,0.72)) et `back_bump` (icosphère 0.7×0.7×0.3 au centre du dos).",
+  "Ajouter `tail_stub` (cône 5 côtés, rot [-70,0,0], pointe vers +Y, parent `rump`) pour la queue courte, puis les blocs violets `shoulder_rock_f` (x=+0.55, rot Z=-10°) et `haunch_rock` (x=+0.6, rot Z=-8°) ; créer leurs copies miroir en x<0.",
+  "Construire la tête : `head` (icosphère 0.9×0.8×0.7 à (0,-0.95,0.95), parent `chest`), puis `snout` (boîte rose taper 0.8 vers -Y, parent `head`) et les deux `nostril` (petites boîtes sombres sur la face avant du museau, miroir).",
+  "Poser les yeux et sourcils : `eye` (boîte jaune émissive 0.12×0.05×0.1, rot [0,10,0], miroir) et `brow` (boîte brune 0.2×0.08×0.08, rot [0,10,-15], miroir) ; vérifier qu'ils sont bien sur la face avant de `head`.",
+  "Ajouter la crinière crème : `cheek_ruff` (icosphère 0.5×0.5×0.45 à x=+0.42, miroir) et `chin_ruff` (icosphère 0.45×0.3×0.3 au centre sous le museau), tous deux parentés à `head`.",
+  "Construire l'oreille gauche/droite en commençant par `ear_dome` (icosphère sombre 0.85×0.7×0.85 à (0.55,0.45,1.45), rot [20,0,20], miroir) qui sert de coque à toute la géode.",
+  "Créer les anneaux de géode : `geode_pale` (cylindre 10 côtés, 0.7×0.7×0.1, rot [35,0,20], face vers l'avant-haut, miroir), puis `geode_magenta` (0.5×0.5×0.1, collé devant, parent `geode_pale`) et `geode_deep` (0.3×0.3×0.1, parent `geode_magenta`), tous miroir.",
+  "Construire les pattes avant : `fl_leg` (boîte taper 0.85 à x=+0.5, y=-0.55, z=0.35, parent `chest`), `fl_paw` (boîte plate qui dépasse vers l'avant, z=0.1, parent `fl_leg`) ; créer ensuite la copie miroir en x<0.",
+  "Poser les griffes avant : `claw_fl_in`, `claw_fl_mid`, `claw_fl_out` (cônes crème 5 côtés, rot [90,0,0] pour pointer vers -Y, parent `fl_paw`), `claw_fl_mid` plus longue (0.26) que les deux autres (0.22) ; miroir.",
+  "Construire les pattes arrière : `rl_leg` (boîte taper 0.85 à x=+0.5, y=0.7, parent `rump`) puis `rl_paw` (boîte plate à z=0.1, parent `rl_leg`) ; vérifier que les pieds touchent exactement z=0.",
+  "Poser les griffes arrière : `claw_rl_in`, `claw_rl_mid`, `claw_rl_out` (cônes crème 5 côtés, rot [90,0,0], parent `rl_paw`), `claw_rl_mid` la plus longue (0.24) ; miroir.",
+  "Contrôle d'ensemble : comparer la vue Front, la vue Profil gauche et la vue Dessus à la capture ; vérifier que les quatre pieds touchent z=0, que les oreilles dépassent du dos et que les blocs violets sont bien sur les flancs.",
+  "Appliquer rotations et échelles (Ctrl+A) sur toutes les pièces, shading Flat partout (aucun Smooth), vérifier les normales (Shift+N), puis nommer chaque objet exactement par son id (suffixe `.L`/`.R` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` (ico, box, cone, cylinder, pyramid, crystal, wedge, triprism, torus, octa) : ne pas sculpter, ne pas ajouter de détails au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les anneaux de géode sont des disques plats à 10 côtés : pas de bords arrondis, ils restent nets pour garder l'effet de strates.",
+  "Les oreilles sont des coques de roche violet sombre ; les trois anneaux intérieurs ont des diamètres décroissants (0.7, 0.5, 0.3) et des couleurs qui passent du rose pâle au violet profond.",
+  "Le museau est en tronc de pyramide (taper 0.8), jamais une sphère lisse ; les narines sont des boîtes très fines.",
+  "Les yeux (`eye`) sont émissifs jaunes (Emission strength 2.0) ; pas de lumière de scène.",
+  "Les pattes avant et arrière ont un taper de 0.85 (haut plus étroit que bas) et leurs pieds sont posés à z=0.",
+  "Budget : ≤ 1500 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Livrer le modèle avec origine au sol (0,0,0) et rotation/échelle appliquées (Ctrl+A) sur tous les objets."
+ ],
+ "pose_animation": {
+  "notes": "Pose statique couchée et basse, face caméra à trois quarts : corps bas, museau en avant, pattes avant écartées, oreilles dressées vers l'arrière-haut, griffes crème visibles.",
+  "idle": "Respiration : `body_core` et `chest` ±2 % en Z sur 1.8 s ; les deux oreilles (`ear_dome`) oscillent de ±3° en Z en décalé de 0.3 s ; les anneaux de géode suivent l'oreille.",
+  "attack": "La tête (`head`) avance de 0.2 m vers -Y en 0.2 s, `snout` et les yeux suivent ; les oreilles se redressent de +10° en X ; les griffes avant (`claw_fl_*`) se tendent vers l'avant."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : petits éclats de cristal violet qui tombent des bords des oreilles."
+ ],
+ "checklist": [
+  "Vue Front : les deux oreilles violettes dépassent de chaque côté du crâne, symétrie parfaite en X=0.",
+  "Vue Front : museau rose centré, ruffs crème visibles de part et d'autre de la mâchoire.",
+  "Vue Profil : le museau est la partie la plus avancée (-Y) ; les oreilles sont à l'arrière du crâne.",
+  "Vue Dessus : les deux oreilles forment un V vers l'arrière, leurs ouvertures géodes tournées vers l'avant.",
+  "Les 4 pieds touchent z=0 ; aucune pièce n'est sous le sol.",
+  "Toutes les griffes sont crème et pointent vers -Y.",
+  "Palette identique à la fiche (10 matériaux, 1 émissif).",
+  "Shading Flat, 0 modificateur, ≤ 1500 triangles, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour pointer un cylindre vers -Y, utiliser rot [90,0,0] et ne pas échanger X/Z après rotation.",
+  "Disques de géode : rot X=+35° oriente la face vers -Y et vers le haut ; avec -35° elle regarderait vers l'arrière et disparaîtrait de la vue Front.",
+  "Copies miroir : utiliser la formule rot = [rx,-ry,-rz] ou le modificateur Mirror, jamais un simple scale X=-1 sans recalcul des normales.",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du modèle.",
+  "Les oreilles ne doivent pas être plus basses que le dos : elles doivent dépasser nettement de la bosse dorsale."
+ ]
+}

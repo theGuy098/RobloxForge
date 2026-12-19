@@ -1,0 +1,754 @@
+{
+ "id": "34",
+ "slug": "golem_livre_rose",
+ "name": "Golem livre rose",
+ "reference_image": "refs/34.jpg",
+ "category": "bipede",
+ "summary": "Petit golem blanc-crème trapu, bras et pieds en gros blocs facettés, ceinture et sangles brun cuir ; il porte dans le dos un énorme livre rose à couverture ornée d'or et tranche de pages blanches qui dépasse largement au-dessus de la tête. Yeux jaunes émissifs, langue violette en forme de marque-page qui pend du visage.",
+ "dimensions": {
+  "width": 1.4,
+  "depth": 0.8,
+  "height": 2.2
+ },
+ "poly_budget": 1200,
+ "silhouette": {
+  "front": "Tête large et basse à bandeau blanc horizontal au-dessus des deux yeux jaunes ; langue violette qui pend au centre du visage ; deux gros poings blancs posés de chaque côté du torse ; le livre rose dépasse de 0.9 m au-dessus de la tête, sa couverture et sa tranche de pages blanches visibles en haut.",
+  "side": "Corps court et massif, tête légèrement avancée (-Y) ; livre planté dans le dos, à l'arrière de la tête, avec son épaisseur de 0.3 m ; pieds blancs en bloc qui dépassent vers l'avant.",
+  "back": "Masse blanche arrondie du dos (déduit : non visible sur la capture) surmontée du grand livre rose qui occupe presque toute la largeur des épaules ; sangle brune qui barre le dos vers le côté droit ; talons gris clair au bas des jambes.",
+  "top": "Silhouette en ovale : tête et épaules au centre, livre rose large (0.95 m) qui s'étend vers l'arrière (+Y) au-dessus de la nuque, bras écartés de chaque côté et poings en saillie."
+ },
+ "palette": [
+  {
+   "id": "stone_white",
+   "name": "Blanc pierre",
+   "hex": "#EFEDE6",
+   "use": "Tête, bras, poings, pieds, jambes",
+   "finish": "matte"
+  },
+  {
+   "id": "stone_shade",
+   "name": "Gris pierre",
+   "hex": "#CFCBC0",
+   "use": "Bassin, joue, plaque ventrale, talons",
+   "finish": "matte"
+  },
+  {
+   "id": "leather",
+   "name": "Cuir brun",
+   "hex": "#8A5A3B",
+   "use": "Ceinture, sangles, épaulières, bracelets de bras",
+   "finish": "matte"
+  },
+  {
+   "id": "book_pink",
+   "name": "Rose livre",
+   "hex": "#E4417F",
+   "use": "Couverture avant du livre",
+   "finish": "glossy"
+  },
+  {
+   "id": "book_pink_dark",
+   "name": "Rose foncé",
+   "hex": "#B8306A",
+   "use": "Dos du livre",
+   "finish": "glossy"
+  },
+  {
+   "id": "page_white",
+   "name": "Blanc page",
+   "hex": "#F7F4EC",
+   "use": "Bloc de pages et tranche",
+   "finish": "matte"
+  },
+  {
+   "id": "gold",
+   "name": "Or",
+   "hex": "#E3B341",
+   "use": "Cadre et losange de la couverture, fermoir",
+   "finish": "metal"
+  },
+  {
+   "id": "eye_yellow",
+   "name": "Jaune œil",
+   "hex": "#FFE23A",
+   "use": "Yeux en fente",
+   "finish": "emissive"
+  },
+  {
+   "id": "tongue_violet",
+   "name": "Violet langue",
+   "hex": "#6E4BA8",
+   "use": "Langue-marque-page qui pend",
+   "finish": "matte"
+  }
+ ],
+ "parts": [
+  {
+   "id": "body_core",
+   "name": "Corps central",
+   "group": "corps",
+   "parent": null,
+   "primitive": "ico",
+   "pos": [
+    0,
+    0,
+    0.5
+   ],
+   "size": [
+    0.76,
+    0.62,
+    0.76
+   ],
+   "color": "stone_white",
+   "detail": "Masse centrale trapue, icosphère facettée : racine de toute la hiérarchie. Base posée sur z≈0.12 (pieds dessous).",
+   "subdiv": 1
+  },
+  {
+   "id": "pelvis",
+   "name": "Bassin",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.02,
+    0.2
+   ],
+   "size": [
+    0.6,
+    0.5,
+    0.22
+   ],
+   "color": "stone_shade",
+   "detail": "Bloc gris clair sous le corps, légèrement plus étroit que le torse (≈ 80 % de sa largeur)."
+  },
+  {
+   "id": "head_core",
+   "name": "Tête",
+   "group": "tete",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0,
+    -0.02,
+    1.0
+   ],
+   "size": [
+    0.64,
+    0.56,
+    0.6
+   ],
+   "color": "stone_white",
+   "detail": "Tête large et basse, un peu plus étroite que le livre ; icosphère facettée, sommet à z≈1.3.",
+   "subdiv": 1
+  },
+  {
+   "id": "brow",
+   "name": "Bandeau du front",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.3,
+    1.12
+   ],
+   "size": [
+    0.66,
+    0.14,
+    0.16
+   ],
+   "color": "stone_white",
+   "detail": "Grosse barre blanche horizontale qui surplombe les yeux ; elle déborde de la tête de 3 cm de chaque côté."
+  },
+  {
+   "id": "cheek",
+   "name": "Joue",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.27,
+    0.86
+   ],
+   "size": [
+    0.5,
+    0.12,
+    0.16
+   ],
+   "color": "stone_shade",
+   "detail": "Bande grise sous les yeux qui sépare le front de la bouche."
+  },
+  {
+   "id": "eye_l",
+   "name": "Œil",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "box",
+   "pos": [
+    0.16,
+    -0.3,
+    1.0
+   ],
+   "size": [
+    0.2,
+    0.05,
+    0.09
+   ],
+   "color": "eye_yellow",
+   "detail": "Fente jaune émissive, légèrement inclinée vers l'intérieur (-6° sur Z) ; copie miroir à gauche.",
+   "rot": [
+    0,
+    0,
+    -6
+   ],
+   "mirror_x": true
+  },
+  {
+   "id": "tongue",
+   "name": "Langue violette",
+   "group": "tete",
+   "parent": "head_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.36,
+    0.72
+   ],
+   "size": [
+    0.2,
+    0.12,
+    0.26
+   ],
+   "color": "tongue_violet",
+   "detail": "Bloc violet qui sort de la bouche et se courbe légèrement vers le bas (rot X=8°).",
+   "rot": [
+    8,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tongue_tip",
+   "name": "Bout de langue",
+   "group": "tete",
+   "parent": "tongue",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.37,
+    0.56
+   ],
+   "size": [
+    0.14,
+    0.1,
+    0.22
+   ],
+   "color": "tongue_violet",
+   "detail": "Prolongement vertical de la langue : elle pend plus bas que le menton et ressemble à un marque-page."
+  },
+  {
+   "id": "arm_u",
+   "name": "Bras",
+   "group": "bras",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.48,
+    0.0,
+    0.6
+   ],
+   "size": [
+    0.28,
+    0.28,
+    0.5
+   ],
+   "color": "stone_white",
+   "detail": "Bras court en bloc, légèrement conique (taper 0.9) ; copie miroir à gauche.",
+   "mirror_x": true,
+   "taper": 0.9
+  },
+  {
+   "id": "hand_u",
+   "name": "Poing",
+   "group": "bras",
+   "parent": "arm_u",
+   "primitive": "ico",
+   "pos": [
+    0.54,
+    -0.14,
+    0.42
+   ],
+   "size": [
+    0.34,
+    0.32,
+    0.3
+   ],
+   "color": "stone_white",
+   "detail": "Gros poing facetté, un peu plus gros que l'avant-bras, posé devant le torse (miroir à gauche).",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "arm_strap",
+   "name": "Bracelet de bras",
+   "group": "bras",
+   "parent": "arm_u",
+   "primitive": "torus",
+   "pos": [
+    0.48,
+    0.0,
+    0.62
+   ],
+   "size": [
+    0.36,
+    0.36,
+    0.1
+   ],
+   "color": "leather",
+   "detail": "Anneau de cuir qui serre le bras à mi-hauteur (axe Z, donc rot nulle) ; copie miroir.",
+   "mirror_x": true,
+   "sides": 10,
+   "ring_ratio": 0.25
+  },
+  {
+   "id": "shoulder_pad",
+   "name": "Épaulière",
+   "group": "cuir",
+   "parent": "body_core",
+   "primitive": "ico",
+   "pos": [
+    0.38,
+    -0.02,
+    0.95
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.26
+   ],
+   "color": "leather",
+   "detail": "Plaque de cuir arrondie sur l'épaule, ouvre la silhouette du torse ; copie miroir.",
+   "mirror_x": true,
+   "subdiv": 1
+  },
+  {
+   "id": "hip_pad",
+   "name": "Protège-hanche",
+   "group": "cuir",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.36,
+    0.02,
+    0.36
+   ],
+   "size": [
+    0.18,
+    0.28,
+    0.2
+   ],
+   "color": "leather",
+   "detail": "Petit bloc de cuir sur le flanc, à la jonction bras-bassin (déduit : vue de côté non visible) ; copie miroir.",
+   "mirror_x": true
+  },
+  {
+   "id": "leg_f",
+   "name": "Jambe",
+   "group": "jambes",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -0.04,
+    0.3
+   ],
+   "size": [
+    0.28,
+    0.3,
+    0.36
+   ],
+   "color": "stone_white",
+   "detail": "Jambe courte qui se rétrécit vers le pied (taper 0.9) ; copie miroir.",
+   "mirror_x": true,
+   "taper": 0.9
+  },
+  {
+   "id": "foot_f",
+   "name": "Pied",
+   "group": "jambes",
+   "parent": "leg_f",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    -0.12,
+    0.08
+   ],
+   "size": [
+    0.3,
+    0.36,
+    0.16
+   ],
+   "color": "stone_white",
+   "detail": "Gros pied blanc en bloc, il dépasse vers l'avant (-Y) ; posé à z=0 ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "foot_h",
+   "name": "Talon",
+   "group": "jambes",
+   "parent": "leg_f",
+   "primitive": "box",
+   "pos": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "size": [
+    0.3,
+    0.22,
+    0.16
+   ],
+   "color": "stone_shade",
+   "detail": "Talon gris clair à l'arrière du pied, à z=0 comme le pied avant ; miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "strap_belt",
+   "name": "Ceinture",
+   "group": "cuir",
+   "parent": "body_core",
+   "primitive": "torus",
+   "pos": [
+    0,
+    0,
+    0.5
+   ],
+   "size": [
+    0.82,
+    0.68,
+    0.1
+   ],
+   "color": "leather",
+   "detail": "Anneau de cuir horizontal (axe Z) qui fait le tour du torse à mi-hauteur.",
+   "sides": 12,
+   "ring_ratio": 0.2
+  },
+  {
+   "id": "strap_main",
+   "name": "Bandoulière",
+   "group": "cuir",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.28,
+    -0.33,
+    0.9
+   ],
+   "size": [
+    0.13,
+    0.05,
+    0.92
+   ],
+   "color": "leather",
+   "detail": "Bande de cuir qui barre le poitrail en diagonale, depuis le livre (en haut à droite) jusqu'à la hanche gauche ; rot Y=24° sur la pente.",
+   "rot": [
+    0,
+    24,
+    0
+   ]
+  },
+  {
+   "id": "belly_plate",
+   "name": "Plaque ventrale",
+   "group": "corps",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    -0.3,
+    0.42
+   ],
+   "size": [
+    0.34,
+    0.08,
+    0.26
+   ],
+   "color": "stone_shade",
+   "detail": "Plaque grise sur le ventre, juste sous la ceinture, qui casse le blanc du torse."
+  },
+  {
+   "id": "book_strap_r",
+   "name": "Sangle du livre",
+   "group": "livre",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0.46,
+    0.1,
+    1.2
+   ],
+   "size": [
+    0.08,
+    0.1,
+    0.6
+   ],
+   "color": "leather",
+   "detail": "Sangle de cuir verticale qui maintient le livre sur le côté droit, jusqu'au fermoir."
+  },
+  {
+   "id": "book_back",
+   "name": "Dos du livre",
+   "group": "livre",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.42,
+    1.62
+   ],
+   "size": [
+    0.92,
+    0.06,
+    1.2
+   ],
+   "color": "book_pink_dark",
+   "detail": "Plaque arrière rose foncé, côté opposé à la couverture (+Y) ; mêmes dimensions que la couverture."
+  },
+  {
+   "id": "pages_block",
+   "name": "Bloc de pages",
+   "group": "livre",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.3,
+    1.62
+   ],
+   "size": [
+    0.84,
+    0.2,
+    1.1
+   ],
+   "color": "page_white",
+   "detail": "Épaisseur du livre entre couverture et dos : bloc de pages blanches, légèrement plus étroit que la couverture."
+  },
+  {
+   "id": "book_cover",
+   "name": "Couverture avant",
+   "group": "livre",
+   "parent": "body_core",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.18,
+    1.62
+   ],
+   "size": [
+    0.92,
+    0.08,
+    1.2
+   ],
+   "color": "book_pink",
+   "detail": "Grande couverture rose glossy, tournée vers -Y (face visible) ; elle sort de la tête vers le haut à z≈2.2."
+  },
+  {
+   "id": "pages_top",
+   "name": "Tranche haute",
+   "group": "livre",
+   "parent": "book_cover",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.3,
+    2.14
+   ],
+   "size": [
+    0.84,
+    0.2,
+    0.08
+   ],
+   "color": "page_white",
+   "detail": "Pages visibles sur le bord supérieur du livre, au-dessus de la couverture."
+  },
+  {
+   "id": "pages_side",
+   "name": "Tranche droite",
+   "group": "livre",
+   "parent": "book_cover",
+   "primitive": "box",
+   "pos": [
+    0.44,
+    0.3,
+    1.62
+   ],
+   "size": [
+    0.04,
+    0.2,
+    1.1
+   ],
+   "color": "page_white",
+   "detail": "Tranche de pages visible côté droit (pas de copie gauche : elle est cachée par le corps)."
+  },
+  {
+   "id": "frame_top",
+   "name": "Cadre doré haut",
+   "group": "ornements",
+   "parent": "book_cover",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.1,
+    2.0
+   ],
+   "size": [
+    0.7,
+    0.03,
+    0.05
+   ],
+   "color": "gold",
+   "detail": "Filet doré horizontal en haut de la couverture, ressort de 2 cm devant la couverture."
+  },
+  {
+   "id": "frame_bottom",
+   "name": "Cadre doré bas",
+   "group": "ornements",
+   "parent": "book_cover",
+   "primitive": "box",
+   "pos": [
+    0,
+    0.1,
+    1.25
+   ],
+   "size": [
+    0.7,
+    0.03,
+    0.05
+   ],
+   "color": "gold",
+   "detail": "Filet doré horizontal en bas, sous la tête (partiellement caché par elle)."
+  },
+  {
+   "id": "frame_side",
+   "name": "Cadre doré côté",
+   "group": "ornements",
+   "parent": "book_cover",
+   "primitive": "box",
+   "pos": [
+    0.34,
+    0.1,
+    1.62
+   ],
+   "size": [
+    0.05,
+    0.03,
+    0.85
+   ],
+   "color": "gold",
+   "detail": "Filet doré vertical sur le bord de la couverture ; copie miroir à gauche.",
+   "mirror_x": true
+  },
+  {
+   "id": "diamond",
+   "name": "Losange doré",
+   "group": "ornements",
+   "parent": "book_cover",
+   "primitive": "octa",
+   "pos": [
+    0,
+    0.12,
+    1.62
+   ],
+   "size": [
+    0.24,
+    0.04,
+    0.32
+   ],
+   "color": "gold",
+   "detail": "Losange doré au centre de la couverture, plus haut que large ; octaèdre très plat (épaisseur 4 cm)."
+  },
+  {
+   "id": "clasp",
+   "name": "Fermoir",
+   "group": "livre",
+   "parent": "book_cover",
+   "primitive": "cylinder",
+   "pos": [
+    0.47,
+    0.2,
+    1.5
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.14
+   ],
+   "color": "gold",
+   "detail": "Gros bouton doré sur le côté droit du livre, axe X (rot Y=90°), 10 côtés.",
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "sides": 10
+  }
+ ],
+ "build_steps": [
+  "Préparer la scène : unités métriques, grille 0.5 m, caméra orthographique Front (Num1). Créer une collection `monster_34_golem_livre_rose`. Importer `reference.jpg` comme image de fond (Front) pour contrôle visuel uniquement. Créer les 9 matériaux de la palette (`mat_stone_white`, `mat_stone_shade`, `mat_leather`, `mat_book_pink`, `mat_book_pink_dark`, `mat_page_white`, `mat_gold`, `mat_eye_yellow`, `mat_tongue_violet`) avant tout objet.",
+  "Créer `body_core` (icosphère subdiv 1, mise à l'échelle 0.76×0.62×0.76, centre (0,0,0.5)), appliquer l'échelle (Ctrl+A), shading Flat. C'est la racine : tous les autres objets seront parentés (Ctrl+P, Keep Transform) à leur `parent` du tableau. Puis créer `pelvis` (boîte grise sous le corps).",
+  "Créer `head_core` (icosphère subdiv 1, 0.64×0.56×0.6 au centre (0,-0.02,1.0)), parentée à `body_core`. Vérifier que le sommet est à z≈1.3.",
+  "Visage : `brow` (barre blanche horizontale au-dessus des yeux), `cheek` (bande grise sous les yeux), puis `eye_l` (fente émissive, rot Z=-6°) avec sa copie miroir en X. Les yeux doivent rester à l'intérieur de la tête, sans décalage.",
+  "Langue : `tongue` (boîte violette, rot X=8°) puis `tongue_tip` (prolongement vertical) enfant de `tongue`. Elle doit dépasser du menton d'environ 6 cm vers -Y.",
+  "Bras : `arm_u` (boîte taper 0.9 à x=+0.48, z=0.6) et sa copie miroir. Vérifier que le bras reste à l'extérieur du torse (x≥0.34).",
+  "Poings et bracelets : `hand_u` (icosphère 0.34×0.32×0.3 à (0.54,-0.14,0.42), enfant de `arm_u`, miroir), puis `arm_strap` (tore cuir d'axe Z, rot nulle, centré à z=0.62, miroir).",
+  "Épaulières et protège-hanches : `shoulder_pad` (icosphère cuir à x=0.38, z=0.95, miroir) puis `hip_pad` (boîte cuir à x=0.36, z=0.36, miroir).",
+  "Jambes : `leg_f` (boîte taper 0.9 à x=0.3, z=0.3, miroir). Puis `foot_f` (grand pied blanc, z=0.08) et `foot_h` (talon gris clair, z=0.08), enfants de `leg_f`, avec copie miroir. Les pieds doivent toucher exactement z=0.",
+  "Ceinture : `strap_belt` (tore cuir 0.82×0.68×0.1 à z=0.5, 12 côtés, ring_ratio 0.2). Puis `belly_plate` (plaque grise sous la ceinture à z=0.42).",
+  "Bandoulière et sangle : `strap_main` (boîte cuir 0.13×0.05×0.92 à (0.28,-0.33,0.9), rot Y=24°) qui barre le poitrail ; puis `book_strap_r` (sangle cuir verticale à x=0.46, z=1.2) côté droit du livre.",
+  "Livre, couches du fond vers l'avant : `book_back` (plaque rose foncé à y=0.33), puis `pages_block` (bloc de pages blanches à y=0.2), puis `book_cover` (couverture rose à y=0.06, enfant de `body_core`).",
+  "Tranche des pages : `pages_top` (bloc blanc au bord supérieur du livre, z=2.19) et `pages_side` (tranche blanche à droite, x=0.46). Toutes deux enfants de `book_cover`.",
+  "Ornements dorés sur la couverture : `frame_top` (filet haut z=2.0), `frame_bottom` (filet bas z=1.1), `frame_side` (filet latéral à x=0.36 avec copie miroir) et `diamond` (octaèdre aplati au centre, 0.26×0.04×0.34).",
+  "Fermoir : `clasp` (cylindre doré 10 côtés, axe X via rot Y=90°, à x=0.5, y=0.1, z=1.45) enfant de `book_cover`. Il doit toucher la sangle `book_strap_r`.",
+  "Contrôle d'ensemble : comparer Front, Profil gauche et Dessus à la fiche, vérifier shading Flat, appliquer échelles et rotations (Ctrl+A), vérifier les normales (Shift+N), nommer chaque objet exactement par son id (suffixe `.L` pour les miroirs) et hiérarchiser selon la colonne parent."
+ ],
+ "constraints": [
+  "Style low-poly facetté : ombrage Flat partout, aucun modificateur Subdivision, aucun Smooth shading, aucune texture image.",
+  "Toutes les formes sont composées des 10 primitives de `primitives.py` : ne pas sculpter ni ajouter de détail au-delà de la liste.",
+  "Le monstre regarde vers -Y, centré en X=0, pieds posés exactement sur z=0 ; symétrie parfaite en X pour toutes les pièces marquées `mirror_x`.",
+  "Respecter les couleurs hex de la palette à l'identique ; un matériau par couleur, partagé entre tous les objets.",
+  "Les éléments émissifs (yeux) utilisent Emission strength 2.0, pas de lumière de scène.",
+  "Le livre dépasse la tête de 0.9 m : la couverture monte à z≈2.2, soit environ 1.7 fois la hauteur de la tête (sommet à z≈1.3).",
+  "Le livre est entièrement derrière la tête (y ≥ 0.06) : depuis la face, seule sa partie au-dessus de la tête reste visible, avec les pages en haut.",
+  "Les pièces se chevauchent volontairement (poings sur le torse, tête sur le corps) ; aucune géométrie détachée du parent sans raison.",
+  "Budget : ≤ 1200 triangles au total ; une icosphère = subdiv 1 maximum.",
+  "Chaque objet porte le nom de son `id` de pièce ; hiérarchie conforme à la colonne `parent`.",
+  "Le tore de la ceinture et les bracelets de bras gardent un ring_ratio ≤ 0.25 : ce sont des sangles fines, pas des bagues épaisses."
+ ],
+ "pose_animation": {
+  "notes": "Pose neutre statique face caméra, bras pendants légèrement écartés, poings devant le torse, langue violette qui pend au centre du visage.",
+  "idle": "Respiration : corps central (`body_core`) ±2 % en Z sur 1.8 s ; livre (`book_cover` et ses enfants) oscille de ±2° en Z en décalé de 0.2 s pour donner un effet de poids ; langue (`tongue`) ±3° en X.",
+  "attack": "Les poings (`hand_u`) avancent de 0.15 m vers -Y en 0.2 s, la langue (`tongue`) se tend vers le bas de 10° ; les yeux (`eye_l`) pulsent d'émission 2→4."
+ },
+ "floating_vfx": [
+  "Aucun objet flottant. Option VFX (moteur de jeu, pas Blender) : quelques particules dorées qui s'échappent du fermoir (`clasp`)."
+ ],
+ "checklist": [
+  "Vue Front : le livre rose dépasse nettement au-dessus de la tête, couverture et tranche de pages blanches visibles en haut.",
+  "Vue Front : le bandeau blanc surplombe les deux yeux jaunes, symétrie parfaite en X.",
+  "Vue Front : la langue violette pend au centre du visage sous la joue grise.",
+  "Vue Profil : le livre est entièrement derrière la tête, la tranche de pages dépasse vers le haut.",
+  "Vue Dessus : le livre est visible à l'arrière, large d'environ 0.95 m, les poings débordent des deux côtés.",
+  "Les 4 pieds touchent z=0 ; aucune pièce n'est sous le sol.",
+  "La sangle diagonale (`strap_main`) part du livre vers la hanche gauche, la ceinture fait le tour du torse.",
+  "Palette identique à la fiche (9 matériaux, 1 émissif) ; ombrage Flat, 0 modificateur, noms d'objets = ids."
+ ],
+ "pitfalls": [
+  "Oublier que `size` est donné AVANT rotation : pour la langue et la sangle, ne pas échanger X et Z après une rotation.",
+  "Copies miroir : ne pas mettre l'échelle X à -1 ; utiliser rot = [rx,-ry,-rz] ou le modificateur Mirror avec normales recalculées.",
+  "Le livre est derrière la tête, pas devant : son y doit être positif (+Y), sinon il masque le visage.",
+  "Ne pas lisser les icosphères : le côté facetté est l'identité visuelle du golem.",
+  "Le torus de la ceinture est horizontal (axe Z) : une rotation de 90° en X le transformerait en anneau vertical, ce qui est faux."
+ ]
+}
