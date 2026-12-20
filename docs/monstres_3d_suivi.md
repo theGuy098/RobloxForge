@@ -56,7 +56,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 28 | `28_crocodile_violet_herbe` | Crocodile violet à herbe | quadrupede | validé (réserves) | reprise : tête arrondie, crocs, crinière rose, brins verts, griffures OK ; corps trop anguleux en plaques, plaque du crâne plate, brins droits, tufs raides, 2650 triangles |
 | 29 | `29_dino_noir_croissants` | Dino noir à croissants rouges | bipede | validé | proche ; tête plus carrée, plaques de ventre rectangulaires, griffes trop saturées |
 | 30 | `30_dragonnet_rouge_ailes_beige` | Dragonnet rouge ailes beige | volant | validé | proche ; ailes en losanges, poings en blocs, tête lisse |
-| 31 | `31_corbeau_turquoise` | Corbeau turquoise | bipede | validé (réserves) | pose, tête, pieds OK ; grande aile en blocs, poitrail trop géométrique |
+| 31 | `31_corbeau_turquoise` | Corbeau turquoise | bipede | validé (réserves) | reprise : pieds en dégradé, bec et ventre, poitrail dégradé menthe, aile recolorée ; ailes en blocs facettés, écailles trop nettes, scintillements absents |
 | 32 | `32_ours_polaire_lune` | Ours polaire croissant de lune | quadrupede | validé | très proche ; griffes trop fines, tête un peu lisse, ~3600 triangles à décimer |
 | 33 | `33_phenix_eventails` | Phénix éventails | volant | validé | proche ; motifs en anneaux au lieu de volutes, tête plus arrondie, 7800 triangles à décimer |
 | 34 | `34_golem_livre_rose` | Golem livre rose | bipede | validé (réserves) | reprise : losange doré, ventre blanc, brides et sangle, livre ; dos du livre en pente, cadre doré trop régulier, touffe petite, langue en escalier, pied sous le sol |

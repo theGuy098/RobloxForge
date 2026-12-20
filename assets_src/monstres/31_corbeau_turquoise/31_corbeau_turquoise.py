@@ -143,14 +143,16 @@ make("body_core", ico((0.3, 0.4, 0.4), (0, 0.06, 0.56), 2, jitter=0.05), "body_t
 
 # --- poitrail menthe qui avance, ventre vert-jaune
 def chest_col(c, p):
-    return ramp([(0.0, "#c4f0dc"), (0.5, "#d4f4e0"), (1, "#c6eab0")], (1.0 - c.z) / 0.55)
+    return ramp([(0.0, "#bff2e0"), (0.5, "#d4f8e4"), (1, "#cdf0a8")], (1.0 - c.z) / 0.55)
 make("chest", ico((0.25, 0.22, 0.34), (0, -0.2, 0.72), 2, jitter=0.04), "mint", parent="body_core", mat_fn=chest_col)
-make("belly", ico((0.26, 0.26, 0.17), (0, -0.1, 0.37), 2, jitter=0.04), "belly_lime", parent="body_core")
+make("belly", ico((0.27, 0.27, 0.18), (0, 0.0, 0.36), 2, jitter=0.04), "belly_lime", parent="body_core")
 
 # --- écailles de poitrail (plumes triangulaires pointe en bas, plaquées sur le poitrail)
 def chest_y(x, z):
     q = 1 - (x / 0.25) ** 2 - ((z - 0.72) / 0.34) ** 2
     return -0.2 - 0.22 * math.sqrt(max(q, 0.0)) - 0.004
+def sc_col(c, p):
+    return ramp([(0, "#dcfaee"), (0.5, "#d8f8d0"), (1, "#cdf09a")], (0.95 - c.z) / 0.55)
 def scale_row(z, w, h, xs, th=0.025):
     parts = []
     for x in xs:
@@ -160,9 +162,9 @@ def scale_row(z, w, h, xs, th=0.025):
             pts += [(px, yy, pz), (px, yy - th, pz)]
         parts.append(hull(pts))
     return merge(*parts)
-make("chest_scale_1", scale_row(0.86, 0.2, 0.17, (-0.1, 0.1)), "mint", parent="chest")
-make("chest_scale_2", scale_row(0.64, 0.19, 0.2, (-0.12, 0.06, 0.2)), "belly_lime", parent="chest")
-make("chest_scale_3", scale_row(0.43, 0.18, 0.14, (0.0,)), "belly_lime", parent="belly")
+make("chest_scale_1", scale_row(0.86, 0.2, 0.17, (-0.1, 0.1)), "mint", parent="chest", mat_fn=sc_col)
+make("chest_scale_2", scale_row(0.64, 0.19, 0.2, (-0.12, 0.06, 0.2)), "mint", parent="chest", mat_fn=sc_col)
+make("chest_scale_3", scale_row(0.43, 0.18, 0.14, (0.0,)), "belly_lime", parent="belly", mat_fn=sc_col)
 
 # --- cou + tête
 make("neck", ico((0.25, 0.24, 0.22), (0, -0.16, 0.96), 2), "body_teal", mat_fn=lambda c, p: ramp([(0, "#41dcd5"), (1, "#27c3c1")], (1.1 - c.z) / 0.3))
@@ -177,7 +179,7 @@ bk0, bk1 = Vector((0, -0.42, 1.12)), Vector((0, -0.88, 1.04))
 def beak_col(c, p):
     return ramp([(0, "#c4f0a8"), (0.45, "#e6ee6a"), (1, "#f1e03f")], (-0.45 - c.y) / 0.4)
 make("beak_upper", cone(bk0, bk1, (0.15, 0.105), 4), "beak_yellow", parent="head", mat_fn=beak_col)
-make("beak_lower", cone(Vector((0, -0.44, 1.03)), Vector((0, -0.74, 0.95)), (0.09, 0.05), 4), "beak_deep", parent="head")
+make("beak_lower", cone(Vector((0, -0.44, 1.07)), Vector((0, -0.7, 1.01)), (0.08, 0.035), 4), "beak_deep", parent="head")
 # --- yeux fermés : fente courbe en sourire, de chaque côté de la tête
 def eye(s):
     def ex(y, z):
@@ -213,20 +215,21 @@ def leaf(cy, ztop, ztip, w, x0, x1, bulge=0.1, shoulder=0.35, side=1):
         pts += [(x0, y, z), (x1 - 0.04 * abs(y - cy) / w * 2, y, z)]
     zc = (ztop + ztip) / 2 + 0.05
     pts += [(x1 + bulge, cy - w * 0.08, zc + 0.08), (x1 + bulge * 0.7, cy + w * 0.2, zc - 0.1), (x1 + bulge * 0.5, cy, ztop - 0.1)]
+    pts.append(((x0 + x1) / 2 + bulge * 0.5, cy + w * 0.05, ztop + 0.0))
     pts = [(side * q[0], q[1], q[2]) for q in pts]
     return hull(pts)
 def wcol_top(c, p):   # dôme bleu-vert
-    return ramp([(0, "#1d86a0"), (0.5, "#25958a"), (1, "#3a9264")], (1.55 - c.z) / 0.7)
+    return ramp([(0, "#1a5a90"), (0.3, "#1f7886"), (0.65, "#33804e"), (1, "#5a822c")], (1.55 - c.z) / 0.8)
 def wcol_a(c, p):     # plume avant olive-jaune
-    return ramp([(0, "#6f9a40"), (0.4, "#8a8c34"), (1, "#7a6a22")], (1.2 - c.z) / 0.45)
+    return ramp([(0, "#8a9a30"), (0.4, "#9a8a22"), (1, "#8a6c1a")], (1.2 - c.z) / 0.45)
 def wcol_b(c, p):
-    return ramp([(0, "#5f7a30"), (1, "#5b5424")], (0.95 - c.z) / 0.5)
+    return ramp([(0, "#6a8a2c"), (1, "#7a7a22")], (0.95 - c.z) / 0.5)
 def wcol_c(c, p):
-    return ramp([(0, "#3f6a34"), (1, "#3b5a2a")], (0.65 - c.z) / 0.45)
-make("wing_big", leaf(-0.02, 1.5, 0.6, 0.8, 0.16, 0.4, 0.1, 0.3), "wing_green", parent="body_core", mat_fn=wcol_top)
+    return ramp([(0, "#4a8a34"), (1, "#2f6a40")], (0.65 - c.z) / 0.45)
+make("wing_big", leaf(0.0, 1.5, 0.6, 0.92, 0.16, 0.42, 0.1, 0.3), "wing_green", parent="body_core", mat_fn=wcol_top)
 make("wing_big_lower", leaf(0.12, 1.0, 0.36, 0.66, 0.16, 0.4, 0.09), "wing_olive", parent="body_core", mat_fn=wcol_b)
 make("wing_tip", leaf(0.18, 0.7, 0.14, 0.54, 0.16, 0.42, 0.07), "wing_olive", parent="wing_big_lower", mat_fn=wcol_c)
-make("wing_feather_1", leaf(0.0, 1.22, 0.58, 0.7, 0.24, 0.46, 0.1), "wing_olive", parent="wing_big", mat_fn=wcol_a)
+make("wing_feather_1", leaf(-0.1, 1.2, 0.5, 0.72, 0.24, 0.46, 0.1), "wing_olive", parent="wing_big", mat_fn=wcol_a)
 make("wing_feather_2", leaf(0.3, 1.25, 0.55, 0.4, 0.1, 0.34, 0.08), "wing_green", parent="wing_big", mat_fn=wcol_top)
 make("wing_feather_3", leaf(0.38, 0.9, 0.45, 0.32, 0.08, 0.3, 0.06), "wing_olive", parent="wing_big", mat_fn=wcol_b)
 make("wing_feather_4", leaf(0.42, 0.62, 0.32, 0.26, 0.08, 0.28, 0.05), "wing_dark", parent="wing_big", mat_fn=wcol_c)
@@ -249,15 +252,15 @@ for s, nm, lx, ly in ((1, "R", 0.2, 0.12), (-1, "L", -0.2, -0.02)):
     make("leg." + nm, tube((lx, ly, 0.38), (lx, ly - 0.04, 0.1), 0.12, 0.09, 6), "body_teal", parent="body_core", mat_fn=leg_col)
     def fcol(c, p, ly=ly):
         t = (c.y - ly) / -0.34
-        return ramp([(0, "#30c5be"), (0.3, "#7fd68a"), (0.75, "#c4e85a"), (1, "#c8ea5a")], t)
+        return ramp([(0, "#2fc6c2"), (0.45, "#4fd2b8"), (0.8, "#b4e866"), (1, "#c8ea5a")], t)
     foot = hull([(lx - 0.11, ly + 0.08, 0.0), (lx + 0.11, ly + 0.08, 0.0), (lx - 0.1, ly - 0.14, 0.0), (lx + 0.1, ly - 0.14, 0.0),
                  (lx - 0.08, ly + 0.07, 0.1), (lx + 0.08, ly + 0.07, 0.1), (lx - 0.06, ly - 0.1, 0.07), (lx + 0.06, ly - 0.1, 0.07)])
     make("foot." + nm, foot, "leg_yellow", parent="leg." + nm, mat_fn=fcol)
     toes = []
-    for ang, L in ((0, 0.3), (32, 0.23), (-32, 0.23)):
+    for ang, L in ((0, 0.26), (30, 0.2), (-30, 0.2)):
         a = math.radians(ang)
         base = Vector((lx + math.sin(a) * 0.03, ly - 0.08, 0.06)); tip = Vector((lx + math.sin(a) * L, ly - 0.08 - math.cos(a) * L, 0.03))
-        toes.append(tube(base, tip, 0.075, 0.05, 5))
+        toes.append(tube(base, tip, 0.09, 0.06, 5))
     make("toes." + nm, merge(*toes), "leg_yellow", parent="foot." + nm, mat_fn=fcol)
 
 # ================================================================= parentage
@@ -287,7 +290,7 @@ scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "Standard"
 world = bpy.data.worlds.new("W")
 wn = world.node_tree.nodes; wl = world.node_tree.links
-wn["Background"].inputs[0].default_value = (0.75, 0.82, 0.9, 1); wn["Background"].inputs[1].default_value = 1.15
+wn["Background"].inputs[0].default_value = (0.75, 0.82, 0.9, 1); wn["Background"].inputs[1].default_value = 1.45
 sky = wn.new("ShaderNodeBackground"); sky.inputs[0].default_value = (0.40, 0.65, 0.85, 1)
 lp = wn.new("ShaderNodeLightPath"); mix = wn.new("ShaderNodeMixShader")
 wl.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); wl.new(wn["Background"].outputs[0], mix.inputs[1])
