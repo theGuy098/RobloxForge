@@ -63,7 +63,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 35 | `35_taupe_geode_violette` | Sanglier-taupe aux oreilles géode | quadrupede | validé (réserves) | composition OK ; géodes en disques plats, museau trop boîte et trop rose |
 | 36 | `36_pegase_mecanique` | Pégase mécanique | volant | validé | très proche ; panneaux plus blancs, bas du torse massif, ~4250 triangles à décimer |
 | 37 | `37_golem_pierre_bleu` | Golem de pierre bleu | bipede | validé (réserves) | pose et palette OK ; tête en chapeau, poings plats, vues de côté faibles (pièces en coques), ~4000 triangles |
-| 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | validé (réserves) | après finition : corps oblique, bec, queue, ailes à os blanc OK ; tête anguleuse, crête et aile gauche trop grandes, ailes sans éclats |
+| 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | validé (réserves fortes) | reprise : crête dressée, ailes jaunes à taches et éclats, gorge en lentille, pattes bouffantes, queue compacte ; tête encore de face (bec de profil dans la capture), ailes en lames, éclats en losanges |
 
 ## Limites d'usage
 - Limite 5 h : reset à 2026-12-20 01:20 UTC (utilisation 62 % à 21:56 UTC) ; limite 7 j : 2026-12-26 20:00 UTC (9 %).
@@ -84,7 +84,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 Demande de l'utilisateur : retravailler d'abord les modèles validés avec le plus de réserves. Une passe = lire `reference.jpg` et `_compare.png`, corriger les écarts listés dans la colonne notes, ne garder que ce qui rapproche de la capture, relancer les 4 vues, relire, puis commiter. Après chaque passe : mettre à jour la ligne du monstre (notes) et la case ci-dessous.
 
 - **Fenêtre 1 (21:20 → 02:20 UTC)** : [x] 28 crocodile (tête en boîte) · [ ] 37 golem pierre (tête, poings, vues de côté) · [x] 23 requin (yeux, tête massive)
-- **Fenêtre 2 (02:20 → 07:20 UTC)** : [ ] 38 ptéro (tête, crête, aile) · [ ] 35 taupe (géodes, museau) · [ ] 34 golem livre (détails)
+- **Fenêtre 2 (02:20 → 07:20 UTC)** : [x] 38 ptéro (tête, crête, aile) · [ ] 35 taupe (géodes, museau) · [ ] 34 golem livre (détails)
 - **Fenêtre 3 (07:20 → 12:20 UTC)** : [ ] 27 dragon sakura (torse, bras, pétales) · [ ] 22 T-rex (cuisses, crâne, œil) · [ ] 18 loup (torse, tête 3/4)
 - **Si du temps reste** : 21 rhinocéros, 31 corbeau, 17 chauve-souris, 15 orque, 02 golem noir/blanc.
 - Après les passes : ré-exporter les GLB (`tools/monstres/export_fiches.py <numéros>`), renvoyer les assets modifiés (supprimer leur entrée de `art/export/monstres_fiches_model_ids.json` avant `upload.py monstresfiches`).
