@@ -274,7 +274,7 @@ def PZ(u, v, z):
     r = _ray(u, v); return CAP["loc"] + r * ((z - CAP["loc"].z) / r.z)
 YAW = math.radians(CAP["yaw"])
 HX = Vector((math.cos(YAW), math.sin(YAW), 0)); HY = Vector((-math.sin(YAW), math.cos(YAW), 0))
-def ringw(C, a, b, n=8, tilt=0.0):
+def ringw(C, a, b, n=10, tilt=0.0):
     return [tuple(C + HX * a * math.cos(2 * math.pi * k / n + math.pi / n) + HY * b * math.sin(2 * math.pi * k / n + math.pi / n)
                   + Vector((0, 0, -tilt * a * math.cos(2 * math.pi * k / n + math.pi / n)))) for k in range(n)]
 def slab(pts, d, t, bev=.02, seg=1, tilt=0.0):
@@ -297,7 +297,7 @@ make("body_core", sphere((.40, .50, .46), (.50, .85, 1.10), seg=10, rings=7), H_
 make("shoulder_plate_a", slab([(425, 314), (500, 322), (516, 345), (506, 394), (430, 394), (414, 350)], 6.3, .55, bev=.03), H_L, parent="body_core", smooth=not FLAT)
 make("shoulder_plate_b", slab([(494, 332), (556, 350), (568, 386), (532, 402), (470, 398)], 6.0, .55, bev=.03), H_L, parent="body_core", smooth=not FLAT)
 make("shoulder_plate_d", slab([(446, 428), (468, 392), (530, 398), (546, 470), (490, 492), (450, 496)], 5.9, .55, bev=.03), H_L, parent="body_core", smooth=not FLAT)
-make("shoulder_plate_c", slab([(520, 392), (556, 376), (588, 390), (600, 430), (592, 472), (572, 500), (540, 480), (520, 440)], 5.9, .5, bev=.04, seg=2), H_O, parent="body_core", smooth=not FLAT)
+make("shoulder_plate_c", slab([(520, 392), (556, 376), (588, 390), (600, 430), (592, 472), (572, 500), (540, 480), (520, 440)], 5.9, .5, bev=.04, seg=2), H_L, parent="body_core", smooth=not FLAT)
 make("shoulder_mass", slab([(434, 332), (500, 326), (572, 372), (590, 430), (574, 490), (520, 498), (456, 494), (440, 430)], 6.5, .8, bev=.04), H_O, parent="body_core", smooth=not FLAT)
 # crête rouge derrière la corne
 make("crest", merge(slab([(335, 340), (362, 300), (402, 290), (432, 330), (432, 400), (382, 420), (336, 400)], 6.9, .7, bev=.03),
@@ -305,8 +305,8 @@ make("crest", merge(slab([(335, 340), (362, 300), (402, 290), (432, 330), (432, 
 make("tail", cone_n(.10, .02, .5, (.8, 1.6, 1.0), eul(-60, 0, 0), n=5), H_R, parent="body_core")
 
 import math as _m
-_sp = [P(562 + (6 + 30 * k / 22) * _m.cos(k * .5) * .85, 432 + (6 + 30 * k / 22) * _m.sin(k * .5), 5.0) for k in range(0, 23)]
-vein("shoulder_spiral", "shoulder_plate_c", [tuple(p) for p in _sp], "spiral_red", w=.04)
+_sp = [P(552 + (4 + 34 * k / 15) * _m.cos(k * .55) * .85, 440 + (4 + 34 * k / 15) * _m.sin(k * .55), 5.0) for k in range(0, 16)]
+vein("shoulder_spiral", "shoulder_plate_c", [tuple(p) for p in _sp], "spiral_red", w=.05)
 # ======================================================================= PATTES
 def leg(nm, c0, c1, v0, v1, hw0, hw1, d0, d1, hd0, hd1, vlev, cols, par, bulge=.06, tilt=0.0):
     """Patte oblique : lofts d'anneaux horizontaux entre deux points px ; une couleur par rayure."""
@@ -336,11 +336,11 @@ def toes(nm, par, us, vc, ws, hs_, d_len=.42, base=.2):
     make(nm, merge(*bl), "hoof_grey", parent=par, smooth=not FLAT)
 
 # patte avant côté caméra (image droite) : pilier oblique du haut-droite vers le bas-gauche
-leg("fleg_r", 502, 444, 470, 692, 68, 56, 6.1, 5.2, .46, .40, [470, 540, 575, 606, 650, 692], [1, 0, 1, 0, 0], "body_core", tilt=.45)
-toes("fleg_r_hooves", "fleg_r", [398, 448, 494], 692, [.24, .30, .26], [.30, .38, .30], d_len=.36)
+leg("fleg_r", 510, 450, 470, 696, 66, 68, 6.1, 5.2, .46, .42, [470, 540, 575, 606, 650, 696], [1, 0, 1, 0, 0], "body_core", tilt=.85, bulge=.10)
+toes("fleg_r_hooves", "fleg_r", [392, 446, 500], 702, [.26, .32, .28], [.32, .42, .34], d_len=.38)
 # patte avant côté éloigné (image gauche)
-leg("fleg_l", 236, 232, 470, 660, 52, 76, 6.3, 5.3, .40, .38, [470, 565, 610, 640, 662], [1, 0, 1, 0], "body_core", bulge=.0, tilt=.4)
-toes("fleg_l_hooves", "fleg_l", [186, 234, 285], 688, [.22, .28, .24], [.28, .36, .28], d_len=.36)
+leg("fleg_l", 226, 232, 470, 652, 48, 82, 6.3, 5.3, .40, .40, [470, 565, 610, 640, 652], [1, 0, 1, 0], "body_core", bulge=.04, tilt=.5)
+toes("fleg_l_hooves", "fleg_l", [190, 238, 285], 678, [.24, .30, .26], [.30, .40, .32], d_len=.38)
 # pattes arrière
 leg("rleg_r", 566, 562, 520, 645, 40, 30, 6.9, 6.2, .34, .30, [520, 580, 610, 645], [1, 0, 1], "body_core", bulge=.0)
 toes("rleg_r_hooves", "rleg_r", [549, 565, 582], 652, [.13, .15, .13], [.17, .2, .17], d_len=.3, base=.12)
@@ -349,17 +349,28 @@ toes("rleg_l_hooves", "rleg_l", [318, 342, 366], 636, [.14, .16, .14], [.17, .2,
 
 # ======================================================================= TÊTE
 make("head_skull", slab([(250, 505), (252, 440), (330, 420), (425, 425), (432, 500)], 5.7, .7, bev=.03), H_O, parent="body_core", smooth=not FLAT)
-make("snout", slab([(252, 510), (428, 498), (425, 565), (305, 592), (255, 556)], 5.1, .8, bev=.09, seg=3), "face_cream", parent="head_skull", smooth=True)
+make("snout", slab([(252, 510), (428, 498), (425, 565), (305, 592), (255, 556)], 5.1, .8, bev=.035, seg=1), "face_cream", parent="head_skull", smooth=False)
 make("chest_under", slab([(312, 598), (405, 590), (410, 622), (332, 636), (305, 616)], 5.7, .5, bev=.02), H_O, parent="body_core", smooth=not FLAT)
-decalp("nostril_l", "snout", [(266, 530), (285, 528), (287, 545), (268, 546)], "nostril_dark")
-decalp("nostril_r", "snout", [(370, 523), (390, 521), (391, 540), (372, 542)], "nostril_dark")
-decalp("eye_r", "head_skull", [(398, 482), (418, 476), (424, 492), (404, 497)], "eye_green")
+decalp("nostril_l", "snout", [(262, 524), (290, 522), (292, 550), (264, 552)], "nostril_dark")
+decalp("nostril_r", "snout", [(366, 518), (394, 516), (395, 544), (368, 546)], "nostril_dark")
+make("brow_r", slab([(385, 472), (418, 418), (466, 394), (474, 440), (444, 490), (396, 497)], 5.45, .5, bev=.03), H_O, parent="head_skull", smooth=not FLAT)
+make("brow_l", slab([(220, 446), (255, 424), (275, 470), (270, 506), (232, 502)], 5.4, .5, bev=.03), H_O, parent="head_skull", smooth=not FLAT)
+make("eye_r", slab([(384, 486), (406, 478), (420, 490), (416, 506), (390, 506)], 5.3, .08, bev=0), "eye_green", parent="head_skull", smooth=False)
 make("ear_r", slab([(380, 455), (428, 398), (470, 388), (462, 455), (420, 478)], 5.6, .3, bev=.015), "ear_pink", parent="head_skull", smooth=not FLAT)
 make("ear_l", slab([(222, 442), (252, 426), (270, 458), (242, 474)], 5.6, .25, bev=.015), "ear_pink", parent="head_skull", smooth=not FLAT)
 
 # ======================================================================= CORNE + ANNEAUX + BOULE
-_hb, _ht = P(326, 500, 5.45), P(281, 252, 5.45)
-make("horn", cone_n(.31, .015, (_ht - _hb).length, tuple(_hb), frame(_hb, _ht), n=7), "gold", parent="head_skull", smooth=not FLAT)
+_hb, _ht = P(322, 508, 5.45), P(283, 252, 5.45)
+def ogive_horn(a, b, R, n=9, prof=.72):
+    Rm = frame(a, b); L = (b - a).length; pts = []
+    for t in (0, .12, .26, .42, .6, .78, .92):
+        r = R * (1 - t) ** prof
+        for k in range(n):
+            ang = 2 * math.pi * k / n + .3 * t
+            pts.append(Vector(a) + Rm @ Vector((r * math.cos(ang), r * math.sin(ang), L * t)))
+    pts.append(Vector(b))
+    return hull([tuple(p) for p in pts], bev=0.0)
+make("horn", ogive_horn(_hb, _ht, .36, prof=.68), "gold", parent="head_skull", smooth=not FLAT)
 make("horn_ring_1", torus_axis(.66, .032, tuple(P(294, 335, 5.6)), Matrix.Rotation(math.radians(24), 3, HX), n=40, m=6, axis='z'), "ring_cream", parent="horn")
 make("horn_ring_2", torus_axis(.47, .032, tuple(P(310, 395, 5.5)), Matrix.Rotation(math.radians(24), 3, HX), n=40, m=6, axis='z'), "ring_cream", parent="horn")
 make("ring_ball", sphere((.12, .12, .12), tuple(P(215, 290, 5.6)), seg=8, rings=6), "ball_red", parent="horn_ring_1", smooth=True)
