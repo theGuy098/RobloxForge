@@ -272,9 +272,10 @@ def Z(zx, zy):   # coordonnées de la capture zoomée x2 (recadrage 40,340) -> p
     return (40 + zx / 2, 340 + zy / 2)
 def PZ(*pts): return [Z(*p) for p in pts]
 S, SS, LE = "stone_white", "stone_shade", "leather"
+S0 = "stone_white"
 
 # ---------- corps brun (masse centrale) + bassin
-make("body_core", sphere((.42, .34, .38), at_y(330, 690, 0.0) + Vector((0, 0, 0))), LE)
+make("body_core", sphere((.42, .34, .38), at_y(330, 690, 0.0) + Vector((0, 0, 0))), (S0, LE), mat_fn=lambda p, c: 1 if (c.x < -.2 or (c.x > .05 and c.z > .45 and c.y > -.1)) else 0)
 BODYC = at_y(330, 690, 0.0)
 
 # ---------- tête : masse du visage (blanc), calotte (touffe), sourcil en V
@@ -301,11 +302,12 @@ make("tongue_r", ex(PZ((468, 640), (630, 640), (635, 755), (468, 765)), -.35, -.
 
 # ---------- bras droit du golem (côté gauche de l'image) et poing
 make("fist_r", ex(PZ((30, 445), (85, 430), (150, 470), (158, 640), (108, 680), (28, 640), (20, 520)), -.2, .02, bev=.025, seg=2, pinch=.2, belly=.03), S, parent="body_core")
-make("arm_strap_r", ex(PZ((115, 380), (190, 430), (205, 720), (150, 760), (110, 700)), -.18, -.02, bev=.015), LE, parent="body_core")
+make("arm_strap_r", ex([(92,545),(135,552),(155,610),(165,690),(205,725),(190,762),(130,745),(104,695),(88,615)], -.2, -.0, bev=.015, seg=1, pinch=.1), LE, parent="body_core")
 
 # ---------- bras gauche (côté droit de l'image) : bracelet cuir et gros poing à doigts roulés
 make("arm_l", ex(PZ((940, 520), (1100, 590), (1110, 700), (1000, 830), (930, 760), (900, 600)), -.2, .06, bev=.03, seg=2, pinch=.2, belly=.04), S, parent="body_core")
-make("arm_strap_l", ex(PZ((870, 372), (1000, 385), (1050, 450), (1015, 600), (990, 830), (930, 800), (960, 560), (940, 470), (880, 440)), -.15, .0, bev=.015), LE, parent="body_core")
+ARC = [(385,640),(405,575),(450,528),(505,512),(552,535),(585,595),(592,670),(575,745),(540,762),(548,690),(540,620),(515,575),(480,566),(447,590),(430,645),(428,700)]
+make("arm_strap_l", ex(ARC, -.14, .02, bev=.015, seg=1, pinch=.1, belly=.0), LE, parent="body_core")
 fistL = PZ((768, 655), (850, 598), (950, 602), (985, 700), (990, 800), (905, 862), (815, 835), (775, 775))
 make("fist_l", ex(fistL, -.3, -.08, bev=.03, seg=2, pinch=.15, belly=.04), S, parent="arm_l")
 for i, (a, b) in enumerate((((775, 660), (975, 690)), ((775, 715), (985, 750)), ((790, 770), (960, 815)))):
@@ -335,13 +337,13 @@ def slab(poly_xz, y0, y1, bev=.012, seg=1):
     for (x, z) in poly_xz: pts += [(x, y0, z), (x, y1, z)]
     return hull(pts, bev, seg)
 make("pages_block", merge(*[bk(slab(pl, .08, .31, .008)) for pl in (
-    ((-.405, .02), (.60, .02), (.50, 1.12), (.40, 1.25), (-.405, 1.25)),
-    ((-.39, .02), (.64, .02), (.51, 1.14), (.40, 1.30), (-.39, 1.30)),
-    ((-.37, .02), (.67, .03), (.51, 1.11), (.395, 1.355), (-.37, 1.355)))]), "page_white", parent="book_cover")
+    ((-.405, .02), (.52, .02), (.46, 1.12), (.40, 1.25), (-.405, 1.25)),
+    ((-.39, .02), (.55, .02), (.48, 1.14), (.40, 1.30), (-.39, 1.30)),
+    ((-.37, .02), (.58, .03), (.50, 1.11), (.395, 1.355), (-.37, 1.355)))]), "page_white", parent="book_cover")
 make("book_back", bk(slab(((-.50, -.02), (.76, -.02), (.62, 1.0), (.53, 1.41), (.10, 1.43), (.07, 1.38), (-.18, 1.38), (-.2, 1.34), (-.5, 1.32)), .30, .40, .02)), "book_pink_dark", parent="book_cover")
-make("book_rim_top", bk(hull([(-.44, -.01, 1.14), (.45, -.01, 1.14), (-.44, .09, 1.19), (.45, .09, 1.19), (-.44, -.0, 1.19), (.45, .0, 1.19)], .01, 1)), "book_pink", parent="book_cover")
+make("book_rim_top", bk(hull([(-.45, -.035, 1.10), (.46, -.035, 1.10), (-.45, .13, 1.10), (.46, .13, 1.10), (-.45, -.035, 1.205), (.46, -.035, 1.205), (-.45, .13, 1.205), (.46, .13, 1.205)], .03, 2)), "book_pink", parent="book_cover")
 G = "gold"
-def goldline(p, q, w=.02):
+def goldline(p, q, w=.03):
     a, b = Vector(p), Vector(q); u = (b - a); L = u.length
     bm = block((w, .016, L + w), (0, 0, 0), bev=.003, seg=1)
     R = frame(a, b, Vector((0, -1, 0)))
@@ -352,16 +354,18 @@ gl = [goldline((-.37, y_g, .98), (-.30, y_g, .55)), goldline((.355, y_g, .98), (
       goldline((-.33, y_g, 1.02), (.0, y_g, 1.02)), goldline((.0, y_g, 1.02), (.30, y_g, 1.02)), goldline((.30, y_g, 1.02), (.355, y_g, .98))]
 make("frame_gold", merge(*gl), G, parent="book_cover", smooth=False)
 dm = []
-for (a, b) in (((-.02, .72), (-.11, .62)), ((-.11, .62), (.05, .46)), ((.05, .46), (.16, .56)), ((.16, .56), (-.02, .72))):
-    dm.append(goldline((a[0], y_g, a[1]), (b[0], y_g, b[1]), .018))
+DIA = ((-.03, .97), (.13, .83), (.07, .71), (-.09, .85))
+for i in range(4):
+    a, b = DIA[i], DIA[(i + 1) % 4]
+    dm.append(goldline((a[0], y_g, a[1]), (b[0], y_g, b[1]), .026))
 make("diamond_gold", merge(*dm), G, parent="book_cover", smooth=False)
 # sangle droite du livre et fermoir doré (plaque + boulon)
 make("clasp_plate", bk(slab(((.52, .44), (.76, .50), (.73, .93), (.52, .91)), .14, .42, .02)), G, parent="book_cover")
-make("book_strap_r", merge(bk(slab(((.40, .30), (.52, .36), (.52, .91), (.74, .99), (.54, 1.02), (.40, .55)), .10, .40, .015)),
+make("book_strap_r", merge(bk(slab(((.40, .30), (.52, .36), (.52, .86), (.64, .92), (.54, .95), (.40, .55)), .10, .40, .015)),
                            bk(slab(((.30, .40), (.55, .44), (.55, .54), (.30, .52)), -.02, .34, .015))), LE, parent="book_cover")
 make("clasp_bolt", bk(hull([(.74, .20, .52), (.74, .36, .52), (.74, .20, .68), (.74, .36, .68), (.82, .23, .54), (.82, .33, .54), (.82, .23, .66), (.82, .33, .66)], .012, 1)), G, parent="clasp_plate")
 # sangle en travers de la poitrine
-make("strap_chest", ex(PZ((690, 150), (760, 185), (990, 150), (1010, 215), (960, 230), (790, 290), (700, 250)), -.12, .0, bev=.012), LE, parent="body_core")
+make("strap_chest", ex([(398,478),(440,462),(500,438),(548,395),(572,388),(580,412),(556,458),(500,492),(440,508),(402,500)], -.16, -.02, bev=.015, seg=1, pinch=.1), LE, parent="body_core")
 
 
 # ======================================================================= parentage (matrices à jour d'abord)
@@ -380,7 +384,7 @@ corners = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo = Vector([min(c[i] for c in corners) for i in range(3)]); hi = Vector([max(c[i] for c in corners) for i in range(3)])
 center = (lo + hi) / 2; size = max(hi - lo)
 print("dims:", [round(x, 2) for x in (hi - lo)])
-scene.render.engine = "CYCLES"; scene.cycles.device = "CPU"; scene.cycles.samples = 48
+scene.render.engine = "CYCLES"; scene.cycles.device = "CPU"; scene.cycles.samples = 10 if os.environ.get("QUICK") else 48
 scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "Standard"
 world = bpy.data.worlds.new("W")
