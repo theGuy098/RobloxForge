@@ -47,7 +47,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 19 | `19_baleine_navire_squelette` | Baleine-navire squelette | flottant | validé | très proche de la capture ; écarts : côtes moins fines, bateau plus propre, crâne plus blanc, ~4 750 triangles |
 | 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | validé | très proche de la capture ; écarts : casque plus lisse, gemmes sans dégradé, dessous du pot, ~4 400 triangles |
 | 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | validé (réserves) | après finition : pattes avant en piliers obliques, tête, corne, anneaux OK ; aplats trop propres, pattes arrière simplifiées, bord droit +25 px, ~6900 triangles |
-| 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | validé (réserves fortes) | 2 passes ; halo, griffes, palette OK ; écarts : pose trop horizontale (la capture est dressée), tête trop à droite, tibias en blocs ; à reprendre en passe de finition, ~4 800 triangles |
+| 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | validé (réserves) | après finition : dressé de face comme la capture, mâchoire, griffes, queue, halo OK ; cuisses en sphères régulières, crâne trop lisse, œil trop plat, vues 360 ° non propres |
 | 23 | `23_requin_violet_planete` | Requin violet à planète | volant | validé (réserves) | après finition : pose de tête 3/4, lèvre, dents, planète, dorsal OK ; yeux mal placés, tête massive, gueule rouge unie, branchies en barres |
 | 24 | `24_loup_etoile_bleu` | Loup étoile bleu | quadrupede | validé | pose et silhouette OK ; tête un peu lisse, pieds en blocs |
 | 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | validé | proche ; tête plus bombée, pont plus aéré, étoiles en volumes |

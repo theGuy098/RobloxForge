@@ -32,6 +32,8 @@ def add_mat(id_, hexc, finish, emis=1.0):
     if finish == "emissive":
         b.inputs["Emission Color"].default_value = col
         b.inputs["Emission Strength"].default_value = emis
+    if id_ in ("cream_claw",):
+        b.inputs["Emission Color"].default_value = col; b.inputs["Emission Strength"].default_value = .2
     M[id_] = m
 for c in spec["palette"]:
     add_mat(c["id"], "#F5C882" if c["id"] == "gold_glow" else c["hex"], c["finish"])  # éclats : teinte crème-or de la capture
@@ -112,7 +114,7 @@ def merge(*bms):
     return out
 
 # ----------------------------------------------------------------------- pose : le monstre est modélisé face à -Y puis pivoté
-BODY_YAW = -12.0
+BODY_YAW = 0.0
 BODY = Matrix.Rotation(math.radians(BODY_YAW), 4, 'Z')
 
 OBJ = {}
@@ -136,7 +138,7 @@ def make(name, bm, mats, parent=None, smooth=True, mat_fn=None, world=False):
     return ob
 
 # ----------------------------------------------------------------------- caméra de la capture
-CAP = dict(res=(640, 950), fov=40, dist=5.2, height=2.05, pitch=10.4, yaw=0.0, shift=(-0.072, -0.01))
+CAP = dict(res=(640, 950), fov=40, dist=5.2, height=2.05, pitch=10.4, yaw=0.0, shift=(-0.072, -0.045))
 CAP["loc"] = Vector((CAP["dist"] * math.sin(math.radians(CAP["yaw"])), -CAP["dist"] * math.cos(math.radians(CAP["yaw"])), CAP["height"]))
 cam_cap = bpy.data.cameras.new("cam_capture"); cam_cap.sensor_fit = "VERTICAL"; cam_cap.angle_y = math.radians(CAP["fov"])
 cam_cap.shift_x, cam_cap.shift_y = CAP["shift"]
@@ -157,65 +159,91 @@ def px_to_world(px, py, depth):
     A = Matrix(((px1.x, py1.x), (px1.y, py1.y))); sol = A.inverted() @ (Vector((px, py)) - p0)
     return c0 + rt * sol.x + up * sol.y, rt, up, fwd
 
-# ======================================================================= CORPS (repère local : face à -Y, pieds à z=0)
+# ======================================================================= CORPS (coordonnées monde, posées au pixel sur la capture)
 RM, RD, GOLD, CL = "red_main", "red_dark", "gold_yellow", "cream_claw"
-make("torso", sphere((.34, .54, .46), (-.08, .16, .98), seg=10, rings=7), RM)
-make("rump", sphere((.24, .26, .24), (-.02, .50, .76), seg=9, rings=6), RD, parent="torso")
-make("throat", hull([(-.25, -.50, 1.12), (.25, -.50, 1.12), (-.30, -.22, 1.18), (.30, -.22, 1.18),
-                     (-.31, -.52, .92), (.31, -.52, .92), (-.34, -.20, .90), (.34, -.20, .90),
-                     (-.20, -.46, .58), (.20, -.46, .58), (-.22, -.18, .56), (.22, -.18, .56), (0, -.58, .76)], bev=.02, seg=1), GOLD, parent="torso")
-make("belly_plate", hull([(.10, -.12, .62), (.36, -.05, .60), (.10, -.40, .60), (.36, -.34, .58),
-                          (.10, -.12, .98), (.36, -.05, 1.0), (.10, -.40, .98), (.36, -.34, .90)], bev=.03, seg=1),
+CAMP = cam_cap_ob.matrix_world.translation.copy()
+def ray_dir(px, py):
+    p, rt, up, fwd = px_to_world(px, py, 5.0)
+    return (p - CAMP).normalized()
+def Q(px, py, d):
+    return px_to_world(px, py, d)[0]
+def G(px, py, z=0.0):
+    r = ray_dir(px, py); t = (z - CAMP.z) / r.z
+    return CAMP + r * t
+def GZ(px, py, z):
+    return G(px, py, 0.0) + Vector((0, 0, z))
+def depth_of(p):
+    fwd = cam_cap_ob.matrix_world.to_3x3() @ Vector((0, 0, -1)); return (p - CAMP).dot(fwd)
+def mpp(d): return d / ((CH / 2) / math.tan(math.radians(CAP["fov"] / 2)))
+
+# ---- corps central
+dC = 5.45
+make("torso", sphere((.30, .30, .42), Q(338, 572, 5.6), seg=10, rings=7), RM)
+make("throat", hull([Q(300, 508, 5.0), Q(374, 508, 5.0), Q(296, 520, 5.35), Q(378, 520, 5.35),
+                     Q(306, 612, 5.0), Q(368, 612, 5.0), Q(304, 615, 5.35), Q(370, 615, 5.35),
+                     Q(332, 540, 4.88)], bev=.02, seg=1), GOLD, parent="torso")
+make("belly_plate", hull([Q(372, 505, 5.25), Q(440, 520, 5.45), Q(372, 585, 5.2), Q(430, 580, 5.45),
+                          Q(380, 505, 5.55), Q(440, 525, 5.6), Q(380, 585, 5.55), Q(430, 580, 5.6)], bev=.02, seg=1),
      "cream_belly", parent="torso")
 
-# ----- queue segmentée qui remonte le long du flanc (+X) et se recourbe vers la tête
-tail_path = [(.06, .58, .72), (.12, .72, .80), (.14, .76, .98), (.14, .72, 1.16), (.10, .66, 1.30), (.04, .58, 1.42), (-.04, .50, 1.50)]
-tail_w = [.22, .21, .20, .18, .16, .14, .10]
+# ---- queue : plaques empilées sur le flanc droit, se recourbant vers la tête
+tail_px = [(443, 538), (446, 505), (443, 470), (436, 436), (426, 406), (412, 388)]
+tail_w = [.30, .29, .28, .26, .23, .19]
+tail_pts = [Q(x, y, 5.55) for x, y in tail_px]
 tsegs = []
-for i in range(len(tail_path) - 1):
-    a, b = Vector(tail_path[i]), Vector(tail_path[i + 1])
-    tsegs.append(segment(a, b, tail_w[i], tail_w[i] * .95, taper=(tail_w[i + 1] / tail_w[i],) * 2, bev=.07, seg=2,
-                         up=Vector((1, 0, 0)), ext=(.05, .07), roll=8 * i))
-make("tail", merge(*tsegs), RM, parent="rump")
-for i, (a, b) in enumerate(zip(tail_path[:-1], tail_path[1:])):   # nervures sombres entre segments
-    pa = Vector(a).lerp(Vector(b), .0)
-    ring = ovoid(pa - (Vector(b) - Vector(a)).normalized() * .01, pa + (Vector(b) - Vector(a)).normalized() * .03, tail_w[i] * .56, tail_w[i] * .54, seg=8, rings=3)
-    make("tail_ridge_%d" % (i + 1), ring, RD, parent="tail")
+for i in range(len(tail_pts) - 1):
+    tsegs.append(segment(tail_pts[i], tail_pts[i + 1], tail_w[i], tail_w[i] * .95, taper=(tail_w[i + 1] / tail_w[i],) * 2, bev=.05, seg=1,
+                         up=Vector((1, 0, 0)), ext=(.05, .07), roll=7 * i))
+make("tail", merge(*tsegs), RM, parent="torso")
+for i in range(len(tail_pts) - 1):
+    a_, b_ = tail_pts[i], tail_pts[i + 1]; u = (b_ - a_).normalized()
+    make("tail_ridge_%d" % (i + 1), ovoid(a_ - u * .02, a_ + u * .03, tail_w[i] * .6, tail_w[i] * .58, seg=8, rings=3), RD, parent="tail")
 
-# ----- pattes arrière (miroir x)
-for s, k in ((1, "L"), (-1, "R")):
-    x = s * .39; yo = .14
-    make("hind_leg_" + k, sphere((.27, .30, .24), (x + s * .01, yo + .02, .64), seg=7, rings=5), RM, parent="torso")
-    make("shin_" + k, block((.34, .32, .16), (x, yo, .42), bev=.05, seg=1, taper=(1.12, 1.1)), RD, parent="hind_leg_" + k)
-    make("ankle_" + k, block((.42, .38, .10), (x, yo - .01, .30), bev=.04, seg=1, taper=(1.1, 1.05)), RM, parent="shin_" + k)
-    make("hind_foot_" + k, block((.56, .46, .16), (x, yo - .05, .15), bev=.05, seg=1, taper=(1.0, .9)), RM, parent="ankle_" + k)
+# ---- pattes arrière
+LEG = {"L": dict(thigh=(258, 622), tr=(58, 44), shin=(278, 668), toes=[(207, 265, 317)], tip=[(190, 757), (250, 763), (310, 760)], toe_py=724, heel_py=694, fx=(208, 334)),
+       "R": dict(thigh=(460, 612), tr=(56, 48), shin=(470, 670), toes=[(403, 450, 503)], tip=[(387, 767), (433, 783), (498, 793)], toe_py=745, heel_py=706, fx=(412, 527))}
+for k, L in LEG.items():
+    x0, x1 = L["fx"]; dF = depth_of(G((x0 + x1) / 2, L["heel_py"]))
+    km = mpp(dF)
+    foot = hull([G(x0 + 8, L["heel_py"], 0), G(x1 - 8, L["heel_py"], 0), G(x0, L["toe_py"] - 6, 0), G(x1, L["toe_py"] - 6, 0),
+                 GZ(x0 + 12, L["heel_py"] - 6, .17), GZ(x1 - 12, L["heel_py"] - 6, .17), GZ(x0 + 6, L["toe_py"] - 12, .15), GZ(x1 - 4, L["toe_py"] - 12, .15)], bev=.03, seg=1)
+    make("hind_foot_" + k, foot, RM, parent="torso")
     toes, claws = [], []
-    for j, dx in enumerate((-.18, 0, .18)):
-        toes.append(block((.18, .26, .17), (x + dx, yo - .30, .10), bev=.04, seg=2, taper=(.94, .85)))
-        cy = -.60 if j == 1 else -.56
-        claws.append(cone((x + dx, yo - .40, .12), (x + dx * 1.0, yo + cy, .02), .098, n=5, bev=.004))
+    for cx, (tx, ty) in zip(L["toes"][0], L["tip"]):
+        hw = .105; tp = L["toe_py"]
+        pf = G(cx, tp - 2, 0); pb = G(cx, tp - 32, 0); tf = GZ(cx, tp - 12, .15); tb = GZ(cx, tp - 36, .21)
+        toes.append(hull([pf + Vector((-hw, 0, 0)), pf + Vector((hw, 0, 0)), pb + Vector((-hw * 1.1, 0, 0)), pb + Vector((hw * 1.1, 0, 0)),
+                          tf + Vector((-hw, 0, 0)), tf + Vector((hw, 0, 0)), tb + Vector((-hw * 1.1, 0, 0)), tb + Vector((hw * 1.1, 0, 0))], bev=.03, seg=1))
+        base = GZ(cx, tp + 2, .12); tip = GZ(tx, ty, .0)
+        claws.append(cone(base, tip, .118, n=5, bev=.004))
     make("toes_" + k, merge(*toes), RM, parent="hind_foot_" + k)
     make("claws_foot_" + k, merge(*claws), CL, parent="toes_" + k)
+    tx_, ty_ = L["thigh"]; dT = dF - .1
+    make("shin_" + k, block((.46, .32, .17), Q(L["shin"][0], L["shin"][1], dF - .05), bev=.04, seg=1, taper=(1.1, 1.05)), RD, parent="hind_foot_" + k)
+    make("ankle_" + k, block((.44, .32, .10), Q(L["shin"][0], L["shin"][1] + 26, dF - .08), bev=.04, seg=1), RM, parent="shin_" + k)
+    make("hind_leg_" + k, sphere((L["tr"][0] * mpp(dT), .30, L["tr"][1] * mpp(dT)), Q(tx_, ty_, dT), seg=8, rings=5), RM, parent="torso")
 
-# ----- petits bras (miroir x)
-for s, k, wx in ((1, "L", .12), (-1, "R", -.42)):
-    sh, el, wr = Vector((s * .36, -.24, 1.10)), Vector(((s * .36 + wx) / 2 + s * .04, -.42, .94)), Vector((wx, -.64, .80))
-    make("shoulder_" + k, sphere((.14, .15, .14), sh, seg=8, rings=5), RM, parent="torso")
+# ---- petits bras
+ARM = {"L": dict(sh=(282, 552), wr=(247, 592), cl=[(232, 590), (253, 594)], d=5.0),
+       "R": dict(sh=(382, 548), wr=(388, 600), cl=[(368, 607), (390, 611)], d=4.95)}
+for k, A in ARM.items():
+    d = A["d"]; sh = Q(*A["sh"], d); wr = Q(*A["wr"], d - .06); el = (sh + wr) / 2 + Vector((0, -.06, -.02))
+    make("shoulder_" + k, sphere((.12, .12, .11), sh, seg=8, rings=5), RM, parent="torso")
     make("arm_" + k, merge(ovoid(sh, el, .10, .10), ovoid(el, wr, .085, .085)), RM, parent="shoulder_" + k)
-    make("hand_" + k, block((.22, .17, .13), wr + Vector((0, -.04, 0)), bev=.03, seg=1), RM, parent="arm_" + k)
-    cl = [cone((wx + dx, -.74, .76), (wx + dx * 1.1, -.84, .64), .05, n=5, bev=.002) for dx in (-.055, .055)]
+    make("hand_" + k, block((.22, .17, .13), wr + Vector((0, -.03, -.02)), bev=.03, seg=1), RM, parent="arm_" + k)
+    cl = [cone(Q(cx, cy - 8, d - .1), Q(cx, cy + 22, d - .12), .05, n=5, bev=.002) for cx, cy in A["cl"]]
     make("claws_hand_" + k, merge(*cl), CL, parent="hand_" + k)
 
 # ======================================================================= TÊTE
-HEAD_PIVOT = Vector((-.24, -.16, 1.38)); HEAD_PITCH = -18.0; HEAD_YAW = -14.0; HEAD_SCALE = .74
+HEAD_PIVOT = Q(348, 404, 5.25); HEAD_PITCH = -1.0; HEAD_YAW = -28.0; HEAD_SCALE = .74
 HM = Matrix.Translation(HEAD_PIVOT) @ Matrix.Rotation(math.radians(HEAD_YAW), 4, 'Z') @ Matrix.Rotation(math.radians(HEAD_PITCH), 4, 'X') @ Matrix.Scale(HEAD_SCALE, 4)
 def hp(p): return HM @ Vector(p)
 def hpts(pts): return [hp(p) for p in pts]
 
-upper = hull(hpts([(-.37, 0, .02), (.37, 0, .02), (-.34, .02, .28), (.34, .02, .28),
-                   (-.41, -.34, .02), (.41, -.34, .02), (-.40, -.34, .30), (.40, -.34, .30),
-                   (-.27, -.86, .06), (.27, -.86, .06), (-.24, -.86, .22), (.24, -.86, .22),
-                   (-.10, -.92, .20), (.10, -.92, .20), (-.10, -.92, .08), (.10, -.92, .08)]), bev=.02, seg=1)
+upper = hull(hpts([(-.37, 0, -.08), (.37, 0, -.08), (-.34, .02, .34), (.34, .02, .34),
+                   (-.41, -.34, -.02), (.41, -.34, -.02), (-.40, -.34, .34), (.40, -.34, .34),
+                   (-.28, -.86, .00), (.28, -.86, .00), (-.26, -.86, .17), (.26, -.86, .17),
+                   (-.12, -.92, .32), (.12, -.92, .32), (-.12, -.92, .04), (.12, -.92, .04)]), bev=.02, seg=1)
 make("skull", upper, RM)
 # brows: blocs au-dessus des yeux
 for s, k in ((-1, "R"), (1, "L")):
@@ -224,11 +252,13 @@ for s, k in ((-1, "R"), (1, "L")):
                     (s * .43, -.30, .16), (s * .40, -.12, .16)]), bev=.025, seg=1)
     make("brow_" + k, br, RM, parent="skull")
     # eyes
+    if s < 0: continue   # oeil lointain masqué par le crâne
     ec = (s * .405, -.40, .21)
-    eye = hull(hpts([(s * .395, -.33, .25), (s * .41, -.33, .16), (s * .40, -.47, .26), (s * .41, -.50, .18),
-                     (s * .372, -.40, .27), (s * .372, -.40, .14)]), bev=0, seg=1)
+    ecy, ecz = -.31, .23
+    ring_ = [(s * .42, ecy + .13 * math.cos(t), ecz + .105 * math.sin(t)) for t in [i_ * math.pi / 4 for i_ in range(8)]]
+    eye = hull(hpts(ring_ + [(s * .43, ecy, ecz)]), bev=0, seg=1)
     make("eye_" + k, eye, "eye_teal", parent="skull", smooth=False)
-    pup = hull(hpts([(s * .415, -.40, .22), (s * .415, -.43, .20), (s * .415, -.43, .24), (s * .38, -.41, .21)]))
+    pup = hull(hpts([(s * .45, -.34, .20), (s * .45, -.37, .23), (s * .45, -.34, .26), (s * .43, -.34, .23)]))
     make("pupil_" + k, pup, "eye_pupil", parent="eye_" + k, smooth=False)
 # rebord dur sous le crâne (palais sombre)
 make("palate", hull(hpts([(-.33, -.02, .03), (.33, -.02, .03), (-.35, -.34, .03), (.35, -.34, .03),
@@ -239,17 +269,17 @@ teeth = []
 for (x, y, L, r) in [(-.36, -.10, .11, .05), (-.38, -.30, .12, .055), (-.33, -.52, .13, .055), (-.24, -.76, .17, .07),
                      (-.07, -.86, .17, .065), (.07, -.86, .17, .065), (.24, -.76, .17, .07),
                      (.33, -.52, .13, .055), (.38, -.30, .12, .055), (.36, -.10, .11, .05)]:
-    teeth.append(cone(hp((x, y, .04)), hp((x, y, .04)) + (HM.to_3x3() @ Vector((0, 0, -L))), r, n=4, bev=0))
+    teeth.append(cone(hp((x, y, .04)), hp((x, y, .04)) + (HM.to_3x3() @ Vector((0, 0, -L * 1.05))), r * 1.0, n=4, bev=0))
 make("teeth_upper", merge(*teeth), CL, parent="skull")
 
 # mâchoire inférieure : pivot au fond de la gueule, ouverte de JAW_OPEN degrés
-JAW_OPEN = 34.0
+JAW_OPEN = 37.0
 JM = HM @ Matrix.Translation(Vector((0, -.02, .0))) @ Matrix.Rotation(math.radians(JAW_OPEN), 4, 'X')
 def jp(p): return JM @ Vector(p)
 def jpts(pts): return [jp(p) for p in pts]
-jaw = hull(jpts([(-.36, 0, -.02), (.36, 0, -.02), (-.30, 0, -.20), (.30, 0, -.20),
-                 (-.38, -.34, -.02), (.38, -.34, -.02), (-.30, -.34, -.18), (.30, -.34, -.18),
-                 (-.26, -.78, -.02), (.26, -.78, -.02), (-.20, -.80, -.14), (.20, -.80, -.14),
+jaw = hull(jpts([(-.36, 0, -.02), (.36, 0, -.02), (-.30, 0, -.32), (.30, 0, -.32),
+                 (-.38, -.34, -.02), (.38, -.34, -.02), (-.32, -.34, -.30), (.32, -.34, -.30),
+                 (-.26, -.78, -.02), (.26, -.78, -.02), (-.22, -.80, -.24), (.22, -.80, -.24),
                  (-.10, -.86, -.04), (.10, -.86, -.04), (-.08, -.86, -.12), (.08, -.86, -.12)]), bev=.008, seg=1)
 make("jaw_lower", jaw, GOLD, parent="skull")
 rim = []
@@ -260,9 +290,11 @@ for s in (-1, 1):
 rim.append(hull(jpts([(-.28, -.78, -.03), (.28, -.78, -.03), (-.28, -.78, .07), (.28, -.78, .07),
                       (-.12, -.90, -.03), (.12, -.90, -.03), (-.12, -.90, .06), (.12, -.90, .06)]), bev=.012, seg=1))
 make("jaw_rim", merge(*rim), GOLD, parent="jaw_lower")
-make("tongue", hull(jpts([(-.30, -.03, -.03), (.30, -.03, -.03), (-.31, -.34, -.03), (.31, -.34, -.03), (-.20, -.76, -.03), (.20, -.76, -.03),
-                         (-.28, -.04, .035), (.28, -.04, .035), (-.29, -.34, .035), (.29, -.34, .035), (-.18, -.74, .035), (.18, -.74, .035),
-                         (0, -.20, .075)]), bev=.01, seg=1), "tongue", parent="jaw_lower")
+make("mouth_floor", hull(jpts([(-.33, -.03, -.03), (.33, -.03, -.03), (-.34, -.34, -.03), (.34, -.34, -.03), (-.22, -.78, -.03), (.22, -.78, -.03),
+                         (-.31, -.04, .045), (.31, -.04, .045), (-.32, -.34, .045), (.32, -.34, .045), (-.20, -.76, .045), (.20, -.76, .045)]), bev=.005, seg=1), "mouth_dark", parent="jaw_lower", smooth=False)
+make("tongue", hull(jpts([(-.20, -.08, .03), (.20, -.08, .03), (-.21, -.40, .03), (.21, -.40, .03), (-.12, -.66, .03), (.12, -.66, .03),
+                         (-.18, -.10, .09), (.18, -.10, .09), (-.19, -.40, .09), (.19, -.40, .09), (-.10, -.64, .08), (.10, -.64, .08),
+                         (0, -.20, .13)]), bev=.01, seg=1), "tongue", parent="jaw_lower")
 lt = []
 for (x, y, L, r) in [(-.33, -.18, .10, .045), (-.27, -.46, .12, .05), (-.15, -.70, .13, .055), (.15, -.70, .13, .055), (.27, -.46, .12, .05), (.33, -.18, .10, .045)]:
     lt.append(cone(jp((x, y, .07)), jp((x, y, .07)) + (JM.to_3x3() @ Vector((0, 0, L))), r, n=4))
@@ -277,7 +309,7 @@ for i, (px, py) in enumerate(HALO):
     ang = math.atan2(-(py - HC[1]), px - HC[0])          # direction radiale sur l'écran (y écran vers le bas)
     rad = (rt * math.cos(ang) + up * math.sin(ang)); tan = (-rt * math.sin(ang) + up * math.cos(ang))
     k = HD / ((CH / 2) / math.tan(math.radians(CAP["fov"] / 2)))   # m par pixel à cette profondeur
-    Lr, Wo, Wi, Th = 42 * k, 34 * k, 22 * k, 15 * k
+    Lr, Wo, Wi, Th = 30 * k, 24 * k, 15 * k, 12 * k
     pts = []
     for sgn in (-1, 1):
         pts += [p + rad * Lr / 2 + tan * sgn * Wo / 2 + fwd * Th / 2, p + rad * Lr / 2 + tan * sgn * Wo / 2 - fwd * Th / 2,
