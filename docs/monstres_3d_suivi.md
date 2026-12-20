@@ -63,7 +63,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 35 | `35_taupe_geode_violette` | Sanglier-taupe aux oreilles géode | quadrupede | validé (réserves) | composition OK ; géodes en disques plats, museau trop boîte et trop rose |
 | 36 | `36_pegase_mecanique` | Pégase mécanique | volant | validé | très proche ; panneaux plus blancs, bas du torse massif, ~4250 triangles à décimer |
 | 37 | `37_golem_pierre_bleu` | Golem de pierre bleu | bipede | validé (réserves) | pose et palette OK ; tête en chapeau, poings plats, vues de côté faibles (pièces en coques), ~4000 triangles |
-| 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | à faire |  |
+| 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | validé (réserves fortes) | palette, tête, ailes OK ; corps trop rond et compact (capture oblique et allongé), queue réduite, ailes plates trop jaunes |
 
 ## Limites d'usage
 - Limite 5 h : reset à 2026-12-20 01:20 UTC (utilisation 62 % à 21:56 UTC) ; limite 7 j : 2026-12-26 20:00 UTC (9 %).
