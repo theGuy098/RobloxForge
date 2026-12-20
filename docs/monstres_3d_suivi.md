@@ -30,7 +30,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | à valider | 1re passe Opus faite (assets_src/monstres/02_golem_duo_noir_blanc) ; silhouette à 10-15 px ; écarts : gantelet noir, jambes, lueur de l'œil, couleurs ; agent a5b64bab815ecd91b |
 | 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | validé | 2 passes ; écarts : tête un peu haute, torse massif, crinière sans masses lavande, ~18 300 triangles |
 | 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | validé | 2 passes ; écarts : plumes de l'aile gauche un peu régulières, reflet chaud du bras gauche, ~13 500 triangles |
-| 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | à faire |  |
+| 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | validé | très proche de la capture ; écart : volumes un peu aplatis en largeur (vues dessus/face), ombrage plus plat, 3 722 triangles |
 | 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | à faire |  |
 | 07 | `07_dino_champignon` | Dinosaure champignon | quadrupede | à faire |  |
 | 08 | `08_dragon_lune_orange` | Dragon lune et soleil | volant | à faire |  |
