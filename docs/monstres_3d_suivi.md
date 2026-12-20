@@ -28,7 +28,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 |---|---|---|---|---|---|
 | 01 | `01_cerbere_couronne` | Cerbère à trois têtes couronnées | quadrupede | validé | rendu proche de la capture ; écarts : tête gauche un peu « boîte », fourrure trop régulière, ~11 000 triangles |
 | 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | à valider | 1re passe Opus faite (assets_src/monstres/02_golem_duo_noir_blanc) ; silhouette à 10-15 px ; écarts : gantelet noir, jambes, lueur de l'œil, couleurs ; agent a5b64bab815ecd91b |
-| 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | en cours | agent Opus a281260c8504f4bdc (lancé 2026-12-19 22:00 UTC) |
+| 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | validé | 2 passes ; écarts : tête un peu haute, torse massif, crinière sans masses lavande, ~18 300 triangles |
 | 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | validé | 2 passes ; écarts : plumes de l'aile gauche un peu régulières, reflet chaud du bras gauche, ~13 500 triangles |
 | 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | à faire |  |
 | 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | à faire |  |
