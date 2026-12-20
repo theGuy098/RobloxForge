@@ -38,6 +38,10 @@ for c in spec["palette"]:
 # teinte dérivée (hors palette) pour la lèvre claire du bord de géode
 _m = bpy.data.materials.new("mat_shell_rim_light"); _b = _m.node_tree.nodes["Principled BSDF"]
 _b.inputs["Base Color"].default_value = hex_rgba("#7C6BA2"); _b.inputs["Roughness"].default_value = .7; M["shell_rim_light"] = _m
+_m = bpy.data.materials.new("mat_amethyst_deep"); _b = _m.node_tree.nodes["Principled BSDF"]
+_b.inputs["Base Color"].default_value = hex_rgba("#6A22B0"); _b.inputs["Roughness"].default_value = .35; M["amethyst_deep"] = _m
+_m = bpy.data.materials.new("mat_horn_pale"); _b = _m.node_tree.nodes["Principled BSDF"]
+_b.inputs["Base Color"].default_value = hex_rgba("#A38BD3"); _b.inputs["Roughness"].default_value = .6; M["horn_pale"] = _m
 
 # ======================================================================= outils bmesh (coordonnées monde)
 def chamfer(bm, off, seg=2):
@@ -307,49 +311,56 @@ make("neck", sphere((.26, .22, .22), (0, -.28, .56), seg=10, rings=7), "body_dar
 
 # ======================================================================= TETE (ellipsoïdes facettés, arcades, collerette de cristaux)
 HY = -.40; HZ = .66
-HSC = (1.25, 1.15, 1.2); HOFF = Vector((.08, .10, .20))
+HSC = (1.02, 1.15, 1.7); HOFF = Vector((.28, .10, .10))
 def hmake(name, bm, *a, **k):
     """make() avec l'échelle de la tête (autour du centre du museau)."""
     c = Vector((0, HY, HZ))
     for v in bm.verts:
         d = v.co - c; v.co = c + HOFF + Vector((d.x * HSC[0], d.y * HSC[1], d.z * HSC[2]))
     return make(name, bm, *a, **k)
-# crâne arrondi + museau large incliné vers le bas
-skull = sphere((.40, .34, .25), (0, HY + .12, HZ + .05), seg=12, rings=7)
-snout = sphere((.33, .29, .16), (0, HY - .12, HZ - .03), seg=12, rings=7)
-hmake("head_c", merge(skull, snout), "body_dark", parent="neck")
-hmake("nose_top", hull([(-.20, HY - .02, HZ + .12), (.20, HY - .02, HZ + .12), (-.17, HY - .24, HZ + .03), (.17, HY - .24, HZ + .03),
-                        (-.22, HY + .12, HZ + .24), (.22, HY + .12, HZ + .24)], bev=.02, seg=2), "body_dark", parent="head_c")
-for s in (-1, 1):
-    hmake("nostril_%d" % s, sphere((.028, .02, .022), (s * .10, HY - .385, HZ - .02), seg=6, rings=4), "shell_rim", parent="head_c", smooth=False)
-    # arcade sombre inclinée au-dessus de l'oeil
-    hmake("brow_%d" % s, hull([(s * .16, HY - .13, HZ + .17), (s * .46, HY - .06, HZ + .13), (s * .52, HY + .12, HZ + .06), (s * .20, HY + .10, HZ + .27),
-                              (s * .44, HY - .06, HZ + .05), (s * .20, HY - .14, HZ + .08)], bev=.025, seg=2), "body_dark", parent="head_c")
-    hmake("ear_%d" % s, hull([(s * .26, HY + .12, HZ + .20), (s * .52, HY + .12, HZ + .12), (s * .46, HY + .30, HZ + .10),
-                             (s * .26, HY + .30, HZ + .22), (s * .36, HY + .20, HZ + .44)], bev=.012, seg=1), "body_dark", parent="head_c")
-    # oeil en amande oblique, posé sur la surface du crâne, sous l'arcade
-    def ys(x): return HY + .12 - .34 * math.sqrt(max(.02, 1 - (x / .40) ** 2)) - .01
-    el = [(.22, HZ + .04), (.32, HZ + .13), (.41, HZ + .11), (.38, HZ - .03), (.27, HZ - .04)]
-    pe = [(s * x, ys(x), z) for (x, z) in el]
-    hmake("eye_%d" % s, hull(pe + [(x, y + .035, z) for (x, y, z) in pe]), "eye_yellow", parent="head_c", smooth=False)
-# gueule ouverte : intérieur rose, langue, dents, mâchoire en ellipsoïde
-MZ = HZ - .20
-hmake("mouth_c", block((.46, .24, .09), (0, HY - .10, MZ), bev=.02, seg=1), "mouth_pink", parent="head_c")
-hmake("tongue", hull([(-.09, HY - .24, MZ - .01), (.09, HY - .24, MZ - .01), (0, HY - .30, MZ - .08), (0, HY - .10, MZ - .05), (-.07, HY - .10, MZ + .04), (.07, HY - .10, MZ + .04)], bev=.008, seg=1), "mouth_pink", parent="mouth_c", smooth=False)
-hmake("jaw_c", sphere((.24, .20, .075), (0, HY - .15, MZ - .12), seg=10, rings=6), "body_dark", parent="head_c")
+# tête de dragon facettée : crâne en hull, plaque de sourcils sombre, museau carré, yeux en biais, oreilles, gueule
+HC = Vector((.28, -.62, .78)); K = 1.22
+def Q(v): return HC + Vector(v) * K
+def P(*pts): return [tuple(Q(p)) for p in pts]
+skull = hull(P((-.27, -.06, .24), (.27, -.06, .24), (-.27, .20, .26), (.27, .20, .26),
+               (-.45, -.10, .06), (.45, -.10, .06), (-.46, .22, .08), (.46, .22, .08),
+               (-.34, -.22, -.12), (.34, -.22, -.12), (-.34, .22, -.14), (.34, .22, -.14),
+               (-.20, -.20, .20), (.20, -.20, .20)), bev=.03, seg=2)
+make("head_c", skull, "body_dark", parent="neck")
+make("snout", hull(P((-.17, -.20, .12), (.17, -.20, .12), (-.20, -.46, .04), (.20, -.46, .04),
+                     (-.19, -.44, -.14), (.19, -.44, -.14), (-.19, -.20, -.14), (.19, -.20, -.14)), bev=.03, seg=2), "body_dark", parent="head_c")
+make("nose_plate", hull(P((-.15, -.26, .16), (.15, -.26, .16), (-.18, -.44, .07), (.18, -.44, .07),
+                          (-.15, -.12, .24), (.15, -.12, .24)), bev=.02, seg=1), "body_dark", parent="head_c")
+for s_ in (-1, 1):
+    make("nostril_%d" % s_, block((.07, .03, .05), tuple(Q((s_ * .10, -.465, .01))), bev=.008, seg=1), "shell_rim", parent="snout", smooth=False)
+    # arcade sombre : plaque inclinée au-dessus de l'oeil
+    make("brow_%d" % s_, hull(P((s_ * .12, -.24, .22), (s_ * .50, -.13, .16), (s_ * .54, .10, .12), (s_ * .22, .08, .30),
+                                (s_ * .46, -.14, .05), (s_ * .16, -.24, .10)), bev=.02, seg=1), "body_dark", parent="head_c")
+    make("ear_%d" % s_, hull(P((s_ * .28, .02, .24), (s_ * .50, .02, .16), (s_ * .50, .18, .14),
+                               (s_ * .28, .18, .26), (s_ * .38, .10, .38)), bev=.012, seg=1), "body_dark", parent="head_c")
+    # oeil en fente oblique, coin extérieur bas
+    ey = [(s_ * .26, -.225, -.01), (s_ * .44, -.15, .06), (s_ * .44, -.15, -.02), (s_ * .32, -.215, -.065)]
+    pe = P(*ey)
+    make("eye_%d" % s_, hull(pe + [(x, y - .035, z) for (x, y, z) in pe]), "eye_yellow", parent="head_c", smooth=False)
+# gueule : intérieur rose, langue, mâchoire, dents
+MZ = HC.z - .17
+make("mouth_c", block((.40, .20, .07), tuple(Q((0, -.34, -.16))), bev=.015, seg=1), "mouth_pink", parent="head_c")
+make("tongue", hull(P((-.08, -.40, -.17), (.08, -.40, -.17), (0, -.47, -.22), (0, -.28, -.19), (-.06, -.28, -.12), (.06, -.28, -.12)), bev=.008, seg=1), "mouth_pink", parent="mouth_c", smooth=False)
+make("jaw_c", hull(P((-.24, -.28, -.20), (.24, -.28, -.20), (-.18, -.46, -.26), (.18, -.46, -.26),
+                     (-.22, -.12, -.30), (.22, -.12, -.30), (-.14, -.44, -.34), (.14, -.44, -.34)), bev=.03, seg=2), "body_dark", parent="head_c")
 teeth_u, teeth_l = [], []
-for x in (-.25, -.17, -.09, .09, .17, .25):
-    teeth_u.append(crystal((x, HY - .26 + abs(x) * .3, MZ + .06), (0, -.08, -1), .15 + (.03 if abs(x) < .12 else 0), .028, tip=.5, sides=4))
-for x in (-.20, -.10, .10, .20):
-    teeth_l.append(crystal((x, HY - .27 + abs(x) * .3, MZ - .10), (0, -.2, 1), .10, .024, tip=.5, sides=4))
-hmake("tooth_up", merge(*teeth_u), "tooth_white", parent="head_c", smooth=False)
-hmake("tooth_low", merge(*teeth_l), "tooth_white", parent="jaw_c", smooth=False)
+for x in (-.22, -.14, -.06, .06, .14, .22):
+    teeth_u.append(crystal(tuple(Q((x, -.44 + abs(x) * .5, -.14))), (0, -.05, -1), .15 + (.03 if abs(x) < .1 else 0), .026, tip=.5, sides=4))
+for x in (-.17, -.06, .06, .17):
+    teeth_l.append(crystal(tuple(Q((x, -.45 + abs(x) * .5, -.24))), (0, -.1, 1), .10, .024, tip=.5, sides=4))
+make("tooth_up", merge(*teeth_u), "tooth_white", parent="head_c", smooth=False)
+make("tooth_low", merge(*teeth_l), "tooth_white", parent="jaw_c", smooth=False)
 # cristaux-cornes derrière le crâne
-make("horn_a", crystal((-.22, HY + .26, HZ + .40), (-.10, -.05, 1), .50, .15, tip=.25, flat=.6, bev=.015), "body_mid", parent="head_c")
-make("horn_b", crystal((.16, HY + .26, HZ + .40), (.22, -.05, 1), .52, .15, tip=.25, flat=.6, bev=.015), "body_mid", parent="head_c")
+make("horn_a", crystal((.04, HY + .00, HZ + .30), (-.18, -.05, 1), .44, .20, tip=.22, flat=.55, bev=.015), "horn_pale", parent="head_c")
+make("horn_b", crystal((.36, HY + .00, HZ + .30), (.20, -.05, 1), .50, .20, tip=.22, flat=.55, bev=.015), "horn_pale", parent="head_c")
 # collerette d'éclats lavande autour du crâne et de la mâchoire
 col = []
-for i in range(9):
+for i in range(0):
     ang = math.radians(20 + i * 140 / 8)
     cx = .55 * math.cos(ang); cz = .30 * math.sin(ang)
     col.append(crystal((cx * .8 + HOFF.x, HY + .22 + HOFF.y, HZ + .02 + cz + HOFF.z), (cx * 2.0, .25, cz * 2.6 + .2), RND.uniform(.26, .40), .085, tip=.4, flat=.6))
@@ -361,23 +372,31 @@ sp = []
 for s in (-1, 1):
     sp.append(crystal((s * .30, HY + .0, .40), (s * .9, -.7, -.2), .40, .11, tip=.45, flat=.6))
     sp.append(crystal((s * .10, HY - .02, .34), (s * .3, -.9, -.5), .34, .09, tip=.45, flat=.6))
+ck = []
+for s_ in (-1, 1):
+    cx = HC.x + s_ * .50
+    ck.append(crystal((cx - s_ * .05, HC.y - .02, HC.z - .22), (s_ * .8, -.3, -.55), .34, .12, tip=.4, flat=.6))
+    ck.append(crystal((cx - s_ * .12, HC.y - .10, HC.z - .34), (s_ * .5, -.6, -.7), .30, .11, tip=.4, flat=.6))
+    ck.append(crystal((cx - s_ * .02, HC.y + .05, HC.z - .10), (s_ * 1.0, -.1, .15), .30, .10, tip=.4, flat=.6))
+make("cheek_crystals", merge(*ck), "body_mid", parent="neck")
 make("chest_spikes", merge(*sp), "body_mid", parent="chest")
 
 # ======================================================================= PATTES AVANT (massives, calotte lavande large)
 PY = -.50
 for s, nm in ((-1, "L"), (1, "R")):
-    px = s * (.68 if s < 0 else .74)
-    make("paw_%s" % nm, block((.54, .46, .36), (px, PY, .18), bev=.06, seg=2, taper=(1, 1), bottom=(.96, .96)), "body_dark", parent="body_core")
-    dome = sphere((.40, .34, .26), (px, PY, .34), seg=12, rings=8)
-    bmesh.ops.delete(dome, geom=[v for v in dome.verts if v.co.z < .34 - .01], context='VERTS')
+    px = s * (.68 if s < 0 else .82)
+    make("paw_%s" % nm, block((.54, .46, .44), (px, PY, .22), bev=.06, seg=2, taper=(1, 1), bottom=(.96, .96)), "body_dark", parent="body_core")
+    dome = sphere((.40, .34, .26), (px, PY, .42), seg=12, rings=8)
+    bmesh.ops.delete(dome, geom=[v for v in dome.verts if v.co.z < .42 - .01], context='VERTS')
     make("paw_cap_%s" % nm, dome, "body_mid", parent="paw_%s" % nm)
     cl = []
-    for k, dx in enumerate((-.20, 0, .20)):
-        L = .32 if k == 1 else .27; yy = PY - .23; zt = .26
-        w = .095
-        pts = [(px + dx - w, yy, zt), (px + dx + w, yy, zt), (px + dx - w * 1.15, yy - .04, zt - .07), (px + dx + w * 1.15, yy - .04, zt - .07),
-               (px + dx, yy - .10, zt - L), (px + dx - w * .9, yy + .09, zt), (px + dx + w * .9, yy + .09, zt),
-               (px + dx - w * .7, yy - .02, zt - L * .55), (px + dx + w * .7, yy - .02, zt - L * .55)]
+    for k, dx in enumerate((-.27, 0, .27)):
+        L = .32 if k == 1 else .27; yy = PY - .25; zt = .30
+        w = .125
+        yf = yy - .02
+        pts = [(px + dx - w * .8, yf, zt), (px + dx + w * .8, yf, zt), (px + dx - w, yf, zt - L * .45), (px + dx + w, yf, zt - L * .45),
+               (px + dx, yf - .06, zt - L), (px + dx, yf - .05, zt + .02),
+               (px + dx - w * .8, yf + .12, zt - L * .1), (px + dx + w * .8, yf + .12, zt - L * .1), (px + dx, yf + .12, zt - L * .6)]
         cl.append(hull(pts, bev=.008, seg=2))
     make("claws_%s" % nm, merge(*cl), "claw_cream", parent="paw_%s" % nm)
 
@@ -385,7 +404,8 @@ for s, nm in ((-1, "L"), (1, "R")):
 WA, WB, WD = .60, .78, .62
 for s, nm, norm_yaw in ((-1, "L", 42), (1, "R", 42)):
     n = Vector((-s * math.sin(math.radians(norm_yaw)), -math.cos(math.radians(norm_yaw)), .12))
-    lean = Vector((s * math.sin(math.radians(14)), 0, math.cos(math.radians(14))))
+    LEAN = 12 if s < 0 else 30
+    lean = Vector((s * math.sin(math.radians(LEAN)), 0, math.cos(math.radians(LEAN))))
     R = basis(n, lean)
     C = Vector((s * (.66 if s < 0 else .76), .24, 1.12))
     shell = shell_lathe(WA, WB, WD, t=.12, n=16, rings=5)
@@ -398,17 +418,19 @@ for s, nm, norm_yaw in ((-1, "L", 42), (1, "R", 42)):
     bmesh.ops.delete(fl, geom=[v for v in fl.verts if v.co.z > .02], context='VERTS')
     place(fl, C, R)
     make("wing_core_%s" % nm, fl, "amethyst_mid", parent="wing_shell_%s" % nm)
-    cr_mid, cr_br = [], []
-    for k in range(64):
+    cr_mid, cr_br, cr_dp = [], [], []
+    for k in range(46):
         rho = math.sqrt(RND.random()) * .88; th = RND.random() * 2 * math.pi
         lu, lv = rho * math.cos(th), rho * math.sin(th)
         loc = Vector((WA * .84 * lu, WB * .84 * lv, -WD * .50 * (1 - rho * rho) - .03))
-        dirv = Vector((-s * .55 + RND.uniform(-.25, .25), .50 + RND.uniform(-.25, .25), 1)).normalized()
-        L = RND.uniform(.26, .46) * (1.15 - .5 * rho)
-        c = crystal(loc, dirv, L, RND.uniform(.055, .095), tip=RND.uniform(.28, .4), sides=6, flat=.8, twist=RND.random())
+        dirv = Vector((-s * .55 + RND.uniform(-.3, .3), .50 + RND.uniform(-.3, .3), 1)).normalized()
+        L = RND.uniform(.22, .40) * (1.15 - .5 * rho)
+        c = crystal(loc, dirv, L, RND.uniform(.085, .14), tip=RND.uniform(.35, .5), sides=5 + (k % 2), flat=.85, twist=RND.random())
         place(c, C, R)
-        (cr_br if RND.random() < .3 else cr_mid).append(c)
+        r_ = RND.random()
+        (cr_br if r_ < .28 else cr_dp if r_ < .6 else cr_mid).append(c)
     if cr_mid: make("wing_crystals_%s" % nm, merge(*cr_mid), "amethyst_mid", parent="wing_core_%s" % nm)
+    if cr_dp: make("wing_crystals_deep_%s" % nm, merge(*cr_dp), "amethyst_deep", parent="wing_core_%s" % nm)
     if cr_br: make("wing_crystals_hi_%s" % nm, merge(*cr_br), "amethyst_bright", parent="wing_core_%s" % nm)
 # ======================================================================= parentage (matrices à jour d'abord)
 bpy.context.view_layer.update()
@@ -427,7 +449,7 @@ corners = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo = Vector([min(c[i] for c in corners) for i in range(3)]); hi = Vector([max(c[i] for c in corners) for i in range(3)])
 center = (lo + hi) / 2; size = max(hi - lo)
 print("dims:", [round(x, 2) for x in (hi - lo)])
-scene.render.engine = "CYCLES"; scene.cycles.device = "CPU"; scene.cycles.samples = 48
+scene.render.engine = "CYCLES"; scene.cycles.device = "CPU"; scene.cycles.samples = 20 if os.environ.get("FAST") else 48
 scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "Standard"
 world = bpy.data.worlds.new("W")
@@ -469,7 +491,7 @@ if "capture" in only:
     cam.shift_x, cam.shift_y = CAP["shift"]
     co = bpy.data.objects.new("cam_capture", cam); scene.collection.objects.link(co)
     co.location = CAP["loc"]; co.rotation_euler = (math.radians(90 - CAP["pitch"]), 0, math.radians(CAP["yaw"]))
-    shoot("capture_alpha", co, CAP["res"], transparent=True)
+    if not os.environ.get("FAST"): shoot("capture_alpha", co, CAP["res"], transparent=True)
     shoot("capture", co, CAP["res"])
 Dd = size * 4
 views = {"face": Vector((0, -Dd, 0)), "profil": Vector((-Dd, 0, 0)),
