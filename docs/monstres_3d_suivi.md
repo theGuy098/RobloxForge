@@ -52,7 +52,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 24 | `24_loup_etoile_bleu` | Loup étoile bleu | quadrupede | validé | pose et silhouette OK ; tête un peu lisse, pieds en blocs |
 | 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | validé | proche ; tête plus bombée, pont plus aéré, étoiles en volumes |
 | 26 | `26_rongeur_gris_creme` | Rongeur gris-crème | quadrupede | à faire |  |
-| 27 | `27_dragon_sakura_blanc` | Dragon sakura blanc | bipede | à faire |  |
+| 27 | `27_dragon_sakura_blanc` | Dragon sakura blanc | bipede | validé (réserves) | pose et palette OK ; torse et bras trop fins, tête anguleuse, pétales plats |
 | 28 | `28_crocodile_violet_herbe` | Crocodile violet à herbe | quadrupede | à faire |  |
 | 29 | `29_dino_noir_croissants` | Dino noir à croissants rouges | bipede | à faire |  |
 | 30 | `30_dragonnet_rouge_ailes_beige` | Dragonnet rouge ailes beige | volant | à faire |  |
