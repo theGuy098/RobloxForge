@@ -39,7 +39,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 11 | `11_fee_etoile_violette` | Fée étoile violette | flottant | validé | proche de la capture ; écarts : tête plus anguleuse, membres plus « boîte chanfreinée », ~5 100 triangles |
 | 12 | `12_fleur_carnivore` | Fleur carnivore | plante | validé | 2 passes ; écarts : museau un peu long, pattes sans griffes crochues, crocs peu entremêlés, ~4 800 triangles |
 | 13 | `13_baleine_harpe` | Baleine harpe | volant | validé | 2 passes ; écarts : harpes plus tubulaires que les rubans gonflés de la capture, tête moins facettée, ~8 800 triangles |
-| 14 | `14_kitsune_trois_queues` | Kitsune à trois queues | quadrupede | à faire |  |
+| 14 | `14_kitsune_trois_queues` | Kitsune à trois queues | quadrupede | validé | proche de la capture ; écarts : plaques de joue géométriques, museau trop pointu, queue droite +30 px, ~12 800 triangles |
 | 15 | `15_orque_dino_magma` | Orque-dino magma | quadrupede | à faire |  |
 | 16 | `16_smilodon_rose` | Smilodon rose | quadrupede | à faire |  |
 | 17 | `17_chauve_souris_geode` | Bête géode améthyste | volant | à faire |  |
