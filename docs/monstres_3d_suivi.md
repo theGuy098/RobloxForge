@@ -54,7 +54,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 26 | `26_rongeur_gris_creme` | Rongeur gris-crème | quadrupede | validé | proche ; dos en bosses, queue plus petite, moustaches droites |
 | 27 | `27_dragon_sakura_blanc` | Dragon sakura blanc | bipede | validé (réserves) | pose et palette OK ; torse et bras trop fins, tête anguleuse, pétales plats |
 | 28 | `28_crocodile_violet_herbe` | Crocodile violet à herbe | quadrupede | validé (réserves) | pose et palette OK ; tête carrée en boîte, crinière rose et brins verts trop discrets |
-| 29 | `29_dino_noir_croissants` | Dino noir à croissants rouges | bipede | à faire |  |
+| 29 | `29_dino_noir_croissants` | Dino noir à croissants rouges | bipede | validé | proche ; tête plus carrée, plaques de ventre rectangulaires, griffes trop saturées |
 | 30 | `30_dragonnet_rouge_ailes_beige` | Dragonnet rouge ailes beige | volant | à faire |  |
 | 31 | `31_corbeau_turquoise` | Corbeau turquoise | bipede | validé (réserves) | pose, tête, pieds OK ; grande aile en blocs, poitrail trop géométrique |
 | 32 | `32_ours_polaire_lune` | Ours polaire croissant de lune | quadrupede | à faire |  |
