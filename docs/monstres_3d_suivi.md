@@ -43,7 +43,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 15 | `15_orque_dino_magma` | Orque-dino magma | quadrupede | validé (réserves) | 3 passes ; écarts : tête trop bombée, mâchoire trop grosse, nageoire en disques lisses, bandes rouges cachées, ~7 700 triangles |
 | 16 | `16_smilodon_rose` | Smilodon rose | quadrupede | validé | proche de la capture ; écarts : tête un peu lisse, pattes en blocs, rayures régulières, ~4 100 triangles |
 | 17 | `17_chauve_souris_geode` | Bête géode améthyste | volant | validé (réserves) | 2 passes ; ailes très proches ; écarts : tête plus ronde et plate, collerette moins fournie, griffes triangulaires, ~7 700 triangles |
-| 18 | `18_loup_cristal_violet` | Loup cristal violet | quadrupede | validé (réserves) | après finition : couleurs, jambes, queue OK ; torse trop rond, tête de profil au lieu de 3/4, crinière rigide, ~9300 triangles à décimer |
+| 18 | `18_loup_cristal_violet` | Loup cristal violet | quadrupede | validé (réserves) | reprise : torse facetté, plastron en zigzag, fourrure violet sombre, tête inclinée, crinière en 3 touffes, arête dorsale ; torse massif, crinière en plaques nettes, gueule rouge au lieu de rose-blanc |
 | 19 | `19_baleine_navire_squelette` | Baleine-navire squelette | flottant | validé | très proche de la capture ; écarts : côtes moins fines, bateau plus propre, crâne plus blanc, ~4 750 triangles |
 | 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | validé | très proche de la capture ; écarts : casque plus lisse, gemmes sans dégradé, dessous du pot, ~4 400 triangles |
 | 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | validé (réserves) | après finition : pattes avant en piliers obliques, tête, corne, anneaux OK ; aplats trop propres, pattes arrière simplifiées, bord droit +25 px, ~6900 triangles |
@@ -85,6 +85,6 @@ Demande de l'utilisateur : retravailler d'abord les modèles validés avec le pl
 
 - **Fenêtre 1 (21:20 → 02:20 UTC)** : [x] 28 crocodile (tête en boîte) · [x] 37 golem pierre (tête, poings, vues de côté) · [x] 23 requin (yeux, tête massive)
 - **Fenêtre 2 (02:20 → 07:20 UTC)** : [x] 38 ptéro (tête, crête, aile) · [x] 35 taupe (géodes, museau) · [x] 34 golem livre (détails)
-- **Fenêtre 3 (07:20 → 12:20 UTC)** : [x] 27 dragon sakura (torse, bras, pétales) · [x] 22 T-rex (cuisses, crâne, œil) · [ ] 18 loup (torse, tête 3/4)
+- **Fenêtre 3 (07:20 → 12:20 UTC)** : [x] 27 dragon sakura (torse, bras, pétales) · [x] 22 T-rex (cuisses, crâne, œil) · [x] 18 loup (torse, tête 3/4)
 - **Si du temps reste** : 21 rhinocéros, 31 corbeau, 17 chauve-souris, 15 orque, 02 golem noir/blanc.
 - Après les passes : ré-exporter les GLB (`tools/monstres/export_fiches.py <numéros>`), renvoyer les assets modifiés (supprimer leur entrée de `art/export/monstres_fiches_model_ids.json` avant `upload.py monstresfiches`).
