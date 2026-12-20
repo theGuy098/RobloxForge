@@ -62,7 +62,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 34 | `34_golem_livre_rose` | Golem livre rose | bipede | validé (réserves) | composition OK ; détails sommaires (cuir déchiré, doigts, cadres dorés), ~4000 triangles |
 | 35 | `35_taupe_geode_violette` | Sanglier-taupe aux oreilles géode | quadrupede | validé (réserves) | composition OK ; géodes en disques plats, museau trop boîte et trop rose |
 | 36 | `36_pegase_mecanique` | Pégase mécanique | volant | validé | très proche ; panneaux plus blancs, bas du torse massif, ~4250 triangles à décimer |
-| 37 | `37_golem_pierre_bleu` | Golem de pierre bleu | bipede | à faire |  |
+| 37 | `37_golem_pierre_bleu` | Golem de pierre bleu | bipede | validé (réserves) | pose et palette OK ; tête en chapeau, poings plats, vues de côté faibles (pièces en coques), ~4000 triangles |
 | 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | à faire |  |
 
 ## Limites d'usage
