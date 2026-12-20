@@ -213,7 +213,7 @@ def feather(root, tip, w_px, yr, yt, th=.08, bend=8.0, tip_low=.8):
         w = w_px * K / 2 * sc; t2 = th * tk / 2
         return [o + v * w, o + v * w * .25 + nr * t2, o - v * w * .55 + nr * t2, o - v * w,
                 o - v * w * .55 - nr * t2, o + v * w * .25 - nr * t2], v, nr
-    ts = [(0.0, .8, .8, 0.0), (.38, 1.05, 1.25, bend), (.72, .95, 1.1, bend * .7)]
+    ts = [(0.0, .8, .8, 0.0), (.34, 1.08, 1.3, bend), (.6, .9, 1.05, bend * .6)]
     pts = [U(*P2(t, off), D(t)) for t, _, _, off in ts]
     b = U(tip[0], tip[1], yt)
     secs = []
@@ -378,10 +378,10 @@ vein("horn_tip_R", "horn_head_R", [(374, 303), (358, 299), (346, 303)], GO, w=.0
 AY = .10
 make("arm_up_L", tube_px([(266, 430, AY, 26), (244, 402, AY, 29), (228, 362, AY, 30), (224, 318, AY, 29),
                           (226, 280, AY, 27), (234, 250, AY, 25), (250, 228, AY, 24), (270, 219, AY, 24),
-                          (288, 224, AY, 23), (297, 238, AY, 21)], n=8), P, parent="shoulder_L")
+                          (286, 219, AY, 24), (298, 220, AY, 23)], n=8), P, parent="shoulder_L")
 make("arm_up_R", tube_px([(406, 430, AY, 26), (430, 402, AY, 29), (445, 362, AY, 30), (449, 318, AY, 29),
                           (446, 280, AY, 27), (436, 250, AY, 25), (421, 228, AY, 24), (404, 214, AY, 24),
-                          (390, 220, AY, 23), (383, 234, AY, 21)], n=8), P, parent="shoulder_R")
+                          (390, 214, AY, 24), (380, 216, AY, 23)], n=8), P, parent="shoulder_R")
 vein("arm_up_line_L", "arm_up_L", [(228, 240), (216, 262), (212, 288)], GO, w=.013)
 vein("arm_up_line_L2", "arm_up_L", [(214, 312), (220, 340), (232, 372)], GO, w=.013)
 diamond("arm_up_diamond_L", "arm_up_L", 214, 300, 6, 11, G)
@@ -394,19 +394,21 @@ diamond("arm_up_diamond_R", "arm_up_R", 456, 298, 6, 11, G)
 WR = [((420, 207), (513, 207), 24), ((444, 238), (560, 250), 38), ((462, 276), (602, 300), 50), ((470, 324), (613, 345), 56),
       ((462, 374), (614, 408), 60), ((452, 426), (598, 478), 60), ((466, 480), (572, 546), 54), ((480, 520), (540, 602), 46),
       ((498, 545), (526, 614), 34)]
-WL = [((222, 228), (170, 236), 26), ((214, 262), (136, 290), 44), ((210, 300), (128, 332), 52), ((212, 344), (128, 380), 56),
-      ((218, 392), (136, 424), 54), ((228, 432), (148, 462), 46), ((236, 520), (232, 600), 40)]
+WL = [((222, 228), (170, 232), 26), ((216, 258), (140, 290), 42), ((212, 296), (128, 340), 48), ((214, 338), (130, 392), 52),
+      ((220, 384), (144, 444), 50), ((230, 424), (172, 482), 44), ((236, 520), (232, 600), 40)]
 def wing(name, feathers, ytip, mat=CR, bend=9):
     bms = [feather(r, t, w * 1.25, .32 - .015 * i, ytip, th=.17, bend=bend) for i, (r, t, w) in enumerate(feathers)]
     make(name, merge(*bms), mat, parent="torso")
 wing("wing_R", WR, .62)
-wing("wing_L", WL, .42, bend=11)
+wing("wing_L", WL, .30, bend=8)
 vein("wing_line_R", "wing_R", [(484, 205), (510, 218), (535, 243), (556, 275), (570, 312), (574, 350), (570, 392), (558, 430),
                                 (540, 468), (520, 500), (505, 530)], WG, w=.02, jump=.12)
 vein("wing_line_R2", "wing_R", [(495, 262), (505, 300), (508, 345), (500, 395), (490, 430)], WG, w=.016, jump=.12)
 for i, (cx, cy) in enumerate(((448, 220), (506, 246), (544, 296), (556, 357), (500, 422), (520, 472))):
     diamond("wing_mark_R%d" % i, "wing_R", cx, cy, 6, 5, WG, parent="wing_R")
-vein("wing_line_L", "wing_L", [(178, 226), (163, 252), (152, 285), (148, 320), (149, 358), (154, 395), (162, 430), (170, 455)], WG, w=.02, jump=.12)
+for i, pl in enumerate(([(160, 262), (152, 284), (150, 300)], [(150, 306), (142, 330), (140, 346)], [(150, 350), (142, 378), (142, 396)],
+                        [(160, 398), (154, 426), (156, 446)], [(180, 438), (176, 462), (180, 482)])):
+    vein("wing_line_L%d" % i, "wing_L", pl, WG, w=.018, jump=.12, parent="wing_L")
 for i, (cx, cy) in enumerate(((185, 228), (172, 300), (168, 380))):
     diamond("wing_mark_L%d" % i, "wing_L", cx, cy, 5, 5, WG, parent="wing_L")
 
@@ -488,7 +490,7 @@ scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "Standard"
 world = bpy.data.worlds.new("W")
 world.node_tree.nodes["Background"].inputs[0].default_value = (1.0, 0.78, 0.78, 1)
-world.node_tree.nodes["Background"].inputs[1].default_value = .2
+world.node_tree.nodes["Background"].inputs[1].default_value = .12
 wn = world.node_tree.nodes; wl_ = world.node_tree.links
 sky = wn.new("ShaderNodeBackground"); sky.inputs[0].default_value = (0.27, 0.53, 0.72, 1)
 lp = wn.new("ShaderNodeLightPath"); mix = wn.new("ShaderNodeMixShader")
@@ -500,11 +502,11 @@ bmesh.ops.create_grid(gb, x_segments=1, y_segments=1, size=60); gb.to_mesh(gm); 
 gmat = bpy.data.materials.new("ground")
 gp = gmat.node_tree.nodes["Principled BSDF"]
 chk = gmat.node_tree.nodes.new("ShaderNodeTexChecker"); chk.inputs["Scale"].default_value = 30
-chk.inputs["Color1"].default_value = (.21, .25, .37, 1); chk.inputs["Color2"].default_value = (.24, .28, .41, 1)
+chk.inputs["Color1"].default_value = (.20, .25, .40, 1); chk.inputs["Color2"].default_value = (.23, .28, .45, 1)
 gmat.node_tree.links.new(chk.outputs["Color"], gp.inputs["Base Color"]); gp.inputs["Roughness"].default_value = .9
 gm.materials.append(gmat); ground = bpy.data.objects.new("ground", gm); scene.collection.objects.link(ground)
-sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 2.7; sun.color = (1.0, .88, .72); sun.angle = math.radians(6)
-so = bpy.data.objects.new("sun", sun); so.rotation_euler = (math.radians(55), 0, math.radians(25))
+sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.0; sun.color = (1.0, .88, .72); sun.angle = math.radians(6)
+so = bpy.data.objects.new("sun", sun); so.rotation_euler = (math.radians(30), 0, math.radians(30))
 scene.collection.objects.link(so)
 tgt = bpy.data.objects.new("target", None); tgt.location = center; scene.collection.objects.link(tgt)
 
