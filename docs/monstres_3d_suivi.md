@@ -33,7 +33,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | validé | très proche de la capture ; écart : volumes un peu aplatis en largeur (vues dessus/face), ombrage plus plat, 3 722 triangles |
 | 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | validé | 2 passes ; écarts : masque plus anguleux, dents en traits, bonnet sans ombre marquée, ~11 000 triangles |
 | 07 | `07_dino_champignon` | Dinosaure champignon | quadrupede | validé | proche de la capture (dino sur 2 pattes, suit la capture et non le spec) ; écarts : tête un peu trop de face, chapeaux festons réguliers, 5 244 triangles |
-| 08 | `08_dragon_lune_orange` | Dragon lune et soleil | volant | à faire |  |
+| 08 | `08_dragon_lune_orange` | Dragon lune et soleil | volant | validé | proche de la capture (4 bras comme la capture) ; écarts : membranes en aplat sans dégradé, cornes trop droites, masque trop large, 6 498 triangles |
 | 09 | `09_mage_horloge` | Mage horloge flottant | flottant | à faire |  |
 | 10 | `10_elephant_cirque` | Éléphant de cirque | quadrupede | à faire |  |
 | 11 | `11_fee_etoile_violette` | Fée étoile violette | flottant | à faire |  |
