@@ -275,12 +275,12 @@ for s, body, shade in ((-1, D, DS), (1, W, WS)):
     k = "dark" if s < 0 else "white"; x = s * LX; oy = .06 if s < 0 else -.12
     bt = .72 if s < 0 else .66                       # haut de botte (la cuisse blanche se voit plus)
     make("thigh_" + k, block((.19, .23, .86 - bt + .06), (x - s * .02, oy + .01, (.86 + bt - .06) / 2), bev=.05, seg=2, taper=(1.12, 1.1)), body, parent="waist")
-    make("boot_" + k, block((.49, .49, bt - .36), (x, oy - .02, (bt + .36) / 2), bev=.055, seg=1, taper=(.95, .95)), body, parent="thigh_" + k)
-    make("ankle_" + k, block((.515, .51, .10), (x, oy - .025, .315), bev=.025, seg=1), body, parent="boot_" + k)
-    make("heel_" + k, block((.54, .40, .25), (x, oy + .07, .125), bev=.04, seg=1), shade, parent="ankle_" + k)
-    toes = [block((.165, .22, .25), (x + dx, oy - .14, .125), bev=.03, seg=1, taper=(.93, .8), shear=(0, .03))
+    make("boot_" + k, block((.51, .50, bt - .30), (x, oy - .02, (bt + .30) / 2), bev=.085, seg=2, taper=(.90, .90), bottom=(1.0, 1.0)), body, parent="thigh_" + k)
+    make("ankle_" + k, block((.53, .52, .10), (x, oy - .025, .265), bev=.025, seg=1), body, parent="boot_" + k)
+    make("heel_" + k, block((.54, .40, .21), (x, oy + .07, .105), bev=.04, seg=1), shade, parent="ankle_" + k)
+    toes = [block((.165, .24, .21), (x + dx, oy - .15, .105), bev=.035, seg=1, taper=(.93, .72), shear=(0, .04))
             for dx in (-.175, 0, .175)]
-    toes.append(block((.11, .22, .22), (x + s * .295, oy - .09, .11), bev=.028, seg=1, taper=(.9, .75)))
+    toes.append(block((.11, .22, .19), (x + s * .295, oy - .09, .095), bev=.028, seg=1, taper=(.9, .7)))
     make("toes_" + k, merge(*toes), shade, parent="heel_" + k)
 
 # ======================================================================= PLAQUES D'ÉPAULES dorées
@@ -292,35 +292,35 @@ for s, nm in ((-1, "shoulder_plate_dark"), (1, "shoulder_plate_white")):
 make("shoulder_dark", sphere((.17, .18, .17), (-.43, .05, 1.40)), D, parent="torso")
 make("arm_up_dark", block((.37, .35, .30), (-.565, .03, 1.325), bev=.04, seg=2, bottom=(.94, .94)), D, parent="shoulder_dark")
 make("arm_band_dark", block((.40, .38, .07), (-.565, .02, 1.165), bev=.025, seg=1), D, parent="arm_up_dark")
-ed, wd = Vector((-.52, .0, 1.11)), Vector((-.96, -.10, .855))
+ed, wd = Vector((-.52, .0, 1.11)), Vector((-.95, -.10, .80))
 ud = (wd - ed).normalized()
-make("forearm_dark", ovoid(ed - ud * .10, wd + ud * .07, .235, .22), D, parent="arm_band_dark")
-make("cuff_dark", ring_on(wd, ud, .16, .205, .05), "gold", parent="forearm_dark")
-hand_dir = Vector((-.60, -.20, -.78)).normalized()
+make("forearm_dark", ovoid(ed - ud * .10, wd + ud * .07, .27, .25, seg=10, rings=7), D, parent="arm_band_dark")
+make("cuff_dark", ring_on(wd - ud * .07, ud, .17, .245, .045), "gold", parent="forearm_dark")
+hand_dir = Vector((-.74, -.22, -.62)).normalized()
 lat_d = hand_dir.cross(Vector((.15, 1, .1))).normalized()       # axe d'empilement des doigts
-palm_a = wd - ud * .01; palm_b = palm_a + hand_dir * .13
-make("hand_dark", ovoid(palm_a, palm_b + hand_dir * .03, .17, .12, roll_axis=lat_d), DS, parent="cuff_dark")
+palm_a = wd - ud * .01; palm_b = palm_a + hand_dir * .17
+make("hand_dark", ovoid(palm_a, palm_b + hand_dir * .05, .20, .15, roll_axis=lat_d), DS, parent="cuff_dark")
 fingers = []
-for i, off in enumerate((-.135, -.045, .045, .135)):
+for i, off in enumerate((-.145, -.05, .045, .14)):
     base = palm_b + lat_d * off - hand_dir * .06
     d1 = (hand_dir + lat_d * off * .25).normalized()
-    curl = (d1 + Vector((.0, -.25, -.12)) * (.6 + .25 * i)).normalized()
-    L1 = (.15, .15, .14, .12)[i]
+    curl = (d1 + Vector((.0, -.1, -.05)) * (.5 + .15 * i)).normalized()
+    L1 = (.15, .17, .15, .12)[i]
     k1 = base + d1 * L1
-    fingers.append(segment(base, k1, .098, .12, taper=(.97, .95), bev=.045, seg=2, up=lat_d.cross(d1)))
-    fingers.append(segment(k1 - d1 * .035, k1 + curl * .09, .094, .112, taper=(.82, .82), bev=.044, seg=2, up=lat_d.cross(d1)))
+    fingers.append(segment(base, k1, .108, .14, taper=(.97, .95), bev=.045, seg=2, up=lat_d.cross(d1)))
+    fingers.append(segment(k1 - d1 * .035, k1 + curl * .11, .108, .13, taper=(.82, .82), bev=.044, seg=2, up=lat_d.cross(d1)))
 make("fingers_dark", merge(*fingers), DS, parent="hand_dark")
 
 # ======================================================================= BRAS BLANC : bloc d'épaule, tablette, gantelet ovoïde, poing fermé
 make("shoulder_white", sphere((.17, .18, .17), (.43, .05, 1.40)), W, parent="torso")
 make("arm_up_white", block((.36, .36, .20), (.65, .03, 1.37), bev=.04, seg=2, bottom=(.95, .95)), W, parent="shoulder_white")
 make("arm_shelf_white", block((.46, .40, .075), (.64, .0, 1.235), bev=.025, seg=1), W, parent="arm_up_white")
-ew, ww = Vector((.65, .0, 1.19)), Vector((.82, -.12, .89))
+ew, ww = Vector((.65, .0, 1.19)), Vector((.77, -.20, .93))
 uw = (ww - ew).normalized()
-make("forearm_white", ovoid(ew - uw * .03, ww + uw * .02, .225, .21), W, parent="arm_shelf_white")
-make("cuff_white", ring_on(ww + uw * .01, uw, .15, .23, .11, bev=.015), "gold", parent="forearm_white")
-fist_c = ww + uw * .15
-fwd = Vector((.72, -.68, -.05)).normalized()
+make("forearm_white", ovoid(ew - uw * .03, ww + uw * .05, .28, .26, seg=8, rings=6), W, parent="arm_shelf_white")
+make("cuff_white", ring_on(ww + uw * .04, uw, .19, .27, .10, bev=.015), "gold", parent="forearm_white")
+fist_c = ww + uw * .15 + Vector((-0.01, -.04, -.03))
+fwd = Vector((.28, -.94, -.12)).normalized()
 latw = Vector((0, 0, 1)).cross(fwd).normalized()
 upw = latw.cross(fwd).normalized()
 if upw.z < 0: upw = -upw
@@ -330,8 +330,6 @@ rolls = []
 for i, dz in enumerate((.13, .045, -.04, -.125)):
     b = block((.34, .16, .095), bev=.044, seg=3)
     rolls.append(place(b, fist_c + fwd * .135 + upw * dz + latw * (.008 * i), Rf))
-th = block((.27, .12, .11), bev=.05, seg=3)
-rolls.append(place(th, fist_c + fwd * .07 + upw * .2 - latw * .02, Rf @ eul(0, 10, 0)))
 make("fingers_white", merge(*rolls), WS, parent="hand_white")
 
 # ======================================================================= TÊTE : masque-bouclier en V devant le haut du disque, crête en marches
@@ -362,9 +360,9 @@ make("crest_dark", hull([(-.001, YF + .07, 1.825), (-.105, YF + .09, 1.825), (-.
                          (-.001, YF + .07, 1.975), (-.055, YF + .08, 1.975), (-.105, YF + .09, 1.93),
                          (-.001, YF + .27, 1.97), (-.105, YF + .27, 1.925)], bev=.008, seg=1), D, parent="crest_base")
 # yeux : fente jaune en parallélogramme sur la joue noire, lame cyan pointue en biais
-decal("eye_dark", "head", [(-.152, 1.655), (-.108, 1.655), (-.092, 1.738), (-.136, 1.738)], "eye_yellow", parent="head")
-decal("eye_socket_white", "head", [(.005, 1.625), (.10, 1.65), (.175, 1.765), (.085, 1.735), (.025, 1.68)], "white_shade", parent="head", th=.006)
-decal("eye_white", "head", [(.018, 1.638), (.10, 1.668), (.172, 1.758), (.09, 1.722), (.035, 1.672)], "vein_cyan", parent="head", th=.011)
+decal("eye_dark", "head", [(-.154, 1.665), (-.122, 1.675), (-.106, 1.745), (-.14, 1.735)], "eye_yellow", parent="head")
+decal("eye_socket_white", "head", [(.005, 1.62), (.10, 1.645), (.168, 1.77), (.085, 1.74), (.02, 1.68)], "white_shade", parent="head", th=.006)
+decal("eye_white", "head", [(.016, 1.632), (.10, 1.662), (.164, 1.762), (.09, 1.728), (.032, 1.67)], "vein_cyan", parent="head", th=.011)
 
 # ======================================================================= VEINES (continues épaule -> poignet, cuisse -> cheville)
 def along(a, b, offs, perp):
@@ -430,7 +428,7 @@ chk = gmat.node_tree.nodes.new("ShaderNodeTexChecker"); chk.inputs["Scale"].defa
 chk.inputs["Color1"].default_value = (.085, .10, .15, 1); chk.inputs["Color2"].default_value = (.10, .115, .17, 1)
 gmat.node_tree.links.new(chk.outputs["Color"], gp.inputs["Base Color"]); gp.inputs["Roughness"].default_value = .9
 gm.materials.append(gmat); ground = bpy.data.objects.new("ground", gm); scene.collection.objects.link(ground)
-sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 2.2; sun.color = (1.0, .88, .78); sun.angle = math.radians(6)
+sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 2.2; sun.color = (1.0, .84, .74); sun.angle = math.radians(6)
 so = bpy.data.objects.new("sun", sun); so.rotation_euler = (math.radians(40), math.radians(0), math.radians(62))
 scene.collection.objects.link(so)
 tgt = bpy.data.objects.new("target", None); tgt.location = center; scene.collection.objects.link(tgt)

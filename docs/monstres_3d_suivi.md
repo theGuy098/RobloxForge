@@ -27,7 +27,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | # | Dossier | Nom | Catégorie | Statut | Notes |
 |---|---|---|---|---|---|
 | 01 | `01_cerbere_couronne` | Cerbère à trois têtes couronnées | quadrupede | validé | rendu proche de la capture ; écarts : tête gauche un peu « boîte », fourrure trop régulière, ~11 000 triangles |
-| 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | validé (réserves) | composition, couleurs, pose OK ; gantelet noir, jambes et lueur de l'œil à affiner |
+| 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | validé | reprise : poing blanc de face, bras noir et gantelet, bottes, yeux ; noirs plus gris, poing non rosé, crête plus carrée, 15 928 triangles (décimés à l'export) |
 | 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | validé | 2 passes ; écarts : tête un peu haute, torse massif, crinière sans masses lavande, ~18 300 triangles |
 | 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | validé | 2 passes ; écarts : plumes de l'aile gauche un peu régulières, reflet chaud du bras gauche, ~13 500 triangles |
 | 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | validé | très proche de la capture ; écart : volumes un peu aplatis en largeur (vues dessus/face), ombrage plus plat, 3 722 triangles |
