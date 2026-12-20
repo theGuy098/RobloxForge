@@ -261,93 +261,108 @@ def bands(zs, mats):
         return mats[k % len(mats)]  # indices de matériau
     return f
 
-# ======================================================================= CORPS haut, derrière la tête
-make("body_core", faceted((.72, .85, .66), (0, .30, 1.28), seg=10, rings=7), H_R)
-make("chest", faceted((.78, .62, .66), (0, -.10, 1.30), seg=10, rings=7), H_O, parent="body_core")
-make("rump", faceted((.66, .52, .58), (0, .70, 1.12), seg=10, rings=7), H_O, parent="body_core")
-# crête = volume de pointes rouges derrière la corne
-cr = []
-for (x, y, z, h, r, rx, rz) in ((-.05, -.30, 1.50, .50, .30, -22, 45), (.14, -.15, 1.55, .46, .27, -25, 20), (-.22, -.05, 1.50, .38, .24, -15, 60), (.05, .20, 1.65, .36, .24, -28, 30)):
-    cr.append(cone_n(r, .02, h, (x, y, z), eul(rx, 0, rz), n=4))
-make("crest", merge(*cr), H_R, parent="body_core")
-make("tail", cone_n(.10, .02, .5, (0, 1.05, 1.1), eul(-60, 0, 0), n=5), H_R, parent="rump")
+# ======================================================================= repère pixel -> monde (caméra de la capture)
+_RM = Euler((math.radians(90 - CAP["pitch"]), 0, math.radians(CAP["yaw"]))).to_matrix()
+_F = (CAP["res"][1] / 2) / math.tan(math.radians(CAP["fov"] / 2))
+def _ray(u, v):
+    return _RM @ Vector(((u - 320 + CAP["shift"][0] * 950) / _F, -(v - 475 - CAP["shift"][1] * 950) / _F, -1))
+def P(u, v, d):
+    """point de la capture (u,v) à la profondeur d (distance le long de l'axe optique)."""
+    r = _ray(u, v); return CAP["loc"] + r * d
+def PZ(u, v, z):
+    """point de la capture (u,v) sur le plan horizontal z."""
+    r = _ray(u, v); return CAP["loc"] + r * ((z - CAP["loc"].z) / r.z)
+YAW = math.radians(CAP["yaw"])
+HX = Vector((math.cos(YAW), math.sin(YAW), 0)); HY = Vector((-math.sin(YAW), math.cos(YAW), 0))
+def ringw(C, a, b, n=8, tilt=0.0):
+    return [tuple(C + HX * a * math.cos(2 * math.pi * k / n + math.pi / n) + HY * b * math.sin(2 * math.pi * k / n + math.pi / n)
+                  + Vector((0, 0, -tilt * a * math.cos(2 * math.pi * k / n + math.pi / n)))) for k in range(n)]
+def slab(pts, d, t, bev=.02, seg=1, tilt=0.0):
+    """plaque : polygone px extrudé de t en profondeur."""
+    A = [tuple(P(u, v, d)) for (u, v) in pts]; B = [tuple(P(u, v, d + t)) for (u, v) in pts]
+    return hull(A + B, bev=bev, seg=seg)
+def decalp(name, target, pts_px, mat, th=.012, parent=None):
+    tree = BVH[target]; pts = []; nsum = Vector()
+    for (u, v) in pts_px:
+        r = _ray(u, v).normalized(); loc, nor, _, _ = tree.ray_cast(CAP["loc"], r)
+        if loc is None: print("décor hors cible", name, (u, v)); continue
+        pts.append(loc); nsum += nor
+    n = nsum.normalized()
+    make(name, hull([p + n * .002 for p in pts] + [p + n * th for p in pts]), mat, parent=parent or target, smooth=False)
 
-# ======================================================================= ÉPAULIÈRES : 3 plaques superposées par côté + spirale discrète
-for s, side in ((1, "r"), (-1, "l")):
-    k = 1.0 if s > 0 else .85
-    a = place(block((.34, .70, .22), bev=.05, seg=2, taper=(.9, .85)), (s * .50 * k, -.05, 1.82), eul(0, -s * 28, 0))
-    make("shoulder_plate_a_" + side, a, H_L, parent="chest")
-    b = place(block((.30, .78, .46), bev=.05, seg=2, taper=(.95, .9)), (s * .78 * k, -.02, 1.52), eul(0, -s * 22, 0))
-    make("shoulder_plate_b_" + side, b, H_L, parent="chest")
-    c = place(block((.24, .74, .62), bev=.06, seg=2, taper=(1, .9)), (s * .96 * k, .02, 1.15), eul(0, -s * 8, 0))
-    make("shoulder_plate_c_" + side, c, H_L, parent="chest")
-    sp = merge(torus_axis(.20, .028, (s * 1.085 * k, .02, 1.15), eul(0, 0, 0), n=14, m=5, axis='x'), torus_axis(.10, .028, (s * 1.085 * k, .02, 1.15), eul(0, 0, 0), n=12, m=5, axis='x'))
-    make("shoulder_spiral_" + side, sp, "spiral_red", parent="shoulder_plate_c_" + side, smooth=False)
+FLAT = True
+# ======================================================================= CORPS
+make("body_core", sphere((.40, .50, .46), (.50, .85, 1.10), seg=10, rings=7), H_R, smooth=not FLAT)
+# plaques d'épaule orange clair, empilées (capture : x 420-595, y 305-500)
+make("shoulder_plate_a", slab([(425, 314), (500, 322), (516, 345), (506, 394), (430, 394), (414, 350)], 6.3, .55, bev=.03), H_L, parent="body_core", smooth=not FLAT)
+make("shoulder_plate_b", slab([(494, 332), (556, 350), (568, 386), (532, 402), (470, 398)], 6.0, .55, bev=.03), H_L, parent="body_core", smooth=not FLAT)
+make("shoulder_plate_d", slab([(446, 428), (468, 392), (530, 398), (546, 470), (490, 492), (450, 496)], 5.9, .55, bev=.03), H_L, parent="body_core", smooth=not FLAT)
+make("shoulder_plate_c", slab([(520, 392), (556, 376), (588, 390), (600, 430), (592, 472), (572, 500), (540, 480), (520, 440)], 5.9, .5, bev=.04, seg=2), H_O, parent="body_core", smooth=not FLAT)
+make("shoulder_mass", slab([(434, 332), (500, 326), (572, 372), (590, 430), (574, 490), (520, 498), (456, 494), (440, 430)], 6.5, .8, bev=.04), H_O, parent="body_core", smooth=not FLAT)
+# crête rouge derrière la corne
+make("crest", merge(slab([(335, 340), (362, 300), (402, 290), (432, 330), (432, 400), (382, 420), (336, 400)], 6.9, .7, bev=.03),
+                    slab([(392, 270), (422, 288), (408, 322)], 7.1, .3, bev=.01)), H_R, parent="body_core", smooth=not FLAT)
+make("tail", cone_n(.10, .02, .5, (.8, 1.6, 1.0), eul(-60, 0, 0), n=5), H_R, parent="body_core")
 
-# ======================================================================= PATTES : lofts d'anneaux rayés inclinés + 3 sabots
-def ell_ring(c, rx, ry, z, n=8, rot=0.0):
-    return [(c[0] + rx * math.cos(2 * math.pi * k / n + rot), c[1] + ry * math.sin(2 * math.pi * k / n + rot), z) for k in range(n)]
-
-def leg(nm, top, bot, w, d, par, hoof_y, hs=1.0, prof=(1.0, 1.10, 1.14, 1.06, .96, .92), levels=(0, .2, .42, .64, .86, 1.0)):
-    """Patte = pile de tranches (enveloppes convexes de deux anneaux consécutifs), une couleur par rayure."""
+import math as _m
+_sp = [P(562 + (6 + 30 * k / 22) * _m.cos(k * .5) * .85, 432 + (6 + 30 * k / 22) * _m.sin(k * .5), 5.0) for k in range(0, 23)]
+vein("shoulder_spiral", "shoulder_plate_c", [tuple(p) for p in _sp], "spiral_red", w=.04)
+# ======================================================================= PATTES
+def leg(nm, c0, c1, v0, v1, hw0, hw1, d0, d1, hd0, hd1, vlev, cols, par, bulge=.06, tilt=0.0):
+    """Patte oblique : lofts d'anneaux horizontaux entre deux points px ; une couleur par rayure."""
     rings = []
-    for tt, sc in zip(levels, prof):
-        c = (top.x + (bot.x - top.x) * tt, top.y + (bot.y - top.y) * tt); z = top.z + (bot.z - top.z) * tt
-        rings.append(ell_ring(c, w * sc, d * sc, z, n=8, rot=math.pi / 8))
-    cols = [1, 0, 1, 0, 1]      # du haut vers le bas : rouge, orange, rouge, orange, rouge...
-    slabs = [hull(rings[k] + rings[k + 1], bev=.022, seg=1) for k in range(len(rings) - 1)]
-    zs = [r[0][2] for r in rings]
-    make(nm, merge(*slabs), (H_O, H_R), parent=par,
-         mat_fn=lambda p_, c: cols[min(len(cols) - 1, max(0, next((k for k in range(len(zs) - 1) if zs[k + 1] <= c.z <= zs[k]), 0)))])
-    hs_ = []
-    for k, dx in enumerate((-.21, 0, .21)):
-        hy = hoof_y - (.07 if k == 1 else 0)
-        hs_.append(block((.20 * hs, .30 * hs, .27 * (1 + (hs - 1) * .5)), (bot.x + dx * hs, hy, .135 * (1 + (hs - 1) * .5)), bev=.04, seg=2, taper=(.88, .8)))
-    make(nm + "_hooves", merge(*hs_), "hoof_grey", parent=nm)
-for s, side in ((1, "r"), (-1, "l")):
-    leg("fleg_" + side, Vector((s * .52, .05, 1.30)), Vector((s * .78, -1.00, .24)), .46, .50, "chest", -1.12, 1.3)
-    leg("rleg_" + side, Vector((s * .56, .75, .95)), Vector((s * .62, .80, .24)), .34, .36, "rump", .87, .92)
+    for v in vlev:
+        t = (v - v0) / (v1 - v0)
+        u = c0 + (c1 - c0) * t; d = d0 + (d1 - d0) * t
+        hw = (hw0 + (hw1 - hw0) * t) * (1 + bulge * math.sin(math.pi * t)); hd = hd0 + (hd1 - hd0) * t
+        rings.append(ringw(P(u, v, d), hw * d / _F, hd, tilt=tilt))
+    slabs = [hull(rings[k] + rings[k + 1], bev=.02, seg=1) for k in range(len(rings) - 1)]
+    zs = [sum(q[2] for q in r) / len(r) for r in rings]
+    hs = [sum(Vector(q).dot(HX) for q in r) / len(r) for r in rings]
+    def band(p_, c):
+        zc = c.z
+        ha = hs[0]
+        for k in range(len(zs) - 1):
+            if zs[k + 1] <= zc <= zs[k]: ha = hs[k] + (hs[k + 1] - hs[k]) * (zs[k] - zc) / max(1e-6, zs[k] - zs[k + 1]); break
+        zp = zc + tilt * (c.dot(HX) - ha)
+        k = next((k for k in range(len(zs) - 1) if zs[k + 1] <= zp <= zs[k]), 0 if zp > zs[0] else len(zs) - 2)
+        return cols[min(len(cols) - 1, max(0, k))]
+    make(nm, merge(*slabs), (H_O, H_R), parent=par, smooth=not FLAT, mat_fn=band)
+def toes(nm, par, us, vc, ws, hs_, d_len=.42, base=.2):
+    bl = []
+    for u, w, h in zip(us, ws, hs_):
+        c = PZ(u, vc - 6, base)
+        bl.append(block((w, d_len, h), tuple(c), eul(0, 0, CAP["yaw"]), bev=.07, seg=3, taper=(.72, .62)))
+    make(nm, merge(*bl), "hoof_grey", parent=par, smooth=not FLAT)
 
-# ======================================================================= TÊTE (tournée vers la caméra autour du cou)
-HEAD_YAW = 14.0
-HEAD_SCALE = 1.3
-HEAD_DZ = .02
-NECK = Vector((0, -.35, .9))
-_make = make
-def make(name, bm, mats, **kw):
-    if name in HEAD_NAMES:
-        bmesh.ops.scale(bm, vec=(HEAD_SCALE,) * 3, space=Matrix.Translation(-NECK), verts=bm.verts)
-        bmesh.ops.rotate(bm, cent=NECK, matrix=Matrix.Rotation(math.radians(HEAD_YAW), 3, 'Z'), verts=bm.verts)
-        bmesh.ops.translate(bm, vec=(0, 0, HEAD_DZ), verts=bm.verts)
-    return _make(name, bm, mats, **kw)
-_make2 = make
-def make(name, bm, mats, **kw):
-    bmesh.ops.scale(bm, vec=(.86, 1, 1), space=Matrix.Identity(4), verts=bm.verts)
-    return _make2(name, bm, mats, **kw)
-HEAD_NAMES = {"head_skull", "snout", "chin", "nostrils", "eye_r", "eye_l", "ear_r", "ear_l", "head_fin_r", "head_fin_l", "horn", "horn_ring_1", "horn_ring_2", "ring_ball"}
-YH = -.80
-make("head_skull", faceted((.50, .52, .44), (0, YH, 1.0), seg=10, rings=7), H_R, parent="chest")
-YS = YH - .40     # face avant du museau
-snout = hull([(-.38, YS, .98), (.38, YS, .98), (-.34, YS + .02, .50), (.34, YS + .02, .50),
-              (-.46, YS + .50, 1.0), (.46, YS + .50, 1.0), (-.42, YS + .50, .48), (.42, YS + .50, .48),
-              (-.30, YS - .02, 1.03), (.30, YS - .02, 1.03)], bev=.05, seg=2)
-make("snout", snout, "face_cream", parent="head_skull")
-make("chin", block((.62, .42, .16), (0, YS + .22, .40), bev=.05, seg=2, taper=(.92, .9)), "face_cream", parent="head_skull")
-nos = [block((.12, .05, .11), (s * .21, YS - .02, .80), bev=.01, seg=1) for s in (-1, 1)]
-make("nostrils", merge(*nos), "nostril_dark", parent="snout", smooth=False)
-for s, side in ((1, "r"), (-1, "l")):
-    make("eye_" + side, block((.06, .09, .07), (s * .46, YH - .22, 1.02), bev=.01, seg=1), "eye_green", parent="head_skull", smooth=False)
-    make("ear_" + side, hull([(s * .30, YH - .10, 1.26), (s * .62, YH - .02, 1.40), (s * .46, YH - .30, 1.30), (s * .52, YH - .02, 1.72),
-                              (s * .26, YH - .22, 1.30), (s * .28, YH - .06, 1.60)], bev=.012, seg=1), "ear_pink", parent="head_skull")
-    make("head_fin_" + side, hull([(s * .38, YH + .10, 1.28), (s * .55, YH + .35, 1.30), (s * .50, YH + .50, 1.62), (s * .34, YH + .30, 1.55),
-                                   (s * .30, YH + .10, 1.5)], bev=.01, seg=1), H_R, parent="head_skull")
+# patte avant côté caméra (image droite) : pilier oblique du haut-droite vers le bas-gauche
+leg("fleg_r", 502, 444, 470, 692, 68, 56, 6.1, 5.2, .46, .40, [470, 540, 575, 606, 650, 692], [1, 0, 1, 0, 0], "body_core", tilt=.45)
+toes("fleg_r_hooves", "fleg_r", [398, 448, 494], 692, [.24, .30, .26], [.30, .38, .30], d_len=.36)
+# patte avant côté éloigné (image gauche)
+leg("fleg_l", 236, 232, 470, 660, 52, 76, 6.3, 5.3, .40, .38, [470, 565, 610, 640, 662], [1, 0, 1, 0], "body_core", bulge=.0, tilt=.4)
+toes("fleg_l_hooves", "fleg_l", [186, 234, 285], 688, [.22, .28, .24], [.28, .36, .28], d_len=.36)
+# pattes arrière
+leg("rleg_r", 566, 562, 520, 645, 40, 30, 6.9, 6.2, .34, .30, [520, 580, 610, 645], [1, 0, 1], "body_core", bulge=.0)
+toes("rleg_r_hooves", "rleg_r", [549, 565, 582], 652, [.13, .15, .13], [.17, .2, .17], d_len=.3, base=.12)
+leg("rleg_l", 340, 340, 580, 622, 44, 40, 7.0, 6.9, .3, .3, [580, 622], [1], "body_core", bulge=.0)
+toes("rleg_l_hooves", "rleg_l", [318, 342, 366], 636, [.14, .16, .14], [.17, .2, .17], d_len=.3, base=.12)
+
+# ======================================================================= TÊTE
+make("head_skull", slab([(250, 505), (252, 440), (330, 420), (425, 425), (432, 500)], 5.7, .7, bev=.03), H_O, parent="body_core", smooth=not FLAT)
+make("snout", slab([(252, 510), (428, 498), (425, 565), (305, 592), (255, 556)], 5.1, .8, bev=.09, seg=3), "face_cream", parent="head_skull", smooth=True)
+make("chest_under", slab([(312, 598), (405, 590), (410, 622), (332, 636), (305, 616)], 5.7, .5, bev=.02), H_O, parent="body_core", smooth=not FLAT)
+decalp("nostril_l", "snout", [(266, 530), (285, 528), (287, 545), (268, 546)], "nostril_dark")
+decalp("nostril_r", "snout", [(370, 523), (390, 521), (391, 540), (372, 542)], "nostril_dark")
+decalp("eye_r", "head_skull", [(398, 482), (418, 476), (424, 492), (404, 497)], "eye_green")
+make("ear_r", slab([(380, 455), (428, 398), (470, 388), (462, 455), (420, 478)], 5.6, .3, bev=.015), "ear_pink", parent="head_skull", smooth=not FLAT)
+make("ear_l", slab([(222, 442), (252, 426), (270, 458), (242, 474)], 5.6, .25, bev=.015), "ear_pink", parent="head_skull", smooth=not FLAT)
 
 # ======================================================================= CORNE + ANNEAUX + BOULE
-YHN = YS + .12
-make("horn", cone_n(.34, .015, .95, (0, YHN, .95), eul(8, -7, 0), n=6), "gold", parent="head_skull")
-make("horn_ring_1", torus_axis(.44, .022, (-.08, YHN - .15, 1.52), eul(26, 0, 0), n=32, m=6, axis='z'), "ring_cream", parent="horn")
-make("horn_ring_2", torus_axis(.34, .022, (-.05, YHN - .10, 1.24), eul(20, 8, 0), n=32, m=6, axis='z'), "ring_cream", parent="horn")
-make("ring_ball", sphere((.085, .085, .085), (-.44, YHN - .18, 1.60), seg=8, rings=6), "ball_red", parent="horn_ring_1", smooth=True)
+_hb, _ht = P(326, 500, 5.45), P(281, 252, 5.45)
+make("horn", cone_n(.31, .015, (_ht - _hb).length, tuple(_hb), frame(_hb, _ht), n=7), "gold", parent="head_skull", smooth=not FLAT)
+make("horn_ring_1", torus_axis(.66, .032, tuple(P(294, 335, 5.6)), Matrix.Rotation(math.radians(24), 3, HX), n=40, m=6, axis='z'), "ring_cream", parent="horn")
+make("horn_ring_2", torus_axis(.47, .032, tuple(P(310, 395, 5.5)), Matrix.Rotation(math.radians(24), 3, HX), n=40, m=6, axis='z'), "ring_cream", parent="horn")
+make("ring_ball", sphere((.12, .12, .12), tuple(P(215, 290, 5.6)), seg=8, rings=6), "ball_red", parent="horn_ring_1", smooth=True)
 
 # ======================================================================= parentage (matrices à jour d'abord)
 bpy.context.view_layer.update()
@@ -371,7 +386,7 @@ scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "Standard"
 world = bpy.data.worlds.new("W")
 world.node_tree.nodes["Background"].inputs[0].default_value = (0.86, 0.80, 0.78, 1)
-world.node_tree.nodes["Background"].inputs[1].default_value = 0.9
+world.node_tree.nodes["Background"].inputs[1].default_value = 0.75
 wn = world.node_tree.nodes; wl = world.node_tree.links
 sky = wn.new("ShaderNodeBackground"); sky.inputs[0].default_value = (0.25, 0.52, 0.80, 1)
 lp = wn.new("ShaderNodeLightPath"); mix = wn.new("ShaderNodeMixShader")
@@ -386,7 +401,7 @@ chk = gmat.node_tree.nodes.new("ShaderNodeTexChecker"); chk.inputs["Scale"].defa
 chk.inputs["Color1"].default_value = (.085, .10, .15, 1); chk.inputs["Color2"].default_value = (.10, .115, .17, 1)
 gmat.node_tree.links.new(chk.outputs["Color"], gp.inputs["Base Color"]); gp.inputs["Roughness"].default_value = .9
 gm.materials.append(gmat); ground = bpy.data.objects.new("ground", gm); scene.collection.objects.link(ground)
-sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.2; sun.color = (1.0, .88, .78); sun.angle = math.radians(6)
+sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 2.6; sun.color = (1.0, .88, .78); sun.angle = math.radians(6)
 so = bpy.data.objects.new("sun", sun); so.rotation_euler = (math.radians(40), math.radians(0), math.radians(62))
 scene.collection.objects.link(so)
 tgt = bpy.data.objects.new("target", None); tgt.location = center; scene.collection.objects.link(tgt)
