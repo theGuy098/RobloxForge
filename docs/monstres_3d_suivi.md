@@ -40,7 +40,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 12 | `12_fleur_carnivore` | Fleur carnivore | plante | validé | 2 passes ; écarts : museau un peu long, pattes sans griffes crochues, crocs peu entremêlés, ~4 800 triangles |
 | 13 | `13_baleine_harpe` | Baleine harpe | volant | validé | 2 passes ; écarts : harpes plus tubulaires que les rubans gonflés de la capture, tête moins facettée, ~8 800 triangles |
 | 14 | `14_kitsune_trois_queues` | Kitsune à trois queues | quadrupede | validé | proche de la capture ; écarts : plaques de joue géométriques, museau trop pointu, queue droite +30 px, ~12 800 triangles |
-| 15 | `15_orque_dino_magma` | Orque-dino magma | quadrupede | à faire |  |
+| 15 | `15_orque_dino_magma` | Orque-dino magma | quadrupede | validé (réserves) | 3 passes ; écarts : tête trop bombée, mâchoire trop grosse, nageoire en disques lisses, bandes rouges cachées, ~7 700 triangles |
 | 16 | `16_smilodon_rose` | Smilodon rose | quadrupede | validé | proche de la capture ; écarts : tête un peu lisse, pattes en blocs, rayures régulières, ~4 100 triangles |
 | 17 | `17_chauve_souris_geode` | Bête géode améthyste | volant | à faire |  |
 | 18 | `18_loup_cristal_violet` | Loup cristal violet | quadrupede | à faire |  |
