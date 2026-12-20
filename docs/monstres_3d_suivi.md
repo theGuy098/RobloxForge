@@ -68,3 +68,13 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 ## Limites d'usage
 - Limite 5 h : reset à 2026-12-20 01:20 UTC (utilisation 62 % à 21:56 UTC) ; limite 7 j : 2026-12-26 20:00 UTC (9 %).
 - Réveils planifiés : 2026-12-20 01:21 UTC et 06:22 UTC (send_later) ; tâche récurrente trig_01VDWuPJiY2BRJZd5T1HUJQW (toutes les 5 h, reprise idempotente).
+
+## Intégration dans le jeu (état)
+
+- **Fait** : export des 38 modèles en GLB allégés (`tools/monstres/export_fiches.py` → `art/export/monstres_fiches/`, ≈ 2 500 triangles, 5,8 Mo au total, manifeste `art/export/monstres_fiches.json`).
+- **Fait** : envoi sur Roblox (Open Cloud, `tools/assets/upload.py monstresfiches`) ; numéros d'asset dans `art/export/monstres_fiches_model_ids.json`. La clé n'est écrite nulle part.
+- **À faire** (ne se valide qu'en Studio ; le chargement des modèles reste derrière le drapeau `monsterModels`, voir `docs/modeles_monstres_integration.md`) :
+  1. famille « fiches » dans `MonsterModelIds` (un asset par monstre, nœud racine `Monstre_<id>`) ;
+  2. 38 espèces dans `Bestiary.lua` (niveau, zone d'apparition, facteurs) puis régénération du catalogue ;
+  3. compétences et animations par espèce (style de M1, allure, deux attaques) ;
+  4. remplacement des modèles des monstres déjà présents par ceux des fiches quand ils existent.

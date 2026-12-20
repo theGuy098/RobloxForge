@@ -2,7 +2,7 @@
 """Envoi des assets VFX/SFX vers Roblox (Open Cloud Assets API).
 
 Usage :
-  ROBLOX_API_KEY=... ROBLOX_CREATOR_ID=... python3 tools/assets/upload.py audio|voix|textures|armor|armormodels|monstres|voixpacks [--group]
+  ROBLOX_API_KEY=... ROBLOX_CREATOR_ID=... python3 tools/assets/upload.py audio|voix|textures|armor|armormodels|monstres|monstresfiches|voixpacks [--group]
 
 La clé n'est JAMAIS écrite dans un fichier : elle vient de l'environnement.
 Résultat : art/audio/asset_ids.json ou art/vfx/texture_ids.json (nom -> "rbxassetid://ID"),
@@ -17,6 +17,7 @@ KINDS = {
     "voix": (ROOT / "art/audio/voix", "**/*.mp3", "Audio", "audio/mpeg", ROOT / "art/audio/voix/assets.json"),
     "armormodels": (ROOT / "art/armor/glb", "*.glb", "Model", "model/gltf-binary", ROOT / "art/armor/model_ids.json"),
     "monstres": (ROOT / "art/export/monstres", "*.glb", "Model", "model/gltf-binary", ROOT / "art/export/monstres_model_ids.json"),
+    "monstresfiches": (ROOT / "art/export/monstres_fiches", "*.glb", "Model", "model/gltf-binary", ROOT / "art/export/monstres_fiches_model_ids.json"),
     "voixpacks": (ROOT / "art/audio/voix_packs", "pack_*.mp3", "Audio", "audio/mpeg", ROOT / "art/audio/voix_packs/asset_ids.json"),
     "armor": (ROOT / "art/armor/textures", "*.png", "Decal", "image/png", ROOT / "art/armor/texture_ids.json"),
     "textures": (ROOT / "art/vfx/textures", "*.png", "Decal", "image/png", ROOT / "art/vfx/texture_ids.json"),
