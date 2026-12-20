@@ -48,7 +48,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | validé | très proche de la capture ; écarts : casque plus lisse, gemmes sans dégradé, dessous du pot, ~4 400 triangles |
 | 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | validé (réserves fortes) | 3 passes Sonnet ; cadrage et palette OK ; écarts : pattes avant non lisibles, tête petite et museau cubique, corne non inclinée ; à reprendre en passe de finition (Opus), ~6 000 triangles |
 | 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | validé (réserves fortes) | 2 passes ; halo, griffes, palette OK ; écarts : pose trop horizontale (la capture est dressée), tête trop à droite, tibias en blocs ; à reprendre en passe de finition, ~4 800 triangles |
-| 23 | `23_requin_violet_planete` | Requin violet à planète | volant | validé (réserves fortes) | pose de la tête trop frontale, lèvre, dorsal à reprendre en finition (Opus) |
+| 23 | `23_requin_violet_planete` | Requin violet à planète | volant | validé (réserves) | après finition : pose de tête 3/4, lèvre, dents, planète, dorsal OK ; yeux mal placés, tête massive, gueule rouge unie, branchies en barres |
 | 24 | `24_loup_etoile_bleu` | Loup étoile bleu | quadrupede | validé | pose et silhouette OK ; tête un peu lisse, pieds en blocs |
 | 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | validé | proche ; tête plus bombée, pont plus aéré, étoiles en volumes |
 | 26 | `26_rongeur_gris_creme` | Rongeur gris-crème | quadrupede | validé | proche ; dos en bosses, queue plus petite, moustaches droites |

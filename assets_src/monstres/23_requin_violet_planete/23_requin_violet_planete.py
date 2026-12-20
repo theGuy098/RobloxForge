@@ -179,14 +179,18 @@ def make(name, bm, mats, split=False, parent=None, smooth=True, mat_fn=None):
     return ob
 
 # ======================================================================= caméra de la capture
-CAP = dict(res=(640, 950), fov=40, dist=6.6, height=1.8, pitch=6.7, yaw=0.0, shift=(-0.055, 0.0))
+CAP = dict(res=(640, 950), fov=40, dist=6.6, height=2.15, pitch=6.7, yaw=0.0, shift=(-0.055, 0.0))
 CAP["loc"] = Vector((CAP["dist"] * math.sin(math.radians(CAP["yaw"])), -CAP["dist"] * math.cos(math.radians(CAP["yaw"])), CAP["height"]))
 
 # ======================================================================= POSE (racine) : le requin regarde vers -Y en local
-POSE = dict(yaw=-28.0, pitch=-8.0, roll=-8.0, loc=(0, 0, 0))
+POSE = dict(yaw=-58.0, pitch=-8.0, roll=-8.0, loc=(0, 0, 0))
+BODY_SCALE = (1.0, .66, 1.0)
+HEAD = dict(yaw=8.0, pitch=-10.0, roll=-6.0, pivot=(0, -.2, 1.4), scale=(.78, 1.0, .9))   # rotation de la tête, indépendante du corps
 root = bpy.data.objects.new("shark_root", None); coll.objects.link(root)
 root.rotation_euler = (math.radians(POSE["pitch"]), math.radians(POSE["roll"]), math.radians(POSE["yaw"]))
 root.location = POSE["loc"]; root.scale = (.88, .88, .88)
+bp = bpy.data.objects.new("body_pivot", None); coll.objects.link(bp); bp.location = (0, -.6, 1.3)
+hp = bpy.data.objects.new("head_pivot", None); coll.objects.link(hp); hp.location = HEAD["pivot"]
 
 def loft(stations, n=16):
     """Surface fermée : anneaux elliptiques (y, cx, cz, rx, rz, jaw) ; jaw = avancée de la mâchoire inférieure."""
@@ -208,14 +212,14 @@ def loft(stations, n=16):
 
 N = 12
 ST = [   # torse + pédoncule (fermé), de la queue vers la tête
-    (2.00, 0, 1.52, .06, .08, 0),
-    (1.75, 0, 1.48, .17, .24, 0),
-    (1.40, 0, 1.40, .30, .38, 0),
-    (1.00, 0, 1.32, .50, .52, 0),
-    (.55, 0, 1.25, .72, .66, 0),
-    (.10, 0, 1.22, .86, .74, 0),
-    (-.35, 0, 1.22, .90, .76, 0),
-    (-.60, 0, 1.22, .80, .66, 0),
+    (2.00, 0, 1.52, .07, .10, 0),
+    (1.75, 0, 1.48, .20, .28, 0),
+    (1.40, 0, 1.40, .38, .46, 0),
+    (1.00, 0, 1.32, .62, .64, 0),
+    (.55, 0, 1.25, .88, .82, 0),
+    (.10, 0, 1.22, 1.04, .90, 0),
+    (-.35, 0, 1.22, 1.06, .92, 0),
+    (-.60, 0, 1.22, .90, .78, 0),
 ]
 def st_at(y):
     for a, b in zip(ST[:-1], ST[1:]):
@@ -225,11 +229,11 @@ def st_at(y):
 bm, tags = loft(ST, N)
 def body_mat(p, c):
     return 1 if p.normal.z < -.45 else 0
-make("shark_body", bm, ("shark_dark", "shark_mid"), mat_fn=body_mat)
+make("shark_body", bm, ("shark_dark", "shark_mid"), parent="body_pivot", mat_fn=body_mat)
 
 # ---- crâne massif : 3 hulls facettés (centre + 2 joues), l'arche de la gueule reste ouverte
 def skull_mat(p, c):
-    return 1 if p.normal.z < -.5 else 0
+    return 1 if (p.normal.z < -.5 and c.y > -1.05) else 0
 EDGE = [(-.95, -1.02, 1.36), (-.5, -1.22, 1.72), (0, -1.32, 1.80), (.5, -1.22, 1.72), (.95, -1.02, 1.36)]
 def edge_pt(x):
     ax = abs(x); pts = EDGE[2:]
@@ -237,33 +241,48 @@ def edge_pt(x):
         if a[0] <= ax <= b[0]:
             t = (ax - a[0]) / (b[0] - a[0]); return Vector((x, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t))
     return Vector((x, pts[-1][1], pts[-1][2]))
-top = [(-.55, -1.45, 1.88), (.55, -1.45, 1.88), (0, -1.6, 1.8), (-.9, -.7, 2.0), (.9, -.7, 2.0), (0, -.9, 2.14),
-       (-1.0, -.1, 1.92), (1.0, -.1, 1.92), (0, 0, 2.14)]
+top = [(-.55, -1.45, 2.12), (.55, -1.45, 2.12), (0, -1.6, 2.02), (-.9, -.7, 2.4), (.9, -.7, 2.4), (0, -.9, 2.46),
+       (-1.0, -.1, 2.25), (1.0, -.1, 2.25), (0, 0, 2.5)]
 cen = hull(top + [(-.5, -1.22, 1.72), (.5, -1.22, 1.72), (0, -1.32, 1.8), (-.5, .1, 1.4), (.5, .1, 1.4)], bev=.03, seg=1)
 parts = [cen]
 for s in (-1, 1):
-    parts.append(hull([(s * 1.0, -.1, 1.92), (s * .9, -.7, 2.0), (s * .55, -1.45, 1.88), (s * .5, -1.22, 1.72), (s * .95, -1.02, 1.36),
+    parts.append(hull([(s * 1.0, -.1, 2.25), (s * .9, -.7, 2.4), (s * .55, -1.45, 2.12), (s * .5, -1.22, 1.72), (s * .95, -1.02, 1.36),
                        (s * 1.0, .1, 1.25), (s * .5, .1, 1.4), (s * 1.02, -.6, 1.3), (s * .55, -.9, 1.75)], bev=.03, seg=1))
-make("skull", merge(*parts), ("shark_dark", "mouth_dark"), parent="shark_body", mat_fn=skull_mat)
+parts.append(hull([(-.62, -1.25, 1.72), (-1.0, -1.05, 1.7), (-1.02, -1.3, 1.88), (-.75, -1.5, 1.9), (-.95, -1.4, 1.72), (-.55, -1.5, 1.75), (-.85, -1.2, 1.95)], bev=.025, seg=1))
+make("skull", merge(*parts), ("shark_dark", "mouth_dark"), parent="head_pivot", mat_fn=skull_mat)
 chain = []
 for a, b in zip(EDGE[:-1], EDGE[1:]):
-    chain.append(segment(Vector(a) + Vector((0, 0, 0)), Vector(b), .13, .16, bev=.03, seg=1, up=Vector((0, -1, 0)), ext=(.05, .05)))
+    chain.append(segment(Vector(a) + Vector((0, 0, 0)), Vector(b), .24, .3, bev=.04, seg=1, up=Vector((0, -1, 0)), ext=(.06, .06)))
 make("lip_upper", merge(*chain), "lip_grey", parent="skull")
 # ---- mâchoire inférieure : pièce séparée, cuvette grise, plancher rouge
-JC, JRX, JRZ, JY, JAW = 1.30, .88, .8, -1.0, .34
+JC, JRX, JRZ, JY, JAW = 1.34, .82, .72, -1.0, .30
 def jarc(a, sc=1.0, dy=0.0, dz=0.0):
     t = math.radians(a)
     return (JRX * sc * math.cos(t), JY + dy - JAW * max(0, -math.sin(t)), JC + JRZ * sc * math.sin(t) + dz)
 low_a = list(range(180, 361, 20))
-jp = []
-for a in low_a:
-    jp += [jarc(a), jarc(a, 1.12, .1, -.12)]
-jp += [(-.98, -.3, 1.3), (.98, -.3, 1.3), (-.75, -.3, .8), (.75, -.3, .8), (0, -.3, .6)]
-def jaw_mat(p, c):
-    return 1 if p.normal.z > .35 else 0
-make("jaw_lower", hull(jp, bev=.03, seg=1), ("lip_grey", "mouth_dark"), parent="shark_body", mat_fn=jaw_mat)
-lo = [segment(Vector(jarc(a)), Vector(jarc(b)), .12, .18, bev=.03, seg=1, up=Vector((0, -1, 0)), ext=(.04, .04)) for a, b in zip(low_a[:-1], low_a[1:])]
-make("lip_lower", merge(*lo), "lip_grey", parent="jaw_lower")
+def lipw(a):   # la lèvre inférieure s'élargit vers le bas à droite (x>0)
+    u = min(1.0, max(0.0, (a - 235) / 110.0)); return .13 + .2 * u * u * (3 - 2 * u)
+def sweep_lip(angles, wfn, yfront=-.1, nsec=5):
+    """Lèvre inférieure : tube de section variable balayé le long de l'arc de la mâchoire."""
+    bm = bmesh.new(); rings = []
+    for a in angles:
+        t = math.radians(a); P = Vector(jarc(a)); r = Vector((math.cos(t), 0, math.sin(t)))
+        w = wfn(a); back = .14 + w * .6
+        sec = [(-.02, yfront), (w * .55, yfront - .03), (w, yfront + .05), (w * 1.05, back * .6), (w * .8, back), (0, back * .9)]
+        rings.append([bm.verts.new(P + r * rho + Vector((0, yy, 0)) ) for rho, yy in sec])
+    for i in range(len(rings) - 1):
+        for k in range(len(rings[0])):
+            j = (k + 1) % len(rings[0])
+            bm.faces.new((rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k]))
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+make("jaw_lower", sweep_lip(list(range(186, 375, 7)), lipw), "lip_grey", parent="head_pivot")
+# gorge : entonnoir rouge qui donne de la profondeur à la gueule
+THR = [(-.9, 0, 1.3, .8, .78, 0), (-.4, 0, 1.28, .72, .7, 0), (.1, 0, 1.26, .55, .52, 0), (.5, 0, 1.25, .3, .28, 0)]
+tb, _ = loft(THR, 20)
+bmesh.ops.reverse_faces(tb, faces=tb.faces[:])
+make("throat", tb, "mouth_dark", parent="head_pivot")
 
 # ---- dents : une dizaine de grosses dents crème
 def tooth(base, tip, w):
@@ -272,34 +291,38 @@ def tooth(base, tip, w):
     bmesh.ops.transform(bm, matrix=Matrix.Translation((0, 0, L / 2)), verts=bm.verts)
     return place(bm, base, frame(base, tip))
 ups, los = [], []
-for x, L in ((-.78, .2), (-.4, .3), (0, .34), (.4, .3), (.78, .2)):
-    b = edge_pt(x) + Vector((0, .05, .02)); ups.append(tooth(b, b + Vector((0, .06, -L)), .1))
-for a, L in ((200, .16), (228, .24), (256, .27), (284, .27), (312, .24), (340, .16)):
-    b = Vector(jarc(a)) + Vector((0, .05, -.02)); los.append(tooth(b, b + Vector((0, .06, L)), .09))
+for x, L in ((-.85, .16), (-.68, .24), (-.48, .3), (-.25, .26), (0, .34), (.25, .3), (.48, .3), (.68, .24), (.85, .18)):
+    b = edge_pt(x) + Vector((0, .05, .02)); ups.append(tooth(b, b + Vector((0, .06, -L)), .085))
+for a, L in ((198, .16), (214, .2), (230, .26), (246, .27), (262, .29), (278, .29), (294, .27), (310, .26), (326, .22), (342, .16)):
+    b = Vector(jarc(a)) + Vector((0, .05, -.02)); los.append(tooth(b, b + Vector((0, .06, L)), .08))
 make("teeth_upper", merge(*ups), "fang_cream", parent="skull", smooth=False)
 make("teeth_lower", merge(*los), "fang_cream", parent="jaw_lower", smooth=False)
 
 # ---- planète + anneau
-PC = Vector((0, -.7, 1.45))
-make("planet", sphere((.27, .27, .27), PC, seg=14, rings=10), "planet_purple", parent="jaw_lower")
-ringbm = torus_y(.38, .014, 0, 0, 0, n=28, m=5)
-bmesh.ops.transform(ringbm, matrix=eul(78, 0, 14), verts=ringbm.verts)
-make("planet_ring", place(ringbm, PC), "ring_orange", parent="planet")
+PC = Vector((.05, -.95, 1.18))
+make("planet", sphere((.3, .3, .3), PC, seg=14, rings=10), "planet_purple", parent="jaw_lower")
+rod = segment(PC + Vector((-.62, -.02, -.2)), PC + Vector((.62, -.02, .2)), .085, .085, taper=(.12, .12), bev=.01, seg=1, ext=(.0, .0))
+make("planet_ring", rod, "ring_orange", parent="planet")
 
-# ---- yeux (amandes enfoncées dans la joue) et sourcils
+# ---- yeux (amandes sur la face avant-latérale de la joue) et sourcils
+def rotz_pts(pts, c, ang):
+    R = eul(0, 0, ang); return [tuple(Vector(c) + R @ (Vector(p) - Vector(c))) for p in pts]
 for s in (-1, 1):
     k = "R" if s > 0 else "L"
-    ex = s * .93
-    eye = hull([(ex, -.95, 1.66), (ex, -.7, 1.64), (ex, -.82, 1.72), (ex, -.82, 1.56), (ex + s * .035, -.82, 1.65), (ex - s * .04, -.82, 1.65)])
-    make("eye_" + k, eye, "eye_yellow", parent="skull", smooth=False)
-    make("pupil_" + k, sphere((.025, .035, .06), (ex + s * .03, -.84, 1.65), seg=8, rings=5), "pupil_dark", parent="eye_" + k)
-    make("brow_" + k, hull([(s * .5, -1.2, 1.96), (s * 1.0, -.95, 1.85), (s * 1.0, -.55, 1.84), (s * .5, -.8, 2.04),
-                             (s * .95, -.95, 1.74), (s * .6, -1.2, 1.8)], bev=.02, seg=1), "shark_dark", parent="skull")
+    hit, nrm, _, _ = BVH["skull"].ray_cast(Vector((s * .7, -4.0, 1.93)), Vector((0, 1, 0)))
+    n = Vector(nrm).normalized(); c = Vector(hit) + n * .01
+    t = Vector((0, 0, 1)).cross(n).normalized(); bb = n.cross(t).normalized()
+    K = 1.5
+    pts = [c + t * (.2 * K), c - t * (.2 * K), c + bb * (.1 * K), c - bb * (.09 * K), c + n * .045, c - n * .03]
+    make("eye_" + k, hull(pts), "eye_yellow", parent="skull", smooth=False)
+    make("pupil_" + k, sphere((.045, .045, .09), c + n * .05, seg=8, rings=5), "pupil_dark", parent="eye_" + k)
+    make("brow_" + k, hull([(s * .45, -1.3, 2.1), (s * 1.0, -1.05, 2.08), (s * 1.0, -.55, 2.1), (s * .5, -.8, 2.3),
+                             (s * .95, -1.0, 1.9), (s * .6, -1.3, 1.9)], bev=.02, seg=1), "shark_dark", parent="skull")
 
 # ---- nageoires
 def fin(name, pts, mat, par="shark_body"):
     make(name, hull(pts, bev=.012, seg=1), mat, parent=par)
-fin("dorsal_fin", [(-.06, .0, 1.95), (.06, .0, 1.95), (-.06, 1.1, 1.8), (.06, 1.1, 1.8), (-.02, 1.1, 3.0), (.02, 1.1, 3.0), (0, .3, 2.5)], "fin_pink")
+fin("dorsal_fin", [(-.14, -.4, 2.0), (.14, -.4, 2.0), (-.14, 1.9, 1.75), (.14, 1.9, 1.75), (-.03, 1.7, 3.2), (.03, 1.7, 3.2), (0, .6, 2.7)], "fin_pink")
 fin("dorsal_fin_small", [(-.04, 1.45, 1.74), (.04, 1.45, 1.74), (-.04, 1.75, 1.72), (.04, 1.75, 1.72), (0, 1.9, 2.1)], "fin_pink")
 fin("tail_fin_top", [(-.06, 1.6, 1.6), (.06, 1.6, 1.6), (-.06, 1.95, 1.58), (.06, 1.95, 1.58), (-.02, 2.5, 2.6), (.02, 2.5, 2.6), (0, 1.9, 1.9)], "fin_pink")
 fin("tail_fin_bottom", [(-.06, 1.65, 1.38), (.06, 1.65, 1.38), (-.06, 1.95, 1.4), (.06, 1.95, 1.4), (0, 2.35, .85), (0, 1.9, .95)], "fin_pink")
@@ -308,7 +331,7 @@ for s, k in ((-1, "L"), (1, "R")):
                           (s * 1.6, .95, .72), (s * 1.6, 1.25, .72), (s * 1.62, 1.1, .86), (s * 1.0, .5, .75)], "shark_mid")
     fin("pectoral_tip_" + k, [(s * 1.4, .85, .72), (s * 1.4, 1.15, .72), (s * 1.42, 1.0, .85), (s * 1.95, 1.3, .66), (s * 1.95, 1.5, .66), (s * 1.97, 1.4, .72)], "fin_pink", par="pectoral_" + k)
     # branchies : 3 fentes courbes dans le contour du flanc
-    for i, y0 in enumerate((.0, .28, .56)):
+    for i, y0 in enumerate((-.05, .33, .71)):
         parts = []
         pts = [(y0 + .0, 1.62), (y0 + .09, 1.32), (y0 + .09, 1.02), (y0 + .0, .78)]
         P = []
@@ -316,15 +339,19 @@ for s, k in ((-1, "L"), (1, "R")):
             _, _, cz_, rx_, rz_, _ = st_at(yy)
             P.append(Vector((s * (rx_ * math.sqrt(max(.05, 1 - ((zz - cz_) / rz_) ** 2)) + .02), yy, zz)))
         for a_, b_ in zip(P[:-1], P[1:]):
-            parts.append(segment(a_, b_, .07, .05, bev=.01, seg=1, up=Vector((s, 0, 0)), ext=(.03, .03)))
+            parts.append(segment(a_, b_, .12, .09, bev=.02, seg=1, up=Vector((s, 0, 0)), ext=(.03, .03)))
         make("gill_%s%d" % (k, i), merge(*parts), "gill_glow", parent="shark_body", smooth=False)
 
 # ======================================================================= parentage
 bpy.context.view_layer.update()
+hp.parent = root; bp.parent = root
 for name, (ob, par) in OBJ.items():
-    p = OBJ[par][0] if par else root
+    p = {"head_pivot": hp, "body_pivot": bp}.get(par) or (OBJ[par][0] if par else root)
     ob.parent = p
     if par: ob.matrix_parent_inverse = p.matrix_world.inverted()
+bp.scale = BODY_SCALE
+hp.scale = HEAD["scale"]
+hp.rotation_euler = (math.radians(HEAD["pitch"]), math.radians(HEAD["roll"]), math.radians(HEAD["yaw"]))
 bpy.context.view_layer.update()
 meshes = [o for o in coll.objects if o.type == "MESH"]
 tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in meshes)
@@ -336,7 +363,7 @@ corners = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo = Vector([min(c[i] for c in corners) for i in range(3)]); hi = Vector([max(c[i] for c in corners) for i in range(3)])
 center = (lo + hi) / 2; size = max(hi - lo)
 print("dims:", [round(x, 2) for x in (hi - lo)])
-scene.render.engine = "CYCLES"; scene.cycles.device = "CPU"; scene.cycles.samples = 48
+scene.render.engine = "CYCLES"; scene.cycles.device = "CPU"; scene.cycles.samples = int(os.environ.get("SAMP", 48))
 scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "Standard"
 world = bpy.data.worlds.new("W")
@@ -349,10 +376,10 @@ wl.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); wl.new(wn["Background"].outp
 wl.new(sky.outputs[0], mix.inputs[2]); wl.new(mix.outputs[0], wn["World Output"].inputs[0])
 scene.world = world
 gm = bpy.data.meshes.new("ground"); gb = bmesh.new()
-bmesh.ops.create_grid(gb, x_segments=1, y_segments=1, size=60); gb.to_mesh(gm); gb.free()
+bmesh.ops.create_grid(gb, x_segments=1, y_segments=1, size=900); gb.to_mesh(gm); gb.free()
 gmat = bpy.data.materials.new("ground")
 gp = gmat.node_tree.nodes["Principled BSDF"]
-chk = gmat.node_tree.nodes.new("ShaderNodeTexChecker"); chk.inputs["Scale"].default_value = 30
+chk = gmat.node_tree.nodes.new("ShaderNodeTexChecker"); chk.inputs["Scale"].default_value = 450
 chk.inputs["Color1"].default_value = (.16, .18, .26, 1); chk.inputs["Color2"].default_value = (.20, .22, .30, 1)
 gmat.node_tree.links.new(chk.outputs["Color"], gp.inputs["Base Color"]); gp.inputs["Roughness"].default_value = .9
 gm.materials.append(gmat); ground = bpy.data.objects.new("ground", gm); scene.collection.objects.link(ground)
