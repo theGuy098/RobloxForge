@@ -46,7 +46,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 18 | `18_loup_cristal_violet` | Loup cristal violet | quadrupede | validé (réserves fortes) | 3 passes ; silhouette et palette OK ; écarts : pose trop quadrupède, crâne lisse, gueule en aplat, crinière trop nette ; à reprendre en passe de finition, ~7 000 triangles |
 | 19 | `19_baleine_navire_squelette` | Baleine-navire squelette | flottant | validé | très proche de la capture ; écarts : côtes moins fines, bateau plus propre, crâne plus blanc, ~4 750 triangles |
 | 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | validé | très proche de la capture ; écarts : casque plus lisse, gemmes sans dégradé, dessous du pot, ~4 400 triangles |
-| 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | à faire |  |
+| 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | validé (réserves fortes) | 3 passes Sonnet ; cadrage et palette OK ; écarts : pattes avant non lisibles, tête petite et museau cubique, corne non inclinée ; à reprendre en passe de finition (Opus), ~6 000 triangles |
 | 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | validé (réserves fortes) | 2 passes ; halo, griffes, palette OK ; écarts : pose trop horizontale (la capture est dressée), tête trop à droite, tibias en blocs ; à reprendre en passe de finition, ~4 800 triangles |
 | 23 | `23_requin_violet_planete` | Requin violet à planète | volant | à faire |  |
 | 24 | `24_loup_etoile_bleu` | Loup étoile bleu | quadrupede | à faire |  |
