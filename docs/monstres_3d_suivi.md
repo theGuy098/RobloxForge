@@ -26,10 +26,10 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 
 | # | Dossier | Nom | Catégorie | Statut | Notes |
 |---|---|---|---|---|---|
-| 01 | `01_cerbere_couronne` | Cerbère à trois têtes couronnées | quadrupede | en cours | agent Opus afbbd8b7a3b2fb155 (lancé 2026-12-19 22:00 UTC) ; essai Sonnet non retenu |
+| 01 | `01_cerbere_couronne` | Cerbère à trois têtes couronnées | quadrupede | validé | rendu proche de la capture ; écarts : tête gauche un peu « boîte », fourrure trop régulière, ~11 000 triangles |
 | 02 | `02_golem_duo_noir_blanc` | Golem moitié noir / moitié blanc | bipede | à valider | 1re passe Opus faite (assets_src/monstres/02_golem_duo_noir_blanc) ; silhouette à 10-15 px ; écarts : gantelet noir, jambes, lueur de l'œil, couleurs ; agent a5b64bab815ecd91b |
 | 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | en cours | agent Opus a281260c8504f4bdc (lancé 2026-12-19 22:00 UTC) |
-| 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | en cours | agent Opus afd8b1026f44f7da5 (lancé 2026-12-19 22:00 UTC) |
+| 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | à retravailler | 1re passe faite, renvoyé corriger ailes/cornes/éclairage (agent afd8b1026f44f7da5) |
 | 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | à faire |  |
 | 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | à faire |  |
 | 07 | `07_dino_champignon` | Dinosaure champignon | quadrupede | à faire |  |
