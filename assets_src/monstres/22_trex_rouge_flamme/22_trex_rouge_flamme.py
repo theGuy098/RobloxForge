@@ -187,8 +187,8 @@ make("belly_plate", hull([Q(372, 505, 5.25), Q(440, 520, 5.45), Q(372, 585, 5.2)
      "cream_belly", parent="torso")
 
 # ---- queue : plaques empilées sur le flanc droit, se recourbant vers la tête
-tail_px = [(443, 538), (446, 505), (443, 470), (436, 436), (426, 406), (412, 388)]
-tail_w = [.30, .29, .28, .26, .23, .19]
+tail_px = [(443, 538), (447, 505), (445, 470), (439, 436), (429, 408), (414, 390)]
+tail_w = [.33, .32, .30, .27, .24, .19]
 tail_pts = [Q(x, y, 5.55) for x, y in tail_px]
 tsegs = []
 for i in range(len(tail_pts) - 1):
@@ -214,8 +214,8 @@ for k, L in LEG.items():
         pf = G(cx, tp - 2, 0); pb = G(cx, tp - 32, 0); tf = GZ(cx, tp - 12, .15); tb = GZ(cx, tp - 36, .21)
         toes.append(hull([pf + Vector((-hw, 0, 0)), pf + Vector((hw, 0, 0)), pb + Vector((-hw * 1.1, 0, 0)), pb + Vector((hw * 1.1, 0, 0)),
                           tf + Vector((-hw, 0, 0)), tf + Vector((hw, 0, 0)), tb + Vector((-hw * 1.1, 0, 0)), tb + Vector((hw * 1.1, 0, 0))], bev=.03, seg=1))
-        base = GZ(cx, tp + 2, .12); tip = GZ(tx, ty, .0)
-        claws.append(cone(base, tip, .118, n=5, bev=.004))
+        base = GZ(cx, tp + 8, .12); tip = GZ(tx, ty - 6, .0)
+        claws.append(cone(base - Vector((0,0,.03)), tip, .105, n=6, bev=.006))
     make("toes_" + k, merge(*toes), RM, parent="hind_foot_" + k)
     make("claws_foot_" + k, merge(*claws), CL, parent="toes_" + k)
     tx_, ty_ = L["thigh"]; dT = dF - .1
@@ -230,8 +230,8 @@ for k, A in ARM.items():
     d = A["d"]; sh = Q(*A["sh"], d); wr = Q(*A["wr"], d - .06); el = (sh + wr) / 2 + Vector((0, -.06, -.02))
     make("shoulder_" + k, sphere((.12, .12, .11), sh, seg=8, rings=5), RM, parent="torso")
     make("arm_" + k, merge(ovoid(sh, el, .10, .10), ovoid(el, wr, .085, .085)), RM, parent="shoulder_" + k)
-    make("hand_" + k, block((.22, .17, .13), wr + Vector((0, -.03, -.02)), bev=.03, seg=1), RM, parent="arm_" + k)
-    cl = [cone(Q(cx, cy - 8, d - .1), Q(cx, cy + 22, d - .12), .05, n=5, bev=.002) for cx, cy in A["cl"]]
+    make("hand_" + k, block((.20, .15, .10), wr + Vector((0, -.03, .03)), bev=.03, seg=1), RM, parent="arm_" + k)
+    cl = [cone(Q(cx, cy - 10, d - .22), Q(cx, cy + 30, d - .2), .045, n=6, bev=.003) for cx, cy in A["cl"]]
     make("claws_hand_" + k, merge(*cl), CL, parent="hand_" + k)
 
 # ======================================================================= TÊTE
@@ -250,15 +250,15 @@ for s, k in ((-1, "R"), (1, "L")):
     br = hull(hpts([(s * .02, -.02, .26), (s * .42, -.02, .24), (s * .02, -.55, .28), (s * .43, -.50, .24),
                     (s * .04, -.02, .42), (s * .36, -.04, .40), (s * .06, -.50, .40), (s * .36, -.46, .37),
                     (s * .43, -.30, .16), (s * .40, -.12, .16)]), bev=.025, seg=1)
-    make("brow_" + k, br, RM, parent="skull")
+    make("brow_" + k, br, RD, parent="skull")
     # eyes
     if s < 0: continue   # oeil lointain masqué par le crâne
     ec = (s * .405, -.40, .21)
-    ecy, ecz = -.31, .23
-    ring_ = [(s * .42, ecy + .13 * math.cos(t), ecz + .105 * math.sin(t)) for t in [i_ * math.pi / 4 for i_ in range(8)]]
-    eye = hull(hpts(ring_ + [(s * .43, ecy, ecz)]), bev=0, seg=1)
+    ecy, ecz = -.54, .19
+    ring_ = [(s * .45, ecy + .15 * math.cos(t), ecz + .105 * math.sin(t)) for t in [i_ * math.pi / 4 for i_ in range(8)]]
+    eye = hull(hpts(ring_ + [(s * .50, ecy, ecz)]), bev=0, seg=1)
     make("eye_" + k, eye, "eye_teal", parent="skull", smooth=False)
-    pup = hull(hpts([(s * .45, -.34, .20), (s * .45, -.37, .23), (s * .45, -.34, .26), (s * .43, -.34, .23)]))
+    pup = hull(hpts([(s * .50, -.56, .16), (s * .50, -.60, .20), (s * .50, -.56, .25), (s * .48, -.56, .20)]))
     make("pupil_" + k, pup, "eye_pupil", parent="eye_" + k, smooth=False)
 # rebord dur sous le crâne (palais sombre)
 make("palate", hull(hpts([(-.33, -.02, .03), (.33, -.02, .03), (-.35, -.34, .03), (.35, -.34, .03),
@@ -309,7 +309,7 @@ for i, (px, py) in enumerate(HALO):
     ang = math.atan2(-(py - HC[1]), px - HC[0])          # direction radiale sur l'écran (y écran vers le bas)
     rad = (rt * math.cos(ang) + up * math.sin(ang)); tan = (-rt * math.sin(ang) + up * math.cos(ang))
     k = HD / ((CH / 2) / math.tan(math.radians(CAP["fov"] / 2)))   # m par pixel à cette profondeur
-    Lr, Wo, Wi, Th = 30 * k, 24 * k, 15 * k, 12 * k
+    Lr, Wo, Wi, Th = 24 * k, 20 * k, 12 * k, 9 * k
     pts = []
     for sgn in (-1, 1):
         pts += [p + rad * Lr / 2 + tan * sgn * Wo / 2 + fwd * Th / 2, p + rad * Lr / 2 + tan * sgn * Wo / 2 - fwd * Th / 2,
