@@ -18,7 +18,7 @@ scene.collection.children.link(coll)
 
 # ======================================================================= matériaux (palette du spec)
 def hex_rgba(h):
-    h = {"#17131F": "#2C2145", "#3A3450": "#4D4270", "#8B3FE0": "#7A2FD0"}.get(h, h)   # fourrure éclaircie : la capture est nettement moins noire que le spec
+    h = {"#17131F": "#1D1430", "#3A3450": "#43395F", "#8B3FE0": "#8A30C8"}.get(h, h)   # fourrure éclaircie : la capture est nettement moins noire que le spec
     h = h.lstrip("#"); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return (*[(x / 12.92) if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c], 1)
 
@@ -33,7 +33,7 @@ for c in spec["palette"]:
         b.inputs["Emission Color"].default_value = col
         b.inputs["Emission Strength"].default_value = 1.0   # 1.0 : couleur affichée = hex de la palette (vue Standard)
     M[c["id"]] = m
-for _id, _hx in (("viol_dk", "#2A0E55"), ("viol_mid", "#47188C"), ("viol_lt", "#7A3AD2"), ("blade_mid", "#4C5FD6"), ("rose_glow", "#E0508A")):
+for _id, _hx in (("viol_dk", "#3A1060"), ("viol_mid", "#6A1FA8"), ("viol_lt", "#9A40D8"), ("blade_mid", "#3FB0CC"), ("blade_lo", "#4A4668"), ("skull", "#3E3760"), ("rose_glow", "#E0508A")):
     m = bpy.data.materials.new("mat_" + _id); b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = hex_rgba(_hx); b.inputs["Roughness"].default_value = .45; M[_id] = m
 
@@ -241,8 +241,10 @@ torso_bm = merge(ovoid(P(272, 468, 0), P(440, 548, 0), .40, .35, seg=10, rings=7
                  ovoid(P(296, 448, 0), P(258, 392, 0), .25, .25, seg=8, rings=6))
 make("torso", torso_bm, SH)
 make("rump", ell(P(445, 545, 0), (.30, .20, .27), seg=8, rings=6), SH, parent="torso")
-make("tail_base", ovoid(P(445, 500, 0), P(500, 405, 0), .13, .09, seg=8, rings=6), SH, parent="rump")
+make("tail_base", ovoid(P(445, 505, 0), P(505, 415, 0), .17, .12, seg=8, rings=6), SH, parent="rump")
 
+for s_ in (1, -1):
+    make("thigh_" + ("r" if s_ > 0 else "l"), merge(ovoid(P(430, 505, s_ * .27), P(462, 590, s_ * .27), .18, .15, seg=9, rings=6)), "fur_dark", parent="torso")
 # plastron crème facetté (pointe vers la gueule, bas en dents)
 bib_pts = [P(214, 408, 0), P(240, 402, .26), P(240, 402, -.26), P(222, 430, .3), P(222, 430, -.3), P(214, 455, 0),
            P(262, 400, .24), P(262, 400, -.24), P(288, 440, .3), P(288, 440, -.3), P(290, 470, .2), P(290, 470, -.2),
@@ -258,7 +260,7 @@ skull = hull([P(176, 342, -.05), P(176, 342, .05), P(180, 364, -.07), P(180, 364
               P(205, 368, -.1), P(205, 368, .1), P(240, 318, -.15), P(240, 318, .15), P(238, 374, -.15), P(238, 374, .15),
               P(262, 304, -.23), P(262, 304, .23), P(262, 380, -.2), P(262, 380, .2), P(335, 314, -.26), P(335, 314, .26),
               P(335, 386, -.21), P(335, 386, .21), P(300, 296, 0)], bev=.01, seg=1)
-make("head", skull, SH, parent="torso")
+make("head", skull, "skull", parent="torso")
 make("head_ridge", hull([P(200, 326, -.1), P(200, 326, .1), P(240, 312, -.17), P(240, 312, .17), P(262, 298, -.24), P(262, 298, .24),
                          P(335, 306, -.27), P(335, 306, .27), P(262, 292, 0), P(335, 298, 0), P(200, 320, 0), P(335, 318, -.2), P(335, 318, .2)], bev=.006, seg=1), "bone", parent="head")
 make("snout_top", hull([P(176, 338, -.05), P(176, 338, .05), P(205, 322, -.08), P(205, 322, .08), P(240, 322, -.12), P(240, 322, .12), P(232, 312, 0), P(180, 332, 0)]), "fur_leg", parent="head")
@@ -275,7 +277,7 @@ for k in range(9):
 make("fangs", merge(*fa), "fang_cream", parent="head")
 for s_, nm in ((1, "eye_r"), (-1, "eye_l")):
     make(nm, ell(P(284, 343, s_ * .235), (.05, .045, .045), seg=6, rings=4), "eye_pink", parent="head")
-    make("spike_" + nm, hull([P(292, 336, s_ * .24), P(292, 354, s_ * .24), P(298, 345, s_ * .29), P(298, 345, s_ * .19), P(345, 324, s_ * .24)]), "eye_pink", parent="head")
+    make("spike_" + nm, hull([P(292, 336, s_ * .24), P(292, 354, s_ * .24), P(298, 345, s_ * .29), P(298, 345, s_ * .19), P(350, 318, s_ * .40)]), "eye_pink", parent="head")
 for s_, nm in ((1, "ear_r"), (-1, "ear_l")):
     make(nm, shard(P(222, 322, s_ * .15), P(206, 283, s_ * .2), .08, .05, mid=.3), "fur_leg", parent="head")
     make(nm + "_in", shard(P(222, 318, s_ * .165), P(210, 292, s_ * .205), .045, .02, mid=.3), "eye_pink", parent="head")
@@ -292,22 +294,22 @@ mane_defs = [((262, 300), (250, 255)), ((285, 296), (292, 250)), ((310, 300), (3
 mane = []
 for (b, t) in mane_defs:
     for x, wx in ((.0, 1.0), (.2, 1.0), (-.2, 1.0), (.34, .9), (-.34, .9)):
-        mane.append(tuft(P(b[0], b[1], x), P(t[0], t[1], x * 1.2), .11 * wx, .10))
-make("mane", merge(*mane), ("viol_dk", "viol_mid", "viol_lt"), parent="head", mat_fn=lambda p, c: tri_mat(MC, c, .42, .64))
+        mane.append(tuft(P(b[0], b[1], x), P(t[0], t[1], x * 1.2), .13 * wx, .12, seg=6, rings=4))
+make("mane", merge(*mane), ("viol_dk", "viol_mid", "viol_lt"), parent="head", mat_fn=lambda p, c: 0 if c.z > 1.70 else tri_mat(MC, c, .55, .80))
 
 # dos et flanc jusqu'à la hanche
 FC = P(340, 470, 0)
 back_defs = [((345, 428), (420, 400)), ((365, 425), (440, 410)), ((390, 420), (470, 405)), ((405, 430), (472, 425)),
              ((345, 440), (400, 470)), ((390, 455), (455, 470)), ((410, 480), (468, 490)),
              ((355, 470), (448, 480)), ((372, 495), (462, 500)), ((380, 520), (456, 530)), ((352, 515), (385, 575)),
-             ((372, 528), (368, 580)), ((395, 532), (392, 580)), ((414, 528), (410, 572)), ((425, 490), (470, 470)),
-             ((340, 495), (325, 548)), ((425, 515), (455, 560)), ((330, 520), (350, 570)), ((405, 455), (440, 440)), ((420, 505), (470, 520))]
+             ((372, 528), (368, 580)), ((395, 532), (392, 580)),
+             ((340, 495), (325, 548)), ((330, 520), (350, 570)), ((405, 455), (440, 440)),]
 bk = []
 for (b, t) in back_defs:
     for x, wx in ((.0, .8), (.3, 1.0), (-.3, 1.0)):
         if x == 0 and b[1] > 440: continue
         bk.append(tuft(P(b[0], b[1], x), P(t[0], t[1], x * 1.1), .1 * wx, .09))
-make("back_mane", merge(*bk), ("viol_dk", "viol_mid", "viol_lt"), parent="torso", mat_fn=lambda p, c: tri_mat(FC, c, .40, .60))
+make("back_mane", merge(*bk), ("viol_dk", "viol_mid", "viol_lt"), parent="torso", mat_fn=lambda p, c: tri_mat(FC, c, .50, .72))
 # cristaux dorsaux clairs à pointe cyan
 cr = []
 for (b, t) in (((350, 425), (425, 392)), ((372, 420), (448, 400)), ((395, 418), (470, 396))):
@@ -337,8 +339,8 @@ tail_defs = [((497, 392), (572, 368), .09), ((502, 417), (592, 420), .095), ((50
 for (b, t, w) in tail_defs:
     for x in (.0, .13, -.13):
         bb = P(b[0], b[1], x * .6); tt = P(t[0], t[1], x * 1.8)
-        b_lo.append(blade(bb, tt, w, .04, 0, .42)); b_mid.append(blade(bb, tt, w, .04, .42, .72)); b_hi.append(blade(bb, tt, w, .04, .72, 1.0))
-make("tail_blades_lo", merge(*b_lo), "viol_mid", parent="tail_base")
+        b_lo.append(blade(bb, tt, w * 1.15, .028, 0, .40)); b_mid.append(blade(bb, tt, w * 1.15, .028, .40, .66)); b_hi.append(blade(bb, tt, w * 1.15, .028, .66, 1.0))
+make("tail_blades_lo", merge(*b_lo), "blade_lo", parent="tail_base")
 make("tail_blades_mid", merge(*b_mid), "blade_mid", parent="tail_base")
 make("tail_blades_cyan", merge(*b_hi), "crystal_cyan", parent="tail_base")
 tw = []
@@ -367,34 +369,34 @@ def limb(name, pts, radii, mat, parent, ww=None):
     return make(name, merge(*parts), mat, parent=parent)
 
 sh_n, el_n, wr_n = P(398, 505, .33), P(350, 520, .36), P(305, 538, .33)
-limb("arm_r", [sh_n, el_n, wr_n], (.12, .10, .08), "fur_leg", "torso")
+limb("arm_r", [sh_n, el_n, wr_n], (.115, .095, .075), "fur_leg", "torso")
 make("hand_r", ell(wr_n + Vector((0, -.03, -.03)), (.08, .10, .07), seg=8, rings=5), "fur_leg", parent="arm_r")
 make("claws_hand_r", merge(*claws(wr_n + Vector((0, -.04, -.07)), Vector((0, -.25, -.95)).normalized(), 3, .075)), "claw_white", parent="hand_r")
 sh_f, el_f, wr_f = P(262, 495, -.32), P(235, 505, -.38), P(205, 512, -.38)
-limb("arm_l", [sh_f, el_f, wr_f], (.11, .09, .075), "fur_dark", "torso")
+limb("arm_l", [sh_f, el_f, wr_f], (.09, .075, .06), "fur_dark", "torso")
 make("hand_l", ell(wr_f + Vector((0, -.02, -.03)), (.08, .09, .06), seg=8, rings=5), "fur_dark", parent="arm_l")
 make("claws_hand_l", merge(*claws(wr_f + Vector((0, -.04, -.06)), Vector((0, -.25, -.95)).normalized(), 3, .075)), "claw_white", parent="hand_l")
 
 # ======================================================================= JAMBES : bottes larges facettées, genou arrière fléchi
 def leg(side, sfx, hip, knee, ankle, toe, rads, mat="fur_leg"):
     limb("leg_" + sfx, [hip, knee, ankle], rads, mat, "torso")
-    make("boot_" + sfx, block((.2, .17, .2), (ankle.x, ankle.y, ankle.z - .02), bev=.03, seg=1, taper=(.8, .85)), mat, parent="leg_" + sfx)
-    make("paw_" + sfx, ell(Vector((toe.x, toe.y, .08)), (.11, .17, .07), seg=8, rings=5), "fur_leg", parent="leg_" + sfx)
+    make("boot_" + sfx, block((.15, .13, .16), (ankle.x, ankle.y, ankle.z - .02), bev=.03, seg=1, taper=(.8, .85)), mat, parent="leg_" + sfx)
+    make("paw_" + sfx, ell(Vector((toe.x, toe.y, .08)), (.085, .14, .06), seg=8, rings=5), "fur_leg", parent="leg_" + sfx)
     cl = []
-    for i, o in enumerate((-.115, -.01, .095)):
-        base = Vector((toe.x, toe.y + o, .15)); tip = Vector((toe.x, toe.y + o - .05, .006))
-        cl.append(shard(base, tip, .05, .045, mid=.3))
+    for i, o in enumerate((-.11, -.01, .09)):
+        base = Vector((toe.x, toe.y - .05 + o, .13)); tip = Vector((toe.x, toe.y - .05 + o - .08, .01))
+        cl.append(shard(base, tip, .045, .04, mid=.3))
     make("claws_" + sfx, merge(*cl), "claw_white", parent="paw_" + sfx)
 
 for s_, k in ((1, "r"), (-1, "l")):
-    leg(s_, "front_" + k, P(318, 580, s_ * .28), P(298, 630, s_ * .27), P(280, 668, s_ * .26), P(260, 676, s_ * .26), (.17, .15, .11))
-    leg(s_, "hind_" + k, P(452, 560, s_ * .30), P(466, 620, s_ * .29), P(428, 676, s_ * .27), P(414, 694, s_ * .27), (.2, .15, .11))
+    leg(s_, "front_" + k, P(318, 580, s_ * .28), P(298, 630, s_ * .27), P(278, 668, s_ * .26), P(255, 678, s_ * .26), (.105, .09, .075))
+    leg(s_, "hind_" + k, P(464, 565, s_ * .30), P(468, 630, s_ * .29), P(455, 682, s_ * .27), P(431, 697, s_ * .27), (.125, .1, .075))
 
 # ======================================================================= tête tournée vers la caméra (comme sur la capture)
-HEAD_YAW = 26
+HEAD_YAW = 26; HEAD_PITCH = 9
 bpy.context.view_layer.update()
 pv = P(300, 400, 0)
-Rz = Matrix.Translation(pv) @ Matrix.Rotation(math.radians(HEAD_YAW), 4, 'Z') @ Matrix.Scale(1.1, 4) @ Matrix.Translation(-pv)
+Rz = Matrix.Translation(pv) @ Matrix.Rotation(math.radians(HEAD_YAW), 4, 'Z') @ Matrix.Rotation(math.radians(HEAD_PITCH), 4, 'X') @ Matrix.Scale(1.03, 4) @ Matrix.Translation(-pv)
 for n in ("head", "head_ridge", "snout_top", "mouth_glow", "jaw_low", "mouth", "fangs", "eye_r", "eye_l", "spike_eye_r", "spike_eye_l", "ear_r", "ear_l", "ear_r_in", "ear_l_in"):
     OBJ[n][0].matrix_world = Rz @ OBJ[n][0].matrix_world
 # ======================================================================= parentage (matrices à jour d'abord)
