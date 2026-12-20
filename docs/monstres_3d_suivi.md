@@ -78,3 +78,13 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
   2. 38 espèces dans `Bestiary.lua` (niveau, zone d'apparition, facteurs) puis régénération du catalogue ;
   3. compétences et animations par espèce (style de M1, allure, deux attaques) ;
   4. remplacement des modèles des monstres déjà présents par ceux des fiches quand ils existent.
+
+## File de reprise des modèles à réserves (3 fenêtres de 5 h, agents Sonnet, 3 en parallèle)
+
+Demande de l'utilisateur : retravailler d'abord les modèles validés avec le plus de réserves. Une passe = lire `reference.jpg` et `_compare.png`, corriger les écarts listés dans la colonne notes, ne garder que ce qui rapproche de la capture, relancer les 4 vues, relire, puis commiter. Après chaque passe : mettre à jour la ligne du monstre (notes) et la case ci-dessous.
+
+- **Fenêtre 1 (21:20 → 02:20 UTC)** : [ ] 28 crocodile (tête en boîte) · [ ] 37 golem pierre (tête, poings, vues de côté) · [ ] 23 requin (yeux, tête massive)
+- **Fenêtre 2 (02:20 → 07:20 UTC)** : [ ] 38 ptéro (tête, crête, aile) · [ ] 35 taupe (géodes, museau) · [ ] 34 golem livre (détails)
+- **Fenêtre 3 (07:20 → 12:20 UTC)** : [ ] 27 dragon sakura (torse, bras, pétales) · [ ] 22 T-rex (cuisses, crâne, œil) · [ ] 18 loup (torse, tête 3/4)
+- **Si du temps reste** : 21 rhinocéros, 31 corbeau, 17 chauve-souris, 15 orque, 02 golem noir/blanc.
+- Après les passes : ré-exporter les GLB (`tools/monstres/export_fiches.py <numéros>`), renvoyer les assets modifiés (supprimer leur entrée de `art/export/monstres_fiches_model_ids.json` avant `upload.py monstresfiches`).
