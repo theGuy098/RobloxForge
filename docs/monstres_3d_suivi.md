@@ -36,7 +36,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 08 | `08_dragon_lune_orange` | Dragon lune et soleil | volant | validé | proche de la capture (4 bras comme la capture) ; écarts : membranes en aplat sans dégradé, cornes trop droites, masque trop large, 6 498 triangles |
 | 09 | `09_mage_horloge` | Mage horloge flottant | flottant | validé | très proche de la capture ; écarts : croissants des cadrans moins courbés, volants du bas de robe, 12 588 triangles |
 | 10 | `10_elephant_cirque` | Éléphant de cirque | quadrupede | à faire |  |
-| 11 | `11_fee_etoile_violette` | Fée étoile violette | flottant | à faire |  |
+| 11 | `11_fee_etoile_violette` | Fée étoile violette | flottant | validé | proche de la capture ; écarts : tête plus anguleuse, membres plus « boîte chanfreinée », ~5 100 triangles |
 | 12 | `12_fleur_carnivore` | Fleur carnivore | plante | à faire |  |
 | 13 | `13_baleine_harpe` | Baleine harpe | volant | à faire |  |
 | 14 | `14_kitsune_trois_queues` | Kitsune à trois queues | quadrupede | à faire |  |
