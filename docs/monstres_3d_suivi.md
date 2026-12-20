@@ -45,7 +45,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 17 | `17_chauve_souris_geode` | Bête géode améthyste | volant | validé (réserves) | 2 passes ; ailes très proches ; écarts : tête plus ronde et plate, collerette moins fournie, griffes triangulaires, ~7 700 triangles |
 | 18 | `18_loup_cristal_violet` | Loup cristal violet | quadrupede | validé (réserves fortes) | 3 passes ; silhouette et palette OK ; écarts : pose trop quadrupède, crâne lisse, gueule en aplat, crinière trop nette ; à reprendre en passe de finition, ~7 000 triangles |
 | 19 | `19_baleine_navire_squelette` | Baleine-navire squelette | flottant | à faire |  |
-| 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | à faire |  |
+| 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | validé | très proche de la capture ; écarts : casque plus lisse, gemmes sans dégradé, dessous du pot, ~4 400 triangles |
 | 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | à faire |  |
 | 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | à faire |  |
 | 23 | `23_requin_violet_planete` | Requin violet à planète | volant | à faire |  |
