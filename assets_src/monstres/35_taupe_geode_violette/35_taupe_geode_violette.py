@@ -181,7 +181,7 @@ def make(name, bm, mats, split=False, parent=None, smooth=True, mat_fn=None):
 # ======================================================================= caméra de la capture
 # Cadrage déduit de reference.jpg (640x950) : FOV vertical ~70° (caméra Roblox), horizon à y=260 px,
 # caméra à hauteur de tête, légèrement décalée côté blanc (+X).
-CAP = dict(res=(640, 950), fov=45, dist=5.5, height=1.85, pitch=10.2, yaw=20.0, shift=(0.0, 0.0), tgt=(-.12, -.2, .85))
+CAP = dict(res=(640, 950), fov=40, dist=6.3, height=1.95, pitch=10.2, yaw=22.0, shift=(0.0, 0.0), tgt=(-.05, -.2, .8))
 CAP["loc"] = Vector((CAP["tgt"][0] + CAP["dist"] * math.sin(math.radians(CAP["yaw"])), CAP["tgt"][1] - CAP["dist"] * math.cos(math.radians(CAP["yaw"])), CAP["height"]))
 
 def cap_dir_to(p):
@@ -268,13 +268,13 @@ mk("neck_fold", ico((.8, .6, .5), (0, -.5, .88), seed=6, sub=1), "fur_light", "c
 mk("rump", ico((1.0, .85, .8), (0, .7, .54), seed=7, sub=1), "fur_light", "body_core")
 mk("tail_stub", cone_y(.12, .4, (0, 1.2, .72), (-70, 0, 0)), "fur_brown", "rump")
 for s, n in ((1, "L"), (-1, "R")):
-    mk("shoulder_rock_f." + n, ico((.55, 1.0, .95), (s * .8, -.25, .74), (0, -s * 22, -s * 10), seed=8 + (s > 0)), "rock_dark", "chest")
+    mk("shoulder_rock_f." + n, ico((.5, 1.0, 1.35), (s * (.84 + (.02 if s < 0 else 0)), -.2, .7 - (.08 if s < 0 else 0)), (0, -s * 34, -s * 8), seed=8 + (s > 0), sub=1, jit=.09), "rock_dark", "chest")
     mk("haunch_rock." + n, ico((.45, .7, .55), (s * .64, .6, .68), (0, 0, -s * 8), seed=10 + (s > 0), sub=1), "rock_dark", "rump")
 
 # --- tête (le groupe tête pivote de -12 deg autour du cou)
 def mkh(name, bm, mat, parent=None):
-    bmesh.ops.rotate(bm, cent=(0, -.5, .6), matrix=eul(0, 0, -8), verts=bm.verts)
-    bmesh.ops.translate(bm, vec=(.16, 0, 0), verts=bm.verts)
+    bmesh.ops.rotate(bm, cent=(0, -.5, .6), matrix=eul(0, 0, -20), verts=bm.verts)
+    bmesh.ops.translate(bm, vec=(.2, 0, 0), verts=bm.verts)
     return mk(name, bm, mat, parent)
 mkh("head", ico((1.0, .9, .85), (0, -.85, .76), seed=12), "fur_brown", "chest")
 sn = bmesh.new(); bmesh.ops.create_cube(sn, size=1)
@@ -283,34 +283,35 @@ for v in sn.verts:
     k = .8 + .2 * t
     v.co = Vector((v.co.x * .46 * k, v.co.y * .5, v.co.z * .38 * k))
 chamfer(sn, .025, 1)
-mkh("snout", place(sn, (0, -1.3, .48), eul(24, 0, 0)), "snout_pink", "head")
+mkh("snout", ico((.62, .85, .46), (0, -1.33, .48), (22, 0, 0), sub=1, jit=.05, seed=40), "snout_pink", "head")
 for s, n in ((1, "L"), (-1, "R")):
     mkh("nostril." + n, block((.1, .05, .1), (s * .11, -1.55, .44), bev=0), "nose_dark", "snout")
     mkh("eye." + n, block((.1, .05, .06), (s * .3, -1.2, .86), eul(0, -s * 10, 0), bev=0), "eye_yellow", "head")
-    mkh("brow." + n, block((.24, .1, .09), (s * .3, -1.17, .96), eul(0, -s * 10, s * 15), bev=.01, seg=1), "fur_brown", "head")
-    mkh("cheek_ruff." + n, ico((.5, .5, .45), (s * .44, -1.0, .45), seed=14 + (s > 0)), "cream", "head")
+    mkh("brow." + n, block((.24, .1, .07), (s * .3, -1.17, .92), eul(0, -s * 10, s * 15), bev=.01, seg=1), "fur_brown", "head")
+    mkh("cheek_ruff." + n, ico((.46, .5, .42), (s * .5, -1.0, .4), (0, 0, s * 20), sub=0, jit=.12, seed=14 + (s > 0)), "cream", "head")
 mkh("forehead", ico((.8, .6, .4), (0, -.75, 1.02), seed=17, sub=1), "fur_light", "head")
 mkh("chin_ruff", ico((.45, .3, .3), (0, -1.17, .3), seed=16), "cream", "head")
 
 # --- oreilles géode (coque en dôme + anneaux en gradins, construits dans un repère local d'axe d)
 for s, n in ((1, "L"), (-1, "R")):
-    c = Vector((s * .64, .5, 1.28))
-    d = Vector((-s * .18, -.85, .5)).normalized()
+    c = Vector((s * .7, .35, 1.15))
+    d = Vector((-s * .12, -.62, .75)).normalized()
     R = frame(c, c + d, Vector((0, 0, 1)))
-    dome = ico((1.2, 1.55, .75), (0, 0, 0), seed=20 + (s > 0), jit=.06)
+    dome = ico((1.45, 1.75, .9), (0, 0, 0), seed=20 + (s > 0), jit=.06)
     mk("ear_dome." + n, place(dome, c - d * .1 + Vector((s * .05, .06, .1)), R), "rock_dark", "body_core")
-    for i, (r, mt) in enumerate(((.5, "geode_pale"), (.39, "geode_magenta"), (.26, "geode_deep"))):
-        bm = disc(r, .08, (0, 0, 0), (0, 0, 0), n=(10, 9, 11)[i], jit=.1, seed=i + 3 * (s > 0))
+    for i, (r, mt) in enumerate(((.5, "geode_pale"), (.4, "geode_magenta"), (.28, "geode_deep"))):
+        bm = disc(r, .06, (0, 0, 0), (0, 0, 0), n=(10, 9, 11)[i], jit=.13, seed=i + 3 * (s > 0))
         for v in bm.verts: v.co.y *= 1.18
-        p = c + d * (.3 + .05 * i) + Vector((-s * .05, 0, -.08))
+        yl = R.col[1]
+        p = c + d * (.36 + .07 * i) + Vector((-s * .05, 0, -.08)) - yl * (.06 * i) - R.col[0] * s * .03 * i
         mk(mt + "." + n, place(bm, p, R), mt, "ear_dome." + n)
 
 # --- pattes
 for s, n in ((1, "L"), (-1, "R")):
-    mk("fl_leg." + n, ico((.5, .55, .6), (s * .5, -.52, .32), seed=30 + (s > 0), jit=.04), "fur_brown", "chest")
-    mk("fl_paw." + n, block((.52, .6, .28), (s * .52, -.7, .14), bev=.03, seg=1, taper=(.9, .9)), "fur_brown", "fl_leg." + n)
-    for k, (dx, L) in enumerate(((-.18, .25), (0, .31), (.18, .25))):
-        mk("claw_fl_%d.%s" % (k, n), cone_y(.105, L, (s * (.52 + dx), -1.0 - L / 2 + .1, .15), (112, 0, 0)), "cream", "fl_paw." + n)
+    mk("fl_leg." + n, ico((.55, .6, .65), (s * .62, -.55, .33), seed=30 + (s > 0), jit=.04), "fur_brown", "chest")
+    mk("fl_paw." + n, block((.62, .66, .3), (s * .66, -.68, .15), bev=.04, seg=1, taper=(.9, .85)), "fur_brown", "fl_leg." + n)
+    for k, (dx, L) in enumerate(((-.2, .27), (0, .33), (.2, .27))):
+        mk("claw_fl_%d.%s" % (k, n), cone_y(.105, L, (s * (.66 + dx), -1.04 - L / 2 + .1, .15), (98, 0, 0), n=6), "cream", "fl_paw." + n)
     mk("rl_leg." + n, ico((.55, .65, .6), (s * .5, .7, .32), seed=34 + (s > 0), jit=.04, sub=1), "fur_brown", "rump")
     mk("rl_paw." + n, block((.5, .55, .2), (s * .5, .45, .1), bev=0, taper=(.9, .9)), "fur_brown", "rl_leg." + n)
     for k, (dx, L) in enumerate(((-.16, .22), (0, .28), (.16, .22))):

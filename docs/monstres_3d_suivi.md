@@ -60,7 +60,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 32 | `32_ours_polaire_lune` | Ours polaire croissant de lune | quadrupede | validé | très proche ; griffes trop fines, tête un peu lisse, ~3600 triangles à décimer |
 | 33 | `33_phenix_eventails` | Phénix éventails | volant | validé | proche ; motifs en anneaux au lieu de volutes, tête plus arrondie, 7800 triangles à décimer |
 | 34 | `34_golem_livre_rose` | Golem livre rose | bipede | validé (réserves) | reprise : losange doré, ventre blanc, brides et sangle, livre ; dos du livre en pente, cadre doré trop régulier, touffe petite, langue en escalier, pied sous le sol |
-| 35 | `35_taupe_geode_violette` | Sanglier-taupe aux oreilles géode | quadrupede | validé (réserves) | composition OK ; géodes en disques plats, museau trop boîte et trop rose |
+| 35 | `35_taupe_geode_violette` | Sanglier-taupe aux oreilles géode | quadrupede | validé (réserves) | reprise : caméra recalée, oreilles géode en gradins, dalles d'épaule en V, tête pivotée, museau, pattes ; géodes encore en disques, tête trop ronde, pattes arrière à peine modélisées |
 | 36 | `36_pegase_mecanique` | Pégase mécanique | volant | validé | très proche ; panneaux plus blancs, bas du torse massif, ~4250 triangles à décimer |
 | 37 | `37_golem_pierre_bleu` | Golem de pierre bleu | bipede | validé | reprise : épaisseur et vues de côté, tête, poings, dalle facettée, ventre ; poings sans vrais doigts, bord de dalle trop régulier |
 | 38 | `38_ptero_jaune_blanc` | Ptéro jaune/blanc | volant | validé (réserves fortes) | reprise : crête dressée, ailes jaunes à taches et éclats, gorge en lentille, pattes bouffantes, queue compacte ; tête encore de face (bec de profil dans la capture), ailes en lames, éclats en losanges |
@@ -84,7 +84,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 Demande de l'utilisateur : retravailler d'abord les modèles validés avec le plus de réserves. Une passe = lire `reference.jpg` et `_compare.png`, corriger les écarts listés dans la colonne notes, ne garder que ce qui rapproche de la capture, relancer les 4 vues, relire, puis commiter. Après chaque passe : mettre à jour la ligne du monstre (notes) et la case ci-dessous.
 
 - **Fenêtre 1 (21:20 → 02:20 UTC)** : [x] 28 crocodile (tête en boîte) · [x] 37 golem pierre (tête, poings, vues de côté) · [x] 23 requin (yeux, tête massive)
-- **Fenêtre 2 (02:20 → 07:20 UTC)** : [x] 38 ptéro (tête, crête, aile) · [ ] 35 taupe (géodes, museau) · [x] 34 golem livre (détails)
+- **Fenêtre 2 (02:20 → 07:20 UTC)** : [x] 38 ptéro (tête, crête, aile) · [x] 35 taupe (géodes, museau) · [x] 34 golem livre (détails)
 - **Fenêtre 3 (07:20 → 12:20 UTC)** : [x] 27 dragon sakura (torse, bras, pétales) · [ ] 22 T-rex (cuisses, crâne, œil) · [ ] 18 loup (torse, tête 3/4)
 - **Si du temps reste** : 21 rhinocéros, 31 corbeau, 17 chauve-souris, 15 orque, 02 golem noir/blanc.
 - Après les passes : ré-exporter les GLB (`tools/monstres/export_fiches.py <numéros>`), renvoyer les assets modifiés (supprimer leur entrée de `art/export/monstres_fiches_model_ids.json` avant `upload.py monstresfiches`).
