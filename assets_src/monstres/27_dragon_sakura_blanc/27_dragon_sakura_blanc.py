@@ -259,23 +259,24 @@ def lerp3(a, b, t): return Vector(a).lerp(Vector(b), t)
 chest = P(335, 440, "y", 0.02); pelc = P(405, 500, "y", .22); belc = P(312, 490, "y", -.17)
 make("torso", ico_e(chest, (.23, .25, .31), sub=2), WB, smooth=False)
 make("belly", ico_e(belc + Vector((0, 0, 0)), (.16, .17, .25), sub=1, R=eul(0, 0, 0)), BP, parent="torso", smooth=False)
-make("pelvis", ico_e(pelc, (.22, .25, .23), sub=2), WB, parent="torso", smooth=False)
-make("tail", cone_seg(pelc + Vector((0, .15, -.02)), pelc + Vector((0, .75, -.28)), .11), WB, parent="pelvis", smooth=False)
+make("pelvis", ico_e(pelc, (.20, .22, .20), sub=2), WB, parent="torso", smooth=False)
+make("tail", cone_seg(pelc + Vector((0, .15, -.02)), pelc + Vector((0, .45, -.22)), .09), WB, parent="pelvis", smooth=False)
 
 # ----- cou et tête (plan médian x=0)
 nb, nt = P(335, 425, "y", -.04), P(322, 262, "y", -.2)
-make("neck", limb([nb, lerp3(nb, nt, .5), nt], [(.12, .13), (.095, .10), (.085, .09)], n=7), WB, parent="torso", smooth=False)
+make("neck", limb([nb, lerp3(nb, nt, .5), nt], [(.15, .15), (.125, .125), (.11, .11)], n=7), WB, parent="torso", smooth=False)
 hc = P(318, 232, "y", -.3)
 hx, hy, hz = hc
 head_pts = [(0, -.34, -.02), (.05, -.32, .02), (-.05, -.32, .02), (.05, -.30, -.06), (-.05, -.30, -.06),
             (.12, -.08, .07), (-.12, -.08, .07), (.11, -.06, -.09), (-.11, -.06, -.09),
             (.12, .13, .05), (-.12, .13, .05), (.09, .15, -.09), (-.09, .15, -.09), (0, .2, -.01),
             (0, -.02, .13), (0, .11, .12), (0, -.18, .08), (0, -.2, -.10)]
-make("head", hull([(hx + a, hy + b, hz + c) for a, b, c in head_pts], bev=.012, seg=1), WB, parent="neck", smooth=False)
-make("jaw", hull([(hx + a, hy + b, hz + c) for a, b, c in
+K = 1.3
+make("head", hull([(hx + a*K, hy + b*K, hz + c*K) for a, b, c in head_pts], bev=.012, seg=1), WB, parent="neck", smooth=False)
+make("jaw", hull([(hx + a*K, hy + b*K, hz + c*K) for a, b, c in
                   [(0, -.30, -.07), (.07, -.25, -.08), (-.07, -.25, -.08), (.08, -.02, -.13), (-.08, -.02, -.13), (0, -.27, -.11), (0, -.02, -.16)]], bev=.008, seg=1), WS, parent="head", smooth=False)
 for s, nm in ((1, "crest_horn.R"), (-1, "crest_horn.L")):
-    make(nm, cone_seg((hx + s * .06, hy + .0, hz + .10), (hx + s * .08, hy + .08, hz + .21), .05, n=4), WB, parent="head", smooth=False)
+    make(nm, ico_e((hx + s * .07, hy + .10, hz + .17), (.045, .04, .07), sub=1), WB, parent="head", smooth=False)
 cb = hc + Vector((0, .04, .12)); cm = hc + Vector((0, .16, .20)); ct = hc + Vector((0, .30, .17))
 make("crest_mid", hull([cb + Vector((a, b, c)) for a, b, c in ((.045, 0, -.03), (-.045, 0, -.03), (0, .02, .05), (0, -.08, .0))] +
                        [cm + Vector((a, b, c)) for a, b, c in ((.03, 0, -.03), (-.03, 0, -.03), (0, 0, .045))] +
@@ -290,12 +291,12 @@ arms = {
 for s, a in arms.items():
     k = "L" if s < 0 else "R"; X = s * .30
     sh, el, wr, clw = (P(*a[q], "y", yy) for q, yy in (("sh", -.02), ("el", -.12), ("wr", -.25), ("cl", -.29)))
-    make("shoulder_ball." + k, ico_e(sh, (.11, .11, .12), sub=1), WB, parent="torso", smooth=False)
-    make("fl_arm." + k, limb([sh, lerp3(sh, el, .5), el], [(.085, .09), (.075, .08), (.07, .075)]), WB, parent="shoulder_ball." + k, smooth=False)
-    make("fl_forearm." + k, limb([el, lerp3(el, wr, .5), wr], [(.07, .075), (.068, .07), (.06, .06)]), WS, parent="fl_arm." + k, smooth=False)
+    make("shoulder_ball." + k, ico_e(sh, (.14, .14, .15), sub=1), WB, parent="torso", smooth=False)
+    make("fl_arm." + k, limb([sh, lerp3(sh, el, .5), el], [(.115, .12), (.105, .11), (.10, .105)]), WB, parent="shoulder_ball." + k, smooth=False)
+    make("fl_forearm." + k, limb([el, lerp3(el, wr, .5), wr], [(.10, .105), (.098, .10), (.085, .085)]), WB, parent="fl_arm." + k, smooth=False)
     d = (clw - wr).normalized()
-    make("fl_paw." + k, ico_e(wr + d * .02, (.065, .065, .07), sub=1), WB, parent="fl_forearm." + k, smooth=False)
-    cl = [cone_seg(wr + Vector((o, 0, 0)) + d * .03, wr + Vector((o, 0, 0)) + d * .15, .036, n=4) for o in (-.035, .035)]
+    make("fl_paw." + k, ico_e(wr + d * .02, (.09, .09, .095), sub=1), WB, parent="fl_forearm." + k, smooth=False)
+    cl = [cone_seg(wr + Vector((o, 0, 0)) + d * .05, wr + Vector((o, 0, 0)) + d * .15, .045, n=5) for o in (-.04, .04)]
     make("fl_claws." + k, merge(*cl), CB, parent="fl_paw." + k, smooth=False)
 
 # ----- jambes (plans x = +-0.30)
@@ -308,29 +309,29 @@ legs = {
 for s, a in legs.items():
     k = "L" if s < 0 else "R"; X = s * .30
     hip, kn, an, heel, tb = (P(*a[q], "y", yy) for q, yy in (("hip", .15), ("kn", .06), ("an", .02), ("heel", .04), ("tb", -.1)))
-    make("rl_thigh." + k, limb([hip, lerp3(hip, kn, .45), kn], [(.15, .17), (.18, .19), (.11, .12)], n=7), WB, parent="pelvis", smooth=False)
+    make("rl_thigh." + k, limb([hip, lerp3(hip, kn, .45), kn], [(.17, .18), (.19, .20), (.125, .13)], n=7), WB, parent="pelvis", smooth=False)
     k0 = kn - (kn - an).normalized() * .04
-    make("rl_shin." + k, limb([k0, lerp3(k0, an, .4), an], [(.10, .10), (.09, .095), (.075, .08)]), WS, parent="rl_thigh." + k, smooth=False)
+    make("rl_shin." + k, limb([k0, lerp3(k0, an, .4), an], [(.115, .115), (.10, .105), (.085, .09)]), WB, parent="rl_thigh." + k, smooth=False)
     make("rl_foot." + k, hull([an + Vector((o, 0, 0.0)) for o in (-.08, .08)] +
                               [heel + Vector((o, .0, .0)) for o in (-.09, .09)] +
-                              [tb + Vector((o, 0, 0.04)) for o in (-.16, .16)] + [tb + Vector((o, -.0, -.02)) for o in (-.14, .14)] +
+                              [tb + Vector((o, 0, 0.04)) for o in (-.19, .19)] + [tb + Vector((o, -.05, -.02)) for o in (-.17, .17)] +
                               [heel + Vector((o, 0, -.04)) for o in (-.07, .07)], bev=.015, seg=1), WB, parent="rl_shin." + k, smooth=False)
     cl = []; kn_ = []
     for i, off in enumerate((-.095, 0, .095)):
         tp = P(*a["tips"][i], "y", -.34); bs = P(*a["bases"][i], "y", -.16)
-        cl.append(cone_seg(bs - (tp - bs).normalized() * .03, tp, .072, n=6, bev=.006))
-        kn_.append(ico_e(bs, (.065, .07, .06), sub=1))
+        cl.append(cone_seg(bs - (tp - bs).normalized() * .03, bs + (tp - bs) * .86, .085, n=6, bev=.01))
+        kn_.append(ico_e(bs, (.08, .085, .075), sub=1))
     make("rl_claws." + k, merge(*cl), CB, parent="rl_foot." + k, smooth=False)
     make("rl_knuckles." + k, merge(*kn_), WB, parent="rl_foot." + k, smooth=False)
 
 # ----- éventail de pétales (moyeu rose vif + 6 pétales)
-HUB = (433, 385); hubc = P(433, 365, "y", .42)
+HUB = (433, 385); hubc = P(430, 408, "y", .42)
 segs = []
 for i in range(6):
-    a0 = math.radians(200 + i * 27); a1 = math.radians(200 + (i + 1) * 27)
+    a0 = math.radians(8 + i * 27); a1 = math.radians(8 + (i + 1) * 27)
     pts = []
     for ang in (a0, a1):
-        for r in (.08, .21):
+        for r in (.12, .27):
             for dy in (0, .10):
                 pts.append(Vector((hubc.x + r * math.cos(ang), hubc.y + dy + (.03 if r > .15 else 0), hubc.z + r * math.sin(ang))))
     segs.append(hull(pts, bev=.006, seg=1))
