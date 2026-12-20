@@ -25,6 +25,7 @@ for c in spec["palette"]:
     b = m.node_tree.nodes["Principled BSDF"]; col = hex_rgba(c["hex"])
     b.inputs["Base Color"].default_value = col
     b.inputs["Roughness"].default_value = {"matte": .7, "glossy": .35, "metal": .3, "emissive": .6}[c["finish"]]
+    b.inputs["Specular IOR Level"].default_value = .12
     if c["finish"] == "metal": b.inputs["Metallic"].default_value = .75
     if c["finish"] == "emissive":
         b.inputs["Emission Color"].default_value = col
@@ -160,7 +161,7 @@ def merge(*bms):
 
 # ======================================================================= création d'objets
 OBJ, BVH = {}, {}
-HEAD_ON, HEAD_YAW, HEAD_LEN, HEAD_DZ, HEAD_S = False, -42.0, .85, .08, 1.0
+HEAD_ON, HEAD_YAW, HEAD_LEN, HEAD_DZ, HEAD_S = False, -28.0, .95, .27, .80
 SMOOTH_ANGLE = math.radians(32)   # biseaux lissés, grandes faces nettes (rendu « Roblox »)
 
 def make(name, bm, mats, split=False, parent=None, smooth=True, mat_fn=None):
@@ -193,7 +194,7 @@ def make(name, bm, mats, split=False, parent=None, smooth=True, mat_fn=None):
 # ======================================================================= caméra de la capture
 # Cadrage déduit de reference.jpg (640x950) : FOV vertical ~70° (caméra Roblox), horizon à y=260 px,
 # caméra à hauteur de tête, légèrement décalée côté blanc (+X).
-CAP = dict(res=(640, 950), fov=40, dist=6.1, height=1.8, pitch=9.6, yaw=22.0, shift=(-0.05, 0.05))
+CAP = dict(res=(640, 950), fov=40, dist=6.1, height=1.95, pitch=9.6, yaw=42.0, shift=(-0.05, 0.0))
 CAP["loc"] = Vector((CAP["dist"] * math.sin(math.radians(CAP["yaw"])), -CAP["dist"] * math.cos(math.radians(CAP["yaw"])), CAP["height"]))
 
 def cap_dir_to(p):
@@ -292,7 +293,7 @@ RUMP = ell((0, .72, .88), (.50, .45, .5), seg=12, rings=7)
 make("body_core", merge(BODY), "fur_dark", smooth=False)
 make("rump", RUMP, "fur_mid", smooth=False, parent="body_core")
 make("chest", ell((0, -.30, .80), (.66, .50, .56), seg=12, rings=7), "fur_dark", smooth=False, parent="body_core")
-make("belly", ell((0, -.62, .46), (.50, .52, .38), seg=12, rings=7), "belly", smooth=False, parent="chest")
+make("belly", ell((0, -.55, .52), (.44, .46, .30), seg=12, rings=7), "belly", smooth=False, parent="chest")
 # épaules rondes
 for s, nm in ((1, "shoulder_r"), (-1, "shoulder_l")):
     make(nm, ell((s * .50, -.12, .96), (.38, .46, .42), seg=10, rings=7), "fur_dark", smooth=False, parent="chest")
@@ -300,8 +301,8 @@ for s, nm in ((1, "shoulder_r"), (-1, "shoulder_l")):
 # ======================================================================= TÊTE (dôme + museau arrondi, ellipsoïdes facettés)
 HEAD_ON = True
 make("head", merge(ell((0, -.80, .98), (.62, .64, .34), seg=14, rings=8), ell((0, -1.28, .93), (.50, .52, .25), seg=14, rings=8)), "fur_dark", smooth=False, parent="chest")
-make("mask", ell((0, -1.05, .88), (.60, .76, .13), seg=16, rings=6), "black_mask", smooth=False, parent="head")
-make("lower_jaw", ell((0, -1.12, .34), (.52, .66, .13), seg=16, rings=7), "belly", smooth=False, parent="head")
+make("mask", ell((0, -1.08, .90), (.63, .80, .21), seg=16, rings=6), "black_mask", smooth=False, parent="head")
+make("lower_jaw", ell((0, -1.08, .38), (.52, .56, .13), seg=16, rings=7), "belly", smooth=False, parent="head")
 make("tongue", ell((0, -1.12, .45), (.36, .52, .08), seg=12, rings=6), "mouth_red", smooth=False, parent="lower_jaw")
 make("mouth_cavity", ell((0, -1.0, .60), (.42, .56, .10), seg=12, rings=6), "mouth_dark", smooth=False, parent="head")
 up_t, lo_t = [], []
@@ -315,9 +316,9 @@ make("teeth_up", merge(*up_t), "cream", smooth=False, parent="head")
 make("teeth_low", merge(*lo_t), "cream", smooth=False, parent="lower_jaw")
 for s, k in ((1, "r"), (-1, "l")):
     R = eul(0, 0, s * 20)
-    make("eye_" + k, ell((s * .55, -1.28, .91), (.07, .17, .085), seg=10, rings=6, R=R), "eye_orange", smooth=False, parent="mask")
-    make("brow_" + k, ell((s * .56, -1.28, 1.01), (.07, .20, .045), seg=10, rings=5, R=eul(s * 14, 0, s * 20)), "black_mask", smooth=False, parent="mask")
-    make("pupil_" + k, ell((s * .61, -1.33, .91), (.03, .045, .05), seg=8, rings=5), "black_mask", smooth=False, parent="mask")
+    make("eye_" + k, ell((s * .56, -1.12, .95), (.07, .17, .075), seg=10, rings=6, R=R), "eye_orange", smooth=False, parent="mask")
+    make("brow_" + k, ell((s * .58, -1.12, 1.05), (.06, .24, .03), seg=10, rings=5, R=eul(s * 22, 0, s * 12)), "black_mask", smooth=False, parent="mask")
+    make("pupil_" + k, ell((s * .625, -1.20, .96), (.025, .04, .045), seg=8, rings=5), "black_mask", smooth=False, parent="mask")
     make("cheek_" + k, ell((s * .585, -.68, 1.02), (.05, .26, .095), seg=10, rings=5, R=eul(0, s * 0, s * 8) @ eul(-18 * s, 0, 0)), "cheek", smooth=False, parent="head")
 
 HEAD_ON = False
@@ -327,28 +328,59 @@ fin = hull([(-.07, -.80, 1.25), (.07, -.80, 1.25), (-.07, -.0, 1.25), (.07, -.0,
 make("dorsal_fin", fin, "fur_mid", smooth=False, parent="body_core")
 
 # ======================================================================= QUEUE + NAGEOIRE
-path = [(0, .80, .90), (.14, .95, 1.0), (.10, 1.10, 1.25), (.22, 1.15, 1.55), (.22, 1.12, 1.80)]
-make("tail", tube(path, (.42, .38, .32, .26, .24), n=8, sx=1.0), "fur_dark", smooth=False, parent="rump")
-FZ, FY, FX = 1.84, 1.15, .22
-def lens(name, c, r, R, mat, parent):
-    make(name, ell(c, r, seg=14, rings=8, R=R), mat, smooth=False, parent=parent)
-Rr = eul(35, 0, -8)
-cr = Vector((FX + .40, FY, FZ + .02))
-lens("fluke_r", cr, (.52, .30, .11), Rr, "fur_dark", "tail")
-lens("fluke_r_red", cr + Rr @ Vector((0, -.01, .095)), (.40, .20, .04), Rr, "red", "fluke_r")
-lens("fluke_r_yellow", cr + Rr @ Vector((0, -.20, .085)), (.40, .035, .035), Rr, "yellow", "fluke_r")
-Rl = eul(0, -16, 0)
-cl = Vector((FX - .12, FY, FZ + .10))
-lens("fluke_l", cl, (.30, .11, .42), Rl, "fur_dark", "tail")
-lens("fluke_l_red", cl + Rl @ Vector((0, -.095, .02)), (.20, .045, .30), Rl, "red", "fluke_l")
-lens("fluke_l_yellow", cl + Rl @ Vector((0, -.12, -.33)), (.27, .04, .04), Rl, "yellow", "fluke_l")
+path = [(0, .75, .75), (.05, .70, 1.05), (.08, .64, 1.35), (.10, .62, 1.60), (.12, .64, 1.78)]
+make("tail", tube(path, (.42, .38, .32, .28, .27), n=8, sx=1.0), "fur_dark", smooth=False, parent="rump")
+C = Vector((.12, .64, 1.78))
+def px_pt(px, py, depth=6.0):
+    """point sur le rayon de la caméra de capture passant par le pixel (px,py)."""
+    f = (CAP["res"][1] / 2) / math.tan(math.radians(CAP["fov"]) / 2)
+    dx = (px - CAP["res"][0] / 2 + CAP["shift"][0] * CAP["res"][1]) / f
+    dy = -(py - CAP["res"][1] / 2 - CAP["shift"][1] * CAP["res"][1]) / f
+    R = Euler((math.radians(90 - CAP["pitch"]), 0, math.radians(CAP["yaw"]))).to_matrix()
+    d = (R @ Vector((dx, dy, -1))).normalized()
+    return CAP["loc"] + d * depth
+# aile droite : plaque inclinée vers l'arrière-haut, face rouge au-dessus, bord épais sombre dessous
+nR = Vector((.55, 0, .83)); tR = Vector((-.83, 0, .55))
+def wingR(y, t, n): return C + Vector((0, y, 0)) + tR * t + nR * n
+ptsR = []
+for (y, t) in ((-.18, -.30), (-.18, .50), (.45, .52), (1.0, .50), (1.55, .38), (1.62, .12), (1.0, -.06), (.45, -.18)):
+    for nn in (-.09, .07): ptsR.append(wingR(y, t, nn * (1 if abs(y) < 1.2 else .6) * (2.0 if nn < 0 else 1)))
+wr = hull(ptsR, bev=.008, seg=1)
+# aile gauche : se relève vers l'avant-haut
+def wingL(y, z, x): return Vector((C.x + x, C.y + y, C.z + z))
+ptsL = []
+for (y, z) in ((.18, -.25), (.18, .12), (-.05, .22), (-.25, .30), (-.40, .38), (-.45, .22), (-.30, .04), (-.10, -.10)):
+    for xx in (-.16, .09): ptsL.append(wingL(y, z, xx * (1 if y > -.2 else .6)))
+wl_ = hull(ptsL, bev=.008, seg=1)
+BVH["fluke"] = BVHTree.FromBMesh(merge(wr.copy(), wl_.copy()))
+make("fluke_r", wr, ("fur_dark", "red"), parent="tail", smooth=False, mat_fn=lambda p, c: 1 if p.normal.dot(nR) > .55 else 0)
+make("fluke_l", wl_, ("fur_dark", "red"), parent="tail", smooth=False, mat_fn=lambda p, c: 1 if p.normal.x > .45 else 0)
+def vein_px(name, target, pix, mat, w=.03, parent=None):
+    pts = [px_pt(*p) for p in pix]
+    hits = []
+    tree = BVH[target]
+    for a_, b_ in zip(pts, pts[1:]):
+        for k in range(6):
+            p = Vector(a_).lerp(b_, k / 6); d = (p - CAP["loc"]).normalized()
+            loc, nor, _, _ = tree.ray_cast(CAP["loc"], d)
+            if loc is not None: hits.append((loc + nor * .008, nor))
+    parts = []
+    for (a, na), (b, nb) in zip(hits, hits[1:]):
+        n = (na + nb).normalized(); t = b - a; L = t.length
+        if L < 1e-4 or L > .3: continue
+        t.normalize(); s = n.cross(t).normalized()
+        bm = block((w, .016, L + w * .8), bev=0)
+        bmesh.ops.translate(bm, vec=Vector((0, 0, L / 2)), verts=bm.verts)
+        parts.append(place(bm, a, Matrix((s, n, t)).transposed()))
+    if parts: make(name, merge(*parts), mat, parent=parent, smooth=False)
+vein_px("fluke_line", "fluke", [(405, 235), (425, 262), (457, 312), (490, 306), (540, 303), (600, 298), (645, 292)], "yellow", w=.035, parent="fluke_r")
 
 
 # ======================================================================= PATTES
 def leg(s, y, tag, bandz=.42):
-    x = s * .52 if abs(s) == 1 else s * .5
+    x = s * .52 if abs(s) == 1 else (s * .5 if abs(s) < 1.5 else s * .52)
     make("leg_%s" % tag, ell((x, y, .60), (.33, .35, .46), seg=12, rings=7), "fur_dark", smooth=False, parent="chest")
-    bl = ell((x, y, bandz), (.38, .40, .20), seg=12, rings=6)
+    bl = ell((x, y, bandz), (.42, .44, .30) if tag == 'fr' else (.38, .40, .22), seg=12, rings=6)
     make("band_%s" % tag, bl, "red", smooth=False, parent="leg_%s" % tag)
     paw = [ell((x, y - .18, .19), (.32, .43, .19), seg=10, rings=6)]
     for dx in (-.17, 0, .17):
@@ -357,13 +389,13 @@ def leg(s, y, tag, bandz=.42):
     if abs(s) < .9: return
     cl = [claw((x + dx, y - .64, .20), (0, -.8, -.45 if abs(dx) > .1 else -.38), .22 if dx == 0 else .19, .15) for dx in (-.17, 0, .17)]
     make("claws_%s" % tag, merge(*cl), "cream", smooth=False, parent="paw_%s" % tag)
-leg(1, -.40, "fr"); leg(-1.15, -.55, "fl")
+leg(1.55, -.30, "fr", .52); leg(-1.15, -.55, "fl")
 leg(.68, .35, "hr", .42); leg(-.68, .35, "hl", .42)
 
-# chevron jaune des bandes
-vein("chev_fr", "band_fr", [(.24, -.76, .40), (.52, -.76, .52), (.82, -.76, .40)], "yellow", w=.085)
-vein("chev_fr2", "band_fr", [(.88, -.68, .40), (.88, -.40, .50), (.88, -.12, .40)], "yellow", w=.085)
-vein("chev_fl", "band_fl", [(-.82, -.98, .40), (-.52, -.98, .52), (-.24, -.98, .40)], "yellow", w=.085)
+# chevrons jaunes des bandes (tracés en pixels de la capture, projetés sur la bande)
+BVH_ok = True
+vein_px("chev_fr", "band_fr", [(352, 621), (385, 611), (417, 603), (452, 621), (487, 637), (508, 610)], "yellow", w=.07, parent="band_fr")
+vein_px("chev_fl", "band_fl", [(140, 590), (190, 600), (230, 603), (252, 610)], "yellow", w=.05, parent="band_fl")
 
 # ======================================================================= parentage
 bpy.context.view_layer.update()
@@ -395,7 +427,7 @@ wl.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); wl.new(wn["Background"].outp
 wl.new(sky.outputs[0], mix.inputs[2]); wl.new(mix.outputs[0], wn["World Output"].inputs[0])
 scene.world = world
 gm = bpy.data.meshes.new("ground"); gb = bmesh.new()
-bmesh.ops.create_grid(gb, x_segments=1, y_segments=1, size=60); gb.to_mesh(gm); gb.free()
+bmesh.ops.create_grid(gb, x_segments=1, y_segments=1, size=1500); gb.to_mesh(gm); gb.free()
 gmat = bpy.data.materials.new("ground")
 gp = gmat.node_tree.nodes["Principled BSDF"]
 chk = gmat.node_tree.nodes.new("ShaderNodeTexChecker"); chk.inputs["Scale"].default_value = 30
