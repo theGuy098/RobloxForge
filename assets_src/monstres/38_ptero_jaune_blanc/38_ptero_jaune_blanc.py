@@ -110,25 +110,37 @@ def make(name, bm, mat, xf=None, parent=None, smooth=True):
 # Modèle construit en repère créature (regarde vers -Y, ailes le long de X), puis chaque groupe est
 # posé comme sur la capture : corps cabré face caméra, tête tournée à gauche, ailes asymétriques.
 P = dict(
-    body=dict(yaw=-15, pitch=-62, roll=-22, pos=(0.72, 0.0, 0.08)),
-    head=dict(dir=(-0.97, 0.02, -0.22), roll=-55),
-    wingR=dict(dir=(0.84, 0.2, 0.72), roll=-75, sc=1.0, off=(0, 0, 0)),       # +X : aile lointaine, longue, vers le haut-droite
-    wingL=dict(dir=(-0.95, 0.10, 0.22), roll=40, sc=0.8, off=(0.3, 0.15, 0.55)),        # -X : aile proche, raccourcie (part vers l'arrière)
+    body=dict(dir=(-0.75, -0.2, 0.55), roll=-70, pos=(0.66, 0.0, 0.4)),
+    head=dict(dir=(-0.9, -0.05, -0.3), roll="side:0", off=(0.25, 0.0, -0.28)),
+    leg=dict(dir=(0.45, -0.1, -0.9), roll="x:0"),
+    wingR=dict(dir=(0.84, 0.2, 0.36), roll=-75, sc=1.0, ch=0.85, off=(0, 0, 0)),       # +X : aile lointaine, longue, vers le haut-droite
+    wingL=dict(dir=(-0.95, 0.05, -0.08), roll="cam:180", sc=0.72, ch=1.2, off=(0, 0, 0.36)),        # -X : aile proche, raccourcie (part vers l'arrière)
 )
 if os.environ.get("PJSON"):   # surcharge de pose pour les essais
     for k_, v_ in json.loads(os.environ["PJSON"]).items(): P[k_].update(v_)
 BP = Vector((0, .1, 1.7))              # pivot du corps
-BODY = T(*P["body"]["pos"]) @ about(BP, eul(0, P["body"]["roll"], 0) @ eul(0, 0, P["body"]["yaw"]) @ eul(P["body"]["pitch"], 0, 0))
+_bd = Vector(P["body"]["dir"]).normalized()
+BODY = T(*P["body"]["pos"]) @ about(BP, Matrix.Rotation(math.radians(P["body"]["roll"]), 4, _bd) @ Vector((0, -1, 0)).rotation_difference(_bd).to_matrix().to_4x4())
 def aim(pivot, local_dir, world_dir, roll=0, off=(0, 0, 0)):
     """Pose un groupe pour que `local_dir` (repère corps) pointe vers `world_dir` (repère monde), autour de `pivot`."""
     d0 = (BODY.to_3x3() @ Vector(local_dir)).normalized(); wd = Vector(world_dir).normalized()
     pw = BODY @ Vector(pivot)
     R = d0.rotation_difference(wd).to_matrix().to_4x4()
+    if isinstance(roll, str):   # "cam:<deg>" : roule pour que la normale de la membrane regarde la caméra (+ décalage)
+        mode = roll.split(":")[0]
+        nz = (R.to_3x3() @ BODY.to_3x3() @ Vector((0, 0, 1) if mode == "cam" else (1, 0, 0)))
+        tgt_ = Vector((1, 0, 0) if mode == "x" else (0, -1, 0))
+        zl = (R.to_3x3() @ BODY.to_3x3() @ Vector((0, 0, 1)))
+        best = max(range(0, 360, 3), key=lambda a: abs((Matrix.Rotation(math.radians(a), 3, wd) @ nz).dot(tgt_)) +
+                   (0.7 * (Matrix.Rotation(math.radians(a), 3, wd) @ zl).z if mode == "side" else 0))
+        roll = best + float(roll.split(":")[1])
     Rr = Matrix.Rotation(math.radians(roll), 4, wd)
     return T(*off) @ T(*pw) @ Rr @ R @ T(*(-pw)) @ BODY
 NP = Vector((0, -.55, 1.78))
-HEAD = aim(NP, (0, -1, 0), P["head"]["dir"], P["head"]["roll"])
+HEAD = aim(NP, (0, -1, 0), P["head"]["dir"], P["head"]["roll"], P["head"].get("off", (0, 0, 0)))
 SHR = Vector((.25, -.2, 1.78)); SHL = Vector((-.25, -.2, 1.78))
+LEGP = Vector((0, .42, 1.6))
+LEG = aim(LEGP, (0, 0, -1), P["leg"]["dir"], P["leg"]["roll"])
 WR = aim(SHR, (1, 0, 0), P["wingR"]["dir"], P["wingR"]["roll"], P["wingR"]["off"])
 WL = aim(SHL, (-1, 0, 0), P["wingL"]["dir"], P["wingL"]["roll"], P["wingL"]["off"])
 
@@ -136,78 +148,85 @@ WHITE, BELLY, YW, YC, SPOT = "white_body", "cream_belly", "yellow_wing", "yellow
 BEAK, FEET, EYE, PUP, GLOW = "beak_teal", "feet_teal", "eye_amber", "pupil_dark", "spark_glow"
 
 # ----------------------------------------------------------------------- corps
-make("body_core", ico((.36, .4, .33), (0, .1, 1.7), 2), WHITE, BODY)
-make("belly", ico((.26, .3, .2), (0, .0, 1.58), 2), BELLY, BODY, parent="body_core")
-make("rump", ico((.24, .22, .22), (0, .42, 1.68), 2), WHITE, BODY, parent="body_core")
-# éventail de queue : triangle jaune plat pointant vers +Y
-make("tail_fin", hull([(-.05, .5, 1.66), (.05, .5, 1.66), (-.13, .7, 1.62), (.13, .7, 1.62), (0, .68, 1.7),
-                       (-.04, .5, 1.7), (.04, .5, 1.7), (0, .74, 1.64)], bev=.0), YC, BODY, parent="rump")
+make("body_core", ico((.31, .5, .29), (0, .12, 1.7), 2), WHITE, BODY)
+make("belly", ico((.23, .44, .17), (0, .08, 1.6), 2), BELLY, BODY, parent="body_core")
+make("rump", ico((.22, .3, .2), (0, .5, 1.66), 2), WHITE, BODY, parent="body_core")
+# éventail de queue : 3 plumes jaunes (grande queue, bien visible)
+def feather(x0, x1, y1, z1, w0=.11, w1=.04):
+    z0 = 1.66
+    return hull([(x0 - w0, .66, z0 - .02), (x0 + w0, .66, z0 - .02), (x0 - w0, .66, z0 + .03), (x0 + w0, .66, z0 + .03),
+                 (x1 - w1, y1, z1 - .02), (x1 + w1, y1, z1 - .02), (x1 - w1, y1, z1 + .03), (x1 + w1, y1, z1 + .03)], bev=.0)
+make("tail_fin", merge(feather(0, 0, 1.22, 1.64, .13, .07), feather(-.05, -.24, 1.12, 1.6, .12, .06), feather(.05, .24, 1.12, 1.6, .12, .06)), YC, BODY, parent="rump", smooth=False)
 
 # ----------------------------------------------------------------------- cou, tête, bec
-make("neck", hull([(-.2, -.3, 1.62), (.2, -.3, 1.62), (-.17, -.3, 1.98), (.17, -.3, 1.98),
-                   (-.17, -.72, 1.74), (.17, -.72, 1.74), (-.17, -.72, 2.0), (.17, -.72, 2.0)], bev=.04, seg=2), WHITE, BODY, parent="body_core")
-make("head", ico((.27, .3, .27), (0, -.86, 1.92), 1), WHITE, HEAD, parent="neck")
+make("neck", hull([(-.2, -.3, 1.62), (.2, -.3, 1.62), (-.17, -.3, 1.92), (.17, -.3, 1.92),
+                   (-.16, -.72, 1.74), (.16, -.72, 1.74), (-.16, -.72, 1.9), (.16, -.72, 1.9)], bev=.04, seg=2), WHITE, BODY, parent="body_core")
+make("head", ico((.27, .3, .27), (0, -.86, 1.92), 2), WHITE, HEAD, parent="neck")
 # joue / arcade : bloc blanc facetté sur l'arrière de la tête (bord anguleux visible sur la capture)
-make("head_back", hull([(-.2, -.7, 1.75), (.2, -.7, 1.75), (-.22, -.6, 2.0), (.22, -.6, 2.0), (-.15, -.95, 2.12), (.15, -.95, 2.12),
-                        (-.2, -.75, 1.7), (.2, -.75, 1.7)], bev=.03, seg=2), WHITE, HEAD, parent="head")
-# bec : gros bec turquoise de profil, droit puis recourbé vers le bas
-bu = hull([(-.11, -1.05, 2.0), (.11, -1.05, 2.0), (-.12, -1.05, 1.82), (.12, -1.05, 1.82),
-           (-.09, -1.25, 1.98), (.09, -1.25, 1.98), (-.09, -1.25, 1.84), (.09, -1.25, 1.84),
-           (-.05, -1.42, 1.93), (.05, -1.42, 1.93), (-.05, -1.44, 1.8), (.05, -1.44, 1.8),
-           (-.04, -1.42, 1.6), (.04, -1.42, 1.6), (0, -1.36, 1.55)], bev=.015, seg=1)
-make("beak_up", bu, BEAK, HEAD, parent="head")
-make("beak_low", hull([(-.09, -1.05, 1.8), (.09, -1.05, 1.8), (-.09, -1.05, 1.64), (.09, -1.05, 1.64),
-                       (-.06, -1.3, 1.76), (.06, -1.3, 1.76), (-.06, -1.3, 1.64), (.06, -1.3, 1.64), (0, -1.36, 1.66)], bev=.01), BEAK, HEAD, parent="head")
+make("head_back", ico((.21, .22, .2), (0, -.6, 1.86), 2), WHITE, HEAD, parent="head")
+# bec : fin, droit puis recourbé vers le bas (cônes tronqués bout à bout)
+bpts = [(0, -1.05, 1.95), (0, -1.3, 1.94), (0, -1.5, 1.88), (0, -1.62, 1.76), (0, -1.63, 1.62)]
+brad = [.11, .09, .066, .046, .018]
+make("beak_up", merge(*[seg3(bpts[i], bpts[i + 1], brad[i], brad[i + 1], 7) for i in range(4)] + [ico((brad[0], .06, brad[0]), bpts[0], 1)]), BEAK, HEAD, parent="head")
+make("beak_low", merge(seg3((0, -1.0, 1.82), (0, -1.3, 1.82), .07, .05, 6), seg3((0, -1.3, 1.82), (0, -1.46, 1.76), .05, .03, 6)), BEAK, HEAD, parent="head")
 # yeux : amande jaune aplatie sur le flanc de la tête + coin sombre (sourcil) ; gorge orange sous le bec
 HC, HR = Vector((0, -.86, 1.92)), Vector((.27, .3, .27))
 def surf(d, k=1.02):
     d = Vector(d).normalized()
     return HC + Vector((d.x * HR.x, d.y * HR.y, d.z * HR.z)) * k
 for s, k in ((1, "R"), (-1, "L")):
-    make("eye_" + k, ico((.02, .105, .085), (s * .262, -.91, 1.98), 1), YC, HEAD, parent="head", smooth=False)
+    make("eye_" + k, ico((.025, .13, .11), (s * .255, -.93, 2.0), 1), YC, HEAD, parent="head", smooth=False)
     make("pupil_" + k, hull([(s * .271, -1.02, 2.0), (s * .271, -.9, 2.07), (s * .271, -.97, 1.93),
                              (s * .279, -1.0, 1.99), (s * .279, -.92, 2.05), (s * .279, -.96, 1.95)]), PUP, HEAD, parent="eye_" + k, smooth=False)
     make("brow_" + k, hull([(s * .2, -.74, 2.12), (s * .27, -.85, 2.06), (s * .27, -1.04, 2.04), (s * .2, -1.0, 2.14),
                             (s * .18, -.8, 2.06), (s * .24, -.9, 2.02)], bev=.01), WHITE, HEAD, parent="head")
-    pts = [surf(d, 1.0) for d in ((s * .9, -.55, -.5), (s * .95, .05, -.3), (s * .8, -.05, -.8), (s * .85, -.7, -.7))]
-    make("mouth_" + k, hull(pts + [p_ + Vector((s * .025, 0, 0)) for p_ in pts]), EYE, HEAD, parent="head", smooth=False)
+    pts = [surf(d, 1.0) for d in ((s * .9, -.75, .0), (s * .95, .1, -.05), (s * .8, .1, -.7), (s * .85, -.75, -.6))]
+    make("mouth_" + k, hull(pts + [p_ + Vector((s * .03, 0, 0)) for p_ in pts]), EYE, HEAD, parent="head", smooth=False)
 # crête : grande lame jaune triangulaire dressée (pointe vers l'arrière), grande tache blanche
-make("crest", hull([(-.035, -1.05, 2.08), (.035, -1.05, 2.08), (-.035, -.42, 2.12), (.035, -.42, 2.12),
-                    (-.03, -.3, 2.38), (.03, -.3, 2.38)], bev=.0), YC, HEAD, parent="head", smooth=False)
+make("crest", hull([(-.03, -1.0, 2.1), (.03, -1.0, 2.1), (-.03, -.34, 2.1), (.03, -.34, 2.1),
+                    (-.03, -.12, 2.46), (.03, -.12, 2.46), (-.03, -.8, 2.3), (.03, -.8, 2.3), (-.03, -.45, 2.4), (.03, -.45, 2.4)], bev=.0), YC, HEAD, parent="head", smooth=False)
 for s, k in ((1, "R"), (-1, "L")):
-    make("crest_spot_" + k, ico((.012, .07, .085), (s * .037, -.43, 2.17), 1), SPOT, HEAD, parent="crest", smooth=False)
+    make("crest_spot_" + k, ico((.012, .09, .11), (s * .034, -.46, 2.3), 1), SPOT, HEAD, parent="crest", smooth=False)
 
 # ----------------------------------------------------------------------- ailes
-def wing(s, k, XF, sc=1.0):
-    sh = Vector((s * .25, -.2, 1.78)); wr = Vector((s * 1.35, -.02, 2.08)); tip = Vector((s * 2.1, .12, 2.22))
-    fing = Vector((s * 1.9, .22, 2.14)); rear = Vector((s * .5, .36, 1.78)); mid = Vector((s * 1.2, .2, 2.02))
+def wing(s, k, XF, sc=1.0, ch=1.0):
+    sh = Vector((s * .25, -.2, 1.78)); wr = Vector((s * 1.3, -.05, 2.1)); tip = Vector((s * 2.15, .05, 2.3))
     L_ = lambda v: sh + (v - sh) * sc
-    wr, tip, fing, rear, mid = L_(wr), L_(tip), L_(fing), L_(rear), L_(mid)
-    make("shoulder_" + k, ico((.17, .2, .17), sh, 1), WHITE, XF, parent="body_core")
-    make("wing_arm_" + k, merge(seg3(sh, (sh + wr) / 2 + Vector((0, 0, .02)), .075, .055), seg3((sh + wr) / 2 + Vector((0, 0, .02)), wr, .055, .045)), WHITE, XF, parent="shoulder_" + k)
-    make("wing_arm2_" + k, seg3(wr, tip, .045, .035), WHITE, XF, parent="wing_arm_" + k)
-    make("wing_finger_" + k, seg3(wr, fing, .04, .025), WHITE, XF, parent="wing_arm_" + k)
-    # membrane : polygone plat épais de 4 cm
-    pts = [sh, wr, tip, fing, mid, rear, sh + Vector((0, .35, -.05))]
-    th = Vector((0, 0, .02))
-    make("wing_membrane_" + k, hull([p + th for p in pts] + [p - th for p in pts]), YW, XF, parent="wing_arm_" + k, smooth=False)
-    # bande blanche centrale de la membrane
-    inner = [sh + Vector((s * .15, .2, 0)), wr + Vector((s * -.1, .12, 0)), tip + Vector((s * -.3, .12, 0)), mid + Vector((s * -.1, -.05, 0)), rear + Vector((s * .1, -.12, 0))]
-    make("wing_white_" + k, hull([p + th * 1.5 for p in inner] + [p - th * .2 for p in inner]), WHITE, XF, parent="wing_membrane_" + k, smooth=False)
-    make("wing_spot_" + k, hull([(s * .8 + s * a, .3 + b, 1.93) for a, b in ((-.08, 0), (.08, 0), (0, .09), (0, -.09))] +
-                                 [(s * .8 + s * a, .3 + b, 1.97) for a, b in ((-.08, 0), (.08, 0), (0, .09), (0, -.09))]), SPOT, XF, parent="wing_membrane_" + k, smooth=False)
-    make("spark_" + k, hull([tip + Vector((s * .05, 0, .12)) + v for v in (Vector((.06, 0, 0)), Vector((-.06, 0, 0)), Vector((0, .06, 0)), Vector((0, -.06, 0)), Vector((0, 0, .1)), Vector((0, 0, -.1)))]), GLOW, XF, parent="wing_membrane_" + k, smooth=False)
-wing(1, "R", WR, P["wingR"]["sc"])
-wing(-1, "L", WL, P["wingL"]["sc"])
+    wr, tip = L_(wr), L_(tip)
+    mid = (wr + tip) / 2
+    lead = [sh, wr, mid, tip]; cw = [.34, .26, .17, .03]
+    Y = Vector((0, 1, 0)); th = Vector((0, 0, .02))
+    # bord de fuite : membrane jaune mince (hull des points d'attaque + points de fuite)
+    trail = [l + Y * c * ch for l, c in zip(lead, cw)]
+    trail[0] = trail[0] + Vector((s * .05, .08 * ch, 0))
+    make("shoulder_" + k, ico((.12, .15, .12), sh, 1), WHITE, XF, parent="body_core")
+    # os blanc continu de l'épaule à la pointe (cônes bout à bout, rayon décroissant)
+    make("wing_arm_" + k, merge(seg3(sh, wr, .08, .06), seg3(wr, tip, .06, .03)), WHITE, XF, parent="shoulder_" + k)
+    make("wing_finger_" + k, seg3(wr, trail[2] + Y * .04, .035, .02), WHITE, XF, parent="wing_arm_" + k)
+    pts = lead + trail
+    make("wing_membrane_" + k, hull([p + th * .5 for p in pts] + [p - th * .5 for p in pts]), YW, XF, parent="wing_arm_" + k, smooth=False)
+    # surface blanche (bord jaune visible sur le pourtour)
+    inner_l = [l + Y * (c * ch * .12 + .03) for l, c in zip(lead, cw)]
+    inner_t = [l + Y * c * ch * .62 for l, c in zip(lead, cw)]
+    inner_l[3] = inner_l[3] - (tip - mid) * .25; inner_t[3] = inner_l[3] + Y * .01
+    inner_t[0] = inner_t[0] + Vector((s * .08, .05 * ch, 0))
+    inn = inner_l + inner_t
+    make("wing_white_" + k, hull([p + th * 1.4 for p in inn] + [p - th * 1.4 for p in inn]), SPOT, XF, parent="wing_membrane_" + k, smooth=False)
+    pk = sh + (wr - sh) * .55 + Y * (.12 * ch)
+    make("wing_spot_" + k, hull([pk + Vector((s * a, b_, .03)) for a, b_ in ((-.05, 0), (.05, 0), (0, .05), (0, -.05))] +
+                                 [pk + Vector((s * a, b_, .0)) for a, b_ in ((-.05, 0), (.05, 0), (0, .05), (0, -.05))]), YW, XF, parent="wing_membrane_" + k, smooth=False)
+    make("spark_" + k, hull([tip + Vector((s * .05, 0, .1)) + v for v in (Vector((.04, 0, 0)), Vector((-.04, 0, 0)), Vector((0, .04, 0)), Vector((0, -.04, 0)), Vector((0, 0, .07)), Vector((0, 0, -.07)))]), GLOW, XF, parent="wing_membrane_" + k, smooth=False)
+wing(1, "R", WR, P["wingR"]["sc"], P["wingR"].get("ch", 1.0))
+wing(-1, "L", WL, P["wingL"]["sc"], P["wingL"].get("ch", 1.0))
 
 # ----------------------------------------------------------------------- pattes + pieds turquoise
 for s, k in ((1, "R"), (-1, "L")):
-    x = s * .14
-    make("leg_" + k, ico((.11, .13, .2), (x, .08, 1.36), 2, eul(8, 0, 0)), WHITE, BODY, parent="body_core")
-    make("foot_" + k, hull([(x - .09, .02, 1.12), (x + .09, .02, 1.12), (x - .1, -.16, 1.1), (x + .1, -.16, 1.1),
-                            (x - .08, .02, 1.2), (x + .08, .02, 1.2), (x - .08, -.12, 1.2), (x + .08, -.12, 1.2)], bev=.02), FEET, BODY, parent="leg_" + k)
-    toes = [seg3((x + dx, -.12, 1.14), (x + dx * 1.4, -.24, 1.06), .035, .02, 5) for dx in (-.06, 0, .06)]
-    make("claw_" + k, merge(*toes), FEET, BODY, parent="foot_" + k)
+    x = s * .21; py, pz = LEGP.y, LEGP.z
+    make("leg_" + k, ico((.1, .12, .17), (x, py, pz - .13), 2), WHITE, LEG, parent="body_core")
+    make("foot_" + k, hull([(x - .08, py + .02, pz - .36), (x + .08, py + .02, pz - .36), (x - .09, py - .15, pz - .38), (x + .09, py - .15, pz - .38),
+                            (x - .07, py + .02, pz - .27), (x + .07, py + .02, pz - .27), (x - .07, py - .11, pz - .27), (x + .07, py - .11, pz - .27)], bev=.02), FEET, LEG, parent="leg_" + k)
+    toes = [seg3((x + dx, py - .11, pz - .34), (x + dx * 1.4, py - .22, pz - .4), .03, .018, 5) for dx in (-.05, 0, .05)]
+    make("claw_" + k, merge(*toes), FEET, LEG, parent="foot_" + k)
 
 # ======================================================================= parentage
 bpy.context.view_layer.update()
