@@ -19,15 +19,15 @@
   "id": "golem_duo_noir_blanc",
   "noeud": "Monstre_golem_duo_noir_blanc",
   "fichier": "monstres_fiches/golem_duo_noir_blanc.glb",
-  "triangles_avant": 16236,
-  "triangles": 2311,
+  "triangles_avant": 15928,
+  "triangles": 2305,
   "pieces": 9,
   "dimensions_m": [
-   2.427,
-   0.861,
+   2.377,
+   1.011,
    1.99
   ],
-  "octets": 162624
+  "octets": 161816
  },
  "oni_tambours": {
   "numero": 3,
@@ -214,15 +214,15 @@
   "id": "orque_dino_magma",
   "noeud": "Monstre_orque_dino_magma",
   "fichier": "monstres_fiches/orque_dino_magma.glb",
-  "triangles_avant": 7732,
-  "triangles": 2472,
+  "triangles_avant": 7420,
+  "triangles": 2421,
   "pieces": 11,
   "dimensions_m": [
-   2.141,
-   2.877,
-   2.349
+   2.185,
+   3.681,
+   2.166
   ],
-  "octets": 176004
+  "octets": 171392
  },
  "smilodon_rose": {
   "numero": 16,
@@ -244,30 +244,30 @@
   "id": "chauve_souris_geode",
   "noeud": "Monstre_chauve_souris_geode",
   "fichier": "monstres_fiches/chauve_souris_geode.glb",
-  "triangles_avant": 7706,
-  "triangles": 2482,
-  "pieces": 10,
+  "triangles_avant": 6708,
+  "triangles": 2502,
+  "pieces": 12,
   "dimensions_m": [
-   2.636,
-   2.142,
-   1.95
+   2.666,
+   2.489,
+   1.916
   ],
-  "octets": 184368
+  "octets": 182928
  },
  "loup_cristal_violet": {
   "numero": 18,
   "id": "loup_cristal_violet",
   "noeud": "Monstre_loup_cristal_violet",
   "fichier": "monstres_fiches/loup_cristal_violet.glb",
-  "triangles_avant": 9276,
-  "triangles": 2444,
-  "pieces": 16,
+  "triangles_avant": 6404,
+  "triangles": 2433,
+  "pieces": 18,
   "dimensions_m": [
-   0.986,
-   1.88,
-   2.081
+   0.998,
+   1.9,
+   2.069
   ],
-  "octets": 193020
+  "octets": 192268
  },
  "baleine_navire_squelette": {
   "numero": 19,
@@ -304,45 +304,45 @@
   "id": "rhinoceros_corne_or",
   "noeud": "Monstre_rhinoceros_corne_or",
   "fichier": "monstres_fiches/rhinoceros_corne_or.glb",
-  "triangles_avant": 6908,
-  "triangles": 2466,
+  "triangles_avant": 6938,
+  "triangles": 2478,
   "pieces": 12,
   "dimensions_m": [
-   2.597,
-   4.097,
-   2.378
+   2.63,
+   3.98,
+   2.557
   ],
-  "octets": 163104
+  "octets": 161676
  },
  "trex_rouge_flamme": {
   "numero": 22,
   "id": "trex_rouge_flamme",
   "noeud": "Monstre_trex_rouge_flamme",
   "fichier": "monstres_fiches/trex_rouge_flamme.glb",
-  "triangles_avant": 3506,
+  "triangles_avant": 3586,
   "triangles": 2496,
   "pieces": 10,
   "dimensions_m": [
    1.448,
-   1.441,
-   1.95
+   1.386,
+   1.934
   ],
-  "octets": 163608
+  "octets": 163372
  },
  "requin_violet_planete": {
   "numero": 23,
   "id": "requin_violet_planete",
   "noeud": "Monstre_requin_violet_planete",
   "fichier": "monstres_fiches/requin_violet_planete.glb",
-  "triangles_avant": 2934,
-  "triangles": 2488,
-  "pieces": 11,
+  "triangles_avant": 4930,
+  "triangles": 2484,
+  "pieces": 14,
   "dimensions_m": [
-   2.777,
-   2.923,
-   2.409
+   2.784,
+   2.936,
+   2.201
   ],
-  "octets": 158524
+  "octets": 170576
  },
  "loup_etoile_bleu": {
   "numero": 24,
@@ -394,30 +394,30 @@
   "id": "dragon_sakura_blanc",
   "noeud": "Monstre_dragon_sakura_blanc",
   "fichier": "monstres_fiches/dragon_sakura_blanc.glb",
-  "triangles_avant": 2562,
-  "triangles": 2498,
+  "triangles_avant": 2566,
+  "triangles": 2494,
   "pieces": 7,
   "dimensions_m": [
    2.017,
-   1.604,
-   2.216
+   1.407,
+   2.227
   ],
-  "octets": 158736
+  "octets": 159284
  },
  "crocodile_violet_herbe": {
   "numero": 28,
   "id": "crocodile_violet_herbe",
   "noeud": "Monstre_crocodile_violet_herbe",
   "fichier": "monstres_fiches/crocodile_violet_herbe.glb",
-  "triangles_avant": 2074,
-  "triangles": 2074,
-  "pieces": 9,
+  "triangles_avant": 2646,
+  "triangles": 2492,
+  "pieces": 12,
   "dimensions_m": [
    1.559,
-   3.03,
-   1.057
+   2.958,
+   1.088
   ],
-  "octets": 128748
+  "octets": 155288
  },
  "dino_noir_croissants": {
   "numero": 29,
@@ -460,9 +460,9 @@
   "dimensions_m": [
    0.98,
    1.83,
-   1.53
+   1.538
   ],
-  "octets": 135924
+  "octets": 144240
  },
  "ours_polaire_lune": {
   "numero": 32,
@@ -499,7 +499,7 @@
   "id": "golem_livre_rose",
   "noeud": "Monstre_golem_livre_rose",
   "fichier": "monstres_fiches/golem_livre_rose.glb",
-  "triangles_avant": 4034,
+  "triangles_avant": 4230,
   "triangles": 2494,
   "pieces": 8,
   "dimensions_m": [
@@ -507,22 +507,22 @@
    1.208,
    2.445
   ],
-  "octets": 154408
+  "octets": 154532
  },
  "taupe_geode_violette": {
   "numero": 35,
   "id": "taupe_geode_violette",
   "noeud": "Monstre_taupe_geode_violette",
   "fichier": "monstres_fiches/taupe_geode_violette.glb",
-  "triangles_avant": 1672,
-  "triangles": 1672,
+  "triangles_avant": 1420,
+  "triangles": 1420,
   "pieces": 10,
   "dimensions_m": [
-   2.583,
-   2.98,
-   2.036
+   2.959,
+   3.034,
+   1.826
   ],
-  "octets": 125604
+  "octets": 106496
  },
  "pegase_mecanique": {
   "numero": 36,
@@ -544,29 +544,29 @@
   "id": "golem_pierre_bleu",
   "noeud": "Monstre_golem_pierre_bleu",
   "fichier": "monstres_fiches/golem_pierre_bleu.glb",
-  "triangles_avant": 3996,
-  "triangles": 2512,
-  "pieces": 10,
+  "triangles_avant": 5208,
+  "triangles": 2518,
+  "pieces": 12,
   "dimensions_m": [
    2.125,
-   1.685,
-   1.896
+   1.755,
+   1.658
   ],
-  "octets": 151488
+  "octets": 163568
  },
  "ptero_jaune_blanc": {
   "numero": 38,
   "id": "ptero_jaune_blanc",
   "noeud": "Monstre_ptero_jaune_blanc",
   "fichier": "monstres_fiches/ptero_jaune_blanc.glb",
-  "triangles_avant": 1586,
-  "triangles": 1586,
+  "triangles_avant": 2278,
+  "triangles": 2278,
   "pieces": 10,
   "dimensions_m": [
-   3.101,
-   1.254,
-   1.753
+   2.972,
+   1.243,
+   1.39
   ],
-  "octets": 112276
+  "octets": 167192
  }
 }
