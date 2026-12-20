@@ -37,7 +37,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 09 | `09_mage_horloge` | Mage horloge flottant | flottant | validé | très proche de la capture ; écarts : croissants des cadrans moins courbés, volants du bas de robe, 12 588 triangles |
 | 10 | `10_elephant_cirque` | Éléphant de cirque | quadrupede | à faire |  |
 | 11 | `11_fee_etoile_violette` | Fée étoile violette | flottant | validé | proche de la capture ; écarts : tête plus anguleuse, membres plus « boîte chanfreinée », ~5 100 triangles |
-| 12 | `12_fleur_carnivore` | Fleur carnivore | plante | à faire |  |
+| 12 | `12_fleur_carnivore` | Fleur carnivore | plante | validé | 2 passes ; écarts : museau un peu long, pattes sans griffes crochues, crocs peu entremêlés, ~4 800 triangles |
 | 13 | `13_baleine_harpe` | Baleine harpe | volant | à faire |  |
 | 14 | `14_kitsune_trois_queues` | Kitsune à trois queues | quadrupede | à faire |  |
 | 15 | `15_orque_dino_magma` | Orque-dino magma | quadrupede | à faire |  |
