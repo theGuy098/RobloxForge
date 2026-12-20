@@ -31,7 +31,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 03 | `03_oni_tambours` | Oni rouge aux tambours | flottant | validé | 2 passes ; écarts : tête un peu haute, torse massif, crinière sans masses lavande, ~18 300 triangles |
 | 04 | `04_djinn_soleil_noir` | Djinn au soleil noir | volant | validé | 2 passes ; écarts : plumes de l'aile gauche un peu régulières, reflet chaud du bras gauche, ~13 500 triangles |
 | 05 | `05_cerf_celeste` | Cerf céleste | quadrupede | validé | très proche de la capture ; écart : volumes un peu aplatis en largeur (vues dessus/face), ombrage plus plat, 3 722 triangles |
-| 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | à faire |  |
+| 06 | `06_bouffon_boite` | Bouffon dans sa boîte à surprise | objet | validé | 2 passes ; écarts : masque plus anguleux, dents en traits, bonnet sans ombre marquée, ~11 000 triangles |
 | 07 | `07_dino_champignon` | Dinosaure champignon | quadrupede | à faire |  |
 | 08 | `08_dragon_lune_orange` | Dragon lune et soleil | volant | à faire |  |
 | 09 | `09_mage_horloge` | Mage horloge flottant | flottant | à faire |  |
