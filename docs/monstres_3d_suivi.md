@@ -50,7 +50,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | validé (réserves fortes) | 2 passes ; halo, griffes, palette OK ; écarts : pose trop horizontale (la capture est dressée), tête trop à droite, tibias en blocs ; à reprendre en passe de finition, ~4 800 triangles |
 | 23 | `23_requin_violet_planete` | Requin violet à planète | volant | validé (réserves fortes) | pose de la tête trop frontale, lèvre, dorsal à reprendre en finition (Opus) |
 | 24 | `24_loup_etoile_bleu` | Loup étoile bleu | quadrupede | validé | pose et silhouette OK ; tête un peu lisse, pieds en blocs |
-| 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | en cours (Sonnet) | |
+| 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | validé | proche ; tête plus bombée, pont plus aéré, étoiles en volumes |
 | 26 | `26_rongeur_gris_creme` | Rongeur gris-crème | quadrupede | à faire |  |
 | 27 | `27_dragon_sakura_blanc` | Dragon sakura blanc | bipede | à faire |  |
 | 28 | `28_crocodile_violet_herbe` | Crocodile violet à herbe | quadrupede | à faire |  |
