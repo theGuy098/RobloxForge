@@ -53,7 +53,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | validé | proche ; tête plus bombée, pont plus aéré, étoiles en volumes |
 | 26 | `26_rongeur_gris_creme` | Rongeur gris-crème | quadrupede | validé | proche ; dos en bosses, queue plus petite, moustaches droites |
 | 27 | `27_dragon_sakura_blanc` | Dragon sakura blanc | bipede | validé (réserves) | pose et palette OK ; torse et bras trop fins, tête anguleuse, pétales plats |
-| 28 | `28_crocodile_violet_herbe` | Crocodile violet à herbe | quadrupede | validé (réserves) | pose et palette OK ; tête carrée en boîte, crinière rose et brins verts trop discrets |
+| 28 | `28_crocodile_violet_herbe` | Crocodile violet à herbe | quadrupede | validé (réserves) | reprise : tête arrondie, crocs, crinière rose, brins verts, griffures OK ; corps trop anguleux en plaques, plaque du crâne plate, brins droits, tufs raides, 2650 triangles |
 | 29 | `29_dino_noir_croissants` | Dino noir à croissants rouges | bipede | validé | proche ; tête plus carrée, plaques de ventre rectangulaires, griffes trop saturées |
 | 30 | `30_dragonnet_rouge_ailes_beige` | Dragonnet rouge ailes beige | volant | validé | proche ; ailes en losanges, poings en blocs, tête lisse |
 | 31 | `31_corbeau_turquoise` | Corbeau turquoise | bipede | validé (réserves) | pose, tête, pieds OK ; grande aile en blocs, poitrail trop géométrique |
@@ -83,7 +83,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 
 Demande de l'utilisateur : retravailler d'abord les modèles validés avec le plus de réserves. Une passe = lire `reference.jpg` et `_compare.png`, corriger les écarts listés dans la colonne notes, ne garder que ce qui rapproche de la capture, relancer les 4 vues, relire, puis commiter. Après chaque passe : mettre à jour la ligne du monstre (notes) et la case ci-dessous.
 
-- **Fenêtre 1 (21:20 → 02:20 UTC)** : [ ] 28 crocodile (tête en boîte) · [ ] 37 golem pierre (tête, poings, vues de côté) · [ ] 23 requin (yeux, tête massive)
+- **Fenêtre 1 (21:20 → 02:20 UTC)** : [x] 28 crocodile (tête en boîte) · [ ] 37 golem pierre (tête, poings, vues de côté) · [ ] 23 requin (yeux, tête massive)
 - **Fenêtre 2 (02:20 → 07:20 UTC)** : [ ] 38 ptéro (tête, crête, aile) · [ ] 35 taupe (géodes, museau) · [ ] 34 golem livre (détails)
 - **Fenêtre 3 (07:20 → 12:20 UTC)** : [ ] 27 dragon sakura (torse, bras, pétales) · [ ] 22 T-rex (cuisses, crâne, œil) · [ ] 18 loup (torse, tête 3/4)
 - **Si du temps reste** : 21 rhinocéros, 31 corbeau, 17 chauve-souris, 15 orque, 02 golem noir/blanc.

@@ -33,6 +33,17 @@ for c in spec["palette"]:
         b.inputs["Emission Strength"].default_value = 1.0   # 1.0 : couleur affichée = hex de la palette (vue Standard)
     M[c["id"]] = m
 
+def extra_mat(id, hexv, rough=.75):
+    m = bpy.data.materials.new("mat_" + id); b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = hex_rgba(hexv); b.inputs["Roughness"].default_value = rough; M[id] = m
+extra_mat("mane_pink", "#B07CA4")        # plaques rose-mauve de la crinière (mesuré sur la capture)
+extra_mat("mane_pink_dark", "#8E5A86")
+extra_mat("mouth_dark", "#4A2638")
+extra_mat("jaw_grey", "#A08E98")
+extra_mat("green_yel", "#A6C23C")
+extra_mat("scar_pink", "#E07C98")
+M["jaw_pale"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = hex_rgba("#A8939C")
+
 # ======================================================================= outils bmesh (coordonnées monde)
 def chamfer(bm, off, seg=2):
     if off > 0:
@@ -201,47 +212,52 @@ def slab(c, size, R=None, bev=0, taper=(1, 1), shear=(0, 0)):
 
 # ======================================================================= TRONC : coque bombée, ventre brun gris
 TZ = .56
-make("body_core", sphere((.47, .64, .31), (0, .08, TZ - .02), seg=10, rings=6), ("hide_purple", "belly"),
-     mat_fn=lambda p, c: 1 if c.z < TZ - .13 else 0)
+make("body_core", sphere((.50, .64, .33), (0, .08, TZ - .06), seg=10, rings=6), ("hide_purple", "belly"),
+     mat_fn=lambda p, c: 1 if c.z < TZ - .02 else 0)
 # plaques dorsales en écailles qui se chevauchent
-for i, (y, z, w) in enumerate(((-.12, .90, .60), (.10, .91, .60), (.31, .88, .54), (.50, .83, .46))):
+for i, (y, z, w) in enumerate(((-.12, .84, .56), (.10, .85, .56), (.31, .82, .50), (.50, .77, .42))):
     make("back_plate%d" % (i + 1), slab((0, y, z), (w, .30, .06), eul(-8 + i * 4, 0, 0), bev=0, taper=(.8, .9)),
          ("hide_light", "hide_purple")[i % 2], parent="body_core")
 
 make("neck", sphere((.44, .34, .36), (0, -.40, .70), seg=8, rings=5), "hide_purple", parent="body_core")
 
-# ======================================================================= TÊTE : museau large et plat, mâchoire pâle entrouverte
-upper = hull([(-.34, -.46, .94), (.34, -.46, .94), (-.40, -.46, .60), (.40, -.46, .60),
-              (-.37, -.76, .93), (.37, -.76, .93), (-.43, -.76, .60), (.43, -.76, .60),
-              (-.26, -1.12, .82), (.26, -1.12, .82), (-.30, -1.12, .60), (.30, -1.12, .60)], bev=.035, seg=1)
+# ======================================================================= TÊTE : volume facetté arrondi, museau effilé, mâchoire pâle
+def octa(y, w, zt, zb, ch=.62):
+    h = zt - zb
+    return [(s * w * ch, y, zt) for s in (-1, 1)] + [(s * w, y, zt - .32 * h) for s in (-1, 1)] + \
+           [(s * w, y, zb + .30 * h) for s in (-1, 1)] + [(s * w * ch * .85, y, zb) for s in (-1, 1)]
+upper = hull(octa(-.46, .34, .90, .60) + octa(-.66, .36, .93, .60) + octa(-.86, .30, .88, .61) + octa(-1.04, .22, .80, .62)
+             + octa(-1.12, .15, .75, .63), bev=.03, seg=1)
 make("head_upper", upper, "hide_purple", parent="body_core")
-make("brow_dark", merge(*[hull([(s * .10, -.52, .93), (s * .39, -.56, .90), (s * .10, -.86, .93), (s * .43, -.86, .86),
-                                (s * .08, -.54, 1.0), (s * .33, -.60, .98), (s * .08, -.84, 1.0), (s * .36, -.84, .95)], bev=.012, seg=1)
+# bourrelet sombre qui recouvre en partie l'oeil
+make("brow_dark", merge(*[hull([(s * .12, -.54, .93), (s * .36, -.60, .86), (s * .12, -.90, .93), (s * .37, -.94, .79),
+                                (s * .10, -.56, 1.0), (s * .32, -.64, .97), (s * .10, -.90, 1.0), (s * .34, -.94, .90)], bev=.012, seg=1)
                           for s in (-1, 1)]), "hide_dark", parent="head_upper")
-make("snout_top", hull([(-.27, -.92, .90), (.27, -.92, .90), (-.255, -1.115, .84), (.255, -1.115, .84),
-                        (-.30, -.92, .86), (.30, -.92, .86), (-.285, -1.115, .80), (.285, -1.115, .80)], bev=.012, seg=1),
+make("snout_top", hull([(-.15, -.92, .86), (.15, -.92, .86), (-.11, -1.10, .79), (.11, -1.10, .79),
+                        (-.19, -.92, .80), (.19, -.92, .80), (-.14, -1.10, .74), (.14, -1.10, .74)], bev=.01, seg=1),
      "hide_light", parent="head_upper")
-make("mouth_in", hull([(-.29, -.52, .61), (.29, -.52, .61), (-.31, -1.09, .61), (.31, -1.09, .61),
-                       (-.29, -.54, .40), (.29, -.54, .40), (-.30, -1.06, .44), (.30, -1.06, .44)]), "mouth_red", parent="head_upper")
-jaw = hull([(-.33, -.50, .50), (.33, -.50, .50), (-.33, -.50, .28), (.33, -.50, .28),
-            (-.29, -1.10, .46), (.29, -1.10, .46), (-.30, -1.06, .25), (.30, -1.06, .25)], bev=.02, seg=1)
+make("mouth_in", hull([(-.25, -.52, .61), (.25, -.52, .61), (-.15, -1.10, .62), (.15, -1.10, .62),
+                       (-.25, -.54, .44), (.25, -.54, .44), (-.14, -1.08, .46), (.14, -1.08, .46)]), "mouth_dark", parent="head_upper")
+jaw = hull(octa(-.52, .31, .52, .26, .8) + octa(-.76, .29, .52, .25, .8) + octa(-.98, .21, .50, .30, .8) + octa(-1.09, .14, .49, .34, .8), bev=.02, seg=1)
 make("jaw_lower", jaw, "jaw_pale", parent="head_upper")
-# yeux blancs lumineux sous les bourrelets
 for s, n in ((-1, "eye_l"), (1, "eye_r")):
-    make(n, hull([(s * .385, -.76, .84), (s * .425, -.80, .79), (s * .43, -.92, .76), (s * .40, -.92, .83),
-                  (s * .35, -.76, .84), (s * .39, -.80, .76), (s * .39, -.92, .73), (s * .36, -.92, .81)]), "eye_white", parent="head_upper", smooth=False)
-# dents : hautes et basses alternées
+    make(n, hull([(s * .355, -.74, .82), (s * .385, -.78, .78), (s * .39, -.90, .76), (s * .365, -.90, .81),
+                  (s * .32, -.74, .82), (s * .35, -.78, .76), (s * .36, -.90, .73), (s * .33, -.90, .79)]), "eye_white", parent="head_upper", smooth=False)
+# dents : gros crocs asymétriques à l'avant, petites dents derrière
 teeth = []
-for i, y in enumerate((-1.09, -.93, -.77, -.61)):
+for i, y in enumerate((-1.05, -.91, -.77, -.63)):
     for s in (-1, 1):
-        teeth.append(tri_pt((s * (.31 + .03 * (i > 0) + .02 * (i > 2)), y, .61), (0, -.08 * (i == 0), -1), .15 if i % 2 == 0 else .10, .035))
-for i, x in enumerate((-.18, -.06, .06, .18)):
-    teeth.append(tri_pt((x, -1.11, .61), (0, -.1, -1), .15 if i % 2 == 0 else .10, .033))
-for i, y in enumerate((-1.03, -.87, -.71)):
+        L = (.10, .075, .09, .065)[i] * (1.2 if s > 0 else .85)
+        teeth.append(tri_pt((s * (.20 + .045 * i), y, .62), (0, -.05 * (i == 0), -1), L, .033))
+# crocs avant : un énorme à droite (côté caméra), un plus court et tordu à gauche
+teeth.append(tri_pt((.12, -1.115, .66), (.05, -.12, -1), .20, .05))
+teeth.append(tri_pt((-.10, -1.11, .65), (-.10, -.10, -1), .13, .04))
+teeth.append(tri_pt((.02, -1.12, .64), (0, -.1, -1), .09, .03))
+for i, y in enumerate((-.98, -.82, -.66)):
     for s in (-1, 1):
-        teeth.append(tri_pt((s * .285, y, .47), (0, 0, 1), .11 if i % 2 else .08, .03))
-for i, x in enumerate((-.15, 0, .15)):
-    teeth.append(tri_pt((x, -1.085, .46), (0, -.1, 1), .09, .03))
+        teeth.append(tri_pt((s * (.23 + .03 * i), y, .47), (0, 0, 1), .10 if i % 2 else .07, .028))
+teeth.append(tri_pt((-.06, -1.09, .48), (0, -.1, 1), .12, .035))
+teeth.append(tri_pt((.07, -1.09, .48), (0, -.1, 1), .08, .03))
 make("teeth", merge(*teeth), "tooth_white", parent="head_upper")
 
 # ======================================================================= PATTES AVANT : épaule massive, avant-bras, pied plat à trois orteils griffus
@@ -263,8 +279,8 @@ for s in (-1, 1):
     make("shoulder_" + k, hull([(s * .22, -.62, .90), (s * .70, -.54, .78), (s * .22, -.04, .92), (s * .72, -.04, .74),
                                (s * .30, -.62, .50), (s * .78, -.50, .46), (s * .30, -.04, .48), (s * .80, -.06, .44)], bev=.035, seg=1),
          "hide_purple", parent="body_core")
-    make("shoulder_plates_" + k, merge(*[slab((s * (.48 + .09 * n), -.32 + .0 * n, .93 - .13 * n), (.46, .50, .06), eul(0, s * (10 + 14 * n), 0), bev=0, taper=(.85, .9))
-                                         for n in range(3)]), "hide_light", parent="shoulder_" + k)
+    make("shoulder_plates_" + k, merge(*[slab((s * (.44 + .07 * n), -.34 + .05 * n, .94 - .095 * n), (.42 - .02 * n, .46 - .03 * n, .07), eul(0, s * (8 + 10 * n), 0), bev=0, taper=(.85, .9))
+                                         for n in range(5)]), "hide_light", parent="shoulder_" + k)
     make("foreleg_" + k, hull([(s * .52, -.62, .40), (s * .80, -.52, .38), (s * .52, -.18, .40), (s * .80, -.14, .36),
                               (s * .56, -.74, .10), (s * .76, -.72, .10), (s * .58, -.50, .06), (s * .76, -.48, .06)], bev=.03, seg=1),
          "hide_purple", parent="shoulder_" + k)
@@ -283,50 +299,64 @@ N = 5
 segs, lam = [], []
 for i in range(N):
     t = i / (N - 1)
-    y0 = .72 + i * .20; w = .52 * (1 - t) + .24 * t; h = .40 * (1 - t) + .20 * t
+    y0 = .72 + i * .155; w = .52 * (1 - t) + .24 * t; h = .40 * (1 - t) + .20 * t
     z = .52 - .20 * t
     segs.append(block((w, .26, h), (0, y0, z), eul(4, 0, 0), bev=0, seg=1, taper=(.9, .9)))
     lam.append(block((w * .95, .26, .06), (0, y0 - .04, z + h / 2 + .04), eul(-26, 0, 0), bev=0, seg=1, taper=(.7, 1)))
     for s_ in (-1, 1):
         lam.append(block((.06, .22, h * .95), (s_ * (w / 2 + .01), y0 + .02, z), eul(0, 0, s_ * 10), bev=0, seg=1))
 make("tail_core", merge(*segs), "hide_dark", parent="body_core")
-make("tail_plates", merge(*lam), "hide_light", parent="tail_core")
+make("tail_plates", merge(*lam), "mane_pink_dark", parent="tail_core")
 # éventail terminal : lamelles plates qui s'ouvrent dans un plan incliné de 40° sur l'horizontale
 fan, fan2 = [], []
-c0 = V((0, 1.50, .30)); PH = math.radians(40)
+c0 = V((0, 1.38, .30)); PH = math.radians(40)
 nrm = V((-math.sin(PH), 0, math.cos(PH))); lat = V((math.cos(PH), 0, math.sin(PH)))
-for k in range(7):
-    a = math.radians(-52 + k * 17.3); L = .62 - abs(k - 3) * .06
+for k in range(9):
+    a = math.radians(-64 + k * 16); L = .66 - abs(k - 4) * .05
     d = (V((0, 1, 0)) * math.cos(a) + lat * math.sin(a)).normalized()
-    fan.append(segment(c0, c0 + d * L, .14, .03, taper=(.55, 1), bev=0, seg=1, up=nrm))
-make("tail_fan", merge(*fan), "hide_light", parent="tail_core")
-for k in (1, 3, 5):
-    a = math.radians(-52 + k * 17.3); d = (V((0, 1, 0)) * math.cos(a) + lat * math.sin(a)).normalized()
+    fan.append(segment(c0, c0 + d * L, .17, .03, taper=(.55, 1), bev=0, seg=1, up=nrm))
+make("tail_fan", merge(*fan), "mane_pink", parent="tail_core")
+for k in (1, 3, 5, 7):
+    a = math.radians(-64 + k * 16); d = (V((0, 1, 0)) * math.cos(a) + lat * math.sin(a)).normalized()
     o = nrm * -.045
     fan2.append(segment(c0 + o, c0 + o + d * .5, .08, .025, taper=(.5, 1), bev=0, seg=1, up=nrm))
-make("tail_fan_under", merge(*fan2), "hide_purple", parent="tail_core")
+make("tail_fan_under", merge(*fan2), "mane_pink_dark", parent="tail_core")
 
-# ======================================================================= HERBE : tufs orange dressés, brins verts couchés vers l'arrière
-tufts = [((0.00, -.48, .96), (.03, -.45, 1.30), .10), ((-.09, -.52, .96), (-.16, -.52, 1.24), .06),
-         ((.10, -.52, .96), (.19, -.50, 1.22), .06), ((-.21, -.50, .94), (-.27, -.52, 1.16), .05),
-         ((.29, -.40, .93), (.34, -.38, 1.10), .05), ((.0, -.42, .96), (.0, -.48, 1.2), .05)]
-make("grass_orange", merge(*[segment(a, b, w, .028, taper=(.75, 1), bev=0, seg=1, up=V((0, 1, 0))) for a, b, w in tufts]), "grass_orange", parent="head_upper")
-make("hair_plates", merge(*[slab(c, sz, eul(r, 0, z), bev=0, taper=(.85, .8)) for c, sz, r, z in (
-    ((.0, -.42, .98), (.60, .36, .06), -14, 0), ((-.28, -.46, .94), (.32, .28, .05), -8, 20),
-    ((.40, -.22, .98), (.44, .34, .06), -16, -18), ((.05, -.10, .98), (.44, .28, .05), -20, 0))]),
-     "hide_light", parent="head_upper")
-greens = [((-.36, -.50, .98), (-.50, -.52, 1.0), .07), ((.12, -.38, .98), (.24, -.39, 1.07), .09)]
-gl = [segment(a, b, w, .02, taper=(.8, 1), bev=0, seg=1) for a, b, w in greens]
-strands = [((.20, -.46, 1.04), (.54, -.14, .98)), ((.28, -.44, 1.04), (.62, -.06, .94)), ((.36, -.40, 1.03), (.70, .02, .88)),
-           ((.14, -.48, 1.04), (.44, -.26, 1.0)), ((.44, -.34, 1.0), (.78, .10, .80)),
-           ((-.24, -.44, 1.04), (-.56, -.12, .98)), ((-.34, -.40, 1.03), (-.68, .0, .88))]
-for a, b in strands:
-    gl.append(segment(a, b, .075, .022, taper=(.7, 1), bev=0, seg=1, up=V((0, 0, 1))))
-make("grass_green", merge(*gl), "grass_green", parent="head_upper")
+# ======================================================================= HERBE / CRINIÈRE : tufs orange irréguliers, plaques rose-mauve, longs brins vert-jaune
+tufts = [((0.01, -.50, .96), (.05, -.46, 1.34), .10, .9), ((-.07, -.54, .96), (-.19, -.50, 1.20), .07, .0), ((.08, -.52, .96), (.22, -.55, 1.14), .055, .5),
+         ((-.20, -.50, .94), (-.32, -.46, 1.10), .05, .0), ((.27, -.40, .93), (.30, -.38, 1.04), .045, .0), ((.03, -.44, .97), (-.03, -.36, 1.22), .05, .0),
+         ((.16, -.46, .97), (.16, -.44, 1.28), .04, .0)]
+og = []
+for a_, b_, w, kink in tufts:
+    a_, b_ = V(a_), V(b_)
+    if kink:   # brin brisé : deux segments
+        m = (a_ + b_) / 2 + V((.04, .03, 0))
+        og += [segment(a_, m, w, .03, taper=(.9, .8), bev=0, seg=1, up=V((0, 1, 0))), segment(m, b_, w * .8, .03, taper=(.55, .9), bev=0, seg=1, up=V((0, 1, 0)))]
+    else:
+        og.append(segment(a_, b_, w, .03, taper=(.7, 1), bev=0, seg=1, up=V((0, 1, 0))))
+make("grass_orange", merge(*og), "grass_orange", parent="head_upper")
+# plaques rose-mauve épaisses sur le crâne et la nuque
+HP = ((( .02, -.46, .99), (.62, .38, .16), -12, 4, "mane_pink"), ((-.27, -.48, .95), (.36, .30, .09), -6, 24, "mane_pink_dark"),
+      (( .34, -.40, .98), (.46, .36, .16), -14, -20, "mane_pink"), ((.06, -.14, 1.00), (.56, .36, .15), -22, 0, "mane_pink_dark"),
+      (( .40, -.10, .94), (.44, .34, .15), -26, -24, "mane_pink"), ((-.18, -.12, .97), (.40, .32, .09), -20, 16, "mane_pink"),
+      ((.02, .14, .96), (.50, .34, .09), -26, 0, "mane_pink_dark"))
+for i, (c, sz, r, z, mt) in enumerate(HP):
+    make("mane_plate%d" % i, slab(c, sz, eul(r, 0, z), bev=0, taper=(.8, .75)), mt, parent="head_upper")
+gl = []
+for a_, b_, w in (((-.40, -.52, .99), (-.54, -.50, .98), .08), ((.12, -.38, 1.02), (.30, -.38, 1.08), .10)):
+    gl.append(segment(a_, b_, w, .025, taper=(.8, 1), bev=0, seg=1))
+# longs brins épais vert-jaune qui pendent de la nuque sur l'épaule
+strands = [((.34, -.50, 1.02), (.56, -.62, .62), .11), ((.42, -.48, 1.02), (.70, -.58, .56), .12), ((.50, -.44, 1.00), (.80, -.54, .62), .11),
+           ((.26, -.52, 1.02), (.42, -.66, .74), .09), 
+           ((-.30, -.46, 1.02), (-.50, -.56, .64), .10), ((-.40, -.42, 1.00), (-.64, -.48, .58), .10)]
+for a_, b_, w in strands:
+    gl.append(segment(a_, b_, w, .035, taper=(.6, 1), bev=0, seg=1, up=V((1, 0, 0))))
+make("grass_green", merge(*gl), "green_yel", parent="head_upper")
 
 # cicatrice rose sur la mâchoire (deux entailles croisées)
-make("jaw_scar", merge(block((.012, .17, .022), (.318, -.74, .40), eul(35, 0, 0), bev=0), block((.012, .13, .022), (.318, -.76, .39), eul(-40, 0, 0), bev=0)),
-     "mouth_red", parent="jaw_lower", smooth=False)
+make("jaw_scar", merge(block((.014, .20, .020), (.324, -.68, .415), eul(42, 0, 0), bev=0), block((.014, .09, .016), (.324, -.74, .395), eul(42, 0, 0), bev=0),
+                       block((.014, .08, .014), (.324, -.61, .445), eul(42, 0, 0), bev=0)),
+     "scar_pink", parent="jaw_lower", smooth=False)
 
 # ======================================================================= parentage (matrices à jour d'abord)
 bpy.context.view_layer.update()
