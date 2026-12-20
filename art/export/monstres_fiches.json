@@ -1,0 +1,572 @@
+{
+ "cerbere_couronne": {
+  "numero": 1,
+  "id": "cerbere_couronne",
+  "noeud": "Monstre_cerbere_couronne",
+  "fichier": "monstres_fiches/cerbere_couronne.glb",
+  "triangles_avant": 11006,
+  "triangles": 2422,
+  "pieces": 8,
+  "dimensions_m": [
+   2.132,
+   2.522,
+   1.937
+  ],
+  "octets": 173096
+ },
+ "golem_duo_noir_blanc": {
+  "numero": 2,
+  "id": "golem_duo_noir_blanc",
+  "noeud": "Monstre_golem_duo_noir_blanc",
+  "fichier": "monstres_fiches/golem_duo_noir_blanc.glb",
+  "triangles_avant": 16236,
+  "triangles": 2311,
+  "pieces": 9,
+  "dimensions_m": [
+   2.427,
+   0.861,
+   1.99
+  ],
+  "octets": 162624
+ },
+ "oni_tambours": {
+  "numero": 3,
+  "id": "oni_tambours",
+  "noeud": "Monstre_oni_tambours",
+  "fichier": "monstres_fiches/oni_tambours.glb",
+  "triangles_avant": 18294,
+  "triangles": 2099,
+  "pieces": 12,
+  "dimensions_m": [
+   3.537,
+   1.948,
+   3.735
+  ],
+  "octets": 154596
+ },
+ "djinn_soleil_noir": {
+  "numero": 4,
+  "id": "djinn_soleil_noir",
+  "noeud": "Monstre_djinn_soleil_noir",
+  "fichier": "monstres_fiches/djinn_soleil_noir.glb",
+  "triangles_avant": 13554,
+  "triangles": 2150,
+  "pieces": 15,
+  "dimensions_m": [
+   2.133,
+   1.143,
+   2.328
+  ],
+  "octets": 164352
+ },
+ "cerf_celeste": {
+  "numero": 5,
+  "id": "cerf_celeste",
+  "noeud": "Monstre_cerf_celeste",
+  "fichier": "monstres_fiches/cerf_celeste.glb",
+  "triangles_avant": 3722,
+  "triangles": 2494,
+  "pieces": 15,
+  "dimensions_m": [
+   0.91,
+   1.962,
+   2.601
+  ],
+  "octets": 163660
+ },
+ "bouffon_boite": {
+  "numero": 6,
+  "id": "bouffon_boite",
+  "noeud": "Monstre_bouffon_boite",
+  "fichier": "monstres_fiches/bouffon_boite.glb",
+  "triangles_avant": 11058,
+  "triangles": 2480,
+  "pieces": 8,
+  "dimensions_m": [
+   1.488,
+   1.165,
+   2.01
+  ],
+  "octets": 166428
+ },
+ "dino_champignon": {
+  "numero": 7,
+  "id": "dino_champignon",
+  "noeud": "Monstre_dino_champignon",
+  "fichier": "monstres_fiches/dino_champignon.glb",
+  "triangles_avant": 5244,
+  "triangles": 2515,
+  "pieces": 12,
+  "dimensions_m": [
+   1.723,
+   2.844,
+   2.257
+  ],
+  "octets": 178476
+ },
+ "dragon_lune_orange": {
+  "numero": 8,
+  "id": "dragon_lune_orange",
+  "noeud": "Monstre_dragon_lune_orange",
+  "fichier": "monstres_fiches/dragon_lune_orange.glb",
+  "triangles_avant": 6498,
+  "triangles": 2503,
+  "pieces": 8,
+  "dimensions_m": [
+   2.936,
+   1.396,
+   2.593
+  ],
+  "octets": 157284
+ },
+ "mage_horloge": {
+  "numero": 9,
+  "id": "mage_horloge",
+  "noeud": "Monstre_mage_horloge",
+  "fichier": "monstres_fiches/mage_horloge.glb",
+  "triangles_avant": 12588,
+  "triangles": 2449,
+  "pieces": 7,
+  "dimensions_m": [
+   3.556,
+   1.134,
+   2.831
+  ],
+  "octets": 163140
+ },
+ "elephant_cirque": {
+  "numero": 10,
+  "id": "elephant_cirque",
+  "noeud": "Monstre_elephant_cirque",
+  "fichier": "monstres_fiches/elephant_cirque.glb",
+  "triangles_avant": 7916,
+  "triangles": 2369,
+  "pieces": 9,
+  "dimensions_m": [
+   2.747,
+   3.154,
+   2.767
+  ],
+  "octets": 145428
+ },
+ "fee_etoile_violette": {
+  "numero": 11,
+  "id": "fee_etoile_violette",
+  "noeud": "Monstre_fee_etoile_violette",
+  "fichier": "monstres_fiches/fee_etoile_violette.glb",
+  "triangles_avant": 5866,
+  "triangles": 2570,
+  "pieces": 10,
+  "dimensions_m": [
+   2.923,
+   1.225,
+   2.537
+  ],
+  "octets": 170148
+ },
+ "fleur_carnivore": {
+  "numero": 12,
+  "id": "fleur_carnivore",
+  "noeud": "Monstre_fleur_carnivore",
+  "fichier": "monstres_fiches/fleur_carnivore.glb",
+  "triangles_avant": 4788,
+  "triangles": 2492,
+  "pieces": 9,
+  "dimensions_m": [
+   2.161,
+   1.572,
+   2.443
+  ],
+  "octets": 164316
+ },
+ "baleine_harpe": {
+  "numero": 13,
+  "id": "baleine_harpe",
+  "noeud": "Monstre_baleine_harpe",
+  "fichier": "monstres_fiches/baleine_harpe.glb",
+  "triangles_avant": 8766,
+  "triangles": 2350,
+  "pieces": 12,
+  "dimensions_m": [
+   3.485,
+   3.958,
+   4.328
+  ],
+  "octets": 167752
+ },
+ "kitsune_trois_queues": {
+  "numero": 14,
+  "id": "kitsune_trois_queues",
+  "noeud": "Monstre_kitsune_trois_queues",
+  "fichier": "monstres_fiches/kitsune_trois_queues.glb",
+  "triangles_avant": 12772,
+  "triangles": 2472,
+  "pieces": 10,
+  "dimensions_m": [
+   2.632,
+   2.743,
+   2.596
+  ],
+  "octets": 188312
+ },
+ "orque_dino_magma": {
+  "numero": 15,
+  "id": "orque_dino_magma",
+  "noeud": "Monstre_orque_dino_magma",
+  "fichier": "monstres_fiches/orque_dino_magma.glb",
+  "triangles_avant": 7732,
+  "triangles": 2472,
+  "pieces": 11,
+  "dimensions_m": [
+   2.141,
+   2.877,
+   2.349
+  ],
+  "octets": 176004
+ },
+ "smilodon_rose": {
+  "numero": 16,
+  "id": "smilodon_rose",
+  "noeud": "Monstre_smilodon_rose",
+  "fichier": "monstres_fiches/smilodon_rose.glb",
+  "triangles_avant": 4064,
+  "triangles": 2494,
+  "pieces": 7,
+  "dimensions_m": [
+   1.487,
+   2.585,
+   1.76
+  ],
+  "octets": 161476
+ },
+ "chauve_souris_geode": {
+  "numero": 17,
+  "id": "chauve_souris_geode",
+  "noeud": "Monstre_chauve_souris_geode",
+  "fichier": "monstres_fiches/chauve_souris_geode.glb",
+  "triangles_avant": 7706,
+  "triangles": 2482,
+  "pieces": 10,
+  "dimensions_m": [
+   2.636,
+   2.142,
+   1.95
+  ],
+  "octets": 184368
+ },
+ "loup_cristal_violet": {
+  "numero": 18,
+  "id": "loup_cristal_violet",
+  "noeud": "Monstre_loup_cristal_violet",
+  "fichier": "monstres_fiches/loup_cristal_violet.glb",
+  "triangles_avant": 9276,
+  "triangles": 2444,
+  "pieces": 16,
+  "dimensions_m": [
+   0.986,
+   1.88,
+   2.081
+  ],
+  "octets": 193020
+ },
+ "baleine_navire_squelette": {
+  "numero": 19,
+  "id": "baleine_navire_squelette",
+  "noeud": "Monstre_baleine_navire_squelette",
+  "fichier": "monstres_fiches/baleine_navire_squelette.glb",
+  "triangles_avant": 4750,
+  "triangles": 2488,
+  "pieces": 11,
+  "dimensions_m": [
+   1.652,
+   5.401,
+   3.81
+  ],
+  "octets": 171456
+ },
+ "mante_geode_bouche": {
+  "numero": 20,
+  "id": "mante_geode_bouche",
+  "noeud": "Monstre_mante_geode_bouche",
+  "fichier": "monstres_fiches/mante_geode_bouche.glb",
+  "triangles_avant": 4622,
+  "triangles": 2484,
+  "pieces": 15,
+  "dimensions_m": [
+   2.816,
+   1.484,
+   2.363
+  ],
+  "octets": 166384
+ },
+ "rhinoceros_corne_or": {
+  "numero": 21,
+  "id": "rhinoceros_corne_or",
+  "noeud": "Monstre_rhinoceros_corne_or",
+  "fichier": "monstres_fiches/rhinoceros_corne_or.glb",
+  "triangles_avant": 6908,
+  "triangles": 2466,
+  "pieces": 12,
+  "dimensions_m": [
+   2.597,
+   4.097,
+   2.378
+  ],
+  "octets": 163104
+ },
+ "trex_rouge_flamme": {
+  "numero": 22,
+  "id": "trex_rouge_flamme",
+  "noeud": "Monstre_trex_rouge_flamme",
+  "fichier": "monstres_fiches/trex_rouge_flamme.glb",
+  "triangles_avant": 3506,
+  "triangles": 2496,
+  "pieces": 10,
+  "dimensions_m": [
+   1.448,
+   1.441,
+   1.95
+  ],
+  "octets": 163608
+ },
+ "requin_violet_planete": {
+  "numero": 23,
+  "id": "requin_violet_planete",
+  "noeud": "Monstre_requin_violet_planete",
+  "fichier": "monstres_fiches/requin_violet_planete.glb",
+  "triangles_avant": 2934,
+  "triangles": 2488,
+  "pieces": 11,
+  "dimensions_m": [
+   2.777,
+   2.923,
+   2.409
+  ],
+  "octets": 158524
+ },
+ "loup_etoile_bleu": {
+  "numero": 24,
+  "id": "loup_etoile_bleu",
+  "noeud": "Monstre_loup_etoile_bleu",
+  "fichier": "monstres_fiches/loup_etoile_bleu.glb",
+  "triangles_avant": 3018,
+  "triangles": 2493,
+  "pieces": 11,
+  "dimensions_m": [
+   1.099,
+   2.664,
+   1.993
+  ],
+  "octets": 157280
+ },
+ "baleine_navire_etoile": {
+  "numero": 25,
+  "id": "baleine_navire_etoile",
+  "noeud": "Monstre_baleine_navire_etoile",
+  "fichier": "monstres_fiches/baleine_navire_etoile.glb",
+  "triangles_avant": 3214,
+  "triangles": 2490,
+  "pieces": 15,
+  "dimensions_m": [
+   3.687,
+   4.707,
+   3.741
+  ],
+  "octets": 177392
+ },
+ "rongeur_gris_creme": {
+  "numero": 26,
+  "id": "rongeur_gris_creme",
+  "noeud": "Monstre_rongeur_gris_creme",
+  "fichier": "monstres_fiches/rongeur_gris_creme.glb",
+  "triangles_avant": 1288,
+  "triangles": 1288,
+  "pieces": 8,
+  "dimensions_m": [
+   0.602,
+   1.412,
+   0.865
+  ],
+  "octets": 93556
+ },
+ "dragon_sakura_blanc": {
+  "numero": 27,
+  "id": "dragon_sakura_blanc",
+  "noeud": "Monstre_dragon_sakura_blanc",
+  "fichier": "monstres_fiches/dragon_sakura_blanc.glb",
+  "triangles_avant": 2562,
+  "triangles": 2498,
+  "pieces": 7,
+  "dimensions_m": [
+   2.017,
+   1.604,
+   2.216
+  ],
+  "octets": 158736
+ },
+ "crocodile_violet_herbe": {
+  "numero": 28,
+  "id": "crocodile_violet_herbe",
+  "noeud": "Monstre_crocodile_violet_herbe",
+  "fichier": "monstres_fiches/crocodile_violet_herbe.glb",
+  "triangles_avant": 2074,
+  "triangles": 2074,
+  "pieces": 9,
+  "dimensions_m": [
+   1.559,
+   3.03,
+   1.057
+  ],
+  "octets": 128748
+ },
+ "dino_noir_croissants": {
+  "numero": 29,
+  "id": "dino_noir_croissants",
+  "noeud": "Monstre_dino_noir_croissants",
+  "fichier": "monstres_fiches/dino_noir_croissants.glb",
+  "triangles_avant": 3500,
+  "triangles": 2502,
+  "pieces": 8,
+  "dimensions_m": [
+   2.335,
+   2.831,
+   2.405
+  ],
+  "octets": 160280
+ },
+ "dragonnet_rouge_ailes_beige": {
+  "numero": 30,
+  "id": "dragonnet_rouge_ailes_beige",
+  "noeud": "Monstre_dragonnet_rouge_ailes_beige",
+  "fichier": "monstres_fiches/dragonnet_rouge_ailes_beige.glb",
+  "triangles_avant": 1838,
+  "triangles": 1838,
+  "pieces": 7,
+  "dimensions_m": [
+   2.218,
+   2.027,
+   1.779
+  ],
+  "octets": 118104
+ },
+ "corbeau_turquoise": {
+  "numero": 31,
+  "id": "corbeau_turquoise",
+  "noeud": "Monstre_corbeau_turquoise",
+  "fichier": "monstres_fiches/corbeau_turquoise.glb",
+  "triangles_avant": 958,
+  "triangles": 958,
+  "pieces": 13,
+  "dimensions_m": [
+   0.98,
+   1.83,
+   1.53
+  ],
+  "octets": 135924
+ },
+ "ours_polaire_lune": {
+  "numero": 32,
+  "id": "ours_polaire_lune",
+  "noeud": "Monstre_ours_polaire_lune",
+  "fichier": "monstres_fiches/ours_polaire_lune.glb",
+  "triangles_avant": 3638,
+  "triangles": 2494,
+  "pieces": 6,
+  "dimensions_m": [
+   1.677,
+   2.256,
+   1.644
+  ],
+  "octets": 152104
+ },
+ "phenix_eventails": {
+  "numero": 33,
+  "id": "phenix_eventails",
+  "noeud": "Monstre_phenix_eventails",
+  "fichier": "monstres_fiches/phenix_eventails.glb",
+  "triangles_avant": 7792,
+  "triangles": 2490,
+  "pieces": 7,
+  "dimensions_m": [
+   4.081,
+   1.133,
+   2.321
+  ],
+  "octets": 158904
+ },
+ "golem_livre_rose": {
+  "numero": 34,
+  "id": "golem_livre_rose",
+  "noeud": "Monstre_golem_livre_rose",
+  "fichier": "monstres_fiches/golem_livre_rose.glb",
+  "triangles_avant": 4034,
+  "triangles": 2494,
+  "pieces": 8,
+  "dimensions_m": [
+   1.739,
+   1.208,
+   2.445
+  ],
+  "octets": 154408
+ },
+ "taupe_geode_violette": {
+  "numero": 35,
+  "id": "taupe_geode_violette",
+  "noeud": "Monstre_taupe_geode_violette",
+  "fichier": "monstres_fiches/taupe_geode_violette.glb",
+  "triangles_avant": 1672,
+  "triangles": 1672,
+  "pieces": 10,
+  "dimensions_m": [
+   2.583,
+   2.98,
+   2.036
+  ],
+  "octets": 125604
+ },
+ "pegase_mecanique": {
+  "numero": 36,
+  "id": "pegase_mecanique",
+  "noeud": "Monstre_pegase_mecanique",
+  "fichier": "monstres_fiches/pegase_mecanique.glb",
+  "triangles_avant": 4256,
+  "triangles": 2496,
+  "pieces": 5,
+  "dimensions_m": [
+   3.028,
+   0.47,
+   1.257
+  ],
+  "octets": 148596
+ },
+ "golem_pierre_bleu": {
+  "numero": 37,
+  "id": "golem_pierre_bleu",
+  "noeud": "Monstre_golem_pierre_bleu",
+  "fichier": "monstres_fiches/golem_pierre_bleu.glb",
+  "triangles_avant": 3996,
+  "triangles": 2512,
+  "pieces": 10,
+  "dimensions_m": [
+   2.125,
+   1.685,
+   1.896
+  ],
+  "octets": 151488
+ },
+ "ptero_jaune_blanc": {
+  "numero": 38,
+  "id": "ptero_jaune_blanc",
+  "noeud": "Monstre_ptero_jaune_blanc",
+  "fichier": "monstres_fiches/ptero_jaune_blanc.glb",
+  "triangles_avant": 1586,
+  "triangles": 1586,
+  "pieces": 10,
+  "dimensions_m": [
+   3.101,
+   1.254,
+   1.753
+  ],
+  "octets": 112276
+ }
+}
