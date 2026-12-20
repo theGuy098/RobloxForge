@@ -58,7 +58,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 30 | `30_dragonnet_rouge_ailes_beige` | Dragonnet rouge ailes beige | volant | validé | proche ; ailes en losanges, poings en blocs, tête lisse |
 | 31 | `31_corbeau_turquoise` | Corbeau turquoise | bipede | validé (réserves) | pose, tête, pieds OK ; grande aile en blocs, poitrail trop géométrique |
 | 32 | `32_ours_polaire_lune` | Ours polaire croissant de lune | quadrupede | à faire |  |
-| 33 | `33_phenix_eventails` | Phénix éventails | volant | à faire |  |
+| 33 | `33_phenix_eventails` | Phénix éventails | volant | validé | proche ; motifs en anneaux au lieu de volutes, tête plus arrondie, 7800 triangles à décimer |
 | 34 | `34_golem_livre_rose` | Golem livre rose | bipede | à faire |  |
 | 35 | `35_taupe_geode_violette` | Sanglier-taupe aux oreilles géode | quadrupede | à faire |  |
 | 36 | `36_pegase_mecanique` | Pégase mécanique | volant | à faire |  |
