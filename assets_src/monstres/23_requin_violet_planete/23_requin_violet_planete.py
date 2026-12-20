@@ -32,6 +32,20 @@ for c in spec["palette"]:
         b.inputs["Emission Strength"].default_value = 1.0
     M[c["id"]] = m
 
+def mouth_gradient(mat):
+    """Dégradé rose clair (près des lèvres) vers rouge sombre (fond de gorge), selon la distance à la caméra de la capture."""
+    nt = mat.node_tree; b = nt.nodes["Principled BSDF"]
+    cd = nt.nodes.new("ShaderNodeCameraData"); mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = 5.5; mr.inputs["From Max"].default_value = 6.9
+    cr = nt.nodes.new("ShaderNodeValToRGB")
+    cr.color_ramp.elements[0].position = .0; cr.color_ramp.elements[0].color = hex_rgba("#E58AAE")
+    cr.color_ramp.elements[1].position = 1.0; cr.color_ramp.elements[1].color = hex_rgba("#701048")
+    nt.links.new(cd.outputs["View Distance"], mr.inputs["Value"]); nt.links.new(mr.outputs["Result"], cr.inputs["Fac"])
+    nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+mouth_gradient(M["mouth_dark"])
+M["gum"] = bpy.data.materials.new("mat_gum"); M["gum"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = hex_rgba("#E7799E")
+M["gum"].node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .6
+
 # ======================================================================= outils bmesh (coordonnées monde)
 def chamfer(bm, off, seg=2):
     if off > 0:
@@ -216,10 +230,10 @@ ST = [   # torse + pédoncule (fermé), de la queue vers la tête
     (1.75, 0, 1.48, .20, .28, 0),
     (1.40, 0, 1.40, .38, .46, 0),
     (1.00, 0, 1.32, .62, .64, 0),
-    (.55, 0, 1.25, .88, .82, 0),
-    (.10, 0, 1.22, 1.04, .90, 0),
-    (-.35, 0, 1.22, 1.06, .92, 0),
-    (-.60, 0, 1.22, .90, .78, 0),
+    (.55, 0, 1.30, .86, .72, 0),
+    (.10, 0, 1.36, 1.0, .72, 0),
+    (-.35, 0, 1.40, 1.0, .70, 0),
+    (-.60, 0, 1.42, .86, .62, 0),
 ]
 def st_at(y):
     for a, b in zip(ST[:-1], ST[1:]):
@@ -241,10 +255,11 @@ def edge_pt(x):
         if a[0] <= ax <= b[0]:
             t = (ax - a[0]) / (b[0] - a[0]); return Vector((x, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t))
     return Vector((x, pts[-1][1], pts[-1][2]))
-top = [(-.55, -1.45, 2.12), (.55, -1.45, 2.12), (0, -1.6, 2.02), (-.9, -.7, 2.4), (.9, -.7, 2.4), (0, -.9, 2.46),
-       (-1.0, -.1, 2.25), (1.0, -.1, 2.25), (0, 0, 2.5)]
+top = [(-.55, -1.45, 2.08), (.55, -1.45, 2.08), (0, -1.6, 1.98), (-.9, -.7, 2.28), (.9, -.7, 2.28), (0, -.9, 2.34),
+       (-1.0, -.1, 2.16), (1.0, -.1, 2.16), (0, 0, 2.4)]
 cen = hull(top + [(-.5, -1.22, 1.72), (.5, -1.22, 1.72), (0, -1.32, 1.8), (-.5, .1, 1.4), (.5, .1, 1.4)], bev=.03, seg=1)
 parts = [cen]
+parts.append(hull([(-.6, -1.2, 2.1), (.6, -1.2, 2.1), (-.85, -.5, 2.25), (.85, -.5, 2.25), (0, -.35, 2.52), (-.45, -1.0, 2.38), (.45, -1.0, 2.38), (0, -1.5, 2.14), (-.5, .05, 2.38), (.5, .05, 2.38)], bev=.03, seg=1))
 for s in (-1, 1):
     parts.append(hull([(s * 1.0, -.1, 2.25), (s * .9, -.7, 2.4), (s * .55, -1.45, 2.12), (s * .5, -1.22, 1.72), (s * .95, -1.02, 1.36),
                        (s * 1.0, .1, 1.25), (s * .5, .1, 1.4), (s * 1.02, -.6, 1.3), (s * .55, -.9, 1.75)], bev=.03, seg=1))
@@ -255,7 +270,7 @@ for a, b in zip(EDGE[:-1], EDGE[1:]):
     chain.append(segment(Vector(a) + Vector((0, 0, 0)), Vector(b), .24, .3, bev=.04, seg=1, up=Vector((0, -1, 0)), ext=(.06, .06)))
 make("lip_upper", merge(*chain), "lip_grey", parent="skull")
 # ---- mâchoire inférieure : pièce séparée, cuvette grise, plancher rouge
-JC, JRX, JRZ, JY, JAW = 1.34, .82, .72, -1.0, .30
+JC, JRX, JRZ, JY, JAW = 1.34, .82, .56, -1.0, .30
 def jarc(a, sc=1.0, dy=0.0, dz=0.0):
     t = math.radians(a)
     return (JRX * sc * math.cos(t), JY + dy - JAW * max(0, -math.sin(t)), JC + JRZ * sc * math.sin(t) + dz)
@@ -279,7 +294,7 @@ def sweep_lip(angles, wfn, yfront=-.1, nsec=5):
     return bm
 make("jaw_lower", sweep_lip(list(range(186, 375, 7)), lipw), "lip_grey", parent="head_pivot")
 # gorge : entonnoir rouge qui donne de la profondeur à la gueule
-THR = [(-.9, 0, 1.3, .8, .78, 0), (-.4, 0, 1.28, .72, .7, 0), (.1, 0, 1.26, .55, .52, 0), (.5, 0, 1.25, .3, .28, 0)]
+THR = [(-.9, 0, 1.4, .8, .52, 0), (-.4, 0, 1.38, .72, .5, 0), (.1, 0, 1.36, .55, .4, 0), (.5, 0, 1.35, .3, .25, 0)]
 tb, _ = loft(THR, 20)
 bmesh.ops.reverse_faces(tb, faces=tb.faces[:])
 make("throat", tb, "mouth_dark", parent="head_pivot")
@@ -294,53 +309,86 @@ ups, los = [], []
 for x, L in ((-.85, .16), (-.68, .24), (-.48, .3), (-.25, .26), (0, .34), (.25, .3), (.48, .3), (.68, .24), (.85, .18)):
     b = edge_pt(x) + Vector((0, .05, .02)); ups.append(tooth(b, b + Vector((0, .06, -L)), .085))
 for a, L in ((198, .16), (214, .2), (230, .26), (246, .27), (262, .29), (278, .29), (294, .27), (310, .26), (326, .22), (342, .16)):
-    b = Vector(jarc(a)) + Vector((0, .05, -.02)); los.append(tooth(b, b + Vector((0, .06, L)), .08))
+    b = Vector(jarc(a)) + Vector((0, .05, -.02)); los.append(tooth(b, b + Vector((0, .06, L)), .062))
+gu = [segment(edge_pt(x0) + Vector((0, .07, -.04)), edge_pt(x1) + Vector((0, .07, -.04)), .1, .1, bev=.02, seg=1, ext=(.03, .03)) for x0, x1 in zip(( -.95, -.5, 0, .5), (-.5, 0, .5, .95))]
+make("gum_upper", merge(*gu), "gum", parent="skull", smooth=False)
+gl = [segment(Vector(jarc(a0)) + Vector((0, .07, .0)), Vector(jarc(a1)) + Vector((0, .07, .0)), .07, .07, bev=.015, seg=1, ext=(.02, .02)) for a0, a1 in zip(range(190, 350, 20), range(210, 370, 20))]
+make("gum_lower", merge(*gl), "gum", parent="jaw_lower", smooth=False)
 make("teeth_upper", merge(*ups), "fang_cream", parent="skull", smooth=False)
 make("teeth_lower", merge(*los), "fang_cream", parent="jaw_lower", smooth=False)
 
 # ---- planète + anneau
 PC = Vector((.05, -.95, 1.18))
 make("planet", sphere((.3, .3, .3), PC, seg=14, rings=10), "planet_purple", parent="jaw_lower")
-rod = segment(PC + Vector((-.62, -.02, -.2)), PC + Vector((.62, -.02, .2)), .085, .085, taper=(.12, .12), bev=.01, seg=1, ext=(.0, .0))
+_a, _b = PC + Vector((.3, -.62, -.1)), PC + Vector((.3, .55, .1)); _u = (_b - _a).normalized(); _m = (_a + _b) / 2
+_s = Vector((0, 1, 0)).cross(_u).normalized(); _v = _u.cross(_s)
+rod = hull([_a, _b + _u * .1] + [_a.lerp(_b, f) + _s * w + _v * w * s2 for f, w in ((.1, .03), (.55, .036), (.88, .02)) for s2 in (-1, 1)] +
+           [_a.lerp(_b, f) - _s * w + _v * w * s2 for f, w in ((.1, .03), (.55, .036), (.88, .02)) for s2 in (-1, 1)])
 make("planet_ring", rod, "ring_orange", parent="planet")
 
 # ---- yeux (amandes sur la face avant-latérale de la joue) et sourcils
 def rotz_pts(pts, c, ang):
     R = eul(0, 0, ang); return [tuple(Vector(c) + R @ (Vector(p) - Vector(c))) for p in pts]
+EYE = dict(y=-.8, z=1.9, tilt=24, K=1.25)
+M["iris_brown"] = bpy.data.materials.new("mat_iris"); M["iris_brown"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = hex_rgba("#6B3A12")
+M["hilite"] = bpy.data.materials.new("mat_hilite"); _b = M["hilite"].node_tree.nodes["Principled BSDF"]
+_b.inputs["Base Color"].default_value = (1, 1, 1, 1); _b.inputs["Emission Color"].default_value = (1, 1, 1, 1); _b.inputs["Emission Strength"].default_value = 1.0
 for s in (-1, 1):
     k = "R" if s > 0 else "L"
-    hit, nrm, _, _ = BVH["skull"].ray_cast(Vector((s * .7, -4.0, 1.93)), Vector((0, 1, 0)))
-    n = Vector(nrm).normalized(); c = Vector(hit) + n * .01
-    t = Vector((0, 0, 1)).cross(n).normalized(); bb = n.cross(t).normalized()
-    K = 1.5
-    pts = [c + t * (.2 * K), c - t * (.2 * K), c + bb * (.1 * K), c - bb * (.09 * K), c + n * .045, c - n * .03]
-    make("eye_" + k, hull(pts), "eye_yellow", parent="skull", smooth=False)
-    make("pupil_" + k, sphere((.045, .045, .09), c + n * .05, seg=8, rings=5), "pupil_dark", parent="eye_" + k)
-    make("brow_" + k, hull([(s * .45, -1.3, 2.1), (s * 1.0, -1.05, 2.08), (s * 1.0, -.55, 2.1), (s * .5, -.8, 2.3),
-                             (s * .95, -1.0, 1.9), (s * .6, -1.3, 1.9)], bev=.02, seg=1), "shark_dark", parent="skull")
+    hit, nrm, _, _ = BVH["skull"].ray_cast(Vector((s * 4.0, EYE["y"], EYE["z"])), Vector((-s, 0, 0)))
+    n = Vector(nrm).normalized(); c = Vector(hit)
+    a_ = Vector((0, math.cos(math.radians(EYE["tilt"])), math.sin(math.radians(EYE["tilt"]))))
+    t = (a_ - n * a_.dot(n)).normalized(); bb = n.cross(t).normalized()
+    K = EYE["K"]
+    # cavité sombre (amande large) enfoncée, puis bourrelet facetté autour
+    KS = K * 1.35
+    sock = [c + t * (.30 * KS) + n * .0, c - t * (.30 * KS) + n * .0, c + bb * (.17 * KS) + n * .0, c - bb * (.15 * KS) + n * .0, c - n * .10 + t * .1, c - n * .10 - t * .1]
+    make("socket_" + k, hull(sock), "pupil_dark", parent="skull", smooth=False)
+    def almond(L, Wd, h, m=10, off=0.0):
+        ps = []
+        for i in range(m):
+            u = 2 * math.pi * i / m
+            ps.append(c + t * (L * math.cos(u)) + bb * (Wd * math.sin(u) * (1 - .25 * math.cos(u))) + n * (off))
+        return ps + [c + n * (off + h)]
+    make("eye_" + k, hull(almond(.27 * K, .17 * K, .07, 10, 0.03)), "eye_yellow", parent="skull", smooth=False)
+    pc = c + n * .02
+    def disc(r, h, off, m=10):
+        return [pc + t * (r * math.cos(2 * math.pi * i / m)) + bb * (r * 1.15 * math.sin(2 * math.pi * i / m)) + n * off for i in range(m)] + [pc + n * (off + h)]
+    make("iris_" + k, hull(disc(.12 * K, .035, .1)), "iris_brown", parent="eye_" + k, smooth=False)
+    make("pupil_" + k, hull(disc(.065 * K, .03, .125)), "pupil_dark", parent="eye_" + k, smooth=False)
+    make("glint_" + k, hull(disc(.022 * K, .01, .14)), "hilite", parent="eye_" + k, smooth=False)
+    # arcade sourcilière facettée qui surplombe l'œil
+    ar = [c + t * (.4 * K) + bb * (.3 * K) + n * .12, c - t * (.38 * K) + bb * (.22 * K) + n * .1,
+          c + t * (.3 * K) + bb * (.13 * K) + n * .1, c - t * (.28 * K) + bb * (.1 * K) + n * .1,
+          c + t * (.35 * K) + bb * (.3 * K) - n * .15, c - t * (.35 * K) + bb * (.25 * K) - n * .15, c + bb * (.38 * K) + n * .1]
+    make("brow_" + k, hull(ar, bev=.015, seg=1), "shark_dark", parent="skull")
 
 # ---- nageoires
 def fin(name, pts, mat, par="shark_body"):
-    make(name, hull(pts, bev=.012, seg=1), mat, parent=par)
-fin("dorsal_fin", [(-.14, -.4, 2.0), (.14, -.4, 2.0), (-.14, 1.9, 1.75), (.14, 1.9, 1.75), (-.03, 1.7, 3.2), (.03, 1.7, 3.2), (0, .6, 2.7)], "fin_pink")
+    make(name, hull(pts, bev=.012, seg=1), mat, parent=par, smooth=False)
+fin("dorsal_fin", [(-.14, -.4, 2.0), (.14, -.4, 2.0), (-.14, 1.9, 1.75), (.14, 1.9, 1.75), (-.03, 1.7, 3.2), (.03, 1.7, 3.2), (0, .6, 2.7), (.09, 1.0, 2.75), (-.02, 1.25, 3.05), (.07, 1.5, 2.3), (-.1, .9, 2.5)], "fin_pink")
 fin("dorsal_fin_small", [(-.04, 1.45, 1.74), (.04, 1.45, 1.74), (-.04, 1.75, 1.72), (.04, 1.75, 1.72), (0, 1.9, 2.1)], "fin_pink")
 fin("tail_fin_top", [(-.06, 1.6, 1.6), (.06, 1.6, 1.6), (-.06, 1.95, 1.58), (.06, 1.95, 1.58), (-.02, 2.5, 2.6), (.02, 2.5, 2.6), (0, 1.9, 1.9)], "fin_pink")
 fin("tail_fin_bottom", [(-.06, 1.65, 1.38), (.06, 1.65, 1.38), (-.06, 1.95, 1.4), (.06, 1.95, 1.4), (0, 2.35, .85), (0, 1.9, .95)], "fin_pink")
 for s, k in ((-1, "L"), (1, "R")):
-    fin("pectoral_" + k, [(s * .7, -.2, 1.0), (s * .7, .6, .85), (s * .72, .55, 1.1), (s * .7, -.15, 1.22),
-                          (s * 1.6, .95, .72), (s * 1.6, 1.25, .72), (s * 1.62, 1.1, .86), (s * 1.0, .5, .75)], "shark_mid")
-    fin("pectoral_tip_" + k, [(s * 1.4, .85, .72), (s * 1.4, 1.15, .72), (s * 1.42, 1.0, .85), (s * 1.95, 1.3, .66), (s * 1.95, 1.5, .66), (s * 1.97, 1.4, .72)], "fin_pink", par="pectoral_" + k)
-    # branchies : 3 fentes courbes dans le contour du flanc
+    PZ = .24
+    fin("pectoral_" + k, [(s * .7, -.2, 1.0 + PZ), (s * .7, .6, .85 + PZ), (s * .72, .55, 1.1 + PZ), (s * .7, -.15, 1.22 + PZ),
+                          (s * 1.6, .95, .72 + PZ), (s * 1.6, 1.25, .72 + PZ), (s * 1.62, 1.1, .86 + PZ), (s * 1.0, .5, .75 + PZ), (s * 1.2, .3, .84 + PZ)], "shark_mid")
+    fin("pectoral_tip_" + k, [(s * 1.4, .85, .72 + PZ), (s * 1.4, 1.15, .72 + PZ), (s * 1.42, 1.0, .85 + PZ), (s * 1.95, 1.3, .66 + PZ), (s * 1.95, 1.5, .66 + PZ), (s * 1.97, 1.4, .72 + PZ)], "fin_pink", par="pectoral_" + k)
+    # branchies : 3 fentes courbes effilées (croissants) dans le contour du flanc
     for i, y0 in enumerate((-.05, .33, .71)):
         parts = []
-        pts = [(y0 + .0, 1.62), (y0 + .09, 1.32), (y0 + .09, 1.02), (y0 + .0, .78)]
-        P = []
-        for (yy, zz) in pts:
+        key = [(y0 - .02, 1.74), (y0 + .07, 1.56), (y0 + .12, 1.40), (y0 + .1, 1.26), (y0 + .02, 1.10)]
+        NS = 9; P = []; W = []
+        for j in range(NS):
+            u = j / (NS - 1); f = u * (len(key) - 1); i0 = min(int(f), len(key) - 2); fr = f - i0
+            yy = key[i0][0] + (key[i0 + 1][0] - key[i0][0]) * fr; zz = key[i0][1] + (key[i0 + 1][1] - key[i0][1]) * fr
             _, _, cz_, rx_, rz_, _ = st_at(yy)
             P.append(Vector((s * (rx_ * math.sqrt(max(.05, 1 - ((zz - cz_) / rz_) ** 2)) + .02), yy, zz)))
-        for a_, b_ in zip(P[:-1], P[1:]):
-            parts.append(segment(a_, b_, .12, .09, bev=.02, seg=1, up=Vector((s, 0, 0)), ext=(.03, .03)))
-        make("gill_%s%d" % (k, i), merge(*parts), "gill_glow", parent="shark_body", smooth=False)
+            W.append(.03 + .15 * math.sin(math.pi * u) ** .8)
+        for j, (a_, b_) in enumerate(zip(P[:-1], P[1:])):
+            parts.append(segment(a_, b_, (W[j] + W[j + 1]) / 2, .08, bev=.01, seg=1, up=Vector((s, 0, 0)), ext=(.012, .012)))
+        make("gill_%s%d" % (k, i), merge(*parts), "gill_glow", parent="shark_body", smooth=True)
 
 # ======================================================================= parentage
 bpy.context.view_layer.update()

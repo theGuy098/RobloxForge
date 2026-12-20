@@ -48,7 +48,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 | 20 | `20_mante_geode_bouche` | Mante turquoise à pot de gemmes | bipede | validé | très proche de la capture ; écarts : casque plus lisse, gemmes sans dégradé, dessous du pot, ~4 400 triangles |
 | 21 | `21_rhinoceros_corne_or` | Rhinocéros corne d'or | quadrupede | validé (réserves) | après finition : pattes avant en piliers obliques, tête, corne, anneaux OK ; aplats trop propres, pattes arrière simplifiées, bord droit +25 px, ~6900 triangles |
 | 22 | `22_trex_rouge_flamme` | T-Rex rouge flamme | quadrupede | validé (réserves) | après finition : dressé de face comme la capture, mâchoire, griffes, queue, halo OK ; cuisses en sphères régulières, crâne trop lisse, œil trop plat, vues 360 ° non propres |
-| 23 | `23_requin_violet_planete` | Requin violet à planète | volant | validé (réserves) | après finition : pose de tête 3/4, lèvre, dents, planète, dorsal OK ; yeux mal placés, tête massive, gueule rouge unie, branchies en barres |
+| 23 | `23_requin_violet_planete` | Requin violet à planète | volant | validé (réserves fortes) | reprise : œil amande, gencives, branchies en croissants, anneau ; pose de la tête toujours trop de face, gueule en anneau fermé, bloc sombre au museau |
 | 24 | `24_loup_etoile_bleu` | Loup étoile bleu | quadrupede | validé | pose et silhouette OK ; tête un peu lisse, pieds en blocs |
 | 25 | `25_baleine_navire_etoile` | Baleine-navire étoilée | volant | validé | proche ; tête plus bombée, pont plus aéré, étoiles en volumes |
 | 26 | `26_rongeur_gris_creme` | Rongeur gris-crème | quadrupede | validé | proche ; dos en bosses, queue plus petite, moustaches droites |
@@ -83,7 +83,7 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
 
 Demande de l'utilisateur : retravailler d'abord les modèles validés avec le plus de réserves. Une passe = lire `reference.jpg` et `_compare.png`, corriger les écarts listés dans la colonne notes, ne garder que ce qui rapproche de la capture, relancer les 4 vues, relire, puis commiter. Après chaque passe : mettre à jour la ligne du monstre (notes) et la case ci-dessous.
 
-- **Fenêtre 1 (21:20 → 02:20 UTC)** : [x] 28 crocodile (tête en boîte) · [ ] 37 golem pierre (tête, poings, vues de côté) · [ ] 23 requin (yeux, tête massive)
+- **Fenêtre 1 (21:20 → 02:20 UTC)** : [x] 28 crocodile (tête en boîte) · [ ] 37 golem pierre (tête, poings, vues de côté) · [x] 23 requin (yeux, tête massive)
 - **Fenêtre 2 (02:20 → 07:20 UTC)** : [ ] 38 ptéro (tête, crête, aile) · [ ] 35 taupe (géodes, museau) · [ ] 34 golem livre (détails)
 - **Fenêtre 3 (07:20 → 12:20 UTC)** : [ ] 27 dragon sakura (torse, bras, pétales) · [ ] 22 T-rex (cuisses, crâne, œil) · [ ] 18 loup (torse, tête 3/4)
 - **Si du temps reste** : 21 rhinocéros, 31 corbeau, 17 chauve-souris, 15 orque, 02 golem noir/blanc.
