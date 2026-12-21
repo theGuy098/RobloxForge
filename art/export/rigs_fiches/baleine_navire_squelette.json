@@ -1,0 +1,152 @@
+{
+ "numero": 19,
+ "id": "baleine_navire_squelette",
+ "morphotype": "Flottant",
+ "hauteur": 3.81,
+ "cap_deg": -0.5,
+ "triangles": 2988,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   -0.243,
+   1.982
+  ],
+  "Tete": [
+   0.0,
+   -1.87,
+   1.183
+  ],
+  "BrasG": [
+   0.419,
+   -0.243,
+   1.982
+  ],
+  "BrasD": [
+   -0.419,
+   -0.243,
+   1.982
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "bodyslate": [
+    0.001,
+    0.376,
+    2.295
+   ],
+   "bonewhite": [
+    0.499,
+    -0.209,
+    1.603
+   ],
+   "glowturq": [
+    0.474,
+    -0.021,
+    1.639
+   ],
+   "bellygrey": [
+    0.804,
+    -0.171,
+    0.747
+   ],
+   "wood": [
+    0.001,
+    -0.51,
+    2.272
+   ],
+   "woodlight": [
+    0.011,
+    -0.431,
+    2.477
+   ],
+   "wooddark": [
+    -0.006,
+    -0.75,
+    2.422
+   ],
+   "sailred": [
+    0.116,
+    -1.506,
+    2.906
+   ],
+   "emblemwhite": [
+    0.175,
+    -1.337,
+    3.053
+   ]
+  },
+  "Tete": {
+   "bonewhite": [
+    -0.003,
+    -1.959,
+    1.826
+   ],
+   "bodydark": [
+    0.13,
+    -1.87,
+    1.093
+   ],
+   "glowturq": [
+    0.267,
+    -1.811,
+    1.409
+   ],
+   "toothwhite": [
+    -0.014,
+    -2.102,
+    1.268
+   ],
+   "bodyslate": [
+    -0.009,
+    -1.131,
+    0.471
+   ],
+   "wooddark": [
+    -0.012,
+    -1.723,
+    2.395
+   ]
+  }
+ },
+ "affectation": {
+  "body_core": "Corps",
+  "skull": "Tete",
+  "jaw_low": "Tete",
+  "mouth_dark": "Tete",
+  "mouth_glow": "Tete",
+  "teeth_up": "Tete",
+  "teeth_low": "Tete",
+  "fin_chin": "Tete",
+  "rib_1": "Corps",
+  "rib_2": "Corps",
+  "rib_3": "Corps",
+  "glow_1": "Corps",
+  "glow_2": "Corps",
+  "glow_3": "Corps",
+  "flipper": "Corps",
+  "fluke": "Corps",
+  "ship_hull": "Corps",
+  "ship_deck": "Corps",
+  "ship_rails": "Corps",
+  "ship_planks": "Corps",
+  "ship_stern": "Corps",
+  "ship_stern_deck": "Corps",
+  "ship_planks2": "Corps",
+  "ship_cabin": "Corps",
+  "ship_bowsprit": "Tete",
+  "mast": "Corps",
+  "finial": "Corps",
+  "yard": "Corps",
+  "sail": "Corps",
+  "sail_emblem": "Corps",
+  "eye_socket": "Tete",
+  "eye": "Tete",
+  "eye_far": "Tete",
+  "eye_brow": "Tete"
+ }
+}

@@ -15,3 +15,4 @@ tools/luau/globalTypes.d.luau
 
 # Sauvegardes locales avant refonte
 backups/
+tools/monstres/lua/dump_params.luau

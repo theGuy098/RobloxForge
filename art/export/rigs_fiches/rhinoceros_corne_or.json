@@ -1,0 +1,271 @@
+{
+ "numero": 21,
+ "id": "rhinoceros_corne_or",
+ "morphotype": "Quadrupede",
+ "hauteur": 2.556,
+ "cap_deg": 18.4,
+ "triangles": 2964,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bassin": [
+   0.0,
+   0.36,
+   1.063
+  ],
+  "Poitrine": [
+   0.0,
+   -0.667,
+   1.063
+  ],
+  "Colonne": [
+   0.0,
+   -0.154,
+   1.527
+  ],
+  "Cou": [
+   0.0,
+   -1.134,
+   1.319
+  ],
+  "Tete": [
+   0.0,
+   0.362,
+   1.309
+  ],
+  "Machoire": [
+   0.0,
+   0.362,
+   1.309
+  ],
+  "Queue1": [
+   0.0,
+   1.301,
+   1.19
+  ],
+  "Queue2": [
+   0.101,
+   1.539,
+   1.365
+  ],
+  "EpauleAvG": [
+   0.339,
+   -0.162,
+   1.728
+  ],
+  "CoudeAvG": [
+   0.339,
+   -0.162,
+   1.441
+  ],
+  "PatteAvG": [
+   0.339,
+   -0.162,
+   1.227
+  ],
+  "EpauleAvD": [
+   -0.756,
+   -0.667,
+   1.01
+  ],
+  "CoudeAvD": [
+   -0.756,
+   -0.667,
+   0.553
+  ],
+  "PatteAvD": [
+   -0.756,
+   -0.667,
+   0.213
+  ],
+  "HancheArG": [
+   0.378,
+   0.068,
+   1.799
+  ],
+  "GenouArG": [
+   0.378,
+   0.068,
+   1.478
+  ],
+  "PatteArG": [
+   0.378,
+   0.068,
+   1.24
+  ],
+  "HancheArD": [
+   -0.148,
+   0.442,
+   1.792
+  ],
+  "GenouArD": [
+   -0.148,
+   0.442,
+   1.411
+  ],
+  "PatteArD": [
+   -0.148,
+   0.442,
+   1.127
+  ]
+ },
+ "parties": {
+  "Bassin": {
+   "hidered": [
+    0.09,
+    0.533,
+    1.364
+   ],
+   "hideorange": [
+    0.476,
+    0.285,
+    0.497
+   ]
+  },
+  "HancheArD": {
+   "hidelight": [
+    -0.16,
+    0.122,
+    1.944
+   ],
+   "hideorange": [
+    -0.12,
+    0.517,
+    1.461
+   ]
+  },
+  "HancheArG": {
+   "hidelight": [
+    0.444,
+    0.084,
+    1.632
+   ]
+  },
+  "EpauleAvG": {
+   "hidelight": [
+    0.212,
+    -0.196,
+    1.416
+   ],
+   "spiralred": [
+    0.681,
+    -0.159,
+    1.476
+   ]
+  },
+  "Tete": {
+   "hidered": [
+    -1.028,
+    0.303,
+    2.068
+   ],
+   "hideorange": [
+    -0.183,
+    -1.006,
+    1.374
+   ],
+   "facecream": [
+    -0.034,
+    -1.31,
+    0.984
+   ],
+   "nostrildark": [
+    0.293,
+    -1.622,
+    1.106
+   ],
+   "eyegreen": [
+    0.397,
+    -1.174,
+    1.271
+   ],
+   "earpink": [
+    -0.172,
+    -1.082,
+    1.491
+   ],
+   "gold": [
+    -0.14,
+    -1.374,
+    1.854
+   ],
+   "ringcream": [
+    -0.235,
+    -1.285,
+    1.952
+   ]
+  },
+  "Queue1": {
+   "hidered": [
+    0.068,
+    1.563,
+    1.401
+   ]
+  },
+  "Poitrine": {
+   "hideorange": [
+    0.196,
+    -0.697,
+    0.602
+   ],
+   "hoofgrey": [
+    0.391,
+    -0.776,
+    0.391
+   ]
+  },
+  "Cou": {
+   "hoofgrey": [
+    0.615,
+    -1.9,
+    0.457
+   ],
+   "hideorange": [
+    -0.497,
+    -1.636,
+    0.728
+   ],
+   "ballred": [
+    -0.669,
+    -1.525,
+    2.341
+   ]
+  }
+ },
+ "affectation": {
+  "body_core": "Bassin",
+  "shoulder_plate_a": "HancheArD",
+  "shoulder_plate_b": "HancheArG",
+  "shoulder_plate_d": "EpauleAvG",
+  "shoulder_plate_c": "HancheArG",
+  "shoulder_mass": "HancheArD",
+  "crest": "Tete",
+  "tail": "Queue1",
+  "shoulder_spiral": "EpauleAvG",
+  "fleg_r": "Poitrine",
+  "fleg_r_hooves": "Cou",
+  "fleg_l": "Cou",
+  "fleg_l_hooves": "Cou",
+  "rleg_r": "Bassin",
+  "rleg_r_hooves": "Poitrine",
+  "rleg_l": "Poitrine",
+  "rleg_l_hooves": "Poitrine",
+  "head_skull": "Tete",
+  "snout": "Tete",
+  "chest_under": "Poitrine",
+  "nostril_l": "Tete",
+  "nostril_r": "Tete",
+  "brow_r": "Tete",
+  "brow_l": "Tete",
+  "eye_r": "Tete",
+  "ear_r": "Tete",
+  "ear_l": "Tete",
+  "horn": "Tete",
+  "horn_ring_1": "Tete",
+  "horn_ring_2": "Tete",
+  "ring_ball": "Cou"
+ }
+}

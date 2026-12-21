@@ -1,0 +1,259 @@
+{
+ "numero": 4,
+ "id": "djinn_soleil_noir",
+ "morphotype": "Flottant",
+ "hauteur": 2.285,
+ "cap_deg": -164.6,
+ "triangles": 2668,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   -0.078,
+   1.068
+  ],
+  "Tete": [
+   0.0,
+   -0.282,
+   1.599
+  ],
+  "BrasG": [
+   0.095,
+   -0.078,
+   1.068
+  ],
+  "BrasD": [
+   0.0,
+   -0.078,
+   1.068
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "purple": [
+    -0.01,
+    -0.05,
+    0.843
+   ],
+   "creamsash": [
+    -0.071,
+    0.052,
+    1.338
+   ],
+   "gold": [
+    -0.082,
+    0.08,
+    1.018
+   ],
+   "gemcyan": [
+    -0.063,
+    0.184,
+    0.58
+   ],
+   "purpledark": [
+    0.08,
+    -0.141,
+    0.537
+   ],
+   "cream": [
+    -0.052,
+    -0.613,
+    1.423
+   ],
+   "winggold": [
+    -0.113,
+    -0.581,
+    1.623
+   ]
+  },
+  "BrasG": {
+   "purple": [
+    0.401,
+    -0.151,
+    1.342
+   ],
+   "goldorange": [
+    0.435,
+    -0.09,
+    1.807
+   ],
+   "gold": [
+    0.343,
+    0.002,
+    1.367
+   ],
+   "cream": [
+    0.527,
+    0.163,
+    0.873
+   ],
+   "palmglow": [
+    0.334,
+    0.215,
+    0.915
+   ],
+   "palmcore": [
+    0.237,
+    0.239,
+    0.931
+   ],
+   "handdark": [
+    0.457,
+    0.243,
+    0.77
+   ],
+   "handmauve": [
+    0.446,
+    0.34,
+    0.861
+   ]
+  },
+  "BrasD": {
+   "purple": [
+    -0.417,
+    -0.396,
+    1.422
+   ],
+   "goldorange": [
+    -0.517,
+    -0.356,
+    1.816
+   ],
+   "gold": [
+    -0.563,
+    -0.298,
+    1.213
+   ],
+   "cream": [
+    -0.414,
+    -0.118,
+    0.98
+   ],
+   "cuffred": [
+    -0.567,
+    -0.261,
+    0.891
+   ],
+   "handdark": [
+    -0.468,
+    -0.121,
+    0.872
+   ],
+   "handmauve": [
+    -0.329,
+    0.068,
+    0.983
+   ]
+  },
+  "Tete": {
+   "purpledark": [
+    0.064,
+    -0.226,
+    1.585
+   ],
+   "stargold": [
+    0.038,
+    -0.178,
+    1.586
+   ],
+   "blackdisc": [
+    0.026,
+    -0.147,
+    1.59
+   ],
+   "purple": [
+    0.059,
+    -0.324,
+    1.638
+   ],
+   "goldorange": [
+    0.017,
+    -0.244,
+    1.795
+   ]
+  }
+ },
+ "affectation": {
+  "torso": "Corps",
+  "chest_plate_1": "Corps",
+  "chest_plate_2": "Corps",
+  "shoulder_L": "BrasG",
+  "shoulder_R": "BrasD",
+  "chest_sash_L": "Corps",
+  "chest_sash_R": "Corps",
+  "sash_line_L": "Corps",
+  "sash_line_R": "Corps",
+  "sash_clasp": "Corps",
+  "chest_gem": "Corps",
+  "v_gold_1": "Corps",
+  "v_gold_2": "Corps",
+  "v_gold_spine": "Corps",
+  "belt_gold": "Corps",
+  "hip": "Corps",
+  "hip_plate": "Corps",
+  "tail_seg1": "Corps",
+  "tail_seg2": "Corps",
+  "tail_tip_gem": "Corps",
+  "head_core": "Tete",
+  "head_ring": "Tete",
+  "head_disc": "Tete",
+  "star_top": "Tete",
+  "star_side_L": "Tete",
+  "star_side_R": "Tete",
+  "star_diag_R": "Tete",
+  "star_diag_L": "Tete",
+  "star_bottom": "Tete",
+  "horn_head_L": "Tete",
+  "horn_head_R": "Tete",
+  "horn_tip_L": "Tete",
+  "horn_tip_R": "Tete",
+  "arm_up_L": "BrasG",
+  "arm_up_R": "BrasD",
+  "arm_up_line_L": "BrasG",
+  "arm_up_line_L2": "BrasG",
+  "arm_up_diamond_L": "BrasG",
+  "arm_up_line_R": "BrasD",
+  "arm_up_line_R2": "BrasD",
+  "arm_up_diamond_R": "BrasD",
+  "wing_R": "Corps",
+  "wing_L": "Corps",
+  "wing_line_R": "Corps",
+  "wing_line_R2": "Corps",
+  "wing_mark_R0": "Corps",
+  "wing_mark_R1": "Corps",
+  "wing_mark_R2": "Corps",
+  "wing_mark_R3": "Corps",
+  "wing_mark_R4": "Corps",
+  "wing_mark_R5": "Corps",
+  "wing_line_L0": "Corps",
+  "wing_line_L1": "Corps",
+  "wing_line_L2": "Corps",
+  "wing_line_L3": "Corps",
+  "wing_line_L4": "Corps",
+  "wing_mark_L0": "Corps",
+  "wing_mark_L1": "Corps",
+  "wing_mark_L2": "Corps",
+  "arm_low_R": "BrasD",
+  "arm_low_band_R": "BrasD",
+  "gauntlet_R": "BrasD",
+  "arm_low_cuff_R": "BrasD",
+  "arm_low_cuff_rim_R": "BrasD",
+  "wrist_R": "BrasD",
+  "hand_low_R": "BrasD",
+  "finger_low_R": "BrasD",
+  "finger_rings_R": "BrasD",
+  "arm_low_L": "BrasG",
+  "arm_low_band_L": "BrasG",
+  "gauntlet_L": "BrasG",
+  "arm_low_cuff_L": "BrasG",
+  "palm_glow_L": "BrasG",
+  "palm_glow_core_L": "BrasG",
+  "hand_low_L": "BrasG",
+  "finger_low_L": "BrasG",
+  "finger_rings_L": "BrasG"
+ }
+}

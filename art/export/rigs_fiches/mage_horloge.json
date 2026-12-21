@@ -1,0 +1,182 @@
+{
+ "numero": 9,
+ "id": "mage_horloge",
+ "morphotype": "Flottant",
+ "hauteur": 2.831,
+ "cap_deg": -7.7,
+ "triangles": 2958,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   -0.046,
+   1.262
+  ],
+  "Tete": [
+   0.0,
+   -0.297,
+   1.652
+  ],
+  "BrasG": [
+   0.552,
+   -0.046,
+   1.262
+  ],
+  "BrasD": [
+   -0.598,
+   -0.046,
+   1.262
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "furdark": [
+    -0.011,
+    -0.069,
+    0.901
+   ],
+   "glowcyan": [
+    -0.03,
+    -0.396,
+    0.955
+   ],
+   "gold": [
+    0.032,
+    -0.453,
+    0.735
+   ],
+   "gemcyan": [
+    -0.069,
+    -0.631,
+    0.385
+   ],
+   "bladecream": [
+    0.003,
+    -0.203,
+    0.971
+   ]
+  },
+  "Tete": {
+   "gold": [
+    0.065,
+    -0.101,
+    1.968
+   ],
+   "furdark": [
+    -0.012,
+    -0.298,
+    1.823
+   ],
+   "glowcyan": [
+    0.038,
+    -0.226,
+    2.023
+   ],
+   "gemcyan": [
+    0.003,
+    -0.557,
+    1.789
+   ],
+   "creamface": [
+    -0.015,
+    -0.246,
+    1.764
+   ],
+   "furmid": [
+    -0.018,
+    0.052,
+    2.015
+   ]
+  },
+  "BrasD": {
+   "furdark": [
+    -0.832,
+    -0.045,
+    1.58
+   ],
+   "gold": [
+    -0.854,
+    -0.229,
+    1.43
+   ],
+   "gemcyan": [
+    -0.855,
+    -0.27,
+    1.426
+   ]
+  },
+  "BrasG": {
+   "furdark": [
+    0.799,
+    -0.101,
+    1.607
+   ],
+   "gold": [
+    0.866,
+    -0.243,
+    1.311
+   ],
+   "glowcyan": [
+    0.865,
+    -0.243,
+    1.309
+   ]
+  }
+ },
+ "affectation": {
+  "robe_core": "Corps",
+  "robe_fold_low": "Corps",
+  "robe_tip": "Corps",
+  "robe_line": "Corps",
+  "robe_tip_gem_rim": "Corps",
+  "robe_tip_gem": "Corps",
+  "robe_trim.R": "Corps",
+  "robe_trim.L": "Corps",
+  "torso": "Corps",
+  "robe_fold.R": "Corps",
+  "collar_gold.R": "Tete",
+  "robe_fold.L": "Corps",
+  "collar_gold.L": "Tete",
+  "head": "Tete",
+  "eye_outline": "Tete",
+  "eye_glow": "Tete",
+  "eye_pupil": "Tete",
+  "eye_arrow": "Tete",
+  "eye_brow": "Tete",
+  "neck": "Tete",
+  "hood_tip": "Tete",
+  "hood_spike": "Tete",
+  "halo_outer": "Tete",
+  "halo_inner": "Tete",
+  "halo_spike_top": "Tete",
+  "halo_spike_side.R": "Tete",
+  "halo_spike_side.L": "Tete",
+  "clock_rim.R": "Tete",
+  "clock_face.R": "Tete",
+  "clock_tick.R": "Tete",
+  "clock_minute.R": "Tete",
+  "clock_rim.L": "Tete",
+  "clock_face.L": "Tete",
+  "clock_tick.L": "Tete",
+  "clock_minute.L": "Tete",
+  "shoulder_pad.R": "BrasD",
+  "pad_upper.R": "Tete",
+  "shoulder_pad.L": "BrasG",
+  "pad_upper.L": "Tete",
+  "pad_trim.L": "Tete",
+  "arm_upper.R": "BrasD",
+  "arm_band.R": "BrasD",
+  "hand_disc.R": "BrasD",
+  "hand_gem.R": "BrasD",
+  "blade.R": "Corps",
+  "arm_upper.L": "BrasG",
+  "arm_band.L": "BrasG",
+  "wrist_glow.L": "BrasG",
+  "arm_band2.L": "BrasG",
+  "blade.L": "Corps"
+ }
+}

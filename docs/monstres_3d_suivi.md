@@ -79,6 +79,10 @@ Statuts : `à faire`, `en cours`, `à valider`, `à retravailler`, `validé`.
   3. compétences et animations par espèce (style de M1, allure, deux attaques) ;
   4. remplacement des modèles des monstres déjà présents par ceux des fiches quand ils existent.
 
+## Rigs et animations (2026-12-21)
+
+Voir `docs/rigs_fiches.md` : rigs des 38 monstres (`rigs_fiches.lua`, `art/export/rigs_fiches/`), module `Bipede.lua`, outils `tools/monstres/`.
+
 ## File de reprise des modèles à réserves (3 fenêtres de 5 h, agents Sonnet, 3 en parallèle)
 
 Demande de l'utilisateur : retravailler d'abord les modèles validés avec le plus de réserves. Une passe = lire `reference.jpg` et `_compare.png`, corriger les écarts listés dans la colonne notes, ne garder que ce qui rapproche de la capture, relancer les 4 vues, relire, puis commiter. Après chaque passe : mettre à jour la ligne du monstre (notes) et la case ci-dessous.

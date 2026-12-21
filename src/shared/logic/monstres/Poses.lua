@@ -5,6 +5,7 @@
 local Performance = require("../../data/monstres/performance")
 local Types = require("../../data/monstres/types")
 local Amorphe = require("./poses/Amorphe")
+local Bipede = require("./poses/Bipede")
 local Flottant = require("./poses/Flottant")
 local Generique = require("./poses/Generique")
 local Quadrupede = require("./poses/Quadrupede")
@@ -58,6 +59,9 @@ local ANIMATIONS: { [string]: boolean } = {
 
 local modules: { [string]: any } = {
 	Quadrupede = Quadrupede,
+	Bipede = Bipede,
+	BipedeBestial = Bipede,
+	Massif = Bipede,
 	Amorphe = Amorphe,
 	Flottant = Flottant,
 	Volant = Volant,
@@ -74,7 +78,7 @@ function Poses.params(morphotype: string, animParams: AnimParams?, phase: number
 	local posture = if animParams then animParams.posture else 0
 	return {
 		amplitude = if animParams then animParams.amplitude else 1,
-		posture = if module == Generique or module == Volant then posture + 1 else posture,
+		posture = if module == Generique or module == Volant or module == Bipede then posture + 1 else posture,
 		phase = phase,
 		style = if animParams then animParams.style else nil,
 		allure = if animParams then animParams.allure else nil,

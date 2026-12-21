@@ -1,0 +1,228 @@
+{
+ "numero": 3,
+ "id": "oni_tambours",
+ "morphotype": "Flottant",
+ "hauteur": 3.735,
+ "cap_deg": -4.9,
+ "triangles": 2597,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   0.137,
+   1.799
+  ],
+  "Tete": [
+   0.0,
+   0.103,
+   2.699
+  ],
+  "BrasG": [
+   0.755,
+   0.137,
+   1.799
+  ],
+  "BrasD": [
+   0.0,
+   0.137,
+   1.799
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "redbody": [
+    0.011,
+    0.013,
+    1.829
+   ],
+   "gold": [
+    -0.056,
+    -0.301,
+    1.358
+   ],
+   "halodark": [
+    -0.035,
+    -0.419,
+    1.271
+   ],
+   "tomoeyellow": [
+    -0.039,
+    -0.448,
+    1.27
+   ],
+   "teal": [
+    -0.006,
+    0.124,
+    1.074
+   ],
+   "violet": [
+    -0.015,
+    0.108,
+    0.612
+   ],
+   "whitehorn": [
+    0.022,
+    -0.597,
+    2.162
+   ]
+  },
+  "BrasD": {
+   "redbody": [
+    -0.86,
+    -0.136,
+    1.55
+   ],
+   "gold": [
+    -1.393,
+    -0.261,
+    1.564
+   ],
+   "blackband": [
+    -1.216,
+    -0.271,
+    1.487
+   ],
+   "whitehorn": [
+    -1.53,
+    -0.615,
+    1.327
+   ]
+  },
+  "BrasG": {
+   "gold": [
+    1.541,
+    -0.179,
+    1.568
+   ],
+   "redbody": [
+    1.288,
+    -0.188,
+    1.353
+   ],
+   "blackband": [
+    1.398,
+    -0.103,
+    1.47
+   ],
+   "whitehorn": [
+    0.936,
+    -0.634,
+    0.862
+   ]
+  },
+  "Tete": {
+   "redbody": [
+    0.086,
+    0.341,
+    2.8
+   ],
+   "whitehorn": [
+    0.08,
+    -0.409,
+    2.517
+   ],
+   "reddark": [
+    0.016,
+    -0.62,
+    2.553
+   ],
+   "tomoeyellow": [
+    0.057,
+    0.553,
+    2.967
+   ],
+   "eyedark": [
+    0.007,
+    -0.653,
+    2.448
+   ],
+   "mouthred": [
+    -0.019,
+    -0.682,
+    2.284
+   ],
+   "rodbrown": [
+    0.02,
+    0.614,
+    2.705
+   ],
+   "gold": [
+    0.053,
+    0.629,
+    2.993
+   ],
+   "halodark": [
+    0.13,
+    0.617,
+    2.977
+   ]
+  }
+ },
+ "affectation": {
+  "torso_core": "Corps",
+  "shoulders": "BrasD",
+  "belt": "Corps",
+  "belt_medal": "Corps",
+  "belt_gem": "Corps",
+  "belt_tomoe": "Corps",
+  "loin_skirt_frame": "Corps",
+  "loin_skirt": "Corps",
+  "skirt_flap": "Corps",
+  "skirt_flap_trim": "Corps",
+  "tail_float": "Corps",
+  "sash": "Corps",
+  "shoulder_key_r": "BrasD",
+  "shoulder_key_l": "BrasG",
+  "upper_arm_r": "BrasD",
+  "elbow_r": "BrasD",
+  "armband_r": "BrasD",
+  "armband_gold_r": "BrasD",
+  "armband_swirl_r": "BrasD",
+  "fist_r": "BrasD",
+  "fingers_r": "BrasD",
+  "claws_r": "BrasD",
+  "upper_arm_l": "BrasG",
+  "elbow_l": "BrasG",
+  "armband_l": "BrasG",
+  "armband_gold_l": "BrasG",
+  "armband_swirl_l": "BrasG",
+  "fist_l": "BrasG",
+  "fingers_l": "BrasG",
+  "claws_l": "BrasG",
+  "head": "Tete",
+  "brow": "Tete",
+  "face_v": "Tete",
+  "eye_r": "Tete",
+  "eye_slit_r": "Tete",
+  "cheek_r": "Tete",
+  "eye_l": "Tete",
+  "eye_slit_l": "Tete",
+  "cheek_l": "Tete",
+  "mouth": "Tete",
+  "mouth_in": "Tete",
+  "fangs": "Tete",
+  "whiskers": "Tete",
+  "beard": "Corps",
+  "horn_r": "Tete",
+  "horn_l": "Tete",
+  "mane": "Tete",
+  "halo_ring": "Tete",
+  "halo_collars": "Tete",
+  "halo_drum_top": "Tete",
+  "halo_disc_top": "Tete",
+  "halo_inner_top": "Tete",
+  "halo_tomoe_top": "Tete",
+  "halo_drum_l": "Tete",
+  "halo_disc_l": "Tete",
+  "halo_inner_l": "Tete",
+  "halo_tomoe_l": "Tete",
+  "halo_drum_r": "Tete",
+  "halo_disc_r": "Tete",
+  "halo_inner_r": "Tete",
+  "halo_tomoe_r": "Tete"
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "numero": 37,
+ "id": "golem_pierre_bleu",
+ "morphotype": "Massif",
+ "hauteur": 1.658,
+ "cap_deg": 28.0,
+ "triangles": 3007,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bassin": [
+   0.0,
+   0.076,
+   0.297
+  ],
+  "Poitrine": [
+   0.0,
+   0.076,
+   0.459
+  ],
+  "Tete": [
+   0.0,
+   0.062,
+   0.801
+  ],
+  "EpauleG": [
+   0.441,
+   -0.013,
+   0.764
+  ],
+  "CoudeG": [
+   0.441,
+   -0.013,
+   0.436
+  ],
+  "PoingG": [
+   0.441,
+   -0.013,
+   0.176
+  ],
+  "HancheG": [
+   0.423,
+   -0.257,
+   0.234
+  ],
+  "GenouG": [
+   0.423,
+   -0.257,
+   0.128
+  ],
+  "PiedG": [
+   0.423,
+   -0.257,
+   0.028
+  ],
+  "EpauleD": [
+   -0.671,
+   -0.439,
+   0.795
+  ],
+  "CoudeD": [
+   -0.671,
+   -0.439,
+   0.565
+  ],
+  "PoingD": [
+   -0.671,
+   -0.439,
+   0.384
+  ],
+  "HancheD": [
+   -0.182,
+   -0.26,
+   0.459
+  ],
+  "GenouD": [
+   -0.182,
+   -0.26,
+   0.252
+  ],
+  "PiedD": [
+   -0.182,
+   -0.26,
+   0.055
+  ]
+ },
+ "parties": {
+  "Poitrine": {
+   "stonecream": [
+    -0.011,
+    -0.057,
+    0.527
+   ],
+   "slabshadedk": [
+    -0.7,
+    0.008,
+    1.115
+   ]
+  },
+  "Bassin": {
+   "legdark": [
+    0.033,
+    0.136,
+    0.286
+   ],
+   "slabbasebeige": [
+    -0.985,
+    -0.25,
+    0.287
+   ]
+  },
+  "Tete": {
+   "socketred": [
+    -0.085,
+    0.05,
+    0.981
+   ],
+   "stonecream": [
+    -0.053,
+    -0.173,
+    1.088
+   ],
+   "eyeyellow": [
+    0.027,
+    -0.348,
+    1.029
+   ],
+   "slabshadedk": [
+    -1.1,
+    -0.098,
+    1.138
+   ],
+   "slabshade": [
+    -1.012,
+    -0.43,
+    1.131
+   ],
+   "armorblue": [
+    -1.061,
+    -0.582,
+    1.126
+   ]
+  },
+  "EpauleD": {
+   "armorblue": [
+    -0.388,
+    -0.263,
+    0.866
+   ],
+   "fistdark": [
+    -0.449,
+    -0.252,
+    0.524
+   ]
+  },
+  "EpauleG": {
+   "armorblue": [
+    0.378,
+    0.034,
+    0.857
+   ],
+   "fistdark": [
+    0.534,
+    0.102,
+    0.529
+   ]
+  },
+  "CoudeG": {
+   "stonecream": [
+    0.562,
+    -0.092,
+    0.415
+   ]
+  },
+  "CoudeD": {
+   "stonecream": [
+    -0.541,
+    -0.508,
+    0.516
+   ]
+  },
+  "PoingG": {
+   "fistbody": [
+    0.512,
+    -0.159,
+    0.254
+   ],
+   "fistdark": [
+    0.561,
+    -0.364,
+    0.342
+   ],
+   "stonecream": [
+    0.31,
+    -0.35,
+    0.236
+   ]
+  },
+  "PoingD": {
+   "fistbody": [
+    -0.817,
+    -0.639,
+    0.533
+   ],
+   "fistdark": [
+    -0.75,
+    -0.801,
+    0.537
+   ],
+   "goldhandle": [
+    -0.818,
+    -0.744,
+    0.559
+   ]
+  },
+  "HancheD": {
+   "legdark": [
+    -0.256,
+    -0.079,
+    0.31
+   ],
+   "stonecream": [
+    -0.171,
+    -0.527,
+    0.312
+   ]
+  },
+  "GenouD": {
+   "legdark": [
+    -0.252,
+    0.055,
+    0.193
+   ],
+   "stonecream": [
+    -0.116,
+    -0.393,
+    0.177
+   ]
+  },
+  "PiedD": {
+   "legdark": [
+    -0.18,
+    -0.484,
+    0.103
+   ],
+   "stonecream": [
+    -0.151,
+    -0.164,
+    0.045
+   ]
+  },
+  "PiedG": {
+   "legdark": [
+    0.397,
+    -0.227,
+    0.063
+   ],
+   "clawblack": [
+    0.499,
+    -0.449,
+    0.13
+   ]
+  }
+ },
+ "affectation": {
+  "torso": "Poitrine",
+  "hips": "Bassin",
+  "head_socket": "Tete",
+  "head": "Tete",
+  "head_r": "Tete",
+  "head_crest": "Tete",
+  "head_crest_face": "Tete",
+  "jaw": "Tete",
+  "jaw_r": "Tete",
+  "eye_left": "Tete",
+  "eye_right": "Tete",
+  "shoulder_crest_left": "EpauleD",
+  "shoulder_left": "EpauleD",
+  "shoulder_crest_right": "EpauleG",
+  "shoulder_right": "EpauleG",
+  "arm_dark_left": "EpauleD",
+  "arm_dark_right": "EpauleG",
+  "forearm_right": "CoudeG",
+  "forearm_left": "CoudeD",
+  "fist_right": "PoingG",
+  "fist_right_roll0": "PoingG",
+  "fist_right_roll1": "PoingG",
+  "fist_right_roll2": "PoingG",
+  "fist_right_thumb": "PoingG",
+  "hand_plate": "PoingG",
+  "fist_left": "PoingD",
+  "fist_left_roll0": "PoingD",
+  "fist_left_roll1": "PoingD",
+  "fist_left_roll2": "PoingD",
+  "handle_top": "PoingD",
+  "handle_bottom": "PoingD",
+  "thigh_left_s0": "HancheD",
+  "thigh_left_s1": "GenouD",
+  "thigh_left_s2": "PiedD",
+  "knee_plate_left_s0": "HancheD",
+  "knee_plate_left_s1": "GenouD",
+  "knee_plate_left_s2": "PiedD",
+  "boot_left": "PiedD",
+  "toe_left_a": "PiedD",
+  "foot_right": "PiedG",
+  "foot_right_b": "PiedG",
+  "claw_left": "PiedG",
+  "claw_right": "PiedG",
+  "slab": "Tete",
+  "slab_wing": "Poitrine",
+  "slab_face_left": "Tete",
+  "slab_base": "Bassin",
+  "slab_pad_blue": "Tete"
+ }
+}

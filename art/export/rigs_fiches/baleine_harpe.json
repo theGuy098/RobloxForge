@@ -1,0 +1,215 @@
+{
+ "numero": 13,
+ "id": "baleine_harpe",
+ "morphotype": "Volant",
+ "hauteur": 4.328,
+ "cap_deg": -17.4,
+ "triangles": 2890,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   0.179,
+   1.857
+  ],
+  "Tete": [
+   0.0,
+   0.074,
+   2.277
+  ],
+  "AileG": [
+   0.34,
+   0.179,
+   2.039
+  ],
+  "BoutAileG": [
+   1.656,
+   0.673,
+   2.605
+  ],
+  "SerreG": [
+   0.15,
+   0.179,
+   0.864
+  ],
+  "AileD": [
+   -0.34,
+   0.179,
+   2.039
+  ],
+  "BoutAileD": [
+   -0.806,
+   -0.103,
+   2.555
+  ],
+  "SerreD": [
+   -0.15,
+   0.179,
+   0.864
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "white": [
+    0.424,
+    0.042,
+    1.64
+   ],
+   "stripecyan": [
+    0.146,
+    -1.083,
+    1.382
+   ],
+   "gold": [
+    0.58,
+    -1.714,
+    1.334
+   ],
+   "pearlblue": [
+    0.482,
+    -1.73,
+    1.253
+   ]
+  },
+  "Tete": {
+   "stripecyan": [
+    0.391,
+    -1.116,
+    1.817
+   ],
+   "white": [
+    0.204,
+    -1.102,
+    2.399
+   ],
+   "eyedark": [
+    0.625,
+    -0.668,
+    2.264
+   ],
+   "eyeturq": [
+    0.649,
+    -0.745,
+    2.233
+   ],
+   "pupil": [
+    0.639,
+    -0.812,
+    2.249
+   ],
+   "pearl": [
+    0.663,
+    -0.782,
+    2.236
+   ]
+  },
+  "BoutAileD": {
+   "teal": [
+    -1.162,
+    -0.633,
+    1.248
+   ]
+  },
+  "AileG": {
+   "teal": [
+    0.633,
+    0.363,
+    1.033
+   ],
+   "harppink": [
+    0.953,
+    0.496,
+    3.356
+   ],
+   "stringgold": [
+    1.591,
+    0.62,
+    3.112
+   ],
+   "gold": [
+    0.952,
+    0.268,
+    2.275
+   ]
+  },
+  "BoutAileG": {
+   "harppink": [
+    2.17,
+    0.862,
+    3.12
+   ],
+   "harppinkhi": [
+    2.207,
+    0.844,
+    3.124
+   ]
+  },
+  "AileD": {
+   "harppink": [
+    -0.314,
+    0.131,
+    3.108
+   ],
+   "harppinkhi": [
+    -0.343,
+    0.086,
+    3.482
+   ],
+   "stringgold": [
+    -0.047,
+    0.323,
+    3.358
+   ],
+   "gold": [
+    -0.272,
+    0.15,
+    2.494
+   ]
+  }
+ },
+ "affectation": {
+  "body": "Corps",
+  "stripe_0": "Tete",
+  "stripe_1": "Corps",
+  "stripe_2": "Corps",
+  "stripe_3": "Corps",
+  "stripe_4": "Corps",
+  "stripe_5": "Corps",
+  "stripe_6": "Corps",
+  "stripe_7": "Corps",
+  "stripe_8": "Corps",
+  "brow_plate": "Tete",
+  "brow_shadow": "Tete",
+  "lip_plate": "Tete",
+  "snout_bump": "Tete",
+  "eye_socket": "Tete",
+  "eye_iris": "Tete",
+  "eye_pupil": "Tete",
+  "eye_glint": "Tete",
+  "eye_glint2": "Tete",
+  "tail_blade": "Corps",
+  "jowl_white": "Corps",
+  "pectoral_fin_far": "BoutAileD",
+  "belly_fin": "AileG",
+  "harp_R_neck": "AileG",
+  "harp_R_frame": "BoutAileG",
+  "harp_R_crossbar": "AileG",
+  "harp_R_rim": "BoutAileG",
+  "harp_R_strings": "AileG",
+  "harp_L_neck": "AileG",
+  "harp_L_frame": "AileD",
+  "harp_L_crossbar": "AileD",
+  "harp_L_rim": "AileD",
+  "harp_L_strings": "AileD",
+  "harp_R_knob": "AileG",
+  "harp_R_knob_gold": "AileG",
+  "harp_L_knob": "AileD",
+  "harp_L_knob_gold": "AileD",
+  "hook_arc": "Corps",
+  "pearl": "Corps"
+ }
+}

@@ -1,0 +1,378 @@
+{
+ "numero": 2,
+ "id": "golem_duo_noir_blanc",
+ "morphotype": "Massif",
+ "hauteur": 1.994,
+ "cap_deg": -4.0,
+ "triangles": 2780,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bassin": [
+   0.0,
+   0.143,
+   0.957
+  ],
+  "Poitrine": [
+   0.0,
+   0.143,
+   1.194
+  ],
+  "Tete": [
+   0.0,
+   -0.16,
+   1.082
+  ],
+  "EpauleG": [
+   0.617,
+   -0.088,
+   1.496
+  ],
+  "CoudeG": [
+   0.617,
+   -0.088,
+   1.101
+  ],
+  "PoingG": [
+   0.617,
+   -0.088,
+   0.79
+  ],
+  "HancheG": [
+   0.36,
+   -0.049,
+   0.88
+  ],
+  "GenouG": [
+   0.36,
+   -0.049,
+   0.484
+  ],
+  "PiedG": [
+   0.36,
+   -0.049,
+   0.106
+  ],
+  "EpauleD": [
+   -0.756,
+   0.13,
+   1.481
+  ],
+  "CoudeD": [
+   -0.756,
+   0.13,
+   1.041
+  ],
+  "PoingD": [
+   -0.756,
+   0.13,
+   0.694
+  ],
+  "HancheD": [
+   -0.355,
+   0.171,
+   0.86
+  ],
+  "GenouD": [
+   -0.355,
+   0.171,
+   0.473
+  ],
+  "PiedD": [
+   -0.355,
+   0.171,
+   0.103
+  ]
+ },
+ "parties": {
+  "Poitrine": {
+   "darkbody": [
+    0.002,
+    0.038,
+    1.234
+   ],
+   "darkshade": [
+    -0.009,
+    -0.196,
+    1.231
+   ],
+   "veinorange": [
+    -0.496,
+    0.008,
+    1.193
+   ]
+  },
+  "Tete": {
+   "gold": [
+    0.462,
+    -0.178,
+    1.037
+   ],
+   "eyeyellow": [
+    -0.021,
+    -0.199,
+    1.27
+   ],
+   "ringblack": [
+    -0.008,
+    -0.166,
+    1.218
+   ],
+   "whiteshade": [
+    -0.008,
+    -0.217,
+    1.315
+   ],
+   "darkbody": [
+    -0.052,
+    -0.171,
+    1.726
+   ],
+   "darkshade": [
+    0.006,
+    -0.139,
+    1.812
+   ],
+   "whitebody": [
+    0.053,
+    -0.151,
+    1.903
+   ],
+   "veincyan": [
+    0.49,
+    -0.125,
+    1.371
+   ]
+  },
+  "Bassin": {
+   "darkbody": [
+    -0.073,
+    0.121,
+    0.716
+   ],
+   "darkshade": [
+    -0.3,
+    0.265,
+    0.105
+   ],
+   "whitebody": [
+    0.325,
+    0.025,
+    0.265
+   ],
+   "whiteshade": [
+    0.326,
+    0.041,
+    0.105
+   ],
+   "gold": [
+    -0.891,
+    0.086,
+    0.847
+   ],
+   "veinorange": [
+    -0.128,
+    -0.016,
+    0.829
+   ]
+  },
+  "HancheD": {
+   "darkbody": [
+    -0.283,
+    0.204,
+    0.761
+   ],
+   "veinorange": [
+    -0.24,
+    0.075,
+    0.772
+   ]
+  },
+  "PiedD": {
+   "darkbody": [
+    -0.306,
+    0.176,
+    0.511
+   ],
+   "darkshade": [
+    -0.363,
+    0.071,
+    0.098
+   ],
+   "veinorange": [
+    -0.236,
+    -0.061,
+    0.592
+   ]
+  },
+  "HancheG": {
+   "whitebody": [
+    0.302,
+    -0.017,
+    0.732
+   ],
+   "veincyan": [
+    0.282,
+    -0.123,
+    0.816
+   ]
+  },
+  "PiedG": {
+   "whitebody": [
+    0.319,
+    -0.047,
+    0.478
+   ],
+   "whiteshade": [
+    0.369,
+    -0.16,
+    0.098
+   ],
+   "veincyan": [
+    0.359,
+    -0.256,
+    0.594
+   ]
+  },
+  "EpauleD": {
+   "gold": [
+    -0.544,
+    0.203,
+    1.546
+   ],
+   "darkbody": [
+    -0.465,
+    0.181,
+    1.342
+   ],
+   "veinorange": [
+    -0.519,
+    0.009,
+    1.388
+   ]
+  },
+  "EpauleG": {
+   "gold": [
+    0.627,
+    0.12,
+    1.546
+   ],
+   "whitebody": [
+    0.527,
+    0.117,
+    1.357
+   ],
+   "veincyan": [
+    0.658,
+    -0.069,
+    1.408
+   ]
+  },
+  "CoudeD": {
+   "darkbody": [
+    -0.701,
+    0.115,
+    0.967
+   ],
+   "veinorange": [
+    -0.661,
+    -0.122,
+    0.994
+   ]
+  },
+  "PoingD": {
+   "darkshade": [
+    -1.096,
+    0.044,
+    0.677
+   ]
+  },
+  "CoudeG": {
+   "whitebody": [
+    0.711,
+    -0.031,
+    1.052
+   ],
+   "veincyan": [
+    0.762,
+    -0.256,
+    1.118
+   ]
+  },
+  "PoingG": {
+   "whiteshade": [
+    0.822,
+    -0.355,
+    0.779
+   ]
+  }
+ },
+ "affectation": {
+  "torso": "Poitrine",
+  "torso_rim_outer": "Poitrine",
+  "torso_rim_inner": "Poitrine",
+  "eye_funnel": "Tete",
+  "eye_lip": "Tete",
+  "eye_pupil": "Tete",
+  "eye_clamp_dark": "Tete",
+  "eye_clamp_white": "Tete",
+  "hip_plate": "Bassin",
+  "waist": "Bassin",
+  "thigh_dark_s0": "HancheD",
+  "boot_dark": "PiedD",
+  "ankle_dark": "Bassin",
+  "heel_dark": "Bassin",
+  "toes_dark": "PiedD",
+  "thigh_white_s0": "HancheG",
+  "boot_white": "PiedG",
+  "ankle_white": "Bassin",
+  "heel_white": "Bassin",
+  "toes_white": "PiedG",
+  "shoulder_plate_dark": "EpauleD",
+  "shoulder_plate_white": "EpauleG",
+  "shoulder_dark": "EpauleD",
+  "arm_up_dark": "EpauleD",
+  "arm_band_dark": "EpauleD",
+  "forearm_dark": "CoudeD",
+  "cuff_dark": "Bassin",
+  "hand_dark": "PoingD",
+  "fingers_dark": "PoingD",
+  "shoulder_white": "EpauleG",
+  "arm_up_white": "EpauleG",
+  "arm_shelf_white": "EpauleG",
+  "forearm_white": "CoudeG",
+  "cuff_white": "Tete",
+  "hand_white": "PoingG",
+  "fingers_white": "PoingG",
+  "head": "Tete",
+  "head_cheek_dark": "Tete",
+  "crest_base": "Tete",
+  "crest_white": "Tete",
+  "crest_dark": "Tete",
+  "eye_dark": "Tete",
+  "eye_socket_white": "Tete",
+  "eye_white": "Tete",
+  "vein_arm_dark": "EpauleD",
+  "vein_arm_dark_b": "EpauleD",
+  "vein_band_dark": "Poitrine",
+  "vein_forearm_dark": "CoudeD",
+  "vein_forearm_dark_b": "CoudeD",
+  "vein_waist_dark": "Bassin",
+  "vein_thigh_dark_s0": "HancheD",
+  "vein_boot_dark": "PiedD",
+  "vein_boot_dark_b": "PiedD",
+  "vein_arm_white": "EpauleG",
+  "vein_arm_white_b": "EpauleG",
+  "vein_arm_white_c": "EpauleG",
+  "vein_shelf_white": "Tete",
+  "vein_forearm_white": "CoudeG",
+  "vein_forearm_white_b": "CoudeG",
+  "vein_thigh_white_s0": "HancheG",
+  "vein_boot_white": "PiedG",
+  "vein_boot_white_b": "PiedG",
+  "vein_boot_white_c": "PiedG"
+ }
+}

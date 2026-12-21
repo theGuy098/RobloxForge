@@ -1,0 +1,118 @@
+{
+ "numero": 12,
+ "id": "fleur_carnivore",
+ "morphotype": "Amorphe",
+ "hauteur": 2.443,
+ "cap_deg": 52.6,
+ "triangles": 2990,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "leafmid": [
+    -0.025,
+    -0.054,
+    1.129
+   ],
+   "lime": [
+    0.032,
+    -0.105,
+    0.884
+   ],
+   "rootbrown": [
+    0.073,
+    -0.224,
+    0.23
+   ],
+   "leafdark": [
+    -0.007,
+    0.004,
+    1.639
+   ],
+   "petalpink": [
+    -0.026,
+    -0.031,
+    1.642
+   ],
+   "mouthdark": [
+    0.195,
+    -0.299,
+    1.718
+   ],
+   "mouthmagenta": [
+    -0.033,
+    -0.282,
+    1.442
+   ],
+   "eyeyellow": [
+    0.099,
+    -0.323,
+    1.828
+   ],
+   "toothcream": [
+    0.022,
+    -0.337,
+    1.503
+   ]
+  }
+ },
+ "affectation": {
+  "bulb_base": "Corps",
+  "spike_1": "Corps",
+  "spike_2": "Corps",
+  "spike_3": "Corps",
+  "spike_4": "Corps",
+  "spike_5": "Corps",
+  "spike_6": "Corps",
+  "spike_7": "Corps",
+  "bulb_side_left": "Corps",
+  "bulb_side_right": "Corps",
+  "root_left_1": "Corps",
+  "root_left_2": "Corps",
+  "root_left_3": "Corps",
+  "root_heel_left": "Corps",
+  "root_right_1": "Corps",
+  "root_right_2": "Corps",
+  "root_right_3": "Corps",
+  "root_heel_right": "Corps",
+  "root_toe_left_1": "Corps",
+  "root_toe_left_2": "Corps",
+  "root_toe_right_1": "Corps",
+  "root_toe_right_2": "Corps",
+  "root_stub": "Corps",
+  "stem_1": "Corps",
+  "stem_2": "Corps",
+  "stem_3": "Corps",
+  "flower_core": "Corps",
+  "petal_top": "Corps",
+  "petal_right": "Corps",
+  "petal_lower_right": "Corps",
+  "petal_lower_left": "Corps",
+  "petal_upper_left": "Corps",
+  "lip_upper": "Corps",
+  "lip_upper_edge": "Corps",
+  "mouth_cavity": "Corps",
+  "tongue": "Corps",
+  "jaw_lower": "Corps",
+  "chin_spike": "Corps",
+  "brow": "Corps",
+  "horn_left": "Corps",
+  "cheek_right": "Corps",
+  "cheek_left": "Corps",
+  "eye_right": "Corps",
+  "pupil_right": "Corps",
+  "eye_left": "Corps",
+  "teeth_upper": "Corps",
+  "teeth_lower": "Corps"
+ }
+}

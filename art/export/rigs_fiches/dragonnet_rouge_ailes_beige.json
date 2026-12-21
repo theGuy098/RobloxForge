@@ -1,0 +1,204 @@
+{
+ "numero": 30,
+ "id": "dragonnet_rouge_ailes_beige",
+ "morphotype": "Volant",
+ "hauteur": 1.779,
+ "cap_deg": 0.0,
+ "triangles": 1838,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   -0.106,
+   0.635
+  ],
+  "Tete": [
+   0.0,
+   -0.469,
+   0.871
+  ],
+  "AileG": [
+   0.183,
+   -0.106,
+   0.715
+  ],
+  "BoutAileG": [
+   0.531,
+   -0.289,
+   0.89
+  ],
+  "SerreG": [
+   0.287,
+   -0.045,
+   0.121
+  ],
+  "AileD": [
+   -0.177,
+   -0.106,
+   0.715
+  ],
+  "BoutAileD": [
+   -0.758,
+   -0.318,
+   0.89
+  ],
+  "SerreD": [
+   -0.278,
+   -0.036,
+   0.121
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "red": [
+    0.003,
+    0.128,
+    0.454
+   ],
+   "reddark": [
+    -0.001,
+    0.171,
+    0.829
+   ],
+   "white": [
+    -0.0,
+    0.031,
+    0.336
+   ]
+  },
+  "Tete": {
+   "white": [
+    -0.0,
+    -0.739,
+    0.846
+   ],
+   "red": [
+    -0.0,
+    -0.757,
+    1.026
+   ],
+   "reddark": [
+    0.0,
+    -0.942,
+    1.174
+   ],
+   "eyegold": [
+    0.0,
+    -0.929,
+    1.109
+   ],
+   "ink": [
+    0.0,
+    -0.926,
+    1.103
+   ]
+  },
+  "AileD": {
+   "red": [
+    -0.334,
+    -0.232,
+    0.72
+   ]
+  },
+  "AileG": {
+   "red": [
+    0.332,
+    -0.232,
+    0.721
+   ]
+  },
+  "SerreD": {
+   "white": [
+    -0.277,
+    -0.057,
+    0.047
+   ]
+  },
+  "SerreG": {
+   "white": [
+    0.289,
+    -0.064,
+    0.047
+   ]
+  },
+  "BoutAileD": {
+   "beige": [
+    -1.092,
+    -0.404,
+    1.164
+   ],
+   "blue": [
+    -1.188,
+    -0.224,
+    1.005
+   ],
+   "white": [
+    -1.2,
+    -0.654,
+    0.218
+   ]
+  },
+  "BoutAileG": {
+   "beige": [
+    0.742,
+    -0.433,
+    1.185
+   ],
+   "blue": [
+    0.708,
+    -0.225,
+    1.005
+   ],
+   "white": [
+    0.74,
+    -0.583,
+    0.218
+   ]
+  }
+ },
+ "affectation": {
+  "torso": "Corps",
+  "throat_chest_white": "Tete",
+  "shoulder_L": "AileD",
+  "shoulder_R": "AileG",
+  "spines": "Corps",
+  "neck": "Tete",
+  "head": "Tete",
+  "jaw": "Tete",
+  "horns": "Tete",
+  "brow_L": "Tete",
+  "eye_L": "Tete",
+  "pupil_L": "Tete",
+  "fang_L": "Tete",
+  "ruff_L": "Tete",
+  "brow_R": "Tete",
+  "eye_R": "Tete",
+  "pupil_R": "Tete",
+  "fang_R": "Tete",
+  "ruff_R": "Tete",
+  "foreleg_L": "Corps",
+  "forepaw_L": "Corps",
+  "foretoes_L": "SerreD",
+  "foreleg_R": "Corps",
+  "forepaw_R": "Corps",
+  "foretoes_R": "SerreG",
+  "hindleg_L": "Corps",
+  "hindfoot_L": "SerreD",
+  "hindtoes_L": "SerreD",
+  "hindleg_R": "Corps",
+  "hindfoot_R": "SerreG",
+  "hindtoes_R": "SerreG",
+  "tail": "Corps",
+  "tail_tip": "Corps",
+  "wing_sail_L": "BoutAileD",
+  "wing_membrane_L": "BoutAileD",
+  "wing_fist_L": "BoutAileD",
+  "wing_sail_R": "BoutAileG",
+  "wing_membrane_R": "BoutAileG",
+  "wing_fist_R": "BoutAileG"
+ }
+}

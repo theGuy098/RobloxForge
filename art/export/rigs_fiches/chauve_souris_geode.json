@@ -1,0 +1,247 @@
+{
+ "numero": 17,
+ "id": "chauve_souris_geode",
+ "morphotype": "Volant",
+ "hauteur": 1.893,
+ "cap_deg": -11.9,
+ "triangles": 2986,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   0.115,
+   0.427
+  ],
+  "Tete": [
+   0.0,
+   -0.328,
+   0.842
+  ],
+  "AileG": [
+   0.35,
+   0.115,
+   0.495
+  ],
+  "BoutAileG": [
+   0.872,
+   -0.016,
+   1.127
+  ],
+  "SerreG": [
+   0.646,
+   -0.824,
+   0.687
+  ],
+  "AileD": [
+   -0.21,
+   0.115,
+   0.495
+  ],
+  "BoutAileD": [
+   -0.722,
+   0.366,
+   1.127
+  ],
+  "SerreD": [
+   -0.822,
+   -0.515,
+   0.687
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "bodydark": [
+    0.045,
+    0.182,
+    0.421
+   ],
+   "bodymid": [
+    -0.115,
+    -0.639,
+    0.344
+   ]
+  },
+  "Tete": {
+   "bodydark": [
+    0.037,
+    -0.818,
+    0.759
+   ],
+   "shellrim": [
+    0.005,
+    -1.364,
+    0.801
+   ],
+   "eyeyellow": [
+    0.066,
+    -1.046,
+    0.777
+   ],
+   "mouthpink": [
+    0.021,
+    -1.217,
+    0.588
+   ],
+   "toothwhite": [
+    0.018,
+    -1.263,
+    0.556
+   ],
+   "hornpale": [
+    0.081,
+    -0.593,
+    1.2
+   ],
+   "bodymid": [
+    0.111,
+    -0.789,
+    0.551
+   ]
+  },
+  "SerreD": {
+   "bodydark": [
+    -0.8,
+    -0.492,
+    0.243
+   ],
+   "bodymid": [
+    -0.806,
+    -0.501,
+    0.518
+   ],
+   "clawcream": [
+    -0.848,
+    -0.726,
+    0.218
+   ]
+  },
+  "SerreG": {
+   "bodydark": [
+    0.687,
+    -0.807,
+    0.245
+   ],
+   "bodymid": [
+    0.662,
+    -0.805,
+    0.517
+   ],
+   "clawcream": [
+    0.619,
+    -1.035,
+    0.218
+   ]
+  },
+  "BoutAileD": {
+   "shellrim": [
+    -0.715,
+    0.379,
+    1.112
+   ],
+   "amethystmid": [
+    -0.711,
+    0.366,
+    1.121
+   ]
+  },
+  "AileD": {
+   "shellrimlight": [
+    -0.638,
+    0.215,
+    1.094
+   ],
+   "amethystmid": [
+    -0.609,
+    0.355,
+    1.041
+   ],
+   "amethystdeep": [
+    -0.699,
+    0.37,
+    1.182
+   ],
+   "amethystbright": [
+    -0.536,
+    0.405,
+    1.019
+   ]
+  },
+  "BoutAileG": {
+   "shellrim": [
+    0.908,
+    0.041,
+    1.098
+   ],
+   "amethystmid": [
+    0.882,
+    0.03,
+    1.202
+   ],
+   "amethystbright": [
+    0.887,
+    0.04,
+    1.323
+   ]
+  },
+  "AileG": {
+   "shellrimlight": [
+    0.777,
+    -0.088,
+    1.111
+   ],
+   "amethystdeep": [
+    0.819,
+    0.108,
+    1.154
+   ]
+  }
+ },
+ "affectation": {
+  "body_core": "Corps",
+  "chest": "Corps",
+  "neck": "Tete",
+  "head_c": "Tete",
+  "snout": "Tete",
+  "nose_plate": "Tete",
+  "nostril_-1": "Tete",
+  "brow_-1": "Tete",
+  "ear_-1": "Tete",
+  "eye_-1": "Tete",
+  "nostril_1": "Tete",
+  "brow_1": "Tete",
+  "ear_1": "Tete",
+  "eye_1": "Tete",
+  "mouth_c": "Tete",
+  "tongue": "Tete",
+  "jaw_c": "Tete",
+  "tooth_up": "Tete",
+  "tooth_low": "Tete",
+  "horn_a": "Tete",
+  "horn_b": "Tete",
+  "collar_shards": "Tete",
+  "cheek_crystals": "Tete",
+  "chest_spikes": "Corps",
+  "paw_L": "SerreD",
+  "paw_cap_L": "SerreD",
+  "claws_L": "SerreD",
+  "paw_R": "SerreG",
+  "paw_cap_R": "SerreG",
+  "claws_R": "SerreG",
+  "wing_shell_L": "BoutAileD",
+  "wing_rim_L": "AileD",
+  "wing_core_L": "BoutAileD",
+  "wing_crystals_L": "AileD",
+  "wing_crystals_deep_L": "AileD",
+  "wing_crystals_hi_L": "AileD",
+  "wing_shell_R": "BoutAileG",
+  "wing_rim_R": "AileG",
+  "wing_core_R": "BoutAileG",
+  "wing_crystals_R": "BoutAileG",
+  "wing_crystals_deep_R": "AileG",
+  "wing_crystals_hi_R": "BoutAileG"
+ }
+}

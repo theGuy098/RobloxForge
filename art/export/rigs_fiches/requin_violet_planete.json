@@ -1,0 +1,208 @@
+{
+ "numero": 23,
+ "id": "requin_violet_planete",
+ "morphotype": "Volant",
+ "hauteur": 2.203,
+ "cap_deg": 52.7,
+ "triangles": 2977,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   -0.054,
+   0.726
+  ],
+  "Tete": [
+   0.0,
+   0.036,
+   1.094
+  ],
+  "AileG": [
+   0.547,
+   -0.054,
+   0.865
+  ],
+  "BoutAileG": [
+   1.172,
+   -0.198,
+   0.701
+  ],
+  "SerreG": [
+   0.15,
+   -0.054,
+   0.441
+  ],
+  "AileD": [
+   -0.586,
+   -0.054,
+   0.865
+  ],
+  "BoutAileD": [
+   -1.1,
+   0.014,
+   0.376
+  ],
+  "SerreD": [
+   -0.15,
+   -0.054,
+   0.441
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "sharkdark": [
+    -0.02,
+    -0.223,
+    0.726
+   ],
+   "gum": [
+    0.023,
+    -1.316,
+    0.715
+   ],
+   "planetpurple": [
+    0.019,
+    -1.094,
+    0.839
+   ],
+   "ringorange": [
+    0.219,
+    -1.094,
+    0.897
+   ],
+   "finpink": [
+    0.064,
+    0.736,
+    0.754
+   ]
+  },
+  "Tete": {
+   "sharkdark": [
+    -0.228,
+    -0.779,
+    1.306
+   ],
+   "lipgrey": [
+    0.002,
+    -1.211,
+    1.02
+   ],
+   "mouthdark": [
+    -0.049,
+    -0.456,
+    0.775
+   ],
+   "gum": [
+    -0.087,
+    -1.131,
+    1.195
+   ],
+   "fangcream": [
+    -0.042,
+    -1.205,
+    1.027
+   ],
+   "pupildark": [
+    -0.114,
+    -0.794,
+    1.335
+   ],
+   "eyeyellow": [
+    -0.143,
+    -0.777,
+    1.313
+   ],
+   "iris": [
+    -0.146,
+    -0.818,
+    1.338
+   ],
+   "hilite": [
+    -0.146,
+    -0.809,
+    1.338
+   ],
+   "finpink": [
+    -0.059,
+    0.4,
+    1.43
+   ],
+   "gillglow": [
+    -0.023,
+    -0.188,
+    0.766
+   ]
+  },
+  "AileD": {
+   "sharkmid": [
+    -0.945,
+    -0.042,
+    0.386
+   ]
+  },
+  "BoutAileD": {
+   "finpink": [
+    -1.377,
+    0.346,
+    0.112
+   ]
+  },
+  "AileG": {
+   "sharkmid": [
+    0.98,
+    -0.22,
+    0.658
+   ]
+  },
+  "BoutAileG": {
+   "finpink": [
+    1.532,
+    0.077,
+    0.522
+   ]
+  }
+ },
+ "affectation": {
+  "shark_body": "Corps",
+  "skull": "Tete",
+  "lip_upper": "Tete",
+  "jaw_lower": "Tete",
+  "throat": "Tete",
+  "gum_upper": "Tete",
+  "gum_lower": "Corps",
+  "teeth_upper": "Tete",
+  "teeth_lower": "Tete",
+  "planet": "Corps",
+  "planet_ring": "Corps",
+  "socket_L": "Tete",
+  "eye_L": "Tete",
+  "iris_L": "Tete",
+  "pupil_L": "Tete",
+  "glint_L": "Tete",
+  "brow_L": "Tete",
+  "socket_R": "Tete",
+  "eye_R": "Tete",
+  "iris_R": "Tete",
+  "pupil_R": "Tete",
+  "glint_R": "Tete",
+  "brow_R": "Tete",
+  "dorsal_fin": "Tete",
+  "dorsal_fin_small": "Tete",
+  "tail_fin_top": "Corps",
+  "tail_fin_bottom": "Corps",
+  "pectoral_L": "AileD",
+  "pectoral_tip_L": "BoutAileD",
+  "gill_L0": "Tete",
+  "gill_L1": "Tete",
+  "gill_L2": "Tete",
+  "pectoral_R": "AileG",
+  "pectoral_tip_R": "BoutAileG",
+  "gill_R0": "Tete",
+  "gill_R1": "Tete",
+  "gill_R2": "Tete"
+ }
+}

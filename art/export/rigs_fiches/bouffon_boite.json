@@ -1,0 +1,125 @@
+{
+ "numero": 6,
+ "id": "bouffon_boite",
+ "morphotype": "Flottant",
+ "hauteur": 2.006,
+ "cap_deg": 27.1,
+ "triangles": 2980,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   0.041,
+   1.002
+  ],
+  "Tete": [
+   0.0,
+   -0.034,
+   1.379
+  ],
+  "BrasG": [
+   0.34,
+   0.041,
+   1.002
+  ],
+  "BrasD": [
+   -0.34,
+   0.041,
+   1.002
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "boxpanel": [
+    0.041,
+    0.158,
+    0.236
+   ],
+   "boxred": [
+    0.029,
+    0.128,
+    0.454
+   ],
+   "facecream": [
+    0.182,
+    -0.108,
+    0.193
+   ],
+   "gold": [
+    0.086,
+    0.127,
+    0.4
+   ]
+  },
+  "Tete": {
+   "facecream": [
+    -0.019,
+    -0.417,
+    1.343
+   ],
+   "inkdark": [
+    -0.018,
+    -0.379,
+    1.351
+   ],
+   "eyepink": [
+    -0.067,
+    -0.465,
+    1.504
+   ],
+   "gold": [
+    0.229,
+    0.177,
+    1.382
+   ],
+   "hatred": [
+    -0.388,
+    -0.048,
+    1.639
+   ],
+   "hatdark": [
+    0.421,
+    0.347,
+    1.685
+   ]
+  }
+ },
+ "affectation": {
+  "box_base": "Corps",
+  "box_frame": "Corps",
+  "diamond_front": "Corps",
+  "gold_corners": "Corps",
+  "box_lid": "Corps",
+  "box_lid_frame": "Corps",
+  "box_lid_corners": "Corps",
+  "gold_rod": "Corps",
+  "crank_base": "Corps",
+  "crank_rod": "Corps",
+  "crank_knob": "Corps",
+  "head_core": "Tete",
+  "face_plate": "Tete",
+  "mouth_grin": "Tete",
+  "teeth": "Tete",
+  "teeth_line": "Tete",
+  "eye_socket_l": "Tete",
+  "eye_l": "Tete",
+  "eye_socket_r": "Tete",
+  "eye_r": "Tete",
+  "star_gold": "Tete",
+  "cheek_diamond": "Tete",
+  "hat_cap": "Tete",
+  "ear_bell": "Tete",
+  "horn_1": "Tete",
+  "bell": "Tete",
+  "bell_slot": "Tete",
+  "bell_hook": "Tete",
+  "collar_ruff": "Tete",
+  "collar_edge": "Tete",
+  "ruff_spike": "Corps",
+  "spring": "Corps"
+ }
+}

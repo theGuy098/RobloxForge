@@ -1,0 +1,211 @@
+{
+ "numero": 36,
+ "id": "pegase_mecanique",
+ "morphotype": "Volant",
+ "hauteur": 1.257,
+ "cap_deg": -14.7,
+ "triangles": 2984,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   0.005,
+   0.462
+  ],
+  "Tete": [
+   0.0,
+   0.179,
+   0.851
+  ],
+  "AileG": [
+   0.236,
+   0.005,
+   0.505
+  ],
+  "BoutAileG": [
+   0.879,
+   -0.177,
+   0.871
+  ],
+  "SerreG": [
+   0.15,
+   0.005,
+   0.252
+  ],
+  "AileD": [
+   -0.236,
+   0.005,
+   0.505
+  ],
+  "BoutAileD": [
+   -0.835,
+   0.186,
+   0.978
+  ],
+  "SerreD": [
+   -0.15,
+   0.005,
+   0.252
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "whiteplate": [
+    0.075,
+    -0.029,
+    0.347
+   ],
+   "blacknavy": [
+    0.058,
+    -0.022,
+    0.335
+   ],
+   "gold": [
+    0.011,
+    -0.146,
+    0.387
+   ]
+  },
+  "Tete": {
+   "whiteplate": [
+    -0.064,
+    0.003,
+    0.812
+   ],
+   "gold": [
+    0.095,
+    -0.137,
+    0.754
+   ],
+   "greyshade": [
+    0.018,
+    -0.02,
+    0.909
+   ],
+   "visordark": [
+    -0.108,
+    -0.073,
+    0.874
+   ]
+  },
+  "AileG": {
+   "whiteplate": [
+    0.461,
+    -0.081,
+    0.849
+   ],
+   "blacknavy": [
+    0.38,
+    -0.103,
+    0.838
+   ],
+   "gold": [
+    0.386,
+    -0.194,
+    0.906
+   ],
+   "visordark": [
+    0.494,
+    -0.275,
+    0.98
+   ]
+  },
+  "AileD": {
+   "blacknavy": [
+    -0.534,
+    0.139,
+    0.954
+   ],
+   "gold": [
+    -0.503,
+    0.049,
+    0.889
+   ],
+   "visordark": [
+    -0.648,
+    0.04,
+    0.929
+   ],
+   "whiteplate": [
+    -0.687,
+    0.153,
+    0.782
+   ]
+  },
+  "BoutAileD": {
+   "whiteplate": [
+    -1.015,
+    0.299,
+    1.041
+   ],
+   "gold": [
+    -1.393,
+    0.348,
+    1.217
+   ]
+  },
+  "BoutAileG": {
+   "whiteplate": [
+    0.958,
+    -0.259,
+    0.862
+   ]
+  }
+ },
+ "affectation": {
+  "torso_chest": "Corps",
+  "torso": "Corps",
+  "hips": "Corps",
+  "belt": "Corps",
+  "neck": "Tete",
+  "neck_collar": "Tete",
+  "head_brow": "Tete",
+  "head_plate": "Tete",
+  "head_face": "Tete",
+  "face_shade": "Tete",
+  "crest": "Tete",
+  "crest_feather_R": "AileG",
+  "visor_mark_a": "Tete",
+  "visor_mark_b": "Tete",
+  "visor_mark_c": "Tete",
+  "nose_dark": "Tete",
+  "shoulder_pad_L": "AileD",
+  "shoulder_pad_R": "AileG",
+  "shoulder_hub_L": "AileD",
+  "shoulder_hub_R": "AileG",
+  "wing_shadow_L": "AileD",
+  "arm_L": "AileD",
+  "arm_L_b": "AileD",
+  "elbow_L": "AileD",
+  "elbow_L_ring": "AileD",
+  "elbow_L_core": "AileD",
+  "wing_mid_L": "BoutAileD",
+  "wing_top_L": "BoutAileD",
+  "wing_black_L": "AileD",
+  "wing_low_L": "AileD",
+  "wing_tip_L": "BoutAileD",
+  "arm_R": "AileG",
+  "arm_R_low": "AileG",
+  "elbow_R": "AileG",
+  "elbow_R_ring": "AileG",
+  "elbow_R_core": "AileG",
+  "post_R": "Tete",
+  "ball_R": "Tete",
+  "wing_mid_R": "AileG",
+  "wing_top_R": "BoutAileG",
+  "wing_black_R": "AileG",
+  "wing_low_R": "BoutAileG",
+  "wing_under_dark_R": "AileG",
+  "tail_black": "Corps",
+  "tail_white_R1": "Corps",
+  "tail_white_R2": "Corps",
+  "tail_white_C": "Corps",
+  "tail_white_L": "Corps",
+  "tail_tip": "Corps",
+  "tail_tip_rim": "Corps"
+ }
+}

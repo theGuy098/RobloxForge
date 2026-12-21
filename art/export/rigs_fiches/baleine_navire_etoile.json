@@ -1,0 +1,197 @@
+{
+ "numero": 25,
+ "id": "baleine_navire_etoile",
+ "morphotype": "Volant",
+ "hauteur": 3.741,
+ "cap_deg": 13.6,
+ "triangles": 2990,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   -0.29,
+   1.539
+  ],
+  "Tete": [
+   0.0,
+   -1.207,
+   1.009
+  ],
+  "AileG": [
+   0.408,
+   -0.29,
+   1.815
+  ],
+  "BoutAileG": [
+   1.224,
+   -0.252,
+   0.33
+  ],
+  "SerreG": [
+   0.15,
+   -0.29,
+   0.75
+  ],
+  "AileD": [
+   -0.873,
+   -0.29,
+   1.815
+  ],
+  "BoutAileD": [
+   -1.112,
+   -1.849,
+   0.743
+  ],
+  "SerreD": [
+   -0.15,
+   -0.29,
+   0.75
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "navymid": [
+    0.012,
+    1.135,
+    2.74
+   ],
+   "navydark": [
+    -0.009,
+    -0.89,
+    0.617
+   ],
+   "purpledark": [
+    0.003,
+    -0.867,
+    1.796
+   ],
+   "purplehull": [
+    -0.0,
+    -0.84,
+    1.957
+   ],
+   "gold": [
+    -0.036,
+    -0.992,
+    2.324
+   ],
+   "sailviolet": [
+    -0.352,
+    -1.294,
+    2.567
+   ],
+   "emblemcream": [
+    -0.117,
+    -1.311,
+    2.722
+   ],
+   "frost": [
+    1.005,
+    -0.582,
+    1.019
+   ],
+   "starwhite": [
+    0.198,
+    -0.181,
+    2.924
+   ]
+  },
+  "Tete": {
+   "whiteskin": [
+    -0.045,
+    -1.977,
+    1.449
+   ],
+   "navydark": [
+    -0.039,
+    -1.999,
+    0.466
+   ],
+   "mouthdark": [
+    0.095,
+    -2.465,
+    1.188
+   ],
+   "toothcyan": [
+    -0.044,
+    -2.62,
+    0.856
+   ],
+   "toothwhite": [
+    -0.043,
+    -2.452,
+    0.87
+   ],
+   "frost": [
+    0.831,
+    -0.701,
+    1.159
+   ],
+   "starwhite": [
+    0.119,
+    -2.704,
+    0.528
+   ],
+   "eyecyan": [
+    0.706,
+    -2.678,
+    1.574
+   ]
+  },
+  "AileG": {
+   "finblue": [
+    1.22,
+    -0.238,
+    0.283
+   ]
+  },
+  "BoutAileD": {
+   "finblue": [
+    -1.128,
+    -1.86,
+    0.708
+   ]
+  }
+ },
+ "affectation": {
+  "body_core": "Corps",
+  "belly": "Corps",
+  "head_top": "Tete",
+  "lower_jaw": "Tete",
+  "mouth_gap": "Tete",
+  "mouth_glow": "Tete",
+  "teeth_up_white": "Tete",
+  "teeth_up_cyan": "Tete",
+  "teeth_low_white": "Tete",
+  "teeth_low_cyan": "Tete",
+  "back_deck": "Corps",
+  "deck_walls": "Corps",
+  "deck_rails": "Corps",
+  "deck_posts": "Corps",
+  "mast": "Corps",
+  "crown": "Corps",
+  "sail": "Corps",
+  "sail_emblem": "Corps",
+  "yard": "Corps",
+  "fluke": "Corps",
+  "pec_fin_R": "AileG",
+  "pec_fin_L": "BoutAileD",
+  "frill_1": "Tete",
+  "frill_2": "Tete",
+  "frill_3": "Corps",
+  "stars_sky": "Corps",
+  "star_jaw_0": "Tete",
+  "star_jaw_1": "Tete",
+  "star_jaw_2": "Tete",
+  "star_jaw_3": "Tete",
+  "star_jaw_4": "Tete",
+  "star_jaw_5": "Tete",
+  "eye_socket": "Tete",
+  "eye": "Tete",
+  "eye_far": "Tete"
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "numero": 31,
+ "id": "corbeau_turquoise",
+ "morphotype": "BipedeBestial",
+ "hauteur": 1.538,
+ "cap_deg": 0.2,
+ "triangles": 982,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bassin": [
+   0.0,
+   0.108,
+   0.4
+  ],
+  "Poitrine": [
+   0.0,
+   0.108,
+   0.621
+  ],
+  "Cou": [
+   0.0,
+   0.108,
+   1.065
+  ],
+  "Tete": [
+   0.0,
+   -0.34,
+   0.981
+  ],
+  "Machoire": [
+   0.0,
+   -0.34,
+   0.981
+  ],
+  "EpauleG": [
+   0.294,
+   0.108,
+   0.958
+  ],
+  "CoudeG": [
+   0.294,
+   0.108,
+   0.621
+  ],
+  "MainG": [
+   0.294,
+   0.108,
+   0.356
+  ],
+  "HancheG": [
+   0.196,
+   0.103,
+   0.415
+  ],
+  "GenouG": [
+   0.196,
+   0.103,
+   0.228
+  ],
+  "PiedG": [
+   0.196,
+   0.103,
+   0.05
+  ],
+  "EpauleD": [
+   -0.294,
+   0.108,
+   0.958
+  ],
+  "CoudeD": [
+   -0.294,
+   0.108,
+   0.621
+  ],
+  "MainD": [
+   -0.294,
+   0.108,
+   0.356
+  ],
+  "HancheD": [
+   -0.204,
+   -0.038,
+   0.415
+  ],
+  "GenouD": [
+   -0.204,
+   -0.038,
+   0.228
+  ],
+  "PiedD": [
+   -0.204,
+   -0.038,
+   0.05
+  ]
+ },
+ "parties": {
+  "Poitrine": {
+   "bodyteal": [
+    -0.005,
+    0.158,
+    0.576
+   ],
+   "mint": [
+    0.008,
+    -0.166,
+    0.754
+   ],
+   "winggreen": [
+    0.088,
+    0.185,
+    0.996
+   ],
+   "wingolive": [
+    0.289,
+    0.229,
+    0.782
+   ],
+   "wingdark": [
+    -0.032,
+    0.319,
+    0.507
+   ]
+  },
+  "Bassin": {
+   "bellylime": [
+    -0.005,
+    0.058,
+    0.389
+   ],
+   "tailgreen": [
+    0.053,
+    0.77,
+    0.561
+   ],
+   "wingdark": [
+    -0.172,
+    0.771,
+    0.481
+   ]
+  },
+  "Cou": {
+   "bodyteal": [
+    -0.004,
+    -0.063,
+    0.978
+   ],
+   "capwhite": [
+    -0.004,
+    -0.148,
+    1.378
+   ],
+   "bodydeep": [
+    -0.005,
+    0.409,
+    1.048
+   ]
+  },
+  "Tete": {
+   "bodyteal": [
+    -0.004,
+    -0.183,
+    1.157
+   ],
+   "beakyellow": [
+    -0.003,
+    -0.415,
+    1.122
+   ],
+   "beakdeep": [
+    -0.003,
+    -0.395,
+    1.076
+   ],
+   "ink": [
+    -0.003,
+    -0.266,
+    1.153
+   ]
+  },
+  "HancheG": {
+   "bodyteal": [
+    0.195,
+    0.206,
+    0.313
+   ]
+  },
+  "GenouG": {
+   "bodyteal": [
+    0.195,
+    0.186,
+    0.173
+   ]
+  },
+  "PiedG": {
+   "legyellow": [
+    0.196,
+    0.07,
+    0.063
+   ]
+  },
+  "HancheD": {
+   "bodyteal": [
+    -0.204,
+    0.064,
+    0.313
+   ]
+  },
+  "GenouD": {
+   "bodyteal": [
+    -0.204,
+    0.044,
+    0.173
+   ]
+  },
+  "PiedD": {
+   "legyellow": [
+    -0.204,
+    -0.072,
+    0.063
+   ]
+  }
+ },
+ "affectation": {
+  "body_core": "Poitrine",
+  "chest": "Poitrine",
+  "belly": "Bassin",
+  "chest_scale_1": "Poitrine",
+  "chest_scale_2": "Poitrine",
+  "chest_scale_3": "Bassin",
+  "neck": "Cou",
+  "head": "Tete",
+  "cap_top": "Cou",
+  "beak_upper": "Tete",
+  "beak_lower": "Tete",
+  "eye.R": "Tete",
+  "eye.L": "Tete",
+  "wing_big": "Poitrine",
+  "wing_big_lower": "Poitrine",
+  "wing_tip": "Poitrine",
+  "wing_feather_1": "Poitrine",
+  "wing_feather_2": "Poitrine",
+  "wing_feather_3": "Poitrine",
+  "wing_feather_4": "Poitrine",
+  "wing_small": "Poitrine",
+  "wing_small_tip": "Poitrine",
+  "tail_main": "Bassin",
+  "tail_feather_1": "Bassin",
+  "tail_feather_2": "Bassin",
+  "back_scale": "Cou",
+  "leg.R_s0": "HancheG",
+  "leg.R_s1": "GenouG",
+  "foot.R": "PiedG",
+  "toes.R": "PiedG",
+  "leg.L_s0": "HancheD",
+  "leg.L_s1": "GenouD",
+  "foot.L": "PiedD",
+  "toes.L": "PiedD"
+ }
+}

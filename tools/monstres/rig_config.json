@@ -1,0 +1,198 @@
+{
+ "01": {
+  "morphotype": "Quadrupede",
+  "style": "morsure",
+  "allure": "trot"
+ },
+ "02": {
+  "morphotype": "Massif",
+  "style": "coup_poing",
+  "allure": "lourd"
+ },
+ "03": {
+  "morphotype": "Flottant",
+  "style": "coup_poing",
+  "allure": "glissant"
+ },
+ "04": {
+  "morphotype": "Flottant",
+  "style": "lame",
+  "allure": "glissant"
+ },
+ "05": {
+  "morphotype": "Quadrupede",
+  "style": "corne",
+  "allure": "trot"
+ },
+ "06": {
+  "morphotype": "Flottant",
+  "style": "crachat",
+  "allure": "bondissant"
+ },
+ "07": {
+  "morphotype": "BipedeBestial",
+  "style": "morsure",
+  "allure": "lourd"
+ },
+ "08": {
+  "morphotype": "Volant",
+  "style": "griffes",
+  "allure": "standard"
+ },
+ "09": {
+  "morphotype": "Flottant",
+  "style": "crachat",
+  "allure": "glissant"
+ },
+ "10": {
+  "morphotype": "Quadrupede",
+  "style": "ecrasement",
+  "allure": "lourd"
+ },
+ "11": {
+  "morphotype": "Volant",
+  "style": "crachat",
+  "allure": "glissant"
+ },
+ "12": {
+  "morphotype": "Amorphe",
+  "style": "morsure",
+  "allure": "tremblant"
+ },
+ "13": {
+  "morphotype": "Volant",
+  "regles": [
+   [
+    "harp_",
+    "Aile{s}"
+   ]
+  ],
+  "style": "morsure",
+  "allure": "glissant"
+ },
+ "14": {
+  "morphotype": "Quadrupede",
+  "style": "griffes",
+  "allure": "furtif"
+ },
+ "15": {
+  "morphotype": "Quadrupede",
+  "style": "morsure",
+  "allure": "lourd"
+ },
+ "16": {
+  "morphotype": "Quadrupede",
+  "style": "griffes",
+  "allure": "furtif"
+ },
+ "17": {
+  "morphotype": "Volant",
+  "style": "morsure",
+  "allure": "standard"
+ },
+ "18": {
+  "morphotype": "Quadrupede",
+  "style": "morsure",
+  "allure": "trot"
+ },
+ "19": {
+  "morphotype": "Flottant",
+  "style": "ecrasement",
+  "allure": "glissant"
+ },
+ "20": {
+  "morphotype": "Bipede",
+  "style": "lame",
+  "allure": "furtif"
+ },
+ "21": {
+  "morphotype": "Quadrupede",
+  "style": "corne",
+  "allure": "lourd"
+ },
+ "22": {
+  "morphotype": "BipedeBestial",
+  "style": "morsure",
+  "allure": "lourd"
+ },
+ "23": {
+  "morphotype": "Volant",
+  "style": "morsure",
+  "allure": "glissant"
+ },
+ "24": {
+  "morphotype": "Quadrupede",
+  "style": "griffes",
+  "allure": "trot"
+ },
+ "25": {
+  "morphotype": "Volant",
+  "style": "coup_queue",
+  "allure": "glissant"
+ },
+ "26": {
+  "morphotype": "Quadrupede",
+  "style": "morsure",
+  "allure": "bondissant"
+ },
+ "27": {
+  "morphotype": "BipedeBestial",
+  "style": "griffes",
+  "allure": "standard"
+ },
+ "28": {
+  "morphotype": "Quadrupede",
+  "style": "morsure",
+  "allure": "rampant"
+ },
+ "29": {
+  "morphotype": "BipedeBestial",
+  "style": "griffes",
+  "allure": "trot"
+ },
+ "30": {
+  "morphotype": "Volant",
+  "style": "griffes",
+  "allure": "bondissant"
+ },
+ "31": {
+  "morphotype": "BipedeBestial",
+  "style": "bec",
+  "allure": "standard"
+ },
+ "32": {
+  "morphotype": "Quadrupede",
+  "style": "griffes",
+  "allure": "lourd"
+ },
+ "33": {
+  "morphotype": "Volant",
+  "style": "bec",
+  "allure": "standard"
+ },
+ "34": {
+  "morphotype": "Massif",
+  "style": "coup_poing",
+  "allure": "lourd"
+ },
+ "35": {
+  "morphotype": "Quadrupede",
+  "style": "griffes",
+  "allure": "lourd"
+ },
+ "36": {
+  "morphotype": "Volant",
+  "style": "ecrasement",
+  "allure": "trot"
+ },
+ "37": {
+  "morphotype": "Massif",
+  "style": "ecrasement",
+  "allure": "lourd"
+ },
+ "38": {
+  "morphotype": "Volant",
+  "style": "bec",
+  "allure": "standard"
+ }
+}

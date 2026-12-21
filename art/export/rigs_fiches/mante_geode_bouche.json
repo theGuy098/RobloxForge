@@ -1,0 +1,298 @@
+{
+ "numero": 20,
+ "id": "mante_geode_bouche",
+ "morphotype": "Bipede",
+ "hauteur": 2.364,
+ "cap_deg": 85.3,
+ "triangles": 2980,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bassin": [
+   0.0,
+   0.181,
+   0.33
+  ],
+  "Poitrine": [
+   0.0,
+   0.181,
+   0.66
+  ],
+  "Cou": [
+   0.0,
+   0.181,
+   1.253
+  ],
+  "Tete": [
+   0.0,
+   -0.25,
+   0.56
+  ],
+  "EpauleG": [
+   0.074,
+   -1.057,
+   1.363
+  ],
+  "CoudeG": [
+   0.074,
+   -1.057,
+   1.337
+  ],
+  "MainG": [
+   0.074,
+   -1.057,
+   1.316
+  ],
+  "HancheG": [
+   0.48,
+   0.181,
+   0.236
+  ],
+  "GenouG": [
+   0.48,
+   0.181,
+   0.13
+  ],
+  "PiedG": [
+   0.48,
+   0.181,
+   0.028
+  ],
+  "EpauleD": [
+   -0.207,
+   -0.597,
+   1.355
+  ],
+  "CoudeD": [
+   -0.207,
+   -0.597,
+   1.12
+  ],
+  "MainD": [
+   -0.207,
+   -0.597,
+   0.935
+  ],
+  "HancheD": [
+   -0.48,
+   0.181,
+   0.236
+  ],
+  "GenouD": [
+   -0.48,
+   0.181,
+   0.13
+  ],
+  "PiedD": [
+   -0.48,
+   0.181,
+   0.028
+  ]
+ },
+ "parties": {
+  "Poitrine": {
+   "darkgap": [
+    -0.274,
+    -0.356,
+    0.74
+   ],
+   "teallight": [
+    -0.299,
+    -0.426,
+    0.716
+   ],
+   "beigeshade": [
+    0.068,
+    -0.223,
+    1.05
+   ],
+   "beige": [
+    0.155,
+    -0.261,
+    0.943
+   ],
+   "navypot": [
+    0.295,
+    0.533,
+    0.597
+   ],
+   "rimblue": [
+    0.57,
+    0.502,
+    0.767
+   ],
+   "potinner": [
+    0.246,
+    0.544,
+    0.537
+   ],
+   "gemcap": [
+    0.608,
+    0.442,
+    0.814
+   ]
+  },
+  "Tete": {
+   "tealdeep": [
+    -0.228,
+    -0.299,
+    1.259
+   ],
+   "darkgap": [
+    0.032,
+    -0.378,
+    1.287
+   ],
+   "teallight": [
+    -0.112,
+    -0.339,
+    1.602
+   ],
+   "coral": [
+    -0.211,
+    -0.163,
+    0.579
+   ],
+   "toothpeach": [
+    0.208,
+    -0.423,
+    1.344
+   ],
+   "yelloweye": [
+    0.04,
+    -0.427,
+    1.474
+   ],
+   "navypot": [
+    0.575,
+    0.157,
+    1.466
+   ]
+  },
+  "Bassin": {
+   "darkgap": [
+    -0.3,
+    -0.358,
+    0.413
+   ],
+   "coral": [
+    -0.09,
+    -0.173,
+    0.365
+   ]
+  },
+  "Cou": {
+   "coral": [
+    0.061,
+    -0.252,
+    2.076
+   ],
+   "gemcap": [
+    0.709,
+    0.464,
+    1.365
+   ],
+   "lidblue": [
+    0.28,
+    0.572,
+    1.701
+   ]
+  },
+  "EpauleD": {
+   "tealdark": [
+    -0.195,
+    -0.561,
+    1.251
+   ],
+   "darkgap": [
+    -0.256,
+    0.114,
+    0.997
+   ]
+  },
+  "CoudeG": {
+   "glow": [
+    0.072,
+    -1.055,
+    1.337
+   ]
+  },
+  "CoudeD": {
+   "potinner": [
+    -0.13,
+    -1.098,
+    1.233
+   ]
+  },
+  "MainD": {
+   "coral": [
+    -0.127,
+    -1.25,
+    1.247
+   ]
+  }
+ },
+ "affectation": {
+  "torso": "Poitrine",
+  "head_dark": "Tete",
+  "face_plate": "Tete",
+  "mouth_cavity": "Tete",
+  "chest_low": "Poitrine",
+  "chest_facet": "Tete",
+  "belly_dark": "Bassin",
+  "abdomen_trunk": "Tete",
+  "abdomen_lobe": "Bassin",
+  "abdomen_blade": "Bassin",
+  "helm": "Tete",
+  "crest_spike": "Tete",
+  "crest_right": "Tete",
+  "crest_left": "Tete",
+  "jaw_back": "Tete",
+  "fang_1": "Tete",
+  "fang_2": "Tete",
+  "fang_3": "Tete",
+  "fang_4": "Tete",
+  "fang_5": "Tete",
+  "fang_6": "Tete",
+  "bib": "Poitrine",
+  "bib_ledge_a": "Poitrine",
+  "bib_ledge_b": "Poitrine",
+  "eye_left": "Tete",
+  "eye_right": "Tete",
+  "antenna_left": "Cou",
+  "antenna_right": "Cou",
+  "arm_left": "EpauleD",
+  "wrist_spark": "CoudeG",
+  "wrist_dark": "CoudeD",
+  "claw_upper": "MainD",
+  "claw_hook": "MainD",
+  "claw_lower": "MainD",
+  "arm_right": "EpauleD",
+  "arm_right_low": "EpauleD",
+  "pot_body": "Poitrine",
+  "pot_rim": "Poitrine",
+  "pot_floor": "Poitrine",
+  "gem_bowl_1": "Cou",
+  "gem_bowl_2": "Poitrine",
+  "gem_bowl_3": "Poitrine",
+  "gem_bowl_4": "Poitrine",
+  "gem_bowl_5": "Poitrine",
+  "gem_bowl_6": "Poitrine",
+  "gem_bowl_7": "Cou",
+  "gem_bowl_8": "Cou",
+  "gem_bowl_9": "Poitrine",
+  "gem_bowl_10": "Poitrine",
+  "gem_bowl_11": "Cou",
+  "pot_lid": "Cou",
+  "lid_lip": "Tete",
+  "gem_lid_1": "Cou",
+  "gem_lid_2": "Cou",
+  "gem_lid_3": "Cou",
+  "gem_lid_4": "Cou",
+  "gem_lid_5": "Cou",
+  "gem_lid_6": "Cou"
+ }
+}

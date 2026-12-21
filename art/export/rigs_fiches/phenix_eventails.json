@@ -1,0 +1,272 @@
+{
+ "numero": 33,
+ "id": "phenix_eventails",
+ "morphotype": "Volant",
+ "hauteur": 2.321,
+ "cap_deg": 6.8,
+ "triangles": 2982,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   0.075,
+   1.197
+  ],
+  "Tete": [
+   0.0,
+   0.031,
+   1.267
+  ],
+  "AileG": [
+   0.324,
+   0.075,
+   1.372
+  ],
+  "BoutAileG": [
+   1.154,
+   0.244,
+   1.329
+  ],
+  "SerreG": [
+   0.404,
+   -0.137,
+   0.434
+  ],
+  "AileD": [
+   -0.469,
+   0.075,
+   1.372
+  ],
+  "BoutAileD": [
+   -1.27,
+   -0.038,
+   1.469
+  ],
+  "SerreD": [
+   -0.16,
+   -0.201,
+   0.497
+  ]
+ },
+ "parties": {
+  "Corps": {
+   "bodyred": [
+    -0.027,
+    0.119,
+    0.645
+   ],
+   "cream": [
+    -0.008,
+    -0.03,
+    1.302
+   ],
+   "goldyellow": [
+    0.171,
+    0.287,
+    0.593
+   ],
+   "patternred": [
+    0.404,
+    0.035,
+    0.979
+   ]
+  },
+  "AileG": {
+   "crestpink": [
+    0.282,
+    0.429,
+    0.729
+   ],
+   "bodyred": [
+    0.457,
+    0.134,
+    1.22
+   ],
+   "goldyellow": [
+    0.811,
+    0.085,
+    1.139
+   ],
+   "wingyellow": [
+    1.003,
+    0.142,
+    1.103
+   ]
+  },
+  "Tete": {
+   "bodyred": [
+    -0.063,
+    -0.09,
+    1.294
+   ],
+   "goldyellow": [
+    -0.066,
+    -0.347,
+    1.172
+   ],
+   "crestpink": [
+    -0.071,
+    -0.065,
+    1.515
+   ],
+   "eyedark": [
+    0.043,
+    -0.34,
+    1.263
+   ],
+   "patternred": [
+    -0.335,
+    -0.094,
+    1.582
+   ]
+  },
+  "AileD": {
+   "bodyred": [
+    -0.798,
+    -0.017,
+    1.22
+   ],
+   "goldyellow": [
+    -0.884,
+    -0.104,
+    1.024
+   ],
+   "wingyellow": [
+    -0.829,
+    -0.057,
+    0.781
+   ]
+  },
+  "BoutAileD": {
+   "wingyellow": [
+    -1.57,
+    -0.195,
+    1.518
+   ],
+   "goldyellow": [
+    -1.422,
+    -0.188,
+    1.542
+   ]
+  },
+  "BoutAileG": {
+   "wingyellow": [
+    1.424,
+    0.176,
+    1.271
+   ],
+   "goldyellow": [
+    1.358,
+    0.161,
+    1.253
+   ]
+  },
+  "SerreD": {
+   "goldyellow": [
+    -0.237,
+    -0.184,
+    0.18
+   ]
+  },
+  "SerreG": {
+   "goldyellow": [
+    0.314,
+    -0.119,
+    0.22
+   ]
+  }
+ },
+ "affectation": {
+  "body": "Corps",
+  "rump": "Corps",
+  "back_feathers": "AileG",
+  "chest": "Corps",
+  "chest_bib": "Corps",
+  "chest_edge": "Corps",
+  "neck": "Tete",
+  "head": "Tete",
+  "beak": "Tete",
+  "crest_a": "Tete",
+  "crest_b": "Tete",
+  "crest_d": "Tete",
+  "crest_c": "Tete",
+  "eye": "Tete",
+  "arm_L": "AileD",
+  "arm_R": "AileG",
+  "shoulder_L": "AileD",
+  "shoulder_cap_L": "AileD",
+  "shoulder_R": "AileG",
+  "shoulder_cap_R": "AileG",
+  "slat_1.L": "BoutAileD",
+  "slat_panel_1.L": "BoutAileD",
+  "inlay_core_1.L": "Corps",
+  "inlay_1.L": "Tete",
+  "slat_2.L": "BoutAileD",
+  "slat_panel_2.L": "BoutAileD",
+  "inlay_core_2.L": "Corps",
+  "inlay_2.L": "Tete",
+  "slat_3.L": "BoutAileD",
+  "slat_panel_3.L": "BoutAileD",
+  "inlay_core_3.L": "Corps",
+  "inlay_3.L": "Tete",
+  "slat_4.L": "BoutAileD",
+  "slat_panel_4.L": "BoutAileD",
+  "inlay_core_4.L": "Corps",
+  "inlay_4.L": "Tete",
+  "slat_5.L": "BoutAileD",
+  "slat_panel_5.L": "AileD",
+  "inlay_core_5.L": "Corps",
+  "inlay_5.L": "Corps",
+  "slat_6.L": "AileD",
+  "slat_panel_6.L": "AileD",
+  "inlay_core_6.L": "Corps",
+  "inlay_6.L": "Corps",
+  "slat_7.L": "AileD",
+  "slat_panel_7.L": "AileD",
+  "inlay_core_7.L": "Corps",
+  "inlay_7.L": "Corps",
+  "slat_8.L": "AileD",
+  "slat_panel_8.L": "AileD",
+  "wing_bone_L": "AileD",
+  "slat_1.R": "AileG",
+  "slat_panel_1.R": "AileG",
+  "inlay_core_1.R": "Corps",
+  "inlay_1.R": "Tete",
+  "slat_2.R": "BoutAileG",
+  "slat_panel_2.R": "AileG",
+  "inlay_core_2.R": "Corps",
+  "inlay_2.R": "Tete",
+  "slat_3.R": "BoutAileG",
+  "slat_panel_3.R": "BoutAileG",
+  "inlay_core_3.R": "Corps",
+  "inlay_3.R": "Tete",
+  "slat_4.R": "BoutAileG",
+  "slat_panel_4.R": "BoutAileG",
+  "inlay_core_4.R": "Corps",
+  "inlay_4.R": "Corps",
+  "slat_5.R": "BoutAileG",
+  "slat_panel_5.R": "BoutAileG",
+  "inlay_core_5.R": "Corps",
+  "inlay_5.R": "Corps",
+  "slat_6.R": "BoutAileG",
+  "slat_panel_6.R": "AileG",
+  "inlay_core_6.R": "Corps",
+  "inlay_6.R": "Corps",
+  "slat_7.R": "AileG",
+  "slat_panel_7.R": "AileG",
+  "inlay_core_7.R": "Corps",
+  "inlay_7.R": "Corps",
+  "slat_8.R": "AileG",
+  "slat_panel_8.R": "AileG",
+  "wing_bone_R": "AileG",
+  "leg_L": "SerreD",
+  "toes_L": "SerreD",
+  "leg_R": "SerreG",
+  "toes_R": "SerreG",
+  "tail": "Corps"
+ }
+}

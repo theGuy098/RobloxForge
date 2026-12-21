@@ -1,0 +1,227 @@
+{
+ "numero": 34,
+ "id": "golem_livre_rose",
+ "morphotype": "Massif",
+ "hauteur": 2.449,
+ "cap_deg": 25.5,
+ "triangles": 2984,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bassin": [
+   0.0,
+   -0.03,
+   0.561
+  ],
+  "Poitrine": [
+   0.0,
+   -0.03,
+   0.9
+  ],
+  "Tete": [
+   0.0,
+   -0.23,
+   0.502
+  ],
+  "EpauleG": [
+   0.314,
+   0.097,
+   1.162
+  ],
+  "CoudeG": [
+   0.314,
+   0.097,
+   0.898
+  ],
+  "PoingG": [
+   0.314,
+   0.097,
+   0.69
+  ],
+  "HancheG": [
+   0.248,
+   0.088,
+   0.552
+  ],
+  "GenouG": [
+   0.248,
+   0.088,
+   0.303
+  ],
+  "PiedG": [
+   0.248,
+   0.088,
+   0.066
+  ],
+  "EpauleD": [
+   -0.697,
+   -0.391,
+   0.917
+  ],
+  "CoudeD": [
+   -0.697,
+   -0.391,
+   0.649
+  ],
+  "PoingD": [
+   -0.697,
+   -0.391,
+   0.438
+  ],
+  "HancheD": [
+   -0.328,
+   -0.162,
+   0.504
+  ],
+  "GenouD": [
+   -0.328,
+   -0.162,
+   0.323
+  ],
+  "PiedD": [
+   -0.328,
+   -0.162,
+   0.151
+  ]
+ },
+ "parties": {
+  "Bassin": {
+   "stonewhite": [
+    -0.066,
+    -0.019,
+    0.583
+   ]
+  },
+  "Tete": {
+   "stonewhite": [
+    -0.2,
+    -0.212,
+    1.114
+   ],
+   "leather": [
+    -0.383,
+    -0.302,
+    0.875
+   ],
+   "eyeyellow": [
+    -0.155,
+    -0.327,
+    0.988
+   ],
+   "tongueviolet": [
+    -0.136,
+    -0.354,
+    0.74
+   ]
+  },
+  "PoingD": {
+   "stonewhite": [
+    -0.803,
+    -0.461,
+    0.739
+   ]
+  },
+  "EpauleD": {
+   "leather": [
+    -0.657,
+    -0.374,
+    0.613
+   ]
+  },
+  "EpauleG": {
+   "stonewhite": [
+    0.444,
+    0.15,
+    0.821
+   ],
+   "leather": [
+    0.316,
+    0.136,
+    0.897
+   ]
+  },
+  "PoingG": {
+   "stonewhite": [
+    0.381,
+    -0.001,
+    0.76
+   ]
+  },
+  "PiedD": {
+   "stonewhite": [
+    -0.349,
+    -0.19,
+    0.316
+   ]
+  },
+  "PiedG": {
+   "stonewhite": [
+    0.251,
+    0.065,
+    0.282
+   ]
+  },
+  "Poitrine": {
+   "bookpink": [
+    -0.309,
+    -0.045,
+    1.65
+   ],
+   "pagewhite": [
+    -0.327,
+    0.208,
+    1.54
+   ],
+   "bookpinkdark": [
+    -0.392,
+    0.362,
+    1.721
+   ],
+   "gold": [
+    -0.159,
+    0.087,
+    1.657
+   ],
+   "leather": [
+    0.119,
+    0.345,
+    1.363
+   ]
+  }
+ },
+ "affectation": {
+  "body_core": "Bassin",
+  "head_core": "Tete",
+  "head_top": "Tete",
+  "brow_l": "Tete",
+  "brow_r": "Tete",
+  "head_leather": "Tete",
+  "face_leather_l": "Tete",
+  "eye_l": "Tete",
+  "eye_r": "Tete",
+  "tongue_l": "Tete",
+  "tongue": "Tete",
+  "tongue_r": "Tete",
+  "fist_r": "PoingD",
+  "arm_strap_r": "EpauleD",
+  "arm_l": "EpauleG",
+  "arm_strap_l": "EpauleG",
+  "fist_l": "PoingG",
+  "foot_l": "PiedD",
+  "foot_r": "PiedG",
+  "belly_plate": "Bassin",
+  "book_cover": "Poitrine",
+  "pages_block": "Poitrine",
+  "book_back": "Poitrine",
+  "book_rim_top": "Poitrine",
+  "frame_gold": "Poitrine",
+  "diamond_gold": "Poitrine",
+  "clasp_plate": "Poitrine",
+  "book_strap_r": "Poitrine",
+  "clasp_bolt": "Poitrine",
+  "strap_chest": "Poitrine"
+ }
+}

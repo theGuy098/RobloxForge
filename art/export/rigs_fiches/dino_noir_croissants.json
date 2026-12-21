@@ -1,0 +1,366 @@
+{
+ "numero": 29,
+ "id": "dino_noir_croissants",
+ "morphotype": "BipedeBestial",
+ "hauteur": 2.405,
+ "cap_deg": 19.2,
+ "triangles": 2978,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bassin": [
+   0.0,
+   0.096,
+   0.695
+  ],
+  "Poitrine": [
+   0.0,
+   0.096,
+   0.945
+  ],
+  "Cou": [
+   0.0,
+   0.096,
+   1.445
+  ],
+  "Tete": [
+   0.0,
+   -0.334,
+   1.23
+  ],
+  "Machoire": [
+   0.0,
+   0.018,
+   1.401
+  ],
+  "EpauleG": [
+   0.349,
+   -0.063,
+   1.259
+  ],
+  "CoudeG": [
+   0.349,
+   -0.063,
+   0.985
+  ],
+  "MainG": [
+   0.349,
+   -0.063,
+   0.769
+  ],
+  "HancheG": [
+   0.569,
+   0.179,
+   0.945
+  ],
+  "GenouG": [
+   0.569,
+   0.179,
+   0.522
+  ],
+  "PiedG": [
+   0.569,
+   0.179,
+   0.118
+  ],
+  "EpauleD": [
+   -0.416,
+   -0.33,
+   1.259
+  ],
+  "CoudeD": [
+   -0.416,
+   -0.33,
+   0.985
+  ],
+  "MainD": [
+   -0.416,
+   -0.33,
+   0.769
+  ],
+  "HancheD": [
+   -0.587,
+   -0.133,
+   0.945
+  ],
+  "GenouD": [
+   -0.587,
+   -0.133,
+   0.522
+  ],
+  "PiedD": [
+   -0.587,
+   -0.133,
+   0.118
+  ]
+ },
+ "parties": {
+  "Poitrine": {
+   "bodydark": [
+    -0.061,
+    0.103,
+    0.934
+   ],
+   "bellypink": [
+    0.229,
+    -0.422,
+    1.02
+   ]
+  },
+  "Cou": {
+   "bodydark": [
+    -0.03,
+    -0.126,
+    1.293
+   ],
+   "bodymid": [
+    -0.225,
+    0.445,
+    1.214
+   ],
+   "glowpink": [
+    0.166,
+    -0.006,
+    2.344
+   ]
+  },
+  "Bassin": {
+   "bellypink": [
+    0.28,
+    -0.335,
+    0.766
+   ],
+   "bodydark": [
+    -0.149,
+    0.974,
+    1.141
+   ],
+   "bodymid": [
+    0.034,
+    1.782,
+    1.415
+   ],
+   "glowpink": [
+    -0.353,
+    -0.929,
+    0.034
+   ]
+  },
+  "EpauleD": {
+   "bodymid": [
+    -0.497,
+    -0.069,
+    1.132
+   ],
+   "bodydark": [
+    -0.373,
+    -0.246,
+    1.021
+   ]
+  },
+  "EpauleG": {
+   "bodymid": [
+    0.296,
+    0.208,
+    1.132
+   ],
+   "bodydark": [
+    0.314,
+    -0.009,
+    1.011
+   ]
+  },
+  "Tete": {
+   "bodydark": [
+    -0.037,
+    -0.386,
+    1.587
+   ],
+   "mouthred": [
+    -0.051,
+    -0.4,
+    1.165
+   ],
+   "tooth": [
+    -0.103,
+    -0.525,
+    1.294
+   ],
+   "bodymid": [
+    -0.007,
+    -0.285,
+    1.705
+   ],
+   "eyeorange": [
+    -0.011,
+    -0.296,
+    1.642
+   ],
+   "hornred": [
+    -0.125,
+    -0.142,
+    1.666
+   ]
+  },
+  "Machoire": {
+   "bodydark": [
+    -0.046,
+    -0.388,
+    1.13
+   ],
+   "mouthred": [
+    -0.155,
+    -0.681,
+    1.288
+   ]
+  },
+  "HancheD": {
+   "bodydark": [
+    -0.58,
+    0.047,
+    0.78
+   ]
+  },
+  "GenouD": {
+   "bodydark": [
+    -0.615,
+    -0.005,
+    0.371
+   ]
+  },
+  "PiedD": {
+   "bodydark": [
+    -0.53,
+    -0.385,
+    0.107
+   ],
+   "hornred": [
+    -0.253,
+    -0.615,
+    0.083
+   ]
+  },
+  "HancheG": {
+   "bodydark": [
+    0.404,
+    0.403,
+    0.768
+   ]
+  },
+  "GenouG": {
+   "bodydark": [
+    0.446,
+    0.367,
+    0.368
+   ]
+  },
+  "PiedG": {
+   "bodydark": [
+    0.824,
+    0.038,
+    0.108
+   ],
+   "hornred": [
+    0.959,
+    -0.306,
+    0.084
+   ]
+  },
+  "CoudeD": {
+   "bodydark": [
+    -0.326,
+    -0.459,
+    0.831
+   ]
+  },
+  "MainD": {
+   "bodydark": [
+    -0.265,
+    -0.631,
+    0.725
+   ],
+   "hornred": [
+    -0.217,
+    -0.779,
+    0.663
+   ]
+  },
+  "CoudeG": {
+   "bodydark": [
+    0.408,
+    -0.194,
+    0.836
+   ]
+  },
+  "MainG": {
+   "bodydark": [
+    0.472,
+    -0.374,
+    0.725
+   ],
+   "hornred": [
+    0.526,
+    -0.52,
+    0.663
+   ]
+  }
+ },
+ "affectation": {
+  "torso_core": "Poitrine",
+  "chest": "Poitrine",
+  "neck": "Cou",
+  "belly_1": "Poitrine",
+  "belly_2": "Poitrine",
+  "belly_3": "Bassin",
+  "back_ridge": "Cou",
+  "shoulder_plate_l": "EpauleD",
+  "shoulder_plate_r": "EpauleG",
+  "head": "Tete",
+  "jaw": "Machoire",
+  "mouth_inner": "Tete",
+  "tongue": "Machoire",
+  "teeth": "Tete",
+  "brow_l": "Tete",
+  "eye_l": "Tete",
+  "brow_r": "Tete",
+  "eye_r": "Tete",
+  "horn_l": "Tete",
+  "horn_r": "Tete",
+  "tail_base": "Bassin",
+  "tail_tip": "Bassin",
+  "thigh_l_s0": "HancheD",
+  "thigh_l_s1": "GenouD",
+  "shin_l_s0": "HancheD",
+  "shin_l_s1": "GenouD",
+  "shin_l_s2": "PiedD",
+  "foot_l": "PiedD",
+  "toes_l": "PiedD",
+  "foot_claws_l": "PiedD",
+  "thigh_r_s0": "HancheG",
+  "thigh_r_s1": "GenouG",
+  "shin_r_s0": "HancheG",
+  "shin_r_s1": "GenouG",
+  "shin_r_s2": "PiedG",
+  "foot_r": "PiedG",
+  "toes_r": "PiedG",
+  "foot_claws_r": "PiedG",
+  "shoulder_l": "EpauleD",
+  "arm_l": "EpauleD",
+  "forearm_l": "CoudeD",
+  "hand_l": "MainD",
+  "hand_claws_l": "MainD",
+  "shoulder_r": "EpauleG",
+  "arm_r": "EpauleG",
+  "forearm_r": "CoudeG",
+  "hand_r": "MainG",
+  "hand_claws_r": "MainG",
+  "halo_ring": "Cou",
+  "glow_spot_0": "Bassin",
+  "glow_spot_1": "Bassin",
+  "glow_mote_0": "Cou",
+  "glow_mote_1": "Cou"
+ }
+}

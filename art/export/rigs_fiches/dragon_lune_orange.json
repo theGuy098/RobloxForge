@@ -1,0 +1,305 @@
+{
+ "numero": 8,
+ "id": "dragon_lune_orange",
+ "morphotype": "Volant",
+ "hauteur": 2.594,
+ "cap_deg": -3.3,
+ "triangles": 2999,
+ "pivots": {
+  "Racine": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Corps": [
+   0.0,
+   -0.114,
+   1.14
+  ],
+  "Tete": [
+   0.0,
+   0.092,
+   1.357
+  ],
+  "AileG": [
+   0.234,
+   -0.114,
+   1.242
+  ],
+  "BoutAileG": [
+   0.871,
+   0.189,
+   1.722
+  ],
+  "SerreG": [
+   0.166,
+   -0.146,
+   1.194
+  ],
+  "AileD": [
+   -0.234,
+   -0.114,
+   1.242
+  ],
+  "BoutAileD": [
+   -0.829,
+   0.278,
+   1.722
+  ],
+  "SerreD": [
+   -0.163,
+   -0.132,
+   1.189
+  ]
+ },
+ "parties": {
+  "SerreG": {
+   "orange": [
+    0.175,
+    0.01,
+    0.221
+   ],
+   "furdark": [
+    0.105,
+    -0.198,
+    0.892
+   ]
+  },
+  "SerreD": {
+   "orange": [
+    -0.188,
+    0.029,
+    0.221
+   ],
+   "furdark": [
+    -0.11,
+    -0.158,
+    0.874
+   ]
+  },
+  "Tete": {
+   "cream": [
+    0.024,
+    -0.071,
+    1.528
+   ],
+   "furdark": [
+    0.044,
+    -0.078,
+    1.916
+   ],
+   "orange": [
+    0.031,
+    -0.148,
+    1.787
+   ],
+   "ink": [
+    0.033,
+    -0.236,
+    1.841
+   ]
+  },
+  "Corps": {
+   "gold": [
+    -0.013,
+    -0.011,
+    0.55
+   ],
+   "furdark": [
+    -0.01,
+    -0.052,
+    1.102
+   ],
+   "cream": [
+    -0.396,
+    0.332,
+    0.866
+   ],
+   "gemamber": [
+    -0.457,
+    0.125,
+    0.956
+   ],
+   "redorange": [
+    -0.445,
+    0.065,
+    1.032
+   ],
+   "furmid": [
+    -0.385,
+    0.385,
+    0.637
+   ]
+  },
+  "AileD": {
+   "furdark": [
+    -0.285,
+    -0.09,
+    1.28
+   ],
+   "cream": [
+    -0.287,
+    -0.153,
+    1.35
+   ],
+   "furmid": [
+    -0.603,
+    0.379,
+    2.254
+   ],
+   "gold": [
+    -0.699,
+    0.392,
+    2.338
+   ]
+  },
+  "AileG": {
+   "furdark": [
+    0.309,
+    -0.131,
+    1.322
+   ],
+   "cream": [
+    0.247,
+    -0.217,
+    1.365
+   ],
+   "furmid": [
+    0.627,
+    0.307,
+    2.254
+   ],
+   "gold": [
+    0.724,
+    0.309,
+    2.338
+   ]
+  },
+  "BoutAileG": {
+   "furmid": [
+    1.138,
+    0.587,
+    2.086
+   ],
+   "orange": [
+    1.055,
+    0.541,
+    1.61
+   ],
+   "redorange": [
+    1.095,
+    0.564,
+    1.236
+   ],
+   "cream": [
+    1.161,
+    0.571,
+    1.506
+   ]
+  },
+  "BoutAileD": {
+   "furmid": [
+    -1.094,
+    0.728,
+    2.074
+   ],
+   "orange": [
+    -1.001,
+    0.661,
+    1.61
+   ],
+   "redorange": [
+    -1.034,
+    0.684,
+    1.233
+   ],
+   "cream": [
+    -1.107,
+    0.706,
+    1.511
+   ]
+  }
+ },
+ "affectation": {
+  "foot_R": "SerreG",
+  "foot_L": "SerreD",
+  "foot_collar_R": "Tete",
+  "foot_collar_L": "Tete",
+  "ankle_ring_R": "Corps",
+  "ankle_ring_L": "Corps",
+  "shin_R": "SerreG",
+  "shin_L": "SerreD",
+  "pelvis": "Corps",
+  "thigh_R": "SerreG",
+  "thigh_L": "SerreD",
+  "belly_diamond": "Corps",
+  "body_core": "Corps",
+  "neck": "Tete",
+  "arm_upper_L1": "AileD",
+  "forearm_L1": "AileD",
+  "arm_cuff_L1": "AileD",
+  "hand_L1": "Corps",
+  "arm_upper_R1": "AileG",
+  "forearm_R1": "AileG",
+  "arm_cuff_R1": "AileG",
+  "hand_R1": "Corps",
+  "arm_upper_L2": "AileD",
+  "forearm_L2": "AileD",
+  "arm_cuff_L2": "AileD",
+  "hand_L2": "SerreD",
+  "arm_upper_R2": "AileG",
+  "forearm_R2": "AileG",
+  "arm_cuff_R2": "AileG",
+  "hand_R2": "SerreG",
+  "shoulder_claw_R": "Corps",
+  "shoulder_claw_L": "Corps",
+  "gem_core": "Corps",
+  "gem_petal_R": "Corps",
+  "gem_petal_L": "Corps",
+  "head": "Tete",
+  "face": "Tete",
+  "brow_R": "Tete",
+  "brow_L": "Tete",
+  "forehead": "Tete",
+  "cheek_R": "Tete",
+  "cheek_L": "Tete",
+  "crest_fin_R": "AileG",
+  "crest_fin_L": "AileD",
+  "crest_fin_tip_R": "AileG",
+  "crest_fin_tip_L": "AileD",
+  "crest_spike": "Tete",
+  "crest_side_R": "Tete",
+  "crest_side_L": "Tete",
+  "horn_R": "Tete",
+  "horn_L": "Tete",
+  "wing_frame_R": "BoutAileG",
+  "wing_frame_L": "BoutAileD",
+  "wing_bone_inner_R": "AileG",
+  "wing_bone_inner_L": "AileD",
+  "wing_membrane_R": "BoutAileG",
+  "wing_membrane_L": "BoutAileD",
+  "wing_lower_R": "BoutAileG",
+  "wing_lower_L": "BoutAileD",
+  "wing_joint_R": "AileG",
+  "wing_joint_L": "AileD",
+  "wing_claw_R": "AileG",
+  "wing_claw_L": "AileD",
+  "wing_crescent_R": "BoutAileG",
+  "wing_crescent_L": "BoutAileD",
+  "wing_star_R": "BoutAileG",
+  "wing_star_L": "BoutAileD",
+  "wing_stripe_R": "BoutAileG",
+  "wing_stripe_L": "BoutAileD",
+  "wing_stripe_low_R": "BoutAileG",
+  "wing_stripe_low_L": "BoutAileD",
+  "wing_plaque_R": "AileG",
+  "wing_plaque_L": "AileD",
+  "tail_seg1": "Corps",
+  "tail_band": "Corps",
+  "tail_seg2": "Corps",
+  "tail_fin": "Corps",
+  "tail_tip": "Corps",
+  "eye_L": "Tete",
+  "eye_R": "Tete"
+ }
+}
