@@ -1,18 +1,15 @@
 """Assemble les icônes en planches de 1024 px (16 icônes de 256 px) et écrit leur index.
 
 Usage (Python avec Pillow, sans Blender) :
-  python3 art/blender/materiaux/assembler_planches.py <sortie de produire.py> [--ids asset1,asset2,...]
-
-Écrit <sortie>/planches/planche_001.png... et <sortie>/planches/index.json : {id: [planche, x, y]} (planche à partir
-de 1, x et y en pixels). Avec --ids (les numéros d'images Roblox, dans l'ordre des planches), écrit aussi
-src/shared/data/MaterialIcons.lua. Sans --ids, ce fichier n'est pas touché.
+  python3 art/blender/materiaux/assembler_planches.py <sortie de produire.py>
+      écrit <sortie>/planches/planche_001.png... et index.json : {id: [planche, x, y]} (planche à partir de 1, pixels)
+  python3 art/blender/materiaux/assembler_planches.py --lua <dossier des planches> <asset_ids.json>
+      après l'envoi sur Roblox, écrit src/shared/data/MaterialIcons.lua ; asset_ids.json = {"planche_001": "rbxassetid://..."}
 """
 import glob
 import json
 import os
 import sys
-
-from PIL import Image
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CONTENU = os.path.join(RACINE, "tools/gen/contenu")
@@ -37,7 +34,23 @@ def lua(planches, index):
     return "\n".join(lignes + ["\t},", "}", "", "return MaterialIcons", ""])
 
 
+def ecrire_lua(dossier, fichier_ids):
+    index = json.load(open(os.path.join(dossier, "index.json"), encoding="utf-8"))
+    envoyes = json.load(open(fichier_ids, encoding="utf-8"))
+    total = max(p for p, _, _ in index.values())
+    planches = [str(envoyes.get(f"planche_{p:03d}", "")).replace("rbxassetid://", "") for p in range(1, total + 1)]
+    manque = [p + 1 for p, v in enumerate(planches) if not v.isdigit()]
+    if manque:
+        sys.exit(f"planches sans numéro Roblox : {manque[:10]} ({len(manque)} au total)")
+    cible = os.path.join(RACINE, "src/shared/data/MaterialIcons.lua")
+    open(cible, "w", encoding="utf-8").write(lua(planches, index))
+    print("écrit", cible, ":", len(index), "icônes,", total, "planches")
+
+
 def main():
+    if sys.argv[1] == "--lua":
+        return ecrire_lua(sys.argv[2], sys.argv[3])
+    from PIL import Image
     sortie = sys.argv[1]
     dossier = os.path.join(sortie, "planches")
     os.makedirs(dossier, exist_ok=True)
@@ -55,13 +68,6 @@ def main():
         im.save(os.path.join(dossier, f"planche_{p + 1:03d}.png"), optimize=True)
     json.dump(index, open(os.path.join(dossier, "index.json"), "w", encoding="utf-8"), separators=(",", ":"))
     print(total, "planches,", len(index), "icônes")
-    if "--ids" in sys.argv:
-        planches = sys.argv[sys.argv.index("--ids") + 1].split(",")
-        if len(planches) != total or not all(p.isdigit() for p in planches):
-            sys.exit(f"--ids attend {total} numéros d'images")
-        cible = os.path.join(RACINE, "src/shared/data/MaterialIcons.lua")
-        open(cible, "w", encoding="utf-8").write(lua(planches, index))
-        print("écrit", cible)
 
 
 if __name__ == "__main__":
