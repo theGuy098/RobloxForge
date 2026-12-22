@@ -25,6 +25,27 @@ ItemStats.materialRarityWeights =
 	{ commun = 0.99, rare = 0.006, epique = 0.003, legendaire = 0.001 }
 ItemStats.rarityOrder = { "commun", "rare", "epique", "legendaire" }
 
+-- Rareté PROPRE d'un matériau (MaterialStats), différente de la variante @rare de chaque exemplaire :
+-- poids relatif d'un matériau dans un tirage de coffre ou de récolte.
+ItemStats.materialDrawWeights =
+	{ commun = 1, rare = 0.2, epique = 0.05, legendaire = 0.01 } :: { [string]: number }
+
+-- Tire un élément de `list` selon sa rareté propre (commun si absente). Un seul appel à `rng`.
+function ItemStats.pickByRarity(list: { any }, rng: () -> number): any
+	local total = 0
+	for _, entry in list do
+		total += ItemStats.materialDrawWeights[entry.rarity or "commun"] or 1
+	end
+	local at = rng() * total
+	for _, entry in list do
+		at -= ItemStats.materialDrawWeights[entry.rarity or "commun"] or 1
+		if at < 0 then
+			return entry
+		end
+	end
+	return list[#list]
+end
+
 -- Niveau arrondi à la dizaine inférieure, jamais sous 10.
 function ItemStats.snapLevel(level: number): number
 	return math.max(

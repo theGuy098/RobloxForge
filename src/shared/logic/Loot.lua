@@ -12,7 +12,7 @@ export type Context = {
 	weapons: { any },
 	categories: { string },
 	armor: { any },
-	materials: { { id: string, level: number } },
+	materials: { { id: string, level: number, rarity: string?, boss: boolean? } },
 }
 
 export type Drop = { defId: string, itemLevel: number, rarity: string, variant: number }
@@ -83,7 +83,8 @@ function Loot.chest(
 	local maxMaterial = math.clamp(math.ceil(playerLevel / 12) + spec.materialBonus, 1, 8)
 	local usable = {}
 	for _, material in ctx.materials do
-		if material.level <= maxMaterial then
+		-- Les drops de boss ne se gagnent que sur leur boss.
+		if material.level <= maxMaterial and not material.boss then
 			table.insert(usable, material)
 		end
 	end
@@ -92,7 +93,7 @@ function Loot.chest(
 		local rolls = spec.materialRollsMin
 			+ math.floor(rng() * (spec.materialRollsMax - spec.materialRollsMin + 1))
 		for _ = 1, rolls do
-			local material = pick(usable, rng)
+			local material = ItemStats.pickByRarity(usable, rng)
 			merged[material.id] = (merged[material.id] or 0)
 				+ 1
 				+ math.floor(rng() * spec.materialCount)

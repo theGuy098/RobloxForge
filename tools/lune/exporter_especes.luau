@@ -54,6 +54,10 @@ for _, s in W.species do
 end
 local inv = {}
 for _, m in M.materials do
+	-- Les drops uniques sont du contenu (contenu/monstres), pas de l'inventaire de départ.
+	if m.source == "creature" then
+		continue
+	end
 	table.insert(
 		inv,
 		{

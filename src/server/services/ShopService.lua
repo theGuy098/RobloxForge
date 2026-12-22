@@ -30,9 +30,17 @@ local ShopService = {}
 
 local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
 
-local materials: { { id: string, level: number, family: string } } = {}
+-- Les marchands ne vendent pas les drops des créatures : ils se gagnent sur elles.
+local materials: { { id: string, level: number, family: string, comptoir: boolean? } } = {}
 for _, material in MaterialData.materials do
-	table.insert(materials, { id = material.id, level = material.level, family = material.family })
+	if material.source ~= "creature" then
+		table.insert(materials, {
+			id = material.id,
+			level = material.level,
+			family = material.family,
+			comptoir = table.find(material.provenance or {}, "boutique") ~= nil,
+		})
+	end
 end
 
 local context: Shop.Context = {
@@ -44,12 +52,10 @@ local context: Shop.Context = {
 	armor = ArmorData.pieces,
 	priceMultiplier = EquipmentData.priceMultiplier,
 	materialValue = function(id: string): number
-		for _, material in MaterialData.materials do
-			if material.id == id then
-				return CraftingData.materialBaseValue * material.level
-			end
-		end
-		return 0
+		local material = MaterialData.byId[id]
+		return if material
+			then material.value or CraftingData.materialBaseValue * material.level
+			else 0
 	end,
 }
 

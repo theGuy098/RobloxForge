@@ -69,31 +69,14 @@ return function()
 			end
 		end)
 
-		it(
-			"porte les tranches 6 à 8 à environ 15 : le seul canal restant est l'essence",
-			function()
-				-- Les tranches 6 à 8 n'ont aucun matériau de silhouette (catalogue limité au niveau 8) : seule l'essence
-				-- (5 % par tirage, quantité 1) reste. Le multiplicateur doit donc être proche du plafond de 15.
-				for tier = 6, 8 do
-					expect(LootTuning.tierMultipliers[tier] >= 14).to.be.ok()
-					expect(LootTuning.tierMultipliers[tier] <= 15).to.be.ok()
-				end
+		it("ne corrige plus aucune tranche : toutes ont des matériaux", function()
+			-- Les tranches 6 à 8 valaient environ 15 quand elles n'avaient que l'essence. Les drops uniques et
+			-- la fourchette de silhouette plafonnée (CreatureLoot) les ont ramenées à la référence.
+			for tier = 6, 8 do
+				expect(LootTuning.tierMultipliers[tier]).to.equal(1)
 			end
-		)
+		end)
 
-		it(
-			"atteint au moins 0,70 matériau par tirage sur les tranches 150+ (critère 1)",
-			function()
-				-- Taux d'essence par tirage (5 %, LootService) ; la quantité arrondie est celle de LootTuningApply.scaleCount.
-				local ESSENCE_RATE = 0.05
-				local TARGET = 0.70
-				for tier = 6, 8 do
-					local count = math.floor(1 * LootTuning.tierMultipliers[tier] + 0.5)
-					local perDrop = ESSENCE_RATE * count
-					expect(perDrop >= TARGET).to.be.ok()
-				end
-			end
-		)
 		it("déclare la tranche de référence 5 et des chiffres de calibration entiers", function()
 			expect(LootTuning.calibration.referenceTier).to.equal(5)
 			expect(LootTuning.calibration.legendaryKillTarget).to.equal(1500)
@@ -178,7 +161,10 @@ return function()
 		end)
 
 		it("ne signale plus ce monstre une fois sa quantité corrigée", function()
-			local multiplier = LootTuningApply.multiplierFor(150, LootTuning)
+			local multiplier = LootTuningApply.multiplierFor(150, {
+				tierMultipliers = { [6] = 14.63 },
+				pity = LootTuning.pity,
+			})
 			local after = monsterRow(150, 0.050 * multiplier)
 			expect(#thinMaterialAnomalies(after)).to.equal(0)
 			expect(after.materialsPerTrial >= LootAudit.MIN_MONSTER_UNITS).to.be.ok()

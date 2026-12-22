@@ -7,11 +7,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
+local Bestiary = require(Shared.data.Bestiary)
 local Categories = require(Shared.data.combat.Categories)
 local ConsumableData = require(Shared.data.ConsumableData)
+local CraftRecipeData = require(Shared.data.CraftRecipeData)
 local ItemLore = require(Shared.data.ItemLore)
 local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
+local MaterialInfo = require(Shared.logic.MaterialInfo)
 local MaterialLore = require(Shared.data.MaterialLore)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
@@ -42,9 +45,21 @@ local weaponById: { [string]: any } = {}
 for _, weapon in WeaponCatalog.weapons do
 	weaponById[weapon.id] = weapon
 end
-local materialById: { [string]: any } = {}
-for _, material in MaterialData.materials do
-	materialById[material.id] = material
+local materialById = MaterialData.byId
+local speciesName: { [string]: string } = {}
+for _, zone in (Bestiary :: any).zones do
+	for _, list in { zone.species, zone.bosses } do
+		for _, species in list do
+			speciesName[species.id] = species.name
+		end
+	end
+end
+local recipesByInput: { [string]: { any } } = {}
+for _, recipe in CraftRecipeData.recipes do
+	for _, input in recipe.inputs do
+		recipesByInput[input.material] = recipesByInput[input.material] or {}
+		table.insert(recipesByInput[input.material], recipe)
+	end
 end
 
 local function consumableOf(id: string): any
@@ -134,6 +149,55 @@ local function skillRow(parent: Instance, name: string, text: string)
 	end)
 end
 
+-- Fiche d'un matériau : rareté propre, élément, stats, poids, valeur, provenance et usages.
+local function materialSheet(root: Instance, material: any, order: number)
+	local function add(text: string, color: Color3?, size: number?)
+		line(root, text, color or INK, size or 14).LayoutOrder = order
+		order += 1
+	end
+	if material.stats == nil then
+		return
+	end
+	add(
+		`Rareté propre : {Strings.get("item_rarity_" .. material.rarity)}  ·  Élément : {MaterialInfo.ELEMENTS[material.element or ""] or "aucun"}`,
+		nil,
+		15
+	)
+	local stats = {}
+	for _, entry in MaterialInfo.STATS do
+		table.insert(stats, `{entry[2]} {material.stats[entry[1]]}`)
+	end
+	add(table.concat(stats, "  ·  "))
+	add(`Poids : {material.weight}  ·  Valeur : {material.value} écus`)
+	local sources = {}
+	for _, code in material.provenance do
+		table.insert(
+			sources,
+			MaterialInfo.source(code, function(id)
+				return speciesName[id] or id
+			end)
+		)
+	end
+	add("Provenance : " .. table.concat(sources, " ; "))
+	local usages = {}
+	for _, usage in material.usages do
+		table.insert(usages, MaterialInfo.USAGES[usage] or usage)
+	end
+	add("Usages : " .. table.concat(usages, ", "))
+	local outputs, seen = {}, {}
+	for _, recipe in recipesByInput[material.id] or {} do
+		local kind = if recipe.output.kind == "material" then "material_" else "consumable_"
+		local output = Strings.get(kind .. recipe.output.id)
+		if not seen[output] and #outputs < 5 then
+			seen[output] = true
+			table.insert(outputs, `{output} ({Strings.get("station_" .. recipe.station)})`)
+		end
+	end
+	if #outputs > 0 then
+		add("Permet de fabriquer : " .. table.concat(outputs, ", "), MUTED)
+	end
+end
+
 -- Construit la fiche dans `parent` et renvoie son cadre (hauteur automatique).
 function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	local rarity = spec.rarity or "commun"
@@ -151,11 +215,11 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	head.BackgroundTransparency = 1
 	head.LayoutOrder = 1
 	local base, materialRarity = ItemStats.parseMaterialKey(spec.id)
-	local iconRarity = if spec.kind == "material" then materialRarity else rarity
+	local iconRarity = if spec.kind == "material" then ItemIcon.materialRarity(spec.id) else rarity
 	local icon = ItemIcon.create(head, {
 		kind = spec.kind,
 		id = spec.id,
-		rarity = iconRarity,
+		rarity = if spec.kind == "material" then materialRarity else iconRarity,
 		itemLevel = spec.itemLevel,
 		count = spec.count,
 	}, 84)
@@ -260,6 +324,9 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		end
 	elseif spec.kind == "material" then
 		local material = materialById[base]
+		if material then
+			materialSheet(root, material, 10)
+		end
 		local text = (MaterialLore :: any)[base]
 			or (
 				"Un matériau de niveau "

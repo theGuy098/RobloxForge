@@ -15,6 +15,39 @@ Smithing.hardness = {
 	arcs = 1,
 }
 
+-- Part maximale de forge effective ajoutée par les stats des matériaux.
+Smithing.STATS_BONUS_MAX = 0.05
+
+-- Stats physiques qui comptent selon la pièce forgée.
+local function relevantStats(category: string): { string }
+	if string.sub(category, 1, 7) == "armure_" then
+		return { "durete", "souplesse", "vitalite" }
+	elseif string.sub(category, 1, 6) == "batons" then
+		return { "conduction" }
+	elseif category == "arcs" or category == "arbaletes" then
+		return { "souplesse", "durete" }
+	end
+	return { "tranchant", "durete" }
+end
+
+-- Bonus (0 à STATS_BONUS_MAX) : moyenne, pondérée par les quantités, des stats utiles à `category`.
+-- `entries` : { { stats = { durete = 0..100, ... }?, count = n }, ... }.
+function Smithing.statsBonus(category: string, entries: { any }): number
+	local wanted = relevantStats(category)
+	local sum, total = 0, 0
+	for _, entry in entries do
+		for _, name in wanted do
+			local value = if entry.stats then entry.stats[name] or 0 else 0
+			sum += math.clamp(value, 0, 100) * entry.count
+		end
+		total += entry.count * #wanted
+	end
+	if total <= 0 then
+		return 0
+	end
+	return Smithing.STATS_BONUS_MAX * sum / (100 * total)
+end
+
 Smithing.MAX_ENTRIES = 6
 Smithing.MAX_TOTAL = 50
 
