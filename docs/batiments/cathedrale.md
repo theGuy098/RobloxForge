@@ -13,7 +13,7 @@ Pour importer et poser le bâtiment : voir [`RECONSTRUCTION.md`](RECONSTRUCTION.
 
 | Kits | Meshes uniques | MeshParts posés | Triangles posés | Collisions | Lumières |
 |---|---|---|---|---|---|
-| 180 | 911 | 31 494 | 12 518 808 | 8 324 | 692 |
+| 184 | 965 | 31 448 | 17 520 400 | 8 351 | 692 |
 
 ## Secteurs
 
@@ -21,15 +21,15 @@ Vue de dessus, façade en bas (Y négatif dans Blender). Limites entre secteurs 
 
 | Secteur | MeshParts | Contenu |
 |---|---|---|
-| A1 | 2 899 | Hospice, Réfectoire (sud), Baptistère (ouest), angle sud-ouest du Grand Cloître et de son jardin |
-| B1 | 4 018 | façade, deux tours et beffrois, narthex, orgue, début de la nef, chapelles, parvis |
-| C1 | 2 944 | Salle des Gardes, Grand Vestibule, Salle des Banquets, Cour d'honneur, sud de la Salle du Trône, escalier secret |
-| A2 | 2 745 | Cuisines, Salle capitulaire, Dortoir, Galerie des Processions, Parvis des Forgerons, extrémité ouest du transept |
-| B2 | 5 112 | nef, croisée, flèche, transept, avant-chœur, début de la crypte et presque toute la prison |
-| C2 | 3 122 | nord de la Salle du Trône, appartements du Primat, Thermes, Archives, Salle des Cartes, Parvis des Fondeurs |
-| A3 | 3 474 | Bibliothèque capitulaire, Jardin des Simples, Scriptorium, Trésor, Sacristie |
-| B3 | 4 232 | chœur, sanctuaire, déambulatoire, chapelles hautes, crypte, ossuaire et salle des urnes |
-| C3 | 2 948 | Jardin des Cendres, Nécropole, Atelier des Verriers, Fonderie, Grande Forge sacrée |
+| A1 | 2 855 | Hospice, Réfectoire (sud), Baptistère (ouest), angle sud-ouest du Grand Cloître et de son jardin |
+| B1 | 4 057 | façade, deux tours et beffrois, narthex, orgue, début de la nef, chapelles, parvis |
+| C1 | 2 889 | Salle des Gardes, Grand Vestibule, Salle des Banquets, Cour d'honneur, sud de la Salle du Trône, escalier secret |
+| A2 | 2 769 | Cuisines, Salle capitulaire, Dortoir, Galerie des Processions, Parvis des Forgerons, extrémité ouest du transept |
+| B2 | 5 161 | nef, croisée, flèche, transept, avant-chœur, début de la crypte et presque toute la prison |
+| C2 | 2 993 | nord de la Salle du Trône, appartements du Primat, Thermes, Archives, Salle des Cartes, Parvis des Fondeurs |
+| A3 | 3 416 | Bibliothèque capitulaire, Jardin des Simples, Scriptorium, Trésor, Sacristie |
+| B3 | 4 336 | chœur, sanctuaire, déambulatoire, chapelles hautes, crypte, ossuaire et salle des urnes |
+| C3 | 2 972 | Jardin des Cendres, Nécropole, Atelier des Verriers, Fonderie, Grande Forge sacrée |
 
 Pose toujours B1, B2 et B3 ensemble : la nef, la crypte et la prison les traversent.
 
@@ -134,7 +134,7 @@ Les galeries (cloître, bas-côtés, galeries en L) sont données par le centre 
 
 Ce sont des valeurs de départ, non essayées dans Studio.
 
-- **Lighting** : `Technology = Future`, `ClockTime = 17`, `Brightness = 2`, `Ambient = (82, 66, 54)`, `OutdoorAmbient = (120, 116, 122)`, `EnvironmentDiffuseScale = 0.5`.
+- **Lighting** : `Technology = Future`, `ClockTime = 17`, `Brightness = 2`, `Ambient = (96, 72, 50)`, `OutdoorAmbient = (120, 116, 122)`, `EnvironmentDiffuseScale = 0.5`.
 - **Atmosphere** : `Density = 0.28`, `Haze = 1.5`, `Color = (199, 186, 170)`. **Bloom** : `Intensity = 0.5`, `Threshold = 1.6`, pour les vitraux et les flammes.
 - **Prison** : une zone locale avec `Ambient` autour de (34, 30, 32) garde le contraste entre torches et soupiraux.
 - **StreamingEnabled** : à activer obligatoirement. `StreamingMinRadius = 256`, `StreamingTargetRadius = 1024`. Au-delà, la silhouette lointaine demande un modèle simplifié, non fourni.
@@ -142,7 +142,9 @@ Ce sont des valeurs de départ, non essayées dans Studio.
 
 ## Limites connues
 
-- Version 1 : couleurs unies, aucune texture ni UV. Le détail et les textures relèvent de la phase 2 (§ 9 du brief).
+- Phase 2 (textures et détail) : toutes les matières opaques sont texturées, sauf flammes, braises et eau. Portail, nef, chœur, mobilier et prison sont refaits ; toits, arcs-boutants, triforium et quelques décors muraux gardent leur forme de la version 1, simplement texturée.
+- Une décimation automatique tient le plafond de 18 millions de triangles : sur certains meubles posés en grand nombre, les courbes sont moins fines que dans les gros plans de statues.
+- Les vues `plan_*.png` datent de la version 1 (couleurs unies) ; le plan, lui, n'a pas changé.
 - Pose vérifiée hors de Studio seulement (positions, échelle, orientation) ; aspect et performances jamais mesurés dans Roblox. C'est un bâtiment lourd : essaie d'abord sur un téléphone modeste.
 - Les portes et les grilles sont fixes, déjà ouvertes : aucune n'est animée.
 - Les 34 cellules se partagent 4 coques et 12 aménagements : certains reviennent deux ou trois fois, jamais dans deux cellules voisines.
