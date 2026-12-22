@@ -14,9 +14,9 @@ Pour importer et poser le bâtiment : voir [`RECONSTRUCTION.md`](RECONSTRUCTION.
 
 | Kits | Meshes uniques | MeshParts posés | Triangles posés | Collisions | Lumières |
 |---|---|---|---|---|---|
-| 180 | 745 | 31 540 | 17 843 498 | 13 650 | 516 |
+| 238 | 967 | 31 972 | 17 990 662 | 13 439 | 531 |
 
-Contrôles réussis hors de Studio : les 235 points de passage sont tous accessibles depuis le bout de l'allée ; les 31 540 pièces posées par l'assembleur correspondent au modèle Blender (écart maximal 0,006 stud).
+Contrôles réussis hors de Studio : les 235 points de passage sont tous accessibles depuis le bout de l'allée ; les 31 972 pièces posées par l'assembleur correspondent au modèle Blender (écart maximal 0,006 stud).
 
 ## Secteurs
 
@@ -24,15 +24,15 @@ Vue de dessus, façade en bas (Y négatif dans Blender). Limites entre secteurs 
 
 | Secteur | MeshParts | Contenu |
 |---|---|---|
-| A1 | 2 957 | quartier de l'**histoire**, Cloître des Rois |
-| B1 | 4 117 | portail, Nef d'Entrée, escalier d'apparat, accueil, Cour de l'Horloger, Cour du Puits, allée d'honneur |
-| C1 | 2 926 | quartier de la **nature et de l'alchimie**, Cloître des Simples |
-| A2 | 3 312 | quartier des **cartes et des astres**, Nef des Cartes, Cour des Pilotes, Cour des Étoiles |
-| B2 | 4 616 | Rotonde, grand escalier, coupole, quatre salles d'angle, début des nefs, archives souterraines |
-| C2 | 3 364 | quartier des **métiers**, Nef des Métiers, Cour des Forgerons, Cour des Tisserands |
-| A3 | 2 921 | quartier de la **magie**, Cloître des Songes |
-| B3 | 4 194 | Nef des Grimoires, trésors et Réserve interdite, Cour des Ormes, Cour des Vents |
-| C3 | 3 133 | quartier de l'**écriture**, Cloître des Poètes |
+| A1 | 3 024 | quartier de l'**histoire**, Cloître des Rois |
+| B1 | 4 247 | portail, Nef d'Entrée, escalier d'apparat, accueil, Cour de l'Horloger, Cour du Puits, allée d'honneur |
+| C1 | 3 003 | quartier de la **nature et de l'alchimie**, Cloître des Simples |
+| A2 | 3 302 | quartier des **cartes et des astres**, Nef des Cartes, Cour des Pilotes, Cour des Étoiles |
+| B2 | 4 695 | Rotonde, grand escalier, coupole, quatre salles d'angle, début des nefs, archives souterraines |
+| C2 | 3 302 | quartier des **métiers**, Nef des Métiers, Cour des Forgerons, Cour des Tisserands |
+| A3 | 2 988 | quartier de la **magie**, Cloître des Songes |
+| B3 | 4 213 | Nef des Grimoires, trésors et Réserve interdite, Cour des Ormes, Cour des Vents |
+| C3 | 3 198 | quartier de l'**écriture**, Cloître des Poètes |
 
 Pose toujours B1, B2 et B3 ensemble : l'axe principal les traverse. Le détail des salles par secteur est dans les tableaux ci-dessous.
 
@@ -159,9 +159,11 @@ Ce sont des valeurs de départ, non essayées dans Studio.
 
 ## Limites connues
 
-- **Version 1 : couleurs unies, sans texture.** Les petits objets restent simples ; textures et détails fins sont prévus dans une deuxième phase.
+- **Version 2 : matières texturées et détail fin** sur l'entrée, le portail, les rayonnages, les piliers, les fontaines, les arbres et une partie du mobilier. Restent simples : tables d'atelier, machines, maquettes, tableaux peints, vitrines, hautes toitures.
+- Les livres sont modélisés un par un sur les deux tablettes du bas ; au-dessus, ce sont des blocs dont la texture dessine les dos.
+- Les textures (`art/export/batiments/textures/`) doivent être importées avec le bâtiment : sans elles, il redevient uni.
 - Pose et parcours vérifiés par calcul, jamais dans Studio ; performances non mesurées. Le bâtiment frôle la limite fixée de 32 000 MeshParts : essaie-le tôt sur un téléphone.
 - Les portes sont fixes et ouvertes, les livres ne s'ouvrent pas, l'eau et les machines ne bougent pas.
-- Les 36 salles partagent les mêmes murs, voûtes et tribunes : elles se distinguent par le mobilier, les livres et le sol.
+- Les 36 salles partagent le même volume. Elles alternent cinq voûtes (plâtre, fresque, boiserie, ciel étoilé, coupole étoilée) et quatre sols (deux marbres, parquet, mosaïque) ; le bas des murs reste en pierre.
 - Les meubles n'ont que des collisions simples ; les petits objets n'en ont pas.
 - Les jeux de lumière des vitraux sur le sol visibles dans les aperçus viennent de Blender : Roblox ne colore pas la lumière qui traverse le verre.

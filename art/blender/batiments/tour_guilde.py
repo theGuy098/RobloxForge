@@ -17,6 +17,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import commun  # noqa: E402
+import details as D  # noqa: E402
 
 A = 600.0             # y de l'étrave
 W = 130.0             # profondeur d'une aile, galerie comprise
@@ -35,31 +36,90 @@ ASC = 285.0           # s des ascenseurs
 
 bat = commun.Batiment("tour_guilde", "Tour de la Guilde des Lames d'Azur", (1120, 1500), (2, 2))
 
-for cle, rgb, mat, tr, refl in [
-    ("Nacre", (236, 238, 240), "SmoothPlastic", 0, 0.03), ("Marbre", (206, 199, 186), "Marble", 0, 0),
-    ("Acier", (150, 164, 180), "Metal", 0, 0.05),
-    ("Or", (214, 170, 84), "Metal", 0, 0.1), ("Bleu", (22, 48, 104), "SmoothPlastic", 0, 0),
-    ("Azur", (28, 62, 128), "Fabric", 0, 0), ("Turquoise", (46, 150, 160), "Marble", 0, 0), ("Pelage", (176, 128, 92), "Fabric", 0, 0), ("Lagune", (112, 146, 166), "Marble", 0, 0.03),
-    ("Rouge", (122, 22, 34), "Fabric", 0, 0), ("Bois", (104, 62, 36), "Wood", 0, 0),
-    ("Sombre", (40, 44, 56), "Slate", 0, 0), ("Metal", (158, 164, 174), "Metal", 0, 0.05),
-    ("Verre", (132, 192, 238), "Glass", 0.76, 0.1), ("VerreB", (62, 138, 224), "Glass", 0.62, 0.12), ("VerreF", (22, 92, 196), "Glass", 0.46, 0.14),
-    ("Blanc", (236, 239, 242), "SmoothPlastic", 0, 0),
-    ("Eau", (44, 150, 172), "Glass", 0.3, 0.1), ("Pierre", (178, 170, 154), "Limestone", 0, 0),
-    ("Feuille", (58, 108, 60), "LeafyGrass", 0, 0), ("Cuir", (112, 62, 38), "Leather", 0, 0), ("Haie", (36, 78, 48), "LeafyGrass", 0, 0),
-    ("Papier", (230, 214, 178), "SmoothPlastic", 0, 0), ("Os", (224, 214, 188), "Limestone", 0, 0),
-    ("NeonT", (96, 226, 236), "Neon", 0, 0), ("NeonOr", (255, 212, 138), "Neon", 0, 0),
-    ("NeonFeu", (255, 112, 38), "Neon", 0, 0), ("NeonV", (128, 235, 140), "Neon", 0, 0),
+bat.angle_lisse = 38
+for cle, rgb, mat, tr, refl, tex in [
+    # structure et sols
+    ("Nacre", (240, 242, 244), "SmoothPlastic", 0, 0.03, "metal_blanc"), ("Blanc", (240, 243, 246), "SmoothPlastic", 0, 0, "metal_blanc"),
+    ("Lisse", (240, 242, 244), "SmoothPlastic", 0, 0.03, "platre"),
+    ("Marbre", (232, 227, 218), "Marble", 0, 0, "marbre"), ("MarbreB", (246, 246, 246), "Marble", 0, 0.03, "marbre"),
+    ("BleuM", (34, 62, 122), "Marble", 0, 0.03, "marbre"), ("Noir", (92, 100, 122), "Marble", 0, 0.03, "marbre_noir"),
+    ("Dalle", (240, 236, 228), "Marble", 0, 0.03, "dallage"), ("Lagune", (150, 186, 202), "Marble", 0, 0.03, "dallage"),
+    ("Mosaique", (70, 168, 186), "Marble", 0, 0.03, "mosaique"), ("Turquoise", (54, 160, 168), "Marble", 0, 0, "marbre"),
+    ("Pierre", (206, 200, 188), "Limestone", 0, 0, "pierre_lisse"), ("Sombre", (66, 72, 88), "Slate", 0, 0, "pierre_sombre"),
+    ("Parquet", (138, 88, 56), "WoodPlanks", 0, 0, "parquet"),
+    # métaux et bois
+    ("Or", (244, 200, 112), "Metal", 0, 0.1, "metal_martele"), ("Cisele", (242, 196, 108), "Metal", 0, 0.1, "or_cisele"),
+    ("Acier", (164, 176, 192), "Metal", 0, 0.05, "metal_brosse"), ("Metal", (182, 188, 198), "Metal", 0, 0.05, "metal_martele"),
+    ("Bois", (122, 74, 46), "Wood", 0, 0, "bois"), ("Sculpte", (128, 78, 48), "Wood", 0, 0, "bois_sculpte"),
+    # étoffes, cuirs, papier
+    ("Bleu", (30, 58, 122), "Fabric", 0, 0, "tissu_damas"), ("Azur", (38, 78, 156), "Fabric", 0, 0, "tissu_damas"),
+    ("Rouge", (142, 28, 42), "Fabric", 0, 0, "tissu_damas"), ("Lin", (238, 234, 224), "Fabric", 0, 0, "tissu_damas"),
+    ("Cuir", (132, 76, 48), "Leather", 0, 0, "cuir"), ("CuirB", (44, 64, 112), "Leather", 0, 0, "cuir"),
+    ("CuirR", (132, 40, 42), "Leather", 0, 0, "cuir"), ("CuirV", (44, 88, 70), "Leather", 0, 0, "cuir"),
+    ("Papier", (238, 224, 192), "SmoothPlastic", 0, 0, "papier"), ("Peau", (226, 176, 140), "SmoothPlastic", 0, 0, "platre"),
+    # bêtes
+    ("Pelage", (178, 122, 80), "Fabric", 0, 0, "fourrure"), ("Plume", (238, 226, 200), "Fabric", 0, 0, "plumes"),
+    ("PlumeB", (166, 112, 66), "Fabric", 0, 0, "plumes"), ("Ecaille", (52, 128, 138), "Slate", 0, 0, "ecailles"),
+    ("Os", (238, 226, 198), "Limestone", 0, 0, "ivoire"),
+    # verre, eau, végétaux
+    ("Verre", (132, 192, 238), "Glass", 0.76, 0.1, None), ("VerreB", (62, 138, 224), "Glass", 0.62, 0.12, None), ("VerreF", (22, 92, 196), "Glass", 0.46, 0.14, None),
+    ("Eau", (58, 168, 188), "Glass", 0.38, 0.1, "verre_souffle"), ("Filet", (206, 238, 244), "Glass", 0.3, 0.05, None),
+    ("Feuille", (74, 128, 66), "LeafyGrass", 0, 0, None), ("Feuille2", (112, 156, 78), "LeafyGrass", 0, 0, None),
+    ("Gazon", (92, 146, 78), "LeafyGrass", 0, 0, "feuillage"), ("Haie", (58, 112, 66), "LeafyGrass", 0, 0, "feuillage"),
+    ("Ecorce", (128, 98, 74), "Wood", 0, 0, "ecorce"), ("Terre", (78, 58, 44), "Slate", 0, 0, "pierre_lisse"),
+    ("NeonT", (96, 226, 236), "Neon", 0, 0, None), ("NeonOr", (255, 212, 138), "Neon", 0, 0, None),
+    ("NeonFeu", (255, 112, 38), "Neon", 0, 0, None), ("NeonV", (128, 235, 140), "Neon", 0, 0, None),
 ]:
-    bat.materiau(cle, rgb, mat, tr, refl, 1.6 if mat == "Neon" else 0)
+    bat.materiau(cle, rgb, mat, tr, refl, 1.6 if mat == "Neon" else 0, texture=tex)
 
 
 # --- outils de géométrie ------------------------------------------------------
+BRUTS = {"squelette_dragon"}          # pièces laissées telles quelles (déjà proches de 10 000 triangles)
+
+
+def pave(bm, m, sx, sy, sz, b=None):
+    """Boîte aux arêtes abattues, centrée sur l'origine de m."""
+    b = min(b or 0.14, 0.22 * min(sx, sy, sz))
+    d = (sx / 2, sy / 2, sz / 2)
+    v = {}
+    for i in (-1, 1):
+        for j in (-1, 1):
+            for k in (-1, 1):
+                s_ = (i, j, k)
+                for a in range(3):
+                    v[s_, a] = bm.verts.new(m @ Vector([s_[c] * (d[c] - (0 if c == a else b)) for c in range(3)]))
+    for a in range(3):
+        o, p = (a + 1) % 3, (a + 2) % 3
+        for e in (-1, 1):
+            def co(x, y):
+                t = [0, 0, 0]
+                t[a], t[o], t[p] = e, x, y
+                return tuple(t)
+            f = [v[co(x, y), a] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            bm.faces.new(f if e > 0 else f[::-1])
+            # chanfrein entre la face a (signe e) et la face o (signe g)
+            for g in (-1, 1):
+                q = [v[co(g, -1), a], v[co(g, 1), a], v[co(g, 1), o], v[co(g, -1), o]]
+                bm.faces.new(q if e * g < 0 else q[::-1])
+    for i in (-1, 1):
+        for j in (-1, 1):
+            for k in (-1, 1):
+                t = [v[(i, j, k), a] for a in range(3)]
+                bm.faces.new(t if i * j * k > 0 else t[::-1])
+
+
 class Q:
     """Enveloppe courte autour d'un Kit ; `m` = repère courant pour les sous-objets."""
 
     def __init__(self, nom, fichier):
-        self.k = bat.kit(nom, fichier)
+        self.nom = nom
+        self.k = bat.kits[nom] if nom in bat.kits else bat.kit(nom, fichier)
         self.m, self.a = Matrix.Identity(4), 0.0
+        self.fin = fichier not in ("enveloppe", "exterieur") and nom not in BRUTS
+
+    def place(self, mat):
+        """Reste-t-il des triangles pour détailler cette matière ?"""
+        return self.fin and len(self.k.bm(mat).faces) < 3600
 
     def tr(self, x=0, y=0, z=0, deg=0):
         self.a = math.radians(deg)
@@ -69,16 +129,24 @@ class Q:
     def b(self, mat, x, y, z, sx, sy, sz, deg=0, tilt=0):
         """Boîte : centre x, y ; z = dessous. tilt : bascule autour de X (degrés)."""
         c = self.m @ Vector((x, y, z + sz / 2))
+        if min(sx, sy, sz) >= 0.22 and mat[:4] not in ("Verr", "Neon") and self.place(mat):
+            r = Matrix.Rotation(self.a + math.radians(deg), 4, "Z")
+            pave(self.k.bm(mat), Matrix.Translation(c) @ (r @ Matrix.Rotation(math.radians(tilt), 4, "X") if tilt else r), sx, sy, sz)
+            return
         self.k.box(mat, None, c, (sx, sy, sz), self.a + math.radians(deg),
                    Matrix.Rotation(math.radians(tilt), 4, "X") if tilt else None)
 
     def t(self, mat, a, b, r1, r2=None, n=8):
+        if self.place(mat) and n > 4:
+            n = max(n, 14 if max(r1, r2 or 0) > 0.4 else 9)
         self.k.tube(mat, None, self.m @ Vector(a), self.m @ Vector(b), r1, r1 if r2 is None else r2, n)
 
     def p(self, mat, pts, r, n=6):
         """Tube continu le long d'une polyligne ; r = rayon ou liste de rayons."""
         pts = [self.m @ Vector(p) for p in pts]
         rs = r if isinstance(r, (list, tuple)) else [r] * len(pts)
+        if self.place(mat) and n > 4:
+            n = max(n, 12 if max(rs) > 0.4 else 8)
         bm = self.k.bm(mat)
         prec, cote = None, None
         d0 = (pts[1] - pts[0]).normalized()
@@ -102,6 +170,8 @@ class Q:
         """Révolution : profil [(rayon, z)] parcouru de bas en haut par l'extérieur."""
         bm = self.k.bm(mat)
         prec = None
+        if self.place(mat) and n > 5 and not deg:
+            n = max(n, 32 if max(p[0] for p in profil) > 2.5 else 20 if max(p[0] for p in profil) > 0.5 else 12)
         for r, h in profil:
             r = max(r, 0.02)
             an = [bm.verts.new(self.m @ Vector((x + r * math.cos(u), y + r * math.sin(u), z + h)))
@@ -139,6 +209,8 @@ class Q:
     def s(self, mat, x, y, z, r, ex=1, ey=1, ez=1, sub=1, deg=0, tilt=0):
         m = (self.m @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(deg), 4, "Z")
              @ Matrix.Rotation(math.radians(tilt), 4, "X") @ Matrix.Diagonal((r * ex, r * ey, r * ez, 1)))
+        if self.place(mat):
+            sub = max(sub, 3 if r > 1.4 else 2 if r > 0.25 else 1)
         bmesh.ops.create_icosphere(self.k.bm(mat), subdivisions=sub, radius=1, matrix=m)
 
     def e(self, mat, pts, vec):
@@ -515,6 +587,9 @@ for h in range(0, 1120, 80):
 BLEUS = ("Verre", "VerreB", "Verre")
 
 
+ORNE = {}            # poutres maîtresses blanches à orner (phase 2) : pièce -> [(a, b, rayon)]
+
+
 def facettes(q, G, dehors, boucle=False, saut=(), grosse=2.4, fine=0.5, div=3, neon=0.0, phase=0, ep=0.8,
              bande=None, aretes=None, teintes=BLEUS, genre=None, creux=0.3):
     """Nappe pliée en triangles, une seule épaisseur. bande(i, j) = valeur constante le long d'un pli : nervure maîtresse toutes les 4.
@@ -526,6 +601,8 @@ def facettes(q, G, dehors, boucle=False, saut=(), grosse=2.4, fine=0.5, div=3, n
         cle = (mat, *sorted((tuple(round(v, 1) for v in a), tuple(round(v, 1) for v in b))))
         if cle not in faits and (b - a).length > (4 if mat == "Blanc" else 0.5):
             faits.add(cle)
+            if mat == "Nacre" and (b - a).length > 24:
+                ORNE.setdefault(q.nom, []).append((q.m @ a, q.m @ b, r))
             q.t(mat, a, b, r, n=n)
     nc = len(G[0]) if boucle else len(G[0]) - 1
     for i in range(len(G) - 1):
@@ -1334,45 +1411,55 @@ q.k.col_rampe((0, -57, -10), (0, 0, 0), 64, 2)
 # MOBILIER (avant = -Y, origine au sol)
 # =============================================================================
 def siege(q, x, y, deg, haut="Azur", bois="Bois", dos=5.0):
-    """Chaise tournée vers -Y local."""
-    m, a = q.m, q.a
-    q.m = m @ Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(deg), 4, "Z")
-    q.a = a + math.radians(deg)
-    q.b(haut, 0, 0, 1.6, 2.2, 2.2, 0.5)
-    q.b(bois, 0, 1.1, 0, 2.3, 0.35, dos)
-    q.b(haut, 0, 0.85, 2.3, 1.8, 0.25, dos - 2.7)
-    for sx in (-0.95, 0.95):
-        q.b(bois, sx, -0.9, 0, 0.3, 0.3, 1.7)
-    q.m, q.a = m, a
+    """Chaise d'apparat tournée vers -Y local : pieds tournés, assise bombée, dossier galbé et fronton."""
+    k, m = q.k, q.m @ Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(deg), 4, "Z")
+    for s in (-1, 1):
+        D.tour(k, bois, [(.13, 0), (.2, .14), (.1, .4), (.2, 1.05), (.15, 1.55)], 6, m @ Matrix.Translation((s * .92, -.9, 0)), bouchons=False)
+        D.tube(k, bois, [m @ Vector(p) for p in ((s * .95, 1.35, 0), (s * .97, 1.0, 1.7), (s * .98, 1.12, 3.4), (s * .84, 1.42, dos))], .15, 5)
+        D.bille(k, bois, (s * .84, 1.42, dos + .12), .24, 6, m)
+    D.boite(k, bois, (0, 0, 1.68), (2.2, 2.15, .32), .05, m=m)
+    D.grille(k, haut, lambda u, v: ((u - .5) * 2.05, (v - .5) * 2.0, 1.8 + .46 * (1 - abs(2 * u - 1) ** 5) ** .5 * (1 - abs(2 * v - 1) ** 5) ** .5), 6, 5, m)
+    h0, h1 = 2.5, dos - .25
+    f = lambda u, v, e: ((u - .5) * (1.75 - .2 * v), 1.05 + .34 * v ** 2 - e * (.12 + .2 * math.sin(math.pi * u) ** .5 * math.sin(math.pi * v) ** .5), h0 + (h1 - h0) * v)
+    D.grille(k, haut, lambda u, v: f(u, v, 1), 4, 5, m)
+    D.grille(k, bois, lambda u, v: f(1 - u, v, -.8), 2, 3, m)
+    D.grille(k, bois, lambda u, v: ((u - .5) * 1.95, 1.3 - .16 * math.sin(math.pi * v), dos - .3 + (.35 + .42 * math.sin(math.pi * u)) * v), 6, 2, m)
 
 
-def livres(q, x0, x1, y, z, h, r, prof=1.3, mats=("Azur", "Rouge", "Cuir")):
+def livres(q, x0, x1, y, z, h, r, prof=1.3, mats=("CuirB", "CuirR", "Cuir")):
+    """Rangée de vrais livres : dos bombé, nerfs dorés, tranche de papier."""
     x = x0
     while x < x1 - 0.5:
-        w = r.uniform(0.5, 1.1)
-        if r.random() < 0.9:
-            q.b(r.choice(mats), x + w / 2, y, z, w * 0.92, prof, h * r.uniform(0.68, 0.96))
+        w = r.uniform(0.5, 1.05)
+        if r.random() < 0.93:
+            D.livre(q.k, r.choice(mats), "Papier", "Cisele", x, y - prof * .45, z, w * .94, h * r.uniform(0.7, 0.96), prof, q.m, 0, 2)
         x += w
 
 
-def epee(q, x, y, z, long, incl=0, lame="Metal"):
-    """Épée verticale pointe en bas (plan XZ)."""
-    m = q.m
-    q.m = m @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(incl), 4, "Y")
-    q.e(lame, [(-0.32, -0.08, 0.6), (0, -0.08, 0), (0.32, -0.08, 0.6), (0.32, -0.08, long), (-0.32, -0.08, long)], (0, 0.16, 0))
-    q.t("Or", (-1.1, 0, long), (1.1, 0, long), 0.17, n=5)
-    q.t("Cuir", (0, 0, long), (0, 0, long + 1.3), 0.15, n=5)
-    q.s("Or", 0, 0, long + 1.5, 0.28)
-    q.m = m
+def epee(q, x, y, z, long, incl=0, lame="Acier"):
+    """Épée verticale pointe en bas (plan XZ) : lame à arête, garde courbe, fusée torsadée, pommeau godronné."""
+    k = q.k
+    m = q.m @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(incl), 4, "Y")
+    bm = k.bm(lame)
+    ann = [[bm.verts.new(m @ Vector(p)) for p in ((-l, 0, h), (0, -.13 * e, h), (l, 0, h), (0, .13 * e, h))] for l, e, h in ((.02, .1, 0), (.26, .8, .8), (.34, 1, long * .55), (.4, 1, long))]
+    for a, b in zip(ann, ann[1:]):
+        for i in range(4):
+            bm.faces.new((a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i]))
+    D.tube(k, "Cisele", [m @ Vector(p) for p in ((-1.25, 0, long - .28), (-.7, 0, long - .02), (0, -.02, long + .08), (.7, 0, long - .02), (1.25, 0, long - .28))], lambda t: .11 + .11 * abs(2 * t - 1) ** 2, 6)
+    D.tour(k, "Cuir", [(.15, long + .1), (.19, long + .35), (.14, long + .6), (.19, long + .9), (.14, long + 1.25)], 6, m, bouchons=False)
+    D.tour(k, "Cisele", [(.14, long + 1.2), (.32, long + 1.42), (.3, long + 1.66), (.001, long + 1.85)], 8, m, bouchons=False)
 
 
 def hache(q, x, y, z, long, incl=0):
-    m = q.m
-    q.m = m @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(incl), 4, "Y")
-    q.t("Bois", (0, 0, 0), (0, 0, long), 0.17, n=5)
-    for s in (1, -1):
-        q.e("Metal", [(s * 0.1, -0.12, long - 1.6), (s * 1.5, -0.12, long - 2.2), (s * 1.9, -0.12, long - 1), (s * 1.5, -0.12, long + 0.2), (s * 0.1, -0.12, long - 0.5)], (0, 0.24, 0))
-    q.m = m
+    k = q.k
+    m = q.m @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(incl), 4, "Y")
+    D.tour(k, "Bois", [(.16, 0), (.2, .2), (.13, .6), (.15, long * .5), (.13, long)], 6, m)
+    D.tour(k, "Cisele", [(.001, long + .9), (.3, long + .2), (.3, long - .1), (.17, long - .2)][::-1], 8, m, bouchons=False)
+    D.tour(k, "Cisele", [(.17, long - 2.3), (.28, long - 2.2), (.28, long - 1.9), (.17, long - 1.8)], 8, m, bouchons=False)
+    for s in (1, -1):                        # fer en croissant, tranchant aminci
+        f = lambda u, v, e: (s * (.1 + v * (1.75 + .35 * math.sin(math.pi * u))), e * (.17 * (1 - v) ** .7 + .012), long - 1.05 + (u - .5) * (1.0 + 1.9 * v ** 1.6))
+        D.grille(k, "Acier", lambda u, v: f(u if s > 0 else 1 - u, v, -1), 6, 3, m)
+        D.grille(k, "Acier", lambda u, v: f(1 - u if s > 0 else u, v, 1), 6, 3, m)
 
 
 def disque(q, mat, x, y, z, r, ep, n=16):
@@ -1381,13 +1468,19 @@ def disque(q, mat, x, y, z, r, ep, n=16):
 
 
 def bouclier(q, x, y, z, r, mat="Azur"):
-    disque(q, "Or", x, y, z, r, 0.3, 14)
-    disque(q, mat, x, y - 0.3, z, r * 0.84, 0.2, 14)
-    q.s("Or", x, y - 0.5, z, r * 0.24)
+    k = q.k
+    m = q.m @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+    D.tour(k, "Cisele", [(r, 0), (r * 1.02, .12), (r * .98, .3), (r * .86, .34), (r * .84, .2)], 24, m, bouchons=False)
+    D.tour(k, mat, [(r * .87, .2), (r * .6, .42), (r * .3, .54)], 24, m, bouchons=False)
+    D.tour(k, "Cisele", [(r * .34, .48), (r * .33, .62), (r * .2, .66), (r * .17, .9), (.001, 1.05)], 16, m, lambda a, t, z: .82 + .18 * abs(math.cos(4 * a)) if t < .5 else 1, bouchons=False)
+    for i in range(8):
+        a = math.tau * i / 8
+        D.tube(k, "Cisele", [m @ Vector((p * r * math.cos(a), p * r * math.sin(a), h)) for p, h in ((.3, .58), (.6, .46), (.86, .3))], .05 * r, 4, bouts=False)
 
 
 def chope(q, x, y, z):
-    q.l("Or", [(0.22, 0), (0.12, 0.25), (0.34, 0.5), (0.36, 0.95), (0.3, 0.95)], x, y, z, 6)
+    m = q.m @ Matrix.Translation((x, y, z))
+    D.tour(q.k, "Cisele", [(.24, 0), (.22, .06), (.07, .14), (.09, .34), (.3, .5), (.36, .72), (.33, 1.0), (.27, .98), (.2, .6)], 8, m, bouchons=False)
 
 
 def etoile(q, mat, x, y, z, r, ep, n=8, creux=0.35):
@@ -1949,7 +2042,7 @@ q.b("Papier", 0.4, 0.4, 3.55, 2.2, 1.5, 0.2, 6)
 q.b("Papier", -2.4, -0.4, 3.55, 2.6, 1.8, 0.06, -14)
 q.l("Or", [(0.6, 0), (0.12, 0.2), (0.12, 1.4)], 3.6, -1, 3.55, 7)
 q.l("NeonOr", [(0.9, 1.3), (0.4, 2.1)], 3.6, -1, 3.55, 8)
-livres(q, -4.2, -1.6, -1.6, 3.55, 1.4, random.Random("bureau"), 0.9, ("Azur", "Bois"))
+livres(q, -4.2, -1.6, -1.6, 3.55, 1.4, random.Random("bureau"), 0.9, ("CuirB", "CuirV"))
 q.c(0, 0, 0, 9, 4.4, 3.6)
 
 q = Q("table_holo", "mobilier")       # grande table de guerre holographique, 26 x 16
@@ -2451,6 +2544,33 @@ def cape(q, mat, z0, z1, l0, l1, y0, y1, n=12):
         q.p(mat, [(li[j][0] * 0.985, li[j][1] - 0.11, li[j][2]) for li in g], 0.13, 4)
 
 
+def visage(k, mat, m, e=1.0, barbe=False, nu=26, nv=22, plat=1.0):
+    """Tête humaine sculptée, regard vers -Y, demi-hauteur 1,1 e : front, arcades, yeux, nez, lèvres, menton."""
+    g = lambda v, s: math.exp(-(v / s) ** 2)
+
+    def f(u, v):
+        t = 2 * u - 1
+        a = math.pi * math.copysign(abs(t) ** 1.7, t)
+        b = math.pi * (v - 0.5) * 0.999
+        x, y, z = math.sin(a) * math.cos(b), -math.cos(a) * math.cos(b), math.sin(b) * 1.1
+        x *= 0.80 - 0.20 * max(0, -z) ** 1.3 + 0.04 * max(0, z)
+        y *= 0.93
+        if y < 0.2:
+            X, d = abs(x), 0.0
+            d += 0.27 * g(x, 0.10 + 0.05 * max(0, 0.1 - z)) * max(0, min(1, (0.30 - z) / 0.48)) ** 1.2 * (1 if z > -0.22 else max(0, 1 - (-0.22 - z) / 0.07))
+            d += 0.05 * g(X - 0.12, 0.05) * g(z + 0.18, 0.06)
+            d -= 0.13 * g(X - 0.29, 0.15) * g(z - 0.13, 0.10)
+            d += 0.09 * g(X - 0.29, 0.085) * g(z - 0.12, 0.055)
+            d += 0.08 * g(z - 0.29, 0.06) * g(X - 0.26, 0.22)
+            d += 0.075 * g(x, 0.19) * (g(z + 0.405, 0.04) + 1.1 * g(z + 0.505, 0.05)) - 0.05 * g(x, 0.22) * g(z + 0.455, 0.022)
+            d += 0.11 * g(x, 0.2) * g(z + 0.78, 0.13) + 0.05 * g(X - 0.44, 0.15) * g(z + 0.12, 0.15)
+            if barbe:
+                d += (0.16 + 0.05 * math.sin(x * 38 + z * 6)) * max(0, min(1, (-0.55 - z) / 0.15)) * g(x, 0.5)
+            y -= d * min(1, (0.2 - y) * 2)
+        return (x * e, y * e * plat, z * e)
+    D.grille(k, mat, f, nu, nv, m)
+
+
 def figure(q, pose, mat, acc):
     """Statue de héros, 16 de haut, posée à z = 0, tournée vers -Y. mat = corps, acc = armure et attributs."""
     robe = pose == "mage"
@@ -2479,8 +2599,7 @@ def figure(q, pose, mat, acc):
         q.s(acc, sx * 2.05, 0, 12.5, 0.95, 1, 1, 0.8, sub=2)
         q.s(acc, sx * 2.25, 0, 12.0, 0.8, 1, 1, 0.65, sub=2)
     # tête
-    q.s(mat, 0, -0.18, 15.1, 0.92, 0.82, 0.95, 1.12, sub=2)
-    q.s(mat, 0, -1.05, 15.0, 0.18, 0.8, 1, 1.5, sub=1)
+    visage(q.k, mat, q.m @ Matrix.Translation((0, -0.15, 15.05)), 1.0, barbe=robe)
     if robe:
         q.o(mat, [(1.35, 13.4), (1.3, 14.4), (1.18, 15.4), (0.8, 16.3), (0.1, 16.9)], 0, 0.35, 0, 16, 0.95, 0.05, 6)
         q.o(mat, [(0.15, 12.2), (0.45, 13.4), (0.6, 14.4)], 0, -0.8, 0, 10, 0.5, 0.12, 5)
@@ -2708,15 +2827,15 @@ q.tr()
 
 
 def cadre(q, L, z0, h, fond, e=1.4):
-    """Cadre doré mouluré et fond peint."""
-    q.b(fond, 0, -0.3, z0, L, 0.6, h)
-    for z in (z0 - e, z0 + h):
-        q.b("Or", 0, -0.7, z, L + 2 * e, 1.4, e)
-        q.b("Or", 0, -0.9, z + e * 0.3, L + 2 * e + 0.6, 1.8, e * 0.4)
-    for x in (-1, 1):
-        q.b("Or", x * (L + e) / 2, -0.7, z0, e, 1.4, h)
-        for z in (z0 - e / 2, z0 + h + e / 2):
-            q.s("Or", x * (L + e) / 2, -1.3, z, e * 0.8)
+    """Cadre doré : doucine, gorge, perles d'angle et palmettes au centre des côtés."""
+    k = q.k
+    D.boite(k, fond, (0, -.3, z0 + h / 2), (L + .4, .6, h + .4), 0, m=q.m)
+    f = q.m @ Matrix.Translation((0, 0, z0 + h / 2)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+    a, b = L / 2, h / 2
+    D.moulure(k, "Cisele", [(e * 1.15, 0), (e * 1.15, .7), (e * .95, 1.25), (e * .7, 1.35), (e * .5, .95), (e * .3, 1.0), (e * .12, .75), (0, .55)], [(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0)], True, f)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            D.tour(k, "Cisele", [(e * .95, .9), (e * .95, 1.3), (e * .5, 1.6), (e * .4, 1.45), (.001, 1.9)], 12, f @ Matrix.Translation((sx * (a + e * .55), sy * (b + e * .55), 0)), lambda t, u, z: .8 + .2 * abs(math.cos(3 * t)) if u < .5 else 1, bouchons=False)
 
 
 def fauteuil_ilot(q, x, y, deg, ma="Bleu"):
@@ -2893,7 +3012,7 @@ for n_, robe, fond in (("portrait_a", "Rouge", "Bleu"), ("portrait_b", "Azur", "
     q.b("Or", 0, -1.15, 14.4, 5.6, 0.3, 0.7)
     for x in (-2.4, 2.4):
         q.s("Or", x, -1.1, 20, 1, 1.1, 0.4, 0.8)
-    q.s("Papier", 0, -1, 23, 1.7, 0.85, 0.35, 1.1, sub=2)
+    visage(q.k, "Peau", Matrix.Translation((0, -0.7, 23)), 1.7, barbe=n_ == "portrait_a", nu=20, nv=18, plat=0.8)
     if n_ == "portrait_a":
         q.e("Papier", [(-1.2, -1.5, 22.4), (1.2, -1.5, 22.4), (0, -1.5, 18.6)], (0, -0.2, 0))
         q.e("Or", [(-1.7, -1.1, 24.2), (1.7, -1.1, 24.2), (2, -1.1, 26), (1, -1.1, 25), (0, -1.1, 26.4), (-1, -1.1, 25), (-2, -1.1, 26)], (0, -0.4, 0))
@@ -4456,6 +4575,2190 @@ for i, p_ in enumerate(bat.placements):
 # =============================================================================
 # VÉRIFICATIONS, VUES, EXPORT
 # =============================================================================
+
+# =============================================================================
+# PHASE 2 : PIÈCES DÉTAILLÉES (même encombrement, mêmes collisions, mêmes lumières)
+# =============================================================================
+V3 = Vector
+TAU = math.tau
+FX = Matrix.Rotation(math.pi / 2, 4, "X")            # plan XY -> plan XZ, saillie vers -Y
+
+
+def TR(x=0, y=0, z=0, deg=0):
+    return Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(deg), 4, "Z")
+
+
+def refaire(nom):
+    """Vide la géométrie d'une pièce ; garde collisions et lumières."""
+    k = bat.kits[nom]
+    for bm, _ in k.groups.values():
+        bm.free()
+    k.groups.clear()
+    return Q(nom, k.fichier)
+
+
+def variante(nom, nouveau):
+    a = bat.kits[nom]
+    b = bat.kit(nouveau, a.fichier)
+    b.collisions, b.lumieres = list(a.collisions), list(a.lumieres)
+    return Q(nouveau, a.fichier)
+
+
+def varier(nom, autres):
+    """Répartit au hasard, de façon reproductible, les poses d'une pièce entre ses variantes."""
+    r = random.Random("varier" + nom)
+    choix = [nom, *autres]
+    for i, p in enumerate(bat.placements):
+        if p[0] == nom:
+            bat.placements[i] = (r.choice(choix), *p[1:])
+
+
+def changer(nom, **mats):
+    """Change la matière d'une pièce sans toucher à sa forme."""
+    g = bat.kits[nom].groups
+    for a, b in mats.items():
+        if a in g:
+            assert b not in g, (nom, a, b)
+            g[b] = g.pop(a)
+
+
+def anneau_or(k, mat, r, z, e=0.16, n=32, m=None):
+    D.tour(k, mat, [(r - e * .6, z - e), (r + e * .5, z - e * .9), (r + e, z), (r + e * .5, z + e * .9), (r - e * .6, z + e)], n, m, bouchons=False)
+
+
+def rosace(k, mat, r, m, ep=0.2, nb=8, n=32):
+    """Fleur ciselée à plat (plan XY de m, saillie +Z)."""
+    D.tour(k, mat, [(r, 0), (r * .66, ep), (r * .28, ep * .6), (.001, ep * 1.6)], n, m,
+           lambda a, t, z: .62 + .38 * abs(math.cos(nb / 2 * a)) ** .8 if t < .45 else 1, bouchons=False)
+
+
+def petale(k, mat, l, w, m, ep=.25, n=4):
+    """Pétale bombé à nervure (plan XY de m), pointe vers +Y."""
+    f = lambda u, v: ((2 * u - 1) * w * math.sin(math.pi * (.08 + .92 * v)) ** .7, l * v, ep * (1 - (2 * u - 1) ** 2) * math.sin(math.pi * (.1 + .8 * v)) - .02)
+    D.grille(k, mat, f, 2, n - 1, m)
+
+
+def cadre_or(k, mat, lx, ly, m, s=0.3, h=0.22):
+    """Moulure fine rectangulaire posée sur le plan XY de m."""
+    a, b = lx / 2, ly / 2
+    D.moulure(k, mat, [(0, 0), (s * .25, h * .7), (s * .5, h), (s * .75, h * .7), (s, 0)], [(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0)], True, m)
+
+
+def volutes(k, mat, e, m, ep=0.09, n=12):
+    """Deux volutes affrontées et une palmette (plan XZ de m, vers -Y), largeur 4 e."""
+    for s in (-1, 1):
+        D.spirale(k, mat, (s * 1.15 * e, 0, 0), .62 * e, 1.5, ep * e, m, s, 0 if s > 0 else math.pi, n)
+        D.tube(k, mat, [(s * x * e, 0, z * e) for x, z in ((1.75, 0), (1.9, .5), (2.4, .75), (2.9, .6))], lambda t: ep * e * (1 - .7 * t), 6, m)
+    D.acanthe(k, mat, 1.3 * e, .9 * e, (m or Matrix()) @ Matrix.Translation((0, 0, -.45 * e)), .12, 2, 4, 5)
+
+
+def limbe(k, mat, p, az, L, l, montee, chute, m=None, nu=4, nv=8, dents=0.0, pli=0.25, dessous=None):
+    """Feuille large arquée : part de p dans la direction az, monte puis retombe. Deux faces."""
+    c, s = math.cos(az), math.sin(az)
+
+    def f(u, v, dz=0.0):
+        a = 2 * u - 1
+        w = l / 2 * math.sin(math.pi * min(1, .06 + .94 * v ** .8)) ** .75 * (1 - dents * (v * nv % 1 > .5) * abs(a))
+        r = L * (v - .18 * v * v)
+        z = montee * math.sin(math.pi * .62 * v) - chute * v ** 2.6 - pli * w * (1 - abs(a)) + dz + .04 * l * math.sin(v * 17) * abs(a)
+        return (p[0] + c * r - s * a * w, p[1] + s * r + c * a * w, p[2] + z)
+    D.grille(k, mat, f, nu, nv, m)
+    D.grille(k, dessous or mat, lambda u, v: f(1 - u, v, -.05), nu, nv, m)
+
+
+def fleur(k, mat, coeur, c, r, m0=None, nb=6, incl=0.0, az=0.0, rangs=2):
+    """Fleur ouverte à deux rangs de pétales creusés."""
+    m = (m0 or Matrix()) @ Matrix.Translation(c) @ Matrix.Rotation(az, 4, "Z") @ Matrix.Rotation(incl, 4, "Y")
+    for j, (e, h) in enumerate(((1.0, .25), (.62, .6))[:rangs]):
+        for i in range(nb):
+            a = TAU * (i + .5 * j) / nb
+            q = m @ Matrix.Rotation(a, 4, "Z")
+            f = lambda u, v, g=0: (r * e * v, (2 * u - 1) * r * e * .5 * math.sin(math.pi * (.12 + .8 * v)), r * (h * v ** 1.6 + .18 * abs(2 * u - 1) * v - g))
+            D.grille(k, mat, f, 2, 2, q)
+            D.grille(k, mat, lambda u, v: f(1 - u, v, .02), 2, 2, q)
+    D.bille(k, coeur, (0, 0, r * .16), r * .22, 5, m)
+
+
+def capiton(k, mat, L, P, z, h, nx, ny=2, m=None, nu=None, creux=.22):
+    """Coussin capitonné posé à z."""
+    D.grille(k, mat, lambda u, v: ((u - .5) * L, (v - .5) * P, z + h * (1 - abs(2 * u - 1) ** 9) ** .5 * (1 - abs(2 * v - 1) ** 6) ** .5
+             * (1 - creux + creux * min(1, abs(math.sin(math.pi * nx * u)) ** .6 * .8 + abs(math.sin(math.pi * ny * v)) ** .6 * .4))), nu or nx * 6, 8, m)
+
+
+# --- mobilier de circulation ---------------------------------------------------------------------
+q = refaire("lampadaire")
+k = q.k
+D.tour(k, "MarbreB", [(1.35, 0), (1.35, .25), (1.2, .4), (1.05, .45), (1.05, .7), (.85, .95), (.7, 1.0)], 32)
+D.tour(k, "Cisele", [(.62, .98), (.7, 1.1), (.42, 1.35), (.34, 1.7), (.62, 2.1), (.66, 2.45), (.46, 2.85), (.26, 3.1), (.36, 3.2), (.36, 3.35), (.22, 3.5)], 15,
+       module=lambda a, t, z: 1 + (.10 * abs(math.sin(5 * a)) if 1.7 < z < 2.9 else 0))
+D.tour(k, "Or", [(.2 - .05 * i / 11, 3.4 + 3.7 * i / 11) for i in range(12)], 6, module=lambda a, t, z: 1 + .22 * math.cos(4 * a - t * 16))
+D.tour(k, "Cisele", [(.16, 7.0), (.34, 7.1), (.34, 7.25), (.2, 7.4), (.3, 7.6), (.62, 7.85), (.66, 8.0)], 16, bouchons=False)
+for i in range(6):                                   # corolle de cristal doré autour de la flamme
+    m = TR(0, 0, 7.6, 60 * i)
+    D.acanthe(k, "Or", 1.7, .72, m @ Matrix.Translation((0, -.42, 0)), .5, 2, 3, 5)
+    D.tube(k, "Or", [m @ V3(p) for p in ((0, -.6, .3), (0, -1.02, 1.1), (0, -.95, 2.1), (0, -.35, 2.95), (0, -.08, 3.1))], .055, 4)
+D.tour(k, "NeonOr", [(.12, 7.75), (.48, 8.25), (.72, 9.05), (.5, 9.9), (.16, 10.5), (.001, 10.7)], 12, bouchons=False)
+D.tour(k, "Cisele", [(.3, 10.5), (.34, 10.65), (.14, 10.85), (.2, 11.05), (.001, 11.5)], 10)
+
+q = refaire("banc")
+k = q.k
+for s in (-1, 1):
+    x = 4.1 * s
+    for y in (-1, 1):
+        D.tour(k, "Cisele", [(.22, 0), (.3, .12), (.16, .3), (.34, .75), (.2, 1.1), (.3, 1.3)], 10, TR(x, .95 * y), D.godrons(5, .1))
+    D.boite(k, "MarbreB", (x, 0, 1.42), (1.1, 2.7, .28), .08)
+    D.tour(k, "Azur", [(.62, -1.2), (.7, -1.05), (.7, 1.05), (.62, 1.2)], 14, TR(s * 4.75, 0, 2.75) @ FX)     # traversin roulé
+    for y in (-1, 1):
+        rosace(k, "Cisele", .55, TR(s * 4.75, 0, 2.75, 0 if y < 0 else 180) @ Matrix.Translation((0, -1.2, 0)) @ FX, .14, 6, 8)
+D.boite(k, "MarbreB", (0, 0, 1.42), (9.6, 2.4, .3), .1)
+D.moulure(k, "Cisele", [(0, 0), (.14, .05), (.1, .16), (.16, .28), (0, .32)], D.cadre_rect(0, 0, 9.6, 2.4, 1.3), True)
+capiton(k, "Azur", 9.0, 2.35, 1.62, .72, 6, 2, nu=10)
+for s in (-1, 1):
+    for x, h in ((-3.1, .6), (0, 1.0), (3.1, .6)):
+        for a in (-.9, 0, .9):
+            petale(k, "Cisele", h, .2, TR(0, 0, 1.3, 0 if s < 0 else 180) @ Matrix.Translation((x, -1.22, 0)) @ FX @ Matrix.Rotation(math.pi + a, 4, "Z"), .12, 3)
+
+
+def bac(k, r, h, m=None):
+    """Bac rond en marbre à godrons, ceinture ciselée et quatre masques."""
+    D.tour(k, "MarbreB", [(r * .62, 0), (r * .7, h * .05), (r * .7, h * .1), (r * .58, h * .16), (r * .74, h * .26), (r * .92, h * .5), (r * .98, h * .72), (r * .94, h * .86), (r * 1.06, h * .92),
+                          (r * 1.08, h), (r * .92, h), (r * .88, h * .9)], 28, m, lambda a, t, z: 1 + (.05 * (abs(math.sin(10 * a)) - .5) if h * .2 < z < h * .6 else 0))
+    D.tour(k, "Cisele", [(r * .96, h * .66), (r * 1.03, h * .69), (r * 1.03, h * .8), (r * .95, h * .84)], 28, m, bouchons=False)
+
+
+def plante(q, genre, graine, z=3.7, e=1.0):
+    k, r = q.k, random.Random(graine)
+    if genre == 0:       # grandes palmes nervurées
+        for i in range(15):
+            az, L = i * 2.4 + r.uniform(-.2, .2), r.uniform(3.6, 5.6) * e
+            haut = i / 15
+            limbe(k, "Feuille" if i % 3 else "Feuille2", (.3 * math.cos(az), .3 * math.sin(az), z), az, L * (1.1 - .5 * haut), 1.5 * e, (2.4 + 4.6 * haut) * e, (2.2 - 1.2 * haut) * e, nu=4, nv=7)
+    elif genre == 1:     # fougères : folioles fines le long d'une nervure
+        for i in range(12):
+            az, L, H = i * 2.4 + r.uniform(-.2, .2), r.uniform(3.6, 5) * e, r.uniform(2.4, 5.6) * e
+            c, s = math.cos(az), math.sin(az)
+            pt = lambda v: V3((c * L * v, s * L * v, z + H * math.sin(math.pi * .7 * v) - .8 * v ** 3))
+            D.tube(k, "Feuille", [pt(v / 6) for v in range(7)], lambda t: .07 * (1 - .8 * t), 4)
+            for j in range(1, 13):
+                p, l_ = pt(j / 13), 1.5 * e * math.sin(math.pi * (j / 13) ** .7) + .25
+                for g in (-1, 1):
+                    d = V3((c * .55 - s * g, s * .55 + c * g, -.18)).normalized()
+                    t = V3((c, s, .1)) * .2 * e
+                    bm = k.bm("Feuille" if (i + j) % 2 else "Feuille2")
+                    a, b, u, w = p, p + d * l_ * .5 + t + V3((0, 0, .1)), p + d * l_, p + d * l_ * .5 - t + V3((0, 0, .1))
+                    v = [bm.verts.new(x) for x in (a, b, u, w)]
+                    bm.faces.new(v)
+                    v = [bm.verts.new(x - V3((0, 0, .03))) for x in (a, w, u, b)]
+                    bm.faces.new(v)
+    else:                # buisson fleuri
+        for i in range(7):
+            a, d, h = i * TAU / 7, r.uniform(.5, 1.9) * e, r.uniform(1.4, 4) * e
+            D.feuilles(k, "Feuille" if i % 2 else "Feuille2", (d * math.cos(a), d * math.sin(a), z + h), 1.5 * e, 30, 1.1 * e, r)
+            D.tube(k, "Feuille", [(0, 0, z), (d * .7 * math.cos(a), d * .7 * math.sin(a), z + h * .7), (d * math.cos(a), d * math.sin(a), z + h)], .08, 4)
+    return r
+
+
+for nom_, g_ in (("jardiniere", 0), ("jardiniere_2", 1), ("jardiniere_3", 2)):
+    q = refaire(nom_) if not g_ else variante("jardiniere", nom_)
+    bac(q.k, 3.3, 3.8)
+    q.l("Terre" if g_ == 2 else "Haie" if g_ == 1 else "Terre", [(2.9, 3.5), (.1, 3.8)], n=16)
+    r_ = plante(q, g_, "plante" + nom_)
+    if g_ == 2:
+        for i in range(9):
+            a, d = r_.uniform(0, TAU), r_.uniform(.8, 2.9)
+            fleur(q.k, "Papier", "Cisele", (d * math.cos(a), d * math.sin(a), 8.6 - .5 * d + r_.uniform(-.8, .5)), .6, incl=.5, az=a, nb=5, rangs=1)
+varier("jardiniere", ["jardiniere_2", "jardiniere_3"])
+
+for nom_, corps, fl in (("vase", "BleuM", "Papier"), ("vase_2", "MarbreB", "Rouge"), ("vase_3", "Turquoise", "Lin")):
+    q = refaire(nom_) if nom_ == "vase" else variante("vase", nom_)
+    k, r = q.k, random.Random(nom_)
+    D.tour(k, "Cisele", [(1.7, 0), (1.7, .3), (1.5, .45), (1.1, .6), (.9, .9)], 20)
+    p = [(.85, .8), (.8, 1.0), (1.2, 1.35), (1.8, 2.2), (2.25, 3.4), (2.35, 4.4), (2.15, 5.5), (1.5, 6.6), (1.0, 7.3), (.92, 7.9), (1.1, 8.5), (1.6, 9.0), (1.66, 9.15), (1.4, 9.15), (.95, 8.4)]
+    D.tour(k, corps, p, 20, module=lambda a, t, z: 1 + (.05 * (abs(math.sin(9 * a)) - .5) if z < 3 else 0), bouchons=False)
+    D.tour(k, "Cisele", [(2.3, 3.95), (2.42, 4.05), (2.44, 4.75), (2.24, 5.1)], 28, bouchons=False)
+    anneau_or(k, "Cisele", 1.02, 7.25, .12, 18)
+    for s in (-1, 1):
+        D.tube(k, "Cisele", [(s * x, 0, z) for x, z in ((1.9, 5.7), (2.6, 5.9), (3.0, 6.7), (2.7, 7.7), (1.9, 8.1), (1.2, 7.7))], lambda t: .2 - .08 * abs(2 * t - 1), 6)
+        D.spirale(k, "Cisele", (s * 2.45, 0, 7.3), .34, 1.3, .08, None, s, 0, 9)
+    for i in range(7):
+        a, h, d = i * TAU / 7 + r.uniform(-.2, .2), r.uniform(2.4, 4.4), r.uniform(.4, 2.1)
+        c, s = math.cos(a), math.sin(a)
+        D.tube(k, "Feuille", [(0, 0, 8.4), (c * d * .4, s * d * .4, 9 + h * .6), (c * d, s * d, 9 + h)], .06, 4)
+        fleur(k, fl, "Cisele", (c * d, s * d, 9 + h), .95, incl=.35 * d, az=a, nb=6, rangs=1)
+        limbe(k, "Feuille", (c * .5, s * .5, 8.8), a + .35, 2.3, .9, 1.5, 1.4, nu=2, nv=5)
+varier("vase", ["vase_2", "vase_3"])
+
+
+# --- arbres ----------------------------------------------------------------------------------------
+def ramure(k, graine, etages, taille=1.25, nb=90):
+    """Tronc noueux, branches, touffes de vraies feuilles sur un coeur sombre. etages : [(x, y, z, rayon)]."""
+    r = random.Random(graine)
+    for i, (x, y, z, ra) in enumerate(etages):
+        k.blob("Haie", None, (x, y, z), ra * .62, .72, .3, sub=2, seed=i)
+        D.feuilles(k, "Feuille" if i % 2 else "Feuille2", (x, y, z), ra * 1.06, nb, taille, r, .74)
+
+
+for nom_, gr in (("arbre", 1), ("arbre_2", 2)):
+    q = refaire(nom_) if gr == 1 else variante("arbre", nom_)
+    k, r = q.k, random.Random(nom_)
+    D.tour(k, "MarbreB", [(4.6, 0), (5.2, .25), (5.2, .6), (4.8, .85), (4.75, 1.7), (5.1, 1.95), (5.5, 2.2), (5.45, 2.5), (4.7, 2.5), (4.5, 2.0)], 40)
+    D.tour(k, "Terre", [(4.6, 2.1), (.1, 2.5)], 20, bouchons=False)
+    D.tour(k, "Cisele", [(4.7, .95), (4.86, 1.0), (4.86, 1.55), (4.72, 1.62)], 40, bouchons=False)
+    tr = [(0, 0, 1.8), (.3, .1, 3.5), (.6, .3, 7), (.1, .6, 11), (-.3, .6, 15), (.2, .2, 20)] if gr == 1 else [(0, 0, 1.8), (-.4, .2, 3.5), (-1.0, .1, 7), (-.4, -.5, 11), (.5, -.2, 15), (.2, .3, 20)]
+    D.tour(k, "Ecorce", [(2.3, 1.9), (1.7, 2.5), (1.35, 3.6)], 18, module=lambda a, t, z: 1 + .22 * math.cos(5 * a + gr) * (1 - t), bouchons=False)
+    D.tube(k, "Ecorce", tr, lambda t: 1.3 - .75 * t, 12)
+    et = [(0, 0, 25.4, 4.2)]
+    for i in range(7):
+        a = i * TAU / 7 + r.uniform(-.25, .25)
+        d, z = r.uniform(5, 6.8), 16 + r.uniform(-.8, 3)
+        D.tube(k, "Ecorce", [(0, .4, 10 + r.uniform(0, 3)), (d * .5 * math.cos(a), d * .5 * math.sin(a), z - 2.6), (d * math.cos(a), d * math.sin(a), z)], lambda t: .55 - .35 * t, 8)
+        et.append((d * math.cos(a), d * math.sin(a), z + .8, r.uniform(3, 3.7)))
+    for i in range(4):
+        a = i * TAU / 4 + .5
+        et.append((3.3 * math.cos(a), 3.3 * math.sin(a), 21.6 + r.uniform(-.5, 1.2), 3.5))
+    ramure(k, nom_, et, 2.05, 41)
+varier("arbre", ["arbre_2"])
+
+q = refaire("palmier")
+k, r = q.k, random.Random("palme")
+ax = lambda t: V3((3 * t ** 1.6, 0, 26 * t))
+n = 18
+D.tube(k, "Ecorce", [ax(i / (2 * n)) for i in range(2 * n + 1)], lambda t: (1.35 - .65 * t + .5 * max(0, .06 - t) * 10) * (1.10 if round(t * 2 * n) % 2 else .92), 8)
+for i in range(20):
+    az = i * TAU / 13 + r.uniform(-.12, .12) + (.24 if i > 12 else 0)
+    L, up = (r.uniform(10, 12.5), r.uniform(1.4, 4.4)) if i < 13 else (r.uniform(6, 9), r.uniform(6, 8.6))
+    c, s = math.cos(az), math.sin(az)
+    pt = lambda v: V3((3 + c * L * v, s * L * v, 26 + up * math.sin(math.pi * .75 * v) - 7.5 * v ** 2.4))
+    D.tube(k, "Feuille2", [pt(j / 6) for j in range(7)], lambda t: .19 * (1 - .8 * t), 3)
+    for j in range(2, 16):
+        v = j / 16
+        p, l_ = pt(v), 3.0 * math.sin(math.pi * min(1, v * .86 + .08)) ** .7
+        for g in (-1, 1):
+            d = V3((c * .75 - s * g, s * .75 + c * g, -.42)).normalized() * l_
+            t = V3((c, s, 0)) * .25
+            bm = k.bm("Feuille" if i % 3 else "Feuille2")
+            for w in ((p - t, p + t, p + d), (p + t, p - t, p + d)):
+                bm.faces.new([bm.verts.new(z_ + V3((0, 0, 0 if w[0] is not p else 0))) for z_ in w])
+for i in range(6):
+    D.bille(k, "Ecorce", (3 + .8 * math.cos(i), .8 * math.sin(i), 25.2 - .3 * (i % 2)), .55, 6)
+
+for nom_, fl, gr in (("massif", ("Rouge", "Papier"), 1), ("massif_2", ("Lin", "Azur"), 2)):
+    q = refaire(nom_) if gr == 1 else variante("massif", nom_)
+    k, r = q.k, random.Random(nom_)
+    D.boite(k, "MarbreB", (0, 0, .5), (19.4, 9.4, 1.0), .1)
+    D.moulure(k, "MarbreB", D.corniche(.9, .5), D.cadre_rect(0, 0, 19.4, 9.4, .5), True)
+    D.boite(k, "Terre", (0, 0, 1.3), (18.4, 8.4, .5), .1)
+    for i in range(11):
+        x, y = -8 + 1.6 * i, 2.6 * math.sin(i * 2.1 + gr)
+        D.feuilles(k, "Feuille" if i % 2 else "Feuille2", (x, y, 2.0), 2.0, 40, 1.15, r, .7)
+    for i in range(19):
+        x, y = r.uniform(-8.6, 8.6), r.uniform(-3.6, 3.6)
+        fleur(k, fl[i % 2], fl[(i + 1) % 2], (x, y, 3.2 + r.uniform(-.1, .8)), r.uniform(.45, .7), nb=5, incl=r.uniform(0, .6), az=r.uniform(0, TAU), rangs=1)
+varier("massif", ["massif_2"])
+
+
+# --- architecture intérieure -----------------------------------------------------------------------
+def deux(y, x=0, z=0):
+    """Repères des deux faces d'un mur : plan XY vertical, saillie vers l'extérieur."""
+    return [TR(x, -y, z) @ FX, TR(0, 0, 0, 180) @ TR(-x, -y, z) @ FX]
+
+
+PLINTHE = [(0, 0), (.55, 0), (.55, 1.3), (.4, 1.55), (.4, 1.75), (.2, 2.0), (.12, 2.3), (0, 2.3)]
+
+
+def etoile_or(k, mat, r, m, ep=.3, n=8, creux=.34, court=.62):
+    """Étoile facettée à arêtes vives (plan XY de m)."""
+    bm = k.bm(mat)
+    pts = []
+    for i in range(2 * n):
+        a = math.pi * i / n + math.pi / 2
+        q_ = r * creux if i % 2 else r * (1 if i % 4 == 0 else court)
+        pts.append((q_ * math.cos(a), q_ * math.sin(a), 0))
+    c = m @ V3((0, 0, ep))
+    for i in range(2 * n):
+        bm.faces.new([bm.verts.new(m @ V3(pts[i])), bm.verts.new(m @ V3(pts[(i + 1) % (2 * n)])), bm.verts.new(c)])
+
+
+def laurier(k, mat, r, m, n=9, l=.9):
+    """Couronne ouverte de feuilles (plan XY de m)."""
+    for s in (-1, 1):
+        D.tube(k, mat, [(s * r * math.sin(a), -r * math.cos(a), .05) for a in (2.5 * i / 8 for i in range(9))], .07 * l, 4, m)
+        for i in range(n):
+            a = .2 + 2.3 * i / n
+            for g in (-1, 1):
+                q_ = m @ TR(s * r * math.sin(a), -r * math.cos(a), .06) @ Matrix.Rotation(s * a + (math.pi if s < 0 else 0) + s * g * .55, 4, "Z")
+                bm = k.bm(mat)
+                p = [(0, 0, 0), (.5 * l, .2 * l, .02), (l, 0, 0), (.5 * l, -.2 * l, .02), (.5 * l, 0, .14 * l)]
+                v = [bm.verts.new(q_ @ V3(x)) for x in p]
+                for a_, b_ in ((0, 3), (3, 2), (2, 1), (1, 0)):
+                    bm.faces.new((v[a_], v[b_], v[4]))
+
+
+def cristal(k, mat, l, w, m, ep=.4):
+    """Lame de cristal à facettes, base à l'origine, pointe vers +Y du plan de m."""
+    bm = k.bm(mat)
+    p = [(0, -.06 * l, 0), (w, .42 * l, 0), (.55 * w, .78 * l, 0), (0, l, 0), (-.55 * w, .78 * l, 0), (-w, .42 * l, 0)]
+    v = [bm.verts.new(m @ V3(x)) for x in p]
+    a, b = bm.verts.new(m @ V3((.18 * w, .45 * l, ep))), bm.verts.new(m @ V3((-.12 * w, .72 * l, ep * .8)))
+    for f in ((v[0], v[1], a), (v[1], v[2], a), (v[2], b, a), (v[2], v[3], b), (v[3], v[4], b), (v[4], v[5], b), (v[5], a, b), (v[5], v[0], a)):
+        bm.faces.new(f)
+
+
+def blason(k, e, m, or_="Cisele", lame_="Lin", couronne=True):
+    """Armes de la guilde : deux lames de cristal croisées, anneau mouluré, lauriers. Rayon 5,6 e."""
+    n = 18
+    D.moulure(k, or_, [(-.32 * e, 0), (-.2 * e, .26 * e), (0, .34 * e), (.2 * e, .26 * e), (.32 * e, 0)], [(5.2 * e * math.cos(TAU * i / n), 5.2 * e * math.sin(TAU * i / n), 0) for i in range(n)], True, m)
+    for s, inc, l in ((1, -.34, 9.6), (-1, .30, 8.2)):
+        q_ = m @ TR(-s * 1.9 * e, -3.6 * e, (.1 if s > 0 else .35) * e) @ Matrix.Rotation(inc * 1.5, 4, "Z")
+        cristal(k, lame_, l * .92 * e, .62 * e, q_, .5 * e)
+        D.tube(k, or_, [q_ @ V3((u * e, v * e, .3 * e)) for u, v in ((-1.25, .35), (0, -.1), (1.25, .35))], .2 * e, 5)     # garde
+        D.tube(k, or_, [q_ @ V3((0, -.1 * e, .3 * e)), q_ @ V3((0, -1.5 * e, .3 * e))], .17 * e, 5)
+    if couronne:
+        laurier(k, or_, 6.5 * e, m, 7, 1.6 * e)
+
+
+def palmette(k, mat, h, m, nb=7, ep=.12, vol=True):
+    """Éventail de pétales et deux volutes (plan XY de m), base à l'origine."""
+    for i in range(nb):
+        a = (i / (nb - 1) - .5) * 2.5
+        petale(k, mat, h * (1 - .38 * abs(a) / 1.25), h * .11, m @ Matrix.Rotation(-a, 4, "Z"), ep * h)
+    for s in (-1, 1) if vol else ():
+        D.spirale(k, mat, (s * .34 * h, 0, .02 * h), .17 * h, 1.3, .045 * h, m @ Matrix.Rotation(-math.pi / 2, 4, "X"), s, 0 if s > 0 else math.pi, 8)
+
+
+def ecoincon(k, mat, arc, haut, y):
+    """Remplissage entre un arc [(x, z)] et une ligne haute, épais de 2 y."""
+    bm = k.bm(mat)
+    n = len(arc)
+    A_, B_ = [[bm.verts.new((x, s * y, z)) for x, z in arc] for s in (-1, 1)], [[bm.verts.new((x, s * y, haut)) for x, z in arc] for s in (-1, 1)]
+    for i in range(n - 1):
+        for a in ((A_[0][i], A_[0][i + 1], B_[0][i + 1], B_[0][i]), (A_[1][i + 1], A_[1][i], B_[1][i], B_[1][i + 1]),
+                  (A_[0][i + 1], A_[0][i], A_[1][i], A_[1][i + 1]), (B_[0][i], B_[0][i + 1], B_[1][i + 1], B_[1][i])):
+            bm.faces.new(a)
+
+
+def arcade2(nom, long):
+    q = refaire(nom)
+    k = q.k
+    m, e = long / 2, 2.6
+    r = m - e
+    for s in (-1, 1):
+        x = s * (m - e / 2)
+        D.boite(k, "MarbreB", (x, 0, 23), (e, 3.6, 46), .12)
+        D.boite(k, "BleuM", (x, 0, 1.0), (e + .1, 4.4, 2.0), .12)
+        D.moulure(k, "Cisele", [(.42, 0), (.42, .25), (.2, .5), (.12, .9), (0, .9)], D.cadre_rect(x, 0, e - .02, 3.6, 2.0), True)
+        D.moulure(k, "MarbreB", D.corniche(1.9, .75), D.cadre_rect(x, 0, e - .02, 3.6, 44.6), True)
+        anneau = [(0, 0), (.16, .08), (.2, .22), (.16, .36), (0, .44)]
+        D.moulure(k, "Cisele", anneau, D.cadre_rect(x, 0, e - .02, 3.6, 38.6), True)
+        for f in deux(1.8, x):
+            cadre_or(k, "Cisele", 1.55, 31, f @ Matrix.Translation((0, 20.6, 0)), .2, .16)
+            rosace(k, "Cisele", .62, f @ Matrix.Translation((0, 20.6, 0)), .22, 6, 9)
+            for i in (-1, 1):
+                etoile_or(k, "Cisele", .55, f @ Matrix.Translation((0, 20.6 + 13.4 * i, 0)), .14, 4)
+            palmette(k, "Cisele", 4.2, f @ Matrix.Translation((0, 39.7, 0)) @ Matrix.Diagonal((.42, 1, 1, 1)), 5, vol=False)
+    arc = [(-r * math.cos(u), 46 + 21 * math.sin(u) ** 0.8) for u in (math.pi * i / 18 for i in range(19))]
+    ecoincon(k, "MarbreB", [(-m, 46)] + arc + [(m, 46)], 75, 1.4)
+    for f in deux(1.4):
+        ch = [(x, z, 0) for x, z in arc]
+        D.moulure(k, "MarbreB", [(0, 0), (0, .5), (-.5, .62), (-.9, .4), (-1.3, .5), (-1.6, .3), (-1.75, 0)], ch, False, f)
+        D.tube(k, "Cisele", [(x, z + .1, .55) for x, z, _ in ch], .2, 4, f)
+        D.moulure(k, "MarbreB", D.corniche(1.9, 1.1), [(-m, 73.1 - 0, 0), (m, 73.1, 0)], False, f @ Matrix.Rotation(0, 4, "X"), haut=(0, 0, 1)) if False else None
+        D.moulure(k, "Cisele", [(0, 0), (.1, .16), (.3, .16), (.4, 0)], [(-m, 70.4, 0), (m, 70.4, 0)], False, f)
+        D.moulure(k, "Cisele", [(0, 0), (.1, .16), (.3, .16), (.4, 0)], [(-m, 74, 0), (m, 74, 0)], False, f)
+        etoile_or(k, "Cisele", 1.1, f @ Matrix.Translation((0, 72.2, 0)), .3)
+        palmette(k, "Cisele", 4.6, f @ Matrix.Translation((0, 66.4, .5)), 7, .16, vol=False)     # clef
+        if long > 30:
+            for s in (-1, 1):
+                D.tour(k, "BleuM", [(2.6, 0), (.001, .3)], 18, f @ Matrix.Translation((s * 14.4, 66.4, 0)), bouchons=False)
+                D.moulure(k, "Cisele", [(0, 0), (.12, .3), (.32, .3), (.44, 0)], [(s * 14.4 + 2.5 * math.cos(TAU * i / 18), 66.4 + 2.5 * math.sin(TAU * i / 18), 0) for i in range(18)], True, f)
+                etoile_or(k, "Cisele", 2.1, f @ Matrix.Translation((s * 14.4, 66.4, .25)), .35)
+                for i in range(4):
+                    etoile_or(k, "Cisele", .62, f @ Matrix.Translation((s * (4 + 4.2 * i), 72.2, 0)), .14, 4)
+
+
+arcade2("arcade_40", 40)
+arcade2("arcade_20", 20)
+
+
+def balcon2(nom, long, porte=False):
+    q = refaire(nom)
+    k = q.k
+    n = int(long * .9)
+    xs = [-long / 2 + i * long / n for i in range(n + 1)]
+    q.fin = False
+    for mat, y, ep, bas, amp, ph in (("Cisele", -2.2, .9, -6.6, 2.4, 0), ("BleuM", -1.4, 1.2, -11, 2.8, 2.2)):
+        va = [(x, y, bas + amp * math.sin(TAU * x / 20 + ph)) for x in xs]
+        q.e(mat, [(xs[0], y, -.2)] + va + [(xs[-1], y, -.2)], (0, ep, 0))
+        D.tube(k, "Cisele", [(x, y, z) for x, _, z in va], .28, 4, bouts=False)
+    q.fin = True
+    for i in range(int(long / 20)):                       # coquille dans chaque creux de vague
+        x = -long / 2 + 5 + 20 * i
+        D.tour(k, "Cisele", [(1.5, 0), (1.45, .2), (.3, .55), (.001, .6)], 12, TR(x + 10, -2.2, -3.1) @ FX, lambda a, t, z: .72 + .28 * abs(math.cos(4 * a)) if t < .5 else 1, bouchons=False)
+    q.b("NeonT", 0, -2.3, -1, long, .4, .4)
+    D.moulure(k, "Cisele", [(0, -.55), (.35, -.5), (.5, -.1), (.35, .25), (.5, .4), (0, .5)], [(-long / 2, -1.6, 0), (long / 2, -1.6, 0)])
+    D.boite(k, "BleuM", (0, -.3, .1), (long, 2.6, .35), .06)
+    for a, b in ([(-long / 2, -10), (10, long / 2)] if porte else [(-long / 2, long / 2)]):
+        L = b - a
+        D.moulure(k, "Cisele", [(-.3, 0), (-.42, .15), (-.42, .3), (-.2, .5), (.2, .5), (.42, .3), (.42, .15), (.3, 0), (-.3, 0)][::-1], [(a, .6, 3.75), (b, .6, 3.75)])
+        D.boite(k, "Verre", ((a + b) / 2, .6, 2.0), (L, .14, 2.9), 0)
+        nb = max(2, int(L / 6.6))
+        for i in range(nb):
+            x = a + (i + .5) * L / nb
+            D.tour(k, "Cisele", [(.3, .28), (.14, .6), (.3, 1.5), (.13, 2.5), (.3, 3.75)], 6, TR(x, .6))
+            for s in (-1, 1):
+                D.tube(k, "Cisele", [(x + s * p, .42, z) for p, z in ((.15, .5), (.95, .8), (1.35, 1.6), (.9, 2.35), (.5, 1.9), (.8, 1.6))], lambda t: .1 * (1 - .4 * t), 3)
+
+
+balcon2("balcon_40", 40)
+balcon2("balcon_20", 20)
+balcon2("balcon_porte", 40, True)
+
+
+def panneau(k, f, x, z, w, h, fond="Bleu", coins=True):
+    """Panneau de damas dans un cadre ciselé ; x, z = centre."""
+    c = f @ Matrix.Translation((x, z, 0))
+    D.boite(k, fond, (0, 0, .06), (w - .5, h - .5, .14), .04, m=c)
+    cadre_or(k, "Cisele", w - .9, h - .9, c, .5, .34)
+    if coins:
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                rosace(k, "Cisele", .62, c @ Matrix.Translation((sx * (w / 2 - 1.5), sy * (h / 2 - 1.5), .12)), .22, 6, 9)
+
+
+def mur2(nom, long, porte=False):
+    q = refaire(nom)
+    k = q.k
+    m = long / 2
+    if porte:
+        for s in (-1, 1):
+            D.boite(k, "MarbreB", (s * (m + 7) / 2, 0, 37.5), (m - 7, 2.4, 75), 0)
+        D.boite(k, "MarbreB", (0, 0, 47.5), (14, 2.4, 55), 0)
+        pz = [(-(m + 9) / 2, m - 11), ((m + 9) / 2, m - 11)]
+        for f in deux(1.2):
+            D.moulure(k, "Cisele", [(0, 0), (0, .5), (.3, .62), (.6, .4), (.95, .5), (1.2, .25), (1.3, 0)][::-1], [(7, 0, 0), (7, 20, 0), (-7, 20, 0), (-7, 0, 0)][::-1], False, f)
+            D.moulure(k, "MarbreB", [(0, 0), (.3, .5), (.8, 1.0), (1.2, 1.15), (1.2, 0)], [(-9.4, 21.4, 0), (9.4, 21.4, 0)][::-1], False, f)
+            blason(k, .52, f @ Matrix.Translation((0, 26.2, .1)), lame_="MarbreB")
+            volutes(k, "Cisele", 1.5, f @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Translation((0, 0, 23.2)), .1)
+        # vantail sculpté ouvert contre le mur
+        D.boite(k, "Bois", (-8.6, 7.6, 9.7), (.6, 11.5, 19), .08)
+        for s in (-1, 1):
+            f = TR(-8.6, 7.6, 0, 90 * s) @ Matrix.Translation((0, -.3, 0)) @ FX
+            for z, h_ in ((3.8, 5.2), (12.7, 11)):
+                cadre_or(k, "Cisele", 9.2, h_, f @ Matrix.Translation((0, z, 0)), .4, .2)
+                D.boite(k, "Bleu", (0, z, .03), (8.6, h_ - .6, .1), .03, m=f)
+            blason(k, .52, f @ Matrix.Translation((0, 12.9, .1)), lame_="MarbreB", couronne=False)
+            volutes(k, "Cisele", .8, f @ Matrix.Translation((0, 3.8, .1)) @ Matrix.Rotation(-math.pi / 2, 4, "X"), .12)
+            D.tour(k, "Cisele", [(.5, 0), (.5, .12), (.2, .2), (.2, .5), (.42, .75), (.3, 1.0), (.001, 1.05)], 16, f @ Matrix.Translation((s * -4.9, 9.2, 0)))
+    else:
+        D.boite(k, "MarbreB", (0, 0, 37.5), (long, 2.4, 75), 0)
+        pz = [(-m / 2, m - 3), (m / 2, m - 3)] if long > 30 else [(0, long - 3)]
+    for f in deux(1.2):
+        s_ = 1
+        for x, w in pz:
+            if w > 3:
+                panneau(k, f, x, 29.5, w, 50)
+                if w > 12:
+                    etoile_or(k, "Cisele", 2.6, f @ Matrix.Translation((x, 46, .14)), .4)
+        D.moulure(k, "Cisele", [(0, 0), (.12, .3), (.4, .42), (.6, .3), (.75, 0)][::-1], [(-m, 57.6, 0), (m, 57.6, 0)][::-1], False, f)
+        D.moulure(k, "MarbreB", [(0, 0), (.2, .5), (.6, .6), (.9, 1.2), (1.6, 1.4), (2.0, 1.6), (2.0, 0)][::-1], [(-m, 71.5, 0), (m, 71.5, 0)][::-1], False, f)
+    for a, b in ((([-m, -8.6], [8.6, m]) if porte else ([-m, m],))):
+        D.moulure(k, "MarbreB", PLINTHE, [(a, -1.2, 0), (b, -1.2, 0)])
+        D.moulure(k, "MarbreB", PLINTHE, [(b, 1.2, 0), (a, 1.2, 0)])
+
+
+mur2("mur_40", 40)
+mur2("mur_20", 20)
+mur2("mur_porte_40", 40, True)
+
+q = refaire("cloison")
+k = q.k
+D.boite(k, "MarbreB", (0, 0, 37.5), (97, 2, 75), 0)
+for a, b in (((-48.5, -1, 0), (48.5, -1, 0)), ((48.5, 1, 0), (-48.5, 1, 0))):
+    D.moulure(k, "MarbreB", PLINTHE, [a, b])
+    D.moulure(k, "MarbreB", D.corniche(3.6, 2.2), [V3(a) + V3((0, 0, 71.4)), V3(b) + V3((0, 0, 71.4))])
+    D.moulure(k, "Cisele", [(0, 0), (.3, .1), (.42, .35), (.3, .6), (0, .7)], [V3(a) + V3((0, 0, 69.6)), V3(b) + V3((0, 0, 69.6))])
+for f in deux(1):
+    for x in (-37, 37):
+        panneau(k, f, x, 36, 19, 62)
+    panneau(k, f, 0, 36, 48, 62)
+    for x in (-26.2, 26.2):                                # pilastres plats entre panneaux
+        D.boite(k, "MarbreB", (x, 36, .25), (2.6, 64, .5), .1, m=f)
+        for z in (12, 36, 60):
+            rosace(k, "Cisele", 1.0, f @ Matrix.Translation((x, z, .5)), .3, 6, 10)
+    n = 24
+    for r_ in (13.4, 17.2):
+        D.moulure(k, "Cisele", [(0, 0), (.2, .4), (.5, .4), (.7, 0)], [(r_ * math.cos(TAU * i / n), 42 + r_ * math.sin(TAU * i / n), .1) for i in range(n)], True, f)
+    etoile_or(k, "Cisele", 16.6, f @ Matrix.Translation((0, 42, .15)), 1.3, 8, .22, .6)
+    etoile_or(k, "MarbreB", 9, f @ Matrix.Translation((0, 42, .9)) @ Matrix.Rotation(math.pi / 8, 4, "Z"), .8, 8, .26, .7)
+    for i in range(16):
+        etoile_or(k, "Cisele", .8, f @ Matrix.Translation((15.6 * math.cos(TAU * (i + .5) / 16), 42 + 15.6 * math.sin(TAU * (i + .5) / 16), .1)), .25, 4)
+
+
+# --- sols et plafonds -------------------------------------------------------------------------------
+def filet_sol(k, mat, x0, x1, y0, y1, e=.5, h=.07):
+    """Cadre incrusté dans le sol."""
+    for a, b, c, d in ((x0, x1, y0, y0 + e), (x0, x1, y1 - e, y1), (x0, x0 + e, y0, y1), (x1 - e, x1, y0, y1)):
+        D.boite(k, mat, ((a + b) / 2, (c + d) / 2, h / 2 - .02), (b - a, d - c, h), 0)
+
+
+def losange(k, mat, x, y, rx, ry, h, creux=0.0):
+    q_ = [(x - rx, y, 0), (x, y - ry, 0), (x + rx, y, 0), (x, y + ry, 0)]
+    bm = k.bm(mat)
+    v = [bm.verts.new((a, b, h)) for a, b, _ in q_]
+    if creux:
+        w = [bm.verts.new((x + (a - x) * creux, y + (b - y) * creux, h)) for a, b, _ in q_]
+        for i in range(4):
+            j = (i + 1) % 4
+            bm.faces.new((v[i], v[j], w[j], w[i]))
+    else:
+        bm.faces.new(v)
+
+
+def dalle2(nom, long, sol, motif):
+    q = refaire(nom)
+    k = q.k
+    m = long / 2
+    D.boite(k, sol, (0, 50, -1), (long, 100, 2), 0)
+    D.boite(k, "Dalle", (0, 115, -1), (long, 30, 2), 0)
+    D.boite(k, "MarbreB", (0, 65, -2.52), (long, 130, .95), 0)
+    for y, w in ((1.2, 1), (98.4, 1.2), (102.6, .5), (126.4, .8)):
+        D.boite(k, "Cisele", (0, y, .02), (long, w, .08), 0)
+    # plafond de l'étage inférieur : caissons moulurés, rosaces, lignes de lumière
+    pr = [(0, 0), (0, -1.1), (.35, -1.35), (.35, -2.1), (-.35 - 1.6, -2.1), (-.35 - 1.6, -1.35), (-1.6, -1.1), (-1.6, 0)][::-1]
+    for y in (4, 34, 66, 97):
+        D.moulure(k, "MarbreB", pr, [(-m, y - .8, -2.95), (m, y - .8, -2.95)])
+    if long == 40:
+        D.moulure(k, "MarbreB", pr, [(.8, 4.5, -2.95), (.8, 96, -2.95)])
+        for y in (19, 50, 82):
+            for x in (-10, 10):
+                f = Matrix.Translation((x, y, -3.0)) @ Matrix.Rotation(math.pi, 4, "X")
+                rosace(k, "Cisele", 2.6, f, .7, 6, 12)
+                cadre_or(k, "Cisele", 16.5, 24, f, .4, .3)
+                for s in (-1, 1):
+                    q.b("NeonOr", x + s * 7.2, y, -3.35, .6, 22, .4)
+    q.b("NeonOr", 0, 112, -3.4, long, 1.2, .45)
+    for i in range(int(long / 10)):
+        rosace(k, "Cisele", 1.2, Matrix.Translation((-m + 5 + 10 * i, 121, -3.0)) @ Matrix.Rotation(math.pi, 4, "X"), .4, 6, 12)
+    # incrustations
+    if motif == "carre":
+        filet_sol(k, "Cisele", -m + 1.6, m - 1.6, 5, 95)
+        for y in range(18, 90, 16):
+            for s in ((-1, 1) if long == 40 else (0,)):
+                x = s * 8
+                losange(k, "Cisele", x, y, 7, 7, .06, .9)
+                losange(k, "MarbreB", x, y, 5.4, 5.4, .05)
+                losange(k, "Cisele", x, y, 1.6, 1.6, .08)
+    elif motif == "lames":
+        for y, w in ((4.6, .35), (6.6, .7), (93.4, .7), (95.4, .35)):
+            D.boite(k, "Cisele", (0, y, .02), (long, w, .08), 0)
+    elif motif == "bande":
+        for y in (6, 8.4, 91.6, 94):
+            D.boite(k, "Cisele", (0, y, .03), (long, .5, .1), 0)
+        for y in (29, 71):
+            losange(k, "Cisele", 0, y, m - 3, 12, .09, .92)
+            losange(k, "Cisele", 0, y, m - 7, 8.6, .09, .95)
+            losange(k, "Cisele", 0, y, 3.4, 2.4, .1, .4)
+    else:
+        filet_sol(k, "Cisele", -m, m, 5, 95, .4)
+        for y in range(14, 95, 12):
+            D.boite(k, "Cisele", (0, y, .02), (long, .22, .07), 0)
+        for x in (-10, 10):
+            D.boite(k, "Cisele", (x, 50, .02), (.22, 90, .07), 0)
+            for y in range(14, 95, 12):
+                losange(k, "Cisele", x, y, 1.1, 1.1, .08)
+
+
+for n_, (s_, mo_) in {"marbre": ("Lagune", "carre"), "bois": ("Parquet", "lames"), "bleu": ("Bleu", "bande"), "rouge": ("Rouge", "bande"), "sombre": ("Noir", "grille")}.items():
+    dalle2(f"dalle_{n_}", 40, s_, mo_)
+dalle2("dalle_bord", 20, "Lagune", "carre")
+
+# --- lustre à branches, 192 poses ---------------------------------------------------------------------
+q = refaire("lustre")
+k = q.k
+D.tour(k, "Cisele", [(.3, 72), (1.0, 72.3), (1.4, 73.2), (2.4, 74), (2.6, 74.8), (2.6, 75)], 12)
+for i in range(8):
+    k_ = TR(0, 0, 44.2 + 3.6 * i, 90 * (i % 2))
+    D.tube(k, "Cisele", [k_ @ V3((.65 * math.cos(a), 0, 2.05 * math.sin(a))) for a in (TAU * j / 6 for j in range(7))], .15, 3, bouts=False)
+q.fin = False
+q.t("Cisele", (0, 0, 70.5), (0, 0, 72.4), .2, n=6)
+q.fin = True
+D.tour(k, "Cisele", [(.3, 31.2), (.9, 31.6), (1.3, 32.6), (1.0, 33.8), (.5, 34.6), (.4, 36), (.9, 36.6), (1.1, 37.4), (.6, 38.2), (.35, 40), (.6, 41), (.3, 42.4)], 10, module=lambda a, t, z: 1 + .08 * abs(math.sin(4 * a)))
+for r_, z, nb in ((8, 34, 12), (5, 38.5, 6)):
+    D.moulure(k, "Cisele", [(-.25, -.45), (.2, -.45), (.32, 0), (.2, .45), (-.25, .45)], [(r_ * math.cos(TAU * i / 16), r_ * math.sin(TAU * i / 16), z) for i in range(16)], True)
+    for i in range(nb):
+        m = TR(0, 0, 0, 360 / nb * i)
+        if i % 2 == 0 or nb < 10:
+            D.tube(k, "Cisele", [m @ V3(p) for p in ((.6, 0, z - .8), (r_ * .35, 0, z - 2.2), (r_ * .75, 0, z - 1.8), (r_, 0, z - .2))], lambda t: .26 - .1 * t, 5)
+        D.tour(k, "Cisele", [(.12, z + .4), (.7, z + .75), (.75, z + .95), (.3, z + 1.0)], 5, m @ TR(r_, 0), bouchons=False)
+        D.tour(k, "NeonOr", [(.26, z + 1.0), (.4, z + 2.3), (.001, z + 3.8)], 5, m @ TR(r_, 0), bouchons=False)
+        for j, (dx, l) in enumerate(((0, 2.4),)):                       # pendeloques taillées
+            m2 = m @ Matrix.Rotation(dx * TAU / nb, 4, "Z") @ TR(r_, 0)
+            D.tour(k, "Verre", [(.001, z - .7 - l), (.42, z - .7 - l * .7), (.3, z - .8), (.001, z - .5)], 5, m2, bouchons=False)
+for i in range(8):                                                               # guirlandes de cristal
+    a = TAU * i / 8
+    D.tube(k, "Verre", [((8 - 7 * t) * math.cos(a), (8 - 7 * t) * math.sin(a), 34 + 7 * t - 3.2 * math.sin(math.pi * t)) for t in (0, .25, .5, .75, 1)], lambda t: .18, 3, bouts=False)
+D.tour(k, "NeonOr", [(.001, 28.4), (.7, 29.6), (.9, 30.4), (.5, 31.3), (.001, 31.6)], 8, bouchons=False)
+D.tour(k, "Verre", [(.001, 26.4), (1.0, 28.2), (1.7, 30), (1.5, 31.4), (.8, 32)], 8, bouchons=False)
+
+# --- colonnes -------------------------------------------------------------------------------------------
+q = refaire("colonne_atrium")
+k = q.k
+D.tour(k, "BleuM", [(9, 0), (9, 1.2), (8.5, 1.6), (8.5, 3.0), (8.0, 3.4), (7.4, 4.4), (7.2, 11), (7.6, 12), (7.6, 13)], 8, Matrix.Rotation(TAU / 16, 4, "Z"))
+for i in range(8):
+    f = TR(0, 0, 0, 45 * i) @ Matrix.Translation((0, -6.75, 7.6)) @ FX
+    cadre_or(k, "Cisele", 4.4, 5.4, f, .3, .3)
+    etoile_or(k, "Cisele", 1.7, f, .5)
+D.tour(k, "Cisele", [(7.4, 12.9), (7.9, 13.2), (8.2, 13.9), (7.7, 14.6), (6.6, 15.0), (6.2, 15.8)], 48, module=D.godrons(24, .04), bouchons=False)
+D.rang_feuilles(k, "Cisele", 10, 5.6, 14.6, 8, 3.8, .0, sortie=.3, lobes=4, nu=8, nv=10)
+D.tour(k, "MarbreB", [(5.2 - .4 * i / 20, 14 + 914 * i / 20) for i in range(21)], 80, module=D.cannelures(16, .10), bouchons=False)
+for i in range(4):
+    a = TAU * (i + .5) / 4
+    q.b("NeonOr", 5.0 * math.cos(a), 5.0 * math.sin(a), 28, .5, .5, 860, math.degrees(a))
+for i in range(1, 12):
+    z = F * i - 6
+    D.tour(k, "Cisele", [(4.7, z - 4), (5.6, z - 3.4), (6.3, z - 2), (6.3, z + 1), (6.7, z + 2.4), (6.7, z + 4), (5.0, z + 5)], 32, bouchons=False)
+    D.tour(k, "BleuM", [(6.35, z - 1.7), (6.5, z - 1.4), (6.5, z + .5), (6.35, z + .8)], 32, bouchons=False)
+    D.rang_feuilles(k, "Cisele", 8, 4.7, z - 10.4, 7, 3.0, .5, sortie=.32, lobes=2, nu=2, nv=4)
+D.tour(k, "Cisele", [(4.8, 926), (6.5, 934), (8.5, 948), (9, 951), (9, 956), (5, 960)], 48, module=D.godrons(16, .05))
+D.rang_feuilles(k, "Cisele", 12, 5.2, 928, 20, 5, 0, sortie=.35, lobes=4, nu=6, nv=9)
+D.tour(k, "NeonOr", [(.5, 958), (4, 960), (6, 968), (3, 973), (.01, 978)], 12)
+
+q = refaire("pilier")
+k = q.k
+D.boite(k, "BleuM", (0, 0, .6), (7.6, 7.6, 1.2), .15)
+D.boite(k, "BleuM", (0, 0, 4), (6.4, 6.4, 5.8), .15)
+D.moulure(k, "MarbreB", D.corniche(1.2, .8), D.cadre_rect(0, 0, 6.4, 6.4, 6.6), True)
+D.moulure(k, "MarbreB", [(.6, 0), (.6, .3), (.2, .8), (0, 1)], D.cadre_rect(0, 0, 6.4, 6.4, 1.2), True)
+for i in range(4):
+    f = TR(0, 0, 0, 90 * i) @ Matrix.Translation((0, -3.2, 4.4)) @ FX
+    cadre_or(k, "Cisele", 4.8, 3.4, f, .3, .24)
+    rosace(k, "Cisele", 1.2, f, .4, 8, 24)
+D.tour(k, "Cisele", [(2.9, 7.8), (3.3, 8.1), (3.3, 8.7), (2.7, 9.0), (2.5, 9.6), (2.9, 10.0), (2.9, 10.4), (2.4, 10.7)], 40)
+D.rang_feuilles(k, "Cisele", 8, 2.3, 10.4, 5.0, 1.9, 0, sortie=.25, lobes=3, nu=7, nv=9)
+D.tour(k, "MarbreB", [(2.5 - .5 * (i / 8), 9 + 40 * i / 8) for i in range(9)], 96, module=D.cannelures(16, .1), bouchons=False)
+D.tour(k, "NeonOr", [(2.1, 30), (2.5, 30.1), (2.5, 30.5), (2.1, 30.6)], 32, bouchons=False)
+for z in (29.4, 31.2):
+    anneau_or(k, "Cisele", 2.35, z, .3, 32)
+D.tour(k, "Cisele", [(1.9, 48), (2.7, 48.5), (2.7, 49.3), (2.1, 49.8), (2.6, 53), (3.2, 54), (2.4, 54.6)], 40, bouchons=False)
+D.rang_feuilles(k, "Cisele", 8, 2.1, 49.5, 5.4, 2.2, .5, sortie=.4, lobes=3, nu=8, nv=10)
+for i in range(8):
+    a = i * TAU / 8
+    c, s = math.cos(a), math.sin(a)
+    pts = [(1.4 * c, 1.4 * s, 50), (2.4 * c, 2.4 * s, 57), (4.4 * c, 4.4 * s, 64), (7.6 * c, 7.6 * s, 71), (12 * c, 12 * s, 75.5)]
+    D.tube(k, "MarbreB", pts, lambda t: 1.0 - .35 * t, 10)
+    D.tube(k, "Cisele", [(x * 1.0 + .0, y, z - .75) for x, y, z in pts[1:]], .22, 5)
+    rosace(k, "Cisele", 1.7, Matrix.Translation((11.2 * c, 11.2 * s, 73.4)) @ Matrix.Rotation(math.pi, 4, "X"), .5, 6, 18)
+
+# --- escalier, noyau -------------------------------------------------------------------------------------
+q = refaire("volee")
+k = q.k
+for i in range(40):
+    y, z = 1.75 * i, float(i)
+    D.boite(k, "MarbreB", (0, y + .95, z + .2), (35.6, 1.8, 1.6), 0)
+    D.moulure(k, "Cisele", [(0, -.16), (.12, -.12), (.16, 0), (.12, .06), (0, .08)], [(-17.6, y + .06, z + .92), (17.6, y + .06, z + .92)])
+    D.boite(k, "Bleu", (0, y + .9, z + 1.03), (18, 1.7, .08), 0)
+q.fin = False
+q.e("MarbreB", [(-17, -.5, -.6), (-17, 1.5, -.6), (-17, 70, 38.4), (-17, 70, 36.2), (-17, 2, -2.4), (-17, -.5, -2.4)], (34, 0, 0))
+q.fin = True
+pen = Matrix.Rotation(math.atan2(4, 7), 4, "X")
+for x in (-18, 18):
+    D.moulure(k, "MarbreB", [(-.8, 0), (-.8, .5), (-.55, .7), (-.55, 1.4), (-.8, 1.6), (.8, 1.6), (.55, 1.4), (.55, .7), (.8, .5), (.8, 0)][::-1], [(x, 0, -.2), (x, 70, 39.8)], haut=(0, 0, 1))
+    D.moulure(k, "Cisele", [(-.5, 0), (-.65, .3), (-.4, .65), (.4, .65), (.65, .3), (.5, 0)][::-1], [(x, 0, 4.2), (x, 70, 44.2)])
+    for i in range(17):
+        y = 2.2 + 4.1 * i
+        D.tour(k, "Cisele", [(.35, 0), (.42, .2), (.18, .5), (.4, 1.2), (.34, 1.7), (.16, 2.3), (.3, 2.6), (.36, 2.9)], 12, TR(x, y, y * 4 / 7 + 1.4))
+    for y in (0, 70):
+        z = y * 4 / 7
+        D.boite(k, "MarbreB", (x, y, z + 2.4), (2.2, 2.2, 5), .15) if y == 0 else None
+        if y == 0:
+            D.tour(k, "Cisele", [(.9, 4.9), (1.0, 5.2), (.5, 5.6), (.9, 6.2), (1.0, 6.8), (.6, 7.6), (.001, 8.4)], 20, TR(x, y), D.godrons(8, .12))
+
+q = refaire("palier")
+k = q.k
+D.boite(k, "Dalle", (0, 12.5, -1.5), (86, 25, 3), 0)
+D.boite(k, "Bleu", (0, 12, .06), (60, 13, .12), .03)
+filet_sol(k, "Cisele", -30.5, 30.5, 5, 19, .5, .2)
+for x in (-20, 0, 20):
+    losange(k, "Cisele", x, 12, 8, 5, .16, .9)
+    losange(k, "Cisele", x, 12, 2.4, 1.5, .17)
+D.moulure(k, "Cisele", [(-.5, 0), (-.6, .3), (-.3, .6), (.3, .6), (.6, .3), (.5, 0)][::-1], [(-6, .5, 3.6), (6, .5, 3.6)])
+for i in range(7):
+    D.tour(k, "Cisele", [(.35, 0), (.42, .2), (.18, .6), (.42, 1.4), (.34, 2.1), (.16, 2.8), (.3, 3.2), (.36, 3.6)], 14, TR(-5.4 + 1.8 * i, .5))
+q.b("NeonOr", 0, 12, -3.4, 60, 1.2, .5)
+
+q = refaire("noyau_murs")
+k = q.k
+for s in (1, -1):
+    D.boite(k, "MarbreB", (s * 44, 48, 37), (2, 96, 80), 0)
+    for e in (1, -1):
+        f = TR(s * 44, 48, 0, 90 * e) @ Matrix.Translation((0, -1, 0)) @ FX
+        for i in range(5):
+            panneau(k, f, -38 + 19 * i, 35, 15, 60, coins=False)
+            etoile_or(k, "Cisele", 3, f @ Matrix.Translation((-38 + 19 * i, 52, .14)), .5)
+        for i in range(6):
+            D.boite(k, "MarbreB", (-47.5 + 19 * i, 36, .3), (1.8, 74, .6), .1, m=f)
+        D.moulure(k, "MarbreB", [(0, 0), (.1, .7), (1.3, .7), (1.7, .5), (2, .3), (2.2, 0)][::-1], [(-48, 0, 0), (48, 0, 0)][::-1], False, f)
+        D.moulure(k, "Cisele", [(0, 0), (.3, .7), (.8, .9), (1.4, 1.2), (2, 1.3), (2, 0)][::-1], [(-48, 72.6, 0), (48, 72.6, 0)][::-1], False, f)
+    D.boite(k, "Cisele", (s * 44, .1, 37), (2.8, 1, 80), .1)
+D.boite(k, "MarbreB", (0, 95, 37), (90, 2, 80), 0)
+f = Matrix.Translation((0, 94, 0)) @ FX
+for x in (-28.5, 28.5):
+    panneau(k, f, x, 35, 24, 60)
+panneau(k, f, 0, 35, 28, 60)
+blason(k, 1.7, f @ Matrix.Translation((0, 38, .2)), lame_="MarbreB")
+changer("noyau_dalle", Marbre="Dalle", Bleu="BleuM", Or="Cisele")
+changer("sol_atrium", Marbre="Dalle", Bleu="BleuM", Or="Cisele")
+changer("gaine_ascenseur", Or="Cisele")
+k = bat.kits["sol_atrium"]                                    # couronnes incrustées autour de la fontaine
+y0 = A - CF - OAT
+for r_, nb, t in ((135, 32, 5), (108, 32, 4.2)):
+    for i in range(nb):
+        a = TAU * (i + .5) / nb
+        etoile_or(k, "Cisele" if r_ > 120 else "BleuM", t, Matrix.Translation((r_ * math.cos(a), y0 + r_ * math.sin(a), .36)) @ Matrix.Rotation(a, 4, "Z"), .12, 4 if i % 2 else 8)
+for r_ in (149.2, 121.4, 95.4, 61.4):
+    D.moulure(k, "Cisele", [(-.6, .3), (-.3, .52), (.3, .52), (.6, .3)][::-1], [(r_ * math.cos(TAU * i / 96), y0 + r_ * math.sin(TAU * i / 96), 0) for i in range(96)], True)
+for i in range(40):
+    a = TAU * i / 40
+    rosace(k, "Cisele", 2.0, Matrix.Translation((78 * math.cos(a), y0 + 78 * math.sin(a), .42)), .1, 6, 12)
+
+
+# --- étendards --------------------------------------------------------------------------------------------
+def drap(k, mat, L, z1, z0, pointe, m=None, y=0.0, plis=3, amp=.35, nx=24, nz=16, double=True):
+    """Tissu suspendu, plis profonds, bas en pointe. Rend la fonction de surface."""
+    def f(u, v):
+        x = (u - .5) * L
+        bas = z0 - pointe * (1 - abs(2 * u - 1))
+        z = z1 + (bas - z1) * v
+        return (x, y - amp * (.35 + .65 * v) * math.sin(TAU * plis * u + 1.3 * v) - .3 * amp * math.sin(9 * v), z)
+    D.grille(k, mat, lambda u, v: f(u, 1 - v), nx, nz, m)
+    if double:
+        D.grille(k, mat, lambda u, v: tuple(V3(f(1 - u, 1 - v)) + V3((0, .12, 0))), nx, nz, m)
+    return f
+
+
+def frange(k, mat, f, nb, l, r=.16, m=None):
+    """Glands le long du bas du drap."""
+    for i in range(nb):
+        p = V3(f((i + .5) / nb, 1))
+        D.tour(k, mat, [(.001, -l), (r * 1.3, -l * .95), (r * .9, -l * .45), (r * 1.2, -l * .3), (r * .5, -l * .2), (r * .4, .1)], 6, (m or Matrix()) @ Matrix.Translation(p), bouchons=False)
+
+
+def galon(k, mat, f, u, l, m=None, nz=16, d=.14):
+    D.grille(k, mat, lambda a, v: tuple(V3(f(u + (a - .5) * l, 1 - v)) + V3((0, -d, 0))), 1, nz, m)
+
+
+for n_, ma in (("banniere_bleue", "Azur"), ("banniere_rouge", "Rouge")):
+    q = refaire(n_)
+    k = q.k
+    D.tube(k, "Cisele", [(-6, -1, 47), (6, -1, 47)], .3, 10)
+    for s in (-1, 1):
+        D.tour(k, "Cisele", [(.3, 0), (.5, .15), (.3, .4), (.62, .9), (.5, 1.4), (.001, 2.2)], 16, TR(s * 5.9, -1, 47) @ Matrix.Rotation(s * math.pi / 2, 4, "Y"), D.godrons(6, .12))
+        D.tube(k, "Cisele", [(s * 6, -1, 46.6), (s * 5.2, -1.2, 44), (s * 5.4, -1.2, 42.6)], .1, 5)
+        D.tour(k, "Cisele", [(.001, -1.8), (.34, -1.7), (.22, -.8), (.32, -.5), (.12, 0)], 10, TR(s * 5.4, -1.2, 42.6))
+    f = drap(k, ma, 10, 46.8, 17, 6, y=-.9, plis=2.5, amp=.22, nx=20, nz=12, double=False)
+    for u in (.05, .95):
+        galon(k, "Cisele", f, u, .05, nz=12)
+    D.tube(k, "Cisele", [tuple(V3(f(i / 16, .985)) + V3((0, -.1, 0))) for i in range(17)], .2, 5)
+    frange(k, "Cisele", f, 13, 1.5, .2)
+    blason(k, .62, TR(0, -1.25, 31) @ FX)
+    etoile_or(k, "Cisele", 1.3, TR(0, -1.25, 42) @ FX, .3)
+
+q = refaire("banniere_sol")
+k = q.k
+D.tour(k, "MarbreB", [(2, 0), (2, .4), (1.6, .7), (1.0, .9), (.8, 1.6), (.4, 2.0)], 32)
+D.tour(k, "Cisele", [(.3, 1.8), (.3, 21.6), (.6, 21.8), (.6, 22.1), (.25, 22.4), (.5, 23), (.001, 24.6)], 12)
+D.tube(k, "Cisele", [(-3.7, 0, 20.6), (3.7, 0, 20.6)], .2, 8)
+for s in (-1, 1):
+    D.bille(k, "Cisele", (s * 3.9, 0, 20.6), .4, 10)
+f = drap(k, "Azur", 6.4, 20.5, 8, 3, y=-.4, plis=2, amp=.2, nx=14, nz=10)
+frange(k, "Cisele", f, 9, 1, .15)
+blason(k, .4, TR(0, -.72, 14.4) @ FX)
+
+q = refaire("grande_banniere")
+k = q.k
+D.tube(k, "Cisele", [(-15, 0, -1), (15, 0, -1)], .8, 12)
+for s in (-1, 1):
+    D.tour(k, "Cisele", [(.8, 0), (1.5, .4), (.8, 1.2), (1.7, 2.4), (1.4, 4), (.001, 6.4)], 24, TR(s * 14.6, 0, -1) @ Matrix.Rotation(s * math.pi / 2, 4, "Y"), D.godrons(8, .12))
+    D.boite(k, "Cisele", (s * 9, 1.4, -1), (1, 3, 1.2), .1)
+    D.tube(k, "Cisele", [(s * 15.5, -.4, -2), (s * 14.2, -1.2, -12), (s * 14.8, -1.2, -20)], .28, 6)
+    D.tour(k, "Cisele", [(.001, -6), (1.1, -5.6), (.7, -2.4), (1.0, -1.6), (.3, 0)], 12, TR(s * 14.8, -1.2, -20))
+f = drap(k, "Azur", 26, -1, -141, 11, y=-.6, plis=3, amp=1.0, nx=36, nz=40)
+for u in (.03, .07, .93, .97):
+    galon(k, "Cisele", f, u, .022, nz=40, d=.2)
+frange(k, "Cisele", f, 27, 4.5, .42)
+blason(k, 1.75, TR(0, -2.0, -84) @ FX)
+etoile_or(k, "Cisele", 6.5, TR(0, -2.0, -34) @ FX, .9)
+for i in range(8):
+    etoile_or(k, "Cisele", 1.5, TR(9 * math.sin(TAU * i / 8), -2.0, -34 + 9 * math.cos(TAU * i / 8)) @ FX, .4, 4)
+for z in (-54, -112):
+    volutes(k, "Cisele", 3.2, TR(0, -2.0, z), .1)
+
+
+# --- poutres blanches : colliers d'assemblage, platines étoilées, rotules --------------------------------------
+def vers(a, b):
+    """Repère d'origine a dont Z suit b - a."""
+    return Matrix.Translation(a) @ (b - a).to_track_quat("Z", "Y").to_matrix().to_4x4()
+
+
+def orner(nom):
+    poses = [p for p in bat.placements if p[0] == nom]
+    lot, i, q_, noeuds = 0, 0, None, set()
+    for a, b, r in ORNE.get(nom, []):
+        L = (b - a).length
+        if q_ is None or (i % 10 == 0 and sum(len(f.verts) - 2 for f in q_.k.groups["Nacre"][0].faces) > 6500):
+            lot += 1
+            q_ = Q(f"{nom}_orne{lot}", bat.kits[nom].fichier)
+            nom_l = f"{nom}_orne{lot}"
+            q_.k.bm("Nacre")
+            for p in poses:
+                bat.placements.append((nom_l, *p[1:]))
+        i += 1
+        k = q_.k
+        grand = r > 1.6
+        for m, s in ((vers(a, b), 1), (vers(b, a), 1)):
+            d = max(3.2 * r, 5)
+            if grand:
+                D.tour(k, "Nacre", [(r * .98, d), (r * 1.3, d + .3 * r), (r * 1.3, d + .9 * r), (r * 1.12, d + 1.1 * r), (r * 1.12, d + 1.7 * r), (r * .98, d + 2 * r)], 10, m, bouchons=False)
+            else:
+                D.tour(k, "Nacre", [(r * .98, d), (r * 1.35, d + .4 * r), (r * 1.35, d + 1.1 * r), (r * .98, d + 1.5 * r)], 8, m, bouchons=False)
+        for p in (a, b):
+            c = tuple(round(v, 0) for v in p)
+            if c not in noeuds:
+                noeuds.add(c)
+                D.bille(k, "Nacre", p, r * 1.75, 10)
+
+
+for n_ in list(ORNE):
+    orner(n_)
+
+q = Q("pied_arbre", "enveloppe")          # pied des piliers obliques : base moulurée, cannelures, couronne de palmettes
+k = q.k
+D.tour(k, "Nacre", [(15, 0), (15, 1.6), (14, 2.2), (14, 3.4), (12.8, 4), (12.2, 5), (13, 6), (13, 7), (11.4, 8), (10.6, 9.4)], 48, module=lambda a, t, z: 1 + (.03 * abs(math.sin(12 * a)) if 2 < z < 3.6 else 0))
+for i in range(12):
+    palmette(k, "Nacre", 7.6, TR(0, 0, 7.4, 30 * i) @ Matrix.Translation((0, -11.2, 0)) @ Matrix.Rotation(-.16, 4, "X") @ FX, 5, .14, vol=False)
+    D.boite(k, "Nacre", tuple(TR(0, 0, 0, 30 * i + 15) @ V3((0, -10.4, 20))), (1.3, 1.2, 25), .3, rot=math.radians(30 * i + 15)) if False else None
+D.tour(k, "Cisele", [(10.4, 9.2), (11.3, 9.5), (11.3, 10.3), (10.2, 10.7)], 48, module=D.godrons(24, .03), bouchons=False)
+for sg_ in (1, -1):
+    for j in (1, 2, 3):
+        s_, d_ = rive(sg_, 0)[j]
+        x_, y_ = pos(sg_, s_, d_ * .8)
+        bat.poser("pied_arbre", x_, y_, Z0 - 2)
+
+
+# --- façades vitrées : meneaux moulurés, colliers, frise de cristal ----------------------------------------------
+def meneau(k, x, z0, z1, l, p, y=1.5):
+    """Montant blanc en étrave, arête vive vers l'extérieur."""
+    q_ = [(-l / 2, p / 2), (-l / 2, -p * .2), (-l * .22, -p * .32), (0, -p * .62), (l * .22, -p * .32), (l / 2, -p * .2), (l / 2, p / 2)]
+    bm = k.bm("Nacre")
+    a, b = [[bm.verts.new((x + u, y + v, z)) for u, v in q_] for z in (z0, z1)]
+    for i in range(len(q_)):
+        j = (i + 1) % len(q_)
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+
+
+def facade2(nom, verre, porte=False):
+    q = refaire(nom)
+    k = q.k
+    z0 = 37 if porte else 5
+    D.boite(k, "Nacre", (0, 1.5, .5), (40, 3, 9), .15)
+    D.moulure(k, "Nacre", [(0, 0), (.5, .1), (.9, .7), (1.7, 1.2), (2.1, 1.9), (3.4, 2.2), (3.6, 2.6), (3.6, 3.6), (3.2, 4.0), (0, 4.2)], [(-20, 0, -4), (20, 0, -4)])
+    for i in range(5):                          # denticules sous le nez de dalle
+        for j in range(4):
+            D.boite(k, "Nacre", (-18.4 + 8 * i + 1.7 * j, -.55, -3.1), (.9, 1.0, .8), 0)
+        etoile_or(k, "Nacre", 1.5, TR(-16 + 8 * i, 0, 2.6) @ FX, .5, 8)
+    meneau(k, -20, -4, 76, 2.8, 5.2, 0)
+    for z in (10, 40, 70):
+        D.moulure(k, "Nacre", [(0, 0), (.28, .15), (.28, .5), (.12, .7), (.28, .9), (.28, 1.25), (0, 1.4)], [(-21.5, 2.6, z), (-21.5, -1.2, z), (-20, -3.4, z), (-18.5, -1.2, z), (-18.5, 2.6, z)])
+    if porte:
+        for x in (-14, 14):
+            D.boite(k, "Nacre", (x, 1.5, 18.5), (12, 3, 27), .12)
+            cadre_or(k, "Nacre", 9.5, 23, TR(x, 0, 18.5) @ FX, .5, .4)
+            blason(k, .62, TR(x, -.05, 19) @ FX, "Nacre", "Nacre")
+        D.boite(k, "Nacre", (0, 1.5, 34.5), (40, 3, 5), .12)
+        for y in (-.1, 3.1):
+            f = TR(0, y) @ FX if y < 1 else TR(0, y, 0, 180) @ FX
+            D.moulure(k, "Cisele", [(0, 0), (0, .5), (.3, .62), (.6, .4), (.95, .5), (1.2, .25), (1.3, 0)][::-1], [(-8, 0, 0), (-8, 32, 0), (8, 32, 0), (8, 0, 0)], False, f)
+            palmette(k, "Cisele", 3, f @ Matrix.Translation((0, 33, .2)), 7)
+    for x in (-19.4, 19.4):
+        D.boite(k, "Nacre", (x, 1.5, (z0 + 76) / 2), (1.2, 3, 76 - z0), .1)
+    for x in (-10, 0, 10):
+        meneau(k, x, z0, 76, .9, 2.4)
+        for z in (28.4, 52.4):
+            if z > z0:
+                D.tour(k, "Nacre", [(1.2, 0), (1.25, .2), (.7, .45), (.45, .8), (.001, .9)], 8, TR(x, .1, z) @ FX, lambda a, t, z: 1 + .12 * math.cos(6 * a), bouchons=False)
+    for z in (28.4, 52.4):
+        if z > z0:
+            D.moulure(k, "Nacre", [(0, -.45), (.5, -.35), (.75, 0), (.5, .35), (0, .45)], [(-19.4, .9, z), (19.4, .9, z)])
+    for i in range(4):                          # réseau d'arcs croisés sous l'imposte
+        x = -15 + 10 * i
+        for s in (-1, 1):
+            D.tube(k, "Nacre", [(x - s * 5, 1.3, 58), (x - s * 4.2, 1.2, 65), (x - s * 1.6, 1.1, 71), (x + s * 2.6, 1.2, 75.6)], .28, 4, bouts=False)
+    q.fin = False
+    q.b(verre, 0, 1.5, z0, 40, .5, 76 - z0)
+    q.fin = True
+    q.b("NeonOr", 0, 9, 72, 38, 11, 1)
+
+
+facade2("facade_baie", "Verre")
+facade2("facade_bleue", "VerreB")
+facade2("facade_porte", "Verre", True)
+
+# --- parvis, pont, bassins -----------------------------------------------------------------------------------------
+q = refaire("pavage")
+k = q.k
+filet_sol(k, "Cisele", -23, 23, -23, 23, .8, .1)
+filet_sol(k, "BleuM", -21.4, 21.4, -21.4, 21.4, 1.5, .08)
+for x in (-11, 11):
+    for y in (-11, 11):
+        losange(k, "Cisele", x, y, 10, 10, .07, .94)
+        losange(k, "MarbreB", x, y, 9.4, 9.4, .06)
+        losange(k, "BleuM", x, y, 5.6, 5.6, .09)
+        for i in range(4):
+            etoile_or(k, "Cisele", 1.5, Matrix.Translation((x + 6.4 * math.cos(i * math.pi / 2), y + 6.4 * math.sin(i * math.pi / 2), .06)), .08, 4)
+        etoile_or(k, "Cisele", 3.6, Matrix.Translation((x, y, .09)), .1, 8)
+D.tour(k, "MarbreB", [(8, .0), (8, .12), (.01, .13)], 32, bouchons=False)
+D.moulure(k, "Cisele", [(.35, 0), (.25, .18), (-.25, .18), (-.35, 0)], [(6.6 * math.cos(TAU * i / 32), 6.6 * math.sin(TAU * i / 32), 0) for i in range(32)], True)
+etoile_or(k, "BleuM", 6, Matrix.Translation((0, 0, .13)), .07, 8)
+etoile_or(k, "Cisele", 5, Matrix.Translation((0, 0, .16)) @ Matrix.Rotation(math.pi / 8, 4, "Z"), .1, 8, .24)
+
+
+def bal(k, mat, x, y, z=0.0, h=3.0, n=10, r=.62):
+    """Balustre en double poire."""
+    D.tour(k, mat, [(r, 0), (r, .1 * h), (r * .5, .16 * h), (r * .62, .22 * h), (r * 1.05, .4 * h), (r * .8, .56 * h), (r * .42, .74 * h), (r * .5, .8 * h), (r * .78, .86 * h), (r * .9, .9 * h), (r * .9, h)], n, TR(x, y, z), bouchons=False)
+
+
+def balustrade(nom, L, nb, des):
+    q = refaire(nom)
+    k = q.k
+    D.boite(k, "MarbreB", (0, 0, .4), (L, 2.4, .8), .1)
+    for y, d in ((-1, 1), (1, -1)):
+        D.moulure(k, "MarbreB", [(0, 0), (.25, .1), (.4, .4), (.3, .6), (.45, .75), (.45, .95), (.2, 1.0), (-.8, 1.0)], [(-d * L / 2, y * .8, 3.55), (d * L / 2, y * .8, 3.55)])
+    for i in range(nb):
+        x = -L / 2 + L * (i + .5) / nb
+        if min(abs(x - v) for v in des) > 2.3:
+            bal(k, "MarbreB", x, 0, .78, 2.8, 10, .74)
+    for x in des:
+        D.boite(k, "MarbreB", (x, 0, 2.6), (3.6, 3.6, 5.2), .15)
+        D.moulure(k, "MarbreB", D.corniche(.9, .45), D.cadre_rect(x, 0, 3.6, 3.6, 4.6), True)
+        for i in range(4):
+            f = TR(x, 0, 2.6, 90 * i) @ Matrix.Translation((0, -1.8, 0)) @ FX
+            cadre_or(k, "Cisele", 2.5, 3.1, f, .2, .14)
+            rosace(k, "Cisele", .85, f, .3, 8, 16)
+        D.tour(k, "Cisele", [(.8, 5.4), (1.0, 5.6), (.5, 5.9), (.95, 6.5), (1.05, 7.0), (.75, 7.6), (.3, 8.1), (.001, 8.8)], 16, TR(x, 0), D.godrons(8, .1), bouchons=False)
+
+
+balustrade("balustrade_ile", LB, 24, (-LB / 2 + 1.8, 0))
+balustrade("balustrade_courte", 39, 14, (-17.5, 17.5))
+
+
+def lanterne(k, m, e=1.0):
+    """Lanterne de cristal à six pans, base à l'origine."""
+    D.tour(k, "Cisele", [(.2 * e, -.6 * e), (.9 * e, -.2 * e), (1.0 * e, 0), (.8 * e, .1 * e)], 12, m)
+    D.tour(k, "NeonOr", [(.35 * e, .1 * e), (.85 * e, .6 * e), (1.15 * e, 2.4 * e), (.8 * e, 2.9 * e)], 6, m)
+    for i in range(6):
+        a = TAU * i / 6
+        D.tube(k, "Cisele", [m @ V3((r * e * math.cos(a), r * e * math.sin(a), z * e)) for r, z in ((.9, .05), (1.22, 1.2), (1.3, 2.4), (.95, 3.0))], .09 * e, 5)
+    D.tour(k, "Cisele", [(1.35 * e, 2.9 * e), (1.4 * e, 3.05 * e), (.8 * e, 3.4 * e), (.5 * e, 4.0 * e), (.2 * e, 4.2 * e), (.3 * e, 4.5 * e), (.001, 5.2 * e)], 12, m)
+
+
+q = refaire("pont")
+k = q.k
+D.boite(k, "Nacre", (0, 0, -1.6), (62, 60, 3), .1)
+D.boite(k, "Dalle", (0, 0, .0), (60, 60, .1), 0)
+D.boite(k, "Bleu", (0, 0, .06), (22, 60, .1), 0)
+for x in (-1, 1):
+    D.boite(k, "Cisele", (x * 11.6, 0, .07), (.9, 60, .14), .03)
+    D.boite(k, "Cisele", (x * 9.6, 0, .1), (.3, 60, .08), 0)
+    D.boite(k, "BleuM", (x * 14.5, 0, .05), (2.6, 60, .08), 0)
+    D.boite(k, "Cisele", (x * 27, 0, .05), (.4, 60, .08), 0)
+    for i in range(6):
+        losange(k, "Cisele", x * 14.5, -25 + 10 * i, 1.0, 3.4, .11)
+        etoile_or(k, "Cisele", 2.3, Matrix.Translation((x * 21, -25 + 10 * i, .06)), .06, 4 if i % 2 else 8)
+for i in range(3):
+    m = Matrix.Translation((0, -20 + 20 * i, .12))
+    laurier(k, "Cisele", 4.4, m, 8, 1.5)
+    etoile_or(k, "Cisele", 3, m, .06)
+for sg in (1, -1):
+    x = 31 * sg
+    f = TR(x, 0, 0, 90 * sg)                              # f : avant (-Y local) vers l'extérieur du pont
+    D.moulure(k, "Nacre", [(0, 0), (.4, .2), (.8, 1), (1.6, 1.6), (1.8, 2.6), (1.2, 3.0), (0, 3.2)], [(-30, 0, -3.2), (30, 0, -3.2)], False, f)
+    D.boite(k, "Nacre", (x, 0, .5), (1.8, 60, 1), .1)
+    for i in range(20):
+        y = -30 + 60 * (i + .5) / 20
+        if 1 < i < 19 or i == 1:
+            bal(k, "Nacre", x, y, .95, 2.8, 8, .66)
+    for s in (-1, 1):
+        D.moulure(k, "Nacre", [(0, 0), (.3, .1), (.45, .4), (.3, .6), (.4, .8), (.2, 1.0), (-.7, 1.05)], [(-30, -.6, 3.7), (30, -.6, 3.7)], False, TR(x, 0, 0, 90 * s))
+    D.moulure(k, "Cisele", [(.3, 0), (.25, .22), (-.25, .22), (-.3, 0)], [(-30, 0, 4.72), (30, 0, 4.72)], False, f)
+    q.b("NeonT", x + sg * 1.9, 0, -2.4, .3, 60, .5)
+    arc = [(-30 + 3 * i, -8.4 + 4.8 * math.sin(math.pi * i / 20)) for i in range(21)]       # arche nervurée
+    for y_, r_ in ((-.2, 1.5), (-1.9, .45)):
+        D.tube(k, "Nacre" if r_ > 1 else "Cisele", [f @ V3((a, y_, z)) for a, z in arc], r_, 10 if r_ > 1 else 6, bouts=False)
+    for i in range(1, 10):
+        a = -30 + 6 * i
+        zb = -8.4 + 4.8 * math.sin(math.pi * i / 10)
+        D.tube(k, "Nacre", [f @ V3((a, -.4, zb)), f @ V3((a, -.6, -3))], .5, 6)
+    # pile : dé mouluré, mât torsadé, crosse feuillagée et lanterne
+    D.boite(k, "Nacre", (x, -30, -3.5), (6.6, 6.6, 13), .3)
+    D.moulure(k, "Nacre", D.corniche(1.4, .9), D.cadre_rect(x, -30, 6.6, 6.6, 2.2), True)
+    D.moulure(k, "Nacre", [(1, 0), (1, .5), (.4, 1), (0, 1.2)], D.cadre_rect(x, -30, 6.6, 6.6, .0), True)
+    for i in range(4):
+        g = TR(x, -30, -4.4, 90 * i) @ Matrix.Translation((0, -3.3, 0)) @ FX
+        cadre_or(k, "Cisele", 5, 6, g, .3, .25)
+        etoile_or(k, "Cisele", 2, g, .45)
+    m = TR(x, -30, 3.4)
+    D.tour(k, "Cisele", [(2.4, .2), (2.5, .5), (1.5, .9), (1.2, 1.6), (1.7, 2.2), (1.7, 2.8), (1.0, 3.2)], 24, m, D.godrons(8, .07))
+    D.tour(k, "Nacre", [(1.0 - .55 * i / 14, 3 + 14.5 * i / 14) for i in range(15)], 18, m, lambda a, t, z: 1 + .12 * math.cos(6 * a - 9 * t), bouchons=False)
+    D.rang_feuilles(k, "Cisele", 6, .85, 3.1, 3.4, 1.3, 0, m, sortie=.3, lobes=3, nu=4, nv=7) if False else None
+    for i in range(6):
+        petale(k, "Cisele", 3.4, .55, m @ TR(0, 0, 3, 60 * i) @ Matrix.Translation((0, -1.0, 0)) @ Matrix.Rotation(-.14, 4, "X") @ FX, .3)
+    for z in (10, 17):
+        anneau_or(k, "Cisele", .8 if z < 12 else .55, z, .22, 20, m)
+    v = lambda a, z: m @ V3((-sg * a, 0, z))
+    D.tube(k, "Nacre", [v(*p) for p in ((0, 17), (.2, 20.4), (1.8, 23.4), (5, 24.6), (8, 23.6), (9, 21.8))], lambda t: .5 - .22 * t, 10)
+    D.spirale(k, "Cisele", (0, 0, 0), 2.0, 1.6, .22, m @ Matrix.Translation((-sg * 3.2, 0, 21.4)), sg, math.pi / 2, 22)
+    D.tube(k, "Cisele", [v(*p) for p in ((.3, 19), (1.6, 20.2), (3.1, 19.4))], .16, 6)
+    lanterne(k, m @ Matrix.Translation((-sg * 9, 0, 17.4)), .92)
+    q.p("Cisele", [tuple(v(9, 21.9)), tuple(v(9, 22.4))], .12, 5)
+
+q = refaire("rampe_pont")
+k = q.k
+q.fin = False
+q.e("Dalle", [(-32, 0, 0), (-32, 0, -10), (-32, -57, -10)], (64, 0, 0))
+q.e("Bleu", [(-11, 0, .1), (-11, 0, -.5), (-11, -57, -10.4), (-11, -57, -9.9)], (22, 0, 0))
+for x in (-12, 11.1):
+    q.e("Cisele", [(x, 0, .16), (x, 0, -.5), (x, -57, -10.4), (x, -57, -9.84)], (.9, 0, 0))
+for x in (-31, 31):
+    q.e("MarbreB", [(x - 1, 0, 4.6), (x - 1, 0, 0), (x - 1, -57, -10), (x - 1, -57, -5.4)], (2, 0, 0))
+    q.fin = True
+    D.moulure(k, "MarbreB", [(.9, 0), (1.3, .3), (1.3, .7), (.9, 1), (-.9, 1), (-1.3, .7), (-1.3, .3), (-.9, 0)], [(x, -52, -4.7), (x, 0, 4.4)])
+    D.boite(k, "MarbreB", (x, -53, -5.5), (8, 8, 9), .3)
+    D.moulure(k, "MarbreB", D.corniche(1.4, .9), D.cadre_rect(x, -53, 8, 8, -1.6), True)
+    D.moulure(k, "MarbreB", [(.9, 0), (.9, .8), (.3, 1.4), (0, 1.5)], D.cadre_rect(x, -53, 8, 8, -10), True)
+    for i in range(4):
+        g = TR(x, -53, -5.4, 90 * i) @ Matrix.Translation((0, -4, 0)) @ FX
+        cadre_or(k, "Cisele", 6, 5, g, .35, .25)
+        blason(k, .34, g, lame_="Cisele", couronne=False)
+    q.fin = False
+
+q = refaire("miroir_eau")
+k = q.k
+D.boite(k, "Mosaique", (0, 0, .15), (21, 93, .7), 0)
+D.boite(k, "Eau", (0, 0, 1.25), (20, 92, .2), 0)
+bord = [(1.5, 0), (1.5, .4), (1.1, .7), (1.1, 1.2), (1.5, 1.5), (1.6, 1.9), (1.3, 2.1), (-.7, 2.1), (-1, 1.9), (-1, 0)]
+D.moulure(k, "MarbreB", bord, D.cadre_rect(0, 0, 21.4, 93.4, -.2), True)
+D.moulure(k, "Cisele", [(.25, 0), (.2, .16), (-.2, .16), (-.25, 0)], D.cadre_rect(0, 0, 21.8, 93.8, 1.9), True)
+for s in (-1, 1):
+    for i in range(12):
+        rosace(k, "Cisele", .55, TR(s * 11.8, -44 + 8 * i, .75, 90 * s) @ FX, .22, 6, 12)
+    q.b("NeonT", s * 9.8, 0, .9, .25, 90, .25)
+r = random.Random("nenuphar")
+for y in (-32, 0, 32):
+    m = TR(0, y)
+    D.tour(k, "MarbreB", [(2.8, .3), (2.8, 1.4), (2.0, 1.8), (1.0, 2.3), (.8, 3.2), (.95, 3.6), (1.8, 4.2), (3.2, 4.9), (3.9, 5.7), (4.0, 6.0), (3.7, 6.0), (2.6, 5.4), (.6, 5.2)], 32, m, lambda a, t, z: 1 + (.06 * abs(math.sin(8 * a)) if 4 < z < 5.8 else 0))
+    D.tour(k, "Eau", [(3.6, 5.8), (.01, 5.85)], 24, m, bouchons=False)
+    D.tour(k, "Cisele", [(.6, 5.2), (.8, 6.2), (.4, 6.8), (.7, 7.4), (.35, 8.2), (.001, 9)], 16, m, D.godrons(8, .1), bouchons=False)
+    for i in range(12):
+        c, s = math.cos(TAU * i / 12), math.sin(TAU * i / 12)
+        D.jet(k, "Eau", (.3 * c, y + .3 * s, 8.6), (5.8 * c, y + 5.8 * s, 1.4), 4.2, .1, 4, 8)
+        D.jet(k, "Eau", (3.95 * c, y + 3.95 * s, 5.9), (5.0 * c, y + 5.0 * s, 1.4), .3, .07, 4, 5)
+for i in range(16):
+    x, y = r.uniform(-8.5, 8.5), r.uniform(-43, 43)
+    if min(abs(y - v) for v in (-32, 0, 32)) > 7.5:
+        D.tour(k, "Feuille", [(r.uniform(.9, 1.6), 1.38), (.02, 1.42)], 11, TR(x, y, 0, r.uniform(0, 360)), lambda a, t, z: .25 if a < .4 else 1, bouchons=False)
+        if i % 2:
+            fleur(k, "Papier", "Cisele", (x + .3, y, 1.45), .85, nb=7)
+
+q = refaire("parterre")
+k, r = q.k, random.Random("parterre2")
+D.boite(k, "Gazon", (0, 0, .45), (36.6, 36.6, .8), .05)
+D.moulure(k, "MarbreB", [(.7, 0), (.7, .5), (.4, .8), (.5, 1.05), (.2, 1.25), (-.5, 1.25), (-.6, 1)], D.cadre_rect(0, 0, 36.8, 36.8, -.4), True)
+for i in range(4):
+    m = TR(0, 0, 0, 90 * i)
+    for x in (-10.4, 10.4):                                # haies taillées : volume texturé hérissé de vraies feuilles
+        D.boite(k, "Haie", tuple(m @ V3((x, -16.4, 1.9))), tuple(abs(v) for v in m.to_3x3() @ V3((11.6, 1.7, 2.2))), .3)
+        for j in range(5):
+            D.feuilles(k, "Feuille" if j % 2 else "Feuille2", tuple(m @ V3((x - 4.6 + 2.3 * j, -16.4, 2.2))), 1.7, 4, 1.2, r, .85)
+    c = m @ V3((16.6, -16.6, 0))
+    D.tour(k, "MarbreB", [(1.3, .7), (1.3, 1), (.9, 1.2), (1.0, 1.5), (1.5, 2.3), (1.6, 2.8), (1.2, 2.8)], 12, Matrix.Translation(c), bouchons=False)
+    k.blob("Haie", None, (c.x, c.y, 4.6), 1.5, 1, .15, sub=2, seed=i)
+    D.feuilles(k, "Feuille", (c.x, c.y, 4.6), 2.0, 18, 1.3, r, 1)
+    for j in range(5):
+        a = math.radians(90 * i + 18 * j + 9)
+        fleur(k, ("Rouge", "Papier")[i % 2], "Cisele", (11.2 * math.cos(a), 11.2 * math.sin(a), 1.7), .85, nb=6, incl=.3, az=a, rangs=1)
+        limbe(k, "Feuille", (11.2 * math.cos(a), 11.2 * math.sin(a), .8), a + 1, 1.5, .7, .7, .6, nu=2, nv=3)
+D.tour(k, "MarbreB", [(3.4, .8), (3.4, 1.4), (2.4, 1.8), (1.2, 2.3), (.9, 3.4), (1.5, 4), (2.8, 4.8), (3.2, 5.7), (2.8, 5.8)], 20, module=lambda a, t, z: 1 + (.06 * abs(math.sin(7 * a)) if 3.8 < z < 5.6 else 0))
+D.tour(k, "Cisele", [(3.0, 5.0), (3.2, 5.1), (3.3, 5.5), (3.1, 5.6)], 20, bouchons=False)
+for i in range(4):
+    a = TAU * i / 4
+    D.feuilles(k, "Feuille2" if i % 2 else "Feuille", (1.3 * math.cos(a), 1.3 * math.sin(a), 7.4), 2.0, 30, 1.3, r, .9)
+for i in range(7):
+    a = TAU * i / 7
+    fleur(k, "Rouge", "Cisele", (1.9 * math.cos(a), 1.9 * math.sin(a), 8.2 + .8 * (i % 2)), .7, nb=6, incl=.6, az=a, rangs=1)
+changer("ile", Feuille="Gazon", Or="Cisele", Pierre="Dalle", Turquoise="BleuM")
+changer("lagon", Pierre="MarbreB")
+
+
+# --- fontaines -------------------------------------------------------------------------------------------------------
+def nappes(k, r0, z0, r1, z1, nb, e, dec=0.0, sel=lambda i: True):
+    """Rideau de filets fins tombant d'une vasque dans l'autre."""
+    for i in range(nb):
+        if sel(i):
+            a = TAU * (i + dec) / nb
+            c, s = math.cos(a), math.sin(a)
+            D.tube(k, "Eau", [((r0 + (r1 - r0) * t ** .6) * c, 0 + (r0 + (r1 - r0) * t ** .6) * s, z0 + (z1 - z0) * t ** 1.7) for t in (0, .2, .45, .7, 1)], lambda t: e * (1 - .45 * t), 4, bouts=False)
+
+
+q = refaire("fontaine")
+k = q.k
+N8 = lambda a, t, z: 1
+D.tour(k, "MarbreB", [(30, 0), (30, .5), (29.2, .9), (28.8, 1.2), (28.8, 2.1), (29.3, 2.4), (29.8, 2.7), (29.8, 3.0), (29.4, 3.15), (27, 3.15), (26.5, 2.9), (26.5, .4)], 72, bouchons=False)
+D.tour(k, "Mosaique", [(26.6, .5), (.1, .52)], 48, bouchons=False)
+D.tour(k, "Eau", [(26.5, 2.05), (.1, 2.1)], 48, bouchons=False)
+D.moulure(k, "Cisele", [(.3, 0), (.2, .2), (-.2, .2), (-.3, 0)], [(28.2 * math.cos(TAU * i / 72), 28.2 * math.sin(TAU * i / 72), 3.12) for i in range(72)], True)
+for i in range(24):
+    f = TR(0, 0, 1.65, 15 * i) @ Matrix.Translation((0, -28.75, 0)) @ FX
+    rosace(k, "Cisele", .8, f, .3, 8, 16)
+    D.boite(k, "MarbreB", tuple(TR(0, 0, 1.6, 15 * i + 7.5) @ V3((0, -28.9, 0))), (1.4, .9, 1.7), .1, rot=math.radians(15 * i + 7.5))
+k2 = Q("fontaine_haut", bat.kits["fontaine"].fichier).k
+D.tour(k2, "MarbreB", [(6.4, .5), (6.4, 1.6), (5.6, 2.2), (5.0, 3.2), (3.6, 4.2), (2.9, 6), (3.3, 7), (3.3, 7.6), (2.6, 8.2), (2.8, 9.2), (5, 10.4), (9, 11.8), (11.8, 13), (12.6, 13.8), (12.6, 14.2), (12, 14.2), (10, 13), (2, 12.4)], 64,
+       module=lambda a, t, z: 1 + (.045 * abs(math.sin(16 * a)) if 9.6 < z < 13.2 else 0), bouchons=False)
+D.tour(k2, "Eau", [(11.8, 13.9), (.1, 13.95)], 40, bouchons=False)
+D.tour(k2, "MarbreB", [(2.4, 12.6), (2.4, 14.6), (1.7, 15.4), (1.4, 17), (1.6, 18.4), (1.3, 19), (1.6, 19.8), (3, 20.6), (5.2, 21.6), (6.4, 22.4), (6.4, 22.8), (6, 22.8), (4, 21.8), (.5, 21.5)], 48, module=lambda a, t, z: 1 + (.05 * abs(math.sin(10 * a)) if 20.4 < z < 22.2 else 0), bouchons=False)
+D.tour(k2, "Eau", [(5.9, 22.5), (.1, 22.55)], 32, bouchons=False)
+D.tour(k2, "Cisele", [(12.3, 13.2), (12.95, 13.4), (12.95, 13.9), (12.5, 14.0)], 64, module=D.godrons(32, .02), bouchons=False)
+D.rang_feuilles(k2, "Cisele", 8, 2.9, 6.6, 4.4, 2.4, 0, sortie=.45, lobes=4, nu=6, nv=9)
+D.tour(k2, "Cisele", [(1.3, 21.5), (1.6, 23), (1.0, 24.2), (.8, 25.4), (1.6, 26.2), (1.7, 26.8), (.9, 27.4)], 28, module=D.godrons(8, .08))
+for i in range(8):                                                   # bouquet de cristal au sommet
+    m = TR(0, 0, 27, 45 * i) @ Matrix.Translation((0, -.7, 0)) @ Matrix.Rotation(-.32, 4, "X") @ FX
+    cristal(k2, "Turquoise", 8.4 if i % 2 else 6, 1.0, m, .6)
+    cristal(k2, "Turquoise", 8.4 if i % 2 else 6, 1.0, m @ Matrix.Rotation(math.pi, 4, "Y"), .5)
+D.tour(k2, "NeonT", [(.4, 27), (.9, 31), (.5, 37), (.001, 41)], 6)
+for i in range(8):                                                   # griffons-mascarons cracheurs : tête sculptée
+    m = TR(0, 0, 0, 45 * i)
+    visage(k2, "Cisele", m @ TR(0, -6.0, 3.0), 1.35, barbe=True, nu=18, nv=16)
+    D.jet(k2, "Eau", tuple(m @ V3((0, -7.4, 2.7))), tuple(m @ V3((0, -14, 2.1))), 1.4, .16, 5, 8)
+nappes(k2, 12.7, 14.1, 15.2, 2.2, 48, .13)
+nappes(k2, 6.45, 22.7, 8.2, 14, 32, .1)
+for i in range(24):
+    c, s = math.cos(TAU * (i + .5) / 24), math.sin(TAU * (i + .5) / 24)
+    D.jet(k2, "Eau", (25.4 * c, 25.4 * s, 3), (10 * c, 10 * s, 14), 7.5, .16, 5, 12)
+    D.tour(k2, "Cisele", [(.7, 1.9), (.8, 2.3), (.4, 2.6), (.3, 3.1)], 10, TR(25.4 * c, 25.4 * s))
+q2 = bat.kits["fontaine"]
+for i in range(16):
+    a = TAU * i / 16
+    q.b("NeonT", 26.2 * math.cos(a), 26.2 * math.sin(a), 1.2, .4, 5, .4, math.degrees(a))
+for p in [p for p in bat.placements if p[0] == "fontaine"]:
+    bat.placements.append(("fontaine_haut", *p[1:]))
+
+q = refaire("vasque")
+k = q.k
+D.tour(k, "MarbreB", [(7, 0), (7, .4), (6.5, .7), (6.5, 1.5), (6.9, 1.8), (7, 2.1), (6.7, 2.25), (5.9, 2.25), (5.8, .5)], 36, bouchons=False)
+D.tour(k, "Mosaique", [(5.9, .55), (.1, .56)], 28, bouchons=False)
+D.tour(k, "Eau", [(5.85, 1.5), (.1, 1.52)], 28, bouchons=False)
+for i in range(12):
+    rosace(k, "Cisele", .5, TR(0, 0, 1.1, 30 * i) @ Matrix.Translation((0, -6.45, 0)) @ FX, .2, 6, 9)
+D.tour(k, "MarbreB", [(1.8, .5), (1.8, 1.4), (1.1, 1.9), (.8, 3), (1.0, 3.6), (.7, 4.2), (.9, 4.9), (2.2, 5.6), (3.3, 6.3), (3.5, 6.8), (3.2, 6.85), (2, 6.2), (.3, 6)], 28, module=lambda a, t, z: 1 + (.06 * abs(math.sin(8 * a)) if 4.8 < z < 6.6 else 0), bouchons=False)
+D.tour(k, "Eau", [(3.1, 6.6), (.1, 6.62)], 24, bouchons=False)
+anneau_or(k, "Cisele", .95, 3.6, .14, 24)
+D.tour(k, "Cisele", [(.7, 6), (.9, 7), (.5, 7.6), (.8, 8.3), (.95, 9), (.6, 9.7), (.25, 10.2), (.001, 11)], 20, module=D.godrons(8, .1), bouchons=False)
+nappes(k, 3.5, 6.75, 4.5, 1.55, 15, .06)
+for i in range(8):
+    c, s = math.cos(TAU * i / 8), math.sin(TAU * i / 8)
+    D.jet(k, "Eau", (.2 * c, .2 * s, 10.6), (2.6 * c, 2.6 * s, 6.7), 1.6, .06, 3, 6)
+q.l("NeonT", [(5.6, .9), (5.75, 1), (5.75, 1.2)], n=20)
+
+
+# --- statues ----------------------------------------------------------------------------------------------------------
+def socle2(k, r_, corps="BleuM"):
+    D.tour(k, "MarbreB", [(r_, 0), (r_, .8), (r_ - .3, 1.05), (r_ - .3, 1.3), (r_ - .9, 1.7), (r_ - 1.05, 2.1)], 32)
+    D.tour(k, corps, [(r_ - 1.05, 2.0), (r_ - 1.05, 5.4)], 32, bouchons=False)
+    D.tour(k, "Cisele", [(r_ - 1.05, 1.9), (r_ - .75, 2.0), (r_ - .7, 2.25), (r_ - 1.05, 2.4)], 48, module=D.godrons(24, .015), bouchons=False)
+    D.tour(k, "MarbreB", [(r_ - 1.1, 5.2), (r_ - .8, 5.4), (r_ - .7, 5.8), (r_ - .2, 6.2), (r_ - .1, 6.7), (r_ - .4, 7), (.01, 7.02)], 32, bouchons=False)
+    for i in range(8):
+        f = TR(0, 0, 0, 45 * i) @ Matrix.Translation((0, -(r_ - 1.0), 0)) @ FX
+        a0 = math.pi / 8
+        D.tube(k, "Cisele", [((r_ - .85) * math.sin(TAU * i / 8 + a0 * (2 * v - 1)), -(r_ - .85) * math.cos(TAU * i / 8 + a0 * (2 * v - 1)), 4.9 - 1.0 * math.sin(math.pi * v)) for v in (0, .17, .33, .5, .67, .83, 1)], lambda t: .1 + .12 * math.sin(math.pi * t), 6)
+        rosace(k, "Cisele", .5, TR(0, 0, 4.95, 45 * i + 22.5) @ Matrix.Translation((0, -(r_ - 1.0), 0)) @ FX, .28, 6, 9)
+        etoile_or(k, "Cisele", .75, f @ Matrix.Translation((0, 3.1, 0)), .2)
+
+
+for n_, pose in (("statue_heros", "glaive"), ("statue_garde", "garde"), ("statue_archere", "archere"), ("statue_mage", "mage")):
+    q = refaire(n_)
+    socle2(q.k, 5.2)
+    q.m = Matrix.Translation((0, 0, 7)) @ Matrix.Scale(1.25, 4)
+    figure(q, pose, "MarbreB", "Cisele")
+    q.tr()
+
+for n_, coiffe in (("buste", 0), ("buste_2", 1), ("buste_3", 2)):
+    q = refaire(n_) if not coiffe else variante("buste", n_)
+    k = q.k
+    D.tour(k, "MarbreB", [(1.7, 0), (1.7, .4), (1.45, .7), (1.3, .8), (1.3, 1.05), (1.05, 1.3)], 28)
+    D.tour(k, "BleuM", [(1.02, 1.2), (.92, 5.0)], 28, module=D.cannelures(14, .07), bouchons=False)
+    D.tour(k, "Cisele", [(1.0, 1.25), (1.18, 1.35), (1.18, 1.6), (1.0, 1.7)], 28, bouchons=False)
+    D.tour(k, "MarbreB", [(.95, 4.9), (1.15, 5.1), (1.5, 5.5), (1.6, 5.8), (1.5, 6), (.01, 6.02)], 28, bouchons=False)
+    D.tour(k, "Cisele", [(.8, 6), (.95, 6.15), (.55, 6.4), (.5, 6.7)], 20, bouchons=False)
+    prof = [(0, .5), (.12, .95), (.35, 1.25), (.55, 1.62), (.66, 1.66), (.76, 1.15), (.84, .55), (.9, .4), (1, .38)]
+
+    def torse(u, v, prof=prof):                                  # épaules drapées : plis en écharpe, poitrine, cou
+        for (v0, r0), (v1, r1) in zip(prof, prof[1:]):
+            if v <= v1 + 1e-6:
+                t = (v - v0) / (v1 - v0)
+                l_ = r0 + (r1 - r0) * t * t * (3 - 2 * t)
+                break
+        a = TAU * u
+        x, y, z = l_ * math.cos(a), l_ * (.56 + .44 * max(0, v - .8) / .2) * math.sin(a), 6.5 + 3.1 * v
+        drap = min(1, max(0, (.78 - v) / .1))
+        p = drap * (.05 * math.sin(7.5 * (z + .75 * x)) + .10 * math.exp(-((abs(x) - .55) / .38) ** 2 - ((v - .42) / .16) ** 2) * (y < 0))
+        return (x * (1 + p), y * (1 + p * 1.6) - .02, z)
+    D.grille(k, "MarbreB", torse, 28, 18)
+    D.tour(k, "Cisele", [(.3, 0), (.34, .06), (.2, .16), (.001, .2)], 14, TR(-.95, -.80, 8.35) @ FX, D.godrons(7, .1), bouchons=False)
+    visage(k, "MarbreB", TR(0, -.12, 10.2), .92, barbe=coiffe == 1, nu=22, nv=18)
+    m = TR(0, -.12, 10.2)
+    if coiffe == 0:                                               # héros lauré
+        for i in range(9):
+            for s in (-1, 1):
+                a = math.radians(14 + 17 * i)
+                petale(k, "Cisele", .55, .13, m @ Matrix.Translation((s * .84 * math.sin(a), -.9 * math.cos(a) , .42 + .08 * math.sin(a))) @ Matrix.Rotation(s * a, 4, "Z") @ Matrix.Rotation(-s * 1.0, 4, "Y") @ FX, .1, 3)
+        k.blob("MarbreB", None, (0, .12, 10.55), .86, .82, .16, sub=2, seed=3)
+    elif coiffe == 1:                                             # vieux mage couronné
+        D.tour(k, "Cisele", [(.8, .42), (.86, .5), (.84, .82), (.92, 1.0)], 24, m, lambda a, t, z: 1, bouchons=False)
+        for i in range(8):
+            petale(k, "Cisele", .7, .22, m @ TR(0, 0, .8, 45 * i) @ Matrix.Translation((0, -.84, 0)) @ FX, .1, 3)
+        k.blob("MarbreB", None, (0, .25, 10.35), .9, 1.05, .2, sub=2, seed=5)
+    else:                                                         # guerrière casquée
+        D.tour(k, "Cisele", [(.95, .28), (.98, .5), (.93, .85), (.7, 1.2), (.35, 1.4), (.001, 1.46)], 24, m @ TR(0, .1), bouchons=False)
+        D.tube(k, "Cisele", [m @ V3(p) for p in ((0, -.75, 1.1), (0, -.2, 1.75), (0, .6, 1.7), (0, 1.15, .8), (0, 1.1, -.3))], lambda t: .1 + .14 * math.sin(math.pi * t), 8)
+        for s in (-1, 1):
+            petale(k, "Cisele", 1.25, .3, m @ Matrix.Translation((s * .82, -.25, .5)) @ Matrix.Rotation(math.pi / 2 * s, 4, "Z") @ Matrix.Rotation(math.pi, 4, "X") @ FX, .1)
+varier("buste", ["buste_2", "buste_3"])
+
+q = refaire("niche")
+k = q.k
+f = Matrix.Translation((0, 0, 0)) @ FX
+D.boite(k, "MarbreB", (0, -2.2, 2.3), (17, 4.4, 4.6), .15)
+D.moulure(k, "MarbreB", D.corniche(1.2, .7), [(-8.5, 0, 3.4), (-8.5, -4.4, 3.4), (8.5, -4.4, 3.4), (8.5, 0, 3.4)])
+cadre_or(k, "Cisele", 14, 2.2, TR(0, -4.4, 1.9) @ FX, .3, .22)
+etoile_or(k, "Cisele", .9, TR(0, -4.4, 1.9) @ FX, .3)
+for s in (-1, 1):
+    volutes(k, "Cisele", .55, TR(s * 3.8, -4.45, 1.8), .13, 14)
+    m = TR(s * 7, -1.6, 0)
+    D.tour(k, "MarbreB", [(1.3, 4.5), (1.3, 4.9), (1.05, 5.2), (1.05, 5.5), (.86, 5.7)], 16, m, bouchons=False)
+    D.tour(k, "MarbreB", [(.86, 5.7), (.76, 26.7)], 24, m, D.cannelures(12, .1), bouchons=False)
+    D.tour(k, "Cisele", [(.74, 26.5), (.95, 26.7), (.8, 27), (1.0, 28.2), (1.4, 28.8), (1.5, 29.2), (.8, 29.4)], 14, m, bouchons=False)
+    for i in range(6):
+        petale(k, "Cisele", 2.0, .36, m @ TR(0, 0, 27, 60 * i) @ Matrix.Translation((0, -.78, 0)) @ Matrix.Rotation(-.22, 4, "X") @ FX, .25)
+D.boite(k, "Azur", (0, -.25, 17), (13, .4, 26), .02)
+D.moulure(k, "MarbreB", D.corniche(1.4, .8), [(-8.6, 0, 29.2), (-8.6, -2.8, 29.2), (8.6, -2.8, 29.2), (8.6, 0, 29.2)])
+q.fin = False
+q.e("MarbreB", [(-9, 0, 30.4), (9, 0, 30.4), (0, 0, 38)], (0, -2.6, 0))
+q.fin = True
+D.moulure(k, "Cisele", [(0, 0), (.15, .4), (.6, .5), (.8, 0)][::-1], [(9.4, 30.4, 2.6), (0, 38.3, 2.6), (-9.4, 30.4, 2.6)][::-1], False, f)
+palmette(k, "Cisele", 4.4, f @ Matrix.Translation((0, 31.4, 2.6)), 7, .14)
+rosace(k, "Cisele", 5.4, TR(0, -.42, 18.6) @ FX, .3, 16, 32)
+q.m = Matrix.Translation((0, -1.3, 4.6)) @ Matrix.Scale(1.05, 4)
+figure(q, "garde", "MarbreB", "Cisele")
+q.tr()
+q.b("NeonOr", 0, -.7, 28.6, 11, .5, .3)
+
+
+# --- mobilier -----------------------------------------------------------------------------------------------
+def pied_t(k, mat, x, y, h, r=.3, z=0.0, n=10, m=None):
+    D.tour(k, mat, [(r * .7, 0), (r, h * .1), (r * .5, h * .24), (r * 1.1, h * .62), (r * .6, h * .82), (r, h)], n, (m or Matrix()) @ TR(x, y, z), bouchons=False)
+
+
+def coussin(k, mat, L, P, h, m):
+    """Coussin gonflé, coins pincés (deux faces, plan XY de m)."""
+    for s in (1, -1):
+        D.grille(k, mat, lambda u, v: ((u - .5) * L * (1 - .1 * math.sin(math.pi * v)) * s, (v - .5) * P * (1 - .1 * math.sin(math.pi * u)), s * h / 2 * (math.sin(math.pi * u) * math.sin(math.pi * v)) ** .45), 6, 6, m)
+
+
+q = refaire("bibliotheque")
+k = q.k
+r = random.Random("livres2")
+for x in (-9.5, 9.5):
+    D.boite(k, "Bois", (x, 0, 15), (1, 3, 30), .08)
+    f = TR(x, -1.5, 0) @ FX
+    D.boite(k, "Bois", (0, 1.4, .15), (1.3, 2.8, .5), .08, m=f)
+    D.tour(k, "Cisele", [(.3, 3), (.42, 3.1), (.42, 3.4), (.3, 3.5)], 10, TR(x, -1.6), bouchons=False)
+    D.tour(k, "Bois", [(.32, 3.4), (.3, 26.4)], 12, TR(x, -1.6), D.cannelures(6, .16), bouchons=False)
+    palmette(k, "Cisele", 2.1, f @ Matrix.Translation((0, 26.4, .3)) @ Matrix.Diagonal((.55, 1, 1, 1)), 5, vol=False)
+D.boite(k, "Bois", (0, 1.3, 15), (19, .4, 30), 0)
+D.boite(k, "Bois", (0, -.2, .6), (20, 3.2, 1.2), .1)
+for y, d, z in ((-1.5, 1, 28.8),):
+    D.moulure(k, "Bois", D.corniche(1.9, 1.1), [(-10, 1.4, z), (-10, y, z), (10, y, z), (10, 1.4, z)])
+D.moulure(k, "Cisele", [(0, 0), (.25, .1), (.25, .4), (0, .5)], [(-9, -1.5, 28.2), (9, -1.5, 28.2)])
+palmette(k, "Cisele", 3.4, TR(0, -1.9, 29.4) @ FX, 7, .14)
+for i in range(5):
+    rosace(k, "Cisele", .42, TR(-7.6 + 3.8 * i, -1.8, .6) @ FX, .16, 6, 10)
+CU = ("CuirB", "CuirR", "Cuir")
+for i in range(8):
+    z = 1.2 + 3.5 * i
+    if i:
+        D.boite(k, "Bois", (0, -.1, z - .13), (18.2, 2.5, .26), 0)
+    x, c_, n_ = -9.0, r.choice(CU), 0
+    while x < 8.5:
+        w = r.uniform(.85, 1.32)
+        if n_ <= 0:
+            c_, n_, h_ = r.choice(CU), r.randint(3, 8), r.uniform(2.1, 2.95)
+        n_ -= 1
+        if r.random() < .05:
+            x += w
+            continue
+        if i < 2:
+            D.livre(k, c_, "Papier", "Cisele", x, -.75, z, w * .95, h_ * r.uniform(.96, 1), 1.7, None, 0, 1)
+        else:                                       # hors de portée : dos bombé et coiffe seulement
+            pt = [(x, .9), (x, -.6), (x + w * .25, -.82), (x + w * .7, -.82), (x + w * .95, -.6), (x + w * .95, .9)]
+            bm = k.bm(c_)
+            a, b = [[bm.verts.new((u, v, zz)) for u, v in pt] for zz in (z, z + h_ * r.uniform(.95, 1))]
+            for j in range(5):
+                bm.faces.new((a[j], a[j + 1], b[j + 1], b[j]))
+            bm.faces.new(b)
+        x += w
+dos(q, 1.5, 19.6, 28.6, 1)
+
+q = refaire("etagere_potions")
+k, r = q.k, random.Random("potions2")
+for x in (-6.8, 6.8):
+    D.boite(k, "Bois", (x, 0, 8), (.7, 2.8, 16), .08)
+D.boite(k, "Bois", (0, 1.2, 8), (13.6, .3, 16), 0)
+D.moulure(k, "Bois", D.corniche(1.4, .8), [(-7, 1.3, 15.2), (-7, -1.4, 15.2), (7, -1.4, 15.2), (7, 1.3, 15.2)])
+palmette(k, "Cisele", 2.2, TR(0, -1.7, 15.6) @ FX, 7)
+for z in (.4, 3.6, 6.8, 10, 13):
+    D.boite(k, "Bois", (0, 0, z + .15), (13.4, 2.4, .3), 0)
+    D.moulure(k, "Cisele", [(0, 0), (.1, .1), (0, .2)], [(-6.5, -1.2, z + .05), (6.5, -1.2, z + .05)])
+    x = -6
+    while x < 6.2:
+        h, y = r.uniform(.95, 1.5), r.uniform(-.4, .3)
+        ma, g = r.choice(("NeonV", "NeonT", "NeonT", "Verre")), r.randint(0, 2)
+        p = ([(.4, 0), (.52, .3), (.5, .6), (.16, .95), (.17, 1.25)], [(.3, 0), (.34, .1), (.34, .9), (.15, 1.05), (.17, 1.35)], [(.18, 0), (.6, .16), (.35, .6), (.12, 1.0), (.18, 1.4)])[g]
+        D.tour(k, ma, [(a * h, b * h) for a, b in p], 6, TR(x, y, z + .3), bouchons=False)
+        D.tour(k, "Cisele", [(.2 * h, p[-1][1] * h - .06), (.22 * h, p[-1][1] * h + .1), (.001, p[-1][1] * h + .34)], 5, TR(x, y, z + .3), bouchons=False)
+        x += r.uniform(1.15, 1.7)
+dos(q, 1.35, 13.6, 16)
+
+q = refaire("canape")
+k = q.k
+arc_ = lambda a, R: (R * math.sin(a), R * math.cos(a) - 2)
+A0 = math.radians(66)
+nb = 5
+def bande(mat, prof, nu, f=None):
+    """Profil [(rayon, z)] balayé le long de l'arc du canapé."""
+    D.grille(k, mat, lambda u, v: (lambda i: (*arc_(-A0 + 2 * A0 * u, prof[i][0]), prof[i][1] + (f(u, i) if f else 0)))(min(len(prof) - 1, round(v * (len(prof) - 1)))), nu, len(prof) - 1)
+bande("Bois", [(5.4, .55), (5.3, .8), (5.4, 1.1), (5.55, 1.15)][::1], 20)
+bande("Azur", [(5.5, 1.1), (5.45, 1.5), (5.7, 1.95), (6.4, 2.12), (7.3, 2.05), (7.6, 1.9)], 30, lambda u, i: -.2 * (abs(math.sin(math.pi * nb * u)) < .16) if i > 1 else 0)
+bande("Azur", [(7.5, 1.8), (7.45, 2.8), (7.7, 3.9), (8.1, 4.35), (8.5, 4.2)], 30, lambda u, i: -.12 * (abs(math.sin(math.pi * 2 * nb * u)) < .3))
+bande("Azur", [(8.5, 4.3), (8.75, 3.6), (8.6, .8)], 20)
+bande("Cisele", [(8.55, 4.12), (8.62, 4.5), (8.3, 4.62), (8.1, 4.36)][::-1], 16)
+bande("Cisele", [(5.36, .5), (5.2, .62), (5.36, .76)], 14)
+for i in range(6):
+    a = -A0 * .94 + 2 * A0 * .94 * i / 5
+    for R in (5.7, 8.3):
+        pied_t(k, "Cisele", *arc_(a, R), .62, .24, n=5)
+for s in (-1, 1):
+    x, y = arc_(s * A0, 7.05)
+    m = TR(x, y, 0, -s * math.degrees(A0))
+    D.tour(k, "Azur", [(.62, -1.6), (.68, -1.4), (.68, 1.4), (.62, 1.6)], 14, m @ TR(0, 0, 2.75) @ FX)
+    D.boite(k, "Azur", (0, 0, 1.6), (1.0, 3.1, 1.9), .12, m=m)
+    rosace(k, "Cisele", .55, m @ TR(0, -1.6, 2.75) @ FX, .18, 6, 9)
+for i, a in enumerate((-46, 2, 44)):
+    a = math.radians(a)
+    x, y = arc_(a, 7.05)
+    coussin(k, "Rouge", 1.7, 1.7, .7, TR(x, y, 2.85, -math.degrees(a)) @ Matrix.Rotation(1.15, 4, "X") @ Matrix.Rotation(.25 * i, 4, "Z"))
+D.tour(k, "Cisele", [(1.5, 0), (1.5, .15), (.6, .4), (.35, .8), (.55, 1.1), (.4, 1.4), (1.7, 1.72)], 14, module=lambda a, t, z: 1 + .08 * math.cos(5 * a))
+D.tour(k, "MarbreB", [(2.4, 1.68), (2.65, 1.76), (2.68, 1.92), (2.55, 2.0), (.01, 2.01)], 20, bouchons=False)
+D.tour(k, "Cisele", [(2.66, 1.74), (2.74, 1.8), (2.74, 1.86), (2.66, 1.9)], 20, bouchons=False)
+chope(q, .8, .5, 2)
+chope(q, -.9, -.3, 2)
+D.livre(k, "Rouge", "Papier", "Cisele", 0, 0, 0, .3, 1.5, 1.1, TR(.4, -1.7, 2.02, 24) @ Matrix.Rotation(-math.pi / 2, 4, "Y") @ Matrix.Translation((-.0, 0, 0)), 0, 2) if False else None
+
+for n_, cu in (("fauteuil", "Cuir"), ("fauteuil_2", "CuirB"), ("fauteuil_3", "CuirR")):
+    q = refaire(n_) if cu == "Cuir" else variante("fauteuil", n_)
+    k = q.k
+    D.boite(k, "Bois", (0, 0, .85), (3.5, 3.2, .4), .08)
+    for x in (-1.5, 1.5):
+        for y in (-1.35, 1.35):
+            pied_t(k, "Cisele", x, y, .68, .22, n=7)
+    capiton(k, cu, 2.7, 3.0, 1.0, 1.05, 1, 1, TR(0, -.15), nu=8, creux=0)
+    D.boite(k, cu, (0, -1.5, 1.35), (2.7, .3, .75), .1)
+    # dossier capitonné à oreilles
+    D.grille(k, cu, lambda u, v: ((u - .5) * (3.1 + .5 * v), 1.15 + .45 * v - 1.15 * abs(2 * u - 1) ** 4 * (.35 + .65 * v) - .28 * (abs(math.sin(math.pi * 4 * u + math.pi * (round(v * 9) // 3 % 2) / 2)) * abs(math.sin(math.pi * 3 * v))) ** .5 * (abs(2 * u - 1) < .8), 1.5 + 3.6 * v + .35 * v * math.sin(math.pi * u)), 16, 9)
+    D.grille(k, cu, lambda u, v: ((.5 - u) * (3.3 + .5 * v), 1.55 + .5 * v - .9 * abs(2 * u - 1) ** 4 * (.35 + .65 * v), 1.0 + 4.25 * v + .35 * v * math.sin(math.pi * u)), 8, 3)
+    D.tube(k, "Cisele", [((u - .5) * 3.75, 1.85 - 1.0 * abs(2 * u - 1) ** 4, 5.18 + .35 * math.sin(math.pi * u)) for u in (i / 12 for i in range(13))], .13, 5)
+    for s in (-1, 1):                          # accotoirs roulés
+        D.boite(k, cu, (s * 1.65, -.1, 1.75), (.6, 3.0, 1.5), .1)
+        D.tour(k, cu, [(.36, -1.6), (.42, -1.45), (.42, 1.3), (.3, 1.4)], 12, TR(s * 1.72, 0, 2.62) @ FX)
+        rosace(k, "Cisele", .36, TR(s * 1.72, -1.4, 2.62) @ FX @ Matrix.Translation((0, 0, .02)), .14, 6, 10)
+varier("fauteuil", ["fauteuil_2", "fauteuil_3"])
+
+q = refaire("coffre")
+k, r = q.k, random.Random("or2")
+D.boite(k, "Bois", (0, 0, 1.2), (5, 3.2, 1.9), .12)
+D.moulure(k, "Cisele", [(.18, 0), (.18, .2), (.05, .34), (0, .34)], D.cadre_rect(0, 0, 5, 3.2, .18), True)
+D.moulure(k, "Cisele", [(0, 0), (.12, .05), (.12, .25), (0, .3)], D.cadre_rect(0, 0, 5, 3.2, 1.9), True)
+for x in (-2.2, 2.2):
+    for y in (-1.3, 1.3):
+        D.bille(k, "Cisele", (x, y, .22), .3, 8)
+mc = Matrix.Translation((0, 1.5, 2.2)) @ Matrix.Rotation(-1.05, 4, "X")          # couvercle bombé, charnière arrière
+for e_, ma, s in ((1.6, "Bois", 1), (1.42, "Rouge", -1)):
+    D.grille(k, ma, lambda u, v: (s * (u - .5) * 5, -1.6 - e_ * math.cos(math.pi * v), .95 * e_ / 1.6 * math.sin(math.pi * v)), 1, 8, mc)
+for x in (-2.5, 2.5):
+    bm = k.bm("Bois")
+    p = [bm.verts.new(mc @ V3((x, -1.6 - 1.6 * math.cos(math.pi * i / 8), .95 * math.sin(math.pi * i / 8)))) for i in range(9)]
+    bm.faces.new(p)
+for x in (-1.8, 0, 1.8):
+    D.boite(k, "Cisele", (x, -1.62, 1.1), (.42, .1, 1.7), .03)
+    D.grille(k, "Cisele", lambda u, v: (x + (u - .5) * .42, -1.6 - 1.68 * math.cos(math.pi * v), 1.0 * math.sin(math.pi * v)), 1, 8, mc)
+    for z in (.6, 1.5):
+        D.bille(k, "Cisele", (x, -1.68, z), .1, 6)
+D.tour(k, "Cisele", [(.5, 0), (.5, .14), (.3, .22), (.12, .16)], 14, TR(0, -1.66, 1.45) @ FX)
+D.grille(k, "Or", lambda u, v: ((u - .5) * 4.6, (v - .5) * 2.8, 2.05 + .75 * math.sin(math.pi * u) * math.sin(math.pi * v) + .07 * math.sin(u * 61 + v * 37)), 12, 8)
+for i in range(14):
+    x, y = r.uniform(-1.9, 1.9), r.uniform(-1.1, 1.0)
+    z = 2.1 + .75 * math.sin(math.pi * (x / 4.6 + .5)) * math.sin(math.pi * (y / 2.8 + .5))
+    D.tour(k, "Or", [(.22, 0), (.24, .03), (.22, .07)], 8, TR(x, y, z) @ Matrix.Rotation(r.uniform(-.7, .7), 4, "X") @ Matrix.Rotation(r.uniform(-.7, .7), 4, "Y"))
+for i in range(4):
+    D.tour(k, "Rouge", [(.001, -.26), (.26, .02), (.17, .16), (.001, .17)], 6, TR(-1.2 + .8 * i, -.6 + .3 * (i % 2), 2.85), bouchons=False)
+
+q = refaire("vitrine")
+k = q.k
+D.boite(k, "MarbreB", (0, 0, 1.6), (5.6, 3.6, 2.8), .1)
+D.moulure(k, "MarbreB", [(.35, 0), (.35, .35), (.2, .5), (.12, .7), (0, .75)], D.cadre_rect(0, 0, 5.6, 3.6, 0), True)
+D.moulure(k, "Cisele", D.corniche(.7, .4), D.cadre_rect(0, 0, 5.6, 3.6, 2.75), True)
+for i, (d_, l_) in enumerate(((1.8, 4.4), (2.8, 2.4), (1.8, 4.4), (2.8, 2.4))):
+    f = TR(0, 0, 1.7, 90 * i) @ Matrix.Translation((0, -d_, 0)) @ FX
+    cadre_or(k, "Cisele", l_, 1.6, f, .18, .13)
+    etoile_or(k, "Cisele", .62, f, .16)
+D.boite(k, "Azur", (0, 0, 3.6), (5.2, 3.2, .4), .1)
+D.boite(k, "Azur", (0, .2, 4.2), (3.4, 1.4, .9), .2)
+epee(q, 0, 0, 4.4, 4.6, lame="NeonT")
+for x in (-2.85, 2.85):
+    for y in (-1.85, 1.85):
+        D.tour(k, "Cisele", [(.2, 3.3), (.2, 3.6), (.1, 3.8), (.1, 10.8), (.2, 11), (.2, 11.3)], 8, TR(x, y), bouchons=False)
+    D.boite(k, "Verre", (x, 0, 7.3), (.1, 3.6, 7.8), 0)
+for y in (-1.85, 1.85):
+    D.boite(k, "Verre", (0, y, 7.3), (5.6, .1, 7.8), 0)
+D.boite(k, "Cisele", (0, 0, 11.35), (5.9, 3.9, .3), .05)
+D.moulure(k, "Cisele", D.corniche(.6, .35), D.cadre_rect(0, 0, 5.6, 3.6, 11.2), True)
+D.tour(k, "Cisele", [(1.6, 11.7), (1.5, 11.9), (.5, 12.2), (.3, 12.5), (.5, 12.8), (.001, 13.3)], 16, bouchons=False)
+
+
+# --- lits -------------------------------------------------------------------------------------------------------
+def literie(k, L, P, z, couv, cy=0.0, m=None, oreillers=2):
+    """Matelas, couette aux plis retombants, revers et oreillers gonflés ; tête vers +Y."""
+    D.boite(k, "Lin", (0, cy, z + .45), (L - .3, P - .2, .9), .22, m=m)
+    y0, y1 = cy - P / 2 - .12, cy + P * .22
+
+    def couette(u, v):
+        a = 2 * u - 1
+        bord = max(0, abs(a) - .78) / .22
+        x = math.copysign(min(abs(a) / .78, 1) * (L / 2 + .02) + .16 * bord ** .5 + .07 * bord * math.sin(v * 23), a)
+        pied = max(0, .12 - v) / .12
+        zz = z + 1.02 + .16 * math.sin(math.pi * u) + .05 * math.sin(u * 9 + v * 11) + .04 * math.sin(v * 19 - u * 5)
+        return (x, y0 + (y1 - y0) * max(0, (v - .12) / .88) - .16 * pied ** .5, zz - 1.05 * max(bord, pied) ** 1.4)
+    D.grille(k, couv, couette, 22, 12, m)
+    D.grille(k, "Cisele", lambda u, v: tuple(V3(couette(u, .80 + .06 * v)) + V3((0, 0, .05))), 22, 1, m)
+    D.grille(k, "Lin", lambda u, v: tuple(V3(couette(u, .9 + .1 * v)) + V3((0, .1 * v, .08 + .1 * math.sin(math.pi * v)))), 22, 3, m)
+    for i in range(oreillers):
+        x = (i - (oreillers - 1) / 2) * L / oreillers
+        for mat, e, dy, inc in (("Lin", 1.0, .36, .45), (couv, .72, .27, .8)):
+            coussin(k, mat, L / oreillers * .92 * e, 1.9 * e, .8, (m or Matrix()) @ TR(x, cy + P * dy, z + 1.35) @ Matrix.Rotation(inc, 4, "X"))
+
+
+def lampe(k, x, y, z, e=1.0, m=None):
+    """Lampe de chevet : pied balustre, abat-jour plissé lumineux."""
+    m = (m or Matrix()) @ TR(x, y, z)
+    D.tour(k, "Cisele", [(a * e, b * e) for a, b in ((.45, 0), (.45, .08), (.16, .2), (.3, .5), (.26, .75), (.09, .95), (.08, 1.3))], 10, m, bouchons=False)
+    D.tour(k, "NeonOr", [(.68 * e, 1.05 * e), (.38 * e, 1.95 * e)], 16, m, lambda a, t, z: 1 + .05 * math.cos(8 * a), bouchons=False)
+    D.tour(k, "Cisele", [(.69 * e, 1.0 * e), (.72 * e, 1.05 * e), (.69 * e, 1.1 * e)], 12, m, bouchons=False)
+    D.bille(k, "Cisele", (0, 0, 2.05 * e), .1 * e, 6, m)
+
+
+for n_, couv in (("lit", "Azur"), ("lit_2", "Rouge")):
+    q = refaire(n_) if couv == "Azur" else variante("lit", n_)
+    k = q.k
+    D.boite(k, "Bois", (0, 0, .95), (6.3, 8.6, .8), .1)
+    for y in (-1, 1):
+        D.moulure(k, "Cisele", [(0, 0), (.12, .06), (.12, .2), (0, .26)], [(-y * 4.3, y * 3.15, .85)[::1], (y * 4.3, y * 3.15, .85)], False, TR(0, 0, 0, 90)) if False else None
+    for x in (-2.8, 2.8):
+        pied_t(k, "Cisele", x, -4, .62, .3)
+        D.tour(k, "Bois", [(.36, .6), (.4, 1.4), (.22, 1.8), (.4, 2.4), (.34, 2.9), (.16, 3.1)], 12, TR(x * 1.08, -4.25), bouchons=False)
+        D.bille(k, "Cisele", (x * 1.08, -4.25, 3.3), .34, 10)
+    D.grille(k, "Bois", lambda u, v: ((u - .5) * 5.8, -4.35, 1.2 + (1.0 + .5 * math.sin(math.pi * u)) * v), 10, 1)
+    D.grille(k, "Bois", lambda u, v: ((.5 - u) * 5.8, -4.12, 1.2 + (1.0 + .5 * math.sin(math.pi * u)) * v), 10, 1)
+    D.tube(k, "Cisele", [((u - .5) * 5.9, -4.24, 2.25 + .5 * math.sin(math.pi * u)) for u in (i / 10 for i in range(11))], .14, 6)
+    literie(k, 6, 8.2, 1.3, couv)
+    # tête haute à fronton chantourné et capiton
+    haut_ = lambda u: 7.2 + 1.9 * math.sin(math.pi * u) ** 2
+    D.grille(k, "Bois", lambda u, v: ((u - .5) * 9, 4.1, haut_(u) * v), 18, 1)
+    D.grille(k, "Bois", lambda u, v: ((.5 - u) * 9, 4.7, haut_(1 - u) * v), 18, 1)
+    D.tube(k, "Cisele", [((u - .5) * 9.1, 4.35, haut_(u) + .05) for u in (i / 18 for i in range(19))], .26, 7)
+    D.grille(k, couv, lambda u, v: ((u - .5) * 6.6, 4.05 - .42 * (abs(math.sin(math.pi * 6 * u)) * abs(math.sin(math.pi * 4 * v))) ** .45, 2.2 + 4.9 * v), 24, 16)
+    cadre_or(k, "Cisele", 6.7, 5.0, TR(0, 4.05, 4.65) @ FX, .28, .3)
+    palmette(k, "Cisele", 1.7, TR(0, 4.0, 7.35) @ FX, 7, .14)
+    for s in (-1, 1):
+        D.tour(k, "Bois", [(.45, 0), (.5, .3), (.34, .6), (.34, 6.4), (.5, 6.8), (.4, 7.2)], 12, TR(s * 4.5, 4.3), bouchons=False)
+        D.tour(k, "Cisele", [(.3, 7.1), (.5, 7.5), (.42, 8.0), (.001, 8.6)], 12, TR(s * 4.5, 4.3), D.godrons(6, .1), bouchons=False)
+        x = s * 4.7                                              # chevet à tiroirs
+        D.boite(k, "Bois", (x, 3.0, 1.35), (1.9, 1.8, 2.0), .08)
+        D.boite(k, "MarbreB", (x, 3.0, 2.42), (2.15, 2.05, .18), .05)
+        for z in (.95, 1.75):
+            cadre_or(k, "Cisele", 1.5, .62, TR(x, 2.1, z) @ FX, .09, .07)
+            D.bille(k, "Cisele", (x, 2.02, z), .11, 6)
+        lampe(k, x, 3.0, 2.5, .95)
+    D.boite(k, "Bois", (0, -5.75, .95), (4.6, 1.9, 1.2), .1)          # banquette-malle au pied
+    capiton(k, couv, 4.6, 1.9, 1.5, .55, 4, 1, TR(0, -5.75), nu=16)
+    for x in (-1.5, 1.5):
+        D.boite(k, "Cisele", (x, -6.72, .95), (.35, .08, 1.1), .02)
+    if not q.k.lumieres:
+        k.lumiere((0, 1, 8), portee=34, intensite=1.5)
+varier("lit", ["lit_2"])
+
+# --- bains -------------------------------------------------------------------------------------------------------
+q = refaire("bassin")
+k = q.k
+D.boite(k, "Mosaique", (0, 0, .15), (53, 33, .3), 0)
+D.boite(k, "Eau", (0, 0, 1.35), (52, 32, .2), 0)
+D.moulure(k, "MarbreB", [(2.9, 0), (2.9, .8), (2.7, 1.0), (1.4, 1.05), (1.3, 1.2), (1.3, 1.6), (1.6, 1.8), (1.6, 2.05), (1.3, 2.2), (-2.0, 2.2), (-2.3, 2.0), (-2.3, 0)], D.cadre_rect(0, 0, 56.6, 36.6, 0), True)
+D.moulure(k, "Cisele", [(.25, 0), (.2, .1), (-.2, .1), (-.25, 0)], D.cadre_rect(0, 0, 56, 36, 2.18), True)
+for cx, cy, L_, d_ in ((0, -18.3 - 1.3, 52, 0), (0, 19.6, 52, 180), (-29.6, 0, 32, -90), (29.6, 0, 32, 90)):
+    n = int(L_ / 6)
+    for i in range(n):
+        rosace(k, "Cisele", .32, TR(cx, cy, 1.4, d_) @ Matrix.Translation(((i - (n - 1) / 2) * 6, 0, 0)) @ FX, .14, 6, 10)
+for y in (-15.7, 15.7):
+    q.b("NeonT", 0, y, .6, 50, .25, .25)
+D.tour(k, "MarbreB", [(4, .2), (4, 2.2), (3.6, 2.6), (3.1, 2.8), (1.6, 3.5), (1.0, 4.6), (1.3, 5.4), (.9, 6), (1.1, 6.6), (2.4, 7.4), (3.6, 8.2), (3.9, 8.7), (3.6, 8.75), (2, 8.0), (.3, 7.8)], 40, module=lambda a, t, z: 1 + (.06 * abs(math.sin(8 * a)) if 6.5 < z < 8.4 else 0), bouchons=False)
+D.tour(k, "Eau", [(3.5, 8.45), (.1, 8.5)], 24, bouchons=False)
+D.tour(k, "Cisele", [(.7, 7.8), (.9, 8.8), (.5, 9.4), (.9, 10.2), (1.0, 10.9), (.5, 11.7), (.001, 12.6)], 20, module=D.godrons(8, .1), bouchons=False)
+nappes(k, 3.95, 8.7, 5.2, 1.45, 24, .06)
+for i in range(8):
+    c, s = math.cos(TAU * i / 8), math.sin(TAU * i / 8)
+    D.jet(k, "Eau", (.2 * c, .2 * s, 12.2), (3 * c, 3 * s, 8.6), 1.8, .055, 4, 7)
+    D.jet(k, "Eau", (25 * (1 if c > 0 else -1), 14 * s, 1.5), (8 * (1 if c > 0 else -1), 8 * s, 1.5), 4.4, .07, 4, 10)
+
+q = refaire("cascade")
+k, r = q.k, random.Random("cascade2")
+D.boite(k, "MarbreB", (0, 1, 20), (20, 2, 40), 0)
+D.boite(k, "Mosaique", (0, -.05, 19), (14.6, .2, 36), 0)
+for s in (-1, 1):
+    m = TR(s * 8.7, -.4)
+    D.tour(k, "MarbreB", [(1.3, 0), (1.3, 1.2), (1.0, 1.8), (.9, 2.4)], 24, m, bouchons=False)
+    D.tour(k, "MarbreB", [(.92, 2.4), (.8, 35)], 32, m, D.cannelures(12, .1), bouchons=False)
+    D.tour(k, "Cisele", [(.8, 35), (1.1, 35.4), (.9, 36), (1.3, 37.4), (1.5, 38), (.8, 38.2)], 24, m, bouchons=False)
+D.moulure(k, "MarbreB", D.corniche(2, 1.6), [(-10, 0, 38), (-10, -1.4, 38), (10, -1.4, 38), (10, 0, 38)])
+D.boite(k, "Cisele", (0, -.9, 36.4), (15, 2.4, 1), .2)
+for i in range(3):
+    visage(k, "Cisele", TR(-4.6 + 4.6 * i, -1.9, 36.3), 1.0, barbe=True, nu=16, nv=14)
+for i in range(46):                                                   # rideau de filets inégaux
+    x = -7 + 14 * (i + .5) / 46
+    y = -1.0 - r.uniform(0, .9)
+    D.tube(k, "Eau", [(x, y, 36), (x + r.uniform(-.1, .1), y - .3, 24), (x + r.uniform(-.2, .2), y - .5, 12), (x + r.uniform(-.3, .3), y - .7, 1.5)], lambda t, e=r.uniform(.05, .16): e * (1 + .5 * t), 4, bouts=False)
+D.moulure(k, "MarbreB", [(.3, 0), (.3, .3), (0, .6), (0, 1.1), (.3, 1.4), (.2, 1.65), (-1, 1.65), (-1, .2)], [(-9.7, 0, 0), (-9.7, -7.7, 0), (9.7, -7.7, 0), (9.7, 0, 0)])
+D.boite(k, "Mosaique", (0, -3.8, .15), (18.6, 7, .3), 0)
+D.boite(k, "Eau", (0, -3.8, 1.3), (18.4, 6.8, .2), 0)
+q.b("NeonT", 0, -.9, 35.7, 14, .3, .3)
+
+q = refaire("transat")
+k = q.k
+D.grille(k, "Lin", lambda u, v: ((u - .5) * 3, -2.6 + 6.6 * v, 1.55 + 2.2 * max(0, v - .58) ** 1.2 * 2 + .16 * abs(math.sin(math.pi * 8 * v)) ** .5 + .1 * math.sin(math.pi * u)), 6, 32)
+for s in (-1, 1):
+    D.tube(k, "Bois", [(s * 1.6, y, z) for y, z in ((-2.9, 1.5), (-2.6, 1.3), (1.2, 1.3), (2.6, 2.3), (4.1, 3.7), (4.4, 3.9))], .2, 8)
+    for y in (-2.2, 1.4, 3.2):
+        pied_t(k, "Bois", s * 1.55, y, 1.25 if y < 2 else 2.6, .2, n=8)
+D.tour(k, "Azur", [(.4, -1.3), (.46, -1.2), (.46, 1.2), (.4, 1.3)], 12, TR(0, 3.7, 3.9, 90) @ FX)
+D.tour(k, "Cisele", [(.9, 0), (.9, .1), (.3, .3), (.2, .9), (.35, 1.2), (.2, 1.6), (1.0, 1.85)], 16, TR(3.2, 1.4), bouchons=False)
+D.tour(k, "MarbreB", [(1.1, 1.82), (1.2, 1.9), (1.15, 2.0), (.01, 2.01)], 20, TR(3.2, 1.4), bouchons=False)
+for i in range(3):
+    D.tour(k, ("Azur", "Lin", "Azur")[i], [(.24, -.55), (.26, -.5), (.26, .5), (.24, .55)], 10, TR(3.2 + .5 * (i - 1) * (i != 2), 1.4, 2.26 + .42 * (i == 2), 10) @ FX)
+
+
+# --- portail : ébrasements de marbre à panneaux, encadrement ciselé --------------------------------------------
+k = bat.kits["portail"]
+changer("portail", Marbre="MarbreB", Bleu="BleuM", Or="Cisele")
+bm = k.groups["Cisele"][0]                                   # les grands aplats d'or des jambages deviennent du marbre
+faces = [f for f in bm.faces if all(abs(abs(v.co.x) - 28.4) < .8 and v.co.z < 64.2 and abs(v.co.y) < 13.7 for v in f.verts)
+         or all(62.8 < v.co.z < 64.6 and abs(v.co.x) < 28.2 and abs(v.co.y) < 13.7 for v in f.verts)]
+bmesh.ops.delete(bm, geom=faces, context="FACES")
+for s in (-1, 1):
+    D.boite(k, "MarbreB", (s * 28.4, 0, 31.8), (1.2, 26.6, 63.6), 0)
+    f = TR(s * 27.8, 0, 0, 90 * -s) @ FX                     # face tournée vers le passage
+    for z, h_ in ((9, 13), (30, 25), (52, 15)):
+        cadre_or(k, "Cisele", 21, h_, f @ Matrix.Translation((0, z, 0)), .7, .5)
+        D.boite(k, "BleuM", (0, z, .04), (19.6, h_ - 1.4, .12), 0, m=f)
+    blason(k, 1.25, f @ Matrix.Translation((0, 30, .1)), lame_="MarbreB")
+    for z in (9, 52):
+        etoile_or(k, "Cisele", 4.2, f @ Matrix.Translation((0, z, .1)), .7)
+    for y in (-13.3, 13.3):
+        D.tube(k, "Cisele", [(s * 27.9, y, .2), (s * 27.9, y, 63)], .55, 10)
+D.boite(k, "MarbreB", (0, 0, 63.7), (56, 26.6, .8), 0)
+for i in range(4):
+    f = Matrix.Translation((-20.4 + 13.6 * i, 0, 63.3)) @ Matrix.Rotation(math.pi, 4, "X")
+    cadre_or(k, "Cisele", 11.6, 23, f, .6, .5)
+    rosace(k, "Cisele", 3.6, f, .9, 10, 30)
+for y in (-13.3, 13.3):
+    D.tube(k, "Cisele", [(-27.9, y, 63.1), (27.9, y, 63.1)], .55, 10)
+for s in (-1, 1):                                            # pylônes : socle, chapiteau, étoiles
+    for z, pr in ((-2, [(1.6, 0), (1.6, 2.4), (1.0, 3.2), (1.2, 4.2), (.4, 5), (0, 5.4)]), (96, D.corniche(5, 2.6))):
+        D.moulure(k, "Nacre", pr, D.cadre_rect(s * 38, 0, 20, 26, z), True)
+    for z in (30, 60):
+        etoile_or(k, "Nacre", 4.4, TR(s * 38, -13.2, z) @ FX, 1.1)
+
+
+# --- armures, monstres, trophées -----------------------------------------------------------------------------
+q = refaire("armure")
+k = q.k
+D.tour(k, "MarbreB", [(2.2, 0), (2.2, .35), (1.95, .55), (1.85, .8), (1.95, .9), (.01, .92)], 14, bouchons=False)
+D.tour(k, "Cisele", [(1.98, .42), (2.1, .48), (2.05, .62), (1.9, .66)], 14, bouchons=False)
+for s in (-1, 1):
+    m = TR(s * .62, 0, .9, s * -10)
+    D.tour(k, "Acier", [(.3, 0), (.24, .5), (.36, 1.1), (.27, 1.55), (.34, 1.7), (.36, 2.3), (.44, 3.0)], 8, m, bouchons=False)
+    D.tour(k, "Cisele", [(.3, 1.42), (.46, 1.58), (.3, 1.78)], 9, m @ TR(0, -.06), bouchons=False)
+    D.grille(k, "Acier", lambda u, v: ((.32 - .16 * v) * math.cos(math.pi * u), .2 - 1.25 * v, .02 + .42 * (1 - v) ** .6 * math.sin(math.pi * u) + .1 * math.sin(math.pi * u)), 6, 5, m)   # soleret articulé
+    for i in range(3):                      # spalière à trois lames
+        D.tour(k, "Acier" if i else "Cisele", [(.62 - .04 * i, 0), (.6 - .04 * i, .2), (.4, .42), (.001, .5)], 10, TR(s * (1.3 + .12 * i), 0, 5.75 - .2 * i) @ Matrix.Rotation(s * .5, 4, "Y"), bouchons=False)
+    D.tube(k, "Acier", [(s * 1.4, 0, 5.6), (s * 1.62, .05, 4.7), (s * 1.3, -.5, 4.1), (s * .38, -1.15, 4.0)], lambda t: .32 - .1 * t, 7)
+    D.tour(k, "Cisele", [(.3, -.16), (.44, 0), (.3, .16)], 8, TR(s * 1.6, .02, 4.68), bouchons=False)
+    D.bille(k, "Acier", (s * .3, -1.2, 4.0 + .12 * s), .3, 7)
+    for i in range(3):                      # tassettes
+        a = math.radians(-90 + s * (18 + 30 * i))
+        petale(k, "Acier" if i % 2 else "Cisele", 1.15, .32, TR(.8 * math.cos(a), .62 * math.sin(a), 3.95, math.degrees(a) + 90) @ Matrix.Rotation(-.22, 4, "X") @ FX @ Matrix.Rotation(math.pi, 4, "Z"), .2, 3)
+
+
+def plastron(u, v):
+    a, w = TAU * u, .68 + .5 * math.sin(math.pi * .5 * min(1, v * 1.35)) - .55 * max(0, v - .74) / .26
+    y = math.sin(a) * (.62 + .16 * math.sin(math.pi * v))
+    return (w * math.cos(a), y - (.16 * math.exp(-(math.cos(a) / .16) ** 2) * math.sin(math.pi * v) if y < 0 else 0), 3.85 + 2.35 * v)
+
+
+D.grille(k, "Acier", plastron, 16, 6)
+D.tour(k, "Cisele", [(.72, 3.75), (.86, 3.85), (.86, 4.05), (.76, 4.15)], 10, Matrix.Diagonal((1, .9, 1, 1)), bouchons=False)
+etoile_or(k, "Cisele", .46, TR(0, -.9, 5.2) @ FX, .14)
+D.tour(k, "Acier", [(.36, 6.1), (.42, 6.35), (.5, 6.6), (.56, 7.1), (.5, 7.55), (.28, 7.9), (.001, 8.0)], 10, bouchons=False)
+D.grille(k, "Acier", lambda u, v: ((.62 - .1 * v) * math.sin((u - .5) * 2.5), -.12 - (.6 + .16 * (1 - abs(2 * u - 1))) * math.cos((u - .5) * 2.0) * (1 - .15 * v), 6.42 + .78 * v), 8, 3)
+D.tube(k, "Cisele", [(.5 * math.sin(a), -.16 - .56 * math.cos(a), 7.26) for a in (-1.1, -.5, 0, .5, 1.1)], .06, 4)
+D.tube(k, "Azur", [(0, -.25, 7.95), (0, .2, 8.75), (0, .95, 8.9), (0, 1.55, 8.1), (0, 1.6, 6.9)], lambda t: .12 + .32 * math.sin(math.pi * t ** .8), 7)
+D.grille(k, "Azur", lambda u, v: ((u - .5) * (2.1 + 1.5 * v), .72 + .75 * v ** .7 + .14 * v * math.sin(TAU * 3 * u), 6.05 - 5.0 * v), 12, 3)
+D.grille(k, "Azur", lambda u, v: ((.5 - u) * (2.1 + 1.5 * v), .78 + .75 * v ** .7 + .14 * v * math.sin(TAU * 3 * (1 - u)), 6.05 - 5.0 * v), 12, 3)
+D.tour(k, "Acier", [(.02, .95), (.2, 1.4), (.22, 3.55)], 4, TR(0, -1.2), bouchons=False)
+D.tube(k, "Cisele", [(-.75, -1.2, 3.5), (0, -1.2, 3.62), (.75, -1.2, 3.5)], .09, 5)
+D.tour(k, "Cisele", [(.1, 3.6), (.1, 4.3), (.2, 4.45), (.001, 4.65)], 7, TR(0, -1.2), bouchons=False)
+
+
+def surface(k, mat, axe, rayon, nu=22, nv=20, m=None, detail=None):
+    """Volume organique : sections elliptiques le long d'un axe. axe(v) -> point ; rayon(v) -> (largeur, hauteur) ; detail(angle, v) ajoute une saillie."""
+    P = [V3(axe(j / nv)) for j in range(nv + 1)]
+
+    reps, c = [], None                       # repère transporté sans torsion le long de l'axe
+    for j in range(nv + 1):
+        d = (P[min(j + 1, nv)] - P[max(j - 1, 0)]).normalized()
+        c = V3((1, 0, 0)) if c is None else c
+        c = (c - d * c.dot(d)).normalized()
+        h = c.cross(d)
+        reps.append((c.copy(), h if h.z > 0 or abs(h.z) < .3 and h.y < 0 or j else -h))
+
+    def f(u, v):
+        j = min(nv, round(v * nv))
+        c, h = reps[j]
+        a = TAU * u
+        l_, h_ = rayon(v) if 0 < j < nv else (.01, .01)
+        e = 1 + (detail(a, v) if detail else 0)
+        return tuple(P[j] + c * l_ * e * math.cos(a) + h * h_ * e * math.sin(a))
+    D.grille(k, mat, f, nu, nv, m)
+
+
+def interp(*pts):
+    """Fonction lissée passant par (v, valeurs...)."""
+    def f(v):
+        for (a, *x), (b, *y) in zip(pts, pts[1:]):
+            if v <= b + 1e-9:
+                t = (v - a) / (b - a)
+                t = t * t * (3 - 2 * t) if len(x) == 2 else t
+                return tuple(i + (j - i) * t for i, j in zip(x, y))
+        return tuple(pts[-1][1:])
+    return f
+
+
+def crane2(k, e, m, mural=False, n=1.0):
+    """Crâne de dragon sculpté, vers -Y, longueur ~ 10 e : arcades, fosses, naseaux, deux rangs de crocs, cornes annelées."""
+    m = m @ Matrix.Scale(e, 4)
+    g = lambda v, s: math.exp(-(v / s) ** 2)
+    r_ = interp((0, .3, .3), (.12, 2.2, 1.9), (.34, 2.3, 1.75), (.5, 1.5, 1.2), (.78, 1.05, .8), (.92, 1.15, .85), (1, .3, .3))
+    surface(k, "Os", lambda v: (0, 2.2 - 10 * v, .5 - 1.1 * v), r_, int(28 * n), int(24 * n), m,
+            lambda a, v: .22 * g(v - .36, .09) * g(math.sin(a) - .72, .22) - .34 * g(v - .43, .055) * g(math.sin(a) - .35, .3) + .14 * g(v - .22, .1) * g(math.sin(a), .4)
+            + .1 * g(math.cos(a), .16) * (math.sin(a) > 0) * abs(math.sin(v * 24)) - .3 * g(v - .93, .03) * g(math.sin(a) - .55, .22))
+    surface(k, "Os", lambda v: (0, 1.2 - 8.4 * v, -2.6 - 1.0 * v), interp((0, .5, .5), (.15, 1.7, .7), (.6, 1.0, .42), (.92, .95, .4), (1, .2, .2)), int(16 * n), int(14 * n), m, lambda a, v: .06 * math.sin(v * 40))
+    for s in (-1, 1):
+        D.bille(k, "NeonFeu", (s * 1.45, -2.1, .85), .42, 10, m)
+        for (px, py, pz), L, c, ep in (((1.2, 1.2, 1.3), 1.0, (1.9, 3.6, 1.6), .72), ((1.9, .9, .2), .62, (2.4, 2.6, .5), .5), ((1.7, .4, -1.4), .4, (1.6, 2.0, -.6), .36)):
+            if mural:
+                c = (c[0] * 1.5, c[1] * .12, abs(c[2]) * 2.0 + 1.2)
+            pt = [V3((s * (px + c[0] * L * (t + .3 * math.sin(math.pi * t))), py + c[1] * L * 1.6 * t, pz + c[2] * L * (t ** 1.8) * 1.3)) for t in (i / 14 for i in range(15))]
+            D.tube(k, "Os", [m @ p for p in pt], lambda t, ep=ep: e * ep * (1 - .93 * t) * (1.0 + .1 * (round(t * 14) % 2)), 9 if n == 1 else 5)
+        for i in range(8) if n == 1 else (0, 2, 5, 6):
+            y = -2.4 - .72 * i
+            w = 1.25 - .07 * i
+            l_ = (1.5 if i in (5, 6) else .95) * (1 if i % 2 else .8)
+            D.tour(k, "Os", [(.2, .25), (.17, -.1), (.08, -l_ * .7), (.001, -l_)][::-1], 6, m @ Matrix.Translation((s * w, y, -1.05)) @ Matrix.Rotation(.12 * s, 4, "Y"), bouchons=False)
+            D.tour(k, "Os", [(.17, -.3), (.14, 0), (.001, l_ * .8)], 6, m @ Matrix.Translation((s * (w - .22), y + .3, -2.75 - .06 * i)), bouchons=False)
+    for i in range(5):
+        D.tour(k, "Os", [(.32, -.2), (.18, .5), (.001, 1.2 - .12 * i)], 6, m @ Matrix.Translation((0, 1.2 - 1.05 * i, 2.1 - .3 * i)) @ Matrix.Rotation(-.5, 4, "X"), bouchons=False)
+
+
+q = refaire("trophee_dragon")
+k = q.k
+f = TR(0, 0, 14) @ FX
+ecu = [(-7, 1), (-6.4, 8), (-3.6, 9.4), (0, 11.4), (3.6, 9.4), (6.4, 8), (7, 1), (5.6, -5.4), (3, -9), (0, -11.6), (-3, -9), (-5.6, -5.4)][::-1]
+q.fin = False
+q.e("Bois", [(x, 0, 14 + z) for x, z in ecu], (0, -1.0, 0))
+q.e("Bleu", [(x * .84, -.9, 14 + z * .84) for x, z in ecu], (0, -.4, 0))
+D.moulure(k, "Cisele", [(.5, 0), (.5, .9), (.2, 1.4), (-.2, 1.5), (-.6, 1.3), (-.8, 1)], [(x, z, 0) for x, z in ecu][::-1], True, f)
+palmette(k, "Cisele", 3.2, f @ Matrix.Translation((0, 11, 1.2)))
+D.tour(k, "Cisele", [(3.6, 1.2), (3.8, 1.8), (3.0, 2.3), (2.6, 2.2)], 32, f, D.godrons(16, .05), bouchons=False)
+crane2(k, 1.35, TR(0, -4.6, 13), True)
+
+q = refaire("crane_geant")
+k = q.k
+D.tour(k, "MarbreB", [(14, 0), (14, .7), (13.4, 1.1), (13, 1.7), (12.2, 2.0), (12, 2.4), (12, 3.6), (12.6, 4), (13, 4.4), (12.8, 4.7), (.01, 4.75)], 56, bouchons=False)
+for i in range(24):
+    rosace(k, "Cisele", .55, TR(0, 0, 3, 15 * i) @ Matrix.Translation((0, -12, 0)) @ FX, .2, 6, 10)
+for s in (-1, 1):
+    D.tour(k, "Cisele", [(1.2, 4.7), (1.2, 5), (.5, 5.6), (.4, 9), (.7, 9.6), (.9, 10.4)], 16, TR(s * 3, 2), bouchons=False)
+D.tour(k, "Cisele", [(1.2, 4.7), (1.2, 5), (.5, 5.6), (.6, 6.6)], 16, TR(0, -11), bouchons=False)
+crane2(k, 3, TR(0, 4, 16))
+
+# bête cornue : volumes musclés et mèches de fourrure
+cage = {c: g for c, g in bat.kits["monstre_vitrine"].groups.items()}
+q = refaire("monstre_vitrine")
+k = q.k
+D.boite(k, "MarbreB", (0, 0, 1), (18, 13, 2), .15)
+D.moulure(k, "Cisele", D.corniche(.8, .5), D.cadre_rect(0, 0, 18, 13, 1.7), True)
+cadre_or(k, "Cisele", 6, 1.2, TR(0, -6.5, .95) @ FX, .2, .15)
+D.grille(k, "Pierre", lambda u, v: ((u - .5) * 16.4, (v - .5) * 11.4, 2.5 + .7 * abs(math.sin(u * 7 + v * 5) * math.sin(v * 9 - u * 4)) * min(1, 8 * u, 8 - 8 * u, 8 * v, 8 - 8 * v)), 20, 14)
+poil = lambda a, v: .05 * math.sin(9 * a + 25 * v) + .035 * math.sin(17 * a - 40 * v)
+surface(k, "Pelage", interp((0, 0, 5.6, 7.2), (.25, 0, 3.6, 8.6), (.55, 0, 0, 10.2), (.8, 0, -2.6, 11.4), (1, 0, -4.4, 11.6)),
+        interp((0, .4, .4), (.15, 2.6, 2.7), (.45, 2.9, 3.0), (.7, 3.7, 3.3), (.9, 2.4, 2.3), (1, 1.4, 1.5)), 30, 26, None, poil)
+surface(k, "Pelage", interp((0, 0, -3.4, 12.2), (.4, 0, -5.2, 12.5), (.75, 0, -6.4, 11.9), (1, 0, -7.0, 11.5)), interp((0, 1.4, 1.5), (.35, 1.9, 1.8), (.7, 1.3, 1.15), (1, .7, .6)), 22, 14, None,
+        lambda a, v: .16 * math.exp(-((v - .42) / .12) ** 2) * math.exp(-((math.sin(a) - .7) / .3) ** 2) + poil(a, v) * .6)
+D.tour(k, "Noir", [(.55, 0), (.5, .25), (.001, .4)], 12, TR(0, -6.9, 11.8) @ FX, bouchons=False)
+D.grille(k, "Rouge", lambda u, v: ((u - .5) * 1.7, -5.4 - 1.5 * v, 10.55 - .25 * math.sin(math.pi * u)), 6, 3)
+surface(k, "Pelage", interp((0, 0, -4.2, 10.9), (.5, 0, -5.6, 10.1), (1, 0, -6.9, 10.1)), interp((0, 1.3, .8), (.6, 1.05, .5), (1, .5, .3)), 14, 8)
+for s in (-1, 1):
+    D.bille(k, "NeonFeu", (s * .8, -6.3, 12.85), .3, 10)
+    D.tube(k, "Os", [(s * x, y, z) for x, y, z in ((1.0, -4.6, 13.6), (2.6, -4.6, 14.4), (3.9, -5.0, 15.4), (4.2, -6.2, 16.6), (3.6, -7.2, 17.2))], lambda t: .62 * (1 - .92 * t), 10)
+    surface(k, "Pelage", interp((0, s * 2.6, -2.2, 12), (.3, s * 4.4, -2.8, 9.4), (.6, s * 4.5, -3.4, 6.2), (.85, s * 3.9, -4.4, 3.8), (1, s * 3.8, -5.0, 3.0)),
+            interp((0, 1.6, 1.6), (.25, 1.65, 1.6), (.5, 1.05, 1.1), (.75, 1.2, 1.2), (1, .9, .8)), 16, 18, None, poil)
+    surface(k, "Pelage", interp((0, s * 1.8, 3.6, 8.4), (.35, s * 3.2, 4.0, 6.2), (.65, s * 2.9, 5.2, 4.4), (1, s * 2.7, 3.8, 3.0)), interp((0, 1.8, 1.9), (.35, 1.7, 1.7), (.65, .95, .95), (1, .9, .7)), 16, 14, None, poil)
+    for i in range(4):
+        for x, y in ((3.8, -5.4), (2.7, 3.2)):
+            D.tube(k, "Os", [(s * x + .5 * (i - 1.5), y, 3.3), (s * x + .62 * (i - 1.5), y - .8, 3.2), (s * x + .66 * (i - 1.5), y - 1.4, 2.7)], lambda t: .2 * (1 - .9 * t), 6)
+    for i in range(5):
+        l_ = .9 if i == 1 else .5
+        D.tour(k, "Os", [(.001, -l_), (.13, 0)], 5, Matrix.Translation((s * (.95 - .12 * i), -5.7 - .3 * i, 11.05)), bouchons=False)
+        D.tour(k, "Os", [(.12, 0), (.001, .6 if i == 2 else .35)], 5, Matrix.Translation((s * (.85 - .12 * i), -5.8 - .26 * i, 10.5)), bouchons=False)
+    petale(k, "Pelage", 1.7, .5, Matrix.Translation((s * 1.5, -4.0, 13.2)) @ Matrix.Rotation(s * .8, 4, "Y") @ FX, .3)
+r = random.Random("meches")
+for i in range(110):                                    # crinière et mèches
+    v = r.uniform(0, 1)
+    a = r.gauss(math.pi / 2, .75)
+    y, z = -4 + 8 * v, 11.8 - 2.6 * v
+    R = 2.9 - .6 * abs(2 * v - .7)
+    p = V3((R * math.cos(a), y, z - 1 + R * math.sin(a) * .85))
+    petale(k, "Pelage", r.uniform(1.1, 2.0), .24, Matrix.Translation(p) @ Matrix.Rotation(-math.pi / 2 + a, 4, "Y") @ Matrix.Rotation(-r.uniform(.9, 1.25), 4, "X") @ Matrix.Rotation(math.pi / 2, 4, "X") , .12, 2)
+for i in range(6):
+    D.tour(k, "Os", [(.42, -.4), (.24, .7), (.001, 1.9 - .15 * i)], 7, Matrix.Translation((0, -2.6 + 1.5 * i, 14.2 - .62 * i)) @ Matrix.Rotation(-.45, 4, "X"), bouchons=False)
+D.tube(k, "Pelage", [(0, 5.2, 7.4), (1.2, 6.4, 6.0), (3.2, 5.9, 4.8), (5.2, 5.2, 5.6)], lambda t: .7 - .4 * t, 10)
+for x in (-8.6, 8.6):
+    for y in (-6, 6):
+        D.tour(k, "Cisele", [(.5, 2.2), (.5, 2.8), (.25, 3.1), (.25, 19.4), (.5, 19.8), (.5, 20.4)], 10, TR(x, y), bouchons=False)
+    D.boite(k, "Verre", (x, 0, 11.3), (.15, 11.6, 18), 0)
+D.boite(k, "Verre", (0, 6, 11.3), (16.8, .15, 18), 0)
+for x in (-5.6, 5.6):
+    D.tour(k, "Cisele", [(.55, 2.2), (.5, 2.5), (.15, 2.8), (.15, 5.7), (.32, 6), (.3, 6.4), (.001, 6.7)], 12, TR(x, -6), bouchons=False)
+D.tube(k, "Rouge", [(-5.6 + .8 * i, -6, 5.9 - 1.2 * math.sin(math.pi * i / 14)) for i in range(15)], .17, 7)
+D.boite(k, "Cisele", (0, 0, 20.5), (17.6, 12.6, .4), .1)
+D.moulure(k, "Cisele", D.corniche(1.0, .6), D.cadre_rect(0, 0, 17.6, 12.6, 20.2), True)
+q.b("NeonOr", 0, 0, 20.05, 14, 1, .22)
+q.b("NeonOr", 0, -5.4, 2.6, 14, .4, .2)
+
+
+def plume(k, mat, p, d, nor, L, w, m):
+    """Plume : lame arrondie à rachis saillant, de p dans la direction d, face vers nor (deux faces)."""
+    d = d.normalized()
+    c = d.cross(nor).normalized()
+    n = c.cross(d)
+    for s in (1, -1):
+        D.grille(k, mat, lambda u, v: tuple(p + d * L * v + c * s * (2 * u - 1) * w * min(1, .5 + 2 * v) * (1 - v ** 5) ** .5 + n * (s * .05 + .1 * (1 - abs(2 * u - 1)) * (1 - v) + .5 * v * v)), 2, 3, m)
+
+
+def griffon2(k, corps, aile, m, simple=False):
+    """Griffon debout : corps musclé, tête d'aigle, ailes à trois rangs de plumes, serres."""
+    n = .7 if simple else 1
+    S_ = lambda ma, a, r_, nu, nv, d=None: surface(k, ma, a, r_, int(nu * n), int(nv * n), m, d)
+    S_(corps, interp((0, 0, 5.6, 6.8), (.3, 0, 3.6, 6.7), (.6, 0, .6, 6.6), (1, 0, -1.8, 7.3)), interp((0, .4, .4), (.2, 1.9, 2.0), (.5, 1.75, 1.8), (.8, 1.9, 2.1), (1, 1.7, 2.0)), 22, 18)
+    S_(aile, interp((0, 0, .4, 7.0), (.3, 0, -2.0, 7.7), (.55, 0, -3.4, 9.6), (.8, 0, -4.3, 12.0), (1, 0, -4.7, 13)), interp((0, 1.6, 1.8), (.3, 2.0, 2.2), (.55, 1.55, 1.6), (.8, 1.1, 1.2), (1, 1.0, 1.0)), 22, 18, lambda a, v: .05 * math.sin(8 * a + 30 * v))
+    S_(aile, interp((0, 0, -3.2, 13.2), (.45, 0, -4.7, 13.7), (.8, 0, -6.0, 13.3), (1, 0, -6.6, 13.0)), interp((0, .3, .3), (.35, 1.3, 1.25), (.75, .95, .9), (1, .55, .5)), 20, 12, lambda a, v: .14 * math.exp(-((v - .7) / .13) ** 2) * math.exp(-((math.sin(a) - .6) / .3) ** 2))
+    D.tube(k, "Cisele", [m @ V3(p) for p in ((0, -6.1, 13.25), (0, -7.2, 13.3), (0, -7.95, 12.7), (0, -8.05, 11.8))], lambda t: .68 * (1 - .92 * t ** 1.4), 10)
+    D.tube(k, "Cisele", [m @ V3(p) for p in ((0, -6.1, 12.5), (0, -7.0, 12.3), (0, -7.5, 12.1))], lambda t: .36 * (1 - .8 * t), 8)
+    for s in (-1, 1):
+        D.bille(k, "NeonOr", (s * .82, -5.75, 13.75), .22, 8, m)
+        petale(k, aile, 1.9, .34, m @ Matrix.Translation((s * .85, -4.2, 14.3)) @ Matrix.Rotation(s * .3, 4, "Y") @ Matrix.Rotation(-.4, 4, "X") @ FX, .25)
+        S_(aile, interp((0, s * 1.3, -2.2, 7.6), (.4, s * 1.7, -2.9, 5.2), (.7, s * 1.65, -3.6, 3.0), (1, s * 1.65, -3.2, .6)), interp((0, 1.1, 1.3), (.35, .85, .9), (.6, .5, .5), (1, .36, .36)), 12, 12)
+        S_(corps, interp((0, s * 1.2, 4.0, 7), (.35, s * 1.8, 4.6, 5.2), (.62, s * 1.8, 6.0, 3.4), (.85, s * 1.8, 5.2, 1.3), (1, s * 1.8, 4.5, .6)), interp((0, 1.4, 1.7), (.3, 1.25, 1.5), (.6, .6, .62), (.85, .42, .42), (1, .6, .5)), 12, 14)
+        for i in range(3):
+            for y0, x0 in ((-3.3, 1.65), (4.2, 1.8)):
+                D.tube(k, "Cisele", [m @ V3((s * x0 + a_ * (i - 1), y0 - b_, c_)) for a_, b_, c_ in ((.25, 0, .5), (.45, .8, .55), (.6, 1.3, .1))], lambda t: .24 * (1 - .85 * t), 6)
+        D.tube(k, aile, [m @ V3(p) for p in ((s * 1.6, -2.2, 9), (s * 2.7, -.8, 11.4), (s * 2.9, 1.6, 12.2), (s * 2.6, 4.4, 11.8))], lambda t: .55 - .3 * t, 8)
+        bras_ = [V3((s * a_, b_, c_)) for a_, b_, c_ in ((1.6, -2.2, 9), (2.7, -.8, 11.4), (2.9, 1.6, 12.4), (2.6, 4.4, 12.4))]
+        for rang, (nb_, L, dx) in enumerate(((11, 7.4, 0), (10, 4.8, .22), (9, 2.8, .4))):
+            for i in range(nb_):
+                t = i / (nb_ - 1)
+                g_ = min(2, int(t * 3))
+                p = bras_[g_].lerp(bras_[g_ + 1], t * 3 - g_) + V3((s * dx, 0, 0))
+                a = math.radians(-62 + 74 * t)
+                plume(k, aile, p, V3((s * .10, math.cos(a), math.sin(a))), V3((s, 0, .1)), L * (.62 + .38 * t), .5 if rang else .56, m)
+    D.tube(k, corps, [m @ V3(p) for p in ((0, 5.4, 7.2), (0, 7.6, 7.4), (0, 9, 6.2), (.3, 9.6, 4.6))], lambda t: .42 - .2 * t, 8)
+    for i in range(6):
+        petale(k, aile, 1.9, .4, m @ Matrix.Translation((.3, 9.6, 4.8)) @ Matrix.Rotation(TAU * i / 6, 4, "Z") @ Matrix.Rotation(-.35, 4, "X") @ FX @ Matrix.Rotation(math.pi, 4, "Z"), .3, 3)
+    capiton(k, "Azur", 2.6, 3.0, 8.3, .7, 2, 2, m @ TR(0, 1.2), nu=8)
+    D.tube(k, "Cisele", [m @ V3((1.95 * math.cos(a), 1.2, 6.8 + 2.0 * math.sin(a))) for a in (TAU * i / 16 for i in range(17))], .13, 5)
+
+
+q = refaire("griffon")
+griffon2(q.k, "Pelage", "Plume", Matrix())
+
+q = refaire("statue_griffon")
+k = q.k
+D.boite(k, "MarbreB", (0, 0, 1), (12, 18, 2), .2)
+D.moulure(k, "MarbreB", [(.9, 0), (.9, .5), (.5, .8), (.6, 1.2), (.1, 1.7), (0, 1.8)], D.cadre_rect(0, 0, 10, 16, 2), True)
+D.boite(k, "MarbreB", (0, 0, 5.5), (10, 16, 7), .15)
+D.moulure(k, "MarbreB", D.corniche(1.4, .9), D.cadre_rect(0, 0, 10, 16, 8.2), True)
+D.boite(k, "MarbreB", (0, 0, 9.5), (11.4, 17.4, .5), .1)
+for i in range(4):
+    f = TR(0, 0, 5.8, 90 * i) @ Matrix.Translation((0, -(8 if i % 2 == 0 else 5), 0)) @ FX
+    w = 7.6 if i % 2 == 0 else 13.4
+    D.boite(k, "BleuM", (0, 0, .03), (w - .4, 3.6, .1), 0, m=f)
+    cadre_or(k, "Cisele", w, 4, f, .3, .25)
+    blason(k, .28, f @ Matrix.Translation((0, 0, .08)), couronne=False, lame_="MarbreB")
+griffon2(k, "Cisele", "Cisele", TR(0, 0, 9.8), True)
+
+# --- éclairage des chambres : grappe de lanternes de cristal --------------------------------------------------------
+q = Q("grappe_lanternes", "mobilier")
+k = q.k
+D.tour(k, "Cisele", [(.4, 73.4), (1.8, 74), (2.2, 74.6), (2.2, 75)], 16, bouchons=False)
+for i, (x, y, z) in enumerate(((0, 0, 25), (2.2, .6, 29), (-1.6, 1.8, 33), (-.8, -2.1, 37))):
+    q.fin = False
+    q.t("Cisele", (x, y, z + 5), (x * .5, y * .5, 74), .09, n=4)
+    q.fin = True
+    lanterne(k, TR(x, y, z), 1.05)
+k.lumiere((0, 0, 22), portee=60, intensite=2.4)
+for k_ in (8, 9):
+    for sg_ in (1, -1):
+        for R_ in [x for x in salles if x.k == k_ and x.sg == sg_]:
+            for i in range(max(1, int(R_.L // 40))):
+                x_, y_ = pos(sg_, R_.s0 + 20 + 40 * i, 60)
+                bat.poser("grappe_lanternes", x_, y_, zn(k_), 0)
+
+
+# --- meubles restants -----------------------------------------------------------------------------------------
+q = refaire("bureau")
+k, r = q.k, random.Random("bureau2")
+D.boite(k, "Bois", (0, 0, 3.3), (9, 4.4, .4), .12)
+D.moulure(k, "Cisele", [(0, 0), (.12, .06), (.12, .2), (0, .26)], D.cadre_rect(0, 0, 9, 4.4, 3.16), True)
+D.boite(k, "CuirV", (0, .1, 3.51), (6.4, 3.2, .06), 0)
+for x in (-3.4, 3.4):
+    D.boite(k, "Bois", (x, 0, 1.75), (1.9, 3.9, 2.8), .08)
+    for y in (-1.7, 1.7):
+        pied_t(k, "Cisele", x * 1.2, y, .38, .16, n=5)
+    for y, d in ((-1.95, 0), (1.95, 180)):
+        f = TR(x, y, 0, d) @ FX
+        for z in (.95, 1.8, 2.65):
+            cadre_or(k, "Cisele", 1.6, .7, f @ Matrix.Translation((0, z, 0)), .09, .07)
+            D.bille(k, "Cisele", (0, z, .1), .1, 6, f)
+siege(q, 0, 3.6, 0, "Azur", dos=6)
+lampe(k, 3.7, -1.1, 3.5, .95)
+livres(q, -4.2, -1.8, -1.4, 3.52, 1.5, r, 1.0, ("CuirB", "CuirR"))
+for s in (-1, 1):                                       # grimoire ouvert
+    D.grille(k, "Papier", lambda u, v: (.5 + s * 1.15 * (u if s > 0 else 1 - u), .1 + 1.5 * v, 3.56 + .2 * math.sin(math.pi * min(1, .12 + .88 * (u if s > 0 else 1 - u)))), 5, 1)
+D.boite(k, "CuirR", (.5, .85, 3.55), (2.5, 1.7, .05), 0)
+D.tour(k, "Cisele", [(.22, 0), (.28, .08), (.2, .3), (.1, .34)], 8, TR(2.4, -.9, 3.5), bouchons=False)
+D.tube(k, "Papier", [(2.4, -.9, 3.7), (2.6, -.95, 4.3), (2.95, -1.0, 4.8)], lambda t: .03 + .1 * math.sin(math.pi * t), 4)
+
+q = refaire("armoire")
+k = q.k
+D.boite(k, "Bois", (0, 1.6, 6.5), (8, .4, 13), 0)
+for x in (-4, 0, 4):
+    D.boite(k, "Bois", (x, 0, 6.7), (.45, 3.4, 12.4), .06)
+D.boite(k, "Bois", (0, 0, .5), (8.5, 3.5, .9), .1)
+D.moulure(k, "Bois", D.corniche(1.4, .8), [(-4.2, 1.8, 12.4), (-4.2, -1.7, 12.4), (4.2, -1.7, 12.4), (4.2, 1.8, 12.4)])
+D.boite(k, "Bois", (0, 0, 13.1), (8.4, 3.5, .5), 0)
+palmette(k, "Cisele", 1.8, TR(0, -2.2, 13.2) @ FX, 7)
+D.boite(k, "Bois", (2, -1.75, 6.8), (3.7, .3, 11.4), .06)
+f = TR(2, -1.9, 0) @ FX
+for z, h_ in ((3.2, 3.6), (8.8, 6.6)):
+    cadre_or(k, "Cisele", 3, h_, f @ Matrix.Translation((0, z, 0)), .22, .16)
+    D.boite(k, "Azur", (0, z, .02), (2.7, h_ - .3, .06), 0, m=f)
+etoile_or(k, "Cisele", 1.0, f @ Matrix.Translation((0, 8.8, .05)), .2)
+rosace(k, "Cisele", .8, f @ Matrix.Translation((0, 3.2, .05)), .2, 8, 14)
+D.tour(k, "Cisele", [(.2, 0), (.12, .15), (.24, .4), (.001, .55)], 8, f @ Matrix.Translation((-1.7, 6.2, 0)), bouchons=False)
+D.tube(k, "Cisele", [(-3.8, 0, 11.4), (-.2, 0, 11.4)], .1, 6)
+for i, ma in enumerate(("Cuir", "Azur", "Rouge")):              # manteaux aux plis verticaux
+    m = TR(-3.1 + 1.1 * i, 0)
+    D.grille(k, ma, lambda u, v: ((.2 + .28 * v) * math.cos(TAU * u) * (1 + .3 * math.sin(TAU * 5 * u) * v), (.5 + .65 * min(1, 5 * v)) * math.sin(TAU * u), 11.0 - (6.2 - .5 * i) * v), 20, 5, m)
+    D.tube(k, "Cisele", [m @ V3(p) for p in ((0, 0, 10.9), (0, 0, 11.4), (0, .12, 11.6))], .05, 4)
+D.boite(k, "Cuir", (-2.2, -.2, 1.7), (2.6, 1.8, 1.5), .3)
+D.tube(k, "Cisele", [(-2.8, -1.1, 2.3), (-2.6, -1.1, 2.9), (-1.8, -1.1, 2.9), (-1.6, -1.1, 2.3)], .1, 5)
+
+q = refaire("globe")
+k = q.k
+D.tour(k, "MarbreB", [(5.4, 0), (5.4, .5), (5.0, .8), (4.9, 1.2), (3.4, 1.7), (2.2, 2.0)], 40)
+D.tour(k, "Cisele", [(2.3, 1.9), (2.4, 2.2), (1.2, 2.7), (.8, 3.3), (1.3, 3.8), (.7, 4.4), (.5, 5.2)], 20, module=D.godrons(8, .08), bouchons=False)
+D.rang_feuilles(k, "Cisele", 6, 1.1, 2.4, 2.4, 1.3, 0, sortie=.4, lobes=3, nu=4, nv=6)
+co = lambda a, b: math.sin(2 * a + 1.2 * math.sin(3 * b)) * math.cos(2.2 * b + .6 * math.sin(3 * a)) + .45 * math.sin(5 * a + 2 * b) + .25 * math.sin(9 * b - 4 * a)
+
+
+def terre(u, v, seuil, r0):
+    a, b = TAU * u, math.pi * (v - .5) * .998
+    h = max(0, co(a, b) - seuil)
+    R = r0 + min(.34, h * .9)
+    return (R * math.cos(b) * math.cos(a), R * math.cos(b) * math.sin(a), 10.5 + R * math.sin(b))
+
+
+D.grille(k, "Turquoise", lambda u, v: terre(u, v, 99, 5.0), 32, 18)
+D.grille(k, "Or", lambda u, v: terre(u, v, .28, 4.86), 48, 30)            # continents en relief d'or, sous la mer ailleurs
+for a_, b_, R in ((.41, 0, 6.6), (1.2, .8, 7.0), (1.5, 2.2, 7.3)):
+    m = Matrix.Translation((0, 0, 10.5)) @ Matrix.Rotation(b_, 4, "Z") @ Matrix.Rotation(a_, 4, "X")
+    D.moulure(k, "Cisele", [(.16, -.34), (.2, 0), (.16, .34), (-.16, .34), (-.16, -.34)], [(R * math.cos(TAU * i / 40), R * math.sin(TAU * i / 40), 0) for i in range(40)], True, m)
+D.tube(k, "Cisele", [(0, 0, 5), (0, 0, 18.4)], .22, 8)
+D.tour(k, "Cisele", [(.3, 17.6), (.6, 18), (.3, 18.4), (.001, 19.4)], 12)
+
+# --- tapis ---------------------------------------------------------------------------------------------------------
+for n_, fond in (("tapis_bleu", "Azur"), ("tapis_rouge", "Rouge")):
+    q = refaire(n_)
+    k = q.k
+    D.boite(k, fond, (0, 0, .1), (24, 16, .16), .03)
+    for x0, y0, e in ((11.6, 7.6, .35), (10.6, 6.6, .9), (9.2, 5.2, .2)):
+        filet_sol(k, "Cisele" if e < .8 else "Lin", -x0, x0, -y0, y0, e, .24)
+    for i in range(9):
+        for y in (-6.15, 6.15):
+            losange(k, "Cisele", -8.8 + 2.2 * i, y, .7, .3, .26)
+    for i in range(5):
+        for x in (-10.15, 10.15):
+            losange(k, "Cisele", x, -4.6 + 2.3 * i, .3, .7, .26)
+    m = Matrix.Translation((0, 0, .19))
+    losange(k, "Lin", 0, 0, 7.6, 4.6, .2, .9)
+    losange(k, "Cisele", 0, 0, 6.4, 3.8, .2, .95)
+    etoile_or(k, "Cisele", 2.7, m, .05)
+    laurier(k, "Cisele", 3.1, m @ Matrix.Diagonal((1, .85, .3, 1)), 7, .9)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            etoile_or(k, "Lin", 1.2, m @ TR(sx * 6.8, sy * 3.4), .05, 4)
+    for s in (-1, 1):                                    # franges
+        for i in range(20):
+            D.boite(k, "Lin", (s * 12.35, -7.6 + .8 * i, .06), (.7, .3, .08), 0)
+
+# --- aquariums : coraux et poissons sculptés ------------------------------------------------------------------------
+def poisson(k, mat, m, e, sens):
+    """Poisson aplati : corps fuselé, nageoires en éventail, œil."""
+    m = m @ Matrix.Diagonal((sens * e, 1, e, 1))
+    surface(k, mat, lambda v: (1.7 - 3.2 * v, 0, .06 * math.sin(6 * v)), interp((0, .05, .1), (.25, .22, .72), (.5, .24, .85), (.85, .1, .22), (1, .05, .2)), 10, 8, m)
+    for y in (-.03, .03):
+        for a, b, c in (((-1.3, .1), (-2.7, 1.0), (-2.1, 0)), ((-1.3, -.1), (-2.1, 0), (-2.7, -1.0)), ((.5, .7), (-.9, 1.35), (-.8, .5)), ((.3, -.7), (-.7, -1.2), (-.6, -.5))):
+            bm = k.bm("Cisele" if mat != "Cisele" else "Rouge")
+            bm.faces.new([bm.verts.new(m @ V3((u, y, v))) for u, v in ((a, b, c) if y < 0 else (a, c, b))])
+    for y in (-1, 1):
+        D.bille(k, "Noir", (1.05, .2 * y, .16), .1, 5, m)
+
+
+def corail(k, r, x, y, z, h):
+    g = r.randint(0, 2)
+    if g == 0:
+        for i in range(6):
+            a = r.uniform(-.8, .8)
+            D.tube(k, "Rouge", [(x, y, z), (x + a * h * .35, y + r.uniform(-.3, .3), z + h * .5), (x + a * h * .6 + r.uniform(-.4, .4), y, z + h * r.uniform(.75, 1))], lambda t: .26 * (1 - .75 * t), 5)
+    elif g == 1:
+        for i in range(5):
+            D.tour(k, "Lin", [(.2, 0), (.34, h * .35), (.42, h * .5), (.3, h * .48)], 8, TR(x + r.uniform(-1.2, 1.2), y + r.uniform(-.4, .4), z), bouchons=False)
+    else:
+        for i in range(7):
+            u = x + r.uniform(-1, 1)
+            D.grille(k, "Feuille", lambda a, v: (u + (a - .5) * .4 * (1 - v ** 3) + .35 * math.sin(v * 7 + i), y + .1 * i - .3, z + h * 1.2 * v), 1, 7)
+
+
+for n_, L, P, z0, h, faces, dy, nb_ in (("aquarium", 49, 9, 3.6, 20.8, (-1, 1), 0, 26), ("aquarium_mural", 31.6, 2.4, 4.6, 26.8, (-1,), -1.5, 20)):
+    q = refaire(n_)
+    k, r = q.k, random.Random(n_ + "2")
+    if n_ == "aquarium":
+        for z in (1.5, 26.5):
+            D.boite(k, "MarbreB", (0, 0, z), (52, 12, 3), .15)
+            D.moulure(k, "Cisele", D.corniche(1.0, .6), D.cadre_rect(0, 0, 52, 12, 2.6 if z < 5 else 27), True)
+        for x in (-25.2, 25.2):
+            for y in (-5.2, 5.2):
+                D.tour(k, "Cisele", [(1, 3.4), (1, 4), (.55, 4.6), (.5, 13), (.8, 14), (.5, 15), (.55, 23.4), (1, 24), (1, 25)], 16, TR(x, y), bouchons=False)
+        for s in (0, 180):
+            for i in range(5):
+                rosace(k, "Cisele", .8, TR(0, 0, 1.3, s) @ Matrix.Translation((-20 + 10 * i, -6, 0)) @ FX, .3, 8, 16)
+    else:
+        for z in (2.4, 33.4):
+            D.boite(k, "MarbreB", (0, -1.6, z), (34, 3.2, 3), .12)
+        cadre_ = [(1.6, 0), (1.6, .9), (1.1, 1.6), (.5, 1.2), (0, 1.0)]
+        D.moulure(k, "Cisele", cadre_, [(-15.9, -13.6, 0), (15.9, -13.6, 0), (15.9, 13.6, 0), (-15.9, 13.6, 0)], True, TR(0, -2.6, 18) @ FX)
+    q.b("Eau", 0, dy, z0, L, P, h)
+    for f_ in faces:
+        y = dy + f_ * (P / 2 + .22)
+        D.grille(k, "Pierre", lambda u, v: ((u - .5) * L * -f_, y + f_ * .5 * (1 - v) , z0 + (1.0 + .7 * math.sin(u * 23) * math.sin(u * 9)) * v), 40, 2)
+        for i in range(int(L / 3.6)):
+            corail(k, r, -L / 2 + 2 + 3.6 * i, y, z0, r.uniform(2.6, 8))
+    for i in range(nb_):
+        f_ = faces[i % len(faces)]
+        poisson(k, ("Or", "Rouge", "Lin", "Azur")[i % 4], TR(r.uniform(-L / 2 + 4, L / 2 - 4), dy + f_ * (P / 2 + .25), z0 + r.uniform(.28, .93) * h), r.uniform(.6, 1.35), r.choice((-1, 1)))
+
+# feuilles de l'arbre brodé : pétales nervurés au lieu de galets
+k = bat.kits["tapisserie"]
+k.groups.pop("Papier")[0].free()
+for i in range(12):
+    s, z, l_ = (-1) ** i, 20 + 1.6 * i, 8.6 - .42 * i
+    for j in range(3):
+        for a in (-.7, .5):
+            petale(k, "Papier", 2.6, .6, TR(s * l_ * (.5 + .25 * j), -1.05, z + 1.6 + 1.8 * j) @ FX @ Matrix.Rotation(a - s * .5, 4, "Z"), .12, 3)
+
+
+# --- proue Ouest : rives de plancher lumineuses, aussi vivantes la nuit que celles de l'Est ---------------------------
+q = Q("rives_proue_ouest", "enveloppe")
+OP = Vector((*pos(-1, 780, 60), 0))
+for i in range(13):
+    h = 80 * i + 72
+    sec = [V3(P3(-1, s_, d_, h)) - OP for s_, d_ in coupe_proue(-1, h)]
+    c_ = sum(sec, Vector()) / 5
+    li = [p.lerp(c_, .16) for p in sec]
+    q.p("Nacre", [p + V3((0, 0, 1.6)) for p in li], 1.3, 6)
+    q.p("NeonOr", li, .8, 4)
+    for a, b in zip(li, li[1:]):
+        for t in ((.25, .75) if (b - a).length > 50 else (.5,)):
+            p = a.lerp(b, t)
+            D.tour(q.k, "NeonOr", [(.001, -13), (2.6, -6), (.001, 0)], 6, Matrix.Translation(p), bouchons=False)
+bat.poser("rives_proue_ouest", *OP)
+
+# --- matières restées simples ----------------------------------------------------------------------------------------------
+for n_ in ("restaurant_coque", "plateforme"):
+    g = bat.kits[n_].groups
+    print("MATIERES", n_, list(g))
+    if "Bois" in g and "Parquet" not in g:
+        changer(n_, Bois="Parquet")
+for n_ in list(bat.kits):                                     # dorures unies : même or ciselé partout
+    k_ = bat.kits[n_]
+    if k_.fichier in ("enveloppe", "exterieur", "structure") and "Or" in k_.groups and "Cisele" not in k_.groups:
+        changer(n_, Or="Cisele")
+
+
+# --- grands reliefs muraux : vrais modelés ------------------------------------------------------------------------------
+def plaque(k, mat, x0, x1, z0, crete, y0, rel, nu=28, nv=6, deg=1.0):
+    """Relief d'un seul tenant : bas à z0, crête(x), saillie rel(x, t) vers -Y."""
+    D.grille(k, mat, lambda u, v: (x0 + (x1 - x0) * u, -y0 - rel(x0 + (x1 - x0) * u, v), z0 + (crete(x0 + (x1 - x0) * u) - z0) * v), nu, nv)
+
+
+q = refaire("fresque_cristal")
+k, r = q.k, random.Random("mont")
+cadre(q, 34, 8, 40, "Bleu")
+D.tour(k, "Cisele", [(5, 0), (4.6, .5), (3.6, .35), (.001, .9)], 32, TR(8, -.6, 38) @ FX, bouchons=False)
+for i in range(16):
+    petale(k, "Cisele", 4.6 if i % 2 else 3, .75, TR(8, -.62, 38) @ FX @ Matrix.Rotation(TAU * i / 16, 4, "Z") @ Matrix.Translation((0, 5.4, 0)), .4, 3)
+for x0, x1, xs, h, ma, y in ((-16.8, 4, -8, 20, "Pierre", .6), (-2, 16.8, 9, 14, "Pierre", 1.0), (-13, 12, -1, 15, "Sombre", 1.5)):
+    cr = lambda x, x0=x0, x1=x1, xs=xs, h=h: 18 + h * max(0, 1 - abs(x - xs) / ((xs - x0) if x < xs else (x1 - xs))) ** 1.15 + .9 * math.sin(3.1 * x) * math.sin(1.7 * x)
+    rl = lambda x, v: .25 + 1.3 * (1 - v) + .5 * abs(math.sin(1.5 * x + 3 * v)) * (1 - .5 * v)
+    plaque(k, ma, x0, x1, 17, cr, y, rl, 20, 5)
+    D.grille(k, "Papier", lambda u, v, cr=cr, xs=xs, y=y: (xs + (u - .5) * 7, y * -1 - .1 - rl(xs + (u - .5) * 7, .7 + .3 * v), max(17.2, cr(xs + (u - .5) * 7) - (2.6 + 1.2 * abs(math.sin(6 * u * math.pi))) * (1 - v))), 12, 3)      # neige
+for x, h, inc in ((-6, 9, .5), (-4.4, 12, .28), (-2.2, 15, .08), (.4, 12, -.2), (2.4, 8.6, -.45), (-.8, 8, .1), (4.2, 6, -.7)):
+    cristal(k, "Turquoise", h, 1.35, TR(x, -3.1, 20) @ FX @ Matrix.Rotation(inc, 4, "Z"), 1.1)
+cristal(k, "NeonT", 10, .7, TR(-1.6, -3.9, 20) @ FX, .8)
+for j, (z, a, y) in enumerate(((21.5, 1.6, 2.4), (17.4, 1.9, 3.0), (13.4, 2.0, 3.6))):       # houle à crêtes d'écume enroulées
+    cr = lambda x, z=z, a=a, j=j: z + a * abs(math.sin(.42 * x + 1.3 * j)) ** .7 + .4 * math.sin(1.9 * x)
+    plaque(k, "Azur", -17, 17, 8, cr, y - 1.6, lambda x, v, j=j: 1.1 + .35 * math.sin(9 * v + .8 * x + j) + .6 * v ** 3, 24, 5)
+    D.tube(k, "Papier", [(x, -y - .35, cr(x) + .05) for x in (-17 + 34 * i / 28 for i in range(29))], .3, 4)
+    for i in range(5):
+        x = -14 + 6.6 * i + 1.6 * j
+        if abs(x) < 15.6:
+            D.spirale(k, "Papier", (x, -y - .7, cr(x) + .1), 1.25, 1.3, .24, None, 1 if i % 2 else -1, 0, 8)
+
+q = refaire("fresque_dragon")
+k, r = q.k, random.Random("drag")
+cadre(q, 34, 8, 40, "Rouge")
+plaque(k, "Or", -17, 17, 8, lambda x: 12 + 1.6 * math.sin(.4 * x) + .6 * math.sin(1.7 * x), .4, lambda x, v: 2.4 - 1.5 * v + .4 * abs(math.sin(1.9 * x + 4 * v)), 30, 5)
+corps = lambda v: (-14 + 21 * v + 1.5 * math.sin(9 * v), -1.9, 17 + 6.5 * math.sin(7.6 * v + .4) + 15 * v)
+surface(k, "Ecaille", corps, lambda v: (max(.15 + 2.5 * math.sin(math.pi * min(1, v * .92 + .04)) ** 1.2, 1.3 * (v > .7)) * .8, max(.15 + 2.5 * math.sin(math.pi * min(1, v * .92 + .04)) ** 1.2, 1.3 * (v > .7))), 10, 26)
+for i in range(16):                                    # crête dorsale
+    v = .06 + .055 * i
+    p, d = V3(corps(v)), (V3(corps(v + .02)) - V3(corps(v - .02))).normalized()
+    n = V3((-d.z, 0, d.x))
+    h = .15 + 2.5 * math.sin(math.pi * (v * .92 + .04)) ** 1.2
+    D.tour(k, "Cisele", [(.38, -.3), (.2, .8), (.001, 1.7)], 5, vers(p + n * h * .92, p + n * (h + 2)), bouchons=False)
+p = V3(corps(1))
+crane2(k, .68, Matrix.Translation(p + V3((.5, -.6, .3))) @ Matrix.Rotation(math.radians(68), 4, "Z") @ Matrix.Rotation(.2, 4, "X"), True, .55)
+for s, bx, bz, y in ((1, 2.6, 25.5, .9), (-1, -2.4, 24.5, 1.3)):              # ailes : doigts et membranes tendues
+    base, doigts = V3((bx, -y, bz)), []
+    for i in range(5):
+        a = math.radians(62 + 25 * i) if s < 0 else math.radians(20 + 16 * i)
+        L = (17, 17.5, 16, 13.5, 10)[i] * (1 if s < 0 else .62)
+        e = V3((max(-16.4, min(16.4, bx + L * math.cos(a))), -y - .7, min(47.4, bz + L * math.sin(a))))
+        doigts.append(e)
+        D.tube(k, "Cisele", [base, base.lerp(e, .5) + V3((0, -.5, .9)), e], lambda t: .42 - .3 * t, 6)
+    for e0, e1 in zip(doigts, doigts[1:]):
+        D.grille(k, "CuirR", lambda u, v: tuple(base.lerp(e0.lerp(e1, u), v * (1 - .22 * math.sin(math.pi * u))) + V3((0, .5 * math.sin(math.pi * u) * v, 0))), 5, 5)
+# le héros : cape, armure, lame levée, sur un rocher
+mh = TR(9.4, -2.5, 12.6, 58) @ Matrix.Scale(.42, 4)
+q.m = mh
+q.fin = False
+figure(q, "glaive", "Papier", "Cisele")
+q.fin = True
+q.tr()
+for x, z, t in ((-12, 43, 2.6), (13.4, 44, 1.8), (-14, 33, 1.2), (14.6, 34, 1.3)):
+    etoile_or(k, "Cisele", t, TR(x, -.6, z) @ FX, .4)
+
+q = refaire("fresque_cite")
+k, r = q.k, random.Random("cite")
+cadre(q, 34, 8, 40, "Azur")
+D.tour(k, "Papier", [(4.8, 0), (4.5, .7), (3, 1.2), (.001, 1.4)], 32, TR(-9, -.6, 39.5) @ FX, lambda a, t, z: 1 + .02 * math.sin(7 * a), bouchons=False)
+D.moulure(k, "Cisele", [(.25, 0), (.2, .4), (-.2, .4), (-.25, 0)], [(6 * math.cos(TAU * i / 36), 6 * math.sin(TAU * i / 36), 0) for i in range(36)], True, TR(-9, -.6, 39.5) @ FX)
+for i in range(16):
+    etoile_or(k, "Cisele", r.uniform(.5, 1.2), TR(r.uniform(-1, 15.5), -.6, r.uniform(33, 46.4)) @ FX, .2, 4)
+for x, h, w in ((-14.6, 8, 1.6), (-11.8, 13, 1.5), (-8.8, 9, 1.8), (-6.2, 6, 1.4), (9.8, 8, 1.6), (12.4, 14, 1.6), (15.2, 9, 1.5)):   # tours de la cité
+    m = TR(x, -.7, 16)
+    D.tour(k, "MarbreB", [(w * 1.1, 0), (w, .8), (w * .92, h * .8), (w * 1.2, h * .88), (w * 1.2, h)], 14, m, bouchons=False)
+    D.tour(k, "Cisele", [(w * 1.4, h - .1), (w * .8, h + 1.8), (.25, h + 4), (.001, h + 5)], 14, m, bouchons=False)
+    for j in range(int(h / 3)):
+        D.boite(k, "NeonOr", tuple(m @ V3(((-.35, .3)[j % 2] * w, -w * .93, 2 + 2.6 * j))), (.4, .3, 1), 0)
+for pts, ma in (([(1, 15), (7, 15), (9.6, 27), (6.2, 46), (3.2, 30)], 1), ([(-5, 15), (0, 15), (1.2, 28), (-3, 38.5), (-6.8, 26)], 0)):    # les deux lames de la tour
+    c = (sum(x for x, _ in pts) / 5, sum(z for _, z in pts) / 5)
+    bm = k.bm("Turquoise")
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        bm.faces.new([bm.verts.new(p) for p in ((a[0], -1.2, a[1]), (b[0], -1.2, b[1]), (c[0], -3.2, c[1]))])
+        D.tube(k, "MarbreB", [(a[0], -1.2, a[1]), (b[0], -1.2, b[1])], .42, 6)
+        D.tube(k, "MarbreB", [(a[0], -1.2, a[1]), (c[0], -3.2, c[1])], .26, 5)
+    for t in (.3, .55, .8):
+        li = [V3((c[0] + (x - c[0]) * t, -3.2 + 2 * t, c[1] + (z - c[1]) * t)) for x, z in pts]
+        D.tube(k, "NeonOr" if t < .7 else "MarbreB", li + li[:1], .1, 4)
+D.tube(k, "Cisele", [(1.6 + 3.4 * math.cos(u), -2.2, 41 + 3.4 * math.sin(u)) for u in (TAU * i / 28 for i in range(29))], .34, 8)
+plaque(k, "Pierre", -16.8, 16.8, 13, lambda x: 16.6 + .5 * math.sin(1.3 * x), .4, lambda x, v: 2.6 - .8 * v + .5 * abs(math.sin(1.7 * x + 3 * v)), 34, 5)
+for j, (z, y) in enumerate(((13.6, 2.6), (11, 3.0))):
+    cr = lambda x, z=z, j=j: z + .5 * math.sin(.9 * x + 2 * j)
+    plaque(k, "Azur", -17, 17, 8, cr, y - 1.4, lambda x, v: 1.2 + .25 * math.sin(8 * v + x), 34, 4)
+    D.tube(k, "Papier", [(x, -y - .1, cr(x)) for x in (-17 + 34 * i / 34 for i in range(35))], .2, 4)
+
+# --- loggias : balustres, consoles, vraies feuilles --------------------------------------------------------------------------
+q = refaire("loggia")
+k, r = q.k, random.Random("loggia2")
+D.boite(k, "Nacre", (0, -8, -2), (40, 16, 4), .2)
+D.moulure(k, "Nacre", [(0, 0), (.5, .2), (.9, 1.0), (.6, 1.4), (1.0, 1.9), (0, 2.2)], [(-20, 0, -2.4), (-20, -16, -2.4), (20, -16, -2.4), (20, 0, -2.4)])
+D.boite(k, "Nacre", (0, -15.4, .4), (40, 1.4, .8), 0)
+D.moulure(k, "Nacre", [(-.8, 0), (.7, 0), (.9, .4), (.6, .8), (-.6, .8), (-.8, 0)], [(-20, -15.4, 3.9), (20, -15.4, 3.9)])
+for i in range(13):
+    D.tour(k, "Nacre", [(.5, .8), (.28, 1.3), (.55, 2.1), (.25, 3.2), (.5, 3.9)], 6, TR(-18 + 3 * i, -15.4), bouchons=False)
+D.boite(k, "Nacre", (0, -3.2, 1.2), (36, 4.4, 2.4), .2)
+for i in range(9):
+    D.feuilles(k, "Feuille" if i % 2 else "Feuille2", (-16 + 4 * i, -3.6, 3.6 + r.random()), 2.6, 13, 2.0, r, .8)
+for x in (-20, 20):
+    q.e("Nacre", [(x - .8, 0, -4), (x - .8, -14, -4), (x - .8, -8, -8), (x - .8, 0, -18)], (1.6, 0, 0))
+
+
 def verifier_normales():
     """Chaque coque fermée doit avoir un volume positif, sinon elle serait invisible de dehors dans Studio."""
     for nom, k in bat.kits.items():
@@ -4468,7 +6771,7 @@ def verifier_normales():
                 vus.add(f0)
                 while pile:
                     f = pile.pop()
-                    v = [w.co for w in f.verts]
+                    v = [w.co - f0.verts[0].co for w in f.verts]
                     for i in range(1, len(v) - 1):
                         vol += v[0].dot(v[i].cross(v[i + 1]))
                     for e in f.edges:
@@ -4498,6 +6801,9 @@ VUES = {
     "exterieur_profil": dict(camera=(-3900, 100, 500), cible=(0, 180, 860), focale=38, **EX),
     "exterieur_nuit": dict(camera=(1900, -3300, 150), cible=(0, 60, 880), focale=36, ambiance=0.34, soleil=0.0, lumieres=480, nuit=True),
     "nuit_pont": dict(camera=(14, -660, ILE_Z + 9), cible=(0, 0, 380), focale=17, ambiance=0.34, soleil=0.0, lumieres=480, nuit=True),
+    "detail_pont": dict(camera=(17, -640, ILE_Z + 7), cible=(-22, -560, ILE_Z + 10), focale=22, **EX),
+    "detail_facade": dict(camera=(20, -230, Z0 + 8), cible=(-40, -90, Z0 + 46), focale=20, **EX),
+    "detail_atrium": dict(camera=(27, A - 612, Z0 + 6), cible=(-7, A - 556, Z0 + 13), focale=20, lumieres=70, **SO),
     "raccord": dict(camera=(-720, 60, 1060), cible=(-440, -20, 1095), focale=32, **EX),
     "exterieur_arriere": dict(camera=(2200, 3450, 1350), cible=(0, 200, 850), focale=36, **EX),
     "dos_haut": dict(camera=(500, 1400, 1000), cible=(0, 600, 900), focale=30, **EX),
@@ -4590,22 +6896,93 @@ def rendre(noms, essai=True, prefixe=""):
         bat.rendre(f"{'essai_' if essai else prefixe}{n}.png", cam, cib, res=w, samples=(8 if "--petit" in sys.argv else 12) if essai else 24, **o)
 
 
+def redresser():
+    """Coques ouvertes (moulures, feuilles, reliefs) : retourne celles dont l'extérieur regarde la matière."""
+    from mathutils.bvhtree import BVHTree
+    total = 0
+    for nom, k in bat.kits.items():
+        vs, fs = [], []
+        for bm, _ in k.groups.values():
+            bm.verts.ensure_lookup_table()
+            bm.verts.index_update()
+            b = len(vs)
+            vs += [v.co.copy() for v in bm.verts]
+            fs += [[b + v.index for v in f.verts] for f in bm.faces]
+        if not fs:
+            continue
+        arbre = BVHTree.FromPolygons(vs, fs)
+        for mat, (bm, _) in k.groups.items():
+            vus = set()
+            for f0 in list(bm.faces):
+                if f0 in vus:
+                    continue
+                vus.add(f0)
+                ile, pile, ouverte = [f0], [f0], False
+                while pile:
+                    for e in pile.pop().edges:
+                        lf = e.link_faces
+                        if len(lf) < 2:
+                            ouverte = True
+                        for g in lf:
+                            if g not in vus:
+                                vus.add(g)
+                                ile.append(g)
+                                pile.append(g)
+                if not ouverte:                  # coque fermée : volume signé
+                    if len(ile) > 3:
+                        o_, vol = ile[0].verts[0].co, 0.0
+                        for f in ile:
+                            p = [v.co - o_ for v in f.verts]
+                            vol += sum(p[0].dot(p[i].cross(p[i + 1])) for i in range(1, len(p) - 1))
+                        if vol < -1e-5:
+                            bmesh.ops.reverse_faces(bm, faces=ile)
+                            total += 1
+                    continue
+                pas, score, n = max(1, len(ile) // 24), 0, 0
+                for f in ile[::pas]:
+                    f.normal_update()
+                    if f.normal.length < 0.5:
+                        continue
+                    c, d = f.calc_center_median(), []
+                    for s in (1, -1):
+                        h = arbre.ray_cast(c + f.normal * 0.004 * s, f.normal * s, 60)
+                        d.append(h[3] if h[0] is not None else 1e9)
+                    n += 1
+                    score += (d[1] < d[0]) - (d[0] < d[1])
+                if n and score < -0.34 * n:
+                    bmesh.ops.reverse_faces(bm, faces=ile)
+                    total += 1
+    print("REDRESSE", total, "coques ouvertes retournées")
+
+
 def lisser():
-    """Lissage des surfaces courbes, arêtes vives au-delà de 42 degrés."""
+    """Construit les meshes (lissage géré par bat.angle_lisse) après avoir listé d'un coup les pièces trop lourdes."""
     if bat._meshes is None:
+        redresser()
+        for a, k in bat.kits.items():
+            for c, (bm, _) in k.groups.items():
+                n = sum(len(f.verts) - 2 for f in bm.faces)
+                if n > commun.TRI_MAX:
+                    print("TROP", a, c, n)
         bat.construire()
-        for pieces in bat._meshes.values():
-            for _, me, _ in pieces:
-                me.shade_smooth()
-                me.set_sharp_from_angle(angle=math.radians(42))
 
 
-def planche(noms, fichier, pas):
-    """Pièces de kit alignées, pour le contrôle du modelé."""
-    bat.placements[:] = [(n, pas * (i - (len(noms) - 1) / 2), 0, 0, 0, 1) for i, n in enumerate(noms)]
-    lisser()
+def planche(noms, fichier, pas, haut=None, focale=40):
+    """Gros plan de pièces de kit alignées sur un dallage, vues à hauteur de joueur."""
+    if "+" in noms[0]:
+        noms = noms[0].split("+")
+    for a in list(bat.kits):
+        if a not in noms:
+            del bat.kits[a]
+    q = Q("fond_planche", "decor")
+    q.b("Dalle", 0, 0, -0.56, pas * len(noms) + 60, 160, 0.5)
     L = pas * len(noms)
-    bat.rendre(fichier, (0, -L * 1.15, L * 0.42), (0, 0, L * 0.13), focale=36, res=(1280, 560), samples=12, lumieres=0, ambiance=0.45, soleil=1.8)
+    bat.placements[:] = [(n, pas * (i - (len(noms) - 1) / 2), 0, 0, 0, 1) for i, n in enumerate(noms)] + [("fond_planche", 0, 0, 0, 0, 1)]
+    lisser()
+    print("PIECES", {n: (bat.triangles[n], [m[0] for m in bat._meshes[n]]) for n in noms})
+    ciel()
+    h = haut or L * 0.16
+    bat.rendre(fichier, (-L * 0.12, -L * 1.0, h * 1.5), (0, 0, h), focale=focale, res=(1200, 560), samples=10, ambiance=0.55, soleil=2.0)
 
 
 # --- ascenseurs : script serveur livré avec le plan ----------------------------------------------------
@@ -4863,7 +7240,7 @@ bat.script_studio("Ascenseurs", src_)
 opt = commun.options()
 if __name__ == "__main__" and "--piece" in sys.argv:     # --piece a,b,c pas
     i_ = sys.argv.index("--piece")
-    planche(sys.argv[i_ + 1].split(","), "essai_pieces.png", float(sys.argv[i_ + 2]))
+    planche(sys.argv[i_ + 1].split(","), "essai_pieces.png", float(sys.argv[i_ + 2]), *(float(v) for v in sys.argv[i_ + 3:]))
 elif __name__ == "__main__":
     cols = bat.toutes_collisions()
     mp = {}
@@ -4874,9 +7251,12 @@ elif __name__ == "__main__":
     if "--luau" in sys.argv:
         open("/tmp/claude-0/s/466780341681/scratchpad/tour_guilde/ascenseurs.luau", "w").write(src_)
     elif opt["rapide"]:
-        verifier_normales()
-        bat.construire()
-        print("TRIANGLES", sum(bat.triangles[a] * b for a, b in mp.items()), sorted(((bat.triangles[a] * b, a, b) for a, b in mp.items()), reverse=True)[:12])
+        redresser(); verifier_normales()
+        lisser()
+        if "--long2" in sys.argv:
+            for a in ("arcade_40", "lustre", "bibliotheque", "balcon_40", "banc", "parterre", "lampadaire", "canape", "palmier", "cloison", "mur_porte_40", "niche", "vasque", "jardiniere", "coffre"):
+                print("DET", a, [(m[0], sum(len(p.vertices) - 2 for p in m[1].polygons)) for m in bat._meshes[a]])
+        print("TRIANGLES", sum(bat.triangles[a] * b for a, b in mp.items()), sorted(((bat.triangles[a] * b, a, b) for a, b in mp.items()), reverse=True)[:120 if "--long" in sys.argv else 12])
         bat.tester_marche(marge=70)
     elif opt["rendu"]:
         lisser()
@@ -4884,7 +7264,8 @@ elif __name__ == "__main__":
             opt["rendu"] = sorted(v for v in VUES if v[0] == "n" and v[1].isdigit())
         rendre(opt["rendu"], "--wip" not in sys.argv, "wip_")
     elif opt["final"] or "--export" in sys.argv:
-        verifier_normales()
+        redresser()
+        redresser(); verifier_normales()
         lisser()
         bat.exporter()
         bat.tester_marche(marge=70)

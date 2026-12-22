@@ -1,12 +1,14 @@
 # Nouveautés à intégrer dans Roblox Studio
 
+**Commence par [`INTEGRATION.md`](INTEGRATION.md)** (marche à suivre complète) et [`ETAT.md`](ETAT.md) (ce qui est fait ou non).
+
 Ce guide s'adresse à la session Claude qui a accès à Roblox Studio. Branche : `claude/gifted-faraday-yd9n2b`.
 Rien ici n'a encore été ouvert dans Studio : tout a été contrôlé par simulation. Travaille dans une copie de la place.
 
 | Lot | État |
 |---|---|
 | `materiaux/` : 2 294 matériaux (modèles 3D et images d'inventaire) | **prêt** |
-| `batiments/` : bibliothèque, tour de la guilde, cathédrale et prison | en cours, pas encore déposé |
+| `batiments/` : bibliothèque, tour de la guilde, cathédrale et prison | **à importer**, formes secondaires encore à affiner (voir `ETAT.md`) |
 
 Ce dossier n'est pas synchronisé par Rojo : rien n'arrive dans le jeu sans les étapes ci-dessous.
 
@@ -54,4 +56,4 @@ Tant que `MaterialIcons.lua` est vide, l'interface garde ses pictogrammes : rien
 
 ## 4. Bâtiments
 
-À venir dans `batiments/`, avec leur propre guide.
+`batiments/<nom>/` contient les pièces (`kit_*.glb`) et le plan d'assemblage, `batiments/textures/` les 164 images. Marche à suivre : `INTEGRATION.md`, étapes 3, 5 et 6. Les versions de secours et les fichiers Blender sont seulement dans les zips remis au créateur.

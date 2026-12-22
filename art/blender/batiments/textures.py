@@ -21,6 +21,15 @@ TEXTURES = {
     "metal_brosse": ("Metal", 8, 0.8), "or_cisele": ("Metal", 6, 4.0), "cuir": ("Leather", 2.4, 1.6),
     "tissu_damas": ("Fabric", 8, 2.2), "tapis": ("Carpet", 6, 2.5), "papier": ("SmoothPlastic", 4, 0.6),
     "ecorce": ("Wood", 7, 8.0), "feuillage": ("LeafyGrass", 6, 6.0), "verre_souffle": ("Glass", 5, 3.0),
+    "metal_blanc": ("SmoothPlastic", 20, 1.6), "plumes": ("Fabric", 5, 5.0), "ecailles": ("Slate", 4, 6.0),
+    "fourrure": ("Fabric", 5, 5.0), "mosaique": ("Marble", 8, 3.0), "ivoire": ("Limestone", 6, 2.4), "marbre_noir": ("Marble", 14, 0.4),
+    # bibliothèque ; (p) = couleurs propres, à employer avec une pièce blanche
+    "dos_livres": ("Leather", 16, 5.0), "dos_livres_froid": ("Leather", 16, 5.0),                             # (p)
+    "verre_losanges": ("Glass", 6, 3.0), "pave": ("Cobblestone", 16, 5.0), "gazon": ("Grass", 9, 5.0),
+    "tapis_brode_rouge": ("Fabric", 12, 2.2), "tapis_brode_bleu": ("Fabric", 12, 2.2),                        # (p)
+    "fresque_nuit": ("Plaster", 22, 1.2), "fresque_rinceaux": ("Plaster", 20, 1.4),                           # (p)
+    "parquet_chevron": ("WoodPlanks", 14, 3.0),
+    "vitrail_chaud": ("Glass", 8, 3.0), "vitrail_froid": ("Glass", 8, 3.0), "vitrail_vert": ("Glass", 8, 3.0),  # (p)
 }
 
 
@@ -378,6 +387,310 @@ def verre_souffle(r):
     crasse = lisse(1.0, 2.6, bruit(r, 5, 1.4))
     v = 0.80 + 0.11 * o + 0.055 * st + 0.16 * bulle - 0.22 * crasse
     return ton(v), 0.5 + 0.10 * o + 0.05 * st + 0.18 * bulle, 0.10 + 0.25 * crasse, 0 * v
+
+
+# --- ajouts pour la Tour de la Guilde -------------------------------------------
+def metal_blanc(r):
+    """Métal laqué blanc : grands panneaux rectangulaires, joints creux, vis, reflets satinés et légères coulures."""
+    j, b = appareil(r, 4, 2, 0.0035, decale=0.5)
+    bord = lisse(0, 1, j)
+    fin, nue = bruit(r, 30, 0.6, ax=0.4, ay=6), bruit(r, 2, 2.2)
+    d1, _ = appareil(r, 4, 2, 0.02, decale=0.5)
+    cadre = np.exp(-((d1 - 0.72) / 0.07) ** 2)
+    vis = np.zeros((N, N))
+    for k in range(4):
+        dec = 0.5 * (k % 2)
+        for a in np.arange(0, 2, 0.25):
+            cx, cy = ((a + 0.125 + dec) / 2) % 1, (k + 0.09) / 4
+            for y0 in (cy, (k + 0.91) / 4):
+                q = np.hypot((U - cx + 0.5) % 1 - 0.5, V - y0) / 0.0045
+                vis = np.maximum(vis, np.sqrt(np.clip(1 - q ** 2, 0, 1)))
+    v = 0.965 + 0.012 * par_bloc(r, b) + 0.008 * nue + 0.004 * fin - 0.34 * (1 - bord) - 0.035 * cadre - 0.12 * vis
+    c = np.stack([v - 0.006, v, v + 0.006], -1)
+    return c, 0.6 * bord + 0.10 * cadre + 0.35 * vis + 0.01 * fin, 0.34 + 0.05 * nue * 0.3 + 0.3 * (1 - bord), 0.06 + 0 * v
+
+
+def tuiles_rondes(n, larg=1.0, long_=1.55):
+    """Écailles ou plumes posées en quinconce, raccordables : (distance au bord, position en long 0..1, travers -1..1, numéro)."""
+    haut, dist, lo, tr, num = np.full((N, N), -1.0), np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N), int)
+    for k in range(2 * n):
+        for i in range(n):
+            cx, cy = (i + 0.5 * (k % 2) + 0.5) / n, (k + 0.5) / (2 * n)
+            dx, dy = ((U - cx + 0.5) % 1 - 0.5) * n * 2 / larg, -((V - cy + 0.5) % 1 - 0.5) * n * 2 / long_
+            e = 1 - np.hypot(dx, dy)
+            t = (dy + 1) / 2                      # 0 = pointe libre (bas), 1 = racine
+            h = np.where(e > 0, 1.2 - t, -1.0)
+            p = h > haut
+            haut, dist, lo, tr = np.where(p, h, haut), np.where(p, e, dist), np.where(p, t, lo), np.where(p, dx, tr)
+            num = np.where(p, k * n + i, num)
+    return dist, lo, tr, num
+
+
+def plumes(r):
+    e, t, x, num = tuiles_rondes(7, 1.25, 2.6)
+    barbes = 0.5 + 0.5 * np.sin((t * 34 + np.abs(x) * 9) * 2 * np.pi / 2)
+    rachis = np.exp(-(x / 0.07) ** 2)
+    bord = lisse(0, 0.16, e)
+    te = par_bloc(r, num)
+    v = 0.70 + 0.20 * bord + 0.06 * te + 0.06 * (barbes - 0.5) + 0.12 * rachis - 0.30 * lisse(0.35, 0.9, t)
+    return np.stack([v + 0.01 * te, v, v - 0.015], -1), 0.5 * (1.2 - t) + 0.16 * bord + 0.06 * barbes + 0.12 * rachis, 0.8 + 0 * v, 0 * v
+
+
+def ecailles(r):
+    e, t, x, num = tuiles_rondes(8, 1.12, 1.75)
+    bord, te = lisse(0, 0.22, e), par_bloc(r, num)
+    arete = np.exp(-(x / 0.12) ** 2) * (1 - t)
+    v = 0.60 + 0.26 * bord + 0.08 * te + 0.14 * arete - 0.26 * lisse(0.4, 0.9, t) + 0.02 * bruit(r, 20, 1.0)
+    return np.stack([v, v, v - 0.02 * te], -1), 0.55 * (1.2 - t) + 0.25 * bord + 0.18 * arete, 0.42 + 0.25 * (1 - bord), 0.0 * v
+
+
+def fourrure(r):
+    pli = 0.02 * bruit(r, 3, 2.2)
+    poil = tordre(bruit(r, 24, 0.7, ax=1.0, ay=5.5), pli, 0 * pli)
+    meche = tordre(bruit(r, 7, 1.2, ax=1.0, ay=3.2), pli, 0 * pli)
+    v = 0.80 + 0.045 * poil + 0.05 * meche + 0.04 * bruit(r, 2)
+    return np.stack([v + 0.02, v, v - 0.03], -1), 0.5 + 0.13 * poil + 0.16 * meche, 0.93 + 0 * v, 0 * v
+
+
+def mosaique(r):
+    """Tesselles de bassin : semis carré irrégulier et vagues claires."""
+    n = 32
+    j, b = appareil(r, n, n, 0.0045, decale=0)
+    bord, te = lisse(0, 1, j), par_bloc(r, b)
+    cx, cy = (np.floor(U * n) + 0.5) / n, (np.floor(V * n) + 0.5) / n
+    vague = np.zeros((N, N))
+    for k in range(2):
+        y = (cy - 0.25 - 0.5 * k - 0.07 * np.sin(2 * np.pi * cx * 2 + k * np.pi) + 0.5) % 1 - 0.5
+        vague = np.maximum(vague, (np.abs(y) < 0.034) * 1.0)
+    v = (0.70 + 0.13 * te + 0.24 * vague) * (0.72 + 0.28 * bord)
+    return np.stack([v + 0.03 * vague, v, v - 0.01 * te], -1), 0.6 * bord + 0.05 * te, 0.22 + 0.5 * (1 - bord), 0 * v
+
+
+def ivoire(r):
+    grain, long_ = bruit(r, 20, 1.0), bruit(r, 6, 1.3, ax=0.5, ay=3.5)
+    pores, crev = lisse(1.3, 2.3, bruit(r, 30, 0.7)), 1 - lisse(0, 0.09, np.abs(bruit(r, 3, 1.7, ax=0.6, ay=3)))
+    v = 0.88 + 0.05 * long_ + 0.02 * grain - 0.2 * pores - 0.22 * crev
+    return np.stack([v + 0.02, v, v - 0.05 - 0.05 * crev], -1), 0.5 + 0.06 * long_ - 0.2 * pores - 0.25 * crev, 0.7 + 0 * v, 0 * v
+
+
+def marbre_noir(r):
+    fines, larges = veines(r)
+    v = 0.40 + 0.03 * bruit(r, 2, 2.0) + 0.5 * fines * lisse(-0.8, 1.2, bruit(r, 2, 2.4)) + 0.10 * larges
+    return np.stack([v + 0.02 * fines, v, v], -1), 0.5 - 0.06 * fines, 0.14 + 0.1 * fines, 0 * v
+
+
+# --- ajouts de la bibliothèque ---------------------------------------------------
+def _dos(r, cuirs):
+    """Rangée de reliures vues de dos : colonnes de largeur variable, nerfs, filets et pièces de titre dorés."""
+    n = 17
+    bords = np.cumsum(r.uniform(0.6, 1.35, n))
+    bords = bords / bords[-1]
+    i = np.searchsorted(bords, U[0], side="right") % n
+    g = np.where(i > 0, bords[i - 1], 0)
+    u = (U[0] - g) / (bords[i] - g)
+    bombe = np.sqrt(np.clip(1 - (2 * u - 1) ** 2, 0, 1))
+    c, h, m = np.zeros((N, N, 3)), np.zeros((N, N)), np.zeros((N, N))
+    grain, use = bruit(r, 40, 0.8), bruit(r, 6, 1.4)
+    ordre = r.permutation(np.resize(np.arange(len(cuirs)), n))
+    for k in range(n):
+        co = i == k
+        q = r.integers(4, 7)                                   # nerfs par carreau
+        v = (V * q + r.uniform(0, 1)) % 1
+        nerf = np.exp(-((v - 0.5) / 0.045) ** 2)
+        filet = np.exp(-((np.abs(v - 0.5) - 0.11) / 0.012) ** 2)
+        fleuron = 1 - lisse(0.55, 0.8, np.abs((u[None] - 0.5) * 3.2) + np.abs(((v + 0.5) % 1 - 0.5) * 6)) if k % 2 else np.zeros((N, N))
+        titre = lignes = np.zeros((N, N))
+        if k % 3 == 0:                                         # pièce de titre d'une autre couleur
+            w = (V * 3 + r.uniform(0, 1)) % 1
+            titre = (w < 0.26) * (np.abs(u - 0.5) < 0.42)
+            lignes = titre * (np.abs(((w / 0.26) * 4) % 1 - 0.5) < 0.16) * (np.abs(u - 0.5) < 0.30) * (w > 0.05) * (w < 0.21)
+        base = np.array(cuirs[ordre[k]]) * r.uniform(0.85, 1.15)
+        t = titre[..., None] * 1.0
+        cc = base * (1 - t) + np.array(cuirs[(ordre[k] + 2) % len(cuirs)]) * 0.7 * t
+        cc = cc * (0.30 + 0.70 * bombe[None, :, None] ** 0.8) * (1 + 0.10 * nerf + 0.05 * grain + 0.10 * use)[..., None]
+        dore = np.clip(np.maximum(np.maximum(filet, fleuron * 0.9), lignes) * (bombe[None] > 0.25), 0, 1)
+        cc = cc * (1 - dore[..., None]) + dore[..., None] * np.array([0.80, 0.58, 0.24]) * (0.55 + 0.45 * bombe[None, :, None])
+        c = np.where(co[None, :, None], cc, c)
+        h, m = np.where(co, bombe * 0.8 + 0.12 * nerf * bombe + 0.02 * grain, h), np.where(co, dore * 0.8, m)
+    return c, h, 0.55 - 0.2 * m + 0.03 * grain, m
+
+
+def dos_livres(r):
+    return _dos(r, [(0.42, 0.11, 0.10), (0.36, 0.21, 0.12), (0.62, 0.43, 0.21), (0.14, 0.27, 0.17), (0.50, 0.17, 0.12), (0.27, 0.15, 0.10), (0.70, 0.58, 0.38)])
+
+
+def dos_livres_froid(r):
+    return _dos(r, [(0.12, 0.19, 0.36), (0.27, 0.16, 0.33), (0.11, 0.28, 0.25), (0.58, 0.42, 0.22), (0.17, 0.27, 0.43), (0.33, 0.19, 0.12), (0.15, 0.14, 0.18)])
+
+
+def verre_losanges(r):
+    """Vitrerie losangée : plombs, verres nuancés, rosette peinte un losange sur deux."""
+    a, b = (U * 4 + V * 3) % 1, (U * 4 - V * 3) % 1
+    na, nb = np.floor(U * 4 + V * 3).astype(int), np.floor(U * 4 - V * 3).astype(int)
+    d = np.minimum(np.minimum(a, 1 - a), np.minimum(b, 1 - b))
+    plomb = 1 - lisse(0.035, 0.05, d)
+    t = r.uniform(-1, 1, (8, 8))[(na + nb) % 8, (na - nb) % 6]          # (na+nb, na-nb) = colonnes et rangs : raccordable
+    ra, an = np.hypot(a - 0.5, b - 0.5), np.arctan2(b - 0.5, a - 0.5)
+    ros = ((na + nb) % 2 == 0) * (np.exp(-((ra - 0.17 - 0.06 * np.cos(4 * an)) / 0.018) ** 2) + np.exp(-(ra / 0.05) ** 2))
+    borde = np.exp(-((d - 0.10) / 0.012) ** 2) * 0.45
+    o = bruit(r, 3, 1.8)
+    v = (0.84 + 0.13 * t + 0.06 * o) * (1 - 0.55 * np.clip(ros + borde, 0, 1)) * (1 - 0.86 * plomb)
+    return np.stack([v + 0.03 * t, v, v - 0.03 * t], -1), 0.4 + 0.45 * np.sqrt(plomb) + 0.06 * o * (1 - plomb), 0.12 + 0.4 * plomb, 0.5 * plomb
+
+
+def pave(r):
+    """Opus de pierres irrégulières, joints de sable et de mousse."""
+    _, e, k = cellules(r, 7, 0.75)
+    bord = lisse(0.03, 0.16, e + 0.02 * bruit(r, 14, 1.3))
+    t, gros, fin = par_bloc(r, k), bruit(r, 4), bruit(r, 26, 1.0)
+    trous = lisse(1.6, 2.5, bruit(r, 18, 0.9))
+    v = (0.80 + 0.12 * t + 0.04 * gros + 0.025 * fin - 0.12 * trous) * (0.42 + 0.58 * bord)
+    ch = 0.012 * par_bloc(r, k) + 0.02
+    c = np.stack([v + ch, v, v - ch - 0.01], -1)
+    mousse = ((1 - bord) * lisse(-0.4, 1.0, bruit(r, 3, 1.6)))[..., None]
+    c = c * (1 - 0.35 * mousse) + mousse * np.array([0.05, 0.09, 0.03])
+    return c, bord * (0.7 + 0.06 * t) + 0.05 * gros + 0.02 * fin - 0.12 * trous, 0.85 + 0.02 * fin, 0 * v
+
+
+def gazon(r):
+    """Herbe rase : touffes de brins courts, zones plus sèches."""
+    plis = 0.03 * bruit(r, 3, 2.0)
+    brin = np.zeros((N, N))
+    for ax, ay in ((1.6, 0.45), (1.2, 0.35)):
+        z = tordre(np.abs(bruit(r, 12, 0.9, ax=ax, ay=ay)), plis, 0 * plis)
+        brin = np.maximum(brin, 1 - lisse(0.0, 0.55, z))
+    touffe, sec = bruit(r, 5, 1.6), lisse(0.6, 2.2, bruit(r, 5, 1.5))[..., None]
+    v = (0.50 + 0.42 * brin + 0.05 * touffe)[..., None]
+    c = v * (np.array([0.88, 1.0, 0.74]) * (1 - 0.6 * sec) + np.array([1.12, 1.0, 0.70]) * 0.6 * sec)
+    return c, 0.8 * brin + 0.10 * touffe, 0.9 + 0 * brin, 0 * brin
+
+
+def _brode(r, fond, champ):
+    """Tapis noué : fond sombre, rosaces ivoire et or cernées, losanges de couleur contraire."""
+    pas = 128
+    uu, vv = np.floor(U * pas) / pas, np.floor(V * pas) / pas
+    g = rinceau()[(vv * N).astype(int) % N, (uu * N).astype(int) % N]
+    med = (np.abs((uu * 2 + 0.5) % 1 - 0.5) + np.abs((vv * 2 + 0.5) % 1 - 0.5)) < 0.27
+    c = np.where(med[..., None], np.array(champ), np.array(fond))
+    c = np.where(((g > 0.10) & (g <= 0.42))[..., None], np.array(fond) * 0.45, c)
+    c = np.where(((g > 0.42) & (g <= 0.68))[..., None], np.array([0.66, 0.47, 0.22]), c)
+    c = np.where((g > 0.68)[..., None], np.array([0.80, 0.70, 0.52]), c)
+    noeud = 0.5 + 0.5 * np.sin(U * pas * 2 * np.pi) * np.sin(V * pas * 2 * np.pi)
+    v = 0.86 + 0.16 * (noeud - 0.5) + 0.05 * bruit(r, 3) + 0.04 * bruit(r, 40, 0.5, ax=3, ay=0.4)
+    return c * v[..., None], 0.55 * noeud + 0.35 * lisse(0.1, 0.5, g), 0.95 + 0 * v, 0 * v
+
+
+def tapis_brode_rouge(r):
+    return _brode(r, (0.40, 0.055, 0.07), (0.09, 0.13, 0.30))
+
+
+def tapis_brode_bleu(r):
+    return _brode(r, (0.085, 0.13, 0.29), (0.38, 0.06, 0.08))
+
+
+def fresque_nuit(r):
+    """Voûte céleste peinte : lapis nuancé, étoiles d'or à huit branches et poussière dorée."""
+    nu, fin = bruit(r, 2, 2.0), bruit(r, 18, 1.1)
+    c = rampe(0.5 + 0.22 * nu, (0.035, 0.05, 0.13), (0.07, 0.11, 0.26), (0.13, 0.19, 0.36)) * (1 + 0.05 * fin)[..., None]
+    m, places = np.zeros((N, N)), []
+    while len(places) < 46:
+        p = (r.uniform(0, 1), r.uniform(0, 1), r.choice([0.034, 0.022, 0.014, 0.010], p=[0.12, 0.23, 0.3, 0.35]))
+        if all(np.hypot((p[0] - q[0] + 0.5) % 1 - 0.5, (p[1] - q[1] + 0.5) % 1 - 0.5) > (p[2] + q[2]) * 1.25 for q in places):
+            places.append(p)
+    for cx, cy, t in places:
+        dx, dy = (U - cx + 0.5) % 1 - 0.5, (V - cy + 0.5) % 1 - 0.5
+        f = np.abs(((np.arctan2(dy, dx) / (np.pi / 4)) % 1) - 0.5) * 2
+        m = np.maximum(m, 1 - lisse(0.85, 1.05, np.hypot(dx, dy) / (t * (0.34 + 0.66 * f ** 3))))
+    m = np.maximum(m, lisse(3.0, 3.6, bruit(r, 60, 0.3)) * 0.8)
+    d = m * (0.72 + 0.28 * lisse(-1.2, 1.4, bruit(r, 9, 1.2)))
+    c = c * (1 - d[..., None]) + d[..., None] * np.array([0.84, 0.62, 0.27])
+    return c, 0.4 + 0.25 * m + 0.03 * fin, 0.85 - 0.5 * d, 0.85 * d
+
+
+def fresque_rinceaux(r):
+    """Enduit peint de rinceaux verts, rouges et or sur ivoire, patine légère."""
+    g = rinceau()
+    base, h, ru, m = platre(r)
+    ra = np.minimum(np.hypot((U * 2) % 1 - 0.5, (V * 2) % 1 - 0.5), np.hypot((U * 2 + 0.5) % 1 - 0.5, (V * 2 + 0.5) % 1 - 0.5))[..., None]
+    c = base * np.array([0.90, 0.82, 0.66])
+    t = lisse(0.08, 0.2, g)[..., None]
+    coul = np.where(ra < 0.10, np.array([0.76, 0.55, 0.24]), np.where(ra < 0.25, np.array([0.56, 0.20, 0.15]), np.array([0.22, 0.36, 0.28])))
+    coul = np.where((ra > 0.25) & (ra < 0.34), np.array([0.24, 0.32, 0.47]), coul)
+    k = 0.85 * t * lisse(-2.2, 0.6, bruit(r, 7, 1.3))[..., None]
+    return c * (1 - k) + k * coul * (0.80 + 0.35 * g[..., None]), h + 0.10 * g, ru - 0.1 * t[..., 0], m
+
+
+def parquet_chevron(r):
+    """Point de Hongrie : lames inclinées, symétriques d'une travée à l'autre."""
+    ce, fi, po, _ = fil_bois(r, 4)
+    n = 4
+    col, fu = (U * n).astype(int) % n, U * n % 1
+    inc = np.where(col % 2 == 0, fu, 1 - fu) / n * 0.8
+    v = (V + inc) * 10
+    b = col * 10 + np.floor(v).astype(int) % 10
+    bord = lisse(0, 0.0045, np.minimum(np.minimum(v % 1, 1 - v % 1) / 10, np.minimum(fu, 1 - fu) / n))
+    t = par_bloc(r, b)
+    ce, fi, po = (tordre(np.rot90(q), 0.5 * t, inc) for q in (ce, fi, po))
+    k = (0.86 + 0.13 * t - 0.15 * ce + 0.03 * fi - 0.12 * po) * (0.45 + 0.55 * bord)
+    return np.stack([k + 0.03, k - 0.01, k - 0.08], -1), bord * (0.6 + 0.08 * t) - 0.07 * ce + 0.04 * fi - 0.1 * po, 0.48 + 0.1 * ce + 0.2 * (1 - bord), 0 * k
+
+
+def _verriere(r, a, b, c, d, e):
+    """Vitrail peint : médaillons à huit pétales, quatre-feuilles aux angles, fond en losanges, plombs et grisaille.
+    a, b = pétales ; c = coeurs et perlage ; d = fond ; e = angles."""
+    x, y = U - 0.5, V - 0.5
+    ra, an = np.hypot(x, y), np.arctan2(y, x)
+    sect = np.floor((an / (2 * np.pi) + 1 / 16) * 8).astype(int) % 8
+    p16 = np.floor((an / (2 * np.pi)) * 24).astype(int) % 24
+    los = np.floor((x + y) * 8).astype(int) % 8 * 8 + np.floor((x - y) * 8).astype(int) % 8
+    ident, coul = 300 + los, np.where((los // 8 + los % 8) % 2, 3, 5)
+    cx, cy = (U + 0.5) % 1 - 0.5, (V + 0.5) % 1 - 0.5
+    rc, ac = np.hypot(cx, cy), np.arctan2(cy, cx)
+    lobe = rc < 0.15 + 0.055 * np.abs(np.cos(2 * ac))
+    q4 = np.floor((ac / (2 * np.pi) + 1 / 8) * 4).astype(int) % 4
+    ident, coul = np.where(lobe, 100 + q4, ident), np.where(lobe, 4, coul)
+    ident, coul = np.where(rc < 0.07, 110, ident), np.where(rc < 0.07, 2, coul)
+    anneau = ra < 0.425
+    ident, coul = np.where(anneau, 200 + p16, ident), np.where(anneau, np.where(p16 % 2, 2, 1), coul)
+    dans = ra < 0.365
+    ident, coul = np.where(dans, 20 + sect, ident), np.where(dans, 5, coul)
+    pet = dans & (ra < 0.12 + 0.225 * np.abs(np.cos(4 * an)) ** 0.55)
+    ident, coul = np.where(pet, 40 + sect, ident), np.where(pet, np.where(sect % 2, 0, 1), coul)
+    coeur = ra < 0.115
+    ident, coul = np.where(coeur, 60, ident), np.where(coeur, 2, coul)
+    bord = np.zeros((N, N), bool)
+    for ax in (0, 1):
+        bord |= ident != np.roll(ident, 1, ax)
+    ep = np.zeros((N, N))
+    for dx in range(-6, 7):
+        for dy in range(-6, 7):
+            q = np.hypot(dx, dy)
+            if q <= 6.5:
+                ep = np.maximum(ep, np.roll(bord, (dx, dy), (0, 1)) * np.sqrt(1 - (q / 7) ** 2))
+    plomb = lisse(0.15, 0.45, ep)
+    pal = np.array([a, b, c, d, e, tuple(v * 0.55 for v in d)])
+    ton = 1 + 0.20 * r.uniform(-1, 1, 400)[ident]
+    nu, bul = bruit(r, 3, 1.8), bruit(r, 24, 1.0)
+    f = pal[coul] * (ton * (1 + 0.13 * nu + 0.04 * bul))[..., None]
+    trait = np.exp(-((ra - 0.075) / 0.005) ** 2) + np.exp(-((rc - 0.115) / 0.005) ** 2)                     # grisaille peinte
+    trait += pet * (np.exp(-(((an * 4 / np.pi + 0.5) % 1 - 0.5) / 0.035) ** 2) + np.exp(-((ra - 0.255 - 0.03 * np.cos(8 * an)) / 0.005) ** 2))
+    etoile = np.abs(np.cos(4 * an)) ** 2 * 0.055
+    f = np.where((ra < etoile + 0.008)[..., None], np.array([0.98, 0.92, 0.72]), f)
+    f = f * (1 - 0.6 * np.clip(trait, 0, 1))[..., None]
+    f = f * (1 - plomb)[..., None] + plomb[..., None] * np.array([0.10, 0.095, 0.10]) * (0.7 + 0.8 * ep[..., None])
+    return f, 0.35 + 0.5 * ep + 0.05 * nu * (1 - plomb), 0.15 + 0.4 * plomb, 0.5 * plomb
+
+
+def vitrail_chaud(r):
+    return _verriere(r, (0.66, 0.12, 0.10), (0.80, 0.36, 0.12), (0.92, 0.68, 0.26), (0.44, 0.09, 0.12), (0.16, 0.36, 0.28))
+
+
+def vitrail_froid(r):
+    return _verriere(r, (0.62, 0.13, 0.14), (0.20, 0.40, 0.70), (0.92, 0.70, 0.30), (0.11, 0.20, 0.46), (0.42, 0.24, 0.50))
+
+
+def vitrail_vert(r):
+    return _verriere(r, (0.80, 0.44, 0.14), (0.24, 0.52, 0.34), (0.94, 0.78, 0.38), (0.11, 0.30, 0.24), (0.20, 0.36, 0.56))
 
 
 def produire(nom, dossier):

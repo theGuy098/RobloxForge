@@ -1,6 +1,6 @@
 # Reconstruire les bâtiments géants dans Roblox Studio
 
-Trois bâtiments : `bibliotheque`, `tour_guilde`, `cathedrale`. La méthode est la même pour les trois. Pour chacun, tout se trouve dans `art/export/batiments/<nom>/`.
+Trois bâtiments : `bibliotheque`, `tour_guilde`, `cathedrale`. La méthode est la même pour les trois. Pour chacun, tout se trouve dans `nouveautés à intégrer/batiments/<nom>/` (ou `art/export/batiments/<nom>/` après une fabrication).
 
 **À savoir avant de commencer** : la pose a été vérifiée hors de Studio (positions, orientation, échelle), mais jamais dans Studio lui-même. Commence par un seul secteur, dans une copie de ta place.
 
@@ -93,9 +93,9 @@ La deuxième commande exige `lune` (voir `rokit.toml`). Elle compare chaque piè
 ## Textures (à faire avant d'assembler les bâtiments)
 Sans cette étape les bâtiments s'assemblent quand même, avec les matières simples de Roblox.
 
-1. Envoyer les images : `python3 tools/assets/upload.py batiments` (84 images ; `ROBLOX_API_KEY` et `ROBLOX_CREATOR_ID` définies par le créateur dans l'environnement, jamais dans un fichier). Les identifiants vont dans `nouveautés à intégrer/batiments/textures/asset_ids.json`.
+1. Envoyer les images : `python3 tools/assets/upload.py batiments` (164 images ; `ROBLOX_API_KEY` et `ROBLOX_CREATOR_ID` définies par le créateur dans l'environnement, jamais dans un fichier). Les identifiants vont dans `nouveautés à intégrer/batiments/textures/asset_ids.json`.
 2. Écrire l'installateur : `python3 tools/batiments/gen_outils_textures.py "nouveautés à intégrer/batiments/textures/asset_ids.json" textures_batiments.rbxmx`.
 3. L'insérer dans ServerStorage, puis dans la barre de commande : `require(game.ServerStorage.TexturesBatiments.Installer).installer()`.
-4. Vérifier dans le Material Manager que les 21 matières `RF_...` ont leurs quatre cartes, puis poser une pièce d'essai avant le bâtiment entier.
+4. Vérifier dans le Material Manager que les 41 matières `RF_...` ont leurs quatre cartes, puis poser une pièce d'essai avant le bâtiment entier.
 
 À contrôler en premier dans Studio (simulé hors Studio seulement) : rendu de la variante sur `Glass`, et taille des carreaux sur les MeshParts.

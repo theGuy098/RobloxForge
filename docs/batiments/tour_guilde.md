@@ -13,7 +13,14 @@ Importer et poser le bâtiment : voir [`RECONSTRUCTION.md`](RECONSTRUCTION.md).
 
 | Kits | Meshes uniques | MeshParts posés | Triangles posés | Collisions | Lumières |
 |---|---|---|---|---|---|
-| 156 | 665 | 23 852 | 4 478 546 | 5 046 | 492 |
+| 217 | 839 | 28 057 | 17 969 604 | 5 046 | 561 |
+
+## Phase 2 : détail et textures
+
+- Repris en détail : pont, balustrades, parvis, portail, façades vitrées, poutres blanches (colliers et rotules), arcades, balcons, sols et plafonds à caissons, escalier, colonnes, lustres, bannières brodées, arbres, jardinières, fontaines, statues et bustes à visage sculpté, bibliothèques, sièges, canapés, lits, coffres, vitrines, bureaux, armoires, armures, trophées, monstre, griffons, aquariums, bassin et cascade, trois grandes fresques en relief, loggias plantées.
+- Trois variantes de jardinière, vase, buste et fauteuil, deux d'arbre, massif et lit, réparties au hasard de façon reproductible.
+- Chambres et suites (niveaux 8 et 9) éclairées par 46 grappes de lanternes. Proue Ouest bordée de rives lumineuses à chaque étage.
+- Gros plans : `art/preview/batiments/tour_guilde/detail_*.png`.
 
 ## Secteurs
 
@@ -21,10 +28,10 @@ Vue de dessus, façade en bas. Limites entre secteurs : X = 0 et Y = 0.
 
 | Secteur | MeshParts | Contenu |
 |---|---|---|
-| A1 | 1 409 | avant gauche : proue et pointe Ouest, bout des ailes Ouest, moitié du portail et des jardins |
-| A2 | 10 294 | arrière gauche : presque toutes les salles Ouest, moitié du noyau, de l'atrium et du restaurant |
-| B1 | 1 157 | avant droit : proue et pointe Est, terrasse d'envol, bout des ailes Est |
-| B2 | 10 992 | arrière droit : presque toutes les salles Est, autre moitié du noyau, de l'atrium et du restaurant |
+| A1 | 1 679 | avant gauche : proue et pointe Ouest, bout des ailes Ouest, moitié du portail et des jardins |
+| A2 | 12 232 | arrière gauche : presque toutes les salles Ouest, moitié du noyau, de l'atrium et du restaurant |
+| B1 | 1 326 | avant droit : proue et pointe Est, terrasse d'envol, bout des ailes Est |
+| B2 | 12 820 | arrière droit : presque toutes les salles Est, autre moitié du noyau, de l'atrium et du restaurant |
 
 Pose toujours **les quatre secteurs** : l'atrium, l'escalier et les façades passent d'un secteur à l'autre. Un seul secteur suffit pour un essai.
 
@@ -114,7 +121,8 @@ Valeurs de départ, non essayées dans Studio.
 ## Limites connues
 
 - Rien n'a été essayé dans Roblox Studio : ni l'import, ni l'éclairage, ni les ascenseurs. Les performances ne sont pas mesurées.
-- Les contrôles faits hors de Studio : 175 points de passage sur 175 atteints à pied par simulation, et pose simulée des 23 852 pièces sans erreur.
+- Les contrôles faits hors de Studio : 175 points de passage sur 175 atteints à pied par simulation, et pose simulée des 28 057 pièces sans erreur.
 - Les loggias de façade, la terrasse haute plantée et les pointes sont décoratives : on n'y accède pas.
-- Les pièces sont en couleurs unies, sans textures. C'est l'objet de la phase 2.
-- Deux minuscules volumes ont leurs faces à l'envers au sommet de la pointe Est. Ce n'est pas visible en jeu.
+- Textures : chaque matière appelle une `MaterialVariant` nommée `RF_<texture>`, à créer avant la pose (voir `RECONSTRUCTION.md`). Le verre, les lumières et les feuilles restent volontairement sans texture.
+- 18 millions de triangles posés pour tout le bâtiment : le streaming est indispensable. À mesurer dans Studio.
+- Pièces encore simples, seulement texturées et biseautées : arène et gradins, forge, bar, piano, dirigeable, plateforme d'envol.

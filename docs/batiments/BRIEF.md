@@ -78,7 +78,7 @@ Attendu : **sur chaque centimètre, le niveau de détail des icônes de matéria
 - **Preuve.** Chaque pièce de kit est rendue en gros plan et comparée à une planche d'icônes ; en dessous du niveau, elle est refaite.
 
 ### 9 bis. Outils de la phase 2 (feu vert du créateur donné le 22 décembre)
-- `textures.py` : 21 matières raccordables (couleur, relief, rugosité, métal). `bat.materiau(..., texture="pierre_taille")` les affiche au rendu et les transmet à Studio (`MaterialVariant` nommée `RF_<texture>`). Pas d'UV à faire. Dossier lu au rendu : variable `RF_TEXTURES`.
+- `textures.py` : 41 matières raccordables (couleur, relief, rugosité, métal). `bat.materiau(..., texture="pierre_taille")` les affiche au rendu et les transmet à Studio (`MaterialVariant` nommée `RF_<texture>`). Pas d'UV à faire. Dossier lu au rendu : variable `RF_TEXTURES`.
 - `details.py` : moulures à onglets, corniches, cannelures, volutes, feuilles d'acanthe, livres reliés, jets d'eau fins, vraies feuilles, boîtes biseautées. `bat.angle_lisse = 38` pour des arêtes nettes et des courbes lisses.
 - `temoin.py` : niveau de référence (pilier, rayonnage, lampadaire, banc, vase, fontaine, vitrail).
 - **MeshParts** : une pièce compte autant de MeshParts que de matières. Pièce posée plus de 50 fois : 4 matières au plus. Pièce maîtresse : 14 au plus. Le plafond de 32 000 reste valable.

@@ -17,7 +17,7 @@ Tu es la session qui a accès au dépôt et à Roblox Studio. Suis les étapes *
 ## Étape 0 : récupérer les fichiers
 Deux possibilités, au choix :
 - **Par les zips** : extrais chaque zip intérieur **à la racine du dépôt**, en acceptant la fusion des dossiers. Les chemins sont déjà les bons. Commence par `01_code_et_donnees.zip`.
-- **Par git** : branche `claude/gifted-faraday-yd9n2b`. Elle contient le code, les matériaux et les sources. Les fichiers lourds des bâtiments viennent des zips tant que `nouveautés à intégrer/batiments/` n'y figure pas.
+- **Par git** : branche `claude/gifted-faraday-yd9n2b`. Elle contient le code, les matériaux, les sources, les kits et les textures des bâtiments. Seuls les fichiers de secours et les aperçus sont uniquement dans les zips.
 
 **Attention** : le zip du code contient des fichiers de jeu complets, dans leur version de cette branche. Si le dépôt a changé depuis le commit `6f753dc`, ne les écrase pas : fusionne la branche avec git et règle les conflits un par un.
 
@@ -75,7 +75,7 @@ python3 tools/batiments/gen_outils_textures.py "nouveautés à intégrer/batimen
    ```lua
    require(game.ServerStorage.TexturesBatiments.Installer).installer()
    ```
-3. Ouvre le *Material Manager* : chaque matière `RF_...` doit avoir ses quatre cartes.
+3. Ouvre le *Material Manager* : chacune des 41 matières `RF_...` doit avoir ses quatre cartes.
 - [ ] Toutes les matières `RF_...` présentes, un cube d'essai de 20 studs montre une texture nette, à la bonne taille.
 
 Aucun dépliage UV n'est nécessaire : Roblox projette la texture, et la couleur de la pièce la teinte. Sans cette étape les bâtiments se posent quand même, avec les matières simples.
