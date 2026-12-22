@@ -80,7 +80,7 @@ def stats(base, niveau, rarete, ident):
 
 def fiche(nom, forme, couleurs, params, rarete, element, base, poids, usages, provenance):
     return dict(nom=nom, forme=forme, couleurs=couleurs, params=params, rarete=rarete, element=element,
-                base=base, poids=poids, usages=usages.split(), provenance=provenance)
+                base=base, poids=poids, usages=usages.split(), provenance=provenance.replace(" .", "."))
 
 
 # ============================================================ Régions
