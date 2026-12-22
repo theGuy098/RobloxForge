@@ -21,6 +21,7 @@ KINDS = {
     "voixpacks": (ROOT / "art/audio/voix_packs", "pack_*.mp3", "Audio", "audio/mpeg", ROOT / "art/audio/voix_packs/asset_ids.json"),
     "materiaux": (ROOT / "nouveautés à intégrer/materiaux/icones", "planche_*.png", "Decal", "image/png", ROOT / "nouveautés à intégrer/materiaux/icones/asset_ids.json"),
     "materiauxmodeles": (ROOT / "nouveautés à intégrer/materiaux/modeles", "*.glb", "Model", "model/gltf-binary", ROOT / "nouveautés à intégrer/materiaux/modeles/asset_ids.json"),
+    "batiments": (ROOT / "nouveautés à intégrer/batiments/textures", "*.png", "Decal", "image/png", ROOT / "nouveautés à intégrer/batiments/textures/asset_ids.json"),
     "armor": (ROOT / "art/armor/textures", "*.png", "Decal", "image/png", ROOT / "art/armor/texture_ids.json"),
     "textures": (ROOT / "art/vfx/textures", "*.png", "Decal", "image/png", ROOT / "art/vfx/texture_ids.json"),
 }

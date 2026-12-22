@@ -89,3 +89,13 @@ python3 tools/batiments/verifier_assemblage.py <nom>
 ```
 
 La deuxième commande exige `lune` (voir `rokit.toml`). Elle compare chaque pièce posée par l'assembleur avec le modèle Blender.
+
+## Textures (à faire avant d'assembler les bâtiments)
+Sans cette étape les bâtiments s'assemblent quand même, avec les matières simples de Roblox.
+
+1. Envoyer les images : `python3 tools/assets/upload.py batiments` (84 images ; `ROBLOX_API_KEY` et `ROBLOX_CREATOR_ID` définies par le créateur dans l'environnement, jamais dans un fichier). Les identifiants vont dans `nouveautés à intégrer/batiments/textures/asset_ids.json`.
+2. Écrire l'installateur : `python3 tools/batiments/gen_outils_textures.py "nouveautés à intégrer/batiments/textures/asset_ids.json" textures_batiments.rbxmx`.
+3. L'insérer dans ServerStorage, puis dans la barre de commande : `require(game.ServerStorage.TexturesBatiments.Installer).installer()`.
+4. Vérifier dans le Material Manager que les 21 matières `RF_...` ont leurs quatre cartes, puis poser une pièce d'essai avant le bâtiment entier.
+
+À contrôler en premier dans Studio (simulé hors Studio seulement) : rendu de la variante sur `Glass`, et taille des carreaux sur les MeshParts.

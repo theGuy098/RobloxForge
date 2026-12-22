@@ -259,7 +259,7 @@ class Batiment:
         n = _nombre
         base = ["return {", f"nom={json.dumps(self.nom)},", f"repere={REPERE},", "materiaux={"]
         for cle, d in self.materiaux.items():
-            base.append(f"[{json.dumps(cle)}]={{{','.join(str(int(v)) for v in d['rgb'])},{json.dumps(d['roblox'])},"
+            base.append(f"[{json.dumps(cle)}]={{{','.join(str(int(v)) for v in d['rgb'])},{json.dumps(_matiere_studio(d))},"
                         f"{n(d['transparence'])},{n(d['reflet'])}" + (f",{json.dumps('RF_' + d['texture'])}" if d.get("texture") else "") + "},")
         base.append("},\nkits={")
         for nom, k in self.kits.items():
@@ -466,6 +466,14 @@ class Batiment:
         print(f"RENDU {fichier} {time.time() - t0:.0f} s")
         for o in temp:
             bpy.data.objects.remove(o)
+
+
+def _matiere_studio(d):
+    """Une MaterialVariant ne s'applique que si la pièce porte sa matière de base."""
+    if not d.get("texture"):
+        return d["roblox"]
+    import textures
+    return textures.TEXTURES[d["texture"]][0]
 
 
 def _texturer(mat, b, nom, couleur):

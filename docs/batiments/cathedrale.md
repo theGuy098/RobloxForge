@@ -13,7 +13,7 @@ Pour importer et poser le bâtiment : voir [`RECONSTRUCTION.md`](RECONSTRUCTION.
 
 | Kits | Meshes uniques | MeshParts posés | Triangles posés | Collisions | Lumières |
 |---|---|---|---|---|---|
-| 180 | 912 | 31 528 | 12 515 196 | 8 324 | 692 |
+| 180 | 911 | 31 494 | 12 518 808 | 8 324 | 692 |
 
 ## Secteurs
 
@@ -24,12 +24,12 @@ Vue de dessus, façade en bas (Y négatif dans Blender). Limites entre secteurs 
 | A1 | 2 899 | Hospice, Réfectoire (sud), Baptistère (ouest), angle sud-ouest du Grand Cloître et de son jardin |
 | B1 | 4 018 | façade, deux tours et beffrois, narthex, orgue, début de la nef, chapelles, parvis |
 | C1 | 2 944 | Salle des Gardes, Grand Vestibule, Salle des Banquets, Cour d'honneur, sud de la Salle du Trône, escalier secret |
-| A2 | 2 747 | Cuisines, Salle capitulaire, Dortoir, Galerie des Processions, Parvis des Forgerons, extrémité ouest du transept |
-| B2 | 5 120 | nef, croisée, flèche, transept, avant-chœur, début de la crypte et presque toute la prison |
-| C2 | 3 124 | nord de la Salle du Trône, appartements du Primat, Thermes, Archives, Salle des Cartes, Parvis des Fondeurs |
-| A3 | 3 476 | Bibliothèque capitulaire, Jardin des Simples, Scriptorium, Trésor, Sacristie |
-| B3 | 4 250 | chœur, sanctuaire, déambulatoire, chapelles hautes, crypte, ossuaire et salle des urnes |
-| C3 | 2 950 | Jardin des Cendres, Nécropole, Atelier des Verriers, Fonderie, Grande Forge sacrée |
+| A2 | 2 745 | Cuisines, Salle capitulaire, Dortoir, Galerie des Processions, Parvis des Forgerons, extrémité ouest du transept |
+| B2 | 5 112 | nef, croisée, flèche, transept, avant-chœur, début de la crypte et presque toute la prison |
+| C2 | 3 122 | nord de la Salle du Trône, appartements du Primat, Thermes, Archives, Salle des Cartes, Parvis des Fondeurs |
+| A3 | 3 474 | Bibliothèque capitulaire, Jardin des Simples, Scriptorium, Trésor, Sacristie |
+| B3 | 4 232 | chœur, sanctuaire, déambulatoire, chapelles hautes, crypte, ossuaire et salle des urnes |
+| C3 | 2 948 | Jardin des Cendres, Nécropole, Atelier des Verriers, Fonderie, Grande Forge sacrée |
 
 Pose toujours B1, B2 et B3 ensemble : la nef, la crypte et la prison les traversent.
 

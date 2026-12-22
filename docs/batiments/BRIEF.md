@@ -77,9 +77,22 @@ Attendu : **sur chaque centimètre, le niveau de détail des icônes de matéria
 - **Budget.** Le détail va d'abord à hauteur de joueur et aux pièces maîtresses ; les textures portent le reste. Les plafonds du § 8 restent valables, 10 000 triangles par mesh aussi. Pièces lointaines ou hautes : version simple.
 - **Preuve.** Chaque pièce de kit est rendue en gros plan et comparée à une planche d'icônes ; en dessous du niveau, elle est refaite.
 
-### 9 bis. Outils de la phase 2 (ne pas commencer avant le feu vert)
+### 9 bis. Outils de la phase 2 (feu vert du créateur donné le 22 décembre)
 - `textures.py` : 21 matières raccordables (couleur, relief, rugosité, métal). `bat.materiau(..., texture="pierre_taille")` les affiche au rendu et les transmet à Studio (`MaterialVariant` nommée `RF_<texture>`). Pas d'UV à faire. Dossier lu au rendu : variable `RF_TEXTURES`.
 - `details.py` : moulures à onglets, corniches, cannelures, volutes, feuilles d'acanthe, livres reliés, jets d'eau fins, vraies feuilles, boîtes biseautées. `bat.angle_lisse = 38` pour des arêtes nettes et des courbes lisses.
 - `temoin.py` : niveau de référence (pilier, rayonnage, lampadaire, banc, vase, fontaine, vitrail).
 - **MeshParts** : une pièce compte autant de MeshParts que de matières. Pièce posée plus de 50 fois : 4 matières au plus. Pièce maîtresse : 14 au plus. Le plafond de 32 000 reste valable.
 - **Triangles** : version détaillée à portée du joueur ; version simple mais texturée au-dessus de 25 studs du sol de l'étage.
+
+### 9 ter. Méthode de la phase 2
+Le créateur a validé les pièces témoins (`art/preview/batiments/temoin/*.png`, à regarder avant de commencer) : c'est le niveau **minimum** à portée du joueur.
+
+1. **Matières d'abord** : une texture sur chaque matière du bâtiment (sauf Neon, flammes, eau vive). C'est gratuit en objets et transforme tout. Contrôler l'échelle : joints de pierre et lames de parquet crédibles à côté d'un joueur de 5,5 studs.
+2. **Pièces ensuite**, dans l'ordre de ce que le joueur voit le plus : entrée et abords, circulation, salles, puis le reste. Remplacer, ne pas ajouter. Pour chaque pièce : silhouette travaillée, éléments secondaires, petits détails.
+3. **Abords compris** : arbres, haies, fontaines, lampadaires, bancs, statues, vases, dallages, grilles.
+4. **Budgets** : 32 000 MeshParts, 18 M triangles posés, 700 lumières, 10 000 triangles par mesh : inchangés. Kits : 240 au plus (au lieu de 180), pour permettre les variantes et les versions simples du haut. Fusionner les matières proches d'une même pièce pour regagner des MeshParts.
+5. **Reprendre les fonctions de `temoin.py`** en les copiant dans le script du bâtiment et en les adaptant à son style ; ne pas importer `temoin.py` (il crée une scène). `commun.py`, `details.py`, `textures.py` sont partagés entre agents : n'y faire que des ajouts compatibles.
+6. **Défauts connus des témoins à ne pas reproduire** : facettes visibles sur les petites boules et les volutes (au moins 16 côtés près du joueur), feuilles d'acanthe trop simples.
+7. **Rendus** : ébauches 960×540, 8 échantillons, en arrière-plan ; 1280×720 seulement pour les vues finales. Machine partagée : deux Blender au plus par agent.
+8. **Preuve** : pour chaque famille de pièces, un gros plan à hauteur de joueur dans `art/preview/batiments/<nom>/detail_*.png`, comparé aux témoins. En dessous, refaire.
+9. À la fin : marche complète, exportation, vérification d'assemblage, fiche mise à jour, vues finales refaites, rapport honnête (vu / pas vu).
