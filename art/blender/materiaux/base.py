@@ -4,6 +4,7 @@ Un modèle tient dans un cube d'environ 2 studs, centré en x/y, posé sur z = 0
 (placée vers -Y, +X, en hauteur). Une forme est une fonction f(o, p) enregistrée par @forme("nom").
 Voir docs/materiaux/BRIEF.md.
 """
+import colorsys
 import math
 import os
 import random
@@ -33,12 +34,23 @@ def forme(nom):
     return deco
 
 
+def adoucir(c):
+    """Bible du monde : pas de couleurs saturées. Verts, bleus et roses sont tassés plus fort que les tons chauds."""
+    h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+    froid = 0.17 < h < 0.96
+    seuil, pente, ombre = (0.28, 0.42, 0.5) if froid else (0.5, 0.5, 0.2)
+    if s > seuil:
+        v *= 1 - ombre * (s - seuil) * v
+        s = seuil + (s - seuil) * pente
+    return tuple(round(x * 255) for x in colorsys.hsv_to_rgb(h, s, v))
+
+
 class Params:
     """Paramètres d'un matériau. c = couleurs (3 au moins), rng = hasard propre à l'identifiant."""
 
     def __init__(self, id_, couleurs, variante=1, long=1.0, epais=1.0, detail=0.5, lueur=False, fini=None):
         self.id, self.rng = id_, random.Random(id_)
-        self.c = [tuple(c) for c in couleurs]
+        self.c = [adoucir(c) for c in couleurs]
         while len(self.c) < 3:
             self.c.append(tuple(int(v * 0.6) for v in self.c[-1]))
         self.variante, self.long, self.epais, self.detail = int(variante), float(long), float(epais), float(detail)
