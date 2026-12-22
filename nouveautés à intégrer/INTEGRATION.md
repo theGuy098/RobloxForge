@@ -30,7 +30,7 @@ Deux possibilités, au choix :
 | `05_bibliotheque_kits_*`, `06_tour_guilde_kits_*`, `07_cathedrale_kits_*` | pièces et plan d'assemblage | **oui, l'essentiel** |
 | `..._secours_*` | bâtiment déjà monté par secteurs et fichier Blender | non, secours et retouches |
 | `08_sources_blender` | scripts qui fabriquent tout | non |
-| `09_apercus_*` | rendus | pour comparer |
+| `09_apercus` | rendus | pour comparer |
 | `10_skill` | `.claude/skills/batiments-modeles-3d` | non, sert à produire la suite |
 
 - [ ] Fichiers en place, `git status` relu, copie de la place enregistrée.
@@ -162,7 +162,7 @@ Les bâtiments sont livrés **vides de vie** : ni PNJ, ni quête, ni interaction
 - [ ] Toute la suite de tests passe ; `selene` et `stylua --check` sont propres.
 - [ ] Partie à deux joueurs : butin, inventaire, entrée et sortie de chaque bâtiment, mort et réapparition.
 - [ ] Aucune erreur dans *Output*, côté client et serveur.
-- [ ] Captures comparées aux aperçus de `09_apercus_*`.
+- [ ] Captures comparées aux aperçus de `09_apercus`.
 - [ ] `docs/journal.md` à jour, liste des défauts restants donnée au créateur.
 - [ ] Publication seulement après son accord.
 
