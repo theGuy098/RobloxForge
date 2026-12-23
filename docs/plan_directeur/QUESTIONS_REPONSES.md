@@ -214,3 +214,12 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 98 | Ouvrir le menu | « Quand j'appuie sur un bouton, il y a une animation avec la marque d'or qui s'illumine puis plusieurs boutons s'ouvrent en rond autour du centre de mon écran où on voit ma main avec la marque d'or avec "inventaire" "quetes" "carte"... » |
 | 99 | À l'écran en jeu | **Le moins possible** : vie et énergie en petit, compétences seulement en combat, tout s'efface en exploration |
 | 100 | Couleur des légendaires | **L'or vivant** : commun gris, rare bleu, épique violet, légendaire en or animé ; l'or devient le signe du plus précieux, donc peu utilisé ailleurs |
+
+## 23. Les derniers secrets de l'histoire
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 101 | Qui le Primat a-t-il perdu ? | **Sa fille, apprentie du maître forgeron** : les deux hommes portent le même deuil, l'un a fini par l'accepter, l'autre non |
+| 102 | Lien entre la voix (le sceau) et le Primat | **Le sceau lui parle aussi** : la même voix lui a promis de lui rendre sa fille ; elle s'est servie du joueur et du Primat depuis le début ; l'ennemi était une victime |
+| 103 | Dernier choix du continent | **Le sort du Primat, puis des marques** : l'achever, le livrer ou lui laisser un dernier adieu ; puis rendre les marques, les garder ou laisser le sceau se réparer ; conséquences sur les titres et les ennemis au continent suivant |
+| 104 | Fin du maître forgeron (Maître Haldren) | **Il se sacrifie pour toi** : il prend la place du joueur quand on veut lui arracher sa marque ; il laisse son marteau ; sa forge du Val d'Aube devient un lieu de souvenir |
