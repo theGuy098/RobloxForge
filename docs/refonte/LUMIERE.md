@@ -26,7 +26,7 @@ Consigne du créateur (23 décembre 2026) : copier **les shaders eux-mêmes**, p
 7. **L'interface** reste ivoire et or, et lisible sur toutes ces lumières.
 
 ## Règles
-- **Saturation du jeu : +10 à 20 %** (créateur, 23 décembre au soir), réglée à +15 % par un seul chiffre global, partout ; jamais fluo, interface non touchée.
+- **Saturation du jeu : +10 à 20 %** (créateur, 23 décembre au soir), puis encore +20 % (20 h 10) ; réglée par un seul chiffre global (`saturationMonde`, environ 1,42), partout ; jamais fluo, interface non touchée.
 - Trois niveaux de qualité : ordinateur, téléphone récent, téléphone modeste. Les couleurs restent les mêmes ; ce sont les rayons, les lueurs et les lumières qui diminuent.
 - L'or vivant reste réservé au sceau (plan §1.5) : la lumière du soir est chaude, elle ne brille pas comme lui.
 - On doit toujours voir où l'on marche et l'ennemi en face.
