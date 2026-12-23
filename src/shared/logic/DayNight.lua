@@ -37,6 +37,8 @@ export type Lighting = {
 	-- Part de la couleur du ciel qui teinte les ombres (Lighting.EnvironmentDiffuseScale) : bas le jour, les murs
 	-- blancs ne virent pas au bleu ; plein la nuit.
 	environmentDiffuse: number,
+	-- Force des reflets du ciel sur l'eau et le métal (Lighting.EnvironmentSpecularScale).
+	environmentSpecular: number,
 	fogColor: RGB,
 	-- Distance (en studs) à laquelle le brouillard devient opaque.
 	fogEnd: number,
@@ -86,6 +88,7 @@ local NUMBER_FIELDS = {
 	"brightness",
 	"exposure",
 	"environmentDiffuse",
+	"environmentSpecular",
 	"fogEnd",
 	"atmosphereDensity",
 	"atmosphereOffset",
@@ -298,7 +301,9 @@ function DayNight.groundLuma(clock: number): number
 	local direct = if sine > 0
 		then g.sunK * light.brightness * sine
 		else g.moonK * light.brightness * -sine
-	return 2 ^ light.exposure * (g.ambientK * ambientLuma + direct)
+	-- LightingRig plafonne la teinte et la lumière directe à blancMax : le sol affiché suit le même plafond.
+	local cap: number = LightingData.blancMax
+	return cap * 2 ^ light.exposure * (g.ambientK * ambientLuma + direct * cap)
 end
 
 return DayNight

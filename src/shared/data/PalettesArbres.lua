@@ -15,6 +15,14 @@ export type Palette = {
 }
 
 local palettes: { [string]: Palette } = {
+	-- Régions de la refonte (REFONTE_CARTE §6) : verts sourds, tirés vers le blé, pour rester sous la couleur du sol
+	val_d_aube = {
+		Tronc = { 158, 124, 90 },
+		Feuilles_ombre = { 28, 74, 44 },
+		Feuilles_milieu = { 74, 118, 52 },
+		Feuilles_lumiere = { 138, 164, 74 },
+		Fleurs = { 246, 232, 208 },
+	},
 	-- Biomes de la carte et du bestiaire
 	rives = {
 		Tronc = { 214, 150, 86 },

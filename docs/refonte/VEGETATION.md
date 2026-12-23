@@ -9,6 +9,9 @@ Texte du créateur, mot pour mot, 23 décembre 2026 au soir. Il commande pour to
 - Modèles : 80 arbres à cartes de feuilles (`art/blender/arbres_premium`), buissons (`nature_premium`), végétation de steppe et de désert d'Atelier, herbe du terrain Roblox (décoration), sensible à `Workspace.GlobalWind`.
 - Budget téléphone : 1 000 000 de triangles et 1 000 appels de dessin affichés, 30 images par seconde.
 
+## Précision du créateur (24 décembre, 0 h 45), prioritaire
+« Les feuilles des arbres sont trop grandes, donc fais des vraies feuilles beaucoup plus petites mais beaucoup plus nombreuses. » Vaut pour toutes les essences, les arbustes et toutes les distances. Les troncs restent solides.
+
 ---
 
 REWORK GLOBAL — SYSTÈME DE VÉGÉTATION ET SIMULATION DU VENT

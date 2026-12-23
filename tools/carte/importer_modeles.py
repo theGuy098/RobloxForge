@@ -24,7 +24,7 @@ import numpy as np
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "tools"))
-import verifier_faces  # noqa: E402
+import verifier_faces
 
 CARTE = RACINE / "art/export/carte"
 REGISTRE = RACINE / "tools/carte/envois_modeles.json"
@@ -87,6 +87,12 @@ def modeles(cles):
         for m in manifeste(domaine)["modeles"]:
             if nom in ("*", m["nom"]):
                 yield domaine, m
+
+
+def est_interieur(domaine, m):
+    """Second GLB d'un bâtiment, posé à la même origine et chargé de près."""
+    groupe = (manifeste(domaine).get("groupes") or {}).get(m.get("groupe"), [])
+    return m["nom"].endswith("_interieur") or bool(groupe) and m["nom"] != m["groupe"] and m["nom"].startswith(m["groupe"])
 
 
 def fichiers(m, lod):
@@ -166,7 +172,7 @@ def controler_un(travail):
             erreurs.append(f"{nom} : {x['triangles']} triangles, {TRIANGLES_MAX} au plus")
         if max(x["taille"]) > COTE_MAX:
             erreurs.append(f"{nom} : {max(x['taille']):.0f} studs, {COTE_MAX} au plus")
-        if nom not in m.get("pieces", m.get("couleurs_defaut", {})):
+        if "matieres" not in m and nom not in m.get("pieces", m.get("couleurs_defaut", {})):
             erreurs.append(f"{nom} : aucune couleur dans le manifeste")
     envers, vues = faces(p, m.get("hors_sol", False))
     erreurs += vues
@@ -269,7 +275,8 @@ def boites(domaine, m):
             rot = rot_z(math.radians(c[6])) @ rot_x(math.radians(c[7]))
         else:
             centre, taille = c["centre"], c["taille"]
-            rot = rot_quat(c["quat_wxyz"]) if "quat_wxyz" in c else rot_z(angle(domaine, c))
+            rot = rot_quat(c["quat_wxyz"]) if "quat_wxyz" in c else (
+                rot_z(angle(domaine, c)) @ rot_x(math.radians(c.get("pente", 0.0))))
             if c.get("type") == "rampe":
                 genre = "rampe"  # coin plein qui monte vers +Y local (Blender), soit -Z local (Roblox)
         rot = REPERE @ rot @ REPERE.T
@@ -280,23 +287,44 @@ def boites(domaine, m):
 
 
 def points(domaine, m):
-    """[nom, position, rotation autour de Y (radians), portée] en axes Roblox."""
+    """[nom, position, rotation autour de Y (radians), portée, suite Luau (intensité et couleur)] en axes Roblox."""
     bruts = m.get("points", [])
     if isinstance(bruts, dict):
         bruts = [{"type": k, "pos": v} for k, v in bruts.items()]
     sortie = [(str(p.get("type") or p.get("genre")), versroblox(p.get("pos") or p["position"]), angle(domaine, p),
-               p.get("portee", 0)) for p in bruts]
-    portes = m.get("porte") or []
+               p.get("portee", 0), "") for p in bruts]
+    for x in m.get("lumieres", []):
+        sortie.append(("lumiere", versroblox(x["position"]), 0.0, x["portee"],
+                       f',{n(x["intensite"])},{{{liste(x["couleur"])}}}'))
+    portes = m.get("portes") or m.get("porte") or []
     if isinstance(portes, dict):
         portes = [portes]
     elif portes and not isinstance(portes[0], dict):
         portes = [{"pos": portes}]
-    sortie += [("porte", versroblox(p.get("pos") or p["position"]), angle(domaine, p), 0) for p in portes]
+    sortie += [("porte", versroblox(p.get("pos") or p["position"]), angle(domaine, p), 0, "") for p in portes]
+    return sortie
+
+
+def couleurs_glb(p):
+    """{pièce: couleur sRGB} d'après les matériaux du fichier (écrits en linéaire). Une pièce réunie garde là sa vraie
+    couleur ; les autres teintes sont des rapports peints aux sommets, que Roblox multiplie."""
+    g, sortie = lire_glb(p), {}
+    for nd in g["nodes"]:
+        prim = g["meshes"][nd["mesh"]]["primitives"][0] if "mesh" in nd else {}
+        if "material" in prim:
+            c = g["materials"][prim["material"]].get("pbrMetallicRoughness", {}).get("baseColorFactor", [1, 1, 1])[:3]
+            sortie[nd["name"]] = [round(255 * (12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055))
+                                  for x in c]
     return sortie
 
 
 def matieres(domaine, m):
     """{pièce: (couleur, matière, variante)}."""
+    if "matieres" in m:  # val_daube_village : pièces réunies après l'écriture du manifeste
+        defaut = {"Wall": ("Plaster", "RF_torchis"), "Foliage": ("LeafyGrass", None)}
+        return {k: (c, *((m["matieres"][k], m.get("textures", {}).get(k)) if k in m["matieres"]
+                         else defaut.get(k, ("SmoothPlastic", None))))
+                for k, c in couleurs_glb(CARTE / domaine / m["fichier"]).items()}
     if "pieces" in m:
         return {k: (v["couleur"], v["matiere"], v.get("variante")) for k, v in m["pieces"].items()}
     styles = manifeste(domaine).get("styles") or {}
@@ -318,8 +346,8 @@ def liste(v):
     return ",".join(n(x) for x in v)
 
 
-def fiche(domaine, m):
-    """Table Luau compacte lue par tools/studio/poser_modele.luau."""
+def fiche(domaine, m, essai=False):
+    """Table Luau compacte lue par tools/studio/poser_modele.luau. `essai` : couleurs et matières seulement."""
     tout = registre()
     r = tout["fichiers"]
     cle = f"{domaine}/{m['fichier']}"
@@ -330,13 +358,15 @@ def fiche(domaine, m):
     pieces, _ = pieces_glb(CARTE / domaine / m["fichier"])
     mat = matieres(domaine, m)
     lignes = [f'\t["{m["nom"]}"] = {{ id = {r[cle]["numero"]}, sol = {n(m.get("niveau_sol", 0))}, triangles = '
-              f'{sum(x["triangles"] for x in pieces.values())},', "\t\tpieces = {"]
+              f'{sum(x["triangles"] for x in pieces.values())},' + (" interieur = true," if est_interieur(domaine, m) else ""),
+              "\t\tpieces = {"]
     for k, x in sorted(pieces.items()):
         c, ma, va = mat[k]
-        lignes.append(f'\t\t\t{k} = {{ {{{liste(x["centre"])}}}, {{{liste(x["taille"])}}}, {{{liste(c)}}}, "{ma}"'
+        cotes = "nil, nil" if essai else f'{{{liste(x["centre"])}}}, {{{liste(x["taille"])}}}'
+        lignes.append(f'\t\t\t{k} = {{ {cotes}, {{{liste(c)}}}, "{ma}"'
                       + (f', "{va}"' if va else "") + (", double = true" if k in envers else "") + " },")
     lignes.append("\t\t},")
-    if m.get("collisions"):
+    if m.get("collisions") and not essai:
         lignes.append("\t\tboites = {")
         for centre, taille, rot, genre in boites(domaine, m):
             # Rotation en axe × angle : trois nombres au lieu de neuf.
@@ -353,9 +383,9 @@ def fiche(domaine, m):
                           + (",1" if genre == "rampe" else "") + "},")
         lignes.append("\t\t},")
     pts = points(domaine, m)
-    if pts:
+    if pts and not essai:
         lignes.append("\t\tpoints = { " + ", ".join(
-            f'{{"{nom}",{liste(p)},{n(a)},{n(portee)}}}' for nom, p, a, portee in pts) + " },")
+            f'{{"{nom}",{liste(p)},{n(a)},{n(portee)}{suite}}}' for nom, p, a, portee, suite in pts) + " },")
     lignes.append("\t},")
     return "\n".join(lignes)
 
@@ -385,9 +415,9 @@ def generer():
 
 
 def poser(plan):
-    """Plan : {"dossier": ..., "modeles": ["domaine/nom", ...], "poses": [{"nom", "x", "z", "y"?, "lacet"?, "groupe"?}]}."""
+    """Plan : {"dossier": ..., "modeles": ["domaine/nom", ...], "poses": [{"nom", "x", "z", "y"?, "lacet"?, "groupe"?}], "essai"?}."""
     p = lire_json(pathlib.Path(plan))
-    fiches = "\n".join(fiche(d, m) for d, m in modeles(p["modeles"]))
+    fiches = "\n".join(fiche(d, m, p.get("essai", False)) for d, m in modeles(p["modeles"]))
     poses = "\n".join("\t{ " + ", ".join(
         f"{k} = " + (f'"{v}"' if isinstance(v, str) else "true" if v is True else n(v)) for k, v in q.items()) + " },"
         for q in p["poses"])

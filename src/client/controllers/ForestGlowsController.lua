@@ -3,8 +3,8 @@
 -- Aucun recensement ni connexion ici : LightShaftsController, qui connaît déjà les arbres, appelle
 -- `refresh` (1 fois/s), `update` (~8 Hz) et `stop`.
 --
--- Coût : une réserve de grappes créée une fois, à la taille du palier (16 grappes, 80 brins et 1 lumière en qualité
--- basse ; 96, 672 et 6 en haute), sans ombre ni collision. De jour, tout est hors du monde : rien n'est dessiné.
+-- Coût : une réserve de grappes créée une fois, à la taille du palier (26 grappes, 78 brins et 1 lumière en qualité
+-- basse ; 150, 900 et 6 en haute), sans ombre ni collision. De jour, tout est hors du monde : rien n'est dessiné.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -43,6 +43,41 @@ local function rgb(c: { number }): Color3
 	return Color3.fromRGB(c[1], c[2], c[3])
 end
 
+-- Accent de la région (LightingMoodsData, champ glow) : { r, g, b } ; nil = ambre d'origine. Posé par AtmosphereController.
+local palette: { number }? = nil
+
+-- Teinte des brins (sombres : le Neon éclaircit) et du halo pour l'accent courant.
+local function strandColor(): Color3
+	local accent = palette
+	if accent == nil then
+		return rgb(Data.COLOR)
+	end
+	return Color3.fromRGB(
+		accent[1] * Data.ACCENT_SHADE,
+		accent[2] * Data.ACCENT_SHADE,
+		accent[3] * Data.ACCENT_SHADE
+	)
+end
+
+local function paint(slot: Slot)
+	local color = strandColor()
+	for _, strand in slot.strands do
+		strand.Color = color
+	end
+	slot.halo.Color = ColorSequence.new(rgb(palette or Data.HALO_COLOR))
+	slot.light.Color = rgb(palette or Data.LIGHT_COLOR)
+end
+
+function ForestGlowsController.setPalette(accent: { number }?)
+	if accent == palette then
+		return
+	end
+	palette = accent
+	for _, slot in slots do
+		paint(slot)
+	end
+end
+
 local function makeSlot(): Slot
 	local model = Instance.new("Model")
 	model.Name = "Grappe"
@@ -65,7 +100,7 @@ local function makeSlot(): Slot
 	top.Parent = host
 	local base = Instance.new("Attachment")
 	base.Parent = host
-	-- Un Beam carré qui fait face à la caméra : un halo fixe, sans particule à compter dans le budget.
+	-- Un Beam vertical face à la caméra, orbe répétée : une guirlande de halos, sans particule à compter dans le budget.
 	local halo = Instance.new("Beam")
 	halo.Attachment0 = top
 	halo.Attachment1 = base
@@ -76,8 +111,8 @@ local function makeSlot(): Slot
 	halo.LightEmission = 1
 	halo.LightInfluence = 0
 	halo.Texture = Data.HALO_TEXTURE
-	halo.TextureMode = Enum.TextureMode.Stretch
-	halo.TextureLength = 1
+	halo.TextureMode = Enum.TextureMode.Wrap
+	halo.TextureLength = Data.HALO_SIZE
 	halo.TextureSpeed = 0
 	halo.Color = ColorSequence.new(rgb(Data.HALO_COLOR))
 	halo.Transparency = NumberSequence.new(1)
@@ -88,7 +123,7 @@ local function makeSlot(): Slot
 	light.Shadows = false
 	light.Enabled = false
 	light.Parent = host
-	return {
+	local slot: Slot = {
 		id = nil,
 		model = model,
 		strands = strands,
@@ -98,6 +133,8 @@ local function makeSlot(): Slot
 		light = light,
 		phase = 0,
 	}
+	paint(slot)
+	return slot
 end
 
 local function release(slot: Slot)
@@ -115,10 +152,13 @@ local function place(slot: Slot, cluster: ForestGlows.Cluster, parent: Instance)
 		part.CFrame = CFrame.new(origin + Vector3.new(strand.x, strand.y, strand.z))
 			* CFrame.Angles(0, strand.yaw, strand.roll)
 	end
-	local middle = origin - Vector3.yAxis * (Data.STRANDS * (Data.DROP_MIN + Data.DROP_MAX) / 4)
+	local middle = origin - Vector3.yAxis * (shown * (Data.DROP_MIN + Data.DROP_MAX) / 4)
 	slot.model.Parent = parent
-	slot.top.WorldPosition = middle + Vector3.yAxis * (Data.HALO_SIZE / 2)
-	slot.base.WorldPosition = middle - Vector3.yAxis * (Data.HALO_SIZE / 2)
+	-- Longueur en nombre entier d'orbes : aucune n'est coupée au bout.
+	local drop = shown * (Data.DROP_MIN + Data.DROP_MAX) / 2
+	local reach = math.max(1, math.round(drop / Data.HALO_SIZE)) * Data.HALO_SIZE / 2
+	slot.top.WorldPosition = middle + Vector3.yAxis * reach
+	slot.base.WorldPosition = middle - Vector3.yAxis * reach
 	slot.id = cluster.id
 	slot.phase = (cluster.seed % PHASES) / PHASES
 end

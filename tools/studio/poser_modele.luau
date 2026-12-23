@@ -8,12 +8,13 @@
 --
 -- Résultat : Workspace.Carte.<DOSSIER>.<nom ou groupe> (Model)
 --   Visuel_<nom>    pièces du GLB, sans collision, LevelOfDetail = SLIM : c'est lui la version lointaine
+--                   (un intérieur n'en a pas : étiquette « InterieurCarte », à ne montrer que de près)
 --   Collisions      boîtes et rampes invisibles du manifeste (rien d'autre n'arrête le joueur ni la caméra)
 --   Points          attaches nommées par genre (feu, lumiere, pnj, porte...), étiquette « PointCarte »
 local ACTION = "poser"
 local DOSSIER = "Modeles"
 
--- id, sol (studs à enterrer), pieces = { centre, taille, couleur, matière, variante, double }, boites, points. Axes Roblox.
+-- id, sol (studs à enterrer), interieur (second fichier, même origine), pieces = { centre, taille, couleur, matière, variante, double }, boites, points. Axes Roblox.
 local FICHES = {
 	-- <FICHES>
 }
@@ -106,6 +107,11 @@ local function invisible(classe, nom, cadre, taille)
 	return b
 end
 
+-- « maison_longere__Wall » ou « Wall » -> « Wall »
+local function roleDe(nom)
+	return string.match(nom, "__(.+)$") or nom
+end
+
 -- Modèle prêt à cloner, construit autour de l'origine.
 local function fabriquer(nom, f)
 	local ok, source = pcall(InsertService.LoadAsset, InsertService, f.id)
@@ -122,8 +128,8 @@ local function fabriquer(nom, f)
 	-- visible dans son CFrame. On le mesure sur les centres des pièces, et on remet la façade vers +Z.
 	local accord = 0
 	for _, p in source:GetDescendants() do
-		local d = p:IsA("MeshPart") and f.pieces[p.Name]
-		if d then
+		local d = p:IsA("MeshPart") and f.pieces[roleDe(p.Name)]
+		if d and d[1] then
 			accord += p.Position.X * d[1][1] + p.Position.Z * d[1][3]
 		end
 	end
@@ -135,7 +141,7 @@ local function fabriquer(nom, f)
 		-- L'importeur peut ajouter un suffixe au nom : on garde la pièce la plus longue qui correspond.
 		local role = nil
 		for r in f.pieces do
-			if string.find(p.Name, r, 1, true) == 1 and (role == nil or #r > #role) then
+			if string.find(roleDe(p.Name), r, 1, true) == 1 and (role == nil or #r > #role) then
 				role = r
 			end
 		end
@@ -145,7 +151,11 @@ local function fabriquer(nom, f)
 		end
 		vues[role] = true
 		local d = f.pieces[role]
-		local centre, taille = Vector3.new(table.unpack(d[1])), Vector3.new(table.unpack(d[2]))
+		-- Fiche d'essai sans centre ni taille : on garde ceux de l'import, demi-tour compris.
+		local centre = if d[1]
+			then Vector3.new(table.unpack(d[1]))
+			else Vector3.new(-p.Position.X, p.Position.Y, -p.Position.Z)
+		local taille = if d[2] then Vector3.new(table.unpack(d[2])) else p.Size
 		if (p.Size - taille).Magnitude > ECART_TAILLE * taille.Magnitude then
 			dire(
 				"%s.%s : taille %s au lieu de %s, corrigée",
@@ -160,10 +170,13 @@ local function fabriquer(nom, f)
 		q.Name, q.Size, q.CFrame = role, taille, CFrame.new(centre) * tour
 		q.Color, q.Material = Color3.fromRGB(table.unpack(d[3])), Enum.Material[d[4]]
 		if d[5] then
-			q.MaterialVariant = d[5]
-			if not MaterialService:FindFirstChild(d[5]) then
+			local variante = MaterialService:FindFirstChild(d[5])
+			if variante then
+				q.Material = variante.BaseMaterial -- sinon Roblox ignore la variante
+			else
 				absentes[d[5]] = true
 			end
+			q.MaterialVariant = d[5]
 		end
 		q.Transparency = if role == VERRE then VERRE_FONDU else 0
 		q.DoubleSided = d.double == true
@@ -185,7 +198,12 @@ local function fabriquer(nom, f)
 		end
 	end
 	visuel.WorldPivot = CFrame.identity
-	visuel.LevelOfDetail = Enum.ModelLevelOfDetail.SLIM
+	if f.interieur then
+		-- Meubles : aucune version lointaine, l'étiquette permet au client de ne les montrer que de près.
+		CollectionService:AddTag(visuel, "InterieurCarte")
+	else
+		visuel.LevelOfDetail = Enum.ModelLevelOfDetail.SLIM
+	end
 	visuel.Parent = m
 	if f.boites then
 		local boites = Instance.new("Model")
@@ -218,6 +236,10 @@ local function fabriquer(nom, f)
 			a.CFrame = CFrame.new(pt[2], pt[3], pt[4]) * CFrame.Angles(0, pt[5], 0)
 			if pt[6] > 0 then
 				a:SetAttribute("Portee", pt[6])
+			end
+			if pt[7] then -- lampe : intensité et couleur voulues, allumée par le code de la nuit
+				a:SetAttribute("Intensite", pt[7])
+				a:SetAttribute("Couleur", Color3.fromRGB(table.unpack(pt[8])))
 			end
 			CollectionService:AddTag(a, "PointCarte")
 			a.Parent = socle

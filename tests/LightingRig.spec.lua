@@ -42,12 +42,30 @@ return function()
 		it("reproduit l'éclairage calculé quand rien ne le modifie", function()
 			local light = DayNight.lighting(12)
 			local goals = LightingRig.goals(light, { tier = tier("haut") })
-			expect(goals.lighting.Brightness).to.equal(light.brightness)
+			expect(goals.lighting.Brightness).to.be.near(
+				light.brightness * LightingData.blancMax,
+				1e-9
+			)
 			expect(goals.lighting.FogEnd).to.equal(light.fogEnd)
 			expect(goals.atmosphere.Density).to.be.near(light.atmosphereDensity, 1e-9)
 			expect(goals.atmosphere.Decay[1]).to.equal(light.atmosphereDecay[1])
-			expect(goals.grade.Saturation).to.equal(light.gradeSaturation)
+			expect(goals.grade.Saturation).to.be.near(
+				(1 + light.gradeSaturation) * LightingData.saturationMonde - 1,
+				1e-6
+			)
 			expect(goals.bloom.Intensity).to.be.near(light.bloomIntensity, 1e-9)
+		end)
+
+		it("ne brûle aucune surface blanche, à aucune heure", function()
+			for heure = 0, 23.75, 0.25 do
+				local goals = LightingRig.goals(DayNight.lighting(heure), { tier = tier("haut") })
+				for canal = 1, 3 do
+					expect(goals.grade.TintColor[canal] <= 255 * 0.93).to.equal(true)
+				end
+				expect(goals.lighting.Brightness <= 2.6).to.equal(true)
+				expect(goals.lighting.ExposureCompensation <= 0.65).to.equal(true)
+			end
+			expect(LightingData.static.bloomThreshold >= 2).to.equal(true)
 		end)
 
 		it("pose les rayons à zéro hors qualité haute", function()

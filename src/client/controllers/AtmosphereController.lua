@@ -12,10 +12,14 @@
 --   - le palier de qualité (LightQualityController) décide des rayons, du bloom, du flou et des nuages ;
 --   - en grotte, les facteurs « GrotteFacteurAmbiance » et « GrotteFacteurBrouillard » (CaveAmbienceController)
 --     assombrissent l'ambiance et raccourcissent le brouillard ;
+--   - la région, la météo et l'intérieur teintent la lumière de l'heure (LightingMoods) avec un fondu à chaque passage ;
+--   - essai : l'attribut de Lighting « EssaiRegion » (ou EssaiMeteo, EssaiInterieur, EssaiHeure) force une ambiance sans
+--     se déplacer ; retirer l'attribut rend la main au jeu ;
 --   - en qualité « basse » (QualiteEffets), la météo n'émet aucune particule, le ciel reste appliqué.
 
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -24,6 +28,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
 local ContinentData = require(Shared.data.ContinentData)
 local DayNight = require(Shared.logic.DayNight)
+local LightingMoods = require(Shared.logic.LightingMoods)
+local LightingMoodsData = require(Shared.data.LightingMoodsData)
 local LightingRig = require(Shared.logic.LightingRig)
 local MusicDirector = require(Shared.logic.MusicDirector)
 local Spawning = require(Shared.logic.Spawning)
@@ -32,6 +38,7 @@ local WorldPlaces = require(Shared.logic.WorldPlaces)
 local WeatherData = require(Shared.data.WeatherData)
 local VfxPool = require(script.Parent.VfxPool)
 local LightQualityController = require(script.Parent.LightQualityController)
+local ForestGlowsController = require(script.Parent.ForestGlowsController)
 
 -- Mise à jour à 4 Hz : assez fluide pour un cycle de 40 minutes (un pas change une couleur de moins d'une
 -- unité), sans coût visible sur mobile.
@@ -41,6 +48,14 @@ local CAVE_AMBIENT_ATTRIBUTE = "GrotteFacteurAmbiance"
 local CAVE_FOG_ATTRIBUTE = "GrotteFacteurBrouillard"
 -- Couvert forestier publié par LightShaftsController (0 = terrain ouvert, 1 = sous-bois dense).
 local FOREST_ATTRIBUTE = "SousBoisFacteur"
+-- Région posée par la carte (identifiant de LightingMoodsData.regions) ; absente : celle de l'ancien continent.
+local REGION_ATTRIBUTE = "RegionLumiere"
+-- Attributs d'essai, sur Lighting.
+local TRY_REGION, TRY_WEATHER, TRY_INTERIOR, TRY_HOUR =
+	"EssaiRegion", "EssaiMeteo", "EssaiInterieur", "EssaiHeure"
+-- Volume d'un intérieur : pièce étiquetée, attribut « Preset » (identifiant de LightingMoodsData.interiors).
+local INTERIOR_TAG = "OrreLumiereZone"
+local INTERIOR_PRESET = "Preset"
 -- Taille et hauteur de la zone d'émission des particules : elle suit le joueur et couvre son champ de vue.
 local HOST_SIZE = 70
 local HOST_HEIGHT = 30
@@ -64,6 +79,12 @@ local lastState = "clair"
 local lastIntensity = 0
 local lastEffects: Effects = { visibility = 1, moveSpeed = 1, particle = nil }
 local heartbeat: RBXScriptConnection? = nil
+-- Poids des ambiances en cours de fondu, et reste de lumière d'après la pluie (secondes).
+local regionWeights: LightingMoods.Weights = {}
+local weatherWeights: LightingMoods.Weights = {}
+local interiorWeights: LightingMoods.Weights = {}
+local afterRain = 0
+local lastStepAt: number? = nil
 
 -- Valeurs d'origine de chaque objet réglé, rétablies quand l'ambiance est désactivée.
 local savedValues: { { object: Instance, values: { [string]: any } } } = {}
@@ -278,6 +299,74 @@ local function forestFactor(): number
 	return if type(value) == "number" then math.clamp(value, 0, 1) else 0
 end
 
+local function textAttribute(name: string): string?
+	local value = Lighting:GetAttribute(name)
+	return if type(value) == "string" and value ~= "" then value else nil
+end
+
+-- Préréglage de l'intérieur où se trouve `position` ; nil dehors. Quelques volumes par lieu, lus à 4 Hz.
+local function interiorAt(position: Vector3?): string?
+	if position == nil then
+		return nil
+	end
+	for _, zone in CollectionService:GetTagged(INTERIOR_TAG) do
+		if zone:IsA("BasePart") then
+			local here = zone.CFrame:PointToObjectSpace(position)
+			local half = zone.Size / 2
+			if
+				math.abs(here.X) <= half.X
+				and math.abs(here.Y) <= half.Y
+				and math.abs(here.Z) <= half.Z
+			then
+				local preset = zone:GetAttribute(INTERIOR_PRESET)
+				return if type(preset) == "string" then preset else nil
+			end
+		end
+	end
+	return nil
+end
+
+-- Ambiances du moment, dans l'ordre : région, météo, après-pluie, intérieur. À la première image, pas de fondu.
+local function currentMoods(
+	region: string,
+	state: string,
+	intensity: number,
+	interior: string?,
+	delta: number?
+): { LightingMoods.Weighted }
+	local d = LightingMoodsData
+	local dt = delta or math.huge
+	LightingMoods.approach(regionWeights, region, 1, dt, d.FADE_REGION)
+	local weather: string? = if d.weather[state] then state else nil
+	LightingMoods.approach(weatherWeights, weather, intensity, dt, d.FADE_WEATHER)
+	local inside: string? = if interior ~= nil and d.interiors[interior] then interior else nil
+	LightingMoods.approach(interiorWeights, inside, 1, dt, d.FADE_INTERIOR)
+	-- L'averse recharge la lumière d'après la pluie ; elle ne se montre que quand la pluie s'en va.
+	local rain = 0
+	for id, weight in weatherWeights do
+		if d.RAINY[id] then
+			rain = math.max(rain, weight)
+		end
+	end
+	if weather ~= nil and d.RAINY[weather] then
+		afterRain = d.AFTER_RAIN_SECONDS
+	elseif delta ~= nil then
+		afterRain = math.max(0, afterRain - delta)
+	end
+	local moods = LightingMoods.weighted(d.regions, regionWeights)
+	for _, entry in LightingMoods.weighted(d.weather, weatherWeights) do
+		table.insert(moods, entry)
+	end
+	local glow = afterRain / d.AFTER_RAIN_SECONDS * (1 - math.min(1, rain))
+	if glow > 0 then
+		table.insert(moods, { mood = d.afterRain, weight = glow })
+	end
+	for _, entry in LightingMoods.weighted(d.interiors, interiorWeights) do
+		table.insert(moods, entry)
+	end
+	return moods
+end
+
 local function step()
 	if not enabled or menuActive() then
 		return
@@ -285,11 +374,27 @@ local function step()
 
 	-- Une seule lecture de l'heure serveur par image : l'heure de jeu et la météo restent cohérentes.
 	local now = serverNow()
-	local light = DayNight.lighting(DayNight.clockTime(now))
+	local tryHour = Lighting:GetAttribute(TRY_HOUR)
+	local light = DayNight.lighting(
+		if type(tryHour) == "number" then tryHour else DayNight.clockTime(now)
+	)
 	local region, position = playerRegion()
 	local weather = if region
 		then Weather.at(region, now, serverSeed())
 		else { state = "clair", intensity = 0 }
+	local tryWeather = textAttribute(TRY_WEATHER)
+	if tryWeather ~= nil then
+		weather = { state = tryWeather, intensity = 1 }
+	end
+	local moodRegion = LightingMoods.regionId(
+		textAttribute(TRY_REGION) or textAttribute(REGION_ATTRIBUTE) or region
+	)
+	local elapsed: number? = nil
+	if lastStepAt ~= nil then
+		elapsed = math.max(0, now - lastStepAt)
+	end
+	lastStepAt = now
+	ForestGlowsController.setPalette(LightingMoodsData.regions[moodRegion].glow)
 	local effects = Weather.effects(weather.state, weather.intensity)
 	lastState, lastIntensity, lastEffects = weather.state, weather.intensity, effects
 
@@ -298,6 +403,13 @@ local function step()
 		caveAmbient = caveFactor(CAVE_AMBIENT_ATTRIBUTE),
 		caveFog = caveFactor(CAVE_FOG_ATTRIBUTE),
 		forest = forestFactor(),
+		moods = currentMoods(
+			moodRegion,
+			weather.state,
+			weather.intensity,
+			textAttribute(TRY_INTERIOR) or interiorAt(position),
+			elapsed
+		),
 		tier = LightQualityController.tier(),
 	}
 	local current = worldRig()
@@ -321,6 +433,11 @@ local function disable()
 		emitter.Rate = 0
 	end
 	currentKind = nil
+	lastStepAt = nil
+	table.clear(regionWeights)
+	table.clear(weatherWeights)
+	table.clear(interiorWeights)
+	afterRain = 0
 	restoreOriginals()
 end
 

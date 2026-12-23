@@ -327,11 +327,11 @@ return function()
 
 	describe("DayNight.groundLuma : lisibilité du sol", function()
 		it(
-			"colle aux mesures faites dans Studio à 0 h, 12 h, 16 h 36 et 18 h 36 (44, 72, 55, 40)",
+			"colle aux mesures faites dans Studio à 0 h, 12 h, 16 h 36 et 17 h 18 (45, 77, 53, 47)",
 			function()
-				-- Herbe du Val d'Aube au premier plan (caméra (-250, 95, 7150)), captures 9649, 9653, 9641, 9662 :
-				-- moyenne de luminance de la zone d'herbe en bas au centre. Le modèle reste à 15 % près.
-				for _, point in { { 0, 44 }, { 12, 72 }, { 16.6, 55 }, { 18.6, 40 } } do
+				-- Herbe du Val d'Aube au premier plan, près de l'arrivée, le 24 décembre après la baisse des reflets
+				-- (LightingData.blancMax) : luminance moyenne en bas au centre de l'image. Le modèle reste à 15 % près.
+				for _, point in { { 0, 44.5 }, { 12, 76.6 }, { 16.6, 52.8 }, { 17.3, 46.5 } } do
 					expect(DayNight.groundLuma(point[1])).to.be.near(point[2], point[2] * 0.15)
 				end
 			end

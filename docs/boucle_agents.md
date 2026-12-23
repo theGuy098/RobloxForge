@@ -292,4 +292,16 @@ https://github.com/theGuy098/RobloxForge.git, branche par défaut `phase-0/setup
 - 20 h 50 : PREMIER RETOUR DU CRÉATEUR SUR TÉLÉPHONE (version de 19 h 48) : couleurs suffisantes (saturation figée à 1,18, +20 % ANNULÉS) ; reflets aveuglants sur son personnage (lumiere_monde) ; rivière juste bleue, sans reflet : elle doit être un peu transparente, mouvante et miroir (agent `eau` à lancer, opus) ; terre autour du Colosse traversable : tout modèle doit être solide (pose, avec tools/studio/verifier_collisions.luau). REPUBLIER en privé dès que reflets et collisions sont corrigés. Fluidité et modèle du téléphone : pas encore dits.
 - Agent `eau` a875dd4e7a4d971fa (opus) lancé : cause d'abord, réglages simples pour la prochaine version, reflets du décor ensuite. interface_mobile = a5733dede62b7f870. terrain_monde et donjons MIS EN PAUSE (quota 5 h à 86 %) : à relancer après 0 h 31 par SendMessage, leur journal dit la suite.
 - AVANT DE REPUBLIER, vérifier moi-même : saturationMonde = 1.18 dans le fichier et dans la place (était à 1.45 pendant l'essai annulé) ; Workspace.Carte.Essai_village retiré ou déplacé (galerie de pose).
+- terrain_monde (a6f8cc6c660e4bec1) EN PAUSE propre. Fait dans la source seulement : relief (sommet 2 770, Mont Ardent, dunes, terrasses). À reprendre après 0 h 31 : lacets de la Montée des Pèlerins (pente 0,53), glacier disparu, Route des Roseaux décalée de 69,8 studs (cause inconnue), puis grille, service TerrainContinent, horizon, essai, tests. INTERDIT avant sa reprise : lancer tools/carte/exporter_grille.py (biomes.npy en retard sur hauteur.npy). Relief non validé par moi.
+
+## 24 décembre, 0 h 31 à 0 h 45 (semaine à 80 % au réveil)
+- PUBLICATION PRIVÉE à 0 h 37 (expérience vérifiée PRIVATE), 16 h 36, faite et vérifiée par le pilote dans Studio, PAS sur téléphone :
+  - reflets : lumière directe réduite, Bloom seuil 2,2, `LightingData.blancMax` = 0,92 (LightingRig.goals), vu sur avatar blanc et foncé à 12 h, 17 h 18, 0 h ; saturationMonde = 1,18 dans le fichier et dans la place ;
+  - Colosse : 20 pièces en PreciseConvexDecomposition, 16 303 rayons sans écart ; 193 rayons sur du vide restent dans les creux (Trim, Earth) ;
+  - troncs : 2 759 rendus solides, 0 traversable sur 31 modèles contrôlés ; murs invisibles presque nuls après forme précise sur 1 502 ; 192 pousses de moins de 4 studs laissées traversables ;
+  - eau : WaterTransparency 0,7, Reflectance 1, vagues 0,12, vitesse 9. Reflète ciel et soleil dans Studio ; le reflet du décor reste à prouver.
+- Dossiers d'essai rangés dans ServerStorage : _Test_pose, _Test_vegetation, Essai_village (galerie de pose).
+- Actifs : interface_mobile a5733dede62b7f870, petits_modeles a58c4650260054566, vegetation a3ef8453d36e3c6b2 (herbe à os retenue).
+- EN ATTENTE, à relancer par SendMessage selon le quota : pose a189f8b5c9306fcd8 (galerie, plan du village), eau a875dd4e7a4d971fa (lit de sable, courant en Beam ; textures art/eau non envoyées), lumiere_monde a18eaa184987f8b22 (régions, météo, intérieurs jamais vus en image), donjons afadc529f29b64c8e, terrain_monde a6f8cc6c660e4bec1.
+- PIÈGE : tout nouvel arbre ou modèle posé par script doit recevoir CanCollide sur le tronc (planter_zone.luau et installer_arbres.luau les posaient traversables).
 

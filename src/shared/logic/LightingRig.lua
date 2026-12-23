@@ -15,6 +15,8 @@ local LightingData = (require :: any)(
 		else "../data/LightingData"
 )
 
+local LightingMoods = require("./LightingMoods")
+
 export type RGB = { number }
 -- Une valeur cible : un nombre, ou une couleur RGB (0 à 255) convertie à l'application.
 export type Value = number | RGB
@@ -51,6 +53,8 @@ export type Options = {
 	caveFog: number?,
 	-- Couvert forestier autour du joueur, 0 à 1 (attribut publié par LightShaftsController).
 	forest: number?,
+	-- Ambiances à poser sur l'heure, dans l'ordre : région, météo, après-pluie, intérieur (LightingMoods).
+	moods: { LightingMoods.Weighted }?,
 	tier: Tier?,
 }
 
@@ -128,10 +132,17 @@ function LightingRig.withWoods(light: any, forest: number?): any
 	return out
 end
 
+-- Applique la saturation du monde à une saturation d'étalonnage. L'effet de Roblox multiplie l'écart au gris par
+-- (1 + Saturation) : on multiplie ce facteur, pas la valeur, pour gagner autant de jour, de nuit et sous la pluie.
+function LightingRig.worldSaturation(saturation: number, factor: number?): number
+	local world: number = factor or LightingData.saturationMonde
+	return math.clamp((1 + saturation) * world - 1, -1, 1)
+end
+
 -- Valeurs cibles de chaque objet pour un éclairage donné (sortie de DayNight.lighting).
 function LightingRig.goals(hourly: any, options: Options?): Goals
 	local opts: Options = options or {}
-	local light = LightingRig.withWoods(hourly, opts.forest)
+	local light = LightingMoods.applyAll(LightingRig.withWoods(hourly, opts.forest), opts.moods)
 	local visibility = math.clamp(opts.visibility or 1, 0, 1)
 	local caveAmbient = opts.caveAmbient or 1
 	local caveFog = opts.caveFog or 1
@@ -144,10 +155,11 @@ function LightingRig.goals(hourly: any, options: Options?): Goals
 				caveAmbient
 			),
 			OutdoorAmbient = scaleColor(light.outdoorAmbient, caveAmbient),
-			Brightness = light.brightness * (1 - WEATHER_DIM * lost),
+			Brightness = light.brightness * LightingData.blancMax * (1 - WEATHER_DIM * lost),
 			ColorShift_Top = light.colorShift,
 			ExposureCompensation = light.exposure,
 			EnvironmentDiffuseScale = light.environmentDiffuse,
+			EnvironmentSpecularScale = light.environmentSpecular,
 			FogColor = light.fogColor,
 			FogEnd = light.fogEnd * visibility * caveFog,
 		},
@@ -161,10 +173,12 @@ function LightingRig.goals(hourly: any, options: Options?): Goals
 			Decay = light.atmosphereDecay,
 		},
 		grade = {
-			Saturation = light.gradeSaturation - WEATHER_DESATURATE * lost,
+			Saturation = LightingRig.worldSaturation(
+				light.gradeSaturation - WEATHER_DESATURATE * lost
+			),
 			Contrast = light.gradeContrast,
 			Brightness = light.gradeBrightness,
-			TintColor = light.gradeTint,
+			TintColor = scaleColor(light.gradeTint, LightingData.blancMax),
 		},
 		bloom = { Intensity = light.bloomIntensity * tier.bloomScale },
 		-- Les rayons s'estompent avec la météo : pas de rayons sous la pluie.
