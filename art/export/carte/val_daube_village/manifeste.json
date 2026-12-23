@@ -1,0 +1,10459 @@
+{
+ "version": 1,
+ "domaine": "val_daube_village",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y, base à z = 0 (GLB : Y haut)",
+ "pieces": {
+  "Wall": "torchis des façades",
+  "WallB": "enduit clair (intérieurs, second ton)",
+  "Stone": "pierre des champs",
+  "StoneB": "pierre taillée : seuils, appuis, chaînes d'angle",
+  "Roof": "chaume, ou bardeaux de bois selon le modèle",
+  "RoofB": "faîtage, ou bardeaux d'un second ton",
+  "Wood": "charpente sombre",
+  "WoodB": "planches claires",
+  "Trim": "ferrures",
+  "Glass": "vitres (la nuit : Neon)",
+  "Glow": "lumière : flamme, papier éclairé",
+  "Accent": "bois peint : volets, portes",
+  "AccentB": "tissu, rubans",
+  "Cloth": "toile, draps, papier",
+  "Foliage": "feuillage",
+  "FoliageB": "feuillage clair, choux",
+  "Fleur": "fleurs, fruits",
+  "Paille": "paille, corde, osier",
+  "Cuivre": "cuivre, terre cuite vernie",
+  "Terre": "terre retournée",
+  "Sol": "plancher",
+  "Cuir": "cuir",
+  "Etain": "acier, étain (coutures grises de Haldren)",
+  "Or": "or : une seule chose",
+  "Charbon": "charbon, suie",
+  "Bronze": "bronze de cloche",
+  "Papier": "papier de lanterne",
+  "Pain": "pain, farine, fromage"
+ },
+ "textures": {
+  "RF_chaume": {
+   "matiere": "Grass",
+   "studs_par_carreau": 9,
+   "fichiers": "textures/chaume_*.png"
+  },
+  "RF_torchis": {
+   "matiere": "Plaster",
+   "studs_par_carreau": 15,
+   "fichiers": "textures/torchis_*.png"
+  },
+  "RF_poutre": {
+   "matiere": "Wood",
+   "studs_par_carreau": 7,
+   "fichiers": "textures/poutre_*.png"
+  },
+  "RF_pierre_champs": {
+   "matiere": "Cobblestone",
+   "studs_par_carreau": 14,
+   "fichiers": "textures/pierre_champs_*.png"
+  },
+  "RF_terre": {
+   "matiere": "Ground",
+   "studs_par_carreau": 18,
+   "fichiers": "textures/terre_*.png"
+  }
+ },
+ "groupes": {
+  "maison_longere": [
+   "maison_longere",
+   "maison_longere_interieur"
+  ],
+  "maison_colombage": [
+   "maison_colombage",
+   "maison_colombage_interieur"
+  ],
+  "maison_equerre": [
+   "maison_equerre"
+  ],
+  "maison_perron": [
+   "maison_perron"
+  ],
+  "maison_ronde": [
+   "maison_ronde"
+  ],
+  "maison_tisserands": [
+   "maison_tisserands"
+  ],
+  "maison_grande_ferme": [
+   "maison_grande_ferme"
+  ],
+  "maison_pigeonnier": [
+   "maison_pigeonnier"
+  ],
+  "forge_haldren": [
+   "forge_haldren",
+   "forge_haldren_atelier",
+   "forge_haldren_chambre"
+  ],
+  "auberge_lueur": [
+   "auberge_lueur",
+   "auberge_lueur_salle",
+   "auberge_lueur_etage"
+  ],
+  "tour_cloche": [
+   "cloche_felee",
+   "tour_cloche"
+  ],
+  "cloche_refondue": [
+   "cloche_refondue"
+  ],
+  "halle_marche": [
+   "halle_marche"
+  ],
+  "moulin_brechemoulin": [
+   "moulin_brechemoulin",
+   "moulin_brechemoulin_ailes"
+  ],
+  "lanterne_portee_eteinte": [
+   "lanterne_portee_eteinte"
+  ],
+  "lanterne_portee_allumee": [
+   "lanterne_portee_allumee"
+  ],
+  "lanterne_posee_eteinte": [
+   "lanterne_posee_eteinte"
+  ],
+  "lanterne_posee_allumee": [
+   "lanterne_posee_allumee"
+  ],
+  "guirlande_24": [
+   "guirlande_24"
+  ],
+  "guirlande_40": [
+   "guirlande_40"
+  ],
+  "mat_lanternes": [
+   "mat_lanternes"
+  ],
+  "etal_lanternes": [
+   "etal_lanternes"
+  ],
+  "etal_soupe": [
+   "etal_soupe"
+  ],
+  "etal_fruits_village": [
+   "etal_fruits_village"
+  ],
+  "etal_jouets": [
+   "etal_jouets"
+  ],
+  "etal_renverse": [
+   "etal_renverse"
+  ],
+  "estrade_musiciens": [
+   "estrade_musiciens"
+  ],
+  "banc_fete": [
+   "banc_fete"
+  ],
+  "table_fete": [
+   "table_fete"
+  ],
+  "puits_village": [
+   "puits_village"
+  ],
+  "four_a_pain": [
+   "four_a_pain"
+  ]
+ },
+ "modeles": [
+  {
+   "nom": "maison_longere",
+   "groupe": "maison_longere",
+   "lot": "maisons",
+   "fichier": "maison_longere.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 16409,
+    "StoneB": 426,
+    "Wall": 400,
+    "WallB": 198,
+    "Stone": 846,
+    "Wood": 3968,
+    "Accent": 660,
+    "Trim": 982,
+    "Glow": 32,
+    "Glass": 72,
+    "WoodB": 934,
+    "Foliage": 2144,
+    "Fleur": 115,
+    "Paille": 2020,
+    "Roof": 3612
+   },
+   "taille": [
+    56.76,
+    39.57,
+    32.74
+   ],
+   "emprise": {
+    "min": [
+     -25.39,
+     -26.93,
+     -0.15
+    ],
+    "max": [
+     31.37,
+     12.64,
+     32.59
+    ]
+   },
+   "couleurs_defaut": {
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Wall": [
+     226,
+     205,
+     164
+    ],
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Accent": [
+     92,
+     128,
+     118
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Roof": [
+     182,
+     150,
+     100
+    ]
+   },
+   "matieres": {
+    "StoneB": "Limestone",
+    "Wall": "Plaster",
+    "WallB": "Plaster",
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Paille": "Grass",
+    "Roof": "Grass"
+   },
+   "textures": {
+    "StoneB": "RF_pierre_lisse",
+    "Wall": "RF_torchis",
+    "WallB": "RF_torchis",
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_poutre",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Paille": "RF_chaume",
+    "Roof": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Longère de chaume : salle ouverte sous charpente, étable accolée plus basse, potager clos. Intérieur dans maison_longere_interieur.",
+   "porte": [
+    -4.3,
+    -12.0,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      -4.3,
+      -12.0,
+      0.5
+     ],
+     "largeur": 5.0,
+     "hauteur": 8.5
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      -3.5,
+      0.0,
+      -0.25
+     ],
+     "taille": [
+      37.0,
+      19.0,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.4,
+      -8.9,
+      7.1
+     ],
+     "taille": [
+      15.2,
+      1.2,
+      14.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.3,
+      -8.9,
+      11.6
+     ],
+     "taille": [
+      5.0,
+      1.2,
+      5.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      -8.9,
+      7.1
+     ],
+     "taille": [
+      16.8,
+      1.2,
+      14.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.5,
+      8.9,
+      6.75
+     ],
+     "taille": [
+      37.0,
+      1.2,
+      13.5
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.4,
+      0.0,
+      6.0
+     ],
+     "taille": [
+      19.0,
+      1.2,
+      12.0
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.4,
+      0.0,
+      6.0
+     ],
+     "taille": [
+      19.0,
+      1.2,
+      12.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.0,
+      -7.5,
+      4.7
+     ],
+     "taille": [
+      4.0,
+      1.0,
+      9.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.75,
+      -7.5,
+      8.5
+     ],
+     "taille": [
+      5.5,
+      1.0,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      26.25,
+      -7.5,
+      4.7
+     ],
+     "taille": [
+      3.5,
+      1.0,
+      9.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      27.5,
+      0.25,
+      4.7
+     ],
+     "taille": [
+      16.5,
+      1.0,
+      9.4
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.5,
+      8.0,
+      4.7
+     ],
+     "taille": [
+      13.0,
+      1.0,
+      9.4
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     -19.6,
+     0.0,
+     33.0
+    ],
+    "banc": [
+     -10.0,
+     -11.2,
+     0.0
+    ],
+    "potager": [
+     -13.0,
+     -20.5,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -0.3,
+      -10.8,
+      7.22
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "maison_longere_interieur",
+   "groupe": "maison_longere",
+   "lot": "maisons",
+   "fichier": "maison_longere_interieur.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 8814,
+    "Sol": 12,
+    "StoneB": 312,
+    "Trim": 1344,
+    "Wood": 932,
+    "WoodB": 1584,
+    "WallB": 12,
+    "Glow": 292,
+    "Cuivre": 1228,
+    "Cloth": 1030,
+    "Pain": 948,
+    "AccentB": 384,
+    "Paille": 624,
+    "Foliage": 112
+   },
+   "taille": [
+    34.72,
+    17.08,
+    12.26
+   ],
+   "emprise": {
+    "min": [
+     -20.93,
+     -8.31,
+     0.5
+    ],
+    "max": [
+     13.79,
+     8.77,
+     12.76
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     150,
+     116,
+     80
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ],
+    "AccentB": [
+     176,
+     84,
+     60
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ]
+   },
+   "matieres": {
+    "Sol": "WoodPlanks",
+    "StoneB": "Limestone",
+    "Trim": "Metal",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "WallB": "Plaster",
+    "Glow": "Neon",
+    "Cuivre": "Metal",
+    "Cloth": "Fabric",
+    "Pain": "SmoothPlastic",
+    "AccentB": "Fabric",
+    "Paille": "Grass",
+    "Foliage": "LeafyGrass"
+   },
+   "textures": {
+    "Sol": "RF_parquet",
+    "StoneB": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "WallB": "RF_torchis",
+    "Cuivre": "RF_metal_martele",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Salle de la longère : âtre et marmite, table, lit clos, buffet, rouet. À charger seulement de près.",
+   "collisions": [
+    {
+     "centre": [
+      -19.1,
+      -0.0,
+      5.6
+     ],
+     "taille": [
+      7.0,
+      3.4,
+      10.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.5,
+      1.5,
+      2.22
+     ],
+     "taille": [
+      7.0,
+      3.2,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.0,
+      7.2,
+      4.32
+     ],
+     "taille": [
+      4.6,
+      1.9,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.8,
+      4.2,
+      1.82
+     ],
+     "taille": [
+      4.4,
+      7.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.8,
+      -1.4,
+      1.52
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "habitant_atre": [
+     -14.5,
+     0.0,
+     0.6
+    ],
+    "habitant_rouet": [
+     9.0,
+     -4.0,
+     0.6
+    ],
+    "lit": [
+     6.0,
+     3.0,
+     0.6
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -19.0,
+      -0.0,
+      2.5
+     ],
+     "couleur": [
+      255,
+      160,
+      80
+     ],
+     "portee": 30,
+     "intensite": 2.2
+    },
+    {
+     "position": [
+      -17.7,
+      -1.6,
+      8.93
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -9.4,
+      1.0,
+      5.02
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    }
+   ]
+  },
+  {
+   "nom": "maison_colombage",
+   "groupe": "maison_colombage",
+   "lot": "maisons",
+   "fichier": "maison_colombage.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 14194,
+    "StoneB": 692,
+    "Stone": 1054,
+    "WallB": 262,
+    "Wood": 4588,
+    "Accent": 1620,
+    "Trim": 1582,
+    "Glow": 32,
+    "Glass": 156,
+    "WoodB": 940,
+    "Foliage": 232,
+    "Fleur": 140,
+    "Roof": 1914,
+    "RoofB": 710,
+    "Wall": 272
+   },
+   "taille": [
+    30.97,
+    33.92,
+    51.67
+   ],
+   "emprise": {
+    "min": [
+     -15.39,
+     -18.62,
+     -0.12
+    ],
+    "max": [
+     15.58,
+     15.3,
+     51.55
+    ]
+   },
+   "couleurs_defaut": {
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Accent": [
+     150,
+     66,
+     48
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Roof": [
+     132,
+     104,
+     78
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ],
+    "Wall": [
+     232,
+     214,
+     176
+    ]
+   },
+   "matieres": {
+    "StoneB": "Limestone",
+    "Stone": "Cobblestone",
+    "WallB": "Plaster",
+    "Wood": "Wood",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Wall": "Plaster"
+   },
+   "textures": {
+    "StoneB": "RF_pierre_lisse",
+    "Stone": "RF_pierre_champs",
+    "WallB": "RF_torchis",
+    "Wood": "RF_poutre",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Wall": "RF_torchis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Haute maison à colombage : rez-de-chaussée de pierre, étage en encorbellement, pignon sur rue, bardeaux. Deux niveaux visitables.",
+   "porte": [
+    0.1,
+    -13.5,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      0.1,
+      -13.5,
+      0.5
+     ],
+     "largeur": 5.0,
+     "hauteur": 8.5
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -0.25
+     ],
+     "taille": [
+      22.0,
+      22.0,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.7,
+      -10.35,
+      7.0
+     ],
+     "taille": [
+      8.6,
+      1.3,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.1,
+      -10.35,
+      11.5
+     ],
+     "taille": [
+      5.0,
+      1.3,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.8,
+      -10.35,
+      7.0
+     ],
+     "taille": [
+      8.4,
+      1.3,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.35,
+      0.0,
+      7.0
+     ],
+     "taille": [
+      22.0,
+      1.3,
+      14.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      10.35,
+      7.0
+     ],
+     "taille": [
+      22.0,
+      1.3,
+      14.0
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.35,
+      0.0,
+      7.0
+     ],
+     "taille": [
+      22.0,
+      1.3,
+      14.0
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -12.05,
+      21.4
+     ],
+     "taille": [
+      25.0,
+      0.9,
+      13.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.05,
+      0.0,
+      21.4
+     ],
+     "taille": [
+      25.0,
+      0.9,
+      13.2
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      12.05,
+      21.4
+     ],
+     "taille": [
+      25.0,
+      0.9,
+      13.2
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.05,
+      0.0,
+      21.4
+     ],
+     "taille": [
+      25.0,
+      0.9,
+      13.2
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     -7.4,
+     7.0,
+     52.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      4.1,
+      -12.3,
+      7.22
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "maison_colombage_interieur",
+   "groupe": "maison_colombage",
+   "lot": "maisons",
+   "fichier": "maison_colombage_interieur.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 11768,
+    "Sol": 120,
+    "Wood": 2036,
+    "WoodB": 2084,
+    "StoneB": 424,
+    "Trim": 1216,
+    "WallB": 12,
+    "Glow": 328,
+    "Cuivre": 1260,
+    "Cloth": 2268,
+    "Paille": 636,
+    "Pain": 880,
+    "AccentB": 308,
+    "Foliage": 140,
+    "Accent": 56
+   },
+   "taille": [
+    23.76,
+    23.93,
+    28.16
+   ],
+   "emprise": {
+    "min": [
+     -11.86,
+     -11.95,
+     0.34
+    ],
+    "max": [
+     11.9,
+     11.98,
+     28.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     150,
+     116,
+     80
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ],
+    "AccentB": [
+     196,
+     150,
+     70
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Accent": [
+     86,
+     118,
+     112
+    ]
+   },
+   "matieres": {
+    "Sol": "WoodPlanks",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "StoneB": "Limestone",
+    "Trim": "Metal",
+    "WallB": "Plaster",
+    "Glow": "Neon",
+    "Cuivre": "Metal",
+    "Cloth": "Fabric",
+    "Paille": "Grass",
+    "Pain": "SmoothPlastic",
+    "AccentB": "Fabric",
+    "Foliage": "LeafyGrass",
+    "Accent": "Wood"
+   },
+   "textures": {
+    "Sol": "RF_parquet",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "StoneB": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "WallB": "RF_torchis",
+    "Cuivre": "RF_metal_martele",
+    "Cloth": "RF_tapis",
+    "Paille": "RF_chaume",
+    "AccentB": "RF_tapis",
+    "Accent": "RF_bois"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Haute maison : cuisine et table en bas, escalier, chambre et métier à l'étage.",
+   "collisions": [
+    {
+     "centre": [
+      -2.05,
+      0.0,
+      14.5
+     ],
+     "taille": [
+      15.3,
+      19.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.65,
+      0.0,
+      14.5
+     ],
+     "taille": [
+      0.1,
+      19.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.6,
+      -9.1,
+      14.5
+     ],
+     "taille": [
+      4.0,
+      1.2,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.6,
+      8.25,
+      14.5
+     ],
+     "taille": [
+      4.0,
+      2.9,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -10.65,
+      14.5
+     ],
+     "taille": [
+      23.2,
+      1.9,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      10.65,
+      14.5
+     ],
+     "taille": [
+      23.2,
+      1.9,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.65,
+      0.0,
+      14.5
+     ],
+     "taille": [
+      1.9,
+      19.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.65,
+      0.0,
+      14.5
+     ],
+     "taille": [
+      1.9,
+      19.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.6,
+      -0.66,
+      7.43
+     ],
+     "taille": [
+      3.8,
+      21.23,
+      1.0
+     ],
+     "rot_z": -0.0,
+     "pente": 0.7454
+    },
+    {
+     "centre": [
+      5.5,
+      -0.85,
+      17.0
+     ],
+     "taille": [
+      0.6,
+      15.3,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.55,
+      -8.5,
+      17.0
+     ],
+     "taille": [
+      4.1,
+      0.6,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      1.5,
+      5.6
+     ],
+     "taille": [
+      6.4,
+      3.4,
+      10.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.5,
+      2.0,
+      2.22
+     ],
+     "taille": [
+      6.6,
+      3.0,
+      3.2
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.5,
+      8.5,
+      4.32
+     ],
+     "taille": [
+      5.0,
+      1.9,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      -8.4,
+      1.52
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.4,
+      5.8,
+      16.2
+     ],
+     "taille": [
+      4.4,
+      7.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.5,
+      6.6,
+      16.2
+     ],
+     "taille": [
+      3.6,
+      6.4,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.2,
+      -3.0,
+      18.7
+     ],
+     "taille": [
+      4.6,
+      1.9,
+      7.4
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.4,
+      0.2,
+      15.9
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.4,
+      -9.4,
+      16.6
+     ],
+     "taille": [
+      5.0,
+      2.4,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "habitant_table": [
+     -5.6,
+     1.8,
+     0.6
+    ],
+    "etage": [
+     0.0,
+     -4.0,
+     15.0
+    ],
+    "metier": [
+     1.8,
+     -4.4,
+     15.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -7.9,
+      1.5,
+      2.5
+     ],
+     "couleur": [
+      255,
+      160,
+      80
+     ],
+     "portee": 30,
+     "intensite": 2.2
+    },
+    {
+     "position": [
+      -6.6,
+      -0.1,
+      8.93
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -1.8,
+      2.9,
+      5.02
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -4.6,
+      -9.4,
+      19.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    }
+   ]
+  },
+  {
+   "nom": "maison_equerre",
+   "groupe": "maison_equerre",
+   "lot": "maisons",
+   "fichier": "maison_equerre.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 16451,
+    "Wall": 520,
+    "Stone": 1146,
+    "Wood": 3920,
+    "StoneB": 430,
+    "Accent": 1380,
+    "Trim": 1570,
+    "Glow": 64,
+    "Glass": 132,
+    "WoodB": 1180,
+    "Roof": 3516,
+    "RoofB": 1412,
+    "Foliage": 360,
+    "Fleur": 405,
+    "Paille": 416
+   },
+   "taille": [
+    37.66,
+    38.98,
+    35.82
+   ],
+   "emprise": {
+    "min": [
+     -19.64,
+     -20.09,
+     -0.15
+    ],
+    "max": [
+     18.02,
+     18.88,
+     35.66
+    ]
+   },
+   "couleurs_defaut": {
+    "Wall": [
+     222,
+     190,
+     146
+    ],
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Accent": [
+     78,
+     104,
+     132
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Roof": [
+     140,
+     100,
+     72
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ]
+   },
+   "matieres": {
+    "Wall": "Plaster",
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "StoneB": "Limestone",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Paille": "Grass"
+   },
+   "textures": {
+    "Wall": "RF_torchis",
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_poutre",
+    "StoneB": "RF_pierre_lisse",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Maison en équerre : aile de pierre et colombage, pignon croisé sur cour, galerie d'angle à poteaux, lucarne.",
+   "porte": [
+    6.85,
+    -4.5,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      6.85,
+      -4.5,
+      0.5
+     ],
+     "largeur": 4.7,
+     "hauteur": 8.5
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      6.0,
+      9.0
+     ],
+     "taille": [
+      32.0,
+      16.0,
+      18.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      -9.0,
+      9.0
+     ],
+     "taille": [
+      16.0,
+      18.0,
+      18.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     -13.0,
+     9.6,
+     36.0
+    ],
+    "banc": [
+     13.0,
+     -5.4,
+     0.5
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      10.7,
+      -3.3,
+      7.22
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      8.0,
+      -8.6,
+      8.24
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.8,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "maison_perron",
+   "groupe": "maison_perron",
+   "lot": "maisons",
+   "fichier": "maison_perron.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 11253,
+    "Stone": 1536,
+    "Wood": 2026,
+    "StoneB": 912,
+    "Accent": 780,
+    "Trim": 1638,
+    "Glow": 32,
+    "Glass": 108,
+    "WoodB": 200,
+    "Foliage": 860,
+    "Fleur": 305,
+    "Paille": 714,
+    "Roof": 2142
+   },
+   "taille": [
+    40.64,
+    30.98,
+    41.69
+   ],
+   "emprise": {
+    "min": [
+     -17.91,
+     -17.69,
+     -0.14
+    ],
+    "max": [
+     22.72,
+     13.29,
+     41.55
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     186,
+     172,
+     146
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Accent": [
+     118,
+     96,
+     58
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Roof": [
+     182,
+     150,
+     100
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "StoneB": "Limestone",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Paille": "Grass",
+    "Roof": "Grass"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_poutre",
+    "StoneB": "RF_pierre_lisse",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Paille": "RF_chaume",
+    "Roof": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Maison de pierre des champs : cave voûtée à porte barrée (une porte fermée qui intrigue), perron de pierre, chaume à croupes.",
+   "porte": [
+    5.3,
+    -12.5,
+    9.0
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      5.3,
+      -12.5,
+      9.0
+     ],
+     "largeur": 4.6,
+     "hauteur": 8.6
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "taille": [
+      28.0,
+      20.0,
+      28.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.2,
+      -12.5,
+      4.5
+     ],
+     "taille": [
+      7.6,
+      5.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.78,
+      -12.6,
+      4.08
+     ],
+     "taille": [
+      4.6,
+      16.73,
+      1.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.5681
+    }
+   ],
+   "points": {
+    "fumee": [
+     8.5,
+     3.5,
+     42.0
+    ],
+    "perron": [
+     6.0,
+     -13.0,
+     9.0
+    ],
+    "cave_fermee": [
+     -7.3,
+     -13.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      9.1,
+      -11.3,
+      15.8
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "maison_ronde",
+   "groupe": "maison_ronde",
+   "lot": "maisons",
+   "fichier": "maison_ronde.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 9592,
+    "Wall": 552,
+    "Wood": 1048,
+    "StoneB": 278,
+    "Accent": 615,
+    "Trim": 668,
+    "Stone": 500,
+    "Glass": 48,
+    "WoodB": 336,
+    "Foliage": 504,
+    "Fleur": 195,
+    "Roof": 2100,
+    "Paille": 2716,
+    "Glow": 32
+   },
+   "taille": [
+    33.85,
+    36.1,
+    32.5
+   ],
+   "emprise": {
+    "min": [
+     -20.26,
+     -22.41,
+     -0.14
+    ],
+    "max": [
+     13.59,
+     13.69,
+     32.37
+    ]
+   },
+   "couleurs_defaut": {
+    "Wall": [
+     238,
+     222,
+     188
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Accent": [
+     196,
+     146,
+     62
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Roof": [
+     182,
+     150,
+     100
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "matieres": {
+    "Wall": "Plaster",
+    "Wood": "Wood",
+    "StoneB": "Limestone",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Stone": "Cobblestone",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Roof": "Grass",
+    "Paille": "Grass",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Wall": "RF_torchis",
+    "Wood": "RF_poutre",
+    "StoneB": "RF_pierre_lisse",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "Stone": "RF_pierre_champs",
+    "WoodB": "RF_bois",
+    "Roof": "RF_chaume",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Chaumière ronde de l'apicultrice : cône de chaume, porche en œil, rang de ruches, jardin de fleurs.",
+   "porte": [
+    0.0,
+    -12.5,
+    0.4
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      0.0,
+      -12.5,
+      0.4
+     ],
+     "largeur": 4.46,
+     "hauteur": 8.5
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "taille": [
+      18.0,
+      18.0,
+      18.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "taille": [
+      18.0,
+      18.0,
+      18.0
+     ],
+     "rot_z": 0.7854,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.5,
+      -6.0,
+      3.0
+     ],
+     "taille": [
+      11.4,
+      2.4,
+      6.0
+     ],
+     "rot_z": 1.0821,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     5.2,
+     5.2,
+     33.0
+    ],
+    "ruches": [
+     -12.0,
+     -9.0,
+     0.0
+    ],
+    "banc": [
+     7.0,
+     -13.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -13.1,
+      9.28
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.099999999999998,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "maison_tisserands",
+   "groupe": "maison_tisserands",
+   "lot": "maisons",
+   "fichier": "maison_tisserands.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 14890,
+    "Stone": 1214,
+    "Wood": 3976,
+    "StoneB": 340,
+    "Accent": 2160,
+    "Trim": 1774,
+    "Glow": 32,
+    "Glass": 192,
+    "Wall": 482,
+    "WoodB": 1120,
+    "AccentB": 312,
+    "Cloth": 216,
+    "Roof": 2250,
+    "RoofB": 822
+   },
+   "taille": [
+    44.81,
+    33.23,
+    45.69
+   ],
+   "emprise": {
+    "min": [
+     -24.55,
+     -20.22,
+     -0.19
+    ],
+    "max": [
+     20.26,
+     13.01,
+     45.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Accent": [
+     74,
+     96,
+     134
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "Wall": [
+     214,
+     182,
+     150
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "AccentB": [
+     182,
+     74,
+     58
+    ],
+    "Cloth": [
+     222,
+     186,
+     92
+    ],
+    "Roof": [
+     118,
+     100,
+     84
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "StoneB": "Limestone",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "Wall": "Plaster",
+    "WoodB": "Wood",
+    "AccentB": "Fabric",
+    "Cloth": "Fabric",
+    "Roof": "Wood",
+    "RoofB": "Wood"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_poutre",
+    "StoneB": "RF_pierre_lisse",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "Wall": "RF_torchis",
+    "WoodB": "RF_bois",
+    "AccentB": "RF_tapis",
+    "Cloth": "RF_tapis",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Maison des tisserands : longue galerie de séchage sous l'avant-toit, étoffes teintes, cuves de teinture, escalier dehors.",
+   "porte": [
+    -7.6,
+    -8.5,
+    0.4
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      -7.6,
+      -8.5,
+      0.4
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.4
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      1.5,
+      14.0
+     ],
+     "taille": [
+      36.0,
+      15.0,
+      28.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -19.0,
+      -9.0,
+      6.2
+     ],
+     "taille": [
+      3.6,
+      16.4,
+      1.0
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.9151
+    }
+   ],
+   "points": {
+    "fumee": [
+     12.0,
+     4.0,
+     46.0
+    ],
+    "cuves": [
+     0.0,
+     -14.6,
+     0.0
+    ],
+    "galerie": [
+     0.0,
+     -9.0,
+     13.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -3.7,
+      -7.3,
+      7.04
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "maison_grande_ferme",
+   "groupe": "maison_grande_ferme",
+   "lot": "maisons",
+   "fichier": "maison_grande_ferme.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 19346,
+    "Stone": 1746,
+    "Wall": 316,
+    "Wood": 4908,
+    "StoneB": 384,
+    "Accent": 1620,
+    "Trim": 1366,
+    "Glow": 32,
+    "Glass": 144,
+    "WoodB": 1244,
+    "Foliage": 168,
+    "Fleur": 489,
+    "Roof": 1446,
+    "RoofB": 750,
+    "Paille": 4733
+   },
+   "taille": [
+    73.07,
+    46.95,
+    46.97
+   ],
+   "emprise": {
+    "min": [
+     -38.3,
+     -30.44,
+     -0.4
+    ],
+    "max": [
+     34.77,
+     16.52,
+     46.58
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Wall": [
+     230,
+     198,
+     142
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Accent": [
+     104,
+     124,
+     72
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Roof": [
+     132,
+     104,
+     78
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ],
+    "Paille": [
+     200,
+     164,
+     98
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "Wall": "Plaster",
+    "Wood": "Wood",
+    "StoneB": "Limestone",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Paille": "Grass"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "Wall": "RF_torchis",
+    "Wood": "RF_poutre",
+    "StoneB": "RF_pierre_lisse",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Grande ferme : logis à colombage sous bardeaux, longue grange de chaume à porte charretière, palan à foin, cour close, meule.",
+   "porte": [
+    -24.0,
+    -11.5,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      -24.0,
+      -11.5,
+      0.5
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.5
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      -24.0,
+      1.0,
+      13.0
+     ],
+     "taille": [
+      24.0,
+      20.0,
+      26.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.0,
+      2.0,
+      11.0
+     ],
+     "taille": [
+      40.0,
+      22.0,
+      22.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      19.0,
+      -22.0,
+      4.0
+     ],
+     "taille": [
+      7.4,
+      7.4,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     -16.0,
+     5.4,
+     45.6
+    ],
+    "cour": [
+     0.0,
+     -20.0,
+     0.0
+    ],
+    "grange": [
+     7.0,
+     -11.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -20.1,
+      -10.3,
+      7.22
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "maison_pigeonnier",
+   "groupe": "maison_pigeonnier",
+   "lot": "maisons",
+   "fichier": "maison_pigeonnier.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 18824,
+    "Wall": 488,
+    "Stone": 1114,
+    "Wood": 2144,
+    "StoneB": 1960,
+    "Accent": 2126,
+    "Trim": 2754,
+    "Glow": 44,
+    "Glass": 96,
+    "WoodB": 1708,
+    "Foliage": 112,
+    "Fleur": 142,
+    "Roof": 2797,
+    "RoofB": 1181,
+    "Cuivre": 2158
+   },
+   "taille": [
+    54.87,
+    31.33,
+    49.28
+   ],
+   "emprise": {
+    "min": [
+     -19.44,
+     -19.28,
+     -0.14
+    ],
+    "max": [
+     35.44,
+     12.04,
+     49.14
+    ]
+   },
+   "couleurs_defaut": {
+    "Wall": [
+     236,
+     218,
+     186
+    ],
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Accent": [
+     68,
+     112,
+     92
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Roof": [
+     150,
+     92,
+     66
+    ],
+    "RoofB": [
+     122,
+     74,
+     56
+    ],
+    "Cuivre": [
+     198,
+     122,
+     82
+    ]
+   },
+   "matieres": {
+    "Wall": "Plaster",
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "StoneB": "Limestone",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Cuivre": "Plaster"
+   },
+   "textures": {
+    "Wall": "RF_torchis",
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_poutre",
+    "StoneB": "RF_pierre_lisse",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Cuivre": "RF_torchis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Maison du potier : corps bas à croupes, tour-pigeonnier penchée, appentis ouvert garni de pots, four de cuisson bombé.",
+   "porte": [
+    1.4,
+    -10.5,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      1.4,
+      -10.5,
+      0.5
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.5
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      8.0,
+      0.5,
+      9.0
+     ],
+     "taille": [
+      26.0,
+      17.0,
+      18.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.5,
+      -1.0,
+      18.0
+     ],
+     "taille": [
+      11.0,
+      11.0,
+      36.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      25.0,
+      -15.0,
+      3.0
+     ],
+     "taille": [
+      8.0,
+      8.0,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     15.5,
+     3.0,
+     32.0
+    ],
+    "fumee_four": [
+     25.0,
+     -15.0,
+     8.0
+    ],
+    "tour_de_potier": [
+     25.0,
+     -4.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      5.3,
+      -9.3,
+      7.22
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      25.0,
+      -20.0,
+      2.4
+     ],
+     "couleur": [
+      255,
+      150,
+      70
+     ],
+     "portee": 16,
+     "intensite": 1.2
+    }
+   ]
+  },
+  {
+   "nom": "forge_haldren",
+   "groupe": "forge_haldren",
+   "lot": "lieux",
+   "fichier": "forge_haldren.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 18794,
+    "StoneB": 1212,
+    "Stone": 1828,
+    "WallB": 352,
+    "Wood": 5332,
+    "Accent": 1872,
+    "Trim": 1896,
+    "Glow": 208,
+    "Glass": 180,
+    "WoodB": 1488,
+    "Foliage": 300,
+    "Fleur": 100,
+    "Wall": 348,
+    "RoofB": 1080,
+    "Roof": 2598
+   },
+   "taille": [
+    46.22,
+    40.8,
+    54.42
+   ],
+   "emprise": {
+    "min": [
+     -23.46,
+     -22.62,
+     -0.25
+    ],
+    "max": [
+     22.76,
+     18.19,
+     54.17
+    ]
+   },
+   "couleurs_defaut": {
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Stone": [
+     166,
+     152,
+     132
+    ],
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Accent": [
+     62,
+     86,
+     92
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Wall": [
+     214,
+     194,
+     158
+    ],
+    "RoofB": [
+     128,
+     104,
+     80
+    ],
+    "Roof": [
+     112,
+     98,
+     88
+    ]
+   },
+   "matieres": {
+    "StoneB": "Limestone",
+    "Stone": "Cobblestone",
+    "WallB": "Plaster",
+    "Wood": "Wood",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Glass": "Glass",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Wall": "Plaster",
+    "RoofB": "Wood",
+    "Roof": "Wood"
+   },
+   "textures": {
+    "StoneB": "RF_pierre_lisse",
+    "Stone": "RF_pierre_champs",
+    "WallB": "RF_torchis",
+    "Wood": "RF_poutre",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Wall": "RF_torchis",
+    "RoofB": "RF_bois",
+    "Roof": "RF_bois"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Forge de Maître Haldren, lieu central de l'histoire : grande arche ouverte, cheminée géante, lanterneau rougeoyant, auge de source.",
+   "porte": [
+    -9.9,
+    -15.5,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      -9.9,
+      -15.5,
+      0.5
+     ],
+     "largeur": 5.0,
+     "hauteur": 8.7
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.4,
+      -0.25
+     ],
+     "taille": [
+      36.0,
+      26.8,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.2,
+      -12.25,
+      7.3
+     ],
+     "taille": [
+      5.6,
+      1.5,
+      14.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.9,
+      -12.25,
+      11.9
+     ],
+     "taille": [
+      5.0,
+      1.5,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.2,
+      -12.25,
+      7.3
+     ],
+     "taille": [
+      8.4,
+      1.5,
+      14.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.0,
+      -12.25,
+      13.0
+     ],
+     "taille": [
+      14.0,
+      1.5,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.5,
+      -12.25,
+      7.3
+     ],
+     "taille": [
+      3.0,
+      1.5,
+      14.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.25,
+      0.0,
+      7.3
+     ],
+     "taille": [
+      26.0,
+      1.5,
+      14.6
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      12.25,
+      7.3
+     ],
+     "taille": [
+      36.0,
+      1.5,
+      14.6
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.25,
+      0.0,
+      7.3
+     ],
+     "taille": [
+      26.0,
+      1.5,
+      14.6
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -13.9,
+      21.05
+     ],
+     "taille": [
+      36.0,
+      1.0,
+      12.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.7,
+      21.05
+     ],
+     "taille": [
+      27.4,
+      1.0,
+      12.9
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      12.5,
+      21.05
+     ],
+     "taille": [
+      36.0,
+      1.0,
+      12.9
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      -0.7,
+      21.05
+     ],
+     "taille": [
+      27.4,
+      1.0,
+      12.9
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.0,
+      2.0,
+      11.0
+     ],
+     "taille": [
+      5.0,
+      9.6,
+      22.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.9,
+      -20.4,
+      5.0
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.0,
+      -20.4,
+      5.0
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.2,
+      -2.0,
+      1.3
+     ],
+     "taille": [
+      3.2,
+      9.0,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.4,
+      -11.0,
+      2.0
+     ],
+     "taille": [
+      3.8,
+      1.8,
+      4.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     19.5,
+     2.0,
+     54.0
+    ],
+    "eau_de_source": [
+     -23.8,
+     -2.0,
+     0.0
+    ],
+    "devant_forge": [
+     9.0,
+     -23.0,
+     0.0
+    ],
+    "banc": [
+     -9.6,
+     -17.6,
+     0.0
+    ],
+    "enseigne": [
+     -2.2,
+     -17.5,
+     11.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -5.9,
+      -14.3,
+      7.38
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      7.0,
+      -0.7,
+      46.4
+     ],
+     "couleur": [
+      255,
+      150,
+      70
+     ],
+     "portee": 18,
+     "intensite": 1
+    }
+   ]
+  },
+  {
+   "nom": "forge_haldren_atelier",
+   "groupe": "forge_haldren",
+   "lot": "lieux",
+   "fichier": "forge_haldren_atelier.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 20022,
+    "Charbon": 776,
+    "Sol": 72,
+    "StoneB": 768,
+    "Glow": 1616,
+    "Trim": 3822,
+    "Wood": 1396,
+    "Cloth": 2152,
+    "WoodB": 2124,
+    "Cuivre": 1128,
+    "Etain": 2156,
+    "Accent": 270,
+    "Paille": 3528,
+    "AccentB": 152,
+    "Or": 62
+   },
+   "taille": [
+    34.27,
+    25.83,
+    18.68
+   ],
+   "emprise": {
+    "min": [
+     -17.1,
+     -14.14,
+     0.39
+    ],
+    "max": [
+     17.16,
+     11.69,
+     19.07
+    ]
+   },
+   "couleurs_defaut": {
+    "Charbon": [
+     40,
+     37,
+     36
+    ],
+    "Sol": [
+     150,
+     116,
+     80
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "WoodB": [
+     140,
+     104,
+     70
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Etain": [
+     168,
+     172,
+     176
+    ],
+    "Accent": [
+     62,
+     86,
+     92
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "AccentB": [
+     150,
+     66,
+     48
+    ],
+    "Or": [
+     236,
+     184,
+     74
+    ]
+   },
+   "matieres": {
+    "Charbon": "Slate",
+    "Sol": "WoodPlanks",
+    "StoneB": "Limestone",
+    "Glow": "Neon",
+    "Trim": "Metal",
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "WoodB": "Wood",
+    "Cuivre": "Metal",
+    "Etain": "Metal",
+    "Accent": "Wood",
+    "Paille": "Grass",
+    "AccentB": "Fabric",
+    "Or": "Metal"
+   },
+   "textures": {
+    "Charbon": "RF_pierre_sombre",
+    "Sol": "RF_parquet",
+    "StoneB": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_poutre",
+    "Cloth": "RF_tapis",
+    "WoodB": "RF_bois",
+    "Cuivre": "RF_metal_martele",
+    "Etain": "RF_metal_brosse",
+    "Accent": "RF_bois",
+    "Paille": "RF_chaume",
+    "AccentB": "RF_tapis",
+    "Or": "RF_metal_brosse"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Atelier : foyer et hotte, soufflet, grande enclume et petite enclume de gauchère, établi et lanternes à couture d'étain, table du maître, tablier au clou, étagère haute avec LA tasse d'enfant réparée à l'or (pièce `Or`, unique au jeu).",
+   "collisions": [
+    {
+     "centre": [
+      14.0,
+      2.0,
+      4.62
+     ],
+     "taille": [
+      7.6,
+      4.9,
+      8.0
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.4,
+      -6.9,
+      3.62
+     ],
+     "taille": [
+      6.4,
+      4.0,
+      6.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.6,
+      -0.6,
+      2.24
+     ],
+     "taille": [
+      2.97,
+      2.7,
+      3.25
+     ],
+     "rot_z": -2.7925,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.0,
+      -6.6,
+      1.79
+     ],
+     "taille": [
+      1.76,
+      1.6,
+      2.35
+     ],
+     "rot_z": -0.3491,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.2,
+      9.4,
+      1.62
+     ],
+     "taille": [
+      3.4,
+      3.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.2,
+      9.6,
+      2.32
+     ],
+     "taille": [
+      9.2,
+      3.2,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.4,
+      -5.6,
+      2.27
+     ],
+     "taille": [
+      5.4,
+      3.0,
+      3.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.2,
+      -1.2,
+      4.12
+     ],
+     "taille": [
+      4.2,
+      1.9,
+      7.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.25,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      2.5,
+      23.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.45,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      16.1,
+      23.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.8,
+      -2.45,
+      15.0
+     ],
+     "taille": [
+      14.4,
+      18.1,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.8,
+      11.45,
+      15.0
+     ],
+     "taille": [
+      14.4,
+      0.1,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -12.9,
+      15.0
+     ],
+     "taille": [
+      34.0,
+      2.8,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.46,
+      9.0,
+      7.71
+     ],
+     "taille": [
+      3.8,
+      20.57,
+      1.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.8088
+    }
+   ],
+   "points": {
+    "decor_tasse_or": [
+     -15.85,
+     -5.6,
+     10.42
+    ],
+    "haldren_enclume": [
+     5.2,
+     -2.6,
+     0.62
+    ],
+    "haldren_etabli": [
+     6.0,
+     6.2,
+     0.62
+    ],
+    "table_du_maitre": [
+     -10.4,
+     -9.6,
+     0.62
+    ],
+    "foyer": [
+     9.4,
+     2.4,
+     0.62
+    ],
+    "petite_enclume": [
+     -0.8,
+     -8.2,
+     0.62
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      12.5,
+      2.0,
+      5.62
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 36,
+     "intensite": 2.6
+    },
+    {
+     "position": [
+      2.3,
+      10.1,
+      5.08
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12.8,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      9.2,
+      10.4,
+      5.24
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -10.0,
+      -5.5,
+      5.14
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -13.0,
+      3.6,
+      11.12
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -4.6,
+      0.8,
+      11.12
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.0,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "forge_haldren_chambre",
+   "groupe": "forge_haldren",
+   "lot": "lieux",
+   "fichier": "forge_haldren_chambre.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 6242,
+    "WallB": 84,
+    "Wood": 1136,
+    "Accent": 284,
+    "Trim": 1046,
+    "Paille": 1108,
+    "Cloth": 745,
+    "AccentB": 267,
+    "WoodB": 836,
+    "Glow": 48,
+    "Cuivre": 340,
+    "Papier": 336,
+    "Sol": 12
+   },
+   "taille": [
+    34.21,
+    26.41,
+    12.52
+   ],
+   "emprise": {
+    "min": [
+     -17.03,
+     -14.28,
+     15.36
+    ],
+    "max": [
+     17.17,
+     12.13,
+     27.88
+    ]
+   },
+   "couleurs_defaut": {
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Accent": [
+     62,
+     86,
+     92
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     96,
+     104,
+     112
+    ],
+    "WoodB": [
+     140,
+     104,
+     70
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Papier": [
+     240,
+     216,
+     168
+    ],
+    "Sol": [
+     150,
+     116,
+     80
+    ]
+   },
+   "matieres": {
+    "WallB": "Plaster",
+    "Wood": "Wood",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Paille": "Grass",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric",
+    "WoodB": "Wood",
+    "Glow": "Neon",
+    "Cuivre": "Metal",
+    "Papier": "Fabric",
+    "Sol": "WoodPlanks"
+   },
+   "textures": {
+    "WallB": "RF_torchis",
+    "Wood": "RF_poutre",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "Paille": "RF_chaume",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis",
+    "WoodB": "RF_bois",
+    "Cuivre": "RF_metal_martele",
+    "Sol": "RF_parquet"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Chambre de Haldren au-dessus de la forge, et porte close de l'ancienne chambre d'apprentie (ne s'ouvre pas).",
+   "collisions": [
+    {
+     "centre": [
+      6.3,
+      -1.1,
+      21.5
+     ],
+     "taille": [
+      26.2,
+      0.6,
+      12.0
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.3,
+      6.5,
+      17.5
+     ],
+     "taille": [
+      14.6,
+      0.6,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.0,
+      9.05,
+      17.5
+     ],
+     "taille": [
+      0.6,
+      5.1,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.0,
+      -8.6,
+      16.7
+     ],
+     "taille": [
+      4.4,
+      7.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.4,
+      -12.6,
+      16.4
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      -11.6,
+      17.1
+     ],
+     "taille": [
+      4.8,
+      2.6,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      2.0,
+      19.3
+     ],
+     "taille": [
+      5.0,
+      1.9,
+      7.6
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      -5.2,
+      17.5
+     ],
+     "taille": [
+      2.6,
+      2.6,
+      4.0
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "lit": [
+     -10.6,
+     -7.0,
+     15.5
+    ],
+    "fenetre_place": [
+     -8.0,
+     -9.4,
+     15.5
+    ],
+    "porte_close": [
+     3.6,
+     -0.8,
+     15.5
+    ],
+    "table": [
+     -3.0,
+     -7.0,
+     15.5
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -4.4,
+      -11.8,
+      19.9
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      2.6,
+      -5.2,
+      17.5
+     ],
+     "couleur": [
+      255,
+      150,
+      80
+     ],
+     "portee": 18,
+     "intensite": 1
+    }
+   ]
+  },
+  {
+   "nom": "auberge_lueur",
+   "groupe": "auberge_lueur",
+   "lot": "lieux",
+   "fichier": "auberge_lueur.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 31336,
+    "StoneB": 724,
+    "Stone": 1670,
+    "WallB": 758,
+    "Glass": 288,
+    "Wood": 9294,
+    "WoodB": 3362,
+    "Foliage": 864,
+    "Fleur": 764,
+    "Accent": 3422,
+    "Trim": 4454,
+    "Glow": 500,
+    "Wall": 606,
+    "Roof": 3368,
+    "Paille": 1262
+   },
+   "taille": [
+    64.64,
+    46.78,
+    54.65
+   ],
+   "emprise": {
+    "min": [
+     -29.46,
+     -27.63,
+     -0.13
+    ],
+    "max": [
+     35.19,
+     19.14,
+     54.52
+    ]
+   },
+   "couleurs_defaut": {
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Accent": [
+     158,
+     70,
+     46
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Wall": [
+     236,
+     214,
+     170
+    ],
+    "Roof": [
+     176,
+     144,
+     94
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ]
+   },
+   "matieres": {
+    "StoneB": "Limestone",
+    "Stone": "Cobblestone",
+    "WallB": "Plaster",
+    "Glass": "Glass",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Wall": "Plaster",
+    "Roof": "Grass",
+    "Paille": "Grass"
+   },
+   "textures": {
+    "StoneB": "RF_pierre_lisse",
+    "Stone": "RF_pierre_champs",
+    "WallB": "RF_torchis",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "Wall": "RF_torchis",
+    "Roof": "RF_chaume",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Auberge de la Lueur : grand chaume à trois yeux, galerie couverte, tableau de contrats dehors, lanterne d'enseigne, cellier.",
+   "porte": [
+    0.0,
+    -16.5,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      0.0,
+      -16.5,
+      0.5
+     ],
+     "largeur": 6,
+     "hauteur": 8.9
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -3.2,
+      -0.25
+     ],
+     "taille": [
+      50.0,
+      34.4,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.0,
+      -13.35,
+      7.4
+     ],
+     "taille": [
+      22.0,
+      1.3,
+      14.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -13.35,
+      12.1
+     ],
+     "taille": [
+      6.0,
+      1.3,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.0,
+      -13.35,
+      7.4
+     ],
+     "taille": [
+      22.0,
+      1.3,
+      14.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.35,
+      0.0,
+      2.6
+     ],
+     "taille": [
+      28.0,
+      1.3,
+      5.2
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.45,
+      -12.0,
+      10.0
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.45,
+      -8.0,
+      11.9
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      5.8
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.45,
+      -1.0,
+      10.0
+     ],
+     "taille": [
+      10.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.45,
+      6.0,
+      11.9
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      5.8
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.45,
+      11.0,
+      10.0
+     ],
+     "taille": [
+      6.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      13.35,
+      2.6
+     ],
+     "taille": [
+      50.0,
+      1.3,
+      5.2
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      22.0,
+      13.45,
+      10.0
+     ],
+     "taille": [
+      6.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.0,
+      13.45,
+      11.9
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      5.8
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.0,
+      13.45,
+      10.0
+     ],
+     "taille": [
+      10.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.0,
+      13.45,
+      11.9
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      5.8
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.0,
+      13.45,
+      10.0
+     ],
+     "taille": [
+      14.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.0,
+      13.45,
+      11.9
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      5.8
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.0,
+      13.45,
+      10.0
+     ],
+     "taille": [
+      8.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.35,
+      0.0,
+      2.6
+     ],
+     "taille": [
+      28.0,
+      1.3,
+      5.2
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.45,
+      12.0,
+      10.0
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.45,
+      8.0,
+      11.9
+     ],
+     "taille": [
+      4.0,
+      1.1,
+      5.8
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.45,
+      -4.0,
+      10.0
+     ],
+     "taille": [
+      20.0,
+      1.1,
+      9.6
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -13.45,
+      21.4
+     ],
+     "taille": [
+      50.0,
+      1.1,
+      13.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.45,
+      0.0,
+      21.4
+     ],
+     "taille": [
+      28.0,
+      1.1,
+      13.2
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      13.45,
+      21.4
+     ],
+     "taille": [
+      50.0,
+      1.1,
+      13.2
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.45,
+      0.0,
+      21.4
+     ],
+     "taille": [
+      28.0,
+      1.1,
+      13.2
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.2,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.29,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.37,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.46,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.46,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.37,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.29,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.2,
+      -20.2,
+      5.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.4,
+      -20.2,
+      2.5
+     ],
+     "taille": [
+      13.6,
+      0.6,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.4,
+      -20.2,
+      2.5
+     ],
+     "taille": [
+      13.6,
+      0.6,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      26.4,
+      5.5,
+      3.0
+     ],
+     "taille": [
+      13.0,
+      3.0,
+      6.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     14.0,
+     4.0,
+     53.0
+    ],
+    "tableau_contrats": [
+     -8.0,
+     -16.8,
+     0.5
+    ],
+    "enseigne": [
+     6.6,
+     -25.5,
+     9.4
+    ],
+    "banc": [
+     -17.5,
+     -17.6,
+     0.5
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      4.5,
+      -15.3,
+      7.55
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      -10.4,
+      -20.2,
+      8.84
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.8,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      3.5,
+      -20.2,
+      8.84
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.8,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      17.3,
+      -20.2,
+      8.84
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.8,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      6.6,
+      -25.5,
+      10.13
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 33.6,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "auberge_lueur_salle",
+   "groupe": "auberge_lueur",
+   "lot": "lieux",
+   "fichier": "auberge_lueur_salle.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 20130,
+    "Sol": 60,
+    "StoneB": 492,
+    "Trim": 3382,
+    "Wood": 3612,
+    "WoodB": 4088,
+    "WallB": 12,
+    "Glow": 1048,
+    "Cuivre": 3924,
+    "Cloth": 1362,
+    "Pain": 1800,
+    "Paille": 300,
+    "AccentB": 12,
+    "Accent": 38
+   },
+   "taille": [
+    47.85,
+    25.91,
+    18.7
+   ],
+   "emprise": {
+    "min": [
+     -24.0,
+     -13.05,
+     0.36
+    ],
+    "max": [
+     23.85,
+     12.85,
+     19.07
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     150,
+     116,
+     80
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "AccentB": [
+     150,
+     58,
+     44
+    ],
+    "Accent": [
+     158,
+     70,
+     46
+    ]
+   },
+   "matieres": {
+    "Sol": "WoodPlanks",
+    "StoneB": "Limestone",
+    "Trim": "Metal",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "WallB": "Plaster",
+    "Glow": "Neon",
+    "Cuivre": "Metal",
+    "Cloth": "Fabric",
+    "Pain": "SmoothPlastic",
+    "Paille": "Grass",
+    "AccentB": "Fabric",
+    "Accent": "Wood"
+   },
+   "textures": {
+    "Sol": "RF_parquet",
+    "StoneB": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "WallB": "RF_torchis",
+    "Cuivre": "RF_metal_martele",
+    "Cloth": "RF_tapis",
+    "Paille": "RF_chaume",
+    "AccentB": "RF_tapis",
+    "Accent": "RF_bois"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Grande salle : comptoir et tonneaux, âtre à marmite, cinq tables, lustre en roue de charrette, escalier.",
+   "collisions": [
+    {
+     "centre": [
+      -21.9,
+      2.0,
+      5.62
+     ],
+     "taille": [
+      9.0,
+      3.4,
+      10.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.0,
+      6.6,
+      2.62
+     ],
+     "taille": [
+      13.8,
+      2.4,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.7,
+      10.8,
+      2.62
+     ],
+     "taille": [
+      12.0,
+      3.6,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.0,
+      -7.4,
+      2.22
+     ],
+     "taille": [
+      8.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.0,
+      -7.6,
+      2.22
+     ],
+     "taille": [
+      7.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.5,
+      8.0,
+      2.22
+     ],
+     "taille": [
+      8.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.0,
+      -7.6,
+      2.22
+     ],
+     "taille": [
+      7.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.4,
+      2.4,
+      2.22
+     ],
+     "taille": [
+      6.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -22.0,
+      -10.6,
+      1.52
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.4,
+      11.4,
+      4.32
+     ],
+     "taille": [
+      5.0,
+      1.9,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      42.6,
+      25.6,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      23.5,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      0.6,
+      25.6,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.0,
+      -9.1,
+      15.0
+     ],
+     "taille": [
+      4.4,
+      7.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.0,
+      11.6,
+      15.0
+     ],
+     "taille": [
+      4.4,
+      2.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.0,
+      2.46,
+      7.69
+     ],
+     "taille": [
+      4.2,
+      21.85,
+      1.0
+     ],
+     "rot_z": 3.1416,
+     "pente": 0.7491
+    }
+   ],
+   "points": {
+    "tableau_interieur": [
+     -8.0,
+     -9.95,
+     0.6
+    ],
+    "client_comptoir": [
+     7.0,
+     1.8,
+     0.62
+    ],
+    "atre": [
+     -17.0,
+     1.0,
+     0.62
+    ],
+    "table": [
+     -9.0,
+     -7.4,
+     0.62
+    ],
+    "escalier": [
+     21.0,
+     11.6,
+     0.62
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -21.8,
+      2.0,
+      2.52
+     ],
+     "couleur": [
+      255,
+      160,
+      80
+     ],
+     "portee": 30,
+     "intensite": 2.2
+    },
+    {
+     "position": [
+      -20.5,
+      0.4,
+      8.95
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      7.6,
+      6.7,
+      5.62
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -14.0,
+      -7.4,
+      5.02
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -4.0,
+      -7.6,
+      5.02
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -13.5,
+      8.0,
+      5.02
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      12.0,
+      -7.6,
+      5.02
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -4.4,
+      2.4,
+      5.02
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -10.0,
+      -2.0,
+      11.0
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 32,
+     "intensite": 2
+    },
+    {
+     "position": [
+      6.0,
+      -2.0,
+      11.0
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 32,
+     "intensite": 2
+    }
+   ]
+  },
+  {
+   "nom": "auberge_lueur_etage",
+   "groupe": "auberge_lueur",
+   "lot": "lieux",
+   "fichier": "auberge_lueur_etage.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 9240,
+    "WallB": 258,
+    "Wood": 2488,
+    "Accent": 236,
+    "Trim": 2152,
+    "WoodB": 1172,
+    "Cloth": 1322,
+    "AccentB": 68,
+    "Glow": 204,
+    "Cuivre": 896,
+    "Paille": 372,
+    "StoneB": 60,
+    "Sol": 12
+   },
+   "taille": [
+    48.01,
+    25.97,
+    11.15
+   ],
+   "emprise": {
+    "min": [
+     -24.06,
+     -12.9,
+     15.36
+    ],
+    "max": [
+     23.95,
+     13.08,
+     26.51
+    ]
+   },
+   "couleurs_defaut": {
+    "WallB": [
+     236,
+     226,
+     204
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Accent": [
+     158,
+     70,
+     46
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     150,
+     58,
+     44
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cuivre": [
+     96,
+     122,
+     86
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Sol": [
+     150,
+     116,
+     80
+    ]
+   },
+   "matieres": {
+    "WallB": "Plaster",
+    "Wood": "Wood",
+    "Accent": "Wood",
+    "Trim": "Metal",
+    "WoodB": "Wood",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric",
+    "Glow": "Neon",
+    "Cuivre": "Metal",
+    "Paille": "Grass",
+    "StoneB": "Limestone",
+    "Sol": "WoodPlanks"
+   },
+   "textures": {
+    "WallB": "RF_torchis",
+    "Wood": "RF_poutre",
+    "Accent": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis",
+    "Cuivre": "RF_metal_martele",
+    "Paille": "RF_chaume",
+    "StoneB": "RF_pierre_lisse",
+    "Sol": "RF_parquet"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Étage de l'auberge : couloir sur la place et trois chambres meublées aux couleurs différentes.",
+   "collisions": [
+    {
+     "centre": [
+      -22.0,
+      -5.25,
+      20.75
+     ],
+     "taille": [
+      3.6,
+      0.7,
+      10.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.9,
+      -5.25,
+      25.1
+     ],
+     "taille": [
+      4.6,
+      0.7,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.9,
+      -5.25,
+      20.75
+     ],
+     "taille": [
+      9.4,
+      0.7,
+      10.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.9,
+      -5.25,
+      25.1
+     ],
+     "taille": [
+      4.6,
+      0.7,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.1,
+      -5.25,
+      20.75
+     ],
+     "taille": [
+      9.4,
+      0.7,
+      10.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.1,
+      -5.25,
+      25.1
+     ],
+     "taille": [
+      4.6,
+      0.7,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.3,
+      -5.25,
+      20.75
+     ],
+     "taille": [
+      5.8,
+      0.7,
+      10.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.5,
+      3.9,
+      20.75
+     ],
+     "taille": [
+      17.8,
+      0.6,
+      10.5
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.5,
+      3.9,
+      20.75
+     ],
+     "taille": [
+      17.8,
+      0.6,
+      10.5
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.5,
+      3.9,
+      20.75
+     ],
+     "taille": [
+      17.8,
+      0.6,
+      10.5
+     ],
+     "rot_z": -1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.25,
+      10.5,
+      17.5
+     ],
+     "taille": [
+      4.7,
+      0.6,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.0,
+      8.0,
+      16.7
+     ],
+     "taille": [
+      4.6,
+      7.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.8,
+      11.4,
+      16.4
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.4,
+      3.0,
+      17.0
+     ],
+     "taille": [
+      3.0,
+      2.2,
+      3.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.0,
+      8.0,
+      16.7
+     ],
+     "taille": [
+      4.6,
+      7.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.2,
+      11.4,
+      16.4
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.6,
+      3.0,
+      17.0
+     ],
+     "taille": [
+      3.0,
+      2.2,
+      3.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.0,
+      8.0,
+      16.7
+     ],
+     "taille": [
+      4.6,
+      7.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.2,
+      11.4,
+      16.4
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.6,
+      3.0,
+      17.0
+     ],
+     "taille": [
+      3.0,
+      2.2,
+      3.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -11.2,
+      17.0
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "couloir": [
+     0.0,
+     -9.4,
+     15.5
+    ],
+    "chambre_1": [
+     -17.0,
+     0.5,
+     15.5
+    ],
+    "chambre_2": [
+     -3.0,
+     0.5,
+     15.5
+    ],
+    "chambre_3": [
+     11.0,
+     0.5,
+     15.5
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -12.4,
+      3.0,
+      19.7
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      1.6,
+      3.0,
+      19.7
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      15.6,
+      3.0,
+      19.7
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -10.0,
+      -7.0,
+      22.81
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 11.200000000000001,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      5.0,
+      -7.0,
+      22.81
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 11.200000000000001,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      17.0,
+      -7.0,
+      22.81
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 11.200000000000001,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "cloche_felee",
+   "groupe": "tour_cloche",
+   "lot": "lieux",
+   "fichier": "cloche_felee.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 4494,
+    "Bronze": 4216,
+    "Trim": 266,
+    "Wood": 12
+   },
+   "taille": [
+    7.0,
+    5.44,
+    6.25
+   ],
+   "emprise": {
+    "min": [
+     -3.5,
+     -2.72,
+     -5.75
+    ],
+    "max": [
+     3.5,
+     2.72,
+     0.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Bronze": [
+     142,
+     112,
+     66
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ]
+   },
+   "matieres": {
+    "Bronze": "Metal",
+    "Trim": "Metal",
+    "Wood": "Wood"
+   },
+   "textures": {
+    "Bronze": "RF_metal_martele",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_poutre"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Cloche fêlée, suspendue : origine au pivot (balancement autour de X). La poser au point `pivot_cloche` de la tour.",
+   "collisions": [],
+   "points": {},
+   "lumieres": []
+  },
+  {
+   "nom": "cloche_refondue",
+   "groupe": "cloche_refondue",
+   "lot": "lieux",
+   "fichier": "cloche_refondue.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 4402,
+    "Bronze": 4176,
+    "Wood": 12,
+    "Trim": 214
+   },
+   "taille": [
+    7.0,
+    5.44,
+    6.25
+   ],
+   "emprise": {
+    "min": [
+     -3.5,
+     -2.72,
+     -5.75
+    ],
+    "max": [
+     3.5,
+     2.72,
+     0.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Bronze": [
+     196,
+     150,
+     82
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ]
+   },
+   "matieres": {
+    "Bronze": "Metal",
+    "Wood": "Wood",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "Bronze": "RF_metal_martele",
+    "Wood": "RF_poutre",
+    "Trim": "RF_metal_martele"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "La même cloche refondue, entière et dorée de neuf (épilogue, c8_12) ; suspendue, même origine que cloche_felee.",
+   "collisions": [],
+   "points": {},
+   "lumieres": []
+  },
+  {
+   "nom": "tour_cloche",
+   "groupe": "tour_cloche",
+   "lot": "lieux",
+   "fichier": "tour_cloche.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 7557,
+    "StoneB": 1612,
+    "Accent": 284,
+    "Stone": 440,
+    "Wood": 792,
+    "WoodB": 738,
+    "Trim": 1434,
+    "Glow": 240,
+    "Roof": 1308,
+    "RoofB": 628,
+    "Foliage": 36,
+    "Fleur": 45
+   },
+   "taille": [
+    26.23,
+    26.22,
+    58.5
+   ],
+   "emprise": {
+    "min": [
+     -13.11,
+     -13.0,
+     0.0
+    ],
+    "max": [
+     13.12,
+     13.23,
+     58.5
+    ]
+   },
+   "couleurs_defaut": {
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Accent": [
+     86,
+     118,
+     112
+    ],
+    "Stone": [
+     184,
+     172,
+     150
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Roof": [
+     104,
+     96,
+     92
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ]
+   },
+   "matieres": {
+    "StoneB": "Limestone",
+    "Accent": "Wood",
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric"
+   },
+   "textures": {
+    "StoneB": "RF_pierre_lisse",
+    "Accent": "RF_bois",
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Petite tour de la cloche au centre de la place : perron rond, quatre piles de pierre, chambre ouverte, flèche de bardeaux, crochets de guirlandes.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      25.48,
+      10.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      25.48,
+      10.4,
+      1.0
+     ],
+     "rot_z": 0.7854,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      25.48,
+      10.4,
+      1.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      25.48,
+      10.4,
+      1.0
+     ],
+     "rot_z": 2.3562,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      21.95,
+      8.96,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      21.95,
+      8.96,
+      1.0
+     ],
+     "rot_z": 0.7854,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      21.95,
+      8.96,
+      1.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      21.95,
+      8.96,
+      1.0
+     ],
+     "rot_z": 2.3562,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      18.82,
+      7.68,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      18.82,
+      7.68,
+      1.0
+     ],
+     "rot_z": 0.7854,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      18.82,
+      7.68,
+      1.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      18.82,
+      7.68,
+      1.0
+     ],
+     "rot_z": 2.3562,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.8,
+      -4.8,
+      10.0
+     ],
+     "taille": [
+      3.0,
+      3.0,
+      15.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.8,
+      4.8,
+      10.0
+     ],
+     "taille": [
+      3.0,
+      3.0,
+      15.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.8,
+      -4.8,
+      10.0
+     ],
+     "taille": [
+      3.0,
+      3.0,
+      15.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.8,
+      4.8,
+      10.0
+     ],
+     "taille": [
+      3.0,
+      3.0,
+      15.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "guirlande_S": [
+     0.0,
+     -8.1,
+     20.0
+    ],
+    "guirlande_E": [
+     8.1,
+     -0.0,
+     20.0
+    ],
+    "guirlande_N": [
+     0.0,
+     8.1,
+     20.0
+    ],
+    "guirlande_O": [
+     -8.1,
+     -0.0,
+     20.0
+    ],
+    "pivot_cloche": [
+     0.0,
+     0.0,
+     32.0
+    ],
+    "sous_la_cloche": [
+     0.0,
+     0.0,
+     2.7
+    ],
+    "fleurs": [
+     -4.8,
+     -8.2,
+     2.7
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      4.8,
+      -6.6,
+      12.72
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 15.400000000000002,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      6.6,
+      4.8,
+      12.72
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 15.400000000000002,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      -4.8,
+      6.6,
+      12.72
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 15.400000000000002,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      -6.6,
+      -4.8,
+      12.72
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 15.400000000000002,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      -3.7,
+      -7.0,
+      3.7
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    }
+   ]
+  },
+  {
+   "nom": "halle_marche",
+   "groupe": "halle_marche",
+   "lot": "lieux",
+   "fichier": "halle_marche.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 16852,
+    "StoneB": 24,
+    "Stone": 200,
+    "Wood": 3596,
+    "WoodB": 1668,
+    "Roof": 3901,
+    "RoofB": 1665,
+    "Trim": 1736,
+    "Glow": 160,
+    "Cloth": 506,
+    "Paille": 1848,
+    "Fleur": 1104,
+    "Accent": 240,
+    "Pain": 204
+   },
+   "taille": [
+    59.55,
+    35.74,
+    44.2
+   ],
+   "emprise": {
+    "min": [
+     -29.87,
+     -17.92,
+     0.0
+    ],
+    "max": [
+     29.68,
+     17.82,
+     44.2
+    ]
+   },
+   "couleurs_defaut": {
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Roof": [
+     146,
+     100,
+     72
+    ],
+    "RoofB": [
+     116,
+     88,
+     66
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Accent": [
+     86,
+     118,
+     112
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ]
+   },
+   "matieres": {
+    "StoneB": "Limestone",
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Cloth": "Fabric",
+    "Paille": "Grass",
+    "Fleur": "Fabric",
+    "Accent": "Wood",
+    "Pain": "SmoothPlastic"
+   },
+   "textures": {
+    "StoneB": "RF_pierre_lisse",
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Trim": "RF_metal_martele",
+    "Cloth": "RF_tapis",
+    "Paille": "RF_chaume",
+    "Accent": "RF_bois"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Halle ouverte du marché : trois nefs de poteaux, grande croupe de bardeaux, lanternon, balance et mesures à grain.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "taille": [
+      55.2,
+      31.2,
+      0.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.75
+     ],
+     "taille": [
+      52.8,
+      28.8,
+      0.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -25.0,
+      -13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -25.0,
+      -5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -25.0,
+      5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -25.0,
+      13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      25.0,
+      -13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      25.0,
+      -5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      25.0,
+      5.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      25.0,
+      13.0,
+      6.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.0,
+      -9.4,
+      4.0
+     ],
+     "taille": [
+      5.0,
+      2.0,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.0,
+      -9.4,
+      2.6
+     ],
+     "taille": [
+      9.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -19.0,
+      0.0,
+      2.6
+     ],
+     "taille": [
+      7.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.0,
+      6.0,
+      2.6
+     ],
+     "taille": [
+      8.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "marchand_1": [
+     9.0,
+     -6.2,
+     1.0
+    ],
+    "marchand_2": [
+     18.0,
+     9.0,
+     1.0
+    ],
+    "peseur": [
+     -6.0,
+     -6.6,
+     1.0
+    ],
+    "centre": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.0,
+      35.96
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 25.2,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      -12.5,
+      -5.0,
+      11.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 21.0,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      -12.5,
+      5.0,
+      11.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 21.0,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      12.5,
+      -5.0,
+      11.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 21.0,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      12.5,
+      5.0,
+      11.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 21.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "moulin_brechemoulin",
+   "groupe": "moulin_brechemoulin",
+   "lot": "lieux",
+   "fichier": "moulin_brechemoulin.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 10644,
+    "Stone": 2030,
+    "Trim": 2464,
+    "WoodB": 1456,
+    "StoneB": 406,
+    "Wood": 1824,
+    "Accent": 612,
+    "Glow": 32,
+    "Roof": 1146,
+    "RoofB": 192,
+    "Glass": 48,
+    "Cloth": 434
+   },
+   "taille": [
+    41.37,
+    49.94,
+    56.87
+   ],
+   "emprise": {
+    "min": [
+     -18.79,
+     -25.63,
+     -0.47
+    ],
+    "max": [
+     22.58,
+     24.31,
+     56.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     196,
+     184,
+     160
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Accent": [
+     150,
+     92,
+     52
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Roof": [
+     132,
+     104,
+     78
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ],
+    "Glass": [
+     255,
+     206,
+     128
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "Trim": "Metal",
+    "WoodB": "Wood",
+    "StoneB": "Limestone",
+    "Wood": "Wood",
+    "Accent": "Wood",
+    "Glow": "Neon",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Glass": "Glass",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "StoneB": "RF_pierre_lisse",
+    "Wood": "RF_poutre",
+    "Accent": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Moulin de Brèchemoulin : tour fendue par une grande brèche, recousue de planches et d'agrafes de fer, galerie, calotte de bardeaux, trappe de la cave qui respire.",
+   "porte": [
+    0.0,
+    -15.2,
+    0.4
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      0.0,
+      -15.2,
+      0.4
+     ],
+     "largeur": 5.2,
+     "hauteur": 8.8
+    }
+   ],
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      21.0
+     ],
+     "taille": [
+      23.0,
+      9.5,
+      42.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      21.0
+     ],
+     "taille": [
+      23.0,
+      9.5,
+      42.0
+     ],
+     "rot_z": 0.7854,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      21.0
+     ],
+     "taille": [
+      23.0,
+      9.5,
+      42.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      21.0
+     ],
+     "taille": [
+      23.0,
+      9.5,
+      42.0
+     ],
+     "rot_z": 2.3562,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.6,
+      -6.4,
+      1.5
+     ],
+     "taille": [
+      6.8,
+      9.2,
+      3.0
+     ],
+     "rot_z": 0.4189,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "moyeu_ailes": [
+     0.0,
+     -14.2,
+     46.75
+    ],
+    "cave_qui_respire": [
+     20.85,
+     -13.71,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      4.1,
+      -14.0,
+      7.37
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "moulin_brechemoulin_ailes",
+   "groupe": "moulin_brechemoulin",
+   "lot": "lieux",
+   "fichier": "moulin_brechemoulin_ailes.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 1712,
+    "Wood": 92,
+    "Trim": 36,
+    "WoodB": 816,
+    "Cloth": 720,
+    "AccentB": 48
+   },
+   "taille": [
+    56.51,
+    2.5,
+    56.53
+   ],
+   "emprise": {
+    "min": [
+     -28.24,
+     -1.5,
+     -28.27
+    ],
+    "max": [
+     28.28,
+     1.0,
+     28.26
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Cloth": [
+     228,
+     214,
+     184
+    ],
+    "AccentB": [
+     168,
+     74,
+     52
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Trim": "Metal",
+    "WoodB": "Wood",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Ailes du moulin, suspendues : origine au moyeu, tourner autour de Y (axe de façade). À poser au point `moyeu_ailes`.",
+   "collisions": [],
+   "points": {},
+   "lumieres": []
+  },
+  {
+   "nom": "lanterne_portee_eteinte",
+   "groupe": "lanterne_portee_eteinte",
+   "lot": "fete",
+   "fichier": "lanterne_portee_eteinte.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 1228,
+    "Papier": 336,
+    "Paille": 560,
+    "Trim": 48,
+    "Etain": 188,
+    "Cloth": 32,
+    "AccentB": 64
+   },
+   "taille": [
+    1.78,
+    1.78,
+    3.17
+   ],
+   "emprise": {
+    "min": [
+     -0.89,
+     -0.89,
+     -0.83
+    ],
+    "max": [
+     0.89,
+     0.89,
+     2.34
+    ]
+   },
+   "couleurs_defaut": {
+    "Papier": [
+     240,
+     216,
+     168
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Etain": [
+     168,
+     172,
+     176
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     196,
+     70,
+     56
+    ]
+   },
+   "matieres": {
+    "Papier": "Fabric",
+    "Paille": "Grass",
+    "Trim": "Metal",
+    "Etain": "Metal",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric"
+   },
+   "textures": {
+    "Paille": "RF_chaume",
+    "Trim": "RF_metal_martele",
+    "Etain": "RF_metal_brosse",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Lanterne du ciel tenue à deux mains, éteinte ; couture d'étain, ruban au nom (`AccentB` : couleur selon le choix du joueur). Suspendu : origine sous la coupelle.",
+   "collisions": [],
+   "points": {
+    "prise": [
+     0.0,
+     -0.45,
+     0.42
+    ]
+   },
+   "lumieres": []
+  },
+  {
+   "nom": "lanterne_portee_allumee",
+   "groupe": "lanterne_portee_allumee",
+   "lot": "fete",
+   "fichier": "lanterne_portee_allumee.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 1264,
+    "Glow": 372,
+    "Paille": 560,
+    "Trim": 48,
+    "Etain": 188,
+    "Cloth": 32,
+    "AccentB": 64
+   },
+   "taille": [
+    1.78,
+    1.78,
+    3.17
+   ],
+   "emprise": {
+    "min": [
+     -0.89,
+     -0.89,
+     -0.83
+    ],
+    "max": [
+     0.89,
+     0.89,
+     2.34
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Etain": [
+     168,
+     172,
+     176
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     196,
+     70,
+     56
+    ]
+   },
+   "matieres": {
+    "Glow": "Neon",
+    "Paille": "Grass",
+    "Trim": "Metal",
+    "Etain": "Metal",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric"
+   },
+   "textures": {
+    "Paille": "RF_chaume",
+    "Trim": "RF_metal_martele",
+    "Etain": "RF_metal_brosse",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "La même, allumée ; c'est aussi celle qui monte au ciel (LOD1 pour les centaines d'autres).",
+   "collisions": [],
+   "points": {
+    "prise": [
+     0.0,
+     -0.45,
+     0.42
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.0,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "lanterne_posee_eteinte",
+   "groupe": "lanterne_posee_eteinte",
+   "lot": "fete",
+   "fichier": "lanterne_posee_eteinte.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 1588,
+    "Wood": 72,
+    "Paille": 848,
+    "Papier": 336,
+    "Trim": 48,
+    "Etain": 188,
+    "Cloth": 32,
+    "AccentB": 64
+   },
+   "taille": [
+    2.19,
+    2.1,
+    3.8
+   ],
+   "emprise": {
+    "min": [
+     -1.09,
+     -1.22,
+     -0.04
+    ],
+    "max": [
+     1.1,
+     0.89,
+     3.76
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Papier": [
+     240,
+     216,
+     168
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Etain": [
+     168,
+     172,
+     176
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     196,
+     70,
+     56
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Paille": "Grass",
+    "Papier": "Fabric",
+    "Trim": "Metal",
+    "Etain": "Metal",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "Paille": "RF_chaume",
+    "Trim": "RF_metal_martele",
+    "Etain": "RF_metal_brosse",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Lanterne du ciel posée sur son chevalet, éteinte.",
+   "collisions": [],
+   "points": {
+    "lanterne": [
+     0.0,
+     0.0,
+     1.42
+    ]
+   },
+   "lumieres": []
+  },
+  {
+   "nom": "lanterne_posee_allumee",
+   "groupe": "lanterne_posee_allumee",
+   "lot": "fete",
+   "fichier": "lanterne_posee_allumee.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 1624,
+    "Wood": 72,
+    "Paille": 848,
+    "Glow": 372,
+    "Trim": 48,
+    "Etain": 188,
+    "Cloth": 32,
+    "AccentB": 64
+   },
+   "taille": [
+    2.18,
+    2.12,
+    3.8
+   ],
+   "emprise": {
+    "min": [
+     -1.08,
+     -1.23,
+     -0.04
+    ],
+    "max": [
+     1.1,
+     0.89,
+     3.76
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Etain": [
+     168,
+     172,
+     176
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     196,
+     70,
+     56
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Paille": "Grass",
+    "Glow": "Neon",
+    "Trim": "Metal",
+    "Etain": "Metal",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "Paille": "RF_chaume",
+    "Trim": "RF_metal_martele",
+    "Etain": "RF_metal_brosse",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Lanterne du ciel posée sur son chevalet, allumée.",
+   "collisions": [],
+   "points": {
+    "lanterne": [
+     0.0,
+     0.0,
+     1.42
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.0,
+      2.72
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.0,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "guirlande_24",
+   "groupe": "guirlande_24",
+   "lot": "fete",
+   "fichier": "guirlande_24.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 5420,
+    "Trim": 1084,
+    "Paille": 2404,
+    "AccentB": 148,
+    "Cloth": 212,
+    "Accent": 84,
+    "Glow": 1488
+   },
+   "taille": [
+    25.07,
+    1.65,
+    6.44
+   ],
+   "emprise": {
+    "min": [
+     -12.54,
+     -0.83,
+     -6.08
+    ],
+    "max": [
+     12.54,
+     0.82,
+     0.36
+    ]
+   },
+   "couleurs_defaut": {
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "AccentB": [
+     168,
+     74,
+     52
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Accent": [
+     84,
+     122,
+     116
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "matieres": {
+    "Trim": "Metal",
+    "Paille": "Grass",
+    "AccentB": "Fabric",
+    "Cloth": "Fabric",
+    "Accent": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Trim": "RF_metal_martele",
+    "Paille": "RF_chaume",
+    "AccentB": "RF_tapis",
+    "Cloth": "RF_tapis",
+    "Accent": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Guirlande de 24 studs entre deux façades, suspendue : origine au milieu, à hauteur des attaches (crochets à x = ±12).",
+   "collisions": [],
+   "points": {
+    "attache_ouest": [
+     -12.0,
+     0.0,
+     0.0
+    ],
+    "attache_est": [
+     12.0,
+     0.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -9.0,
+      0.0,
+      -2.52
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12.164396240259542,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -3.0,
+      0.0,
+      -4.08
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 15.059344272525095,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      3.0,
+      0.0,
+      -3.87
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12.201213923112078,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      9.0,
+      0.0,
+      -2.94
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.816232814803394,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "guirlande_40",
+   "groupe": "guirlande_40",
+   "lot": "fete",
+   "fichier": "guirlande_40.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 4508,
+    "Trim": 848,
+    "Paille": 1964,
+    "AccentB": 100,
+    "Cloth": 192,
+    "Accent": 96,
+    "Glow": 1308
+   },
+   "taille": [
+    41.07,
+    1.54,
+    7.89
+   ],
+   "emprise": {
+    "min": [
+     -20.54,
+     -0.77,
+     -7.53
+    ],
+    "max": [
+     20.54,
+     0.77,
+     0.36
+    ]
+   },
+   "couleurs_defaut": {
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "AccentB": [
+     168,
+     74,
+     52
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Accent": [
+     84,
+     122,
+     116
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "matieres": {
+    "Trim": "Metal",
+    "Paille": "Grass",
+    "AccentB": "Fabric",
+    "Cloth": "Fabric",
+    "Accent": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Trim": "RF_metal_martele",
+    "Paille": "RF_chaume",
+    "AccentB": "RF_tapis",
+    "Cloth": "RF_tapis",
+    "Accent": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Guirlande de 40 studs entre deux façades, suspendue : origine au milieu, à hauteur des attaches (crochets à x = ±20).",
+   "collisions": [],
+   "points": {
+    "attache_ouest": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "attache_est": [
+     20.0,
+     0.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -16.67,
+      0.0,
+      -2.66
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12.265452133239213,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -3.33,
+      0.0,
+      -5.7
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.775699841612113,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      10.0,
+      0.0,
+      -5.0
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12.031252371932228,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "mat_lanternes",
+   "groupe": "mat_lanternes",
+   "lot": "fete",
+   "fichier": "mat_lanternes.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 22118,
+    "Stone": 160,
+    "StoneB": 156,
+    "Wood": 860,
+    "AccentB": 1052,
+    "Trim": 3440,
+    "Paille": 8864,
+    "Glow": 4976,
+    "Cloth": 736,
+    "Accent": 192,
+    "Foliage": 960,
+    "Fleur": 50,
+    "Papier": 672
+   },
+   "taille": [
+    19.11,
+    17.82,
+    39.28
+   ],
+   "emprise": {
+    "min": [
+     -9.55,
+     -9.54,
+     0.0
+    ],
+    "max": [
+     9.56,
+     8.27,
+     39.28
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "AccentB": [
+     168,
+     74,
+     52
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Accent": [
+     84,
+     122,
+     116
+    ],
+    "Foliage": [
+     96,
+     126,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Papier": [
+     240,
+     216,
+     168
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "StoneB": "Limestone",
+    "Wood": "Wood",
+    "AccentB": "Fabric",
+    "Trim": "Metal",
+    "Paille": "Grass",
+    "Glow": "Neon",
+    "Cloth": "Fabric",
+    "Accent": "Fabric",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Papier": "Fabric"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "StoneB": "RF_pierre_lisse",
+    "Wood": "RF_poutre",
+    "AccentB": "RF_tapis",
+    "Trim": "RF_metal_martele",
+    "Paille": "RF_chaume",
+    "Cloth": "RF_tapis",
+    "Accent": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Grand mât de la fête : fût peint en spirale, roue de lanternes, rubans, couronne de feuilles, banc rond de pierre.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      8.8,
+      8.8,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      2.0,
+      2.0,
+      30.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "banc_rond": [
+     0.0,
+     -6.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      7.2,
+      0.0,
+      25.37
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      2.22,
+      6.85,
+      25.0
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -5.82,
+      4.23,
+      25.13
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -5.82,
+      -4.23,
+      24.47
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      2.22,
+      -6.85,
+      25.19
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      4.8,
+      0.0,
+      15.87
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -2.4,
+      4.16,
+      15.58
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -2.4,
+      -4.16,
+      16.11
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18.4,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      0.0,
+      0.0,
+      37.2
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 32.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      3.34,
+      1.03,
+      3.13
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.6,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -3.31,
+      1.13,
+      3.13
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.6,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      2.02,
+      -2.86,
+      3.13
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.6,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "etal_lanternes",
+   "groupe": "etal_lanternes",
+   "lot": "fete",
+   "fichier": "etal_lanternes.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 11358,
+    "Wood": 120,
+    "WoodB": 192,
+    "Accent": 384,
+    "Cloth": 674,
+    "Paille": 4540,
+    "Glow": 1116,
+    "Trim": 1888,
+    "AccentB": 344,
+    "Papier": 1680,
+    "Pain": 420
+   },
+   "taille": [
+    11.6,
+    6.85,
+    10.47
+   ],
+   "emprise": {
+    "min": [
+     -5.8,
+     -4.05,
+     -0.02
+    ],
+    "max": [
+     5.8,
+     2.8,
+     10.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Accent": [
+     84,
+     122,
+     116
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "AccentB": [
+     168,
+     74,
+     52
+    ],
+    "Papier": [
+     240,
+     216,
+     168
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "Accent": "Fabric",
+    "Cloth": "Fabric",
+    "Paille": "Grass",
+    "Glow": "Neon",
+    "Trim": "Metal",
+    "AccentB": "Fabric",
+    "Papier": "Fabric",
+    "Pain": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "Accent": "RF_tapis",
+    "Cloth": "RF_tapis",
+    "Paille": "RF_chaume",
+    "Trim": "RF_metal_martele",
+    "AccentB": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Étal de lanternes et de cire de lueur : lanternes pendues et posées, rubans, pains de cire.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -1.1,
+      1.8
+     ],
+     "taille": [
+      10.4,
+      3.2,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "marchand": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "client": [
+     0.0,
+     -4.9,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -3.9,
+      -2.3,
+      6.62
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.12,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      0.0,
+      -2.3,
+      6.62
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.12,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      3.9,
+      -2.3,
+      6.62
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 13.12,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "etal_soupe",
+   "groupe": "etal_soupe",
+   "lot": "fete",
+   "fichier": "etal_soupe.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 3680,
+    "Wood": 120,
+    "WoodB": 1180,
+    "AccentB": 150,
+    "Cloth": 254,
+    "StoneB": 44,
+    "Cuivre": 184,
+    "Trim": 460,
+    "Glow": 104,
+    "Pain": 1060,
+    "Paille": 124
+   },
+   "taille": [
+    12.26,
+    6.85,
+    10.48
+   ],
+   "emprise": {
+    "min": [
+     -6.96,
+     -4.05,
+     -0.03
+    ],
+    "max": [
+     5.3,
+     2.8,
+     10.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "AccentB": [
+     188,
+     120,
+     52
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "AccentB": "Fabric",
+    "Cloth": "Fabric",
+    "StoneB": "Limestone",
+    "Cuivre": "Metal",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Pain": "SmoothPlastic",
+    "Paille": "Grass"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "AccentB": "RF_tapis",
+    "Cloth": "RF_tapis",
+    "StoneB": "RF_pierre_lisse",
+    "Cuivre": "RF_metal_martele",
+    "Trim": "RF_metal_martele",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Étal de la soupe : grande marmite de cuivre sur braises, miches, bols empilés, louche.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -1.1,
+      1.8
+     ],
+     "taille": [
+      9.4,
+      3.2,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "marchand": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "client": [
+     0.0,
+     -4.9,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -2.4,
+      -1.6,
+      4.8
+     ],
+     "couleur": [
+      255,
+      150,
+      70
+     ],
+     "portee": 12,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      3.9,
+      -2.4,
+      6.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "etal_fruits_village",
+   "groupe": "etal_fruits_village",
+   "lot": "fete",
+   "fichier": "etal_fruits_village.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 6198,
+    "Wood": 396,
+    "WoodB": 972,
+    "AccentB": 180,
+    "Cloth": 150,
+    "Fleur": 1632,
+    "Cuivre": 1092,
+    "Pain": 864,
+    "FoliageB": 216,
+    "Paille": 500,
+    "Foliage": 196
+   },
+   "taille": [
+    13.67,
+    8.25,
+    10.48
+   ],
+   "emprise": {
+    "min": [
+     -7.38,
+     -5.45,
+     -0.03
+    ],
+    "max": [
+     6.29,
+     2.8,
+     10.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "AccentB": [
+     104,
+     132,
+     74
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Fleur": [
+     204,
+     72,
+     52
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ],
+    "FoliageB": [
+     146,
+     170,
+     92
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "AccentB": "Fabric",
+    "Cloth": "Fabric",
+    "Fleur": "Fabric",
+    "Cuivre": "Metal",
+    "Pain": "SmoothPlastic",
+    "FoliageB": "LeafyGrass",
+    "Paille": "Grass",
+    "Foliage": "LeafyGrass"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "AccentB": "RF_tapis",
+    "Cloth": "RF_tapis",
+    "Cuivre": "RF_metal_martele",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Étal des potagers : cageots inclinés de pommes, choux, courges, paniers.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -1.1,
+      1.8
+     ],
+     "taille": [
+      10.4,
+      3.2,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "marchand": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "client": [
+     0.0,
+     -4.9,
+     0.0
+    ]
+   },
+   "lumieres": []
+  },
+  {
+   "nom": "etal_jouets",
+   "groupe": "etal_jouets",
+   "lot": "fete",
+   "fichier": "etal_jouets.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 2920,
+    "Wood": 168,
+    "WoodB": 852,
+    "Accent": 384,
+    "AccentB": 726,
+    "Cloth": 154,
+    "Paille": 36,
+    "Trim": 184,
+    "Glow": 32,
+    "Fleur": 384
+   },
+   "taille": [
+    11.98,
+    6.85,
+    10.48
+   ],
+   "emprise": {
+    "min": [
+     -5.3,
+     -4.05,
+     -0.03
+    ],
+    "max": [
+     6.68,
+     2.8,
+     10.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Accent": [
+     86,
+     116,
+     158
+    ],
+    "AccentB": [
+     202,
+     96,
+     70
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "Accent": "Fabric",
+    "AccentB": "Fabric",
+    "Cloth": "Fabric",
+    "Paille": "Grass",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Fleur": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "Accent": "RF_tapis",
+    "AccentB": "RF_tapis",
+    "Cloth": "RF_tapis",
+    "Paille": "RF_chaume",
+    "Trim": "RF_metal_martele"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Étal des jouets de bois et des rubans : moulins à vent, petits chevaux, toupies, masques.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -1.1,
+      1.8
+     ],
+     "taille": [
+      9.4,
+      3.2,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "marchand": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "client": [
+     0.0,
+     -4.9,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -4.0,
+      -2.5,
+      6.5
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 14.0,
+     "intensite": 0.9
+    }
+   ]
+  },
+  {
+   "nom": "etal_renverse",
+   "groupe": "etal_renverse",
+   "lot": "fete",
+   "fichier": "etal_renverse.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 2846,
+    "WoodB": 292,
+    "Wood": 132,
+    "Cloth": 116,
+    "AccentB": 148,
+    "Fleur": 896,
+    "Papier": 336,
+    "Paille": 560,
+    "Trim": 366
+   },
+   "taille": [
+    12.35,
+    11.82,
+    4.65
+   ],
+   "emprise": {
+    "min": [
+     -6.27,
+     -6.12,
+     -0.05
+    ],
+    "max": [
+     6.08,
+     5.7,
+     4.6
+    ]
+   },
+   "couleurs_defaut": {
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     196,
+     70,
+     56
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Papier": [
+     240,
+     216,
+     168
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ]
+   },
+   "matieres": {
+    "WoodB": "Wood",
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric",
+    "Fleur": "Fabric",
+    "Papier": "Fabric",
+    "Paille": "Grass",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "WoodB": "RF_bois",
+    "Wood": "RF_poutre",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis",
+    "Paille": "RF_chaume",
+    "Trim": "RF_metal_martele"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Étal effondré de l'ouverture : c'est lui qui coince Nils (action « soulever ») ; un vide de 2 studs reste dessous. `poignee` = où le joueur se place.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.8,
+      2.9
+     ],
+     "taille": [
+      9.6,
+      4.4,
+      1.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "nils": [
+     0.0,
+     0.4,
+     0.0
+    ],
+    "poignee": [
+     0.0,
+     -3.6,
+     0.0
+    ]
+   },
+   "lumieres": []
+  },
+  {
+   "nom": "estrade_musiciens",
+   "groupe": "estrade_musiciens",
+   "lot": "fete",
+   "fichier": "estrade_musiciens.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 7186,
+    "WoodB": 828,
+    "Wood": 428,
+    "AccentB": 592,
+    "Foliage": 416,
+    "Fleur": 80,
+    "Paille": 2268,
+    "Cloth": 376,
+    "Accent": 92,
+    "Glow": 1116,
+    "Trim": 818,
+    "Cuivre": 172
+   },
+   "taille": [
+    22.3,
+    12.58,
+    14.83
+   ],
+   "emprise": {
+    "min": [
+     -10.09,
+     -6.25,
+     -0.03
+    ],
+    "max": [
+     12.22,
+     6.33,
+     14.8
+    ]
+   },
+   "couleurs_defaut": {
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "AccentB": [
+     168,
+     74,
+     52
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ],
+    "Fleur": [
+     226,
+     120,
+     110
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Accent": [
+     84,
+     122,
+     116
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ]
+   },
+   "matieres": {
+    "WoodB": "Wood",
+    "Wood": "Wood",
+    "AccentB": "Fabric",
+    "Foliage": "LeafyGrass",
+    "Fleur": "Fabric",
+    "Paille": "Grass",
+    "Cloth": "Fabric",
+    "Accent": "Fabric",
+    "Glow": "Neon",
+    "Trim": "Metal",
+    "Cuivre": "Metal"
+   },
+   "textures": {
+    "WoodB": "RF_bois",
+    "Wood": "RF_poutre",
+    "AccentB": "RF_tapis",
+    "Paille": "RF_chaume",
+    "Cloth": "RF_tapis",
+    "Accent": "RF_tapis",
+    "Trim": "RF_metal_martele",
+    "Cuivre": "RF_metal_martele"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Estrade des musiciens : plancher sur tréteaux, dais de fanions, vielle à roue, tambours, flûte, tabourets.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      18.0,
+      11.0,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.51,
+      2.0,
+      0.89
+     ],
+     "taille": [
+      3.6,
+      4.44,
+      1.0
+     ],
+     "rot_z": 1.5708,
+     "pente": 0.6255
+    }
+   ],
+   "points": {
+    "vielle": [
+     -5.0,
+     0.4,
+     2.6
+    ],
+    "flute": [
+     -1.4,
+     1.2,
+     2.6
+    ],
+    "tambour": [
+     5.4,
+     2.4,
+     2.6
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -5.04,
+      -4.9,
+      9.9
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      0.0,
+      -4.9,
+      9.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      5.04,
+      -4.9,
+      9.9
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16.0,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "banc_fete",
+   "groupe": "banc_fete",
+   "lot": "fete",
+   "fichier": "banc_fete.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 114,
+    "Wood": 90,
+    "WoodB": 24
+   },
+   "taille": [
+    7.28,
+    2.37,
+    2.17
+   ],
+   "emprise": {
+    "min": [
+     -3.64,
+     -1.19,
+     -0.08
+    ],
+    "max": [
+     3.65,
+     1.18,
+     2.09
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "WoodB": "Wood"
+   },
+   "textures": {
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Banc de demi-tronc, assise polie par l'usage.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      7.2,
+      1.9,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assis_1": [
+     -1.8,
+     0.0,
+     2.1
+    ],
+    "assis_2": [
+     1.8,
+     0.0,
+     2.1
+    ]
+   },
+   "lumieres": []
+  },
+  {
+   "nom": "table_fete",
+   "groupe": "table_fete",
+   "lot": "fete",
+   "fichier": "table_fete.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 5324,
+    "WoodB": 696,
+    "Wood": 204,
+    "Cloth": 300,
+    "AccentB": 76,
+    "Cuivre": 1104,
+    "Trim": 836,
+    "Pain": 448,
+    "Paille": 976,
+    "Fleur": 240,
+    "Glow": 444
+   },
+   "taille": [
+    14.11,
+    7.4,
+    5.64
+   ],
+   "emprise": {
+    "min": [
+     -7.08,
+     -3.67,
+     -0.12
+    ],
+    "max": [
+     7.03,
+     3.72,
+     5.52
+    ]
+   },
+   "couleurs_defaut": {
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "AccentB": [
+     168,
+     74,
+     52
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Fleur": [
+     204,
+     78,
+     58
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "matieres": {
+    "WoodB": "Wood",
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "AccentB": "Fabric",
+    "Cuivre": "Metal",
+    "Trim": "Metal",
+    "Pain": "SmoothPlastic",
+    "Paille": "Grass",
+    "Fleur": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "WoodB": "RF_bois",
+    "Wood": "RF_poutre",
+    "Cloth": "RF_tapis",
+    "AccentB": "RF_tapis",
+    "Cuivre": "RF_metal_martele",
+    "Trim": "RF_metal_martele",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Longue table de la fête : nappe, tourtes, miches, cruches, bougies, bancs des deux côtés.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      14.0,
+      3.6,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -3.1,
+      1.0
+     ],
+     "taille": [
+      12.6,
+      1.1,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      3.1,
+      1.0
+     ],
+     "taille": [
+      12.6,
+      1.1,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assis_1": [
+     -4.0,
+     -3.1,
+     2.1
+    ],
+    "assis_2": [
+     0.0,
+     -3.1,
+     2.1
+    ],
+    "assis_3": [
+     4.0,
+     3.1,
+     2.1
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -2.8,
+      -0.1,
+      4.5
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      3.3,
+      0.2,
+      4.5
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -0.6,
+      -0.2,
+      4.53
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 15.2,
+     "intensite": 1.1
+    }
+   ]
+  },
+  {
+   "nom": "puits_village",
+   "groupe": "puits_village",
+   "lot": "fete",
+   "fichier": "puits_village.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 3536,
+    "Stone": 420,
+    "Trim": 564,
+    "Accent": 40,
+    "StoneB": 246,
+    "Wood": 216,
+    "WoodB": 296,
+    "Roof": 246,
+    "RoofB": 116,
+    "Paille": 896,
+    "Glow": 336,
+    "AccentB": 64,
+    "Foliage": 96
+   },
+   "taille": [
+    11.65,
+    11.19,
+    15.28
+   ],
+   "emprise": {
+    "min": [
+     -6.55,
+     -6.62,
+     -0.11
+    ],
+    "max": [
+     5.1,
+     4.57,
+     15.16
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Accent": [
+     86,
+     118,
+     112
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Roof": [
+     132,
+     104,
+     78
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "AccentB": [
+     176,
+     84,
+     60
+    ],
+    "Foliage": [
+     92,
+     124,
+     62
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "Trim": "Metal",
+    "Accent": "Wood",
+    "StoneB": "Limestone",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Paille": "Grass",
+    "Glow": "Neon",
+    "AccentB": "Fabric",
+    "Foliage": "LeafyGrass"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "Trim": "RF_metal_martele",
+    "Accent": "RF_bois",
+    "StoneB": "RF_pierre_lisse",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Paille": "RF_chaume",
+    "AccentB": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Puits du village : margelle usée, treuil à manivelle, toit de bardeaux, seau, petite auge, une lanterne oubliée.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.75
+     ],
+     "taille": [
+      7.0,
+      7.0,
+      3.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.4,
+      -1.6,
+      0.8
+     ],
+     "taille": [
+      2.2,
+      4.6,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "puiser": [
+     3.4,
+     -5.4,
+     0.0
+    ]
+   },
+   "lumieres": []
+  },
+  {
+   "nom": "four_a_pain",
+   "groupe": "four_a_pain",
+   "lot": "fete",
+   "fichier": "four_a_pain.glb",
+   "lod_fichier": null,
+   "triangles": {
+    "total": 3634,
+    "Stone": 308,
+    "StoneB": 188,
+    "Wall": 248,
+    "Trim": 9,
+    "Glow": 7,
+    "Cuivre": 76,
+    "Wood": 852,
+    "WoodB": 240,
+    "Roof": 384,
+    "RoofB": 204,
+    "Pain": 612,
+    "Cloth": 90,
+    "Paille": 416
+   },
+   "taille": [
+    16.97,
+    16.72,
+    16.96
+   ],
+   "emprise": {
+    "min": [
+     -9.35,
+     -9.4,
+     -0.11
+    ],
+    "max": [
+     7.62,
+     7.32,
+     16.85
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     178,
+     166,
+     146
+    ],
+    "StoneB": [
+     172,
+     162,
+     144
+    ],
+    "Wall": [
+     214,
+     184,
+     142
+    ],
+    "Trim": [
+     74,
+     70,
+     68
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Cuivre": [
+     190,
+     112,
+     66
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "WoodB": [
+     150,
+     112,
+     74
+    ],
+    "Roof": [
+     132,
+     104,
+     78
+    ],
+    "RoofB": [
+     108,
+     92,
+     72
+    ],
+    "Pain": [
+     198,
+     138,
+     72
+    ],
+    "Cloth": [
+     222,
+     208,
+     180
+    ],
+    "Paille": [
+     196,
+     164,
+     106
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "StoneB": "Limestone",
+    "Wall": "Plaster",
+    "Trim": "Metal",
+    "Glow": "Neon",
+    "Cuivre": "Metal",
+    "Wood": "Wood",
+    "WoodB": "Wood",
+    "Roof": "Wood",
+    "RoofB": "Wood",
+    "Pain": "SmoothPlastic",
+    "Cloth": "Fabric",
+    "Paille": "Grass"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "StoneB": "RF_pierre_lisse",
+    "Wall": "RF_torchis",
+    "Trim": "RF_metal_martele",
+    "Cuivre": "RF_metal_martele",
+    "Wood": "RF_poutre",
+    "WoodB": "RF_bois",
+    "Roof": "RF_bois",
+    "RoofB": "RF_bois",
+    "Cloth": "RF_tapis",
+    "Paille": "RF_chaume"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Four à pain commun : dôme de torchis sur socle de pierre, toit de bardeaux, pelle, pétrin, miches qui refroidissent.",
+   "collisions": [
+    {
+     "centre": [
+      -6.2,
+      -7.0,
+      5.0
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.2,
+      5.4,
+      5.0
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.2,
+      -7.0,
+      5.0
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.2,
+      5.4,
+      5.0
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.6,
+      -8.2,
+      1.5
+     ],
+     "taille": [
+      5.4,
+      2.4,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.8,
+      4.0
+     ],
+     "taille": [
+      10.0,
+      9.4,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     0.0,
+     3.4,
+     17.2
+    ],
+    "boulanger": [
+     0.0,
+     -6.8,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -5.4,
+      4.4
+     ],
+     "couleur": [
+      255,
+      150,
+      70
+     ],
+     "portee": 20,
+     "intensite": 1.6
+    }
+   ]
+  }
+ ]
+}
