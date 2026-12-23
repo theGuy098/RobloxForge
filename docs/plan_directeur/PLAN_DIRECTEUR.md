@@ -16,7 +16,7 @@ Il vient de **116 réponses du créateur** ([`QUESTIONS_REPONSES.md`](QUESTIONS_
 
 ## Sommaire
 
-0. [À lire d'abord](#0-à-lire-dabord) · 1. [L'âme du jeu](#1-lâme-du-jeu) · 2. [Ce qui est remplacé](#2-ce-qui-est-remplacé) · 3. [La vérité du monde](#3-la-vérité-du-monde) · 4. [L'ouverture](#4-louverture--4-minutes) · 5. [L'histoire](#5-lhistoire-du-premier-continent) · 6. [Les factions et les devises](#6-les-factions-et-les-devises) · 7. [Les villes](#7-les-villes) · 8. [Les trois bâtiments géants](#8-les-trois-bâtiments-géants) · 9. [Les 40 grands rôles](#9-les-40-grands-rôles) · 10. [La marque, les voies, les classes](#10-la-marque-les-voies-les-classes) · 11. [La progression](#11-la-progression--le-corps-la-main-le-nom) · 12. [Les secrets](#12-les-secrets-et-les-quêtes-rares) · 13. [Combat, monstres, donjons](#13-combat-monstres-boss-donjons) · 14. [Mort, PvP, crime](#14-mort-combat-entre-joueurs-crime) · 15. [Objets et artisanat](#15-objets-et-artisanat) · 16. [Économie](#16-économie) · 17. [Vivre ensemble](#17-vivre-ensemble) · 18. [Quêtes et habitants](#18-quêtes-guidage-et-habitants) · 19. [Les grands moments](#19-les-grands-moments-du-monde) · 20. [Style, interface, son, textes](#20-style-interface-son-textes) · 21. [Argent réel et règles Roblox](#21-argent-réel-et-règles-roblox) · 22. [La matrice des liens](#22-la-matrice-des-liens) · 23. [Les deux premières heures](#23-les-deux-premières-heures-minute-par-minute) · 24. [L'architecture technique](#24-larchitecture-technique) · 25. [Le travail dans l'ordre](#25-le-travail-dans-lordre) · 26. [Risques et garde-fous](#26-risques-et-garde-fous) · 27. [Lexique](#27-lexique-français--anglais)
+0. [À lire d'abord](#0-à-lire-dabord) · 1. [L'âme du jeu](#1-lâme-du-jeu) · 2. [Ce qui est remplacé](#2-ce-qui-est-remplacé) · 3. [La vérité du monde](#3-la-vérité-du-monde) · 4. [L'ouverture](#4-louverture--4-minutes) · 5. [L'histoire](#5-lhistoire-du-premier-continent) · 6. [Les factions et les devises](#6-les-factions-et-les-devises) · 7. [Les villes](#7-les-villes) · 8. [Les trois bâtiments géants](#8-les-trois-bâtiments-géants) · 9. [Les 40 grands rôles](#9-les-40-grands-rôles) · 10. [La marque, les voies, les classes](#10-la-marque-les-voies-les-classes) · 11. [La progression](#11-la-progression--le-corps-la-main-le-nom-r57) · 12. [Les secrets](#12-les-secrets-et-les-quêtes-rares) · 13. [Combat, monstres, donjons](#13-combat-monstres-boss-donjons) · 14. [Mort, PvP, crime](#14-mort-combat-entre-joueurs-crime) · 15. [Objets et artisanat](#15-objets-et-artisanat) · 16. [Économie](#16-économie) · 17. [Vivre ensemble](#17-vivre-ensemble) · 18. [Quêtes et habitants](#18-quêtes-guidage-et-habitants) · 19. [Les grands moments](#19-les-grands-moments-du-monde) · 20. [Style, interface, son, textes](#20-style-interface-son-textes) · 21. [Argent réel et règles Roblox](#21-argent-réel-et-règles-roblox) · 22. [La matrice des liens](#22-la-matrice-des-liens) · 23. [Les deux premières heures](#23-les-deux-premières-heures-minute-par-minute) · 24. [L'architecture technique](#24-larchitecture-technique) · 25. [Le travail dans l'ordre](#25-le-travail-dans-lordre) · 26. [Risques et garde-fous](#26-risques-et-garde-fous) · 27. [Lexique](#27-lexique-français--anglais)
 
 ---
 
@@ -62,6 +62,8 @@ Il vient de **116 réponses du créateur** ([`QUESTIONS_REPONSES.md`](QUESTIONS_
 | **P30** | Le nombre affiché à la fin de l'ouverture est le vrai nombre de joueurs | §4 |
 | **P31** | Garde-fous du combat entre joueurs : écart de niveau, protection à l'arrivée, déconnexion ; mourir ne coûte plus d'écus | §14 |
 | **P32** | Cinq continents en tout, et ce que chacun révèle | §3 |
+| **P33** | Les chiffres de l'atelier : amélioration sûre jusqu'à +5 puis risquée, un PNJ ne répare pas au-delà de 70 %, une fonte rend 30 à 50 % | §15 |
+| **P34** | Les limites sociales : deux apprentis par maître, deux lieux tenus par guilde, événement mondial réussi si 60 % des serveurs réussissent | §17, §19 |
 
 ### 0.3 Règles pour la session principale
 1. Lis `docs/regles_de_travail.md`, `docs/REPRISE_SESSION_LOCALE.md`, ce document, puis `REFONTE_CARTE.md`, avant de modifier quoi que ce soit.
@@ -140,7 +142,7 @@ Avant d'ajouter quoi que ce soit, trois questions. Deux « oui » au minimum :
 | Le joueur est un Revenant, comme tout le monde | Un simple habitant [R13] ; Revenant devient un chemin secret [R19] | `bible_monde.md`, `StoryChapters`, `MainQuestData`, `DialogueTrees`, `NpcLines`, espèces dont le nom contient « revenant » (changer le nom affiché, garder l'identifiant) |
 | Départ à Anse-aux-Mouettes, cinématique avec le slime Gélatin | Départ au **Val d'Aube**, ouverture du ciel brisé [R17, R21, R49] | `CinematicData`, `TutorialData`, `MainQuestData`, champ `introSeen` |
 | 6 à 8 chapitres sur la Rupture (Brume-Noire, Col Noir, Sablerune…) | 8 chapitres réécrits autour du Primat et des marques [R26] | `StoryChapters`, `docs/histoire_principale.md` ; les boss et les lieux sont recyclés (§13) |
-| 9 régions, continent de 60 km de **rayon** | 10 régions dessinées, continent de 60 km de **large** [R45, R53] | voir `REFONTE_CARTE.md` |
+| 9 régions, continent de 60 km de **rayon** | 10 régions dessinées, continent de 60 km de **large** [R45, R46, R53] | voir `REFONTE_CARTE.md` |
 | Devise « Ce qui est forgé reste » pour tous | Une devise par faction [R10, R111] | `docs/batiments/cathedrale.md`, textes |
 | Factions : six, dont les Compagnies Libres | Trois au jour, trois cachées [R31] ; les Compagnies Libres rejoignent les **Lames d'Azur** | `bible_monde.md` §4 |
 | Mort douce : ni objet ni niveau perdu, 2 % d'écus | 33 % / 10 % / 20 %, niveau perdable dès 100 [R16, R105] | `DeathPenalty`, `DeathFlow`, `DeathService` |
@@ -498,7 +500,7 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 
 | Quête | Ce qu'on fait |
 |---|---|
-| `c8_08` La nef | Séverin t'attend. Le Cœur s'ouvre. **Le temps s'arrête, le même gris que la première nuit**, mais cette fois tu peux marcher dedans. Séverin murmure la phrase que tu croyais à toi seul : « *Pas toi. Pas maintenant. Ferme la main.* » **Il l'entend aussi, depuis douze ans** |
+| `c8_08` La nef | Séverin t'attend. Le Cœur s'ouvre. **Le temps s'arrête, le même gris que la première nuit**, mais cette fois tu peux marcher dedans. [R102] Séverin murmure la phrase que tu croyais à toi seul : « *Pas toi. Pas maintenant. Ferme la main.* » **Il l'entend aussi, depuis douze ans** |
 | `c8_09` La forge du Primat | La *Grande Forge sacrée* est **la copie exacte de la forge de Haldren**. Même table, même tablier, un petit marteau de gauchère. Il a tout préparé pour son retour. Combat, sans rage |
 | `c8_10` Le dernier adieu | Le sort de Séverin |
 | `c8_11` Pour qui, cette lanterne ? | Le sort des marques |
@@ -585,7 +587,7 @@ Chaque devise commence là où la précédente finit. Les six se lisent sur les 
 
 ## 7. Les villes
 
-### 7.1 Une raison de venir, une raison de revenir [R55]
+### 7.1 Une raison de venir, une raison de revenir [R54, R55]
 Positions, taille et plan : `REFONTE_CARTE.md`. Tout ce qui est en italique est à créer.
 
 | Ville | Ce qu'on dit d'elle en une phrase | Ce qu'elle fait le mieux | Matière introuvable ailleurs | Le maître | Sa fête, son événement |
@@ -635,7 +637,7 @@ Un jour de jeu dure 40 minutes réelles (`DayNight`, `cycleSeconds = 2400`) : ma
 Ils sont déjà modélisés (`nouveautés à intégrer/batiments/`). Chacun est un **lieu séparé** relié par une porte [P24] ; le continent porte leur extérieur allégé, visible de très loin.
 
 ### 8.1 La Tour de la Guilde : la maison des aventuriers [R30, R33]
-Sur une île du Lac Miroir. Tout joueur peut s'inscrire. **La carte de guilde** porte son nom, son visage, son rang et ses plus beaux contrats.
+Sur une île du Lac Miroir [R51]. Tout joueur peut s'inscrire. **La carte de guilde** porte son nom, son visage, son rang et ses plus beaux contrats.
 
 | Rang [P11] | Étages ouverts | Salles réelles du modèle | À quoi ça sert |
 |---|---|---|---|
@@ -997,7 +999,7 @@ Commun gris, rare bleu, épique violet, **légendaire en or vivant** : l'or boug
 - Les plus rares ne servent qu'aux chefs-d'œuvre et aux secrets.
 
 ### 15.4 Fabriquer : des choix, pas des réflexes [R71]
-Le même déroulé pour tous les métiers, avec **une grande animation par étape** :
+Un joueur peut tous les apprendre, avec du temps [R107]. Le même déroulé pour tous, avec **une grande animation par étape** :
 
 | Étape | Forge | Couture, tannerie | Alchimie | Cuisine |
 |---|---|---|---|---|

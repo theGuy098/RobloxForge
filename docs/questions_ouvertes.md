@@ -7,9 +7,9 @@
 | 3 | Serveur MCP Studio incompatible (protocole 2026-07-28). | Mettre à jour Studio / client, sinon travailler via Rojo seul | en attente |
 | 4 | Dépôt de travail : `Documents\RobloxForge` convient-il ? | Conserver, `git init` en phase 0 | en attente |
 | 5 | Échelle du continent principal. | **Tranchée par le créateur** : carte immense (50 à 90 km), chargée autour du joueur ; retenu 60 km. Reste un prototype de précision des coordonnées en phase 10. | tranchée |
-| 8 | Relais de caravane (voyage rapide entre villes) et montures ×4 pour limiter 3 h 45 de marche. | Proposition à valider. | en attente |
-| 9 | Monstres normaux : XP et un peu d'argent, sans loot d'objets (loot = boss, coffres, marchés). | Conforme à votre description ; à confirmer pour l'argent des monstres normaux. | en attente |
-| 6 | Noms propres du monde (Orrevane, Valdrenne, Éclats, Cercles, Sceaux, factions, villes). | Conserver, ajuster selon vos retours. | en attente |
+| 8 | Relais de caravane (voyage rapide entre villes) et montures ×4 pour limiter 3 h 45 de marche. | **Tranchée le 23/12** : pas de téléportation libre. Monture gratuite mais risquée, ou passeur payé selon le poids porté (réponse 47). | tranchée |
+| 9 | Monstres normaux : XP et un peu d'argent, sans loot d'objets (loot = boss, coffres, marchés). | **Remplacée le 23/12** : les monstres ordinaires laissent parfois de l'équipement, moins bon que celui des forgerons (réponse 69). | tranchée |
+| 6 | Noms propres du monde (Orrevane, Valdrenne, Éclats, Cercles, Sceaux, factions, villes). | **Tranchée le 23/12** : Orrevane est le nom officiel (réponse 9). Les noms nouveaux sont la proposition P6 du plan directeur. | tranchée sauf P6 |
 | 10 | Système de combat : rig R6 ou R15 (document `docs/animations/systeme_animations_combat.md`, §4). | R15, déjà utilisé en jeu. **Appliqué le 13/12** sur ta demande d'enchaîner sans t'attendre ; à confirmer. | appliqué, à confirmer |
 | 11 | Intensité des VFX : niveau anime des références ou version atténuée (style semi-réaliste). | **Appliquée atténuée le 13/12** ; à juger en jouant. | appliqué, à confirmer |
 | 12 | Réglage fin des timings des combos (§16) après test en jeu. | Valeurs du document appliquées (données dans `shared/data/combat`) ; dis-moi ce qui te paraît lent ou rapide. | à tester |
@@ -26,7 +26,7 @@
 | 16 | Taxes de marché. | **Tranchée** : vente 12 %, annonce 2,5 % ; VIP : 6 % et 1 %. Durée 48 h. Réattribution 2 h de farm. | tranchée |
 | 17 | Échec de forge : choix entre objet à -40 % de stats ou perte de 40 % des matériaux. | **Validé**. | tranchée |
 | 18 | Taux de classe uniforme dans chaque rareté. | **Validé**. | tranchée |
-| 19 | PvP, guildes : toujours non décidés. | À traiter avant les phases concernées. | en attente |
+| 19 | PvP, guildes : toujours non décidés. | **Tranchée le 23/12** : zones, crime, prison, guerres de guildes (réponses 77 à 86, plan directeur §14 et §17). | tranchée |
 | 20 | Au-delà du niveau 300, l'avantage d'un build spécialisé continue de croître (×9,69 au niveau 500). | Atténuer c ou rendre le plafond dégressif, à tester en phase 4. | en attente |
 | 21 | VIP mensuel : Roblox facture un abonnement via « Subscriptions » (un Game Pass est un achat unique). | Utiliser un abonnement Roblox ; prix à fixer en phase 12. | en attente |
 | 22 | Maîtrise de catégorie et spécialisation d'arme (1 à 100) : courbes 40 h / 60 h, puissance x1,8 au maximum. | Proposé et simulé ; à valider. | en attente |
@@ -53,8 +53,9 @@
 | 43 | Effets de contrôle exacts et leurs valeurs (section 7.4) ? | Étourdissement : aucune attaque, 1,0 s. Gel : aucune attaque, animations figées, 1,5 s. Ralentissement : cadence et animation ×0,6, 2,0 s. Brûlure : dégâts chaque seconde ; interrompt une préparation au plus une fois par seconde, 3,0 s. Durées de départ, à régler dans le module d'équilibrage. | en attente |
 | 44 | Morphotypes supplémentaires si l'inventaire en révèle (section 2.2) ? | Aucun nécessaire : les 54 espèces du Bestiaire entrent dans les morphotypes existants. Cas limites : tortue de fange (quadrupède à carapace), cloporte de minerai (crustacé), scolopendre (serpentiforme à pattes), tique des neiges (octopode). À confirmer par l'inventaire. | en attente |
 | 45 | Monstres à remodéliser parce qu'ils n'ont pas de membres utilisables (section 5.3) ? | Aucun sans membres. En revanche, les maillages groupés par couleur doivent être découpés par articulation puis réimportés. Cela demande un envoi d'assets sur ton compte, à autoriser. À confirmer par l'inventaire (section 2). | en attente |
-| 46 | Refonte de la carte (doc 05, section 2) : échelle et découpage du continent (option A lieux séparés, B échelle réduite, C mixte). | Option C recommandée, voir `docs/carte/rapport_echelle.md` (terrain déjà à ±60 000 studs, limite voxel ±32 000). | en attente |
-| 47 | Nature du repère géant central de la refonte (arbre colossal, tour ancienne, autre). | Arbre colossal (inspiration alfheim, sans copie), à valider. | en attente |
-| 48 | Plage de niveaux exacte du continent principal (doc 05 propose 1 à 200). | À confirmer avec la progression (palier 100, question 41). | en attente |
+| 46 | Refonte de la carte (doc 05, section 2) : échelle et découpage du continent (option A lieux séparés, B échelle réduite, C mixte). | **Tranchée le 23/12** : carte dessinée de 60 km de large, dans un seul lieu. `docs/carte/rapport_echelle.md` se trompait d'unité (±32 000 cases de 4 studs). Voir `plan_directeur/REFONTE_CARTE.md`. | tranchée |
+| 47 | Nature du repère géant central de la refonte (arbre colossal, tour ancienne, autre). | **Tranchée le 23/12** : la Fêlure, une fissure d'or dans le ciel (réponse 48). L'arbre colossal est gardé pour un autre continent. | tranchée |
+| 48 | Plage de niveaux exacte du continent principal (doc 05 propose 1 à 200). | Niveaux 1 à 200 appliqués par région dans `plan_directeur/REFONTE_CARTE.md` §6. | appliqué, à confirmer |
 | 49 | Multiplicateur de puissance des slimes de biome par rapport aux autres monstres de la zone. | À chiffrer avec le module d'équilibrage ; départ proposé : 0,35. | en attente |
-| 50 | Noms définitifs des régions de la refonte (provisoires dans le doc 05). | Conflit possible avec les régions actuelles (`ContinentData.regions`). | en attente |
+| 50 | Noms définitifs des régions de la refonte (provisoires dans le doc 05). | **Appliqué le 23/12** : dix régions nommées, table de passage des anciennes aux nouvelles dans `plan_directeur/REFONTE_CARTE.md` §9.3. | appliqué, à confirmer |
+| 51 | Propositions P1 à P34 du plan directeur. | Appliquées par défaut ; liste dans `plan_directeur/PLAN_DIRECTEUR.md` §0.2. | en attente |
