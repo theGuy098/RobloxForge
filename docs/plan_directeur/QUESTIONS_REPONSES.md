@@ -151,3 +151,21 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 70 | 2 294 matériaux | **Rangés par région et par famille** : une trentaine à connaître par région, usage clair, livre de collection en 3D, les plus rares pour les chefs-d'œuvre et les secrets |
 | 71 | Fabriquer un objet | « 2 » (**des choix, pas de réflexes** : matériaux, température, technique) « avec des animations extrêmement poussées et élaborées pour chaque étape du processus de forge/artisanat/alchimie » |
 | 72 | Ce que garde un objet | **Nom du forgeron**, **histoire de l'objet** (propriétaires, boss tués, combats), **nom donné à l'arme** (pas de poinçon dessiné) |
+
+## 16. L'économie
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 73 | Marchands PNJ | **Un peu de tout, mais cher** : un filet de sécurité quand aucun joueur ne vend |
+| 74 | Marché entre joueurs | **Un marché par ville**, prix différents, transporter fait vivre ; à Auréval, une halle spéciale relie tous les serveurs |
+| 75 | Boutiques de joueurs | **Oui, en location** : vraie boutique à décorer, vendeur PNJ quand le joueur est déconnecté, meilleurs emplacements aux enchères |
+| 76 | Se trouver entre joueurs | **Des contrats entre joueurs**, affichés au tableau de la Tour et dans les auberges, argent bloqué par le jeu jusqu'à la livraison |
+
+## 17. Le combat entre joueurs
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 77 | Où peut-on être attaqué ? | **Selon la zone** : villes, villages et région de départ jamais ; routes gardées possible mais l'agresseur devient criminel ; terres sauvages tout est permis, avec les meilleures ressources |
+| 78 | Ce qui ne tombe jamais | **Livre de classe actif et objets d'histoire** ; tout le reste suit la règle des 20 % |
+| 79 | Tuer sans raison | **Prime, traque et prison** : gardes hostiles, prime sur la tête, prison de la cathédrale (travail ou évasion) où l'on voit des choses que personne ne devrait voir avant la fin (secret) |
+| 80 | Guerres de guildes | **Des lieux à tenir** : mines, ponts, forges anciennes donnent un revenu ou une ressource rare ; batailles à heure annoncée, une ou deux fois par semaine |
