@@ -307,3 +307,21 @@ https://github.com/theGuy098/RobloxForge.git, branche par défaut `phase-0/setup
 - 0 h 50 : retours du créateur : feuilles des arbres trop grandes (vegetation prévenu : beaucoup plus petites, beaucoup plus nombreuses, un premier arbre à montrer avant la suite) ; chemins, roches et sol nu « basiques et cheap » : agent `sols` (opus) lancé, STOP après quatre matières pour MA validation. Cause : le terrain n'utilise que les matières d'origine de Roblox.
 - Test rouge connu : DungeonSimulation (Héroïque trop facile), chantier donjons en pause.
 
+## 24 décembre, 1 h : 18 AGENTS EN PARALLÈLE (demande du créateur : « comme si la limite ne comptait pas, ils seront relancés au reset samedi soir »)
+Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés : `.claude/branchement/<nom>.md`. Semaine à 83 % au lancement : ils s'arrêteront sans doute avant la fin. **À relancer TOUS par SendMessage** dès que la limite le permet, chacun reprend à son journal.
+| Agent | Identifiant | Agent | Identifiant |
+|---|---|---|---|
+| interface_mobile | a5733dede62b7f870 | habitants | aad2ee9cee19ff812 |
+| vegetation | a3ef8453d36e3c6b2 | monstres_val | a2c6dcbcff59d9858 |
+| sols | a41cc7639848cf029 | recolte | ad6f729aa86cad958 |
+| pose | a189f8b5c9306fcd8 | forge | af5bab2d4c0deab2d |
+| eau | a875dd4e7a4d971fa | cuisine | a30b36fa49b5dd524 |
+| lumiere_monde | a18eaa184987f8b22 | ouverture | a2296dc0130409b8a |
+| terrain_monde | a6f8cc6c660e4bec1 | prologue | afa93e7c6ac0af29e |
+| donjons | afadc529f29b64c8e | crime | a7e0e20daeec1bb24 |
+| demarrage | a7789de732f4855c1 | sons | ab8bd7710e53d05b3 |
+- petits_modeles TERMINÉ et relu : deux ponts et charrette de Nell (fleurs du pont du Midi un peu pauvres).
+- Validations que J'AI promises : premier arbre à petites feuilles, puis trois essences (vegetation) ; quatre matières (sols) ; village posé (pose). Images au créateur à chaque fois.
+- Avant toute publication : Workspace propre, saturation 1,18, `verifier_collisions` à zéro, expérience PRIVATE.
+- Réveils : 5 h 31, 10 h 31, 15 h 31 le 24 ; samedi 26 à 20 h 04.
+

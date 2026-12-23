@@ -14,16 +14,16 @@ Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi
 | N° | Étape | Qui | Dépend de | Fini quand | État |
 |---|---|---|---|---|---|
 | 1.1 | Fusionner le code des deux sessions | opus | | toute la suite de tests passe | FAIT (6 063 tests passent ; un seul échec, la lumière du soir qui change trop vite, confié à `lumiere_monde`) |
-| 1.2 | Brancher interface, histoire, mort, atelier, dangers (drapeaux) | pilote | 1.1 | drapeaux allumés un par un, tests verts | À FAIRE |
-| 1.3 | Trier le code : ce qui part dans la place, ce qui reste en réserve | pilote | 1.1 | liste écrite, aucun ancien monde chargé | À FAIRE |
-| 1.4 | Envoyer le code dans Studio et contrôler le démarrage | pilote | 1.2, 1.3 | aucune erreur au chargement | À FAIRE |
+| 1.2 | Brancher interface, histoire, mort, atelier, dangers (drapeaux) | pilote | 1.1 | drapeaux allumés un par un, tests verts | EN COURS (`demarrage`) |
+| 1.3 | Trier le code : ce qui part dans la place, ce qui reste en réserve | pilote | 1.1 | liste écrite, aucun ancien monde chargé | EN COURS (`demarrage`) |
+| 1.4 | Envoyer le code dans Studio et contrôler le démarrage | pilote | 1.2, 1.3 | aucune erreur au chargement | PRÉPARÉ par `demarrage`, exécuté par le pilote |
 | 1.5 | Terrain par morceaux autour des joueurs, et horizon lointain | opus | | on traverse le continent sans trou, coût mesuré | EN COURS (`terrain_monde`) |
 | 1.6 | Progression, prix et butin réglés sur le plan (niveau 20 en 2 h 30) | sonnet | | simulations vertes | FAIT hors jeu (niveau 20 en 2 h 30, revenus à 11 % près, aucune boucle de revente) |
 | 1.7 | Lumière : rendu des shaders dans tout le jeu, saturation +15 % | opus | | 8,5 sur 10 sur huit heures et trois lieux | EN COURS (`lumiere_monde`) |
 | 1.8 | Chaîne d'import et de pose des modèles | opus | | un lot posé sans retouche à la main | FAIT, à compléter par les intérieurs |
 | 1.9 | Textures des bâtiments en ligne et installées | opus | | 41 matières nettes dans Studio | installées, à regarder de près (`pose`) |
 | **1.11** | **Interface mobile : contrôle automatique des chevauchements, puis corrections** (`INTERFACE_MOBILE.md`) | opus | 1.1 | zéro chevauchement sur 11 écrans et tous les états, captures regardées | EN COURS (`interface_mobile`) |
-| 1.12 | Publication privée régulière pour le téléphone du créateur | pilote | | une version par étape visible, liste de ce qu'il faut essayer | EN COURS (première : 23 décembre, 19 h 48, balade au Val d'Aube) |
+| 1.12 | Publication privée régulière pour le téléphone du créateur | pilote | | une version par étape visible, liste de ce qu'il faut essayer | EN COURS (deuxième : 24 décembre, 0 h 37 : reflets, eau, Colosse et troncs solides) |
 | **1.13** | **Végétation refaite et vent global** (`VEGETATION.md`) : herbe en vraie géométrie, feuillages, os, distribution, niveaux de détail | opus | | critères du §8 du cahier, vus dans six lieux | EN COURS (`vegetation`) |
 | **1.14** | **Sols, chemins, rives et roches premium** (créateur, 24 décembre) : images travaillées, vrai micro-relief en géométrie, transitions fondues ; fin des matières d'origine de Roblox | opus | | avant et après de près et de loin, mémoire de textures mesurée | EN COURS (`sols`) |
 | 1.10 | Textes en français et en anglais par clés | sonnet | 1.1 | aucun texte visible en dur | À FAIRE |
@@ -32,23 +32,23 @@ Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi
 | N° | Étape | Qui | Dépend de | Fini quand | État |
 |---|---|---|---|---|---|
 | 2.1 | Terrain, rivière et routes jusqu'à la porte d'Auréval | opus | | aucun trou, pentes praticables | FAIT |
-| 2.2 | Colosse tombé posé, on peut monter dessus | opus | 1.8 | trajet calculé, version corrigée | EN COURS (`pose`) |
-| 2.3 | Végétation : bosquets, bois dense, haies, buissons, fleurs | opus | 2.1 | belle du ciel et du sol, budget tenu | EN COURS (`pose`) |
+| 2.2 | Colosse tombé posé, on peut monter dessus | opus | 1.8 | trajet calculé, version corrigée | FAIT (solide, 0 pièce traversable ; petits creux à finir) |
+| 2.3 | Végétation : bosquets, bois dense, haies, buissons, fleurs | opus | 2.1 | belle du ciel et du sol, budget tenu | EN COURS (`vegetation`) |
 | 2.4 | Import du village : forge, auberge, halle, clocher, 5 maisons | opus | 1.8 | planche relue | EN COURS (`pose`) |
-| 2.5 | Plan et pose du village autour de la place | opus | 2.4 | on fait le tour à pied sans mur invisible | À FAIRE |
-| 2.6 | Charrette de Nell, deux ponts de route | sonnet | | posés, contrôlés | EN COURS (`petits_modeles`) |
+| 2.5 | Plan et pose du village autour de la place | opus | 2.4 | on fait le tour à pied sans mur invisible | EN COURS (`pose`) |
+| 2.6 | Charrette de Nell, deux ponts de route | sonnet | | posés, contrôlés | modèles FAITS (relus : 7 à 7,5 sur 10), à poser (`pose`) |
 | 2.7 | 18 autres maisons, maison de la Doyenne, toits abîmés, ferme brûlée, champs, voiture blanche | ATELIER | | `PRÊT` | ATELIER |
-| 2.8 | Habitants : Haldren, Odile, Nils et 40 villageois, visages, journées, répliques | sonnet | 1.1 | chacun a un lieu, un horaire, une voix | À FAIRE |
-| 2.9 | Monstres du Val d'Aube (8, déjà refaits) : repaires, traces, comportements | sonnet | 1.4, 2.3 | niveaux 1 à 20 couverts | À FAIRE |
-| 2.10 | Récolte, pêche, animaux | sonnet | 1.4, 2.3 | ressources du plan présentes | À FAIRE |
-| 2.11 | Forge en cinq gestes, avec ses animations | opus | 1.4, 2.4 | première arme forgée et nommée | À FAIRE |
-| 2.12 | Cuisine et repas partagé | sonnet | 1.4 | la soupe de `c0_03` se joue à plusieurs | À FAIRE |
-| 2.13 | L'ouverture de 4 minutes : fête, ciel qui se fend, Colosse, marque | opus | 2.5, 1.4 | jouée en entier, version calme comprise | À FAIRE |
-| 2.14 | La Fêlure dans le ciel | sonnet | 1.7 | visible partout, discrète le jour | À FAIRE |
+| 2.8 | Habitants : Haldren, Odile, Nils et 40 villageois, visages, journées, répliques | sonnet | 1.1 | chacun a un lieu, un horaire, une voix | EN COURS (`habitants`) |
+| 2.9 | Monstres du Val d'Aube (8, déjà refaits) : repaires, traces, comportements | sonnet | 1.4, 2.3 | niveaux 1 à 20 couverts | EN COURS (`monstres_val`) |
+| 2.10 | Récolte, pêche, animaux | sonnet | 1.4, 2.3 | ressources du plan présentes | EN COURS (`recolte`) |
+| 2.11 | Forge en cinq gestes, avec ses animations | opus | 1.4, 2.4 | première arme forgée et nommée | EN COURS (`forge`) |
+| 2.12 | Cuisine et repas partagé | sonnet | 1.4 | la soupe de `c0_03` se joue à plusieurs | EN COURS (`cuisine`) |
+| 2.13 | L'ouverture de 4 minutes : fête, ciel qui se fend, Colosse, marque | opus | 2.5, 1.4 | jouée en entier, version calme comprise | EN COURS (`ouverture`) |
+| 2.14 | La Fêlure dans le ciel | sonnet | 1.7 | visible partout, discrète le jour | EN COURS (`ouverture`) |
 | 2.15 | Brèchemoulin : pose, marché, moulin | opus | 2.6, ATELIER | on y vend sa farine | À FAIRE |
 | 2.16 | Donjons : moteur commun, puis la Cave qui respire et le Dormeur | opus | | 1 à 5 joueurs, choix final | EN COURS (`donjons`) |
-| 2.17 | Les dix quêtes du prologue, de bout en bout | opus | 1.4, 2.5 à 2.16 | jouées par simulation, puis en vrai | À FAIRE (textes écrits par Atelier) |
-| 2.18 | Sons et musique du Val d'Aube | sonnet | 2.5 | ambiance, thème, cloche fêlée | À FAIRE |
+| 2.17 | Les dix quêtes du prologue, de bout en bout | opus | 1.4, 2.5 à 2.16 | jouées par simulation, puis en vrai | EN COURS (`prologue`) |
+| 2.18 | Sons et musique du Val d'Aube | sonnet | 2.5 | ambiance, thème, cloche fêlée | EN COURS (`sons`) |
 | 2.19 | Mesures sur téléphone et corrections | pilote | tout | 30 images par seconde | À FAIRE |
 | **2.20** | **Essai du créateur sur son téléphone** | créateur | 2.19 | les critères du plan §23 | À FAIRE |
 
@@ -82,7 +82,6 @@ Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi
 ---
 
 ## Ordre des prochains lancements
-1. En cours ce soir : `fusion`, `lumiere_monde`, `pose`, `terrain_monde`, `donjons`, `equilibrage`, `petits_modeles`.
-2. Dès que 1.1 est relu : 1.2, 1.3, 1.4 (pilote), puis 2.8 et 1.10 (sonnet), 2.5 (opus).
-3. Dès que le village est posé : 2.11, 2.13 (opus), 2.9, 2.10, 2.12, 2.14, 2.18 (sonnet).
-4. Jalon 2 terminé : essai du créateur **avant** d'ouvrir le jalon 3.
+1. Depuis le 24 décembre, 1 h : 18 agents à la fois (demande du créateur), territoires dans `TERRITOIRES.md`.
+2. Dès qu'une place se libère : `maisons_val` (2.7), `guilde` (3.3), `reputation` (3.4), `marche` (3.5), `groupe` (3.6), puis `textes` (1.10).
+3. Code des jalons 3 et 4 : préparé derrière des drapeaux éteints. **L'essai du créateur (2.20) reste nécessaire avant d'ouvrir le jalon 3 dans le jeu.**
