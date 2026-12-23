@@ -178,3 +178,21 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 82 | Où habite le joueur ? | **Seulement les guildes** : on vit dans l'étage de sa guilde, à la Tour (pas de maison personnelle) |
 | 83 | Ce qu'on fait en guilde | Les quatre : **aménager un étage de la Tour**, **grands projets**, **coffre et atelier partagés**, **boss de guilde hebdomadaire** |
 | 84 | Gestes de tous les jours | **Cuisiner et manger ensemble** (repas partagé = bonus de groupe), **pêcher** (selon l'heure et la météo). Pas de musique ni de jeux de taverne |
+
+## 19. Les habitants du monde
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 85 | Donner une âme aux 762 PNJ | **40 grands rôles** (vraie histoire, quêtes), **200 seconds rôles** (métier, caractère, répliques propres), les autres font vivre les rues |
+| 86 | Devenir proche des PNJ | **Oui, une amitié qui ouvre des secrets** : discuter, aider, offrir le bon cadeau ; un ami livre indice, recette, quête cachée, ou vient aider |
+| 87 | Vie des PNJ | **Une journée, et ils se souviennent** : horaires, repas, pluie ; ils parlent de ce qui s'est vraiment passé |
+| 88 | Sources d'indices vers les secrets | Les quatre : **rumeurs des PNJ** (vraies, fausses, déformées), **la marque**, **le marché noir des informations** (Sans-Sceau), **le ciel et la météo** |
+
+## 20. Quêtes, guidage, secrets de l'histoire
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 89 | Types de quêtes | Les quatre : **petites histoires en étapes**, **contrats de la guilde**, **quêtes de métier**, **enquêtes** |
+| 90 | Guidage | **Le monde guide, la carte aide un peu** : lumière, routes, fumée, repères ; la carte entoure une zone ; flèche seulement la première heure |
+| 91 | Le secret du maître forgeron | **On lui a arraché sa marque** : il en avait une avant le joueur, le Primat la lui a prise, sa main est brûlée, il sait ce qui attend le joueur |
+| 92 | À qui est la voix inconnue ? | **Au sceau lui-même** : il veut redevenir entier ; il aide le joueur depuis le début, mais dans son propre intérêt |
