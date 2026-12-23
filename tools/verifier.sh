@@ -25,7 +25,15 @@ types() {
 	analyse >"$T/analyse.txt"
 	[ -s "$T/analyse.txt" ] || [ ! -s "$CONNUS" ] || { echo "analyse vide : outil en panne ?"; return 1; }
 	sans_ligne <"$T/analyse.txt" >"$T/a.txt"
-	nouveaux="$(comm -13 "$CONNUS" "$T/a.txt")"
+	# Fichier modifié : ni erreur d'un genre nouveau, ni erreur connue en plus grand nombre. Fichier intact : seul
+	# un genre nouveau compte, car le nombre d'erreurs d'un gros fichier généré varie d'une analyse à l'autre.
+	fichiers >"$T/modifies.txt"
+	nouveaux="$(awk '
+		FILENAME == ARGV[1] { modifie[$0] = 1; next }
+		{ n = $1; ligne = $0; sub(/^ *[0-9]+ /, ""); f = $0; sub(/:.*/, "", f) }
+		FILENAME == ARGV[2] { connu[$0] = n; next }
+		!($0 in connu) || ((f in modifie) && n > connu[$0]) { print ligne }
+	' "$T/modifies.txt" "$CONNUS" "$T/a.txt")"
 	[ -z "$nouveaux" ] || { echo "$nouveaux"; echo "--- lignes ---"; echo "$nouveaux" | sed -E 's/^ *[0-9]+ //; s/:.*//' | sort -u | while read -r x; do grep -F "$x(" "$T/analyse.txt"; done | head -40; return 1; }
 }
 if [ "$1" = "--types-connus" ]; then analyse | sans_ligne >"$CONNUS"; wc -l "$CONNUS"; rm -rf "$T"; exit 0; fi
