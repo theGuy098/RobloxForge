@@ -1,0 +1,973 @@
+{
+ "version": 1,
+ "domaine": "steppe_desert",
+ "unite": "1 unite = 1 stud, base z=0 (Blender), GLB Y haut",
+ "modeles": [
+  {
+   "nom": "acacia_parasol_a",
+   "fichier": "acacia_parasol_a.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 7176,
+    "Foliage_B": 7800,
+    "Trunk": 2335,
+    "total": 17311
+   },
+   "taille": [
+    41.8,
+    43.9,
+    31.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     107,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     86,
+     106,
+     44
+    ],
+    "Foliage_B": [
+     150,
+     160,
+     62
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Acacia parasol.",
+   "lod_fichier": "acacia_parasol_a_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 1456,
+    "Foliage_B": 1872,
+    "Trunk": 837,
+    "total": 4165
+   }
+  },
+  {
+   "nom": "acacia_parasol_b",
+   "fichier": "acacia_parasol_b.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 7872,
+    "Foliage_B": 7872,
+    "Trunk": 2813,
+    "total": 18557
+   },
+   "taille": [
+    55.1,
+    47.7,
+    39.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     107,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     86,
+     106,
+     44
+    ],
+    "Foliage_B": [
+     150,
+     160,
+     62
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Grand acacia parasol.",
+   "lod_fichier": "acacia_parasol_b_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 1600,
+    "Foliage_B": 1728,
+    "Trunk": 978,
+    "total": 4306
+   }
+  },
+  {
+   "nom": "acacia_parasol_c",
+   "fichier": "acacia_parasol_c.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 6156,
+    "Foliage_B": 7884,
+    "Trunk": 1782,
+    "total": 15822
+   },
+   "taille": [
+    44.7,
+    37.1,
+    25.1
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     107,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     86,
+     106,
+     44
+    ],
+    "Foliage_B": [
+     150,
+     160,
+     62
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Acacia couché par le vent vers +X.",
+   "lod_fichier": "acacia_parasol_c_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 1332,
+    "Foliage_B": 1836,
+    "Trunk": 681,
+    "total": 3849
+   }
+  },
+  {
+   "nom": "acacia_parasol_d",
+   "fichier": "acacia_parasol_d.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 6912,
+    "Foliage_B": 7920,
+    "Trunk": 2260,
+    "total": 17092
+   },
+   "taille": [
+    34.0,
+    35.2,
+    21.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     107,
+     70,
+     48
+    ],
+    "Foliage_A": [
+     86,
+     106,
+     44
+    ],
+    "Foliage_B": [
+     150,
+     160,
+     62
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Petit acacia.",
+   "lod_fichier": "acacia_parasol_d_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 1488,
+    "Foliage_B": 1728,
+    "Trunk": 822,
+    "total": 4038
+   }
+  },
+  {
+   "nom": "dattier_fleurs_a",
+   "fichier": "dattier_fleurs_a.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 5808,
+    "Foliage_A": 2080,
+    "Foliage_B": 2240,
+    "Trunk": 6738,
+    "total": 16866
+   },
+   "taille": [
+    26.8,
+    28.7,
+    43.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     104,
+     70
+    ],
+    "Foliage_A": [
+     62,
+     112,
+     52
+    ],
+    "Foliage_B": [
+     118,
+     160,
+     60
+    ],
+    "Accent": [
+     240,
+     234,
+     220
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Dattier en fleurs, régimes et rejets.",
+   "lod_fichier": "dattier_fleurs_a_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 704,
+    "Foliage_A": 752,
+    "Foliage_B": 800,
+    "Trunk": 2789,
+    "total": 5045
+   }
+  },
+  {
+   "nom": "dattier_fleurs_b",
+   "fichier": "dattier_fleurs_b.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 4488,
+    "Foliage_A": 2400,
+    "Foliage_B": 2560,
+    "Trunk": 7869,
+    "total": 17317
+   },
+   "taille": [
+    27.6,
+    29.3,
+    32.1
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     104,
+     70
+    ],
+    "Foliage_A": [
+     62,
+     112,
+     52
+    ],
+    "Foliage_B": [
+     118,
+     160,
+     60
+    ],
+    "Accent": [
+     240,
+     234,
+     220
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Dattier en fleurs, plus petit, penché.",
+   "lod_fichier": "dattier_fleurs_b_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 544,
+    "Foliage_A": 912,
+    "Foliage_B": 960,
+    "Trunk": 3345,
+    "total": 5761
+   }
+  },
+  {
+   "nom": "epineux_a",
+   "fichier": "epineux_a.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 2680,
+    "Foliage_B": 3440,
+    "Trunk": 3033,
+    "total": 9153
+   },
+   "taille": [
+    11.6,
+    10.0,
+    7.7
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     82,
+     62
+    ],
+    "Foliage_A": [
+     108,
+     112,
+     62
+    ],
+    "Foliage_B": [
+     154,
+     148,
+     82
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas",
+    "desert_rocheux"
+   ],
+   "notes": "Arbuste épineux dressé.",
+   "lod_fichier": "epineux_a_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 752,
+    "Foliage_B": 328,
+    "Trunk": 621,
+    "total": 1701
+   }
+  },
+  {
+   "nom": "epineux_b",
+   "fichier": "epineux_b.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 4912,
+    "Foliage_B": 2568,
+    "Trunk": 3707,
+    "total": 11187
+   },
+   "taille": [
+    8.4,
+    9.4,
+    4.9
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     82,
+     62
+    ],
+    "Foliage_A": [
+     108,
+     112,
+     62
+    ],
+    "Foliage_B": [
+     154,
+     148,
+     82
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas",
+    "desert_rocheux"
+   ],
+   "notes": "Arbuste épineux étalé.",
+   "lod_fichier": "epineux_b_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 1168,
+    "Foliage_B": 152,
+    "Trunk": 759,
+    "total": 2079
+   }
+  },
+  {
+   "nom": "epineux_c",
+   "fichier": "epineux_c.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 1360,
+    "Foliage_A": 1296,
+    "Foliage_B": 2784,
+    "Trunk": 2022,
+    "total": 7462
+   },
+   "taille": [
+    12.4,
+    12.9,
+    9.5
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     112,
+     82,
+     62
+    ],
+    "Foliage_A": [
+     108,
+     112,
+     62
+    ],
+    "Foliage_B": [
+     154,
+     148,
+     82
+    ],
+    "Accent": [
+     216,
+     72,
+     58
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Grand épineux à fleurs rouges.",
+   "lod_fichier": "epineux_c_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 440,
+    "Foliage_A": 352,
+    "Foliage_B": 368,
+    "Trunk": 414,
+    "total": 1574
+   }
+  },
+  {
+   "nom": "herbes_steppe_a",
+   "fichier": "herbes_steppe_a.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 990,
+    "Foliage_B": 2250,
+    "total": 3240
+   },
+   "taille": [
+    8.4,
+    6.6,
+    5.0
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     176,
+     128,
+     62
+    ],
+    "Foliage_B": [
+     218,
+     178,
+     96
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Le vent couche les brins vers +X : tourner le modèle selon le vent du quart de journée. Vent léger.",
+   "lod_fichier": "herbes_steppe_a_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 190,
+    "Foliage_B": 410,
+    "total": 600
+   }
+  },
+  {
+   "nom": "herbes_steppe_b",
+   "fichier": "herbes_steppe_b.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 1044,
+    "Foliage_B": 2376,
+    "total": 3420
+   },
+   "taille": [
+    10.8,
+    5.8,
+    4.2
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     176,
+     128,
+     62
+    ],
+    "Foliage_B": [
+     218,
+     178,
+     96
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Le vent couche les brins vers +X : tourner le modèle selon le vent du quart de journée. Vent fort.",
+   "lod_fichier": "herbes_steppe_b_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 180,
+    "Foliage_B": 450,
+    "total": 630
+   }
+  },
+  {
+   "nom": "herbes_steppe_c",
+   "fichier": "herbes_steppe_c.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 2912,
+    "Foliage_A": 810,
+    "Foliage_B": 2358,
+    "total": 6080
+   },
+   "taille": [
+    8.1,
+    7.0,
+    6.3
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     176,
+     128,
+     62
+    ],
+    "Foliage_B": [
+     218,
+     178,
+     96
+    ],
+    "Accent": [
+     236,
+     210,
+     150
+    ]
+   },
+   "biomes": [
+    "savane",
+    "steppe",
+    "canyons_mesas"
+   ],
+   "notes": "Le vent couche les brins vers +X : tourner le modèle selon le vent du quart de journée. Avec épis.",
+   "lod_fichier": "herbes_steppe_c_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 480,
+    "Foliage_A": 150,
+    "Foliage_B": 450,
+    "total": 1080
+   }
+  },
+  {
+   "nom": "palmier_bouquet",
+   "fichier": "palmier_bouquet.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 240,
+    "Foliage_A": 1800,
+    "Foliage_B": 1800,
+    "Trunk": 6693,
+    "total": 10533
+   },
+   "taille": [
+    43.5,
+    38.6,
+    41.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     104,
+     70
+    ],
+    "Foliage_A": [
+     62,
+     112,
+     52
+    ],
+    "Foliage_B": [
+     118,
+     160,
+     60
+    ],
+    "Accent": [
+     122,
+     86,
+     56
+    ]
+   },
+   "biomes": [
+    "oasis",
+    "desert_dunes",
+    "desert_rocheux",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Trois troncs en bouquet.",
+   "lod_fichier": "palmier_bouquet_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 60,
+    "Foliage_A": 600,
+    "Foliage_B": 600,
+    "Trunk": 2508,
+    "total": 3768
+   }
+  },
+  {
+   "nom": "palmier_droit",
+   "fichier": "palmier_droit.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 400,
+    "Foliage_A": 1216,
+    "Foliage_B": 1368,
+    "Trunk": 3236,
+    "total": 6220
+   },
+   "taille": [
+    29.1,
+    28.3,
+    48.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     104,
+     70
+    ],
+    "Foliage_A": [
+     62,
+     112,
+     52
+    ],
+    "Foliage_B": [
+     118,
+     160,
+     60
+    ],
+    "Accent": [
+     122,
+     86,
+     56
+    ]
+   },
+   "biomes": [
+    "oasis",
+    "desert_dunes",
+    "desert_rocheux",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Palmier droit à noix.",
+   "lod_fichier": "palmier_droit_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 100,
+    "Foliage_A": 384,
+    "Foliage_B": 432,
+    "Trunk": 1213,
+    "total": 2129
+   }
+  },
+  {
+   "nom": "palmier_jeune",
+   "fichier": "palmier_jeune.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_A": 864,
+    "Foliage_B": 1008,
+    "Trunk": 2054,
+    "total": 3926
+   },
+   "taille": [
+    19.6,
+    20.7,
+    14.2
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     104,
+     70
+    ],
+    "Foliage_A": [
+     62,
+     112,
+     52
+    ],
+    "Foliage_B": [
+     118,
+     160,
+     60
+    ]
+   },
+   "biomes": [
+    "oasis",
+    "desert_dunes",
+    "desert_rocheux",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Jeune palmier à tronc court.",
+   "lod_fichier": "palmier_jeune_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_A": 288,
+    "Foliage_B": 336,
+    "Trunk": 935,
+    "total": 1559
+   }
+  },
+  {
+   "nom": "palmier_mort",
+   "fichier": "palmier_mort.glb",
+   "graine": 1,
+   "triangles": {
+    "Foliage_B": 816,
+    "Trunk": 1536,
+    "total": 2352
+   },
+   "taille": [
+    22.8,
+    20.8,
+    30.0
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     104,
+     70
+    ],
+    "Foliage_B": [
+     178,
+     146,
+     92
+    ]
+   },
+   "biomes": [
+    "oasis",
+    "desert_dunes",
+    "desert_rocheux",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Palmier mort, cime brisée, palmes au sol.",
+   "lod_fichier": "palmier_mort_LOD1.glb",
+   "triangles_lod1": {
+    "Foliage_B": 320,
+    "Trunk": 600,
+    "total": 920
+   }
+  },
+  {
+   "nom": "palmier_penche",
+   "fichier": "palmier_penche.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 320,
+    "Foliage_A": 1064,
+    "Foliage_B": 1216,
+    "Trunk": 2789,
+    "total": 5389
+   },
+   "taille": [
+    32.3,
+    26.7,
+    39.6
+   ],
+   "couleurs_defaut": {
+    "Trunk": [
+     138,
+     104,
+     70
+    ],
+    "Foliage_A": [
+     62,
+     112,
+     52
+    ],
+    "Foliage_B": [
+     118,
+     160,
+     60
+    ],
+    "Accent": [
+     122,
+     86,
+     56
+    ]
+   },
+   "biomes": [
+    "oasis",
+    "desert_dunes",
+    "desert_rocheux",
+    "plages_dunes_cotieres"
+   ],
+   "notes": "Palmier penché (+X).",
+   "lod_fichier": "palmier_penche_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 80,
+    "Foliage_A": 336,
+    "Foliage_B": 384,
+    "Trunk": 1074,
+    "total": 1874
+   }
+  },
+  {
+   "nom": "tapis_oasis_a",
+   "fichier": "tapis_oasis_a.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 520,
+    "Foliage_A": 3548,
+    "Foliage_B": 2158,
+    "Trunk": 104,
+    "total": 6330
+   },
+   "taille": [
+    25.1,
+    24.9,
+    2.2
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     47,
+     107,
+     62
+    ],
+    "Foliage_B": [
+     126,
+     182,
+     74
+    ],
+    "Trunk": [
+     168,
+     150,
+     128
+    ],
+    "Accent": [
+     224,
+     122,
+     155
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Tapis d'herbes, rosettes et fleurs.",
+   "lod_fichier": "tapis_oasis_a_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 200,
+    "Foliage_A": 840,
+    "Foliage_B": 534,
+    "Trunk": 40,
+    "total": 1614
+   }
+  },
+  {
+   "nom": "tapis_oasis_b",
+   "fichier": "tapis_oasis_b.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 340,
+    "Foliage_A": 3414,
+    "Foliage_B": 2091,
+    "Glass": 28,
+    "Trunk": 2896,
+    "total": 8769
+   },
+   "taille": [
+    29.2,
+    28.7,
+    7.5
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     47,
+     107,
+     62
+    ],
+    "Foliage_B": [
+     126,
+     182,
+     74
+    ],
+    "Glass": [
+     86,
+     176,
+     182
+    ],
+    "Accent": [
+     224,
+     122,
+     155
+    ],
+    "Trunk": [
+     168,
+     150,
+     128
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Mare avec nénuphars, roseaux et pierres. Glass = eau (Trunk = pierres et massettes).",
+   "lod_fichier": "tapis_oasis_b_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 160,
+    "Foliage_A": 882,
+    "Foliage_B": 597,
+    "Glass": 28,
+    "Trunk": 830,
+    "total": 2497
+   }
+  },
+  {
+   "nom": "tapis_oasis_c",
+   "fichier": "tapis_oasis_c.glb",
+   "graine": 1,
+   "triangles": {
+    "Accent": 720,
+    "Foliage_A": 1803,
+    "Foliage_B": 1080,
+    "Trunk": 319,
+    "total": 3922
+   },
+   "taille": [
+    16.7,
+    16.7,
+    7.6
+   ],
+   "couleurs_defaut": {
+    "Foliage_A": [
+     47,
+     107,
+     62
+    ],
+    "Foliage_B": [
+     126,
+     182,
+     74
+    ],
+    "Trunk": [
+     168,
+     150,
+     128
+    ],
+    "Accent": [
+     224,
+     122,
+     155
+    ]
+   },
+   "biomes": [
+    "oasis"
+   ],
+   "notes": "Petit tapis fleuri à roseaux.",
+   "lod_fichier": "tapis_oasis_c_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 280,
+    "Foliage_A": 447,
+    "Foliage_B": 276,
+    "Trunk": 131,
+    "total": 1134
+   }
+  }
+ ]
+}
