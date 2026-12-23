@@ -232,6 +232,16 @@ function PageManager.dismissCaptured()
 	end
 end
 
+-- Appelle `callback` quand plus rien n'occupe l'écran : une fenêtre qui arrive d'elle-même attend son tour.
+function PageManager.whenFree(callback: () -> ())
+	task.spawn(function()
+		while PageManager.current() ~= nil do
+			task.wait(0.5)
+		end
+		callback()
+	end)
+end
+
 -- Range tout ce qui est ouvert : page, carte, menu en rond.
 function PageManager.dismiss()
 	PageManager.dismissCaptured()

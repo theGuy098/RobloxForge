@@ -118,6 +118,8 @@ Theme.fonts = {
 
 -- Taille minimale d'une zone tactile (pixels).
 Theme.touchSize = 44
+-- Écart minimal entre deux cibles voisines (pixels) : en dessous, le doigt se trompe.
+Theme.gap = 8
 
 function Theme.corner(parent: Instance, radius: number?)
 	local corner = Instance.new("UICorner")

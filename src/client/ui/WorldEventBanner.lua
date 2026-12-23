@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local HudLayout = require(Shared.logic.HudLayout)
+local HudCurtain = require(script.Parent.HudCurtain)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 local WorldEventController = require(script.Parent.Parent.controllers.WorldEventController)
@@ -46,6 +47,7 @@ function WorldEventBanner.start()
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = DISPLAY_ORDER
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 
 	local holder = Theme.frame(gui, Theme.night.panel, UDim2.new(0.4, 0, 0, 36))
 	holder.AnchorPoint = Vector2.new(0.5, 0)
@@ -77,14 +79,27 @@ function WorldEventBanner.start()
 		labelLimit.Parent = label
 	end
 
+	-- La bande du haut se partage : un boss ou un butin passe devant (HudLayout.outranked).
+	local player = Players.LocalPlayer
+	local wanted = false
+	local function sync()
+		holder.Visible = wanted
+			and not (touch and HudLayout.outranked("WorldEventVisible", function(name: string)
+				return player:GetAttribute(name) == true
+			end))
+	end
 	WorldEventController.onChanged(function(state: WorldEventController.WorldEventState)
 		local text = textOf(state)
-		holder.Visible = text ~= nil
-		Players.LocalPlayer:SetAttribute("WorldEventVisible", text ~= nil)
+		wanted = text ~= nil
+		player:SetAttribute("WorldEventVisible", wanted)
 		if text ~= nil then
 			label.Text = text
 		end
+		sync()
 	end)
+	for _, name in HudLayout.BANNER_ATTRIBUTES do
+		player:GetAttributeChangedSignal(name):Connect(sync)
+	end
 end
 
 return WorldEventBanner

@@ -1,0 +1,96 @@
+{
+  "_commentaire": "Généré par tools/lune/mesure_butin_materiaux.luau. Ne pas modifier à la main.",
+  "niveaux": [
+    {
+      "especes": 32,
+      "niveau": 1,
+      "unites_par_mort": 0.6933906250000004,
+      "valeur_base_par_mort": 5.502343749999999,
+      "vente_par_mort": 0.7001718750000003
+    },
+    {
+      "especes": 32,
+      "niveau": 5,
+      "unites_par_mort": 0.6933906250000004,
+      "valeur_base_par_mort": 5.502343749999999,
+      "vente_par_mort": 0.7001718750000003
+    },
+    {
+      "especes": 32,
+      "niveau": 10,
+      "unites_par_mort": 0.6933906250000004,
+      "valeur_base_par_mort": 5.502343749999999,
+      "vente_par_mort": 0.7001718750000003
+    },
+    {
+      "especes": 32,
+      "niveau": 20,
+      "unites_par_mort": 0.6933906250000004,
+      "valeur_base_par_mort": 5.502343749999999,
+      "vente_par_mort": 0.7001718750000003
+    },
+    {
+      "especes": 62,
+      "niveau": 30,
+      "unites_par_mort": 0.7186209677419356,
+      "valeur_base_par_mort": 8.471548387096774,
+      "vente_par_mort": 0.7452580645161293
+    },
+    {
+      "especes": 61,
+      "niveau": 45,
+      "unites_par_mort": 0.7920737704918033,
+      "valeur_base_par_mort": 15.551122950819673,
+      "vente_par_mort": 0.9705000000000001
+    },
+    {
+      "especes": 63,
+      "niveau": 60,
+      "unites_par_mort": 0.8156666666666668,
+      "valeur_base_par_mort": 26.73668253968254,
+      "vente_par_mort": 1.4054523809523813
+    },
+    {
+      "especes": 64,
+      "niveau": 80,
+      "unites_par_mort": 0.7794687499999997,
+      "valeur_base_par_mort": 39.288,
+      "vente_par_mort": 2.086890625
+    },
+    {
+      "especes": 32,
+      "niveau": 100,
+      "unites_par_mort": 0.7640468750000001,
+      "valeur_base_par_mort": 39.80315625000001,
+      "vente_par_mort": 2.0853906249999996
+    },
+    {
+      "especes": 32,
+      "niveau": 125,
+      "unites_par_mort": 0.7595625,
+      "valeur_base_par_mort": 50.54331249999999,
+      "vente_par_mort": 2.978369791666666
+    },
+    {
+      "especes": 64,
+      "niveau": 150,
+      "unites_par_mort": 0.7544765625,
+      "valeur_base_par_mort": 62.50199218749999,
+      "vente_par_mort": 3.6832369791666677
+    },
+    {
+      "especes": 64,
+      "niveau": 175,
+      "unites_par_mort": 0.7980078124999999,
+      "valeur_base_par_mort": 70.63365625000002,
+      "vente_par_mort": 4.358023437499999
+    },
+    {
+      "especes": 32,
+      "niveau": 200,
+      "unites_par_mort": 0.8408281249999998,
+      "valeur_base_par_mort": 72.47721875,
+      "vente_par_mort": 4.48040625
+    }
+  ]
+}

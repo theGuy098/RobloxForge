@@ -11,6 +11,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local TutorialHintModel = require(Shared.logic.TutorialHintModel)
 local HudLayout = require(Shared.logic.HudLayout)
+local CombatPulse = require(script.Parent.CombatPulse)
+local HudCurtain = require(script.Parent.HudCurtain)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 local PageManager = require(script.Parent.PageManager)
@@ -144,6 +146,7 @@ function TutorialHint.start()
 		then Enum.ScreenInsets.CoreUISafeInsets
 		else Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 
 	local parts = build(gui, touch)
 	-- Modèle de décision : un seul par session. Il n'est pas sauvegardé ici (la persistance viendra
@@ -170,6 +173,25 @@ function TutorialHint.start()
 		hide()
 	end)
 
+	-- Au doigt, un boss, un butin ou un évènement passe devant l'indice dans la bande du haut ; un combat aussi, car la
+	-- bande touche les compétences.
+	local function outranked(): boolean
+		return touch
+			and (
+				CombatPulse.active()
+				or HudLayout.outranked("TutorialHintVisible", function(name: string)
+					return Players.LocalPlayer:GetAttribute(name) == true
+				end)
+			)
+	end
+	for _, name in HudLayout.BANNER_ATTRIBUTES do
+		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(function()
+			if outranked() then
+				hide()
+			end
+		end)
+	end
+
 	local function refresh()
 		local view = QuestController.getState()
 		local tutorial = if typeof(view) == "table" then view.tutorial else nil
@@ -191,7 +213,8 @@ function TutorialHint.start()
 			canSkipStep = tutorial.canSkipStep == true,
 			uiBusy = PageManager.current() ~= nil
 				or DialoguePanel.isOpen()
-				or Players.LocalPlayer:GetAttribute("MenuDrawerOpen") == true,
+				or Players.LocalPlayer:GetAttribute("MenuDrawerOpen") == true
+				or outranked(),
 			now = os.clock(),
 		})
 

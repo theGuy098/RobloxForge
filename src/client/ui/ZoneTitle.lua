@@ -14,6 +14,8 @@ local HudLayout = require(Shared.logic.HudLayout)
 local Spawning = require(Shared.logic.Spawning)
 local Strings = require(Shared.data.Strings)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
+local HudCurtain = require(script.Parent.HudCurtain)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 local WorldMode = require(script.Parent.WorldMode)
@@ -35,7 +37,7 @@ local function placeAt(x: number, z: number): (string, string)
 		for _, city in WorldPlaces.cities(false) do
 			local dx, dz = x - city.x, z - city.z
 			if dx * dx + dz * dz < (city.radius + 40) ^ 2 then
-				return (NpcData.placeNames :: any)[city.id] or prettify(city.id), "Zone sûre"
+				return (NpcData.placeNames :: any)[city.id] or prettify(city.id), Texte.get("interfaces_zone_sure")
 			end
 		end
 		return Strings.get("map_zone_wild"), Strings.get("map_zone_wild_sub")
@@ -44,13 +46,13 @@ local function placeAt(x: number, z: number): (string, string)
 	for index, town in ContinentData.startZone.towns do
 		local dx, dz = x - (start.x + town[1]), z - (start.z + town[2])
 		if dx * dx + dz * dz < town[3] ^ 2 then
-			return `Village {index}`, "Zone sûre"
+			return `Village {index}`, Texte.get("interfaces_zone_sure")
 		end
 	end
 	for _, city in ContinentData.cities do
 		local dx, dz = x - city.x, z - city.z
 		if dx * dx + dz * dz < (city.radius + 40) ^ 2 then
-			return (NpcData.placeNames :: any)[city.id] or prettify(city.id), "Zone sûre"
+			return (NpcData.placeNames :: any)[city.id] or prettify(city.id), Texte.get("interfaces_zone_sure")
 		end
 	end
 	local zone = spawning.zoneAt(x, z)
@@ -71,6 +73,7 @@ function ZoneTitle.start()
 		then Enum.ScreenInsets.CoreUISafeInsets
 		else Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 
 	-- Petit intitulé sous la minimap.
 	local small = Theme.label(gui, "", if touch then 12 else 15, Theme.night.text)

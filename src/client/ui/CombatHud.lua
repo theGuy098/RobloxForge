@@ -14,8 +14,10 @@ local Categories = require(Shared.data.combat.Categories)
 local Profiles = require(Shared.logic.combat.Profiles)
 local CombatController = require(script.Parent.Parent.controllers.combat.CombatController)
 local HudLayout = require(Shared.logic.HudLayout)
+local HudCurtain = require(script.Parent.HudCurtain)
 local HudFade = require(script.Parent.HudFade)
 local PageManager = require(script.Parent.PageManager)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -62,7 +64,7 @@ local function keyText(action: string): string
 	end
 	local first = keys[1]
 	if first == Enum.KeyCode.MouseLeftButton then
-		return "Clic"
+		return Texte.get("interfaces_combat_clic")
 	end
 	-- Sur AZERTY, KeyCode.Q s'affiche « A ».
 	local shown = UserInputService:GetStringForKeyCode(first)
@@ -261,15 +263,15 @@ function CombatHud.start()
 		local tint = Theme.rgb(profile.primary)
 		local ranged = data.moveset.family == "bow" or data.moveset.family == "crossbow"
 		local captions: { [string]: string } = {
-			attack = "Attaque",
+			attack = Texte.get("interfaces_combat_attaque"),
 			guard = if ranged
-				then "Roulade"
-				elseif data.moveset.family == "staff" then "Barrière"
-				else "Garde",
-			dodge = "Esquive",
+				then Texte.get("interfaces_combat_roulade")
+				elseif data.moveset.family == "staff" then Texte.get("interfaces_combat_barriere")
+				else Texte.get("interfaces_combat_garde"),
+			dodge = Texte.get("interfaces_combat_esquive"),
 			skill1 = data.skills[1] and data.skills[1].name or "",
 			skill2 = data.skills[2] and data.skills[2].name or "",
-			ultimate = "Ultime",
+			ultimate = Texte.get("interfaces_combat_ultime"),
 		}
 		for action, slot in slots do
 			slot.caption.Text = captions[action] or action
@@ -297,14 +299,14 @@ function CombatHud.start()
 	CombatController.onChange(function(name: string, value: any)
 		if name == "combo" then
 			if value >= 2 then
-				combo.Text = `{value} coups`
+				combo.Text = Texte.get("interfaces_combat_coups", value)
 				comboUntil = os.clock() + 2.2
 				pulse(combo, 1.3)
 			end
 		elseif name == "ultimate" then
 			announce(value, Theme.night.warn, 2)
 		elseif name == "parry" then
-			announce("Parade !", Theme.parry, 0.9)
+			announce(Texte.get("interfaces_combat_parade"), Theme.parry, 0.9)
 		elseif name == "refused" and slots[value] then
 			pulse(slots[value].button, 0.85)
 		end
@@ -316,6 +318,7 @@ function CombatHud.start()
 			and type(character:GetAttribute("WeaponCategory")) == "string"
 		local menu = gui.Parent and gui.Parent:FindFirstChild("MainMenu")
 		local hidden = PageManager.current() ~= nil
+			or HudCurtain.covered()
 			or (menu ~= nil and menu:IsA("ScreenGui") and menu.Enabled)
 		HudFade.setArmed("weapon", armed)
 		gui.Enabled = armed and not hidden

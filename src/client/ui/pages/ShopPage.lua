@@ -263,7 +263,7 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 	end
 	local buttons = Theme.frame(bottom, Theme.colors.panel, UDim2.fromScale(1, 1))
 	buttons.BackgroundTransparency = 1
-	local layout = Theme.listLayout(buttons, 6, true)
+	local layout = Theme.listLayout(buttons, Theme.gap, true)
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Right
 	layout.VerticalAlignment = Enum.VerticalAlignment.Center
 	local canBuyFive = left >= 5 and offer.kind ~= "armor" and offer.kind ~= "weapon"

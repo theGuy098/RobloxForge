@@ -22,12 +22,12 @@ ArsenalPage.id = "arsenal"
 
 local WIDE_WIDTH = 520
 local ROW_HEIGHT = 50
-local ROW_GAP = 6
+local ROW_GAP = Theme.gap
 local DETAIL_TEXT = 58
 local HORIZONTAL_CHROME = 36 -- px : marges de page (28) et barre de défilement (8) ôtées de la largeur utile
 local HEADER_GAP = 8 -- px entre l'en-tête de la page et le corps
 local SKIN_HEIGHT = 44 -- px : rangée des trois skins (cible tactile)
-local SKIN_GAP = 4
+local SKIN_GAP = Theme.gap
 local SKIN_TEXT = 13
 local SKIN_HINT_HEIGHT = 32 -- px : consigne affichée quand l'arme choisie n'est pas celle en main
 local SKIN_ATTRIBUTE = "WeaponSkin" -- attribut du joueur écrit par le serveur (skin de l'arme tenue)

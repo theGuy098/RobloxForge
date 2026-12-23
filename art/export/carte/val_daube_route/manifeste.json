@@ -1,0 +1,1169 @@
+{
+ "domaine": "val_daube_route",
+ "unite": "1 unité = 1 stud, Z haut dans Blender (GLB : Y haut) ; origine au centre de la base, base à z = 0",
+ "repere": "positions de ce fichier en repère Blender (x, y, z) ; Roblox = (x, z, -y) ; façade vers -Y (Blender)",
+ "champs": {
+  "niveau_sol": "hauteur, dans le modèle, où doit tomber le sol du terrain aux extrémités (le reste est enterré)",
+  "variante": "MaterialVariant installée par tools/studio (textures des bâtiments, RF_<texture>)",
+  "collisions": "boîtes invisibles : centre, taille, quat_wxyz (repère Blender) ; `rampe_cheval` nomme celles que l'on gravit à cheval",
+  "points": "x, y, z en repère Blender",
+  "lod": "_LOD1 environ 30 % des triangles (dès 250 studs), _LOD2 environ 5 % (dès 900 studs)"
+ },
+ "modeles": [
+  {
+   "nom": "charrette_nell",
+   "fichier": "charrette_nell.glb",
+   "lod_fichier": "charrette_nell_LOD1.glb",
+   "lod2_fichier": "charrette_nell_LOD2.glb",
+   "triangles": {
+    "Wood": 1812,
+    "Trim": 216,
+    "Canvas": 836,
+    "Accent": 208,
+    "Sack": 1600,
+    "Fanes_feuille": 32,
+    "total": 4704
+   },
+   "triangles_lod1": {
+    "Wood": 716,
+    "Trim": 216,
+    "Canvas": 220,
+    "Sack": 472,
+    "Accent": 50,
+    "Fanes_feuille": 32,
+    "total": 1706
+   },
+   "triangles_lod2": {
+    "Wood": 48,
+    "Canvas": 12,
+    "total": 60
+   },
+   "taille": [
+    9.7,
+    20.9,
+    10.1
+   ],
+   "bornes": [
+    [
+     -4.85,
+     -13.81,
+     0.0
+    ],
+    [
+     4.85,
+     7.1,
+     10.06
+    ]
+   ],
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      146,
+      110,
+      74
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Trim": {
+     "couleur": [
+      64,
+      58,
+      56
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Canvas": {
+     "couleur": [
+      196,
+      184,
+      150
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Accent": {
+     "couleur": [
+      200,
+      98,
+      52
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Sack": {
+     "couleur": [
+      226,
+      218,
+      196
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Fanes_feuille": {
+     "couleur": [
+      84,
+      126,
+      58
+     ],
+     "matiere": "Grass",
+     "variante": null
+    }
+   },
+   "usage": "unique, Brèchemoulin",
+   "notes": "Charrette à farine de Nell : bâche rapiécée, huit sacs, banc, canne à carotte. Sans roues ni mule.",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.8,
+      4.6
+     ],
+     "taille": [
+      6.4,
+      11.6,
+      2.6
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.7,
+      7.5
+     ],
+     "taille": [
+      6.0,
+      7.6,
+      3.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -3.9,
+      6.9
+     ],
+     "taille": [
+      5.2,
+      1.6,
+      1.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -1.7,
+      -3.9,
+      3.3
+     ],
+     "taille": [
+      0.7,
+      20.0,
+      0.8
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -1.7,
+      -13.0,
+      1.5
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      3.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      1.7,
+      -3.9,
+      3.3
+     ],
+     "taille": [
+      0.7,
+      20.0,
+      0.8
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      1.7,
+      -13.0,
+      1.5
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      3.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "points": {
+    "siege": [
+     0.0,
+     -3.9,
+     6.8
+    ],
+    "attelage": [
+     0.0,
+     -13.8,
+     3.0
+    ],
+    "pivot_roue_droite": [
+     3.75,
+     0.8,
+     2.9
+    ],
+    "pivot_roue_gauche": [
+     -3.75,
+     0.8,
+     2.9
+    ],
+    "carotte": [
+     1.9,
+     -12.62,
+     8.6
+    ]
+   },
+   "niveau_sol": 0.0,
+   "roues": [
+    {
+     "modele": "charrette_nell_roue",
+     "cote": "droite",
+     "pos": [
+      3.75,
+      0.8,
+      2.9
+     ],
+     "rz_deg": 0,
+     "axe": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "modele": "charrette_nell_roue",
+     "cote": "gauche",
+     "pos": [
+      -3.75,
+      0.8,
+      2.9
+     ],
+     "rz_deg": 180,
+     "axe": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "attelage_note": "point d'attelage au bout des brancards ; une béquille de bois porte l'avant tant que la mule est absente",
+   "detail": "carotte au bout d'une canne, devant le siège : Nell a sa méthode pour faire avancer la mule",
+   "orientation": "avant (brancards, siège) vers -Y ; roues posées par le manifeste (rayon 3,1 avec le cercle de fer)"
+  },
+  {
+   "nom": "charrette_nell_roue",
+   "fichier": "charrette_nell_roue.glb",
+   "lod_fichier": "charrette_nell_roue_LOD1.glb",
+   "lod2_fichier": "charrette_nell_roue_LOD2.glb",
+   "triangles": {
+    "Wood": 972,
+    "Trim": 1008,
+    "total": 1980
+   },
+   "triangles_lod1": {
+    "Wood": 318,
+    "Trim": 256,
+    "total": 574
+   },
+   "triangles_lod2": {
+    "Wood": 112,
+    "Trim": 64,
+    "total": 176
+   },
+   "taille": [
+    1.9,
+    6.5,
+    6.5
+   ],
+   "bornes": [
+    [
+     -0.9,
+     -3.24,
+     -3.24
+    ],
+    [
+     1.0,
+     3.24,
+     3.24
+    ]
+   ],
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      146,
+      110,
+      74
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Trim": {
+     "couleur": [
+      64,
+      58,
+      56
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    }
+   },
+   "usage": "x2 (deux roues par charrette), tourne autour de X",
+   "notes": "Roue cerclée de fer, moyeu fretté, douze rayons ; modèle unique pour les deux côtés.",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "points": {
+    "pivot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "axe": [
+    1,
+    0,
+    0
+   ],
+   "pivot_note": "centre du moyeu = origine ; tourner autour de X ; roue gauche : poser avec rz = 180 degrés (face extérieure vers -X)",
+   "rayon": 3.1
+  },
+  {
+   "nom": "pont_festival",
+   "fichier": "pont_festival.glb",
+   "lod_fichier": "pont_festival_LOD1.glb",
+   "lod2_fichier": "pont_festival_LOD2.glb",
+   "triangles": {
+    "RockB": 4287,
+    "Stone": 7874,
+    "Trim": 1276,
+    "Glow": 70,
+    "Road": 3540,
+    "MossFeuille": 3401,
+    "total": 20448
+   },
+   "triangles_lod1": {
+    "RockB": 1906,
+    "Stone": 3101,
+    "Road": 760,
+    "MossFeuille": 60,
+    "total": 5827
+   },
+   "triangles_lod2": {
+    "RockB": 304,
+    "Stone": 300,
+    "Road": 36,
+    "total": 640
+   },
+   "taille": [
+    72.1,
+    26.3,
+    26.0
+   ],
+   "bornes": [
+    [
+     -36.03,
+     -13.26,
+     0.0
+    ],
+    [
+     36.05,
+     13.05,
+     26.0
+    ]
+   ],
+   "pieces": {
+    "RockB": {
+     "couleur": [
+      134,
+      128,
+      112
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Stone": {
+     "couleur": [
+      178,
+      168,
+      146
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_taille"
+    },
+    "Trim": {
+     "couleur": [
+      62,
+      56,
+      54
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Glow": {
+     "couleur": [
+      232,
+      172,
+      92
+     ],
+     "matiere": "Neon",
+     "variante": null
+    },
+    "Road": {
+     "couleur": [
+      152,
+      142,
+      126
+     ],
+     "matiere": "Cobblestone",
+     "variante": "RF_pave"
+    },
+    "MossFeuille": {
+     "couleur": [
+      82,
+      108,
+      52
+     ],
+     "matiere": "Grass",
+     "variante": null
+    }
+   },
+   "usage": "unique, Route du Festival (-490, 6702) ; une arche basse de 42 studs, chaussée de 20",
+   "notes": "Pont de pierre à une arche, route le long de X (façade -Y). Niche à lanterne sur le parapet nord (+Y), face à la chaussée.",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      18.5
+     ],
+     "taille": [
+      12.0,
+      23.0,
+      3.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -20.61,
+      0.0,
+      14.55
+     ],
+     "taille": [
+      23.0,
+      31.05,
+      3.0
+     ],
+     "quat_wxyz": [
+      0.7011,
+      0.0919,
+      -0.0919,
+      -0.7011
+     ],
+     "rampe_cheval": true
+    },
+    {
+     "centre": [
+      20.61,
+      0.0,
+      14.55
+     ],
+     "taille": [
+      23.0,
+      31.05,
+      3.0
+     ],
+     "quat_wxyz": [
+      0.7011,
+      0.0919,
+      0.0919,
+      0.7011
+     ],
+     "rampe_cheval": true
+    },
+    {
+     "centre": [
+      -28.5,
+      0.0,
+      4.5
+     ],
+     "taille": [
+      15.0,
+      23.0,
+      9.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      28.5,
+      0.0,
+      4.5
+     ],
+     "taille": [
+      15.0,
+      23.0,
+      9.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -10.93,
+      21.95
+     ],
+     "taille": [
+      12.0,
+      1.9,
+      3.9
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -21.0,
+      -10.93,
+      17.95
+     ],
+     "taille": [
+      31.05,
+      1.9,
+      3.9
+     ],
+     "quat_wxyz": [
+      0.9915,
+      0.0,
+      -0.1299,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      21.0,
+      -10.93,
+      17.95
+     ],
+     "taille": [
+      31.05,
+      1.9,
+      3.9
+     ],
+     "quat_wxyz": [
+      0.9915,
+      0.0,
+      0.1299,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -4.3,
+      10.93,
+      21.95
+     ],
+     "taille": [
+      3.4,
+      1.9,
+      3.9
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      4.3,
+      10.93,
+      21.95
+     ],
+     "taille": [
+      3.4,
+      1.9,
+      3.9
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      10.62,
+      22.1
+     ],
+     "taille": [
+      5.2,
+      2.3,
+      4.7
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -21.0,
+      10.93,
+      17.95
+     ],
+     "taille": [
+      31.05,
+      1.9,
+      3.9
+     ],
+     "quat_wxyz": [
+      0.9915,
+      0.0,
+      -0.1299,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      21.0,
+      10.93,
+      17.95
+     ],
+     "taille": [
+      31.05,
+      1.9,
+      3.9
+     ],
+     "quat_wxyz": [
+      0.9915,
+      0.0,
+      0.1299,
+      0.0
+     ]
+    }
+   ],
+   "points": {
+    "niche_lanterne": [
+     0.0,
+     10.15,
+     21.62
+    ],
+    "depart_ouest": [
+     -36.0,
+     0.0,
+     12.0
+    ],
+    "depart_est": [
+     36.0,
+     0.0,
+     12.0
+    ],
+    "sommet": [
+     0.0,
+     0.0,
+     20.0
+    ],
+    "eau_milieu": [
+     0.0,
+     0.0,
+     3.0
+    ],
+    "bord_ouest": [
+     -21.0,
+     -11.5,
+     8.0
+    ],
+    "bord_est": [
+     21.0,
+     -11.5,
+     8.0
+    ]
+   },
+   "niveau_sol": 12.0,
+   "rampe_cheval": "deux rampes de 15 degrés (-X -> sommet, +X -> sommet), chaussée de 20 studs entre parapets, sommet plat de 12 studs",
+   "chaussee": {
+    "largeur": 20.0,
+    "portee_libre": 42.0,
+    "culee": 15.0,
+    "longueur_totale": 72.0
+   },
+   "eau": "lit de la rivière à z = 0 à 3 sous l'arche : creuser le terrain entre x = -21 et 21 ; surface de l'eau vers z = 3",
+   "lumieres": [
+    {
+     "point": "niche_lanterne",
+     "couleur": [
+      255,
+      196,
+      120
+     ],
+     "portee": 42,
+     "intensite": 1.2,
+     "note": "une seule, ombres coupées"
+    }
+   ],
+   "orientation": "route le long de X ; tourner autour de Z pour suivre la Route du Festival"
+  },
+  {
+   "nom": "pont_midi",
+   "fichier": "pont_midi.glb",
+   "lod_fichier": "pont_midi_LOD1.glb",
+   "lod2_fichier": "pont_midi_LOD2.glb",
+   "triangles": {
+    "Stone": 9082,
+    "Wood": 5052,
+    "Trim": 2912,
+    "WoodNew": 1031,
+    "MossFeuille": 3446,
+    "Accent": 1477,
+    "total": 23000
+   },
+   "triangles_lod1": {
+    "Stone": 3701,
+    "Wood": 2440,
+    "Trim": 800,
+    "WoodNew": 24,
+    "MossFeuille": 140,
+    "Accent": 168,
+    "total": 7273
+   },
+   "triangles_lod2": {
+    "Stone": 472,
+    "Wood": 696,
+    "WoodNew": 24,
+    "total": 1192
+   },
+   "taille": [
+    71.0,
+    24.6,
+    19.7
+   ],
+   "bornes": [
+    [
+     -35.5,
+     -12.23,
+     0.0
+    ],
+    [
+     35.5,
+     12.34,
+     19.7
+    ]
+   ],
+   "pieces": {
+    "Stone": {
+     "couleur": [
+      164,
+      154,
+      134
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_taille"
+    },
+    "Wood": {
+     "couleur": [
+      150,
+      116,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Trim": {
+     "couleur": [
+      60,
+      55,
+      53
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "WoodNew": {
+     "couleur": [
+      214,
+      184,
+      132
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "MossFeuille": {
+     "couleur": [
+      80,
+      108,
+      50
+     ],
+     "matiere": "Grass",
+     "variante": null
+    },
+    "Accent": {
+     "couleur": [
+      204,
+      82,
+      70
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    }
+   },
+   "usage": "unique, route du Midi (-3364, 6356) ; piles de pierre, tablier de bois de 42 studs, chaussée de 18",
+   "notes": "Pont rustique : piles de pierre, poutres et tablier de bois, bacs de fleurs ; une planche neuve. Route le long de X (façade -Y).",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "taille": [
+      42.8,
+      20.8,
+      2.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -27.78,
+      -0.0,
+      11.56
+     ],
+     "taille": [
+      21.0,
+      14.18,
+      3.0
+     ],
+     "quat_wxyz": [
+      0.6999,
+      0.1008,
+      -0.1008,
+      -0.6999
+     ],
+     "rampe_cheval": true
+    },
+    {
+     "centre": [
+      27.78,
+      -0.0,
+      11.56
+     ],
+     "taille": [
+      21.0,
+      14.18,
+      3.0
+     ],
+     "quat_wxyz": [
+      0.6999,
+      0.1008,
+      0.1008,
+      0.6999
+     ],
+     "rampe_cheval": true
+    },
+    {
+     "centre": [
+      -28.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      14.0,
+      21.0,
+      8.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -20.7,
+      0.0,
+      5.0
+     ],
+     "taille": [
+      1.6,
+      21.0,
+      10.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      28.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      14.0,
+      21.0,
+      8.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      20.7,
+      0.0,
+      5.0
+     ],
+     "taille": [
+      1.6,
+      21.0,
+      10.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -28.2,
+      -9.75,
+      14.75
+     ],
+     "taille": [
+      14.18,
+      1.9,
+      3.6
+     ],
+     "quat_wxyz": [
+      0.9898,
+      0.0,
+      -0.1425,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      28.2,
+      -9.75,
+      14.75
+     ],
+     "taille": [
+      14.18,
+      1.9,
+      3.6
+     ],
+     "quat_wxyz": [
+      0.9898,
+      0.0,
+      0.1425,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -9.45,
+      16.7
+     ],
+     "taille": [
+      42.8,
+      0.9,
+      3.4
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -28.2,
+      9.75,
+      14.75
+     ],
+     "taille": [
+      14.18,
+      1.9,
+      3.6
+     ],
+     "quat_wxyz": [
+      0.9898,
+      0.0,
+      -0.1425,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      28.2,
+      9.75,
+      14.75
+     ],
+     "taille": [
+      14.18,
+      1.9,
+      3.6
+     ],
+     "quat_wxyz": [
+      0.9898,
+      0.0,
+      0.1425,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      9.45,
+      16.7
+     ],
+     "taille": [
+      42.8,
+      0.9,
+      3.4
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "points": {
+    "planche_neuve": [
+     1.78,
+     0.0,
+     15.0
+    ],
+    "depart_ouest": [
+     -35.0,
+     0.0,
+     11.0
+    ],
+    "depart_est": [
+     35.0,
+     0.0,
+     11.0
+    ],
+    "milieu": [
+     0.0,
+     0.0,
+     15.0
+    ],
+    "eau_milieu": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "niveau_sol": 11.0,
+   "rampe_cheval": "deux rampes de pierre de 16 degrés (bouts -> bord du bois) ; tablier de bois plat de 42,8 studs, chaussée de 18 studs",
+   "chaussee": {
+    "largeur": 18.0,
+    "portee_libre": 42.0,
+    "tablier_bois": 42.8,
+    "longueur_totale": 70.0
+   },
+   "eau": "creuser le terrain entre x = -21 et 21 ; surface de l'eau vers z = 3 ; poutres à z = 10,6",
+   "orientation": "route le long de X ; tourner autour de Z pour suivre la route du Midi",
+   "bois": "poutres 1,7 x 2,6, croix de Saint-André, tablier de planches de 20,8 de long ; une planche neuve (WoodNew) et un poteau neuf"
+  }
+ ]
+}

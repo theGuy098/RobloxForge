@@ -14,6 +14,7 @@ local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
 local HudLayout = require(Shared.logic.HudLayout)
+local HudCurtain = require(script.Parent.HudCurtain)
 local CombatPulse = require(script.Parent.CombatPulse)
 local HudFade = require(script.Parent.HudFade)
 local Theme = require(script.Parent.Theme)
@@ -73,6 +74,7 @@ function SkillBar.start()
 	-- Même repère que la barre d'état : sinon elles se chevauchent sur un téléphone à encoche.
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 
 	local width = side * SLOTS + 8 * (SLOTS - 1)
 	-- Au milieu, au-dessus de la barre d'état ; visible en combat seulement (HudFade). Tactile : la rangée d'armure

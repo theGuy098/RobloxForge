@@ -1,6 +1,6 @@
 --!strict
 -- Fenêtre « Nouveautés » : liste défilante des notes non vues, bouton « Compris ».
--- Elle n'est pas modale : aucun fond d'assombrissement, la carte se place à droite et le jeu reste jouable.
+-- Elle attend que l'écran soit libre, puis masque l'écran de jeu comme toute fenêtre (HudCurtain).
 -- Elle se ferme par « Compris ». La fermeture appelle le callback donné à show(), une seule fois.
 --
 -- Le contenu des versions vient de PatchNotesData (données partagées avec le serveur) ; le serveur n'envoie
@@ -20,9 +20,8 @@ local Theme = require(script.Parent.Theme)
 
 local PatchNotesPopup = {}
 
-local PANEL_WIDTH = 360
--- Sur mobile la carte est plus étroite, pour laisser de la place aux commandes tactiles.
-local PANEL_WIDTH_TOUCH = 300
+local CAPTURE = "patchNotes"
+local PANEL_WIDTH = 460
 local PANEL_HEIGHT = 440
 -- Lignes gardées par section. Une version entière doit tenir : ce plafond n'est qu'une garde-fou.
 local LINES_PER_SECTION = 50
@@ -85,6 +84,7 @@ local function close()
 		return
 	end
 	open = false
+	PageManager.release(CAPTURE)
 	if gui ~= nil then
 		gui.Enabled = false
 	end
@@ -113,17 +113,16 @@ local function build()
 	local panel = Theme.parchment(
 		screen,
 		if touch
-			then UDim2.new(0, PANEL_WIDTH_TOUCH, 0.92, 0)
+			then UDim2.new(0, PANEL_WIDTH, 0.94, 0)
 			else UDim2.fromOffset(PANEL_WIDTH, PANEL_HEIGHT)
 	)
 	if touch then
 		local limit = Instance.new("UISizeConstraint")
-		limit.MaxSize = Vector2.new(PANEL_WIDTH_TOUCH, PANEL_HEIGHT)
+		limit.MaxSize = Vector2.new(PANEL_WIDTH, PANEL_HEIGHT)
 		limit.Parent = panel
 	end
-	-- Carte à droite, au milieu de la hauteur : le centre de l'écran reste dégagé pour le jeu.
-	panel.AnchorPoint = Vector2.new(1, 0.5)
-	panel.Position = UDim2.new(1, if touch then -24 else -16, 0.5, 0)
+	panel.AnchorPoint = Vector2.new(0.5, 0.5)
+	panel.Position = UDim2.fromScale(0.5, 0.5)
 	Theme.padding(panel, 14)
 	Theme.listLayout(panel, 8)
 
@@ -160,12 +159,18 @@ function PatchNotesPopup.show(versions: { string }, hidden: number, onDismiss: (
 	if gui == nil then
 		build()
 	end
-	open = true
 	onDismissCallback = onDismiss
-	if gui ~= nil then
-		gui.Enabled = true
-	end
 	render(versions, hidden)
+	if open then
+		return
+	end
+	PageManager.whenFree(function()
+		PageManager.capture(CAPTURE, close)
+		open = true
+		if gui ~= nil then
+			gui.Enabled = true
+		end
+	end)
 end
 
 PatchNotesPopup.close = close

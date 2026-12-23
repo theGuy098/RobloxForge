@@ -2,8 +2,8 @@
 
 Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 1024, cellule 129 studs. Pente = dz/dx, quasi plat si pente < 4,5 % (environ 2,6 degrés).
 
-- OK : terrain quasi plat : 6.2 % de la terre (limite 30 %)
-- **ÉCHEC** : plus grande zone plate continue : environ 3.8 min de marche (limite 3 min)
+- OK : terrain quasi plat : 6.1 % de la terre (limite 30 %)
+- OK : plus grande zone plate continue : environ 2.3 min de marche (limite 3 min)
 - OK : plage d'altitude utilisée : 85 % de 20 tranches de 0 à 5,002 studs (limite 70 %)
 - OK : bordure côtière en montagne : 2 % (le continent est bordé de côtes)
 
@@ -37,13 +37,13 @@ Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 102
 
 ## Part des formes (terre)
 
-- crête : 31.4 %
-- vallée : 44.5 %
+- crête : 31.5 %
+- vallée : 44.6 %
 - plateau : 0.3 %
-- versant : 28.6 %
+- versant : 28.8 %
 - falaise : 37.0 %
 - colline : 23.6 %
-- plaine : 8.0 %
+- plaine : 7.9 %
 - cuvette : 13.2 %
 
 Remarque : la hauteur de la carte est schématique-réelle (max 5,541 studs). L'import terrain Roblox est limité à ±32 000 studs de côté : chaque lieu (option A) est découpé à l'étape 5.

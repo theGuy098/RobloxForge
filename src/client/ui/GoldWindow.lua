@@ -13,6 +13,7 @@ local TweenService = game:GetService("TweenService")
 
 local CombatPulse = require(script.Parent.CombatPulse)
 local Fissure = require(script.Parent.Fissure)
+local HudCurtain = require(script.Parent.HudCurtain)
 local LivingGold = require(script.Parent.LivingGold)
 local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
@@ -31,7 +32,9 @@ local GoldWindow = {}
 
 local CAPTURE = "goldWindow"
 local RARE = 3
-local WIDTH, PADDING = 460, 30
+local WIDTH, PADDING = 460, 24
+-- Centre du message, en part de la hauteur : assez bas pour qu'un long texte ne sorte pas en haut d'un téléphone.
+local HEIGHT_SHARE = 0.46
 local OPEN_TIME, CLOSE_TIME = 0.7, 0.45
 local FLOAT, FLOAT_PERIOD = 4, 5.5 -- pixels, secondes
 -- Temps de lecture : une base, plus un temps par caractère.
@@ -51,8 +54,10 @@ local function present(message: Message)
 	gui.Name = "GoldWindow"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 12
-	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	-- Sous la barre de Roblox : ses boutons ne passent jamais sur le message.
+	gui.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.cover(CAPTURE, true)
 
 	local canvas = Instance.new("CanvasGroup")
 	canvas.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -60,7 +65,7 @@ local function present(message: Message)
 	canvas.BackgroundColor3 = Theme.night.panel
 	canvas.BackgroundTransparency = 0.14
 	canvas.GroupTransparency = 1
-	canvas.Position = UDim2.fromScale(0.5, 0.32)
+	canvas.Position = UDim2.fromScale(0.5, HEIGHT_SHARE)
 	canvas.Size = UDim2.new(0.88, 0, 0, 0)
 	canvas.Parent = gui
 	Theme.corner(canvas, 4)
@@ -151,7 +156,7 @@ local function present(message: Message)
 				(pieces[index] :: Frame).BackgroundTransparency = 0
 			end
 			canvas.Position =
-				UDim2.new(0.5, 0, 0.32, math.sin(t / FLOAT_PERIOD * math.pi * 2) * FLOAT)
+				UDim2.new(0.5, 0, HEIGHT_SHARE, math.sin(t / FLOAT_PERIOD * math.pi * 2) * FLOAT)
 		end
 		if answered or (choices == nil or #choices == 0) and t >= seconds then
 			break
@@ -159,6 +164,7 @@ local function present(message: Message)
 		RunService.Heartbeat:Wait()
 	end
 	PageManager.release(CAPTURE)
+	HudCurtain.cover(CAPTURE, false)
 	if gui.Parent ~= nil then
 		TweenService:Create(canvas, TweenInfo.new(CLOSE_TIME), { GroupTransparency = 1 }):Play()
 		task.wait(CLOSE_TIME)
@@ -189,6 +195,7 @@ local function run()
 			if not ok then
 				warn("[GoldWindow] " .. tostring(err))
 				PageManager.release(CAPTURE)
+				HudCurtain.cover(CAPTURE, false)
 			end
 		end
 		task.wait(0.5)

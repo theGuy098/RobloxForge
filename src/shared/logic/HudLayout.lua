@@ -148,6 +148,8 @@ end
 local JUMP_RESERVE = 130
 -- Barre d'état : 312 px, pour tenir entre le joystick et le saut même sur 667 px de large avec des bords de 27.
 local STATUS_WIDTH = 312
+-- Roue du menu ouverte : haut de la barre d'état, dans la bande de Roblox (px).
+HudLayout.STATUS_RAISED_Y = 3
 type CombatSpec = { id: string, fromRight: number, fromBottom: number, size: number }
 local COMBAT: { CombatSpec } = {
 	-- Grappe en trois colonnes, collée au bord droit : Attaque en bas à droite, l'Ultime juste au-dessus
@@ -164,8 +166,10 @@ local COMBAT: { CombatSpec } = {
 -- Barre de compétences : 4 cases de 56 px et 3 écarts de 8 px.
 HudLayout.SKILL_SIDE = 56
 HudLayout.SKILL_GAP = 8
--- Capacités d'armure : 3 cases de 48 px, mêmes écarts.
+-- Capacités d'armure : 3 cases de 48 px de haut, mêmes écarts ; 68 px de large pour qu'aucun mot de leur nom ne soit
+-- coupé (« Bénédiction » demande 60 px à 12 points).
 HudLayout.ARMOR_SIDE = 48
+HudLayout.ARMOR_WIDTH = 68
 
 local list: { Element } = {
 	el("menu", "permanent", "core", 0, 0, MENU_X, MENU_Y, MENU_SIZE, MENU_SIZE, true),
@@ -213,8 +217,9 @@ local list: { Element } = {
 		0.5,
 		1,
 		0,
-		128,
-		HudLayout.ARMOR_SIDE * 3 + HudLayout.SKILL_GAP * 2,
+		-- Juste au-dessus des compétences : 66 + 56, plus l'écart entre deux cibles.
+		66 + HudLayout.SKILL_SIDE + HudLayout.SKILL_GAP,
+		HudLayout.ARMOR_WIDTH * 3 + HudLayout.SKILL_GAP * 2,
 		HudLayout.ARMOR_SIDE,
 		true
 	),
@@ -246,7 +251,31 @@ HudLayout.elements = list
 -- début des boutons de combat. Les transitoires y partagent la même voie et masquent le guide.
 HudLayout.band = { left = GUIDE_X, width = GUIDE_WIDTH, top = MARGIN }
 -- Attributs du joueur posés par les bandeaux transitoires ; le guide s'efface tant que l'un est vrai.
-HudLayout.BANNER_ATTRIBUTES = { "BossBarVisible", "TutorialHintVisible", "WorldEventVisible" }
+HudLayout.BANNER_ATTRIBUTES =
+	{ "BossBarVisible", "LootVisible", "WorldEventVisible", "TutorialHintVisible" }
+-- Butin : il partage la bande, sous la barre du boss. Hauteur de cette barre, et d'une ligne qui passe sur deux rangs.
+HudLayout.BOSS_BAR_HEIGHT = 44
+HudLayout.LOOT_LINE = 38
+function HudLayout.lootTop(boss: boolean): number
+	return HudLayout.band.top + (if boss then HudLayout.BOSS_BAR_HEIGHT + MARGIN else 0)
+end
+-- Hauteur libre (px) pour le butin dans un écran d'interface de hauteur `height` : jusqu'aux capacités d'armure, et
+-- toujours au moins une ligne.
+function HudLayout.lootRoom(height: number, boss: boolean): number
+	local armorTop = height - 66 - HudLayout.SKILL_SIDE - HudLayout.SKILL_GAP - HudLayout.ARMOR_SIDE
+	return math.max(HudLayout.LOOT_LINE, armorTop - MARGIN - HudLayout.lootTop(boss))
+end
+-- Vrai si un bandeau plus important que `name` occupe déjà la bande (ordre de BANNER_ATTRIBUTES).
+function HudLayout.outranked(name: string, isOn: (string) -> boolean): boolean
+	for _, other in HudLayout.BANNER_ATTRIBUTES do
+		if other == name then
+			return false
+		elseif isOn(other) then
+			return true
+		end
+	end
+	return false
+end
 -- Attribut posé par le menu latéral ouvert ; minimap, intitulé de zone et guide s'effacent.
 HudLayout.DRAWER_ATTRIBUTE = "MenuDrawerOpen"
 

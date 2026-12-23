@@ -7,14 +7,20 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
+local HudCurtain = require(script.Parent.HudCurtain)
+local HudLayout = require(Shared.logic.HudLayout)
 local ItemIcon = require(script.Parent.ItemIcon)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
 local LootToast = {}
+
+-- Écart entre deux lignes de butin au doigt (s) : on les lit une à une.
+local LINE_DELAY = 0.35
 
 local COLORS = Theme.night.rarity
 
@@ -38,35 +44,43 @@ end
 
 function LootToast.start()
 	local touch = TouchMode.isTouch()
+	local player = Players.LocalPlayer
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "LootToast"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 20
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 	local list = Instance.new("Frame")
 	list.AnchorPoint = Vector2.new(0.5, 1)
 	list.Position = UDim2.fromScale(0.5, 0.82)
 	list.Size = UDim2.fromOffset(420, 0)
 	if touch then
-		-- Tactile : coin bas gauche, au bord de la barre d'état (la zone centrale est prise par les
-		-- compétences et les boutons de combat). 22 % de la largeur, entre 120 et 220 px.
-		list.AnchorPoint = Vector2.new(0, 1)
-		list.Position = UDim2.new(0, 12, 1, -12)
-		list.Size = UDim2.fromScale(0.22, 0)
-		local limit = Instance.new("UISizeConstraint")
-		limit.MinSize = Vector2.new(120, 0)
-		limit.MaxSize = Vector2.new(220, 10000)
-		limit.Parent = list
+		-- Tactile : la bande du haut (HudLayout.band), où le guide s'efface. En bas, le joystick et la minimap prennent la
+		-- place. Les lignes arrivent l'une après l'autre : la liste ne descend jamais jusqu'aux compétences.
+		list.AnchorPoint = Vector2.new(0, 0)
+		list.Position = UDim2.fromOffset(HudLayout.band.left, HudLayout.band.top)
+		list.Size = UDim2.fromOffset(HudLayout.band.width, 0)
 	end
 	list.AutomaticSize = Enum.AutomaticSize.Y
 	list.BackgroundTransparency = 1
 	list.Parent = gui
 	local layout = Instance.new("UIListLayout")
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
-	layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+	layout.VerticalAlignment = if touch
+		then Enum.VerticalAlignment.Top
+		else Enum.VerticalAlignment.Bottom
 	layout.Padding = UDim.new(0, 4)
 	layout.Parent = list
 	local counter = 0
+
+	-- Place libre pour les lignes (px) : sous la barre du boss s'il y en a une, au-dessus des capacités d'armure.
+	local function room(): number
+		local boss = player:GetAttribute("BossBarVisible") == true
+		local top = HudLayout.lootTop(boss)
+		list.Position = UDim2.fromOffset(HudLayout.band.left, top)
+		return HudLayout.lootRoom(gui.AbsoluteSize.Y, boss)
+	end
 
 	local function line(text: string, color: Color3)
 		counter += 1
@@ -76,8 +90,8 @@ function LootToast.start()
 		label.BackgroundColor3 = Theme.night.panel
 		label.BackgroundTransparency = 0.25
 		label.TextColor3 = color
-		label.Font = Enum.Font.GothamBold
-		label.TextSize = if touch then 14 else 17
+		label.Font = Theme.fonts.body
+		label.TextSize = if touch then 15 else 17
 		label.Text = text
 		if touch then
 			-- Colonne étroite : la ligne passe à la ligne au lieu de déborder.
@@ -106,24 +120,56 @@ function LootToast.start()
 		end)
 	end
 
+	local pending: { { text: string, color: Color3 } } = {}
+	local flowing = false
+	local function flow()
+		if flowing then
+			return
+		end
+		flowing = true
+		player:SetAttribute("LootVisible", true)
+		while #pending > 0 do
+			if not touch or layout.AbsoluteContentSize.Y + HudLayout.LOOT_LINE <= room() then
+				local nextLine = table.remove(pending, 1) :: { text: string, color: Color3 }
+				line(nextLine.text, nextLine.color)
+			end
+			task.wait(if touch then LINE_DELAY else 0)
+		end
+		while list:FindFirstChildOfClass("TextLabel") ~= nil and #pending == 0 do
+			task.wait(0.2)
+		end
+		flowing = false
+		if #pending > 0 then
+			task.spawn(flow)
+		else
+			player:SetAttribute("LootVisible", false)
+		end
+	end
+	local function say(text: string, color: Color3)
+		table.insert(pending, { text = text, color = color })
+	end
+
 	RemoteClient.listen("LootReceived", function(payload: any)
-		local title = if payload.source == "boss" then "Butin du boss" else "Coffre ouvert"
-		line(title, Theme.night.text)
+		local title = Texte.get(
+			if payload.source == "boss" then "interfaces_butin_boss" else "interfaces_butin_coffre"
+		)
+		say(title, Theme.night.text)
 		if payload.ecus > 0 then
-			line(`+{payload.ecus} écus`, Theme.night.warn)
+			say(Texte.get("interfaces_butin_ecus", payload.ecus), Theme.night.warn)
 		end
 		for _, material in payload.materials do
-			line(`+{material.count} {materialName(material.id)}`, COLORS.commun)
+			say(`+{material.count} {materialName(material.id)}`, COLORS.commun)
 		end
 		for _, item in payload.items do
-			line(
+			say(
 				`{itemName(item.defId)} ({Strings.get("item_rarity_" .. item.rarity)})`,
 				COLORS[item.rarity] or COLORS.commun
 			)
 		end
 		if payload.full then
-			line("Sac plein : certains équipements sont perdus.", Theme.night.bad)
+			say(Texte.get("interfaces_butin_plein"), Theme.night.bad)
 		end
+		task.spawn(flow)
 	end)
 end
 

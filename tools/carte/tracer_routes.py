@@ -6,12 +6,18 @@ Le tracé officiel donne une suite de points tous les kilomètres. Entre eux, la
 les pentes et longe l'eau au lieu d'y entrer, sans s'éloigner de plus de 420 studs. Puis elle est adoucie, et son
 profil est limité à une pente praticable à cheval. Déterministe.
 
-Usage : python tools/carte/tracer_routes.py
+La Montée des Pèlerins (LACETS) se trace autrement : 2 000 studs de dénivelé sur 2 700 de distance. La recherche tient
+compte du cap, chaque demi-tour coûte : elle dessine donc de longs lacets, taillés dans la roche.
+
+Usage : python tools/carte/tracer_routes.py           (tout retracer : le Val d'Aube, déjà sculpté, bougerait)
+        python tools/carte/tracer_routes.py --suite   (garde les routes existantes, remet leur altitude sur le relief
+                                                       hors du Val d'Aube, retrace les lacets)
 """
 import heapq
 import json
 import math
 import os
+import sys
 
 import numpy as np
 from scipy import ndimage as ndi
@@ -40,6 +46,11 @@ ROUTES = {
 }
 # Bretelle vers la porte sud d'Auréval : la carte officielle ne la relie à aucune route.
 BRETELLES = {"porte_sud": ("principale", 18.0, "route_de_la_farine", (-2030.0, 2350.0), [(-1500.0, 2330.0), (-700.0, 2200.0)])}
+
+
+# route : (type, largeur, pente maximale, écart permis au tracé, maille, coût d'un demi-tour en studs)
+LACETS = {"montee_des_pelerins": ("sentier", 9.0, 0.25, 520.0, 20.0, 420.0)}
+VAL = (-4900.0, 1748.0, 1652.0, 9152.0)  # déjà sculpté dans la place : aucune route n'y bouge
 
 
 def hauteur(x, z):
@@ -129,6 +140,46 @@ def chercher(a, b, officiel):
     return np.array([(x0 + j * PAS, z0 + i * PAS) for i, j in chemin[::-1]])
 
 
+def lacets(officiel, pente, couloir, pas, virage):
+    """Chemin en lacets : état = (case, cap). Une pente au-delà de la limite se paie en remblai ou en tranchée."""
+    marge = couloir + 60
+    x0, z0 = officiel.min(axis=0) - marge
+    x1, z1 = officiel.max(axis=0) + marge
+    X, Z = np.meshgrid(np.arange(x0, x1, pas), np.arange(z0, z1, pas))
+    ecart = distance_ligne(X, Z, officiel)
+    h = hauteur(X, Z)
+    dep, arr = [(int(round((p[1] - z0) / pas)), int(round((p[0] - x0) / pas))) for p in (officiel[0], officiel[-1])]
+    caps = [math.atan2(a, b) for a, b in VOISINS]
+    longs = [pas * math.hypot(a, b) for a, b in VOISINS]
+    tour = [[virage * (abs(math.remainder(a - b, 2 * math.pi)) / math.pi) ** 1.5 for b in caps] for a in caps]
+    cout, venu, tas = {(dep, 0): 0.0}, {}, [(0.0, dep, 0)]
+    fin = None
+    while tas:
+        c, n, k = heapq.heappop(tas)
+        if n == arr:
+            fin = (n, k)
+            break
+        if c > cout[(n, k)]:
+            continue
+        for q, (di, dj) in enumerate(VOISINS):
+            m = (n[0] + di, n[1] + dj)
+            if not (0 <= m[0] < X.shape[0] and 0 <= m[1] < X.shape[1]) or ecart[m] > couloir:
+                continue
+            raide = abs(h[m] - h[n]) / longs[q] / pente
+            c2 = c + longs[q] * (1 + 0.6 * raide ** 2 + 14 * max(0.0, raide - 0.95)) + (tour[k][q] if n != dep else 0)
+            if c2 < cout.get((m, q), 1e18):
+                cout[(m, q)], venu[(m, q)] = c2, (n, k)
+                heapq.heappush(tas, (c2, m, q))
+    chemin = [fin]
+    while chemin[-1] in venu:
+        chemin.append(venu[chemin[-1]])
+    p = np.array([(x0 + j * pas, z0 + i * pas) for (i, j), _ in chemin[::-1]])
+    p[0], p[-1] = officiel[0], officiel[-1]
+    q = egaliser(p, 8.0)
+    q = np.column_stack([ndi.gaussian_filter1d(q[:, k], 3.0, mode="nearest") for k in (0, 1)])
+    return egaliser(q, 14.0)
+
+
 def egaliser(p, pas):
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
     t = np.linspace(0, s[-1], max(3, int(s[-1] / pas) + 1))
@@ -155,7 +206,7 @@ def adoucir(p, graine):
     return egaliser(q * w + ligne * (1 - w), 14.0)
 
 
-def profil(p, autres):
+def profil(p, autres, PENTE=PENTE):
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
     h = ndi.gaussian_filter1d(hauteur(p[:, 0], p[:, 1]), 3, mode="nearest")
     eau, niveau = distance_eau(p[:, 0], p[:, 1])
@@ -176,6 +227,32 @@ def profil(p, autres):
             recul = np.exp(-((s - s[voisin]) / 200.0) ** 2)  # l'écart s'efface au-delà du tronçon commun
             y = y + ndi.gaussian_filter1d((q[k[voisin], 2] - y[voisin]) * recul, 1.5, mode="nearest")
     return y, s, eau
+
+
+def suite():
+    """Garde le tracé des routes existantes ; hors du Val d'Aube, leur altitude suit le nouveau relief."""
+    chemin = os.path.join(RACINE, "docs", "carte", "routes.json")
+    sortie = json.load(open(chemin, encoding="utf-8"))
+    for nom, r in sortie.items():
+        if nom in LACETS:
+            continue
+        p = np.array(r["points"])
+        d = np.maximum(np.maximum(VAL[0] - p[:, 0], p[:, 0] - VAL[1]), np.maximum(VAL[2] - p[:, 1], p[:, 1] - VAL[3]))
+        neuf = profil(p[:, :2], [])[0]
+        t = np.clip((d - 400) / 800, 0, 1)
+        y = p[:, 2] + (neuf - p[:, 2]) * t * t * (3 - 2 * t)
+        print(f"{nom:20} altitude reprise sur {int((np.abs(y - p[:, 2]) > 0.3).sum())} points sur {len(p)}, écart max {np.abs(y - p[:, 2]).max():.1f}")
+        r["points"] = [[a, b, c if w == 0 else round(float(v), 2)] for (a, b, c), v, w in zip(r["points"], y, t)]
+    for nom, (genre, large, pente, couloir, pas, virage) in LACETS.items():
+        officiel = np.array(next(r for r in OFFICIEL["routes"] if r["id"] == nom)["points"], float)
+        p = lacets(officiel, pente, couloir, pas, virage)
+        y, s, _ = profil(p, [], pente)
+        base = hauteur(p[:, 0], p[:, 1])
+        q = np.abs(np.diff(y)) / np.diff(s)
+        print(f"{nom:20} {s[-1]:.0f} studs (officiel {np.hypot(*np.diff(officiel, axis=0).T).sum():.0f}), pente max {q.max():.2f}, tranchée {np.max(base - y):.0f}, remblai {np.max(y - base):.0f}")
+        sortie[nom] = {"type": genre, "largeur": large, "longueur": round(float(s[-1])), "ponts": [],
+                       "points": [[round(float(a), 1), round(float(b), 1), round(float(c), 2)] for (a, b), c in zip(p, y)]}
+    json.dump(sortie, open(chemin, "w", encoding="utf-8"), ensure_ascii=False)
 
 
 def main():
@@ -213,4 +290,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    suite() if "--suite" in sys.argv else main()

@@ -116,9 +116,9 @@ return function()
 			end
 		end)
 
-		it("prévoit un groupe de 3 à 5 joueurs", function()
+		it("prévoit un groupe de 1 à 5 joueurs (plan §13.4)", function()
 			for _, def in DungeonData.dungeons do
-				expect(def.playersMin).to.equal(3)
+				expect(def.playersMin).to.equal(1)
 				expect(def.playersMax).to.equal(5)
 			end
 		end)

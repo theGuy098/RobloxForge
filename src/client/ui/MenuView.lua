@@ -188,6 +188,10 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 	local function tall(): number
 		return if TOUCH then math.max(44, math.ceil(MIN_TOUCH_PX / scale.Scale)) else 44
 	end
+	-- Au doigt, la barre de Roblox reste affichée sur l'écran titre : le titre commence dessous.
+	local function topMargin(): number
+		return if TOUCH then GuiService:GetGuiInset().Y + 2 else 6
+	end
 	local function resize()
 		local size = gui.AbsoluteSize
 		if size.Y <= 0 then
@@ -195,7 +199,11 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		end
 		local factor
 		if TOUCH then
-			factor = math.clamp(math.min((size.Y - 10) / columnHeight, size.X / 720), 0.5, 1.7)
+			factor = math.clamp(
+				math.min((size.Y - topMargin() - 10) / columnHeight, size.X / 720),
+				0.46,
+				1.7
+			)
 		else
 			factor = math.clamp(math.min(size.Y / 660, size.X / 760), 0.5, 1.7)
 		end
@@ -208,7 +216,7 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 			else math.max(20, size.X * 0.04)
 		local marginX = SafeInsets.margin(insets.left, baseMargin, NOTCH_GAP)
 		column.Position =
-			UDim2.fromOffset(marginX, math.max(6, (size.Y - columnHeight * factor) / 2))
+			UDim2.fromOffset(marginX, math.max(topMargin(), (size.Y - columnHeight * factor) / 2))
 		for _, apply in relayouts do
 			apply()
 		end
@@ -244,9 +252,14 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		frame.Visible = false
 		frame.Parent = column
 		local layout = Instance.new("UIListLayout")
-		layout.Padding = UDim.new(0, 8)
 		layout.SortOrder = Enum.SortOrder.LayoutOrder
 		layout.Parent = frame
+		-- Écart réel de 8 px entre deux boutons, quelle que soit l'échelle de la colonne.
+		local function space()
+			layout.Padding = UDim.new(0, math.ceil(Theme.gap / math.min(1, scale.Scale)))
+		end
+		table.insert(relayouts, space)
+		space()
 		return frame
 	end
 	local main, options, credits = page(), page(), page()

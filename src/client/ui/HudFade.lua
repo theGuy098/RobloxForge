@@ -10,6 +10,7 @@ local HudVisibility = require(Shared.logic.HudVisibility)
 local State = require(script.Parent.Parent.controllers.State)
 local CombatPulse = require(script.Parent.CombatPulse)
 local PageManager = require(script.Parent.PageManager)
+local TouchMode = require(script.Parent.TouchMode)
 
 local HudFade = {}
 
@@ -50,6 +51,7 @@ local function step()
 		inCombat = CombatPulse.active(),
 		menuOpen = PageManager.current() == "menu",
 		armed = armed,
+		compact = TouchMode.isTouch(),
 	})
 	for _, entry in bound do
 		local alpha = HudVisibility.eased(state.alpha[entry.group])

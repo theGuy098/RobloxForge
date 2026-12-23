@@ -1,5 +1,5 @@
 --!strict
--- Donjons instanciés (données pures) : cinq donjons de 3 à 5 joueurs, chacun rattaché à une zone
+-- Donjons instanciés (données pures) : cinq donjons de 1 à 5 joueurs, chacun rattaché à une zone
 -- réelle du Bestiaire, avec son boss final (un boss réel de cette zone, jamais un placeholder).
 -- La génération des plans est dans shared/logic/DungeonGen.lua ; ce fichier ne contient que des tables.
 --
@@ -71,7 +71,7 @@ DungeonData.dungeons = {
 		roomTypes = { "combat", "elite", "enigme", "tresor", "repos", "boss" },
 		puzzle = "leviers",
 		boss = { id = "vieux_crabe_roi" },
-		playersMin = 3,
+		playersMin = 1,
 		playersMax = 5,
 		targetMinutes = { min = 20, max = 35 },
 		loot = {
@@ -97,7 +97,7 @@ DungeonData.dungeons = {
 		roomTypes = { "combat", "elite", "enigme", "tresor", "repos", "boss" },
 		puzzle = "plaques",
 		boss = { id = "meunier_fendu" },
-		playersMin = 3,
+		playersMin = 1,
 		playersMax = 5,
 		targetMinutes = { min = 22, max = 34 },
 		loot = {
@@ -124,7 +124,7 @@ DungeonData.dungeons = {
 		roomTypes = { "combat", "enigme", "tresor", "repos", "boss" },
 		puzzle = "runes",
 		boss = { id = "cerf_blanc_des_brumes" },
-		playersMin = 3,
+		playersMin = 1,
 		playersMax = 5,
 		targetMinutes = { min = 25, max = 35 },
 		loot = {
@@ -150,7 +150,7 @@ DungeonData.dungeons = {
 		roomTypes = { "combat", "elite", "enigme", "tresor", "repos", "boss" },
 		puzzle = "torches",
 		boss = { id = "mere_des_noyes" },
-		playersMin = 3,
+		playersMin = 1,
 		playersMax = 5,
 		targetMinutes = { min = 25, max = 35 },
 		loot = {
@@ -176,7 +176,7 @@ DungeonData.dungeons = {
 		roomTypes = { "combat", "elite", "enigme", "tresor", "repos", "boss" },
 		puzzle = "leviers",
 		boss = { id = "gardien_du_col_glace" },
-		playersMin = 3,
+		playersMin = 1,
 		playersMax = 5,
 		targetMinutes = { min = 28, max = 35 },
 		loot = {

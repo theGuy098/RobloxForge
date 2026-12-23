@@ -9,8 +9,11 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local HudLayout = require(Shared.logic.HudLayout)
 local State = require(script.Parent.Parent.controllers.State)
+local HudCurtain = require(script.Parent.HudCurtain)
 local HudFade = require(script.Parent.HudFade)
+local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -64,6 +67,7 @@ function StatusBar.start()
 	gui.DisplayOrder = -2
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 
 	local holder = Theme.frame(gui, Theme.night.panel, UDim2.fromOffset(460, 52))
 	holder.BackgroundTransparency = 1
@@ -100,7 +104,19 @@ function StatusBar.start()
 	local energyLabel, setEnergy =
 		bar(energyHolder, Theme.gauge.energy, UDim2.fromOffset(0, 0), UDim2.fromScale(1, 1))
 
+	-- Au doigt, la roue ouverte va jusqu'en bas de l'écran : la barre monte dans la bande du haut, à droite des boutons
+	-- de Roblox, et redescend quand la roue se ferme.
+	local raised = false
 	RunService.Heartbeat:Connect(function()
+		if touch and raised ~= (PageManager.current() == "menu") then
+			raised = not raised
+			if raised then
+				holder.AnchorPoint = Vector2.new(0.5, 0)
+				holder.Position = UDim2.new(0.5, 0, 0, HudLayout.STATUS_RAISED_Y)
+			else
+				TouchMode.place(holder, "status")
+			end
+		end
 		local player = State.player
 		if player then
 			level.Text = Strings.get("hud_level_short", player.level)

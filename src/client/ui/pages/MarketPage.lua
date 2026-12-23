@@ -243,7 +243,7 @@ local function chips(
 )
 	local line = place(Theme.frame(content, nil, UDim2.new(1, 0, 0, CHIP_HEIGHT)))
 	line.BackgroundTransparency = 1
-	Theme.listLayout(line, 4, true)
+	Theme.listLayout(line, Theme.gap, true)
 	local count = #list
 	for index, entry in list do
 		local active = entry[1] == current
@@ -251,7 +251,7 @@ local function chips(
 			line,
 			entry[2],
 			if active then Theme.colors.good else Theme.colors.accent,
-			UDim2.new(1 / count, -4, 1, 0)
+			UDim2.new(1 / count, -Theme.gap, 1, 0)
 		)
 		button.TextSize = if PageManager.touch then 15 else 14
 		button.TextWrapped = true
@@ -266,14 +266,14 @@ end
 local function buttonRow(content: Instance, entries: { { any } })
 	local line = place(Theme.frame(content, nil, UDim2.new(1, 0, 0, Theme.touchSize)))
 	line.BackgroundTransparency = 1
-	Theme.listLayout(line, 6, true)
+	Theme.listLayout(line, Theme.gap, true)
 	local count = #entries
 	for index, entry in entries do
 		local button = Theme.button(
 			line,
 			entry[1],
 			entry[2],
-			UDim2.new(1 / count, -math.ceil(6 * (count - 1) / count), 1, 0)
+			UDim2.new(1 / count, -math.ceil(Theme.gap * (count - 1) / count), 1, 0)
 		)
 		button.LayoutOrder = index
 		button.TextWrapped = true
@@ -292,13 +292,13 @@ local function stepper(
 	note(content, title, Theme.colors.text)
 	local line = place(Theme.frame(content, nil, UDim2.new(1, 0, 0, Theme.touchSize)))
 	line.BackgroundTransparency = 1
-	Theme.listLayout(line, 4, true)
+	Theme.listLayout(line, Theme.gap, true)
 	local function clamp(n: number): number
 		return math.clamp(math.floor(n), 1, math.max(1, maximum))
 	end
 	local function step(order: number, delta: number)
 		local caption = if delta > 0 then "+" .. delta else tostring(delta)
-		local button = Theme.button(line, caption, Theme.colors.accent, UDim2.new(0.18, -4, 1, 0))
+		local button = Theme.button(line, caption, Theme.colors.accent, UDim2.new(0.18, -Theme.gap, 1, 0))
 		button.LayoutOrder = order
 		button.Activated:Connect(function()
 			set(clamp(value + delta))
@@ -402,10 +402,10 @@ end
 local function toolbar(content: Instance)
 	local line = place(Theme.frame(content, nil, UDim2.new(1, 0, 0, Theme.touchSize)))
 	line.BackgroundTransparency = 1
-	Theme.listLayout(line, 6, true)
+	Theme.listLayout(line, Theme.gap, true)
 	local box = Instance.new("TextBox")
 	box.LayoutOrder = 1
-	box.Size = UDim2.new(0.5, -6, 1, 0)
+	box.Size = UDim2.new(0.5, -Theme.gap, 1, 0)
 	box.BackgroundColor3 = Theme.colors.panelAlt
 	box.TextColor3 = Theme.colors.text
 	box.PlaceholderText = "Rechercher…"
@@ -431,7 +431,7 @@ local function toolbar(content: Instance)
 		line,
 		if filtersOpen then "Filtres ▲" else "Filtres ▼",
 		Theme.colors.accent,
-		UDim2.new(0.25, -6, 1, 0)
+		UDim2.new(0.25, -Theme.gap, 1, 0)
 	)
 	filters.LayoutOrder = 2
 	filters.Activated:Connect(function()

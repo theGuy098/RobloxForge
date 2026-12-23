@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared.logic.HudLayout)
+local HudCurtain = require(script.Parent.HudCurtain)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -50,6 +51,7 @@ function BossBar.start()
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 5
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 
 	local holder = Theme.frame(gui, Theme.night.panel, UDim2.new(0.42, 0, 0, 44))
 	holder.AnchorPoint = Vector2.new(0.5, 0)

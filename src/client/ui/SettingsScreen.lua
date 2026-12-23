@@ -30,6 +30,8 @@ local Theme = require(script.Parent.Theme)
 
 local SettingsScreen = {}
 
+local CAPTURE = "settings"
+
 -- Attributs du joueur gardant le choix de qualité et la langue pendant la session.
 local QUALITY_ATTRIBUTE = "QualiteChoix"
 local LANGUAGE_ATTRIBUTE = "Language"
@@ -70,7 +72,7 @@ local MODE_KEYS: { [string]: string } = {
 local NAME_SCALE = 0.5
 local CONTROL_SCALE = 0.45
 local ROW_HEIGHT = Theme.touchSize + 12
-local CONTROL_GAP = 6
+local CONTROL_GAP = Theme.gap
 local VALUE_WIDTH = 72
 -- Taille maximale du panneau : au-delà, il reste lisible sur tablette et PC sans s'étirer.
 local PANEL_MAX_SIZE = Vector2.new(560, 720)
@@ -427,6 +429,9 @@ function SettingsScreen.open()
 	safely("ouverture", function()
 		local screen = ensureGui()
 		model = readModel()
+		-- Une seule fenêtre à la fois ; l'écran de jeu s'efface.
+		PageManager.dismiss()
+		PageManager.capture(CAPTURE, SettingsScreen.close)
 		isOpen = true
 		screen.Enabled = true
 		render()
@@ -435,6 +440,7 @@ end
 
 function SettingsScreen.close()
 	isOpen = false
+	PageManager.release(CAPTURE)
 	local screen = gui
 	if screen ~= nil then
 		screen.Enabled = false

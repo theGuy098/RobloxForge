@@ -32,32 +32,18 @@ local Relief = require(Shared.logic.Relief)
 local Strings = require(Shared.data.Strings)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
+local HudCurtain = require(script.Parent.HudCurtain)
 local LocalTerrainSampler = require(script.Parent.LocalTerrainSampler)
 local MapRender = require(script.Parent.MapRender)
 local QuestMarker = require(script.Parent.QuestMarker)
 local Morph = require(script.Parent.Morph)
 local PageManager = require(script.Parent.PageManager)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 local WorldMode = require(script.Parent.WorldMode)
 
 local Minimap = {}
-
--- Textes de la carte (gardés ici : la table Strings n'est pas modifiée par cette fonctionnalité).
-local TEXT = {
-	title = "Carte du Valdrenne",
-	cartouche = "Valdrenne",
-	north = "N",
-	hintAll = "Molette : zoom · glisser : déplacer · clic sur un lieu : se téléporter",
-	confirm = "Se téléporter à %s ?",
-	yes = "Oui",
-	no = "Non",
-	noPlace = "Aucun lieu ici.",
-	teleporting = "Téléportation : %s",
-	arrived = "Arrivée : %s",
-	refused = "Téléportation refusée.",
-	drawing = "Tracé de la carte… %d %%",
-}
 
 local MAP = "map" -- nom de la carte pour PageManager
 -- Déplacement maximal (pixels) d'un appui qui compte encore comme un clic.
@@ -337,9 +323,9 @@ function Minimap.start()
 	local relief = if continentMode then Relief.new(ContinentData, MapLayout) else nil
 	local sampler = if continentMode then nil else LocalTerrainSampler.get(fullSpan)
 	local cartoucheName = if continentMode
-		then TEXT.cartouche
+		then Texte.get("interfaces_carte_cartouche")
 		else Strings.get("map_cartouche_local")
-	local mapTitle = if continentMode then TEXT.title else Strings.get("map_title_local")
+	local mapTitle = if continentMode then Texte.get("interfaces_carte_title") else Strings.get("map_title_local")
 
 	-- Tracé d'une image : relief du continent, ou relevé du monde local (grille remplie par le sampler).
 	local function render(opts: MapRender.Options, sink: MapRender.Sink): MapRender.Handle
@@ -455,9 +441,15 @@ function Minimap.start()
 		TouchMode.place(holder, "minimap")
 		local function syncDrawer()
 			holder.Visible = player:GetAttribute(HudLayout.DRAWER_ATTRIBUTE) ~= true
+				and not HudCurtain.covered()
 		end
 		player:GetAttributeChangedSignal(HudLayout.DRAWER_ATTRIBUTE):Connect(syncDrawer)
+		HudCurtain.onChange(syncDrawer)
 		syncDrawer()
+	else
+		HudCurtain.onChange(function(covered: boolean)
+			holder.Visible = not covered
+		end)
 	end
 
 	local ring = Theme.parchment(holder, UDim2.new(1, 0, 1, -38))
@@ -492,7 +484,7 @@ function Minimap.start()
 
 	local north = Instance.new("TextLabel")
 	north.BackgroundTransparency = 1
-	north.Text = TEXT.north
+	north.Text = Texte.get("interfaces_carte_north")
 	north.Font = Theme.fonts.title
 	-- Tactile : la pastille est réduite de moitié ; 24 px donnent 12 px à l'écran.
 	north.TextSize = if touch then 24 else 16
@@ -610,7 +602,7 @@ function Minimap.start()
 		column.Size = UDim2.new(0, TOUCH_COLUMN, 1, -16)
 		column.ZIndex = 23
 		column.Parent = panel
-		Theme.listLayout(column, 6)
+		Theme.listLayout(column, Theme.gap)
 		side = column
 	end
 
@@ -706,14 +698,14 @@ function Minimap.start()
 	cartoucheText.Parent = expandedWorld
 	local roseNorth = Instance.new("TextLabel")
 	roseNorth.BackgroundTransparency = 1
-	roseNorth.Text = TEXT.north
+	roseNorth.Text = Texte.get("interfaces_carte_north")
 	roseNorth.Font = Theme.fonts.title
-	roseNorth.TextScaled = true
+	roseNorth.TextSize = 15
 	roseNorth.TextColor3 = Theme.map.ink
 	roseNorth.AnchorPoint = Vector2.new(0.5, 1)
 	roseNorth.Position =
 		UDim2.fromScale(MapRender.ROSE.x, MapRender.ROSE.y - MapRender.ROSE.r - 0.004)
-	roseNorth.Size = UDim2.fromScale(0.026, 0.026)
+	roseNorth.Size = UDim2.fromOffset(16, 16)
 	roseNorth.ZIndex = 4
 	roseNorth.Parent = expandedWorld
 
@@ -779,7 +771,7 @@ function Minimap.start()
 	-- Cadre de la carte agrandie : texte d'aide, tracé en cours.
 	local hint = Instance.new("TextLabel")
 	hint.BackgroundTransparency = 1
-	hint.Text = TEXT.hintAll
+	hint.Text = Texte.get("interfaces_carte_hintall")
 	hint.Font = Theme.fonts.body
 	hint.TextSize = 15
 	hint.TextColor3 = Theme.colors.muted
@@ -814,6 +806,14 @@ function Minimap.start()
 	progress.TextXAlignment = Enum.TextXAlignment.Left
 	progress.ZIndex = 23
 	progress.Parent = panel
+	if side ~= nil then
+		-- Au doigt : dans la colonne, sous le titre ; sur la carte il recouvrait le nom des lieux.
+		progress.Size = UDim2.fromScale(1, 0)
+		progress.AutomaticSize = Enum.AutomaticSize.Y
+		progress.TextWrapped = true
+		progress.LayoutOrder = 2
+		progress.Parent = side
+	end
 
 	-- Marqueur du joueur sur la carte agrandie.
 	local marker = Instance.new("TextLabel")
@@ -896,7 +896,7 @@ function Minimap.start()
 	question.Parent = dialog
 	local yesButton = Theme.button(
 		dialog,
-		TEXT.yes,
+		Texte.get("interfaces_carte_yes"),
 		Theme.colors.good,
 		UDim2.fromOffset(130, DIALOG_BUTTON_HEIGHT)
 	)
@@ -904,7 +904,7 @@ function Minimap.start()
 	yesButton.Position = UDim2.new(0.28, 0, 1, -16)
 	yesButton.ZIndex = 42
 	local noButton =
-		Theme.button(dialog, TEXT.no, Theme.colors.bad, UDim2.fromOffset(130, DIALOG_BUTTON_HEIGHT))
+		Theme.button(dialog, Texte.get("interfaces_carte_no"), Theme.colors.bad, UDim2.fromOffset(130, DIALOG_BUTTON_HEIGHT))
 	noButton.AnchorPoint = Vector2.new(0.5, 1)
 	noButton.Position = UDim2.new(0.72, 0, 1, -16)
 	noButton.ZIndex = 42
@@ -920,7 +920,7 @@ function Minimap.start()
 			return
 		end
 		asked = city
-		question.Text = string.format(TEXT.confirm, placeName(city.id))
+		question.Text = Texte.get("interfaces_carte_confirm", placeName(city.id))
 		dialogBlock.Visible = true
 	end
 
@@ -994,7 +994,7 @@ function Minimap.start()
 		end
 		teleporting = true
 		local name = placeName(city.id)
-		showToast(string.format(TEXT.teleporting, name))
+		showToast(Texte.get("interfaces_carte_teleporting", name))
 		task.spawn(function()
 			local callOk, result = RemoteClient.invoke("MapTeleport", city.id)
 			teleporting = false
@@ -1003,9 +1003,9 @@ function Minimap.start()
 			end
 			if callOk and result ~= nil and result.ok then
 				closeMap()
-				showToast(string.format(TEXT.arrived, result.message or name))
+				showToast(Texte.get("interfaces_carte_arrived", result.message or name))
 			else
-				showToast(TEXT.refused)
+				showToast(Texte.get("interfaces_carte_refused"))
 			end
 		end)
 	end)
@@ -1261,7 +1261,7 @@ function Minimap.start()
 		if fraction >= 1 then
 			progress.Text = ""
 		else
-			progress.Text = string.format(TEXT.drawing, math.floor(fraction * 100))
+			progress.Text = Texte.get("interfaces_carte_drawing", math.floor(fraction * 100))
 		end
 	end
 

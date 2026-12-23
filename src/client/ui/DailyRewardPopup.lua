@@ -21,6 +21,7 @@ local Theme = require(script.Parent.Theme)
 local DailyRewardPopup = {}
 
 local CARD_WIDTH = 340
+local CAPTURE = "dailyReward"
 local CARD_MIN_HEIGHT = 240
 -- Mobile : hauteur maximale (px) du détail de la récompense, pour que la carte tienne dans 375 px de haut.
 -- Mesuré dans Studio : un UISizeConstraint ne plafonne pas un ScrollingFrame en AutomaticSize.Y (il garde
@@ -105,17 +106,22 @@ end
 local function close()
 	open = false
 	awaitingClaim = false
+	PageManager.release(CAPTURE)
 	if gui ~= nil then
 		gui.Enabled = false
 	end
 end
 
 local function show()
-	open = true
-	if gui ~= nil then
-		gui.Enabled = true
-	end
-	render()
+	-- Jamais par-dessus une autre fenêtre : elle attend que l'écran soit libre.
+	PageManager.whenFree(function()
+		PageManager.capture(CAPTURE, close)
+		open = true
+		if gui ~= nil then
+			gui.Enabled = true
+		end
+		render()
+	end)
 end
 
 -- Construit la fenêtre une seule fois. Les cibles font au moins Theme.touchSize de haut.

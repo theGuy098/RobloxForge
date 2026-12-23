@@ -13,6 +13,7 @@ local DialogueController = require(script.Parent.Parent.controllers.DialogueCont
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local PageManager = require(script.Parent.PageManager)
 local ShopPage = require(script.Parent.pages.ShopPage)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 
 -- Au-delà de cette distance du PNJ (studs), le panneau se ferme tout seul.
@@ -34,8 +35,10 @@ local TREE_CHROME = 78 -- onglet, marges
 local TREE_TEXT = 84 -- 160 caractères au plus, soit trois lignes
 local TREE_REPLY = 40
 local TREE_REPLY_MIN = 30
-local TREE_GAP = 6
--- Part de la hauteur de l'écran que la boîte peut prendre (téléphone couché).
+local TREE_GAP = Theme.gap
+-- Onglet du nom, posé au-dessus de la boîte (px).
+local TAB = 36
+-- Part de la hauteur de l'écran que la boîte peut prendre.
 local TREE_SCREEN_SHARE = 0.82
 
 -- Au doigt : boîte plus large et plus haute, pages défilantes, boutons de 44 px (Theme.touchSize).
@@ -43,11 +46,14 @@ local TOUCH = UserInputService.TouchEnabled
 local TOUCH_MAX_HEIGHT = 340
 local PLAIN_SIZE = if TOUCH then UDim2.fromScale(0.8, 0.76) else UDim2.new(0.6, 0, 0, 250)
 -- Haut du texte dans la boîte (sous la croix), et place prise par le pied.
-local BODY_TOP = if TOUCH then 58 else 46
-local FOOTER_ROOM = if TOUCH then 66 else 56
+local BODY_TOP = if TOUCH then 62 else 46
+local FOOTER_ROOM = if TOUCH then 70 else 56
 local TREE_MARGIN = 18
 
 local DialoguePanel = {}
+
+-- Réserve l'écran pendant la conversation : l'écran de jeu s'efface (HudCurtain) et la souris est libre.
+local CAPTURE = "dialogue"
 
 local window: Frame
 local windowLimits: UISizeConstraint
@@ -93,6 +99,7 @@ end
 function DialoguePanel.close()
 	local wasTree = inTree
 	current = nil
+	PageManager.release(CAPTURE)
 	page = 1
 	window.Visible = false
 	if wasTree then
@@ -151,6 +158,7 @@ local function show(view: any, note: string?)
 	message = note or ""
 	page = 1
 	window.Visible = true
+	PageManager.capture(CAPTURE, DialoguePanel.close)
 	render()
 end
 
@@ -176,6 +184,10 @@ local function showNode(view: DialogueController.View?)
 	local count = #view.options
 	local camera = workspace.CurrentCamera
 	local room = if camera ~= nil then camera.ViewportSize.Y * TREE_SCREEN_SHARE else 400
+	if TOUCH then
+		-- Au doigt : la hauteur sous la barre de Roblox, moins l'onglet du nom et une marge en bas.
+		room = (window.Parent :: ScreenGui).AbsoluteSize.Y - TAB - TREE_GAP
+	end
 	-- Au doigt, 44 px par réponse : la page défile si tout ne tient pas dans l'écran.
 	local height = if TOUCH
 		then Theme.touchSize
@@ -188,6 +200,7 @@ local function showNode(view: DialogueController.View?)
 	layoutFor(true, if TOUCH then math.min(wanted, math.floor(room)) else wanted)
 	current = { position = view.position }
 	window.Visible = true
+	PageManager.capture(CAPTURE, DialoguePanel.close)
 	setSpeaker(view.speaker)
 	Theme.clear(pageText)
 	Theme.clear(pageReplies)
@@ -309,7 +322,7 @@ render = function()
 
 	if view.forge then
 		table.insert(specs, {
-			caption = "Ouvrir la forge",
+			caption = Texte.get("interfaces_ouvrir_forge"),
 			color = LEATHER,
 			action = function()
 				DialoguePanel.close()
@@ -428,7 +441,8 @@ function DialoguePanel.start()
 	local touch = TOUCH
 	window = Theme.parchment(gui, PLAIN_SIZE)
 	window.AnchorPoint = if touch then Vector2.new(0.5, 0.5) else Vector2.new(0.5, 1)
-	window.Position = if touch then UDim2.fromScale(0.5, 0.5) else UDim2.new(0.5, 0, 1, -80)
+	window.Position = if touch then UDim2.new(0.5, 0, 0.5, (TAB - TREE_GAP) // 2)
+		else UDim2.new(0.5, 0, 1, -80)
 	window.Visible = false
 	windowLimits = Instance.new("UISizeConstraint")
 	windowLimits.MinSize = Vector2.new(340, 220)
@@ -483,10 +497,10 @@ function DialoguePanel.start()
 		return frame
 	end
 	pageText = newPage()
-	Theme.listLayout(pageText, 6)
+	Theme.listLayout(pageText, TREE_GAP)
 	pageReplies = newPage()
 	pageReplies.Visible = false
-	Theme.listLayout(pageReplies, 6)
+	Theme.listLayout(pageReplies, TREE_GAP)
 
 	footer = Instance.new("Frame")
 	footer.BackgroundTransparency = 1
@@ -495,9 +509,9 @@ function DialoguePanel.start()
 	footer.Size = UDim2.new(1, -36, 0, if touch then 48 else 40)
 	footer.Parent = window
 
-	footerBack = Theme.button(footer, "‹ Retour", LEATHER, UDim2.new(0.3, 0, 1, 0))
+	footerBack = Theme.button(footer, Texte.get("interfaces_retour"), LEATHER, UDim2.new(0.3, 0, 1, 0))
 	footerBack.Visible = false
-	footerNext = Theme.button(footer, "Suite ›", LEATHER, UDim2.new(0.3, 0, 1, 0))
+	footerNext = Theme.button(footer, Texte.get("interfaces_suite"), LEATHER, UDim2.new(0.3, 0, 1, 0))
 	footerNext.AnchorPoint = Vector2.new(1, 0)
 	footerNext.Position = UDim2.new(1, 0, 0, 0)
 	footerNext.Visible = false

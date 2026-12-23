@@ -15,6 +15,7 @@ local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RarityFrame = require(script.Parent.RarityFrame)
 local WeaponPreview = require(script.Parent.WeaponPreview)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 
 local ItemIcon = {}
@@ -264,7 +265,7 @@ function ItemIcon.create(parent: Instance, spec: Spec, size: number): Frame
 		badge.BackgroundTransparency = 1
 		badge.Position = UDim2.fromOffset(4, 2)
 		badge.Size = UDim2.fromOffset(size - 8, 16)
-		badge.Text = "Niv. " .. spec.itemLevel
+		badge.Text = Texte.get("interfaces_niveau", spec.itemLevel)
 		badge.Font = Enum.Font.Fondamento
 		badge.TextSize = math.max(12, math.floor(size / 6))
 		badge.TextXAlignment = Enum.TextXAlignment.Left

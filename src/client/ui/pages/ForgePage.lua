@@ -205,7 +205,7 @@ function ForgePage.build(content: ScrollingFrame)
 		grid.AutomaticSize = Enum.AutomaticSize.Y
 		local layout = Instance.new("UIGridLayout")
 		layout.CellSize = UDim2.fromOffset(64, 64)
-		layout.CellPadding = UDim2.fromOffset(6, 6)
+		layout.CellPadding = UDim2.fromOffset(Theme.gap, Theme.gap)
 		layout.SortOrder = Enum.SortOrder.LayoutOrder
 		layout.Parent = grid
 		for index, material in state.materials do
@@ -292,7 +292,7 @@ function ForgePage.build(content: ScrollingFrame)
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	local itemLayout = Instance.new("UIGridLayout")
 	itemLayout.CellSize = UDim2.fromOffset(72, 72)
-	itemLayout.CellPadding = UDim2.fromOffset(6, 6)
+	itemLayout.CellPadding = UDim2.fromOffset(Theme.gap, Theme.gap)
 	itemLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	itemLayout.Parent = grid
 	local picked: any = nil

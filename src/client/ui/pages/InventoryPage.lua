@@ -57,7 +57,7 @@ local function row(
 	color: Color3?,
 	action: (() -> ())?
 )
-	local line = Theme.frame(parent, Theme.colors.panel, UDim2.new(1, 0, 0, 46))
+	local line = Theme.frame(parent, Theme.colors.panel, UDim2.new(1, 0, 0, 54))
 	Theme.corner(line, 8)
 	Theme.stroke(line, Theme.colors.accent, 1)
 	local label = Theme.label(line, text, 16, Theme.colors.text)
@@ -68,7 +68,7 @@ local function row(
 	label.TextYAlignment = Enum.TextYAlignment.Center
 	if caption ~= nil and action ~= nil then
 		local button =
-			Theme.button(line, caption, color or Theme.colors.accent, UDim2.fromOffset(112, 36))
+			Theme.button(line, caption, color or Theme.colors.accent, UDim2.fromOffset(112, if PageManager.touch then Theme.touchSize else 36))
 		button.AnchorPoint = Vector2.new(1, 0.5)
 		button.Position = UDim2.new(1, -6, 0.5, 0)
 		button.Activated:Connect(action)
@@ -100,7 +100,7 @@ local function stackGrid(
 	grid.LayoutOrder = 5
 	local layout = Instance.new("UIGridLayout")
 	layout.CellSize = UDim2.fromOffset(68, 68)
-	layout.CellPadding = UDim2.fromOffset(6, 6)
+	layout.CellPadding = UDim2.fromOffset(Theme.gap, Theme.gap)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = grid
 	for index, entry in entries do

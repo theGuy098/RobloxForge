@@ -211,15 +211,15 @@ function DungeonGen.validateDefinition(def: any): { string }
 	end
 	if
 		def.playersMin == nil
-		or def.playersMin < 3
+		or def.playersMin < 1
 		or def.playersMax > 5
 		or def.playersMin > def.playersMax
 	then
-		bad(`{def.id} : taille de groupe hors de 3 à 5 joueurs`)
+		bad(`{def.id} : taille de groupe hors de 1 à 5 joueurs`)
 	end
 	local target = def.targetMinutes
-	if target == nil or target.min < 20 or target.max > 35 or target.min > target.max then
-		bad(`{def.id} : durée cible hors de 20 à 35 minutes`)
+	if target == nil or target.min < 15 or target.max > 35 or target.min > target.max then
+		bad(`{def.id} : durée cible hors de 15 à 35 minutes`)
 	end
 	for _, difficulty in { "normal", "heroique" } do
 		local table_ = if def.loot then def.loot[difficulty] else nil

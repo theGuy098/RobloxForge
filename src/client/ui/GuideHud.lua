@@ -15,10 +15,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local Guide = require(Shared.logic.Guide)
 local HudLayout = require(Shared.logic.HudLayout)
+local HudCurtain = require(script.Parent.HudCurtain)
 local QuestMarker = require(script.Parent.QuestMarker)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 local PageManager = require(script.Parent.PageManager)
+local CombatPulse = require(script.Parent.CombatPulse)
 local QuestController = require(script.Parent.Parent.controllers.QuestController)
 
 local GuideHud = {}
@@ -50,6 +52,10 @@ end
 
 -- Un bandeau transitoire (boss, évènement, indice du tutoriel) occupe la même bande : le panneau lui cède la place.
 local function bannerBusy(): boolean
+	-- Au doigt, la bande du haut touche les compétences : en combat, elles passent avant le chemin à suivre.
+	if parts ~= nil and parts.compact and CombatPulse.active() then
+		return true
+	end
 	for _, name in HudLayout.BANNER_ATTRIBUTES do
 		if Players.LocalPlayer:GetAttribute(name) == true then
 			return true
@@ -211,7 +217,15 @@ local function renderFrame()
 	if parts == nil then
 		return
 	end
-	if not enabled or guide == nil or typeof(guide.target) ~= "table" then
+	if parts.compact and guide ~= nil then
+		parts.panel.Visible = not menuOpen() and not bannerBusy()
+	end
+	if
+		not enabled
+		or guide == nil
+		or typeof(guide.target) ~= "table"
+		or (parts.compact and not parts.panel.Visible)
+	then
 		hideArrow()
 		return
 	end
@@ -427,6 +441,7 @@ function GuideHud.start()
 		then Enum.ScreenInsets.CoreUISafeInsets
 		else Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 	parts = build(gui, touch)
 	local player = Players.LocalPlayer
 	player:GetAttributeChangedSignal(HudLayout.DRAWER_ATTRIBUTE):Connect(updatePanelText)

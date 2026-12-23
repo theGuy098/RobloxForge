@@ -150,7 +150,7 @@ local function card(parent: Instance, order: number): Frame
 	Theme.corner(box, 10)
 	Theme.stroke(box, Theme.colors.stroke, 2)
 	Theme.padding(box, 12)
-	Theme.listLayout(box, 4)
+	Theme.listLayout(box, Theme.gap)
 	return box
 end
 

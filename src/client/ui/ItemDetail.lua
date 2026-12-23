@@ -19,6 +19,7 @@ local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ItemIcon = require(script.Parent.ItemIcon)
 local RarityFrame = require(script.Parent.RarityFrame)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 
 local ItemDetail = {}
@@ -141,7 +142,7 @@ local function showOverlay(anchor: Instance, title: string, text: string)
 	limit.Parent = scroll
 	local body = Theme.label(scroll, text, 17, Theme.night.text)
 	body.ZIndex = 202
-	local hint = Theme.label(overlay, "Touchez pour fermer", 14, Theme.night.muted)
+	local hint = Theme.label(overlay, Texte.get("interfaces_fermer"), 14, Theme.night.muted)
 	hint.ZIndex = 201
 	hint.LayoutOrder = 3
 	overlay.Activated:Connect(function()

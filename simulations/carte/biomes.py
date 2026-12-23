@@ -184,6 +184,12 @@ cote = (dist_coast < 6000) & land
 put(cote & cb & (slope > 0.25), "fjords")
 put((dist_coast < 4200) & (slope > 0.2) & ~cb & ~vd, "cote_rocheuse")
 put((dist_coast < 2200) & (slope <= 0.2), "plages_dunes_cotieres")
+# Terres de Braise : aucun sommet enneigé, du basalte et de la cendre (REFONTE_CARTE §6.9). La neige s'arrête à la
+# frontière de la région, et ne revient pas sur ses abords.
+chaud = ndi.binary_dilation(tb, iterations=14) & ~cb
+put(chaud & np.isin(lab, [IDX["hauts_pics_enneiges"], IDX["glacier"], IDX["taiga"], IDX["toundra"]]), "plateau_foudroye")
+# Mer de Sable : l'erg dessiné par relief.py est fait de dunes, quelle que soit sa pente.
+put(np.load(os.path.join(SORTIE, "erg.npy")), "desert_dunes")
 riv_near = ndi.binary_dilation(water == 3, iterations=4)
 put(riv_near & (h < 500) & ~r["mer_de_sable"], "vallee_fluviale")
 lakes = {lk["id"]: lk for lk in plan["lacs"]}
@@ -228,6 +234,11 @@ devant = braise & (region_idx == REG["terres_de_braise"]) & (Z > MURAILLE[0, 1])
 sol = np.where(X > mur_x - 1800, SLUGS.index("steppe"), np.where(h > 500, SLUGS.index("foret_feuillus"), SLUGS.index("prairie_vallonnee")))
 p1 = np.where(devant, sol, p1).astype(np.uint8)
 p2 = np.where(devant, sol, p2).astype(np.uint8)
+# Val d'Aube : déjà sculpté dans la place, ses sols sont repris à l'identique.
+fige = np.load(os.path.join(HERE, "val_daube_fige.npz"))
+s = np.s_[int(fige["i0"]):int(fige["i0"]) + fige["biomes"].shape[0], int(fige["j0"]):int(fige["j0"]) + fige["biomes"].shape[1]]
+print(f"Val d'Aube : {int((p1[s] != fige['biomes']).sum())} cases de biome remises à l'identique")
+p1[s], p2[s], melange[s] = fige["biomes"], fige["biomes2"], fige["melange"]
 np.save(os.path.join(SORTIE, "biomes.npy"), p1)
 np.save(os.path.join(SORTIE, "biomes2.npy"), p2)
 np.save(os.path.join(SORTIE, "melange.npy"), melange)

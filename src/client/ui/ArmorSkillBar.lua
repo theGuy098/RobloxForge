@@ -12,6 +12,7 @@ local ArmorData = require(Shared.data.ArmorData)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
 local HudLayout = require(Shared.logic.HudLayout)
+local HudCurtain = require(script.Parent.HudCurtain)
 local CombatPulse = require(script.Parent.CombatPulse)
 local HudFade = require(script.Parent.HudFade)
 local Theme = require(script.Parent.Theme)
@@ -27,6 +28,7 @@ function ArmorSkillBar.start()
 	local touch = TouchMode.isTouch()
 	local style = HudLayout.style
 	local side = if touch then HudLayout.ARMOR_SIDE else 56
+	local width = if touch then HudLayout.ARMOR_WIDTH else 72
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "ArmorSkillBar"
 	gui.ResetOnSpawn = false
@@ -34,6 +36,7 @@ function ArmorSkillBar.start()
 	-- Même repère que la barre d'état : sinon elles se chevauchent sur un téléphone à encoche.
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	HudCurtain.add(gui)
 
 	-- Visible en combat seulement (HudFade). Tactile : rangée centrée au-dessus des compétences de classe, position lue
 	-- dans HudLayout ; l'ancien coin bas gauche recouvrait le joystick.
@@ -42,7 +45,13 @@ function ArmorSkillBar.start()
 		position, anchor = TouchMode.spot("armorbar")
 	end
 	local holder =
-		HudFade.group(gui, "skills", UDim2.fromOffset(side * 3 + 16, side), position, anchor)
+		HudFade.group(
+			gui,
+			"skills",
+			UDim2.fromOffset(width * 3 + HudLayout.SKILL_GAP * 2, side),
+			position,
+			anchor
+		)
 
 	local readyAt: { [string]: number } = {}
 	local cooldowns: { [string]: number } = {}
@@ -71,8 +80,8 @@ function ArmorSkillBar.start()
 	end
 
 	for index, slot in SLOTS do
-		local button = Theme.button(holder, "", Theme.colors.panelAlt, UDim2.fromOffset(side, side))
-		button.Position = UDim2.fromOffset((index - 1) * (side + HudLayout.SKILL_GAP), 0)
+		local button = Theme.button(holder, "", Theme.colors.panelAlt, UDim2.fromOffset(width, side))
+		button.Position = UDim2.fromOffset((index - 1) * (width + HudLayout.SKILL_GAP), 0)
 		button.ClipsDescendants = true
 		Theme.corner(button, 10)
 		local stroke = Instance.new("UIStroke")
