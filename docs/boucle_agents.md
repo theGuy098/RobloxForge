@@ -278,5 +278,5 @@ https://github.com/theGuy098/RobloxForge.git, branche par défaut `phase-0/setup
 3. Agents : pose a189f8b5c9306fcd8 attend la fusion de art/export/carte/val_daube_village (Colosse corrigé d'abord) ; envois a14eff56b111324e4 (aucun fichier d'identifiants encore vu : vérifier avant de renvoyer quoi que ce soit). Arrêtés et remplacés par Atelier : histoire, interface. Finis : relief_carte, lumiere_refonte (acceptée, 7,5/10 ; suite possible : eau du couchant plus bleue, lueurs plus petites et plus nombreuses).
 4. Place : lumière du Val d'Aube et Colosse enregistrés. Dossiers temporaires à retirer : ServerStorage._Test_pose, Workspace.Carte.Essai_pose.
 5. Code d'Atelier à brancher : docs/chantiers/interfaces.md, histoire.md, crime_pvp.md, profil_objets.md, monde_vivant.md. AVANT toute publication : déplacer histoire/Suite.lua et Drapeaux.lua côté serveur (ils dévoilent la fin).
-6. Atelier absent jusqu'au 27 décembre au soir. En 3D, je n'ai annoncé que la charrette de Nell et les deux ponts.
+6. Atelier reprend le 26 décembre à 21 h (confirmé par le créateur). En 3D, je n'ai annoncé que la charrette de Nell et les deux ponts.
 
