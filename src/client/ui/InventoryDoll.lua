@@ -26,12 +26,12 @@ local BUTTON_HEIGHT = if game:GetService("UserInputService").TouchEnabled
 
 local InventoryDoll = {}
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
-local INK = Color3.fromRGB(70, 48, 30)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local GREEN = Color3.fromRGB(88, 128, 70)
+local PARCHMENT = Theme.colors.panel
+local PARCHMENT_DARK = Theme.colors.panelAlt
+local INK = Theme.colors.text
+local LEATHER = Theme.colors.accent
+local MUTED = Theme.colors.muted
+local GREEN = Theme.colors.good
 
 local CELL = 74
 local GAP = 6
@@ -93,7 +93,7 @@ local function tile(
 	if item == nil or selected then
 		Theme.stroke(
 			button,
-			if selected then Color3.fromRGB(255, 255, 255) else MUTED,
+			if selected then INK else Theme.colors.stroke,
 			if selected then 3 else 2
 		)
 	end
@@ -131,8 +131,8 @@ local function preview(parent: Instance, equipment: { [string]: string }, items:
 	frame.Size = UDim2.fromOffset(CELL * 2, CELL * 3 + GAP * 2)
 	frame.BackgroundColor3 = PARCHMENT_DARK
 	frame.BorderSizePixel = 0
-	frame.Ambient = Color3.fromRGB(170, 165, 160)
-	frame.LightColor = Color3.new(1, 1, 1)
+	frame.Ambient = Theme.scene.ambient
+	frame.LightColor = Theme.scene.light
 	frame.Parent = parent
 	Theme.corner(frame, 8)
 	Theme.stroke(frame, LEATHER, 2)
@@ -298,7 +298,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 		})
 	end
 	if statusText ~= "" then
-		Theme.label(detailHost, statusText, 14, Color3.fromRGB(160, 62, 48))
+		Theme.label(detailHost, statusText, 14, Theme.colors.bad)
 	end
 
 	-- Sac à dos : grille de 4 colonnes.

@@ -9,6 +9,7 @@ local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
+local Theme = require(script.Parent.Theme)
 local SafeInsets = require(ReplicatedStorage:WaitForChild("Shared").logic.SafeInsets)
 
 local MenuView = {}
@@ -43,10 +44,10 @@ local TEXT = {
 		.. "Merci de faire partie des premiers voyageurs.",
 }
 
-local CREAM = Color3.fromRGB(244, 233, 208)
-local EMBER = Color3.fromRGB(255, 176, 84)
-local GREY = Color3.fromRGB(150, 138, 130)
-local SHADOW = Color3.fromRGB(24, 12, 10)
+local CREAM = Theme.colors.cream
+local EMBER = Theme.colors.stroke
+local GREY = Theme.colors.creamSoft
+local SHADOW = Theme.colors.night
 
 local player = Players.LocalPlayer
 -- Sur mobile : mise en page recalibrée (cibles >= 44 px à l'écran, colonne plus large).
@@ -169,7 +170,7 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 
 	-- Voile sombre à gauche pour la lisibilité.
 	local veil = Instance.new("Frame")
-	veil.BackgroundColor3 = Color3.fromRGB(10, 5, 8)
+	veil.BackgroundColor3 = Theme.colors.night
 	veil.BorderSizePixel = 0
 	veil.Size = UDim2.fromScale(0.55, 1)
 	veil.Parent = root
@@ -229,13 +230,13 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		return item
 	end
 	titleLayer(5, SHADOW).TextTransparency = 0.25
-	local title = titleLayer(0, Color3.new(1, 1, 1))
+	local title = titleLayer(0, Theme.scene.light)
 	local gold = Instance.new("UIGradient")
 	gold.Rotation = 90
 	gold.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 248, 224)),
-		ColorSequenceKeypoint.new(0.52, Color3.fromRGB(246, 208, 134)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(196, 108, 52)),
+		ColorSequenceKeypoint.new(0, Theme.colors.cream),
+		ColorSequenceKeypoint.new(0.52, Theme.lighten(Theme.colors.stroke, 0.35)),
+		ColorSequenceKeypoint.new(1, Theme.colors.stroke),
 	})
 	gold.Parent = title
 	rule(column, UDim2.fromOffset(8, if TOUCH then 90 else 146), 360)

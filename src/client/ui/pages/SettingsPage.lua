@@ -284,7 +284,7 @@ function SettingsPage.build(content: ScrollingFrame)
 			local reduced = not options.reduceMotion
 			setOption("reduceMotion", reduced)
 			-- Coupe l'animation d'ouverture des pages, comme le réglage système de mouvement réduit.
-			PageManager.animationsEnabled = not reduced
+			PageManager.setAnimations(not reduced)
 			PageManager.refresh()
 		end
 	)

@@ -27,6 +27,21 @@ function RarityMark.rank(rarity: any): number
 	return RANKS[rarity] or 1
 end
 
+-- Forme du cadre : nombre de filets, épaisseur du premier (px), losanges aux coins et au milieu des côtés.
+-- Deux raretés n'ont jamais la même forme : elles se reconnaissent sans la couleur.
+export type Shape = { lines: number, thickness: number, corners: boolean, middles: boolean }
+
+local SHAPES: { [string]: Shape } = {
+	commun = { lines = 1, thickness = 1, corners = false, middles = false },
+	rare = { lines = 2, thickness = 2, corners = false, middles = false },
+	epique = { lines = 2, thickness = 2, corners = true, middles = false },
+	legendaire = { lines = 2, thickness = 3, corners = true, middles = true },
+}
+
+function RarityMark.shape(rarity: any): Shape
+	return SHAPES[rarity] or SHAPES.commun
+end
+
 -- Teinte de la palette daltonienne pour `rarity`, ou nil quand le mode est « none » (ou inconnu) : l'appelant garde
 -- alors ses couleurs d'origine.
 function RarityMark.paletteColor(mode: any, rarity: any): Rgb?

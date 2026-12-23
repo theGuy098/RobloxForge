@@ -23,7 +23,8 @@ export type Context = {
 	quests: { [string]: string }?,
 	reputation: { [string]: number }?,
 	items: { [string]: number }?,
-	flags: { [string]: boolean }?,
+	flags: { [string]: boolean | string }?,
+	friendship: { [string]: number }?,
 }
 
 export type Point = { x: number, y: number, z: number }
@@ -50,6 +51,9 @@ export type Request = {
 	npc: Point,
 	-- Distance maximale joueur-PNJ, en studs ; DialogueFlow.MAX_DISTANCE si absente.
 	maxDistance: number?,
+	-- Applique les effets AVANT que la conversation avance. Faux = rien n'a été écrit : la réponse est refusée
+	-- (« effects_refused ») et le joueur reste sur la même réplique. Absent = l'appelant applique `effects`.
+	apply: ((effects: { any }) -> boolean)?,
 }
 
 -- Résultat d'une ouverture ou d'un choix. `view` (speaker, text, options) n'est présent que si la
@@ -60,6 +64,10 @@ export type Result = {
 	view: { speaker: string, text: string, options: { any } }?,
 	effects: { any },
 	ended: boolean,
+	-- Vrai si la conversation est allée à son terme (une vraie réponse, pas la sortie de secours).
+	completed: boolean?,
+	-- Arbre de la conversation close, pour savoir laquelle vient de finir.
+	tree: any?,
 }
 
 local DialogueFlow = {}
@@ -141,6 +149,10 @@ function DialogueFlow.open(sessions: Sessions, key: any, tree: any, request: Req
 	end
 
 	local state, effects = DialogueTree.start(tree)
+	if request.apply ~= nil and #effects > 0 and not request.apply(effects) then
+		sessions[key] = nil
+		return refusal("effects_refused")
+	end
 	sessions[key] = { npcId = tree.npcId, state = state, lastSeen = request.now }
 	return {
 		ok = true,
@@ -190,9 +202,18 @@ function DialogueFlow.choose(sessions: Sessions, key: any, index: any, request: 
 	end
 
 	session.lastSeen = request.now
+	if request.apply ~= nil and #effects > 0 and not request.apply(effects) then
+		return { ok = false, reason = "effects_refused", effects = {}, ended = false }
+	end
 	if state.ended then
 		sessions[key] = nil
-		return { ok = true, effects = effects, ended = true }
+		return {
+			ok = true,
+			effects = effects,
+			ended = true,
+			completed = index ~= 0,
+			tree = state.tree,
+		}
 	end
 	session.state = state
 	return {
@@ -206,6 +227,12 @@ end
 -- Ferme la conversation du joueur (déconnexion, fermeture du panneau). Sans effet s'il n'y en a pas.
 function DialogueFlow.close(sessions: Sessions, key: any)
 	sessions[key] = nil
+end
+
+-- Arbre de la conversation en cours, ou nil.
+function DialogueFlow.treeOf(sessions: Sessions, key: any): any?
+	local session = sessions[key]
+	return if session ~= nil then session.state.tree else nil
 end
 
 -- Identifiant du PNJ de la conversation en cours, ou nil. Sert au serveur pour retrouver sa position.
@@ -232,9 +259,17 @@ end
 
 -- Effets qui donnent quelque chose au joueur : chacun ne s'applique qu'une fois par joueur (correctif C1).
 -- Les autres effets (drapeaux, quêtes, boutique) ne sont pas des gains et restent renvoyés à chaque passage.
-local REWARD_KINDS: { [string]: boolean } = { giveXp = true, giveItem = true, reputation = true }
+local REWARD_KINDS: { [string]: boolean } = {
+	giveXp = true,
+	giveEcus = true,
+	giveItem = true,
+	giveBook = true,
+	reputation = true,
+	friendship = true,
+}
 
--- Identifiant stable de chaque effet de récompense d'un arbre, sous la forme « npcId/nodeId/emplacement » :
+-- Identifiant stable de chaque effet de récompense d'un arbre, sous la forme « npcId/nodeId/emplacement »
+-- (ou « id/nodeId/emplacement » pour un arbre qui a son propre identifiant) :
 -- « e<i> » pour le i-ème effet d'entrée du nœud, « c<k>.<i> » pour le i-ème effet de la réponse k.
 -- Ces identifiants sont écrits dans le profil (champ dialogueRewarded) : ils ne dépendent que des données de
 -- l'arbre, jamais de l'ordre des appels ni de la mémoire du serveur. Renvoie une table effet -> identifiant.
@@ -255,7 +290,7 @@ local function rewardIds(tree: any): { [any]: string }
 	for _, nodeId in nodeIds do
 		local node = tree.nodes[nodeId]
 		if type(node) == "table" then
-			local base = tostring(tree.npcId) .. "/" .. nodeId .. "/"
+			local base = tostring(tree.id or tree.npcId) .. "/" .. nodeId .. "/"
 			for i, effect in node.onEnter or {} do
 				if type(effect) == "table" and ids[effect] == nil then
 					ids[effect] = base .. "e" .. tostring(i)

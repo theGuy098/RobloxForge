@@ -92,9 +92,9 @@ function SkillBar.start()
 	-- Tactile : le message passe au-dessus de la rangée d'armure (48 px + 6 d'écart).
 	message.Position = UDim2.fromOffset(0, if touch then -58 else -4)
 	message.TextStrokeTransparency = 0.15
-	message.TextStrokeColor3 = Color3.fromRGB(20, 14, 10)
+	message.TextStrokeColor3 = Theme.colors.night
 
-	local energyBack, setEnergy = Theme.bar(holder, Color3.fromRGB(80, 180, 235), 14)
+	local energyBack, setEnergy = Theme.bar(holder, Theme.colors.energy, 14)
 	-- L'énergie s'affiche dans la barre d'état (StatusBar) ; cette barre-ci reste cachée.
 	energyBack.Visible = false
 	energyBack.Position = UDim2.fromOffset(0, side + 8)
@@ -191,7 +191,7 @@ function SkillBar.start()
 			limit.Parent = name
 		end
 
-		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
+		local shade = Theme.frame(button, Theme.colors.night, UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
 		shade.Position = UDim2.fromScale(0, 1)
 		shade.BackgroundTransparency = 0.35
@@ -267,7 +267,7 @@ function SkillBar.start()
 			slot.button.Visible = skill ~= nil
 			if skill then
 				local color = skill.animation.color
-				local tint = Color3.fromRGB(color[1], color[2], color[3])
+				local tint = Theme.rgb(color)
 				slot.stroke.Color = tint
 				slot.name.Text = skill.name
 			end

@@ -24,13 +24,13 @@ local MarketPage = {}
 -- Rangées de filtres : 34 px à la souris, 44 px (Theme.touchSize) au doigt.
 local CHIP_HEIGHT = if PageManager.touch then Theme.touchSize else 34
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
-local INK = Color3.fromRGB(70, 48, 30)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local GREEN = Color3.fromRGB(88, 128, 70)
-local RED = Color3.fromRGB(160, 62, 48)
+local PARCHMENT = Theme.colors.panel
+local PARCHMENT_DARK = Theme.colors.panelAlt
+local INK = Theme.colors.text
+local LEATHER = Theme.colors.accent
+local MUTED = Theme.colors.muted
+local GREEN = Theme.colors.good
+local RED = Theme.colors.bad
 
 local TABS = {
 	{ "sell", "Ventes" },

@@ -14,9 +14,9 @@ local TouchMode = require(script.Parent.TouchMode)
 
 local StatusBar = {}
 
-local CREAM = Color3.fromRGB(245, 236, 214)
-local GOLD = Color3.fromRGB(246, 205, 105)
-local SHADOW = Color3.fromRGB(20, 14, 10)
+local CREAM = Theme.colors.cream
+local GOLD = Theme.colors.cream
+local SHADOW = Theme.colors.night
 
 local function text(
 	parent: Instance,
@@ -41,11 +41,11 @@ local function bar(
 	thin: boolean?
 ): (TextLabel, (ratio: number) -> ())
 	local radius = if thin then 2 else 6
-	local back = Theme.frame(parent, Color3.fromRGB(32, 24, 20), size)
+	local back = Theme.frame(parent, SHADOW, size)
 	back.Position = position
 	back.BackgroundTransparency = 0.2
 	Theme.corner(back, radius)
-	Theme.stroke(back, Color3.fromRGB(214, 170, 90), if thin then 1 else 1.5)
+	Theme.stroke(back, Theme.colors.stroke, if thin then 1 else 1.5)
 	local fill = Theme.frame(back, color, UDim2.fromScale(0, 1))
 	Theme.corner(fill, radius)
 	local label = text(back, if thin then 9 else 12, CREAM, Enum.TextXAlignment.Center)
@@ -79,28 +79,19 @@ function StatusBar.start()
 
 	local level = text(holder, 18, CREAM, Enum.TextXAlignment.Left)
 	level.Size = UDim2.new(0.34, 0, 0, 22)
-	local class = text(holder, 13, Color3.fromRGB(225, 215, 190), Enum.TextXAlignment.Center)
+	local class = text(holder, 13, Theme.colors.creamSoft, Enum.TextXAlignment.Center)
 	class.Size = UDim2.new(0.32, 0, 0, 22)
 	class.Position = UDim2.fromScale(0.34, 0)
 	local ecus = text(holder, 16, GOLD, Enum.TextXAlignment.Right)
 	ecus.Size = UDim2.new(0.34, 0, 0, 22)
 	ecus.Position = UDim2.fromScale(0.66, 0)
 
-	local _, setXp = bar(
-		holder,
-		Color3.fromRGB(240, 190, 70),
-		UDim2.fromOffset(0, 24),
-		UDim2.new(1, 0, 0, 4),
-		true
-	)
+	local _, setXp =
+		bar(holder, Theme.colors.stroke, UDim2.fromOffset(0, 24), UDim2.new(1, 0, 0, 4), true)
 	local healthLabel, setHealth =
-		bar(holder, Color3.fromRGB(214, 62, 52), UDim2.fromOffset(0, 33), UDim2.new(0.5, -3, 0, 17))
-	local energyLabel, setEnergy = bar(
-		holder,
-		Color3.fromRGB(70, 160, 232),
-		UDim2.new(0.5, 3, 0, 33),
-		UDim2.new(0.5, -3, 0, 17)
-	)
+		bar(holder, Theme.colors.life, UDim2.fromOffset(0, 33), UDim2.new(0.5, -3, 0, 17))
+	local energyLabel, setEnergy =
+		bar(holder, Theme.colors.energy, UDim2.new(0.5, 3, 0, 33), UDim2.new(0.5, -3, 0, 17))
 
 	RunService.Heartbeat:Connect(function()
 		local player = State.player

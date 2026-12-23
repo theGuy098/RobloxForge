@@ -15,14 +15,14 @@ local Theme = require(script.Parent.Parent.Theme)
 
 local CharacterPage = {}
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
-local INK = Color3.fromRGB(40, 28, 18)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local MUTED = Color3.fromRGB(96, 74, 52)
-local GREEN = Color3.fromRGB(88, 128, 70)
-local RED = Color3.fromRGB(150, 40, 30)
-local GOLD = Color3.fromRGB(196, 140, 60)
+local PARCHMENT = Theme.colors.panel
+local PARCHMENT_DARK = Theme.colors.panelAlt
+local INK = Theme.colors.text
+local LEATHER = Theme.colors.accent
+local MUTED = Theme.colors.muted
+local GREEN = Theme.colors.good
+local RED = Theme.colors.bad
+local GOLD = Theme.colors.stroke
 
 -- Champ et bouton : 36 px à la souris, 44 px (Theme.touchSize) au doigt ; la ligne en tient 44.
 local FIELD_HEIGHT = if PageManager.touch then Theme.touchSize else 36

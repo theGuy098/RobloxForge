@@ -351,12 +351,7 @@ local function offerCard(parent: Instance, offer: any, order: number, compact: b
 	limit.Size = UDim2.fromOffset(150, 16)
 	limit.AutomaticSize = Enum.AutomaticSize.None
 	if offer.rotating then
-		local tag = Theme.label(
-			card,
-			Strings.get("ui_boutique_offre_jour"),
-			12,
-			Color3.fromRGB(190, 120, 40)
-		)
+		local tag = Theme.label(card, Strings.get("ui_boutique_offre_jour"), 12, Theme.colors.warn)
 		tag.TextXAlignment = Enum.TextXAlignment.Right
 		tag.AnchorPoint = Vector2.new(1, 0)
 		tag.Position = UDim2.new(1, -12, 0, 22)

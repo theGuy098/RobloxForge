@@ -233,7 +233,7 @@ local function setAccessibility(option: string, value: any)
 		end
 		-- Même effet que dans SettingsPage : le mouvement réduit coupe les fondus de pages.
 		if option == "reduceMotion" then
-			PageManager.animationsEnabled = not stored
+			PageManager.setAnimations(not stored)
 		end
 	end)
 end

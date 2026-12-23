@@ -7,6 +7,19 @@ local Accessibility = Loader.load("logic", "Accessibility")
 
 return function()
 	describe("RarityMark", function()
+		it("donne à chaque rareté une forme de cadre différente", function()
+			local seen = {}
+			for _, rarity in { "commun", "rare", "epique", "legendaire" } do
+				local shape = RarityMark.shape(rarity)
+				-- L'épaisseur seule ne suffit pas : la clé ne compte que les filets et les losanges.
+				local key = `{shape.lines}-{shape.corners}-{shape.middles}`
+				expect(seen[key]).to.equal(nil)
+				seen[key] = rarity
+			end
+			expect(RarityMark.shape("inconnue").lines).to.equal(1)
+			expect(RarityMark.shape(nil).lines).to.equal(1)
+		end)
+
 		it("classe les raretés par rang croissant", function()
 			expect(RarityMark.rank("commun")).to.equal(1)
 			expect(RarityMark.rank("rare")).to.equal(2)

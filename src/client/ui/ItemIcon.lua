@@ -14,6 +14,7 @@ local MaterialIcons = require(Shared.data.MaterialIcons)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RarityFrame = require(script.Parent.RarityFrame)
+local Theme = require(script.Parent.Theme)
 local WeaponPreview = require(script.Parent.WeaponPreview)
 
 local ItemIcon = {}
@@ -201,7 +202,7 @@ function ItemIcon.create(parent: Instance, spec: Spec, size: number): Frame
 	local root = Instance.new("Frame")
 	root.Name = "ItemIcon"
 	root.Size = UDim2.fromOffset(size, size)
-	root.BackgroundColor3 = Color3.fromRGB(218, 201, 166)
+	root.BackgroundColor3 = Theme.colors.panelAlt
 	root.BorderSizePixel = 0
 	root.ClipsDescendants = false
 	root.Parent = parent

@@ -1,13 +1,19 @@
 --!strict
--- Repère doré de la quête liée sur la minimap et la carte. La position vient du serveur (QuestState.guide) ; hors
--- de la fenêtre, le repère reste collé au bord pour donner la direction.
+-- Quête suivie sur la carte : une zone entourée, pas un point (plan §18.2, logic/ZoneHint). Le losange, posé au
+-- centre de la zone, ne sert qu'à la petite carte ronde (option d'aide) : hors de la fenêtre, il reste collé au
+-- bord pour donner la direction. La position vient du serveur (QuestState.guide).
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local QuestController = require(script.Parent.Parent.controllers.QuestController)
 
+local ZoneHint = require(ReplicatedStorage:WaitForChild("Shared").logic.ZoneHint)
+local Theme = require(script.Parent.Theme)
+
 local QuestMarker = {}
 
-local GOLD = Color3.fromRGB(255, 200, 60)
-local OUTLINE = Color3.fromRGB(40, 24, 8)
+local COPPER = Theme.colors.warn
+local OUTLINE = Theme.colors.cream
 
 -- Point visé (x, z), ou nil si la quête liée n'a pas de lieu.
 function QuestMarker.target(): { x: number, z: number }?
@@ -20,14 +26,46 @@ function QuestMarker.target(): { x: number, z: number }?
 	return nil
 end
 
--- Losange doré cerclé de sombre : lisible sur l'herbe, le sable et l'eau.
+-- Zone à entourer, ou nil. Gardée tant que la cible ne change pas.
+local cachedKey, cachedCircle = "", nil :: ZoneHint.Circle?
+function QuestMarker.circle(): ZoneHint.Circle?
+	local target = QuestMarker.target()
+	if target == nil then
+		return nil
+	end
+	local key = `{target.x}:{target.z}`
+	if key ~= cachedKey then
+		cachedKey, cachedCircle = key, ZoneHint.circle(target)
+	end
+	return cachedCircle
+end
+
+-- Cercle tracé à la main sur la carte : un trait de cuivre et un voile très léger.
+function QuestMarker.zone(parent: Instance, zIndex: number): Frame
+	local frame = Instance.new("Frame")
+	frame.Name = "QuestZone"
+	frame.AnchorPoint = Vector2.new(0.5, 0.5)
+	frame.BackgroundColor3 = COPPER
+	frame.BackgroundTransparency = 0.86
+	frame.BorderSizePixel = 0
+	frame.Visible = false
+	frame.ZIndex = zIndex
+	frame.Parent = parent
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.5, 0)
+	corner.Parent = frame
+	Theme.stroke(frame, COPPER, 2.5)
+	return frame
+end
+
+-- Losange de cuivre cerclé de crème : lisible sur l'herbe, le sable et l'eau.
 function QuestMarker.icon(parent: Instance, size: number, zIndex: number): Frame
 	local frame = Instance.new("Frame")
 	frame.Name = "QuestMarker"
 	frame.AnchorPoint = Vector2.new(0.5, 0.5)
 	frame.Size = UDim2.fromOffset(size, size)
 	frame.Rotation = 45
-	frame.BackgroundColor3 = GOLD
+	frame.BackgroundColor3 = COPPER
 	frame.BorderSizePixel = 0
 	frame.Visible = false
 	frame.ZIndex = zIndex
@@ -50,7 +88,7 @@ function QuestMarker.placeRound(
 	pxPerStud: number,
 	radius: number
 )
-	local target = QuestMarker.target()
+	local target = QuestMarker.circle()
 	icon.Visible = target ~= nil
 	if target == nil then
 		return

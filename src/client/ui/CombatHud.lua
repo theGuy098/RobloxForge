@@ -107,7 +107,7 @@ local function createSlot(parent: Instance, action: string, size: number, touch:
 	end
 
 	local shade = Instance.new("Frame")
-	shade.BackgroundColor3 = Color3.new(0, 0, 0)
+	shade.BackgroundColor3 = Theme.colors.night
 	shade.BackgroundTransparency = STYLE.shadeTransparency
 	shade.BorderSizePixel = 0
 	shade.AnchorPoint = Vector2.new(0, 1)
@@ -121,7 +121,7 @@ local function createSlot(parent: Instance, action: string, size: number, touch:
 	timer.Text = ""
 	timer.ZIndex = 3
 
-	local key = label(button, 11, Color3.fromRGB(255, 214, 120))
+	local key = label(button, 11, Theme.colors.cream)
 	key.Size = UDim2.new(1, 0, 0, 13)
 	key.Position = UDim2.fromOffset(0, 3)
 	key.ZIndex = 4
@@ -208,7 +208,7 @@ function CombatHud.start()
 		end
 	end
 
-	local combo = label(gui, 30, Color3.fromRGB(255, 214, 120), true)
+	local combo = label(gui, 30, Theme.colors.cream, true)
 	-- Tactile : le compteur s'aligne à droite juste avant les capacités (264 px du bord), à mi-hauteur de
 	-- la rangée du milieu ; à gauche il recouvrait le panneau de guidage.
 	combo.AnchorPoint = Vector2.new(1, 0.5)
@@ -241,7 +241,7 @@ function CombatHud.start()
 		end
 		local data = Categories.get(category)
 		local profile = Profiles.get(if type(weaponId) == "string" then weaponId else nil, data.id)
-		local tint = Color3.fromRGB(profile.primary[1], profile.primary[2], profile.primary[3])
+		local tint = Theme.rgb(profile.primary)
 		local ranged = data.moveset.family == "bow" or data.moveset.family == "crossbow"
 		local captions: { [string]: string } = {
 			attack = "Attaque",
@@ -285,9 +285,9 @@ function CombatHud.start()
 				pulse(combo, 1.3)
 			end
 		elseif name == "ultimate" then
-			announce(value, Color3.fromRGB(255, 214, 120), 2)
+			announce(value, Theme.colors.cream, 2)
 		elseif name == "parry" then
-			announce("Parade !", Color3.fromRGB(190, 232, 255), 0.9)
+			announce("Parade !", Theme.colors.rarityNight.rare, 0.9)
 		elseif name == "refused" and slots[value] then
 			pulse(slots[value].button, 0.85)
 		end

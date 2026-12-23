@@ -25,8 +25,10 @@ export type Context = {
 	reputation: { [string]: number }?,
 	-- Identifiant d'objet -> quantité possédée.
 	items: { [string]: number }?,
-	-- Drapeau -> vrai quand il est posé.
-	flags: { [string]: boolean }?,
+	-- Drapeau -> vrai, ou sa valeur courte (profil v11 : « storyFlags »). Absent ou vide = pas posé.
+	flags: { [string]: boolean | string }?,
+	-- PNJ -> palier d'amitié, de 0 à 4.
+	friendship: { [string]: number }?,
 }
 
 -- Effet déclaratif. Seuls les champs de sa forme (voir EFFECT_FIELDS) sont lus.
@@ -39,6 +41,10 @@ export type Effect = {
 	city: string?,
 	quest: string?,
 	npc: string?,
+	-- Valeur du drapeau (« setFlag » facultative, « choice » obligatoire), classe d'un livre, nom d'une arme.
+	value: string?,
+	class: string?,
+	name: string?,
 }
 
 export type Choice = {
@@ -60,6 +66,13 @@ export type Tree = {
 	npcId: string,
 	start: string,
 	nodes: { [string]: Node },
+	-- Identifiant propre de la conversation quand un PNJ en a plusieurs (sinon `npcId`).
+	id: string?,
+	-- Texte de la sortie de secours dans la langue du joueur (sinon FALLBACK_EXIT).
+	exitText: string?,
+	-- Vrai : la croix de la fenêtre suffit pour partir ; la sortie de secours n'est ajoutée que si aucune
+	-- réponse n'est accessible (récit dit réplique par réplique).
+	exitByWindow: boolean?,
 }
 
 export type State = {
@@ -76,12 +89,14 @@ export type Option = {
 }
 
 export type Condition = {
-	-- "level", "quest", "reputation", "hasItem" ou "flag".
+	-- "level", "quest", "reputation", "friendship", "hasItem" ou "flag".
 	kind: string,
-	-- Identifiant visé : quête, ville, objet ou drapeau ; vide pour "level".
+	-- Identifiant visé : quête, ville, PNJ, objet ou drapeau ; vide pour "level".
 	key: string,
-	-- Seuil (niveau, quantité), état de quête, rang visé, ou vrai pour un drapeau.
+	-- Seuil (niveau, quantité, palier), état de quête, rang visé ; pour un drapeau, vrai (posé) ou sa valeur.
 	value: any,
+	-- Condition écrite avec « ! » devant : remplie quand elle serait fausse.
+	negated: boolean?,
 }
 
 local DialogueTree = {}
@@ -102,8 +117,15 @@ DialogueTree.QUEST_STATES = { none = true, active = true, done = true }
 -- Champs obligatoires de chaque effet. Un effet inconnu est refusé par validate.
 local EFFECT_FIELDS: { [string]: { string } } = {
 	giveXp = { "amount" },
+	giveEcus = { "amount" },
 	giveItem = { "item", "count" },
+	takeItem = { "item", "count" },
+	giveBook = { "class" },
+	nameWeapon = { "name" },
 	setFlag = { "flag" },
+	-- Un choix d'histoire : comme setFlag, mais définitif.
+	choice = { "flag", "value" },
+	friendship = { "npc", "amount" },
 	reputation = { "city", "amount" },
 	startQuest = { "quest" },
 	openShop = { "npc" },
@@ -129,6 +151,14 @@ end
 
 -- Lit une condition écrite en texte. Renvoie la condition, ou nil et le motif du refus.
 function DialogueTree.parse(text: string): (Condition?, string?)
+	if string.sub(text, 1, 1) == "!" then
+		local inner, reason = DialogueTree.parse(string.sub(text, 2))
+		if inner == nil or inner.negated then
+			return nil, reason or ("condition illisible : " .. text)
+		end
+		inner.negated = true
+		return inner, nil
+	end
 	local level = string.match(text, "^level>=(%d+)$")
 	if level ~= nil then
 		return { kind = "level", key = "", value = tonumber(level) }, nil
@@ -156,6 +186,14 @@ function DialogueTree.parse(text: string): (Condition?, string?)
 	if item ~= nil then
 		return { kind = "hasItem", key = item, value = 1 }, nil
 	end
+	local friend, tier = string.match(text, "^friendship:([%w_]+)>=(%d+)$")
+	if friend ~= nil then
+		return { kind = "friendship", key = friend, value = tonumber(tier) }, nil
+	end
+	local named, wanted = string.match(text, "^flag:([%w_]+)=([%w_]+)$")
+	if named ~= nil then
+		return { kind = "flag", key = named, value = wanted }, nil
+	end
 	local flag = string.match(text, "^flag:([%w_]+)$")
 	if flag ~= nil then
 		return { kind = "flag", key = flag, value = true }, nil
@@ -176,16 +214,23 @@ local function holds(condition: Condition, context: Context): boolean
 		return current >= (rankIndex(condition.value) or math.huge)
 	elseif condition.kind == "hasItem" then
 		return ((context.items or {})[condition.key] or 0) >= condition.value
+	elseif condition.kind == "friendship" then
+		return ((context.friendship or {})[condition.key] or 0) >= condition.value
 	elseif condition.kind == "flag" then
-		return (context.flags or {})[condition.key] == true
+		local current = (context.flags or {})[condition.key]
+		if condition.value == true then
+			return current == true or (type(current) == "string" and current ~= "")
+		end
+		return current == condition.value
 	end
 	return false
 end
 
-local function requirementsMet(requires: { string }?, context: Context): boolean
+-- Vrai si toutes les conditions sont remplies. Une condition illisible n'est jamais remplie, même niée.
+function DialogueTree.met(requires: { string }?, context: Context): boolean
 	for _, text in items(requires) do
 		local condition = DialogueTree.parse(text)
-		if condition == nil or not holds(condition, context) then
+		if condition == nil or holds(condition, context) == (condition.negated == true) then
 			return false
 		end
 	end
@@ -204,19 +249,26 @@ local function endState(state: State): State
 end
 
 -- Réponses accessibles dans le nœud. Une sortie est toujours proposée : si aucune réponse de sortie ne
--- passe les conditions, la sortie de secours (index 0) est ajoutée.
-function DialogueTree.available(node: Node, context: Context): { Option }
+-- passe les conditions, la sortie de secours (index 0) est ajoutée. Un récit (`exitByWindow`) ne la reçoit
+-- que s'il ne reste aucune réponse : la croix de la fenêtre suffit pour partir.
+function DialogueTree.available(node: Node, context: Context, tree: Tree?): { Option }
 	local options: { Option } = {}
 	local hasExit = false
 	for index, choice in node.choices do
-		if requirementsMet(choice.requires, context) then
+		if DialogueTree.met(choice.requires, context) then
 			local exit = choice.next == nil
 			hasExit = hasExit or exit
 			table.insert(options, { index = index, text = choice.text, exit = exit })
 		end
 	end
-	if not hasExit then
-		table.insert(options, { index = 0, text = DialogueTree.FALLBACK_EXIT, exit = true })
+	if not hasExit and not (tree ~= nil and tree.exitByWindow == true and #options > 0) then
+		table.insert(options, {
+			index = 0,
+			text = if tree ~= nil and tree.exitText ~= nil
+				then tree.exitText
+				else DialogueTree.FALLBACK_EXIT,
+			exit = true,
+		})
 	end
 	return options
 end
@@ -243,7 +295,7 @@ function DialogueTree.choose(
 		return state, {}, "node_missing"
 	end
 	local accepted = false
-	for _, option in DialogueTree.available(node, context) do
+	for _, option in DialogueTree.available(node, context, state.tree) do
 		if option.index == index then
 			accepted = true
 			break
@@ -282,7 +334,7 @@ function DialogueTree.view(
 	return {
 		speaker = node.speaker,
 		text = node.text,
-		options = DialogueTree.available(node, context),
+		options = DialogueTree.available(node, context, state.tree),
 	}
 end
 
@@ -305,9 +357,17 @@ local function checkEffect(effect: any, where: string, report: (string) -> ())
 				report(where .. " : « " .. field .. " » doit être un entier")
 			elseif field == "count" and value <= 0 then
 				report(where .. " : « count » doit être positif")
-			elseif field == "amount" and effect.kind == "giveXp" and value <= 0 then
+			elseif
+				field == "amount"
+				and (effect.kind == "giveXp" or effect.kind == "giveEcus")
+				and value <= 0
+			then
 				report(where .. " : un gain d'XP doit être positif")
-			elseif field == "amount" and effect.kind == "reputation" and value == 0 then
+			elseif
+				field == "amount"
+				and (effect.kind == "reputation" or effect.kind == "friendship")
+				and value == 0
+			then
 				report(where .. " : une variation de réputation ne peut pas être nulle")
 			end
 		elseif type(value) ~= "string" or value == "" then

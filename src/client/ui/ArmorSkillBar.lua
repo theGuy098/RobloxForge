@@ -20,9 +20,9 @@ local ArmorSkillBar = {}
 local SLOTS = { "casque", "plastron", "bottes" }
 local KEYS = { Enum.KeyCode.Z, Enum.KeyCode.X, Enum.KeyCode.Y }
 local TINTS: { [string]: Color3 } = {
-	tissu = Color3.fromRGB(150, 130, 255),
-	cuir = Color3.fromRGB(120, 210, 130),
-	plaque = Color3.fromRGB(255, 190, 90),
+	tissu = Theme.colors.rarityNight.epique,
+	cuir = Theme.colors.warn,
+	plaque = Theme.colors.creamSoft,
 }
 
 function ArmorSkillBar.start()
@@ -96,7 +96,7 @@ function ArmorSkillBar.start()
 			limit.MaxTextSize = 15
 			limit.Parent = name
 		end
-		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
+		local shade = Theme.frame(button, Theme.colors.night, UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
 		shade.Position = UDim2.fromScale(0, 1)
 		shade.BackgroundTransparency = 0.35
@@ -137,7 +137,7 @@ function ArmorSkillBar.start()
 			entry.button.Visible = piece ~= nil
 			if piece then
 				anyWorn = true
-				entry.stroke.Color = TINTS[piece.material] or Color3.new(1, 1, 1)
+				entry.stroke.Color = TINTS[piece.material] or Theme.colors.cream
 				local label = entry.button:FindFirstChild("Name") :: TextLabel
 				label.Text = piece.skillName
 			end

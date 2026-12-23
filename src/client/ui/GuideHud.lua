@@ -160,8 +160,8 @@ local function ensureBeacon(): { part: Part, gui: BillboardGui, text: TextLabel 
 	text.Size = UDim2.new(1, 0, 0, 18)
 	text.Font = Theme.fonts.title
 	text.TextSize = 15
-	text.TextColor3 = Color3.fromRGB(255, 236, 190)
-	text.TextStrokeColor3 = Color3.fromRGB(40, 24, 8)
+	text.TextColor3 = Theme.colors.cream
+	text.TextStrokeColor3 = Theme.colors.night
 	text.TextStrokeTransparency = 0.2
 	text.Parent = gui
 	gui.Adornee = part

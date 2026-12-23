@@ -41,9 +41,9 @@ local HOLD_SECONDS = 0.3
 local TOUCH = UserInputService.TouchEnabled
 local ROW_HEIGHT = if TOUCH then Theme.touchSize else 40
 local BUTTON_HEIGHT = if TOUCH then Theme.touchSize else 36
-local INK = Color3.fromRGB(70, 48, 30)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local LEATHER = Color3.fromRGB(110, 72, 44)
+local INK = Theme.colors.text
+local MUTED = Theme.colors.muted
+local LEATHER = Theme.colors.accent
 
 local weaponById: { [string]: any } = {}
 for _, weapon in WeaponCatalog.weapons do
@@ -109,17 +109,17 @@ local function showOverlay(anchor: Instance, title: string, text: string)
 	overlay.Position = UDim2.fromScale(0.5, 0.5)
 	overlay.Size = UDim2.fromScale(0.8, 0)
 	overlay.AutomaticSize = Enum.AutomaticSize.Y
-	overlay.BackgroundColor3 = Color3.fromRGB(28, 20, 14)
+	overlay.BackgroundColor3 = Theme.colors.night
 	overlay.BackgroundTransparency = 0.2 -- 80 % d'opacité
 	overlay.BorderSizePixel = 0
 	overlay.ZIndex = 200
 	overlay.Parent = host
 	Theme.corner(overlay, 12)
-	Theme.stroke(overlay, Color3.fromRGB(240, 220, 160), 2)
+	Theme.stroke(overlay, Theme.colors.stroke, 2)
 	Theme.padding(overlay, 14)
 	local layout = Theme.listLayout(overlay, 8)
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
-	local head = Theme.label(overlay, title, 22, Color3.fromRGB(255, 232, 150))
+	local head = Theme.label(overlay, title, 22, Theme.colors.cream)
 	head.Font = Theme.fonts.title
 	head.ZIndex = 201
 	-- Le texte défile s'il dépasse la hauteur de l'écran (petit téléphone en paysage : 375 px).
@@ -143,9 +143,9 @@ local function showOverlay(anchor: Instance, title: string, text: string)
 	-- Titre (~30) + invite (~20) + marges (28) + espaces (16) retirés de 90 % de l'écran.
 	limit.MaxSize = Vector2.new(math.huge, math.max(80, hostHeight * 0.9 - 94))
 	limit.Parent = scroll
-	local body = Theme.label(scroll, text, 17, Color3.fromRGB(245, 240, 225))
+	local body = Theme.label(scroll, text, 17, Theme.colors.cream)
 	body.ZIndex = 202
-	local hint = Theme.label(overlay, "Touchez pour fermer", 14, Color3.fromRGB(190, 180, 160))
+	local hint = Theme.label(overlay, "Touchez pour fermer", 14, Theme.colors.creamSoft)
 	hint.ZIndex = 201
 	hint.LayoutOrder = 3
 	overlay.Activated:Connect(function()
@@ -157,7 +157,7 @@ end
 local function skillRow(parent: Instance, name: string, text: string)
 	local button = Instance.new("TextButton")
 	button.Size = UDim2.new(1, 0, 0, ROW_HEIGHT)
-	button.BackgroundColor3 = Color3.fromRGB(233, 220, 190)
+	button.BackgroundColor3 = Theme.colors.panelLight
 	button.AutoButtonColor = false
 	button.Text = "  " .. name .. "   (maintenir pour lire)"
 	button.Font = Theme.fonts.body
@@ -242,7 +242,7 @@ end
 function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	local rarity = spec.rarity or "commun"
 	local playerLevel = spec.playerLevel or 1
-	local root = Theme.frame(parent, Color3.fromRGB(233, 220, 190), UDim2.fromScale(1, 0))
+	local root = Theme.frame(parent, Theme.colors.panelLight, UDim2.fromScale(1, 0))
 	root.Name = "ItemDetail"
 	root.AutomaticSize = Enum.AutomaticSize.Y
 	Theme.corner(root, 8)
@@ -287,7 +287,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		head,
 		Strings.get("item_rarity_" .. iconRarity),
 		17,
-		RarityFrame.color(iconRarity):Lerp(Color3.new(0, 0, 0), 0.25)
+		RarityFrame.textColor(iconRarity, Theme.colors.panelLight)
 	)
 	rarityLabel.Font = Theme.fonts.title
 	rarityLabel.Position = UDim2.fromOffset(100, 56)

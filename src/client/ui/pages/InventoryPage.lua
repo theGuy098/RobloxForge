@@ -19,13 +19,13 @@ local Theme = require(script.Parent.Parent.Theme)
 
 local InventoryPage = {}
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
-local INK = Color3.fromRGB(70, 48, 30)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local GREEN = Color3.fromRGB(88, 128, 70)
-local RED = Color3.fromRGB(160, 62, 48)
+local PARCHMENT = Theme.colors.panel
+local PARCHMENT_DARK = Theme.colors.panelAlt
+local INK = Theme.colors.text
+local LEATHER = Theme.colors.accent
+local MUTED = Theme.colors.muted
+local GREEN = Theme.colors.good
+local RED = Theme.colors.bad
 
 local rarityById: { [string]: string } = {}
 for _, def in ClassData.classes do
@@ -119,7 +119,7 @@ local function stackGrid(
 			cell.Parent = grid
 			ItemIcon.create(cell, { kind = kind, id = entry.id, count = size }, 68)
 			if picked == entry.id then
-				Theme.stroke(cell, Color3.new(1, 1, 1), 3)
+				Theme.stroke(cell, INK, 3)
 			end
 			cell.Activated:Connect(function()
 				onPick(entry.id)
