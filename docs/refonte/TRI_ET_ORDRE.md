@@ -77,3 +77,4 @@ En parallèle, à petit rythme : les 80 monstres restants, dans l'ordre des chap
 - Rien n'est publié sans accord, rien n'est supprimé. L'ancien jeu reste dans la version 251.
 - Secret d'auteur (§3 du plan) : aucun nom d'instance, identifiant, son ou texte envoyé au client ne révèle la voix, Ysaline ou Séverin avant l'heure.
 - Sept agents au plus à la fois ; un domaine par agent.
+- Lumière : `LUMIERE.md`, valable pour tout le jeu.
