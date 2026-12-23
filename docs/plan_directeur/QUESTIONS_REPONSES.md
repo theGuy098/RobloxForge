@@ -91,3 +91,19 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 38 | Les autres l'apprennent-ils ? | **Une rumeur sans nom** : les PNJ murmurent qu'une porte s'est ouverte, sans dire qui |
 | 39 | Contre les solutions sur YouTube | Trois protections ensemble : **conditions propres à chacun**, **un secret trouvé disparaît** (remplacé ailleurs), **les conditions changent souvent** |
 | 40 | Récompenses d'une quête rare | Livre de classe rare, objet unique au monde, recette ou plan perdu, lieu secret à soi : « Tout cela mais les livres doivent être rares à obtenir même dans ces quêtes rares, mais sinon il y a aussi une grande quantité de loot, de gold et d'xp à gagner, attention elles doivent avoir une limite de temps/des conditions d'échec » |
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 41 | Comment vole-t-on une quête rare ? | **Par la ruse** : un voleur peut la prendre sans combat, grâce à une compétence ou à un PNJ de l'ombre |
+| 42 | Signal de début d'une quête rare | **Une grande fenêtre dorée** : écran spectaculaire avec titre, rareté, récompenses possibles, conditions d'échec |
+| 43 | Prix du chemin du Revenant | **Puissant, mais rejeté** : on perd beaucoup moins en mourant, pouvoirs interdits, mais les villes craignent le joueur, les prix montent, les Veilleurs le traquent |
+| 44 | Nombre de porteurs d'une même classe légendaire | **Environ 1 joueur sur 1 000** (règle actuelle, la quantité grandit avec la population) |
+
+## 11. Le monde
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 45 | Quelle carte ? | « La carte dessinée est censée remplacer l'actuelle mais je compte sur la session Claude principale pour générer le terrain et placer les anciens assets + des nouveaux faits à l'occasion pour celle-ci, il faudra lui faire un .md détaillé sur quoi faire, comment le faire et quels détails obtenir ». Le créateur a donné son brief complet : `sources/BRIEF_CARTE_CREATEUR.md` (à intégrer dans le document de refonte de la carte) |
+| 46 | Taille du continent | **Réduire et remplir** : environ 4 fois plus petit, quelques minutes entre deux villes, toujours quelque chose à voir ou à faire |
+| 47 | Voyager | **Monture (gratuit, risqué) ou passeur payé au poids** : transporter devient un vrai métier |
+| 48 | Repère géant visible de partout | « 1 dans le premier continent, j'avais pensé au 3 et 4 pour les prochains continents mais on verra plus tard » : **la fissure d'or dans le ciel** pour le 1er continent ; l'arbre-monde et l'épée du titan sont réservés aux continents suivants |
