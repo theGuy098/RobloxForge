@@ -241,3 +241,14 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 110 | Musique | **Un thème différent par région** |
 | 111 | Devises | **Une chaîne qui cache un secret** : Enclumes « Ce qui est forgé reste. » ; Lames « Ce qui reste se défend. » ; Veilleurs « Ce qui tombe a droit au repos. » ; les trois factions cachées continuent la phrase, la septième devise est un secret à trouver |
 | 112 | Langues du jeu | **Français et anglais dès la sortie** |
+
+## 26. Artisans, argent réel, ordre du travail
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 113 | Donner toujours du travail aux artisans | Les quatre : **améliorer les objets**, **réparer les belles pièces** (seul un artisan joueur répare complètement un objet rare), **fondre les vieux objets**, **des paris risqués** (échec possible des grandes améliorations) |
+| 114 | Gagner des Robux | Les quatre : **tenues et apparences**, **décorer l'étage de guilde**, **passe de saison**, **statut VIP** (taxe 12 → 6 %), « Et achat de classes rares (achat d'un livre rare et jamais épique ni légendaire possible mais extrêmement cher ~ 1999 robux pour un livre) et gamepasses à voir plus tard comme un analyste expert qui peut te dire exactement où et comment obtenir un objet/matériel dont tu as besoin quand tu cliques sur son nom dans n'importe quel interface ou que tu le recherches dans l'index... ou des montures plus rapides... » |
+| 115 | Par quoi commencer | **Les 2 premières heures, parfaites** : ouverture, Val d'Aube, forge, première route, un donjon, un premier secret ; puis on étend avec la même qualité |
+| 116 | Quand tester avec de vrais joueurs | **Quand tout le continent est fini** |
+
+**Questionnaire terminé : 116 réponses.**
