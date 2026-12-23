@@ -1,0 +1,640 @@
+{
+ "etat": "PROPOSITION, rien n'est posé",
+ "repere": "Roblox, studs ; lacet en degrés, façade vers +z à 0, vers +x à 90",
+ "place": [
+  [
+   -262,
+   7100
+  ],
+  [
+   -248,
+   7062
+  ],
+  [
+   -206,
+   7046
+  ],
+  [
+   -160,
+   7056
+  ],
+  [
+   -140,
+   7092
+  ],
+  [
+   -152,
+   7130
+  ],
+  [
+   -196,
+   7148
+  ],
+  [
+   -242,
+   7138
+  ]
+ ],
+ "rues": {
+  "Route du Festival": {
+   "largeur": 13,
+   "axe": [
+    [
+     -228,
+     7124
+    ],
+    [
+     -262,
+     7052
+    ],
+    [
+     -318,
+     6934
+    ],
+    [
+     -383,
+     6882
+    ],
+    [
+     -401,
+     6861
+    ],
+    [
+     -469,
+     6754
+    ]
+   ]
+  },
+  "Route des Roseaux": {
+   "largeur": 12,
+   "axe": [
+    [
+     -230,
+     7130
+    ],
+    [
+     -177,
+     7147
+    ],
+    [
+     -121,
+     7149
+    ],
+    [
+     -68,
+     7168
+    ],
+    [
+     -18,
+     7193
+    ],
+    [
+     36,
+     7237
+    ],
+    [
+     102,
+     7288
+    ]
+   ]
+  },
+  "Rue du Ruisseau": {
+   "largeur": 9,
+   "axe": [
+    [
+     -150,
+     7084
+    ],
+    [
+     -90,
+     7062
+    ],
+    [
+     -20,
+     7050
+    ],
+    [
+     60,
+     7058
+    ],
+    [
+     140,
+     7046
+    ],
+    [
+     215,
+     7058
+    ]
+   ]
+  },
+  "Ruelle du Lavoir": {
+   "largeur": 7,
+   "axe": [
+    [
+     -206,
+     7050
+    ],
+    [
+     -196,
+     7000
+    ],
+    [
+     -168,
+     6950
+    ],
+    [
+     -150,
+     6905
+    ]
+   ]
+  },
+  "Chemin des Vergers": {
+   "largeur": 8,
+   "axe": [
+    [
+     -262,
+     7092
+    ],
+    [
+     -330,
+     7078
+    ],
+    [
+     -410,
+     7088
+    ],
+    [
+     -500,
+     7070
+    ],
+    [
+     -580,
+     7084
+    ]
+   ]
+  },
+  "Ruelle de la Forge": {
+   "largeur": 7,
+   "axe": [
+    [
+     -90,
+     7062
+    ],
+    [
+     -74,
+     7010
+    ],
+    [
+     -30,
+     6968
+    ],
+    [
+     40,
+     6952
+    ]
+   ]
+  }
+ },
+ "lots": [
+  {
+   "nom": "tour_cloche",
+   "x": -192,
+   "z": 7112,
+   "lacet": 0,
+   "sol": 68.2,
+   "denivele": 4.3,
+   "raison": "au bout de la Route du Festival, le Colosse juste derrière : première image du village"
+  },
+  {
+   "nom": "auberge_lueur",
+   "x": -304,
+   "z": 7122,
+   "lacet": 74,
+   "sol": 72.2,
+   "denivele": 4.0,
+   "raison": "ouvre sur la place, premier toit pour qui arrive de Brèchemoulin"
+  },
+  {
+   "nom": "halle_marche",
+   "x": -128,
+   "z": 7024,
+   "lacet": -140,
+   "sol": 65.8,
+   "denivele": 2.2,
+   "raison": "côté du ruisseau, un grand côté ouvert vers la place"
+  },
+  {
+   "nom": "forge_haldren",
+   "x": -42,
+   "z": 7010,
+   "lacet": 0,
+   "sol": 66.1,
+   "denivele": 2.6,
+   "raison": "un peu à l'écart, près de l'eau : bruit et feu loin des chaumes"
+  },
+  {
+   "nom": "maison_tisserands",
+   "x": -226.1,
+   "z": 7163.6,
+   "lacet": 167,
+   "sol": 72.1,
+   "denivele": 5.3,
+   "rue": "Route des Roseaux",
+   "teintes": {
+    "Wall": [
+     226,
+     214,
+     196
+    ],
+    "Roof": [
+     118,
+     100,
+     84
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -227.9,
+   "z": 7019.1,
+   "lacet": 78,
+   "sol": 65.0,
+   "denivele": 5.3,
+   "rue": "Ruelle du Lavoir"
+  },
+  {
+   "nom": "maison_colombage",
+   "x": -109.5,
+   "z": 7101.5,
+   "lacet": -155,
+   "sol": 66.8,
+   "denivele": 2.6,
+   "rue": "Rue du Ruisseau",
+   "teintes": {
+    "Wall": [
+     238,
+     222,
+     188
+    ],
+    "Roof": [
+     150,
+     112,
+     78
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -301.9,
+   "z": 7043.9,
+   "lacet": 108,
+   "sol": 69.6,
+   "denivele": 3.7,
+   "rue": "Route du Festival"
+  },
+  {
+   "nom": "reserve",
+   "x": -207.8,
+   "z": 6960.1,
+   "lacet": 59,
+   "sol": 62.6,
+   "denivele": 2.5,
+   "rue": "Ruelle du Lavoir"
+  },
+  {
+   "nom": "maison_perron",
+   "x": -73.1,
+   "z": 7134.7,
+   "lacet": -14,
+   "sol": 70.2,
+   "denivele": 2.6,
+   "rue": "Route des Roseaux",
+   "teintes": {
+    "Roof": [
+     194,
+     163,
+     105
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -63.3,
+   "z": 7086.9,
+   "lacet": -162,
+   "sol": 67.6,
+   "denivele": 2.5,
+   "rue": "Rue du Ruisseau"
+  },
+  {
+   "nom": "maison_tisserands",
+   "x": -154.9,
+   "z": 6982.9,
+   "lacet": -127,
+   "sol": 64.6,
+   "denivele": 2.9,
+   "rue": "Ruelle du Lavoir",
+   "teintes": {
+    "Wall": [
+     236,
+     210,
+     184
+    ],
+    "Roof": [
+     150,
+     112,
+     78
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -355.7,
+   "z": 7054.2,
+   "lacet": 7,
+   "sol": 70.8,
+   "denivele": 1.7,
+   "rue": "Chemin des Vergers"
+  },
+  {
+   "nom": "reserve",
+   "x": -267.9,
+   "z": 6968.1,
+   "lacet": -65,
+   "sol": 64.8,
+   "denivele": 4.1,
+   "rue": "Route du Festival"
+  },
+  {
+   "nom": "maison_colombage",
+   "x": -355.1,
+   "z": 7107.2,
+   "lacet": -179,
+   "sol": 72.2,
+   "denivele": 2.3,
+   "rue": "Chemin des Vergers",
+   "teintes": {
+    "Wall": [
+     222,
+     196,
+     158
+    ],
+    "Roof": [
+     128,
+     104,
+     92
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -327.5,
+   "z": 6989.7,
+   "lacet": 123,
+   "sol": 67.6,
+   "denivele": 4.0,
+   "rue": "Route du Festival"
+  },
+  {
+   "nom": "maison_colombage",
+   "x": -184.1,
+   "z": 6922.3,
+   "lacet": 60,
+   "sol": 62.2,
+   "denivele": 2.9,
+   "rue": "Ruelle du Lavoir",
+   "teintes": {
+    "Wall": [
+     214,
+     182,
+     150
+    ],
+    "Roof": [
+     142,
+     118,
+     88
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -18.9,
+   "z": 7154.7,
+   "lacet": -28,
+   "sol": 71.4,
+   "denivele": 7.1,
+   "rue": "Route des Roseaux"
+  },
+  {
+   "nom": "reserve",
+   "x": -127.3,
+   "z": 6925.7,
+   "lacet": -119,
+   "sol": 63.0,
+   "denivele": 1.9,
+   "rue": "Ruelle du Lavoir"
+  },
+  {
+   "nom": "maison_ronde",
+   "x": -286.5,
+   "z": 6923.7,
+   "lacet": -72,
+   "sol": 64.2,
+   "denivele": 3.3,
+   "rue": "Route du Festival",
+   "teintes": {
+    "Wall": [
+     222,
+     196,
+     158
+    ],
+    "Roof": [
+     206,
+     176,
+     118
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -6.1,
+   "z": 7082.4,
+   "lacet": 179,
+   "sol": 67.4,
+   "denivele": 1.5,
+   "rue": "Rue du Ruisseau"
+  },
+  {
+   "nom": "maison_longere",
+   "x": -401.3,
+   "z": 7124.8,
+   "lacet": -177,
+   "sol": 74.5,
+   "denivele": 4.6,
+   "rue": "Chemin des Vergers",
+   "teintes": {
+    "Wall": [
+     232,
+     206,
+     172
+    ],
+    "Roof": [
+     178,
+     150,
+     104
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -37.2,
+   "z": 6940.9,
+   "lacet": 9,
+   "sol": 64.2,
+   "denivele": 2.5,
+   "rue": "Ruelle de la Forge"
+  },
+  {
+   "nom": "reserve",
+   "x": 18.1,
+   "z": 7021.2,
+   "lacet": -2,
+   "sol": 67.6,
+   "denivele": 1.4,
+   "rue": "Rue du Ruisseau"
+  },
+  {
+   "nom": "maison_ronde",
+   "x": -417.7,
+   "z": 7055.3,
+   "lacet": -7,
+   "sol": 71.2,
+   "denivele": 3.8,
+   "rue": "Chemin des Vergers",
+   "teintes": {
+    "Wall": [
+     214,
+     182,
+     150
+    ],
+    "Roof": [
+     168,
+     146,
+     110
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -364.2,
+   "z": 6940.9,
+   "lacet": 136,
+   "sol": 66.6,
+   "denivele": 3.0,
+   "rue": "Route du Festival"
+  },
+  {
+   "nom": "maison_colombage",
+   "x": -322.6,
+   "z": 6888.9,
+   "lacet": -44,
+   "sol": 63.2,
+   "denivele": 4.2,
+   "rue": "Route du Festival",
+   "teintes": {
+    "Wall": [
+     238,
+     222,
+     188
+    ],
+    "Roof": [
+     118,
+     100,
+     84
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": 47.9,
+   "z": 7085.3,
+   "lacet": 175,
+   "sol": 67.6,
+   "denivele": 1.5,
+   "rue": "Rue du Ruisseau"
+  },
+  {
+   "nom": "reserve",
+   "x": -464.5,
+   "z": 7105.6,
+   "lacet": 170,
+   "sol": 76.1,
+   "denivele": 2.6,
+   "rue": "Chemin des Vergers"
+  },
+  {
+   "nom": "maison_perron",
+   "x": 11.1,
+   "z": 6929.1,
+   "lacet": 8,
+   "sol": 64.5,
+   "denivele": 3.0,
+   "rue": "Ruelle de la Forge",
+   "teintes": {
+    "Roof": [
+     178,
+     150,
+     104
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -470.6,
+   "z": 7044.5,
+   "lacet": -5,
+   "sol": 73.2,
+   "denivele": 2.9,
+   "rue": "Chemin des Vergers"
+  },
+  {
+   "nom": "maison_ronde",
+   "x": 70.1,
+   "z": 7026.7,
+   "lacet": 0,
+   "sol": 69.1,
+   "denivele": 2.0,
+   "rue": "Rue du Ruisseau",
+   "teintes": {
+    "Wall": [
+     238,
+     222,
+     188
+    ],
+    "Roof": [
+     194,
+     163,
+     105
+    ]
+   }
+  },
+  {
+   "nom": "reserve",
+   "x": -361.4,
+   "z": 6860.6,
+   "lacet": -42,
+   "sol": 63.4,
+   "denivele": 3.6,
+   "rue": "Route du Festival"
+  },
+  {
+   "nom": "reserve",
+   "x": -408.1,
+   "z": 6900.2,
+   "lacet": 126,
+   "sol": 66.4,
+   "denivele": 3.6,
+   "rue": "Route du Festival"
+  }
+ ]
+}
