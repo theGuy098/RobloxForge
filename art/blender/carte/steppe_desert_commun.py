@@ -293,6 +293,7 @@ class Modele:
         self.sel = sum(map(ord, nom)) * 0.137 + graine
         self.pieces = {}
         self.porte = None
+        self.hors_sol = False  # modèle posé au point d'origine d'un autre, sans base à z = 0
         self.collisions = []  # boîtes : {"centre": [x,y,z], "taille": [x,y,z], "rz": radians}
         self.points = []      # {"type": ..., "pos": [x,y,z]}
 
@@ -442,6 +443,8 @@ def livrer(faire, nom, biomes, notes, graine=1, lod="refaire", geant=False, ancr
             tl = _exporter(m, os.path.join(OUT, nom + "_LOD1.glb"), ratio=lod)
         entree["lod_fichier"] = nom + "_LOD1.glb"
         entree["triangles_lod1"] = tl
+    if m.hors_sol:
+        entree["hors_sol"] = True
     if m.porte:
         entree["porte"] = m.porte
     if m.collisions:
