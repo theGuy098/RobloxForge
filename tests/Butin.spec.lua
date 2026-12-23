@@ -14,6 +14,78 @@ local WeaponCatalog = Loader.load("data", "WeaponCatalog")
 local CraftingData = Loader.load("data", "CraftingData")
 local MaterialStats1 = Loader.load("data", "MaterialStats1")
 local MaterialStats2 = Loader.load("data", "MaterialStats2")
+local Crafting = Loader.load("logic", "Crafting")
+local MaterialData = Loader.load("data", "MaterialData")
+local ConsumableData = Loader.load("data", "ConsumableData")
+local CraftRecipeData = Loader.load("data", "CraftRecipeData")
+local Bestiary = Loader.load("data", "Bestiary")
+local CreatureLoot = Loader.load("logic", "CreatureLoot")
+local MaterialDrops = Loader.load("data", "MaterialDrops")
+local crafting = Crafting.new(CraftingData, MaterialData, ConsumableData, CraftRecipeData)
+
+-- Écus que rapporte, en moyenne, la vente aux PNJ des matériaux d'un monstre ordinaire de ce niveau : drops
+-- uniques de l'espèce, matériau de silhouette et essence (mêmes règles que LootService.monsterDrop), prix
+-- réellement touché (Crafting.sellPrice). Moyenne sur les espèces des zones qui couvrent ce niveau.
+local TIER_SIZE = 25
+local MAX_TIER = 8
+local function monsterSaleAverage(level)
+	local tier = math.clamp(math.ceil(level / TIER_SIZE), 1, MAX_TIER)
+	local silhouettes, essences = {}, {}
+	for _, material in MaterialData.materials do
+		if material.source == "monstre" and material.animal then
+			silhouettes[material.animal] = silhouettes[material.animal] or {}
+			table.insert(silhouettes[material.animal], material)
+		elseif material.source == "monstre" and material.family == "essence" then
+			table.insert(essences, material)
+		end
+	end
+	local function meanPrice(pool)
+		local total = 0
+		for _, material in pool do
+			total += crafting.sellPrice(material.id)
+		end
+		return if #pool > 0 then total / #pool else 0
+	end
+	local sum, count = 0, 0
+	-- Au-dessus du dernier niveau couvert, on prend la zone la plus haute (comme tools/lune/mesure_butin_materiaux).
+	local top = Bestiary.zones[1]
+	for _, zone in Bestiary.zones do
+		if zone.maxLevel > top.maxLevel then
+			top = zone
+		end
+	end
+	for _, zone in Bestiary.zones do
+		if
+			(level >= zone.minLevel and level <= zone.maxLevel)
+			or (level > top.maxLevel and zone == top)
+		then
+			for _, species in zone.species do
+				local sale = 0
+				for _, drop in MaterialDrops.bySpecies[species.id] or {} do
+					sale += drop[2] * (drop[3] + drop[4]) / 2 * crafting.sellPrice(drop[1])
+				end
+				local pool = {}
+				for _, material in silhouettes[species.silhouette] or {} do
+					if CreatureLoot.genericFits(material.level, tier) then
+						table.insert(pool, material)
+					end
+				end
+				-- Quantité de silhouette : 1 ou 2, soit 1,5 en moyenne.
+				sale += CreatureLoot.GENERIC_CHANCE * 1.5 * meanPrice(pool)
+				local essencePool = {}
+				for _, material in essences do
+					if material.level <= tier then
+						table.insert(essencePool, material)
+					end
+				end
+				sale += CreatureLoot.ESSENCE_CHANCE * meanPrice(essencePool)
+				sum += sale
+				count += 1
+			end
+		end
+	end
+	return sum / count
+end
 
 local stats =
 	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
@@ -101,6 +173,32 @@ return function()
 				).to.equal(true)
 			end
 		end)
+
+		-- Le revenu d'une heure de chasse = or direct des monstres + vente de leurs matériaux aux PNJ : sans
+		-- la seconde part, un dépassement (x3 avant le réglage) passait inaperçu.
+		it(
+			"la vente des matériaux de monstres compte : le revenu total reste proche du §16.2",
+			function()
+				if game ~= nil then
+					return
+				end
+				local fs = (require :: any)("@lune/fs")
+				local serde = (require :: any)("@lune/serde")
+				local params = serde.decode("json", fs.readFile("simulations/params.json"))
+				local tolerance = params.prix_reference.tolerance_butin
+				local perHour = 60 * ProgressionData.xp.monstersPerMinute
+				for key, target in params.prix_reference.revenu_horaire_cible do
+					local level = tonumber(key)
+					local gold = stats.hourlyIncome(level)
+						* ProgressionData.economy.monsterGoldFactor
+					local sale = monsterSaleAverage(level) * perHour
+					local total = gold + sale
+					expect(math.abs(total / target - 1) <= tolerance).to.equal(true)
+					-- Et la vente seule ne dépasse plus le revenu visé.
+					expect(sale < target).to.equal(true)
+				end
+			end
+		)
 
 		it("simulation : moitié monstres, moitié artisans, revenu proche du §16.2", function()
 			local rng = seeded(2026)

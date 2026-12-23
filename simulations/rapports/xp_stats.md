@@ -2,40 +2,61 @@
 
 ## 1. Courbe d'XP et temps de grind
 
-Temps par niveau : `T(n) = 10 x (1 + (n - 1) / 30) ^ b` minutes pour n <= 300, avec `b` choisi pour que `T(300) = 240` minutes ; **plateau à 240 minutes (4 h) pour tout n >= 300**.
+Temps par niveau : `T(n) = 10 x (1 + (n - 1) / 30) ^ b x a(n)` minutes pour n <= 300, avec `b` choisi pour que la courbe de base vale 240 minutes au niveau 300 ; **plateau à 240 minutes (4 h) pour tout n >= 300**.
+Accélération `a(n)` (plan 11.1) : x0.56 jusqu'au niveau 20, retour linéaire à x1 au niveau 30, x1 ensuite.
 XP requise : `T(n) x xpParMinute(n)`, avec `xpParMinute(n) = 40 + 4n`.
 
 | Niveau n | Minutes pour n -> n+1 | XP requise | XP / monstre | Temps cumulé depuis le niveau 1 |
 |---|---|---|---|---|
-| 1 | 10.0 min | 440 | 7.3 | 0.0 h |
-| 2 | 10.4 min | 501 | 8.0 | 0.2 h |
-| 5 | 11.8 min | 708 | 10.0 | 0.7 h |
-| 10 | 14.2 min | 1 133 | 13.3 | 1.8 h |
-| 25 | 21.8 min | 3 054 | 23.3 | 6.2 h |
-| 50 | 36.1 min | 8 674 | 40.0 | 18.1 h |
-| 100 | 69.3 min | 30 485 | 73.3 | 61.4 h |
-| 150 | 107.0 min | 68 486 | 106.7 | 134.2 h |
-| 199 | 2.46 h | 123 331 | 139.3 | 237.6 h |
-| 200 | 2.47 h | 124 643 | 140.0 | 240.1 h |
-| 300 | 4.00 h | 297 600 | 206.7 | 561.5 h |
-| 400 | 4.00 h | 393 600 | 273.3 | 961.5 h |
-| 500 | 4.00 h | 489 600 | 340.0 | 1 361.5 h |
-| 1000 | 4.00 h | 969 600 | 673.3 | 3 361.5 h |
+| 1 | 5.6 min | 246 | 7.3 | 0.0 h |
+| 2 | 5.8 min | 281 | 8.0 | 0.1 h |
+| 5 | 6.6 min | 397 | 10.0 | 0.4 h |
+| 10 | 7.9 min | 635 | 13.3 | 1.0 h |
+| 25 | 17.0 min | 2 382 | 23.3 | 3.6 h |
+| 50 | 36.1 min | 8 674 | 40.0 | 15.3 h |
+| 100 | 69.3 min | 30 485 | 73.3 | 58.6 h |
+| 150 | 107.0 min | 68 486 | 106.7 | 131.4 h |
+| 199 | 2.46 h | 123 331 | 139.3 | 234.8 h |
+| 200 | 2.47 h | 124 643 | 140.0 | 237.3 h |
+| 300 | 4.00 h | 297 600 | 206.7 | 558.6 h |
+| 400 | 4.00 h | 393 600 | 273.3 | 958.6 h |
+| 500 | 4.00 h | 489 600 | 340.0 | 1 358.6 h |
+| 1000 | 4.00 h | 969 600 | 673.3 | 3 358.6 h |
 
-Temps cumulé jusqu'au niveau 100 : 61.4 h ; niveau 200 : 240.1 h ; niveau 300 : 561.5 h.
+Temps cumulé jusqu'au niveau 100 : 58.6 h ; niveau 200 : 237.3 h ; niveau 300 : 558.6 h.
+
+## 1 bis. Vitesse : heures visées (plan 11.1) et obtenues
+
+Tolérance : 6 % (les cibles du plan sont arrondies).
+
+| Niveau | Heures visées | Heures obtenues | Écart |
+|---|---|---|---|
+| 5 | 0.4 | 0.40 | -0.4 % |
+| 10 | 1 | 0.99 | -0.7 % |
+| 15 | 1.7 | 1.70 | -0.0 % |
+| 20 | 2.5 | 2.52 | +0.9 % |
+| 30 | 5 | 5.28 | +5.6 % |
+| 40 | 10 | 9.79 | -2.1 % |
+| 60 | 22 | 21.75 | -1.1 % |
+| 80 | 38 | 37.91 | -0.2 % |
+| 100 | 59 | 58.55 | -0.8 % |
+| 150 | 131 | 131.41 | +0.3 % |
+| 200 | 237 | 237.25 | +0.1 % |
+
+Écart maximal : 5.6 % (seuil 6 %).
 
 ## 2. Simulation de grind (2000 joueurs virtuels, kills aléatoires)
 
 | Niveau | Théorie (min) | Simulé (min) | Écart |
 |---|---|---|---|
-| 1 | 10.0 | 10.0 | +0.49 % |
-| 10 | 14.2 | 14.1 | -0.16 % |
+| 1 | 5.6 | 5.7 | +1.83 % |
+| 10 | 7.9 | 8.0 | +0.62 % |
 | 50 | 36.1 | 36.1 | -0.11 % |
 | 100 | 69.3 | 69.5 | +0.25 % |
 | 200 | 148.4 | 148.5 | +0.10 % |
 | 300 | 240.0 | 239.8 | -0.07 % |
 
-Écart maximal : 0.49 % (seuil 2 %).
+Écart maximal : 1.83 % (seuil 2 %).
 
 ## 3. Gain par point de stat
 

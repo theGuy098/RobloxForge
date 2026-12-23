@@ -31,6 +31,7 @@ export type Crafting = {
 	buy: (state: State, consumableId: string, count: number) -> (boolean, string?),
 	sellMaterial: (state: State, materialId: string, count: number) -> (boolean, string?, number),
 	materialValue: (materialId: string) -> number,
+	sellPrice: (materialId: string) -> number,
 	hasInputs: (state: State, recipeId: string) -> boolean,
 	validate: () -> { string },
 }
@@ -111,6 +112,19 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 				* (ItemStats.rarityMultiplier[rarity] or 1)
 				* (if rarity == "commun" then 1 else 3)
 			else 0
+	end
+
+	-- Écus touchés pour UN exemplaire vendu au marchand : le prix affiché au joueur est ce prix. Les matériaux
+	-- de monstres ont leur propre ratio ; un matériau connu ne vaut jamais moins d'un écu.
+	local function sellPrice(materialId: string): number
+		local material = materials[(ItemStats.parseMaterialKey(materialId))]
+		if material == nil then
+			return 0
+		end
+		local ratio = if data.monsterSources[material.source]
+			then data.monsterSellRatio
+			else data.npcSellRatio
+		return math.max(1, math.floor(materialValue(materialId) * ratio))
 	end
 
 	-- Vrai si le joueur possède au moins un exemplaire de chaque ingrédient.
@@ -210,7 +224,7 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		if (state.materials[materialId] or 0) < count then
 			return false, "missing_materials", 0
 		end
-		local gain = math.floor(materialValue(materialId) * data.npcSellRatio) * count
+		local gain = sellPrice(materialId) * count
 		state.materials[materialId] -= count
 		state.ecus += gain
 		return true, nil, gain
@@ -253,6 +267,7 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		buy = buy,
 		sellMaterial = sellMaterial,
 		materialValue = materialValue,
+		sellPrice = sellPrice,
 		hasInputs = hasInputs,
 		validate = validate,
 	}

@@ -8,8 +8,11 @@ local Progression = Loader.load("logic", "Progression")
 local Stats = Loader.load("logic", "Stats")
 local ProgressionData = Loader.load("data", "ProgressionData")
 local ClassData = Loader.load("data", "ClassData")
+local Repair = Loader.load("logic", "Repair")
 local EquipmentData = Loader.load("data", "EquipmentData")
 local CraftingData = Loader.load("data", "CraftingData")
+local AtelierData = Loader.load("data", "AtelierData")
+local DeathPenalty = Loader.load("logic", "DeathPenalty")
 
 return function()
 	if game ~= nil then
@@ -42,6 +45,10 @@ return function()
 			expect(d.hourlyCapPerLevel).to.equal(a.plafond_xp_heure_par_niveau)
 			expect(d.windowSeconds).to.equal(a.fenetre_secondes)
 			expect(d.npcSellRatio).to.equal(a.ratio_vente_pnj)
+			expect(d.monsterSellRatio).to.equal(a.ratio_vente_pnj_butin_monstre)
+			for _, source in a.sources_butin_monstre do
+				expect(d.monsterSources[source]).to.equal(true)
+			end
 			expect(d.materialBaseValue).to.equal(a.valeur_materiau_base)
 		end)
 
@@ -94,6 +101,9 @@ return function()
 			expect(d.xpPerMinuteBase).to.equal(x.xp_par_minute_base)
 			expect(d.xpPerMinutePerLevel).to.equal(x.xp_par_minute_par_niveau)
 			expect(d.monstersPerMinute).to.equal(x.monstres_par_minute)
+			expect(d.acceleration.untilLevel).to.equal(x.acceleration.jusqu_au_niveau)
+			expect(d.acceleration.factor).to.equal(x.acceleration.facteur)
+			expect(d.acceleration.returnLevel).to.equal(x.acceleration.retour_au_niveau)
 			expect(d.gap.freeBelow).to.equal(x.ecart_niveau.gratuit_en_dessous)
 			expect(d.gap.penaltyPerLevel).to.equal(x.ecart_niveau.malus_par_niveau)
 			expect(d.gap.floor).to.equal(x.ecart_niveau.plancher)
@@ -125,7 +135,37 @@ return function()
 			expect(de.incomePivotLevel).to.equal(e.revenu_horaire_niveau_pivot)
 			expect(de.respecAllHours).to.equal(e.reattribution_complete_en_heures_de_farm)
 			expect(de.respecOneHours).to.equal(e.reattribution_une_stat_en_heures_de_farm)
+			expect(de.monsterGoldFactor).to.equal(e.facteur_or_monstre)
 		end)
+	end)
+
+	describe("prix et mort identiques à params.json", function()
+		it("le revenu horaire du plan 16.2 : formule, cibles et table de l'atelier", function()
+			for key, target in params.prix_reference.revenu_horaire_cible do
+				local level = tonumber(key)
+				expect(stats.hourlyIncome(level)).to.equal(target)
+				-- La table de l'atelier (réparations, amélioration) doit donner la même heure de revenu.
+				expect(Repair.hourlyIncome(level)).to.equal(target)
+			end
+		end)
+
+		it(
+			"la mort : fraction d'expérience, usure, réparation en dix minutes de revenu",
+			function()
+				local m = params.mort
+				local config = DeathPenalty.DEFAULT_CONFIG
+				expect(config.xpFraction).to.equal(m.xp_fraction)
+				expect(config.durabilityLoss).to.equal(m.usure_pourcent)
+				expect(config.protectedBelowLevel).to.equal(m.niveau_protege_en_dessous)
+				expect(config.levelLossFromLevel).to.equal(m.niveau_perdu_a_partir_de)
+				expect(AtelierData.repair.pointsPerHour).to.equal(m.points_reparables_par_heure)
+				local minutes = m.objets_portes
+					* m.usure_pourcent
+					/ m.points_reparables_par_heure
+					* 60
+				expect(near(minutes, m.reparation_cible_minutes)).to.equal(true)
+			end
+		)
 	end)
 
 	describe("classes identiques à params.json", function()

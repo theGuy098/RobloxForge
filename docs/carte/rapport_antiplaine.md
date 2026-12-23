@@ -2,23 +2,23 @@
 
 Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 1024, cellule 129 studs. Pente = dz/dx, quasi plat si pente < 4,5 % (environ 2,6 degrés).
 
-- OK : terrain quasi plat : 6.7 % de la terre (limite 30 %)
-- **ÉCHEC** : plus grande zone plate continue : environ 5.1 min de marche (limite 3 min)
-- OK : plage d'altitude utilisée : 100 % de 20 tranches de 0 à 4,006 studs (limite 70 %)
+- OK : terrain quasi plat : 6.2 % de la terre (limite 30 %)
+- **ÉCHEC** : plus grande zone plate continue : environ 3.8 min de marche (limite 3 min)
+- OK : plage d'altitude utilisée : 85 % de 20 tranches de 0 à 5,002 studs (limite 70 %)
 - OK : bordure côtière en montagne : 2 % (le continent est bordé de côtes)
 
 ## Régions (≥ 4 formes de relief à plus de 2 % de leur surface)
 
-- OK : val_d_aube : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 77 à 1,558
-- OK : marches_sylvestres : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 35 à 2,647
-- OK : cote_des_brisants : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,280
-- OK : steppes_d_ocre : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,357
-- OK : mer_de_sable : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,011
-- OK : basses_fanges : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,559
-- OK : terres_de_braise : 6 formes (crête, vallée, versant, falaise, colline, cuvette) ; altitude 32 à 4,142
+- OK : val_d_aube : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 77 à 1,624
+- OK : marches_sylvestres : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 35 à 3,302
+- OK : cote_des_brisants : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,616
+- OK : steppes_d_ocre : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,752
+- OK : mer_de_sable : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,301
+- OK : basses_fanges : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 3,006
+- OK : terres_de_braise : 6 formes (crête, vallée, versant, falaise, colline, cuvette) ; altitude 32 à 5,091
 - OK : couronne_blanche : 8 formes (crête, vallée, plateau, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 4,000
-- OK : verte_demesure : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 2,873
-- OK : confins_brises : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 3,009
+- OK : verte_demesure : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 3,539
+- OK : confins_brises : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 1 à 3,746
 
 ## Rivières
 
@@ -37,13 +37,13 @@ Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 102
 
 ## Part des formes (terre)
 
-- crête : 31.7 %
-- vallée : 44.1 %
+- crête : 31.4 %
+- vallée : 44.5 %
 - plateau : 0.3 %
-- versant : 28.4 %
-- falaise : 37.1 %
-- colline : 23.7 %
+- versant : 28.6 %
+- falaise : 37.0 %
+- colline : 23.6 %
 - plaine : 8.0 %
 - cuvette : 13.2 %
 
-Remarque : la hauteur de la carte est schématique-réelle (max 5,088 studs). L'import terrain Roblox est limité à ±32 000 studs de côté : chaque lieu (option A) est découpé à l'étape 5.
+Remarque : la hauteur de la carte est schématique-réelle (max 5,541 studs). L'import terrain Roblox est limité à ±32 000 studs de côté : chaque lieu (option A) est découpé à l'étape 5.

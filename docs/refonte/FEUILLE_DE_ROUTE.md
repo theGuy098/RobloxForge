@@ -13,16 +13,16 @@ Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi
 ## Jalon 1. Le socle technique
 | N° | Étape | Qui | Dépend de | Fini quand | État |
 |---|---|---|---|---|---|
-| 1.1 | Fusionner le code des deux sessions | opus | | toute la suite de tests passe | EN COURS (`fusion`) |
+| 1.1 | Fusionner le code des deux sessions | opus | | toute la suite de tests passe | FAIT (6 063 tests passent ; un seul échec, la lumière du soir qui change trop vite, confié à `lumiere_monde`) |
 | 1.2 | Brancher interface, histoire, mort, atelier, dangers (drapeaux) | pilote | 1.1 | drapeaux allumés un par un, tests verts | À FAIRE |
 | 1.3 | Trier le code : ce qui part dans la place, ce qui reste en réserve | pilote | 1.1 | liste écrite, aucun ancien monde chargé | À FAIRE |
 | 1.4 | Envoyer le code dans Studio et contrôler le démarrage | pilote | 1.2, 1.3 | aucune erreur au chargement | À FAIRE |
 | 1.5 | Terrain par morceaux autour des joueurs, et horizon lointain | opus | | on traverse le continent sans trou, coût mesuré | EN COURS (`terrain_monde`) |
-| 1.6 | Progression, prix et butin réglés sur le plan (niveau 20 en 2 h 30) | sonnet | | simulations vertes | FAIT hors jeu (niveau 20 en 2,52 h) ; vente des matériaux en cours de réglage |
+| 1.6 | Progression, prix et butin réglés sur le plan (niveau 20 en 2 h 30) | sonnet | | simulations vertes | FAIT hors jeu (niveau 20 en 2 h 30, revenus à 11 % près, aucune boucle de revente) |
 | 1.7 | Lumière : rendu des shaders dans tout le jeu, saturation +15 % | opus | | 8,5 sur 10 sur huit heures et trois lieux | EN COURS (`lumiere_monde`) |
 | 1.8 | Chaîne d'import et de pose des modèles | opus | | un lot posé sans retouche à la main | FAIT, à compléter par les intérieurs |
 | 1.9 | Textures des bâtiments en ligne et installées | opus | | 41 matières nettes dans Studio | installées, à regarder de près (`pose`) |
-| **1.11** | **Interface mobile : contrôle automatique des chevauchements, puis corrections** (`INTERFACE_MOBILE.md`) | opus | 1.1 | zéro chevauchement sur 11 écrans et tous les états, captures regardées | À FAIRE, dès la fusion |
+| **1.11** | **Interface mobile : contrôle automatique des chevauchements, puis corrections** (`INTERFACE_MOBILE.md`) | opus | 1.1 | zéro chevauchement sur 11 écrans et tous les états, captures regardées | EN COURS (`interface_mobile`) |
 | 1.12 | Publication privée régulière pour le téléphone du créateur | pilote | | une version par étape visible, liste de ce qu'il faut essayer | EN COURS (première : 23 décembre, 19 h 48, balade au Val d'Aube) |
 | **1.13** | **Végétation refaite et vent global** (`VEGETATION.md`) : herbe en vraie géométrie, feuillages, os, distribution, niveaux de détail | opus | | critères du §8 du cahier, vus dans six lieux | EN COURS (`vegetation`) |
 | 1.10 | Textes en français et en anglais par clés | sonnet | 1.1 | aucun texte visible en dur | À FAIRE |

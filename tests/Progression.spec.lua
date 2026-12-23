@@ -9,9 +9,46 @@ local progression = Progression.new(ProgressionData.xp)
 
 return function()
 	describe("courbe de temps", function()
-		it("vaut 10 minutes au niveau 1 et 240 minutes au niveau 300", function()
-			expect(progression.minutesPerLevel(1)).to.be.near(10, 1e-9)
+		-- Attente changée par la refonte (PLAN_DIRECTEUR 11.1) : le niveau 1 vaut 10 minutes x 0,56 (début de
+		-- partie accéléré), au lieu de 10 minutes. Le niveau 300 reste à 240 minutes : l'accélération a fini.
+		it("vaut 10 minutes x l'accélération au niveau 1 et 240 minutes au niveau 300", function()
+			local xp = ProgressionData.xp
+			expect(progression.minutesPerLevel(1)).to.be.near(
+				xp.minutesLevel1 * xp.acceleration.factor,
+				1e-9
+			)
 			expect(progression.minutesPerLevel(300)).to.be.near(240, 1e-9)
+		end)
+
+		it(
+			"revient progressivement à la courbe normale entre le niveau 20 et le niveau 30",
+			function()
+				local xp = ProgressionData.xp
+				local function baseMinutes(level)
+					return xp.minutesLevel1
+						* (1 + (level - 1) / xp.scale)
+							^ (
+								math.log(xp.minutesLevelReference / xp.minutesLevel1)
+								/ math.log(1 + (xp.referenceLevel - 1) / xp.scale)
+							)
+				end
+				local function ratio(level)
+					return progression.minutesPerLevel(level) / baseMinutes(level)
+				end
+				expect(ratio(xp.acceleration.untilLevel)).to.be.near(xp.acceleration.factor, 1e-9)
+				expect(ratio(xp.acceleration.returnLevel)).to.be.near(1, 1e-9)
+				for level = xp.acceleration.untilLevel, xp.acceleration.returnLevel - 1 do
+					expect(ratio(level + 1) > ratio(level)).to.equal(true)
+				end
+			end
+		)
+
+		it("atteint le niveau 20 en 2 h 30 environ (PLAN_DIRECTEUR 11.1)", function()
+			local minutes = 0
+			for level = 1, 19 do
+				minutes += progression.minutesPerLevel(level)
+			end
+			expect(math.abs(minutes / 60 - 2.5) < 0.1).to.equal(true)
 		end)
 
 		it("reste à 240 minutes (4 h) au-delà du niveau 300", function()
@@ -40,8 +77,18 @@ return function()
 			end
 		end)
 
+		-- Attente changée par la refonte : 246 au lieu de 440 (10 minutes x 0,56 x 44 XP par minute).
 		it("donne des valeurs de départ connues", function()
-			expect(progression.xpRequired(1)).to.equal(440)
+			local xp = ProgressionData.xp
+			expect(progression.xpRequired(1)).to.equal(
+				math.floor(
+					xp.minutesLevel1
+							* xp.acceleration.factor
+							* (xp.xpPerMinuteBase + xp.xpPerMinutePerLevel)
+						+ 0.5
+				)
+			)
+			expect(progression.xpRequired(1)).to.equal(246)
 		end)
 	end)
 
@@ -72,8 +119,9 @@ return function()
 			end
 		)
 
-		it("atteint le niveau 100 en environ 61 heures", function()
-			expect(math.abs(hoursToReach(100) - 61) < 1.5).to.equal(true)
+		-- Attente changée par la refonte : 59 h (tableau du PLAN_DIRECTEUR 11.1) au lieu de 61 h.
+		it("atteint le niveau 100 en environ 59 heures", function()
+			expect(math.abs(hoursToReach(100) - 59) < 1.5).to.equal(true)
 		end)
 	end)
 

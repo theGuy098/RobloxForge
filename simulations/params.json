@@ -9,6 +9,17 @@
     "xp_par_minute_base": 40.0,
     "xp_par_minute_par_niveau": 4.0,
     "monstres_par_minute": 6.0,
+    "acceleration": {
+      "_commentaire": "PLAN_DIRECTEUR 11.1 : temps par niveau x facteur jusqu'au niveau indique, puis retour lineaire a x1 au niveau de retour.",
+      "jusqu_au_niveau": 20,
+      "facteur": 0.56,
+      "retour_au_niveau": 30
+    },
+    "heures_visees": {
+      "_commentaire": "PLAN_DIRECTEUR 11.1 : heures cumulees pour atteindre le niveau.",
+      "tolerance_relative": 0.06,
+      "5": 0.4, "10": 1.0, "15": 1.7, "20": 2.5, "30": 5.0, "40": 10.0, "60": 22.0, "80": 38.0, "100": 59.0, "150": 131.0, "200": 237.0
+    },
     "ecart_niveau": {
       "gratuit_en_dessous": 10,
       "malus_par_niveau": 0.1,
@@ -93,6 +104,8 @@
     "plafond_xp_heure_par_niveau": 90,
     "fenetre_secondes": 3600,
     "ratio_vente_pnj": 0.4,
+    "ratio_vente_pnj_butin_monstre": 0.065,
+    "sources_butin_monstre": ["creature", "monstre"],
     "valeur_materiau_base": 6
   },
   "economie": {
@@ -109,7 +122,80 @@
     "reattribution_complete_en_heures_de_farm": 2.0,
     "reattribution_une_stat_en_heures_de_farm": 0.6,
     "multiplicateur_boss_zone": 15,
-    "multiplicateur_quete_combat": 1.5
+    "multiplicateur_quete_combat": 1.5,
+    "facteur_or_monstre": 0.55
+  },
+  "activites": {
+    "_commentaire": "PLAN_DIRECTEUR 11.2 : une heure de chaque activite donne la meme experience a 10 % pres. xp d'un geste = xp_par_geste x xp_par_minute(niveau), xp_par_geste etant en minutes de combat equivalentes. Gestes par heure = min(cadence x part_active, ressource_par_heure / ressource_par_geste). Tout est [HYPOTHESE] a mesurer en jeu.",
+    "tolerance_relative": 0.10,
+    "niveaux_controles": [10, 30, 60, 100, 150, 200],
+    "lignes": {
+      "forge": {
+        "geste": "un objet forge",
+        "cadence_par_heure": 30, "part_active": 1.0,
+        "frein": "matériaux : chaque objet en consomme 4, l'approvisionnement (récolte ou achat) en fournit 100 par heure",
+        "ressource_par_heure": 100, "ressource_par_geste": 4,
+        "xp_par_geste": 2.4
+      },
+      "recolte": {
+        "geste": "un gisement récolté",
+        "cadence_par_heure": 90, "part_active": 0.7,
+        "frein": "trajet : 30 % du temps se passe à marcher d'un gisement à l'autre ; les gisements repoussent",
+        "ressource_par_heure": 120, "ressource_par_geste": 1,
+        "xp_par_geste": 0.95
+      },
+      "commerce": {
+        "geste": "une vente conclue",
+        "cadence_par_heure": 40, "part_active": 1.0,
+        "frein": "commandes : les clients ne demandent que 24 objets par heure",
+        "ressource_par_heure": 24, "ressource_par_geste": 1,
+        "xp_par_geste": 2.45
+      },
+      "exploration": {
+        "geste": "un lieu nouveau découvert",
+        "cadence_par_heure": 6, "part_active": 1.0,
+        "frein": "lieux nouveaux : la carte n'offre que 5 lieux inconnus par heure de marche",
+        "ressource_par_heure": 5, "ressource_par_geste": 1,
+        "xp_par_geste": 11.8
+      },
+      "soin": {
+        "geste": "un soin donné à un blessé",
+        "cadence_par_heure": 120, "part_active": 1.0,
+        "frein": "blessés : il n'y a que 40 blessés à soigner par heure",
+        "ressource_par_heure": 40, "ressource_par_geste": 1,
+        "xp_par_geste": 1.5
+      },
+      "enquete": {
+        "geste": "un indice recoupé",
+        "cadence_par_heure": 12, "part_active": 1.0,
+        "frein": "indices : l'histoire ne livre que 10 indices exploitables par heure",
+        "ressource_par_heure": 10, "ressource_par_geste": 1,
+        "xp_par_geste": 6.0
+      }
+    }
+  },
+  "prix_reference": {
+    "_commentaire": "PLAN_DIRECTEUR 16.2 : ecus gagnes en une heure a ces niveaux (cible). Un objet commun de son niveau = prix_base_en_heures_de_farm heures.",
+    "niveaux": [10, 30, 60, 100, 150, 200],
+    "revenu_horaire_cible": {"10": 450, "30": 750, "60": 1200, "100": 1800, "150": 2550, "200": 3300},
+    "tolerance_relative": 0.10,
+    "tolerance_butin": 0.12,
+    "part_marchandises_vendues": 0.30,
+    "heures_de_jeu_par_soiree": 2.0
+  },
+  "mort": {
+    "_commentaire": "PLAN_DIRECTEUR 14.1 : -33 % d'un niveau, -10 % d'usure sur ce qui est porte ; reparation visee : 10 minutes de revenu.",
+    "xp_fraction": 0.33,
+    "usure_pourcent": 10,
+    "objets_portes": 4,
+    "points_reparables_par_heure": 240,
+    "reparation_cible_minutes": 10,
+    "niveau_protege_en_dessous": 5,
+    "niveau_perdu_a_partir_de": 100,
+    "morts_par_heure_normal": 0.5,
+    "morts_par_heure_prudent": 0.25,
+    "morts_par_heure_risque": 1.0,
+    "part_soiree_acceptable": 0.25
   },
   "maitrise": {
     "niveau_max": 100,

@@ -15,6 +15,8 @@ export type CraftingData = {
 	hourlyCapPerLevel: number,
 	windowSeconds: number,
 	npcSellRatio: number,
+	monsterSellRatio: number,
+	monsterSources: { [string]: boolean },
 	materialBaseValue: number,
 }
 
@@ -31,6 +33,10 @@ local CraftingData: CraftingData = {
 	hourlyCapPerLevel = 90,
 	windowSeconds = 3600,
 	npcSellRatio = 0.4,
+	-- Matériaux lâchés par les monstres : vendus bien moins cher (l'or des monstres est déjà le revenu visé,
+	-- plan 16.2). Les sources sont celles de MaterialData (« creature » : drops uniques, « monstre » : silhouette, essence).
+	monsterSellRatio = 0.065,
+	monsterSources = { creature = true, monstre = true },
 	materialBaseValue = 6,
 }
 

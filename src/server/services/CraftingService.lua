@@ -74,7 +74,7 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			table.insert(materials, {
 				id = id,
 				count = count,
-				sellValue = math.floor(crafting.materialValue(id) * CraftingData.npcSellRatio),
+				sellValue = crafting.sellPrice(id),
 			})
 		end
 	end

@@ -21,6 +21,7 @@ local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local progression = Progression.new(ProgressionData.xp)
+local goldRandom = Random.new()
 local classes = Classes.new(ClassData, ProgressionData.stats.affinity)
 local stats =
 	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
@@ -174,15 +175,16 @@ function ProgressionService.rewardKill(
 		progression.monsterXp(data.level, monsterLevel) * (1 + destiny.bonus(data.destiny, "xp"))
 			+ 0.5
 	)
-	local ecus = math.max(
-		1,
-		math.floor(
-			stats.hourlyIncome(monsterLevel)
-					/ (60 * ProgressionData.xp.monstersPerMinute)
-					* progression.gapMultiplier(data.level, monsterLevel)
-				+ 0.5
-		)
-	)
+	-- Or attendu par monstre (fraction comprise), arrondi au hasard pour que la moyenne reste exacte : sans cela
+	-- un monstre de bas niveau rapporterait toujours 1 écu, loin du revenu visé (plan 16.2).
+	local expectedEcus = stats.hourlyIncome(monsterLevel)
+		* ProgressionData.economy.monsterGoldFactor
+		/ (60 * ProgressionData.xp.monstersPerMinute)
+		* progression.gapMultiplier(data.level, monsterLevel)
+	local ecus = math.floor(expectedEcus)
+	if goldRandom:NextNumber() < expectedEcus - ecus then
+		ecus += 1
+	end
 	ecus = math.floor(ecus * (1 + destiny.bonus(data.destiny, "ecus")) + 0.5)
 	local bonus = factor or 1
 	xp, ecus = math.floor(xp * bonus + 0.5), math.floor(ecus * bonus + 0.5)

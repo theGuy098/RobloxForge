@@ -8,6 +8,7 @@ local MaterialData = Loader.load("data", "MaterialData")
 local ConsumableData = Loader.load("data", "ConsumableData")
 local CraftRecipeData = Loader.load("data", "CraftRecipeData")
 local Strings = Loader.load("data", "Strings")
+local ShopData = Loader.load("data", "ShopData")
 
 local crafting = Crafting.new(CraftingData, MaterialData, ConsumableData, CraftRecipeData)
 
@@ -146,6 +147,88 @@ return function()
 			expect(ok2).to.equal(false)
 			expect(reason).to.equal("not_enough_ecus")
 			expect(state.ecus).to.equal(20)
+		end)
+
+		-- Prix d'achat d'un matériau à la boutique (même règle que Shop : valeur x majoration, au moins 1).
+		local function shopPrice(id)
+			return math.max(1, math.floor(crafting.materialValue(id) * ShopData.materialMarkup))
+		end
+
+		it(
+			"un matériau ne se vend jamais 0 écu, et le prix affiché est celui que l'on touche",
+			function()
+				for _, material in MaterialData.materials do
+					local price = crafting.sellPrice(material.id)
+					expect(price >= 1).to.equal(true)
+					local state = newState({ [material.id] = 2 })
+					local ok, _, gain = crafting.sellMaterial(state, material.id, 2)
+					expect(ok).to.equal(true)
+					expect(gain).to.equal(price * 2)
+				end
+			end
+		)
+
+		it(
+			"les matériaux de monstres se vendent au ratio dédié, les autres au ratio normal",
+			function()
+				local checked = 0
+				for _, material in MaterialData.materials do
+					local monster = CraftingData.monsterSources[material.source] == true
+					if
+						monster
+						and crafting.materialValue(material.id) * CraftingData.npcSellRatio > 20
+					then
+						-- Un matériau cher : le ratio dédié (bien plus bas) fait toute la différence.
+						expect(crafting.sellPrice(material.id)).to.equal(
+							math.max(
+								1,
+								math.floor(
+									crafting.materialValue(material.id)
+										* CraftingData.monsterSellRatio
+								)
+							)
+						)
+						expect(
+							crafting.sellPrice(material.id)
+								< crafting.materialValue(material.id)
+									* CraftingData.npcSellRatio
+						).to.equal(true)
+						checked += 1
+					end
+				end
+				expect(checked > 0).to.equal(true)
+				expect(
+					crafting.sellPrice("lingot_fer")
+						== math.max(
+							1,
+							math.floor(
+								crafting.materialValue("lingot_fer") * CraftingData.npcSellRatio
+							)
+						)
+				).to.equal(true)
+			end
+		)
+
+		it(
+			"aucune boucle d'argent : acheter un matériau puis le revendre fait perdre des écus",
+			function()
+				for _, material in MaterialData.materials do
+					expect(crafting.sellPrice(material.id) < shopPrice(material.id)).to.equal(true)
+				end
+			end
+		)
+
+		it("aucune recette ne rapporte en boucle (acheter, fabriquer, revendre)", function()
+			for _, recipe in CraftRecipeData.recipes do
+				if recipe.output.kind == "material" then
+					local cost = 0
+					for _, input in recipe.inputs do
+						cost += shopPrice(input.material) * input.count
+					end
+					local revenue = crafting.sellPrice(recipe.output.id) * recipe.output.count
+					expect(revenue < cost).to.equal(true)
+				end
+			end
 		end)
 
 		it(

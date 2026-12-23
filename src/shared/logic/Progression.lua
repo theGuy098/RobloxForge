@@ -11,6 +11,9 @@ export type Config = {
 	xpPerMinuteBase: number,
 	xpPerMinutePerLevel: number,
 	monstersPerMinute: number,
+	-- Accélération du début de partie : temps par niveau x factor jusqu'à untilLevel, puis retour linéaire à x1
+	-- au niveau returnLevel (PLAN_DIRECTEUR 11.1).
+	acceleration: { untilLevel: number, factor: number, returnLevel: number },
 	gap: {
 		freeBelow: number,
 		penaltyPerLevel: number,
@@ -131,9 +134,26 @@ function Progression.new(config: Config): Progression
 	local exponent = math.log(config.minutesLevelReference / config.minutesLevel1)
 		/ math.log(1 + (config.referenceLevel - 1) / config.scale)
 
+	local acceleration = config.acceleration
+
+	-- Facteur de vitesse du début de partie : constant jusqu'à untilLevel, puis linéaire jusqu'à 1.
+	local function accelerationFactor(level: number): number
+		if level <= acceleration.untilLevel then
+			return acceleration.factor
+		end
+		if level >= acceleration.returnLevel then
+			return 1
+		end
+		local part = (level - acceleration.untilLevel)
+			/ (acceleration.returnLevel - acceleration.untilLevel)
+		return acceleration.factor + (1 - acceleration.factor) * part
+	end
+
 	local function minutesPerLevel(level: number): number
 		local n = math.min(level, config.plateauAfterLevel)
-		return config.minutesLevel1 * (1 + (n - 1) / config.scale) ^ exponent
+		return config.minutesLevel1
+			* (1 + (n - 1) / config.scale) ^ exponent
+			* accelerationFactor(level)
 	end
 
 	local function xpPerMinute(level: number): number

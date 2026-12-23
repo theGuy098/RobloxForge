@@ -22,6 +22,8 @@ from formules import (
     effet_activite,
     effet_combat,
     gain_relatif_point,
+    heures_cumulees,
+    minutes_courbe_de_base,
     minutes_par_niveau,
     or_par_monstre,
     points_max_par_stat,
@@ -38,17 +40,14 @@ S = P["stats"]
 NIVEAUX_ECHANTILLON = (1, 2, 5, 10, 25, 50, 100, 150, 199, 200, 300, 400, 500, 1000)
 
 
-def heures_cumulees(jusqu_a: int) -> float:
-    return sum(minutes_par_niveau(n) for n in range(1, jusqu_a)) / 60.0
-
-
 def tableau_courbe() -> list[str]:
-    assert abs(minutes_par_niveau(1) - X["minutes_niveau_1"]) < 1e-9
-    assert abs(minutes_par_niveau(X["niveau_reference"]) - X["minutes_niveau_300"]) < 1e-6
-    assert abs(minutes_par_niveau(600) - X["minutes_niveau_300"]) < 1e-6  # plateau après 300
+    assert abs(minutes_courbe_de_base(1) - X["minutes_niveau_1"]) < 1e-9
+    assert abs(minutes_courbe_de_base(X["niveau_reference"]) - X["minutes_niveau_300"]) < 1e-6
+    assert abs(minutes_par_niveau(600) - X["minutes_niveau_300"]) < 1e-6  # plateau après 300, accélération finie
     l = ["## 1. Courbe d'XP et temps de grind", ""]
     l += [
-        "Temps par niveau : `T(n) = 10 x (1 + (n - 1) / 30) ^ b` minutes pour n <= 300, avec `b` choisi pour que `T(300) = 240` minutes ; **plateau à 240 minutes (4 h) pour tout n >= 300**.",
+        "Temps par niveau : `T(n) = 10 x (1 + (n - 1) / 30) ^ b x a(n)` minutes pour n <= 300, avec `b` choisi pour que la courbe de base vale 240 minutes au niveau 300 ; **plateau à 240 minutes (4 h) pour tout n >= 300**.",
+        f"Accélération `a(n)` (plan 11.1) : x{X['acceleration']['facteur']} jusqu'au niveau {X['acceleration']['jusqu_au_niveau']}, retour linéaire à x1 au niveau {X['acceleration']['retour_au_niveau']}, x1 ensuite.",
         "XP requise : `T(n) x xpParMinute(n)`, avec `xpParMinute(n) = 40 + 4n`.",
         "",
         "| Niveau n | Minutes pour n -> n+1 | XP requise | XP / monstre | Temps cumulé depuis le niveau 1 |",
@@ -64,6 +63,33 @@ def tableau_courbe() -> list[str]:
         f"niveau 300 : {heures_cumulees(300):.1f} h.",
         "",
     ]
+    return l
+
+
+def tableau_heures_visees() -> list[str]:
+    """Plan 11.1 : heures cumulées visées et obtenues ; échoue si un niveau s'écarte de plus de la tolérance."""
+    cibles = X["heures_visees"]
+    tolerance = cibles["tolerance_relative"]
+    l = ["## 1 bis. Vitesse : heures visées (plan 11.1) et obtenues", ""]
+    l += [
+        f"Tolérance : {tolerance * 100:.0f} % (les cibles du plan sont arrondies).",
+        "",
+        "| Niveau | Heures visées | Heures obtenues | Écart |",
+        "|---|---|---|---|",
+    ]
+    pire = 0.0
+    for cle, vise in cibles.items():
+        if not cle.isdigit():
+            continue
+        obtenu = heures_cumulees(int(cle))
+        ecart = (obtenu - vise) / vise
+        pire = max(pire, abs(ecart))
+        l.append(f"| {cle} | {vise:g} | {obtenu:.2f} | {ecart * 100:+.1f} % |")
+    l.append("")
+    l.append(f"Écart maximal : {pire * 100:.1f} % (seuil {tolerance * 100:.0f} %).")
+    l.append("")
+    if pire > tolerance:
+        raise SystemExit("Vitesse de progression hors des heures visées du plan 11.1")
     return l
 
 
@@ -232,6 +258,7 @@ def graphiques() -> None:
 def main() -> None:
     rapport = ["# Rapport : XP, stats, avancements, économie", ""]
     rapport += tableau_courbe()
+    rapport += tableau_heures_visees()
     rapport += simulation_stochastique()
     rapport += tableau_stats()
     rapport += tableau_effets_classe()

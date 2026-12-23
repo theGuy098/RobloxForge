@@ -13,6 +13,7 @@ export type ProgressionData = {
 		xpPerMinuteBase: number,
 		xpPerMinutePerLevel: number,
 		monstersPerMinute: number,
+		acceleration: { untilLevel: number, factor: number, returnLevel: number },
 		gap: {
 			freeBelow: number,
 			penaltyPerLevel: number,
@@ -44,6 +45,7 @@ export type ProgressionData = {
 		incomePivotLevel: number,
 		respecAllHours: number,
 		respecOneHours: number,
+		monsterGoldFactor: number,
 	},
 }
 
@@ -57,6 +59,8 @@ local ProgressionData: ProgressionData = {
 		xpPerMinuteBase = 40,
 		xpPerMinutePerLevel = 4,
 		monstersPerMinute = 6,
+		-- PLAN_DIRECTEUR 11.1 : niveau 20 en 2 h 30, retour à la courbe normale au niveau 30.
+		acceleration = { untilLevel = 20, factor = 0.56, returnLevel = 30 },
 		gap = {
 			freeBelow = 10,
 			penaltyPerLevel = 0.1,
@@ -89,6 +93,9 @@ local ProgressionData: ProgressionData = {
 		incomePivotLevel = 20,
 		respecAllHours = 2.0,
 		respecOneHours = 0.6,
+		-- Part de l'or par monstre qui reste en or direct : le reste du revenu visé vient de la vente des
+		-- matériaux de monstres (plan 16.2, voir simulations/rapports/prix_mort.md).
+		monsterGoldFactor = 0.55,
 	},
 }
 

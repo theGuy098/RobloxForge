@@ -28,10 +28,31 @@ _B = math.log(_X["minutes_niveau_300"] / _X["minutes_niveau_1"]) / math.log(
 )
 
 
-def minutes_par_niveau(niveau: float) -> float:
-    """Temps de référence (min) pour passer du niveau `niveau` au suivant."""
+def facteur_acceleration(niveau: float) -> float:
+    """Facteur de vitesse du début de partie : constant jusqu'au niveau d'accélération, puis retour linéaire à 1."""
+    a = _X["acceleration"]
+    if niveau <= a["jusqu_au_niveau"]:
+        return a["facteur"]
+    if niveau >= a["retour_au_niveau"]:
+        return 1.0
+    part = (niveau - a["jusqu_au_niveau"]) / (a["retour_au_niveau"] - a["jusqu_au_niveau"])
+    return a["facteur"] + (1.0 - a["facteur"]) * part
+
+
+def minutes_courbe_de_base(niveau: float) -> float:
+    """Courbe de base, avant l'accélération du début de partie (T(1) = 10 min, T(300) = 240 min)."""
     n = min(niveau, _X["plateau_apres_niveau"])  # au-delà : plateau constant (4 h par niveau)
     return _X["minutes_niveau_1"] * (1 + (n - 1) / _X["echelle_s"]) ** _B
+
+
+def minutes_par_niveau(niveau: float) -> float:
+    """Temps de référence (min) pour passer du niveau `niveau` au suivant."""
+    return minutes_courbe_de_base(niveau) * facteur_acceleration(niveau)
+
+
+def heures_cumulees(jusqu_a: int) -> float:
+    """Heures de jeu pour atteindre le niveau `jusqu_a` depuis le niveau 1."""
+    return sum(minutes_par_niveau(n) for n in range(1, jusqu_a)) / 60.0
 
 
 def xp_par_minute(niveau: float) -> float:
