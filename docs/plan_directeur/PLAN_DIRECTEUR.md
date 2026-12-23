@@ -878,3 +878,389 @@ Chiffres proposés [P16], à simuler. Le chemin se referme : on peut redevenir v
 
 ### 12.4 Technique
 `RareQuestData` (graines, conditions, récompenses) et `RareQuestService` : budget hebdomadaire partagé entre serveurs (`MemoryStore` + `DataStore`), tirage **toujours côté serveur**, conditions = fonction de `hash(joueur, quête, semaine)`. Rien n'est envoyé au client avant l'ouverture : ni titre, ni condition, ni liste. Toute attribution est notée dans un journal d'audit (`AuditLog`).
+
+---
+
+## 13. Combat, monstres, boss, donjons
+
+### 13.1 Le combat [R65, R66]
+- **L'adresse compte autant que le niveau** : chaque attaque ennemie s'annonce (geste, son, zone au sol) et peut s'esquiver ou se parer. Un joueur doué peut vaincre plus fort que lui ; un gros niveau ne sauve pas celui qui joue mal.
+- **Aucune équipe bloquée** : pas de trio obligatoire. Un artisan est utile en combat : pièges, réparation sur place, potions lancées, ouverture d'un point faible dans une armure.
+- La cuisine, la météo, le froid ou la vase comptent autant que l'arme : c'est la règle de région qui force la préparation.
+
+### 13.2 Les monstres : moins d'espèces, bien mieux faites [R67, R68]
+Ils ont toujours été là : une nature sauvage. Les éclats les rendent nerveux, ils ne les ont pas créés.
+
+**104 espèces retenues** sur le catalogue (`tools/gen/contenu/especes.json`). Les autres restent en réserve, jamais supprimées.
+
+| Région | Espèces (identifiants) |
+|---|---|
+| Val d'Aube (8) | `gelatin`, `mulot_meunier`, `corbeau_des_moulins`, `loup_gris`, `epouvantail_cendre`, `herisson_des_digues`, `rainette_perlee`, `faucon_des_digues` |
+| Marches Sylvestres (10) | `sanglier_cuirasse`, `araignee_de_bruine`, `cerf_spectre`, `souche_marcheuse`, `chouette_grise`, `spore_errante`, `mage_des_brumes`, `panthere_des_chenes`, `ours_des_fougeres`, `bucheron_moussu` |
+| Côte des Brisants (10) | `crabe_de_roche`, `mouette_charognarde`, `lamproie_des_marees`, `naufrage_errant`, `brigand_du_phare`, `harpie_de_sable`, `homard_du_phare`, `menhir_des_recifs`, `esprit_des_falaises`, `sorciere_des_dunes` |
+| Basses-Fanges (10) | `crapaud_de_tourbe`, `noye`, `feu_follet`, `sangsue_geante`, `libellule_des_vases`, `tortue_de_fange`, `basilic_des_brumes`, `chevalier_luisant`, `naga_nocturne`, `colosse_egare` |
+| Steppes d'Ocre (9) | `buffle_des_canyons`, `antilope_de_l_ergs`, `pillard_des_salines`, `saunier_creux`, `croute_vive`, `heron_de_sel`, `paon_de_cristal`, `mouflon_des_bassins`, `lancier_des_canyons` |
+| Mer de Sable (10) | `scorpion_de_verre`, `momie_de_sel`, `ver_des_dunes`, `chacal_vitreux`, `vautour_des_ruines`, `mirage`, `lezard_des_canyons`, `gardien_des_sables`, `mante_solaire`, `spectre_lanterne_des_sables` |
+| Couronne Blanche (10) | `loup_blanc`, `yeti_de_crete`, `revenant_gele` (nom affiché : *Gelé errant*), `gelee_de_givre`, `harfang_tranchant`, `tique_des_neiges`, `lion_de_cristal`, `statue_des_igloos`, `ame_des_congeres`, `lynx_des_congeres` |
+| Verte Démesure, jungle (9, à recolorer) | `singe_runique`, `lemur_des_tourbieres`, `tigre_du_magma`, `coleoptere_des_fougeres`, `papillon_des_lanternes`, `anguille_des_clairieres`, `pangolin_enchante`, `perroquet_des_dunes`, `colosse_des_chenes` |
+| Verte Démesure, monts de Cruxmont (8) | `gobelin_mineur`, `golem_de_schiste`, `chauve_souris_de_fosse`, `scolopendre_de_veine`, `bouquetin_ferreux`, `cloporte_de_minerai`, `pillard_des_cretes`, `colosse_des_gorges` |
+| Terres de Braise (10) | `salamandre`, `elementaire_de_lave`, `forgeron_calcine`, `scarabee_braise`, `phalene_de_cendre`, `scorie_bouillante`, `garde_ardent`, `lion_de_braise`, `serpent_des_fumerolles`, `gargouille_incandescente` |
+| Confins Brisés (10) | `sentinelle_de_pierre`, `ombre_des_archives`, `gargouille_ebrechee`, `limier_de_marbre`, `scribe_mecanique`, `encre_vivante`, `chevalier_azur`, `wyverne_antique`, `naga_royal`, `gladiateur_des_ruines` |
+
+**Chaque espèce a six choses, sinon elle n'est pas finie** : un repaire, une heure, une proie ou un prédateur, un comportement qui la distingue (elle fuit, elle vole, elle appelle, elle se cache), une matière que quelqu'un achète, une réaction à la règle de sa région.
+
+### 13.3 Les 38 grandes créatures
+
+| Rôle | Créatures (identifiants des fiches) |
+|---|---|
+| **Boss de donjon** | `rongeur_gris_creme` Le Dormeur · `cerf_celeste` Cerf Blanc des Brumes · `rhinoceros_corne_or` Le Porte-Soleil · `ours_polaire_lune` L'Ours de lune (Col Gelé) · `golem_pierre_bleu` Le Dernier Colosse · `cerbere_couronne` Le Garde aux trois couronnes |
+| **Galerie murée** (facultative) | `golem_duo_noir_blanc` Les Jumeaux de la Fonte · `chauve_souris_geode` Matriarche des galeries |
+| **Bibliothèque** | `golem_livre_rose` Gardien de la Réserve · `mage_horloge` L'Horloger |
+| **Boss de monde** | `djinn_soleil_noir` Le Soleil Noir (désert, tempête) · `dragon_lune_orange` (steppe, pleine lune) · `baleine_navire_squelette` L'Épave qui nage (côte, marée basse) · `oni_tambours` Le Tambour d'Ardent (volcan) · `dragon_sakura_blanc` Le Dragon des pétales (jungle) · `trex_rouge_flamme` Le Roi des braises · `baleine_navire_etoile` La Nef des étoiles (sort de la Fêlure) |
+| **Bêtes légendaires** (rares, pistées) | marais `dino_champignon`, `crocodile_violet_herbe` · forêt `fee_etoile_violette` · jungle `fleur_carnivore`, `ptero_jaune_blanc` · côte `baleine_harpe` (paisible, on ne la combat pas) · volcan `orque_dino_magma`, `dragonnet_rouge_ailes_beige` · steppe `smilodon_rose` · neige `loup_cristal_violet`, `loup_etoile_bleu` · Cruxmont `mante_geode_bouche`, `taupe_geode_violette` · Confins `requin_violet_planete` · désert `dino_noir_croissants` · partout `corbeau_turquoise`, messager des secrets |
+| **Quêtes rares et fêtes** | `bouffon_boite` et `elephant_cirque` (Cirque sans maître) · `kitsune_trois_queues` La Renarde aux trois vœux · `phenix_eventails` (Nid du Phénix) · `pegase_mecanique` (monture unique) |
+
+**Les 12 anciens boss sont tous gardés** : `vieux_crabe_roi`, `cerf_blanc_des_brumes` (sous l'apparence de `cerf_celeste`), `mere_des_noyes`, `archiviste_desseche`, `gardien_du_col_glace`, `cendrier_premier`, `souvenir_du_premier_forgeron` dans les chapitres ; `meunier_fendu` aux Moulins de la Digue, `contremaitre_de_fer` et `matriarche_des_galeries` dans la Galerie murée ; `wyrm_de_la_faille` en boss de monde du volcan ; `statue_veilleuse` dans la nécropole de la cathédrale.
+
+### 13.4 Les donjons [R94]
+- **Un par région, lié à son chapitre**, en version privée, de 1 à 5 joueurs. La version d'histoire se termine seul.
+- **La première fois, il raconte.** Ensuite il se refait en plus dur, avec des salles qui changent (`DungeonGen` : combat, élite, énigme, trésor, repos, boss).
+- Trois difficultés : *Histoire*, *Normale*, *Héroïque*. L'héroïque demande de la préparation d'artisan et donne les matières de chef-d'œuvre.
+- **Une salle de chaque donjon ne s'ouvre qu'à une voie** : Forge, Pacte ou Vie.
+- Pénalité dans un donjon : la même que dehors, une seule fois par tentative de groupe, pour ne pas punir l'apprentissage.
+
+---
+
+## 14. Mort, combat entre joueurs, crime
+
+### 14.1 Mourir [R16, R105, P5, P10]
+
+| | Tué par un monstre ou le décor | Tué par un joueur |
+|---|---|---|
+| Expérience | **−33 % d'un niveau** | aucune perte |
+| Usure | **−10 %** sur tout ce qui est équipé ou porté | −10 % sur ce qui reste |
+| Objets | rien ne tombe | **chaque objet équipé ou porté a 20 % de chance de tomber** (une pile = un objet) |
+| Avant le niveau 5 | aucune perte | impossible (région protégée) |
+| Du niveau 5 au niveau 99 | la barre s'arrête à zéro | |
+| Dès le niveau 100 | **on peut perdre un niveau** | |
+
+- **Ne tombent jamais** [R78] : le livre de classe actif, les objets d'histoire, tout ce qui a été payé en Robux.
+- À 0 % de durabilité, un objet ne disparaît pas : il devient *brisé*, faible, et se répare toujours [R106].
+- **La scène de la mort** : le monde devient gris, seul l'or garde sa couleur, la marque tire une fois. On revient au dernier feu où l'on s'est reposé (auberge, camp, village).
+- La tombe à récupérer (`graveSeconds`) disparaît : ses écus ne sont plus une pénalité.
+
+### 14.2 Où peut-on être attaqué ? [R77]
+
+| Zone | Règle | Contenu |
+|---|---|---|
+| **Sûre** : villes, villages, région de départ | aucun combat entre joueurs | débutants, commerce |
+| **Gardée** : grandes routes, abords des villes | possible, mais l'agresseur devient **criminel** | convois, livraisons |
+| **Sauvage** : tout le reste | tout est permis | **les meilleures ressources**, boss, lieux à tenir |
+
+Le passage d'une zone à l'autre se sent **dans le décor avant l'interface** : pavé, puis terre ; lanternes, puis plus rien. La marque pique une fois. Aucun joueur ne doit pouvoir dire « je ne savais pas ».
+
+**Garde-fous** : pas de perte pour la victime si l'agresseur a plus de 30 niveaux d'écart ; 60 secondes de protection en arrivant ; tuer dix fois la même personne ne rapporte rien ; la déconnexion pendant un combat laisse le corps 20 secondes.
+
+### 14.3 Le crime et la prison [R79]
+
+| Étape | Ce qui se passe |
+|---|---|
+| Première agression | *suspect* : les gardes te regardent |
+| Meurtre sur une route gardée | *criminel* : prime sur la tête, prix refusés, gardes hostiles |
+| Capturé ou tué par un chasseur | **prison de la cathédrale** |
+| En prison | **travailler** (casser des pierres, coudre des bandages) ou **s'évader** (passage par l'Égout, à plusieurs) |
+| Dehors | la prime baisse avec le temps **en jeu** et les réparations faites aux victimes |
+
+Les chasseurs de primes prennent leurs contrats au tableau de la Tour ; la prime vient de la victime et de la ville. Les Sans-Sceau effacent une prime contre paiement ou service. **En prison, on voit des choses que personne ne devrait voir avant la fin** (§8.3).
+
+---
+
+## 15. Objets et artisanat
+
+### 15.1 D'où viennent les objets [R69]
+Moitié joueurs, moitié monstres. Ceux des monstres dépannent ; **ceux des artisans sont meilleurs, à niveau et rareté égaux**, et eux seuls dépassent l'amélioration +5.
+
+### 15.2 Quatre raretés, une seule en or [R100]
+Commun gris, rare bleu, épique violet, **légendaire en or vivant** : l'or bouge lentement, comme sous la surface. Rien d'autre dans l'inventaire ne bouge.
+
+### 15.3 Les matériaux [R70]
+- 2 294 matériaux, mais **une trentaine à connaître par région**, rangés par famille, dont trois « signatures » introuvables ailleurs (§7.1).
+- Chaque fiche dit **à quoi ça sert et qui en veut**. Un matériau sans recette ni acheteur est mis en réserve.
+- **Le livre de collection** : une page par région, chaque matériau en 3D que l'on tourne ; une page complète ouvre une recette. Le Relieur rend les pages perdues.
+- Les plus rares ne servent qu'aux chefs-d'œuvre et aux secrets.
+
+### 15.4 Fabriquer : des choix, pas des réflexes [R71]
+Le même déroulé pour tous les métiers, avec **une grande animation par étape** :
+
+| Étape | Forge | Couture, tannerie | Alchimie | Cuisine |
+|---|---|---|---|---|
+| 1. **Choisir** | métal, cœur, manche | tissu, doublure, fil | base, réactif, liant | produit, herbe, feu |
+| 2. **Préparer** | chauffe : rouge sombre, vif, blanc | coupe : droite, biais, ample | broyer : gros, fin, à froid | taille, marinade |
+| 3. **Façonner** | plier, étirer, torsader | assembler, matelasser | chauffer, distiller, laisser reposer | griller, mijoter, fumer |
+| 4. **Fixer** | **tremper : un des neuf feux** | cirer, teindre, givrer | sceller, refroidir | assaisonner |
+| 5. **Finir** | polir, graver, gainer, **nommer** | broder, doubler | doser, étiqueter | dresser, partager |
+
+- À chaque étape, l'interface montre une **fourchette** du résultat, qui se resserre. On ne rate pas par maladresse : on se trompe de choix, ou on apprend.
+- La maîtrise ouvre **de nouveaux choix**, pas seulement de meilleurs chiffres.
+- **Les animations** : le personnage fait vraiment les gestes ; le métal change de couleur et de forme ; la vapeur dépend du bain ; chaque région a son atelier. Vue complète la première fois, version courte ensuite, ou en série.
+- Mêmes étapes pour la menuiserie et la joaillerie. Neuf techniques de trempe, une par feu, chacune avec un avantage et un défaut (sève : souple, brûle bien ; mer : dure, rouille ; neige : tranchante, cassante…).
+
+### 15.5 Un objet se souvient [R72]
+
+| L'objet garde | Exemple |
+|---|---|
+| **le nom de l'artisan** | « Forgée par Kaïn, à Hautépine » |
+| **son histoire** (12 lignes au plus, les plus marquantes) | « A vaincu la Mère des Noyés, avec trois personnes » · « A changé de main sur la Route du Sel » |
+| **le nom qu'on lui a donné** | *Dernière Lueur* |
+
+Les noms donnés passent par le filtre de texte de Roblox. Un objet célèbre prend de la valeur : on achète une histoire. Au survol, la voie de la Forge en lit une ligne de plus que les autres.
+
+### 15.6 Donner toujours du travail aux artisans [R113]
+
+| Besoin | Règle par défaut |
+|---|---|
+| **Améliorer** | +1 à +5 toujours réussi ; +6 à +10 est un **pari** : un échec consomme les matériaux et fêle l'objet, il ne le détruit pas |
+| **Réparer** | un PNJ rend 100 % à un objet commun, **70 % au plus** à un objet rare ou mieux ; un artisan joueur rend 100 % et laisse son fil d'or mat |
+| **Fondre** | rend 30 à 50 % des matériaux. Avec *l'acier de mémoire*, la nouvelle arme **hérite d'une ligne de l'histoire** de l'ancienne [P23] |
+| **Parier** | *le Tout pour le Tout* : l'artisan pousse un objet au-delà du plan ; il propose, le propriétaire accepte, les deux risquent quelque chose |
+
+Les chances sont **toujours affichées**. Aucune ne s'achète, ni directement ni indirectement, en Robux (§21).
+
+---
+
+## 16. Économie
+
+### 16.1 Le principe : la distance fait le prix
+Une ville produit bien trois choses et manque du reste. **Transporter est un métier** [R47].
+
+- **Un marché par ville** [R74], prix libres. À Auréval, la **Halle des Échos** relie tous les serveurs : plus cher en taxe, livré à Auréval seulement.
+- **Un coffre par ville** [R108] : ce qu'on laisse au port reste au port.
+- **Monture** : gratuite, on porte tout sur soi, on risque tout. **Passeur** : payé au poids et à la distance, rien ne se perd, mais le trajet prend du temps.
+- **PNJ marchands** [R73] : un peu de tout, 2 à 3 fois plus cher que le marché. Un filet de sécurité, jamais la bonne affaire.
+
+### 16.2 Les prix de référence
+Tout prix se compare à **ce qu'un joueur gagne en une heure**, pas à un chiffre inventé.
+
+| Niveau | 10 | 30 | 60 | 100 | 150 | 200 |
+|---|---|---|---|---|---|---|
+| Écus par heure (cible) | 450 | 750 | 1 200 | 1 800 | 2 550 | 3 300 |
+
+Un objet commun de son niveau : une heure et demie. Une réparation après une mort : dix minutes. À simuler (`EconomySim`, `simulation_economie.luau`) avant tout réglage en jeu.
+
+### 16.3 Ce qui fait entrer et sortir l'argent
+
+| Entrées | Sorties |
+|---|---|
+| contrats, vente aux PNJ, coffres, primes | taxe de marché (12 %, 6 % en VIP), réparations, passeurs, loyers de boutique, matériaux de pari, amendes, chantiers, étage de guilde |
+
+### 16.4 Boutiques et contrats entre joueurs [R75, R76]
+- **Boutique louée** : à la semaine, dans une vraie maison de la ville, à décorer. Un vendeur PNJ tient le comptoir quand le joueur est absent. Les meilleurs emplacements passent aux enchères. Loyer impayé : les objets vont au coffre de la ville, rien n'est perdu.
+- **Contrats entre joueurs** : « 200 fers à Selvent avant dimanche ». **Le jeu bloque l'argent** jusqu'à la livraison, puis paie. Affichés à la Tour et dans les auberges. Modèles à remplir, sans texte libre : cela marche aussi pour les joueurs qui n'ont pas accès au chat.
+- Livré en retard : l'argent revient, la réputation de commerce baisse. Cette réputation se lit avant de signer.
+
+### 16.5 Une chaîne complète, pour vérifier que tout est lié
+> Une guilde veut tenir la Mine du Fer-Chantant. Il lui faut des armes. Un forgeron de Brasillon accepte, mais le bain de sève vient de Hautépine. Un marchand du Pacte y achète la sève et la confie à une escorte. Sur la Route du Fer, en zone sauvage, des pillards prennent un tonneau. La victime met une prime au tableau de la Tour. Un chasseur capture le pillard : prison. Là-bas, le pillard coud des bandages, et voit un prénom écrit sur une caisse.
+
+Combat, forge, région, transport, crime, guilde, contrat, histoire : **huit systèmes, une seule soirée, aucun texte imposé.**
+
+---
+
+## 17. Vivre ensemble
+
+### 17.1 Le groupe
+Cinq joueurs au plus (`SocialConfig.party`), bonus de groupe existant. Le groupe se forme au Hall des quêtes, à l'auberge, ou par la roue de phrases (§21.4). Chacun garde son histoire ; aider un ami dans un chapitre déjà fini rapporte.
+
+### 17.2 Maître et apprenti [R81]
+- Un maître (métier au rang élevé, neuf feux conseillés) prend **deux apprentis au plus**. Le contrat se signe à la Salle des serments de la Tour.
+- Il transmet **une technique** que l'apprenti ne peut pas trouver seul au même niveau : un feu, un geste, une recette. L'apprenti aide sur les grandes commandes.
+- Les deux gagnent de l'expérience, un titre, et **leurs deux noms** sur les objets faits ensemble.
+- C'est la suite de l'histoire : Haldren t'a appris, il n'est plus là, à toi. La première fois qu'on prend un apprenti après le chapitre 7, la forge du village dit une phrase.
+
+### 17.3 La guilde de joueurs et son étage [R82, R83]
+On n'a pas de maison à soi : **on vit avec les siens**, à la Tour. Un joueur sans guilde dort aux dortoirs du niveau 8 ou à l'auberge [P18].
+
+| Dans l'étage | Effet | Déjà dans le code |
+|---|---|---|
+| Aménagement libre (murs, meubles, trophées, bannières) | fierté, visites | `HousePlan`, 33 meubles, à agrandir |
+| Atelier partagé | métiers, commandes de guilde | `CraftingData` |
+| Coffre partagé, avec droits par rang | entraide | `Guild`, `ranks` |
+| Grande table | repas de guilde, bonus de groupe | `Cooking` |
+| Tableau des projets | but de la semaine | à créer |
+| Porte du boss | **boss de guilde hebdomadaire** | `BossScaling` |
+
+### 17.4 Les lieux à tenir [R80]
+Huit lieux sur la carte (positions dans le JSON, catégorie `a_tenir`) : Scierie noire, Cimetière des Nefs, Salines hautes, Oasis des Trois-Palmes, Tourbière aux Lanternes, Forge ancienne d'Ardent, Fonderie de givre, Mine du Fer-Chantant.
+
+- Bataille **à heure annoncée**, une ou deux fois par semaine. La guilde qui tient le lieu gagne une matière rare et une petite part des ventes locales.
+- **Tout le monde peut encore récolter** : la guilde prélève une part, elle ne ferme pas la porte. Trop taxer fait fuir les clients.
+- Une guilde tient deux lieux au plus. Les artisans comptent : réparer les portes, nourrir, soigner donnent des points comme combattre.
+
+### 17.5 Les grands chantiers [R96]
+Pont, port, route, col : le monde change **pour tous les serveurs** [P19]. Chaque métier apporte sa part : matériaux, travail, transport, protection, repas. Une plaque garde les noms des plus généreux et de tous les autres.
+
+1. **Pas des Roseaux** [P20] : la route directe entre le Val d'Aube et le marais. Aujourd'hui, le détour fait environ 44 km ; la nouvelle route en fait 26.
+2. **Pont du Couchant** : relie la steppe et la côte.
+3. **Canal des deux eaux** : la troisième voie du chapitre 5.
+4. **Refonte de la cloche** du Val d'Aube : l'épilogue. Chaque joueur y verse un peu de métal.
+
+### 17.6 Les gestes de tous les jours [R84]
+- **Cuisiner et manger ensemble** : un repas pris à table à plusieurs donne un bonus plus long. Plus il y a de plats de régions différentes, mieux c'est.
+- **Pêcher** : selon l'heure, la météo, la marée. Poissons pour la cuisine, l'alchimie, le livre de collection. Certains ne mordent que sous la Fêlure ouverte.
+
+---
+
+## 18. Quêtes, guidage et habitants
+
+### 18.1 Quatre sortes de quêtes [R89]
+
+| Sorte | Longueur | Règle d'écriture | Où |
+|---|---|---|---|
+| **Petites histoires** | 3 à 6 étapes | quelqu'un veut quelque chose de simple, et il y a une raison qu'on découvre | villes, routes |
+| **Contrats de guilde** | 5 à 15 minutes | toujours utile à une ville, à un chantier ou à un joueur | Tour, auberges |
+| **Quêtes de métier** | selon le métier | on apprend une technique, on livre une vraie commande | maîtres |
+| **Enquêtes** | libre | des indices, pas de marqueur ; on peut se tromper de coupable | dès le chapitre 3 |
+
+Les 16 quêtes secondaires existantes (`SideQuestData`) sont réécrites sur ce modèle : même lieu, même personnage, une raison en plus.
+
+**La règle des trois** : une quête donne quelque chose au joueur, change quelque chose pour un habitant, et montre un bout du monde.
+
+### 18.2 Le guidage [R90]
+Le monde guide d'abord : lumière, route, fumée, oiseaux, son. La carte **entoure une zone** ; elle ne montre pas un point. La flèche n'existe que pendant la première heure. Une option d'aide, désactivée par défaut, la garde pour ceux qui en ont besoin.
+
+### 18.3 Une journée, une mémoire [R87]
+- Chaque PNJ important a un lieu de travail, un repas, un sommeil, un abri quand il pleut (`NpcSchedule`).
+- Les villes se souviennent de **vrais événements** : « La guilde des Sept a repris la mine », « Trois jours sans forge, depuis l'attaque ». Phrases à trous, remplies par les faits de `GameEvents` et de `WorldStateService`.
+- Ils parlent aussi de **toi** : ton rang, ton dernier boss, ta prime.
+
+### 18.4 L'amitié [R86]
+Cinq paliers : *inconnu, visage, habitué, ami, proche*. Elle monte en parlant (une fois par jour), en aidant, en offrant **le bon cadeau** (deviné par l'observation, jamais donné par une liste). Un ami livre un indice, une recette, une quête cachée, une page du carnet, ou **vient aider** une fois dans un combat difficile. Données : `FriendshipData` (à créer), pour les 40 grands rôles seulement.
+
+---
+
+## 19. Les grands moments du monde
+
+### 19.1 Quatre sortes d'événements [R93]
+
+| Événement | Rythme | Ce qui se passe | Rôle des non-combattants | Conséquence |
+|---|---|---|---|---|
+| **La Fêlure s'ouvre** | 3 fois par semaine | des éclats tombent dans une région, les monstres se déchaînent | récolter, forger avant que l'éclat refroidisse | matières introuvables autrement |
+| **Une ville attaquée** | 1 fois par semaine, signes 24 h avant | trois vagues, portes, incendies | réparer, cuisiner, soigner, évacuer | échec : **forge, coffre ou marché fermés 3 jours** |
+| **Boss de monde** | annoncé la veille (`WorldBossSchedule`) | une des 38 créatures | pièges, potions, points faibles | butin selon la participation |
+| **Fêtes de saison** | calendrier (`SeasonEventData`) | moisson, nuit des cendres, solstice, **anniversaire du ciel brisé** | recettes, décors, concours | objets de fête |
+
+- **L'anniversaire du ciel brisé** : une fois par an, tous les joueurs reviennent au Val d'Aube et rallument une lanterne. Le nombre total de lanternes s'affiche dans le ciel.
+- Les signes sont dans le monde avant d'être dans l'interface : oiseaux qui partent, cloches, réfugiés sur la route, prix du pain qui monte.
+- **Un seul résultat pour tous les serveurs** [P19] : chaque serveur joue sa part, le total décide. Si 60 % des serveurs tiennent, la ville tient.
+
+### 19.2 Entrer dans l'histoire [R95]
+La **Salle des Chroniques** garde pour toujours : le premier vainqueur de chaque boss, le premier à finir chaque chapitre, le plus grand forgeron de chaque saison, la guilde la plus puissante, les fondateurs de chaque chantier, **et une page pour l'objet le plus célèbre du serveur**. Des livres que l'on feuillette, pas un tableau de scores.
+
+---
+
+## 20. Style, interface, son, textes
+
+### 20.1 Les règles de style
+
+| Règle | Détail |
+|---|---|
+| **Matières réalistes, lumière d'anime** [R6] | pierre, bois, métal détaillés ; ciel peint, contre-jours chauds, couleurs vives mais jamais plates |
+| **Ivoire partout, or nulle part** (sauf le sceau) [R8, R100] | l'or brillant est réservé à : Fêlure, marques, voix, secrets, légendaires. Les filets de l'interface sont en or **mat** |
+| **La fêlure** | motif commun : bord d'un cadre, vitrail, fenêtre d'or, bouclier. Une seule par écran |
+| **Merveilles perdues** [R7] | cristal et machines = Âge des Sceaux ; toujours usées, rarement en marche ; jamais une ampoule dans une chaumière |
+| **Chaque région a sa couleur** | dominante, ombre et accent dans `REFONTE_CARTE.md` ; l'interface ne change pas, le monde oui |
+
+### 20.2 La palette de l'interface
+Contrastes calculés sur l'ivoire `244,237,222` (ou, pour la seconde colonne, sur la nuit `28,23,19`). Le minimum lisible est 4,5.
+
+| Usage | Sur ivoire (R,V,B) | Contraste | Sur nuit (R,V,B) | Contraste |
+|---|---|---|---|---|
+| Texte | 43,33,24 | 13,5 | 251,247,238 | 16,6 |
+| Texte doux | 104,88,70 | 5,9 | 190,186,178 | 9,2 |
+| Bien | 62,104,58 | 5,6 | | |
+| Mal | 158,52,42 | 6,1 | | |
+| Alerte cuivre | 150,78,30 | 5,3 | | |
+| Commun | 98,98,98 | 5,2 | 190,186,178 | 9,2 |
+| Rare | 38,92,168 | 5,7 | 122,176,240 | 7,9 |
+| Épique | 122,60,172 | 5,9 | 198,150,240 | 7,6 |
+| Légendaire | encre sur or vivant | | 240,190,72 | 10,3 |
+| Filets (décor seulement, jamais du texte) | 201,162,75 | | 201,162,75 | |
+
+Ces valeurs vont dans `Theme.lua`, sous des noms d'usage. **Aucune page n'écrit une couleur en direct.** Une rareté se reconnaît aussi par la forme du cadre, pour les joueurs daltoniens.
+
+### 20.3 Deux familles de fenêtres [R97]
+- **Le livre d'ivoire** : tout ce que le joueur possède. Page claire, tranche dorée mate, onglets en ruban.
+- **La fenêtre d'or** : seulement quand la marque parle. Elle flotte, elle arrive d'elle-même, elle est rare. Si un joueur en voit plus de trois dans une soirée ordinaire, il y en a trop.
+
+### 20.4 Chaque interface s'ouvre par un geste [R97, P22]
+Le personnage fait le geste, **puis** l'interface prend exactement la place de l'objet.
+
+| Interface | Le geste | Page du code |
+|---|---|---|
+| **Menu** | la main se lève, la marque s'allume, les boutons s'ouvrent en rond [R98] | `MainMenu`, `MenuView` |
+| **Carte** | il sort un rouleau, le déroule ; le parchemin devient l'écran | `Minimap`, `MapRender` |
+| **Inventaire** | il pose son sac, défait la boucle, l'ouvre | `InventoryPage` |
+| **Journal** | il ouvre un carnet, cherche la page du doigt | `QuestJournalPage` |
+| **Personnage, marque** | il regarde sa paume ; les trois axes apparaissent | `CharacterPage`, `DestinyPage` |
+| **Classes** | un livre s'ouvre seul, les pages tournent | `ClassesPage` |
+| **Forge, atelier** | il pose les mains sur l'établi, l'outil s'allume | `ForgePage`, `WorkshopPage` |
+| **Marché, boutique** | le vendeur ouvre un registre ou soulève une toile | `MarketPage`, `ShopPage` |
+| **Contrats** | il décroche une feuille du tableau | à créer |
+| **Réglages** | rien : ouverture immédiate | `SettingsPage` |
+
+- **Version longue** : 0,9 seconde au plus. **Version courte** : 0,2 seconde, en combat, en mode mouvements réduits, et **automatiquement dès la troisième ouverture rapprochée**.
+- Le geste ne bloque jamais : l'interface répond dès la première touche. Un joueur attaqué range tout d'un coup.
+- Les autres joueurs voient le geste. Une place de ville pleine de gens qui lisent une carte, c'est ça, un monde vivant.
+
+### 20.5 À l'écran en jeu [R99]
+En exploration : rien, ou presque. La vie et l'énergie apparaissent quand elles changent. Les compétences n'apparaissent qu'en combat. Pas de quête affichée en permanence. Sur téléphone : cibles tactiles de 44 pixels au moins, menu en rond au pouce.
+
+### 20.6 Son et musique [R110]
+Un thème par région, tous construits sur **la même petite mélodie** : la chanson de Tilda, cinq notes. On la reconnaît sans le savoir ; elle est complète seulement à la fin, quand la cloche refondue sonne juste.
+
+| Région | Instruments | Le son qu'on n'oublie pas |
+|---|---|---|
+| Val d'Aube | vielle, flûte, cordes douces | la cloche fêlée |
+| Sylvestres | harpe, bois graves | les cloches à brume |
+| Côte | accordéon, cordes | la chaîne du port |
+| Fanges | voix sans paroles, bois soufflés | des gouttes, puis un prénom |
+| Steppes | cordes frottées, percussions de peau | le vent dans les rubans |
+| Désert | cithare, verre frotté | le sable qui chante |
+| Couronne | chœur lointain, cordes seules | la glace qui craque |
+| Jungle | percussions de bois, flûtes | la pluie sur les feuilles, à trois hauteurs |
+| Braise | cuivres, enclumes | la montagne qui respire |
+| Confins | la même mélodie, à l'envers | rien, longtemps |
+
+**Le silence est un instrument** : ouverture, Tilda, neige, mort de Haldren.
+
+### 20.7 Textes et langues [R109, R112]
+Français et anglais dès la sortie. Tous les textes passent par `Strings.lua` et `StringsEn.lua`. Les voix anglaises sont des salutations, sans sous-titres. Chaque personnage a **une façon de parler** en une ligne (Haldren : phrases de cinq mots ; Nell : jamais de point ; Morvane : toujours polie), tenue dans les deux langues. L'anglais est **réécrit**, pas traduit mot à mot.
+
+---
+
+## 21. Argent réel et règles Roblox
+
+### 21.1 Ce qui se vend [R114]
+
+| Produit | Règle |
+|---|---|
+| Tenues, teintures, auras, traces de pas | apparence seulement |
+| Décoration de l'étage de guilde | apparence seulement |
+| Passe de saison | la piste gratuite contient tout ce qui sert à jouer |
+| VIP | taxe de marché 12 → 6 % ; aucun avantage en combat |
+| **Livre de classe rare** (environ 1 999 Robux) | jamais épique ni légendaire ; **choisi, jamais tiré au hasard** ; lié au joueur, ni vendable ni volable ; le même livre s'obtient aussi en jouant [P21] |
+| *Plus tard* : l'Analyste | dit où et comment obtenir un objet ; **ne révèle jamais un secret ni une quête rare** |
+| *Plus tard* : montures plus rapides | vitesse plafonnée à celle de la meilleure monture obtenue en jeu |
+
+> **À savoir** : `docs/monetisation_ethique.md` disait « aucune classe à vendre ». La réponse 114 change cette règle. Pour rester juste, la classe vendue doit être *différente*, pas *plus forte*. Il faut le dire clairement aux joueurs.
+
+### 21.2 Ce qui ne se vend jamais
+Écus, matériaux, réparations, chances de réussite, protections contre la perte, quêtes rares, informations sur les secrets.
+**Raison** : les règles Roblox sur les objets aléatoires payants s'appliquent aussi quand de la chance est payée *indirectement*. Tant qu'aucun Robux ne touche la forge ni les tirages, on reste simple et honnête. Tout tirage affiche ses chances. Le code vérifie quand même `PolicyService` avant toute vente.
+
+### 21.3 Publier
+- Les règles de Roblox changent : **à relire sur la documentation officielle au moment de publier.**
+- D'après la documentation lue pour ce plan : il faut un compte créateur vérifié, un questionnaire de contenu rempli honnêtement (combats sans sang, thème du deuil), et une première période ouverte aux 16 ans et plus avant d'atteindre les plus jeunes. C'est aussi **le bon moment pour les premiers vrais tests**.
+- Avant cela, jusqu'à 10 amis d'âge proche peuvent essayer un jeu non publié [P25].
+
+### 21.4 Le jeu doit marcher sans discuter par écrit
+Une partie des joueurs n'a pas accès au chat. Donc : contrats à modèles, **roue de phrases traduites** (« Besoin d'un soigneur », « Je vends », « Suis-moi »), gestes, tableaux, échanges à deux validations. Rien d'essentiel ne passe par le texte libre. Tout nom choisi par un joueur est filtré par `TextService`.
