@@ -55,3 +55,21 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 22 | Que fait le joueur pendant l'ouverture ? | **Il joue, avec des moments filmés** : environ 4 minutes, on apprend les commandes sans s'en rendre compte |
 | 23 | Quand révéler le grand secret ? | **Un morceau par continent** : chaque continent donne une partie de la vérité, on ne comprend tout qu'au dernier |
 | 24 | Seul ou en groupe ? | **Seul, avec aide possible** : histoire personnelle, des amis peuvent aider dans les combats difficiles |
+
+## 7. La structure de l'histoire
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 25 | À quoi sert l'histoire dans la progression ? | **Chaque chapitre ouvre quelque chose** : un système ou un lieu (forge avancée, contrats de la Tour, aile interdite de la Bibliothèque...). L'histoire relie tout le jeu |
+| 26 | Que faire des 8 chapitres déjà écrits ? | **8 chapitres, réécrits** : une région par chapitre, tout tourne autour du Primat, des marques d'or et de personnages qu'on retrouve |
+| 27 | Personnages qui suivent le joueur | **Un maître forgeron** seulement : il apprend à forger et à vivre de ses mains, il cache quelque chose sur la marque (pas de rival, pas de créature, pas d'amie d'enfance) |
+| 28 | Les choix comptent-ils ? | **Oui, de vrais choix aux moments clés** : un choix important par chapitre, qui change des scènes, des PNJ, la réputation, et peut ouvrir ou fermer une quête secrète |
+
+## 8. Les trois voies, les trois bâtiments, les factions
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 29 | La marque appartient-elle à une voie (Forge, Pacte, Vie) ? | « En fonction de la classe » : chaque classe appartient à une voie, la marque prend la forme de la voie de la classe équipée |
+| 30 | Rôle des trois bâtiments géants | « Sans lien avec les voies mais la cathédrale devra être un lieu avancé (et là où il y aura le combat final de continent), la tour un espèce de QG de la guilde, tu pourras y avancer dans la quête principale mais aussi prendre des contrats de guilde pour farmer, acheter des objets, former une équipe, explorer... et la bibliothèque sera le lieu d'un petit épisode de l'histoire principale mais on peut abuser de sa taille pour y cacher plusieurs quêtes rares/secrètes et secondaires » |
+| 31 | Combien de factions ? | **3 grandes et 3 cachées** : Guilde des Enclumes, Lames d'Azur, Veilleurs d'Aube au grand jour ; Murmurants, Sans-Sceau, Passeurs dans l'ombre |
+| 32 | Comment s'engage-t-on ? | **Une au grand jour, une en secret** : double jeu, trahison, risque d'être démasqué |
