@@ -64,6 +64,11 @@ function MovementController.start()
 				limits[tag] = nil
 			end
 		end
+		-- Règle de la région (chaleur, froid, vent) : facteur posé par HazardService, absent = 1.
+		local hazard: any = Players.LocalPlayer:GetAttribute("HazardMoveSpeed")
+		if type(hazard) == "number" and hazard == hazard then
+			speed *= math.clamp(hazard, 0.3, 1.5)
+		end
 		humanoid.WalkSpeed = speed
 	end)
 end

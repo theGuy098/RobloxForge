@@ -1,10 +1,11 @@
 --!strict
 -- Butin d'équipement (logique pure) : niveau d'objet selon le niveau du joueur ou du boss, choix d'une
--- arme ou d'une pièce d'armure, contenu des coffres. La rareté d'un équipement est tirée par `rollRarity`
--- (la même fonction que la forge : mêmes probabilités qu'à l'artisanat).
+-- arme ou d'une pièce d'armure, contenu des coffres. La rareté d'un objet trouvé vient d'une table propre au
+-- butin (`Loot.rollRarity`), jamais de la forge du joueur.
 
 local Smithing = require("./Smithing")
 local ItemStats = require("./ItemStats")
+local AtelierData = require("../data/AtelierData")
 
 local Loot = {}
 
@@ -26,6 +27,35 @@ end
 
 local function pick<T>(list: { T }, rng: () -> number): T
 	return list[1 + math.floor(rng() * #list) % #list]
+end
+
+-- Rareté d'un objet trouvé sur un monstre (« monster »), un boss ou dans un coffre. Un seul tirage.
+function Loot.rollRarity(source: string, rng: () -> number): string
+	local weights = AtelierData.loot.rarity[source] or AtelierData.loot.rarity.monster
+	local value = rng()
+	local cumulative = 0
+	for _, rarity in ItemStats.rarityOrder do
+		cumulative += weights[rarity]
+		if value < cumulative then
+			return rarity
+		end
+	end
+	return "commun"
+end
+
+-- Équipement laissé parfois par un monstre ordinaire : jamais au-dessus du niveau du monstre ni du joueur.
+function Loot.monsterEquipment(
+	ctx: Context,
+	playerLevel: number,
+	monsterLevel: number,
+	rng: () -> number
+): Drop?
+	if rng() >= AtelierData.loot.monsterEquipChance then
+		return nil
+	end
+	return Loot.equipment(ctx, math.min(playerLevel, monsterLevel), function()
+		return Loot.rollRarity("monster", rng)
+	end, rng)
 end
 
 -- Un équipement : une arme ou une pièce d'armure, au niveau (par dizaines) de la fourchette du joueur.

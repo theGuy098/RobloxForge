@@ -1,0 +1,4022 @@
+{
+ "version": 1,
+ "genere_par": "simulations/carte/villes_routes.py",
+ "unite": "studs",
+ "repere": "x = est, z = sud, nord = -z, centre (0, 0)",
+ "largeur": 60000,
+ "rayon_moyen": 30000,
+ "echelle_du_plan_dessine": 0.5,
+ "vitesses": {
+  "marche": 16,
+  "course": 26,
+  "monture_moyenne": 35
+ },
+ "regions": [
+  {
+   "id": "val_d_aube",
+   "nom": "Val d'Aube",
+   "centre": [
+    0,
+    -500
+   ],
+   "niveaux": [
+    1,
+    20
+   ],
+   "etape": "Prologue",
+   "regle": "aucune : la seule région sans danger de climat"
+  },
+  {
+   "id": "marches_sylvestres",
+   "nom": "Marches Sylvestres",
+   "centre": [
+    -1000,
+    -9500
+   ],
+   "niveaux": [
+    15,
+    40
+   ],
+   "etape": "Chapitre 1",
+   "regle": "brume : on perd ses repères hors des sentiers balisés"
+  },
+  {
+   "id": "cote_des_brisants",
+   "nom": "Côte des Brisants",
+   "centre": [
+    -25000,
+    2000
+   ],
+   "niveaux": [
+    20,
+    50
+   ],
+   "etape": "Chapitre 2",
+   "regle": "marées : des passages s'ouvrent et se ferment"
+  },
+  {
+   "id": "steppes_d_ocre",
+   "nom": "Steppes d'Ocre",
+   "centre": [
+    -15000,
+    3000
+   ],
+   "niveaux": [
+    45,
+    80
+   ],
+   "etape": "Chapitre 4",
+   "regle": "vent : il porte, il freine, il donne la direction des bêtes"
+  },
+  {
+   "id": "mer_de_sable",
+   "nom": "Mer de Sable",
+   "centre": [
+    -500,
+    21000
+   ],
+   "niveaux": [
+    70,
+    105
+   ],
+   "etape": "Chapitre 5",
+   "regle": "chaleur le jour, tempêtes de sable, froid la nuit"
+  },
+  {
+   "id": "basses_fanges",
+   "nom": "Basses-Fanges",
+   "centre": [
+    15000,
+    16500
+   ],
+   "niveaux": [
+    35,
+    65
+   ],
+   "etape": "Chapitre 3",
+   "regle": "vase et vapeurs : le sol ralentit, l'air empoisonne la nuit"
+  },
+  {
+   "id": "terres_de_braise",
+   "nom": "Terres de Braise",
+   "centre": [
+    11000,
+    5500
+   ],
+   "niveaux": [
+    120,
+    165
+   ],
+   "etape": "Chapitre 7",
+   "regle": "air brûlant et coulées : le chemin change après chaque éruption"
+  },
+  {
+   "id": "couronne_blanche",
+   "nom": "Couronne Blanche",
+   "centre": [
+    1000,
+    -23000
+   ],
+   "niveaux": [
+    90,
+    135
+   ],
+   "etape": "Chapitre 6",
+   "regle": "froid : il faut se réchauffer, manger, s'équiper"
+  },
+  {
+   "id": "verte_demesure",
+   "nom": "Verte Démesure",
+   "centre": [
+    20500,
+    -6000
+   ],
+   "niveaux": [
+    100,
+    140
+   ],
+   "etape": "Chapitre 7",
+   "regle": "hauteur : lianes, ponts et pluies qui changent les chemins"
+  },
+  {
+   "id": "confins_brises",
+   "nom": "Confins Brisés",
+   "centre": [
+    -18500,
+    -16500
+   ],
+   "niveaux": [
+    160,
+    200
+   ],
+   "etape": "Chapitre 8",
+   "regle": "fractures : la gravité et le temps se dérèglent par endroits"
+  }
+ ],
+ "villes": [
+  {
+   "id": "aureval",
+   "nom": "Auréval",
+   "type": "capitale",
+   "x": -1000,
+   "z": -1000,
+   "rayon": 4000,
+   "region": "val_d_aube",
+   "niveaux": [
+    1,
+    200
+   ],
+   "altitude": 117,
+   "pente_mediane": 0.23,
+   "part_eau": 0.01
+  },
+  {
+   "id": "val_daube",
+   "nom": "Val d'Aube",
+   "type": "grand_village",
+   "x": -250,
+   "z": 7150,
+   "rayon": 900,
+   "region": "val_d_aube",
+   "niveaux": [
+    1,
+    10
+   ],
+   "altitude": 71,
+   "pente_mediane": 0.25,
+   "part_eau": 0.0
+  },
+  {
+   "id": "brechemoulin",
+   "nom": "Brèchemoulin",
+   "type": "village",
+   "x": -2950,
+   "z": 5050,
+   "rayon": 600,
+   "region": "val_d_aube",
+   "niveaux": [
+    8,
+    20
+   ],
+   "altitude": 73,
+   "pente_mediane": 0.15,
+   "part_eau": 0.07
+  },
+  {
+   "id": "hautepine",
+   "nom": "Hautépine",
+   "type": "ville",
+   "x": -1000,
+   "z": -10750,
+   "rayon": 1700,
+   "region": "marches_sylvestres",
+   "niveaux": [
+    15,
+    40
+   ],
+   "altitude": 41,
+   "pente_mediane": 0.16,
+   "part_eau": 0.02
+  },
+  {
+   "id": "port_de_mareval",
+   "nom": "Port-de-Mareval",
+   "type": "ville",
+   "x": -27450,
+   "z": 1000,
+   "rayon": 1700,
+   "region": "cote_des_brisants",
+   "niveaux": [
+    20,
+    50
+   ],
+   "altitude": 56,
+   "pente_mediane": 0.25,
+   "part_eau": 0.11
+  },
+  {
+   "id": "anse_aux_mouettes",
+   "nom": "Anse-aux-Mouettes",
+   "type": "village",
+   "x": -25300,
+   "z": 11950,
+   "rayon": 600,
+   "region": "cote_des_brisants",
+   "niveaux": [
+    25,
+    45
+   ],
+   "altitude": 3,
+   "pente_mediane": 0.04,
+   "part_eau": 0.15
+  },
+  {
+   "id": "croquevase",
+   "nom": "Croquevase",
+   "type": "ville",
+   "x": 17250,
+   "z": 16600,
+   "rayon": 1700,
+   "region": "basses_fanges",
+   "niveaux": [
+    35,
+    65
+   ],
+   "altitude": 27,
+   "pente_mediane": 0.15,
+   "part_eau": 0.03
+  },
+  {
+   "id": "selvent",
+   "nom": "Selvent",
+   "type": "ville",
+   "x": -15000,
+   "z": 11750,
+   "rayon": 1500,
+   "region": "steppes_d_ocre",
+   "niveaux": [
+    45,
+    80
+   ],
+   "altitude": 29,
+   "pente_mediane": 0.14,
+   "part_eau": 0.07
+  },
+  {
+   "id": "cantelame",
+   "nom": "Cantelame",
+   "type": "ville",
+   "x": -1500,
+   "z": 20300,
+   "rayon": 1700,
+   "region": "mer_de_sable",
+   "niveaux": [
+    70,
+    105
+   ],
+   "altitude": 34,
+   "pente_mediane": 0.15,
+   "part_eau": 0.08
+  },
+  {
+   "id": "vigile_sur_neige",
+   "nom": "Vigile-sur-Neige",
+   "type": "ville",
+   "x": 5850,
+   "z": -21900,
+   "rayon": 1600,
+   "region": "couronne_blanche",
+   "niveaux": [
+    90,
+    135
+   ],
+   "altitude": 99,
+   "pente_mediane": 0.25,
+   "part_eau": 0.08
+  },
+  {
+   "id": "feuillancre",
+   "nom": "Feuillancre",
+   "type": "ville",
+   "x": 24700,
+   "z": -8250,
+   "rayon": 1600,
+   "region": "verte_demesure",
+   "niveaux": [
+    100,
+    140
+   ],
+   "altitude": 12,
+   "pente_mediane": 0.13,
+   "part_eau": 0.0
+  },
+  {
+   "id": "cruxmont",
+   "nom": "Cruxmont",
+   "type": "ville",
+   "x": 16700,
+   "z": -4850,
+   "rayon": 1400,
+   "region": "verte_demesure",
+   "niveaux": [
+    110,
+    150
+   ],
+   "altitude": 404,
+   "pente_mediane": 0.46,
+   "part_eau": 0.01
+  },
+  {
+   "id": "brasillon",
+   "nom": "Brasillon",
+   "type": "ville",
+   "x": 13700,
+   "z": 8350,
+   "rayon": 1300,
+   "region": "terres_de_braise",
+   "niveaux": [
+    120,
+    165
+   ],
+   "altitude": 618,
+   "pente_mediane": 0.42,
+   "part_eau": 0.04
+  },
+  {
+   "id": "dernier_feu",
+   "nom": "Dernier-Feu",
+   "type": "camp",
+   "x": -9650,
+   "z": -9150,
+   "rayon": 500,
+   "region": "confins_brises",
+   "niveaux": [
+    160,
+    200
+   ],
+   "altitude": 83,
+   "pente_mediane": 0.11,
+   "part_eau": 0.0
+  }
+ ],
+ "batiments_geants": [
+  {
+   "id": "tour_guilde",
+   "nom": "Tour de la Guilde des Lames d'Azur",
+   "x": -3800,
+   "z": -5400,
+   "emprise": [
+    1120,
+    1500
+   ],
+   "note": "ile du Lac Miroir, a 1 100 studs du quai ; facade tournee vers Aureval (rotation d'environ 30 degres)"
+  },
+  {
+   "id": "bibliotheque",
+   "nom": "Grande Bibliotheque d'Aureval",
+   "x": 700,
+   "z": -2600,
+   "emprise": [
+    2520,
+    2680
+   ],
+   "note": "quartier des Savoirs, au nord-est d'Aureval ; facade au sud"
+  },
+  {
+   "id": "cathedrale",
+   "nom": "Cathedrale de la Braise Premiere",
+   "x": 9500,
+   "z": -16500,
+   "emprise": [
+    2240,
+    2370
+   ],
+   "note": "terrasse taillee dans le massif, au-dessus de la mer de nuages ; facade au sud"
+  }
+ ],
+ "reperes": [
+  {
+   "id": "colosse_tombe",
+   "nom": "Le Colosse tombé",
+   "x": -100,
+   "z": 7450,
+   "region": "val_d_aube"
+  },
+  {
+   "id": "cime_des_herons",
+   "nom": "Cime des Hérons",
+   "x": -3000,
+   "z": -12000,
+   "region": "marches_sylvestres"
+  },
+  {
+   "id": "phare_des_brisants",
+   "nom": "Phare des Brisants",
+   "x": -27000,
+   "z": 3500,
+   "region": "cote_des_brisants"
+  },
+  {
+   "id": "souche_noyee",
+   "nom": "Souche Noyée",
+   "x": 17250,
+   "z": 16600,
+   "region": "basses_fanges"
+  },
+  {
+   "id": "kourgane",
+   "nom": "Kourgane du Premier Khan",
+   "x": -14500,
+   "z": 2000,
+   "region": "steppes_d_ocre"
+  },
+  {
+   "id": "sphinge",
+   "nom": "Sphinge Ensablée",
+   "x": 3000,
+   "z": 22500,
+   "region": "mer_de_sable"
+  },
+  {
+   "id": "pic_sans_nom",
+   "nom": "Pic Sans-Nom",
+   "x": 1000,
+   "z": -22750,
+   "region": "couronne_blanche"
+  },
+  {
+   "id": "temple_colosse",
+   "nom": "Temple-Colosse",
+   "x": 22500,
+   "z": -6000,
+   "region": "verte_demesure"
+  },
+  {
+   "id": "mont_ardent",
+   "nom": "Mont Ardent",
+   "x": 11000,
+   "z": 5250,
+   "region": "terres_de_braise"
+  },
+  {
+   "id": "enclume_fendue",
+   "nom": "Enclume Fendue",
+   "x": -20500,
+   "z": -20000,
+   "region": "confins_brises"
+  }
+ ],
+ "donjons": [
+  {
+   "id": "cave_qui_respire",
+   "nom": "La Cave qui respire",
+   "x": -3150,
+   "z": 5300,
+   "region": "val_d_aube",
+   "chapitre": 0
+  },
+  {
+   "id": "souterrains_de_la_sylve",
+   "nom": "Souterrains de la Sylve",
+   "x": -3900,
+   "z": -12900,
+   "region": "marches_sylvestres",
+   "chapitre": 1
+  },
+  {
+   "id": "galeries_du_phare",
+   "nom": "Galeries du Phare",
+   "x": -27000,
+   "z": 3500,
+   "region": "cote_des_brisants",
+   "chapitre": 2
+  },
+  {
+   "id": "marais_des_noyes",
+   "nom": "Marais des Noyés",
+   "x": 20400,
+   "z": 19400,
+   "region": "basses_fanges",
+   "chapitre": 3
+  },
+  {
+   "id": "kourgane_khan",
+   "nom": "Kourgane du Premier Khan",
+   "x": -14500,
+   "z": 2000,
+   "region": "steppes_d_ocre",
+   "chapitre": 4
+  },
+  {
+   "id": "archives_ensablees",
+   "nom": "Archives Ensablées",
+   "x": 3000,
+   "z": 22500,
+   "region": "mer_de_sable",
+   "chapitre": 5
+  },
+  {
+   "id": "col_gele",
+   "nom": "Col Gelé",
+   "x": 600,
+   "z": -17200,
+   "region": "couronne_blanche",
+   "chapitre": 6
+  },
+  {
+   "id": "temple_colosse",
+   "nom": "Temple-Colosse",
+   "x": 22500,
+   "z": -6000,
+   "region": "verte_demesure",
+   "chapitre": 7
+  },
+  {
+   "id": "faille_ardente",
+   "nom": "Faille d'Ardent",
+   "x": 11000,
+   "z": 5250,
+   "region": "terres_de_braise",
+   "chapitre": 7
+  },
+  {
+   "id": "enclume_fendue",
+   "nom": "Enclume Fendue",
+   "x": -20500,
+   "z": -20000,
+   "region": "confins_brises",
+   "chapitre": 8
+  },
+  {
+   "id": "cathedrale",
+   "nom": "Cathédrale de la Braise Première",
+   "x": 9500,
+   "z": -16500,
+   "region": "couronne_blanche",
+   "chapitre": 8
+  }
+ ],
+ "cols": [
+  {
+   "id": "col_du_midi",
+   "nom": "Col du Midi",
+   "x": -4500,
+   "z": 11500,
+   "etat": "existant"
+  },
+  {
+   "id": "pas_des_roseaux",
+   "nom": "Pas des Roseaux",
+   "x": 900,
+   "z": 11300,
+   "etat": "a_creer"
+  },
+  {
+   "id": "col_de_l_est",
+   "nom": "Col de l'Est",
+   "x": 7000,
+   "z": 11500,
+   "etat": "existant"
+  },
+  {
+   "id": "col_gele",
+   "nom": "Col Gelé",
+   "x": 600,
+   "z": -17200,
+   "etat": "a_abaisser"
+  },
+  {
+   "id": "col_du_couchant",
+   "nom": "Col du Couchant",
+   "x": -20650,
+   "z": -7000,
+   "etat": "existant"
+  },
+  {
+   "id": "col_du_sel",
+   "nom": "Col du Sel",
+   "x": -20500,
+   "z": 7000,
+   "etat": "existant"
+  },
+  {
+   "id": "col_du_primat",
+   "nom": "Col du Primat",
+   "x": 6000,
+   "z": -16750,
+   "etat": "existant"
+  },
+  {
+   "id": "col_du_fer",
+   "nom": "Col du Fer",
+   "x": 17250,
+   "z": -4000,
+   "etat": "existant"
+  }
+ ],
+ "lacs": [
+  {
+   "id": "lac_miroir",
+   "nom": "Lac Miroir",
+   "x": -4500,
+   "z": -6500,
+   "rayon": 2400,
+   "note": "agrandi (1 300 dans le plan reduit)"
+  },
+  {
+   "id": "oasis_centrale",
+   "nom": "Grande Oasis",
+   "x": -3500,
+   "z": 20750,
+   "rayon": 900
+  },
+  {
+   "id": "lac_des_salines",
+   "nom": "Lac des Salines",
+   "x": -14750,
+   "z": 14500,
+   "rayon": 1600
+  },
+  {
+   "id": "lac_de_cime",
+   "nom": "Lac de Cime",
+   "x": 4000,
+   "z": -21250,
+   "rayon": 900
+  },
+  {
+   "id": "lac_des_fanges",
+   "nom": "Lac des Fanges",
+   "x": 15000,
+   "z": 10250,
+   "rayon": 1100
+  }
+ ],
+ "routes": [
+  {
+   "id": "route_du_festival",
+   "nom": "Route du Festival",
+   "de": "val_daube",
+   "vers": "brechemoulin",
+   "chapitre": 0,
+   "longueur": 4130,
+   "minutes": {
+    "marche": 4.3,
+    "course": 2.6,
+    "monture": 2.0
+   },
+   "milieu": [
+    -1710,
+    6550
+   ],
+   "passages_de_region": [],
+   "points": [
+    [
+     -230,
+     7130
+    ],
+    [
+     -160,
+     6940
+    ],
+    [
+     -550,
+     6550
+    ],
+    [
+     -2100,
+     6420
+    ],
+    [
+     -2480,
+     5520
+    ],
+    [
+     -2940,
+     5060
+    ]
+   ]
+  },
+  {
+   "id": "route_de_la_farine",
+   "nom": "Route de la Farine",
+   "de": "brechemoulin",
+   "vers": "aureval",
+   "chapitre": 0,
+   "longueur": 7120,
+   "minutes": {
+    "marche": 7.4,
+    "course": 4.6,
+    "monture": 3.4
+   },
+   "milieu": [
+    -1840,
+    2030
+   ],
+   "passages_de_region": [],
+   "points": [
+    [
+     -2940,
+     5060
+    ],
+    [
+     -2940,
+     4680
+    ],
+    [
+     -2100,
+     3650
+    ],
+    [
+     -2030,
+     2350
+    ],
+    [
+     -1450,
+     1260
+    ],
+    [
+     -1580,
+     -30
+    ],
+    [
+     -1000,
+     -1000
+    ]
+   ]
+  },
+  {
+   "id": "route_de_la_sylve",
+   "nom": "Route de la Sylve",
+   "de": "aureval",
+   "vers": "hautepine",
+   "chapitre": 1,
+   "longueur": 11950,
+   "minutes": {
+    "marche": 12.5,
+    "course": 7.7,
+    "monture": 5.7
+   },
+   "milieu": [
+    -290,
+    -5770
+   ],
+   "passages_de_region": [
+    {
+     "x": -1129,
+     "z": -2935,
+     "de": "val_d_aube",
+     "vers": "marches_sylvestres"
+    }
+   ],
+   "points": [
+    [
+     -1000,
+     -1000
+    ],
+    [
+     -1450,
+     -1060
+    ],
+    [
+     -1770,
+     -1580
+    ],
+    [
+     -1580,
+     -2290
+    ],
+    [
+     -1130,
+     -2740
+    ],
+    [
+     -940,
+     -4030
+    ],
+    [
+     -350,
+     -4680
+    ],
+    [
+     -160,
+     -6420
+    ],
+    [
+     -350,
+     -7390
+    ],
+    [
+     -1580,
+     -8480
+    ],
+    [
+     -1650,
+     -9650
+    ],
+    [
+     -1000,
+     -10740
+    ]
+   ]
+  },
+  {
+   "id": "route_de_l_ouest",
+   "nom": "Route de l'Ouest",
+   "de": "aureval",
+   "vers": "port_de_mareval",
+   "chapitre": 2,
+   "longueur": 35740,
+   "minutes": {
+    "marche": 37.2,
+    "course": 22.9,
+    "monture": 17.0
+   },
+   "milieu": [
+    -15900,
+    -3320
+   ],
+   "passages_de_region": [
+    {
+     "x": -7774,
+     "z": -1774,
+     "de": "val_d_aube",
+     "vers": "steppes_d_ocre"
+    },
+    {
+     "x": -17710,
+     "z": -4355,
+     "de": "steppes_d_ocre",
+     "vers": "cote_des_brisants"
+    }
+   ],
+   "points": [
+    [
+     -1000,
+     -1000
+    ],
+    [
+     -2030,
+     -1060
+    ],
+    [
+     -2680,
+     -30
+    ],
+    [
+     -3260,
+     -30
+    ],
+    [
+     -4290,
+     -680
+    ],
+    [
+     -5770,
+     -550
+    ],
+    [
+     -7000,
+     -1770
+    ],
+    [
+     -8610,
+     -1840
+    ],
+    [
+     -9060,
+     -2230
+    ],
+    [
+     -9580,
+     -2230
+    ],
+    [
+     -10290,
+     -2870
+    ],
+    [
+     -11060,
+     -2870
+    ],
+    [
+     -11390,
+     -3190
+    ],
+    [
+     -13520,
+     -3190
+    ],
+    [
+     -13770,
+     -3450
+    ],
+    [
+     -17060,
+     -3390
+    ],
+    [
+     -18100,
+     -4940
+    ],
+    [
+     -18030,
+     -5390
+    ],
+    [
+     -18350,
+     -5840
+    ],
+    [
+     -20290,
+     -6610
+    ],
+    [
+     -21320,
+     -6290
+    ],
+    [
+     -22480,
+     -5130
+    ],
+    [
+     -23000,
+     -4230
+    ],
+    [
+     -23000,
+     -3580
+    ],
+    [
+     -24420,
+     -2740
+    ],
+    [
+     -24810,
+     -1320
+    ],
+    [
+     -25190,
+     -940
+    ],
+    [
+     -26230,
+     -610
+    ],
+    [
+     -27060,
+     230
+    ],
+    [
+     -27450,
+     1000
+    ]
+   ]
+  },
+  {
+   "id": "corniche_des_brisants",
+   "nom": "Corniche des Brisants",
+   "de": "port_de_mareval",
+   "vers": "anse_aux_mouettes",
+   "chapitre": 2,
+   "longueur": 13170,
+   "minutes": {
+    "marche": 13.7,
+    "course": 8.4,
+    "monture": 6.3
+   },
+   "milieu": [
+    -26610,
+    6160
+   ],
+   "passages_de_region": [],
+   "points": [
+    [
+     -27450,
+     1000
+    ],
+    [
+     -27710,
+     940
+    ],
+    [
+     -28160,
+     1390
+    ],
+    [
+     -28230,
+     2100
+    ],
+    [
+     -27060,
+     2870
+    ],
+    [
+     -27320,
+     4420
+    ],
+    [
+     -26740,
+     6030
+    ],
+    [
+     -25770,
+     7580
+    ],
+    [
+     -25770,
+     10550
+    ],
+    [
+     -25320,
+     11970
+    ]
+   ]
+  },
+  {
+   "id": "route_des_roseaux",
+   "nom": "Route des Roseaux",
+   "de": "val_daube",
+   "vers": "croquevase",
+   "chapitre": 3,
+   "longueur": 26320,
+   "minutes": {
+    "marche": 27.4,
+    "course": 16.9,
+    "monture": 12.5
+   },
+   "milieu": [
+    6290,
+    16940
+   ],
+   "passages_de_region": [
+    {
+     "x": 806,
+     "z": 10548,
+     "de": "val_d_aube",
+     "vers": "basses_fanges"
+    }
+   ],
+   "points": [
+    [
+     -230,
+     7130
+    ],
+    [
+     680,
+     8030
+    ],
+    [
+     810,
+     8870
+    ],
+    [
+     420,
+     10160
+    ],
+    [
+     1580,
+     11390
+    ],
+    [
+     1710,
+     12160
+    ],
+    [
+     2480,
+     12870
+    ],
+    [
+     2610,
+     13260
+    ],
+    [
+     3580,
+     13450
+    ],
+    [
+     5130,
+     14810
+    ],
+    [
+     6230,
+     16480
+    ],
+    [
+     6230,
+     16870
+    ],
+    [
+     7260,
+     17840
+    ],
+    [
+     7770,
+     17840
+    ],
+    [
+     8350,
+     18420
+    ],
+    [
+     9710,
+     18550
+    ],
+    [
+     10230,
+     18230
+    ],
+    [
+     10680,
+     18230
+    ],
+    [
+     11060,
+     17840
+    ],
+    [
+     11840,
+     17840
+    ],
+    [
+     12940,
+     17000
+    ],
+    [
+     14870,
+     17450
+    ],
+    [
+     16100,
+     17390
+    ],
+    [
+     17260,
+     16610
+    ]
+   ]
+  },
+  {
+   "id": "route_des_caravanes",
+   "nom": "Route des Caravanes",
+   "de": "aureval",
+   "vers": "selvent",
+   "chapitre": 4,
+   "longueur": 22970,
+   "minutes": {
+    "marche": 23.9,
+    "course": 14.7,
+    "monture": 10.9
+   },
+   "milieu": [
+    -8160,
+    7520
+   ],
+   "passages_de_region": [
+    {
+     "x": -7516,
+     "z": 6871,
+     "de": "val_d_aube",
+     "vers": "steppes_d_ocre"
+    }
+   ],
+   "points": [
+    [
+     -1000,
+     -1000
+    ],
+    [
+     -1580,
+     -30
+    ],
+    [
+     -1450,
+     680
+    ],
+    [
+     -3190,
+     2350
+    ],
+    [
+     -4810,
+     3450
+    ],
+    [
+     -6290,
+     5130
+    ],
+    [
+     -6680,
+     5970
+    ],
+    [
+     -8550,
+     8030
+    ],
+    [
+     -9770,
+     7320
+    ],
+    [
+     -11130,
+     7130
+    ],
+    [
+     -12030,
+     7260
+    ],
+    [
+     -12680,
+     7840
+    ],
+    [
+     -13320,
+     7840
+    ],
+    [
+     -13580,
+     8420
+    ],
+    [
+     -14550,
+     9390
+    ],
+    [
+     -14550,
+     10030
+    ],
+    [
+     -15130,
+     10740
+    ],
+    [
+     -15000,
+     11770
+    ]
+   ]
+  },
+  {
+   "id": "route_du_sel",
+   "nom": "Route du Sel",
+   "de": "selvent",
+   "vers": "anse_aux_mouettes",
+   "chapitre": 4,
+   "longueur": 16470,
+   "minutes": {
+    "marche": 17.2,
+    "course": 10.6,
+    "monture": 7.8
+   },
+   "milieu": [
+    -19710,
+    6610
+   ],
+   "passages_de_region": [
+    {
+     "x": -18613,
+     "z": 8226,
+     "de": "steppes_d_ocre",
+     "vers": "cote_des_brisants"
+    }
+   ],
+   "points": [
+    [
+     -15000,
+     11770
+    ],
+    [
+     -15260,
+     11390
+    ],
+    [
+     -16100,
+     11320
+    ],
+    [
+     -17000,
+     10610
+    ],
+    [
+     -17320,
+     9130
+    ],
+    [
+     -18420,
+     8420
+    ],
+    [
+     -18810,
+     8030
+    ],
+    [
+     -19260,
+     6940
+    ],
+    [
+     -19580,
+     6610
+    ],
+    [
+     -19900,
+     6610
+    ],
+    [
+     -20810,
+     7190
+    ],
+    [
+     -21390,
+     8030
+    ],
+    [
+     -22350,
+     8550
+    ],
+    [
+     -23130,
+     9900
+    ],
+    [
+     -24680,
+     11580
+    ],
+    [
+     -25320,
+     11970
+    ]
+   ]
+  },
+  {
+   "id": "route_du_midi",
+   "nom": "Route du Midi",
+   "de": "brechemoulin",
+   "vers": "cantelame",
+   "chapitre": 5,
+   "longueur": 18890,
+   "minutes": {
+    "marche": 19.7,
+    "course": 12.1,
+    "monture": 9.0
+   },
+   "milieu": [
+    -4420,
+    13060
+   ],
+   "passages_de_region": [
+    {
+     "x": -4806,
+     "z": 11129,
+     "de": "val_d_aube",
+     "vers": "mer_de_sable"
+    }
+   ],
+   "points": [
+    [
+     -2940,
+     5060
+    ],
+    [
+     -3320,
+     5320
+    ],
+    [
+     -3390,
+     6480
+    ],
+    [
+     -4290,
+     7260
+    ],
+    [
+     -4480,
+     7770
+    ],
+    [
+     -4350,
+     9650
+    ],
+    [
+     -4810,
+     10740
+    ],
+    [
+     -4870,
+     11650
+    ],
+    [
+     -4420,
+     12870
+    ],
+    [
+     -4610,
+     13970
+    ],
+    [
+     -4100,
+     15390
+    ],
+    [
+     -4100,
+     17260
+    ],
+    [
+     -3710,
+     18870
+    ],
+    [
+     -3520,
+     19320
+    ],
+    [
+     -2480,
+     20230
+    ],
+    [
+     -1770,
+     20100
+    ],
+    [
+     -1520,
+     20290
+    ]
+   ]
+  },
+  {
+   "id": "piste_du_sel_brule",
+   "nom": "Piste du Sel brûlé",
+   "de": "selvent",
+   "vers": "cantelame",
+   "chapitre": 5,
+   "longueur": 17990,
+   "minutes": {
+    "marche": 18.7,
+    "course": 11.5,
+    "monture": 8.6
+   },
+   "milieu": [
+    -8030,
+    16350
+   ],
+   "passages_de_region": [
+    {
+     "x": -11194,
+     "z": 14806,
+     "de": "steppes_d_ocre",
+     "vers": "mer_de_sable"
+    }
+   ],
+   "points": [
+    [
+     -15000,
+     11770
+    ],
+    [
+     -13060,
+     13840
+    ],
+    [
+     -11710,
+     14420
+    ],
+    [
+     -9650,
+     15970
+    ],
+    [
+     -8350,
+     16030
+    ],
+    [
+     -7000,
+     17320
+    ],
+    [
+     -5840,
+     17260
+    ],
+    [
+     -4610,
+     18030
+    ],
+    [
+     -4160,
+     18030
+    ],
+    [
+     -3770,
+     18420
+    ],
+    [
+     -3320,
+     19520
+    ],
+    [
+     -2480,
+     20230
+    ],
+    [
+     -1770,
+     20100
+    ],
+    [
+     -1520,
+     20290
+    ]
+   ]
+  },
+  {
+   "id": "piste_du_mirage",
+   "nom": "Piste du Mirage",
+   "de": "cantelame",
+   "vers": "croquevase",
+   "chapitre": 5,
+   "longueur": 25700,
+   "minutes": {
+    "marche": 26.8,
+    "course": 16.5,
+    "monture": 12.2
+   },
+   "milieu": [
+    9970,
+    18810
+   ],
+   "passages_de_region": [
+    {
+     "x": 7065,
+     "z": 18097,
+     "de": "mer_de_sable",
+     "vers": "basses_fanges"
+    }
+   ],
+   "points": [
+    [
+     -1520,
+     20290
+    ],
+    [
+     -480,
+     19320
+    ],
+    [
+     1130,
+     19060
+    ],
+    [
+     1580,
+     18680
+    ],
+    [
+     2610,
+     18610
+    ],
+    [
+     3000,
+     18230
+    ],
+    [
+     7000,
+     18160
+    ],
+    [
+     7900,
+     17970
+    ],
+    [
+     8290,
+     18420
+    ],
+    [
+     8940,
+     18480
+    ],
+    [
+     9190,
+     18740
+    ],
+    [
+     11320,
+     18870
+    ],
+    [
+     13580,
+     19650
+    ],
+    [
+     15060,
+     19710
+    ],
+    [
+     15840,
+     20030
+    ],
+    [
+     16550,
+     20740
+    ],
+    [
+     17260,
+     20870
+    ],
+    [
+     17450,
+     20680
+    ],
+    [
+     17450,
+     16810
+    ],
+    [
+     17260,
+     16610
+    ]
+   ]
+  },
+  {
+   "id": "route_du_gel",
+   "nom": "Route du Gel",
+   "de": "hautepine",
+   "vers": "vigile_sur_neige",
+   "chapitre": 6,
+   "longueur": 18870,
+   "minutes": {
+    "marche": 19.7,
+    "course": 12.1,
+    "monture": 9.0
+   },
+   "milieu": [
+    160,
+    -18550
+   ],
+   "passages_de_region": [
+    {
+     "x": 419,
+     "z": -16097,
+     "de": "marches_sylvestres",
+     "vers": "couronne_blanche"
+    }
+   ],
+   "points": [
+    [
+     -1000,
+     -10740
+    ],
+    [
+     -940,
+     -12810
+    ],
+    [
+     -100,
+     -13580
+    ],
+    [
+     680,
+     -14940
+    ],
+    [
+     420,
+     -16230
+    ],
+    [
+     870,
+     -17650
+    ],
+    [
+     160,
+     -18100
+    ],
+    [
+     160,
+     -18740
+    ],
+    [
+     -100,
+     -19000
+    ],
+    [
+     -100,
+     -20100
+    ],
+    [
+     680,
+     -20870
+    ],
+    [
+     1900,
+     -21190
+    ],
+    [
+     3580,
+     -22160
+    ],
+    [
+     4420,
+     -22100
+    ],
+    [
+     5320,
+     -21260
+    ],
+    [
+     5710,
+     -21260
+    ],
+    [
+     5970,
+     -21520
+    ],
+    [
+     5840,
+     -21900
+    ]
+   ]
+  },
+  {
+   "id": "montee_des_pelerins",
+   "nom": "Montée des Pèlerins",
+   "de": "vigile_sur_neige",
+   "vers": "cathedrale",
+   "chapitre": 6,
+   "longueur": 10940,
+   "minutes": {
+    "marche": 11.4,
+    "course": 7.0,
+    "monture": 5.2
+   },
+   "milieu": [
+    10160,
+    -20100
+   ],
+   "passages_de_region": [],
+   "points": [
+    [
+     5840,
+     -21900
+    ],
+    [
+     6030,
+     -21390
+    ],
+    [
+     7130,
+     -20290
+    ],
+    [
+     9260,
+     -20740
+    ],
+    [
+     11000,
+     -19390
+    ],
+    [
+     11060,
+     -17060
+    ],
+    [
+     10160,
+     -16480
+    ],
+    [
+     9520,
+     -16480
+    ]
+   ]
+  },
+  {
+   "id": "route_de_l_est",
+   "nom": "Route de l'Est",
+   "de": "aureval",
+   "vers": "cruxmont",
+   "chapitre": 7,
+   "longueur": 23520,
+   "minutes": {
+    "marche": 24.5,
+    "course": 15.1,
+    "monture": 11.2
+   },
+   "milieu": [
+    8230,
+    -6550
+   ],
+   "passages_de_region": [
+    {
+     "x": 6290,
+     "z": -4419,
+     "de": "val_d_aube",
+     "vers": "verte_demesure"
+    }
+   ],
+   "points": [
+    [
+     -1000,
+     -1000
+    ],
+    [
+     -290,
+     -1000
+    ],
+    [
+     290,
+     -1520
+    ],
+    [
+     1130,
+     -1520
+    ],
+    [
+     1650,
+     -1060
+    ],
+    [
+     2160,
+     -940
+    ],
+    [
+     2740,
+     -1000
+    ],
+    [
+     3450,
+     -1710
+    ],
+    [
+     3970,
+     -1770
+    ],
+    [
+     6160,
+     -4030
+    ],
+    [
+     6480,
+     -4940
+    ],
+    [
+     7900,
+     -6350
+    ],
+    [
+     8350,
+     -6680
+    ],
+    [
+     9260,
+     -6680
+    ],
+    [
+     9770,
+     -7060
+    ],
+    [
+     10550,
+     -7060
+    ],
+    [
+     10940,
+     -6810
+    ],
+    [
+     12740,
+     -6940
+    ],
+    [
+     14290,
+     -6160
+    ],
+    [
+     15320,
+     -5970
+    ],
+    [
+     16550,
+     -6420
+    ],
+    [
+     16940,
+     -6030
+    ],
+    [
+     16680,
+     -4870
+    ]
+   ]
+  },
+  {
+   "id": "route_des_racines",
+   "nom": "Route des Racines",
+   "de": "cruxmont",
+   "vers": "feuillancre",
+   "chapitre": 7,
+   "longueur": 18280,
+   "minutes": {
+    "marche": 19.0,
+    "course": 11.7,
+    "monture": 8.7
+   },
+   "milieu": [
+    24610,
+    -2870
+   ],
+   "passages_de_region": [],
+   "points": [
+    [
+     16680,
+     -4870
+    ],
+    [
+     18480,
+     -5130
+    ],
+    [
+     19770,
+     -4290
+    ],
+    [
+     21320,
+     -4230
+    ],
+    [
+     22350,
+     -3320
+    ],
+    [
+     23390,
+     -2940
+    ],
+    [
+     24740,
+     -2870
+    ],
+    [
+     25190,
+     -2610
+    ],
+    [
+     26870,
+     -2740
+    ],
+    [
+     27320,
+     -4160
+    ],
+    [
+     27260,
+     -4870
+    ],
+    [
+     26230,
+     -5710
+    ],
+    [
+     26230,
+     -6350
+    ],
+    [
+     25000,
+     -7580
+    ],
+    [
+     24680,
+     -8230
+    ]
+   ]
+  },
+  {
+   "id": "route_du_fer",
+   "nom": "Route du Fer",
+   "de": "brasillon",
+   "vers": "cruxmont",
+   "chapitre": 7,
+   "longueur": 25100,
+   "minutes": {
+    "marche": 26.1,
+    "course": 16.1,
+    "monture": 12.0
+   },
+   "milieu": [
+    20550,
+    1000
+   ],
+   "passages_de_region": [
+    {
+     "x": 15774,
+     "z": 9000,
+     "de": "terres_de_braise",
+     "vers": "basses_fanges"
+    },
+    {
+     "x": 16419,
+     "z": 8677,
+     "de": "basses_fanges",
+     "vers": "terres_de_braise"
+    },
+    {
+     "x": 16484,
+     "z": 8677,
+     "de": "terres_de_braise",
+     "vers": "basses_fanges"
+    },
+    {
+     "x": 16871,
+     "z": 8484,
+     "de": "basses_fanges",
+     "vers": "terres_de_braise"
+    },
+    {
+     "x": 19968,
+     "z": 2613,
+     "de": "terres_de_braise",
+     "vers": "verte_demesure"
+    }
+   ],
+   "points": [
+    [
+     13710,
+     8350
+    ],
+    [
+     14100,
+     8290
+    ],
+    [
+     14870,
+     8870
+    ],
+    [
+     16030,
+     9000
+    ],
+    [
+     17130,
+     8230
+    ],
+    [
+     17260,
+     7770
+    ],
+    [
+     18350,
+     6610
+    ],
+    [
+     18810,
+     5770
+    ],
+    [
+     19060,
+     3650
+    ],
+    [
+     20420,
+     2290
+    ],
+    [
+     20550,
+     940
+    ],
+    [
+     20290,
+     680
+    ],
+    [
+     20290,
+     230
+    ],
+    [
+     20680,
+     -480
+    ],
+    [
+     20680,
+     -1520
+    ],
+    [
+     21000,
+     -1840
+    ],
+    [
+     21770,
+     -1840
+    ],
+    [
+     22290,
+     -2350
+    ],
+    [
+     22420,
+     -3260
+    ],
+    [
+     21320,
+     -4230
+    ],
+    [
+     19770,
+     -4290
+    ],
+    [
+     18480,
+     -5130
+    ],
+    [
+     16680,
+     -4870
+    ]
+   ]
+  },
+  {
+   "id": "route_de_braise",
+   "nom": "Route de Braise",
+   "de": "croquevase",
+   "vers": "brasillon",
+   "chapitre": 7,
+   "longueur": 10420,
+   "minutes": {
+    "marche": 10.9,
+    "course": 6.7,
+    "monture": 5.0
+   },
+   "milieu": [
+    16290,
+    11900
+   ],
+   "passages_de_region": [
+    {
+     "x": 15323,
+     "z": 9065,
+     "de": "basses_fanges",
+     "vers": "terres_de_braise"
+    }
+   ],
+   "points": [
+    [
+     17260,
+     16610
+    ],
+    [
+     17060,
+     16160
+    ],
+    [
+     17060,
+     13320
+    ],
+    [
+     16290,
+     12420
+    ],
+    [
+     16290,
+     9840
+    ],
+    [
+     14350,
+     8420
+    ],
+    [
+     13710,
+     8350
+    ]
+   ]
+  },
+  {
+   "id": "sentier_du_dernier_feu",
+   "nom": "Sentier du Dernier Feu",
+   "de": "aureval",
+   "vers": "dernier_feu",
+   "chapitre": 8,
+   "longueur": 17000,
+   "minutes": {
+    "marche": 17.7,
+    "course": 10.9,
+    "monture": 8.1
+   },
+   "milieu": [
+    -7770,
+    -2420
+   ],
+   "passages_de_region": [
+    {
+     "x": -7774,
+     "z": -2419,
+     "de": "val_d_aube",
+     "vers": "steppes_d_ocre"
+    },
+    {
+     "x": -9387,
+     "z": -5000,
+     "de": "steppes_d_ocre",
+     "vers": "confins_brises"
+    }
+   ],
+   "points": [
+    [
+     -1000,
+     -1000
+    ],
+    [
+     -2030,
+     -1060
+    ],
+    [
+     -2680,
+     -30
+    ],
+    [
+     -3260,
+     -30
+    ],
+    [
+     -4290,
+     -680
+    ],
+    [
+     -5710,
+     -550
+    ],
+    [
+     -7450,
+     -2420
+    ],
+    [
+     -8160,
+     -2420
+    ],
+    [
+     -9450,
+     -3770
+    ],
+    [
+     -9390,
+     -5260
+    ],
+    [
+     -8940,
+     -6100
+    ],
+    [
+     -8870,
+     -6940
+    ],
+    [
+     -8940,
+     -7390
+    ],
+    [
+     -9320,
+     -7840
+    ],
+    [
+     -9390,
+     -8870
+    ],
+    [
+     -9650,
+     -9130
+    ]
+   ]
+  }
+ ],
+ "fissure": {
+  "altitude": 9000,
+  "tronc": [
+   [
+    -250,
+    7150
+   ],
+   [
+    -350,
+    6770
+   ],
+   [
+    -400,
+    6390
+   ],
+   [
+    -330,
+    6010
+   ],
+   [
+    -280,
+    5620
+   ],
+   [
+    -290,
+    5240
+   ],
+   [
+    -360,
+    4860
+   ],
+   [
+    -510,
+    4510
+   ],
+   [
+    -550,
+    4120
+   ],
+   [
+    -590,
+    3730
+   ],
+   [
+    -500,
+    3340
+   ],
+   [
+    -590,
+    2960
+   ],
+   [
+    -720,
+    2590
+   ],
+   [
+    -950,
+    2270
+   ],
+   [
+    -1070,
+    1900
+   ],
+   [
+    -1300,
+    1580
+   ],
+   [
+    -1400,
+    1200
+   ],
+   [
+    -1080,
+    900
+   ],
+   [
+    -800,
+    570
+   ],
+   [
+    -610,
+    170
+   ],
+   [
+    -370,
+    -200
+   ],
+   [
+    -120,
+    -560
+   ],
+   [
+    90,
+    -950
+   ],
+   [
+    250,
+    -1360
+   ],
+   [
+    330,
+    -1790
+   ],
+   [
+    380,
+    -2230
+   ],
+   [
+    290,
+    -2670
+   ],
+   [
+    300,
+    -3100
+   ],
+   [
+    360,
+    -3540
+   ],
+   [
+    490,
+    -3960
+   ],
+   [
+    630,
+    -4370
+   ],
+   [
+    780,
+    -4780
+   ],
+   [
+    900,
+    -5200
+   ],
+   [
+    1010,
+    -5510
+   ],
+   [
+    1040,
+    -5840
+   ],
+   [
+    1020,
+    -6170
+   ],
+   [
+    1090,
+    -6500
+   ],
+   [
+    1090,
+    -6830
+   ],
+   [
+    1110,
+    -7160
+   ],
+   [
+    1200,
+    -7480
+   ],
+   [
+    1330,
+    -7780
+   ],
+   [
+    1480,
+    -8090
+   ],
+   [
+    1520,
+    -8430
+   ],
+   [
+    1510,
+    -8770
+   ],
+   [
+    1460,
+    -9100
+   ],
+   [
+    1470,
+    -9440
+   ],
+   [
+    1400,
+    -9760
+   ],
+   [
+    1290,
+    -10080
+   ],
+   [
+    1200,
+    -10400
+   ],
+   [
+    1700,
+    -10830
+   ],
+   [
+    2280,
+    -11170
+   ],
+   [
+    2680,
+    -11690
+   ],
+   [
+    3110,
+    -12190
+   ],
+   [
+    3720,
+    -12440
+   ],
+   [
+    4340,
+    -12650
+   ],
+   [
+    4990,
+    -12820
+   ],
+   [
+    5540,
+    -13200
+   ],
+   [
+    5980,
+    -13690
+   ],
+   [
+    6260,
+    -14300
+   ],
+   [
+    6690,
+    -14810
+   ],
+   [
+    7200,
+    -15230
+   ],
+   [
+    7780,
+    -15540
+   ],
+   [
+    8410,
+    -15750
+   ],
+   [
+    8950,
+    -16140
+   ],
+   [
+    9500,
+    -16500
+   ]
+  ],
+  "branches": [
+   {
+    "region": "cote_des_brisants",
+    "chapitre": 2,
+    "points": [
+     [
+      -1400,
+      1200
+     ],
+     [
+      -3100,
+      1290
+     ],
+     [
+      -4660,
+      610
+     ],
+     [
+      -6320,
+      810
+     ],
+     [
+      -7870,
+      1460
+     ],
+     [
+      -9450,
+      1890
+     ],
+     [
+      -11090,
+      1910
+     ],
+     [
+      -12480,
+      2850
+     ],
+     [
+      -14130,
+      3080
+     ],
+     [
+      -15720,
+      3420
+     ],
+     [
+      -17330,
+      3530
+     ],
+     [
+      -18920,
+      3940
+     ],
+     [
+      -20550,
+      3840
+     ],
+     [
+      -22140,
+      4330
+     ],
+     [
+      -23800,
+      4120
+     ],
+     [
+      -25440,
+      4020
+     ],
+     [
+      -27000,
+      3500
+     ]
+    ]
+   },
+   {
+    "region": "steppes_d_ocre",
+    "chapitre": 4,
+    "points": [
+     [
+      -1400,
+      1200
+     ],
+     [
+      -2210,
+      1400
+     ],
+     [
+      -3050,
+      1370
+     ],
+     [
+      -3860,
+      1520
+     ],
+     [
+      -4660,
+      1740
+     ],
+     [
+      -5390,
+      2190
+     ],
+     [
+      -6240,
+      2290
+     ],
+     [
+      -7080,
+      2210
+     ],
+     [
+      -7900,
+      2380
+     ],
+     [
+      -8750,
+      2450
+     ],
+     [
+      -9610,
+      2430
+     ],
+     [
+      -10420,
+      2170
+     ],
+     [
+      -11180,
+      1770
+     ],
+     [
+      -12010,
+      1760
+     ],
+     [
+      -12840,
+      1870
+     ],
+     [
+      -13680,
+      1770
+     ],
+     [
+      -14500,
+      2000
+     ]
+    ]
+   },
+   {
+    "region": "mer_de_sable",
+    "chapitre": 5,
+    "points": [
+     [
+      -250,
+      7150
+     ],
+     [
+      410,
+      7980
+     ],
+     [
+      680,
+      9010
+     ],
+     [
+      880,
+      10030
+     ],
+     [
+      880,
+      11070
+     ],
+     [
+      370,
+      11990
+     ],
+     [
+      300,
+      13040
+     ],
+     [
+      10,
+      14050
+     ],
+     [
+      130,
+      15090
+     ],
+     [
+      750,
+      15880
+     ],
+     [
+      1250,
+      16760
+     ],
+     [
+      1560,
+      17720
+     ],
+     [
+      2040,
+      18610
+     ],
+     [
+      2270,
+      19590
+     ],
+     [
+      2450,
+      20570
+     ],
+     [
+      2720,
+      21540
+     ],
+     [
+      3000,
+      22500
+     ]
+    ]
+   },
+   {
+    "region": "basses_fanges",
+    "chapitre": 3,
+    "points": [
+     [
+      -250,
+      7150
+     ],
+     [
+      910,
+      7740
+     ],
+     [
+      1830,
+      8650
+     ],
+     [
+      3060,
+      9080
+     ],
+     [
+      4350,
+      9080
+     ],
+     [
+      5430,
+      9760
+     ],
+     [
+      6620,
+      10180
+     ],
+     [
+      7740,
+      10820
+     ],
+     [
+      8520,
+      11840
+     ],
+     [
+      9820,
+      11820
+     ],
+     [
+      11040,
+      12270
+     ],
+     [
+      12110,
+      12980
+     ],
+     [
+      13150,
+      13740
+     ],
+     [
+      13950,
+      14730
+     ],
+     [
+      14960,
+      15520
+     ],
+     [
+      16200,
+      15850
+     ],
+     [
+      17250,
+      16600
+     ]
+    ]
+   },
+   {
+    "region": "marches_sylvestres",
+    "chapitre": 1,
+    "points": [
+     [
+      1200,
+      -10400
+     ],
+     [
+      990,
+      -10600
+     ],
+     [
+      740,
+      -10740
+     ],
+     [
+      520,
+      -10930
+     ],
+     [
+      230,
+      -11010
+     ],
+     [
+      10,
+      -11200
+     ],
+     [
+      -250,
+      -11320
+     ],
+     [
+      -500,
+      -11460
+     ],
+     [
+      -750,
+      -11600
+     ],
+     [
+      -1010,
+      -11740
+     ],
+     [
+      -1300,
+      -11750
+     ],
+     [
+      -1580,
+      -11840
+     ],
+     [
+      -1860,
+      -11890
+     ],
+     [
+      -2160,
+      -11920
+     ],
+     [
+      -2440,
+      -11810
+     ],
+     [
+      -2710,
+      -11940
+     ],
+     [
+      -3000,
+      -12000
+     ]
+    ]
+   },
+   {
+    "region": "terres_de_braise",
+    "chapitre": 7,
+    "points": [
+     [
+      -1400,
+      1200
+     ],
+     [
+      -590,
+      1460
+     ],
+     [
+      270,
+      1370
+     ],
+     [
+      1110,
+      1460
+     ],
+     [
+      1940,
+      1250
+     ],
+     [
+      2770,
+      1520
+     ],
+     [
+      3390,
+      2140
+     ],
+     [
+      4240,
+      2220
+     ],
+     [
+      5080,
+      2370
+     ],
+     [
+      5660,
+      2980
+     ],
+     [
+      6400,
+      3380
+     ],
+     [
+      7240,
+      3540
+     ],
+     [
+      7930,
+      4040
+     ],
+     [
+      8710,
+      4380
+     ],
+     [
+      9340,
+      4960
+     ],
+     [
+      10140,
+      5300
+     ],
+     [
+      11000,
+      5250
+     ]
+    ]
+   },
+   {
+    "region": "verte_demesure",
+    "chapitre": 7,
+    "points": [
+     [
+      900,
+      -5200
+     ],
+     [
+      2040,
+      -4310
+     ],
+     [
+      3450,
+      -3990
+     ],
+     [
+      4860,
+      -3850
+     ],
+     [
+      6190,
+      -3340
+     ],
+     [
+      7520,
+      -3890
+     ],
+     [
+      8910,
+      -4240
+     ],
+     [
+      10350,
+      -4340
+     ],
+     [
+      11760,
+      -4010
+     ],
+     [
+      13060,
+      -4560
+     ],
+     [
+      14460,
+      -4520
+     ],
+     [
+      15840,
+      -4650
+     ],
+     [
+      17220,
+      -4540
+     ],
+     [
+      18510,
+      -5000
+     ],
+     [
+      19880,
+      -5190
+     ],
+     [
+      21150,
+      -5710
+     ],
+     [
+      22500,
+      -6000
+     ]
+    ]
+   },
+   {
+    "region": "confins_brises",
+    "chapitre": 8,
+    "points": [
+     [
+      900,
+      -5200
+     ],
+     [
+      -580,
+      -5990
+     ],
+     [
+      -1650,
+      -7290
+     ],
+     [
+      -2820,
+      -8450
+     ],
+     [
+      -3830,
+      -9750
+     ],
+     [
+      -5030,
+      -10910
+     ],
+     [
+      -6500,
+      -11700
+     ],
+     [
+      -7490,
+      -13020
+     ],
+     [
+      -8780,
+      -14070
+     ],
+     [
+      -10350,
+      -14630
+     ],
+     [
+      -11950,
+      -15030
+     ],
+     [
+      -13590,
+      -15400
+     ],
+     [
+      -15010,
+      -16310
+     ],
+     [
+      -16320,
+      -17350
+     ],
+     [
+      -17490,
+      -18550
+     ],
+     [
+      -18860,
+      -19550
+     ],
+     [
+      -20500,
+      -20000
+     ]
+    ]
+   }
+  ],
+  "note": "dessinee cote client, orientee depuis la position reelle ; une branche se referme quand le joueur finit son chapitre"
+ },
+ "lieux": [
+  {
+   "id": "champ_des_lueurs",
+   "nom": "Champ des Lueurs",
+   "region": "val_d_aube",
+   "categorie": "regional",
+   "x": -1580,
+   "z": 5450,
+   "altitude": 95,
+   "distance_route": 840,
+   "role": "les lanternes tombées la nuit du ciel brisé, chacune porte un nom ; petites histoires en étapes"
+  },
+  {
+   "id": "haute_garde",
+   "nom": "Tour de Haute-Garde",
+   "region": "val_d_aube",
+   "categorie": "majeur",
+   "x": -3190,
+   "z": 3190,
+   "altitude": 261,
+   "distance_route": 660,
+   "role": "première vue sur Auréval, la Tour et la fissure"
+  },
+  {
+   "id": "ferme_des_sorel",
+   "nom": "Ferme brûlée des Sorel",
+   "region": "val_d_aube",
+   "categorie": "regional",
+   "x": -2870,
+   "z": 8940,
+   "altitude": 76,
+   "distance_route": 1500,
+   "role": "la première marque arrachée, il y a douze ans ; enquête"
+  },
+  {
+   "id": "pont_des_noces",
+   "nom": "Pont-Cassé de l'Aube",
+   "region": "val_d_aube",
+   "categorie": "regional",
+   "x": -4480,
+   "z": 8350,
+   "altitude": 45,
+   "distance_route": 60,
+   "role": "premier petit chantier à réparer ensemble"
+  },
+  {
+   "id": "scierie_noire",
+   "nom": "Scierie noire",
+   "region": "marches_sylvestres",
+   "categorie": "a_tenir",
+   "x": -100,
+   "z": -13190,
+   "altitude": 62,
+   "distance_route": 270,
+   "role": "lieu de guerre de guildes : bois rares"
+  },
+  {
+   "id": "cloches_a_brume",
+   "nom": "Relais des Cloches à brume",
+   "region": "marches_sylvestres",
+   "categorie": "regional",
+   "x": -350,
+   "z": -6290,
+   "altitude": 69,
+   "distance_route": 190,
+   "role": "halte de la Route de la Sylve : la cloche guide dans le brouillard"
+  },
+  {
+   "id": "pierres_qui_boivent",
+   "nom": "Cercle des Pierres-qui-boivent",
+   "region": "marches_sylvestres",
+   "categorie": "majeur",
+   "x": 3900,
+   "z": -9130,
+   "altitude": 54,
+   "distance_route": 4590,
+   "role": "clairière féerique ; l'Étoile violette y passe la nuit"
+  },
+  {
+   "id": "souche_de_l_apprentie",
+   "nom": "Souche de l'Apprentie",
+   "region": "marches_sylvestres",
+   "categorie": "secret",
+   "x": -3260,
+   "z": -9320,
+   "altitude": 49,
+   "distance_route": 1610,
+   "role": "la première lame d'Ysaline (indice d'histoire)"
+  },
+  {
+   "id": "cimetiere_des_nefs",
+   "nom": "Cimetière des Nefs",
+   "region": "cote_des_brisants",
+   "categorie": "a_tenir",
+   "x": -26550,
+   "z": 6610,
+   "altitude": 6,
+   "distance_route": 130,
+   "role": "lieu de guerre de guildes : épaves ouvertes à marée basse"
+  },
+  {
+   "id": "arches_du_geant",
+   "nom": "Arches du Géant",
+   "region": "cote_des_brisants",
+   "categorie": "majeur",
+   "x": -29840,
+   "z": -5520,
+   "altitude": 123,
+   "distance_route": 6090,
+   "role": "arches marines géantes, passage à marée basse"
+  },
+  {
+   "id": "hameau_sous_la_maree",
+   "nom": "Hameau sous la marée",
+   "region": "cote_des_brisants",
+   "categorie": "secret",
+   "x": -23650,
+   "z": 17000,
+   "altitude": 2,
+   "distance_route": 5280,
+   "role": "village englouti que l'on visite une heure par cycle"
+  },
+  {
+   "id": "semaphore_haut_vent",
+   "nom": "Sémaphore de Haut-Vent",
+   "region": "cote_des_brisants",
+   "categorie": "majeur",
+   "x": -23840,
+   "z": -3970,
+   "altitude": 289,
+   "distance_route": 740,
+   "role": "première vue sur la mer en arrivant de l'est"
+  },
+  {
+   "id": "arbre_aux_rubans",
+   "nom": "Arbre aux Rubans",
+   "region": "steppes_d_ocre",
+   "categorie": "majeur",
+   "x": -8870,
+   "z": 7000,
+   "altitude": 300,
+   "distance_route": 690,
+   "role": "arbre seul, visible à des kilomètres ; on y noue une promesse"
+  },
+  {
+   "id": "salines_hautes",
+   "nom": "Salines hautes",
+   "region": "steppes_d_ocre",
+   "categorie": "a_tenir",
+   "x": -16610,
+   "z": 14680,
+   "altitude": 75,
+   "distance_route": 3150,
+   "role": "lieu de guerre de guildes : sel et cristaux"
+  },
+  {
+   "id": "moulins_de_la_digue",
+   "nom": "Moulins de la Digue",
+   "region": "steppes_d_ocre",
+   "categorie": "donjon_facultatif",
+   "x": -13450,
+   "z": 16350,
+   "altitude": 121,
+   "distance_route": 2450,
+   "role": "donjon existant (Meunier Fendu)"
+  },
+  {
+   "id": "dix_mille_lances",
+   "nom": "Champ des Dix Mille Lances",
+   "region": "steppes_d_ocre",
+   "categorie": "majeur",
+   "x": -14350,
+   "z": -2230,
+   "altitude": 59,
+   "distance_route": 1230,
+   "role": "ancienne bataille : lances géantes plantées dans l'herbe"
+  },
+  {
+   "id": "pont_du_couchant",
+   "nom": "Pont du Couchant",
+   "region": "steppes_d_ocre",
+   "categorie": "chantier",
+   "x": -18030,
+   "z": 8480,
+   "altitude": 44,
+   "distance_route": 140,
+   "role": "grand chantier : pont sur le canyon, raccourcit la Route du Sel"
+  },
+  {
+   "id": "toits_de_verre",
+   "nom": "Toits de Verre",
+   "region": "mer_de_sable",
+   "categorie": "secret",
+   "x": -7130,
+   "z": 23130,
+   "altitude": 14,
+   "distance_route": 5250,
+   "role": "ville ensevelie que seules les grandes tempêtes découvrent"
+  },
+  {
+   "id": "trois_palmes",
+   "nom": "Oasis des Trois-Palmes",
+   "region": "mer_de_sable",
+   "categorie": "a_tenir",
+   "x": 3390,
+   "z": 19520,
+   "altitude": 26,
+   "distance_route": 1190,
+   "role": "lieu de guerre de guildes : eau et plantes du désert"
+  },
+  {
+   "id": "vallee_des_obelisques",
+   "nom": "Vallée des Obélisques",
+   "region": "mer_de_sable",
+   "categorie": "majeur",
+   "x": -1840,
+   "z": 13710,
+   "altitude": 32,
+   "distance_route": 2660,
+   "role": "l'ombre des obélisques montre un chemin à une heure précise"
+  },
+  {
+   "id": "caravane_figee",
+   "nom": "Caravane figée",
+   "region": "mer_de_sable",
+   "categorie": "regional",
+   "x": -9260,
+   "z": 17770,
+   "altitude": 36,
+   "distance_route": 1760,
+   "role": "une caravane entière prise dans le verre de foudre"
+  },
+  {
+   "id": "tourbiere_aux_lanternes",
+   "nom": "Tourbière aux Lanternes",
+   "region": "basses_fanges",
+   "categorie": "a_tenir",
+   "x": 12230,
+   "z": 14810,
+   "altitude": 33,
+   "distance_route": 2310,
+   "role": "lieu de guerre de guildes : tourbe et plantes d'alchimie"
+  },
+  {
+   "id": "champignons_rois",
+   "nom": "Clairière des Champignons-rois",
+   "region": "basses_fanges",
+   "categorie": "majeur",
+   "x": 21710,
+   "z": 12550,
+   "altitude": 9,
+   "distance_route": 4710,
+   "role": "forêt de champignons géants ; le Vieux Mycélien"
+  },
+  {
+   "id": "sanctuaire_des_murmurants",
+   "nom": "Sanctuaire des Murmurants",
+   "region": "basses_fanges",
+   "categorie": "secret",
+   "x": 15320,
+   "z": 22100,
+   "altitude": 7,
+   "distance_route": 1830,
+   "role": "lieu caché de la faction, attaqué ou sauvé selon le choix du chapitre 3"
+  },
+  {
+   "id": "sept_cloches",
+   "nom": "Jetée des Sept Cloches",
+   "region": "basses_fanges",
+   "categorie": "regional",
+   "x": 22030,
+   "z": 20230,
+   "altitude": 3,
+   "distance_route": 4580,
+   "role": "sept cloches, une pour chaque devise"
+  },
+  {
+   "id": "forge_ancienne",
+   "nom": "Forge ancienne d'Ardent",
+   "region": "terres_de_braise",
+   "categorie": "a_tenir",
+   "x": 15710,
+   "z": 5580,
+   "altitude": 42,
+   "distance_route": 2600,
+   "role": "lieu de guerre de guildes : trempe au feu vivant"
+  },
+  {
+   "id": "plaine_des_cheminees",
+   "nom": "Plaine des Cheminées",
+   "region": "terres_de_braise",
+   "categorie": "majeur",
+   "x": 6870,
+   "z": 8420,
+   "altitude": 101,
+   "distance_route": 6010,
+   "role": "fumerolles et geysers qui parlent avant l'éruption"
+  },
+  {
+   "id": "bassins_de_soufre",
+   "nom": "Bassins de Soufre",
+   "region": "terres_de_braise",
+   "categorie": "regional",
+   "x": 11710,
+   "z": 1520,
+   "altitude": 64,
+   "distance_route": 7120,
+   "role": "bassins de couleur en escalier, soin et poison"
+  },
+  {
+   "id": "nid_du_phenix",
+   "nom": "Nid du Phénix",
+   "region": "terres_de_braise",
+   "categorie": "secret",
+   "x": 8350,
+   "z": 2940,
+   "altitude": 928,
+   "distance_route": 6440,
+   "role": "ce qui passe se reforge : quête rare"
+  },
+  {
+   "id": "refuge_des_trois_feux",
+   "nom": "Refuge des Trois-Feux",
+   "region": "couronne_blanche",
+   "categorie": "regional",
+   "x": 9840,
+   "z": -20100,
+   "altitude": 12,
+   "distance_route": 140,
+   "role": "halte de la Montée des Pèlerins"
+  },
+  {
+   "id": "fonderie_de_givre",
+   "nom": "Fonderie de givre",
+   "region": "couronne_blanche",
+   "categorie": "a_tenir",
+   "x": 2160,
+   "z": -19770,
+   "altitude": 35,
+   "distance_route": 1410,
+   "role": "lieu de guerre de guildes : métaux froids"
+  },
+  {
+   "id": "escalier_des_nuages",
+   "nom": "Escalier des Nuages",
+   "region": "couronne_blanche",
+   "categorie": "majeur",
+   "x": -2870,
+   "z": -21130,
+   "altitude": 516,
+   "distance_route": 2960,
+   "role": "marches de l'Âge des Sceaux qui montent dans le vide"
+  },
+  {
+   "id": "fjord_des_ames",
+   "nom": "Fjord des Âmes claires",
+   "region": "couronne_blanche",
+   "categorie": "regional",
+   "x": -2940,
+   "z": -27450,
+   "altitude": 4,
+   "distance_route": 7510,
+   "role": "bras de mer gelé : le chant sous la glace"
+  },
+  {
+   "id": "mine_du_fer_chantant",
+   "nom": "Mine du Fer-Chantant",
+   "region": "verte_demesure",
+   "categorie": "a_tenir",
+   "x": 14480,
+   "z": -6940,
+   "altitude": 467,
+   "distance_route": 750,
+   "role": "lieu de guerre de guildes : fer chantant"
+  },
+  {
+   "id": "galerie_muree",
+   "nom": "Galerie murée",
+   "region": "verte_demesure",
+   "categorie": "donjon_facultatif",
+   "x": 17900,
+   "z": -2610,
+   "altitude": 642,
+   "distance_route": 2390,
+   "role": "donjon existant à rouvrir (Contremaître de Fer, Matriarche des galeries)"
+  },
+  {
+   "id": "ceiba_mere",
+   "nom": "Ceiba-Mère",
+   "region": "verte_demesure",
+   "categorie": "majeur",
+   "x": 21840,
+   "z": -10870,
+   "altitude": 277,
+   "distance_route": 3880,
+   "role": "arbre géant à trois étages de vie"
+  },
+  {
+   "id": "cent_marches",
+   "nom": "Cascade aux Cent Marches",
+   "region": "verte_demesure",
+   "categorie": "majeur",
+   "x": 23770,
+   "z": -3320,
+   "altitude": 38,
+   "distance_route": 390,
+   "role": "cascade en terrasses, escalier de temple dessous"
+  },
+  {
+   "id": "jardin_des_idoles",
+   "nom": "Jardin des Idoles",
+   "region": "verte_demesure",
+   "categorie": "regional",
+   "x": 26680,
+   "z": 2290,
+   "altitude": 11,
+   "distance_route": 4970,
+   "role": "les mêmes colosses que celui du Val d'Aube, debout, bras ouverts"
+  },
+  {
+   "id": "village_arrete",
+   "nom": "Village arrêté",
+   "region": "confins_brises",
+   "categorie": "majeur",
+   "x": -14100,
+   "z": -12350,
+   "altitude": 43,
+   "distance_route": 5500,
+   "role": "un village figé à l'instant où on l'a réparé (chapitre 8)"
+  },
+  {
+   "id": "foret_renversee",
+   "nom": "Forêt renversée",
+   "region": "confins_brises",
+   "categorie": "majeur",
+   "x": -11060,
+   "z": -19580,
+   "altitude": 15,
+   "distance_route": 10550,
+   "role": "arbres et pierres suspendus, gravité faible"
+  },
+  {
+   "id": "champ_des_geants",
+   "nom": "Champ des Géants",
+   "region": "confins_brises",
+   "categorie": "majeur",
+   "x": -21900,
+   "z": -12810,
+   "altitude": 11,
+   "distance_route": 6380,
+   "role": "armes et os de titans, bataille de l'Âge des Sceaux"
+  },
+  {
+   "id": "fosse_d_etoiles",
+   "nom": "Fosse d'Étoiles",
+   "region": "confins_brises",
+   "categorie": "regional",
+   "x": -14870,
+   "z": -22030,
+   "altitude": 11,
+   "distance_route": 13920,
+   "role": "le ciel est au fond du trou ; le Requin des orbites"
+  }
+ ],
+ "quartiers_aureval": [
+  {
+   "id": "portes",
+   "nom": "Quartier des Portes",
+   "x": -700,
+   "z": 2200,
+   "rayon": 850,
+   "fonction": "arrivée du sud, auberges, écuries, passeur",
+   "ouverture": "prologue",
+   "altitude": 201,
+   "pente_mediane": 0.29,
+   "part_eau": 0.0
+  },
+  {
+   "id": "grand_marche",
+   "nom": "Grand Marché et Halle des Échos",
+   "x": -700,
+   "z": -500,
+   "rayon": 800,
+   "fonction": "marché de la capitale, halle entre serveurs, banque",
+   "ouverture": "prologue",
+   "altitude": 131,
+   "pente_mediane": 0.23,
+   "part_eau": 0.0
+  },
+  {
+   "id": "enclumes",
+   "nom": "Quartier des Enclumes",
+   "x": -3000,
+   "z": -900,
+   "rayon": 900,
+   "fonction": "siège de la Guilde des Enclumes, grandes forges, fonderies",
+   "ouverture": "prologue",
+   "altitude": 132,
+   "pente_mediane": 0.27,
+   "part_eau": 0.0
+  },
+  {
+   "id": "savoirs",
+   "nom": "Quartier des Savoirs",
+   "x": 700,
+   "z": -2600,
+   "rayon": 1700,
+   "fonction": "Grande Bibliothèque, écoles, copistes, papetiers",
+   "ouverture": "prologue (étages publics)",
+   "altitude": 103,
+   "pente_mediane": 0.17,
+   "part_eau": 0.0
+  },
+  {
+   "id": "quais",
+   "nom": "Quais du Miroir",
+   "x": -2700,
+   "z": -3650,
+   "rayon": 750,
+   "fonction": "port du lac, bac et pont vers la Tour de la Guilde",
+   "ouverture": "chapitre 1",
+   "altitude": 109,
+   "pente_mediane": 0.27,
+   "part_eau": 0.05
+  },
+  {
+   "id": "tisserands",
+   "nom": "Quartier des Tisserands",
+   "x": -3000,
+   "z": 900,
+   "rayon": 800,
+   "fonction": "tailleurs, teinturiers, tanneurs, boutiques à louer",
+   "ouverture": "chapitre 2",
+   "altitude": 110,
+   "pente_mediane": 0.24,
+   "part_eau": 0.0
+  },
+  {
+   "id": "ville_basse",
+   "nom": "Ville Basse",
+   "x": -2300,
+   "z": 2200,
+   "rayon": 700,
+   "fonction": "marché noir des informations, Sans-Sceau, ruelles",
+   "ouverture": "chapitre 3",
+   "altitude": 85,
+   "pente_mediane": 0.15,
+   "part_eau": 0.04
+  },
+  {
+   "id": "lices",
+   "nom": "Quartier des Lices",
+   "x": 800,
+   "z": 1300,
+   "rayon": 750,
+   "fonction": "champ de courses, arène publique, casernes, fêtes",
+   "ouverture": "chapitre 4",
+   "altitude": 133,
+   "pente_mediane": 0.35,
+   "part_eau": 0.0
+  },
+  {
+   "id": "colline_des_veilleurs",
+   "nom": "Colline des Veilleurs",
+   "x": 2150,
+   "z": 350,
+   "rayon": 750,
+   "fonction": "hospice, temple de l'aube, Apaisés",
+   "ouverture": "chapitre 6",
+   "altitude": 131,
+   "pente_mediane": 0.41,
+   "part_eau": 0.0
+  },
+  {
+   "id": "vieille_ville",
+   "nom": "Vieille Ville murée",
+   "x": 2100,
+   "z": -900,
+   "rayon": 600,
+   "fonction": "ruines de l'Âge des Sceaux sous la fissure",
+   "ouverture": "chapitre 8",
+   "altitude": 119,
+   "pente_mediane": 0.15,
+   "part_eau": 0.0
+  }
+ ],
+ "frontieres": [
+  {
+   "id": "porte_de_braise",
+   "nom": "Porte de Braise",
+   "x": 3060,
+   "z": 3650,
+   "de": "val_d_aube",
+   "vers": "terres_de_braise",
+   "note": "falaise de basalte (Muraille de Cendre), porte close ; s'ouvre au chapitre 7"
+  },
+  {
+   "id": "porte_du_midi",
+   "nom": "Porte du Midi",
+   "x": -4810,
+   "z": 11130,
+   "de": "val_d_aube",
+   "vers": "mer_de_sable",
+   "note": "poste au col, dernière fontaine, stèle des disparus"
+  },
+  {
+   "id": "grande_haie",
+   "nom": "Grande Haie",
+   "x": 6290,
+   "z": -4420,
+   "de": "val_d_aube",
+   "vers": "verte_demesure",
+   "note": "mur d'épines géantes, tunnel végétal, poste des Lames"
+  },
+  {
+   "id": "grande_fracture",
+   "nom": "Grande Fracture",
+   "x": -9390,
+   "z": -5000,
+   "de": "steppes_d_ocre",
+   "vers": "confins_brises",
+   "note": "le sol s'arrête : dalles flottantes, corde des Passeurs"
+  },
+  {
+   "id": "borne_du_couchant",
+   "nom": "Borne du Couchant",
+   "x": -7770,
+   "z": -1770,
+   "de": "val_d_aube",
+   "vers": "steppes_d_ocre",
+   "note": "départ des convois vers la côte, tableau des escortes"
+  },
+  {
+   "id": "borne_du_sel",
+   "nom": "Borne du Sel",
+   "x": -7520,
+   "z": 6870,
+   "de": "val_d_aube",
+   "vers": "steppes_d_ocre",
+   "note": "départ des caravanes"
+  },
+  {
+   "id": "pas_des_roseaux",
+   "nom": "Pas des Roseaux",
+   "x": 810,
+   "z": 10550,
+   "de": "val_d_aube",
+   "vers": "basses_fanges",
+   "note": "gorge à ouvrir : premier grand chantier des joueurs"
+  }
+ ],
+ "vues": {
+  "Auréval": [
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 2300
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 5200
+   }
+  ],
+  "Val d'Aube": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 11400
+   }
+  ],
+  "Brèchemoulin": [
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 8500
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 10500
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 24900
+   }
+  ],
+  "Hautépine": [
+   {
+    "repere": "Cime des Hérons",
+    "distance": 2400
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 6000
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 12000
+   },
+   {
+    "repere": "Mont Ardent",
+    "distance": 20000
+   }
+  ],
+  "Port-de-Mareval": [],
+  "Anse-aux-Mouettes": [
+   {
+    "repere": "Phare des Brisants",
+    "distance": 8600
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 27600
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 44900
+   }
+  ],
+  "Croquevase": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 13000
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 34000
+   }
+  ],
+  "Selvent": [],
+  "Cantelame": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 19600
+   }
+  ],
+  "Vigile-sur-Neige": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 6500
+   }
+  ],
+  "Feuillancre": [
+   {
+    "repere": "Temple-Colosse",
+    "distance": 3100
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 17300
+   }
+  ],
+  "Cruxmont": [
+   {
+    "repere": "Temple-Colosse",
+    "distance": 5900
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 13700
+   }
+  ],
+  "Brasillon": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 4100
+   }
+  ],
+  "Dernier-Feu": [
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 6900
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 20500
+   }
+  ],
+  "Tour de Haute-Garde": [
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 7000
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 8600
+   },
+   {
+    "repere": "Mont Ardent",
+    "distance": 14300
+   },
+   {
+    "repere": "Cime des Hérons",
+    "distance": 15200
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 23400
+   },
+   {
+    "repere": "Temple-Colosse",
+    "distance": 27300
+   }
+  ],
+  "Cercle des Pierres-qui-boivent": [],
+  "Arches du Géant": [],
+  "Sémaphore de Haut-Vent": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 35600
+   }
+  ],
+  "Arbre aux Rubans": [
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 13400
+   },
+   {
+    "repere": "Mont Ardent",
+    "distance": 19900
+   }
+  ],
+  "Champ des Dix Mille Lances": [
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 11000
+   },
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 15100
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 27800
+   }
+  ],
+  "Vallée des Obélisques": [],
+  "Clairière des Champignons-rois": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 13000
+   }
+  ],
+  "Plaine des Cheminées": [],
+  "Escalier des Nuages": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 13200
+   }
+  ],
+  "Ceiba-Mère": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 13600
+   }
+  ],
+  "Cascade aux Cent Marches": [],
+  "Village arrêté": [],
+  "Forêt renversée": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 20800
+   }
+  ],
+  "Champ des Géants": []
+ }
+}

@@ -1,6 +1,8 @@
 --!strict
 -- Schéma versionné du profil joueur : valeurs par défaut, migrations, validation.
 -- Logique pure : les réglages (noms de stats, points par niveau…) sont injectés.
+-- Les champs de la version 11 (PD §24.2) sont toujours présents après migration ; les autres modules
+-- doivent quand même accepter leur absence (profil pas encore migré, faux profil de test).
 
 export type Defaults = {
 	startingLevel: number,
@@ -11,6 +13,34 @@ export type Defaults = {
 	startingCategory: string,
 	classIds: { string },
 	startingStatPoints: number,
+}
+
+-- Un objet unique. Tout ce qui suit `damaged` est facultatif (absent = valeur par défaut).
+export type Item = {
+	defId: string,
+	itemLevel: number,
+	rarity: string,
+	power: number,
+	-- Fêlé : raté à la récupération ou pari perdu.
+	damaged: boolean,
+	-- Durabilité en pourcentage, entier de 0 (brisé) à 100. Absent = 100.
+	durability: number?,
+	-- Nom de l'artisan qui l'a fait (« Forgée par … »). Absent = objet trouvé ou acheté.
+	smithName: string?,
+	-- Nom donné par son propriétaire, déjà passé par le filtre de texte de Roblox.
+	givenName: string?,
+	-- Histoire : au plus 12 lignes codées (voir logic/ItemHistory).
+	history: { string }?,
+	-- Amélioration, de 0 à 10. Absent = 0.
+	upgrade: number?,
+	-- Objet d'histoire : ne tombe jamais, ne se vend ni ne se fond.
+	storyItem: boolean?,
+}
+
+export type TownVault = {
+	materials: { [string]: number },
+	consumables: { [string]: number },
+	items: { [string]: Item },
 }
 
 export type PlayerData = {
@@ -29,15 +59,7 @@ export type PlayerData = {
 	forgeLevel: number,
 	forgeXp: number,
 	materials: { [string]: number },
-	items: {
-		[string]: {
-			defId: string,
-			itemLevel: number,
-			rarity: string,
-			power: number,
-			damaged: boolean,
-		},
-	},
+	items: { [string]: Item },
 	books: { [string]: { classId: string, state: string } },
 	ecus: number,
 	equippedWeaponId: string?,
@@ -101,6 +123,8 @@ export type PlayerData = {
 		},
 		audioMix: { [string]: number },
 		quality: string,
+		-- Autres réglages des interfaces et animations : identifiant -> booléen, nombre ou texte court.
+		options: { [string]: any }?,
 	},
 	-- Compteurs de pitié du butin, par rareté (voir LootPity.encode / decode).
 	lootPity: { [string]: number },
@@ -125,6 +149,33 @@ export type PlayerData = {
 	-- Dernière ville ou dernier relais visité : point de réapparition (voir logic/RespawnPoint). Facultatif,
 	-- absent = Anse-aux-Mouettes ; sans changement de version, comme `discovered`.
 	lastPlace: string?,
+	-- Champs de la version 11 (voir `worldDefaults`).
+	-- Choix de l'histoire (PD §5.13) : nom du drapeau -> valeur courte (« lanterne » -> « famille »).
+	storyFlags: { [string]: string },
+	-- La marque : dessin (1 à 6), éclats gagnés, cachée sous un gant ou non.
+	mark: { design: number, shards: number, hidden: boolean },
+	-- Factions : publique et cachée (« » = aucune), rang de 0 à 5 par faction, soupçon de 0 à 100.
+	factions: {
+		public: string,
+		hidden: string,
+		ranks: { [string]: number },
+		suspicion: number,
+	},
+	-- Amitié : identifiant de PNJ -> palier de 0 (inconnu) à 4 (proche).
+	friendship: { [string]: number },
+	-- Un coffre par ville (identifiant de ville -> coffre).
+	townStorage: { [string]: TownVault },
+	-- Crime : « innocent », « suspect », « criminel » ou « prison » ; prime ; secondes de peine restantes.
+	crime: { state: string, bounty: number, sentence: number },
+	-- Maître (UserId, 0 = aucun), apprentis (deux au plus), techniques transmises.
+	mentor: { master: number, apprentices: { number }, techniques: { string } },
+	-- Guilde de joueurs (« » = aucune).
+	guildId: string,
+	-- Dernier endroit sûr où le joueur s'est reposé. Absent tant qu'il ne s'est reposé nulle part.
+	lastSafe: { x: number, y: number, z: number, place: string? }?,
+	-- Pages du carnet trouvées et matériaux du livre de collection (identifiant -> vrai).
+	pages: { [string]: boolean },
+	collection: { [string]: boolean },
 }
 
 export type Schema = {
@@ -134,7 +185,7 @@ export type Schema = {
 	validate: (data: any) -> (boolean, string?),
 }
 
-local CURRENT_VERSION = 10
+local CURRENT_VERSION = 11
 
 local DataSchema = {}
 
@@ -184,7 +235,48 @@ DataSchema.LIMITS = {
 	-- Branches du panneau du destin (DestinyData : 5 d'activité, 4 d'équipement, 12 de maîtrise d'arme).
 	-- Le contenu actuel en compte 21 : 64 laissent de la marge sans permettre de gonfler le profil.
 	destinyEntries = 64,
+	-- Version 11 : objets.
+	durabilityMax = 100,
+	upgradeMax = 10,
+	-- Noms de l'artisan et de l'objet, en octets (un accent en prend deux).
+	nameBytes = 48,
+	-- Histoire d'un objet : nombre de lignes et taille d'une ligne codée.
+	historyLines = 12,
+	historyLineBytes = 64,
+	defIdLength = 64,
+	-- Version 11 : profil.
+	storyFlags = 100,
+	flagValue = 32,
+	markDesigns = 6,
+	markShards = 16,
+	factions = 16,
+	factionRank = 5,
+	suspicion = 100,
+	friends = 40,
+	friendTier = 4,
+	towns = 16,
+	-- Par ville : piles de matériaux, piles de consommables, objets uniques.
+	townStacks = 200,
+	townItems = 100,
+	apprentices = 2,
+	techniques = 64,
+	pages = 500,
+	-- 2 294 matériaux au lancement : de la marge sans permettre de gonfler le profil.
+	collection = 3000,
+	options = 64,
+	optionText = 64,
 }
+
+-- États de crime possibles.
+DataSchema.CRIME_STATES = { innocent = true, suspect = true, criminel = true, prison = true }
+
+-- Coffre de ville qui reçoit l'ancien coffre personnel à la migration 11 (Val d'Aube, id de la carte).
+DataSchema.HOME_TOWN = "val_daube"
+
+-- Coffre de ville vide (tables neuves).
+function DataSchema.emptyVault(): TownVault
+	return { materials = {}, consumables = {}, items = {} }
+end
 
 -- Contenu des champs de la version 7 pour un joueur neuf. Une seule source : `default` et la migration 7
 -- s'en servent. Chaque valeur est sûre : rien n'est débloqué, réclamé ni acheté.
@@ -224,6 +316,7 @@ local function extensionDefaults(): { [string]: any }
 			},
 			audioMix = {},
 			quality = "auto",
+			options = {},
 		},
 		lootPity = {},
 		mastery = {},
@@ -272,6 +365,52 @@ end
 
 -- Exposé pour les tests et DataHealth.
 DataSchema.specializationDefaults = specializationDefaults
+
+-- Contenu des champs de la version 11 pour un joueur neuf : rien de choisi, rien de gagné, rien à payer.
+-- `lastSafe` n'y est pas : il reste absent tant que le joueur ne s'est reposé nulle part.
+local function worldDefaults(): { [string]: any }
+	return {
+		storyFlags = {},
+		mark = { design = 1, shards = 0, hidden = false },
+		factions = { public = "", hidden = "", ranks = {}, suspicion = 0 },
+		friendship = {},
+		townStorage = {},
+		crime = { state = "innocent", bounty = 0, sentence = 0 },
+		mentor = { master = 0, apprentices = {}, techniques = {} },
+		guildId = "",
+		pages = {},
+		collection = {},
+	}
+end
+
+DataSchema.worldDefaults = worldDefaults
+
+-- Déplace l'ancien coffre personnel dans le coffre du Val d'Aube, sans rien perdre ni rien juger : une
+-- quantité anormale est déplacée telle quelle, DataHealth la traite ensuite. Un coffre qui n'est pas une
+-- table reste en place (il sera signalé). `storage` reste un champ vide : HouseService le lit encore.
+local function moveStorage(data: { [string]: any })
+	local storage = data.storage
+	if type(storage) ~= "table" or type(data.townStorage) ~= "table" or next(storage) == nil then
+		return
+	end
+	local vault = data.townStorage[DataSchema.HOME_TOWN]
+	if type(vault) ~= "table" then
+		vault = DataSchema.emptyVault()
+		data.townStorage[DataSchema.HOME_TOWN] = vault
+	end
+	local materials = vault.materials
+	if type(materials) ~= "table" then
+		materials = {}
+		vault.materials = materials
+	end
+	for key, count in storage do
+		local held = materials[key]
+		materials[key] = if type(held) == "number" and type(count) == "number"
+			then held + count
+			else count
+	end
+	data.storage = {}
+end
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -506,6 +645,187 @@ local function isAchievements(value: any): boolean
 	return true
 end
 
+-- Nom affiché (artisan, objet) : texte non vide, borné, sans caractère de contrôle.
+local function isName(value: any): boolean
+	return type(value) == "string"
+		and #value > 0
+		and #value <= DataSchema.LIMITS.nameBytes
+		and string.find(value, "%c") == nil
+end
+
+-- Liste sans trou d'au plus `max` valeurs qui passent `isValue`.
+local function isList(value: any, max: number, isValue: (any) -> boolean): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local list = value :: { any }
+	if countEntries(list) ~= #list or #list > max then
+		return false
+	end
+	for _, item in list do
+		if not isValue(item) then
+			return false
+		end
+	end
+	return true
+end
+
+local function isHistoryLine(value: any): boolean
+	return type(value) == "string"
+		and #value > 0
+		and #value <= DataSchema.LIMITS.historyLineBytes
+		and string.find(value, "%c") == nil
+end
+
+DataSchema.isName = isName
+DataSchema.isHistoryLine = isHistoryLine
+
+-- Un objet unique, où qu'il soit rangé. Les champs facultatifs sont bornés quand ils sont présents.
+local function isItem(item: any): boolean
+	local L = DataSchema.LIMITS
+	if type(item) ~= "table" then
+		return false
+	end
+	return isTextUpTo(item.defId, L.defIdLength)
+		and isTextUpTo(item.rarity, L.idLength)
+		and isNumberIn(item.power, -L.counter, L.counter)
+		and type(item.damaged) == "boolean"
+		and isIntegerIn(item.itemLevel, 0, L.counter)
+		and (item.durability == nil or isIntegerIn(item.durability, 0, L.durabilityMax))
+		and (item.upgrade == nil or isIntegerIn(item.upgrade, 0, L.upgradeMax))
+		and (item.smithName == nil or isName(item.smithName))
+		and (item.givenName == nil or isName(item.givenName))
+		and (item.history == nil or isList(item.history, L.historyLines, isHistoryLine))
+		and (item.storyItem == nil or type(item.storyItem) == "boolean")
+end
+
+DataSchema.isItem = isItem
+
+local function isOption(value: any): boolean
+	return type(value) == "boolean"
+		or isNumberIn(value, -DataSchema.LIMITS.counter, DataSchema.LIMITS.counter)
+		or isTextUpTo(value, DataSchema.LIMITS.optionText)
+end
+
+-- Renvoie le nom du premier champ de la version 11 invalide, ou nil. `items` sert à refuser un objet rangé
+-- à deux endroits et à compter tous les objets du profil ensemble.
+local function worldProblem(d: { [string]: any }): string?
+	local L = DataSchema.LIMITS
+	local function isFlagValue(value: any): boolean
+		return isTextUpTo(value, L.flagValue)
+	end
+	if not isMapOf(d.storyFlags, L.storyFlags, isFlagValue) then
+		return "invalid storyFlags"
+	end
+	local mark = d.mark
+	if
+		type(mark) ~= "table"
+		or not isIntegerIn(mark.design, 1, L.markDesigns)
+		or not isIntegerIn(mark.shards, 0, L.markShards)
+		or type(mark.hidden) ~= "boolean"
+	then
+		return "invalid mark"
+	end
+	local factions = d.factions
+	if
+		type(factions) ~= "table"
+		or not (factions.public == "" or isId(factions.public))
+		or not (factions.hidden == "" or isId(factions.hidden))
+		or not isIntegerIn(factions.suspicion, 0, L.suspicion)
+		or not isMapOf(factions.ranks, L.factions, function(rank: any): boolean
+			return isIntegerIn(rank, 0, L.factionRank)
+		end)
+	then
+		return "invalid factions"
+	end
+	if
+		not isMapOf(d.friendship, L.friends, function(tier: any): boolean
+			return isIntegerIn(tier, 0, L.friendTier)
+		end)
+	then
+		return "invalid friendship"
+	end
+	local crime = d.crime
+	if
+		type(crime) ~= "table"
+		or DataSchema.CRIME_STATES[crime.state] ~= true
+		or not isCounter(crime.bounty)
+		or not isCounter(crime.sentence)
+	then
+		return "invalid crime"
+	end
+	local mentor = d.mentor
+	local function isUserId(value: any): boolean
+		return isIntegerIn(value, -2 ^ 53, 2 ^ 53)
+	end
+	if
+		type(mentor) ~= "table"
+		or not isUserId(mentor.master)
+		or not isList(mentor.apprentices, L.apprentices, isUserId)
+		or not isList(mentor.techniques, L.techniques, isId)
+	then
+		return "invalid mentor"
+	end
+	if not (d.guildId == "" or isId(d.guildId)) then
+		return "invalid guildId"
+	end
+	local safe = d.lastSafe
+	if safe ~= nil then
+		if
+			type(safe) ~= "table"
+			or not isNumberIn(safe.x, -1e7, 1e7)
+			or not isNumberIn(safe.y, -1e7, 1e7)
+			or not isNumberIn(safe.z, -1e7, 1e7)
+			or (safe.place ~= nil and not isId(safe.place))
+		then
+			return "invalid lastSafe"
+		end
+	end
+	if not isMapOf(d.pages, L.pages, isFlag) then
+		return "invalid pages"
+	end
+	if not isMapOf(d.collection, L.collection, isFlag) then
+		return "invalid collection"
+	end
+	local options = d.settings.options
+	if options ~= nil and not isMapOf(options, L.options, isOption) then
+		return "invalid settings"
+	end
+
+	local towns = d.townStorage
+	if type(towns) ~= "table" or countEntries(towns) > L.towns then
+		return "invalid townStorage"
+	end
+	local total = countEntries(d.items)
+	local seen: { [string]: boolean } = {}
+	for cityId, vault in towns :: { [any]: any } do
+		if
+			not isId(cityId)
+			or type(vault) ~= "table"
+			or not isMapOf(vault.materials, L.townStacks, isCounter)
+			or not isMapOf(vault.consumables, L.townStacks, isCounter)
+			or type(vault.items) ~= "table"
+			or countEntries(vault.items) > L.townItems
+		then
+			return "invalid townStorage"
+		end
+		for uid, item in vault.items :: { [any]: any } do
+			if not isId(uid) or not isItem(item) then
+				return "invalid townStorage item"
+			end
+			if seen[uid] or d.items[uid] ~= nil then
+				return "duplicate item"
+			end
+			seen[uid] = true
+			total += 1
+		end
+	end
+	if total > DataSchema.MAX_ITEMS then
+		return "too many items"
+	end
+	return nil
+end
+
 -- Renvoie le nom du premier champ de la version 7 invalide, ou nil si tous sont valides.
 -- Les champs sont obligatoires ici : `migrate` les a déjà ajoutés aux anciens profils.
 local function extensionProblem(d: { [string]: any }): string?
@@ -606,6 +926,9 @@ function DataSchema.new(defaults: Defaults): Schema
 			profile[key] = value
 		end
 		for key, value in specializationDefaults() do
+			profile[key] = value
+		end
+		for key, value in worldDefaults() do
 			profile[key] = value
 		end
 		return profile :: PlayerData
@@ -735,6 +1058,24 @@ function DataSchema.new(defaults: Defaults): Schema
 			end
 			return upgraded
 		end,
+		-- Version 11 : histoire, marque, factions, amitiés, coffres de ville, crime, maître, guilde, carnet.
+		-- Les champs absents sont ajoutés et l'ancien coffre passe au Val d'Aube. La maison, les objets et
+		-- tout le reste sont gardés tels quels (les champs nouveaux des objets sont facultatifs).
+		[11] = function(data: any, _now: number): any
+			local upgraded = data :: { [string]: any }
+			upgraded.schemaVersion = 11
+			for key, value in worldDefaults() do
+				if upgraded[key] == nil then
+					upgraded[key] = value
+				end
+			end
+			local settings = upgraded.settings
+			if type(settings) == "table" and settings.options == nil then
+				settings.options = {}
+			end
+			moveStorage(upgraded)
+			return upgraded
+		end,
 	}
 
 	local function migrate(raw: any, now: number): (PlayerData?, { string }, string?)
@@ -857,15 +1198,7 @@ function DataSchema.new(defaults: Defaults): Schema
 		local itemCount = 0
 		for itemId, item in d.items :: { [any]: any } do
 			itemCount += 1
-			if
-				type(itemId) ~= "string"
-				or type(item) ~= "table"
-				or type(item.defId) ~= "string"
-				or type(item.rarity) ~= "string"
-				or type(item.power) ~= "number"
-				or type(item.damaged) ~= "boolean"
-				or not isNonNegativeInteger(item.itemLevel)
-			then
+			if type(itemId) ~= "string" or not isItem(item) then
 				return false, "invalid item"
 			end
 		end
@@ -1043,6 +1376,10 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if d.lastPlace ~= nil and not isLastPlace(d.lastPlace) then
 			return false, "invalid lastPlace"
+		end
+		local worldError = worldProblem(d)
+		if worldError ~= nil then
+			return false, worldError
 		end
 		return true, nil
 	end

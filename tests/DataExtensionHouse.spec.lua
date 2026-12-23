@@ -44,7 +44,7 @@ return function()
 		it(
 			"la version courante est 10 et un profil neuf a une maison vide et un coffre vide",
 			function()
-				expect(schema.currentVersion).to.equal(10)
+				expect(schema.currentVersion).to.equal(11)
 				local data = schema.default(1000)
 				expect(data.house).to.equal("1")
 				expect(next(data.storage)).to.equal(nil)
@@ -69,15 +69,16 @@ return function()
 		end)
 
 		it(
-			"migre un profil v7 : étapes v7->v8, v8->v9 et v9->v10, maison vide et coffre vide ajoutés",
+			"migre un profil v7 : étapes v7->v8, v8->v9 jusqu'à v11, maison vide et coffre vide ajoutés",
 			function()
 				local result, steps, err = schema.migrate(legacyV7(), 2000)
 				expect(err).to.equal(nil)
-				expect(#steps).to.equal(3)
+				expect(#steps).to.equal(4)
 				expect(steps[1]).to.equal("v7->v8")
 				expect(steps[2]).to.equal("v8->v9")
 				expect(steps[3]).to.equal("v9->v10")
-				expect(result.schemaVersion).to.equal(10)
+				expect(steps[4]).to.equal("v10->v11")
+				expect(result.schemaVersion).to.equal(11)
 				expect(result.house).to.equal("1")
 				expect(next(result.storage)).to.equal(nil)
 				expect(schema.validate(result)).to.equal(true)
@@ -99,7 +100,7 @@ return function()
 			v7.house = placedHouse()
 			v7.storage = nil
 			local result, steps = schema.migrate(v7, 2000)
-			expect(#steps).to.equal(3)
+			expect(#steps).to.equal(4)
 			expect(result.house).to.equal(v7.house)
 			expect(result.house ~= "1").to.equal(true)
 		end)
@@ -109,7 +110,7 @@ return function()
 			v7.storage = { planche_cendre = 12 }
 			v7.house = nil
 			local result = schema.migrate(v7, 2000)
-			expect(result.storage.planche_cendre).to.equal(12)
+			expect(result.townStorage.val_daube.materials.planche_cendre).to.equal(12)
 		end)
 
 		it("migre deux fois sans nouvelle étape une fois à jour", function()

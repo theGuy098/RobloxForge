@@ -26,6 +26,7 @@ local ArmorData = require(Shared.data.ArmorData)
 local DestinyService = require(script.Parent.DestinyService)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
+local ItemHistory = require(Shared.logic.ItemHistory)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local GameEvents = require(script.Parent.GameEvents)
@@ -75,6 +76,11 @@ local shopOffers = Smithing.shopOffers(WeaponCatalog.weapons, WeaponCatalog.cate
 
 local ForgeService = {}
 ForgeService.forgeTag = FORGE_TAG
+
+-- L'objet fabriqué porte le nom de son artisan (PD §15.5).
+local function sign(player: Player, item: any)
+	ItemHistory.sign(item, player.DisplayName, os.time() // 86400)
+end
 
 local function isNearForge(player: Player): boolean
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -169,8 +175,15 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			defId = item.defId,
 			itemLevel = item.itemLevel,
 			rarity = item.rarity,
-			power = item.power,
+			-- Puissance affichée : l'artisan et l'amélioration comptent.
+			power = item.power * ItemStats.itemBonus(item),
 			damaged = item.damaged,
+			durability = item.durability,
+			smithName = item.smithName,
+			givenName = item.givenName,
+			history = item.history,
+			upgrade = item.upgrade,
+			storyItem = item.storyItem,
 			variant = variantOf(item.defId),
 		})
 	end
@@ -307,6 +320,7 @@ local function forgeFree(
 		if (data.materials[entry.id] or 0) < entry.count then
 			return { ok = false, reason = "not_enough_materials", state = snapshot(data) }
 		end
+		table.insert(used, { stats = materialStats[baseId], count = entry.count })
 		weightedLevel += materialLevel[baseId] * entry.count
 		total += entry.count
 		table.insert(used, { stats = materialStats[baseId], count = entry.count })
@@ -361,6 +375,7 @@ local function forgeFree(
 			power = ItemStats.power(itemLevel, rarity, piece.level),
 			damaged = false,
 		}
+		sign(player, data.items[armorId])
 		local aLevel, aXp =
 			forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 		data.forgeLevel, data.forgeXp = aLevel, aXp
@@ -391,6 +406,7 @@ local function forgeFree(
 		power = ItemStats.power(itemLevel, rarity, weapon.itemLevel),
 		damaged = false,
 	}
+	sign(player, data.items[itemId])
 	local level, xp =
 		forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 	data.forgeLevel, data.forgeXp = level, xp
@@ -533,6 +549,9 @@ function ForgeService.start()
 			affinity = affinity,
 			onFailure = onFailure,
 		})
+		if result.item and not result.failed then
+			sign(player, result.item)
+		end
 		if result.ok then
 			DestinyService.action(player, "forge")
 		end

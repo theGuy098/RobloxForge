@@ -33,8 +33,8 @@ end
 
 return function()
 	describe("version 10 : spécialisation du panneau du destin", function()
-		it("la version courante est 10 et un profil neuf n'a aucune spécialisation", function()
-			expect(schema.currentVersion).to.equal(10)
+		it("la version courante est 11 et un profil neuf n'a aucune spécialisation", function()
+			expect(schema.currentVersion).to.equal(11)
 			local data = schema.default(1000)
 			expect(data.specialization).to.equal("")
 			expect(schema.validate(data)).to.equal(true)
@@ -57,9 +57,10 @@ return function()
 			function()
 				local result, steps, err = schema.migrate(legacyV9(), 2000)
 				expect(err).to.equal(nil)
-				expect(#steps).to.equal(1)
+				expect(#steps).to.equal(2)
 				expect(steps[1]).to.equal("v9->v10")
-				expect(result.schemaVersion).to.equal(10)
+				expect(steps[2]).to.equal("v10->v11")
+				expect(result.schemaVersion).to.equal(11)
 				expect(result.specialization).to.equal("")
 				expect(result.destiny.chasse).to.equal(120)
 				expect(result.destiny.arme).to.equal(40)
@@ -73,7 +74,7 @@ return function()
 				local v9 = legacyV9()
 				v9.specialization = "guerrier"
 				local result, steps = schema.migrate(v9, 2000)
-				expect(#steps).to.equal(1)
+				expect(#steps).to.equal(2)
 				expect(result.specialization).to.equal("guerrier")
 			end
 		)
@@ -81,19 +82,22 @@ return function()
 		-- Les versions 1 et 2 sortent de la migration avec un total de points de stats incohérent (règle
 		-- « inconsistent point total », déjà présente avant la version 10) : défaut préexistant, hors périmètre
 		-- de la spécialisation. Signalé dans le rapport ; ce test couvre v3 à v9.
-		it("mène chaque version antérieure (v3 à v9) à la version 10 et la valide", function()
-			for version = 3, 9 do
-				local data = schema.default(1000)
-				data.specialization = nil
-				data.schemaVersion = version
-				local result, steps, err = schema.migrate(data, 2000)
-				expect(err).to.equal(nil)
-				expect(steps[#steps]).to.equal("v9->v10")
-				expect(result.schemaVersion).to.equal(10)
-				expect(result.specialization).to.equal("")
-				expect(schema.validate(result)).to.equal(true)
+		it(
+			"mène chaque version antérieure (v3 à v9) à la version courante et la valide",
+			function()
+				for version = 3, 9 do
+					local data = schema.default(1000)
+					data.specialization = nil
+					data.schemaVersion = version
+					local result, steps, err = schema.migrate(data, 2000)
+					expect(err).to.equal(nil)
+					expect(steps[#steps]).to.equal("v10->v11")
+					expect(result.schemaVersion).to.equal(11)
+					expect(result.specialization).to.equal("")
+					expect(schema.validate(result)).to.equal(true)
+				end
 			end
-		end)
+		)
 
 		it("migre deux fois sans nouvelle étape une fois à jour", function()
 			local once = schema.migrate(legacyV9(), 2000)

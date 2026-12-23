@@ -124,6 +124,29 @@ return function()
 			expect(result.level).to.equal(1)
 			expect(result.ecus).to.equal(0)
 		end)
+
+		it(
+			"migre un profil v5 seul vers la version courante : compétences, consommables, champs v7",
+			function()
+				local v5 = schema.default(1000)
+				v5.schemaVersion = 5
+				v5.skills = nil
+				v5.consumables = nil
+				local result, steps, err = schema.migrate(v5, 2000)
+				expect(err).to.equal(nil)
+				expect(#steps).to.equal(6)
+				expect(steps[1]).to.equal("v5->v6")
+				expect(steps[2]).to.equal("v6->v7")
+				expect(steps[3]).to.equal("v7->v8")
+				expect(steps[4]).to.equal("v8->v9")
+				expect(steps[5]).to.equal("v9->v10")
+				expect(steps[6]).to.equal("v10->v11")
+				expect(next(result.skills)).to.equal(nil)
+				expect(next(result.consumables)).to.equal(nil)
+				expect(result.schemaVersion).to.equal(11)
+				expect(schema.validate(result)).to.equal(true)
+			end
+		)
 	end)
 
 	describe("validate", function()

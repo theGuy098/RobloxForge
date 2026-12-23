@@ -261,6 +261,15 @@ function Wiring.secretLikeTokens(text: string)
 	return hits
 end
 
+-- Grille de la carte (hauteurs, biomes) : du texte codé par l'outil, en une seule longue chaîne. Exception étroite :
+-- ce dossier, cet en-tête, un seul `return "..."` de plus de 50 000 caractères. Tout autre fichier reste contrôlé.
+function Wiring.isGeneratedGrid(file: string, text: string): boolean
+	return string.find(file, "^src/shared/data/carte/%u%l+%d*%.lua$") ~= nil
+		and string.find(text, "GÉNÉRÉ par tools/carte/exporter_grille.py", 1, true) ~= nil
+		and string.find(text, '^[^\n]*\n[^\n]*\nreturn "[^\n]+"%s*$') ~= nil
+		and #text > 50000
+end
+
 -- Vrai si le fichier ne contient que des espaces : un module vide ne fait rien et masque souvent une erreur
 -- d'écriture.
 function Wiring.isBlank(text: string): boolean
@@ -373,7 +382,7 @@ function Wiring.audit()
 		if Wiring.isBlank(text) then
 			add("e", { file .. " : fichier vide" })
 		end
-		for _, hit in Wiring.secretLikeTokens(text) do
+		for _, hit in if Wiring.isGeneratedGrid(file, text) then {} else Wiring.secretLikeTokens(text) do
 			add("e", {
 				string.format(
 					"%s:%d : jeton de %d caractères ressemblant à une clé ou un secret",

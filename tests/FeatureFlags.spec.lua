@@ -32,6 +32,12 @@ local RISKY_FLAGS = {
 	"lootTuning",
 	"liveOps",
 	"worldEvents",
+	"atelier",
+	"hazards",
+	"worldState",
+	"chantiers",
+	"cityAttacks",
+	"rifts",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -75,6 +81,12 @@ local EXPECTED_FLAGS = {
 	"liveOps",
 	"tutorialHints",
 	"worldEvents",
+	"atelier",
+	"hazards",
+	"worldState",
+	"chantiers",
+	"cityAttacks",
+	"rifts",
 	"guide",
 }
 

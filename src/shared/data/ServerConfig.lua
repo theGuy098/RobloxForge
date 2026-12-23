@@ -56,7 +56,14 @@ local ServerConfig: ServerConfig = {
 		preload = false, -- préchargement des assets en arrière-plan
 		monsterModels = false, -- modèles 3D de monstres chargés à la demande : à valider en Studio
 		leaderboards = false, -- classements (OrderedDataStore) : à valider en Studio
-		death = false, -- pénalité de mort douce : DeathService attend des champs de profil (durabilité) non créés
+		death = false, -- mort (plan directeur §14.1) : XP et usure, jamais d'écus ; à valider en Studio
+		atelier = false, -- réparer, fondre, améliorer, nommer (§15.6) : aucun écran pour l'instant
+		hazards = false, -- brume, chaleur, froid, vent, marée... par région : à valider en Studio
+		worldState = false, -- état commun à tous les serveurs (DataStore, MemoryStore)
+		chantiers = false, -- grands chantiers des joueurs : dépend de `worldState`, pas encore d'écran
+		cityAttacks = false, -- villes attaquées : dépend de `worldState`, sans monstres d'assaut pour l'instant
+		-- La Fêlure s'ouvre : RiftService attend la place des éclats et l'ajout au sac, pas encore branché.
+		rifts = false,
 		trade = false, -- échanges : TradeService attend des fonctions atomiques d'inventaire (non écrites)
 		keyBindings = false, -- remappage des touches (aucun contrôleur ne lit encore le registre)
 		admin = false, -- console d'administration : inactive tant que AdminConfig.adminUserIds est vide

@@ -122,7 +122,7 @@ function LootService.bossDrop(player: Player, speciesId: string, level: number)
 		table.insert(reward.materials, drop)
 	end
 	local rollRarity = function(): string
-		return ForgeService.rollRarity(player)
+		return Loot.rollRarity("boss", rng)
 	end
 	local chance = 0.45
 	for _ = 1, 3 do
@@ -188,7 +188,7 @@ function LootService.wildlifeDrop(
 end
 
 -- Butin d'un monstre ordinaire : les drops uniques de son espèce, parfois un matériau de sa silhouette
--- (niveau suivant le sien) ou une essence. La correction LootTuning ne porte que sur le tirage générique.
+-- (niveau suivant le sien) ou une essence, et rarement un équipement. La correction LootTuning ne porte que sur le tirage générique.
 -- `rare` : créature rare (absente de la table des espèces), le matériau de silhouette est garanti et
 -- l'essence bien plus fréquente. Camps compris : la même fonction sert tous les monstres non boss.
 local RARE_ESSENCE_CHANCE = 0.35
@@ -235,7 +235,16 @@ function LootService.monsterDrop(
 			})
 		end
 	end
-	if #reward.materials == 0 then
+	local equipment = Loot.monsterEquipment(
+		ForgeService.lootContext,
+		ProgressionService.levelOf(player),
+		level,
+		rng
+	)
+	if equipment then
+		table.insert(reward.equipment, equipment)
+	end
+	if #reward.materials == 0 and #reward.equipment == 0 then
 		return nil
 	end
 	return LootService.apply(player, "monstre", reward)

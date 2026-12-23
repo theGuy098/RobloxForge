@@ -174,6 +174,55 @@ end)
 startFeature("worldEvents", "WorldEventService", function()
 	return require(script.services.WorldEventService)
 end)
+startFeature("death", "DeathService", function()
+	return require(script.services.DeathService)
+end)
+startFeature("atelier", "RepairService", function()
+	return require(script.services.RepairService)
+end)
+startFeature("hazards", "HazardService", function()
+	return require(script.services.HazardService)
+end)
+startFeature("worldState", "WorldStateService", function()
+	return require(script.services.WorldStateService)
+end)
+if ServerConfig.features.worldState then
+	startFeature("chantiers", "ChantierService", function()
+		return {
+			start = function()
+				local DataService = require(script.persistence.DataService)
+				local Transaction = require(Shared.logic.Transaction)
+				require(script.services.ChantierService).start({
+					world = require(script.services.WorldStateService),
+					bag = function(player: Player, source: string): any
+						local data: any = DataService.get(player)
+						return data and data[source]
+					end,
+					take = function(player: Player, source: string, ops: { any }): boolean
+						local data: any = DataService.get(player)
+						if data == nil then
+							return false
+						end
+						local ok, result = Transaction.apply(data[source], ops)
+						if ok then
+							data[source] = result
+						end
+						return ok
+					end,
+				})
+			end,
+		}
+	end)
+	startFeature("cityAttacks", "CityAttackService", function()
+		return {
+			start = function()
+				require(script.services.CityAttackService).start({
+					world = require(script.services.WorldStateService),
+				})
+			end,
+		}
+	end)
+end
 if AntiCheatService then
 	local ok, err = pcall(AntiCheatService.start)
 	if not ok then

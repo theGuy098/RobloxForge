@@ -15,7 +15,8 @@ type Definition = {
 
 return function(_validators: any): { Definition }
 	return {
-		-- Résumé de la dernière mort : { ecusLost, durabilityLossPct, xpDebt, damagedItems, graveSeconds? }.
+		-- Résumé de la dernière mort : { cause, xpLost, levelsLost, durabilityLossPct, damagedItems, brokenItems,
+		-- droppedItems }.
 		-- Poussé une fois par mort appliquée, jamais en réponse à une requête du client.
 		{
 			name = "DeathState",

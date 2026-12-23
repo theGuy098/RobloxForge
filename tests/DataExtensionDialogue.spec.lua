@@ -27,9 +27,9 @@ end
 return function()
 	describe("version 9 : récompenses de dialogue", function()
 		it(
-			"la version courante est 10 et un profil neuf n'a aucune récompense accordée",
+			"la version courante est 11 et un profil neuf n'a aucune récompense accordée",
 			function()
-				expect(schema.currentVersion).to.equal(10)
+				expect(schema.currentVersion).to.equal(11)
 				local data = schema.default(1000)
 				expect(#data.dialogueRewarded).to.equal(0)
 				expect(schema.validate(data)).to.equal(true)
@@ -43,16 +43,17 @@ return function()
 		end)
 
 		it(
-			"migre un profil v8 : étapes v8->v9 et v9->v10, liste vide ajoutée, reste inchangé",
+			"migre un profil v8 : étapes v8->v9 puis jusqu'à v11, liste vide ajoutée, reste inchangé",
 			function()
 				local v8 = legacyV8()
 				v8.ecus = 421
 				local result, steps, err = schema.migrate(v8, 2000)
 				expect(err).to.equal(nil)
-				expect(#steps).to.equal(2)
+				expect(#steps).to.equal(3)
 				expect(steps[1]).to.equal("v8->v9")
 				expect(steps[2]).to.equal("v9->v10")
-				expect(result.schemaVersion).to.equal(10)
+				expect(steps[3]).to.equal("v10->v11")
+				expect(result.schemaVersion).to.equal(11)
 				expect(#result.dialogueRewarded).to.equal(0)
 				expect(result.ecus).to.equal(421)
 				expect(result.house).to.equal("1")

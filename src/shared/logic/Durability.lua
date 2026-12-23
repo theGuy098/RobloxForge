@@ -44,6 +44,44 @@ export type Item = {
 
 local Durability = {}
 
+-- Objets du profil : durabilité en points sur 100, absente = 100.
+Durability.ITEM_MAX = 100
+-- Un objet brisé (0) garde cette part de ses statistiques : faible, mais jamais détruit.
+Durability.BROKEN_EFFICIENCY = 0.3
+
+-- Durabilité d'un objet du profil, entière, de 0 à 100. Un objet illisible compte comme neuf.
+function Durability.itemPct(item: any): number
+	local value = if type(item) == "table" then item.durability else nil
+	if type(value) ~= "number" or value ~= value then
+		return Durability.ITEM_MAX
+	end
+	return math.clamp(math.floor(value), 0, Durability.ITEM_MAX)
+end
+
+function Durability.isBroken(item: any): boolean
+	return Durability.itemPct(item) == 0
+end
+
+-- Part des statistiques que l'objet donne : 1 neuf, `floorEfficiency` presque brisé, 0,3 brisé.
+function Durability.itemEfficiency(item: any): number
+	local pct = Durability.itemPct(item)
+	if pct == 0 then
+		return Durability.BROKEN_EFFICIENCY
+	end
+	local floor = Durability.DEFAULT_CONFIG.floorEfficiency
+	return floor + (1 - floor) * pct / Durability.ITEM_MAX
+end
+
+-- Use un objet de `points` (entier). Renvoie les points réellement perdus.
+function Durability.wearItem(item: any, points: number): number
+	local before = Durability.itemPct(item)
+	local after = math.max(0, before - math.max(0, math.floor(points)))
+	if after ~= before then
+		item.durability = after
+	end
+	return before - after
+end
+
 Durability.DEFAULT_CONFIG = {
 	wearPerHit = { dealt = 0.5, taken = 1 },
 	floorEfficiency = 0.6,

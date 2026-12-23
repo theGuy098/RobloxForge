@@ -1,0 +1,1440 @@
+{
+ "domaine": "braise_cruxmont",
+ "unite": "1 unité = 1 stud, origine au centre de la base (z = 0), Z haut, façade vers -Y (GLB : Y haut, façade vers +Z). Toutes les positions ci-dessous sont en (x, y, z) Blender ; en Roblox : (x, z, -y).",
+ "collisions": "[cx, cy, cz, tx, ty, tz, rz, pente] : centre, taille, rotation autour de Z puis pente autour de X local, en degrés",
+ "interieur": "`interieur` : second GLB à poser au même endroit, à charger seulement de près",
+ "pieces": {
+  "Stone": "roche, basalte, gros œuvre",
+  "Wall": "second ton de pierre",
+  "Roof": "couverture, obsidienne ou tôle",
+  "Trim": "cuivre, ferrures, métal",
+  "Wood": "bois, charpente",
+  "Accent": "cuir, linge, dorure ou décor coloré",
+  "Glow": "lave, feux, fenêtres allumées (Neon)",
+  "Glass": "verre"
+ },
+ "styles": {
+  "brasillon": {
+   "Stone": {
+    "couleur": [
+     66,
+     59,
+     62
+    ],
+    "matiere": "Basalt",
+    "variante": null
+   },
+   "Wall": {
+    "couleur": [
+     96,
+     84,
+     80
+    ],
+    "matiere": "Basalt",
+    "variante": null
+   },
+   "Roof": {
+    "couleur": [
+     44,
+     38,
+     50
+    ],
+    "matiere": "Marble",
+    "variante": "RF_marbre_noir"
+   },
+   "Trim": {
+    "couleur": [
+     176,
+     92,
+     50
+    ],
+    "matiere": "Metal",
+    "variante": "RF_metal_martele"
+   },
+   "Wood": {
+    "couleur": [
+     92,
+     58,
+     40
+    ],
+    "matiere": "Wood",
+    "variante": "RF_bois"
+   },
+   "Accent": {
+    "couleur": [
+     158,
+     40,
+     32
+    ],
+    "matiere": "Leather",
+    "variante": "RF_cuir"
+   },
+   "Glow": {
+    "couleur": [
+     255,
+     122,
+     38
+    ],
+    "matiere": "Neon",
+    "variante": null
+   },
+   "Glass": {
+    "couleur": [
+     58,
+     46,
+     58
+    ],
+    "matiere": "Glass",
+    "variante": "RF_verre_souffle"
+   }
+  },
+  "cruxmont": {
+   "Stone": {
+    "couleur": [
+     102,
+     112,
+     122
+    ],
+    "matiere": "Rock",
+    "variante": null
+   },
+   "Wall": {
+    "couleur": [
+     138,
+     142,
+     144
+    ],
+    "matiere": "Limestone",
+    "variante": "RF_pierre_taille"
+   },
+   "Roof": {
+    "couleur": [
+     92,
+     88,
+     92
+    ],
+    "matiere": "Metal",
+    "variante": "RF_metal_martele"
+   },
+   "Trim": {
+    "couleur": [
+     176,
+     96,
+     58
+    ],
+    "matiere": "CorrodedMetal",
+    "variante": "RF_metal_martele"
+   },
+   "Wood": {
+    "couleur": [
+     122,
+     88,
+     58
+    ],
+    "matiere": "Wood",
+    "variante": "RF_bois"
+   },
+   "Accent": {
+    "couleur": [
+     196,
+     142,
+     58
+    ],
+    "matiere": "Fabric",
+    "variante": "RF_tapis"
+   },
+   "Glow": {
+    "couleur": [
+     255,
+     196,
+     104
+    ],
+    "matiere": "Neon",
+    "variante": null
+   },
+   "Glass": {
+    "couleur": [
+     130,
+     176,
+     190
+    ],
+    "matiere": "Glass",
+    "variante": "RF_verre_souffle"
+   }
+  },
+  "porte": {
+   "Stone": {
+    "couleur": [
+     58,
+     52,
+     56
+    ],
+    "matiere": "Basalt",
+    "variante": null
+   },
+   "Wall": {
+    "couleur": [
+     88,
+     78,
+     78
+    ],
+    "matiere": "Basalt",
+    "variante": null
+   },
+   "Roof": {
+    "couleur": [
+     36,
+     31,
+     42
+    ],
+    "matiere": "Marble",
+    "variante": "RF_marbre_noir"
+   },
+   "Trim": {
+    "couleur": [
+     150,
+     80,
+     48
+    ],
+    "matiere": "Metal",
+    "variante": "RF_metal_martele"
+   },
+   "Accent": {
+    "couleur": [
+     214,
+     158,
+     66
+    ],
+    "matiere": "Metal",
+    "variante": "RF_metal_martele"
+   },
+   "Glow": {
+    "couleur": [
+     255,
+     112,
+     34
+    ],
+    "matiere": "Neon",
+    "variante": null
+   }
+  },
+  "cendre": {
+   "Stone": {
+    "couleur": [
+     62,
+     56,
+     60
+    ],
+    "matiere": "Basalt",
+    "variante": null
+   },
+   "Wall": {
+    "couleur": [
+     92,
+     86,
+     86
+    ],
+    "matiere": "Basalt",
+    "variante": null
+   },
+   "Roof": {
+    "couleur": [
+     38,
+     33,
+     44
+    ],
+    "matiere": "Marble",
+    "variante": "RF_marbre_noir"
+   },
+   "Trim": {
+    "couleur": [
+     122,
+     74,
+     54
+    ],
+    "matiere": "CorrodedMetal",
+    "variante": "RF_cuivre"
+   },
+   "Accent": {
+    "couleur": [
+     228,
+     150,
+     60
+    ],
+    "matiere": "Fabric",
+    "variante": "RF_plumes"
+   },
+   "Glow": {
+    "couleur": [
+     255,
+     122,
+     38
+    ],
+    "matiere": "Neon",
+    "variante": null
+   },
+   "Wood": {
+    "couleur": [
+     78,
+     62,
+     56
+    ],
+    "matiere": "Wood",
+    "variante": "RF_ecorce"
+   }
+  }
+ },
+ "modeles": [
+  {
+   "nom": "porte_braise_fermee",
+   "fichier": "porte_braise_fermee.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "porte monumentale",
+   "unique": true,
+   "triangles": {
+    "Accent": 7058,
+    "Glow": 540,
+    "Roof": 3960,
+    "Stone": 6774,
+    "Trim": 9700,
+    "Wall": 4150,
+    "total": 32182
+   },
+   "taille": [
+    251.5,
+    101.1,
+    253.6
+   ],
+   "emprise": {
+    "min": [
+     -125.7,
+     -67.5,
+     0.0
+    ],
+    "max": [
+     125.8,
+     33.6,
+     253.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     214,
+     158,
+     66
+    ],
+    "Glow": [
+     255,
+     112,
+     34
+    ],
+    "Roof": [
+     36,
+     31,
+     42
+    ],
+    "Stone": [
+     58,
+     52,
+     56
+    ],
+    "Trim": [
+     150,
+     80,
+     48
+    ],
+    "Wall": [
+     88,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Porte de Braise close : tenailles géantes tenant une braise à 214 studs, huit médaillons éteints, fêlure d'or, chaînes tendues, rigoles à sec. Sert jusqu'au chapitre 7.",
+   "collisions": [
+    [
+     -78.0,
+     0.0,
+     60.0,
+     84,
+     58,
+     120,
+     0.0,
+     0.0
+    ],
+    [
+     -63.0,
+     -44.0,
+     10.0,
+     32,
+     34,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     -86.0,
+     -38.0,
+     2.5,
+     26,
+     26,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0,
+     60.0,
+     84,
+     58,
+     120,
+     0.0,
+     0.0
+    ],
+    [
+     63.0,
+     -44.0,
+     10.0,
+     32,
+     34,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     86.0,
+     -38.0,
+     2.5,
+     26,
+     26,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     6.0,
+     58.0,
+     68,
+     7,
+     112,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.4,
+     76,
+     66,
+     2.8,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -41.42,
+     0.91,
+     92,
+     17.23,
+     1.0,
+     0.0,
+     9.35
+    ]
+   ],
+   "points": [
+    {
+     "genre": "braise",
+     "pos": [
+      0.0,
+      -44.0,
+      214.0
+     ],
+     "rz": 0.0,
+     "portee": 60,
+     "note": "lumière principale, visible de loin"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      -86.0,
+      -38.0,
+      6.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "garde",
+     "pos": [
+      -40.0,
+      -56.0,
+      0.0
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      86.0,
+      -38.0,
+      6.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "garde",
+     "pos": [
+      40.0,
+      -56.0,
+      0.0
+     ],
+     "rz": 180.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "grande_porte",
+     "pos": [
+      0.0,
+      6.0,
+      2.8
+     ],
+     "largeur": 68.0,
+     "hauteur": 112.0,
+     "rz": 0.0
+    }
+   ],
+   "lointain": "utiliser LOD2 au-delà de 1 500 studs ; garder la braise en Neon même de très loin",
+   "lod_fichier": "porte_braise_fermee_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 1085,
+    "Glow": 312,
+    "Roof": 1797,
+    "Stone": 1994,
+    "Trim": 3442,
+    "Wall": 1015,
+    "total": 9645
+   },
+   "lod2_fichier": "porte_braise_fermee_LOD2.glb",
+   "triangles_lod2": {
+    "Accent": 129,
+    "Glow": 64,
+    "Roof": 370,
+    "Stone": 243,
+    "Trim": 565,
+    "Wall": 139,
+    "total": 1510
+   }
+  },
+  {
+   "nom": "porte_braise_ouverte",
+   "fichier": "porte_braise_ouverte.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "porte monumentale",
+   "unique": true,
+   "triangles": {
+    "Accent": 7058,
+    "Glow": 2512,
+    "Roof": 2875,
+    "Stone": 6729,
+    "Trim": 9700,
+    "Wall": 4198,
+    "total": 33072
+   },
+   "taille": [
+    251.3,
+    108.0,
+    274.8
+   ],
+   "emprise": {
+    "min": [
+     -125.8,
+     -67.6,
+     0.0
+    ],
+    "max": [
+     125.5,
+     40.4,
+     274.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     214,
+     158,
+     66
+    ],
+    "Glow": [
+     255,
+     112,
+     34
+    ],
+    "Roof": [
+     36,
+     31,
+     42
+    ],
+    "Stone": [
+     58,
+     52,
+     56
+    ],
+    "Trim": [
+     150,
+     80,
+     48
+    ],
+    "Wall": [
+     88,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Porte de Braise ouverte (quête c7_10) : vantaux ouverts vers l'intérieur, huit feux allumés, mâchoires desserrées, braise en flammes, lave dans les rigoles, chaînes brisées.",
+   "collisions": [
+    [
+     -78.0,
+     0.0,
+     60.0,
+     84,
+     58,
+     120,
+     0.0,
+     0.0
+    ],
+    [
+     -63.0,
+     -44.0,
+     10.0,
+     32,
+     34,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     -86.0,
+     -38.0,
+     2.5,
+     26,
+     26,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     -31.0,
+     23.0,
+     58.0,
+     7,
+     34,
+     112,
+     0.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0,
+     60.0,
+     84,
+     58,
+     120,
+     0.0,
+     0.0
+    ],
+    [
+     63.0,
+     -44.0,
+     10.0,
+     32,
+     34,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     86.0,
+     -38.0,
+     2.5,
+     26,
+     26,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     31.0,
+     23.0,
+     58.0,
+     7,
+     34,
+     112,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.4,
+     76,
+     66,
+     2.8,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -41.42,
+     0.91,
+     92,
+     17.23,
+     1.0,
+     0.0,
+     9.35
+    ]
+   ],
+   "points": [
+    {
+     "genre": "braise",
+     "pos": [
+      0.0,
+      -44.0,
+      214.0
+     ],
+     "rz": 0.0,
+     "portee": 60,
+     "note": "lumière principale, visible de loin"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      -86.0,
+      -38.0,
+      6.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "garde",
+     "pos": [
+      -40.0,
+      -56.0,
+      0.0
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      86.0,
+      -38.0,
+      6.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "garde",
+     "pos": [
+      40.0,
+      -56.0,
+      0.0
+     ],
+     "rz": 180.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "grande_porte",
+     "pos": [
+      0.0,
+      6.0,
+      2.8
+     ],
+     "largeur": 68.0,
+     "hauteur": 112.0,
+     "rz": 0.0
+    }
+   ],
+   "lointain": "utiliser LOD2 au-delà de 1 500 studs ; garder la braise en Neon même de très loin",
+   "lod_fichier": "porte_braise_ouverte_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 1099,
+    "Glow": 946,
+    "Roof": 1331,
+    "Stone": 1991,
+    "Trim": 3488,
+    "Wall": 1060,
+    "total": 9915
+   },
+   "lod2_fichier": "porte_braise_ouverte_LOD2.glb",
+   "triangles_lod2": {
+    "Accent": 133,
+    "Glow": 165,
+    "Roof": 356,
+    "Stone": 223,
+    "Trim": 576,
+    "Wall": 167,
+    "total": 1620
+   }
+  },
+  {
+   "nom": "porte_braise_cadre",
+   "fichier": "porte_braise_cadre.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "porte animée",
+   "unique": true,
+   "triangles": {
+    "Accent": 1912,
+    "Glow": 372,
+    "Roof": 2232,
+    "Stone": 6776,
+    "Trim": 6004,
+    "Wall": 4088,
+    "total": 21384
+   },
+   "taille": [
+    250.5,
+    100.1,
+    253.6
+   ],
+   "emprise": {
+    "min": [
+     -125.1,
+     -67.1,
+     0.0
+    ],
+    "max": [
+     125.4,
+     33.0,
+     253.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     214,
+     158,
+     66
+    ],
+    "Glow": [
+     255,
+     112,
+     34
+    ],
+    "Roof": [
+     36,
+     31,
+     42
+    ],
+    "Stone": [
+     58,
+     52,
+     56
+    ],
+    "Trim": [
+     150,
+     80,
+     48
+    ],
+    "Wall": [
+     88,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Porte close sans ses vantaux : à employer avec les deux vantaux séparés pour jouer l'ouverture.",
+   "collisions": [
+    [
+     -78.0,
+     0.0,
+     60.0,
+     84,
+     58,
+     120,
+     0.0,
+     0.0
+    ],
+    [
+     -63.0,
+     -44.0,
+     10.0,
+     32,
+     34,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     -86.0,
+     -38.0,
+     2.5,
+     26,
+     26,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     78.0,
+     0.0,
+     60.0,
+     84,
+     58,
+     120,
+     0.0,
+     0.0
+    ],
+    [
+     63.0,
+     -44.0,
+     10.0,
+     32,
+     34,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     86.0,
+     -38.0,
+     2.5,
+     26,
+     26,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.4,
+     76,
+     66,
+     2.8,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -41.42,
+     0.91,
+     92,
+     17.23,
+     1.0,
+     0.0,
+     9.35
+    ]
+   ],
+   "points": [
+    {
+     "genre": "braise",
+     "pos": [
+      0.0,
+      -44.0,
+      214.0
+     ],
+     "rz": 0.0,
+     "portee": 60,
+     "note": "lumière principale, visible de loin"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      -86.0,
+      -38.0,
+      6.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "garde",
+     "pos": [
+      -40.0,
+      -56.0,
+      0.0
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      86.0,
+      -38.0,
+      6.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "garde",
+     "pos": [
+      40.0,
+      -56.0,
+      0.0
+     ],
+     "rz": 180.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "grande_porte",
+     "pos": [
+      0.0,
+      6.0,
+      2.8
+     ],
+     "largeur": 68.0,
+     "hauteur": 112.0,
+     "rz": 0.0
+    }
+   ],
+   "lointain": "utiliser LOD2 au-delà de 1 500 studs ; garder la braise en Neon même de très loin",
+   "vantaux": {
+    "porte_braise_vantail_gauche": {
+     "gond": [
+      -34.0,
+      6.0,
+      2.8
+     ],
+     "ouvert_rz": 82
+    },
+    "porte_braise_vantail_droit": {
+     "gond": [
+      34.0,
+      6.0,
+      2.8
+     ],
+     "ouvert_rz": -82
+    }
+   },
+   "lod_fichier": "porte_braise_cadre_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 236,
+    "Glow": 168,
+    "Roof": 676,
+    "Stone": 1904,
+    "Trim": 2108,
+    "Wall": 1280,
+    "total": 6372
+   }
+  },
+  {
+   "nom": "porte_braise_vantail_gauche",
+   "fichier": "porte_braise_vantail_gauche.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "porte animée",
+   "unique": false,
+   "triangles": {
+    "Accent": 2602,
+    "Glow": 84,
+    "Roof": 864,
+    "Trim": 1848,
+    "total": 5398
+   },
+   "taille": [
+    37.7,
+    9.6,
+    112.0
+   ],
+   "emprise": {
+    "min": [
+     -2.6,
+     -6.2,
+     0.0
+    ],
+    "max": [
+     35.2,
+     3.4,
+     112.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     214,
+     158,
+     66
+    ],
+    "Glow": [
+     255,
+     112,
+     34
+    ],
+    "Roof": [
+     36,
+     31,
+     42
+    ],
+    "Trim": [
+     150,
+     80,
+     48
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Vantail gauche, origine au gond ; tourner de 0 à +82 degrés autour de Z."
+  },
+  {
+   "nom": "porte_braise_vantail_droit",
+   "fichier": "porte_braise_vantail_droit.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "porte animée",
+   "unique": false,
+   "triangles": {
+    "Accent": 2544,
+    "Glow": 84,
+    "Roof": 864,
+    "Trim": 1848,
+    "total": 5340
+   },
+   "taille": [
+    37.5,
+    9.6,
+    112.0
+   ],
+   "emprise": {
+    "min": [
+     -34.9,
+     -6.2,
+     0.0
+    ],
+    "max": [
+     2.6,
+     3.4,
+     112.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     214,
+     158,
+     66
+    ],
+    "Glow": [
+     255,
+     112,
+     34
+    ],
+    "Roof": [
+     36,
+     31,
+     42
+    ],
+    "Trim": [
+     150,
+     80,
+     48
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Vantail droit, origine au gond ; tourner de 0 à -82 degrés autour de Z."
+  },
+  {
+   "nom": "muraille_cendre_a",
+   "fichier": "muraille_cendre_a.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "module de muraille",
+   "unique": false,
+   "triangles": {
+    "Stone": 4952,
+    "Wall": 2452,
+    "total": 7404
+   },
+   "taille": [
+    170.7,
+    88.8,
+    140.1
+   ],
+   "emprise": {
+    "min": [
+     -85.1,
+     -55.9,
+     0.0
+    ],
+    "max": [
+     85.6,
+     32.9,
+     140.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     58,
+     52,
+     56
+    ],
+    "Wall": [
+     88,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Muraille de Cendre, module courant : orgues de basalte en gradins, crête brisée, congères de cendre.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     50.0,
+     160,
+     60,
+     100,
+     0.0,
+     0.0
+    ]
+   ],
+   "raccord": "module de 160 studs le long de X ; poser le suivant à x + 160 ; la porte (240 de large) se raccorde à x = ±200",
+   "lod_fichier": "muraille_cendre_a_LOD1.glb",
+   "triangles_lod1": {
+    "Stone": 1302,
+    "Wall": 541,
+    "total": 1843
+   },
+   "lod2_fichier": "muraille_cendre_a_LOD2.glb",
+   "triangles_lod2": {
+    "Stone": 234,
+    "Wall": 129,
+    "total": 363
+   }
+  },
+  {
+   "nom": "muraille_cendre_b",
+   "fichier": "muraille_cendre_b.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "module de muraille",
+   "unique": false,
+   "triangles": {
+    "Glow": 594,
+    "Roof": 952,
+    "Stone": 5224,
+    "Wall": 2112,
+    "total": 8882
+   },
+   "taille": [
+    171.3,
+    94.4,
+    142.4
+   ],
+   "emprise": {
+    "min": [
+     -85.8,
+     -61.7,
+     0.0
+    ],
+    "max": [
+     85.5,
+     32.7,
+     142.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     112,
+     34
+    ],
+    "Roof": [
+     36,
+     31,
+     42
+    ],
+    "Stone": [
+     58,
+     52,
+     56
+    ],
+    "Wall": [
+     88,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Muraille de Cendre, coulée figée : une ancienne langue de lave a débordé la crête et durci, braises dans les fentes.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     50.0,
+     160,
+     60,
+     100,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      0.0,
+      -40.0,
+      6.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "raccord": "module de 160 studs le long de X ; poser le suivant à x + 160 ; la porte (240 de large) se raccorde à x = ±200",
+   "lod_fichier": "muraille_cendre_b_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 180,
+    "Roof": 238,
+    "Stone": 1334,
+    "Wall": 493,
+    "total": 2245
+   },
+   "lod2_fichier": "muraille_cendre_b_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 26,
+    "Roof": 109,
+    "Stone": 205,
+    "Wall": 97,
+    "total": 437
+   }
+  },
+  {
+   "nom": "muraille_cendre_c",
+   "fichier": "muraille_cendre_c.glb",
+   "style": "porte",
+   "lot": 1,
+   "categorie": "module de muraille",
+   "unique": false,
+   "triangles": {
+    "Glow": 534,
+    "Roof": 3416,
+    "Stone": 4940,
+    "Trim": 2082,
+    "Wall": 2494,
+    "total": 13466
+   },
+   "taille": [
+    170.9,
+    84.7,
+    149.6
+   ],
+   "emprise": {
+    "min": [
+     -85.5,
+     -51.5,
+     0.0
+    ],
+    "max": [
+     85.4,
+     33.2,
+     149.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     112,
+     34
+    ],
+    "Roof": [
+     36,
+     31,
+     42
+    ],
+    "Stone": [
+     58,
+     52,
+     56
+    ],
+    "Trim": [
+     150,
+     80,
+     48
+    ],
+    "Wall": [
+     88,
+     78,
+     78
+    ]
+   },
+   "biomes": [
+    "plaine_cendres",
+    "volcan_actif"
+   ],
+   "notes": "Muraille de Cendre, poste de guet abandonné : tourelle de cuivre brûlé accrochée à la crête, brasero, passerelle et chaînes.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     50.0,
+     160,
+     60,
+     100,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "feu",
+     "pos": [
+      -34.0,
+      -16.0,
+      128.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "garde",
+     "pos": [
+      14.0,
+      -26.0,
+      97.0
+     ],
+     "rz": 180.0
+    }
+   ],
+   "raccord": "module de 160 studs le long de X ; poser le suivant à x + 160 ; la porte (240 de large) se raccorde à x = ±200",
+   "lod_fichier": "muraille_cendre_c_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 144,
+    "Roof": 920,
+    "Stone": 1318,
+    "Trim": 606,
+    "Wall": 553,
+    "total": 3541
+   },
+   "lod2_fichier": "muraille_cendre_c_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 25,
+    "Roof": 23,
+    "Stone": 363,
+    "Trim": 102,
+    "Wall": 154,
+    "total": 667
+   }
+  }
+ ]
+}

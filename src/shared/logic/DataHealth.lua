@@ -50,6 +50,10 @@ local COUNTER: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.counter
 local STEP: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.step }
 local MASTERY_LEVEL: Rule = { integer = true, min = 1, max = DataSchema.LIMITS.masteryLevel }
 local VOLUME: Rule = { min = 0, max = 1 }
+-- Version 11.
+local DURABILITY: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.durabilityMax }
+local UPGRADE: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.upgradeMax }
+local POWER: Rule = { min = -DataSchema.LIMITS.counter, max = DataSchema.LIMITS.counter }
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -257,19 +261,81 @@ local function checkStats(entries: { Entry }, data: { [any]: any })
 	checkMap(entries, data, "consumables", "consumables", false, countEntry)
 end
 
-local function checkItems(entries: { Entry }, data: { [any]: any })
-	checkMap(entries, data, "items", "items", false, function(_, map, id, path)
-		local item = map[id]
-		-- Un objet sans définition ni rareté ne peut pas être rendu : on le retire.
-		if type(item) ~= "table" or not isText(item.defId) or not isText(item.rarity) then
-			map[id] = nil
-			note(entries, path .. " : objet illisible, retiré", true)
-			return
+-- Champs facultatifs d'un objet (version 11). Jamais de cadeau : une durabilité illisible vaut 0 (à
+-- réparer), une amélioration illisible vaut 0, un nom illisible est retiré (un nom d'artisan donne un bonus),
+-- un « objet d'histoire » illisible reste protégé.
+local function checkItemExtras(entries: { Entry }, item: { [any]: any }, path: string)
+	if item.durability ~= nil then
+		checkNumber(entries, item, "durability", path .. ".durability", DURABILITY)
+	end
+	if item.upgrade ~= nil then
+		checkNumber(entries, item, "upgrade", path .. ".upgrade", UPGRADE)
+	end
+	for _, key in { "smithName", "givenName" } do
+		if item[key] ~= nil and not DataSchema.isName(item[key]) then
+			item[key] = nil
+			note(entries, path .. "." .. key .. " : nom illisible, retiré", true)
 		end
-		checkNumber(entries, item, "itemLevel", path .. ".itemLevel", COUNT)
-		checkNumber(entries, item, "power", path .. ".power", FINITE)
-		checkBoolean(entries, item, "damaged", path .. ".damaged", false)
-	end)
+	end
+	local history = item.history
+	if history ~= nil then
+		local kept: { string } = {}
+		local changed = type(history) ~= "table"
+		if type(history) == "table" then
+			local indices: { number } = {}
+			for index in history do
+				if type(index) == "number" then
+					table.insert(indices, index)
+				else
+					changed = true
+				end
+			end
+			table.sort(indices)
+			for position, index in indices do
+				local line = history[index]
+				if
+					index == position
+					and #kept < DataSchema.LIMITS.historyLines
+					and DataSchema.isHistoryLine(line)
+				then
+					table.insert(kept, line)
+				else
+					changed = true
+					if
+						DataSchema.isHistoryLine(line)
+						and #kept < DataSchema.LIMITS.historyLines
+					then
+						table.insert(kept, line)
+					end
+				end
+			end
+		end
+		if changed then
+			item.history = kept
+			note(entries, path .. ".history : lignes illisibles ou en trop retirées", true)
+		end
+	end
+	if item.storyItem ~= nil then
+		checkBoolean(entries, item, "storyItem", path .. ".storyItem", true)
+	end
+end
+
+local function checkItem(entries: { Entry }, map: { [any]: any }, id: any, path: string)
+	local item = map[id]
+	-- Un objet sans définition ni rareté ne peut pas être rendu : on le retire.
+	if type(item) ~= "table" or not isText(item.defId) or not isText(item.rarity) then
+		map[id] = nil
+		note(entries, path .. " : objet illisible, retiré", true)
+		return
+	end
+	checkNumber(entries, item, "itemLevel", path .. ".itemLevel", COUNTER)
+	checkNumber(entries, item, "power", path .. ".power", POWER)
+	checkBoolean(entries, item, "damaged", path .. ".damaged", false)
+	checkItemExtras(entries, item, path)
+end
+
+local function checkItems(entries: { Entry }, data: { [any]: any })
+	checkMap(entries, data, "items", "items", false, checkItem)
 end
 
 local function checkBooks(entries: { Entry }, data: { [any]: any })
@@ -882,6 +948,286 @@ local function checkLastPlace(entries: { Entry }, data: { [any]: any })
 	note(entries, "lastPlace : identifiant illisible, retiré (réapparition à l'Anse)", true)
 end
 
+-- ---------------------------------------------------------------------------
+-- Champs de la version 11. Même politique : un acquis (choix d'histoire, page, matériau, coffre) n'est jamais
+-- remis à zéro ; le reste revient à une valeur sûre qui ne donne rien.
+-- ---------------------------------------------------------------------------
+
+local function resetText(entries: { Entry }, holder: { [any]: any }, key: string, path: string)
+	local value = holder[key]
+	if value ~= "" and not isIdText(value) then
+		holder[key] = ""
+		note(entries, path .. " : identifiant illisible, remis à « aucun »", true)
+	end
+end
+
+-- Table attendue, sinon valeur par défaut.
+local function section(entries: { Entry }, data: { [any]: any }, key: string): { [any]: any }
+	local value = data[key]
+	if type(value) ~= "table" then
+		value = DataSchema.worldDefaults()[key]
+		data[key] = value
+		note(entries, key .. " : table attendue, valeurs par défaut", true)
+	end
+	return value
+end
+
+-- Carte de petits nombres : entrées illisibles retirées, valeurs ramenées dans les bornes, taille bornée.
+local function checkLevels(
+	entries: { Entry },
+	holder: { [any]: any },
+	key: string,
+	path: string,
+	rule: Rule,
+	max: number
+)
+	checkMap(entries, holder, key, path, false, function(_, map, id, entryPath)
+		if not isIdText(id) or not isFinite(map[id]) then
+			map[id] = nil
+			note(entries, entryPath .. " : entrée illisible, retirée", true)
+		else
+			checkNumber(entries, map, id, entryPath, rule)
+		end
+	end)
+	capEntries(entries, holder[key], max, path)
+end
+
+local function checkIdList(
+	entries: { Entry },
+	holder: { [any]: any },
+	key: string,
+	path: string,
+	max: number,
+	isValue: (any) -> boolean
+)
+	local list = holder[key]
+	local kept = {}
+	local changed = type(list) ~= "table"
+	if type(list) == "table" then
+		for _, value in list do
+			if isValue(value) and #kept < max then
+				table.insert(kept, value)
+			else
+				changed = true
+			end
+		end
+		changed = changed or countEntries(list) ~= #list
+	end
+	if changed then
+		holder[key] = kept
+		note(entries, path .. " : liste illisible ou trop longue, nettoyée", true)
+	end
+end
+
+local function checkStoryFlags(entries: { Entry }, data: { [any]: any })
+	local flags = data.storyFlags
+	local L = DataSchema.LIMITS
+	if type(flags) ~= "table" or countEntries(flags) > L.storyFlags then
+		unrepairable(entries, "storyFlags", flags)
+		return
+	end
+	for id, value in flags do
+		if not isIdText(id) or type(value) ~= "string" or #value > L.flagValue then
+			unrepairable(entries, "storyFlags." .. show(id), value)
+			return
+		end
+	end
+end
+
+local function checkVault(entries: { Entry }, vault: { [any]: any }, path: string)
+	local L = DataSchema.LIMITS
+	for _, key in { "materials", "consumables" } do
+		local stacks = vault[key]
+		local where = path .. "." .. key
+		if type(stacks) ~= "table" or countEntries(stacks) > L.townStacks then
+			unrepairable(entries, where, stacks)
+		else
+			for id, count in stacks do
+				if not isIdText(id) or not isFinite(count) then
+					unrepairable(entries, where .. "." .. show(id), count)
+				else
+					checkNumber(entries, stacks, id, where .. "." .. id, COUNTER)
+				end
+			end
+		end
+	end
+	if type(vault.items) ~= "table" or countEntries(vault.items) > L.townItems then
+		unrepairable(entries, path .. ".items", vault.items)
+		return
+	end
+	checkMap(entries, vault, "items", path .. ".items", false, checkItem)
+end
+
+local function checkTownStorage(entries: { Entry }, data: { [any]: any })
+	local towns = data.townStorage
+	if type(towns) ~= "table" or countEntries(towns) > DataSchema.LIMITS.towns then
+		unrepairable(entries, "townStorage", towns)
+		return
+	end
+	local ids: { string } = {}
+	for cityId, vault in towns do
+		if not isIdText(cityId) or type(vault) ~= "table" then
+			unrepairable(entries, "townStorage." .. show(cityId), vault)
+			return
+		end
+		table.insert(ids, cityId)
+	end
+	table.sort(ids)
+	local seen: { [any]: boolean } = {}
+	if type(data.items) == "table" then
+		for uid in data.items do
+			seen[uid] = true
+		end
+	end
+	for _, cityId in ids do
+		local vault = towns[cityId]
+		local path = "townStorage." .. cityId
+		checkVault(entries, vault, path)
+		-- Un même objet à deux endroits serait une copie : celui du sac, puis de la première ville, est gardé.
+		if type(vault.items) == "table" then
+			for uid in vault.items do
+				if seen[uid] then
+					vault.items[uid] = nil
+					note(entries, path .. ".items." .. tostring(uid) .. " : copie retirée", true)
+				else
+					seen[uid] = true
+				end
+			end
+		end
+	end
+end
+
+local function checkWorld(entries: { Entry }, data: { [any]: any })
+	local L = DataSchema.LIMITS
+	if data.storyFlags ~= nil then
+		checkStoryFlags(entries, data)
+	end
+	if data.mark ~= nil then
+		local mark = section(entries, data, "mark")
+		checkNumber(
+			entries,
+			mark,
+			"design",
+			"mark.design",
+			{ integer = true, min = 1, max = L.markDesigns }
+		)
+		checkNumber(
+			entries,
+			mark,
+			"shards",
+			"mark.shards",
+			{ integer = true, min = 0, max = L.markShards }
+		)
+		checkBoolean(entries, mark, "hidden", "mark.hidden", false)
+	end
+	if data.factions ~= nil then
+		local factions = section(entries, data, "factions")
+		resetText(entries, factions, "public", "factions.public")
+		resetText(entries, factions, "hidden", "factions.hidden")
+		checkNumber(
+			entries,
+			factions,
+			"suspicion",
+			"factions.suspicion",
+			{ integer = true, min = 0, max = L.suspicion }
+		)
+		checkLevels(
+			entries,
+			factions,
+			"ranks",
+			"factions.ranks",
+			{ integer = true, min = 0, max = L.factionRank },
+			L.factions
+		)
+	end
+	if data.friendship ~= nil then
+		checkLevels(
+			entries,
+			data,
+			"friendship",
+			"friendship",
+			{ integer = true, min = 0, max = L.friendTier },
+			L.friends
+		)
+	end
+	if data.crime ~= nil then
+		local crime = section(entries, data, "crime")
+		if DataSchema.CRIME_STATES[crime.state] ~= true then
+			crime.state = "innocent"
+			note(entries, "crime.state : état inconnu, remis à « innocent »", true)
+		end
+		checkNumber(entries, crime, "bounty", "crime.bounty", COUNTER)
+		checkNumber(entries, crime, "sentence", "crime.sentence", COUNTER)
+	end
+	if data.mentor ~= nil then
+		local mentor = section(entries, data, "mentor")
+		local function isUserId(value: any): boolean
+			return isFinite(value) and math.floor(value) == value
+		end
+		if not isUserId(mentor.master) then
+			mentor.master = 0
+			note(entries, "mentor.master : identifiant illisible, retiré", true)
+		end
+		checkIdList(entries, mentor, "apprentices", "mentor.apprentices", L.apprentices, isUserId)
+		checkIdList(entries, mentor, "techniques", "mentor.techniques", L.techniques, isIdText)
+	end
+	if data.guildId ~= nil then
+		resetText(entries, data, "guildId", "guildId")
+	end
+	local safe = data.lastSafe
+	if safe ~= nil then
+		local function coordinate(value: any): boolean
+			return isFinite(value) and math.abs(value) <= 1e7
+		end
+		if
+			type(safe) ~= "table"
+			or not coordinate(safe.x)
+			or not coordinate(safe.y)
+			or not coordinate(safe.z)
+			or (safe.place ~= nil and not isIdText(safe.place))
+		then
+			-- Sans dernier endroit sûr, le joueur revient au point de départ.
+			data.lastSafe = nil
+			note(entries, "lastSafe : position illisible, oubliée", true)
+		end
+	end
+	if data.pages ~= nil then
+		checkAcquiredMap(entries, data, "pages", "pages", L.pages)
+	end
+	if data.collection ~= nil then
+		checkAcquiredMap(entries, data, "collection", "collection", L.collection)
+	end
+	local settings = data.settings
+	if type(settings) == "table" and settings.options ~= nil then
+		local options = settings.options
+		if type(options) ~= "table" then
+			settings.options = {}
+			note(entries, "settings.options : table attendue, remplacée", true)
+		else
+			for id, value in options do
+				local ok = isIdText(id)
+					and (
+						type(value) == "boolean"
+						or (isFinite(value) and math.abs(value) <= L.counter)
+						or (type(value) == "string" and #value <= L.optionText)
+					)
+				if not ok then
+					options[id] = nil
+					note(
+						entries,
+						"settings.options." .. show(id) .. " : valeur illisible, retirée",
+						true
+					)
+				end
+			end
+			capEntries(entries, options, L.options, "settings.options")
+		end
+	end
+	if data.townStorage ~= nil then
+		checkTownStorage(entries, data)
+	end
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
@@ -943,6 +1289,7 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	if data.lastPlace ~= nil then
 		checkLastPlace(entries, data)
 	end
+	checkWorld(entries, data)
 end
 
 -- Parcourt le profil sur une copie et renvoie cette copie avec la liste des anomalies.
