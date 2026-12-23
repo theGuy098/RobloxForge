@@ -115,3 +115,21 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 54 | Où vont les villes déjà écrites ? | **Oui, et 2 nouvelles villes** : Auréval (capitale) au centre, Hautépine en forêt, Port-de-Mareval sur la côte, Croquevase au marais, Cantelame au désert, Vigile-sur-Neige au nord, Brasillon au volcan, Cruxmont dans les montagnes de l'est ; nouvelles : une ville de nomades dans la steppe, une ville suspendue dans la jungle ; les Confins restent sauvages (ruines et un dernier camp) |
 | 55 | Pourquoi revenir dans une ville ? | Les quatre : **un artisanat où elle excelle**, **des matériaux introuvables ailleurs**, **un maître unique**, **une fête ou un événement à elle** |
 | 56 | Intérieurs | **Lieux utiles et 1 maison sur 5** : boutiques, ateliers, auberges, maisons des PNJ importants, maisons à secrets ; le reste a un extérieur soigné et une porte fermée |
+
+## 12. La progression
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 57 | Relier la dizaine de progressions | **Trois axes simples** : le Corps (niveau, statistiques), la Main (classe, maîtrises, métiers), le Nom (rang de guilde, réputation, titres) ; tout se range dedans et la marque d'or affiche les trois |
+| 58 | Vitesse | **Début plus rapide, suite pareille** : niveau 20 en 2 h 30 environ, puis la courbe actuelle (niveau 100 ≈ 61 h, niveau 200 ≈ 240 h) |
+| 59 | D'où vient l'expérience ? | **Toutes les vies se valent** : combattre, forger, récolter, commercer, explorer, soigner montent à peu près aussi vite |
+| 60 | Palier tous les 100 niveaux | **Un choix d'évolution** : la classe se sépare en deux chemins différents, il faut en choisir un |
+
+## 13. Les classes
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 61 | Première classe | **Après avoir tout essayé** : 1 à 2 h avec le maître forgeron (combat, forge, récolte, commerce), puis premier livre de classe |
+| 62 | Nombre de classes au lancement | **15 excellentes d'abord** : environ 6 de combat, 5 de métier, 2 mixtes, 2 rares ; les autres aux mises à jour |
+| 63 | Que change la voie ? | **Elle voit des secrets différents** : Forge voit la vraie valeur et le passé d'un objet ; Pacte devine les mensonges et les bonnes affaires ; Vie sent les dangers et les traces des morts |
+| 64 | Changer de classe | **Libre, et chaque classe garde ses maîtrises** : on équipe un autre livre en ville, on retrouve sa maîtrise en revenant |
