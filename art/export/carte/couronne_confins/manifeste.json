@@ -1,0 +1,7567 @@
+{
+ "version": 1,
+ "domaine": "couronne_confins",
+ "unite": "1 unite = 1 stud, origine au centre de la base (z = 0), Z haut dans Blender (GLB : Y haut). Coordonnees de porte, collisions et points en repere Blender : Roblox = (x, z, -y). Facade vers -Y.",
+ "pieces": {
+  "Stone": "pierre (Slate ou Cobblestone ; Marble au Village arrete)",
+  "Wood": "bois (WoodPlanks)",
+  "Trim": "ardoise et fer (Slate)",
+  "Snow": "neige, linge, os ou toile selon le modele (voir couleurs)",
+  "Accent": "peinture, tissu, or mat",
+  "Glow": "lumiere (Neon)",
+  "Glass": "eau, glace, verre"
+ },
+ "modeles": [
+  {
+   "nom": "vigile_bains_vapeur",
+   "lot": "vigile",
+   "type": "batiment_unique",
+   "visitable": true,
+   "fichier": "vigile_bains_vapeur.glb",
+   "lod_fichier": "vigile_bains_vapeur_LOD1.glb",
+   "triangles": {
+    "total": 22912,
+    "Stone": 7488,
+    "Wood": 8184,
+    "Glow": 200,
+    "Snow": 6490,
+    "Accent": 516,
+    "Glass": 34
+   },
+   "triangles_lod1": {
+    "total": 6867,
+    "Accent": 78,
+    "Glass": 27,
+    "Glow": 162,
+    "Snow": 1050,
+    "Stone": 2416,
+    "Wood": 3134
+   },
+   "taille": [
+    42.0,
+    35.3,
+    30.7
+   ],
+   "emprise": {
+    "x": [
+     -21.2,
+     20.8
+    ],
+    "y": [
+     -17.7,
+     17.6
+    ],
+    "z": [
+     -0.23,
+     30.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     86,
+     82,
+     90
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     66,
+     104,
+     148
+    ],
+    "Glass": [
+     104,
+     190,
+     196
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Bains de vapeur : deux bassins (piece Glass = eau), poele a pierres chaudes, gradins, vestiaire. Visitable.",
+   "budget": 45000,
+   "porte": {
+    "position": [
+     -9.0,
+     -13.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -14.85,
+      -13.4,
+      7.0
+     ],
+     "taille": [
+      6.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.0,
+      -13.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.0,
+      -13.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      1.94,
+      -13.4,
+      7.0
+     ],
+     "taille": [
+      16.48,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.88,
+      -13.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.88,
+      -13.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.79,
+      -13.4,
+      7.0
+     ],
+     "taille": [
+      4.42,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      -7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.51,
+      13.4,
+      7.0
+     ],
+     "taille": [
+      4.98,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.52,
+      13.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.52,
+      13.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -3.99,
+      13.4,
+      7.0
+     ],
+     "taille": [
+      28.02,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      -7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -20.0,
+      3.5,
+      1.7
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      35.2,
+      27.2,
+      0.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "bassin",
+     "centre": [
+      7.0,
+      5.0,
+      1.35
+     ],
+     "taille": [
+      16.2,
+      12.2,
+      1.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "bassin",
+     "centre": [
+      -9.5,
+      6.5,
+      1.35
+     ],
+     "taille": [
+      10.2,
+      9.2,
+      1.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poele",
+     "centre": [
+      12.24,
+      -5.0,
+      2.0
+     ],
+     "taille": [
+      5.6,
+      5.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "gradin",
+     "centre": [
+      13.4,
+      5.0,
+      1.4
+     ],
+     "taille": [
+      2.2,
+      13.0,
+      1.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "gradin",
+     "centre": [
+      15.6,
+      5.0,
+      2.2
+     ],
+     "taille": [
+      2.2,
+      13.0,
+      3.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "cloison",
+     "centre": [
+      -10.55,
+      -3.0,
+      4.6
+     ],
+     "taille": [
+      12.5,
+      0.6,
+      8.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "etagere",
+     "centre": [
+      -3.0,
+      -12.0,
+      3.45
+     ],
+     "taille": [
+      6.0,
+      1.3,
+      5.7
+     ],
+     "rot_z": 180.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -5.1,
+      -14.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      11.16,
+      12.04,
+      27.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      0.0,
+      4.2,
+      29.5
+     ]
+    },
+    {
+     "type": "vapeur",
+     "nom": "vapeur",
+     "position": [
+      7.0,
+      5.0,
+      1.9
+     ],
+     "surface": [
+      15.0,
+      11.0
+     ]
+    },
+    {
+     "type": "bain",
+     "nom": "bain",
+     "position": [
+      7.0,
+      -2.1,
+      0.6
+     ]
+    },
+    {
+     "type": "vapeur",
+     "nom": "vapeur",
+     "position": [
+      -9.5,
+      6.5,
+      1.9
+     ],
+     "surface": [
+      9.0,
+      8.0
+     ]
+    },
+    {
+     "type": "bain",
+     "nom": "bain",
+     "position": [
+      -9.5,
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      12.24,
+      -5.0,
+      3.1
+     ]
+    },
+    {
+     "type": "vapeur",
+     "nom": "vapeur",
+     "position": [
+      12.24,
+      -5.0,
+      3.6
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -10.0,
+      -1.0,
+      10.0
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      6.0,
+      -1.0,
+      10.0
+     ]
+    },
+    {
+     "type": "pnj",
+     "nom": "tenancier des bains",
+     "position": [
+      -5.0,
+      -8.0,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_galerie_angle",
+   "lot": "vigile",
+   "type": "module",
+   "visitable": true,
+   "fichier": "vigile_galerie_angle.glb",
+   "lod_fichier": "vigile_galerie_angle_LOD1.glb",
+   "triangles": {
+    "total": 1624,
+    "Wood": 780,
+    "Stone": 72,
+    "Trim": 180,
+    "Snow": 580,
+    "Glow": 12
+   },
+   "triangles_lod1": {
+    "total": 484,
+    "Glow": 4,
+    "Snow": 118,
+    "Stone": 28,
+    "Trim": 70,
+    "Wood": 264
+   },
+   "taille": [
+    14.3,
+    14.3,
+    19.9
+   ],
+   "emprise": {
+    "x": [
+     -8.3,
+     6.0
+    ],
+    "y": [
+     -8.3,
+     6.0
+    ],
+    "z": [
+     -0.08,
+     19.85
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Stone": [
+     86,
+     82,
+     90
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Module de galerie couverte (grille 16 en X, largeur 9, plancher a 1.6) entre les maisons de Vigile. Coude : ouvertures -X et -Y.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      -1.75,
+      0.0,
+      1.35
+     ],
+     "taille": [
+      12.5,
+      9.0,
+      0.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      -6.25,
+      1.35
+     ],
+     "taille": [
+      9.0,
+      3.5,
+      0.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -7.5,
+      4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -7.5,
+      -4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.1,
+      4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.1,
+      -7.5,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.1,
+      -7.5,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.1,
+      -4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "garde_corps",
+     "centre": [
+      -1.95,
+      4.1,
+      3.4
+     ],
+     "taille": [
+      12.6,
+      0.5,
+      3.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "garde_corps",
+     "centre": [
+      4.1,
+      -1.95,
+      3.4
+     ],
+     "taille": [
+      0.5,
+      12.6,
+      3.6
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      0.0,
+      0.0,
+      10.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_galerie_droite",
+   "lot": "vigile",
+   "type": "module",
+   "visitable": true,
+   "fichier": "vigile_galerie_droite.glb",
+   "lod_fichier": "vigile_galerie_droite_LOD1.glb",
+   "triangles": {
+    "total": 1514,
+    "Wood": 624,
+    "Stone": 48,
+    "Accent": 48,
+    "Snow": 674,
+    "Trim": 108,
+    "Glow": 12
+   },
+   "triangles_lod1": {
+    "total": 448,
+    "Accent": 22,
+    "Glow": 4,
+    "Snow": 104,
+    "Stone": 22,
+    "Trim": 50,
+    "Wood": 246
+   },
+   "taille": [
+    16.6,
+    12.8,
+    19.3
+   ],
+   "emprise": {
+    "x": [
+     -8.3,
+     8.3
+    ],
+    "y": [
+     -6.3,
+     6.5
+    ],
+    "z": [
+     -0.1,
+     19.18
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Stone": [
+     86,
+     82,
+     90
+    ],
+    "Accent": [
+     158,
+     52,
+     44
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Module de galerie couverte (grille 16 en X, largeur 9, plancher a 1.6) entre les maisons de Vigile. Travee droite.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      1.35
+     ],
+     "taille": [
+      16,
+      9.0,
+      0.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -7.5,
+      -4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -7.5,
+      4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      7.5,
+      -4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      7.5,
+      4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "garde_corps",
+     "centre": [
+      0.0,
+      -4.1,
+      3.4
+     ],
+     "taille": [
+      16,
+      0.5,
+      3.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "garde_corps",
+     "centre": [
+      0.0,
+      4.1,
+      3.4
+     ],
+     "taille": [
+      16,
+      0.5,
+      3.6
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      0.0,
+      0.0,
+      10.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_galerie_escalier",
+   "lot": "vigile",
+   "type": "module",
+   "visitable": true,
+   "fichier": "vigile_galerie_escalier.glb",
+   "lod_fichier": "vigile_galerie_escalier_LOD1.glb",
+   "triangles": {
+    "total": 1194,
+    "Wood": 480,
+    "Stone": 96,
+    "Accent": 24,
+    "Snow": 402,
+    "Trim": 168,
+    "Glow": 24
+   },
+   "triangles_lod1": {
+    "total": 350,
+    "Accent": 8,
+    "Glow": 8,
+    "Snow": 52,
+    "Stone": 38,
+    "Trim": 68,
+    "Wood": 176
+   },
+   "taille": [
+    15.2,
+    12.5,
+    19.2
+   ],
+   "emprise": {
+    "x": [
+     -8.3,
+     6.9
+    ],
+    "y": [
+     -6.2,
+     6.3
+    ],
+    "z": [
+     -0.09,
+     19.11
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Stone": [
+     86,
+     82,
+     90
+    ],
+    "Accent": [
+     158,
+     52,
+     44
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Module de galerie couverte (grille 16 en X, largeur 9, plancher a 1.6) entre les maisons de Vigile. Bout avec marches vers +X.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      -4.0,
+      0.0,
+      1.35
+     ],
+     "taille": [
+      8,
+      9.0,
+      0.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -7.5,
+      -4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -7.5,
+      4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -0.5,
+      -4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -0.5,
+      4.1,
+      6.9
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      10.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "garde_corps",
+     "centre": [
+      -4.0,
+      -4.1,
+      3.4
+     ],
+     "taille": [
+      8,
+      0.5,
+      3.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "garde_corps",
+     "centre": [
+      -4.0,
+      4.1,
+      3.4
+     ],
+     "taille": [
+      8,
+      0.5,
+      3.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "rampe",
+     "type": "rampe",
+     "centre": [
+      3.2,
+      -0.0,
+      0.8
+     ],
+     "taille": [
+      8.0,
+      6.4,
+      1.6
+     ],
+     "rot_z": 90.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      6.3,
+      -4.1,
+      4.6
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      6.3,
+      4.1,
+      4.6
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "lot": "vigile",
+   "type": "maison",
+   "visitable": true,
+   "fichier": "vigile_maison_1_foyer.glb",
+   "lod_fichier": "vigile_maison_1_foyer_LOD1.glb",
+   "triangles": {
+    "total": 21526,
+    "Stone": 4830,
+    "Wood": 5160,
+    "Glow": 460,
+    "Snow": 6536,
+    "Accent": 1156,
+    "Trim": 3384
+   },
+   "triangles_lod1": {
+    "total": 6452,
+    "Accent": 296,
+    "Glow": 228,
+    "Snow": 970,
+    "Stone": 1200,
+    "Trim": 1282,
+    "Wood": 2476
+   },
+   "taille": [
+    34.0,
+    30.3,
+    31.8
+   ],
+   "emprise": {
+    "x": [
+     -17.2,
+     16.8
+    ],
+    "y": [
+     -16.5,
+     13.8
+    ],
+    "z": [
+     -0.23,
+     31.58
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     86,
+     82,
+     90
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     158,
+     52,
+     44
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Maison du foyer, visitable et meublee : porche couvert et deux lucarnes. Volets rouges.",
+   "budget": 30000,
+   "porte": {
+    "position": [
+     0.0,
+     -10.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -12.47,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      3.06,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.24,
+      -10.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.24,
+      -10.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.12,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      4.84,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -10.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -10.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.12,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      4.84,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.24,
+      -10.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.24,
+      -10.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      12.47,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      3.06,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.4,
+      -6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.4,
+      6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      12.23,
+      10.4,
+      7.0
+     ],
+     "taille": [
+      3.54,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      8.96,
+      10.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      8.96,
+      10.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -3.27,
+      10.4,
+      7.0
+     ],
+     "taille": [
+      21.46,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.4,
+      6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.4,
+      -6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.6,
+      -15.2,
+      5.2
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      10.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.6,
+      -15.2,
+      5.2
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      10.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -16.0,
+      2.75,
+      1.7
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      27.2,
+      21.2,
+      0.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "atre",
+     "centre": [
+      4.2,
+      8.6,
+      3.7
+     ],
+     "taille": [
+      9.2,
+      2.8,
+      6.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "table",
+     "centre": [
+      -3.92,
+      -0.6,
+      2.2
+     ],
+     "taille": [
+      7.0,
+      3.6,
+      3.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      -10.5,
+      5.8,
+      2.0
+     ],
+     "taille": [
+      4.0,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "etagere",
+     "centre": [
+      12.0,
+      -1.0,
+      3.45
+     ],
+     "taille": [
+      6.0,
+      1.3,
+      5.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      9.0,
+      -8.3,
+      1.88
+     ],
+     "taille": [
+      5.0,
+      2.4,
+      2.55
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      3.9,
+      -11.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      4.2,
+      9.46,
+      29.26
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      4.2,
+      8.6,
+      2.6
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -3.92,
+      -0.6,
+      9.6
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "lot": "vigile",
+   "type": "maison",
+   "visitable": true,
+   "fichier": "vigile_maison_2_tisserande.glb",
+   "lod_fichier": "vigile_maison_2_tisserande_LOD1.glb",
+   "triangles": {
+    "total": 25264,
+    "Stone": 5586,
+    "Wood": 7088,
+    "Glow": 496,
+    "Snow": 6894,
+    "Accent": 1434,
+    "Trim": 3766
+   },
+   "triangles_lod1": {
+    "total": 7570,
+    "Accent": 274,
+    "Glow": 236,
+    "Snow": 1288,
+    "Stone": 1314,
+    "Trim": 1082,
+    "Wood": 3376
+   },
+   "taille": [
+    35.5,
+    30.9,
+    47.6
+   ],
+   "emprise": {
+    "x": [
+     -17.4,
+     18.0
+    ],
+    "y": [
+     -15.5,
+     15.5
+    ],
+    "z": [
+     -0.24,
+     47.41
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     104,
+     88,
+     78
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     38,
+     108,
+     112
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Maison de la tisserande, visitable : etage en encorbellement a colombage, pignon peint sur rue.",
+   "budget": 30000,
+   "porte": {
+    "position": [
+     1.0,
+     -10.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -10.81,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      2.38,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.92,
+      -10.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.92,
+      -10.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -3.96,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      4.52,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      1.0,
+      -10.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      1.0,
+      -10.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      4.96,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      2.52,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.92,
+      -10.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.92,
+      -10.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.81,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      2.38,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.4,
+      -6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.4,
+      6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.59,
+      10.4,
+      7.0
+     ],
+     "taille": [
+      2.82,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.68,
+      10.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.68,
+      10.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -2.91,
+      10.4,
+      7.0
+     ],
+     "taille": [
+      18.18,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.4,
+      6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.4,
+      -6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.31,
+      -12.8,
+      19.65
+     ],
+     "taille": [
+      6.18,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -6.62,
+      -12.8,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -6.62,
+      -12.8,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -12.8,
+      19.65
+     ],
+     "taille": [
+      10.05,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      6.62,
+      -12.8,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      6.62,
+      -12.8,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.31,
+      -12.8,
+      19.65
+     ],
+     "taille": [
+      6.18,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.8,
+      -7.5,
+      19.65
+     ],
+     "taille": [
+      11.8,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.8,
+      0.0,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.8,
+      0.0,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.8,
+      7.5,
+      19.65
+     ],
+     "taille": [
+      11.8,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      8.0,
+      12.8,
+      19.65
+     ],
+     "taille": [
+      12.8,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      12.8,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      12.8,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -8.0,
+      12.8,
+      19.65
+     ],
+     "taille": [
+      12.8,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.8,
+      7.5,
+      19.65
+     ],
+     "taille": [
+      11.8,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.8,
+      -0.0,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.8,
+      -0.0,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.8,
+      -7.5,
+      19.65
+     ],
+     "taille": [
+      11.8,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -14.0,
+      2.75,
+      1.7
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      23.2,
+      21.2,
+      0.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "atre",
+     "centre": [
+      -9.6,
+      0.5,
+      3.7
+     ],
+     "taille": [
+      8.7,
+      2.8,
+      6.2
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      8.5,
+      5.8,
+      2.0
+     ],
+     "taille": [
+      4.0,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      3.8,
+      6.5,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      6.2,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "table",
+     "centre": [
+      1.5,
+      -3.85,
+      2.2
+     ],
+     "taille": [
+      5.4,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "metier",
+     "centre": [
+      -1.8,
+      6.7,
+      4.0
+     ],
+     "taille": [
+      6,
+      3.0,
+      6.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "etagere",
+     "centre": [
+      -10.0,
+      -6.8,
+      3.45
+     ],
+     "taille": [
+      4.6,
+      1.3,
+      5.7
+     ],
+     "rot_z": 90.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      4.9,
+      -11.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -10.32,
+      0.0,
+      44.6
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      -9.6,
+      0.5,
+      2.6
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      1.5,
+      -3.85,
+      9.4
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "lot": "vigile",
+   "type": "maison",
+   "visitable": false,
+   "fichier": "vigile_maison_3_tourelle.glb",
+   "lod_fichier": "vigile_maison_3_tourelle_LOD1.glb",
+   "triangles": {
+    "total": 19578,
+    "Stone": 6224,
+    "Glow": 276,
+    "Wood": 4426,
+    "Snow": 5396,
+    "Accent": 696,
+    "Trim": 2560
+   },
+   "triangles_lod1": {
+    "total": 5868,
+    "Accent": 36,
+    "Glow": 208,
+    "Snow": 830,
+    "Stone": 1432,
+    "Trim": 774,
+    "Wood": 2588
+   },
+   "taille": [
+    32.6,
+    28.0,
+    45.8
+   ],
+   "emprise": {
+    "x": [
+     -14.4,
+     18.2
+    ],
+    "y": [
+     -15.4,
+     12.6
+    ],
+    "z": [
+     -0.23,
+     45.56
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     72,
+     82,
+     100
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     196,
+     142,
+     46
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Maison a tourelle d'angle ronde au toit en cone, etage a colombage.",
+   "budget": 27000,
+   "porte": {
+    "position": [
+     -2.0,
+     -8.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -9.98,
+      -8.4,
+      7.0
+     ],
+     "taille": [
+      2.04,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.26,
+      -8.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.26,
+      -8.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.13,
+      -8.4,
+      7.0
+     ],
+     "taille": [
+      0.86,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -2.0,
+      -8.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -2.0,
+      -8.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      3.13,
+      -8.4,
+      7.0
+     ],
+     "taille": [
+      4.86,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.26,
+      -8.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.26,
+      -8.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.98,
+      -8.4,
+      7.0
+     ],
+     "taille": [
+      2.04,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      -5.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      5.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.77,
+      8.4,
+      7.0
+     ],
+     "taille": [
+      2.46,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.04,
+      8.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.04,
+      8.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -2.73,
+      8.4,
+      7.0
+     ],
+     "taille": [
+      16.54,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      5.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      -5.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.34,
+      -9.1,
+      19.65
+     ],
+     "taille": [
+      4.72,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.38,
+      -9.1,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.38,
+      -9.1,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -9.1,
+      19.65
+     ],
+     "taille": [
+      7.56,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.38,
+      -9.1,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.38,
+      -9.1,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.34,
+      -9.1,
+      19.65
+     ],
+     "taille": [
+      4.72,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.1,
+      -5.65,
+      19.65
+     ],
+     "taille": [
+      8.1,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.1,
+      0.0,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.1,
+      0.0,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.1,
+      5.65,
+      19.65
+     ],
+     "taille": [
+      8.1,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      6.65,
+      9.1,
+      19.65
+     ],
+     "taille": [
+      10.1,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      9.1,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      9.1,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -6.65,
+      9.1,
+      19.65
+     ],
+     "taille": [
+      10.1,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.1,
+      5.65,
+      19.65
+     ],
+     "taille": [
+      8.1,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.1,
+      -0.0,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.1,
+      -0.0,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.1,
+      -5.65,
+      19.65
+     ],
+     "taille": [
+      8.1,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "tourelle",
+     "centre": [
+      12.0,
+      -9.0,
+      15.0
+     ],
+     "taille": [
+      8.28,
+      8.28,
+      30.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -13.2,
+      1.0,
+      1.7
+     ],
+     "taille": [
+      7.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      1.9,
+      -9.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -6.05,
+      3.15,
+      40.15
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "lot": "vigile",
+   "type": "maison",
+   "visitable": false,
+   "fichier": "vigile_maison_4_croupe.glb",
+   "lod_fichier": "vigile_maison_4_croupe_LOD1.glb",
+   "triangles": {
+    "total": 19246,
+    "Stone": 5244,
+    "Glow": 108,
+    "Wood": 1540,
+    "Snow": 8254,
+    "Accent": 444,
+    "Trim": 3656
+   },
+   "triangles_lod1": {
+    "total": 5766,
+    "Accent": 142,
+    "Glow": 98,
+    "Snow": 1570,
+    "Stone": 1372,
+    "Trim": 1314,
+    "Wood": 1270
+   },
+   "taille": [
+    42.0,
+    25.4,
+    34.4
+   ],
+   "emprise": {
+    "x": [
+     -21.2,
+     20.8
+    ],
+    "y": [
+     -12.8,
+     12.6
+    ],
+    "z": [
+     -0.24,
+     34.13
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     96,
+     92,
+     88
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     70,
+     98,
+     152
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Maison longue a toit en croupe (quatre pans), trois lucarnes, deux cheminees. Volets bleus.",
+   "budget": 27000,
+   "porte": {
+    "position": [
+     -5.0,
+     -9.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -15.79,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      4.42,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.88,
+      -9.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.88,
+      -9.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -8.94,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      2.48,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.0,
+      -9.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.0,
+      -9.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      3.94,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      12.48,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.88,
+      -9.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.88,
+      -9.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.79,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      4.42,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      -5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.4,
+      5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.51,
+      9.4,
+      7.0
+     ],
+     "taille": [
+      4.98,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.52,
+      9.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.52,
+      9.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -3.99,
+      9.4,
+      7.0
+     ],
+     "taille": [
+      28.02,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -17.4,
+      -5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -20.0,
+      2.5,
+      1.7
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -1.1,
+      -10.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -8.1,
+      2.0,
+      31.7
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      9.0,
+      -1.0,
+      33.2
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "lot": "vigile",
+   "type": "maison",
+   "visitable": false,
+   "fichier": "vigile_maison_5_en_l.glb",
+   "lod_fichier": "vigile_maison_5_en_l_LOD1.glb",
+   "triangles": {
+    "total": 25772,
+    "Stone": 6276,
+    "Glow": 336,
+    "Wood": 4844,
+    "Snow": 8956,
+    "Accent": 1092,
+    "Trim": 4268
+   },
+   "triangles_lod1": {
+    "total": 7726,
+    "Accent": 124,
+    "Glow": 270,
+    "Snow": 1532,
+    "Stone": 1546,
+    "Trim": 1388,
+    "Wood": 2866
+   },
+   "taille": [
+    39.5,
+    38.3,
+    40.6
+   ],
+   "emprise": {
+    "x": [
+     -19.7,
+     19.8
+    ],
+    "y": [
+     -23.1,
+     15.2
+    ],
+    "z": [
+     -0.25,
+     40.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     96,
+     84
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     98,
+     124,
+     66
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Maison en L : corps bas et aile haute a pignon peint.",
+   "budget": 27000,
+   "porte": {
+    "position": [
+     -6.0,
+     -5.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -14.64,
+      -5.4,
+      7.0
+     ],
+     "taille": [
+      2.72,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.58,
+      -5.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.58,
+      -5.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.29,
+      -5.4,
+      7.0
+     ],
+     "taille": [
+      1.18,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -6.0,
+      -5.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -6.0,
+      -5.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.29,
+      -5.4,
+      7.0
+     ],
+     "taille": [
+      7.18,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.58,
+      -5.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.58,
+      -5.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      8.64,
+      -5.4,
+      7.0
+     ],
+     "taille": [
+      2.72,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.4,
+      -2.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.4,
+      3.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.4,
+      3.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.4,
+      8.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      8.41,
+      11.4,
+      7.0
+     ],
+     "taille": [
+      3.18,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.32,
+      11.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.32,
+      11.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -6.09,
+      11.4,
+      7.0
+     ],
+     "taille": [
+      19.82,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -15.4,
+      8.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -15.4,
+      3.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -15.4,
+      3.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -15.4,
+      -2.35,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.84,
+      -19.9,
+      7.0
+     ],
+     "taille": [
+      0.68,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      4.88,
+      -19.9,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      4.88,
+      -19.9,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.5,
+      -19.9,
+      7.0
+     ],
+     "taille": [
+      5.84,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      14.12,
+      -19.9,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      14.12,
+      -19.9,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.16,
+      -19.9,
+      7.0
+     ],
+     "taille": [
+      0.68,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.9,
+      -16.85,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.9,
+      -11.5,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.9,
+      -11.5,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.9,
+      -6.15,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.99,
+      -3.1,
+      7.0
+     ],
+     "taille": [
+      1.02,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.98,
+      -3.1,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.98,
+      -3.1,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.49,
+      -3.1,
+      7.0
+     ],
+     "taille": [
+      9.98,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      3.1,
+      -6.15,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      3.1,
+      -11.5,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      3.1,
+      -11.5,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      3.1,
+      -16.85,
+      7.0
+     ],
+     "taille": [
+      7.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      3.22,
+      -20.4,
+      19.65
+     ],
+     "taille": [
+      2.45,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      6.05,
+      -20.4,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      6.05,
+      -20.4,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.5,
+      -20.4,
+      19.65
+     ],
+     "taille": [
+      3.7,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      12.95,
+      -20.4,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      12.95,
+      -20.4,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      15.77,
+      -20.4,
+      19.65
+     ],
+     "taille": [
+      2.45,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.4,
+      -17.05,
+      19.65
+     ],
+     "taille": [
+      7.9,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.4,
+      -11.5,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.4,
+      -11.5,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.4,
+      -5.95,
+      19.65
+     ],
+     "taille": [
+      7.9,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      14.05,
+      -2.6,
+      19.65
+     ],
+     "taille": [
+      5.9,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.5,
+      -2.6,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.5,
+      -2.6,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      4.95,
+      -2.6,
+      19.65
+     ],
+     "taille": [
+      5.9,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.6,
+      -5.95,
+      19.65
+     ],
+     "taille": [
+      7.9,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.6,
+      -11.5,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.6,
+      -11.5,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.6,
+      -17.05,
+      19.65
+     ],
+     "taille": [
+      7.9,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -18.5,
+      3.0,
+      1.7
+     ],
+     "taille": [
+      9.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -2.1,
+      -6.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -12.1,
+      5.7,
+      29.5
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "lot": "vigile",
+   "type": "maison",
+   "visitable": false,
+   "fichier": "vigile_maison_6_caves.glb",
+   "lod_fichier": "vigile_maison_6_caves_LOD1.glb",
+   "triangles": {
+    "total": 15086,
+    "Stone": 5688,
+    "Wood": 2048,
+    "Trim": 2156,
+    "Snow": 4786,
+    "Glow": 144,
+    "Accent": 264
+   },
+   "triangles_lod1": {
+    "total": 4520,
+    "Accent": 36,
+    "Glow": 108,
+    "Snow": 984,
+    "Stone": 1376,
+    "Trim": 842,
+    "Wood": 1174
+   },
+   "taille": [
+    29.5,
+    28.4,
+    41.9
+   ],
+   "emprise": {
+    "x": [
+     -14.9,
+     14.5
+    ],
+    "y": [
+     -15.5,
+     12.8
+    ],
+    "z": [
+     -0.24,
+     41.62
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     66,
+     66,
+     76
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Accent": [
+     132,
+     66,
+     120
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Maison perchee sur ses caves : porte de cave voutee, escalier exterieur et palier.",
+   "budget": 27000,
+   "porte": {
+    "position": [
+     4.0,
+     -9.4,
+     9.1
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -4.68,
+      -9.7,
+      4.25
+     ],
+     "taille": [
+      13.64,
+      1.6,
+      8.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      4.64,
+      -9.7,
+      7.25
+     ],
+     "taille": [
+      5.0,
+      1.6,
+      2.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.32,
+      -9.7,
+      4.25
+     ],
+     "taille": [
+      4.36,
+      1.6,
+      8.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.7,
+      -6.0,
+      4.25
+     ],
+     "taille": [
+      9.0,
+      1.6,
+      8.5
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.7,
+      -0.5,
+      1.5
+     ],
+     "taille": [
+      2.0,
+      1.6,
+      3.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.7,
+      -0.5,
+      6.85
+     ],
+     "taille": [
+      2.0,
+      1.6,
+      3.3
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.7,
+      5.5,
+      4.25
+     ],
+     "taille": [
+      10.0,
+      1.6,
+      8.5
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      9.7,
+      4.25
+     ],
+     "taille": [
+      23.0,
+      1.6,
+      8.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.7,
+      -0.0,
+      4.25
+     ],
+     "taille": [
+      21.0,
+      1.6,
+      8.5
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.98,
+      -9.4,
+      15.5
+     ],
+     "taille": [
+      2.04,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.26,
+      -9.4,
+      10.5
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.26,
+      -9.4,
+      19.8
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -2.13,
+      -9.4,
+      15.5
+     ],
+     "taille": [
+      6.86,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      4.0,
+      -9.4,
+      8.8
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      4.0,
+      -9.4,
+      20.05
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      8.85,
+      -9.4,
+      15.5
+     ],
+     "taille": [
+      4.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      -5.85,
+      15.5
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      0.0,
+      10.5
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      0.0,
+      19.8
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      10.4,
+      5.85,
+      15.5
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.77,
+      9.4,
+      15.5
+     ],
+     "taille": [
+      2.46,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.04,
+      9.4,
+      10.75
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.04,
+      9.4,
+      19.75
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -2.73,
+      9.4,
+      15.5
+     ],
+     "taille": [
+      16.54,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      5.85,
+      15.5
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      -0.0,
+      10.5
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      -0.0,
+      19.8
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.4,
+      -5.85,
+      15.5
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      4.0,
+      -13.0,
+      8.85
+     ],
+     "taille": [
+      8.0,
+      5.0,
+      0.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "rampe",
+     "type": "rampe",
+     "centre": [
+      -7.43,
+      -13.1,
+      4.55
+     ],
+     "taille": [
+      4.6,
+      14.85,
+      9.1
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -13.2,
+      2.0,
+      1.7
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      7.9,
+      -10.9,
+      16.3
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      6.05,
+      4.0,
+      39.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "lot": "vigile",
+   "type": "maison",
+   "visitable": false,
+   "fichier": "vigile_maison_7_doyenne.glb",
+   "lod_fichier": "vigile_maison_7_doyenne_LOD1.glb",
+   "triangles": {
+    "total": 22844,
+    "Stone": 4872,
+    "Glow": 144,
+    "Wood": 4564,
+    "Snow": 8516,
+    "Accent": 732,
+    "Trim": 4016
+   },
+   "triangles_lod1": {
+    "total": 6848,
+    "Accent": 70,
+    "Glow": 120,
+    "Snow": 1456,
+    "Stone": 1210,
+    "Trim": 1168,
+    "Wood": 2824
+   },
+   "taille": [
+    38.2,
+    30.1,
+    45.0
+   ],
+   "emprise": {
+    "x": [
+     -19.1,
+     19.1
+    ],
+    "y": [
+     -14.9,
+     15.2
+    ],
+    "z": [
+     -0.25,
+     44.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     92,
+     78,
+     92
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     178,
+     92,
+     42
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Grande maison de la doyenne : etage en encorbellement, long balcon, toit en croupe a lucarne.",
+   "budget": 27000,
+   "porte": {
+    "position": [
+     0.0,
+     -9.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -13.3,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.9,
+      -9.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.9,
+      -9.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.45,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      5.5,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -9.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -9.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.45,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      5.5,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.9,
+      -9.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.9,
+      -9.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.3,
+      -9.4,
+      7.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      14.4,
+      -5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      14.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      14.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      14.4,
+      5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.05,
+      9.4,
+      7.0
+     ],
+     "taille": [
+      3.9,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.6,
+      9.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.6,
+      9.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -3.45,
+      9.4,
+      7.0
+     ],
+     "taille": [
+      23.1,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -14.4,
+      5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -14.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -14.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -14.4,
+      -5.85,
+      7.0
+     ],
+     "taille": [
+      8.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.06,
+      -11.2,
+      19.65
+     ],
+     "taille": [
+      7.47,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.73,
+      -11.2,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.73,
+      -11.2,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -11.2,
+      19.65
+     ],
+     "taille": [
+      12.26,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.73,
+      -11.2,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.73,
+      -11.2,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.06,
+      -11.2,
+      19.65
+     ],
+     "taille": [
+      7.47,
+      1.2,
+      10.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.2,
+      -6.7,
+      19.65
+     ],
+     "taille": [
+      10.2,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.2,
+      0.0,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.2,
+      0.0,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.2,
+      6.7,
+      19.65
+     ],
+     "taille": [
+      10.2,
+      1.2,
+      10.7
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.2,
+      11.2,
+      19.65
+     ],
+     "taille": [
+      15.2,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      11.2,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      11.2,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.2,
+      11.2,
+      19.65
+     ],
+     "taille": [
+      15.2,
+      1.2,
+      10.7
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.2,
+      6.7,
+      19.65
+     ],
+     "taille": [
+      10.2,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.2,
+      -0.0,
+      15.85
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.1
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.2,
+      -0.0,
+      23.3
+     ],
+     "taille": [
+      3.2,
+      1.2,
+      3.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.2,
+      -6.7,
+      19.65
+     ],
+     "taille": [
+      10.2,
+      1.2,
+      10.7
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -17.0,
+      2.5,
+      1.7
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      3.9,
+      -10.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -9.0,
+      2.0,
+      41.28
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      9.0,
+      2.0,
+      41.28
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_maison_soins_lunne",
+   "lot": "vigile",
+   "type": "batiment_unique",
+   "visitable": true,
+   "fichier": "vigile_maison_soins_lunne.glb",
+   "lod_fichier": "vigile_maison_soins_lunne_LOD1.glb",
+   "triangles": {
+    "total": 32544,
+    "Stone": 8086,
+    "Wood": 6944,
+    "Glow": 448,
+    "Snow": 9634,
+    "Accent": 2244,
+    "Trim": 5188
+   },
+   "triangles_lod1": {
+    "total": 9758,
+    "Accent": 532,
+    "Glow": 226,
+    "Snow": 1810,
+    "Stone": 1900,
+    "Trim": 1866,
+    "Wood": 3424
+   },
+   "taille": [
+    48.0,
+    36.5,
+    34.1
+   ],
+   "emprise": {
+    "x": [
+     -24.2,
+     23.8
+    ],
+    "y": [
+     -19.5,
+     17.0
+    ],
+    "z": [
+     -0.24,
+     33.88
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     86,
+     82,
+     90
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     62,
+     128,
+     122
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Maison de soins de la guerisseuse Lunne, visitable : cinq lits, rideaux, apothicairerie, atre, cuve a linge.",
+   "budget": 45000,
+   "porte": {
+    "position": [
+     0.0,
+     -13.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -18.28,
+      -13.4,
+      7.0
+     ],
+     "taille": [
+      5.44,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.86,
+      -13.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.86,
+      -13.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -7.43,
+      -13.4,
+      7.0
+     ],
+     "taille": [
+      9.46,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -13.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -13.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.43,
+      -13.4,
+      7.0
+     ],
+     "taille": [
+      9.46,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.86,
+      -13.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.86,
+      -13.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      18.28,
+      -13.4,
+      7.0
+     ],
+     "taille": [
+      5.44,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      20.4,
+      -7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      20.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      20.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      20.4,
+      7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      17.97,
+      13.4,
+      7.0
+     ],
+     "taille": [
+      6.06,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.44,
+      13.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.44,
+      13.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -4.53,
+      13.4,
+      7.0
+     ],
+     "taille": [
+      32.94,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -20.4,
+      7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -20.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -20.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -20.4,
+      -7.85,
+      7.0
+     ],
+     "taille": [
+      12.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.6,
+      -18.2,
+      5.2
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      10.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.6,
+      -18.2,
+      5.2
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      10.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -23.0,
+      3.5,
+      1.7
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      41.2,
+      27.2,
+      0.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      -16.8,
+      8.6,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      -10.2,
+      8.6,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      -3.6,
+      8.6,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      3.0,
+      8.6,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      -15.8,
+      -10.3,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.4,
+      2.8
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "atre",
+     "centre": [
+      18.6,
+      -2.0,
+      3.7
+     ],
+     "taille": [
+      9.2,
+      2.8,
+      6.2
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "etagere",
+     "centre": [
+      19.0,
+      8.0,
+      4.35
+     ],
+     "taille": [
+      8.0,
+      1.3,
+      7.5
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "etagere",
+     "centre": [
+      12.0,
+      12.0,
+      4.35
+     ],
+     "taille": [
+      7.0,
+      1.3,
+      7.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "table",
+     "centre": [
+      8.0,
+      -3.5,
+      2.2
+     ],
+     "taille": [
+      6.4,
+      3.4,
+      3.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "cuve",
+     "centre": [
+      -17.8,
+      1.5,
+      1.85
+     ],
+     "taille": [
+      3.2,
+      3.2,
+      2.5
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      3.9,
+      -14.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -11.55,
+      12.04,
+      31.4
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      15.12,
+      12.04,
+      31.4
+     ]
+    },
+    {
+     "type": "patient",
+     "nom": "lit_1",
+     "position": [
+      -16.8,
+      8.6,
+      3.4
+     ]
+    },
+    {
+     "type": "patient",
+     "nom": "lit_2",
+     "position": [
+      -10.2,
+      8.6,
+      3.4
+     ]
+    },
+    {
+     "type": "patient",
+     "nom": "lit_3",
+     "position": [
+      -3.6,
+      8.6,
+      3.4
+     ]
+    },
+    {
+     "type": "patient",
+     "nom": "lit_4",
+     "position": [
+      3.0,
+      8.6,
+      3.4
+     ]
+    },
+    {
+     "type": "patient",
+     "nom": "lit_5",
+     "position": [
+      -15.8,
+      -10.3,
+      3.4
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      18.6,
+      -2.0,
+      2.6
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -10.0,
+      -2.0,
+      9.8
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      8.0,
+      -2.0,
+      9.8
+     ]
+    },
+    {
+     "type": "pnj",
+     "nom": "Guerisseuse Lunne",
+     "position": [
+      8.0,
+      -0.5,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vigile_poste_veilleurs",
+   "lot": "vigile",
+   "type": "batiment_unique",
+   "visitable": true,
+   "fichier": "vigile_poste_veilleurs.glb",
+   "lod_fichier": "vigile_poste_veilleurs_LOD1.glb",
+   "triangles": {
+    "total": 28910,
+    "Stone": 5822,
+    "Wood": 5288,
+    "Glow": 592,
+    "Snow": 8194,
+    "Accent": 1256,
+    "Trim": 7758
+   },
+   "triangles_lod1": {
+    "total": 8670,
+    "Accent": 400,
+    "Glow": 348,
+    "Snow": 1316,
+    "Stone": 1536,
+    "Trim": 2576,
+    "Wood": 2494
+   },
+   "taille": [
+    51.3,
+    32.2,
+    64.1
+   ],
+   "emprise": {
+    "x": [
+     -24.6,
+     26.7
+    ],
+    "y": [
+     -17.8,
+     14.5
+    ],
+    "z": [
+     -0.05,
+     64.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     96,
+     94,
+     104
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     196,
+     160,
+     82
+    ],
+    "Trim": [
+     62,
+     62,
+     76
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Poste des Veilleurs d'Aube : corps de garde visitable (table a carte, rateliers, lits) et tour de guet a cloche, banniere.",
+   "budget": 50000,
+   "porte": {
+    "position": [
+     -5.0,
+     -10.4,
+     0.6
+    ],
+    "largeur": 5.4,
+    "hauteur": 8.5,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -20.3,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.9,
+      -10.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.9,
+      -10.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.45,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      7.5,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.0,
+      -10.4,
+      0.3
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.0,
+      -10.4,
+      11.55
+     ],
+     "taille": [
+      5.4,
+      1.2,
+      4.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.55,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      3.5,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.9,
+      -10.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.9,
+      -10.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      6.3,
+      -10.4,
+      7.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.4,
+      -6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.4,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.4,
+      0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.4,
+      6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      6.05,
+      10.4,
+      7.0
+     ],
+     "taille": [
+      3.9,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.6,
+      10.4,
+      2.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      4.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      2.6,
+      10.4,
+      11.25
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.5
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -10.45,
+      10.4,
+      7.0
+     ],
+     "taille": [
+      23.1,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -21.4,
+      6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -21.4,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -21.4,
+      -0.0,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -21.4,
+      -6.35,
+      7.0
+     ],
+     "taille": [
+      9.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      -7.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      29.2,
+      21.2,
+      0.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "atre",
+     "centre": [
+      -15.25,
+      8.6,
+      3.7
+     ],
+     "taille": [
+      8.2,
+      2.8,
+      6.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "table",
+     "centre": [
+      -4.0,
+      0.5,
+      2.2
+     ],
+     "taille": [
+      9.0,
+      4.4,
+      3.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      4.5,
+      5.8,
+      2.0
+     ],
+     "taille": [
+      4.0,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      0.0,
+      5.8,
+      2.0
+     ],
+     "taille": [
+      4.0,
+      7.6,
+      2.8
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "ratelier",
+     "centre": [
+      -20.0,
+      1.0,
+      5.1
+     ],
+     "taille": [
+      7.0,
+      1.0,
+      9.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      12.4,
+      -5.8,
+      16.0
+     ],
+     "taille": [
+      6.8,
+      1.4,
+      32.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      -5.8,
+      4.0
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      8.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      -5.8,
+      14.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      7.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      -5.8,
+      26.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      11.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      20.6,
+      -5.8,
+      16.0
+     ],
+     "taille": [
+      6.8,
+      1.4,
+      32.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      23.3,
+      -3.1,
+      16.0
+     ],
+     "taille": [
+      6.8,
+      1.4,
+      32.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      23.3,
+      1.0,
+      4.0
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      8.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      23.3,
+      1.0,
+      14.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      7.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      23.3,
+      1.0,
+      26.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      11.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      23.3,
+      5.1,
+      16.0
+     ],
+     "taille": [
+      6.8,
+      1.4,
+      32.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      20.6,
+      7.8,
+      16.0
+     ],
+     "taille": [
+      6.8,
+      1.4,
+      32.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      7.8,
+      4.0
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      8.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      7.8,
+      14.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      7.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      7.8,
+      26.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      11.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      12.4,
+      7.8,
+      16.0
+     ],
+     "taille": [
+      6.8,
+      1.4,
+      32.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.7,
+      1.0,
+      16.0
+     ],
+     "taille": [
+      15.0,
+      1.4,
+      32.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "brasero",
+     "centre": [
+      -14.0,
+      -16.0,
+      2.0
+     ],
+     "taille": [
+      3.2,
+      3.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -1.1,
+      -11.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -15.25,
+      9.46,
+      28.7
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      -15.25,
+      8.6,
+      2.6
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -4.0,
+      0.5,
+      10.0
+     ]
+    },
+    {
+     "type": "pnj",
+     "nom": "Marechale Thessa",
+     "position": [
+      -4.0,
+      4.0,
+      0.6
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      16.5,
+      1.0,
+      38.0
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      -14.0,
+      -16.0,
+      4.5
+     ]
+    }
+   ]
+  }
+ ]
+}
