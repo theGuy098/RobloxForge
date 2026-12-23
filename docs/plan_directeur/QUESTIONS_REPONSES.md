@@ -232,3 +232,12 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 106 | Usure de l'équipement | **Non, réparable à l'infini** : on garde son équipement pour toujours |
 | 107 | Nombre de métiers à maîtriser | **Tous, avec du temps** |
 | 108 | Où ranger ses affaires | **Un coffre par ville** : ce qu'on laisse au port reste au port, il faut transporter |
+
+## 25. Voix, musique, devises, langues
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 109 | Langue des voix | « En anglais pour le peu de voice lines qu'il y a mais les voice lines sont souvent des greetings audio sans rapport avec le texte réel des personnages, donc pas besoin d'un sous titrage puisque le vrai texte sera adapté à la langue du joueur » |
+| 110 | Musique | **Un thème différent par région** |
+| 111 | Devises | **Une chaîne qui cache un secret** : Enclumes « Ce qui est forgé reste. » ; Lames « Ce qui reste se défend. » ; Veilleurs « Ce qui tombe a droit au repos. » ; les trois factions cachées continuent la phrase, la septième devise est un secret à trouver |
+| 112 | Langues du jeu | **Français et anglais dès la sortie** |
