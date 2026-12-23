@@ -289,4 +289,5 @@ https://github.com/theGuy098/RobloxForge.git, branche par défaut `phase-0/setup
 - equilibrage TERMINÉ (or des monstres x0,55, vente aux PNJ 0,065). Petit reste : clé `hasInputs` en double dans Crafting.lua.
 - interface_mobile (opus) lancé : INTERFACE_MOBILE.md.
 - SUITE (pilote) : 1.3 trier le code à envoyer, 1.4 l'envoyer dans Studio, publier une version avec interface seulement si le contrôle mobile est vert.
+- 20 h 50 : PREMIER RETOUR DU CRÉATEUR SUR TÉLÉPHONE (version de 19 h 48) : couleurs suffisantes (saturation figée à 1,18, +20 % ANNULÉS) ; reflets aveuglants sur son personnage (lumiere_monde) ; rivière juste bleue, sans reflet : elle doit être un peu transparente, mouvante et miroir (agent `eau` à lancer, opus) ; terre autour du Colosse traversable : tout modèle doit être solide (pose, avec tools/studio/verifier_collisions.luau). REPUBLIER en privé dès que reflets et collisions sont corrigés. Fluidité et modèle du téléphone : pas encore dits.
 

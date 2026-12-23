@@ -26,7 +26,9 @@ Consigne du créateur (23 décembre 2026) : copier **les shaders eux-mêmes**, p
 7. **L'interface** reste ivoire et or, et lisible sur toutes ces lumières.
 
 ## Règles
-- **Saturation du jeu : +10 à 20 %** (créateur, 23 décembre au soir), puis encore +20 % (20 h 10) ; réglée par un seul chiffre global (`saturationMonde`, environ 1,42), partout ; jamais fluo, interface non touchée.
+- **Saturation : `saturationMonde` = 1,18, valeur testée et validée par le créateur sur son téléphone** (23 décembre, 20 h 50). Ne plus l'augmenter.
+- **Aucun reflet aveuglant** : ni sur les personnages, ni sur les murs clairs. Aucune surface blanche au-dessus d'environ 92 % de luminance, hors soleil et flammes ; ombres lisibles.
+- **Eau** (rivières, lacs, mer), demande du créateur : un peu transparente, en mouvement, elle reflète la lumière et ce qu'on voit devant, comme un miroir d'eau. Sur son téléphone, la rivière était juste bleue, sans reflet ni forme.
 - Trois niveaux de qualité : ordinateur, téléphone récent, téléphone modeste. Les couleurs restent les mêmes ; ce sont les rayons, les lueurs et les lumières qui diminuent.
 - L'or vivant reste réservé au sceau (plan §1.5) : la lumière du soir est chaude, elle ne brille pas comme lui.
 - On doit toujours voir où l'on marche et l'ennemi en face.

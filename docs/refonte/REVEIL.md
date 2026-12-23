@@ -19,3 +19,5 @@ Demande du créateur, 23 décembre 2026 : enchaîner le plus possible jusqu'à c
 13. **Lumière, priorité du créateur** : suivre `docs/refonte/LUMIERE.md` (copier le rendu des shaders, pas leurs scènes ; le généraliser à tout le jeu ; aller beaucoup plus loin). À 19 h 31 : relancer lumiere_refonte (aa152ef933f75549d) avec ce document, d'abord la base commune, les 24 heures et le plein jour au Val d'Aube, puis les régions.
 14. Le créateur veut plusieurs sous-agents à la fois (opus pour les grosses tâches, sonnet pour les moyennes et petites) : lancer en parallèle toutes les étapes libres de la feuille de route, sans deux agents sur les mêmes fichiers. Le quota de la semaine reste la limite : garder 3 % pour consigner et pousser.
 15. Beaucoup de captures au créateur, à chaque étape : plusieurs par domaine (paysages, modèles, interface, avant et après).
+16. **Tout modèle posé est solide** : `tools/studio/verifier_collisions.luau` à zéro pièce traversable avant chaque publication (feuillages, herbes, flammes, eau et tissus fins exceptés).
+
