@@ -21,7 +21,9 @@ Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi
 | 1.6 | Progression, prix et butin réglés sur le plan (niveau 20 en 2 h 30) | sonnet | | simulations vertes | EN COURS (`equilibrage`) |
 | 1.7 | Lumière : rendu des shaders dans tout le jeu, saturation +15 % | opus | | 8,5 sur 10 sur huit heures et trois lieux | EN COURS (`lumiere_monde`) |
 | 1.8 | Chaîne d'import et de pose des modèles | opus | | un lot posé sans retouche à la main | FAIT, à compléter par les intérieurs |
-| 1.9 | Textures des bâtiments en ligne et installées | opus | | 41 matières nettes dans Studio | EN COURS (`pose`) |
+| 1.9 | Textures des bâtiments en ligne et installées | opus | | 41 matières nettes dans Studio | installées, à regarder de près (`pose`) |
+| **1.11** | **Interface mobile : contrôle automatique des chevauchements, puis corrections** (`INTERFACE_MOBILE.md`) | opus | 1.1 | zéro chevauchement sur 11 écrans et tous les états, captures regardées | À FAIRE, dès la fusion |
+| 1.12 | Publication privée régulière pour le téléphone du créateur | pilote | | une version par étape visible, liste de ce qu'il faut essayer | EN COURS (première : 23 décembre, 19 h 48, balade au Val d'Aube) |
 | 1.10 | Textes en français et en anglais par clés | sonnet | 1.1 | aucun texte visible en dur | À FAIRE |
 
 ## Jalon 2. Les deux premières heures, parfaites (Val d'Aube)
@@ -46,7 +48,7 @@ Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi
 | 2.17 | Les dix quêtes du prologue, de bout en bout | opus | 1.4, 2.5 à 2.16 | jouées par simulation, puis en vrai | À FAIRE (textes écrits par Atelier) |
 | 2.18 | Sons et musique du Val d'Aube | sonnet | 2.5 | ambiance, thème, cloche fêlée | À FAIRE |
 | 2.19 | Mesures sur téléphone et corrections | pilote | tout | 30 images par seconde | À FAIRE |
-| **2.20** | **Essai du créateur sur son téléphone** | créateur | 2.19 | les critères du plan §23 | À FAIRE, publication privée à approuver |
+| **2.20** | **Essai du créateur sur son téléphone** | créateur | 2.19 | les critères du plan §23 | À FAIRE |
 
 ## Jalon 3. Auréval et la vie commune (chapitre 1)
 | N° | Étape | Qui | État |
