@@ -3156,5 +3156,867 @@
    }
   ],
   "note": "dessinee cote client, orientee depuis la position reelle ; une branche se referme quand le joueur finit son chapitre"
+ },
+ "lieux": [
+  {
+   "id": "champ_des_lueurs",
+   "nom": "Champ des Lueurs",
+   "region": "val_d_aube",
+   "categorie": "regional",
+   "x": -1580,
+   "z": 5450,
+   "altitude": 95,
+   "distance_route": 840,
+   "role": "les lanternes tombées la nuit du ciel brisé, chacune porte un nom ; petites histoires en étapes"
+  },
+  {
+   "id": "haute_garde",
+   "nom": "Tour de Haute-Garde",
+   "region": "val_d_aube",
+   "categorie": "majeur",
+   "x": -3190,
+   "z": 3190,
+   "altitude": 261,
+   "distance_route": 660,
+   "role": "première vue sur Auréval, la Tour et la fissure"
+  },
+  {
+   "id": "ferme_des_sorel",
+   "nom": "Ferme brûlée des Sorel",
+   "region": "val_d_aube",
+   "categorie": "regional",
+   "x": -2870,
+   "z": 8940,
+   "altitude": 76,
+   "distance_route": 1500,
+   "role": "la première marque arrachée, il y a douze ans ; enquête"
+  },
+  {
+   "id": "pont_des_noces",
+   "nom": "Pont-Cassé de l'Aube",
+   "region": "val_d_aube",
+   "categorie": "regional",
+   "x": -4480,
+   "z": 8350,
+   "altitude": 45,
+   "distance_route": 60,
+   "role": "premier petit chantier à réparer ensemble"
+  },
+  {
+   "id": "scierie_noire",
+   "nom": "Scierie noire",
+   "region": "marches_sylvestres",
+   "categorie": "a_tenir",
+   "x": -100,
+   "z": -13190,
+   "altitude": 62,
+   "distance_route": 270,
+   "role": "lieu de guerre de guildes : bois rares"
+  },
+  {
+   "id": "cloches_a_brume",
+   "nom": "Relais des Cloches à brume",
+   "region": "marches_sylvestres",
+   "categorie": "regional",
+   "x": -350,
+   "z": -6290,
+   "altitude": 69,
+   "distance_route": 190,
+   "role": "halte de la Route de la Sylve : la cloche guide dans le brouillard"
+  },
+  {
+   "id": "pierres_qui_boivent",
+   "nom": "Cercle des Pierres-qui-boivent",
+   "region": "marches_sylvestres",
+   "categorie": "majeur",
+   "x": 3900,
+   "z": -9130,
+   "altitude": 54,
+   "distance_route": 4590,
+   "role": "clairière féerique ; l'Étoile violette y passe la nuit"
+  },
+  {
+   "id": "souche_de_l_apprentie",
+   "nom": "Souche de l'Apprentie",
+   "region": "marches_sylvestres",
+   "categorie": "secret",
+   "x": -3260,
+   "z": -9320,
+   "altitude": 49,
+   "distance_route": 1610,
+   "role": "la première lame d'Ysaline (indice d'histoire)"
+  },
+  {
+   "id": "cimetiere_des_nefs",
+   "nom": "Cimetière des Nefs",
+   "region": "cote_des_brisants",
+   "categorie": "a_tenir",
+   "x": -26550,
+   "z": 6610,
+   "altitude": 6,
+   "distance_route": 130,
+   "role": "lieu de guerre de guildes : épaves ouvertes à marée basse"
+  },
+  {
+   "id": "arches_du_geant",
+   "nom": "Arches du Géant",
+   "region": "cote_des_brisants",
+   "categorie": "majeur",
+   "x": -29840,
+   "z": -5520,
+   "altitude": 123,
+   "distance_route": 6090,
+   "role": "arches marines géantes, passage à marée basse"
+  },
+  {
+   "id": "hameau_sous_la_maree",
+   "nom": "Hameau sous la marée",
+   "region": "cote_des_brisants",
+   "categorie": "secret",
+   "x": -23650,
+   "z": 17000,
+   "altitude": 2,
+   "distance_route": 5280,
+   "role": "village englouti que l'on visite une heure par cycle"
+  },
+  {
+   "id": "semaphore_haut_vent",
+   "nom": "Sémaphore de Haut-Vent",
+   "region": "cote_des_brisants",
+   "categorie": "majeur",
+   "x": -23840,
+   "z": -3970,
+   "altitude": 289,
+   "distance_route": 740,
+   "role": "première vue sur la mer en arrivant de l'est"
+  },
+  {
+   "id": "arbre_aux_rubans",
+   "nom": "Arbre aux Rubans",
+   "region": "steppes_d_ocre",
+   "categorie": "majeur",
+   "x": -8870,
+   "z": 7000,
+   "altitude": 300,
+   "distance_route": 690,
+   "role": "arbre seul, visible à des kilomètres ; on y noue une promesse"
+  },
+  {
+   "id": "salines_hautes",
+   "nom": "Salines hautes",
+   "region": "steppes_d_ocre",
+   "categorie": "a_tenir",
+   "x": -16610,
+   "z": 14680,
+   "altitude": 75,
+   "distance_route": 3150,
+   "role": "lieu de guerre de guildes : sel et cristaux"
+  },
+  {
+   "id": "moulins_de_la_digue",
+   "nom": "Moulins de la Digue",
+   "region": "steppes_d_ocre",
+   "categorie": "donjon_facultatif",
+   "x": -13450,
+   "z": 16350,
+   "altitude": 121,
+   "distance_route": 2450,
+   "role": "donjon existant (Meunier Fendu)"
+  },
+  {
+   "id": "dix_mille_lances",
+   "nom": "Champ des Dix Mille Lances",
+   "region": "steppes_d_ocre",
+   "categorie": "majeur",
+   "x": -14350,
+   "z": -2230,
+   "altitude": 59,
+   "distance_route": 1230,
+   "role": "ancienne bataille : lances géantes plantées dans l'herbe"
+  },
+  {
+   "id": "pont_du_couchant",
+   "nom": "Pont du Couchant",
+   "region": "steppes_d_ocre",
+   "categorie": "chantier",
+   "x": -18030,
+   "z": 8480,
+   "altitude": 44,
+   "distance_route": 140,
+   "role": "grand chantier : pont sur le canyon, raccourcit la Route du Sel"
+  },
+  {
+   "id": "toits_de_verre",
+   "nom": "Toits de Verre",
+   "region": "mer_de_sable",
+   "categorie": "secret",
+   "x": -7130,
+   "z": 23130,
+   "altitude": 14,
+   "distance_route": 5250,
+   "role": "ville ensevelie que seules les grandes tempêtes découvrent"
+  },
+  {
+   "id": "trois_palmes",
+   "nom": "Oasis des Trois-Palmes",
+   "region": "mer_de_sable",
+   "categorie": "a_tenir",
+   "x": 3390,
+   "z": 19520,
+   "altitude": 26,
+   "distance_route": 1190,
+   "role": "lieu de guerre de guildes : eau et plantes du désert"
+  },
+  {
+   "id": "vallee_des_obelisques",
+   "nom": "Vallée des Obélisques",
+   "region": "mer_de_sable",
+   "categorie": "majeur",
+   "x": -1840,
+   "z": 13710,
+   "altitude": 32,
+   "distance_route": 2660,
+   "role": "l'ombre des obélisques montre un chemin à une heure précise"
+  },
+  {
+   "id": "caravane_figee",
+   "nom": "Caravane figée",
+   "region": "mer_de_sable",
+   "categorie": "regional",
+   "x": -9260,
+   "z": 17770,
+   "altitude": 36,
+   "distance_route": 1760,
+   "role": "une caravane entière prise dans le verre de foudre"
+  },
+  {
+   "id": "tourbiere_aux_lanternes",
+   "nom": "Tourbière aux Lanternes",
+   "region": "basses_fanges",
+   "categorie": "a_tenir",
+   "x": 12230,
+   "z": 14810,
+   "altitude": 33,
+   "distance_route": 2310,
+   "role": "lieu de guerre de guildes : tourbe et plantes d'alchimie"
+  },
+  {
+   "id": "champignons_rois",
+   "nom": "Clairière des Champignons-rois",
+   "region": "basses_fanges",
+   "categorie": "majeur",
+   "x": 21710,
+   "z": 12550,
+   "altitude": 9,
+   "distance_route": 4710,
+   "role": "forêt de champignons géants ; le Vieux Mycélien"
+  },
+  {
+   "id": "sanctuaire_des_murmurants",
+   "nom": "Sanctuaire des Murmurants",
+   "region": "basses_fanges",
+   "categorie": "secret",
+   "x": 15320,
+   "z": 22100,
+   "altitude": 7,
+   "distance_route": 1830,
+   "role": "lieu caché de la faction, attaqué ou sauvé selon le choix du chapitre 3"
+  },
+  {
+   "id": "sept_cloches",
+   "nom": "Jetée des Sept Cloches",
+   "region": "basses_fanges",
+   "categorie": "regional",
+   "x": 22030,
+   "z": 20230,
+   "altitude": 3,
+   "distance_route": 4580,
+   "role": "sept cloches, une pour chaque devise"
+  },
+  {
+   "id": "forge_ancienne",
+   "nom": "Forge ancienne d'Ardent",
+   "region": "terres_de_braise",
+   "categorie": "a_tenir",
+   "x": 15710,
+   "z": 5580,
+   "altitude": 42,
+   "distance_route": 2600,
+   "role": "lieu de guerre de guildes : trempe au feu vivant"
+  },
+  {
+   "id": "plaine_des_cheminees",
+   "nom": "Plaine des Cheminées",
+   "region": "terres_de_braise",
+   "categorie": "majeur",
+   "x": 6870,
+   "z": 8420,
+   "altitude": 101,
+   "distance_route": 6010,
+   "role": "fumerolles et geysers qui parlent avant l'éruption"
+  },
+  {
+   "id": "bassins_de_soufre",
+   "nom": "Bassins de Soufre",
+   "region": "terres_de_braise",
+   "categorie": "regional",
+   "x": 11710,
+   "z": 1520,
+   "altitude": 64,
+   "distance_route": 7120,
+   "role": "bassins de couleur en escalier, soin et poison"
+  },
+  {
+   "id": "nid_du_phenix",
+   "nom": "Nid du Phénix",
+   "region": "terres_de_braise",
+   "categorie": "secret",
+   "x": 8350,
+   "z": 2940,
+   "altitude": 928,
+   "distance_route": 6440,
+   "role": "ce qui passe se reforge : quête rare"
+  },
+  {
+   "id": "refuge_des_trois_feux",
+   "nom": "Refuge des Trois-Feux",
+   "region": "couronne_blanche",
+   "categorie": "regional",
+   "x": 9840,
+   "z": -20100,
+   "altitude": 12,
+   "distance_route": 140,
+   "role": "halte de la Montée des Pèlerins"
+  },
+  {
+   "id": "fonderie_de_givre",
+   "nom": "Fonderie de givre",
+   "region": "couronne_blanche",
+   "categorie": "a_tenir",
+   "x": 2160,
+   "z": -19770,
+   "altitude": 35,
+   "distance_route": 1410,
+   "role": "lieu de guerre de guildes : métaux froids"
+  },
+  {
+   "id": "escalier_des_nuages",
+   "nom": "Escalier des Nuages",
+   "region": "couronne_blanche",
+   "categorie": "majeur",
+   "x": -2870,
+   "z": -21130,
+   "altitude": 516,
+   "distance_route": 2960,
+   "role": "marches de l'Âge des Sceaux qui montent dans le vide"
+  },
+  {
+   "id": "fjord_des_ames",
+   "nom": "Fjord des Âmes claires",
+   "region": "couronne_blanche",
+   "categorie": "regional",
+   "x": -2940,
+   "z": -27450,
+   "altitude": 4,
+   "distance_route": 7510,
+   "role": "bras de mer gelé : le chant sous la glace"
+  },
+  {
+   "id": "mine_du_fer_chantant",
+   "nom": "Mine du Fer-Chantant",
+   "region": "verte_demesure",
+   "categorie": "a_tenir",
+   "x": 14480,
+   "z": -6940,
+   "altitude": 467,
+   "distance_route": 750,
+   "role": "lieu de guerre de guildes : fer chantant"
+  },
+  {
+   "id": "galerie_muree",
+   "nom": "Galerie murée",
+   "region": "verte_demesure",
+   "categorie": "donjon_facultatif",
+   "x": 17900,
+   "z": -2610,
+   "altitude": 642,
+   "distance_route": 2390,
+   "role": "donjon existant à rouvrir (Contremaître de Fer, Matriarche des galeries)"
+  },
+  {
+   "id": "ceiba_mere",
+   "nom": "Ceiba-Mère",
+   "region": "verte_demesure",
+   "categorie": "majeur",
+   "x": 21840,
+   "z": -10870,
+   "altitude": 277,
+   "distance_route": 3880,
+   "role": "arbre géant à trois étages de vie"
+  },
+  {
+   "id": "cent_marches",
+   "nom": "Cascade aux Cent Marches",
+   "region": "verte_demesure",
+   "categorie": "majeur",
+   "x": 23770,
+   "z": -3320,
+   "altitude": 38,
+   "distance_route": 390,
+   "role": "cascade en terrasses, escalier de temple dessous"
+  },
+  {
+   "id": "jardin_des_idoles",
+   "nom": "Jardin des Idoles",
+   "region": "verte_demesure",
+   "categorie": "regional",
+   "x": 26680,
+   "z": 2290,
+   "altitude": 11,
+   "distance_route": 4970,
+   "role": "les mêmes colosses que celui du Val d'Aube, debout, bras ouverts"
+  },
+  {
+   "id": "village_arrete",
+   "nom": "Village arrêté",
+   "region": "confins_brises",
+   "categorie": "majeur",
+   "x": -14100,
+   "z": -12350,
+   "altitude": 43,
+   "distance_route": 5500,
+   "role": "un village figé à l'instant où on l'a réparé (chapitre 8)"
+  },
+  {
+   "id": "foret_renversee",
+   "nom": "Forêt renversée",
+   "region": "confins_brises",
+   "categorie": "majeur",
+   "x": -11060,
+   "z": -19580,
+   "altitude": 15,
+   "distance_route": 10550,
+   "role": "arbres et pierres suspendus, gravité faible"
+  },
+  {
+   "id": "champ_des_geants",
+   "nom": "Champ des Géants",
+   "region": "confins_brises",
+   "categorie": "majeur",
+   "x": -21900,
+   "z": -12810,
+   "altitude": 11,
+   "distance_route": 6380,
+   "role": "armes et os de titans, bataille de l'Âge des Sceaux"
+  },
+  {
+   "id": "fosse_d_etoiles",
+   "nom": "Fosse d'Étoiles",
+   "region": "confins_brises",
+   "categorie": "regional",
+   "x": -14870,
+   "z": -22030,
+   "altitude": 11,
+   "distance_route": 13920,
+   "role": "le ciel est au fond du trou ; le Requin des orbites"
+  }
+ ],
+ "quartiers_aureval": [
+  {
+   "id": "portes",
+   "nom": "Quartier des Portes",
+   "x": -700,
+   "z": 2200,
+   "rayon": 850,
+   "fonction": "arrivée du sud, auberges, écuries, passeur",
+   "ouverture": "prologue",
+   "altitude": 201,
+   "pente_mediane": 0.29,
+   "part_eau": 0.0
+  },
+  {
+   "id": "grand_marche",
+   "nom": "Grand Marché et Halle des Échos",
+   "x": -700,
+   "z": -500,
+   "rayon": 800,
+   "fonction": "marché de la capitale, halle entre serveurs, banque",
+   "ouverture": "prologue",
+   "altitude": 131,
+   "pente_mediane": 0.23,
+   "part_eau": 0.0
+  },
+  {
+   "id": "enclumes",
+   "nom": "Quartier des Enclumes",
+   "x": -3000,
+   "z": -900,
+   "rayon": 900,
+   "fonction": "siège de la Guilde des Enclumes, grandes forges, fonderies",
+   "ouverture": "prologue",
+   "altitude": 132,
+   "pente_mediane": 0.27,
+   "part_eau": 0.0
+  },
+  {
+   "id": "savoirs",
+   "nom": "Quartier des Savoirs",
+   "x": 700,
+   "z": -2600,
+   "rayon": 1700,
+   "fonction": "Grande Bibliothèque, écoles, copistes, papetiers",
+   "ouverture": "prologue (étages publics)",
+   "altitude": 103,
+   "pente_mediane": 0.17,
+   "part_eau": 0.0
+  },
+  {
+   "id": "quais",
+   "nom": "Quais du Miroir",
+   "x": -2700,
+   "z": -3650,
+   "rayon": 750,
+   "fonction": "port du lac, bac et pont vers la Tour de la Guilde",
+   "ouverture": "chapitre 1",
+   "altitude": 109,
+   "pente_mediane": 0.27,
+   "part_eau": 0.05
+  },
+  {
+   "id": "tisserands",
+   "nom": "Quartier des Tisserands",
+   "x": -3000,
+   "z": 900,
+   "rayon": 800,
+   "fonction": "tailleurs, teinturiers, tanneurs, boutiques à louer",
+   "ouverture": "chapitre 2",
+   "altitude": 110,
+   "pente_mediane": 0.24,
+   "part_eau": 0.0
+  },
+  {
+   "id": "ville_basse",
+   "nom": "Ville Basse",
+   "x": -2300,
+   "z": 2200,
+   "rayon": 700,
+   "fonction": "marché noir des informations, Sans-Sceau, ruelles",
+   "ouverture": "chapitre 3",
+   "altitude": 85,
+   "pente_mediane": 0.15,
+   "part_eau": 0.04
+  },
+  {
+   "id": "lices",
+   "nom": "Quartier des Lices",
+   "x": 800,
+   "z": 1300,
+   "rayon": 750,
+   "fonction": "champ de courses, arène publique, casernes, fêtes",
+   "ouverture": "chapitre 4",
+   "altitude": 133,
+   "pente_mediane": 0.35,
+   "part_eau": 0.0
+  },
+  {
+   "id": "colline_des_veilleurs",
+   "nom": "Colline des Veilleurs",
+   "x": 2150,
+   "z": 350,
+   "rayon": 750,
+   "fonction": "hospice, temple de l'aube, Apaisés",
+   "ouverture": "chapitre 6",
+   "altitude": 131,
+   "pente_mediane": 0.41,
+   "part_eau": 0.0
+  },
+  {
+   "id": "vieille_ville",
+   "nom": "Vieille Ville murée",
+   "x": 2100,
+   "z": -900,
+   "rayon": 600,
+   "fonction": "ruines de l'Âge des Sceaux sous la fissure",
+   "ouverture": "chapitre 8",
+   "altitude": 119,
+   "pente_mediane": 0.15,
+   "part_eau": 0.0
+  }
+ ],
+ "frontieres": [
+  {
+   "id": "porte_de_braise",
+   "nom": "Porte de Braise",
+   "x": 3060,
+   "z": 3650,
+   "de": "val_d_aube",
+   "vers": "terres_de_braise",
+   "note": "falaise de basalte (Muraille de Cendre), porte close ; s'ouvre au chapitre 7"
+  },
+  {
+   "id": "porte_du_midi",
+   "nom": "Porte du Midi",
+   "x": -4810,
+   "z": 11130,
+   "de": "val_d_aube",
+   "vers": "mer_de_sable",
+   "note": "poste au col, dernière fontaine, stèle des disparus"
+  },
+  {
+   "id": "grande_haie",
+   "nom": "Grande Haie",
+   "x": 6290,
+   "z": -4420,
+   "de": "val_d_aube",
+   "vers": "verte_demesure",
+   "note": "mur d'épines géantes, tunnel végétal, poste des Lames"
+  },
+  {
+   "id": "grande_fracture",
+   "nom": "Grande Fracture",
+   "x": -9390,
+   "z": -5000,
+   "de": "steppes_d_ocre",
+   "vers": "confins_brises",
+   "note": "le sol s'arrête : dalles flottantes, corde des Passeurs"
+  },
+  {
+   "id": "borne_du_couchant",
+   "nom": "Borne du Couchant",
+   "x": -7770,
+   "z": -1770,
+   "de": "val_d_aube",
+   "vers": "steppes_d_ocre",
+   "note": "départ des convois vers la côte, tableau des escortes"
+  },
+  {
+   "id": "borne_du_sel",
+   "nom": "Borne du Sel",
+   "x": -7520,
+   "z": 6870,
+   "de": "val_d_aube",
+   "vers": "steppes_d_ocre",
+   "note": "départ des caravanes"
+  },
+  {
+   "id": "pas_des_roseaux",
+   "nom": "Pas des Roseaux",
+   "x": 810,
+   "z": 10550,
+   "de": "val_d_aube",
+   "vers": "basses_fanges",
+   "note": "gorge à ouvrir : premier grand chantier des joueurs"
+  }
+ ],
+ "vues": {
+  "Auréval": [
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 2300
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 5200
+   }
+  ],
+  "Val d'Aube": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 11400
+   }
+  ],
+  "Brèchemoulin": [
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 8500
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 10500
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 24900
+   }
+  ],
+  "Hautépine": [
+   {
+    "repere": "Cime des Hérons",
+    "distance": 2400
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 6000
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 12000
+   },
+   {
+    "repere": "Mont Ardent",
+    "distance": 20000
+   }
+  ],
+  "Port-de-Mareval": [],
+  "Anse-aux-Mouettes": [
+   {
+    "repere": "Phare des Brisants",
+    "distance": 8600
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 27600
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 44900
+   }
+  ],
+  "Croquevase": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 13000
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 34000
+   }
+  ],
+  "Selvent": [],
+  "Cantelame": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 19600
+   }
+  ],
+  "Vigile-sur-Neige": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 6500
+   }
+  ],
+  "Feuillancre": [
+   {
+    "repere": "Temple-Colosse",
+    "distance": 3100
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 17300
+   }
+  ],
+  "Cruxmont": [
+   {
+    "repere": "Temple-Colosse",
+    "distance": 5900
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 13700
+   }
+  ],
+  "Brasillon": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 4100
+   }
+  ],
+  "Dernier-Feu": [
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 6900
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 20500
+   }
+  ],
+  "Tour de Haute-Garde": [
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 7000
+   },
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 8600
+   },
+   {
+    "repere": "Mont Ardent",
+    "distance": 14300
+   },
+   {
+    "repere": "Cime des Hérons",
+    "distance": 15200
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 23400
+   },
+   {
+    "repere": "Temple-Colosse",
+    "distance": 27300
+   }
+  ],
+  "Cercle des Pierres-qui-boivent": [],
+  "Arches du Géant": [],
+  "Sémaphore de Haut-Vent": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 35600
+   }
+  ],
+  "Arbre aux Rubans": [
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 13400
+   },
+   {
+    "repere": "Mont Ardent",
+    "distance": 19900
+   }
+  ],
+  "Champ des Dix Mille Lances": [
+   {
+    "repere": "Tour de la Guilde",
+    "distance": 11000
+   },
+   {
+    "repere": "Bibliothèque (dôme)",
+    "distance": 15100
+   },
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 27800
+   }
+  ],
+  "Vallée des Obélisques": [],
+  "Clairière des Champignons-rois": [
+   {
+    "repere": "Mont Ardent",
+    "distance": 13000
+   }
+  ],
+  "Plaine des Cheminées": [],
+  "Escalier des Nuages": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 13200
+   }
+  ],
+  "Ceiba-Mère": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 13600
+   }
+  ],
+  "Cascade aux Cent Marches": [],
+  "Village arrêté": [],
+  "Forêt renversée": [
+   {
+    "repere": "Cathédrale (flèche)",
+    "distance": 20800
+   }
+  ],
+  "Champ des Géants": []
  }
 }

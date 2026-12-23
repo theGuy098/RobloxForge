@@ -356,7 +356,7 @@ def dessine(d, traces):
     halo = [pe.withStroke(linewidth=3.4, foreground=ivoire)]
     for r in d["regions"]:
         x, z = r["centre"]
-        dx, dz = {"val_d_aube": (4300, 3900), "marches_sylvestres": (4700, 1500), "cote_des_brisants": (1500, -8200), "steppes_d_ocre": (-700, 2600),
+        dx, dz = {"val_d_aube": (-3300, 10300), "marches_sylvestres": (4700, 1500), "cote_des_brisants": (1500, -8200), "steppes_d_ocre": (-700, 2600),
                   "mer_de_sable": (1500, 4600), "basses_fanges": (1700, 6600), "terres_de_braise": (-1700, -3600), "couronne_blanche": (-3400, -2300),
                   "verte_demesure": (1700, -6200), "confins_brises": (900, 2400)}[r["id"]]
         ax.text(x + dx, z + dz, r["nom"].upper(), ha="center", va="center", fontsize=14.5, color=encre, alpha=0.88, style="italic",
