@@ -25,6 +25,7 @@ Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi
 | **1.11** | **Interface mobile : contrôle automatique des chevauchements, puis corrections** (`INTERFACE_MOBILE.md`) | opus | 1.1 | zéro chevauchement sur 11 écrans et tous les états, captures regardées | EN COURS (`interface_mobile`) |
 | 1.12 | Publication privée régulière pour le téléphone du créateur | pilote | | une version par étape visible, liste de ce qu'il faut essayer | EN COURS (première : 23 décembre, 19 h 48, balade au Val d'Aube) |
 | **1.13** | **Végétation refaite et vent global** (`VEGETATION.md`) : herbe en vraie géométrie, feuillages, os, distribution, niveaux de détail | opus | | critères du §8 du cahier, vus dans six lieux | EN COURS (`vegetation`) |
+| **1.14** | **Sols, chemins, rives et roches premium** (créateur, 24 décembre) : images travaillées, vrai micro-relief en géométrie, transitions fondues ; fin des matières d'origine de Roblox | opus | | avant et après de près et de loin, mémoire de textures mesurée | EN COURS (`sols`) |
 | 1.10 | Textes en français et en anglais par clés | sonnet | 1.1 | aucun texte visible en dur | À FAIRE |
 
 ## Jalon 2. Les deux premières heures, parfaites (Val d'Aube)

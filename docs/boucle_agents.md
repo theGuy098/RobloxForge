@@ -304,4 +304,6 @@ https://github.com/theGuy098/RobloxForge.git, branche par défaut `phase-0/setup
 - Actifs : interface_mobile a5733dede62b7f870, petits_modeles a58c4650260054566, vegetation a3ef8453d36e3c6b2 (herbe à os retenue).
 - EN ATTENTE, à relancer par SendMessage selon le quota : pose a189f8b5c9306fcd8 (galerie, plan du village), eau a875dd4e7a4d971fa (lit de sable, courant en Beam ; textures art/eau non envoyées), lumiere_monde a18eaa184987f8b22 (régions, météo, intérieurs jamais vus en image), donjons afadc529f29b64c8e, terrain_monde a6f8cc6c660e4bec1.
 - PIÈGE : tout nouvel arbre ou modèle posé par script doit recevoir CanCollide sur le tronc (planter_zone.luau et installer_arbres.luau les posaient traversables).
+- 0 h 50 : retours du créateur : feuilles des arbres trop grandes (vegetation prévenu : beaucoup plus petites, beaucoup plus nombreuses, un premier arbre à montrer avant la suite) ; chemins, roches et sol nu « basiques et cheap » : agent `sols` (opus) lancé, STOP après quatre matières pour MA validation. Cause : le terrain n'utilise que les matières d'origine de Roblox.
+- Test rouge connu : DungeonSimulation (Héroïque trop facile), chantier donjons en pause.
 
