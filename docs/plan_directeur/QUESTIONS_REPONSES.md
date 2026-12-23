@@ -73,3 +73,21 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 30 | Rôle des trois bâtiments géants | « Sans lien avec les voies mais la cathédrale devra être un lieu avancé (et là où il y aura le combat final de continent), la tour un espèce de QG de la guilde, tu pourras y avancer dans la quête principale mais aussi prendre des contrats de guilde pour farmer, acheter des objets, former une équipe, explorer... et la bibliothèque sera le lieu d'un petit épisode de l'histoire principale mais on peut abuser de sa taille pour y cacher plusieurs quêtes rares/secrètes et secondaires » |
 | 31 | Combien de factions ? | **3 grandes et 3 cachées** : Guilde des Enclumes, Lames d'Azur, Veilleurs d'Aube au grand jour ; Murmurants, Sans-Sceau, Passeurs dans l'ombre |
 | 32 | Comment s'engage-t-on ? | **Une au grand jour, une en secret** : double jeu, trahison, risque d'être démasqué |
+
+## 9. Les trois bâtiments géants
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 33 | De quelle guilde la Tour est-elle le QG ? | **Une guilde d'aventuriers à rangs** : tout joueur peut s'inscrire, reçoit une carte, monte de rang par les contrats ; les hauts étages s'ouvrent avec le rang ; les guildes de joueurs peuvent y louer un étage |
+| 34 | La cathédrale avant le combat final | **La voir de loin, y entrer tard** : parvis ouvert à tous, nef à haut niveau, prison et crypte au dernier chapitre |
+| 35 | Comment connaît-on le Primat avant la fin ? | **On ne fait qu'entendre parler de lui** : tout le monde l'admire, ses portraits sont partout, on ne le rencontre que très tard |
+| 36 | Quêtes rares et secrètes de la Bibliothèque | Les quatre moyens (livres qui réagissent à la marque ; énigmes et passages cachés ; bibliothécaires à apprivoiser ; pages perdues) et : « Les quêtes rares arrivent selon des conditions très particulières qui peuvent être diverses et un énorme facteur aléatoire, il doit y en avoir 3 accordées par semaine pour chaque 50 joueurs actifs réguliers, donc s'il y a 200 actifs réguliers, alors 12 quêtes rares seront accordées à des joueurs par semaine MAXIMUM, il peut y en avoir moins si les conditions ne sont pas remplies » (**remplace** le budget de 1 par semaine pour 50) |
+
+## 10. Les secrets (ce qui rend le jeu unique)
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 37 | À qui appartient une quête rare ? | **À lui, mais on peut la lui voler** |
+| 38 | Les autres l'apprennent-ils ? | **Une rumeur sans nom** : les PNJ murmurent qu'une porte s'est ouverte, sans dire qui |
+| 39 | Contre les solutions sur YouTube | Trois protections ensemble : **conditions propres à chacun**, **un secret trouvé disparaît** (remplacé ailleurs), **les conditions changent souvent** |
+| 40 | Récompenses d'une quête rare | Livre de classe rare, objet unique au monde, recette ou plan perdu, lieu secret à soi : « Tout cela mais les livres doivent être rares à obtenir même dans ces quêtes rares, mais sinon il y a aussi une grande quantité de loot, de gold et d'xp à gagner, attention elles doivent avoir une limite de temps/des conditions d'échec » |
