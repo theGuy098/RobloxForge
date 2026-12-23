@@ -1,68 +1,53 @@
 --!strict
--- Enchaînement d'une mort (logique pure) : décide si une pénalité s'applique (anti-boucle), calcule la
--- durabilité perdue par objet équipé, rembourse la dette d'XP et prépare le résumé envoyé au joueur.
--- Rien ici ne détruit un objet ni ne retire un niveau : le pire cas est une durabilité à 0, l'objet
--- restant équipable (plus faible) et réparable. Le temps, l'historique des morts et la config viennent
--- de l'appelant (DeathService) ; ce module n'appelle aucun service Roblox.
+-- Enchaînement d'une mort sur le profil (logique pure), PD §14.1. `apply` calcule tout avant d'écrire :
+-- expérience et niveau (points de statistiques compris), usure, objets tombés si un joueur est l'agresseur.
+-- Aucun objet n'est jamais détruit : à 0 de durabilité il est brisé, faible et réparable.
+-- Le temps, le hasard, la courbe d'expérience et les réglages de statistiques viennent de l'appelant.
 
-local DeathPenalty = (require :: any)(
-	if game ~= nil
-		then game:GetService("ReplicatedStorage")
-			:WaitForChild("Shared")
-			:WaitForChild("logic")
-			:WaitForChild("DeathPenalty")
-		else "./DeathPenalty"
-)
+local DeathPenalty = require("./DeathPenalty")
+local Progression = require("./Progression")
+local ItemStats = require("./ItemStats")
+local Durability = require("./Durability")
 
 local DeathFlow = {}
 
--- Fenêtre des « morts récentes » : la même que celle que DeathPenalty décrit (10 minutes).
-DeathFlow.RECENT_WINDOW_SECONDS = 600
--- Une seule pénalité par mort et par 5 s : un double signal de mort n'applique jamais deux fois la pénalité.
+-- Une seule pénalité par 5 s : un double signal de mort ne coûte jamais deux fois.
 DeathFlow.COOLDOWN_SECONDS = 5
--- Historique borné. Au-delà, les morts les plus anciennes ne comptent plus : la fenêtre les a déjà oubliées.
-DeathFlow.MAX_HISTORY = 20
 
 export type Position = { x: number, y: number, z: number }
 
--- Un objet équipé : durabilité maximum et durabilité courante, identifiées par `uid`.
-export type EquippedItem = {
-	uid: string,
-	maxDurability: number,
-	current: number,
+export type Rules = {
+	xpRequired: (level: number) -> number,
+	stats: Progression.StatRules,
+	config: DeathPenalty.Config?,
 }
 
--- Nouvelle durabilité d'un objet après la mort. `lost` vaut 0 si l'objet n'a pas été touché.
-export type ItemChange = {
-	uid: string,
-	current: number,
-	lost: number,
+export type Context = {
+	cause: string,
+	rng: (() -> number)?,
+	killerLevel: number?,
+	previousKills: number?,
 }
 
-export type Penalty = {
-	ecusLost: number,
+-- Une chose tombée au sol, pour celui qui la ramasse. `item` ou `book` est une copie.
+export type Drop = { kind: string, id: string, count: number, item: any?, book: any? }
+
+export type Report = {
+	cause: string,
+	xpLost: number,
+	levelsLost: number,
 	durabilityLossPct: number,
-	xpDebt: number,
-}
-
--- Résumé envoyé au joueur : des nombres seulement, jamais d'identifiant d'objet.
-export type Summary = {
-	ecusLost: number,
-	durabilityLossPct: number,
-	xpDebt: number,
 	damagedItems: number,
+	brokenItems: number,
+	dropped: { Drop },
+	-- Objets retirés de l'équipement parce que le nouveau niveau ne permet plus de les porter.
+	unequipped: number,
+	level: number,
+	xp: number,
 }
 
 local function isFinite(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
-end
-
--- Valeur numérique utilisable : un nombre fini, jamais négatif. Le reste compte comme zéro.
-local function nonNegative(value: any): number
-	if not isFinite(value) or value < 0 then
-		return 0
-	end
-	return value
 end
 
 local function isValidPosition(position: any): boolean
@@ -70,49 +55,6 @@ local function isValidPosition(position: any): boolean
 		and isFinite(position.x)
 		and isFinite(position.y)
 		and isFinite(position.z)
-end
-
--- Nombre de morts dans la fenêtre récente qui précède `now`. Un horodatage invalide ou futur est ignoré
--- (une horloge qui a reculé ne doit pas gonfler la pénalité). Une mort à la seconde exacte compte.
-function DeathFlow.recentDeaths(history: { number }, now: number, windowSeconds: number?): number
-	if not isFinite(now) or type(history) ~= "table" then
-		return 0
-	end
-	local window = DeathFlow.RECENT_WINDOW_SECONDS
-	if isFinite(windowSeconds) and (windowSeconds :: number) > 0 then
-		window = windowSeconds :: number
-	end
-	local count = 0
-	for _, at in history do
-		if isFinite(at) and at <= now and now - at < window then
-			count += 1
-		end
-	end
-	return count
-end
-
--- Historique après une nouvelle mort : une nouvelle table, sans les morts sorties de la fenêtre, avec la
--- mort `now` ajoutée et bornée à MAX_HISTORY. La table reçue n'est jamais modifiée.
-function DeathFlow.recordDeath(history: { number }, now: number): { number }
-	local kept: { number } = {}
-	if type(history) == "table" then
-		for _, at in history do
-			if not isFinite(at) then
-				continue
-			end
-			-- Sans horloge valide, on ne peut pas juger la fenêtre : on conserve les entrées valides.
-			if not isFinite(now) or (at <= now and now - at < DeathFlow.RECENT_WINDOW_SECONDS) then
-				table.insert(kept, at)
-			end
-		end
-	end
-	if isFinite(now) then
-		table.insert(kept, now)
-	end
-	while #kept > DeathFlow.MAX_HISTORY do
-		table.remove(kept, 1)
-	end
-	return kept
 end
 
 -- Anti-boucle : vrai si aucune pénalité n'a été appliquée depuis au moins `cooldownSeconds` (5 s par défaut).
@@ -143,79 +85,185 @@ function DeathFlow.canPenalize(
 	return true, nil
 end
 
--- Pénalité d'une mort : anti-boucle, puis DeathPenalty.compute avec les morts récentes de l'historique.
--- Renvoie (pénalité, nil) ou (nil, raison) avec raison "invalid_input" ou "cooldown". Une pénalité nulle
--- (zone de départ) est une vraie pénalité : elle est renvoyée, pas refusée.
-function DeathFlow.planPenalty(
-	level: number,
-	ecus: number,
-	history: { number },
-	now: number,
-	lastPenaltyAt: number?,
-	config: any?
-): (Penalty?, string?)
+local function equippedSet(data: any): { [string]: boolean }
+	local set: { [string]: boolean } = {}
+	if type(data.equippedWeaponId) == "string" then
+		set[data.equippedWeaponId] = true
+	end
+	for _, uid in data.equipment or {} do
+		set[uid] = true
+	end
+	return set
+end
+
+local function sortedKeys(map: any): { string }
+	local keys: { string } = {}
+	for key in map or {} do
+		table.insert(keys, key)
+	end
+	table.sort(keys)
+	return keys
+end
+
+-- Tout ce que le joueur a sur lui, dans un ordre stable. Les coffres et le marché n'en font pas partie.
+function DeathFlow.carried(data: any): { DeathPenalty.Carried }
+	local list: { DeathPenalty.Carried } = {}
+	local equipped = equippedSet(data)
+	for _, uid in sortedKeys(data.items) do
+		local item = data.items[uid]
+		table.insert(list, {
+			kind = "item",
+			id = uid,
+			count = 1,
+			equipped = equipped[uid] == true,
+			storyItem = item.storyItem == true,
+			paid = item.paid == true,
+		})
+	end
+	for _, kind in { "material", "consumable" } do
+		local stacks = if kind == "material" then data.materials else data.consumables
+		for _, id in sortedKeys(stacks) do
+			if stacks[id] > 0 then
+				table.insert(list, { kind = kind, id = id, count = stacks[id] })
+			end
+		end
+	end
+	for _, id in sortedKeys(data.books) do
+		local book = data.books[id]
+		table.insert(list, {
+			kind = "book",
+			id = id,
+			count = 1,
+			activeBook = book.state == "equipped",
+		})
+	end
+	return list
+end
+
+local function removeFromEquipment(data: any, uid: string): boolean
+	local removed = false
+	if data.equippedWeaponId == uid then
+		data.equippedWeaponId = nil
+		removed = true
+	end
+	for slot, equippedUid in data.equipment or {} do
+		if equippedUid == uid then
+			data.equipment[slot] = nil
+			removed = true
+		end
+	end
+	return removed
+end
+
+-- Applique une mort au profil. Renvoie (compte rendu, nil), ou (nil, raison) sans rien avoir écrit.
+function DeathFlow.apply(data: any, context: Context, rules: Rules): (Report?, string?)
 	if
-		not isFinite(level)
-		or level < 0
-		or not isFinite(ecus)
-		or ecus < 0
-		or not isFinite(now)
-		or type(history) ~= "table"
+		type(data) ~= "table"
+		or type(data.items) ~= "table"
+		or type(data.stats) ~= "table"
+		or not isFinite(data.level)
+		or not isFinite(data.xp)
+		or data.xp < 0
+		or not isFinite(data.unspentPoints)
 	then
 		return nil, "invalid_input"
 	end
-	local allowed, reason = DeathFlow.canPenalize(lastPenaltyAt, now)
-	if not allowed then
+	local penalty, reason = DeathPenalty.compute(data.level, context, rules.config)
+	if penalty == nil then
 		return nil, reason
 	end
-	local recent = DeathFlow.recentDeaths(history, now)
-	return DeathPenalty.compute(level, ecus, recent, config), nil
-end
-
--- Usure de la durabilité des objets équipés pour une perte de `lossPct` % de la durabilité maximum.
--- Une durabilité ne descend jamais sous 0 et aucun objet n'est retiré : la liste renvoyée a la même taille
--- que la liste valide reçue. Les entrées invalides (uid absent, durabilité maximum nulle ou non finie) sont
--- ignorées, et un uid apparaissant deux fois n'est usé qu'une fois.
-function DeathFlow.wearEquipment(equipped: { EquippedItem }, lossPct: number): { ItemChange }
-	local changes: { ItemChange } = {}
-	if type(equipped) ~= "table" then
-		return changes
+	if penalty.dropChance > 0 and context.rng == nil then
+		return nil, "invalid_input"
 	end
-	local pct = math.clamp(nonNegative(lossPct), 0, 100)
-	local seen: { [string]: boolean } = {}
-	for _, item in equipped do
-		local valid = type(item) == "table"
-			and type(item.uid) == "string"
-			and item.uid ~= ""
-			and isFinite(item.maxDurability)
-			and item.maxDurability > 0
-			and isFinite(item.current)
-		if valid and not seen[item.uid] then
-			seen[item.uid] = true
-			local maxDur = item.maxDurability
-			local before = math.clamp(item.current, 0, maxDur)
-			local after = math.max(0, before - maxDur * pct / 100)
-			table.insert(changes, { uid = item.uid, current = after, lost = before - after })
+
+	-- 1. Tout calculer.
+	local level, xp, xpLost, levelsLost = data.level, data.xp, 0, 0
+	local unspent, stats = data.unspentPoints, data.stats
+	if penalty.xpFraction > 0 then
+		local amount = math.floor(rules.xpRequired(level) * penalty.xpFraction + 0.5)
+		local result =
+			Progression.removeXp(level, xp, amount, penalty.canLoseLevel, rules.xpRequired)
+		level, xp, xpLost, levelsLost = result.level, result.xp, result.xpLost, result.levelsLost
+		if levelsLost > 0 then
+			unspent, stats = Progression.fitStatPoints(unspent, stats, level, rules.stats)
 		end
 	end
-	return changes
+	local dropped: { DeathPenalty.Carried } = {}
+	if penalty.dropChance > 0 then
+		dropped = DeathPenalty.rollDrops(
+			DeathFlow.carried(data),
+			penalty.dropChance,
+			context.rng :: () -> number
+		)
+	end
+
+	-- 2. Tout écrire : plus rien ne peut échouer.
+	data.level, data.xp, data.unspentPoints, data.stats = level, xp, unspent, stats
+	local report: Report = {
+		cause = context.cause,
+		xpLost = xpLost,
+		levelsLost = levelsLost,
+		durabilityLossPct = penalty.durabilityLoss,
+		damagedItems = 0,
+		brokenItems = 0,
+		dropped = {},
+		unequipped = 0,
+		level = level,
+		xp = xp,
+	}
+	for _, entry in dropped do
+		local drop: Drop = { kind = entry.kind, id = entry.id, count = entry.count }
+		if entry.kind == "item" then
+			drop.item = data.items[entry.id]
+			removeFromEquipment(data, entry.id)
+			data.items[entry.id] = nil
+		elseif entry.kind == "book" then
+			drop.book = data.books[entry.id]
+			data.books[entry.id] = nil
+		elseif entry.kind == "material" then
+			data.materials[entry.id] = nil
+		else
+			data.consumables[entry.id] = nil
+		end
+		table.insert(report.dropped, drop)
+	end
+	if penalty.durabilityLoss > 0 then
+		for _, item in data.items do
+			local lost = Durability.wearItem(item, penalty.durabilityLoss)
+			if lost > 0 then
+				report.damagedItems += 1
+				if item.durability == 0 then
+					report.brokenItems += 1
+				end
+			end
+		end
+	end
+	if levelsLost > 0 then
+		for _, uid in sortedKeys(equippedSet(data)) do
+			local item = data.items[uid]
+			if item ~= nil and not ItemStats.canEquip(level, item.itemLevel) then
+				removeFromEquipment(data, uid)
+				report.unequipped += 1
+			end
+		end
+	end
+	return report, nil
 end
 
--- Dette d'XP après une nouvelle mort, bornée par `cap` sur le cumul. Une dette déjà au-dessus du plafond
--- (plafond abaissé par une config) n'est jamais réduite par cet ajout.
-function DeathFlow.addXpDebt(current: number, added: number, cap: number): number
-	local base = nonNegative(current)
-	local total = base + nonNegative(added)
-	return math.max(base, math.min(nonNegative(cap), total))
-end
-
--- Rembourse la dette avec un gain d'XP. Renvoie (dette restante, XP effectivement versée). La dette se
--- rembourse avant toute XP normale, et le gain ne fait jamais perdre de niveau.
-function DeathFlow.payXpDebt(debt: number, gained: number): (number, number)
-	local owed = nonNegative(debt)
-	local gain = nonNegative(gained)
-	local repaid = math.min(owed, gain)
-	return owed - repaid, gain - repaid
+-- Retient le dernier endroit sûr (auberge, camp, village). Renvoie false si la position est invalide.
+function DeathFlow.setLastSafe(data: any, position: Position, place: string?): boolean
+	if
+		type(data) ~= "table"
+		or not isValidPosition(position)
+		or math.abs(position.x) > 1e7
+		or math.abs(position.y) > 1e7
+		or math.abs(position.z) > 1e7
+		or (place ~= nil and (type(place) ~= "string" or #place == 0 or #place > 64))
+	then
+		return false
+	end
+	data.lastSafe = { x = position.x, y = position.y, z = position.z, place = place }
+	return true
 end
 
 -- Point de réapparition : le dernier point sûr s'il est valide, sinon le point de repli. Renvoie nil si
@@ -232,23 +280,6 @@ function DeathFlow.respawnPoint(lastSafe: Position?, fallback: Position): Positi
 	end
 	local point = source :: Position
 	return { x = point.x, y = point.y, z = point.z }
-end
-
--- Résumé de la mort pour le client. Ne contient que des nombres ; le nombre d'objets abîmés
--- est celui des objets dont la durabilité a effectivement baissé.
-function DeathFlow.summary(penalty: Penalty, changes: { ItemChange }): Summary
-	local damaged = 0
-	for _, change in changes do
-		if change.lost > 0 then
-			damaged += 1
-		end
-	end
-	return {
-		ecusLost = nonNegative(penalty.ecusLost),
-		durabilityLossPct = nonNegative(penalty.durabilityLossPct),
-		xpDebt = nonNegative(penalty.xpDebt),
-		damagedItems = damaged,
-	}
 end
 
 return DeathFlow

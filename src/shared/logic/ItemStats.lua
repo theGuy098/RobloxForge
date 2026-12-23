@@ -25,6 +25,27 @@ ItemStats.materialRarityWeights =
 	{ commun = 0.99, rare = 0.006, epique = 0.003, legendaire = 0.001 }
 ItemStats.rarityOrder = { "commun", "rare", "epique", "legendaire" }
 
+-- Rareté PROPRE d'un matériau (MaterialStats), différente de la variante @rare de chaque exemplaire :
+-- poids relatif d'un matériau dans un tirage de coffre ou de récolte.
+ItemStats.materialDrawWeights =
+	{ commun = 1, rare = 0.2, epique = 0.05, legendaire = 0.01 } :: { [string]: number }
+
+-- Tire un élément de `list` selon sa rareté propre (commun si absente). Un seul appel à `rng`.
+function ItemStats.pickByRarity(list: { any }, rng: () -> number): any
+	local total = 0
+	for _, entry in list do
+		total += ItemStats.materialDrawWeights[entry.rarity or "commun"] or 1
+	end
+	local at = rng() * total
+	for _, entry in list do
+		at -= ItemStats.materialDrawWeights[entry.rarity or "commun"] or 1
+		if at < 0 then
+			return entry
+		end
+	end
+	return list[#list]
+end
+
 -- Niveau arrondi à la dizaine inférieure, jamais sous 10.
 function ItemStats.snapLevel(level: number): number
 	return math.max(
@@ -151,12 +172,32 @@ function ItemStats.splitStacks(count: number, size: number): { number }
 	return stacks
 end
 
+-- Amélioration (+0 à +10) : chaque niveau ajoute 4 % aux statistiques de l'objet.
+ItemStats.UPGRADE_STEP = 0.04
+ItemStats.UPGRADE_MAX = 10
+-- À niveau et rareté égaux, l'objet fabriqué (signé) est meilleur que l'objet trouvé [R69].
+ItemStats.CRAFTED_BONUS = 1.1
+
+-- Multiplicateur de statistiques propre à cet objet (artisan et amélioration). L'usure se compte à part
+-- (Durability.itemEfficiency).
+function ItemStats.itemBonus(item: any): number
+	local upgrade = math.clamp(math.floor(tonumber(item.upgrade) or 0), 0, ItemStats.UPGRADE_MAX)
+	local crafted = if item.smithName ~= nil then ItemStats.CRAFTED_BONUS else 1
+	return crafted * (1 + ItemStats.UPGRADE_STEP * upgrade)
+end
+
 export type StackItem = {
 	id: string,
 	defId: string,
 	itemLevel: number,
 	rarity: string,
 	damaged: boolean?,
+	durability: number?,
+	smithName: string?,
+	givenName: string?,
+	history: { string }?,
+	upgrade: number?,
+	storyItem: boolean?,
 }
 export type Stack = {
 	key: string,
@@ -167,12 +208,34 @@ export type Stack = {
 	ids: { string },
 }
 
+-- Ce qui empêche deux objets de même modèle d'être empilés. Un objet nommé, d'histoire ou qui a une
+-- histoire reste seul ; un objet signé, amélioré ou usé ne s'empile qu'avec ses pareils.
+local function signature(item: StackItem): string
+	if item.givenName ~= nil or item.storyItem or (item.history ~= nil and #item.history > 0) then
+		return "|u" .. item.id
+	end
+	local parts = ""
+	if item.smithName ~= nil then
+		parts ..= "|s" .. item.smithName
+	end
+	if (item.upgrade or 0) > 0 then
+		parts ..= "|+" .. tostring(item.upgrade)
+	end
+	if (item.durability or 100) < 100 then
+		parts ..= "|d" .. tostring(item.durability)
+	end
+	return parts
+end
+
 -- Regroupe des équipements identiques (même modèle, niveau, rareté, état) en piles de 50.
 function ItemStats.groupItems(items: { StackItem }): { Stack }
 	local buckets: { [string]: { StackItem } } = {}
 	local order: { string } = {}
 	for _, item in items do
-		local key = `{item.defId}|{item.itemLevel}|{item.rarity}|{if item.damaged then 1 else 0}`
+		local key =
+			`{item.defId}|{item.itemLevel}|{item.rarity}|{if item.damaged then 1 else 0}{signature(
+				item
+			)}`
 		if buckets[key] == nil then
 			buckets[key] = {}
 			table.insert(order, key)

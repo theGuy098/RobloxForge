@@ -25,7 +25,21 @@ end
 
 MarketLedger.split = split
 
--- Quantité vendable possédée. Un livre équipé ne compte pas : il n'est ni vendable ni transférable.
+-- Un objet porté (arme en main, armure) ou d'histoire ne se vend pas. Il pèse toujours dans le sac.
+local function isLocked(data: any, id: string): boolean
+	if data.items[id].storyItem == true or data.equippedWeaponId == id then
+		return true
+	end
+	for _, uid in data.equipment or {} do
+		if uid == id then
+			return true
+		end
+	end
+	return false
+end
+
+-- Quantité vendable possédée. Un livre équipé, un objet porté ou d'histoire ne comptent pas : ils ne sont ni
+-- vendables ni transférables.
 function MarketLedger.count(data: any, itemKey: string): number
 	local kind, id = split(itemKey)
 	if kind == "material" then
@@ -33,7 +47,7 @@ function MarketLedger.count(data: any, itemKey: string): number
 	elseif kind == "consumable" then
 		return data.consumables[id] or 0
 	elseif kind == "item" then
-		return if data.items[id] ~= nil then 1 else 0
+		return if data.items[id] ~= nil and not isLocked(data, id) then 1 else 0
 	elseif kind == "book" then
 		local book = data.books[id]
 		return if book ~= nil and book.state == "free" then 1 else 0
@@ -44,7 +58,8 @@ end
 -- Propriétés d'un objet unique (nil pour une marchandise empilable ou absente).
 function MarketLedger.detail(data: any, itemKey: string): any
 	local kind, id = split(itemKey)
-	if MarketLedger.count(data, itemKey) == 0 then
+	-- Un objet porté garde sa fiche : l'écran du marché l'affiche, `count` refuse seulement sa vente.
+	if kind ~= "item" and MarketLedger.count(data, itemKey) == 0 then
 		return nil
 	end
 	if kind == "item" then
@@ -56,7 +71,7 @@ function MarketLedger.detail(data: any, itemKey: string): any
 end
 
 -- Tout ce que le joueur porte, au format des clés du marché (pour l'inventaire et le poids).
-function MarketLedger.goods(data: any): { [string]: number }
+function MarketLedger.goods(data: any, sellableOnly: boolean?): { [string]: number }
 	local goods: { [string]: number } = {}
 	for id, count in data.materials do
 		if count > 0 then
@@ -69,7 +84,9 @@ function MarketLedger.goods(data: any): { [string]: number }
 		end
 	end
 	for id in data.items do
-		goods["item:" .. id] = 1
+		if not sellableOnly or not isLocked(data, id) then
+			goods["item:" .. id] = 1
+		end
 	end
 	for id, book in data.books do
 		if book.state == "free" then
@@ -101,6 +118,10 @@ function MarketLedger.apply(data: any, wallet: any, itemKey: string?)
 	local kind, id = split(itemKey)
 	local after = wallet.goods[itemKey] or 0
 	local before = MarketLedger.count(data, itemKey)
+	-- Un objet verrouillé n'est jamais effacé ni remplacé par le marché.
+	if kind == "item" and data.items[id] ~= nil and before == 0 then
+		return
+	end
 	if after == before then
 		return
 	end

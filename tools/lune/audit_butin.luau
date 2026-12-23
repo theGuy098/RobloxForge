@@ -10,6 +10,8 @@ local fs = require("@lune/fs")
 local Loot = require("../../src/shared/logic/Loot")
 local ItemStats = require("../../src/shared/logic/ItemStats")
 local Smithing = require("../../src/shared/logic/Smithing")
+local CreatureLoot = require("../../src/shared/logic/CreatureLoot")
+local MaterialDrops = require("../../src/shared/data/MaterialDrops")
 local Seeded = require("../../src/shared/logic/Seeded")
 local LootAudit = require("../../src/shared/logic/LootAudit")
 local Bestiary = require("../../src/shared/data/Bestiary")
@@ -31,8 +33,8 @@ local MONSTER_LEVELS = { 5, 20, 40, 60, 80, 120, 150, 200 }
 local TARGETS = { 100, 300, 1000 }
 
 -- Règles de LootService (recopiées) : monstre normal et boss.
-local MONSTER_MATERIAL_CHANCE = 0.45
-local MONSTER_ESSENCE_CHANCE = 0.05
+local MONSTER_MATERIAL_CHANCE = CreatureLoot.GENERIC_CHANCE
+local MONSTER_ESSENCE_CHANCE = CreatureLoot.ESSENCE_CHANCE
 local BOSS_EQUIPMENT_CHANCE = 0.45
 local BOSS_EQUIPMENT_DECAY = 0.4
 local BOSS_EQUIPMENT_TRIES = 3
@@ -77,11 +79,16 @@ local function sampleRarity(weights: { [string]: number }, rng: () -> number): s
 	return "commun"
 end
 
-local materialLevel: { [string]: number } = {}
+local materialValue: { [string]: number } = {}
 local materialsForLoot = {}
 for _, material in MaterialData.materials do
-	materialLevel[material.id] = material.level
-	table.insert(materialsForLoot, { id = material.id, level = material.level })
+	materialValue[material.id] = material.value or CraftingData.materialBaseValue * material.level
+	table.insert(materialsForLoot, {
+		id = material.id,
+		level = material.level,
+		rarity = material.rarity,
+		boss = material.boss,
+	})
 end
 local context = {
 	weapons = WeaponCatalog.weapons,
@@ -92,12 +99,12 @@ local context = {
 
 -- Valeur attendue d'une unité de matériau : même formule que Crafting.materialValue, moyennée sur les raretés.
 local function unitValue(id: string): number
-	local level = materialLevel[id] or 1
+	local base = materialValue[id] or CraftingData.materialBaseValue
 	local total = 0
 	for _, rarity in ItemStats.rarityOrder do
 		local multiplier = ItemStats.rarityMultiplier[rarity] or 1
 		local tier = if rarity == "commun" then 1 else 3
-		total += ItemStats.materialRarityWeights[rarity] * CraftingData.materialBaseValue * level * multiplier * tier
+		total += ItemStats.materialRarityWeights[rarity] * base * multiplier * tier
 	end
 	return total
 end
@@ -136,10 +143,11 @@ local function monsterDraw(species: { any }, level: number)
 	return function(rng)
 		local reward = { ecus = 0, materials = {}, equipment = {} }
 		local specimen = species[1 + math.floor(rng() * #species) % #species]
+		reward.materials = CreatureLoot.roll(MaterialDrops.bySpecies, specimen.id, rng)
 		if rng() < MONSTER_MATERIAL_CHANCE then
 			local pool = {}
 			for _, material in silhouetteDrops[specimen.silhouette] or {} do
-				if material.level <= tier * 2 and material.level >= tier * 2 - 3 then
+				if CreatureLoot.genericFits(material.level, tier) then
 					table.insert(pool, material)
 				end
 			end
@@ -173,6 +181,9 @@ local function bossDraw(boss, level: number)
 				local count = drop.min + math.floor(rng() * (drop.max - drop.min + 1))
 				table.insert(reward.materials, { id = drop.material, count = count })
 			end
+		end
+		for _, drop in CreatureLoot.roll(MaterialDrops.bySpecies, boss.id, rng) do
+			table.insert(reward.materials, drop)
 		end
 		local chance = BOSS_EQUIPMENT_CHANCE
 		for _ = 1, BOSS_EQUIPMENT_TRIES do
@@ -254,6 +265,13 @@ end
 local started = os.clock()
 local samples = {}
 for _, level in MONSTER_LEVELS do
+	-- Espèces de la zone qui couvre ce niveau : leurs drops uniques ont sa valeur.
+	local here = allSpecies
+	for _, zone in Bestiary.zones do
+		if level >= zone.minLevel and level <= zone.maxLevel then
+			here = zone.species
+		end
+	end
 	table.insert(
 		samples,
 		measure(
@@ -262,7 +280,7 @@ for _, level in MONSTER_LEVELS do
 			"monstre",
 			level,
 			MONSTER_TRIALS,
-			monsterDraw(allSpecies, level)
+			monsterDraw(here, level)
 		)
 	)
 end

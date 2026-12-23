@@ -24,7 +24,7 @@ export type Offer = {
 export type Context = {
 	data: any, -- ShopData
 	consumables: { any },
-	materials: { { id: string, level: number, family: string } },
+	materials: { { id: string, level: number, family: string, comptoir: boolean? } },
 	weapons: { any },
 	categories: { string },
 	armor: { any },
@@ -90,6 +90,9 @@ local function materialMatches(material: any, pool: string?, level: number): boo
 	end
 	if pool == nil or pool == "any" then
 		return true
+	elseif pool == "comptoir" then
+		-- Sans autre source en jeu que le coffre : pêche, commerce, trophées, gibier absent.
+		return material.comptoir == true
 	elseif pool == "basic" then
 		return material.level <= 2
 	end

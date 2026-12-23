@@ -8,6 +8,10 @@ Les fichiers marqués *(généré)* sont produits par un script : ne pas les éd
 
 | Fichier | Description |
 |---|---|
+| `plan_directeur/PLAN_DIRECTEUR.md` | **À lire en premier.** Identité, histoire, villes, personnages, systèmes et leurs liens, ordre du travail. |
+| `plan_directeur/REFONTE_CARTE.md` | Refonte du premier continent : régions, villes, routes, technique, contrôle. |
+| `plan_directeur/QUESTIONS_REPONSES.md` | Les 116 réponses du créateur, source des décisions [R…]. |
+| `plan_directeur/donnees/carte_orrevane.json` | Positions officielles de tous les lieux (script `simulations/carte/lieux.py`). |
 | `regles_de_travail.md` | Règles de travail à lire avant toute tâche (méthode, ordre de lecture). |
 | `feuille_de_route.md` | Tout ce qui reste à faire, à la date du 10/12/2026. |
 | `prochaine_session.md` | Reprise de la session suivante (mise à jour du 13/12/2026). |

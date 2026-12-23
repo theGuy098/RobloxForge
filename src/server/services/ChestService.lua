@@ -102,7 +102,9 @@ local function onTrigger(model: Model, id: string, rarity: string, player: Playe
 	chests[id] = readyAt
 	local level = ProgressionService.levelOf(player)
 	local reward = Loot.chest(ChestData, rarity, level, ForgeService.lootContext, function(): string
-		return ForgeService.rollRarity(player)
+		return Loot.rollRarity("chest", function()
+			return random:NextNumber()
+		end)
 	end, function(): number
 		return random:NextNumber()
 	end)

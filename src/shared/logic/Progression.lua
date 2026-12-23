@@ -22,6 +22,16 @@ export type Config = {
 
 export type Result = { level: number, xp: number, levelsGained: number }
 
+export type Removal = { level: number, xp: number, xpLost: number, levelsLost: number }
+
+-- Règles des points de statistiques, les mêmes que celles que DataSchema vérifie.
+export type StatRules = {
+	pointsPerLevel: number,
+	startingStatPoints: number,
+	maxStatShare: number,
+	statNames: { string },
+}
+
 export type Progression = {
 	minutesPerLevel: (level: number) -> number,
 	xpPerMinute: (level: number) -> number,
@@ -30,6 +40,7 @@ export type Progression = {
 	gapMultiplier: (playerLevel: number, monsterLevel: number) -> number,
 	monsterXp: (playerLevel: number, monsterLevel: number) -> number,
 	applyXp: (level: number, xp: number, amount: number) -> Result,
+	removeXp: (level: number, xp: number, amount: number, canLoseLevel: boolean) -> Removal,
 }
 
 local Progression = {}
@@ -39,6 +50,80 @@ local MAX_LEVELS_PER_GRANT = 500
 
 local function round(value: number): number
 	return math.floor(value + 0.5)
+end
+
+-- Retire de l'expérience. Sans `canLoseLevel`, la barre s'arrête à zéro. Avec, on peut redescendre d'un
+-- niveau (jamais sous le niveau 1) : une perte d'au plus un niveau n'en retire qu'un.
+function Progression.removeXp(
+	level: number,
+	xp: number,
+	amount: number,
+	canLoseLevel: boolean,
+	xpRequired: (level: number) -> number
+): Removal
+	local wanted = if amount == amount then math.max(0, math.floor(amount)) else 0
+	if wanted <= xp then
+		return { level = level, xp = xp - wanted, xpLost = wanted, levelsLost = 0 }
+	end
+	if not canLoseLevel or level <= 1 then
+		return { level = level, xp = 0, xpLost = xp, levelsLost = 0 }
+	end
+	local below = level - 1
+	local remaining = math.max(0, xpRequired(below) - (wanted - xp))
+	return {
+		level = below,
+		xp = remaining,
+		xpLost = xp + xpRequired(below) - remaining,
+		levelsLost = 1,
+	}
+end
+
+-- Remet les points d'accord avec un niveau abaissé : les points en trop partent d'abord de la réserve, puis
+-- de la statistique la plus haute ; le plafond par statistique est revérifié (l'excédent revient en réserve).
+-- Renvoie (réserve, nouvelle table de statistiques). La table reçue n'est pas modifiée.
+function Progression.fitStatPoints(
+	unspent: number,
+	stats: { [string]: number },
+	level: number,
+	rules: StatRules
+): (number, { [string]: number })
+	local expected = rules.pointsPerLevel * level + rules.startingStatPoints * #rules.statNames
+	local cap = math.floor(expected * rules.maxStatShare)
+	local result = table.clone(stats)
+	local total = unspent
+	for _, name in rules.statNames do
+		result[name] = result[name] or 0
+		total += result[name]
+	end
+	local excess = total - expected
+	local fromPool = math.clamp(excess, 0, unspent)
+	unspent -= fromPool
+	excess -= fromPool
+	while excess > 0 do
+		local best: string? = nil
+		for _, floor in { rules.startingStatPoints, 0 } do
+			for _, name in rules.statNames do
+				if result[name] > floor and (best == nil or result[name] > result[best]) then
+					best = name
+				end
+			end
+			if best ~= nil then
+				break
+			end
+		end
+		if best == nil then
+			break
+		end
+		result[best] -= 1
+		excess -= 1
+	end
+	for _, name in rules.statNames do
+		if result[name] > cap then
+			unspent += result[name] - cap
+			result[name] = cap
+		end
+	end
+	return unspent, result
 end
 
 function Progression.new(config: Config): Progression
@@ -111,6 +196,14 @@ function Progression.new(config: Config): Progression
 		gapMultiplier = gapMultiplier,
 		monsterXp = monsterXp,
 		applyXp = applyXp,
+		removeXp = function(
+			level: number,
+			xp: number,
+			amount: number,
+			canLoseLevel: boolean
+		): Removal
+			return Progression.removeXp(level, xp, amount, canLoseLevel, xpRequired)
+		end,
 	}
 end
 

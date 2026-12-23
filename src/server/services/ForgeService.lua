@@ -26,6 +26,7 @@ local ArmorData = require(Shared.data.ArmorData)
 local DestinyService = require(script.Parent.DestinyService)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
+local ItemHistory = require(Shared.logic.ItemHistory)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local GameEvents = require(script.Parent.GameEvents)
@@ -48,11 +49,18 @@ local EQUIPMENT_SLOTS = 1 -- un seul emplacement équipable pour l'instant : l'a
 
 local materialLevel: { [string]: number } = {}
 local materialFamily: { [string]: string } = {}
-local lootMaterials: { { id: string, level: number } } = {}
+local materialStats: { [string]: { [string]: number } } = {}
+local lootMaterials: { { id: string, level: number, rarity: string?, boss: boolean? } } = {}
 for _, material in MaterialData.materials do
 	materialLevel[material.id] = material.level
 	materialFamily[material.id] = material.family
-	table.insert(lootMaterials, { id = material.id, level = material.level })
+	materialStats[material.id] = material.stats
+	table.insert(lootMaterials, {
+		id = material.id,
+		level = material.level,
+		rarity = material.rarity,
+		boss = material.boss,
+	})
 end
 -- Forge d'armure : catégories « armure_<emplacement> » à côté des catégories d'armes.
 local ARMOR_PREFIX = "armure_"
@@ -68,6 +76,11 @@ local shopOffers = Smithing.shopOffers(WeaponCatalog.weapons, WeaponCatalog.cate
 
 local ForgeService = {}
 ForgeService.forgeTag = FORGE_TAG
+
+-- L'objet fabriqué porte le nom de son artisan (PD §15.5).
+local function sign(player: Player, item: any)
+	ItemHistory.sign(item, player.DisplayName, os.time() // 86400)
+end
 
 local function isNearForge(player: Player): boolean
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -162,8 +175,15 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			defId = item.defId,
 			itemLevel = item.itemLevel,
 			rarity = item.rarity,
-			power = item.power,
+			-- Puissance affichée : l'artisan et l'amélioration comptent.
+			power = item.power * ItemStats.itemBonus(item),
 			damaged = item.damaged,
+			durability = item.durability,
+			smithName = item.smithName,
+			givenName = item.givenName,
+			history = item.history,
+			upgrade = item.upgrade,
+			storyItem = item.storyItem,
 			variant = variantOf(item.defId),
 		})
 	end
@@ -291,6 +311,7 @@ local function forgeFree(
 	local weightedLevel, total = 0, 0
 	local rarityBonus = 0
 	local families: { [string]: number } = {}
+	local used = {}
 	for _, entry in list do
 		local baseId, materialRarity = ItemStats.parseMaterialKey(entry.id)
 		if materialLevel[baseId] == nil then
@@ -299,6 +320,7 @@ local function forgeFree(
 		if (data.materials[entry.id] or 0) < entry.count then
 			return { ok = false, reason = "not_enough_materials", state = snapshot(data) }
 		end
+		table.insert(used, { stats = materialStats[baseId], count = entry.count })
 		weightedLevel += materialLevel[baseId] * entry.count
 		total += entry.count
 		rarityBonus += (MATERIAL_RARITY_FORGE[materialRarity] or 0) * entry.count
@@ -322,9 +344,14 @@ local function forgeFree(
 		return { ok = false, reason = "failed", state = snapshot(data) }
 	end
 
-	local rarity = forge.rollRarity(effective + rarityBonus / math.max(1, total), function()
-		return random:NextNumber()
-	end)
+	-- Des matériaux bien adaptés à la pièce donnent un peu plus de forge effective (5 % au plus).
+	local quality = 1 + Smithing.statsBonus(category, used)
+	local rarity = forge.rollRarity(
+		(effective + rarityBonus / math.max(1, total)) * quality,
+		function()
+			return random:NextNumber()
+		end
+	)
 	if armorSlot ~= nil then
 		-- Armure : la matière (tissu, cuir, plaque) suit les matériaux envoyés, le niveau aussi.
 		local piece = Smithing.pickArmor(
@@ -347,6 +374,7 @@ local function forgeFree(
 			power = ItemStats.power(itemLevel, rarity, piece.level),
 			damaged = false,
 		}
+		sign(player, data.items[armorId])
 		local aLevel, aXp =
 			forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 		data.forgeLevel, data.forgeXp = aLevel, aXp
@@ -377,6 +405,7 @@ local function forgeFree(
 		power = ItemStats.power(itemLevel, rarity, weapon.itemLevel),
 		damaged = false,
 	}
+	sign(player, data.items[itemId])
 	local level, xp =
 		forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 	data.forgeLevel, data.forgeXp = level, xp
@@ -516,6 +545,9 @@ function ForgeService.start()
 			affinity = affinity,
 			onFailure = onFailure,
 		})
+		if result.item and not result.failed then
+			sign(player, result.item)
+		end
 		if result.ok then
 			DestinyService.action(player, "forge")
 		end
@@ -605,10 +637,15 @@ function ForgeService.start()
 	end)
 
 	RemoteService.on("DebugGrantMaterials", function(player: Player): any
-		for _, material in MaterialData.materials do
-			ForgeService.addMaterial(player, material.id, DEBUG_MATERIAL_AMOUNT)
-		end
 		local data = DataService.get(player)
+		if data then
+			-- Un seul envoi au client : un par matériau bloquerait le serveur (plus de 2 000).
+			for _, material in MaterialData.materials do
+				data.materials[material.id] = (data.materials[material.id] or 0)
+					+ DEBUG_MATERIAL_AMOUNT
+			end
+			push(player, data)
+		end
 		return if data then snapshot(data) else nil
 	end)
 end

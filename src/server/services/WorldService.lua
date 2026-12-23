@@ -569,7 +569,7 @@ local function kill(monster: Monster, player: Player)
 	elseif not monster.body.boss then
 		local silhouette = monster.part:GetAttribute("Silhouette")
 		if type(silhouette) == "string" then
-			LootService.monsterDrop(player, silhouette, monster.level)
+			LootService.monsterDrop(player, monster.vfxId, silhouette, monster.level)
 		end
 	end
 	-- Un oiseau touché tombe au sol avant de disparaître.

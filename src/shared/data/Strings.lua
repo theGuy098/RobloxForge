@@ -6,6 +6,7 @@
 local Locale = require("../logic/Locale")
 local StringsEn = require("./StringsEn")
 local MarketStringsEn = require("./MarketStringsEn")
+local StringsExtra = require("./StringsExtra")
 
 local Strings: { [string]: string } = {
 	stat_Force = "Force",
@@ -581,6 +582,13 @@ for id, name in ConsumableData.names do
 	Strings["consumable_" .. id] = name
 end
 
+-- Textes des chantiers récents (data/textes) : une clé déjà présente ci-dessus n'est jamais remplacée.
+for key, text in StringsExtra.fr do
+	if Strings[key] == nil then
+		Strings[key] = text
+	end
+end
+
 local Localizer = {}
 
 -- Langue d'affichage. Tant que rien n'a été choisi (ou si le choix est invalide), elle reste « fr » :
@@ -588,7 +596,7 @@ local Localizer = {}
 local currentLanguage: string = Locale.DEFAULT
 
 -- Tables anglaises consultées dans l'ordre. Si une clé figure dans les deux, StringsEn l'emporte.
-local englishTables: { { [string]: string } } = { StringsEn, MarketStringsEn }
+local englishTables: { { [string]: string } } = { StringsEn, MarketStringsEn, StringsExtra.en }
 
 -- Gabarit anglais de `key`, ou nil si aucune table anglaise ne le connaît (on repasse alors au français).
 local function englishTemplate(key: string): string?

@@ -135,4 +135,21 @@ for _, row in require("./CraftRecipeCatalog") do
 	})
 end
 
+-- Recettes des drops uniques (tools/gen/gen_materiaux_uniques.py). `hidden` : l'atelier ne les montre
+-- qu'au joueur qui possède l'ingrédient (il y en a près d'un millier).
+for _, row in require("./MaterialRecipes") do
+	local inputs = {}
+	for _, input in row[4] do
+		table.insert(inputs, { material = input[1], count = input[2] })
+	end
+	table.insert(CraftRecipeData.recipes, {
+		id = row[1],
+		station = row[2],
+		level = row[3],
+		inputs = inputs,
+		output = { kind = row[5], id = row[6], count = row[7] },
+		hidden = true,
+	})
+end
+
 return CraftRecipeData

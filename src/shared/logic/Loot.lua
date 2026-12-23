@@ -1,10 +1,11 @@
 --!strict
 -- Butin d'équipement (logique pure) : niveau d'objet selon le niveau du joueur ou du boss, choix d'une
--- arme ou d'une pièce d'armure, contenu des coffres. La rareté d'un équipement est tirée par `rollRarity`
--- (la même fonction que la forge : mêmes probabilités qu'à l'artisanat).
+-- arme ou d'une pièce d'armure, contenu des coffres. La rareté d'un objet trouvé vient d'une table propre au
+-- butin (`Loot.rollRarity`), jamais de la forge du joueur.
 
 local Smithing = require("./Smithing")
 local ItemStats = require("./ItemStats")
+local AtelierData = require("../data/AtelierData")
 
 local Loot = {}
 
@@ -12,7 +13,7 @@ export type Context = {
 	weapons: { any },
 	categories: { string },
 	armor: { any },
-	materials: { { id: string, level: number } },
+	materials: { { id: string, level: number, rarity: string?, boss: boolean? } },
 }
 
 export type Drop = { defId: string, itemLevel: number, rarity: string, variant: number }
@@ -26,6 +27,35 @@ end
 
 local function pick<T>(list: { T }, rng: () -> number): T
 	return list[1 + math.floor(rng() * #list) % #list]
+end
+
+-- Rareté d'un objet trouvé sur un monstre (« monster »), un boss ou dans un coffre. Un seul tirage.
+function Loot.rollRarity(source: string, rng: () -> number): string
+	local weights = AtelierData.loot.rarity[source] or AtelierData.loot.rarity.monster
+	local value = rng()
+	local cumulative = 0
+	for _, rarity in ItemStats.rarityOrder do
+		cumulative += weights[rarity]
+		if value < cumulative then
+			return rarity
+		end
+	end
+	return "commun"
+end
+
+-- Équipement laissé parfois par un monstre ordinaire : jamais au-dessus du niveau du monstre ni du joueur.
+function Loot.monsterEquipment(
+	ctx: Context,
+	playerLevel: number,
+	monsterLevel: number,
+	rng: () -> number
+): Drop?
+	if rng() >= AtelierData.loot.monsterEquipChance then
+		return nil
+	end
+	return Loot.equipment(ctx, math.min(playerLevel, monsterLevel), function()
+		return Loot.rollRarity("monster", rng)
+	end, rng)
 end
 
 -- Un équipement : une arme ou une pièce d'armure, au niveau (par dizaines) de la fourchette du joueur.
@@ -83,7 +113,8 @@ function Loot.chest(
 	local maxMaterial = math.clamp(math.ceil(playerLevel / 12) + spec.materialBonus, 1, 8)
 	local usable = {}
 	for _, material in ctx.materials do
-		if material.level <= maxMaterial then
+		-- Les drops de boss ne se gagnent que sur leur boss.
+		if material.level <= maxMaterial and not material.boss then
 			table.insert(usable, material)
 		end
 	end
@@ -92,7 +123,7 @@ function Loot.chest(
 		local rolls = spec.materialRollsMin
 			+ math.floor(rng() * (spec.materialRollsMax - spec.materialRollsMin + 1))
 		for _ = 1, rolls do
-			local material = pick(usable, rng)
+			local material = ItemStats.pickByRarity(usable, rng)
 			merged[material.id] = (merged[material.id] or 0)
 				+ 1
 				+ math.floor(rng() * spec.materialCount)

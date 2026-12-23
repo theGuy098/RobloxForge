@@ -13,6 +13,7 @@ local Stats = require(Shared.logic.Stats)
 local Destiny = require(Shared.logic.Destiny)
 local DestinyData = require(Shared.data.DestinyData)
 local ItemStats = require(Shared.logic.ItemStats)
+local Durability = require(Shared.logic.Durability)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -54,7 +55,7 @@ function ProgressionService.weaponFactor(player: Player): number
 		item.rarity,
 		variantByWeapon[item.defId] or 1,
 		data.level
-	)
+	) * ItemStats.itemBonus(item) * Durability.itemEfficiency(item)
 end
 
 type KillListener = (player: Player, monsterLevel: number) -> ()

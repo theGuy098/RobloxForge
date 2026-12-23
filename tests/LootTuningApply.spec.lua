@@ -67,14 +67,12 @@ return function()
 			expect(LootTuningApply.scaleCount(0, 150)).to.equal(0)
 		end)
 
-		it(
-			"multiplie l'essence unitaire des niveaux 150+ par le multiplicateur de la tranche (environ 15)",
-			function()
-				-- Table générée : tranche 6 = 14,63, donc 1 unité -> 15 et 2 unités -> 29 (demi vers le haut).
-				expect(LootTuningApply.scaleCount(1, 150)).to.equal(15)
-				expect(LootTuningApply.scaleCount(2, 150)).to.equal(29)
-			end
-		)
+		it("ne corrige plus les niveaux 150+ avec la table générée", function()
+			-- Ils valaient environ x15 tant qu'ils ne lâchaient que de l'essence ; ils ont désormais les
+			-- drops uniques et un matériau de silhouette (CreatureLoot), la table générée vaut donc 1.
+			expect(LootTuningApply.scaleCount(1, 150)).to.equal(1)
+			expect(LootTuningApply.scaleCount(2, 150)).to.equal(2)
+		end)
 
 		it("laisse la quantité inchangée dans les tranches de référence", function()
 			expect(LootTuningApply.scaleCount(1, 20)).to.equal(1)

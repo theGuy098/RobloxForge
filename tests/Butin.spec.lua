@@ -1,0 +1,114 @@
+--!nocheck
+-- Butin et économie (PD §15.1 et §16.2), à graine fixe.
+local Loader = (require :: any)(
+	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
+)
+local Loot = Loader.load("logic", "Loot")
+local Melt = Loader.load("logic", "Melt")
+local Repair = Loader.load("logic", "Repair")
+local ItemStats = Loader.load("logic", "ItemStats")
+local Stats = Loader.load("logic", "Stats")
+local ProgressionData = Loader.load("data", "ProgressionData")
+local ArmorData = Loader.load("data", "ArmorData")
+local WeaponCatalog = Loader.load("data", "WeaponCatalog")
+local CraftingData = Loader.load("data", "CraftingData")
+local MaterialStats1 = Loader.load("data", "MaterialStats1")
+local MaterialStats2 = Loader.load("data", "MaterialStats2")
+
+local stats =
+	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
+local ctx = {
+	weapons = WeaponCatalog.weapons,
+	categories = WeaponCatalog.categories,
+	armor = ArmorData.pieces,
+	materials = {},
+}
+
+local function seeded(seed)
+	local state = seed
+	return function()
+		state = (state * 48271) % 2147483647
+		return state / 2147483647
+	end
+end
+
+local function valueOf(id)
+	local row = MaterialStats1[id] or MaterialStats2[id]
+	return row[9]
+end
+
+-- Des centaines d'heures de chasse : les objets trouvés sont fondus et les matériaux vendus au marchand ;
+-- les écus paient une réparation par heure, le reste achète des objets d'artisan (1 h 30 de revenu).
+local function simulate(level, hours, rng)
+	local found, bought, income, purse = 0, 0, 0, 0
+	for _ = 1, hours do
+		local earned = stats.hourlyIncome(level)
+		for _ = 1, 60 * ProgressionData.xp.monstersPerMinute do
+			local drop = Loot.monsterEquipment(ctx, level, level, rng)
+			if drop then
+				found += 1
+				local item = { itemLevel = drop.itemLevel, rarity = drop.rarity }
+				for _, entry in Melt.quote(item, "arme", 0) do
+					earned += valueOf(entry.material) * CraftingData.npcSellRatio * entry.max
+				end
+			end
+		end
+		income += earned
+		purse += earned
+		local worn = { itemLevel = level, rarity = "commun", durability = 90, damaged = false }
+		purse -= 4 * Repair.quote(worn, { kind = "npc" }).price
+		local price = 1.5 * Repair.hourlyIncome(level)
+		while purse >= price do
+			purse -= price
+			bought += 1
+		end
+		assert(purse >= 0, "bourse négative")
+	end
+	return found / (found + bought), income / hours
+end
+
+return function()
+	describe("butin", function()
+		it("la rareté du butin suit sa propre table, sans la forge", function()
+			local rng = seeded(5)
+			local counts = { commun = 0, rare = 0, epique = 0, legendaire = 0 }
+			for _ = 1, 100000 do
+				counts[Loot.rollRarity("monster", rng)] += 1
+			end
+			expect(counts.commun > 95000 and counts.commun < 97000).to.equal(true)
+			expect(counts.legendaire < 40).to.equal(true)
+		end)
+
+		it("un monstre ordinaire ne donne pas au-dessus de son niveau", function()
+			local rng = seeded(9)
+			local seen = 0
+			for _ = 1, 200000 do
+				local drop = Loot.monsterEquipment(ctx, 200, 30, rng)
+				if drop then
+					seen += 1
+					expect(drop.itemLevel <= 30).to.equal(true)
+				end
+			end
+			expect(seen > 200 and seen < 450).to.equal(true)
+		end)
+
+		it("à niveau et rareté égaux, l'objet fabriqué est meilleur", function()
+			for _, rarity in ItemStats.rarityOrder do
+				local power = ItemStats.power(30, rarity, 10)
+				expect(
+					power * ItemStats.itemBonus({ smithName = "K" })
+						> power * ItemStats.itemBonus({})
+				).to.equal(true)
+			end
+		end)
+
+		it("simulation : moitié monstres, moitié artisans, revenu proche du §16.2", function()
+			local rng = seeded(2026)
+			for _, row in { { 10, 450 }, { 30, 750 }, { 60, 1200 }, { 100, 1800 }, { 200, 3300 } } do
+				local share, perHour = simulate(row[1], 400, rng)
+				expect(share > 0.4 and share < 0.6).to.equal(true)
+				expect(perHour >= row[2] and perHour <= row[2] * 1.1).to.equal(true)
+			end
+		end)
+	end)
+end

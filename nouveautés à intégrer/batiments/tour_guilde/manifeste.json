@@ -1,0 +1,2415 @@
+{
+ "nom": "tour_guilde",
+ "titre": "Tour de la Guilde des Lames d'Azur",
+ "emprise_studs": [
+  1120,
+  1500
+ ],
+ "emprise_metres": [
+  313.6,
+  420.0
+ ],
+ "total": {
+  "kits": 217,
+  "meshes_uniques": 839,
+  "poses": 6357,
+  "meshparts": 28057,
+  "triangles_poses": 17969604,
+  "collisions": 5046,
+  "lumieres": 561
+ },
+ "secteurs": {
+  "A1": {
+   "poses": 391,
+   "meshparts": 1679,
+   "triangles": 1162338
+  },
+  "A2": {
+   "poses": 2768,
+   "meshparts": 12232,
+   "triangles": 7611300
+  },
+  "B1": {
+   "poses": 315,
+   "meshparts": 1326,
+   "triangles": 1074844
+  },
+  "B2": {
+   "poses": 2883,
+   "meshparts": 12820,
+   "triangles": 8121122
+  }
+ },
+ "fichiers_kit": {
+  "structure": [
+   "dalle_marbre",
+   "dalle_bois",
+   "dalle_bleu",
+   "dalle_rouge",
+   "dalle_sombre",
+   "dalle_bord",
+   "facade_attique",
+   "facade_baie",
+   "facade_bleue",
+   "facade_pleine",
+   "facade_porte",
+   "balcon_40",
+   "balcon_20",
+   "balcon_porte",
+   "arcade_40",
+   "arcade_20",
+   "mur_40",
+   "mur_20",
+   "mur_porte_40",
+   "cloison",
+   "noyau_dalle",
+   "noyau_murs",
+   "volee",
+   "palier",
+   "etrave",
+   "portail",
+   "plateforme",
+   "sol_atrium",
+   "colonne_atrium",
+   "gaine_ascenseur",
+   "repere_ascenseur_o",
+   "repere_ascenseur_x",
+   "cloison_basse",
+   "portail_orne1",
+   "plateforme_orne1",
+   "plateforme_orne2"
+  ],
+  "enveloppe": [
+   "proue_est",
+   "exostructure_est",
+   "proue_ouest",
+   "exostructure_ouest",
+   "terrasse_haute",
+   "pointe_est",
+   "pointe_ouest",
+   "bout_aile_est",
+   "bout_aile_ouest",
+   "loggia",
+   "faille",
+   "faille_bas",
+   "verriere",
+   "anneau_celeste",
+   "restaurant_coque",
+   "proue_est_orne1",
+   "proue_est_orne2",
+   "proue_est_orne3",
+   "exostructure_est_orne1",
+   "exostructure_est_orne2",
+   "exostructure_est_orne3",
+   "proue_ouest_orne1",
+   "proue_ouest_orne2",
+   "proue_ouest_orne3",
+   "proue_ouest_orne4",
+   "exostructure_ouest_orne1",
+   "exostructure_ouest_orne2",
+   "exostructure_ouest_orne3",
+   "pointe_est_orne1",
+   "pointe_est_orne2",
+   "pointe_est_orne3",
+   "pointe_est_orne4",
+   "pointe_est_orne5",
+   "pointe_est_orne6",
+   "pointe_est_orne7",
+   "pointe_ouest_orne1",
+   "pointe_ouest_orne2",
+   "pointe_ouest_orne3",
+   "pointe_ouest_orne4",
+   "pointe_ouest_orne5",
+   "faille_orne1",
+   "faille_orne2",
+   "faille_orne3",
+   "faille_orne4",
+   "faille_orne5",
+   "faille_orne6",
+   "faille_bas_orne1",
+   "faille_bas_orne2",
+   "faille_bas_orne3",
+   "faille_bas_orne4",
+   "faille_bas_orne5",
+   "faille_bas_orne6",
+   "faille_bas_orne7",
+   "verriere_orne1",
+   "verriere_orne2",
+   "restaurant_coque_orne1",
+   "restaurant_coque_orne2",
+   "restaurant_coque_orne3",
+   "pied_arbre",
+   "rives_proue_ouest"
+  ],
+  "exterieur": [
+   "ile",
+   "pavage",
+   "miroir_eau",
+   "parterre",
+   "lagon",
+   "balustrade_ile",
+   "pont",
+   "balustrade_courte",
+   "rampe_pont",
+   "dirigeable"
+  ],
+  "decor": [
+   "banniere_sol",
+   "trophee_dragon",
+   "crane_geant",
+   "monstre_vitrine",
+   "griffon",
+   "statue_griffon",
+   "lustre",
+   "vagues_plafond",
+   "pilier",
+   "lampadaire",
+   "banniere_bleue",
+   "banniere_rouge",
+   "grande_banniere",
+   "statue_heros",
+   "statue_garde",
+   "statue_archere",
+   "statue_mage",
+   "buste",
+   "vase",
+   "vasque",
+   "jardiniere",
+   "palmier",
+   "arbre",
+   "massif",
+   "aquarium",
+   "aquarium_mural",
+   "fresque_cristal",
+   "fresque_dragon",
+   "fresque_cite",
+   "bas_relief_or",
+   "tapisserie",
+   "portrait_a",
+   "portrait_b",
+   "niche",
+   "carte_murale",
+   "fontaine",
+   "squelette_dragon",
+   "lustre_geant",
+   "bas_relief_mini",
+   "jardiniere_2",
+   "jardiniere_3",
+   "vase_2",
+   "vase_3",
+   "arbre_2",
+   "massif_2",
+   "fontaine_haut",
+   "buste_2",
+   "buste_3"
+  ],
+  "mobilier": [
+   "comptoir",
+   "tableau_primes",
+   "borne_quetes",
+   "canape",
+   "fauteuil",
+   "banc",
+   "table_ronde",
+   "table_banquet",
+   "table_jeu",
+   "bar",
+   "tonneaux",
+   "cuisine",
+   "cheminee",
+   "tapis_bleu",
+   "tapis_rouge",
+   "ratelier",
+   "armure",
+   "vitrine",
+   "mur_boucliers",
+   "coffre",
+   "tas_or",
+   "etagere_lingots",
+   "porte_coffre",
+   "fourneau",
+   "enclume",
+   "etabli",
+   "bras_forge",
+   "table_alchimie",
+   "chaudron",
+   "etagere_potions",
+   "cuve",
+   "lit_soin",
+   "bibliotheque",
+   "echelle",
+   "bureau",
+   "table_holo",
+   "console",
+   "table_conseil",
+   "trone",
+   "globe",
+   "telescope",
+   "arene",
+   "gradins",
+   "mannequin",
+   "cible",
+   "bassin",
+   "cascade",
+   "transat",
+   "lit",
+   "lit_maitre",
+   "armoire",
+   "stalle",
+   "sellerie",
+   "ilot_salon",
+   "ilot_expo",
+   "ilot_jardin",
+   "muret_plante",
+   "table_resto",
+   "piano",
+   "fauteuil_2",
+   "fauteuil_3",
+   "lit_2",
+   "grappe_lanternes"
+  ]
+ },
+ "kits": {
+  "dalle_marbre": {
+   "poses": 70,
+   "triangles": 1450,
+   "pieces": [
+    "Lagune",
+    "Dalle",
+    "MarbreB",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "dalle_bois": {
+   "poses": 94,
+   "triangles": 1330,
+   "pieces": [
+    "Parquet",
+    "Dalle",
+    "MarbreB",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "dalle_bleu": {
+   "poses": 49,
+   "triangles": 1378,
+   "pieces": [
+    "Bleu",
+    "Dalle",
+    "MarbreB",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "dalle_rouge": {
+   "poses": 38,
+   "triangles": 1378,
+   "pieces": [
+    "Rouge",
+    "Dalle",
+    "MarbreB",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "dalle_sombre": {
+   "poses": 58,
+   "triangles": 1466,
+   "pieces": [
+    "Noir",
+    "Dalle",
+    "MarbreB",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "dalle_bord": {
+   "poses": 14,
+   "triangles": 452,
+   "pieces": [
+    "Lagune",
+    "Dalle",
+    "MarbreB",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "facade_attique": {
+   "poses": 31,
+   "triangles": 160,
+   "pieces": [
+    "Nacre",
+    "VerreB",
+    "NeonOr"
+   ]
+  },
+  "facade_baie": {
+   "poses": 224,
+   "triangles": 1536,
+   "pieces": [
+    "Nacre",
+    "Verre",
+    "NeonOr"
+   ]
+  },
+  "facade_bleue": {
+   "poses": 135,
+   "triangles": 1536,
+   "pieces": [
+    "Nacre",
+    "VerreB",
+    "NeonOr"
+   ]
+  },
+  "facade_pleine": {
+   "poses": 78,
+   "triangles": 500,
+   "pieces": [
+    "Nacre",
+    "Bleu"
+   ]
+  },
+  "facade_porte": {
+   "poses": 2,
+   "triangles": 3618,
+   "pieces": [
+    "Nacre",
+    "Cisele",
+    "Verre",
+    "NeonOr"
+   ]
+  },
+  "balcon_40": {
+   "poses": 259,
+   "triangles": 1924,
+   "pieces": [
+    "Cisele",
+    "BleuM",
+    "NeonT",
+    "Verre"
+   ]
+  },
+  "balcon_20": {
+   "poses": 12,
+   "triangles": 1060,
+   "pieces": [
+    "Cisele",
+    "BleuM",
+    "NeonT",
+    "Verre"
+   ]
+  },
+  "balcon_porte": {
+   "poses": 24,
+   "triangles": 1726,
+   "pieces": [
+    "Cisele",
+    "BleuM",
+    "NeonT",
+    "Verre"
+   ]
+  },
+  "arcade_40": {
+   "poses": 199,
+   "triangles": 3396,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "arcade_20": {
+   "poses": 9,
+   "triangles": 2628,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "mur_40": {
+   "poses": 44,
+   "triangles": 1624,
+   "pieces": [
+    "MarbreB",
+    "Bleu",
+    "Cisele"
+   ]
+  },
+  "mur_20": {
+   "poses": 6,
+   "triangles": 880,
+   "pieces": [
+    "MarbreB",
+    "Bleu",
+    "Cisele"
+   ]
+  },
+  "mur_porte_40": {
+   "poses": 45,
+   "triangles": 6516,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Bois",
+    "Bleu"
+   ]
+  },
+  "cloison": {
+   "poses": 76,
+   "triangles": 4408,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Bleu"
+   ]
+  },
+  "noyau_dalle": {
+   "poses": 12,
+   "triangles": 676,
+   "pieces": [
+    "Turquoise",
+    "NeonOr",
+    "Dalle",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "noyau_murs": {
+   "poses": 13,
+   "triangles": 7668,
+   "pieces": [
+    "MarbreB",
+    "Bleu",
+    "Cisele"
+   ]
+  },
+  "volee": {
+   "poses": 24,
+   "triangles": 8768,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Bleu"
+   ]
+  },
+  "palier": {
+   "poses": 12,
+   "triangles": 1768,
+   "pieces": [
+    "Dalle",
+    "Bleu",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "etrave": {
+   "poses": 1,
+   "triangles": 448,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "proue_est": {
+   "poses": 1,
+   "triangles": 8268,
+   "pieces": [
+    "VerreB",
+    "Nacre",
+    "NeonT",
+    "Blanc",
+    "Verre",
+    "NeonOr"
+   ]
+  },
+  "exostructure_est": {
+   "poses": 1,
+   "triangles": 4244,
+   "pieces": [
+    "Nacre",
+    "NeonT"
+   ]
+  },
+  "proue_ouest": {
+   "poses": 1,
+   "triangles": 11820,
+   "pieces": [
+    "Verre",
+    "Nacre",
+    "Blanc",
+    "NeonT",
+    "VerreB",
+    "NeonOr"
+   ]
+  },
+  "exostructure_ouest": {
+   "poses": 1,
+   "triangles": 4240,
+   "pieces": [
+    "Nacre",
+    "NeonT"
+   ]
+  },
+  "terrasse_haute": {
+   "poses": 1,
+   "triangles": 804,
+   "pieces": [
+    "Nacre",
+    "Haie",
+    "NeonOr"
+   ]
+  },
+  "pointe_est": {
+   "poses": 1,
+   "triangles": 12176,
+   "pieces": [
+    "Nacre",
+    "NeonT",
+    "VerreB",
+    "Blanc",
+    "Verre",
+    "NeonOr"
+   ]
+  },
+  "pointe_ouest": {
+   "poses": 1,
+   "triangles": 7596,
+   "pieces": [
+    "Nacre",
+    "Verre",
+    "Blanc",
+    "NeonT",
+    "VerreB",
+    "NeonOr"
+   ]
+  },
+  "bout_aile_est": {
+   "poses": 1,
+   "triangles": 7144,
+   "pieces": [
+    "Verre",
+    "Nacre",
+    "NeonOr",
+    "Marbre",
+    "Bleu",
+    "Cisele"
+   ]
+  },
+  "bout_aile_ouest": {
+   "poses": 1,
+   "triangles": 6892,
+   "pieces": [
+    "Verre",
+    "Nacre",
+    "NeonOr",
+    "Marbre",
+    "Bleu",
+    "Cisele"
+   ]
+  },
+  "loggia": {
+   "poses": 108,
+   "triangles": 1634,
+   "pieces": [
+    "Nacre",
+    "Feuille2",
+    "Feuille"
+   ]
+  },
+  "faille": {
+   "poses": 1,
+   "triangles": 7816,
+   "pieces": [
+    "Verre",
+    "Nacre",
+    "Blanc",
+    "VerreF",
+    "VerreB",
+    "NeonT"
+   ]
+  },
+  "faille_bas": {
+   "poses": 1,
+   "triangles": 9728,
+   "pieces": [
+    "Verre",
+    "Nacre",
+    "NeonT",
+    "Blanc",
+    "VerreB"
+   ]
+  },
+  "verriere": {
+   "poses": 1,
+   "triangles": 3220,
+   "pieces": [
+    "Verre",
+    "Nacre",
+    "Blanc"
+   ]
+  },
+  "anneau_celeste": {
+   "poses": 1,
+   "triangles": 3386,
+   "pieces": [
+    "Nacre",
+    "NeonT",
+    "NeonOr",
+    "Verre",
+    "VerreB",
+    "VerreF"
+   ]
+  },
+  "portail": {
+   "poses": 1,
+   "triangles": 8392,
+   "pieces": [
+    "Nacre",
+    "VerreB",
+    "NeonT",
+    "Verre",
+    "VerreF",
+    "Turquoise",
+    "Blanc",
+    "Rouge",
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "plateforme": {
+   "poses": 1,
+   "triangles": 7172,
+   "pieces": [
+    "Nacre",
+    "Sombre",
+    "NeonT",
+    "Azur",
+    "Verre",
+    "Cisele"
+   ]
+  },
+  "restaurant_coque": {
+   "poses": 1,
+   "triangles": 7380,
+   "pieces": [
+    "Nacre",
+    "Verre",
+    "NeonT",
+    "Blanc",
+    "Azur",
+    "NeonOr",
+    "Parquet",
+    "Cisele"
+   ]
+  },
+  "sol_atrium": {
+   "poses": 1,
+   "triangles": 7968,
+   "pieces": [
+    "Turquoise",
+    "Rouge",
+    "Dalle",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "colonne_atrium": {
+   "poses": 6,
+   "triangles": 15570,
+   "pieces": [
+    "BleuM",
+    "Cisele",
+    "MarbreB",
+    "NeonOr"
+   ]
+  },
+  "gaine_ascenseur": {
+   "poses": 2,
+   "triangles": 3768,
+   "pieces": [
+    "NeonT",
+    "Verre",
+    "Cisele"
+   ]
+  },
+  "repere_ascenseur_o": {
+   "poses": 1,
+   "triangles": 12,
+   "pieces": [
+    "Cisele"
+   ]
+  },
+  "repere_ascenseur_x": {
+   "poses": 1,
+   "triangles": 12,
+   "pieces": [
+    "Turquoise"
+   ]
+  },
+  "ile": {
+   "poses": 1,
+   "triangles": 2464,
+   "pieces": [
+    "Gazon",
+    "Cisele",
+    "Dalle",
+    "BleuM"
+   ]
+  },
+  "pavage": {
+   "poses": 64,
+   "triangles": 688,
+   "pieces": [
+    "Cisele",
+    "BleuM",
+    "MarbreB"
+   ]
+  },
+  "miroir_eau": {
+   "poses": 2,
+   "triangles": 10226,
+   "pieces": [
+    "Mosaique",
+    "Eau",
+    "MarbreB",
+    "Cisele",
+    "NeonT",
+    "Feuille",
+    "Papier"
+   ]
+  },
+  "parterre": {
+   "poses": 44,
+   "triangles": 8386,
+   "pieces": [
+    "Gazon",
+    "MarbreB",
+    "Haie",
+    "Feuille2",
+    "Feuille",
+    "Rouge",
+    "Cisele",
+    "Papier"
+   ]
+  },
+  "lagon": {
+   "poses": 1,
+   "triangles": 72,
+   "pieces": [
+    "Eau",
+    "MarbreB"
+   ]
+  },
+  "balustrade_ile": {
+   "poses": 23,
+   "triangles": 6720,
+   "pieces": [
+    "MarbreB",
+    "Cisele"
+   ]
+  },
+  "pont": {
+   "poses": 5,
+   "triangles": 14600,
+   "pieces": [
+    "Nacre",
+    "Dalle",
+    "Bleu",
+    "Cisele",
+    "BleuM",
+    "NeonT",
+    "NeonOr"
+   ]
+  },
+  "balustrade_courte": {
+   "poses": 2,
+   "triangles": 4120,
+   "pieces": [
+    "MarbreB",
+    "Cisele"
+   ]
+  },
+  "rampe_pont": {
+   "poses": 1,
+   "triangles": 2864,
+   "pieces": [
+    "Dalle",
+    "Bleu",
+    "Cisele",
+    "MarbreB"
+   ]
+  },
+  "banniere_sol": {
+   "poses": 2,
+   "triangles": 2394,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Azur",
+    "Lin"
+   ]
+  },
+  "comptoir": {
+   "poses": 12,
+   "triangles": 2252,
+   "pieces": [
+    "Nacre",
+    "Or",
+    "Bois",
+    "Azur",
+    "Papier",
+    "Cuir"
+   ]
+  },
+  "tableau_primes": {
+   "poses": 9,
+   "triangles": 1760,
+   "pieces": [
+    "Bois",
+    "Or",
+    "Bleu",
+    "Papier",
+    "Rouge"
+   ]
+  },
+  "borne_quetes": {
+   "poses": 16,
+   "triangles": 276,
+   "pieces": [
+    "Nacre",
+    "Bleu",
+    "NeonT",
+    "Or"
+   ]
+  },
+  "canape": {
+   "poses": 121,
+   "triangles": 3192,
+   "pieces": [
+    "Bois",
+    "Azur",
+    "Cisele",
+    "Rouge",
+    "MarbreB"
+   ]
+  },
+  "fauteuil": {
+   "poses": 24,
+   "triangles": 1606,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "Cuir"
+   ]
+  },
+  "banc": {
+   "poses": 236,
+   "triangles": 1532,
+   "pieces": [
+    "Cisele",
+    "MarbreB",
+    "Azur"
+   ]
+  },
+  "table_ronde": {
+   "poses": 32,
+   "triangles": 5000,
+   "pieces": [
+    "Or",
+    "Bois",
+    "Azur",
+    "Cisele",
+    "Papier",
+    "Cuir"
+   ]
+  },
+  "table_banquet": {
+   "poses": 26,
+   "triangles": 5212,
+   "pieces": [
+    "Bois",
+    "Rouge",
+    "Or",
+    "Papier",
+    "Cisele",
+    "Cuir",
+    "NeonOr"
+   ]
+  },
+  "table_jeu": {
+   "poses": 16,
+   "triangles": 2856,
+   "pieces": [
+    "Bois",
+    "Azur",
+    "Rouge",
+    "Papier",
+    "Or"
+   ]
+  },
+  "bar": {
+   "poses": 11,
+   "triangles": 8920,
+   "pieces": [
+    "Nacre",
+    "Bois",
+    "NeonOr",
+    "Or",
+    "Rouge",
+    "Cisele"
+   ]
+  },
+  "tonneaux": {
+   "poses": 34,
+   "triangles": 3920,
+   "pieces": [
+    "Bois",
+    "Or"
+   ]
+  },
+  "cuisine": {
+   "poses": 8,
+   "triangles": 1080,
+   "pieces": [
+    "Metal",
+    "Marbre",
+    "NeonFeu",
+    "Or",
+    "Azur"
+   ]
+  },
+  "cheminee": {
+   "poses": 3,
+   "triangles": 998,
+   "pieces": [
+    "Marbre",
+    "Sombre",
+    "Nacre",
+    "Or",
+    "Bois",
+    "NeonFeu",
+    "Acier",
+    "Cisele",
+    "Cuir"
+   ]
+  },
+  "tapis_bleu": {
+   "poses": 83,
+   "triangles": 1100,
+   "pieces": [
+    "Azur",
+    "Cisele",
+    "Lin"
+   ]
+  },
+  "tapis_rouge": {
+   "poses": 100,
+   "triangles": 1100,
+   "pieces": [
+    "Rouge",
+    "Cisele",
+    "Lin"
+   ]
+  },
+  "ratelier": {
+   "poses": 115,
+   "triangles": 2826,
+   "pieces": [
+    "Bois",
+    "Or",
+    "Acier",
+    "Cisele",
+    "Cuir",
+    "Metal",
+    "Bleu",
+    "Azur"
+   ]
+  },
+  "armure": {
+   "poses": 213,
+   "triangles": 2062,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Acier",
+    "Azur"
+   ]
+  },
+  "vitrine": {
+   "poses": 118,
+   "triangles": 1632,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Azur",
+    "NeonT",
+    "Cuir",
+    "Verre"
+   ]
+  },
+  "mur_boucliers": {
+   "poses": 29,
+   "triangles": 3988,
+   "pieces": [
+    "Bleu",
+    "Or",
+    "Cisele",
+    "Rouge",
+    "Azur",
+    "Bois",
+    "Acier"
+   ]
+  },
+  "coffre": {
+   "poses": 95,
+   "triangles": 2242,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "Rouge",
+    "Or"
+   ]
+  },
+  "tas_or": {
+   "poses": 18,
+   "triangles": 5796,
+   "pieces": [
+    "Or",
+    "Rouge",
+    "NeonT",
+    "Acier",
+    "Cisele",
+    "Cuir"
+   ]
+  },
+  "etagere_lingots": {
+   "poses": 46,
+   "triangles": 1744,
+   "pieces": [
+    "Sombre",
+    "Or",
+    "Azur",
+    "NeonT"
+   ]
+  },
+  "porte_coffre": {
+   "poses": 1,
+   "triangles": 4468,
+   "pieces": [
+    "Sombre",
+    "Or",
+    "Metal"
+   ]
+  },
+  "fourneau": {
+   "poses": 4,
+   "triangles": 1432,
+   "pieces": [
+    "Sombre",
+    "Or",
+    "Metal",
+    "NeonFeu"
+   ]
+  },
+  "enclume": {
+   "poses": 8,
+   "triangles": 348,
+   "pieces": [
+    "Bois",
+    "Metal",
+    "NeonFeu"
+   ]
+  },
+  "etabli": {
+   "poses": 27,
+   "triangles": 1980,
+   "pieces": [
+    "Bois",
+    "Metal",
+    "Cisele",
+    "Azur",
+    "Cuir",
+    "Bleu",
+    "Or"
+   ]
+  },
+  "bras_forge": {
+   "poses": 9,
+   "triangles": 1624,
+   "pieces": [
+    "Nacre",
+    "Or",
+    "Metal",
+    "NeonFeu"
+   ]
+  },
+  "table_alchimie": {
+   "poses": 29,
+   "triangles": 1704,
+   "pieces": [
+    "Marbre",
+    "Bois",
+    "NeonV",
+    "NeonT",
+    "Or",
+    "Papier"
+   ]
+  },
+  "chaudron": {
+   "poses": 3,
+   "triangles": 1872,
+   "pieces": [
+    "Marbre",
+    "Sombre",
+    "NeonV",
+    "Or"
+   ]
+  },
+  "etagere_potions": {
+   "poses": 70,
+   "triangles": 4264,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "NeonT",
+    "Verre",
+    "NeonV",
+    "Bleu",
+    "Or"
+   ]
+  },
+  "cuve": {
+   "poses": 35,
+   "triangles": 1388,
+   "pieces": [
+    "Nacre",
+    "Verre",
+    "Or",
+    "NeonV"
+   ]
+  },
+  "lit_soin": {
+   "poses": 28,
+   "triangles": 460,
+   "pieces": [
+    "Nacre",
+    "Marbre",
+    "Azur",
+    "NeonT"
+   ]
+  },
+  "bibliotheque": {
+   "poses": 108,
+   "triangles": 5790,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "Cuir",
+    "Papier",
+    "CuirB",
+    "CuirR",
+    "Bleu",
+    "Or"
+   ]
+  },
+  "echelle": {
+   "poses": 8,
+   "triangles": 448,
+   "pieces": [
+    "Bois",
+    "Or"
+   ]
+  },
+  "bureau": {
+   "poses": 102,
+   "triangles": 2736,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "CuirV",
+    "Azur",
+    "NeonOr",
+    "CuirR",
+    "Papier",
+    "CuirB"
+   ]
+  },
+  "table_holo": {
+   "poses": 9,
+   "triangles": 2134,
+   "pieces": [
+    "Nacre",
+    "Bleu",
+    "Or",
+    "NeonT",
+    "NeonOr"
+   ]
+  },
+  "console": {
+   "poses": 41,
+   "triangles": 1524,
+   "pieces": [
+    "Nacre",
+    "Bleu",
+    "NeonT",
+    "Azur"
+   ]
+  },
+  "table_conseil": {
+   "poses": 5,
+   "triangles": 8696,
+   "pieces": [
+    "Bois",
+    "Or",
+    "Azur",
+    "Papier",
+    "NeonT"
+   ]
+  },
+  "trone": {
+   "poses": 2,
+   "triangles": 1088,
+   "pieces": [
+    "Marbre",
+    "Or",
+    "Azur",
+    "NeonT"
+   ]
+  },
+  "globe": {
+   "poses": 28,
+   "triangles": 6106,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Turquoise",
+    "Or"
+   ]
+  },
+  "telescope": {
+   "poses": 15,
+   "triangles": 440,
+   "pieces": [
+    "Marbre",
+    "Bois",
+    "Or",
+    "Azur",
+    "NeonT"
+   ]
+  },
+  "arene": {
+   "poses": 1,
+   "triangles": 3592,
+   "pieces": [
+    "Sombre",
+    "Pierre",
+    "Or",
+    "NeonT",
+    "Rouge"
+   ]
+  },
+  "gradins": {
+   "poses": 2,
+   "triangles": 400,
+   "pieces": [
+    "Nacre",
+    "Azur",
+    "Or"
+   ]
+  },
+  "mannequin": {
+   "poses": 35,
+   "triangles": 2880,
+   "pieces": [
+    "Bois",
+    "Cuir",
+    "Cisele",
+    "Rouge"
+   ]
+  },
+  "cible": {
+   "poses": 21,
+   "triangles": 564,
+   "pieces": [
+    "Bois",
+    "Papier",
+    "Azur",
+    "Rouge",
+    "Or"
+   ]
+  },
+  "bassin": {
+   "poses": 5,
+   "triangles": 5048,
+   "pieces": [
+    "Mosaique",
+    "Eau",
+    "MarbreB",
+    "Cisele",
+    "NeonT"
+   ]
+  },
+  "cascade": {
+   "poses": 4,
+   "triangles": 3700,
+   "pieces": [
+    "MarbreB",
+    "Mosaique",
+    "Cisele",
+    "Eau",
+    "NeonT"
+   ]
+  },
+  "transat": {
+   "poses": 53,
+   "triangles": 1680,
+   "pieces": [
+    "Lin",
+    "Bois",
+    "Azur",
+    "Cisele",
+    "MarbreB"
+   ]
+  },
+  "lit": {
+   "poses": 13,
+   "triangles": 6102,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "Lin",
+    "Azur",
+    "MarbreB",
+    "NeonOr"
+   ]
+  },
+  "lit_maitre": {
+   "poses": 12,
+   "triangles": 2020,
+   "pieces": [
+    "Marbre",
+    "Azur",
+    "Bois",
+    "Or",
+    "NeonOr"
+   ]
+  },
+  "armoire": {
+   "poses": 69,
+   "triangles": 2170,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "Azur",
+    "Cuir",
+    "Rouge"
+   ]
+  },
+  "trophee_dragon": {
+   "poses": 1,
+   "triangles": 5520,
+   "pieces": [
+    "Bois",
+    "Bleu",
+    "Cisele",
+    "Os",
+    "NeonFeu"
+   ]
+  },
+  "crane_geant": {
+   "poses": 5,
+   "triangles": 7684,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Os",
+    "NeonFeu"
+   ]
+  },
+  "monstre_vitrine": {
+   "poses": 12,
+   "triangles": 8418,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Pierre",
+    "Pelage",
+    "Noir",
+    "Rouge",
+    "NeonFeu",
+    "Os",
+    "Verre",
+    "NeonOr"
+   ]
+  },
+  "griffon": {
+   "poses": 14,
+   "triangles": 5962,
+   "pieces": [
+    "Pelage",
+    "Plume",
+    "Cisele",
+    "NeonOr",
+    "Azur"
+   ]
+  },
+  "statue_griffon": {
+   "poses": 43,
+   "triangles": 5790,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele",
+    "NeonOr",
+    "Azur"
+   ]
+  },
+  "stalle": {
+   "poses": 12,
+   "triangles": 1456,
+   "pieces": [
+    "Bois",
+    "Or",
+    "NeonOr",
+    "Azur",
+    "Papier",
+    "Marbre"
+   ]
+  },
+  "sellerie": {
+   "poses": 3,
+   "triangles": 2816,
+   "pieces": [
+    "Bois",
+    "Cuir",
+    "Or",
+    "Azur"
+   ]
+  },
+  "lustre": {
+   "poses": 192,
+   "triangles": 3132,
+   "pieces": [
+    "Cisele",
+    "NeonOr",
+    "Verre"
+   ]
+  },
+  "vagues_plafond": {
+   "poses": 104,
+   "triangles": 680,
+   "pieces": [
+    "Or",
+    "Nacre"
+   ]
+  },
+  "pilier": {
+   "poses": 8,
+   "triangles": 8644,
+   "pieces": [
+    "BleuM",
+    "MarbreB",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "lampadaire": {
+   "poses": 233,
+   "triangles": 1706,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Or",
+    "NeonOr"
+   ]
+  },
+  "banniere_bleue": {
+   "poses": 53,
+   "triangles": 2594,
+   "pieces": [
+    "Cisele",
+    "Azur",
+    "Lin"
+   ]
+  },
+  "banniere_rouge": {
+   "poses": 47,
+   "triangles": 2594,
+   "pieces": [
+    "Cisele",
+    "Rouge",
+    "Lin"
+   ]
+  },
+  "grande_banniere": {
+   "poses": 16,
+   "triangles": 10436,
+   "pieces": [
+    "Cisele",
+    "Azur",
+    "Lin"
+   ]
+  },
+  "statue_heros": {
+   "poses": 18,
+   "triangles": 6884,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "statue_garde": {
+   "poses": 18,
+   "triangles": 6648,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "statue_archere": {
+   "poses": 16,
+   "triangles": 6900,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "statue_mage": {
+   "poses": 16,
+   "triangles": 6288,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele",
+    "NeonT"
+   ]
+  },
+  "buste": {
+   "poses": 39,
+   "triangles": 3064,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "vase": {
+   "poses": 47,
+   "triangles": 2858,
+   "pieces": [
+    "Cisele",
+    "BleuM",
+    "Feuille",
+    "Papier"
+   ]
+  },
+  "vasque": {
+   "poses": 71,
+   "triangles": 3500,
+   "pieces": [
+    "MarbreB",
+    "Mosaique",
+    "Eau",
+    "Cisele",
+    "NeonT"
+   ]
+  },
+  "jardiniere": {
+   "poses": 100,
+   "triangles": 2640,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Terre",
+    "Feuille2",
+    "Feuille"
+   ]
+  },
+  "palmier": {
+   "poses": 102,
+   "triangles": 2756,
+   "pieces": [
+    "Ecorce",
+    "Feuille2",
+    "Feuille"
+   ]
+  },
+  "arbre": {
+   "poses": 47,
+   "triangles": 5508,
+   "pieces": [
+    "MarbreB",
+    "Terre",
+    "Cisele",
+    "Ecorce",
+    "Haie",
+    "Feuille2",
+    "Feuille"
+   ]
+  },
+  "massif": {
+   "poses": 39,
+   "triangles": 5082,
+   "pieces": [
+    "MarbreB",
+    "Terre",
+    "Feuille2",
+    "Feuille",
+    "Rouge",
+    "Papier"
+   ]
+  },
+  "aquarium": {
+   "poses": 5,
+   "triangles": 13364,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Eau",
+    "Pierre",
+    "Lin",
+    "Feuille",
+    "Rouge",
+    "Or",
+    "Noir",
+    "Azur"
+   ]
+  },
+  "aquarium_mural": {
+   "poses": 22,
+   "triangles": 6138,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Eau",
+    "Pierre",
+    "Lin",
+    "Feuille",
+    "Rouge",
+    "Or",
+    "Noir",
+    "Azur"
+   ]
+  },
+  "ilot_salon": {
+   "poses": 14,
+   "triangles": 1972,
+   "pieces": [
+    "Rouge",
+    "Or",
+    "Bois",
+    "Bleu",
+    "Marbre",
+    "NeonOr",
+    "Papier",
+    "Turquoise"
+   ]
+  },
+  "ilot_expo": {
+   "poses": 14,
+   "triangles": 1676,
+   "pieces": [
+    "Bleu",
+    "Or",
+    "Marbre",
+    "NeonT",
+    "Turquoise",
+    "Bois",
+    "Azur",
+    "Verre",
+    "Rouge",
+    "Os"
+   ]
+  },
+  "ilot_jardin": {
+   "poses": 13,
+   "triangles": 6620,
+   "pieces": [
+    "Nacre",
+    "Haie",
+    "Feuille",
+    "Bois",
+    "Azur"
+   ]
+  },
+  "muret_plante": {
+   "poses": 13,
+   "triangles": 1332,
+   "pieces": [
+    "Nacre",
+    "Or",
+    "Bleu",
+    "Feuille",
+    "Haie"
+   ]
+  },
+  "fresque_cristal": {
+   "poses": 39,
+   "triangles": 5516,
+   "pieces": [
+    "Bleu",
+    "Cisele",
+    "Pierre",
+    "Papier",
+    "Sombre",
+    "Turquoise",
+    "NeonT",
+    "Azur"
+   ]
+  },
+  "fresque_dragon": {
+   "poses": 33,
+   "triangles": 9016,
+   "pieces": [
+    "Rouge",
+    "Cisele",
+    "Or",
+    "Ecaille",
+    "Os",
+    "NeonFeu",
+    "CuirR",
+    "Papier"
+   ]
+  },
+  "fresque_cite": {
+   "poses": 33,
+   "triangles": 5130,
+   "pieces": [
+    "Azur",
+    "Cisele",
+    "Papier",
+    "MarbreB",
+    "NeonOr",
+    "Turquoise",
+    "Pierre"
+   ]
+  },
+  "bas_relief_or": {
+   "poses": 40,
+   "triangles": 3340,
+   "pieces": [
+    "Turquoise",
+    "Cisele",
+    "Or",
+    "Marbre"
+   ]
+  },
+  "tapisserie": {
+   "poses": 44,
+   "triangles": 1784,
+   "pieces": [
+    "Or",
+    "Rouge",
+    "Papier"
+   ]
+  },
+  "portrait_a": {
+   "poses": 84,
+   "triangles": 1648,
+   "pieces": [
+    "Bleu",
+    "Cisele",
+    "Rouge",
+    "Or",
+    "Peau",
+    "Papier",
+    "Acier",
+    "Cuir"
+   ]
+  },
+  "portrait_b": {
+   "poses": 71,
+   "triangles": 2004,
+   "pieces": [
+    "Cuir",
+    "Cisele",
+    "Azur",
+    "Or",
+    "Peau",
+    "Acier"
+   ]
+  },
+  "niche": {
+   "poses": 39,
+   "triangles": 7536,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Azur",
+    "NeonOr"
+   ]
+  },
+  "carte_murale": {
+   "poses": 32,
+   "triangles": 1416,
+   "pieces": [
+    "Turquoise",
+    "Cisele",
+    "Papier",
+    "Bois",
+    "Rouge",
+    "Or"
+   ]
+  },
+  "fontaine": {
+   "poses": 4,
+   "triangles": 7296,
+   "pieces": [
+    "MarbreB",
+    "Mosaique",
+    "Eau",
+    "Cisele",
+    "NeonT"
+   ]
+  },
+  "table_resto": {
+   "poses": 37,
+   "triangles": 3292,
+   "pieces": [
+    "Marbre",
+    "Or",
+    "Azur",
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "piano": {
+   "poses": 9,
+   "triangles": 632,
+   "pieces": [
+    "Marbre",
+    "Sombre",
+    "Or",
+    "Papier",
+    "Azur"
+   ]
+  },
+  "squelette_dragon": {
+   "poses": 1,
+   "triangles": 4662,
+   "pieces": [
+    "Os",
+    "Sombre",
+    "NeonFeu",
+    "Metal"
+   ]
+  },
+  "lustre_geant": {
+   "poses": 1,
+   "triangles": 18932,
+   "pieces": [
+    "Or",
+    "Verre",
+    "NeonOr"
+   ]
+  },
+  "dirigeable": {
+   "poses": 1,
+   "triangles": 1132,
+   "pieces": [
+    "Azur",
+    "Papier",
+    "Bois",
+    "Metal",
+    "NeonOr",
+    "Cisele"
+   ]
+  },
+  "cloison_basse": {
+   "poses": 6,
+   "triangles": 176,
+   "pieces": [
+    "Nacre",
+    "Bleu",
+    "Cisele"
+   ]
+  },
+  "bas_relief_mini": {
+   "poses": 12,
+   "triangles": 248,
+   "pieces": [
+    "Or",
+    "Turquoise"
+   ]
+  },
+  "jardiniere_2": {
+   "poses": 95,
+   "triangles": 2736,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Haie",
+    "Feuille",
+    "Feuille2"
+   ]
+  },
+  "jardiniere_3": {
+   "poses": 77,
+   "triangles": 3350,
+   "pieces": [
+    "MarbreB",
+    "Cisele",
+    "Terre",
+    "Feuille2",
+    "Feuille",
+    "Papier"
+   ]
+  },
+  "vase_2": {
+   "poses": 47,
+   "triangles": 2858,
+   "pieces": [
+    "Cisele",
+    "MarbreB",
+    "Feuille",
+    "Rouge"
+   ]
+  },
+  "vase_3": {
+   "poses": 45,
+   "triangles": 2858,
+   "pieces": [
+    "Cisele",
+    "Turquoise",
+    "Feuille",
+    "Lin"
+   ]
+  },
+  "arbre_2": {
+   "poses": 45,
+   "triangles": 5508,
+   "pieces": [
+    "MarbreB",
+    "Terre",
+    "Cisele",
+    "Ecorce",
+    "Haie",
+    "Feuille2",
+    "Feuille"
+   ]
+  },
+  "massif_2": {
+   "poses": 45,
+   "triangles": 5082,
+   "pieces": [
+    "MarbreB",
+    "Terre",
+    "Feuille2",
+    "Feuille",
+    "Lin",
+    "Azur"
+   ]
+  },
+  "proue_est_orne1": {
+   "poses": 1,
+   "triangles": 7800,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "proue_est_orne2": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "proue_est_orne3": {
+   "poses": 1,
+   "triangles": 4560,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "exostructure_est_orne1": {
+   "poses": 1,
+   "triangles": 7800,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "exostructure_est_orne2": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "exostructure_est_orne3": {
+   "poses": 1,
+   "triangles": 4960,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "proue_ouest_orne1": {
+   "poses": 1,
+   "triangles": 7800,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "proue_ouest_orne2": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "proue_ouest_orne3": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "proue_ouest_orne4": {
+   "poses": 1,
+   "triangles": 1120,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "exostructure_ouest_orne1": {
+   "poses": 1,
+   "triangles": 7800,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "exostructure_ouest_orne2": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "exostructure_ouest_orne3": {
+   "poses": 1,
+   "triangles": 4960,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_est_orne1": {
+   "poses": 1,
+   "triangles": 8040,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_est_orne2": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_est_orne3": {
+   "poses": 1,
+   "triangles": 7200,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_est_orne4": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_est_orne5": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_est_orne6": {
+   "poses": 1,
+   "triangles": 7008,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_est_orne7": {
+   "poses": 1,
+   "triangles": 1440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_ouest_orne1": {
+   "poses": 1,
+   "triangles": 8040,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_ouest_orne2": {
+   "poses": 1,
+   "triangles": 7440,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_ouest_orne3": {
+   "poses": 1,
+   "triangles": 7200,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_ouest_orne4": {
+   "poses": 1,
+   "triangles": 6576,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pointe_ouest_orne5": {
+   "poses": 1,
+   "triangles": 1152,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_orne1": {
+   "poses": 1,
+   "triangles": 8040,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_orne2": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_orne3": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_orne4": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_orne5": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_orne6": {
+   "poses": 1,
+   "triangles": 1840,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_bas_orne1": {
+   "poses": 1,
+   "triangles": 8040,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_bas_orne2": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_bas_orne3": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_bas_orne4": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_bas_orne5": {
+   "poses": 1,
+   "triangles": 7320,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_bas_orne6": {
+   "poses": 1,
+   "triangles": 7800,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "faille_bas_orne7": {
+   "poses": 1,
+   "triangles": 920,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "verriere_orne1": {
+   "poses": 1,
+   "triangles": 8040,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "verriere_orne2": {
+   "poses": 1,
+   "triangles": 3360,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "portail_orne1": {
+   "poses": 1,
+   "triangles": 3912,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "plateforme_orne1": {
+   "poses": 1,
+   "triangles": 7920,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "plateforme_orne2": {
+   "poses": 1,
+   "triangles": 2120,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "restaurant_coque_orne1": {
+   "poses": 1,
+   "triangles": 7680,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "restaurant_coque_orne2": {
+   "poses": 1,
+   "triangles": 8416,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "restaurant_coque_orne3": {
+   "poses": 1,
+   "triangles": 5560,
+   "pieces": [
+    "Nacre"
+   ]
+  },
+  "pied_arbre": {
+   "poses": 6,
+   "triangles": 1964,
+   "pieces": [
+    "Nacre",
+    "Cisele"
+   ]
+  },
+  "fontaine_haut": {
+   "poses": 4,
+   "triangles": 18076,
+   "pieces": [
+    "MarbreB",
+    "Eau",
+    "Cisele",
+    "Turquoise",
+    "NeonT"
+   ]
+  },
+  "buste_2": {
+   "poses": 50,
+   "triangles": 3128,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "buste_3": {
+   "poses": 43,
+   "triangles": 3180,
+   "pieces": [
+    "MarbreB",
+    "BleuM",
+    "Cisele"
+   ]
+  },
+  "fauteuil_2": {
+   "poses": 26,
+   "triangles": 1606,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "CuirB"
+   ]
+  },
+  "fauteuil_3": {
+   "poses": 27,
+   "triangles": 1606,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "CuirR"
+   ]
+  },
+  "lit_2": {
+   "poses": 10,
+   "triangles": 6102,
+   "pieces": [
+    "Bois",
+    "Cisele",
+    "Lin",
+    "Rouge",
+    "MarbreB",
+    "NeonOr"
+   ]
+  },
+  "grappe_lanternes": {
+   "poses": 46,
+   "triangles": 2168,
+   "pieces": [
+    "Cisele",
+    "NeonOr"
+   ]
+  },
+  "rives_proue_ouest": {
+   "poses": 1,
+   "triangles": 3692,
+   "pieces": [
+    "Nacre",
+    "NeonOr"
+   ]
+  }
+ }
+}

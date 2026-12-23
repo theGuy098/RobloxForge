@@ -83,6 +83,9 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 	end)
 	local recipes = {}
 	for _, recipe in CraftRecipeData.recipes do
+		if recipe.hidden and not crafting.hasInputs(data :: any, recipe.id) then
+			continue
+		end
 		table.insert(recipes, {
 			id = recipe.id,
 			station = recipe.station,

@@ -1,0 +1,2164 @@
+{
+ "domaine": "val_daube_nature",
+ "unite": "1 unité = 1 stud, Z haut dans Blender (GLB : Y haut) ; origine au centre de l'ancrage, base à z = 0",
+ "repere": "positions de ce fichier en repère Blender (x, y, z) ; Roblox = (x, z, -y)",
+ "champs": {
+  "niveau_sol": "hauteur, dans le modèle, où doit tomber le sol du terrain (0 si absent) : le reste est enterré",
+  "variante": "MaterialVariant installée par tools/studio (textures des bâtiments)",
+  "collisions": "boîtes invisibles : centre, taille, quat_wxyz (repère Blender)"
+ },
+ "modeles": [
+  {
+   "nom": "colosse_bas",
+   "fichier": "colosse_bas.glb",
+   "lod_fichier": "colosse_bas_LOD1.glb",
+   "triangles": {
+    "RockB": 6983,
+    "Trim": 5102,
+    "Rock": 9259,
+    "Accent": 756,
+    "Earth": 6788,
+    "Moss": 5879,
+    "total": 34767
+   },
+   "triangles_lod1": {
+    "RockB": 2093,
+    "Trim": 1530,
+    "Rock": 2776,
+    "Accent": 226,
+    "Earth": 2019,
+    "Moss": 1763,
+    "total": 10407
+   },
+   "taille": [
+    133.6,
+    199.9,
+    97.7
+   ],
+   "bornes": [
+    [
+     -86.21,
+     -168.63,
+     -0.0
+    ],
+    [
+     47.35,
+     31.22,
+     97.67
+    ]
+   ],
+   "pieces": {
+    "RockB": {
+     "couleur": [
+      170,
+      155,
+      129
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Trim": {
+     "couleur": [
+      138,
+      126,
+      108
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Rock": {
+     "couleur": [
+      214,
+      201,
+      172
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Accent": {
+     "couleur": [
+      172,
+      138,
+      76
+     ],
+     "matiere": "Metal",
+     "variante": null
+    },
+    "Earth": {
+     "couleur": [
+      100,
+      80,
+      58
+     ],
+     "matiere": "Ground",
+     "variante": null
+    },
+    "Moss": {
+     "couleur": [
+      150,
+      148,
+      96
+     ],
+     "matiere": "Grass",
+     "variante": "RF_gazon"
+    }
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "usage": "unique, repère géant",
+   "notes": "Colosse tombé, partie bas : cinq modèles partagent la même origine (haut, bas, tete, main_fermee ou main_ouverte), à poser au même endroit (x -100, z 7450).",
+   "collisions": [
+    {
+     "centre": [
+      0.12,
+      -8.0,
+      25.01
+     ],
+     "taille": [
+      56,
+      34,
+      26
+     ],
+     "quat_wxyz": [
+      0.7058,
+      -0.7058,
+      -0.0432,
+      -0.0432
+     ]
+    },
+    {
+     "centre": [
+      -25.0,
+      -39.5,
+      19.48
+     ],
+     "taille": [
+      33,
+      34,
+      48
+     ],
+     "quat_wxyz": [
+      0.7223,
+      -0.673,
+      -0.0655,
+      -0.1454
+     ]
+    },
+    {
+     "centre": [
+      -29.61,
+      -71.42,
+      19.45
+     ],
+     "taille": [
+      32,
+      32,
+      28
+     ],
+     "quat_wxyz": [
+      0.7396,
+      -0.6538,
+      -0.0692,
+      -0.1436
+     ]
+    },
+    {
+     "centre": [
+      -31.32,
+      -106.49,
+      10.31
+     ],
+     "taille": [
+      30,
+      32,
+      50
+     ],
+     "quat_wxyz": [
+      0.7396,
+      -0.6538,
+      -0.0692,
+      -0.1436
+     ]
+    },
+    {
+     "centre": [
+      -37.44,
+      -144.1,
+      9.81
+     ],
+     "taille": [
+      24,
+      46,
+      14
+     ],
+     "quat_wxyz": [
+      0.8211,
+      -0.4902,
+      -0.2034,
+      -0.2102
+     ]
+    },
+    {
+     "centre": [
+      24.17,
+      -28.12,
+      52.3
+     ],
+     "taille": [
+      33,
+      34,
+      48
+     ],
+     "quat_wxyz": [
+      0.3079,
+      -0.9494,
+      -0.0608,
+      0.0106
+     ]
+    },
+    {
+     "centre": [
+      26.58,
+      -47.57,
+      79.94
+     ],
+     "taille": [
+      32,
+      32,
+      28
+     ],
+     "quat_wxyz": [
+      0.9543,
+      -0.2923,
+      -0.0262,
+      0.0558
+     ]
+    },
+    {
+     "centre": [
+      29.14,
+      -63.85,
+      47.62
+     ],
+     "taille": [
+      30,
+      32,
+      50
+     ],
+     "quat_wxyz": [
+      0.9543,
+      -0.2923,
+      -0.0262,
+      0.0558
+     ]
+    },
+    {
+     "centre": [
+      32.62,
+      -87.93,
+      17.72
+     ],
+     "taille": [
+      24,
+      46,
+      14
+     ],
+     "quat_wxyz": [
+      0.9979,
+      -0.018,
+      -0.0098,
+      0.0609
+     ]
+    },
+    {
+     "centre": [
+      -3.59,
+      5.81,
+      39.64
+     ],
+     "taille": [
+      11.0,
+      7.33,
+      3
+     ],
+     "quat_wxyz": [
+      0.2981,
+      0.023,
+      0.0734,
+      0.9514
+     ]
+    },
+    {
+     "centre": [
+      -6.07,
+      2.25,
+      39.54
+     ],
+     "taille": [
+      11.0,
+      7.37,
+      3
+     ],
+     "quat_wxyz": [
+      0.2974,
+      -0.0302,
+      -0.0963,
+      0.9494
+     ]
+    },
+    {
+     "centre": [
+      -9.32,
+      -2.43,
+      40.0
+     ],
+     "taille": [
+      11.0,
+      7.59,
+      3
+     ],
+     "quat_wxyz": [
+      0.2943,
+      0.0526,
+      0.1679,
+      0.9394
+     ]
+    },
+    {
+     "centre": [
+      -11.61,
+      -5.73,
+      40.3
+     ],
+     "taille": [
+      11.0,
+      7.39,
+      3
+     ],
+     "quat_wxyz": [
+      0.2972,
+      -0.0325,
+      -0.1039,
+      0.9486
+     ]
+    },
+    {
+     "centre": [
+      -14.22,
+      -9.48,
+      38.74
+     ],
+     "taille": [
+      11.0,
+      7.77,
+      3
+     ],
+     "quat_wxyz": [
+      0.292,
+      -0.0642,
+      -0.205,
+      0.932
+     ]
+    },
+    {
+     "centre": [
+      -16.89,
+      -13.54,
+      36.51
+     ],
+     "taille": [
+      11.0,
+      7.71,
+      3
+     ],
+     "quat_wxyz": [
+      0.2612,
+      -0.0565,
+      -0.2036,
+      0.9419
+     ]
+    },
+    {
+     "centre": [
+      -19.48,
+      -17.84,
+      34.6
+     ],
+     "taille": [
+      11.0,
+      7.46,
+      3
+     ],
+     "quat_wxyz": [
+      0.2643,
+      -0.0397,
+      -0.1433,
+      0.9529
+     ]
+    },
+    {
+     "centre": [
+      -22.64,
+      -23.1,
+      35.72
+     ],
+     "taille": [
+      11.0,
+      8.27,
+      3
+     ],
+     "quat_wxyz": [
+      0.2552,
+      0.0793,
+      0.2859,
+      0.9202
+     ]
+    },
+    {
+     "centre": [
+      -24.59,
+      -26.34,
+      36.8
+     ],
+     "taille": [
+      11.0,
+      7.29,
+      3
+     ],
+     "quat_wxyz": [
+      0.2666,
+      -0.0185,
+      -0.0665,
+      0.9613
+     ]
+    },
+    {
+     "centre": [
+      -27.18,
+      -30.65,
+      36.42
+     ],
+     "taille": [
+      11.0,
+      7.24,
+      3
+     ],
+     "quat_wxyz": [
+      0.2673,
+      -0.0014,
+      -0.005,
+      0.9636
+     ]
+    },
+    {
+     "centre": [
+      -28.78,
+      -34.92,
+      36.29
+     ],
+     "taille": [
+      11.0,
+      6.95,
+      3
+     ],
+     "quat_wxyz": [
+      0.08,
+      -0.0019,
+      -0.0237,
+      0.9965
+     ]
+    },
+    {
+     "centre": [
+      -29.48,
+      -39.21,
+      35.79
+     ],
+     "taille": [
+      11.0,
+      7.02,
+      3
+     ],
+     "quat_wxyz": [
+      0.0797,
+      -0.0072,
+      -0.0893,
+      0.9928
+     ]
+    },
+    {
+     "centre": [
+      -30.23,
+      -43.84,
+      35.16
+     ],
+     "taille": [
+      11.0,
+      6.96,
+      3
+     ],
+     "quat_wxyz": [
+      0.0799,
+      -0.0034,
+      -0.0426,
+      0.9959
+     ]
+    },
+    {
+     "centre": [
+      -30.92,
+      -48.16,
+      34.53
+     ],
+     "taille": [
+      11.0,
+      7.04,
+      3
+     ],
+     "quat_wxyz": [
+      0.0796,
+      -0.008,
+      -0.0994,
+      0.9918
+     ]
+    },
+    {
+     "centre": [
+      -31.64,
+      -52.62,
+      33.56
+     ],
+     "taille": [
+      11.0,
+      7.06,
+      3
+     ],
+     "quat_wxyz": [
+      0.0795,
+      -0.0089,
+      -0.1115,
+      0.9905
+     ]
+    },
+    {
+     "centre": [
+      -32.28,
+      -56.85,
+      32.17
+     ],
+     "taille": [
+      11.0,
+      7.3,
+      3
+     ],
+     "quat_wxyz": [
+      0.0654,
+      -0.0132,
+      -0.1974,
+      0.978
+     ]
+    },
+    {
+     "centre": [
+      -33.02,
+      -62.31,
+      31.82
+     ],
+     "taille": [
+      11.0,
+      7.1,
+      3
+     ],
+     "quat_wxyz": [
+      0.066,
+      0.0094,
+      0.1401,
+      0.9879
+     ]
+    },
+    {
+     "centre": [
+      -33.61,
+      -66.74,
+      33.04
+     ],
+     "taille": [
+      11.0,
+      7.06,
+      3
+     ],
+     "quat_wxyz": [
+      0.0662,
+      0.0084,
+      0.1257,
+      0.9898
+     ]
+    },
+    {
+     "centre": [
+      -34.17,
+      -70.94,
+      33.72
+     ],
+     "taille": [
+      11.0,
+      6.92,
+      3
+     ],
+     "quat_wxyz": [
+      0.0667,
+      0.0021,
+      0.0316,
+      0.9973
+     ]
+    },
+    {
+     "centre": [
+      -34.61,
+      -75.34,
+      33.02
+     ],
+     "taille": [
+      11.0,
+      8.2,
+      3
+     ],
+     "quat_wxyz": [
+      0.032,
+      -0.0052,
+      -0.1613,
+      0.9864
+     ]
+    },
+    {
+     "centre": [
+      -34.95,
+      -80.53,
+      30.57
+     ],
+     "taille": [
+      11.0,
+      8.82,
+      3
+     ],
+     "quat_wxyz": [
+      0.0313,
+      -0.0087,
+      -0.2684,
+      0.9628
+     ]
+    },
+    {
+     "centre": [
+      -35.38,
+      -87.13,
+      29.36
+     ],
+     "taille": [
+      11.0,
+      8.04,
+      3
+     ],
+     "quat_wxyz": [
+      0.0323,
+      0.0037,
+      0.1126,
+      0.9931
+     ]
+    },
+    {
+     "centre": [
+      -35.7,
+      -92.11,
+      29.66
+     ],
+     "taille": [
+      11.0,
+      7.93,
+      3
+     ],
+     "quat_wxyz": [
+      0.0324,
+      -0.0018,
+      -0.0551,
+      0.998
+     ]
+    },
+    {
+     "centre": [
+      -36.04,
+      -97.33,
+      28.57
+     ],
+     "taille": [
+      11.0,
+      8.15,
+      3
+     ],
+     "quat_wxyz": [
+      0.0321,
+      -0.0048,
+      -0.1473,
+      0.9886
+     ]
+    },
+    {
+     "centre": [
+      -36.36,
+      -102.81,
+      27.29
+     ],
+     "taille": [
+      11.0,
+      7.54,
+      3
+     ],
+     "quat_wxyz": [
+      0.0257,
+      -0.002,
+      -0.0775,
+      0.9967
+     ]
+    },
+    {
+     "centre": [
+      -36.62,
+      -107.76,
+      26.29
+     ],
+     "taille": [
+      11.0,
+      7.63,
+      3
+     ],
+     "quat_wxyz": [
+      0.0256,
+      -0.0031,
+      -0.1203,
+      0.9924
+     ]
+    },
+    {
+     "centre": [
+      -36.88,
+      -112.83,
+      25.04
+     ],
+     "taille": [
+      11.0,
+      7.63,
+      3
+     ],
+     "quat_wxyz": [
+      0.0256,
+      -0.0031,
+      -0.1205,
+      0.9924
+     ]
+    },
+    {
+     "centre": [
+      -37.15,
+      -117.93,
+      23.85
+     ],
+     "taille": [
+      11.0,
+      7.6,
+      3
+     ],
+     "quat_wxyz": [
+      0.0257,
+      -0.0028,
+      -0.1082,
+      0.9938
+     ]
+    },
+    {
+     "centre": [
+      -37.41,
+      -123.01,
+      22.74
+     ],
+     "taille": [
+      11.0,
+      7.6,
+      3
+     ],
+     "quat_wxyz": [
+      0.0257,
+      -0.0027,
+      -0.1065,
+      0.994
+     ]
+    }
+   ],
+   "points": {
+    "acces_cuisse": [
+     -29.16,
+     -37.23,
+     37.68
+    ],
+    "acces_tibia": [
+     -36.51,
+     -105.58,
+     28.38
+    ]
+   },
+   "niveau_sol": 5.0,
+   "repere_de": "colosse"
+  },
+  {
+   "nom": "colosse_haut",
+   "fichier": "colosse_haut.glb",
+   "lod_fichier": "colosse_haut_LOD1.glb",
+   "triangles": {
+    "Trim": 8468,
+    "RockB": 8833,
+    "Rock": 9298,
+    "Accent": 1668,
+    "Earth": 6800,
+    "Moss": 5880,
+    "total": 40947
+   },
+   "triangles_lod1": {
+    "Trim": 2538,
+    "RockB": 2649,
+    "Rock": 2786,
+    "Accent": 494,
+    "Earth": 1992,
+    "Moss": 1764,
+    "total": 12223
+   },
+   "taille": [
+    392.3,
+    202.4,
+    56.7
+   ],
+   "bornes": [
+    [
+     -178.34,
+     -14.83,
+     0.0
+    ],
+    [
+     213.95,
+     187.62,
+     56.74
+    ]
+   ],
+   "pieces": {
+    "Trim": {
+     "couleur": [
+      138,
+      126,
+      108
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "RockB": {
+     "couleur": [
+      170,
+      155,
+      129
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Rock": {
+     "couleur": [
+      214,
+      201,
+      172
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Accent": {
+     "couleur": [
+      172,
+      138,
+      76
+     ],
+     "matiere": "Metal",
+     "variante": null
+    },
+    "Earth": {
+     "couleur": [
+      100,
+      80,
+      58
+     ],
+     "matiere": "Ground",
+     "variante": null
+    },
+    "Moss": {
+     "couleur": [
+      150,
+      148,
+      96
+     ],
+     "matiere": "Grass",
+     "variante": "RF_gazon"
+    }
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "usage": "unique, repère géant",
+   "notes": "Colosse tombé, partie haut : cinq modèles partagent la même origine (haut, bas, tete, main_fermee ou main_ouverte), à poser au même endroit (x -100, z 7450).",
+   "collisions": [
+    {
+     "centre": [
+      1.54,
+      56.75,
+      28.89
+     ],
+     "taille": [
+      80,
+      44,
+      44
+     ],
+     "quat_wxyz": [
+      0.7312,
+      -0.681,
+      -0.0136,
+      -0.0366
+     ]
+    },
+    {
+     "centre": [
+      0.65,
+      25.88,
+      26.16
+     ],
+     "taille": [
+      54,
+      34,
+      24
+     ],
+     "quat_wxyz": [
+      0.7312,
+      -0.681,
+      -0.0136,
+      -0.0366
+     ]
+    },
+    {
+     "centre": [
+      -50.69,
+      72.67,
+      25.73
+     ],
+     "taille": [
+      34,
+      28,
+      26
+     ],
+     "quat_wxyz": [
+      0.6784,
+      -0.6126,
+      0.2732,
+      -0.2997
+     ]
+    },
+    {
+     "centre": [
+      -83.84,
+      70.55,
+      23.8
+     ],
+     "taille": [
+      28,
+      29,
+      40
+     ],
+     "quat_wxyz": [
+      0.5315,
+      -0.4872,
+      0.5014,
+      -0.4782
+     ]
+    },
+    {
+     "centre": [
+      -125.65,
+      73.89,
+      22.47
+     ],
+     "taille": [
+      30,
+      28,
+      28
+     ],
+     "quat_wxyz": [
+      0.4874,
+      -0.422,
+      0.5402,
+      -0.5409
+     ]
+    },
+    {
+     "centre": [
+      -151.21,
+      78.39,
+      20.9
+     ],
+     "taille": [
+      25,
+      25,
+      32
+     ],
+     "quat_wxyz": [
+      0.4874,
+      -0.422,
+      0.5402,
+      -0.5409
+     ]
+    },
+    {
+     "centre": [
+      55.0,
+      69.25,
+      33.13
+     ],
+     "taille": [
+      34,
+      28,
+      26
+     ],
+     "quat_wxyz": [
+      0.6869,
+      -0.6558,
+      -0.2509,
+      0.1872
+     ]
+    },
+    {
+     "centre": [
+      85.53,
+      57.19,
+      25.43
+     ],
+     "taille": [
+      28,
+      29,
+      40
+     ],
+     "quat_wxyz": [
+      0.6617,
+      -0.4967,
+      -0.3798,
+      0.4138
+     ]
+    },
+    {
+     "centre": [
+      123.89,
+      56.38,
+      17.82
+     ],
+     "taille": [
+      30,
+      28,
+      28
+     ],
+     "quat_wxyz": [
+      0.4462,
+      -0.2637,
+      -0.6083,
+      0.6011
+     ]
+    },
+    {
+     "centre": [
+      146.25,
+      69.28,
+      14.68
+     ],
+     "taille": [
+      25,
+      25,
+      32
+     ],
+     "quat_wxyz": [
+      0.4462,
+      -0.2637,
+      -0.6083,
+      0.6011
+     ]
+    },
+    {
+     "centre": [
+      168.98,
+      84.84,
+      9.56
+     ],
+     "taille": [
+      27,
+      9,
+      25
+     ],
+     "quat_wxyz": [
+      0.4027,
+      -0.2211,
+      -0.638,
+      0.618
+     ]
+    },
+    {
+     "centre": [
+      188.24,
+      99.26,
+      9.09
+     ],
+     "taille": [
+      27,
+      5.5,
+      24
+     ],
+     "quat_wxyz": [
+      0.4027,
+      -0.2211,
+      -0.638,
+      0.618
+     ]
+    },
+    {
+     "centre": [
+      -140.66,
+      51.19,
+      19.15
+     ],
+     "taille": [
+      15,
+      63.46,
+      3
+     ],
+     "quat_wxyz": [
+      0.9538,
+      0.263,
+      0.0386,
+      0.14
+     ]
+    },
+    {
+     "centre": [
+      -148.14,
+      76.7,
+      34.46
+     ],
+     "taille": [
+      11.0,
+      7.05,
+      3
+     ],
+     "quat_wxyz": [
+      0.6419,
+      -0.0082,
+      0.0098,
+      -0.7667
+     ]
+    },
+    {
+     "centre": [
+      -143.36,
+      75.85,
+      34.67
+     ],
+     "taille": [
+      11.0,
+      7.08,
+      3
+     ],
+     "quat_wxyz": [
+      0.6409,
+      0.0362,
+      -0.0432,
+      -0.7656
+     ]
+    },
+    {
+     "centre": [
+      -138.54,
+      74.99,
+      35.65
+     ],
+     "taille": [
+      11.0,
+      7.23,
+      3
+     ],
+     "quat_wxyz": [
+      0.6357,
+      0.089,
+      -0.1064,
+      -0.7594
+     ]
+    },
+    {
+     "centre": [
+      -134.05,
+      74.19,
+      36.81
+     ],
+     "taille": [
+      11.0,
+      7.16,
+      3
+     ],
+     "quat_wxyz": [
+      0.638,
+      0.0703,
+      -0.084,
+      -0.7622
+     ]
+    },
+    {
+     "centre": [
+      -129.48,
+      73.37,
+      37.84
+     ],
+     "taille": [
+      11.0,
+      7.16,
+      3
+     ],
+     "quat_wxyz": [
+      0.6382,
+      0.0691,
+      -0.0825,
+      -0.7623
+     ]
+    },
+    {
+     "centre": [
+      -124.97,
+      72.56,
+      38.73
+     ],
+     "taille": [
+      11.0,
+      7.12,
+      3
+     ],
+     "quat_wxyz": [
+      0.6396,
+      0.0542,
+      -0.0648,
+      -0.764
+     ]
+    },
+    {
+     "centre": [
+      -120.28,
+      72.0,
+      39.15
+     ],
+     "taille": [
+      11.0,
+      7.67,
+      3
+     ],
+     "quat_wxyz": [
+      0.6796,
+      0.0055,
+      -0.006,
+      -0.7336
+     ]
+    },
+    {
+     "centre": [
+      -116.37,
+      71.7,
+      34.95
+     ],
+     "taille": [
+      11.0,
+      13.77,
+      3
+     ],
+     "quat_wxyz": [
+      0.5813,
+      -0.352,
+      0.38,
+      -0.6275
+     ]
+    },
+    {
+     "centre": [
+      -110.05,
+      71.22,
+      28.67
+     ],
+     "taille": [
+      11.0,
+      7.75,
+      3
+     ],
+     "quat_wxyz": [
+      0.6771,
+      -0.0586,
+      0.0632,
+      -0.7308
+     ]
+    },
+    {
+     "centre": [
+      -103.73,
+      70.73,
+      30.13
+     ],
+     "taille": [
+      11.0,
+      8.67,
+      3
+     ],
+     "quat_wxyz": [
+      0.652,
+      0.1918,
+      -0.2071,
+      -0.7037
+     ]
+    },
+    {
+     "centre": [
+      -98.32,
+      70.32,
+      34.18
+     ],
+     "taille": [
+      11.0,
+      9.31,
+      3
+     ],
+     "quat_wxyz": [
+      0.638,
+      0.2343,
+      -0.2529,
+      -0.6886
+     ]
+    },
+    {
+     "centre": [
+      -93.76,
+      69.97,
+      36.58
+     ],
+     "taille": [
+      11.0,
+      7.76,
+      3
+     ],
+     "quat_wxyz": [
+      0.6767,
+      0.0629,
+      -0.0679,
+      -0.7304
+     ]
+    },
+    {
+     "centre": [
+      -88.73,
+      69.58,
+      37.14
+     ],
+     "taille": [
+      11.0,
+      7.67,
+      3
+     ],
+     "quat_wxyz": [
+      0.6795,
+      0.0112,
+      -0.0121,
+      -0.7335
+     ]
+    },
+    {
+     "centre": [
+      -83.67,
+      69.36,
+      37.3
+     ],
+     "taille": [
+      11.0,
+      7.26,
+      3
+     ],
+     "quat_wxyz": [
+      0.7026,
+      0.0111,
+      -0.0112,
+      -0.7114
+     ]
+    },
+    {
+     "centre": [
+      -78.8,
+      69.3,
+      37.48
+     ],
+     "taille": [
+      11.0,
+      7.26,
+      3
+     ],
+     "quat_wxyz": [
+      0.7026,
+      0.0152,
+      -0.0154,
+      -0.7113
+     ]
+    },
+    {
+     "centre": [
+      -73.35,
+      69.23,
+      38.92
+     ],
+     "taille": [
+      11.0,
+      7.8,
+      3
+     ],
+     "quat_wxyz": [
+      0.6847,
+      0.1581,
+      -0.1601,
+      -0.6932
+     ]
+    },
+    {
+     "centre": [
+      -69.33,
+      69.18,
+      39.68
+     ],
+     "taille": [
+      11.0,
+      7.29,
+      3
+     ],
+     "quat_wxyz": [
+      0.7015,
+      -0.0415,
+      0.042,
+      -0.7102
+     ]
+    },
+    {
+     "centre": [
+      -63.48,
+      69.11,
+      41.2
+     ],
+     "taille": [
+      11.0,
+      8.2,
+      3
+     ],
+     "quat_wxyz": [
+      0.6737,
+      0.1999,
+      -0.2024,
+      -0.6821
+     ]
+    },
+    {
+     "centre": [
+      -59.22,
+      69.05,
+      42.91
+     ],
+     "taille": [
+      11.0,
+      7.31,
+      3
+     ],
+     "quat_wxyz": [
+      0.7009,
+      0.0505,
+      -0.0511,
+      -0.7096
+     ]
+    },
+    {
+     "centre": [
+      -55.24,
+      69.0,
+      42.2
+     ],
+     "taille": [
+      11.0,
+      7.82,
+      3
+     ],
+     "quat_wxyz": [
+      0.6843,
+      -0.16,
+      0.162,
+      -0.6928
+     ]
+    },
+    {
+     "centre": [
+      -49.95,
+      68.94,
+      40.49
+     ],
+     "taille": [
+      11.0,
+      7.31,
+      3
+     ],
+     "quat_wxyz": [
+      0.7007,
+      -0.0527,
+      0.0533,
+      -0.7095
+     ]
+    },
+    {
+     "centre": [
+      -44.68,
+      67.57,
+      40.83
+     ],
+     "taille": [
+      11.0,
+      7.69,
+      3
+     ],
+     "quat_wxyz": [
+      0.5178,
+      0.0668,
+      -0.1091,
+      -0.8459
+     ]
+    },
+    {
+     "centre": [
+      -40.31,
+      65.34,
+      41.75
+     ],
+     "taille": [
+      11.0,
+      7.55,
+      3
+     ],
+     "quat_wxyz": [
+      0.5212,
+      0.0299,
+      -0.0488,
+      -0.8515
+     ]
+    },
+    {
+     "centre": [
+      -35.11,
+      62.68,
+      44.26
+     ],
+     "taille": [
+      11.0,
+      8.8,
+      3
+     ],
+     "quat_wxyz": [
+      0.4951,
+      0.1655,
+      -0.2704,
+      -0.8089
+     ]
+    },
+    {
+     "centre": [
+      -30.98,
+      60.57,
+      46.72
+     ],
+     "taille": [
+      11.0,
+      7.74,
+      3
+     ],
+     "quat_wxyz": [
+      0.5165,
+      0.0759,
+      -0.124,
+      -0.8438
+     ]
+    },
+    {
+     "centre": [
+      -26.4,
+      58.23,
+      48.31
+     ],
+     "taille": [
+      11.0,
+      7.77,
+      3
+     ],
+     "quat_wxyz": [
+      0.5159,
+      0.0803,
+      -0.1312,
+      -0.8427
+     ]
+    },
+    {
+     "centre": [
+      -22.16,
+      56.07,
+      49.24
+     ],
+     "taille": [
+      11.0,
+      7.53,
+      3
+     ],
+     "quat_wxyz": [
+      0.5218,
+      0.0187,
+      -0.0306,
+      -0.8523
+     ]
+    },
+    {
+     "centre": [
+      -18.43,
+      52.72,
+      49.8
+     ],
+     "taille": [
+      11.0,
+      7.46,
+      3
+     ],
+     "quat_wxyz": [
+      0.298,
+      0.0217,
+      -0.0693,
+      -0.9518
+     ]
+    },
+    {
+     "centre": [
+      -15.96,
+      49.17,
+      49.42
+     ],
+     "taille": [
+      11.0,
+      7.66,
+      3
+     ],
+     "quat_wxyz": [
+      0.2952,
+      -0.0463,
+      0.1478,
+      -0.9428
+     ]
+    },
+    {
+     "centre": [
+      -13.07,
+      45.01,
+      47.9
+     ],
+     "taille": [
+      11.0,
+      7.59,
+      3
+     ],
+     "quat_wxyz": [
+      0.296,
+      -0.0406,
+      0.1296,
+      -0.9455
+     ]
+    },
+    {
+     "centre": [
+      -10.29,
+      40.99,
+      46.32
+     ],
+     "taille": [
+      11.0,
+      7.73,
+      3
+     ],
+     "quat_wxyz": [
+      0.2942,
+      -0.0524,
+      0.1672,
+      -0.9396
+     ]
+    },
+    {
+     "centre": [
+      -8.01,
+      35.93,
+      45.05
+     ],
+     "taille": [
+      11.0,
+      7.99,
+      3
+     ],
+     "quat_wxyz": [
+      0.1058,
+      -0.005,
+      0.0472,
+      -0.9933
+     ]
+    },
+    {
+     "centre": [
+      -6.9,
+      30.8,
+      43.97
+     ],
+     "taille": [
+      11.0,
+      8.24,
+      3
+     ],
+     "quat_wxyz": [
+      0.1047,
+      -0.0162,
+      0.1523,
+      -0.9826
+     ]
+    },
+    {
+     "centre": [
+      -5.76,
+      25.49,
+      41.95
+     ],
+     "taille": [
+      11.0,
+      8.45,
+      3
+     ],
+     "quat_wxyz": [
+      0.1038,
+      -0.0212,
+      0.1991,
+      -0.9742
+     ]
+    },
+    {
+     "centre": [
+      -4.44,
+      19.38,
+      40.82
+     ],
+     "taille": [
+      11.0,
+      7.98,
+      3
+     ],
+     "quat_wxyz": [
+      0.1058,
+      0.0034,
+      -0.0322,
+      -0.9939
+     ]
+    }
+   ],
+   "points": {
+    "depart": [
+     -127.22,
+     6.44,
+     5.0
+    ],
+    "acces_avant_bras": [
+     -136.66,
+     74.65,
+     37.76
+    ],
+    "acces_epaule": [
+     -47.29,
+     68.91,
+     41.61
+    ],
+    "acces_torse": [
+     -19.98,
+     54.95,
+     50.92
+    ],
+    "acces_ceinture": [
+     -3.88,
+     16.76,
+     42.5
+    ]
+   },
+   "prise_main": [
+    -166.94,
+    81.16,
+    19.939999999999998
+   ],
+   "niveau_sol": 5.0,
+   "repere_de": "colosse"
+  },
+  {
+   "nom": "colosse_main_fermee",
+   "fichier": "colosse_main_fermee.glb",
+   "lod_fichier": "colosse_main_fermee_LOD1.glb",
+   "triangles": {
+    "Rock": 2660,
+    "Trim": 1442,
+    "RockB": 830,
+    "Accent": 112,
+    "total": 5044
+   },
+   "triangles_lod1": {
+    "Rock": 798,
+    "Trim": 432,
+    "RockB": 248,
+    "Accent": 32,
+    "total": 1510
+   },
+   "taille": [
+    34.4,
+    30.1,
+    25.3
+   ],
+   "bornes": [
+    [
+     -196.0,
+     69.49,
+     7.69
+    ],
+    [
+     -161.57,
+     99.6,
+     33.02
+    ]
+   ],
+   "pieces": {
+    "Rock": {
+     "couleur": [
+      214,
+      201,
+      172
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Trim": {
+     "couleur": [
+      138,
+      126,
+      108
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "RockB": {
+     "couleur": [
+      170,
+      155,
+      129
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Accent": {
+     "couleur": [
+      172,
+      138,
+      76
+     ],
+     "matiere": "Metal",
+     "variante": null
+    }
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "usage": "unique, repère géant",
+   "notes": "Colosse tombé, partie main_fermee : cinq modèles partagent la même origine (haut, bas, tete, main_fermee ou main_ouverte), à poser au même endroit (x -100, z 7450).",
+   "collisions": [
+    {
+     "centre": [
+      -182.1,
+      83.7,
+      20.92
+     ],
+     "taille": [
+      28,
+      21,
+      32
+     ],
+     "quat_wxyz": [
+      0.5088,
+      -0.3959,
+      0.5112,
+      -0.5684
+     ]
+    }
+   ],
+   "niveau_sol": 5.0,
+   "repere_de": "colosse"
+  },
+  {
+   "nom": "colosse_main_ouverte",
+   "fichier": "colosse_main_ouverte.glb",
+   "lod_fichier": "colosse_main_ouverte_LOD1.glb",
+   "triangles": {
+    "Rock": 2660,
+    "Trim": 1442,
+    "RockB": 874,
+    "Accent": 620,
+    "total": 5596
+   },
+   "triangles_lod1": {
+    "Rock": 798,
+    "Trim": 432,
+    "RockB": 262,
+    "Accent": 156,
+    "total": 1648
+   },
+   "taille": [
+    55.6,
+    44.5,
+    24.1
+   ],
+   "bornes": [
+    [
+     -217.19,
+     69.49,
+     7.69
+    ],
+    [
+     -161.57,
+     114.0,
+     31.75
+    ]
+   ],
+   "pieces": {
+    "Rock": {
+     "couleur": [
+      214,
+      201,
+      172
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Trim": {
+     "couleur": [
+      138,
+      126,
+      108
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "RockB": {
+     "couleur": [
+      170,
+      155,
+      129
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Accent": {
+     "couleur": [
+      172,
+      138,
+      76
+     ],
+     "matiere": "Metal",
+     "variante": null
+    }
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "usage": "unique, repère géant",
+   "notes": "Colosse tombé, partie main_ouverte : cinq modèles partagent la même origine (haut, bas, tete, main_fermee ou main_ouverte), à poser au même endroit (x -100, z 7450).",
+   "collisions": [
+    {
+     "centre": [
+      -178.2,
+      83.39,
+      15.81
+     ],
+     "taille": [
+      27,
+      9,
+      25
+     ],
+     "quat_wxyz": [
+      0.5088,
+      -0.3959,
+      0.5112,
+      -0.5684
+     ]
+    },
+    {
+     "centre": [
+      -201.78,
+      87.6,
+      13.55
+     ],
+     "taille": [
+      27,
+      5.5,
+      24
+     ],
+     "quat_wxyz": [
+      0.5088,
+      -0.3959,
+      0.5112,
+      -0.5684
+     ]
+    }
+   ],
+   "points": {
+    "devise_centre": [
+     -179.74,
+     83.11,
+     23.4
+    ]
+   },
+   "devise": {
+    "taille": [
+     15.5,
+     6.6
+    ],
+    "normale": [
+     -0.174,
+     -0.04,
+     0.984
+    ],
+    "droite": [
+     -0.169,
+     -0.983,
+     -0.07
+    ],
+    "texte": "SurfaceGui posé par le serveur au moment prévu ; le modèle ne porte que des signes illisibles (secret, PD §3 et §6.3)"
+   },
+   "niveau_sol": 5.0,
+   "repere_de": "colosse"
+  },
+  {
+   "nom": "colosse_tete",
+   "fichier": "colosse_tete.glb",
+   "lod_fichier": "colosse_tete_LOD1.glb",
+   "triangles": {
+    "Rock": 8599,
+    "Trim": 2986,
+    "RockB": 2420,
+    "Accent": 156,
+    "total": 14161
+   },
+   "triangles_lod1": {
+    "Rock": 2579,
+    "Trim": 895,
+    "RockB": 726,
+    "Accent": 46,
+    "total": 4246
+   },
+   "taille": [
+    51.7,
+    64.0,
+    46.9
+   ],
+   "bornes": [
+    [
+     -19.16,
+     82.52,
+     9.46
+    ],
+    [
+     32.57,
+     146.56,
+     56.41
+    ]
+   ],
+   "pieces": {
+    "Rock": {
+     "couleur": [
+      214,
+      201,
+      172
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Trim": {
+     "couleur": [
+      138,
+      126,
+      108
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "RockB": {
+     "couleur": [
+      170,
+      155,
+      129
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Accent": {
+     "couleur": [
+      172,
+      138,
+      76
+     ],
+     "matiere": "Metal",
+     "variante": null
+    }
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "usage": "unique, repère géant",
+   "notes": "Colosse tombé, partie tete : cinq modèles partagent la même origine (haut, bas, tete, main_fermee ou main_ouverte), à poser au même endroit (x -100, z 7450).",
+   "collisions": [
+    {
+     "centre": [
+      6.1,
+      111.44,
+      32.22
+     ],
+     "taille": [
+      38,
+      40,
+      48
+     ],
+     "quat_wxyz": [
+      0.6029,
+      -0.6418,
+      -0.2422,
+      -0.4073
+     ]
+    }
+   ],
+   "niveau_sol": 5.0,
+   "repere_de": "colosse"
+  }
+ ]
+}

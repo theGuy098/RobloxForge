@@ -320,3 +320,11 @@ Modélisation Blender : brief `docs/brief_modelisation_carte.md`, limiteur `tool
 - Plateau : falaise de 120, 4 rampes en épingles, secteurs, 7 villages, grottes creusées (`CavePlan`, `CaveService`, boss dans la chambre centrale), champs/forêts/prairie/rochers de falaise (`PlateauService`, `CliffLedges`, `PlateauPlan`, `PlateauDensity`). Non vérifié dans Studio.
 - `tools/assets/upload.py voix` (envoi des mp3) ; guide `docs/open_cloud.md`.
 - Tests : 862 passés, 0 échoué.
+
+
+## 2026-12-23 — Plan directeur et refonte de la carte
+- 116 questions posées au créateur ; réponses dans `plan_directeur/QUESTIONS_REPONSES.md`.
+- Écrits : `plan_directeur/PLAN_DIRECTEUR.md` (identité, histoire, systèmes liés, phases) et `plan_directeur/REFONTE_CARTE.md` (10 régions, 14 villes et camps, 42 lieux, technique).
+- Données : `simulations/carte/villes_routes.py` et `lieux.py` placent les lieux et vérifient leur région. Identifiants de donjons alignés sur `DungeonData.lua`.
+- Cinq relectures (cohérence, identifiants, combat et économie, social et interface, carte). Constats bloquants au §24.1 du plan directeur : le prologue ne peut pas être fini, la mort n'a aucun effet, un objet équipé semble pouvoir être vendu.
+- Aucun code du jeu modifié. Non vérifié : tout ce qui demande Studio.

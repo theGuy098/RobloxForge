@@ -92,7 +92,7 @@ local function inventoriesFor(state: TradeFlow.State, playerId: string): { [stri
 		local player = playerOfId(id)
 		local data = if player then DataService.get(player) else nil
 		if data ~= nil then
-			inventories[id] = { ecus = data.ecus, goods = MarketLedger.goods(data) }
+			inventories[id] = { ecus = data.ecus, goods = MarketLedger.goods(data, true) }
 		end
 	end
 	return inventories
