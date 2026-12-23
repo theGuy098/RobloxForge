@@ -50,6 +50,38 @@ def debout(f):
     rendre(f, (-170, -430, 60), (0, 0, 150), 30, (720, 720), 8)
 
 
+def relais(f):
+    _v(f, "relais_cloches_brume", (-34, -74, 24), (0, 0, 11), 32, ((-10, -12, 0),))
+
+
+def relais_abri(f):
+    _v(f, "relais_cloches_brume", (3, -24, 7), (13, 4, 6), 26, ((8, -4, 0),))
+
+
+def balises(f):
+    _v(f, "balise_brume_c", (-6, -34, 9), (3, 0, 5), 32, ((0, -3, 0),), autres=(("balise_brume_a", (12, -2, 0)), ("balise_brume_b", (-13, -2, 0))))
+
+
+def scierie(f):
+    _v(f, "scierie_noire", (-58, -98, 38), (4, -4, 11), 30, ((0, -30, 0),))
+
+
+def scierie_dedans(f):
+    _v(f, "scierie_noire", (-19, -10.4, 8), (6, 0, 7), 20, ((-2, -7, 2),), lampes=[((-4, -4, 14), (255, 220, 170), 6000)])
+
+
+def scierie_roue(f):
+    _v(f, "scierie_noire", (72, -44, 24), (24, 6, 13), 30, ((30, -20, 0),))
+
+
+def souche(f):
+    _v(f, "souche_apprentie", (-22, -58, 24), (0, 0, 8), 34, ((-12, -30, 0),))
+
+
+def souche_lame(f):
+    _v(f, "souche_apprentie", (-7, -13.5, 16.2), (-1.6, -3.6, 13.2), 34, ())
+
+
 VUES = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, "__module__", "") == __name__ and not k.startswith("_")}
 
 

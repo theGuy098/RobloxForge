@@ -4,7 +4,7 @@ from braise_cruxmont_kit import *  # noqa: F401,F403
 
 # --- gros œuvre ------------------------------------------------------------------------------
 
-def mur(m, a, b, z0, h, ep=1.6, trous=(), k="Stone", k2=None, pas=2.1, creux=0.55, fruit=0.0, bandeau="Trim", interieur=False):
+def mur(m, a, b, z0, h, ep=1.6, trous=(), k="Stone", k2=None, pas=2.1, creux=0.8, fruit=0.0, bandeau="Trim", interieur=False):
     """Mur en orgues taillées de a vers b (extérieur à droite du chemin). trous = [(u centre, largeur, z bas, hauteur)]."""
     a, b = V((*a, 0)), V((*b, 0))
     d = b - a
@@ -112,9 +112,9 @@ def fenetre(m, x, y, z, larg, haut, rz=0.0, k=None, volets=False, croix=(1, 1), 
         if not m.lod:
             nx, nz = croix
             for i in range(nx):
-                m.bloc("Trim", (-larg / 2 + larg * (i + 1) / (nx + 1), 0.0, haut / 2), (0.26, 0.3, haut))
+                m.bloc("Trim", (-larg / 2 + larg * (i + 1) / (nx + 1), 0.2, haut / 2), (0.26, 0.75, haut))
             for i in range(nz):
-                m.bloc("Trim", (0, 0.02, haut * (i + 1) / (nz + 1)), (larg, 0.24, 0.26))
+                m.bloc("Trim", (0, 0.2, haut * (i + 1) / (nz + 1)), (larg, 0.69, 0.26))
         if volets and m.lod < 2:
             for s in (-1, 1):
                 with m.at(s * (larg / 2 + 0.8), -0.95, 0, s * 14):
@@ -247,13 +247,13 @@ def cheminee(m, x, y, z0, h, r=2.2, feu=True, k="Stone", chapeau=True, tors=0.0)
     n = 6
     for i in range(n):
         a = TAU * i / n
-        m.orgue(k, x + r * 0.62 * math.cos(a), y + r * 0.62 * math.sin(a), z0, z0 + h * m.r.uniform(0.9, 1.0), r * 0.62, 6, 3 if h > 12 else 2, 0.2, dt=(tors, 0), k2="Wall")
+        m.orgue(k, x + r * 0.62 * math.cos(a), y + r * 0.62 * math.sin(a), z0, z0 + h + .1, r * 0.66, 6, 3 if h > 12 else 2, 0.0, dt=(tors, 0), k2="Wall")
     for f in (0.35, 0.78):
         m.tour("Trim", [(r * 1.28, -0.45), (r * 1.36, 0), (r * 1.28, 0.45)], 10, (x + tors * f, y, z0 + h * f))
     x += tors
     if chapeau:
         zz = z0 + h
-        m.tour("Trim", [(r * 1.25, -0.4), (r * 1.3, 0.3), (r * 0.95, 0.9)], 10, (x, y, zz))
+        m.tour("Trim", [(r * 1.3, -1.0), (r * 1.45, -0.2), (r * 1.35, 0.4), (r * 0.95, 0.9)], 10, (x, y, zz))
         if feu:
             m.tour("Glow", [(r * 0.9, 0.7), (0.01, 1.3)], 8, (x, y, zz), bouchons=False)
         for i in range(4):
@@ -499,7 +499,7 @@ def mur_bois(m, a, b, z0, h, trous=(), ep=0.9, k="Wood", os_="Wood", pas=1.5, cr
                     mor.append((z, h))
                 for za, zc in mor:
                     e = ep * m.r.uniform(0.55, 0.8)
-                    m.bloc(k, ((x0 + x1) / 2, m.j(0.05), (za + zc) / 2), (x1 - x0 - 0.07, e, zc - za), (0, 0, m.j(0.6)))
+                    m.bloc(k, ((x0 + x1) / 2, m.j(0.05), (za + zc) / 2), (x1 - x0 + 0.02, e, zc - za), (0, 0, m.j(0.9)))
         for z in (0.35, h - 0.35):
             if z < 1 and any(zb < 0.5 for _, _, zb, _ in trous):
                 for u0, u1 in zip(bornes, bornes[1:]):
@@ -535,7 +535,7 @@ def toit_pointe(m, cx, cy, z, r, h, n=8, nu=4, nv=7, exp=1.2, k="Roof", sous="Wo
                 if m.lod < 2:
                     m.ecailles(k, f, nu, nv, ep, sous=sous, ep_sous=0.45)
                 else:
-                    m.grille(k, f, 2, 2)
+                    m.nappe(k, f, 2, 4, lambda u, v: (1, 0, .4))
                 if not m.lod:
                     P = [V((R(t), R(t) * ta, h * t ** exp + 0.25)) for t in (0, .2, .4, .6, .8, 1)]
                     m.tube("Trim", P, lambda t: 0.42 - 0.2 * t, 5)

@@ -14,6 +14,8 @@ local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
 local HudLayout = require(Shared.logic.HudLayout)
+local CombatPulse = require(script.Parent.CombatPulse)
+local HudFade = require(script.Parent.HudFade)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -68,33 +70,42 @@ function SkillBar.start()
 	gui.ResetOnSpawn = false
 	-- Sous les pages et les dialogues du HUD.
 	gui.DisplayOrder = -1
+	-- Même repère que la barre d'état : sinon elles se chevauchent sur un téléphone à encoche.
+	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	local width = side * SLOTS + 8 * (SLOTS - 1)
-	local holder = Theme.frame(
-		gui,
-		Theme.colors.panel,
-		UDim2.fromOffset(width, if touch then side else side + 36)
-	)
-	holder.BackgroundTransparency = 1
+	-- Au milieu, au-dessus de la barre d'état ; visible en combat seulement (HudFade). Tactile : la rangée d'armure
+	-- (ArmorSkillBar) est juste au-dessus.
+	local position, anchor = UDim2.new(0.5, 0, 1, -88), Vector2.new(0.5, 1)
 	if touch then
-		-- Centré juste au-dessus de la barre d'état ; la rangée d'armure (ArmorSkillBar) est au-dessus.
-		TouchMode.place(holder, "skillbar")
-	else
-		holder.AnchorPoint = Vector2.new(0.5, 1)
-		holder.Position = UDim2.new(0.5, 0, 1, -96)
+		position, anchor = TouchMode.spot("skillbar")
 	end
+	local holder = HudFade.group(
+		gui,
+		"skills",
+		UDim2.fromOffset(width, if touch then side else side + 22),
+		position,
+		anchor
+	)
+	local shown = false
 
-	-- Message d'erreur sur la scène : crème à contour sombre (l'ambre sur fond clair ne dépasse pas 2,4:1).
-	local message = Theme.label(holder, "", 16, Theme.colors.cream)
+	-- Message d'erreur sur la scène : encre de nuit à contour sombre (l'ambre sur fond clair ne dépasse pas 2,4:1).
+	-- Tactile : hors du fondu, qui coupe ce qui dépasse, au-dessus de la rangée d'armure.
+	local message = Theme.label(if touch then gui else holder, "", 16, Theme.night.text)
 	message.TextXAlignment = Enum.TextXAlignment.Center
-	message.AnchorPoint = Vector2.new(0, 1)
-	-- Tactile : le message passe au-dessus de la rangée d'armure (48 px + 6 d'écart).
-	message.Position = UDim2.fromOffset(0, if touch then -58 else -4)
+	if touch then
+		local armor = HudLayout.get("armorbar")
+		message.AnchorPoint = Vector2.new(0.5, 1)
+		message.Position = UDim2.new(0.5, 0, 1, -(armor.y + armor.h + 6))
+		message.Size = UDim2.fromOffset(width, 0)
+	else
+		message.Position = UDim2.fromOffset(0, side + 3)
+	end
 	message.TextStrokeTransparency = 0.15
-	message.TextStrokeColor3 = Color3.fromRGB(20, 14, 10)
+	message.TextStrokeColor3 = Theme.night.panel
 
-	local energyBack, setEnergy = Theme.bar(holder, Color3.fromRGB(80, 180, 235), 14)
+	local energyBack, setEnergy = Theme.bar(holder, Theme.gauge.energy, 14)
 	-- L'énergie s'affiche dans la barre d'état (StatusBar) ; cette barre-ci reste cachée.
 	energyBack.Visible = false
 	energyBack.Position = UDim2.fromOffset(0, side + 8)
@@ -130,6 +141,8 @@ function SkillBar.start()
 		if skill == nil or classes == nil or busy then
 			return
 		end
+		-- Appeler une compétence fait apparaître la barre, même hors combat.
+		CombatPulse.beat()
 		local now = os.clock()
 		skills.regen(caster, now)
 		-- Distance nulle : seul le serveur connaît les cibles.
@@ -191,7 +204,7 @@ function SkillBar.start()
 			limit.Parent = name
 		end
 
-		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
+		local shade = Theme.frame(button, Theme.night.shade, UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
 		shade.Position = UDim2.fromScale(0, 1)
 		shade.BackgroundTransparency = 0.35
@@ -260,14 +273,16 @@ function SkillBar.start()
 
 	local function rebuild()
 		local list = skillList()
-		holder.Visible = #list > 0
+		shown = #list > 0
+		holder.Visible = shown
+		HudFade.setArmed("class", shown)
 		for index, slot in slots do
 			local skill = list[index]
 			slot.skill = skill
 			slot.button.Visible = skill ~= nil
 			if skill then
 				local color = skill.animation.color
-				local tint = Color3.fromRGB(color[1], color[2], color[3])
+				local tint = Theme.rgb(color)
 				slot.stroke.Color = tint
 				slot.name.Text = skill.name
 			end
@@ -286,7 +301,7 @@ function SkillBar.start()
 	end)
 
 	RunService.RenderStepped:Connect(function()
-		if not holder.Visible then
+		if not shown then
 			return
 		end
 		local now = os.clock()

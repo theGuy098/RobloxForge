@@ -25,7 +25,8 @@ SORTIE = os.path.join(ART, "export", "carte", "val_daube_nature")
 APERCU = os.path.join(ART, "preview", "carte")
 TEXTURES = os.environ.get("RF_TEXTURES", os.path.join(ART, "export", "batiments", "textures"))
 TAU = math.tau
-PIECE_MAX, PIECES_MAX = 10000, 6
+PIECE_MAX, PIECES_MAX = 10000, 8
+DOUBLES = ("Foliage", "Herbe", "Fleur")  # pièces de feuilles : cartes déjà à deux faces
 
 # Palette du domaine (R, V, B). Val d'Aube : blé, vert ombré, lanterne. Sylve : mousse, bleu-vert, luciole.
 IVOIRE, IVOIRE_B = (214, 201, 172), (170, 155, 129)
@@ -402,6 +403,157 @@ def brin(l, w, courbe=0.35, n=2):
     return Maille(V, F + [f[::-1] for f in F])
 
 
+# ------------------------------------------------------------------ faces étanches (Roblox ne dessine pas l'envers)
+
+def ilots(n, T):
+    """Numéro d'îlot de chaque face (faces reliées par un sommet)."""
+    p = list(range(n))
+
+    def r(i):
+        while p[i] != i:
+            p[i] = p[p[i]]
+            i = p[i]
+        return i
+    for f in T:
+        a = r(int(f[0]))
+        for v in f[1:]:
+            p[r(int(v))] = a
+    return np.unique([r(int(f[0])) for f in T], return_inverse=True)[1]
+
+
+def epurer(m, diag, garde):
+    """Retire les plus petits îlots (diagonale < diag) pour les vues lointaines, sans descendre sous `garde` triangles."""
+    il = ilots(len(m.V), m.F)
+    par = {}
+    for k, f in zip(il, m.F):
+        par.setdefault(k, []).append(f)
+    t = sorted((float(np.linalg.norm(np.ptp(m.V[sorted({i for f in fs for i in f})], axis=0))), k) for k, fs in par.items())
+    reste = m.triangles()
+    sauf = set()
+    for d, k in t[:-1]:
+        c = sum(len(f) - 2 for f in par[k])
+        if d >= diag or reste - c < garde:
+            break
+        reste -= c
+        sauf.add(k)
+    return compacter(Maille(m.V, [f for k, f in zip(il, m.F) if k not in sauf])) if sauf else m
+
+
+def trianguler(m):
+    me = bpy.data.meshes.new("t")
+    me.from_pydata(m.V.tolist(), [], m.F)
+    me.validate()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    # même sens pour toutes les faces d'un îlot ; les cartes à deux faces ne sont pas touchées
+    cles = {}
+    for f in bm.faces:
+        cles.setdefault(frozenset(v for v in f.verts), []).append(f)
+    seules = [l[0] for l in cles.values() if len(l) == 1]
+    bmesh.ops.recalc_face_normals(bm, faces=seules)
+    bm.to_mesh(me)
+    bm.free()
+    me.validate()
+    V = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", V)
+    T = np.empty(len(me.polygons) * 3, dtype=np.int64)
+    me.polygons.foreach_get("vertices", T)
+    bpy.data.meshes.remove(me)
+    return V.reshape(-1, 3), T.reshape(-1, 3)
+
+
+def _dirs(m):
+    return [Vector((math.cos(a) * math.cos(h), math.sin(a) * math.cos(h), math.sin(h)))
+         for h, k in ((-0.5, 6 * m), (0.05, 10 * m), (0.12, 8 * m), (0.5, 8 * m), (1.0, 5 * m)) for a in (np.arange(k) + h) * TAU / k] + [Vector((0.01, 0.02, 1)).normalized()]
+
+
+def etancher(G, z0, diag, max_votes=60, strict=False):
+    """Tourne chaque îlot vers le dehors et double les faces dont l'envers se voit.
+
+    Îlot fermé : signe du volume. Îlot ouvert : des rayons partent des deux côtés de ses faces, le dehors est le côté d'où
+    ils s'échappent ; s'ils s'échappent aussi de l'autre côté, la face reçoit son envers (nappes, rubans, tubes ouverts).
+    strict : même les îlots fermés sont testés face par face (versions lointaines, où l'allègement retourne des faces).
+    """
+    dirs = _dirs(3 if strict else 1)
+    opaques = [(V, T) for p, (V, T) in G.items() if not p.startswith(DOUBLES)]
+    if not opaques:
+        return G
+    dec = np.cumsum([0] + [len(V) for V, _ in opaques])
+    tout = BVHTree.FromPolygons(np.concatenate([V for V, _ in opaques]).tolist(),
+                                np.concatenate([T + d for (_, T), d in zip(opaques, dec)]).tolist(), epsilon=0.0)
+
+    def fuite(c, n, stop=False):
+        """Nombre de rayons libres du côté n (ceux qui plongent dans le sol ne comptent pas)."""
+        k = 0
+        o = Vector(c) + n * 0.004
+        for d in dirs:
+            if d.dot(n) < 0.12 or (d.z < 0 and o.z < z0 + 2):
+                continue
+            if tout.ray_cast(o, d, diag * 2)[0] is None:
+                k += 1
+                if stop:
+                    return 1
+        return k
+    for p, (V, T) in list(G.items()):
+        if p.startswith(DOUBLES) or not len(T):
+            continue
+        il = ilots(len(V), T)
+        A, B, C = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
+        nn = np.cross(B - A, C - A)
+        aire = np.linalg.norm(nn, axis=1)
+        nn = nn / np.maximum(aire, 1e-12)[:, None]
+        ctr = (A + B + C) / 3
+        vol = np.einsum("ij,ij->i", A, np.cross(B, C))
+        E = np.sort(np.stack([T, np.roll(T, -1, 1)], 2).reshape(-1, 2), 1)
+        _, inv, nb = np.unique(E, axis=0, return_inverse=True, return_counts=True)
+        ouvert = (nb[inv.reshape(-1)] != 2).reshape(-1, 3).any(1)
+        jumelles = np.unique(np.sort(T, 1), axis=0, return_inverse=True, return_counts=True)
+        jum = jumelles[2][jumelles[1].reshape(-1)] > 1
+        ordre = np.argsort(il, kind="stable")
+        lim = np.flatnonzero(np.diff(il[ordre])) + 1
+        plus = []
+        for ids in np.split(ordre, lim):
+            if jum[ids].any():
+                continue
+            if not ouvert[ids].any():
+                c0 = V[T[ids[0], 0]]
+                v = np.einsum("ij,ij->i", A[ids] - c0, np.cross(B[ids] - c0, C[ids] - c0)).sum()
+                if v < 0:
+                    T[ids] = T[ids][:, ::-1]
+                if strict:
+                    s = -1 if v < 0 else 1
+                    plus += [(i, -s) for i in ids if any(q[2] > z0 - 0.5 and fuite(q, Vector(nn[i]) * -s, True)
+                                                     for q in (ctr[i], *(ctr[i] * 0.3 + X[i] * 0.7 for X in (A, B, C))))]
+                continue
+            votes = ids if len(ids) <= max_votes else ids[np.argsort(-aire[ids])[np.linspace(0, len(ids) - 1, max_votes).astype(int)]]
+            pour = contre = 0.0
+            for i in votes:
+                n = Vector(nn[i])
+                pour += fuite(ctr[i], n) * aire[i] ** 0.5
+                contre += fuite(ctr[i], -n) * aire[i] ** 0.5
+            s = 1
+            if contre > pour:
+                T[ids] = T[ids][:, ::-1]
+                s = -1
+            if min(pour, contre) > 0 or len(ids) > max_votes:
+                for i in ids:
+                    if ctr[i, 2] > z0 - 0.5 and fuite(ctr[i], Vector(nn[i]) * -s, True):
+                        plus.append((i, -s))
+        if plus:
+            i = np.array([a for a, _ in plus])
+            n = nn[i] * np.array([b for _, b in plus])[:, None]
+            Vn = (V[T[i]] + n[:, None, :] * 0.03).reshape(-1, 3)
+            u, inv = np.unique(np.round(Vn, 4), axis=0, return_inverse=True)
+            T2 = inv.reshape(-1, 3)[:, ::-1] + len(V)
+            V, T = np.concatenate([V, u]), np.concatenate([T, T2])
+        G[p] = (V, T)
+    return G
+
+
 # ------------------------------------------------------------------ modèle
 
 class Modele:
@@ -438,30 +590,29 @@ class Modele:
         r = d.to_track_quat("Y", "Z").to_matrix().to_4x4()
         self.colm(Matrix.Translation((a + b) / 2) @ r @ Matrix.Translation((0, 0, -ep / 2)), (largeur, d.length, ep))
 
-    def objets(self, facteur=1.0):
+    def objets(self, facteur=1.0, epure=0.0):
+        """Verse les pièces dans la scène : allégées, étanches vues du dehors (voir `etancher`)."""
         racine = bpy.data.objects.new(self.nom, None)
         bpy.context.scene.collection.objects.link(racine)
-        r = {}
+        diag = float(np.linalg.norm(np.subtract(*self.bornes()[::-1])))
+        G = {}
         for piece in self.g:
             m = self.piece(piece)
             if not m.F:
                 continue
+            n = m.triangles()
+            if epure:
+                m = epurer(m, diag * epure, n * facteur * 0.6)
             if facteur < 1:
-                m.alleger(max(12, m.triangles() * facteur))
-            me = bpy.data.meshes.new(piece)
-            me.from_pydata(m.V.tolist(), [], m.F)
-            me.validate()
-            bm = bmesh.new()
-            bm.from_mesh(me)
-            bmesh.ops.triangulate(bm, faces=bm.faces)
-            bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges)
-            bmesh.ops.triangulate(bm, faces=bm.faces)
-            bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-            bm.to_mesh(me)
-            bm.free()
-            me.validate()
-            n = len(me.polygons)
+                m.alleger(max(12, n * facteur))
+            G[piece] = trianguler(m)
+        etancher(G, self.info.get("niveau_sol", 0.0), diag, strict=facteur < 1)
+        r = {}
+        for piece, (V, T) in G.items():
+            n = len(T)
             assert n <= PIECE_MAX, f"{self.nom}/{piece} : {n} triangles"
+            me = bpy.data.meshes.new(piece)
+            me.from_pydata(V.tolist(), [], T.tolist())
             me.shade_smooth()
             me.set_sharp_from_angle(angle=math.radians(self.angle))
             mat = bpy.data.materials.get(piece) or bpy.data.materials.new(piece)
@@ -508,22 +659,24 @@ def ecrire_glb(chemin):
                               export_texcoords=False, export_animations=False, export_image_format="NONE")
 
 
-def exporter(M, biomes, notes="", lod=0.3, usage="", **extra):
-    """Écrit <nom>.glb, <nom>_LOD1.glb et rend la fiche du manifeste."""
+def exporter(M, biomes, notes="", lod=0.3, usage="", lod2=0.05, **extra):
+    """Écrit <nom>.glb, <nom>_LOD1.glb, <nom>_LOD2.glb et rend la fiche du manifeste."""
     os.makedirs(SORTIE, exist_ok=True)
     f = dict(nom=M.nom, fichier=f"{M.nom}.glb", lod_fichier=None)
-    for suf, k in (("", 1.0), ("_LOD1", lod)):
+    for suf, k in (("", 1.0), ("_LOD1", lod), ("_LOD2", lod2)):
         if not k:
             continue
         vider()
-        _, tri = M.objets(k)
+        _, tri = M.objets(k, 0.05 if suf == "_LOD2" else 0.0)
         ecrire_glb(os.path.join(SORTIE, f"{M.nom}{suf}.glb"))
         tri["total"] = sum(tri.values())
         f["triangles" + suf.lower()] = tri
         if suf:
-            f["lod_fichier"] = f"{M.nom}_LOD1.glb"
+            f["lod_fichier" if suf == "_LOD1" else "lod2_fichier"] = f"{M.nom}{suf}.glb"
     a, b = M.bornes()
     f["taille"] = [round(float(v), 1) for v in b - a]
+    f["facade"] = "-Y (Roblox : +Z)"
+    f["emprise"] = [round(float(b[0] - a[0]), 1), round(float(b[1] - a[1]), 1)]
     f["bornes"] = [[round(float(v), 2) for v in a], [round(float(v), 2) for v in b]]
     f["pieces"] = {p: dict(couleur=list(M.mats[p][0]), matiere=(textures.TEXTURES[M.mats[p][2]][0] if M.mats[p][2] else M.mats[p][1]),
                            variante=f"RF_{M.mats[p][2]}" if M.mats[p][2] else None) for p in f["triangles"] if p != "total"}
@@ -534,8 +687,8 @@ def exporter(M, biomes, notes="", lod=0.3, usage="", **extra):
         f["points"] = {k: [round(float(x), 2) for x in v] for k, v in M.points.items()}
     f.update(M.info)
     f.update(extra)
-    ko = [os.path.getsize(os.path.join(SORTIE, f["fichier"])) // 1024, os.path.getsize(os.path.join(SORTIE, f["lod_fichier"])) // 1024 if f["lod_fichier"] else 0]
-    print(f"EXPORT {M.nom:30s} {tri_txt(f['triangles'])} | LOD1 {f.get('triangles_lod1', {}).get('total', '-')} | {f['taille']} | {ko} Ko", flush=True)
+    ko = [os.path.getsize(os.path.join(SORTIE, f[k])) // 1024 for k in ("fichier", "lod_fichier", "lod2_fichier") if f.get(k)]
+    print(f"EXPORT {M.nom:30s} {tri_txt(f['triangles'])} | LOD {f.get('triangles_lod1', {}).get('total', '-')} / {f.get('triangles_lod2', {}).get('total', '-')} | {f['taille']} | {ko} Ko", flush=True)
     ecrire_fiche(f)
     return f
 
@@ -614,6 +767,13 @@ def matiere(cle, rgb, matiere_, texture, brume=True):
         b.inputs["Metallic"].default_value = 0.55
         if not texture:
             b.inputs["Roughness"].default_value = 0.5
+    if matiere_ != "Glass":  # comme Roblox : l'envers des faces ne se dessine pas
+        geo, tr, mi = n.new("ShaderNodeNewGeometry"), n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeMixShader")
+        li.new(geo.outputs["Backfacing"], mi.inputs[0])
+        li.new(b.outputs["BSDF"], mi.inputs[1])
+        li.new(tr.outputs["BSDF"], mi.inputs[2])
+        li.new(mi.outputs["Shader"], n["Material Output"].inputs["Surface"])
+        b = mi
     if BRUME and brume:
         c, d0, d1, k = BRUME
         cam, mr, em, mx = n.new("ShaderNodeCameraData"), n.new("ShaderNodeMapRange"), n.new("ShaderNodeEmission"), n.new("ShaderNodeMixShader")
@@ -621,7 +781,7 @@ def matiere(cle, rgb, matiere_, texture, brume=True):
         em.inputs["Color"].default_value = (*c, 1)
         li.new(cam.outputs["View Distance"], mr.inputs["Value"])
         li.new(mr.outputs["Result"], mx.inputs["Fac"])
-        li.new(b.outputs["BSDF"], mx.inputs[1])
+        li.new(b.outputs[0], mx.inputs[1])
         li.new(em.outputs["Emission"], mx.inputs[2])
         li.new(mx.outputs["Shader"], n["Material Output"].inputs["Surface"])
     return mat
@@ -637,7 +797,7 @@ def importer(nom, lod=False, dossier=None):
         return _CACHE[k]
     fiche = {x["nom"]: x for x in json.load(open(os.path.join(SORTIE, "manifeste.json"), encoding="utf-8"))["modeles"]}[nom]
     avant = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(SORTIE, nom + ("_LOD1" if lod else "") + ".glb"))
+    bpy.ops.import_scene.gltf(filepath=os.path.join(SORTIE, nom + ("" if not lod else "_LOD2" if lod == 2 else "_LOD1") + ".glb"))
     r = []
     bpy.context.view_layer.update()
     for o in [o for o in bpy.data.objects if o not in avant]:

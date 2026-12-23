@@ -8,6 +8,8 @@
 -- vers l'intérieur. Les éléments « roblox » (saut, joystick) sont les emplacements que le moteur réserve
 -- à ses propres commandes : estimations à vérifier sur appareil, comme TouchLayout.JUMP_RESERVE.
 
+local TouchLayout = require("./TouchLayout")
+
 local HudLayout = {}
 
 export type Rect = { x0: number, y0: number, x1: number, y1: number }
@@ -99,15 +101,17 @@ HudLayout.screens = {
 	},
 } :: { Screen }
 
--- Colonne de gauche : bouton de menu, puis minimap et son intitulé à sa droite.
+-- Colonne de gauche : la marque (bouton du menu en rond, placée par TouchLayout.mark), puis la minimap et son
+-- intitulé à sa droite.
 local MARGIN = 8
-local MENU_SIZE = 44
+local MENU_SIZE = TouchLayout.MARK_SIZE
 local MENU_X = 12
+local MENU_Y = 12
 local MINIMAP_SIZE = 115
 local ZONE_LABEL_HEIGHT = 16
 -- Le guide de quête occupe la bande du haut, entre la minimap et les compétences de combat.
 local GUIDE_X = MENU_X + MENU_SIZE + MARGIN + MINIMAP_SIZE + MARGIN
-local GUIDE_WIDTH = 212
+local GUIDE_WIDTH = 200
 local GUIDE_MAX_HEIGHT = 120
 -- Roblox : saut (70 px sur petit écran, 20 px du bas) et joystick (estimations).
 local JUMP_SIZE = 69 -- diamètre mesuré sur le téléphone réel
@@ -164,7 +168,7 @@ HudLayout.SKILL_GAP = 8
 HudLayout.ARMOR_SIDE = 48
 
 local list: { Element } = {
-	el("menu", "permanent", "core", 0, 0, MENU_X, MARGIN, MENU_SIZE, MENU_SIZE, true),
+	el("menu", "permanent", "core", 0, 0, MENU_X, MENU_Y, MENU_SIZE, MENU_SIZE, true),
 	el(
 		"minimap",
 		"permanent",
@@ -327,16 +331,17 @@ function HudLayout.placement(element: Element): (number, number, number, number,
 	return element.anchorX, element.anchorY, element.anchorX, offsetX, element.anchorY, offsetY
 end
 
--- Styles des boutons tactiles : états prêt, pressé, en recharge, indisponible. Couleurs en RVB 0-255.
+-- Styles des boutons tactiles : états prêt, pressé, en recharge, indisponible. Couleurs en RVB 0-255, celles de la
+-- nuit de ui/Palette (papier, bois, encre) : ce module reste pur et ne lit pas le dossier client.
 HudLayout.style = {
-	face = { 18, 18, 22 },
+	face = { 28, 23, 19 },
 	-- Plus opaque qu'avant (0,45) : lisible sur un ciel clair et sur l'herbe.
 	faceTransparency = 0.25,
 	-- Enfoncé : le fond se réchauffe et se renforce, le contour passe à l'or.
-	pressedFace = { 74, 52, 30 },
+	pressedFace = { 72, 56, 42 },
 	pressedTransparency = 0.05,
 	pressedScale = 0.92,
-	caption = { 245, 240, 225 },
+	caption = { 251, 247, 238 },
 	-- Voile de recharge (noir) et sa transparence.
 	shade = { 0, 0, 0 },
 	shadeTransparency = 0.35,

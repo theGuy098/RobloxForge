@@ -38,6 +38,18 @@ Chaque module de logique a son `tests/<Nom>.spec.lua` (modèle : `tests/DeathFlo
 - **Regarde chaque rendu** (outil Read sur l'image) et corrige au moins deux fois. Compare aux meilleurs modèles existants du dépôt. Un modèle que tu n'as pas vu n'est pas fini.
 - Rendus : Eevee ou Cycles à peu d'échantillons, 1 280 × 720 au plus.
 
+## 4 bis. Règles mesurées dans Roblox Studio (23 décembre 2026, prioritaires)
+La répartition du travail est dans `docs/chantiers/REPARTITION_DU_TRAVAIL.md` : ici on fabrique la 3D, plus de nouveau code.
+- **Roblox ne dessine pas l'envers des faces** : un trou invisible dans Blender se voit en jeu. Normales vers l'extérieur sur chaque volume (`recalc_face_normals` par îlot), volumes fermés, et tout ce qui est mince (tissu, ruban, feuille de toit, cloche, pétale) a une vraie épaisseur ou ses deux faces.
+- **Contrôle obligatoire, zéro erreur avant de livrer** : `sh tools/blender/file4.sh tools/blender/controle_studio.py -- <domaine> [prefixe]`. Il dit où est chaque trou, vérifie aussi pièces, triangles, poids et matériaux.
+- Chaque matériau désigné existe dans le fichier. 10 000 triangles au plus par pièce, 20 Mo et 2 000 studs au plus.
+- **6 pièces au plus pour une maison**, 8 pour un bâtiment unique ou un petit décor : fusionne par matière.
+- Façade vers -Y dans Blender (à écrire dans le manifeste). Couleur par pièce dans le manifeste. Néons un peu plus sombres que voulu.
+- **Trois distances** pour ce qui se répète ou se voit de loin : complet, `_LOD1` (environ 30 %), `_LOD2` (environ 5 %).
+- Manifeste : porte, collisions simples, points (PNJ, feu, lumière, enseigne), emprise au sol.
+- **Secret d'auteur** : aucun nom de fichier, de pièce ou de matière ne révèle l'histoire (PD §3) : jamais Séverin, Ysaline ni Sorel ; dire `ferme_brulee`, `voiture_blanche`.
+- Niveau de référence : le Colosse, la Porte de Braise, Vigile-sur-Neige, l'Arbre aux Rubans.
+
 ## 5. Livrer
 Écris `docs/chantiers/<ton_chantier>.md` (80 lignes au plus) : ce qui existe, l'API en quelques lignes, **le branchement exact à faire par la session principale** (lignes de code), ce qui n'est pas vérifié, ce qui reste. Ne présente jamais comme vérifié ce qui ne l'est pas : rien ici ne tourne dans Roblox Studio.
 

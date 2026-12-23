@@ -1,0 +1,488 @@
+{
+ "acacia_parasol_a": {
+  "pieces": 3,
+  "triangles": 17450,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "acacia_parasol_a_LOD1": {
+  "pieces": 3,
+  "triangles": 4206,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "acacia_parasol_a_LOD2": {
+  "pieces": 3,
+  "triangles": 1107,
+  "envers": 0.0119,
+  "erreurs": []
+ },
+ "acacia_parasol_b": {
+  "pieces": 3,
+  "triangles": 18720,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "acacia_parasol_b_LOD1": {
+  "pieces": 3,
+  "triangles": 4350,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "acacia_parasol_b_LOD2": {
+  "pieces": 3,
+  "triangles": 1186,
+  "envers": 0.015,
+  "erreurs": [
+   "envers visible 1.5% vers x=4 y=6 z=31"
+  ]
+ },
+ "acacia_parasol_c": {
+  "pieces": 3,
+  "triangles": 15930,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "acacia_parasol_c_LOD1": {
+  "pieces": 3,
+  "triangles": 3884,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "acacia_parasol_c_LOD2": {
+  "pieces": 3,
+  "triangles": 940,
+  "envers": 0.0132,
+  "erreurs": [
+   "envers visible 1.3% vers x=15 y=4 z=21"
+  ]
+ },
+ "acacia_parasol_d": {
+  "pieces": 3,
+  "triangles": 17224,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "acacia_parasol_d_LOD1": {
+  "pieces": 3,
+  "triangles": 4076,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "acacia_parasol_d_LOD2": {
+  "pieces": 3,
+  "triangles": 1116,
+  "envers": 0.0164,
+  "erreurs": [
+   "envers visible 1.6% vers x=3 y=1 z=16"
+  ]
+ },
+ "arbre_aux_rubans": {
+  "pieces": 4,
+  "triangles": 25526,
+  "envers": 0.0631,
+  "erreurs": [
+   "envers visible 6.3% vers x=-13 y=19 z=7"
+  ]
+ },
+ "arbre_aux_rubans_LOD1": {
+  "pieces": 4,
+  "triangles": 5310,
+  "envers": 0.0035,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_LOD2": {
+  "pieces": 4,
+  "triangles": 1540,
+  "envers": 0.0127,
+  "erreurs": [
+   "envers visible 1.3% vers x=-37 y=-3 z=162"
+  ]
+ },
+ "arbre_aux_rubans_couronne": {
+  "pieces": 3,
+  "triangles": 21608,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_couronne_LOD1": {
+  "pieces": 3,
+  "triangles": 7132,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_couronne_LOD2": {
+  "pieces": 3,
+  "triangles": 1866,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_offrandes": {
+  "pieces": 6,
+  "triangles": 20108,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_offrandes_LOD1": {
+  "pieces": 6,
+  "triangles": 10148,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_offrandes_LOD2": {
+  "pieces": 6,
+  "triangles": 1374,
+  "envers": 0.0059,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_rubans": {
+  "pieces": 5,
+  "triangles": 22358,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_rubans_LOD1": {
+  "pieces": 5,
+  "triangles": 3116,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_rubans_LOD2": {
+  "pieces": 5,
+  "triangles": 2152,
+  "envers": 0.0193,
+  "erreurs": [
+   "envers visible 1.9% vers x=3 y=-1 z=44"
+  ]
+ },
+ "ceiba_mere": {
+  "pieces": 4,
+  "triangles": 26471,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "ceiba_mere_LOD1": {
+  "pieces": 4,
+  "triangles": 8667,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "ceiba_mere_LOD2": {
+  "pieces": 4,
+  "triangles": 1751,
+  "envers": 0.028,
+  "erreurs": [
+   "envers visible 2.8% vers x=-17 y=24 z=313"
+  ]
+ },
+ "ceiba_mere_couronne": {
+  "pieces": 4,
+  "triangles": 26114,
+  "envers": 0.0079,
+  "erreurs": [
+   "envers visible 0.8% vers x=-2 y=1 z=285"
+  ]
+ },
+ "ceiba_mere_couronne_LOD1": {
+  "pieces": 4,
+  "triangles": 8792,
+  "envers": 0.0072,
+  "erreurs": []
+ },
+ "ceiba_mere_couronne_LOD2": {
+  "pieces": 4,
+  "triangles": 2258,
+  "envers": 0.0064,
+  "erreurs": []
+ },
+ "ceiba_mere_vie": {
+  "pieces": 5,
+  "triangles": 37641,
+  "envers": 0.0452,
+  "erreurs": [
+   "envers visible 4.5% vers x=-0 y=2 z=186"
+  ]
+ },
+ "ceiba_mere_vie_LOD1": {
+  "pieces": 5,
+  "triangles": 8366,
+  "envers": 0.0893,
+  "erreurs": [
+   "envers visible 8.9% vers x=3 y=6 z=193"
+  ]
+ },
+ "ceiba_mere_vie_LOD2": {
+  "pieces": 5,
+  "triangles": 2004,
+  "envers": 0.0181,
+  "erreurs": [
+   "envers visible 1.8% vers x=14 y=-20 z=251"
+  ]
+ },
+ "dattier_fleurs_a": {
+  "pieces": 4,
+  "triangles": 18310,
+  "envers": 0.013,
+  "erreurs": [
+   "envers visible 1.3% vers x=-0 y=4 z=2"
+  ]
+ },
+ "dattier_fleurs_a_LOD1": {
+  "pieces": 4,
+  "triangles": 5318,
+  "envers": 0.0163,
+  "erreurs": [
+   "envers visible 1.6% vers x=1 y=-1 z=1"
+  ]
+ },
+ "dattier_fleurs_a_LOD2": {
+  "pieces": 4,
+  "triangles": 1332,
+  "envers": 0.1812,
+  "erreurs": [
+   "envers visible 18.1% vers x=2 y=2 z=30"
+  ]
+ },
+ "dattier_fleurs_b": {
+  "pieces": 4,
+  "triangles": 18814,
+  "envers": 0.0122,
+  "erreurs": [
+   "envers visible 1.2% vers x=-1 y=-2 z=1"
+  ]
+ },
+ "dattier_fleurs_b_LOD1": {
+  "pieces": 4,
+  "triangles": 6048,
+  "envers": 0.0138,
+  "erreurs": [
+   "envers visible 1.4% vers x=0 y=-2 z=1"
+  ]
+ },
+ "dattier_fleurs_b_LOD2": {
+  "pieces": 4,
+  "triangles": 1208,
+  "envers": 0.1482,
+  "erreurs": [
+   "envers visible 14.8% vers x=-2 y=1 z=23"
+  ]
+ },
+ "epineux_a": {
+  "pieces": 3,
+  "triangles": 9792,
+  "envers": 0.0035,
+  "erreurs": []
+ },
+ "epineux_a_LOD1": {
+  "pieces": 3,
+  "triangles": 1728,
+  "envers": 0.0035,
+  "erreurs": []
+ },
+ "epineux_b": {
+  "pieces": 3,
+  "triangles": 11968,
+  "envers": 0.0121,
+  "erreurs": [
+   "envers visible 1.2% vers x=2 y=-1 z=1"
+  ]
+ },
+ "epineux_b_LOD1": {
+  "pieces": 3,
+  "triangles": 2112,
+  "envers": 0.0082,
+  "erreurs": []
+ },
+ "epineux_c": {
+  "pieces": 4,
+  "triangles": 7888,
+  "envers": 0.0047,
+  "erreurs": [
+   "envers visible 0.5% vers x=1 y=-0 z=5"
+  ]
+ },
+ "epineux_c_LOD1": {
+  "pieces": 4,
+  "triangles": 1592,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "herbes_steppe_a": {
+  "pieces": 2,
+  "triangles": 3240,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbes_steppe_a_LOD1": {
+  "pieces": 2,
+  "triangles": 600,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbes_steppe_b": {
+  "pieces": 2,
+  "triangles": 3420,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbes_steppe_b_LOD1": {
+  "pieces": 2,
+  "triangles": 630,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbes_steppe_c": {
+  "pieces": 3,
+  "triangles": 6080,
+  "envers": 0.0097,
+  "erreurs": [
+   "envers visible 1.0% vers x=1 y=0 z=4"
+  ]
+ },
+ "herbes_steppe_c_LOD1": {
+  "pieces": 3,
+  "triangles": 1080,
+  "envers": 0.0111,
+  "erreurs": []
+ },
+ "palmier_bouquet": {
+  "pieces": 4,
+  "triangles": 10776,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "palmier_bouquet_LOD1": {
+  "pieces": 4,
+  "triangles": 3852,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "palmier_bouquet_LOD2": {
+  "pieces": 4,
+  "triangles": 753,
+  "envers": 0.1888,
+  "erreurs": [
+   "envers visible 18.9% vers x=-2 y=3 z=24"
+  ]
+ },
+ "palmier_droit": {
+  "pieces": 4,
+  "triangles": 6310,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "palmier_droit_LOD1": {
+  "pieces": 4,
+  "triangles": 2166,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "palmier_droit_LOD2": {
+  "pieces": 4,
+  "triangles": 503,
+  "envers": 0.2361,
+  "erreurs": [
+   "envers visible 23.6% vers x=3 y=1 z=35"
+  ]
+ },
+ "palmier_jeune": {
+  "pieces": 3,
+  "triangles": 4010,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "palmier_jeune_LOD1": {
+  "pieces": 3,
+  "triangles": 1590,
+  "envers": 0.0017,
+  "erreurs": []
+ },
+ "palmier_jeune_LOD2": {
+  "pieces": 3,
+  "triangles": 285,
+  "envers": 0.2634,
+  "erreurs": [
+   "envers visible 26.3% vers x=1 y=-0 z=7"
+  ]
+ },
+ "palmier_mort": {
+  "pieces": 2,
+  "triangles": 2394,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "palmier_mort_LOD1": {
+  "pieces": 2,
+  "triangles": 946,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "palmier_mort_LOD2": {
+  "pieces": 2,
+  "triangles": 230,
+  "envers": 0.0962,
+  "erreurs": [
+   "envers visible 9.6% vers x=7 y=-2 z=22"
+  ]
+ },
+ "palmier_penche": {
+  "pieces": 4,
+  "triangles": 5476,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "palmier_penche_LOD1": {
+  "pieces": 4,
+  "triangles": 1908,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "palmier_penche_LOD2": {
+  "pieces": 4,
+  "triangles": 438,
+  "envers": 0.2249,
+  "erreurs": [
+   "envers visible 22.5% vers x=16 y=3 z=28"
+  ]
+ },
+ "tapis_oasis_a": {
+  "pieces": 4,
+  "triangles": 6850,
+  "envers": 0.0162,
+  "erreurs": [
+   "envers visible 1.6% vers x=1 y=2 z=1"
+  ]
+ },
+ "tapis_oasis_a_LOD1": {
+  "pieces": 4,
+  "triangles": 1814,
+  "envers": 0.0093,
+  "erreurs": []
+ },
+ "tapis_oasis_b": {
+  "pieces": 5,
+  "triangles": 9205,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "tapis_oasis_b_LOD1": {
+  "pieces": 5,
+  "triangles": 2697,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "tapis_oasis_c": {
+  "pieces": 4,
+  "triangles": 4670,
+  "envers": 0.0072,
+  "erreurs": [
+   "envers visible 0.7% vers x=0 y=0 z=2"
+  ]
+ },
+ "tapis_oasis_c_LOD1": {
+  "pieces": 4,
+  "triangles": 1426,
+  "envers": 0.0043,
+  "erreurs": []
+ }
+}

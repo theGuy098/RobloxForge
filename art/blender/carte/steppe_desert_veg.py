@@ -122,7 +122,7 @@ def regime(m, o, az, n, L, fleurs=False):
         for k in range(6 if m.lod == 0 else 2):
             p = fin.lerp(bout, 0.4 + k * 0.11) + V(rng.uniform(-.25, .25), rng.uniform(-.25, .25), 0)
             if fleurs:
-                for j in range(3):
+                for j in range(2):
                     A.feuille(p, polaire(a + j * 2.1, 1, 0.5), UP, 0.8, 0.24, 0.2)
             else:
                 s = 0.3 if m.lod == 0 else 0.65
@@ -529,7 +529,7 @@ def apercus():
 def main():
     for nom, f, biomes, notes in MODELES:
         if C.choisi(nom):
-            C.livrer(f, nom, biomes, notes)
+            C.livrer(f, nom, biomes, notes, loin=nom.startswith(("palmier", "dattier", "acacia")))
     if not C.flag("--no-render"):
         apercus()
 

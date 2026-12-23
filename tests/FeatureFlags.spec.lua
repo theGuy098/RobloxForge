@@ -38,6 +38,9 @@ local RISKY_FLAGS = {
 	"chantiers",
 	"cityAttacks",
 	"rifts",
+	"story",
+	"interfaceGestures",
+	"emotes",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -87,6 +90,9 @@ local EXPECTED_FLAGS = {
 	"chantiers",
 	"cityAttacks",
 	"rifts",
+	"story",
+	"interfaceGestures",
+	"emotes",
 	"guide",
 }
 

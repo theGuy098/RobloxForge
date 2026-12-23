@@ -294,12 +294,12 @@
    "unique": true,
    "triangles": {
     "Accent": 7058,
-    "Glow": 540,
-    "Roof": 3960,
-    "Stone": 6774,
+    "Glow": 624,
+    "Roof": 4172,
+    "Stone": 6839,
     "Trim": 9700,
-    "Wall": 4150,
-    "total": 32182
+    "Wall": 4157,
+    "total": 32550
    },
    "taille": [
     251.5,
@@ -512,23 +512,23 @@
    "lointain": "utiliser LOD2 au-delà de 1 500 studs ; garder la braise en Neon même de très loin",
    "lod_fichier": "porte_braise_fermee_LOD1.glb",
    "triangles_lod1": {
-    "Accent": 1085,
-    "Glow": 312,
-    "Roof": 1797,
-    "Stone": 1994,
-    "Trim": 3442,
-    "Wall": 1015,
-    "total": 9645
+    "Accent": 762,
+    "Glow": 370,
+    "Roof": 2128,
+    "Stone": 2150,
+    "Trim": 3652,
+    "Wall": 1040,
+    "total": 10102
    },
    "lod2_fichier": "porte_braise_fermee_LOD2.glb",
    "triangles_lod2": {
-    "Accent": 129,
-    "Glow": 64,
-    "Roof": 370,
-    "Stone": 243,
-    "Trim": 565,
-    "Wall": 139,
-    "total": 1510
+    "Accent": 35,
+    "Glow": 28,
+    "Roof": 236,
+    "Stone": 573,
+    "Trim": 446,
+    "Wall": 342,
+    "total": 1660
    }
   },
   {
@@ -540,12 +540,12 @@
    "unique": true,
    "triangles": {
     "Accent": 7058,
-    "Glow": 2512,
-    "Roof": 2875,
-    "Stone": 6729,
+    "Glow": 3117,
+    "Roof": 3079,
+    "Stone": 6814,
     "Trim": 9700,
-    "Wall": 4198,
-    "total": 33072
+    "Wall": 4202,
+    "total": 33970
    },
    "taille": [
     251.3,
@@ -768,23 +768,23 @@
    "lointain": "utiliser LOD2 au-delà de 1 500 studs ; garder la braise en Neon même de très loin",
    "lod_fichier": "porte_braise_ouverte_LOD1.glb",
    "triangles_lod1": {
-    "Accent": 1099,
-    "Glow": 946,
-    "Roof": 1331,
-    "Stone": 1991,
-    "Trim": 3488,
-    "Wall": 1060,
-    "total": 9915
+    "Accent": 1020,
+    "Glow": 1147,
+    "Roof": 1523,
+    "Stone": 2156,
+    "Trim": 3686,
+    "Wall": 1120,
+    "total": 10652
    },
    "lod2_fichier": "porte_braise_ouverte_LOD2.glb",
    "triangles_lod2": {
-    "Accent": 133,
-    "Glow": 165,
-    "Roof": 356,
-    "Stone": 223,
-    "Trim": 576,
-    "Wall": 167,
-    "total": 1620
+    "Accent": 35,
+    "Glow": 130,
+    "Roof": 442,
+    "Stone": 468,
+    "Trim": 384,
+    "Wall": 283,
+    "total": 1742
    }
   },
   {
@@ -796,12 +796,12 @@
    "unique": true,
    "triangles": {
     "Accent": 1912,
-    "Glow": 372,
-    "Roof": 2232,
-    "Stone": 6776,
+    "Glow": 453,
+    "Roof": 2447,
+    "Stone": 6844,
     "Trim": 6004,
-    "Wall": 4088,
-    "total": 21384
+    "Wall": 4098,
+    "total": 21758
    },
    "taille": [
     250.5,
@@ -1023,12 +1023,12 @@
    "lod_fichier": "porte_braise_cadre_LOD1.glb",
    "triangles_lod1": {
     "Accent": 236,
-    "Glow": 168,
-    "Roof": 676,
-    "Stone": 1904,
+    "Glow": 248,
+    "Roof": 889,
+    "Stone": 1960,
     "Trim": 2108,
     "Wall": 1280,
-    "total": 6372
+    "total": 6721
    }
   },
   {
@@ -1040,10 +1040,10 @@
    "unique": false,
    "triangles": {
     "Accent": 2602,
-    "Glow": 84,
+    "Glow": 116,
     "Roof": 864,
     "Trim": 1848,
-    "total": 5398
+    "total": 5430
    },
    "taille": [
     37.7,
@@ -1098,11 +1098,11 @@
    "categorie": "porte animée",
    "unique": false,
    "triangles": {
-    "Accent": 2544,
-    "Glow": 84,
+    "Accent": 2545,
+    "Glow": 108,
     "Roof": 864,
     "Trim": 1848,
-    "total": 5340
+    "total": 5365
    },
    "taille": [
     37.5,
@@ -1157,9 +1157,9 @@
    "categorie": "module de muraille",
    "unique": false,
    "triangles": {
-    "Stone": 4952,
-    "Wall": 2452,
-    "total": 7404
+    "Stone": 4971,
+    "Wall": 2460,
+    "total": 7431
    },
    "taille": [
     170.7,
@@ -1216,9 +1216,9 @@
    },
    "lod2_fichier": "muraille_cendre_a_LOD2.glb",
    "triangles_lod2": {
-    "Stone": 234,
-    "Wall": 129,
-    "total": 363
+    "Stone": 261,
+    "Wall": 110,
+    "total": 371
    }
   },
   {
@@ -1229,22 +1229,22 @@
    "categorie": "module de muraille",
    "unique": false,
    "triangles": {
-    "Glow": 594,
-    "Roof": 952,
-    "Stone": 5224,
-    "Wall": 2112,
-    "total": 8882
+    "Glow": 682,
+    "Roof": 1003,
+    "Stone": 5244,
+    "Wall": 2123,
+    "total": 9052
    },
    "taille": [
     171.3,
     94.4,
-    142.4
+    142.5
    ],
    "emprise": {
     "min": [
      -85.8,
      -61.7,
-     0.0
+     -0.0
     ],
     "max": [
      85.5,
@@ -1305,19 +1305,18 @@
    "raccord": "module de 160 studs le long de X ; poser le suivant à x + 160 ; la porte (240 de large) se raccorde à x = ±200",
    "lod_fichier": "muraille_cendre_b_LOD1.glb",
    "triangles_lod1": {
-    "Glow": 180,
-    "Roof": 238,
+    "Glow": 229,
+    "Roof": 276,
     "Stone": 1334,
     "Wall": 493,
-    "total": 2245
+    "total": 2332
    },
    "lod2_fichier": "muraille_cendre_b_LOD2.glb",
    "triangles_lod2": {
-    "Glow": 26,
-    "Roof": 109,
-    "Stone": 205,
-    "Wall": 97,
-    "total": 437
+    "Roof": 278,
+    "Stone": 219,
+    "Wall": 81,
+    "total": 578
    }
   },
   {
@@ -1328,12 +1327,12 @@
    "categorie": "module de muraille",
    "unique": false,
    "triangles": {
-    "Glow": 534,
+    "Glow": 729,
     "Roof": 3416,
-    "Stone": 4940,
+    "Stone": 4969,
     "Trim": 2082,
-    "Wall": 2494,
-    "total": 13466
+    "Wall": 2503,
+    "total": 13699
    },
    "taille": [
     170.9,
@@ -1419,21 +1418,7335 @@
    "raccord": "module de 160 studs le long de X ; poser le suivant à x + 160 ; la porte (240 de large) se raccorde à x = ±200",
    "lod_fichier": "muraille_cendre_c_LOD1.glb",
    "triangles_lod1": {
-    "Glow": 144,
-    "Roof": 920,
+    "Glow": 230,
+    "Roof": 923,
     "Stone": 1318,
     "Trim": 606,
     "Wall": 553,
-    "total": 3541
+    "total": 3630
    },
    "lod2_fichier": "muraille_cendre_c_LOD2.glb",
    "triangles_lod2": {
-    "Glow": 25,
-    "Roof": 23,
-    "Stone": 363,
-    "Trim": 102,
-    "Wall": 154,
-    "total": 667
+    "Roof": 48,
+    "Stone": 472,
+    "Wall": 174,
+    "total": 694
+   }
+  },
+  {
+   "nom": "brasillon_maison_forgeron",
+   "fichier": "brasillon_maison_forgeron.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Accent": 593,
+    "Glow": 207,
+    "Roof": 4009,
+    "Stone": 3689,
+    "Trim": 7488,
+    "Wood": 3865,
+    "total": 19851
+   },
+   "taille": [
+    49.2,
+    38.0,
+    58.1
+   ],
+   "emprise": {
+    "min": [
+     -23.4,
+     -20.2,
+     0.0
+    ],
+    "max": [
+     25.9,
+     17.8,
+     58.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Maison d'artisan : foyer ouvert sur la rue derrière des rideaux de cuir, logis de bois en surplomb, balcon au linge rouge.",
+   "collisions": [
+    [
+     -17.0,
+     0.0,
+     7.5,
+     2.2,
+     26,
+     15.0,
+     0.0,
+     0.0
+    ],
+    [
+     17.0,
+     0.0,
+     7.5,
+     2.2,
+     26,
+     15.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     13.0,
+     7.5,
+     34,
+     2.2,
+     15.0,
+     0.0,
+     0.0
+    ],
+    [
+     -8.5,
+     -13.0,
+     12.0,
+     5.6,
+     2.2,
+     6.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -13.0,
+     12.15,
+     11,
+     2.2,
+     5.7,
+     0.0,
+     0.0
+    ],
+    [
+     -14.15,
+     -13.0,
+     7.5,
+     5.7,
+     2.2,
+     15.0,
+     0.0,
+     0.0
+    ],
+    [
+     -2.1,
+     -13.0,
+     7.5,
+     7.2,
+     2.2,
+     15.0,
+     0.0,
+     0.0
+    ],
+    [
+     14.75,
+     -13.0,
+     7.5,
+     4.5,
+     2.2,
+     15.0,
+     0.0,
+     0.0
+    ],
+    [
+     -18.2,
+     -0.8,
+     21.5,
+     2.2,
+     28.8,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     18.2,
+     -0.8,
+     21.5,
+     2.2,
+     28.8,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     13.6,
+     21.5,
+     36.4,
+     2.2,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -15.2,
+     21.5,
+     36.4,
+     2.2,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     9.5,
+     -18.5,
+     1.7,
+     3.4,
+     3,
+     3.4,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     32,
+     24,
+     1.1,
+     0.0,
+     0.0
+    ],
+    [
+     11.0,
+     8.2,
+     2.1,
+     8,
+     6,
+     3.2,
+     0.0,
+     0.0
+    ],
+    [
+     -2.67,
+     9.6,
+     7.65,
+     4.2,
+     22.64,
+     1.0,
+     270.0,
+     41.33
+    ],
+    [
+     0.0,
+     -3.15,
+     15.0,
+     32,
+     20.9,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     -13.5,
+     9.65,
+     15.0,
+     5,
+     4.7,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     10.0,
+     9.65,
+     15.0,
+     12,
+     4.7,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     -3.5,
+     7.1,
+     17.3,
+     15,
+     0.4,
+     3.6,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      11.0,
+      9.0,
+      55.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -4.2,
+      -15.2,
+      9.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "enseigne",
+     "pos": [
+      -13.6,
+      -17.0,
+      9.0
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      9.5,
+      -21.0,
+      0.0
+     ],
+     "rz": 180.0,
+     "role": "forgeron"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      11.0,
+      8.2,
+      5.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      6.0,
+      4.6,
+      0.55
+     ],
+     "rz": 0.0,
+     "role": "forgeron"
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      -13.2,
+      3.0,
+      2.3
+     ],
+     "rz": 270.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -9.6,
+      3.0,
+      11.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      6.0,
+      -3.0,
+      11.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      -2.0,
+      24.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      -6,
+      -2,
+      15.5
+     ],
+     "rz": 0,
+     "role": "famille"
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      -8.5,
+      -13.0,
+      0.5
+     ],
+     "largeur": 5.6,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "interieur": {
+    "fichier": "brasillon_maison_forgeron_interieur.glb",
+    "triangles": {
+     "Accent": 1777,
+     "Glow": 797,
+     "Stone": 428,
+     "Trim": 4751,
+     "Wall": 1636,
+     "Wood": 3796,
+     "total": 13185
+    }
+   },
+   "lod_fichier": "brasillon_maison_forgeron_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 173,
+    "Glow": 191,
+    "Roof": 1072,
+    "Stone": 764,
+    "Trim": 1454,
+    "Wood": 1288,
+    "total": 4942
+   },
+   "lod2_fichier": "brasillon_maison_forgeron_LOD2.glb",
+   "triangles_lod2": {
+    "Accent": 16,
+    "Glow": 70,
+    "Roof": 146,
+    "Stone": 260,
+    "Trim": 260,
+    "Wood": 307,
+    "total": 1059
+   }
+  },
+  {
+   "nom": "brasillon_maison_haute",
+   "fichier": "brasillon_maison_haute.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Accent": 364,
+    "Glow": 362,
+    "Roof": 3826,
+    "Stone": 5296,
+    "Trim": 6572,
+    "Wood": 1964,
+    "total": 18384
+   },
+   "taille": [
+    34.5,
+    32.5,
+    76.5
+   ],
+   "emprise": {
+    "min": [
+     -16.2,
+     -16.2,
+     0.0
+    ],
+    "max": [
+     18.3,
+     16.2,
+     76.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Tour d'habitation de quatre niveaux, étroite, enroulée d'un gros conduit de cuivre ; toit en casque pointu.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     21.0,
+     22,
+     22,
+     42,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      15.8,
+      9.8,
+      72.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      4.4,
+      -11.6,
+      10.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      0.0,
+      -10.0,
+      0.5
+     ],
+     "largeur": 5,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "brasillon_maison_haute_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 102,
+    "Glow": 288,
+    "Roof": 1227,
+    "Stone": 1554,
+    "Trim": 1316,
+    "Wood": 558,
+    "total": 5045
+   },
+   "lod2_fichier": "brasillon_maison_haute_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 108,
+    "Roof": 60,
+    "Stone": 617,
+    "Trim": 156,
+    "Wood": 48,
+    "total": 989
+   }
+  },
+  {
+   "nom": "brasillon_maison_tablee",
+   "fichier": "brasillon_maison_tablee.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Accent": 440,
+    "Glow": 331,
+    "Roof": 4669,
+    "Stone": 4625,
+    "Trim": 7280,
+    "Wood": 2210,
+    "total": 19555
+   },
+   "taille": [
+    58.1,
+    39.4,
+    44.1
+   ],
+   "emprise": {
+    "min": [
+     -29.1,
+     -19.9,
+     0.0
+    ],
+    "max": [
+     29.1,
+     19.4,
+     44.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Maison de la grande tablée : un toit immense descend jusque sur la rue et abrite deux longues tables ; salle à boire, fûts et dortoir en mezzanine.",
+   "collisions": [
+    [
+     0.0,
+     -1.0,
+     0.35,
+     46,
+     36,
+     0.7,
+     0.0,
+     0.0
+    ],
+    [
+     -21.0,
+     4.5,
+     7.2,
+     2.2,
+     21,
+     13,
+     0.0,
+     0.0
+    ],
+    [
+     21.0,
+     4.5,
+     7.2,
+     2.2,
+     21,
+     13,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     15.0,
+     7.2,
+     42,
+     2.2,
+     13,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -6.0,
+     11.8,
+     6.4,
+     2.2,
+     3.8,
+     0.0,
+     0.0
+    ],
+    [
+     -12.1,
+     -6.0,
+     7.2,
+     17.8,
+     2.2,
+     13,
+     0.0,
+     0.0
+    ],
+    [
+     12.1,
+     -6.0,
+     7.2,
+     17.8,
+     2.2,
+     13,
+     0.0,
+     0.0
+    ],
+    [
+     -12.6,
+     -12.3,
+     2.0,
+     12,
+     8,
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     12.6,
+     -12.3,
+     2.0,
+     12,
+     8,
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     4.5,
+     0.3,
+     40,
+     19,
+     1.1,
+     0.0,
+     0.0
+    ],
+    [
+     -12.5,
+     6.5,
+     2.75,
+     15,
+     2.6,
+     3.8,
+     0.0,
+     0.0
+    ],
+    [
+     -13.0,
+     9.8,
+     13.3,
+     14,
+     8.4,
+     1,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      9.0,
+      9.0,
+      41.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      -15.6,
+      -9.6,
+      2.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      -9.6,
+      -15.0,
+      2.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      9.6,
+      -9.6,
+      2.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      15.6,
+      -15.0,
+      2.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -13.0,
+      -14.4,
+      9.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      -14.4,
+      9.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      13.0,
+      -14.4,
+      9.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      4.6,
+      -9.0,
+      0.7
+     ],
+     "rz": 180.0,
+     "role": "tavernier"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      9.0,
+      12.2,
+      2.45
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      -12.5,
+      8.9,
+      0.85
+     ],
+     "rz": 180.0,
+     "role": "tavernier"
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      5.0,
+      10.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "echelle",
+     "pos": [
+      -4.6,
+      9.0,
+      0.85
+     ],
+     "rz": 90.0,
+     "haut": 13
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      0.0,
+      -6.0,
+      0.7
+     ],
+     "largeur": 6.4,
+     "hauteur": 8.8,
+     "rz": 0.0
+    }
+   ],
+   "interieur": {
+    "fichier": "brasillon_maison_tablee_interieur.glb",
+    "triangles": {
+     "Accent": 1289,
+     "Glow": 721,
+     "Stone": 1016,
+     "Trim": 6454,
+     "Wall": 1308,
+     "Wood": 3412,
+     "total": 14200
+    }
+   },
+   "lod_fichier": "brasillon_maison_tablee_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 106,
+    "Glow": 211,
+    "Roof": 1324,
+    "Stone": 896,
+    "Trim": 1038,
+    "Wood": 804,
+    "total": 4379
+   },
+   "lod2_fichier": "brasillon_maison_tablee_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 40,
+    "Roof": 282,
+    "Stone": 449,
+    "Trim": 142,
+    "Wood": 138,
+    "total": 1051
+   }
+  },
+  {
+   "nom": "brasillon_maison_jumelle",
+   "fichier": "brasillon_maison_jumelle.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Accent": 550,
+    "Glow": 183,
+    "Roof": 4987,
+    "Stone": 5419,
+    "Trim": 6422,
+    "Wood": 2000,
+    "total": 19561
+   },
+   "taille": [
+    59.7,
+    31.4,
+    57.1
+   ],
+   "emprise": {
+    "min": [
+     -28.4,
+     -15.9,
+     0.0
+    ],
+    "max": [
+     31.4,
+     15.5,
+     57.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Deux maisons inégales réunies par une chambre au-dessus du passage ; on circule dessous (13 studs de large, 12 de haut).",
+   "collisions": [
+    [
+     -15.5,
+     0.0,
+     12.5,
+     19,
+     26,
+     25,
+     0.0,
+     0.0
+    ],
+    [
+     15.5,
+     0.0,
+     8.5,
+     20,
+     23,
+     17,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     19.0,
+     14,
+     17,
+     10.4,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      -7.6,
+      5.0,
+      54.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      -7.0,
+      10.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "maison_1",
+     "pos": [
+      -15.5,
+      -12.0,
+      0.4
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.6,
+     "rz": 0.0
+    },
+    {
+     "nom": "maison_2",
+     "pos": [
+      15.5,
+      -10.5,
+      0.4
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "brasillon_maison_jumelle_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 130,
+    "Glow": 159,
+    "Roof": 1337,
+    "Stone": 1264,
+    "Trim": 1521,
+    "Wood": 836,
+    "total": 5247
+   },
+   "lod2_fichier": "brasillon_maison_jumelle_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 66,
+    "Roof": 319,
+    "Stone": 379,
+    "Trim": 226,
+    "Wood": 142,
+    "total": 1132
+   }
+  },
+  {
+   "nom": "brasillon_maison_orgue",
+   "fichier": "brasillon_maison_orgue.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Accent": 460,
+    "Glow": 253,
+    "Roof": 2142,
+    "Stone": 4777,
+    "Trim": 3793,
+    "Wood": 856,
+    "total": 12281
+   },
+   "taille": [
+    54.8,
+    36.5,
+    45.4
+   ],
+   "emprise": {
+    "min": [
+     -27.0,
+     -20.5,
+     0.0
+    ],
+    "max": [
+     27.7,
+     16.0,
+     45.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Maison bâtie dans un affleurement d'orgues : les colonnes naturelles servent de murs, de cheminée et de terrasse.",
+   "collisions": [
+    [
+     0.0,
+     -3.5,
+     8.0,
+     36,
+     19,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     9.6,
+     14.0,
+     46,
+     11,
+     28,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      -9.0,
+      9.6,
+      46.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -2.4,
+      -13.8,
+      9.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      -7.0,
+      -12.0,
+      0.4
+     ],
+     "largeur": 5,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "brasillon_maison_orgue_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 105,
+    "Glow": 182,
+    "Roof": 535,
+    "Stone": 1156,
+    "Trim": 840,
+    "Wood": 317,
+    "total": 3135
+   },
+   "lod2_fichier": "brasillon_maison_orgue_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 20,
+    "Roof": 153,
+    "Stone": 354,
+    "Trim": 80,
+    "Wood": 73,
+    "total": 680
+   }
+  },
+  {
+   "nom": "brasillon_maison_canal",
+   "fichier": "brasillon_maison_canal.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Accent": 397,
+    "Glow": 444,
+    "Roof": 4629,
+    "Stone": 5946,
+    "Trim": 5644,
+    "Wood": 2389,
+    "total": 19449
+   },
+   "taille": [
+    50.8,
+    42.2,
+    55.6
+   ],
+   "emprise": {
+    "min": [
+     -24.2,
+     -22.2,
+     0.0
+    ],
+    "max": [
+     26.7,
+     20.0,
+     55.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Maison à cheval sur un canal de lave : arche dessous, serpentins de cuivre qui chauffent le quartier, bain sur le balcon. Le canal (largeur 5) traverse selon Y et se raccorde aux modules.",
+   "collisions": [
+    [
+     -12.4,
+     0.0,
+     8.0,
+     13.4,
+     26,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     12.4,
+     0.0,
+     8.0,
+     13.4,
+     26,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     22.0,
+     38,
+     27,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.2,
+     8.4,
+     40,
+     2.4,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      -13.0,
+      5.0,
+      53.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -8.4,
+      -13.8,
+      11.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      0.0,
+      -14.0,
+      4.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      -12.4,
+      -12.0,
+      0.4
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "raccord": "canal selon Y : raccorder un module canal_* à y = ±20",
+   "lod_fichier": "brasillon_maison_canal_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 53,
+    "Glow": 301,
+    "Roof": 1078,
+    "Stone": 1432,
+    "Trim": 1816,
+    "Wood": 1128,
+    "total": 5808
+   },
+   "lod2_fichier": "brasillon_maison_canal_LOD2.glb",
+   "triangles_lod2": {
+    "Accent": 14,
+    "Glow": 115,
+    "Roof": 152,
+    "Stone": 341,
+    "Trim": 278,
+    "Wood": 199,
+    "total": 1099
+   }
+  },
+  {
+   "nom": "brasillon_forge_kolven",
+   "fichier": "brasillon_forge_kolven.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "bâtiment unique",
+   "unique": true,
+   "triangles": {
+    "Accent": 1216,
+    "Glow": 368,
+    "Roof": 7707,
+    "Stone": 9796,
+    "Trim": 4976,
+    "Wood": 1068,
+    "total": 25131
+   },
+   "taille": [
+    106.9,
+    94.7,
+    93.1
+   ],
+   "emprise": {
+    "min": [
+     -53.4,
+     -42.7,
+     0.0
+    ],
+    "max": [
+     53.4,
+     52.0,
+     93.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Grande forge du Forge-maître Kolven : trois baies, marteau géant au fronton, lanterne de feu, bassin du feu vivant au centre, martinet, foyers, lampes à hauteur de visage (il est sourd).",
+   "collisions": [
+    [
+     0.0,
+     -38.41,
+     0.31,
+     40,
+     9.14,
+     1.0,
+     0.0,
+     10.08
+    ],
+    [
+     0.0,
+     43.0,
+     1.2,
+     8.4,
+     18,
+     2.4,
+     0.0,
+     0.0
+    ],
+    [
+     -44.0,
+     0.0,
+     14.0,
+     3.4,
+     64,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     -48.0,
+     -9.0,
+     6.0,
+     7,
+     5,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     -48.0,
+     9.0,
+     6.0,
+     7,
+     5,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     -37.2,
+     -32.0,
+     14.0,
+     13.6,
+     3.4,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     -13.0,
+     -32.0,
+     14.0,
+     9,
+     3.4,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     -24.0,
+     -32.0,
+     23.0,
+     13,
+     3.4,
+     11,
+     0.0,
+     0.0
+    ],
+    [
+     -30.0,
+     27.0,
+     14.0,
+     10,
+     10,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     44.0,
+     0.0,
+     14.0,
+     3.4,
+     64,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     48.0,
+     -9.0,
+     6.0,
+     7,
+     5,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     48.0,
+     9.0,
+     6.0,
+     7,
+     5,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     37.2,
+     -32.0,
+     14.0,
+     13.6,
+     3.4,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     13.0,
+     -32.0,
+     14.0,
+     9,
+     3.4,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     24.0,
+     -32.0,
+     23.0,
+     13,
+     3.4,
+     11,
+     0.0,
+     0.0
+    ],
+    [
+     30.0,
+     27.0,
+     14.0,
+     10,
+     10,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -32.0,
+     25.0,
+     17,
+     3.4,
+     7,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     32.0,
+     14.0,
+     88,
+     3.4,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.8,
+     88,
+     64,
+     1.8,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     20.0,
+     2.9,
+     8.4,
+     22,
+     2.4,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     3.3,
+     21,
+     21,
+     3.2,
+     0.0,
+     0.0
+    ],
+    [
+     -28.0,
+     14.0,
+     5.7,
+     8,
+     24,
+     8,
+     0.0,
+     0.0
+    ],
+    [
+     24.0,
+     25.0,
+     3.5,
+     9,
+     7,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     24.0,
+     16.5,
+     3.5,
+     3.4,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     36.0,
+     25.0,
+     3.5,
+     9,
+     7,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     36.0,
+     16.5,
+     3.5,
+     3.4,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -16.0,
+     4.3,
+     6,
+     4,
+     5.2,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      -33.0,
+      27.0,
+      74.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      33.0,
+      27.0,
+      90.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "signal",
+     "pos": [
+      11.6,
+      -37.0,
+      16.0
+     ],
+     "rz": 180.0,
+     "note": "lampe à volet : on appelle Kolven par la lumière"
+    },
+    {
+     "genre": "enseigne",
+     "pos": [
+      0.0,
+      -40.0,
+      47.0
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "feu_vivant",
+     "pos": [
+      0.0,
+      0.0,
+      6.7
+     ],
+     "rz": 0.0,
+     "note": "huitième feu : trempe extrême (quête c7_05)"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      0.0,
+      0.0,
+      10.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      -33.0,
+      6.0,
+      1.7
+     ],
+     "rz": 90.0,
+     "role": "compagnon"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      24.0,
+      25.0,
+      7.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      20.4,
+      16.5,
+      1.7
+     ],
+     "rz": 270.0,
+     "role": "forgeron"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      36.0,
+      25.0,
+      7.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      32.4,
+      16.5,
+      1.7
+     ],
+     "rz": 270.0,
+     "role": "forgeron"
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      0.0,
+      -11.6,
+      1.7
+     ],
+     "rz": 180.0,
+     "role": "Kolven"
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -6.0,
+      -15.0,
+      8.1
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      6.0,
+      -15.0,
+      8.1
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -33.0,
+      -8.0,
+      20.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -11.0,
+      -26.0,
+      20.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      11.0,
+      -26.0,
+      20.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      33.0,
+      -8.0,
+      20.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "coffre",
+     "pos": [
+      -34.0,
+      -27.0,
+      1.7
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "baie_laterale",
+     "pos": [
+      -24.0,
+      -32.0,
+      1.6
+     ],
+     "largeur": 13,
+     "hauteur": 15.6,
+     "rz": 0.0
+    },
+    {
+     "nom": "baie_centrale",
+     "pos": [
+      0.0,
+      -32.0,
+      1.6
+     ],
+     "largeur": 17,
+     "hauteur": 19.6,
+     "rz": 0.0
+    },
+    {
+     "nom": "baie_laterale",
+     "pos": [
+      24.0,
+      -32.0,
+      1.6
+     ],
+     "largeur": 13,
+     "hauteur": 15.6,
+     "rz": 0.0
+    }
+   ],
+   "raccord": "canal d'alimentation à y = +52 (module canal_* de largeur 5)",
+   "interieur": {
+    "fichier": "brasillon_forge_kolven_interieur.glb",
+    "triangles": {
+     "Accent": 1108,
+     "Glow": 3110,
+     "Stone": 1922,
+     "Trim": 9792,
+     "Wall": 3060,
+     "Wood": 2848,
+     "total": 21840
+    }
+   },
+   "lod_fichier": "brasillon_forge_kolven_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 288,
+    "Glow": 257,
+    "Roof": 1994,
+    "Stone": 2004,
+    "Trim": 1670,
+    "Wood": 376,
+    "total": 6589
+   },
+   "lod2_fichier": "brasillon_forge_kolven_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 107,
+    "Roof": 286,
+    "Stone": 731,
+    "Trim": 206,
+    "Wood": 85,
+    "total": 1415
+   }
+  },
+  {
+   "nom": "brasillon_bains",
+   "fichier": "brasillon_bains.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "bâtiment unique",
+   "unique": true,
+   "triangles": {
+    "Accent": 1042,
+    "Glow": 950,
+    "Roof": 9479,
+    "Stone": 7258,
+    "Trim": 4753,
+    "Wood": 1052,
+    "total": 24534
+   },
+   "taille": [
+    78.9,
+    69.7,
+    46.2
+   ],
+   "emprise": {
+    "min": [
+     -39.5,
+     -32.6,
+     0.0
+    ],
+    "max": [
+     39.5,
+     37.1,
+     46.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Bains chauds : cour ouverte entre quatre galeries d'obsidienne, bassin tiède et bassin brûlant chauffés par la lave, évent de cuivre, cabines à rideaux de cuir.",
+   "collisions": [
+    [
+     0.0,
+     -29.84,
+     0.53,
+     16,
+     6.32,
+     1.0,
+     0.0,
+     18.43
+    ],
+    [
+     24.0,
+     32.0,
+     1.2,
+     8.4,
+     10,
+     2.4,
+     0.0,
+     0.0
+    ],
+    [
+     -32.0,
+     0.0,
+     8.0,
+     2.6,
+     50,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     32.0,
+     0.0,
+     8.0,
+     2.6,
+     50,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     25.0,
+     8.0,
+     64,
+     2.6,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -25.0,
+     12.8,
+     9,
+     2.6,
+     2.4,
+     0.0,
+     0.0
+    ],
+    [
+     -18.25,
+     -25.0,
+     8.0,
+     27.5,
+     2.6,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     18.25,
+     -25.0,
+     8.0,
+     27.5,
+     2.6,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -19.75,
+     1.0,
+     62,
+     8.5,
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     19.75,
+     1.0,
+     62,
+     8.5,
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     -27.0,
+     0.0,
+     1.0,
+     8,
+     31.0,
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     27.0,
+     0.0,
+     1.0,
+     8,
+     31.0,
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     -1.5,
+     0.0,
+     1.0,
+     3,
+     31.0,
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     11.5,
+     13.0,
+     3.0,
+     7,
+     7,
+     6,
+     0.0,
+     0.0
+    ],
+    [
+     -23.6,
+     -16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     -23.6,
+     16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     -9.0,
+     -16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     -9.0,
+     16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     9.0,
+     -16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     9.0,
+     16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     23.6,
+     -16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     23.6,
+     16.4,
+     11.0,
+     2.6,
+     2.6,
+     18,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      27.0,
+      21.0,
+      35.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      -9.5,
+      -29.0,
+      8.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      9.5,
+      -29.0,
+      8.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "vapeur",
+     "pos": [
+      0.0,
+      0.0,
+      40.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      7.0,
+      -21.0,
+      2.0
+     ],
+     "rz": 180.0,
+     "role": "baigneuse"
+    },
+    {
+     "genre": "bassin",
+     "pos": [
+      -13.0,
+      0.0,
+      1.3
+     ],
+     "rz": 0.0,
+     "effet": "repos"
+    },
+    {
+     "genre": "bassin",
+     "pos": [
+      11.5,
+      0.0,
+      1.3
+     ],
+     "rz": 0.0,
+     "effet": "endurance au feu"
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      11.5,
+      13.0,
+      5.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      28.4,
+      -8.0,
+      3.9
+     ],
+     "rz": 90.0
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      28.4,
+      2.0,
+      3.9
+     ],
+     "rz": 90.0
+    },
+    {
+     "genre": "assise",
+     "pos": [
+      28.4,
+      9.0,
+      3.9
+     ],
+     "rz": 90.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -28.0,
+      -20.0,
+      11.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      28.0,
+      -12.0,
+      11.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -16.0,
+      17.0,
+      11.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      -17.5,
+      11.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      16.0,
+      17.0,
+      11.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      0.0,
+      -25.0,
+      2.0
+     ],
+     "largeur": 9,
+     "hauteur": 9.4,
+     "rz": 0.0
+    }
+   ],
+   "interieur": {
+    "fichier": "brasillon_bains_interieur.glb",
+    "triangles": {
+     "Accent": 1663,
+     "Glass": 748,
+     "Glow": 284,
+     "Stone": 3894,
+     "Trim": 3388,
+     "Wood": 1818,
+     "total": 11795
+    }
+   },
+   "lod_fichier": "brasillon_bains_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 202,
+    "Glow": 309,
+    "Roof": 2473,
+    "Stone": 1324,
+    "Trim": 1212,
+    "Wood": 288,
+    "total": 5808
+   },
+   "lod2_fichier": "brasillon_bains_LOD2.glb",
+   "triangles_lod2": {
+    "Accent": 26,
+    "Glow": 52,
+    "Roof": 488,
+    "Stone": 507,
+    "Trim": 215,
+    "Wood": 57,
+    "total": 1345
+   }
+  },
+  {
+   "nom": "brasillon_halle_enclumes",
+   "fichier": "brasillon_halle_enclumes.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "bâtiment unique",
+   "unique": true,
+   "triangles": {
+    "Accent": 2093,
+    "Glow": 1306,
+    "Roof": 8947,
+    "Stone": 5204,
+    "Trim": 9716,
+    "Wood": 4404,
+    "total": 31670
+   },
+   "taille": [
+    103.2,
+    59.0,
+    60.0
+   ],
+   "emprise": {
+    "min": [
+     -50.4,
+     -29.5,
+     0.0
+    ],
+    "max": [
+     52.9,
+     29.5,
+     60.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     158,
+     40,
+     32
+    ],
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ],
+    "Wood": [
+     92,
+     58,
+     40
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Halle aux enclumes, ouverte aux quatre vents : douze enclumes à louer, présentoirs d'armes, enclume-monument au centre où l'on vient essayer ses lames.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     0.75,
+     92,
+     52,
+     1.5,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -28.54,
+     0.27,
+     84,
+     4.84,
+     1.0,
+     0.0,
+     18.06
+    ],
+    [
+     -0.0,
+     28.54,
+     0.27,
+     84,
+     4.84,
+     1.0,
+     180.0,
+     18.06
+    ],
+    [
+     -40.0,
+     -20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     -40.0,
+     20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     -20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     -20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     40.0,
+     -20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     40.0,
+     20.0,
+     9.0,
+     5,
+     5,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     6.0,
+     13,
+     7,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     -34.0,
+     -10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     -34.0,
+     10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     -27.0,
+     -10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     -27.0,
+     10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     -13.0,
+     -10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     -13.0,
+     10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     13.0,
+     -10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     13.0,
+     10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     27.0,
+     -10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     27.0,
+     10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     34.0,
+     -10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     34.0,
+     10.0,
+     3.0,
+     3,
+     3,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     -30.0,
+     0.0,
+     3.1,
+     7.6,
+     7.6,
+     3.2,
+     0.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0,
+     3.1,
+     7.6,
+     7.6,
+     3.2,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "monument",
+     "pos": [
+      0.0,
+      -7.0,
+      1.5
+     ],
+     "rz": 180.0,
+     "note": "épreuve des armes ; estrade de la Nuit de l'Éruption"
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      -34.0,
+      -7.0,
+      1.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      -34.0,
+      7.0,
+      1.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      -27.0,
+      -7.0,
+      1.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      -27.0,
+      7.0,
+      1.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      -13.0,
+      -7.0,
+      1.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      -13.0,
+      7.0,
+      1.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      13.0,
+      -7.0,
+      1.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      13.0,
+      7.0,
+      1.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      27.0,
+      -7.0,
+      1.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      27.0,
+      7.0,
+      1.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      34.0,
+      -7.0,
+      1.5
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "enclume",
+     "pos": [
+      34.0,
+      7.0,
+      1.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      -30.0,
+      0.0,
+      6.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      30.0,
+      0.0,
+      6.5
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -10.0,
+      0.0,
+      14.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      10.0,
+      0.0,
+      14.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "brasillon_halle_enclumes_LOD1.glb",
+   "triangles_lod1": {
+    "Accent": 484,
+    "Glow": 443,
+    "Roof": 2463,
+    "Stone": 717,
+    "Trim": 2391,
+    "Wood": 1540,
+    "total": 8038
+   },
+   "lod2_fichier": "brasillon_halle_enclumes_LOD2.glb",
+   "triangles_lod2": {
+    "Accent": 245,
+    "Glow": 38,
+    "Roof": 624,
+    "Stone": 311,
+    "Trim": 382,
+    "Wood": 245,
+    "total": 1845
+   }
+  },
+  {
+   "nom": "canal_droit",
+   "fichier": "canal_droit.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "module de canal",
+   "unique": false,
+   "triangles": {
+    "Glow": 96,
+    "Roof": 202,
+    "Stone": 641,
+    "Trim": 264,
+    "total": 1203
+   },
+   "taille": [
+    8.9,
+    24.0,
+    2.8
+   ],
+   "emprise": {
+    "min": [
+     -4.4,
+     -12.0,
+     0.0
+    ],
+    "max": [
+     4.4,
+     12.0,
+     2.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Canal de lave contenu dans la pierre, 24 studs.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     1.2,
+     8.4,
+     24,
+     2.4,
+     0.0,
+     0.0
+    ]
+   ],
+   "raccord": "extrémités à y = ±12, axe x = 0 ; lave à z = 1,65",
+   "lod_fichier": "canal_droit_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 24,
+    "Roof": 26,
+    "Stone": 66,
+    "total": 116
+   }
+  },
+  {
+   "nom": "canal_virage",
+   "fichier": "canal_virage.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "module de canal",
+   "unique": false,
+   "triangles": {
+    "Glow": 112,
+    "Roof": 157,
+    "Stone": 258,
+    "Trim": 354,
+    "total": 881
+   },
+   "taille": [
+    16.2,
+    16.2,
+    2.8
+   ],
+   "emprise": {
+    "min": [
+     -4.2,
+     -12.0,
+     0.0
+    ],
+    "max": [
+     12.0,
+     4.2,
+     2.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Virage à 90 degrés : entre à y = -12 (vers +Y), sort à x = +12.",
+   "collisions": [
+    [
+     0.43,
+     -8.83,
+     1.2,
+     8.4,
+     8,
+     2.4,
+     344.7,
+     0.0
+    ],
+    [
+     3.51,
+     -3.51,
+     1.2,
+     8.4,
+     8,
+     2.4,
+     315.0,
+     0.0
+    ],
+    [
+     8.83,
+     -0.43,
+     1.2,
+     8.4,
+     8,
+     2.4,
+     285.3,
+     0.0
+    ]
+   ],
+   "raccord": "axe d'entrée (0, -12) selon Y ; axe de sortie (12, 0) selon X",
+   "lod_fichier": "canal_virage_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 28,
+    "Roof": 40,
+    "Stone": 124,
+    "total": 192
+   }
+  },
+  {
+   "nom": "canal_croix",
+   "fichier": "canal_croix.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "module de canal",
+   "unique": false,
+   "triangles": {
+    "Glow": 160,
+    "Roof": 196,
+    "Stone": 1036,
+    "Trim": 1617,
+    "total": 3009
+   },
+   "taille": [
+    24.0,
+    24.0,
+    7.4
+   ],
+   "emprise": {
+    "min": [
+     -12.0,
+     -12.0,
+     0.0
+    ],
+    "max": [
+     12.0,
+     12.0,
+     7.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Bassin de partage : quatre départs, vannes de cuivre à roue.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     1.6,
+     17,
+     17,
+     3.2,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "vanne",
+     "pos": [
+      0.0,
+      -11.0,
+      7.0
+     ],
+     "rz": 180.0,
+     "note": "les coulées changent de lit après une éruption"
+    }
+   ],
+   "raccord": "quatre canaux à 12 studs du centre",
+   "lod_fichier": "canal_croix_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 48,
+    "Roof": 106,
+    "Stone": 277,
+    "Trim": 460,
+    "total": 891
+   }
+  },
+  {
+   "nom": "canal_chute",
+   "fichier": "canal_chute.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "module de canal",
+   "unique": false,
+   "triangles": {
+    "Glow": 210,
+    "Roof": 164,
+    "Stone": 1076,
+    "Trim": 176,
+    "total": 1626
+   },
+   "taille": [
+    15.4,
+    24.6,
+    13.9
+   ],
+   "emprise": {
+    "min": [
+     -7.7,
+     -12.0,
+     0.0
+    ],
+    "max": [
+     7.7,
+     12.6,
+     13.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Chute de lave : le canal descend de 10 studs entre deux joues d'orgues. Amont à y = +12 (z + 10), aval à y = -12.",
+   "collisions": [
+    [
+     0.0,
+     6.5,
+     6.2,
+     10,
+     11,
+     12.4,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -7.0,
+     1.2,
+     8.4,
+     10,
+     2.4,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "feu",
+     "pos": [
+      0.0,
+      -3.0,
+      4.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "canal_chute_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 52,
+    "Roof": 48,
+    "Stone": 244,
+    "total": 344
+   }
+  },
+  {
+   "nom": "canal_tete",
+   "fichier": "canal_tete.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "module de canal",
+   "unique": false,
+   "triangles": {
+    "Glow": 132,
+    "Roof": 48,
+    "Stone": 660,
+    "Trim": 200,
+    "total": 1040
+   },
+   "taille": [
+    20.8,
+    22.5,
+    15.2
+   ],
+   "emprise": {
+    "min": [
+     -10.5,
+     -12.0,
+     0.0
+    ],
+    "max": [
+     10.3,
+     10.5,
+     15.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Roof": [
+     44,
+     38,
+     50
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Source : la lave sort d'une gueule d'enclume en cuivre et remplit un bassin rond. Départ du canal à y = -12.",
+   "collisions": [
+    [
+     0.0,
+     2.0,
+     4.0,
+     18,
+     14,
+     8,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "feu",
+     "pos": [
+      0.0,
+      -1.0,
+      4.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "canal_tete_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 48,
+    "Roof": 22,
+    "Stone": 198,
+    "Trim": 40,
+    "total": 308
+   }
+  },
+  {
+   "nom": "pont_basalte",
+   "fichier": "pont_basalte.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "module de pont",
+   "unique": false,
+   "triangles": {
+    "Glow": 564,
+    "Stone": 780,
+    "Trim": 1000,
+    "total": 2344
+   },
+   "taille": [
+    22.8,
+    13.1,
+    8.2
+   ],
+   "emprise": {
+    "min": [
+     -11.4,
+     -6.8,
+     0.0
+    ],
+    "max": [
+     11.4,
+     6.3,
+     8.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     122,
+     38
+    ],
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Pont de pierre en dos d'âne par-dessus un canal : 22 studs le long de X, chaussée de 10, parapets de cuivre.",
+   "collisions": [
+    [
+     -7.74,
+     -0.0,
+     1.66,
+     10,
+     6.98,
+     1,
+     270.0,
+     30.79
+    ],
+    [
+     -2.4,
+     -0.0,
+     3.9,
+     10,
+     5.1,
+     1,
+     270.0,
+     11.58
+    ],
+    [
+     2.4,
+     0.0,
+     3.9,
+     10,
+     5.1,
+     1,
+     90.0,
+     11.58
+    ],
+    [
+     7.74,
+     0.0,
+     1.66,
+     10,
+     6.98,
+     1,
+     90.0,
+     30.79
+    ]
+   ],
+   "points": [
+    {
+     "genre": "feu",
+     "pos": [
+      -10.0,
+      -5.4,
+      6.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      10.0,
+      -5.4,
+      6.2
+     ],
+     "rz": 0.0
+    }
+   ],
+   "raccord": "traverse un canal d'axe Y en x = 0 ; dégagement de 10 studs sous l'arche",
+   "lod_fichier": "pont_basalte_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 120,
+    "Stone": 252,
+    "Trim": 296,
+    "total": 668
+   }
+  },
+  {
+   "nom": "pont_grille",
+   "fichier": "pont_grille.glb",
+   "style": "brasillon",
+   "lot": 2,
+   "categorie": "module de pont",
+   "unique": false,
+   "triangles": {
+    "Stone": 352,
+    "Trim": 1920,
+    "total": 2272
+   },
+   "taille": [
+    21.8,
+    7.8,
+    7.1
+   ],
+   "emprise": {
+    "min": [
+     -10.9,
+     -3.9,
+     0.0
+    ],
+    "max": [
+     10.9,
+     3.9,
+     7.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     66,
+     59,
+     62
+    ],
+    "Trim": [
+     176,
+     92,
+     50
+    ]
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Passerelle plate en grille de cuivre : 14 studs le long de X, 7 de large ; on voit la lave dessous.",
+   "collisions": [
+    [
+     -8.67,
+     -0.0,
+     1.37,
+     7,
+     5.32,
+     1.0,
+     270.0,
+     41.19
+    ],
+    [
+     8.67,
+     0.0,
+     1.37,
+     7,
+     5.32,
+     1.0,
+     90.0,
+     41.19
+    ],
+    [
+     0.0,
+     0.0,
+     3.1,
+     14,
+     7,
+     0.8,
+     0.0,
+     0.0
+    ]
+   ],
+   "lod_fichier": "pont_grille_LOD1.glb",
+   "triangles_lod1": {
+    "Stone": 96,
+    "Trim": 220,
+    "total": 316
+   }
+  },
+  {
+   "nom": "cruxmont_maison_encastree",
+   "fichier": "cruxmont_maison_encastree.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Glow": 128,
+    "Roof": 1847,
+    "Stone": 770,
+    "Trim": 2379,
+    "Wall": 184,
+    "Wood": 3761,
+    "total": 9069
+   },
+   "taille": [
+    58.0,
+    38.1,
+    46.6
+   ],
+   "emprise": {
+    "min": [
+     -29.0,
+     -10.6,
+     0.0
+    ],
+    "max": [
+     29.0,
+     27.5,
+     46.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Façade de pierre et de charpente encastrée dans la roche, galerie sur consoles ; dedans, une salle taillée au pic, étayée, avec lits en alcôve et table-wagonnet.",
+   "collisions": [
+    [
+     -16.0,
+     10.75,
+     14.0,
+     2.2,
+     22.5,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     16.0,
+     10.75,
+     14.0,
+     2.2,
+     22.5,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     22.0,
+     14.0,
+     32,
+     2.2,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     -7.0,
+     -0.5,
+     18.9,
+     5.4,
+     2.2,
+     18.2,
+     0.0,
+     0.0
+    ],
+    [
+     -12.85,
+     -0.5,
+     14.0,
+     6.3,
+     2.2,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     5.85,
+     -0.5,
+     14.0,
+     20.3,
+     2.2,
+     28,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.4,
+     0.5,
+     35,
+     6,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -4.6,
+     15.3,
+     30,
+     6,
+     0.8,
+     0.0,
+     0.0
+    ],
+    [
+     -23.0,
+     8.0,
+     23.0,
+     12,
+     12,
+     46,
+     0.0,
+     0.0
+    ],
+    [
+     23.0,
+     8.0,
+     23.0,
+     12,
+     12,
+     46,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     10.5,
+     0.5,
+     31,
+     22,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     -9.6,
+     19.2,
+     1.9,
+     8.6,
+     4,
+     1.8,
+     0.0,
+     0.0
+    ],
+    [
+     9.6,
+     19.2,
+     1.9,
+     8.6,
+     4,
+     1.8,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     7.4,
+     2.6,
+     7,
+     4,
+     3.2,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "carillon",
+     "pos": [
+      -10.0,
+      -8.8,
+      27.3
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -3.2,
+      -4.16,
+      9.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      14.0,
+      -7.6,
+      18.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      12.0,
+      -1.0,
+      46.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      0.0,
+      19.2,
+      2.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      10.0,
+      9.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      7.0,
+      3.0,
+      10.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      -4.0,
+      6.0,
+      1.0
+     ],
+     "rz": 180.0,
+     "role": "mineur"
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      -7.0,
+      -0.5,
+      1.0
+     ],
+     "largeur": 5.4,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "adosse": "à enfoncer dans la pente : le rocher, fermé, va de y = 0 à +26 et contient la salle creusée",
+   "interieur": {
+    "fichier": "cruxmont_maison_encastree_interieur.glb",
+    "triangles": {
+     "Accent": 920,
+     "Glow": 558,
+     "Stone": 724,
+     "Trim": 4274,
+     "Wall": 1828,
+     "Wood": 2012,
+     "total": 10316
+    }
+   },
+   "lod_fichier": "cruxmont_maison_encastree_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 105,
+    "Roof": 192,
+    "Stone": 406,
+    "Trim": 343,
+    "Wall": 112,
+    "Wood": 896,
+    "total": 2054
+   },
+   "lod2_fichier": "cruxmont_maison_encastree_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 50,
+    "Roof": 48,
+    "Stone": 70,
+    "Trim": 8,
+    "Wall": 132,
+    "Wood": 166,
+    "total": 474
+   }
+  },
+  {
+   "nom": "cruxmont_maison_encorbellement",
+   "fichier": "cruxmont_maison_encorbellement.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Glow": 124,
+    "Roof": 1164,
+    "Stone": 286,
+    "Trim": 3472,
+    "Wood": 4764,
+    "total": 9810
+   },
+   "taille": [
+    52.0,
+    34.4,
+    62.4
+   ],
+   "emprise": {
+    "min": [
+     -26.0,
+     -18.4,
+     0.0
+    ],
+    "max": [
+     26.0,
+     16.0,
+     62.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Maison suspendue au-dessus du vide par quatre grandes contrefiches ; escalier accroché à la paroi et monte-charge à panier.",
+   "collisions": [
+    [
+     -1.72,
+     -4.6,
+     13.76,
+     4,
+     44.22,
+     1.0,
+     90.0,
+     39.75
+    ],
+    [
+     -17.4,
+     -4.4,
+     28.0,
+     7.6,
+     9.2,
+     0.6,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -5.5,
+     34.3,
+     23,
+     18,
+     13,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     9.0,
+     31.0,
+     52,
+     11,
+     62,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "carillon",
+     "pos": [
+      -5.0,
+      -17.4,
+      39.4
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -13.4,
+      -11.4,
+      36.7
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      8.0,
+      -17.2,
+      37.1
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      14.4,
+      -2.0,
+      54.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      -11.2,
+      -6.0,
+      28.3
+     ],
+     "largeur": 5,
+     "hauteur": 8.6,
+     "rz": 270.0
+    }
+   ],
+   "adosse": "falaise de 62 studs ; roche de y = 0 à +16",
+   "lod_fichier": "cruxmont_maison_encorbellement_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 76,
+    "Roof": 192,
+    "Stone": 112,
+    "Trim": 758,
+    "Wood": 1188,
+    "total": 2326
+   }
+  },
+  {
+   "nom": "cruxmont_maison_echelles",
+   "fichier": "cruxmont_maison_echelles.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Glow": 168,
+    "Roof": 1196,
+    "Stone": 508,
+    "Trim": 4336,
+    "Wall": 564,
+    "Wood": 6332,
+    "total": 13104
+   },
+   "taille": [
+    48.0,
+    32.1,
+    66.7
+   ],
+   "emprise": {
+    "min": [
+     -24.0,
+     -15.1,
+     0.0
+    ],
+    "max": [
+     24.0,
+     17.0,
+     66.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Trois logis empilés de guingois contre la paroi, reliés par des échelles et des paliers ; une lampe par étage, le linge entre deux.",
+   "collisions": [
+    [
+     -3.09,
+     -3.5,
+     8.0,
+     22,
+     15,
+     14,
+     358.5,
+     0.0
+    ],
+    [
+     4.17,
+     -5.0,
+     17.7,
+     25,
+     18,
+     0.6,
+     2.0,
+     0.0
+    ],
+    [
+     4.09,
+     -2.5,
+     25.0,
+     19,
+     13,
+     14,
+     2.0,
+     0.0
+    ],
+    [
+     -4.2,
+     -4.5,
+     34.3,
+     24,
+     17,
+     0.6,
+     357.5,
+     0.0
+    ],
+    [
+     -4.09,
+     -2.0,
+     41.6,
+     18,
+     12,
+     14,
+     357.5,
+     0.0
+    ],
+    [
+     0.0,
+     10.0,
+     33.0,
+     48,
+     11,
+     66,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      -3.34,
+      -13.07,
+      9.9
+     ],
+     "rz": 358.5
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      4.39,
+      -11.06,
+      26.9
+     ],
+     "rz": 2.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -4.44,
+      -10.06,
+      43.5
+     ],
+     "rz": 357.5
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      -10.04,
+      -12.35,
+      46.9
+     ],
+     "rz": 357.5
+    },
+    {
+     "genre": "echelle",
+     "pos": [
+      15.0,
+      -12.8,
+      0.0
+     ],
+     "rz": 0.0,
+     "haut": 21.5
+    },
+    {
+     "genre": "echelle",
+     "pos": [
+      -14.6,
+      -12.2,
+      18.0
+     ],
+     "rz": 0.0,
+     "haut": 20.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      12.4,
+      1.0,
+      59.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "logis_1",
+     "pos": [
+      -7.69,
+      -10.88,
+      1.0
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.6,
+     "rz": 358.5
+    },
+    {
+     "nom": "logis_2",
+     "pos": [
+      0.52,
+      -9.13,
+      18.0
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.6,
+     "rz": 2.0
+    },
+    {
+     "nom": "logis_3",
+     "pos": [
+      -7.95,
+      -7.84,
+      34.6
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.6,
+     "rz": 357.5
+    }
+   ],
+   "adosse": "falaise de 66 studs ; roche de y = 0 à +17",
+   "lod_fichier": "cruxmont_maison_echelles_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 96,
+    "Roof": 196,
+    "Stone": 206,
+    "Trim": 654,
+    "Wall": 130,
+    "Wood": 1680,
+    "total": 2962
+   }
+  },
+  {
+   "nom": "cruxmont_maison_chevalement",
+   "fichier": "cruxmont_maison_chevalement.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Glow": 208,
+    "Roof": 1796,
+    "Stone": 538,
+    "Trim": 5954,
+    "Wall": 1424,
+    "Wood": 5964,
+    "total": 15884
+   },
+   "taille": [
+    49.6,
+    34.8,
+    71.0
+   ],
+   "emprise": {
+    "min": [
+     -27.0,
+     -18.1,
+     0.0
+    ],
+    "max": [
+     22.6,
+     16.7,
+     71.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Maison d'un porion installée dans un ancien chevalement : la grande molette tourne encore au-dessus du toit, le puits éclaire le salon.",
+   "collisions": [
+    [
+     -14.0,
+     0.0,
+     13.5,
+     2.2,
+     22,
+     25,
+     0.0,
+     0.0
+    ],
+    [
+     14.0,
+     0.0,
+     13.5,
+     2.2,
+     22,
+     25,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     11.0,
+     13.5,
+     28,
+     2.2,
+     25,
+     0.0,
+     0.0
+    ],
+    [
+     -6.0,
+     -11.0,
+     18.0,
+     5.4,
+     2.2,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     -11.35,
+     -11.0,
+     13.5,
+     5.3,
+     2.2,
+     25,
+     0.0,
+     0.0
+    ],
+    [
+     5.35,
+     -11.0,
+     13.5,
+     17.3,
+     2.2,
+     25,
+     0.0,
+     0.0
+    ],
+    [
+     -15.4,
+     -14.4,
+     5.0,
+     3,
+     3,
+     10,
+     0.0,
+     0.0
+    ],
+    [
+     -15.4,
+     14.4,
+     5.0,
+     3,
+     3,
+     10,
+     0.0,
+     0.0
+    ],
+    [
+     15.4,
+     -14.4,
+     5.0,
+     3,
+     3,
+     10,
+     0.0,
+     0.0
+    ],
+    [
+     15.4,
+     14.4,
+     5.0,
+     3,
+     3,
+     10,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.6,
+     26,
+     20,
+     1.25,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     2.2,
+     7.6,
+     7.6,
+     2.2,
+     0.0,
+     0.0
+    ],
+    [
+     -10.4,
+     0.62,
+     7.87,
+     4,
+     21.72,
+     1.0,
+     0.0,
+     40.14
+    ],
+    [
+     0.0,
+     -7.45,
+     15.1,
+     24.8,
+     5.9,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     9.6,
+     15.1,
+     24.8,
+     1.6,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2.1,
+     2.15,
+     15.1,
+     20.6,
+     13.3,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     -8.0,
+     2.0,
+     17.4,
+     0.5,
+     13,
+     3.6,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "fumee",
+     "pos": [
+      9.0,
+      7.0,
+      48.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      6.5,
+      -13.6,
+      25.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -2.0,
+      -13.76,
+      10.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      14.4,
+      -13.6,
+      22.4
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      9.4,
+      8.0,
+      2.85
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      2.0,
+      0.0,
+      23.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      6.0,
+      -4.0,
+      10.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -6.0,
+      -8.0,
+      10.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      5.4,
+      3.6,
+      1.25
+     ],
+     "rz": 180.0,
+     "role": "porion"
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      -6.0,
+      -11.0,
+      1.0
+     ],
+     "largeur": 5.4,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "interieur": {
+    "fichier": "cruxmont_maison_chevalement_interieur.glb",
+    "triangles": {
+     "Accent": 1344,
+     "Glow": 630,
+     "Stone": 72,
+     "Trim": 4288,
+     "Wall": 2252,
+     "Wood": 3264,
+     "total": 11850
+    }
+   },
+   "lod_fichier": "cruxmont_maison_chevalement_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 144,
+    "Roof": 248,
+    "Stone": 134,
+    "Trim": 1292,
+    "Wall": 392,
+    "Wood": 1928,
+    "total": 4138
+   }
+  },
+  {
+   "nom": "cruxmont_maison_wagons",
+   "fichier": "cruxmont_maison_wagons.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Glow": 180,
+    "Roof": 1476,
+    "Stone": 424,
+    "Trim": 4942,
+    "Wall": 616,
+    "Wood": 3188,
+    "total": 10826
+   },
+   "taille": [
+    63.5,
+    33.9,
+    44.4
+   ],
+   "emprise": {
+    "min": [
+     -33.5,
+     -14.9,
+     0.0
+    ],
+    "max": [
+     30.0,
+     19.0,
+     44.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Logis sous un surplomb de roche, fait de trois vieux wagons à minerai couchés côte à côte ; toits de tôle cintrée.",
+   "collisions": [
+    [
+     0.0,
+     -1.5,
+     0.6,
+     54,
+     19,
+     1.2,
+     0.0,
+     0.0
+    ],
+    [
+     -17.5,
+     -1.5,
+     8.2,
+     15.4,
+     15.6,
+     14,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.5,
+     10.2,
+     15.4,
+     15.6,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     17.5,
+     -1.5,
+     7.7,
+     15.4,
+     15.6,
+     13,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     15.0,
+     22.0,
+     60,
+     11,
+     44,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      -13.3,
+      -10.8,
+      9.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      5.0,
+      -10.8,
+      9.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      21.7,
+      -10.8,
+      9.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      -9.0,
+      -2.0,
+      28.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      9.0,
+      1.0,
+      30.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      0.0,
+      -14.2,
+      11.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "wagon_1",
+     "pos": [
+      -19.1,
+      -9.3,
+      1.2
+     ],
+     "largeur": 4.6,
+     "hauteur": 8.4,
+     "rz": 0.0
+    },
+    {
+     "nom": "wagon_2",
+     "pos": [
+      0.0,
+      -9.3,
+      1.2
+     ],
+     "largeur": 4.6,
+     "hauteur": 8.4,
+     "rz": 0.0
+    },
+    {
+     "nom": "wagon_3",
+     "pos": [
+      15.9,
+      -9.3,
+      1.2
+     ],
+     "largeur": 4.6,
+     "hauteur": 8.4,
+     "rz": 0.0
+    }
+   ],
+   "adosse": "falaise de 44 studs avec surplomb ; roche de y = +5 à +19",
+   "lod_fichier": "cruxmont_maison_wagons_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 96,
+    "Roof": 442,
+    "Stone": 260,
+    "Trim": 1602,
+    "Wall": 12,
+    "Wood": 752,
+    "total": 3164
+   }
+  },
+  {
+   "nom": "cruxmont_maison_double",
+   "fichier": "cruxmont_maison_double.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "maison",
+   "unique": false,
+   "triangles": {
+    "Glow": 148,
+    "Roof": 1312,
+    "Stone": 878,
+    "Trim": 3842,
+    "Wall": 1430,
+    "Wood": 3476,
+    "total": 11086
+   },
+   "taille": [
+    72.0,
+    26.5,
+    52.6
+   ],
+   "emprise": {
+    "min": [
+     -36.0,
+     -11.5,
+     0.0
+    ],
+    "max": [
+     36.0,
+     15.0,
+     52.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Deux façades en arc autour d'un escalier taillé qui monte dans la roche ; grande galerie commune et le plus grand carillon de la rue.",
+   "collisions": [
+    [
+     -17.6,
+     2.0,
+     13.0,
+     23,
+     6,
+     26,
+     0.0,
+     0.0
+    ],
+    [
+     17.6,
+     2.0,
+     13.0,
+     23,
+     6,
+     26,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     5.29,
+     6.09,
+     9,
+     22.2,
+     1.0,
+     0.0,
+     35.84
+    ],
+    [
+     0.0,
+     -5.0,
+     14.7,
+     58,
+     6.4,
+     0.7,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      -17.6,
+      -3.84,
+      10.3
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      17.6,
+      -3.84,
+      10.3
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      0.0,
+      -9.0,
+      25.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      -25.0,
+      -1.0,
+      45.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      24.0,
+      -1.0,
+      43.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "logis_gauche",
+     "pos": [
+      -13.6,
+      -1.0,
+      1.0
+     ],
+     "largeur": 5,
+     "hauteur": 8.6,
+     "rz": 0.0
+    },
+    {
+     "nom": "logis_droit",
+     "pos": [
+      13.6,
+      -1.0,
+      1.0
+     ],
+     "largeur": 5,
+     "hauteur": 8.6,
+     "rz": 0.0
+    }
+   ],
+   "adosse": "falaise de 52 studs ; l'escalier central mène à un palier ou à une galerie du terrain, z = 13",
+   "lod_fichier": "cruxmont_maison_double_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 100,
+    "Roof": 244,
+    "Stone": 652,
+    "Trim": 608,
+    "Wall": 444,
+    "Wood": 888,
+    "total": 2936
+   }
+  },
+  {
+   "nom": "cruxmont_fonderie_oda",
+   "fichier": "cruxmont_fonderie_oda.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "bâtiment unique",
+   "unique": true,
+   "triangles": {
+    "Glow": 976,
+    "Roof": 4336,
+    "Stone": 956,
+    "Trim": 15038,
+    "Wall": 3066,
+    "Wood": 3152,
+    "total": 27524
+   },
+   "taille": [
+    115.7,
+    89.8,
+    79.0
+   ],
+   "emprise": {
+    "min": [
+     -45.8,
+     -37.2,
+     0.0
+    ],
+    "max": [
+     69.9,
+     52.6,
+     79.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Fonderie de la Fondeuse Oda : haut fourneau cerclé de 68 studs, rampe à wagonnets, sheds de tôle, pont roulant, lit de coulée où chaque barre donne une note.",
+   "collisions": [
+    [
+     0.0,
+     -30.91,
+     0.21,
+     26,
+     8.12,
+     1.0,
+     0.0,
+     9.93
+    ],
+    [
+     53.0,
+     6.0,
+     32.0,
+     22,
+     22,
+     64,
+     0.0,
+     0.0
+    ],
+    [
+     -22.0,
+     -34.0,
+     2.5,
+     7,
+     5,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     22.0,
+     -34.0,
+     2.5,
+     7,
+     5,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     -38.0,
+     0.0,
+     12.4,
+     3,
+     52,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     38.0,
+     0.0,
+     12.4,
+     3,
+     52,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     26.0,
+     12.4,
+     76,
+     3,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -26.0,
+     20.1,
+     18,
+     3,
+     6.6,
+     0.0,
+     0.0
+    ],
+    [
+     -23.5,
+     -26.0,
+     12.4,
+     29.0,
+     3,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     23.5,
+     -26.0,
+     12.4,
+     29.0,
+     3,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.8,
+     74,
+     50,
+     1.6,
+     0.0,
+     0.0
+    ],
+    [
+     32.0,
+     6.0,
+     7.6,
+     11,
+     11,
+     12,
+     0.0,
+     0.0
+    ],
+    [
+     -8.0,
+     6.0,
+     2.1,
+     27,
+     21,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     -34.0,
+     -15.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     -17.0,
+     -15.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -15.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     17.0,
+     -15.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     34.0,
+     -15.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     -34.0,
+     22.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     -17.0,
+     22.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     22.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     17.0,
+     22.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     34.0,
+     22.2,
+     10.6,
+     2,
+     2,
+     18,
+     0.0,
+     0.0
+    ],
+    [
+     -28.0,
+     -16.0,
+     3.4,
+     11,
+     4.6,
+     3.6,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     -9.0,
+     4.1,
+     5,
+     7,
+     5,
+     30.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "feu",
+     "pos": [
+      53.0,
+      6.0,
+      69.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "fumee",
+     "pos": [
+      53.0,
+      6.0,
+      78.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      0.0,
+      -32.0,
+      17.0
+     ],
+     "rz": 0.0,
+     "note": "Oda accorde chaque coulée à l'oreille"
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -11.0,
+      -31.2,
+      11.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      11.0,
+      -31.2,
+      11.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      25.0,
+      6.0,
+      4.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "feu",
+     "pos": [
+      14.6,
+      6.0,
+      13.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      -28.0,
+      -12.0,
+      1.6
+     ],
+     "rz": 0.0,
+     "role": "Oda"
+    },
+    {
+     "genre": "diapason",
+     "pos": [
+      -19.4,
+      -18.0,
+      1.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      -36.6,
+      2.0,
+      14.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -26.0,
+      -8.0,
+      15.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -26.0,
+      14.0,
+      15.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      -8.0,
+      15.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      24.0,
+      -10.0,
+      15.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      18.0,
+      15.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "coulee",
+     "pos": [
+      14.6,
+      -2.0,
+      1.6
+     ],
+     "rz": 0.0,
+     "note": "fête de la Coulée : la poche se vide dans les moules, chaque barre donne sa note"
+    }
+   ],
+   "porte": [
+    {
+     "nom": "entree",
+     "pos": [
+      0.0,
+      -26.0,
+      1.4
+     ],
+     "largeur": 18,
+     "hauteur": 15,
+     "rz": 0.0
+    }
+   ],
+   "interieur": {
+    "fichier": "cruxmont_fonderie_oda_interieur.glb",
+    "triangles": {
+     "Accent": 436,
+     "Glow": 504,
+     "Stone": 752,
+     "Trim": 9948,
+     "Wall": 3112,
+     "Wood": 2440,
+     "total": 17192
+    }
+   },
+   "lod_fichier": "cruxmont_fonderie_oda_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 366,
+    "Roof": 624,
+    "Stone": 292,
+    "Trim": 3356,
+    "Wall": 688,
+    "Wood": 900,
+    "total": 6226
+   }
+  },
+  {
+   "nom": "cruxmont_bouche_mine",
+   "fichier": "cruxmont_bouche_mine.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "bâtiment unique",
+   "unique": true,
+   "triangles": {
+    "Glow": 460,
+    "Roof": 293,
+    "Stone": 1468,
+    "Trim": 8861,
+    "Wall": 1144,
+    "Wood": 4072,
+    "total": 16298
+   },
+   "taille": [
+    116.0,
+    58.5,
+    99.4
+   ],
+   "emprise": {
+    "min": [
+     -58.0,
+     -21.0,
+     0.0
+    ],
+    "max": [
+     58.0,
+     37.5,
+     99.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Entrée de la mine du Fer-Chantant : portail étayé de 22 studs, double voie, treuils et lampes ; à droite, la Galerie murée d'où vient un son sous les pioches.",
+   "collisions": [
+    [
+     -14.0,
+     15.0,
+     11.0,
+     3,
+     32,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     14.0,
+     15.0,
+     11.0,
+     3,
+     32,
+     22,
+     0.0,
+     0.0
+    ],
+    [
+     -5.0,
+     -14.0,
+     3.5,
+     5,
+     7.4,
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     -28.0,
+     -10.0,
+     3.4,
+     8,
+     6,
+     7,
+     0.0,
+     0.0
+    ],
+    [
+     -37.0,
+     12.0,
+     42.0,
+     44,
+     16,
+     84,
+     0.0,
+     0.0
+    ],
+    [
+     37.0,
+     12.0,
+     42.0,
+     44,
+     16,
+     84,
+     0.0,
+     0.0
+    ],
+    [
+     35.0,
+     3.4,
+     8.0,
+     14,
+     3,
+     16,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     12.0,
+     54.0,
+     30,
+     16,
+     60,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     32.0,
+     11.0,
+     28,
+     2,
+     22,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      -10.4,
+      -2.0,
+      15.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -10.4,
+      10.0,
+      15.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -10.4,
+      22.0,
+      15.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -17.0,
+      -13.0,
+      9.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      10.4,
+      -2.0,
+      15.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      10.4,
+      10.0,
+      15.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      10.4,
+      22.0,
+      15.6
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      17.0,
+      -13.0,
+      9.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      0.0,
+      -11.6,
+      22.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "galerie_muree",
+     "pos": [
+      35.0,
+      -3.0,
+      0.0
+     ],
+     "rz": 180.0,
+     "note": "sonne sous les pioches (c7_01) ; le mari d'Oda est derrière le mur"
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      35.0,
+      -2.6,
+      1.2
+     ],
+     "rz": 0.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "mine",
+     "pos": [
+      0.0,
+      -9.0,
+      0.0
+     ],
+     "largeur": 22,
+     "hauteur": 20,
+     "rz": 0.0
+    }
+   ],
+   "adosse": "falaise de 84 à 99 studs ; la galerie s'enfonce jusqu'à y = +32",
+   "lod_fichier": "cruxmont_bouche_mine_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 195,
+    "Stone": 794,
+    "Trim": 2642,
+    "Wall": 312,
+    "Wood": 956,
+    "total": 4899
+   },
+   "lod2_fichier": "cruxmont_bouche_mine_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 58,
+    "Stone": 156,
+    "Trim": 130,
+    "Wall": 72,
+    "Wood": 408,
+    "total": 824
+   }
+  },
+  {
+   "nom": "cruxmont_ascenseur_tour",
+   "fichier": "cruxmont_ascenseur_tour.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "machine",
+   "unique": true,
+   "triangles": {
+    "Glow": 176,
+    "Roof": 968,
+    "Trim": 3936,
+    "Wall": 44,
+    "Wood": 2724,
+    "total": 7848
+   },
+   "taille": [
+    32.6,
+    30.9,
+    112.5
+   ],
+   "emprise": {
+    "min": [
+     -12.1,
+     -17.4,
+     0.0
+    ],
+    "max": [
+     20.5,
+     13.5,
+     112.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wall": [
+     138,
+     142,
+     144
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Ascenseur à contrepoids : tour de charpente de 96 studs, molette de tête, guides, paliers à z = 1,2, 46 et 84. Cabine et contrepoids sont deux modèles à part, à animer en sens inverse.",
+   "collisions": [
+    [
+     0.0,
+     -12.2,
+     45.7,
+     17.2,
+     10.4,
+     0.6,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -12.2,
+     83.7,
+     17.2,
+     10.4,
+     0.6,
+     0.0,
+     0.0
+    ],
+    [
+     16.0,
+     3.0,
+     2.4,
+     8,
+     6,
+     4.8,
+     0.0,
+     0.0
+    ],
+    [
+     -8.4,
+     0.0,
+     47.0,
+     1.8,
+     15.4,
+     92,
+     0.0,
+     0.0
+    ],
+    [
+     8.4,
+     0.0,
+     47.0,
+     1.8,
+     15.4,
+     92,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     6.9,
+     47.0,
+     17,
+     1.8,
+     92,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.6,
+     24,
+     20,
+     1.2,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      -8.4,
+      -10.48,
+      53.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      8.4,
+      -10.48,
+      53.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "palier",
+     "pos": [
+      0.0,
+      -14.0,
+      46.0
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      -8.4,
+      -10.48,
+      91.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      8.4,
+      -10.48,
+      91.8
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "palier",
+     "pos": [
+      0.0,
+      -14.0,
+      84.0
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "palier",
+     "pos": [
+      0.0,
+      -12.0,
+      1.2
+     ],
+     "rz": 180.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      0.0,
+      -7.6,
+      105.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "pnj",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "rz": 180.0,
+     "role": "liftier"
+    }
+   ],
+   "animation": {
+    "cruxmont_ascenseur_cabine": {
+     "pos_bas": [
+      0,
+      -0.6,
+      1.2
+     ],
+     "pos_haut": [
+      0,
+      -0.6,
+      84
+     ]
+    },
+    "cruxmont_ascenseur_contrepoids": {
+     "pos_haut": [
+      0,
+      5.2,
+      78
+     ],
+     "pos_bas": [
+      0,
+      5.2,
+      2
+     ]
+    },
+    "note": "TweenService côté client, plate-forme de collision côté serveur ; 12 à 16 s de bas en haut"
+   },
+   "lod_fichier": "cruxmont_ascenseur_tour_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 70,
+    "Roof": 140,
+    "Trim": 1078,
+    "Wall": 10,
+    "Wood": 1050,
+    "total": 2348
+   }
+  },
+  {
+   "nom": "cruxmont_ascenseur_cabine",
+   "fichier": "cruxmont_ascenseur_cabine.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "machine",
+   "unique": false,
+   "triangles": {
+    "Glow": 44,
+    "Roof": 392,
+    "Trim": 1448,
+    "Wood": 256,
+    "total": 2140
+   },
+   "taille": [
+    12.6,
+    10.6,
+    15.6
+   ],
+   "emprise": {
+    "min": [
+     -6.3,
+     -5.8,
+     0.0
+    ],
+    "max": [
+     6.3,
+     4.8,
+     15.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Cabine grillagée de l'ascenseur, porte de 8,6 studs ouverte vers -Y ; dessus de plancher à z = 0,6.",
+   "collisions": [
+    [
+     0.0,
+     -0.5,
+     0.3,
+     11.2,
+     9,
+     0.6,
+     0.0,
+     0.0
+    ],
+    [
+     -5.3,
+     -0.5,
+     6.0,
+     0.6,
+     9,
+     11,
+     0.0,
+     0.0
+    ],
+    [
+     5.3,
+     -0.5,
+     6.0,
+     0.6,
+     9,
+     11,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     3.8,
+     6.0,
+     10.8,
+     0.6,
+     11,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "levier",
+     "pos": [
+      4.2,
+      -2.4,
+      0.6
+     ],
+     "rz": 90.0
+    }
+   ],
+   "porte": [
+    {
+     "nom": "cabine",
+     "pos": [
+      0.0,
+      -4.7,
+      0.6
+     ],
+     "largeur": 10,
+     "hauteur": 10,
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "cruxmont_ascenseur_cabine_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 20,
+    "Roof": 68,
+    "Trim": 384,
+    "Wood": 84,
+    "total": 556
+   }
+  },
+  {
+   "nom": "cruxmont_ascenseur_contrepoids",
+   "fichier": "cruxmont_ascenseur_contrepoids.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "machine",
+   "unique": false,
+   "triangles": {
+    "Stone": 176,
+    "Trim": 612,
+    "total": 788
+   },
+   "taille": [
+    4.5,
+    2.1,
+    10.7
+   ],
+   "emprise": {
+    "min": [
+     -2.2,
+     -1.0,
+     0.0
+    ],
+    "max": [
+     2.2,
+     1.0,
+     10.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Contrepoids : cage de fer remplie de blocs de minerai et de vieux lingots.",
+   "lod_fichier": "cruxmont_ascenseur_contrepoids_LOD1.glb",
+   "triangles_lod1": {
+    "Stone": 24,
+    "Trim": 140,
+    "total": 164
+   }
+  },
+  {
+   "nom": "rail_droit",
+   "fichier": "rail_droit.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "module de voie",
+   "unique": false,
+   "triangles": {
+    "Trim": 232,
+    "Wood": 352,
+    "total": 584
+   },
+   "taille": [
+    6.5,
+    24.0,
+    0.9
+   ],
+   "emprise": {
+    "min": [
+     -3.3,
+     -12.0,
+     0.0
+    ],
+    "max": [
+     3.2,
+     12.0,
+     0.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Voie de mine droite, 24 studs selon Y, écartement 4, dessus du rail à 0,9.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     0.3,
+     6.2,
+     24,
+     0.6,
+     0.0,
+     0.0
+    ]
+   ],
+   "raccord": "extrémités à y = ±12",
+   "lod_fichier": "rail_droit_LOD1.glb",
+   "triangles_lod1": {
+    "Trim": 72,
+    "Wood": 48,
+    "total": 120
+   }
+  },
+  {
+   "nom": "rail_courbe",
+   "fichier": "rail_courbe.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "module de voie",
+   "unique": false,
+   "triangles": {
+    "Trim": 612,
+    "Wood": 352,
+    "total": 964
+   },
+   "taille": [
+    13.0,
+    21.4,
+    0.9
+   ],
+   "emprise": {
+    "min": [
+     -3.2,
+     0.0,
+     0.0
+    ],
+    "max": [
+     9.8,
+     21.4,
+     0.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Voie courbe à 45 degrés, rayon 28 : entre à l'origine vers +Y.",
+   "raccord": "sortie en (8.20, 19.80), direction tournée de 45 degrés vers +X",
+   "lod_fichier": "rail_courbe_LOD1.glb",
+   "triangles_lod1": {
+    "Trim": 242,
+    "Wood": 46,
+    "total": 288
+   }
+  },
+  {
+   "nom": "rail_butoir",
+   "fichier": "rail_butoir.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "module de voie",
+   "unique": false,
+   "triangles": {
+    "Glow": 44,
+    "Roof": 32,
+    "Trim": 634,
+    "Wood": 364,
+    "total": 1074
+   },
+   "taille": [
+    7.5,
+    13.3,
+    7.8
+   ],
+   "emprise": {
+    "min": [
+     -3.3,
+     -8.0,
+     0.0
+    ],
+    "max": [
+     4.2,
+     5.3,
+     7.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Fin de voie : heurtoir de grosses poutres, tôle tordue par les chocs et lanterne.",
+   "collisions": [
+    [
+     0.0,
+     1.6,
+     2.0,
+     6.6,
+     6,
+     4,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      3.0,
+      0.0,
+      5.6
+     ],
+     "rz": 0.0
+    }
+   ],
+   "lod_fichier": "rail_butoir_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 18,
+    "Trim": 224,
+    "Wood": 78,
+    "total": 320
+   }
+  },
+  {
+   "nom": "wagonnet_vide",
+   "fichier": "wagonnet_vide.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "machine",
+   "unique": false,
+   "triangles": {
+    "Trim": 1540,
+    "Wood": 176,
+    "total": 1716
+   },
+   "taille": [
+    5.3,
+    7.5,
+    5.2
+   ],
+   "emprise": {
+    "min": [
+     -2.6,
+     -3.7,
+     0.0
+    ],
+    "max": [
+     2.6,
+     3.7,
+     5.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Wagonnet de mine riveté, vide ; roule sur une voie de 4 (poser à z = 0,9 sur les rails).",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     2.6,
+     4.8,
+     7.4,
+     5,
+     0.0,
+     0.0
+    ]
+   ],
+   "lod_fichier": "wagonnet_vide_LOD1.glb",
+   "triangles_lod1": {
+    "Trim": 472,
+    "Wood": 40,
+    "total": 512
+   }
+  },
+  {
+   "nom": "wagonnet_plein",
+   "fichier": "wagonnet_plein.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "machine",
+   "unique": false,
+   "triangles": {
+    "Glow": 24,
+    "Stone": 142,
+    "Trim": 1588,
+    "Wood": 176,
+    "total": 1930
+   },
+   "taille": [
+    5.3,
+    7.5,
+    6.0
+   ],
+   "emprise": {
+    "min": [
+     -2.6,
+     -3.7,
+     0.0
+    ],
+    "max": [
+     2.6,
+     3.7,
+     6.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Wagonnet chargé de minerai, quelques géodes luisent.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     3.0,
+     4.8,
+     7.4,
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "lod_fichier": "wagonnet_plein_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 6,
+    "Stone": 30,
+    "Trim": 498,
+    "Wood": 42,
+    "total": 576
+   }
+  },
+  {
+   "nom": "wagonnet_renverse",
+   "fichier": "wagonnet_renverse.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "machine",
+   "unique": false,
+   "triangles": {
+    "Stone": 158,
+    "Trim": 1598,
+    "Wood": 176,
+    "total": 1932
+   },
+   "taille": [
+    12.0,
+    7.5,
+    5.6
+   ],
+   "emprise": {
+    "min": [
+     -3.4,
+     -3.7,
+     0.0
+    ],
+    "max": [
+     8.6,
+     3.7,
+     5.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     102,
+     112,
+     122
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Wagonnet renversé, minerai répandu.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     2.2,
+     5,
+     7.4,
+     4.4,
+     0.0,
+     0.0
+    ]
+   ],
+   "lod_fichier": "wagonnet_renverse_LOD1.glb",
+   "triangles_lod1": {
+    "Stone": 24,
+    "Trim": 504,
+    "Wood": 48,
+    "total": 576
+   }
+  },
+  {
+   "nom": "passerelle_droite",
+   "fichier": "passerelle_droite.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "module de passerelle",
+   "unique": false,
+   "triangles": {
+    "Glow": 44,
+    "Roof": 32,
+    "Trim": 450,
+    "Wood": 1276,
+    "total": 1802
+   },
+   "taille": [
+    24.5,
+    9.9,
+    18.6
+   ],
+   "emprise": {
+    "min": [
+     -12.3,
+     -5.6,
+     0.0
+    ],
+    "max": [
+     12.2,
+     4.3,
+     18.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Passerelle accrochée à la paroi : 24 studs selon X, 7 de large, contrefiches vers la roche (+Y). Origine sous les contrefiches, tablier à z = 10.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     9.7,
+     24,
+     7,
+     0.6,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      0.0,
+      -4.5,
+      16.2
+     ],
+     "rz": 0.0
+    }
+   ],
+   "raccord": "extrémités à x = ±12, tablier z = 10, largeur 7 ; paroi au plan y = +4",
+   "lod_fichier": "passerelle_droite_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 20,
+    "Trim": 134,
+    "Wood": 228,
+    "total": 382
+   }
+  },
+  {
+   "nom": "passerelle_escalier",
+   "fichier": "passerelle_escalier.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "module de passerelle",
+   "unique": false,
+   "triangles": {
+    "Trim": 180,
+    "Wood": 920,
+    "total": 1100
+   },
+   "taille": [
+    18.8,
+    7.5,
+    28.0
+   ],
+   "emprise": {
+    "min": [
+     -9.4,
+     -3.2,
+     0.0
+    ],
+    "max": [
+     9.4,
+     4.3,
+     28.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Volée d'escalier de passerelle : monte de 14 studs sur 18, paliers à z = 10 et z = 24.",
+   "collisions": [
+    [
+     0.31,
+     -0.0,
+     16.61,
+     6,
+     22.8,
+     1.0,
+     270.0,
+     37.87
+    ]
+   ],
+   "raccord": "bas à x = -9 (z = 10), haut à x = +9 (z = 24) ; paroi au plan y = +4",
+   "lod_fichier": "passerelle_escalier_LOD1.glb",
+   "triangles_lod1": {
+    "Trim": 84,
+    "Wood": 180,
+    "total": 264
+   }
+  },
+  {
+   "nom": "passerelle_palier",
+   "fichier": "passerelle_palier.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "module de passerelle",
+   "unique": false,
+   "triangles": {
+    "Glow": 44,
+    "Roof": 32,
+    "Trim": 758,
+    "Wood": 876,
+    "total": 1710
+   },
+   "taille": [
+    14.5,
+    14.5,
+    19.0
+   ],
+   "emprise": {
+    "min": [
+     -6.7,
+     -7.8,
+     0.0
+    ],
+    "max": [
+     7.8,
+     6.7,
+     19.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Palier d'angle sur un pilier d'étais : 12 x 12, tablier à z = 10, relie des passerelles à angle droit.",
+   "collisions": [
+    [
+     0.0,
+     0.0,
+     9.7,
+     12,
+     12,
+     0.6,
+     0.0,
+     0.0
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      6.62,
+      -6.62,
+      16.4
+     ],
+     "rz": 45.0
+    },
+    {
+     "genre": "carillon",
+     "pos": [
+      0.0,
+      -5.9,
+      9.0
+     ],
+     "rz": 0.0
+    }
+   ],
+   "raccord": "ouvert vers -X et +Y ; tablier z = 10",
+   "lod_fichier": "passerelle_palier_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 18,
+    "Trim": 252,
+    "Wood": 240,
+    "total": 510
+   }
+  },
+  {
+   "nom": "passerelle_pont",
+   "fichier": "passerelle_pont.glb",
+   "style": "cruxmont",
+   "lot": 3,
+   "categorie": "module de passerelle",
+   "unique": false,
+   "triangles": {
+    "Glow": 88,
+    "Roof": 64,
+    "Trim": 1692,
+    "Wood": 2112,
+    "total": 3956
+   },
+   "taille": [
+    58.7,
+    10.2,
+    17.3
+   ],
+   "emprise": {
+    "min": [
+     -29.4,
+     -5.9,
+     0.0
+    ],
+    "max": [
+     29.4,
+     4.3,
+     17.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     196,
+     104
+    ],
+    "Roof": [
+     92,
+     88,
+     92
+    ],
+    "Trim": [
+     176,
+     96,
+     58
+    ],
+    "Wood": [
+     122,
+     88,
+     58
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "lacs_altitude",
+    "foret_nuages"
+   ],
+   "notes": "Pont suspendu de 48 studs selon X, creux de 3 studs, chaînes et poteaux ; tablier aux deux bouts à z = 10.",
+   "collisions": [
+    [
+     -18.05,
+     0.0,
+     8.63,
+     6,
+     12.21,
+     0.5,
+     90.0,
+     10.62
+    ],
+    [
+     18.05,
+     -0.0,
+     8.63,
+     6,
+     12.21,
+     0.5,
+     270.0,
+     10.62
+    ],
+    [
+     -6.02,
+     0.0,
+     7.13,
+     6,
+     12.02,
+     0.5,
+     90.0,
+     3.58
+    ],
+    [
+     6.02,
+     -0.0,
+     7.13,
+     6,
+     12.02,
+     0.5,
+     270.0,
+     3.58
+    ]
+   ],
+   "points": [
+    {
+     "genre": "lampe",
+     "pos": [
+      -24.4,
+      -4.83,
+      13.2
+     ],
+     "rz": 0.0
+    },
+    {
+     "genre": "lampe",
+     "pos": [
+      24.4,
+      -4.83,
+      13.2
+     ],
+     "rz": 0.0
+    }
+   ],
+   "raccord": "extrémités à x = ±24, tablier z = 10",
+   "lod_fichier": "passerelle_pont_LOD1.glb",
+   "triangles_lod1": {
+    "Glow": 40,
+    "Trim": 452,
+    "Wood": 312,
+    "total": 804
    }
   }
  ]

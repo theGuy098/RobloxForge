@@ -170,10 +170,97 @@ return function()
 			expect(questNamed(plan, "craft").payload.amount).to.equal(1)
 		end)
 
-		it("une arme forgée n'envoie aucun objectif de quête, seulement le succès", function()
+		-- Règle changée avec l'histoire : « forger » est devenu un objectif (quête c0_02).
+		it("une arme forgée envoie l'objectif « forger » et le succès", function()
 			local plan = GameEventMap.plan("weaponForged", nil)
-			expect(#plan.quests).to.equal(0)
+			expect(questNames(plan)[1]).to.equal("forge")
+			expect(#plan.quests).to.equal(1)
+			expect(plan.quests[1].payload.target).to.equal("arme")
 			expect(statNamed(plan, "weapons_forged", nil).delta).to.equal(1)
+			local named = GameEventMap.plan("weaponForged", { target = "epee" })
+			expect(named.quests[1].payload.target).to.equal("epee")
+		end)
+
+		it("un monstre dit sa zone, son espèce et sa région en un seul évènement", function()
+			local plan = GameEventMap.plan(
+				"monsterKilled",
+				{ zone = "zone_rives", species = "slime_vert", region = "rives" }
+			)
+			expect(#plan.quests).to.equal(1)
+			local payload = questNamed(plan, "kill").payload
+			expect(payload.target).to.equal("zone_rives")
+			expect(payload.species).to.equal("slime_vert")
+			expect(payload.region).to.equal("rives")
+			expect(#plan.stats).to.equal(1)
+		end)
+
+		it("refuse un monstre dont l'espèce, la zone ou la région est mal formée", function()
+			for _, key in { "species", "zone", "region" } do
+				local plan, reason = GameEventMap.plan("monsterKilled", { [key] = 12 })
+				expect(plan).to.never.be.ok()
+				expect(reason).to.equal("invalid_payload")
+			end
+		end)
+
+		it(
+			"une arrivée ouvre l'objectif « aller à » et ne compte que la première fois",
+			function()
+				local again = GameEventMap.plan("placeReached", { target = "hautepine" })
+				expect(questNames(again)[1]).to.equal("zoneEntered:hautepine")
+				expect(questNames(again)[2]).to.equal("reach")
+				expect(#again.stats).to.equal(0)
+				local first = GameEventMap.plan(
+					"placeReached",
+					{ target = "hautepine", region = "sylve_grise", first = true, town = true }
+				)
+				expect(questNamed(first, "reach").payload.region).to.equal("sylve_grise")
+				expect(statNamed(first, "places_discovered", nil).delta).to.equal(1)
+				expect(statNamed(first, "towns_visited", nil).delta).to.equal(1)
+				local spot = GameEventMap.plan("placeReached", { target = "souche", first = true })
+				expect(statNamed(spot, "towns_visited", nil)).to.never.be.ok()
+			end
+		)
+
+		it("une remise exige un PNJ, un matériau et une quantité entière", function()
+			local plan = GameEventMap.plan(
+				"deliveryDone",
+				{ target = "brechemoulin_donneur", item = "fer_brut", amount = 6 }
+			)
+			local payload = questNamed(plan, "deliver").payload
+			expect(payload.item).to.equal("fer_brut")
+			expect(payload.amount).to.equal(6)
+			for _, bad in
+				{
+					{ item = "fer_brut", amount = 6 },
+					{ target = "a", amount = 6 },
+					{ target = "a", item = "b" },
+					{ target = "a", item = "b", amount = 0 },
+					{ target = "a", item = "b", amount = 1.5 },
+					{ target = "a", item = "b", amount = -3 },
+					{ target = "a", item = "b", amount = 0 / 0 },
+				}
+			do
+				expect(GameEventMap.plan("deliveryDone", bad)).to.never.be.ok()
+			end
+		end)
+
+		it("les faits de l'histoire portent une cible et une valeur facultative", function()
+			local names = {
+				choiceMade = "choose",
+				objectUsed = "interact",
+				restTaken = "rest",
+				markUsed = "useMark",
+				escortStep = "escort",
+				dungeonCleared = "dungeon",
+			}
+			for fact, name in names do
+				local plan = GameEventMap.plan(fact, { target = "lanterne", value = "ami" })
+				expect(questNames(plan)[1]).to.equal(name)
+				expect(plan.quests[1].payload.value).to.equal("ami")
+				expect(#plan.stats).to.equal(0)
+				expect(GameEventMap.plan(fact, {})).to.never.be.ok()
+				expect(GameEventMap.plan(fact, { target = "x", value = 3 })).to.never.be.ok()
+			end
 		end)
 
 		it("ne modifie jamais la charge utile reçue", function()
@@ -293,6 +380,48 @@ return function()
 			expect(payload.target).to.equal("vieux_crabe_roi")
 			expect(#ANNOUNCED).to.equal(3)
 			expect(ANNOUNCED[1]).to.equal("vieux_crabe_roi")
+		end)
+	end)
+
+	describe("GameEventMap.arrivals", function()
+		local places = {
+			{ id = "ville", x = 0, z = 0, radius = 100 },
+			{ id = "moulin", x = 60, z = 0, radius = 20 },
+		}
+
+		it("signale chaque entrée une fois, y compris deux lieux imbriqués", function()
+			local entered, inside = GameEventMap.arrivals(places, {}, 60, 0, 10)
+			expect(#entered).to.equal(2)
+			entered, inside = GameEventMap.arrivals(places, inside, 61, 0, 10)
+			expect(#entered).to.equal(0)
+			expect(inside.moulin).to.equal(true)
+		end)
+
+		it("longer la limite ne fait pas arriver dix fois", function()
+			local count = 0
+			local inside = {}
+			for step = 1, 20 do
+				local entered
+				entered, inside =
+					GameEventMap.arrivals(places, inside, 0, if step % 2 == 0 then 99 else 105, 10)
+				count += #entered
+			end
+			expect(count).to.equal(1)
+		end)
+
+		it("revenir après être vraiment sorti compte de nouveau", function()
+			local _, inside = GameEventMap.arrivals(places, {}, 0, 0, 10)
+			_, inside = GameEventMap.arrivals(places, inside, 0, 500, 10)
+			expect(inside.ville).to.never.be.ok()
+			local entered = GameEventMap.arrivals(places, inside, 0, 0, 10)
+			expect(entered[1]).to.equal("ville")
+		end)
+
+		it("une position abîmée ne change rien", function()
+			local before = { ville = true }
+			local entered, inside = GameEventMap.arrivals(places, before, 0 / 0, 0, 10)
+			expect(#entered).to.equal(0)
+			expect(inside).to.equal(before)
 		end)
 	end)
 end

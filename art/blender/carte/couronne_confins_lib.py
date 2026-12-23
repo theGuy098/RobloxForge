@@ -36,6 +36,35 @@ def reg(name, lot, fn, notes, pal_=None, biomes=("hauts_pics_enneiges", "toundra
                        visit=visit, budget=budget, typ=typ))
 
 
+def islands(bm):
+    seen, out = set(), []
+    for f in bm.faces:
+        if f in seen:
+            continue
+        stack, isl = [f], []
+        seen.add(f)
+        while stack:
+            g = stack.pop()
+            isl.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h not in seen:
+                        seen.add(h)
+                        stack.append(h)
+        out.append(isl)
+    return out
+
+
+def signed_volume(isl):
+    vol = 0.0
+    o = isl[0].verts[0].co
+    for f in isl:
+        v = [x.co - o for x in f.verts]
+        for i in range(1, len(v) - 1):
+            vol += v[0].dot(v[i].cross(v[i + 1])) / 6
+    return vol
+
+
 class C(M):
     """Modele avec collisions simples et points d'interet, releves dans le repere courant."""
 
@@ -52,8 +81,30 @@ class C(M):
         v = self.T.to_3x3() @ Vector((1, 0, 0))
         return math.degrees(math.atan2(v.y, v.x))
 
+    def cylx(self, k, a, b, r0, r1=None, n=6, caps=True):
+        super().cylx(k, a, b, r0, r1, n, True)  # Roblox ne dessine pas l'envers : toujours ferme
+
+    def torus(self, k, cx, cy, rows, n, wob=0.0):
+        """Anneau ferme : profil [(z, r)] boucle sur lui-meme puis tourne autour de l'axe."""
+        bm = self.P(k).bm
+        rings = []
+        for z, r in rows:
+            ring = []
+            for i in range(n):
+                a = i / n * TAU
+                rr = r * (1 + (self.rng.uniform(-wob, wob) if wob else 0.0))
+                ring.append(self._v(bm, (cx + math.cos(a) * rr, cy + math.sin(a) * rr, z)))
+            rings.append(ring)
+        for a, b in zip(rings, rings[1:] + rings[:1]):
+            for i in range(n):
+                bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+
     def finish(self):
         parts = super().finish()
+        for p in parts.values():
+            for isl in islands(p.bm):
+                if signed_volume(isl) < 0:
+                    bmesh.ops.reverse_faces(p.bm, faces=isl)
         if "Snow" in parts and self.smooth_snow:
             parts["Snow"].smooth = True
         return parts
@@ -199,8 +250,9 @@ class C(M):
     def drift(self, x0, x1, y0, y1, h=1.2, z=0.0):
         """Congere au pied d'un mur."""
         def f(u, v):
-            return (x0 + (x1 - x0) * u + noise.noise(Vector((u * 7, v * 3, x0))) * 0.7,
-                    y0 + (y1 - y0) * v + noise.noise(Vector((u * 5, v * 2, y0))) * 0.9, z)
+            a = min(1.0, abs(y1 - y0) / 3.0)  # congere etroite : moins de bruit, sinon la surface se replie
+            return (x0 + (x1 - x0) * u + noise.noise(Vector((u * 7, v * 3, x0))) * 0.7 * a,
+                    y0 + (y1 - y0) * v + noise.noise(Vector((u * 5, v * 2, y0))) * 0.9 * a, z)
         nu = max(3, int(abs(x1 - x0) / 2.2))
         self.pad("Snow", f, nu, 3, h, 0.5)
 
@@ -522,6 +574,8 @@ def chimney(m, x, y, z0, z1, s=2.6, fumee=True):
     """Souche de pierre en assises, couronnement, chapeau de neige."""
     h = 1.1 if not m.lod else 4.0
     z, i = z0, 0
+    if m.lod:
+        m.box("Stone", x, y, (z0 + z1) / 2, s - 0.3, s - 0.3, z1 - z0)
     while z < z1 - 0.05:
         dz = min(h, z1 - z)
         for side in range(4):

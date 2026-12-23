@@ -12,6 +12,8 @@ local ArmorData = require(Shared.data.ArmorData)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
 local HudLayout = require(Shared.logic.HudLayout)
+local CombatPulse = require(script.Parent.CombatPulse)
+local HudFade = require(script.Parent.HudFade)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -19,11 +21,7 @@ local ArmorSkillBar = {}
 
 local SLOTS = { "casque", "plastron", "bottes" }
 local KEYS = { Enum.KeyCode.Z, Enum.KeyCode.X, Enum.KeyCode.Y }
-local TINTS: { [string]: Color3 } = {
-	tissu = Color3.fromRGB(150, 130, 255),
-	cuir = Color3.fromRGB(120, 210, 130),
-	plaque = Color3.fromRGB(255, 190, 90),
-}
+local TINTS = Theme.armorSkill
 
 function ArmorSkillBar.start()
 	local touch = TouchMode.isTouch()
@@ -33,18 +31,18 @@ function ArmorSkillBar.start()
 	gui.Name = "ArmorSkillBar"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = -1
+	-- Même repère que la barre d'état : sinon elles se chevauchent sur un téléphone à encoche.
+	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local holder = Theme.frame(gui, Theme.colors.panel, UDim2.fromOffset(side * 3 + 16, side))
-	holder.BackgroundTransparency = 1
+	-- Visible en combat seulement (HudFade). Tactile : rangée centrée au-dessus des compétences de classe, position lue
+	-- dans HudLayout ; l'ancien coin bas gauche recouvrait le joystick.
+	local position, anchor = UDim2.new(0, 24, 1, -78), Vector2.new(0, 1)
 	if touch then
-		-- Tactile : rangée centrée juste au-dessus de la barre de compétences, position lue dans HudLayout.
-		-- L'ancien coin bas gauche recouvrait le joystick.
-		TouchMode.place(holder, "armorbar")
-	else
-		holder.AnchorPoint = Vector2.new(0, 1)
-		holder.Position = UDim2.new(0, 24, 1, -78)
+		position, anchor = TouchMode.spot("armorbar")
 	end
+	local holder =
+		HudFade.group(gui, "skills", UDim2.fromOffset(side * 3 + 16, side), position, anchor)
 
 	local readyAt: { [string]: number } = {}
 	local cooldowns: { [string]: number } = {}
@@ -62,6 +60,7 @@ function ArmorSkillBar.start()
 			return
 		end
 		busy = true
+		CombatPulse.beat()
 		local sent, result = RemoteClient.invoke("UseArmorSkill", slot)
 		busy = false
 		if sent and type(result) == "table" and result.ok then
@@ -96,7 +95,7 @@ function ArmorSkillBar.start()
 			limit.MaxTextSize = 15
 			limit.Parent = name
 		end
-		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
+		local shade = Theme.frame(button, Theme.night.shade, UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
 		shade.Position = UDim2.fromScale(0, 1)
 		shade.BackgroundTransparency = 0.35
@@ -137,12 +136,13 @@ function ArmorSkillBar.start()
 			entry.button.Visible = piece ~= nil
 			if piece then
 				anyWorn = true
-				entry.stroke.Color = TINTS[piece.material] or Color3.new(1, 1, 1)
+				entry.stroke.Color = TINTS[piece.material] or Theme.night.text
 				local label = entry.button:FindFirstChild("Name") :: TextLabel
 				label.Text = piece.skillName
 			end
 		end
 		holder.Visible = anyWorn
+		HudFade.setArmed("armor", anyWorn)
 	end
 
 	-- Dernier état affiché par case : prêt ou en recharge (écriture seulement au changement).

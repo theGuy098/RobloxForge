@@ -14,6 +14,7 @@ local UserInputService = game:GetService("UserInputService")
 local MenuLighting = require(script.Parent.MenuLighting)
 local MenuScene = require(script.Parent.MenuScene)
 local MenuView = require(script.Parent.MenuView)
+local Theme = require(script.Parent.Theme)
 
 local MainMenu = {}
 
@@ -171,7 +172,7 @@ function MainMenu.show(onPlay: () -> ())
 	blocker.Parent = gui
 
 	local black = Instance.new("Frame")
-	black.BackgroundColor3 = Color3.new(0, 0, 0)
+	black.BackgroundColor3 = Theme.night.shade
 	black.BorderSizePixel = 0
 	black.Size = UDim2.fromScale(1, 1)
 	black.ZIndex = 10

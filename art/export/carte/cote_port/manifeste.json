@@ -1,0 +1,9080 @@
+{
+ "version": 1,
+ "domaine": "cote_port",
+ "unite": "1 unite = 1 stud, Z haut dans Blender (GLB : Y haut, donc x, z, -y), base a z = 0, facade vers -Y",
+ "origine": "centre de la parcelle au sol ; l'emprise donne les debords",
+ "collisions": "boites : centre, taille, rz (degres autour de Z), pente (degres autour de l'axe X local, monte vers +Y local)",
+ "textures": "MaterialVariant de art/blender/batiments/textures.py, projetees sans UV",
+ "pieces": {
+  "Wall": "chaux ou craie lisse",
+  "Stone": "craie appareillée",
+  "Roof": "ardoise (sur les maisons : aussi les petites ferrures)",
+  "Wood": "bois flotté blanchi",
+  "WoodB": "bois sombre, coques goudronnées",
+  "Trim": "fer noir",
+  "Rope": "cordages et filets",
+  "Accent": "cuivre verdi, bois peint",
+  "Glow": "lumière (Neon)",
+  "Glass": "vitres transparentes",
+  "Moss": "algues, coquillages",
+  "Sail": "toile, papier, drapeaux",
+  "Sand": "sable",
+  "Foliage_A": "herbe, dessous",
+  "Foliage_B": "herbe, dessus"
+ },
+ "modeles": [
+  {
+   "nom": "mareval_maison_1_redents",
+   "titre": "Maison du négociant",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_1_redents.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 8474,
+    "Accent": 1436,
+    "Glow": 91,
+    "Roof": 3240,
+    "Stone": 2530,
+    "Wall": 178,
+    "Wood": 999
+   },
+   "taille": [
+    20.5,
+    35.8,
+    62.8
+   ],
+   "emprise": {
+    "x": [
+     -10.26,
+     10.26
+    ],
+    "y": [
+     -19.56,
+     16.23
+    ],
+    "z": [
+     0.0,
+     62.75
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 20. Pignon à redents, porte haute et palan.",
+   "poids_ko": 423,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      28.5
+     ],
+     "taille": [
+      20,
+      28.0,
+      57
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -2.0,
+      -16.6,
+      10.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_maison_1_redents_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1868,
+    "Accent": 504,
+    "Glow": 68,
+    "Roof": 140,
+    "Stone": 792,
+    "Wall": 122,
+    "Wood": 242
+   },
+   "lod2_fichier": "mareval_maison_1_redents_LOD2.glb",
+   "triangles_lod2": {
+    "total": 454,
+    "Accent": 34,
+    "Glow": 32,
+    "Roof": 24,
+    "Stone": 282,
+    "Wall": 20,
+    "Wood": 62
+   }
+  },
+  {
+   "nom": "mareval_maison_2_ardoise",
+   "titre": "Maison d'ardoise",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_2_ardoise.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 8785,
+    "Accent": 1277,
+    "Glow": 93,
+    "Roof": 5136,
+    "Stone": 672,
+    "Wall": 356,
+    "Wood": 1251
+   },
+   "taille": [
+    16.8,
+    34.4,
+    76.0
+   ],
+   "emprise": {
+    "x": [
+     -8.4,
+     8.4
+    ],
+    "y": [
+     -18.2,
+     16.21
+    ],
+    "z": [
+     0.0,
+     76.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 16. Façade d'ardoise, oriel de cuivre, pignon très pointu.",
+   "poids_ko": 456,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      35.0
+     ],
+     "taille": [
+      16,
+      28.0,
+      70
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      0.2,
+      -16.6,
+      9.85
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_maison_2_ardoise_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1491,
+    "Accent": 583,
+    "Glow": 76,
+    "Roof": 72,
+    "Stone": 224,
+    "Wall": 256,
+    "Wood": 280
+   },
+   "lod2_fichier": "mareval_maison_2_ardoise_LOD2.glb",
+   "triangles_lod2": {
+    "total": 407,
+    "Accent": 115,
+    "Glow": 40,
+    "Roof": 48,
+    "Stone": 48,
+    "Wall": 52,
+    "Wood": 104
+   }
+  },
+  {
+   "nom": "mareval_maison_3_accastilleur",
+   "titre": "L'accastilleur",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_3_accastilleur.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 7128,
+    "Accent": 1132,
+    "Glass": 12,
+    "Glow": 56,
+    "Roof": 3006,
+    "Stone": 730,
+    "Wood": 2192
+   },
+   "taille": [
+    20.3,
+    32.5,
+    64.8
+   ],
+   "emprise": {
+    "x": [
+     -10.15,
+     10.15
+    ],
+    "y": [
+     -17.66,
+     14.82
+    ],
+    "z": [
+     0.0,
+     64.75
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glass": [
+     170,
+     196,
+     200
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 20, visitable. Pans de bois à deux encorbellements, étal.",
+   "poids_ko": 347,
+   "porte": {
+    "pos": [
+     -5.8,
+     -16.5,
+     0.5
+    ],
+    "largeur": 4.6,
+    "hauteur": 8.6,
+    "regard": "-Y"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -9.55,
+      0.0,
+      15.25
+     ],
+     "taille": [
+      0.9,
+      28,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.55,
+      0.0,
+      15.25
+     ],
+     "taille": [
+      0.9,
+      28,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      13.55,
+      15.25
+     ],
+     "taille": [
+      20,
+      0.9,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.05,
+      -13.55,
+      15.25
+     ],
+     "taille": [
+      1.9,
+      0.9,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.25,
+      -13.55,
+      15.25
+     ],
+     "taille": [
+      13.5,
+      0.9,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.8,
+      -13.55,
+      19.8
+     ],
+     "taille": [
+      4.6,
+      0.9,
+      21.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "taille": [
+      20,
+      28,
+      0.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.55,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      14.9,
+      28,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.45,
+      12.25,
+      15.0
+     ],
+     "taille": [
+      5.1,
+      3.5,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.45,
+      -12.45,
+      15.0
+     ],
+     "taille": [
+      5.1,
+      3.1,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      30.0
+     ],
+     "taille": [
+      20,
+      28,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      45.0
+     ],
+     "taille": [
+      20,
+      30,
+      29
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -9.0,
+      -16.0,
+      9.95
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "interieur": "mareval_maison_3_interieur",
+   "lod_fichier": "mareval_maison_3_accastilleur_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1624,
+    "Accent": 384,
+    "Glass": 12,
+    "Glow": 48,
+    "Roof": 178,
+    "Stone": 406,
+    "Wood": 596
+   },
+   "lod2_fichier": "mareval_maison_3_accastilleur_LOD2.glb",
+   "triangles_lod2": {
+    "total": 432,
+    "Accent": 24,
+    "Glow": 12,
+    "Roof": 116,
+    "Stone": 188,
+    "Wood": 92
+   }
+  },
+  {
+   "nom": "mareval_maison_4_poupe",
+   "titre": "Le château de poupe",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_4_poupe.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 10890,
+    "Accent": 3530,
+    "Glow": 316,
+    "Roof": 3524,
+    "Stone": 1222,
+    "Wall": 54,
+    "WoodB": 2244
+   },
+   "taille": [
+    24.5,
+    36.9,
+    65.8
+   ],
+   "emprise": {
+    "x": [
+     -12.24,
+     12.24
+    ],
+    "y": [
+     -20.65,
+     16.23
+    ],
+    "z": [
+     0.0,
+     65.75
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wall": "RF_platre",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 24. Façade faite de l'arrière d'un vaisseau.",
+   "poids_ko": 523,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      30.0
+     ],
+     "taille": [
+      24,
+      28.0,
+      60
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -8.6,
+      -19.4,
+      49.35
+     ],
+     "portee": 36,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      0.0,
+      -19.4,
+      53.4
+     ],
+     "portee": 48,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      8.6,
+      -19.4,
+      49.35
+     ],
+     "portee": 36,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -4.6,
+      -16.0,
+      9.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      4.6,
+      -16.0,
+      9.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_maison_4_poupe_LOD1.glb",
+   "triangles_lod1": {
+    "total": 2282,
+    "Accent": 968,
+    "Glow": 240,
+    "Roof": 72,
+    "Stone": 320,
+    "Wall": 54,
+    "WoodB": 628
+   },
+   "lod2_fichier": "mareval_maison_4_poupe_LOD2.glb",
+   "triangles_lod2": {
+    "total": 556,
+    "Accent": 200,
+    "Glow": 60,
+    "Roof": 24,
+    "Stone": 94,
+    "Wall": 18,
+    "WoodB": 160
+   }
+  },
+  {
+   "nom": "mareval_maison_5_tilda",
+   "titre": "Maison de Tilda",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_5_tilda.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 9387,
+    "Accent": 1216,
+    "Glass": 19,
+    "Glow": 118,
+    "Roof": 3382,
+    "Wall": 3148,
+    "Wood": 1504
+   },
+   "taille": [
+    21.6,
+    31.9,
+    62.0
+   ],
+   "emprise": {
+    "x": [
+     -10.8,
+     10.8
+    ],
+    "y": [
+     -17.22,
+     14.71
+    ],
+    "z": [
+     0.0,
+     62.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glass": [
+     170,
+     196,
+     200
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 20, visitable. Pignon en cloche, balcon et filet.",
+   "poids_ko": 467,
+   "porte": {
+    "pos": [
+     -4.6,
+     -16.5,
+     0.5
+    ],
+    "largeur": 4.6,
+    "hauteur": 8.6,
+    "regard": "-Y"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -9.55,
+      0.0,
+      15.25
+     ],
+     "taille": [
+      0.9,
+      28,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.55,
+      0.0,
+      15.25
+     ],
+     "taille": [
+      0.9,
+      28,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      13.55,
+      15.25
+     ],
+     "taille": [
+      20,
+      0.9,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.45,
+      -13.55,
+      15.25
+     ],
+     "taille": [
+      3.1,
+      0.9,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.85,
+      -13.55,
+      15.25
+     ],
+     "taille": [
+      12.3,
+      0.9,
+      30.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.6,
+      -13.55,
+      19.8
+     ],
+     "taille": [
+      4.6,
+      0.9,
+      21.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "taille": [
+      20,
+      28,
+      0.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.55,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      14.9,
+      28,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.45,
+      12.25,
+      15.0
+     ],
+     "taille": [
+      5.1,
+      3.5,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.45,
+      -12.45,
+      15.0
+     ],
+     "taille": [
+      5.1,
+      3.1,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      30.0
+     ],
+     "taille": [
+      20,
+      28,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      42.5
+     ],
+     "taille": [
+      20,
+      28,
+      24
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -0.6,
+      -16.6,
+      10.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      0.0,
+      -15.6,
+      28.45
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "interieur": "mareval_maison_5_interieur",
+   "lod_fichier": "mareval_maison_5_tilda_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1874,
+    "Accent": 468,
+    "Glass": 16,
+    "Glow": 90,
+    "Roof": 304,
+    "Wall": 920,
+    "Wood": 76
+   },
+   "lod2_fichier": "mareval_maison_5_tilda_LOD2.glb",
+   "triangles_lod2": {
+    "total": 450,
+    "Accent": 10,
+    "Glow": 18,
+    "Roof": 64,
+    "Wall": 338,
+    "Wood": 20
+   }
+  },
+  {
+   "nom": "mareval_maison_6_vigie",
+   "titre": "La vigie",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_6_vigie.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 7544,
+    "Accent": 1828,
+    "Glow": 90,
+    "Roof": 2112,
+    "Stone": 1454,
+    "Wall": 134,
+    "Wood": 1926
+   },
+   "taille": [
+    16.4,
+    33.5,
+    82.6
+   ],
+   "emprise": {
+    "x": [
+     -8.2,
+     8.15
+    ],
+    "y": [
+     -17.22,
+     16.24
+    ],
+    "z": [
+     0.0,
+     82.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 16. Belvédère de cuivre au-dessus des toits.",
+   "poids_ko": 381,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      32.0
+     ],
+     "taille": [
+      16,
+      28.0,
+      64
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "vigie",
+     "type": "vue",
+     "pos": [
+      0.0,
+      -5.4,
+      64.6
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -0.6,
+      -16.6,
+      10.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_maison_6_vigie_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1716,
+    "Accent": 664,
+    "Glow": 82,
+    "Roof": 86,
+    "Stone": 336,
+    "Wall": 134,
+    "Wood": 414
+   },
+   "lod2_fichier": "mareval_maison_6_vigie_LOD2.glb",
+   "triangles_lod2": {
+    "total": 546,
+    "Accent": 202,
+    "Glow": 46,
+    "Roof": 24,
+    "Stone": 96,
+    "Wall": 62,
+    "Wood": 116
+   }
+  },
+  {
+   "nom": "mareval_maison_7_passage",
+   "titre": "La maison du passage",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_7_passage.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 8537,
+    "Accent": 1685,
+    "Glow": 230,
+    "Roof": 2874,
+    "Stone": 2684,
+    "Wall": 140,
+    "Wood": 924
+   },
+   "taille": [
+    24.3,
+    32.1,
+    66.8
+   ],
+   "emprise": {
+    "x": [
+     -12.15,
+     12.15
+    ],
+    "y": [
+     -17.22,
+     14.89
+    ],
+    "z": [
+     0.0,
+     66.75
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 24. Passage voûté de 8 studs vers la rue de derrière, toit brisé.",
+   "poids_ko": 433,
+   "collisions": [
+    {
+     "centre": [
+      -4.5,
+      0.0,
+      21.0
+     ],
+     "taille": [
+      15,
+      28,
+      42
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.5,
+      0.0,
+      21.0
+     ],
+     "taille": [
+      1,
+      28,
+      42
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.0,
+      0.0,
+      27.0
+     ],
+     "taille": [
+      8,
+      28,
+      30
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "taille": [
+      24,
+      28,
+      16
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.0,
+      0.0,
+      0.12
+     ],
+     "taille": [
+      8,
+      28,
+      0.24
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      7.0,
+      -3.5,
+      9.5
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      7.0,
+      3.5,
+      9.5
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -4.9,
+      -16.6,
+      9.85
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      1.4,
+      -16.0,
+      10.25
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "passage_sud",
+     "type": "passage",
+     "pos": [
+      7.0,
+      -14.0,
+      0.24
+     ]
+    },
+    {
+     "nom": "passage_nord",
+     "type": "passage",
+     "pos": [
+      7.0,
+      14.0,
+      0.24
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_maison_7_passage_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1937,
+    "Accent": 809,
+    "Glow": 186,
+    "Roof": 84,
+    "Stone": 594,
+    "Wall": 132,
+    "Wood": 132
+   },
+   "lod2_fichier": "mareval_maison_7_passage_LOD2.glb",
+   "triangles_lod2": {
+    "total": 559,
+    "Accent": 123,
+    "Glow": 42,
+    "Roof": 36,
+    "Stone": 236,
+    "Wall": 78,
+    "Wood": 44
+   }
+  },
+  {
+   "nom": "mareval_maison_8_flotte",
+   "titre": "La maison de bois flotté",
+   "lot": 1,
+   "categorie": "maison",
+   "fichier": "mareval_maison_8_flotte.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 8988,
+    "Accent": 810,
+    "Glow": 62,
+    "Roof": 4486,
+    "Stone": 636,
+    "Wood": 2356,
+    "WoodB": 638
+   },
+   "taille": [
+    17.4,
+    36.5,
+    59.8
+   ],
+   "emprise": {
+    "x": [
+     -8.94,
+     8.41
+    ],
+    "y": [
+     -20.23,
+     16.23
+    ],
+    "z": [
+     0.0,
+     59.75
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     96,
+     128,
+     140
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Largeur 16. Planches de naufrage, faîte affaissé.",
+   "poids_ko": 450,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      29.0
+     ],
+     "taille": [
+      16,
+      28.0,
+      58
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      0.4,
+      -16.2,
+      9.45
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_maison_8_flotte_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1576,
+    "Accent": 230,
+    "Glow": 54,
+    "Roof": 314,
+    "Stone": 226,
+    "Wood": 512,
+    "WoodB": 240
+   },
+   "lod2_fichier": "mareval_maison_8_flotte_LOD2.glb",
+   "triangles_lod2": {
+    "total": 296,
+    "Accent": 14,
+    "Glow": 18,
+    "Roof": 56,
+    "Stone": 84,
+    "Wood": 50,
+    "WoodB": 74
+   }
+  },
+  {
+   "nom": "quai_droit",
+   "titre": "Quai droit",
+   "lot": 1,
+   "categorie": "quai",
+   "fichier": "quai_droit.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 3452,
+    "Moss": 408,
+    "Rope": 592,
+    "Sail": 442,
+    "Stone": 876,
+    "Trim": 984,
+    "Wood": 150
+   },
+   "taille": [
+    24.0,
+    17.7,
+    14.5
+   ],
+   "emprise": {
+    "x": [
+     -12.0,
+     12.0
+    ],
+    "y": [
+     -9.73,
+     8.0
+    ],
+    "z": [
+     0.0,
+     14.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Moss": "RF_gazon",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Module 24 x 16, dessus à z 12, mer en -Y.",
+   "poids_ko": 152,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "taille": [
+      24,
+      16,
+      12.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "amarre",
+     "type": "amarre",
+     "pos": [
+      -5.0,
+      -8.5,
+      12.0
+     ]
+    }
+   ],
+   "lod_fichier": "quai_droit_LOD1.glb",
+   "triangles_lod1": {
+    "total": 708,
+    "Moss": 96,
+    "Rope": 26,
+    "Stone": 26,
+    "Trim": 464,
+    "Wood": 96
+   },
+   "lod2_fichier": "quai_droit_LOD2.glb",
+   "triangles_lod2": {
+    "total": 122,
+    "Stone": 26,
+    "Wood": 96
+   }
+  },
+  {
+   "nom": "quai_coin",
+   "titre": "Quai d'angle",
+   "lot": 1,
+   "categorie": "quai",
+   "fichier": "quai_coin.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 3352,
+    "Accent": 92,
+    "Glow": 44,
+    "Moss": 384,
+    "Rope": 204,
+    "Sail": 416,
+    "Stone": 1362,
+    "Trim": 700,
+    "Wood": 150
+   },
+   "taille": [
+    17.7,
+    17.7,
+    24.5
+   ],
+   "emprise": {
+    "x": [
+     -8.0,
+     9.73
+    ],
+    "y": [
+     -9.73,
+     8.0
+    ],
+    "z": [
+     0.0,
+     24.53
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Moss": "RF_gazon",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Module 16 x 16, mer en -Y et +X, borne-lanterne.",
+   "poids_ko": 154,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "taille": [
+      16,
+      16,
+      12.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      6.0,
+      -6.0,
+      22.08
+     ],
+     "portee": 32,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "quai_coin_LOD1.glb",
+   "triangles_lod1": {
+    "total": 836,
+    "Accent": 76,
+    "Glow": 36,
+    "Moss": 96,
+    "Stone": 240,
+    "Trim": 292,
+    "Wood": 96
+   },
+   "lod2_fichier": "quai_coin_LOD2.glb",
+   "triangles_lod2": {
+    "total": 248,
+    "Stone": 158,
+    "Wood": 90
+   }
+  },
+  {
+   "nom": "quai_escalier",
+   "titre": "Escalier d'embarquement",
+   "lot": 1,
+   "categorie": "quai",
+   "fichier": "quai_escalier.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 2868,
+    "Accent": 92,
+    "Glow": 44,
+    "Moss": 384,
+    "Rope": 268,
+    "Sail": 338,
+    "Stone": 1106,
+    "Trim": 608,
+    "Wood": 28
+   },
+   "taille": [
+    24.1,
+    16.7,
+    16.8
+   ],
+   "emprise": {
+    "x": [
+     -12.0,
+     12.11
+    ],
+    "y": [
+     -8.68,
+     8.0
+    ],
+    "z": [
+     0.0,
+     16.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Moss": "RF_gazon",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Module 24 x 16, marches jusqu'à z 2,4.",
+   "poids_ko": 140,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      2.5,
+      6.0
+     ],
+     "taille": [
+      24,
+      11,
+      12.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.0,
+      -5.5,
+      6.0
+     ],
+     "taille": [
+      4,
+      5,
+      12.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.25,
+      -5.5,
+      1.2
+     ],
+     "taille": [
+      3.5,
+      5,
+      2.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      -5.5,
+      6.77
+     ],
+     "taille": [
+      5.0,
+      19.09,
+      1.0
+     ],
+     "rz": 90.0,
+     "pente": 30.2
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      9.8,
+      -5.1,
+      9.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "quai_escalier_LOD1.glb",
+   "triangles_lod1": {
+    "total": 570,
+    "Accent": 76,
+    "Glow": 36,
+    "Moss": 88,
+    "Rope": 24,
+    "Stone": 140,
+    "Trim": 194,
+    "Wood": 12
+   },
+   "lod2_fichier": "quai_escalier_LOD2.glb",
+   "triangles_lod2": {
+    "total": 140,
+    "Stone": 140
+   }
+  },
+  {
+   "nom": "quai_cale",
+   "titre": "Cale de halage",
+   "lot": 1,
+   "categorie": "quai",
+   "fichier": "quai_cale.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 2844,
+    "Moss": 408,
+    "Rope": 326,
+    "Sail": 208,
+    "Stone": 1488,
+    "Wood": 414
+   },
+   "taille": [
+    24.5,
+    40.6,
+    16.5
+   ],
+   "emprise": {
+    "x": [
+     -12.25,
+     12.24
+    ],
+    "y": [
+     -32.5,
+     8.07
+    ],
+    "z": [
+     0.0,
+     16.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Moss": "RF_gazon",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Module de 24 de large, pente de 28 studs vers la mer, cabestan.",
+   "poids_ko": 142,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      2.0,
+      6.0
+     ],
+     "taille": [
+      24,
+      12,
+      12.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -17.7,
+      5.31
+     ],
+     "taille": [
+      20.8,
+      30.46,
+      1.5
+     ],
+     "rz": -0.0,
+     "pente": 23.2
+    },
+    {
+     "centre": [
+      -11.2,
+      -17.44,
+      5.56
+     ],
+     "taille": [
+      1.6,
+      30.19,
+      3
+     ],
+     "rz": -0.0,
+     "pente": 22.0
+    },
+    {
+     "centre": [
+      11.2,
+      -17.44,
+      5.56
+     ],
+     "taille": [
+      1.6,
+      30.19,
+      3
+     ],
+     "rz": -0.0,
+     "pente": 22.0
+    },
+    {
+     "centre": [
+      0.0,
+      4.2,
+      14.2
+     ],
+     "taille": [
+      2.8,
+      2.8,
+      4.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod_fichier": "quai_cale_LOD1.glb",
+   "triangles_lod1": {
+    "total": 440,
+    "Moss": 96,
+    "Rope": 98,
+    "Stone": 56,
+    "Wood": 190
+   },
+   "lod2_fichier": "quai_cale_LOD2.glb",
+   "triangles_lod2": {
+    "total": 210,
+    "Stone": 50,
+    "Wood": 160
+   }
+  },
+  {
+   "nom": "mareval_entrepot",
+   "titre": "Entrepôt à palan",
+   "lot": 1,
+   "categorie": "entrepot",
+   "fichier": "mareval_entrepot.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 19366,
+    "Accent": 842,
+    "Glow": 298,
+    "Roof": 2820,
+    "Rope": 340,
+    "Sail": 244,
+    "Stone": 8476,
+    "Trim": 2468,
+    "Wood": 3878
+   },
+   "taille": [
+    45.4,
+    45.7,
+    65.1
+   ],
+   "emprise": {
+    "x": [
+     -22.71,
+     22.71
+    ],
+    "y": [
+     -28.01,
+     17.71
+    ],
+    "z": [
+     0.0,
+     65.05
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_taille",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Bâtiment unique, 44 x 34, trois portes hautes sous guérite de levage.",
+   "poids_ko": 955,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      21.5
+     ],
+     "taille": [
+      44,
+      34,
+      43
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      48.0
+     ],
+     "taille": [
+      30,
+      34,
+      12
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -7.3,
+      -21.0,
+      11.48
+     ],
+     "portee": 30,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      7.3,
+      -21.0,
+      11.48
+     ],
+     "portee": 30,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_entrepot_LOD1.glb",
+   "triangles_lod1": {
+    "total": 3772,
+    "Accent": 264,
+    "Glow": 192,
+    "Roof": 48,
+    "Rope": 70,
+    "Sail": 132,
+    "Stone": 1948,
+    "Trim": 318,
+    "Wood": 800
+   },
+   "lod2_fichier": "mareval_entrepot_LOD2.glb",
+   "triangles_lod2": {
+    "total": 902,
+    "Accent": 76,
+    "Glow": 120,
+    "Roof": 48,
+    "Stone": 466,
+    "Wood": 192
+   }
+  },
+  {
+   "nom": "mareval_grande_grue",
+   "titre": "La grande grue",
+   "lot": 1,
+   "categorie": "grue",
+   "fichier": "mareval_grande_grue.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 12992,
+    "Accent": 280,
+    "Glow": 94,
+    "Roof": 2368,
+    "Rope": 1276,
+    "Sail": 366,
+    "Stone": 794,
+    "Trim": 2196,
+    "Wood": 5618
+   },
+   "taille": [
+    30.0,
+    56.4,
+    63.2
+   ],
+   "emprise": {
+    "x": [
+     -14.16,
+     15.86
+    ],
+    "y": [
+     -36.57,
+     19.81
+    ],
+    "z": [
+     0.0,
+     63.18
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Grue à deux roues de marche, volée de 27 studs au-delà du socle.",
+   "poids_ko": 570,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      6.5
+     ],
+     "taille": [
+      17,
+      17,
+      13
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      27.0
+     ],
+     "taille": [
+      12,
+      15,
+      25
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -6.4,
+      -8.9,
+      34.97
+     ],
+     "portee": 32,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      6.4,
+      -8.9,
+      34.97
+     ],
+     "portee": 32,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "charge",
+     "type": "charge",
+     "pos": [
+      0.0,
+      -33.6,
+      13.0
+     ]
+    }
+   ],
+   "lod_fichier": "mareval_grande_grue_LOD1.glb",
+   "triangles_lod1": {
+    "total": 3506,
+    "Accent": 212,
+    "Glow": 78,
+    "Roof": 48,
+    "Rope": 298,
+    "Sail": 198,
+    "Stone": 182,
+    "Trim": 456,
+    "Wood": 2034
+   },
+   "lod2_fichier": "mareval_grande_grue_LOD2.glb",
+   "triangles_lod2": {
+    "total": 978,
+    "Accent": 12,
+    "Glow": 6,
+    "Roof": 32,
+    "Stone": 64,
+    "Trim": 24,
+    "Wood": 840
+   }
+  },
+  {
+   "nom": "chaine_tour_treuil",
+   "titre": "Tour du Treuil",
+   "lot": 1,
+   "categorie": "chaine",
+   "fichier": "chaine_tour_treuil.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 9102,
+    "Accent": 566,
+    "Glow": 134,
+    "Moss": 360,
+    "Stone": 3932,
+    "Trim": 3824,
+    "Wood": 286
+   },
+   "taille": [
+    36.6,
+    28.5,
+    71.9
+   ],
+   "emprise": {
+    "x": [
+     -13.77,
+     22.82
+    ],
+    "y": [
+     -14.75,
+     13.77
+    ],
+    "z": [
+     0.0,
+     71.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Moss": "RF_gazon",
+    "Stone": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Tour ouest : la chaîne sort en +X à z 14 et finit en x 22, z 5,4.",
+   "poids_ko": 362,
+   "porte": {
+    "pos": [
+     0.0,
+     -12.4,
+     6.5
+    ],
+    "largeur": 4.6,
+    "hauteur": 8.6,
+    "regard": "-Y"
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      18.5
+     ],
+     "taille": [
+      17,
+      17,
+      37
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "taille": [
+      18,
+      18,
+      4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      3.2,
+      -12.4,
+      13.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal_treuil",
+     "type": "feu",
+     "pos": [
+      0.0,
+      -3.5,
+      61.8
+     ],
+     "portee": 60,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "treuil",
+     "type": "interaction",
+     "pos": [
+      0.0,
+      0.0,
+      37.0
+     ]
+    }
+   ],
+   "lod_fichier": "chaine_tour_treuil_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1712,
+    "Accent": 358,
+    "Glow": 102,
+    "Moss": 80,
+    "Stone": 842,
+    "Trim": 226,
+    "Wood": 104
+   },
+   "lod2_fichier": "chaine_tour_treuil_LOD2.glb",
+   "triangles_lod2": {
+    "total": 679,
+    "Accent": 108,
+    "Glow": 26,
+    "Stone": 441,
+    "Trim": 52,
+    "Wood": 52
+   }
+  },
+  {
+   "nom": "chaine_tour_cloche",
+   "titre": "Tour de la Cloche",
+   "lot": 1,
+   "categorie": "chaine",
+   "fichier": "chaine_tour_cloche.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 6382,
+    "Accent": 584,
+    "Glow": 118,
+    "Moss": 360,
+    "Roof": 572,
+    "Rope": 20,
+    "Stone": 2666,
+    "Trim": 1766,
+    "Wood": 296
+   },
+   "taille": [
+    35.6,
+    26.7,
+    58.9
+   ],
+   "emprise": {
+    "x": [
+     -22.22,
+     13.35
+    ],
+    "y": [
+     -13.92,
+     12.83
+    ],
+    "z": [
+     0.0,
+     58.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Moss": "RF_gazon",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Tour est en ruine : la chaîne sort en -X et finit en x -21,4, z 5,4.",
+   "poids_ko": 278,
+   "porte": {
+    "pos": [
+     0.0,
+     -12.5,
+     2.4
+    ],
+    "largeur": 4.6,
+    "hauteur": 8.6,
+    "regard": "-Y"
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      15.6,
+      15.6,
+      30
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.1,
+      0.0,
+      32.5
+     ],
+     "taille": [
+      1.9,
+      5.6,
+      5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.02,
+      5.02,
+      32.5
+     ],
+     "taille": [
+      1.9,
+      5.6,
+      5
+     ],
+     "rz": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.1,
+      0.0,
+      32.5
+     ],
+     "taille": [
+      1.9,
+      5.6,
+      5
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.02,
+      -5.02,
+      32.5
+     ],
+     "taille": [
+      1.9,
+      5.6,
+      5
+     ],
+     "rz": 225.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      -7.1,
+      32.5
+     ],
+     "taille": [
+      1.9,
+      5.6,
+      5
+     ],
+     "rz": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.02,
+      -5.02,
+      32.5
+     ],
+     "taille": [
+      1.9,
+      5.6,
+      5
+     ],
+     "rz": 315.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -3.0,
+      -12.5,
+      10.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      2.6,
+      -3.9,
+      41.45
+     ],
+     "portee": 31,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "cloche",
+     "type": "interaction",
+     "pos": [
+      0.0,
+      -2.4,
+      30.2
+     ]
+    }
+   ],
+   "lod_fichier": "chaine_tour_cloche_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1462,
+    "Accent": 388,
+    "Glow": 102,
+    "Moss": 80,
+    "Roof": 32,
+    "Rope": 14,
+    "Stone": 416,
+    "Trim": 264,
+    "Wood": 166
+   },
+   "lod2_fichier": "chaine_tour_cloche_LOD2.glb",
+   "triangles_lod2": {
+    "total": 476,
+    "Accent": 104,
+    "Roof": 22,
+    "Stone": 226,
+    "Trim": 48,
+    "Wood": 76
+   }
+  },
+  {
+   "nom": "chaine_travee",
+   "titre": "Chaîne du port",
+   "lot": 1,
+   "categorie": "chaine",
+   "fichier": "chaine_travee.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 4498,
+    "Moss": 432,
+    "Sail": 468,
+    "Trim": 3112,
+    "Wood": 486
+   },
+   "taille": [
+    49.7,
+    14.3,
+    6.7
+   ],
+   "emprise": {
+    "x": [
+     -24.83,
+     24.83
+    ],
+    "y": [
+     -7.18,
+     7.09
+    ],
+    "z": [
+     0.0,
+     6.74
+    ]
+   },
+   "couleurs_defaut": {
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Moss": "RF_gazon",
+    "Sail": "RF_papier",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Travée de 48 studs sur flotteurs, à répéter suivant X ; chaîne à z 5,4 (poser à la hauteur de l'eau moins 2).",
+   "poids_ko": 176,
+   "collisions": [
+    {
+     "centre": [
+      -16.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      6.4,
+      13.4,
+      2.2
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      6.4,
+      13.4,
+      2.2
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      6.4,
+      13.4,
+      2.2
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.4
+     ],
+     "taille": [
+      48,
+      1.6,
+      2.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod_fichier": "chaine_travee_LOD1.glb",
+   "triangles_lod1": {
+    "total": 834,
+    "Moss": 96,
+    "Trim": 414,
+    "Wood": 324
+   },
+   "lod2_fichier": "chaine_travee_LOD2.glb",
+   "triangles_lod2": {
+    "total": 324,
+    "Wood": 324
+   }
+  },
+  {
+   "nom": "mareval_maison_3_interieur",
+   "titre": "L'accastilleur, intérieur",
+   "lot": 1,
+   "categorie": "interieur",
+   "fichier": "mareval_maison_3_interieur.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 23806,
+    "Accent": 3184,
+    "Glow": 652,
+    "Rope": 7482,
+    "Sail": 908,
+    "Stone": 1184,
+    "Trim": 3420,
+    "Wood": 6670,
+    "WoodB": 306
+   },
+   "taille": [
+    18.6,
+    26.2,
+    29.6
+   ],
+   "emprise": {
+    "x": [
+     -9.3,
+     9.31
+    ],
+    "y": [
+     -13.12,
+     13.11
+    ],
+    "z": [
+     0.0,
+     29.62
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_taille",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Même origine que la maison 3. À charger à moins de 120 studs.",
+   "poids_ko": 925,
+   "collisions": [
+    {
+     "centre": [
+      7.05,
+      -0.03,
+      7.75
+     ],
+     "taille": [
+      4.1,
+      26.13,
+      0.6
+     ],
+     "rz": -0.0,
+     "pente": 35.0
+    },
+    {
+     "centre": [
+      4.8,
+      -0.3,
+      17.3
+     ],
+     "taille": [
+      21.2,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.0,
+      -11.0,
+      17.3
+     ],
+     "taille": [
+      4.2,
+      0.5,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.6,
+      4.2,
+      2.3
+     ],
+     "taille": [
+      9.2,
+      2.8,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      12.2,
+      5.5
+     ],
+     "taille": [
+      6.0,
+      1.6,
+      10
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.6,
+      12.2,
+      5.5
+     ],
+     "taille": [
+      5.6,
+      1.6,
+      10
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.2,
+      9.2,
+      5.0
+     ],
+     "taille": [
+      6.0,
+      1.5,
+      9
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.2,
+      -6.3,
+      1.9
+     ],
+     "taille": [
+      3.4,
+      2.4,
+      2.8
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      2.0,
+      17.3
+     ],
+     "taille": [
+      9,
+      3,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.9,
+      -9.2,
+      16.8
+     ],
+     "taille": [
+      4.1,
+      7.5,
+      2.6
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.4,
+      -11.6,
+      16.35
+     ],
+     "taille": [
+      3.4,
+      1.9,
+      1.7
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.2,
+      12.3,
+      19.5
+     ],
+     "taille": [
+      7,
+      1.4,
+      8
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.6,
+      -8.6,
+      17.25
+     ],
+     "taille": [
+      4.4,
+      2.8,
+      3.5
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "etage",
+     "type": "marche",
+     "pos": [
+      -2.0,
+      0.0,
+      15.5
+     ]
+    },
+    {
+     "nom": "fond",
+     "type": "marche",
+     "pos": [
+      -2.0,
+      10.0,
+      0.5
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -2.7,
+      3.7,
+      5.92
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -6.0,
+      -4.0,
+      9.65
+     ],
+     "portee": 26,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -2.0,
+      -9.0,
+      9.15
+     ],
+     "portee": 26,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      1.5,
+      0.0,
+      9.65
+     ],
+     "portee": 26,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -6.0,
+      9.0,
+      9.15
+     ],
+     "portee": 26,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      1.6,
+      -9.4,
+      20.9
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -3.0,
+      2.0,
+      23.0
+     ],
+     "portee": 29,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      1.0,
+      -9.0,
+      23.3
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "marchand",
+     "type": "pnj",
+     "pos": [
+      -3.6,
+      8.2,
+      0.5
+     ],
+     "regard": "-Y"
+    },
+    {
+     "nom": "cordier",
+     "type": "pnj",
+     "pos": [
+      -3.0,
+      5.4,
+      15.5
+     ],
+     "regard": "-Y"
+    }
+   ]
+  },
+  {
+   "nom": "mareval_maison_5_interieur",
+   "titre": "Maison de Tilda, intérieur",
+   "lot": 1,
+   "categorie": "interieur",
+   "fichier": "mareval_maison_5_interieur.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 11366,
+    "Accent": 1468,
+    "Glow": 382,
+    "Rope": 64,
+    "Sail": 452,
+    "Stone": 602,
+    "Trim": 1824,
+    "Wood": 6314,
+    "WoodB": 260
+   },
+   "taille": [
+    18.9,
+    26.4,
+    29.6
+   ],
+   "emprise": {
+    "x": [
+     -9.6,
+     9.31
+    ],
+    "y": [
+     -13.13,
+     13.23
+    ],
+    "z": [
+     0.0,
+     29.62
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_taille",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Même origine que la maison 5. Table mise pour deux, second bol retourné.",
+   "poids_ko": 509,
+   "collisions": [
+    {
+     "centre": [
+      7.05,
+      -0.03,
+      7.75
+     ],
+     "taille": [
+      4.1,
+      26.13,
+      0.6
+     ],
+     "rz": -0.0,
+     "pente": 35.0
+    },
+    {
+     "centre": [
+      4.8,
+      -0.3,
+      17.3
+     ],
+     "taille": [
+      21.2,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.0,
+      -11.0,
+      17.3
+     ],
+     "taille": [
+      4.2,
+      0.5,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      -3.0,
+      7.9
+     ],
+     "taille": [
+      6.4,
+      2.2,
+      14.8
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      12.2,
+      4.8
+     ],
+     "taille": [
+      5.4,
+      1.4,
+      8.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.8,
+      11.7,
+      2.0
+     ],
+     "taille": [
+      4.8,
+      3,
+      3.8
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.4,
+      -4.4,
+      2.25
+     ],
+     "taille": [
+      5.0,
+      3.6,
+      3.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.8,
+      -11.8,
+      1.35
+     ],
+     "taille": [
+      3.4,
+      1.9,
+      1.7
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.4,
+      8.6,
+      16.8
+     ],
+     "taille": [
+      5.9,
+      7.9,
+      2.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.6,
+      2.0,
+      16.35
+     ],
+     "taille": [
+      4,
+      1.9,
+      1.7
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.9,
+      -10.6,
+      17.25
+     ],
+     "taille": [
+      4.6,
+      2.6,
+      3.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.2,
+      -9.6,
+      19.5
+     ],
+     "taille": [
+      5,
+      1.4,
+      8
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "etage",
+     "type": "marche",
+     "pos": [
+      -2.0,
+      0.0,
+      15.5
+     ]
+    },
+    {
+     "nom": "fond",
+     "type": "marche",
+     "pos": [
+      -2.0,
+      10.0,
+      0.5
+     ]
+    },
+    {
+     "nom": "foyer",
+     "type": "feu",
+     "pos": [
+      -7.5,
+      -3.0,
+      2.3
+     ],
+     "portee": 30,
+     "couleur": [
+      255,
+      150,
+      70
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -7.5,
+      -5.0,
+      8.1
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -1.0,
+      -4.4,
+      6.1
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -2.4,
+      -4.4,
+      7.88
+     ],
+     "portee": 28,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -2.0,
+      7.0,
+      8.9
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      3.4,
+      -10.8,
+      20.9
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -3.0,
+      0.0,
+      23.0
+     ],
+     "portee": 29,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "tilda",
+     "type": "pnj",
+     "pos": [
+      -2.4,
+      0.6,
+      0.5
+     ],
+     "regard": "-Y"
+    },
+    {
+     "nom": "chaise_vide",
+     "type": "interaction",
+     "pos": [
+      -2.4,
+      -7.1,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "capitainerie",
+   "titre": "Capitainerie et bureau du passeur",
+   "lot": 2,
+   "categorie": "lieu",
+   "fichier": "capitainerie.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 17360,
+    "Accent": 3113,
+    "Glass": 105,
+    "Glow": 285,
+    "Roof": 4338,
+    "Stone": 6460,
+    "Wall": 672,
+    "Wood": 1991,
+    "WoodB": 396
+   },
+   "taille": [
+    49.5,
+    31.1,
+    80.9
+   ],
+   "emprise": {
+    "x": [
+     -23.53,
+     26.0
+    ],
+    "y": [
+     -16.6,
+     14.53
+    ],
+    "z": [
+     0.0,
+     80.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glass": [
+     170,
+     196,
+     200
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Visitable, deux portes : la capitainerie à gauche, le passeur à droite. Tour des marées à cadrans.",
+   "poids_ko": 866,
+   "porte": {
+    "pos": [
+     -14.0,
+     -15.5,
+     0.5
+    ],
+    "largeur": 5.0,
+    "hauteur": 8.6,
+    "regard": "-Y"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -19.25,
+      -12.55,
+      7.75
+     ],
+     "taille": [
+      5.5,
+      0.9,
+      15.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.0,
+      -12.55,
+      12.78
+     ],
+     "taille": [
+      5.0,
+      0.9,
+      5.44
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.0,
+      -12.55,
+      0.25
+     ],
+     "taille": [
+      5.0,
+      0.9,
+      0.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.6,
+      -12.55,
+      7.75
+     ],
+     "taille": [
+      13.8,
+      0.9,
+      15.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.5,
+      -12.55,
+      12.3
+     ],
+     "taille": [
+      4.4,
+      0.9,
+      6.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.5,
+      -12.55,
+      0.25
+     ],
+     "taille": [
+      4.4,
+      0.9,
+      0.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.35,
+      -12.55,
+      7.75
+     ],
+     "taille": [
+      5.3,
+      0.9,
+      15.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.55,
+      -0.0,
+      7.75
+     ],
+     "taille": [
+      26.0,
+      0.9,
+      15.5
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      12.55,
+      7.75
+     ],
+     "taille": [
+      34.0,
+      0.9,
+      15.5
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.55,
+      -0.0,
+      7.75
+     ],
+     "taille": [
+      26.0,
+      0.9,
+      15.5
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      -12.55,
+      22.75
+     ],
+     "taille": [
+      34.0,
+      0.9,
+      14.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.55,
+      -0.0,
+      22.75
+     ],
+     "taille": [
+      26.0,
+      0.9,
+      14.5
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      12.55,
+      22.75
+     ],
+     "taille": [
+      34.0,
+      0.9,
+      14.5
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.55,
+      -0.0,
+      22.75
+     ],
+     "taille": [
+      26.0,
+      0.9,
+      14.5
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.0,
+      -5.0,
+      24.0
+     ],
+     "taille": [
+      12,
+      12,
+      48
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      0.0,
+      36.0
+     ],
+     "taille": [
+      28,
+      20,
+      12
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      0.0,
+      0.25
+     ],
+     "taille": [
+      34,
+      26,
+      0.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      7.6,
+      -15.6,
+      10.15
+     ],
+     "portee": 29,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -18.6,
+      -15.6,
+      10.45
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "etal_passeur",
+     "type": "pnj",
+     "pos": [
+      5.4,
+      -16.0,
+      0.0
+     ],
+     "regard": "-Y"
+    }
+   ],
+   "interieur": "capitainerie_interieur",
+   "lod_fichier": "capitainerie_LOD1.glb",
+   "triangles_lod1": {
+    "total": 4327,
+    "Accent": 1607,
+    "Glass": 60,
+    "Glow": 266,
+    "Roof": 366,
+    "Stone": 1238,
+    "Wall": 360,
+    "Wood": 384,
+    "WoodB": 46
+   },
+   "lod2_fichier": "capitainerie_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1247,
+    "Accent": 617,
+    "Glow": 146,
+    "Roof": 160,
+    "Stone": 256,
+    "Wall": 24,
+    "Wood": 42,
+    "WoodB": 2
+   }
+  },
+  {
+   "nom": "capitainerie_interieur",
+   "titre": "Capitainerie, intérieur",
+   "lot": 2,
+   "categorie": "interieur",
+   "fichier": "capitainerie_interieur.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 16232,
+    "Accent": 2218,
+    "Glow": 664,
+    "Rope": 2152,
+    "Sail": 800,
+    "Stone": 744,
+    "Trim": 2506,
+    "Wood": 6584,
+    "WoodB": 564
+   },
+   "taille": [
+    32.4,
+    24.8,
+    45.3
+   ],
+   "emprise": {
+    "x": [
+     -21.11,
+     11.33
+    ],
+    "y": [
+     -12.4,
+     12.35
+    ],
+    "z": [
+     0.0,
+     45.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_taille",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Douanes, bureau d'Orsa Venn (trappe), salle des cartes à l'étage.",
+   "poids_ko": 729,
+   "collisions": [
+    {
+     "centre": [
+      -17.8,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      6.6,
+      24.2,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.0,
+      0.0,
+      15.0
+     ],
+     "taille": [
+      4.2,
+      24.2,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.8,
+      -2.35,
+      15.0
+     ],
+     "taille": [
+      21.4,
+      19.5,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.63,
+      9.75,
+      7.75
+     ],
+     "taille": [
+      4.6,
+      26.13,
+      0.6
+     ],
+     "rz": -90.0,
+     "pente": 35.0
+    },
+    {
+     "centre": [
+      -3.8,
+      7.3,
+      17.3
+     ],
+     "taille": [
+      21.4,
+      0.5,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.6,
+      9.75,
+      17.3
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.4,
+      2.8,
+      7.5
+     ],
+     "taille": [
+      8.8,
+      0.4,
+      14
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.4,
+      -4.0,
+      11.85
+     ],
+     "taille": [
+      4.8,
+      0.4,
+      5.3
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.4,
+      -9.25,
+      7.5
+     ],
+     "taille": [
+      5.7,
+      0.4,
+      14
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.6,
+      1.6,
+      4.9
+     ],
+     "taille": [
+      15.6,
+      2.7,
+      8.8
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.3,
+      9.8,
+      5.5
+     ],
+     "taille": [
+      4.4,
+      1.4,
+      10
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      -2.6,
+      2.25
+     ],
+     "taille": [
+      6,
+      3.4,
+      3.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.3,
+      -0.4,
+      5.3
+     ],
+     "taille": [
+      6.4,
+      1.4,
+      9.6
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      5.4,
+      1.35
+     ],
+     "taille": [
+      3.4,
+      1.9,
+      1.7
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      -2.4,
+      17.25
+     ],
+     "taille": [
+      12,
+      6,
+      3.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.3,
+      -10.0,
+      20.0
+     ],
+     "taille": [
+      3.6,
+      1.4,
+      9
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.3,
+      10.0,
+      20.0
+     ],
+     "taille": [
+      3.8,
+      1.4,
+      9
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.0,
+      0.0,
+      30.4
+     ],
+     "taille": [
+      6,
+      2.2,
+      29.8
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -13.6,
+      1.2,
+      6.2
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -15.0,
+      -5.0,
+      8.52
+     ],
+     "portee": 30,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -5.0,
+      -5.0,
+      8.52
+     ],
+     "portee": 30,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      4.4,
+      -3.2,
+      5.9
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      6.4,
+      -2.0,
+      8.0
+     ],
+     "portee": 29,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -0.2,
+      -4.3,
+      20.9
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -9.9,
+      -0.5,
+      20.9
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "foyer",
+     "type": "feu",
+     "pos": [
+      9.5,
+      0.0,
+      17.3
+     ],
+     "portee": 30,
+     "couleur": [
+      255,
+      150,
+      70
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -9.0,
+      -2.4,
+      22.25
+     ],
+     "portee": 31,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -1.0,
+      -2.4,
+      22.25
+     ],
+     "portee": 31,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "passeur_orsa_venn",
+     "type": "pnj",
+     "pos": [
+      6.6,
+      1.4,
+      0.5
+     ],
+     "regard": "-Y"
+    },
+    {
+     "nom": "trappe",
+     "type": "interaction",
+     "pos": [
+      4.6,
+      4.6,
+      0.5
+     ]
+    },
+    {
+     "nom": "douanier",
+     "type": "pnj",
+     "pos": [
+      -9.6,
+      4.2,
+      0.5
+     ],
+     "regard": "-Y"
+    },
+    {
+     "nom": "capitaine_du_port",
+     "type": "pnj",
+     "pos": [
+      -8.4,
+      3.0,
+      15.5
+     ],
+     "regard": "-Y"
+    }
+   ]
+  },
+  {
+   "nom": "auberge_ancre",
+   "titre": "Auberge de l'Ancre dormante",
+   "lot": 2,
+   "categorie": "lieu",
+   "fichier": "auberge_ancre.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 19041,
+    "Accent": 2050,
+    "Glass": 86,
+    "Glow": 222,
+    "Roof": 7424,
+    "Stone": 3062,
+    "Wall": 680,
+    "Wood": 4925,
+    "WoodB": 592
+   },
+   "taille": [
+    61.7,
+    45.7,
+    56.8
+   ],
+   "emprise": {
+    "x": [
+     -25.34,
+     36.37
+    ],
+    "y": [
+     -28.37,
+     17.34
+    ],
+    "z": [
+     0.0,
+     56.75
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glass": [
+     170,
+     196,
+     200
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Visitable. Rez de craie, étage à pans de bois, proue sculptée en enseigne à l'angle sud-est.",
+   "poids_ko": 943,
+   "porte": {
+    "pos": [
+     -3.0,
+     -16.5,
+     0.5
+    ],
+    "largeur": 5.6,
+    "hauteur": 8.6,
+    "regard": "-Y"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -13.9,
+      -13.55,
+      7.75
+     ],
+     "taille": [
+      16.2,
+      0.9,
+      15.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      -13.55,
+      12.84
+     ],
+     "taille": [
+      5.6,
+      0.9,
+      5.32
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      -13.55,
+      0.25
+     ],
+     "taille": [
+      5.6,
+      0.9,
+      0.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.9,
+      -13.55,
+      7.75
+     ],
+     "taille": [
+      22.2,
+      0.9,
+      15.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.55,
+      -0.0,
+      7.75
+     ],
+     "taille": [
+      28.0,
+      0.9,
+      15.5
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.15,
+      13.55,
+      7.75
+     ],
+     "taille": [
+      23.7,
+      0.9,
+      15.5
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.0,
+      13.55,
+      12.1
+     ],
+     "taille": [
+      4.6,
+      0.9,
+      6.8
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.0,
+      13.55,
+      0.25
+     ],
+     "taille": [
+      4.6,
+      0.9,
+      0.5
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.15,
+      13.55,
+      7.75
+     ],
+     "taille": [
+      15.7,
+      0.9,
+      15.5
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.55,
+      -0.0,
+      7.75
+     ],
+     "taille": [
+      28.0,
+      0.9,
+      15.5
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -14.95,
+      22.5
+     ],
+     "taille": [
+      46.8,
+      0.9,
+      14
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      22.95,
+      -0.0,
+      22.5
+     ],
+     "taille": [
+      30.8,
+      0.9,
+      14
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      14.95,
+      22.5
+     ],
+     "taille": [
+      46.8,
+      0.9,
+      14
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -22.95,
+      -0.0,
+      22.5
+     ],
+     "taille": [
+      30.8,
+      0.9,
+      14
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.6,
+      -19.4,
+      1.75
+     ],
+     "taille": [
+      5.6,
+      2.8,
+      3.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.4,
+      -19.4,
+      1.75
+     ],
+     "taille": [
+      5.6,
+      2.8,
+      3.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "taille": [
+      44.0,
+      28.0,
+      0.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      30.0
+     ],
+     "taille": [
+      46.8,
+      30.8,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      38.0
+     ],
+     "taille": [
+      30,
+      16,
+      15
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fumee",
+     "type": "fumee",
+     "pos": [
+      15.0,
+      3.0,
+      56.8
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      35.05,
+      -27.05,
+      29.05
+     ],
+     "portee": 46,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -6.6,
+      -16.6,
+      10.75
+     ],
+     "portee": 29,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      0.8,
+      -16.6,
+      10.75
+     ],
+     "portee": 29,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      17.0,
+      -16.6,
+      10.85
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      8.6,
+      -19.4,
+      5.4
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      17.4,
+      -19.4,
+      5.4
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "interieur": "auberge_ancre_interieur",
+   "lod_fichier": "auberge_ancre_LOD1.glb",
+   "triangles_lod1": {
+    "total": 5523,
+    "Accent": 934,
+    "Glass": 62,
+    "Glow": 190,
+    "Roof": 588,
+    "Stone": 846,
+    "Wall": 512,
+    "Wood": 2251,
+    "WoodB": 140
+   },
+   "lod2_fichier": "auberge_ancre_LOD2.glb",
+   "triangles_lod2": {
+    "total": 801,
+    "Accent": 60,
+    "Glow": 10,
+    "Roof": 242,
+    "Stone": 118,
+    "Wall": 88,
+    "Wood": 183,
+    "WoodB": 100
+   }
+  },
+  {
+   "nom": "auberge_ancre_interieur",
+   "titre": "Auberge, intérieur",
+   "lot": 2,
+   "categorie": "interieur",
+   "fichier": "auberge_ancre_interieur.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 26330,
+    "Accent": 6966,
+    "Glow": 546,
+    "Rope": 612,
+    "Sail": 852,
+    "Stone": 112,
+    "Trim": 6628,
+    "Wood": 9096,
+    "WoodB": 1518
+   },
+   "taille": [
+    45.0,
+    29.0,
+    29.9
+   ],
+   "emprise": {
+    "x": [
+     -22.5,
+     22.5
+    ],
+    "y": [
+     -14.5,
+     14.5
+    ],
+    "z": [
+     0.0,
+     29.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_taille",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Grande salle à galerie, bar en flanc de barque, tableau de contrats, estrade, trois couchettes.",
+   "poids_ko": 1055,
+   "collisions": [
+    {
+     "centre": [
+      -2.35,
+      7.55,
+      15.0
+     ],
+     "taille": [
+      37.5,
+      11.1,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.75,
+      11.25,
+      15.0
+     ],
+     "taille": [
+      4.7,
+      3.7,
+      1.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.75,
+      -1.13,
+      7.75
+     ],
+     "taille": [
+      4.5,
+      26.13,
+      0.6
+     ],
+     "rz": -0.0,
+     "pente": 35.0
+    },
+    {
+     "centre": [
+      -2.35,
+      2.2,
+      17.3
+     ],
+     "taille": [
+      37.5,
+      0.5,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.3,
+      5.6,
+      17.3
+     ],
+     "taille": [
+      7.2,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.0,
+      2.5,
+      8.0
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      15
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.5,
+      2.5,
+      8.0
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      15
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.0,
+      2.5,
+      8.0
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      15
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.6,
+      2.5,
+      8.0
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      15
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.5,
+      6.8,
+      2.5
+     ],
+     "taille": [
+      14.4,
+      3,
+      4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.2,
+      12.3,
+      6.0
+     ],
+     "taille": [
+      6,
+      1.4,
+      11
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.4,
+      12.3,
+      6.0
+     ],
+     "taille": [
+      6,
+      1.4,
+      11
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.3,
+      11.3,
+      2.0
+     ],
+     "taille": [
+      9,
+      3.4,
+      3.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -19.7,
+      -4.5,
+      15.2
+     ],
+     "taille": [
+      9,
+      2.8,
+      29.4
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.5,
+      -10.6,
+      0.95
+     ],
+     "taille": [
+      9,
+      4.6,
+      0.9
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.0,
+      -8.8,
+      2.25
+     ],
+     "taille": [
+      6.4,
+      3.4,
+      3.5
+     ],
+     "rz": 8.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.4,
+      -1.4,
+      2.25
+     ],
+     "taille": [
+      6.4,
+      3.4,
+      3.5
+     ],
+     "rz": -5.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.2,
+      -3.0,
+      2.25
+     ],
+     "taille": [
+      6.4,
+      3.4,
+      3.5
+     ],
+     "rz": 4.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.4,
+      8.9,
+      16.8
+     ],
+     "taille": [
+      4.1,
+      7.5,
+      2.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.6,
+      11.6,
+      16.35
+     ],
+     "taille": [
+      2.8,
+      1.9,
+      1.7
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.2,
+      8.9,
+      16.8
+     ],
+     "taille": [
+      4.1,
+      7.5,
+      2.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.4,
+      11.6,
+      16.35
+     ],
+     "taille": [
+      2.8,
+      1.9,
+      1.7
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.0,
+      8.9,
+      16.8
+     ],
+     "taille": [
+      4.1,
+      7.5,
+      2.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.8,
+      11.6,
+      16.35
+     ],
+     "taille": [
+      2.8,
+      1.9,
+      1.7
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      12.5,
+      19.5
+     ],
+     "taille": [
+      7,
+      1.4,
+      8
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      6.6,
+      17.25
+     ],
+     "taille": [
+      4.6,
+      3,
+      3.5
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -4.9,
+      7.0,
+      6.35
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      11.0,
+      12.1,
+      9.5
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "foyer",
+     "type": "feu",
+     "pos": [
+      -19.5,
+      -4.5,
+      2.3
+     ],
+     "portee": 30,
+     "couleur": [
+      255,
+      150,
+      70
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      5.8,
+      -9.0,
+      3.8
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      13.2,
+      -9.0,
+      3.8
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      7.4,
+      -3.0,
+      5.9
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      0.6,
+      -5.0,
+      23.5
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "lustre",
+     "type": "feu",
+     "pos": [
+      -3.0,
+      -5.0,
+      22.5
+     ],
+     "portee": 45,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -4.8,
+      11.4,
+      19.1
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "aubergiste",
+     "type": "pnj",
+     "pos": [
+      -10.5,
+      9.4,
+      0.5
+     ],
+     "regard": "-Y"
+    },
+    {
+     "nom": "estrade",
+     "type": "scene",
+     "pos": [
+      9.5,
+      -10.2,
+      1.4
+     ]
+    },
+    {
+     "nom": "tableau_contrats",
+     "type": "interaction",
+     "pos": [
+      11.0,
+      10.8,
+      0.5
+     ]
+    },
+    {
+     "nom": "devant_tableau",
+     "type": "marche",
+     "pos": [
+      11.0,
+      10.4,
+      0.5
+     ]
+    },
+    {
+     "nom": "galerie",
+     "type": "marche",
+     "pos": [
+      -4.0,
+      4.4,
+      15.5
+     ]
+    },
+    {
+     "nom": "chambre",
+     "type": "marche",
+     "pos": [
+      9.0,
+      4.2,
+      15.5
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "chantier_naval_halle",
+   "titre": "Halle du chantier naval",
+   "lot": 2,
+   "categorie": "lieu",
+   "fichier": "chantier_naval_halle.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 10396,
+    "Accent": 580,
+    "Glow": 274,
+    "Roof": 3848,
+    "Rope": 24,
+    "Stone": 132,
+    "Trim": 914,
+    "Wood": 4624
+   },
+   "taille": [
+    72.4,
+    56.7,
+    45.4
+   ],
+   "emprise": {
+    "x": [
+     -36.2,
+     36.2
+    ],
+    "y": [
+     -27.84,
+     28.9
+    ],
+    "z": [
+     0.0,
+     45.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Halle ouverte de 68 x 34 ; poser la coque au même point.",
+   "poids_ko": 528,
+   "porte": {
+    "pos": [
+     16,
+     -26,
+     0
+    ],
+    "largeur": 30,
+    "hauteur": 24,
+    "regard": "-Y"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -34.0,
+      -17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -34.0,
+      17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.4,
+      -17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.4,
+      17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.8,
+      -17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.8,
+      17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.8,
+      -17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.8,
+      17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.4,
+      -17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.4,
+      17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      34.0,
+      -17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      34.0,
+      17.0,
+      13.0
+     ],
+     "taille": [
+      2,
+      2,
+      26
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -12.0,
+      14.7
+     ],
+     "taille": [
+      68.0,
+      0.5,
+      3.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -14.1,
+      12.85
+     ],
+     "taille": [
+      68,
+      4.2,
+      0.3
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      12.0,
+      14.7
+     ],
+     "taille": [
+      68.0,
+      0.5,
+      3.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      14.1,
+      12.85
+     ],
+     "taille": [
+      68,
+      4.2,
+      0.3
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.82,
+      -20.2,
+      6.26
+     ],
+     "taille": [
+      4,
+      22.2,
+      0.6
+     ],
+     "rz": 90.0,
+     "pente": 35.8
+    },
+    {
+     "centre": [
+      -8.3,
+      -19.1,
+      12.85
+     ],
+     "taille": [
+      4.6,
+      6.4,
+      0.3
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -22.0,
+      -25.0,
+      4.0
+     ],
+     "taille": [
+      18,
+      3,
+      8
+     ],
+     "rz": 8.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.0,
+      -24.0,
+      2.0
+     ],
+     "taille": [
+      17,
+      3.4,
+      4
+     ],
+     "rz": -6.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "etuve",
+     "type": "feu",
+     "pos": [
+      23.69,
+      -26.98,
+      1.5
+     ],
+     "portee": 20,
+     "couleur": [
+      255,
+      150,
+      70
+     ]
+    },
+    {
+     "nom": "vapeur",
+     "type": "fumee",
+     "pos": [
+      32.45,
+      -24.89,
+      4.0
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -32.4,
+      -15.6,
+      19.9
+     ],
+     "portee": 34,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -32.4,
+      15.6,
+      19.9
+     ],
+     "portee": 34,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      1.6,
+      -15.6,
+      19.9
+     ],
+     "portee": 34,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      1.6,
+      15.6,
+      19.9
+     ],
+     "portee": 34,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      32.4,
+      -15.6,
+      19.9
+     ],
+     "portee": 34,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      32.4,
+      15.6,
+      19.9
+     ],
+     "portee": 34,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "maitre_charpentier",
+     "type": "pnj",
+     "pos": [
+      -14.0,
+      -23.0,
+      0.0
+     ],
+     "regard": "-Y"
+    },
+    {
+     "nom": "passerelle",
+     "type": "marche",
+     "pos": [
+      0.0,
+      -14.0,
+      13.0
+     ]
+    },
+    {
+     "nom": "coque",
+     "type": "ancrage",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lod_fichier": "chantier_naval_halle_LOD1.glb",
+   "triangles_lod1": {
+    "total": 3321,
+    "Accent": 452,
+    "Glow": 218,
+    "Roof": 116,
+    "Rope": 16,
+    "Stone": 126,
+    "Trim": 110,
+    "Wood": 2283
+   },
+   "lod2_fichier": "chantier_naval_halle_LOD2.glb",
+   "triangles_lod2": {
+    "total": 762,
+    "Accent": 12,
+    "Roof": 52,
+    "Stone": 58,
+    "Trim": 20,
+    "Wood": 620
+   }
+  },
+  {
+   "nom": "chantier_naval_coque",
+   "titre": "Coque en construction",
+   "lot": 2,
+   "categorie": "lieu",
+   "fichier": "chantier_naval_coque.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 6696,
+    "Trim": 28,
+    "Wood": 6668
+   },
+   "taille": [
+    58.9,
+    27.9,
+    20.5
+   ],
+   "emprise": {
+    "x": [
+     -27.95,
+     30.99
+    ],
+    "y": [
+     -13.97,
+     13.97
+    ],
+    "z": [
+     0.0,
+     20.52
+    ]
+   },
+   "couleurs_defaut": {
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Coque de 54 studs sur tins, bordé inachevé.",
+   "poids_ko": 337,
+   "collisions": [
+    {
+     "centre": [
+      -2.0,
+      0.0,
+      8.0
+     ],
+     "taille": [
+      44.28,
+      12,
+      14
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod_fichier": "chantier_naval_coque_LOD1.glb",
+   "triangles_lod1": {
+    "total": 2140,
+    "Trim": 16,
+    "Wood": 2124
+   },
+   "lod2_fichier": "chantier_naval_coque_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1070,
+    "Wood": 1070
+   }
+  },
+  {
+   "nom": "semaphore_tour",
+   "titre": "Sémaphore de Haut-Vent",
+   "lot": 2,
+   "categorie": "lieu",
+   "fichier": "semaphore_tour.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 10032,
+    "Accent": 502,
+    "Glow": 143,
+    "Roof": 468,
+    "Rope": 72,
+    "Stone": 2798,
+    "Trim": 1460,
+    "Wall": 144,
+    "Wood": 4445
+   },
+   "taille": [
+    25.8,
+    25.8,
+    74.7
+   ],
+   "emprise": {
+    "x": [
+     -12.9,
+     12.9
+    ],
+    "y": [
+     -12.9,
+     12.9
+    ],
+    "z": [
+     0.0,
+     74.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wall": [
+     236,
+     230,
+     216
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_taille",
+    "Trim": "RF_metal_martele",
+    "Wall": "RF_platre",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Tour à escalier extérieur ; plate-forme à z 44. Poser le régulateur sur le point pivot_regulateur.",
+   "poids_ko": 503,
+   "porte": {
+    "pos": [
+     12.0,
+     -10.4,
+     0
+    ],
+    "largeur": 4.6,
+    "hauteur": 8,
+    "regard": "+X"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -0.17,
+      -10.4,
+      5.25
+     ],
+     "taille": [
+      4.6,
+      19.09,
+      0.6
+     ],
+     "rz": 90.0,
+     "pente": 35.2
+    },
+    {
+     "centre": [
+      -10.3,
+      -10.3,
+      10.8
+     ],
+     "taille": [
+      4.9,
+      4.9,
+      0.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.25,
+      -12.6,
+      12.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.6,
+      -10.25,
+      12.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.4,
+      0.17,
+      16.25
+     ],
+     "taille": [
+      4.6,
+      19.09,
+      0.6
+     ],
+     "rz": -0.0,
+     "pente": 35.2
+    },
+    {
+     "centre": [
+      -10.3,
+      10.3,
+      21.8
+     ],
+     "taille": [
+      4.9,
+      4.9,
+      0.4
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.6,
+      10.25,
+      23.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.25,
+      12.6,
+      23.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": -0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.17,
+      10.4,
+      27.25
+     ],
+     "taille": [
+      4.6,
+      19.09,
+      0.6
+     ],
+     "rz": -90.0,
+     "pente": 35.2
+    },
+    {
+     "centre": [
+      10.3,
+      10.3,
+      32.8
+     ],
+     "taille": [
+      4.9,
+      4.9,
+      0.4
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.25,
+      12.6,
+      34.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.6,
+      10.25,
+      34.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.4,
+      -0.17,
+      38.25
+     ],
+     "taille": [
+      4.6,
+      19.09,
+      0.6
+     ],
+     "rz": 180.0,
+     "pente": 35.2
+    },
+    {
+     "centre": [
+      10.3,
+      -10.3,
+      43.8
+     ],
+     "taille": [
+      4.9,
+      4.9,
+      0.4
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.6,
+      -10.25,
+      45.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.25,
+      -12.6,
+      45.8
+     ],
+     "taille": [
+      4.7,
+      0.5,
+      3.6
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      21.8
+     ],
+     "taille": [
+      16.0,
+      16.0,
+      43.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.6,
+      0.0,
+      43.8
+     ],
+     "taille": [
+      17.2,
+      18.4,
+      0.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.7,
+      -11.0,
+      43.8
+     ],
+     "taille": [
+      4.8,
+      3.8,
+      0.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.7,
+      -12.6,
+      45.8
+     ],
+     "taille": [
+      4.6,
+      0.5,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.4,
+      -10.85,
+      45.8
+     ],
+     "taille": [
+      3.5,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.25,
+      -9.1,
+      45.8
+     ],
+     "taille": [
+      11.3,
+      0.5,
+      3.6
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.1,
+      0.75,
+      45.8
+     ],
+     "taille": [
+      16.7,
+      0.5,
+      3.6
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.6,
+      9.1,
+      45.8
+     ],
+     "taille": [
+      17.0,
+      0.5,
+      3.6
+     ],
+     "rz": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.6,
+      3.6,
+      49.0
+     ],
+     "taille": [
+      7,
+      7,
+      10
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -0.6,
+      0.0,
+      50.8
+     ],
+     "portee": 29,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      1.4,
+      -10.6,
+      10.05
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "pivot_regulateur",
+     "type": "pivot",
+     "pos": [
+      -4.2,
+      -3.7,
+      70.0
+     ],
+     "axe": "Y"
+    },
+    {
+     "nom": "plateforme",
+     "type": "marche",
+     "pos": [
+      -2.0,
+      -5.6,
+      44.0
+     ]
+    },
+    {
+     "nom": "guetteur",
+     "type": "pnj",
+     "pos": [
+      0.4,
+      -5.2,
+      44.0
+     ],
+     "regard": "-Y"
+    },
+    {
+     "nom": "vue",
+     "type": "vue",
+     "pos": [
+      6.0,
+      -8.0,
+      44.0
+     ]
+    }
+   ],
+   "lod_fichier": "semaphore_tour_LOD1.glb",
+   "triangles_lod1": {
+    "total": 3204,
+    "Accent": 298,
+    "Glow": 98,
+    "Roof": 28,
+    "Rope": 44,
+    "Stone": 430,
+    "Trim": 314,
+    "Wall": 74,
+    "Wood": 1918
+   },
+   "lod2_fichier": "semaphore_tour_LOD2.glb",
+   "triangles_lod2": {
+    "total": 747,
+    "Accent": 48,
+    "Glow": 32,
+    "Roof": 30,
+    "Stone": 127,
+    "Trim": 22,
+    "Wall": 8,
+    "Wood": 480
+   }
+  },
+  {
+   "nom": "semaphore_regulateur",
+   "titre": "Grand bras du sémaphore",
+   "lot": 2,
+   "categorie": "lieu",
+   "fichier": "semaphore_regulateur.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 580,
+    "Accent": 232,
+    "Wood": 336,
+    "WoodB": 12
+   },
+   "taille": [
+    19.5,
+    1.0,
+    2.5
+   ],
+   "emprise": {
+    "x": [
+     -9.75,
+     9.75
+    ],
+    "y": [
+     -0.5,
+     0.5
+    ],
+    "z": [
+     -1.27,
+     1.27
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Origine au pivot ; tourne autour de Y. Indicateurs aux points pivot_gauche et pivot_droit.",
+   "poids_ko": 27,
+   "points": [
+    {
+     "nom": "pivot_gauche",
+     "type": "pivot",
+     "pos": [
+      -9.0,
+      -0.6,
+      0.0
+     ],
+     "axe": "Y"
+    },
+    {
+     "nom": "pivot_droit",
+     "type": "pivot",
+     "pos": [
+      9.0,
+      -0.6,
+      0.0
+     ],
+     "axe": "Y"
+    }
+   ],
+   "base_libre": true,
+   "lod_fichier": "semaphore_regulateur_LOD1.glb",
+   "triangles_lod1": {
+    "total": 188,
+    "Accent": 72,
+    "Wood": 104,
+    "WoodB": 12
+   },
+   "lod2_fichier": "semaphore_regulateur_LOD2.glb",
+   "triangles_lod2": {
+    "total": 178,
+    "Accent": 68,
+    "Wood": 98,
+    "WoodB": 12
+   }
+  },
+  {
+   "nom": "semaphore_indicateur",
+   "titre": "Petit bras du sémaphore",
+   "lot": 2,
+   "categorie": "lieu",
+   "fichier": "semaphore_indicateur.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 494,
+    "Accent": 132,
+    "Glow": 44,
+    "Trim": 186,
+    "WoodB": 132
+   },
+   "taille": [
+    9.6,
+    1.2,
+    3.7
+   ],
+   "emprise": {
+    "x": [
+     -3.36,
+     6.25
+    ],
+    "y": [
+     -0.59,
+     0.59
+    ],
+    "z": [
+     -2.78,
+     0.92
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Trim": "RF_metal_martele",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Origine au pivot ; à poser deux fois.",
+   "poids_ko": 25,
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      5.6,
+      0.0,
+      -2.15
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "base_libre": true,
+   "lod_fichier": "semaphore_indicateur_LOD1.glb",
+   "triangles_lod1": {
+    "total": 154,
+    "Accent": 58,
+    "Glow": 22,
+    "Trim": 24,
+    "WoodB": 50
+   },
+   "lod2_fichier": "semaphore_indicateur_LOD2.glb",
+   "triangles_lod2": {
+    "total": 146,
+    "Accent": 54,
+    "Glow": 20,
+    "Trim": 24,
+    "WoodB": 48
+   }
+  },
+  {
+   "nom": "anse_maison_1",
+   "titre": "Anse-aux-Mouettes, la Barque retournée",
+   "lot": 3,
+   "categorie": "maison",
+   "fichier": "anse_maison_1.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 8186,
+    "Accent": 1138,
+    "Glow": 68,
+    "Roof": 814,
+    "Stone": 1624,
+    "Wood": 3670,
+    "WoodB": 872
+   },
+   "taille": [
+    23.8,
+    33.6,
+    21.6
+   ],
+   "emprise": {
+    "x": [
+     -11.24,
+     12.59
+    ],
+    "y": [
+     -16.85,
+     16.77
+    ],
+    "z": [
+     0.0,
+     21.65
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Coque de 30 studs retournée, porte percée dans le tableau arrière. Vent venant de -X.",
+   "poids_ko": 353,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "taille": [
+      16,
+      27,
+      16
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fumee",
+     "type": "fumee",
+     "pos": [
+      4.49,
+      8.0,
+      21.7
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -3.49,
+      -15.4,
+      8.2
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "anse_maison_1_LOD1.glb",
+   "triangles_lod1": {
+    "total": 2611,
+    "Accent": 470,
+    "Glow": 44,
+    "Roof": 158,
+    "Stone": 566,
+    "Wood": 1159,
+    "WoodB": 214
+   },
+   "lod2_fichier": "anse_maison_1_LOD2.glb",
+   "triangles_lod2": {
+    "total": 436,
+    "Glow": 12,
+    "Stone": 46,
+    "Wood": 156,
+    "WoodB": 222
+   }
+  },
+  {
+   "nom": "anse_maison_2",
+   "titre": "Anse-aux-Mouettes, les Jumelles",
+   "lot": 3,
+   "categorie": "maison",
+   "fichier": "anse_maison_2.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 9516,
+    "Accent": 2022,
+    "Glow": 160,
+    "Roof": 986,
+    "Stone": 598,
+    "Wood": 4338,
+    "WoodB": 1412
+   },
+   "taille": [
+    29.0,
+    26.5,
+    22.4
+   ],
+   "emprise": {
+    "x": [
+     -14.03,
+     14.96
+    ],
+    "y": [
+     -12.85,
+     13.61
+    ],
+    "z": [
+     0.0,
+     22.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Deux petites coques côte à côte sur un mur de bois flotté. Vent venant de -X.",
+   "poids_ko": 413,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "taille": [
+      24,
+      19,
+      16
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -5.22,
+      -11.75,
+      14.05
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      7.11,
+      -10.75,
+      13.05
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fumee",
+     "type": "fumee",
+     "pos": [
+      1.57,
+      3.6,
+      22.4
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -8.34,
+      -10.4,
+      6.6
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "anse_maison_2_LOD1.glb",
+   "triangles_lod1": {
+    "total": 3041,
+    "Accent": 784,
+    "Glow": 122,
+    "Roof": 106,
+    "Stone": 324,
+    "Wood": 1294,
+    "WoodB": 411
+   },
+   "lod2_fichier": "anse_maison_2_LOD2.glb",
+   "triangles_lod2": {
+    "total": 714,
+    "Accent": 2,
+    "Glow": 16,
+    "Roof": 12,
+    "Stone": 26,
+    "Wood": 282,
+    "WoodB": 376
+   }
+  },
+  {
+   "nom": "anse_maison_3",
+   "titre": "Anse-aux-Mouettes, la Haute-Paille",
+   "lot": 3,
+   "categorie": "maison",
+   "fichier": "anse_maison_3.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 8624,
+    "Accent": 1208,
+    "Glow": 52,
+    "Roof": 2286,
+    "Stone": 638,
+    "Wood": 4140,
+    "WoodB": 300
+   },
+   "taille": [
+    21.3,
+    33.8,
+    31.1
+   ],
+   "emprise": {
+    "x": [
+     -9.88,
+     11.41
+    ],
+    "y": [
+     -23.41,
+     10.43
+    ],
+    "z": [
+     0.0,
+     31.15
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Cabane sur pilotis (plancher à z 9), séchoir à poissons dessous. Vent venant de -X.",
+   "poids_ko": 418,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -1.4,
+      8.8
+     ],
+     "taille": [
+      19.6,
+      22,
+      0.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.1,
+      -12.2,
+      10.6
+     ],
+     "taille": [
+      13.0,
+      0.5,
+      3.2
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.6,
+      -9.3,
+      10.6
+     ],
+     "taille": [
+      5.8,
+      0.5,
+      3.2
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -9.3,
+      10.6
+     ],
+     "taille": [
+      5.8,
+      0.5,
+      3.2
+     ],
+     "rz": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.4,
+      -17.51,
+      4.27
+     ],
+     "taille": [
+      4.8,
+      13.91,
+      0.6
+     ],
+     "rz": -0.0,
+     "pente": 40.3
+    },
+    {
+     "centre": [
+      0.0,
+      1.4,
+      14.0
+     ],
+     "taille": [
+      18,
+      15,
+      10
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fumee",
+     "type": "fumee",
+     "pos": [
+      7.2,
+      4.0,
+      31.2
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      4.56,
+      -8.2,
+      17.45
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "anse_maison_3_LOD1.glb",
+   "triangles_lod1": {
+    "total": 2184,
+    "Accent": 412,
+    "Glow": 44,
+    "Roof": 140,
+    "Stone": 318,
+    "Wood": 1214,
+    "WoodB": 56
+   },
+   "lod2_fichier": "anse_maison_3_LOD2.glb",
+   "triangles_lod2": {
+    "total": 466,
+    "Accent": 62,
+    "Glow": 8,
+    "Roof": 68,
+    "Stone": 20,
+    "Wood": 284,
+    "WoodB": 24
+   }
+  },
+  {
+   "nom": "anse_maison_4",
+   "titre": "Anse-aux-Mouettes, la Courbée",
+   "lot": 3,
+   "categorie": "maison",
+   "fichier": "anse_maison_4.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 7218,
+    "Accent": 1282,
+    "Glow": 71,
+    "Roof": 2600,
+    "Stone": 1572,
+    "Wood": 1669,
+    "WoodB": 24
+   },
+   "taille": [
+    32.8,
+    21.7,
+    25.1
+   ],
+   "emprise": {
+    "x": [
+     -12.39,
+     20.41
+    ],
+    "y": [
+     -11.85,
+     9.83
+    ],
+    "z": [
+     0.0,
+     25.15
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Craie et ardoise, très penchée, étayée de côtes de baleine ; poser anse_dune_a contre le mur -X. Vent venant de -X.",
+   "poids_ko": 351,
+   "collisions": [
+    {
+     "centre": [
+      0.6,
+      0.0,
+      9.0
+     ],
+     "taille": [
+      25,
+      17,
+      18
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.0,
+      0.0,
+      2.4
+     ],
+     "taille": [
+      4,
+      18,
+      4.8
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fumee",
+     "type": "fumee",
+     "pos": [
+      11.63,
+      1.6,
+      25.2
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      5.62,
+      -9.8,
+      6.4
+     ],
+     "portee": 22,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    }
+   ],
+   "lod_fichier": "anse_maison_4_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1334,
+    "Accent": 432,
+    "Glow": 54,
+    "Roof": 110,
+    "Stone": 382,
+    "Wood": 332,
+    "WoodB": 24
+   },
+   "lod2_fichier": "anse_maison_4_LOD2.glb",
+   "triangles_lod2": {
+    "total": 330,
+    "Accent": 128,
+    "Glow": 18,
+    "Roof": 48,
+    "Stone": 118,
+    "Wood": 18
+   }
+  },
+  {
+   "nom": "anse_maison_5",
+   "titre": "Anse-aux-Mouettes, le Château-de-poupe",
+   "lot": 3,
+   "categorie": "maison",
+   "fichier": "anse_maison_5.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 7464,
+    "Accent": 1202,
+    "Glow": 145,
+    "Roof": 782,
+    "Stone": 694,
+    "Wood": 4041,
+    "WoodB": 600
+   },
+   "taille": [
+    24.1,
+    21.8,
+    36.0
+   ],
+   "emprise": {
+    "x": [
+     -12.62,
+     11.46
+    ],
+    "y": [
+     -13.05,
+     8.79
+    ],
+    "z": [
+     0.0,
+     36.01
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Arrière de navire redressé en maison, mât scié et vigie. Vent venant de -X.",
+   "poids_ko": 339,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -1.0,
+      10.0
+     ],
+     "taille": [
+      20,
+      19,
+      20
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -9.26,
+      -10.6,
+      21.15
+     ],
+     "portee": 36,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      7.14,
+      -10.6,
+      21.15
+     ],
+     "portee": 36,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fumee",
+     "type": "fumee",
+     "pos": [
+      -6.94,
+      5.0,
+      26.8
+     ]
+    }
+   ],
+   "lod_fichier": "anse_maison_5_LOD1.glb",
+   "triangles_lod1": {
+    "total": 2304,
+    "Accent": 828,
+    "Glow": 110,
+    "Roof": 124,
+    "Stone": 124,
+    "Wood": 1072,
+    "WoodB": 46
+   },
+   "lod2_fichier": "anse_maison_5_LOD2.glb",
+   "triangles_lod2": {
+    "total": 300,
+    "Accent": 24,
+    "Glow": 38,
+    "Stone": 78,
+    "Wood": 122,
+    "WoodB": 38
+   }
+  },
+  {
+   "nom": "anse_fumoir",
+   "titre": "Fumoir à poisson",
+   "lot": 3,
+   "categorie": "lieu",
+   "fichier": "anse_fumoir.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 5042,
+    "Accent": 626,
+    "Glow": 10,
+    "Roof": 1278,
+    "Stone": 554,
+    "Wood": 1708,
+    "WoodB": 866
+   },
+   "taille": [
+    19.1,
+    16.7,
+    32.8
+   ],
+   "emprise": {
+    "x": [
+     -8.81,
+     10.26
+    ],
+    "y": [
+     -10.38,
+     6.35
+    ],
+    "z": [
+     0.0,
+     32.85
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Porte ouverte sur les rangs de poissons, braises, lanterneau à abat-son.",
+   "poids_ko": 265,
+   "collisions": [
+    {
+     "centre": [
+      7.6,
+      -8.2,
+      1.6
+     ],
+     "taille": [
+      5,
+      2.6,
+      3.2
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "taille": [
+      11,
+      11,
+      28
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "braises",
+     "type": "feu",
+     "pos": [
+      0.0,
+      0.6,
+      2.4
+     ],
+     "portee": 20,
+     "couleur": [
+      255,
+      130,
+      60
+     ]
+    },
+    {
+     "nom": "fumee",
+     "type": "fumee",
+     "pos": [
+      1.0,
+      0.0,
+      28.0
+     ]
+    },
+    {
+     "nom": "fumeur",
+     "type": "pnj",
+     "pos": [
+      3.8,
+      -9.6,
+      0.0
+     ],
+     "regard": "-Y"
+    }
+   ],
+   "lod_fichier": "anse_fumoir_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1605,
+    "Accent": 289,
+    "Glow": 10,
+    "Roof": 148,
+    "Stone": 246,
+    "Wood": 776,
+    "WoodB": 136
+   },
+   "lod2_fichier": "anse_fumoir_LOD2.glb",
+   "triangles_lod2": {
+    "total": 372,
+    "Accent": 46,
+    "Glow": 10,
+    "Roof": 30,
+    "Stone": 32,
+    "Wood": 136,
+    "WoodB": 118
+   }
+  },
+  {
+   "nom": "anse_chapelle",
+   "titre": "Chapelle des marins",
+   "lot": 3,
+   "categorie": "lieu",
+   "fichier": "anse_chapelle.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 7948,
+    "Accent": 1002,
+    "Glow": 205,
+    "Roof": 1608,
+    "Sail": 120,
+    "Stone": 3282,
+    "Wood": 1683,
+    "WoodB": 48
+   },
+   "taille": [
+    33.5,
+    38.3,
+    44.0
+   ],
+   "emprise": {
+    "x": [
+     -15.41,
+     18.11
+    ],
+    "y": [
+     -20.58,
+     17.77
+    ],
+    "z": [
+     0.0,
+     44.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Glow": [
+     255,
+     170,
+     78
+    ],
+    "Roof": [
+     74,
+     92,
+     104
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ],
+    "WoodB": [
+     104,
+     88,
+     74
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Roof": "RF_pierre_lisse",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_taille",
+    "Wood": "RF_bois",
+    "WoodB": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "Clocher-mur à deux cloches, porche en étraves, ex-voto, rames des disparus. Non visitable.",
+   "poids_ko": 384,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      11.0
+     ],
+     "taille": [
+      17,
+      30,
+      22
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": [
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      -2.99,
+      -18.8,
+      7.1
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "fanal",
+     "type": "feu",
+     "pos": [
+      3.41,
+      -18.8,
+      7.1
+     ],
+     "portee": 24,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -2.0,
+      -19.6,
+      2.1
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      2.5,
+      -19.2,
+      2.3
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "bougie",
+     "type": "feu",
+     "pos": [
+      -1.0,
+      -18.8,
+      2.5
+     ],
+     "portee": 16,
+     "couleur": [
+      255,
+      176,
+      84
+     ]
+    },
+    {
+     "nom": "seuil_chapelle",
+     "type": "interaction",
+     "pos": [
+      0.0,
+      -21.0,
+      0.0
+     ]
+    },
+    {
+     "nom": "cloche_du_large",
+     "type": "son",
+     "pos": [
+      0.0,
+      -14.0,
+      28.0
+     ]
+    }
+   ],
+   "lod_fichier": "anse_chapelle_LOD1.glb",
+   "triangles_lod1": {
+    "total": 2535,
+    "Accent": 518,
+    "Glow": 134,
+    "Roof": 336,
+    "Sail": 84,
+    "Stone": 868,
+    "Wood": 579,
+    "WoodB": 16
+   },
+   "lod2_fichier": "anse_chapelle_LOD2.glb",
+   "triangles_lod2": {
+    "total": 596,
+    "Accent": 2,
+    "Glow": 26,
+    "Roof": 164,
+    "Stone": 162,
+    "Wood": 226,
+    "WoodB": 16
+   }
+  },
+  {
+   "nom": "anse_sechoir_poisson",
+   "titre": "Séchoir à poissons",
+   "lot": 3,
+   "categorie": "petit",
+   "fichier": "anse_sechoir_poisson.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 1716,
+    "Accent": 374,
+    "Rope": 188,
+    "Sail": 726,
+    "Wood": 428
+   },
+   "taille": [
+    18.0,
+    6.4,
+    8.7
+   ],
+   "emprise": {
+    "x": [
+     -7.4,
+     10.61
+    ],
+    "y": [
+     -3.24,
+     3.21
+    ],
+    "z": [
+     0.0,
+     8.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Sail": "RF_papier",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "",
+   "poids_ko": 113,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.2
+     ],
+     "taille": [
+      13,
+      3,
+      8.4
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod_fichier": "anse_sechoir_poisson_LOD1.glb",
+   "triangles_lod1": {
+    "total": 546,
+    "Accent": 134,
+    "Rope": 20,
+    "Sail": 250,
+    "Wood": 142
+   },
+   "lod2_fichier": "anse_sechoir_poisson_LOD2.glb",
+   "triangles_lod2": {
+    "total": 111,
+    "Accent": 31,
+    "Rope": 4,
+    "Sail": 58,
+    "Wood": 18
+   }
+  },
+  {
+   "nom": "anse_sechoir_filets",
+   "titre": "Séchoir à filets",
+   "lot": 3,
+   "categorie": "petit",
+   "fichier": "anse_sechoir_filets.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 3200,
+    "Accent": 264,
+    "Rope": 2024,
+    "Wood": 912
+   },
+   "taille": [
+    21.2,
+    10.6,
+    11.0
+   ],
+   "emprise": {
+    "x": [
+     -10.41,
+     10.77
+    ],
+    "y": [
+     -5.28,
+     5.28
+    ],
+    "z": [
+     0.0,
+     11.01
+    ]
+   },
+   "couleurs_defaut": {
+    "Accent": [
+     138,
+     158,
+     146
+    ],
+    "Rope": [
+     190,
+     168,
+     128
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "textures": {
+    "Accent": "RF_cuivre",
+    "Wood": "RF_bois"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "",
+   "poids_ko": 160,
+   "collisions": [
+    {
+     "centre": [
+      -9.8,
+      0.0,
+      5.5
+     ],
+     "taille": [
+      1,
+      1,
+      11
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.2,
+      0.0,
+      5.5
+     ],
+     "taille": [
+      1,
+      1,
+      11
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.2,
+      0.0,
+      5.5
+     ],
+     "taille": [
+      1,
+      1,
+      11
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod_fichier": "anse_sechoir_filets_LOD1.glb",
+   "triangles_lod1": {
+    "total": 1016,
+    "Accent": 164,
+    "Rope": 392,
+    "Wood": 460
+   },
+   "lod2_fichier": "anse_sechoir_filets_LOD2.glb",
+   "triangles_lod2": {
+    "total": 223,
+    "Accent": 38,
+    "Rope": 87,
+    "Wood": 98
+   }
+  },
+  {
+   "nom": "anse_dune_a",
+   "titre": "Dune adossée, grande",
+   "lot": 3,
+   "categorie": "petit",
+   "fichier": "anse_dune_a.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 1414,
+    "Moss": 1092,
+    "Sand": 322
+   },
+   "taille": [
+    26.6,
+    9.9,
+    5.6
+   ],
+   "emprise": {
+    "x": [
+     -13.2,
+     13.38
+    ],
+    "y": [
+     -9.51,
+     0.42
+    ],
+    "z": [
+     0.0,
+     5.57
+    ]
+   },
+   "couleurs_defaut": {
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Sand": [
+     216,
+     200,
+     166
+    ]
+   },
+   "textures": {
+    "Moss": "RF_gazon",
+    "Sand": "RF_platre"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "26 x 9, haute de 6 : poser le dos (+Y) contre un mur, côté vent.",
+   "poids_ko": 75,
+   "lod_fichier": "anse_dune_a_LOD1.glb",
+   "triangles_lod1": {
+    "total": 270,
+    "Moss": 192,
+    "Sand": 78
+   },
+   "lod2_fichier": "anse_dune_a_LOD2.glb",
+   "triangles_lod2": {
+    "total": 105,
+    "Moss": 75,
+    "Sand": 30
+   }
+  },
+  {
+   "nom": "anse_dune_b",
+   "titre": "Dune adossée, petite",
+   "lot": 3,
+   "categorie": "petit",
+   "fichier": "anse_dune_b.glb",
+   "facade": "-Y",
+   "triangles": {
+    "total": 868,
+    "Moss": 546,
+    "Sand": 322
+   },
+   "taille": [
+    16.0,
+    5.9,
+    4.3
+   ],
+   "emprise": {
+    "x": [
+     -8.24,
+     7.75
+    ],
+    "y": [
+     -5.3,
+     0.6
+    ],
+    "z": [
+     0.0,
+     4.32
+    ]
+   },
+   "couleurs_defaut": {
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Sand": [
+     216,
+     200,
+     166
+    ]
+   },
+   "textures": {
+    "Moss": "RF_gazon",
+    "Sand": "RF_platre"
+   },
+   "biomes": [
+    "cote_rocheuse",
+    "falaises_calcaires"
+   ],
+   "notes": "15 x 6, haute de 3.",
+   "poids_ko": 42,
+   "lod_fichier": "anse_dune_b_LOD1.glb",
+   "triangles_lod1": {
+    "total": 174,
+    "Moss": 96,
+    "Sand": 78
+   },
+   "lod2_fichier": "anse_dune_b_LOD2.glb",
+   "triangles_lod2": {
+    "total": 64,
+    "Moss": 35,
+    "Sand": 29
+   }
+  }
+ ]
+}

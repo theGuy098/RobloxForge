@@ -1,7 +1,7 @@
 --!strict
 -- Hub des faits de jeu côté serveur. Les services signalent ce qui vient de se passer (monstre abattu,
 -- récolte, coffre ouvert...) ; GameEvents calcule le plan avec shared/logic/GameEventMap, puis le transmet
--- à QuestService.notify (quêtes) et à RewardService.notifyStat (succès).
+-- à QuestService.receive et StoryService.receive (quêtes) et à RewardService.notifyStat (succès).
 --
 -- Contrat : les services appellent `pcall(GameEvents.emit, player, nom, charge)` APRÈS que leur action a
 -- réussi. Si le drapeau de QuestService (`quests`) ou de RewardService (`rewards`) est coupé dans
@@ -27,11 +27,17 @@ local GameEvents = {}
 -- Fait qui signale la mort d'un boss mondial. Il n'est pas un fait de quête : il va à WorldEventService.
 local WORLD_KILL_EVENT = "kill"
 
+-- Services qui font avancer des quêtes, dans l'ordre, avec leur drapeau.
+local QUEST_RECEIVERS = {
+	{ service = "QuestService", flag = "quests" },
+	{ service = "StoryService", flag = "story" },
+}
+
 -- Renvoie le service voisin si son drapeau de fonctionnalité est activé, qu'il existe, se charge sans
 -- erreur et expose la fonction demandée. Drapeau coupé = aucun effet, aucun chargement : le service n'a
 -- alors jamais été démarré par init.server.lua, donc ne doit pas recevoir de fait de jeu.
 local function serviceNamed(name: string, functionName: string, flag: string): any?
-	if not ServerConfig.features[flag] then
+	if not (ServerConfig.features :: any)[flag] then
 		return nil
 	end
 	local module = script.Parent:FindFirstChild(name)
@@ -113,7 +119,12 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 	if eventName == "monsterKilled" and (type(payload) ~= "table" or payload.target == nil) then
 		local zone = localZoneOf(player, payload)
 		if zone ~= nil then
-			payload = { target = zone }
+			-- L'espèce et la région déjà connues restent : un objectif peut viser l'une des trois.
+			local fields: { [string]: any } = if type(payload) == "table"
+				then table.clone(payload)
+				else {}
+			fields.target, fields.zone = zone, zone
+			payload = fields
 		end
 	end
 	local plan, reason = GameEventMap.plan(eventName, payload)
@@ -123,14 +134,20 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 		return
 	end
 
-	local questService = serviceNamed("QuestService", "notify", "quests")
-	if questService ~= nil then
-		for _, signal in plan.quests do
-			local ok, err = pcall(questService.notify, player, signal.name, signal.payload)
-			if not ok then
-				warn(
-					"[GameEvents] quête « " .. signal.name .. " » en erreur : " .. tostring(err)
-				)
+	-- Tutoriel et ancien prologue (QuestService), puis histoire (StoryService) : chacun derrière son drapeau.
+	for _, receiver in QUEST_RECEIVERS do
+		local service = serviceNamed(receiver.service, "receive", receiver.flag)
+		if service ~= nil then
+			for _, signal in plan.quests do
+				local ok, err = pcall(service.receive, player, signal.name, signal.payload)
+				if not ok then
+					warn(
+						"[GameEvents] quête « "
+							.. signal.name
+							.. " » en erreur : "
+							.. tostring(err)
+					)
+				end
 			end
 		end
 	end

@@ -15,15 +15,6 @@ local Theme = require(script.Parent.Parent.Theme)
 
 local CharacterPage = {}
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
-local INK = Color3.fromRGB(40, 28, 18)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local MUTED = Color3.fromRGB(96, 74, 52)
-local GREEN = Color3.fromRGB(88, 128, 70)
-local RED = Color3.fromRGB(150, 40, 30)
-local GOLD = Color3.fromRGB(196, 140, 60)
-
 -- Champ et bouton : 36 px à la souris, 44 px (Theme.touchSize) au doigt ; la ligne en tient 44.
 local FIELD_HEIGHT = if PageManager.touch then Theme.touchSize else 36
 
@@ -53,11 +44,11 @@ local function note(parent: Instance, text: string, size: number, color: Color3)
 end
 
 local function card(parent: Instance, order: number): Frame
-	local box = Theme.frame(parent, PARCHMENT_DARK, UDim2.new(1, 0, 0, 0))
+	local box = Theme.frame(parent, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 0))
 	box.AutomaticSize = Enum.AutomaticSize.Y
 	box.LayoutOrder = order
 	Theme.corner(box, 10)
-	Theme.stroke(box, LEATHER, 2)
+	Theme.stroke(box, Theme.colors.accent, 2)
 	Theme.padding(box, 12)
 	Theme.listLayout(box, 6)
 	return box
@@ -73,7 +64,7 @@ function CharacterPage.build(content: ScrollingFrame)
 	Theme.clear(content)
 	local window = content.Parent
 	if window ~= nil and window:IsA("Frame") then
-		window.BackgroundColor3 = PARCHMENT
+		window.BackgroundColor3 = Theme.colors.panel
 	end
 	content.BackgroundTransparency = 1
 	if content:FindFirstChildOfClass("UIListLayout") == nil then
@@ -98,18 +89,24 @@ function CharacterPage.build(content: ScrollingFrame)
 	local level = Theme.title(head, Strings.get("hud_level", state.level))
 	level.TextSize = 22
 	level.LayoutOrder = 1
-	gauge(head, state.xp / math.max(1, state.xpRequired), GOLD, 2)
-	note(head, Strings.get("hud_xp", state.xp, state.xpRequired), 15, MUTED).LayoutOrder = 3
+	gauge(head, state.xp / math.max(1, state.xpRequired), Theme.colors.trim, 2)
+	note(head, Strings.get("hud_xp", state.xp, state.xpRequired), 15, Theme.colors.muted).LayoutOrder =
+		3
 	local points = note(
 		head,
 		Strings.get("char_points", state.unspentPoints, state.maxPointsPerStat),
 		18,
-		if state.unspentPoints > 0 then GREEN else INK
+		if state.unspentPoints > 0 then Theme.colors.good else Theme.colors.text
 	)
 	points.LayoutOrder = 4
 
 	if message ~= "" then
-		local feedback = note(content, message, 16, if messageIsError then RED else GREEN)
+		local feedback = note(
+			content,
+			message,
+			16,
+			if messageIsError then Theme.colors.bad else Theme.colors.good
+		)
 		feedback.LayoutOrder = 2
 	end
 
@@ -132,18 +129,23 @@ function CharacterPage.build(content: ScrollingFrame)
 				.. "  ·  "
 				.. Strings.get("char_stat_value", state.values[name] or 0),
 			16,
-			INK
+			Theme.colors.text
 		).LayoutOrder =
 			2
-		gauge(box, spent / math.max(1, state.maxPointsPerStat), LEATHER, 3)
-		note(box, Strings.get("stats_bar_hint", spent, state.maxPointsPerStat), 14, MUTED).LayoutOrder =
+		gauge(box, spent / math.max(1, state.maxPointsPerStat), Theme.colors.accent, 3)
+		note(
+			box,
+			Strings.get("stats_bar_hint", spent, state.maxPointsPerStat),
+			14,
+			Theme.colors.muted
+		).LayoutOrder =
 			4
 
 		-- Saisie : nombre de points à attribuer (1 par défaut), puis bouton.
 		local row = Theme.frame(box, nil, UDim2.new(1, 0, 0, 44))
 		row.BackgroundTransparency = 1
 		row.LayoutOrder = 5
-		local amountLabel = note(row, Strings.get("stats_amount_label"), 14, MUTED)
+		local amountLabel = note(row, Strings.get("stats_amount_label"), 14, Theme.colors.muted)
 		amountLabel.Size = UDim2.new(0.42, 0, 1, 0)
 		amountLabel.AutomaticSize = Enum.AutomaticSize.None
 		amountLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -156,8 +158,8 @@ function CharacterPage.build(content: ScrollingFrame)
 		input.ClearTextOnFocus = false
 		input.TextSize = 20
 		input.Font = Theme.fonts.body
-		input.TextColor3 = INK
-		input.BackgroundColor3 = PARCHMENT
+		input.TextColor3 = Theme.colors.text
+		input.BackgroundColor3 = Theme.colors.panel
 		input.BorderSizePixel = 0
 		input.AnchorPoint = Vector2.new(1, 0.5)
 		input.Position = UDim2.new(1, -116, 0.5, 0)
@@ -165,12 +167,12 @@ function CharacterPage.build(content: ScrollingFrame)
 		input.TextXAlignment = Enum.TextXAlignment.Center
 		input.Parent = row
 		Theme.corner(input, 8)
-		Theme.stroke(input, LEATHER, 1.5)
+		Theme.stroke(input, Theme.colors.accent, 1.5)
 
 		local button = Theme.button(
 			row,
 			Strings.get("stats_allocate"),
-			GREEN,
+			Theme.colors.good,
 			UDim2.new(0, 104, 0, FIELD_HEIGHT)
 		)
 		button.AnchorPoint = Vector2.new(1, 0.5)
@@ -193,7 +195,8 @@ function CharacterPage.build(content: ScrollingFrame)
 		end)
 	end
 
-	local respec = Theme.button(content, Strings.get("char_respec", state.respecAllCost), RED)
+	local respec =
+		Theme.button(content, Strings.get("char_respec", state.respecAllCost), Theme.colors.bad)
 	respec.LayoutOrder = 99
 	respec.Size = UDim2.new(1, 0, 0, math.max(38, FIELD_HEIGHT))
 	respec.TextWrapped = true

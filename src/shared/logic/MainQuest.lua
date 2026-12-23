@@ -54,6 +54,9 @@ export type State = {
 export type Event = {
 	type: string,
 	target: string?,
+	-- Espèce et région d'un monstre abattu : un objectif « kill » peut viser l'une ou l'autre.
+	species: string?,
+	region: string?,
 	item: string?,
 	amount: number?,
 	level: number?,
@@ -141,7 +144,15 @@ end
 
 -- Vrai si l'événement fait avancer cet objectif.
 local function matches(objective: Objective, event: Event): boolean
-	if objective.type ~= event.type or event.target ~= objective.target then
+	if objective.type ~= event.type then
+		return false
+	end
+	if objective.type == "kill" then
+		return objective.target == event.target
+			or objective.target == event.species
+			or objective.target == event.region
+	end
+	if event.target ~= objective.target then
 		return false
 	end
 	if objective.type == "deliver" then

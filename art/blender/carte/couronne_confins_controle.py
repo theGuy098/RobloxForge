@@ -99,7 +99,7 @@ def main():
             continue
         n = e["nom"]
         rows += 1
-        for key, fname in (("triangles", e["fichier"]), ("triangles_lod1", e["lod_fichier"])):
+        for key, fname in (("triangles", e["fichier"]), ("triangles_lod1", e["lod_fichier"]), ("triangles_lod2", e["lod2_fichier"])):
             roots, tris, lo, hi, size = glb(os.path.join(OUT, fname))
             total_bytes += size
             check(roots == [n], f"{fname}: racine {roots}")
@@ -113,6 +113,8 @@ def main():
                     check(-1.3 < lo[1] < 0.4, f"{fname}: base a z = {lo[1]:.2f}")
                 for i, gi in enumerate((0, 2, 1)):
                     check(abs((hi[gi] - lo[gi]) - e["taille"][i]) < 0.3, f"{fname}: taille axe {i}")
+            elif key == "triangles_lod2":
+                check(sum(tris.values()) <= max(160, 0.065 * e["triangles"]["total"]), f"{fname}: LOD2 a {sum(tris.values())} triangles")
             else:
                 check(sum(tris.values()) <= 0.45 * e["triangles"]["total"], f"{fname}: LOD a {sum(tris.values()) / e['triangles']['total']:.0%}")
         if e["visitable"] and "porte" in e:

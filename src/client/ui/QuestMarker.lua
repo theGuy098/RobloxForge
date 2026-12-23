@@ -3,11 +3,12 @@
 -- de la fenêtre, le repère reste collé au bord pour donner la direction.
 
 local QuestController = require(script.Parent.Parent.controllers.QuestController)
+local Theme = require(script.Parent.Theme)
 
 local QuestMarker = {}
 
-local GOLD = Color3.fromRGB(255, 200, 60)
-local OUTLINE = Color3.fromRGB(40, 24, 8)
+local GOLD = Theme.night.trim
+local OUTLINE = Theme.night.panel
 
 -- Point visé (x, z), ou nil si la quête liée n'a pas de lieu.
 function QuestMarker.target(): { x: number, z: number }?

@@ -69,9 +69,22 @@ return function()
 			for _, step in TutorialData.steps do
 				local trigger: string = step.trigger
 				if string.sub(trigger, 1, 11) == "zoneEntered" then
-					local source = readSource("src/server/services/QuestService.lua")
+					-- Un seul point d'émission : l'arrivée vue par NpcService (« placeReached »), traduite par
+					-- GameEventMap. QuestService ne doit plus émettre la même chose de son côté.
+					local plan = GameEventMap.plan("placeReached", { target = "port_de_mareval" })
+					expect(plan ~= nil).to.equal(true)
+					expect(hasQuest(plan, "zoneEntered:port_de_mareval")).to.equal(true)
+					expect(hasQuest(plan, "reach")).to.equal(true)
+					local source = readSource("src/server/services/NpcService.lua")
 					if source ~= nil then
-						expect(contains(source, '"zoneEntered:"')).to.equal(true)
+						expect(contains(source, 'GameEvents.emit, player, "placeReached"')).to.equal(
+							true
+						)
+					end
+					local quests = readSource("src/server/services/QuestService.lua")
+					if quests ~= nil then
+						expect(contains(quests, '"zoneEntered:"')).to.equal(false)
+						expect(contains(quests, 'notify(player, "reach"')).to.equal(false)
 					end
 				else
 					local emitter = TUTORIAL_EMITTERS[trigger]
@@ -227,7 +240,6 @@ return function()
 					combo_hits = true,
 					destiny_xp = true,
 					species_seen = true,
-					places_discovered = true,
 					zones_discovered = true,
 					poi_reached = true,
 					skill_level_reached = true,
@@ -247,6 +259,7 @@ return function()
 					quests_done = true,
 					main_quests_done = true,
 					towns_visited = true,
+					places_discovered = true, -- NpcService : « placeReached », première visite
 				}
 				local unknown: { string } = {}
 				for _, achievement in AchievementData.achievements do

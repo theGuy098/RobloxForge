@@ -11,6 +11,8 @@
 
 local TweenService = game:GetService("TweenService")
 
+local Theme = require(script.Parent.Theme)
+
 local PressFeedback = {}
 
 local PRESS_DARKEN = 0.2 -- part de noir mélangée à la couleur du bouton
@@ -111,7 +113,7 @@ function PressFeedback.press(button: GuiButton, origin: Vector2?)
 	}
 	presses[button] = state
 	if button.BackgroundTransparency < 1 then
-		state.darkened = state.restore:Lerp(Color3.new(0, 0, 0), PRESS_DARKEN)
+		state.darkened = state.restore:Lerp(Theme.night.shade, PRESS_DARKEN)
 		state.changedColor = true
 		button.BackgroundColor3 = state.darkened
 	end
