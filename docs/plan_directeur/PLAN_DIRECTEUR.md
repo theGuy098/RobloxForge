@@ -56,6 +56,12 @@ Il vient de **116 réponses du créateur** ([`QUESTIONS_REPONSES.md`](QUESTIONS_
 | **P24** | Les trois bâtiments géants et les donjons sont des lieux Roblox séparés, reliés par des portes ; le continent n'a que leur extérieur allégé | §8, carte |
 | **P25** | Avant la fin du continent : pas de test public, mais le créateur valide chaque étape lui-même, et peut inviter jusqu'à 10 amis (permis par Roblox) | §25 |
 | **P26** | Le choix final le plus fréquent chez les joueurs devient l'histoire officielle du continent 2 | §5 |
+| **P27** | **Pourquoi le sceau a été brisé** : ce qu'il réparait ne changeait plus jamais (le Village arrêté) | §3, §5 |
+| **P28** | Ysaline est morte en suivant les conseils de la voix ; le colosse du début voulait **protéger**, pas écraser | §3, §4 |
+| **P29** | Le soupçon et le joueur démasqué ; la septième devise demande la confiance de deux autres joueurs | §6 |
+| **P30** | Le nombre affiché à la fin de l'ouverture est le vrai nombre de joueurs | §4 |
+| **P31** | Garde-fous du combat entre joueurs : écart de niveau, protection à l'arrivée, déconnexion ; mourir ne coûte plus d'écus | §14 |
+| **P32** | Cinq continents en tout, et ce que chacun révèle | §3 |
 
 ### 0.3 Règles pour la session principale
 1. Lis `docs/regles_de_travail.md`, `docs/REPRISE_SESSION_LOCALE.md`, ce document, puis `REFONTE_CARTE.md`, avant de modifier quoi que ce soit.
@@ -174,7 +180,7 @@ Il y a mille ans, à l'Âge des Sceaux, les Premiers Forgerons gardaient trois S
 - Haldren portait un éclat éveillé depuis longtemps. À force de travailler près de lui, Ysaline s'est mise à entendre la voix.
 - **Il y a douze ans, la nuit de la Fête des Lueurs**, la cloche du village était fêlée. Ysaline a voulu la refondre seule, en cachette, pour faire une surprise. La voix lui disait comment faire. Le feu a pris. Haldren est arrivé trop tard.
 - Séverin a demandé à la voix de la lui rendre. Elle a répondu : « *Rends-nous entiers.* »
-- Alors il a **arraché la marque de son ami** pour commencer. La main de Haldren est restée brûlée [R91]. Ils ne se sont plus jamais parlé.
+- Alors, dans sa propre maison (la *Ferme brûlée des Sorel*, son nom de famille, jamais prononcé avant le chapitre 6), il a **arraché la marque de son ami** pour commencer. La main de Haldren est restée brûlée [R91]. Ils ne se sont plus jamais parlé.
 - Séverin est devenu prêtre, puis **Primat**. Un vrai bon Primat : il a fait ouvrir des hospices, creuser des puits, nourrir des villes. Tout le monde l'aime, et tout le monde a raison [R35].
 
 **Le jeu ne doit jamais le présenter comme un méchant.** C'est un père qui n'a pas su éteindre la lumière.
@@ -210,7 +216,7 @@ La cathédrale propose aux marqués un **pèlerinage**, dans de belles voitures 
 |---|---|---|
 | Ouverture | Une voix l'a sauvé | À qui elle est |
 | Prologue | D'autres gens sont marqués, la marque attire des gens importants | Pourquoi Haldren évite d'en parler |
-| Ch. 1 | Des marqués disparaissent | Que la cathédrale en est la cause |
+| Ch. 1 | Des marqués ont peur des voitures blanches, sans savoir dire pourquoi | Ce qu'on fait aux marqués là-haut |
 | Ch. 2 | Ils reviennent changés | Comment on retire une marque |
 | Ch. 3 | Une morte nommée **Ysaline** ; la brûlure des Apaisés est celle de Haldren | Qui elle était |
 | Ch. 4 | Le Primat fait vraiment le bien | Ce que ce bien coûte ailleurs |
@@ -237,7 +243,7 @@ Règles : elle **ne ment jamais**, elle **ne dit jamais tout**, elle n'explique 
 | Ch. 6, quand Haldren parle | « Il ne t'a pas tout dit. » (c'est vrai) |
 | Ch. 7, à la forge | « Mets tout. Plus il y en a, moins ça fait mal. » |
 | Ch. 8 | « Laisse-nous redevenir un. » |
-| Dernière tentation | « Dis-nous un nom. » puis le nom donné à la lanterne, la première minute |
+| Dernière tentation | « Pour qui, cette lanterne ? Nous pouvons. » selon le ruban choisi à la première minute |
 
 **Le symbole du jeu suit le même plan** [R11] : le sceau brisé en trois se referme un peu à chaque chapitre, sur l'écran titre et dans le journal. Le joueur y voit sa progression. Au dernier choix, il comprend que c'était celle de la voix.
 
@@ -252,7 +258,7 @@ Objectif : à la fin, le joueur sait bouger, courir, esquiver et frapper, il a p
 | 0:00 | Noir. Une phrase en ivoire : « *Pour qui allumes-tu ta lueur, cette année ?* » | rien | | le feu, des rires au loin |
 | 0:10 | Le Val d'Aube au crépuscule. Guirlandes, tables, enfants. La cloche fêlée domine la place | on marche vers la forge | se déplacer, regarder | thème du village, vielle et flûte |
 | 0:40 | **Haldren** répare une lanterne, couture grise. Il te la tend sans lever les yeux : « Elle éclaire. C'est tout ce qu'on lui demande. » | on prend la lanterne | interagir | marteau, braise |
-| 1:00 | Quatre rubans : *quelqu'un de ma famille · un ami · un animal · quelqu'un que je n'ai pas encore perdu* | **on choisit** [P2] | choisir une réponse | |
+| 1:00 | Quatre rubans (aucun nom à taper) : *quelqu'un de ma famille · un ami · un animal · quelqu'un que je n'ai pas encore perdu* | **on choisit** [P2] | choisir une réponse | |
 | 1:20 | On l'allume, elle monte avec des centaines d'autres. Nils, 11 ans, court autour de toi | on lâche la lanterne | | chœur d'enfants, puis la cloche fêlée : une note fausse et belle |
 | 1:45 | *(filmé)* Le silence. Toutes les lanternes s'éteignent d'un coup. **Une ligne d'or traverse le ciel**, du village vers le nord | | | plus un son, puis un craquement très grave |
 | 2:00 | Les éclats pleuvent. Les gens courent | on court, on se glisse, on esquive | courir, esquiver | percussions, thème principal inquiet |
@@ -281,7 +287,7 @@ Objectif : à la fin, le joueur sait bouger, courir, esquiver et frapper, il a p
 ## 5. L'histoire du premier continent
 
 ### 5.1 La colonne vertébrale : le Tour des Feux [P3]
-Autrefois, un apprenti partait de ville en ville apprendre, chez chaque maître, une nouvelle façon de tremper le métal. On appelait ça **le Tour des Feux** : neuf feux, neuf maîtres. Haldren donne au joueur un vieux **livret de compagnon** où chaque maître met sa trace. La première page manque.
+Autrefois, un apprenti partait de ville en ville apprendre, chez chaque maître, une nouvelle façon de tremper le métal. On appelait ça **le Tour des Feux** : neuf feux. Haldren donne au joueur un vieux **livret de compagnon** où chaque maître met sa trace. La première page, arrachée, portait un nom.
 
 Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (jeu) et il **enquête sur les marques** (histoire).
 
@@ -301,16 +307,16 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 
 **Lien avec le jeu** : chaque feu est une vraie technique de forge (§15.4), utilisable aussitôt, et enseignable plus tard à un apprenti joueur (§17).
 
-**Les sept pages du carnet [P9]** : la coutume veut que l'apprenti laisse une page dessinée à chaque maître. Ysaline en a laissé sept. Elles ne sont jamais dans les quêtes : il faut **devenir ami** avec chaque maître (§18.4). Chaque page est drôle, vivante, un peu mal dessinée. Le joueur s'attache à elle avant de savoir qu'elle est morte. Celui qui a les sept vit une scène finale plus longue.
+**Les sept pages du carnet [P9]** : la coutume veut que l'apprenti laisse une page dessinée à chaque maître. Ysaline en a laissé sept, une par feu appris. Celles de Haldren (eau et neige) restent trouvables dans sa forge après sa mort. Elles ne sont jamais dans les quêtes : il faut **devenir ami** avec chaque maître (§18.4). Chaque page est drôle, vivante, un peu mal dessinée. Le joueur s'attache à elle avant de savoir qu'elle est morte. Celui qui a les sept vit une scène finale plus longue.
 
 ### 5.2 Règles communes à tous les chapitres
-1. Une région, un donjon, un choix, un feu, une page cachée, une chose qui s'ouvre [R25, R26, R28, R94].
+1. Une région, un donjon, un choix, un feu, une chose qui s'ouvre [R25, R26, R28, R94] ; et une page cachée tant qu'Ysaline est passée par là.
 2. **L'histoire se joue seul** ; un ami peut aider dans les combats [R24]. Aucune quête d'histoire ne demande un groupe.
 3. Une quête d'histoire dure 10 à 25 minutes et mélange au moins deux gestes différents. **Jamais deux quêtes « tue 10 » à la suite.**
-4. Chaque chapitre commence et finit chez Haldren, dans sa forge : même table, même feu, une petite chose qui a changé.
+4. Entre deux chapitres, on repasse chez Haldren, dans sa forge : même table, même feu, une petite chose qui a changé. Au chapitre 6, la forge est froide. Après le chapitre 7, c'est la tienne.
 5. L'histoire ne donne qu'une partie de l'expérience (réglage de départ proposé : un quart, à simuler). Le reste vient de la vie dans le monde [R59]. Entre deux chapitres, une phrase de Haldren donne envie d'aller vivre : « Reviens quand tes mains sauront. »
 6. Un choix n'est **jamais** « gentil ou méchant ». Les deux options coûtent quelque chose à quelqu'un. Le jeu ne dit pas laquelle est la bonne.
-7. Quand un chapitre finit, une branche de la Fêlure se referme dans le ciel du joueur, et le symbole du jeu se répare un peu (positions des 8 branches dans le JSON, clé `fissure`).
+7. Quand un chapitre finit, une **branche** de la Fêlure se referme dans le ciel du joueur, et le symbole du jeu se répare un peu (8 branches dans le JSON, clé `fissure`). **Le tronc reste ouvert** jusqu'au choix final. Ensuite, les événements du §19 rouvrent la Fêlure pour tout le monde, le temps de l'événement.
 
 **Format** : garder `StoryChapters` (mêmes champs, répliques de 160 caractères au plus). Ajouter les types d'objectif `choice`, `interact`, `escort`, `clue`, `dungeon`, `project`. Identifiants proposés : `c0_01` à `c8_12`. Les anciens `ch1` à `ch8` sont archivés, pas effacés.
 
@@ -324,7 +330,7 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 | 3 | Ceux qu'on n'a pas enterrés | Basses-Fanges, Croquevase | 42 à 58 | à 20 h | Marais des Noyés, *Mère des Noyés* | faction secrète, enquêtes, marché des informations, haute alchimie |
 | 4 | Le serment du vent | Steppes d'Ocre, Selvent | 58 à 75 | à 34 h | Kourgane du Premier Khan, *Le Porte-Soleil* | étage de guilde, lieux à tenir, grands chantiers, montures rapides |
 | 5 | Le désert n'oublie rien | Mer de Sable, Cantelame, Bibliothèque | 75 à 100 | à 59 h | Archives Ensablées, *Archiviste Desséché* | Réserve interdite, gravure, **évolution de classe** (niveau 100) |
-| 6 | La main brûlée | Couronne Blanche, Vigile-sur-Neige | 100 à 125 | à 91 h | Col Gelé, *Gardien du Col Glacé* | parvis de la cathédrale, runes, chirurgie d'objets rares |
+| 6 | La main brûlée | Couronne Blanche, Vigile-sur-Neige | 100 à 125 | à 91 h | Col Gelé, *Gardien du Col Glacé* | hospice et cloître de la cathédrale, runes, grande réparation des objets rares |
 | 7 | L'atelier sous la montagne | Verte Démesure puis Terres de Braise | 125 à 165 | à 160 h | Temple-Colosse, *Le Dernier Colosse* ; Faille d'Ardent, *Cendrier Premier* | maître forgeron, chefs-d'œuvre, paris risqués, Porte de Braise |
 | 8 | Ce qui tombe a droit au repos | Confins Brisés puis cathédrale | 165 à 200 | à 237 h | Enclume Fendue, *Souvenir du Premier Forgeron* ; crypte, *Le Garde aux trois couronnes* | nef, prison, crypte, **fin du continent**, évolution du niveau 200 |
 
@@ -359,18 +365,18 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 | `c1_03` Dix lits vides | À Hautépine, dix marqués ont disparu. Chasseuse Rédan : des traces entrent en forêt, aucune ne ressort |
 | `c1_04` Le feu de sève | Maëlis enseigne le **deuxième feu**. Fabriquer une lanterne à brume |
 | `c1_05` Le cerf qu'on ne chasse pas | Suivre de nuit une bête blanche qui attend qu'on la suive |
-| `c1_06` Les Souterrains de la Sylve | Donjon. Le Cerf Blanc défend l'entrée. Derrière lui, les dix disparus, vivants : ils se cachent des voitures blanches |
+| `c1_06` Les Souterrains de la Sylve | Donjon. Le Cerf Blanc défend l'entrée. Derrière lui, les dix disparus, vivants : ils ont peur des voitures blanches, sans preuve |
 | `c1_07` La dame en blanc | Prévôt Morvane, polie, fatiguée, sincère, cherche « des gens perdus qui ont besoin de soins » |
 | `c1_08` La souche | Dans une vieille souche, une petite lame d'apprentie, gravée « **Y.** ». Haldren la reconnaît, pâlit, et sort « chercher du charbon ». Il ne rentre qu'à l'aube |
 
-- **Choix, la cachette** : *la dire* (Hautépine retrouve ses gens, la brume se lève, Morvane te doit un service ; au chapitre 3 les dix reviennent **apaisés**) ou *la taire* (le village te croit menteur, prix plus hauts ; au chapitre 8, les dix viennent se battre avec toi).
+- **Choix, la cachette** : *la dire* (Hautépine retrouve ses gens, la brume se lève, Morvane te doit un service : au chapitre 6, elle te laisse partir une fois ; au chapitre 3 les dix reviennent **apaisés**) ou *la taire* (le village te croit menteur, prix plus hauts ; au chapitre 8, les dix viennent se battre avec toi).
 
 ### 5.6 Chapitre 2 : La marée ne rend pas tout
 **La question** : que doit-on à ceux qui sont partis ?
 
 | Quête | Ce qu'on fait |
 |---|---|
-| `c2_01` Le convoi du Couchant | Traverser la steppe avec une caravane, tableau des escortes à la Borne du Couchant |
+| `c2_01` Le convoi du Couchant | Prendre le contrat à la Tour. Traverser la steppe avec une caravane, tableau des escortes à la Borne du Couchant |
 | `c2_02` Le prix du sel | Acheter ici, revendre là : comprendre que chaque ville a son prix. Capitaine Orsa Venn : **les passeurs s'ouvrent** |
 | `c2_03` Le feu de mer | Forgeron Dagur, troisième feu. Il demande des nouvelles de « la petite gauchère qui parlait tout le temps » |
 | `c2_04` À marée basse | Cimetière des Nefs : une heure pour entrer dans les épaves avant que l'eau revienne |
@@ -380,7 +386,7 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 | `c2_08` L'homme qui revient | Le mari de Tilda rentre par la voiture blanche, main bandée. Il sourit. Il ne se souvient plus de leur chanson |
 
 - **Choix, le phare** : *le rallumer* (les pêcheurs rentrent vivants ce soir ; les navires blancs aussi voient la route) ou *le laisser noir* (les Passeurs cachent un bateau de marqués ; deux barques de pêche ne rentrent pas).
-- **À retenir** : c'est ici qu'apparaît le premier Apaisé. **La scène de Tilda qui chante seule est la plus importante du chapitre** : pas de musique, pas de mouvement de caméra.
+- **À retenir** : c'est ici que le joueur reconnaît le premier Apaisé (Morvane l'est aussi, mais rien ne doit le laisser voir avant le chapitre 8 : elle garde ses gants). **La scène de Tilda qui chante seule est la plus importante du chapitre** : pas de musique, pas de mouvement de caméra.
 
 ### 5.7 Chapitre 3 : Ceux qu'on n'a pas enterrés
 **La question** : est-ce qu'on garde ses morts pour eux, ou pour soi ?
@@ -394,7 +400,7 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 | `c3_05` Le prix d'un secret | À la Ville Basse d'Auréval, « Personne » vend des informations. **Une faction de l'ombre te propose de travailler pour elle** |
 | `c3_06` Le Marais des Noyés | Donjon. La Mère des Noyés retient des centaines de morts parce qu'elle ne supporte pas d'en perdre un. **C'est le portrait du Primat, avant qu'on le connaisse** |
 | `c3_07` Prêter l'oreille | Les Murmurants veulent écouter à travers ta marque |
-| `c3_08` La même brûlure | Sous le bandage d'un Apaisé, la même cicatrice que sur la main de Haldren. Il répond : « Pas encore. Je te le dirai. Pas encore. » |
+| `c3_08` La même brûlure | Sous le bandage d'un Apaisé (un des dix de Hautépine si tu les as livrés, sinon le mari de Tilda), la même cicatrice que sur la main de Haldren. Il répond : « Pas encore. Je te le dirai. Pas encore. » |
 
 - **Choix, l'oreille** : *accepter* (tu apprends tout de suite qu'Ysaline est « une fille que quelqu'un garde » ; au chapitre 6, la cathédrale détruit leur sanctuaire en suivant ta trace) ou *refuser* (tu restes dans le noir, eux restent en vie, et leur boutique secrète t'est ouverte).
 
@@ -407,12 +413,12 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 | `c4_02` Le feu du vent | Chez eux, la Khane est celle qui forge les fers de tous. Cinquième feu, sur une colline, dos au vent |
 | `c4_03` Un cheval sans nom | Approcher et apprivoiser sa monture avec Dresseur Baïrek. Pas de combat : de la patience |
 | `c4_04` Dix mille lances | Retrouver, dans l'ancien champ de bataille, la lance de l'ancêtre d'un enfant du clan |
-| `c4_05` L'eau du Primat | L'envoyé de la cathédrale fait vraiment revenir l'eau. Le clan danse. **Le joueur aussi** |
+| `c4_05` L'eau du Primat | L'envoyé de la cathédrale fait vraiment revenir l'eau. Le clan danse. **Le joueur aussi**. Brune Estoc, invitée, propose un étage de la Tour |
 | `c4_06` Le Kourgane | Donjon, tombe du Premier Khan. Le Porte-Soleil, gardien à corne d'or. La voix veut la corne |
 | `c4_07` Le serment | Le choix, devant tout le clan |
 | `c4_08` L'Arbre aux Rubans | Chacun y noue une promesse. Un vieux ruban, écriture d'enfant : « *Revenir ici avec papa.* » |
 
-- **Choix, le serment** : *signer le pacte du Primat* (l'eau reste, les enfants boivent ; les marqués du clan partent en pèlerinage) ou *jurer avec le clan* (année très dure, prix doublés à Selvent ; le clan devient ta famille).
+- **Choix, le serment** : *signer le pacte du Primat* (la cathédrale nourrit et soigne le clan ; ses marqués partent en pèlerinage) ou *jurer avec le clan* (les caravanes blanches s'en vont, année dure, prix doublés à Selvent ; le clan devient ta famille). **Dans les deux cas, l'eau reste** : « Gardez-la. C'était un cadeau. » C'est ce qui rend le Primat impossible à haïr, et c'est ce qui prépare le chapitre 5.
 - **Mensonge à démonter au chapitre suivant** : personne ne dit d'où vient l'eau.
 
 ### 5.9 Chapitre 5 : Le désert n'oublie rien
@@ -439,14 +445,14 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 |---|---|
 | `c6_01` La forge froide | La forge de Haldren est éteinte. Il est parti seul vers le nord. Sur l'établi, une lanterne réparée, avec ton nom |
 | `c6_02` Le Col Gelé | Donjon. Fourrures, feux, soupes : sans préparation d'artisan, on ne passe pas. Gardien du Col Glacé |
-| `c6_03` Les mains bandées | Guérisseuse Lunne soigne une rue entière d'Apaisés. Maréchale Thessa, des Veilleurs, commence à douter |
+| `c6_03` Les mains bandées | Guérisseuse Lunne soigne une rue entière d'Apaisés. Maréchale Thessa, des Veilleurs, commence à douter. Si tu as prêté l'oreille : des Murmurants arrivent, leur sanctuaire a brûlé |
 | `c6_04` Une place réservée | Lettre d'Odile : **Nils** est sur la liste du prochain pèlerinage. Il est fier |
-| `c6_05` Trois feux dans la neige | Refuge des Trois-Feux, la nuit. Haldren allume une forge dans la neige, enseigne le septième feu, et **raconte tout** |
+| `c6_05` Trois feux dans la neige | Refuge des Trois-Feux, la nuit. Haldren allume une forge dans la neige, enseigne le septième feu, demande enfin pour qui était ta lanterne, et **raconte tout** |
 | `c6_06` La Montée des Pèlerins | Le choix |
-| `c6_07` Le parvis | **Première entrée au pied de la cathédrale.** C'est la plus belle chose du jeu. Des gens guérissent vraiment. On n'arrive pas à la détester |
-| `c6_08` Son livret | Haldren regarde ton livret de compagnon : « C'était le sien. Il restait deux pages. » |
+| `c6_07` Le Grand Cloître | Le parvis est ouvert à tous depuis toujours ; **on entre ici pour la première fois plus loin**, dans l'Hospice et le cloître. C'est la plus belle chose du jeu. Des gens guérissent vraiment. On n'arrive pas à la détester |
+| `c6_08` Son livret | Haldren regarde ton livret de compagnon : « C'était le sien. Il restait deux pages. » Il te rend la première, arrachée le jour où il te l'a donné : *Ysaline, apprentie* |
 
-- **Choix, le pèlerinage** : *l'arrêter* (Nils et douze marqués sont sauvés ; les Veilleurs te recherchent, le parvis t'est fermé plusieurs jours) ou *y entrer déguisé* (tu vois où vont les marques, tu connais le chemin de la crypte ; **Nils rentre apaisé** et t'appelle « monsieur » ou « madame »).
+- **Choix, le pèlerinage** : *l'arrêter* (Nils et douze marqués sont sauvés ; les Veilleurs te recherchent, l'hospice te refuse ses soins ; Thessa te fait entrer de nuit pour la suite) ou *y entrer déguisé* (tu vois où vont les marques, tu connais le chemin de la crypte ; **Nils rentre apaisé** et t'appelle « monsieur » ou « madame »).
 - **Le récit de Haldren** tient en douze répliques. Il ne pleure pas. Il parle du bruit qu'elle faisait en travaillant.
 
 ### 5.11 Chapitre 7 : L'atelier sous la montagne
@@ -454,7 +460,7 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 
 | Quête | Ce qu'on fait |
 |---|---|
-| `c7_01` La Grande Haie | Entrer dans la jungle avec les Lames d'Azur. Cruxmont, Fondeuse Oda, la Galerie murée qui sonne sous les pioches |
+| `c7_01` La Grande Haie | Préparer l'expédition au Cabinet des cartes de la Tour, entrer dans la jungle avec les Lames d'Azur. Cruxmont, Fondeuse Oda, la Galerie murée qui sonne sous les pioches |
 | `c7_02` L'encre vivante | Feuillancre, ville suspendue. Encrière Ombeline garde un dessin : des géants, bras ouverts, devant des enfants |
 | `c7_03` Le Jardin des Idoles | Les colosses, debout. **Comprendre que celui du village ne t'attaquait pas** |
 | `c7_04` Le Temple-Colosse | Donjon. Le Dernier Colosse combat, voit ta marque, s'arrête, et **s'agenouille**. Il te donne son métal |
@@ -484,7 +490,7 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 
 | Quête | Ce qu'on fait |
 |---|---|
-| `c8_05` Trois portes | Entrer sous la cathédrale **selon tes choix** : le tunnel du Dormeur jusqu'à l'Égout, la porte de Thessa, ou comme prisonnier |
+| `c8_05` Trois portes | Réunir ses alliés à la Salle des serments de la Tour. Entrer sous la cathédrale **selon tes choix** : le tunnel du Dormeur jusqu'à l'Égout, la porte de Thessa, ou comme prisonnier |
 | `c8_06` Trente-quatre cellules | La prison. Libérer, ou non. Le Sonneur aide en silence |
 | `c8_07` Le Garde aux trois couronnes | Combat dans la crypte. Les alliés gagnés depuis le début sont là, ou manquent |
 
@@ -492,10 +498,10 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 
 | Quête | Ce qu'on fait |
 |---|---|
-| `c8_08` La nef | Séverin t'attend. Le Cœur s'ouvre. **Le temps s'arrête, le même gris que la première nuit**, mais cette fois tu peux marcher dedans |
-| `c8_09` La forge sous la cathédrale | La *Grande Forge sacrée* est **la copie exacte de la forge de Haldren**. Même table, même tablier, un petit marteau de gauchère. Il a tout préparé pour son retour. Combat, sans rage |
+| `c8_08` La nef | Séverin t'attend. Le Cœur s'ouvre. **Le temps s'arrête, le même gris que la première nuit**, mais cette fois tu peux marcher dedans. Séverin murmure la phrase que tu croyais à toi seul : « *Pas toi. Pas maintenant. Ferme la main.* » **Il l'entend aussi, depuis douze ans** |
+| `c8_09` La forge du Primat | La *Grande Forge sacrée* est **la copie exacte de la forge de Haldren**. Même table, même tablier, un petit marteau de gauchère. Il a tout préparé pour son retour. Combat, sans rage |
 | `c8_10` Le dernier adieu | Le sort de Séverin |
-| `c8_11` Dis-nous un nom | Le sort des marques |
+| `c8_11` Pour qui, cette lanterne ? | Le sort des marques |
 | `c8_12` La cloche | Une année a passé. La Fête des Lueurs. **La cloche refondue sonne juste.** Haldren et Ysaline ont leurs lanternes. On t'en tend une : « Pour qui, cette année ? » |
 
 **Le sort de Séverin** [R103]
@@ -506,13 +512,13 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 **Le sort des marques** [R103]
 - *Les rendre* : les Apaisés retrouvent tout, douleur comprise. Certains te remercient. Certains t'en veulent.
 - *Les garder* : un grand pouvoir. Tu sais exactement à qui il appartient.
-- *Laisser la voix se réparer* : elle dit **le nom de ta lanterne**, et tu entends une présence derrière toi. Le ciel se referme. C'est magnifique. Le Village arrêté aussi était magnifique.
+- *Laisser le sceau se réparer* : la voix parle de **la personne de ta lanterne**, et tu sens une présence derrière toi, jamais montrée. Le ciel se referme. C'est magnifique. Le Village arrêté aussi était magnifique.
 
 ### 5.13 Ce que les choix changent (mémoire de l'histoire)
 
 | Drapeau de profil | Valeurs | Quand ça revient |
 |---|---|---|
-| `lanterne` | famille, ami, animal, personne | rêves, chapitre 6, dernière tentation |
+| `lanterne` | famille, ami, animal, personne | chapitre 6 (Haldren), chapitre 8 (dernière tentation, épilogue) |
 | `dormeur` | tue, libre | chapitre 8 : le Dormeur a creusé le tunnel |
 | `cachette` | dite, tue | chapitre 3 (Apaisés à Hautépine) ou chapitre 8 (dix alliés) |
 | `phare` | rallume, noir | prix du port ; aide d'Orsa Venn ou des pêcheurs au chapitre 8 |
@@ -538,7 +544,7 @@ Le joueur avance donc pour deux raisons à la fois : il **apprend un métier** (
 |---|---|---|---|---|---|
 | **Guilde des Enclumes** | Quartier des Enclumes, Auréval | Haut Enclumier Garrick Sol | un savoir qui n'est pas transmis est mort | plans, techniques, grandes forges, commandes de ville | Forge |
 | **Lames d'Azur** | Tour de la Guilde | Commandante Brune Estoc | personne ne viendra, donc on y va | contrats, primes, équipe, montures de guerre | Pacte |
-| **Veilleurs d'Aube** | Colline des Veilleurs, Vigile-sur-Neige | Maréchale Thessa, Prévôt Morvane | on ne laisse personne seul, ni malade ni mort | soins, protections, bénédictions, chasse aux criminels et aux Revenants | Vie |
+| **Veilleurs d'Aube** | Colline des Veilleurs (Auréval) et Vigile-sur-Neige | Maréchale Thessa, Prévôt Morvane | on ne laisse personne seul, ni malade ni mort | soins, protections, bénédictions, chasse aux criminels et aux Revenants | Vie |
 | *Murmurants* | Sanctuaire des Murmurants (marais) | Mère Corvane | les morts ont encore des choses à dire | écouter les tombes, alchimie interdite, malédictions | Vie |
 | *Sans-Sceau* | Ville Basse d'Auréval | « Personne » | tout a un prix, même la vérité | rumeurs, faux papiers, recel, **vol de quêtes rares** | Pacte |
 | *Passeurs* | les quais, sans adresse | Capitaine Orsa Venn | il faut toujours laisser une porte ouverte | routes cachées, marchandises sans taxe, cachettes | Forge |
@@ -668,7 +674,8 @@ Dans les montagnes, au-dessus des nuages, exactement là où finit la Fêlure.
 | Étape | Accès | Lieux réels du modèle |
 |---|---|---|
 | Dès le début | on la voit | silhouette et flèche (visible depuis Hautépine, Cruxmont, Vigile) |
-| Chapitre 6 | parvis, hospice | Hospice des Pèlerins, Grand Cloître |
+| Dès qu'on sait y monter | parvis, ouvert à tous | façade, narthex, Parvis des Forgerons |
+| Chapitre 6 | hospice et cloître | Hospice des Pèlerins, Grand Cloître |
 | Niveau 125 et plus | nef, offices, trésor | grande nef, Trésor, Oratoire privé, Jardin des Cendres (tombeau vide : celui d'Ysaline) |
 | Criminel | **prison** | 34 cellules : travail ou évasion, on y entend des choses |
 | Chapitre 8 | crypte et combat final | Égout, Fosse du Silence, Chambre du Puits, Cabinet du Primat, **Grande Forge sacrée** |
@@ -685,9 +692,9 @@ Chaque grand rôle a : un métier, un désir, une blessure, un secret d'ami, une
 | N° | Nom | Identifiant | Ce qu'il veut | Ce qu'il cache (se découvre par l'amitié) |
 |---|---|---|---|---|
 | | **Val d'Aube** | | | |
-| 1 | Maître Haldren, forgeron | *`val_d_aube_forgeron`* | que tu saches t'arrêter | sa marque arrachée, Ysaline |
-| 2 | Doyenne Odile | *`val_d_aube_doyenne`* | garder le village ensemble | elle sait depuis douze ans et n'a rien dit |
-| 3 | Nils, 11 ans, marqué | *`val_d_aube_nils`* | devenir forgeron comme toi | il a peur la nuit, il ne l'avoue qu'à toi |
+| 1 | Maître Haldren, forgeron | *`val_daube_forgeron`* | que tu saches t'arrêter | sa marque arrachée, Ysaline |
+| 2 | Doyenne Odile | *`val_daube_doyenne`* | garder le village ensemble | elle sait depuis douze ans et n'a rien dit |
+| 3 | Nils, 11 ans, marqué | *`val_daube_nils`* | devenir forgeron comme toi | il a peur la nuit, il ne l'avoue qu'à toi |
 | | **Brèchemoulin** | | | |
 | 4 | Meunière Jorna | `brechemoulin_habitant` | dormir une nuit entière | elle nourrissait la bête de la cave |
 | 5 | Sergent Ulric, Veilleur | `brechemoulin_donneur` | une vraie relève | il a conduit une voiture blanche, une fois |
@@ -712,7 +719,7 @@ Chaque grand rôle a : un métier, un désir, une blessure, un secret d'ami, une
 | 20 | Marchande Oreline | `port_de_mareval_marchand` | racheter le bateau de son père | elle sait ce que portent les navires blancs |
 | 21 | Capitaine Orsa Venn | *`port_de_mareval_passeur`* | un nouvel horizon | chef des Passeurs du continent |
 | 22 | Tilda la Pêcheuse | *`port_de_mareval_pecheuse`* | que son mari se souvienne de la chanson | elle la chante chaque soir sur la jetée |
-| 23 | Forgeron Dagur | `anse_aux_mouettes_forgeron` | un harpon parfait | il a appris de Haldren et n'a pas répondu à sa dernière lettre |
+| 23 | Forgeron Dagur | `anse_aux_mouettes_forgeron` | un harpon parfait | il n'a jamais osé ouvrir la dernière lettre de Haldren : elle annonce la mort d'Ysaline |
 | 24 | Maître Halvard | `anse_aux_mouettes_maitre_guilde` | une guilde pour les petits | il a fui un combat, jadis, à la Tour |
 | | **Croquevase** | | | |
 | 25 | Mère Corvane | `croquevase_habitant` | que les morts se taisent enfin | elle dirige les Murmurants |
@@ -736,9 +743,9 @@ Chaque grand rôle a : un métier, un désir, une blessure, un secret d'ami, une
 | 39 | Forge-maître Kolven, Brasillon | `brasillon_donneur` | un feu qui obéisse | il est devenu sourd et lit sur les lèvres |
 | 40 | Veuve Tarn, Dernier-Feu | *`dernier_feu_veuve`* | rien, et c'est reposant | elle a eu le choix de réparer, elle a refusé |
 
-- **Un détail qui relie tout** : cinq personnes savaient ce qui est arrivé à Ysaline (Odile, Verane, Dagur, le Sonneur, Haldren). Aucune n'a menti ; chacune a préféré se taire. Le joueur peut le découvrir en devenant leur ami.
+- **Un détail qui relie tout** : quatre personnes savent ce qui est arrivé à Ysaline (Odile, Verane, le Sonneur, Haldren). Aucune n'a menti ; chacune a préféré se taire. **Leurs secrets d'ami sur ce sujet ne s'ouvrent qu'après `c6_05`**, pour ne pas gâcher le récit de Haldren.
 - Les **200 seconds rôles** reçoivent un métier, un trait, trois répliques et un horaire (`NpcRoster`, `NpcScheduleData`). Les autres PNJ font vivre les rues.
-- **À corriger** : retirer *Ysaline*, *Séverin* et *Brune* des prénoms tirés au hasard (`src/shared/data/NpcLines.lua`). Un simple passant ne doit pas s'appeler Ysaline.
+- **À corriger** : retirer *Ysaline*, *Séverin*, *Brune*, *Odile*, *Ombeline*, *Anatole* et *Gaspard* des prénoms tirés au hasard (`src/shared/data/NpcLines.lua`). Un simple passant ne doit pas s'appeler Ysaline.
 - Voix : les 315 répliques anglaises sont des **salutations**, sans lien avec le texte [R109]. Les nouveaux rôles en reçoivent 3 à 5 chacun par le même outil (`tools/audio/gen_npc_voices.py`).
 
 ---
@@ -842,10 +849,10 @@ C'est ce qui rend le jeu unique [R2]. Quatre étages de secrets :
 - **Signal** : le temps ralentit, le son se coupe, **une grande fenêtre d'or** s'ouvre : titre, rareté, récompenses possibles, durée, conditions d'échec [R42].
 - **Une seule chance** : temps limité, une façon claire d'échouer.
 - **Rumeur sans nom** : dans l'heure, les PNJ de la région murmurent qu'une porte s'est ouverte.
-- **Récompenses** : beaucoup d'or, d'expérience et de butin à coup sûr ; parfois un plan perdu, un lieu secret, un objet unique ; **très rarement un livre de classe** : 1 chance sur 20, dont 90 % rare, 9 % épique, 1 % légendaire [P15].
+- **Récompenses** : beaucoup d'or, d'expérience et de butin à coup sûr ; parfois un plan perdu, un lieu secret, un objet unique ; **très rarement un livre de classe** : 1 chance sur 20, dont 90 % rare, 9 % épique, 1 % légendaire [P15]. Tant qu'aucune classe épique ou légendaire n'est finie, ces 10 % donnent un livre rare. **Objectif de lancement : deux classes épiques et une légendaire, cachées**, en plus des 15 annoncées.
 - **Contre les vidéos** : conditions personnelles, secret trouvé qui disparaît, conditions renouvelées chaque semaine.
 
-Calcul de contrôle pour 1 000 joueurs réguliers : 60 quêtes par semaine, soit 3 120 par an ; 156 livres ; 1 ou 2 légendaires par an. C'est la règle « environ 1 sur 1 000 » [R44].
+Calcul de contrôle pour 1 000 joueurs réguliers : 60 quêtes par semaine, soit 3 120 par an ; 156 livres ; 1 ou 2 légendaires par an. En plus, **un plafond par classe légendaire** : jamais plus de 1 porteur pour 1 000 joueurs réguliers [R44]. Au plafond, le tirage donne un livre épique.
 
 **Voler une quête rare** [R37, R41] : jamais par la force.
 - *Main invisible* (évolution d'Assassin) ou un service des Sans-Sceau : un seul essai par voleur et par quête, après les 10 premières minutes.
@@ -863,7 +870,7 @@ Calcul de contrôle pour 1 000 joueurs réguliers : 60 quêtes par semaine, soit
 | Marché des informations | vraie si on paie bien | Sans-Sceau, écus |
 | Le ciel et la météo | vraie pour qui sait lire | Observatoire, éclaireurs |
 
-Les rumeurs existantes des 12 villes (`NpcData`) deviennent les premiers fils : « la vieille cave respire », « des lanternes que personne ne tient », « une couronne de pierre au fond du lac », « des toits de verre après les tempêtes ». **Chacune mène désormais à un vrai lieu de la carte.**
+Les rumeurs existantes des 8 villes et des 4 relais (`NpcData`) deviennent les premiers fils : « la vieille cave respire », « des lanternes que personne ne tient », « une couronne de pierre au fond du lac », « des toits de verre après les tempêtes ». **Chacune mène désormais à un vrai lieu de la carte.**
 
 ### 12.3 Le chemin du Revenant [R19, R43]
 Une quête très cachée : mourir d'une certaine façon et **refuser la main que tend la voix**. On revient quand même, sans elle.
@@ -1264,3 +1271,241 @@ Français et anglais dès la sortie. Tous les textes passent par `Strings.lua` e
 
 ### 21.4 Le jeu doit marcher sans discuter par écrit
 Une partie des joueurs n'a pas accès au chat. Donc : contrats à modèles, **roue de phrases traduites** (« Besoin d'un soigneur », « Je vends », « Suis-moi »), gestes, tableaux, échanges à deux validations. Rien d'essentiel ne passe par le texte libre. Tout nom choisi par un joueur est filtré par `TextService`.
+
+---
+
+## 22. La matrice des liens
+
+C'est la réponse directe à « des game systems qui ont un rapport entre eux ».
+
+### 22.1 Qui nourrit qui
+
+| Système | Reçoit de | Donne à | Lieu et visage | Chapitre |
+|---|---|---|---|---|
+| **Combat** | armes et potions des artisans, règle de région, voie | matières, expérience, histoire des objets | Dojo de la Tour, Brune Estoc | 0 |
+| **Récolte** | météo, carte, outils | artisans, marché, chantiers | régions, maîtres | 0 |
+| **Forge et métiers** | récolte, monstres, neuf feux, plans rares | combat, marché, guerres, chantiers | villes, Haldren | 0 |
+| **Cuisine et pêche** | récolte, marée, heure | groupe, expéditions, événements | Odile, Gaspard, Jorna | 0 |
+| **Classe et voie** | livres, secrets, évolution | façon de voir le monde, énigmes à trois | Bibliothèque, marque | 0 |
+| **La Tour** | rang, contrats, réputation | groupe, primes, étage de guilde | Pélagie | 1 |
+| **Marché et transport** | artisans, prix par ville | écus, routes vivantes, crime | halles, Orsa Venn | 0, 2 |
+| **Boutiques et contrats** | artisans, réputation de commerce | travail, livraisons | auberges, Paolo Reis | 2 |
+| **Crime et prison** | transport, guerres | primes, secrets de la cathédrale | Thessa, 34 cellules | 2 |
+| **Factions** | quêtes, choix, réputation | prix, accès, vol de quêtes, devises | six sièges | 1, 3 |
+| **Mort** | combat, région, crime | réparation, cuisine, prudence | la voix | 0 |
+| **Réparation** | mort, combat, événements | travail des artisans, fil d'or | artisans joueurs | 0 |
+| **Maître et apprenti** | métiers, neuf feux | techniques, titres, noms sur les objets | Salle des serments | 7 (possible avant) |
+| **Guilde et étage** | contrats, coffre, chantiers | guerres, boss, repas | Tour | 4 |
+| **Lieux à tenir** | guildes, artisans | matières rares, prix, taxes | huit lieux | 4 |
+| **Grands chantiers** | tous les métiers | routes, prix, accès, noms gravés | Pas des Roseaux | 3 |
+| **Événements** | Fêlure, calendrier | matières, services des villes, mémoire des PNJ | villes | 1 |
+| **Amitié** | dialogues, cadeaux, aide | indices, recettes, pages du carnet | 40 rôles | 0 |
+| **Secrets et quêtes rares** | marque, voie, ciel, rumeurs, amitié | classes, plans, objets uniques, rumeurs | Bibliothèque, partout | 0 |
+| **Donjons** | chapitre, artisans | matières de chef-d'œuvre, boss | un par région | tous |
+| **Honneurs** | boss, chantiers, forge, guerres | nom gravé, fierté | Salle des Chroniques | 1 |
+| **Histoire** | tout ce qui précède | ouvre chaque système | Haldren | tous |
+
+### 22.2 Trois boucles
+- **5 minutes** : voir quelque chose, y aller, récolter ou combattre, rapporter.
+- **Une soirée** : préparer (cuisiner, réparer, s'équiper), partir en région, revenir plus riche, vendre ou fabriquer, laisser une trace.
+- **Un mois** : un chapitre, un rang, un chantier, un lieu tenu, un secret.
+
+Si un système n'entre dans aucune des trois, il est de trop.
+
+### 22.3 Le test automatique : `tests/Liens.spec.lua` (à créer)
+Il échoue si :
+1. une ville n'a pas : un artisanat, une matière signature, un maître, une fête, un lieu à voir ;
+2. un matériau actif n'a ni source, ni recette, ni acheteur ;
+3. une espèce active n'a ni repaire, ni matière utile ;
+4. un grand rôle n'a ni quête, ni horaire, ni secret d'ami ;
+5. un choix d'histoire n'est jamais relu plus tard ;
+6. une quête vise un lieu, un PNJ ou une créature qui n'existe pas ;
+7. un système de `SystemLinks` (petite table à créer, une ligne par système) a moins de trois liens ;
+8. un texte manque dans une des deux langues.
+
+---
+
+## 23. Les deux premières heures, minute par minute
+
+C'est **la première chose à construire, et elle doit être parfaite** [R115].
+
+| Minutes | Ce qu'on vit | Systèmes | Ce qu'on ressent |
+|---|---|---|---|
+| 0 à 4 | L'ouverture (§4) | bouger, esquiver, frapper | émerveillement, peur |
+| 4 à 12 | La main bandée. Le village au matin. Trois voisins | dialogue, marque, premier regard | douceur |
+| 12 à 25 | Ramasser le métal du géant, premier slime, **première arme, on lui donne un nom** | récolte, combat, forge en cinq gestes | fierté |
+| 25 à 35 | La soupe, mangée à table avec les autres joueurs présents | cuisine, repas partagé | chaleur |
+| 35 à 47 | Trois toits à réparer : on choisit comment aider | chantier, métiers | « le monde a changé » |
+| 47 à 62 | La charrette de Nell, le chemin, une embuscade, Brèchemoulin, première vente | route, escorte, marché, mule | aventure |
+| 62 à 70 | Première nuit. La marque chauffe. **Un secret rien qu'à soi** | secret personnel, voie | frisson |
+| 70 à 95 | La cave qui respire, le Dormeur, le choix | donjon, équipe possible, conséquence | tension |
+| 95 à 110 | Haldren pose des livres sur la table. Première classe. Le vieux livret | classe, voie, Tour des Feux | « c'est moi » |
+| 110 à 125 | La Route de la Farine, la Tour de Haute-Garde, **Auréval au coucher du soleil** | mule, carte, panorama | l'immensité |
+| 125 à 150 | Les portes, l'inscription des marqués, le portrait, la voiture blanche. On est libre d'aller où l'on veut | capitale, liberté | curiosité, un léger froid |
+
+**Critères de réussite, vérifiés par le créateur en jouant** :
+- aucune minute sans rien à faire ou à voir ; aucun texte de plus de 160 caractères ; aucun panneau de tutoriel plein écran ;
+- le joueur a donné un nom à une arme, mangé avec quelqu'un, changé quelque chose dans le village, trouvé un secret, fait un choix ;
+- à la fin, il peut dire en une phrase ce qu'il veut faire ensuite ;
+- fluide sur un téléphone modeste (budget dans `REFONTE_CARTE.md`).
+
+## 24. L'architecture technique
+
+État du code relevé par lecture le 23 décembre 2026. Rien n'a été lancé dans Studio pour ce relevé.
+
+### 24.1 Ce qui bloque aujourd'hui, à réparer en premier
+
+| N° | Constat | Où | À faire |
+|---|---|---|---|
+| 1 | **Le prologue ne peut pas être fini** : personne n'émet `reach` ni `deliver`, et un monstre ordinaire est émis sans dire lequel | `GameEventMap.lua`, `WorldService.lua:563` | émettre `placeReached`, `deliveryDone`, et `monsterKilled` avec espèce et région |
+| 2 | L'ouverture d'un dialogue n'émet peut-être pas `talk` (à vérifier en jeu) | `NpcService.lua:353`, `:694` | un seul point d'émission, à l'ouverture réelle |
+| 3 | Dans les dialogues, **seul `giveXp` marche** ; objets et réputation sont notés comme donnés puis perdus ; les conditions `flag`, `quest`, `reputation` ne voient jamais rien ; aucune fenêtre n'affiche les arbres | `DialogueService.lua:73-105`, `DialogueFlow.lua` | fournir `contextOf`, appliquer tous les effets, brancher `DialoguePanel` |
+| 4 | `StoryChapters` et `StoryProgress` ne sont utilisés par aucun service, et la chaîne refuse les embranchements | | `StoryService` nouveau, avec choix |
+| 5 | **La mort n'a aucun prix** : `DeathService` n'est jamais démarré, même avec le drapeau | `init.server.lua` | §14, après la durabilité par objet |
+| 6 | Un joueur ne peut pas en blesser un autre | `CombatService` | ajouter les zones **avant** les dégâts |
+| 7 | Donjons, boss de monde et phases de boss sont des données sans combat réel | `DungeonData`, `WorldEventService`, `BossPhaseService` | `DungeonService`, puis vrais effets de phase |
+| 8 | **Un objet équipé semble pouvoir être mis en vente** (lu dans le code, non reproduit) | `MarketLedger.lua:35` | refuser si équipé, avec un test |
+| 9 | Boss qui réapparaissent en 6 secondes ; seul le dernier coup est récompensé | `WorldData.lua:18`, `WorldService.lua:550` | délai propre aux boss, brancher `LootShare` et `BossScaling` |
+| 10 | L'esquive ne protège pas des attaques de base, et l'armure ne réduit pas les dégâts | `MonsterService.lua:401`, `CombatService.lua:182` | contraire à [R65] : esquive et armure doivent compter |
+
+### 24.2 Le profil du joueur : version 11
+Le schéma est **déjà en version 10** (`DataSchema.lua:134` ; `docs/profil_joueur.md` dit 9, à mettre à jour). La prochaine migration est la 11.
+
+| Champ | Contenu |
+|---|---|
+| `storyFlags` | drapeaux du §5.13 |
+| `mark` | dessin, éclats gagnés, cachée ou non |
+| `factions` | publique, cachée, rangs, soupçon |
+| `friendship` | identifiant de PNJ → palier (40 au plus) |
+| `townStorage` | un coffre par ville ; remplace `storage` |
+| `crime` | état, prime, peine restante |
+| `mentor` | maître, apprentis, techniques transmises |
+| `guildId`, `lastSafe`, `pages`, `collection` | courts |
+| dans chaque objet | `durability`, `smithName`, `givenName`, `history` (12 lignes codées, bornées), `upgrade`, `storyItem` |
+
+- `house` n'est pas effacé : ses meubles passent dans l'étage de guilde ou un carton à récupérer.
+- **Piège de la perte de niveau** : `validate` exige que les points de statistiques correspondent au niveau. Perdre un niveau doit retirer 3 points et revérifier le plafond, sinon le profil devient illisible.
+- Les piles d'inventaire et de marché doivent distinguer un objet signé ou nommé.
+- Migration testée sur des profils des versions 1, 5, 9 et 10, plus un profil abîmé. Trois tests attendent « 10 » et sont à mettre à jour.
+
+### 24.3 Trois niveaux de réalité
+
+| Niveau | Exemples | Où c'est gardé |
+|---|---|---|
+| **À moi** | Apaisés, branches de la Fêlure, forge de Haldren éteinte, prix liés à un choix | profil, affiché chez le joueur (`StoryPhase`) |
+| **À ce serveur** | monstres, combats, météo, étals | mémoire du serveur |
+| **À tous** | chantiers, villes attaquées, lieux tenus, Salle des Chroniques, compteur de marqués, quêtes rares | **`WorldStateService`** (à créer) |
+
+`WorldStateService` : `MemoryStore` pour ce qui bouge vite, `DataStore` pour ce qui reste, `MessagingService` pour prévenir. Aucun code n'utilise encore `MessagingService`. Chaque serveur garde une copie et **continue de marcher si le service tombe**. Le marché actuel vit dans la mémoire d'un serveur : la Halle des Échos et les boutiques louées en dépendent aussi.
+
+Pour les PNJ propres à un joueur, le serveur garde un seul PNJ ; le client change son apparence et ses répliques selon les drapeaux. Rien de secret n'est envoyé à l'avance.
+
+### 24.4 Modules à créer
+
+| Module | Rôle | S'appuie sur |
+|---|---|---|
+| `StoryService`, `StoryPhase` | chapitres, choix, affichage personnel | `StoryProgress`, `QuestFlow` |
+| `WorldStateService` | état commun à tous les serveurs | `ServerCategoryService`, `LeaderboardService` |
+| `MarkService`, `MarkData` | regard, chaleur, menu | `RelicFlow` pour la forme |
+| `FactionService`, `FactionData` | rangs, soupçon, missions doubles | `Reputation` |
+| `RareQuestService`, `RareQuestData` | budget, tirage, vol | `AuditLog` |
+| `HazardService`, `HazardData` | règle de chaque région | `Weather`, `StatusEffects` |
+| `DungeonService` | versions privées, 1 à 5 joueurs (le code impose 3 aujourd'hui) | `DungeonGen` |
+| `PvpZoneService`, `CrimeService` | zones, criminels, prison | `DuelRules` |
+| `RepairService`, `ItemHistory` | durabilité, réparation, mémoire | `Durability`, `Smithing` |
+| `GuildService` | guildes, étage, lieux à tenir | `Guild`, `HousePlan` |
+| `ContractService` | argent bloqué, contrats entre joueurs | `Transaction`, `Auction` |
+| `ShopRentalService` | boutiques louées | `Market`, `HousePlan` |
+| `ChantierService` | grands chantiers | `WorldStateService` |
+| `FriendshipService`, `MentorService`, `HonourHall` | amitié, apprentis, honneurs | `NpcSchedule`, `Leaderboard` |
+| `SkyRiftController`, `InterfaceGestures` | ciel, gestes d'ouverture (client) | `PageManager` |
+
+Faits de jeu à ajouter à `GameEvents` : `placeReached`, `deliveryDone`, `itemRepaired`, `itemMelted`, `itemNamed`, `playerDied`, `playerKilled`, `levelReached`, `contractDone`, `friendshipUp`, `projectGiven`, `secretFound`, `choiceMade`, `mealShared`, `guildJoined`. Une trentaine de succès attendent des faits que personne n'émet encore.
+
+### 24.5 Les drapeaux, dans l'ordre d'allumage
+
+| Phase (§25) | Drapeaux de `ServerConfig.features` |
+|---|---|
+| 1 | `settingsScreen`, `loadingScreen`, `keyBindings`, `preload`, `audioMix` |
+| 2 | `dayNightWeather`, `footsteps`, `monsterModels` |
+| 3 | `quests`, `tutorialHints`, `guide`, `dialogue`, `cinematics`, `characterSheet`, `mounts` |
+| 4 | `social`, `rewards`, `death`, `bossTelegraph`, `training`, `lootTuning` |
+| 5 | `trade`, `leaderboards`, `worldEvents` |
+| 10 | `monetisation`, `liveOps`, `admin` |
+
+- `house` reste coupé : son code sert à l'étage de guilde.
+- **Allumer un drapeau ne suffit pas toujours** : `death`, `trade` et `settingsScreen` n'ont pas de démarrage écrit ; `mounts` attend un champ de profil ; `music` est allumé mais les 17 pistes n'ont aucun son.
+- Chaque système nouveau ajoute son drapeau, coupé par défaut.
+
+### 24.6 Les règles qui ne bougent pas
+Le serveur décide de tout. Chaque message du client est vérifié et limité en fréquence. Un gain d'objet ou d'argent passe par une transaction. Aucun secret dans le client. Les noms choisis par les joueurs sont filtrés. Aucune clé dans un fichier.
+
+### 24.7 Langues
+539 textes existent dans les deux langues, mais **les dialogues, quêtes, noms de PNJ, succès, monstres et matériaux sont en français seulement**, écrits dans les fichiers de données. Avant d'écrire l'histoire, passer ces données à des clés de texte : cela évite de tout reprendre à la fin.
+
+---
+
+## 25. Le travail dans l'ordre
+
+Chaque phase se termine par : tests verts, captures, essai du créateur, `docs/journal.md` à jour. **On ne commence pas la suivante avant son accord.**
+
+| Phase | Ce qu'on fait | Terminé quand |
+|---|---|---|
+| **0. Préparer** | copie de la place, `nouveautés à intégrer/INTEGRATION.md`, premiers essais de la carte et des trois bâtiments dans Studio, mesures sur téléphone | les bâtiments s'ouvrent, les chiffres de performance sont connus |
+| **1. Fondations** | palette ivoire et or, menu en rond, deux gestes d'ouverture (carte, sac), profil v11, état du monde partagé, types d'objectifs nouveaux, test des liens | on ouvre le menu par la marque ; les anciennes sauvegardes se chargent |
+| **2. Terrain pilote** | cinq zones d'essai de `REFONTE_CARTE.md` | le créateur valide le style de chaque zone |
+| **3. La tranche parfaite** | les deux premières heures (§23) : ouverture, Val d'Aube, Brèchemoulin, cave, route, arrivée | tous les critères du §23 |
+| **4. La vie commune** | Auréval (premiers quartiers), Tour, contrats, factions publiques, marché, mort nouvelle, réparation, **chapitre 1** | dix joueurs trouvent quoi faire sans l'histoire |
+| **5. Le monde s'ouvre** | chapitres 2 et 3, passeurs, boutiques, contrats entre joueurs, zones de combat, crime, faction secrète, premier chantier, premières quêtes rares | la chaîne du §16.5 fonctionne en vrai |
+| **6. Les guildes** | chapitres 4 et 5, étage de guilde, lieux à tenir, Bibliothèque, évolution au niveau 100 | une guilde tient un lieu et le perd |
+| **7. L'hiver** | chapitre 6, parvis et cloître, prison, amitié complète, événements de ville | |
+| **8. Le feu** | chapitre 7, chefs-d'œuvre, maître et apprenti, forge-souvenir | |
+| **9. La fin** | chapitre 8, combat final, épilogue, chemin du Revenant, septième devise | on peut finir le continent |
+| **10. Finition** | équilibrage par simulation, performances, deux langues, publication | tout le §21.3 |
+
+- Les tests avec de vrais joueurs viennent quand le continent est fini [R116]. D'ici là, chaque phase est essayée par le créateur, et par quelques amis s'il le veut [P25].
+- Une région n'est « finie » qu'avec : ville, donjon, chapitre, espèces, règle, musique, secrets, deux langues.
+- **À ne pas faire** : commencer dix régions à la fois ; ajouter une classe hors liste ; créer un système sans sa ligne au §22.
+
+---
+
+## 26. Risques et garde-fous
+
+| Risque | Signe | Réponse |
+|---|---|---|
+| Continent trop grand, trop vide | plus d'une minute à cheval sans rien voir | densifier la route d'abord, le reste ensuite ; réduire si besoin |
+| Performances sur téléphone | moins de 30 images par seconde | budgets par zone, modèles lointains, lieux séparés |
+| Trop de systèmes à la fois | le joueur ne sait plus quoi faire | chaque chapitre n'en ouvre qu'un ou deux |
+| La mort décourage | des joueurs partent juste après une mort | mesurer (`Funnel`), adoucir avant le niveau 20, jamais en silence |
+| Le combat entre joueurs fait fuir | routes vides | plus de gardes, plus de détours sûrs, prime plus forte |
+| Le secret central fuite | noms visibles dans les fichiers du client | noms neutres, textes envoyés au dernier moment par le serveur |
+| L'histoire devient trop sombre | un joueur de 13 ans mal à l'aise | toujours un beau lieu, un geste tendre, jamais de violence montrée |
+| La classe en Robux fâche | critiques | différente, pas plus forte ; obtenue aussi en jouant ; dit clairement |
+| Perte de progression | anciennes sauvegardes illisibles | migration v11 testée sur de vraies copies avant tout |
+| Le créateur est seul à valider | fatigue, retard | petites étapes visibles, une décision à la fois |
+
+---
+
+## 27. Lexique français / anglais
+
+| Français | Anglais | Français | Anglais |
+|---|---|---|---|
+| la Fêlure | the Rift | la marque | the Mark |
+| les marqués | the Marked | les Apaisés | the Stilled |
+| la Fête des Lueurs | the Festival of Glows | le Tour des Feux | the Round of Fires |
+| Guilde des Enclumes | the Anvil Guild | Lames d'Azur | the Azure Blades |
+| Veilleurs d'Aube | the Dawn Wardens | Murmurants | the Whisperers |
+| Sans-Sceau | the Sealless | Passeurs | the Ferrymen |
+| le Primat | the High Prelate | la Tour de la Guilde | the Guild Tower |
+| voie de la Forge / du Pacte / de la Vie | Path of Forge / Pact / Life | le Corps, la Main, le Nom | Body, Hand, Name |
+| l'or vivant | living gold | acier de mémoire | memory steel |
+| les Reflets (serveurs) | Reflections | un grand chantier | a Great Work |
+| Revenant | Revenant | Halle des Échos | Hall of Echoes |
+
+Les noms propres de villes et de personnes ne se traduisent pas.
+
+*« Primate » veut aussi dire « singe » en anglais, d'où « High Prelate ».*
+
+---
+
+**En une phrase, pour ne jamais se perdre :** *un monde fêlé que des milliers de mains réparent, pendant qu'une voix très douce leur demande de tout réparer.*

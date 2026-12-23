@@ -106,9 +106,9 @@ REPERES = [
 ]
 DONJONS = [
     ("cave_qui_respire", "La Cave qui respire", -3150, 5300, "val_d_aube", 0),
-    ("souterrains_sylve", "Souterrains de la Sylve", -3900, -12900, "marches_sylvestres", 1),
-    ("galeries_phare", "Galeries du Phare", -27000, 3500, "cote_des_brisants", 2),
-    ("marais_noyes", "Marais des Noyés", 20400, 19400, "basses_fanges", 3),
+    ("souterrains_de_la_sylve", "Souterrains de la Sylve", -3900, -12900, "marches_sylvestres", 1),
+    ("galeries_du_phare", "Galeries du Phare", -27000, 3500, "cote_des_brisants", 2),
+    ("marais_des_noyes", "Marais des Noyés", 20400, 19400, "basses_fanges", 3),
     ("kourgane_khan", "Kourgane du Premier Khan", -14500, 2000, "steppes_d_ocre", 4),
     ("archives_ensablees", "Archives Ensablées", 3000, 22500, "mer_de_sable", 5),
     ("col_gele", "Col Gelé", 600, -17200, "couronne_blanche", 6),

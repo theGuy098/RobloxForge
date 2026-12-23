@@ -496,7 +496,7 @@
    "chapitre": 0
   },
   {
-   "id": "souterrains_sylve",
+   "id": "souterrains_de_la_sylve",
    "nom": "Souterrains de la Sylve",
    "x": -3900,
    "z": -12900,
@@ -504,7 +504,7 @@
    "chapitre": 1
   },
   {
-   "id": "galeries_phare",
+   "id": "galeries_du_phare",
    "nom": "Galeries du Phare",
    "x": -27000,
    "z": 3500,
@@ -512,7 +512,7 @@
    "chapitre": 2
   },
   {
-   "id": "marais_noyes",
+   "id": "marais_des_noyes",
    "nom": "Marais des Noyés",
    "x": 20400,
    "z": 19400,
