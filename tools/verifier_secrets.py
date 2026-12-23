@@ -1,6 +1,8 @@
 """Garde-fou avant chaque envoi vers le dépôt PUBLIC : refuse un secret, une donnée personnelle ou un fichier trop lourd.
 
-Usage : python -I tools/verifier_secrets.py   (contrôle les fichiers indexés par git ; code 1 si quelque chose doit rester privé)
+Usage : python -I tools/verifier_secrets.py                              (fichiers indexés, avant un commit)
+        python -I tools/verifier_secrets.py origin/phase-0/setup..HEAD   (tout ce qui va partir, avant un push)
+Code 1 si quelque chose doit rester privé.
 """
 import re
 import subprocess
@@ -21,20 +23,45 @@ BINAIRES = (".glb", ".png", ".jpg", ".jpeg", ".fbx", ".blend", ".wav", ".mp3", "
 MAXIMUM = 95_000_000  # GitHub refuse un fichier de plus de 100 Mo
 
 
+def objets(plage):
+    """(nom, empreinte) des fichiers à contrôler : l'index, ou tout ce que contiennent les commits de la plage."""
+    if plage is None:
+        brut = subprocess.run(["git", "diff", "--cached", "--raw", "--no-abbrev", "--diff-filter=ACMR", "-z"], capture_output=True, check=True).stdout
+    else:
+        brut = subprocess.run(["git", "log", "-m", "--raw", "--no-abbrev", "--diff-filter=ACMR", "--no-renames", "--format=", "-z", plage], capture_output=True, check=True).stdout
+    morceaux = brut.decode("utf-8", "surrogateescape").lstrip("\0\n").split("\0")
+    vus = {}
+    for entete, nom in zip(morceaux[::2], morceaux[1::2]):
+        vus[(nom, entete.strip().split(" ")[3])] = True
+    return list(vus)
+
+
+def lire(flux, empreinte):
+    flux.stdin.write(empreinte.encode() + b"\n")
+    flux.stdin.flush()
+    entete = flux.stdout.readline().split()
+    contenu = flux.stdout.read(int(entete[2]))
+    flux.stdout.read(1)
+    return contenu
+
+
 def main():
-    noms = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"], capture_output=True, check=True).stdout
+    plage = sys.argv[1] if len(sys.argv) > 1 else None
+    a_voir = objets(plage)
     fautes = []
-    for nom in filter(None, noms.decode("utf-8", "surrogateescape").split("\0")):
+    flux = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    for nom, empreinte in a_voir:
         if INTERDITS.search(nom):
             fautes.append((nom, "fichier privé"))
             continue
-        taille = int(subprocess.run(["git", "cat-file", "-s", ":" + nom], capture_output=True, check=True).stdout)
-        if taille > MAXIMUM:
-            fautes.append((nom, f"trop lourd ({taille // 1_000_000} Mo)"))
+        contenu = lire(flux, empreinte)
+        if len(contenu) > MAXIMUM:
+            fautes.append((nom, f"trop lourd ({len(contenu) // 1_000_000} Mo)"))
         if nom.lower().endswith(BINAIRES):
             continue
-        contenu = subprocess.run(["git", "cat-file", "blob", ":" + nom], capture_output=True, check=True).stdout
         fautes += [(nom, genre) for genre, motif in MOTIFS.items() if re.search(motif, contenu)]
+    flux.stdin.close()
+    print(f"{len(a_voir)} fichiers contrôlés.")
     for nom, genre in fautes:
         print(f"REFUSÉ  {genre} : {nom}")
     print("Rien de privé dans l'envoi." if not fautes else f"{len(fautes)} problème(s) : ne pas envoyer.")

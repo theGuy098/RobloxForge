@@ -45,3 +45,6 @@ art/references/
 art/export/carte_lots/
 art/preview/monstres_v2/*/
 docs/captures/*.zip
+
+# Copies faites pour l envoi vers Roblox (originaux ailleurs dans le dépôt)
+art/export/envoi/**/*.png

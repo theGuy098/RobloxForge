@@ -261,3 +261,11 @@ https://github.com/theGuy098/RobloxForge.git, branche par défaut `phase-0/setup
 - **GITHUB (accord du créateur, 23 décembre)** : le dépôt doit toujours être à jour et identique au dossier local ; il reste PUBLIC, secrets masqués. À chaque étape : `git fetch`, fusionner, tests, `python -I tools/verifier_secrets.py`, commit, push SANS force. Jamais : transcriptions (*.jsonl, C--Users-*), .claude hors skills, sauvegardes, images de référence, e-mail. Auteur des commits : Claude <noreply@anthropic.com>.
   Étapes prévues : clone complet `.claude/recus/depot` -> relier le .git local (sauvegarder l'ancien) avec la base 6f753dc -> branche `studio` -> commit de l'état local -> fusion de `origin/phase-0/setup` dans une copie à part, tests -> push -> avancer `phase-0/setup` pour que le dépôt soit identique au local.
 
+## État au 23 décembre, 15 h 05
+- Git : le dossier local EST maintenant un clone relié à GitHub (branche locale `studio`). Fusion des deux codes faite et validée (tous les tests passent). Envoi en cours de `studio`, puis de `phase-0/setup` (même commit). À chaque étape : `git fetch`, fusion, tests, `python -I tools/verifier_secrets.py`, commit, `python -I tools/verifier_secrets.py origin/phase-0/setup..HEAD`, push sans force des deux branches.
+- Place Orrevane version 255 : terrain du Val d'Aube seulement.
+- Lumière : le créateur a renvoyé ses quatre images et veut qu'on les recopie (couleurs, intensité, rayons, reflets) : uploads 14668ebe, 72289ec3, 2bea8966, e7f4f0ac.
+- Agents : relief_carte a59f8c17cb15ac84b (gradins, puis Brèchemoulin et routes), lumiere_refonte aa152ef933f75549d, histoire, interface, pose (lancés à 15 h 05, voir leurs journaux). Fichiers réservés au pilote : init.server.lua, init.client.lua, ServerConfig, RemoteDefinitionsExtra, StringsExtra.
+- Branchements du code de l'autre session à faire par le pilote : docs/chantiers/monde_vivant.md et profil_objets.md (drapeaux atelier, hazards, worldState, death).
+- 15 h 40 : agents histoire a193abc88368a3d8b, interface a9ae0fe8b66f3d763, pose a189f8b5c9306fcd8 ; agent `envois` (haiku) lancé : 164 textures RF_, 144 planches d'icônes, 31 effets, numéros dans art/export/envoi/*_ids.json. GitHub à jour (655b80f). lot_c_02 accepté (monstres), à envoyer par pose. Points d'avancée en images dans docs/captures/avancee/.
+

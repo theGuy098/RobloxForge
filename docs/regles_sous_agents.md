@@ -140,4 +140,5 @@ Fins de ligne : LF seulement (`.gitattributes`). En Python, ouvre en écriture a
 - Contrôle des faces obligatoire sur tout GLB : `python tools/verifier_faces.py`.
 - Secret d'auteur (§3 du plan) : aucun nom de fichier client, d'instance, d'identifiant ou de texte ne révèle la voix, Ysaline, Séverin ou les Apaisés avant l'heure.
 - Quota serré : pas de relecture inutile, rapport de 15 lignes au plus.
+- Le créateur veut suivre l'avancée en images : garde tes meilleures captures (jpg, 1 600 pixels de large au plus) dans docs/captures/<ton_nom>/, avec un nom clair, au fur et à mesure et pas seulement à la fin.
 
