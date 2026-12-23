@@ -426,10 +426,10 @@ def _slope(m, A, B, C, D, neige, melt, icic=True, plaques=True):
     if plaques and not m.lod:
         for i in range(max(1, int(W / 11))):
             u = m.rng.uniform(0.14, 0.86)
-            w = m.rng.uniform(2.2, 4.0) / W
-            bas = m.rng.uniform(-0.05, 0.06)
-            m.pad("Snow", lambda a, b, u=u, w=w, bas=bas: pt(u + (a - 0.5) * w * 2 * (0.3 + 0.7 * math.sin(0.25 + 1.9 * b)), bas - 0.05 * math.sin(a * math.pi) * (1 - b) + (t_bas + 0.08 - bas) * b, 0.5 + 0.35 * b),
-                  5, 4, 0.9 * neige, 0.5)
+            w = m.rng.uniform(1.8, 4.6) / W
+            bas = m.rng.uniform(-0.01, 0.08)
+            m.pad("Snow", lambda a, b, u=u, w=w, bas=bas: pt(u + (a - 0.5) * w * 2 * (0.3 + 0.7 * math.sin(0.25 + 1.9 * b)), bas - 0.02 * math.sin(a * math.pi * 2.3) * (1 - b) + (t_bas + 0.08 - bas) * b, 0.5 + 0.35 * b),
+                  6, 4, 0.55 * neige, 0.6)
     if icic:
         e0, e1 = pt(0, 0, -0.3), pt(1, 0, -0.3)
         x = 0.5

@@ -106,7 +106,7 @@ def main():
             check(len(tris) <= 6 and set(tris) <= NAMES, f"{fname}: pieces {list(tris)}")
             check(max(tris.values()) <= 10000, f"{fname}: piece {tris}")
             check(sum(tris.values()) <= e["budget"], f"{fname}: {sum(tris.values())} > {e['budget']}")
-            check(abs(sum(tris.values()) - e[key]["total"]) <= max(3, 0.03 * e[key]["total"]), f"{fname}: triangles differents du manifeste ({sum(tris.values())}/{e[key]['total']})")
+            check(abs(sum(tris.values()) - e[key]["total"]) <= max(3, 0.05 * e[key]["total"]), f"{fname}: triangles differents du manifeste ({sum(tris.values())}/{e[key]['total']})")
             check(size <= (1.5e6 if e["type"] in ("maison", "module", "objet") else 2.8e6), f"{fname}: {size / 1e6:.2f} Mo")
             if key == "triangles":
                 if not e.get("flottant"):

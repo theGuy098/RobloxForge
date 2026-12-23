@@ -7562,6 +7562,2844 @@
      ]
     }
    ]
+  },
+  {
+   "nom": "montee_chapelle_col",
+   "lot": "montee",
+   "type": "batiment_unique",
+   "visitable": true,
+   "fichier": "montee_chapelle_col.glb",
+   "lod_fichier": "montee_chapelle_col_LOD1.glb",
+   "triangles": {
+    "total": 18128,
+    "Stone": 5724,
+    "Wood": 1092,
+    "Accent": 376,
+    "Trim": 3050,
+    "Snow": 6386,
+    "Glow": 1500
+   },
+   "triangles_lod1": {
+    "total": 5430,
+    "Accent": 238,
+    "Glow": 952,
+    "Snow": 1132,
+    "Stone": 1432,
+    "Trim": 1182,
+    "Wood": 494
+   },
+   "taille": [
+    30.7,
+    39.8,
+    49.0
+   ],
+   "emprise": {
+    "x": [
+     -15.5,
+     15.2
+    ],
+    "y": [
+     -19.8,
+     20.0
+    ],
+    "z": [
+     -0.04,
+     49.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     104,
+     100,
+     108
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Accent": [
+     188,
+     150,
+     80
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Chapelle de col, visitable : toit tres pentu, pignons de pierre, contreforts, rosace, clocheton, vitraux, autel aux cierges.",
+   "budget": 45000,
+   "porte": {
+    "position": [
+     0.0,
+     -16.2,
+     0.6
+    ],
+    "largeur": 5.6,
+    "hauteur": 8.8,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -7.4,
+      -16.2,
+      7.5
+     ],
+     "taille": [
+      9.2,
+      1.6,
+      15.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -16.2,
+      0.3
+     ],
+     "taille": [
+      5.6,
+      1.6,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -16.2,
+      12.2
+     ],
+     "taille": [
+      5.6,
+      1.6,
+      5.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      7.4,
+      -16.2,
+      7.5
+     ],
+     "taille": [
+      9.2,
+      1.6,
+      15.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      -12.95,
+      7.5
+     ],
+     "taille": [
+      8.1,
+      1.6,
+      15.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      -8.0,
+      2.0
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      -8.0,
+      13.25
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      3.5
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      -4.0,
+      7.5
+     ],
+     "taille": [
+      6.2,
+      1.6,
+      15.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      0.0,
+      13.25
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      3.5
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      4.0,
+      7.5
+     ],
+     "taille": [
+      6.2,
+      1.6,
+      15.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      8.0,
+      2.0
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      8.0,
+      13.25
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      3.5
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      11.2,
+      12.95,
+      7.5
+     ],
+     "taille": [
+      8.1,
+      1.6,
+      15.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      16.2,
+      7.5
+     ],
+     "taille": [
+      24.0,
+      1.6,
+      15.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      12.95,
+      7.5
+     ],
+     "taille": [
+      8.1,
+      1.6,
+      15.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      8.0,
+      2.0
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      8.0,
+      13.25
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      3.5
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      4.0,
+      7.5
+     ],
+     "taille": [
+      6.2,
+      1.6,
+      15.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      -0.0,
+      2.0
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      -0.0,
+      13.25
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      3.5
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      -4.0,
+      7.5
+     ],
+     "taille": [
+      6.2,
+      1.6,
+      15.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      -8.0,
+      2.0
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      -8.0,
+      13.25
+     ],
+     "taille": [
+      1.8,
+      1.6,
+      3.5
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -11.2,
+      -12.95,
+      7.5
+     ],
+     "taille": [
+      8.1,
+      1.6,
+      15.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      -12.9,
+      -13.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      -12.9,
+      -4.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      -12.9,
+      4.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      -12.9,
+      13.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      12.9,
+      -13.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      12.9,
+      -4.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      12.9,
+      4.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "contrefort",
+     "centre": [
+      12.9,
+      13.0,
+      6.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      12.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      22.8,
+      32.8,
+      0.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "autel",
+     "centre": [
+      0.0,
+      13.6,
+      2.6
+     ],
+     "taille": [
+      6.0,
+      2.4,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "torchere",
+     "centre": [
+      -7.5,
+      13.0,
+      3.1
+     ],
+     "taille": [
+      1.6,
+      1.6,
+      5.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "torchere",
+     "centre": [
+      7.5,
+      13.0,
+      3.1
+     ],
+     "taille": [
+      1.6,
+      1.6,
+      5.0
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      0.0,
+      -16.3,
+      38.0
+     ]
+    },
+    {
+     "type": "autel",
+     "nom": "autel",
+     "position": [
+      0.0,
+      10.0,
+      0.6
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -7.5,
+      13.0,
+      6.2
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      7.5,
+      13.0,
+      6.2
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      0.0,
+      -8.0,
+      10.2
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      0.0,
+      4.0,
+      10.2
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_chaussures_adultes",
+   "lot": "montee",
+   "type": "objet",
+   "visitable": false,
+   "fichier": "montee_chaussures_adultes.glb",
+   "lod_fichier": "montee_chaussures_adultes_LOD1.glb",
+   "triangles": {
+    "total": 5112,
+    "Stone": 84,
+    "Wood": 1020,
+    "Trim": 1448,
+    "Snow": 2220,
+    "Accent": 340
+   },
+   "triangles_lod1": {
+    "total": 1528,
+    "Accent": 144,
+    "Snow": 300,
+    "Stone": 34,
+    "Trim": 616,
+    "Wood": 434
+   },
+   "taille": [
+    18.9,
+    4.2,
+    2.2
+   ],
+   "emprise": {
+    "x": [
+     -9.5,
+     9.5
+    ],
+    "y": [
+     -1.4,
+     2.8
+    ],
+    "z": [
+     0.0,
+     2.17
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Wood": [
+     112,
+     74,
+     46
+    ],
+    "Trim": [
+     44,
+     36,
+     36
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     160,
+     56,
+     50
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Chaussures bien rangees au bord de la Montee, de plus en plus petites. Rang 1 : adultes.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.28
+     ],
+     "taille": [
+      17.5,
+      2.6,
+      0.55
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "examiner",
+     "nom": "chaussures",
+     "position": [
+      0.0,
+      -2.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_chaussures_enfants",
+   "lot": "montee",
+   "type": "objet",
+   "visitable": false,
+   "fichier": "montee_chaussures_enfants.glb",
+   "lod_fichier": "montee_chaussures_enfants_LOD1.glb",
+   "triangles": {
+    "total": 4984,
+    "Stone": 36,
+    "Wood": 1020,
+    "Trim": 1448,
+    "Snow": 2140,
+    "Accent": 340
+   },
+   "triangles_lod1": {
+    "total": 1489,
+    "Accent": 144,
+    "Snow": 285,
+    "Stone": 14,
+    "Trim": 614,
+    "Wood": 432
+   },
+   "taille": [
+    8.7,
+    4.2,
+    1.3
+   ],
+   "emprise": {
+    "x": [
+     -4.3,
+     4.4
+    ],
+    "y": [
+     -1.4,
+     2.8
+    ],
+    "z": [
+     0.0,
+     1.32
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Wood": [
+     112,
+     74,
+     46
+    ],
+    "Trim": [
+     44,
+     36,
+     36
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     160,
+     56,
+     50
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Chaussures bien rangees au bord de la Montee, de plus en plus petites. Rang 3 : les enfants.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.28
+     ],
+     "taille": [
+      7.5,
+      2.6,
+      0.55
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "examiner",
+     "nom": "chaussures",
+     "position": [
+      0.0,
+      -2.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_chaussures_jeunes",
+   "lot": "montee",
+   "type": "objet",
+   "visitable": false,
+   "fichier": "montee_chaussures_jeunes.glb",
+   "lod_fichier": "montee_chaussures_jeunes_LOD1.glb",
+   "triangles": {
+    "total": 5056,
+    "Stone": 60,
+    "Wood": 1020,
+    "Trim": 1448,
+    "Snow": 2188,
+    "Accent": 340
+   },
+   "triangles_lod1": {
+    "total": 1512,
+    "Accent": 144,
+    "Snow": 292,
+    "Stone": 24,
+    "Trim": 618,
+    "Wood": 434
+   },
+   "taille": [
+    13.9,
+    4.2,
+    1.8
+   ],
+   "emprise": {
+    "x": [
+     -6.9,
+     7.0
+    ],
+    "y": [
+     -1.4,
+     2.8
+    ],
+    "z": [
+     0.0,
+     1.81
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Wood": [
+     112,
+     74,
+     46
+    ],
+    "Trim": [
+     44,
+     36,
+     36
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     160,
+     56,
+     50
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Chaussures bien rangees au bord de la Montee, de plus en plus petites. Rang 2 : les jeunes.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.28
+     ],
+     "taille": [
+      12.5,
+      2.6,
+      0.55
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "examiner",
+     "nom": "chaussures",
+     "position": [
+      0.0,
+      -2.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_escalier_palier",
+   "lot": "montee",
+   "type": "module",
+   "visitable": false,
+   "fichier": "montee_escalier_palier.glb",
+   "lod_fichier": "montee_escalier_palier_LOD1.glb",
+   "triangles": {
+    "total": 1390,
+    "Stone": 658,
+    "Snow": 612,
+    "Wood": 24,
+    "Trim": 84,
+    "Glow": 12
+   },
+   "triangles_lod1": {
+    "total": 414,
+    "Glow": 4,
+    "Snow": 110,
+    "Stone": 254,
+    "Trim": 36,
+    "Wood": 10
+   },
+   "taille": [
+    20.5,
+    14.6,
+    8.5
+   ],
+   "emprise": {
+    "x": [
+     -10.1,
+     10.4
+    ],
+    "y": [
+     -7.6,
+     7.0
+    ],
+    "z": [
+     -0.67,
+     7.82
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Module d'escalier taille de la Montee des Pelerins (largeur 10). Palier 14 x 14 avec banc, cairn et lanterne.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.45
+     ],
+     "taille": [
+      14,
+      14,
+      0.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "cairn",
+     "centre": [
+      4.6,
+      4.6,
+      2.9
+     ],
+     "taille": [
+      3.2,
+      3.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "banc",
+     "centre": [
+      -4.8,
+      1.0,
+      1.8
+     ],
+     "taille": [
+      1.8,
+      6.0,
+      1.8
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      6.2,
+      -7.0,
+      5.1
+     ]
+    },
+    {
+     "type": "repos",
+     "nom": "repos",
+     "position": [
+      -2.5,
+      1.0,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_escalier_virage",
+   "lot": "montee",
+   "type": "module",
+   "visitable": false,
+   "fichier": "montee_escalier_virage.glb",
+   "lod_fichier": "montee_escalier_virage_LOD1.glb",
+   "triangles": {
+    "total": 912,
+    "Stone": 276,
+    "Snow": 308,
+    "Wood": 48,
+    "Trim": 220,
+    "Accent": 48,
+    "Glow": 12
+   },
+   "triangles_lod1": {
+    "total": 268,
+    "Glow": 4,
+    "Snow": 80,
+    "Stone": 90,
+    "Trim": 78,
+    "Wood": 16
+   },
+   "taille": [
+    13.1,
+    19.9,
+    8.6
+   ],
+   "emprise": {
+    "x": [
+     -8.1,
+     5.0
+    ],
+    "y": [
+     -7.0,
+     12.9
+    ],
+    "z": [
+     -0.03,
+     8.59
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Accent": [
+     158,
+     52,
+     44
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Module d'escalier taille de la Montee des Pelerins (largeur 10). Quart de tour a marches en eventail (+3,6).",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      -4.0,
+      0.45
+     ],
+     "taille": [
+      10.0,
+      6.0,
+      0.9
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      -0.07,
+      0.36,
+      0.9
+     ],
+     "taille": [
+      8.5,
+      4.4,
+      1.8
+     ],
+     "rot_z": 165.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      1.29,
+      2.71,
+      1.35
+     ],
+     "taille": [
+      8.5,
+      4.4,
+      2.7
+     ],
+     "rot_z": 135.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      3.64,
+      4.07,
+      1.8
+     ],
+     "taille": [
+      8.5,
+      4.4,
+      3.6
+     ],
+     "rot_z": 105.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      4.4,
+      -1.6,
+      5.2
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_escalier_volee",
+   "lot": "montee",
+   "type": "module",
+   "visitable": false,
+   "fichier": "montee_escalier_volee.glb",
+   "lod_fichier": "montee_escalier_volee_LOD1.glb",
+   "triangles": {
+    "total": 3088,
+    "Stone": 1000,
+    "Snow": 1648,
+    "Wood": 72,
+    "Trim": 272,
+    "Accent": 96
+   },
+   "triangles_lod1": {
+    "total": 920,
+    "Snow": 254,
+    "Stone": 498,
+    "Trim": 134,
+    "Wood": 34
+   },
+   "taille": [
+    16.3,
+    15.9,
+    14.3
+   ],
+   "emprise": {
+    "x": [
+     -8.2,
+     8.1
+    ],
+    "y": [
+     -7.3,
+     8.5
+    ],
+    "z": [
+     -0.26,
+     13.99
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Accent": [
+     158,
+     52,
+     44
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Module d'escalier taille de la Montee des Pelerins (largeur 10). Volee droite : +9 de haut sur 14 vers +Y.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "rampe",
+     "type": "rampe",
+     "centre": [
+      0.0,
+      0.0,
+      4.5
+     ],
+     "taille": [
+      10.0,
+      14.0,
+      9.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.65,
+      -6.3,
+      3.2
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.65,
+      -0.0,
+      6.8
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.65,
+      6.3,
+      11.3
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.65,
+      -6.3,
+      3.2
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.65,
+      -0.0,
+      6.8
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.65,
+      6.3,
+      11.3
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    }
+   ]
+  },
+  {
+   "nom": "montee_mat_cloches_a",
+   "lot": "montee",
+   "type": "objet",
+   "visitable": false,
+   "fichier": "montee_mat_cloches_a.glb",
+   "lod_fichier": "montee_mat_cloches_a_LOD1.glb",
+   "triangles": {
+    "total": 2480,
+    "Stone": 480,
+    "Wood": 246,
+    "Trim": 722,
+    "Accent": 776,
+    "Snow": 256
+   },
+   "triangles_lod1": {
+    "total": 740,
+    "Accent": 248,
+    "Snow": 32,
+    "Stone": 160,
+    "Trim": 218,
+    "Wood": 82
+   },
+   "taille": [
+    12.7,
+    10.8,
+    24.8
+   ],
+   "emprise": {
+    "x": [
+     -6.3,
+     6.4
+    ],
+    "y": [
+     -6.9,
+     3.9
+    ],
+    "z": [
+     -0.16,
+     24.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Accent": [
+     206,
+     158,
+     68
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Mat a cloches de la Montee : fanions, cloches de laiton (points `cloche` pour le son). Grand, deux vergues.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "socle",
+     "centre": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "taille": [
+      4.8,
+      4.8,
+      3.0
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -4.15,
+      0.0,
+      16.7
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -2.25,
+      0.0,
+      16.47
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      4.15,
+      0.0,
+      16.7
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      2.25,
+      0.0,
+      16.47
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -1.77,
+      -2.23,
+      12.2
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -0.99,
+      -1.25,
+      11.97
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      1.77,
+      2.23,
+      12.2
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      0.99,
+      1.25,
+      11.97
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_mat_cloches_b",
+   "lot": "montee",
+   "type": "objet",
+   "visitable": false,
+   "fichier": "montee_mat_cloches_b.glb",
+   "lod_fichier": "montee_mat_cloches_b_LOD1.glb",
+   "triangles": {
+    "total": 1744,
+    "Stone": 480,
+    "Wood": 166,
+    "Trim": 498,
+    "Accent": 424,
+    "Snow": 176
+   },
+   "triangles_lod1": {
+    "total": 519,
+    "Accent": 132,
+    "Snow": 22,
+    "Stone": 164,
+    "Trim": 145,
+    "Wood": 56
+   },
+   "taille": [
+    12.6,
+    10.7,
+    18.8
+   ],
+   "emprise": {
+    "x": [
+     -6.2,
+     6.3
+    ],
+    "y": [
+     -6.9,
+     3.9
+    ],
+    "z": [
+     -0.16,
+     18.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Accent": [
+     206,
+     158,
+     68
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Mat a cloches de la Montee : fanions, cloches de laiton (points `cloche` pour le son). Moyen, une vergue.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "socle",
+     "centre": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "taille": [
+      4.8,
+      4.8,
+      3.0
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -3.25,
+      0.0,
+      11.0
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -1.8,
+      0.0,
+      10.83
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      3.25,
+      0.0,
+      11.0
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      1.8,
+      0.0,
+      10.83
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_mat_cloches_c",
+   "lot": "montee",
+   "type": "objet",
+   "visitable": false,
+   "fichier": "montee_mat_cloches_c.glb",
+   "lod_fichier": "montee_mat_cloches_c_LOD1.glb",
+   "triangles": {
+    "total": 1520,
+    "Stone": 480,
+    "Wood": 210,
+    "Trim": 366,
+    "Accent": 352,
+    "Snow": 112
+   },
+   "triangles_lod1": {
+    "total": 451,
+    "Accent": 108,
+    "Snow": 18,
+    "Stone": 148,
+    "Trim": 113,
+    "Wood": 64
+   },
+   "taille": [
+    5.9,
+    5.6,
+    13.6
+   ],
+   "emprise": {
+    "x": [
+     -2.9,
+     3.0
+    ],
+    "y": [
+     -2.7,
+     2.9
+    ],
+    "z": [
+     0.0,
+     13.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     112,
+     110,
+     122
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ],
+    "Accent": [
+     206,
+     158,
+     68
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Mat a cloches de la Montee : fanions, cloches de laiton (points `cloche` pour le son). Petit, sans fanions.",
+   "budget": 20000,
+   "collisions": [
+    {
+     "nom": "socle",
+     "centre": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "taille": [
+      4.8,
+      4.8,
+      3.0
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -1.85,
+      0.0,
+      7.55
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      1.85,
+      0.0,
+      7.55
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      -0.78,
+      -0.98,
+      5.35
+     ]
+    },
+    {
+     "type": "cloche",
+     "nom": "cloche",
+     "position": [
+      0.78,
+      0.98,
+      5.35
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "montee_refuge_trois_feux",
+   "lot": "montee",
+   "type": "batiment_unique",
+   "visitable": true,
+   "fichier": "montee_refuge_trois_feux.glb",
+   "lod_fichier": "montee_refuge_trois_feux_LOD1.glb",
+   "triangles": {
+    "total": 35684,
+    "Stone": 8238,
+    "Wood": 7148,
+    "Glow": 956,
+    "Snow": 9714,
+    "Accent": 2240,
+    "Trim": 7388
+   },
+   "triangles_lod1": {
+    "total": 10698,
+    "Accent": 556,
+    "Glow": 502,
+    "Snow": 1556,
+    "Stone": 2386,
+    "Trim": 2378,
+    "Wood": 3320
+   },
+   "taille": [
+    58.0,
+    44.7,
+    36.8
+   ],
+   "emprise": {
+    "x": [
+     -29.0,
+     29.0
+    ],
+    "y": [
+     -25.4,
+     19.3
+    ],
+    "z": [
+     -0.03,
+     36.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     84,
+     80,
+     86
+    ],
+    "Wood": [
+     104,
+     70,
+     48
+    ],
+    "Glow": [
+     255,
+     184,
+     92
+    ],
+    "Snow": [
+     218,
+     230,
+     246
+    ],
+    "Accent": [
+     162,
+     70,
+     46
+    ],
+    "Trim": [
+     52,
+     54,
+     66
+    ]
+   },
+   "biomes": [
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree",
+    "taiga"
+   ],
+   "notes": "Refuge des Trois-Feux (chapitre 6), visitable : trois atres, table commune, chalits, enclume de Haldren dehors.",
+   "budget": 50000,
+   "porte": {
+    "position": [
+     0.0,
+     -14.4,
+     0.6
+    ],
+    "largeur": 6.0,
+    "hauteur": 8.7,
+    "rot_z": 0.0
+   },
+   "collisions": [
+    {
+     "nom": "mur",
+     "centre": [
+      -22.85,
+      -14.4,
+      7.0
+     ],
+     "taille": [
+      6.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -18.0,
+      -14.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -18.0,
+      -14.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -13.75,
+      -14.4,
+      7.0
+     ],
+     "taille": [
+      5.1,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.5,
+      -14.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -9.5,
+      -14.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -5.4,
+      -14.4,
+      7.0
+     ],
+     "taille": [
+      4.8,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -14.4,
+      0.3
+     ],
+     "taille": [
+      6.0,
+      1.2,
+      0.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      0.0,
+      -14.4,
+      11.65
+     ],
+     "taille": [
+      6.0,
+      1.2,
+      4.7
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      5.4,
+      -14.4,
+      7.0
+     ],
+     "taille": [
+      4.8,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.5,
+      -14.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      9.5,
+      -14.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      13.75,
+      -14.4,
+      7.0
+     ],
+     "taille": [
+      5.1,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      18.0,
+      -14.4,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      18.0,
+      -14.4,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      22.85,
+      -14.4,
+      7.0
+     ],
+     "taille": [
+      6.3,
+      1.2,
+      14.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      25.4,
+      -13.5,
+      7.0
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      25.4,
+      -10.3,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      25.4,
+      -10.3,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      25.4,
+      0.0,
+      7.0
+     ],
+     "taille": [
+      17.2,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      25.4,
+      10.3,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      25.4,
+      10.3,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      25.4,
+      13.5,
+      7.0
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      14.0
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      22.0,
+      14.4,
+      7.0
+     ],
+     "taille": [
+      8.0,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      14.4,
+      2.5
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      16.5,
+      14.4,
+      11.2
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.6
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -0.0,
+      14.4,
+      7.0
+     ],
+     "taille": [
+      30.0,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.5,
+      14.4,
+      2.5
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -16.5,
+      14.4,
+      11.2
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      5.6
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -22.0,
+      14.4,
+      7.0
+     ],
+     "taille": [
+      8.0,
+      1.2,
+      14.0
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -25.4,
+      13.5,
+      7.0
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -25.4,
+      10.3,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -25.4,
+      10.3,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -25.4,
+      -0.0,
+      7.0
+     ],
+     "taille": [
+      17.2,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -25.4,
+      -10.3,
+      2.0
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      4.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -25.4,
+      -10.3,
+      11.3
+     ],
+     "taille": [
+      3.4,
+      1.2,
+      5.4
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "mur",
+     "centre": [
+      -25.4,
+      -13.5,
+      7.0
+     ],
+     "taille": [
+      3.0,
+      1.2,
+      14.0
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "plancher",
+     "centre": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "taille": [
+      51.2,
+      29.2,
+      0.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "atre",
+     "centre": [
+      0.0,
+      12.6,
+      3.7
+     ],
+     "taille": [
+      11.2,
+      2.8,
+      6.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "atre",
+     "centre": [
+      -23.6,
+      -0.0,
+      3.7
+     ],
+     "taille": [
+      9.2,
+      2.8,
+      6.2
+     ],
+     "rot_z": 90.0
+    },
+    {
+     "nom": "atre",
+     "centre": [
+      23.6,
+      0.0,
+      3.7
+     ],
+     "taille": [
+      9.2,
+      2.8,
+      6.2
+     ],
+     "rot_z": -90.0
+    },
+    {
+     "nom": "table",
+     "centre": [
+      -9.0,
+      -1.0,
+      2.2
+     ],
+     "taille": [
+      11.0,
+      4.0,
+      3.2
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      7.5,
+      -9.6,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.6,
+      2.8
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      12.5,
+      -9.6,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.6,
+      2.8
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "lit",
+     "centre": [
+      17.5,
+      -9.6,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      7.6,
+      2.8
+     ],
+     "rot_z": 180.0
+    },
+    {
+     "nom": "etagere",
+     "centre": [
+      10.0,
+      13.0,
+      4.35
+     ],
+     "taille": [
+      7.0,
+      1.3,
+      7.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "etagere",
+     "centre": [
+      -11.0,
+      13.0,
+      4.35
+     ],
+     "taille": [
+      7.0,
+      1.3,
+      7.5
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "bois",
+     "centre": [
+      -18.0,
+      -12.3,
+      2.3
+     ],
+     "taille": [
+      8.0,
+      2.4,
+      3.4
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "enclume",
+     "centre": [
+      16.4,
+      -24.0,
+      1.65
+     ],
+     "taille": [
+      4.0,
+      2.4,
+      3.3
+     ],
+     "rot_z": 0.0
+    }
+   ],
+   "points": [
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -4.6,
+      -15.9,
+      7.8
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      4.6,
+      -15.9,
+      7.8
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      0.0,
+      13.0,
+      35.2
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      -24.0,
+      0.0,
+      31.2
+     ]
+    },
+    {
+     "type": "fumee",
+     "nom": "fumee",
+     "position": [
+      24.0,
+      0.0,
+      31.2
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      0.0,
+      12.6,
+      2.6
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      -23.6,
+      -0.0,
+      2.6
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      23.6,
+      0.0,
+      2.6
+     ]
+    },
+    {
+     "type": "repos",
+     "nom": "feu_1",
+     "position": [
+      0.0,
+      8.0,
+      0.6
+     ]
+    },
+    {
+     "type": "repos",
+     "nom": "feu_2",
+     "position": [
+      -19.0,
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "type": "repos",
+     "nom": "feu_3",
+     "position": [
+      19.0,
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "type": "lit",
+     "nom": "lit",
+     "position": [
+      7.5,
+      -9.6,
+      3.4
+     ]
+    },
+    {
+     "type": "lit",
+     "nom": "lit",
+     "position": [
+      12.5,
+      -9.6,
+      3.4
+     ]
+    },
+    {
+     "type": "lit",
+     "nom": "lit",
+     "position": [
+      17.5,
+      -9.6,
+      3.4
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      -9.0,
+      -1.0,
+      10.2
+     ]
+    },
+    {
+     "type": "lumiere",
+     "nom": "lumiere",
+     "position": [
+      9.0,
+      -1.0,
+      10.2
+     ]
+    },
+    {
+     "type": "forge",
+     "nom": "septieme_feu",
+     "position": [
+      16.0,
+      -26.5,
+      0.0
+     ]
+    },
+    {
+     "type": "feu",
+     "nom": "feu",
+     "position": [
+      10.0,
+      -23.0,
+      1.5
+     ]
+    }
+   ]
   }
  ]
 }
