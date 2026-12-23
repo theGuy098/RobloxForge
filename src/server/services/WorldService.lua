@@ -33,6 +33,9 @@ local WorldService = {}
 
 local monsters: { Monster } = {}
 
+-- Récoltes du village de départ : même nom de sorte que GatherData (succès, objectifs « récolter »).
+local HARVEST_KIND: { [string]: string } = { ore = "minerai", wood = "arbre", herb = "herbe" }
+
 -- Les monstres des camps reprennent les effets d'une espèce du bestiaire.
 local CAMP_VFX: { [string]: string } = {
 	monster_gelatin = "gelatin",
@@ -148,6 +151,11 @@ local function setupHarvest(world: Instance)
 			available = false
 			prompt.Enabled = false
 			setVisible(node, false)
+			pcall(GameEvents.emit, player, "resourceGathered", {
+				target = data.material,
+				amount = data.count,
+				kind = HARVEST_KIND[tostring(kind)],
+			})
 			AuditLog.record(
 				"harvest",
 				{ userId = player.UserId, material = data.material, count = data.count }
@@ -553,14 +561,25 @@ local function kill(monster: Monster, player: Player)
 		"kill",
 		{ userId = player.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
 	)
-	-- Les boss ont leur identifiant (succès par boss, objectif « abattre ») ; un monstre ordinaire ne compte
-	-- que pour le total, faute de connaître ici sa zone.
+	-- Le fait dit quoi (espèce) et où (zone de chasse, région) : un objectif « abattre » peut viser l'un des trois.
+	local at = monster.part.Position
+	local zone = spawning.zoneAt(at.X, at.Z)
+	local fact = {
+		species = monster.vfxId,
+		zone = if zone ~= nil then zone.id else nil,
+		region = if zone ~= nil then zone.region else nil,
+	}
 	if monster.body.boss then
-		pcall(GameEvents.emit, player, "bossKilled", { target = monster.vfxId })
+		pcall(GameEvents.emit, player, "bossKilled", {
+			target = monster.vfxId,
+			species = fact.species,
+			zone = fact.zone,
+			region = fact.region,
+		})
 		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
 		LootService.bossDrop(player, monster.vfxId, monster.level)
 	else
-		pcall(GameEvents.emit, player, "monsterKilled")
+		pcall(GameEvents.emit, player, "monsterKilled", fact)
 	end
 	-- Butin : dépouille du gibier, ou matériau de silhouette des monstres ordinaires.
 	local wildlife = monster.part:GetAttribute("Wildlife")

@@ -62,6 +62,7 @@ local ServerConfig: ServerConfig = {
 		worldState = false, -- état commun à tous les serveurs (DataStore, MemoryStore)
 		chantiers = false, -- grands chantiers des joueurs : dépend de `worldState`, pas encore d'écran
 		cityAttacks = false, -- villes attaquées : dépend de `worldState`, sans monstres d'assaut pour l'instant
+		story = false, -- histoire (prologue, chapitre 1) : demande aussi quests et dialogue
 		interfaceGestures = false, -- gestes du corps à l'ouverture des pages : à voir en Studio
 		emotes = false, -- roue des gestes et des phrases (touche O) : à voir en Studio
 		-- La Fêlure s'ouvre : RiftService attend la place des éclats et l'ajout au sac, pas encore branché.

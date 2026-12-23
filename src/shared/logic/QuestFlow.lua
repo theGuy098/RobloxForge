@@ -15,6 +15,7 @@ local function load(group: string, name: string): any
 	return (require :: any)("../" .. group .. "/" .. name)
 end
 
+local ItemStats = load("logic", "ItemStats")
 local MainQuest = load("logic", "MainQuest")
 local TutorialData = load("data", "TutorialData")
 local MainQuestData = load("data", "MainQuestData")
@@ -141,8 +142,10 @@ local function validPayload(payload: any): boolean
 	if fields.target ~= nil and not isIdentifier(fields.target) then
 		return false
 	end
-	if fields.item ~= nil and not isIdentifier(fields.item) then
-		return false
+	for _, key in { "item", "species", "region", "kind", "value" } do
+		if fields[key] ~= nil and not isIdentifier(fields[key]) then
+			return false
+		end
 	end
 	if fields.amount ~= nil and not isInteger(fields.amount, 1, MAX_AMOUNT) then
 		return false
@@ -204,6 +207,8 @@ local function applyQuest(
 	local event = {
 		type = eventName,
 		target = payload.target,
+		species = payload.species,
+		region = payload.region,
 		item = payload.item,
 		amount = payload.amount,
 		level = payload.level,
@@ -243,6 +248,11 @@ local function applyQuest(
 	end
 end
 
+-- Vrai si cet évènement relève de l'intrigue (et non du tutoriel).
+function QuestFlow.isQuestEvent(eventName: any): boolean
+	return table.find(QUEST_EVENTS, eventName) ~= nil
+end
+
 -- Fait avancer tout l'avancement avec un événement. `options` (facultatif) remplace les données par
 -- défaut : utile aux tests. Un événement refusé ne modifie rien et renvoie la raison.
 function QuestFlow.apply(
@@ -279,6 +289,87 @@ function QuestFlow.apply(
 	end
 	applyTutorial(outcome, eventName, fields)
 	return outcome
+end
+
+-- Ce que le serveur sait du joueur en ce moment, pour les objectifs déjà remplis quand ils commencent.
+export type Standing = {
+	-- Lieux où se trouve le joueur en ce moment.
+	places: { [string]: boolean }?,
+	-- Matériaux possédés, et PNJ à qui le joueur vient de parler (remise).
+	materials: { [string]: number }?,
+	talkingTo: string?,
+}
+
+-- Exemplaires possédés d'un matériau, toutes raretés confondues (une remise prend d'abord le plus commun).
+function QuestFlow.countMaterial(materials: { [string]: number }, item: string): number
+	local total = 0
+	for _, rarity in ItemStats.rarityOrder do
+		total += materials[ItemStats.materialKey(item, rarity)] or 0
+	end
+	return total
+end
+
+-- Un objectif « aller à » dont on est déjà sur place : renvoie l'évènement à rejouer, sinon nil. Sans cela,
+-- un joueur déjà dans la ville attendue devrait en sortir et y revenir.
+function QuestFlow.standingEvent(objective: any, standing: Standing): (string?, any)
+	if
+		objective ~= nil
+		and objective.type == "reach"
+		and standing.places ~= nil
+		and standing.places[objective.target] == true
+	then
+		return "reach", { target = objective.target }
+	end
+	return nil, nil
+end
+
+-- Remise due à ce PNJ : le joueur lui parle et a tout ce qu'il faut. Renvoie le matériau et la quantité à
+-- retirer, ou nil. Ne retire rien : le service le fait d'un coup, juste avant d'émettre `deliveryDone`.
+function QuestFlow.deliveryDue(
+	objective: any,
+	count: number,
+	standing: Standing
+): { item: string, amount: number }?
+	if objective == nil or objective.type ~= "deliver" or objective.item == nil then
+		return nil
+	end
+	if standing.talkingTo == nil or standing.talkingTo ~= objective.target then
+		return nil
+	end
+	local missing = MainQuest.required(objective) - count
+	local owned = QuestFlow.countMaterial(standing.materials or {}, objective.item)
+	if missing < 1 or owned < missing then
+		return nil
+	end
+	return { item = objective.item, amount = missing }
+end
+
+-- Retire `amount` exemplaires de `item`, tout ou rien. Une pile vidée disparaît (pas de clé à zéro).
+function QuestFlow.takeMaterial(
+	materials: { [string]: number },
+	item: string,
+	amount: number
+): boolean
+	if amount < 1 or amount ~= math.floor(amount) then
+		return false
+	end
+	if QuestFlow.countMaterial(materials, item) < amount then
+		return false
+	end
+	local left = amount
+	for _, rarity in ItemStats.rarityOrder do
+		local key = ItemStats.materialKey(item, rarity)
+		local taken = math.min(left, materials[key] or 0)
+		if taken > 0 then
+			left -= taken
+			if materials[key] == taken then
+				(materials :: any)[key] = nil
+			else
+				materials[key] -= taken
+			end
+		end
+	end
+	return true
 end
 
 -- Passe le tutoriel : « step » passe l'étape en cours (refusé tant que le bouton n'est pas proposé),

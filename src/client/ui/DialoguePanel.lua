@@ -9,6 +9,7 @@ local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
+local DialogueController = require(script.Parent.Parent.controllers.DialogueController)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local PageManager = require(script.Parent.PageManager)
 local ShopPage = require(script.Parent.pages.ShopPage)
@@ -18,20 +19,31 @@ local Theme = require(script.Parent.Theme)
 local CLOSE_DISTANCE = 22
 local NOTICE_SECONDS = 4
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local INK = Color3.fromRGB(70, 48, 30)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local DEEP_LEATHER = Color3.fromRGB(88, 56, 34)
-local CREAM = Color3.fromRGB(245, 240, 225)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local RED = Color3.fromRGB(160, 62, 48)
-local GREEN = Color3.fromRGB(88, 128, 70)
+local PARCHMENT = Theme.colors.panel
+local INK = Theme.colors.text
+local LEATHER = Theme.colors.accent
+local DEEP_LEATHER = Theme.colors.accentDeep
+local CREAM = Theme.colors.cream
+local MUTED = Theme.colors.muted
+local RED = Theme.colors.bad
+local GREEN = Theme.colors.good
 -- Hauteur utile de la page 2 (pixels) : on réduit la taille des boutons pour tout afficher sans défilement.
 local REPLY_BUDGET = 150
+-- Conversation à embranchements : réplique et réponses sur une seule page. Hauteurs en pixels.
+local TREE_CHROME = 78 -- onglet, marges
+local TREE_TEXT = 84 -- 160 caractères au plus, soit trois lignes
+local TREE_REPLY = 40
+local TREE_REPLY_MIN = 30
+local TREE_GAP = 6
+-- Part de la hauteur de l'écran que la boîte peut prendre (téléphone couché).
+local TREE_SCREEN_SHARE = 0.82
 
 local DialoguePanel = {}
 
 local window: Frame
+local windowLimits: UISizeConstraint
+local body: Frame
+local footer: Frame
 local nameTab: Frame
 local nameLabel: TextLabel
 local pageText: Frame
@@ -47,11 +59,27 @@ local message = ""
 local noticeId = 0
 
 local render: () -> ()
+-- Vrai tant que la boîte montre une conversation à embranchements (DialogueController).
+local inTree = false
+
+-- Dimensions de la boîte : ordinaire (deux pages, pied) ou conversation (une page, sans pied).
+local function layoutFor(tree: boolean, height: number)
+	inTree = tree
+	footer.Visible = not tree
+	body.Size = UDim2.new(1, -36, 1, if tree then -64 else -102)
+	windowLimits.MaxSize = Vector2.new(640, math.max(300, height))
+	window.Size = UDim2.new(0.6, 0, 0, height)
+end
 
 function DialoguePanel.close()
+	local wasTree = inTree
 	current = nil
 	page = 1
 	window.Visible = false
+	if wasTree then
+		layoutFor(false, 250)
+		DialogueController.forget()
+	end
 end
 
 local function line(parent: Instance, value: string, size: number, color: Color3?)
@@ -98,6 +126,8 @@ local function questAction(npcId: string, quest: any, action: string): () -> ()
 end
 
 local function show(view: any, note: string?)
+	-- Une conversation à embranchements encore ouverte laisse la place : une seule boîte à la fois.
+	DialoguePanel.close()
 	current = view
 	message = note or ""
 	page = 1
@@ -105,16 +135,68 @@ local function show(view: any, note: string?)
 	render()
 end
 
+local function setSpeaker(value: string)
+	nameLabel.Text = value
+	nameTab.Size = UDim2.fromOffset(
+		TextService:GetTextSize(value, 16, Theme.fonts.title, Vector2.new(600, 30)).X + 28,
+		30
+	)
+end
+
+-- Affiche une réplique et ses réponses. Appelé à chaque nœud reçu ; nil = conversation finie.
+local function showNode(view: DialogueController.View?)
+	if view == nil then
+		if inTree then
+			DialoguePanel.close()
+		end
+		return
+	end
+	if not inTree then
+		PageManager.close()
+	end
+	local count = #view.options
+	local camera = workspace.CurrentCamera
+	local room = if camera ~= nil then camera.ViewportSize.Y * TREE_SCREEN_SHARE else 400
+	local height = math.clamp(
+		math.floor((room - TREE_CHROME - TREE_TEXT) / count) - TREE_GAP,
+		TREE_REPLY_MIN,
+		TREE_REPLY
+	)
+	layoutFor(true, TREE_CHROME + TREE_TEXT + count * (height + TREE_GAP))
+	current = { position = view.position }
+	window.Visible = true
+	setSpeaker(view.speaker)
+	Theme.clear(pageText)
+	Theme.clear(pageReplies)
+	pageText.Visible = true
+	pageReplies.Visible = false
+	line(pageText, view.text, 19)
+	if DialogueController.lastReason() ~= nil then
+		local key = "hist_refus_" .. tostring(DialogueController.lastReason())
+		line(pageText, Strings.get(if Strings.has(key) then key else "hist_refus_autre"), 15, RED)
+	end
+	for _, option in view.options do
+		local item = Theme.button(
+			pageText,
+			option.text,
+			if option.exit then LEATHER else DEEP_LEATHER,
+			UDim2.new(1, 0, 0, height)
+		)
+		item.TextWrapped = true
+		item.TextSize = 16
+		item.LayoutOrder = #pageText:GetChildren()
+		item.Activated:Connect(function()
+			DialogueController.choose(option.index)
+		end)
+	end
+end
+
 render = function()
 	local view = current
 	if view == nil then
 		return
 	end
-	nameLabel.Text = Strings.get("npc_title", view.name, view.place)
-	nameTab.Size = UDim2.fromOffset(
-		TextService:GetTextSize(nameLabel.Text, 16, Theme.fonts.title, Vector2.new(600, 30)).X + 28,
-		30
-	)
+	setSpeaker(Strings.get("npc_title", view.name, view.place))
 	Theme.clear(pageText)
 	Theme.clear(pageReplies)
 
@@ -165,6 +247,17 @@ render = function()
 			line(pageReplies, Strings.get("quest_reward", quest.xp, quest.ecus), 14, MUTED)
 			labels += 1
 		end
+	end
+
+	-- Conversation à embranchements (drapeau `dialogue`) : le serveur dit si ce personnage en a une.
+	if view.tree then
+		table.insert(specs, {
+			caption = Strings.get("hist_discuter"),
+			color = DEEP_LEATHER,
+			action = function()
+				DialogueController.open(view.npcId)
+			end,
+		})
 	end
 
 	if view.forge then
@@ -288,10 +381,10 @@ function DialoguePanel.start()
 	window.AnchorPoint = if touch then Vector2.new(0.5, 0.5) else Vector2.new(0.5, 1)
 	window.Position = if touch then UDim2.fromScale(0.5, 0.5) else UDim2.new(0.5, 0, 1, -80)
 	window.Visible = false
-	local constraint = Instance.new("UISizeConstraint")
-	constraint.MinSize = Vector2.new(340, 220)
-	constraint.MaxSize = Vector2.new(640, 300)
-	constraint.Parent = window
+	windowLimits = Instance.new("UISizeConstraint")
+	windowLimits.MinSize = Vector2.new(340, 220)
+	windowLimits.MaxSize = Vector2.new(640, 300)
+	windowLimits.Parent = window
 
 	-- Onglet de cuir avec le nom du PNJ, posé sur le bord haut.
 	nameTab = Theme.frame(window, LEATHER, UDim2.fromOffset(160, 30))
@@ -312,7 +405,7 @@ function DialoguePanel.start()
 	close.Position = UDim2.new(1, -10, 0, 10)
 	close.Activated:Connect(DialoguePanel.close)
 
-	local body = Instance.new("Frame")
+	body = Instance.new("Frame")
 	body.BackgroundTransparency = 1
 	body.Position = UDim2.fromOffset(18, 46)
 	body.Size = UDim2.new(1, -36, 1, -102)
@@ -329,7 +422,7 @@ function DialoguePanel.start()
 	pageReplies.Visible = false
 	Theme.listLayout(pageReplies, 6)
 
-	local footer = Instance.new("Frame")
+	footer = Instance.new("Frame")
 	footer.BackgroundTransparency = 1
 	footer.AnchorPoint = Vector2.new(0, 1)
 	footer.Position = UDim2.new(0, 18, 1, -14)
@@ -371,6 +464,11 @@ function DialoguePanel.start()
 		PageManager.close()
 		show(view)
 	end)
+	DialogueController.onNode(showNode)
+	DialogueController.onShop(function(npcId: string)
+		DialoguePanel.close()
+		ShopPage.open(npcId)
+	end)
 	RemoteClient.listen("NpcNotice", function(payload: any)
 		DialoguePanel.notify(payload.text)
 	end)
@@ -390,6 +488,7 @@ function DialoguePanel.start()
 			local character = Players.LocalPlayer.Character
 			if
 				current ~= nil
+				and current.position ~= nil
 				and character
 				and (character:GetPivot().Position - current.position).Magnitude
 					> CLOSE_DISTANCE

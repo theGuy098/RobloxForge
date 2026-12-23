@@ -13,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Bestiary = require(Shared.data.Bestiary)
 local BuildingKit = require(Shared.data.BuildingKit)
 local ContinentData = require(Shared.data.ContinentData)
 local NpcData = require(Shared.data.NpcData)
@@ -23,12 +24,14 @@ local Strings = require(Shared.data.Strings)
 local Buildings = require(Shared.logic.Buildings)
 local CityPlan = require(Shared.logic.CityPlan)
 local Dialogue = require(Shared.logic.Dialogue)
+local GameEventMap = require(Shared.logic.GameEventMap)
 local Marche = require(Shared.logic.npc.Marche)
 local NpcComposer = require(Shared.logic.NpcComposer)
 local NpcGrid = require(Shared.logic.NpcGrid)
 local NpcLook = require(Shared.logic.NpcLook)
 local NpcRoster = require(Shared.logic.NpcRoster)
 local SideQuests = require(Shared.logic.SideQuests)
+local Spawning = require(Shared.logic.Spawning)
 local Travel = require(Shared.logic.Travel)
 local AuditLog = require(script.Parent.AuditLog)
 local CraftingService = require(script.Parent.CraftingService)
@@ -67,6 +70,15 @@ type Walk = {
 local walks: { [string]: Walk } = {}
 -- PNJ arrêtés pour parler : à qui, et depuis quand (dernier échange).
 local listeners: { [string]: { player: Player, since: number } } = {}
+-- Vrai si ce PNJ a un arbre de dialogue à proposer dans le panneau ordinaire. Branché par DialogueService.
+local hasTree: ((string) -> boolean)? = nil
+-- Conversation ouverte de chaque joueur (identifiant du PNJ). Deux joueurs peuvent parler au même PNJ.
+local talking: { [Player]: string? } = {}
+-- Lieux où se trouve chaque joueur en ce moment (villes, relais, lieux de départ, repères ajoutés).
+local whereabouts: { [Player]: { [string]: boolean } } = {}
+-- Rayon d'arrivée des lieux de départ, qui n'ont pas de rayon dans leurs données, et marge de sortie (studs).
+local START_PLACE_RADIUS = 160
+local LEAVE_MARGIN = 40
 
 local function placeName(id: string): string
 	return NpcData.placeNames[id] or id
@@ -217,6 +229,10 @@ local function attend(player: Player, npc: NpcData.Npc)
 end
 
 local function release(npcId: string)
+	local listener = listeners[npcId]
+	if listener ~= nil and talking[listener.player] == npcId then
+		talking[listener.player] = nil
+	end
 	listeners[npcId] = nil
 	local walk = walks[npcId]
 	if walk and walk.haltAt then
@@ -329,6 +345,7 @@ local function view(
 		destinations = destinations,
 		shop = npc.role == "marchand",
 		forge = npc.forge == true,
+		tree = hasTree ~= nil and hasTree(npc.id),
 		ecus = data.ecus,
 		position = position,
 	}
@@ -340,6 +357,17 @@ local function refreshInventory(player: Player)
 	CraftingService.pushInitial(player)
 end
 
+-- Seul point d'émission du fait « conversation » : à l'ouverture réelle, par l'invite ou par le premier
+-- message du panneau. Les répliques suivantes de la même conversation n'émettent rien.
+local function beginTalk(player: Player, npc: NpcData.Npc)
+	talking[player] = npc.id
+	pcall(GameEvents.emit, player, "npcConversation", { target = npc.id })
+end
+
+-- Conversation prise en charge par un autre service (scène d'histoire, arbre de dialogue) : renvoie vrai si
+-- elle s'est ouverte, et le panneau ordinaire ne s'affiche alors pas. Branché par StoryService.
+local opener: ((Player, string) -> boolean)? = nil
+
 local function onTalk(player: Player, npcId: string, nodeId: string): any
 	local data = DataService.get(player)
 	local npc = NpcData.byId[npcId]
@@ -350,15 +378,14 @@ local function onTalk(player: Player, npcId: string, nodeId: string): any
 		return { ok = false, reason = "too_far" }
 	end
 	-- Chaque réplique rappelle NpcTalk : seule l'ouverture de la conversation compte comme un fait de jeu.
-	local previous = listeners[npc.id]
-	local opening = previous == nil or previous.player ~= player
+	local opening = talking[player] ~= npc.id
 	attend(player, npc)
 	local result = view(data, npc, nodeId)
 	if result == nil then
 		return { ok = false, reason = "unknown_node" }
 	end
 	if opening then
-		pcall(GameEvents.emit, player, "npcConversation", { target = npc.id })
+		beginTalk(player, npc)
 	end
 	return { ok = true, view = result }
 end
@@ -692,11 +719,25 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 		local data = DataService.get(player)
 		if data ~= nil and isNear(player, npc) then
 			attend(player, npc)
-			RemoteService.push(player, "NpcOpen", view(data, npc, Dialogue.start))
+			local ok, taken = false, false
+			if opener ~= nil then
+				ok, taken = pcall(opener, player, npc.id)
+			end
+			if not (ok and taken == true) then
+				RemoteService.push(player, "NpcOpen", view(data, npc, Dialogue.start))
+			end
+			-- Après l'affichage : une remise ou un objectif accompli peut changer la suite, pas l'ouverture.
+			beginTalk(player, npc)
 		end
 	end)
 	if npc.role == "marchand" then
 		CollectionService:AddTag(root, CraftingService.shopTag)
+	end
+	-- Un forgeron tient son poste : on forge et on fabrique près de lui. Sans cela, aucun lieu du continent ne
+	-- porte ces étiquettes (elles n'existaient que dans le monde de test).
+	if npc.forge == true then
+		CollectionService:AddTag(root, ForgeService.forgeTag)
+		CollectionService:AddTag(root, CraftingService.stationTag)
 	end
 	bodies[npc.id] = model
 	model.Parent = folder
@@ -781,17 +822,51 @@ local function tick()
 	end
 end
 
+-- Lieux dont l'arrivée est signalée : villes et relais du continent, lieux de départ, puis les repères
+-- ajoutés par `watchPlaces`.
+local watched: { any } = {}
+for _, city in ContinentData.cities do
+	table.insert(watched, { id = city.id, x = city.x, z = city.z, radius = city.radius })
+end
+for _, place in NpcData.startPlaces do
+	table.insert(watched, { id = place.id, x = place.x, z = place.z, radius = START_PLACE_RADIUS })
+end
+local isTown: { [string]: boolean } = {}
+for _, place in watched do
+	isTown[place.id] = true
+end
+local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
+
+-- Émet `placeReached` à chaque arrivée. `found` : lieux découverts à ce passage (première visite).
+local function noticeArrivals(player: Player, position: Vector3, found: { string })
+	local inside = whereabouts[player] or {}
+	local entered, now =
+		GameEventMap.arrivals(watched, inside, position.X, position.Z, LEAVE_MARGIN)
+	whereabouts[player] = now
+	for _, id in entered do
+		local zone = spawning.zoneAt(position.X, position.Z)
+		pcall(GameEvents.emit, player, "placeReached", {
+			target = id,
+			region = if zone ~= nil then zone.region else nil,
+			first = table.find(found, id) ~= nil,
+			town = isTown[id] == true,
+		})
+	end
+end
+
 local function discoverPlaces()
 	for _, player in Players:GetPlayers() do
 		local data = DataService.get(player)
 		local root = livingRoot(player)
 		if data ~= nil and root ~= nil and not travelling[player] then
 			local discovered = ensure(data)
-			for _, id in travel.discover(discovered, root.Position.X, root.Position.Z) do
+			local found = travel.discover(discovered, root.Position.X, root.Position.Z)
+			for _, id in found do
 				notice(player, Strings.get("place_discovered", placeName(id)))
 				DestinyService.action(player, "discover")
 				AuditLog.record("place_discovered", { userId = player.UserId, place = id })
 			end
+			noticeArrivals(player, root.Position, found)
 		end
 	end
 end
@@ -813,6 +888,8 @@ function NpcService.start()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		travelling[player] = nil
+		talking[player] = nil
+		whereabouts[player] = nil
 		for id, listener in listeners do
 			if listener.player == player then
 				release(id)
@@ -855,10 +932,82 @@ function NpcService.spawnWorld()
 	end)
 end
 
--- Exposé pour DialogueService (distance joueur/PNJ).
 -- Branche la règle du trajet guidé (appelée par QuestService au démarrage, si `guide` est actif).
 function NpcService.setGuidedRule(rule: ((Player, string, Vector3) -> boolean)?)
 	guidedRule = rule
+end
+
+-- Prise en charge d'une conversation par une scène (voir `opener`) ; nil = panneau ordinaire.
+function NpcService.setOpener(handler: ((Player, string) -> boolean)?)
+	opener = handler
+end
+
+-- Indique quels PNJ ont un arbre de dialogue : le panneau ordinaire affiche alors un bouton pour l'ouvrir.
+function NpcService.setTreeLookup(lookup: ((string) -> boolean)?)
+	hasTree = lookup
+end
+
+-- Lieux où se trouve le joueur en ce moment (table en lecture seule).
+function NpcService.placesOf(player: Player): { [string]: boolean }
+	return whereabouts[player] or {}
+end
+
+-- Ajoute des repères dont l'arrivée est signalée : { id, x, z, radius }. Un identifiant déjà suivi est ignoré.
+function NpcService.watchPlaces(list: { any })
+	for _, place in list do
+		local known = false
+		for _, existing in watched do
+			known = known or existing.id == place.id
+		end
+		if not known then
+			table.insert(
+				watched,
+				{ id = place.id, x = place.x, z = place.z, radius = place.radius }
+			)
+		end
+	end
+end
+
+-- Accepte une quête secondaire au nom de son donneur (effet de dialogue `startQuest`). Renvoie faux si la
+-- quête n'existe pas ou ne peut pas être prise.
+function NpcService.startQuest(player: Player, questId: string): boolean
+	local data = DataService.get(player)
+	local quest = SideQuestData.byId[questId]
+	if data == nil or quest == nil then
+		return false
+	end
+	local _, state = ensure(data)
+	local ok = sideQuests.accept(state, questId, quest.giver, data.level)
+	if ok then
+		notice(player, Strings.get("quest_accepted", quest.title))
+	end
+	return ok == true
+end
+
+-- Ajoute des personnages (l'histoire) et leurs lieux. À appeler avant `spawnWorld`. Un identifiant ou un lieu
+-- déjà connu n'est jamais remplacé : quand la carte les fournira elle-même, elle gagnera.
+function NpcService.addPeople(newPlaces: { any }, people: { NpcData.Npc })
+	for _, place in newPlaces do
+		if places[place.id] == nil then
+			places[place.id] = place
+			NpcData.placeNames[place.id] = place.name
+		end
+	end
+	local added: { NpcComposer.Person } = {}
+	for _, npc in people do
+		if NpcData.byId[npc.id] == nil and places[npc.place] ~= nil then
+			NpcData.byId[npc.id] = npc
+			table.insert(NpcData.npcs, npc)
+			table.insert(added, {
+				id = npc.id,
+				job = NpcLook.tradeOf(npc :: any),
+				sex = if NpcLook.isFemale(npc :: any) then "femme" else "homme",
+			})
+		end
+	end
+	for id, composition in NpcComposer.composePlace(NpcModules, added) do
+		compositions[id] = composition
+	end
 end
 
 function NpcService.positionOfId(npcId: string): Vector3?

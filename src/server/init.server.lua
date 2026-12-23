@@ -149,6 +149,9 @@ startFeature("dialogue", "DialogueService", function()
 		end,
 	}
 end)
+startFeature("story", "StoryService", function()
+	return require(script.services.StoryService)
+end)
 startFeature("monsterModels", "MonsterModelService", function()
 	return require(script.services.MonsterModelService)
 end)
