@@ -10,7 +10,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local TutorialHintModel = require(Shared.logic.TutorialHintModel)
+local HudLayout = require(Shared.logic.HudLayout)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
 local PageManager = require(script.Parent.PageManager)
 local DialoguePanel = require(script.Parent.DialoguePanel)
 local QuestController = require(script.Parent.Parent.controllers.QuestController)
@@ -26,6 +28,9 @@ local MAX_WIDTH = 420
 local REFRESH_SECONDS = 1
 local ICON_SIZE = 28
 local BUTTON_SIZE = 44
+-- Tactile : bande centrale (196 px à gauche, 264 px à droite, comme BossBar), sous la barre Roblox, pour ne
+-- recouvrir ni le guidage ni les boutons de combat. « Fermer » y reçoit 76 px de large pour tenir.
+local TOUCH_CLOSE_WIDTH = 76
 
 -- Texte de repli, utilisé quand la table de localisation ne connaît pas la clé. L'indice lui-même a
 -- toujours un repli : le texte français que le serveur envoie dans l'état du tutoriel.
@@ -46,7 +51,7 @@ local function textOf(key: string, fallback: string): string
 	return text
 end
 
-local function build(gui: ScreenGui)
+local function build(gui: ScreenGui, touch: boolean)
 	local banner = Theme.parchment(gui, UDim2.fromScale(0.92, 0))
 	banner.AnchorPoint = Vector2.new(0.5, 0)
 	banner.Position = UDim2.new(0.5, 0, 0, TOP_OFFSET)
@@ -55,7 +60,13 @@ local function build(gui: ScreenGui)
 	local widthLimit = Instance.new("UISizeConstraint")
 	widthLimit.MaxSize = Vector2.new(MAX_WIDTH, 10000)
 	widthLimit.Parent = banner
-	Theme.padding(banner, 10)
+	if touch then
+		-- Bande du haut lue dans HudLayout ; le guide s'efface pendant l'affichage de l'indice.
+		banner.AnchorPoint = Vector2.new(0, 0)
+		banner.Position = UDim2.fromOffset(HudLayout.band.left, HudLayout.band.top)
+		banner.Size = UDim2.fromOffset(HudLayout.band.width, 0)
+	end
+	Theme.padding(banner, if touch then 8 else 10)
 	local layout = Theme.listLayout(banner, 8)
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
@@ -77,14 +88,15 @@ local function build(gui: ScreenGui)
 	title.Font = Theme.fonts.title
 	title.AutomaticSize = Enum.AutomaticSize.None
 	title.Position = UDim2.fromOffset(ICON_SIZE + 8, 0)
-	title.Size = UDim2.new(1, -(ICON_SIZE + 8 + BUTTON_SIZE + 4), 1, 0)
+	local closeWidth = if touch then TOUCH_CLOSE_WIDTH else BUTTON_SIZE
+	title.Size = UDim2.new(1, -(ICON_SIZE + 8 + closeWidth + 4), 1, 0)
 	title.TextYAlignment = Enum.TextYAlignment.Center
 
 	local close = Theme.button(
 		header,
 		textOf("ui_tuto_fermer", FALLBACK.close),
 		Theme.colors.bad,
-		UDim2.fromOffset(BUTTON_SIZE, BUTTON_SIZE)
+		UDim2.fromOffset(closeWidth, BUTTON_SIZE)
 	)
 	close.AnchorPoint = Vector2.new(1, 0)
 	close.Position = UDim2.fromScale(1, 0)
@@ -93,6 +105,10 @@ local function build(gui: ScreenGui)
 	-- Corps : l'indice de l'étape, en encre sur papier (contraste suffisant, voir la bible UI).
 	local hint = Theme.label(banner, "", 16, Theme.colors.text)
 	hint.LayoutOrder = 2
+	if touch then
+		-- Bande étroite : 14 px garde l'indice sur peu de lignes.
+		hint.TextSize = 14
+	end
 
 	-- « Passer l'étape » n'apparaît que lorsque TutorialPlan le propose (après le second délai).
 	local skip = Theme.button(
@@ -122,10 +138,14 @@ function TutorialHint.start()
 	gui.Name = "TutorialHint"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 1
-	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	local touch = TouchMode.isTouch()
+	-- Tactile : même origine que la minimap et le menu (sous la barre Roblox).
+	gui.ScreenInsets = if touch
+		then Enum.ScreenInsets.CoreUISafeInsets
+		else Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local parts = build(gui)
+	local parts = build(gui, touch)
 	-- Modèle de décision : un seul par session. Il n'est pas sauvegardé ici (la persistance viendra
 	-- avec le profil, voir docs/tuto_ui_integration.md).
 	local model = TutorialHintModel.new(TutorialHintModel.DEFAULT_CONFIG, nil)
@@ -134,6 +154,7 @@ function TutorialHint.start()
 
 	local function hide()
 		parts.banner.Visible = false
+		Players.LocalPlayer:SetAttribute("TutorialHintVisible", false)
 	end
 
 	parts.close.Activated:Connect(function()
@@ -168,7 +189,9 @@ function TutorialHint.start()
 			finished = tutorial.finished == true,
 			skipped = tutorial.skipped == true,
 			canSkipStep = tutorial.canSkipStep == true,
-			uiBusy = PageManager.current() ~= nil or DialoguePanel.isOpen(),
+			uiBusy = PageManager.current() ~= nil
+				or DialoguePanel.isOpen()
+				or Players.LocalPlayer:GetAttribute("MenuDrawerOpen") == true,
 			now = os.clock(),
 		})
 
@@ -187,6 +210,7 @@ function TutorialHint.start()
 		end
 		parts.skip.Visible = decision.canSkipStep
 		parts.banner.Visible = true
+		Players.LocalPlayer:SetAttribute("TutorialHintVisible", true)
 	end
 
 	task.spawn(function()

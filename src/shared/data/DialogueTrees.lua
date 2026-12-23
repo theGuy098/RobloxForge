@@ -193,7 +193,7 @@ local trees: { [string]: Tree } = {
 			apres = {
 				id = "apres",
 				speaker = "Forgeron Dagur",
-				text = "Une fois en ville, cherche le sergent Ulric. La garde a toujours besoin de bras, et ça paie.",
+				text = "Une fois en ville, cherche le veilleur Hadrien. Le guet a toujours besoin de bras, et ça paie.",
 				choices = {
 					{
 						text = "Entendu, Dagur.",

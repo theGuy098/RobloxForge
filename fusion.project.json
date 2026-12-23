@@ -1,0 +1,29 @@
+{
+  "name": "RobloxForgeFusion",
+  "servePort": 34872,
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$ignoreUnknownInstances": true,
+      "Shared": { "$path": "src/shared", "$ignoreUnknownInstances": true }
+    },
+    "ServerScriptService": {
+      "$ignoreUnknownInstances": true,
+      "Server": { "$path": "src/server", "$ignoreUnknownInstances": true },
+      "ServerPackages": { "$path": "ServerPackages", "$ignoreUnknownInstances": true }
+    },
+    "StarterPlayer": {
+      "$ignoreUnknownInstances": true,
+      "StarterPlayerScripts": {
+        "$ignoreUnknownInstances": true,
+        "Client": { "$path": "src/client", "$ignoreUnknownInstances": true }
+      }
+    },
+    "ServerStorage": {
+      "$ignoreUnknownInstances": true,
+      "DevPackages": { "$path": "DevPackages", "$ignoreUnknownInstances": true },
+      "Tests": { "$path": "tests", "$ignoreUnknownInstances": true },
+      "Docs": { "$path": "docs_studio", "$ignoreUnknownInstances": true }
+    }
+  }
+}

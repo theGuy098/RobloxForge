@@ -1,0 +1,166 @@
+[
+ {
+  "name": "arbres_1",
+  "noms": [
+   "Arbre_aulne_01",
+   "Arbre_aulne_02",
+   "Arbre_cedre_etage_01",
+   "Arbre_cedre_etage_02",
+   "Arbre_cedre_etage_03",
+   "Arbre_charme_01",
+   "Arbre_charme_02",
+   "Arbre_chataignier_01",
+   "Arbre_chataignier_02",
+   "Arbre_epicea_tempete_v2_01",
+   "Arbre_epicea_tempete_v2_02",
+   "Arbre_erable_lobes_01"
+  ]
+ },
+ {
+  "name": "arbres_2",
+  "noms": [
+   "Arbre_erable_lobes_02",
+   "Arbre_erable_lobes_03",
+   "Arbre_frene_01",
+   "Arbre_frene_02",
+   "Arbre_frene_03",
+   "Arbre_if_millenaire_01",
+   "Arbre_if_millenaire_02",
+   "Arbre_if_millenaire_03",
+   "Arbre_marronnier_01",
+   "Arbre_marronnier_02",
+   "Arbre_marronnier_03",
+   "Arbre_noisetier_arbre_01"
+  ]
+ },
+ {
+  "name": "arbres_3",
+  "noms": [
+   "Arbre_noisetier_arbre_02",
+   "Arbre_noyer_01",
+   "Arbre_noyer_02",
+   "Arbre_noyer_03",
+   "Arbre_orme_01",
+   "Arbre_orme_02",
+   "Arbre_orme_03",
+   "Arbre_pin_cembro_01",
+   "Arbre_pin_cembro_02",
+   "Arbre_pin_cembro_03",
+   "Arbre_pin_noir_01",
+   "Arbre_pin_noir_02"
+  ]
+ },
+ {
+  "name": "arbres_4",
+  "noms": [
+   "Arbre_pin_noir_03",
+   "Arbre_pin_noir_v2_01",
+   "Arbre_pin_noir_v2_02",
+   "Arbre_saule_tetard_01",
+   "Arbre_saule_tetard_02",
+   "Arbre_saule_tetard_03"
+  ]
+ },
+ {
+  "name": "buissons_1",
+  "noms": [
+   "Buisson_aubepine_01",
+   "Buisson_aubepine_02",
+   "Buisson_aubepine_03",
+   "BuissonC_bruyere_01",
+   "BuissonC_bruyere_02",
+   "BuissonC_bruyere_03",
+   "Buisson_buis_01",
+   "Buisson_buis_02",
+   "Buisson_buis_03",
+   "BuissonC_buisson_ardent_01",
+   "BuissonC_buisson_ardent_02",
+   "BuissonC_buisson_ardent_03"
+  ]
+ },
+ {
+  "name": "buissons_2",
+  "noms": [
+   "BuissonC_eglantier_01",
+   "BuissonC_eglantier_02",
+   "BuissonC_eglantier_03",
+   "Buisson_framboisier_01",
+   "Buisson_framboisier_02",
+   "Buisson_framboisier_03",
+   "Buisson_genet_01",
+   "Buisson_genet_02",
+   "Buisson_genet_03",
+   "Buisson_houx_01",
+   "Buisson_houx_02",
+   "Buisson_houx_03"
+  ]
+ },
+ {
+  "name": "buissons_3",
+  "noms": [
+   "BuissonC_laurier_01",
+   "BuissonC_laurier_02",
+   "BuissonC_laurier_03",
+   "Buisson_lilas_01",
+   "Buisson_lilas_02",
+   "Buisson_lilas_03",
+   "BuissonC_myrtilles_01",
+   "BuissonC_myrtilles_02",
+   "BuissonC_myrtilles_03",
+   "Buisson_noisetier_01",
+   "Buisson_noisetier_02",
+   "Buisson_noisetier_03"
+  ]
+ },
+ {
+  "name": "buissons_4",
+  "noms": [
+   "BuissonC_rhododendron_01",
+   "BuissonC_rhododendron_02",
+   "BuissonC_rhododendron_03",
+   "Buisson_rosier_sauvage_01",
+   "Buisson_rosier_sauvage_02",
+   "Buisson_rosier_sauvage_03",
+   "BuissonC_the_01",
+   "BuissonC_the_02",
+   "BuissonC_the_03",
+   "BuissonC_troene_01",
+   "BuissonC_troene_02",
+   "BuissonC_troene_03"
+  ]
+ },
+ {
+  "name": "rochers_1",
+  "noms": [
+   "dalles_empilees",
+   "eboulis_gres",
+   "eboulis_mousse",
+   "eboulis_neige",
+   "rocher_gros_a",
+   "rocher_gros_b",
+   "rocher_gros_c"
+  ]
+ },
+ {
+  "name": "rochers_2",
+  "noms": [
+   "menhir_grave",
+   "menhir_incline",
+   "rocher_moyen_a",
+   "rocher_moyen_b",
+   "rocher_petit_a",
+   "rocher_petit_b"
+  ]
+ },
+ {
+  "name": "reperes_1",
+  "noms": [
+   "colonnade_ruinee",
+   "arc_brise",
+   "rempart_tour",
+   "statue_sans_tete",
+   "chariot_renverse",
+   "cairn_tombe_epee"
+  ]
+ }
+]

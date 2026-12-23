@@ -47,6 +47,8 @@ local DUREE_M1_FRAPPE = 0.12
 local DUREE_M1_RETOUR = 0.3
 local DUREE_CONE_PREP = 0.4
 local DUREE_CONE_FRAPPE = 0.35
+-- Inclinaison en l'air du bond : le museau monte au décollage, plonge à la réception (rad, environ 6 degrés).
+local INCLINAISON_BOND = 0.1
 local PERIODE_ROULADE = 0.8 -- secondes par tour de roulade ; la rotation n'est pas ramenée à 0
 
 -- Un bond, en p de 0 à 1 (un cycle). s : -1 = écrasé (avant le saut, à la réception), +1 = étiré
@@ -100,6 +102,14 @@ local function courbe(points: { { number } }, p: number): number
 	return points[#points][2]
 end
 
+-- Retour au repos d'une gelée qui rebondit : de 0 à 1 en k de 0 à 1, avec un dépassement (jusqu'à ~1,36 vers k = 0,4) puis
+-- un second pli plus faible, éteint à k = 1 (le facteur (1 - k)² l'annule et sa pente aussi).
+local REBOND_FREQUENCE = 1.25 -- oscillations pendant le retour
+local function ressort(k: number): number
+	local u = clamp(k, 0, 1)
+	return 1 - (1 - u) ^ 2 * math.cos(TAU * REBOND_FREQUENCE * u)
+end
+
 local function amplitude(params: PoseParams): number
 	return clamp(params.amplitude, 0, AMPLITUDE_MAX)
 end
@@ -133,7 +143,9 @@ end
 
 local function bond(p: number, hauteur: number, amp: number, post: number): (Pose, Echelle)
 	local saut = courbe(SAUT_BOND, p) * hauteur * amp
-	return { Corps = { y = saut } }, etireur(courbe(ETAT_BOND, p), amp, post)
+	local air = clamp((p - 0.34) / 0.48, 0, 1)
+	local inclinaison = INCLINAISON_BOND * amp * math.sin(TAU * air)
+	return { Corps = { y = saut, rx = inclinaison } }, etireur(courbe(ETAT_BOND, p), amp, post)
 end
 
 -- Écart par rapport au repos : décalages des articulations (x, y, z, rx, ry, rz), multipliés par
@@ -372,7 +384,9 @@ local function m1Geste(t: number, params: PoseParams, geste: GesteM1): (Pose, Ec
 	table.insert(deltas, REPOS)
 	for i = 1, #temps - 1 do
 		if t <= temps[i + 1] then
-			local k = lisse((t - temps[i]) / (temps[i + 1] - temps[i]))
+			local u = (t - temps[i]) / (temps[i + 1] - temps[i])
+			-- Dernier tronçon (retour au repos) : la gelée dépasse le repos et rebondit au lieu de s'y poser.
+			local k = if i == #temps - 1 then ressort(u) else lisse(u)
 			return rendu(melange(deltas[i], deltas[i + 1], k), amp, post)
 		end
 	end
@@ -497,13 +511,21 @@ local function course(t: number, params: PoseParams): (Pose, Echelle)
 	)
 end
 
+-- Coup reçu : la gelée s'écrase d'un coup (hauteur ×0,72, largeur ×1,2 à l'impact), s'étire en rebondissant, puis
+-- tremble une dernière fois. Le fondu court d'entrée (Performance.fonduBref) fait le reste du ressenti.
+local REACTION_ECRASEMENT = 0.28
+local REACTION_ELARGISSEMENT = 0.2
+local REACTION_OSCILLATIONS = 1.75
+
 local function reaction(t: number, params: PoseParams): (Pose, Echelle)
 	local amp = amplitude(params)
-	local env = math.sin(PI * clamp(t / DUREE_REACTION, 0, 1))
+	local k = clamp(t / DUREE_REACTION, 0, 1)
+	local env = math.sin(PI * k)
+	local ressortCoup = (1 - k) ^ 2 * math.cos(TAU * REACTION_OSCILLATIONS * k)
 	local echelle = etireur(0, amp, posture(params))
-	echelle.y *= 1 - 0.1 * amp * env
-	echelle.x *= 1 + 0.08 * amp * env
-	echelle.z *= 1 + 0.08 * amp * env
+	echelle.y *= 1 - REACTION_ECRASEMENT * amp * ressortCoup
+	echelle.x *= 1 + REACTION_ELARGISSEMENT * amp * ressortCoup
+	echelle.z *= 1 + REACTION_ELARGISSEMENT * amp * ressortCoup
 	return { Corps = { rx = 0.12 * amp * env, z = 0.03 * amp * env } }, echelle
 end
 
@@ -552,7 +574,7 @@ local function m1(t: number, params: PoseParams): (Pose, Echelle)
 		echelle.z *= lerp(1 + 0.12 * amp, 1 + 0.25 * amp, e)
 		return { Corps = { z = -0.12 * amp * e } }, echelle
 	else
-		local e = lisse((t - prep - DUREE_M1_FRAPPE) / DUREE_M1_RETOUR)
+		local e = ressort((t - prep - DUREE_M1_FRAPPE) / DUREE_M1_RETOUR)
 		local echelle = etireur(0, amp, post)
 		echelle.y *= lerp(1 - 0.4 * amp, 1, e)
 		echelle.x *= lerp(1 + 0.25 * amp, 1, e)

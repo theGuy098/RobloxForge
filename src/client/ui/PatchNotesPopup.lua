@@ -15,6 +15,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local PatchNotesData = require(Shared.data.PatchNotesData)
 local PatchNotes = require(Shared.logic.PatchNotes)
 local Strings = require(Shared.data.Strings)
+local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
 
 local PatchNotesPopup = {}
@@ -108,13 +109,21 @@ local function build()
 	screen.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	gui = screen
 
+	-- Mobile : la hauteur suit l'écran (92 %, plafonnée à PANEL_HEIGHT) pour tenir dans 375 px.
 	local panel = Theme.parchment(
 		screen,
-		UDim2.fromOffset(if touch then PANEL_WIDTH_TOUCH else PANEL_WIDTH, PANEL_HEIGHT)
+		if touch
+			then UDim2.new(0, PANEL_WIDTH_TOUCH, 0.92, 0)
+			else UDim2.fromOffset(PANEL_WIDTH, PANEL_HEIGHT)
 	)
+	if touch then
+		local limit = Instance.new("UISizeConstraint")
+		limit.MaxSize = Vector2.new(PANEL_WIDTH_TOUCH, PANEL_HEIGHT)
+		limit.Parent = panel
+	end
 	-- Carte à droite, au milieu de la hauteur : le centre de l'écran reste dégagé pour le jeu.
 	panel.AnchorPoint = Vector2.new(1, 0.5)
-	panel.Position = UDim2.new(1, -16, 0.5, 0)
+	panel.Position = UDim2.new(1, if touch then -24 else -16, 0.5, 0)
 	Theme.padding(panel, 14)
 	Theme.listLayout(panel, 8)
 
@@ -142,6 +151,7 @@ local function build()
 	)
 	confirm.LayoutOrder = 2
 	confirm.Activated:Connect(close)
+	PageManager.addPressFeedback(confirm)
 end
 
 -- Affiche les versions données (la plus récente en premier). `hidden` compte les versions non listées.

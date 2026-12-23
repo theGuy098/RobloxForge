@@ -25,6 +25,7 @@ export type Crafting = {
 	trivialFactor: (skillLevel: number, recipeLevel: number) -> number,
 	hourlyCap: (level: number) -> number,
 	skill: (state: State, activity: string) -> Skill,
+	hasInputs: (state: State, recipeId: string) -> boolean,
 	craft: (state: State, recipeId: string, now: number) -> Result,
 	consume: (state: State, consumableId: string) -> (boolean, string?, any?),
 	buy: (state: State, consumableId: string, count: number) -> (boolean, string?),
@@ -105,11 +106,24 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		local base, rarity = ItemStats.parseMaterialKey(materialId)
 		local material = materials[base]
 		return if material
-			then data.materialBaseValue
-				* material.level
+			then (material.value or data.materialBaseValue * material.level)
 				* (ItemStats.rarityMultiplier[rarity] or 1)
 				* (if rarity == "commun" then 1 else 3)
 			else 0
+	end
+
+	-- Vrai si le joueur possède au moins un exemplaire de chaque ingrédient.
+	local function hasInputs(state: State, recipeId: string): boolean
+		local recipe = recipes[recipeId]
+		if recipe == nil then
+			return false
+		end
+		for _, input in recipe.inputs do
+			if ownedWithRarities(state, input.material) < 1 then
+				return false
+			end
+		end
+		return true
 	end
 
 	local function craft(state: State, recipeId: string, now: number): Result
@@ -233,6 +247,7 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		hourlyCap = hourlyCap,
 		skill = skill,
 		craft = craft,
+		hasInputs = hasInputs,
 		consume = consume,
 		buy = buy,
 		sellMaterial = sellMaterial,

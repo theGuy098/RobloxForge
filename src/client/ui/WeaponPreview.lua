@@ -2,11 +2,14 @@
 -- Aperçu 3D d'une arme : son vrai modèle (ReplicatedStorage.WeaponVisuals) dans un ViewportFrame, penché
 -- et vu de trois quarts.
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local WeaponAccess = require(Shared.logic.WeaponAccess)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
+local WeaponSkin = require(Shared.logic.WeaponSkin)
 local Theme = require(script.Parent.Theme)
 
 local WeaponPreview = {}
@@ -16,6 +19,12 @@ local MARGIN = 1.08
 local BACKGROUND = Color3.fromRGB(74, 60, 46)
 
 local importBasis: WeaponAccess.Basis? = nil
+
+-- Rareté du catalogue, quand l'appelant n'en donne pas (l'objet possédé peut en avoir une autre).
+local catalogRarity: { [string]: string } = {}
+for _, weapon in WeaponCatalog.weapons do
+	catalogRarity[weapon.id] = weapon.rarity
+end
 
 local function toVector(v: WeaponAccess.Vec): Vector3
 	return Vector3.new(v[1], v[2], v[3])
@@ -33,13 +42,22 @@ local function extents(parts: { BasePart }): (Vector3, Vector3)
 	return (high - low) / 2, (high + low) / 2
 end
 
-local function show(viewport: ViewportFrame, folder: Instance, source: Instance, category: string)
+local function show(
+	viewport: ViewportFrame,
+	folder: Instance,
+	source: Instance,
+	category: string,
+	rarity: string?,
+	skin: number
+): Instance?
 	local model = source:Clone()
 	local parts: { BasePart } = WeaponAccess.parts(model)
 	if #parts == 0 then
 		model:Destroy()
-		return
+		return nil
 	end
+	-- Même peinture que l'arme tenue : skin du joueur, puis rareté (les noms « EPE-04_cuir » donnent le rôle).
+	WeaponSkin.apply(model, source.Name, skin, rarity)
 	importBasis = importBasis or WeaponAccess.importBasis(folder)
 	local hold = WeaponAccess.hold(category, WeaponAccess.pieces(parts), importBasis)
 	local forward, up = toVector(hold.forward), toVector(hold.up)
@@ -76,6 +94,7 @@ local function show(viewport: ViewportFrame, folder: Instance, source: Instance,
 	end
 	viewport:GetPropertyChangedSignal("AbsoluteSize"):Connect(frame)
 	frame()
+	return model
 end
 
 -- Vrai si le modèle 3D de l'arme est importé (sinon les icônes retombent sur un pictogramme).
@@ -84,7 +103,14 @@ function WeaponPreview.has(weaponId: string): boolean
 	return folder ~= nil and WeaponAccess.findModel(folder, weaponId) ~= nil
 end
 
-function WeaponPreview.create(parent: Instance, weaponId: string, category: string): ViewportFrame
+-- `rarity` (catalogue par défaut) et `skin` (celui du joueur par défaut, comme l'arme tenue) sont facultatifs.
+function WeaponPreview.create(
+	parent: Instance,
+	weaponId: string,
+	category: string,
+	rarity: string?,
+	skin: number?
+): ViewportFrame
 	local viewport = Instance.new("ViewportFrame")
 	viewport.BackgroundColor3 = BACKGROUND
 	viewport.BorderSizePixel = 0
@@ -97,7 +123,25 @@ function WeaponPreview.create(parent: Instance, weaponId: string, category: stri
 	local folder = ReplicatedStorage:FindFirstChild("WeaponVisuals")
 	local source = if folder then WeaponAccess.findModel(folder, weaponId) else nil
 	if folder and source then
-		show(viewport, folder, source, category)
+		local player = Players.LocalPlayer
+		local chosen = skin
+			or WeaponSkin.indexOf(player and player:GetAttribute(WeaponSkin.INDEX_ATTRIBUTE))
+		local shown =
+			show(viewport, folder, source, category, rarity or catalogRarity[weaponId], chosen)
+		-- Un autre skin choisi pendant que l'aperçu est ouvert le repeint (coupé avec l'aperçu).
+		if shown and player and skin == nil then
+			local watcher = player
+				:GetAttributeChangedSignal(WeaponSkin.INDEX_ATTRIBUTE)
+				:Connect(function()
+					WeaponSkin.repaint(
+						shown,
+						WeaponSkin.indexOf(player:GetAttribute(WeaponSkin.INDEX_ATTRIBUTE))
+					)
+				end)
+			viewport.Destroying:Once(function()
+				watcher:Disconnect()
+			end)
+		end
 	else
 		local label = Theme.label(viewport, Strings.get("arsenal_no_model"), 15, Theme.colors.cream)
 		label.TextXAlignment = Enum.TextXAlignment.Center

@@ -20,12 +20,14 @@ local Bestiary = require(Shared.data.Bestiary)
 local ContinentData = require(Shared.data.ContinentData)
 local MusicData = require(Shared.data.MusicData)
 local SfxData = require(Shared.data.SfxData)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local CaveAmbience = require(Shared.logic.CaveAmbience)
 local CavePlan = require(Shared.logic.CavePlan)
 local DayNight = require(Shared.logic.DayNight)
 local MusicDirector = require(Shared.logic.MusicDirector)
 local Spawning = require(Shared.logic.Spawning)
 local CombatController = require(script.Parent.combat.CombatController)
+local WorldMode = require(script.Parent.Parent.ui.WorldMode)
 
 local MusicController = {}
 
@@ -51,6 +53,8 @@ local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
 
 local enabled = true
 local started = false
+-- Tant que c'est vrai, la boucle de décision tourne ; stop() la termine.
+local running = false
 local memory = MusicDirector.initial(os.clock())
 local currentKey: string? = nil
 local currentSound: Sound? = nil
@@ -76,18 +80,32 @@ local function flatDistance(a: Vector3, x: number, z: number): number
 end
 
 -- Ville ou hameau : même rayon que SfxController, pour que l'ambiance et la musique changent ensemble.
-local function inTown(position: Vector3): boolean
-	for _, city in ContinentData.cities do
+-- Les villes viennent de WorldPlaces : le monde local de la place n'a que ses trois villes. Les hameaux
+-- de SfxData sont les lieux de départ en coordonnées du continent ; dans le monde local, ces mêmes lieux
+-- sont déjà des villes de WorldPlaces, donc seul le continent les consulte.
+local function inTown(position: Vector3, continent: boolean): boolean
+	for _, city in WorldPlaces.cities(continent) do
 		if flatDistance(position, city.x, city.z) <= city.radius + 20 then
 			return true
 		end
 	end
-	for _, hamlet in SfxData.hamlets do
-		if flatDistance(position, hamlet.x, hamlet.z) <= hamlet.radius then
-			return true
+	if continent then
+		for _, hamlet in SfxData.hamlets do
+			if flatDistance(position, hamlet.x, hamlet.z) <= hamlet.radius then
+				return true
+			end
 		end
 	end
 	return false
+end
+
+-- Région du continent sous le joueur. Le monde local est le coin de départ du continent, décalé de
+-- `ContinentData.start` (voir NpcService) : on y retrouve la région par ce décalage, faute de quoi la
+-- recherche tombe sur la région la plus proche de l'origine du continent, qui n'a rien à voir avec la place.
+local function regionAt(position: Vector3, continent: boolean): string?
+	local x, z = MusicDirector.regionPoint(continent, position.X, position.Z, ContinentData.start)
+	local zone = spawning.zoneAt(x, z)
+	return if zone then zone.region else nil
 end
 
 -- Monstres du Greybox proches : présence d'un hostile (non passif) et d'un boss.
@@ -146,8 +164,8 @@ local function gatherContext(now: number): MusicDirector.Context?
 		return nil
 	end
 	local position = root.Position
+	local continent = WorldMode.isContinent()
 	local hostile, boss = nearbyMonsters(position)
-	local zone = spawning.zoneAt(position.X, position.Z)
 	local cave = CaveAmbience.isInside({ x = position.X, y = position.Y, z = position.Z }, CavePlan)
 	return {
 		now = now,
@@ -156,9 +174,9 @@ local function gatherContext(now: number): MusicDirector.Context?
 		boss = boss,
 		combat = hostile or now - lastCombatSignal < COMBAT_SIGNAL_WINDOW,
 		inCave = cave,
-		inTown = inTown(position),
+		inTown = inTown(position, continent),
 		night = DayNight.isNight(DayNight.clockTime(serverNow())),
-		region = if zone then zone.region else nil,
+		region = regionAt(position, continent),
 	}
 end
 
@@ -281,14 +299,22 @@ function MusicController.announceVictory()
 	victoryUntil = os.clock() + MusicData.timing.victorySeconds
 end
 
+-- Arrête la boucle de décision et coupe la piste en cours en fondu (définitif). L'écouteur de combat, que
+-- CombatController ne sait pas retirer, devient inerte.
+function MusicController.stop()
+	running = false
+	stopAll()
+end
+
 function MusicController.start()
 	if started then
 		return
 	end
 	started = true
+	running = true
 	local ok, err = pcall(function()
 		CombatController.onChange(function(name: string)
-			if COMBAT_EVENTS[name] then
+			if running and COMBAT_EVENTS[name] then
 				lastCombatSignal = os.clock()
 			end
 		end)
@@ -297,7 +323,7 @@ function MusicController.start()
 		warn(`[MusicController] Signal de combat indisponible : {err}`)
 	end
 	task.spawn(function()
-		while true do
+		while running do
 			task.wait(TICK)
 			if enabled then
 				local stepOk, stepErr = pcall(function(): any

@@ -16,6 +16,7 @@ local ShopData = {
 				{ kind = "material", pool = "basic", count = 2 },
 			},
 			rotating = {
+				{ kind = "material", pool = "comptoir", count = 1 },
 				{ kind = "consumable", pool = "any", count = 1 },
 				{ kind = "material", pool = "any", count = 1 },
 				{ kind = "armor", material = "tissu", count = 1 },
@@ -28,6 +29,7 @@ local ShopData = {
 				{ kind = "material", pool = "herbe", count = 1 },
 			},
 			rotating = {
+				{ kind = "material", pool = "comptoir", count = 1 },
 				{ kind = "consumable", pool = "any", count = 2 },
 				{ kind = "material", pool = "essence", count = 1 },
 			},
@@ -36,6 +38,7 @@ local ShopData = {
 			label = "Cantine",
 			fixed = { { kind = "consumable", pool = "food", count = 3 } },
 			rotating = {
+				{ kind = "material", pool = "comptoir", count = 1 },
 				{ kind = "consumable", pool = "food", count = 2 },
 				{ kind = "material", pool = "cereale", count = 1 },
 			},
@@ -84,6 +87,7 @@ local ShopData = {
 				{ kind = "armor", count = 1 },
 			},
 			rotating = {
+				{ kind = "material", pool = "comptoir", count = 1 },
 				{ kind = "armor", tier = "rare", count = 1 },
 				{ kind = "consumable", pool = "any", count = 1 },
 				{ kind = "material", pool = "any", count = 1 },

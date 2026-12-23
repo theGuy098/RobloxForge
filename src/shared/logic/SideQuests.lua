@@ -21,7 +21,7 @@ export type SideQuests = {
 	isComplete: (state: State, questId: string, materials: { [string]: number }) -> boolean,
 	accept: (state: State, questId: string, npcId: string, level: number) -> (boolean, string?),
 	abandon: (state: State, questId: string) -> (boolean, string?),
-	recordKill: (state: State, monsterLevel: number) -> { any },
+	recordKill: (state: State, monsterLevel: number, species: string?) -> { any },
 	turnIn: (
 		state: State,
 		questId: string,
@@ -108,6 +108,10 @@ function SideQuests.new(data: any): SideQuests
 		if state.active[questId] ~= nil then
 			return false, "already_active"
 		end
+		-- Suite d'une histoire : la quête précédente doit être rendue.
+		if quest.after ~= nil and not state.done[quest.after] then
+			return false, "requires_previous"
+		end
 		if level < quest.level then
 			return false, "level_too_low"
 		end
@@ -130,9 +134,19 @@ function SideQuests.new(data: any): SideQuests
 		return true, nil
 	end
 
-	-- Compte un monstre tué pour toutes les quêtes de chasse concernées.
+	-- Vrai si ce monstre compte pour cette quête de chasse. Une chasse nommée (`hunt`, avis de recherche) ne
+	-- compte que l'espèce visée, quel que soit son niveau ; sinon seul le niveau minimal compte.
+	local function counts(quest: any, monsterLevel: number, species: string?): boolean
+		if quest.hunt ~= nil then
+			return species == quest.hunt
+		end
+		return monsterLevel >= quest.monsterLevel
+	end
+
+	-- Compte un monstre tué pour toutes les quêtes de chasse concernées. `species` : identifiant de l'espèce du
+	-- monstre (attribut Species du camp), nil quand l'appelant ne la connaît pas.
 	-- Renvoie les quêtes qui ont avancé.
-	local function recordKill(state: State, monsterLevel: number): { any }
+	local function recordKill(state: State, monsterLevel: number, species: string?): { any }
 		local advanced = {}
 		for questId, done in state.active do
 			-- Une quête retirée des données peut rester dans une ancienne sauvegarde.
@@ -140,7 +154,7 @@ function SideQuests.new(data: any): SideQuests
 			if
 				quest ~= nil
 				and quest.kind == "kill"
-				and monsterLevel >= quest.monsterLevel
+				and counts(quest, monsterLevel, species)
 				and done < quest.count
 			then
 				state.active[questId] = done + 1
@@ -201,6 +215,10 @@ function SideQuests.new(data: any): SideQuests
 					status = "active"
 				end
 			elseif quest.giver == npcId then
+				-- Une suite d'histoire n'est montrée qu'une fois la quête d'avant rendue : pas de ligne grisée.
+				if quest.after ~= nil and not state.done[quest.after] then
+					continue
+				end
 				status = if level >= quest.level then "available" else "locked"
 			end
 			if status ~= nil then

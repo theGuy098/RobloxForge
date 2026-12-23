@@ -8,6 +8,7 @@
 -- chaque client calcule le mouvement ; le serveur ne fait que savoir où est le PNJ.
 
 local CollectionService = game:GetService("CollectionService")
+local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -16,21 +17,27 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local BuildingKit = require(Shared.data.BuildingKit)
 local ContinentData = require(Shared.data.ContinentData)
 local NpcData = require(Shared.data.NpcData)
+local ServerConfig = require(Shared.data.ServerConfig)
 local NpcMarcheData = require(Shared.data.NpcMarcheData)
 local NpcModules = require(Shared.data.NpcModules)
 local SideQuestData = require(Shared.data.SideQuestData)
 local Strings = require(Shared.data.Strings)
 local Buildings = require(Shared.logic.Buildings)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
+local LocalZones = require(Shared.logic.LocalZones)
 local CityPlan = require(Shared.logic.CityPlan)
 local Dialogue = require(Shared.logic.Dialogue)
+local GameClock = require(Shared.logic.GameClock)
 local Marche = require(Shared.logic.npc.Marche)
 local NpcComposer = require(Shared.logic.NpcComposer)
 local NpcGrid = require(Shared.logic.NpcGrid)
 local NpcLook = require(Shared.logic.NpcLook)
+local NpcPresence = require(Shared.logic.NpcPresence)
 local NpcRoster = require(Shared.logic.NpcRoster)
 local SideQuests = require(Shared.logic.SideQuests)
 local Travel = require(Shared.logic.Travel)
 local AuditLog = require(script.Parent.AuditLog)
+local ClassService = require(script.Parent.ClassService)
 local CraftingService = require(script.Parent.CraftingService)
 local ForgeService = require(script.Parent.ForgeService)
 local NpcAssembler = require(script.Parent.NpcAssembler)
@@ -38,17 +45,49 @@ local NpcOutfit = require(script.Parent.NpcOutfit)
 local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local SafeTeleport = require(script.Parent.SafeTeleport)
 local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local sideQuests = SideQuests.new(SideQuestData)
-local travel = Travel.new(ContinentData.cities, NpcData.travel)
+-- Villes du monde chargé : le continent au départ, remplacé par celles du monde local si c'est lui qui est chargé
+-- (chooseTravel, appelé par spawnWorld une fois Workspace.World connu).
+local travel: Travel.Travel = Travel.new(WorldPlaces.cities(true), NpcData.travel)
+
+-- Identifiant d'un lieu de voyage : « brechemoulin_depart » (lieu de départ des PNJ locaux) et « brechemoulin »
+-- (la ville du voyage) désignent la même ville.
+local DEPART_SUFFIX = "_depart"
+local function travelPlaceId(placeId: string): string
+	if string.sub(placeId, -#DEPART_SUFFIX) == DEPART_SUFFIX then
+		return string.sub(placeId, 1, #placeId - #DEPART_SUFFIX)
+	end
+	return placeId
+end
 
 local PROMPT_RANGE = NpcData.promptDistance + NpcData.rangeTolerance
+-- Attente de Workspace.World au démarrage (s). init.server.lua crée World de façon synchrone avec son attribut
+-- `Continent` (BootstrapService.ensureWorld pose l'attribut avant de le parenter) ; un World déjà dans le lieu a
+-- l'attribut ou non dès le chargement : à l'instant où World existe, le mode est donc définitif.
+local WORLD_WAIT_SECONDS = 60
 
 local NpcService = {}
 
-local places = NpcData.places
+-- Centre des lieux du monde chargé. Le continent utilise les coordonnées de NpcData ; le monde local de la
+-- place (3072 studs) ne contient que les lieux de départ, décalés de ContinentData.start.z (voir
+-- activateLocalWorld).
+local places: { [string]: { x: number, y: number, z: number } } = NpcData.places
+local localWorld = false
+local spawnStarted = false
+-- Hauteur du rayon de recherche du sol au-dessus de la hauteur du lieu (studs) : sous les auvents des étals et des
+-- forges (au moins 5 studs au-dessus du sol), au-dessus des petites bosses du terrain (moins de 2 studs).
+local GROUND_RAY_ABOVE = 2
+-- Profondeur de la recherche du sol (studs) : couvre une berge et un ponton.
+local GROUND_RAY_DEPTH = 40
+-- Éléments de Workspace.World qui ne sont pas des sols praticables (le rayon les ignore).
+local NOT_GROUND = { Vegetation = true, Ressources = true, Camps = true }
+local groundParams = RaycastParams.new()
+groundParams.FilterType = Enum.RaycastFilterType.Include
+groundParams.IgnoreWater = true
 
 -- PNJ actuellement instanciés.
 local bodies: { [string]: Model? } = {}
@@ -78,8 +117,12 @@ local function sampleOf(walk: Walk): Marche.Sample
 end
 
 -- Position actuelle d'un PNJ (hauteur du buste) : son poste, ou le point de sa ronde.
-local function positionOf(npc: NpcData.Npc): Vector3
+-- Nil si le lieu n'existe pas dans le monde chargé.
+local function positionOf(npc: NpcData.Npc): Vector3?
 	local place = places[npc.place]
+	if place == nil then
+		return nil
+	end
 	local walk = walks[npc.id]
 	if walk then
 		local at = sampleOf(walk)
@@ -120,6 +163,21 @@ local function roundsOf(placeId: string): { [string]: { Marche.Waypoint } }
 			end
 			local free = NpcRoster.walkArea(roundDeps :: any, city, index, NpcMarcheData.obstacles)
 			rounds = Marche.planRounds(people, free, NpcMarcheData.rounds)
+		end
+	end
+	-- Lieux de départ : pas de rues connues, mais de petites rondes écrites à la main autour du poste.
+	for _, npc in NpcData.npcs do
+		local steps = NpcMarcheData.startRounds[npc.id]
+		-- Trajets relevés dans le monde local seulement : sur le continent, les rues sont celles de la ville.
+		if localWorld and npc.place == placeId and steps ~= nil then
+			local points: { Marche.Waypoint } = {}
+			for _, step in steps do
+				table.insert(
+					points,
+					{ x = npc.x + step.dx, z = npc.z + step.dz, pause = step.pause }
+				)
+			end
+			rounds[npc.id] = points
 		end
 	end
 	cityRounds[placeId] = rounds
@@ -247,7 +305,8 @@ end
 
 local function isNear(player: Player, npc: NpcData.Npc): boolean
 	local root = livingRoot(player)
-	return root ~= nil and (root.Position - positionOf(npc)).Magnitude <= PROMPT_RANGE
+	local position = positionOf(npc)
+	return root ~= nil and position ~= nil and (root.Position - position).Magnitude <= PROMPT_RANGE
 end
 
 local function notice(player: Player, text: string)
@@ -264,7 +323,15 @@ local function ensure(data: DataService.PlayerData): ({ [string]: boolean }, Sid
 end
 
 local function objective(quest: any, progress: number): string
-	if quest.kind == "kill" then
+	if quest.kind == "kill" and quest.hunt ~= nil then
+		-- Avis de recherche : la créature nommée, pas un niveau.
+		return Strings.get(
+			"quest_objective_hunt",
+			Strings.get("monster_" .. quest.hunt),
+			progress,
+			quest.count
+		)
+	elseif quest.kind == "kill" then
 		return Strings.get("quest_objective_kill", progress, quest.count, quest.monsterLevel)
 	elseif quest.kind == "harvest" then
 		return Strings.get(
@@ -278,11 +345,36 @@ local function objective(quest: any, progress: number): string
 	return Strings.get("quest_objective_message", target.name, placeName(target.place))
 end
 
+-- Zone de chasse du donneur d'une quête (monde local seulement), pour les succès « quêtes par zone ».
+local function zoneOfQuest(quest: any): string?
+	if not localWorld then
+		return nil
+	end
+	local giver = NpcData.byId[quest.giver]
+	local position = if giver ~= nil then positionOf(giver) else nil
+	if position == nil then
+		return nil
+	end
+	return "zone_" .. LocalZones.regionAt(position.X, position.Z)
+end
+
+-- Clé de texte d'une quête (quest_<id>_title / _text / _thanks) si elle existe dans Strings, sinon nil :
+-- le client traduit avec la clé et garde le texte brut en repli.
+local function questKey(questId: string, part: string): string?
+	local key = "quest_" .. questId .. "_" .. part
+	return if Strings.has(key) then key else nil
+end
+
 -- Tout ce que le panneau de dialogue doit afficher.
+-- Récit de la quête principale en cours, dit par son donneur (branché par QuestService) : nil si ce PNJ n'a rien à
+-- raconter à ce joueur.
+local storyProvider: ((Player, string) -> any?)? = nil
+
 local function view(
 	data: DataService.PlayerData,
 	npc: NpcData.Npc,
-	nodeId: string
+	nodeId: string,
+	player: Player?
 ): { [string]: any }?
 	local node = Dialogue.node(npc.dialogue, nodeId)
 	if node == nil then
@@ -297,6 +389,9 @@ local function view(
 			id = quest.id,
 			title = quest.title,
 			text = quest.text,
+			titleKey = questKey(quest.id, "title"),
+			textKey = questKey(quest.id, "text"),
+			thanksKey = questKey(quest.id, "thanks"),
 			status = entry.status,
 			objective = objective(quest, entry.progress),
 			level = quest.level,
@@ -307,7 +402,7 @@ local function view(
 	local destinations = nil
 	if npc.role == "passeur" then
 		destinations = {}
-		for _, destination in travel.destinations(discovered, npc.place) do
+		for _, destination in travel.destinations(discovered, travelPlaceId(npc.place)) do
 			table.insert(destinations, {
 				id = destination.id,
 				name = placeName(destination.id),
@@ -316,7 +411,7 @@ local function view(
 			})
 		end
 	end
-	local position = positionOf(npc)
+	local position = positionOf(npc) or Vector3.zero
 	return {
 		npcId = npc.id,
 		name = npc.name,
@@ -324,8 +419,12 @@ local function view(
 		job = npc.title or Strings.get("npc_role_" .. npc.role),
 		place = placeName(npc.place),
 		text = text,
+		textKey = node.textKey,
 		choices = node.choices,
 		quests = quests,
+		story = if storyProvider ~= nil and player ~= nil
+			then storyProvider(player, npc.id)
+			else nil,
 		destinations = destinations,
 		shop = npc.role == "marchand",
 		forge = npc.forge == true,
@@ -353,7 +452,7 @@ local function onTalk(player: Player, npcId: string, nodeId: string): any
 	local previous = listeners[npc.id]
 	local opening = previous == nil or previous.player ~= player
 	attend(player, npc)
-	local result = view(data, npc, nodeId)
+	local result = view(data, npc, nodeId, player)
 	if result == nil then
 		return { ok = false, reason = "unknown_node" }
 	end
@@ -375,6 +474,7 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 	attend(player, npc)
 	local _, state = ensure(data)
 	local ok, reason, message = false, nil :: string?, nil :: string?
+	local thanksKey: string? = nil
 	if action == "accept" then
 		ok, reason = sideQuests.accept(state, questId, npcId, data.level)
 		if ok then
@@ -391,7 +491,14 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 		if ok and reward ~= nil then
 			ProgressionService.grant(player, reward.xp, reward.ecus)
 			DestinyService.action(player, "quest")
+			pcall(
+				GameEvents.emit,
+				player,
+				"questCompleted",
+				{ kind = "side", zone = zoneOfQuest(SideQuestData.byId[questId]) }
+			)
 			refreshInventory(player)
+			thanksKey = questKey(questId, "thanks")
 			message = SideQuestData.byId[questId].thanks
 				.. " "
 				.. Strings.get("quest_reward", reward.xp, reward.ecus)
@@ -401,47 +508,31 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 		"side_quest",
 		{ userId = player.UserId, quest = questId, action = action, ok = ok, reason = reason }
 	)
-	return { ok = ok, reason = reason, message = message, view = view(data, npc, Dialogue.start) }
+	return {
+		ok = ok,
+		reason = reason,
+		message = message,
+		thanksKey = thanksKey,
+		view = view(data, npc, Dialogue.start, player),
+	}
 end
 
--- Déplace le personnage et le garde figé tant que le terrain d'arrivée n'est pas généré.
--- Renvoie faux (sans rien changer) si le déplacement initial échoue : le joueur n'est alors
--- pas débité.
-local function teleport(player: Player, root: BasePart, place: any): boolean
-	local character = root.Parent :: Model
-	local target = Vector3.new(place.x, place.y + 6, place.z)
-	local moved = pcall(function()
-		root.Anchored = true
-		character:PivotTo(CFrame.new(target))
-	end)
+-- Déplace le personnage vers (x, z) par le garde-fou commun (SafeTeleport) : le sol doit être vérifié (hors eau,
+-- hors mur, 5 studs libres). Renvoie faux, sans rien déplacer, si aucun sol sûr n'existe : le joueur n'est alors
+-- pas débité. Sur le continent, le personnage reste figé tant que le terrain d'arrivée n'est pas généré.
+local function teleport(player: Player, place: any): boolean
+	travelling[player] = true
+	local moved = SafeTeleport.move(player, place.x, place.z, {
+		continent = not localWorld,
+		hintY = place.y,
+		onDone = function()
+			travelling[player] = nil
+		end,
+	})
 	if not moved then
-		pcall(function()
-			root.Anchored = false
-		end)
+		travelling[player] = nil
 		return false
 	end
-	travelling[player] = true
-	task.spawn(function()
-		pcall(function()
-			player:RequestStreamAroundAsync(target, 8)
-		end)
-		local params = RaycastParams.new()
-		params.FilterType = Enum.RaycastFilterType.Include
-		params.FilterDescendantsInstances = { Workspace.Terrain }
-		for _ = 1, 150 do
-			if
-				Workspace:Raycast(target + Vector3.new(0, 30, 0), Vector3.new(0, -80, 0), params)
-			then
-				break
-			end
-			task.wait(0.1)
-		end
-		if root.Parent ~= nil then
-			character:PivotTo(CFrame.new(target))
-			root.Anchored = false
-		end
-		travelling[player] = nil
-	end)
 	return true
 end
 
@@ -462,7 +553,11 @@ local function onTravel(player: Player, npcId: string, placeId: string): any
 	attend(player, npc)
 	local discovered = ensure(data)
 	-- La destination doit exister dans les deux tables avant tout débit.
-	local destination = if type(placeId) == "string" then places[placeId] else nil
+	-- Monde local : les villes du voyage sont celles de WorldPlaces (même source que la carte), pas les ancres des PNJ.
+	local destination = nil
+	if type(placeId) == "string" then
+		destination = if localWorld then WorldPlaces.byId(false, placeId) else places[placeId]
+	end
 	if destination == nil then
 		AuditLog.record("travel", {
 			userId = player.UserId,
@@ -484,9 +579,9 @@ local function onTravel(player: Player, npcId: string, placeId: string): any
 	if guided then
 		ok, reason, price = true, nil, 0
 	else
-		ok, reason, price = travel.pay(traveller, npc.place, placeId)
+		ok, reason, price = travel.pay(traveller, travelPlaceId(npc.place), placeId)
 	end
-	if ok and not teleport(player, root, destination) then
+	if ok and not teleport(player, destination) then
 		ok, reason = false, "travel_failed"
 	end
 	AuditLog.record(
@@ -501,13 +596,13 @@ local function onTravel(player: Player, npcId: string, placeId: string): any
 	return { ok = true, message = Strings.get("travel_arrived", placeName(placeId), price) }
 end
 
-local function onKill(player: Player, monsterLevel: number)
+local function onKill(player: Player, monsterLevel: number, species: string?)
 	local data = DataService.get(player)
 	if data == nil then
 		return
 	end
 	local _, state = ensure(data)
-	for _, quest in sideQuests.recordKill(state, monsterLevel) do
+	for _, quest in sideQuests.recordKill(state, monsterLevel, species) do
 		if sideQuests.isComplete(state, quest.id, data.materials) then
 			notice(player, Strings.get("quest_ready_notice", quest.title))
 		end
@@ -587,6 +682,9 @@ local MARKERS: { [string]: { sign: string, color: Color3 } } = {
 	commerce = { sign = "$", color = Color3.fromRGB(110, 200, 130) },
 	voyage = { sign = "\u{00BB}", color = Color3.fromRGB(100, 165, 245) },
 	discussion = { sign = "\u{2026}", color = Color3.fromRGB(200, 195, 185) },
+	forge = { sign = "F", color = Color3.fromRGB(236, 130, 60) },
+	atelier = { sign = "A", color = Color3.fromRGB(90, 190, 190) },
+	marche = { sign = "M", color = Color3.fromRGB(240, 205, 90) },
 }
 
 local hasQuest: { [string]: boolean } = {}
@@ -595,7 +693,11 @@ for _, quest in SideQuestData.quests do
 end
 
 local function markerOf(npc: NpcData.Npc): string
-	if npc.role == "marchand" then
+	if npc.forge == true then
+		return "forge"
+	elseif npc.service ~= nil then
+		return npc.service
+	elseif npc.role == "marchand" then
 		return "commerce"
 	elseif npc.role == "passeur" then
 		return "voyage"
@@ -605,16 +707,36 @@ local function markerOf(npc: NpcData.Npc): string
 	return if hasQuest[npc.id] then "secondaire" else "discussion"
 end
 
+-- Étiquettes : tailles en pixels d'écran (BillboardGui à taille fixe), pensées pour un téléphone tenu en paysage.
+local NAME_SIZE = UDim2.fromOffset(250, 46)
+local NAME_TEXT_SIZE = 17
+local TITLE_TEXT_SIZE = 13
+local NAME_HEIGHT = 3.6 -- studs au-dessus de la racine
+local NAME_RANGE = 40 -- studs
+local MARKER_SIZE = 30 -- pixels
+local MARKER_TEXT_SIZE = 22
+local MARKER_HEIGHT = 5.6
+local MARKER_RANGE = 70
+-- Repère de quête (« ! ») : plus grand et visible de plus loin, pour qu'un joueur sur téléphone le repère de la rue.
+local QUEST_MARKER_SIZE = 40 -- pixels
+local QUEST_MARKER_TEXT_SIZE = 30
+local QUEST_MARKER_RANGE = 110 -- studs
+local QUEST_MARKER_HEIGHT = 6
+-- Fond sombre derrière le texte : lisible sur le sable comme sur la neige.
+local TAG_BACKDROP = Color3.fromRGB(24, 22, 20)
+local TAG_BACKDROP_TRANSPARENCY = 0.5
+
 local function billboard(root: BasePart, size: UDim2, height: number, range: number): TextLabel
 	local gui = Instance.new("BillboardGui")
 	gui.Size = size
 	gui.StudsOffset = Vector3.new(0, height, 0)
 	gui.MaxDistance = range
+	gui.LightInfluence = 0
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
 	label.TextColor3 = Color3.fromRGB(245, 236, 214)
-	label.TextStrokeTransparency = 0.35
+	label.TextStrokeTransparency = 0.25
 	label.Font = Enum.Font.Merriweather
 	label.Parent = gui
 	gui.Parent = root
@@ -622,20 +744,87 @@ local function billboard(root: BasePart, size: UDim2, height: number, range: num
 end
 
 local function addTags(root: BasePart, npc: NpcData.Npc)
-	local name = billboard(root, UDim2.fromOffset(220, 34), 3.4, 32)
-	name.TextSize = 13
-	name.Text = npc.name .. "\n" .. (npc.title or Strings.get("npc_role_" .. npc.role))
-	local style = MARKERS[markerOf(npc)]
-	local marker = billboard(root, UDim2.fromOffset(20, 20), 5, 70)
+	local name = billboard(root, NAME_SIZE, NAME_HEIGHT, NAME_RANGE)
+	name.RichText = true
+	name.TextSize = NAME_TEXT_SIZE
+	name.Text = string.format(
+		'<b>%s</b>\n<font size="%d" color="rgb(214,200,170)">%s</font>',
+		npc.name,
+		TITLE_TEXT_SIZE,
+		npc.title or Strings.get("npc_role_" .. npc.role)
+	)
+	name.BackgroundColor3 = TAG_BACKDROP
+	name.BackgroundTransparency = TAG_BACKDROP_TRANSPARENCY
+	local pill = Instance.new("UICorner")
+	pill.CornerRadius = UDim.new(0, 8)
+	pill.Parent = name
+	local kind = markerOf(npc)
+	local style = MARKERS[kind]
+	local isQuest = kind == "quete" or kind == "secondaire"
+	local markerSize = if isQuest then QUEST_MARKER_SIZE else MARKER_SIZE
+	local marker = billboard(
+		root,
+		UDim2.fromOffset(markerSize, markerSize),
+		if isQuest then QUEST_MARKER_HEIGHT else MARKER_HEIGHT,
+		if isQuest then QUEST_MARKER_RANGE else MARKER_RANGE
+	)
 	marker.Text = style.sign
 	marker.TextColor3 = style.color
 	marker.Font = Enum.Font.GothamBold
-	marker.TextSize = 16
-	marker.BackgroundColor3 = Color3.fromRGB(24, 22, 20)
-	marker.BackgroundTransparency = 0.45
+	marker.TextSize = if isQuest then QUEST_MARKER_TEXT_SIZE else MARKER_TEXT_SIZE
+	marker.BackgroundColor3 = TAG_BACKDROP
+	marker.BackgroundTransparency = TAG_BACKDROP_TRANSPARENCY
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(1, 0)
 	corner.Parent = marker
+end
+
+-- Invites des services ouverts côté client : le Hud (forge, atelier) et MarketPage (marché) écoutent ces noms.
+local SERVICE_PROMPTS: { [string]: { name: string, action: string } } = {
+	atelier = { name = "AtelierOuvrir", action = "npc_open_workshop" },
+	marche = { name = "MarcheOuvrir", action = "npc_open_market" },
+	forge = { name = "ForgeOuvrir", action = "npc_open_forge" },
+}
+-- Touche de la seconde invite d'un PNJ (la première, « Parler », garde E) et décalage pour ne pas la recouvrir.
+local SERVICE_KEY = Enum.KeyCode:FromName(NpcData.servicePrompt.key) :: Enum.KeyCode
+local SERVICE_GAMEPAD_KEY = Enum.KeyCode:FromName(NpcData.servicePrompt.gamepad) :: Enum.KeyCode
+local SERVICE_UI_OFFSET = Vector2.new(0, 64)
+
+local function makeServicePrompt(
+	parent: Instance,
+	service: string,
+	objectText: string,
+	distance: number
+)
+	local spec = SERVICE_PROMPTS[service]
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = spec.name
+	prompt.ObjectText = objectText
+	prompt.ActionText = Strings.get(spec.action)
+	prompt.MaxActivationDistance = distance
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = parent
+	return prompt
+end
+
+-- Seconde invite d'un PNJ de service : le panneau s'ouvre côté client, le serveur revérifie la portée à chaque
+-- action de jeu (CraftingService, ForgeService).
+local function addServicePrompt(root: BasePart, npc: NpcData.Npc)
+	local prompt = makeServicePrompt(root, npc.service :: string, npc.name, NpcData.promptDistance)
+	prompt.KeyboardKeyCode = SERVICE_KEY
+	prompt.GamepadKeyCode = SERVICE_GAMEPAD_KEY
+	prompt.UIOffset = SERVICE_UI_OFFSET
+end
+
+-- Hauteur du sol sous (x, z), cherchée depuis `hint` : terrain et bâtiments du monde local, jamais les PNJ ni la
+-- végétation. Nil sans résultat (le terrain n'est pas encore là) : l'appelant garde la hauteur du lieu.
+local function groundAt(x: number, z: number, hint: number): number?
+	local hit = Workspace:Raycast(
+		Vector3.new(x, hint + GROUND_RAY_ABOVE, z),
+		Vector3.new(0, -GROUND_RAY_DEPTH, 0),
+		groundParams
+	)
+	return if hit then hit.Position.Y else nil
 end
 
 local function spawnNpc(npc: NpcData.Npc, folder: Folder)
@@ -650,6 +839,15 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 	end
 	local model = (template :: Model):Clone()
 	model.Name = npc.id
+	-- Métier : choisit le geste de repos côté client (Gestures).
+	model:SetAttribute("Trade", NpcLook.tradeOf(npc :: any))
+	-- Les habitants du monde local réagissent au joueur (salut, pas de côté, regard vers un combat) : côté client.
+	if npc.scene ~= nil then
+		model:SetAttribute("Reacts", true)
+		-- Scène et rang du PNJ : le client en tire les couples qui conversent (NpcBubbles).
+		model:SetAttribute("SceneKey", NpcPresence.key(npc.place, npc.id, npc.scene))
+		model:SetAttribute("SceneSlot", npc.slot)
+	end
 	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart
 	-- Maillages importés si tous présents ; sinon nil et le corps n'est pas touché.
 	local sole = if composition then NpcAssembler.assemble(model, composition) else nil
@@ -658,7 +856,10 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 	local place = places[npc.place]
 	local box, size = model:GetBoundingBox()
 	local lift = model:GetPivot().Position.Y - (sole or box.Position.Y - size.Y / 2)
-	local ground = place.y + ContinentData.groundOffset + 0.3
+	local fallback = place.y + ContinentData.groundOffset + 0.3
+	-- Monde local : le sol réel (terrain lisse ou ponton), pas la hauteur moyenne du lieu.
+	local measured = if localWorld then groundAt(place.x + npc.x, place.z + npc.z, place.y) else nil
+	local ground = if measured then measured + 0.3 else fallback
 	local feet = Vector3.new(place.x + npc.x, ground + lift, place.z + npc.z)
 	local yaw = Marche.yawToward(npc.faceX - npc.x, npc.faceZ - npc.z)
 	model:SetAttribute("HomeYaw", yaw)
@@ -684,19 +885,33 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 	addTags(root, npc)
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ObjectText = npc.name
-	prompt.ActionText = Strings.get("npc_prompt")
+	prompt.ActionText = Strings.get(if npc.classShop then "shop_prompt_action" else "npc_prompt")
+	if npc.classShop then
+		-- Boutique des classes : comme l'ancien PNJ en blocs, l'attribut et l'étiquette de ClassService sur la racine
+		-- (Hud ouvre la page des classes pour toute invite dont le parent porte ClassShop ; ClassService mesure la
+		-- distance à ce point). Cette invite unique remplace « Parler ».
+		root:SetAttribute(ClassService.shopTag, true)
+		CollectionService:AddTag(root, ClassService.shopTag)
+	end
 	prompt.MaxActivationDistance = NpcData.promptDistance
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = root
 	prompt.Triggered:Connect(function(player: Player)
+		-- Boutique des classes : le Hud ouvre la page des classes, pas de dialogue.
+		if npc.classShop then
+			return
+		end
 		local data = DataService.get(player)
 		if data ~= nil and isNear(player, npc) then
 			attend(player, npc)
-			RemoteService.push(player, "NpcOpen", view(data, npc, Dialogue.start))
+			RemoteService.push(player, "NpcOpen", view(data, npc, Dialogue.start, player))
 		end
 	end)
 	if npc.role == "marchand" then
 		CollectionService:AddTag(root, CraftingService.shopTag)
+	end
+	if npc.service ~= nil then
+		addServicePrompt(root, npc)
 	end
 	bodies[npc.id] = model
 	model.Parent = folder
@@ -706,14 +921,47 @@ local function makeGrid(): NpcGrid.NpcGrid
 	local points: { NpcGrid.Point } = {}
 	for _, npc in NpcData.npcs do
 		local place = places[npc.place]
-		table.insert(points, {
-			id = npc.id,
-			x = place.x + npc.x,
-			z = place.z + npc.z,
-			priority = npc.role == "passeur",
-		})
+		if place ~= nil then
+			table.insert(points, {
+				id = npc.id,
+				x = place.x + npc.x,
+				z = place.z + npc.z,
+				priority = npc.role == "passeur",
+			})
+		end
 	end
 	return NpcGrid.new(points, NpcData.streaming)
+end
+
+-- Présence des habitants du monde local selon l'heure du jeu (GameClock : le serveur ne fait pas avancer
+-- Lighting.ClockTime, seul le client le fait) : `shown` est l'état validé, `seen` l'instant
+-- de la dernière évaluation. Un changement (sortie ou rentrée d'un habitant) n'est validé que hors de la vue du joueur
+-- le plus proche (NpcPresence.swapRadius), pour qu'aucun habitant ne surgisse ni ne s'évapore sous ses yeux ; un
+-- habitant qu'on n'avait pas évalué depuis STALE_SECONDS (hors portée, ou joueur arrivé par téléportation) prend
+-- tout de suite l'état de l'heure.
+local STALE_SECONDS = 3
+local shown: { [string]: boolean } = {}
+local seen: { [string]: number } = {}
+
+local function inStreet(npc: NpcData.Npc, distance: number, now: number): boolean
+	if npc.schedule == nil then
+		return true
+	end
+	local hour = GameClock.hour(
+		ServerConfig.features.dayNightWeather,
+		Workspace:GetServerTimeNow(),
+		Lighting.ClockTime
+	)
+	local out = NpcPresence.isOut(NpcPresence.key(npc.place, npc.id, npc.scene), npc.schedule, hour)
+	local committed = shown[npc.id]
+	local last = seen[npc.id]
+	seen[npc.id] = now
+	local fresh = committed == nil or last == nil or now - last > STALE_SECONDS
+	if fresh or (committed ~= out and NpcPresence.canSwap(distance)) then
+		committed = out
+	end
+	shown[npc.id] = committed
+	return committed
 end
 
 -- Retire les PNJ trop loin et renvoie ceux qui restent à créer, les plus proches d'abord.
@@ -728,10 +976,14 @@ local function refresh(grid: NpcGrid.NpcGrid): { string }
 	end
 	local wanted: { [string]: boolean } = {}
 	local missing: { string } = {}
+	local now = os.clock()
 	for _, item in grid.select(viewers, bodies) do
-		wanted[item.id] = true
-		if bodies[item.id] == nil then
-			table.insert(missing, item.id)
+		local npc = NpcData.byId[item.id]
+		if npc ~= nil and inStreet(npc, item.distance, now) then
+			wanted[item.id] = true
+			if bodies[item.id] == nil then
+				table.insert(missing, item.id)
+			end
 		end
 	end
 	for id, model in bodies do
@@ -752,8 +1004,8 @@ local function tick()
 	local now = Workspace:GetServerTimeNow()
 	for id, listener in listeners do
 		local root = livingRoot(listener.player)
-		local away = root == nil
-			or (root.Position - positionOf(NpcData.byId[id])).Magnitude > talk.release
+		local spot = positionOf(NpcData.byId[id])
+		local away = root == nil or spot == nil or (root.Position - spot).Magnitude > talk.release
 		local held = now - listener.since
 		if (away and held >= talk.minHold) or held >= talk.maxHold then
 			release(id)
@@ -790,6 +1042,7 @@ local function discoverPlaces()
 			for _, id in travel.discover(discovered, root.Position.X, root.Position.Z) do
 				notice(player, Strings.get("place_discovered", placeName(id)))
 				DestinyService.action(player, "discover")
+				pcall(GameEvents.emit, player, "townVisited", { target = id })
 				AuditLog.record("place_discovered", { userId = player.UserId, place = id })
 			end
 		end
@@ -819,10 +1072,94 @@ function NpcService.start()
 			end
 		end
 	end)
+
+	-- Monde local : init.server n'appelle spawnWorld que pour le continent. On attend donc le monde de la place
+	-- (le continent le pose lui-même avec son attribut, spawnWorld ne s'exécute alors qu'une fois).
+	task.spawn(function()
+		local world = Workspace:WaitForChild("World", WORLD_WAIT_SECONDS)
+		if world == nil then
+			return
+		end
+		if not WorldPlaces.isContinent(world) then
+			NpcService.spawnWorld()
+		end
+	end)
 end
 
--- Fait apparaître les PNJ autour des joueurs (uniquement sur le continent).
+-- PNJ posés à la main dans Workspace.World (générateur tools/monde_gen) et remplacés par les PNJ du service :
+-- même poste, mais sans dialogue ni invite. Le bibliothécaire du port (`shop_npc_name`, boutique des classes) est
+-- remplacé par port_de_mareval_bibliothecaire, qui garde sa fonction (voir spawnNpc : classShop).
+local SUPERSEDED_STATIC =
+	{ npc_merchant = true, npc_smith = true, npc_guild_master = true, shop_npc_name = true }
+
+local function removeStaticDuplicates(world: Instance)
+	for _, item in world:GetDescendants() do
+		if
+			item:IsA("Model")
+			and SUPERSEDED_STATIC[item.Name]
+			and item:FindFirstChildOfClass("Humanoid")
+		then
+			item:Destroy()
+		end
+	end
+end
+
+-- Postes de forge et d'atelier du monde local : une invite chacun, car aucun autre service n'en crée.
+local STATION_SERVICES = {
+	{ tag = ForgeService.forgeTag, service = "forge" },
+	{ tag = CraftingService.stationTag, service = "atelier" },
+}
+local STATION_LABELS = { forge = "forge_title", atelier = "craft_station_name" }
+
+local function addStationPrompts()
+	for _, station in STATION_SERVICES do
+		local spec = SERVICE_PROMPTS[station.service]
+		for _, part in CollectionService:GetTagged(station.tag) do
+			if part:IsA("BasePart") and part:FindFirstChild(spec.name) == nil then
+				makeServicePrompt(
+					part,
+					station.service,
+					Strings.get(STATION_LABELS[station.service]),
+					NpcData.promptDistance
+				)
+			end
+		end
+	end
+end
+
+-- Monde local de la place : les lieux de départ, en coordonnées locales (z du continent moins start.z).
+local function activateLocalWorld(world: Instance)
+	localWorld = true
+	local localPlaces: { [string]: { x: number, y: number, z: number } } = {}
+	for _, place in NpcData.startPlaces do
+		localPlaces[place.id] = { x = place.x, y = place.y, z = place.z - ContinentData.start.z }
+	end
+	places = localPlaces
+	local solid: { Instance } = { Workspace.Terrain }
+	for _, child in world:GetChildren() do
+		if not NOT_GROUND[child.Name] and not child:IsA("SpawnLocation") then
+			table.insert(solid, child)
+		end
+	end
+	groundParams.FilterDescendantsInstances = solid
+	removeStaticDuplicates(world)
+	addStationPrompts()
+end
+
+-- Fait apparaître les PNJ autour des joueurs : sur le continent (appelé par init.server) ou dans le monde local
+-- de la place (appelé par start). Sans effet au second appel.
 function NpcService.spawnWorld()
+	if spawnStarted then
+		return
+	end
+	spawnStarted = true
+	local world = Workspace:FindFirstChild("World")
+	if world ~= nil then
+		travel = Travel.new(WorldPlaces.cities(WorldPlaces.isContinent(world)), NpcData.travel)
+	end
+	if world ~= nil and not WorldPlaces.isContinent(world) then
+		activateLocalWorld(world)
+	end
 	local folder = Instance.new("Folder")
 	folder.Name = "Npcs"
 	folder.Parent = Workspace
@@ -859,6 +1196,11 @@ end
 -- Branche la règle du trajet guidé (appelée par QuestService au démarrage, si `guide` est actif).
 function NpcService.setGuidedRule(rule: ((Player, string, Vector3) -> boolean)?)
 	guidedRule = rule
+end
+
+-- Branche le récit de l'intrigue (appelé par QuestService au démarrage).
+function NpcService.setStoryProvider(provider: ((Player, string) -> any?)?)
+	storyProvider = provider
 end
 
 function NpcService.positionOfId(npcId: string): Vector3?

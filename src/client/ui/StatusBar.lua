@@ -5,12 +5,12 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local State = require(script.Parent.Parent.controllers.State)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
 
 local StatusBar = {}
 
@@ -37,16 +37,19 @@ local function bar(
 	parent: Instance,
 	color: Color3,
 	position: UDim2,
-	size: UDim2
+	size: UDim2,
+	thin: boolean?
 ): (TextLabel, (ratio: number) -> ())
+	local radius = if thin then 2 else 6
 	local back = Theme.frame(parent, Color3.fromRGB(32, 24, 20), size)
 	back.Position = position
 	back.BackgroundTransparency = 0.2
-	Theme.corner(back, 8)
-	Theme.stroke(back, Color3.fromRGB(214, 170, 90), 1.5)
+	Theme.corner(back, radius)
+	Theme.stroke(back, Color3.fromRGB(214, 170, 90), if thin then 1 else 1.5)
 	local fill = Theme.frame(back, color, UDim2.fromScale(0, 1))
-	Theme.corner(fill, 8)
-	local label = text(back, 13, CREAM, Enum.TextXAlignment.Center)
+	Theme.corner(fill, radius)
+	local label = text(back, if thin then 9 else 12, CREAM, Enum.TextXAlignment.Center)
+	label.Visible = thin ~= true
 	label.Size = UDim2.fromScale(1, 1)
 	label.ZIndex = 3
 	return label,
@@ -56,7 +59,7 @@ local function bar(
 end
 
 function StatusBar.start()
-	local touch = UserInputService.TouchEnabled
+	local touch = TouchMode.isTouch()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "StatusBar"
 	gui.ResetOnSpawn = false
@@ -64,11 +67,15 @@ function StatusBar.start()
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local width = if touch then 340 else 460
-	local holder = Theme.frame(gui, SHADOW, UDim2.fromOffset(width, 74))
+	local holder = Theme.frame(gui, SHADOW, UDim2.fromOffset(460, 52))
 	holder.BackgroundTransparency = 1
 	holder.AnchorPoint = Vector2.new(0.5, 1)
 	holder.Position = UDim2.new(0.5, 0, 1, -8)
+	if touch then
+		-- Position et taille lues dans HudLayout (une seule source pour tout le HUD tactile).
+		TouchMode.place(holder, "status")
+		holder.Size = TouchMode.size("status")
+	end
 
 	local level = text(holder, 18, CREAM, Enum.TextXAlignment.Left)
 	level.Size = UDim2.new(0.34, 0, 0, 22)
@@ -79,16 +86,20 @@ function StatusBar.start()
 	ecus.Size = UDim2.new(0.34, 0, 0, 22)
 	ecus.Position = UDim2.fromScale(0.66, 0)
 
-	local xpLabel, setXp =
-		bar(holder, Color3.fromRGB(240, 190, 70), UDim2.fromOffset(0, 24), UDim2.new(1, 0, 0, 14))
-	xpLabel.TextSize = 10
+	local _, setXp = bar(
+		holder,
+		Color3.fromRGB(240, 190, 70),
+		UDim2.fromOffset(0, 24),
+		UDim2.new(1, 0, 0, 4),
+		true
+	)
 	local healthLabel, setHealth =
-		bar(holder, Color3.fromRGB(214, 62, 52), UDim2.fromOffset(0, 42), UDim2.new(0.5, -3, 0, 24))
+		bar(holder, Color3.fromRGB(214, 62, 52), UDim2.fromOffset(0, 33), UDim2.new(0.5, -3, 0, 17))
 	local energyLabel, setEnergy = bar(
 		holder,
 		Color3.fromRGB(70, 160, 232),
-		UDim2.new(0.5, 3, 0, 42),
-		UDim2.new(0.5, -3, 0, 24)
+		UDim2.new(0.5, 3, 0, 33),
+		UDim2.new(0.5, -3, 0, 17)
 	)
 
 	RunService.Heartbeat:Connect(function()
@@ -97,7 +108,6 @@ function StatusBar.start()
 			level.Text = Strings.get("hud_level_short", player.level)
 			ecus.Text = Strings.get("hud_ecus_short", player.ecus)
 			setXp(player.xp / math.max(1, player.xpRequired))
-			xpLabel.Text = Strings.get("hud_xp_short", player.xp, player.xpRequired)
 			local classes = State.classes
 			class.Text = if classes and classes.classId
 				then Strings.get("class_" .. classes.classId)

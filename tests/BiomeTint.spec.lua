@@ -76,6 +76,40 @@ return function()
 			expect(memeCouleur(BiomeTint.jitter(base, 42, 0), base)).to.equal(true)
 		end)
 
+		it(
+			"retient le feuillage : saturation plus basse, teinte conservée, fleurs intactes",
+			function()
+				local function sat(c)
+					local hi, lo = math.max(c[1], c[2], c[3]), math.min(c[1], c[2], c[3])
+					return (hi - lo) / hi
+				end
+				local Teintes = (require :: any)(
+					if game ~= nil
+						then game:GetService("ReplicatedStorage")
+							:WaitForChild("Shared")
+							:WaitForChild("data")
+							:WaitForChild("monde")
+							:WaitForChild("teintes")
+						else "../src/shared/data/monde/teintes"
+				)
+				local brut = Teintes.prairie_vallonnee
+				local doux = BiomeTint.paletteFor("prairie_vallonnee")
+				expect(sat(doux.Foliage_B) < sat(brut.Foliage_B) * 0.85).to.equal(true)
+				-- Le canal vert reste dominant : la teinte ne change pas.
+				expect(
+					doux.Foliage_B[2] > doux.Foliage_B[1] and doux.Foliage_B[2] > doux.Foliage_B[3]
+				).to.equal(true)
+				expect(memeCouleur(doux.Accent, brut.Accent)).to.equal(true)
+				expect(memeCouleur(doux.Trunk, brut.Trunk)).to.equal(true)
+			end
+		)
+
+		it("soften rend la couleur inchangée à saturation et clarté 1", function()
+			expect(memeCouleur(BiomeTint.soften({ 60, 200, 30 }, 1, 1), { 60, 200, 30 })).to.equal(
+				true
+			)
+		end)
+
 		it("blend à t=0 rend la palette du premier biome", function()
 			local premier = BiomeTint.paletteFor("prairie_vallonnee")
 			local melange = BiomeTint.blend("prairie_vallonnee", "terres_corrompues", 0)

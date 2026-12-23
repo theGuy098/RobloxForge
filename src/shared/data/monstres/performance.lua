@@ -3,9 +3,26 @@
 -- Distances en studs depuis la caméra, durées en secondes.
 
 return {
-	distancePleine = 90, -- jusque-là : animation à chaque image
+	-- Cadence de mise à jour de la pose selon la distance à la caméra (logic/monstres/Cadence) : jusqu'à `jusqua`
+	-- studs, une mise à jour tous les `intervalle` secondes (0 : à chaque image). Mesuré : 20 monstres animés
+	-- coûtaient 8,2 ms par image sur PC, soit 25 à 40 ms sur téléphone.
+	paliersDistance = {
+		{ jusqua = 45, intervalle = 0 },
+		{ jusqua = 90, intervalle = 1 / 30 },
+		{ jusqua = 200, intervalle = 1 / 15 },
+	},
 	distanceCoupee = 200, -- au-delà : pose de repos, le modèle suit seulement son Part
-	intervalleReduit = 1 / 15, -- entre les deux : délai entre deux mises à jour
+	intervalleRepos = 1 / 8, -- au-delà de distanceCoupee : suivi du Part au repos, à cette cadence
+	-- Multiplicateur de ces intervalles selon le préréglage de qualité (QualityController.current).
+	facteurQualite = { tres_bas = 2, bas = 1.5, moyen = 1, haut = 1 },
+	-- Contact au sol (ModelAnimator.colle) : mesure complète (toutes les pièces) quand le monstre se pose de façon
+	-- inhabituelle, légère (les 12 pièces les plus basses de la pose) une mise à jour sur `colleCycle` sinon.
+	colleCycle = 3,
+	colleImagesCompletes = 3, -- mises à jour complètes après un changement d'animation
+	colleRafraichit = 30, -- mises à jour entre deux choix des pièces suivies
+	colleSuivies = 12, -- pièces suivies en mesure légère
+	-- Un changement d'échelle plus petit que cela (part de l'échelle) ne redimensionne pas les pièces.
+	seuilEchelle = 0.012,
 	recherche = 0.5, -- délai entre deux recherches de nouveaux monstres
 
 	fondu = 0.2, -- entre deux animations

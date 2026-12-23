@@ -2,25 +2,25 @@
 
 Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de surface vient de la carte ; les biomes ponctuels (îles flottantes, archipel, souterrains) sont déclarés dans `docs/carte/biomes_points.json` et seront posés à l'étape 5 à 7.
 
-- OK : 42 biomes présents sur 42 (minimum 35)
+- OK : 41 biomes présents sur 42 (minimum 35)
 
 ## Surface par biome (zone jouable : plus grand disque inscrit, minimum 4 minutes de marche)
 
 | Biome | Surface (km² studs) | Plus grand disque (min de marche) | Statut |
 |---|---|---|---|
-| prairie_vallonnee | 652 | 6.7 | OK |
-| bocage_agricole | 103 | 3.2 | petit (< 4 min) |
-| foret_feuillus | 778 | 7.4 | OK |
+| prairie_vallonnee | 607 | 6.7 | OK |
+| bocage_agricole | 145 | 3.8 | petit (< 4 min) |
+| foret_feuillus | 747 | 7.4 | OK |
 | foret_coniferes | 64 | 2.2 | petit (< 4 min) |
-| vallee_fluviale | 297 | 6.6 | OK |
-| marais_tempere | 312 | 7.9 | OK |
-| lande_bruyere | 230 | 5.5 | OK |
+| vallee_fluviale | 346 | 6.6 | OK |
+| marais_tempere | 321 | 7.9 | OK |
+| lande_bruyere | 228 | 5.5 | OK |
 | falaises_calcaires | 238 | 6.0 | OK |
-| taiga | 358 | 6.3 | OK |
+| taiga | 357 | 6.3 | OK |
 | toundra | 93 | 3.3 | petit (< 4 min) |
-| glacier | 3 | 1.5 | petit (< 4 min) |
-| hauts_pics_enneiges | 740 | 5.5 | OK |
-| foret_givree | 39 | 3.8 | petit (< 4 min) |
+| glacier | 2 | 1.5 | petit (< 4 min) |
+| hauts_pics_enneiges | 715 | 5.5 | OK |
+| foret_givree | 41 | 3.8 | petit (< 4 min) |
 | fjords | 164 | 5.1 | OK |
 | desert_dunes | 26 | 1.8 | petit (< 4 min) |
 | desert_rocheux | 733 | 5.9 | OK |
@@ -37,16 +37,16 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 | volcan_actif | 14 | 2.5 | petit (< 4 min) |
 | plaine_cendres | 283 | 6.0 | OK |
 | champs_geothermiques | 195 | 3.0 | petit (< 4 min) |
-| plateau_foudroye | 1 | 0.6 | petit (< 4 min) |
-| foret_petrifiee | 134 | 4.4 | OK |
+| plateau_foudroye | 1 | 0.5 | petit (< 4 min) |
+| foret_petrifiee | 136 | 4.4 | OK |
 | cote_rocheuse | 616 | 4.4 | OK |
 | plages_dunes_cotieres | 461 | 2.4 | petit (< 4 min) |
 | recifs | 1 | 0.3 | petit (< 4 min) |
-| lacs_altitude | 0 | 0.3 | petit (< 4 min) |
+| lacs_altitude | 0 | - | ABSENT de la surface |
 | grottes_cristallines | 0 | - | ponctuel (carte de points) |
 | gouffres_profonds | 0 | - | ponctuel (carte de points) |
-| foret_champignons | 97 | 5.5 | OK |
-| bois_feerique | 106 | 4.6 | OK |
+| foret_champignons | 98 | 5.5 | OK |
+| bois_feerique | 108 | 4.6 | OK |
 | iles_flottantes | 0 | - | ponctuel (carte de points) |
 | terres_corrompues | 795 | 7.9 | OK |
 | champ_bataille_ancien | 66 | 2.7 | petit (< 4 min) |
@@ -66,8 +66,9 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 
 ## Mélange des transitions
 
-- Part de cellules de transition (second biome > 20 %) : 28.3 %
+- Part de cellules de transition (second biome > 20 %) : 28.2 %
 
 ## À surveiller
 
-Zones de moins de 4 minutes de diamètre : bocage_agricole (3.2 min), foret_coniferes (2.2 min), toundra (3.3 min), glacier (1.5 min), foret_givree (3.8 min), desert_dunes (1.8 min), steppe (2.4 min), oasis (3.2 min), salines (2.4 min), foret_nuages (2.9 min), volcan_actif (2.5 min), champs_geothermiques (3.0 min), plateau_foudroye (0.6 min), plages_dunes_cotieres (2.4 min), recifs (0.3 min), lacs_altitude (0.3 min), champ_bataille_ancien (2.7 min). Elles restent des sous-zones de biome ou des biomes de décor ; le jeu les élargira par tampons à l'étape 5.
+Zones de moins de 4 minutes de diamètre : bocage_agricole (3.8 min), foret_coniferes (2.2 min), toundra (3.3 min), glacier (1.5 min), foret_givree (3.8 min), desert_dunes (1.8 min), steppe (2.4 min), oasis (3.2 min), salines (2.4 min), foret_nuages (2.9 min), volcan_actif (2.5 min), champs_geothermiques (3.0 min), plateau_foudroye (0.5 min), plages_dunes_cotieres (2.4 min), recifs (0.3 min), champ_bataille_ancien (2.7 min). Elles restent des sous-zones de biome ou des biomes de décor ; le jeu les élargira par tampons à l'étape 5.
+- **ÉCHEC** : biomes absents de la carte : lacs_altitude

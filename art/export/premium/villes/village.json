@@ -1,0 +1,9319 @@
+{
+ "famille": "village",
+ "unites": "1 stud ; Roblox : avant (porte) = -Z ; pivot au sol, centre de l'emprise ; emprise = murs (l'avant-toit déborde de 1,7 à 2,2 ; accessoires jusqu'à 2 de plus)",
+ "batiments": [
+  {
+   "id": "village_cote_maison_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    12,
+    16
+   ],
+   "hauteur": 42.8,
+   "etages": 3,
+   "triangles_proche": 792,
+   "triangles_loin": 26,
+   "porte": [
+    2.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.4,
+    20.6
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_00_loin",
+   "couleurs": {
+    "Wall": [
+     198,
+     208,
+     174
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     60,
+     112,
+     98
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_01",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 21.3,
+   "etages": 1,
+   "triangles_proche": 873,
+   "triangles_loin": 30,
+   "porte": [
+    -1.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    16.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_01_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     214,
+     186
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     92,
+     136,
+     152
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "lucarne1",
+    "lucarne2",
+    "sign",
+    "net"
+   ]
+  },
+  {
+   "id": "village_cote_maison_02",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "L",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 19.9,
+   "etages": 1,
+   "triangles_proche": 678,
+   "triangles_loin": 60,
+   "porte": [
+    -4.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    20.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_02_loin",
+   "couleurs": {
+    "Wall": [
+     238,
+     208,
+     144
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_03",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 34.4,
+   "etages": 2,
+   "triangles_proche": 895,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    21.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_03_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     226,
+     222
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     128,
+     58,
+     48
+    ],
+    "Trim": [
+     200,
+     84,
+     66
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "lucarne1",
+    "corbeaux",
+    "sign",
+    "net"
+   ]
+  },
+  {
+   "id": "village_cote_maison_04",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 23.0,
+   "etages": 1,
+   "triangles_proche": 446,
+   "triangles_loin": 30,
+   "porte": [
+    1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    20.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_04_loin",
+   "couleurs": {
+    "Wall": [
+     238,
+     208,
+     144
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     72,
+     108,
+     92
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_05",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 44.4,
+   "etages": 3,
+   "triangles_proche": 1184,
+   "triangles_loin": 30,
+   "porte": [
+    1.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.8,
+    13.0
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_05_loin",
+   "couleurs": {
+    "Wall": [
+     242,
+     238,
+     226
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     190,
+     108,
+     66
+    ],
+    "Door": [
+     128,
+     58,
+     48
+    ],
+    "Trim": [
+     92,
+     136,
+     152
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "barrels",
+    "crate",
+    "lantern"
+   ]
+  },
+  {
+   "id": "village_cote_maison_06",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    12,
+    8
+   ],
+   "hauteur": 18.9,
+   "etages": 1,
+   "triangles_proche": 774,
+   "triangles_loin": 30,
+   "porte": [
+    1.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.0,
+    12.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_06_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     192,
+     132
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     60,
+     112,
+     98
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_07",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 33.4,
+   "etages": 2,
+   "triangles_proche": 1198,
+   "triangles_loin": 30,
+   "porte": [
+    5.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    21.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_07_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     192,
+     132
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     80,
+     112,
+     124
+    ],
+    "Trim": [
+     92,
+     136,
+     152
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "fen_back00",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "fen_back01",
+    "lucarne0",
+    "lucarne1",
+    "corbeaux",
+    "crate",
+    "barrels",
+    "sign",
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_maison_08",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 33.7,
+   "etages": 2,
+   "triangles_proche": 892,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.8,
+    13.0
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_08_loin",
+   "couleurs": {
+    "Wall": [
+     198,
+     208,
+     174
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "fen_back01",
+    "fen_back01",
+    "corbeaux",
+    "lantern",
+    "barrels",
+    "crate"
+   ]
+  },
+  {
+   "id": "village_cote_maison_09",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 30.1,
+   "etages": 2,
+   "triangles_proche": 1044,
+   "triangles_loin": 60,
+   "porte": [
+    0.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    16.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_09_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     214,
+     186
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     72,
+     108,
+     92
+    ],
+    "Trim": [
+     64,
+     122,
+     138
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_00",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "L",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 18.6,
+   "etages": 1,
+   "triangles_proche": 568,
+   "triangles_loin": 60,
+   "porte": [
+    -4.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    16.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_00_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_01",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 45.7,
+   "etages": 3,
+   "triangles_proche": 1194,
+   "triangles_loin": 30,
+   "porte": [
+    -6.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    21.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_01_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_port_maison_02",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 32.2,
+   "etages": 2,
+   "triangles_proche": 877,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    16.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_02_loin",
+   "couleurs": {
+    "Wall": [
+     198,
+     150,
+     120
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "ropes",
+    "lantern",
+    "hoist"
+   ]
+  },
+  {
+   "id": "village_port_maison_03",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 29.8,
+   "etages": 2,
+   "triangles_proche": 700,
+   "triangles_loin": 30,
+   "porte": [
+    3.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    12.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_03_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_04",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    20,
+    8
+   ],
+   "hauteur": 19.0,
+   "etages": 1,
+   "triangles_proche": 634,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    12.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_04_loin",
+   "couleurs": {
+    "Wall": [
+     104,
+     84,
+     70
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     98,
+     110,
+     130
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     226,
+     214,
+     184
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_05",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "L",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 29.9,
+   "etages": 2,
+   "triangles_proche": 714,
+   "triangles_loin": 60,
+   "porte": [
+    4.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    16.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_05_loin",
+   "couleurs": {
+    "Wall": [
+     142,
+     172,
+     182
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     240,
+     232,
+     214
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_06",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 43.6,
+   "etages": 3,
+   "triangles_proche": 792,
+   "triangles_loin": 30,
+   "porte": [
+    -3.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.8,
+    12.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_06_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     226,
+     214,
+     184
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_07",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 30.2,
+   "etages": 2,
+   "triangles_proche": 782,
+   "triangles_loin": 60,
+   "porte": [
+    0.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    16.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_07_loin",
+   "couleurs": {
+    "Wall": [
+     130,
+     160,
+     138
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_08",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    24,
+    8
+   ],
+   "hauteur": 41.6,
+   "etages": 3,
+   "triangles_proche": 1030,
+   "triangles_loin": 30,
+   "porte": [
+    -7.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    14.7
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_08_loin",
+   "couleurs": {
+    "Wall": [
+     160,
+     176,
+     196
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_09",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 31.7,
+   "etages": 2,
+   "triangles_proche": 760,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.0,
+    17.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_09_loin",
+   "couleurs": {
+    "Wall": [
+     142,
+     172,
+     182
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     98,
+     110,
+     130
+    ],
+    "Door": [
+     200,
+     164,
+     90
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_01.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 18.8,
+   "etages": 1,
+   "triangles_proche": 972,
+   "triangles_loin": 60,
+   "porte": [
+    1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    20.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_00_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 22.0,
+   "etages": 1,
+   "triangles_proche": 446,
+   "triangles_loin": 30,
+   "porte": [
+    1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.8,
+    20.4
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_01_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_02",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 20.6,
+   "etages": 1,
+   "triangles_proche": 452,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_02_loin",
+   "couleurs": {
+    "Wall": [
+     176,
+     98,
+     76
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_03",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 20.5,
+   "etages": 1,
+   "triangles_proche": 396,
+   "triangles_loin": 26,
+   "porte": [
+    6.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    26.2,
+    16.6
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_03_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     122,
+     84,
+     60
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_04",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    24,
+    16
+   ],
+   "hauteur": 22.0,
+   "etages": 1,
+   "triangles_proche": 944,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.2,
+    20.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_04_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_05",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 23.8,
+   "etages": 1,
+   "triangles_proche": 846,
+   "triangles_loin": 30,
+   "porte": [
+    4.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    26.4,
+    20.4
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_05_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     228,
+     208
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     122,
+     84,
+     60
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_06",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 30.1,
+   "etages": 2,
+   "triangles_proche": 868,
+   "triangles_loin": 60,
+   "porte": [
+    0.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    16.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_06_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     190,
+     112,
+     70
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_07",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 22.8,
+   "etages": 1,
+   "triangles_proche": 742,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    20.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_07_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     190,
+     112,
+     70
+    ],
+    "Door": [
+     120,
+     56,
+     48
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_08",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 21.1,
+   "etages": 1,
+   "triangles_proche": 772,
+   "triangles_loin": 30,
+   "porte": [
+    4.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_08_loin",
+   "couleurs": {
+    "Wall": [
+     176,
+     98,
+     76
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_09",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_01.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 31.6,
+   "etages": 2,
+   "triangles_proche": 718,
+   "triangles_loin": 26,
+   "porte": [
+    -4.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    22.2,
+    16.6
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_09_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     190,
+     112,
+     70
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_10",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    8
+   ],
+   "hauteur": 23.8,
+   "etages": 1,
+   "triangles_proche": 724,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.8,
+    12.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_10_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     226,
+     222
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     72,
+     108,
+     92
+    ],
+    "Trim": [
+     60,
+     112,
+     98
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_11",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 31.9,
+   "etages": 2,
+   "triangles_proche": 574,
+   "triangles_loin": 26,
+   "porte": [
+    -1.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    16.6
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_11_loin",
+   "couleurs": {
+    "Wall": [
+     234,
+     222,
+     192
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     80,
+     112,
+     124
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_12",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 40.9,
+   "etages": 3,
+   "triangles_proche": 1200,
+   "triangles_loin": 60,
+   "porte": [
+    0.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    20.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_12_loin",
+   "couleurs": {
+    "Wall": [
+     238,
+     208,
+     144
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     200,
+     84,
+     66
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "colombage_back01",
+    "fen_front10",
+    "fen_front11",
+    "fen_right00",
+    "fen_right01",
+    "fen_right02",
+    "fen_left00",
+    "fen_left01",
+    "fen_left02",
+    "fen_back00",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "fen_back01",
+    "fen_back02",
+    "fen_back02",
+    "fen_back02",
+    "fen_right10",
+    "fen_right11",
+    "fen_left10",
+    "fen_left11",
+    "barrels",
+    "lantern",
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_maison_13",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 21.1,
+   "etages": 1,
+   "triangles_proche": 388,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.9,
+    16.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_13_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     226,
+     222
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     72,
+     108,
+     92
+    ],
+    "Trim": [
+     200,
+     84,
+     66
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_14",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "L",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 29.3,
+   "etages": 2,
+   "triangles_proche": 1198,
+   "triangles_loin": 60,
+   "porte": [
+    6.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.4,
+    20.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_14_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     192,
+     132
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "quoins",
+    "lantern"
+   ]
+  },
+  {
+   "id": "village_cote_maison_15",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 23.3,
+   "etages": 1,
+   "triangles_proche": 402,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.9,
+    16.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_15_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     214,
+     186
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     60,
+     112,
+     98
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_16",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 31.9,
+   "etages": 2,
+   "triangles_proche": 844,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.8,
+    16.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_16_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     180,
+     154
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     80,
+     112,
+     124
+    ],
+    "Trim": [
+     60,
+     112,
+     98
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_17",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 21.3,
+   "etages": 1,
+   "triangles_proche": 797,
+   "triangles_loin": 30,
+   "porte": [
+    -8.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    16.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_17_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     226,
+     222
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     190,
+     108,
+     66
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     200,
+     84,
+     66
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_maison_18",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    12,
+    16
+   ],
+   "hauteur": 32.2,
+   "etages": 2,
+   "triangles_proche": 884,
+   "triangles_loin": 30,
+   "porte": [
+    -1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.9,
+    21.0
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_18_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     192,
+     132
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     64,
+     122,
+     138
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "net"
+   ]
+  },
+  {
+   "id": "village_cote_maison_19",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 31.7,
+   "etages": 2,
+   "triangles_proche": 890,
+   "triangles_loin": 30,
+   "porte": [
+    -4.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    16.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_19_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     214,
+     186
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     236,
+     226,
+     200
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "lantern"
+   ]
+  },
+  {
+   "id": "village_cote_maison_20",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "L",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 31.6,
+   "etages": 2,
+   "triangles_proche": 1196,
+   "triangles_loin": 60,
+   "porte": [
+    6.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.4,
+    20.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_20_loin",
+   "couleurs": {
+    "Wall": [
+     242,
+     238,
+     226
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     92,
+     136,
+     152
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "fen_left00",
+    "fen_left01",
+    "fen_left01",
+    "fen_back00",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "fen_back01",
+    "barrels",
+    "crate",
+    "net",
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_maison_21",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 20.1,
+   "etages": 1,
+   "triangles_proche": 807,
+   "triangles_loin": 30,
+   "porte": [
+    -1.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    16.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_21_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     180,
+     154
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     128,
+     58,
+     48
+    ],
+    "Trim": [
+     92,
+     136,
+     152
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_port_maison_10",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 40.7,
+   "etages": 3,
+   "triangles_proche": 1084,
+   "triangles_loin": 60,
+   "porte": [
+    -2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    17.5
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_10_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     98,
+     110,
+     130
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_11",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 29.9,
+   "etages": 2,
+   "triangles_proche": 696,
+   "triangles_loin": 30,
+   "porte": [
+    -4.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    12.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_11_loin",
+   "couleurs": {
+    "Wall": [
+     142,
+     172,
+     182
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     98,
+     110,
+     130
+    ],
+    "Door": [
+     226,
+     214,
+     184
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_12",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 31.1,
+   "etages": 2,
+   "triangles_proche": 652,
+   "triangles_loin": 30,
+   "porte": [
+    -4.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    17.5
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_12_loin",
+   "couleurs": {
+    "Wall": [
+     184,
+     98,
+     80
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     226,
+     214,
+     184
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_13",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 45.8,
+   "etages": 3,
+   "triangles_proche": 1000,
+   "triangles_loin": 30,
+   "porte": [
+    -5.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.8,
+    17.1
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_13_loin",
+   "couleurs": {
+    "Wall": [
+     130,
+     160,
+     138
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     98,
+     110,
+     130
+    ],
+    "Door": [
+     226,
+     214,
+     184
+    ],
+    "Trim": [
+     240,
+     232,
+     214
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_14",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 42.9,
+   "etages": 3,
+   "triangles_proche": 916,
+   "triangles_loin": 30,
+   "porte": [
+    -1.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.8,
+    17.0
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_14_loin",
+   "couleurs": {
+    "Wall": [
+     142,
+     172,
+     182
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     200,
+     164,
+     90
+    ],
+    "Trim": [
+     240,
+     232,
+     214
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_15",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    24,
+    8
+   ],
+   "hauteur": 40.9,
+   "etages": 3,
+   "triangles_proche": 1167,
+   "triangles_loin": 30,
+   "porte": [
+    -3.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    13.5
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_15_loin",
+   "couleurs": {
+    "Wall": [
+     208,
+     208,
+     200
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_port_maison_16",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    12,
+    16
+   ],
+   "hauteur": 42.2,
+   "etages": 3,
+   "triangles_proche": 922,
+   "triangles_loin": 30,
+   "porte": [
+    -1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    15.8,
+    21.1
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_16_loin",
+   "couleurs": {
+    "Wall": [
+     104,
+     84,
+     70
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     98,
+     110,
+     130
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     226,
+     214,
+     184
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_17",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    24,
+    8
+   ],
+   "hauteur": 38.3,
+   "etages": 2,
+   "triangles_proche": 800,
+   "triangles_loin": 30,
+   "porte": [
+    -3.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.9,
+    14.3
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_17_loin",
+   "couleurs": {
+    "Wall": [
+     142,
+     172,
+     182
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     200,
+     164,
+     90
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_18",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "L",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 40.4,
+   "etages": 3,
+   "triangles_proche": 1076,
+   "triangles_loin": 60,
+   "porte": [
+    4.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    20.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_18_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     240,
+     232,
+     214
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_maison_19",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 24.7,
+   "etages": 1,
+   "triangles_proche": 496,
+   "triangles_loin": 30,
+   "porte": [
+    1.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.8,
+    16.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_19_loin",
+   "couleurs": {
+    "Wall": [
+     208,
+     208,
+     200
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_10",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 19.9,
+   "etages": 1,
+   "triangles_proche": 712,
+   "triangles_loin": 60,
+   "porte": [
+    0.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    20.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_10_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     228,
+     208
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     142,
+     80
+    ],
+    "Door": [
+     120,
+     56,
+     48
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_11",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 18.9,
+   "etages": 1,
+   "triangles_proche": 808,
+   "triangles_loin": 60,
+   "porte": [
+    0.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    16.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_11_loin",
+   "couleurs": {
+    "Wall": [
+     190,
+     200,
+     170
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     150,
+     70,
+     56
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_12",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 20.0,
+   "etages": 1,
+   "triangles_proche": 548,
+   "triangles_loin": 30,
+   "porte": [
+    1.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.2,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_12_loin",
+   "couleurs": {
+    "Wall": [
+     190,
+     200,
+     170
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     176,
+     142,
+     80
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_13",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 20.5,
+   "etages": 1,
+   "triangles_proche": 568,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    22.0,
+    16.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_13_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     190,
+     112,
+     70
+    ],
+    "Door": [
+     120,
+     56,
+     48
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_14",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 32.9,
+   "etages": 2,
+   "triangles_proche": 608,
+   "triangles_loin": 26,
+   "porte": [
+    1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    26.2,
+    20.6
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_14_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     190,
+     112,
+     70
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_15",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 33.9,
+   "etages": 2,
+   "triangles_proche": 586,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    22.5,
+    16.6
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_15_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_16",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 32.3,
+   "etages": 2,
+   "triangles_proche": 752,
+   "triangles_loin": 26,
+   "porte": [
+    -4.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.5,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_16_loin",
+   "couleurs": {
+    "Wall": [
+     176,
+     98,
+     76
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_17",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 21.0,
+   "etages": 1,
+   "triangles_proche": 620,
+   "triangles_loin": 26,
+   "porte": [
+    -2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    22.5,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_17_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     228,
+     208
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     196,
+     164,
+     96
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_18",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_02.glb",
+   "emprise": [
+    24,
+    16
+   ],
+   "hauteur": 21.6,
+   "etages": 1,
+   "triangles_proche": 1115,
+   "triangles_loin": 30,
+   "porte": [
+    -7.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.4,
+    20.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_18_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     196,
+     164,
+     96
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_maison_19",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_02.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 29.9,
+   "etages": 2,
+   "triangles_proche": 1196,
+   "triangles_loin": 60,
+   "porte": [
+    -2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    16.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_19_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     190,
+     112,
+     70
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_boutique_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 42.4,
+   "etages": 3,
+   "triangles_proche": 1190,
+   "triangles_loin": 30,
+   "porte": [
+    3.5,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    17.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_boutique_00_loin",
+   "couleurs": {
+    "Wall": [
+     234,
+     222,
+     192
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     80,
+     112,
+     124
+    ],
+    "Trim": [
+     64,
+     122,
+     138
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "fen_left02",
+    "fen_left02",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "fen_back02",
+    "fen_back02",
+    "corbeaux",
+    "barrels",
+    "crate",
+    "net",
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_boutique_01",
+   "famille": "village",
+   "style": "cote",
+   "type": "boutique",
+   "sous_type": "T",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 40.3,
+   "etages": 3,
+   "triangles_proche": 1198,
+   "triangles_loin": 60,
+   "porte": [
+    0.5,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    16.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_boutique_01_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     180,
+     154
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     92,
+     136,
+     152
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "fen_back01",
+    "fen_back01",
+    "fen_back02",
+    "fen_back02",
+    "crate",
+    "net",
+    "lantern"
+   ]
+  },
+  {
+   "id": "village_cote_boutique_02",
+   "famille": "village",
+   "style": "cote",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    8
+   ],
+   "hauteur": 30.1,
+   "etages": 2,
+   "triangles_proche": 856,
+   "triangles_loin": 30,
+   "porte": [
+    -5.5,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    12.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_boutique_02_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     226,
+     222
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     236,
+     226,
+     200
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_boutique_03",
+   "famille": "village",
+   "style": "cote",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    24,
+    8
+   ],
+   "hauteur": 30.0,
+   "etages": 2,
+   "triangles_proche": 881,
+   "triangles_loin": 30,
+   "porte": [
+    -7.5,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    12.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_boutique_03_loin",
+   "couleurs": {
+    "Wall": [
+     238,
+     208,
+     144
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     72,
+     108,
+     92
+    ],
+    "Trim": [
+     64,
+     122,
+     138
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "barrels",
+    "net"
+   ]
+  },
+  {
+   "id": "village_cote_boutique_04",
+   "famille": "village",
+   "style": "cote",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 29.8,
+   "etages": 2,
+   "triangles_proche": 866,
+   "triangles_loin": 30,
+   "porte": [
+    -3.5,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    12.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_boutique_04_loin",
+   "couleurs": {
+    "Wall": [
+     198,
+     208,
+     174
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     200,
+     84,
+     66
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "net",
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_boutique_05",
+   "famille": "village",
+   "style": "cote",
+   "type": "boutique",
+   "sous_type": "T",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 29.5,
+   "etages": 2,
+   "triangles_proche": 1200,
+   "triangles_loin": 60,
+   "porte": [
+    -2.5,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    16.8
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_boutique_05_loin",
+   "couleurs": {
+    "Wall": [
+     234,
+     222,
+     192
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     80,
+     112,
+     124
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "fen_right01",
+    "fen_left00",
+    "fen_left01",
+    "fen_back00",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "fen_back01",
+    "barrels",
+    "lantern",
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_cote_boutique_06",
+   "famille": "village",
+   "style": "cote",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 32.4,
+   "etages": 2,
+   "triangles_proche": 890,
+   "triangles_loin": 30,
+   "porte": [
+    3.5,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    17.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_boutique_06_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     214,
+     186
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     190,
+     108,
+     66
+    ],
+    "Door": [
+     80,
+     112,
+     124
+    ],
+    "Trim": [
+     236,
+     226,
+     200
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "quoins",
+    "lantern",
+    "crate",
+    "barrels"
+   ]
+  },
+  {
+   "id": "village_port_boutique_00",
+   "famille": "village",
+   "style": "port",
+   "type": "boutique",
+   "sous_type": "L",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 29.5,
+   "etages": 2,
+   "triangles_proche": 1168,
+   "triangles_loin": 60,
+   "porte": [
+    5.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.4,
+    20.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_boutique_00_loin",
+   "couleurs": {
+    "Wall": [
+     184,
+     98,
+     80
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_boutique_01",
+   "famille": "village",
+   "style": "port",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 32.5,
+   "etages": 2,
+   "triangles_proche": 870,
+   "triangles_loin": 30,
+   "porte": [
+    -5.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    20.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_boutique_01_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_boutique_02",
+   "famille": "village",
+   "style": "port",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 46.1,
+   "etages": 3,
+   "triangles_proche": 1006,
+   "triangles_loin": 30,
+   "porte": [
+    5.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.8,
+    21.0
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_boutique_02_loin",
+   "couleurs": {
+    "Wall": [
+     198,
+     150,
+     120
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_boutique_03",
+   "famille": "village",
+   "style": "port",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 33.4,
+   "etages": 2,
+   "triangles_proche": 734,
+   "triangles_loin": 30,
+   "porte": [
+    -3.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.8,
+    20.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_boutique_03_loin",
+   "couleurs": {
+    "Wall": [
+     142,
+     172,
+     182
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_boutique_04",
+   "famille": "village",
+   "style": "port",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 33.3,
+   "etages": 2,
+   "triangles_proche": 836,
+   "triangles_loin": 30,
+   "porte": [
+    -5.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    20.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_boutique_04_loin",
+   "couleurs": {
+    "Wall": [
+     160,
+     176,
+     196
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_boutique_05",
+   "famille": "village",
+   "style": "port",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 18.4,
+   "etages": 1,
+   "triangles_proche": 544,
+   "triangles_loin": 30,
+   "porte": [
+    3.5,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    12.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_boutique_05_loin",
+   "couleurs": {
+    "Wall": [
+     208,
+     208,
+     200
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_boutique_06",
+   "famille": "village",
+   "style": "port",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 34.5,
+   "etages": 2,
+   "triangles_proche": 886,
+   "triangles_loin": 30,
+   "porte": [
+    3.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    20.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_boutique_06_loin",
+   "couleurs": {
+    "Wall": [
+     208,
+     208,
+     200
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_boutique_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 34.1,
+   "etages": 2,
+   "triangles_proche": 894,
+   "triangles_loin": 30,
+   "porte": [
+    -3.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.9,
+    20.4
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_boutique_00_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "fen_right00",
+    "fen_right01",
+    "fen_right01",
+    "fen_left00",
+    "fen_left00",
+    "fen_left01",
+    "fen_left01",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "lantern",
+    "haystack",
+    "crate"
+   ]
+  },
+  {
+   "id": "village_plaine_boutique_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    24,
+    16
+   ],
+   "hauteur": 33.3,
+   "etages": 2,
+   "triangles_proche": 1019,
+   "triangles_loin": 30,
+   "porte": [
+    7.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.0,
+    20.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_boutique_01_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_boutique_02",
+   "famille": "village",
+   "style": "plaine",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 31.9,
+   "etages": 2,
+   "triangles_proche": 895,
+   "triangles_loin": 30,
+   "porte": [
+    3.5,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.4,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_boutique_02_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     196,
+     164,
+     96
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": [
+    "lucarne1",
+    "haystack"
+   ]
+  },
+  {
+   "id": "village_plaine_boutique_03",
+   "famille": "village",
+   "style": "plaine",
+   "type": "boutique",
+   "sous_type": "T",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 31.8,
+   "etages": 2,
+   "triangles_proche": 1184,
+   "triangles_loin": 60,
+   "porte": [
+    1.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.0,
+    20.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_boutique_03_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     228,
+     208
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "quoins",
+    "lantern",
+    "barrels"
+   ]
+  },
+  {
+   "id": "village_plaine_boutique_04",
+   "famille": "village",
+   "style": "plaine",
+   "type": "boutique",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 33.7,
+   "etages": 2,
+   "triangles_proche": 674,
+   "triangles_loin": 30,
+   "porte": [
+    -3.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    19.0,
+    20.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_boutique_04_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     122,
+     84,
+     60
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_boutique_05",
+   "famille": "village",
+   "style": "plaine",
+   "type": "boutique",
+   "sous_type": "L",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    12
+   ],
+   "hauteur": 30.0,
+   "etages": 2,
+   "triangles_proche": 992,
+   "triangles_loin": 60,
+   "porte": [
+    4.5,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    22.2,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_boutique_05_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     176,
+     142,
+     80
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_cote_moulin_vent_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "moulin",
+   "sous_type": "moulin à vent",
+   "fichier": "village_03.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 39.9,
+   "etages": 2,
+   "triangles_proche": 564,
+   "triangles_loin": 56,
+   "porte": [
+    0,
+    -6.8
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    26.5,
+    12.7
+   ],
+   "quartiers": "plaine, collines, vent",
+   "loin": "village_cote_moulin_vent_00_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     226,
+     222
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     64,
+     122,
+     138
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1500,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_moulin_vent_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "moulin",
+   "sous_type": "moulin à vent",
+   "fichier": "village_03.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 32.3,
+   "etages": 2,
+   "triangles_proche": 564,
+   "triangles_loin": 56,
+   "porte": [
+    0,
+    -7.2
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    22.1,
+    13.5
+   ],
+   "quartiers": "plaine, collines, vent",
+   "loin": "village_plaine_moulin_vent_00_loin",
+   "couleurs": {
+    "Wall": [
+     190,
+     200,
+     170
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     150,
+     70,
+     56
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1500,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_moulin_vent_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "moulin",
+   "sous_type": "moulin à vent",
+   "fichier": "village_03.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 39.5,
+   "etages": 2,
+   "triangles_proche": 564,
+   "triangles_loin": 56,
+   "porte": [
+    0,
+    -6.8
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    26.6,
+    12.5
+   ],
+   "quartiers": "plaine, collines, vent",
+   "loin": "village_plaine_moulin_vent_01_loin",
+   "couleurs": {
+    "Wall": [
+     176,
+     98,
+     76
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     120,
+     56,
+     48
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1500,
+   "saute": []
+  },
+  {
+   "id": "village_port_moulin_vent_00",
+   "famille": "village",
+   "style": "port",
+   "type": "moulin",
+   "sous_type": "moulin à vent",
+   "fichier": "village_03.glb",
+   "emprise": [
+    12,
+    12
+   ],
+   "hauteur": 36.2,
+   "etages": 2,
+   "triangles_proche": 564,
+   "triangles_loin": 56,
+   "porte": [
+    0,
+    -7.2
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    29.6,
+    13.4
+   ],
+   "quartiers": "marais, estuaire",
+   "loin": "village_port_moulin_vent_00_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     240,
+     232,
+     214
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1500,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_moulin_eau_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "moulin",
+   "sous_type": "moulin à eau",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 31.7,
+   "etages": 2,
+   "triangles_proche": 952,
+   "triangles_loin": 40,
+   "porte": [
+    -4.0,
+    -6
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    21.1,
+    16.9
+   ],
+   "quartiers": "rivière, vallée, plaine",
+   "loin": "village_plaine_moulin_eau_00_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1500,
+   "saute": [
+    "colombage_left00",
+    "colombage_right00",
+    "fen_right00",
+    "fen_right01",
+    "fen_right01",
+    "fen_left00",
+    "fen_left00",
+    "fen_left01",
+    "fen_left01",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "lucarne0",
+    "lucarne1",
+    "lantern",
+    "sign"
+   ]
+  },
+  {
+   "id": "village_cote_moulin_eau_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "moulin",
+   "sous_type": "moulin à eau",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 32.1,
+   "etages": 2,
+   "triangles_proche": 942,
+   "triangles_loin": 40,
+   "porte": [
+    0.0,
+    -6
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    20.9,
+    17.4
+   ],
+   "quartiers": "rivière, vallée, plaine",
+   "loin": "village_cote_moulin_eau_00_loin",
+   "couleurs": {
+    "Wall": [
+     238,
+     208,
+     144
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     128,
+     58,
+     48
+    ],
+    "Trim": [
+     60,
+     112,
+     98
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1500,
+   "saute": [
+    "fen_left00",
+    "fen_left01",
+    "fen_left01",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "lucarne0",
+    "lucarne1",
+    "quoins",
+    "corbeaux",
+    "crate",
+    "net"
+   ]
+  },
+  {
+   "id": "village_plaine_grange_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    24,
+    20
+   ],
+   "hauteur": 24.8,
+   "etages": 1,
+   "triangles_proche": 296,
+   "triangles_loin": 30,
+   "porte": [
+    -3,
+    -10.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.5,
+    25.3
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_grange_00_loin",
+   "couleurs": {
+    "Wall": [
+     176,
+     98,
+     76
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     122,
+     84,
+     60
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_grange_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 22.2,
+   "etages": 1,
+   "triangles_proche": 293,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.2,
+    17.1
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_grange_01_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     190,
+     112,
+     70
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_cote_grange_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 23.8,
+   "etages": 1,
+   "triangles_proche": 272,
+   "triangles_loin": 30,
+   "porte": [
+    -3,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    24.0,
+    21.3
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_grange_00_loin",
+   "couleurs": {
+    "Wall": [
+     228,
+     192,
+     132
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     200,
+     84,
+     66
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_grange_00",
+   "famille": "village",
+   "style": "port",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_03.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 24.8,
+   "etages": 1,
+   "triangles_proche": 342,
+   "triangles_loin": 30,
+   "porte": [
+    3,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    20.1,
+    21.3
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_grange_00_loin",
+   "couleurs": {
+    "Wall": [
+     104,
+     84,
+     70
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     226,
+     214,
+     184
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_grange_02",
+   "famille": "village",
+   "style": "plaine",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_04.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 22.2,
+   "etages": 1,
+   "triangles_proche": 293,
+   "triangles_loin": 30,
+   "porte": [
+    3,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    26.2,
+    17.1
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_grange_02_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     120,
+     56,
+     48
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_grange_03",
+   "famille": "village",
+   "style": "plaine",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_04.glb",
+   "emprise": [
+    24,
+    12
+   ],
+   "hauteur": 21.2,
+   "etages": 1,
+   "triangles_proche": 293,
+   "triangles_loin": 30,
+   "porte": [
+    -2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.7,
+    16.9
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_grange_03_loin",
+   "couleurs": {
+    "Wall": [
+     200,
+     170,
+     130
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     196,
+     164,
+     96
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_grange_04",
+   "famille": "village",
+   "style": "plaine",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_04.glb",
+   "emprise": [
+    24,
+    16
+   ],
+   "hauteur": 24.8,
+   "etages": 1,
+   "triangles_proche": 276,
+   "triangles_loin": 30,
+   "porte": [
+    -3,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.3,
+    21.3
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_grange_04_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     176,
+     142,
+     80
+    ],
+    "Door": [
+     120,
+     56,
+     48
+    ],
+    "Trim": [
+     88,
+     120,
+     84
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_cote_grange_01",
+   "famille": "village",
+   "style": "cote",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_04.glb",
+   "emprise": [
+    28,
+    16
+   ],
+   "hauteur": 24.8,
+   "etages": 1,
+   "triangles_proche": 292,
+   "triangles_loin": 30,
+   "porte": [
+    1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    31.2,
+    21.3
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_grange_01_loin",
+   "couleurs": {
+    "Wall": [
+     198,
+     208,
+     174
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     168,
+     80,
+     58
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     64,
+     122,
+     138
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_grange_01",
+   "famille": "village",
+   "style": "port",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_04.glb",
+   "emprise": [
+    28,
+    12
+   ],
+   "hauteur": 21.2,
+   "etages": 1,
+   "triangles_proche": 359,
+   "triangles_loin": 30,
+   "porte": [
+    2.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    30.9,
+    17.1
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_grange_01_loin",
+   "couleurs": {
+    "Wall": [
+     104,
+     84,
+     70
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     226,
+     214,
+     184
+    ],
+    "Trim": [
+     226,
+     214,
+     184
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_port_grange_02",
+   "famille": "village",
+   "style": "port",
+   "type": "grange",
+   "sous_type": "rect",
+   "fichier": "village_04.glb",
+   "emprise": [
+    24,
+    20
+   ],
+   "hauteur": 23.8,
+   "etages": 1,
+   "triangles_proche": 342,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -10.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    28.0,
+    25.3
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_grange_02_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     226,
+     214,
+     184
+    ],
+    "Trim": [
+     240,
+     232,
+     214
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  },
+  {
+   "id": "village_cote_puits_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "puits",
+   "sous_type": "toit",
+   "fichier": "village_04.glb",
+   "emprise": [
+    8,
+    8
+   ],
+   "hauteur": 12.5,
+   "etages": 1,
+   "triangles_proche": 146,
+   "triangles_loin": 34,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    9.0,
+    7.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_puits_00_loin",
+   "couleurs": {
+    "Wall": [
+     198,
+     208,
+     174
+    ],
+    "Stone": [
+     196,
+     176,
+     156
+    ],
+    "Wood": [
+     104,
+     68,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     80,
+     112,
+     124
+    ],
+    "Trim": [
+     84,
+     140,
+     168
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_puits_01",
+   "famille": "village",
+   "style": "cote",
+   "type": "puits",
+   "sous_type": "balancier",
+   "fichier": "village_04.glb",
+   "emprise": [
+    8,
+    8
+   ],
+   "hauteur": 11,
+   "etages": 1,
+   "triangles_proche": 108,
+   "triangles_loin": 34,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    11.4,
+    4.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_puits_01_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     226,
+     222
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     84,
+     140,
+     168
+    ],
+    "Accent": [
+     214,
+     196,
+     150
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_puits_00",
+   "famille": "village",
+   "style": "port",
+   "type": "puits",
+   "sous_type": "arche",
+   "fichier": "village_04.glb",
+   "emprise": [
+    4,
+    4
+   ],
+   "hauteur": 7.6,
+   "etages": 1,
+   "triangles_proche": 118,
+   "triangles_loin": 28,
+   "porte": [
+    0,
+    -2.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    6.1,
+    4.8
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_puits_00_loin",
+   "couleurs": {
+    "Wall": [
+     184,
+     98,
+     80
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     88,
+     102,
+     124
+    ],
+    "Door": [
+     200,
+     164,
+     90
+    ],
+    "Trim": [
+     84,
+     140,
+     168
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_puits_01",
+   "famille": "village",
+   "style": "port",
+   "type": "puits",
+   "sous_type": "toit",
+   "fichier": "village_04.glb",
+   "emprise": [
+    8,
+    8
+   ],
+   "hauteur": 12.5,
+   "etages": 1,
+   "triangles_proche": 132,
+   "triangles_loin": 28,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    9.0,
+    7.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_puits_01_loin",
+   "couleurs": {
+    "Wall": [
+     142,
+     172,
+     182
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     84,
+     140,
+     168
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_puits_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "puits",
+   "sous_type": "balancier",
+   "fichier": "village_04.glb",
+   "emprise": [
+    8,
+    8
+   ],
+   "hauteur": 11,
+   "etages": 1,
+   "triangles_proche": 94,
+   "triangles_loin": 28,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    11.4,
+    4.8
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_puits_00_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     176,
+     84,
+     60
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     84,
+     140,
+     168
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_puits_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "puits",
+   "sous_type": "toit",
+   "fichier": "village_04.glb",
+   "emprise": [
+    8,
+    8
+   ],
+   "hauteur": 12.5,
+   "etages": 1,
+   "triangles_proche": 132,
+   "triangles_loin": 28,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    9.0,
+    7.4
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_puits_01_loin",
+   "couleurs": {
+    "Wall": [
+     176,
+     98,
+     76
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     122,
+     84,
+     60
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     84,
+     140,
+     168
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_lavoir_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "lavoir",
+   "sous_type": "rond",
+   "fichier": "village_04.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 10.8,
+   "etages": 1,
+   "triangles_proche": 190,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    18.8,
+    10.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_lavoir_00_loin",
+   "couleurs": {
+    "Wall": [
+     234,
+     222,
+     192
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     182,
+     86,
+     56
+    ],
+    "Door": [
+     128,
+     58,
+     48
+    ],
+    "Trim": [
+     96,
+     150,
+     176
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_lavoir_01",
+   "famille": "village",
+   "style": "cote",
+   "type": "lavoir",
+   "sous_type": "rond",
+   "fichier": "village_04.glb",
+   "emprise": [
+    12,
+    8
+   ],
+   "hauteur": 10.8,
+   "etages": 1,
+   "triangles_proche": 170,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    14.8,
+    10.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_lavoir_01_loin",
+   "couleurs": {
+    "Wall": [
+     236,
+     214,
+     186
+    ],
+    "Stone": [
+     190,
+     186,
+     174
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     96,
+     150,
+     176
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_lavoir_00",
+   "famille": "village",
+   "style": "port",
+   "type": "lavoir",
+   "sous_type": "rond",
+   "fichier": "village_04.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 11.4,
+   "etages": 1,
+   "triangles_proche": 190,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    18.8,
+    10.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_lavoir_00_loin",
+   "couleurs": {
+    "Wall": [
+     104,
+     84,
+     70
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     96,
+     150,
+     176
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_lavoir_01",
+   "famille": "village",
+   "style": "port",
+   "type": "lavoir",
+   "sous_type": "rond",
+   "fichier": "village_04.glb",
+   "emprise": [
+    12,
+    8
+   ],
+   "hauteur": 11.4,
+   "etages": 1,
+   "triangles_proche": 170,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    14.8,
+    10.4
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_lavoir_01_loin",
+   "couleurs": {
+    "Wall": [
+     160,
+     176,
+     196
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     96,
+     150,
+     176
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_lavoir_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "lavoir",
+   "sous_type": "rond",
+   "fichier": "village_04.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 10.8,
+   "etages": 1,
+   "triangles_proche": 170,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    18.8,
+    10.0
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_lavoir_00_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     96,
+     150,
+     176
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_lavoir_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "lavoir",
+   "sous_type": "rond",
+   "fichier": "village_04.glb",
+   "emprise": [
+    12,
+    8
+   ],
+   "hauteur": 11.4,
+   "etages": 1,
+   "triangles_proche": 150,
+   "triangles_loin": 30,
+   "porte": [
+    0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    14.8,
+    10.0
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_lavoir_01_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     206,
+     178,
+     110
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     96,
+     150,
+     176
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_cloture_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "cloture",
+   "sous_type": "piquets",
+   "fichier": "village_04.glb",
+   "emprise": [
+    12,
+    4
+   ],
+   "hauteur": 3.8,
+   "etages": 1,
+   "triangles_proche": 330,
+   "triangles_loin": 10,
+   "porte": [
+    0,
+    -2.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    12.0,
+    0.6
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_cloture_00_loin",
+   "couleurs": {
+    "Wall": [
+     234,
+     222,
+     192
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     212,
+     124,
+     72
+    ],
+    "Door": [
+     72,
+     108,
+     92
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_cloture_01",
+   "famille": "village",
+   "style": "cote",
+   "type": "cloture",
+   "sous_type": "muret",
+   "fichier": "village_04.glb",
+   "emprise": [
+    12,
+    4
+   ],
+   "hauteur": 3.8,
+   "etages": 1,
+   "triangles_proche": 224,
+   "triangles_loin": 10,
+   "porte": [
+    0,
+    -2.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    12.0,
+    2.0
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_cloture_01_loin",
+   "couleurs": {
+    "Wall": [
+     234,
+     222,
+     192
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     200,
+     100,
+     62
+    ],
+    "Door": [
+     52,
+     94,
+     124
+    ],
+    "Trim": [
+     236,
+     226,
+     200
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_cloture_00",
+   "famille": "village",
+   "style": "port",
+   "type": "cloture",
+   "sous_type": "clayonnage",
+   "fichier": "village_04.glb",
+   "emprise": [
+    12,
+    4
+   ],
+   "hauteur": 3.8,
+   "etages": 1,
+   "triangles_proche": 290,
+   "triangles_loin": 10,
+   "porte": [
+    0,
+    -2.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    11.7,
+    0.7
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_cloture_00_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     108,
+     116,
+     132
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     200,
+     176,
+     130
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_cloture_01",
+   "famille": "village",
+   "style": "port",
+   "type": "cloture",
+   "sous_type": "portail",
+   "fichier": "village_04.glb",
+   "emprise": [
+    12,
+    4
+   ],
+   "hauteur": 3.8,
+   "etages": 1,
+   "triangles_proche": 118,
+   "triangles_loin": 10,
+   "porte": [
+    0,
+    -2.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    11.8,
+    0.6
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_cloture_01_loin",
+   "couleurs": {
+    "Wall": [
+     130,
+     160,
+     138
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     62,
+     48,
+     38
+    ],
+    "Roof": [
+     98,
+     110,
+     130
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     200,
+     80,
+     64
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_cloture_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "cloture",
+   "sous_type": "lisses",
+   "fichier": "village_04.glb",
+   "emprise": [
+    8,
+    4
+   ],
+   "hauteur": 3.8,
+   "etages": 1,
+   "triangles_proche": 74,
+   "triangles_loin": 10,
+   "porte": [
+    0,
+    -2.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    7.8,
+    0.6
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_cloture_00_loin",
+   "couleurs": {
+    "Wall": [
+     222,
+     206,
+     176
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     122,
+     84,
+     60
+    ],
+    "Door": [
+     120,
+     56,
+     48
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_cloture_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "cloture",
+   "sous_type": "piquets",
+   "fichier": "village_04.glb",
+   "emprise": [
+    8,
+    4
+   ],
+   "hauteur": 3.8,
+   "etages": 1,
+   "triangles_proche": 226,
+   "triangles_loin": 10,
+   "porte": [
+    0,
+    -2.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    8.0,
+    0.6
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_cloture_01_loin",
+   "couleurs": {
+    "Wall": [
+     214,
+     196,
+     150
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     122,
+     84,
+     60
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     70,
+     104,
+     130
+    ],
+    "Accent": [
+     180,
+     140,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_champ_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "champ",
+   "sous_type": "paturage",
+   "fichier": "village_04.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 5.3,
+   "etages": 1,
+   "triangles_proche": 240,
+   "triangles_loin": 20,
+   "porte": [
+    0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    16.0,
+    16.0
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_champ_00_loin",
+   "couleurs": {
+    "Wall": [
+     118,
+     88,
+     60
+    ],
+    "Stone": [
+     160,
+     150,
+     132
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     126,
+     170,
+     84
+    ],
+    "Door": [
+     70,
+     100,
+     120
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     126,
+     170,
+     84
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_plaine_champ_01",
+   "famille": "village",
+   "style": "plaine",
+   "type": "champ",
+   "sous_type": "ble",
+   "fichier": "village_04.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 5.3,
+   "etages": 1,
+   "triangles_proche": 356,
+   "triangles_loin": 20,
+   "porte": [
+    0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    20.0,
+    16.0
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_champ_01_loin",
+   "couleurs": {
+    "Wall": [
+     92,
+     70,
+     50
+    ],
+    "Stone": [
+     150,
+     142,
+     130
+    ],
+    "Wood": [
+     84,
+     60,
+     44
+    ],
+    "Roof": [
+     206,
+     168,
+     70
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     206,
+     168,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_champ_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "champ",
+   "sous_type": "ble",
+   "fichier": "village_04.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 5.3,
+   "etages": 1,
+   "triangles_proche": 356,
+   "triangles_loin": 20,
+   "porte": [
+    0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit"
+   ],
+   "boite_mesuree": [
+    20.0,
+    16.0
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_champ_00_loin",
+   "couleurs": {
+    "Wall": [
+     104,
+     76,
+     52
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     88,
+     60,
+     44
+    ],
+    "Roof": [
+     222,
+     186,
+     84
+    ],
+    "Door": [
+     72,
+     108,
+     92
+    ],
+    "Trim": [
+     70,
+     100,
+     150
+    ],
+    "Accent": [
+     222,
+     186,
+     84
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_port_champ_00",
+   "famille": "village",
+   "style": "port",
+   "type": "champ",
+   "sous_type": "vigne",
+   "fichier": "village_04.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 5.3,
+   "etages": 1,
+   "triangles_proche": 226,
+   "triangles_loin": 20,
+   "porte": [
+    0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs"
+   ],
+   "boite_mesuree": [
+    20.0,
+    12.0
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_champ_00_loin",
+   "couleurs": {
+    "Wall": [
+     104,
+     76,
+     52
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     54,
+     42,
+     34
+    ],
+    "Roof": [
+     96,
+     140,
+     66
+    ],
+    "Door": [
+     70,
+     104,
+     118
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     96,
+     140,
+     66
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 900,
+   "saute": []
+  },
+  {
+   "id": "village_cote_guilde_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "guilde",
+   "sous_type": "maison de guilde",
+   "fichier": "village_05.glb",
+   "emprise": [
+    24,
+    16
+   ],
+   "hauteur": 34.1,
+   "etages": 2,
+   "triangles_proche": 1462,
+   "triangles_loin": 30,
+   "porte": [
+    8.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    27.0,
+    21.4
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_guilde_00_loin",
+   "couleurs": {
+    "Wall": [
+     226,
+     210,
+     178
+    ],
+    "Stone": [
+     170,
+     160,
+     146
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     126,
+     54,
+     46
+    ],
+    "Door": [
+     46,
+     78,
+     70
+    ],
+    "Trim": [
+     46,
+     78,
+     70
+    ],
+    "Accent": [
+     196,
+     160,
+     80
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 2500,
+   "saute": []
+  },
+  {
+   "id": "village_port_librairie_00",
+   "famille": "village",
+   "style": "port",
+   "type": "librairie",
+   "sous_type": "librairie",
+   "fichier": "village_05.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 36.4,
+   "etages": 2,
+   "triangles_proche": 880,
+   "triangles_loin": 30,
+   "porte": [
+    5.5,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    23.9,
+    21.0
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_librairie_00_loin",
+   "couleurs": {
+    "Wall": [
+     224,
+     206,
+     178
+    ],
+    "Stone": [
+     86,
+     76,
+     70
+    ],
+    "Wood": [
+     58,
+     44,
+     36
+    ],
+    "Roof": [
+     92,
+     72,
+     118
+    ],
+    "Door": [
+     78,
+     56,
+     112
+    ],
+    "Trim": [
+     236,
+     222,
+     190
+    ],
+    "Accent": [
+     178,
+     62,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ]
+   },
+   "budget": 2500,
+   "saute": []
+  }
+ ]
+}

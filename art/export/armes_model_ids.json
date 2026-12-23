@@ -1,0 +1,15 @@
+{
+  "_note": "Assets Model (un GLB par categorie d'arme) envoyes via Open Cloud le 2026-12-21. LoadAsset(id) renvoie un Model contenant un Model par arme (EPE-26, epees_001...). Installes dans ReplicatedStorage.WeaponVisuals/<categorie>/.",
+  "epees": 124881248320256,
+  "arbaletes": 85596453797468,
+  "arcs": 125402919982181,
+  "batons_damnes": 87662685090294,
+  "batons_feu": 75406179083155,
+  "batons_givre": 98157223763493,
+  "batons_lumiere": 123114132178643,
+  "dagues": 83291130216360,
+  "fleaux": 117153517376606,
+  "haches": 123999725702345,
+  "lances": 104999334500843,
+  "masses": 95893874609628
+}

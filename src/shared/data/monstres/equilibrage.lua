@@ -12,7 +12,10 @@ local Equilibrage = {
 	cadences = { rapide = 1.2, normale = 1.7, lente = 2.4, distance = 2.2 },
 
 	m1 = {
-		preparation = { 0.15, 0.35 }, -- selon la taille
+		-- Préparation (s avant le premier impact) selon la masse, lue sur la hauteur : l'annonce doit se lire sur
+		-- téléphone. Les dégâts par seconde ne changent pas : le cycle est fixé par `cadences` (début à début).
+		preparation = { petit = 0.3, moyen = 0.45, gros = 0.7 },
+		masses = { moyen = 3.5, gros = 7 }, -- hauteurs (studs) à partir desquelles un monstre est moyen, gros
 		intervalle = 0.25, -- entre deux coups d'un enchaînement
 		recuperation = 0.25,
 		degats = 0.65, -- total de l'enchaînement, réparti entre ses coups

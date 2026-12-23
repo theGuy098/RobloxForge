@@ -17,6 +17,7 @@ local Hitbox = require(Shared.logic.combat.Hitbox)
 local Profiles = require(Shared.logic.combat.Profiles)
 local AuditLog = require(script.Parent.AuditLog)
 local CombatService = require(script.Parent.CombatService)
+local GameEvents = require(script.Parent.GameEvents)
 local LoadoutService = require(script.Parent.LoadoutService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
@@ -594,10 +595,13 @@ local function onIntent(
 	local aim = Vector3.new(x, y, z)
 	if action == "attack" then
 		attack(actor, yaw, aim)
+		pcall(GameEvents.quest, player, "attacked")
 	elseif action == "skill1" or action == "skill2" or action == "ultimate" then
 		sequence(actor, action, yaw, aim)
+		pcall(GameEvents.quest, player, "skillUsed")
 	elseif action == "dodge" then
 		dodge(actor, yaw, way, false)
+		pcall(GameEvents.quest, player, "dodged")
 	elseif action == "guardStart" then
 		guard(actor, true, yaw)
 	end

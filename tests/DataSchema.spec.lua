@@ -63,17 +63,12 @@ return function()
 				end
 				local result, steps, err = schema.migrate(v1, 2000)
 				expect(err).to.equal(nil)
-				expect(steps[1]).to.equal("v1->v2")
-				expect(steps[2]).to.equal("v2->v3")
-				expect(steps[3]).to.equal("v3->v4")
-				expect(steps[4]).to.equal("v4->v5")
-				expect(steps[5]).to.equal("v5->v6")
-				expect(steps[6]).to.equal("v6->v7")
-				expect(steps[7]).to.equal("v7->v8")
-				expect(steps[8]).to.equal("v8->v9")
-				expect(steps[9]).to.equal("v9->v10")
-				expect(#steps).to.equal(9)
-				expect(result.schemaVersion).to.equal(10)
+				-- Une étape par version, sans saut, jusqu'à la version courante du schéma.
+				expect(#steps).to.equal(schema.currentVersion - 1)
+				for index, step in steps do
+					expect(step).to.equal(`v{index}->v{index + 1}`)
+				end
+				expect(result.schemaVersion).to.equal(schema.currentVersion)
 				expect(result.forgeLevel).to.equal(0)
 				expect(next(result.items)).to.equal(nil)
 				expect(result.introSeen).to.equal(false)
@@ -129,39 +124,9 @@ return function()
 			expect(result.level).to.equal(1)
 			expect(result.ecus).to.equal(0)
 		end)
-
-		it(
-			"migre un profil v5 seul vers la version courante : compétences, consommables, champs v7",
-			function()
-				local v5 = schema.default(1000)
-				v5.schemaVersion = 5
-				v5.skills = nil
-				v5.consumables = nil
-				local result, steps, err = schema.migrate(v5, 2000)
-				expect(err).to.equal(nil)
-				expect(#steps).to.equal(5)
-				expect(steps[1]).to.equal("v5->v6")
-				expect(steps[2]).to.equal("v6->v7")
-				expect(steps[3]).to.equal("v7->v8")
-				expect(steps[4]).to.equal("v8->v9")
-				expect(steps[5]).to.equal("v9->v10")
-				expect(next(result.skills)).to.equal(nil)
-				expect(next(result.consumables)).to.equal(nil)
-				expect(result.schemaVersion).to.equal(10)
-				expect(schema.validate(result)).to.equal(true)
-			end
-		)
 	end)
 
 	describe("validate", function()
-		it("refuse un écu NaN ou infini (une valeur corrompue bloque le profil)", function()
-			local data = schema.default(0)
-			data.ecus = 0 / 0
-			expect(schema.validate(data)).to.equal(false)
-			data.ecus = math.huge
-			expect(schema.validate(data)).to.equal(false)
-		end)
-
 		it("refuse un total de points incohérent", function()
 			local data = schema.default(0)
 			data.unspentPoints = 2

@@ -30,6 +30,53 @@ return function()
 			end
 		end)
 
+		it(
+			"aucune coiffure, barbe ni couvre-chef ne recouvre les yeux, le nez ou la bouche",
+			function()
+				-- Points du visage en studs, dans le repère de la tête : yeux, sourcils, nez, bouche, pour l'écart
+				-- minimal et maximal des yeux (addFace : 0,9 à 1,1).
+				local points = {
+					{ 0, -0.07, -0.59 },
+					{ 0, -0.28, -0.565 },
+				}
+				for _, gap in { 0.9, 1.1 } do
+					for _, side in { -1, 1 } do
+						table.insert(points, { side * 0.21 * gap, 0.08, -0.555 })
+						table.insert(points, { side * 0.215 * gap, 0.215, -0.575 })
+					end
+				end
+				local function covers(part, point)
+					local dx = (point[1] - part.pos[1]) / (part.size[1] / 2)
+					local dy = (point[2] - part.pos[2]) / (part.size[2] / 2)
+					local dz = (point[3] - part.pos[3]) / (part.size[3] / 2)
+					if part.shape == "ball" then
+						return dx * dx + dy * dy + dz * dz < 1
+					end
+					return math.abs(dx) < 1 and math.abs(dy) < 1 and math.abs(dz) < 1
+				end
+				local faults = {}
+				for id, look in looks do
+					-- Les lunettes sont posées devant les yeux exprès.
+					if not table.find(look.extras, "lunettes") then
+						for index = NpcLook.facePartCount + 1, #look.parts do
+							local part = look.parts[index]
+							if part.limb == "Head" then
+								for _, point in points do
+									if covers(part, point) then
+										table.insert(
+											faults,
+											id .. " " .. look.hairStyle .. "/" .. look.headwear
+										)
+									end
+								end
+							end
+						end
+					end
+				end
+				expect(table.concat(faults, ", ")).to.equal("")
+			end
+		)
+
 		it("reste sous le plafond de pièces, sur des membres connus", function()
 			local shapes = { block = true, wedge = true, ball = true, post = true }
 			for _, look in looks do

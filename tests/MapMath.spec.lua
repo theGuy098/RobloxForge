@@ -93,6 +93,15 @@ return function()
 			expect(out).to.equal(nil)
 		end)
 
+		it("accorde 44 pixels de zone cliquable au tactile", function()
+			-- 21 px du centre : hors de la zone souris (14 px), dans la zone tactile (22 px).
+			expect(MapMath.placeAtPixel(places, view, 400 + 21, 400, nil)).to.equal(nil)
+			local touched =
+				MapMath.placeAtPixel(places, view, 400 + 21, 400, nil, MapMath.TOUCH_HIT)
+			expect(touched.id).to.equal("a")
+			expect(MapMath.hitSize(10, MapMath.TOUCH_HIT)).to.equal(44)
+		end)
+
 		it("ne renvoie rien loin de tout lieu", function()
 			local place, d = MapMath.placeAtPixel(places, view, 10, 10, nil)
 			expect(place).to.equal(nil)

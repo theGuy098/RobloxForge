@@ -1,0 +1,1675 @@
+{
+ "lot": "lot_05",
+ "glb": "lot_05.glb",
+ "octets": 378000,
+ "especes": [
+  {
+   "id": "crabe_de_roche",
+   "nom": "Crabe de roche",
+   "region": "rives",
+   "boss": false,
+   "sous_famille": "crabe",
+   "morphotype": "Crustace",
+   "taille_bestiaire": 2.2,
+   "hauteur": 2.2,
+   "bas": 0.0,
+   "largeur": 4.895,
+   "echelle_appliquee": 0.4702,
+   "finesse": 1.0,
+   "triangles": 1866,
+   "pieces": 30,
+   "pivots": {
+    "Corps": [
+     -0.1609,
+     0.8109,
+     0.583
+    ],
+    "P1CuisseD": [
+     -0.9063,
+     0.1527,
+     0.536
+    ],
+    "P1CuisseG": [
+     0.5844,
+     0.1527,
+     0.536
+    ],
+    "P1TarseD": [
+     -1.5175,
+     0.1292,
+     0.9357
+    ],
+    "P1TarseG": [
+     1.1956,
+     0.1292,
+     0.9357
+    ],
+    "P2CuisseD": [
+     -1.1072,
+     0.6934,
+     0.536
+    ],
+    "P2CuisseG": [
+     0.7853,
+     0.6934,
+     0.536
+    ],
+    "P2TarseD": [
+     -1.7184,
+     0.7639,
+     0.9357
+    ],
+    "P2TarseG": [
+     1.3965,
+     0.7639,
+     0.9357
+    ],
+    "P3CuisseD": [
+     -1.0425,
+     1.2106,
+     0.536
+    ],
+    "P3CuisseG": [
+     0.7206,
+     1.2106,
+     0.536
+    ],
+    "P3TarseD": [
+     -1.6537,
+     1.3751,
+     0.9357
+    ],
+    "P3TarseG": [
+     1.3318,
+     1.3751,
+     0.9357
+    ],
+    "PinceBrasD": [
+     -1.1483,
+     0.0116,
+     0.7241
+    ],
+    "PinceBrasG": [
+     0.8264,
+     0.0116,
+     0.7241
+    ],
+    "PinceMainD": [
+     -1.8066,
+     -0.4115,
+     0.9592
+    ],
+    "PinceMainG": [
+     1.4847,
+     -0.4115,
+     0.9592
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     -0.1609,
+     -0.3645,
+     0.7241
+    ]
+   },
+   "roles": {
+    "carapace": {
+     "rgb": [
+      196,
+      58,
+      50
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "dos": {
+     "rgb": [
+      138,
+      34,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "plaque": {
+     "rgb": [
+      240,
+      186,
+      92
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "pattes": {
+     "rgb": [
+      214,
+      104,
+      56
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "pied": {
+     "rgb": [
+      244,
+      222,
+      170
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ventre": {
+     "rgb": [
+      244,
+      214,
+      160
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ivoire": {
+     "rgb": [
+      250,
+      240,
+      214
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      255,
+      236,
+      120
+     ],
+     "mat": "Neon"
+    },
+    "sombre": {
+     "rgb": [
+      70,
+      40,
+      46
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "bouche": {
+     "rgb": [
+      150,
+      36,
+      56
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "cristal": {
+     "rgb": [
+      70,
+      226,
+      196
+     ],
+     "mat": "Neon"
+    }
+   },
+   "parties": {
+    "Corps": {
+     "carapace": [
+      -0.1609,
+      0.7378,
+      0.7006
+     ],
+     "cristal": [
+      -0.1415,
+      1.3645,
+      1.6681
+     ],
+     "dos": [
+      -0.1609,
+      0.7378,
+      1.0788
+     ],
+     "plaque": [
+      -0.1609,
+      0.9617,
+      0.9662
+     ],
+     "ventre": [
+      -0.1609,
+      0.7378,
+      0.3479
+     ]
+    },
+    "P1CuisseD": {
+     "pattes": [
+      -1.1211,
+      0.1508,
+      0.8375
+     ]
+    },
+    "P1CuisseG": {
+     "pattes": [
+      0.8138,
+      0.1546,
+      0.8228
+     ]
+    },
+    "P1TarseD": {
+     "pied": [
+      -1.7118,
+      0.1292,
+      0.5123
+     ]
+    },
+    "P1TarseG": {
+     "pied": [
+      1.4051,
+      0.1292,
+      0.5228
+     ]
+    },
+    "P2CuisseD": {
+     "pattes": [
+      -1.3215,
+      0.7026,
+      0.8332
+     ]
+    },
+    "P2CuisseG": {
+     "pattes": [
+      1.0142,
+      0.692,
+      0.8234
+     ]
+    },
+    "P2TarseD": {
+     "pied": [
+      -1.9373,
+      0.7968,
+      0.5213
+     ]
+    },
+    "P2TarseG": {
+     "pied": [
+      1.6275,
+      0.7869,
+      0.5233
+     ]
+    },
+    "P3CuisseD": {
+     "pattes": [
+      -1.2545,
+      1.4969,
+      0.8264
+     ]
+    },
+    "P3CuisseG": {
+     "pattes": [
+      0.9474,
+      1.4973,
+      0.8263
+     ]
+    },
+    "P3TarseD": {
+     "pied": [
+      -1.8916,
+      1.7164,
+      0.5276
+     ]
+    },
+    "P3TarseG": {
+     "pied": [
+      1.5804,
+      1.7048,
+      0.5213
+     ]
+    },
+    "PinceBrasD": {
+     "carapace": [
+      -1.3167,
+      -0.0725,
+      0.7809
+     ]
+    },
+    "PinceBrasG": {
+     "carapace": [
+      1.0352,
+      -0.1044,
+      0.7696
+     ]
+    },
+    "PinceMainD": {
+     "carapace": [
+      -1.8752,
+      -0.7113,
+      1.1199
+     ],
+     "ivoire": [
+      -1.9526,
+      -1.2273,
+      1.4134
+     ],
+     "plaque": [
+      -1.8694,
+      -0.694,
+      1.4327
+     ]
+    },
+    "PinceMainG": {
+     "carapace": [
+      1.6495,
+      -0.8235,
+      1.2682
+     ],
+     "ivoire": [
+      1.8267,
+      -1.4455,
+      1.6554
+     ],
+     "plaque": [
+      1.6412,
+      -0.8029,
+      1.6582
+     ]
+    },
+    "Tete": {
+     "bouche": [
+      -0.1609,
+      -0.435,
+      0.5125
+     ],
+     "carapace": [
+      -0.1609,
+      -0.3126,
+      0.9532
+     ],
+     "ivoire": [
+      -0.1469,
+      -0.5996,
+      0.4787
+     ],
+     "oeil": [
+      -0.1612,
+      -0.5526,
+      1.1002
+     ],
+     "sombre": [
+      -0.1609,
+      -0.703,
+      1.1096
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_crabe_de_roche__Corps__carapace": {
+     "articulation": "Corps",
+     "role": "carapace",
+     "tris": 34,
+     "centre": [
+      -0.1609,
+      0.7378,
+      0.7006
+     ],
+     "taille": [
+      2.378,
+      2.1586,
+      0.3632
+     ]
+    },
+    "Monstre_crabe_de_roche__Corps__cristal": {
+     "articulation": "Corps",
+     "role": "cristal",
+     "tris": 90,
+     "centre": [
+      -0.1415,
+      1.3645,
+      1.6681
+     ],
+     "taille": [
+      1.0671,
+      0.7605,
+      1.0637
+     ]
+    },
+    "Monstre_crabe_de_roche__Corps__dos": {
+     "articulation": "Corps",
+     "role": "dos",
+     "tris": 51,
+     "centre": [
+      -0.1609,
+      0.7378,
+      1.0788
+     ],
+     "taille": [
+      2.378,
+      2.1586,
+      0.4189
+     ]
+    },
+    "Monstre_crabe_de_roche__Corps__plaque": {
+     "articulation": "Corps",
+     "role": "plaque",
+     "tris": 192,
+     "centre": [
+      -0.1609,
+      0.9617,
+      0.9662
+     ],
+     "taille": [
+      2.7498,
+      1.953,
+      0.7745
+     ]
+    },
+    "Monstre_crabe_de_roche__Corps__ventre": {
+     "articulation": "Corps",
+     "role": "ventre",
+     "tris": 99,
+     "centre": [
+      -0.1609,
+      0.7378,
+      0.3479
+     ],
+     "taille": [
+      2.378,
+      2.1586,
+      0.4702
+     ]
+    },
+    "Monstre_crabe_de_roche__P1CuisseD__pattes": {
+     "articulation": "P1CuisseD",
+     "role": "pattes",
+     "tris": 41,
+     "centre": [
+      -1.1211,
+      0.1508,
+      0.8375
+     ],
+     "taille": [
+      1.1109,
+      0.4469,
+      0.9016
+     ]
+    },
+    "Monstre_crabe_de_roche__P1CuisseG__pattes": {
+     "articulation": "P1CuisseG",
+     "role": "pattes",
+     "tris": 41,
+     "centre": [
+      0.8138,
+      0.1546,
+      0.8228
+     ],
+     "taille": [
+      1.0818,
+      0.4469,
+      0.931
+     ]
+    },
+    "Monstre_crabe_de_roche__P1TarseD__pied": {
+     "articulation": "P1TarseD",
+     "role": "pied",
+     "tris": 15,
+     "centre": [
+      -1.7118,
+      0.1292,
+      0.5123
+     ],
+     "taille": [
+      0.6459,
+      0.322,
+      1.0246
+     ]
+    },
+    "Monstre_crabe_de_roche__P1TarseG__pied": {
+     "articulation": "P1TarseG",
+     "role": "pied",
+     "tris": 15,
+     "centre": [
+      1.4051,
+      0.1292,
+      0.5228
+     ],
+     "taille": [
+      0.6272,
+      0.322,
+      1.0456
+     ]
+    },
+    "Monstre_crabe_de_roche__P2CuisseD__pattes": {
+     "articulation": "P2CuisseD",
+     "role": "pattes",
+     "tris": 41,
+     "centre": [
+      -1.3215,
+      0.7026,
+      0.8332
+     ],
+     "taille": [
+      1.1108,
+      0.4518,
+      0.9101
+     ]
+    },
+    "Monstre_crabe_de_roche__P2CuisseG__pattes": {
+     "articulation": "P2CuisseG",
+     "role": "pattes",
+     "tris": 41,
+     "centre": [
+      1.0142,
+      0.692,
+      0.8234
+     ],
+     "taille": [
+      1.0816,
+      0.4534,
+      0.9298
+     ]
+    },
+    "Monstre_crabe_de_roche__P2TarseD__pied": {
+     "articulation": "P2TarseD",
+     "role": "pied",
+     "tris": 15,
+     "centre": [
+      -1.9373,
+      0.7968,
+      0.5213
+     ],
+     "taille": [
+      0.6906,
+      0.3708,
+      1.0426
+     ]
+    },
+    "Monstre_crabe_de_roche__P2TarseG__pied": {
+     "articulation": "P2TarseG",
+     "role": "pied",
+     "tris": 15,
+     "centre": [
+      1.6275,
+      0.7869,
+      0.5233
+     ],
+     "taille": [
+      0.6665,
+      0.3751,
+      1.0465
+     ]
+    },
+    "Monstre_crabe_de_roche__P3CuisseD__pattes": {
+     "articulation": "P3CuisseD",
+     "role": "pattes",
+     "tris": 76,
+     "centre": [
+      -1.2545,
+      1.4969,
+      0.8264
+     ],
+     "taille": [
+      1.1102,
+      0.9817,
+      0.9237
+     ]
+    },
+    "Monstre_crabe_de_roche__P3CuisseG__pattes": {
+     "articulation": "P3CuisseG",
+     "role": "pattes",
+     "tris": 76,
+     "centre": [
+      0.9474,
+      1.4973,
+      0.8263
+     ],
+     "taille": [
+      1.0806,
+      1.0337,
+      0.9241
+     ]
+    },
+    "Monstre_crabe_de_roche__P3TarseD__pied": {
+     "articulation": "P3TarseD",
+     "role": "pied",
+     "tris": 30,
+     "centre": [
+      -1.8916,
+      1.7164,
+      0.5276
+     ],
+     "taille": [
+      0.7467,
+      0.9631,
+      1.0551
+     ]
+    },
+    "Monstre_crabe_de_roche__P3TarseG__pied": {
+     "articulation": "P3TarseG",
+     "role": "pied",
+     "tris": 30,
+     "centre": [
+      1.5804,
+      1.7048,
+      0.5213
+     ],
+     "taille": [
+      0.7254,
+      0.9863,
+      1.0425
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceBrasD__carapace": {
+     "articulation": "PinceBrasD",
+     "role": "carapace",
+     "tris": 60,
+     "centre": [
+      -1.3167,
+      -0.0725,
+      0.7809
+     ],
+     "taille": [
+      1.2704,
+      1.024,
+      0.7145
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceBrasG__carapace": {
+     "articulation": "PinceBrasG",
+     "role": "carapace",
+     "tris": 60,
+     "centre": [
+      1.0352,
+      -0.1044,
+      0.7696
+     ],
+     "taille": [
+      1.4025,
+      1.1391,
+      0.898
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceMainD__carapace": {
+     "articulation": "PinceMainD",
+     "role": "carapace",
+     "tris": 64,
+     "centre": [
+      -1.8752,
+      -0.7113,
+      1.1199
+     ],
+     "taille": [
+      0.8882,
+      1.1251,
+      0.9992
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceMainD__ivoire": {
+     "articulation": "PinceMainD",
+     "role": "ivoire",
+     "tris": 74,
+     "centre": [
+      -1.9526,
+      -1.2273,
+      1.4134
+     ],
+     "taille": [
+      0.9896,
+      1.1429,
+      0.754
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceMainD__plaque": {
+     "articulation": "PinceMainD",
+     "role": "plaque",
+     "tris": 72,
+     "centre": [
+      -1.8694,
+      -0.694,
+      1.4327
+     ],
+     "taille": [
+      0.6013,
+      0.6626,
+      0.3867
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceMainG__carapace": {
+     "articulation": "PinceMainG",
+     "role": "carapace",
+     "tris": 64,
+     "centre": [
+      1.6495,
+      -0.8235,
+      1.2682
+     ],
+     "taille": [
+      1.1326,
+      1.3528,
+      1.2628
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceMainG__ivoire": {
+     "articulation": "PinceMainG",
+     "role": "ivoire",
+     "tris": 74,
+     "centre": [
+      1.8267,
+      -1.4455,
+      1.6554
+     ],
+     "taille": [
+      1.2413,
+      1.505,
+      1.0177
+     ]
+    },
+    "Monstre_crabe_de_roche__PinceMainG__plaque": {
+     "articulation": "PinceMainG",
+     "role": "plaque",
+     "tris": 72,
+     "centre": [
+      1.6412,
+      -0.8029,
+      1.6582
+     ],
+     "taille": [
+      0.7544,
+      0.8109,
+      0.5078
+     ]
+    },
+    "Monstre_crabe_de_roche__Tete__bouche": {
+     "articulation": "Tete",
+     "role": "bouche",
+     "tris": 48,
+     "centre": [
+      -0.1609,
+      -0.435,
+      0.5125
+     ],
+     "taille": [
+      1.1754,
+      0.4232,
+      0.4702
+     ]
+    },
+    "Monstre_crabe_de_roche__Tete__carapace": {
+     "articulation": "Tete",
+     "role": "carapace",
+     "tris": 148,
+     "centre": [
+      -0.1609,
+      -0.3126,
+      0.9532
+     ],
+     "taille": [
+      1.4576,
+      0.6564,
+      0.8467
+     ]
+    },
+    "Monstre_crabe_de_roche__Tete__ivoire": {
+     "articulation": "Tete",
+     "role": "ivoire",
+     "tris": 44,
+     "centre": [
+      -0.1469,
+      -0.5996,
+      0.4787
+     ],
+     "taille": [
+      1.0152,
+      0.097,
+      0.3263
+     ]
+    },
+    "Monstre_crabe_de_roche__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 112,
+     "centre": [
+      -0.1612,
+      -0.5526,
+      1.1002
+     ],
+     "taille": [
+      1.2202,
+      0.3553,
+      0.3949
+     ]
+    },
+    "Monstre_crabe_de_roche__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 72,
+     "centre": [
+      -0.1609,
+      -0.703,
+      1.1096
+     ],
+     "taille": [
+      0.9968,
+      0.0733,
+      0.2821
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "loup_gris",
+   "nom": "Loup des sillons",
+   "region": "champs_de_sel",
+   "boss": false,
+   "sous_famille": "canide",
+   "morphotype": "Quadrupede",
+   "taille_bestiaire": 3.4,
+   "hauteur": 3.4,
+   "bas": -0.0,
+   "largeur": 6.416,
+   "echelle_appliquee": 0.689,
+   "finesse": 0.7,
+   "triangles": 2989,
+   "pieces": 30,
+   "pivots": {
+    "Bassin": [
+     0.0,
+     1.2773,
+     2.0221
+    ],
+    "Colonne": [
+     0.0,
+     0.2542,
+     2.091
+    ],
+    "Cou": [
+     0.0,
+     -1.3752,
+     2.153
+    ],
+    "CoudeAvD": [
+     -0.3651,
+     -0.8792,
+     1.1609
+    ],
+    "CoudeAvG": [
+     0.3651,
+     -0.8792,
+     1.1609
+    ],
+    "EpauleAvD": [
+     -0.3445,
+     -1.0307,
+     2.0565
+    ],
+    "EpauleAvG": [
+     0.3445,
+     -1.0307,
+     2.0565
+    ],
+    "GenouArD": [
+     -0.4134,
+     1.0568,
+     1.1264
+    ],
+    "GenouArG": [
+     0.4134,
+     1.0568,
+     1.1264
+    ],
+    "HancheArD": [
+     -0.3789,
+     1.3462,
+     2.0221
+    ],
+    "HancheArG": [
+     0.3789,
+     1.3462,
+     2.0221
+    ],
+    "Machoire": [
+     0.0,
+     -1.7541,
+     1.9119
+    ],
+    "PatteArD": [
+     -0.3789,
+     1.5391,
+     0.1757
+    ],
+    "PatteArG": [
+     0.3789,
+     1.5391,
+     0.1757
+    ],
+    "PatteAvD": [
+     -0.3583,
+     -1.1754,
+     0.1343
+    ],
+    "PatteAvG": [
+     0.3583,
+     -1.1754,
+     0.1343
+    ],
+    "Poitrine": [
+     0.0,
+     -0.9963,
+     2.091
+    ],
+    "Queue1": [
+     0.0,
+     1.639,
+     1.9876
+    ],
+    "Queue2": [
+     0.0,
+     2.259,
+     1.781
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     0.0,
+     -1.6852,
+     2.2288
+    ]
+   },
+   "roles": {
+    "dos": {
+     "rgb": [
+      46,
+      54,
+      108
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "corps": {
+     "rgb": [
+      92,
+      114,
+      182
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ventre": {
+     "rgb": [
+      228,
+      232,
+      246
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "pied": {
+     "rgb": [
+      242,
+      178,
+      62
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      255,
+      218,
+      70
+     ],
+     "mat": "Neon"
+    },
+    "ivoire": {
+     "rgb": [
+      250,
+      242,
+      216
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "bouche": {
+     "rgb": [
+      214,
+      84,
+      104
+     ],
+     "mat": "SmoothPlastic"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "corps": [
+      0.0,
+      1.4505,
+      1.8843
+     ]
+    },
+    "Colonne": {
+     "corps": [
+      -0.0,
+      0.2886,
+      2.0353
+     ],
+     "dos": [
+      -0.0,
+      0.3403,
+      2.0565
+     ],
+     "ventre": [
+      -0.0,
+      0.2886,
+      1.6707
+     ]
+    },
+    "CoudeAvD": {
+     "corps": [
+      -0.3651,
+      -0.9836,
+      0.6875
+     ]
+    },
+    "CoudeAvG": {
+     "corps": [
+      0.3651,
+      -0.9836,
+      0.6875
+     ]
+    },
+    "EpauleAvD": {
+     "corps": [
+      -0.3445,
+      -0.8812,
+      1.708
+     ]
+    },
+    "EpauleAvG": {
+     "corps": [
+      0.3445,
+      -0.8812,
+      1.708
+     ]
+    },
+    "GenouArD": {
+     "corps": [
+      -0.4134,
+      1.3856,
+      0.8301
+     ]
+    },
+    "GenouArG": {
+     "corps": [
+      0.4134,
+      1.3856,
+      0.8301
+     ]
+    },
+    "HancheArD": {
+     "corps": [
+      -0.4295,
+      1.4517,
+      1.6776
+     ]
+    },
+    "HancheArG": {
+     "corps": [
+      0.4295,
+      1.4517,
+      1.6776
+     ]
+    },
+    "Machoire": {
+     "bouche": [
+      0.0,
+      -2.3568,
+      1.6565
+     ],
+     "dos": [
+      0.0,
+      -2.3432,
+      1.645
+     ],
+     "ivoire": [
+      -0.0031,
+      -2.3942,
+      1.7674
+     ],
+     "ventre": [
+      0.0,
+      -2.2815,
+      1.5144
+     ]
+    },
+    "PatteArD": {
+     "pied": [
+      -0.3789,
+      1.319,
+      0.1757
+     ]
+    },
+    "PatteArG": {
+     "pied": [
+      0.3789,
+      1.319,
+      0.1757
+     ]
+    },
+    "PatteAvD": {
+     "pied": [
+      -0.3583,
+      -1.3869,
+      0.1343
+     ]
+    },
+    "PatteAvG": {
+     "pied": [
+      0.3583,
+      -1.3869,
+      0.1343
+     ]
+    },
+    "Poitrine": {
+     "corps": [
+      0.0,
+      -1.203,
+      2.0795
+     ],
+     "ventre": [
+      0.0,
+      -1.203,
+      1.6166
+     ]
+    },
+    "Queue1": {
+     "corps": [
+      0.0,
+      1.9809,
+      1.8143
+     ]
+    },
+    "Queue2": {
+     "ventre": [
+      0.0021,
+      2.6076,
+      1.4443
+     ]
+    },
+    "Tete": {
+     "bouche": [
+      0.0,
+      -2.4085,
+      1.8993
+     ],
+     "corps": [
+      0.0,
+      -2.1688,
+      2.6808
+     ],
+     "dos": [
+      0.0,
+      -2.2741,
+      2.3597
+     ],
+     "ivoire": [
+      0.0383,
+      -2.4087,
+      1.9812
+     ],
+     "oeil": [
+      0.0,
+      -2.0729,
+      2.3834
+     ],
+     "ventre": [
+      0.0,
+      -2.2299,
+      2.3908
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_loup_gris__Bassin__corps": {
+     "articulation": "Bassin",
+     "role": "corps",
+     "tris": 84,
+     "centre": [
+      0.0,
+      1.4505,
+      1.8843
+     ],
+     "taille": [
+      1.0821,
+      1.5178,
+      0.9921
+     ]
+    },
+    "Monstre_loup_gris__Colonne__corps": {
+     "articulation": "Colonne",
+     "role": "corps",
+     "tris": 4,
+     "centre": [
+      -0.0,
+      0.2886,
+      2.0353
+     ],
+     "taille": [
+      0.6921,
+      1.2401,
+      0.302
+     ]
+    },
+    "Monstre_loup_gris__Colonne__dos": {
+     "articulation": "Colonne",
+     "role": "dos",
+     "tris": 110,
+     "centre": [
+      -0.0,
+      0.3403,
+      2.0565
+     ],
+     "taille": [
+      0.6921,
+      2.5836,
+      0.689
+     ]
+    },
+    "Monstre_loup_gris__Colonne__ventre": {
+     "articulation": "Colonne",
+     "role": "ventre",
+     "tris": 18,
+     "centre": [
+      -0.0,
+      0.2886,
+      1.6707
+     ],
+     "taille": [
+      0.6921,
+      2.4802,
+      0.4272
+     ]
+    },
+    "Monstre_loup_gris__CoudeAvD__corps": {
+     "articulation": "CoudeAvD",
+     "role": "corps",
+     "tris": 28,
+     "centre": [
+      -0.3651,
+      -0.9836,
+      0.6875
+     ],
+     "taille": [
+      0.4657,
+      0.6629,
+      1.0501
+     ]
+    },
+    "Monstre_loup_gris__CoudeAvG__corps": {
+     "articulation": "CoudeAvG",
+     "role": "corps",
+     "tris": 28,
+     "centre": [
+      0.3651,
+      -0.9836,
+      0.6875
+     ],
+     "taille": [
+      0.4657,
+      0.6629,
+      1.0501
+     ]
+    },
+    "Monstre_loup_gris__EpauleAvD__corps": {
+     "articulation": "EpauleAvD",
+     "role": "corps",
+     "tris": 76,
+     "centre": [
+      -0.3445,
+      -0.8812,
+      1.708
+     ],
+     "taille": [
+      0.7522,
+      0.9508,
+      1.5303
+     ]
+    },
+    "Monstre_loup_gris__EpauleAvG__corps": {
+     "articulation": "EpauleAvG",
+     "role": "corps",
+     "tris": 76,
+     "centre": [
+      0.3445,
+      -0.8812,
+      1.708
+     ],
+     "taille": [
+      0.7522,
+      0.9508,
+      1.5303
+     ]
+    },
+    "Monstre_loup_gris__GenouArD__corps": {
+     "articulation": "GenouArD",
+     "role": "corps",
+     "tris": 40,
+     "centre": [
+      -0.4134,
+      1.3856,
+      0.8301
+     ],
+     "taille": [
+      0.5374,
+      1.1946,
+      1.2266
+     ]
+    },
+    "Monstre_loup_gris__GenouArG__corps": {
+     "articulation": "GenouArG",
+     "role": "corps",
+     "tris": 40,
+     "centre": [
+      0.4134,
+      1.3856,
+      0.8301
+     ],
+     "taille": [
+      0.5374,
+      1.1946,
+      1.2266
+     ]
+    },
+    "Monstre_loup_gris__HancheArD__corps": {
+     "articulation": "HancheArD",
+     "role": "corps",
+     "tris": 60,
+     "centre": [
+      -0.4295,
+      1.4517,
+      1.6776
+     ],
+     "taille": [
+      0.5335,
+      1.105,
+      1.3905
+     ]
+    },
+    "Monstre_loup_gris__HancheArG__corps": {
+     "articulation": "HancheArG",
+     "role": "corps",
+     "tris": 60,
+     "centre": [
+      0.4295,
+      1.4517,
+      1.6776
+     ],
+     "taille": [
+      0.5335,
+      1.105,
+      1.3905
+     ]
+    },
+    "Monstre_loup_gris__Machoire__bouche": {
+     "articulation": "Machoire",
+     "role": "bouche",
+     "tris": 160,
+     "centre": [
+      0.0,
+      -2.3568,
+      1.6565
+     ],
+     "taille": [
+      0.5378,
+      1.2312,
+      0.5721
+     ]
+    },
+    "Monstre_loup_gris__Machoire__dos": {
+     "articulation": "Machoire",
+     "role": "dos",
+     "tris": 37,
+     "centre": [
+      0.0,
+      -2.3432,
+      1.645
+     ],
+     "taille": [
+      0.5512,
+      1.4399,
+      0.5338
+     ]
+    },
+    "Monstre_loup_gris__Machoire__ivoire": {
+     "articulation": "Machoire",
+     "role": "ivoire",
+     "tris": 36,
+     "centre": [
+      -0.0031,
+      -2.3942,
+      1.7674
+     ],
+     "taille": [
+      0.5121,
+      0.7505,
+      0.5544
+     ]
+    },
+    "Monstre_loup_gris__Machoire__ventre": {
+     "articulation": "Machoire",
+     "role": "ventre",
+     "tris": 48,
+     "centre": [
+      0.0,
+      -2.2815,
+      1.5144
+     ],
+     "taille": [
+      0.5512,
+      1.3357,
+      0.7949
+     ]
+    },
+    "Monstre_loup_gris__PatteArD__pied": {
+     "articulation": "PatteArD",
+     "role": "pied",
+     "tris": 162,
+     "centre": [
+      -0.3789,
+      1.319,
+      0.1757
+     ],
+     "taille": [
+      0.5391,
+      1.1023,
+      0.2821
+     ]
+    },
+    "Monstre_loup_gris__PatteArG__pied": {
+     "articulation": "PatteArG",
+     "role": "pied",
+     "tris": 162,
+     "centre": [
+      0.3789,
+      1.319,
+      0.1757
+     ],
+     "taille": [
+      0.5391,
+      1.1023,
+      0.2821
+     ]
+    },
+    "Monstre_loup_gris__PatteAvD__pied": {
+     "articulation": "PatteAvD",
+     "role": "pied",
+     "tris": 162,
+     "centre": [
+      -0.3583,
+      -1.3869,
+      0.1343
+     ],
+     "taille": [
+      0.5134,
+      1.0458,
+      0.2687
+     ]
+    },
+    "Monstre_loup_gris__PatteAvG__pied": {
+     "articulation": "PatteAvG",
+     "role": "pied",
+     "tris": 162,
+     "centre": [
+      0.3583,
+      -1.3869,
+      0.1343
+     ],
+     "taille": [
+      0.5134,
+      1.0458,
+      0.2687
+     ]
+    },
+    "Monstre_loup_gris__Poitrine__corps": {
+     "articulation": "Poitrine",
+     "role": "corps",
+     "tris": 128,
+     "centre": [
+      0.0,
+      -1.203,
+      2.0795
+     ],
+     "taille": [
+      1.1916,
+      2.0669,
+      1.2291
+     ]
+    },
+    "Monstre_loup_gris__Poitrine__ventre": {
+     "articulation": "Poitrine",
+     "role": "ventre",
+     "tris": 200,
+     "centre": [
+      0.0,
+      -1.203,
+      1.6166
+     ],
+     "taille": [
+      1.1377,
+      2.0669,
+      1.3622
+     ]
+    },
+    "Monstre_loup_gris__Queue1__corps": {
+     "articulation": "Queue1",
+     "role": "corps",
+     "tris": 40,
+     "centre": [
+      0.0,
+      1.9809,
+      1.8143
+     ],
+     "taille": [
+      0.5512,
+      1.0801,
+      0.6316
+     ]
+    },
+    "Monstre_loup_gris__Queue2__ventre": {
+     "articulation": "Queue2",
+     "role": "ventre",
+     "tris": 204,
+     "centre": [
+      0.0021,
+      2.6076,
+      1.4443
+     ],
+     "taille": [
+      0.8046,
+      1.2005,
+      1.2288
+     ]
+    },
+    "Monstre_loup_gris__Tete__bouche": {
+     "articulation": "Tete",
+     "role": "bouche",
+     "tris": 112,
+     "centre": [
+      0.0,
+      -2.4085,
+      1.8993
+     ],
+     "taille": [
+      0.5378,
+      1.3484,
+      0.0419
+     ]
+    },
+    "Monstre_loup_gris__Tete__corps": {
+     "articulation": "Tete",
+     "role": "corps",
+     "tris": 74,
+     "centre": [
+      0.0,
+      -2.1688,
+      2.6808
+     ],
+     "taille": [
+      1.2253,
+      2.0281,
+      1.4385
+     ]
+    },
+    "Monstre_loup_gris__Tete__dos": {
+     "articulation": "Tete",
+     "role": "dos",
+     "tris": 350,
+     "centre": [
+      0.0,
+      -2.2741,
+      2.3597
+     ],
+     "taille": [
+      1.0192,
+      1.8674,
+      0.8267
+     ]
+    },
+    "Monstre_loup_gris__Tete__ivoire": {
+     "articulation": "Tete",
+     "role": "ivoire",
+     "tris": 124,
+     "centre": [
+      0.0383,
+      -2.4087,
+      1.9812
+     ],
+     "taille": [
+      0.8702,
+      1.3577,
+      0.9905
+     ]
+    },
+    "Monstre_loup_gris__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 72,
+     "centre": [
+      0.0,
+      -2.0729,
+      2.3834
+     ],
+     "taille": [
+      1.0055,
+      0.2087,
+      0.3115
+     ]
+    },
+    "Monstre_loup_gris__Tete__ventre": {
+     "articulation": "Tete",
+     "role": "ventre",
+     "tris": 132,
+     "centre": [
+      0.0,
+      -2.2299,
+      2.3908
+     ],
+     "taille": [
+      0.9946,
+      1.906,
+      1.3042
+     ]
+    }
+   },
+   "avertissements": []
+  }
+ ]
+}

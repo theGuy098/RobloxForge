@@ -107,6 +107,25 @@ function Styles.geste(style: Style?, membre: string?): string
 	return GESTE_DU_MEMBRE[membre or ""] or "griffes"
 end
 
+-- Réglages d'animation d'une espèce : le style de zone l'emporte (geste du M1 et allure), puis ce que la fiche de
+-- l'espèce porte déjà dans animParams (créatures rares : style et allure de leur rig), puis le geste du membre.
+-- Renvoie une copie ; nil sans définition.
+function Styles.animParams(def: any, style: Style?): any
+	if def == nil then
+		return nil
+	end
+	local params = table.clone(def.animParams)
+	if style and style.m1 then
+		params.style = style.m1
+	elseif params.style == nil then
+		params.style = Styles.geste(nil, def.m1.membre)
+	end
+	if style and style.allure then
+		params.allure = style.allure
+	end
+	return params
+end
+
 -- Fusionne les réglages de style dans la définition d'une espèce (copie, le catalogue reste intact).
 function Styles.appliquer(def: any, style: Style?): any
 	if def == nil or style == nil then

@@ -83,6 +83,9 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 	end)
 	local recipes = {}
 	for _, recipe in CraftRecipeData.recipes do
+		if recipe.hidden and not crafting.hasInputs(data :: any, recipe.id) then
+			continue
+		end
 		table.insert(recipes, {
 			id = recipe.id,
 			station = recipe.station,
@@ -161,7 +164,7 @@ function CraftingService.start()
 					GameEvents.emit,
 					player,
 					"itemCrafted",
-					{ target = output.id, amount = output.count }
+					{ target = output.id, amount = output.count, kind = output.kind }
 				)
 			end
 		end
@@ -194,6 +197,7 @@ function CraftingService.start()
 			humanoid.Health =
 				math.min(humanoid.MaxHealth, humanoid.Health + humanoid.MaxHealth * used.amount)
 			AuditLog.record("consumable_used", { userId = player.UserId, id = consumableId })
+			pcall(GameEvents.quest, player, "potionUsed")
 		end
 		return reply(player, data, ok, reason)
 	end)

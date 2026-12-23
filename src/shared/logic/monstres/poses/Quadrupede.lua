@@ -69,6 +69,8 @@ local GALOP = {
 -- Grands prédateurs : mouvements amples (amplitude) ou posture ramassée.
 local GALOP_AMPLITUDE = 1.1
 local GALOP_POSTURE = -0.08
+-- Fuite au galop : cou relevé (rad) par rapport au galop du prédateur.
+local FUITE_COU = 0.38
 
 local CADENCE_CHARGE = 3 -- cycles par seconde pendant la charge
 
@@ -228,8 +230,10 @@ local function galop(c: Corps, cycle: number)
 	ajoute(pose, "Bassin", { y = 0.03 * a * v, rx = 0.07 * a * math.sin(w - 0.8) })
 	ajoute(pose, "Colonne", { rx = dos })
 	ajoute(pose, "Poitrine", { rx = 0.04 * a * math.sin(w + 0.5) })
-	ajoute(pose, "Cou", { rx = -0.22 - 0.1 * a * math.sin(w) })
-	ajoute(pose, "Tete", { rx = 0.18 - dos * 0.5 })
+	-- Proie en fuite : cou dressé, tête haute et regard devant (le prédateur, lui, garde la tête basse).
+	local leve = if c.allure == "fuite" then FUITE_COU else 0
+	ajoute(pose, "Cou", { rx = -0.22 - 0.1 * a * math.sin(w) + leve })
+	ajoute(pose, "Tete", { rx = 0.18 - dos * 0.5 - leve * 0.5 })
 	ajoute(pose, "Machoire", { rx = -0.2 })
 	ajoute(pose, "Queue1", { rx = -0.25 + 0.2 * a * math.sin(w - 1.5) })
 	ajoute(pose, "Queue2", { rx = -0.05 + 0.25 * a * math.sin(w - 2.5) })
@@ -238,7 +242,7 @@ end
 
 local function course(c: Corps)
 	local cycle = (c.t + c.phase) % 1
-	if c.amplitude >= GALOP_AMPLITUDE or c.posture <= GALOP_POSTURE then
+	if c.amplitude >= GALOP_AMPLITUDE or c.posture <= GALOP_POSTURE or c.allure == "fuite" then
 		galop(c, cycle)
 	else
 		trot(c, cycle)
@@ -363,6 +367,20 @@ local ALLURES: { [string]: Allure } = {
 		tremble = 0,
 		boiteux = 1,
 	},
+	-- Proie qui détale : à la marche presque rien (la fuite se joue à la course), au galop la tête reste haute.
+	fuite = {
+		lev = 1.1,
+		flex = 0.05,
+		affaisse = 0,
+		posY = 0,
+		roulis = 0,
+		tangage = 0.02,
+		lacet = 0.02,
+		ondul = 0,
+		vol = 0,
+		tremble = 0,
+		boiteux = 0,
+	},
 	tremblant = {
 		lev = 1,
 		flex = 0.05,
@@ -413,8 +431,34 @@ end
 ---------------------------------------------------------------------------------------------------
 -- Repos, coups reçus, mort
 
+-- Repos d'un animal nerveux (allure « furtif » : rats, mulots) : petites rafales de reniflement, regards qui claquent
+-- d'un côté puis de l'autre, queue qui fouette, frisson. Ajouté au repos de base, qui reste le même pour les autres.
+local NERVEUX_RAFALE = 1.9 -- période des rafales de reniflement (s)
+local NERVEUX_RENIFLE = 8 -- Hz du reniflement
+local NERVEUX_REGARD = 2.7 -- période des coups d'oeil (s)
+local NERVEUX_QUEUE = 1.3 -- période du fouet de queue (s)
+local NERVEUX_FRISSON = 14 -- Hz du frisson du dos
+
+local function reposNerveux(c: Corps)
+	local t, a, pose = c.t, c.amplitude, c.pose
+	local rafale = math.max(0, math.sin(TAU * (t / NERVEUX_RAFALE + c.phase))) ^ 3
+	local flaire = math.sin(TAU * NERVEUX_RENIFLE * t) * rafale
+	-- tanh(6 sin) : presque un créneau, le regard claque d'un côté à l'autre au lieu de glisser.
+	local regard = math.tanh(6 * math.sin(TAU * (t / NERVEUX_REGARD + c.phase * 3)))
+	local fouet = math.max(0, math.sin(TAU * (t / NERVEUX_QUEUE + c.phase * 2))) ^ 6
+	ajoute(pose, "Cou", { rx = 0.07 * a * flaire, ry = 0.22 * a * regard })
+	ajoute(pose, "Tete", { rx = 0.06 * a * flaire - 0.04 * a * rafale, ry = 0.3 * a * regard })
+	ajoute(pose, "Machoire", { rx = -0.06 * rafale * (0.5 + 0.5 * flaire) })
+	ajoute(pose, "Queue1", { ry = 0.35 * a * fouet * math.sin(TAU * 3 * t) })
+	ajoute(pose, "Queue2", { ry = 0.5 * a * fouet * math.sin(TAU * 3 * t - 0.8) })
+	ajoute(pose, "Racine", { rz = 0.012 * a * math.sin(TAU * NERVEUX_FRISSON * t) * rafale })
+end
+
 local function repos(c: Corps)
 	local t, a, pose = c.t, c.amplitude, c.pose
+	if c.allure == "furtif" then
+		reposNerveux(c)
+	end
 	local souffle = math.sin(TAU * (t / 3.2 + c.phase))
 	-- Le regard balaie et s'attarde de chaque côté.
 	local regard = math.tanh(2.5 * math.sin(TAU * (t / 6.5 + c.phase))) / math.tanh(2.5)
@@ -451,7 +495,7 @@ local function reaction(c: Corps)
 	ajoute(pose, "Machoire", { rx = -0.4 * k })
 	ajoute(pose, "Queue1", { rx = 0.45 * k })
 	ajoute(pose, "Queue2", { rx = 0.3 * k })
-	for _, patte in c.pattes do
+	for _, patte in c.pattes :: any do
 		patte.flechi = 0.35 * k
 	end
 end
@@ -474,7 +518,7 @@ local function etourdi(c: Corps)
 	ajoute(pose, "Machoire", { rx = -0.28 })
 	ajoute(pose, "Queue1", { rx = 0.4, ry = 0.08 * math.sin(w - 1.8) })
 	ajoute(pose, "Queue2", { rx = 0.2 })
-	for _, patte in c.pattes do
+	for _, patte in c.pattes :: any do
 		patte.flechi = 0.3 + 0.1 * math.sin(w)
 		patte.ecart = 0.14
 	end
@@ -785,7 +829,7 @@ local function chargePrepare(c: Corps): Echelle
 	ajoute(pose, "Machoire", { rx = -0.15 * k })
 	ajoute(pose, "Queue1", { rx = -0.35 * k, ry = 0.35 * a * k * math.sin(t * 9) })
 	ajoute(pose, "Queue2", { ry = 0.4 * a * k * math.sin(t * 9 - 1.2) })
-	for _, patte in c.pattes do
+	for _, patte in c.pattes :: any do
 		patte.flechi = 0.55 * k
 	end
 	-- La patte avant droite gratte le sol : levée vers l'avant, traînée vers l'arrière.

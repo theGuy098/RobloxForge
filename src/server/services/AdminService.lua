@@ -16,14 +16,10 @@ local AdminPolicy = require(Shared.logic.AdminPolicy)
 local AdminConfig = require(Shared.data.AdminConfig)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local AuditLog = require(script.Parent.AuditLog)
-local AntiCheatService = require(script.Parent.AntiCheatService)
+local SafeTeleport = require(script.Parent.SafeTeleport)
 local ProgressionService = require(script.Parent.ProgressionService)
 local ForgeService = require(script.Parent.ForgeService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
-
--- Un téléport légitime est signalé par l'anti-triche comme un déplacement anormal : on lui accorde
--- ce délai avant de déplacer le personnage (même valeur que les autres téléports, voir anticheat_integration).
-local TELEPORT_GRACE_SECONDS = 3
 
 -- Identifiant spécial de /give qui désigne les écus plutôt qu'un matériau.
 local ECUS_ITEM = "ecus"
@@ -69,13 +65,12 @@ executors.give = function(args: { [string]: any }, actor: any): (boolean, string
 end
 
 executors.tp = function(args: { [string]: any }, actor: any): (boolean, string?)
-	local character = (actor :: Player).Character
-	if character == nil then
-		return false, "no_character"
+	-- Garde-fou commun : l'arrivée est posée sur un sol vérifié près de (x, z) ; `y` n'est plus utilisé.
+	-- Sans sol sûr (vide, eau, mur, plafond bas), le déplacement est refusé et l'administrateur reste en place.
+	local moved, reason = SafeTeleport.move(actor :: Player, args.x, args.z, nil)
+	if not moved then
+		return false, if reason == "no_character" then reason else "no_safe_ground"
 	end
-	-- Accorder la marge avant le déplacement : sinon le détecteur ramènerait le joueur en arrière.
-	AntiCheatService.grantGrace(actor, TELEPORT_GRACE_SECONDS)
-	character:PivotTo(CFrame.new(args.x, args.y, args.z))
 	return true, nil
 end
 

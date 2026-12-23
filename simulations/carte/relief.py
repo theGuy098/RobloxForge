@@ -220,6 +220,7 @@ for lk in plan["lacs"]:
 
 river_bed = {}
 river_paths = {}
+river_width = {}  # largeur de l'eau en chaque point du tracé (studs du dessin)
 order = ["fleuve_d_aube", "riviere_de_braise", "riviere_de_la_sylve", "fleuve_des_brisants", "riviere_d_ocre",
          "riviere_verte", "fleuve_des_fanges", "riviere_blanche", "oued_des_dunes", "ruisseau_des_titans"]
 rivers = {r["id"]: r for r in plan["fleuves"]}
@@ -273,6 +274,7 @@ for rid in order:
     nearest_bed = bed[np.clip(pid[ni, nj], 0, L - 1)]
     dstuds = dist * CELL
     wide = 70.0 + 190.0 * t  # largeur de l'eau (studs) croissante vers l'aval
+    river_width[rid] = wide
     near_w = wide[np.clip(pid[ni, nj], 0, L - 1)]
     valley = nearest_bed + np.maximum(0, dstuds - near_w * 0.5) * 0.28
     zone = dstuds < 3200
@@ -282,11 +284,174 @@ for rid in order:
 
 h = ndi.gaussian_filter(h, 0.8)
 h = np.where(land, np.maximum(h, 1.0), h)
+
+# --- Carte officielle : docs/refonte/donnees/carte_orrevane.json fait autorité (studs du jeu) ----------
+OFFICIEL = json.load(open(os.path.join(ROOT, "docs", "refonte", "donnees", "carte_orrevane.json"), encoding="utf-8"))
+JEU = 0.5  # échelle du jeu par rapport au dessin
+
+
+def lisse01(a, b, v):
+    t = np.clip((v - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+# Lacs : position et rayon officiels (le Lac Miroir est agrandi). Un lac prend le niveau de la rivière qui le
+# traverse, car trois lacs dominaient la leur (Miroir : 94 studs du dessin). Cuvette recreusée, rives sans mur.
+LACS = []
+for lk in OFFICIEL["lacs"]:
+    cx, cz, rr = lk["x"] / JEU, lk["z"] / JEU, lk["rayon"] / JEU
+    d = np.hypot(X - cx, Z - cz)
+    lits = np.concatenate([river_bed[k][np.hypot(p[:, 0] - cx, p[:, 1] - cz) < rr] for k, p in river_paths.items()])
+    ancien = lake_level[lk["id"]]
+    niveau = max(min(ancien, float(lits.min()) - 2.0 if lits.size else np.inf), 2.0)
+    h = np.where(land & (d < rr), np.minimum(h, niveau - 45.0 * (1 - (d / rr) ** 2)), h)
+    h = np.where(land & (d >= rr) & (d < rr * 2.2), np.minimum(h, niveau + 6.0 + (d - rr) * 0.30), h)
+    # Rive pleine tout autour : le pays voisin, parfois plus bas que l'eau, ne laisse pas le lac suspendu.
+    rive = niveau + 6.0 - np.maximum(0, d - rr - 300.0) * 0.08
+    h = np.where(land & (d >= rr) & (d < rr + 1500.0), np.maximum(h, rive), h)
+    water[(d < rr) & land] = 2
+    lake_level[lk["id"]] = niveau
+    LACS.append({"id": lk["id"], "c": [cx, cz], "r": rr, "niveau": round(niveau, 1)})
+    print(f"{lk['id']} : niveau {ancien * JEU:.0f} -> {niveau * JEU:.0f}, rayon {lk['rayon']} (studs du jeu)")
+
+# Île de la Tour de la Guilde, dans le Lac Miroir : un socle à la forme de l'emprise, façade vers Auréval.
+tour = next(b for b in OFFICIEL["batiments_geants"] if b["id"] == "tour_guilde")
+ax, az = -1000.0 - tour["x"], -1000.0 - tour["z"]
+ax, az = ax / math.hypot(ax, az), az / math.hypot(ax, az)
+px, pz = X * JEU - tour["x"], Z * JEU - tour["z"]
+qx = np.abs(px * az - pz * ax) - tour["emprise"][0] / 2
+qz = np.abs(px * ax + pz * az) - tour["emprise"][1] / 2
+bord = np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0)
+socle = lake_level["lac_miroir"] + (10.0 - np.maximum(0, bord - 40.0) * 0.25) / JEU
+h = np.where(bord < 160.0, np.maximum(h, socle), h)
+water[(bord < 80.0) & (water == 2)] = 0
+
+# --- Retouches dirigées : le Val d'Aube, village de départ (REFONTE_CARTE §6.1, §7.8) ------------------
+# Constat du 23/12/2026 : dans le rayon du village, le relief allait de 47 à 549 studs (pente médiane 0,56),
+# sans rivière à moins de 3 km. On garde la forme du pays (arête au nord, collines au sud), mais on l'adoucit
+# vers le village, puis on creuse un ruisseau qui rejoint le Fleuve d'Aube. Tout est calculé après les tirages
+# aléatoires : le reste du continent ne change pas. Coordonnées ci-dessous en studs du jeu (dessin x 0,5).
+VAL = {
+    "centre": (-250.0, 7150.0),
+    "doux": ((0.0, 0.10), (900.0, 0.15), (1500.0, 0.34), (2300.0, 0.42), (4300.0, 1.0)),  # distance, part du relief gardée
+    "lissage": 170.0,        # écart-type (studs) du lissage qui retire les bosses serrées
+    "socle": 78.0,           # altitude moyenne du fond de vallée d'origine
+    "ruisseau": [(1580.0, 8120.0), (1230.0, 7560.0), (830.0, 7080.0), (330.0, 6850.0), (-180.0, 6800.0), (-690.0, 6660.0),
+                 (-1240.0, 6690.0), (-1850.0, 6520.0), (-2600.0, 6470.0), (-3440.0, 6347.0)],
+    "lit": (90.0, 56.5),     # altitude du lit à la source, puis au droit de la place
+    "largeur": (18.0, 48.0), # largeur de l'eau, de la source à la confluence
+    "colline": {"centre": (-100.0, 7450.0), "sommet": 80.0, "rayon": 330.0, "hauteur": 48.0},  # colosse tombé
+    "gardes": ("ferme_des_sorel", "champ_des_lueurs"),  # lieux qui gardent leur altitude officielle
+}
+
+
+def courbe(pts, pas):
+    """Catmull-Rom centripète simplifiée (uniforme) : points tous les `pas` studs environ."""
+    p = np.array([pts[0], *pts, pts[-1]], float)
+    out = []
+    for a, b, c, d in zip(p[:-3], p[1:-2], p[2:-1], p[3:]):
+        for t in np.linspace(0, 1, max(2, int(np.hypot(*(c - b)) / pas)), endpoint=False):
+            out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t**2 + (3 * b - a - 3 * c + d) * t**3))
+    return np.array([*out, p[-1]])
+
+
+def retoucher_val(h):
+    xw, zw = X * JEU, Z * JEU
+    cx, cz = VAL["centre"]
+    r = np.hypot(xw - cx, zw - cz)
+    fleuve = river_paths["fleuve_d_aube"] * JEU
+    trace = courbe(VAL["ruisseau"], 50.0)
+    fin = int(np.argmin(np.hypot(*(fleuve - trace[-1]).T)))
+    trace[-1] = fleuve[fin]
+    # Lit : descend régulièrement de la source à la place, puis de la place au fleuve.
+    long_ = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(trace, axis=0).T))])
+    place = long_[int(np.argmin(np.hypot(trace[:, 0] - cx, trace[:, 1] - cz)))]
+    lit = np.interp(long_, [0, place, long_[-1]], [*VAL["lit"], float(river_bed["fleuve_d_aube"][fin]) * JEU + 1.0])
+    # Distance au ruisseau et altitude du lit au point le plus proche.
+    dist, bed = np.full((N, N), np.inf), np.zeros((N, N))
+    proche = r < 6000
+    for (ax, az), (bx, bz), la, lb in zip(trace[:-1], trace[1:], lit[:-1], lit[1:]):
+        ux, uz = bx - ax, bz - az
+        t = np.clip(((xw[proche] - ax) * ux + (zw[proche] - az) * uz) / (ux * ux + uz * uz), 0, 1)
+        d = np.hypot(xw[proche] - ax - ux * t, zw[proche] - az - uz * t)
+        mieux = d < dist[proche]
+        dist[proche] = np.where(mieux, d, dist[proche])
+        bed[proche] = np.where(mieux, la + (lb - la) * t, bed[proche])
+    # Fond de vallée : il remonte lentement depuis l'eau. Relief d'origine, lissé puis abaissé vers le village.
+    dd = np.minimum(dist, 1600.0)
+    fond = bed + 2.0 + 0.020 * dd
+    lissee = ndi.gaussian_filter(h * JEU, VAL["lissage"] / (CELL * JEU))
+    ds, parts = zip(*VAL["doux"])
+    part = np.interp(r, ds, parts)
+    part = ndi.gaussian_filter(part, 3)
+    # Le Fleuve d'Aube et Brèchemoulin gardent leur relief : la retouche s'efface à leur approche.
+    d_fleuve = ndi.distance_transform_edt(~((water == 3) & (dist > 400))) * CELL * JEU
+    force = (1 - lisse01(2600.0, 4300.0, r)) * lisse01(150.0, 1100.0, d_fleuve)
+    for nom in VAL["gardes"]:
+        lieu = next(v for v in OFFICIEL["lieux"] if v["id"] == nom)
+        force *= lisse01(200.0, 900.0, np.hypot(xw - lieu["x"], zw - lieu["z"]))
+    cible = fond + part * (lissee - VAL["socle"])
+    # Berges : jamais plus bas que l'eau, et pas plus raides que 0,25 près du ruisseau.
+    cible = np.maximum(cible, bed + 2.0)
+    col = VAL["colline"]
+    dc = np.hypot(xw - col["centre"][0], zw - col["centre"][1])
+    cible += col["hauteur"] * (1 - lisse01(col["sommet"], col["rayon"], dc))
+    out = np.where(proche, h * JEU + (cible - h * JEU) * force, h * JEU)
+    vallon = bed + 1.0 + np.maximum(0, dist - 20.0) * 0.25
+    out = np.where(proche & (dist < 700), np.minimum(out, vallon), out)
+    out = np.where(proche & (dist < CELL * JEU * 1.5), np.maximum(out, bed + 0.5), out)
+    larg = VAL["largeur"]
+    mouille = proche & (dist < CELL * JEU * 0.75) & (water == 0)
+    water[mouille] = 3
+    river_paths["ruisseau_du_val"] = trace / JEU
+    river_bed["ruisseau_du_val"] = lit / JEU
+    river_width["ruisseau_du_val"] = np.interp(long_, [0, long_[-1]], larg) / JEU
+    return np.where(land, np.maximum(out / JEU, 1.0), h)
+
+
+h = retoucher_val(h)
+order.append("ruisseau_du_val")
+
+# --- Cols à créer ou à abaisser : une gorge le long de la route officielle -------------------------------
+# Le profil du chemin ne dépasse jamais la pente donnée ; on creuse, on ne remblaie pas.
+COLS = {  # col : (route, portée autour du col en studs, pente du chemin, demi-largeur du fond, pente des parois)
+    "pas_des_roseaux": ("route_des_roseaux", 3300.0, 0.16, 45.0, 1.15),
+    "col_gele": ("route_du_gel", 3200.0, 0.20, 55.0, 0.95),
+}
+
+
+def tailler_col(h, col, route, portee, pente, fond, paroi):
+    pts = courbe(route["points"], 40.0)
+    pts = pts[np.hypot(pts[:, 0] - col["x"], pts[:, 1] - col["z"]) < portee]
+    long_ = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+    sol = np.array([sample(h, x / JEU, z / JEU) for x, z in pts]) * JEU
+    profil = (sol[None, :] + pente * np.abs(long_[:, None] - long_[None, :])).min(axis=1)
+    profil = ndi.gaussian_filter1d(profil, 4, mode="nearest")
+    plafond = np.full((N, N), np.inf)
+    for (x, z), y in zip(pts, profil):
+        i, j = to_cell(x / JEU, z / JEU)
+        k = int(900 / (CELL * JEU))
+        i0, j0 = max(int(i) - k, 0), max(int(j) - k, 0)
+        f = np.s_[i0:i0 + 2 * k + 2, j0:j0 + 2 * k + 2]
+        d = np.hypot(X[f] * JEU - x, Z[f] * JEU - z)
+        plafond[f] = np.minimum(plafond[f], y + np.maximum(0, d - fond) * paroi)
+    print(f"{col['id']} : point haut du chemin {sol.max():.0f} -> {profil.max():.0f}, bouts {sol[0]:.0f} et {sol[-1]:.0f}")
+    return np.where(land, np.minimum(h, plafond / JEU), h)
+
+
+for col in OFFICIEL["cols"]:
+    if col["id"] in COLS:
+        nom, *reglage = COLS[col["id"]]
+        h = tailler_col(h, col, next(v for v in OFFICIEL["routes"] if v["id"] == nom), *reglage)
 np.save(os.path.join(SORTIE, "hauteur.npy"), h.astype(np.float32))
 np.save(os.path.join(SORTIE, "eau.npy"), water)
 json.dump({k: {"points": [[round(float(a), 1), round(float(b), 1), round(float(c), 1)] for (a, b), c in
-                           zip(river_paths[k], river_bed[k])]} for k in river_paths},
+                           zip(river_paths[k], river_bed[k])],
+               "largeurs": [round(float(w), 1) for w in river_width[k]]} for k in river_paths},
           open(os.path.join(DOCS, "rivieres.json"), "w"), ensure_ascii=False)
+
+json.dump({lk["id"]: {k: lk[k] for k in ("c", "r", "niveau")} for lk in LACS},
+          open(os.path.join(DOCS, "lacs.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 # --- Analyse : pente, formes de relief, vérifications du doc 05 (section 3 et 11) ----------------------
 gy, gx = np.gradient(h, CELL)

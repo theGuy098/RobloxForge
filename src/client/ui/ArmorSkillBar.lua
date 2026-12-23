@@ -11,7 +11,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
+local HudLayout = require(Shared.logic.HudLayout)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
 
 local ArmorSkillBar = {}
 
@@ -24,8 +26,9 @@ local TINTS: { [string]: Color3 } = {
 }
 
 function ArmorSkillBar.start()
-	local touch = UserInputService.TouchEnabled
-	local side = if touch then 52 else 56
+	local touch = TouchMode.isTouch()
+	local style = HudLayout.style
+	local side = if touch then HudLayout.ARMOR_SIDE else 56
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "ArmorSkillBar"
 	gui.ResetOnSpawn = false
@@ -34,8 +37,14 @@ function ArmorSkillBar.start()
 
 	local holder = Theme.frame(gui, Theme.colors.panel, UDim2.fromOffset(side * 3 + 16, side))
 	holder.BackgroundTransparency = 1
-	holder.AnchorPoint = Vector2.new(0, 1)
-	holder.Position = UDim2.new(0, 24, 1, -78)
+	if touch then
+		-- Tactile : rangée centrée juste au-dessus de la barre de compétences, position lue dans HudLayout.
+		-- L'ancien coin bas gauche recouvrait le joystick.
+		TouchMode.place(holder, "armorbar")
+	else
+		holder.AnchorPoint = Vector2.new(0, 1)
+		holder.Position = UDim2.new(0, 24, 1, -78)
+	end
 
 	local readyAt: { [string]: number } = {}
 	local cooldowns: { [string]: number } = {}
@@ -64,13 +73,14 @@ function ArmorSkillBar.start()
 
 	for index, slot in SLOTS do
 		local button = Theme.button(holder, "", Theme.colors.panelAlt, UDim2.fromOffset(side, side))
-		button.Position = UDim2.fromOffset((index - 1) * (side + 8), 0)
+		button.Position = UDim2.fromOffset((index - 1) * (side + HudLayout.SKILL_GAP), 0)
 		button.ClipsDescendants = true
 		Theme.corner(button, 10)
 		local stroke = Instance.new("UIStroke")
 		stroke.Thickness = 2
 		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 		stroke.Parent = button
+		TouchMode.bindPress(button, stroke, Theme.colors.panel)
 		local name = Theme.label(button, "", 10)
 		name.Name = "Name"
 		name.Size = UDim2.new(1, -4, 1, -4)
@@ -78,6 +88,14 @@ function ArmorSkillBar.start()
 		name.AutomaticSize = Enum.AutomaticSize.None
 		name.TextXAlignment = Enum.TextXAlignment.Center
 		name.TextYAlignment = Enum.TextYAlignment.Center
+		if touch then
+			-- Boutons de 48 px : le nom se réduit pour tenir, sans passer sous 12 px.
+			name.TextScaled = true
+			local limit = Instance.new("UITextSizeConstraint")
+			limit.MinTextSize = 12
+			limit.MaxTextSize = 15
+			limit.Parent = name
+		end
 		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
 		shade.Position = UDim2.fromScale(0, 1)
@@ -127,6 +145,9 @@ function ArmorSkillBar.start()
 		holder.Visible = anyWorn
 	end
 
+	-- Dernier état affiché par case : prêt ou en recharge (écriture seulement au changement).
+	local cooling: { [string]: boolean } = {}
+
 	local lastRefresh = 0
 	RunService.RenderStepped:Connect(function()
 		local now = os.clock()
@@ -145,9 +166,18 @@ function ArmorSkillBar.start()
 				entry.shade.Size =
 					UDim2.fromScale(1, math.min(1, remaining / (cooldowns[piece.skillId] or 8)))
 				entry.timer.Text = tostring(math.ceil(remaining))
+				if not cooling[slot] then
+					cooling[slot] = true
+					entry.shade.BackgroundTransparency = style.shadeTransparency
+					entry.stroke.Transparency = 0.45
+				end
 			else
 				entry.shade.Size = UDim2.fromScale(1, 0)
 				entry.timer.Text = ""
+				if cooling[slot] then
+					cooling[slot] = false
+					entry.stroke.Transparency = 0
+				end
 			end
 		end
 	end)

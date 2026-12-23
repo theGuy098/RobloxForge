@@ -216,8 +216,7 @@ def sweep(P, pts, radii, sides=6, mod=None, tip=True, cap0=True, flat=1.0, twist
 def hull(P, pts):
     vs = [P.v(p) for p in pts]
     res = bmesh.ops.convex_hull(P.bm, input=vs)
-    junk = list({id(g): g for g in res.get("geom_interior", []) + res.get("geom_unused", [])}.values())
-    junk = list(set(junk))
+    junk = res.get("geom_interior", []) + res.get("geom_unused", [])
     if junk:
         bmesh.ops.delete(P.bm, geom=junk, context="VERTS")
     return vs
@@ -631,7 +630,7 @@ def mushroom(P, rng, o, base, H, sr, R, capH, kind="dome", *, lean=(0.0, 0.0), t
     return cap
 
 
-def firefly(P, rng, c, s, yaw=0.0, glowkey="Glow", bodykey="Trunk", wingkey="Foliage_B"):
+def firefly(P, rng, c, s, yaw=0.0, glowkey="Glow", bodykey="Trunk", wingkey="Foliage_A"):
     """Luciole : tete, thorax, abdomen lumineux, deux ailes, pattes et antennes."""
     c = Vector(c)
     M = Matrix.Rotation(yaw, 3, "Z")
@@ -1132,7 +1131,7 @@ def build_model(m, fast):
         tris = {k: p.tris() for k, p in P.items() if not p.empty()}
         if tris and max(tris.values()) <= PART_TRI_LIMIT and sum(tris.values()) <= MODEL_TRI_LIMIT and len(tris) <= 6:
             return P, tris, q
-        assert len(tris) <= 6, f"{m['name']}: {len(tris)} pieces {sorted(tris)}"
+        assert len(tris) <= 6, f"{m['name']}: {len(tris)} pieces"
         for p in P.values():
             p.bm.free()
         q *= 0.82
@@ -1188,7 +1187,7 @@ def update_manifest(entries, partial):
     for e in entries:
         old[e["nom"]] = e
     data = {
-        "version": 1, "domaine": os.path.basename(OUT),
+        "version": 1, "domaine": "fantastique",
         "unite": "1 unite = 1 stud, base en z=0 (Blender, Z haut ; GLB : Y haut). Stalactites : ancrage au plafond a z=0, pendent vers -Z",
         "pieces": {"Trunk": "pieds, racines, cordes, bois", "Foliage_A": "dessous, lamelles, ailes", "Foliage_B": "chapeaux, feuillage",
                    "Accent": "pois, ecailles, cristaux sombres, minerai, eau", "Glow": "lumineux (Neon) : spores, cristaux, runes",

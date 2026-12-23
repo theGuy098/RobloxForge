@@ -48,6 +48,9 @@ local function ensureGui(): ScreenGui
 	screen.Name = "LoadingScreen"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
+	-- Fond plein écran : sans cela, le fond reste dans la zone sûre et laisse voir le monde de chaque côté de
+	-- l'encoche (constaté sur 814 x 380 simulé, capture 1228). Titre, astuce et barre sont centrés : rien ne bouge.
+	screen.ScreenInsets = Enum.ScreenInsets.None
 	-- Au-dessus du HUD et des menus, pour que rien ne se voie pendant le chargement.
 	screen.DisplayOrder = 100
 	screen.Enabled = false
@@ -65,16 +68,18 @@ local function ensureGui(): ScreenGui
 	local title = Theme.title(root, GAME_TITLE)
 	title.AutomaticSize = Enum.AutomaticSize.None
 	title.Size = UDim2.new(1, 0, 0, 70)
-	title.Position = UDim2.fromScale(0, 0.36)
+	-- Mobile (375 px de haut) : le bloc titre / astuce / barre remonte pour ne pas se chevaucher.
+	local compact = isTouchDevice()
+	title.Position = UDim2.fromScale(0, if compact then 0.2 else 0.36)
 	title.TextXAlignment = Enum.TextXAlignment.Center
 	title.TextSize = 56
 	title.TextColor3 = Theme.colors.cream
 
 	local tip = Theme.label(root, "", 20, Theme.colors.cream)
 	tip.AutomaticSize = Enum.AutomaticSize.None
-	tip.Size = UDim2.new(0.7, 0, 0, 64)
+	tip.Size = if compact then UDim2.new(0.8, 0, 0, 84) else UDim2.new(0.7, 0, 0, 64)
 	tip.AnchorPoint = Vector2.new(0.5, 0)
-	tip.Position = UDim2.fromScale(0.5, 0.5)
+	tip.Position = UDim2.fromScale(0.5, if compact then 0.46 else 0.5)
 	tip.TextXAlignment = Enum.TextXAlignment.Center
 	tip.TextYAlignment = Enum.TextYAlignment.Top
 
@@ -82,7 +87,7 @@ local function ensureGui(): ScreenGui
 	local track = Theme.frame(root, Theme.colors.backdrop, UDim2.new(0.4, 0, 0, 12))
 	track.BackgroundTransparency = 1
 	track.AnchorPoint = Vector2.new(0.5, 0)
-	track.Position = UDim2.fromScale(0.5, 0.66)
+	track.Position = UDim2.fromScale(0.5, if compact then 0.78 else 0.66)
 	local _, updateBar = Theme.bar(track, Theme.colors.warn, 12)
 
 	gui = screen

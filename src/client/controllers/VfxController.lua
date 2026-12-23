@@ -138,7 +138,8 @@ for _, list in SkillData.classes do
 end
 
 -- Monstres dont le coup annoncé a été interrompu (étourdissement, abandon).
-local interrupted: { [Instance]: number } = {}
+-- Clés faibles : un monstre détruit ne reste pas retenu par cette table.
+local interrupted: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 local function flat(vector: Vector3): Vector3
 	return Vector3.new(vector.X, 0, vector.Z)
@@ -255,7 +256,8 @@ local function playSkill(effect: any, def: any, context: VfxPlayer.Context)
 		windup,
 		function(position: Vector3): Vector3
 			return VfxPlayer.ground(position, context)
-		end
+		end,
+		VfxPlayer.density()
 	)
 	SfxController.custom(`cls.{motif.family}.cast`, context.casterPosition, false, 0.7)
 	classFx(motif, context, context.casterPosition, "cast")
@@ -376,7 +378,8 @@ local function watchWarning(disc: Instance)
 		profile.windupSeconds,
 		function(position: Vector3): Vector3
 			return VfxPlayer.ground(position, context)
-		end
+		end,
+		VfxPlayer.density()
 	)
 	disc.AncestryChanged:Connect(function(_, parent: Instance?)
 		if parent ~= nil then

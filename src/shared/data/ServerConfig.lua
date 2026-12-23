@@ -45,7 +45,7 @@ local ServerConfig: ServerConfig = {
 		cliffWalls = true, -- parois de roche du plateau
 		caveAmbience = true, -- ambiance des grottes
 		music = true, -- musique par région (silencieuse tant qu'aucun asset n'est renseigné)
-		dayNightWeather = false, -- cycle jour/nuit et météo : à régler à l'oeil avant activation
+		dayNightWeather = true, -- cycle jour/nuit, météo et lumières du soir : images contrôlées aux six heures clés
 		audioMix = false, -- groupes de volumes ; SfxController gère déjà les volumes
 		bossTelegraph = false, -- annonces de phase et télégraphes des boss : à valider en Studio
 		settingsScreen = false, -- panneau de réglages (à ouvrir via SettingsScreen.toggle)
@@ -63,7 +63,7 @@ local ServerConfig: ServerConfig = {
 		training = false, -- mannequin d'entraînement + mode spectateur
 		dialogue = false, -- arbres de dialogue serveur : à valider en Studio
 		monetisation = false, -- achats : seulement après renseignement des productId (MonetisationData)
-		quests = false, -- tutoriel + quête principale : les appels notify() ne sont pas encore posés
+		quests = true, -- tutoriel, quête principale et quêtes secondaires : déroulés de bout en bout par les tests
 		rewards = false, -- récompense quotidienne, succès, réputation : à valider en Studio
 		cinematics = false, -- cinématiques (caméra scriptée) : à valider en Studio
 		social = false, -- groupe + chat filtré (TextService) : à valider en Studio avant activation
@@ -74,12 +74,12 @@ local ServerConfig: ServerConfig = {
 		-- Évènements en direct : notes de patch et retours joueurs (filtrage TextService à valider en Studio).
 		liveOps = false,
 		-- Bandeau d'indice du tutoriel : dépend de `quests`, ne jamais l'activer seul.
-		tutorialHints = false,
+		tutorialHints = true,
 		-- Évènements mondiaux (boss mondial à horaire fixe, saisons) : annonce et bandeau, à valider en Studio.
 		worldEvents = false,
 		-- Guidage vers l'objectif de la quête principale (flèche à l'écran, passage gratuit par le passeur,
 		-- désactivable). Dépend de `quests` : ne jamais l'activer seul. À valider en Studio.
-		guide = false,
+		guide = true,
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",

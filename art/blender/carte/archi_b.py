@@ -2985,7 +2985,7 @@ def main():
                      "fanges": ("cabane", "grande_maison", "boutique", "halle")}
             items = []
             for st in STYLES:
-                items += [sheet[f"{st}_{k}"] for k in tuple(order[st]) + SHEET_PICK if f"{st}_{k}" in sheet]
+                items += [sheet[f"{st}_{k}"] for k in order[st]] + [sheet[f"{st}_{k}"] for k in SHEET_PICK]
             cols = 8
         render_sheet(items, opt["prev"], cols, opt["fast"], labels=len(items) <= 24)
         print("apercu", opt["prev"], f"{time.time() - t0:.0f}s", flush=True)

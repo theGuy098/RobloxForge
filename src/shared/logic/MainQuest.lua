@@ -241,8 +241,68 @@ function MainQuest.advance(state: State, event: Event, data: Data?): (State, { C
 	return nextState, changes
 end
 
+-- Remet d'aplomb un état enregistré quand la chaîne a gagné des quêtes depuis la dernière connexion.
+-- Une quête insérée au milieu de la chaîne (ou ajoutée à sa fin) ne doit ni être sautée en silence ni faire
+-- perdre quoi que ce soit : `done` n'est jamais modifié, et aucune quête déjà finie n'est refaite.
+--   1. Joueur à l'entrée d'une quête (premier objectif, aucun compteur) dont une quête précédente n'est pas
+--      faite : il revient à la première quête manquante.
+--   2. Joueur qui avait fini toute la chaîne (`current` vide) alors qu'elle s'est prolongée : il reprend à la
+--      suite de sa dernière quête faite. Les quêtes insérées avant elle restent à l'état « non faites ».
+-- Un joueur en cours de quête (objectif avancé ou compteur entamé) n'est jamais déplacé. Renvoie un nouvel état.
+function MainQuest.reconcile(state: State, data: Data?): State
+	local source = data or MainQuestData
+	local result = copyState(state)
+	local byId: { [string]: Quest } = {}
+	local following: { [string]: Quest } = {}
+	for _, quest in source.quests do
+		byId[quest.id] = quest
+		if quest.prev ~= nil then
+			following[quest.prev] = quest
+		end
+	end
+
+	if result.current ~= nil then
+		local quest = byId[result.current]
+		if quest ~= nil and result.index == 1 and result.count == 0 then
+			local guard = 0
+			while
+				quest.prev ~= nil
+				and result.done[quest.prev] ~= true
+				and byId[quest.prev] ~= nil
+				and guard <= #source.quests
+			do
+				quest = byId[quest.prev] :: Quest
+				guard += 1
+			end
+			result.current = quest.id
+		end
+		return result
+	end
+
+	-- Chaîne terminée : dernière quête faite, dans l'ordre de la chaîne.
+	local last: Quest? = nil
+	local cursor: Quest? = byId[source.firstId]
+	local guard = 0
+	while cursor ~= nil and guard <= #source.quests do
+		if result.done[cursor.id] == true then
+			last = cursor
+		end
+		cursor = following[cursor.id]
+		guard += 1
+	end
+	if last ~= nil then
+		local successor = following[last.id]
+		if successor ~= nil and result.done[successor.id] ~= true then
+			result.current = successor.id
+			result.index = 1
+			result.count = 0
+		end
+	end
+	return result
+end
+
 -- Vérifie la cohérence des données : identifiants, chaînage sans cycle, niveaux croissants,
--- objectifs complets. `catalog` (facultatif) : { npcs, places, zones, materials } en ensembles de
+-- objectifs complets. `catalog` (facultatif) : { npcs, places, zones, bosses, materials } en ensembles de
 -- chaînes ; quand il est fourni, chaque identifiant référencé doit y figurer.
 -- Renvoie la liste des erreurs, vide si les données sont correctes.
 function MainQuest.validate(data: Data?, catalog: any?): { string }
@@ -340,7 +400,11 @@ function MainQuest.validate(data: Data?, catalog: any?): { string }
 				elseif objective.type == "reach" then "places"
 				elseif objective.type == "kill" then "zones"
 				else "materials"
-			if not known(targetGroup, objective.target) then
+			-- Un objectif d'abattage vise une zone, ou un boss précis (fin d'acte) du catalogue `bosses`.
+			if
+				not known(targetGroup, objective.target)
+				and not (objective.type == "kill" and known("bosses", objective.target))
+			then
 				table.insert(errors, where .. " : cible inconnue « " .. objective.target .. " »")
 			end
 		end

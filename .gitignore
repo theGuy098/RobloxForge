@@ -15,4 +15,33 @@ tools/luau/globalTypes.d.luau
 
 # Sauvegardes locales avant refonte
 backups/
-tools/monstres/lua/dump_params.luau
+
+# --- Dépôt PUBLIC : ce qui ne doit jamais partir (23 décembre 2026) ---
+# Transcriptions de conversations et données personnelles
+C--Users-*/
+*.jsonl
+# Secrets
+.env*
+credentials.json
+token_*.json
+user_profile.json
+asset_keys*.json
+*.pem
+*.key
+# État local de la session Studio (verrous, archives reçues, sauvegardes, journaux) ; les skills restent partagés
+.claude/*
+!.claude/skills/
+place/
+.ruff_cache/
+tools_tmp_/
+# Doublons lourds et fichiers de travail
+assets_src/lot_assets3d_2026-12-21/
+*.blend1
+Thumbs.db
+# Images de référence envoyées par le créateur (droits inconnus)
+art/references/
+
+# Fichiers dérivés, refabriqués par les outils
+art/export/carte_lots/
+art/preview/monstres_v2/*/
+docs/captures/*.zip

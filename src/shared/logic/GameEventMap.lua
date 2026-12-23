@@ -84,13 +84,13 @@ local function monsterKilled(fields: { [string]: any }): (Plan?, string?)
 		return nil, "invalid_payload"
 	end
 	local quests = {}
+	local stats: { StatSignal } = { { stat = "monsters_killed", delta = 1 } }
 	if zone ~= nil then
 		table.insert(quests, quest("kill", { target = zone }))
+		-- Succès « par zone » : ils ne portent que sur les zones du bestiaire (zone_rives, zone_champs_de_sel...).
+		table.insert(stats, { stat = "zone_monsters_killed", key = zone, delta = 1 })
 	end
-	return {
-		quests = quests,
-		stats = { { stat = "monsters_killed", delta = 1 } },
-	}, nil
+	return { quests = quests, stats = stats }, nil
 end
 
 -- Un boss : objectif « abattre » de l'intrigue (cible = identifiant du boss), plus les succès globaux et par boss.
@@ -163,12 +163,17 @@ local function itemCrafted(fields: { [string]: any }): (Plan?, string?)
 	if item == nil or not validAmountField or amount == nil then
 		return nil, "invalid_payload"
 	end
+	local stats: { StatSignal } = { { stat = "items_crafted", delta = amount } }
+	-- Une potion ou un plat compte aussi pour « Cuisine de route » (CraftRecipeData : output.kind).
+	if fields.kind == "consumable" then
+		table.insert(stats, { stat = "consumables_crafted", delta = amount })
+	end
 	return {
 		quests = {
 			quest("crafted", {}),
 			quest("craft", { target = item, amount = amount }),
 		},
-		stats = { { stat = "items_crafted", delta = amount } },
+		stats = stats,
 	},
 		nil
 end
@@ -179,6 +184,60 @@ local function weaponForged(_fields: { [string]: any }): (Plan?, string?)
 		quests = {},
 		stats = { { stat = "weapons_forged", delta = 1 } },
 	}, nil
+end
+
+-- Un butin reçu hors coffre et hors récolte (monstre, gibier, boss) : le tutoriel le compte comme « butin ramassé ».
+-- Le monde local n'a aucun coffre (les coffres sont placés d'après le continent) : sans ce fait, l'étape
+-- « Ramasser un butin », non facultative, ne pouvait pas se valider.
+local function lootCollected(_fields: { [string]: any }): (Plan?, string?)
+	return { quests = { quest("lootPicked", {}) }, stats = {} }, nil
+end
+
+-- Niveaux gagnés d'un coup (une montée peut en donner plusieurs) : succès « Ascension ».
+local function levelGained(fields: { [string]: any }): (Plan?, string?)
+	local amount, valid = optionalAmount(fields)
+	if not valid or amount == nil then
+		return nil, "invalid_payload"
+	end
+	return { quests = {}, stats = { { stat = "level_reached", delta = amount } } }, nil
+end
+
+-- Un achat réussi chez un marchand : succès « Client fidèle ».
+local function shopPurchase(_fields: { [string]: any }): (Plan?, string?)
+	return { quests = {}, stats = { { stat = "shop_purchases", delta = 1 } } }, nil
+end
+
+-- Une quête rendue. `kind` : "side" (quête secondaire : succès « Mains utiles » et ses cousins par zone, dont
+-- `zone` est la zone de chasse du donneur) ou "main" (étape de l'intrigue : succès « Premier chapitre »).
+-- Le serveur n'émet ce fait qu'une fois par quête, au moment où elle passe à « faite ».
+local function questCompleted(fields: { [string]: any }): (Plan?, string?)
+	local kind = fields.kind
+	if kind ~= "side" and kind ~= "main" then
+		return nil, "invalid_payload"
+	end
+	local zone, valid = optionalId(fields, "zone")
+	if not valid then
+		return nil, "invalid_payload"
+	end
+	local stats: { StatSignal } = {}
+	if kind == "main" then
+		table.insert(stats, { stat = "main_quests_done", delta = 1 })
+	else
+		table.insert(stats, { stat = "quests_done", delta = 1 })
+		if zone ~= nil then
+			table.insert(stats, { stat = "zone_quests_done", key = zone, delta = 1 })
+		end
+	end
+	return { quests = {}, stats = stats }, nil
+end
+
+-- Une ville ou un relais découvert pour la première fois (la découverte est enregistrée dans le profil : ce fait
+-- n'est donc émis qu'une fois par lieu et par joueur) : succès « Hôte de passage ».
+local function townVisited(fields: { [string]: any }): (Plan?, string?)
+	if requiredId(fields, "target") == nil then
+		return nil, "invalid_payload"
+	end
+	return { quests = {}, stats = { { stat = "towns_visited", delta = 1 } } }, nil
 end
 
 -- Calcule ce qu'un fait de jeu produit. Renvoie le plan, ou nil et la raison du refus :
@@ -203,6 +262,16 @@ function GameEventMap.plan(eventName: string, payload: any): (Plan?, string?)
 		return itemCrafted(fields)
 	elseif eventName == "weaponForged" then
 		return weaponForged(fields)
+	elseif eventName == "lootCollected" then
+		return lootCollected(fields)
+	elseif eventName == "levelGained" then
+		return levelGained(fields)
+	elseif eventName == "shopPurchase" then
+		return shopPurchase(fields)
+	elseif eventName == "questCompleted" then
+		return questCompleted(fields)
+	elseif eventName == "townVisited" then
+		return townVisited(fields)
 	end
 	return nil, "unknown_event"
 end

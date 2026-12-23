@@ -1,0 +1,224 @@
+{
+ "Arbre_pin_noir_03": {
+  "triangles": {
+   "Trunk": 200,
+   "Accent": 117,
+   "Foliage_B": 84,
+   "Foliage_A": 231
+  },
+  "total": 632,
+  "taille": [
+   24.34,
+   26.3,
+   26.06
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    83,
+    73
+   ],
+   "Foliage_A": [
+    18,
+    97,
+    34
+   ],
+   "Foliage_B": [
+    52,
+    117,
+    52
+   ],
+   "Accent": [
+    101,
+    144,
+    95
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_pin_noir_v2_01": {
+  "triangles": {
+   "Trunk": 200,
+   "Foliage_A": 224,
+   "Foliage_B": 89,
+   "Accent": 119
+  },
+  "total": 632,
+  "taille": [
+   29.36,
+   30.4,
+   27.94
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    83,
+    73
+   ],
+   "Foliage_A": [
+    13,
+    97,
+    32
+   ],
+   "Foliage_B": [
+    56,
+    124,
+    41
+   ],
+   "Accent": [
+    114,
+    160,
+    94
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_pin_noir_v2_02": {
+  "triangles": {
+   "Trunk": 200,
+   "Foliage_B": 81,
+   "Accent": 129,
+   "Foliage_A": 222
+  },
+  "total": 632,
+  "taille": [
+   29.52,
+   31.0,
+   33.08
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    83,
+    73
+   ],
+   "Foliage_A": [
+    13,
+    97,
+    32
+   ],
+   "Foliage_B": [
+    56,
+    124,
+    41
+   ],
+   "Accent": [
+    114,
+    160,
+    94
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_saule_tetard_01": {
+  "triangles": {
+   "Trunk": 202,
+   "Accent": 62,
+   "Foliage_A": 337,
+   "Foliage_B": 97
+  },
+  "total": 698,
+  "taille": [
+   17.53,
+   16.66,
+   16.31
+  ],
+  "couleurs": {
+   "Trunk": [
+    108,
+    91,
+    68
+   ],
+   "Foliage_A": [
+    87,
+    128,
+    49
+   ],
+   "Foliage_B": [
+    151,
+    178,
+    80
+   ],
+   "Accent": [
+    201,
+    214,
+    133
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_saule_tetard_02": {
+  "triangles": {
+   "Trunk": 202,
+   "Foliage_B": 96,
+   "Foliage_A": 339,
+   "Accent": 61
+  },
+  "total": 698,
+  "taille": [
+   17.03,
+   17.03,
+   16.41
+  ],
+  "couleurs": {
+   "Trunk": [
+    108,
+    91,
+    68
+   ],
+   "Foliage_A": [
+    87,
+    128,
+    49
+   ],
+   "Foliage_B": [
+    151,
+    178,
+    80
+   ],
+   "Accent": [
+    201,
+    214,
+    133
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_saule_tetard_03": {
+  "triangles": {
+   "Trunk": 202,
+   "Foliage_A": 336,
+   "Foliage_B": 104,
+   "Accent": 56
+  },
+  "total": 698,
+  "taille": [
+   16.46,
+   17.8,
+   17.91
+  ],
+  "couleurs": {
+   "Trunk": [
+    108,
+    91,
+    68
+   ],
+   "Foliage_A": [
+    87,
+    128,
+    49
+   ],
+   "Foliage_B": [
+    151,
+    178,
+    80
+   ],
+   "Accent": [
+    201,
+    214,
+    133
+   ]
+  },
+  "famille": "tree"
+ }
+}

@@ -6,6 +6,7 @@ local GuiService = game:GetService("GuiService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Strings = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").data.Strings)
+local PressFeedback = require(script.Parent.PressFeedback)
 local Theme = require(script.Parent.Theme)
 
 export type Page = {
@@ -16,6 +17,22 @@ export type Page = {
 }
 
 local PageManager = {}
+
+-- Appareil tactile (paysage : 667×375 au minimum). Exposé pour que les pages adaptent leurs tailles.
+PageManager.touch = UserInputService.TouchEnabled
+
+-- Sur tactile, une page occupe tout l'écran d'interface (le HUD passe derrière) : aucune marge.
+local TOUCH_SIDE_MARGIN = 0
+local TOUCH_TOP = 0
+local TOUCH_BOTTOM = 0
+local HEADER_HEIGHT = 54
+local CONTENT_PADDING = 14
+local SCROLLBAR = 8
+local WINDOW_MAX = Vector2.new(820, 640)
+
+-- Carte d'état (vide, chargement, erreur) : pastille et espacements en pixels.
+local STATE_BADGE = 44
+local STATE_PADDING = 14
 
 -- Animation d'ouverture/fermeture « parchemin » ; désactivable (et coupée si le mouvement réduit est actif).
 PageManager.animationsEnabled = true
@@ -45,6 +62,7 @@ local contents: { [string]: ScrollingFrame } = {}
 local frames: { [string]: Frame } = {}
 local current: string? = nil
 local overlay: GuiObject? = nil
+local host: ScreenGui? = nil
 local listeners: { (id: string?) -> () } = {}
 
 function PageManager.onChange(callback: (id: string?) -> ())
@@ -53,6 +71,112 @@ end
 
 function PageManager.current(): string?
 	return current
+end
+
+-- Taille de l'écran d'interface (sans la barre du haut) ; repli sur le plus petit téléphone en paysage.
+local function hostSize(): Vector2
+	local size = if host ~= nil then host.AbsoluteSize else Vector2.zero
+	if size.X < 100 or size.Y < 100 then
+		local camera = workspace.CurrentCamera
+		size = if camera ~= nil then camera.ViewportSize else Vector2.new(667, 339)
+	end
+	return size
+end
+
+-- Taille de la fenêtre de page, comme appliquée par register.
+local function windowSize(): Vector2
+	local size = hostSize()
+	if PageManager.touch then
+		return Vector2.new(size.X - TOUCH_SIDE_MARGIN * 2, size.Y - TOUCH_TOP - TOUCH_BOTTOM)
+	end
+	return Vector2.new(math.min(size.X * 0.62, WINDOW_MAX.X), math.min(size.Y * 0.72, WINDOW_MAX.Y))
+end
+
+-- Largeur utile (en pixels) d'une page : fenêtre moins marges et barre de défilement.
+function PageManager.contentWidth(): number
+	return math.max(200, windowSize().X - CONTENT_PADDING * 2 - SCROLLBAR)
+end
+
+-- Hauteur visible (en pixels) du contenu d'une page, sans défilement.
+function PageManager.contentHeight(): number
+	return math.max(120, windowSize().Y - HEADER_HEIGHT - CONTENT_PADDING * 2)
+end
+
+-- Ligne à hauteur minimale qui grandit avec son texte (tactile : polices plus grandes, retours à la
+-- ligne plus nombreux). Le texte garde la hauteur d'origine comme minimum et reste centré.
+function PageManager.growRow(line: Frame, label: TextLabel)
+	if not PageManager.touch then
+		return
+	end
+	local minimum = line.Size.Y.Offset
+	line.AutomaticSize = Enum.AutomaticSize.Y
+	label.AutomaticSize = Enum.AutomaticSize.Y
+	label.Size = UDim2.new(label.Size.X.Scale, label.Size.X.Offset, 0, minimum)
+	label.TextYAlignment = Enum.TextYAlignment.Center
+end
+
+local function animationsActive(): boolean
+	return PageManager.animationsEnabled and not GuiService.ReducedMotionEnabled
+end
+PressFeedback.canAnimate = animationsActive
+
+-- Retour visuel au toucher : voir PressFeedback (règles : pas de recul dans une liste, bouton inactif sans
+-- réaction, glissement = annulation).
+function PageManager.addPressFeedback(button: GuiButton)
+	PressFeedback.attach(button)
+end
+
+-- Marque un bouton comme inactif (grisé, action impossible) : il ne donne plus le retour d'un bouton utilisable.
+function PageManager.setInactive(button: GuiButton, inactive: boolean)
+	button:SetAttribute("Inactive", if inactive then true else nil)
+end
+
+export type StateKind = "empty" | "loading" | "error"
+
+local STATE_GLYPH: { [StateKind]: string } = { empty = "–", loading = "…", error = "!" }
+
+-- Carte d'état commune à toutes les pages : une pastille, un titre, une indication facultative.
+-- « vide » : rien à montrer ; « chargement » : données pas encore reçues ; « erreur » : indisponible.
+-- Aucun texte ici : l'appelant passe des textes de Strings.
+function PageManager.stateCard(
+	parent: Instance,
+	kind: StateKind,
+	title: string,
+	hint: string?,
+	order: number?
+): Frame
+	local card = Theme.frame(parent, Theme.colors.panelAlt, UDim2.fromScale(1, 0))
+	card.Name = "StateCard"
+	card.AutomaticSize = Enum.AutomaticSize.Y
+	card.LayoutOrder = order or 1
+	Theme.corner(card, 10)
+	Theme.stroke(card, Theme.colors.stroke, 1.5)
+	Theme.padding(card, STATE_PADDING)
+	local layout = Theme.listLayout(card, 8)
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+	local badgeColor = if kind == "error" then Theme.colors.bad else Theme.colors.accent
+	local badge = Theme.frame(card, badgeColor, UDim2.fromOffset(STATE_BADGE, STATE_BADGE))
+	badge.LayoutOrder = 1
+	Theme.corner(badge, STATE_BADGE // 2)
+	local glyph = Theme.label(badge, STATE_GLYPH[kind], 26, Theme.colors.cream)
+	glyph.Font = Theme.fonts.title
+	glyph.Size = UDim2.fromScale(1, 1)
+	glyph.AutomaticSize = Enum.AutomaticSize.None
+	glyph.TextXAlignment = Enum.TextXAlignment.Center
+	glyph.TextYAlignment = Enum.TextYAlignment.Center
+
+	local heading = Theme.label(card, title, 18, Theme.colors.text)
+	heading.Font = Theme.fonts.title
+	heading.TextXAlignment = Enum.TextXAlignment.Center
+	heading.LayoutOrder = 2
+	if hint ~= nil and hint ~= "" then
+		-- L'encre (contraste 10 : 1 sur papier foncé) et non le texte atténué (3 : 1) : le conseil sert à agir.
+		local detail = Theme.label(card, hint, 15, Theme.colors.text)
+		detail.TextXAlignment = Enum.TextXAlignment.Center
+		detail.LayoutOrder = 3
+	end
+	return card
 end
 
 function PageManager.register(
@@ -75,29 +199,34 @@ function PageManager.register(
 		back.ZIndex = 1
 		back.Parent = gui
 		overlay = back
+		host = gui
 	end
 	local backdrop = overlay :: GuiObject
 
-	-- Sur tactile : presque plein écran, sous la barre de menu (en haut à droite).
-	local touch = UserInputService.TouchEnabled
+	-- Sur tactile : la fenêtre remplit l'écran entre les marges (poignée du menu à droite, barre du haut),
+	-- donc elle ne dépasse jamais l'écran, quelle que soit sa taille.
+	local touch = PageManager.touch
 	local window = Theme.frame(
 		backdrop,
 		Theme.colors.panel,
-		if touch then UDim2.fromScale(0.94, 0.8) else UDim2.fromScale(0.62, 0.72)
+		if touch
+			then UDim2.new(1, -TOUCH_SIDE_MARGIN * 2, 1, -(TOUCH_TOP + TOUCH_BOTTOM))
+			else UDim2.fromScale(0.62, 0.72)
 	)
-	window.AnchorPoint = Vector2.new(0.5, 0.5)
-	window.Position = if touch then UDim2.new(0.5, 0, 0.5, 32) else UDim2.fromScale(0.5, 0.45)
+	window.AnchorPoint = if touch then Vector2.new(0.5, 0) else Vector2.new(0.5, 0.5)
+	window.Position = if touch then UDim2.new(0.5, 0, 0, TOUCH_TOP) else UDim2.fromScale(0.5, 0.45)
 	window.Visible = false
 	window.Name = id
-	Theme.corner(window, 12)
+	Theme.corner(window, if touch then 0 else 12)
 	Theme.stroke(window)
 	local constraint = Instance.new("UISizeConstraint")
 	constraint.MinSize = if touch then Vector2.new(240, 200) else Vector2.new(320, 260)
-	constraint.MaxSize = Vector2.new(820, 640)
+	constraint.MaxSize = if touch then Vector2.new(math.huge, math.huge) else WINDOW_MAX
 	constraint.Parent = window
 
 	local header = Theme.frame(window, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 46))
-	Theme.corner(header, 12)
+	-- Plein écran tactile : la fenêtre est carrée, l'en-tête aussi (sinon ses coins laissent voir le fond).
+	Theme.corner(header, if touch then 0 else 12)
 	local title = Theme.title(header, Strings.get(titleKey))
 	title.Position = UDim2.fromOffset(16, 0)
 	title.Size = UDim2.new(1, -70, 1, 0)
@@ -114,17 +243,19 @@ function PageManager.register(
 	close.Activated:Connect(function()
 		PageManager.close()
 	end)
+	PageManager.addPressFeedback(close)
 
 	local content = Instance.new("ScrollingFrame")
 	content.BackgroundTransparency = 1
 	content.BorderSizePixel = 0
-	content.Position = UDim2.fromOffset(0, 54)
-	content.Size = UDim2.new(1, 0, 1, -54)
+	content.Position = UDim2.fromOffset(0, HEADER_HEIGHT)
+	content.Size = UDim2.new(1, 0, 1, -HEADER_HEIGHT)
 	content.CanvasSize = UDim2.fromScale(0, 0)
 	content.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	content.ScrollBarThickness = 6
+	content.ScrollBarThickness = if touch then SCROLLBAR else 6
+	content.ScrollingDirection = Enum.ScrollingDirection.Y
 	content.Parent = window
-	Theme.padding(content, 14)
+	Theme.padding(content, CONTENT_PADDING)
 	Theme.listLayout(content, 8)
 
 	local scale = Instance.new("UIScale")
@@ -143,10 +274,6 @@ function PageManager.register(
 	pages[id] = { id = id, titleKey = titleKey, build = build }
 	contents[id] = content
 	frames[id] = window
-end
-
-local function animationsActive(): boolean
-	return PageManager.animationsEnabled and not GuiService.ReducedMotionEnabled
 end
 
 -- Remet une fenêtre (et le fond) exactement à leurs valeurs d'origine.
@@ -222,7 +349,15 @@ function PageManager.refresh()
 	end
 	local content = contents[id]
 	Theme.clear(content)
+	-- Une page qui range son contenu dans ses propres listes défilantes coupe le défilement de la page
+	-- (pas de défilement imbriqué) ; la page suivante repart avec le défilement actif.
+	content.ScrollingEnabled = true
 	pages[id].build(content)
+	for _, descendant in content:GetDescendants() do
+		if descendant:IsA("GuiButton") then
+			PageManager.addPressFeedback(descendant)
+		end
+	end
 end
 
 function PageManager.open(id: string)

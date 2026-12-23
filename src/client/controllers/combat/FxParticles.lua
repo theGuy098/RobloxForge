@@ -1,8 +1,13 @@
 --!strict
--- Particules et éclairs de lumière des effets de combat, avec les seules textures livrées avec le
--- moteur (rbxasset://textures/particles). Émetteurs recyclés : un émetteur n'est repris qu'une fois
+-- Particules et éclairs de lumière des effets de combat. Textures : celles du moteur
+-- (rbxasset://textures/particles) tant qu'aucun identifiant n'est rempli dans data/VfxTextures.lua ;
+-- une texture dessinée prend la place de la sienne dès que son identifiant y est. Émetteurs recyclés : un émetteur n'est repris qu'une fois
 -- toutes ses particules mortes, sinon sa nouvelle couleur repeindrait les anciennes.
 
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local VfxTexture = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxTexture)
 local VfxPool = require(script.Parent.Parent.VfxPool)
 
 local PATH = "rbxasset://textures/particles/"
@@ -10,6 +15,16 @@ local PATH = "rbxasset://textures/particles/"
 local MAX_SPRITE = 10
 local MAX_HOSTS = 16 -- émetteurs gardés par style
 local MAX_LIGHTS = 4
+-- Un effet à moins de cette distance du joueur local passe avant ceux des autres pour le plafond de
+-- particules (voir VfxPool.reserveParticles).
+local OWN_RANGE = 30 -- studs
+-- Sous « réduire les mouvements », les éclats de lumière perdent une partie de leur intensité.
+local CALM_FLASH = 0.4 -- part de l'opacité d'un flash gardée
+local CALM_LIGHT = 0.35 -- part de la luminosité d'un éclair de lumière gardée
+-- Courbe de couleur : la fin de vie refroidit (braises) ou s'assombrit (fumée).
+local COOL_END = 0.3 -- part du noir mélangée à la couleur de fin des particules lumineuses
+local SMOKE_START = 0.15 -- part du blanc mélangée au début d'une fumée
+local SMOKE_END = 0.25 -- part du noir mélangée à la fin d'une fumée
 
 export type Kind =
 	"flash"
@@ -24,6 +39,11 @@ export type Kind =
 	| "fire"
 	| "chip"
 	| "gather"
+	-- Quatre sortes qui n'existent qu'avec une texture dessinée (sans identifiant : rien d'émis).
+	| "crack"
+	| "shards"
+	| "speed"
+	| "vortex"
 
 export type Options = {
 	position: Vector3,
@@ -37,6 +57,7 @@ export type Options = {
 	spread: number?, -- degrés
 	gravity: number?, -- positif : retombe ; négatif : monte
 	box: Vector3?, -- volume d'émission
+	own: boolean?, -- effet du joueur local (sinon déduit de la distance au personnage)
 }
 
 type Style = {
@@ -50,6 +71,7 @@ type Style = {
 	drag: number?,
 	turn: number?, -- vitesse de rotation propre (degrés par seconde)
 	upright: boolean?, -- pas de rotation de départ aléatoire
+	custom: boolean?, -- vrai : n'existe qu'avec une texture dessinée (VfxTextures)
 }
 
 local STYLES: { [string]: Style } = {
@@ -157,7 +179,51 @@ local STYLES: { [string]: Style } = {
 		squash = 0.9,
 		upright = true,
 	},
+	-- Fissures rayonnantes à plat sur le sol, après un choc lourd.
+	crack = {
+		texture = "explosion01_shockwave_main.dds",
+		glow = 0.7,
+		lit = 0,
+		size = { 0, 0.55, 0.2, 0.9, 1, 1 },
+		fade = { 0, 0, 0.12, 1, 0.65, 0.8, 1, 0 },
+		orientation = Enum.ParticleOrientation.VelocityPerpendicular,
+		custom = true,
+	},
+	-- Gerbe d'éclats pointus (verre, glace, pierre) face à la caméra.
+	shards = {
+		texture = "sparkles_main.dds",
+		glow = 0.6,
+		lit = 0.2,
+		size = { 0, 0.5, 0.2, 1, 1, 0.9 },
+		fade = { 0, 0, 0.1, 1, 0.7, 0.85, 1, 0 },
+		custom = true,
+	},
+	-- Lignes de vitesse d'une esquive : un cône d'aiguilles qui s'étire puis s'efface.
+	speed = {
+		texture = "sparkles_main.dds",
+		glow = 1,
+		lit = 0,
+		size = { 0, 0.55, 0.3, 1, 1, 1.15 },
+		fade = { 0, 0, 0.15, 0.85, 1, 0 },
+		custom = true,
+	},
+	-- Spirale posée à plat, qui tourne : tourbillon des bâtons.
+	vortex = {
+		texture = "forcefield_vortex_main.dds",
+		glow = 1,
+		lit = 0,
+		size = { 0, 0.4, 0.2, 0.9, 1, 1 },
+		fade = { 0, 0, 0.2, 0.9, 0.75, 0.7, 1, 0 },
+		orientation = Enum.ParticleOrientation.VelocityPerpendicular,
+		turn = 140,
+		custom = true,
+	},
 }
+
+-- Textures d'une sorte : la texture dessinée si son identifiant est rempli, sinon celle du moteur.
+local function textureOf(kind: Kind, style: Style): string
+	return VfxTexture.forSlot("fx", kind, PATH .. style.texture)
+end
 
 type Host = { part: Part, emitter: ParticleEmitter, free: number }
 
@@ -182,7 +248,14 @@ end
 local function createHost(kind: Kind, style: Style): Host
 	local part = hiddenPart()
 	local emitter = Instance.new("ParticleEmitter")
-	emitter.Texture = PATH .. style.texture
+	emitter.Texture = textureOf(kind, style)
+	-- Planche animée (fumée, flammes) : une image par seizième de la vie de la particule.
+	local grid = VfxTexture.flipbookGrid("fx", kind)
+	if grid ~= nil then
+		emitter.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+		emitter.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+		emitter.FlipbookStartRandom = false
+	end
 	emitter.LightEmission = style.glow
 	emitter.LightInfluence = style.lit
 	emitter.Brightness = if style.glow > 0 then 2 else 1
@@ -200,7 +273,7 @@ local function createHost(kind: Kind, style: Style): Host
 	end
 	local turn = style.turn or 0
 	emitter.RotSpeed = NumberRange.new(-turn, turn)
-	if kind == "sigil" then
+	if kind == "sigil" or kind == "vortex" then
 		emitter.RotSpeed = NumberRange.new(turn)
 	elseif kind == "gather" then
 		emitter.Shape = Enum.ParticleEmitterShape.Sphere
@@ -213,6 +286,10 @@ end
 
 -- Un émetteur dont plus aucune particule n'est en vie, ou rien si le style est saturé.
 local function acquire(kind: Kind): Host?
+	-- Les sortes « dessinées seulement » ne font rien tant que leur texture n'est pas envoyée.
+	if STYLES[kind].custom and not VfxTexture.hasCustom("fx", kind) then
+		return nil
+	end
 	local list = hosts[kind]
 	if list == nil then
 		list = {}
@@ -235,11 +312,44 @@ local function acquire(kind: Kind): Host?
 	return created
 end
 
+-- Trois couleurs au lieu de deux : départ vif, milieu, fin refroidie (lumineux) ou vieillie (fumée).
+local function colorCurve(style: Style, from: Color3, to: Color3): ColorSequence
+	local black = Color3.new(0, 0, 0)
+	local white = Color3.new(1, 1, 1)
+	local first, last
+	if style.glow > 0 then
+		first, last = from, to:Lerp(black, COOL_END)
+	else
+		first, last = from:Lerp(white, SMOKE_START), to:Lerp(black, SMOKE_END)
+	end
+	return ColorSequence.new({
+		ColorSequenceKeypoint.new(0, first),
+		ColorSequenceKeypoint.new(0.4, first:Lerp(to, 0.7)),
+		ColorSequenceKeypoint.new(1, last),
+	})
+end
+
+-- Vrai si l'effet est celui du joueur local ou se déroule près de lui.
+local function isOwn(options: Options): boolean
+	if options.own ~= nil then
+		return options.own
+	end
+	local character = Players.LocalPlayer.Character
+	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	if root and root:IsA("BasePart") then
+		return (root.Position - options.position).Magnitude <= OWN_RANGE
+	end
+	return false
+end
+
 local function configure(host: Host, kind: Kind, options: Options)
 	local style = STYLES[kind]
 	local emitter = host.emitter
 	local size = math.min(MAX_SPRITE, options.size)
 	local opacity = math.clamp(options.opacity or 1, 0, 1)
+	if kind == "flash" and VfxPool.reducedMotion() then
+		opacity *= CALM_FLASH
+	end
 	local sizes, fades = {}, {}
 	for i = 1, #style.size, 2 do
 		table.insert(sizes, NumberSequenceKeypoint.new(style.size[i], style.size[i + 1] * size))
@@ -252,9 +362,13 @@ local function configure(host: Host, kind: Kind, options: Options)
 	end
 	emitter.Size = NumberSequence.new(sizes)
 	emitter.Transparency = NumberSequence.new(fades)
-	emitter.Color = ColorSequence.new(options.color, options.color2 or options.color)
+	emitter.Color = colorCurve(style, options.color, options.color2 or options.color)
 	emitter.Lifetime = NumberRange.new(options.life * 0.75, options.life)
-	local flat = kind == "groundRing" or kind == "sigil" or kind == "axisRing"
+	local flat = kind == "groundRing"
+		or kind == "sigil"
+		or kind == "axisRing"
+		or kind == "crack"
+		or kind == "vortex"
 	-- Un disque à plat doit garder une vitesse infime : c'est elle qui l'oriente.
 	local speed = if flat then 0.02 else options.speed or 0
 	emitter.Speed = NumberRange.new(speed * (if flat then 1 else 0.6), speed)
@@ -283,9 +397,14 @@ function FxParticles.burst(kind: Kind, count: number, options: Options)
 	if not host then
 		return
 	end
+	-- Plafond de particules vivantes par qualité : l'émission est réduite, ou refusée.
+	local granted = VfxPool.reserveParticles(math.floor(count), options.life, isOwn(options))
+	if granted < 1 then
+		return
+	end
 	configure(host, kind, options)
 	host.free = os.clock() + options.life + 0.15
-	host.emitter:Emit(math.floor(count))
+	host.emitter:Emit(granted)
 end
 
 -- Émission continue qui suit `at` pendant `duration` secondes, puis laisse mourir les particules.
@@ -300,11 +419,16 @@ function FxParticles.stream(
 	if not host then
 		return
 	end
+	local expected = math.max(1, math.floor(rate * duration))
+	local granted = VfxPool.reserveParticles(expected, duration + options.life, isOwn(options))
+	if granted < 1 then
+		return
+	end
 	configure(host, kind, options)
 	host.free = os.clock() + duration + options.life + 0.2
 	local emitter = host.emitter
 	local part = host.part
-	emitter.Rate = rate
+	emitter.Rate = rate * granted / expected
 	emitter.Enabled = true
 	if at then
 		VfxPool.group(duration + 0.2).tween(0, duration, function()
@@ -358,6 +482,9 @@ function FxParticles.light(
 	lamp.free = now + duration + 0.05
 	lamp.part.CFrame = CFrame.new(position)
 	local light = lamp.light
+	if VfxPool.reducedMotion() then
+		brightness *= CALM_LIGHT
+	end
 	light.Color = color
 	light.Range = range
 	light.Brightness = brightness

@@ -8,21 +8,27 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local QuestViewModel = require(Shared.logic.QuestViewModel)
 local Strings = require(Shared.data.Strings)
 local ItemIcon = require(script.Parent.ItemIcon)
 local RewardController = require(script.Parent.Parent.controllers.RewardController)
+local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
 
 local DailyRewardPopup = {}
 
 local CARD_WIDTH = 340
 local CARD_MIN_HEIGHT = 240
+-- Mobile : hauteur maximale (px) du détail de la récompense, pour que la carte tienne dans 375 px de haut.
+-- Mesuré dans Studio : un UISizeConstraint ne plafonne pas un ScrollingFrame en AutomaticSize.Y (il garde
+-- la hauteur de son contenu et déborde sur le bouton), donc la hauteur est calculée à la main.
+local DETAIL_MAX_HEIGHT = 140
 
 local gui: ScreenGui? = nil
-local body: Frame? = nil
+local body: GuiObject? = nil
 local claimButton: TextButton? = nil
 local started = false
 -- Vrai entre l'envoi de la réclamation et l'arrivée du nouvel état : évite un double envoi.
@@ -63,14 +69,14 @@ local function render()
 	Theme.clear(target)
 	local view = QuestViewModel.daily(lastState, materialName, Strings.get)
 	if view == nil then
-		line(target, 1, Strings.get("ui_recompense_indisponible"), 15, Theme.colors.muted)
+		line(target, 1, Strings.get("ui_recompense_indisponible"), 15, Theme.colors.text)
 		if claimButton ~= nil then
 			claimButton.Visible = false
 		end
 		return
 	end
 
-	line(target, 1, view.streakText, 15, Theme.colors.muted)
+	line(target, 1, view.streakText, 15, Theme.colors.text)
 	if view.canClaim then
 		line(target, 2, Strings.get("ui_recompense_du_jour"), 18, Theme.colors.text).Font =
 			Theme.fonts.title
@@ -81,7 +87,7 @@ local function render()
 		line(target, 2, Strings.get("ui_recompense_recue"), 18, Theme.colors.text).Font =
 			Theme.fonts.title
 		if view.countdownText ~= nil then
-			line(target, 3, view.countdownText, 15, Theme.colors.muted)
+			line(target, 3, view.countdownText, 15, Theme.colors.text)
 		end
 	end
 
@@ -91,6 +97,8 @@ local function render()
 			then Strings.get("ui_recompense_reclamation_cours")
 			else Strings.get("ui_recompense_reclamer")
 		claimButton.AutoButtonColor = false
+		-- Réclamation en cours : le bouton ne réagit plus (pas de double envoi).
+		PageManager.setInactive(claimButton, awaitingClaim)
 	end
 end
 
@@ -122,11 +130,13 @@ local function build()
 
 	-- Carte centrée, sans fond d'assombrissement : elle se ferme seulement par « Plus tard », jamais par un
 	-- clic involontaire sur le jeu.
-	local panel = Theme.parchment(screen, UDim2.fromOffset(CARD_WIDTH, CARD_MIN_HEIGHT))
+	local touch = UserInputService.TouchEnabled
+	local panel =
+		Theme.parchment(screen, UDim2.fromOffset(CARD_WIDTH, if touch then 0 else CARD_MIN_HEIGHT))
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
 	panel.AutomaticSize = Enum.AutomaticSize.Y
-	Theme.padding(panel, 16)
+	Theme.padding(panel, if touch then 12 else 16)
 
 	local content = Theme.frame(panel, Theme.colors.panel, UDim2.fromScale(1, 0))
 	content.BackgroundTransparency = 1
@@ -136,11 +146,33 @@ local function build()
 	local heading = Theme.title(content, Strings.get("ui_recompense_titre"))
 	heading.LayoutOrder = 0
 
-	local inner = Theme.frame(content, Theme.colors.panel, UDim2.fromScale(1, 0))
-	inner.BackgroundTransparency = 1
-	inner.AutomaticSize = Enum.AutomaticSize.Y
-	inner.LayoutOrder = 1
-	Theme.listLayout(inner, 6)
+	local inner: GuiObject
+	if touch then
+		-- Mobile : le détail défile s'il dépasse DETAIL_MAX_HEIGHT.
+		local scroller = Instance.new("ScrollingFrame")
+		scroller.BackgroundTransparency = 1
+		scroller.BorderSizePixel = 0
+		scroller.Size = UDim2.fromScale(1, 0)
+		scroller.CanvasSize = UDim2.new()
+		scroller.AutomaticCanvasSize = Enum.AutomaticSize.Y
+		scroller.ScrollBarThickness = 4
+		scroller.Parent = content
+		inner = scroller
+		inner.LayoutOrder = 1
+		local layout = Theme.listLayout(inner, 6)
+		local function fit()
+			scroller.Size =
+				UDim2.new(1, 0, 0, math.min(layout.AbsoluteContentSize.Y, DETAIL_MAX_HEIGHT))
+		end
+		layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(fit)
+		fit()
+	else
+		inner = Theme.frame(content, Theme.colors.panel, UDim2.fromScale(1, 0))
+		inner.BackgroundTransparency = 1
+		inner.AutomaticSize = Enum.AutomaticSize.Y
+		inner.LayoutOrder = 1
+		Theme.listLayout(inner, 6)
+	end
 	body = inner
 
 	local claim = Theme.button(
@@ -164,6 +196,7 @@ local function build()
 		end
 	end)
 	claimButton = claim
+	PageManager.addPressFeedback(claim)
 
 	local later = Theme.button(
 		content,
@@ -173,6 +206,7 @@ local function build()
 	)
 	later.LayoutOrder = 3
 	later.Activated:Connect(close)
+	PageManager.addPressFeedback(later)
 end
 
 -- Reçoit chaque nouvel état. Ouvre la fenêtre seulement si la récompense est réclamable et nouvelle.

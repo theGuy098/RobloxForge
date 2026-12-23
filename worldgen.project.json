@@ -1,0 +1,11 @@
+{
+  "name": "RobloxForgeWorldGen",
+  "tree": {
+    "$className": "DataModel",
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "$ignoreUnknownInstances": true,
+      "WorldGen": { "$path": "tools/monde_gen" }
+    }
+  }
+}

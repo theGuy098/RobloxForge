@@ -1,37 +1,32 @@
 --!strict
--- Téléportation depuis la carte : réservée à l'administrateur. Le client n'envoie que l'identifiant
--- du lieu ; l'identité, le lieu et la destination sont revérifiés ici.
+-- Téléportation depuis la carte, ouverte à tous les joueurs. Le client n'envoie que l'identifiant
+-- du lieu ; le lieu, le personnage et la destination sont revérifiés ici.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local ContinentData = require(Shared.data.ContinentData)
-local MapAdmin = require(Shared.logic.MapAdmin)
 local NpcData = require(Shared.data.NpcData)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
+local AntiCheatService = require(script.Parent.AntiCheatService)
+local SafeTeleport = require(script.Parent.SafeTeleport)
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
-local TEXT_FORBIDDEN = "Réservé à l'administrateur."
 local TEXT_UNAVAILABLE = "Téléportation impossible pour le moment."
 local TEXT_UNKNOWN_PLACE = "Lieu inconnu."
 
-local RAY_START_HEIGHT = 3000
-local RAY_LENGTH = 6000
-local LIFT = 5
--- Attente maximale de la génération du terrain à l'arrivée (secondes).
-local STREAM_WAIT = 15
-local STREAM_STEP = 0.1
+-- Grâce anti-triche accordée avant le déplacement (secondes ; plafonnée par le détecteur).
+local TELEPORT_GRACE = 3
 
-type City = { id: string, x: number, z: number, y: number?, radius: number, kind: string }
+type City = WorldPlaces.Place
 
 local MapTeleportService = {}
 
-local placesById: { [string]: City } = {}
-for _, city in ContinentData.cities do
-	placesById[city.id] = city
+-- Le grand continent est généré autour du joueur ; le monde local, lui, existe en entier.
+local function isContinent(): boolean
+	return WorldPlaces.isContinent(Workspace:FindFirstChild("World"))
 end
 
 -- Joueurs en cours de téléportation (évite les appels qui se chevauchent).
@@ -60,80 +55,8 @@ local function placeName(id: string): string
 	return string.upper(string.sub(spaced, 1, 1)) .. string.sub(spaced, 2)
 end
 
--- Hauteur du sol (terrain) en (x, z), ou nil si le terrain n'est pas encore généré.
-local function groundHeight(x: number, z: number): number?
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Include
-	params.FilterDescendantsInstances = { Workspace.Terrain }
-	local result = Workspace:Raycast(
-		Vector3.new(x, RAY_START_HEIGHT, z),
-		Vector3.new(0, -RAY_LENGTH, 0),
-		params
-	)
-	if result == nil then
-		return nil
-	end
-	return result.Position.Y
-end
-
-local function destination(city: City): Vector3?
-	local ground = groundHeight(city.x, city.z)
-	if ground ~= nil then
-		return Vector3.new(city.x, ground + LIFT, city.z)
-	end
-	-- Terrain pas encore généré : on se rabat sur l'altitude connue du lieu.
-	local known = city.y
-	if type(known) == "number" then
-		return Vector3.new(city.x, known + LIFT + 1, city.z)
-	end
-	return nil
-end
-
-local function arrive(player: Player, character: Model, root: BasePart, target: Vector3)
-	busy[player] = true
-	task.spawn(function()
-		-- Le personnage reste figé tant que le terrain d'arrivée n'est pas généré.
-		local wasAnchored = root.Anchored
-		root.Anchored = true
-		pcall(function()
-			player:RequestStreamAroundAsync(target)
-		end)
-		character:PivotTo(CFrame.new(target))
-		root.AssemblyLinearVelocity = Vector3.zero
-		root.AssemblyAngularVelocity = Vector3.zero
-
-		local waited = 0
-		local ground = groundHeight(target.X, target.Z)
-		while ground == nil and waited < STREAM_WAIT and root.Parent ~= nil do
-			task.wait(STREAM_STEP)
-			waited += STREAM_STEP
-			ground = groundHeight(target.X, target.Z)
-		end
-		if root.Parent ~= nil then
-			if ground ~= nil then
-				character:PivotTo(CFrame.new(target.X, ground + LIFT, target.Z))
-			end
-			root.AssemblyLinearVelocity = Vector3.zero
-			root.Anchored = wasAnchored
-		end
-		busy[player] = nil
-	end)
-end
-
 local function onTeleport(player: Player, placeId: string): any
-	local isAdmin = MapAdmin.isAdmin(player.Name, player.UserId, {
-		studioCreatorId = if RunService:IsStudio() then game.CreatorId else nil,
-	})
-	if not isAdmin then
-		AuditLog.record(
-			"map_teleport_denied",
-			{ userId = player.UserId, place = tostring(placeId) },
-			"warn"
-		)
-		return { ok = false, message = TEXT_FORBIDDEN }
-	end
-
-	local city = if type(placeId) == "string" then placesById[placeId] else nil
+	local city = if type(placeId) == "string" then WorldPlaces.byId(isContinent(), placeId) else nil
 	if city == nil then
 		AuditLog.record(
 			"map_teleport_refused",
@@ -148,17 +71,25 @@ local function onTeleport(player: Player, placeId: string): any
 		return { ok = false, message = TEXT_UNAVAILABLE }
 	end
 
-	local target = destination(city)
-	if target == nil then
+	-- Le garde-fou commun vérifie le sol (hors eau, hors mur, 5 studs libres) : sans sol sûr, personne ne bouge.
+	AntiCheatService.grantGrace(player, TELEPORT_GRACE)
+	busy[player] = true
+	local moved, reason = SafeTeleport.move(player, city.x, city.z, {
+		continent = isContinent(),
+		hintY = city.y,
+		onDone = function()
+			busy[player] = nil
+		end,
+	})
+	if not moved then
+		busy[player] = nil
 		AuditLog.record(
 			"map_teleport_refused",
-			{ userId = player.UserId, place = city.id, reason = "no_ground" },
+			{ userId = player.UserId, place = city.id, reason = reason or "no_ground" },
 			"warn"
 		)
 		return { ok = false, message = TEXT_UNAVAILABLE }
 	end
-
-	arrive(player, character, root, target)
 	AuditLog.record("map_teleport", { userId = player.UserId, place = city.id })
 	return { ok = true, message = placeName(city.id) }
 end

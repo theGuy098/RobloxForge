@@ -6,7 +6,10 @@
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+
+local SafeInsets = require(ReplicatedStorage:WaitForChild("Shared").logic.SafeInsets)
 
 local MenuView = {}
 
@@ -46,6 +49,12 @@ local GREY = Color3.fromRGB(150, 138, 130)
 local SHADOW = Color3.fromRGB(24, 12, 10)
 
 local player = Players.LocalPlayer
+-- Sur mobile : mise en page recalibrée (cibles >= 44 px à l'écran, colonne plus large).
+local TOUCH = UserInputService.TouchEnabled
+local MIN_TOUCH_PX = 46
+-- Marge minimale à gauche de la colonne (px) sur tactile, et espace laissé entre l'encoche et le texte.
+local TOUCH_MARGIN_MIN = 48
+local NOTCH_GAP = 16
 
 local function label(parent: Instance, text: string, size: number, color: Color3): TextLabel
 	local item = Instance.new("TextLabel")
@@ -94,7 +103,7 @@ local function textButton(
 	button.BorderSizePixel = 0
 	button.AutoButtonColor = false
 	button.Text = ""
-	button.Size = UDim2.fromOffset(340, size + 22)
+	button.Size = UDim2.fromOffset(if TOUCH then 440 else 340, size + 22)
 	button.Parent = parent
 	local invisible = Instance.new("Frame")
 	invisible.BackgroundTransparency = 1
@@ -171,28 +180,51 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 	-- Colonne de gauche, mise à l'échelle de l'écran.
 	local column = Instance.new("Frame")
 	column.BackgroundTransparency = 1
-	column.Size = UDim2.fromOffset(480, 640)
+	local columnHeight = if TOUCH then 560 else 640
+	local pageY = if TOUCH then 108 else 200
+	local rowWidth = if TOUCH then 560 else 420
+	column.Size = UDim2.fromOffset(if TOUCH then 600 else 480, columnHeight)
 	column.Parent = root
 	local scale = Instance.new("UIScale")
 	scale.Parent = column
+	-- Éléments dont la hauteur doit rester >= 46 px à l'écran sur mobile.
+	local relayouts: { () -> () } = {}
+	local function tall(): number
+		return if TOUCH then math.max(44, math.ceil(MIN_TOUCH_PX / scale.Scale)) else 44
+	end
 	local function resize()
 		local size = gui.AbsoluteSize
 		if size.Y <= 0 then
 			return
 		end
-		local factor = math.clamp(math.min(size.Y / 660, size.X / 760), 0.5, 1.7)
+		local factor
+		if TOUCH then
+			factor = math.clamp(math.min((size.Y - 10) / columnHeight, size.X / 720), 0.5, 1.7)
+		else
+			factor = math.clamp(math.min(size.Y / 660, size.X / 760), 0.5, 1.7)
+		end
 		scale.Scale = factor
+		-- Le menu occupe tout l'écran (encoche comprise) : la colonne reste hors de la zone sûre de l'appareil.
+		local insets =
+			SafeInsets.read(GuiService, Enum.ScreenInsets.None, Enum.ScreenInsets.DeviceSafeInsets)
+		local baseMargin = if TOUCH
+			then math.max(TOUCH_MARGIN_MIN, size.X * 0.05)
+			else math.max(20, size.X * 0.04)
+		local marginX = SafeInsets.margin(insets.left, baseMargin, NOTCH_GAP)
 		column.Position =
-			UDim2.fromOffset(math.max(20, size.X * 0.04), math.max(6, (size.Y - 640 * factor) / 2))
+			UDim2.fromOffset(marginX, math.max(6, (size.Y - columnHeight * factor) / 2))
+		for _, apply in relayouts do
+			apply()
+		end
 	end
 	table.insert(connections, gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize))
 	resize()
 
 	-- Titre : grandes capitales dorées, ombre portée et filet.
 	local function titleLayer(offset: number, color: Color3): TextLabel
-		local item = label(column, TEXT.title, 82, color)
-		item.Position = UDim2.fromOffset(offset, 42 + offset)
-		item.Size = UDim2.fromOffset(480, 96)
+		local item = label(column, TEXT.title, if TOUCH then 66 else 82, color)
+		item.Position = UDim2.fromOffset(offset, (if TOUCH then 8 else 42) + offset)
+		item.Size = UDim2.fromOffset(480, if TOUCH then 76 else 96)
 		item.TextStrokeTransparency = 1
 		return item
 	end
@@ -206,13 +238,13 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		ColorSequenceKeypoint.new(1, Color3.fromRGB(196, 108, 52)),
 	})
 	gold.Parent = title
-	rule(column, UDim2.fromOffset(8, 146), 360)
+	rule(column, UDim2.fromOffset(8, if TOUCH then 90 else 146), 360)
 
 	local function page(): Frame
 		local frame = Instance.new("Frame")
 		frame.BackgroundTransparency = 1
-		frame.Position = UDim2.fromOffset(0, 200)
-		frame.Size = UDim2.fromOffset(440, 440)
+		frame.Position = UDim2.fromOffset(0, pageY)
+		frame.Size = UDim2.fromOffset(if TOUCH then 580 else 440, columnHeight - pageY)
 		frame.Visible = false
 		frame.Parent = column
 		local layout = Instance.new("UIListLayout")
@@ -247,6 +279,18 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		end
 	end
 
+	-- Hauteur minimale tactile pour un bouton (sans effet sur bureau).
+	local function flex(button: GuiButton, base: number)
+		if not TOUCH then
+			return
+		end
+		local function apply()
+			button.Size = UDim2.fromOffset(button.Size.X.Offset, math.max(base, tall()))
+		end
+		table.insert(relayouts, apply)
+		apply()
+	end
+
 	-- Menu principal.
 	local play = textButton(main, TEXT.play, 36, function()
 		if not closed then
@@ -254,21 +298,32 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		end
 	end)
 	play.LayoutOrder = 1
+	flex(play, 58)
 	firstOf[main] = play
 	local custom = textButton(main, TEXT.customize, 30, function() end)
 	custom.LayoutOrder = 2
+	flex(custom, 52)
 	custom.Interactable = false
 	custom.Selectable = false
 	local customText = custom:FindFirstChild("Caption") :: TextLabel
 	customText.RichText = true
-	customText.Text = string.format('%s  <font size="18">— %s</font>', TEXT.customize, TEXT.soon)
+	customText.Text = string.format(
+		'%s  <font size="%d">— %s</font>',
+		TEXT.customize,
+		if TOUCH then 22 else 18,
+		TEXT.soon
+	)
 	customText.TextColor3 = GREY
-	textButton(main, TEXT.options, 30, function()
+	local optionsButton = textButton(main, TEXT.options, 30, function()
 		open(options)
-	end).LayoutOrder = 3
-	textButton(main, TEXT.credits, 30, function()
+	end)
+	optionsButton.LayoutOrder = 3
+	flex(optionsButton, 52)
+	local creditsButton = textButton(main, TEXT.credits, 30, function()
 		open(credits)
-	end).LayoutOrder = 4
+	end)
+	creditsButton.LayoutOrder = 4
+	flex(creditsButton, 52)
 
 	-- Options : curseurs (glisser, toucher, ou boutons − et + à la manette).
 	local function slider(
@@ -279,12 +334,12 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 	): GuiButton
 		local row = Instance.new("Frame")
 		row.BackgroundTransparency = 1
-		row.Size = UDim2.fromOffset(420, 80)
+		row.Size = UDim2.fromOffset(rowWidth, 80)
 		row.LayoutOrder = order
 		row.Parent = options
 		local name = label(row, caption, 26, CREAM)
 		name.Position = UDim2.fromOffset(14, 0)
-		name.Size = UDim2.fromOffset(300, 30)
+		name.Size = UDim2.fromOffset(if TOUCH then 400 else 300, 30)
 
 		local track = Instance.new("TextButton")
 		track.BackgroundTransparency = 1
@@ -335,7 +390,22 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 			return button
 		end
 		local minus = step(14, "−", -0.1)
-		step(308, "+", 0.1)
+		local plus = step(308, "+", 0.1)
+		if TOUCH then
+			relayouts[#relayouts + 1] = function()
+				local h = tall()
+				local pw = 80
+				row.Size = UDim2.fromOffset(rowWidth, 36 + h)
+				minus.Size = UDim2.fromOffset(h, h)
+				plus.Size = UDim2.fromOffset(h, h)
+				percent.Size = UDim2.fromOffset(pw, h)
+				percent.Position = UDim2.fromOffset(rowWidth - pw, 32)
+				plus.Position = UDim2.fromOffset(rowWidth - pw - 10 - h, 32)
+				track.Position = UDim2.fromOffset(14 + h + 10, 32)
+				track.Size = UDim2.fromOffset(rowWidth - pw - 10 - h - 10 - (14 + h + 10), h)
+			end
+			relayouts[#relayouts]()
+		end
 
 		local dragging: InputObject? = nil
 		local function follow(x: number)
@@ -393,8 +463,9 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		player:SetAttribute("QualiteEffets", if low then "haute" else "basse")
 		showQuality()
 	end)
-	qualityButton.Size = UDim2.fromOffset(420, 48)
+	qualityButton.Size = UDim2.fromOffset(rowWidth, 48)
 	qualityButton.LayoutOrder = 3
+	flex(qualityButton, 48)
 	showQuality()
 
 	local shakeButton: TextButton
@@ -407,19 +478,27 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		player:SetAttribute("VfxShake", player:GetAttribute("VfxShake") == false)
 		showShake()
 	end)
-	shakeButton.Size = UDim2.fromOffset(420, 48)
+	shakeButton.Size = UDim2.fromOffset(rowWidth, 48)
 	shakeButton.LayoutOrder = 4
+	flex(shakeButton, 48)
 	showShake()
-	textButton(options, TEXT.back, 28, back).LayoutOrder = 5
+	local optionsBack = textButton(options, TEXT.back, 28, back)
+	optionsBack.LayoutOrder = 5
+	flex(optionsBack, 50)
 
 	local body = label(credits, TEXT.creditsBody, 22, CREAM)
-	body.Size = UDim2.fromOffset(420, 230)
+	body.Size = UDim2.fromOffset(rowWidth, 230)
+	if TOUCH then
+		body.AutomaticSize = Enum.AutomaticSize.Y
+		body.Size = UDim2.fromOffset(rowWidth, 0)
+	end
 	body.Position = UDim2.fromOffset(14, 0)
 	body.TextWrapped = true
 	body.TextYAlignment = Enum.TextYAlignment.Top
 	body.LayoutOrder = 1
 	local creditsBack = textButton(credits, TEXT.back, 28, back)
 	creditsBack.LayoutOrder = 2
+	flex(creditsBack, 50)
 	firstOf[credits] = creditsBack
 
 	main.Visible = true

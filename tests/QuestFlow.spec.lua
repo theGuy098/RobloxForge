@@ -230,7 +230,7 @@ return function()
 			local wrong = QuestFlow.apply(
 				withMain(progress, mainAt("prologue_fer", 3, 0, 4)),
 				"deliver",
-				{ target = "brechemoulin_donneur", item = "fil_lin", amount = 6 }
+				{ target = "brechemoulin_depart_garde", item = "fil_lin", amount = 6 }
 			)
 			expect(wrong.progress.mainQuest.index).to.equal(3)
 			expect(wrong.progress.mainQuest.count).to.equal(0)
@@ -241,7 +241,7 @@ return function()
 			local outcome = QuestFlow.apply(
 				withMain(progress, mainAt("prologue_fer", 3, 0, 4)),
 				"deliver",
-				{ target = "brechemoulin_donneur", item = "fer_brut", amount = 6 }
+				{ target = "brechemoulin_depart_garde", item = "fer_brut", amount = 6 }
 			)
 			expect(outcome.reward.xp).to.equal(260)
 			expect(outcome.reward.ecus).to.equal(90)

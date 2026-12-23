@@ -873,6 +873,15 @@ local function checkSpecialization(entries: { Entry }, data: { [any]: any })
 	note(entries, "specialization : identifiant illisible, remis à « aucune »", true)
 end
 
+-- Dernier lieu visité (facultatif) : un identifiant illisible est retiré, le joueur réapparaît alors à l'Anse.
+local function checkLastPlace(entries: { Entry }, data: { [any]: any })
+	if isIdText(data.lastPlace) then
+		return
+	end
+	data.lastPlace = nil
+	note(entries, "lastPlace : identifiant illisible, retiré (réapparition à l'Anse)", true)
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
@@ -929,6 +938,10 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	-- Champ de la version 10 : même règle, un champ absent est ajouté par `migrate`.
 	if data.specialization ~= nil then
 		checkSpecialization(entries, data)
+	end
+	-- Dernier lieu visité : champ facultatif sans version, vérifié seulement s'il est présent.
+	if data.lastPlace ~= nil then
+		checkLastPlace(entries, data)
 	end
 end
 

@@ -1,0 +1,440 @@
+{
+ "Buisson_aubepine_01": {
+  "triangles": {
+   "Trunk": 25,
+   "Foliage_B": 76,
+   "Foliage_A": 76,
+   "Accent": 24
+  },
+  "total": 201,
+  "taille": [
+   8.12,
+   4.84,
+   6.23
+  ],
+  "couleurs": {
+   "Trunk": [
+    92,
+    71,
+    56
+   ],
+   "Foliage_A": [
+    29,
+    83,
+    29
+   ],
+   "Foliage_B": [
+    82,
+    135,
+    43
+   ],
+   "Accent": [
+    250,
+    246,
+    236
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_aubepine_02": {
+  "triangles": {
+   "Trunk": 25,
+   "Foliage_A": 87,
+   "Foliage_B": 65,
+   "Accent": 24
+  },
+  "total": 201,
+  "taille": [
+   4.93,
+   5.55,
+   4.38
+  ],
+  "couleurs": {
+   "Trunk": [
+    97,
+    77,
+    63
+   ],
+   "Foliage_A": [
+    39,
+    93,
+    39
+   ],
+   "Foliage_B": [
+    92,
+    145,
+    53
+   ],
+   "Accent": [
+    250,
+    246,
+    236
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_aubepine_03": {
+  "triangles": {
+   "Trunk": 25,
+   "Foliage_B": 80,
+   "Foliage_A": 72,
+   "Accent": 24
+  },
+  "total": 201,
+  "taille": [
+   6.7,
+   5.84,
+   6.38
+  ],
+  "couleurs": {
+   "Trunk": [
+    92,
+    72,
+    58
+   ],
+   "Foliage_A": [
+    33,
+    87,
+    33
+   ],
+   "Foliage_B": [
+    86,
+    139,
+    47
+   ],
+   "Accent": [
+    250,
+    246,
+    236
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_bruyere_01": {
+  "triangles": {
+   "Foliage_A": 77,
+   "Foliage_B": 75,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   2.85,
+   3.19,
+   3.17
+  ],
+  "couleurs": {
+   "Trunk": [
+    98,
+    72,
+    54
+   ],
+   "Foliage_A": [
+    58,
+    92,
+    45
+   ],
+   "Foliage_B": [
+    110,
+    152,
+    62
+   ],
+   "Accent": [
+    244,
+    238,
+    226
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_bruyere_02": {
+  "triangles": {
+   "Foliage_B": 75,
+   "Foliage_A": 77,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   2.61,
+   2.59,
+   2.61
+  ],
+  "couleurs": {
+   "Trunk": [
+    94,
+    68,
+    52
+   ],
+   "Foliage_A": [
+    56,
+    90,
+    47
+   ],
+   "Foliage_B": [
+    106,
+    150,
+    64
+   ],
+   "Accent": [
+    236,
+    164,
+    196
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_bruyere_03": {
+  "triangles": {
+   "Foliage_B": 73,
+   "Foliage_A": 79,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   2.38,
+   2.93,
+   2.73
+  ],
+  "couleurs": {
+   "Trunk": [
+    100,
+    74,
+    56
+   ],
+   "Foliage_A": [
+    63,
+    94,
+    49
+   ],
+   "Foliage_B": [
+    114,
+    154,
+    66
+   ],
+   "Accent": [
+    178,
+    130,
+    216
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_buis_01": {
+  "triangles": {
+   "Accent": 44,
+   "Foliage_B": 30,
+   "Foliage_A": 78
+  },
+  "total": 152,
+  "taille": [
+   3.85,
+   2.53,
+   3.86
+  ],
+  "couleurs": {
+   "Trunk": [
+    98,
+    76,
+    52
+   ],
+   "Foliage_A": [
+    20,
+    82,
+    42
+   ],
+   "Foliage_B": [
+    57,
+    124,
+    53
+   ],
+   "Accent": [
+    109,
+    167,
+    94
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_buis_02": {
+  "triangles": {
+   "Accent": 42,
+   "Foliage_B": 31,
+   "Foliage_A": 79
+  },
+  "total": 152,
+  "taille": [
+   3.55,
+   2.58,
+   3.25
+  ],
+  "couleurs": {
+   "Trunk": [
+    107,
+    85,
+    61
+   ],
+   "Foliage_A": [
+    27,
+    83,
+    47
+   ],
+   "Foliage_B": [
+    66,
+    133,
+    62
+   ],
+   "Accent": [
+    119,
+    176,
+    104
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_buis_03": {
+  "triangles": {
+   "Foliage_B": 28,
+   "Accent": 49,
+   "Foliage_A": 75
+  },
+  "total": 152,
+  "taille": [
+   3.87,
+   2.46,
+   4.03
+  ],
+  "couleurs": {
+   "Trunk": [
+    111,
+    89,
+    65
+   ],
+   "Foliage_A": [
+    31,
+    87,
+    51
+   ],
+   "Foliage_B": [
+    70,
+    137,
+    66
+   ],
+   "Accent": [
+    124,
+    180,
+    109
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_buisson_ardent_01": {
+  "triangles": {
+   "Trunk": 72,
+   "Foliage_B": 50,
+   "Foliage_A": 54,
+   "Accent": 24
+  },
+  "total": 200,
+  "taille": [
+   3.56,
+   3.28,
+   3.89
+  ],
+  "couleurs": {
+   "Trunk": [
+    100,
+    76,
+    58
+   ],
+   "Foliage_A": [
+    24,
+    84,
+    39
+   ],
+   "Foliage_B": [
+    68,
+    142,
+    52
+   ],
+   "Accent": [
+    224,
+    46,
+    30
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_buisson_ardent_02": {
+  "triangles": {
+   "Trunk": 72,
+   "Foliage_B": 55,
+   "Foliage_A": 49,
+   "Accent": 24
+  },
+  "total": 200,
+  "taille": [
+   2.7,
+   3.5,
+   2.86
+  ],
+  "couleurs": {
+   "Trunk": [
+    96,
+    74,
+    56
+   ],
+   "Foliage_A": [
+    28,
+    88,
+    41
+   ],
+   "Foliage_B": [
+    74,
+    148,
+    53
+   ],
+   "Accent": [
+    242,
+    130,
+    32
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_buisson_ardent_03": {
+  "triangles": {
+   "Trunk": 72,
+   "Foliage_B": 55,
+   "Foliage_A": 49,
+   "Accent": 24
+  },
+  "total": 200,
+  "taille": [
+   4.78,
+   3.41,
+   4.75
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    80,
+    60
+   ],
+   "Foliage_A": [
+    30,
+    90,
+    38
+   ],
+   "Foliage_B": [
+    79,
+    150,
+    51
+   ],
+   "Accent": [
+    246,
+    196,
+    40
+   ]
+  },
+  "famille": "bush"
+ }
+}

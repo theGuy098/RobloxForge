@@ -54,6 +54,9 @@ local PREFIX = "[RobloxForge]"
 local DiagnosticController = {}
 
 local started = false
+-- Tant que c'est vrai, la boucle d'envoi tourne ; stop() le coupe et libère les connexions.
+local running = false
+local connections: { RBXScriptConnection } = {}
 local sending = false
 -- Vrai pendant qu'un envoi au serveur est en cours : les messages qui arrivent à ce moment ne sont pas
 -- rapportés, pour qu'une erreur déclenchée par l'envoi lui-même ne reparte pas vers le serveur.
@@ -189,7 +192,7 @@ local function sendOne()
 end
 
 local function reportLoop()
-	while true do
+	while running do
 		task.wait(REPORT_PERIOD)
 		sendOne()
 	end
@@ -255,15 +258,25 @@ function DiagnosticController.start()
 		return
 	end
 	started = true
+	running = true
 	pcall(function()
-		LogService.MessageOut:Connect(onMessageOut)
+		table.insert(connections, LogService.MessageOut:Connect(onMessageOut))
 	end)
 	pcall(function()
-		ScriptContext.Error:Connect(onScriptError)
+		table.insert(connections, ScriptContext.Error:Connect(onScriptError))
 	end)
 	-- Sans effet si la mesure de FPS tourne déjà (QualityController la démarre aussi).
 	pcall(PerfMonitor.start)
 	task.spawn(reportLoop)
+end
+
+-- Arrête la collecte : déconnecte les écouteurs de journal et termine la boucle d'envoi. Définitif : start() reste sans effet ensuite.
+function DiagnosticController.stop()
+	running = false
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	table.clear(connections)
 end
 
 -- Statistiques courantes. Chaque champ peut être nil si sa source n'est pas prête ; la fonction ne lève

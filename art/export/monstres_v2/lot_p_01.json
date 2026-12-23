@@ -1,0 +1,1655 @@
+{
+ "lot": "lot_p_01",
+ "glb": "lot_p_01.glb",
+ "octets": 441016,
+ "especes": [
+  {
+   "id": "crapaud_cristallin",
+   "nom": "Crapaud cristallin",
+   "region": "champs_de_sel",
+   "boss": false,
+   "sous_famille": "batracien",
+   "morphotype": "Quadrupede",
+   "taille_bestiaire": 2.4,
+   "hauteur": 2.4,
+   "bas": 0.0001,
+   "largeur": 3.503,
+   "echelle_appliquee": 0.6086,
+   "finesse": 1.0,
+   "triangles": 2996,
+   "pieces": 30,
+   "pivots": {
+    "Bassin": [
+     0.0,
+     1.063,
+     0.7263
+    ],
+    "Colonne": [
+     0.0,
+     0.5761,
+     0.8176
+    ],
+    "Cou": [
+     0.0,
+     -0.3368,
+     0.848
+    ],
+    "CoudeAvD": [
+     -0.9129,
+     -0.1238,
+     0.4828
+    ],
+    "CoudeAvG": [
+     0.9129,
+     -0.1238,
+     0.4828
+    ],
+    "EpauleAvD": [
+     -0.6086,
+     -0.0934,
+     0.8176
+    ],
+    "EpauleAvG": [
+     0.6086,
+     -0.0934,
+     0.8176
+    ],
+    "GenouArD": [
+     -1.2477,
+     0.637,
+     0.5741
+    ],
+    "GenouArG": [
+     1.2477,
+     0.637,
+     0.5741
+    ],
+    "HancheArD": [
+     -0.6999,
+     1.1543,
+     0.7567
+    ],
+    "HancheArG": [
+     0.6999,
+     1.1543,
+     0.7567
+    ],
+    "Machoire": [
+     0.0,
+     -0.5803,
+     0.7993
+    ],
+    "PatteArD": [
+     -0.9129,
+     1.0326,
+     0.1785
+    ],
+    "PatteArG": [
+     0.9129,
+     1.0326,
+     0.1785
+    ],
+    "PatteAvD": [
+     -0.9434,
+     -0.3673,
+     0.1785
+    ],
+    "PatteAvG": [
+     0.9434,
+     -0.3673,
+     0.1785
+    ],
+    "Poitrine": [
+     0.0,
+     0.0283,
+     0.8176
+    ],
+    "Queue1": [
+     0.0,
+     1.489,
+     0.5437
+    ],
+    "Queue2": [
+     0.0,
+     1.6108,
+     0.5133
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     0.0,
+     -0.5803,
+     0.9697
+    ]
+   },
+   "roles": {
+    "ivoire": {
+     "rgb": [
+      250,
+      240,
+      214
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      46,
+      30,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "corps": {
+     "rgb": [
+      214,
+      108,
+      60
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "dos": {
+     "rgb": [
+      92,
+      44,
+      74
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ventre": {
+     "rgb": [
+      252,
+      230,
+      176
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "pied": {
+     "rgb": [
+      246,
+      190,
+      64
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "cristal": {
+     "rgb": [
+      150,
+      228,
+      255
+     ],
+     "mat": "Neon"
+    },
+    "bouche": {
+     "rgb": [
+      214,
+      64,
+      92
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      255,
+      208,
+      52
+     ],
+     "mat": "Neon"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "corps": [
+      0.0249,
+      1.0029,
+      0.8053
+     ],
+     "cristal": [
+      0.0036,
+      1.034,
+      1.5652
+     ],
+     "dos": [
+      0.0,
+      1.0045,
+      1.0437
+     ],
+     "ventre": [
+      -0.072,
+      0.9641,
+      0.5006
+     ]
+    },
+    "CoudeAvD": {
+     "ventre": [
+      -0.9424,
+      -0.2351,
+      0.3503
+     ]
+    },
+    "CoudeAvG": {
+     "ventre": [
+      0.9424,
+      -0.2351,
+      0.3503
+     ]
+    },
+    "EpauleAvD": {
+     "corps": [
+      -0.718,
+      -0.0965,
+      0.7115
+     ]
+    },
+    "EpauleAvG": {
+     "corps": [
+      0.718,
+      -0.0965,
+      0.7115
+     ]
+    },
+    "GenouArD": {
+     "dos": [
+      -1.1367,
+      0.9456,
+      0.4308
+     ]
+    },
+    "GenouArG": {
+     "dos": [
+      1.1367,
+      0.9456,
+      0.4308
+     ]
+    },
+    "HancheArD": {
+     "corps": [
+      -0.8969,
+      0.9772,
+      0.7169
+     ]
+    },
+    "HancheArG": {
+     "corps": [
+      0.8969,
+      0.9772,
+      0.7169
+     ]
+    },
+    "Machoire": {
+     "bouche": [
+      0.0,
+      -1.0284,
+      0.6392
+     ],
+     "ivoire": [
+      0.0,
+      -1.2477,
+      0.572
+     ],
+     "ventre": [
+      0.0,
+      -0.9851,
+      0.5851
+     ]
+    },
+    "PatteArD": {
+     "pied": [
+      -0.9129,
+      0.8039,
+      0.0946
+     ]
+    },
+    "PatteArG": {
+     "pied": [
+      0.9129,
+      0.8039,
+      0.0946
+     ]
+    },
+    "PatteAvD": {
+     "pied": [
+      -0.9434,
+      -0.5505,
+      0.111
+     ]
+    },
+    "PatteAvG": {
+     "pied": [
+      0.9434,
+      -0.5505,
+      0.111
+     ]
+    },
+    "Poitrine": {
+     "corps": [
+      0.0249,
+      0.1515,
+      0.7888
+     ],
+     "cristal": [
+      0.002,
+      0.1436,
+      1.7372
+     ],
+     "dos": [
+      0.0,
+      0.1484,
+      1.086
+     ],
+     "ventre": [
+      -0.0596,
+      0.1484,
+      0.4913
+     ]
+    },
+    "Tete": {
+     "corps": [
+      0.0,
+      -0.8121,
+      1.3118
+     ],
+     "cristal": [
+      0.0,
+      -0.8105,
+      1.8257
+     ],
+     "dos": [
+      0.0,
+      -0.9281,
+      1.4802
+     ],
+     "ivoire": [
+      0.0,
+      -1.0904,
+      1.4786
+     ],
+     "oeil": [
+      0.0,
+      -1.0608,
+      1.8029
+     ],
+     "sombre": [
+      0.0,
+      -1.1859,
+      1.3825
+     ],
+     "ventre": [
+      0.0,
+      -1.5784,
+      1.0127
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_crapaud_cristallin__Bassin__corps": {
+     "articulation": "Bassin",
+     "role": "corps",
+     "tris": 32,
+     "centre": [
+      0.0249,
+      1.0029,
+      0.8053
+     ],
+     "taille": [
+      1.7632,
+      1.4908,
+      1.0506
+     ]
+    },
+    "Monstre_crapaud_cristallin__Bassin__cristal": {
+     "articulation": "Bassin",
+     "role": "cristal",
+     "tris": 45,
+     "centre": [
+      0.0036,
+      1.034,
+      1.5652
+     ],
+     "taille": [
+      0.8642,
+      0.6148,
+      0.7117
+     ]
+    },
+    "Monstre_crapaud_cristallin__Bassin__dos": {
+     "articulation": "Bassin",
+     "role": "dos",
+     "tris": 199,
+     "centre": [
+      0.0,
+      1.0045,
+      1.0437
+     ],
+     "taille": [
+      2.26,
+      1.494,
+      1.4034
+     ]
+    },
+    "Monstre_crapaud_cristallin__Bassin__ventre": {
+     "articulation": "Bassin",
+     "role": "ventre",
+     "tris": 19,
+     "centre": [
+      -0.072,
+      0.9641,
+      0.5006
+     ],
+     "taille": [
+      1.5216,
+      1.4132,
+      0.5599
+     ]
+    },
+    "Monstre_crapaud_cristallin__CoudeAvD__ventre": {
+     "articulation": "CoudeAvD",
+     "role": "ventre",
+     "tris": 66,
+     "centre": [
+      -0.9424,
+      -0.2351,
+      0.3503
+     ],
+     "taille": [
+      0.5505,
+      0.6376,
+      0.6919
+     ]
+    },
+    "Monstre_crapaud_cristallin__CoudeAvG__ventre": {
+     "articulation": "CoudeAvG",
+     "role": "ventre",
+     "tris": 66,
+     "centre": [
+      0.9424,
+      -0.2351,
+      0.3503
+     ],
+     "taille": [
+      0.5505,
+      0.6376,
+      0.6919
+     ]
+    },
+    "Monstre_crapaud_cristallin__EpauleAvD__corps": {
+     "articulation": "EpauleAvD",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      -0.718,
+      -0.0965,
+      0.7115
+     ],
+     "taille": [
+      0.8176,
+      0.9176,
+      0.8634
+     ]
+    },
+    "Monstre_crapaud_cristallin__EpauleAvG__corps": {
+     "articulation": "EpauleAvG",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      0.718,
+      -0.0965,
+      0.7115
+     ],
+     "taille": [
+      0.8176,
+      0.9176,
+      0.8634
+     ]
+    },
+    "Monstre_crapaud_cristallin__GenouArD__dos": {
+     "articulation": "GenouArD",
+     "role": "dos",
+     "tris": 66,
+     "centre": [
+      -1.1367,
+      0.9456,
+      0.4308
+     ],
+     "taille": [
+      0.7677,
+      1.012,
+      0.8314
+     ]
+    },
+    "Monstre_crapaud_cristallin__GenouArG__dos": {
+     "articulation": "GenouArG",
+     "role": "dos",
+     "tris": 66,
+     "centre": [
+      1.1367,
+      0.9456,
+      0.4308
+     ],
+     "taille": [
+      0.7677,
+      1.012,
+      0.8314
+     ]
+    },
+    "Monstre_crapaud_cristallin__HancheArD__corps": {
+     "articulation": "HancheArD",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      -0.8969,
+      0.9772,
+      0.7169
+     ],
+     "taille": [
+      1.1826,
+      1.1857,
+      1.1203
+     ]
+    },
+    "Monstre_crapaud_cristallin__HancheArG__corps": {
+     "articulation": "HancheArG",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      0.8969,
+      0.9772,
+      0.7169
+     ],
+     "taille": [
+      1.1826,
+      1.1857,
+      1.1203
+     ]
+    },
+    "Monstre_crapaud_cristallin__Machoire__bouche": {
+     "articulation": "Machoire",
+     "role": "bouche",
+     "tris": 70,
+     "centre": [
+      0.0,
+      -1.0284,
+      0.6392
+     ],
+     "taille": [
+      1.6372,
+      0.9821,
+      0.4995
+     ]
+    },
+    "Monstre_crapaud_cristallin__Machoire__ivoire": {
+     "articulation": "Machoire",
+     "role": "ivoire",
+     "tris": 32,
+     "centre": [
+      0.0,
+      -1.2477,
+      0.572
+     ],
+     "taille": [
+      1.6437,
+      0.6056,
+      0.3538
+     ]
+    },
+    "Monstre_crapaud_cristallin__Machoire__ventre": {
+     "articulation": "Machoire",
+     "role": "ventre",
+     "tris": 62,
+     "centre": [
+      0.0,
+      -0.9851,
+      0.5851
+     ],
+     "taille": [
+      1.6549,
+      1.0689,
+      0.6078
+     ]
+    },
+    "Monstre_crapaud_cristallin__PatteArD__pied": {
+     "articulation": "PatteArD",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      -0.9129,
+      0.8039,
+      0.0946
+     ],
+     "taille": [
+      0.6855,
+      1.0343,
+      0.1891
+     ]
+    },
+    "Monstre_crapaud_cristallin__PatteArG__pied": {
+     "articulation": "PatteArG",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      0.9129,
+      0.8039,
+      0.0946
+     ],
+     "taille": [
+      0.6855,
+      1.0343,
+      0.1891
+     ]
+    },
+    "Monstre_crapaud_cristallin__PatteAvD__pied": {
+     "articulation": "PatteAvD",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      -0.9434,
+      -0.5505,
+      0.111
+     ],
+     "taille": [
+      0.6284,
+      0.8383,
+      0.2206
+     ]
+    },
+    "Monstre_crapaud_cristallin__PatteAvG__pied": {
+     "articulation": "PatteAvG",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      0.9434,
+      -0.5505,
+      0.111
+     ],
+     "taille": [
+      0.6284,
+      0.8383,
+      0.2206
+     ]
+    },
+    "Monstre_crapaud_cristallin__Poitrine__corps": {
+     "articulation": "Poitrine",
+     "role": "corps",
+     "tris": 24,
+     "centre": [
+      0.0249,
+      0.1515,
+      0.7888
+     ],
+     "taille": [
+      1.7632,
+      1.4864,
+      1.004
+     ]
+    },
+    "Monstre_crapaud_cristallin__Poitrine__cristal": {
+     "articulation": "Poitrine",
+     "role": "cristal",
+     "tris": 60,
+     "centre": [
+      0.002,
+      0.1436,
+      1.7372
+     ],
+     "taille": [
+      0.9392,
+      1.0249,
+      1.0708
+     ]
+    },
+    "Monstre_crapaud_cristallin__Poitrine__dos": {
+     "articulation": "Poitrine",
+     "role": "dos",
+     "tris": 192,
+     "centre": [
+      0.0,
+      0.1484,
+      1.086
+     ],
+     "taille": [
+      2.2274,
+      1.4927,
+      1.3938
+     ]
+    },
+    "Monstre_crapaud_cristallin__Poitrine__ventre": {
+     "articulation": "Poitrine",
+     "role": "ventre",
+     "tris": 94,
+     "centre": [
+      -0.0596,
+      0.1484,
+      0.4913
+     ],
+     "taille": [
+      1.5465,
+      1.4927,
+      0.5965
+     ]
+    },
+    "Monstre_crapaud_cristallin__Tete__corps": {
+     "articulation": "Tete",
+     "role": "corps",
+     "tris": 132,
+     "centre": [
+      0.0,
+      -0.8121,
+      1.3118
+     ],
+     "taille": [
+      1.9529,
+      1.3602,
+      1.1174
+     ]
+    },
+    "Monstre_crapaud_cristallin__Tete__cristal": {
+     "articulation": "Tete",
+     "role": "cristal",
+     "tris": 45,
+     "centre": [
+      0.0,
+      -0.8105,
+      1.8257
+     ],
+     "taille": [
+      0.714,
+      0.4743,
+      0.7049
+     ]
+    },
+    "Monstre_crapaud_cristallin__Tete__dos": {
+     "articulation": "Tete",
+     "role": "dos",
+     "tris": 160,
+     "centre": [
+      0.0,
+      -0.9281,
+      1.4802
+     ],
+     "taille": [
+      2.0282,
+      1.6467,
+      1.3106
+     ]
+    },
+    "Monstre_crapaud_cristallin__Tete__ivoire": {
+     "articulation": "Tete",
+     "role": "ivoire",
+     "tris": 138,
+     "centre": [
+      0.0,
+      -1.0904,
+      1.4786
+     ],
+     "taille": [
+      2.0693,
+      1.2028,
+      1.8429
+     ]
+    },
+    "Monstre_crapaud_cristallin__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 36,
+     "centre": [
+      0.0,
+      -1.0608,
+      1.8029
+     ],
+     "taille": [
+      1.8021,
+      0.4364,
+      0.2335
+     ]
+    },
+    "Monstre_crapaud_cristallin__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 64,
+     "centre": [
+      0.0,
+      -1.1859,
+      1.3825
+     ],
+     "taille": [
+      1.8977,
+      1.0117,
+      1.1186
+     ]
+    },
+    "Monstre_crapaud_cristallin__Tete__ventre": {
+     "articulation": "Tete",
+     "role": "ventre",
+     "tris": 16,
+     "centre": [
+      0.0,
+      -1.5784,
+      1.0127
+     ],
+     "taille": [
+      1.1704,
+      0.3051,
+      0.3138
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "rainette_cristalline",
+   "nom": "Rainette cristalline",
+   "region": "champs_de_sel",
+   "boss": false,
+   "sous_famille": "batracien",
+   "morphotype": "Quadrupede",
+   "taille_bestiaire": 2.7,
+   "hauteur": 2.7,
+   "bas": 0.0,
+   "largeur": 3.513,
+   "echelle_appliquee": 0.7054,
+   "finesse": 1.0,
+   "triangles": 2764,
+   "pieces": 29,
+   "pivots": {
+    "Bassin": [
+     0.0,
+     1.1923,
+     0.843
+    ],
+    "Colonne": [
+     0.0,
+     0.5575,
+     1.0194
+    ],
+    "Cou": [
+     0.0,
+     -0.3948,
+     1.5132
+    ],
+    "CoudeAvD": [
+     -0.9523,
+     0.1342,
+     0.7019
+    ],
+    "CoudeAvG": [
+     0.9523,
+     0.1342,
+     0.7019
+    ],
+    "EpauleAvD": [
+     -0.4938,
+     -0.0774,
+     1.2663
+    ],
+    "EpauleAvG": [
+     0.4938,
+     -0.0774,
+     1.2663
+    ],
+    "GenouArD": [
+     -1.0228,
+     0.4164,
+     1.1252
+    ],
+    "GenouArG": [
+     1.0228,
+     0.4164,
+     1.1252
+    ],
+    "HancheArD": [
+     -0.529,
+     1.2629,
+     0.843
+    ],
+    "HancheArG": [
+     0.529,
+     1.2629,
+     0.843
+    ],
+    "Machoire": [
+     0.0,
+     -0.6417,
+     1.492
+    ],
+    "PatteArD": [
+     -0.8112,
+     1.1218,
+     0.1941
+    ],
+    "PatteArG": [
+     0.8112,
+     1.1218,
+     0.1941
+    ],
+    "PatteAvD": [
+     -0.6701,
+     -0.4301,
+     0.1941
+    ],
+    "PatteAvG": [
+     0.6701,
+     -0.4301,
+     0.1941
+    ],
+    "Poitrine": [
+     0.0,
+     -0.0421,
+     1.3015
+    ],
+    "Queue1": [
+     0.0,
+     1.6156,
+     0.6667
+    ],
+    "Queue2": [
+     0.0,
+     1.7566,
+     0.6314
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     0.0,
+     -0.6417,
+     1.6895
+    ]
+   },
+   "roles": {
+    "ivoire": {
+     "rgb": [
+      250,
+      240,
+      214
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      46,
+      30,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "corps": {
+     "rgb": [
+      124,
+      208,
+      86
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "dos": {
+     "rgb": [
+      30,
+      104,
+      96
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ventre": {
+     "rgb": [
+      248,
+      250,
+      214
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "pied": {
+     "rgb": [
+      255,
+      168,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "cristal": {
+     "rgb": [
+      110,
+      232,
+      240
+     ],
+     "mat": "Neon"
+    },
+    "bouche": {
+     "rgb": [
+      232,
+      70,
+      104
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      255,
+      204,
+      48
+     ],
+     "mat": "Neon"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "corps": [
+      0.0,
+      1.0087,
+      0.9242
+     ],
+     "cristal": [
+      0.0,
+      1.0674,
+      1.5395
+     ],
+     "dos": [
+      0.0,
+      1.0342,
+      1.1837
+     ],
+     "ventre": [
+      0.0,
+      0.9932,
+      0.7867
+     ]
+    },
+    "CoudeAvD": {
+     "dos": [
+      -0.8367,
+      -0.1103,
+      0.4834
+     ]
+    },
+    "CoudeAvG": {
+     "dos": [
+      0.8367,
+      -0.1103,
+      0.4834
+     ]
+    },
+    "EpauleAvD": {
+     "corps": [
+      -0.6896,
+      -0.043,
+      1.0341
+     ]
+    },
+    "EpauleAvG": {
+     "corps": [
+      0.6896,
+      -0.043,
+      1.0341
+     ]
+    },
+    "GenouArD": {
+     "dos": [
+      -0.9521,
+      0.9052,
+      0.696
+     ]
+    },
+    "GenouArG": {
+     "dos": [
+      0.9521,
+      0.9052,
+      0.696
+     ]
+    },
+    "HancheArD": {
+     "corps": [
+      -0.7105,
+      0.9834,
+      0.9233
+     ]
+    },
+    "HancheArG": {
+     "corps": [
+      0.7105,
+      0.9834,
+      0.9233
+     ]
+    },
+    "Machoire": {
+     "bouche": [
+      0.0,
+      -1.0617,
+      1.3418
+     ],
+     "ivoire": [
+      0.0,
+      -1.3281,
+      1.2555
+     ],
+     "ventre": [
+      0.0,
+      -1.0201,
+      1.2947
+     ]
+    },
+    "PatteArD": {
+     "pied": [
+      -0.8112,
+      0.9101,
+      0.0804
+     ]
+    },
+    "PatteArG": {
+     "pied": [
+      0.8112,
+      0.9101,
+      0.0804
+     ]
+    },
+    "PatteAvD": {
+     "pied": [
+      -0.6701,
+      -0.5846,
+      0.1033
+     ]
+    },
+    "PatteAvG": {
+     "pied": [
+      0.6701,
+      -0.5846,
+      0.1033
+     ]
+    },
+    "Poitrine": {
+     "corps": [
+      0.0,
+      0.108,
+      1.2491
+     ],
+     "cristal": [
+      0.0,
+      0.1738,
+      1.8601
+     ],
+     "dos": [
+      0.0,
+      0.0864,
+      1.4872
+     ],
+     "ventre": [
+      0.0,
+      0.0864,
+      1.0489
+     ]
+    },
+    "Tete": {
+     "corps": [
+      0.0,
+      -0.7079,
+      1.9787
+     ],
+     "dos": [
+      0.0,
+      -0.8465,
+      2.1058
+     ],
+     "ivoire": [
+      0.0,
+      -1.3253,
+      1.8799
+     ],
+     "oeil": [
+      0.0,
+      -0.9847,
+      2.4037
+     ],
+     "sombre": [
+      0.0,
+      -1.1161,
+      2.045
+     ],
+     "ventre": [
+      0.0,
+      -1.5968,
+      1.6701
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_rainette_cristalline__Bassin__corps": {
+     "articulation": "Bassin",
+     "role": "corps",
+     "tris": 20,
+     "centre": [
+      0.0,
+      1.0087,
+      0.9242
+     ],
+     "taille": [
+      1.2898,
+      1.3936,
+      0.7671
+     ]
+    },
+    "Monstre_rainette_cristalline__Bassin__cristal": {
+     "articulation": "Bassin",
+     "role": "cristal",
+     "tris": 45,
+     "centre": [
+      0.0,
+      1.0674,
+      1.5395
+     ],
+     "taille": [
+      0.1825,
+      1.0916,
+      1.1666
+     ]
+    },
+    "Monstre_rainette_cristalline__Bassin__dos": {
+     "articulation": "Bassin",
+     "role": "dos",
+     "tris": 187,
+     "centre": [
+      0.0,
+      1.0342,
+      1.1837
+     ],
+     "taille": [
+      1.8873,
+      1.4448,
+      1.3865
+     ]
+    },
+    "Monstre_rainette_cristalline__Bassin__ventre": {
+     "articulation": "Bassin",
+     "role": "ventre",
+     "tris": 21,
+     "centre": [
+      0.0,
+      0.9932,
+      0.7867
+     ],
+     "taille": [
+      1.0477,
+      1.3627,
+      0.6618
+     ]
+    },
+    "Monstre_rainette_cristalline__CoudeAvD__dos": {
+     "articulation": "CoudeAvD",
+     "role": "dos",
+     "tris": 66,
+     "centre": [
+      -0.8367,
+      -0.1103,
+      0.4834
+     ],
+     "taille": [
+      0.6175,
+      0.9017,
+      0.838
+     ]
+    },
+    "Monstre_rainette_cristalline__CoudeAvG__dos": {
+     "articulation": "CoudeAvG",
+     "role": "dos",
+     "tris": 66,
+     "centre": [
+      0.8367,
+      -0.1103,
+      0.4834
+     ],
+     "taille": [
+      0.6175,
+      0.9017,
+      0.838
+     ]
+    },
+    "Monstre_rainette_cristalline__EpauleAvD__corps": {
+     "articulation": "EpauleAvD",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      -0.6896,
+      -0.043,
+      1.0341
+     ],
+     "taille": [
+      0.8406,
+      0.707,
+      0.9725
+     ]
+    },
+    "Monstre_rainette_cristalline__EpauleAvG__corps": {
+     "articulation": "EpauleAvG",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      0.6896,
+      -0.043,
+      1.0341
+     ],
+     "taille": [
+      0.8406,
+      0.707,
+      0.9725
+     ]
+    },
+    "Monstre_rainette_cristalline__GenouArD__dos": {
+     "articulation": "GenouArD",
+     "role": "dos",
+     "tris": 66,
+     "centre": [
+      -0.9521,
+      0.9052,
+      0.696
+     ],
+     "taille": [
+      0.5621,
+      1.2928,
+      1.246
+     ]
+    },
+    "Monstre_rainette_cristalline__GenouArG__dos": {
+     "articulation": "GenouArG",
+     "role": "dos",
+     "tris": 66,
+     "centre": [
+      0.9521,
+      0.9052,
+      0.696
+     ],
+     "taille": [
+      0.5621,
+      1.2928,
+      1.246
+     ]
+    },
+    "Monstre_rainette_cristalline__HancheArD__corps": {
+     "articulation": "HancheArD",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      -0.7105,
+      0.9834,
+      0.9233
+     ],
+     "taille": [
+      1.0152,
+      1.475,
+      0.9064
+     ]
+    },
+    "Monstre_rainette_cristalline__HancheArG__corps": {
+     "articulation": "HancheArG",
+     "role": "corps",
+     "tris": 80,
+     "centre": [
+      0.7105,
+      0.9834,
+      0.9233
+     ],
+     "taille": [
+      1.0152,
+      1.475,
+      0.9064
+     ]
+    },
+    "Monstre_rainette_cristalline__Machoire__bouche": {
+     "articulation": "Machoire",
+     "role": "bouche",
+     "tris": 70,
+     "centre": [
+      0.0,
+      -1.0617,
+      1.3418
+     ],
+     "taille": [
+      1.4676,
+      0.9147,
+      0.4762
+     ]
+    },
+    "Monstre_rainette_cristalline__Machoire__ivoire": {
+     "articulation": "Machoire",
+     "role": "ivoire",
+     "tris": 24,
+     "centre": [
+      0.0,
+      -1.3281,
+      1.2555
+     ],
+     "taille": [
+      1.2804,
+      0.4518,
+      0.2977
+     ]
+    },
+    "Monstre_rainette_cristalline__Machoire__ventre": {
+     "articulation": "Machoire",
+     "role": "ventre",
+     "tris": 62,
+     "centre": [
+      0.0,
+      -1.0201,
+      1.2947
+     ],
+     "taille": [
+      1.4889,
+      0.9979,
+      0.5703
+     ]
+    },
+    "Monstre_rainette_cristalline__PatteArD__pied": {
+     "articulation": "PatteArD",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      -0.8112,
+      0.9101,
+      0.0804
+     ],
+     "taille": [
+      0.5297,
+      1.0703,
+      0.1608
+     ]
+    },
+    "Monstre_rainette_cristalline__PatteArG__pied": {
+     "articulation": "PatteArG",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      0.8112,
+      0.9101,
+      0.0804
+     ],
+     "taille": [
+      0.5297,
+      1.0703,
+      0.1608
+     ]
+    },
+    "Monstre_rainette_cristalline__PatteAvD__pied": {
+     "articulation": "PatteAvD",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      -0.6701,
+      -0.5846,
+      0.1033
+     ],
+     "taille": [
+      0.5562,
+      0.7465,
+      0.2045
+     ]
+    },
+    "Monstre_rainette_cristalline__PatteAvG__pied": {
+     "articulation": "PatteAvG",
+     "role": "pied",
+     "tris": 248,
+     "centre": [
+      0.6701,
+      -0.5846,
+      0.1033
+     ],
+     "taille": [
+      0.5562,
+      0.7465,
+      0.2045
+     ]
+    },
+    "Monstre_rainette_cristalline__Poitrine__corps": {
+     "articulation": "Poitrine",
+     "role": "corps",
+     "tris": 22,
+     "centre": [
+      0.0,
+      0.108,
+      1.2491
+     ],
+     "taille": [
+      1.2898,
+      1.3901,
+      0.9352
+     ]
+    },
+    "Monstre_rainette_cristalline__Poitrine__cristal": {
+     "articulation": "Poitrine",
+     "role": "cristal",
+     "tris": 45,
+     "centre": [
+      0.0,
+      0.1738,
+      1.8601
+     ],
+     "taille": [
+      0.1825,
+      1.1384,
+      0.933
+     ]
+    },
+    "Monstre_rainette_cristalline__Poitrine__dos": {
+     "articulation": "Poitrine",
+     "role": "dos",
+     "tris": 110,
+     "centre": [
+      0.0,
+      0.0864,
+      1.4872
+     ],
+     "taille": [
+      1.8873,
+      1.4334,
+      1.1322
+     ]
+    },
+    "Monstre_rainette_cristalline__Poitrine__ventre": {
+     "articulation": "Poitrine",
+     "role": "ventre",
+     "tris": 66,
+     "centre": [
+      0.0,
+      0.0864,
+      1.0489
+     ],
+     "taille": [
+      1.0477,
+      1.4334,
+      0.8348
+     ]
+    },
+    "Monstre_rainette_cristalline__Tete__corps": {
+     "articulation": "Tete",
+     "role": "corps",
+     "tris": 154,
+     "centre": [
+      0.0,
+      -0.7079,
+      1.9787
+     ],
+     "taille": [
+      2.8921,
+      1.6138,
+      1.0441
+     ]
+    },
+    "Monstre_rainette_cristalline__Tete__dos": {
+     "articulation": "Tete",
+     "role": "dos",
+     "tris": 184,
+     "centre": [
+      0.0,
+      -0.8465,
+      2.1058
+     ],
+     "taille": [
+      3.1743,
+      1.8203,
+      1.1884
+     ]
+    },
+    "Monstre_rainette_cristalline__Tete__ivoire": {
+     "articulation": "Tete",
+     "role": "ivoire",
+     "tris": 60,
+     "centre": [
+      0.0,
+      -1.3253,
+      1.8799
+     ],
+     "taille": [
+      1.5162,
+      0.7457,
+      1.3416
+     ]
+    },
+    "Monstre_rainette_cristalline__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 36,
+     "centre": [
+      0.0,
+      -0.9847,
+      2.4037
+     ],
+     "taille": [
+      1.7988,
+      0.5375,
+      0.2949
+     ]
+    },
+    "Monstre_rainette_cristalline__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 72,
+     "centre": [
+      0.0,
+      -1.1161,
+      2.045
+     ],
+     "taille": [
+      1.9247,
+      1.2058,
+      1.0797
+     ]
+    },
+    "Monstre_rainette_cristalline__Tete__ventre": {
+     "articulation": "Tete",
+     "role": "ventre",
+     "tris": 10,
+     "centre": [
+      0.0,
+      -1.5968,
+      1.6701
+     ],
+     "taille": [
+      1.0406,
+      0.2883,
+      0.2719
+     ]
+    }
+   },
+   "avertissements": []
+  }
+ ]
+}

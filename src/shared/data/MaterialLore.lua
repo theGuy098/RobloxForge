@@ -1311,4 +1311,14 @@ local lore: { [string]: string } = {
 	reactif_cochenille = "Cochenille. Un réactif volatil, à manier avec précaution. Se cueille dans la nature. Niveau 8 : d'une qualité exceptionnelle. Base des potions et des élixirs.",
 }
 
+-- Fiches des drops uniques et des matériaux réécrits (tools/gen/gen_materiaux_uniques.py) : elles passent
+-- AVANT les phrases génériques ci-dessus, qu'elles remplacent pour les 1 306 matériaux du catalogue.
+local overrides =
+	{ require("./MaterialLore1"), require("./MaterialLore2"), require("./MaterialLore3") }
+for _, part in overrides do
+	for key, value in part do
+		lore[key] = value
+	end
+end
+
 return lore

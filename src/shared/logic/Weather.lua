@@ -168,6 +168,30 @@ function Weather.effects(state: string, intensity: number): Effects
 	}
 end
 
+-- Cadence d'émission (particules par seconde) d'un type de météo à une intensité, bornée pour que les
+-- particules vivantes ne dépassent pas WeatherData.PARTICLE_SHARE du plafond `cap` (VfxPool.particleCap).
+-- Particules vivantes = cadence x durée de vie moyenne. Type inconnu ou plafond nul : 0.
+function Weather.particleRate(kind: string, intensity: number, cap: number): number
+	local def = WeatherData.particles[kind]
+	if def == nil or not isFinite(cap) or cap <= 0 then
+		return 0
+	end
+	local k = clamp(if isFinite(intensity) then intensity else 0, 0, 1)
+	local rate = def.rate * k
+	local meanLife = (def.lifeMin + def.lifeMax) / 2
+	local limit = math.floor(cap * WeatherData.PARTICLE_SHARE)
+	return math.min(rate, limit / meanLife)
+end
+
+-- Particules vivantes attendues pour une cadence donnée (estimation : cadence x durée de vie moyenne).
+function Weather.liveParticles(kind: string, rate: number): number
+	local def = WeatherData.particles[kind]
+	if def == nil then
+		return 0
+	end
+	return rate * (def.lifeMin + def.lifeMax) / 2
+end
+
 -- Liste des régions connues : utile aux tests et aux outils, dans l'ordre des données.
 function Weather.regions(): { string }
 	local list = {}

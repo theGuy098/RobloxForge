@@ -1,0 +1,577 @@
+{
+ "famille": "village",
+ "unites": "1 stud ; Roblox : avant (porte) = -Z ; pivot au sol, centre de l'emprise ; emprise = murs (l'avant-toit déborde de 1,7 à 2,2 ; accessoires jusqu'à 2 de plus)",
+ "batiments": [
+  {
+   "id": "village_cote_maison_00",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_pilotes.glb",
+   "emprise": [
+    12,
+    16
+   ],
+   "hauteur": 42.8,
+   "etages": 3,
+   "triangles_proche": 1128,
+   "triangles_loin": 34,
+   "porte": [
+    1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    31.0,
+    33.5
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_00_loin",
+   "volumes": [
+    "appentis"
+   ],
+   "pilotis": 0.0,
+   "couleurs": {
+    "Wall": [
+     212,
+     176,
+     100
+    ],
+    "Stone": [
+     198,
+     178,
+     144
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     170,
+     70,
+     52
+    ],
+    "Door": [
+     156,
+     102,
+     58
+    ],
+    "Trim": [
+     60,
+     112,
+     98
+    ],
+    "Accent": [
+     226,
+     206,
+     160
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ],
+    "Leaf": [
+     110,
+     136,
+     64
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "colombage_left02",
+    "colombage_back02",
+    "colombage_right02",
+    "colombage_back01",
+    "colombage_right01",
+    "fen_front02",
+    "fen_right00",
+    "fen_right01",
+    "fen_right01",
+    "fen_right02",
+    "fen_right02",
+    "fen_left01",
+    "fen_left01",
+    "fen_left02",
+    "fen_left02",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "fen_back02",
+    "fen_back02",
+    "corbeaux",
+    "net",
+    "bouees",
+    "barrels"
+   ]
+  },
+  {
+   "id": "village_cote_maison_03",
+   "famille": "village",
+   "style": "cote",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_pilotes.glb",
+   "emprise": [
+    16,
+    16
+   ],
+   "hauteur": 33.8,
+   "etages": 2,
+   "triangles_proche": 1152,
+   "triangles_loin": 34,
+   "porte": [
+    1.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    35.0,
+    33.5
+   ],
+   "quartiers": "côte, bourg côtier, falaises",
+   "loin": "village_cote_maison_03_loin",
+   "volumes": [
+    "porche"
+   ],
+   "pilotis": 0.0,
+   "couleurs": {
+    "Wall": [
+     226,
+     150,
+     122
+    ],
+    "Stone": [
+     206,
+     194,
+     168
+    ],
+    "Wood": [
+     96,
+     66,
+     44
+    ],
+    "Roof": [
+     218,
+     118,
+     60
+    ],
+    "Door": [
+     128,
+     58,
+     48
+    ],
+    "Trim": [
+     200,
+     84,
+     66
+    ],
+    "Accent": [
+     206,
+     124,
+     92
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ],
+    "Leaf": [
+     98,
+     134,
+     70
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "colombage_back00",
+    "colombage_left00",
+    "fen_right00",
+    "fen_right00",
+    "fen_right01",
+    "fen_right01",
+    "fen_left00",
+    "fen_left00",
+    "fen_left01",
+    "fen_left01",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "quoins",
+    "corbeaux",
+    "net",
+    "lantern",
+    "barrels"
+   ]
+  },
+  {
+   "id": "village_port_maison_01",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_pilotes.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 45.1,
+   "etages": 3,
+   "triangles_proche": 1160,
+   "triangles_loin": 34,
+   "porte": [
+    -6.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    39.0,
+    33.5
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_01_loin",
+   "volumes": [
+    "appentis"
+   ],
+   "pilotis": 0.0,
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     70,
+     60,
+     54
+    ],
+    "Wood": [
+     90,
+     70,
+     54
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     178,
+     72,
+     60
+    ],
+    "Trim": [
+     234,
+     228,
+     208
+    ],
+    "Accent": [
+     188,
+     90,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ],
+    "Leaf": [
+     72,
+     110,
+     70
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "fen_left02",
+    "fen_left02",
+    "fen_back00",
+    "fen_back00",
+    "fen_back00",
+    "fen_back01",
+    "fen_back01",
+    "fen_back01",
+    "fen_back02",
+    "fen_back02",
+    "fen_back02",
+    "bardage0",
+    "bardage1",
+    "bardage2",
+    "lucarne0",
+    "lucarne1",
+    "ropes",
+    "hoist",
+    "chevrons"
+   ]
+  },
+  {
+   "id": "village_plaine_maison_00",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "T",
+   "fichier": "village_pilotes.glb",
+   "emprise": [
+    20,
+    16
+   ],
+   "hauteur": 20.7,
+   "etages": 1,
+   "triangles_proche": 1120,
+   "triangles_loin": 64,
+   "porte": [
+    -2.0,
+    -8.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    39.0,
+    33.5
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_00_loin",
+   "volumes": [],
+   "pilotis": 0.0,
+   "couleurs": {
+    "Wall": [
+     222,
+     190,
+     120
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     72,
+     52,
+     38
+    ],
+    "Roof": [
+     186,
+     80,
+     54
+    ],
+    "Door": [
+     60,
+     96,
+     70
+    ],
+    "Trim": [
+     226,
+     214,
+     180
+    ],
+    "Accent": [
+     228,
+     214,
+     170
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ],
+    "Leaf": [
+     110,
+     136,
+     64
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "lierre"
+   ]
+  },
+  {
+   "id": "village_plaine_maison_03",
+   "famille": "village",
+   "style": "plaine",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "village_pilotes.glb",
+   "emprise": [
+    20,
+    12
+   ],
+   "hauteur": 24.1,
+   "etages": 1,
+   "triangles_proche": 1172,
+   "triangles_loin": 34,
+   "porte": [
+    1.0,
+    -6.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    39.0,
+    29.5
+   ],
+   "quartiers": "plaine, village agricole, campagne",
+   "loin": "village_plaine_maison_03_loin",
+   "volumes": [],
+   "pilotis": 0.0,
+   "couleurs": {
+    "Wall": [
+     206,
+     160,
+     108
+    ],
+    "Stone": [
+     138,
+     130,
+     120
+    ],
+    "Wood": [
+     92,
+     66,
+     46
+    ],
+    "Roof": [
+     132,
+     84,
+     56
+    ],
+    "Door": [
+     104,
+     68,
+     44
+    ],
+    "Trim": [
+     140,
+     70,
+     58
+    ],
+    "Accent": [
+     196,
+     100,
+     70
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ],
+    "Leaf": [
+     72,
+     110,
+     70
+    ]
+   },
+   "budget": 1200,
+   "saute": [
+    "bois",
+    "sign",
+    "barrels",
+    "lierre"
+   ]
+  },
+  {
+   "id": "village_port_maison_03",
+   "famille": "village",
+   "style": "port",
+   "type": "maison",
+   "sous_type": "rect",
+   "fichier": "t3.glb",
+   "emprise": [
+    16,
+    8
+   ],
+   "hauteur": 33.2,
+   "etages": 2,
+   "triangles_proche": 1248,
+   "triangles_loin": 44,
+   "porte": [
+    -2.0,
+    -4.0
+   ],
+   "pieces": [
+    "Murs",
+    "Toit",
+    "Vitres"
+   ],
+   "boite_mesuree": [
+    35.0,
+    25.5
+   ],
+   "quartiers": "port, quais, estuaire",
+   "loin": "village_port_maison_03_loin",
+   "volumes": [],
+   "pilotis": 3.4,
+   "couleurs": {
+    "Wall": [
+     214,
+     186,
+     132
+    ],
+    "Stone": [
+     66,
+     58,
+     52
+    ],
+    "Wood": [
+     78,
+     60,
+     48
+    ],
+    "Roof": [
+     112,
+     100,
+     98
+    ],
+    "Door": [
+     60,
+     98,
+     122
+    ],
+    "Trim": [
+     226,
+     220,
+     200
+    ],
+    "Accent": [
+     210,
+     192,
+     148
+    ],
+    "Glass": [
+     255,
+     214,
+     140
+    ],
+    "Leaf": [
+     110,
+     136,
+     64
+    ]
+   },
+   "budget": 1200,
+   "saute": []
+  }
+ ]
+}

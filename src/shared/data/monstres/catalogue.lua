@@ -285,7 +285,7 @@ local catalogue: { [string]: MonstreDef } = {
 	},
 	homard_du_phare = {
 		id = "homard_du_phare",
-		morphotype = "Hexapode",
+		morphotype = "Crustace",
 		apparence = "homard_du_phare",
 		taille = 3.3,
 		vitesseMarche = 3.65,
@@ -3572,5 +3572,14 @@ local catalogue: { [string]: MonstreDef } = {
 		cone = { angle = 110, portee = 14, preparation = 1.04 },
 	},
 }
+
+-- La faune (WildlifeData) est calculée, pas écrite : voir catalogue_faune.lua.
+for id, def in require("./catalogue_faune").construire() do
+	catalogue[id] = def
+end
+-- Les créatures rares aussi : voir catalogue_rares.lua.
+for id, def in require("./catalogue_rares").construire() do
+	catalogue[id] = def
+end
 
 return catalogue

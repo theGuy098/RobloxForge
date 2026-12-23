@@ -29,7 +29,11 @@ local function row(
 	action: () -> (),
 	icon: ItemIcon.Spec?
 )
-	local line = Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 52))
+	local line = Theme.frame(
+		content,
+		Theme.colors.panelAlt,
+		UDim2.new(1, 0, 0, if PageManager.touch then 60 else 52)
+	)
 	line.LayoutOrder = order
 	Theme.corner(line)
 	local indent = 12
@@ -42,10 +46,17 @@ local function row(
 	label.Size = UDim2.new(1, -128 - indent, 1, 0)
 	label.AutomaticSize = Enum.AutomaticSize.None
 	label.TextWrapped = true
-	local button = Theme.button(line, caption, Theme.colors.accent, UDim2.fromOffset(110, 30))
+	local button = Theme.button(
+		line,
+		caption,
+		Theme.colors.accent,
+		UDim2.fromOffset(110, if PageManager.touch then Theme.touchSize else 30)
+	)
 	button.AnchorPoint = Vector2.new(1, 0.5)
 	button.Position = UDim2.new(1, -8, 0.5, 0)
 	button.Activated:Connect(action)
+	-- Au doigt, le texte (15 px minimum) peut passer sur 4 lignes : la ligne grandit avec lui.
+	PageManager.growRow(line, label)
 end
 
 local function call(remote: string, ...: any)

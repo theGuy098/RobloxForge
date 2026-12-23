@@ -5,10 +5,12 @@
 local Performance = require("../../data/monstres/performance")
 local Types = require("../../data/monstres/types")
 local Amorphe = require("./poses/Amorphe")
+local Arthropode = require("./poses/Arthropode")
 local Bipede = require("./poses/Bipede")
 local Flottant = require("./poses/Flottant")
 local Generique = require("./poses/Generique")
 local Quadrupede = require("./poses/Quadrupede")
+local Serpentiforme = require("./poses/Serpentiforme")
 local Volant = require("./poses/Volant")
 
 type PoseModule = Types.PoseModule
@@ -64,6 +66,7 @@ local modules: { [string]: any } = {
 	Massif = Bipede,
 	Amorphe = Amorphe,
 	Flottant = Flottant,
+	Serpentiforme = Serpentiforme,
 	Volant = Volant,
 }
 
@@ -78,7 +81,11 @@ function Poses.params(morphotype: string, animParams: AnimParams?, phase: number
 	local posture = if animParams then animParams.posture else 0
 	return {
 		amplitude = if animParams then animParams.amplitude else 1,
-		posture = if module == Generique or module == Volant or module == Bipede then posture + 1 else posture,
+		posture = if module == Generique
+				or module == Volant
+				or module == Bipede
+			then posture + 1
+			else posture,
 		phase = phase,
 		style = if animParams then animParams.style else nil,
 		allure = if animParams then animParams.allure else nil,
@@ -93,16 +100,38 @@ function Poses.decoupeM1(
 	duree: number
 ): (number, number, number)
 	local module: any = Poses.pour(morphotype)
-	-- Amorphe et Flottant : duree = préparation, puis une frappe de 0,12 s et un retour.
+	-- Amorphe, Flottant et Serpentiforme : duree = préparation, puis une frappe de 0,12 s et un retour.
 	if module == Amorphe then
 		return preparation, preparation + 0.12, preparation + 0.42
-	elseif module == Flottant then
+	elseif module == Flottant or module == Serpentiforme then
 		return preparation, preparation + 0.12, preparation + 0.62
 	elseif module == Quadrupede then
 		return duree, duree * 0.5, duree
 	end
 	-- Generique et Volant : la fente est au plus loin à 65 % de la durée.
 	return duree, duree * 0.65, duree
+end
+
+-- Morphotypes larges et bas : la mort basculante du module Generique les dresse sur la tranche (un crabe de
+-- 5,6 studs de large sur 2,2 de haut s'enfonçait de 2,6 studs). Ils se retournent sur le dos, pattes en l'air.
+local MORT_SUR_LE_DOS: { [string]: boolean } = { Crustace = true, Hexapode = true, Octopode = true }
+-- Durée du retournement (s) et enfoncement final dans le sol (fraction de la hauteur).
+local RETOURNEMENT_DUREE = 0.9
+local RETOURNEMENT_TASSEMENT = 0.03
+-- Profondeur du corps rapportée à sa hauteur : sert à relever le corps à mi-chute pour qu'il ne traverse pas le sol.
+local RETOURNEMENT_PROFONDEUR = 0.8
+
+-- Retournement sur le dos autour du point au sol : le corps passe de [0, H] à [-H, 0] ; on le relève de H en
+-- fin de geste (y = 1) et d'un peu plus à mi-chute, où son épaisseur plonge sous le sol (sin a).
+local function morSurLeDos(t: number): Pose
+	local u = math.clamp(t / RETOURNEMENT_DUREE, 0, 1)
+	local k = u * u * (3 - 2 * u)
+	local a = math.pi * k
+	local tasse = math.clamp((t - RETOURNEMENT_DUREE) / 1.5, 0, 1)
+	local y = 0.5 * (1 - math.cos(a))
+		+ RETOURNEMENT_PROFONDEUR * math.sin(a)
+		- RETOURNEMENT_TASSEMENT * tasse
+	return { Racine = { rx = a, y = y } }
 end
 
 -- Pose et échelle d'un morphotype à l'instant t. Une animation inconnue donne le repos.
@@ -115,6 +144,13 @@ function Poses.compute(
 	local module = Poses.pour(morphotype)
 	if not ANIMATIONS[anim] then
 		anim = "repos"
+	end
+	if anim == "mort" and MORT_SUR_LE_DOS[morphotype] then
+		return Arthropode.pattesMort(morphotype, math.max(0, t), morSurLeDos(math.max(0, t))), nil
+	end
+	if Arthropode.pattesDe(morphotype) ~= nil then
+		-- Corps de Generique, pattes et pinces en plus (poses/Arthropode).
+		return Arthropode.sampleDe(morphotype, anim :: AnimName, math.max(0, t), params)
 	end
 	return module.sample(anim :: AnimName, math.max(0, t), params)
 end
@@ -140,6 +176,25 @@ function Poses.animDeplacement(etat: string, vitesse: number): AnimName?
 	return nil
 end
 
+-- Accélération maximale de la préparation du geste quand son coup tombe après la préparation du serveur : au-delà
+-- le geste ne se lirait plus (un M1 de 0,15 s de préparation et 3 coups voulait ×3,9).
+local ACCELERATION_PREPARATION_MAX = 2
+
+-- Instant du geste (s) quand l'attaque dure depuis `depuis` secondes : le coup du geste (`coup`) doit tomber quand
+-- le serveur frappe (`prep`). Un geste dont le coup vient plus tôt démarre en retard ; un geste dont le coup vient
+-- plus tard (gelée : coup à prep + 0,12 s, deux coups d'un quadrupède) voit sa préparation accélérée, sans saut.
+function Poses.instantM1(prep: number, coup: number, depuis: number): number
+	if coup <= prep then
+		return depuis - (prep - coup)
+	end
+	local prepSure = math.max(prep, 1e-3)
+	local vitesse = math.min(coup / prepSure, ACCELERATION_PREPARATION_MAX)
+	if depuis < prepSure then
+		return depuis * vitesse
+	end
+	return depuis + (vitesse - 1) * prepSure
+end
+
 -- Animation d'une attaque en cours, ou nil si le geste est fini (le monstre retombe alors
 -- sur son état continu).
 local function choixAttaque(morphotype: string, e: Entree): Choix?
@@ -151,8 +206,7 @@ local function choixAttaque(morphotype: string, e: Entree): Choix?
 	local prep = a.preparation
 	if a.genre == "m1" then
 		local duree, coup, fin = Poses.decoupeM1(morphotype, prep, a.duree)
-		-- Le geste est calé pour que le coup tombe à la fin de la préparation du serveur.
-		local t = a.depuis - math.max(0, prep - coup)
+		local t = Poses.instantM1(prep, coup, a.depuis)
 		if t < 0 or t > fin then
 			return nil
 		end

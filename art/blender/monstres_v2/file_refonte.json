@@ -1,0 +1,380 @@
+{
+ "araignee_de_bruine": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1798017299.6090434,
+  "note": 8.8
+ },
+ "brigand_du_phare": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "cerf_du_phare": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797979718.854152,
+  "note": 8.3
+ },
+ "cerf_spectre": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1798017418.4439304,
+  "note": 9.0
+ },
+ "chasseur_des_salines": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1798016212.8851502,
+  "note": 9.0
+ },
+ "chasseur_du_phare": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "chat_des_marees": {
+  "agent": "bestiaire_e",
+  "etat": "fini",
+  "le": 1797980071.1534662,
+  "note": 8.0
+ },
+ "corbeau_des_moulins": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1798016473.5130455,
+  "note": 8.7
+ },
+ "crabe_de_roche": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "crabe_des_bassins": {
+  "agent": "bestiaire_e",
+  "depuis": 1797998568.919116,
+  "etat": "pris"
+ },
+ "crapaud_cristallin": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "croute_vive": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "ecrevisse_cristalline": {
+  "agent": "bestiaire_e",
+  "etat": "fini",
+  "le": 1797997864.208123,
+  "note": 8.0
+ },
+ "epouvantail_cendre": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "esprit_des_falaises": {
+  "agent": "bestiaire_d",
+  "etat": "fini",
+  "le": 1797963717.2685633,
+  "note": 8.0
+ },
+ "fantome_blanc": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1798016369.5709147,
+  "note": 8.7
+ },
+ "fantome_de_l_ecume": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797963667.227339,
+  "note": 8.3
+ },
+ "faucon_des_digues": {
+  "agent": "bestiaire_e",
+  "etat": "fini",
+  "le": 1797998564.373471,
+  "note": 8.0
+ },
+ "feu_follet_de_sel": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1798016671.0660524,
+  "note": 8.6
+ },
+ "flamant_des_falaises": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797963664.5807686,
+  "note": 8.8
+ },
+ "garde_des_moulins": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "gardien_des_bassins": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "gardien_des_falaises": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "gelatin": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "grue_rose": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797997754.5693462,
+  "note": 9.0
+ },
+ "harpie_de_sable": {
+  "agent": "bestiaire_e",
+  "etat": "fini",
+  "le": 1797963651.0760453,
+  "note": 8.0
+ },
+ "herisson_des_digues": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797998226.0698285,
+  "note": 8.7
+ },
+ "heron_de_sel": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "hibou_des_moulins": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1798015743.436396,
+  "note": 8.5
+ },
+ "homard_du_phare": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797979040.7594643,
+  "note": 9.0
+ },
+ "lamproie_des_marees": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797962358.5189562,
+  "note": 8.5
+ },
+ "lancier_sale": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "limon_des_salines": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "loup_gris": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "mangouste_salee": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797963139.8802724,
+  "note": 8.4
+ },
+ "marmotte_blanche": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797980571.6310558,
+  "note": 8.5
+ },
+ "menhir_des_recifs": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "meunier_fendu": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "mouette_charognarde": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "mouflon_des_bassins": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797998359.4424732,
+  "note": 8.8
+ },
+ "mucilage_de_l_ecume": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "mulot_meunier": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "murene_des_bassins": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797980676.1702626,
+  "note": 8.7
+ },
+ "naufrage_errant": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "ours_brumeux": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797962696.5059292,
+  "note": 9.0
+ },
+ "ours_de_l_ecume": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797963451.7389207,
+  "note": 8.5
+ },
+ "paon_de_cristal": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1798015892.3743727,
+  "note": 8.6
+ },
+ "perroquet_des_dunes": {
+  "agent": "bestiaire_d",
+  "etat": "fini",
+  "le": 1797962949.8736982,
+  "note": 8.0
+ },
+ "pie_des_marees": {
+  "agent": "bestiaire_d",
+  "etat": "fini",
+  "le": 1797979032.742606,
+  "note": 8.0
+ },
+ "pillard_des_salines": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "pretre_des_salines": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797997061.745006,
+  "note": 8.7
+ },
+ "rainette_cristalline": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "rainette_du_phare": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "rainette_perlee": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "rat_des_cales": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "sanglier_cuirasse": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1798016887.9441986,
+  "note": 8.8
+ },
+ "saunier_creux": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "scorpion_des_falaises": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797963419.950225,
+  "note": 8.2
+ },
+ "serpent_cotier": {
+  "agent": "bestiaire_b",
+  "etat": "fini",
+  "le": 1797962932.2131634,
+  "note": 9.0
+ },
+ "serpent_des_bassins": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1798016107.5052571,
+  "note": 8.4
+ },
+ "serpent_des_marees": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797980307.2787158,
+  "note": 8.6
+ },
+ "singe_des_recifs": {
+  "agent": "bestiaire_d",
+  "etat": "fini",
+  "le": 1797980027.0328379,
+  "note": 8.0
+ },
+ "sorciere_des_dunes": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797978926.6567066,
+  "note": 8.3
+ },
+ "souche_marcheuse": {
+  "agent": "bestiaire_b",
+  "depuis": 1798017418.9894824,
+  "etat": "pris"
+ },
+ "statue_des_digues": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ },
+ "tamanoir_des_marees": {
+  "agent": "bestiaire_c",
+  "etat": "fini",
+  "le": 1797962856.9586444,
+  "note": 8.2
+ },
+ "tapir_des_digues": {
+  "agent": "bestiaire_e",
+  "etat": "fini",
+  "le": 1797996972.2694454,
+  "note": 8.0
+ },
+ "vieux_crabe_roi": {
+  "agent": "bestiaire",
+  "etat": "fini",
+  "note": null
+ }
+}

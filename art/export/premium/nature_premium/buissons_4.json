@@ -1,0 +1,437 @@
+{
+ "BuissonC_rhododendron_01": {
+  "triangles": {
+   "Foliage_B": 75,
+   "Foliage_A": 77,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   4.54,
+   3.53,
+   4.65
+  ],
+  "couleurs": {
+   "Trunk": [
+    92,
+    68,
+    56
+   ],
+   "Foliage_A": [
+    17,
+    82,
+    49
+   ],
+   "Foliage_B": [
+    50,
+    126,
+    65
+   ],
+   "Accent": [
+    206,
+    66,
+    156
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_rhododendron_02": {
+  "triangles": {
+   "Foliage_A": 81,
+   "Foliage_B": 71,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   4.09,
+   3.19,
+   3.9
+  ],
+  "couleurs": {
+   "Trunk": [
+    96,
+    72,
+    58
+   ],
+   "Foliage_A": [
+    18,
+    82,
+    49
+   ],
+   "Foliage_B": [
+    56,
+    132,
+    69
+   ],
+   "Accent": [
+    246,
+    224,
+    232
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_rhododendron_03": {
+  "triangles": {
+   "Foliage_A": 74,
+   "Foliage_B": 78,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   5.88,
+   3.0,
+   5.22
+  ],
+  "couleurs": {
+   "Trunk": [
+    92,
+    67,
+    56
+   ],
+   "Foliage_A": [
+    16,
+    82,
+    50
+   ],
+   "Foliage_B": [
+    46,
+    120,
+    61
+   ],
+   "Accent": [
+    206,
+    36,
+    64
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_rosier_sauvage_01": {
+  "triangles": {
+   "Trunk": 72,
+   "Foliage_B": 57,
+   "Foliage_A": 47,
+   "Accent": 24
+  },
+  "total": 200,
+  "taille": [
+   6.47,
+   4.82,
+   6.69
+  ],
+  "couleurs": {
+   "Trunk": [
+    113,
+    73,
+    61
+   ],
+   "Foliage_A": [
+    43,
+    103,
+    47
+   ],
+   "Foliage_B": [
+    92,
+    153,
+    63
+   ],
+   "Accent": [
+    238,
+    130,
+    170
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_rosier_sauvage_02": {
+  "triangles": {
+   "Trunk": 72,
+   "Foliage_B": 54,
+   "Foliage_A": 50,
+   "Accent": 24
+  },
+  "total": 200,
+  "taille": [
+   6.6,
+   5.12,
+   6.54
+  ],
+  "couleurs": {
+   "Trunk": [
+    118,
+    78,
+    66
+   ],
+   "Foliage_A": [
+    48,
+    108,
+    52
+   ],
+   "Foliage_B": [
+    97,
+    158,
+    68
+   ],
+   "Accent": [
+    238,
+    130,
+    170
+   ]
+  },
+  "famille": "bush"
+ },
+ "Buisson_rosier_sauvage_03": {
+  "triangles": {
+   "Trunk": 72,
+   "Foliage_B": 53,
+   "Foliage_A": 51,
+   "Accent": 24
+  },
+  "total": 200,
+  "taille": [
+   6.43,
+   4.23,
+   6.44
+  ],
+  "couleurs": {
+   "Trunk": [
+    105,
+    65,
+    53
+   ],
+   "Foliage_A": [
+    35,
+    95,
+    39
+   ],
+   "Foliage_B": [
+    84,
+    145,
+    55
+   ],
+   "Accent": [
+    238,
+    130,
+    170
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_the_01": {
+  "triangles": {
+   "Foliage_B": 85,
+   "Foliage_A": 67,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   3.93,
+   3.72,
+   2.98
+  ],
+  "couleurs": {
+   "Trunk": [
+    96,
+    74,
+    56
+   ],
+   "Foliage_A": [
+    18,
+    82,
+    49
+   ],
+   "Foliage_B": [
+    59,
+    126,
+    59
+   ],
+   "Accent": [
+    240,
+    118,
+    150
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_the_02": {
+  "triangles": {
+   "Foliage_B": 79,
+   "Foliage_A": 73,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   3.58,
+   3.09,
+   3.5
+  ],
+  "couleurs": {
+   "Trunk": [
+    100,
+    78,
+    58
+   ],
+   "Foliage_A": [
+    19,
+    82,
+    48
+   ],
+   "Foliage_B": [
+    63,
+    130,
+    61
+   ],
+   "Accent": [
+    248,
+    242,
+    238
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_the_03": {
+  "triangles": {
+   "Foliage_A": 80,
+   "Foliage_B": 72,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   2.51,
+   2.44,
+   2.86
+  ],
+  "couleurs": {
+   "Trunk": [
+    104,
+    82,
+    60
+   ],
+   "Foliage_A": [
+    27,
+    90,
+    41
+   ],
+   "Foliage_B": [
+    85,
+    150,
+    53
+   ],
+   "Accent": [
+    250,
+    246,
+    236
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_troene_01": {
+  "triangles": {
+   "Foliage_A": 79,
+   "Foliage_B": 73,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   3.79,
+   3.63,
+   3.99
+  ],
+  "couleurs": {
+   "Trunk": [
+    98,
+    76,
+    58
+   ],
+   "Foliage_A": [
+    27,
+    90,
+    41
+   ],
+   "Foliage_B": [
+    81,
+    152,
+    57
+   ],
+   "Accent": [
+    246,
+    240,
+    224
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_troene_02": {
+  "triangles": {
+   "Foliage_B": 69,
+   "Foliage_A": 83,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   4.08,
+   3.46,
+   2.89
+  ],
+  "couleurs": {
+   "Trunk": [
+    92,
+    72,
+    56
+   ],
+   "Foliage_A": [
+    22,
+    82,
+    40
+   ],
+   "Foliage_B": [
+    69,
+    140,
+    54
+   ],
+   "Accent": [
+    40,
+    36,
+    64
+   ]
+  },
+  "famille": "bush"
+ },
+ "BuissonC_troene_03": {
+  "triangles": {
+   "Foliage_B": 75,
+   "Foliage_A": 77,
+   "Accent": 24
+  },
+  "total": 176,
+  "taille": [
+   3.33,
+   4.03,
+   4.21
+  ],
+  "couleurs": {
+   "Trunk": [
+    104,
+    82,
+    58
+   ],
+   "Foliage_A": [
+    68,
+    120,
+    35
+   ],
+   "Foliage_B": [
+    148,
+    192,
+    60
+   ],
+   "Accent": [
+    250,
+    244,
+    214
+   ]
+  },
+  "famille": "bush"
+ }
+}

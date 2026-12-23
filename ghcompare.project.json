@@ -1,0 +1,13 @@
+{
+  "name": "GitHubCompare",
+  "servePort": 34872,
+  "tree": {
+    "$className": "DataModel",
+    "ServerStorage": {
+      "$ignoreUnknownInstances": true,
+      "GH_Shared": { "$path": "../RobloxForge_git/src/shared" },
+      "GH_Server": { "$path": "../RobloxForge_git/src/server" },
+      "GH_Client": { "$path": "../RobloxForge_git/src/client" }
+    }
+  }
+}

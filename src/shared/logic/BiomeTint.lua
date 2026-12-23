@@ -18,8 +18,15 @@ local Teintes = (require :: any)(
 )
 
 local PIECES = { "Trunk", "Foliage_A", "Foliage_B", "Accent", "Glow" }
+-- Pièces de feuillage : retenues à la lecture, pour que les verts ne fluorent pas (60, 200, 30 donnait
+-- un vert électrique sous le soleil). Les fleurs (Accent) et les lueurs (Glow) gardent leur éclat.
+local SOFTENED = { "Foliage_A", "Foliage_B" }
+local FOLIAGE_SATURATION = 0.72 -- part de saturation conservée
+local FOLIAGE_VALUE = 0.92 -- part de clarté conservée
 
 local BiomeTint = {}
+
+local softened: { [string]: Palette } = {}
 
 BiomeTint.DEFAULT_JITTER = 0.05
 
@@ -32,13 +39,35 @@ local function roundChannel(v: number): number
 	return clampChannel(math.floor(v + 0.5))
 end
 
--- Palette du biome, ou nil si l'identifiant est inconnu.
+-- Couleur RGB retenue : saturation et clarté multipliées (la teinte ne change pas), arrondie.
+function BiomeTint.soften(color: RGB, saturation: number, value: number): RGB
+	local high = math.max(color[1], color[2], color[3])
+	-- Chaque canal est ramené vers le plus clair : la saturation (high - canal) / high est multipliée.
+	local function channel(c: number): number
+		return roundChannel((high - (high - c) * saturation) * value)
+	end
+	return { channel(color[1]), channel(color[2]), channel(color[3]) }
+end
+
+-- Palette du biome (feuillage retenu), ou nil si l'identifiant est inconnu.
 function BiomeTint.paletteFor(biomeId: string): Palette?
+	local cached = softened[biomeId]
+	if cached ~= nil then
+		return cached
+	end
 	local palette = (Teintes :: any)[biomeId]
 	if palette == nil then
 		return nil
 	end
-	return palette :: Palette
+	local out: any = {}
+	for _, piece in PIECES do
+		out[piece] = (palette :: any)[piece]
+	end
+	for _, piece in SOFTENED do
+		out[piece] = BiomeTint.soften(out[piece], FOLIAGE_SATURATION, FOLIAGE_VALUE)
+	end
+	softened[biomeId] = out :: Palette
+	return out :: Palette
 end
 
 -- Interpolation linéaire canal par canal ; t est borné à 0..1, résultat arrondi.

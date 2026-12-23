@@ -33,6 +33,15 @@ return function(validators: any): { Definition }
 			args = { validators.oneOf({ "step", "tutorial" }) },
 			rate = { capacity = 3, refill = 0.5 },
 		},
+		-- Gestes de l'interface sans équivalent serveur (caméra tournée, inventaire ou carte ouverts) : le client les
+		-- signale pour le tutoriel. Aucune récompense directe : le serveur ne fait que présenter l'évènement au
+		-- tutoriel, qui l'ignore s'il n'attend pas ce geste.
+		{
+			name = "TutorialSignal",
+			kind = "event",
+			args = { validators.oneOf({ "cameraMoved", "inventoryOpened", "mapOpened" }) },
+			rate = { capacity = 3, refill = 0.2 },
+		},
 		-- Suivre une quête du journal (identifiant), ou ne plus rien suivre (chaîne vide).
 		{
 			name = "QuestTrack",

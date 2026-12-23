@@ -383,7 +383,14 @@ local M1_STYLES: { [string]: (Cadre) -> (Pose, Echelle?) } = {
 	coup_queue = function(c: Cadre): (Pose, Echelle?)
 		local a, A, F = c.a, c.A, c.F
 		local pose: Pose = {}
-		corps(pose, { y = c.base, ry = 0.45 * a * A - 0.6 * a * F })
+		-- Corps entier : il se cabre et recule à l'annonce (tangage, un pas en arrière), puis plonge vers l'avant en
+		-- tournant sur lui-même pour que la queue fouette.
+		corps(pose, {
+			y = c.base + 0.04 * a * A - 0.05 * a * F,
+			z = 0.05 * a * A - 0.12 * a * F,
+			rx = 0.16 * a * A - 0.28 * a * F,
+			ry = 0.45 * a * A - 0.6 * a * F,
+		})
 		ailes(pose, 0.2 * A, 0.2 * A, a)
 		pose.Tete = { ry = -0.35 * a * A + 0.4 * a * F }
 		pose.BoutAileD = { ry = 0.5 * a * A - 0.7 * a * F }

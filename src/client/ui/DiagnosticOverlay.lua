@@ -221,7 +221,11 @@ local function build(playerGui: PlayerGui): Ui
 	panel.BackgroundTransparency = PANEL_TRANSPARENCY
 	panel.BorderSizePixel = 0
 	panel.Position = UDim2.fromOffset(PANEL_MARGIN, PANEL_MARGIN)
-	panel.Size = UDim2.fromScale(PANEL_WIDTH_SHARE, PANEL_HEIGHT_SHARE)
+	-- Mobile (375 px de haut) : panneau plus grand pour garder une zone de lecture utile.
+	local touch = UserInputService.TouchEnabled
+	panel.Size = if touch
+		then UDim2.fromScale(0.75, 0.8)
+		else UDim2.fromScale(PANEL_WIDTH_SHARE, PANEL_HEIGHT_SHARE)
 	panel.Parent = gui
 	Theme.corner(panel, 8)
 	Theme.stroke(panel, Theme.colors.accent, 1)

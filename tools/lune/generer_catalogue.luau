@@ -433,6 +433,14 @@ for _, r in records do
 end
 table.insert(lignesLua, "}")
 table.insert(lignesLua, "")
+table.insert(
+	lignesLua,
+	"-- La faune (WildlifeData) est calculée, pas écrite : voir catalogue_faune.lua."
+)
+table.insert(lignesLua, 'for id, def in require("./catalogue_faune").construire() do')
+table.insert(lignesLua, "\tcatalogue[id] = def")
+table.insert(lignesLua, "end")
+table.insert(lignesLua, "")
 table.insert(lignesLua, "return catalogue")
 table.insert(lignesLua, "")
 fs.writeFile(SORTIE_LUA, table.concat(lignesLua, "\n"))

@@ -4,6 +4,7 @@ local Loader = (require :: any)(
 )
 local Bestiary = Loader.load("data", "Bestiary")
 local Catalogue = Loader.load("data", "monstres/catalogue")
+local WildlifeData = Loader.load("data", "WildlifeData")
 
 local function ensembleDe(liste)
 	local resultat = {}
@@ -53,6 +54,22 @@ end
 
 return function()
 	describe("couverture", function()
+		it("chaque espèce de la faune a une entrée au bon morphotype, à sa taille", function()
+			for _, espece in WildlifeData.species do
+				local def = Catalogue[espece.id]
+				expect(def ~= nil).to.equal(true)
+				-- Les oiseaux qui marchent (silhouette « volant », flying faux) ont le squelette Volant : Corps et Tete.
+				expect(def.morphotype).to.equal(
+					if espece.silhouette == "volant" or espece.flying
+						then "Volant"
+						else "Quadrupede"
+				)
+				expect(def.taille).to.equal(espece.size)
+				expect(def.id).to.equal(espece.id)
+				expect(def.animParams.vitesse > 0.5 and def.animParams.vitesse < 1.3).to.equal(true)
+			end
+		end)
+
 		it("une entrée par espèce et par boss, et rien de plus", function()
 			local count = 0
 			for _ in Catalogue do
@@ -62,8 +79,11 @@ return function()
 			everyCreature(function()
 				expected += 1
 			end)
-			expect(count > 280).to.equal(true)
-			expect(count).to.equal(expected)
+			-- 285 espèces normales + 12 boss du bestiaire actuel (le 66 d'origine datait de 6 zones de 5 espèces),
+			-- plus la faune de WildlifeData, dont les entrées sont calculées (monstres/catalogue_faune).
+			local faune = #WildlifeData.species
+			expect(count).to.equal(297 + faune + 38) -- 38 créatures rares (creatures_rares)
+			expect(count).to.equal(expected + faune + 38)
 		end)
 
 		it("chaque espèce et boss du Bestiary a une entrée", function()

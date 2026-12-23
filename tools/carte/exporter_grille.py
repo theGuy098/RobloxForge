@@ -1,0 +1,206 @@
+"""Exporte la carte dessinée (simulations/carte) vers des ModuleScripts lisibles par le jeu.
+
+Entrées : simulations/carte/sortie/{hauteur,biomes}.npy, plan_champs.npz, docs/carte/{rivieres,lacs}.json.
+Sorties : src/shared/data/carte/{init,Hauteur1..N,Biomes,Eaux}.lua, lues par src/shared/logic/CarteRelief.lua.
+Les régions ont leur propre grille (src/shared/data/RegionMap.lua, tools/gen/gen_regions.py).
+La carte est dessinée à l'échelle double : positions ET hauteurs sont multipliées par 0,5 ici, une fois pour toutes.
+
+Codage (texte, un symbole = un caractère parmi 93, sans guillemet ni barre oblique inverse) :
+- hauteur : écart à la prédiction plane (ouest + nord - nord-ouest), en pas de 0,5 stud.
+  0..88 : écart - 44 ; 89 : suite d'écarts nuls, longueur dans le symbole suivant ; 90 : valeur absolue sur 2 symboles.
+- biomes : valeur seule (v), ou v + 46 suivi de la longueur de la suite.
+
+Usage : python tools/carte/exporter_grille.py [--mesures]
+        python tools/carte/exporter_grille.py --zone X Z RAYON FICHIER   (extrait seul, pour un essai dans Studio)
+"""
+import json
+import os
+import re
+import sys
+
+import numpy as np
+from scipy import ndimage as ndi
+
+RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+SORTIE = os.path.join(RACINE, "simulations", "carte", "sortie")
+DOCS = os.path.join(RACINE, "docs", "carte")
+DEST = os.path.join(RACINE, "src", "shared", "data", "carte")
+JEU = 0.5            # échelle du jeu / échelle du dessin
+PAS = 0.5            # précision des hauteurs (studs)
+BASE_H = -400.0      # hauteur du code 0 (studs)
+MAX_CAR = 175_000    # Roblox refuse un script de plus de 200 000 caractères
+ALPHABET = "".join(chr(c) for c in range(32, 127) if chr(c) not in '"\\')
+ZERO, SUITE, ABSOLU, SAUT = 44, 89, 90, 46
+ENTETE = "--!strict\n-- GÉNÉRÉ par tools/carte/exporter_grille.py : ne pas éditer à la main (relancer le script).\n"
+
+
+def coder_hauteurs(q):
+    p = np.zeros_like(q)
+    p[1:, 1:] = q[1:, :-1] + q[:-1, 1:] - q[:-1, :-1]
+    p[0, 1:] = q[0, :-1]
+    p[1:, 0] = q[:-1, 0]
+    ecarts, valeurs, out, i = (q - p).ravel(), q.ravel(), [], 0
+    while i < len(ecarts):
+        e = int(ecarts[i])
+        if e == 0:
+            j = i
+            while j < len(ecarts) and ecarts[j] == 0 and j - i < 92:
+                j += 1
+            if j - i >= 3:
+                out.append(ALPHABET[SUITE] + ALPHABET[j - i])
+                i = j
+                continue
+        if abs(e) <= ZERO:
+            out.append(ALPHABET[e + ZERO])
+        else:
+            out.append(ALPHABET[ABSOLU] + ALPHABET[int(valeurs[i]) // 93] + ALPHABET[int(valeurs[i]) % 93])
+        i += 1
+    return "".join(out)
+
+
+def coder_suites(v):
+    v, out, i = v.ravel(), [], 0
+    while i < len(v):
+        j = i
+        while j < len(v) and v[j] == v[i] and j - i < 92:
+            j += 1
+        if j - i >= 2:
+            out.append(ALPHABET[int(v[i]) + SAUT] + ALPHABET[j - i])
+        else:
+            out.append(ALPHABET[int(v[i])])
+        i = j
+    return "".join(out)
+
+
+def ecrire(nom, texte):
+    with open(os.path.join(DEST, nom), "w", encoding="utf-8", newline="") as f:
+        f.write(texte)
+    print(f"{nom:14} {len(texte):>8} caractères")
+
+
+def reduire(points, tol):
+    """Douglas-Peucker sur (x, z, niveau, largeur) : retire les points inutiles d'un tracé."""
+    garde, pile = {0, len(points) - 1}, [(0, len(points) - 1)]
+    while pile:
+        a, b = pile.pop()
+        if b - a < 2:
+            continue
+        t = np.linspace(0, 1, b - a + 1)[1:-1, None]
+        d = np.abs(points[a + 1:b] - (points[a] + (points[b] - points[a]) * t)) / tol
+        k = int(np.argmax(d.max(axis=1)))
+        if d.max() > 1:
+            garde.add(a + 1 + k)
+            pile += [(a, a + 1 + k), (a + 1 + k, b)]
+    return points[sorted(garde)]
+
+
+def lire_biomes():
+    source = open(os.path.join(RACINE, "simulations", "carte", "biomes.py"), encoding="utf-8").read()
+    slugs = re.findall(r'^    \("([a-z_]+)", "', source, re.M)
+    biomes = np.load(os.path.join(SORTIE, "biomes.npy")).astype(int)
+    return slugs, np.where(biomes == 255, 0, biomes + 1)  # 0 = mer, sinon numéro Lua
+
+
+def lire_rivieres():
+    for nom, r in json.load(open(os.path.join(DOCS, "rivieres.json"), encoding="utf-8")).items():
+        p = np.column_stack([np.array(r["points"]), np.array(r["largeurs"])]) * JEU
+        yield nom, reduire(p, np.array([1.5, 1.5, 0.25, 3.0]))
+
+
+def ecrire_points(p):
+    return ";".join(f"{x:.0f},{z:.0f},{y:.1f},{w:.0f}" for x, z, y, w in p)
+
+
+def exporter_zone(q, etendue, x, z, rayon, fichier):
+    """Extrait carré de la grille, au même format, avec centreX et centreZ. Biomes renumérotés."""
+    n = q.shape[0]
+    case = 2 * etendue / (n - 1)
+    m = int(np.ceil((rayon + 260) / case)) * 2 + 1  # marge : cubique et frontières dentelées
+    i0, j0 = (round((v + etendue) / case - (m - 1) / 2) for v in (z, x))
+    s = np.s_[i0:i0 + m, j0:j0 + m]
+    slugs, biomes = lire_biomes()
+    demi = (m - 1) / 2 * case
+    cx, cz = -etendue + j0 * case + demi, -etendue + i0 * case + demi
+    pb = np.unique(np.concatenate([[0], biomes[s].ravel()]))
+    rivieres = []
+    for nom, p in lire_rivieres():
+        k = np.where((np.abs(p[:, 0] - cx) < demi + 200) & (np.abs(p[:, 1] - cz) < demi + 200))[0]
+        if k.size:
+            rivieres.append(f'{{id="{nom}",points="{ecrire_points(p[max(k[0] - 1, 0):k[-1] + 2])}"}}')
+    lacs = [f'{{id="{k}",x={v["c"][0] * JEU:g},z={v["c"][1] * JEU:g},r={v["r"] * JEU:g},y={v["niveau"] * JEU:g}}}'
+            for k, v in json.load(open(os.path.join(DOCS, "lacs.json"), encoding="utf-8")).items()
+            if np.hypot(v["c"][0] * JEU - cx, v["c"][1] * JEU - cz) < v["r"] + demi * 1.5]
+    ch = coder_hauteurs(q[s])
+    texte = (f'return{{taille={m},etendue={demi:.4f},centreX={cx:.4f},centreZ={cz:.4f},pas={PAS:g},base={BASE_H:g},\n'
+             f'hauteurs={{\n' + "".join(f'"{ch[i:i + 200]}",\n' for i in range(0, len(ch), 200)) + '},\n'
+             f'biomes="{coder_suites(np.searchsorted(pb, biomes[s]))}",\n'
+             f'eaux={{rivieres={{{",".join(rivieres)}}},lacs={{{",".join(lacs)}}}}},\n'
+             f'nomsBiomes={{{",".join(chr(34) + slugs[b - 1] + chr(34) for b in pb[1:])}}}}}\n')
+    with open(fichier, "w", encoding="utf-8", newline="") as f:
+        f.write(texte)
+    print(f"extrait {m} x {m} cases autour de ({cx:.0f}, {cz:.0f}) : {len(texte)} caractères")
+
+
+def main():
+    os.makedirs(DEST, exist_ok=True)
+    champs = np.load(os.path.join(SORTIE, "plan_champs.npz"))
+    h = np.load(os.path.join(SORTIE, "hauteur.npy")).astype(np.float64) * JEU
+    n, etendue = h.shape[0], float(champs["ext"][0]) * JEU
+    q = np.round((h - BASE_H) / PAS).astype(np.int64)
+    assert q.min() >= 0 and q.max() < 93 * 93
+
+    if "--zone" in sys.argv:
+        i = sys.argv.index("--zone")
+        return exporter_zone(q, etendue, *map(float, sys.argv[i + 1:i + 4]), sys.argv[i + 4])
+
+    texte = coder_hauteurs(q)
+    morceaux = [texte[i:i + MAX_CAR] for i in range(0, len(texte), MAX_CAR)]
+    for i, m in enumerate(morceaux, 1):
+        ecrire(f"Hauteur{i}.lua", f'{ENTETE}return "{m}"\n')
+
+    slugs, biomes = lire_biomes()
+    texte_b = coder_suites(biomes)
+    assert len(texte_b) < 180_000 and biomes.max() < SAUT
+    ecrire("Biomes.lua", f'{ENTETE}return "{texte_b}"\n')
+
+    lignes = [f'\t{{ id = "{nom}", points = "{ecrire_points(p)}" }},' for nom, p in lire_rivieres()]
+    lacs = [f'\t{{ id = "{k}", x = {v["c"][0] * JEU:g}, z = {v["c"][1] * JEU:g}, r = {v["r"] * JEU:g}, y = {v["niveau"] * JEU:g} }},'
+            for k, v in json.load(open(os.path.join(DOCS, "lacs.json"), encoding="utf-8")).items()]
+    ecrire("Eaux.lua", ENTETE + "-- Rivières : suite de « x,z,altitude du lit,largeur » (studs du jeu), de la source à l'embouchure.\n"
+           "return {\n\trivieres = {\n" + "\n".join("\t" + x for x in lignes) + "\n\t},\n\tlacs = {\n"
+           + "\n".join("\t" + x for x in lacs) + "\n\t},\n}\n")
+
+    liste = "\n".join(f'\t\t"{s}",' for s in slugs)
+    ecrire("init.lua", "--!nocheck\n" + ENTETE.split("\n", 1)[1]
+           + "-- Grille du premier continent : ligne = z (du nord au sud), colonne = x (d'ouest en est).\n"
+           "-- À lire avec src/shared/logic/CarteRelief.lua ; format décrit dans le script.\nreturn {\n"
+           f"\ttaille = {n},\n\tetendue = {etendue:g}, -- la grille couvre de -etendue à +etendue (studs)\n"
+           f"\tpas = {PAS:g},\n\tbase = {BASE_H:g},\n\thauteurs = {{\n"
+           + "\n".join(f'\t\trequire("./carte/Hauteur{i}"),' for i in range(1, len(morceaux) + 1))
+           + '\n\t},\n\tbiomes = require("./carte/Biomes"),\n'
+           "\teaux = require(\"./carte/Eaux\"),\n"
+           f"\tnomsBiomes = {{\n{liste}\n\t}},\n}}\n")
+    # Un ancien morceau en trop serait envoyé aux joueurs pour rien.
+    for f in os.listdir(DEST):
+        m = re.fullmatch(r"Hauteur(\d+)\.lua", f)
+        if m and int(m[1]) > len(morceaux):
+            os.remove(os.path.join(DEST, f))
+    total = sum(os.path.getsize(os.path.join(DEST, f)) for f in os.listdir(DEST))
+    print(f"total {total / 1e6:.2f} Mo, {len(morceaux)} morceaux de hauteur, case de {2 * etendue / (n - 1):.1f} studs")
+
+    if "--mesures" in sys.argv:
+        terre = champs["land"]
+        for m in (n, 683, 512, 341):
+            c = np.linspace(0, n - 1, m)
+            ii, jj = np.meshgrid(c, c, indexing="ij")
+            g = ndi.map_coordinates(h if m == n else ndi.gaussian_filter(h, 0.35 * (n - 1) / (m - 1)), [ii, jj], order=1)
+            g = np.round((g - BASE_H) / PAS)
+            f = np.arange(n) * (m - 1) / (n - 1)
+            a, b = np.meshgrid(f, f, indexing="ij")
+            e = np.abs(ndi.map_coordinates(g * PAS + BASE_H, [a, b], order=3, mode="nearest") - h)[terre]
+            print(f"{m:5} cases ({2 * etendue / (m - 1):.0f} studs) : {len(coder_hauteurs(g.astype(np.int64))):>7} caractères, "
+                  f"{m * m * 2 / 2**20:.2f} Mo en mémoire, écart moyen {e.mean():.2f}, 95 % {np.percentile(e, 95):.1f}, max {e.max():.0f}")
+
+
+if __name__ == "__main__":
+    main()

@@ -129,7 +129,7 @@ local function stackGrid(
 end
 
 local function consumablesZone(parent: Instance, order: number)
-	local box = zone(parent, "Consommables", order)
+	local box = zone(parent, Strings.get("ui_inv_consommables"), order)
 	local list = {}
 	for _, item in if State.crafting then State.crafting.consumables else {} do
 		if (item.count or 0) > 0 then
@@ -137,7 +137,7 @@ local function consumablesZone(parent: Instance, order: number)
 		end
 	end
 	if #list == 0 then
-		note(box, "Aucun consommable. Le marchand et l'atelier en fabriquent.")
+		note(box, Strings.get("ui_inv_aucun_consommable"))
 		return
 	end
 	stackGrid(box, list, "consumable", pickedConsumable, function(id: string)
@@ -151,7 +151,7 @@ local function consumablesZone(parent: Instance, order: number)
 			id = id,
 			actions = {
 				{
-					caption = "Utiliser",
+					caption = Strings.get("ui_inv_utiliser"),
 					color = GREEN,
 					onClick = function()
 						use(id)
@@ -164,12 +164,11 @@ local function consumablesZone(parent: Instance, order: number)
 end
 
 local function storageZone(parent: Instance, order: number)
-	local box = zone(parent, "Matériaux", order)
-	note(box, "Le stockage compte pour le prix des trajets. Piles de 1000.", 13, MUTED).LayoutOrder =
-		1
+	local box = zone(parent, Strings.get("ui_inv_materiaux"), order)
+	note(box, Strings.get("ui_inv_stockage_indice"), 13, MUTED).LayoutOrder = 1
 	local materials = if State.crafting then State.crafting.materials else {}
 	if #materials == 0 then
-		note(box, "Aucun matériau.").LayoutOrder = 3
+		note(box, Strings.get("ui_inv_aucun_materiau")).LayoutOrder = 3
 		return
 	end
 	stackGrid(box, materials, "material", pickedMaterial, function(id: string)
@@ -236,11 +235,18 @@ function InventoryPage.build(content: ScrollingFrame)
 	local classes = State.classes
 	local player = State.player
 	if classes == nil or player == nil then
-		note(content, "Chargement…")
+		PageManager.stateCard(
+			content,
+			"loading",
+			Strings.get("ui_etat_chargement"),
+			Strings.get("ui_etat_chargement_indice")
+		)
 		return
 	end
-	local head =
-		Theme.title(content, "Inventaire  ·  " .. Strings.get("hud_ecus_short", player.ecus))
+	local head = Theme.title(
+		content,
+		Strings.get("ui_inv_titre_ecus", Strings.get("hud_ecus_short", player.ecus))
+	)
 	head.TextSize = 24
 	head.LayoutOrder = 0
 	if message ~= "" then

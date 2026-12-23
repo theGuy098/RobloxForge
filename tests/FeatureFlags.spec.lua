@@ -9,7 +9,6 @@ local ServerConfig = Loader.load("data", "ServerConfig")
 -- Drapeaux à false tant qu'ils ne sont pas validés en Studio (voir les commentaires de ServerConfig).
 local RISKY_FLAGS = {
 	"social",
-	"quests",
 	"rewards",
 	"cinematics",
 	"dialogue",
@@ -17,7 +16,6 @@ local RISKY_FLAGS = {
 	"bossTelegraph",
 	"settingsScreen",
 	"loadingScreen",
-	"dayNightWeather",
 	"audioMix",
 	"training",
 	"admin",
@@ -33,13 +31,16 @@ local RISKY_FLAGS = {
 	"house",
 	"lootTuning",
 	"liveOps",
-	"tutorialHints",
 	"worldEvents",
-	"guide",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
-local SAFE_FLAGS = { "cliffWalls", "caveAmbience", "music" }
+-- dayNightWeather : actif depuis le 22 décembre 2026, après contrôle des images à 6, 7 h 30, 13, 18 h 30, 20 et
+-- 23 h ; ne touche ni aux données des joueurs ni à l'économie. À remettre à false en cas de lenteur sur téléphone.
+-- quests, tutorialHints, guide : actifs depuis le 22 décembre 2026. Le serveur seul valide et récompense ; le
+-- tutoriel et le prologue sont déroulés par TutorielEtChapitre.spec, sans changement de version du profil.
+local SAFE_FLAGS =
+	{ "cliffWalls", "caveAmbience", "music", "dayNightWeather", "quests", "tutorialHints", "guide" }
 
 -- Liste exhaustive attendue. Un drapeau ajouté ou retiré dans ServerConfig fait échouer le test, ce qui force
 -- à décider s'il est risqué et à le déclarer ici.

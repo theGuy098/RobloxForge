@@ -14,12 +14,13 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
-local ContinentData = require(Shared.data.ContinentData)
 local SfxData = require(Shared.data.SfxData)
 local SfxCustom = require(Shared.data.SfxCustom)
 local SkillData = require(Shared.data.SkillData)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteClient = require(script.Parent.RemoteClient)
 local State = require(script.Parent.State)
+local WorldMode = require(script.Parent.Parent.ui.WorldMode)
 
 local TICK = 0.1
 local SENSE_EVERY = 1
@@ -37,6 +38,9 @@ local mobile = false
 local active = 0
 local lastPlayed: { [string]: number } = {}
 local fires: { [Fire]: boolean } = {}
+-- Tant que c'est vrai, la boucle d'ambiance tourne ; stop() la termine et libère les connexions.
+local running = false
+local connections: { RBXScriptConnection } = {}
 
 local function setting(name: "VolumeMusique" | "VolumeEffets"): number
 	return SfxData.volume(localPlayer:GetAttribute(name), SfxData.defaults[name])
@@ -230,7 +234,7 @@ local function hook(object: Instance)
 end
 
 local function watchInterface(playerGui: Instance)
-	playerGui.DescendantAdded:Connect(hook)
+	table.insert(connections, playerGui.DescendantAdded:Connect(hook))
 	for _, object in playerGui:GetDescendants() do
 		hook(object)
 	end
@@ -242,7 +246,7 @@ local function watchProgress()
 	local lastReward = 0
 	local function check()
 		local player = State.player
-		if player == nil then
+		if player == nil or not running then
 			return
 		end
 		if level and player.level > level then
@@ -315,10 +319,11 @@ waterParams.FilterType = Enum.RaycastFilterType.Include
 waterParams.FilterDescendantsInstances = { Workspace.Terrain }
 waterParams.IgnoreWater = false
 
--- Fontaine d'une ville ou eau du terrain autour du joueur.
-local function nearestWater(position: Vector3): number?
+-- Fontaine d'une ville ou eau du terrain autour du joueur. Les villes sont celles du monde chargé
+-- (WorldPlaces) : les coordonnées du continent tombent dans le vide sur la place de 3072 studs.
+local function nearestWater(position: Vector3, continent: boolean): number?
 	local best: number? = nil
-	for _, city in ContinentData.cities do
+	for _, city in WorldPlaces.cities(continent) do
 		local distance = flatDistance(position, city.x, city.z)
 		if distance < SfxData.waterRange and (best == nil or distance < best) then
 			best = distance
@@ -338,15 +343,19 @@ local function nearestWater(position: Vector3): number?
 	return best
 end
 
-local function inTown(position: Vector3): boolean
-	for _, city in ContinentData.cities do
+-- Les hameaux de SfxData sont les lieux de départ en coordonnées du continent : dans le monde local ils
+-- sont déjà des villes de WorldPlaces, donc seul le continent les consulte.
+local function inTown(position: Vector3, continent: boolean): boolean
+	for _, city in WorldPlaces.cities(continent) do
 		if flatDistance(position, city.x, city.z) <= city.radius + 20 then
 			return true
 		end
 	end
-	for _, hamlet in SfxData.hamlets do
-		if flatDistance(position, hamlet.x, hamlet.z) <= hamlet.radius then
-			return true
+	if continent then
+		for _, hamlet in SfxData.hamlets do
+			if flatDistance(position, hamlet.x, hamlet.z) <= hamlet.radius then
+				return true
+			end
 		end
 	end
 	return false
@@ -373,19 +382,20 @@ local function runAmbience(playerGui: Instance)
 	local firePosition: Vector3? = nil
 	local sinceSense = SENSE_EVERY
 
-	while true do
+	while running do
 		sinceSense += TICK
 		if sinceSense >= SENSE_EVERY then
 			sinceSense = 0
 			local root = localRoot()
 			if root then
 				local fire, where = nearestFire(root.Position)
+				local continent = WorldMode.isContinent()
 				firePosition = where
 				targets = SfxData.ambience({
 					night = SfxData.isNight(Lighting.ClockTime),
-					town = inTown(root.Position),
+					town = inTown(root.Position, continent),
 					fire = fire,
-					water = nearestWater(root.Position),
+					water = nearestWater(root.Position, continent),
 				})
 			end
 		end
@@ -461,15 +471,22 @@ local function setup()
 end
 
 function SfxController.start()
+	running = true
 	mobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 	setup()
 	task.spawn(function()
-		RemoteClient.listen("PlayVfx", onEvent)
+		local connection = RemoteClient.listen("PlayVfx", onEvent)
+		if connection ~= nil then
+			table.insert(connections, connection)
+		end
 	end)
 	task.spawn(function()
-		RemoteClient.listen("NpcNotice", function()
+		local connection = RemoteClient.listen("NpcNotice", function()
 			play(SfxData.ui.notice, nil, true)
 		end)
+		if connection ~= nil then
+			table.insert(connections, connection)
+		end
 	end)
 	watchProgress()
 
@@ -478,7 +495,7 @@ function SfxController.start()
 			fires[object] = true
 		end
 	end
-	Workspace.DescendantAdded:Connect(addFire)
+	table.insert(connections, Workspace.DescendantAdded:Connect(addFire))
 	-- Aucun tag n'est posé sur les feux : le parcours initial est découpé par lots pour ne pas
 	-- bloquer une image. DescendantAdded est déjà connecté, donc rien n'est manqué.
 	task.spawn(function()
@@ -497,6 +514,19 @@ function SfxController.start()
 		watchInterface(playerGui)
 		runAmbience(playerGui)
 	end)
+end
+
+-- Arrête les ambiances, coupe les écouteurs et retire le dossier de sons (définitif).
+function SfxController.stop()
+	running = false
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	table.clear(connections)
+	table.clear(fires)
+	if folder then
+		folder:Destroy()
+	end
 end
 
 return SfxController

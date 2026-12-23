@@ -101,6 +101,21 @@ function MusicDirector.trackFor(state: string, region: string?): string
 	return MusicData.states[state] or MusicData.fallbackExploration
 end
 
+-- Point à soumettre à Spawning.zoneAt pour retrouver la région sous le joueur. Le monde local de la place est le
+-- coin de départ du continent, décalé de `start` (ContinentData.start) : on l'y ramène ; sinon la recherche tombe
+-- sur la région la plus proche de l'origine du continent (la couronne antique), sans rapport avec la place.
+function MusicDirector.regionPoint(
+	continent: boolean,
+	x: number,
+	z: number,
+	start: { x: number, z: number }
+): (number, number)
+	if continent then
+		return x, z
+	end
+	return x + start.x, z + start.z
+end
+
 -- État demandé par le contexte, avant hystérésis. L'ordre est celui de la priorité du module.
 -- `combatHeld` est vrai pendant les 8 s qui suivent le dernier combat constaté.
 function MusicDirector.rawState(context: Context, combatHeld: boolean): string

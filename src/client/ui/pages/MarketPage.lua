@@ -21,12 +21,13 @@ local Theme = require(script.Parent.Parent.Theme)
 local rules = Market.new(MarketData)
 local MarketPage = {}
 
+-- Rangées de filtres : 34 px à la souris, 44 px (Theme.touchSize) au doigt.
+local CHIP_HEIGHT = if PageManager.touch then Theme.touchSize else 34
+
 local PARCHMENT = Color3.fromRGB(233, 220, 190)
 local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
 local INK = Color3.fromRGB(70, 48, 30)
 local LEATHER = Color3.fromRGB(110, 72, 44)
-local DEEP = Color3.fromRGB(88, 56, 34)
-local CREAM = Color3.fromRGB(245, 240, 225)
 local MUTED = Color3.fromRGB(128, 102, 78)
 local GREEN = Color3.fromRGB(88, 128, 70)
 local RED = Color3.fromRGB(160, 62, 48)
@@ -248,7 +249,7 @@ local function chips(
 	current: string?,
 	pick: (string?) -> ()
 )
-	local line = place(Theme.frame(content, nil, UDim2.new(1, 0, 0, 34)))
+	local line = place(Theme.frame(content, nil, UDim2.new(1, 0, 0, CHIP_HEIGHT)))
 	line.BackgroundTransparency = 1
 	Theme.listLayout(line, 4, true)
 	local count = #list
@@ -260,7 +261,7 @@ local function chips(
 			if active then GREEN else LEATHER,
 			UDim2.new(1 / count, -4, 1, 0)
 		)
-		button.TextSize = 14
+		button.TextSize = if PageManager.touch then 15 else 14
 		button.TextWrapped = true
 		button.LayoutOrder = index
 		button.Activated:Connect(function()
@@ -381,6 +382,8 @@ local function entryRow(
 	label.Size = UDim2.new(1, -150 - (indent - 12), 1, 0)
 	label.AutomaticSize = Enum.AutomaticSize.None
 	label.TextYAlignment = Enum.TextYAlignment.Center
+	-- Au doigt, un nom long sur 4 lignes agrandit la ligne au lieu de déborder.
+	PageManager.growRow(line, label)
 	local button = Theme.button(line, caption, color, UDim2.fromOffset(124, Theme.touchSize))
 	button.AnchorPoint = Vector2.new(1, 0.5)
 	button.Position = UDim2.new(1, -8, 0.5, 0)
@@ -790,11 +793,16 @@ function MarketPage.build(content: ScrollingFrame)
 	end
 	local state = snapshot
 	if state == nil then
-		note(content, Texts.get("loading"))
+		PageManager.stateCard(
+			content,
+			"loading",
+			Texts.get("loading"),
+			Strings.get("ui_etat_chargement_indice")
+		)
 		return
 	end
 	if not state.inCity then
-		note(content, Texts.get("not_in_city"), RED)
+		PageManager.stateCard(content, "error", Texts.get("not_in_city"), nil, 1)
 		buttonRow(content, { { Texts.get("retry"), LEATHER, fetch } })
 		return
 	end

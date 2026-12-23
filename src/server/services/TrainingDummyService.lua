@@ -14,6 +14,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ContinentData = require(Shared.data.ContinentData)
 local TrainingDummy = require(Shared.logic.TrainingDummy)
 local TrainingFlow = require(Shared.logic.TrainingFlow)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local CombatService = require(script.Parent.CombatService)
 local TerrainService = require(script.Parent.TerrainService)
@@ -85,17 +86,52 @@ local function tickAll(now: number)
 	end
 end
 
+-- Vrai si le grand continent est chargé (attribut `Continent` sur Workspace.World, comme MapTeleportService).
+local function isContinent(): boolean
+	local world = Workspace:FindFirstChild("World")
+	return world ~= nil and world:GetAttribute(WorldPlaces.CONTINENT_ATTRIBUTE) == true
+end
+
+-- Ville de départ du monde local de la place : le mannequin s'y pose, pas à 58 km de là.
+local LOCAL_START_CITY = "anse_aux_mouettes"
+-- Le rayon qui cherche le sol part peu au-dessus de la hauteur relevée de la ville (un départ plus haut
+-- toucherait un toit), en studs, et descend d'autant plus bas.
+local GROUND_RAY_START = 8
+local GROUND_RAY_LENGTH = 24
+
 -- Point d'ancrage au sol : la ville de départ, décalée par TrainingFlow (le mannequin se pose à côté de la route).
+-- Continent : la ville de départ dessinée à la main, en coordonnées du continent. Monde local : Anse-aux-Mouettes
+-- selon WorldPlaces (les coordonnées du continent tombent dans le vide sur la place).
 local function anchorPoint(): (number?, number?)
-	local town = ContinentData.startZone.towns[1]
-	local x, z =
-		TrainingFlow.dummyPosition(ContinentData.start.x + town[1], ContinentData.start.z + town[2])
-	return x, z
+	if isContinent() then
+		local town = ContinentData.startZone.towns[1]
+		return TrainingFlow.dummyPosition(
+			ContinentData.start.x + town[1],
+			ContinentData.start.z + town[2]
+		)
+	end
+	local city = WorldPlaces.byId(false, LOCAL_START_CITY)
+	if city == nil then
+		return nil, nil
+	end
+	return TrainingFlow.dummyPosition(city.x, city.z)
+end
+
+-- Hauteur du dessus du sol au point (x, z) dans le monde local, cherchée à partir de la hauteur de la ville.
+-- Repli sur la hauteur relevée de la ville si le rayon ne touche rien (sol pas encore chargé).
+local function localGround(x: number, z: number): number
+	local city = WorldPlaces.byId(false, LOCAL_START_CITY)
+	local cityY = if city ~= nil then city.y else nil
+	local fallback = cityY or 0
+	local hit = Workspace:Raycast(
+		Vector3.new(x, fallback + GROUND_RAY_START, z),
+		Vector3.new(0, -GROUND_RAY_LENGTH, 0)
+	)
+	return if hit ~= nil then hit.Position.Y else fallback
 end
 
 -- Crée le modèle du mannequin : un corps ancré, étiqueté. Le corps est ancré : il ne tombe pas et ne bouge pas.
 local function buildModel(x: number, z: number): (Model, Part)
-	local ground = TerrainService.sample(x, z)
 	local model = Instance.new("Model")
 	model.Name = "MannequinEntrainement"
 
@@ -106,8 +142,12 @@ local function buildModel(x: number, z: number): (Model, Part)
 	body.Size = BODY_SIZE
 	body.Material = Enum.Material.Wood
 	body.Color = Color3.fromRGB(150, 110, 70)
-	-- Le centre du corps est à mi-hauteur, posé sur le sol calculé (le lissage du terrain ajoute groundOffset).
-	body.Position = Vector3.new(x, ground + ContinentData.groundOffset + BODY_SIZE.Y / 2, z)
+	-- Le centre du corps est à mi-hauteur, posé sur le sol. Continent : sol calculé, que le lissage du terrain
+	-- relève de groundOffset. Monde local : sol touché par un rayon.
+	local surface = if isContinent()
+		then TerrainService.sample(x, z) + ContinentData.groundOffset
+		else localGround(x, z)
+	body.Position = Vector3.new(x, surface + BODY_SIZE.Y / 2, z)
 	body.Parent = model
 	model.PrimaryPart = body
 

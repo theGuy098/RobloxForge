@@ -28,6 +28,7 @@ local builders: { Builder } = {
 	require("./remotes/House") :: any,
 	require("./remotes/LiveOps") :: any,
 	require("./remotes/WorldEvents") :: any,
+	require("./remotes/Skins") :: any,
 }
 
 return function(validators: any): { Definition }

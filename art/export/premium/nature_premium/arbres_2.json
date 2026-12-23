@@ -1,0 +1,446 @@
+{
+ "Arbre_erable_lobes_02": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_B": 92,
+   "Accent": 74,
+   "Foliage_A": 222
+  },
+  "total": 591,
+  "taille": [
+   23.07,
+   26.5,
+   24.13
+  ],
+  "couleurs": {
+   "Trunk": [
+    190,
+    138,
+    74
+   ],
+   "Foliage_A": [
+    20,
+    128,
+    10
+   ],
+   "Foliage_B": [
+    47,
+    178,
+    19
+   ],
+   "Accent": [
+    122,
+    214,
+    83
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_erable_lobes_03": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_B": 100,
+   "Accent": 67,
+   "Foliage_A": 221
+  },
+  "total": 591,
+  "taille": [
+   28.36,
+   26.3,
+   31.44
+  ],
+  "couleurs": {
+   "Trunk": [
+    190,
+    138,
+    74
+   ],
+   "Foliage_A": [
+    20,
+    128,
+    10
+   ],
+   "Foliage_B": [
+    47,
+    178,
+    19
+   ],
+   "Accent": [
+    122,
+    214,
+    83
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_frene_01": {
+  "triangles": {
+   "Trunk": 178,
+   "Foliage_B": 100,
+   "Accent": 83,
+   "Foliage_A": 241
+  },
+  "total": 602,
+  "taille": [
+   22.45,
+   19.22,
+   24.78
+  ],
+  "couleurs": {
+   "Trunk": [
+    156,
+    146,
+    129
+   ],
+   "Foliage_A": [
+    67,
+    128,
+    44
+   ],
+   "Foliage_B": [
+    135,
+    178,
+    60
+   ],
+   "Accent": [
+    190,
+    214,
+    117
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_frene_02": {
+  "triangles": {
+   "Trunk": 178,
+   "Foliage_B": 101,
+   "Accent": 89,
+   "Foliage_A": 234
+  },
+  "total": 602,
+  "taille": [
+   23.23,
+   17.07,
+   22.52
+  ],
+  "couleurs": {
+   "Trunk": [
+    156,
+    146,
+    129
+   ],
+   "Foliage_A": [
+    67,
+    128,
+    44
+   ],
+   "Foliage_B": [
+    135,
+    178,
+    60
+   ],
+   "Accent": [
+    190,
+    214,
+    117
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_frene_03": {
+  "triangles": {
+   "Trunk": 178,
+   "Accent": 88,
+   "Foliage_B": 94,
+   "Foliage_A": 242
+  },
+  "total": 602,
+  "taille": [
+   23.48,
+   17.07,
+   23.57
+  ],
+  "couleurs": {
+   "Trunk": [
+    156,
+    146,
+    129
+   ],
+   "Foliage_A": [
+    67,
+    128,
+    44
+   ],
+   "Foliage_B": [
+    135,
+    178,
+    60
+   ],
+   "Accent": [
+    190,
+    214,
+    117
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_if_millenaire_01": {
+  "triangles": {
+   "Trunk": 214,
+   "Foliage_B": 93,
+   "Accent": 64,
+   "Foliage_A": 231
+  },
+  "total": 602,
+  "taille": [
+   22.46,
+   19.5,
+   21.74
+  ],
+  "couleurs": {
+   "Trunk": [
+    108,
+    56,
+    43
+   ],
+   "Foliage_A": [
+    27,
+    97,
+    72
+   ],
+   "Foliage_B": [
+    57,
+    117,
+    70
+   ],
+   "Accent": [
+    77,
+    120,
+    81
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_if_millenaire_02": {
+  "triangles": {
+   "Trunk": 214,
+   "Foliage_A": 224,
+   "Foliage_B": 93,
+   "Accent": 71
+  },
+  "total": 602,
+  "taille": [
+   22.54,
+   19.1,
+   24.66
+  ],
+  "couleurs": {
+   "Trunk": [
+    108,
+    56,
+    43
+   ],
+   "Foliage_A": [
+    27,
+    97,
+    72
+   ],
+   "Foliage_B": [
+    57,
+    117,
+    70
+   ],
+   "Accent": [
+    77,
+    120,
+    81
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_if_millenaire_03": {
+  "triangles": {
+   "Trunk": 214,
+   "Foliage_B": 92,
+   "Accent": 75,
+   "Foliage_A": 221
+  },
+  "total": 602,
+  "taille": [
+   23.61,
+   19.0,
+   24.49
+  ],
+  "couleurs": {
+   "Trunk": [
+    108,
+    56,
+    43
+   ],
+   "Foliage_A": [
+    27,
+    97,
+    72
+   ],
+   "Foliage_B": [
+    57,
+    117,
+    70
+   ],
+   "Accent": [
+    77,
+    120,
+    81
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_marronnier_01": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_B": 94,
+   "Accent": 66,
+   "Foliage_A": 228
+  },
+  "total": 591,
+  "taille": [
+   21.42,
+   25.07,
+   23.8
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    85,
+    62
+   ],
+   "Foliage_A": [
+    17,
+    98,
+    32
+   ],
+   "Foliage_B": [
+    65,
+    164,
+    42
+   ],
+   "Accent": [
+    123,
+    190,
+    93
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_marronnier_02": {
+  "triangles": {
+   "Trunk": 203,
+   "Accent": 76,
+   "Foliage_B": 86,
+   "Foliage_A": 226
+  },
+  "total": 591,
+  "taille": [
+   23.99,
+   21.34,
+   24.62
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    85,
+    62
+   ],
+   "Foliage_A": [
+    17,
+    98,
+    32
+   ],
+   "Foliage_B": [
+    65,
+    164,
+    42
+   ],
+   "Accent": [
+    123,
+    190,
+    93
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_marronnier_03": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_B": 87,
+   "Accent": 65,
+   "Foliage_A": 236
+  },
+  "total": 591,
+  "taille": [
+   21.46,
+   22.72,
+   20.89
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    85,
+    62
+   ],
+   "Foliage_A": [
+    17,
+    98,
+    32
+   ],
+   "Foliage_B": [
+    65,
+    164,
+    42
+   ],
+   "Accent": [
+    123,
+    190,
+    93
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_noisetier_arbre_01": {
+  "triangles": {
+   "Trunk": 180,
+   "Foliage_B": 89,
+   "Foliage_A": 229,
+   "Accent": 102
+  },
+  "total": 600,
+  "taille": [
+   24.03,
+   20.2,
+   24.67
+  ],
+  "couleurs": {
+   "Trunk": [
+    150,
+    116,
+    83
+   ],
+   "Foliage_A": [
+    39,
+    112,
+    42
+   ],
+   "Foliage_B": [
+    109,
+    172,
+    63
+   ],
+   "Accent": [
+    158,
+    198,
+    112
+   ]
+  },
+  "famille": "tree"
+ }
+}

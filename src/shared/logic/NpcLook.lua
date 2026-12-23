@@ -25,6 +25,8 @@ export type Input = {
 	name: string,
 	title: string?,
 	female: boolean?,
+	-- Lieu d'habitation : donne la palette de la ville (NpcLook.cityPalettes).
+	place: string?,
 	look: { cloth: Color, legs: Color, body: number },
 }
 export type Look = {
@@ -46,6 +48,9 @@ export type Look = {
 }
 
 NpcLook.maxParts = 35
+-- Les FACE_PARTS premières pièces de chaque tête sont le visage (yeux, sourcils, nez, bouche : addFace) ; ce qui suit
+-- (cheveux, barbe, couvre-chef, lunettes) ne doit jamais les recouvrir sauf les lunettes (tests/NpcLook.spec.lua).
+NpcLook.facePartCount = 8
 
 NpcLook.reference = {
 	Head = { 1.2, 1.2, 1.2 },
@@ -122,6 +127,59 @@ local ACCENTS: { Color } = {
 	{ 156, 94, 52 },
 }
 
+-- Palette de chaque ville : `base` teinte l'étoffe, `accents` remplace la couleur d'accent (ceinture, col, bonnet).
+-- Lisible de loin : la mer pour les ports, la farine et la suie pour Brèchemoulin, le givre pour Vigile-sur-Neige.
+type CityPalette = { base: Color, accents: { Color } }
+local CITY_PALETTES: { [string]: CityPalette } = {
+	anse_aux_mouettes = {
+		base = { 92, 128, 150 },
+		accents = { { 226, 226, 214 }, { 52, 98, 128 }, { 188, 120, 70 } },
+	},
+	port_de_mareval = {
+		base = { 64, 118, 118 },
+		accents = { { 196, 170, 120 }, { 150, 70, 52 }, { 224, 222, 206 } },
+	},
+	brechemoulin_depart = {
+		base = { 176, 158, 126 },
+		accents = { { 232, 222, 196 }, { 96, 96, 104 }, { 200, 108, 52 } },
+	},
+	brechemoulin = {
+		base = { 176, 158, 126 },
+		accents = { { 232, 222, 196 }, { 96, 96, 104 }, { 200, 108, 52 } },
+	},
+	hautepine = {
+		base = { 86, 116, 72 },
+		accents = { { 60, 96, 58 }, { 128, 92, 54 }, { 180, 150, 90 } },
+	},
+	croquevase = {
+		base = { 96, 100, 70 },
+		accents = { { 112, 70, 120 }, { 120, 130, 70 }, { 70, 84, 72 } },
+	},
+	cruxmont = {
+		base = { 104, 104, 112 },
+		accents = { { 74, 70, 68 }, { 190, 148, 62 }, { 150, 80, 50 } },
+	},
+	aureval = {
+		base = { 188, 176, 150 },
+		accents = { { 190, 148, 62 }, { 120, 40, 52 }, { 238, 234, 220 } },
+	},
+	cantelame = {
+		base = { 200, 160, 98 },
+		accents = { { 52, 70, 130 }, { 214, 150, 52 }, { 150, 52, 60 } },
+	},
+	brasillon = {
+		base = { 110, 62, 52 },
+		accents = { { 196, 70, 40 }, { 56, 52, 52 }, { 214, 150, 60 } },
+	},
+	vigile_sur_neige = {
+		base = { 170, 184, 200 },
+		accents = { { 238, 240, 244 }, { 70, 100, 150 }, { 128, 124, 120 } },
+	},
+}
+-- Part des PNJ d'une ville qui portent ses couleurs, en pour cent, et poids de la teinte sur l'étoffe.
+local CITY_ACCENT_PERCENT = 70
+local CITY_CLOTH_WEIGHT = 0.3
+
 local LINEN: Color = { 222, 212, 190 }
 local WHITE: Color = { 238, 236, 228 }
 local WOOD: Color = { 118, 82, 50 }
@@ -135,13 +193,13 @@ local GLOW: Color = { 255, 196, 90 }
 
 -- Métier affiché (masculin, féminin, ou premier mot du nom des personnages écrits à la main).
 local TRADES: { [string]: { string } } = {
-	boulanger = { "Boulanger", "Boulangère", "Meunière", "Cantinier" },
+	boulanger = { "Boulanger", "Boulangère", "Meunier", "Meunière", "Cantinier" },
 	lavandier = { "Lavandier", "Lavandière" },
-	charpentier = { "Charpentier", "Charpentière", "Bûcheron" },
+	charpentier = { "Charpentier", "Charpentière", "Bûcheron", "Docker", "Dockeuse" },
 	potier = { "Potier", "Potière" },
 	berger = { "Berger", "Bergère" },
 	pecheur = { "Pêcheur", "Pêcheuse", "Batelière", "Rameur", "Perchiste" },
-	scribe = { "Scribe", "Archiviste", "Grande" },
+	scribe = { "Scribe", "Archiviste", "Grande", "Greffier", "Greffière", "Bibliothécaire" },
 	tisserand = { "Tisserand", "Tisserande" },
 	porteur_eau = { "Porteur d'eau", "Porteuse d'eau", "Saunier" },
 	lanternier = { "Allumeur de lanternes", "Allumeuse de lanternes" },
@@ -149,7 +207,7 @@ local TRADES: { [string]: { string } } = {
 	conteur = { "Conteur", "Conteuse", "Mère" },
 	palefrenier = { "Palefrenier", "Palefrenière", "Muletier" },
 	cordonnier = { "Cordonnier", "Cordonnière" },
-	jardinier = { "Jardinier", "Jardinière" },
+	jardinier = { "Jardinier", "Jardinière", "Paysan", "Paysanne" },
 	veilleur = { "Veilleur de nuit", "Veilleuse de nuit", "Veilleur", "Cendrier" },
 	tonnelier = { "Tonnelier", "Tonnelière" },
 	ramoneur = { "Ramoneur", "Ramoneuse" },
@@ -194,6 +252,7 @@ local TRADES: { [string]: { string } } = {
 		"Cocher",
 		"Éclaireur",
 		"Maîtresse",
+		"Capitaine",
 	},
 }
 
@@ -229,6 +288,13 @@ for _, name in
 		"Pisteuse Alvine",
 		"Batelière Isaure",
 		"Marchande Oreline",
+		"Artisane Brann",
+		"Pêcheuse Wenna",
+		"Tilda la Pêcheuse",
+		"Greffière Maëlle",
+		"Artisane Soline",
+		"Meunière Aude",
+		"Bibliothécaire Odile",
 	}
 do
 	AUTHORED_FEMALE[name] = true
@@ -867,6 +933,17 @@ function NpcLook.describe(npc: Input): Look
 	local leather: Color = pick(LEATHERS)
 	local accent: Color = pick(ACCENTS)
 	local cloth = shade(npc.look.cloth, 0.72 + random(8) * 0.075)
+	-- Couleurs de la ville : tirage à part, pour ne pas bouger le reste de l'apparence.
+	local palette = if npc.place ~= nil then CITY_PALETTES[npc.place] else nil
+	local cityRandom = randomFor(npc.id .. ":ville")
+	if palette ~= nil and trade ~= "garde" and cityRandom(100) <= CITY_ACCENT_PERCENT then
+		accent = palette.accents[cityRandom(#palette.accents)]
+		cloth = {
+			math.floor(cloth[1] * (1 - CITY_CLOTH_WEIGHT) + palette.base[1] * CITY_CLOTH_WEIGHT),
+			math.floor(cloth[2] * (1 - CITY_CLOTH_WEIGHT) + palette.base[2] * CITY_CLOTH_WEIGHT),
+			math.floor(cloth[3] * (1 - CITY_CLOTH_WEIGHT) + palette.base[3] * CITY_CLOTH_WEIGHT),
+		}
+	end
 	-- Une personne sur quatre porte une étoffe teinte autrement que le veut son métier.
 	if random(4) == 1 and trade ~= "garde" then
 		local dye: Color = pick(ACCENTS)

@@ -17,6 +17,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DamageNumbers = require(Shared.logic.DamageNumbers)
 local HitFeel = require(Shared.logic.HitFeel)
+local PlayerMomentsController = require(script.Parent.PlayerMomentsController)
 local SfxController = require(script.Parent.SfxController)
 
 export type HitInfo = {
@@ -412,6 +413,10 @@ function HitFeelController.onHit(info: HitInfo)
 	if position ~= nil and info.damage > 0 then
 		local kind = if hurt then "taken" elseif critical then "critical" else "physical"
 		showNumber(position, info.damage, kind, maxHp, critical)
+		-- Éclat du coup critique donné par le joueur (jamais pour un critique reçu).
+		if own and critical and not hurt then
+			PlayerMomentsController.critical(position)
+		end
 	end
 end
 

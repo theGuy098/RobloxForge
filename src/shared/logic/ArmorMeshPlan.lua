@@ -100,6 +100,105 @@ function ArmorMeshPlan.plan(pieceId: string, names: { string }): Plan
 	return { entrees = entrees, rejets = rejets }
 end
 
+-- Matières Roblox (noms d'Enum.Material) des rôles d'une armure. UNE SEULE règle pour les Parts (partFor)
+-- et pour les maillages importés (recolor) : sans elle, les deux chemins donnaient des matières différentes
+-- à « trim » et « dark ».
+ArmorMeshPlan.corps = { tissu = "Fabric", cuir = "Leather", plaque = "Metal" }
+-- Matière de la plaque propre à chaque thème (sans image envoyée) ; les 12 thèmes de ArmorData.themes.
+ArmorMeshPlan.plaque = {
+	braise = "CorrodedMetal",
+	givre = "Ice",
+	foudre = "DiamondPlate",
+	ombre = "Slate",
+	lumiere = "Marble",
+	sang = "Granite",
+	vent = "Metal",
+	nature = "Basalt",
+	pierre = "Rock",
+	acier = "Metal",
+	arcane = "Glacier",
+	venin = "Pebble",
+}
+
+-- Reflet (0 à 1) des rôles brillants ; la plaque garde un léger éclat sur ses parties principales.
+local REFLET_OR = 0.25
+local REFLET_METAL = 0.2
+local REFLET_LISERE_PLAQUE = 0.15
+local REFLET_PLAQUE = 0.05
+
+-- Matière d'un rôle (main, trim, glow, dark, cloth, gold, metal). `lueur` force le Neon (primitive lumineuse).
+function ArmorMeshPlan.materialName(
+	role: string,
+	material: string,
+	theme: string,
+	lueur: boolean?
+): string
+	if lueur or role == "glow" then
+		return "Neon"
+	end
+	if role == "gold" or role == "metal" then
+		return "Metal"
+	end
+	if role == "cloth" then
+		return "Fabric"
+	end
+	local corps = ArmorMeshPlan.corps[material] or "SmoothPlastic"
+	if material == "plaque" and (role == "main" or role == "dark") then
+		return ArmorMeshPlan.plaque[theme] or corps
+	end
+	return corps -- trim : même matière que le corps (Metal pour la plaque)
+end
+
+function ArmorMeshPlan.reflectance(role: string, material: string, lueur: boolean?): number
+	if lueur or role == "glow" then
+		return 0
+	end
+	if role == "gold" then
+		return REFLET_OR
+	elseif role == "metal" then
+		return REFLET_METAL
+	elseif material == "plaque" then
+		return if role == "trim" then REFLET_LISERE_PLAQUE else REFLET_PLAQUE
+	end
+	return 0
+end
+
+-- Deux tons par rôle : sur une pièce qui compte beaucoup de primitives (un plastron en a 75), une seule couleur
+-- par rôle donne de grandes surfaces uniformes. Les rôles de surface (main, dark, cloth) varient de quelques
+-- pour cent de luminosité, selon le rang de la primitive : les plaques voisines se détachent sans changer
+-- de couleur de thème. Les autres rôles (lueur, or, métal, liseré) gardent leur ton exact.
+local TONES = { 1, 0.92, 1.07, 0.96, 1.04 }
+
+-- Une armure lisible a peu de pièces et une forme forte par pièce : les petits détails (liserés, clous, gemmes
+-- minuscules) la rendent chargée à 15 studs. Un détail est une pièce de rôle d'accent sous ce volume.
+local DETAIL_VOLUME = 0.35 -- studs cubes ; réglé à l'image sur la planche des trois ensembles
+local STRUCTURAL_ROLES: { [string]: boolean } = { main = true, dark = true, cloth = true }
+
+-- Vrai si la pièce est un petit détail à ne pas construire. Les rôles de surface ne sont jamais retirés.
+function ArmorMeshPlan.isDetail(role: string, volume: number): boolean
+	return not STRUCTURAL_ROLES[role] and volume < DETAIL_VOLUME
+end
+local TONED_ROLES: { [string]: boolean } = { main = true, dark = true, cloth = true }
+
+-- Multiplicateur de luminosité (1 = ton de la palette) de la primitive de rang `index` (à partir de 1).
+function ArmorMeshPlan.tone(role: string, index: number): number
+	if not TONED_ROLES[role] then
+		return 1
+	end
+	return TONES[(index - 1) % #TONES + 1]
+end
+
+-- Le Fabric de Roblox est un tissu sombre : la couleur demandée sort environ deux fois plus noire à l'écran
+-- (un tissu de givre bleu clair paraît marine, tous les thèmes de tissu deviennent presque noirs et se
+-- confondent). On éclaircit donc la couleur d'entrée pour que le rendu retrouve la teinte du thème.
+local FABRIC_LIGHT = 1.3 -- constat en Studio : tissu de givre 6688aa rendu marine (capture 1732) ; 1,8 pour la palette sombre, 1,3 pour la claire
+local LIGHT: { [string]: number } = { Fabric = FABRIC_LIGHT }
+
+-- Multiplicateur de luminosité d'entrée qui compense la matière Roblox `name` (1 = aucune compensation).
+function ArmorMeshPlan.light(name: string): number
+	return LIGHT[name] or 1
+end
+
 -- Facteur d'échelle utilisable : un nombre strictement positif et fini, sinon 1 (pas de mise à l'échelle).
 function ArmorMeshPlan.facteur(valeur: number): number
 	if valeur > 0 and valeur < math.huge then

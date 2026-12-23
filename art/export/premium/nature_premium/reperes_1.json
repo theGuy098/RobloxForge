@@ -1,0 +1,258 @@
+{
+ "colonnade_ruinee": {
+  "triangles": {
+   "Rock": 424,
+   "Wall": 270,
+   "Stone": 172,
+   "Accent": 2
+  },
+  "total": 868,
+  "taille": [
+   90.58,
+   61.49,
+   70.63
+  ],
+  "couleurs": {
+   "Wall": [
+    150,
+    142,
+    126
+   ],
+   "Stone": [
+    182,
+    172,
+    152
+   ],
+   "Rock": [
+    112,
+    102,
+    90
+   ],
+   "Accent": [
+    96,
+    140,
+    60
+   ]
+  },
+  "famille": "repere"
+ },
+ "arc_brise": {
+  "triangles": {
+   "Rock": 126,
+   "Wall": 84,
+   "Stone": 40,
+   "Accent": 2
+  },
+  "total": 252,
+  "taille": [
+   62.96,
+   59.76,
+   20.14
+  ],
+  "couleurs": {
+   "Wall": [
+    150,
+    142,
+    126
+   ],
+   "Stone": [
+    182,
+    172,
+    152
+   ],
+   "Rock": [
+    112,
+    102,
+    90
+   ],
+   "Accent": [
+    96,
+    140,
+    60
+   ]
+  },
+  "famille": "repere"
+ },
+ "rempart_tour": {
+  "triangles": {
+   "Rock": 152,
+   "Wall": 76,
+   "Stone": 36,
+   "Trim": 48,
+   "Roof": 7,
+   "Wood": 1
+  },
+  "total": 320,
+  "taille": [
+   23.13,
+   50.8,
+   23.26
+  ],
+  "couleurs": {
+   "Wall": [
+    176,
+    168,
+    152
+   ],
+   "Stone": [
+    200,
+    192,
+    172
+   ],
+   "Rock": [
+    124,
+    116,
+    104
+   ],
+   "Trim": [
+    66,
+    62,
+    70
+   ],
+   "Roof": [
+    150,
+    78,
+    56
+   ],
+   "Wood": [
+    128,
+    90,
+    58
+   ],
+   "Accent": [
+    96,
+    140,
+    60
+   ]
+  },
+  "famille": "repere"
+ },
+ "statue_sans_tete": {
+  "triangles": {
+   "Rock": 193,
+   "Wall": 111,
+   "Stone": 48,
+   "Trim": 12
+  },
+  "total": 364,
+  "taille": [
+   31.76,
+   53.38,
+   30.32
+  ],
+  "couleurs": {
+   "Wall": [
+    150,
+    142,
+    126
+   ],
+   "Stone": [
+    182,
+    172,
+    152
+   ],
+   "Rock": [
+    112,
+    102,
+    90
+   ],
+   "Accent": [
+    96,
+    140,
+    60
+   ],
+   "Trim": [
+    100,
+    104,
+    116
+   ]
+  },
+  "famille": "repere"
+ },
+ "chariot_renverse": {
+  "triangles": {
+   "Rock": 226,
+   "Wood": 219,
+   "Trim": 72,
+   "Accent": 1
+  },
+  "total": 518,
+  "taille": [
+   38.28,
+   20.14,
+   27.09
+  ],
+  "couleurs": {
+   "Wood": [
+    128,
+    92,
+    60
+   ],
+   "Trim": [
+    100,
+    104,
+    114
+   ],
+   "Accent": [
+    168,
+    52,
+    44
+   ],
+   "Rock": [
+    112,
+    102,
+    90
+   ]
+  },
+  "famille": "repere"
+ },
+ "cairn_tombe_epee": {
+  "triangles": {
+   "Wall": 133,
+   "Rock": 285,
+   "Stone": 98,
+   "Accent": 3,
+   "Trim": 49,
+   "Glow": 24
+  },
+  "total": 592,
+  "taille": [
+   48.7,
+   54.88,
+   46.18
+  ],
+  "couleurs": {
+   "Stone": [
+    158,
+    152,
+    142
+   ],
+   "Rock": [
+    100,
+    98,
+    94
+   ],
+   "Wall": [
+    128,
+    124,
+    116
+   ],
+   "Accent": [
+    96,
+    140,
+    60
+   ],
+   "Trim": [
+    150,
+    158,
+    172
+   ],
+   "Glow": [
+    104,
+    214,
+    196
+   ]
+  },
+  "famille": "repere"
+ }
+}

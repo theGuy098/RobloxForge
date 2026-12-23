@@ -7,6 +7,7 @@ local InsertService = game:GetService("InsertService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorBuilder = require(Shared.logic.ArmorBuilder)
 local ArmorModelLoader = require(Shared.logic.ArmorModelLoader)
 
 local ArmorModelService = {}
@@ -64,6 +65,18 @@ local function traiter(dossier: Instance, id: string, assetId: number): boolean
 		warn(`[ArmorModelService] {id} : chargement impossible ({motif})`)
 		return false
 	end
+	-- L'import GLB range chaque maillage dans un sous-modèle « <nom>_Node » : on remonte les MeshPart au premier
+	-- niveau du modèle (leur position dans le monde ne change pas), puis on retire les coquilles vides.
+	for _, descendant in modele:GetDescendants() do
+		if descendant:IsA("MeshPart") and descendant.Parent ~= modele then
+			descendant.Parent = modele
+		end
+	end
+	for _, enfant in modele:GetChildren() do
+		if not enfant:IsA("BasePart") then
+			enfant:Destroy()
+		end
+	end
 	local noms: { string } = {}
 	for _, enfant in modele:GetChildren() do
 		table.insert(noms, enfant.Name)
@@ -76,6 +89,8 @@ local function traiter(dossier: Instance, id: string, assetId: number): boolean
 		return false
 	end
 	modele.Name = id
+	-- Les GLB arrivent gris : couleurs et matières du thème de la pièce (même palette que les armures en Parts).
+	ArmorBuilder.recolor(modele, id)
 	modele.Parent = dossier
 	conteneur:Destroy()
 	return true

@@ -101,16 +101,14 @@ return function()
 			local erreurs = {}
 			for _, zone in Bestiary.zones do
 				local membres = {}
-				-- Deux espèces de même silhouette dans une même région doivent se distinguer par la couleur
-				-- (des silhouettes différentes se reconnaissent déjà à la forme).
 				local function ajouter(species)
 					local fiche = Apparence.get(species.id)
 					if fiche ~= nil and fiche.roles[fiche.dominante] ~= nil then
-						membres[species.silhouette] = membres[species.silhouette] or {}
-						table.insert(
-							membres[species.silhouette],
-							{ id = species.id, rgb = fiche.roles[fiche.dominante].rgb }
-						)
+						table.insert(membres, {
+							id = species.id,
+							rgb = fiche.roles[fiche.dominante].rgb,
+							silhouette = species.silhouette,
+						})
 					end
 				end
 				for _, species in zone.species do
@@ -119,13 +117,45 @@ return function()
 				for _, boss in zone.bosses do
 					ajouter(boss)
 				end
-				for _, groupe in membres do
-					for _, message in Apparence.verifierRegion(zone.region, groupe) do
-						table.insert(erreurs, message)
-					end
+				for _, message in Apparence.verifierRegion(zone.region, membres) do
+					table.insert(erreurs, message)
 				end
 			end
 			expect(table.concat(erreurs, " | ")).to.equal("")
+		end)
+	end)
+
+	describe("distinction par silhouette", function()
+		it("échoue encore quand deux espèces de même silhouette se confondent", function()
+			local erreurs = Apparence.verifierRegion("zone", {
+				{ id = "a", rgb = { 200, 60, 60 }, silhouette = "bete" },
+				{ id = "b", rgb = { 205, 70, 62 }, silhouette = "bete" },
+			})
+			expect(#erreurs).to.equal(1)
+		end)
+
+		it("ne compare pas deux silhouettes différentes de même couleur", function()
+			local erreurs = Apparence.verifierRegion("zone", {
+				{ id = "a", rgb = { 200, 60, 60 }, silhouette = "bete" },
+				{ id = "b", rgb = { 200, 60, 60 }, silhouette = "golem" },
+			})
+			expect(#erreurs).to.equal(0)
+		end)
+
+		it("sans silhouette renseignée, compare toutes les paires", function()
+			local erreurs = Apparence.verifierRegion("zone", {
+				{ id = "a", rgb = { 200, 60, 60 } },
+				{ id = "b", rgb = { 200, 60, 60 } },
+			})
+			expect(#erreurs).to.equal(1)
+		end)
+
+		it("laisse passer deux espèces de même silhouette bien distinctes", function()
+			local erreurs = Apparence.verifierRegion("zone", {
+				{ id = "a", rgb = { 200, 60, 60 }, silhouette = "bete" },
+				{ id = "b", rgb = { 60, 60, 200 }, silhouette = "bete" },
+			})
+			expect(#erreurs).to.equal(0)
 		end)
 	end)
 

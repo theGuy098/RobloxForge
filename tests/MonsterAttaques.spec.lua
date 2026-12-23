@@ -53,9 +53,11 @@ return function()
 				expect(classe).to.be.ok()
 				local portee = reglage.m1.rayon - reglage.largeur / 2
 				expect(portee >= classe.portee[1] and portee <= classe.portee[2]).to.equal(true)
-				expect(reglage.m1.preparation >= 0.15 and reglage.m1.preparation <= 0.35).to.equal(
-					true
-				)
+				expect(
+					reglage.m1.preparation == Reglages.m1.preparation.petit
+						or reglage.m1.preparation == Reglages.m1.preparation.moyen
+						or reglage.m1.preparation == Reglages.m1.preparation.gros
+				).to.equal(true)
 				expect(reglage.charge.longueur >= 8 and reglage.charge.longueur <= 20).to.equal(
 					true
 				)

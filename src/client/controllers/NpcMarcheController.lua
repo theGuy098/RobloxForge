@@ -1,10 +1,11 @@
 --!strict
 -- Déplacement des PNJ côté client : ronde calculée d'après les attributs posés par NpcService,
--- rotation progressive, et regard vers celui qui parle. NpcIdleController applique les poses.
+-- rotation progressive, regard vers le joueur proche et vers celui qui parle, gestes de métier au repos.
 --
 -- Attributs : HomeYaw ; Listener (joueur qui parle) ; pour une ronde, Round, Speed, Stride,
 -- TimeShift, HaltAt, ResumeAt.
 
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -12,7 +13,11 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local NpcMarcheData = require(Shared.data.NpcMarcheData)
+local Gestures = require(Shared.logic.npc.Gestures)
 local Marche = require(Shared.logic.npc.Marche)
+local Reactions = require(Shared.logic.npc.Reactions)
+local CombatController = require(script.Parent.combat.CombatController)
+local NpcBubbles = require(script.Parent.NpcBubbles)
 local QualityController = require(script.Parent.QualitySafe)
 
 -- Au-delà de cet écart (studs), le PNJ est replacé d'un coup plutôt que rattrapé.
@@ -36,6 +41,18 @@ export type Walker = {
 	weight: number,
 	cycle: number,
 	listening: boolean,
+	-- Métier (attribut Trade posé par NpcService) : choisit le geste du repos.
+	trade: string,
+	-- Écart de la tête vers le joueur proche (degrés de pose), lissé.
+	gaze: number,
+	-- Jupe longue (attribut LongSkirt) : marche aux jambes réduites et foulée raccourcie (NpcMarcheData.longSkirt).
+	skirt: boolean,
+	-- Habitant qui réagit au joueur (attribut Reacts) : salut en cours, et pas de côté actuel (studs).
+	reacts: boolean,
+	greeting: Reactions.Greeting,
+	greetStrength: number,
+	stepX: number,
+	stepZ: number,
 	joints: { [string]: any },
 	variation: Marche.Variation,
 	animating: boolean,
@@ -78,6 +95,14 @@ function NpcMarcheController.new(model: Model): Walker
 		weight = 0,
 		cycle = 0,
 		listening = false,
+		trade = tostring(model:GetAttribute("Trade") or ""),
+		gaze = 0,
+		skirt = model:GetAttribute("LongSkirt") == true,
+		reacts = model:GetAttribute("Reacts") == true,
+		greeting = Reactions.newGreeting(),
+		greetStrength = 0,
+		stepX = 0,
+		stepZ = 0,
 		joints = NpcMarcheController.jointsOf(model),
 		variation = Marche.variation(model.Name, NpcMarcheData),
 		animating = false,
@@ -98,6 +123,17 @@ local function refreshRoute(walker: Walker)
 	end
 end
 
+-- Dernier coup de combat du joueur (os.clock) : les habitants proches tournent alors la tête vers lui.
+local lastFightAt = -math.huge
+-- Actions de CombatController qui signalent un combat en cours (les mêmes que MusicController ; les refus n'en sont pas).
+local FIGHT_EVENTS: { [string]: boolean } = {
+	cooldown = true,
+	combo = true,
+	skill = true,
+	ultimate = true,
+	parry = true,
+}
+
 local function listenerPosition(model: Model): Vector3?
 	local userId = number(model, "Listener")
 	local player = userId and Players:GetPlayerByUserId(userId)
@@ -106,7 +142,9 @@ local function listenerPosition(model: Model): Vector3?
 end
 
 -- Avance le PNJ de `delta` secondes et place son modèle.
-function NpcMarcheController.update(walker: Walker, delta: number)
+-- `watching` : le PNJ est dans la zone d'animation, donc il suit du regard le joueur proche ; au-delà, seul le
+-- déplacement est calculé.
+function NpcMarcheController.update(walker: Walker, delta: number, watching: boolean?)
 	refreshRoute(walker)
 	local model = walker.model
 	local x, z, heading = walker.x, walker.z, walker.homeYaw
@@ -121,7 +159,8 @@ function NpcMarcheController.update(walker: Walker, delta: number)
 		x, z, heading = at.x, at.z, at.yaw
 		walking = at.walking and haltAt == nil and (resumeAt == nil or now >= resumeAt)
 		local stride = number(model, "Stride") or 1
-		walker.cycle = at.distance / stride
+		walker.cycle = at.distance
+			/ (stride * (if walker.skirt then NpcMarcheData.longSkirt.stride else 1))
 		local clock = `{shift}|{haltAt}`
 		if clock ~= walker.clock then
 			local gapX, gapZ = walker.x - x, walker.z - z
@@ -146,6 +185,36 @@ function NpcMarcheController.update(walker: Walker, delta: number)
 	end
 	local step = math.rad(NpcMarcheData.maxTurnRate) * delta
 	walker.yaw = Marche.turnToward(walker.yaw, heading, step)
+	-- Regard : la tête suit le joueur proche (celui qui parle est déjà face au PNJ), de plus loin pendant un combat.
+	local gazeGoal = 0
+	local character = if watching == true
+			and listener == nil
+			and not GuiService.ReducedMotionEnabled
+		then Players.LocalPlayer.Character
+		else nil
+	local stepGoalX, stepGoalZ = 0, 0
+	local greet = 0
+	if character then
+		local at = character:GetPivot().Position
+		local dx, dz = at.X - x, at.Z - z
+		local reactions = NpcMarcheData.reactions
+		local distance = math.sqrt(dx * dx + dz * dz)
+		local range = nil
+		if walker.reacts then
+			stepGoalX, stepGoalZ = Reactions.sidestep(dx, dz, reactions)
+			greet = Reactions.greet(walker.greeting, distance, os.clock(), reactions)
+			if Reactions.watchesFight(lastFightAt, os.clock(), distance, reactions) then
+				range = reactions.combatRange
+			end
+		end
+		gazeGoal = Gestures.gazeTarget(dx, dz, walker.yaw, range) or 0
+	end
+	walker.greetStrength = greet
+	-- Le pas de côté se résorbe aussi quand le joueur s'éloigne ou que le PNJ sort de la zone d'animation.
+	local stepSpeed = NpcMarcheData.reactions.sidestepSpeed * delta
+	walker.stepX = Reactions.approach(walker.stepX, stepGoalX, stepSpeed)
+	walker.stepZ = Reactions.approach(walker.stepZ, stepGoalZ, stepSpeed)
+	walker.gaze += (gazeGoal - walker.gaze) * math.min(1, delta * Gestures.gaze.smooth)
 	walker.x, walker.z = x, z
 
 	local goal = if walking then 1 else 0
@@ -154,7 +223,8 @@ function NpcMarcheController.update(walker: Walker, delta: number)
 
 	-- Comparé au modèle réel : le serveur le replace aussi de temps en temps.
 	local pivot = model:GetPivot()
-	local target = CFrame.new(x, walker.height, z) * CFrame.Angles(0, walker.yaw, 0)
+	local target = CFrame.new(x + walker.stepX, walker.height, z + walker.stepZ)
+		* CFrame.Angles(0, walker.yaw, 0)
 	if
 		(pivot.Position - target.Position).Magnitude > 0.005
 		or pivot.LookVector:Dot(target.LookVector) < 0.99999
@@ -210,11 +280,22 @@ end
 -- Pose de l'instant : repos, marche, ou fondu entre les deux.
 function NpcMarcheController.pose(walker: Walker, now: number): Marche.Pose
 	local rest = Marche.restPose(NpcMarcheData, now, walker.variation, walker.listening)
+	if not walker.listening and not GuiService.ReducedMotionEnabled then
+		local share = Gestures.gaze.bodyShare
+		rest.headYaw += walker.gaze * (1 - share)
+		rest.torsoYaw += walker.gaze * share
+		-- Geste du métier, d'autant plus faible que le PNJ marche.
+		Gestures.apply(walker.trade, now + walker.variation.offset, rest, 1 - walker.weight)
+		Reactions.applyGreeting(rest, walker.greetStrength * (1 - walker.weight), now)
+	end
 	if walker.weight <= 0 then
 		return rest
 	end
 	local walk =
 		Marche.walkPose(NpcMarcheData, walker.cycle + walker.variation.phase, walker.variation)
+	if walker.skirt then
+		Marche.limitLegs(walk, NpcMarcheData.longSkirt.swing)
+	end
 	return Marche.blend(rest, walk, walker.weight)
 end
 
@@ -243,12 +324,28 @@ local function refresh()
 	end
 	table.clear(animated)
 	if folder == nil or camera == nil then
+		NpcBubbles.stop()
 		return
 	end
 	local near: { Model } = {}
+	-- Membres des scènes à deux, pour les bulles de conversation (attributs SceneKey et SceneSlot posés par NpcService).
+	local scenePairs: { [string]: NpcBubbles.Pair } = {}
 	for _, model in folder:GetChildren() do
 		if not model:IsA("Model") then
 			continue
+		end
+		local sceneKey = model:GetAttribute("SceneKey")
+		if typeof(sceneKey) == "string" then
+			local pair = scenePairs[sceneKey]
+			if pair == nil then
+				pair = { first = nil, second = nil }
+				scenePairs[sceneKey] = pair
+			end
+			if model:GetAttribute("SceneSlot") == 1 then
+				pair.first = model
+			elseif model:GetAttribute("SceneSlot") == 2 then
+				pair.second = model
+			end
 		end
 		local distance = (model:GetPivot().Position - camera.CFrame.Position).Magnitude
 		distances[model] = distance
@@ -268,6 +365,12 @@ local function refresh()
 	for i = 1, math.min(settings.maxAnimated, QualityController.maxNpcAnimated(), #near) do
 		animated[near[i]] = true
 	end
+	local character = Players.LocalPlayer.Character
+	NpcBubbles.update(
+		scenePairs,
+		if character then character:GetPivot().Position else nil,
+		os.clock()
+	)
 end
 
 -- Lance la boucle : mouvement des PNJ proches (toutes les rondes dans moveRange), animation des
@@ -276,6 +379,11 @@ function NpcMarcheController.start()
 	local settings = NpcMarcheData.client
 	local sinceRefresh = settings.refresh
 	local sinceFar = 0
+	CombatController.onChange(function(name: string)
+		if FIGHT_EVENTS[name] then
+			lastFightAt = os.clock()
+		end
+	end)
 	RunService.PreRender:Connect(function(delta: number)
 		sinceRefresh += delta
 		sinceFar += delta
@@ -291,7 +399,7 @@ function NpcMarcheController.start()
 				continue
 			end
 			if animated[model] then
-				NpcMarcheController.update(walker, delta)
+				NpcMarcheController.update(walker, delta, true)
 				NpcMarcheController.apply(walker.joints, NpcMarcheController.pose(walker, now))
 				walker.animating = true
 			else

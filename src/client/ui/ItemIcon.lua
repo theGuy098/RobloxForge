@@ -10,6 +10,7 @@ local ArmorData = require(Shared.data.ArmorData)
 local ArmorBuilder = require(Shared.logic.ArmorBuilder)
 local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
+local MaterialIcons = require(Shared.data.MaterialIcons)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RarityFrame = require(script.Parent.RarityFrame)
@@ -84,6 +85,35 @@ end
 local categoryByWeapon: { [string]: string } = {}
 for _, weapon in WeaponCatalog.weapons do
 	categoryByWeapon[weapon.id] = weapon.category
+end
+
+-- Rareté affichée d'un matériau : la plus haute entre sa rareté propre et celle de l'exemplaire.
+function ItemIcon.materialRarity(key: string): string
+	local base, variant = ItemStats.parseMaterialKey(key)
+	local material = MaterialData.byId[base]
+	local own = if material then material.rarity or "commun" else "commun"
+	local order = ItemStats.rarityOrder
+	return if (table.find(order, own) or 1) > (table.find(order, variant) or 1)
+		then own
+		else variant
+end
+
+-- Image du matériau découpée dans une planche (data/MaterialIcons) ; false si elle n'existe pas.
+local function materialImage(parent: Instance, id: string): boolean
+	local entry = MaterialIcons.index[id]
+	local sheet = if entry then MaterialIcons.planches[entry.planche or entry[1]] else nil
+	if sheet == nil then
+		return false
+	end
+	local image = Instance.new("ImageLabel")
+	image.Name = "Image"
+	image.BackgroundTransparency = 1
+	image.Size = UDim2.fromScale(1, 1)
+	image.Image = sheet
+	image.ImageRectSize = Vector2.new(MaterialIcons.taille, MaterialIcons.taille)
+	image.ImageRectOffset = Vector2.new(entry.x or entry[2], entry.y or entry[3])
+	image.Parent = parent
+	return true
 end
 
 -- Nom lisible d'un matériau, avec sa rareté si elle n'est pas commune.
@@ -215,10 +245,12 @@ function ItemIcon.create(parent: Instance, spec: Spec, size: number): Frame
 			end
 		end
 	elseif spec.kind == "material" then
-		local base, materialRarity = ItemStats.parseMaterialKey(spec.id)
-		rarity = materialRarity
-		local style: { any } = FAMILY_STYLE[familyById[base] or ""] or DEFAULT_STYLE
-		glyphTile(content, style[1] :: string, style[2] :: Color3)
+		local base = ItemStats.parseMaterialKey(spec.id)
+		rarity = ItemIcon.materialRarity(spec.id)
+		if not materialImage(content, base) then
+			local style: { any } = FAMILY_STYLE[familyById[base] or ""] or DEFAULT_STYLE
+			glyphTile(content, style[1] :: string, style[2] :: Color3)
+		end
 	else
 		glyphTile(content, "Po", Color3.fromRGB(150, 210, 170))
 	end

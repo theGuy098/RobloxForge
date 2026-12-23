@@ -5,8 +5,10 @@
 -- collision ni requête : elles ne gênent ni le combat ni le déplacement. Tout rendu est protégé par pcall,
 -- un échec d'affichage ne doit jamais interrompre le jeu. Désactivé par défaut (ServerConfig.features).
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
+local VfxRules = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxRules)
 local RemoteClient = require(script.Parent.RemoteClient)
 local QualitySafe = require(script.Parent.QualitySafe)
 
@@ -30,6 +32,15 @@ local RAY_START_HEIGHT = 600
 local RAY_LENGTH = 1200
 local FALLBACK_COLOR = Color3.fromRGB(230, 159, 0)
 local FADE_MARGIN = 0.25
+-- Contour sombre sous chaque pièce : il garde la zone lisible sur sable ou neige (où le jaune se perd)
+-- et sur herbe (où le rouge ressemble au vert pour un daltonien). Dépassement en studs, de chaque côté.
+local RIM = 0.45
+local RIM_TRANSPARENCY = 0.3
+-- Sous cette densité (appareil modeste), pas de contour : on garde le budget de pièces.
+local RIM_MIN_DENSITY = 0.5
+-- Sur un sol clair, le remplissage est un peu plus opaque.
+local BRIGHT_GROUND_OPACITY_GAIN = 0.12
+local DEFAULT_GROUND: { number } = { 92, 116, 62 } -- herbe de la direction artistique
 
 -- Motif par niveau de danger : le motif porte l'information, la couleur ne suffit jamais.
 -- solid : plein (Neon) ; striped : rayé, plus transparent ; dotted : pointillé, matériau scintillant.
@@ -54,8 +65,9 @@ local function folderFor(): Folder?
 	return folder
 end
 
--- Hauteur du sol sous un point (x, z). Renvoie nil si le rayon ne touche rien : on dessine alors à y = 0.
-local function groundAt(x: number, z: number, ignore: Instance): number?
+-- Hauteur et couleur du sol sous un point (x, z). Renvoie nil si le rayon ne touche rien : on dessine
+-- alors à y = 0, avec la couleur d'herbe de la direction artistique.
+local function groundAt(x: number, z: number, ignore: Instance): (number?, { number }?)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { ignore }
@@ -65,9 +77,18 @@ local function groundAt(x: number, z: number, ignore: Instance): number?
 		params
 	)
 	if hit == nil then
-		return nil
+		return nil, nil
 	end
-	return hit.Position.Y
+	local color: Color3? = nil
+	if hit.Instance:IsA("Terrain") then
+		local ok, found = pcall(function()
+			return Workspace.Terrain:GetMaterialColor(hit.Material)
+		end)
+		color = if ok then found else nil
+	elseif hit.Instance:IsA("BasePart") then
+		color = hit.Instance.Color
+	end
+	return hit.Position.Y, if color then { color.R * 255, color.G * 255, color.B * 255 } else nil
 end
 
 -- Part neutre au motif du niveau de danger. Renvoie nil si la création échoue (appareil ou API).
@@ -77,7 +98,8 @@ local function makePart(
 	pattern: string,
 	shape: Enum.PartType,
 	size: Vector3,
-	cframe: CFrame
+	cframe: CFrame,
+	transparency: number
 ): Part?
 	local ok, part = pcall(function()
 		local created = Instance.new("Part")
@@ -89,7 +111,7 @@ local function makePart(
 		created.Shape = shape
 		created.Material = MATERIAL[pattern] or Enum.Material.Neon
 		created.Color = color
-		created.Transparency = TRANSPARENCY[pattern] or TRANSPARENCY.solid
+		created.Transparency = transparency
 		created.Size = size
 		created.CFrame = cframe
 		created.Parent = parent
@@ -123,10 +145,25 @@ local function colorOf(zone: any): Color3
 end
 
 -- Dessine une zone (cercle, anneau, cône ou ligne) en parts minces posées au sol.
-local function drawZone(parent: Instance, zone: any, density: number, groundY: number)
+local function drawZone(
+	parent: Instance,
+	zone: any,
+	density: number,
+	groundY: number,
+	groundColor: { number }
+)
 	local shape = zone.shape
-	local color = colorOf(zone)
+	local danger = colorOf(zone)
+	local tone =
+		VfxRules.telegraphTone({ danger.R * 255, danger.G * 255, danger.B * 255 }, groundColor)
+	local color = Color3.fromRGB(tone.fill[1], tone.fill[2], tone.fill[3])
+	local rimColor = Color3.fromRGB(tone.rim[1], tone.rim[2], tone.rim[3])
 	local pattern = zone.pattern or "solid"
+	local opacity = TRANSPARENCY[pattern] or TRANSPARENCY.solid
+	if tone.fillTransparency < 0.6 then
+		opacity = math.max(0.1, opacity - BRIGHT_GROUND_OPACITY_GAIN)
+	end
+	local withRim = density >= RIM_MIN_DENSITY
 	local y = groundY + LIFT
 	local budget = MAX_PARTS
 	local function put(shapeKind: Enum.PartType, size: Vector3, cframe: CFrame)
@@ -134,7 +171,23 @@ local function drawZone(parent: Instance, zone: any, density: number, groundY: n
 			return
 		end
 		budget -= 1
-		makePart(parent, color, pattern, shapeKind, size, cframe)
+		if withRim then
+			-- Cylindre : l'épaisseur est l'axe X, le diamètre les axes Y et Z.
+			local grown = if shapeKind == Enum.PartType.Cylinder
+				then Vector3.new(size.X, size.Y + 2 * RIM, size.Z + 2 * RIM)
+				else Vector3.new(size.X + 2 * RIM, size.Y, size.Z + 2 * RIM)
+			-- Le contour est toujours plein (Neon) : le motif du danger reste porté par le remplissage.
+			makePart(
+				parent,
+				rimColor,
+				"solid",
+				shapeKind,
+				grown,
+				cframe - Vector3.new(0, 0.04, 0),
+				RIM_TRANSPARENCY
+			)
+		end
+		makePart(parent, color, pattern, shapeKind, size, cframe, opacity)
 	end
 
 	if shape.kind == "circle" then
@@ -219,8 +272,8 @@ local function showZone(bossId: string, zone: any, density: number)
 	folder.Parent = container
 	table.insert(active, folder)
 
-	local groundY = groundAt(zone.shape.x, zone.shape.z, container) or 0
-	drawZone(folder, zone, density, groundY)
+	local groundY, groundColor = groundAt(zone.shape.x, zone.shape.z, container)
+	drawZone(folder, zone, density, groundY or 0, groundColor or DEFAULT_GROUND)
 
 	local remaining = zone.startedAt + zone.windup + FADE_MARGIN - Workspace:GetServerTimeNow()
 	task.delay(math.max(0, remaining), function()

@@ -31,6 +31,8 @@ local FALLBACK_VIEWPORT_H = 1080
 local QualityController = {}
 
 local started = false
+-- Tant que c'est vrai, la boucle d'échantillonnage tourne ; stop() la termine.
+local running = false
 local applied = false
 local mobile = false
 -- Avant start(), le préréglage « bas » sert de valeur prudente.
@@ -112,7 +114,7 @@ end
 
 -- Boucle d'échantillonnage : une mesure par seconde, puis décision si le choix est automatique.
 local function sampleLoop()
-	while true do
+	while running do
 		task.wait(SAMPLE_PERIOD)
 		local fps = PerfMonitor.fps()
 		if fps ~= nil then
@@ -137,6 +139,7 @@ function QualityController.start()
 		return
 	end
 	started = true
+	running = true
 	mobile = isMobileDevice()
 	state = QualityProfile.newState(mobile)
 	PerfMonitor.start()
@@ -161,6 +164,12 @@ function QualityController.setUserChoice(choice: string)
 	else
 		setPreset(choice)
 	end
+end
+
+-- Arrête la mesure des FPS et l'adaptation automatique (définitif). Le préréglage courant reste appliqué.
+function QualityController.stop()
+	running = false
+	PerfMonitor.stop()
 end
 
 function QualityController.current(): string

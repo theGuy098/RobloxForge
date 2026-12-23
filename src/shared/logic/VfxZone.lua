@@ -15,9 +15,43 @@ export type Zone = {
 
 export type Point = { x: number, z: number }
 
+-- Nombre de pièces d'un télégraphe et réglages qui le bornent (voir VfxZone.plan).
+export type Plan = {
+	-- Écart visé entre deux points du contour (studs).
+	spacing: number,
+	-- Tranches du remplissage d'un cône (0 pour les autres formes).
+	slices: number,
+	-- Contour sombre sous le trait clair ; coupé quand le plafond ne le permet pas.
+	rim: boolean,
+	edgeParts: number,
+	rimParts: number,
+	surfaceParts: number,
+	total: number,
+}
+
 local SELF_RADIUS = 3
 local SINGLE_RADIUS = 2.5
 local GOLDEN = 0.6180339887
+
+-- Densité sous laquelle l'appareil est modeste (QualityController.particleScale) : moins de pièces.
+local LOW_DENSITY = 0.7
+-- Écart entre deux points du contour (studs) : normal, appareil modeste, et limite quand on l'élargit.
+local SPACING = 3
+local SPACING_LOW = 4.5
+local SPACING_MAX = 8
+local SPACING_STEP = 0.5
+-- Pièces maximales par télégraphe (contour + contour sombre + fond + remplissage). Une salve de trois
+-- télégraphes tient ainsi dans le budget de pièces d'un appareil modeste (maxParts 140).
+local PARTS_CAP = 90
+local PARTS_CAP_LOW = 40
+-- Tranches du remplissage d'un cône : un pas de 15 degrés (30 sur appareil modeste), au moins 4 (3).
+local CONE_SLICE_DEGREES = 15
+local CONE_SLICE_DEGREES_LOW = 30
+local CONE_SLICES_MIN = 4
+local CONE_SLICES_MIN_LOW = 3
+-- Chaque tranche de cône fait deux triangles (gauche, droite), pour deux surfaces (fond, remplissage).
+local CONE_PARTS_PER_SLICE = 4
+local FLAT_SURFACE_PARTS = 2
 
 local VfxZone = {}
 
@@ -109,6 +143,40 @@ function VfxZone.outline(area: Zone, spacing: number): { Point }
 		end
 	end
 	return points
+end
+
+-- Pièces d'un télégraphe : contour clair, contour sombre (même nombre), fond et remplissage. Sur
+-- appareil modeste (density < 0.7), le contour est plus espacé et les cônes ont moins de tranches ;
+-- si le total dépasse encore le plafond, l'écart s'élargit puis le contour sombre est abandonné.
+-- `density` : QualityController.particleScale() (nil = qualité normale).
+function VfxZone.plan(area: Zone, density: number?): Plan
+	local low = (density or 1) < LOW_DENSITY
+	local cap = if low then PARTS_CAP_LOW else PARTS_CAP
+	local spacing = if low then SPACING_LOW else SPACING
+	local slices = 0
+	local surfaceParts = FLAT_SURFACE_PARTS
+	if area.kind == "cone" then
+		slices = if low
+			then math.max(CONE_SLICES_MIN_LOW, math.ceil(area.angle / CONE_SLICE_DEGREES_LOW))
+			else math.max(CONE_SLICES_MIN, math.ceil(area.angle / CONE_SLICE_DEGREES))
+		surfaceParts = slices * CONE_PARTS_PER_SLICE
+	end
+	local edgeParts = #VfxZone.outline(area, spacing)
+	while 2 * edgeParts + surfaceParts > cap and spacing < SPACING_MAX do
+		spacing = math.min(SPACING_MAX, spacing + SPACING_STEP)
+		edgeParts = #VfxZone.outline(area, spacing)
+	end
+	local rim = 2 * edgeParts + surfaceParts <= cap
+	local rimParts = if rim then edgeParts else 0
+	return {
+		spacing = spacing,
+		slices = slices,
+		rim = rim,
+		edgeParts = edgeParts,
+		rimParts = rimParts,
+		surfaceParts = surfaceParts,
+		total = edgeParts + rimParts + surfaceParts,
+	}
 end
 
 -- `count` points répartis régulièrement dans la zone (toujours les mêmes).

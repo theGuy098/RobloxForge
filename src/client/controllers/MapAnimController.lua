@@ -1,6 +1,7 @@
 --!strict
--- La carte vit : moulin, fontaine, cheminées, lanternes, bannières, ponts, feuilles, oiseaux,
--- lucioles et papillons. Purement local, une seule boucle, seulement près de la caméra.
+-- La carte vit : moulin, lanternes, bannières, ponts, feuilles, oiseaux, lucioles et papillons.
+-- Purement local, une seule boucle, seulement près de la caméra. Les particules (fumée des cheminées,
+-- jet de la fontaine) sont dans AmbientParticlesController, qui les compte dans le plafond de VfxPool.
 
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
@@ -12,10 +13,9 @@ local Workspace = game:GetService("Workspace")
 local BridgeAnimator = require(script.Parent.BridgeAnimator)
 local VegetationController = require(script.Parent.VegetationController)
 local ContinentData = require(ReplicatedStorage:WaitForChild("Shared").data.ContinentData)
+local WorldPlaces = require(ReplicatedStorage:WaitForChild("Shared").logic.WorldPlaces)
 
 local REFRESH = 0.5
-local SMOKE_TEXTURE = "rbxasset://textures/particles/smoke_main.dds"
-local SPARK_TEXTURE = "rbxasset://textures/particles/sparkles_main.dds"
 -- Pétales près du départ, feuilles tendres ailleurs.
 local PETAL_COLORS = {
 	Color3.fromRGB(255, 190, 210),
@@ -36,7 +36,6 @@ local WING_COLORS = {
 -- light / lightChecked : PointLight d'une lanterne, résolu une fois puis mis en cache.
 type Item = {
 	base: CFrame,
-	effect: Instance?,
 	phase: number,
 	light: PointLight?,
 	lightChecked: boolean,
@@ -57,12 +56,13 @@ end
 local windmill = kind("OrreWindmill", 700, 4, 2)
 local banner = kind("OrreBanner", 170, 20, 8)
 local lamp = kind("OrreLamp", 130, 18, 8)
-local chimney = kind("OrreChimney", 240, 14, 6)
-local fountain = kind("OrreFountain", 170, 2, 1)
 local water = kind("OrreWater", 120, 2, 1)
-local KINDS = { windmill, banner, lamp, chimney, fountain, water }
+local KINDS = { windmill, banner, lamp, water }
 
 local MapAnimController = {}
+
+local frameConnection: RBXScriptConnection? = nil
+local critterFolder: Folder? = nil
 
 local random = Random.new()
 local leaves: { Critter } = {}
@@ -71,6 +71,8 @@ local fireflies: { Critter } = {}
 local birds: { Critter } = {}
 local floorY = 0
 local night = false
+-- Mode de monde (WorldPlaces.isContinent), relu à chaque rafraîchissement.
+local continent = false
 local flockAt = 0
 local flockStart = Vector3.zero
 local flockVelocity = Vector3.zero
@@ -86,52 +88,9 @@ local function move(part: BasePart, frame: CFrame)
 	table.insert(movedFrames, frame)
 end
 
-local function emitter(parent: Instance, offset: Vector3, texture: string): ParticleEmitter
-	local attachment = Instance.new("Attachment")
-	attachment.Name = "OrreEffet"
-	attachment.Position = offset
-	attachment.Parent = parent
-	local particles = Instance.new("ParticleEmitter")
-	particles.Texture = texture
-	particles.Parent = attachment
-	return particles
-end
-
-local function effectFor(of: Kind, part: BasePart, light: boolean): Instance?
-	if of == chimney then
-		local smoke = emitter(part, Vector3.new(0, part.Size.Y / 2, 0), SMOKE_TEXTURE)
-		smoke.Rate = if light then 2 else 4
-		smoke.Lifetime = NumberRange.new(4, 6)
-		smoke.Speed = NumberRange.new(2, 4)
-		smoke.SpreadAngle = Vector2.new(10, 10)
-		smoke.Acceleration = Vector3.new(1.2, 0.6, 0.4)
-		smoke.Color = ColorSequence.new(Color3.fromRGB(190, 188, 184))
-		smoke.Size = NumberSequence.new(1.4, 6)
-		smoke.Transparency = NumberSequence.new(0.55, 1)
-		smoke.RotSpeed = NumberRange.new(-20, 20)
-		return smoke.Parent
-	elseif of == fountain then
-		local jet = emitter(part, Vector3.new(0, part.Size.Y / 2, 0), SPARK_TEXTURE)
-		jet.Rate = if light then 25 else 60
-		jet.Lifetime = NumberRange.new(1.1, 1.4)
-		jet.Speed = NumberRange.new(14, 18)
-		jet.SpreadAngle = Vector2.new(28, 28)
-		jet.Acceleration = Vector3.new(0, -30, 0)
-		jet.Color = ColorSequence.new(Color3.fromRGB(190, 226, 255))
-		jet.Size = NumberSequence.new(0.7, 0.3)
-		jet.Transparency = NumberSequence.new(0.2, 0.7)
-		jet.LightEmission = 0.5
-		return jet.Parent
-	end
-	return nil
-end
-
 local function release(of: Kind, part: BasePart, item: Item)
 	if of == banner or of == windmill or of == water then
 		part.CFrame = item.base
-	end
-	if item.effect then
-		item.effect:Destroy()
 	end
 	of.active[part] = nil
 end
@@ -157,7 +116,6 @@ local function pickNearest(of: Kind, eye: Vector3, light: boolean)
 		if of.active[part] == nil then
 			of.active[part] = {
 				base = part.CFrame,
-				effect = effectFor(of, part, light),
 				phase = random:NextNumber(0, 100),
 				light = nil,
 				lightChecked = false,
@@ -191,6 +149,7 @@ local function createCritters(light: boolean)
 	local folder = Instance.new("Folder")
 	folder.Name = "VieAmbiante"
 	folder.Parent = Workspace
+	critterFolder = folder
 	local function add(list: { Critter }, parts: { BasePart })
 		table.insert(list, {
 			parts = parts,
@@ -262,9 +221,13 @@ local function far(critter: Critter, center: Vector3): boolean
 end
 
 local function stepCritters(center: Vector3, now: number, dt: number)
-	local start = ContinentData.start
-	local half = ContinentData.startHalfSize
-	local home = math.abs(center.X - start.x) < half and math.abs(center.Z - start.z) < half
+	-- Monde local : toute la place est « le départ ». Continent : seulement le carré de départ.
+	local home = true
+	if continent then
+		local start = ContinentData.start
+		local half = ContinentData.startHalfSize
+		home = math.abs(center.X - start.x) < half and math.abs(center.Z - start.z) < half
+	end
 	for i, leaf in leaves do
 		-- En haute montagne, rien ne tombe ; loin du départ, deux fois moins.
 		if center.Y > 300 or (not home and i % 2 == 0) then
@@ -370,7 +333,7 @@ function MapAnimController.start()
 	VegetationController.start()
 	local elapsed = REFRESH
 	flockAt = os.clock() - 20
-	RunService.PreRender:Connect(function(delta: number)
+	frameConnection = RunService.PreRender:Connect(function(delta: number)
 		local camera = Workspace.CurrentCamera
 		if camera == nil then
 			return
@@ -382,6 +345,7 @@ function MapAnimController.start()
 			elapsed = 0
 			local hour = Lighting.ClockTime
 			night = hour < 6 or hour > 18.5
+			continent = WorldPlaces.isContinent(Workspace:FindFirstChild("World"))
 			local eye = camera.CFrame.Position
 			for _, of in KINDS do
 				pickNearest(of, eye, light)
@@ -399,6 +363,26 @@ function MapAnimController.start()
 		Workspace:BulkMoveTo(movedParts, movedFrames, Enum.BulkMoveMode.FireCFrameChanged)
 		BridgeAnimator.step()
 	end)
+end
+
+-- Arrêt : plus de boucle, pièces rendues à leur place, pièces de vie ambiante détruites.
+function MapAnimController.stop()
+	if frameConnection ~= nil then
+		frameConnection:Disconnect()
+		frameConnection = nil
+	end
+	for _, of in KINDS do
+		for part, item in of.active do
+			release(of, part, item)
+		end
+	end
+	for _, list in { leaves, butterflies, fireflies, birds } do
+		table.clear(list)
+	end
+	if critterFolder ~= nil then
+		critterFolder:Destroy()
+		critterFolder = nil
+	end
 end
 
 return MapAnimController

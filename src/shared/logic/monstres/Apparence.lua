@@ -12,7 +12,7 @@ type Fiche = {
 	accent: string,
 	roles: { [string]: { rgb: Rgb, materiau: string } },
 }
-type Membre = { id: string, rgb: Rgb }
+type Membre = { id: string, rgb: Rgb, silhouette: string? }
 type Mesures = { lum: number, sombre: number, brillant: number, materiaux: number, total: number }
 
 -- Matériaux brillants : 20 % de surface au plus (§3.3).
@@ -235,11 +235,17 @@ end
 
 -- Écarts entre espèces d'une même région, sur leur couleur dominante : deux espèces doivent
 -- différer d'au moins 30 degrés de teinte ou de 25 % de luminance relative.
+-- Raison de la restriction par silhouette : une zone compte environ 33 espèces pour 8 silhouettes. Le joueur
+-- distingue d'abord les formes (un golem n'est pas pris pour un oiseau de même couleur) ; la couleur doit
+-- départager les espèces de MÊME silhouette. Sans silhouette renseignée, toutes les paires sont comparées.
 function Apparence.verifierRegion(region: string, membres: { Membre }): { string }
 	local erreurs: { string } = {}
 	for i, a in membres do
 		for j = i + 1, #membres do
 			local b = membres[j]
+			if a.silhouette ~= b.silhouette then
+				continue
+			end
 			local ecartTeinte, ecartLum = Apparence.ecarts(a.rgb, b.rgb)
 			if ecartTeinte < CONTRASTE_TEINTE and ecartLum < ECART_LUM then
 				table.insert(

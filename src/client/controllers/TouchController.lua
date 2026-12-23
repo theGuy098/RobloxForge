@@ -4,6 +4,11 @@
 -- N'agit que sur un appareil tactile sans clavier (TouchLayout.isTouchPrimary).
 -- Les actions passent par les fonctions publiques de CombatController. Une action absente ne
 -- provoque jamais d'erreur : elle journalise un avertissement.
+--
+-- ÉCARTÉ, NON BRANCHÉ : décision du pilote (22 décembre). Rien ne le charge (init.client.lua ne le requiert pas) et on
+-- ne le branche pas. Les boutons tactiles de combat vivent dans CombatHud, qui lit leurs emplacements dans HudLayout
+-- (source unique, vérifiée sans chevauchement par tests/HudLayout.spec.lua). Ce fichier fait double emploi avec eux :
+-- le brancher recréerait une seconde série de boutons au même endroit. Il reste pour mémoire ; ne pas l'étendre.
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")

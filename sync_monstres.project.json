@@ -1,0 +1,37 @@
+{
+  "name": "RobloxForgeMonstres",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "$ignoreUnknownInstances": true,
+      "Shared": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "data": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true,
+          "monstres": {
+            "$path": "src/shared/data/monstres",
+            "$ignoreUnknownInstances": true
+          }
+        },
+        "logic": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true,
+          "monstres": {
+            "$path": "src/shared/logic/monstres",
+            "$ignoreUnknownInstances": true
+          }
+        }
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "$ignoreUnknownInstances": true,
+      "WorldGen": {
+        "$path": "tools/monde_gen"
+      }
+    }
+  }
+}

@@ -7,6 +7,8 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Finisher = require(Shared.logic.Finisher)
+local VfxPool = require(script.Parent.VfxPool)
+local VfxTexture = require(Shared.logic.VfxTexture)
 
 local phase = Finisher.phase
 
@@ -86,20 +88,46 @@ local function between(part: BasePart, a: Vector3, b: Vector3, thickness: number
 	part.CFrame = CFrame.lookAt((a + b) / 2, b)
 end
 
+-- Gerbe d'étincelles. Courbes : la particule naît petite, gonfle vite, puis s'effile ; elle part
+-- éclaircie vers le blanc, passe par la couleur, finit refroidie ; elle s'efface sur la fin de vie.
+local BURST_LIFE = 0.8 -- s, durée de vie maximale d'une particule
+local BURST_SPARK_SCALE = 0.7 -- diamètre de base, en unités de la cible
+
 local function burst(ctx: Context, position: Vector3, color: Color3, count: number, speed: number)
+	local wanted = math.max(1, math.floor(count * ctx.particles + 0.5))
+	-- Plafond de particules par qualité : les finitions sont des coups du joueur local.
+	local granted = VfxPool.reserveParticles(wanted, BURST_LIFE, true)
+	if granted < 1 then
+		return
+	end
 	local holder = make(ctx, Vector3.one * 0.2, CFrame.new(position), color, nil, 1)
 	local emitter = Instance.new("ParticleEmitter")
-	emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-	emitter.Color = ColorSequence.new(color)
+	emitter.Texture =
+		VfxTexture.forSlot("player", "spark", "rbxasset://textures/particles/sparkles_main.dds")
+	emitter.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, color:Lerp(Color3.new(1, 1, 1), 0.5)),
+		ColorSequenceKeypoint.new(0.35, color),
+		ColorSequenceKeypoint.new(1, color:Lerp(Color3.new(0, 0, 0), 0.3)),
+	})
 	emitter.LightEmission = 0.8
-	emitter.Size = NumberSequence.new(0.7 * ctx.unit, 0)
-	emitter.Lifetime = NumberRange.new(0.35, 0.8)
+	local unit = BURST_SPARK_SCALE * ctx.unit
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, unit * 0.3),
+		NumberSequenceKeypoint.new(0.2, unit),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.1),
+		NumberSequenceKeypoint.new(0.6, 0.25),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Lifetime = NumberRange.new(0.35, BURST_LIFE)
 	emitter.Speed = NumberRange.new(speed * 0.5, speed)
 	emitter.SpreadAngle = Vector2.new(180, 180)
 	emitter.Drag = 3
 	emitter.Rate = 0
 	emitter.Parent = holder
-	emitter:Emit(math.max(1, math.floor(count * ctx.particles + 0.5)))
+	emitter:Emit(granted)
 end
 
 -- Éclair : une boule de lumière qui gonfle et s'efface.

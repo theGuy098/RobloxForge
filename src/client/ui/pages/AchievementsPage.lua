@@ -175,7 +175,7 @@ function AchievementsPage.build(content: ScrollingFrame)
 	if not ok then
 		warn("[RobloxForge] AchievementsPage : affichage impossible : " .. tostring(err))
 		Theme.clear(content)
-		note(content, 1, Strings.get("ui_succes_indisponible"), Theme.colors.muted)
+		PageManager.stateCard(content, "error", Strings.get("ui_succes_indisponible"), nil, 1)
 	end
 end
 

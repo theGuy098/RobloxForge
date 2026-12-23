@@ -122,6 +122,8 @@ function ChestService.place(
 	parent: Instance
 ): Model
 	local model = ChestBuilder.build(rarity)
+	-- ChestController lit PrimaryPart et le couvercle dès l'apparition : sous StreamingEnabled le coffre arrive d'un bloc.
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	model:PivotTo(CFrame.new(position - Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, yaw, 0))
 	model:SetAttribute("ChestId", id)
 	model:SetAttribute("Rarity", rarity)

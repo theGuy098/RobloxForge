@@ -86,7 +86,9 @@ local profileCache: { [string]: Profile } = {}
 
 function Profiles.get(weaponId: string?, categoryId: string?): Profile
 	local id = weaponId or ""
-	local cached = profileCache[id]
+	-- Sans arme connue, le profil dépend de la catégorie : elle fait partie de la clé.
+	local cacheKey = if byId[id] then id else id .. "|" .. (categoryId or "")
+	local cached = profileCache[cacheKey]
 	if cached then
 		return cached
 	end
@@ -141,7 +143,7 @@ function Profiles.get(weaponId: string?, categoryId: string?): Profile
 			Balance.scale.max
 		),
 	}
-	profileCache[id] = profile
+	profileCache[cacheKey] = profile
 	return profile
 end
 

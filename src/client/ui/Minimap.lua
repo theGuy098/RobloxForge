@@ -1,13 +1,18 @@
 --!strict
--- Minimap : carte circulaire en haut à droite montrant les alentours du joueur.
+-- Minimap : carte circulaire montrant les alentours du joueur (en haut à droite au bureau ; sur téléphone,
+-- à gauche, à côté du bouton de menu : emplacement lu dans HudLayout).
 -- Un clic ouvre la carte du monde : zoom (molette ou pincement), déplacement au glisser, et
--- téléportation par clic droit sur une ville ou un relais (administrateur seulement, vérifié aussi
--- par le serveur ; les autres joueurs ne voient ni menu ni indice).
+-- téléportation par clic gauche (ou toucher) sur une ville ou un relais, pour tous les joueurs ;
+-- le serveur revérifie le lieu et le personnage.
 --
 -- La carte est peinte par MapRender avec les mêmes fonctions de relief que le terrain du serveur :
 --   * une image du continent entier (1024 x 1024, tracée en tâche de fond, aperçu d'abord) ;
 --   * des images de détail plus fines autour du joueur (minimap) ou de la vue (carte agrandie).
 -- Si l'API d'image modifiable n'est pas disponible, un repli en cadres de couleur est utilisé.
+--
+-- Deux mondes (voir WorldMode) : avec l'attribut Continent sur Workspace.World, la carte du continent de
+-- 132 km ; sans lui, le monde local de 3072 studs, avec ses trois villes (WorldPlaces), dessiné d'après
+-- Workspace.Terrain (LocalTerrainSampler, relevé réparti sur plusieurs images et gardé en mémoire).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -19,12 +24,19 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ContinentData = require(Shared.data.ContinentData)
 local MapLayout = require(Shared.data.MapLayout)
 local NpcData = require(Shared.data.NpcData)
-local MapAdmin = require(Shared.logic.MapAdmin)
+local HudLayout = require(Shared.logic.HudLayout)
+local LocalMapGrid = require(Shared.logic.LocalMapGrid)
 local MapMath = require(Shared.logic.MapMath)
 local Relief = require(Shared.logic.Relief)
+local Strings = require(Shared.data.Strings)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
+local LocalTerrainSampler = require(script.Parent.LocalTerrainSampler)
 local MapRender = require(script.Parent.MapRender)
+local QuestMarker = require(script.Parent.QuestMarker)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
+local WorldMode = require(script.Parent.WorldMode)
 
 local Minimap = {}
 
@@ -33,8 +45,7 @@ local TEXT = {
 	title = "Carte du Valdrenne",
 	cartouche = "Valdrenne",
 	north = "N",
-	hintAll = "Molette : zoom · glisser : déplacer",
-	hintAdmin = "Molette : zoom · glisser : déplacer · clic droit sur un lieu : téléporter",
+	hintAll = "Molette : zoom · glisser : déplacer · clic sur un lieu : se téléporter",
 	confirm = "Se téléporter à %s ?",
 	yes = "Oui",
 	no = "Non",
@@ -45,11 +56,24 @@ local TEXT = {
 	drawing = "Tracé de la carte… %d %%",
 }
 
-local FULL_SPAN = 132000.0 -- étendue du monde couverte par la carte (2 x 66 km)
-local HALF_SPAN = FULL_SPAN / 2
-local MINI_SPAN = 4400.0 -- étendue du monde visible dans la minimap
+-- Déplacement maximal (pixels) d'un appui qui compte encore comme un clic.
+local CLICK_SLOP = 6
+-- Étendue du monde couverte par la carte : fixée au démarrage d'après le monde chargé (continent : 2 x 66 km ;
+-- monde local : 3072 studs). Les fonctions du fichier la lisent à l'appel.
+local fullSpan = 132000.0
+local halfSpan = fullSpan / 2
+local MINI_SPAN = 4400.0 -- étendue du monde visible dans la minimap (continent)
+local LOCAL_MINI_SPAN = 640.0 -- idem dans le monde local : trois villes de 130 à 150 studs de rayon
+local LOCAL_MAX_ZOOM = 4 -- le relevé du terrain (16 studs par case) ne gagne rien au-delà
+local LOCAL_IMAGE = 768 -- image du monde local : 4 studs par pixel (la grille du relevé en a 32 par case)
+-- Colonne de droite de la grande carte au tactile : titre, zoom, fermeture (px).
+local TOUCH_COLUMN = 176
 local MINI_REFRESH = 0.2
 local CLIP_PX = 210 -- côté de la fenêtre circulaire de la minimap
+local QUEST_RADIUS = CLIP_PX / 2 - 14 -- le repère de quête reste entier dans la fenêtre ronde
+-- Largeur du cadre de la minimap avant réduction (px) : la réduction tactile l'amène à HudLayout (115 px).
+local ZOOM_REFERENCE = 230
+local DIALOG_BUTTON_HEIGHT = 44 -- px : cible tactile minimale
 local MIN_ZOOM, MAX_ZOOM = 1, 8
 
 local WORLD_IMAGE = 1024 -- image du continent entier
@@ -76,7 +100,7 @@ end
 
 -- Monde -> coordonnées relatives (0..1) du conteneur de carte (nord = -Z en haut).
 local function toScale(x: number, z: number): (number, number)
-	return (HALF_SPAN + x) / FULL_SPAN, (HALF_SPAN + z) / FULL_SPAN
+	return (halfSpan + x) / fullSpan, (halfSpan + z) / fullSpan
 end
 
 local function textWidth(text: string, size: number, font: Enum.Font): number
@@ -233,7 +257,7 @@ local function newDetailLayer(
 						holder.ZIndex = zindex
 						holder.AnchorPoint = Vector2.new(0, 0)
 						holder.Position = UDim2.fromScale(toScale(cx - span / 2, cz - span / 2))
-						holder.Size = UDim2.fromScale(span / FULL_SPAN, span / FULL_SPAN)
+						holder.Size = UDim2.fromScale(span / fullSpan, span / fullSpan)
 						holder.Parent = parent
 						local frames = MapRender.buildFrames(holder, pixels, size, function()
 							return not destroyed
@@ -270,7 +294,7 @@ local function newDetailLayer(
 				label.ImageContent = content
 				label.AnchorPoint = Vector2.new(0, 0)
 				label.Position = UDim2.fromScale(toScale(cx - span / 2, cz - span / 2))
-				label.Size = UDim2.fromScale(span / FULL_SPAN, span / FULL_SPAN)
+				label.Size = UDim2.fromScale(span / fullSpan, span / fullSpan)
 				label.Visible = wanted
 				MapRender.destroy(image)
 				image = fresh
@@ -299,9 +323,45 @@ end
 
 function Minimap.start()
 	local player = Players.LocalPlayer
-	local isAdmin = MapAdmin.isAdmin(player.Name, player.UserId)
-	local relief = Relief.new(ContinentData, MapLayout)
 	local alive = true
+	-- Monde chargé : continent (attribut posé sur Workspace.World) ou monde local de la place.
+	local continentMode = WorldMode.isContinent()
+	local touch = TouchMode.isTouch()
+	fullSpan = WorldPlaces.span(continentMode)
+	halfSpan = fullSpan / 2
+	local cities = WorldPlaces.cities(continentMode)
+	local miniSpan = if continentMode then MINI_SPAN else LOCAL_MINI_SPAN
+	local worldSize = if continentMode then WORLD_IMAGE else LOCAL_IMAGE
+	local maxZoom = if continentMode then MAX_ZOOM else LOCAL_MAX_ZOOM
+	local relief = if continentMode then Relief.new(ContinentData, MapLayout) else nil
+	local sampler = if continentMode then nil else LocalTerrainSampler.get(fullSpan)
+	local cartoucheName = if continentMode
+		then TEXT.cartouche
+		else Strings.get("map_cartouche_local")
+	local mapTitle = if continentMode then TEXT.title else Strings.get("map_title_local")
+
+	-- Tracé d'une image : relief du continent, ou relevé du monde local (grille remplie par le sampler).
+	local function render(opts: MapRender.Options, sink: MapRender.Sink): MapRender.Handle
+		if continentMode then
+			return MapRender.run(relief, ContinentData, MapLayout, opts, sink)
+		end
+		local current = sampler :: LocalTerrainSampler.Sampler
+		local grid = current.grid
+		local localRelief = {
+			sample = function(x: number, z: number): (number, string)
+				return LocalMapGrid.sample(grid, x, z)
+			end,
+		}
+		-- Même forme que ContinentData pour MapRender : palette lue sur le terrain, mer sans limite, ni
+		-- fleuve ni route (le monde local n'en déclare pas).
+		local localWorld = {
+			style = { materials = current.palette(), water = current.water() },
+			radius = math.huge,
+			river = {},
+			roads = {},
+		}
+		return MapRender.run(localRelief, localWorld, { paths = {}, villages = {} }, opts, sink)
+	end
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "Minimap"
@@ -329,7 +389,7 @@ function Minimap.start()
 	end
 
 	-- Image du continent : EditableImage si possible, sinon cadres de couleur.
-	local worldImage: any? = MapRender.createSurface(WORLD_IMAGE)
+	local worldImage: any? = MapRender.createSurface(worldSize)
 	local worldContent: Content? = nil
 	if worldImage ~= nil then
 		worldContent = MapRender.content(worldImage)
@@ -376,7 +436,7 @@ function Minimap.start()
 		return container
 	end
 
-	-- Cadre circulaire en haut à droite.
+	-- Cadre circulaire : en haut à droite au bureau.
 	local holder = Instance.new("Frame")
 	holder.Name = "Mini"
 	holder.BackgroundTransparency = 1
@@ -384,6 +444,20 @@ function Minimap.start()
 	holder.Position = UDim2.new(1, -14, 0, 14)
 	holder.Size = UDim2.fromOffset(230, 268)
 	holder.Parent = gui
+	if touch then
+		-- Mobile : carte réduite de moitié, à gauche à côté du bouton de menu. Le coin haut droit ne lui
+		-- appartient plus (il cachait des boutons) : l'emplacement vient de HudLayout, qui vérifie qu'aucun
+		-- autre élément ne s'y trouve. Le menu latéral ouvert la recouvrirait : elle s'efface alors.
+		local shrink = Instance.new("UIScale")
+		shrink.Scale = HudLayout.get("minimap").w / ZOOM_REFERENCE
+		shrink.Parent = holder
+		TouchMode.place(holder, "minimap")
+		local function syncDrawer()
+			holder.Visible = player:GetAttribute(HudLayout.DRAWER_ATTRIBUTE) ~= true
+		end
+		player:GetAttributeChangedSignal(HudLayout.DRAWER_ATTRIBUTE):Connect(syncDrawer)
+		syncDrawer()
+	end
 
 	local ring = Theme.parchment(holder, UDim2.new(1, 0, 1, -38))
 	ring.Position = UDim2.fromOffset(0, 0)
@@ -402,14 +476,14 @@ function Minimap.start()
 	clipCorner.Parent = clip
 
 	-- Carte du monde en miniature : le conteneur entier suit le joueur.
-	local miniPxPerStud = CLIP_PX / MINI_SPAN
+	local miniPxPerStud = CLIP_PX / miniSpan
 	local miniWorld = newWorldContainer(clip)
-	miniWorld.Size = UDim2.fromOffset(FULL_SPAN * miniPxPerStud, FULL_SPAN * miniPxPerStud)
-	for _, city in ContinentData.cities do
+	miniWorld.Size = UDim2.fromOffset(fullSpan * miniPxPerStud, fullSpan * miniPxPerStud)
+	for _, city in cities do
 		newIcon(miniWorld, city, 0.8, 5)
 	end
 	local miniDetail: DetailLayer? = nil
-	do
+	if continentMode then
 		local layer = newDetailLayer(miniWorld, relief, MINI_DETAIL_IMAGE, 2, 0.004)
 		layer.setVisible(true)
 		miniDetail = layer
@@ -419,7 +493,8 @@ function Minimap.start()
 	north.BackgroundTransparency = 1
 	north.Text = TEXT.north
 	north.Font = Theme.fonts.title
-	north.TextSize = 16
+	-- Tactile : la pastille est réduite de moitié ; 24 px donnent 12 px à l'écran.
+	north.TextSize = if touch then 24 else 16
 	north.TextColor3 = CREAM
 	north.TextStrokeColor3 = SHADOW
 	north.TextStrokeTransparency = 0.2
@@ -433,15 +508,18 @@ function Minimap.start()
 	arrow.BackgroundTransparency = 1
 	arrow.Text = "▲"
 	arrow.Font = Theme.fonts.body
-	arrow.TextSize = 22
+	arrow.TextSize = if touch then 30 else 22
 	arrow.TextColor3 = GOLD
 	arrow.TextStrokeColor3 = SHADOW
 	arrow.TextStrokeTransparency = 0.15
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Position = UDim2.fromScale(0.5, 0.5)
-	arrow.Size = UDim2.fromOffset(26, 26)
+	arrow.Size = if touch then UDim2.fromOffset(36, 36) else UDim2.fromOffset(26, 26)
 	arrow.ZIndex = 5
 	arrow.Parent = ring
+
+	-- Repère de la quête liée, au-dessus de la carte et sous la flèche du joueur.
+	local questIcon = QuestMarker.icon(ring, if touch then 26 else 18, 4)
 
 	local zoneLabel = Instance.new("TextLabel")
 	zoneLabel.BackgroundTransparency = 1
@@ -456,6 +534,8 @@ function Minimap.start()
 	zoneLabel.Size = UDim2.fromOffset(230, 24)
 	zoneLabel.ZIndex = 5
 	zoneLabel.Parent = holder
+	-- Tactile : l'intitulé serait à 9 px à l'écran ; ZoneTitle affiche le lieu sous la pastille en 12 à 15 px.
+	zoneLabel.Visible = not touch
 
 	local openButton = Instance.new("TextButton")
 	openButton.Text = ""
@@ -514,15 +594,49 @@ function Minimap.start()
 	ratio.AspectRatio = 1
 	ratio.Parent = panel
 
-	local title = Theme.title(panel, TEXT.title)
-	title.AnchorPoint = Vector2.new(0.5, 0)
-	title.Position = UDim2.new(0.5, 0, 0, 10)
-	title.Size = UDim2.fromOffset(300, 30)
-	title.TextXAlignment = Enum.TextXAlignment.Center
+	-- Colonne de droite (tactile) : titre, état du tracé, aide, zoom et fermeture. Au bureau, ces éléments
+	-- restent aux angles de la fenêtre.
+	local side: Frame? = nil
+	if touch then
+		-- Téléphone : la fenêtre prend tout l'écran sous la barre Roblox, la carte est un grand carré à gauche.
+		panel.Size = UDim2.new(1, -16, 1, -8)
+		ratio:Destroy()
+		local column = Instance.new("Frame")
+		column.Name = "Side"
+		column.BackgroundTransparency = 1
+		column.AnchorPoint = Vector2.new(1, 0)
+		column.Position = UDim2.new(1, -8, 0, 8)
+		column.Size = UDim2.new(0, TOUCH_COLUMN, 1, -16)
+		column.ZIndex = 23
+		column.Parent = panel
+		Theme.listLayout(column, 6)
+		side = column
+	end
 
-	local closeButton = Theme.button(panel, "✕", Theme.colors.bad, UDim2.fromOffset(36, 36))
-	closeButton.AnchorPoint = Vector2.new(1, 0)
-	closeButton.Position = UDim2.new(1, -10, 0, 6)
+	local title = Theme.title(side or panel, mapTitle)
+	if side == nil then
+		title.AnchorPoint = Vector2.new(0.5, 0)
+		title.Position = UDim2.new(0.5, 0, 0, 10)
+		title.Size = UDim2.fromOffset(300, 30)
+		title.TextXAlignment = Enum.TextXAlignment.Center
+	else
+		title.LayoutOrder = 1
+		title.ZIndex = 23
+	end
+
+	-- « ✕ » n'existe pas dans la police du jeu (bouton vide mesuré en capture) : « X » au bureau, « Fermer » au doigt.
+	local closeButton = Theme.button(
+		side or panel,
+		if side then Strings.get("page_close") else "X",
+		Theme.colors.bad,
+		if side then UDim2.new(1, 0, 0, Theme.touchSize) else UDim2.fromOffset(36, 36)
+	)
+	if side == nil then
+		closeButton.AnchorPoint = Vector2.new(1, 0)
+		closeButton.Position = UDim2.new(1, -10, 0, 6)
+	else
+		closeButton.LayoutOrder = 9
+	end
 	closeButton.TextSize = 18
 	closeButton.ZIndex = 23
 
@@ -531,6 +645,11 @@ function Minimap.start()
 	mapLabel.BorderSizePixel = 0
 	mapLabel.Position = UDim2.fromOffset(16, 48)
 	mapLabel.Size = UDim2.new(1, -32, 1, -96)
+	if touch then
+		-- Le plus grand carré qui tient à gauche de la colonne.
+		mapLabel.Position = UDim2.fromOffset(8, 8)
+		mapLabel.Size = UDim2.new(1, -(TOUCH_COLUMN + 24), 1, -16)
+	end
 	mapLabel.ClipsDescendants = true
 	mapLabel.Active = true
 	mapLabel.ZIndex = 22
@@ -544,13 +663,15 @@ function Minimap.start()
 	-- ses enfants (en échelle relative) suivent automatiquement.
 	local expandedWorld = newWorldContainer(mapLabel)
 	local bigDetail: DetailLayer? = nil
-	do
+	if continentMode then
 		bigDetail = newDetailLayer(expandedWorld, relief, BIG_DETAIL_IMAGE, 2, 0.006)
 	end
 
 	-- Noms des régions, en grandes lettres discrètes (visibles tant que la carte n'est pas très zoomée).
 	local regionLabels: { TextLabel } = {}
-	for _, region in ContinentData.regions do
+	-- Le monde local n'a pas de régions : seul le continent en nomme.
+	local regions: { any } = if continentMode then ContinentData.regions else {}
+	for _, region in regions do
 		local text = Instance.new("TextLabel")
 		text.Name = "Region_" .. region.id
 		text.BackgroundTransparency = 1
@@ -573,7 +694,7 @@ function Minimap.start()
 	local cartouche = MapRender.CARTOUCHE
 	local cartoucheText = Instance.new("TextLabel")
 	cartoucheText.BackgroundTransparency = 1
-	cartoucheText.Text = TEXT.cartouche
+	cartoucheText.Text = cartoucheName
 	cartoucheText.Font = Theme.fonts.title
 	cartoucheText.TextScaled = true
 	cartoucheText.TextColor3 = INK
@@ -597,7 +718,8 @@ function Minimap.start()
 
 	-- Villages perchés : petits noms visibles seulement de près.
 	local villageLabels: { TextLabel } = {}
-	for _, village in MapLayout.villages do
+	local villages: { any } = if continentMode then MapLayout.villages else {}
+	for _, village in villages do
 		local text = Instance.new("TextLabel")
 		text.BackgroundTransparency = 1
 		text.Text = village.name
@@ -618,10 +740,14 @@ function Minimap.start()
 	-- Lieux : icône et libellé. Les zones cliquables sont calculées par MapMath.placeAtPixel.
 	type CityEntry = { city: any, label: TextLabel, box: MapMath.LabelBox }
 	local entries: { CityEntry } = {}
-	for _, city in ContinentData.cities do
+	for _, city in cities do
 		local iconPx = newIcon(expandedWorld, city, 1, 9)
 		local name = placeName(city.id)
-		local size = if city.kind == "capitale" then 19 elseif city.kind == "ville" then 16 else 14
+		-- Noms lisibles : 18 px au moins au tactile, 16 px au bureau (contour crème pour le contraste).
+		local size = if city.kind == "capitale"
+			then 19
+			elseif city.kind == "ville" then (if touch then 18 else 16)
+			else 14
 		local width = textWidth(name, size, Theme.fonts.title) + 10
 		local label = Instance.new("TextLabel")
 		label.Name = "Label_" .. city.id
@@ -634,9 +760,9 @@ function Minimap.start()
 		label.TextStrokeTransparency = 0.3
 		label.AnchorPoint = Vector2.new(0.5, 0)
 		label.Position = UDim2.new(
-			(HALF_SPAN + city.x) / FULL_SPAN,
+			(halfSpan + city.x) / fullSpan,
 			0,
-			(HALF_SPAN + city.z) / FULL_SPAN,
+			(halfSpan + city.z) / fullSpan,
 			iconPx / 2 + 2
 		)
 		label.Size = UDim2.fromOffset(width, LABEL_HEIGHT)
@@ -652,15 +778,28 @@ function Minimap.start()
 	-- Cadre de la carte agrandie : texte d'aide, tracé en cours.
 	local hint = Instance.new("TextLabel")
 	hint.BackgroundTransparency = 1
-	hint.Text = if isAdmin then TEXT.hintAdmin else TEXT.hintAll
+	hint.Text = TEXT.hintAll
 	hint.Font = Theme.fonts.body
 	hint.TextSize = 15
 	hint.TextColor3 = Theme.colors.muted
-	hint.AnchorPoint = Vector2.new(0.5, 1)
-	hint.Position = UDim2.new(0.5, 0, 1, -8)
-	hint.Size = UDim2.fromOffset(640, 20)
 	hint.ZIndex = 23
-	hint.Parent = panel
+	if side ~= nil then
+		-- Tactile : l'aide a sa place dans la colonne de droite (dessous la carte elle recouvrait le relevé).
+		hint.Text = Strings.get("map_hint_touch")
+		hint.TextColor3 = Theme.colors.text
+		hint.TextWrapped = true
+		hint.TextXAlignment = Enum.TextXAlignment.Left
+		hint.TextYAlignment = Enum.TextYAlignment.Top
+		hint.Size = UDim2.fromScale(1, 0)
+		hint.AutomaticSize = Enum.AutomaticSize.Y
+		hint.LayoutOrder = 5
+		hint.Parent = side
+	else
+		hint.AnchorPoint = Vector2.new(0.5, 1)
+		hint.Position = UDim2.new(0.5, 0, 1, -8)
+		hint.Size = UDim2.fromOffset(640, 20)
+		hint.Parent = panel
+	end
 
 	local progress = Instance.new("TextLabel")
 	progress.BackgroundTransparency = 1
@@ -688,11 +827,12 @@ function Minimap.start()
 	marker.Size = UDim2.fromOffset(30, 30)
 	marker.ZIndex = 30
 	marker.Parent = expandedWorld
+	local questBigIcon = QuestMarker.icon(expandedWorld, 20, 29)
 
 	-- Fenêtre de la vue agrandie : zoom 1 = continent entier.
 	local view = { zoom = 1.0, cx = 0.0, cz = 0.0 }
 	local function pxPerStud(): number
-		return mapLabel.AbsoluteSize.X / FULL_SPAN * view.zoom
+		return mapLabel.AbsoluteSize.X / fullSpan * view.zoom
 	end
 	local function mapView(): MapMath.View
 		local abs = mapLabel.AbsoluteSize
@@ -727,7 +867,7 @@ function Minimap.start()
 		refreshLabels()
 	end
 
-	-- Fenêtre de confirmation de téléportation (administrateur).
+	-- Fenêtre de confirmation de téléportation.
 	local dialogBlock = Instance.new("Frame")
 	dialogBlock.Name = "TeleportBlock"
 	dialogBlock.BackgroundColor3 = SHADOW
@@ -753,11 +893,17 @@ function Minimap.start()
 	question.Size = UDim2.new(1, -28, 0, 60)
 	question.ZIndex = 42
 	question.Parent = dialog
-	local yesButton = Theme.button(dialog, TEXT.yes, Theme.colors.good, UDim2.fromOffset(130, 40))
+	local yesButton = Theme.button(
+		dialog,
+		TEXT.yes,
+		Theme.colors.good,
+		UDim2.fromOffset(130, DIALOG_BUTTON_HEIGHT)
+	)
 	yesButton.AnchorPoint = Vector2.new(0.5, 1)
 	yesButton.Position = UDim2.new(0.28, 0, 1, -16)
 	yesButton.ZIndex = 42
-	local noButton = Theme.button(dialog, TEXT.no, Theme.colors.bad, UDim2.fromOffset(130, 40))
+	local noButton =
+		Theme.button(dialog, TEXT.no, Theme.colors.bad, UDim2.fromOffset(130, DIALOG_BUTTON_HEIGHT))
 	noButton.AnchorPoint = Vector2.new(0.5, 1)
 	noButton.Position = UDim2.new(0.72, 0, 1, -16)
 	noButton.ZIndex = 42
@@ -769,7 +915,7 @@ function Minimap.start()
 		dialogBlock.Visible = false
 	end
 	local function askTeleport(city: any)
-		if not isAdmin or teleporting then
+		if teleporting then
 			return
 		end
 		asked = city
@@ -779,6 +925,9 @@ function Minimap.start()
 
 	local dragging = false
 	local dragStart: Vector3? = nil
+	-- Appui en cours : un relâchement sans déplacement (moins de CLICK_SLOP pixels) est un clic sur la carte.
+	local pressPos: Vector3? = nil
+	local pressMoved = false
 	local pinchScale: number? = nil
 	local openToken = 0
 
@@ -796,12 +945,13 @@ function Minimap.start()
 		if backdrop.Visible then
 			return
 		end
-		-- Ouverture à zoom 2 centrée sur le joueur ; le centre reste dans les limites de la carte.
-		view.zoom = 2
+		-- Ouverture centrée sur le joueur, le centre restant dans les limites de la carte. Continent : zoom 2. Monde
+		-- local (3072 studs) : zoom 1, le monde entier et ses trois villes d'un coup d'oeil.
+		view.zoom = if continentMode then 2 else MIN_ZOOM
 		local root = characterRoot()
 		if root ~= nil then
-			view.cx = MapMath.clampCenter(root.Position.X, HALF_SPAN, view.zoom)
-			view.cz = MapMath.clampCenter(root.Position.Z, HALF_SPAN, view.zoom)
+			view.cx = MapMath.clampCenter(root.Position.X, halfSpan, view.zoom)
+			view.cz = MapMath.clampCenter(root.Position.Z, halfSpan, view.zoom)
 		else
 			view.cx, view.cz = 0, 0
 		end
@@ -814,7 +964,7 @@ function Minimap.start()
 	yesButton.Activated:Connect(function()
 		local city = asked
 		closeDialog()
-		if city == nil or teleporting or not isAdmin then
+		if city == nil or teleporting then
 			return
 		end
 		teleporting = true
@@ -836,7 +986,10 @@ function Minimap.start()
 	end)
 	noButton.Activated:Connect(closeDialog)
 	dialogBlock.InputBegan:Connect(function(input: InputObject)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+		then
 			closeDialog()
 		end
 	end)
@@ -844,7 +997,10 @@ function Minimap.start()
 	openButton.Activated:Connect(openMap)
 	closeButton.Activated:Connect(closeMap)
 	backdrop.InputBegan:Connect(function(input: InputObject)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+		then
 			closeMap()
 		end
 	end)
@@ -863,12 +1019,40 @@ function Minimap.start()
 		local wx, wz = MapMath.screenToWorld(before, rx, ry)
 		view.zoom = newZoom
 		local s = pxPerStud()
-		view.cx = MapMath.clampCenter(wx - (rx - before.w / 2) / s, HALF_SPAN, view.zoom)
-		view.cz = MapMath.clampCenter(wz - (ry - before.h / 2) / s, HALF_SPAN, view.zoom)
+		view.cx = MapMath.clampCenter(wx - (rx - before.w / 2) / s, halfSpan, view.zoom)
+		view.cz = MapMath.clampCenter(wz - (ry - before.h / 2) / s, halfSpan, view.zoom)
 		refreshView()
 	end
 
-	-- Début de glisser, ou clic droit sur un lieu (administrateur).
+	-- Propose la téléportation vers le lieu sous le pointeur (position écran), s'il y en a un.
+	local function tryTeleportAt(position: Vector3)
+		local rel = Vector2.new(position.X, position.Y) - mapLabel.AbsolutePosition
+		local boxes: { [string]: MapMath.LabelBox } = {}
+		for _, entry in entries do
+			if entry.label.Visible then
+				boxes[entry.city.id] = entry.box
+			end
+		end
+		local found = MapMath.placeAtPixel(
+			cities :: any,
+			mapView(),
+			rel.X,
+			rel.Y,
+			boxes,
+			if touch then MapMath.TOUCH_HIT else MapMath.MIN_HIT
+		)
+		if found == nil then
+			return
+		end
+		for _, entry in entries do
+			if entry.city.id == found.id then
+				askTeleport(entry.city)
+				return
+			end
+		end
+	end
+
+	-- Début de glisser ; le relâchement sans déplacement sur un lieu propose la téléportation.
 	mapLabel.InputBegan:Connect(function(input: InputObject)
 		if not backdrop.Visible or dialogBlock.Visible then
 			return
@@ -879,29 +1063,10 @@ function Minimap.start()
 		then
 			dragging = true
 			dragStart = input.Position
+			pressPos = input.Position
+			pressMoved = false
 		elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
-			if not isAdmin then
-				return
-			end
-			local rel = Vector2.new(input.Position.X, input.Position.Y) - mapLabel.AbsolutePosition
-			local boxes: { [string]: MapMath.LabelBox } = {}
-			for _, entry in entries do
-				if entry.label.Visible then
-					boxes[entry.city.id] = entry.box
-				end
-			end
-			local found =
-				MapMath.placeAtPixel(ContinentData.cities :: any, mapView(), rel.X, rel.Y, boxes)
-			if found == nil then
-				showToast(TEXT.noPlace)
-				return
-			end
-			for _, entry in entries do
-				if entry.city.id == found.id then
-					askTeleport(entry.city)
-					return
-				end
-			end
+			tryTeleportAt(input.Position)
 		end
 	end)
 
@@ -921,7 +1086,7 @@ function Minimap.start()
 					local rel = Vector2.new(input.Position.X, input.Position.Y)
 						- mapLabel.AbsolutePosition
 					zoomAround(
-						MapMath.wheelZoom(view.zoom, input.Position.Z, MIN_ZOOM, MAX_ZOOM),
+						MapMath.wheelZoom(view.zoom, input.Position.Z, MIN_ZOOM, maxZoom),
 						rel.X,
 						rel.Y
 					)
@@ -934,11 +1099,14 @@ function Minimap.start()
 					)
 				then
 					local abs = mapLabel.AbsoluteSize
-					local windowStuds = FULL_SPAN / view.zoom
+					local windowStuds = fullSpan / view.zoom
 					local dx = (input.Position.X - dragStart.X) / abs.X * windowStuds
 					local dy = (input.Position.Y - dragStart.Y) / abs.Y * windowStuds
-					view.cx = MapMath.clampCenter(view.cx - dx, HALF_SPAN, view.zoom)
-					view.cz = MapMath.clampCenter(view.cz - dy, HALF_SPAN, view.zoom)
+					if pressPos ~= nil and (input.Position - pressPos).Magnitude > CLICK_SLOP then
+						pressMoved = true
+					end
+					view.cx = MapMath.clampCenter(view.cx - dx, halfSpan, view.zoom)
+					view.cz = MapMath.clampCenter(view.cz - dy, halfSpan, view.zoom)
 					dragStart = input.Position
 					refreshView()
 				end
@@ -952,8 +1120,14 @@ function Minimap.start()
 					input.UserInputType == Enum.UserInputType.MouseButton1
 					or input.UserInputType == Enum.UserInputType.Touch
 				then
+					local press = pressPos
+					local wasClick = dragging and press ~= nil and not pressMoved
 					dragging = false
 					dragStart = nil
+					pressPos = nil
+					if wasClick and backdrop.Visible and not dialogBlock.Visible then
+						tryTeleportAt(press :: Vector3)
+					end
 				end
 			end)
 		)
@@ -973,10 +1147,11 @@ function Minimap.start()
 					if state == Enum.UserInputState.Begin then
 						pinchScale = scale
 						dragging = false
+						pressPos = nil
 					elseif state == Enum.UserInputState.Change and pinchScale ~= nil then
 						local abs = mapLabel.AbsoluteSize
 						zoomAround(
-							MapMath.pinchZoom(view.zoom, pinchScale, scale, MIN_ZOOM, MAX_ZOOM),
+							MapMath.pinchZoom(view.zoom, pinchScale, scale, MIN_ZOOM, maxZoom),
 							abs.X / 2,
 							abs.Y / 2
 						)
@@ -994,7 +1169,7 @@ function Minimap.start()
 			task.spawn(function()
 				while alive and backdrop.Visible and token == openToken do
 					if view.zoom >= DETAIL_MIN_ZOOM and not detail.busy() then
-						local visible = FULL_SPAN / view.zoom
+						local visible = fullSpan / view.zoom
 						local window = detail.window()
 						local covered = false
 						if window ~= nil then
@@ -1027,8 +1202,14 @@ function Minimap.start()
 			arrow.Rotation = angle
 			marker.Rotation = angle
 			miniWorld.Position = UDim2.new(0.5, -px * miniPxPerStud, 0.5, -pz * miniPxPerStud)
+			QuestMarker.placeRound(questIcon, px, pz, miniPxPerStud, QUEST_RADIUS)
 			if backdrop.Visible then
 				marker.Position = UDim2.fromScale(toScale(px, pz))
+				local quest = QuestMarker.target()
+				questBigIcon.Visible = quest ~= nil
+				if quest ~= nil then
+					questBigIcon.Position = UDim2.fromScale(toScale(quest.x, quest.z))
+				end
 			end
 			local detail = miniDetail
 			if detail ~= nil and os.clock() - lastDetailCheck > 1 and not detail.busy() then
@@ -1060,14 +1241,29 @@ function Minimap.start()
 	end
 
 	task.spawn(function()
+		if sampler ~= nil then
+			-- Monde local : le relief vient de Workspace.Terrain, relevé sur plusieurs images (gardé en mémoire
+			-- pour les ouvertures suivantes). La carte se peint une fois le relevé terminé.
+			sampler.start()
+			while alive and not sampler.isReady() do
+				progress.Text = string.format(
+					Strings.get("map_surveying"),
+					math.floor(sampler.progress() * 100)
+				)
+				task.wait(0.25)
+			end
+			if not alive then
+				return
+			end
+		end
 		if not supported then
 			table.insert(
 				worldHandles,
-				MapRender.run(relief, ContinentData, MapLayout, {
+				render({
 					size = FALLBACK_IMAGE,
 					cx = 0,
 					cz = 0,
-					span = FULL_SPAN,
+					span = fullSpan,
 					world = true,
 					lineScale = 0.2,
 					decor = false,
@@ -1092,11 +1288,11 @@ function Minimap.start()
 		local coarseDone = false
 		table.insert(
 			worldHandles,
-			MapRender.run(relief, ContinentData, MapLayout, {
+			render({
 				size = COARSE_IMAGE,
 				cx = 0,
 				cz = 0,
-				span = FULL_SPAN,
+				span = fullSpan,
 				world = true,
 				lineScale = 0.3,
 				decor = false,
@@ -1106,9 +1302,9 @@ function Minimap.start()
 					MapRender.write(
 						worldImage,
 						0,
-						WORLD_IMAGE,
-						WORLD_IMAGE,
-						MapRender.upscale(pixels, size, WORLD_IMAGE)
+						worldSize,
+						worldSize,
+						MapRender.upscale(pixels, size, worldSize)
 					)
 					coarseDone = true
 				end,
@@ -1134,18 +1330,18 @@ function Minimap.start()
 		local fineDone = false
 		table.insert(
 			worldHandles,
-			MapRender.run(relief, ContinentData, MapLayout, {
-				size = WORLD_IMAGE,
+			render({
+				size = worldSize,
 				cx = 0,
 				cz = 0,
-				span = FULL_SPAN,
+				span = fullSpan,
 				world = true,
 				lineScale = 1,
 				decor = true,
 				budget = 0.005,
 			}, {
 				band = function(y0: number, rows: number, data: buffer)
-					MapRender.write(worldImage, y0, rows, WORLD_IMAGE, data)
+					MapRender.write(worldImage, y0, rows, worldSize, data)
 				end,
 				progress = setProgress,
 				finish = function(pixels: buffer, size: number)
@@ -1166,12 +1362,14 @@ function Minimap.start()
 			local root = characterRoot()
 			if root ~= nil then
 				local px, pz = root.Position.X, root.Position.Z
-				local city, distance = MapMath.nearest(ContinentData.cities :: any, px, pz)
+				local city, distance = MapMath.nearest(cities :: any, px, pz)
 				if city ~= nil and distance < (city :: any).radius * 2 + 400 then
 					zoneLabel.Text = placeName(city.id)
-				else
+				elseif continentMode then
 					local region = MapMath.nearest(ContinentData.regions :: any, px, pz)
 					zoneLabel.Text = if region ~= nil then prettify(region.id) else ""
+				else
+					zoneLabel.Text = Strings.get("map_zone_wild")
 				end
 			end
 			task.wait(MINI_REFRESH)

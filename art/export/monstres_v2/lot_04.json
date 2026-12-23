@@ -1,0 +1,3857 @@
+{
+ "lot": "lot_04",
+ "glb": "lot_04.glb",
+ "octets": 453484,
+ "especes": [
+  {
+   "id": "gardien_des_bassins",
+   "nom": "Gardien des bassins",
+   "region": "champs_de_sel",
+   "boss": false,
+   "sous_famille": "golem_falaise",
+   "morphotype": "Massif",
+   "taille_bestiaire": 7.9,
+   "hauteur": 7.9,
+   "bas": 0.0,
+   "largeur": 6.847,
+   "echelle_appliquee": 0.8287,
+   "finesse": 1.0,
+   "triangles": 2620,
+   "pieces": 25,
+   "pivots": {
+    "Bassin": [
+     0.0,
+     0.0946,
+     2.8175
+    ],
+    "CoudeD": [
+     -2.6518,
+     -0.154,
+     3.9777
+    ],
+    "CoudeG": [
+     2.6518,
+     -0.154,
+     3.9777
+    ],
+    "EpauleD": [
+     -2.4032,
+     0.0117,
+     4.9721
+    ],
+    "EpauleG": [
+     2.4032,
+     0.0117,
+     4.9721
+    ],
+    "GenouD": [
+     -1.0358,
+     0.0117,
+     1.4916
+    ],
+    "GenouG": [
+     1.0358,
+     0.0117,
+     1.4916
+    ],
+    "HancheD": [
+     -0.9944,
+     0.0946,
+     2.6518
+    ],
+    "HancheG": [
+     0.9944,
+     0.0946,
+     2.6518
+    ],
+    "PiedD": [
+     -1.0773,
+     0.0946,
+     0.5386
+    ],
+    "PiedG": [
+     1.0773,
+     0.0946,
+     0.5386
+    ],
+    "PoingD": [
+     -2.6518,
+     -0.4026,
+     2.7346
+    ],
+    "PoingG": [
+     2.6518,
+     -0.4026,
+     2.7346
+    ],
+    "Poitrine": [
+     0.0,
+     0.0117,
+     3.2153
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     0.0,
+     -0.0711,
+     5.3864
+    ]
+   },
+   "roles": {
+    "terre": {
+     "rgb": [
+      112,
+      86,
+      60
+     ],
+     "mat": "Slate"
+    },
+    "terre2": {
+     "rgb": [
+      89,
+      68,
+      48
+     ],
+     "mat": "Slate"
+    },
+    "sel": {
+     "rgb": [
+      240,
+      238,
+      228
+     ],
+     "mat": "Sand"
+    },
+    "sel2": {
+     "rgb": [
+      200,
+      214,
+      206
+     ],
+     "mat": "Sand"
+    },
+    "oeil": {
+     "rgb": [
+      236,
+      164,
+      60
+     ],
+     "mat": "Neon"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "mousse": {
+     "rgb": [
+      116,
+      140,
+      92
+     ],
+     "mat": "Fabric"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "mousse": [
+      0.4972,
+      -0.9827,
+      2.6518
+     ],
+     "terre2": [
+      0.0,
+      0.1326,
+      2.8175
+     ]
+    },
+    "CoudeD": {
+     "sel": [
+      -2.6354,
+      -0.2199,
+      3.5586
+     ]
+    },
+    "CoudeG": {
+     "sel": [
+      2.6681,
+      -0.2199,
+      3.5586
+     ]
+    },
+    "EpauleD": {
+     "sel2": [
+      -2.8333,
+      0.0117,
+      6.2135
+     ],
+     "terre": [
+      -2.4269,
+      0.0117,
+      4.5835
+     ]
+    },
+    "EpauleG": {
+     "sel2": [
+      2.8522,
+      0.0117,
+      6.2095
+     ],
+     "terre": [
+      2.4671,
+      0.0063,
+      4.5835
+     ]
+    },
+    "GenouD": {
+     "terre": [
+      -1.0182,
+      0.0209,
+      1.189
+     ]
+    },
+    "GenouG": {
+     "terre": [
+      1.0546,
+      0.022,
+      1.189
+     ]
+    },
+    "HancheD": {
+     "terre2": [
+      -0.9735,
+      0.0946,
+      2.1599
+     ]
+    },
+    "HancheG": {
+     "terre2": [
+      1.0153,
+      0.0946,
+      2.1599
+     ]
+    },
+    "PiedD": {
+     "terre2": [
+      -1.0773,
+      -0.1954,
+      0.5179
+     ]
+    },
+    "PiedG": {
+     "terre2": [
+      1.0773,
+      -0.1954,
+      0.5179
+     ]
+    },
+    "PoingD": {
+     "terre2": [
+      -2.6518,
+      -0.5212,
+      2.486
+     ]
+    },
+    "PoingG": {
+     "terre2": [
+      2.6518,
+      -0.5212,
+      2.486
+     ]
+    },
+    "Poitrine": {
+     "oeil": [
+      0.0,
+      -1.4385,
+      4.9555
+     ],
+     "sel": [
+      0.0673,
+      -0.0794,
+      5.9139
+     ],
+     "terre": [
+      0.0,
+      0.0436,
+      4.8726
+     ],
+     "terre2": [
+      0.0,
+      0.3812,
+      6.1156
+     ]
+    },
+    "Tete": {
+     "oeil": [
+      0.0,
+      -0.9893,
+      5.9151
+     ],
+     "sel2": [
+      0.0272,
+      -0.097,
+      7.0678
+     ],
+     "sombre": [
+      -0.0012,
+      -0.894,
+      5.7231
+     ],
+     "terre": [
+      0.0,
+      -0.0838,
+      5.8007
+     ],
+     "terre2": [
+      0.0,
+      -0.8584,
+      5.1792
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_gardien_des_bassins__Bassin__mousse": {
+     "articulation": "Bassin",
+     "role": "mousse",
+     "tris": 36,
+     "centre": [
+      0.4972,
+      -0.9827,
+      2.6518
+     ],
+     "taille": [
+      1.2918,
+      0.5801,
+      0.8287
+     ]
+    },
+    "Monstre_gardien_des_bassins__Bassin__terre2": {
+     "articulation": "Bassin",
+     "role": "terre2",
+     "tris": 72,
+     "centre": [
+      0.0,
+      0.1326,
+      2.8175
+     ],
+     "taille": [
+      3.415,
+      2.4459,
+      1.5745
+     ]
+    },
+    "Monstre_gardien_des_bassins__CoudeD__sel": {
+     "articulation": "CoudeD",
+     "role": "sel",
+     "tris": 99,
+     "centre": [
+      -2.6354,
+      -0.2199,
+      3.5586
+     ],
+     "taille": [
+      1.3056,
+      1.4047,
+      2.1764
+     ]
+    },
+    "Monstre_gardien_des_bassins__CoudeG__sel": {
+     "articulation": "CoudeG",
+     "role": "sel",
+     "tris": 99,
+     "centre": [
+      2.6681,
+      -0.2199,
+      3.5586
+     ],
+     "taille": [
+      1.3056,
+      1.4047,
+      2.1764
+     ]
+    },
+    "Monstre_gardien_des_bassins__EpauleD__sel2": {
+     "articulation": "EpauleD",
+     "role": "sel2",
+     "tris": 54,
+     "centre": [
+      -2.8333,
+      0.0117,
+      6.2135
+     ],
+     "taille": [
+      1.18,
+      0.3941,
+      1.2243
+     ]
+    },
+    "Monstre_gardien_des_bassins__EpauleD__terre": {
+     "articulation": "EpauleD",
+     "role": "terre",
+     "tris": 99,
+     "centre": [
+      -2.4269,
+      0.0117,
+      4.5835
+     ],
+     "taille": [
+      1.6204,
+      1.5408,
+      2.3972
+     ]
+    },
+    "Monstre_gardien_des_bassins__EpauleG__sel2": {
+     "articulation": "EpauleG",
+     "role": "sel2",
+     "tris": 54,
+     "centre": [
+      2.8522,
+      0.0117,
+      6.2095
+     ],
+     "taille": [
+      1.1421,
+      0.3941,
+      1.2323
+     ]
+    },
+    "Monstre_gardien_des_bassins__EpauleG__terre": {
+     "articulation": "EpauleG",
+     "role": "terre",
+     "tris": 99,
+     "centre": [
+      2.4671,
+      0.0063,
+      4.5835
+     ],
+     "taille": [
+      1.6687,
+      1.5516,
+      2.3972
+     ]
+    },
+    "Monstre_gardien_des_bassins__GenouD__terre": {
+     "articulation": "GenouD",
+     "role": "terre",
+     "tris": 99,
+     "centre": [
+      -1.0182,
+      0.0209,
+      1.189
+     ],
+     "taille": [
+      1.4579,
+      1.441,
+      2.1011
+     ]
+    },
+    "Monstre_gardien_des_bassins__GenouG__terre": {
+     "articulation": "GenouG",
+     "role": "terre",
+     "tris": 99,
+     "centre": [
+      1.0546,
+      0.022,
+      1.189
+     ],
+     "taille": [
+      1.46,
+      1.4431,
+      2.1011
+     ]
+    },
+    "Monstre_gardien_des_bassins__HancheD__terre2": {
+     "articulation": "HancheD",
+     "role": "terre2",
+     "tris": 99,
+     "centre": [
+      -0.9735,
+      0.0946,
+      2.1599
+     ],
+     "taille": [
+      1.689,
+      1.6472,
+      2.7157
+     ]
+    },
+    "Monstre_gardien_des_bassins__HancheG__terre2": {
+     "articulation": "HancheG",
+     "role": "terre2",
+     "tris": 99,
+     "centre": [
+      1.0153,
+      0.0946,
+      2.1599
+     ],
+     "taille": [
+      1.689,
+      1.6472,
+      2.7157
+     ]
+    },
+    "Monstre_gardien_des_bassins__PiedD__terre2": {
+     "articulation": "PiedD",
+     "role": "terre2",
+     "tris": 128,
+     "centre": [
+      -1.0773,
+      -0.1954,
+      0.5179
+     ],
+     "taille": [
+      1.4974,
+      2.2461,
+      1.0358
+     ]
+    },
+    "Monstre_gardien_des_bassins__PiedG__terre2": {
+     "articulation": "PiedG",
+     "role": "terre2",
+     "tris": 128,
+     "centre": [
+      1.0773,
+      -0.1954,
+      0.5179
+     ],
+     "taille": [
+      1.4974,
+      2.2461,
+      1.0358
+     ]
+    },
+    "Monstre_gardien_des_bassins__PoingD__terre2": {
+     "articulation": "PoingD",
+     "role": "terre2",
+     "tris": 172,
+     "centre": [
+      -2.6518,
+      -0.5212,
+      2.486
+     ],
+     "taille": [
+      1.4738,
+      1.4112,
+      1.4088
+     ]
+    },
+    "Monstre_gardien_des_bassins__PoingG__terre2": {
+     "articulation": "PoingG",
+     "role": "terre2",
+     "tris": 172,
+     "centre": [
+      2.6518,
+      -0.5212,
+      2.486
+     ],
+     "taille": [
+      1.4738,
+      1.4112,
+      1.4088
+     ]
+    },
+    "Monstre_gardien_des_bassins__Poitrine__oeil": {
+     "articulation": "Poitrine",
+     "role": "oeil",
+     "tris": 80,
+     "centre": [
+      0.0,
+      -1.4385,
+      4.9555
+     ],
+     "taille": [
+      1.4916,
+      0.3315,
+      1.3259
+     ]
+    },
+    "Monstre_gardien_des_bassins__Poitrine__sel": {
+     "articulation": "Poitrine",
+     "role": "sel",
+     "tris": 276,
+     "centre": [
+      0.0673,
+      -0.0794,
+      5.9139
+     ],
+     "taille": [
+      3.9846,
+      2.9506,
+      3.9722
+     ]
+    },
+    "Monstre_gardien_des_bassins__Poitrine__terre": {
+     "articulation": "Poitrine",
+     "role": "terre",
+     "tris": 132,
+     "centre": [
+      0.0,
+      0.0436,
+      4.8726
+     ],
+     "taille": [
+      4.1583,
+      3.087,
+      3.9777
+     ]
+    },
+    "Monstre_gardien_des_bassins__Poitrine__terre2": {
+     "articulation": "Poitrine",
+     "role": "terre2",
+     "tris": 72,
+     "centre": [
+      0.0,
+      0.3812,
+      6.1156
+     ],
+     "taille": [
+      3.5703,
+      2.4459,
+      1.4916
+     ]
+    },
+    "Monstre_gardien_des_bassins__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 72,
+     "centre": [
+      0.0,
+      -0.9893,
+      5.9151
+     ],
+     "taille": [
+      1.0234,
+      0.331,
+      0.2411
+     ]
+    },
+    "Monstre_gardien_des_bassins__Tete__sel2": {
+     "articulation": "Tete",
+     "role": "sel2",
+     "tris": 72,
+     "centre": [
+      0.0272,
+      -0.097,
+      7.0678
+     ],
+     "taille": [
+      1.4989,
+      0.3189,
+      1.0139
+     ]
+    },
+    "Monstre_gardien_des_bassins__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 154,
+     "centre": [
+      -0.0012,
+      -0.894,
+      5.7231
+     ],
+     "taille": [
+      1.1853,
+      0.5146,
+      0.8225
+     ]
+    },
+    "Monstre_gardien_des_bassins__Tete__terre": {
+     "articulation": "Tete",
+     "role": "terre",
+     "tris": 90,
+     "centre": [
+      0.0,
+      -0.0838,
+      5.8007
+     ],
+     "taille": [
+      2.1218,
+      1.8485,
+      1.8231
+     ]
+    },
+    "Monstre_gardien_des_bassins__Tete__terre2": {
+     "articulation": "Tete",
+     "role": "terre2",
+     "tris": 64,
+     "centre": [
+      0.0,
+      -0.8584,
+      5.1792
+     ],
+     "taille": [
+      1.4186,
+      0.8669,
+      0.7458
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "statue_des_digues",
+   "nom": "Statue des digues",
+   "region": "champs_de_sel",
+   "boss": false,
+   "sous_famille": "golem_falaise",
+   "morphotype": "Massif",
+   "taille_bestiaire": 4.7,
+   "hauteur": 4.7,
+   "bas": 0.0,
+   "largeur": 2.996,
+   "echelle_appliquee": 0.8393,
+   "finesse": 1.0,
+   "triangles": 2250,
+   "pieces": 24,
+   "pivots": {
+    "Bassin": [
+     -0.0381,
+     0.0839,
+     1.5946
+    ],
+    "CoudeD": [
+     -1.2551,
+     -0.1679,
+     2.5598
+    ],
+    "CoudeG": [
+     1.1788,
+     -0.1679,
+     2.5598
+    ],
+    "EpauleD": [
+     -1.0033,
+     0.0,
+     3.0214
+    ],
+    "EpauleG": [
+     0.927,
+     0.0,
+     3.0214
+    ],
+    "GenouD": [
+     -0.5417,
+     0.0,
+     0.8813
+    ],
+    "GenouG": [
+     0.4654,
+     0.0,
+     0.8813
+    ],
+    "HancheD": [
+     -0.4997,
+     0.0839,
+     1.4268
+    ],
+    "HancheG": [
+     0.4235,
+     0.0839,
+     1.4268
+    ],
+    "PiedD": [
+     -0.5837,
+     0.0839,
+     0.5455
+    ],
+    "PiedG": [
+     0.5074,
+     0.0839,
+     0.5455
+    ],
+    "PoingD": [
+     -1.2551,
+     -0.4196,
+     1.8464
+    ],
+    "PoingG": [
+     1.1788,
+     -0.4196,
+     1.8464
+    ],
+    "Poitrine": [
+     -0.0381,
+     0.0,
+     1.9136
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     -0.0381,
+     -0.0839,
+     3.4411
+    ]
+   },
+   "roles": {
+    "pierre": {
+     "rgb": [
+      199,
+      187,
+      159
+     ],
+     "mat": "Slate"
+    },
+    "robe": {
+     "rgb": [
+      177,
+      163,
+      130
+     ],
+     "mat": "Slate"
+    },
+    "socle": {
+     "rgb": [
+      110,
+      91,
+      72
+     ],
+     "mat": "Slate"
+    },
+    "mousse": {
+     "rgb": [
+      116,
+      140,
+      92
+     ],
+     "mat": "Fabric"
+    },
+    "oeil": {
+     "rgb": [
+      236,
+      164,
+      60
+     ],
+     "mat": "Neon"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "fer": {
+     "rgb": [
+      128,
+      130,
+      136
+     ],
+     "mat": "Metal"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "robe": [
+      -0.0381,
+      0.0839,
+      1.196
+     ]
+    },
+    "CoudeD": {
+     "pierre": [
+      -1.2489,
+      -0.2677,
+      2.3681
+     ]
+    },
+    "CoudeG": {
+     "pierre": [
+      1.1851,
+      -0.2677,
+      2.3681
+     ]
+    },
+    "EpauleD": {
+     "robe": [
+      -1.0904,
+      -0.0434,
+      2.8413
+     ]
+    },
+    "EpauleG": {
+     "robe": [
+      1.0229,
+      -0.0522,
+      2.8407
+     ]
+    },
+    "GenouD": {
+     "robe": [
+      -0.5417,
+      0.0169,
+      0.8725
+     ]
+    },
+    "GenouG": {
+     "robe": [
+      0.4767,
+      0.0212,
+      0.8683
+     ]
+    },
+    "HancheD": {
+     "robe": [
+      -0.4908,
+      0.0739,
+      1.1953
+     ]
+    },
+    "HancheG": {
+     "robe": [
+      0.4324,
+      0.0731,
+      1.1953
+     ]
+    },
+    "PiedD": {
+     "socle": [
+      -0.5837,
+      0.0,
+      0.5246
+     ]
+    },
+    "PiedG": {
+     "socle": [
+      0.5074,
+      0.0,
+      0.5246
+     ]
+    },
+    "PoingD": {
+     "pierre": [
+      -1.2551,
+      -0.5036,
+      1.645
+     ]
+    },
+    "PoingG": {
+     "fer": [
+      1.1788,
+      -0.5036,
+      1.5527
+     ],
+     "oeil": [
+      1.1788,
+      -0.4917,
+      0.9652
+     ],
+     "pierre": [
+      1.1788,
+      -0.5036,
+      1.645
+     ]
+    },
+    "Poitrine": {
+     "mousse": [
+      -0.0619,
+      0.021,
+      3.0256
+     ],
+     "pierre": [
+      -0.0381,
+      -0.2937,
+      4.0118
+     ],
+     "robe": [
+      -0.0381,
+      -0.0,
+      3.0886
+     ],
+     "sombre": [
+      0.3055,
+      -0.6511,
+      3.005
+     ]
+    },
+    "Tete": {
+     "mousse": [
+      0.2976,
+      0.1679,
+      4.4062
+     ],
+     "oeil": [
+      -0.0381,
+      -0.7721,
+      4.2384
+     ],
+     "pierre": [
+      -0.0381,
+      -0.1134,
+      3.7768
+     ],
+     "robe": [
+      -0.0381,
+      0.1871,
+      3.8607
+     ],
+     "sombre": [
+      -0.0381,
+      -0.7386,
+      3.8775
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_statue_des_digues__Bassin__robe": {
+     "articulation": "Bassin",
+     "role": "robe",
+     "tris": 132,
+     "centre": [
+      -0.0381,
+      0.0839,
+      1.196
+     ],
+     "taille": [
+      2.0982,
+      1.5347,
+      1.8045
+     ]
+    },
+    "Monstre_statue_des_digues__CoudeD__pierre": {
+     "articulation": "CoudeD",
+     "role": "pierre",
+     "tris": 99,
+     "centre": [
+      -1.2489,
+      -0.2677,
+      2.3681
+     ],
+     "taille": [
+      0.4978,
+      0.6851,
+      0.8937
+     ]
+    },
+    "Monstre_statue_des_digues__CoudeG__pierre": {
+     "articulation": "CoudeG",
+     "role": "pierre",
+     "tris": 99,
+     "centre": [
+      1.1851,
+      -0.2677,
+      2.3681
+     ],
+     "taille": [
+      0.4978,
+      0.6851,
+      0.8937
+     ]
+    },
+    "Monstre_statue_des_digues__EpauleD__robe": {
+     "articulation": "EpauleD",
+     "role": "robe",
+     "tris": 99,
+     "centre": [
+      -1.0904,
+      -0.0434,
+      2.8413
+     ],
+     "taille": [
+      0.7617,
+      0.6742,
+      0.9779
+     ]
+    },
+    "Monstre_statue_des_digues__EpauleG__robe": {
+     "articulation": "EpauleG",
+     "role": "robe",
+     "tris": 99,
+     "centre": [
+      1.0229,
+      -0.0522,
+      2.8407
+     ],
+     "taille": [
+      0.7793,
+      0.6919,
+      0.9792
+     ]
+    },
+    "Monstre_statue_des_digues__GenouD__robe": {
+     "articulation": "GenouD",
+     "role": "robe",
+     "tris": 99,
+     "centre": [
+      -0.5417,
+      0.0169,
+      0.8725
+     ],
+     "taille": [
+      0.637,
+      0.6708,
+      0.6872
+     ]
+    },
+    "Monstre_statue_des_digues__GenouG__robe": {
+     "articulation": "GenouG",
+     "role": "robe",
+     "tris": 99,
+     "centre": [
+      0.4767,
+      0.0212,
+      0.8683
+     ],
+     "taille": [
+      0.6596,
+      0.6793,
+      0.6957
+     ]
+    },
+    "Monstre_statue_des_digues__HancheD__robe": {
+     "articulation": "HancheD",
+     "role": "robe",
+     "tris": 99,
+     "centre": [
+      -0.4908,
+      0.0739,
+      1.1953
+     ],
+     "taille": [
+      0.7554,
+      0.7575,
+      1.2386
+     ]
+    },
+    "Monstre_statue_des_digues__HancheG__robe": {
+     "articulation": "HancheG",
+     "role": "robe",
+     "tris": 99,
+     "centre": [
+      0.4324,
+      0.0731,
+      1.1953
+     ],
+     "taille": [
+      0.7554,
+      0.7593,
+      1.2386
+     ]
+    },
+    "Monstre_statue_des_digues__PiedD__socle": {
+     "articulation": "PiedD",
+     "role": "socle",
+     "tris": 140,
+     "centre": [
+      -0.5837,
+      0.0,
+      0.5246
+     ],
+     "taille": [
+      1.0911,
+      1.8464,
+      1.0491
+     ]
+    },
+    "Monstre_statue_des_digues__PiedG__socle": {
+     "articulation": "PiedG",
+     "role": "socle",
+     "tris": 140,
+     "centre": [
+      0.5074,
+      0.0,
+      0.5246
+     ],
+     "taille": [
+      1.0911,
+      1.8464,
+      1.0491
+     ]
+    },
+    "Monstre_statue_des_digues__PoingD__pierre": {
+     "articulation": "PoingD",
+     "role": "pierre",
+     "tris": 172,
+     "centre": [
+      -1.2551,
+      -0.5036,
+      1.645
+     ],
+     "taille": [
+      0.4496,
+      0.4087,
+      0.4297
+     ]
+    },
+    "Monstre_statue_des_digues__PoingG__fer": {
+     "articulation": "PoingG",
+     "role": "fer",
+     "tris": 42,
+     "centre": [
+      1.1788,
+      -0.5036,
+      1.5527
+     ],
+     "taille": [
+      0.6379,
+      0.5524,
+      0.6672
+     ]
+    },
+    "Monstre_statue_des_digues__PoingG__oeil": {
+     "articulation": "PoingG",
+     "role": "oeil",
+     "tris": 56,
+     "centre": [
+      1.1788,
+      -0.4917,
+      0.9652
+     ],
+     "taille": [
+      0.4669,
+      0.4552,
+      0.6714
+     ]
+    },
+    "Monstre_statue_des_digues__PoingG__pierre": {
+     "articulation": "PoingG",
+     "role": "pierre",
+     "tris": 172,
+     "centre": [
+      1.1788,
+      -0.5036,
+      1.645
+     ],
+     "taille": [
+      0.4496,
+      0.4087,
+      0.4297
+     ]
+    },
+    "Monstre_statue_des_digues__Poitrine__mousse": {
+     "articulation": "Poitrine",
+     "role": "mousse",
+     "tris": 72,
+     "centre": [
+      -0.0619,
+      0.021,
+      3.0256
+     ],
+     "taille": [
+      1.7816,
+      1.133,
+      1.8045
+     ]
+    },
+    "Monstre_statue_des_digues__Poitrine__pierre": {
+     "articulation": "Poitrine",
+     "role": "pierre",
+     "tris": 48,
+     "centre": [
+      -0.0381,
+      -0.2937,
+      4.0118
+     ],
+     "taille": [
+      1.5107,
+      0.8393,
+      0.7554
+     ]
+    },
+    "Monstre_statue_des_digues__Poitrine__robe": {
+     "articulation": "Poitrine",
+     "role": "robe",
+     "tris": 100,
+     "centre": [
+      -0.0381,
+      -0.0,
+      3.0886
+     ],
+     "taille": [
+      1.9157,
+      1.3429,
+      2.6018
+     ]
+    },
+    "Monstre_statue_des_digues__Poitrine__sombre": {
+     "articulation": "Poitrine",
+     "role": "sombre",
+     "tris": 36,
+     "centre": [
+      0.3055,
+      -0.6511,
+      3.005
+     ],
+     "taille": [
+      0.2191,
+      0.1828,
+      1.739
+     ]
+    },
+    "Monstre_statue_des_digues__Tete__mousse": {
+     "articulation": "Tete",
+     "role": "mousse",
+     "tris": 36,
+     "centre": [
+      0.2976,
+      0.1679,
+      4.4062
+     ],
+     "taille": [
+      0.5088,
+      0.5036,
+      0.3357
+     ]
+    },
+    "Monstre_statue_des_digues__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 36,
+     "centre": [
+      -0.0381,
+      -0.7721,
+      4.2384
+     ],
+     "taille": [
+      0.1018,
+      0.0671,
+      0.1175
+     ]
+    },
+    "Monstre_statue_des_digues__Tete__pierre": {
+     "articulation": "Tete",
+     "role": "pierre",
+     "tris": 132,
+     "centre": [
+      -0.0381,
+      -0.1134,
+      3.7768
+     ],
+     "taille": [
+      1.3225,
+      1.3179,
+      1.5107
+     ]
+    },
+    "Monstre_statue_des_digues__Tete__robe": {
+     "articulation": "Tete",
+     "role": "robe",
+     "tris": 72,
+     "centre": [
+      -0.0381,
+      0.1871,
+      3.8607
+     ],
+     "taille": [
+      1.4936,
+      1.2386,
+      1.6786
+     ]
+    },
+    "Monstre_statue_des_digues__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 72,
+     "centre": [
+      -0.0381,
+      -0.7386,
+      3.8775
+     ],
+     "taille": [
+      0.6836,
+      0.0839,
+      0.0839
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "gelatin",
+   "nom": "Gélatin",
+   "region": "rives",
+   "boss": false,
+   "sous_famille": "gelee",
+   "morphotype": "Amorphe",
+   "taille_bestiaire": 2.8,
+   "hauteur": 2.8,
+   "bas": 0.0,
+   "largeur": 2.969,
+   "echelle_appliquee": 0.7779,
+   "finesse": 1.0,
+   "triangles": 1550,
+   "pieces": 7,
+   "pivots": {
+    "Corps": [
+     0.0,
+     0.0,
+     1.0949
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "roles": {
+    "gel": {
+     "rgb": [
+      96,
+      176,
+      168
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "gel2": {
+     "rgb": [
+      176,
+      224,
+      204
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      44,
+      60,
+      70
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ivoire": {
+     "rgb": [
+      226,
+      216,
+      190
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "pousse": {
+     "rgb": [
+      110,
+      184,
+      90
+     ],
+     "mat": "Fabric"
+    },
+    "bulle": {
+     "rgb": [
+      226,
+      242,
+      236
+     ],
+     "mat": "SmoothPlastic"
+    }
+   },
+   "parties": {
+    "Corps": {
+     "bulle": [
+      -0.0576,
+      0.3579,
+      1.6317
+     ],
+     "gel": [
+      0.0,
+      0.0,
+      1.0502
+     ],
+     "gel2": [
+      -0.3501,
+      -0.4279,
+      1.6006
+     ],
+     "ivoire": [
+      0.0,
+      -1.0035,
+      1.2311
+     ],
+     "oeil": [
+      0.0,
+      -1.0852,
+      1.2194
+     ],
+     "pousse": [
+      0.0,
+      0.0778,
+      2.3265
+     ],
+     "sombre": [
+      0.0,
+      -1.0881,
+      0.8534
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_gelatin__Corps__bulle": {
+     "articulation": "Corps",
+     "role": "bulle",
+     "tris": 108,
+     "centre": [
+      -0.0576,
+      0.3579,
+      1.6317
+     ],
+     "taille": [
+      1.4738,
+      0.7157,
+      0.6379
+     ]
+    },
+    "Monstre_gelatin__Corps__gel": {
+     "articulation": "Corps",
+     "role": "gel",
+     "tris": 960,
+     "centre": [
+      0.0,
+      0.0,
+      1.0502
+     ],
+     "taille": [
+      2.9693,
+      2.4524,
+      2.1004
+     ]
+    },
+    "Monstre_gelatin__Corps__gel2": {
+     "articulation": "Corps",
+     "role": "gel2",
+     "tris": 64,
+     "centre": [
+      -0.3501,
+      -0.4279,
+      1.6006
+     ],
+     "taille": [
+      0.7399,
+      0.5179,
+      0.4668
+     ]
+    },
+    "Monstre_gelatin__Corps__ivoire": {
+     "articulation": "Corps",
+     "role": "ivoire",
+     "tris": 160,
+     "centre": [
+      0.0,
+      -1.0035,
+      1.2311
+     ],
+     "taille": [
+      0.9531,
+      0.4426,
+      0.5368
+     ]
+    },
+    "Monstre_gelatin__Corps__oeil": {
+     "articulation": "Corps",
+     "role": "oeil",
+     "tris": 72,
+     "centre": [
+      0.0,
+      -1.0852,
+      1.2194
+     ],
+     "taille": [
+      0.86,
+      0.2396,
+      0.3489
+     ]
+    },
+    "Monstre_gelatin__Corps__pousse": {
+     "articulation": "Corps",
+     "role": "pousse",
+     "tris": 146,
+     "centre": [
+      0.0,
+      0.0778,
+      2.3265
+     ],
+     "taille": [
+      1.1374,
+      0.2178,
+      0.947
+     ]
+    },
+    "Monstre_gelatin__Corps__sombre": {
+     "articulation": "Corps",
+     "role": "sombre",
+     "tris": 40,
+     "centre": [
+      0.0,
+      -1.0881,
+      0.8534
+     ],
+     "taille": [
+      0.582,
+      0.1459,
+      0.1899
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "mucilage_de_l_ecume",
+   "nom": "Mucilage de l'écume",
+   "region": "rives",
+   "boss": false,
+   "sous_famille": "gelee",
+   "morphotype": "Amorphe",
+   "taille_bestiaire": 4.2,
+   "hauteur": 4.2,
+   "bas": 0.0,
+   "largeur": 4.962,
+   "echelle_appliquee": 0.8245,
+   "finesse": 1.0,
+   "triangles": 2174,
+   "pieces": 8,
+   "pivots": {
+    "Corps": [
+     0.0,
+     0.0046,
+     1.7314
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "roles": {
+    "gel": {
+     "rgb": [
+      120,
+      178,
+      176
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ecume": {
+     "rgb": [
+      236,
+      244,
+      240
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      40,
+      60,
+      70
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ivoire": {
+     "rgb": [
+      226,
+      216,
+      190
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "cristal": {
+     "rgb": [
+      200,
+      240,
+      232
+     ],
+     "mat": "Sand"
+    },
+    "pousse": {
+     "rgb": [
+      210,
+      108,
+      92
+     ],
+     "mat": "Fabric"
+    },
+    "lueur": {
+     "rgb": [
+      104,
+      190,
+      172
+     ],
+     "mat": "Neon"
+    }
+   },
+   "parties": {
+    "Corps": {
+     "cristal": [
+      -0.022,
+      0.6822,
+      3.196
+     ],
+     "ecume": [
+      -0.1267,
+      0.3335,
+      2.9702
+     ],
+     "gel": [
+      0.0,
+      0.0046,
+      1.8551
+     ],
+     "ivoire": [
+      0.0,
+      -1.6971,
+      1.987
+     ],
+     "lueur": [
+      -0.0,
+      -1.6443,
+      1.1955
+     ],
+     "oeil": [
+      -0.0,
+      -1.8356,
+      1.9672
+     ],
+     "pousse": [
+      0.0212,
+      0.5052,
+      3.7377
+     ],
+     "sombre": [
+      0.0,
+      -1.8405,
+      1.3466
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_mucilage_de_l_ecume__Corps__cristal": {
+     "articulation": "Corps",
+     "role": "cristal",
+     "tris": 54,
+     "centre": [
+      -0.022,
+      0.6822,
+      3.196
+     ],
+     "taille": [
+      2.6084,
+      1.329,
+      1.3233
+     ]
+    },
+    "Monstre_mucilage_de_l_ecume__Corps__ecume": {
+     "articulation": "Corps",
+     "role": "ecume",
+     "tris": 504,
+     "centre": [
+      -0.1267,
+      0.3335,
+      2.9702
+     ],
+     "taille": [
+      2.6162,
+      1.498,
+      1.2161
+     ]
+    },
+    "Monstre_mucilage_de_l_ecume__Corps__gel": {
+     "articulation": "Corps",
+     "role": "gel",
+     "tris": 1208,
+     "centre": [
+      0.0,
+      0.0046,
+      1.8551
+     ],
+     "taille": [
+      4.9621,
+      4.1681,
+      3.7102
+     ]
+    },
+    "Monstre_mucilage_de_l_ecume__Corps__ivoire": {
+     "articulation": "Corps",
+     "role": "ivoire",
+     "tris": 160,
+     "centre": [
+      0.0,
+      -1.6971,
+      1.987
+     ],
+     "taille": [
+      1.5429,
+      0.7832,
+      0.9498
+     ]
+    },
+    "Monstre_mucilage_de_l_ecume__Corps__lueur": {
+     "articulation": "Corps",
+     "role": "lueur",
+     "tris": 36,
+     "centre": [
+      -0.0,
+      -1.6443,
+      1.1955
+     ],
+     "taille": [
+      0.4284,
+      0.2473,
+      0.3298
+     ]
+    },
+    "Monstre_mucilage_de_l_ecume__Corps__oeil": {
+     "articulation": "Corps",
+     "role": "oeil",
+     "tris": 72,
+     "centre": [
+      -0.0,
+      -1.8356,
+      1.9672
+     ],
+     "taille": [
+      1.383,
+      0.423,
+      0.6174
+     ]
+    },
+    "Monstre_mucilage_de_l_ecume__Corps__pousse": {
+     "articulation": "Corps",
+     "role": "pousse",
+     "tris": 100,
+     "centre": [
+      0.0212,
+      0.5052,
+      3.7377
+     ],
+     "taille": [
+      1.2107,
+      0.726,
+      0.9246
+     ]
+    },
+    "Monstre_mucilage_de_l_ecume__Corps__sombre": {
+     "articulation": "Corps",
+     "role": "sombre",
+     "tris": 40,
+     "centre": [
+      0.0,
+      -1.8405,
+      1.3466
+     ],
+     "taille": [
+      0.9869,
+      0.2474,
+      0.322
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "croute_vive",
+   "nom": "Croûte vive",
+   "region": "champs_de_sel",
+   "boss": false,
+   "sous_famille": "gelee",
+   "morphotype": "Amorphe",
+   "taille_bestiaire": 3.2,
+   "hauteur": 3.2,
+   "bas": 0.0,
+   "largeur": 3.518,
+   "echelle_appliquee": 0.8329,
+   "finesse": 1.0,
+   "triangles": 1612,
+   "pieces": 6,
+   "pivots": {
+    "Corps": [
+     -0.0379,
+     -0.0257,
+     1.2931
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "roles": {
+    "gel": {
+     "rgb": [
+      190,
+      168,
+      128
+     ],
+     "mat": "Sand"
+    },
+    "croute": {
+     "rgb": [
+      236,
+      230,
+      214
+     ],
+     "mat": "Sand"
+    },
+    "oeil": {
+     "rgb": [
+      60,
+      46,
+      36
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ivoire": {
+     "rgb": [
+      226,
+      216,
+      190
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "lueur": {
+     "rgb": [
+      236,
+      164,
+      60
+     ],
+     "mat": "Neon"
+    },
+    "cristal": {
+     "rgb": [
+      246,
+      244,
+      236
+     ],
+     "mat": "Sand"
+    }
+   },
+   "parties": {
+    "Corps": {
+     "cristal": [
+      0.0608,
+      0.3197,
+      2.6549
+     ],
+     "croute": [
+      -0.1882,
+      0.0638,
+      1.9828
+     ],
+     "gel": [
+      0.0,
+      0.0,
+      1.2077
+     ],
+     "ivoire": [
+      -0.0379,
+      -1.2434,
+      1.5055
+     ],
+     "lueur": [
+      -0.1621,
+      -0.4373,
+      1.6095
+     ],
+     "oeil": [
+      -0.0379,
+      -1.3426,
+      1.4913
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_croute_vive__Corps__cristal": {
+     "articulation": "Corps",
+     "role": "cristal",
+     "tris": 72,
+     "centre": [
+      0.0608,
+      0.3197,
+      2.6549
+     ],
+     "taille": [
+      2.161,
+      1.4835,
+      1.0901
+     ]
+    },
+    "Monstre_croute_vive__Corps__croute": {
+     "articulation": "Corps",
+     "role": "croute",
+     "tris": 420,
+     "centre": [
+      -0.1882,
+      0.0638,
+      1.9828
+     ],
+     "taille": [
+      2.9699,
+      2.1722,
+      0.8177
+     ]
+    },
+    "Monstre_croute_vive__Corps__gel": {
+     "articulation": "Corps",
+     "role": "gel",
+     "tris": 736,
+     "centre": [
+      0.0,
+      0.0,
+      1.2077
+     ],
+     "taille": [
+      3.5175,
+      3.1112,
+      2.4154
+     ]
+    },
+    "Monstre_croute_vive__Corps__ivoire": {
+     "articulation": "Corps",
+     "role": "ivoire",
+     "tris": 160,
+     "centre": [
+      -0.0379,
+      -1.2434,
+      1.5055
+     ],
+     "taille": [
+      1.1524,
+      0.5138,
+      0.623
+     ]
+    },
+    "Monstre_croute_vive__Corps__lueur": {
+     "articulation": "Corps",
+     "role": "lueur",
+     "tris": 152,
+     "centre": [
+      -0.1621,
+      -0.4373,
+      1.6095
+     ],
+     "taille": [
+      1.8565,
+      1.9088,
+      1.649
+     ]
+    },
+    "Monstre_croute_vive__Corps__oeil": {
+     "articulation": "Corps",
+     "role": "oeil",
+     "tris": 72,
+     "centre": [
+      -0.0379,
+      -1.3426,
+      1.4913
+     ],
+     "taille": [
+      1.0436,
+      0.2789,
+      0.405
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "limon_des_salines",
+   "nom": "Limon des salines",
+   "region": "champs_de_sel",
+   "boss": false,
+   "sous_famille": "gelee",
+   "morphotype": "Amorphe",
+   "taille_bestiaire": 2.7,
+   "hauteur": 2.7,
+   "bas": 0.0,
+   "largeur": 5.509,
+   "echelle_appliquee": 0.96,
+   "finesse": 1.0,
+   "triangles": 1790,
+   "pieces": 7,
+   "pivots": {
+    "Corps": [
+     0.0738,
+     -0.1947,
+     1.1256
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "roles": {
+    "gel": {
+     "rgb": [
+      96,
+      112,
+      70
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "gel2": {
+     "rgb": [
+      140,
+      150,
+      96
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      50,
+      44,
+      30
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ivoire": {
+     "rgb": [
+      226,
+      216,
+      190
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "orbe": {
+     "rgb": [
+      238,
+      190,
+      84
+     ],
+     "mat": "Neon"
+    },
+    "cristal": {
+     "rgb": [
+      232,
+      236,
+      226
+     ],
+     "mat": "Sand"
+    }
+   },
+   "parties": {
+    "Corps": {
+     "cristal": [
+      -0.0556,
+      0.2017,
+      2.2706
+     ],
+     "gel": [
+      0.0738,
+      -0.1947,
+      1.008
+     ],
+     "gel2": [
+      0.0002,
+      -0.0011,
+      1.4736
+     ],
+     "ivoire": [
+      0.0738,
+      -1.268,
+      1.2168
+     ],
+     "oeil": [
+      0.0738,
+      -1.3554,
+      1.2043
+     ],
+     "orbe": [
+      0.0,
+      0.0,
+      2.0664
+     ],
+     "sombre": [
+      0.0738,
+      -1.3585,
+      0.8129
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_limon_des_salines__Corps__cristal": {
+     "articulation": "Corps",
+     "role": "cristal",
+     "tris": 36,
+     "centre": [
+      -0.0556,
+      0.2017,
+      2.2706
+     ],
+     "taille": [
+      0.9499,
+      0.6773,
+      0.7744
+     ]
+    },
+    "Monstre_limon_des_salines__Corps__gel": {
+     "articulation": "Corps",
+     "role": "gel",
+     "tris": 960,
+     "centre": [
+      0.0738,
+      -0.1947,
+      1.008
+     ],
+     "taille": [
+      3.6127,
+      3.0552,
+      2.016
+     ]
+    },
+    "Monstre_limon_des_salines__Corps__gel2": {
+     "articulation": "Corps",
+     "role": "gel2",
+     "tris": 270,
+     "centre": [
+      0.0002,
+      -0.0011,
+      1.4736
+     ],
+     "taille": [
+      5.4018,
+      5.2701,
+      2.1106
+     ]
+    },
+    "Monstre_limon_des_salines__Corps__ivoire": {
+     "articulation": "Corps",
+     "role": "ivoire",
+     "tris": 160,
+     "centre": [
+      0.0738,
+      -1.268,
+      1.2168
+     ],
+     "taille": [
+      1.0157,
+      0.4528,
+      0.5491
+     ]
+    },
+    "Monstre_limon_des_salines__Corps__oeil": {
+     "articulation": "Corps",
+     "role": "oeil",
+     "tris": 72,
+     "centre": [
+      0.0738,
+      -1.3554,
+      1.2043
+     ],
+     "taille": [
+      0.9198,
+      0.2458,
+      0.3569
+     ]
+    },
+    "Monstre_limon_des_salines__Corps__orbe": {
+     "articulation": "Corps",
+     "role": "orbe",
+     "tris": 252,
+     "centre": [
+      0.0,
+      0.0,
+      2.0664
+     ],
+     "taille": [
+      5.5088,
+      5.4269,
+      1.2672
+     ]
+    },
+    "Monstre_limon_des_salines__Corps__sombre": {
+     "articulation": "Corps",
+     "role": "sombre",
+     "tris": 40,
+     "centre": [
+      0.0738,
+      -1.3585,
+      0.8129
+     ],
+     "taille": [
+      0.6224,
+      0.156,
+      0.2031
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "rainette_perlee",
+   "nom": "Rainette perlée",
+   "region": "rives",
+   "boss": false,
+   "sous_famille": "grenouille",
+   "morphotype": "Quadrupede",
+   "taille_bestiaire": 1.8,
+   "hauteur": 1.8,
+   "bas": 0.0,
+   "largeur": 4.468,
+   "echelle_appliquee": 0.9473,
+   "finesse": 0.9,
+   "triangles": 2788,
+   "pieces": 27,
+   "pivots": {
+    "Bassin": [
+     -0.0,
+     1.1377,
+     0.9444
+    ],
+    "Colonne": [
+     -0.0,
+     0.3278,
+     1.0344
+    ],
+    "Cou": [
+     -0.0,
+     -0.8445,
+     0.9823
+    ],
+    "CoudeAvD": [
+     -0.6157,
+     -0.7853,
+     0.2813
+    ],
+    "CoudeAvG": [
+     0.6157,
+     -0.7853,
+     0.2813
+    ],
+    "EpauleAvD": [
+     -0.5873,
+     -0.7095,
+     0.8497
+    ],
+    "EpauleAvG": [
+     0.5873,
+     -0.7095,
+     0.8497
+    ],
+    "GenouArD": [
+     -0.9473,
+     0.8346,
+     0.234
+    ],
+    "GenouArG": [
+     0.9473,
+     0.8346,
+     0.234
+    ],
+    "HancheArD": [
+     -0.8999,
+     1.2324,
+     0.9444
+    ],
+    "HancheArG": [
+     0.8999,
+     1.2324,
+     0.9444
+    ],
+    "Machoire": [
+     -0.0,
+     -1.4366,
+     0.8047
+    ],
+    "PatteArD": [
+     -0.8999,
+     1.4977,
+     0.2056
+    ],
+    "PatteArG": [
+     0.8999,
+     1.4977,
+     0.2056
+    ],
+    "PatteAvD": [
+     -0.6063,
+     -0.8611,
+     0.1487
+    ],
+    "PatteAvG": [
+     0.6063,
+     -0.8611,
+     0.1487
+    ],
+    "Poitrine": [
+     -0.0,
+     -0.6622,
+     0.8971
+    ],
+    "Queue1": [
+     -0.0,
+     1.7416,
+     0.8971
+    ],
+    "Queue2": [
+     -0.0,
+     1.9121,
+     0.6129
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     -0.0,
+     -0.9937,
+     1.0865
+    ]
+   },
+   "roles": {
+    "corps": {
+     "rgb": [
+      96,
+      142,
+      150
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ventre": {
+     "rgb": [
+      226,
+      218,
+      196
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "chair": {
+     "rgb": [
+      222,
+      112,
+      92
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      236,
+      214,
+      120
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ivoire": {
+     "rgb": [
+      226,
+      216,
+      190
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "lueur": {
+     "rgb": [
+      104,
+      190,
+      172
+     ],
+     "mat": "Neon"
+    },
+    "perle": {
+     "rgb": [
+      244,
+      232,
+      232
+     ],
+     "mat": "SmoothPlastic"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "corps": [
+      0.0,
+      1.2093,
+      0.9444
+     ]
+    },
+    "Colonne": {
+     "corps": [
+      0.0,
+      0.351,
+      1.0344
+     ],
+     "perle": [
+      0.0056,
+      0.3278,
+      1.6104
+     ],
+     "ventre": [
+      -0.0,
+      0.3634,
+      0.5797
+     ]
+    },
+    "Cou": {
+     "corps": [
+      -0.0,
+      -0.7418,
+      0.9397
+     ]
+    },
+    "CoudeAvD": {
+     "corps": [
+      -0.6157,
+      -0.7904,
+      0.273
+     ]
+    },
+    "CoudeAvG": {
+     "corps": [
+      0.6157,
+      -0.7923,
+      0.2709
+     ]
+    },
+    "EpauleAvD": {
+     "corps": [
+      -0.5873,
+      -0.7093,
+      0.604
+     ]
+    },
+    "EpauleAvG": {
+     "corps": [
+      0.5873,
+      -0.7089,
+      0.604
+     ]
+    },
+    "GenouArD": {
+     "corps": [
+      -0.9473,
+      1.1365,
+      0.234
+     ]
+    },
+    "GenouArG": {
+     "corps": [
+      0.9473,
+      1.1365,
+      0.234
+     ]
+    },
+    "HancheArD": {
+     "corps": [
+      -0.9946,
+      1.238,
+      0.7193
+     ]
+    },
+    "HancheArG": {
+     "corps": [
+      0.9946,
+      1.2399,
+      0.7222
+     ]
+    },
+    "Machoire": {
+     "ventre": [
+      -0.0,
+      -1.775,
+      0.8237
+     ]
+    },
+    "PatteArD": {
+     "chair": [
+      -0.9296,
+      1.03,
+      0.1582
+     ]
+    },
+    "PatteArG": {
+     "chair": [
+      0.9296,
+      1.03,
+      0.1582
+     ]
+    },
+    "PatteAvD": {
+     "chair": [
+      -0.6222,
+      -1.0242,
+      0.1487
+     ]
+    },
+    "PatteAvG": {
+     "chair": [
+      0.6222,
+      -1.0242,
+      0.1487
+     ]
+    },
+    "Poitrine": {
+     "corps": [
+      -0.0,
+      -0.6412,
+      0.8971
+     ],
+     "ventre": [
+      -0.0,
+      -0.68,
+      0.5655
+     ]
+    },
+    "Queue1": {
+     "corps": [
+      -0.0,
+      1.8125,
+      0.7558
+     ]
+    },
+    "Queue2": {
+     "corps": [
+      -0.0,
+      2.0258,
+      0.5845
+     ]
+    },
+    "Tete": {
+     "corps": [
+      -0.0,
+      -1.2427,
+      1.2017
+     ],
+     "ivoire": [
+      -0.0556,
+      -1.2789,
+      1.6487
+     ],
+     "oeil": [
+      -0.0018,
+      -1.195,
+      1.4891
+     ],
+     "perle": [
+      0.0,
+      -0.9054,
+      1.1519
+     ],
+     "sombre": [
+      -0.0,
+      -1.6178,
+      1.3581
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_rainette_perlee__Bassin__corps": {
+     "articulation": "Bassin",
+     "role": "corps",
+     "tris": 72,
+     "centre": [
+      0.0,
+      1.2093,
+      0.9444
+     ],
+     "taille": [
+      1.5837,
+      1.5596,
+      1.3688
+     ]
+    },
+    "Monstre_rainette_perlee__Colonne__corps": {
+     "articulation": "Colonne",
+     "role": "corps",
+     "tris": 72,
+     "centre": [
+      0.0,
+      0.351,
+      1.0344
+     ],
+     "taille": [
+      1.4906,
+      1.4941,
+      1.2883
+     ]
+    },
+    "Monstre_rainette_perlee__Colonne__perle": {
+     "articulation": "Colonne",
+     "role": "perle",
+     "tris": 324,
+     "centre": [
+      0.0056,
+      0.3278,
+      1.6104
+     ],
+     "taille": [
+      0.5074,
+      1.7241,
+      0.2804
+     ]
+    },
+    "Monstre_rainette_perlee__Colonne__ventre": {
+     "articulation": "Colonne",
+     "role": "ventre",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      0.3634,
+      0.5797
+     ],
+     "taille": [
+      1.3188,
+      1.3686,
+      0.7578
+     ]
+    },
+    "Monstre_rainette_perlee__Cou__corps": {
+     "articulation": "Cou",
+     "role": "corps",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      -0.7418,
+      0.9397
+     ],
+     "taille": [
+      1.099,
+      0.4412,
+      1.061
+     ]
+    },
+    "Monstre_rainette_perlee__CoudeAvD__corps": {
+     "articulation": "CoudeAvD",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      -0.6157,
+      -0.7904,
+      0.273
+     ],
+     "taille": [
+      0.3694,
+      0.3892,
+      0.3955
+     ]
+    },
+    "Monstre_rainette_perlee__CoudeAvG__corps": {
+     "articulation": "CoudeAvG",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      0.6157,
+      -0.7923,
+      0.2709
+     ],
+     "taille": [
+      0.3694,
+      0.3929,
+      0.3998
+     ]
+    },
+    "Monstre_rainette_perlee__EpauleAvD__corps": {
+     "articulation": "EpauleAvD",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      -0.5873,
+      -0.7093,
+      0.604
+     ],
+     "taille": [
+      0.4802,
+      0.4921,
+      0.9839
+     ]
+    },
+    "Monstre_rainette_perlee__EpauleAvG__corps": {
+     "articulation": "EpauleAvG",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      0.5873,
+      -0.7089,
+      0.604
+     ],
+     "taille": [
+      0.4802,
+      0.4914,
+      0.9839
+     ]
+    },
+    "Monstre_rainette_perlee__GenouArD__corps": {
+     "articulation": "GenouArD",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      -0.9473,
+      1.1365,
+      0.234
+     ],
+     "taille": [
+      0.4562,
+      1.0255,
+      0.468
+     ]
+    },
+    "Monstre_rainette_perlee__GenouArG__corps": {
+     "articulation": "GenouArG",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      0.9473,
+      1.1365,
+      0.234
+     ],
+     "taille": [
+      0.4562,
+      1.0255,
+      0.468
+     ]
+    },
+    "Monstre_rainette_perlee__HancheArD__corps": {
+     "articulation": "HancheArD",
+     "role": "corps",
+     "tris": 97,
+     "centre": [
+      -0.9946,
+      1.238,
+      0.7193
+     ],
+     "taille": [
+      0.7843,
+      1.2069,
+      1.3407
+     ]
+    },
+    "Monstre_rainette_perlee__HancheArG__corps": {
+     "articulation": "HancheArG",
+     "role": "corps",
+     "tris": 97,
+     "centre": [
+      0.9946,
+      1.2399,
+      0.7222
+     ],
+     "taille": [
+      0.7843,
+      1.2031,
+      1.3349
+     ]
+    },
+    "Monstre_rainette_perlee__Machoire__ventre": {
+     "articulation": "Machoire",
+     "role": "ventre",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      -1.775,
+      0.8237
+     ],
+     "taille": [
+      1.256,
+      0.9184,
+      0.3221
+     ]
+    },
+    "Monstre_rainette_perlee__PatteArD__chair": {
+     "articulation": "PatteArD",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      -0.9296,
+      1.03,
+      0.1582
+     ],
+     "taille": [
+      0.7803,
+      1.5568,
+      0.2463
+     ]
+    },
+    "Monstre_rainette_perlee__PatteArG__chair": {
+     "articulation": "PatteArG",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      0.9296,
+      1.03,
+      0.1582
+     ],
+     "taille": [
+      0.7803,
+      1.5568,
+      0.2463
+     ]
+    },
+    "Monstre_rainette_perlee__PatteAvD__chair": {
+     "articulation": "PatteAvD",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      -0.6222,
+      -1.0242,
+      0.1487
+     ],
+     "taille": [
+      0.5565,
+      0.743,
+      0.2273
+     ]
+    },
+    "Monstre_rainette_perlee__PatteAvG__chair": {
+     "articulation": "PatteAvG",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      0.6222,
+      -1.0242,
+      0.1487
+     ],
+     "taille": [
+      0.5565,
+      0.743,
+      0.2273
+     ]
+    },
+    "Monstre_rainette_perlee__Poitrine__corps": {
+     "articulation": "Poitrine",
+     "role": "corps",
+     "tris": 72,
+     "centre": [
+      -0.0,
+      -0.6412,
+      0.8971
+     ],
+     "taille": [
+      1.3042,
+      1.3456,
+      1.1273
+     ]
+    },
+    "Monstre_rainette_perlee__Poitrine__ventre": {
+     "articulation": "Poitrine",
+     "role": "ventre",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      -0.68,
+      0.5655
+     ],
+     "taille": [
+      1.0861,
+      1.1345,
+      0.6631
+     ]
+    },
+    "Monstre_rainette_perlee__Queue1__corps": {
+     "articulation": "Queue1",
+     "role": "corps",
+     "tris": 28,
+     "centre": [
+      -0.0,
+      1.8125,
+      0.7558
+     ],
+     "taille": [
+      0.1895,
+      0.3044,
+      0.3801
+     ]
+    },
+    "Monstre_rainette_perlee__Queue2__corps": {
+     "articulation": "Queue2",
+     "role": "corps",
+     "tris": 36,
+     "centre": [
+      -0.0,
+      2.0258,
+      0.5845
+     ],
+     "taille": [
+      0.0902,
+      0.4168,
+      0.0947
+     ]
+    },
+    "Monstre_rainette_perlee__Tete__corps": {
+     "articulation": "Tete",
+     "role": "corps",
+     "tris": 216,
+     "centre": [
+      -0.0,
+      -1.2427,
+      1.2017
+     ],
+     "taille": [
+      1.8238,
+      1.2709,
+      1.1966
+     ]
+    },
+    "Monstre_rainette_perlee__Tete__ivoire": {
+     "articulation": "Tete",
+     "role": "ivoire",
+     "tris": 72,
+     "centre": [
+      -0.0556,
+      -1.2789,
+      1.6487
+     ],
+     "taille": [
+      1.1875,
+      0.1496,
+      0.1006
+     ]
+    },
+    "Monstre_rainette_perlee__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 84,
+     "centre": [
+      -0.0018,
+      -1.195,
+      1.4891
+     ],
+     "taille": [
+      1.5586,
+      0.4252,
+      0.4469
+     ]
+    },
+    "Monstre_rainette_perlee__Tete__perle": {
+     "articulation": "Tete",
+     "role": "perle",
+     "tris": 288,
+     "centre": [
+      0.0,
+      -0.9054,
+      1.1519
+     ],
+     "taille": [
+      2.08,
+      0.6474,
+      0.8071
+     ]
+    },
+    "Monstre_rainette_perlee__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 144,
+     "centre": [
+      -0.0,
+      -1.6178,
+      1.3581
+     ],
+     "taille": [
+      1.3551,
+      0.9249,
+      0.6285
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "rainette_du_phare",
+   "nom": "Rainette du phare",
+   "region": "rives",
+   "boss": false,
+   "sous_famille": "grenouille",
+   "morphotype": "Quadrupede",
+   "taille_bestiaire": 2.9,
+   "hauteur": 2.9,
+   "bas": 0.0,
+   "largeur": 4.699,
+   "echelle_appliquee": 0.8589,
+   "finesse": 0.9,
+   "triangles": 2328,
+   "pieces": 27,
+   "pivots": {
+    "Bassin": [
+     -0.0,
+     1.3554,
+     0.8988
+    ],
+    "Colonne": [
+     -0.0,
+     0.3891,
+     1.0018
+    ],
+    "Cou": [
+     -0.0,
+     -0.9572,
+     0.9761
+    ],
+    "CoudeAvD": [
+     -0.5583,
+     -0.9035,
+     0.3405
+    ],
+    "CoudeAvG": [
+     0.5583,
+     -0.9035,
+     0.3405
+    ],
+    "EpauleAvD": [
+     -0.5325,
+     -0.8348,
+     0.8558
+    ],
+    "EpauleAvG": [
+     0.5325,
+     -0.8348,
+     0.8558
+    ],
+    "GenouArD": [
+     -0.8589,
+     1.0805,
+     0.2546
+    ],
+    "GenouArG": [
+     0.8589,
+     1.0805,
+     0.2546
+    ],
+    "HancheArD": [
+     -0.816,
+     1.4413,
+     0.8988
+    ],
+    "HancheArG": [
+     0.816,
+     1.4413,
+     0.8988
+    ],
+    "Machoire": [
+     -0.0,
+     -1.5413,
+     0.785
+    ],
+    "PatteArD": [
+     -0.816,
+     1.6818,
+     0.2288
+    ],
+    "PatteArG": [
+     0.816,
+     1.6818,
+     0.2288
+    ],
+    "PatteAvD": [
+     -0.5497,
+     -0.9723,
+     0.1773
+    ],
+    "PatteAvG": [
+     0.5497,
+     -0.9723,
+     0.1773
+    ],
+    "Poitrine": [
+     -0.0,
+     -0.7919,
+     0.8988
+    ],
+    "Queue1": [
+     -0.0,
+     1.9029,
+     0.8558
+    ],
+    "Queue2": [
+     -0.0,
+     2.0575,
+     0.5981
+    ],
+    "Racine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tete": [
+     -0.0,
+     -1.0925,
+     1.0705
+    ]
+   },
+   "roles": {
+    "corps": {
+     "rgb": [
+      150,
+      92,
+      74
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ventre": {
+     "rgb": [
+      230,
+      210,
+      170
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "chair": {
+     "rgb": [
+      226,
+      150,
+      100
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "oeil": {
+     "rgb": [
+      104,
+      190,
+      172
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "ivoire": {
+     "rgb": [
+      226,
+      216,
+      190
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "lueur": {
+     "rgb": [
+      104,
+      190,
+      172
+     ],
+     "mat": "Neon"
+    },
+    "bois": {
+     "rgb": [
+      206,
+      190,
+      156
+     ],
+     "mat": "Wood"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "corps": [
+      0.0,
+      1.4203,
+      0.8988
+     ]
+    },
+    "Colonne": {
+     "corps": [
+      0.0,
+      0.4168,
+      1.0018
+     ],
+     "lueur": [
+      -0.0,
+      0.3676,
+      1.8029
+     ],
+     "ventre": [
+      -0.0,
+      0.4316,
+      0.5896
+     ]
+    },
+    "Cou": {
+     "corps": [
+      -0.0,
+      -0.8641,
+      0.9374
+     ]
+    },
+    "CoudeAvD": {
+     "corps": [
+      -0.5583,
+      -0.9032,
+      0.3198
+     ]
+    },
+    "CoudeAvG": {
+     "corps": [
+      0.5583,
+      -0.9043,
+      0.3198
+     ]
+    },
+    "EpauleAvD": {
+     "corps": [
+      -0.5325,
+      -0.8277,
+      0.64
+     ]
+    },
+    "EpauleAvG": {
+     "corps": [
+      0.5325,
+      -0.8273,
+      0.64
+     ]
+    },
+    "GenouArD": {
+     "corps": [
+      -0.8589,
+      1.3489,
+      0.2546
+     ]
+    },
+    "GenouArG": {
+     "corps": [
+      0.8589,
+      1.3489,
+      0.2546
+     ]
+    },
+    "HancheArD": {
+     "corps": [
+      -0.9018,
+      1.4612,
+      0.7225
+     ]
+    },
+    "HancheArG": {
+     "corps": [
+      0.9018,
+      1.4612,
+      0.7257
+     ]
+    },
+    "Machoire": {
+     "ventre": [
+      -0.0,
+      -1.8842,
+      0.8021
+     ]
+    },
+    "PatteArD": {
+     "chair": [
+      -0.8429,
+      1.3146,
+      0.1859
+     ]
+    },
+    "PatteArG": {
+     "chair": [
+      0.8429,
+      1.3146,
+      0.1859
+     ]
+    },
+    "PatteAvD": {
+     "chair": [
+      -0.5642,
+      -1.0939,
+      0.1773
+     ]
+    },
+    "PatteAvG": {
+     "chair": [
+      0.5642,
+      -1.0939,
+      0.1773
+     ]
+    },
+    "Poitrine": {
+     "corps": [
+      -0.0,
+      -0.7729,
+      0.8988
+     ],
+     "ventre": [
+      -0.0,
+      -0.808,
+      0.5981
+     ]
+    },
+    "Queue1": {
+     "corps": [
+      -0.0,
+      1.9673,
+      0.7277
+     ]
+    },
+    "Queue2": {
+     "corps": [
+      -0.0,
+      2.1606,
+      0.5724
+     ]
+    },
+    "Tete": {
+     "bois": [
+      0.0,
+      -1.0367,
+      2.1113
+     ],
+     "corps": [
+      -0.0,
+      -1.3448,
+      1.1667
+     ],
+     "ivoire": [
+      -0.049,
+      -1.3705,
+      1.6191
+     ],
+     "oeil": [
+      -0.0016,
+      -1.2965,
+      1.4785
+     ],
+     "sombre": [
+      -0.0,
+      -1.7263,
+      1.3359
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_rainette_du_phare__Bassin__corps": {
+     "articulation": "Bassin",
+     "role": "corps",
+     "tris": 72,
+     "centre": [
+      0.0,
+      1.4203,
+      0.8988
+     ],
+     "taille": [
+      1.3676,
+      1.4141,
+      1.2411
+     ]
+    },
+    "Monstre_rainette_du_phare__Colonne__corps": {
+     "articulation": "Colonne",
+     "role": "corps",
+     "tris": 72,
+     "centre": [
+      0.0,
+      0.4168,
+      1.0018
+     ],
+     "taille": [
+      1.2871,
+      1.7825,
+      1.1681
+     ]
+    },
+    "Monstre_rainette_du_phare__Colonne__lueur": {
+     "articulation": "Colonne",
+     "role": "lueur",
+     "tris": 36,
+     "centre": [
+      -0.0,
+      0.3676,
+      1.8029
+     ],
+     "taille": [
+      0.2888,
+      1.7848,
+      0.717
+     ]
+    },
+    "Monstre_rainette_du_phare__Colonne__ventre": {
+     "articulation": "Colonne",
+     "role": "ventre",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      0.4316,
+      0.5896
+     ],
+     "taille": [
+      1.1388,
+      1.6327,
+      0.6871
+     ]
+    },
+    "Monstre_rainette_du_phare__Cou__corps": {
+     "articulation": "Cou",
+     "role": "corps",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      -0.8641,
+      0.9374
+     ],
+     "taille": [
+      0.9965,
+      0.4,
+      0.962
+     ]
+    },
+    "Monstre_rainette_du_phare__CoudeAvD__corps": {
+     "articulation": "CoudeAvD",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      -0.5583,
+      -0.9032,
+      0.3198
+     ],
+     "taille": [
+      0.4019,
+      0.4116,
+      0.4537
+     ]
+    },
+    "Monstre_rainette_du_phare__CoudeAvG__corps": {
+     "articulation": "CoudeAvG",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      0.5583,
+      -0.9043,
+      0.3198
+     ],
+     "taille": [
+      0.4019,
+      0.4138,
+      0.4537
+     ]
+    },
+    "Monstre_rainette_du_phare__EpauleAvD__corps": {
+     "articulation": "EpauleAvD",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      -0.5325,
+      -0.8277,
+      0.64
+     ],
+     "taille": [
+      0.5225,
+      0.5217,
+      0.9675
+     ]
+    },
+    "Monstre_rainette_du_phare__EpauleAvG__corps": {
+     "articulation": "EpauleAvG",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      0.5325,
+      -0.8273,
+      0.64
+     ],
+     "taille": [
+      0.5225,
+      0.5209,
+      0.9675
+     ]
+    },
+    "Monstre_rainette_du_phare__GenouArD__corps": {
+     "articulation": "GenouArD",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      -0.8589,
+      1.3489,
+      0.2546
+     ],
+     "taille": [
+      0.4964,
+      0.9956,
+      0.5092
+     ]
+    },
+    "Monstre_rainette_du_phare__GenouArG__corps": {
+     "articulation": "GenouArG",
+     "role": "corps",
+     "tris": 67,
+     "centre": [
+      0.8589,
+      1.3489,
+      0.2546
+     ],
+     "taille": [
+      0.4964,
+      0.9956,
+      0.5092
+     ]
+    },
+    "Monstre_rainette_du_phare__HancheArD__corps": {
+     "articulation": "HancheArD",
+     "role": "corps",
+     "tris": 97,
+     "centre": [
+      -0.9018,
+      1.4612,
+      0.7225
+     ],
+     "taille": [
+      0.8534,
+      1.2853,
+      1.3385
+     ]
+    },
+    "Monstre_rainette_du_phare__HancheArG__corps": {
+     "articulation": "HancheArG",
+     "role": "corps",
+     "tris": 97,
+     "centre": [
+      0.9018,
+      1.4612,
+      0.7257
+     ],
+     "taille": [
+      0.8534,
+      1.2853,
+      1.3322
+     ]
+    },
+    "Monstre_rainette_du_phare__Machoire__ventre": {
+     "articulation": "Machoire",
+     "role": "ventre",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      -1.8842,
+      0.8021
+     ],
+     "taille": [
+      1.2728,
+      0.9307,
+      0.3264
+     ]
+    },
+    "Monstre_rainette_du_phare__PatteArD__chair": {
+     "articulation": "PatteArD",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      -0.8429,
+      1.3146,
+      0.1859
+     ],
+     "taille": [
+      0.8213,
+      1.548,
+      0.268
+     ]
+    },
+    "Monstre_rainette_du_phare__PatteArG__chair": {
+     "articulation": "PatteArG",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      0.8429,
+      1.3146,
+      0.1859
+     ],
+     "taille": [
+      0.8213,
+      1.548,
+      0.268
+     ]
+    },
+    "Monstre_rainette_du_phare__PatteAvD__chair": {
+     "articulation": "PatteAvD",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      -0.5642,
+      -1.0939,
+      0.1773
+     ],
+     "taille": [
+      0.5828,
+      0.7379,
+      0.2474
+     ]
+    },
+    "Monstre_rainette_du_phare__PatteAvG__chair": {
+     "articulation": "PatteAvG",
+     "role": "chair",
+     "tris": 154,
+     "centre": [
+      0.5642,
+      -1.0939,
+      0.1773
+     ],
+     "taille": [
+      0.5828,
+      0.7379,
+      0.2474
+     ]
+    },
+    "Monstre_rainette_du_phare__Poitrine__corps": {
+     "articulation": "Poitrine",
+     "role": "corps",
+     "tris": 72,
+     "centre": [
+      -0.0,
+      -0.7729,
+      0.8988
+     ],
+     "taille": [
+      1.1262,
+      1.22,
+      1.0221
+     ]
+    },
+    "Monstre_rainette_du_phare__Poitrine__ventre": {
+     "articulation": "Poitrine",
+     "role": "ventre",
+     "tris": 42,
+     "centre": [
+      -0.0,
+      -0.808,
+      0.5981
+     ],
+     "taille": [
+      0.9379,
+      1.0286,
+      0.6012
+     ]
+    },
+    "Monstre_rainette_du_phare__Queue1__corps": {
+     "articulation": "Queue1",
+     "role": "corps",
+     "tris": 28,
+     "centre": [
+      -0.0,
+      1.9673,
+      0.7277
+     ],
+     "taille": [
+      0.1718,
+      0.276,
+      0.3446
+     ]
+    },
+    "Monstre_rainette_du_phare__Queue2__corps": {
+     "articulation": "Queue2",
+     "role": "corps",
+     "tris": 36,
+     "centre": [
+      -0.0,
+      2.1606,
+      0.5724
+     ],
+     "taille": [
+      0.0818,
+      0.3779,
+      0.0859
+     ]
+    },
+    "Monstre_rainette_du_phare__Tete__bois": {
+     "articulation": "Tete",
+     "role": "bois",
+     "tris": 116,
+     "centre": [
+      0.0,
+      -1.0367,
+      2.1113
+     ],
+     "taille": [
+      1.9368,
+      0.3779,
+      1.5774
+     ]
+    },
+    "Monstre_rainette_du_phare__Tete__corps": {
+     "articulation": "Tete",
+     "role": "corps",
+     "tris": 216,
+     "centre": [
+      -0.0,
+      -1.3448,
+      1.1667
+     ],
+     "taille": [
+      1.8482,
+      1.2879,
+      1.1715
+     ]
+    },
+    "Monstre_rainette_du_phare__Tete__ivoire": {
+     "articulation": "Tete",
+     "role": "ivoire",
+     "tris": 72,
+     "centre": [
+      -0.049,
+      -1.3705,
+      1.6191
+     ],
+     "taille": [
+      1.1784,
+      0.1319,
+      0.0886
+     ]
+    },
+    "Monstre_rainette_du_phare__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 84,
+     "centre": [
+      -0.0016,
+      -1.2965,
+      1.4785
+     ],
+     "taille": [
+      1.5054,
+      0.3747,
+      0.3938
+     ]
+    },
+    "Monstre_rainette_du_phare__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 144,
+     "centre": [
+      -0.0,
+      -1.7263,
+      1.3359
+     ],
+     "taille": [
+      1.3261,
+      0.9295,
+      0.6081
+     ]
+    }
+   },
+   "avertissements": []
+  }
+ ]
+}

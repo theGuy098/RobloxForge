@@ -1,6 +1,6 @@
 --!strict
--- Page Journal de quêtes : quête suivie, étape du tutoriel, puis les quêtes groupées par statut avec leur
--- avancement et un bouton « Suivre ». L'écran n'affiche que ce que le serveur a envoyé (QuestState) : un
+-- Menu des quêtes : deux onglets bien séparés, « Principales » et « Secondaires ». Toucher une quête la suit :
+-- le repère doré de l'écran et de la minimap y mène (GuideHud, Minimap). L'écran n'affiche que ce que le serveur a envoyé (QuestState) : un
 -- état absent donne l'état vide, jamais une quête inventée. Toutes les cibles font au moins Theme.touchSize.
 --
 -- Enregistrement : PageManager.register(gui, QuestJournalPage.id, QuestJournalPage.titleKey, QuestJournalPage.build)
@@ -22,13 +22,16 @@ QuestJournalPage.id = "quests"
 QuestJournalPage.titleKey = "menu_quests"
 
 local ROW_MIN_HEIGHT = 56
-local BUTTON_WIDTH = 112
-local BUTTON_GAP = 8
-local PERCENT_BAR_HEIGHT = 12
+local BADGE_WIDTH = 96
+local BADGE_HEIGHT = 30
+local BADGE_GAP = 8
+local PERCENT_BAR_HEIGHT = 10
 
 -- Dernier message d'action (échec d'un envoi, par exemple), affiché en haut de la liste.
 local message = ""
 local hooked = false
+-- Onglet choisi par le joueur ; nil : celui de la quête suivie.
+local chosenTab: string? = nil
 
 local function heading(parent: Instance, order: number, text: string)
 	local label = Theme.label(parent, text, 18, Theme.colors.text)
@@ -43,23 +46,31 @@ local function note(parent: Instance, order: number, text: string, color: Color3
 	return label
 end
 
--- Carte d'une quête : texte à gauche (titre, source, objectif, barre), bouton « Suivre » à droite.
-local function questRow(content: ScrollingFrame, order: number, row: QuestViewModel.JournalRow)
-	local card = Theme.frame(content, Theme.colors.panelAlt, UDim2.fromScale(1, 0))
+-- Carte d'une quête : toute la carte est le bouton (cible large au pouce). Titre, état, objectif, avancement et
+-- récompense à gauche ; à droite une pastille dit « Suivre » ou « Suivie » (le mot, pas seulement la couleur).
+local function questRow(content: ScrollingFrame, order: number, row: QuestViewModel.MenuRow)
+	local card = Instance.new("TextButton")
+	card.Name = "Quest_" .. row.id
+	card.Text = ""
+	card.AutoButtonColor = row.trackable
+	card.BackgroundColor3 = Theme.colors.panelAlt
+	card.BorderSizePixel = 0
+	card.Size = UDim2.fromScale(1, 0)
 	card.AutomaticSize = Enum.AutomaticSize.Y
 	card.LayoutOrder = order
+	card.Parent = content
 	Theme.corner(card)
 	if row.tracked then
-		Theme.stroke(card, Theme.colors.good, 2)
+		Theme.stroke(card, Theme.colors.accent, 3)
 	end
 	local constraint = Instance.new("UISizeConstraint")
 	constraint.MinSize = Vector2.new(0, ROW_MIN_HEIGHT)
 	constraint.Parent = card
 	Theme.padding(card, 8)
 
-	-- Colonne de texte : s'arrête avant le bouton, puis grandit avec le contenu.
+	-- Colonne de texte : s'arrête avant la pastille, puis grandit avec le contenu.
 	local column =
-		Theme.frame(card, Theme.colors.panelAlt, UDim2.new(1, -(BUTTON_WIDTH + BUTTON_GAP), 0, 0))
+		Theme.frame(card, Theme.colors.panelAlt, UDim2.new(1, -(BADGE_WIDTH + BADGE_GAP), 0, 0))
 	column.BackgroundTransparency = 1
 	column.AutomaticSize = Enum.AutomaticSize.Y
 	Theme.listLayout(column, 2)
@@ -67,49 +78,78 @@ local function questRow(content: ScrollingFrame, order: number, row: QuestViewMo
 	local title = Theme.label(column, row.title, 17, Theme.colors.text)
 	title.Font = Theme.fonts.title
 	title.LayoutOrder = 1
-	local status = Theme.label(
-		column,
-		if row.tracked
-			then Strings.get("ui_quetes_suivie", row.sourceLabel, row.statusLabel)
-			else Strings.get("ui_quetes_statut", row.sourceLabel, row.statusLabel),
-		15,
-		Theme.colors.muted
-	)
-	status.LayoutOrder = 2
 	if row.objective ~= "" then
 		local objective = Theme.label(column, row.objective, 15, Theme.colors.text)
-		objective.LayoutOrder = 3
+		objective.LayoutOrder = 2
 	end
-	if row.percent ~= nil then
+	if row.percent ~= nil and row.trackable then
 		local bar, setRatio = Theme.bar(column, Theme.colors.good, PERCENT_BAR_HEIGHT)
-		bar.LayoutOrder = 4
+		bar.LayoutOrder = 3
 		setRatio(row.percent / 100)
-		local percent = Theme.label(
-			column,
-			Strings.get("ui_quetes_pourcentage", row.percent),
-			15,
-			Theme.colors.muted
-		)
-		percent.LayoutOrder = 5
 	end
+	local detail = row.statusLabel
+	if row.trackable and (row.xp > 0 or row.ecus > 0) then
+		detail ..= "  ·  " .. Strings.get("quests_reward", row.xp, row.ecus)
+	end
+	local status = Theme.label(column, detail, 14, Theme.colors.muted)
+	status.LayoutOrder = 4
 
-	-- Le bouton ne sert qu'aux quêtes suivables ; une quête déjà suivie propose de ne plus la suivre.
-	if row.tracked or row.trackable then
-		local button = Theme.button(
-			card,
-			if row.tracked
-				then Strings.get("ui_quetes_ne_plus_suivre")
-				else Strings.get("ui_quetes_suivre"),
-			if row.tracked then Theme.colors.bad else Theme.colors.accent,
-			UDim2.fromOffset(BUTTON_WIDTH, Theme.touchSize)
-		)
-		button.AnchorPoint = Vector2.new(1, 0)
-		button.Position = UDim2.fromScale(1, 0)
-		button.TextSize = 15
-		button.Activated:Connect(function()
-			-- Chaîne vide = ne plus rien suivre ; sinon l'identifiant de la quête. Le serveur valide.
-			local sent = QuestController.track(if row.tracked then "" else row.id)
+	if row.trackable then
+		local badge = Instance.new("TextLabel")
+		badge.Name = "Badge"
+		badge.AnchorPoint = Vector2.new(1, 0)
+		badge.Position = UDim2.fromScale(1, 0)
+		badge.Size = UDim2.fromOffset(BADGE_WIDTH, BADGE_HEIGHT)
+		badge.BorderSizePixel = 0
+		badge.BackgroundColor3 = if row.tracked then Theme.colors.accent else Theme.colors.panel
+		badge.Text = if row.tracked
+			then "◆ " .. Strings.get("quests_linked")
+			else Strings.get("quests_link")
+		badge.Font = Theme.fonts.title
+		badge.TextSize = 14
+		badge.TextColor3 = if row.tracked then Theme.colors.panel else Theme.colors.text
+		badge.Parent = card
+		Theme.corner(badge)
+		Theme.stroke(badge, Theme.colors.accent, 1)
+		card.Activated:Connect(function()
+			if row.tracked then
+				return
+			end
+			-- Le serveur valide, enregistre le choix et renvoie le nouveau repère.
+			local sent = QuestController.track(row.id)
 			message = if sent then "" else Strings.get("ui_quetes_action_indisponible")
+			PageManager.refresh()
+		end)
+	end
+end
+
+-- Les deux onglets : le nombre de quêtes à faire est écrit dans chacun.
+local function tabs(
+	content: ScrollingFrame,
+	order: number,
+	view: QuestViewModel.MenuView,
+	current: string
+)
+	local row = Theme.frame(content, Theme.colors.panel, UDim2.new(1, 0, 0, Theme.touchSize))
+	row.BackgroundTransparency = 1
+	row.LayoutOrder = order
+	for index, source in { "main", "side" } do
+		local list: QuestViewModel.MenuList = (view :: any)[source]
+		local active = source == current
+		local button = Theme.button(
+			row,
+			Strings.get("quests_tab_" .. source, list.open),
+			if active then Theme.colors.accent else Theme.colors.panelAlt,
+			UDim2.new(0.5, -4, 1, 0)
+		)
+		button.Position =
+			UDim2.new(if index == 1 then 0 else 0.5, if index == 1 then 0 else 4, 0, 0)
+		button.TextSize = 16
+		if not active then
+			button.TextColor3 = Theme.colors.text
+		end
+		button.Activated:Connect(function()
+			chosenTab = source
 			PageManager.refresh()
 		end)
 	end
@@ -162,44 +202,61 @@ local function render(content: ScrollingFrame)
 		end)
 	end
 
-	-- Ligne de suivi envoyée par le serveur (« Titre : objectif (x/y) »).
-	local tracked = if type(state) == "table" and type(state.tracked) == "string"
-		then state.tracked
-		else nil
-	if tracked ~= nil and tracked ~= "" then
-		note(content, nextOrder(), Strings.get("ui_quetes_suivi", tracked), Theme.colors.text)
-	end
-
 	-- Journal complet (toutes les quêtes connues du serveur) et quête suivie. Un serveur qui ne transmet pas
 	-- encore le journal donne une liste vide : on retombe alors sur la quête principale, seule connue.
 	local entries = QuestController.getJournal()
 	if #entries == 0 then
 		entries = QuestViewModel.entriesFromState(state)
 	end
-	local view = QuestViewModel.journal(entries, QuestController.getTrackedId(), Strings.get)
-	if view.invalid then
-		note(
+	local view = QuestViewModel.menu(entries, QuestController.getTrackedId(), Strings.get)
+	local current = chosenTab or view.trackedSource
+	tabs(content, nextOrder(), view, current)
+
+	local list: QuestViewModel.MenuList = (view :: any)[current]
+	if list.open == 0 then
+		PageManager.stateCard(
 			content,
-			nextOrder(),
-			Strings.get("ui_quetes_journal_indisponible"),
-			Theme.colors.muted
+			"empty",
+			Strings.get(
+				if #entries == 0
+					then "ui_quetes_aucune"
+					elseif current == "main" then "quests_none_main"
+					else "quests_none_side"
+			),
+			nil,
+			nextOrder()
 		)
-		return
+	else
+		note(content, nextOrder(), Strings.get("quests_hint"), Theme.colors.muted)
 	end
-	if view.empty then
-		note(content, nextOrder(), Strings.get("ui_quetes_aucune"), Theme.colors.muted)
-		return
+	local doneShown = false
+	for _, row in list.rows do
+		if row.status == "done" and not doneShown then
+			doneShown = true
+			heading(content, nextOrder(), Strings.get("ui_quetes_vm_section_done"))
+		end
+		questRow(content, nextOrder(), row)
 	end
 
-	for _, section in view.sections do
-		heading(
+	if current == "main" then
+		local replay = Theme.button(
 			content,
-			nextOrder(),
-			Strings.get("ui_quetes_section", section.title, #section.rows)
+			Strings.get("quests_replay_intro"),
+			Theme.colors.panelAlt,
+			UDim2.new(1, 0, 0, Theme.touchSize)
 		)
-		for _, row in section.rows do
-			questRow(content, nextOrder(), row)
-		end
+		replay.TextColor3 = Theme.colors.text
+		replay.LayoutOrder = nextOrder()
+		replay.Activated:Connect(function()
+			PageManager.close()
+			-- Chargé à la demande : la page ne dépend pas de la cinématique.
+			local ok, Cinematic = pcall(function(): any
+				return (require :: any)(script.Parent.Parent.Cinematic)
+			end)
+			if ok then
+				task.spawn(Cinematic.play)
+			end
+		end)
 	end
 end
 

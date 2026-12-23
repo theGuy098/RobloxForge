@@ -10,10 +10,21 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Types = require(ReplicatedStorage:WaitForChild("Shared").data.monstres.types)
+local Performance = require(ReplicatedStorage:WaitForChild("Shared").data.monstres.performance)
+local Pivots = require(ReplicatedStorage:WaitForChild("Shared").logic.monstres.Pivots)
 
 -- axes : les trois axes de la pièce dans le repère du modèle (pour l'échelle).
 type Piece = { part: BasePart, rel: CFrame, taille: Vector3, axes: { Vector3 } }
-type Articulation = { moteur: Motor6D, repere: CFrame, inverse: CFrame }
+-- reduit : part de l'angle conservée si le pivot est loin de son maillage (Pivots), nil : tout l'angle.
+type Articulation = {
+	moteur: Motor6D,
+	repere: CFrame,
+	inverse: CFrame,
+	dernier: CFrame?,
+	reduit: number?,
+	parent: Articulation?, -- articulation qui porte la pièce parente (nil : la pièce parente est la racine)
+	ancre: boolean?, -- attribut « Ancre » du Motor6D : la pièce reste à sa place de repos, quoi que fassent ses ancêtres
+}
 type Liaison = {
 	joint: JointInstance,
 	c0: CFrame,
@@ -27,14 +38,36 @@ export type Rig = {
 	racine: BasePart?, -- nil : modèle d'un bloc
 	racineRel: CFrame,
 	articulations: { [string]: Articulation },
+	ancrees: { Articulation }, -- celles marquées « Ancre », du parent à l'enfant
 	liaisons: { Liaison },
 	soudees: { Piece }, -- tenues par les joints : seule leur taille change
 	libres: { Piece }, -- déplacées une à une
 	parts: { BasePart }, -- celles de « libres », pour BulkMoveTo
 	echelle: Vector3,
+	bas: { BasePart }, -- pièces visibles proches du sol au repos : elles servent à poser le monstre (colle)
+	correction: number, -- décalage vertical (studs) appliqué par colle pour que le point le plus bas touche le sol
+	suivies: { BasePart }?, -- les pièces les plus basses dans la pose du moment : la mesure légère de colle ne lit que celles-là
 }
 
+-- Pièces à déplacer en une fois pour tous les monstres d'une image (BulkMoveTo unique), voir nouveauLot et envoyer.
+export type Lot = { parts: { BasePart }, cibles: { CFrame }, n: number }
+
 local ModelAnimator = {}
+
+-- Pièces suivies pour le contact au sol : au plus ce nombre, les plus basses au repos. Toutes les pièces visibles d'un
+-- modèle riggué de fiche (jusqu'à 47 maillages) doivent être suivies : une queue, une corne ou une tête qui devient
+-- le point le plus bas dans une pose (recul, mort sur le flanc) traversait le sol quand seules les pièces de la moitié
+-- basse comptaient (audit des fiches : jusqu'à 1,6 stud sous le sol à la mort). Coût : une lecture CFrame et Size par
+-- pièce et par image, à distance proche seulement (mesuré, voir le rapport).
+local BAS_MAX = 64
+-- Décalage maximal que colle peut imposer, en part de la hauteur : au-delà, la pose est fausse, pas le contact.
+local CORRECTION_MAX_PART = 0.35
+-- Même borne pour une mesure complète (mort, coup reçu, étourdissement, changement d'animation) : le corps s'y
+-- effondre ou bascule, et la pose du module peut l'enfoncer de plus d'un tiers de sa hauteur (audit des fiches :
+-- jusqu'à 1,6 stud sous le sol à la mort avec la borne de 0,35 seule). Un corps ne doit jamais rester dans le sol.
+local CORRECTION_MAX_COMPLETE = 0.9
+-- Part de l'écart résorbée à chaque image : le mouvement du pied reste lisse, le contact converge en 2 ou 3 images.
+local CORRECTION_VITESSE = 0.8
 
 local function axesDe(repere: CFrame, part: BasePart): { Vector3 }
 	local r = repere:ToObjectSpace(part.CFrame)
@@ -78,6 +111,21 @@ local function piece(repere: CFrame, part: BasePart): Piece
 	}
 end
 
+-- Part de l'angle conservée pour une articulation dont le pivot est loin de son maillage (nil : pivot bien placé).
+local function reduction(liste: { BasePart }?, pivot: Vector3, hauteur: number): number?
+	if liste == nil then
+		return nil
+	end
+	local mini = math.huge
+	for _, part in liste do
+		local l = part.CFrame:PointToObjectSpace(pivot)
+		local h = part.Size / 2
+		mini = math.min(mini, Pivots.distanceBoite(l.X, l.Y, l.Z, h.X, h.Y, h.Z))
+	end
+	local facteur = Pivots.facteur(mini, hauteur)
+	return if facteur < 1 then facteur else nil
+end
+
 -- Prépare les joints d'un modèle rigué et renvoie les pièces reliées à « Racine ».
 local function relier(
 	rig: Rig,
@@ -111,6 +159,19 @@ local function relier(
 			end
 		end
 	end
+	-- Maillages visibles par articulation : « Monstre_<id>__<Articulation>__<rôle> » (fiches).
+	local maillages: { [string]: { BasePart } } = {}
+	for _, item in model:GetDescendants() do
+		if item:IsA("BasePart") and item.Transparency < 1 then
+			local nom = string.match(item.Name, "__(.-)__")
+			if nom then
+				local liste = maillages[nom] or {}
+				maillages[nom] = liste
+				table.insert(liste, item)
+			end
+		end
+	end
+	local parents: { [BasePart]: Articulation } = {} -- articulation qui porte chaque pièce
 	local reliees: { [BasePart]: true } = { [racine] = true }
 	local vus: { [JointInstance]: true } = {}
 	local file = { racine }
@@ -131,11 +192,23 @@ local function relier(
 				})
 				if joint:IsA("Motor6D") then
 					local repereJoint = repere:ToObjectSpace(a.CFrame * joint.C0).Rotation
-					rig.articulations[joint.Name] = {
+					local art: Articulation = {
 						moteur = joint,
+						parent = parents[a],
+						ancre = joint:GetAttribute("Ancre") == true,
 						repere = repereJoint,
 						inverse = repereJoint:Inverse(),
+						reduit = reduction(
+							maillages[b.Name],
+							(a.CFrame * joint.C0).Position,
+							rig.hauteur
+						),
 					}
+					rig.articulations[joint.Name] = art
+					parents[b] = art
+					if art.ancre then
+						table.insert(rig.ancrees, art)
+					end
 				end
 			end
 			if not reliees[lien.autre] then
@@ -171,11 +244,35 @@ function ModelAnimator.new(model: Model): Rig
 		then CFrame.new(racine.Position.X, min.Y, racine.Position.Z) * racine.CFrame.Rotation
 		else CFrame.new((min.X + max.X) / 2, min.Y, (min.Z + max.Z) / 2)
 
+	-- Pièces visibles, les plus basses d'abord : au-delà de BAS_MAX, ce sont les plus hautes qu'on laisse de côté.
+	local candidates: { { part: BasePart, bas: number } } = {}
+	for _, part in parts do
+		if part.Transparency < 1 then
+			local cf, taille = part.CFrame, part.Size
+			local demiY = (
+				math.abs(cf.RightVector.Y) * taille.X
+				+ math.abs(cf.UpVector.Y) * taille.Y
+				+ math.abs(cf.LookVector.Y) * taille.Z
+			) / 2
+			table.insert(candidates, { part = part, bas = cf.Position.Y - demiY })
+		end
+	end
+	table.sort(candidates, function(a, b)
+		return a.bas < b.bas
+	end)
+	local bas: { BasePart } = {}
+	for i = 1, math.min(#candidates, BAS_MAX) do
+		table.insert(bas, candidates[i].part)
+	end
+
 	local rig: Rig = {
+		bas = bas,
+		correction = 0,
 		hauteur = math.max(0.2, max.Y - min.Y),
 		racine = racine,
 		racineRel = if racine then repere:ToObjectSpace(racine.CFrame) else CFrame.identity,
 		articulations = {},
+		ancrees = {},
 		liaisons = {},
 		soudees = {},
 		libres = {},
@@ -221,9 +318,10 @@ local function redimensionner(rig: Rig, s: Vector3)
 	end
 end
 
-local function versCFrame(t: Types.Transform, hauteur: number): CFrame
+local function versCFrame(t: Types.Transform, hauteur: number, reduit: number?): CFrame
+	local k = reduit or 1
 	return CFrame.new((t.x or 0) * hauteur, (t.y or 0) * hauteur, (t.z or 0) * hauteur)
-		* CFrame.fromOrientation(t.rx or 0, t.ry or 0, t.rz or 0)
+		* CFrame.fromOrientation((t.rx or 0) * k, (t.ry or 0) * k, (t.rz or 0) * k)
 end
 
 local function identiques(a: Types.Transform, b: Types.Transform): boolean
@@ -235,14 +333,110 @@ local function identiques(a: Types.Transform, b: Types.Transform): boolean
 		and a.rz == b.rz
 end
 
+-- Position de la pièce enfant de `art` par rapport à la racine, avec les Transform en cours (`repos` faux) ou au repos.
+local function chaine(art: Articulation, repos: boolean): CFrame
+	local joint = art.moteur
+	local avant = if art.parent then chaine(art.parent, repos) else CFrame.identity
+	local transform = if repos then CFrame.identity else joint.Transform
+	return avant * joint.C0 * transform * joint.C1:Inverse()
+end
+
+-- Transform qui remet la pièce de `art` à sa place de repos (par rapport à la racine) : ses ancêtres ont déjà bougé.
+local function ancrage(art: Articulation): CFrame
+	local joint = art.moteur
+	local parent = if art.parent then chaine(art.parent, false) else CFrame.identity
+	return joint.C0:Inverse() * parent:Inverse() * chaine(art, true) * joint.C1
+end
+
+-- Pose le monstre sur le sol d'après la dernière image : le point le plus bas de ses pièces basses doit toucher
+-- `solY`. Toujours relevé s'il s'enfonce ; abaissé seulement si `descendre` (repos, marche, coups, mort : pas
+-- les bonds, les charges ni les vols, qui quittent le sol exprès). À appeler avant `apply`, une fois par image.
+-- Pas de GetDescendants : la liste des pièces est faite à la construction.
+function ModelAnimator.colle(rig: Rig, solY: number, descendre: boolean, complete: boolean?)
+	local suivies = rig.suivies
+	local liste: { BasePart } = rig.bas
+	if not complete and suivies ~= nil then
+		liste = suivies
+	end
+	local plusBas = math.huge
+	-- Mesure complète : on retient aussi les pièces les plus basses de cette pose, pour les mesures légères suivantes.
+	local choix: { { part: BasePart, y: number } }? = if liste == rig.bas then {} else nil
+	local maxSuivies = Performance.colleSuivies
+	for _, part in liste do
+		local cf, taille = part.CFrame, part.Size
+		local demiY = (
+			math.abs(cf.RightVector.Y) * taille.X
+			+ math.abs(cf.UpVector.Y) * taille.Y
+			+ math.abs(cf.LookVector.Y) * taille.Z
+		) / 2
+		local y = cf.Position.Y - demiY
+		if y < plusBas then
+			plusBas = y
+		end
+		if choix then
+			-- Insertion dans une liste triée de taille bornée : pas de table.sort sur toutes les pièces.
+			local n = #choix
+			if n < maxSuivies or y < choix[n].y then
+				local k = math.min(n + 1, maxSuivies)
+				while k > 1 and choix[k - 1].y > y do
+					choix[k] = choix[k - 1]
+					k -= 1
+				end
+				choix[k] = { part = part, y = y }
+			end
+		end
+	end
+	if choix then
+		local nouvelles = table.create(#choix)
+		for i, c in choix do
+			nouvelles[i] = c.part
+		end
+		rig.suivies = nouvelles
+	end
+	if plusBas == math.huge then
+		return
+	end
+	local ecart = plusBas - solY -- > 0 : le monstre flotte
+	if ecart < 0 or descendre then
+		local borne = rig.hauteur
+			* (if complete then CORRECTION_MAX_COMPLETE else CORRECTION_MAX_PART)
+		rig.correction = math.clamp(rig.correction - ecart * CORRECTION_VITESSE, -borne, borne)
+	end
+end
+
+function ModelAnimator.nouveauLot(): Lot
+	return { parts = {}, cibles = {}, n = 0 }
+end
+
+-- Déplace d'un coup les pièces libres de tous les monstres posées dans le lot, puis le vide.
+function ModelAnimator.envoyer(lot: Lot)
+	if lot.n > 0 then
+		Workspace:BulkMoveTo(lot.parts, lot.cibles, Enum.BulkMoveMode.FireCFrameChanged)
+		table.clear(lot.parts)
+		table.clear(lot.cibles)
+		lot.n = 0
+	end
+end
+
 -- sol : point au sol sous le monstre, orienté comme lui.
-function ModelAnimator.apply(rig: Rig, sol: CFrame, pose: Types.Pose, echelle: Types.Echelle?)
+-- `lot` : s'il est donné, les pièces libres y sont ajoutées au lieu d'être déplacées tout de suite (voir envoyer).
+function ModelAnimator.apply(
+	rig: Rig,
+	sol: CFrame,
+	pose: Types.Pose,
+	echelle: Types.Echelle?,
+	lot: Lot?
+)
 	local s = if echelle then Vector3.new(echelle.x, echelle.y, echelle.z) else Vector3.one
-	if (s - rig.echelle).Magnitude > 0.002 then
+	if (s - rig.echelle).Magnitude > Performance.seuilEchelle then
 		redimensionner(rig, s)
 	end
 	local racine = rig.racine
 	local base = sol
+	if rig.correction ~= 0 then
+		sol = sol * CFrame.new(0, rig.correction, 0)
+		base = sol
+	end
 	if racine == nil then
 		-- Modèle d'un bloc : tout le corps suit le décalage de la racine, puis celui du corps
 		-- (ou, à défaut, du bassin : c'est lui qui rebondit à la marche d'un quadrupède).
@@ -266,17 +460,39 @@ function ModelAnimator.apply(rig: Rig, sol: CFrame, pose: Types.Pose, echelle: T
 		racine.CFrame = base * rig.racineRel
 		for nom, art in rig.articulations do
 			local t = pose[nom]
-			art.moteur.Transform = if t
-				then art.inverse * versCFrame(t, rig.hauteur) * art.repere
+			local transform = if t
+				then art.inverse * versCFrame(t, rig.hauteur, art.reduit) * art.repere
 				else CFrame.identity
+			-- Une propriété réécrite à l'identique coûte quand même : on n'écrit que ce qui a bougé.
+			if transform ~= art.dernier then
+				art.dernier = transform
+				art.moteur.Transform = transform
+			end
+		end
+		for _, art in rig.ancrees do
+			local transform = ancrage(art)
+			if transform ~= art.dernier then
+				art.dernier = transform
+				art.moteur.Transform = transform
+			end
 		end
 	end
-	if #rig.libres > 0 then
-		local cibles = table.create(#rig.libres, CFrame.identity)
-		for i, item in rig.libres do
-			cibles[i] = base * CFrame.new(item.rel.Position * s) * item.rel.Rotation
+	local nombre = #rig.libres
+	if nombre > 0 then
+		if lot then
+			local parts, cibles, n = lot.parts, lot.cibles, lot.n
+			for i, item in rig.libres do
+				parts[n + i] = item.part
+				cibles[n + i] = base * CFrame.new(item.rel.Position * s) * item.rel.Rotation
+			end
+			lot.n = n + nombre
+		else
+			local cibles = table.create(nombre, CFrame.identity)
+			for i, item in rig.libres do
+				cibles[i] = base * CFrame.new(item.rel.Position * s) * item.rel.Rotation
+			end
+			Workspace:BulkMoveTo(rig.parts, cibles, Enum.BulkMoveMode.FireCFrameChanged)
 		end
-		Workspace:BulkMoveTo(rig.parts, cibles, Enum.BulkMoveMode.FireCFrameChanged)
 	end
 end
 

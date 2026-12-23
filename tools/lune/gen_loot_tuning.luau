@@ -16,6 +16,8 @@ local Bestiary = require("../../src/shared/data/Bestiary")
 local MaterialData = require("../../src/shared/data/MaterialData")
 local EquipmentData = require("../../src/shared/data/EquipmentData")
 local LootPity = require("../../src/shared/logic/LootPity")
+local CreatureLoot = require("../../src/shared/logic/CreatureLoot")
+local MaterialDrops = require("../../src/shared/data/MaterialDrops")
 local Seeded = require("../../src/shared/logic/Seeded")
 
 local OUTPUT = "src/shared/data/LootTuning.lua"
@@ -24,23 +26,21 @@ local OUTPUT = "src/shared/data/LootTuning.lua"
 local TIER_SIZE = 25
 local MIN_TIER = 1
 local MAX_TIER = 8
--- Référence : tranche 5 (niveaux 101 à 125), la dernière dont le catalogue couvre encore la fourchette
--- de matériaux (le niveau 120 mesuré dans l'audit est dans cette tranche).
+-- Référence : tranche 5 (niveaux 101 à 125), celle dont la fourchette de silhouette sert aux tranches
+-- supérieures (CreatureLoot.GENERIC_MAX_TIER).
 local REFERENCE_TIER = 5
 local MIN_MULTIPLIER = 1
--- Plafond relevé de 4 à 15 (décision utilisateur, « monter les probabilités jusqu'à ce que ce soit correct »).
--- Le monstre de tranche 6+ n'a plus de matériau de silhouette : seul le canal essence (5 %, quantité 1)
--- alimente le butin, donc il faut un multiplicateur d'au moins 14 pour atteindre 0,70 matériau par tirage.
--- 15 laisse une marge et reste borné. Voir docs/butin_correction.md, section 1.
+-- Plafond conservé à 15 (garde-fou) : depuis les drops uniques et le plafonnement de la fourchette de
+-- silhouette, toutes les tranches mesurent à peu près la référence et leur multiplicateur vaut 1.
 local MAX_MULTIPLIER = 15
 -- Écart toléré avec la référence (bruit d'échantillonnage) : en dessous, la tranche est jugée conforme
 -- et son multiplicateur reste 1. Une tranche qui dépasse la référence n'est jamais réduite.
 local TOLERANCE = 0.05
 local MONSTER_TRIALS = 20000
 
--- Monstre normal (LootService.monsterDrop) : matériau de silhouette 45 %, essence 5 %.
-local MATERIAL_CHANCE = 0.45
-local ESSENCE_CHANCE = 0.05
+-- Monstre normal (LootService.monsterDrop) : drops uniques (non corrigés), puis silhouette et essence.
+local MATERIAL_CHANCE = CreatureLoot.GENERIC_CHANCE
+local ESSENCE_CHANCE = CreatureLoot.ESSENCE_CHANCE
 
 -- Boss (LootService.bossDrop) : trois essais d'équipement, chance 0,45 puis divisée par 2,5 à chaque essai.
 local BOSS_CHANCE = 0.45
@@ -108,10 +108,13 @@ local function monsterUnitsPerDrop(tier: number, multiplier: number): number
 	local total = 0
 	for _ = 1, MONSTER_TRIALS do
 		local specimen = allSpecies[1 + math.floor(rng() * #allSpecies) % #allSpecies]
+		for _, drop in CreatureLoot.roll(MaterialDrops.bySpecies, specimen.id, rng) do
+			total += drop.count
+		end
 		if rng() < MATERIAL_CHANCE then
 			local pool = {}
 			for _, material in silhouetteDrops[specimen.silhouette] or {} do
-				if material.level <= tier * 2 and material.level >= tier * 2 - 3 then
+				if CreatureLoot.genericFits(material.level, tier) then
 					table.insert(pool, material)
 				end
 			end

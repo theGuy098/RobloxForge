@@ -1,0 +1,1721 @@
+{
+ "planche": "planche_feuilles.png",
+ "arbres": [
+  {
+   "id": "erable_fourchu_01",
+   "essence": "erable_fourchu",
+   "age": "jeune",
+   "graine": 1100,
+   "taille": [
+    12.9,
+    15.9,
+    12.4
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    2470,
+    607,
+    153
+   ],
+   "lot": 1
+  },
+  {
+   "id": "erable_fourchu_02",
+   "essence": "erable_fourchu",
+   "age": "adulte",
+   "graine": 100,
+   "taille": [
+    22.9,
+    27.3,
+    23.7
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    4744,
+    1188,
+    358
+   ],
+   "lot": 1
+  },
+  {
+   "id": "erable_fourchu_03",
+   "essence": "erable_fourchu",
+   "age": "adulte",
+   "graine": 200,
+   "taille": [
+    22.3,
+    26.7,
+    21.3
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    4713,
+    1177,
+    356
+   ],
+   "lot": 1
+  },
+  {
+   "id": "erable_fourchu_04",
+   "essence": "erable_fourchu",
+   "age": "ancien",
+   "graine": 300,
+   "taille": [
+    27.2,
+    29.7,
+    26.1
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    5187,
+    1364,
+    458
+   ],
+   "lot": 1
+  },
+  {
+   "id": "erable_elance_01",
+   "essence": "erable_elance",
+   "age": "jeune",
+   "graine": 1101,
+   "taille": [
+    11.3,
+    16.6,
+    12.7
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    2275,
+    577,
+    142
+   ],
+   "lot": 1
+  },
+  {
+   "id": "erable_elance_02",
+   "essence": "erable_elance",
+   "age": "adulte",
+   "graine": 101,
+   "taille": [
+    20.7,
+    26.9,
+    22.1
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    4208,
+    1141,
+    348
+   ],
+   "lot": 1
+  },
+  {
+   "id": "erable_elance_03",
+   "essence": "erable_elance",
+   "age": "adulte",
+   "graine": 201,
+   "taille": [
+    19.8,
+    26.7,
+    20.7
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    4212,
+    1154,
+    360
+   ],
+   "lot": 1
+  },
+  {
+   "id": "erable_elance_04",
+   "essence": "erable_elance",
+   "age": "ancien",
+   "graine": 301,
+   "taille": [
+    23.6,
+    28.4,
+    21.7
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "antique_couronne"
+   ],
+   "triangles": [
+    4724,
+    1310,
+    420
+   ],
+   "lot": 1
+  },
+  {
+   "id": "chene_01",
+   "essence": "chene",
+   "age": "jeune",
+   "graine": 1102,
+   "taille": [
+    18.3,
+    15.0,
+    16.2
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": [
+    2639,
+    699,
+    206
+   ],
+   "lot": 1
+  },
+  {
+   "id": "chene_02",
+   "essence": "chene",
+   "age": "adulte",
+   "graine": 102,
+   "taille": [
+    31.1,
+    26.7,
+    29.7
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": [
+    5070,
+    1394,
+    532
+   ],
+   "lot": 1
+  },
+  {
+   "id": "chene_03",
+   "essence": "chene",
+   "age": "adulte",
+   "graine": 202,
+   "taille": [
+    29.4,
+    26.6,
+    30.1
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": [
+    5046,
+    1364,
+    544
+   ],
+   "lot": 1
+  },
+  {
+   "id": "chene_04",
+   "essence": "chene",
+   "age": "ancien",
+   "graine": 302,
+   "taille": [
+    35.7,
+    27.5,
+    34.2
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel",
+    "sylve_grise"
+   ],
+   "triangles": [
+    5495,
+    1513,
+    693
+   ],
+   "lot": 1
+  },
+  {
+   "id": "orme_01",
+   "essence": "orme",
+   "age": "jeune",
+   "graine": 1103,
+   "taille": [
+    13.3,
+    18.9,
+    13.4
+   ],
+   "biomes": [
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    2518,
+    613,
+    153
+   ],
+   "lot": 1
+  },
+  {
+   "id": "orme_02",
+   "essence": "orme",
+   "age": "adulte",
+   "graine": 103,
+   "taille": [
+    24.5,
+    31.1,
+    25.6
+   ],
+   "biomes": [
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    4732,
+    1186,
+    396
+   ],
+   "lot": 1
+  },
+  {
+   "id": "orme_03",
+   "essence": "orme",
+   "age": "adulte",
+   "graine": 203,
+   "taille": [
+    25.0,
+    30.9,
+    26.7
+   ],
+   "biomes": [
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    4717,
+    1204,
+    396
+   ],
+   "lot": 1
+  },
+  {
+   "id": "orme_04",
+   "essence": "orme",
+   "age": "ancien",
+   "graine": 303,
+   "taille": [
+    32.6,
+    33.9,
+    29.5
+   ],
+   "biomes": [
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    5253,
+    1400,
+    516
+   ],
+   "lot": 1
+  },
+  {
+   "id": "frene_01",
+   "essence": "frene",
+   "age": "jeune",
+   "graine": 1104,
+   "taille": [
+    11.7,
+    18.9,
+    11.0
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    2078,
+    512,
+    126
+   ],
+   "lot": 1
+  },
+  {
+   "id": "frene_02",
+   "essence": "frene",
+   "age": "adulte",
+   "graine": 104,
+   "taille": [
+    20.3,
+    29.8,
+    19.3
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    3787,
+    994,
+    312
+   ],
+   "lot": 1
+  },
+  {
+   "id": "frene_03",
+   "essence": "frene",
+   "age": "adulte",
+   "graine": 204,
+   "taille": [
+    19.8,
+    32.2,
+    18.8
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    3802,
+    1010,
+    312
+   ],
+   "lot": 1
+  },
+  {
+   "id": "frene_04",
+   "essence": "frene",
+   "age": "ancien",
+   "graine": 304,
+   "taille": [
+    21.8,
+    33.5,
+    22.8
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4242,
+    1167,
+    358
+   ],
+   "lot": 1
+  },
+  {
+   "id": "chataignier_01",
+   "essence": "chataignier",
+   "age": "jeune",
+   "graine": 1105,
+   "taille": [
+    16.0,
+    17.9,
+    16.8
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    2230,
+    625,
+    196
+   ],
+   "lot": 2
+  },
+  {
+   "id": "chataignier_02",
+   "essence": "chataignier",
+   "age": "adulte",
+   "graine": 105,
+   "taille": [
+    27.9,
+    28.5,
+    27.3
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4186,
+    1175,
+    440
+   ],
+   "lot": 2
+  },
+  {
+   "id": "chataignier_03",
+   "essence": "chataignier",
+   "age": "adulte",
+   "graine": 205,
+   "taille": [
+    31.3,
+    28.3,
+    27.3
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4180,
+    1173,
+    488
+   ],
+   "lot": 2
+  },
+  {
+   "id": "chataignier_04",
+   "essence": "chataignier",
+   "age": "ancien",
+   "graine": 305,
+   "taille": [
+    28.6,
+    31.1,
+    31.4
+   ],
+   "biomes": [
+    "rives",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4588,
+    1303,
+    701
+   ],
+   "lot": 2
+  },
+  {
+   "id": "noyer_01",
+   "essence": "noyer",
+   "age": "jeune",
+   "graine": 1106,
+   "taille": [
+    17.5,
+    14.9,
+    16.4
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    2012,
+    517,
+    144
+   ],
+   "lot": 2
+  },
+  {
+   "id": "noyer_02",
+   "essence": "noyer",
+   "age": "adulte",
+   "graine": 106,
+   "taille": [
+    23.9,
+    23.0,
+    26.3
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3572,
+    944,
+    318
+   ],
+   "lot": 2
+  },
+  {
+   "id": "noyer_03",
+   "essence": "noyer",
+   "age": "adulte",
+   "graine": 206,
+   "taille": [
+    22.6,
+    23.9,
+    26.6
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3585,
+    967,
+    332
+   ],
+   "lot": 2
+  },
+  {
+   "id": "noyer_04",
+   "essence": "noyer",
+   "age": "ancien",
+   "graine": 306,
+   "taille": [
+    29.7,
+    24.5,
+    29.2
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3885,
+    1066,
+    395
+   ],
+   "lot": 2
+  },
+  {
+   "id": "saule_01",
+   "essence": "saule",
+   "age": "jeune",
+   "graine": 1107,
+   "taille": [
+    12.4,
+    12.8,
+    9.7
+   ],
+   "biomes": [
+    "rives",
+    "brume_noire"
+   ],
+   "triangles": [
+    2093,
+    609,
+    218
+   ],
+   "lot": 2
+  },
+  {
+   "id": "saule_02",
+   "essence": "saule",
+   "age": "adulte",
+   "graine": 107,
+   "taille": [
+    18.4,
+    20.6,
+    17.2
+   ],
+   "biomes": [
+    "rives",
+    "brume_noire"
+   ],
+   "triangles": [
+    3770,
+    1083,
+    446
+   ],
+   "lot": 2
+  },
+  {
+   "id": "saule_03",
+   "essence": "saule",
+   "age": "adulte",
+   "graine": 207,
+   "taille": [
+    18.9,
+    20.0,
+    20.3
+   ],
+   "biomes": [
+    "rives",
+    "brume_noire"
+   ],
+   "triangles": [
+    3790,
+    1095,
+    454
+   ],
+   "lot": 2
+  },
+  {
+   "id": "saule_04",
+   "essence": "saule",
+   "age": "ancien",
+   "graine": 307,
+   "taille": [
+    21.9,
+    21.2,
+    26.1
+   ],
+   "biomes": [
+    "rives",
+    "brume_noire"
+   ],
+   "triangles": [
+    4247,
+    1217,
+    494
+   ],
+   "lot": 2
+  },
+  {
+   "id": "cerisier_01",
+   "essence": "cerisier",
+   "age": "jeune",
+   "graine": 1108,
+   "taille": [
+    14.0,
+    11.5,
+    15.1
+   ],
+   "biomes": [
+    "rives",
+    "antique_couronne"
+   ],
+   "triangles": [
+    2234,
+    538,
+    129
+   ],
+   "lot": 2
+  },
+  {
+   "id": "cerisier_02",
+   "essence": "cerisier",
+   "age": "adulte",
+   "graine": 108,
+   "taille": [
+    22.9,
+    18.9,
+    22.3
+   ],
+   "biomes": [
+    "rives",
+    "antique_couronne"
+   ],
+   "triangles": [
+    3985,
+    988,
+    290
+   ],
+   "lot": 2
+  },
+  {
+   "id": "cerisier_03",
+   "essence": "cerisier",
+   "age": "adulte",
+   "graine": 208,
+   "taille": [
+    24.1,
+    18.8,
+    24.3
+   ],
+   "biomes": [
+    "rives",
+    "antique_couronne"
+   ],
+   "triangles": [
+    3956,
+    987,
+    296
+   ],
+   "lot": 2
+  },
+  {
+   "id": "cerisier_04",
+   "essence": "cerisier",
+   "age": "ancien",
+   "graine": 308,
+   "taille": [
+    26.7,
+    21.2,
+    25.6
+   ],
+   "biomes": [
+    "rives",
+    "antique_couronne"
+   ],
+   "triangles": [
+    4468,
+    1181,
+    402
+   ],
+   "lot": 2
+  },
+  {
+   "id": "bouleau_01",
+   "essence": "bouleau",
+   "age": "jeune",
+   "graine": 1109,
+   "taille": [
+    9.0,
+    16.9,
+    8.7
+   ],
+   "biomes": [
+    "sylve_grise",
+    "couronne_blanche",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    2258,
+    516,
+    132
+   ],
+   "lot": 2
+  },
+  {
+   "id": "bouleau_02",
+   "essence": "bouleau",
+   "age": "adulte",
+   "graine": 109,
+   "taille": [
+    13.3,
+    27.7,
+    14.0
+   ],
+   "biomes": [
+    "sylve_grise",
+    "couronne_blanche",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4167,
+    1027,
+    250
+   ],
+   "lot": 2
+  },
+  {
+   "id": "bouleau_03",
+   "essence": "bouleau",
+   "age": "adulte",
+   "graine": 209,
+   "taille": [
+    13.8,
+    27.8,
+    13.9
+   ],
+   "biomes": [
+    "sylve_grise",
+    "couronne_blanche",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4190,
+    999,
+    256
+   ],
+   "lot": 2
+  },
+  {
+   "id": "bouleau_04",
+   "essence": "bouleau",
+   "age": "ancien",
+   "graine": 309,
+   "taille": [
+    17.3,
+    30.9,
+    16.1
+   ],
+   "biomes": [
+    "sylve_grise",
+    "couronne_blanche",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4736,
+    1226,
+    370
+   ],
+   "lot": 2
+  },
+  {
+   "id": "peuplier_01",
+   "essence": "peuplier",
+   "age": "jeune",
+   "graine": 1110,
+   "taille": [
+    6.1,
+    22.4,
+    6.7
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    2098,
+    589,
+    134
+   ],
+   "lot": 3
+  },
+  {
+   "id": "peuplier_02",
+   "essence": "peuplier",
+   "age": "adulte",
+   "graine": 110,
+   "taille": [
+    9.7,
+    37.5,
+    10.0
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3730,
+    1022,
+    300
+   ],
+   "lot": 3
+  },
+  {
+   "id": "peuplier_03",
+   "essence": "peuplier",
+   "age": "adulte",
+   "graine": 210,
+   "taille": [
+    10.3,
+    36.7,
+    9.7
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3724,
+    1025,
+    296
+   ],
+   "lot": 3
+  },
+  {
+   "id": "peuplier_04",
+   "essence": "peuplier",
+   "age": "ancien",
+   "graine": 310,
+   "taille": [
+    10.9,
+    40.3,
+    11.4
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    4048,
+    1111,
+    346
+   ],
+   "lot": 3
+  },
+  {
+   "id": "pommier_01",
+   "essence": "pommier",
+   "age": "jeune",
+   "graine": 1111,
+   "taille": [
+    9.4,
+    9.2,
+    10.4
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    1868,
+    432,
+    96
+   ],
+   "lot": 3
+  },
+  {
+   "id": "pommier_02",
+   "essence": "pommier",
+   "age": "adulte",
+   "graine": 111,
+   "taille": [
+    16.2,
+    15.2,
+    16.0
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3275,
+    779,
+    210
+   ],
+   "lot": 3
+  },
+  {
+   "id": "pommier_03",
+   "essence": "pommier",
+   "age": "adulte",
+   "graine": 211,
+   "taille": [
+    16.1,
+    15.0,
+    15.7
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3246,
+    758,
+    214
+   ],
+   "lot": 3
+  },
+  {
+   "id": "pommier_04",
+   "essence": "pommier",
+   "age": "ancien",
+   "graine": 311,
+   "taille": [
+    17.5,
+    17.4,
+    19.0
+   ],
+   "biomes": [
+    "champs_de_sel",
+    "rives"
+   ],
+   "triangles": [
+    3576,
+    839,
+    300
+   ],
+   "lot": 3
+  },
+  {
+   "id": "hetre_01",
+   "essence": "hetre",
+   "age": "jeune",
+   "graine": 1112,
+   "taille": [
+    13.6,
+    20.1,
+    11.9
+   ],
+   "biomes": [
+    "sylve_grise",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    2399,
+    644,
+    180
+   ],
+   "lot": 3
+  },
+  {
+   "id": "hetre_02",
+   "essence": "hetre",
+   "age": "adulte",
+   "graine": 112,
+   "taille": [
+    21.9,
+    32.7,
+    21.8
+   ],
+   "biomes": [
+    "sylve_grise",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4744,
+    1316,
+    428
+   ],
+   "lot": 3
+  },
+  {
+   "id": "hetre_03",
+   "essence": "hetre",
+   "age": "adulte",
+   "graine": 212,
+   "taille": [
+    21.9,
+    31.5,
+    21.6
+   ],
+   "biomes": [
+    "sylve_grise",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    4744,
+    1312,
+    418
+   ],
+   "lot": 3
+  },
+  {
+   "id": "hetre_04",
+   "essence": "hetre",
+   "age": "ancien",
+   "graine": 312,
+   "taille": [
+    23.3,
+    34.6,
+    25.5
+   ],
+   "biomes": [
+    "sylve_grise",
+    "champs_de_sel"
+   ],
+   "triangles": [
+    5254,
+    1489,
+    508
+   ],
+   "lot": 3
+  },
+  {
+   "id": "acacia_01",
+   "essence": "acacia",
+   "age": "jeune",
+   "graine": 1113,
+   "taille": [
+    14.0,
+    12.1,
+    14.5
+   ],
+   "biomes": [
+    "sablerune"
+   ],
+   "triangles": [
+    2060,
+    465,
+    114
+   ],
+   "lot": 3
+  },
+  {
+   "id": "acacia_02",
+   "essence": "acacia",
+   "age": "adulte",
+   "graine": 113,
+   "taille": [
+    25.7,
+    19.6,
+    26.7
+   ],
+   "biomes": [
+    "sablerune"
+   ],
+   "triangles": [
+    3476,
+    854,
+    242
+   ],
+   "lot": 3
+  },
+  {
+   "id": "acacia_03",
+   "essence": "acacia",
+   "age": "adulte",
+   "graine": 213,
+   "taille": [
+    25.3,
+    19.2,
+    28.7
+   ],
+   "biomes": [
+    "sablerune"
+   ],
+   "triangles": [
+    3498,
+    847,
+    246
+   ],
+   "lot": 3
+  },
+  {
+   "id": "acacia_04",
+   "essence": "acacia",
+   "age": "ancien",
+   "graine": 313,
+   "taille": [
+    31.1,
+    21.4,
+    29.8
+   ],
+   "biomes": [
+    "sablerune"
+   ],
+   "triangles": [
+    3842,
+    996,
+    342
+   ],
+   "lot": 3
+  },
+  {
+   "id": "arbre_mort_01",
+   "essence": "arbre_mort",
+   "age": "jeune",
+   "graine": 1114,
+   "taille": [
+    9.4,
+    13.7,
+    8.2
+   ],
+   "biomes": [
+    "brume_noire",
+    "cendres_vives",
+    "col_noir",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    1175,
+    250,
+    36
+   ],
+   "lot": 3
+  },
+  {
+   "id": "arbre_mort_02",
+   "essence": "arbre_mort",
+   "age": "adulte",
+   "graine": 114,
+   "taille": [
+    13.8,
+    23.3,
+    14.7
+   ],
+   "biomes": [
+    "brume_noire",
+    "cendres_vives",
+    "col_noir",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    1721,
+    483,
+    132
+   ],
+   "lot": 3
+  },
+  {
+   "id": "arbre_mort_03",
+   "essence": "arbre_mort",
+   "age": "adulte",
+   "graine": 214,
+   "taille": [
+    14.4,
+    23.7,
+    13.2
+   ],
+   "biomes": [
+    "brume_noire",
+    "cendres_vives",
+    "col_noir",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    1729,
+    441,
+    126
+   ],
+   "lot": 3
+  },
+  {
+   "id": "arbre_mort_04",
+   "essence": "arbre_mort",
+   "age": "ancien",
+   "graine": 314,
+   "taille": [
+    16.7,
+    24.1,
+    14.9
+   ],
+   "biomes": [
+    "brume_noire",
+    "cendres_vives",
+    "col_noir",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    1829,
+    510,
+    156
+   ],
+   "lot": 3
+  },
+  {
+   "id": "cypres_01",
+   "essence": "cypres",
+   "age": "jeune",
+   "graine": 1115,
+   "taille": [
+    5.2,
+    17.9,
+    5.2
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne"
+   ],
+   "triangles": [
+    1902,
+    520,
+    121
+   ],
+   "lot": 4
+  },
+  {
+   "id": "cypres_02",
+   "essence": "cypres",
+   "age": "adulte",
+   "graine": 115,
+   "taille": [
+    7.7,
+    29.0,
+    7.9
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne"
+   ],
+   "triangles": [
+    3401,
+    924,
+    248
+   ],
+   "lot": 4
+  },
+  {
+   "id": "cypres_03",
+   "essence": "cypres",
+   "age": "adulte",
+   "graine": 215,
+   "taille": [
+    7.9,
+    29.5,
+    7.7
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne"
+   ],
+   "triangles": [
+    3379,
+    920,
+    250
+   ],
+   "lot": 4
+  },
+  {
+   "id": "cypres_04",
+   "essence": "cypres",
+   "age": "ancien",
+   "graine": 315,
+   "taille": [
+    8.8,
+    31.8,
+    9.4
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne"
+   ],
+   "triangles": [
+    3744,
+    1022,
+    280
+   ],
+   "lot": 4
+  },
+  {
+   "id": "pin_sylvestre_01",
+   "essence": "pin_sylvestre",
+   "age": "jeune",
+   "graine": 1116,
+   "taille": [
+    9.7,
+    20.7,
+    10.6
+   ],
+   "biomes": [
+    "col_noir",
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    1752,
+    462,
+    112
+   ],
+   "lot": 4
+  },
+  {
+   "id": "pin_sylvestre_02",
+   "essence": "pin_sylvestre",
+   "age": "adulte",
+   "graine": 116,
+   "taille": [
+    18.1,
+    33.7,
+    17.1
+   ],
+   "biomes": [
+    "col_noir",
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    3290,
+    868,
+    238
+   ],
+   "lot": 4
+  },
+  {
+   "id": "pin_sylvestre_03",
+   "essence": "pin_sylvestre",
+   "age": "adulte",
+   "graine": 216,
+   "taille": [
+    19.7,
+    33.4,
+    17.3
+   ],
+   "biomes": [
+    "col_noir",
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    3260,
+    864,
+    238
+   ],
+   "lot": 4
+  },
+  {
+   "id": "pin_sylvestre_04",
+   "essence": "pin_sylvestre",
+   "age": "ancien",
+   "graine": 316,
+   "taille": [
+    20.6,
+    36.9,
+    19.1
+   ],
+   "biomes": [
+    "col_noir",
+    "rives",
+    "sylve_grise"
+   ],
+   "triangles": [
+    3592,
+    989,
+    314
+   ],
+   "lot": 4
+  },
+  {
+   "id": "cedre_01",
+   "essence": "cedre",
+   "age": "jeune",
+   "graine": 1117,
+   "taille": [
+    15.3,
+    19.4,
+    16.3
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne",
+    "col_noir"
+   ],
+   "triangles": [
+    2580,
+    722,
+    220
+   ],
+   "lot": 4
+  },
+  {
+   "id": "cedre_02",
+   "essence": "cedre",
+   "age": "adulte",
+   "graine": 117,
+   "taille": [
+    29.8,
+    31.1,
+    28.5
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne",
+    "col_noir"
+   ],
+   "triangles": [
+    4616,
+    1303,
+    584
+   ],
+   "lot": 4
+  },
+  {
+   "id": "cedre_03",
+   "essence": "cedre",
+   "age": "adulte",
+   "graine": 217,
+   "taille": [
+    29.8,
+    31.8,
+    28.6
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne",
+    "col_noir"
+   ],
+   "triangles": [
+    4614,
+    1307,
+    575
+   ],
+   "lot": 4
+  },
+  {
+   "id": "cedre_04",
+   "essence": "cedre",
+   "age": "ancien",
+   "graine": 317,
+   "taille": [
+    32.1,
+    34.7,
+    32.4
+   ],
+   "biomes": [
+    "sablerune",
+    "antique_couronne",
+    "col_noir"
+   ],
+   "triangles": [
+    5062,
+    1430,
+    777
+   ],
+   "lot": 4
+  },
+  {
+   "id": "sapin_01",
+   "essence": "sapin",
+   "age": "jeune",
+   "graine": 1118,
+   "taille": [
+    10.9,
+    20.3,
+    10.5
+   ],
+   "biomes": [
+    "col_noir",
+    "sylve_grise",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    2808,
+    785,
+    209
+   ],
+   "lot": 4
+  },
+  {
+   "id": "sapin_02",
+   "essence": "sapin",
+   "age": "adulte",
+   "graine": 118,
+   "taille": [
+    18.5,
+    33.1,
+    17.6
+   ],
+   "biomes": [
+    "col_noir",
+    "sylve_grise",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    4900,
+    1363,
+    380
+   ],
+   "lot": 4
+  },
+  {
+   "id": "sapin_03",
+   "essence": "sapin",
+   "age": "adulte",
+   "graine": 218,
+   "taille": [
+    18.8,
+    33.1,
+    17.6
+   ],
+   "biomes": [
+    "col_noir",
+    "sylve_grise",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    4896,
+    1361,
+    386
+   ],
+   "lot": 4
+  },
+  {
+   "id": "sapin_04",
+   "essence": "sapin",
+   "age": "ancien",
+   "graine": 318,
+   "taille": [
+    21.2,
+    36.2,
+    19.9
+   ],
+   "biomes": [
+    "col_noir",
+    "sylve_grise",
+    "couronne_blanche"
+   ],
+   "triangles": [
+    5366,
+    1493,
+    438
+   ],
+   "lot": 4
+  },
+  {
+   "id": "epicea_01",
+   "essence": "epicea",
+   "age": "jeune",
+   "graine": 1119,
+   "taille": [
+    7.4,
+    22.4,
+    8.0
+   ],
+   "biomes": [
+    "col_noir",
+    "couronne_blanche",
+    "sylve_grise"
+   ],
+   "triangles": [
+    2789,
+    787,
+    201
+   ],
+   "lot": 4
+  },
+  {
+   "id": "epicea_02",
+   "essence": "epicea",
+   "age": "adulte",
+   "graine": 119,
+   "taille": [
+    13.6,
+    36.7,
+    12.6
+   ],
+   "biomes": [
+    "col_noir",
+    "couronne_blanche",
+    "sylve_grise"
+   ],
+   "triangles": [
+    4736,
+    1325,
+    364
+   ],
+   "lot": 4
+  },
+  {
+   "id": "epicea_03",
+   "essence": "epicea",
+   "age": "adulte",
+   "graine": 219,
+   "taille": [
+    13.1,
+    36.7,
+    13.2
+   ],
+   "biomes": [
+    "col_noir",
+    "couronne_blanche",
+    "sylve_grise"
+   ],
+   "triangles": [
+    4740,
+    1329,
+    372
+   ],
+   "lot": 4
+  },
+  {
+   "id": "epicea_04",
+   "essence": "epicea",
+   "age": "ancien",
+   "graine": 319,
+   "taille": [
+    14.3,
+    40.3,
+    15.4
+   ],
+   "biomes": [
+    "col_noir",
+    "couronne_blanche",
+    "sylve_grise"
+   ],
+   "triangles": [
+    5194,
+    1458,
+    410
+   ],
+   "lot": 4
+  }
+ ]
+}

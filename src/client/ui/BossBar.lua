@@ -2,10 +2,14 @@
 -- Barre de vie du boss en haut de l'écran : apparaît quand on combat un boss (proche ou déjà blessé).
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local HudLayout = require(Shared.logic.HudLayout)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
 
 local BossBar = {}
 
@@ -40,6 +44,7 @@ local function findBoss(root: BasePart): BasePart?
 end
 
 function BossBar.start()
+	local touch = TouchMode.isTouch()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "BossBar"
 	gui.ResetOnSpawn = false
@@ -49,6 +54,13 @@ function BossBar.start()
 	local holder = Theme.frame(gui, Color3.fromRGB(20, 14, 12), UDim2.new(0.42, 0, 0, 44))
 	holder.AnchorPoint = Vector2.new(0.5, 0)
 	holder.Position = UDim2.new(0.5, 0, 0, 12)
+	if touch then
+		-- Tactile : bande du haut lue dans HudLayout (à droite de la minimap, à gauche des boutons de
+		-- combat), sous la barre Roblox. Le guide s'efface pendant que la barre est visible.
+		holder.AnchorPoint = Vector2.new(0, 0)
+		holder.Position = UDim2.fromOffset(HudLayout.band.left, HudLayout.band.top)
+		holder.Size = UDim2.fromOffset(HudLayout.band.width, 44)
+	end
 	holder.BackgroundTransparency = 0.25
 	holder.Visible = false
 	Theme.corner(holder, 10)
@@ -61,16 +73,28 @@ function BossBar.start()
 	title.TextXAlignment = Enum.TextXAlignment.Center
 	title.Font = Theme.fonts.title
 	title.TextStrokeTransparency = 0.5
+	if touch then
+		-- Bande étroite : un nom long se réduit au lieu de passer sur la barre de vie.
+		title.TextScaled = true
+		local titleLimit = Instance.new("UITextSizeConstraint")
+		titleLimit.MinTextSize = 12
+		titleLimit.MaxTextSize = 16
+		titleLimit.Parent = title
+	end
 
 	local back, setRatio = Theme.bar(holder, Color3.fromRGB(205, 52, 44), 14)
 	back.Position = UDim2.new(0, 10, 1, -20)
 	back.Size = UDim2.new(1, -20, 0, 14)
 
+	local player = Players.LocalPlayer
 	RunService.Heartbeat:Connect(function()
 		local character = Players.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		local boss = if root and root:IsA("BasePart") then findBoss(root) else nil
 		holder.Visible = boss ~= nil
+		if player:GetAttribute("BossBarVisible") ~= (boss ~= nil) then
+			player:SetAttribute("BossBarVisible", boss ~= nil)
+		end
 		if boss then
 			local health = boss:GetAttribute("Health") :: number
 			local maximum = boss:GetAttribute("MaxHealth") :: number

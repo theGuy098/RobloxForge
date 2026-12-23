@@ -6,14 +6,17 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
+local CreatureLoot = require(Shared.logic.CreatureLoot)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
+local MaterialDrops = require(Shared.data.MaterialDrops)
 local ServerConfig = require(Shared.data.ServerConfig)
 local LootTuningGate = require(Shared.logic.LootTuningGate)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
+local GameEvents = require(script.Parent.GameEvents)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -88,10 +91,19 @@ function LootService.apply(
 	})
 	RemoteService.push(player, "LootReceived", given)
 	ProgressionService.pushInitial(player)
+	-- Tutoriel « Ramasser un butin » : le monde local n'a pas de coffre, le butin des monstres, du gibier et des
+	-- boss le valide. Les coffres (chestOpened) et la récolte (resourceGathered) émettent déjà leurs propres faits.
+	if
+		source ~= "recolte"
+		and source ~= "coffre"
+		and (given.ecus > 0 or #given.materials > 0 or #given.items > 0)
+	then
+		pcall(GameEvents.emit, player, "lootCollected")
+	end
 	return given
 end
 
--- Butin d'un boss : ses matériaux propres (Bestiary) et un équipement de son niveau.
+-- Butin d'un boss : ses matériaux (Bestiary et drops uniques) et un équipement de son niveau.
 function LootService.bossDrop(player: Player, speciesId: string, level: number)
 	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
 	local species = bossSpecies[speciesId]
@@ -104,6 +116,10 @@ function LootService.bossDrop(player: Player, speciesId: string, level: number)
 				})
 			end
 		end
+	end
+	-- Un seul tirage par mort : les drops uniques du boss passent ici et nulle part ailleurs.
+	for _, drop in CreatureLoot.roll(MaterialDrops.bySpecies, speciesId, rng) do
+		table.insert(reward.materials, drop)
 	end
 	local rollRarity = function(): string
 		return ForgeService.rollRarity(player)
@@ -171,20 +187,27 @@ function LootService.wildlifeDrop(
 	return LootService.apply(player, "gibier", reward)
 end
 
--- Butin d'un monstre ordinaire : un matériau de sa silhouette (niveau suivant le sien), parfois une essence.
+-- Butin d'un monstre ordinaire : les drops uniques de son espèce, parfois un matériau de sa silhouette
+-- (niveau suivant le sien) ou une essence. La correction LootTuning ne porte que sur le tirage générique.
+-- `rare` : créature rare (absente de la table des espèces), le matériau de silhouette est garanti et
+-- l'essence bien plus fréquente. Camps compris : la même fonction sert tous les monstres non boss.
+local RARE_ESSENCE_CHANCE = 0.35
 function LootService.monsterDrop(
 	player: Player,
+	speciesId: string,
 	silhouette: string,
-	level: number
+	level: number,
+	rare: boolean?
 ): { [string]: any }?
 	local tier = math.clamp(math.ceil(level / 25), 1, 8)
 	local tuned = lootTuningEnabled()
 	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
-	if rng() < 0.45 then
+	reward.materials = CreatureLoot.roll(MaterialDrops.bySpecies, speciesId, rng)
+	if rare == true or rng() < CreatureLoot.GENERIC_CHANCE then
 		local pool = {}
 		local list: { any } = silhouetteDrops[silhouette] or {}
 		for _, material in list do
-			if material.level <= tier * 2 and material.level >= tier * 2 - 3 then
+			if CreatureLoot.genericFits(material.level, tier) then
 				table.insert(pool, material)
 			end
 		end
@@ -194,7 +217,10 @@ function LootService.monsterDrop(
 			table.insert(reward.materials, { id = pick.id, count = count })
 		end
 	end
-	if rng() < 0.05 and #essences > 0 then
+	if
+		rng() < (if rare == true then RARE_ESSENCE_CHANCE else CreatureLoot.ESSENCE_CHANCE)
+		and #essences > 0
+	then
 		local pool = {}
 		for _, material in essences do
 			if material.level <= tier then

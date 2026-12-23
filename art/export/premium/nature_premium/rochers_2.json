@@ -1,0 +1,182 @@
+{
+ "menhir_grave": {
+  "triangles": {
+   "Moss": 9,
+   "RockB": 34,
+   "Rock": 19
+  },
+  "total": 62,
+  "taille": [
+   7.33,
+   20.3,
+   6.87
+  ],
+  "couleurs": {
+   "Rock": [
+    146,
+    140,
+    128
+   ],
+   "RockB": [
+    106,
+    102,
+    94
+   ],
+   "Moss": [
+    84,
+    124,
+    52
+   ]
+  },
+  "famille": "rock"
+ },
+ "menhir_incline": {
+  "triangles": {
+   "Moss": 23,
+   "RockB": 51,
+   "Rock": 28
+  },
+  "total": 102,
+  "taille": [
+   26.83,
+   25.4,
+   19.03
+  ],
+  "couleurs": {
+   "Rock": [
+    128,
+    124,
+    118
+   ],
+   "RockB": [
+    90,
+    87,
+    85
+   ],
+   "Moss": [
+    84,
+    124,
+    52
+   ]
+  },
+  "famille": "rock"
+ },
+ "rocher_moyen_a": {
+  "triangles": {
+   "Rock": 21,
+   "Moss": 57,
+   "RockB": 106
+  },
+  "total": 184,
+  "taille": [
+   12.8,
+   4.4,
+   10.2
+  ],
+  "couleurs": {
+   "Rock": [
+    128,
+    124,
+    118
+   ],
+   "RockB": [
+    90,
+    87,
+    85
+   ],
+   "Moss": [
+    84,
+    124,
+    52
+   ]
+  },
+  "famille": "rock"
+ },
+ "rocher_moyen_b": {
+  "triangles": {
+   "Snow": 50,
+   "Rock": 31,
+   "RockB": 103
+  },
+  "total": 184,
+  "taille": [
+   14.34,
+   6.7,
+   13.76
+  ],
+  "couleurs": {
+   "Rock": [
+    118,
+    124,
+    134
+   ],
+   "RockB": [
+    78,
+    84,
+    96
+   ],
+   "Snow": [
+    240,
+    245,
+    252
+   ]
+  },
+  "famille": "rock"
+ },
+ "rocher_petit_a": {
+  "triangles": {
+   "RockB": 55,
+   "Rock": 45
+  },
+  "total": 100,
+  "taille": [
+   5.08,
+   2.2,
+   5.12
+  ],
+  "couleurs": {
+   "Rock": [
+    146,
+    140,
+    128
+   ],
+   "RockB": [
+    106,
+    102,
+    94
+   ]
+  },
+  "famille": "rock"
+ },
+ "rocher_petit_b": {
+  "triangles": {
+   "Sand": 34,
+   "RockB": 55,
+   "Rock": 11
+  },
+  "total": 100,
+  "taille": [
+   6.55,
+   2.3,
+   6.65
+  ],
+  "couleurs": {
+   "Rock": [
+    210,
+    152,
+    92
+   ],
+   "RockB": [
+    164,
+    108,
+    64
+   ],
+   "Sand": [
+    218,
+    194,
+    142
+   ]
+  },
+  "famille": "rock"
+ }
+}

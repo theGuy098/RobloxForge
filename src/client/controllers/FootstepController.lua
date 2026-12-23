@@ -37,6 +37,8 @@ local mobile = false
 local active = 0
 local mixer: any = nil
 local started = false
+-- Tant que c'est vrai, la boucle des pas tourne ; stop() la termine.
+local loopActive = false
 
 -- Vrai si au moins un son de pas est renseigné dans les données : sinon inutile de démarrer la boucle.
 local function hasStepSounds(): boolean
@@ -144,6 +146,7 @@ function FootstepController.start()
 		return
 	end
 	started = true
+	loopActive = true
 
 	if not hasStepSounds() then
 		-- Aucun identifiant renseigné : rien à faire, les pas Roblox restent actifs.
@@ -155,7 +158,7 @@ function FootstepController.start()
 
 	task.spawn(function()
 		local state = FootstepPlan.initial()
-		while true do
+		while loopActive do
 			local dt = task.wait(TICK)
 			local ok, result = pcall(tick, state, dt)
 			if ok then
@@ -167,6 +170,11 @@ function FootstepController.start()
 			end
 		end
 	end)
+end
+
+-- Arrête la boucle des pas (définitif). Les sons déjà lancés se détruisent d'eux-mêmes à leur fin.
+function FootstepController.stop()
+	loopActive = false
 end
 
 return FootstepController

@@ -20,6 +20,9 @@ local SILHOUETTES = {
 	spectre = true,
 }
 
+-- Plancher d'espèces normales par zone (une zone moins fournie est un trou dans le bestiaire).
+local MIN_ESPECES_PAR_ZONE = 30
+
 local function everyCreature(callback)
 	for _, zone in Bestiary.zones do
 		for _, species in zone.species do
@@ -64,9 +67,10 @@ return function()
 			end
 		end)
 
-		it("chaque zone a au moins 5 espèces et au moins 4 silhouettes différentes", function()
+		it("chaque zone a au moins 30 espèces et au moins 4 silhouettes différentes", function()
 			for _, zone in Bestiary.zones do
-				expect(#zone.species >= 5).to.equal(true)
+				-- Le bestiaire a grandi de 5 à 6 espèces par zone à une trentaine (blocs générés).
+				expect(#zone.species >= MIN_ESPECES_PAR_ZONE).to.equal(true)
 				local seen, count = {}, 0
 				for _, species in zone.species do
 					if not seen[species.silhouette] then
@@ -142,7 +146,13 @@ return function()
 					expect(#species.loot).to.equal(0)
 				end
 			end)
-			expect(count > 200).to.equal(true)
+			-- Total calculé depuis les données : somme des espèces de chaque zone, boss exclus.
+			local attendu = 0
+			for _, zone in Bestiary.zones do
+				attendu += #zone.species
+			end
+			expect(count).to.equal(attendu)
+			expect(count >= #Bestiary.zones * MIN_ESPECES_PAR_ZONE).to.equal(true)
 		end)
 
 		it("les 12 boss ont un butin", function()

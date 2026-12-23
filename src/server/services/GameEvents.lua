@@ -13,10 +13,13 @@
 -- direct créerait donc un cycle selon l'ordre de chargement.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameEventMap = require(Shared.logic.GameEventMap)
+local LocalZones = require(Shared.logic.LocalZones)
 local WorldEventFlow = require(Shared.logic.WorldEventFlow)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local ServerConfig = require(Shared.data.ServerConfig)
 
 local GameEvents = {}
@@ -72,12 +75,46 @@ local function recordWorldBossKill(payload: any)
 	end
 end
 
+-- Monde local : zone de chasse où se tient le joueur qui vient de tuer un monstre (position du personnage, ou
+-- `payload.position` si l'appelant la connaît). Sur le continent, le bestiaire connaît ses zones : rien à ajouter.
+local function localZoneOf(player: Player, payload: any): string?
+	if WorldPlaces.isContinent(Workspace:FindFirstChild("World")) then
+		return nil
+	end
+	-- Un monstre de camp appartient à la zone de son camp, où qu'il soit tué.
+	local campZone = if type(payload) == "table" then LocalZones.ofCamp(payload.camp) else nil
+	if campZone ~= nil then
+		return campZone
+	end
+	local position: Vector3? = nil
+	if type(payload) == "table" and typeof(payload.position) == "Vector3" then
+		position = payload.position
+	else
+		local character = player.Character
+		local root = if character ~= nil then character:FindFirstChild("HumanoidRootPart") else nil
+		if root ~= nil and root:IsA("BasePart") then
+			position = root.Position
+		end
+	end
+	if position == nil then
+		return nil
+	end
+	return LocalZones.zoneAt(position.X, position.Z)
+end
+
 -- Signale un fait de jeu. Les quêtes reçoivent leurs évènements dans l'ordre du plan, puis les succès.
 -- Une erreur dans un destinataire est journalisée et n'empêche ni les autres destinataires ni le jeu.
 function GameEvents.emit(player: Player, eventName: string, payload: any?)
 	if eventName == WORLD_KILL_EVENT then
 		recordWorldBossKill(payload)
 		return
+	end
+	-- Un monstre ordinaire n'annonce pas sa zone : l'objectif « abattre dans une zone » la déduit du lieu.
+	if eventName == "monsterKilled" and (type(payload) ~= "table" or payload.target == nil) then
+		local zone = localZoneOf(player, payload)
+		if zone ~= nil then
+			payload = { target = zone }
+		end
 	end
 	local plan, reason = GameEventMap.plan(eventName, payload)
 	if plan == nil then
@@ -109,6 +146,16 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 				)
 			end
 		end
+	end
+end
+
+-- Évènements de quête sans équivalent en succès (`attacked`, `dodged`, `skillUsed`, `potionUsed`, `itemEquipped`...) :
+-- transmis tels quels à QuestService.notify, qui valide le nom et la charge. Même contrat que `emit` : drapeau
+-- `quests` coupé ou service absent = aucun effet, et un appelant l'enveloppe dans pcall.
+function GameEvents.quest(player: Player, eventName: string, payload: any?)
+	local questService = serviceNamed("QuestService", "notify", "quests")
+	if questService ~= nil then
+		questService.notify(player, eventName, payload)
 	end
 end
 

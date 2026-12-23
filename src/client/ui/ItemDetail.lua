@@ -4,15 +4,17 @@
 -- une page de description à 80 % d'opacité ; un toucher la referme.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
+local Bestiary = require(Shared.data.Bestiary)
 local Categories = require(Shared.data.combat.Categories)
 local ConsumableData = require(Shared.data.ConsumableData)
 local ItemLore = require(Shared.data.ItemLore)
 local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
-local MaterialLore = require(Shared.data.MaterialLore)
+local MaterialInfo = require(Shared.logic.MaterialInfo)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ItemIcon = require(script.Parent.ItemIcon)
@@ -34,6 +36,10 @@ export type Spec = {
 }
 
 local HOLD_SECONDS = 0.3
+-- Hauteur des lignes de compétence et des boutons : 44 px (Theme.touchSize) au doigt, sinon l'ancienne.
+local TOUCH = UserInputService.TouchEnabled
+local ROW_HEIGHT = if TOUCH then Theme.touchSize else 40
+local BUTTON_HEIGHT = if TOUCH then Theme.touchSize else 36
 local INK = Color3.fromRGB(70, 48, 30)
 local MUTED = Color3.fromRGB(128, 102, 78)
 local LEATHER = Color3.fromRGB(110, 72, 44)
@@ -42,9 +48,34 @@ local weaponById: { [string]: any } = {}
 for _, weapon in WeaponCatalog.weapons do
 	weaponById[weapon.id] = weapon
 end
-local materialById: { [string]: any } = {}
-for _, material in MaterialData.materials do
-	materialById[material.id] = material
+local materialById = MaterialData.byId
+local speciesName: { [string]: string } = {}
+for _, zone in (Bestiary :: any).zones do
+	for _, list in { zone.species, zone.bosses } do
+		for _, species in list do
+			speciesName[species.id] = species.name
+		end
+	end
+end
+
+-- Modules lourds (textes de 2 294 matériaux, près d'un millier de recettes) : chargés à la première fiche
+-- de matériau, pas au démarrage du client.
+local recipesByInput: { [string]: { any } }? = nil
+local function recipesUsing(materialId: string): { any }
+	if recipesByInput == nil then
+		local index: { [string]: { any } } = {}
+		for _, recipe in require(Shared.data.CraftRecipeData).recipes do
+			for _, input in recipe.inputs do
+				index[input.material] = index[input.material] or {}
+				table.insert(index[input.material], recipe)
+			end
+		end
+		recipesByInput = index
+	end
+	return (recipesByInput :: any)[materialId] or {}
+end
+local function loreOf(materialId: string): string?
+	return (require(Shared.data.MaterialLore) :: any)[materialId]
 end
 
 local function consumableOf(id: string): any
@@ -75,7 +106,7 @@ local function showOverlay(anchor: Instance, title: string, text: string)
 	overlay.AutoButtonColor = false
 	overlay.AnchorPoint = Vector2.new(0.5, 0.5)
 	overlay.Position = UDim2.fromScale(0.5, 0.5)
-	overlay.Size = UDim2.new(0.8, 0, 0, 0)
+	overlay.Size = UDim2.fromScale(0.8, 0)
 	overlay.AutomaticSize = Enum.AutomaticSize.Y
 	overlay.BackgroundColor3 = Color3.fromRGB(28, 20, 14)
 	overlay.BackgroundTransparency = 0.2 -- 80 % d'opacité
@@ -90,10 +121,32 @@ local function showOverlay(anchor: Instance, title: string, text: string)
 	local head = Theme.label(overlay, title, 22, Color3.fromRGB(255, 232, 150))
 	head.Font = Theme.fonts.title
 	head.ZIndex = 201
-	local body = Theme.label(overlay, text, 17, Color3.fromRGB(245, 240, 225))
-	body.ZIndex = 201
+	-- Le texte défile s'il dépasse la hauteur de l'écran (petit téléphone en paysage : 375 px).
+	local hostHeight = if host:IsA("GuiBase2d") then (host :: GuiBase2d).AbsoluteSize.Y else 0
+	if hostHeight < 100 then
+		hostHeight = 339
+	end
+	local scroll = Instance.new("ScrollingFrame")
+	scroll.BackgroundTransparency = 1
+	scroll.BorderSizePixel = 0
+	scroll.Size = UDim2.fromScale(1, 0)
+	scroll.AutomaticSize = Enum.AutomaticSize.Y
+	scroll.CanvasSize = UDim2.new()
+	scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+	scroll.ScrollBarThickness = 6
+	scroll.ZIndex = 201
+	scroll.LayoutOrder = 2
+	scroll.Parent = overlay
+	local limit = Instance.new("UISizeConstraint")
+	-- Titre (~30) + invite (~20) + marges (28) + espaces (16) retirés de 90 % de l'écran.
+	limit.MaxSize = Vector2.new(math.huge, math.max(80, hostHeight * 0.9 - 94))
+	limit.Parent = scroll
+	local body = Theme.label(scroll, text, 17, Color3.fromRGB(245, 240, 225))
+	body.ZIndex = 202
 	local hint = Theme.label(overlay, "Touchez pour fermer", 14, Color3.fromRGB(190, 180, 160))
 	hint.ZIndex = 201
+	hint.LayoutOrder = 3
 	overlay.Activated:Connect(function()
 		overlay:Destroy()
 	end)
@@ -102,7 +155,7 @@ end
 -- Ligne de compétence : un appui long (0,3 s) ouvre la description.
 local function skillRow(parent: Instance, name: string, text: string)
 	local button = Instance.new("TextButton")
-	button.Size = UDim2.new(1, 0, 0, 40)
+	button.Size = UDim2.new(1, 0, 0, ROW_HEIGHT)
 	button.BackgroundColor3 = Color3.fromRGB(233, 220, 190)
 	button.AutoButtonColor = false
 	button.Text = "  " .. name .. "   (maintenir pour lire)"
@@ -110,6 +163,7 @@ local function skillRow(parent: Instance, name: string, text: string)
 	button.TextSize = 16
 	button.TextColor3 = INK
 	button.TextXAlignment = Enum.TextXAlignment.Left
+	button.TextTruncate = Enum.TextTruncate.AtEnd
 	button.Parent = parent
 	Theme.corner(button, 6)
 	Theme.stroke(button, LEATHER, 1)
@@ -134,11 +188,60 @@ local function skillRow(parent: Instance, name: string, text: string)
 	end)
 end
 
+-- Fiche d'un matériau : rareté propre, élément, stats, poids, valeur, provenance et usages.
+local function materialSheet(root: Instance, material: any, order: number)
+	local function add(text: string, color: Color3?, size: number?)
+		line(root, text, color or INK, size or 14).LayoutOrder = order
+		order += 1
+	end
+	if material.stats == nil then
+		return
+	end
+	add(
+		`Rareté propre : {Strings.get("item_rarity_" .. material.rarity)}  ·  Élément : {MaterialInfo.ELEMENTS[material.element or ""] or "aucun"}`,
+		nil,
+		15
+	)
+	local stats = {}
+	for _, entry in MaterialInfo.STATS do
+		table.insert(stats, `{entry[2]} {material.stats[entry[1]]}`)
+	end
+	add(table.concat(stats, "  ·  "))
+	add(`Poids : {material.weight}  ·  Valeur : {material.value} écus`)
+	local sources = {}
+	for _, code in material.provenance do
+		table.insert(
+			sources,
+			MaterialInfo.source(code, function(id)
+				return speciesName[id] or id
+			end)
+		)
+	end
+	add("Provenance : " .. table.concat(sources, " ; "))
+	local usages = {}
+	for _, usage in material.usages do
+		table.insert(usages, MaterialInfo.USAGES[usage] or usage)
+	end
+	add("Usages : " .. table.concat(usages, ", "))
+	local outputs, seen = {}, {}
+	for _, recipe in recipesUsing(material.id) do
+		local kind = if recipe.output.kind == "material" then "material_" else "consumable_"
+		local output = Strings.get(kind .. recipe.output.id)
+		if not seen[output] and #outputs < 5 then
+			seen[output] = true
+			table.insert(outputs, `{output} ({Strings.get("station_" .. recipe.station)})`)
+		end
+	end
+	if #outputs > 0 then
+		add("Permet de fabriquer : " .. table.concat(outputs, ", "), MUTED)
+	end
+end
+
 -- Construit la fiche dans `parent` et renvoie son cadre (hauteur automatique).
 function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	local rarity = spec.rarity or "commun"
 	local playerLevel = spec.playerLevel or 1
-	local root = Theme.frame(parent, Color3.fromRGB(233, 220, 190), UDim2.new(1, 0, 0, 0))
+	local root = Theme.frame(parent, Color3.fromRGB(233, 220, 190), UDim2.fromScale(1, 0))
 	root.Name = "ItemDetail"
 	root.AutomaticSize = Enum.AutomaticSize.Y
 	Theme.corner(root, 8)
@@ -151,11 +254,11 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	head.BackgroundTransparency = 1
 	head.LayoutOrder = 1
 	local base, materialRarity = ItemStats.parseMaterialKey(spec.id)
-	local iconRarity = if spec.kind == "material" then materialRarity else rarity
+	local iconRarity = if spec.kind == "material" then ItemIcon.materialRarity(spec.id) else rarity
 	local icon = ItemIcon.create(head, {
 		kind = spec.kind,
 		id = spec.id,
-		rarity = iconRarity,
+		rarity = if spec.kind == "material" then materialRarity else iconRarity,
 		itemLevel = spec.itemLevel,
 		count = spec.count,
 	}, 84)
@@ -237,7 +340,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 				for _, skill in category.skills do
 					local text = ItemLore.skills[weapon.category .. "." .. skill.id]
 						or "Une technique propre à cette arme."
-					local holder = Theme.frame(root, nil, UDim2.new(1, 0, 0, 40))
+					local holder = Theme.frame(root, nil, UDim2.new(1, 0, 0, ROW_HEIGHT))
 					holder.BackgroundTransparency = 1
 					holder.LayoutOrder = order
 					order += 1
@@ -252,7 +355,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 			heading.Font = Theme.fonts.title
 			heading.LayoutOrder = order
 			order += 1
-			local holder = Theme.frame(root, nil, UDim2.new(1, 0, 0, 40))
+			local holder = Theme.frame(root, nil, UDim2.new(1, 0, 0, ROW_HEIGHT))
 			holder.BackgroundTransparency = 1
 			holder.LayoutOrder = order
 			order += 1
@@ -260,7 +363,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		end
 	elseif spec.kind == "material" then
 		local material = materialById[base]
-		local text = (MaterialLore :: any)[base]
+		local text = loreOf(base)
 			or (
 				"Un matériau de niveau "
 				.. tostring(if material then material.level else 1)
@@ -278,6 +381,9 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 			).LayoutOrder =
 				3
 		end
+		if material then
+			materialSheet(root, material, 10)
+		end
 	else
 		local consumable = consumableOf(spec.id)
 		if consumable then
@@ -292,13 +398,17 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	end
 
 	if spec.actions and #spec.actions > 0 then
-		local bar = Theme.frame(root, nil, UDim2.new(1, 0, 0, 40))
+		local bar = Theme.frame(root, nil, UDim2.new(1, 0, 0, BUTTON_HEIGHT + 4))
 		bar.BackgroundTransparency = 1
 		bar.LayoutOrder = 50
 		Theme.listLayout(bar, 6, true)
 		for _, action in spec.actions do
-			local button =
-				Theme.button(bar, action.caption, action.color, UDim2.fromOffset(140, 36))
+			local button = Theme.button(
+				bar,
+				action.caption,
+				action.color,
+				UDim2.fromOffset(140, BUTTON_HEIGHT)
+			)
 			button.Activated:Connect(action.onClick)
 		end
 	end

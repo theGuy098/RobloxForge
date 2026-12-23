@@ -498,4 +498,98 @@ return function()
 			expect(#MainQuest.validate(quatre) > 0).to.be.ok()
 		end)
 	end)
+	describe("quête insérée dans une chaîne déjà jouée (reconcile)", function()
+		local talk = { { type = "talk", target = "anse_aux_mouettes_maitre_guilde", label = "L" } }
+		-- Nouvelle chaîne a, b, c, d, e : b et e ont été ajoutées après la sortie de a, c, d.
+		local newData = miniData({
+			quest("a", nil, 1, talk),
+			quest("b", "a", 2, talk),
+			quest("c", "b", 3, talk),
+			quest("d", "c", 4, talk),
+			quest("e", "d", 5, talk),
+		})
+		local function state(current, index, count, done)
+			return { current = current, index = index, count = count, done = done, level = 9 }
+		end
+
+		it("ramène au premier maillon manquant un joueur qui n'a rien commencé", function()
+			local fixed = MainQuest.reconcile(state("c", 1, 0, { a = true }), newData)
+			expect(fixed.current).to.equal("b")
+			expect(fixed.index).to.equal(1)
+			expect(fixed.done.a).to.equal(true)
+		end)
+
+		it("ne touche jamais un joueur en cours de quête", function()
+			local midway = MainQuest.reconcile(state("c", 2, 0, { a = true }), newData)
+			expect(midway.current).to.equal("c")
+			expect(midway.index).to.equal(2)
+			local counting = MainQuest.reconcile(state("c", 1, 1, { a = true }), newData)
+			expect(counting.current).to.equal("c")
+			expect(counting.count).to.equal(1)
+		end)
+
+		it("rouvre l'intrigue d'un joueur qui avait tout fini, sans refaire b", function()
+			local fixed =
+				MainQuest.reconcile(state(nil, 1, 0, { a = true, c = true, d = true }), newData)
+			expect(fixed.current).to.equal("e")
+			expect(fixed.index).to.equal(1)
+			expect(fixed.done.b).to.equal(nil)
+			expect(fixed.done.a and fixed.done.c and fixed.done.d).to.equal(true)
+		end)
+
+		it("laisse en paix un état cohérent, fini ou inconnu", function()
+			expect(MainQuest.reconcile(state("a", 1, 0, {}), newData).current).to.equal("a")
+			local finished = { a = true, b = true, c = true, d = true, e = true }
+			expect(MainQuest.reconcile(state(nil, 1, 0, finished), newData).current).to.equal(nil)
+			expect(MainQuest.reconcile(state("zzz", 1, 0, { a = true }), newData).current).to.equal(
+				"zzz"
+			)
+			expect(MainQuest.reconcile(state(nil, 1, 0, {}), newData).current).to.equal(nil)
+		end)
+
+		it("renvoie un état neuf et ne modifie pas celui reçu", function()
+			local input = state("c", 1, 0, { a = true })
+			local fixed = MainQuest.reconcile(input, newData)
+			expect(fixed ~= input).to.equal(true)
+			expect(input.current).to.equal("c")
+			expect(fixed.done ~= input.done).to.equal(true)
+		end)
+
+		it("remonte de plusieurs maillons et passe ensuite les quêtes dans l'ordre", function()
+			local fixed = MainQuest.reconcile(state("d", 1, 0, { a = true }), newData)
+			expect(fixed.current).to.equal("b")
+			local next1 = MainQuest.advance(
+				fixed,
+				{ type = "talk", target = "anse_aux_mouettes_maitre_guilde" },
+				newData
+			)
+			expect(next1.current).to.equal("c")
+			expect(next1.done.b).to.equal(true)
+		end)
+	end)
+
+	describe("objectif d'abattre un boss précis (fin d'acte)", function()
+		local boss =
+			{ { type = "kill", target = "vieux_crabe_roi", label = "Abattre le Vieux Crabe-Roi" } }
+		it("est accepté quand le catalogue connaît le boss, refusé sinon", function()
+			local data = miniData({ quest("a", nil, 1, boss) })
+			local catalog = realCatalog()
+			expect(#MainQuest.validate(data, catalog) > 0).to.equal(true)
+			catalog.bosses = { vieux_crabe_roi = true }
+			expect(#MainQuest.validate(data, catalog)).to.equal(0)
+		end)
+
+		it("avance quand le serveur émet la mort du boss", function()
+			local data = miniData({ quest("a", nil, 1, boss) })
+			local state = MainQuest.newState(data)
+			state.level = 1
+			local nextState, changes = MainQuest.advance(
+				state,
+				{ type = "kill", target = "vieux_crabe_roi", amount = 1 },
+				data
+			)
+			expect(nextState.done.a).to.equal(true)
+			expect(hasKind(changes, "questDone") ~= nil).to.equal(true)
+		end)
+	end)
 end

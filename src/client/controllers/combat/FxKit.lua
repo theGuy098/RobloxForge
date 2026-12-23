@@ -2,13 +2,17 @@
 -- Primitives d'effets ajoutées pour les mises en scène de FxDirector : traits de lame, croix,
 -- éclairs, traits de vitesse, éclats rayonnants, et retours d'écran (champ de vision, teinte,
 -- vignette). Même principe que CombatFx : pièces de VfxPool, une seule boucle d'animation, trois
--- niveaux de détail. Rien ici ne dépend d'une texture envoyée : tout est de la géométrie néon.
+-- niveaux de détail. Tout est de la géométrie néon ; seul l'éclair y ajoute, quand une texture
+-- d'éclair dessinée est en place (data/VfxTextures.lua), un faisceau texturé par-dessus.
 
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local VfxTexture = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxTexture)
 local VfxPool = require(script.Parent.Parent.VfxPool)
 local CombatFx = require(script.Parent.CombatFx)
 
@@ -17,6 +21,11 @@ local FxKit = {}
 local UP = Vector3.yAxis
 local WHITE = Color3.new(1, 1, 1)
 local random = Random.new()
+-- Faisceau d'éclair dessiné : largeur en part de la longueur, bornée en studs.
+local BOLT_BEAM_RATIO = 0.4
+local BOLT_BEAM_MIN = 2 -- studs
+local BOLT_BEAM_MAX = 14 -- studs
+local BOLT_BEAM_HOLD = 0.5 -- part de la durée où le faisceau reste net avant de s'effacer
 
 local function perpendicular(direction: Vector3): Vector3
 	local side = direction:Cross(UP)
@@ -49,6 +58,8 @@ function FxKit.slash(
 	local halo = group.part("Block", color, 0.35)
 	local bright = group.part("Block", core, 0)
 	if not halo or not bright then
+		-- Budget de pièces plein : la pièce obtenue est rendue tout de suite, pas à l'expiration.
+		group.release()
 		return
 	end
 	group.tween(0, life, function(alpha)
@@ -134,6 +145,40 @@ function FxKit.bolt(
 				5
 			)
 		)
+	end
+	local drawn = VfxTexture.boltTexture(random:NextNumber())
+	if drawn ~= nil then
+		local head = group.part("Ball", color, 1)
+		local tail = group.part("Ball", color, 1)
+		if head and tail then
+			head.Size = Vector3.one * 0.1
+			tail.Size = Vector3.one * 0.1
+			head.CFrame = CFrame.new(from)
+			tail.CFrame = CFrame.new(to)
+			local first = Instance.new("Attachment")
+			first.Parent = head
+			local last = Instance.new("Attachment")
+			last.Parent = tail
+			local beam = Instance.new("Beam")
+			beam.Attachment0 = first
+			beam.Attachment1 = last
+			beam.Texture = drawn
+			beam.TextureMode = Enum.TextureMode.Stretch
+			beam.FaceCamera = true
+			beam.Segments = 1
+			beam.LightEmission = 1
+			beam.LightInfluence = 0
+			beam.Color = ColorSequence.new(core, color)
+			local across =
+				math.clamp((to - from).Magnitude * BOLT_BEAM_RATIO, BOLT_BEAM_MIN, BOLT_BEAM_MAX)
+			beam.Width0 = across
+			beam.Width1 = across
+			beam.Parent = head
+			group.tween(0, life, function(alpha)
+				local fadeOut = math.clamp((alpha - BOLT_BEAM_HOLD) / (1 - BOLT_BEAM_HOLD), 0, 1)
+				beam.Transparency = NumberSequence.new(0.1 + 0.9 * fadeOut)
+			end)
+		end
 	end
 	for _, path in paths do
 		for i = 1, #path - 1 do
@@ -264,7 +309,8 @@ local fovToken = 0
 -- Le champ de vision monte (ou descend) d'un coup puis revient en douceur.
 function FxKit.fov(amount: number, life: number)
 	local cam = camera()
-	if not cam then
+	-- « Réduire les mouvements » : pas de pulsation du champ de vision.
+	if not cam or VfxPool.reducedMotion() then
 		return
 	end
 	fovToken += 1
@@ -287,6 +333,9 @@ local tintToken = 0
 
 -- Teinte d'écran brève : le monde vire vers `color` puis redevient normal.
 function FxKit.tint(color: Color3, strength: number, life: number)
+	if VfxPool.reducedMotion() then
+		return
+	end
 	local effect = tintEffect
 	if effect == nil or effect.Parent == nil then
 		local created = Instance.new("ColorCorrectionEffect")
@@ -322,6 +371,9 @@ local vignetteToken = 0
 
 -- Assombrissement des bords de l'écran (coups très lourds, ultimes).
 function FxKit.vignette(strength: number, life: number)
+	if VfxPool.reducedMotion() then
+		return
+	end
 	local player = Players.LocalPlayer
 	local gui = vignetteGui
 	if gui == nil or gui.Parent == nil then

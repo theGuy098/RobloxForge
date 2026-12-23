@@ -22,6 +22,7 @@ local AuditLog = require(script.Parent.AuditLog)
 local CraftingService = require(script.Parent.CraftingService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
+local GameEvents = require(script.Parent.GameEvents)
 local NpcService = require(script.Parent.NpcService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
@@ -30,9 +31,17 @@ local ShopService = {}
 
 local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
 
-local materials: { { id: string, level: number, family: string } } = {}
+-- Les marchands ne vendent pas les drops des créatures : ils se gagnent sur elles.
+local materials: { { id: string, level: number, family: string, comptoir: boolean? } } = {}
 for _, material in MaterialData.materials do
-	table.insert(materials, { id = material.id, level = material.level, family = material.family })
+	if material.source ~= "creature" then
+		table.insert(materials, {
+			id = material.id,
+			level = material.level,
+			family = material.family,
+			comptoir = table.find(material.provenance or {}, "boutique") ~= nil,
+		})
+	end
 end
 
 local context: Shop.Context = {
@@ -44,12 +53,10 @@ local context: Shop.Context = {
 	armor = ArmorData.pieces,
 	priceMultiplier = EquipmentData.priceMultiplier,
 	materialValue = function(id: string): number
-		for _, material in MaterialData.materials do
-			if material.id == id then
-				return CraftingData.materialBaseValue * material.level
-			end
-		end
-		return 0
+		local material = MaterialData.byId[id]
+		return if material
+			then material.value or CraftingData.materialBaseValue * material.level
+			else 0
 	end,
 }
 
@@ -170,6 +177,8 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	CraftingService.pushInitial(player)
 	ProgressionService.pushInitial(player)
 	ForgeService.pushInitial(player)
+	-- Succès « Client fidèle » : un achat réussi, une fois la livraison et le paiement faits.
+	pcall(GameEvents.emit, player, "shopPurchase")
 	return reply(player, npc, true, nil)
 end
 

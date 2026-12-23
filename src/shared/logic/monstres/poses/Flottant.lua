@@ -690,15 +690,58 @@ local M1_STYLES: { [string]: (number, number, number) -> { Cle } } = {
 }
 
 -- M1 selon le style de l'espèce ; sans style connu, le M1 de base.
+-- Élan du corps entier, ajouté au corps de tout M1 : l'esprit se ramasse en arrière pendant l'annonce (il recule,
+-- se cabre, monte un peu), puis se jette vers l'avant au coup, enfin revient au repos. Les flotteurs bougent peu
+-- par nature : l'élan est dimensionné sur une amplitude d'au moins ELAN_AMPLITUDE_MIN pour que l'annonce se lise.
+-- Instants alignés sur les gestes (préparation P, coup à P + 0,12, fin à P + 0,62).
+local ELAN_AMPLITUDE_MIN = 0.6
+local ELAN_RECUL_RX, ELAN_RECUL_Z, ELAN_RECUL_Y = 0.2, 0.05, 0.03
+local ELAN_COUP_RX, ELAN_COUP_Z, ELAN_COUP_Y = -0.3, -0.14, -0.02
+
+local function elan(t: number, A: number, P: number): Transform
+	local E = clamp(A, ELAN_AMPLITUDE_MIN, AMPLITUDE_MAX)
+	-- Le recul est atteint un peu avant l'impact : le corps part plus tôt que le bras, la pente reste douce.
+	local creux = math.max(P - 0.08, P * 0.6)
+	local rx, z, y
+	if t <= 0 then
+		return {}
+	elseif t < creux then
+		local e = lisse(t / creux)
+		rx, z, y = ELAN_RECUL_RX * e, ELAN_RECUL_Z * e, ELAN_RECUL_Y * e
+	elseif t < P + DUREE_M1_FRAPPE then
+		local e = lisse((t - creux) / (P + DUREE_M1_FRAPPE - creux))
+		rx, z, y =
+			lerp(ELAN_RECUL_RX, ELAN_COUP_RX, e),
+			lerp(ELAN_RECUL_Z, ELAN_COUP_Z, e),
+			lerp(ELAN_RECUL_Y, ELAN_COUP_Y, e)
+	else
+		local e = 1 - lisse((t - P - DUREE_M1_FRAPPE) / DUREE_M1_RETOUR)
+		rx, z, y = ELAN_COUP_RX * e, ELAN_COUP_Z * e, ELAN_COUP_Y * e
+	end
+	return { rx = rx * E, z = z * E, y = y * E }
+end
+
+local function avecElan(base: Pose, t: number, params: PoseParams): Pose
+	local corps: any = base.Corps or {}
+	local d = elan(t, amplitude(params), duree(params, DUREE_M1_PREP))
+	local somme: Transform = {}
+	for _, champ in CHAMPS do
+		(somme :: any)[champ] = (corps[champ] or 0) + ((d :: any)[champ] or 0)
+	end
+	local out: Pose = table.clone(base)
+	out.Corps = somme
+	return out
+end
+
 local function m1Style(t: number, params: PoseParams): Pose
 	local construit = if params.style then M1_STYLES[params.style] else nil
-	if construit == nil then
-		return m1(t, params)
-	end
-	return entreCles(
-		construit(amplitude(params), socle(posture(params)), duree(params, DUREE_M1_PREP)),
-		t
-	)
+	local base = if construit == nil
+		then m1(t, params)
+		else entreCles(
+			construit(amplitude(params), socle(posture(params)), duree(params, DUREE_M1_PREP)),
+			t
+		)
+	return avecElan(base, t, params)
 end
 
 -- Chargement d'attaque : préparation ; charge ; fin de charge.

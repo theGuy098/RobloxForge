@@ -15,9 +15,11 @@ end
 local ContinentData = load("data", "ContinentData")
 local NpcLines = load("data", "NpcLines")
 local NpcRoster = load("logic", "NpcRoster")
+local NpcHabitantsLocaux = load("data", "NpcHabitantsLocaux")
 
 export type Choice = { label: string, next: string? }
-export type Node = { text: string, choices: { Choice } }
+-- `textKey` : clé de Strings/StringsEn de la réplique, pour l'afficher dans la langue du joueur.
+export type Node = { text: string, choices: { Choice }, textKey: string? }
 export type Look = {
 	cloth: { number },
 	legs: { number },
@@ -28,6 +30,13 @@ export type Look = {
 }
 export type Npc = {
 	id: string,
+	-- Habitants du monde local : sexe (accord du titre et de la tenue), rôle de NpcScheduleData qui règle leur
+	-- présence selon l'heure, et scène à laquelle ils appartiennent.
+	female: boolean?,
+	schedule: string?,
+	scene: string?,
+	-- Rang du membre dans sa scène (1 ou 2 pour les scènes à deux) : qui parle en premier dans les bulles.
+	slot: number?,
 	place: string,
 	role: string,
 	name: string,
@@ -37,6 +46,10 @@ export type Npc = {
 	authored: boolean?,
 	-- Tient un poste de forge : son panneau de dialogue propose de l'ouvrir.
 	forge: boolean?,
+	-- Service ouvert par une seconde invite sur le PNJ : "atelier" ou "marche".
+	service: string?,
+	-- Boutique des classes : l'unique invite du PNJ ouvre la page des classes (voir NpcService).
+	classShop: boolean?,
 	-- Position et point regardé, relatifs au centre du lieu.
 	x: number,
 	z: number,
@@ -297,8 +310,9 @@ local places: { Place } = {
 	},
 }
 
--- Lieux de départ : hors du continent (pas de voyage, pas de ville générée). Chacun n'a qu'un marchand écrit à la main.
--- x, z : centre du lieu ; y : hauteur du sol ; le PNJ se tient au centre.
+-- Lieux de départ : hors du continent (pas de voyage, pas de ville générée). Chacun a un marchand écrit à la main.
+-- x, z : centre du lieu en coordonnées du continent (z = ContinentData.start.z + z du monde local) ; y : hauteur
+-- du sol ; le marchand se tient au centre. Dans le monde local de la place, NpcService retranche start.z.
 local startPlaces = {
 	{
 		id = "anse_aux_mouettes",
@@ -317,14 +331,35 @@ local startPlaces = {
 		x = -647,
 		y = 7.1,
 		z = 58430,
+		-- Regarde l'étal, à l'est-sud-est.
+		faceX = 3,
+		faceZ = -2,
 		merchant = {
 			name = "Marchande Oreline",
 			hello = "Le port vend tout, à condition de savoir ce qu'on cherche.",
 		},
 	},
+	{
+		-- Le bourg de départ des Champs de Sel, à ne pas confondre avec la ville du continent (même nom).
+		id = "brechemoulin_depart",
+		-- Ville du monde local (WorldPlaces) où il se trouve : les autres lieux de départ portent leur propre id.
+		cityId = "brechemoulin",
+		name = "Brèchemoulin",
+		x = 450.5,
+		y = 36,
+		z = 57108.5,
+		-- Regarde l'étal, au nord-ouest.
+		faceX = -2.5,
+		faceZ = -2.5,
+		merchant = {
+			name = "Marchand Corentin",
+			hello = "Ici, le fer se forge et le pain se vend. Pour les potions, c'est chez moi.",
+		},
+	},
 }
--- PNJ de départ sans rôle de commerce ni de quête : forgeron et maître de guilde d'Anse-aux-Mouettes.
--- x, z : décalage depuis le centre du lieu ; face : point regardé, distinct de la position.
+-- PNJ de départ sans boutique ni quête : forgerons, artisans, greffiers des Halles, habitants.
+-- x, z : décalage depuis le centre du lieu ; faceX, faceZ : point regardé, relatif au centre et distinct
+-- de la position. `service` : seconde invite sur le PNJ ("atelier" ou "marche").
 type StartNpc = {
 	id: string,
 	place: string,
@@ -332,7 +367,13 @@ type StartNpc = {
 	title: string,
 	x: number,
 	z: number,
+	faceX: number?,
+	faceZ: number?,
 	forge: boolean?,
+	service: string?,
+	-- Boutique des classes (le bibliothécaire du port) : sa seule invite ouvre la page des classes.
+	classShop: boolean?,
+	role: string?,
 	hello: string,
 }
 local startNpcs: { StartNpc } = {
@@ -343,6 +384,9 @@ local startNpcs: { StartNpc } = {
 		title = "Forgeron",
 		x = -51.5,
 		z = 29,
+		-- Face à l'enclume.
+		faceX = -51.5,
+		faceZ = 24,
 		forge = true,
 		hello = "Le poste de forge est juste là. Apporte-moi du fer, je te dirai quoi en tirer.",
 	},
@@ -353,7 +397,149 @@ local startNpcs: { StartNpc } = {
 		title = "Maître de guilde",
 		x = -63.5,
 		z = -31,
+		faceX = -53.5,
+		faceZ = -21,
 		hello = "La guilde reconnaît ceux qui reviennent. Repasse quand tu auras fait tes preuves.",
+	},
+	{
+		id = "anse_aux_mouettes_artisan",
+		place = "anse_aux_mouettes",
+		name = "Artisane Brann",
+		title = "Artisane",
+		x = -2.5,
+		z = 28,
+		faceX = -7.5,
+		faceZ = 28,
+		service = "atelier",
+		hello = "L'établi est libre. Herbes, fioles, bois : dis-moi ce que tu veux fabriquer.",
+	},
+	{
+		id = "anse_aux_mouettes_halles",
+		place = "anse_aux_mouettes",
+		name = "Greffier Osmer",
+		title = "Greffier des Halles",
+		x = -39.5,
+		z = -8.5,
+		faceX = -39.5,
+		faceZ = -23,
+		service = "marche",
+		hello = "Les Halles gardent tes annonces, d'un Éclat à l'autre. Un prix, un objet, et le Courrier s'en charge.",
+	},
+	{
+		id = "anse_aux_mouettes_pecheuse",
+		place = "anse_aux_mouettes",
+		name = "Pêcheuse Wenna",
+		title = "Pêcheuse",
+		x = -9.5,
+		z = -26,
+		faceX = -9.5,
+		faceZ = -40,
+		hello = "Les mouettes crient avant la marée haute. Aujourd'hui, elles se taisent. Ça ne me plaît pas.",
+	},
+	{
+		id = "port_de_mareval_capitaine",
+		place = "port_de_mareval",
+		name = "Capitaine Orsa Venn",
+		title = "Capitaine des Passeurs",
+		x = 41,
+		z = 216,
+		faceX = 51,
+		faceZ = 216,
+		hello = "Mon navire part quand la mer le veut. Les autres continents attendront ton niveau.",
+	},
+	{
+		id = "port_de_mareval_pecheuse",
+		place = "port_de_mareval",
+		name = "Tilda la Pêcheuse",
+		title = "Pêcheuse",
+		x = -8,
+		z = 55,
+		faceX = -8,
+		faceZ = 70,
+		hello = "Si tu cherches de l'ouvrage, les filets ne se raccommodent pas tout seuls.",
+	},
+	{
+		id = "port_de_mareval_bibliothecaire",
+		place = "port_de_mareval",
+		name = "Bibliothécaire Odile",
+		title = "Bibliothécaire",
+		-- Devant la Librairie, au même poste que l'ancien PNJ en blocs (-606, 636), tourné à l'ouest-nord-ouest.
+		x = 41,
+		z = 6,
+		faceX = 32.3,
+		faceZ = 1,
+		classShop = true,
+		hello = "Les livres de classe dorment sur ces étagères. Choisis-en un, et ta main s'en souviendra.",
+	},
+	{
+		id = "port_de_mareval_halles",
+		place = "port_de_mareval",
+		name = "Greffière Maëlle",
+		title = "Greffière des Halles",
+		x = 72,
+		z = 45.5,
+		faceX = 72,
+		faceZ = 30,
+		service = "marche",
+		hello = "Une annonce déposée ici voyage jusqu'aux autres Éclats. Compte le prix du Courrier, tout de même.",
+	},
+	{
+		id = "brechemoulin_depart_forgeron",
+		place = "brechemoulin_depart",
+		name = "Forgeron Maël",
+		title = "Forgeron",
+		x = -26.5,
+		z = -10.5,
+		faceX = -26.5,
+		faceZ = -16.5,
+		forge = true,
+		hello = "Deux enclumes, un seul marteau, et pas assez de bras. Apporte du métal, j'ai du travail.",
+	},
+	{
+		id = "brechemoulin_depart_artisan",
+		place = "brechemoulin_depart",
+		name = "Artisane Soline",
+		title = "Artisane",
+		x = 5.5,
+		z = -28.5,
+		faceX = 1.5,
+		faceZ = -28.5,
+		service = "atelier",
+		hello = "Le moulin tourne, l'établi aussi. Ce qui se fabrique ici part par la route des Pèlerins.",
+	},
+	{
+		id = "brechemoulin_depart_halles",
+		place = "brechemoulin_depart",
+		name = "Greffier Barthélemy",
+		title = "Greffier des Halles",
+		x = -50.5,
+		z = 17,
+		faceX = -50.5,
+		faceZ = 2,
+		service = "marche",
+		hello = "Brèchemoulin vend son grain jusqu'en Ysmark. Les Halles se chargent des papiers.",
+	},
+	{
+		id = "brechemoulin_depart_garde",
+		place = "brechemoulin_depart",
+		name = "Veilleur Hadrien",
+		title = "Veilleur d'Aube",
+		x = -90.5,
+		z = 51.5,
+		faceX = -96.5,
+		faceZ = 65.5,
+		hello = "La porte reste ouverte tant que la route est sûre. Elle l'est, pour l'instant.",
+	},
+	{
+		id = "brechemoulin_depart_meuniere",
+		place = "brechemoulin_depart",
+		name = "Meunière Aude",
+		title = "Meunière",
+		x = -14.5,
+		z = -48.5,
+		faceX = -14.5,
+		faceZ = -60,
+		hello = "La farine du moulin nourrit toute la plaine. Quand les ailes s'arrêtent, je m'inquiète.",
 	},
 }
 local roles = { "habitant", "donneur", "marchand", "passeur" }
@@ -395,8 +581,19 @@ local NpcData = {
 	places = centers,
 	startPlaces = startPlaces,
 
+	-- Emplacement du bâtiment du marché dans le monde local de la place (x, z du monde local, façade au nord),
+	-- relevé dégagé et plat dans Studio. Le greffier des Halles se tient derrière son comptoir, 0,5 stud au sud.
+	marketSpots = {
+		anse_aux_mouettes = { x = -10, z = 235 },
+		port_de_mareval = { x = -575, z = 675 },
+		brechemoulin = { x = 400, z = -675 },
+	} :: { [string]: { x: number, z: number } },
+
 	-- Portée de l'invite, et marge accordée au serveur (latence).
 	promptDistance = 10,
+	-- Touches de la seconde invite des PNJ de service (forge, atelier, marché). Ni E (invite « Parler »), ni une
+	-- touche de combat, de menu ou de monture : tests/NpcLocal.spec.lua le vérifie contre KeyBindingData et le client.
+	servicePrompt = { key = "H", gamepad = "ButtonL1" },
 	rangeTolerance = 8,
 	-- Un PNJ apparaît à moins de spawnRadius d'un joueur et disparaît au-delà de despawnRadius ;
 	-- au plus maxPerPlayer autour de chacun, créés à raison de perFrame par image.
@@ -478,34 +675,87 @@ for _, place in startPlaces do
 		authored = true,
 		x = 0,
 		z = 0,
-		-- Regarde vers l'intérieur des terres : un point distinct de sa position (sinon orientation dégénérée).
-		faceX = -8,
-		faceZ = 0,
+		-- Regarde l'étal ou, à défaut, l'intérieur des terres : un point distinct de sa position (sinon
+		-- orientation dégénérée).
+		faceX = (place :: any).faceX or -8,
+		faceZ = (place :: any).faceZ or 0,
 		look = NpcRoster.look(NpcLines, id, NpcData.outfits.marchand),
-		dialogue = { start = { text = place.merchant.hello, choices = {} } },
+		dialogue = {
+			start = { text = place.merchant.hello, choices = {}, textKey = "npc_hello_" .. id },
+		},
 	}
 	table.insert(npcs, npc)
 	byId[npc.id] = npc
 end
 for _, info in startNpcs do
 	local id = info.id
+	local role = info.role or "habitant"
 	local npc: Npc = {
 		id = id,
 		place = info.place,
-		role = "habitant",
+		role = role,
 		name = info.name,
 		title = info.title,
 		forge = info.forge == true,
+		service = info.service,
+		classShop = info.classShop,
 		authored = true,
 		x = info.x,
 		z = info.z,
-		faceX = 0,
-		faceZ = 0,
-		look = NpcRoster.look(NpcLines, id, NpcData.outfits.habitant),
-		dialogue = { start = { text = info.hello, choices = {} } },
+		faceX = info.faceX or 0,
+		faceZ = info.faceZ or 0,
+		look = NpcRoster.look(NpcLines, id, NpcData.outfits[role]),
+		dialogue = { start = { text = info.hello, choices = {}, textKey = "npc_hello_" .. id } },
 	}
 	table.insert(npcs, npc)
 	byId[npc.id] = npc
+end
+-- Habitants du monde local : coordonnées absolues converties en positions relatives au centre du lieu.
+local FEMININE_TITLES: { [string]: string } =
+	{ Meunier = "Meunière", Paysan = "Paysanne", Docker = "Dockeuse" }
+local function titleFor(job: string, female: boolean): string
+	for _, list in { NpcLines.residents, NpcLines.merchants, NpcLines.givers } do
+		for _, entry in list :: { any } do
+			if entry.m == job then
+				return if female then entry.f else entry.m
+			end
+		end
+	end
+	return if female then FEMININE_TITLES[job] or job else job
+end
+for _, place in startPlaces do
+	local list = NpcHabitantsLocaux.places[place.id]
+	if list == nil then
+		continue
+	end
+	local localZ = place.z - ContinentData.start.z
+	local slots: { [string]: number } = {}
+	for _, h in list do
+		slots[h.scene] = (slots[h.scene] or 0) + 1
+		local title = titleFor(h.job, h.female)
+		local npc: Npc = {
+			id = h.id,
+			female = h.female,
+			schedule = h.schedule,
+			scene = h.scene,
+			slot = slots[h.scene],
+			place = place.id,
+			role = "habitant",
+			name = title .. " " .. h.first,
+			title = title,
+			authored = true,
+			x = h.x - place.x,
+			z = h.z - localZ,
+			faceX = h.fx - place.x,
+			faceZ = h.fz - localZ,
+			look = NpcRoster.look(NpcLines, h.id, NpcData.outfits.habitant),
+			dialogue = {
+				start = { text = h.hello, choices = {}, textKey = "npc_hello_" .. h.id },
+			},
+		}
+		table.insert(npcs, npc)
+		byId[npc.id] = npc
+	end
 end
 local deps = {
 	continent = ContinentData,

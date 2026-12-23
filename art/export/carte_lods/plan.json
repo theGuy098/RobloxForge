@@ -1,0 +1,1345 @@
+{
+ "resume": {
+  "modeles_avec_lod": 109,
+  "modeles_sans_lod": 20,
+  "triangles_poses_pleins": 3645284,
+  "triangles_poses_si_tout_en_lod1": 1133223,
+  "economie_pour_cent": 68.9,
+  "octets_a_envoyer": 13734336,
+  "lots": 8
+ },
+ "sans_lod": [
+  {
+   "nom": "LanterneCarte",
+   "exemplaires": 16
+  },
+  {
+   "nom": "arbre_pot",
+   "exemplaires": 1
+  },
+  {
+   "nom": "arbre_pot_topiaire",
+   "exemplaires": 1
+  },
+  {
+   "nom": "banc_pierre",
+   "exemplaires": 3
+  },
+  {
+   "nom": "borne_milliaire",
+   "exemplaires": 1
+  },
+  {
+   "nom": "brasero",
+   "exemplaires": 1
+  },
+  {
+   "nom": "brisants_cloture",
+   "exemplaires": 4
+  },
+  {
+   "nom": "brisants_maison",
+   "exemplaires": 1
+  },
+  {
+   "nom": "charrette",
+   "exemplaires": 1
+  },
+  {
+   "nom": "couronne_chalet",
+   "exemplaires": 1
+  },
+  {
+   "nom": "couronne_cloture",
+   "exemplaires": 4
+  },
+  {
+   "nom": "enseigne_auberge",
+   "exemplaires": 1
+  },
+  {
+   "nom": "etal_fruits",
+   "exemplaires": 1
+  },
+  {
+   "nom": "etal_herbes",
+   "exemplaires": 1
+  },
+  {
+   "nom": "etal_tissus",
+   "exemplaires": 1
+  },
+  {
+   "nom": "jardiniere",
+   "exemplaires": 17
+  },
+  {
+   "nom": "lampadaire_fer",
+   "exemplaires": 3
+  },
+  {
+   "nom": "lanterne_pierre",
+   "exemplaires": 5
+  },
+  {
+   "nom": "panneau_route",
+   "exemplaires": 1
+  },
+  {
+   "nom": "tonneau",
+   "exemplaires": 5
+  }
+ ],
+ "lots": [
+  {
+   "domaine": "arbres_d",
+   "octets": 3301812,
+   "modeles": [
+    "Arbre_pin_noir_v2_01",
+    "Arbre_noisetier_arbre_01",
+    "Arbre_charme_02",
+    "Arbre_aulne_02",
+    "Arbre_noisetier_arbre_02",
+    "Arbre_charme_01",
+    "Arbre_epicea_tempete_v2_02",
+    "Arbre_chataignier_01",
+    "Arbre_epicea_tempete_v2_01",
+    "Arbre_chataignier_02",
+    "Arbre_erable_lobes_01",
+    "Arbre_pin_noir_v2_02",
+    "Arbre_erable_lobes_03",
+    "Arbre_aulne_01",
+    "Arbre_erable_lobes_02"
+   ]
+  },
+  {
+   "domaine": "arbres_a",
+   "octets": 3924708,
+   "modeles": [
+    "Arbre_frene_03",
+    "Arbre_noyer_02",
+    "Arbre_noyer_01",
+    "Arbre_marronnier_02",
+    "Arbre_frene_01",
+    "Arbre_orme_02",
+    "Arbre_marronnier_01",
+    "Arbre_saule_tetard_03",
+    "Arbre_orme_03",
+    "Arbre_noyer_03",
+    "Arbre_orme_01",
+    "Arbre_marronnier_03",
+    "Arbre_saule_tetard_02",
+    "Arbre_saule_tetard_01",
+    "Arbre_frene_02"
+   ]
+  },
+  {
+   "domaine": "arbres_b",
+   "octets": 3044836,
+   "modeles": [
+    "Arbre_if_millenaire_01",
+    "Arbre_cedre_etage_01",
+    "Arbre_cedre_etage_03",
+    "Arbre_pin_noir_01",
+    "Arbre_if_millenaire_03",
+    "Arbre_pin_noir_02",
+    "Arbre_if_millenaire_02",
+    "Arbre_pin_cembro_03",
+    "Arbre_cedre_etage_02",
+    "Arbre_pin_noir_03",
+    "Arbre_pin_cembro_02",
+    "Arbre_pin_cembro_01"
+   ]
+  },
+  {
+   "domaine": "rochers",
+   "octets": 670656,
+   "modeles": [
+    "dalles_empilees",
+    "menhir_grave",
+    "eboulis_neige",
+    "menhir_incline",
+    "rocher_gros_c",
+    "rocher_moyen_a",
+    "rocher_gros_a",
+    "rocher_petit_b",
+    "eboulis_mousse",
+    "rocher_gros_b",
+    "eboulis_gres",
+    "rocher_moyen_b",
+    "rocher_petit_a"
+   ]
+  },
+  {
+   "domaine": "buissons_c",
+   "octets": 1182456,
+   "modeles": [
+    "BuissonC_the_01",
+    "BuissonC_troene_01",
+    "BuissonC_buisson_ardent_01",
+    "BuissonC_laurier_02",
+    "BuissonC_eglantier_01",
+    "BuissonC_bruyere_03",
+    "BuissonC_laurier_01",
+    "BuissonC_bruyere_02",
+    "BuissonC_myrtilles_01",
+    "BuissonC_troene_03",
+    "BuissonC_myrtilles_02",
+    "BuissonC_troene_02",
+    "BuissonC_laurier_03",
+    "BuissonC_rhododendron_03",
+    "BuissonC_eglantier_03",
+    "BuissonC_the_02",
+    "BuissonC_buisson_ardent_02",
+    "BuissonC_rhododendron_01",
+    "BuissonC_eglantier_02",
+    "BuissonC_the_03",
+    "BuissonC_myrtilles_03",
+    "BuissonC_bruyere_01",
+    "BuissonC_buisson_ardent_03",
+    "BuissonC_rhododendron_02"
+   ]
+  },
+  {
+   "domaine": "archi_a",
+   "octets": 765300,
+   "modeles": [
+    "sylvestres_grande_maison",
+    "sylvestres_boutique",
+    "sylvestres_maison",
+    "sylvestres_cloture"
+   ]
+  },
+  {
+   "domaine": "buissons_a",
+   "octets": 639916,
+   "modeles": [
+    "Buisson_buis_02",
+    "Buisson_buis_01",
+    "Buisson_genet_02",
+    "Buisson_rosier_sauvage_03",
+    "Buisson_houx_01",
+    "Buisson_aubepine_02",
+    "Buisson_houx_02",
+    "Buisson_rosier_sauvage_01",
+    "Buisson_noisetier_01",
+    "Buisson_genet_01",
+    "Buisson_aubepine_03",
+    "Buisson_houx_03",
+    "Buisson_rosier_sauvage_02",
+    "Buisson_aubepine_01",
+    "Buisson_buis_03",
+    "Buisson_framboisier_03",
+    "Buisson_noisetier_02",
+    "Buisson_lilas_03",
+    "Buisson_framboisier_02",
+    "Buisson_genet_03",
+    "Buisson_lilas_01",
+    "Buisson_framboisier_01",
+    "Buisson_lilas_02",
+    "Buisson_noisetier_03"
+   ]
+  },
+  {
+   "domaine": "mobilier",
+   "octets": 204652,
+   "modeles": [
+    "puits_pierre",
+    "fontaine_statue"
+   ]
+  }
+ ],
+ "modeles": [
+  {
+   "nom": "Arbre_pin_noir_v2_01",
+   "domaine": "arbres_d",
+   "exemplaires": 12,
+   "triangles": 13214,
+   "triangles_lod1": 3904,
+   "economie_totale": 111720,
+   "fichier": "art/export/carte/arbres_d/Arbre_pin_noir_v2_01_LOD1.glb",
+   "octets": 308140
+  },
+  {
+   "nom": "Arbre_frene_03",
+   "domaine": "arbres_a",
+   "exemplaires": 10,
+   "triangles": 14616,
+   "triangles_lod1": 4318,
+   "economie_totale": 102980,
+   "fichier": "art/export/carte/arbres_a/Arbre_frene_03_LOD1.glb",
+   "octets": 281308
+  },
+  {
+   "nom": "Arbre_noisetier_arbre_01",
+   "domaine": "arbres_d",
+   "exemplaires": 10,
+   "triangles": 13324,
+   "triangles_lod1": 4021,
+   "economie_totale": 93030,
+   "fichier": "art/export/carte/arbres_d/Arbre_noisetier_arbre_01_LOD1.glb",
+   "octets": 184784
+  },
+  {
+   "nom": "Arbre_charme_02",
+   "domaine": "arbres_d",
+   "exemplaires": 10,
+   "triangles": 12790,
+   "triangles_lod1": 3793,
+   "economie_totale": 89970,
+   "fichier": "art/export/carte/arbres_d/Arbre_charme_02_LOD1.glb",
+   "octets": 238488
+  },
+  {
+   "nom": "Arbre_aulne_02",
+   "domaine": "arbres_d",
+   "exemplaires": 9,
+   "triangles": 13354,
+   "triangles_lod1": 4116,
+   "economie_totale": 83142,
+   "fichier": "art/export/carte/arbres_d/Arbre_aulne_02_LOD1.glb",
+   "octets": 199052
+  },
+  {
+   "nom": "Arbre_noisetier_arbre_02",
+   "domaine": "arbres_d",
+   "exemplaires": 9,
+   "triangles": 13435,
+   "triangles_lod1": 4279,
+   "economie_totale": 82404,
+   "fichier": "art/export/carte/arbres_d/Arbre_noisetier_arbre_02_LOD1.glb",
+   "octets": 192764
+  },
+  {
+   "nom": "Arbre_noyer_02",
+   "domaine": "arbres_a",
+   "exemplaires": 8,
+   "triangles": 14394,
+   "triangles_lod1": 4253,
+   "economie_totale": 81128,
+   "fichier": "art/export/carte/arbres_a/Arbre_noyer_02_LOD1.glb",
+   "octets": 274560
+  },
+  {
+   "nom": "Arbre_noyer_01",
+   "domaine": "arbres_a",
+   "exemplaires": 7,
+   "triangles": 14388,
+   "triangles_lod1": 4247,
+   "economie_totale": 70987,
+   "fichier": "art/export/carte/arbres_a/Arbre_noyer_01_LOD1.glb",
+   "octets": 274084
+  },
+  {
+   "nom": "Arbre_charme_01",
+   "domaine": "arbres_d",
+   "exemplaires": 8,
+   "triangles": 12553,
+   "triangles_lod1": 3701,
+   "economie_totale": 70816,
+   "fichier": "art/export/carte/arbres_d/Arbre_charme_01_LOD1.glb",
+   "octets": 218808
+  },
+  {
+   "nom": "Arbre_marronnier_02",
+   "domaine": "arbres_a",
+   "exemplaires": 7,
+   "triangles": 13425,
+   "triangles_lod1": 3968,
+   "economie_totale": 66199,
+   "fichier": "art/export/carte/arbres_a/Arbre_marronnier_02_LOD1.glb",
+   "octets": 250508
+  },
+  {
+   "nom": "Arbre_frene_01",
+   "domaine": "arbres_a",
+   "exemplaires": 6,
+   "triangles": 14620,
+   "triangles_lod1": 4316,
+   "economie_totale": 61824,
+   "fichier": "art/export/carte/arbres_a/Arbre_frene_01_LOD1.glb",
+   "octets": 278760
+  },
+  {
+   "nom": "Arbre_epicea_tempete_v2_02",
+   "domaine": "arbres_d",
+   "exemplaires": 7,
+   "triangles": 12258,
+   "triangles_lod1": 3940,
+   "economie_totale": 58226,
+   "fichier": "art/export/carte/arbres_d/Arbre_epicea_tempete_v2_02_LOD1.glb",
+   "octets": 228032
+  },
+  {
+   "nom": "Arbre_chataignier_01",
+   "domaine": "arbres_d",
+   "exemplaires": 6,
+   "triangles": 13228,
+   "triangles_lod1": 3821,
+   "economie_totale": 56442,
+   "fichier": "art/export/carte/arbres_d/Arbre_chataignier_01_LOD1.glb",
+   "octets": 258132
+  },
+  {
+   "nom": "Arbre_epicea_tempete_v2_01",
+   "domaine": "arbres_d",
+   "exemplaires": 6,
+   "triangles": 13155,
+   "triangles_lod1": 3758,
+   "economie_totale": 56382,
+   "fichier": "art/export/carte/arbres_d/Arbre_epicea_tempete_v2_01_LOD1.glb",
+   "octets": 218004
+  },
+  {
+   "nom": "Arbre_if_millenaire_01",
+   "domaine": "arbres_b",
+   "exemplaires": 11,
+   "triangles": 8133,
+   "triangles_lod1": 3094,
+   "economie_totale": 55429,
+   "fichier": "art/export/carte/arbres_b/Arbre_if_millenaire_01_LOD1.glb",
+   "octets": 243756
+  },
+  {
+   "nom": "Arbre_chataignier_02",
+   "domaine": "arbres_d",
+   "exemplaires": 6,
+   "triangles": 13359,
+   "triangles_lod1": 4139,
+   "economie_totale": 55320,
+   "fichier": "art/export/carte/arbres_d/Arbre_chataignier_02_LOD1.glb",
+   "octets": 281516
+  },
+  {
+   "nom": "Arbre_erable_lobes_01",
+   "domaine": "arbres_d",
+   "exemplaires": 6,
+   "triangles": 13096,
+   "triangles_lod1": 3925,
+   "economie_totale": 55026,
+   "fichier": "art/export/carte/arbres_d/Arbre_erable_lobes_01_LOD1.glb",
+   "octets": 154940
+  },
+  {
+   "nom": "Arbre_cedre_etage_01",
+   "domaine": "arbres_b",
+   "exemplaires": 7,
+   "triangles": 10176,
+   "triangles_lod1": 3145,
+   "economie_totale": 49217,
+   "fichier": "art/export/carte/arbres_b/Arbre_cedre_etage_01_LOD1.glb",
+   "octets": 246672
+  },
+  {
+   "nom": "Arbre_cedre_etage_03",
+   "domaine": "arbres_b",
+   "exemplaires": 7,
+   "triangles": 10206,
+   "triangles_lod1": 3175,
+   "economie_totale": 49217,
+   "fichier": "art/export/carte/arbres_b/Arbre_cedre_etage_03_LOD1.glb",
+   "octets": 249012
+  },
+  {
+   "nom": "Arbre_orme_02",
+   "domaine": "arbres_a",
+   "exemplaires": 5,
+   "triangles": 13863,
+   "triangles_lod1": 4085,
+   "economie_totale": 48890,
+   "fichier": "art/export/carte/arbres_a/Arbre_orme_02_LOD1.glb",
+   "octets": 246452
+  },
+  {
+   "nom": "Arbre_pin_noir_01",
+   "domaine": "arbres_b",
+   "exemplaires": 7,
+   "triangles": 11460,
+   "triangles_lod1": 4486,
+   "economie_totale": 48818,
+   "fichier": "art/export/carte/arbres_b/Arbre_pin_noir_01_LOD1.glb",
+   "octets": 350784
+  },
+  {
+   "nom": "Arbre_marronnier_01",
+   "domaine": "arbres_a",
+   "exemplaires": 5,
+   "triangles": 13424,
+   "triangles_lod1": 3970,
+   "economie_totale": 47270,
+   "fichier": "art/export/carte/arbres_a/Arbre_marronnier_01_LOD1.glb",
+   "octets": 258580
+  },
+  {
+   "nom": "Arbre_saule_tetard_03",
+   "domaine": "arbres_a",
+   "exemplaires": 5,
+   "triangles": 13132,
+   "triangles_lod1": 3876,
+   "economie_totale": 46280,
+   "fichier": "art/export/carte/arbres_a/Arbre_saule_tetard_03_LOD1.glb",
+   "octets": 257380
+  },
+  {
+   "nom": "Arbre_orme_03",
+   "domaine": "arbres_a",
+   "exemplaires": 4,
+   "triangles": 13870,
+   "triangles_lod1": 4084,
+   "economie_totale": 39144,
+   "fichier": "art/export/carte/arbres_a/Arbre_orme_03_LOD1.glb",
+   "octets": 242768
+  },
+  {
+   "nom": "Arbre_pin_noir_v2_02",
+   "domaine": "arbres_d",
+   "exemplaires": 4,
+   "triangles": 13238,
+   "triangles_lod1": 3898,
+   "economie_totale": 37360,
+   "fichier": "art/export/carte/arbres_d/Arbre_pin_noir_v2_02_LOD1.glb",
+   "octets": 307716
+  },
+  {
+   "nom": "Arbre_erable_lobes_03",
+   "domaine": "arbres_d",
+   "exemplaires": 4,
+   "triangles": 13461,
+   "triangles_lod1": 4139,
+   "economie_totale": 37288,
+   "fichier": "art/export/carte/arbres_d/Arbre_erable_lobes_03_LOD1.glb",
+   "octets": 157280
+  },
+  {
+   "nom": "Arbre_if_millenaire_03",
+   "domaine": "arbres_b",
+   "exemplaires": 5,
+   "triangles": 11291,
+   "triangles_lod1": 4292,
+   "economie_totale": 34995,
+   "fichier": "art/export/carte/arbres_b/Arbre_if_millenaire_03_LOD1.glb",
+   "octets": 337156
+  },
+  {
+   "nom": "Arbre_pin_noir_02",
+   "domaine": "arbres_b",
+   "exemplaires": 5,
+   "triangles": 10931,
+   "triangles_lod1": 4293,
+   "economie_totale": 33190,
+   "fichier": "art/export/carte/arbres_b/Arbre_pin_noir_02_LOD1.glb",
+   "octets": 335688
+  },
+  {
+   "nom": "Arbre_noyer_03",
+   "domaine": "arbres_a",
+   "exemplaires": 3,
+   "triangles": 14398,
+   "triangles_lod1": 4257,
+   "economie_totale": 30423,
+   "fichier": "art/export/carte/arbres_a/Arbre_noyer_03_LOD1.glb",
+   "octets": 266304
+  },
+  {
+   "nom": "Arbre_if_millenaire_02",
+   "domaine": "arbres_b",
+   "exemplaires": 5,
+   "triangles": 9772,
+   "triangles_lod1": 3753,
+   "economie_totale": 30095,
+   "fichier": "art/export/carte/arbres_b/Arbre_if_millenaire_02_LOD1.glb",
+   "octets": 295108
+  },
+  {
+   "nom": "Arbre_orme_01",
+   "domaine": "arbres_a",
+   "exemplaires": 3,
+   "triangles": 13861,
+   "triangles_lod1": 4081,
+   "economie_totale": 29340,
+   "fichier": "art/export/carte/arbres_a/Arbre_orme_01_LOD1.glb",
+   "octets": 243736
+  },
+  {
+   "nom": "Arbre_aulne_01",
+   "domaine": "arbres_d",
+   "exemplaires": 3,
+   "triangles": 13443,
+   "triangles_lod1": 3829,
+   "economie_totale": 28842,
+   "fichier": "art/export/carte/arbres_d/Arbre_aulne_01_LOD1.glb",
+   "octets": 188784
+  },
+  {
+   "nom": "Arbre_marronnier_03",
+   "domaine": "arbres_a",
+   "exemplaires": 3,
+   "triangles": 13431,
+   "triangles_lod1": 3966,
+   "economie_totale": 28395,
+   "fichier": "art/export/carte/arbres_a/Arbre_marronnier_03_LOD1.glb",
+   "octets": 258272
+  },
+  {
+   "nom": "Arbre_saule_tetard_02",
+   "domaine": "arbres_a",
+   "exemplaires": 3,
+   "triangles": 13123,
+   "triangles_lod1": 3865,
+   "economie_totale": 27774,
+   "fichier": "art/export/carte/arbres_a/Arbre_saule_tetard_02_LOD1.glb",
+   "octets": 250628
+  },
+  {
+   "nom": "dalles_empilees",
+   "domaine": "rochers",
+   "exemplaires": 12,
+   "triangles": 3254,
+   "triangles_lod1": 974,
+   "economie_totale": 27360,
+   "fichier": "art/export/carte/rochers/dalles_empilees_LOD1.glb",
+   "octets": 78744
+  },
+  {
+   "nom": "Arbre_pin_cembro_03",
+   "domaine": "arbres_b",
+   "exemplaires": 8,
+   "triangles": 5360,
+   "triangles_lod1": 2164,
+   "economie_totale": 25568,
+   "fichier": "art/export/carte/arbres_b/Arbre_pin_cembro_03_LOD1.glb",
+   "octets": 170720
+  },
+  {
+   "nom": "Arbre_cedre_etage_02",
+   "domaine": "arbres_b",
+   "exemplaires": 3,
+   "triangles": 11978,
+   "triangles_lod1": 3726,
+   "economie_totale": 24756,
+   "fichier": "art/export/carte/arbres_b/Arbre_cedre_etage_02_LOD1.glb",
+   "octets": 291744
+  },
+  {
+   "nom": "Arbre_pin_noir_03",
+   "domaine": "arbres_b",
+   "exemplaires": 7,
+   "triangles": 5216,
+   "triangles_lod1": 2210,
+   "economie_totale": 21042,
+   "fichier": "art/export/carte/arbres_b/Arbre_pin_noir_03_LOD1.glb",
+   "octets": 173352
+  },
+  {
+   "nom": "Arbre_pin_cembro_02",
+   "domaine": "arbres_b",
+   "exemplaires": 5,
+   "triangles": 6685,
+   "triangles_lod1": 2688,
+   "economie_totale": 19985,
+   "fichier": "art/export/carte/arbres_b/Arbre_pin_cembro_02_LOD1.glb",
+   "octets": 212028
+  },
+  {
+   "nom": "Arbre_saule_tetard_01",
+   "domaine": "arbres_a",
+   "exemplaires": 2,
+   "triangles": 13134,
+   "triangles_lod1": 3873,
+   "economie_totale": 18522,
+   "fichier": "art/export/carte/arbres_a/Arbre_saule_tetard_01_LOD1.glb",
+   "octets": 258840
+  },
+  {
+   "nom": "Arbre_erable_lobes_02",
+   "domaine": "arbres_d",
+   "exemplaires": 2,
+   "triangles": 13286,
+   "triangles_lod1": 4088,
+   "economie_totale": 18396,
+   "fichier": "art/export/carte/arbres_d/Arbre_erable_lobes_02_LOD1.glb",
+   "octets": 165372
+  },
+  {
+   "nom": "Arbre_pin_cembro_01",
+   "domaine": "arbres_b",
+   "exemplaires": 6,
+   "triangles": 4270,
+   "triangles_lod1": 1763,
+   "economie_totale": 15042,
+   "fichier": "art/export/carte/arbres_b/Arbre_pin_cembro_01_LOD1.glb",
+   "octets": 138816
+  },
+  {
+   "nom": "BuissonC_the_01",
+   "domaine": "buissons_c",
+   "exemplaires": 10,
+   "triangles": 1970,
+   "triangles_lod1": 590,
+   "economie_totale": 13800,
+   "fichier": "art/export/carte/buissons_c/BuissonC_the_01_LOD1.glb",
+   "octets": 49576
+  },
+  {
+   "nom": "menhir_grave",
+   "domaine": "rochers",
+   "exemplaires": 8,
+   "triangles": 2341,
+   "triangles_lod1": 700,
+   "economie_totale": 13128,
+   "fichier": "art/export/carte/rochers/menhir_grave_LOD1.glb",
+   "octets": 57304
+  },
+  {
+   "nom": "eboulis_neige",
+   "domaine": "rochers",
+   "exemplaires": 8,
+   "triangles": 2327,
+   "triangles_lod1": 695,
+   "economie_totale": 13056,
+   "fichier": "art/export/carte/rochers/eboulis_neige_LOD1.glb",
+   "octets": 57040
+  },
+  {
+   "nom": "sylvestres_grande_maison",
+   "domaine": "archi_a",
+   "exemplaires": 1,
+   "triangles": 18644,
+   "triangles_lod1": 5591,
+   "economie_totale": 13053,
+   "fichier": "art/export/carte/archi_a/sylvestres_grande_maison_LOD1.glb",
+   "octets": 329152
+  },
+  {
+   "nom": "menhir_incline",
+   "domaine": "rochers",
+   "exemplaires": 6,
+   "triangles": 2971,
+   "triangles_lod1": 890,
+   "economie_totale": 12486,
+   "fichier": "art/export/carte/rochers/menhir_incline_LOD1.glb",
+   "octets": 71952
+  },
+  {
+   "nom": "BuissonC_troene_01",
+   "domaine": "buissons_c",
+   "exemplaires": 9,
+   "triangles": 1974,
+   "triangles_lod1": 587,
+   "economie_totale": 12483,
+   "fichier": "art/export/carte/buissons_c/BuissonC_troene_01_LOD1.glb",
+   "octets": 49488
+  },
+  {
+   "nom": "rocher_gros_c",
+   "domaine": "rochers",
+   "exemplaires": 9,
+   "triangles": 1963,
+   "triangles_lod1": 586,
+   "economie_totale": 12393,
+   "fichier": "art/export/carte/rochers/rocher_gros_c_LOD1.glb",
+   "octets": 48540
+  },
+  {
+   "nom": "BuissonC_buisson_ardent_01",
+   "domaine": "buissons_c",
+   "exemplaires": 8,
+   "triangles": 1974,
+   "triangles_lod1": 589,
+   "economie_totale": 11080,
+   "fichier": "art/export/carte/buissons_c/BuissonC_buisson_ardent_01_LOD1.glb",
+   "octets": 49420
+  },
+  {
+   "nom": "BuissonC_laurier_02",
+   "domaine": "buissons_c",
+   "exemplaires": 8,
+   "triangles": 1969,
+   "triangles_lod1": 590,
+   "economie_totale": 11032,
+   "fichier": "art/export/carte/buissons_c/BuissonC_laurier_02_LOD1.glb",
+   "octets": 49480
+  },
+  {
+   "nom": "Arbre_frene_02",
+   "domaine": "arbres_a",
+   "exemplaires": 1,
+   "triangles": 14601,
+   "triangles_lod1": 4309,
+   "economie_totale": 10292,
+   "fichier": "art/export/carte/arbres_a/Arbre_frene_02_LOD1.glb",
+   "octets": 282528
+  },
+  {
+   "nom": "BuissonC_eglantier_01",
+   "domaine": "buissons_c",
+   "exemplaires": 7,
+   "triangles": 1978,
+   "triangles_lod1": 568,
+   "economie_totale": 9870,
+   "fichier": "art/export/carte/buissons_c/BuissonC_eglantier_01_LOD1.glb",
+   "octets": 47572
+  },
+  {
+   "nom": "rocher_moyen_a",
+   "domaine": "rochers",
+   "exemplaires": 8,
+   "triangles": 1756,
+   "triangles_lod1": 524,
+   "economie_totale": 9856,
+   "fichier": "art/export/carte/rochers/rocher_moyen_a_LOD1.glb",
+   "octets": 43688
+  },
+  {
+   "nom": "BuissonC_bruyere_03",
+   "domaine": "buissons_c",
+   "exemplaires": 7,
+   "triangles": 1971,
+   "triangles_lod1": 586,
+   "economie_totale": 9695,
+   "fichier": "art/export/carte/buissons_c/BuissonC_bruyere_03_LOD1.glb",
+   "octets": 49024
+  },
+  {
+   "nom": "BuissonC_laurier_01",
+   "domaine": "buissons_c",
+   "exemplaires": 7,
+   "triangles": 1975,
+   "triangles_lod1": 590,
+   "economie_totale": 9695,
+   "fichier": "art/export/carte/buissons_c/BuissonC_laurier_01_LOD1.glb",
+   "octets": 49436
+  },
+  {
+   "nom": "rocher_gros_a",
+   "domaine": "rochers",
+   "exemplaires": 7,
+   "triangles": 1846,
+   "triangles_lod1": 553,
+   "economie_totale": 9051,
+   "fichier": "art/export/carte/rochers/rocher_gros_a_LOD1.glb",
+   "octets": 45960
+  },
+  {
+   "nom": "sylvestres_boutique",
+   "domaine": "archi_a",
+   "exemplaires": 1,
+   "triangles": 12537,
+   "triangles_lod1": 3758,
+   "economie_totale": 8779,
+   "fichier": "art/export/carte/archi_a/sylvestres_boutique_LOD1.glb",
+   "octets": 222560
+  },
+  {
+   "nom": "Buisson_buis_02",
+   "domaine": "buissons_a",
+   "exemplaires": 8,
+   "triangles": 1496,
+   "triangles_lod1": 446,
+   "economie_totale": 8400,
+   "fichier": "art/export/carte/buissons_a/Buisson_buis_02_LOD1.glb",
+   "octets": 26720
+  },
+  {
+   "nom": "BuissonC_bruyere_02",
+   "domaine": "buissons_c",
+   "exemplaires": 6,
+   "triangles": 1973,
+   "triangles_lod1": 588,
+   "economie_totale": 8310,
+   "fichier": "art/export/carte/buissons_c/BuissonC_bruyere_02_LOD1.glb",
+   "octets": 49332
+  },
+  {
+   "nom": "BuissonC_myrtilles_01",
+   "domaine": "buissons_c",
+   "exemplaires": 6,
+   "triangles": 1972,
+   "triangles_lod1": 589,
+   "economie_totale": 8298,
+   "fichier": "art/export/carte/buissons_c/BuissonC_myrtilles_01_LOD1.glb",
+   "octets": 49408
+  },
+  {
+   "nom": "sylvestres_maison",
+   "domaine": "archi_a",
+   "exemplaires": 1,
+   "triangles": 11835,
+   "triangles_lod1": 3547,
+   "economie_totale": 8288,
+   "fichier": "art/export/carte/archi_a/sylvestres_maison_LOD1.glb",
+   "octets": 210668
+  },
+  {
+   "nom": "rocher_petit_b",
+   "domaine": "rochers",
+   "exemplaires": 6,
+   "triangles": 1773,
+   "triangles_lod1": 529,
+   "economie_totale": 7464,
+   "fichier": "art/export/carte/rochers/rocher_petit_b_LOD1.glb",
+   "octets": 44092
+  },
+  {
+   "nom": "Buisson_buis_01",
+   "domaine": "buissons_a",
+   "exemplaires": 7,
+   "triangles": 1496,
+   "triangles_lod1": 446,
+   "economie_totale": 7350,
+   "fichier": "art/export/carte/buissons_a/Buisson_buis_01_LOD1.glb",
+   "octets": 26720
+  },
+  {
+   "nom": "Buisson_genet_02",
+   "domaine": "buissons_a",
+   "exemplaires": 7,
+   "triangles": 1495,
+   "triangles_lod1": 446,
+   "economie_totale": 7343,
+   "fichier": "art/export/carte/buissons_a/Buisson_genet_02_LOD1.glb",
+   "octets": 22460
+  },
+  {
+   "nom": "Buisson_rosier_sauvage_03",
+   "domaine": "buissons_a",
+   "exemplaires": 7,
+   "triangles": 1494,
+   "triangles_lod1": 445,
+   "economie_totale": 7343,
+   "fichier": "art/export/carte/buissons_a/Buisson_rosier_sauvage_03_LOD1.glb",
+   "octets": 26884
+  },
+  {
+   "nom": "Buisson_houx_01",
+   "domaine": "buissons_a",
+   "exemplaires": 7,
+   "triangles": 1492,
+   "triangles_lod1": 444,
+   "economie_totale": 7336,
+   "fichier": "art/export/carte/buissons_a/Buisson_houx_01_LOD1.glb",
+   "octets": 27128
+  },
+  {
+   "nom": "BuissonC_troene_03",
+   "domaine": "buissons_c",
+   "exemplaires": 5,
+   "triangles": 1974,
+   "triangles_lod1": 585,
+   "economie_totale": 6945,
+   "fichier": "art/export/carte/buissons_c/BuissonC_troene_03_LOD1.glb",
+   "octets": 48940
+  },
+  {
+   "nom": "BuissonC_myrtilles_02",
+   "domaine": "buissons_c",
+   "exemplaires": 5,
+   "triangles": 1974,
+   "triangles_lod1": 589,
+   "economie_totale": 6925,
+   "fichier": "art/export/carte/buissons_c/BuissonC_myrtilles_02_LOD1.glb",
+   "octets": 48460
+  },
+  {
+   "nom": "BuissonC_troene_02",
+   "domaine": "buissons_c",
+   "exemplaires": 5,
+   "triangles": 1973,
+   "triangles_lod1": 589,
+   "economie_totale": 6920,
+   "fichier": "art/export/carte/buissons_c/BuissonC_troene_02_LOD1.glb",
+   "octets": 49360
+  },
+  {
+   "nom": "BuissonC_laurier_03",
+   "domaine": "buissons_c",
+   "exemplaires": 5,
+   "triangles": 1971,
+   "triangles_lod1": 590,
+   "economie_totale": 6905,
+   "fichier": "art/export/carte/buissons_c/BuissonC_laurier_03_LOD1.glb",
+   "octets": 49668
+  },
+  {
+   "nom": "BuissonC_rhododendron_03",
+   "domaine": "buissons_c",
+   "exemplaires": 5,
+   "triangles": 1972,
+   "triangles_lod1": 591,
+   "economie_totale": 6905,
+   "fichier": "art/export/carte/buissons_c/BuissonC_rhododendron_03_LOD1.glb",
+   "octets": 49808
+  },
+  {
+   "nom": "BuissonC_eglantier_03",
+   "domaine": "buissons_c",
+   "exemplaires": 5,
+   "triangles": 1964,
+   "triangles_lod1": 584,
+   "economie_totale": 6900,
+   "fichier": "art/export/carte/buissons_c/BuissonC_eglantier_03_LOD1.glb",
+   "octets": 48868
+  },
+  {
+   "nom": "BuissonC_the_02",
+   "domaine": "buissons_c",
+   "exemplaires": 5,
+   "triangles": 1966,
+   "triangles_lod1": 590,
+   "economie_totale": 6880,
+   "fichier": "art/export/carte/buissons_c/BuissonC_the_02_LOD1.glb",
+   "octets": 49476
+  },
+  {
+   "nom": "puits_pierre",
+   "domaine": "mobilier",
+   "exemplaires": 2,
+   "triangles": 3870,
+   "triangles_lod1": 477,
+   "economie_totale": 6786,
+   "fichier": "art/export/carte/mobilier/puits_pierre_LOD1.glb",
+   "octets": 93652
+  },
+  {
+   "nom": "eboulis_mousse",
+   "domaine": "rochers",
+   "exemplaires": 3,
+   "triangles": 3029,
+   "triangles_lod1": 907,
+   "economie_totale": 6366,
+   "fichier": "art/export/carte/rochers/eboulis_mousse_LOD1.glb",
+   "octets": 73500
+  },
+  {
+   "nom": "Buisson_aubepine_02",
+   "domaine": "buissons_a",
+   "exemplaires": 6,
+   "triangles": 1492,
+   "triangles_lod1": 443,
+   "economie_totale": 6294,
+   "fichier": "art/export/carte/buissons_a/Buisson_aubepine_02_LOD1.glb",
+   "octets": 27208
+  },
+  {
+   "nom": "Buisson_houx_02",
+   "domaine": "buissons_a",
+   "exemplaires": 6,
+   "triangles": 1492,
+   "triangles_lod1": 443,
+   "economie_totale": 6294,
+   "fichier": "art/export/carte/buissons_a/Buisson_houx_02_LOD1.glb",
+   "octets": 26360
+  },
+  {
+   "nom": "Buisson_rosier_sauvage_01",
+   "domaine": "buissons_a",
+   "exemplaires": 6,
+   "triangles": 1495,
+   "triangles_lod1": 446,
+   "economie_totale": 6294,
+   "fichier": "art/export/carte/buissons_a/Buisson_rosier_sauvage_01_LOD1.glb",
+   "octets": 25764
+  },
+  {
+   "nom": "Buisson_noisetier_01",
+   "domaine": "buissons_a",
+   "exemplaires": 6,
+   "triangles": 1492,
+   "triangles_lod1": 445,
+   "economie_totale": 6282,
+   "fichier": "art/export/carte/buissons_a/Buisson_noisetier_01_LOD1.glb",
+   "octets": 26176
+  },
+  {
+   "nom": "rocher_gros_b",
+   "domaine": "rochers",
+   "exemplaires": 5,
+   "triangles": 1693,
+   "triangles_lod1": 504,
+   "economie_totale": 5945,
+   "fichier": "art/export/carte/rochers/rocher_gros_b_LOD1.glb",
+   "octets": 42144
+  },
+  {
+   "nom": "BuissonC_buisson_ardent_02",
+   "domaine": "buissons_c",
+   "exemplaires": 4,
+   "triangles": 1971,
+   "triangles_lod1": 589,
+   "economie_totale": 5528,
+   "fichier": "art/export/carte/buissons_c/BuissonC_buisson_ardent_02_LOD1.glb",
+   "octets": 49316
+  },
+  {
+   "nom": "BuissonC_rhododendron_01",
+   "domaine": "buissons_c",
+   "exemplaires": 4,
+   "triangles": 1966,
+   "triangles_lod1": 590,
+   "economie_totale": 5504,
+   "fichier": "art/export/carte/buissons_c/BuissonC_rhododendron_01_LOD1.glb",
+   "octets": 49576
+  },
+  {
+   "nom": "Buisson_genet_01",
+   "domaine": "buissons_a",
+   "exemplaires": 5,
+   "triangles": 1496,
+   "triangles_lod1": 445,
+   "economie_totale": 5255,
+   "fichier": "art/export/carte/buissons_a/Buisson_genet_01_LOD1.glb",
+   "octets": 23276
+  },
+  {
+   "nom": "Buisson_aubepine_03",
+   "domaine": "buissons_a",
+   "exemplaires": 5,
+   "triangles": 1491,
+   "triangles_lod1": 443,
+   "economie_totale": 5240,
+   "fichier": "art/export/carte/buissons_a/Buisson_aubepine_03_LOD1.glb",
+   "octets": 27156
+  },
+  {
+   "nom": "Buisson_houx_03",
+   "domaine": "buissons_a",
+   "exemplaires": 5,
+   "triangles": 1492,
+   "triangles_lod1": 444,
+   "economie_totale": 5240,
+   "fichier": "art/export/carte/buissons_a/Buisson_houx_03_LOD1.glb",
+   "octets": 27136
+  },
+  {
+   "nom": "Buisson_rosier_sauvage_02",
+   "domaine": "buissons_a",
+   "exemplaires": 5,
+   "triangles": 1492,
+   "triangles_lod1": 446,
+   "economie_totale": 5230,
+   "fichier": "art/export/carte/buissons_a/Buisson_rosier_sauvage_02_LOD1.glb",
+   "octets": 26480
+  },
+  {
+   "nom": "eboulis_gres",
+   "domaine": "rochers",
+   "exemplaires": 5,
+   "triangles": 1285,
+   "triangles_lod1": 385,
+   "economie_totale": 4500,
+   "fichier": "art/export/carte/rochers/eboulis_gres_LOD1.glb",
+   "octets": 32852
+  },
+  {
+   "nom": "Buisson_aubepine_01",
+   "domaine": "buissons_a",
+   "exemplaires": 4,
+   "triangles": 1494,
+   "triangles_lod1": 443,
+   "economie_totale": 4204,
+   "fichier": "art/export/carte/buissons_a/Buisson_aubepine_01_LOD1.glb",
+   "octets": 27160
+  },
+  {
+   "nom": "Buisson_buis_03",
+   "domaine": "buissons_a",
+   "exemplaires": 4,
+   "triangles": 1496,
+   "triangles_lod1": 446,
+   "economie_totale": 4200,
+   "fichier": "art/export/carte/buissons_a/Buisson_buis_03_LOD1.glb",
+   "octets": 26712
+  },
+  {
+   "nom": "Buisson_framboisier_03",
+   "domaine": "buissons_a",
+   "exemplaires": 4,
+   "triangles": 1493,
+   "triangles_lod1": 446,
+   "economie_totale": 4188,
+   "fichier": "art/export/carte/buissons_a/Buisson_framboisier_03_LOD1.glb",
+   "octets": 28152
+  },
+  {
+   "nom": "Buisson_noisetier_02",
+   "domaine": "buissons_a",
+   "exemplaires": 4,
+   "triangles": 1492,
+   "triangles_lod1": 445,
+   "economie_totale": 4188,
+   "fichier": "art/export/carte/buissons_a/Buisson_noisetier_02_LOD1.glb",
+   "octets": 26084
+  },
+  {
+   "nom": "BuissonC_eglantier_02",
+   "domaine": "buissons_c",
+   "exemplaires": 3,
+   "triangles": 1978,
+   "triangles_lod1": 588,
+   "economie_totale": 4170,
+   "fichier": "art/export/carte/buissons_c/BuissonC_eglantier_02_LOD1.glb",
+   "octets": 49328
+  },
+  {
+   "nom": "BuissonC_the_03",
+   "domaine": "buissons_c",
+   "exemplaires": 3,
+   "triangles": 1971,
+   "triangles_lod1": 586,
+   "economie_totale": 4155,
+   "fichier": "art/export/carte/buissons_c/BuissonC_the_03_LOD1.glb",
+   "octets": 49404
+  },
+  {
+   "nom": "BuissonC_myrtilles_03",
+   "domaine": "buissons_c",
+   "exemplaires": 3,
+   "triangles": 1971,
+   "triangles_lod1": 589,
+   "economie_totale": 4146,
+   "fichier": "art/export/carte/buissons_c/BuissonC_myrtilles_03_LOD1.glb",
+   "octets": 49448
+  },
+  {
+   "nom": "BuissonC_bruyere_01",
+   "domaine": "buissons_c",
+   "exemplaires": 3,
+   "triangles": 1973,
+   "triangles_lod1": 592,
+   "economie_totale": 4143,
+   "fichier": "art/export/carte/buissons_c/BuissonC_bruyere_01_LOD1.glb",
+   "octets": 49116
+  },
+  {
+   "nom": "fontaine_statue",
+   "domaine": "mobilier",
+   "exemplaires": 1,
+   "triangles": 4996,
+   "triangles_lod1": 991,
+   "economie_totale": 4005,
+   "fichier": "art/export/carte/mobilier/fontaine_statue_LOD1.glb",
+   "octets": 111000
+  },
+  {
+   "nom": "rocher_moyen_b",
+   "domaine": "rochers",
+   "exemplaires": 3,
+   "triangles": 1686,
+   "triangles_lod1": 505,
+   "economie_totale": 3543,
+   "fichier": "art/export/carte/rochers/rocher_moyen_b_LOD1.glb",
+   "octets": 42208
+  },
+  {
+   "nom": "Buisson_lilas_03",
+   "domaine": "buissons_a",
+   "exemplaires": 3,
+   "triangles": 1494,
+   "triangles_lod1": 445,
+   "economie_totale": 3147,
+   "fichier": "art/export/carte/buissons_a/Buisson_lilas_03_LOD1.glb",
+   "octets": 29280
+  },
+  {
+   "nom": "Buisson_framboisier_02",
+   "domaine": "buissons_a",
+   "exemplaires": 3,
+   "triangles": 1493,
+   "triangles_lod1": 445,
+   "economie_totale": 3144,
+   "fichier": "art/export/carte/buissons_a/Buisson_framboisier_02_LOD1.glb",
+   "octets": 27596
+  },
+  {
+   "nom": "BuissonC_buisson_ardent_03",
+   "domaine": "buissons_c",
+   "exemplaires": 2,
+   "triangles": 1974,
+   "triangles_lod1": 589,
+   "economie_totale": 2770,
+   "fichier": "art/export/carte/buissons_c/BuissonC_buisson_ardent_03_LOD1.glb",
+   "octets": 49368
+  },
+  {
+   "nom": "BuissonC_rhododendron_02",
+   "domaine": "buissons_c",
+   "exemplaires": 2,
+   "triangles": 1975,
+   "triangles_lod1": 590,
+   "economie_totale": 2770,
+   "fichier": "art/export/carte/buissons_c/BuissonC_rhododendron_02_LOD1.glb",
+   "octets": 49584
+  },
+  {
+   "nom": "Buisson_genet_03",
+   "domaine": "buissons_a",
+   "exemplaires": 2,
+   "triangles": 1496,
+   "triangles_lod1": 445,
+   "economie_totale": 2102,
+   "fichier": "art/export/carte/buissons_a/Buisson_genet_03_LOD1.glb",
+   "octets": 23276
+  },
+  {
+   "nom": "Buisson_lilas_01",
+   "domaine": "buissons_a",
+   "exemplaires": 2,
+   "triangles": 1496,
+   "triangles_lod1": 445,
+   "economie_totale": 2102,
+   "fichier": "art/export/carte/buissons_a/Buisson_lilas_01_LOD1.glb",
+   "octets": 29284
+  },
+  {
+   "nom": "Buisson_framboisier_01",
+   "domaine": "buissons_a",
+   "exemplaires": 2,
+   "triangles": 1495,
+   "triangles_lod1": 445,
+   "economie_totale": 2100,
+   "fichier": "art/export/carte/buissons_a/Buisson_framboisier_01_LOD1.glb",
+   "octets": 27952
+  },
+  {
+   "nom": "Buisson_lilas_02",
+   "domaine": "buissons_a",
+   "exemplaires": 2,
+   "triangles": 1496,
+   "triangles_lod1": 446,
+   "economie_totale": 2100,
+   "fichier": "art/export/carte/buissons_a/Buisson_lilas_02_LOD1.glb",
+   "octets": 28876
+  },
+  {
+   "nom": "Buisson_noisetier_03",
+   "domaine": "buissons_a",
+   "exemplaires": 2,
+   "triangles": 1492,
+   "triangles_lod1": 445,
+   "economie_totale": 2094,
+   "fichier": "art/export/carte/buissons_a/Buisson_noisetier_03_LOD1.glb",
+   "octets": 26076
+  },
+  {
+   "nom": "rocher_petit_a",
+   "domaine": "rochers",
+   "exemplaires": 1,
+   "triangles": 1314,
+   "triangles_lod1": 393,
+   "economie_totale": 921,
+   "fichier": "art/export/carte/rochers/rocher_petit_a_LOD1.glb",
+   "octets": 32632
+  },
+  {
+   "nom": "sylvestres_cloture",
+   "domaine": "archi_a",
+   "exemplaires": 8,
+   "triangles": 110,
+   "triangles_lod1": 33,
+   "economie_totale": 616,
+   "fichier": "art/export/carte/archi_a/sylvestres_cloture_LOD1.glb",
+   "octets": 2920
+  }
+ ],
+ "fabrication": "bash tools/blender_run.sh art/blender/carte/bundle_domaines.py -- <domaine> avec la variante LOD (voir rapport technique)"
+}

@@ -4,7 +4,6 @@
 -- Tout est local au client, nettoyé automatiquement, limité en nombre et réduit sur mobile.
 
 local Debris = game:GetService("Debris")
-local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -12,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local VfxRules = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxRules)
+local VfxTexture = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxTexture)
 local VfxPool = require(script.Parent.VfxPool)
 local QualityController = require(script.Parent.QualitySafe)
 
@@ -45,10 +45,22 @@ local quality =
 	VfxRules.quality(UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)
 local active = 0
 VfxPool.setBudget(quality.maxParts)
+-- Plafond de particules vivantes : suit le préréglage de qualité courant (100 / 150 / 280 / 400).
+VfxPool.setParticleCapProvider(function(): number
+	return VfxRules.particleCap((QualityController :: any).current())
+end)
 
 local PATH = "rbxasset://textures/particles/"
 
-type Look = { texture: string, squash: number, emission: number, spin: number, gravity: number }
+type Look = {
+	texture: string,
+	engine: string, -- texture du moteur d'origine (repli, et texture des faisceaux)
+	squash: number,
+	emission: number,
+	spin: number,
+	gravity: number,
+	grid: number?, -- planche animée (côté de la grille) quand la texture dessinée est en place
+}
 
 local function look(
 	texture: string,
@@ -59,6 +71,7 @@ local function look(
 ): Look
 	return {
 		texture = PATH .. texture,
+		engine = PATH .. texture,
 		squash = squash,
 		emission = emission,
 		spin = spin,
@@ -78,6 +91,13 @@ local LOOKS: { [string]: Look } = {
 	drop = look("explosion01_implosion_main.dds", 0.8, 0.6, 0, -28),
 	feather = look("sparkles_main.dds", 1.2, 0.6, 70, -2),
 }
+
+-- Textures dessinées (data/VfxTextures.lua) : elles remplacent celle du moteur dès que leur
+-- identifiant est rempli ; sinon la table reste exactement celle ci-dessus.
+for name, item in LOOKS do
+	item.texture = VfxTexture.forSlot("player", name, item.texture)
+	item.grid = VfxTexture.flipbookGrid("player", name)
+end
 
 local function toColor(value: any, fallback: Color3): Color3
 	if type(value) == "table" and value[1] and value[2] and value[3] then
@@ -255,7 +275,17 @@ local function emitter(
 	local style = LOOKS[texture] or LOOKS.spark
 	local item = Instance.new("ParticleEmitter")
 	item.Texture = style.texture
-	item.Color = ColorSequence.new(build.color, build.color2)
+	if style.grid ~= nil then
+		item.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+		item.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+		item.FlipbookStartRandom = false
+	end
+	-- Départ vif, milieu, fin qui refroidit : plus de relief qu'un simple dégradé à deux couleurs.
+	item.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, build.color),
+		ColorSequenceKeypoint.new(0.4, build.color:Lerp(build.color2, 0.7)),
+		ColorSequenceKeypoint.new(1, build.color2:Lerp(Color3.new(0, 0, 0), 0.25)),
+	})
 	item.LightEmission = style.emission
 	item.LightInfluence = 0
 	item.Brightness = 2
@@ -287,6 +317,13 @@ local function glow(parent: Instance, color: Color3, range: number, brightness: 
 	return light
 end
 
+-- Vrai si le lanceur de l'effet est le personnage du joueur local.
+local function isOwn(context: Context): boolean
+	local character = Players.LocalPlayer.Character
+	local caster = context.caster
+	return character ~= nil and caster ~= nil and caster:IsDescendantOf(character)
+end
+
 -- Gerbe ponctuelle, aussi utilisée à l'impact des projectiles.
 local function burstAt(build: Build, position: Vector3, count: number, spread: number)
 	local size = math.clamp(0.35 + build.size * 0.22, 0.4, 2.2)
@@ -299,14 +336,22 @@ local function burstAt(build: Build, position: Vector3, count: number, spread: n
 	main.SpreadAngle = Vector2.new(180, 180)
 	main.Drag = 4
 	main.Shape = Enum.ParticleEmitterShape.Sphere
-	main:Emit(count)
+	-- Gerbe principale puis étincelles : les deux comptent dans le plafond de particules.
+	local granted =
+		VfxPool.reserveParticles(count + math.ceil(count / 2), life, isOwn(build.context))
+	local mainCount = math.min(count, granted)
+	if mainCount > 0 then
+		main:Emit(mainCount)
+	end
 	-- Petites étincelles rapides pour le relief.
 	local sparks = emitter(part, "spark", build, size * 0.4)
 	sparks.Lifetime = NumberRange.new(life * 0.3, life * 0.7)
 	sparks.Speed = NumberRange.new(speed, speed * 1.7)
 	sparks.SpreadAngle = Vector2.new(180, 180)
 	sparks.Drag = 5
-	sparks:Emit(math.ceil(count / 2))
+	if granted - mainCount > 0 then
+		sparks:Emit(granted - mainCount)
+	end
 	local light = glow(part, build.color, spread * 3, 3)
 	animate(0.35, function(alpha)
 		light.Brightness = 3 * (1 - alpha)
@@ -371,7 +416,7 @@ local function straightBeam(
 	beam.FaceCamera = true
 	beam.Segments = 12
 	if texture then
-		beam.Texture = (LOOKS[texture] or LOOKS.spark).texture
+		beam.Texture = VfxTexture.forSlot("player", "beam", (LOOKS[texture] or LOOKS.spark).engine)
 		beam.TextureLength = 4
 		beam.TextureSpeed = 3
 		beam.TextureMode = Enum.TextureMode.Wrap
@@ -399,6 +444,13 @@ local function addTrail(
 	trail.FaceCamera = false
 	trail.Transparency = NumberSequence.new(0.1, 1)
 	trail.WidthScale = NumberSequence.new(1, 0.2)
+	-- Traînée dessinée : étirée sur toute la longueur ; sans identifiant, couleur unie comme avant.
+	local drawn = VfxTexture.custom(VfxTexture.keyFor("player", "trail"))
+	if drawn ~= nil then
+		trail.Texture = drawn
+		trail.TextureMode = Enum.TextureMode.Stretch
+		trail.TextureLength = 1
+	end
 	trail.Parent = part
 	return trail
 end
@@ -496,7 +548,11 @@ function KINDS.shockwave(build: Build)
 	dust.EmissionDirection = Enum.NormalId.Front
 	dust.Transparency = fade(0.5)
 	dust.Drag = 3
-	dust:Emit(VfxRules.scaleCount(14, quality.particleScale * QualityController.particleScale()))
+	local puffs = VfxRules.scaleCount(14, quality.particleScale * QualityController.particleScale())
+	local allowed = VfxPool.reserveParticles(puffs, 0.8, isOwn(build.context))
+	if allowed > 0 then
+		dust:Emit(allowed)
+	end
 	local light = glow(part, build.color, radius * 2, 3)
 	animate(build.duration, function(alpha)
 		local eased = 1 - (1 - alpha) ^ 3
@@ -857,7 +913,7 @@ local shakeUntil, shakeStrength = 0, 0
 
 local function shake(position: Vector3, strength: number, duration: number)
 	local character = Players.LocalPlayer.Character
-	if character == nil or not comfort("VfxShake") or GuiService.ReducedMotionEnabled then
+	if character == nil or not comfort("VfxShake") or VfxPool.reducedMotion() then
 		return
 	end
 	local near = (position - character:GetPivot().Position).Magnitude
@@ -907,7 +963,7 @@ end
 -- Bref éclaircissement de l'écran.
 local function screenFlash(color: Color3)
 	local camera = Workspace.CurrentCamera
-	if camera == nil or not comfort("VfxFlash") or GuiService.ReducedMotionEnabled then
+	if camera == nil or not comfort("VfxFlash") or VfxPool.reducedMotion() then
 		return
 	end
 	local previous = flashEffect
@@ -990,12 +1046,6 @@ end
 local function distanceToCamera(position: Vector3): number
 	local camera = Workspace.CurrentCamera
 	return if camera then (camera.CFrame.Position - position).Magnitude else 0
-end
-
-local function isOwn(context: Context): boolean
-	local character = Players.LocalPlayer.Character
-	local caster = context.caster
-	return character ~= nil and caster ~= nil and caster:IsDescendantOf(character)
 end
 
 -- Vrai si le budget et la distance permettent de montrer quelque chose pour ce contexte.

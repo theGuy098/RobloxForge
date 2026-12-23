@@ -110,7 +110,7 @@ local function createButton(handle: Handle, id: string): TextButton
 	local scale = Instance.new("UIScale")
 	scale.Parent = button
 
-	local caption = label(button, CAPTIONS[id] or id, 12, Theme.fonts.body)
+	local caption = label(button, CAPTIONS[id] or id, 13, Theme.fonts.body)
 	caption.Size = UDim2.new(1, -8, 1, -16)
 	caption.Position = UDim2.fromOffset(4, 10)
 

@@ -16,6 +16,10 @@ local NpcOutfit = require(script.Parent.NpcOutfit)
 
 local NpcAssembler = {}
 
+-- Vrai seulement dans les scripts de mesure de Studio (tools/studio/population_*.luau) : chaque pièce
+-- reçoit alors les attributs Slot et Group pour qu'on puisse retrouver visage, cheveux, tenue...
+NpcAssembler.tagParts = false
+
 type Piece = {
 	limb: string,
 	slot: string,
@@ -35,6 +39,10 @@ local CATEGORIES = {
 
 -- Plus loin que cela de son origine, un maillage a été déplacé à l'import.
 local MAX_REACH = 12
+-- Tissu du bassin qui descend à moins de cette hauteur du sol : jupe longue (attribut LongSkirt).
+local LONG_SKIRT_HEIGHT = 1.5
+-- Pièces de visage qui forment les yeux : cachées au loin.
+local EYE_SLOTS: { [string]: boolean } = { blanc = true, yeux = true, pupille = true }
 
 -- Couleurs des slots qui ne dépendent pas du PNJ.
 local FIXED: { [string]: Color3 } = {
@@ -234,6 +242,8 @@ function NpcAssembler.assemble(model: Model, c: NpcComposer.Composition): number
 
 	local covered: { [string]: boolean } = {}
 	local sole = math.huge
+	-- Bas du tissu qui couvre le bassin : une jupe longue descend jusqu'aux chevilles.
+	local hem = math.huge
 	for _, group in chosen do
 		for _, piece in group.pieces do
 			local limb = model:FindFirstChild(piece.limb)
@@ -262,12 +272,30 @@ function NpcAssembler.assemble(model: Model, c: NpcComposer.Composition): number
 			weld.C0 = offset
 			weld.Parent = part
 			part.Parent = model
+			-- Niveau de détail : le client masque les yeux et les accessoires des PNJ lointains (NpcDetailController).
+			if group.field == "accessory" then
+				part:SetAttribute("Lod", "accessory")
+			elseif group.field == "face" and EYE_SLOTS[piece.slot] then
+				part:SetAttribute("Lod", "eyes")
+			end
+			if NpcAssembler.tagParts then
+				part:SetAttribute("Slot", piece.slot)
+				part:SetAttribute("Group", group.field)
+				part:SetAttribute("Limb", piece.limb)
+			end
 
 			if group.field == "outfit" or group.field == "face" then
 				covered[piece.limb] = true
 			end
 			if group.field == "outfit" and string.find(piece.limb, "Foot") then
 				sole = math.min(sole, part.Position.Y - part.Size.Y / 2)
+			end
+			if
+				group.field == "outfit"
+				and piece.limb == "LowerTorso"
+				and (piece.slot == "tissu1" or piece.slot == "tissu2")
+			then
+				hem = math.min(hem, part.Position.Y - part.Size.Y / 2)
 			end
 		end
 	end
@@ -283,6 +311,8 @@ function NpcAssembler.assemble(model: Model, c: NpcComposer.Composition): number
 			end
 		end
 	end
+	-- Les jambes qui se balancent sortiraient de la jupe rigide : la marche lit cet attribut pour réduire le pas.
+	model:SetAttribute("LongSkirt", hem - sole < LONG_SKIRT_HEIGHT)
 	return sole
 end
 

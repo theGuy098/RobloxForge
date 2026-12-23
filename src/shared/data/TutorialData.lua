@@ -158,8 +158,8 @@ local steps: { Step } = {
 	{
 		id = "carte",
 		title = "Ouvrir la carte",
-		pc = "Ouvre la carte de Valdrenne depuis l'interface.",
-		touch = "Ouvre la carte de Valdrenne depuis l'interface.",
+		pc = "Ouvre la carte depuis l'interface.",
+		touch = "Ouvre la carte depuis l'interface.",
 		trigger = "mapOpened",
 		hint = "La carte montre les villes et les relais ; elle se trouve dans l'interface.",
 		reward = { xp = 20, ecus = 5 },

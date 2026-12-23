@@ -1,0 +1,353 @@
+--!strict
+--!native
+--!optimize 2
+-- Lecteur du continent dessiné : hauteur, eau et biome en tout point (x, z), en studs du jeu.
+-- La région d'un point se lit ailleurs : logic/Region.lua.
+-- Logique pure et déterministe : la grille (src/shared/data/carte) est injectée, aucun état ne change
+-- après `new`. Couches, dans l'ordre : grille de 64,5 studs lue par une cubique (aucune facette),
+-- détail fin par bruit (un pré n'est pas lisse, une pente raide est rocheuse), lacs, puis rivières
+-- creusées depuis leur tracé, car leur lit est plus fin que la grille.
+
+export type Data = {
+	taille: number,
+	etendue: number,
+	centreX: number?, -- extrait de la grille autour d'un point ; absent pour le continent entier
+	centreZ: number?,
+	pas: number,
+	base: number,
+	hauteurs: { string },
+	biomes: string,
+	eaux: {
+		rivieres: { { id: string, points: string } },
+		lacs: { { id: string, x: number, z: number, r: number, y: number } },
+	},
+	nomsBiomes: { string },
+}
+
+export type WaterKind = "mer" | "lac" | "riviere"
+
+export type Reader = {
+	extent: number,
+	raw: (x: number, z: number) -> (number, number),
+	height: (x: number, z: number) -> number,
+	-- hauteur, niveau de l'eau (nil au sec), nature de l'eau, pente, distance à la rive la plus proche
+	-- (négative dans l'eau, infinie loin de tout lac et de toute rivière)
+	sample: (x: number, z: number) -> (number, number?, WaterKind?, number, number),
+	biome: (x: number, z: number) -> string?,
+}
+
+-- Codage de tools/carte/exporter_grille.py : à changer des deux côtés à la fois.
+local ZERO, RUN, ABSOLUTE, REPEAT, SYMBOLS = 44, 89, 90, 46, 93
+
+local SEA_LEVEL = 0
+local HASH = 256 -- côté des cases qui retrouvent les tronçons de rivière proches (studs)
+local BANK = 100 -- portée d'une rivière au-delà de son eau (studs)
+local LEVEE = 40 -- largeur où la berge reste garantie au-dessus de l'eau (studs)
+local FREEBOARD = 1.2 -- hauteur minimale de la berge au-dessus de l'eau (studs)
+local LAKE_WARP, RIVER_WARP = 26, 7 -- rives irrégulières (studs)
+local RIVER_DEPTH = 6 -- fond minimal au milieu (studs) : moins profonde, l'eau disparaît vue de loin
+local ISLAND = 150 -- distance à la rive au-delà de laquelle une terre émergée est une île (studs)
+local BIOME_WARP = 60 -- frontières de biome dentelées, environ une case de grille (studs)
+
+-- Table symbole (octet) vers valeur : ASCII imprimable sans guillemet ni barre oblique inverse.
+local VALUE = table.create(256, 0)
+do
+	local index = 0
+	for byte = 32, 126 do
+		if byte ~= 34 and byte ~= 92 then
+			VALUE[byte + 1] = index
+			index += 1
+		end
+	end
+end
+
+local CarteRelief = {}
+
+local function smooth(a: number, b: number, v: number): number
+	local t = math.clamp((v - a) / (b - a), 0, 1)
+	return t * t * (3 - 2 * t)
+end
+
+local function decodeHeights(chunks: { string }, n: number): buffer
+	local source = buffer.fromstring(table.concat(chunks))
+	local out = buffer.create(n * n * 2)
+	local cursor, cell, total, row = 0, 0, n * n, n * 2
+	while cell < total do
+		local code = VALUE[buffer.readu8(source, cursor) + 1]
+		cursor += 1
+		local count, delta = 1, code - ZERO
+		if code == RUN then
+			count, delta = VALUE[buffer.readu8(source, cursor) + 1], 0
+			cursor += 1
+		elseif code == ABSOLUTE then
+			local high = VALUE[buffer.readu8(source, cursor) + 1]
+			local low = VALUE[buffer.readu8(source, cursor + 1) + 1]
+			buffer.writeu16(out, cell * 2, high * SYMBOLS + low)
+			cursor += 2
+			cell += 1
+			continue
+		end
+		for _ = 1, count do
+			local at = cell * 2
+			local west = if cell % n > 0 then buffer.readu16(out, at - 2) else -1
+			local north = if cell >= n then buffer.readu16(out, at - row) else -1
+			local guess = 0
+			if west >= 0 and north >= 0 then
+				guess = west + north - buffer.readu16(out, at - row - 2)
+			elseif west >= 0 then
+				guess = west
+			elseif north >= 0 then
+				guess = north
+			end
+			buffer.writeu16(out, at, guess + delta)
+			cell += 1
+		end
+	end
+	return out
+end
+
+local function decodeRuns(text: string, total: number): buffer
+	local source = buffer.fromstring(text)
+	local out = buffer.create(total)
+	local cursor, cell = 0, 0
+	while cell < total do
+		local code = VALUE[buffer.readu8(source, cursor) + 1]
+		cursor += 1
+		local count = 1
+		if code >= REPEAT then
+			code -= REPEAT
+			count = VALUE[buffer.readu8(source, cursor) + 1]
+			cursor += 1
+		end
+		buffer.fill(out, cell, code, count)
+		cell += count
+	end
+	return out
+end
+
+type Segment = {
+	x: number,
+	z: number,
+	y: number,
+	w: number,
+	dx: number,
+	dz: number,
+	dy: number,
+	dw: number,
+	inv: number, -- 1 / longueur² ; 0 pour un tronçon nul
+}
+
+local function key(cx: number, cz: number): number
+	return cx * 4096 + cz
+end
+
+-- Range chaque tronçon dans toutes les cases qu'il peut influencer.
+local function indexRivers(rivers: { { id: string, points: string } }): { [number]: { Segment } }
+	local grid: { [number]: { Segment } } = {}
+	for _, river in rivers do
+		local px, pz, py, pw = nil :: number?, 0, 0, 0
+		for sx, sz, sy, sw in string.gmatch(river.points, "([^,;]+),([^,;]+),([^,;]+),([^,;]+)") do
+			local x, z = tonumber(sx) :: number, tonumber(sz) :: number
+			local y, w = tonumber(sy) :: number, tonumber(sw) :: number
+			if px then
+				local dx, dz = x - px, z - pz
+				local square = dx * dx + dz * dz
+				local segment: Segment = {
+					x = px,
+					z = pz,
+					y = py,
+					w = pw,
+					dx = dx,
+					dz = dz,
+					dy = y - py,
+					dw = w - pw,
+					inv = if square > 0 then 1 / square else 0,
+				}
+				local reach = math.max(w, pw) / 2 + BANK + RIVER_WARP
+				for cx = (math.min(x, px) - reach) // HASH, (math.max(x, px) + reach) // HASH do
+					for cz = (math.min(z, pz) - reach) // HASH, (math.max(z, pz) + reach) // HASH do
+						local list = grid[key(cx, cz)]
+						if list then
+							table.insert(list, segment)
+						else
+							grid[key(cx, cz)] = { segment }
+						end
+					end
+				end
+			end
+			px, pz, py, pw = x, z, y, w
+		end
+	end
+	return grid
+end
+
+function CarteRelief.new(data: Data): Reader
+	local n, extent = data.taille, data.etendue
+	local left, top = (data.centreX or 0) - extent, (data.centreZ or 0) - extent
+	local cell = 2 * extent / (n - 1)
+	local heights = decodeHeights(data.hauteurs, n)
+	local biomes = decodeRuns(data.biomes, n * n)
+	local rivers = indexRivers(data.eaux.rivieres)
+	local lakes = data.eaux.lacs
+	local step, base, last = data.pas, data.base, n - 1
+
+	-- Une ligne de quatre valeurs : valeur interpolée et dérivée selon x (Catmull-Rom).
+	local function line(
+		row: number,
+		c0: number,
+		c1: number,
+		c2: number,
+		c3: number,
+		t: number
+	): (number, number)
+		local a = buffer.readu16(heights, row + c0)
+		local b = buffer.readu16(heights, row + c1)
+		local c = buffer.readu16(heights, row + c2)
+		local d = buffer.readu16(heights, row + c3)
+		local k1 = c - a
+		local k2 = 2 * a - 5 * b + 4 * c - d
+		local k3 = 3 * (b - c) + d - a
+		return b + 0.5 * t * (k1 + t * (k2 + t * k3)), 0.5 * (k1 + t * (2 * k2 + 3 * t * k3))
+	end
+
+	-- Grille seule : hauteur et pente. Hors de la carte, la mer du bord se prolonge.
+	local function raw(x: number, z: number): (number, number)
+		local gx = math.clamp((x - left) / cell, 0, last)
+		local gz = math.clamp((z - top) / cell, 0, last)
+		local j, i = math.min(math.floor(gx), last - 1), math.min(math.floor(gz), last - 1)
+		local tx, tz = gx - j, gz - i
+		local c0, c1 = math.max(j - 1, 0) * 2, j * 2
+		local c2, c3 = c1 + 2, math.min(j + 2, last) * 2
+		local row = n * 2
+		local h0, d0 = line(math.max(i - 1, 0) * row, c0, c1, c2, c3, tx)
+		local h1, d1 = line(i * row, c0, c1, c2, c3, tx)
+		local h2, d2 = line((i + 1) * row, c0, c1, c2, c3, tx)
+		local h3, d3 = line(math.min(i + 2, last) * row, c0, c1, c2, c3, tx)
+		local k1, k2, k3 = h2 - h0, 2 * h0 - 5 * h1 + 4 * h2 - h3, 3 * (h1 - h2) + h3 - h0
+		local value = h1 + 0.5 * tz * (k1 + tz * (k2 + tz * k3))
+		local alongZ = 0.5 * (k1 + tz * (2 * k2 + 3 * tz * k3))
+		local alongX = d1
+			+ 0.5
+				* tz
+				* (d2 - d0 + tz * (2 * d0 - 5 * d1 + 4 * d2 - d3 + tz * (3 * (d1 - d2) + d3 - d0)))
+		local slope = math.sqrt(alongX * alongX + alongZ * alongZ) * step / cell
+		return value * step + base, slope
+	end
+
+	-- Bosses d'un pré (1 à 3 studs) ; sur une pente raide, arêtes de roche jusqu'à une quinzaine de studs.
+	local function detail(x: number, z: number, slope: number): number
+		local soft = 3.2 * math.noise(x / 137, z / 137, 11.3)
+			+ 1.4 * math.noise(x / 47, z / 47, 5.7)
+			+ 0.5 * math.noise(x / 17, z / 17, 2.9)
+		local rock = smooth(0.4, 1.1, slope)
+		if rock > 0 then
+			local ridge = 0.5 - math.abs(math.noise(x / 120, z / 120, 31.7)) * 2
+			local crag = 0.5 - math.abs(math.noise(x / 38, z / 38, 23.1)) * 2
+			soft += rock * (18 * ridge + 6 * crag)
+		end
+		return soft
+	end
+
+	local function sample(x: number, z: number): (number, number?, WaterKind?, number, number)
+		local ground, slope = raw(x, z)
+		-- Le détail s'éteint au rivage : la ligne de côte dessinée reste la ligne de côte.
+		local h = ground + detail(x, z, slope) * smooth(1, 14, math.abs(ground))
+		local level: number?, kind: WaterKind? = nil, nil
+		local inLake, shore = false, math.huge
+
+		for _, lake in lakes do
+			local dx, dz = x - lake.x, z - lake.z
+			local reach = lake.r + BANK + LAKE_WARP
+			if dx * dx + dz * dz < reach * reach then
+				local out = math.sqrt(dx * dx + dz * dz)
+					- lake.r
+					+ LAKE_WARP * math.noise(x / 190, z / 190, 3.3)
+				inLake = inLake or out < 0
+				shore = math.min(shore, out)
+				-- Loin des rives, un fond plus haut que l'eau est une île dessinée (Tour de la Guilde).
+				if out < -ISLAND and ground > lake.y - 3 then
+					if h < lake.y then
+						level, kind = lake.y, "lac"
+					else
+						shore = math.huge
+					end
+				elseif out < 0 then
+					-- Fond d'au moins un dixième de la distance à la rive : jamais d'îlot par accident.
+					h = math.min(h, lake.y + out * 0.1)
+					level, kind = lake.y, "lac"
+				else
+					h = math.max(
+						h,
+						lake.y + math.min(out * 0.1, FREEBOARD) - math.max(0, out - LEVEE) * 0.5
+					)
+				end
+			end
+		end
+
+		local near = rivers[key(x // HASH, z // HASH)]
+		if near and not inLake and ground > SEA_LEVEL - 2 then
+			local wx = x + RIVER_WARP * math.noise(x / 61, z / 61, 7.9)
+			local wz = z + RIVER_WARP * math.noise(x / 61, z / 61, 17.9)
+			local out, bed, width = math.huge, 0, 0
+			for _, s in near do
+				local ox, oz = wx - s.x, wz - s.z
+				local t = math.clamp((ox * s.dx + oz * s.dz) * s.inv, 0, 1)
+				local ex, ez = ox - s.dx * t, oz - s.dz * t
+				local w = s.w + s.dw * t
+				local edge = math.sqrt(ex * ex + ez * ez) - w / 2
+				if edge < out then
+					out, bed, width = edge, s.y + s.dy * t, w
+				end
+			end
+			if out < BANK then
+				shore = math.min(shore, out)
+				local surface = math.max(bed - 1, SEA_LEVEL)
+				if out < 0 then
+					local u = 1 + math.max(out / (width / 2), -1) -- 0 au milieu, 1 à la rive
+					h = surface - (RIVER_DEPTH + width * 0.05) * (1 - u * u * u * u)
+					level, kind = surface, "riviere"
+				else
+					local floor = surface + FREEBOARD - math.max(0, out - LEVEE) * 0.5
+					-- Une gorge reste escarpée, sans mur vertical au ras de l'eau.
+					h = math.clamp(h, floor, math.max(floor, surface + 1.5 + out * 1.1))
+					h = surface + (h - surface) * smooth(0, 12, out)
+				end
+			end
+		end
+
+		if not level and h < SEA_LEVEL then
+			level, kind = SEA_LEVEL, "mer"
+		end
+		return h, level, kind, slope, shore
+	end
+
+	local function biomeCell(x: number, z: number): number
+		local j = math.clamp(math.round((x - left) / cell), 0, last)
+		local i = math.clamp(math.round((z - top) / cell), 0, last)
+		return buffer.readu8(biomes, i * n + j)
+	end
+
+	-- Frontières dentelées : le point lu est déplacé par un bruit. Sur terre, jamais « mer » par accident.
+	local function biome(x: number, z: number): string?
+		local wx = x
+			+ BIOME_WARP * math.noise(x / 110, z / 110, 41.3)
+			+ 14 * math.noise(x / 23, z / 23, 47.9)
+		local wz = z
+			+ BIOME_WARP * math.noise(x / 110, z / 110, 53.7)
+			+ 14 * math.noise(x / 23, z / 23, 59.1)
+		local value = biomeCell(wx, wz)
+		return data.nomsBiomes[if value ~= 0 then value else biomeCell(x, z)]
+	end
+
+	return {
+		extent = extent,
+		raw = raw,
+		sample = sample,
+		height = function(x: number, z: number): number
+			return (sample(x, z))
+		end,
+		biome = biome,
+	}
+end
+
+return CarteRelief

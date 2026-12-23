@@ -311,6 +311,87 @@ Themes.byCategory = {
 Themes.elemental =
 	{ batons_feu = true, batons_givre = true, batons_lumiere = true, batons_damnes = true }
 
+-- Signature visuelle de chaque catégorie d'arme : couleurs des effets (RGB), forme et rythme.
+-- `color` (coup normal M1) et `accent` (compétence) sont EXACTEMENT ceux du skin « Animation » de
+-- tools/gen_weapon_skins.py (table ANIMATION) : l'arme et ses effets portent la même teinte. À recopier
+-- ici si cette table change. `shape` et `rhythm` décrivent ce que les mises en scène de
+-- data/combat/fx/<catégorie>.lua jouent déjà (anticipation, impact, dissipation).
+Themes.signatures =
+	{
+		epees = {
+			color = { 160, 205, 255 },
+			accent = { 200, 210, 225 },
+			shape = "trait net en croix",
+			rhythm = "anticipation brève, impact franc, éclats courts",
+		},
+		haches = {
+			color = { 255, 196, 140 },
+			accent = { 190, 90, 60 },
+			shape = "arc déchiré large",
+			rhythm = "élan lourd, impact appuyé, débris et poussière",
+		},
+		lances = {
+			color = { 190, 225, 255 },
+			accent = { 150, 180, 120 },
+			shape = "ligne d'estoc et anneau en tête",
+			rhythm = "poussée tendue, impact ponctuel, traînée de traits",
+		},
+		dagues = {
+			color = { 150, 235, 200 },
+			accent = { 110, 60, 140 },
+			shape = "traits courts et images rémanentes",
+			rhythm = "rafale rapide, impacts menus, dissipation instantanée",
+		},
+		arcs = {
+			color = { 245, 225, 170 },
+			accent = { 120, 160, 70 },
+			shape = "flèche filante, anneau à la corde",
+			rhythm = "bandage, lâcher sec, sillage doré",
+		},
+		arbaletes = {
+			color = { 200, 205, 215 },
+			accent = { 140, 110, 80 },
+			shape = "éclat sec et recul mécanique",
+			rhythm = "déclic, tir net, étincelles serrées",
+		},
+		masses = {
+			color = { 235, 205, 165 },
+			accent = { 160, 160, 170 },
+			shape = "onde de choc et fissures",
+			rhythm = "élan écrasant, impact long, retombée de débris",
+		},
+		fleaux = {
+			color = { 205, 165, 255 },
+			accent = { 170, 70, 70 },
+			shape = "anneaux verticaux et chaînes",
+			rhythm = "tournoi continu, impacts alternés, inertie",
+		},
+		batons_feu = {
+			color = { 255, 125, 45 },
+			accent = { 255, 110, 30 },
+			shape = "braises, éruption, météore",
+			rhythm = "montée de chaleur, explosion, flammèches retombantes",
+		},
+		batons_givre = {
+			color = { 150, 222, 255 },
+			accent = { 130, 200, 255 },
+			shape = "cristaux et onde froide au sol",
+			rhythm = "givrage lent, éclatement, éclats flottants",
+		},
+		batons_lumiere = {
+			color = { 255, 230, 150 },
+			accent = { 255, 230, 150 },
+			shape = "rayons, colonnes et halos",
+			rhythm = "convergence, flash, anneaux successifs",
+		},
+		batons_damnes = {
+			color = { 165, 65, 225 },
+			accent = { 90, 30, 110 },
+			shape = "ombres, invocation et vide",
+			rhythm = "aspiration, déchirure, fumée persistante",
+		},
+	} :: { [string]: { color: { number }, accent: { number }, shape: string, rhythm: string } }
+
 -- Réglages manuels (armes d'essai de la tranche verticale et armes à forte identité).
 Themes.overrides = {
 	epe_11 = { theme = "braise", speed = 1.0, scale = 1.08, trail = "braise", arc = "dechire" },

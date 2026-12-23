@@ -1,0 +1,6 @@
+matière ; écart au raccord / écart aux frontières internes de même phase (1 = invisible) ; écart interne moyen
+herbe ; 1.00 ; 0.0195
+paves ; 1.19 ; 0.0156
+tuiles ; 0.98 ; 0.0123
+enduit ; 0.96 ; 0.0052
+bois ; 0.89 ; 0.0624

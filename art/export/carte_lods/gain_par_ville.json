@@ -1,0 +1,23 @@
+{
+ "brechemoulin": {
+  "plein": 448349,
+  "lod1": 146565,
+  "gain": 301784,
+  "pct": 67.3,
+  "sans_lod": 5
+ },
+ "anse_aux_mouettes": {
+  "plein": 779691,
+  "lod1": 237065,
+  "gain": 542626,
+  "pct": 69.6,
+  "sans_lod": 60
+ },
+ "port_de_mareval": {
+  "plein": 384390,
+  "lod1": 124911,
+  "gain": 259479,
+  "pct": 67.5,
+  "sans_lod": 6
+ }
+}

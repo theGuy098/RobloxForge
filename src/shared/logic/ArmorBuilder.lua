@@ -15,88 +15,91 @@ local ArmorBuilder = {}
 
 local FOLDER_PREFIX = "Armor_"
 
--- Palette de chaque thème : teinte principale, accent, lueur.
+-- Palette de chaque thème : trois tons nets, clairs et doux comme les PNJ (teinte principale, liseré clair,
+-- accent lumineux). Les ombres, le tissu et l'acier en sont dérivés dans `colors`.
 local PALETTE: { [string]: { Color3 } } = {
 	braise = {
-		Color3.fromRGB(150, 60, 40),
-		Color3.fromRGB(235, 130, 50),
+		Color3.fromRGB(206, 98, 58),
+		Color3.fromRGB(244, 226, 190),
 		Color3.fromRGB(255, 170, 70),
 	},
 	givre = {
-		Color3.fromRGB(120, 160, 200),
-		Color3.fromRGB(200, 230, 250),
-		Color3.fromRGB(150, 220, 255),
+		Color3.fromRGB(116, 198, 228),
+		Color3.fromRGB(236, 246, 252),
+		Color3.fromRGB(170, 230, 255),
 	},
 	foudre = {
-		Color3.fromRGB(110, 110, 150),
-		Color3.fromRGB(230, 220, 120),
+		Color3.fromRGB(228, 196, 70),
+		Color3.fromRGB(250, 240, 200),
 		Color3.fromRGB(255, 245, 140),
 	},
 	ombre = {
-		Color3.fromRGB(60, 50, 80),
-		Color3.fromRGB(130, 90, 170),
-		Color3.fromRGB(190, 110, 255),
+		Color3.fromRGB(122, 98, 170),
+		Color3.fromRGB(226, 214, 240),
+		Color3.fromRGB(190, 120, 255),
 	},
 	lumiere = {
-		Color3.fromRGB(225, 215, 180),
-		Color3.fromRGB(255, 220, 130),
+		Color3.fromRGB(244, 232, 184),
+		Color3.fromRGB(236, 196, 96),
 		Color3.fromRGB(255, 244, 190),
 	},
-	sang = { Color3.fromRGB(120, 30, 40), Color3.fromRGB(190, 50, 60), Color3.fromRGB(255, 70, 80) },
+	sang = {
+		Color3.fromRGB(190, 62, 72),
+		Color3.fromRGB(244, 220, 200),
+		Color3.fromRGB(255, 100, 100),
+	},
 	vent = {
-		Color3.fromRGB(150, 190, 170),
-		Color3.fromRGB(210, 240, 230),
+		Color3.fromRGB(132, 208, 184),
+		Color3.fromRGB(240, 252, 246),
 		Color3.fromRGB(170, 255, 220),
 	},
 	nature = {
-		Color3.fromRGB(80, 110, 60),
-		Color3.fromRGB(150, 120, 70),
-		Color3.fromRGB(150, 230, 100),
+		Color3.fromRGB(98, 160, 84),
+		Color3.fromRGB(236, 226, 180),
+		Color3.fromRGB(170, 235, 110),
 	},
 	pierre = {
-		Color3.fromRGB(130, 120, 110),
-		Color3.fromRGB(180, 165, 140),
-		Color3.fromRGB(220, 190, 120),
+		Color3.fromRGB(178, 160, 118),
+		Color3.fromRGB(232, 222, 196),
+		Color3.fromRGB(235, 200, 120),
 	},
 	acier = {
-		Color3.fromRGB(150, 156, 168),
-		Color3.fromRGB(205, 210, 220),
-		Color3.fromRGB(220, 235, 255),
+		Color3.fromRGB(120, 140, 170),
+		Color3.fromRGB(226, 232, 242),
+		Color3.fromRGB(190, 215, 255),
 	},
 	arcane = {
-		Color3.fromRGB(70, 70, 140),
-		Color3.fromRGB(160, 130, 230),
-		Color3.fromRGB(150, 180, 255),
+		Color3.fromRGB(104, 100, 200),
+		Color3.fromRGB(222, 218, 246),
+		Color3.fromRGB(160, 190, 255),
 	},
 	venin = {
-		Color3.fromRGB(70, 90, 50),
-		Color3.fromRGB(120, 150, 60),
-		Color3.fromRGB(150, 255, 90),
+		Color3.fromRGB(132, 172, 62),
+		Color3.fromRGB(238, 240, 196),
+		Color3.fromRGB(170, 255, 90),
 	},
 }
 
-local MATERIAL: { [string]: Enum.Material } = {
-	tissu = Enum.Material.Fabric,
-	cuir = Enum.Material.Leather,
-	plaque = Enum.Material.Metal,
-}
-local DARK = Color3.fromRGB(32, 28, 34)
+-- Part du ton du thème dans la surface principale (le reste vient de la matière de base, claire). Le tissu
+-- prend le thème presque en entier : à 0,45 les thèmes gris (givre, vent, pierre, acier) se confondaient.
+local THEME_WEIGHT: { [string]: number } = { plaque = 0.5, cuir = 0.6, tissu = 0.8 }
+-- Fraction du ton principal conservée pour les ombres : une ombre reste colorée, jamais noire.
+local SHADOW = 0.62
 
--- Matière Roblox de la partie principale d'une armure en plaque, propre à son thème (sans image envoyée).
-local THEME_PLATE: { [string]: Enum.Material } = {
-	braise = Enum.Material.CorrodedMetal,
-	givre = Enum.Material.Ice,
-	foudre = Enum.Material.DiamondPlate,
-	ombre = Enum.Material.Slate,
-	lumiere = Enum.Material.Marble,
-	sang = Enum.Material.Granite,
-	vent = Enum.Material.Metal,
-	nature = Enum.Material.Basalt,
-	pierre = Enum.Material.Rock,
-	acier = Enum.Material.Metal,
-	arcane = Enum.Material.Glacier,
-	venin = Enum.Material.Pebble,
-}
+local materialItems: { [string]: Enum.Material }? = nil
+
+-- Matière Roblox d'après son nom (les noms viennent de ArmorMeshPlan, sans API Roblox).
+local function materialOf(name: string): Enum.Material
+	if materialItems == nil then
+		local items: { [string]: Enum.Material } = {}
+		for _, item in Enum.Material:GetEnumItems() do
+			items[item.Name] = item
+		end
+		materialItems = items
+	end
+	return (materialItems :: { [string]: Enum.Material })[name] or Enum.Material.SmoothPlastic
+end
+
 local TEXTURE_FACES = {
 	Enum.NormalId.Front,
 	Enum.NormalId.Back,
@@ -109,18 +112,27 @@ local TEXTURE_FACES = {
 local function colors(material: string, theme: string): { [string]: Color3 }
 	local palette = PALETTE[theme] or PALETTE.acier
 	local base = if material == "plaque"
-		then Color3.fromRGB(125, 132, 148)
-		elseif material == "cuir" then Color3.fromRGB(110, 76, 50)
-		else Color3.fromRGB(200, 192, 170)
+		then Color3.fromRGB(196, 204, 218)
+		elseif material == "cuir" then Color3.fromRGB(178, 128, 88)
+		else Color3.fromRGB(234, 228, 210)
 	return {
-		main = base:Lerp(palette[1], if material == "plaque" then 0.22 else 0.45),
+		main = base:Lerp(palette[1], THEME_WEIGHT[material] or 0.45),
 		trim = palette[2],
 		glow = palette[3],
-		dark = DARK:Lerp(palette[1], 0.25),
-		cloth = palette[1]:Lerp(Color3.new(0, 0, 0), 0.15),
-		gold = Color3.fromRGB(214, 176, 80),
-		metal = Color3.fromRGB(150, 156, 168),
+		dark = palette[1]:Lerp(Color3.new(0, 0, 0), 1 - SHADOW),
+		cloth = palette[1],
+		gold = Color3.fromRGB(236, 206, 120),
+		metal = Color3.fromRGB(178, 186, 200),
 	}
+end
+
+-- Couleur éclaircie (facteur > 1) ou assombrie (facteur < 1), sans sortir de [0, 1].
+local function shade(color: Color3, factor: number): Color3
+	return Color3.new(
+		math.min(1, color.R * factor),
+		math.min(1, color.G * factor),
+		math.min(1, color.B * factor)
+	)
 end
 
 -- Dimensions de référence d'un os : la tête R15 mesure 2×1×1 mais paraît ~1,3 cube, comme dans l'export Blender.
@@ -137,7 +149,8 @@ local function partFor(
 	material: string,
 	palette: { [string]: Color3 },
 	theme: string,
-	texture: string?
+	texture: string?,
+	index: number
 ): BasePart
 	local reference = basis(bone)
 	local size = Vector3.new(
@@ -157,14 +170,13 @@ local function partFor(
 		part = plain
 	end
 	part.Size = size
-	part.Color = palette[spec.col] or palette.main
-	part.Material = if spec.glow
-		then Enum.Material.Neon
-		elseif spec.col == "gold" or spec.col == "metal" then Enum.Material.Metal
-		elseif spec.col == "cloth" then Enum.Material.Fabric
-		elseif material == "plaque" and spec.col == "main" then THEME_PLATE[theme]
-			or MATERIAL[material]
-		else MATERIAL[material]
+	local materialName = ArmorMeshPlan.materialName(spec.col, material, theme, spec.glow)
+	part.Color = shade(
+		palette[spec.col] or palette.main,
+		ArmorMeshPlan.tone(spec.col, index) * ArmorMeshPlan.light(materialName)
+	)
+	part.Material = materialOf(materialName)
+	part.Reflectance = ArmorMeshPlan.reflectance(spec.col, material, spec.glow)
 	-- Image propre à la pièce (une fois envoyée sur Roblox) sur la matière principale.
 	if texture and spec.col == "main" and not spec.glow and spec.shape ~= "ball" then
 		for _, face in TEXTURE_FACES do
@@ -241,7 +253,17 @@ local function attachMaillages(
 	for _, entree in plan.entrees do
 		local os = character:FindFirstChild(entree.bone)
 		local gabarit = modele:FindFirstChild(entree.name)
-		if os and os:IsA("BasePart") and gabarit and gabarit:IsA("MeshPart") then
+		local role = entree.name:match("__([^_]+)$")
+		local volume = if gabarit and gabarit:IsA("MeshPart")
+			then gabarit.Size.X * gabarit.Size.Y * gabarit.Size.Z
+			else 0
+		if
+			os
+			and os:IsA("BasePart")
+			and gabarit
+			and gabarit:IsA("MeshPart")
+			and not ArmorMeshPlan.isDetail(role or "main", volume)
+		then
 			local decalage = gabarit:GetAttribute("Decalage")
 			local dec = if typeof(decalage) == "Vector3" then decalage :: Vector3 else Vector3.zero
 			local piece = gabarit:Clone()
@@ -258,6 +280,31 @@ local function attachMaillages(
 			weld.Part1 = piece
 			weld.Parent = piece
 			piece.Parent = folder
+		end
+	end
+end
+
+-- Colore les MeshPart d'un modèle importé (GLB, gris à l'import) d'après le thème et la matière de la pièce.
+-- Le rôle est le dernier segment du nom : <id>__<Os>__<rôle> (main, trim, glow, dark, cloth, gold, metal).
+function ArmorBuilder.recolor(modele: Instance, pieceId: string)
+	local piece = ArmorData.byId[pieceId]
+	if piece == nil then
+		return
+	end
+	local palette = colors(piece.material, piece.theme)
+	local rang = 0
+	for _, part in modele:GetDescendants() do
+		if part:IsA("MeshPart") then
+			rang += 1
+			local role = part.Name:match("__([^_]+)$")
+			local color = role and palette[role]
+			if role and color then
+				local materialName = ArmorMeshPlan.materialName(role, piece.material, piece.theme)
+				part.Color =
+					shade(color, ArmorMeshPlan.tone(role, rang) * ArmorMeshPlan.light(materialName))
+				part.Material = materialOf(materialName)
+				part.Reflectance = ArmorMeshPlan.reflectance(role, piece.material)
+			end
 		end
 	end
 end
@@ -288,16 +335,22 @@ function ArmorBuilder.attach(character: Model, pieceId: string): Folder?
 		attachMaillages(character, folder, modele, plan)
 	else
 		local palette = colors(piece.material, piece.theme)
-		for _, spec in looks do
+		for index, spec in looks do
 			local bone = character:FindFirstChild(spec.bone)
-			if bone and bone:IsA("BasePart") then
+			local volume = if bone and bone:IsA("BasePart")
+				then spec.size[1] * spec.size[2] * spec.size[3] * basis(bone).X * basis(bone).Y * basis(
+					bone
+				).Z
+				else 0
+			if bone and bone:IsA("BasePart") and not ArmorMeshPlan.isDetail(spec.col, volume) then
 				partFor(
 					spec,
 					bone,
 					piece.material,
 					palette,
 					piece.theme,
-					ArmorTextures.ids[pieceId]
+					ArmorTextures.ids[pieceId],
+					index
 				).Parent =
 					folder
 			end

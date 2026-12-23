@@ -4,6 +4,9 @@
 -- (passer le tutoriel, choisir la quête suivie) ; le serveur valide tout, et ce contrôleur ne valide
 -- jamais une étape. Toute écoute, tout envoi et tout abonné passent par pcall.
 
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
 local RemoteClient = require(script.Parent.RemoteClient)
 
 local QuestController = {}
@@ -41,6 +44,84 @@ local function onState(payload: any)
 	dispatch(payload)
 end
 
+-- Gestes d'interface que le serveur ne voit pas (caméra tournée, inventaire ouvert, carte ouverte). Chacun est
+-- signalé au tutoriel par TutorialSignal, au plus une fois toutes les SIGNAL_COOLDOWN secondes ; le serveur valide
+-- le nom, limite la fréquence et ne leur attache aucune récompense propre.
+local SIGNAL_COOLDOWN = 20
+local CAMERA_TURN_DEGREES = 15
+local lastSignal: { [string]: number } = {}
+local gestureConnections: { RBXScriptConnection } = {}
+
+local function signal(name: string)
+	local now = os.clock()
+	local last = lastSignal[name]
+	if last ~= nil and now - last < SIGNAL_COOLDOWN then
+		return
+	end
+	lastSignal[name] = now
+	pcall(RemoteClient.fire, "TutorialSignal", name)
+end
+
+local function watchMap(gui: Instance)
+	if gui:IsA("GuiObject") and gui.Name == "Expanded" then
+		if gui.Visible then
+			signal("mapOpened")
+		end
+		table.insert(
+			gestureConnections,
+			gui:GetPropertyChangedSignal("Visible"):Connect(function()
+				if gui.Visible then
+					signal("mapOpened")
+				end
+			end)
+		)
+	end
+end
+
+local function watchGestures()
+	-- Caméra : un tour d'au moins CAMERA_TURN_DEGREES depuis la dernière direction de référence.
+	local anchor: Vector3? = nil
+	local threshold = math.cos(math.rad(CAMERA_TURN_DEGREES))
+	table.insert(
+		gestureConnections,
+		RunService.Heartbeat:Connect(function()
+			local camera = workspace.CurrentCamera
+			if camera == nil then
+				return
+			end
+			local look = camera.CFrame.LookVector
+			if anchor == nil then
+				anchor = look
+			elseif anchor:Dot(look) < threshold then
+				anchor = look
+				signal("cameraMoved")
+			end
+		end)
+	)
+	-- Inventaire : la page « inventory » du gestionnaire de pages.
+	local ok, PageManager = pcall(function()
+		return require((script.Parent.Parent :: any).ui.PageManager) :: any
+	end)
+	if ok then
+		pcall(function()
+			PageManager.onChange(function(id: string?)
+				if id == "inventory" then
+					signal("inventoryOpened")
+				end
+			end)
+		end)
+	end
+	-- Carte : le cadre « Expanded » de la minimap, quand il devient visible.
+	local player = Players.LocalPlayer
+	local playerGui = player and player:FindFirstChildOfClass("PlayerGui")
+	if playerGui ~= nil then
+		for _, item in playerGui:GetDescendants() do
+			watchMap(item)
+		end
+		table.insert(gestureConnections, playerGui.DescendantAdded:Connect(watchMap))
+	end
+end
+
 -- Démarre l'écoute de QuestState. Sans effet si elle est déjà active.
 function QuestController.start()
 	if started then
@@ -54,6 +135,13 @@ function QuestController.start()
 		listening = connection
 	else
 		warn("[RobloxForge] QuestController : écoute impossible : " .. tostring(connection))
+	end
+	local watched, problem = pcall(function(): any
+		watchGestures()
+		return nil
+	end)
+	if not watched then
+		warn("[RobloxForge] QuestController : gestes non suivis : " .. tostring(problem))
 	end
 end
 
@@ -109,6 +197,10 @@ function QuestController.stop()
 		end)
 		listening = nil
 	end
+	for _, connection in gestureConnections do
+		connection:Disconnect()
+	end
+	table.clear(gestureConnections)
 	started = false
 end
 

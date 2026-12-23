@@ -214,6 +214,21 @@ function Attaques.dansBalayage(
 		and VfxZone.contains(Attaques.zoneCharge(profil, trajet), droite, avant)
 end
 
+-- Préparation du M1 (s avant le premier impact) d'après la masse : `reglage` = { petit, moyen, gros }, `masses` =
+-- { moyen, gros } (hauteurs en studs à partir desquelles un monstre est moyen ou gros).
+function Attaques.preparationM1(
+	reglage: { petit: number, moyen: number, gros: number },
+	masses: { moyen: number, gros: number },
+	hauteur: number
+): number
+	if hauteur >= masses.gros then
+		return reglage.gros
+	elseif hauteur >= masses.moyen then
+		return reglage.moyen
+	end
+	return reglage.petit
+end
+
 function Attaques.new(reglages: any): Attaques
 	local m1, charge, cone = reglages.m1, reglages.charge, reglages.cone
 	local controles = reglages.controles
@@ -245,7 +260,7 @@ function Attaques.new(reglages: any): Attaques
 			m1 = {
 				rayon = largeur / 2 + selon(classe.portee),
 				angle = classe.angle,
-				preparation = selon(m1.preparation),
+				preparation = Attaques.preparationM1(m1.preparation, m1.masses, hauteur),
 				coups = coups,
 				cadence = cadence,
 				tir = portee == "Distance",

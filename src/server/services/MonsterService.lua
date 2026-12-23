@@ -11,7 +11,6 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local ContinentData = require(Shared.data.ContinentData)
 local MonsterAIData = require(Shared.data.MonsterAIData)
 local Catalogue = require(Shared.data.monstres.catalogue)
 local Equilibrage = require(Shared.data.monstres.equilibrage)
@@ -21,6 +20,7 @@ local Styles = require(Shared.logic.monstres.Styles)
 local Skills = require(Shared.logic.Skills)
 local VfxRules = require(Shared.logic.VfxRules)
 local VfxZone = require(Shared.logic.VfxZone)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local CombatService = require(script.Parent.CombatService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local VfxService = require(script.Parent.VfxService)
@@ -105,12 +105,11 @@ local function isSafe(x: number, z: number): boolean
 			return true
 		end
 	end
-	if continent then
-		for _, city in ContinentData.cities do
-			local radius = city.radius + MonsterAIData.citySafeMargin
-			if (x - city.x) ^ 2 + (z - city.z) ^ 2 < radius ^ 2 then
-				return true
-			end
+	-- Villes du monde chargé : celles du continent, ou les trois du monde local de la place (WorldPlaces).
+	for _, city in WorldPlaces.cities(continent) do
+		local radius = city.radius + MonsterAIData.citySafeMargin
+		if (x - city.x) ^ 2 + (z - city.z) ^ 2 < radius ^ 2 then
+			return true
 		end
 	end
 	return false

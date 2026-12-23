@@ -23,8 +23,7 @@ local NAMES = {
 	batons_damnes = "Bâtons damnés",
 }
 
-local HEADER =
-	"> Fichier généré par `lune run tools/lune/generate_combat_docs` : ne pas modifier à la main.\n"
+local HEADER = "> Fichier généré par `lune run tools/lune/generate_combat_docs` : ne pas modifier à la main.\n"
 
 local function number(value)
 	return (string.format("%.2f", value):gsub("%.?0+$", ""))
@@ -114,10 +113,7 @@ local function sheet(id)
 	table.insert(out, "")
 	table.insert(out, "## Poses")
 	table.insert(out, "")
-	table.insert(
-		out,
-		"Repère du personnage, en studs : x vers sa droite, y vers le haut, z vers l'arrière."
-	)
+	table.insert(out, "Repère du personnage, en studs : x vers sa droite, y vers le haut, z vers l'arrière.")
 	table.insert(out, "Un champ absent reprend la valeur de la pose précédente.")
 	table.insert(out, "")
 	table.insert(out, "| Pose | Bassin | Buste | Main d'arme | Direction de l'arme | Autre main |")
@@ -176,10 +172,7 @@ local families = {
 for _, family in families do
 	table.insert(bricks, "## " .. family[2])
 	table.insert(bricks, "")
-	table.insert(
-		bricks,
-		"| Brique | Paramètres : min / max / défaut | Durée par défaut (s) | Impacts |"
-	)
+	table.insert(bricks, "| Brique | Paramètres : min / max / défaut | Durée par défaut (s) | Impacts |")
 	table.insert(bricks, "|---|---|---|---|")
 	for _, name in Bricks.families[family[1]] do
 		local bounds = Bricks.bounds[name]
@@ -192,16 +185,7 @@ for _, family in families do
 		for _, key in keys do
 			local bound = bounds[key]
 			if type(bound) == "table" then
-				table.insert(
-					parts,
-					string.format(
-						"%s %s / %s / %s",
-						key,
-						number(bound[1]),
-						number(bound[2]),
-						number(bound[3])
-					)
-				)
+				table.insert(parts, string.format("%s %s / %s / %s", key, number(bound[1]), number(bound[2]), number(bound[3])))
 			else
 				table.insert(parts, key .. " (oui ou non, " .. (bound and "oui" or "non") .. ")")
 			end
@@ -222,10 +206,7 @@ for _, family in families do
 end
 fs.writeFile("docs/animations/bibliotheque_briques.md", table.concat(bricks, "\n"))
 
-local themes = {
-	"| Thème | Principale | Secondaire | Lueur | Traînée | Arc | Impact | Sons |",
-	"|---|---|---|---|---|---|---|---|",
-}
+local themes = { "| Thème | Principale | Secondaire | Lueur | Traînée | Arc | Impact | Sons |", "|---|---|---|---|---|---|---|---|" }
 local ids = {}
 for id in Themes.list do
 	table.insert(ids, id)
@@ -254,13 +235,6 @@ local first, last = "<!-- themes:debut -->", "<!-- themes:fin -->"
 local a = string.find(vfx, first, 1, true)
 local b = string.find(vfx, last, 1, true)
 assert(a and b, "repères des thèmes absents de vfx.md")
-fs.writeFile(
-	"docs/animations/vfx.md",
-	string.sub(vfx, 1, a + #first - 1)
-		.. "\n"
-		.. table.concat(themes, "\n")
-		.. "\n"
-		.. string.sub(vfx, b)
-)
+fs.writeFile("docs/animations/vfx.md", string.sub(vfx, 1, a + #first - 1) .. "\n" .. table.concat(themes, "\n") .. "\n" .. string.sub(vfx, b))
 
 print("docs générées")

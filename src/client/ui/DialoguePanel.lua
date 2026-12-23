@@ -34,8 +34,8 @@ local DialoguePanel = {}
 local window: Frame
 local nameTab: Frame
 local nameLabel: TextLabel
-local pageText: Frame
-local pageReplies: Frame
+local pageText: GuiObject
+local pageReplies: GuiObject
 local footerBack: TextButton
 local footerNext: TextButton
 local footerClose: TextButton
@@ -47,6 +47,14 @@ local message = ""
 local noticeId = 0
 
 local render: () -> ()
+
+-- Titre dans la langue du joueur quand le serveur envoie la clé et qu'elle existe ; sinon le texte brut.
+local function questTitle(quest: any): string
+	if type(quest.titleKey) == "string" and Strings.has(quest.titleKey) then
+		return Strings.get(quest.titleKey)
+	end
+	return quest.title
+end
 
 function DialoguePanel.close()
 	current = nil
@@ -122,9 +130,32 @@ render = function()
 	if view.job then
 		line(pageText, view.job, 14, MUTED)
 	end
-	line(pageText, view.text, 19)
+	-- Réplique dans la langue du joueur quand le serveur envoie la clé et qu'elle existe ; sinon le texte brut.
+	local speech: string = view.text
+	if type(view.textKey) == "string" and Strings.has(view.textKey) then
+		speech = Strings.get(view.textKey)
+	end
+	line(pageText, speech, 19)
+	-- Récit de la quête principale quand ce PNJ en est le donneur : titre et répliques, dans la langue du joueur.
+	local story = view.story
+	if type(story) == "table" and type(story.lines) == "table" then
+		local title: string = story.title
+		if type(story.titleKey) == "string" and Strings.has(story.titleKey) then
+			title = Strings.get(story.titleKey)
+		end
+		line(pageText, title, 17, LEATHER)
+		for index, text in story.lines do
+			local key = if type(story.lineKeys) == "table" then story.lineKeys[index] else nil
+			line(
+				pageText,
+				if type(key) == "string" and Strings.has(key) then Strings.get(key) else text,
+				15,
+				MUTED
+			)
+		end
+	end
 	for _, quest in view.quests do
-		line(pageText, quest.title, 17, LEATHER)
+		line(pageText, questTitle(quest), 17, LEATHER)
 		line(pageText, quest.objective, 14, MUTED)
 		if quest.status ~= "available" and quest.status ~= "ready" and quest.status ~= "active" then
 			line(pageText, Strings.get("quest_locked", quest.level), 14, RED)
@@ -144,19 +175,19 @@ render = function()
 	for _, quest in view.quests do
 		if quest.status == "available" then
 			table.insert(specs, {
-				caption = Strings.get("quest_accept") .. " : " .. quest.title,
+				caption = Strings.get("quest_accept") .. " : " .. questTitle(quest),
 				color = LEATHER,
 				action = questAction(view.npcId, quest, "accept"),
 			})
 		elseif quest.status == "ready" then
 			table.insert(specs, {
-				caption = Strings.get("quest_turnin") .. " : " .. quest.title,
+				caption = Strings.get("quest_turnin") .. " : " .. questTitle(quest),
 				color = GREEN,
 				action = questAction(view.npcId, quest, "turnin"),
 			})
 		elseif quest.status == "active" then
 			table.insert(specs, {
-				caption = Strings.get("quest_abandon") .. " : " .. quest.title,
+				caption = Strings.get("quest_abandon") .. " : " .. questTitle(quest),
 				color = RED,
 				action = questAction(view.npcId, quest, "abandon"),
 			})
@@ -240,17 +271,23 @@ render = function()
 		})
 	end
 
-	local height = math.clamp(
-		math.floor((REPLY_BUDGET - labels * 22 - 6 * math.max(0, #specs - 1)) / math.max(1, #specs)),
-		26,
-		40
-	)
+	-- Mobile : boutons de 44 px minimum, la page défile si besoin.
+	local height = if UserInputService.TouchEnabled
+		then Theme.touchSize
+		else math.clamp(
+			math.floor(
+				(REPLY_BUDGET - labels * 22 - 6 * math.max(0, #specs - 1)) / math.max(1, #specs)
+			),
+			26,
+			40
+		)
 	for _, spec in specs do
 		local item = Theme.button(pageReplies, spec.caption, spec.color, UDim2.new(1, 0, 0, height))
 		item.TextWrapped = true
 		item.TextSize = 15
 		item.LayoutOrder = #pageReplies:GetChildren()
 		item.Activated:Connect(spec.action)
+		PageManager.addPressFeedback(item)
 	end
 
 	replyCount = #specs
@@ -283,14 +320,17 @@ function DialoguePanel.start()
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	-- Boîte en parchemin avec bordure de cuir (même style que le cartouche du slime).
-	window = Theme.parchment(gui, UDim2.new(0.6, 0, 0, 250))
 	local touch = UserInputService.TouchEnabled
+	window = Theme.parchment(
+		gui,
+		if touch then UDim2.fromScale(0.8, 0.76) else UDim2.new(0.6, 0, 0, 250)
+	)
 	window.AnchorPoint = if touch then Vector2.new(0.5, 0.5) else Vector2.new(0.5, 1)
 	window.Position = if touch then UDim2.fromScale(0.5, 0.5) else UDim2.new(0.5, 0, 1, -80)
 	window.Visible = false
 	local constraint = Instance.new("UISizeConstraint")
 	constraint.MinSize = Vector2.new(340, 220)
-	constraint.MaxSize = Vector2.new(640, 300)
+	constraint.MaxSize = Vector2.new(640, if touch then 340 else 300)
 	constraint.Parent = window
 
 	-- Onglet de cuir avec le nom du PNJ, posé sur le bord haut.
@@ -307,33 +347,50 @@ function DialoguePanel.start()
 	nameLabel.TextXAlignment = Enum.TextXAlignment.Center
 	nameLabel.TextWrapped = false
 
-	local close = Theme.button(window, "X", Theme.colors.bad, UDim2.fromOffset(30, 30))
+	local closeSize = if touch then Theme.touchSize else 30
+	local close =
+		Theme.button(window, "X", Theme.colors.bad, UDim2.fromOffset(closeSize, closeSize))
 	close.AnchorPoint = Vector2.new(1, 0)
 	close.Position = UDim2.new(1, -10, 0, 10)
 	close.Activated:Connect(DialoguePanel.close)
+	PageManager.addPressFeedback(close)
 
 	local body = Instance.new("Frame")
 	body.BackgroundTransparency = 1
-	body.Position = UDim2.fromOffset(18, 46)
-	body.Size = UDim2.new(1, -36, 1, -102)
+	body.Position = UDim2.fromOffset(18, if touch then 58 else 46)
+	body.Size = UDim2.new(1, -36, 1, if touch then -124 else -102)
 	body.Parent = window
 
-	pageText = Theme.frame(body, PARCHMENT, UDim2.fromScale(1, 1))
-	pageText.BackgroundTransparency = 1
-	pageText.ClipsDescendants = true
+	-- Mobile : pages défilantes (texte long, plusieurs réponses) au lieu d'être coupées.
+	local function newPage(): GuiObject
+		if touch then
+			local scroller = Instance.new("ScrollingFrame")
+			scroller.BackgroundTransparency = 1
+			scroller.BorderSizePixel = 0
+			scroller.Size = UDim2.fromScale(1, 1)
+			scroller.CanvasSize = UDim2.new()
+			scroller.AutomaticCanvasSize = Enum.AutomaticSize.Y
+			scroller.ScrollingDirection = Enum.ScrollingDirection.Y
+			scroller.ScrollBarThickness = 4
+			scroller.Parent = body
+			return scroller
+		end
+		local frame = Theme.frame(body, PARCHMENT, UDim2.fromScale(1, 1))
+		frame.BackgroundTransparency = 1
+		frame.ClipsDescendants = true
+		return frame
+	end
+	pageText = newPage()
 	Theme.listLayout(pageText, 6)
-
-	pageReplies = Theme.frame(body, PARCHMENT, UDim2.fromScale(1, 1))
-	pageReplies.BackgroundTransparency = 1
-	pageReplies.ClipsDescendants = true
+	pageReplies = newPage()
 	pageReplies.Visible = false
 	Theme.listLayout(pageReplies, 6)
 
 	local footer = Instance.new("Frame")
 	footer.BackgroundTransparency = 1
 	footer.AnchorPoint = Vector2.new(0, 1)
-	footer.Position = UDim2.new(0, 18, 1, -14)
-	footer.Size = UDim2.new(1, -36, 0, 40)
+	footer.Position = UDim2.new(0, 18, 1, if touch then -12 else -14)
+	footer.Size = UDim2.new(1, -36, 0, if touch then 48 else 40)
 	footer.Parent = window
 
 	footerBack = Theme.button(footer, "‹ Retour", LEATHER, UDim2.new(0.3, 0, 1, 0))
@@ -354,11 +411,19 @@ function DialoguePanel.start()
 		setPage(1)
 	end)
 	footerClose.Activated:Connect(DialoguePanel.close)
+	PageManager.addPressFeedback(footerBack)
+	PageManager.addPressFeedback(footerNext)
+	PageManager.addPressFeedback(footerClose)
 
 	toast = Theme.label(gui, "", 16)
 	toast.AnchorPoint = Vector2.new(0.5, 0)
 	toast.Position = UDim2.new(0.5, 0, 0, 70)
-	toast.Size = UDim2.fromOffset(320, 0)
+	toast.Size = if touch then UDim2.fromScale(0.6, 0) else UDim2.fromOffset(320, 0)
+	if touch then
+		local toastLimit = Instance.new("UISizeConstraint")
+		toastLimit.MaxSize = Vector2.new(320, math.huge)
+		toastLimit.Parent = toast
+	end
 	toast.TextXAlignment = Enum.TextXAlignment.Center
 	toast.BackgroundColor3 = PARCHMENT
 	toast.BackgroundTransparency = 0.05

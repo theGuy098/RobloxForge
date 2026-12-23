@@ -217,6 +217,21 @@ return function()
 			expect((validator("tout"))).to.equal(false)
 		end)
 
+		it(
+			"TutorialSignal n'accepte que les trois gestes d'interface, à fréquence limitée",
+			function()
+				local definition = findDef("TutorialSignal")
+				local validator = definition.args[1]
+				for _, name in { "cameraMoved", "inventoryOpened", "mapOpened" } do
+					expect((validator(name))).to.equal(true)
+				end
+				for _, name in { "moved", "attacked", "kill", "", "level" } do
+					expect((validator(name))).to.equal(false)
+				end
+				expect(definition.rate.capacity <= 3).to.equal(true)
+			end
+		)
+
 		it("ChatSend refuse un message vide et accepte un message court", function()
 			local validator = findDef("ChatSend").args[1]
 			expect((validator(""))).to.equal(false)

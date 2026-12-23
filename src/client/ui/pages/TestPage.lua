@@ -20,6 +20,9 @@ local VfxPreview = require(script.Parent.Parent.VfxPreview)
 
 local TestPage = {}
 
+-- Champs, boutons et cases : 32-36 px à la souris, 44 px (Theme.touchSize) au doigt.
+local CONTROL_HEIGHT = if PageManager.touch then Theme.touchSize else 32
+
 local message = ""
 local refreshPage: (() -> ())? = nil
 
@@ -156,7 +159,11 @@ function TestPage.build(content: ScrollingFrame)
 	local varsTitle = Theme.title(content, Strings.get("test_vars"))
 	varsTitle.LayoutOrder = nextOrder()
 	for _, variable in VARIABLES do
-		local row = Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 46))
+		local row = Theme.frame(
+			content,
+			Theme.colors.panelAlt,
+			UDim2.new(1, 0, 0, math.max(46, CONTROL_HEIGHT + 6))
+		)
 		row.LayoutOrder = nextOrder()
 		Theme.corner(row)
 		local name = Theme.label(row, Strings.get(variable.key), 14)
@@ -167,20 +174,20 @@ function TestPage.build(content: ScrollingFrame)
 		local box = Instance.new("TextBox")
 		box.Text = tostring(currentValue(variable.id))
 		box.Font = Theme.fonts.body
-		box.TextSize = 14
+		box.TextSize = if PageManager.touch then 16 else 14
 		box.TextColor3 = Theme.colors.text
 		box.BackgroundColor3 = Theme.colors.panel
 		box.ClearTextOnFocus = false
 		box.AnchorPoint = Vector2.new(1, 0.5)
 		box.Position = UDim2.new(1, -108, 0.5, 0)
-		box.Size = UDim2.fromOffset(110, 32)
+		box.Size = UDim2.fromOffset(110, CONTROL_HEIGHT)
 		box.Parent = row
 		Theme.corner(box, 6)
 		local apply = Theme.button(
 			row,
 			Strings.get("test_apply"),
 			Theme.colors.accent,
-			UDim2.fromOffset(92, 32)
+			UDim2.fromOffset(92, CONTROL_HEIGHT)
 		)
 		apply.AnchorPoint = Vector2.new(1, 0.5)
 		apply.Position = UDim2.new(1, -8, 0.5, 0)
@@ -212,7 +219,8 @@ function TestPage.build(content: ScrollingFrame)
 
 	local rollTitle = Theme.title(content, Strings.get("test_roll"))
 	rollTitle.LayoutOrder = nextOrder()
-	local rollRow = Theme.frame(content, Theme.colors.panel, UDim2.new(1, 0, 0, 36))
+	local rollRow =
+		Theme.frame(content, Theme.colors.panel, UDim2.new(1, 0, 0, math.max(36, CONTROL_HEIGHT)))
 	rollRow.BackgroundTransparency = 1
 	rollRow.LayoutOrder = nextOrder()
 	Theme.listLayout(rollRow, 8, true)
@@ -283,14 +291,14 @@ function TestPage.build(content: ScrollingFrame)
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	grid.LayoutOrder = nextOrder()
 	local layout = Instance.new("UIGridLayout")
-	layout.CellSize = UDim2.new(0.5, -4, 0, 30)
+	layout.CellSize = UDim2.new(0.5, -4, 0, math.max(30, CONTROL_HEIGHT))
 	layout.CellPadding = UDim2.fromOffset(6, 6)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = grid
 	for index, def in ClassData.classes do
 		local give = Theme.button(grid, Strings.get("class_" .. def.id), Theme.colors.panelAlt)
 		give.TextColor3 = Theme.colors.rarity[def.rarity]
-		give.TextSize = 12
+		give.TextSize = if PageManager.touch then 14 else 12
 		give.LayoutOrder = index
 		give.Activated:Connect(function()
 			local ok, result = RemoteClient.invoke("DebugGrantClass", def.id)

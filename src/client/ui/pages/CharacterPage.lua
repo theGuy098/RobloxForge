@@ -24,6 +24,9 @@ local GREEN = Color3.fromRGB(88, 128, 70)
 local RED = Color3.fromRGB(150, 40, 30)
 local GOLD = Color3.fromRGB(196, 140, 60)
 
+-- Champ et bouton : 36 px à la souris, 44 px (Theme.touchSize) au doigt ; la ligne en tient 44.
+local FIELD_HEIGHT = if PageManager.touch then Theme.touchSize else 36
+
 local message = ""
 local messageIsError = true
 
@@ -78,7 +81,12 @@ function CharacterPage.build(content: ScrollingFrame)
 	end
 	local state = State.player
 	if state == nil then
-		note(content, "Chargement…", 16, MUTED)
+		PageManager.stateCard(
+			content,
+			"loading",
+			Strings.get("ui_etat_chargement"),
+			Strings.get("ui_etat_chargement_indice")
+		)
 		return
 	end
 
@@ -153,14 +161,18 @@ function CharacterPage.build(content: ScrollingFrame)
 		input.BorderSizePixel = 0
 		input.AnchorPoint = Vector2.new(1, 0.5)
 		input.Position = UDim2.new(1, -116, 0.5, 0)
-		input.Size = UDim2.new(0.2, 0, 0, 36)
+		input.Size = UDim2.new(0.2, 0, 0, FIELD_HEIGHT)
 		input.TextXAlignment = Enum.TextXAlignment.Center
 		input.Parent = row
 		Theme.corner(input, 8)
 		Theme.stroke(input, LEATHER, 1.5)
 
-		local button =
-			Theme.button(row, Strings.get("stats_allocate"), GREEN, UDim2.new(0, 104, 0, 36))
+		local button = Theme.button(
+			row,
+			Strings.get("stats_allocate"),
+			GREEN,
+			UDim2.new(0, 104, 0, FIELD_HEIGHT)
+		)
 		button.AnchorPoint = Vector2.new(1, 0.5)
 		button.Position = UDim2.new(1, 0, 0.5, 0)
 		button.Activated:Connect(function()
@@ -183,6 +195,8 @@ function CharacterPage.build(content: ScrollingFrame)
 
 	local respec = Theme.button(content, Strings.get("char_respec", state.respecAllCost), RED)
 	respec.LayoutOrder = 99
+	respec.Size = UDim2.new(1, 0, 0, math.max(38, FIELD_HEIGHT))
+	respec.TextWrapped = true
 	respec.Activated:Connect(function()
 		local ok, result = RemoteClient.invoke("RespecAll")
 		if not ok or result == nil or result.ok == false then

@@ -1,0 +1,446 @@
+{
+ "Arbre_noisetier_arbre_02": {
+  "triangles": {
+   "Trunk": 180,
+   "Foliage_A": 231,
+   "Accent": 90,
+   "Foliage_B": 99
+  },
+  "total": 600,
+  "taille": [
+   24.0,
+   20.4,
+   22.1
+  ],
+  "couleurs": {
+   "Trunk": [
+    150,
+    116,
+    83
+   ],
+   "Foliage_A": [
+    39,
+    112,
+    42
+   ],
+   "Foliage_B": [
+    109,
+    172,
+    63
+   ],
+   "Accent": [
+    158,
+    198,
+    112
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_noyer_01": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_B": 100,
+   "Foliage_A": 227,
+   "Accent": 61
+  },
+  "total": 591,
+  "taille": [
+   28.45,
+   30.28,
+   29.3
+  ],
+  "couleurs": {
+   "Trunk": [
+    116,
+    87,
+    59
+   ],
+   "Foliage_A": [
+    28,
+    97,
+    28
+   ],
+   "Foliage_B": [
+    104,
+    178,
+    43
+   ],
+   "Accent": [
+    161,
+    208,
+    99
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_noyer_02": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_A": 232,
+   "Foliage_B": 97,
+   "Accent": 59
+  },
+  "total": 591,
+  "taille": [
+   25.32,
+   30.25,
+   25.91
+  ],
+  "couleurs": {
+   "Trunk": [
+    116,
+    87,
+    59
+   ],
+   "Foliage_A": [
+    28,
+    97,
+    28
+   ],
+   "Foliage_B": [
+    104,
+    178,
+    43
+   ],
+   "Accent": [
+    161,
+    208,
+    99
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_noyer_03": {
+  "triangles": {
+   "Trunk": 203,
+   "Accent": 54,
+   "Foliage_B": 113,
+   "Foliage_A": 221
+  },
+  "total": 591,
+  "taille": [
+   25.77,
+   33.21,
+   27.26
+  ],
+  "couleurs": {
+   "Trunk": [
+    116,
+    87,
+    59
+   ],
+   "Foliage_A": [
+    28,
+    97,
+    28
+   ],
+   "Foliage_B": [
+    104,
+    178,
+    43
+   ],
+   "Accent": [
+    161,
+    208,
+    99
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_orme_01": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_B": 81,
+   "Accent": 89,
+   "Foliage_A": 226
+  },
+  "total": 599,
+  "taille": [
+   26.1,
+   32.34,
+   28.0
+  ],
+  "couleurs": {
+   "Trunk": [
+    128,
+    96,
+    67
+   ],
+   "Foliage_A": [
+    38,
+    104,
+    20
+   ],
+   "Foliage_B": [
+    128,
+    178,
+    38
+   ],
+   "Accent": [
+    186,
+    214,
+    99
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_orme_02": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_B": 86,
+   "Accent": 94,
+   "Foliage_A": 216
+  },
+  "total": 599,
+  "taille": [
+   27.82,
+   27.01,
+   28.5
+  ],
+  "couleurs": {
+   "Trunk": [
+    128,
+    96,
+    67
+   ],
+   "Foliage_A": [
+    38,
+    104,
+    20
+   ],
+   "Foliage_B": [
+    128,
+    178,
+    38
+   ],
+   "Accent": [
+    186,
+    214,
+    99
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_orme_03": {
+  "triangles": {
+   "Trunk": 203,
+   "Accent": 86,
+   "Foliage_B": 97,
+   "Foliage_A": 213
+  },
+  "total": 599,
+  "taille": [
+   31.25,
+   32.42,
+   33.93
+  ],
+  "couleurs": {
+   "Trunk": [
+    128,
+    96,
+    67
+   ],
+   "Foliage_A": [
+    38,
+    104,
+    20
+   ],
+   "Foliage_B": [
+    128,
+    178,
+    38
+   ],
+   "Accent": [
+    186,
+    214,
+    99
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_pin_cembro_01": {
+  "triangles": {
+   "Trunk": 128,
+   "Foliage_B": 70,
+   "Foliage_A": 123,
+   "Accent": 31
+  },
+  "total": 352,
+  "taille": [
+   17.06,
+   15.1,
+   16.94
+  ],
+  "couleurs": {
+   "Trunk": [
+    120,
+    82,
+    59
+   ],
+   "Foliage_A": [
+    42,
+    97,
+    54
+   ],
+   "Foliage_B": [
+    94,
+    146,
+    102
+   ],
+   "Accent": [
+    142,
+    182,
+    143
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_pin_cembro_02": {
+  "triangles": {
+   "Trunk": 128,
+   "Accent": 30,
+   "Foliage_A": 127,
+   "Foliage_B": 67
+  },
+  "total": 352,
+  "taille": [
+   17.56,
+   18.2,
+   18.14
+  ],
+  "couleurs": {
+   "Trunk": [
+    120,
+    82,
+    59
+   ],
+   "Foliage_A": [
+    42,
+    97,
+    54
+   ],
+   "Foliage_B": [
+    94,
+    146,
+    102
+   ],
+   "Accent": [
+    142,
+    182,
+    143
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_pin_cembro_03": {
+  "triangles": {
+   "Trunk": 128,
+   "Foliage_B": 67,
+   "Foliage_A": 122,
+   "Accent": 35
+  },
+  "total": 352,
+  "taille": [
+   17.69,
+   14.1,
+   19.51
+  ],
+  "couleurs": {
+   "Trunk": [
+    120,
+    82,
+    59
+   ],
+   "Foliage_A": [
+    42,
+    97,
+    54
+   ],
+   "Foliage_B": [
+    94,
+    146,
+    102
+   ],
+   "Accent": [
+    142,
+    182,
+    143
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_pin_noir_01": {
+  "triangles": {
+   "Trunk": 200,
+   "Foliage_B": 85,
+   "Accent": 122,
+   "Foliage_A": 225
+  },
+  "total": 632,
+  "taille": [
+   29.47,
+   31.5,
+   25.73
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    83,
+    73
+   ],
+   "Foliage_A": [
+    18,
+    97,
+    34
+   ],
+   "Foliage_B": [
+    52,
+    117,
+    52
+   ],
+   "Accent": [
+    101,
+    144,
+    95
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_pin_noir_02": {
+  "triangles": {
+   "Trunk": 200,
+   "Foliage_B": 86,
+   "Accent": 113,
+   "Foliage_A": 233
+  },
+  "total": 632,
+  "taille": [
+   30.24,
+   29.4,
+   27.46
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    83,
+    73
+   ],
+   "Foliage_A": [
+    18,
+    97,
+    34
+   ],
+   "Foliage_B": [
+    52,
+    117,
+    52
+   ],
+   "Accent": [
+    101,
+    144,
+    95
+   ]
+  },
+  "famille": "tree"
+ }
+}

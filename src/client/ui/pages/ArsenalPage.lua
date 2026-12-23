@@ -7,9 +7,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local SkinChoice = require(Shared.logic.SkinChoice)
+local WeaponSkin = require(Shared.logic.WeaponSkin)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local PageManager = require(script.Parent.Parent.PageManager)
+local RarityFrame = require(script.Parent.Parent.RarityFrame)
 local Theme = require(script.Parent.Parent.Theme)
 local WeaponPreview = require(script.Parent.Parent.WeaponPreview)
 
@@ -21,12 +24,24 @@ local WIDE_WIDTH = 520
 local ROW_HEIGHT = 50
 local ROW_GAP = 6
 local DETAIL_TEXT = 58
+local HORIZONTAL_CHROME = 36 -- px : marges de page (28) et barre de défilement (8) ôtées de la largeur utile
+local HEADER_GAP = 8 -- px entre l'en-tête de la page et le corps
+local SKIN_HEIGHT = 44 -- px : rangée des trois skins (cible tactile)
+local SKIN_GAP = 4
+local SKIN_TEXT = 13
+local SKIN_HINT_HEIGHT = 32 -- px : consigne affichée quand l'arme choisie n'est pas celle en main
+local SKIN_ATTRIBUTE = "WeaponSkin" -- attribut du joueur écrit par le serveur (skin de l'arme tenue)
+local HELD_MODEL = "HeldWeapon"
+local MIN_BODY = 180 -- px : en dessous, l'aperçu 3D n'a plus de place (la page redéfile alors)
 
 local selectedCategory: string? = nil
 local selectedId: string? = nil
 local message = ""
 local listScroll = Vector2.zero
 local categoryScroll = Vector2.zero
+
+-- Skins refusés par le serveur (« locked »), par modèle d'arme : affichés verrouillés, sans prix ni achat.
+local lockedSkins: { [string]: SkinChoice.Locked } = {}
 
 local weaponById: { [string]: WeaponCatalog.Weapon } = {}
 for _, weapon in WeaponCatalog.weapons do
@@ -61,6 +76,83 @@ local function equip(weaponId: string)
 		message = Strings.get("arsenal_failed")
 	end
 	PageManager.refresh()
+end
+
+-- Clé du modèle de l'arme tenue (celle que lit WeaponSkin), nil sans arme en main.
+local function heldKey(): string?
+	local character = Players.LocalPlayer.Character
+	local model = character and character:FindFirstChild(HELD_MODEL)
+	local key = model and model:GetAttribute(WeaponSkin.KEY_ATTRIBUTE)
+	return if type(key) == "string" then key else nil
+end
+
+-- Demande au serveur d'appliquer le skin `index` à l'arme tenue : il décide seul du droit.
+local function selectSkin(key: string, index: number)
+	local sent, result = RemoteClient.invoke("WeaponSkinSelect", index)
+	local ok = sent and type(result) == "table" and result.ok == true
+	local reason = if sent
+			and type(result) == "table"
+			and type(result.reason) == "string"
+		then result.reason
+		else nil
+	local locked = lockedSkins[key] or {}
+	lockedSkins[key] = locked
+	SkinChoice.remember(locked, index, ok, reason)
+	if ok then
+		message = ""
+	elseif reason ~= SkinChoice.REASON_LOCKED then
+		message = Strings.get("arsenal_skin_failed")
+	end
+	PageManager.refresh()
+end
+
+-- Rangée des trois skins sous l'aperçu. Chaque bouton dit son état par un mot (Actif, Choisir, Verrouillé) et
+-- non par la seule couleur ; un skin verrouillé reste lisible mais n'envoie rien.
+local function skinRow(parent: Instance, key: string, position: UDim2)
+	local row = Theme.frame(parent, Theme.colors.panel, UDim2.new(1, -4, 0, SKIN_HEIGHT))
+	row.BackgroundTransparency = 1
+	row.Position = position
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Horizontal
+	layout.Padding = UDim.new(0, SKIN_GAP)
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Parent = row
+	local current = WeaponSkin.indexOf(Players.LocalPlayer:GetAttribute(SKIN_ATTRIBUTE))
+	local locked = lockedSkins[key] or {}
+	local width =
+		UDim2.new(1 / SkinChoice.COUNT, -SKIN_GAP * (SkinChoice.COUNT - 1) / SkinChoice.COUNT, 1, 0)
+	for index = 1, SkinChoice.COUNT do
+		local state = SkinChoice.state(index, current, locked)
+		local name = WeaponSkin.name(key, index) or Strings.get("arsenal_skin_number", index)
+		local stateText = Strings.get(
+			if state == "active"
+				then "arsenal_skin_active"
+				elseif state == "locked" then "arsenal_skin_locked"
+				else "arsenal_skin_pick"
+		)
+		local button = Theme.button(
+			row,
+			name .. "\n" .. stateText,
+			if state == "active"
+				then Theme.colors.good
+				elseif state == "locked" then Theme.colors.muted
+				else Theme.colors.accent,
+			width
+		)
+		button.LayoutOrder = index
+		button.TextSize = SKIN_TEXT
+		button.TextWrapped = true
+		button.LineHeight = 1
+		if state ~= "available" then
+			PageManager.setInactive(button, true)
+		end
+		PageManager.addPressFeedback(button)
+		button.Activated:Connect(function()
+			if state == "available" then
+				selectSkin(key, index)
+			end
+		end)
+	end
 end
 
 local function scroller(
@@ -112,12 +204,12 @@ local function weaponRow(
 	row.LayoutOrder = order
 	row.Parent = parent
 	Theme.corner(row, 8)
-	local color = Theme.colors.rarity[weapon.rarity]
-	Theme.stroke(row, if chosen then color else Theme.colors.stroke, if chosen then 3 else 1)
-
-	local band = Theme.frame(row, color, UDim2.new(0, 6, 1, -12))
-	band.Position = UDim2.fromOffset(6, 6)
-	Theme.corner(band, 3)
+	Theme.stroke(
+		row,
+		if chosen then RarityFrame.color(weapon.rarity) else Theme.colors.stroke,
+		if chosen then 3 else 1
+	)
+	RarityFrame.band(row, weapon.rarity)
 
 	local name = Theme.label(row, weaponName(weapon.id), 17)
 	name.Position = UDim2.fromOffset(20, 4)
@@ -130,7 +222,8 @@ local function weaponRow(
 	if weapon.id == held then
 		detail ..= "  ·  " .. Strings.get("arsenal_equipped")
 	end
-	local info = Theme.label(row, detail, 15, color)
+	local info =
+		Theme.label(row, detail, 15, RarityFrame.textColor(weapon.rarity, row.BackgroundColor3))
 	info.Position = UDim2.fromOffset(20, 26)
 	info.Size = UDim2.new(1, -24, 0, 18)
 	info.AutomaticSize = Enum.AutomaticSize.None
@@ -153,17 +246,31 @@ local function detailPanel(parent: Instance, size: UDim2, position: UDim2, held:
 		hint.TextXAlignment = Enum.TextXAlignment.Center
 		return
 	end
+	local equipped = weapon.id == held
+	local key = if equipped then heldKey() else nil
+	-- Place prise sous l'aperçu par le choix du skin (ou par sa consigne quand l'arme n'est pas en main).
+	local skinSpace = if key ~= nil then SKIN_HEIGHT + SKIN_GAP else SKIN_HINT_HEIGHT
 	local viewport = WeaponPreview.create(panel, weapon.id, weapon.category)
-	viewport.Size = UDim2.new(1, 0, 1, -(DETAIL_TEXT + Theme.touchSize + 6))
+	viewport.Size = UDim2.new(1, 0, 1, -(DETAIL_TEXT + Theme.touchSize + 6 + skinSpace))
 
 	local text = Theme.label(panel, weaponName(weapon.id) .. "\n" .. rarityLine(weapon), 17)
-	text.TextColor3 = Theme.colors.rarity[weapon.rarity]
+	text.TextColor3 = RarityFrame.textColor(weapon.rarity)
 	text.TextXAlignment = Enum.TextXAlignment.Center
-	text.Position = UDim2.new(0, 0, 1, -(DETAIL_TEXT + Theme.touchSize + 2))
+	text.Position = UDim2.new(0, 0, 1, -(DETAIL_TEXT + Theme.touchSize + 2 + skinSpace))
 	text.Size = UDim2.new(1, 0, 0, DETAIL_TEXT)
 	text.AutomaticSize = Enum.AutomaticSize.None
 
-	local equipped = weapon.id == held
+	if key ~= nil then
+		skinRow(panel, key, UDim2.new(0, 2, 1, -(Theme.touchSize + 2 + SKIN_HEIGHT + SKIN_GAP)))
+	else
+		local hint =
+			Theme.label(panel, Strings.get("arsenal_skin_hold"), SKIN_TEXT, Theme.colors.muted)
+		hint.TextXAlignment = Enum.TextXAlignment.Center
+		hint.TextWrapped = true
+		hint.AutomaticSize = Enum.AutomaticSize.None
+		hint.Size = UDim2.new(1, 0, 0, SKIN_HINT_HEIGHT)
+		hint.Position = UDim2.new(0, 0, 1, -(Theme.touchSize + 2 + SKIN_HINT_HEIGHT))
+	end
 	local button = Theme.button(
 		panel,
 		Strings.get(if equipped then "arsenal_equipped" else "arsenal_equip"),
@@ -211,7 +318,7 @@ end
 
 function ArsenalPage.build(content: ScrollingFrame)
 	if Players.LocalPlayer:GetAttribute("ArsenalAccess") ~= true then
-		Theme.label(content, Strings.get("arsenal_denied"), 17, Theme.colors.muted)
+		PageManager.stateCard(content, "error", Strings.get("arsenal_denied"))
 		return
 	end
 	local held = heldId()
@@ -235,11 +342,15 @@ function ArsenalPage.build(content: ScrollingFrame)
 	end
 	local listHeight = #list * (ROW_HEIGHT + ROW_GAP)
 
-	local window = content.AbsoluteSize
-	local wide = window.X == 0 or window.X >= WIDE_WIDTH
-	local bodyHeight = if window.Y > 0
-		then math.max(200, window.Y - 28 - Theme.touchSize - 8)
-		else 360
+	-- Taille déduite de la fenêtre (et non de content.AbsoluteSize, encore nul à la première construction).
+	local wide = PageManager.contentWidth() + HORIZONTAL_CHROME >= WIDE_WIDTH
+	-- Trois colonnes : le corps remplit exactement la page, sans reste à faire défiler, et la page ne défile
+	-- plus : seules les listes défilent (pas de défilement dans le défilement).
+	local fitHeight = PageManager.contentHeight() - Theme.touchSize - HEADER_GAP
+	local bodyHeight = math.max(MIN_BODY, fitHeight)
+	if wide and fitHeight >= MIN_BODY then
+		content.ScrollingEnabled = false
+	end
 	local body = Theme.frame(content, Theme.colors.panel, UDim2.new(1, 0, 0, bodyHeight))
 	body.BackgroundTransparency = 1
 	body.LayoutOrder = 2
@@ -325,6 +436,7 @@ function ArsenalPage.start()
 		follow(player.Character)
 	end
 	player:GetAttributeChangedSignal("ArsenalWeapon"):Connect(redraw)
+	player:GetAttributeChangedSignal(SKIN_ATTRIBUTE):Connect(redraw)
 end
 
 return ArsenalPage

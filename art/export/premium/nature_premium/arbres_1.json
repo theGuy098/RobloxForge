@@ -1,0 +1,446 @@
+{
+ "Arbre_aulne_01": {
+  "triangles": {
+   "Trunk": 178,
+   "Foliage_A": 254,
+   "Foliage_B": 103,
+   "Accent": 67
+  },
+  "total": 602,
+  "taille": [
+   18.31,
+   20.1,
+   18.19
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    79,
+    66
+   ],
+   "Foliage_A": [
+    18,
+    97,
+    44
+   ],
+   "Foliage_B": [
+    60,
+    140,
+    52
+   ],
+   "Accent": [
+    109,
+    166,
+    94
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_aulne_02": {
+  "triangles": {
+   "Trunk": 178,
+   "Foliage_A": 255,
+   "Foliage_B": 106,
+   "Accent": 63
+  },
+  "total": 602,
+  "taille": [
+   22.27,
+   24.0,
+   20.73
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    79,
+    66
+   ],
+   "Foliage_A": [
+    18,
+    97,
+    44
+   ],
+   "Foliage_B": [
+    60,
+    140,
+    52
+   ],
+   "Accent": [
+    109,
+    166,
+    94
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_cedre_etage_01": {
+  "triangles": {
+   "Trunk": 220,
+   "Accent": 149,
+   "Foliage_B": 70,
+   "Foliage_A": 229
+  },
+  "total": 668,
+  "taille": [
+   24.53,
+   27.4,
+   23.17
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    78,
+    57
+   ],
+   "Foliage_A": [
+    25,
+    97,
+    41
+   ],
+   "Foliage_B": [
+    75,
+    148,
+    91
+   ],
+   "Accent": [
+    128,
+    184,
+    133
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_cedre_etage_02": {
+  "triangles": {
+   "Trunk": 220,
+   "Foliage_B": 81,
+   "Accent": 139,
+   "Foliage_A": 228
+  },
+  "total": 668,
+  "taille": [
+   25.51,
+   27.7,
+   24.49
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    78,
+    57
+   ],
+   "Foliage_A": [
+    25,
+    97,
+    41
+   ],
+   "Foliage_B": [
+    75,
+    148,
+    91
+   ],
+   "Accent": [
+    128,
+    184,
+    133
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_cedre_etage_03": {
+  "triangles": {
+   "Trunk": 220,
+   "Foliage_A": 239,
+   "Accent": 129,
+   "Foliage_B": 80
+  },
+  "total": 668,
+  "taille": [
+   24.9,
+   31.9,
+   26.4
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    78,
+    57
+   ],
+   "Foliage_A": [
+    25,
+    97,
+    41
+   ],
+   "Foliage_B": [
+    75,
+    148,
+    91
+   ],
+   "Accent": [
+    128,
+    184,
+    133
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_charme_01": {
+  "triangles": {
+   "Trunk": 211,
+   "Accent": 62,
+   "Foliage_B": 85,
+   "Foliage_A": 241
+  },
+  "total": 599,
+  "taille": [
+   23.68,
+   26.1,
+   26.02
+  ],
+  "couleurs": {
+   "Trunk": [
+    142,
+    129,
+    117
+   ],
+   "Foliage_A": [
+    34,
+    104,
+    38
+   ],
+   "Foliage_B": [
+    97,
+    164,
+    51
+   ],
+   "Accent": [
+    147,
+    190,
+    100
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_charme_02": {
+  "triangles": {
+   "Trunk": 211,
+   "Foliage_A": 228,
+   "Foliage_B": 95,
+   "Accent": 65
+  },
+  "total": 599,
+  "taille": [
+   24.49,
+   24.6,
+   22.21
+  ],
+  "couleurs": {
+   "Trunk": [
+    142,
+    129,
+    117
+   ],
+   "Foliage_A": [
+    34,
+    104,
+    38
+   ],
+   "Foliage_B": [
+    97,
+    164,
+    51
+   ],
+   "Accent": [
+    147,
+    190,
+    100
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_chataignier_01": {
+  "triangles": {
+   "Trunk": 211,
+   "Foliage_B": 91,
+   "Accent": 90,
+   "Foliage_A": 207
+  },
+  "total": 599,
+  "taille": [
+   36.02,
+   30.5,
+   40.48
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    85,
+    60
+   ],
+   "Foliage_A": [
+    37,
+    97,
+    30
+   ],
+   "Foliage_B": [
+    97,
+    156,
+    38
+   ],
+   "Accent": [
+    146,
+    182,
+    88
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_chataignier_02": {
+  "triangles": {
+   "Trunk": 211,
+   "Accent": 82,
+   "Foliage_B": 84,
+   "Foliage_A": 222
+  },
+  "total": 599,
+  "taille": [
+   38.8,
+   32.6,
+   37.2
+  ],
+  "couleurs": {
+   "Trunk": [
+    112,
+    85,
+    60
+   ],
+   "Foliage_A": [
+    37,
+    97,
+    30
+   ],
+   "Foliage_B": [
+    97,
+    156,
+    38
+   ],
+   "Accent": [
+    146,
+    182,
+    88
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_epicea_tempete_v2_01": {
+  "triangles": {
+   "Trunk": 128,
+   "Accent": 20,
+   "Foliage_A": 174,
+   "Foliage_B": 58
+  },
+  "total": 380,
+  "taille": [
+   14.89,
+   35.4,
+   14.61
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    70,
+    51
+   ],
+   "Foliage_A": [
+    30,
+    97,
+    44
+   ],
+   "Foliage_B": [
+    50,
+    117,
+    65
+   ],
+   "Accent": [
+    93,
+    144,
+    98
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_epicea_tempete_v2_02": {
+  "triangles": {
+   "Trunk": 128,
+   "Foliage_B": 51,
+   "Foliage_A": 175,
+   "Accent": 26
+  },
+  "total": 380,
+  "taille": [
+   14.65,
+   31.4,
+   14.45
+  ],
+  "couleurs": {
+   "Trunk": [
+    102,
+    70,
+    51
+   ],
+   "Foliage_A": [
+    30,
+    97,
+    44
+   ],
+   "Foliage_B": [
+    50,
+    117,
+    65
+   ],
+   "Accent": [
+    93,
+    144,
+    98
+   ]
+  },
+  "famille": "tree"
+ },
+ "Arbre_erable_lobes_01": {
+  "triangles": {
+   "Trunk": 203,
+   "Foliage_A": 219,
+   "Foliage_B": 98,
+   "Accent": 71
+  },
+  "total": 591,
+  "taille": [
+   32.67,
+   28.1,
+   30.83
+  ],
+  "couleurs": {
+   "Trunk": [
+    190,
+    138,
+    74
+   ],
+   "Foliage_A": [
+    20,
+    128,
+    10
+   ],
+   "Foliage_B": [
+    47,
+    178,
+    19
+   ],
+   "Accent": [
+    122,
+    214,
+    83
+   ]
+  },
+  "famille": "tree"
+ }
+}

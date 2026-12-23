@@ -328,13 +328,15 @@ function QuestFlow.mainFromSaved(saved: any, level: any, options: Options?): Mai
 	local count = if typeof(saved.count) == "number" and saved.count >= 0
 		then math.floor(saved.count)
 		else 0
-	return {
+	-- Une quête ajoutée à la chaîne depuis la sauvegarde (insertion ou prolongement) est rattrapée ici, sans rien
+	-- retirer à `done` : voir MainQuest.reconcile.
+	return MainQuest.reconcile({
 		current = if typeof(saved.current) == "string" then saved.current else nil,
 		index = math.floor(index),
 		count = count,
 		done = done,
 		level = safeLevel,
-	}
+	}, mainData)
 end
 
 -- Forme sauvegardée de l'intrigue : le niveau n'est pas stocké ici (il appartient au profil).
@@ -366,6 +368,8 @@ function QuestFlow.journalEntries(mainState: MainState, options: Options?): { an
 			title = quest.title,
 			level = quest.level,
 			status = "locked",
+			xp = quest.reward.xp,
+			ecus = quest.reward.ecus,
 		}
 		if mainState.done[quest.id] == true then
 			entry.status = "done"
@@ -499,6 +503,22 @@ local function compactEntry(entry: any): { [string]: any }?
 	end
 	if table.find(JOURNAL_PERIODS, fields.period) ~= nil then
 		compact.period = fields.period
+	end
+	-- Clé de titre (le client traduit), récompense à montrer, quête prête à rendre, montée de niveau conseillée.
+	if isIdentifier(fields.titleKey) then
+		compact.titleKey = fields.titleKey
+	end
+	if isInteger(fields.xp, 0, MAX_PROGRESS) then
+		compact.xp = fields.xp
+	end
+	if isInteger(fields.ecus, 0, MAX_PROGRESS) then
+		compact.ecus = fields.ecus
+	end
+	if fields.ready == true then
+		compact.ready = true
+	end
+	if fields.training == true then
+		compact.training = true
 	end
 	return compact
 end

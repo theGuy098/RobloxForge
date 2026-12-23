@@ -210,7 +210,7 @@ function RemoteDefinitions.build(
 			args = { npcValidator, placeValidator },
 			rate = { capacity = 2, refill = 0.2 },
 		},
-		-- Téléportation directe depuis la carte du monde (réservée à l'administrateur, vérifié côté serveur).
+		-- Téléportation directe depuis la carte du monde (ouverte à tous, lieu et personnage vérifiés côté serveur).
 		{
 			name = "MapTeleport",
 			kind = "function",

@@ -236,7 +236,12 @@ function CharacterSheetPage.build(content: ScrollingFrame)
 	local forge = State.forge
 	local classState = State.classes
 	if player == nil or forge == nil or classState == nil then
-		note(content, Strings.get("ui_fiche_loading"), 0)
+		PageManager.stateCard(
+			content,
+			"loading",
+			Strings.get("ui_fiche_loading"),
+			Strings.get("ui_etat_chargement_indice")
+		)
 		return
 	end
 

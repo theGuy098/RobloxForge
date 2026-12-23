@@ -75,8 +75,10 @@ local function between(range: { number }, value: number): number
 end
 
 function Marche.variation(id: string, data: any): Variation
-	local random = Marche.random(id .. ":marche")
 	local ranges = data.variation
+	-- Deux gardes qui patrouillent ensemble marchent du même pas : ils partagent la démarche du premier.
+	local seed = if ranges.sameAs then ranges.sameAs[id] or id else id
+	local random = Marche.random(seed .. ":marche")
 	return {
 		speed = between(ranges.speed, random()),
 		arms = between(ranges.arms, random()),
@@ -89,6 +91,18 @@ function Marche.variation(id: string, data: any): Variation
 end
 
 ---------------------------------------------------------------------------------------- Poses
+
+-- Réduit l'ouverture des jambes (hanche, genou, cheville) d'une pose de marche : jupe longue. `factor` entre 0 et 1.
+function Marche.limitLegs(pose: Pose, factor: number)
+	for _, joint in { "hip", "knee", "ankle" } do
+		for _, side in { "L", "R" } do
+			local key = joint .. side
+			if pose[key] ~= nil then
+				pose[key] *= factor
+			end
+		end
+	end
+end
 
 local function mirror(pose: Pose): Pose
 	local result = table.clone(pose)

@@ -217,7 +217,7 @@ local function rowButton(frame: Frame, caption: string, color: Color3, onPress: 
 	button.TextScaled = true
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = 17
-	limit.MinTextSize = 11
+	limit.MinTextSize = 12
 	limit.Parent = button
 	button.Activated:Connect(onPress)
 end
@@ -343,7 +343,7 @@ local function segmentedRow(
 		button.TextScaled = true
 		local limit = Instance.new("UITextSizeConstraint")
 		limit.MaxTextSize = 17
-		limit.MinTextSize = 11
+		limit.MinTextSize = 12
 		limit.Parent = button
 		button.Activated:Connect(function()
 			onPick(option.value)

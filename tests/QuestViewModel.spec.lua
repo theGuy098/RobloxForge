@@ -78,6 +78,46 @@ local function echo(key: string, ...: any): string
 end
 
 return function()
+	describe("QuestViewModel.menu", function()
+		local list = {
+			entry({ id = "m1", source = "main", status = "done", level = 1 }),
+			entry({ id = "m2", source = "main", status = "active", level = 2 }),
+			entry({ id = "m3", source = "main", status = "locked", level = 4 }),
+			entry({ id = "m4", source = "main", status = "locked", level = 7 }),
+			entry({ id = "m5", source = "main", status = "locked", level = 10 }),
+			entry({ id = "s1", source = "side", status = "available", level = 1 }),
+			entry({ id = "s2", source = "side", status = "active", level = 3 }),
+			entry({ id = "s3", source = "side", status = "active", level = 2 }),
+		}
+		local function order(rows)
+			local out = {}
+			for _, row in rows do
+				table.insert(out, row.id)
+			end
+			return table.concat(out, ",")
+		end
+
+		it("sépare principales et secondaires, compte celles à faire", function()
+			local view = QuestViewModel.menu(list, "m2", echo)
+			expect(view.main.open).to.equal(1)
+			expect(view.side.open).to.equal(3)
+			expect(view.trackedSource).to.equal("main")
+			-- Deux prochaines quêtes verrouillées au plus, les terminées à la fin.
+			expect(order(view.main.rows)).to.equal("m2,m3,m4,m1")
+		end)
+		it("met la quête suivie en tête de sa liste", function()
+			local view = QuestViewModel.menu(list, "s2", echo)
+			expect(view.trackedSource).to.equal("side")
+			expect(order(view.side.rows)).to.equal("s2,s3,s1")
+			expect(view.side.rows[1].tracked).to.equal(true)
+			expect(view.main.rows[1].tracked).to.equal(false)
+		end)
+		it("supporte une liste absente ou abîmée", function()
+			expect(#QuestViewModel.menu(nil, nil, echo).main.rows).to.equal(0)
+			expect(#QuestViewModel.menu({ 1, { id = "x" } }, nil, echo).side.rows).to.equal(0)
+		end)
+	end)
+
 	describe("QuestViewModel.journal", function()
 		it("renvoie une vue vide, sans erreur, pour une liste absente", function()
 			local view = QuestViewModel.journal(nil, nil)

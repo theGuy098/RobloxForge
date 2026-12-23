@@ -6,6 +6,15 @@
 -- ne virent pas au gris comme avec un simple mélange RGB. La nuit a un plancher de luminosité : elle reste
 -- bleutée et lisible sur un écran de téléphone, sans jamais devenir noire.
 
+local LightingData = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("data")
+			:WaitForChild("LightingData")
+		else "../data/LightingData"
+)
+
 export type RGB = { number }
 
 export type Config = {
@@ -18,93 +27,79 @@ export type Config = {
 export type Lighting = {
 	-- Heure de jeu normalisée, dans [0, 24[.
 	clock: number,
+	-- Heure du soleil (Lighting.ClockTime) : l'heure de jeu décalée par LightingData.sunShift, dans [0, 24[.
+	sunClock: number,
 	ambient: RGB,
 	outdoorAmbient: RGB,
 	colorShift: RGB,
 	brightness: number,
+	exposure: number,
+	-- Part de la couleur du ciel qui teinte les ombres (Lighting.EnvironmentDiffuseScale) : bas le jour, les murs
+	-- blancs ne virent pas au bleu ; plein la nuit.
+	environmentDiffuse: number,
 	fogColor: RGB,
 	-- Distance (en studs) à laquelle le brouillard devient opaque.
 	fogEnd: number,
-	-- Densité de l'Atmosphere, dans [0, 1].
+	-- Atmosphere : densité dans [0, 1], décalage, brume, éblouissement, couleurs de l'air et du lointain.
 	atmosphereDensity: number,
-	-- Hauteur du soleil en degrés (-90 à 90) : informative (UI, sons), Roblox règle le soleil via ClockTime.
+	atmosphereOffset: number,
+	atmosphereHaze: number,
+	atmosphereGlare: number,
+	atmosphereColor: RGB,
+	atmosphereDecay: RGB,
+	-- Étalonnage (ColorCorrectionEffect).
+	gradeSaturation: number,
+	gradeContrast: number,
+	gradeBrightness: number,
+	gradeTint: RGB,
+	-- Intensités des effets à la qualité « haut ».
+	bloomIntensity: number,
+	raysIntensity: number,
+	-- Nuages.
+	cloudCover: number,
+	cloudDensity: number,
+	cloudColor: RGB,
+	-- Hauteur du soleil en degrés (-75,5 à 75,5 à la latitude choisie) : informative (UI, sons), Roblox règle le soleil via ClockTime.
 	sunElevation: number,
 }
 
 export type Phase = "aube" | "jour" | "crepuscule" | "nuit"
-
-type Keyframe = {
-	hour: number,
-	ambient: RGB,
-	outdoorAmbient: RGB,
-	colorShift: RGB,
-	brightness: number,
-	fogColor: RGB,
-	fogEnd: number,
-	atmosphereDensity: number,
-}
 
 local DayNight = {}
 
 DayNight.DEFAULT_CONFIG = { cycleSeconds = 2400, offsetSeconds = 0 } :: Config
 
 -- Plancher de chaque canal de la lumière ambiante : la nuit reste visible, jamais noire.
-DayNight.AMBIENT_FLOOR = 45
+DayNight.AMBIENT_FLOOR = LightingData.AMBIENT_FLOOR :: number
 
--- Images clés toutes les 6 heures. La nuit est répétée à 0 h et à 24 h pour que le cycle se referme
--- sans saut : la lumière de 23 h 59 est la même que celle de 0 h.
--- Le jour reprend les valeurs de SceneryStyle, pour que le midi ressemble à l'éclairage déjà en place.
-local KEYFRAMES: { Keyframe } = {
-	{
-		hour = 0,
-		ambient = { 62, 72, 112 },
-		outdoorAmbient = { 78, 92, 134 },
-		colorShift = { 120, 140, 210 },
-		brightness = 0.9,
-		fogColor = { 38, 46, 78 },
-		fogEnd = 6000,
-		atmosphereDensity = 0.22,
-	},
-	{
-		hour = 6,
-		ambient = { 150, 112, 120 },
-		outdoorAmbient = { 196, 150, 140 },
-		colorShift = { 255, 176, 120 },
-		brightness = 1.8,
-		fogColor = { 232, 170, 150 },
-		fogEnd = 9000,
-		atmosphereDensity = 0.3,
-	},
-	{
-		hour = 12,
-		ambient = { 118, 116, 134 },
-		outdoorAmbient = { 168, 172, 190 },
-		colorShift = { 255, 240, 214 },
-		brightness = 2.5,
-		fogColor = { 199, 216, 238 },
-		fogEnd = 12000,
-		atmosphereDensity = 0.3,
-	},
-	{
-		hour = 18,
-		ambient = { 132, 96, 110 },
-		outdoorAmbient = { 186, 128, 120 },
-		colorShift = { 255, 168, 110 },
-		brightness = 1.9,
-		fogColor = { 222, 160, 140 },
-		fogEnd = 9000,
-		atmosphereDensity = 0.32,
-	},
-	{
-		hour = 24,
-		ambient = { 62, 72, 112 },
-		outdoorAmbient = { 78, 92, 134 },
-		colorShift = { 120, 140, 210 },
-		brightness = 0.9,
-		fogColor = { 38, 46, 78 },
-		fogEnd = 6000,
-		atmosphereDensity = 0.22,
-	},
+-- Images clés : voir src/shared/data/LightingData.lua (source unique du réglage de lumière).
+local KEYFRAMES = LightingData.keyframes :: { { [string]: any } }
+
+-- Champs numériques interpolés tels quels, et champs couleur interpolés en HSV.
+local NUMBER_FIELDS = {
+	"brightness",
+	"exposure",
+	"environmentDiffuse",
+	"fogEnd",
+	"atmosphereDensity",
+	"atmosphereOffset",
+	"atmosphereHaze",
+	"atmosphereGlare",
+	"gradeSaturation",
+	"gradeContrast",
+	"gradeBrightness",
+	"bloomIntensity",
+	"raysIntensity",
+	"cloudCover",
+	"cloudDensity",
+}
+local COLOR_FIELDS = {
+	"colorShift",
+	"fogColor",
+	"atmosphereColor",
+	"atmosphereDecay",
+	"gradeTint",
+	"cloudColor",
 }
 
 -- Vrai pour un nombre fini ; écarte NaN et l'infini, qui casseraient le cycle.
@@ -228,31 +223,71 @@ function DayNight.isNight(clock: number): boolean
 	return DayNight.phase(clock) == "nuit"
 end
 
+-- Index de l'image clé qui précède `hour` (les images clés sont triées par heure croissante).
+local function segmentIndex(hour: number): number
+	local index = 1
+	for i = 1, #KEYFRAMES - 1 do
+		if hour >= (KEYFRAMES[i].hour :: number) then
+			index = i
+		end
+	end
+	return index
+end
+
+-- Heure du soleil pour une heure de jeu : voir LightingData.sunShift. Strictement croissante sur le jour.
+function DayNight.sunClock(clock: number): number
+	local hour = normalizeHour(clock)
+	local points = LightingData.sunShift :: { { number } }
+	local shift = 0
+	for i = 1, #points - 1 do
+		local a, b = points[i], points[i + 1]
+		if hour >= a[1] and hour <= b[1] then
+			shift = a[2] + (b[2] - a[2]) * smoothstep((hour - a[1]) / (b[1] - a[1]))
+			break
+		end
+	end
+	return normalizeHour(hour + shift)
+end
+
 -- Éclairage complet à une heure de jeu : chaque valeur est interpolée entre les deux images clés voisines.
 function DayNight.lighting(clock: number): Lighting
 	local hour = normalizeHour(clock)
-	local index = math.floor(hour / 6)
-	local from = KEYFRAMES[index + 1]
-	local to = KEYFRAMES[index + 2]
-	local t = (hour - from.hour) / (to.hour - from.hour)
-	local s = smoothstep(t)
+	local index = segmentIndex(hour)
+	local from = KEYFRAMES[index]
+	local to = KEYFRAMES[index + 1]
+	local fromHour: number, toHour: number = from.hour, to.hour
+	local s = smoothstep((hour - fromHour) / (toHour - fromHour))
 
-	local function lerp(a: number, b: number): number
-		return a + (b - a) * s
+	local sunClock = DayNight.sunClock(hour)
+	local out: { [string]: any } = { clock = hour, sunClock = sunClock }
+	for _, key in NUMBER_FIELDS do
+		local a: number, b: number = from[key], to[key]
+		out[key] = a + (b - a) * s
 	end
+	for _, key in COLOR_FIELDS do
+		out[key] = mixColor(from[key], to[key], s)
+	end
+	out.ambient = floorChannels(mixColor(from.ambient, to.ambient, s))
+	out.outdoorAmbient = floorChannels(mixColor(from.outdoorAmbient, to.outdoorAmbient, s))
+	out.atmosphereDensity = clamp(out.atmosphereDensity, 0, 1)
+	-- Soleil de Roblox : 0° à 6 h et 18 h (heure du soleil), sunNoonElevation à midi, son opposé à minuit.
+	local noonSine = math.sin(math.rad(LightingData.sunNoonElevation :: number))
+	out.sunElevation = math.deg(math.asin(noonSine * math.sin((sunClock - 6) / 24 * 2 * math.pi)))
+	return out :: any
+end
 
-	return {
-		clock = hour,
-		ambient = floorChannels(mixColor(from.ambient, to.ambient, s)),
-		outdoorAmbient = floorChannels(mixColor(from.outdoorAmbient, to.outdoorAmbient, s)),
-		colorShift = mixColor(from.colorShift, to.colorShift, s),
-		brightness = lerp(from.brightness, to.brightness),
-		fogColor = mixColor(from.fogColor, to.fogColor, s),
-		fogEnd = lerp(from.fogEnd, to.fogEnd),
-		atmosphereDensity = clamp(lerp(from.atmosphereDensity, to.atmosphereDensity), 0, 1),
-		-- Soleil : -90° à minuit, 0° à 6 h et 18 h, 90° à midi.
-		sunElevation = math.sin((hour - 6) / 24 * 2 * math.pi) * 90,
-	}
+-- Luminance estimée (0 à 255) d'un sol d'herbe à l'heure donnée, à partir du réglage de lumière (voir
+-- LightingData.ground). Sert aux tests et à vérifier que le sol reste lisible à toute heure.
+function DayNight.groundLuma(clock: number): number
+	local light = DayNight.lighting(clock)
+	local g = LightingData.ground
+	local out = light.outdoorAmbient
+	local ambientLuma = 0.2126 * out[1] + 0.7152 * out[2] + 0.0722 * out[3]
+	local sine = math.sin(math.rad(light.sunElevation))
+	local direct = if sine > 0
+		then g.sunK * light.brightness * sine
+		else g.moonK * light.brightness * -sine
+	return 2 ^ light.exposure * (g.ambientK * ambientLuma + direct)
 end
 
 return DayNight

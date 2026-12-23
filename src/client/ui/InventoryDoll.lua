@@ -19,6 +19,11 @@ local ItemIcon = require(script.Parent.ItemIcon)
 local ItemStats = require(Shared.logic.ItemStats)
 local Theme = require(script.Parent.Theme)
 
+-- Hauteur des boutons : 36 px à la souris, 44 px (Theme.touchSize) au doigt.
+local BUTTON_HEIGHT = if game:GetService("UserInputService").TouchEnabled
+	then Theme.touchSize
+	else 36
+
 local InventoryDoll = {}
 
 local PARCHMENT = Color3.fromRGB(233, 220, 190)
@@ -96,6 +101,7 @@ local function tile(
 		local name = Theme.label(button, label, 13, MUTED)
 		name.TextXAlignment = Enum.TextXAlignment.Center
 		name.TextYAlignment = Enum.TextYAlignment.Center
+		name.TextSize = 13 -- « Nourriture » tient dans la pastille de 74 px
 		name.Size = UDim2.fromScale(1, 1)
 		name.AutomaticSize = Enum.AutomaticSize.None
 	else
@@ -223,7 +229,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 	local money = Theme.label(side, Strings.get("hud_ecus_short", ecus), 17, INK)
 	money.Font = Theme.fonts.title
 	money.LayoutOrder = 1
-	local buttons = Theme.frame(side, nil, UDim2.new(1, 0, 0, 36))
+	local buttons = Theme.frame(side, nil, UDim2.new(1, 0, 0, BUTTON_HEIGHT))
 	buttons.BackgroundTransparency = 1
 	buttons.LayoutOrder = 2
 	Theme.listLayout(buttons, 6, true)
@@ -366,7 +372,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 			root,
 			"Se donner les 108 pièces d'essai",
 			LEATHER,
-			UDim2.fromOffset(300, 34)
+			UDim2.fromOffset(300, BUTTON_HEIGHT)
 		)
 		grant.LayoutOrder = 7
 		grant.Activated:Connect(function()

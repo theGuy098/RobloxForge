@@ -20,6 +20,10 @@ export type Basis = { lateral: Vec, long: Vec }
 -- Dans le repère du modèle : `forward` part devant la main (lame), `up` est le haut de l'arme tenue,
 -- `anchor` est le point qui tombe dans la main.
 export type Hold = { forward: Vec, up: Vec, anchor: Vec }
+-- Limites de l'arme rangée dans le dos, dans le repère du torse (+Z = le dos) : `plane` est le plan arrière
+-- du corps ou de l'armure que l'arme ne doit pas franchir, `yMin` et `yMax` la hauteur permise (de la cheville
+-- au-dessus de la tête), `midY` et `midX` l'endroit où centrer l'arme si elle tient.
+export type BackLimits = { plane: number, yMin: number, yMax: number, midY: number, midX: number }
 
 -- Rayon d'une branche d'arc au centre, et distance entre la détente et le talon de crosse (weapons.py).
 local BOW_RADIUS = 0.16
@@ -295,6 +299,32 @@ function WeaponAccess.hold(category: string, pieces: { Piece }, basis: Basis?): 
 		end
 	end
 	return { forward = forward, up = axisVector(wide, upSign), anchor = anchor }
+end
+
+-- Translation (dans le repère du torse) qui range l'arme dans le dos. `corners` sont les coins de ses pièces,
+-- déjà orientés comme au dos. L'arme est collée derrière le plan arrière (jamais dans le corps), centrée en X,
+-- et centrée en hauteur sur `midY` tant qu'elle tient entre `yMin` et `yMax` ; trop longue, elle dépasse des
+-- deux bouts à parts égales. Les valeurs fixes d'avant (une pose par catégorie) faisaient traverser le dos et
+-- dépasser sous les pieds les armes dont la prise n'est pas au milieu.
+function WeaponAccess.backShift(corners: { Vec }, limits: BackLimits): Vec
+	local low = { math.huge, math.huge, math.huge }
+	local high = { -math.huge, -math.huge, -math.huge }
+	for _, corner in corners do
+		for axis = 1, 3 do
+			low[axis] = math.min(low[axis], corner[axis])
+			high[axis] = math.max(high[axis], corner[axis])
+		end
+	end
+	local half = (high[2] - low[2]) / 2
+	local lowest, highest = limits.yMin + half, limits.yMax - half
+	local mid = if lowest <= highest
+		then math.clamp(limits.midY, lowest, highest)
+		else (limits.yMin + limits.yMax) / 2
+	return {
+		limits.midX - (low[1] + high[1]) / 2,
+		mid - (low[2] + high[2]) / 2,
+		limits.plane - low[3],
+	}
 end
 
 return WeaponAccess

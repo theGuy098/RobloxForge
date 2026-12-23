@@ -3,7 +3,8 @@
 -- Un choix sans `next` met fin à la conversation. Logique pure.
 
 export type Choice = { label: string, next: string? }
-export type Node = { text: string, choices: { Choice } }
+-- `textKey` : clé de Strings/StringsEn de la réplique quand elle est traduite (sinon `text`, en français).
+export type Node = { text: string, choices: { Choice }, textKey: string? }
 export type Tree = { [string]: Node }
 
 local Dialogue = {}

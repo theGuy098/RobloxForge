@@ -71,7 +71,13 @@ local function main(pose: Pose, cote: string, d: Transform)
 	ajoute(pose, "Poing" .. cote, d)
 end
 
-local function bras(pose: Pose, cote: string, epaule: Transform?, coude: Transform?, poignet: Transform?)
+local function bras(
+	pose: Pose,
+	cote: string,
+	epaule: Transform?,
+	coude: Transform?,
+	poignet: Transform?
+)
 	if epaule then
 		ajoute(pose, "Epaule" .. cote, epaule)
 	end
@@ -83,7 +89,13 @@ local function bras(pose: Pose, cote: string, epaule: Transform?, coude: Transfo
 	end
 end
 
-local function jambe(pose: Pose, cote: string, hanche: Transform?, genou: Transform?, pied: Transform?)
+local function jambe(
+	pose: Pose,
+	cote: string,
+	hanche: Transform?,
+	genou: Transform?,
+	pied: Transform?
+)
 	if hanche then
 		ajoute(pose, "Hanche" .. cote, hanche)
 	end
@@ -107,11 +119,26 @@ local function foulee(pose: Pose, c: number, a: number, course: boolean)
 		local sg = if i == 1 then 1 else -1
 		local s = math.sin(phi) * sg
 		local lev = math.max(0, math.cos(phi) * sg) -- la jambe passe de l'arrière à l'avant : elle se plie
-		jambe(pose, cote, { rx = sw * s }, { rx = -flexion * lev }, { rx = 0.35 * flexion * lev - 0.2 * sw * s })
-		bras(pose, cote, { rx = -ar * s }, { rx = coude * (0.6 + 0.4 * math.max(0, -s)) }, { rx = 0.1 })
+		jambe(
+			pose,
+			cote,
+			{ rx = sw * s },
+			{ rx = -flexion * lev },
+			{ rx = 0.35 * flexion * lev - 0.2 * sw * s }
+		)
+		bras(
+			pose,
+			cote,
+			{ rx = -ar * s },
+			{ rx = coude * (0.6 + 0.4 * math.max(0, -s)) },
+			{ rx = 0.1 }
+		)
 	end
 	ajoute(pose, "Bassin", { ry = 0.1 * amp * math.sin(phi) * (if course then 1.4 else 1) })
-	ajoute(pose, "Poitrine", { ry = -0.14 * amp * math.sin(phi) * (if course then 1.4 else 1), rx = if course then -0.1 else 0 })
+	ajoute(pose, "Poitrine", {
+		ry = -0.14 * amp * math.sin(phi) * (if course then 1.4 else 1),
+		rx = if course then -0.1 else 0,
+	})
 	ajoute(pose, "Tete", { ry = 0.05 * amp * math.sin(phi) })
 end
 
@@ -139,11 +166,17 @@ local function etourdi(pose: Pose, t: number, a: number)
 	ajoute(pose, "Tete", { rz = 0.35 * a * w, rx = 0.15 })
 	ajoute(pose, "Poitrine", { rz = 0.08 * a * w })
 	for i, cote in COTES do
-		bras(pose, cote, { rx = 0.15 * w * (if i == 1 then 1 else -1), rz = 0.14 * SIGNE[cote] }, { rx = 0.3 }, nil)
+		bras(
+			pose,
+			cote,
+			{ rx = 0.15 * w * (if i == 1 then 1 else -1), rz = 0.14 * SIGNE[cote] },
+			{ rx = 0.3 },
+			nil
+		)
 	end
 end
 
-local function mort(pose: Pose, t: number, a: number)
+local function mort(pose: Pose, t: number, _a: number)
 	local k = lisse(t / 0.9)
 	ajoute(pose, "Poitrine", { rx = 0.5 * k })
 	ajoute(pose, "Tete", { rx = 0.45 * k, rz = 0.2 * k })
@@ -161,41 +194,106 @@ local function phases(t: number, d: number): (number, number)
 	return w * (1 - s), s * (1 - r)
 end
 
-local function m1(pose: Pose, t: number, a: number, d: number, style: string?)
-	local elan, frappe = phases(t, d)
+-- Allure « lourd » (golems, colosses) : lent puis lourd. Le coup tombe toujours à 0,65 d (calage de Poses.decoupeM1) mais
+-- la préparation monte jusqu'à 0,5 d et tient, la frappe n'accélère qu'à la fin (s²), l'impact reste tenu jusqu'à 0,8 d et
+-- le retour est lent : le poids se lit dans l'arrêt net de l'impact et la lenteur du relevé.
+local LOURD_PREPARATION = 0.5 -- fin de la montée, en part de la durée
+local LOURD_FRAPPE = 0.15 -- durée de la frappe
+local LOURD_TENUE = 0.8 -- début du retour (impact tenu avant)
+local LOURD_ENFONCEMENT = 0.03 -- Racine descend à l'impact, en part de la hauteur
+local LOURD_PENCHE = 0.3 -- le buste plonge vers l'avant au coup (rad)
+local LOURD_RECUL = 0.22 -- annonce : le buste se renverse en arrière (rad)
+local LOURD_RECUL_PAS = 0.05 -- annonce : le colosse recule d'un pas, en part de la hauteur
+local LOURD_FENTE = 0.09 -- le coup porte tout le corps vers l'avant, en part de la hauteur
+local LOURD_REACTION = 0.55 -- un colosse encaisse : le coup reçu le déplace moins
+
+local function phasesLourd(t: number, d: number): (number, number)
+	local w = lisse(t / (LOURD_PREPARATION * d))
+	local u = math.clamp((t - LOURD_PREPARATION * d) / (LOURD_FRAPPE * d), 0, 1)
+	local r = lisse((t - LOURD_TENUE * d) / ((1 - LOURD_TENUE) * d))
+	return w * (1 - u * u), u * u * (1 - r)
+end
+
+local function m1(pose: Pose, t: number, a: number, d: number, style: string?, lourd: boolean?)
+	local elan, frappe
+	if lourd then
+		elan, frappe = phasesLourd(t, d)
+		-- Corps entier : recul et buste renversé à l'annonce, puis fente vers l'avant (-Z) et buste plongé au coup.
+		ajoute(pose, "Racine", {
+			y = -LOURD_ENFONCEMENT * frappe,
+			z = LOURD_RECUL_PAS * a * elan - LOURD_FENTE * a * frappe,
+		})
+		ajoute(pose, "Poitrine", { rx = a * (LOURD_RECUL * elan - LOURD_PENCHE * frappe) })
+	else
+		elan, frappe = phases(t, d)
+	end
 	style = style or "coup_poing"
 	if style == "morsure" or style == "bec" or style == "corne" or style == "crachat" then
 		local bas = if style == "corne" then 0.9 else 0.5
 		ajoute(pose, "Cou", { rx = a * (0.3 * elan - bas * frappe) })
 		ajoute(pose, "Tete", { rx = a * (0.25 * elan - 0.35 * frappe) })
-		ajoute(pose, "Machoire", { rx = -a * (0.2 * elan + (if style == "bec" then 0.2 else 0.8) * frappe) })
+		ajoute(
+			pose,
+			"Machoire",
+			{ rx = -a * (0.2 * elan + (if style == "bec" then 0.2 else 0.8) * frappe) }
+		)
 		for _, cote in COTES do
 			bras(pose, cote, { rx = a * (-0.3 * elan + 0.3 * frappe) }, { rx = 0.4 }, nil)
 		end
 	elseif style == "ecrasement" then
 		for _, cote in COTES do
-			bras(pose, cote, { rx = a * (2.6 * elan - 2.4 * frappe + 0.2 * frappe), rz = 0.25 * SIGNE[cote] * elan }, { rx = a * (0.3 * elan) }, nil)
+			bras(pose, cote, {
+				rx = a * (2.6 * elan - 2.4 * frappe + 0.2 * frappe),
+				rz = 0.25 * SIGNE[cote] * elan,
+			}, { rx = a * (0.3 * elan) }, nil)
 		end
 		ajoute(pose, "Poitrine", { rx = a * (0.2 * elan - 0.4 * frappe) })
 	elseif style == "griffes" then
 		local premier = math.sin(PI * math.clamp((t - 0.2 * d) / (0.25 * d), 0, 1))
-		bras(pose, "G", { rx = a * (1.1 * premier), rz = a * -0.7 * premier }, { rx = 0.5 * premier }, nil)
-		bras(pose, "D", { rx = a * (-0.7 * elan + 1.4 * frappe), rz = a * (0.5 * elan - 0.7 * frappe) }, { rx = 0.4 * frappe }, nil)
+		bras(
+			pose,
+			"G",
+			{ rx = a * (1.1 * premier), rz = a * -0.7 * premier },
+			{ rx = 0.5 * premier },
+			nil
+		)
+		bras(
+			pose,
+			"D",
+			{ rx = a * (-0.7 * elan + 1.4 * frappe), rz = a * (0.5 * elan - 0.7 * frappe) },
+			{ rx = 0.4 * frappe },
+			nil
+		)
 		ajoute(pose, "Poitrine", { ry = a * (0.3 * premier - 0.35 * frappe) })
 	elseif style == "lame" then
-		bras(pose, "D", { rx = a * (2.4 * elan - 1.9 * frappe + 0.2 * frappe), rz = a * (0.3 * elan - 0.5 * frappe) }, { rx = a * 0.4 * (elan + frappe) }, nil)
+		bras(pose, "D", {
+			rx = a * (2.4 * elan - 1.9 * frappe + 0.2 * frappe),
+			rz = a * (0.3 * elan - 0.5 * frappe),
+		}, { rx = a * 0.4 * (elan + frappe) }, nil)
 		bras(pose, "G", { rx = a * 0.4 * elan }, { rx = 0.6 * elan }, nil)
 		ajoute(pose, "Poitrine", { ry = a * (-0.4 * elan + 0.5 * frappe) })
 	elseif style == "pince" or style == "tentacule" then
 		for _, cote in COTES do
-			bras(pose, cote, { rx = a * (0.6 * elan + 0.9 * frappe), rz = -0.3 * SIGNE[cote] * frappe }, { rx = a * 0.3 * (1 - frappe) }, nil)
+			bras(
+				pose,
+				cote,
+				{ rx = a * (0.6 * elan + 0.9 * frappe), rz = -0.3 * SIGNE[cote] * frappe },
+				{ rx = a * 0.3 * (1 - frappe) },
+				nil
+			)
 		end
 	elseif style == "coup_queue" or style == "piqure" then
 		ajoute(pose, "Bassin", { ry = a * (-0.5 * elan + 0.7 * frappe) })
 		ajoute(pose, "Poitrine", { ry = a * (0.3 * elan - 0.4 * frappe) })
 		bras(pose, "D", { rx = a * (-0.8 * elan + 0.9 * frappe) }, { rx = 0.4 }, nil)
 	else -- coup_poing, et tout style inconnu
-		bras(pose, "D", { rx = a * (-1.0 * elan + 1.55 * frappe) }, { rx = a * (1.2 * elan - 1.1 * frappe) }, nil)
+		bras(
+			pose,
+			"D",
+			{ rx = a * (-1.0 * elan + 1.55 * frappe) },
+			{ rx = a * (1.2 * elan - 1.1 * frappe) },
+			nil
+		)
 		bras(pose, "G", { rx = a * (0.5 * elan - 0.2 * frappe) }, { rx = 0.8 * elan }, nil)
 		ajoute(pose, "Poitrine", { ry = a * (0.35 * elan - 0.45 * frappe) })
 		ajoute(pose, "Bassin", { ry = a * (-0.15 * elan + 0.2 * frappe) })
@@ -256,16 +354,31 @@ local function coneFrappe(pose: Pose, t: number, a: number, d: number, variante:
 		end
 	elseif variante == "attrape" or variante == "rayon" then
 		for _, cote in COTES do
-			bras(pose, cote, { rx = a * 1.4 * s * (1 - 0.7 * retour), rz = -0.15 * SIGNE[cote] * s }, { rx = 0.1 }, nil)
+			bras(
+				pose,
+				cote,
+				{ rx = a * 1.4 * s * (1 - 0.7 * retour), rz = -0.15 * SIGNE[cote] * s },
+				{ rx = 0.1 },
+				nil
+			)
 		end
 		ajoute(pose, "Poitrine", { rx = -0.2 * s })
 	elseif variante == "onde" then
 		for _, cote in COTES do
-			bras(pose, cote, { rx = a * 2.5 * s * (1 - retour), rz = 0.4 * SIGNE[cote] * s }, { rx = 0.2 }, nil)
+			bras(
+				pose,
+				cote,
+				{ rx = a * 2.5 * s * (1 - retour), rz = 0.4 * SIGNE[cote] * s },
+				{ rx = 0.2 },
+				nil
+			)
 		end
 	else -- balayage des deux bras, de l'extérieur vers l'avant
 		for _, cote in COTES do
-			bras(pose, cote, { rz = 1.2 * a * SIGNE[cote] * (1 - s), rx = a * (-0.3 + 1.7 * s) * (1 - 0.6 * retour) }, { rx = 0.2 }, nil)
+			bras(pose, cote, {
+				rz = 1.2 * a * SIGNE[cote] * (1 - s),
+				rx = a * (-0.3 + 1.7 * s) * (1 - 0.6 * retour),
+			}, { rx = 0.2 }, nil)
 		end
 		ajoute(pose, "Poitrine", { ry = a * (-0.3 * (1 - s) + 0.3 * s) })
 	end
@@ -282,13 +395,13 @@ function Bipede.sample(anim: AnimName, t: number, params: PoseParams): (Pose, Ec
 	elseif anim == "repos" then
 		repos(pose, t, a)
 	elseif anim == "reaction" then
-		reaction(pose, t, a)
+		reaction(pose, t, if params.allure == "lourd" then a * LOURD_REACTION else a)
 	elseif anim == "etourdi" then
 		etourdi(pose, t, a)
 	elseif anim == "mort" then
 		mort(pose, t, a)
 	elseif anim == "m1" then
-		m1(pose, t, a, d, params.style)
+		m1(pose, t, a, d, params.style, params.allure == "lourd")
 	elseif anim == "charge_prepare" then
 		chargePrepare(pose, t, a, d)
 	elseif anim == "charge" then

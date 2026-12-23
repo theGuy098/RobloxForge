@@ -10,7 +10,7 @@ local RateLimiter = require(Shared.logic.RateLimiter)
 local RemoteDefinitions = require(Shared.data.RemoteDefinitions)
 local PlayerDefaults = require(Shared.data.PlayerDefaults)
 local ConsumableData = require(Shared.data.ConsumableData)
-local ContinentData = require(Shared.data.ContinentData)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local NpcData = require(Shared.data.NpcData)
 local SideQuestData = require(Shared.data.SideQuestData)
 local SkillData = require(Shared.data.SkillData)
@@ -142,8 +142,16 @@ function RemoteService.start(options: { enableDebug: boolean })
 	for _, quest in SideQuestData.quests do
 		table.insert(npcIds.quests, quest.id)
 	end
-	for _, place in ContinentData.cities do
-		table.insert(npcIds.places, place.id)
+	-- Lieux des deux mondes possibles : le service qui reçoit l'appel vérifie que le lieu existe
+	-- dans celui qui est chargé.
+	local knownPlaces: { [string]: boolean } = {}
+	for _, continent in { true, false } do
+		for _, place in WorldPlaces.cities(continent) do
+			if not knownPlaces[place.id] then
+				knownPlaces[place.id] = true
+				table.insert(npcIds.places, place.id)
+			end
+		end
 	end
 	local skillIds: { string } = {}
 	for _, list in SkillData.classes do

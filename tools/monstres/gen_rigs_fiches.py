@@ -3,6 +3,9 @@
 import json, pathlib
 R = pathlib.Path(__file__).resolve().parents[2]
 cfg = json.loads((R / "tools/monstres/rig_config.json").read_text())
+# Pivots recalés sur le bord du maillage, côté parent (anciennes valeurs gardées dans « avant » pour revenir en arrière).
+_corr = R / "tools/monstres/pivots_correctifs.json"
+CORR = json.loads(_corr.read_text(encoding="utf-8"))["pivots"] if _corr.exists() else {}
 L = ["--!strict",
      "-- Généré par tools/monstres/gen_rigs_fiches.py : ne pas modifier à la main.",
      "-- Rigs des 38 monstres modélisés d'après les fiches : morphotype (squelettes.lua), pivots des articulations",
@@ -16,17 +19,18 @@ L = ["--!strict",
      "\tpivots: { [string]: Point },", "\tparties: { [string]: { [string]: Point } },", "}", "",
      "local RigsFiches: { [string]: RigFiche } = {"]
 def pt(p): return "{ " + ", ".join(f"{x:g}" for x in p) + " }"
-for f in sorted((R / "art/export/rigs_fiches").glob("*.json"), key=lambda p: json.loads(p.read_text())["numero"]):
-    d = json.loads(f.read_text()); c = cfg[f"{d['numero']:02d}"]
+FICHES = [f for f in (R / "art/export/rigs_fiches").glob("*.json") if "numero" in json.loads(f.read_text(encoding="utf-8"))]  # hors assets_ids.json, couleurs.json
+for f in sorted(FICHES, key=lambda p: json.loads(p.read_text(encoding="utf-8"))["numero"]):
+    d = json.loads(f.read_text(encoding="utf-8")); c = cfg[f"{d['numero']:02d}"]
     L.append(f"\t{d['id']} = {{")
     L.append(f"\t\tmorphotype = \"{d['morphotype']}\", hauteur = {d['hauteur']:g}, style = \"{c['style']}\", allure = \"{c['allure']}\",")
     L.append("\t\tpivots = {")
-    for b, p in d["pivots"].items(): L.append(f"\t\t\t{b} = {pt(p)},")
+    for b, p in d["pivots"].items(): L.append(f"\t\t\t{b} = {pt(CORR.get(d['id'], {}).get(b, {}).get('apres', p))},")
     L.append("\t\t},"); L.append("\t\tparties = {")
     for b, roles in d["parties"].items():
         L.append(f"\t\t\t{b} = {{ " + ", ".join(f"{r} = {pt(p)}" for r, p in roles.items()) + " },")
     L.append("\t\t},"); L.append("\t},")
 L += ["}", "", "return RigsFiches", ""]
 out = R / "src/shared/data/monstres/rigs_fiches.lua"
-out.write_text("\n".join(L))
+out.write_text("\n".join(L), encoding="utf-8")
 print(out, len(L), "lignes")

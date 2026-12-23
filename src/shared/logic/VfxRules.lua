@@ -2,6 +2,10 @@
 -- Règles pures des effets visuels : quelle clé jouer, quelle arme montrer, et quel budget accorder
 -- selon l'appareil et la distance. Aucun appel Roblox.
 
+local Themes = require("../data/combat/Themes")
+
+export type RGB = { number }
+
 export type Quality = {
 	maxActive: number,
 	particleScale: number,
@@ -76,6 +80,128 @@ function VfxRules.canPlay(quality: Quality, distance: number, active: number, ow
 	end
 	local limit = if own then quality.maxActive + 6 else quality.maxActive
 	return active < limit
+end
+
+---------------------------------------------------------------------------------------------------
+-- Plafond de particules vivantes à l'écran, par préréglage de qualité (QualityPresets).
+-- Règle du projet : 150 au plus en qualité basse, 400 en haute. « tres_bas » descend à 100.
+
+local PARTICLE_CAP: { [string]: number } = { tres_bas = 100, bas = 150, moyen = 280, haut = 400 }
+local DEFAULT_PARTICLE_CAP = 150
+-- Les effets des autres joueurs s'arrêtent à cette part du plafond : le reste est réservé aux coups
+-- du joueur local, qui doivent toujours se voir.
+local OTHERS_SHARE = 0.8
+
+function VfxRules.particleCap(presetId: string?): number
+	return PARTICLE_CAP[presetId or ""] or DEFAULT_PARTICLE_CAP
+end
+
+-- Combien de particules sur `requested` peuvent naître alors que `live` sont déjà vivantes.
+function VfxRules.admitParticles(live: number, requested: number, cap: number, own: boolean): number
+	local limit = if own then cap else math.floor(cap * OTHERS_SHARE)
+	return math.clamp(limit - live, 0, math.max(0, requested))
+end
+
+---------------------------------------------------------------------------------------------------
+-- Signature de couleur par catégorie d'arme
+
+local function mixRgb(a: RGB, b: RGB, t: number): RGB
+	return {
+		math.floor(a[1] + (b[1] - a[1]) * t + 0.5),
+		math.floor(a[2] + (b[2] - a[2]) * t + 0.5),
+		math.floor(a[3] + (b[3] - a[3]) * t + 0.5),
+	}
+end
+
+local WHITE_RGB: RGB = { 255, 255, 255 }
+local BLACK_RGB: RGB = { 0, 0, 0 }
+-- Une arme au thème de son nom (« Lame de Braise ») garde cette part de sa teinte propre.
+local NAMED_THEME_SHARE = 0.4
+-- Le halo est la couleur principale éclaircie vers le blanc.
+local GLOW_LIGHTEN = 0.6
+
+-- Palette (primary, secondary, glow) d'une arme une fois la signature de sa catégorie appliquée :
+-- primary = couleur du coup normal, secondary = couleur de la compétence (skin « Animation »).
+-- `theme` : thème de l'arme ; s'il est celui par défaut de la catégorie (ou si l'arme est élémentaire),
+-- la signature s'applique telle quelle. Sans signature connue, la palette reste inchangée.
+function VfxRules.signedPalette(
+	category: string?,
+	theme: string?,
+	primary: RGB,
+	secondary: RGB,
+	glow: RGB
+): (RGB, RGB, RGB)
+	local signature = Themes.signatures[category or ""]
+	if signature == nil then
+		return primary, secondary, glow
+	end
+	local plain = theme == nil or theme == Themes.byCategory[category or ""]
+	local main = if plain
+		then signature.color
+		else mixRgb(signature.color, primary, NAMED_THEME_SHARE)
+	local accent = if plain
+		then signature.accent
+		else mixRgb(signature.accent, secondary, NAMED_THEME_SHARE)
+	return main, accent, mixRgb(main, WHITE_RGB, GLOW_LIGHTEN)
+end
+
+---------------------------------------------------------------------------------------------------
+-- Lisibilité des télégraphes au sol (herbe, sable, neige)
+
+local function channel(value: number): number
+	local unit = value / 255
+	return if unit <= 0.03928 then unit / 12.92 else ((unit + 0.055) / 1.055) ^ 2.4
+end
+
+-- Luminance relative WCAG d'une couleur RGB 0-255.
+function VfxRules.luminance(color: RGB): number
+	return 0.2126 * channel(color[1]) + 0.7152 * channel(color[2]) + 0.0722 * channel(color[3])
+end
+
+-- Rapport de contraste WCAG entre deux couleurs (1 à 21).
+function VfxRules.contrast(a: RGB, b: RGB): number
+	local la, lb = VfxRules.luminance(a), VfxRules.luminance(b)
+	return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05)
+end
+
+-- Contraste minimal visé entre le trait d'une zone dangereuse et le sol (WCAG 2.2, éléments graphiques).
+VfxRules.TELEGRAPH_MIN_CONTRAST = 3
+local TELEGRAPH_RIM: RGB = { 8, 4, 4 }
+-- Trait clair : la couleur de danger poussée vers le blanc, pour tenir sur les sols sombres.
+local EDGE_LIGHTEN = 0.6
+local EDGE_DARKEN = 0.2
+-- Un sol clair (sable, neige) reçoit un remplissage assombri et plus opaque, un sol sombre l'inverse.
+local BRIGHT_GROUND = 0.35
+local GROUND_FALLBACK: RGB = { 92, 116, 62 } -- herbe de la direction artistique
+
+export type TelegraphTone = {
+	rim: RGB, -- contour sombre, posé sous le trait
+	edge: RGB, -- trait de la zone (clair sur sol sombre, saturé sur sol clair)
+	fill: RGB, -- remplissage
+	fillTransparency: number,
+	backTransparency: number,
+	contrast: number, -- meilleur contraste (trait clair ou contour) avec le sol
+}
+
+function VfxRules.telegraphTone(danger: RGB, ground: RGB?): TelegraphTone
+	local floor = ground or GROUND_FALLBACK
+	local bright = VfxRules.luminance(floor) > BRIGHT_GROUND
+	-- Sol clair : le trait garde la couleur de danger, un peu assombrie (le rouge tient seul sur la neige).
+	-- Sol moyen ou sombre : trait poussé vers le blanc. Le contour sombre couvre les cas intermédiaires.
+	local edge = if bright
+		then mixRgb(danger, BLACK_RGB, EDGE_DARKEN)
+		else mixRgb(danger, WHITE_RGB, EDGE_LIGHTEN)
+	return {
+		rim = TELEGRAPH_RIM,
+		edge = edge,
+		fill = if bright then mixRgb(danger, BLACK_RGB, 0.25) else danger,
+		fillTransparency = if bright then 0.5 else 0.62,
+		backTransparency = if bright then 0.8 else 0.88,
+		contrast = math.max(
+			VfxRules.contrast(edge, floor),
+			VfxRules.contrast(TELEGRAPH_RIM, floor)
+		),
+	}
 end
 
 function VfxRules.weaponStrike(category: string, critical: boolean): string

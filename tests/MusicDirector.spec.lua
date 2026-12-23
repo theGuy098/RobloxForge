@@ -370,4 +370,42 @@ return function()
 			expect(states[5]).to.equal("nuit")
 		end)
 	end)
+
+	describe("regionPoint (monde local de la place)", function()
+		local Spawning = Loader.load("logic", "Spawning")
+		local Bestiary = Loader.load("data", "Bestiary")
+		local LocalWorldData = Loader.load("data", "LocalWorldData")
+		local spawning = Spawning.new(Bestiary, ContinentData)
+
+		it("laisse les coordonnées du continent telles quelles", function()
+			local x, z = MusicDirector.regionPoint(true, 12, -34, ContinentData.start)
+			expect(x).to.equal(12)
+			expect(z).to.equal(-34)
+		end)
+
+		it("ramène le monde local dans le coin de départ du continent", function()
+			local x, z = MusicDirector.regionPoint(false, 0, 250, ContinentData.start)
+			expect(x).to.equal(ContinentData.start.x)
+			expect(z).to.equal(ContinentData.start.z + 250)
+		end)
+
+		it("trouve la région de départ pour chacune des trois villes locales", function()
+			for _, city in LocalWorldData.cities do
+				local x, z = MusicDirector.regionPoint(false, city.x, city.z, ContinentData.start)
+				local zone = spawning.zoneAt(x, z)
+				expect(zone ~= nil).to.equal(true)
+				expect(zone.region).to.equal("rives")
+			end
+		end)
+
+		it(
+			"sans le décalage, les villes locales tombent dans la couronne antique (le défaut corrigé)",
+			function()
+				for _, city in LocalWorldData.cities do
+					local zone = spawning.zoneAt(city.x, city.z)
+					expect(zone.region).to.equal("antique_couronne")
+				end
+			end
+		)
+	end)
 end

@@ -85,4 +85,68 @@ return function()
 			expect(VfxZone.fromShape({ kind = "single", range = 14 }).anchor).to.equal("target")
 		end)
 	end)
+
+	describe("nombre de pièces d'un télégraphe", function()
+		local LOW, NORMAL = 0.5, 1
+		local LOW_CAP, NORMAL_CAP = 40, 90
+		local samples = {
+			VfxZone.circle(8),
+			VfxZone.circle(20),
+			VfxZone.fromShape({ kind = "cone", range = 16, angle = 90 }),
+			VfxZone.fromShape({ kind = "cone", range = 14, angle = 120 }),
+			VfxZone.fromShape({ kind = "line", range = 24, width = 6 }),
+			VfxZone.fromShape({ kind = "line", range = 22, width = 5 }),
+		}
+
+		it("reste sous 40 pièces en qualité basse et 90 en qualité normale", function()
+			for _, area in samples do
+				expect(VfxZone.plan(area, LOW).total <= LOW_CAP).to.equal(true)
+				expect(VfxZone.plan(area, NORMAL).total <= NORMAL_CAP).to.equal(true)
+				expect(VfxZone.plan(area, nil).total <= NORMAL_CAP).to.equal(true)
+			end
+		end)
+
+		it("borne aussi toutes les zones réelles de SkillData", function()
+			local worst = 0
+			for _, list in SkillData.classes do
+				for _, def in list do
+					if def.shape.kind ~= "single" and def.shape.kind ~= "self" then
+						local area = VfxZone.fromShape(def.shape)
+						local plan = VfxZone.plan(area, LOW)
+						worst = math.max(worst, plan.total)
+						expect(plan.total <= LOW_CAP).to.equal(true)
+						expect(VfxZone.plan(area, NORMAL).total <= NORMAL_CAP).to.equal(true)
+					end
+				end
+			end
+			expect(worst > 0).to.equal(true)
+		end)
+
+		it("a autant de contours sombres que de traits clairs, ou aucun", function()
+			for _, area in samples do
+				for _, density in { LOW, NORMAL } do
+					local plan = VfxZone.plan(area, density)
+					expect(plan.rimParts == 0 or plan.rimParts == plan.edgeParts).to.equal(true)
+					expect(plan.rim).to.equal(plan.rimParts > 0)
+					expect(plan.total).to.equal(plan.edgeParts + plan.rimParts + plan.surfaceParts)
+				end
+			end
+		end)
+
+		it("ne demande jamais plus de pièces en qualité basse qu'en qualité normale", function()
+			for _, area in samples do
+				expect(VfxZone.plan(area, LOW).total <= VfxZone.plan(area, NORMAL).total).to.equal(
+					true
+				)
+			end
+		end)
+
+		it(
+			"garde le contour fermé : au moins 12 points pour un cercle, 4 pour une ligne",
+			function()
+				expect(VfxZone.plan(VfxZone.circle(20), LOW).edgeParts >= 12).to.equal(true)
+				expect(VfxZone.plan(samples[5], LOW).edgeParts >= 4).to.equal(true)
+			end
+		)
+	end)
 end

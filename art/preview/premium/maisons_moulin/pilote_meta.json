@@ -1,0 +1,228 @@
+[
+ {
+  "id": "campagne_001",
+  "famille": "campagne",
+  "style": "chalet",
+  "emprise": [
+   16,
+   12
+  ],
+  "hauteur": 28.0,
+  "etages": 2,
+  "triangles": 616,
+  "triangles_loin": 40,
+  "pieces": {
+   "Mur": 550,
+   "Vitres": 26,
+   "Toit": 40
+  },
+  "porte": [
+   4.0,
+   -6.0
+  ],
+  "toit": "bardeau",
+  "plan": [
+   [
+    "('chalet', 16, 12, 2, 'x', 'Stone', 'Wall')"
+   ]
+  ],
+  "climats": [
+   "montagne",
+   "foret",
+   "taiga"
+  ],
+  "graine": 1001
+ },
+ {
+  "id": "campagne_002",
+  "famille": "campagne",
+  "style": "chalet",
+  "emprise": [
+   12,
+   12
+  ],
+  "hauteur": 28.0,
+  "etages": 2,
+  "triangles": 508,
+  "triangles_loin": 40,
+  "pieces": {
+   "Mur": 444,
+   "Vitres": 26,
+   "Toit": 38
+  },
+  "porte": [
+   0.0,
+   -6.0
+  ],
+  "toit": "ardoise",
+  "plan": [
+   [
+    "('chalet', 12, 12, 2, 'z', 'Stone', 'Wall')"
+   ]
+  ],
+  "climats": [
+   "montagne",
+   "foret",
+   "taiga"
+  ],
+  "graine": 1002
+ },
+ {
+  "id": "campagne_003",
+  "famille": "campagne",
+  "style": "ermitage",
+  "emprise": [
+   8,
+   8
+  ],
+  "hauteur": 15.3,
+  "etages": 1,
+  "triangles": 252,
+  "triangles_loin": 40,
+  "pieces": {
+   "Mur": 214,
+   "Vitres": 2,
+   "Toit": 36
+  },
+  "porte": [
+   0.0,
+   -4.0
+  ],
+  "toit": "chaume",
+  "plan": [
+   [
+    "('ermitage', 'abri', 8, 8, 'x')"
+   ]
+  ],
+  "climats": [
+   "foret",
+   "montagne",
+   "collines",
+   "marais"
+  ],
+  "graine": 2001
+ },
+ {
+  "id": "campagne_004",
+  "famille": "campagne",
+  "style": "ferme",
+  "emprise": [
+   16,
+   12
+  ],
+  "hauteur": 17.6,
+  "etages": 1,
+  "triangles": 410,
+  "triangles_loin": 40,
+  "pieces": {
+   "Mur": 316,
+   "Vitres": 24,
+   "Toit": 70
+  },
+  "porte": [
+   4.0,
+   -6.0
+  ],
+  "toit": "ardoise",
+  "plan": [
+   [
+    "ferme",
+    "16",
+    "12",
+    "1",
+    "Brick",
+    "Wood",
+    "rect",
+    "silo"
+   ]
+  ],
+  "climats": [
+   "plaine",
+   "bocage",
+   "collines"
+  ],
+  "graine": 3001
+ },
+ {
+  "id": "campagne_005",
+  "famille": "campagne",
+  "style": "maison",
+  "emprise": [
+   16,
+   20
+  ],
+  "hauteur": 29.2,
+  "etages": 2,
+  "triangles": 786,
+  "triangles_loin": 72,
+  "pieces": {
+   "Mur": 670,
+   "Vitres": 34,
+   "Toit": 82
+  },
+  "porte": [
+   4.0,
+   -10.0
+  ],
+  "toit": "bardeau",
+  "plan": [
+   [
+    "maison",
+    "16",
+    "12",
+    "2",
+    "Brick",
+    "Brick",
+    "hip",
+    "T"
+   ]
+  ],
+  "climats": [
+   "plaine",
+   "bocage",
+   "riviere"
+  ],
+  "graine": 4001
+ },
+ {
+  "id": "campagne_006",
+  "famille": "campagne",
+  "style": "manoir",
+  "emprise": [
+   24,
+   28
+  ],
+  "hauteur": 32.2,
+  "etages": 2,
+  "triangles": 1518,
+  "triangles_loin": 82,
+  "pieces": {
+   "Mur": 1330,
+   "Vitres": 96,
+   "Toit": 92
+  },
+  "porte": [
+   0.0,
+   -14.0
+  ],
+  "toit": "cuivre",
+  "plan": [
+   [
+    "manoir",
+    "24",
+    "16",
+    "2",
+    "Brick",
+    "Brick",
+    "hip",
+    "U"
+   ]
+  ],
+  "climats": [
+   "plaine",
+   "collines",
+   "bocage"
+  ],
+  "graine": 5001
+ }
+]

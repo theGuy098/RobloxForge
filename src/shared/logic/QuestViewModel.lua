@@ -260,6 +260,112 @@ function QuestViewModel.journal(
 	return { sections = sections, total = total, empty = total == 0, invalid = false }
 end
 
+-- Menu des quêtes : deux listes bien séparées, l'intrigue et les quêtes secondaires (les périodiques sont rangées
+-- avec elles). Dans chaque liste : la quête suivie, puis à rendre, en cours, proposées, les deux prochaines
+-- verrouillées, et enfin les terminées.
+export type MenuRow = {
+	id: string,
+	title: string,
+	status: string,
+	statusLabel: string,
+	objective: string,
+	percent: number?,
+	tracked: boolean,
+	trackable: boolean,
+	xp: number,
+	ecus: number,
+}
+export type MenuList = { rows: { MenuRow }, open: number }
+export type MenuView = { main: MenuList, side: MenuList, trackedSource: string }
+
+local MAX_LOCKED = 2
+
+local function menuRank(entry: any, trackedId: string?): number
+	if entry.id == trackedId then
+		return 0
+	elseif entry.ready == true then
+		return 1
+	elseif entry.status == "active" then
+		return 2
+	elseif entry.status == "available" then
+		return 3
+	elseif entry.status == "locked" then
+		return 4
+	end
+	return 5
+end
+
+function QuestViewModel.menu(entries: any, trackedId: string?, translate: Translator?): MenuView
+	local tr = resolve(translate)
+	local view: MenuView = {
+		main = { rows = {}, open = 0 },
+		side = { rows = {}, open = 0 },
+		trackedSource = "main",
+	}
+	local list: { any } = {}
+	for _, entry in (if type(entries) == "table" then entries else {}) :: { any } do
+		if
+			type(entry) == "table"
+			and type(entry.id) == "string"
+			and type(entry.level) == "number"
+		then
+			table.insert(list, entry)
+		end
+	end
+	table.sort(list, function(a, b)
+		local ra, rb = menuRank(a, trackedId), menuRank(b, trackedId)
+		if ra ~= rb then
+			return ra < rb
+		end
+		if a.level ~= b.level then
+			return a.level < b.level
+		end
+		return a.id < b.id
+	end)
+	local locked = { main = 0, side = 0 }
+	for _, entry in list do
+		local source = if entry.source == "main" then "main" else "side"
+		if entry.status == "locked" then
+			locked[source] += 1
+			if locked[source] > MAX_LOCKED then
+				continue
+			end
+		end
+		local open = entry.status == "active" or entry.status == "available"
+		local tracked = entry.id == trackedId
+		local statusKey = STATUS_KEYS[entry.status]
+		local statusLabel = if entry.status == "locked"
+			then tr("ui_quetes_vm_status_locked_level", math.floor(entry.level))
+			elseif entry.ready == true then tr("quests_ready")
+			elseif statusKey ~= nil then tr(statusKey)
+			else tostring(entry.status)
+		local target: MenuList = (view :: any)[source]
+		table.insert(target.rows, {
+			id = entry.id,
+			title = if type(entry.titleKey) == "string"
+				then tr(entry.titleKey)
+				else tostring(entry.title),
+			status = entry.status,
+			statusLabel = statusLabel,
+			objective = if open
+				then QuestJournal.objectiveLine(entry.label, entry.count, entry.required)
+				else "",
+			percent = if open then entryPercent(entry) else nil,
+			tracked = tracked,
+			trackable = open,
+			xp = if isNonNegative(entry.xp) then entry.xp else 0,
+			ecus = if isNonNegative(entry.ecus) then entry.ecus else 0,
+		})
+		if open then
+			target.open += 1
+		end
+		if tracked then
+			view.trackedSource = source
+		end
+	end
+	return view
+end
+
 -- Liste d'enregistrements à partir de l'état reçu. Le serveur peut fournir `journal` (liste complète) ;
 -- à défaut, seule la quête principale en cours est connue et forme un enregistrement « active ».
 function QuestViewModel.entriesFromState(state: any): { Entry }

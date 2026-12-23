@@ -1,0 +1,219 @@
+{
+ "dalles_empilees": {
+  "triangles": {
+   "RockB": 24,
+   "Moss": 21,
+   "Rock": 18
+  },
+  "total": 63,
+  "taille": [
+   42.67,
+   8.5,
+   24.23
+  ],
+  "couleurs": {
+   "Rock": [
+    190,
+    180,
+    154
+   ],
+   "RockB": [
+    146,
+    136,
+    116
+   ],
+   "Moss": [
+    84,
+    124,
+    52
+   ]
+  },
+  "famille": "rock"
+ },
+ "eboulis_gres": {
+  "triangles": {
+   "Sand": 72,
+   "Rock": 36,
+   "RockB": 132
+  },
+  "total": 240,
+  "taille": [
+   30.83,
+   9.3,
+   29.27
+  ],
+  "couleurs": {
+   "Rock": [
+    210,
+    152,
+    92
+   ],
+   "RockB": [
+    164,
+    108,
+    64
+   ],
+   "Sand": [
+    218,
+    194,
+    142
+   ]
+  },
+  "famille": "rock"
+ },
+ "eboulis_mousse": {
+  "triangles": {
+   "RockB": 140,
+   "Moss": 72,
+   "Rock": 28
+  },
+  "total": 240,
+  "taille": [
+   48.23,
+   14.8,
+   52.97
+  ],
+  "couleurs": {
+   "Rock": [
+    190,
+    180,
+    154
+   ],
+   "RockB": [
+    146,
+    136,
+    116
+   ],
+   "Moss": [
+    84,
+    124,
+    52
+   ]
+  },
+  "famille": "rock"
+ },
+ "eboulis_neige": {
+  "triangles": {
+   "Rock": 30,
+   "Snow": 73,
+   "RockB": 137
+  },
+  "total": 240,
+  "taille": [
+   46.08,
+   13.0,
+   34.62
+  ],
+  "couleurs": {
+   "Rock": [
+    118,
+    124,
+    134
+   ],
+   "RockB": [
+    78,
+    84,
+    96
+   ],
+   "Snow": [
+    240,
+    245,
+    252
+   ]
+  },
+  "famille": "rock"
+ },
+ "rocher_gros_a": {
+  "triangles": {
+   "Rock": 30,
+   "Moss": 51,
+   "RockB": 103
+  },
+  "total": 184,
+  "taille": [
+   24.24,
+   10.4,
+   29.16
+  ],
+  "couleurs": {
+   "Rock": [
+    128,
+    124,
+    118
+   ],
+   "RockB": [
+    90,
+    87,
+    85
+   ],
+   "Moss": [
+    84,
+    124,
+    52
+   ]
+  },
+  "famille": "rock"
+ },
+ "rocher_gros_b": {
+  "triangles": {
+   "RockB": 103,
+   "Snow": 51,
+   "Rock": 30
+  },
+  "total": 184,
+  "taille": [
+   31.1,
+   13.3,
+   32.1
+  ],
+  "couleurs": {
+   "Rock": [
+    100,
+    104,
+    114
+   ],
+   "RockB": [
+    68,
+    72,
+    82
+   ],
+   "Snow": [
+    240,
+    245,
+    252
+   ]
+  },
+  "famille": "rock"
+ },
+ "rocher_gros_c": {
+  "triangles": {
+   "Rock": 32,
+   "Sand": 51,
+   "RockB": 101
+  },
+  "total": 184,
+  "taille": [
+   29.29,
+   11.9,
+   30.01
+  ],
+  "couleurs": {
+   "Rock": [
+    210,
+    152,
+    92
+   ],
+   "RockB": [
+    164,
+    108,
+    64
+   ],
+   "Sand": [
+    218,
+    194,
+    142
+   ]
+  },
+  "famille": "rock"
+ }
+}

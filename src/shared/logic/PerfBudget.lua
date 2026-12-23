@@ -76,4 +76,25 @@ function PerfBudget.report(counts: { Count }): { string }
 	return lines
 end
 
+-- Plafonds par modèle de créature (docs/performance_mobile.md, « Budget des créatures sur téléphone »).
+-- Les manifestes d'art/export (faune, monstres_v2) sont vérifiés contre ces valeurs par tests/BudgetCreatures.spec.lua.
+export type CreatureLimit = {
+	maxTriangles: number, -- triangles par modèle
+	maxPieces: number, -- pièces (MeshParts) par modèle
+	maxVisibleLow: number, -- modèles affichés en même temps sur téléphone d'entrée de gamme
+	maxVisibleHigh: number, -- idem sur PC
+}
+
+PerfBudget.creatureLimits = {
+	-- Moyenne mesurée par « population » : 6 594 triangles et 39 MeshParts. Le plafond laisse 25 % de marge ; au-delà de
+	-- maxVisibleLow, un PNJ n'est pas assemblé (il reste en retrait sous sa forme simple, NpcOutfit).
+	npc = { maxTriangles = 8300, maxPieces = 48, maxVisibleLow = 8, maxVisibleHigh = 20 },
+	-- Mesure faune : 579 à 1 556 triangles, 17 à 37 pièces.
+	animal = { maxTriangles = 1800, maxPieces = 40, maxVisibleLow = 12, maxVisibleHigh = 30 },
+	-- Mesure monstres_v2 (hors boss) : 2 908 à 3 464 triangles, 24 à 38 pièces.
+	monster = { maxTriangles = 6000, maxPieces = 64, maxVisibleLow = 6, maxVisibleHigh = 16 },
+	-- Boss : mesure 3 979 à 4 582 triangles ; règle générale des modèles : moins de 10 000.
+	boss = { maxTriangles = 10000, maxPieces = 64, maxVisibleLow = 1, maxVisibleHigh = 2 },
+} :: { [string]: CreatureLimit }
+
 return PerfBudget

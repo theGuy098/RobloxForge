@@ -16,6 +16,9 @@ local Theme = require(script.Parent.Parent.Theme)
 
 local ForgePage = {}
 
+-- Boutons et champs : hauteur par défaut de Theme.button (38) à la souris, 44 px (Theme.touchSize) au doigt.
+local CONTROL_HEIGHT = if PageManager.touch then Theme.touchSize else 38
+
 local CATEGORY_LABELS: { [string]: string } = {
 	epees = "Épées",
 	haches = "Haches",
@@ -77,6 +80,12 @@ end
 function ForgePage.build(content: ScrollingFrame)
 	local state = State.forge
 	if state == nil then
+		PageManager.stateCard(
+			content,
+			"loading",
+			Strings.get("ui_etat_chargement"),
+			Strings.get("ui_etat_chargement_indice")
+		)
 		return
 	end
 	local order = 0
@@ -111,9 +120,11 @@ function ForgePage.build(content: ScrollingFrame)
 		Theme.button(
 			content,
 			Strings.get("forge_free_category", CATEGORY_LABELS[category] or category),
-			Theme.colors.panelAlt
+			Theme.colors.panelAlt,
+			UDim2.new(1, 0, 0, CONTROL_HEIGHT)
 		)
 	) :: TextButton
+	categoryButton.TextWrapped = true
 	categoryButton.Activated:Connect(function()
 		categoryIndex = categoryIndex % #ALL_CATEGORIES + 1
 		PageManager.refresh()
@@ -126,9 +137,11 @@ function ForgePage.build(content: ScrollingFrame)
 		Theme.button(
 			content,
 			`Niveau de l'objet : {chosen}  (de {levels[1]} à {levels[#levels]})  — toucher pour changer`,
-			Theme.colors.panelAlt
+			Theme.colors.panelAlt,
+			UDim2.new(1, 0, 0, CONTROL_HEIGHT)
 		)
 	) :: TextButton
+	levelButton.TextWrapped = true
 	levelButton.Activated:Connect(function()
 		local index = table.find(levels, chosen) or #levels
 		levelChoice = levels[index % #levels + 1]
@@ -145,7 +158,7 @@ function ForgePage.build(content: ScrollingFrame)
 	box.TextColor3 = Theme.colors.text
 	box.BackgroundColor3 = Theme.colors.panel
 	box.BorderSizePixel = 0
-	box.Size = UDim2.new(1, 0, 0, 36)
+	box.Size = UDim2.new(1, 0, 0, math.max(36, CONTROL_HEIGHT))
 	box.TextXAlignment = Enum.TextXAlignment.Left
 	box.LayoutOrder = order + 1
 	order += 1
@@ -155,7 +168,12 @@ function ForgePage.build(content: ScrollingFrame)
 	end)
 
 	local forgeButton = add(
-		Theme.button(content, Strings.get("forge_free_button"), Theme.colors.accent)
+		Theme.button(
+			content,
+			Strings.get("forge_free_button"),
+			Theme.colors.accent,
+			UDim2.new(1, 0, 0, CONTROL_HEIGHT)
+		)
 	) :: TextButton
 	forgeButton.Activated:Connect(function()
 		materialsText = box.Text
@@ -180,7 +198,7 @@ function ForgePage.build(content: ScrollingFrame)
 
 	-- Matériaux disponibles : une icône par pile de 1000 ; toucher une icône l'ajoute à la forge.
 	if #state.materials == 0 then
-		add(Theme.label(content, Strings.get("forge_empty"), 14, Theme.colors.muted))
+		add(Theme.label(content, Strings.get("forge_empty"), 15, Theme.colors.text))
 	else
 		local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
 		grid.BackgroundTransparency = 1
@@ -224,8 +242,13 @@ function ForgePage.build(content: ScrollingFrame)
 	-- Forgeron : armes communes les plus simples, à l'achat.
 	add(Theme.title(content, Strings.get("forge_shop_title")))
 	for _, offer in state.shop or {} do
-		local row =
-			add(Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 44))) :: Frame
+		local row = add(
+			Theme.frame(
+				content,
+				Theme.colors.panelAlt,
+				UDim2.new(1, 0, 0, if PageManager.touch then 52 else 44)
+			)
+		) :: Frame
 		Theme.corner(row)
 		local label = Theme.label(
 			row,
@@ -242,8 +265,9 @@ function ForgePage.build(content: ScrollingFrame)
 			row,
 			Strings.get("forge_shop_buy", offer.price),
 			Theme.colors.accent,
-			UDim2.fromOffset(150, 32)
+			UDim2.fromOffset(150, if PageManager.touch then Theme.touchSize else 32)
 		)
+		PageManager.growRow(row, label)
 		buy.AnchorPoint = Vector2.new(1, 0.5)
 		buy.Position = UDim2.new(1, -8, 0.5, 0)
 		buy.Activated:Connect(function()
@@ -261,7 +285,7 @@ function ForgePage.build(content: ScrollingFrame)
 	-- Objets fabriqués.
 	add(Theme.title(content, Strings.get("forge_items")))
 	if #state.items == 0 then
-		add(Theme.label(content, Strings.get("forge_empty"), 14, Theme.colors.muted))
+		add(Theme.label(content, Strings.get("forge_empty"), 15, Theme.colors.text))
 	end
 	local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
 	grid.BackgroundTransparency = 1

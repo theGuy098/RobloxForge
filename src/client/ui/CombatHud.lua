@@ -13,8 +13,10 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Categories = require(Shared.data.combat.Categories)
 local Profiles = require(Shared.logic.combat.Profiles)
 local CombatController = require(script.Parent.Parent.controllers.combat.CombatController)
+local HudLayout = require(Shared.logic.HudLayout)
 local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
 
 local CombatHud = {}
 
@@ -29,23 +31,13 @@ type Slot = {
 	wasCooling: boolean,
 }
 
--- Fond sombre et translucide, pour rester discret sur l'écran de jeu.
-local PANEL_COLOR = Color3.fromRGB(18, 18, 22)
-
--- Tactile : la zone de saut Roblox occupe le coin bas droit. On la réserve (estimation, à vérifier
--- sur appareil) : les boutons restent au-dessus, sans chevauchement.
-local JUMP_RESERVE = 130
-local TOUCH_HOLDER = 200
--- Position des boutons dans un carré de TOUCH_HOLDER px (coin haut gauche), taille en px.
--- Toutes les cibles font au moins 52 px (minimum tactile 44 px).
-local TOUCH_LAYOUT: { [string]: { x: number, y: number, size: number } } = {
-	attack = { x = 136, y = 136, size = 64 },
-	dodge = { x = 70, y = 146, size = 52 },
-	guard = { x = 8, y = 146, size = 52 },
-	skill1 = { x = 74, y = 70, size = 52 },
-	skill2 = { x = 140, y = 12, size = 52 },
-	ultimate = { x = 8, y = 14, size = 60 },
-}
+-- Les positions et tailles des boutons tactiles (attaque, esquive, garde, compétences, ultime) sont lues
+-- dans HudLayout : le test HudLayout.spec garantit qu'ils ne recouvrent ni le saut de Roblox, ni les barres
+-- du bas, ni le guide, ni la minimap, sur 667 x 375, 852 x 393 et 932 x 430.
+local TOUCH_ACTIONS = { "attack", "dodge", "guard", "skill1", "skill2", "ultimate" }
+local STYLE = HudLayout.style
+-- Fond sombre, plus opaque qu'avant : la légende reste lisible sur ciel clair et sur herbe.
+local PANEL_COLOR = TouchMode.color(STYLE.face)
 
 local function label(parent: Instance, size: number, color: Color3, bold: boolean?): TextLabel
 	local text = Instance.new("TextLabel")
@@ -53,7 +45,7 @@ local function label(parent: Instance, size: number, color: Color3, bold: boolea
 	text.Font = if bold then Theme.fonts.title else Theme.fonts.body
 	text.TextSize = size
 	text.TextColor3 = color
-	text.TextStrokeTransparency = 0.4
+	text.TextStrokeTransparency = 0.25
 	text.Parent = parent
 	return text
 end
@@ -76,13 +68,13 @@ local function keyText(action: string): string
 	return if shown ~= "" then string.upper(shown) else first.Name
 end
 
-local function createSlot(parent: Instance, action: string, size: number): Slot
+local function createSlot(parent: Instance, action: string, size: number, touch: boolean): Slot
 	local button = Instance.new("TextButton")
 	button.Name = action
 	button.Text = ""
 	button.AutoButtonColor = false
 	button.BackgroundColor3 = PANEL_COLOR
-	button.BackgroundTransparency = 0.45
+	button.BackgroundTransparency = STYLE.faceTransparency
 	button.Size = UDim2.fromOffset(size, size)
 	button.ClipsDescendants = true
 	button:SetAttribute("Silent", true)
@@ -92,18 +84,31 @@ local function createSlot(parent: Instance, action: string, size: number): Slot
 	local stroke = Instance.new("UIStroke")
 	stroke.Thickness = 1.5
 	stroke.Color = Theme.colors.cream
-	stroke.Transparency = 0.4
+	stroke.Transparency = 0.25
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = button
+	-- Appui : le bouton rétrécit, son fond se réchauffe et son contour passe à l'or.
+	TouchMode.bindPress(button, stroke)
 
 	local caption = label(button, 12, Theme.colors.cream, true)
 	caption.Size = UDim2.new(1, -8, 1, -16)
 	caption.Position = UDim2.fromOffset(4, 10)
 	caption.TextWrapped = true
+	if touch then
+		-- Rond de 56 px : police étroite et nom réduit pour tenir, sans passer sous 12 px.
+		caption.Font = Theme.fonts.body
+		caption.Size = UDim2.new(1, -6, 1, -6)
+		caption.Position = UDim2.fromOffset(3, 3)
+		caption.TextScaled = true
+		local limit = Instance.new("UITextSizeConstraint")
+		limit.MinTextSize = 12
+		limit.MaxTextSize = 14
+		limit.Parent = caption
+	end
 
 	local shade = Instance.new("Frame")
 	shade.BackgroundColor3 = Color3.new(0, 0, 0)
-	shade.BackgroundTransparency = 0.35
+	shade.BackgroundTransparency = STYLE.shadeTransparency
 	shade.BorderSizePixel = 0
 	shade.AnchorPoint = Vector2.new(0, 1)
 	shade.Position = UDim2.fromScale(0, 1)
@@ -120,6 +125,8 @@ local function createSlot(parent: Instance, action: string, size: number): Slot
 	key.Size = UDim2.new(1, 0, 0, 13)
 	key.Position = UDim2.fromOffset(0, 3)
 	key.ZIndex = 4
+	-- Au tactile, la touche du clavier ne sert à rien : la place revient au nom.
+	key.Visible = not touch
 
 	return {
 		name = action,
@@ -146,7 +153,7 @@ end
 
 function CombatHud.start()
 	local player = Players.LocalPlayer
-	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	local touch = TouchMode.isTouch()
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "CombatHud"
@@ -156,23 +163,22 @@ function CombatHud.start()
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = player:WaitForChild("PlayerGui")
 
+	-- Cadre du bureau : une rangée en bas à droite. Au tactile, les boutons se placent un à un.
 	local holder = Instance.new("Frame")
 	holder.BackgroundTransparency = 1
 	holder.AnchorPoint = Vector2.new(1, 1)
-	holder.Position = if touch
-		then UDim2.new(1, -12, 1, -JUMP_RESERVE - 6)
-		else UDim2.new(1, -18, 1, -18)
-	holder.Size = if touch
-		then UDim2.fromOffset(TOUCH_HOLDER, TOUCH_HOLDER)
-		else UDim2.fromOffset(372, 80)
+	holder.Position = UDim2.new(1, -18, 1, -18)
+	holder.Size = UDim2.fromOffset(372, 80)
+	holder.Visible = not touch
 	holder.Parent = gui
 
 	local slots: { [string]: Slot } = {}
 	if touch then
-		-- Attaque au pouce (coin bas droit du carré), le reste en arc autour.
-		for action, at in TOUCH_LAYOUT do
-			local slot = createSlot(holder, action, at.size)
-			slot.button.Position = UDim2.fromOffset(at.x, at.y)
+		-- Attaque au pouce (coin bas droit), le reste en arc autour, au-dessus du saut de Roblox.
+		for _, action in TOUCH_ACTIONS do
+			local spec = HudLayout.get(action)
+			local slot = createSlot(gui, action, spec.w, true)
+			TouchMode.place(slot.button, action)
 			slots[action] = slot
 			local input = CombatController.actions[action]
 			if input then
@@ -182,13 +188,12 @@ function CombatHud.start()
 				binding.Parent = input
 			end
 		end
-		slots.attack.key.Visible = false
 	else
 		local order = { "guard", "dodge", "skill1", "skill2", "ultimate" }
 		local x = 0
 		for _, action in order do
 			local size = if action == "ultimate" then 78 else 64
-			local slot = createSlot(holder, action, size)
+			local slot = createSlot(holder, action, size, false)
 			slot.button.Position = UDim2.fromOffset(x, 80 - size)
 			slots[action] = slot
 			x += size + 10
@@ -204,11 +209,12 @@ function CombatHud.start()
 	end
 
 	local combo = label(gui, 30, Color3.fromRGB(255, 214, 120), true)
-	-- Le compteur de coups reste à gauche sur tactile : à droite, il couvrirait les capacités.
-	combo.AnchorPoint = if touch then Vector2.new(0, 0.5) else Vector2.new(1, 0.5)
-	combo.Position = if touch then UDim2.new(0, 24, 0.42, 0) else UDim2.new(1, -40, 0.42, 0)
-	combo.Size = UDim2.fromOffset(220, 40)
-	combo.TextXAlignment = if touch then Enum.TextXAlignment.Left else Enum.TextXAlignment.Right
+	-- Tactile : le compteur s'aligne à droite juste avant les capacités (264 px du bord), à mi-hauteur de
+	-- la rangée du milieu ; à gauche il recouvrait le panneau de guidage.
+	combo.AnchorPoint = Vector2.new(1, 0.5)
+	combo.Position = if touch then UDim2.new(1, -264, 0.36, 0) else UDim2.new(1, -40, 0.42, 0)
+	combo.Size = UDim2.fromOffset(if touch then 200 else 220, 40)
+	combo.TextXAlignment = Enum.TextXAlignment.Right
 	combo.Text = ""
 
 	local banner = label(gui, 30, Theme.colors.cream, true)

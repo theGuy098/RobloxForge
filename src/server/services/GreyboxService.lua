@@ -10,6 +10,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CombatConfig = require(Shared.data.CombatConfig)
 local Strings = require(Shared.data.Strings)
+local SlimeIntroModel = require(Shared.logic.monstres.SlimeIntroModel)
 local VfxRules = require(Shared.logic.VfxRules)
 local AuditLog = require(script.Parent.AuditLog)
 local CraftingService = require(script.Parent.CraftingService)
@@ -116,29 +117,7 @@ local function build(): Folder
 	spawn.Parent = folder
 
 	-- Gélatin, le slime de la cinématique d'arrivée : devant le point d'apparition, tourné vers lui.
-	local intro = Instance.new("Part")
-	intro.Name = "IntroSlime"
-	intro.Shape = Enum.PartType.Ball
-	intro.Size = Vector3.new(5, 4.2, 5)
-	intro.Position = Vector3.new(0, 2.6, -12)
-	intro.Anchored = true
-	intro.CanCollide = false
-	intro.Color = Color3.fromRGB(110, 210, 130)
-	intro.Material = Enum.Material.SmoothPlastic
-	intro.Transparency = 0.1
-	for _, side in { -1, 1 } do
-		local eye = Instance.new("Part")
-		eye.Name = "Eye"
-		eye.Shape = Enum.PartType.Ball
-		eye.Size = Vector3.new(0.9, 1.1, 0.5)
-		eye.Position = intro.Position + Vector3.new(side * 0.95, 0.5, -2.3)
-		eye.Anchored = true
-		eye.CanCollide = false
-		eye.Material = Enum.Material.Neon
-		eye.Color = Color3.new(1, 1, 1)
-		eye.Parent = intro
-	end
-	intro.Parent = folder
+	SlimeIntroModel.build(Vector3.new(0, 2.6, -12)).Parent = folder
 
 	-- PNJ de la ville de départ : le bibliothécaire vend les livres de classes communes.
 	local npc = Instance.new("Part")

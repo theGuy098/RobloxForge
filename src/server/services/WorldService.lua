@@ -3,6 +3,7 @@
 -- Utilisé à la place du prototype gris quand le monde existe. Tout est décidé côté serveur.
 
 local CollectionService = game:GetService("CollectionService")
+local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -13,9 +14,15 @@ local Bestiary = require(Shared.data.Bestiary)
 local CombatConfig = require(Shared.data.CombatConfig)
 local ContinentData = require(Shared.data.ContinentData)
 local MonsterAIData = require(Shared.data.MonsterAIData)
+local ServerConfig = require(Shared.data.ServerConfig)
+local Faune = require(Shared.logic.Faune)
+local GameClock = require(Shared.logic.GameClock)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
+local SlimeIntroModel = require(Shared.logic.monstres.SlimeIntroModel)
 local Spawning = require(Shared.logic.Spawning)
 local Strings = require(Shared.data.Strings)
 local WorldData = require(Shared.data.WorldData)
+local CreaturesRares = require(Shared.data.monstres.creatures_rares)
 local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
 local ForgeService = require(script.Parent.ForgeService)
@@ -38,7 +45,16 @@ local CAMP_VFX: { [string]: string } = {
 	monster_gelatin = "gelatin",
 	monster_crab = "crabe_de_roche",
 	monster_wolf = "loup_gris",
+	monster_rat_des_cales = "rat_des_cales",
+	monster_mouette_charognarde = "mouette_charognarde",
+	monster_naufrage_errant = "naufrage_errant",
+	monster_mulot_meunier = "mulot_meunier",
+	monster_heron_de_sel = "heron_de_sel",
+	monster_epouvantail_cendre = "epouvantail_cendre",
+	monster_vieux_crabe_roi = "vieux_crabe_roi",
 }
+-- Camps dont le monstre est un boss (contour et proportions de boss côté client, attribut Boss du Part).
+local CAMP_BOSS: { [string]: boolean } = { monster_vieux_crabe_roi = true }
 
 -- Monstres du continent : une meute par case autour des joueurs, hors des villes.
 local CELL = 140
@@ -59,6 +75,16 @@ type Flier = {
 }
 local fliers: { [Monster]: Flier } = setmetatable({}, { __mode = "k" }) :: any
 local packs: { [string]: { x: number, z: number, list: { Monster } } } = {}
+-- Faune terrestre : état de comportement (voir Faune.decide) ; clés faibles, nettoyé avec les Parts détruits.
+type WildState = {
+	species: Faune.Species,
+	provokedUntil: number,
+	fleeUntil: number,
+	alert: boolean,
+}
+local wild: { [Monster]: WildState } = setmetatable({}, { __mode = "k" }) :: any
+-- Faune du monde local : apparition par biome (voir fillLocalCell) ; la liste sert au plafond global.
+local localCount = 0
 
 local function addLabel(part: BasePart, text: string, height: number): TextLabel
 	local gui = Instance.new("BillboardGui")
@@ -145,6 +171,13 @@ local function setupHarvest(world: Instance)
 			if not ForgeService.addMaterial(player, data.material, data.count) then
 				return
 			end
+			-- Fait de quête et de succès, après la récolte réelle (même contrat que GatherService).
+			pcall(
+				GameEvents.emit,
+				player,
+				"resourceGathered",
+				{ target = data.material, amount = data.count }
+			)
 			available = false
 			prompt.Enabled = false
 			setVisible(node, false)
@@ -191,8 +224,17 @@ local function ball(parent: BasePart, offset: Vector3, size: Vector3, color: Col
 	return part
 end
 
+-- Famille de butin (`silhouette`) d'une espèce du bestiaire : sans elle, un monstre de camp ne lâchait aucun matériau.
+local silhouetteOf: { [string]: string } = {}
+for _, zone in Bestiary.zones :: any do
+	for _, species in zone.species do
+		silhouetteOf[species.id] = species.silhouette
+	end
+end
+
 local function makeMonster(nameKey: string, level: number, ground: Vector3, yaw: number): Monster
-	local look = (WorldData.monsters :: any)[nameKey]
+	local rare = CreaturesRares.byKey[nameKey]
+	local look: any = rare or (WorldData.monsters :: any)[nameKey]
 	local size = Vector3.new(look.size[1], look.size[2], look.size[3])
 	local color = Color3.fromRGB(look.color[1], look.color[2], look.color[3])
 	local part = Instance.new("Part")
@@ -200,6 +242,14 @@ local function makeMonster(nameKey: string, level: number, ground: Vector3, yaw:
 	-- Camp : même modèle que l'espèce du bestiaire associée (CAMP_VFX).
 	if CAMP_VFX[nameKey] then
 		part:SetAttribute("Species", CAMP_VFX[nameKey])
+		part:SetAttribute("Boss", CAMP_BOSS[nameKey] == true)
+		part:SetAttribute("Silhouette", silhouetteOf[CAMP_VFX[nameKey]])
+	elseif rare ~= nil then
+		-- Créature rare : son propre modèle, sa famille de butin.
+		part:SetAttribute("Species", rare.id)
+		part:SetAttribute("Boss", false)
+		part:SetAttribute("Rare", true)
+		part:SetAttribute("Silhouette", rare.silhouette)
 	end
 	part.Size = size
 	part.Color = color
@@ -236,6 +286,7 @@ local function makeMonster(nameKey: string, level: number, ground: Vector3, yaw:
 		ProgressionService.referenceDamage(level)
 				* CombatConfig.killSecondsTarget
 				/ CombatConfig.attackCooldown
+				* (if rare ~= nil then CreaturesRares.HEALTH_FACTOR else 1)
 			+ 0.5
 	)
 	local monster: Monster = {
@@ -244,11 +295,13 @@ local function makeMonster(nameKey: string, level: number, ground: Vector3, yaw:
 		level = level,
 		health = maxHealth,
 		maxHealth = maxHealth,
-		vfxId = CAMP_VFX[nameKey] or nameKey,
+		vfxId = if rare ~= nil then rare.id else CAMP_VFX[nameKey] or nameKey,
 		body = MonsterService.newBody(
 			part,
 			false,
-			(MonsterAIData.campDamageFactor :: any)[nameKey] or 1
+			if rare ~= nil
+				then rare.damageFactor
+				else (MonsterAIData.campDamageFactor :: any)[nameKey] or 1
 		),
 	}
 	addLabel(part, "", size.Y / 2 + 1.6)
@@ -337,6 +390,7 @@ local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number)
 		if species.flying then
 			part:SetAttribute("Flying", true)
 		end
+		part:SetAttribute("Defends", species.defends == true)
 	end
 	part:SetAttribute("DisplayName", species.name)
 	local mesh = Instance.new("SpecialMesh")
@@ -378,6 +432,9 @@ local function makeWild(spawn: any, level: number, ground: Vector3, yaw: number)
 	}
 	addLabel(part, "", size.Y / 2 + 1.6)
 	refreshLabel(monster)
+	if species.animal and not species.flying and species.run then
+		wild[monster] = { species = species, provokedUntil = 0, fleeUntil = 0, alert = false }
+	end
 	if species.flying then
 		local radius = random:NextNumber(WildlifeData.skyRadius[1], WildlifeData.skyRadius[2])
 		fliers[monster] = {
@@ -520,6 +577,324 @@ local function updateWild(folder: Instance, params: RaycastParams)
 	end
 end
 
+-- ---------------------------------------------------------------------------------------------------------------
+-- Faune du monde local (la faune du continent est peuplée par fillCell). Une case de Faune.config.cell studs reçoit
+-- au plus un groupe, tiré par biome (prairie, lisière, rivage, ciel) et par heure du jeu, loin des villes, des
+-- camps de monstres et de l'apparition, jamais dans l'eau ni sur une route (Faune.materialBiome). Le nombre total est
+-- plafonné (Faune.cap) pour le mobile. Graine fixe par case : le même monde donne la même faune.
+
+local SKY_GROUP_CHANCE = 0.22
+local PROBE_DIRECTIONS =
+	{ Vector3.new(1, 0, 0), Vector3.new(-1, 0, 0), Vector3.new(0, 0, 1), Vector3.new(0, 0, -1) }
+local FLEE_PERIOD = 0.3
+local FLEE_STEP_MAX = 0.5
+
+local function gameHour(): number
+	return GameClock.hour(
+		ServerConfig.features.dayNightWeather,
+		Workspace:GetServerTimeNow(),
+		Lighting.ClockTime
+	)
+end
+
+-- Lieux à éviter dans le monde local : villes, camps de monstres, apparition des joueurs.
+local function avoidedPlaces(world: Instance): ({ Faune.Place }, { Faune.Place }, { Faune.Place })
+	local cities: { Faune.Place } = {}
+	for _, city in WorldPlaces.cities(false) do
+		table.insert(cities, { x = city.x, z = city.z, radius = city.radius })
+	end
+	local camps: { Faune.Place } = {}
+	local campFolder = world:FindFirstChild("Camps")
+	if campFolder then
+		for _, camp in campFolder:GetChildren() do
+			if camp:IsA("BasePart") then
+				local radius = camp:GetAttribute("Radius")
+				table.insert(camps, {
+					x = camp.Position.X,
+					z = camp.Position.Z,
+					radius = if type(radius) == "number" then radius else 40,
+				})
+			end
+		end
+	end
+	local start: { Faune.Place } = {}
+	local intro = world:GetAttribute("IntroPosition")
+	if typeof(intro) == "Vector3" then
+		table.insert(start, { x = intro.X, z = intro.Z, radius = 0 })
+	end
+	for _, item in Workspace:GetDescendants() do
+		if item:IsA("SpawnLocation") then
+			table.insert(start, { x = item.Position.X, z = item.Position.Z, radius = 0 })
+		end
+	end
+	return cities, camps, start
+end
+
+local function groundHit(params: RaycastParams, x: number, z: number): RaycastResult?
+	return Workspace:Raycast(Vector3.new(x, 900, z), Vector3.new(0, -1100, 0), params)
+end
+
+-- Biome du sol en (x, z), ou nil (eau, route, roche, sol nu...). Le rivage est du sable proche de l'eau.
+local function biomeAt(params: RaycastParams, x: number, z: number): (string?, RaycastResult?)
+	local hit = groundHit(params, x, z)
+	if hit == nil then
+		return nil, nil
+	end
+	local material = hit.Material.Name
+	local nearWater = false
+	if material == "Sand" then
+		for _, direction in PROBE_DIRECTIONS do
+			local probe = groundHit(
+				params,
+				x + direction.X * Faune.config.waterProbe,
+				z + direction.Z * Faune.config.waterProbe
+			)
+			if probe and probe.Material == Enum.Material.Water then
+				nearWater = true
+				break
+			end
+		end
+	end
+	return Faune.materialBiome(material, nearWater), hit
+end
+
+local function fillLocalCell(
+	folder: Instance,
+	params: RaycastParams,
+	cx: number,
+	cz: number,
+	places: {
+		cities: { Faune.Place },
+		camps: { Faune.Place },
+		start: { Faune.Place },
+	},
+	hour: number,
+	playerCount: number
+)
+	local key = `L{cx}:{cz}`
+	if packs[key] then
+		return
+	end
+	if localCount >= Faune.cap(playerCount) then
+		return
+	end
+	local cfg = Faune.config
+	local rng = Random.new(Faune.cellSeed(cx, cz))
+	local pack = { x = (cx + 0.5) * cfg.cell, z = (cz + 0.5) * cfg.cell, list = {} :: { Monster } }
+	packs[key] = pack -- même une case vide est marquée : le terrain local ne change pas
+	local list = WildlifeData.species :: { any }
+	for _ = 1, cfg.candidatesPerCell do
+		local x = (cx + rng:NextNumber()) * cfg.cell
+		local z = (cz + rng:NextNumber()) * cfg.cell
+		if
+			not (
+				Faune.farFrom(x, z, places.cities, cfg.cityMargin)
+				and Faune.farFrom(x, z, places.camps, cfg.campMargin)
+				and Faune.farFrom(x, z, places.start, cfg.startMargin)
+			)
+		then
+			continue
+		end
+		local ground, hit = biomeAt(params, x, z)
+		if ground == nil or hit == nil then
+			continue
+		end
+		local wantSky = rng:NextNumber() < SKY_GROUP_CHANCE
+		local species =
+			Faune.pickSpecies(list, if wantSky then "ciel" else ground, rng:NextNumber(), hour)
+		if species == nil then
+			continue
+		end
+		local count = Faune.groupSize(species, rng:NextNumber())
+		for _ = 1, count do
+			if localCount >= Faune.cap(playerCount) then
+				break
+			end
+			local mx = x + rng:NextNumber(-cfg.groupSpread, cfg.groupSpread)
+			local mz = z + rng:NextNumber(-cfg.groupSpread, cfg.groupSpread)
+			local memberBiome, memberHit = biomeAt(params, mx, mz)
+			-- Un animal de terre reste dans son biome ; un oiseau du ciel vole au-dessus de n'importe quel sol valable.
+			if
+				memberHit == nil
+				or memberBiome == nil
+				or (not species.flying and memberBiome ~= ground)
+			then
+				continue
+			end
+			local spawn = {
+				species = species,
+				level = rng:NextInteger(species.minLevel, species.maxLevel),
+				boss = false,
+				altitude = rng:NextNumber(WildlifeData.skyAltitude[1], WildlifeData.skyAltitude[2]),
+			}
+			local monster =
+				makeWild(spawn, spawn.level, memberHit.Position, rng:NextNumber(0, math.pi * 2))
+			monster.part.Parent = folder
+			table.insert(monsters, monster)
+			table.insert(pack.list, monster)
+			localCount += 1
+		end
+		break -- un groupe par case
+	end
+end
+
+local function playerPositions(): { Vector3 }
+	local positions: { Vector3 } = {}
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		if character then
+			table.insert(positions, character:GetPivot().Position)
+		end
+	end
+	return positions
+end
+
+local function updateLocalFauna(
+	folder: Instance,
+	params: RaycastParams,
+	places: {
+		cities: { Faune.Place },
+		camps: { Faune.Place },
+		start: { Faune.Place },
+	}
+)
+	local positions = playerPositions()
+	if #positions == 0 then
+		return
+	end
+	-- Faune vivante du monde local (les bêtes tuées ne comptent plus dans le plafond).
+	localCount = 0
+	for key, pack in packs do
+		if string.sub(key, 1, 1) == "L" then
+			for _, monster in pack.list do
+				if monster.health > 0 and monster.part.Parent ~= nil then
+					localCount += 1
+				end
+			end
+		end
+	end
+	local hour = gameHour()
+	for _, p in positions do
+		for _, cell in Faune.cellsAround(p.X, p.Z) do
+			fillLocalCell(folder, params, cell[1], cell[2], places, hour, #positions)
+		end
+	end
+	for key, pack in packs do
+		if string.sub(key, 1, 1) ~= "L" then
+			continue
+		end
+		local near = false
+		for _, p in positions do
+			if (p.X - pack.x) ^ 2 + (p.Z - pack.z) ^ 2 < Faune.config.despawnDistance ^ 2 then
+				near = true
+				break
+			end
+		end
+		if not near then
+			for _, monster in pack.list do
+				local index = table.find(monsters, monster)
+				if index then
+					table.remove(monsters, index)
+				end
+				wild[monster] = nil
+				fliers[monster] = nil
+				monster.part:Destroy()
+			end
+			packs[key] = nil
+		end
+	end
+end
+
+-- Comportement de la faune terrestre (continent et monde local) : brouter (gestes du client), lever la tête quand
+-- un joueur approche (attribut Alerte), fuir (déplacement ici ; l'allure de course et l'envol sont déduits du
+-- mouvement par le client). Rien n'est évalué pour un animal à plus de Faune.config.watchRadius des joueurs.
+local function fleeStep(
+	monster: Monster,
+	threats: { { x: number, z: number } },
+	step: number,
+	params: RaycastParams
+): boolean
+	local part = monster.part
+	local position = part.Position
+	for attempt = 0, Faune.fleeAttempts - 1 do
+		local dx, dz = Faune.fleeDirection(position.X, position.Z, threats, attempt)
+		local nx, nz = position.X + dx * step, position.Z + dz * step
+		local hit = groundHit(params, nx, nz)
+		if
+			hit
+			and hit.Material ~= Enum.Material.Water
+			and math.abs(hit.Position.Y - (position.Y - part.Size.Y / 2)) < step * 1.2 + 2
+		then
+			local here = Vector3.new(nx, hit.Position.Y + part.Size.Y / 2, nz)
+			part:PivotTo(CFrame.lookAt(here, here + Vector3.new(dx, 0, dz)))
+			-- La poursuite du monstre (MonsterService) revient vers son point d'attache : on le déplace avec lui.
+			monster.body.home = part.CFrame
+			return true
+		end
+	end
+	return false
+end
+
+local function updateBehavior(params: RaycastParams, dt: number)
+	local positions = playerPositions()
+	if #positions == 0 then
+		return
+	end
+	local now = os.clock()
+	local hour = gameHour()
+	local watch = Faune.config.watchRadius
+	local release = Faune.config.fleeRelease
+	for monster, state in wild do
+		local part = monster.part
+		if part.Parent == nil or monster.health <= 0 then
+			wild[monster] = nil
+			continue
+		end
+		local position = part.Position
+		local nearest = math.huge
+		for _, p in positions do
+			local d = (p.X - position.X) ^ 2 + (p.Z - position.Z) ^ 2
+			if d < nearest then
+				nearest = d
+			end
+		end
+		nearest = math.sqrt(nearest)
+		if nearest > watch and now >= state.fleeUntil then
+			if state.alert then
+				state.alert = false
+				part:SetAttribute("Alerte", false)
+			end
+			continue
+		end
+		local resting = Faune.resting(state.species.animal, hour)
+		local provoked = now < state.provokedUntil
+		local mode = Faune.decide(state.species, nearest, provoked, resting)
+		if mode == "fuite" and now >= state.fleeUntil then
+			state.fleeUntil = now + Faune.config.fleeMax
+		elseif now < state.fleeUntil and nearest < release then
+			mode = "fuite"
+		end
+		local alert = mode == "alerte" or mode == "fuite"
+		if alert ~= state.alert then
+			state.alert = alert
+			part:SetAttribute("Alerte", alert)
+		end
+		if mode == "fuite" then
+			local threats: { { x: number, z: number } } = {}
+			for _, p in positions do
+				if (p.X - position.X) ^ 2 + (p.Z - position.Z) ^ 2 < release ^ 2 then
+					table.insert(threats, { x = p.X, z = p.Z })
+				end
+			end
+			if #threats == 0 then
+				state.fleeUntil = 0
+			else
+				fleeStep(monster, threats, state.species.run * math.min(dt, FLEE_STEP_MAX), params)
+			end
+		end
+	end
+end
+
 -- Monstre posé à la demande (lieux à explorer) : même corps et mêmes règles que les meutes du continent.
 function WorldService.spawnSpecial(
 	spawn: any,
@@ -548,7 +923,13 @@ function WorldService.removeMonster(monster: Monster)
 end
 
 local function kill(monster: Monster, player: Player)
-	local xp, ecus = ProgressionService.rewardKill(player, monster.level)
+	local rare = monster.part:GetAttribute("Rare") == true
+	local xp, ecus = ProgressionService.rewardKill(
+		player,
+		monster.level,
+		if rare then CreaturesRares.REWARD_FACTOR else 1,
+		monster.vfxId
+	)
 	AuditLog.record(
 		"kill",
 		{ userId = player.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
@@ -560,17 +941,27 @@ local function kill(monster: Monster, player: Player)
 		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
 		LootService.bossDrop(player, monster.vfxId, monster.level)
 	else
-		pcall(GameEvents.emit, player, "monsterKilled")
+		pcall(
+			GameEvents.emit,
+			player,
+			"monsterKilled",
+			{ position = monster.part.Position, camp = monster.part.Name }
+		)
 	end
 	-- Butin : dépouille du gibier, ou matériau de silhouette des monstres ordinaires.
 	local wildlife = monster.part:GetAttribute("Wildlife")
 	if type(wildlife) == "string" then
 		LootService.wildlifeDrop(player, wildlife, monster.level)
 	elseif not monster.body.boss then
+		-- Sans silhouette connue, les drops uniques de l'espèce tombent quand même (une seule fois).
 		local silhouette = monster.part:GetAttribute("Silhouette")
-		if type(silhouette) == "string" then
-			LootService.monsterDrop(player, silhouette, monster.level)
-		end
+		LootService.monsterDrop(
+			player,
+			monster.vfxId,
+			if type(silhouette) == "string" then silhouette else "",
+			monster.level,
+			rare
+		)
 	end
 	-- Un oiseau touché tombe au sol avant de disparaître.
 	if monster.part:GetAttribute("Flying") then
@@ -594,7 +985,8 @@ local function kill(monster: Monster, player: Player)
 	if gui then
 		gui.Enabled = false
 	end
-	task.delay(WorldData.monsterRespawnSeconds, function()
+	local respawn = if rare then CreaturesRares.RESPAWN_SECONDS else WorldData.monsterRespawnSeconds
+	task.delay(respawn, function()
 		monster.health = monster.maxHealth
 		setVisible(monster.part, true)
 		monster.part.Transparency = 0
@@ -623,7 +1015,13 @@ local function damageMonster(monster: Monster, amount: number, player: Player)
 		monster.part.Color = color
 		kill(monster, player)
 	else
-		MonsterService.provoke(monster, player)
+		local state = wild[monster]
+		if state and not state.species.defends then
+			-- Un animal qui ne se défend pas s'enfuit quand on le frappe (Faune.decide), il ne riposte pas.
+			state.provokedUntil = os.clock() + Faune.config.provokedFlee
+		else
+			MonsterService.provoke(monster, player)
+		end
 	end
 end
 
@@ -652,28 +1050,9 @@ local function foes(): { CombatService.Foe }
 end
 
 -- Gélatin, le slime de la cinématique : le client le cherche dans Workspace.Greybox.
+-- Modèle partagé avec GreyboxService (shared/logic/monstres/SlimeIntroModel.lua).
 local function makeIntro(folder: Instance, position: Vector3)
-	local intro = Instance.new("Part")
-	intro.Name = "IntroSlime"
-	intro.Shape = Enum.PartType.Ball
-	intro.Size = Vector3.new(5, 4.2, 5)
-	intro.Position = position
-	intro.Anchored = true
-	intro.CanCollide = false
-	intro.Color = Color3.fromRGB(110, 210, 130)
-	intro.Material = Enum.Material.SmoothPlastic
-	intro.Transparency = 0.1
-	for _, side in { -1, 1 } do
-		local eye = ball(
-			intro,
-			Vector3.new(side * 0.95, 0.5, -2.3),
-			Vector3.new(0.9, 1.1, 0.5),
-			Color3.new(1, 1, 1)
-		)
-		eye.Name = "Eye"
-		eye.Material = Enum.Material.Neon
-	end
-	intro.Parent = folder
+	SlimeIntroModel.build(position).Parent = folder
 end
 
 function WorldService.start(world: Instance)
@@ -688,17 +1067,36 @@ function WorldService.start(world: Instance)
 	setupMonsters(world, folder)
 	folder.Parent = Workspace
 	MonsterService.start(monsters, world:GetAttribute("Continent") == true, refreshLabel)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { Workspace.Terrain }
 	if world:GetAttribute("Continent") then
-		local params = RaycastParams.new()
-		params.FilterType = Enum.RaycastFilterType.Include
-		params.FilterDescendantsInstances = { Workspace.Terrain }
 		task.spawn(function()
 			while true do
 				updateWild(folder, params)
 				task.wait(2)
 			end
 		end)
+	else
+		-- Monde local : faune par biome, loin des villes et des camps.
+		local cities, camps, start = avoidedPlaces(world)
+		local places = { cities = cities, camps = camps, start = start }
+		task.spawn(function()
+			while true do
+				updateLocalFauna(folder, params, places)
+				task.wait(2)
+			end
+		end)
 	end
+	task.spawn(function()
+		local previous = os.clock()
+		while true do
+			task.wait(FLEE_PERIOD)
+			local now = os.clock()
+			updateBehavior(params, now - previous)
+			previous = now
+		end
+	end)
 	task.spawn(function()
 		while true do
 			task.wait(0.12)

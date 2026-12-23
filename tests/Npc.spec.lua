@@ -382,6 +382,114 @@ return function()
 			quests.accept(state, "salines_route", SALINES, 1)
 			expect(quests.progress(state, "salines_route", {})).to.equal(0)
 		end)
+
+		-- Données minimales : une chasse ordinaire, un avis de recherche (espèce nommée) et une suite.
+		local function miniQuests()
+			local list = {
+				{
+					id = "chasse",
+					giver = "g",
+					kind = "kill",
+					level = 1,
+					count = 2,
+					monsterLevel = 3,
+					title = "t",
+					text = "t",
+					thanks = "t",
+					reward = { xp = 1, ecus = 1 },
+				},
+				{
+					id = "avis",
+					giver = "g",
+					kind = "kill",
+					level = 1,
+					count = 2,
+					monsterLevel = 1,
+					hunt = "ours_polaire_lune",
+					title = "t",
+					text = "t",
+					thanks = "t",
+					reward = { xp = 1, ecus = 1 },
+				},
+				{
+					id = "suite",
+					giver = "g",
+					kind = "message",
+					level = 1,
+					target = "h",
+					after = "avis",
+					title = "t",
+					text = "t",
+					thanks = "t",
+					reward = { xp = 1, ecus = 1 },
+				},
+			}
+			local byId = {}
+			for _, quest in list do
+				byId[quest.id] = quest
+			end
+			return SideQuests.new({ quests = list, byId = byId, maxActive = 5 })
+		end
+
+		it(
+			"un avis de recherche ne compte que l'espèce nommée, à n'importe quel niveau",
+			function()
+				local mini = miniQuests()
+				local state = mini.newState()
+				mini.accept(state, "avis", "g", 1)
+				-- Mauvaise espèce, espèce inconnue, niveau très élevé : rien ne compte.
+				expect(#mini.recordKill(state, 50, "loup_gris")).to.equal(0)
+				expect(#mini.recordKill(state, 50, nil)).to.equal(0)
+				expect(#mini.recordKill(state, 1)).to.equal(0)
+				expect(mini.progress(state, "avis", {})).to.equal(0)
+				-- La bonne espèce compte même à un niveau inférieur au niveau de la quête.
+				expect(#mini.recordKill(state, 1, "ours_polaire_lune")).to.equal(1)
+				expect(#mini.recordKill(state, 1, "ours_polaire_lune")).to.equal(1)
+				expect(#mini.recordKill(state, 1, "ours_polaire_lune")).to.equal(0)
+				expect(mini.isComplete(state, "avis", {})).to.equal(true)
+			end
+		)
+
+		it("une chasse ordinaire continue de compter par niveau, espèce ou non", function()
+			local mini = miniQuests()
+			local state = mini.newState()
+			mini.accept(state, "chasse", "g", 1)
+			expect(#mini.recordKill(state, 2, "ours_polaire_lune")).to.equal(0)
+			expect(#mini.recordKill(state, 3)).to.equal(1)
+			expect(#mini.recordKill(state, 9, "loup_gris")).to.equal(1)
+		end)
+
+		it("un même monstre peut faire avancer une chasse et un avis à la fois", function()
+			local mini = miniQuests()
+			local state = mini.newState()
+			mini.accept(state, "chasse", "g", 1)
+			mini.accept(state, "avis", "g", 1)
+			local advanced = mini.recordKill(state, 16, "ours_polaire_lune")
+			expect(#advanced).to.equal(2)
+		end)
+
+		it(
+			"une suite d'histoire reste cachée tant que la quête d'avant n'est pas rendue",
+			function()
+				local mini = miniQuests()
+				local state = mini.newState()
+				local ids = function()
+					local found = {}
+					for _, entry in mini.forNpc(state, "g", 5, {}) do
+						found[entry.quest.id] = entry.status
+					end
+					return found
+				end
+				expect(ids().suite).to.equal(nil)
+				expect(select(2, mini.accept(state, "suite", "g", 5))).to.equal("requires_previous")
+				mini.accept(state, "avis", "g", 1)
+				mini.recordKill(state, 1, "ours_polaire_lune")
+				mini.recordKill(state, 1, "ours_polaire_lune")
+				mini.turnIn(state, "avis", "g", {})
+				expect(ids().suite).to.equal("available")
+				expect(mini.accept(state, "suite", "g", 5)).to.equal(true)
+			end
+		)
 	end)
 
 	describe("voyage", function()

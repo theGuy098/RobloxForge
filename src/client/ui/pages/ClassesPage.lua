@@ -9,15 +9,28 @@ local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
 local PageManager = require(script.Parent.Parent.PageManager)
+local RarityFrame = require(script.Parent.Parent.RarityFrame)
 local Theme = require(script.Parent.Parent.Theme)
 
 local ClassesPage = {}
+
+-- Au doigt : lignes plus hautes, texte du détail sur deux lignes, et le texte s'arrête avant le bouton
+-- « Acheter » (130 px) ou l'étiquette de possession (110 px) pour ne jamais passer dessous.
+local TOUCH = PageManager.touch
+local ROW_HEIGHT = if TOUCH then 76 else 56
+local RESERVED = 148
 
 local message = ""
 
 function ClassesPage.build(content: ScrollingFrame)
 	local classes = State.classes
 	if classes == nil then
+		PageManager.stateCard(
+			content,
+			"loading",
+			Strings.get("ui_etat_chargement"),
+			Strings.get("ui_etat_chargement_indice")
+		)
 		return
 	end
 	local order = 0
@@ -56,11 +69,12 @@ function ClassesPage.build(content: ScrollingFrame)
 			content,
 			string.format("%s (%d)", Strings.get("rarity_" .. rarity), rule.count)
 		)
-		header.TextColor3 = Theme.colors.rarity[rarity]
+		header.TextColor3 = RarityFrame.textColor(rarity)
 		header.LayoutOrder = nextOrder()
 		for _, def in ClassData.classes do
 			if def.rarity == rarity then
-				local row = Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 56))
+				local row =
+					Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, ROW_HEIGHT))
 				row.LayoutOrder = nextOrder()
 				Theme.corner(row)
 				if owned[def.id] == "equipped" then
@@ -70,11 +84,16 @@ function ClassesPage.build(content: ScrollingFrame)
 					row,
 					Strings.get("class_" .. def.id),
 					15,
-					Theme.colors.rarity[rarity]
+					RarityFrame.textColor(rarity, Theme.colors.panelAlt)
 				)
 				name.Font = Theme.fonts.title
 				name.Position = UDim2.fromOffset(12, 6)
-				name.Size = UDim2.new(0.6, 0, 0, 18)
+				local reserved = if TOUCH and (owned[def.id] ~= nil or rarity == "commune")
+					then RESERVED
+					else 0
+				name.Size = if TOUCH
+					then UDim2.new(1, -(12 + math.max(reserved, 12)), 0, 20)
+					else UDim2.new(0.6, 0, 0, 18)
 				name.AutomaticSize = Enum.AutomaticSize.None
 				local bonuses = {}
 				for _, stat in def.stats do
@@ -95,8 +114,13 @@ function ClassesPage.build(content: ScrollingFrame)
 					12,
 					Theme.colors.muted
 				)
-				detail.Position = UDim2.fromOffset(12, 28)
-				detail.Size = UDim2.new(0.75, 0, 0, 22)
+				detail.Position = UDim2.fromOffset(12, if TOUCH then 30 else 28)
+				detail.Size = if TOUCH
+					then UDim2.new(1, -(12 + math.max(reserved, 12)), 0, 40)
+					else UDim2.new(0.75, 0, 0, 22)
+				if TOUCH then
+					detail.TextYAlignment = Enum.TextYAlignment.Top
+				end
 				detail.AutomaticSize = Enum.AutomaticSize.None
 				if owned[def.id] ~= nil then
 					local tag = Theme.label(
@@ -119,7 +143,7 @@ function ClassesPage.build(content: ScrollingFrame)
 						row,
 						Strings.get("classes_buy", classes.price),
 						Theme.colors.good,
-						UDim2.fromOffset(130, 36)
+						UDim2.fromOffset(130, if TOUCH then Theme.touchSize else 36)
 					)
 					buy.AnchorPoint = Vector2.new(1, 0.5)
 					buy.Position = UDim2.new(1, -10, 0.5, 0)

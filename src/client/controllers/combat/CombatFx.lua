@@ -13,6 +13,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AnimDef = require(Shared.logic.combat.AnimDef)
 local Ik = require(Shared.logic.combat.Ik)
 local Vec = require(Shared.logic.combat.Vec)
+local Profiles = require(Shared.logic.combat.Profiles)
+local VfxRules = require(Shared.logic.VfxRules)
+local VfxTexture = require(Shared.logic.VfxTexture)
 local VfxPool = require(script.Parent.Parent.VfxPool)
 local FxParticles = require(script.Parent.FxParticles)
 
@@ -78,14 +81,24 @@ function CombatFx.detail(position: Vector3, own: boolean?): number
 	return quality
 end
 
-function CombatFx.palette(profile: any): Look
+-- Palette d'une arme. La catégorie (donnée, ou déduite de l'arme du profil) impose la couleur de
+-- signature du skin « Animation » : coup normal en couleur principale, compétence en accent.
+function CombatFx.palette(profile: any, category: string?): Look
 	local function rgb(value: { number }): Color3
 		return Color3.fromRGB(value[1], value[2], value[3])
 	end
+	local weapon = Profiles.weapon(profile.id or "")
+	local main, accent, glow = VfxRules.signedPalette(
+		category or (weapon and weapon.category),
+		profile.theme,
+		profile.primary,
+		profile.secondary,
+		profile.glow
+	)
 	return {
-		primary = rgb(profile.primary),
-		secondary = rgb(profile.secondary),
-		glow = rgb(profile.glow),
+		primary = rgb(main),
+		secondary = rgb(accent),
+		glow = rgb(glow),
 		trail = profile.trail,
 		arc = profile.arc,
 		impact = profile.impact,
@@ -408,6 +421,17 @@ function CombatFx.arc(
 	local sweep = tip - outer[segments - 1]
 	if detail >= 2 and sweep.Magnitude > 0.05 then
 		local shards = look.arc == "eclats"
+		if shards then
+			-- Gerbe d'éclats pointus (texture dessinée seulement).
+			FxParticles.burst("shards", 1, {
+				position = tip,
+				color = look.glow,
+				color2 = look.primary,
+				size = 1.8,
+				life = 0.28,
+				box = Vector3.one * 0.4,
+			})
+		end
 		FxParticles.burst("spark", (if heavy then 4 else 2) * (if shards then 2 else 1), {
 			position = tip,
 			color = look.glow,
@@ -506,6 +530,14 @@ function CombatFx.trail(character: Model, look: Look, on: boolean)
 	})
 	active.MinLength = 0.04
 	active.Brightness = if style.emission > 0.5 then 1.6 else 1
+	-- Traînée dessinée (croissant selon le nom de traînée du thème) ; sans identifiant : couleur
+	-- unie, comme avant. Le nom de traînée suit la catégorie d'arme (Themes), donc sa signature.
+	local drawn = VfxTexture.custom(VfxTexture.keyFor("trail", look.trail))
+	active.Texture = drawn or ""
+	if drawn ~= nil then
+		active.TextureMode = Enum.TextureMode.Stretch
+		active.TextureLength = 1
+	end
 	active.Enabled = true
 end
 
@@ -858,6 +890,15 @@ function CombatFx.shockwave(
 			life = 0.4,
 			opacity = 0.75,
 		})
+		-- Fissures rayonnantes à plat (texture dessinée seulement).
+		FxParticles.burst("crack", 1, {
+			position = point + Vector3.new(0, 0.28, 0),
+			color = look.secondary:Lerp(look.glow, 0.3),
+			color2 = look.primary,
+			size = radius * 2.2,
+			life = 0.9,
+			opacity = 0.7,
+		})
 		if detail < 2 then
 			return
 		end
@@ -1185,6 +1226,17 @@ function CombatFx.circle(
 		life = duration * 1.1,
 		opacity = 0.6,
 	})
+	if detail == 3 then
+		-- Tourbillon posé dans le cercle (texture dessinée seulement).
+		FxParticles.burst("vortex", 1, {
+			position = point + Vector3.new(0, 0.3, 0),
+			color = look.primary,
+			color2 = look.glow,
+			size = radius * 1.4,
+			life = duration * 1.05,
+			opacity = 0.5,
+		})
+	end
 	if detail >= 2 then
 		FxParticles.stream("mote", 9 * detail, duration * 0.8, {
 			position = point + Vector3.new(0, 0.3, 0),
@@ -1809,10 +1861,26 @@ function CombatFx.wave(
 end
 
 -- Silhouettes laissées par une ruée ou une esquive.
+local SPEED_LINES_SIZE = 7 -- studs, diamètre des lignes de vitesse d'une esquive
+local SPEED_LINES_LIFE = 0.3 -- s
+
 function CombatFx.afterimage(character: Model, look: Look, own: boolean?)
 	local root = character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	if not root or CombatFx.detail(root.Position, own) < 2 then
 		return
+	end
+	-- Lignes de vitesse autour du corps (texture dessinée seulement ; rien sous « réduire les
+	-- mouvements »).
+	if not VfxPool.reducedMotion() then
+		FxParticles.burst("speed", 1, {
+			position = root.Position,
+			color = look.glow,
+			color2 = look.primary,
+			size = SPEED_LINES_SIZE,
+			life = SPEED_LINES_LIFE,
+			opacity = 0.65,
+			own = own,
+		})
 	end
 	local group = VfxPool.group(0.4)
 	for _, child in character:GetChildren() do

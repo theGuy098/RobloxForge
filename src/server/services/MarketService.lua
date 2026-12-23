@@ -17,7 +17,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ClassData = require(Shared.data.ClassData)
 local ConsumableData = require(Shared.data.ConsumableData)
-local ContinentData = require(Shared.data.ContinentData)
+local NpcData = require(Shared.data.NpcData)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local ItemStats = require(Shared.logic.ItemStats)
 local Market = require(Shared.logic.Market)
 local MarketData = require(Shared.data.MarketData)
@@ -60,6 +61,17 @@ local books: { [string]: Market.Book } = {}
 for _, cityId in MarketData.cities do
 	books[cityId] = market.newBook(cityId)
 end
+-- Le monde local de la place a ses propres villes (WorldPlaces) : chacune a son carnet, comme celles du continent.
+for _, place in WorldPlaces.cities(false) do
+	if books[place.id] == nil then
+		books[place.id] = market.newBook(place.id)
+	end
+end
+
+-- Mode du monde : règle unique WorldPlaces.isContinent (sans World, aucune ville n'est chargée : rien à placer).
+local function isContinent(): boolean
+	return WorldPlaces.isContinent(workspace:FindFirstChild("World"))
+end
 
 -- Joueurs dont le dépôt sauvegardé est chargé dans les carnets.
 local sessions: { [string]: Player } = {}
@@ -79,7 +91,7 @@ local function cityOf(player: Player): string?
 		return nil
 	end
 	local position = (root :: BasePart).Position
-	for _, city in ContinentData.cities do
+	for _, city in WorldPlaces.cities(isContinent()) do
 		if books[city.id] ~= nil then
 			local dx, dz = position.X - city.x, position.Z - city.z
 			if dx * dx + dz * dz <= city.radius * city.radius then
@@ -536,6 +548,8 @@ end
 
 -- Bâtiment du marché : même modèle dans chaque ville. Le bouton « Ouvrir le marché » ouvre la page côté client.
 local MARKET_OFFSET = Vector3.new(24, 0, 0)
+-- Hauteur d'où part le rayon qui cherche le sol (studs) : au-dessus de tout relief du continent.
+local MARKET_RAY_HEIGHT = 600
 local INK = Color3.fromRGB(70, 48, 30)
 local PARCHMENT = Color3.fromRGB(233, 220, 190)
 local LEATHER = Color3.fromRGB(110, 72, 44)
@@ -618,20 +632,39 @@ local function placeBuildings()
 	folder = Instance.new("Folder")
 	folder.Name = "MarcheVilles"
 	folder.Parent = workspace
-	local ContinentData = require(game:GetService("ReplicatedStorage").Shared.data.ContinentData)
+	local continent = isContinent()
 	local params = RaycastParams.new()
-	for _, city in ContinentData.cities do
+	if not continent then
+		-- Monde local : le sol seulement, pas les toits ni les arbres.
+		params.FilterType = Enum.RaycastFilterType.Include
+		params.FilterDescendantsInstances = { workspace.Terrain }
+	end
+	for _, city in WorldPlaces.cities(continent) do
 		if city.kind == "ville" or city.kind == "capitale" then
-			local origin = Vector3.new(city.x, 600, city.z) + MARKET_OFFSET
-			local hit = workspace:Raycast(origin, Vector3.new(0, -1200, 0), params)
-			local ground = if hit then hit.Position else Vector3.new(origin.X, city.y, origin.Z)
+			-- Monde local : emplacement dégagé relevé dans Studio (NpcData.marketSpots) ; sinon décalage fixe.
+			local spot = if continent then nil else NpcData.marketSpots[city.id]
+			local origin = if spot
+				then Vector3.new(spot.x, MARKET_RAY_HEIGHT, spot.z)
+				else Vector3.new(city.x, MARKET_RAY_HEIGHT, city.z) + MARKET_OFFSET
+			local hit = workspace:Raycast(origin, Vector3.new(0, -2 * MARKET_RAY_HEIGHT, 0), params)
+			local ground = if hit
+				then hit.Position
+				else Vector3.new(origin.X, city.y or 0, origin.Z)
 			buildMarketBuilding(ground, city.id).Parent = folder
 		end
 	end
 end
 
+-- Attente de Workspace.World au démarrage (s). init.server.lua le crée de façon synchrone avec son attribut
+-- `Continent` quand le lieu n'en a pas : dès qu'il existe, le mode est définitif, aucun délai à deviner.
+local WORLD_WAIT_SECONDS = 60
+
 function MarketService.start()
-	placeBuildings()
+	task.spawn(function()
+		if workspace:WaitForChild("World", WORLD_WAIT_SECONDS) then
+			placeBuildings()
+		end
+	end)
 	RemoteService.on("GetMarketState", function(player: Player): any
 		local data = DataService.get(player)
 		if data == nil or player.Parent ~= Players then

@@ -16,6 +16,7 @@ local ItemStats = require(Shared.logic.ItemStats)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local progression = Progression.new(ProgressionData.xp)
@@ -57,7 +58,7 @@ function ProgressionService.weaponFactor(player: Player): number
 	)
 end
 
-type KillListener = (player: Player, monsterLevel: number) -> ()
+type KillListener = (player: Player, monsterLevel: number, species: string?) -> ()
 local killListeners: { KillListener } = {}
 
 -- Photographie publique de l'état de progression, envoyée au client.
@@ -130,6 +131,8 @@ function ProgressionService.grant(player: Player, xpAmount: number, ecuAmount: n
 		local points = result.levelsGained * ProgressionData.stats.pointsPerLevel
 		data.unspentPoints += points
 		AuditLog.record("level_up", { userId = player.UserId, level = data.level, points = points })
+		-- Succès « Ascension » : un niveau gagné par montée (après l'enregistrement du niveau).
+		pcall(GameEvents.emit, player, "levelGained", { amount = result.levelsGained })
 		print(
 			string.format(
 				"[RobloxForge] %s : niveau %d (+%d points à répartir)",
@@ -143,8 +146,8 @@ function ProgressionService.grant(player: Player, xpAmount: number, ecuAmount: n
 	return result.levelsGained
 end
 
--- Abonnement aux morts de monstres : `callback(player, monsterLevel)` est appelé après chaque
--- récompense accordée. Renvoie une fonction qui annule l'abonnement.
+-- Abonnement aux morts de monstres : `callback(player, monsterLevel, species)` est appelé après chaque
+-- récompense accordée (`species` : espèce du monstre, nil si inconnue). Renvoie une fonction qui annule l'abonnement.
 function ProgressionService.onKill(callback: KillListener): () -> ()
 	table.insert(killListeners, callback)
 	return function()
@@ -155,8 +158,13 @@ function ProgressionService.onKill(callback: KillListener): () -> ()
 	end
 end
 
--- XP et Écus gagnés sur un monstre.
-function ProgressionService.rewardKill(player: Player, monsterLevel: number): (number, number)
+-- XP et Écus gagnés sur un monstre. `factor` : prime d'une créature rare (1 par défaut).
+function ProgressionService.rewardKill(
+	player: Player,
+	monsterLevel: number,
+	factor: number?,
+	species: string?
+): (number, number)
 	local data = DataService.get(player)
 	if data == nil then
 		return 0, 0
@@ -175,10 +183,12 @@ function ProgressionService.rewardKill(player: Player, monsterLevel: number): (n
 		)
 	)
 	ecus = math.floor(ecus * (1 + destiny.bonus(data.destiny, "ecus")) + 0.5)
+	local bonus = factor or 1
+	xp, ecus = math.floor(xp * bonus + 0.5), math.floor(ecus * bonus + 0.5)
 	ProgressionService.grant(player, xp, ecus)
 	-- Un abonné qui échoue ne doit ni annuler la récompense ni empêcher les autres.
 	for _, callback in table.clone(killListeners) do
-		local ok, err = (pcall :: any)(callback, player, monsterLevel)
+		local ok, err = (pcall :: any)(callback, player, monsterLevel, species)
 		if not ok then
 			warn("[ProgressionService] abonné onKill en erreur : " .. tostring(err))
 		end

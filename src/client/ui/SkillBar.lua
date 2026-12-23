@@ -13,9 +13,14 @@ local Skills = require(Shared.logic.Skills)
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
+local HudLayout = require(Shared.logic.HudLayout)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
 
 local SLOTS = 4
+local TIMER_TEXT_SIZE = 20 -- px : décompte de recharge, centré sur la case
+local LOCKED_TEXT_SIZE = 12 -- px : « Niv. N » d'une capacité verrouillée, sous le nom
+local LOCKED_NAME_SHARE = 0.55 -- part de la hauteur gardée au nom quand la case est verrouillée
 local KEYS = { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four }
 local KEYPAD = {
 	Enum.KeyCode.KeypadOne,
@@ -35,6 +40,8 @@ type Slot = {
 	timer: TextLabel,
 	stroke: UIStroke,
 	skill: any,
+	-- Dernier état affiché : les propriétés ne sont réécrites qu'au changement.
+	state: string,
 }
 
 local function skillList(): { any }
@@ -47,8 +54,11 @@ local function playerLevel(): number
 end
 
 function SkillBar.start()
-	local touch = UserInputService.TouchEnabled
-	local side = if touch then 62 else 66
+	local touch = TouchMode.isTouch()
+	-- Tactile : taille et position lues dans HudLayout (4 x 56 + 3 x 8 = 248 px, centré) ; le test
+	-- HudLayout.spec garantit qu'aucun bouton de combat ne la recouvre.
+	local side = if touch then HudLayout.SKILL_SIDE else 66
+	local style = HudLayout.style
 	local caster = skills.newCaster(os.clock())
 	local busy = false
 	local messageId = 0
@@ -61,22 +71,28 @@ function SkillBar.start()
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	local width = side * SLOTS + 8 * (SLOTS - 1)
-	local holder = Theme.frame(gui, Theme.colors.panel, UDim2.fromOffset(width, side + 36))
+	local holder = Theme.frame(
+		gui,
+		Theme.colors.panel,
+		UDim2.fromOffset(width, if touch then side else side + 36)
+	)
 	holder.BackgroundTransparency = 1
 	if touch then
-		-- À gauche du bouton d'attaque.
-		holder.AnchorPoint = Vector2.new(1, 1)
-		holder.Position = UDim2.new(1, -12, 1, -350)
+		-- Centré juste au-dessus de la barre d'état ; la rangée d'armure (ArmorSkillBar) est au-dessus.
+		TouchMode.place(holder, "skillbar")
 	else
 		holder.AnchorPoint = Vector2.new(0.5, 1)
 		holder.Position = UDim2.new(0.5, 0, 1, -96)
 	end
 
-	local message = Theme.label(holder, "", 14, Theme.colors.warn)
+	-- Message d'erreur sur la scène : crème à contour sombre (l'ambre sur fond clair ne dépasse pas 2,4:1).
+	local message = Theme.label(holder, "", 16, Theme.colors.cream)
 	message.TextXAlignment = Enum.TextXAlignment.Center
 	message.AnchorPoint = Vector2.new(0, 1)
-	message.Position = UDim2.fromOffset(0, -4)
-	message.TextStrokeTransparency = 0.4
+	-- Tactile : le message passe au-dessus de la rangée d'armure (48 px + 6 d'écart).
+	message.Position = UDim2.fromOffset(0, if touch then -58 else -4)
+	message.TextStrokeTransparency = 0.15
+	message.TextStrokeColor3 = Color3.fromRGB(20, 14, 10)
 
 	local energyBack, setEnergy = Theme.bar(holder, Color3.fromRGB(80, 180, 235), 14)
 	-- L'énergie s'affiche dans la barre d'état (StatusBar) ; cette barre-ci reste cachée.
@@ -149,13 +165,15 @@ function SkillBar.start()
 
 	for index = 1, SLOTS do
 		local button = Theme.button(holder, "", Theme.colors.panelAlt, UDim2.fromOffset(side, side))
-		button.Position = UDim2.fromOffset((index - 1) * (side + 8), 0)
+		button.Position = UDim2.fromOffset((index - 1) * (side + HudLayout.SKILL_GAP), 0)
 		button.ClipsDescendants = true
 		Theme.corner(button, 12)
 		local stroke = Instance.new("UIStroke")
 		stroke.Thickness = 2
 		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 		stroke.Parent = button
+		-- Appui : le bouton rétrécit et son contour passe à l'or (tactile et souris).
+		TouchMode.bindPress(button, stroke, Theme.colors.panel)
 
 		local name = Theme.label(button, "", 11)
 		name.Size = UDim2.new(1, -6, 1, -6)
@@ -164,6 +182,14 @@ function SkillBar.start()
 		name.TextXAlignment = Enum.TextXAlignment.Center
 		name.TextYAlignment = Enum.TextYAlignment.Center
 		name.TextStrokeTransparency = 0.5
+		if touch then
+			-- Boutons de 56 px : le nom se réduit pour tenir, sans passer sous 12 px.
+			name.TextScaled = true
+			local limit = Instance.new("UITextSizeConstraint")
+			limit.MinTextSize = 12
+			limit.MaxTextSize = 15
+			limit.Parent = name
+		end
 
 		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
@@ -171,7 +197,7 @@ function SkillBar.start()
 		shade.BackgroundTransparency = 0.35
 		shade.ZIndex = 2
 
-		local timer = Theme.label(button, "", 20)
+		local timer = Theme.label(button, "", TIMER_TEXT_SIZE)
 		timer.Font = Theme.fonts.title
 		timer.Size = UDim2.fromScale(1, 1)
 		timer.AutomaticSize = Enum.AutomaticSize.None
@@ -195,7 +221,41 @@ function SkillBar.start()
 			timer = timer,
 			stroke = stroke,
 			skill = nil,
+			state = "",
 		}
+	end
+
+	-- États d'un bouton : prêt, en recharge, énergie insuffisante, verrouillé (niveau). Les propriétés ne
+	-- sont écrites qu'au changement d'état ; les valeurs viennent de HudLayout.style.
+	local function setState(slot: Slot, state: string)
+		if slot.state == state then
+			return
+		end
+		slot.state = state
+		local unavailable = state == "energy" or state == "locked"
+		slot.shade.BackgroundTransparency = if unavailable
+			then style.unavailableTransparency
+			else style.shadeTransparency
+		slot.name.TextColor3 = if unavailable
+			then TouchMode.color(style.unavailableCaption)
+			else Theme.colors.text
+		-- Le nom d'une capacité en recharge reste lisible (l'ancien 0,7 le rendait presque invisible).
+		slot.name.TextTransparency = if state == "cooling" then 0.4 else 0
+		slot.name.TextStrokeTransparency = if unavailable then 0.2 else 0.5
+		slot.stroke.Transparency = if unavailable then 0.45 else 0
+		-- Verrouillé : le nom reste lisible en haut et « Niv. N » se range dessous en 12 px. Écrits l'un sur
+		-- l'autre (nom + « Niv. 5 » en 20 px), ils devenaient illisibles (mesuré à l'essai complet sur 666 x 374).
+		local locked = state == "locked"
+		slot.name.Size = if locked
+			then UDim2.new(1, -6, LOCKED_NAME_SHARE, -3)
+			else UDim2.new(1, -6, 1, -6)
+		slot.timer.Size = if locked
+			then UDim2.fromScale(1, 1 - LOCKED_NAME_SHARE)
+			else UDim2.fromScale(1, 1)
+		slot.timer.Position = if locked
+			then UDim2.fromScale(0, LOCKED_NAME_SHARE)
+			else UDim2.fromScale(0, 0)
+		slot.timer.TextSize = if locked then LOCKED_TEXT_SIZE else TIMER_TEXT_SIZE
 	end
 
 	local function rebuild()
@@ -242,21 +302,25 @@ function SkillBar.start()
 				continue
 			end
 			if level < skill.level then
+				setState(slot, "locked")
 				slot.shade.Size = UDim2.fromScale(1, 1)
 				slot.timer.Text = Strings.get("skill_locked", skill.level)
-				slot.name.TextTransparency = 0.6
 				continue
 			end
-			slot.name.TextTransparency = 0
 			local remaining = skills.cooldownRemaining(caster, skill.id, now)
 			if remaining > 0 then
+				setState(slot, "cooling")
 				slot.shade.Size = UDim2.fromScale(1, math.min(1, remaining / skill.cooldown))
 				slot.timer.Text = tostring(math.ceil(remaining))
-				slot.name.TextTransparency = 0.7
-			else
+			elseif caster.resource < skill.cost then
+				-- Pas assez d'énergie : voile entier plus léger, nom grisé, contour atténué.
+				setState(slot, "energy")
+				slot.shade.Size = UDim2.fromScale(1, 1)
 				slot.timer.Text = ""
-				-- Voile complet mais léger : pas assez d'énergie.
-				slot.shade.Size = UDim2.fromScale(1, if caster.resource < skill.cost then 1 else 0)
+			else
+				setState(slot, "ready")
+				slot.shade.Size = UDim2.fromScale(1, 0)
+				slot.timer.Text = ""
 			end
 		end
 	end)

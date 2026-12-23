@@ -13,6 +13,8 @@ local ContinentData = require(Shared.data.ContinentData)
 local GatherBuilder = require(Shared.logic.GatherBuilder)
 local GatherData = require(Shared.data.GatherData)
 local GatherPlan = require(Shared.logic.GatherPlan)
+local LocalZones = require(Shared.logic.LocalZones)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local MaterialData = require(Shared.data.MaterialData)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local DestinyService = require(script.Parent.DestinyService)
@@ -47,6 +49,15 @@ local REGION_TINT: { [string]: Color3 } = {
 	antique_couronne = Color3.fromRGB(180, 150, 210),
 }
 
+-- Région de récolte d'un point : celle du continent, ou dans la place locale celle de la ville la plus proche
+-- (le plan de points est tiré d'après le continent : à ces coordonnées il annonce l'Antique Couronne).
+local function regionOf(node: GatherPlan.Node): string
+	if WorldPlaces.isContinent(Workspace:FindFirstChild("World")) then
+		return node.region
+	end
+	return LocalZones.regionAt(node.x, node.z)
+end
+
 local function groundFor(x: number, z: number, ray: RaycastParams): Vector3?
 	local hit = Workspace:Raycast(Vector3.new(x, 3000, z), Vector3.new(0, -3600, 0), ray)
 	if hit and hit.Material ~= Enum.Material.Water then
@@ -80,7 +91,8 @@ local function onTrigger(model: Model, node: GatherPlan.Node, player: Player)
 	local rng = function(): number
 		return random:NextNumber()
 	end
-	local material = GatherPlan.pick(GatherData, MaterialData.bySource, node.kind, node.region, rng)
+	local material =
+		GatherPlan.pick(GatherData, MaterialData.bySource, node.kind, regionOf(node), rng)
 	if material == nil then
 		return
 	end
@@ -110,7 +122,7 @@ local function onTrigger(model: Model, node: GatherPlan.Node, player: Player)
 end
 
 local function spawn(node: GatherPlan.Node, position: Vector3)
-	local tint = REGION_TINT[node.region] or TINTS[node.kind]
+	local tint = REGION_TINT[regionOf(node)] or TINTS[node.kind]
 	if node.kind == "minerai" or node.kind == "champ" then
 		tint = TINTS[node.kind]
 	end

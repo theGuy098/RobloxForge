@@ -2,8 +2,13 @@
 -- Réserve de pièces réutilisées par les indicateurs de zone et les mises en scène, avec une seule
 -- boucle d'animation. Un « groupe » rend toutes ses pièces d'un coup à la fin de sa vie.
 
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
+
+local VfxRules = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxRules)
 
 export type Group = {
 	dead: boolean,
@@ -23,6 +28,72 @@ local MAX_PARKED = 160
 local AWAY = CFrame.new(0, 100000, 0)
 
 local VfxPool = {}
+
+---------------------------------------------------------------------------------------------------
+-- Réduction de mouvement : réglage de Roblox ou attribut « ReducedMotion » posé par l'application.
+-- Coupe les flashs, les teintes d'écran et les variations de champ de vision.
+
+function VfxPool.reducedMotion(): boolean
+	local player = Players.LocalPlayer
+	return GuiService.ReducedMotionEnabled
+		or (player ~= nil and player:GetAttribute("ReducedMotion") == true)
+end
+
+---------------------------------------------------------------------------------------------------
+-- Comptabilité des particules vivantes (tous les ParticleEmitter des effets passent par ici).
+-- Chaque émission réserve `count` particules jusqu'à la fin de leur vie estimée. Le plafond suit le
+-- préréglage de qualité (VfxRules.particleCap) : 100 / 150 / 280 / 400.
+
+type Reservation = { expires: number, count: number }
+
+local reservations: { Reservation } = {}
+local reservedLive = 0
+-- Tant qu'aucun fournisseur n'est branché, le plafond prudent de la qualité « bas » s'applique.
+local capProvider: (() -> number)? = nil
+local DEFAULT_CAP = VfxRules.particleCap("bas")
+
+-- `provider` renvoie le plafond courant (appelé à chaque réservation : le préréglage peut changer).
+function VfxPool.setParticleCapProvider(provider: () -> number)
+	capProvider = provider
+end
+
+function VfxPool.particleCap(): number
+	local provider = capProvider
+	if provider == nil then
+		return DEFAULT_CAP
+	end
+	local ok, value = pcall(provider)
+	return if ok and type(value) == "number" and value > 0 then value else DEFAULT_CAP
+end
+
+local function prune(now: number)
+	for i = #reservations, 1, -1 do
+		local entry = reservations[i]
+		if entry.expires <= now then
+			reservedLive -= entry.count
+			table.remove(reservations, i)
+		end
+	end
+end
+
+-- Particules actuellement vivantes (estimation par durées de vie).
+function VfxPool.liveParticles(): number
+	prune(os.clock())
+	return reservedLive
+end
+
+-- Demande `requested` particules vivant `life` secondes. Renvoie le nombre accordé (0 si le plafond
+-- est atteint). `own` : effet du joueur local, qui garde une réserve (VfxRules.admitParticles).
+function VfxPool.reserveParticles(requested: number, life: number, own: boolean): number
+	local now = os.clock()
+	prune(now)
+	local granted = VfxRules.admitParticles(reservedLive, requested, VfxPool.particleCap(), own)
+	if granted > 0 then
+		reservedLive += granted
+		table.insert(reservations, { expires = now + life, count = granted })
+	end
+	return granted
+end
 
 local parked: { [string]: { BasePart } } = {}
 local shapes: { [BasePart]: string } = {}

@@ -531,8 +531,21 @@ return function()
 				)
 				egal(choix.anim, "m1", morphotype)
 				egal(choix.duree, duree, morphotype .. " durée passée au module")
-				if math.abs(choix.t - coup * 0.5) > 1e-9 then
-					error(morphotype .. " : t = " .. choix.t, 0)
+				if coup <= 0.6 then
+					if math.abs(choix.t - coup * 0.5) > 1e-9 then
+						error(morphotype .. " : t = " .. choix.t, 0)
+					end
+				else
+					-- Coup après la préparation du serveur : la préparation du geste est accélérée (Poses.instantM1)
+					-- pour que le coup tombe quand le serveur frappe, à 0,6 s.
+					local impact =
+						Poses.choisir(morphotype, entree({ attaque = attaque("m1", 0.6) }))
+					if math.abs(impact.t - coup) > 1e-9 then
+						error(
+							morphotype .. " : impact à t = " .. impact.t .. " au lieu de " .. coup,
+							0
+						)
+					end
 				end
 				-- Geste fini : retour à l'état continu.
 				local apres = Poses.choisir(

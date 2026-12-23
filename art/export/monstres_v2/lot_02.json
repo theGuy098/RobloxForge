@@ -1,0 +1,1862 @@
+{
+ "lot": "lot_02",
+ "glb": "lot_02.glb",
+ "octets": 242624,
+ "especes": [
+  {
+   "id": "vieux_crabe_roi",
+   "nom": "Vieux Crabe-Roi",
+   "region": "rives",
+   "boss": true,
+   "sous_famille": "crabe",
+   "morphotype": "Crustace",
+   "taille_bestiaire": 9.4,
+   "hauteur": 9.4,
+   "bas": 0.0,
+   "largeur": 20.851,
+   "echelle_appliquee": 1.0425,
+   "finesse": 0.8,
+   "triangles": 4996,
+   "pieces": 33,
+   "pivots": {
+    "Corps": [
+     0.0,
+     1.1906,
+     3.4404
+    ],
+    "P1CuisseD": [
+     -4.2744,
+     -0.686,
+     3.1276
+    ],
+    "P1CuisseG": [
+     4.2744,
+     -0.686,
+     3.1276
+    ],
+    "P1TarseD": [
+     -7.2978,
+     -0.4775,
+     5.0042
+    ],
+    "P1TarseG": [
+     7.2978,
+     -0.4775,
+     5.0042
+    ],
+    "P2CuisseD": [
+     -4.2744,
+     0.8778,
+     3.1276
+    ],
+    "P2CuisseG": [
+     4.2744,
+     0.8778,
+     3.1276
+    ],
+    "P2TarseD": [
+     -7.2978,
+     0.982,
+     5.0042
+    ],
+    "P2TarseG": [
+     7.2978,
+     0.982,
+     5.0042
+    ],
+    "P3CuisseD": [
+     -4.2744,
+     2.4416,
+     3.1276
+    ],
+    "P3CuisseG": [
+     4.2744,
+     2.4416,
+     3.1276
+    ],
+    "P3TarseD": [
+     -7.2978,
+     2.4416,
+     5.0042
+    ],
+    "P3TarseG": [
+     7.2978,
+     2.4416,
+     5.0042
+    ],
+    "PinceBrasD": [
+     -3.7531,
+     -1.4158,
+     3.5446
+    ],
+    "PinceBrasG": [
+     3.7531,
+     -1.4158,
+     3.5446
+    ],
+    "PinceMainD": [
+     -6.151,
+     -3.3966,
+     5.734
+    ],
+    "PinceMainG": [
+     6.151,
+     -3.3966,
+     5.734
+    ],
+    "Racine": [
+     0.0,
+     0.982,
+     -0.1043
+    ],
+    "Tete": [
+     0.0,
+     -2.7711,
+     3.8053
+    ]
+   },
+   "roles": {
+    "carapace": {
+     "rgb": [
+      92,
+      56,
+      56
+     ],
+     "mat": "Slate"
+    },
+    "plaque": {
+     "rgb": [
+      150,
+      86,
+      64
+     ],
+     "mat": "Slate"
+    },
+    "couronne": {
+     "rgb": [
+      232,
+      124,
+      104
+     ],
+     "mat": "Slate"
+    },
+    "pattes": {
+     "rgb": [
+      172,
+      100,
+      68
+     ],
+     "mat": "Slate"
+    },
+    "ventre": {
+     "rgb": [
+      190,
+      174,
+      140
+     ],
+     "mat": "Sand"
+    },
+    "ivoire": {
+     "rgb": [
+      226,
+      216,
+      190
+     ],
+     "mat": "Sand"
+    },
+    "algue": {
+     "rgb": [
+      64,
+      88,
+      64
+     ],
+     "mat": "Fabric"
+    },
+    "oeil": {
+     "rgb": [
+      104,
+      190,
+      172
+     ],
+     "mat": "Neon"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    },
+    "coquille": {
+     "rgb": [
+      175,
+      152,
+      104
+     ],
+     "mat": "Sand"
+    }
+   },
+   "parties": {
+    "Corps": {
+     "algue": [
+      0.1146,
+      2.7181,
+      3.2524
+     ],
+     "carapace": [
+      0.0,
+      1.0699,
+      4.0138
+     ],
+     "coquille": [
+      0.2662,
+      2.0307,
+      5.9046
+     ],
+     "couronne": [
+      0.0093,
+      0.6694,
+      7.1576
+     ],
+     "ivoire": [
+      0.0736,
+      1.9019,
+      6.8174
+     ],
+     "plaque": [
+      0.0,
+      1.4917,
+      5.4544
+     ],
+     "sombre": [
+      0.4203,
+      1.0293,
+      5.3034
+     ],
+     "ventre": [
+      0.0,
+      1.2948,
+      3.0755
+     ]
+    },
+    "P1CuisseD": {
+     "pattes": [
+      -5.8346,
+      -0.6563,
+      3.9771
+     ]
+    },
+    "P1CuisseG": {
+     "pattes": [
+      5.8346,
+      -0.6801,
+      3.9607
+     ]
+    },
+    "P1TarseD": {
+     "pattes": [
+      -8.3899,
+      -0.4659,
+      2.7458
+     ]
+    },
+    "P1TarseG": {
+     "pattes": [
+      8.3899,
+      -0.4691,
+      2.7458
+     ]
+    },
+    "P2CuisseD": {
+     "pattes": [
+      -5.9405,
+      0.8778,
+      3.9815
+     ]
+    },
+    "P2CuisseG": {
+     "pattes": [
+      5.9405,
+      0.8778,
+      3.9523
+     ]
+    },
+    "P2TarseD": {
+     "pattes": [
+      -8.6505,
+      0.982,
+      2.7458
+     ]
+    },
+    "P2TarseG": {
+     "ivoire": [
+      8.0447,
+      0.982,
+      5.7513
+     ],
+     "pattes": [
+      8.6505,
+      0.982,
+      2.7458
+     ]
+    },
+    "P3CuisseD": {
+     "pattes": [
+      -6.046,
+      3.3966,
+      3.9837
+     ]
+    },
+    "P3CuisseG": {
+     "pattes": [
+      6.046,
+      3.3664,
+      3.9536
+     ]
+    },
+    "P3TarseD": {
+     "pattes": [
+      -8.8715,
+      3.4698,
+      2.7458
+     ]
+    },
+    "P3TarseG": {
+     "pattes": [
+      8.8715,
+      3.4698,
+      2.7458
+     ]
+    },
+    "PinceBrasD": {
+     "carapace": [
+      -4.5556,
+      -2.057,
+      4.7071
+     ]
+    },
+    "PinceBrasG": {
+     "carapace": [
+      4.4375,
+      -1.9472,
+      4.8059
+     ]
+    },
+    "PinceMainD": {
+     "carapace": [
+      -6.2597,
+      -3.7393,
+      7.1195
+     ],
+     "ivoire": [
+      -7.1884,
+      -4.7713,
+      8.0798
+     ],
+     "plaque": [
+      -6.2738,
+      -3.7302,
+      7.7692
+     ]
+    },
+    "PinceMainG": {
+     "carapace": [
+      6.3935,
+      -3.5497,
+      7.3915
+     ],
+     "ivoire": [
+      7.5327,
+      -4.6021,
+      8.6089
+     ],
+     "plaque": [
+      6.3157,
+      -3.543,
+      8.2517
+     ]
+    },
+    "Tete": {
+     "carapace": [
+      0.0,
+      -3.0671,
+      4.3706
+     ],
+     "ivoire": [
+      0.0,
+      -4.014,
+      2.9656
+     ],
+     "oeil": [
+      0.0,
+      -3.8345,
+      4.4516
+     ],
+     "sombre": [
+      0.0062,
+      -3.9087,
+      4.3213
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_vieux_crabe_roi__Corps__algue": {
+     "articulation": "Corps",
+     "role": "algue",
+     "tris": 192,
+     "centre": [
+      0.1146,
+      2.7181,
+      3.2524
+     ],
+     "taille": [
+      8.7562,
+      3.8881,
+      2.6412
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Corps__carapace": {
+     "articulation": "Corps",
+     "role": "carapace",
+     "tris": 190,
+     "centre": [
+      0.0,
+      1.0699,
+      4.0138
+     ],
+     "taille": [
+      10.7321,
+      8.5816,
+      4.0659
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Corps__coquille": {
+     "articulation": "Corps",
+     "role": "coquille",
+     "tris": 82,
+     "centre": [
+      0.2662,
+      2.0307,
+      5.9046
+     ],
+     "taille": [
+      5.8598,
+      3.034,
+      1.3267
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Corps__couronne": {
+     "articulation": "Corps",
+     "role": "couronne",
+     "tris": 246,
+     "centre": [
+      0.0093,
+      0.6694,
+      7.1576
+     ],
+     "taille": [
+      4.743,
+      3.8608,
+      3.386
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Corps__ivoire": {
+     "articulation": "Corps",
+     "role": "ivoire",
+     "tris": 1422,
+     "centre": [
+      0.0736,
+      1.9019,
+      6.8174
+     ],
+     "taille": [
+      8.6715,
+      6.3872,
+      4.5868
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Corps__plaque": {
+     "articulation": "Corps",
+     "role": "plaque",
+     "tris": 396,
+     "centre": [
+      0.0,
+      1.4917,
+      5.4544
+     ],
+     "taille": [
+      9.3429,
+      6.2873,
+      1.4997
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Corps__sombre": {
+     "articulation": "Corps",
+     "role": "sombre",
+     "tris": 132,
+     "centre": [
+      0.4203,
+      1.0293,
+      5.3034
+     ],
+     "taille": [
+      7.1983,
+      4.9948,
+      1.3376
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Corps__ventre": {
+     "articulation": "Corps",
+     "role": "ventre",
+     "tris": 80,
+     "centre": [
+      0.0,
+      1.2948,
+      3.0755
+     ],
+     "taille": [
+      8.6755,
+      6.7423,
+      1.8766
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P1CuisseD__pattes": {
+     "articulation": "P1CuisseD",
+     "role": "pattes",
+     "tris": 71,
+     "centre": [
+      -5.8346,
+      -0.6563,
+      3.9771
+     ],
+     "taille": [
+      4.1632,
+      1.2637,
+      2.9032
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P1CuisseG__pattes": {
+     "articulation": "P1CuisseG",
+     "role": "pattes",
+     "tris": 71,
+     "centre": [
+      5.8346,
+      -0.6801,
+      3.9607
+     ],
+     "taille": [
+      4.1632,
+      1.216,
+      2.8703
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P1TarseD__pattes": {
+     "articulation": "P1TarseD",
+     "role": "pattes",
+     "tris": 51,
+     "centre": [
+      -8.3899,
+      -0.4659,
+      2.7458
+     ],
+     "taille": [
+      2.6114,
+      0.998,
+      5.4916
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P1TarseG__pattes": {
+     "articulation": "P1TarseG",
+     "role": "pattes",
+     "tris": 51,
+     "centre": [
+      8.3899,
+      -0.4691,
+      2.7458
+     ],
+     "taille": [
+      2.6114,
+      0.9916,
+      5.4916
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P2CuisseD__pattes": {
+     "articulation": "P2CuisseD",
+     "role": "pattes",
+     "tris": 71,
+     "centre": [
+      -5.9405,
+      0.8778,
+      3.9815
+     ],
+     "taille": [
+      4.375,
+      1.2041,
+      2.9119
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P2CuisseG__pattes": {
+     "articulation": "P2CuisseG",
+     "role": "pattes",
+     "tris": 71,
+     "centre": [
+      5.9405,
+      0.8778,
+      3.9523
+     ],
+     "taille": [
+      4.375,
+      1.2041,
+      2.8535
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P2TarseD__pattes": {
+     "articulation": "P2TarseD",
+     "role": "pattes",
+     "tris": 51,
+     "centre": [
+      -8.6505,
+      0.982,
+      2.7458
+     ],
+     "taille": [
+      2.7157,
+      0.9748,
+      5.4916
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P2TarseG__ivoire": {
+     "articulation": "P2TarseG",
+     "role": "ivoire",
+     "tris": 6,
+     "centre": [
+      8.0447,
+      0.982,
+      5.7513
+     ],
+     "taille": [
+      0.3827,
+      0.3753,
+      0.591
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P2TarseG__pattes": {
+     "articulation": "P2TarseG",
+     "role": "pattes",
+     "tris": 51,
+     "centre": [
+      8.6505,
+      0.982,
+      2.7458
+     ],
+     "taille": [
+      2.7157,
+      0.9748,
+      5.4916
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P3CuisseD__pattes": {
+     "articulation": "P3CuisseD",
+     "role": "pattes",
+     "tris": 142,
+     "centre": [
+      -6.046,
+      3.3966,
+      3.9837
+     ],
+     "taille": [
+      4.586,
+      3.1141,
+      2.9163
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P3CuisseG__pattes": {
+     "articulation": "P3CuisseG",
+     "role": "pattes",
+     "tris": 142,
+     "centre": [
+      6.046,
+      3.3664,
+      3.9536
+     ],
+     "taille": [
+      4.586,
+      3.0538,
+      2.856
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P3TarseD__pattes": {
+     "articulation": "P3TarseD",
+     "role": "pattes",
+     "tris": 102,
+     "centre": [
+      -8.8715,
+      3.4698,
+      2.7458
+     ],
+     "taille": [
+      3.1079,
+      3.0312,
+      5.4916
+     ]
+    },
+    "Monstre_vieux_crabe_roi__P3TarseG__pattes": {
+     "articulation": "P3TarseG",
+     "role": "pattes",
+     "tris": 102,
+     "centre": [
+      8.8715,
+      3.4698,
+      2.7458
+     ],
+     "taille": [
+      3.1079,
+      3.0312,
+      5.4916
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceBrasD__carapace": {
+     "articulation": "PinceBrasD",
+     "role": "carapace",
+     "tris": 114,
+     "centre": [
+      -4.5556,
+      -2.057,
+      4.7071
+     ],
+     "taille": [
+      2.7244,
+      2.5751,
+      3.6176
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceBrasG__carapace": {
+     "articulation": "PinceBrasG",
+     "role": "carapace",
+     "tris": 114,
+     "centre": [
+      4.4375,
+      -1.9472,
+      4.8059
+     ],
+     "taille": [
+      2.6925,
+      2.5495,
+      4.0091
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceMainD__carapace": {
+     "articulation": "PinceMainD",
+     "role": "carapace",
+     "tris": 144,
+     "centre": [
+      -6.2597,
+      -3.7393,
+      7.1195
+     ],
+     "taille": [
+      2.6924,
+      2.979,
+      3.3966
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceMainD__ivoire": {
+     "articulation": "PinceMainD",
+     "role": "ivoire",
+     "tris": 16,
+     "centre": [
+      -7.1884,
+      -4.7713,
+      8.0798
+     ],
+     "taille": [
+      1.0694,
+      1.1788,
+      1.3758
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceMainD__plaque": {
+     "articulation": "PinceMainD",
+     "role": "plaque",
+     "tris": 108,
+     "centre": [
+      -6.2738,
+      -3.7302,
+      7.7692
+     ],
+     "taille": [
+      1.636,
+      1.7393,
+      1.4212
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceMainG__carapace": {
+     "articulation": "PinceMainG",
+     "role": "carapace",
+     "tris": 146,
+     "centre": [
+      6.3935,
+      -3.5497,
+      7.3915
+     ],
+     "taille": [
+      3.4291,
+      3.1731,
+      3.68
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceMainG__ivoire": {
+     "articulation": "PinceMainG",
+     "role": "ivoire",
+     "tris": 16,
+     "centre": [
+      7.5327,
+      -4.6021,
+      8.6089
+     ],
+     "taille": [
+      1.3161,
+      1.2153,
+      1.5822
+     ]
+    },
+    "Monstre_vieux_crabe_roi__PinceMainG__plaque": {
+     "articulation": "PinceMainG",
+     "role": "plaque",
+     "tris": 108,
+     "centre": [
+      6.3157,
+      -3.543,
+      8.2517
+     ],
+     "taille": [
+      2.0002,
+      1.8814,
+      1.6344
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Tete__carapace": {
+     "articulation": "Tete",
+     "role": "carapace",
+     "tris": 154,
+     "centre": [
+      0.0,
+      -3.0671,
+      4.3706
+     ],
+     "taille": [
+      3.8623,
+      1.3956,
+      1.2671
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Tete__ivoire": {
+     "articulation": "Tete",
+     "role": "ivoire",
+     "tris": 84,
+     "centre": [
+      0.0,
+      -4.014,
+      2.9656
+     ],
+     "taille": [
+      2.4279,
+      1.3716,
+      1.0798
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 96,
+     "centre": [
+      0.0,
+      -3.8345,
+      4.4516
+     ],
+     "taille": [
+      2.4698,
+      0.5479,
+      0.6672
+     ]
+    },
+    "Monstre_vieux_crabe_roi__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 174,
+     "centre": [
+      0.0062,
+      -3.9087,
+      4.3213
+     ],
+     "taille": [
+      3.1738,
+      1.9517,
+      2.5959
+     ]
+    }
+   },
+   "avertissements": []
+  },
+  {
+   "id": "meunier_fendu",
+   "nom": "Meunier Fendu",
+   "region": "champs_de_sel",
+   "boss": true,
+   "sous_famille": "golem_falaise",
+   "morphotype": "Massif",
+   "taille_bestiaire": 10.4,
+   "hauteur": 10.4,
+   "bas": -0.0,
+   "largeur": 8.166,
+   "echelle_appliquee": 0.9115,
+   "finesse": 1.0,
+   "triangles": 3992,
+   "pieces": 38,
+   "pivots": {
+    "Bassin": [
+     0.0,
+     -0.1318,
+     3.1265
+    ],
+    "CoudeD": [
+     -2.7346,
+     -0.4964,
+     4.038
+    ],
+    "CoudeG": [
+     2.7346,
+     -0.4964,
+     4.038
+    ],
+    "EpauleD": [
+     -2.37,
+     -0.3141,
+     5.7699
+    ],
+    "EpauleG": [
+     2.37,
+     -0.3141,
+     5.7699
+    ],
+    "GenouD": [
+     -1.0938,
+     -0.3141,
+     1.5769
+    ],
+    "GenouG": [
+     1.0938,
+     -0.3141,
+     1.5769
+    ],
+    "HancheD": [
+     -1.0027,
+     -0.1318,
+     2.9442
+    ],
+    "HancheG": [
+     1.0027,
+     -0.1318,
+     2.9442
+    ],
+    "PiedD": [
+     -1.1394,
+     -0.1318,
+     0.6654
+    ],
+    "PiedG": [
+     1.1394,
+     -0.1318,
+     0.6654
+    ],
+    "PoingD": [
+     -2.7346,
+     -0.861,
+     2.3973
+    ],
+    "PoingG": [
+     2.7346,
+     -0.861,
+     2.3973
+    ],
+    "Poitrine": [
+     0.0,
+     -0.3141,
+     3.5823
+    ],
+    "Racine": [
+     0.0,
+     -0.1318,
+     0.2096
+    ],
+    "Tete": [
+     0.0,
+     -0.5876,
+     6.4991
+    ]
+   },
+   "roles": {
+    "pierre": {
+     "rgb": [
+      176,
+      160,
+      132
+     ],
+     "mat": "Slate"
+    },
+    "pierre2": {
+     "rgb": [
+      128,
+      138,
+      104
+     ],
+     "mat": "Slate"
+    },
+    "toile": {
+     "rgb": [
+      226,
+      190,
+      118
+     ],
+     "mat": "Fabric"
+    },
+    "bois": {
+     "rgb": [
+      96,
+      70,
+      50
+     ],
+     "mat": "Wood"
+    },
+    "corde": {
+     "rgb": [
+      176,
+      148,
+      100
+     ],
+     "mat": "Fabric"
+    },
+    "fer": {
+     "rgb": [
+      110,
+      112,
+      118
+     ],
+     "mat": "Metal"
+    },
+    "oeil": {
+     "rgb": [
+      236,
+      164,
+      60
+     ],
+     "mat": "Neon"
+    },
+    "sombre": {
+     "rgb": [
+      62,
+      52,
+      52
+     ],
+     "mat": "SmoothPlastic"
+    }
+   },
+   "parties": {
+    "Bassin": {
+     "fer": [
+      0.0142,
+      -0.1424,
+      3.6045
+     ],
+     "pierre2": [
+      -0.0,
+      -0.1318,
+      3.1265
+     ],
+     "toile": [
+      0.0223,
+      -1.4535,
+      2.2834
+     ]
+    },
+    "CoudeD": {
+     "corde": [
+      -2.7346,
+      -0.9096,
+      3.4
+     ],
+     "pierre": [
+      -2.7346,
+      -0.6139,
+      3.4436
+     ]
+    },
+    "CoudeG": {
+     "corde": [
+      2.7346,
+      -0.9096,
+      3.4
+     ],
+     "pierre": [
+      2.7346,
+      -0.6139,
+      3.4436
+     ]
+    },
+    "EpauleD": {
+     "fer": [
+      -3.1192,
+      -0.3141,
+      6.3183
+     ],
+     "pierre": [
+      -2.4853,
+      -0.3334,
+      5.0103
+     ],
+     "pierre2": [
+      -2.8257,
+      -0.3141,
+      6.2257
+     ]
+    },
+    "EpauleG": {
+     "fer": [
+      3.1192,
+      -0.3141,
+      6.3183
+     ],
+     "pierre": [
+      2.4853,
+      -0.3334,
+      5.0103
+     ],
+     "pierre2": [
+      2.8257,
+      -0.3141,
+      6.2257
+     ]
+    },
+    "GenouD": {
+     "corde": [
+      -1.0938,
+      -0.7046,
+      1.0983
+     ],
+     "pierre": [
+      -1.0938,
+      -0.2626,
+      1.3267
+     ]
+    },
+    "GenouG": {
+     "corde": [
+      1.0938,
+      -0.7046,
+      1.0983
+     ],
+     "pierre": [
+      1.0938,
+      -0.2626,
+      1.3267
+     ]
+    },
+    "HancheD": {
+     "pierre2": [
+      -1.0027,
+      -0.1552,
+      2.3416
+     ],
+     "toile": [
+      -1.0482,
+      -1.0433,
+      2.2606
+     ]
+    },
+    "HancheG": {
+     "pierre2": [
+      1.0027,
+      -0.1552,
+      2.3416
+     ],
+     "toile": [
+      1.0482,
+      -1.0433,
+      2.2606
+     ]
+    },
+    "PiedD": {
+     "pierre2": [
+      -1.1394,
+      -0.5028,
+      0.6289
+     ]
+    },
+    "PiedG": {
+     "pierre2": [
+      1.1394,
+      -0.5028,
+      0.6289
+     ]
+    },
+    "PoingD": {
+     "fer": [
+      -2.7346,
+      -1.1835,
+      2.4976
+     ],
+     "pierre2": [
+      -2.7346,
+      -0.9476,
+      2.0783
+     ]
+    },
+    "PoingG": {
+     "fer": [
+      2.7346,
+      -1.1835,
+      2.4976
+     ],
+     "pierre2": [
+      2.7346,
+      -0.9476,
+      2.0783
+     ]
+    },
+    "Poitrine": {
+     "bois": [
+      0.0,
+      1.3494,
+      6.3168
+     ],
+     "oeil": [
+      0.0329,
+      -1.8604,
+      5.8586
+     ],
+     "pierre": [
+      0.0,
+      -0.3141,
+      5.3142
+     ],
+     "pierre2": [
+      -0.0,
+      -0.3466,
+      6.1254
+     ],
+     "sombre": [
+      -0.0446,
+      -1.4785,
+      5.866
+     ],
+     "toile": [
+      0.0,
+      1.7459,
+      6.3168
+     ]
+    },
+    "Tete": {
+     "oeil": [
+      -0.0,
+      -1.5811,
+      7.1645
+     ],
+     "pierre": [
+      0.0,
+      -0.6787,
+      7.0005
+     ],
+     "pierre2": [
+      0.0,
+      -1.2857,
+      6.7908
+     ],
+     "sombre": [
+      -0.0033,
+      -1.4991,
+      7.1097
+     ],
+     "toile": [
+      -0.4324,
+      -0.6954,
+      8.2319
+     ]
+    }
+   },
+   "maillages": {
+    "Monstre_meunier_fendu__Bassin__fer": {
+     "articulation": "Bassin",
+     "role": "fer",
+     "tris": 70,
+     "centre": [
+      0.0142,
+      -0.1424,
+      3.6045
+     ],
+     "taille": [
+      3.873,
+      2.8287,
+      0.2894
+     ]
+    },
+    "Monstre_meunier_fendu__Bassin__pierre2": {
+     "articulation": "Bassin",
+     "role": "pierre2",
+     "tris": 100,
+     "centre": [
+      -0.0,
+      -0.1318,
+      3.1265
+     ],
+     "taille": [
+      3.3809,
+      2.5523,
+      1.7319
+     ]
+    },
+    "Monstre_meunier_fendu__Bassin__toile": {
+     "articulation": "Bassin",
+     "role": "toile",
+     "tris": 79,
+     "centre": [
+      0.0223,
+      -1.4535,
+      2.2834
+     ],
+     "taille": [
+      1.7784,
+      0.3148,
+      2.7801
+     ]
+    },
+    "Monstre_meunier_fendu__CoudeD__corde": {
+     "articulation": "CoudeD",
+     "role": "corde",
+     "tris": 40,
+     "centre": [
+      -2.7346,
+      -0.9096,
+      3.4
+     ],
+     "taille": [
+      1.5722,
+      0.7597,
+      0.3086
+     ]
+    },
+    "Monstre_meunier_fendu__CoudeD__pierre": {
+     "articulation": "CoudeD",
+     "role": "pierre",
+     "tris": 104,
+     "centre": [
+      -2.7346,
+      -0.6139,
+      3.4436
+     ],
+     "taille": [
+      1.4949,
+      1.6568,
+      2.6837
+     ]
+    },
+    "Monstre_meunier_fendu__CoudeG__corde": {
+     "articulation": "CoudeG",
+     "role": "corde",
+     "tris": 40,
+     "centre": [
+      2.7346,
+      -0.9096,
+      3.4
+     ],
+     "taille": [
+      1.5722,
+      0.7597,
+      0.3086
+     ]
+    },
+    "Monstre_meunier_fendu__CoudeG__pierre": {
+     "articulation": "CoudeG",
+     "role": "pierre",
+     "tris": 104,
+     "centre": [
+      2.7346,
+      -0.6139,
+      3.4436
+     ],
+     "taille": [
+      1.4949,
+      1.6568,
+      2.6837
+     ]
+    },
+    "Monstre_meunier_fendu__EpauleD__fer": {
+     "articulation": "EpauleD",
+     "role": "fer",
+     "tris": 34,
+     "centre": [
+      -3.1192,
+      -0.3141,
+      6.3183
+     ],
+     "taille": [
+      0.7199,
+      0.5526,
+      0.6915
+     ]
+    },
+    "Monstre_meunier_fendu__EpauleD__pierre": {
+     "articulation": "EpauleD",
+     "role": "pierre",
+     "tris": 104,
+     "centre": [
+      -2.4853,
+      -0.3334,
+      5.0103
+     ],
+     "taille": [
+      1.9259,
+      1.6857,
+      3.2511
+     ]
+    },
+    "Monstre_meunier_fendu__EpauleD__pierre2": {
+     "articulation": "EpauleD",
+     "role": "pierre2",
+     "tris": 44,
+     "centre": [
+      -2.8257,
+      -0.3141,
+      6.2257
+     ],
+     "taille": [
+      1.5918,
+      2.4611,
+      2.5062
+     ]
+    },
+    "Monstre_meunier_fendu__EpauleG__fer": {
+     "articulation": "EpauleG",
+     "role": "fer",
+     "tris": 34,
+     "centre": [
+      3.1192,
+      -0.3141,
+      6.3183
+     ],
+     "taille": [
+      0.7199,
+      0.5526,
+      0.6915
+     ]
+    },
+    "Monstre_meunier_fendu__EpauleG__pierre": {
+     "articulation": "EpauleG",
+     "role": "pierre",
+     "tris": 104,
+     "centre": [
+      2.4853,
+      -0.3334,
+      5.0103
+     ],
+     "taille": [
+      1.9259,
+      1.6857,
+      3.2511
+     ]
+    },
+    "Monstre_meunier_fendu__EpauleG__pierre2": {
+     "articulation": "EpauleG",
+     "role": "pierre2",
+     "tris": 44,
+     "centre": [
+      2.8257,
+      -0.3141,
+      6.2257
+     ],
+     "taille": [
+      1.5918,
+      2.4611,
+      2.5062
+     ]
+    },
+    "Monstre_meunier_fendu__GenouD__corde": {
+     "articulation": "GenouD",
+     "role": "corde",
+     "tris": 40,
+     "centre": [
+      -1.0938,
+      -0.7046,
+      1.0983
+     ],
+     "taille": [
+      1.6651,
+      0.8962,
+      0.1731
+     ]
+    },
+    "Monstre_meunier_fendu__GenouD__pierre": {
+     "articulation": "GenouD",
+     "role": "pierre",
+     "tris": 104,
+     "centre": [
+      -1.0938,
+      -0.2626,
+      1.3267
+     ],
+     "taille": [
+      1.6369,
+      1.6288,
+      2.1047
+     ]
+    },
+    "Monstre_meunier_fendu__GenouG__corde": {
+     "articulation": "GenouG",
+     "role": "corde",
+     "tris": 40,
+     "centre": [
+      1.0938,
+      -0.7046,
+      1.0983
+     ],
+     "taille": [
+      1.6651,
+      0.8962,
+      0.1731
+     ]
+    },
+    "Monstre_meunier_fendu__GenouG__pierre": {
+     "articulation": "GenouG",
+     "role": "pierre",
+     "tris": 104,
+     "centre": [
+      1.0938,
+      -0.2626,
+      1.3267
+     ],
+     "taille": [
+      1.6369,
+      1.6288,
+      2.1047
+     ]
+    },
+    "Monstre_meunier_fendu__HancheD__pierre2": {
+     "articulation": "HancheD",
+     "role": "pierre2",
+     "tris": 104,
+     "centre": [
+      -1.0027,
+      -0.1552,
+      2.3416
+     ],
+     "taille": [
+      1.91,
+      1.8538,
+      3.0282
+     ]
+    },
+    "Monstre_meunier_fendu__HancheD__toile": {
+     "articulation": "HancheD",
+     "role": "toile",
+     "tris": 36,
+     "centre": [
+      -1.0482,
+      -1.0433,
+      2.2606
+     ],
+     "taille": [
+      1.1052,
+      0.1823,
+      0.9115
+     ]
+    },
+    "Monstre_meunier_fendu__HancheG__pierre2": {
+     "articulation": "HancheG",
+     "role": "pierre2",
+     "tris": 104,
+     "centre": [
+      1.0027,
+      -0.1552,
+      2.3416
+     ],
+     "taille": [
+      1.91,
+      1.8538,
+      3.0282
+     ]
+    },
+    "Monstre_meunier_fendu__HancheG__toile": {
+     "articulation": "HancheG",
+     "role": "toile",
+     "tris": 36,
+     "centre": [
+      1.0482,
+      -1.0433,
+      2.2606
+     ],
+     "taille": [
+      1.1052,
+      0.1823,
+      0.9115
+     ]
+    },
+    "Monstre_meunier_fendu__PiedD__pierre2": {
+     "articulation": "PiedD",
+     "role": "pierre2",
+     "tris": 136,
+     "centre": [
+      -1.1394,
+      -0.5028,
+      0.6289
+     ],
+     "taille": [
+      1.6733,
+      2.5223,
+      1.2579
+     ]
+    },
+    "Monstre_meunier_fendu__PiedG__pierre2": {
+     "articulation": "PiedG",
+     "role": "pierre2",
+     "tris": 136,
+     "centre": [
+      1.1394,
+      -0.5028,
+      0.6289
+     ],
+     "taille": [
+      1.6733,
+      2.5223,
+      1.2579
+     ]
+    },
+    "Monstre_meunier_fendu__PoingD__fer": {
+     "articulation": "PoingD",
+     "role": "fer",
+     "tris": 40,
+     "centre": [
+      -2.7346,
+      -1.1835,
+      2.4976
+     ],
+     "taille": [
+      1.6045,
+      0.7952,
+      0.1823
+     ]
+    },
+    "Monstre_meunier_fendu__PoingD__pierre2": {
+     "articulation": "PoingD",
+     "role": "pierre2",
+     "tris": 234,
+     "centre": [
+      -2.7346,
+      -0.9476,
+      2.0783
+     ],
+     "taille": [
+      1.7056,
+      1.5405,
+      1.5496
+     ]
+    },
+    "Monstre_meunier_fendu__PoingG__fer": {
+     "articulation": "PoingG",
+     "role": "fer",
+     "tris": 40,
+     "centre": [
+      2.7346,
+      -1.1835,
+      2.4976
+     ],
+     "taille": [
+      1.6045,
+      0.7952,
+      0.1823
+     ]
+    },
+    "Monstre_meunier_fendu__PoingG__pierre2": {
+     "articulation": "PoingG",
+     "role": "pierre2",
+     "tris": 234,
+     "centre": [
+      2.7346,
+      -0.9476,
+      2.0783
+     ],
+     "taille": [
+      1.7056,
+      1.5405,
+      1.5496
+     ]
+    },
+    "Monstre_meunier_fendu__Poitrine__bois": {
+     "articulation": "Poitrine",
+     "role": "bois",
+     "tris": 440,
+     "centre": [
+      0.0,
+      1.3494,
+      6.3168
+     ],
+     "taille": [
+      8.1663,
+      1.5952,
+      8.1663
+     ]
+    },
+    "Monstre_meunier_fendu__Poitrine__oeil": {
+     "articulation": "Poitrine",
+     "role": "oeil",
+     "tris": 70,
+     "centre": [
+      0.0329,
+      -1.8604,
+      5.8586
+     ],
+     "taille": [
+      0.5139,
+      0.5731,
+      1.7996
+     ]
+    },
+    "Monstre_meunier_fendu__Poitrine__pierre": {
+     "articulation": "Poitrine",
+     "role": "pierre",
+     "tris": 168,
+     "centre": [
+      0.0,
+      -0.3141,
+      5.3142
+     ],
+     "taille": [
+      4.6487,
+      3.3726,
+      4.0107
+     ]
+    },
+    "Monstre_meunier_fendu__Poitrine__pierre2": {
+     "articulation": "Poitrine",
+     "role": "pierre2",
+     "tris": 140,
+     "centre": [
+      -0.0,
+      -0.3466,
+      6.1254
+     ],
+     "taille": [
+      3.641,
+      3.5287,
+      2.5705
+     ]
+    },
+    "Monstre_meunier_fendu__Poitrine__sombre": {
+     "articulation": "Poitrine",
+     "role": "sombre",
+     "tris": 145,
+     "centre": [
+      -0.0446,
+      -1.4785,
+      5.866
+     ],
+     "taille": [
+      2.6917,
+      1.2788,
+      2.611
+     ]
+    },
+    "Monstre_meunier_fendu__Poitrine__toile": {
+     "articulation": "Poitrine",
+     "role": "toile",
+     "tris": 48,
+     "centre": [
+      0.0,
+      1.7459,
+      6.3168
+     ],
+     "taille": [
+      7.7455,
+      0.0456,
+      7.7455
+     ]
+    },
+    "Monstre_meunier_fendu__Tete__oeil": {
+     "articulation": "Tete",
+     "role": "oeil",
+     "tris": 72,
+     "centre": [
+      -0.0,
+      -1.5811,
+      7.1645
+     ],
+     "taille": [
+      1.1173,
+      0.326,
+      0.2188
+     ]
+    },
+    "Monstre_meunier_fendu__Tete__pierre": {
+     "articulation": "Tete",
+     "role": "pierre",
+     "tris": 120,
+     "centre": [
+      0.0,
+      -0.6787,
+      7.0005
+     ],
+     "taille": [
+      2.1129,
+      1.9551,
+      2.1876
+     ]
+    },
+    "Monstre_meunier_fendu__Tete__pierre2": {
+     "articulation": "Tete",
+     "role": "pierre2",
+     "tris": 118,
+     "centre": [
+      0.0,
+      -1.2857,
+      6.7908
+     ],
+     "taille": [
+      2.0053,
+      1.3383,
+      1.9142
+     ]
+    },
+    "Monstre_meunier_fendu__Tete__sombre": {
+     "articulation": "Tete",
+     "role": "sombre",
+     "tris": 190,
+     "centre": [
+      -0.0033,
+      -1.4991,
+      7.1097
+     ],
+     "taille": [
+      1.2863,
+      0.4966,
+      1.8957
+     ]
+    },
+    "Monstre_meunier_fendu__Tete__toile": {
+     "articulation": "Tete",
+     "role": "toile",
+     "tris": 192,
+     "centre": [
+      -0.4324,
+      -0.6954,
+      8.2319
+     ],
+     "taille": [
+      2.7404,
+      1.8627,
+      1.6319
+     ]
+    }
+   },
+   "avertissements": []
+  }
+ ]
+}

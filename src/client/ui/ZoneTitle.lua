@@ -5,14 +5,18 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
-local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
 local ContinentData = require(Shared.data.ContinentData)
 local NpcData = require(Shared.data.NpcData)
+local HudLayout = require(Shared.logic.HudLayout)
 local Spawning = require(Shared.logic.Spawning)
+local Strings = require(Shared.data.Strings)
+local WorldPlaces = require(Shared.logic.WorldPlaces)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
+local WorldMode = require(script.Parent.WorldMode)
 
 local ZoneTitle = {}
 
@@ -25,6 +29,17 @@ end
 
 -- Nom du lieu et mention (ville, zone de chasse) à une position.
 local function placeAt(x: number, z: number): (string, string)
+	if not WorldMode.isContinent() then
+		-- Monde local : les trois villes de la place, sinon les terres sauvages. Les villages, les zones de
+		-- chasse et la « haute mer » du continent n'existent pas ici.
+		for _, city in WorldPlaces.cities(false) do
+			local dx, dz = x - city.x, z - city.z
+			if dx * dx + dz * dz < (city.radius + 40) ^ 2 then
+				return (NpcData.placeNames :: any)[city.id] or prettify(city.id), "Zone sûre"
+			end
+		end
+		return Strings.get("map_zone_wild"), Strings.get("map_zone_wild_sub")
+	end
 	local start = ContinentData.start
 	for index, town in ContinentData.startZone.towns do
 		local dx, dz = x - (start.x + town[1]), z - (start.z + town[2])
@@ -46,23 +61,50 @@ local function placeAt(x: number, z: number): (string, string)
 end
 
 function ZoneTitle.start()
-	local touch = UserInputService.TouchEnabled
+	local touch = TouchMode.isTouch()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "ZoneTitle"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 4
-	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	-- Tactile : même origine que la minimap (sous la barre Roblox, CoreUISafeInsets) pour s'y accrocher.
+	gui.ScreenInsets = if touch
+		then Enum.ScreenInsets.CoreUISafeInsets
+		else Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	-- Petit intitulé sous la minimap.
 	local small = Theme.label(gui, "", if touch then 12 else 15, Color3.fromRGB(255, 240, 205))
 	small.Font = Theme.fonts.title
 	small.AnchorPoint = Vector2.new(1, 0)
-	small.Position = UDim2.new(1, -14, 0, if touch then 96 else 292)
-	small.Size = UDim2.fromOffset(if touch then 140 else 230, 20)
+	-- Tactile : sous la pastille de la minimap, même largeur qu'elle ; position et taille lues dans HudLayout.
+	small.Position = UDim2.new(1, -14, 0, 292)
+	small.Size = UDim2.fromOffset(230, 20)
+	if touch then
+		TouchMode.place(small, "zone_label")
+		small.Size = TouchMode.size("zone_label")
+		-- Pastille sombre : le nom reste lisible sur un ciel clair ou de l'herbe claire.
+		small.BackgroundColor3 = Color3.fromRGB(20, 14, 10)
+		small.BackgroundTransparency = 0.35
+		Theme.corner(small, 6)
+		local player = Players.LocalPlayer
+		local function syncDrawer()
+			small.Visible = player:GetAttribute(HudLayout.DRAWER_ATTRIBUTE) ~= true
+		end
+		player:GetAttributeChangedSignal(HudLayout.DRAWER_ATTRIBUTE):Connect(syncDrawer)
+		syncDrawer()
+	end
 	small.AutomaticSize = Enum.AutomaticSize.None
 	small.TextXAlignment = Enum.TextXAlignment.Center
 	small.TextStrokeTransparency = 0.2
+	if touch then
+		-- Un nom long se réduit pour tenir sur une ligne, sans passer sous 12 px.
+		small.TextWrapped = false
+		small.TextScaled = true
+		local limit = Instance.new("UITextSizeConstraint")
+		limit.MinTextSize = 12
+		limit.MaxTextSize = 15
+		limit.Parent = small
+	end
 
 	-- Grand bandeau d'arrivée.
 	local banner = Instance.new("Frame")

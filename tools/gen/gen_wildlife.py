@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Génère src/shared/data/WildlifeData.lua : faune sauvage (niveaux 10 à 25) présente dans toutes les régions."""
+import json
 import os
+import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "src", "shared", "data", "WildlifeData.lua")
+sys.path.insert(0, os.path.join(ROOT, "..", "..", "art", "blender", "faune"))
+import faune_robes  # noqa: E402  (Python pur : robes de la faune, source unique avec le generateur Blender)
+
+MANIFESTE = os.path.join(ROOT, "..", "..", "art", "export", "faune", "manifeste.json")
 
 # id, nom, animal (clé des matériaux), silhouette, features, couleurs, taille, niv min, niv max, vol, poids
 A = [
@@ -45,11 +51,42 @@ A = [
  ("vautour", "Vautour fauve", "vautour", "volant", ["plumes", "bec"], [(190, 150, 110), (250, 235, 215), (255, 180, 60)], 2.6, 20, 25, True, 4),
  ("cigogne", "Cigogne blanche", "cigogne", "volant", ["long_cou", "plumes", "bec"], [(250, 250, 255), (50, 60, 90), (240, 90, 70)], 2.2, 15, 21, True, 7),
 ]
+# Biomes d'apparition du monde local (voir shared/logic/Faune.lua) : prairie (herbe), lisiere (sous-bois), rivage
+# (sable au bord de l'eau), ciel (oiseaux qui tournent). Taille du groupe (min, max). `defends` : se defend si on
+# l'attaque (sanglier, ours, loup, taureaux) ; tous les autres fuient. `run` : vitesse de fuite en studs/s.
+COMPORTEMENT = {
+ "sanglier": (["lisiere"], (2, 4), True, 17), "cerf": (["lisiere", "prairie"], (2, 4), False, 24),
+ "biche": (["lisiere", "prairie"], (2, 4), False, 24), "lapin": (["prairie", "lisiere"], (2, 4), False, 20),
+ "lievre": (["prairie"], (1, 2), False, 27), "renard": (["lisiere", "prairie"], (1, 1), False, 22),
+ "loup": (["lisiere", "prairie"], (2, 3), True, 21), "ours": (["lisiere"], (1, 1), True, 16),
+ "blaireau": (["lisiere"], (1, 2), False, 14), "chevre": (["prairie"], (2, 4), False, 20),
+ "mouflon": (["prairie"], (2, 4), False, 21), "bouquetin": (["prairie"], (2, 3), False, 21),
+ "daim": (["lisiere", "prairie"], (2, 4), False, 23), "elan": (["lisiere"], (1, 2), False, 20),
+ "bison": (["prairie"], (2, 4), True, 17), "aurochs": (["prairie"], (2, 3), True, 17),
+ "mouton": (["prairie"], (3, 5), False, 16), "cheval": (["prairie"], (2, 3), False, 25),
+ "ecureuil": (["lisiere"], (1, 2), False, 16), "lynx": (["lisiere"], (1, 1), False, 22),
+ "puma": (["lisiere"], (1, 1), False, 23), "faisan": (["prairie", "lisiere"], (2, 4), False, 15),
+ "perdrix": (["prairie"], (3, 5), False, 15), "canard": (["rivage"], (2, 5), False, 13),
+ "oie": (["rivage", "prairie"], (3, 5), False, 14), "dinde": (["lisiere", "prairie"], (2, 4), False, 14),
+ "corbeau": (["ciel"], (1, 3), False, 0), "buse": (["ciel"], (1, 1), False, 0), "faucon": (["ciel"], (1, 1), False, 0),
+ "aigle": (["ciel"], (1, 1), False, 0), "hibou": (["ciel"], (1, 1), False, 0), "pigeon": (["ciel"], (2, 4), False, 0),
+ "heron": (["ciel", "rivage"], (1, 1), False, 0), "mouette": (["ciel", "rivage"], (2, 4), False, 0),
+ "grue": (["ciel"], (2, 3), False, 0), "vautour": (["ciel"], (1, 2), False, 0), "cigogne": (["ciel", "rivage"], (1, 2), False, 0),
+}
+
 # poids d'habitat par région : prairies, champs et forêts surtout
 HAB = {"rives": 0.6, "champs_de_sel": 0.9, "sylve_grise": 1.0, "brume_noire": 0.5, "col_noir": 0.45, "sablerune": 0.15, "couronne_blanche": 0.35, "cendres_vives": 0.12, "antique_couronne": 0.7}
 
-def col(c): return "{ %d, %d, %d }" % c
-with open(OUT, "w", encoding="utf-8") as f:
+def col(c): return "{ %d, %d, %d }" % tuple(c)
+
+def manifeste():
+    if os.path.exists(MANIFESTE):
+        with open(MANIFESTE, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+MAN = manifeste()
+with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write("--!strict\n-- GÉNÉRÉ par tools/gen/gen_wildlife.py : ne pas modifier à la main.\n")
     f.write("-- Faune sauvage : niveaux 10 à 25, présente dans toutes les régions (plus rare en désert, volcan, glace).\n")
     f.write("-- `animal` relie l'espèce à ses matériaux (MaterialData). `flying` : oiseau du ciel, vrai ennemi atteignable.\n\n")
@@ -59,6 +96,40 @@ with open(OUT, "w", encoding="utf-8") as f:
     f.write("\t-- Part de la faune dans les meutes d'une case, selon l'habitat.\n\tdensity = 0.55,\n\tskyAltitude = { 14, 30 },\n\tskyRadius = { 25, 60 },\n\tspecies = {\n")
     for (i, n, an, sil, feat, cols, size, lo, hi, fly, w) in A:
         feats = ", ".join('"%s"' % x for x in feat)
-        f.write(f'\t\t{{\n\t\t\tid = "faune_{i}",\n\t\t\tname = "{n}",\n\t\t\tmodel = "Faune_{i}",\n\t\t\tanimal = "{an}",\n\t\t\tsilhouette = "{sil}",\n\t\t\tfeatures = {{ {feats} }},\n\t\t\tcolors = {{ {col(cols[0])}, {col(cols[1])}, {col(cols[2])} }},\n\t\t\tsize = {size},\n\t\t\tminLevel = {lo},\n\t\t\tmaxLevel = {hi},\n\t\t\tflying = {"true" if fly else "false"},\n\t\t\thealthFactor = 0.6,\n\t\t\tdamageFactor = 0.35,\n\t\t\txpFactor = 0.9,\n\t\t\tweight = {w},\n\t\t\tloot = {{}},\n\t\t}},\n')
+        if i in faune_robes.ROBES:  # robe naturelle du modele 3D ; taille = hauteur reelle du modele (boite, studs)
+            r = faune_robes.ROBES[i]
+            cols = [r["corps"], r["ventre"], r["accent"]]
+        if "faune_" + i in MAN:
+            m = MAN["faune_" + i]
+            # taille = hauteur de la boite du modele (studs) ; oiseau du ciel, ailes ouvertes : demi-envergure
+            size = round(m["largeur"] / 2 if fly else m["hauteur"], 1)
+        biomes, groupe, defend, run = COMPORTEMENT[i]
+        biomes_lua = ", ".join('"%s"' % b for b in biomes)
+        f.write(f'\t\t{{\n\t\t\tid = "faune_{i}",\n\t\t\tname = "{n}",\n\t\t\tmodel = "faune_{i}",\n\t\t\tanimal = "{an}",\n\t\t\tsilhouette = "{sil}",\n\t\t\tfeatures = {{ {feats} }},\n\t\t\tcolors = {{ {col(cols[0])}, {col(cols[1])}, {col(cols[2])} }},\n\t\t\tsize = {size},\n\t\t\tminLevel = {lo},\n\t\t\tmaxLevel = {hi},\n\t\t\tflying = {"true" if fly else "false"},\n\t\t\thealthFactor = 0.6,\n\t\t\tdamageFactor = 0.35,\n\t\t\txpFactor = 0.9,\n\t\t\tweight = {w},\n\t\t\tbiomes = {{ {biomes_lua} }},\n\t\t\tgroup = {{ {groupe[0]}, {groupe[1]} }},\n\t\t\tdefends = {"true" if defend else "false"},\n\t\t\trun = {run},\n\t\t\tloot = {{}},\n\t\t}},\n')
     f.write("\t},\n}\n\nreturn WildlifeData\n")
 print(len(A), "espèces")
+
+
+# --- FauneModelIds.lua : lot GLB de chaque espece (manifeste) ; les identifiants d'assets (lots) sont saisis par le pilote
+# apres l'envoi des GLB et conserves d'une generation a l'autre.
+IDS = os.path.join(ROOT, "..", "..", "src", "shared", "data", "FauneModelIds.lua")
+anciens = {}
+if os.path.exists(IDS):
+    import re
+    with open(IDS, encoding="utf-8") as f:
+        anciens = dict(re.findall(r'(lot_\d+) = "([^"]*)"', f.read()))
+lots = sorted({m["fichier"][:-4] for m in MAN.values() if m.get("fichier", "").startswith("lot_")})
+with open(IDS, "w", encoding="utf-8", newline="\n") as f:
+    f.write("--!strict\n-- GENERE par tools/gen/gen_wildlife.py (lots du manifeste art/export/faune/manifeste.json).\n")
+    f.write("-- `lots` : identifiant d'asset de chaque GLB groupe, a renseigner apres l'envoi (tools/studio/installer_faune.luau\n")
+    f.write("-- les charge). Vide : le modele n'est pas encore envoye, le jeu garde le volume provisoire.\n\n")
+    f.write("local FauneModelIds = {\n\tlots = {\n")
+    for lot in lots:
+        f.write('\t\t%s = "%s",\n' % (lot, anciens.get(lot, "")))
+    f.write("\t} :: { [string]: string },\n\t-- Lot du manifeste dans lequel se trouve le modele de chaque espece.\n\tspecies = {\n")
+    for i, *_ in A:
+        m = MAN.get("faune_" + i)
+        if m:
+            f.write('\t\tfaune_%s = "%s",\n' % (i, m["fichier"][:-4]))
+    f.write("\t} :: { [string]: string },\n}\n\nreturn FauneModelIds\n")
+print("FauneModelIds :", len(lots), "lots")

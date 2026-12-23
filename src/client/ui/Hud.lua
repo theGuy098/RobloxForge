@@ -27,6 +27,13 @@ local ArsenalPage = require(script.Parent.pages.ArsenalPage)
 local MarketPage = require(script.Parent.pages.MarketPage)
 local TestPage = require(script.Parent.pages.TestPage)
 local PageManager = require(script.Parent.PageManager)
+local HudLayout = require(Shared.logic.HudLayout)
+local TouchMode = require(script.Parent.TouchMode)
+
+-- Ordre d'affichage de l'écran du HUD : relevé (au-dessus de la minimap, des boutons et du guidage)
+-- tant qu'une page est ouverte.
+local HUD_DISPLAY_ORDER = 0
+local PAGE_DISPLAY_ORDER = 30
 local Theme = require(script.Parent.Theme)
 
 local Hud = {}
@@ -141,6 +148,7 @@ end
 
 function Hud.start()
 	local gui = Instance.new("ScreenGui")
+	gui.DisplayOrder = HUD_DISPLAY_ORDER
 	gui.Name = "Hud"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = false
@@ -199,14 +207,34 @@ function Hud.start()
 
 	-- Menu latéral : une flèche au bord droit ouvre une colonne de boutons qui glisse depuis la droite.
 	local studio = RunService:IsStudio()
+	-- Tactile : le bord droit est pris (boutons de combat, saut). La flèche reste en haut à gauche
+	-- (cible de 44 px, position lue dans HudLayout) et le menu glisse depuis la gauche, sur deux colonnes de
+	-- boutons de 44 px de haut, juste sous elle.
+	local touch = TouchMode.isTouch()
+	local menuSpec = HudLayout.get("menu")
+	local drawerTop = menuSpec.y + menuSpec.h + 6
+	local closedPosition = if touch
+		then UDim2.fromOffset(-320, drawerTop)
+		else UDim2.new(1, 240, 0.5, 0)
+	local openPosition = if touch
+		then UDim2.fromOffset(menuSpec.x, drawerTop)
+		else UDim2.new(1, -44, 0.5, 0)
 	local column = Instance.new("Frame")
 	column.BackgroundTransparency = 1
-	column.AnchorPoint = Vector2.new(1, 0.5)
-	column.Position = UDim2.new(1, 240, 0.5, 0)
-	column.Size = UDim2.fromOffset(200, 0)
+	column.AnchorPoint = if touch then Vector2.new(0, 0) else Vector2.new(1, 0.5)
+	column.Position = closedPosition
+	column.Size = UDim2.fromOffset(if touch then 296 else 200, 0)
 	column.AutomaticSize = Enum.AutomaticSize.Y
 	column.Parent = gui
-	Theme.listLayout(column, 8)
+	if touch then
+		local grid = Instance.new("UIGridLayout")
+		grid.CellSize = UDim2.fromOffset(144, 44)
+		grid.CellPadding = UDim2.fromOffset(8, 6)
+		grid.SortOrder = Enum.SortOrder.LayoutOrder
+		grid.Parent = column
+	else
+		Theme.listLayout(column, 8)
+	end
 
 	-- Menu effectif : la table MENU, avec les pages optionnelles activées insérées juste après « Classes ».
 	-- Sans drapeau actif, le menu est exactement MENU.
@@ -244,7 +272,7 @@ function Hud.start()
 		end
 		if (entry.studioOnly ~= true or studio) and entry.hidden ~= true then
 			local caption = Strings.get(entry.key)
-			if not UserInputService.TouchEnabled then
+			if not touch then
 				caption = caption .. "  [" .. entry.shortcut.Name .. "]"
 			end
 			local button = Theme.button(column, caption, LEATHER, UDim2.new(1, 0, 0, 46))
@@ -286,16 +314,32 @@ function Hud.start()
 
 	local open = false
 	local tween = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	local handle = Theme.button(gui, "◀", LEATHER, UDim2.fromOffset(30, 64))
+	local handle = Theme.button(
+		gui,
+		if touch then "▶" else "◀",
+		LEATHER,
+		if touch
+			then UDim2.fromOffset(Theme.touchSize, Theme.touchSize)
+			else UDim2.fromOffset(30, 64)
+	)
 	handle.AnchorPoint = Vector2.new(1, 0.5)
 	handle.Position = UDim2.new(1, -6, 0.5, 0)
+	if touch then
+		TouchMode.place(handle, "menu")
+	end
 	handle.TextSize = 20
 	handle.ZIndex = 10
 	local function setOpen(value: boolean)
 		open = value
-		handle.Text = if open then "▶" else "◀"
+		if touch then
+			handle.Text = if open then "◀" else "▶"
+			-- Minimap, GuideHud et TutorialHint s'effacent pendant que le menu est ouvert.
+			Players.LocalPlayer:SetAttribute("MenuDrawerOpen", open)
+		else
+			handle.Text = if open then "▶" else "◀"
+		end
 		TweenService:Create(column, tween, {
-			Position = if open then UDim2.new(1, -44, 0.5, 0) else UDim2.new(1, 240, 0.5, 0),
+			Position = if open then openPosition else closedPosition,
 		}):Play()
 	end
 	handle.Activated:Connect(function()
@@ -306,6 +350,9 @@ function Hud.start()
 		if id ~= nil and open then
 			setOpen(false)
 		end
+		-- Page ouverte : cet écran (page comprise) passe au-dessus du reste du HUD (minimap, boutons
+		-- de combat, guidage, indices) qui reste en arrière-plan ; fermée : ordre d'origine.
+		gui.DisplayOrder = if id ~= nil then PAGE_DISPLAY_ORDER else HUD_DISPLAY_ORDER
 		for buttonId, button in menuButtons do
 			button.BackgroundColor3 = if buttonId == id then Theme.colors.accent else LEATHER
 		end

@@ -8,7 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local HudLayout = require(Shared.logic.HudLayout)
 local Theme = require(script.Parent.Theme)
+local TouchMode = require(script.Parent.TouchMode)
 local WorldEventController = require(script.Parent.Parent.controllers.WorldEventController)
 
 local WorldEventBanner = {}
@@ -38,6 +40,7 @@ local function textOf(state: WorldEventController.WorldEventState): string?
 end
 
 function WorldEventBanner.start()
+	local touch = TouchMode.isTouch()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "WorldEventBanner"
 	gui.ResetOnSpawn = false
@@ -47,6 +50,12 @@ function WorldEventBanner.start()
 	local holder = Theme.frame(gui, Color3.fromRGB(20, 14, 12), UDim2.new(0.4, 0, 0, 36))
 	holder.AnchorPoint = Vector2.new(0.5, 0)
 	holder.Position = UDim2.new(0.5, 0, 0, 62)
+	if touch then
+		-- Tactile : même bande que BossBar (HudLayout.band) ; le guide s'efface pendant l'affichage.
+		holder.AnchorPoint = Vector2.new(0, 0)
+		holder.Position = UDim2.fromOffset(HudLayout.band.left, HudLayout.band.top)
+		holder.Size = UDim2.fromOffset(HudLayout.band.width, 40)
+	end
 	holder.BackgroundTransparency = 0.3
 	holder.Visible = false
 	Theme.corner(holder, 10)
@@ -59,10 +68,19 @@ function WorldEventBanner.start()
 	label.TextXAlignment = Enum.TextXAlignment.Center
 	label.Font = Theme.fonts.title
 	label.TextStrokeTransparency = 0.5
+	if touch then
+		-- Deux lignes au plus dans 40 px : le texte se réduit, sans passer sous 12 px.
+		label.TextScaled = true
+		local labelLimit = Instance.new("UITextSizeConstraint")
+		labelLimit.MinTextSize = 12
+		labelLimit.MaxTextSize = 15
+		labelLimit.Parent = label
+	end
 
 	WorldEventController.onChanged(function(state: WorldEventController.WorldEventState)
 		local text = textOf(state)
 		holder.Visible = text ~= nil
+		Players.LocalPlayer:SetAttribute("WorldEventVisible", text ~= nil)
 		if text ~= nil then
 			label.Text = text
 		end

@@ -19,9 +19,16 @@ local Catalogue = require(Shared.data.monstres.catalogue)
 local Performance = require(Shared.data.monstres.performance)
 local Types = require(Shared.data.monstres.types)
 local Styles = require(Shared.logic.monstres.Styles)
+local Teinte = require(Shared.logic.monstres.Teinte)
+local VieStatique = require(Shared.logic.monstres.VieStatique)
+local Cadence = require(Shared.logic.monstres.Cadence)
+local ChoixGabarit = require(Shared.logic.monstres.ChoixGabarit)
+local Gestes = require(Shared.logic.monstres.Gestes)
+local GestesAnimaux = require(Shared.data.monstres.gestes_animaux)
 local Lecteur = require(script.Parent.monstres.Lecteur)
 local MonsterBuilder = require(script.Parent.monstres.MonsterBuilder)
 local ModelAnimator = require(script.Parent.ModelAnimator)
+local QualitySafe = require(script.Parent.QualitySafe)
 -- Dossier des modèles importés (peut manquer tant que rien n'est importé dans Studio).
 local Templates: Instance = ReplicatedStorage:FindFirstChild("MonsterVisuals")
 	or Instance.new("Folder")
@@ -55,13 +62,23 @@ type Visuel = {
 	position: Vector3, -- position du Part à la dernière mise à jour
 	cap: number, -- orientation affichée (radians autour de Y)
 	vitesse: number, -- vitesse lissée, studs par seconde
+	v2: boolean, -- gabarit refait (ModeleV2) : ses proportions sont celles voulues, pas celles du boss générique
+	boss: boolean, -- variante agrandie ou Boss : proportions, buste penché et contour propres
+	gestes: GestesAnimaux.Gestes?, -- gestes d'animal de l'espèce (brouter, picorer, envol, nage), nil : aucun
+	dansEau: boolean, -- le sol sous le monstre est de l'eau (relevé toutes les EAU_PERIODE secondes)
+	eauControle: number, -- dernier relevé de l'eau
+	statique: boolean, -- modèle sans articulations : vie procédurale (VieStatique)
+	phase: number, -- 0 à 1, décale les cycles de cet individu
 	repos: boolean, -- le modèle est déjà en pose de repos (loin)
+	mises: number, -- mises à jour de la pose faites (cadence du contact au sol)
+	cleColle: string, -- animation lors de la dernière mise à jour
+	depuisCle: number, -- mises à jour faites depuis que l'animation a changé
 }
 
 -- Temps sur lequel la vitesse mesurée est lissée : le serveur déplace le Part par à-coups.
 local LISSAGE_VITESSE = 0.15
--- Un monstre plus loin derrière la caméra que cette fraction de sa hauteur n'est pas dessiné.
-local MARGE_HORS_ECRAN = 3
+-- Rayon d'un monstre pour le test de champ de vision, en part de sa hauteur (les crabes sont larges et bas).
+local RAYON_PART_HAUTEUR = 1.5
 local PAUSE_MAX = 0.1 -- plus long, l'image est une reprise : on ne rattrape pas
 local REPOS: Types.Pose = {}
 
@@ -70,6 +87,7 @@ local skipped: { [BasePart]: boolean } = setmetatable({}, { __mode = "k" }) :: a
 local container: Folder? = nil
 local connection: RBXScriptConnection? = nil
 local lastScan = 0
+local qualite: string? = nil -- préréglage de qualité, relu à chaque recherche de monstres
 local WHITE = Color3.new(1, 1, 1)
 local random = Random.new()
 
@@ -96,23 +114,44 @@ local function sol(anchor: BasePart, cap: number): CFrame
 	return CFrame.new(p.X, p.Y - anchor.Size.Y / 2, p.Z) * CFrame.Angles(0, cap, 0)
 end
 
+-- Boss : silhouette propre, sans pièce ajoutée. Proportions du modèle (plus large et plus bas que l'espèce dont il
+-- est la variante : une masse ramassée), buste penché vers l'avant (rad, rx négatif = museau et buste vers le bas),
+-- contour chaud (une seule instance Highlight, déjà utilisée pour le flash des coups : coût déjà payé).
+local BOSS_PROPORTIONS = { x = 1.18, y = 0.92, z = 1.12 }
+local BOSS_PENCHE = 0.08
+local BOSS_CONTOUR = true
+local BOSS_CONTOUR_COULEUR = Color3.fromRGB(255, 170, 60)
+local BOSS_CONTOUR_TRANSPARENCE = 0.4
+-- Détection de l'eau pour les espèces qui nagent : un voxel de terrain lu sous le monstre, au plus toutes les
+-- EAU_PERIODE secondes et seulement à distance proche (jamais pour les espèces sans geste de nage).
+local EAU_PERIODE = 0.6 -- s
+local VOXEL = 4 -- studs : taille d'un voxel de terrain, imposée par Terrain:ReadVoxels
+local MARGE_EAU = 1 -- stud : on lit le voxel un peu au-dessus de la base du monstre
+
+local MORPHOTYPES_SANS_BUSTE: { [string]: boolean } =
+	{ Volant = true, Flottant = true, Amorphe = true }
+
 -- Couleurs franches et claires (jamais noires), matière mate sans reflet ; les boss tirent vers le rouge.
 local ANGRY = Color3.fromRGB(230, 70, 50)
-local function restyle(model: Model, angry: boolean)
+-- `rigge` : modèle des fiches (articulé), dont les couleurs sont celles de la capture : on n'y touche pas,
+-- sauf la teinte de colère des boss. Sinon la teinte est conservée (voir shared/logic/monstres/Teinte).
+local function restyle(model: Model, angry: boolean, rigge: boolean)
+	if rigge and not angry then
+		return
+	end
 	for _, item in model:GetDescendants() do
 		if item:IsA("BasePart") then
-			local h, s, v = item.Color:ToHSV()
-			if s > 0.12 or v < 0.5 then
-				s = math.max(s, 0.45)
+			local color = item.Color
+			if not rigge then
+				local h, s, v = Teinte.ajuster(color:ToHSV())
+				color = Color3.fromHSV(h, math.min(s, 1), math.min(v, 1))
+				item.Material = Enum.Material.Plastic
+				item.Reflectance = 0
 			end
-			v = math.max(v, 0.74)
-			local color = Color3.fromHSV(h, math.min(s, 1), math.min(v, 1))
 			if angry then
 				color = color:Lerp(ANGRY, 0.2)
 			end
 			item.Color = color
-			item.Material = Enum.Material.Plastic
-			item.Reflectance = 0
 		end
 	end
 end
@@ -122,10 +161,24 @@ local function create(anchor: BasePart)
 	-- Boss : variante agrandie d'une espèce normale (même modèle, plus grand, teinte plus chaude).
 	local variant = anchor:GetAttribute("VariantOf")
 	local scale = anchor:GetAttribute("VariantScale")
-	local source = if type(variant) == "string"
-			and (Templates:FindFirstChild(variant) or Species[variant])
-		then variant
-		else species
+	if type(species) ~= "string" then
+		skipped[anchor] = true
+		return
+	end
+	-- Un gabarit ModeleV2 (refait par « bestiaire ») est pris tel quel : ni variante, ni échelle, ni restyle.
+	local choix = ChoixGabarit.choisir({
+		espece = species,
+		variante = if type(variant) == "string" then variant else nil,
+		echelle = if type(scale) == "number" then scale else nil,
+		existe = function(id: string): boolean
+			return Templates:FindFirstChild(id) ~= nil or Species[id] ~= nil
+		end,
+		modeleV2 = function(id: string): boolean
+			local gabarit = Templates:FindFirstChild(id)
+			return gabarit ~= nil and gabarit:GetAttribute("ModeleV2") == true
+		end,
+	})
+	local source = choix.source
 	local template = if type(source) == "string" then Templates:FindFirstChild(source) else nil
 	if container == nil or type(source) ~= "string" then
 		skipped[anchor] = true
@@ -143,33 +196,38 @@ local function create(anchor: BasePart)
 		skipped[anchor] = true
 		return
 	end
-	restyle(model, source ~= species)
-	if source ~= species and type(scale) == "number" then
-		model:ScaleTo(model:GetScale() * math.clamp(scale, 1.2, 3))
+	local rigge = model:FindFirstChildWhichIsA("Motor6D", true) ~= nil
+	if not choix.v2 then
+		restyle(model, choix.variante, rigge)
+	end
+	if choix.echelle ~= nil then
+		model:ScaleTo(model:GetScale() * choix.echelle)
 	end
 	place(model, anchor)
 	local rig = ModelAnimator.new(model)
 	local def = Catalogue[source :: string]
 	local style = Styles.pour(species :: string, source :: string)
-	local animParams = if def then table.clone(def.animParams) else nil
-	if animParams and style then
-		animParams.style = Styles.geste(style, def.m1.membre)
-		animParams.allure = style.allure
-	elseif animParams then
-		animParams.style = Styles.geste(nil, def.m1.membre)
+	local animParams = Styles.animParams(def, style)
+	local gestes = if type(species) == "string" then GestesAnimaux[species] else nil
+	if animParams and gestes and gestes.fuite then
+		animParams.allure = "fuite" -- course = galop de fuite, tête haute (poses/Quadrupede)
 	end
-	local lecteur = Lecteur.nouveau(
-		if def then def.morphotype else "Generique",
-		animParams,
-		rig.hauteur,
-		random:NextNumber()
-	)
+	local phase = random:NextNumber()
+	local lecteur =
+		Lecteur.nouveau(if def then def.morphotype else "Generique", animParams, rig.hauteur, phase)
 	-- Coup reçu : le serveur passe le Part en blanc (0,08 s), invisible ici ; on le reporte sur le modèle.
 	local highlight = Instance.new("Highlight")
 	highlight.FillColor = WHITE
 	highlight.FillTransparency = 0.3
 	highlight.OutlineTransparency = 1
 	highlight.Enabled = false
+	local boss = anchor:GetAttribute("Boss") == true or choix.boss or choix.variante
+	if boss and BOSS_CONTOUR then
+		highlight.FillTransparency = 1
+		highlight.OutlineColor = BOSS_CONTOUR_COULEUR
+		highlight.OutlineTransparency = BOSS_CONTOUR_TRANSPARENCE
+		highlight.Enabled = true
+	end
 	highlight.Adornee = model
 	highlight.Parent = model
 	model.Parent = container
@@ -188,6 +246,8 @@ local function create(anchor: BasePart)
 		highlight = highlight,
 		color = anchor.Color,
 		flashing = false,
+		boss = boss,
+		v2 = choix.v2,
 		shown = true,
 		mortDepuis = nil,
 		derniere = now,
@@ -195,7 +255,15 @@ local function create(anchor: BasePart)
 		position = anchor.Position,
 		cap = capDe(anchor.CFrame),
 		vitesse = 0,
+		gestes = gestes,
+		dansEau = false,
+		eauControle = -1,
+		statique = rig.racine == nil,
+		phase = phase,
 		repos = false,
+		mises = 0,
+		cleColle = "",
+		depuisCle = 0,
 	}
 end
 
@@ -246,10 +314,49 @@ local function vivant(anchor: BasePart, v: Visuel, now: number): boolean
 	return true
 end
 
+-- Animations qui restent au sol : le monstre y est abaissé jusqu'au contact. Les autres (bonds, charges, cônes,
+-- fuites) peuvent le quitter exprès. Les voleurs et les flottants n'y sont jamais abaissés.
+local ANIMATIONS_AU_SOL = { "repos", "marche", "reaction", "etourdi", "mort", "m1" }
+local MORPHOTYPES_EN_L_AIR: { [string]: boolean } = { Volant = true, Flottant = true }
+
+local function collesAuSol(morphotype: string, cle: string): boolean
+	if MORPHOTYPES_EN_L_AIR[morphotype] then
+		return false
+	end
+	for _, nom in ANIMATIONS_AU_SOL do
+		if string.sub(cle, 1, #nom) == nom then
+			return true
+		end
+	end
+	return false
+end
+
 -- Applique la pose du moment ; `proche` : sinon le modèle ne fait que suivre son Part, au repos.
-local function animer(anchor: BasePart, v: Visuel, now: number, alive: boolean, proche: boolean)
+-- Vrai si le voxel de terrain juste au-dessus de la base du monstre est de l'eau.
+local function sousLEau(base: Vector3): boolean
+	local centre = base + Vector3.new(0, MARGE_EAU, 0)
+	local region = Region3.new(centre - Vector3.new(2, 2, 2), centre + Vector3.new(2, 2, 2))
+		:ExpandToGrid(VOXEL)
+	local ok, materiaux = pcall(function()
+		local m = workspace.Terrain:ReadVoxels(region, VOXEL)
+		return m
+	end)
+	if not ok then
+		return false
+	end
+	return materiaux[1][1][1] == Enum.Material.Water
+end
+
+local function animer(
+	anchor: BasePart,
+	v: Visuel,
+	now: number,
+	alive: boolean,
+	proche: boolean,
+	lot: ModelAnimator.Lot
+)
 	local pause = now - v.derniere
-	local dt = math.min(pause, PAUSE_MAX)
+	local dt = math.clamp(pause, 0, PAUSE_MAX)
 	v.derniere = now
 
 	-- Déplacement du Part depuis la dernière mise à jour : vitesse et orientation affichée.
@@ -274,12 +381,108 @@ local function animer(anchor: BasePart, v: Visuel, now: number, alive: boolean, 
 			Lecteur.reinitialiser(v.lecteur)
 			v.repos = true
 		end
-		ModelAnimator.apply(v.rig, point, REPOS, nil)
+		v.rig.correction = 0 -- le repos du gabarit est posé au sol par construction
+		ModelAnimator.apply(
+			v.rig,
+			point,
+			REPOS,
+			if v.boss and not v.v2 then BOSS_PROPORTIONS else nil,
+			lot
+		)
 		return
 	end
 	v.repos = false
 	local pose, echelle = Lecteur.mettreAJour(v.lecteur, anchor, dt, v.vitesse, alive)
-	ModelAnimator.apply(v.rig, point, pose, echelle)
+	if v.statique then
+		local l = v.lecteur
+		local coup = l.coupHorloge
+		pose, echelle = VieStatique.ajouter(pose, echelle, {
+			morphotype = l.morphotype,
+			cle = l.cle,
+			horloge = l.horloge,
+			cycles = l.cycles,
+			vitesse = v.vitesse,
+			depuisCoup = if coup then l.horloge - coup else nil,
+			phase = v.phase,
+		})
+	end
+	-- Contact au sol : mesuré sur les pièces basses, il corrige les poses dont la jambe réelle diffère du modèle
+	-- de pose (loup : +0,38 stud au repos, -0,55 mort). Les bonds, charges et cônes gardent leurs sauts.
+	local l = v.lecteur
+	local g = v.gestes
+	local quitteLeSol = false
+	if g then
+		if g.nage and now - v.eauControle > EAU_PERIODE then
+			v.eauControle = now
+			v.dansEau = sousLEau(point.Position)
+		end
+		local entree: Gestes.Entree = {
+			famille = g.famille :: any,
+			envol = g.envol,
+			nage = g.nage,
+			morphotype = l.morphotype,
+			cle = l.cle,
+			horloge = l.horloge,
+			depuisEtat = l.horloge - l.etatDepuis,
+			cycles = l.cycles,
+			phase = v.phase,
+			statique = v.statique,
+			dansEau = v.dansEau,
+			alerte = anchor:GetAttribute("Alerte") == true,
+		}
+		pose, echelle = Gestes.ajouter(pose, echelle, entree)
+		quitteLeSol = Gestes.quitteLeSol(entree)
+	end
+	if v.boss and not v.v2 then
+		local e = echelle
+		echelle = if e
+			then {
+				x = e.x * BOSS_PROPORTIONS.x,
+				y = e.y * BOSS_PROPORTIONS.y,
+				z = e.z * BOSS_PROPORTIONS.z,
+			}
+			else BOSS_PROPORTIONS
+		if not MORPHOTYPES_SANS_BUSTE[l.morphotype] then
+			local r = pose.Racine
+			pose = table.clone(pose)
+			pose.Racine = {
+				x = if r then r.x else nil,
+				y = if r then r.y else nil,
+				z = if r then r.z else nil,
+				rx = (if r then r.rx or 0 else 0) - BOSS_PENCHE,
+				ry = if r then r.ry else nil,
+				rz = if r then r.rz else nil,
+			}
+		end
+	end
+	-- Contact au sol : mesure complète à chaque image pendant la mort, les coups et un changement d'animation,
+	-- légère (12 pièces) une mise à jour sur trois sinon (Cadence.modeColle ; mesuré, voir le rapport).
+	v.mises += 1
+	if l.cle ~= v.cleColle then
+		v.cleColle = l.cle
+		v.depuisCle = 0
+	end
+	local mode = Cadence.modeColle(l.cle, v.depuisCle, v.mises)
+	v.depuisCle += 1
+	if mode ~= "aucune" then
+		ModelAnimator.colle(
+			v.rig,
+			point.Position.Y,
+			collesAuSol(l.morphotype, l.cle) and not quitteLeSol,
+			mode == "complete"
+		)
+	end
+	ModelAnimator.apply(v.rig, point, pose, echelle, lot)
+end
+
+-- Préréglage de qualité courant (tres_bas, bas, moyen, haut), nil si QualityController est indisponible.
+local function currentQualite(): string?
+	local q: any = QualitySafe
+	if type(q.current) ~= "function" then
+		return nil
+	end
+	local ok, id = pcall(q.current)
+	return if ok and type(id) == "string" then id else nil
 end
 
 local function step()
@@ -287,6 +490,7 @@ local function step()
 	if now - lastScan >= Performance.recherche then
 		lastScan = now
 		scan()
+		qualite = currentQualite()
 	end
 	local camera = Workspace.CurrentCamera
 	local eye: Vector3? = nil
@@ -300,6 +504,12 @@ local function step()
 			eye = root.Position
 		end
 	end
+	local lot = ModelAnimator.nouveauLot()
+	local demiChamp = 0
+	if camera then
+		local vue = camera.ViewportSize
+		demiChamp = Cadence.demiChamp(camera.FieldOfView, vue.X / math.max(1, vue.Y))
+	end
 	for anchor, v in visuals do
 		if anchor.Parent == nil then
 			retirer(anchor, v)
@@ -311,31 +521,45 @@ local function step()
 		end
 		-- Flash de coup reçu.
 		local flashing = alive and anchor.Color == WHITE and v.color ~= WHITE
-		v.highlight.Enabled = flashing
+		if v.boss and BOSS_CONTOUR then
+			-- Le contour chaud reste allumé ; le flash blanc passe par le remplissage, le contour s'efface pendant le coup.
+			if flashing ~= v.flashing then
+				v.highlight.FillTransparency = if flashing then 0.3 else 1
+				v.highlight.OutlineTransparency = if flashing then 1 else BOSS_CONTOUR_TRANSPARENCE
+			end
+			v.highlight.Enabled = alive
+		else
+			v.highlight.Enabled = flashing
+		end
 		v.flashing = flashing
 
 		local distance, proche = 0, true
 		if eye then
 			local ecart = anchor.Position - eye
 			distance = ecart.Magnitude
-			-- Hors de la vue (derrière la caméra) et à distance : on ne le met pas à jour.
+			-- Hors du champ de la caméra (angle de vue, rayon du monstre compris) : rien n'est mis à jour.
 			if
-				look:Dot(ecart) < -v.rig.hauteur * MARGE_HORS_ECRAN
-				and distance > v.rig.hauteur * 2
+				distance > 0
+				and camera
+				and Cadence.horsChamp(
+					distance,
+					look:Dot(ecart) / distance,
+					demiChamp,
+					v.rig.hauteur * RAYON_PART_HAUTEUR
+				)
 			then
 				v.prochaine = 0
 				continue
 			end
 			proche = distance <= Performance.distanceCoupee
 		end
-		if distance > Performance.distancePleine and now < v.prochaine then
-			continue -- cadence réduite
+		if now < v.prochaine then
+			continue -- cadence réduite selon la distance et la qualité (Cadence.intervalle)
 		end
-		v.prochaine = if distance > Performance.distancePleine
-			then now + Performance.intervalleReduit
-			else 0
-		animer(anchor, v, now, alive, proche)
+		v.prochaine = now + Cadence.intervalle(distance, qualite)
+		animer(anchor, v, now, alive, proche, lot)
 	end
+	ModelAnimator.envoyer(lot)
 end
 
 function MonsterVisuals.start()

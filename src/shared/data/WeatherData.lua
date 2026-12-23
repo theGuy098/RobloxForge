@@ -15,6 +15,19 @@ export type StateDef = {
 	particle: string?,
 }
 
+export type Particle = {
+	rate: number, -- particules par seconde à pleine intensité
+	lifeMin: number, -- secondes
+	lifeMax: number,
+	speedMin: number, -- studs par seconde
+	speedMax: number,
+	size: number, -- studs
+	transparency: number,
+	color: { number }, -- RGB 0 à 255
+	acceleration: { number }, -- studs par seconde carrée : x, y, z
+	spread: number, -- degrés
+}
+
 local WeatherData = {}
 
 -- Une tranche de 10 minutes de jeu : l'état ne change qu'aux frontières de tranche.
@@ -76,6 +89,64 @@ WeatherData.states = {
 		particle = "cendres",
 	},
 } :: { [string]: StateDef }
+
+-- Part du plafond de particules vivantes (VfxPool.particleCap, qui suit le préréglage de qualité) que la
+-- météo peut occuper : le reste est laissé aux effets de combat. Les émetteurs de météo ne sont pas dans
+-- la comptabilité de VfxPool ; cette part garde donc le total sous le plafond mobile du préréglage.
+WeatherData.PARTICLE_SHARE = 0.4
+
+-- Réglage des particules par type de météo. Les durées de vie sont courtes : une particule qui vit plus
+-- longtemps que la chute de la zone d'émission (30 studs) ne sert à rien et pèse dans le budget.
+WeatherData.particles = {
+	pluie = {
+		rate = 140,
+		lifeMin = 0.7,
+		lifeMax = 0.9,
+		speedMin = 55,
+		speedMax = 65,
+		size = 0.15,
+		transparency = 0.5,
+		color = { 170, 190, 220 },
+		acceleration = { 0, -30, 0 },
+		spread = 2,
+	},
+	neige = {
+		rate = 60,
+		lifeMin = 4,
+		lifeMax = 5,
+		speedMin = 6,
+		speedMax = 8,
+		size = 0.35,
+		transparency = 0.2,
+		color = { 245, 250, 255 },
+		acceleration = { 2, -1, 0 },
+		spread = 25,
+	},
+	cendres = {
+		rate = 50,
+		lifeMin = 4,
+		lifeMax = 5,
+		speedMin = 5,
+		speedMax = 7,
+		size = 0.5,
+		transparency = 0.4,
+		color = { 150, 120, 100 },
+		acceleration = { 1, -1, 0 },
+		spread = 25,
+	},
+	sable = {
+		rate = 220,
+		lifeMin = 1,
+		lifeMax = 1.4,
+		speedMin = 40,
+		speedMax = 50,
+		size = 0.25,
+		transparency = 0.35,
+		color = { 214, 186, 130 },
+		acceleration = { 35, 0, 0 },
+		spread = 8,
+	},
+} :: { [string]: Particle }
 
 -- Poids entiers par région, chacun totalisant 100 : une région = une distribution de temps.
 -- L'ordre de chaque liste fixe le tirage : le réordonner changerait la météo d'une même graine.

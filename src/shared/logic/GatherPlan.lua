@@ -3,6 +3,7 @@
 -- GatherData.cellSize, évitant villes et routes, sorte tirée selon le relief de la région
 -- (montagne : minerais ; forêt : arbres, champignons ; plaine : champs, herbes).
 
+local ItemStats = require("./ItemStats")
 local Seeded = require("./Seeded")
 
 local GatherPlan = {}
@@ -101,7 +102,7 @@ function GatherPlan.pick(
 	if #pool == 0 then
 		return nil
 	end
-	return pool[1 + math.floor(rng() * #pool) % #pool]
+	return ItemStats.pickByRarity(pool, rng)
 end
 
 local FAMILIES: { [string]: { [string]: boolean } } = {

@@ -152,4 +152,82 @@ return function()
 			end)
 		end
 	end)
+
+	describe("arme rangée dans le dos", function()
+		local limits = { plane = 1, yMin = -3, yMax = 4, midY = 0.5, midX = 0.25 }
+		local function box(x0, y0, z0, x1, y1, z1)
+			local list = {}
+			for _, x in { x0, x1 } do
+				for _, y in { y0, y1 } do
+					for _, z in { z0, z1 } do
+						table.insert(list, { x, y, z })
+					end
+				end
+			end
+			return list
+		end
+		local function bounds(corners, shift)
+			local low, high =
+				{ math.huge, math.huge, math.huge }, { -math.huge, -math.huge, -math.huge }
+			for _, c in corners do
+				for axis = 1, 3 do
+					low[axis] = math.min(low[axis], c[axis] + shift[axis])
+					high[axis] = math.max(high[axis], c[axis] + shift[axis])
+				end
+			end
+			return low, high
+		end
+
+		it("colle l'arme derrière le plan arrière, jamais dedans", function()
+			-- Arme dont la prise est très décalée : une pose fixe la ferait traverser le dos.
+			local corners = box(-0.2, -1, -0.8, 0.2, 5, 0.3)
+			local low = bounds(corners, WeaponAccess.backShift(corners, limits))
+			expect(math.abs(low[3] - limits.plane) < 1e-9).to.equal(true)
+		end)
+
+		it("centre l'arme en X et en hauteur quand elle tient", function()
+			local corners = box(-0.4, -1, 0, 0.4, 2, 0.2)
+			local shift = WeaponAccess.backShift(corners, limits)
+			local low, high = bounds(corners, shift)
+			expect(math.abs((low[1] + high[1]) / 2 - limits.midX) < 1e-9).to.equal(true)
+			expect(math.abs((low[2] + high[2]) / 2 - limits.midY) < 1e-9).to.equal(true)
+		end)
+
+		it("remonte une arme qui descendrait sous la cheville", function()
+			local corners = box(-0.1, -2, 0, 0.1, 5, 0.2) -- 7 de haut, centre voulu 0.5 : bas à -3 pile
+			local low, high = bounds(corners, WeaponAccess.backShift(corners, limits))
+			expect(low[2] >= limits.yMin - 1e-9).to.equal(true)
+			expect(high[2] <= limits.yMax + 1e-9).to.equal(true)
+			local tall = box(-0.1, 0, 0, 0.1, 10, 0.2) -- plus longue que la plage : dépasse des deux bouts
+			local tallLow, tallHigh = bounds(tall, WeaponAccess.backShift(tall, limits))
+			expect(math.abs((limits.yMin - tallLow[2]) - (tallHigh[2] - limits.yMax)) < 1e-9).to.equal(
+				true
+			)
+		end)
+
+		it(
+			"range les modèles de référence derrière le plan, dans la plage quand ils y tiennent",
+			function()
+				for _, weapon in WeaponCatalog.weapons do
+					local key = WeaponAccess.modelName(weapon.id)
+					local model = MODELS[key]
+					if model then
+						local corners = {}
+						for _, b in model do
+							for _, c in box(b[1], b[2], b[3], b[4], b[5], b[6]) do
+								table.insert(corners, c)
+							end
+						end
+						local shift = WeaponAccess.backShift(corners, limits)
+						local low, high = bounds(corners, shift)
+						expect(low[3] >= limits.plane - 1e-9).to.equal(true)
+						if high[2] - low[2] <= limits.yMax - limits.yMin then
+							expect(low[2] >= limits.yMin - 1e-9).to.equal(true)
+							expect(high[2] <= limits.yMax + 1e-9).to.equal(true)
+						end
+					end
+				end
+			end
+		)
+	end)
 end

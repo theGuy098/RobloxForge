@@ -11,6 +11,7 @@ local ItemIcon = require(script.Parent.ItemIcon)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
+local TouchMode = require(script.Parent.TouchMode)
 
 local LootToast = {}
 
@@ -40,6 +41,7 @@ local function materialName(id: string): string
 end
 
 function LootToast.start()
+	local touch = TouchMode.isTouch()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "LootToast"
 	gui.ResetOnSpawn = false
@@ -49,6 +51,17 @@ function LootToast.start()
 	list.AnchorPoint = Vector2.new(0.5, 1)
 	list.Position = UDim2.fromScale(0.5, 0.82)
 	list.Size = UDim2.fromOffset(420, 0)
+	if touch then
+		-- Tactile : coin bas gauche, au bord de la barre d'état (la zone centrale est prise par les
+		-- compétences et les boutons de combat). 22 % de la largeur, entre 120 et 220 px.
+		list.AnchorPoint = Vector2.new(0, 1)
+		list.Position = UDim2.new(0, 12, 1, -12)
+		list.Size = UDim2.fromScale(0.22, 0)
+		local limit = Instance.new("UISizeConstraint")
+		limit.MinSize = Vector2.new(120, 0)
+		limit.MaxSize = Vector2.new(220, 10000)
+		limit.Parent = list
+	end
 	list.AutomaticSize = Enum.AutomaticSize.Y
 	list.BackgroundTransparency = 1
 	list.Parent = gui
@@ -68,8 +81,19 @@ function LootToast.start()
 		label.BackgroundTransparency = 0.25
 		label.TextColor3 = color
 		label.Font = Enum.Font.GothamBold
-		label.TextSize = 17
+		label.TextSize = if touch then 14 else 17
 		label.Text = text
+		if touch then
+			-- Colonne étroite : la ligne passe à la ligne au lieu de déborder.
+			label.TextWrapped = true
+			label.AutomaticSize = Enum.AutomaticSize.Y
+			local pad = Instance.new("UIPadding")
+			pad.PaddingLeft = UDim.new(0, 4)
+			pad.PaddingRight = UDim.new(0, 4)
+			pad.PaddingTop = UDim.new(0, 2)
+			pad.PaddingBottom = UDim.new(0, 2)
+			pad.Parent = label
+		end
 		label.Parent = list
 		local corner = Instance.new("UICorner")
 		corner.CornerRadius = UDim.new(0, 6)

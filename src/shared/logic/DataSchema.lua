@@ -122,6 +122,9 @@ export type PlayerData = {
 	-- Spécialisation du panneau du destin choisie par le joueur (identifiant de DestinyTuning), « » = aucune.
 	-- Les points d'activité sont ceux de `destiny` (même source que la progression des branches).
 	specialization: string,
+	-- Dernière ville ou dernier relais visité : point de réapparition (voir logic/RespawnPoint). Facultatif,
+	-- absent = Anse-aux-Mouettes ; sans changement de version, comme `discovered`.
+	lastPlace: string?,
 }
 
 export type Schema = {
@@ -455,6 +458,11 @@ end
 -- inconnu mais bien formé reste accepté, et DestinyBalance le refuse sans planter.
 local function isSpecialization(value: any): boolean
 	return type(value) == "string" and (value == "" or isId(value))
+end
+
+-- Dernier lieu visité : identifiant borné, jamais vide (absent = aucun).
+local function isLastPlace(value: any): boolean
+	return type(value) == "string" and isId(value)
 end
 
 -- Points du panneau du destin (XP de branche) : nombre fini, positif ou nul, et borné par un compteur.
@@ -1032,6 +1040,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if not isSpecialization(d.specialization) then
 			return false, "invalid specialization"
+		end
+		if d.lastPlace ~= nil and not isLastPlace(d.lastPlace) then
+			return false, "invalid lastPlace"
 		end
 		return true, nil
 	end

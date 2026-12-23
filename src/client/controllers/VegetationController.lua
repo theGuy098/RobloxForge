@@ -9,31 +9,35 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local ContinentData = require(ReplicatedStorage:WaitForChild("Shared").data.ContinentData)
+local MusicDirector = require(ReplicatedStorage:WaitForChild("Shared").logic.MusicDirector)
 local PlateauDensity = require(ReplicatedStorage:WaitForChild("Shared").logic.PlateauDensity)
+local WorldPlaces = require(ReplicatedStorage:WaitForChild("Shared").logic.WorldPlaces)
 local QualityController = require(script.Parent.QualitySafe)
 
 local CELL = 32
 local SNOW_LINE, PINE_LINE = 520, 150
-local TRUNK = Color3.fromRGB(128, 94, 70)
-local STEM = Color3.fromRGB(100, 156, 76)
-local SNOWY = Color3.fromRGB(232, 242, 246)
+-- Palette sobre : les verts fluorescents de l'ancienne version sont désaturés et assombris pour que
+-- le feuillage se pose dans la lumière (le cycle jour/nuit le réchauffe ou le refroidit).
+local TRUNK = Color3.fromRGB(112, 84, 64)
+local STEM = Color3.fromRGB(86, 124, 66)
+local SNOWY = Color3.fromRGB(226, 236, 242)
 local GREENS = {
-	Color3.fromRGB(142, 200, 96),
-	Color3.fromRGB(116, 184, 100),
-	Color3.fromRGB(168, 208, 104),
+	Color3.fromRGB(116, 156, 80),
+	Color3.fromRGB(96, 142, 80),
+	Color3.fromRGB(140, 168, 86),
 }
 local PINKS = {
-	Color3.fromRGB(255, 188, 208),
-	Color3.fromRGB(250, 166, 196),
-	Color3.fromRGB(255, 214, 224),
+	Color3.fromRGB(238, 182, 198),
+	Color3.fromRGB(232, 162, 186),
+	Color3.fromRGB(244, 208, 216),
 }
-local PINES = { Color3.fromRGB(70, 128, 98), Color3.fromRGB(86, 142, 104) }
+local PINES = { Color3.fromRGB(52, 98, 76), Color3.fromRGB(66, 112, 84) }
 local FLOWERS = {
-	Color3.fromRGB(255, 255, 246),
-	Color3.fromRGB(255, 218, 92),
-	Color3.fromRGB(250, 142, 170),
-	Color3.fromRGB(170, 150, 240),
-	Color3.fromRGB(122, 188, 250),
+	Color3.fromRGB(246, 244, 232),
+	Color3.fromRGB(240, 204, 90),
+	Color3.fromRGB(232, 142, 164),
+	Color3.fromRGB(160, 146, 222),
+	Color3.fromRGB(122, 172, 232),
 }
 
 -- near : rayon des arbres ; detail : fleurs et herbe ; sway : rayon du vent ;
@@ -388,14 +392,28 @@ local function fallenLog(folder: Instance, ground: Vector3, r: Random)
 	part.CanCollide = false
 end
 
+-- Grand continent chargé (attribut de Workspace.World), sinon monde local de la place : règle de WorldPlaces.
+local function isContinent(): boolean
+	return WorldPlaces.isContinent(Workspace:FindFirstChild("World"))
+end
+
+-- Point du continent qui correspond à (x, z) : le monde local est le coin de départ du continent, décalé de
+-- ContinentData.start (voir MusicDirector.regionPoint). Les données du plateau sont en coordonnées continent.
+local function continentPoint(x: number, z: number): (number, number)
+	return MusicDirector.regionPoint(isContinent(), x, z, ContinentData.start)
+end
+
 local function nearStart(x: number, z: number): boolean
+	if not isContinent() then
+		return true -- le monde local est la zone de départ elle-même
+	end
 	local start = ContinentData.start
 	local half = ContinentData.startHalfSize + 400
 	return math.abs(x - start.x) < half and math.abs(z - start.z) < half
 end
 
 local function inCity(x: number, z: number): boolean
-	for _, city in ContinentData.cities do
+	for _, city in WorldPlaces.cities(isContinent()) do
 		if (x - city.x) ^ 2 + (z - city.z) ^ 2 < city.radius ^ 2 then
 			return true
 		end
@@ -452,7 +470,8 @@ local function grow(cx: number, cz: number, detail: boolean): Cell?
 			return spot(x0 + r:NextNumber(0, CELL), z0 + r:NextNumber(0, CELL), clearance)
 		end
 		-- Sur le dessus du plateau, le secteur fixe la densité (voir PlateauDensity).
-		local rule = PlateauDensity.at(x0 + CELL / 2, z0 + CELL / 2, if home then 0.4 else 0.55)
+		local plateauX, plateauZ = continentPoint(x0 + CELL / 2, z0 + CELL / 2)
+		local rule = PlateauDensity.at(plateauX, plateauZ, if home then 0.4 else 0.55)
 		-- Les arbres sont tirés avant les détails : ils ne bougent pas quand on s'approche.
 		local chance = (if rule then rule.treeChance else (if home then 0.4 else 0.55))
 			* QualityController.densityScale()

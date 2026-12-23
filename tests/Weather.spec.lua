@@ -311,4 +311,41 @@ return function()
 			end
 		end)
 	end)
+
+	describe("particules de météo", function()
+		it(
+			"reste sous la part du plafond pour chaque type et chaque plafond de qualité",
+			function()
+				for _, cap in { 100, 150, 280, 400 } do
+					for kind in WeatherData.particles do
+						local rate = Weather.particleRate(kind, 1, cap)
+						local live = Weather.liveParticles(kind, rate)
+						expect(live <= cap * WeatherData.PARTICLE_SHARE + 0.001).to.be.ok()
+					end
+				end
+			end
+		)
+
+		it("ne dépasse jamais le réglage de base et suit l'intensité", function()
+			for kind, def in WeatherData.particles do
+				expect(Weather.particleRate(kind, 1, 400) <= def.rate).to.be.ok()
+				expect(Weather.particleRate(kind, 0.5, 400) <= Weather.particleRate(kind, 1, 400)).to.be.ok()
+			end
+			expect(Weather.particleRate("pluie", 0, 400)).to.equal(0)
+		end)
+
+		it(
+			"le sable ancien (220 par seconde, 2 s) dépassait le plafond bas : il est maintenant réduit",
+			function()
+				expect(Weather.particleRate("sable", 1, 150) < WeatherData.particles.sable.rate).to.be.ok()
+			end
+		)
+
+		it("type inconnu, plafond nul ou valeurs absurdes : 0 sans erreur", function()
+			expect(Weather.particleRate("inconnu", 1, 400)).to.equal(0)
+			expect(Weather.particleRate("pluie", 1, 0)).to.equal(0)
+			expect(Weather.particleRate("pluie", 0 / 0, 400)).to.equal(0)
+			expect(Weather.liveParticles("inconnu", 100)).to.equal(0)
+		end)
+	end)
 end

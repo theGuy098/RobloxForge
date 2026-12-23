@@ -16,10 +16,12 @@ local ArmorBuilder = require(Shared.logic.ArmorBuilder)
 local ArmorData = require(Shared.data.ArmorData)
 local VfxRules = require(Shared.logic.VfxRules)
 local WeaponAccess = require(Shared.logic.WeaponAccess)
+local WeaponSkin = require(Shared.logic.WeaponSkin)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 
 local MODEL_NAME = "HeldWeapon"
 local REFRESH_SECONDS = 2
+local SKIN_ATTRIBUTE = "WeaponSkin" -- skin choisi (1 Origine, 2 Thème, 3 Animation), écrit côté serveur seulement
 
 local LoadoutService = {}
 
@@ -180,6 +182,36 @@ local function bestOwnedDefId(items: { [string]: any }, category: string): strin
 	return best
 end
 
+-- Accès à l'arsenal décidé par le serveur (créateur du jeu, ou tout joueur en Studio).
+local access: { [Player]: boolean } = {}
+
+-- Droit sur les skins 2 et 3 (voir setSkinEntitlement). Le skin 1, l'Origine, est offert à tous.
+local skinEntitlement: ((Player, string, number) -> boolean)? = nil
+
+local function ownsSkin(player: Player, key: string, index: number): boolean
+	if WeaponSkin.isFree(index) or access[player] == true then
+		return true
+	end
+	local check = skinEntitlement
+	return check ~= nil and check(player, key, index) == true
+end
+
+-- Skin à afficher pour ce joueur : son choix, sinon l'Origine. Le choix passe par la même validation que
+-- setSkin, au cas où un autre code serveur aurait écrit l'attribut sans elle.
+local function skinFor(player: Player?, key: string): number
+	if player == nil then
+		return 1
+	end
+	local verdict = WeaponSkin.validate(
+		key,
+		player:GetAttribute(SKIN_ATTRIBUTE),
+		function(index: number): boolean
+			return ownsSkin(player, key, index)
+		end
+	)
+	return verdict.index
+end
+
 -- Repère d'import des modèles (voir WeaponAccess.reference), relevé une fois.
 local importBasis: WeaponAccess.Basis? = nil
 
@@ -243,6 +275,9 @@ local function buildFromModel(
 
 	local model = Instance.new("Model")
 	model.Name = MODEL_NAME
+	-- Les pièces vont être renommées Core et Piece : le rôle (cuir, tranchant...) passe d'abord en attribut,
+	-- sinon WeaponSkin ne retrouve plus rien à peindre.
+	WeaponSkin.tagRoles(parts)
 	for _, part in parts do
 		-- Une soudure restée dans le modèle d'origine gênerait le rangement dans le dos.
 		for _, child in part:GetChildren() do
@@ -276,28 +311,83 @@ local function buildFromModel(
 	return model
 end
 
--- Place de l'arme rangée dans le dos, dans le repère du torse (lame vers -Z et largeur +Y en main).
-local BLADE_DOWN = CFrame.new(0.45, 0.65, 0.62)
-	* CFrame.Angles(0, 0, math.rad(-35))
-	* CFrame.Angles(math.rad(-90), 0, 0)
-	* CFrame.Angles(0, 0, math.rad(90))
-local HEAD_UP = CFrame.new(0.3, -0.35, 0.65)
-	* CFrame.Angles(0, 0, math.rad(25))
-	* CFrame.Angles(math.rad(90), 0, 0)
-	* CFrame.Angles(0, 0, math.rad(90))
+-- Arme rangée dans le dos : l'orientation est fixe par catégorie (repère du torse, +Z = le dos), la position
+-- se calcule pour chaque arme (WeaponAccess.backShift) d'après ses vraies dimensions et l'armure portée.
+-- Avant, une pose fixe par catégorie faisait traverser l'armure à certaines armes et dépasser sous les
+-- pieds les lances, bâtons et fléaux dont la prise n'est pas au milieu.
+local BLADE_BASE = CFrame.Angles(math.rad(-90), 0, 0) * CFrame.Angles(0, 0, math.rad(90)) -- lame vers le bas
+local HEAD_BASE = CFrame.Angles(math.rad(90), 0, 0) * CFrame.Angles(0, 0, math.rad(90)) -- tête vers le haut
+
+local function backOrientation(tiltDegrees: number, base: CFrame): CFrame
+	return CFrame.Angles(0, 0, math.rad(tiltDegrees)) * base
+end
+
+-- Inclinaison (degrés) de chaque catégorie : une lance de 10 studs doit pencher beaucoup pour ne pas
+-- dépasser des pieds et de la tête ; une épée ou une hache restent proches de la verticale.
+local BACK_BLADE = backOrientation(-35, BLADE_BASE)
 local BACK: { [string]: CFrame } = {
 	-- Tenu en main, l'arc est dans le plan vertical devant-derrière : un quart de tour le plaque au dos.
-	arcs = CFrame.new(0, 0.1, 0.65)
-		* CFrame.Angles(0, 0, math.rad(30))
-		* CFrame.Angles(0, math.rad(90), 0),
+	arcs = backOrientation(30, CFrame.Angles(0, math.rad(90), 0)),
 	-- L'arbalète est tenue à plat : un quart de tour autour du fût la plaque au dos.
-	arbaletes = BLADE_DOWN * CFrame.Angles(0, 0, math.rad(90)),
-	lances = HEAD_UP,
-	batons_feu = HEAD_UP,
-	batons_givre = HEAD_UP,
-	batons_lumiere = HEAD_UP,
-	batons_damnes = HEAD_UP,
+	arbaletes = backOrientation(-35, BLADE_BASE * CFrame.Angles(0, 0, math.rad(90))),
+	lances = backOrientation(45, HEAD_BASE),
+	batons_feu = backOrientation(40, HEAD_BASE),
+	batons_givre = backOrientation(40, HEAD_BASE),
+	batons_lumiere = backOrientation(40, HEAD_BASE),
+	batons_damnes = backOrientation(40, HEAD_BASE),
 }
+
+-- Réglages du rangement dans le dos (studs, repère du torse).
+local BACK_GAP = 0.05 -- l'arme ne touche pas l'armure
+local BACK_MID_Y = 0.3 -- centre voulu en hauteur : le milieu du dos
+local BACK_MID_X = 0.25 -- un peu à droite : la poignée dépasse de l'épaule droite
+local BACK_ANKLE = 0.3 -- l'arme descend jusqu'à la cheville au plus
+local BACK_ABOVE_HEAD = 1.9 -- ... et monte au plus de la hauteur de la tête
+local BACK_ZONE_Y_LOW, BACK_ZONE_Y_HIGH, BACK_ZONE_X = -1.6, 1.0, 1.3 -- zone du dos où l'armure compte
+local FEET_DEFAULT_Y, HEAD_DEFAULT_Y = -3.2, 2.2 -- R15 standard, si un os manque
+
+-- Limites du rangement pour ce personnage : plan arrière (torse nu ou armure la plus épaisse dans le dos),
+-- cheville, haut de la tête.
+local function backLimits(character: Model, torso: BasePart): WeaponAccess.BackLimits
+	local plane = torso.Size.Z / 2
+	for _, folder in character:GetChildren() do
+		if folder:IsA("Folder") and string.sub(folder.Name, 1, 6) == "Armor_" then
+			for _, part in folder:GetChildren() do
+				if part:IsA("BasePart") then
+					local cf = torso.CFrame:ToObjectSpace(part.CFrame)
+					local at = cf.Position
+					if
+						at.Y > BACK_ZONE_Y_LOW
+						and at.Y < BACK_ZONE_Y_HIGH
+						and math.abs(at.X) < BACK_ZONE_X
+					then
+						local h = part.Size / 2
+						local reach = math.abs(cf.RightVector.Z) * h.X
+							+ math.abs(cf.UpVector.Z) * h.Y
+							+ math.abs(cf.LookVector.Z) * h.Z
+						plane = math.max(plane, at.Z + reach)
+					end
+				end
+			end
+		end
+	end
+	local yMin, headTop = FEET_DEFAULT_Y, HEAD_DEFAULT_Y
+	local foot = character:FindFirstChild("LeftFoot") or character:FindFirstChild("RightFoot")
+	if foot and foot:IsA("BasePart") then
+		yMin = torso.CFrame:PointToObjectSpace(foot.Position).Y - foot.Size.Y / 2
+	end
+	local head = character:FindFirstChild("Head")
+	if head and head:IsA("BasePart") then
+		headTop = torso.CFrame:PointToObjectSpace(head.Position).Y + head.Size.Y / 2
+	end
+	return {
+		plane = plane + BACK_GAP,
+		yMin = yMin + BACK_ANKLE,
+		yMax = headTop + BACK_ABOVE_HEAD,
+		midY = BACK_MID_Y,
+		midX = BACK_MID_X,
+	}
+end
 
 -- Met l'arme tenue dans le dos ou la rend à la main, selon l'attribut « Sheathed ».
 local function carry(character: Model)
@@ -314,6 +404,7 @@ local function carry(character: Model)
 	end
 	local sheathed = character:GetAttribute("Sheathed") == true
 	local anchor = if sheathed then torso else hand
+	local moves: { { part: BasePart, weld: WeldConstraint, held: CFrame } } = {}
 	for _, part in model:GetDescendants() do
 		if not part:IsA("BasePart") then
 			continue
@@ -327,15 +418,37 @@ local function carry(character: Model)
 			held = hand.CFrame:ToObjectSpace(part.CFrame)
 			part:SetAttribute("Grip", held)
 		end
-		weld:Destroy()
-		local base = if sheathed
-			then torso.CFrame * (BACK[category :: any] or BLADE_DOWN)
-			else hand.CFrame
-		part.CFrame = base * (held :: CFrame)
+		table.insert(moves, { part = part, weld = weld, held = held :: CFrame })
+	end
+	if #moves == 0 then
+		return
+	end
+	local base = hand.CFrame
+	if sheathed then
+		local orientation = BACK[category :: any] or BACK_BLADE
+		local corners: { WeaponAccess.Vec } = {}
+		for _, move in moves do
+			local frame = orientation * move.held
+			local half = move.part.Size / 2
+			for _, sx in { -1, 1 } do
+				for _, sy in { -1, 1 } do
+					for _, sz in { -1, 1 } do
+						local corner = frame * Vector3.new(sx * half.X, sy * half.Y, sz * half.Z)
+						table.insert(corners, { corner.X, corner.Y, corner.Z })
+					end
+				end
+			end
+		end
+		local shift = WeaponAccess.backShift(corners, backLimits(character, torso))
+		base = torso.CFrame * CFrame.new(shift[1], shift[2], shift[3]) * orientation
+	end
+	for _, move in moves do
+		move.weld:Destroy()
+		move.part.CFrame = base * move.held
 		local joint = Instance.new("WeldConstraint")
 		joint.Part0 = anchor :: BasePart
-		joint.Part1 = part
-		joint.Parent = part
+		joint.Part1 = move.part
+		joint.Parent = move.part
 	end
 end
 
@@ -391,6 +504,12 @@ local function buildShape(category: string, rarity: string, hand: BasePart, base
 	return model
 end
 
+-- Décalage latéral (studs, vers l'extérieur du corps, dans le repère de la main) de la prise, par catégorie.
+-- Mesuré au repos, bras le long du corps, sur les 27 armes de chaque catégorie (arcs : grille 0 à 0,6, enfoncement
+-- 0,37 à 0,00 à 0,6).
+local HAND_OUTWARD: { [string]: number } =
+	{ haches = 0.4, fleaux = 0.4, arbaletes = 0.1, arcs = 0.6 }
+
 -- Pose l'arme sur un personnage (joueur ou mannequin) et publie catégorie, identifiant et rareté.
 local function dress(character: Model, category: string, rarity: string, defId: string?): Model?
 	local old = character:FindFirstChild(MODEL_NAME)
@@ -410,6 +529,12 @@ local function dress(character: Model, category: string, rarity: string, defId: 
 		if category == "arbaletes" then
 			offset *= CFrame.new(0, 0, 0.9)
 		end
+		-- Écarte l'arme du corps : bras le long du corps, la tête d'une hache ou la boule d'un fléau
+		-- touchait la hanche (enfoncement jusqu'à 0,39 stud avant, mesuré sur les 27 armes de la catégorie).
+		local outward = HAND_OUTWARD[category]
+		if outward ~= nil then
+			offset *= CFrame.new(if hand.Name == "LeftHand" then -outward else outward, 0, 0)
+		end
 		local base = hand.CFrame * offset
 		local folder = ReplicatedStorage:FindFirstChild("WeaponVisuals")
 		local source = if folder and defId then WeaponAccess.findModel(folder, defId) else nil
@@ -421,6 +546,11 @@ local function dress(character: Model, category: string, rarity: string, defId: 
 			warn("[RobloxForge] modèle d'arme introuvable : " .. WeaponAccess.modelName(defId))
 		end
 		held:SetAttribute("FromBlender", built ~= nil)
+		if built ~= nil and source ~= nil then
+			-- Skin choisi par le joueur (1 Origine, 2 Thème du nom, 3 Animation), puis palier de rareté.
+			local owner = Players:GetPlayerFromCharacter(character)
+			WeaponSkin.apply(held, source.Name, skinFor(owner, source.Name), rarity)
+		end
 		held.Parent = character
 		model = held
 	end
@@ -456,7 +586,6 @@ end
 
 -- Arme choisie dans l'arsenal : gardée après la mort, jusqu'à un autre choix (ici ou dans l'inventaire).
 local arsenal: { [Player]: string } = {}
-local access: { [Player]: boolean } = {}
 
 local function setArsenal(player: Player, defId: string?)
 	arsenal[player] = defId :: any
@@ -574,6 +703,46 @@ end
 LoadoutService.refresh = safeRefresh
 LoadoutService.carry = carry
 
+-- Repeint l'arme tenue avec le skin que le joueur a le droit d'avoir, sans rééquiper.
+local function repaintHeld(player: Player)
+	local character = player.Character
+	local held = character and character:FindFirstChild(MODEL_NAME)
+	local key = held and held:GetAttribute(WeaponSkin.KEY_ATTRIBUTE)
+	if held and type(key) == "string" then
+		WeaponSkin.repaint(held, skinFor(player, key))
+	end
+end
+
+-- POINT UNIQUE de choix d'un skin : valide l'arme tenue, le numéro (1 à 3) et le droit, puis écrit
+-- l'attribut « WeaponSkin » du joueur ; l'arme tenue est repeinte aussitôt. Un refus ne change rien et
+-- donne la raison (« unknown_weapon », « bad_index », « locked »). Le remote « WeaponSkinSelect » (voir
+-- start) l'appelle ; aucun écran ne l'envoie encore. La vente des skins viendra se brancher sur
+-- setSkinEntitlement.
+function LoadoutService.setSkin(player: Player, requested: any): WeaponSkin.Verdict
+	local character = player.Character
+	local held = character and character:FindFirstChild(MODEL_NAME)
+	local key = held and held:GetAttribute(WeaponSkin.KEY_ATTRIBUTE)
+	local verdict = WeaponSkin.validate(
+		if type(key) == "string" then key else nil,
+		requested,
+		function(index: number): boolean
+			return type(key) == "string" and ownsSkin(player, key, index)
+		end
+	)
+	if verdict.ok then
+		player:SetAttribute(SKIN_ATTRIBUTE, verdict.index)
+	end
+	return verdict
+end
+
+-- EXTENSION (gamepass, achat de skin) : `check(player, modelKey, index)` répond true si le joueur possède
+-- ce skin. Sans fonction, seul l'Origine est offerte ; le créateur et Studio ont tout. L'appelant décide
+-- seul de la source du droit (MarketplaceService:UserOwnsGamePassAsync mis en cache, donnée du joueur...) :
+-- la fonction ne doit pas céder du temps, elle est appelée à chaque habillage.
+function LoadoutService.setSkinEntitlement(check: ((Player, string, number) -> boolean)?)
+	skinEntitlement = check
+end
+
 -- Le créateur (ou tout joueur en Studio) peut se donner des pièces d'essai.
 function LoadoutService.canUseDebug(player: Player): boolean
 	return canUseArsenal(player)
@@ -584,11 +753,27 @@ function LoadoutService.weaponCategory(player: Player): string
 	return if type(category) == "string" then category else "epees"
 end
 
+local skinWatchers: { [Player]: RBXScriptConnection? } = {}
+local appearanceWatchers: { [Player]: RBXScriptConnection? } = {}
+
 local function watch(player: Player)
-	player.CharacterAppearanceLoaded:Connect(function()
-		task.defer(safeRefresh, player)
+	-- Un seul abonnement par joueur : « watch » est appelé pour les joueurs déjà là ET par PlayerAdded.
+	if appearanceWatchers[player] == nil then
+		appearanceWatchers[player] = player.CharacterAppearanceLoaded:Connect(function()
+			task.defer(safeRefresh, player)
+		end)
+	end
+	-- Changer l'attribut du skin repeint l'arme tenue sans la reconstruire.
+	if skinWatchers[player] == nil then
+		skinWatchers[player] = player:GetAttributeChangedSignal(SKIN_ATTRIBUTE):Connect(function()
+			repaintHeld(player)
+		end)
+	end
+	task.spawn(function()
+		-- Le droit du créateur est connu après coup : l'arme déjà tenue prend alors son skin.
+		canUseArsenal(player)
+		repaintHeld(player)
 	end)
-	task.spawn(canUseArsenal, player)
 end
 
 function LoadoutService.start()
@@ -601,6 +786,17 @@ function LoadoutService.start()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		arsenal[player] = nil
 		access[player] = nil
+		for _, watchers in { skinWatchers, appearanceWatchers } do
+			local watcher = watchers[player]
+			if watcher then
+				watcher:Disconnect()
+				watchers[player] = nil
+			end
+		end
+	end)
+	-- Choix d'un skin par le joueur : le serveur ne fait que passer le numéro à setSkin (arme tenue, droit).
+	RemoteService.on("WeaponSkinSelect", function(player: Player, index: number): any
+		return LoadoutService.setSkin(player, index)
 	end)
 	-- Arsenal : remote présent aussi en ligne, l'autorisation est vérifiée à chaque appel.
 	RemoteService.on("ArsenalEquip", function(player: Player, weaponId: string): any

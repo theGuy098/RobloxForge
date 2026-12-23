@@ -21,8 +21,10 @@ MapMath.PARCHMENT_DARK = { 205, 186, 148 } :: RGB
 MapMath.INK = { 58, 40, 26 } :: RGB
 MapMath.WATER_FALLBACK = { 70, 196, 202 } :: RGB
 
--- Zone tactile minimale d'un lieu ou d'un libellé (pixels).
+-- Zone cliquable minimale d'un lieu ou d'un libellé à la souris (pixels).
 MapMath.MIN_HIT = 28
+-- Zone minimale au tactile : la cible de 44 px de la bible UI.
+MapMath.TOUCH_HIT = 44
 
 -- Couleurs des matériaux que la palette de ContinentData.style ne définit pas.
 MapMath.extraColors = {
@@ -147,15 +149,17 @@ end
 
 -- Quel lieu se trouve sous le pixel (rx, ry) de la fenêtre ? L'icône de chaque lieu offre une zone de
 -- `MIN_HIT` pixels de côté ; `boxes` (facultatif) ajoute celle de son libellé. Le lieu dont le centre est
--- le plus proche du pointeur l'emporte. Renvoie (lieu, distance en pixels) ou (nil, math.huge).
+-- le plus proche du pointeur l'emporte. `minimum` (facultatif) remplace MIN_HIT : le tactile passe TOUCH_HIT.
+-- Renvoie (lieu, distance en pixels) ou (nil, math.huge).
 function MapMath.placeAtPixel(
 	places: { Place },
 	view: View,
 	rx: number,
 	ry: number,
-	boxes: { [string]: LabelBox }?
+	boxes: { [string]: LabelBox }?,
+	minimum: number?
 ): (Place?, number)
-	local half = MapMath.MIN_HIT / 2
+	local half = (minimum or MapMath.MIN_HIT) / 2
 	local best: Place? = nil
 	local bestD = math.huge
 	for _, place in places do
@@ -165,8 +169,8 @@ function MapMath.placeAtPixel(
 		if not hit and boxes ~= nil then
 			local box = boxes[place.id]
 			if box ~= nil then
-				local bw = MapMath.hitSize(box.w)
-				local bh = MapMath.hitSize(box.h)
+				local bw = MapMath.hitSize(box.w, minimum)
+				local bh = MapMath.hitSize(box.h, minimum)
 				hit = math.abs(dx) <= bw / 2 and dy >= box.dy and dy <= box.dy + bh
 			end
 		end

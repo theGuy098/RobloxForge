@@ -1,6 +1,11 @@
 --!strict
 -- Animation de repos des PNJ proches : respiration, regard qui balaie, bras qui bougent à peine.
 -- Purement visuel et local ; seuls les plus proches de la caméra sont animés.
+--
+-- NON DÉMARRÉ (volontairement, init.client.lua ne le charge pas) : NpcMarcheController pilote les mêmes articulations
+-- (Waist, Neck, épaules) avec plus de finesse : respiration, poids sur une jambe, balancement des bras, tête qui suit
+-- le joueur (Gestures), gestes de métier et marche. Démarrer les deux ferait écrire deux contrôleurs sur les mêmes
+-- Transform, chacun écrasant l'autre à chaque image. Ce fichier ne sert plus qu'à documenter la première version.
 
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
