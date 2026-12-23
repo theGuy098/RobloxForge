@@ -35,6 +35,12 @@ local RISKY_FLAGS = {
 	"liveOps",
 	"tutorialHints",
 	"worldEvents",
+	"atelier",
+	"hazards",
+	"worldState",
+	"chantiers",
+	"cityAttacks",
+	"rifts",
 	"guide",
 }
 
@@ -74,6 +80,12 @@ local EXPECTED_FLAGS = {
 	"liveOps",
 	"tutorialHints",
 	"worldEvents",
+	"atelier",
+	"hazards",
+	"worldState",
+	"chantiers",
+	"cityAttacks",
+	"rifts",
 	"guide",
 }
 
