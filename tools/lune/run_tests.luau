@@ -8,6 +8,16 @@ local Lite = require("./testez_lite")
 
 -- Filtre facultatif : `lune run tools/lune/run_tests Npc` ne lance que les specs contenant « Npc ».
 local filter = process.args[1]
+-- Partage facultatif : `lune run tools/lune/run_tests --part 2/4` ne lance que la deuxième part sur quatre,
+-- pour lancer plusieurs parts en même temps (voir tools/verifier.sh).
+local part, parts = 1, 1
+if filter == "--part" then
+	local a, b = string.match(process.args[2] or "", "^(%d+)/(%d+)$")
+	assert(a ~= nil and b ~= nil, "usage : --part i/n")
+	part, parts = tonumber(a) :: number, tonumber(b) :: number
+	assert(part >= 1 and part <= parts, "part hors limites")
+	filter = nil
+end
 
 local names = {}
 for _, entry in fs.readDir("tests") do
@@ -17,6 +27,15 @@ for _, entry in fs.readDir("tests") do
 	end
 end
 table.sort(names)
+if parts > 1 then
+	local kept = {}
+	for index, name in names do
+		if (index - 1) % parts == part - 1 then
+			table.insert(kept, name)
+		end
+	end
+	names = kept
+end
 
 local total = { passed = 0, failed = 0 }
 local failures = {}
