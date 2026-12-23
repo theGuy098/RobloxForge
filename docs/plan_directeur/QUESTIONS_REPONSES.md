@@ -223,3 +223,12 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 102 | Lien entre la voix (le sceau) et le Primat | **Le sceau lui parle aussi** : la même voix lui a promis de lui rendre sa fille ; elle s'est servie du joueur et du Primat depuis le début ; l'ennemi était une victime |
 | 103 | Dernier choix du continent | **Le sort du Primat, puis des marques** : l'achever, le livrer ou lui laisser un dernier adieu ; puis rendre les marques, les garder ou laisser le sceau se réparer ; conséquences sur les titres et les ennemis au continent suivant |
 | 104 | Fin du maître forgeron (Maître Haldren) | **Il se sacrifie pour toi** : il prend la place du joueur quand on veut lui arracher sa marque ; il laisse son marteau ; sa forge du Val d'Aube devient un lieu de souvenir |
+
+## 24. Quatre règles tranchées
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 105 | Perdre un niveau en mourant ? | **Oui, à partir du niveau 100** : avant, la barre s'arrête à zéro ; après, chaque mort est grave |
+| 106 | Usure de l'équipement | **Non, réparable à l'infini** : on garde son équipement pour toujours |
+| 107 | Nombre de métiers à maîtriser | **Tous, avec du temps** |
+| 108 | Où ranger ses affaires | **Un coffre par ville** : ce qu'on laisse au port reste au port, il faut transporter |
