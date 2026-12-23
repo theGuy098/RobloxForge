@@ -39,6 +39,8 @@ local UPDATE_INTERVAL = 0.25
 -- Attributs de Lighting publiés par CaveAmbienceController (1 = hors grotte).
 local CAVE_AMBIENT_ATTRIBUTE = "GrotteFacteurAmbiance"
 local CAVE_FOG_ATTRIBUTE = "GrotteFacteurBrouillard"
+-- Couvert forestier publié par LightShaftsController (0 = terrain ouvert, 1 = sous-bois dense).
+local FOREST_ATTRIBUTE = "SousBoisFacteur"
 -- Taille et hauteur de la zone d'émission des particules : elle suit le joueur et couvre son champ de vue.
 local HOST_SIZE = 70
 local HOST_HEIGHT = 30
@@ -270,6 +272,12 @@ local function caveFactor(name: string): number
 	return 1
 end
 
+-- Couvert forestier autour du joueur, 0 si personne ne le publie.
+local function forestFactor(): number
+	local value = Lighting:GetAttribute(FOREST_ATTRIBUTE)
+	return if type(value) == "number" then math.clamp(value, 0, 1) else 0
+end
+
 local function step()
 	if not enabled or menuActive() then
 		return
@@ -289,6 +297,7 @@ local function step()
 		visibility = effects.visibility,
 		caveAmbient = caveFactor(CAVE_AMBIENT_ATTRIBUTE),
 		caveFog = caveFactor(CAVE_FOG_ATTRIBUTE),
+		forest = forestFactor(),
 		tier = LightQualityController.tier(),
 	}
 	local current = worldRig()

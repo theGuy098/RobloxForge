@@ -1,7 +1,7 @@
 """Exporte la carte dessinée (simulations/carte) vers des ModuleScripts lisibles par le jeu.
 
-Entrées : simulations/carte/sortie/{hauteur,biomes}.npy, plan_champs.npz, docs/carte/{rivieres,lacs}.json.
-Sorties : src/shared/data/carte/{init,Hauteur1..N,Biomes,Eaux}.lua, lues par src/shared/logic/CarteRelief.lua.
+Entrées : simulations/carte/sortie/{hauteur,biomes}.npy, plan_champs.npz, docs/carte/{rivieres,lacs,routes}.json.
+Sorties : src/shared/data/carte/{init,Hauteur1..N,Biomes,Eaux,Routes}.lua, lues par src/shared/logic/CarteRelief.lua.
 Les régions ont leur propre grille (src/shared/data/RegionMap.lua, tools/gen/gen_regions.py).
 La carte est dessinée à l'échelle double : positions ET hauteurs sont multipliées par 0,5 ici, une fois pour toutes.
 
@@ -11,7 +11,7 @@ Codage (texte, un symbole = un caractère parmi 93, sans guillemet ni barre obli
 - biomes : valeur seule (v), ou v + 46 suivi de la longueur de la suite.
 
 Usage : python tools/carte/exporter_grille.py [--mesures]
-        python tools/carte/exporter_grille.py --zone X Z RAYON FICHIER   (extrait seul, pour un essai dans Studio)
+        python tools/carte/exporter_grille.py --zone X0 X1 Z0 Z1 FICHIER   (extrait seul, pour un essai dans Studio)
 """
 import json
 import os
@@ -107,38 +107,50 @@ def lire_rivieres():
         yield nom, reduire(p, np.array([1.5, 1.5, 0.25, 3.0]))
 
 
+def lire_routes():
+    """Type, largeur et tracé (x, z, altitude du sol fini) de chaque route : voir tracer_routes.py."""
+    for nom, r in json.load(open(os.path.join(DOCS, "routes.json"), encoding="utf-8")).items():
+        p = np.column_stack([np.array(r["points"]), np.full(len(r["points"]), r["largeur"])])
+        yield nom, r["type"], reduire(p, np.array([1.6, 1.6, 0.5, 1.0]))
+
+
 def ecrire_points(p):
     return ";".join(f"{x:.0f},{z:.0f},{y:.1f},{w:.0f}" for x, z, y, w in p)
 
 
-def exporter_zone(q, etendue, x, z, rayon, fichier):
-    """Extrait carré de la grille, au même format, avec centreX et centreZ. Biomes renumérotés."""
+def exporter_zone(q, etendue, x0, x1, z0, z1, fichier):
+    """Extrait rectangulaire de la grille, au même format : largeurX et largeurZ cases à partir de (gauche, haut)."""
     n = q.shape[0]
     case = 2 * etendue / (n - 1)
-    m = int(np.ceil((rayon + 260) / case)) * 2 + 1  # marge : cubique et frontières dentelées
-    i0, j0 = (round((v + etendue) / case - (m - 1) / 2) for v in (z, x))
-    s = np.s_[i0:i0 + m, j0:j0 + m]
+    marge = 200  # cubique et frontières dentelées
+    j0, i0 = (int((v + etendue - marge) // case) for v in (x0, z0))
+    j1, i1 = (int(-(-(v + etendue + marge) // case)) for v in (x1, z1))
+    s = np.s_[i0:i1 + 1, j0:j1 + 1]
     slugs, biomes = lire_biomes()
-    demi = (m - 1) / 2 * case
-    cx, cz = -etendue + j0 * case + demi, -etendue + i0 * case + demi
     pb = np.unique(np.concatenate([[0], biomes[s].ravel()]))
-    rivieres = []
-    for nom, p in lire_rivieres():
-        k = np.where((np.abs(p[:, 0] - cx) < demi + 200) & (np.abs(p[:, 1] - cz) < demi + 200))[0]
-        if k.size:
-            rivieres.append(f'{{id="{nom}",points="{ecrire_points(p[max(k[0] - 1, 0):k[-1] + 2])}"}}')
+
+    def morceaux(p):
+        """Portions d'un tracé qui passent dans la zone, avec un point de plus à chaque bout."""
+        dans = (p[:, 0] > x0 - 130) & (p[:, 0] < x1 + 130) & (p[:, 1] > z0 - 130) & (p[:, 1] < z1 + 130)
+        k = np.where(dans)[0]
+        for g in np.split(k, np.where(np.diff(k) > 1)[0] + 1):
+            if g.size:
+                yield ecrire_points(p[max(g[0] - 1, 0):g[-1] + 2])
+
+    rivieres = [f'{{id="{nom}",points="{m}"}}' for nom, p in lire_rivieres() for m in morceaux(p)]
+    routes = [f'{{id="{nom}",type="{t}",points="{m}"}}' for nom, t, p in lire_routes() for m in morceaux(p)]
     lacs = [f'{{id="{k}",x={v["c"][0] * JEU:g},z={v["c"][1] * JEU:g},r={v["r"] * JEU:g},y={v["niveau"] * JEU:g}}}'
             for k, v in json.load(open(os.path.join(DOCS, "lacs.json"), encoding="utf-8")).items()
-            if np.hypot(v["c"][0] * JEU - cx, v["c"][1] * JEU - cz) < v["r"] + demi * 1.5]
+            if x0 - v["r"] < v["c"][0] * JEU < x1 + v["r"] and z0 - v["r"] < v["c"][1] * JEU < z1 + v["r"]]
     ch = coder_hauteurs(q[s])
-    texte = (f'return{{taille={m},etendue={demi:.4f},centreX={cx:.4f},centreZ={cz:.4f},pas={PAS:g},base={BASE_H:g},\n'
-             f'hauteurs={{\n' + "".join(f'"{ch[i:i + 200]}",\n' for i in range(0, len(ch), 200)) + '},\n'
+    texte = (f'return{{taille={j1 - j0 + 1},lignes={i1 - i0 + 1},case={case:.6f},gauche={-etendue + j0 * case:.4f},haut={-etendue + i0 * case:.4f},'
+             f'etendue={etendue:g},pas={PAS:g},base={BASE_H:g},\nhauteurs={{\n' + "".join(f'"{ch[i:i + 200]}",\n' for i in range(0, len(ch), 200)) + '},\n'
              f'biomes="{coder_suites(np.searchsorted(pb, biomes[s]))}",\n'
-             f'eaux={{rivieres={{{",".join(rivieres)}}},lacs={{{",".join(lacs)}}}}},\n'
+             f'eaux={{rivieres={{{",".join(rivieres)}}},lacs={{{",".join(lacs)}}}}},\nroutes={{{",".join(routes)}}},\n'
              f'nomsBiomes={{{",".join(chr(34) + slugs[b - 1] + chr(34) for b in pb[1:])}}}}}\n')
     with open(fichier, "w", encoding="utf-8", newline="") as f:
         f.write(texte)
-    print(f"extrait {m} x {m} cases autour de ({cx:.0f}, {cz:.0f}) : {len(texte)} caractères")
+    print(f"extrait {j1 - j0 + 1} x {i1 - i0 + 1} cases : {len(texte)} caractères")
 
 
 def main():
@@ -151,7 +163,7 @@ def main():
 
     if "--zone" in sys.argv:
         i = sys.argv.index("--zone")
-        return exporter_zone(q, etendue, *map(float, sys.argv[i + 1:i + 4]), sys.argv[i + 4])
+        return exporter_zone(q, etendue, *map(float, sys.argv[i + 1:i + 5]), sys.argv[i + 5])
 
     texte = coder_hauteurs(q)
     morceaux = [texte[i:i + MAX_CAR] for i in range(0, len(texte), MAX_CAR)]
@@ -169,6 +181,8 @@ def main():
     ecrire("Eaux.lua", ENTETE + "-- Rivières : suite de « x,z,altitude du lit,largeur » (studs du jeu), de la source à l'embouchure.\n"
            "return {\n\trivieres = {\n" + "\n".join("\t" + x for x in lignes) + "\n\t},\n\tlacs = {\n"
            + "\n".join("\t" + x for x in lacs) + "\n\t},\n}\n")
+    ecrire("Routes.lua", ENTETE + "-- Suite de « x,z,altitude du sol fini,largeur » (studs du jeu). Tracés : tools/carte/tracer_routes.py.\nreturn {\n"
+           + "\n".join(f'\t{{ id = "{n}", type = "{t}", points = "{ecrire_points(p)}" }},' for n, t, p in lire_routes()) + "\n}\n")
 
     liste = "\n".join(f'\t\t"{s}",' for s in slugs)
     ecrire("init.lua", "--!nocheck\n" + ENTETE.split("\n", 1)[1]
@@ -178,7 +192,7 @@ def main():
            f"\tpas = {PAS:g},\n\tbase = {BASE_H:g},\n\thauteurs = {{\n"
            + "\n".join(f'\t\trequire("./carte/Hauteur{i}"),' for i in range(1, len(morceaux) + 1))
            + '\n\t},\n\tbiomes = require("./carte/Biomes"),\n'
-           "\teaux = require(\"./carte/Eaux\"),\n"
+           "\teaux = require(\"./carte/Eaux\"),\n\troutes = require(\"./carte/Routes\"),\n"
            f"\tnomsBiomes = {{\n{liste}\n\t}},\n}}\n")
     # Un ancien morceau en trop serait envoyé aux joueurs pour rien.
     for f in os.listdir(DEST):

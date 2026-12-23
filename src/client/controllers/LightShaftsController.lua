@@ -1,5 +1,5 @@
 --!strict
--- Rayons de soleil entre les arbres : de doux faisceaux (quatre Beam par rayon, du cœur au halo)
+-- Rayons de soleil entre les arbres : de longs faisceaux dorés (deux Beam par rayon, cœur et halo)
 -- posés dans les trouées des forêts proches du joueur, alignés sur la vraie direction du soleil
 -- (Lighting:GetSunDirection()). Visibles surtout à l'aube et au couchant, ils respirent lentement et
 -- s'effacent quand la caméra s'en approche. Rien en ville, rien en plein champ, rien la nuit.
@@ -10,9 +10,14 @@
 -- « Réduire les mouvements » : plus de respiration, intensité fixe.
 --
 -- Coût : un recensement des arbres au démarrage (par tranches), puis signaux ChildAdded/ChildRemoved ;
--- choix des trouées 1 fois/s sur les seuls arbres à moins de SEARCH_RADIUS ; mise à jour à ~8 Hz de
--- 10 rayons au plus (40 Beam), jamais de GetDescendants() par image. Les arbres sont reconnus par le nom du
+-- choix des trouées 1 fois/s, leur recensement seulement tous les RESCAN_DISTANCE studs ; mise à jour à ~8 Hz de
+-- 12 rayons au plus (24 Beam), jamais de GetDescendants() par image. Les arbres sont reconnus par le nom du
 -- modèle (préfixe « Arbre ») et par leur boîte englobante : aucune dépendance aux noms de leurs pièces.
+--
+-- Le recensement des arbres sert aussi à deux voisins, pour ne pas le refaire :
+--   - le couvert forestier autour du joueur, publié dans l'attribut « SousBoisFacteur » de Lighting
+--     (AtmosphereController y ajoute la brume grise des nuits de sous-bois) ;
+--   - les lueurs ambrées du feuillage, la nuit (ForestGlowsController).
 --
 -- Branchement (voir le rapport) :
 --   startOptional("dayNightWeather", "LightShaftsController", function()
@@ -34,6 +39,7 @@ local VfxTexture = require(Shared.logic.VfxTexture)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local QualityController = require(script.Parent.QualitySafe)
 local VfxPool = require(script.Parent.VfxPool)
+local ForestGlowsController = require(script.Parent.ForestGlowsController)
 
 type Shaft = {
 	id: string?,
@@ -59,9 +65,9 @@ local SCAN_CHUNK = 40
 local OFFSCREEN = Vector3.new(0, -10000, 0)
 -- Sous cette opacité de crête le rayon est éteint (inutile à dessiner).
 local MIN_ALPHA = 0.004
--- Forme du rayon le long de sa longueur : fondu dans le feuillage (haut) et dans le sol (bas).
-local FADE_IN = 0.35
-local FADE_OUT = 0.65
+-- Couvert forestier publié sur Lighting, et plus petit écart qui vaut une écriture.
+local FOREST_ATTRIBUTE = "SousBoisFacteur"
+local FOREST_STEP = 0.004
 -- Lueurs du soir : part des grands arbres étiquetés pour AmbientParticlesController (type « eveil »).
 local GLOW_SHARE = 0.35
 local GLOW_KIND = "eveil"
@@ -90,6 +96,11 @@ local forceRefresh = false
 local keyCounter = 0
 local lastIds: { [string]: boolean } = {}
 local strength = 0
+local forestTarget = 0
+local forest = 0
+-- Trouées en mémoire : elles ne dépendent que des arbres, recalculées quand le joueur s'éloigne ou qu'un arbre change.
+local cachedCandidates: { LightShafts.Candidate } = {}
+local cachedAt: Vector3? = nil
 
 ---------------------------------------------------------------------------------------------------
 -- Recensement des arbres
@@ -109,6 +120,7 @@ local function glowTag(): string?
 end
 
 local function record(model: Model)
+	cachedAt = nil
 	local ok, frame, size = pcall(function()
 		return model:GetBoundingBox()
 	end)
@@ -124,6 +136,7 @@ local function record(model: Model)
 		y = center.Y - box.Y / 2,
 		z = center.Z,
 		height = box.Y,
+		radius = math.max(box.X, box.Z) / 2,
 	}
 	-- Une part des grands arbres porte les lueurs du soir : tirage fixe d'après la position.
 	local tag = glowTag()
@@ -148,6 +161,7 @@ local function watchFolder(folder: Instance, token: number)
 		folder.ChildRemoved:Connect(function(child: Instance)
 			if isTree(child) then
 				trees[child :: Model] = nil
+				cachedAt = nil
 			end
 		end)
 	)
@@ -183,13 +197,11 @@ end
 -- Faisceaux
 
 local function curve(alpha: number): NumberSequence
-	local t = 1 - alpha
-	return NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(FADE_IN, t),
-		NumberSequenceKeypoint.new(FADE_OUT, t),
-		NumberSequenceKeypoint.new(1, 1),
-	})
+	local points: { NumberSequenceKeypoint } = {}
+	for _, point in Data.profile do
+		table.insert(points, NumberSequenceKeypoint.new(point[1], 1 - alpha * point[2]))
+	end
+	return NumberSequence.new(points)
 end
 
 local function makeBeam(name: string, top: Attachment, base: Attachment, layer: Data.Layer): Beam
@@ -198,9 +210,10 @@ local function makeBeam(name: string, top: Attachment, base: Attachment, layer: 
 	beam.Attachment0 = top
 	beam.Attachment1 = base
 	beam.FaceCamera = true
-	beam.LightEmission = 1
+	beam.LightEmission = Data.LIGHT_EMISSION
 	beam.LightInfluence = 0
-	beam.Segments = 8
+	beam.Brightness = Data.BRIGHTNESS
+	beam.Segments = Data.SEGMENTS
 	beam.CurveSize0 = 0
 	beam.CurveSize1 = 0
 	beam.Width0 = Data.WIDTH_TOP * layer.scale
@@ -307,10 +320,14 @@ end
 
 local function refresh()
 	local root = characterRoot()
-	local tier = LightShafts.tier(presetId())
+	local preset = presetId()
+	local tier = LightShafts.tier(preset)
 	local sun = sunVector()
-	strength = LightShafts.sunStrength(LightShafts.elevation(toVec(sun)))
-	if root == nil or tier.shafts <= 0 or strength <= 0 or not allowed() then
+	local elevation = LightShafts.elevation(toVec(sun))
+	strength = LightShafts.sunStrength(elevation)
+	if root == nil or not allowed() then
+		forestTarget = 0
+		ForestGlowsController.refresh({}, 0, 0, elevation, preset)
 		releaseAll()
 		return
 	end
@@ -324,12 +341,23 @@ local function refresh()
 			table.insert(near, tree)
 		end
 	end
+	forestTarget = LightShafts.forestCover(near, position.X, position.Z)
+	ForestGlowsController.refresh(near, position.X, position.Z, elevation, preset)
+	if tier.shafts <= 0 or strength <= 0 then
+		releaseAll()
+		return
+	end
+	if cachedAt == nil or (cachedAt - position).Magnitude > Data.RESCAN_DISTANCE then
+		cachedCandidates = LightShafts.candidates(near, cityPlaces())
+		cachedAt = position
+	end
 	local chosen = LightShafts.select(
-		LightShafts.candidates(near, cityPlaces()),
+		cachedCandidates,
 		position.X,
 		position.Z,
 		math.min(tier.shafts, #shafts),
-		lastIds
+		lastIds,
+		toVec(sun)
 	)
 	local wanted: { [string]: boolean } = {}
 	for _, choice in chosen do
@@ -368,6 +396,18 @@ end
 ---------------------------------------------------------------------------------------------------
 -- Mise à jour (~8 Hz) : géométrie sur le soleil, opacité, fondus
 
+-- Entre dans la brume du sous-bois et en sort en douceur.
+local function easeForest()
+	local before = forest
+	forest += (forestTarget - forest) * Data.FOREST_EASE
+	if math.abs(forestTarget - forest) < FOREST_STEP then
+		forest = forestTarget
+	end
+	if forest ~= before then
+		Lighting:SetAttribute(FOREST_ATTRIBUTE, forest)
+	end
+end
+
 local function update()
 	local camera = Workspace.CurrentCamera
 	local root = characterRoot()
@@ -376,7 +416,8 @@ local function update()
 	end
 	local sun = sunVector()
 	local sunVec = toVec(sun)
-	local color = LightShafts.sunColor(LightShafts.elevation(sunVec))
+	-- Le soleil de Roblox se lève vers +X : le matin, il est de ce côté.
+	local color = LightShafts.sunColor(LightShafts.elevation(sunVec), sun.X > 0)
 	local rayColor = Color3.fromRGB(color[1], color[2], color[3])
 	local calm = VfxPool.reducedMotion()
 	local cameraPoint = toVec(camera.CFrame.Position)
@@ -424,6 +465,8 @@ local function onFrame(delta: number)
 	end
 	if updateClock >= Data.UPDATE then
 		updateClock = 0
+		easeForest()
+		ForestGlowsController.update(clock, VfxPool.reducedMotion())
 		local ok, err = pcall(update :: any)
 		if not ok then
 			warn(`[RobloxForge] rayons de soleil : {err}`)
@@ -502,6 +545,9 @@ function LightShaftsController.stop()
 		shaft.base:Destroy()
 	end
 	table.clear(shafts)
+	ForestGlowsController.stop()
+	forest, forestTarget = 0, 0
+	Lighting:SetAttribute(FOREST_ATTRIBUTE, nil)
 	local tag = glowTag()
 	for model in trees do
 		if tag ~= nil then
@@ -510,6 +556,8 @@ function LightShaftsController.stop()
 	end
 	table.clear(trees)
 	table.clear(lastIds)
+	cachedCandidates = {}
+	cachedAt = nil
 end
 
 -- État pour les diagnostics et les essais : arbres recensés, rayons posés, Beam allumés, connexions.

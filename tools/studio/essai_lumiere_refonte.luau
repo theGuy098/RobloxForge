@@ -2,6 +2,7 @@
 -- Scène d'essai de la lumière (refonte) : une anse, un chenal, une falaise et un sous-bois dense, posés LOIN du Val
 -- d'Aube (centre 6000, 60, 7000). À coller dans un ModuleScript de ServerStorage puis à appeler en Edit :
 --   local T = require(module) ; T.terrain() ; T.arbres(biblio, coloration) ; T.regler(moment) ; T.rayons(...) ; T.effacer()
+-- Après `regler`, attendre 8 s avant toute capture : reflets et brume suivent la carte d'environnement avec retard.
 -- `biblio` : dossier avec `proche` et `moyen` (mêmes modèles que tools/studio/installer_arbres.luau, « bibliotheque »).
 local T = {}
 local Lighting = game:GetService("Lighting")
@@ -156,6 +157,10 @@ function T.arbre(biblio, nom, x, z, echelle, niveau, rng)
 			elseif p.Name == "Feuilles_lumiere" then ton[3]
 			else ton[4]
 		p.Color = Color3.fromRGB(c[1], c[2], c[3])
+		local sa = p:FindFirstChildOfClass("SurfaceAppearance")
+		if sa then
+			sa.Color = p.Color
+		end
 	end
 	m:ScaleTo(echelle)
 	local h = T.hauteur(x, z)
@@ -324,7 +329,7 @@ function T.rayons(p)
 		for c, couche in p.couches or { { 1, 1 } } do
 			local b = Instance.new("Beam")
 			b.Attachment0, b.Attachment1 = a0, a1
-			b.FaceCamera, b.Segments = true, 1
+			b.FaceCamera, b.Segments = true, 12 -- transparence lue aux bouts des segments : jamais 1
 			b.CurveSize0, b.CurveSize1 = 0, 0
 			b.Width0, b.Width1 = h[5] * couche[1], h[6] * couche[1]
 			b.LightEmission, b.LightInfluence, b.Brightness = p.emission, 0, p.eclat

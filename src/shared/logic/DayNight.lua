@@ -45,6 +45,9 @@ export type Lighting = {
 	atmosphereOffset: number,
 	atmosphereHaze: number,
 	atmosphereGlare: number,
+	atmosphereStart: number,
+	-- Part de la brume de sous-bois admise à cette heure (LightingData.woodsFog).
+	woods: number,
 	atmosphereColor: RGB,
 	atmosphereDecay: RGB,
 	-- Étalonnage (ColorCorrectionEffect).
@@ -59,6 +62,9 @@ export type Lighting = {
 	cloudCover: number,
 	cloudDensity: number,
 	cloudColor: RGB,
+	waterColor: RGB,
+	waterReflectance: number,
+	waterWaves: number,
 	-- Hauteur du soleil en degrés (-75,5 à 75,5 à la latitude choisie) : informative (UI, sons), Roblox règle le soleil via ClockTime.
 	sunElevation: number,
 }
@@ -85,6 +91,8 @@ local NUMBER_FIELDS = {
 	"atmosphereOffset",
 	"atmosphereHaze",
 	"atmosphereGlare",
+	"atmosphereStart",
+	"woods",
 	"gradeSaturation",
 	"gradeContrast",
 	"gradeBrightness",
@@ -92,6 +100,8 @@ local NUMBER_FIELDS = {
 	"raysIntensity",
 	"cloudCover",
 	"cloudDensity",
+	"waterReflectance",
+	"waterWaves",
 }
 local COLOR_FIELDS = {
 	"colorShift",
@@ -100,6 +110,7 @@ local COLOR_FIELDS = {
 	"atmosphereDecay",
 	"gradeTint",
 	"cloudColor",
+	"waterColor",
 }
 
 -- Vrai pour un nombre fini ; écarte NaN et l'infini, qui casseraient le cycle.

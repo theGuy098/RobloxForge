@@ -16,6 +16,7 @@ return {
 	},
 	biomes = require("./carte/Biomes"),
 	eaux = require("./carte/Eaux"),
+	routes = require("./carte/Routes"),
 	nomsBiomes = {
 		"prairie_vallonnee",
 		"bocage_agricole",

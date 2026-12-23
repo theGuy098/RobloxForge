@@ -41,26 +41,69 @@ return function()
 		end)
 
 		it("met la rive dans l'eau et la paroi sur une pente raide", function()
-			expect(CarteSols.pick("prairie_vallonnee", 10, 10, 0, -5, true)).to.equal("Mud")
-			expect(CarteSols.pick("prairie_vallonnee", 10, 10, 2, math.huge, false)).to.equal(
+			expect(CarteSols.pick("prairie_vallonnee", 10, 10, 0, 0, -5, true)).to.equal("Mud")
+			expect(CarteSols.pick("prairie_vallonnee", 10, 10, 2, 0, math.huge, false)).to.equal(
 				"Rock"
 			)
 		end)
 
-		it("varie dans un pré sans le couvrir de taches", function()
-			local patches, total = 0, 0
-			for x = 0, 3000, 25 do
-				for z = 0, 3000, 25 do
-					total += 1
-					if
-						CarteSols.pick("prairie_vallonnee", x, z, 0.05, math.huge, false)
-						== "LeafyGrass"
-					then
-						patches += 1
+		it("varie dans un pré, et ne laisse que peu de terre nue dans un bois", function()
+			local function share(biome, material, slope)
+				local found, total = 0, 0
+				for x = 0, 3000, 25 do
+					for z = 0, 3000, 25 do
+						total += 1
+						if CarteSols.pick(biome, x, z, slope, 0, math.huge, false) == material then
+							found += 1
+						end
 					end
 				end
+				return found / total
 			end
-			expect(patches / total > 0.08 and patches / total < 0.4).to.equal(true)
+			local shade = share("prairie_vallonnee", "LeafyGrass", 0.05)
+			expect(shade > 0.01 and shade < 0.12).to.equal(true)
+			for _, slope in { 0, 0.3, 0.5 } do
+				local bare = share("foret_feuillus", "Ground", slope)
+				if bare < 0.005 or bare > 0.09 then
+					error(`terre nue : {bare} pour une pente de {slope}`)
+				end
+				expect(share("foret_feuillus", "Rock", slope)).to.equal(0)
+			end
+		end)
+
+		it("pave le milieu d'une route principale et garde l'herbe à l'écart", function()
+			local paved, dirt = 0, 0
+			for x = 0, 4000, 4 do
+				local middle = CarteSols.pick(
+					"prairie_vallonnee",
+					x,
+					50,
+					0,
+					0,
+					math.huge,
+					false,
+					1,
+					10,
+					"principale"
+				)
+				paved += if middle == "Cobblestone" then 1 else 0
+				dirt += if middle == "Ground" then 1 else 0
+				local away = CarteSols.pick(
+					"prairie_vallonnee",
+					x,
+					50,
+					0,
+					0,
+					math.huge,
+					false,
+					30,
+					10,
+					"principale"
+				)
+				expect(away == "Grass" or away == "LeafyGrass").to.equal(true)
+			end
+			expect(paved + dirt).to.equal(1001)
+			expect(paved > 600 and dirt > 40).to.equal(true)
 		end)
 	end)
 end

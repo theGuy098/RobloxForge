@@ -8,9 +8,9 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 
 | Biome | Surface (km² studs) | Plus grand disque (min de marche) | Statut |
 |---|---|---|---|
-| prairie_vallonnee | 607 | 6.7 | OK |
+| prairie_vallonnee | 620 | 6.7 | OK |
 | bocage_agricole | 145 | 3.8 | petit (< 4 min) |
-| foret_feuillus | 747 | 7.4 | OK |
+| foret_feuillus | 753 | 7.4 | OK |
 | foret_coniferes | 64 | 2.2 | petit (< 4 min) |
 | vallee_fluviale | 346 | 6.6 | OK |
 | marais_tempere | 321 | 7.9 | OK |
@@ -26,7 +26,7 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 | desert_rocheux | 733 | 5.9 | OK |
 | canyons_mesas | 572 | 4.4 | OK |
 | savane | 551 | 6.7 | OK |
-| steppe | 40 | 2.4 | petit (< 4 min) |
+| steppe | 60 | 2.4 | petit (< 4 min) |
 | oasis | 60 | 3.2 | petit (< 4 min) |
 | salines | 37 | 2.4 | petit (< 4 min) |
 | jungle | 980 | 7.8 | OK |
@@ -35,10 +35,10 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 | archipel_tropical | 0 | - | ponctuel (carte de points) |
 | foret_nuages | 216 | 2.9 | petit (< 4 min) |
 | volcan_actif | 14 | 2.5 | petit (< 4 min) |
-| plaine_cendres | 283 | 6.0 | OK |
-| champs_geothermiques | 195 | 3.0 | petit (< 4 min) |
+| plaine_cendres | 257 | 6.0 | OK |
+| champs_geothermiques | 182 | 3.0 | petit (< 4 min) |
 | plateau_foudroye | 1 | 0.5 | petit (< 4 min) |
-| foret_petrifiee | 136 | 4.4 | OK |
+| foret_petrifiee | 134 | 4.4 | OK |
 | cote_rocheuse | 616 | 4.4 | OK |
 | plages_dunes_cotieres | 461 | 2.4 | petit (< 4 min) |
 | recifs | 1 | 0.3 | petit (< 4 min) |

@@ -50,13 +50,14 @@ return function()
 			)
 		end)
 
-		it("compte un seul Beam par rayon avec la texture dessinée", function()
+		it("compte deux Beam par rayon (cœur et halo) avec la texture dessinée", function()
 			for _, id in QualityPresets.order do
 				local tier = Logic.tier(id)
-				expect(Logic.beamCount(tier, true)).to.equal(tier.shafts)
+				expect(Logic.beamCount(tier, true)).to.equal(tier.shafts * #Data.texturedLayers)
 				expect(Logic.beamCount(tier, false)).to.equal(tier.shafts * #Data.layers)
 			end
-			expect(#Logic.layers(true)).to.equal(1)
+			expect(#Logic.layers(true)).to.equal(2)
+			expect(Logic.beamCount(Logic.tier("bas"), true) <= LOW_TIER_BEAM_CAP).to.equal(true)
 		end)
 
 		it("n'accepte qu'un identifiant de texture bien formé, ou vide", function()
@@ -106,6 +107,23 @@ return function()
 			for _, channel in Logic.sunColor(-20) do
 				expect(channel >= 0 and channel <= 255).to.equal(true)
 			end
+		end)
+	end)
+
+	describe("teinte et couvert", function()
+		it("est plus dorée le matin que le soir", function()
+			expect(Logic.sunColor(7, true)[2] > Logic.sunColor(7, false)[2]).to.equal(true)
+		end)
+
+		it("mesure le couvert : 0 en plaine, 1 en sous-bois dense", function()
+			expect(Logic.forestCover({}, 0, 0)).to.equal(0)
+			expect(Logic.forestCover({ tree("a", 5, 5) }, 0, 0)).to.equal(0)
+			local dense = {}
+			for i = 1, Data.FOREST_FULL do
+				table.insert(dense, tree("t" .. i, i * 2, 0))
+			end
+			expect(Logic.forestCover(dense, 0, 0)).to.equal(1)
+			expect(Logic.forestCover(dense, 500, 0)).to.equal(0)
 		end)
 	end)
 
@@ -197,6 +215,15 @@ return function()
 			expect(Logic.select(list, 0, 0, 1, { p = true })[1].id).to.equal("p")
 		end)
 
+		it("préfère, à distance égale, la trouée du côté du soleil", function()
+			local list = {
+				{ id = "a", x = 60, y = 0, z = 0, canopy = 16, seed = 1 },
+				{ id = "b", x = -60, y = 0, z = 0, canopy = 16, seed = 2 },
+			}
+			local sun = { x = -1, y = 0.1, z = 0 }
+			expect(Logic.select(list, 0, 0, 1, nil, sun)[1].id).to.equal("b")
+		end)
+
 		it("est déterministe", function()
 			local a = Logic.select(many(), 0, 0, 7, nil)
 			local b = Logic.select(many(), 0, 0, 7, nil)
@@ -241,6 +268,21 @@ return function()
 			expect(top.y > base.y).to.equal(true)
 		end)
 
+		it("garde une pente visible quand le soleil touche l'horizon", function()
+			local base, top = Logic.geometry(candidate, { x = -0.97, y = 0.02, z = 0.24 })
+			local rise = top.y - base.y
+			local run = math.sqrt((top.x - base.x) ^ 2 + (top.z - base.z) ^ 2)
+			expect(near(math.deg(math.atan(rise / run)), Data.MIN_SLOPE, 1e-6)).to.equal(true)
+			-- Il descend bien à l'opposé du soleil.
+			expect(base.x > top.x).to.equal(true)
+		end)
+
+		it("garde assez de segments pour que le fondu des deux bouts ne l'efface pas", function()
+			expect(Data.SEGMENTS >= 8).to.equal(true)
+			expect(Data.profile[1][2]).to.equal(0)
+			expect(Data.profile[#Data.profile][2]).to.equal(0)
+		end)
+
 		it("mesure la distance à un segment", function()
 			local a, b = { x = 0, y = 0, z = 0 }, { x = 10, y = 0, z = 0 }
 			expect(near(Logic.distanceToSegment({ x = 5, y = 3, z = 0 }, a, b), 3)).to.equal(true)
@@ -259,8 +301,8 @@ return function()
 		end)
 
 		it("efface le rayon lointain", function()
-			expect(Logic.distanceFade(40, Data.FAR_FADE_START)).to.equal(1)
-			expect(Logic.distanceFade(40, Data.FAR_FADE_END)).to.equal(0)
+			expect(Logic.distanceFade(Data.NEAR_FADE_START, Data.FAR_FADE_START)).to.equal(1)
+			expect(Logic.distanceFade(Data.NEAR_FADE_START, Data.FAR_FADE_END)).to.equal(0)
 		end)
 
 		it("respire doucement entre deux bornes", function()

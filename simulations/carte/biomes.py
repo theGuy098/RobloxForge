@@ -218,6 +218,16 @@ v2 = np.take_along_axis(prob, order[1][None], axis=0)[0]
 melange = np.where(v1 + v2 > 0, v2 / np.maximum(v1 + v2, 1e-6), 0).astype(np.float32)
 p1 = np.where(sea, np.where(lab == 255, 255, lab), p1).astype(np.uint8)
 p2 = np.where(sea, 255, p2).astype(np.uint8)
+# Muraille de Cendre : le sol de Braise commence derrière elle, hors de la vue du Val d'Aube (la frontière des
+# régions, elle, descend jusqu'à 1 300 studs du village). Au nord de la Porte de Braise, les deux se confondent ;
+# au sud, la muraille garde le cap. Points en studs du jeu ; devant elle, l'herbe jaunit sur 900 studs.
+MURAILLE = np.array([(6500.0, -1000.0), (3967.0, 2250.0), (3060.0, 3650.0), (3150.0, 5200.0), (3350.0, 7000.0), (3500.0, 9000.0), (3400.0, 11000.0)]) * 2
+mur_x = np.interp(Z, MURAILLE[:, 1], MURAILLE[:, 0])
+braise = np.isin(p1, [SLUGS.index(v) for v in ("plaine_cendres", "champs_geothermiques", "foret_petrifiee", "plateau_foudroye")])
+devant = braise & (region_idx == REG["terres_de_braise"]) & (Z > MURAILLE[0, 1]) & (Z < MURAILLE[-1, 1]) & (X < mur_x)
+sol = np.where(X > mur_x - 1800, SLUGS.index("steppe"), np.where(h > 500, SLUGS.index("foret_feuillus"), SLUGS.index("prairie_vallonnee")))
+p1 = np.where(devant, sol, p1).astype(np.uint8)
+p2 = np.where(devant, sol, p2).astype(np.uint8)
 np.save(os.path.join(SORTIE, "biomes.npy"), p1)
 np.save(os.path.join(SORTIE, "biomes2.npy"), p2)
 np.save(os.path.join(SORTIE, "melange.npy"), melange)

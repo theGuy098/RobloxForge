@@ -1,0 +1,30 @@
+[
+ {
+  "reference": "14668ebe-image.jpg",
+  "capture": "final_couchant_bleu_nuit_9661.jpg",
+  "titre": "couchant bleu nuit",
+  "note": "7,5/10 (18 h 36) : eau trop rose, rives plus claires",
+  "haut": 0.35
+ },
+ {
+  "reference": "72289ec3-image.jpg",
+  "capture": "final_couchant_orange_9660.jpg",
+  "titre": "couchant orange et violet",
+  "note": "7,5/10 (17 h 48) : bords de l'eau encore rouges",
+  "haut": 0.6
+ },
+ {
+  "reference": "2bea8966-image.jpg",
+  "capture": "final_aube_9659.jpg",
+  "titre": "aube brumeuse",
+  "note": "6,5/10 (6 h) : l'eau ne renvoie pas les arbres",
+  "haut": 0.1
+ },
+ {
+  "reference": "e7f4f0ac-image.jpg",
+  "capture": "final_nuit_sous_bois_9663.jpg",
+  "titre": "nuit de sous-bois",
+  "note": "7,5/10 (0 h) : moins de lueurs, plus grosses",
+  "haut": 0.7
+ }
+]

@@ -84,6 +84,33 @@ return function()
 			expect(rain.rays.Intensity <= clear.rays.Intensity).to.be.ok()
 		end)
 
+		it("ajoute la brume grise du sous-bois la nuit, jamais de jour ni en plaine", function()
+			local night = DayNight.lighting(0)
+			local open = LightingRig.goals(night, { forest = 0 })
+			local woods = LightingRig.goals(night, { forest = 1 })
+			local fog = LightingData.woodsFog
+			expect(open.atmosphere.Density).to.be.near(night.atmosphereDensity, 1e-9)
+			expect(woods.atmosphere.Density).to.be.near(fog.atmosphereDensity, 1e-9)
+			expect(woods.atmosphere.StartDistance).to.be.near(fog.atmosphereStart, 1e-9)
+			expect(woods.grade.Saturation < open.grade.Saturation).to.be.ok()
+			local noon = DayNight.lighting(12)
+			expect(LightingRig.goals(noon, { forest = 1 }).atmosphere.Density).to.be.near(
+				noon.atmosphereDensity,
+				1e-9
+			)
+			-- Le réglage de l'heure n'est jamais modifié sur place.
+			expect(night.atmosphereDensity < fog.atmosphereDensity).to.be.ok()
+		end)
+
+		it("assombrit l'eau au couchant pour que l'orange s'y détache", function()
+			local function sum(hour)
+				local c = LightingRig.goals(DayNight.lighting(hour)).water.WaterColor
+				return c[1] + c[2] + c[3]
+			end
+			expect(sum(18.6) < sum(12)).to.be.ok()
+			expect(sum(17.8) < sum(12)).to.be.ok()
+		end)
+
 		it("applique les facteurs de grotte à l'ambiance et au brouillard", function()
 			local light = DayNight.lighting(12)
 			local cave = LightingRig.goals(light, { caveAmbient = 0.5, caveFog = 0.5 })

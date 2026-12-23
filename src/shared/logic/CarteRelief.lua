@@ -8,31 +8,43 @@
 -- détail fin par bruit (un pré n'est pas lisse, une pente raide est rocheuse), lacs, puis rivières
 -- creusées depuis leur tracé, car leur lit est plus fin que la grille.
 
+-- Tracé : « x,z,altitude,largeur;... ». `type` : genre de route, absent pour une rivière.
+export type Line = { id: string, points: string, type: string? }
+
 export type Data = {
 	taille: number,
 	etendue: number,
-	centreX: number?, -- extrait de la grille autour d'un point ; absent pour le continent entier
-	centreZ: number?,
+	-- Extrait rectangulaire de la grille ; absents pour le continent entier.
+	lignes: number?,
+	case: number?,
+	gauche: number?,
+	haut: number?,
 	pas: number,
 	base: number,
 	hauteurs: { string },
 	biomes: string,
 	eaux: {
-		rivieres: { { id: string, points: string } },
+		rivieres: { Line },
 		lacs: { { id: string, x: number, z: number, r: number, y: number } },
 	},
+	routes: { Line }?,
 	nomsBiomes: { string },
 }
 
 export type WaterKind = "mer" | "lac" | "riviere"
+export type WayKind = "principale" | "secondaire" | "sentier"
 
 export type Reader = {
 	extent: number,
 	raw: (x: number, z: number) -> (number, number),
 	height: (x: number, z: number) -> number,
 	-- hauteur, niveau de l'eau (nil au sec), nature de l'eau, pente, distance à la rive la plus proche
-	-- (négative dans l'eau, infinie loin de tout lac et de toute rivière)
-	sample: (x: number, z: number) -> (number, number?, WaterKind?, number, number),
+	-- (négative dans l'eau, infinie loin de tout lac et de toute rivière), puis la route la plus proche :
+	-- distance à son axe, demi-largeur et type (nil au loin)
+	sample: (
+		x: number,
+		z: number
+	) -> (number, number?, WaterKind?, number, number, number, number, WayKind?),
 	biome: (x: number, z: number) -> string?,
 }
 
@@ -47,7 +59,9 @@ local FREEBOARD = 1.2 -- hauteur minimale de la berge au-dessus de l'eau (studs)
 local LAKE_WARP, RIVER_WARP = 26, 7 -- rives irrégulières (studs)
 local RIVER_DEPTH = 6 -- fond minimal au milieu (studs) : moins profonde, l'eau disparaît vue de loin
 local ISLAND = 150 -- distance à la rive au-delà de laquelle une terre émergée est une île (studs)
+local SHOULDER = 90 -- talus de route le plus large (studs)
 local BIOME_WARP = 60 -- frontières de biome dentelées, environ une case de grille (studs)
+local BIOME_MELT = 75 -- lisière fondue case par case (studs) : pas de ligne nette entre deux sols
 
 -- Table symbole (octet) vers valeur : ASCII imprimable sans guillemet ni barre oblique inverse.
 local VALUE = table.create(256, 0)
@@ -68,10 +82,10 @@ local function smooth(a: number, b: number, v: number): number
 	return t * t * (3 - 2 * t)
 end
 
-local function decodeHeights(chunks: { string }, n: number): buffer
+local function decodeHeights(chunks: { string }, n: number, rows: number): buffer
 	local source = buffer.fromstring(table.concat(chunks))
-	local out = buffer.create(n * n * 2)
-	local cursor, cell, total, row = 0, 0, n * n, n * 2
+	local out = buffer.create(n * rows * 2)
+	local cursor, cell, total, row = 0, 0, n * rows, n * 2
 	while cell < total do
 		local code = VALUE[buffer.readu8(source, cursor) + 1]
 		cursor += 1
@@ -135,18 +149,19 @@ type Segment = {
 	dy: number,
 	dw: number,
 	inv: number, -- 1 / longueur² ; 0 pour un tronçon nul
+	kind: string?, -- type de route
 }
 
 local function key(cx: number, cz: number): number
 	return cx * 4096 + cz
 end
 
--- Range chaque tronçon dans toutes les cases qu'il peut influencer.
-local function indexRivers(rivers: { { id: string, points: string } }): { [number]: { Segment } }
+-- Range chaque tronçon de rivière ou de route dans toutes les cases qu'il peut influencer.
+local function indexLines(lines: { Line }, around: number): { [number]: { Segment } }
 	local grid: { [number]: { Segment } } = {}
-	for _, river in rivers do
+	for _, line in lines do
 		local px, pz, py, pw = nil :: number?, 0, 0, 0
-		for sx, sz, sy, sw in string.gmatch(river.points, "([^,;]+),([^,;]+),([^,;]+),([^,;]+)") do
+		for sx, sz, sy, sw in string.gmatch(line.points, "([^,;]+),([^,;]+),([^,;]+),([^,;]+)") do
 			local x, z = tonumber(sx) :: number, tonumber(sz) :: number
 			local y, w = tonumber(sy) :: number, tonumber(sw) :: number
 			if px then
@@ -162,8 +177,9 @@ local function indexRivers(rivers: { { id: string, points: string } }): { [numbe
 					dy = y - py,
 					dw = w - pw,
 					inv = if square > 0 then 1 / square else 0,
+					kind = line.type,
 				}
-				local reach = math.max(w, pw) / 2 + BANK + RIVER_WARP
+				local reach = math.max(w, pw) / 2 + around
 				for cx = (math.min(x, px) - reach) // HASH, (math.max(x, px) + reach) // HASH do
 					for cz = (math.min(z, pz) - reach) // HASH, (math.max(z, pz) + reach) // HASH do
 						local list = grid[key(cx, cz)]
@@ -182,14 +198,16 @@ local function indexRivers(rivers: { { id: string, points: string } }): { [numbe
 end
 
 function CarteRelief.new(data: Data): Reader
-	local n, extent = data.taille, data.etendue
-	local left, top = (data.centreX or 0) - extent, (data.centreZ or 0) - extent
-	local cell = 2 * extent / (n - 1)
-	local heights = decodeHeights(data.hauteurs, n)
-	local biomes = decodeRuns(data.biomes, n * n)
-	local rivers = indexRivers(data.eaux.rivieres)
+	local n, rows, extent = data.taille, data.lignes or data.taille, data.etendue
+	local left, top = data.gauche or -extent, data.haut or -extent
+	local cell = data.case or 2 * extent / (n - 1)
+	local heights = decodeHeights(data.hauteurs, n, rows)
+	local biomes = decodeRuns(data.biomes, n * rows)
+	local rivers = indexLines(data.eaux.rivieres, BANK + RIVER_WARP)
+	local ways = indexLines(data.routes or {}, SHOULDER + 4)
 	local lakes = data.eaux.lacs
 	local step, base, last = data.pas, data.base, n - 1
+	local lastRow = rows - 1
 
 	-- Une ligne de quatre valeurs : valeur interpolée et dérivée selon x (Catmull-Rom).
 	local function line(
@@ -213,8 +231,8 @@ function CarteRelief.new(data: Data): Reader
 	-- Grille seule : hauteur et pente. Hors de la carte, la mer du bord se prolonge.
 	local function raw(x: number, z: number): (number, number)
 		local gx = math.clamp((x - left) / cell, 0, last)
-		local gz = math.clamp((z - top) / cell, 0, last)
-		local j, i = math.min(math.floor(gx), last - 1), math.min(math.floor(gz), last - 1)
+		local gz = math.clamp((z - top) / cell, 0, lastRow)
+		local j, i = math.min(math.floor(gx), last - 1), math.min(math.floor(gz), lastRow - 1)
 		local tx, tz = gx - j, gz - i
 		local c0, c1 = math.max(j - 1, 0) * 2, j * 2
 		local c2, c3 = c1 + 2, math.min(j + 2, last) * 2
@@ -222,7 +240,7 @@ function CarteRelief.new(data: Data): Reader
 		local h0, d0 = line(math.max(i - 1, 0) * row, c0, c1, c2, c3, tx)
 		local h1, d1 = line(i * row, c0, c1, c2, c3, tx)
 		local h2, d2 = line((i + 1) * row, c0, c1, c2, c3, tx)
-		local h3, d3 = line(math.min(i + 2, last) * row, c0, c1, c2, c3, tx)
+		local h3, d3 = line(math.min(i + 2, lastRow) * row, c0, c1, c2, c3, tx)
 		local k1, k2, k3 = h2 - h0, 2 * h0 - 5 * h1 + 4 * h2 - h3, 3 * (h1 - h2) + h3 - h0
 		local value = h1 + 0.5 * tz * (k1 + tz * (k2 + tz * k3))
 		local alongZ = 0.5 * (k1 + tz * (2 * k2 + 3 * tz * k3))
@@ -234,12 +252,15 @@ function CarteRelief.new(data: Data): Reader
 		return value * step + base, slope
 	end
 
-	-- Bosses d'un pré (1 à 3 studs) ; sur une pente raide, arêtes de roche jusqu'à une quinzaine de studs.
+	-- Bosses d'un pré (1 à 3 studs) ; mamelons sur les pentes ; arêtes de roche sur les vraies parois.
+	-- Les mamelons ont un second rôle : de loin, Roblox allège le terrain par cases de 8 studs et une pente
+	-- trop régulière y montre ses courbes de niveau en marches d'escalier. Un relief fin les efface.
 	local function detail(x: number, z: number, slope: number): number
+		local tilt = math.min(slope / 0.3, 1.7)
 		local soft = 3.2 * math.noise(x / 137, z / 137, 11.3)
-			+ 1.4 * math.noise(x / 47, z / 47, 5.7)
-			+ 0.5 * math.noise(x / 17, z / 17, 2.9)
-		local rock = smooth(0.4, 1.1, slope)
+			+ (2.4 + 3.4 * tilt) * math.noise(x / 45, z / 45, 5.7)
+			+ (1 + 1.1 * tilt) * math.noise(x / 19, z / 19, 2.9)
+		local rock = smooth(0.75, 1.4, slope)
 		if rock > 0 then
 			local ridge = 0.5 - math.abs(math.noise(x / 120, z / 120, 31.7)) * 2
 			local crag = 0.5 - math.abs(math.noise(x / 38, z / 38, 23.1)) * 2
@@ -248,7 +269,10 @@ function CarteRelief.new(data: Data): Reader
 		return soft
 	end
 
-	local function sample(x: number, z: number): (number, number?, WaterKind?, number, number)
+	local function sample(
+		x: number,
+		z: number
+	): (number, number?, WaterKind?, number, number, number, number, WayKind?)
 		local ground, slope = raw(x, z)
 		-- Le détail s'éteint au rivage : la ligne de côte dessinée reste la ligne de côte.
 		local h = ground + detail(x, z, slope) * smooth(1, 14, math.abs(ground))
@@ -284,7 +308,33 @@ function CarteRelief.new(data: Data): Reader
 			end
 		end
 
-		local near = rivers[key(x // HASH, z // HASH)]
+		-- Route : plate en travers, raccordée au terrain par un talus d'autant plus large qu'il est haut.
+		local cellKey = key(x // HASH, z // HASH)
+		local axis, half, wayKind = math.huge, 0, nil :: string?
+		local paths = ways[cellKey]
+		if paths and not inLake then
+			local best, target = math.huge, 0
+			for _, s in paths do
+				local ox, oz = x - s.x, z - s.z
+				local t = math.clamp((ox * s.dx + oz * s.dz) * s.inv, 0, 1)
+				local ex, ez = ox - s.dx * t, oz - s.dz * t
+				local distance = math.sqrt(ex * ex + ez * ez)
+				local out = distance - (s.w + s.dw * t) / 2
+				if out < best then
+					best, target = out, s.y + s.dy * t
+					axis, half, wayKind = distance, (s.w + s.dw * t) / 2, s.kind
+				end
+			end
+			if best < SHOULDER then
+				local shoulder = math.clamp(math.abs(h - target) * 2.4, 12, SHOULDER)
+				local crown = if best < 0 then 0.35 * (1 - (axis / half) ^ 2) else 0
+				h = target + crown + (h - target) * smooth(0, shoulder, best)
+			else
+				wayKind = nil
+			end
+		end
+
+		local near = rivers[cellKey]
 		if near and not inLake and ground > SEA_LEVEL - 2 then
 			local wx = x + RIVER_WARP * math.noise(x / 61, z / 61, 7.9)
 			local wz = z + RIVER_WARP * math.noise(x / 61, z / 61, 17.9)
@@ -309,7 +359,11 @@ function CarteRelief.new(data: Data): Reader
 				else
 					local floor = surface + FREEBOARD - math.max(0, out - LEVEE) * 0.5
 					-- Une gorge reste escarpée, sans mur vertical au ras de l'eau.
-					h = math.clamp(h, floor, math.max(floor, surface + 1.5 + out * 1.1))
+					-- Une route garde son remblai jusqu'à la culée du pont, et son altitude hors de la berge.
+					local cap = if wayKind then math.huge else surface + 1.5 + out * 1.1
+					if not wayKind or out < LEVEE then
+						h = math.clamp(h, floor, math.max(floor, cap))
+					end
 					h = surface + (h - surface) * smooth(0, 12, out)
 				end
 			end
@@ -318,12 +372,12 @@ function CarteRelief.new(data: Data): Reader
 		if not level and h < SEA_LEVEL then
 			level, kind = SEA_LEVEL, "mer"
 		end
-		return h, level, kind, slope, shore
+		return h, level, kind, slope, shore, axis, half, wayKind :: WayKind?
 	end
 
 	local function biomeCell(x: number, z: number): number
 		local j = math.clamp(math.round((x - left) / cell), 0, last)
-		local i = math.clamp(math.round((z - top) / cell), 0, last)
+		local i = math.clamp(math.round((z - top) / cell), 0, lastRow)
 		return buffer.readu8(biomes, i * n + j)
 	end
 
@@ -332,9 +386,11 @@ function CarteRelief.new(data: Data): Reader
 		local wx = x
 			+ BIOME_WARP * math.noise(x / 110, z / 110, 41.3)
 			+ 14 * math.noise(x / 23, z / 23, 47.9)
+			+ BIOME_MELT * math.noise(x * 0.293, z * 0.271, 43.1)
 		local wz = z
 			+ BIOME_WARP * math.noise(x / 110, z / 110, 53.7)
 			+ 14 * math.noise(x / 23, z / 23, 59.1)
+			+ BIOME_MELT * math.noise(x * 0.271, z * 0.293, 51.7)
 		local value = biomeCell(wx, wz)
 		return data.nomsBiomes[if value ~= 0 then value else biomeCell(x, z)]
 	end

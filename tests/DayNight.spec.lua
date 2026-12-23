@@ -259,11 +259,17 @@ return function()
 					"raysIntensity",
 					"cloudCover",
 					"cloudDensity",
+					"atmosphereStart",
+					"woods",
+					"waterReflectance",
+					"waterWaves",
 				}
 			do
 				expect(type(light[key])).to.equal("number")
 			end
-			for _, key in { "atmosphereColor", "atmosphereDecay", "gradeTint", "cloudColor" } do
+			for _, key in
+				{ "atmosphereColor", "atmosphereDecay", "gradeTint", "cloudColor", "waterColor" }
+			do
 				expect(#light[key]).to.equal(3)
 			end
 		end)
@@ -321,11 +327,11 @@ return function()
 
 	describe("DayNight.groundLuma : lisibilité du sol", function()
 		it(
-			"colle aux mesures faites dans Studio à 6 h, 13 h, 18 h 30 et 23 h (46, 102, 46, 44)",
+			"colle aux mesures faites dans Studio à 0 h, 12 h, 16 h 36 et 18 h 36 (44, 72, 55, 40)",
 			function()
-				-- Herbe de la place d'Anse (caméra (95, 45, 195) vers (0, 18, 275)), captures 4143, 4159, 4157, 4160 :
-				-- moyenne de luminance de la zone d'herbe en bas à gauche. Le modèle reste à 15 % près.
-				for _, point in { { 6, 46 }, { 13, 102 }, { 18.5, 46 }, { 23, 44 } } do
+				-- Herbe du Val d'Aube au premier plan (caméra (-250, 95, 7150)), captures 9649, 9653, 9641, 9662 :
+				-- moyenne de luminance de la zone d'herbe en bas au centre. Le modèle reste à 15 % près.
+				for _, point in { { 0, 44 }, { 12, 72 }, { 16.6, 55 }, { 18.6, 40 } } do
 					expect(DayNight.groundLuma(point[1])).to.be.near(point[2], point[2] * 0.15)
 				end
 			end

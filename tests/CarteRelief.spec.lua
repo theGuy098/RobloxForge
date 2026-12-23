@@ -33,7 +33,10 @@ return function()
 		it("place les 14 villes à leur altitude, au sec, dans un biome", function()
 			for _, town in TOWNS do
 				local h, water = reader.sample(town[2], town[3])
-				if math.abs(h - town[4]) > TOLERANCE or water ~= nil then
+				-- L'altitude se juge sur la carte ; les bosses fines s'y ajoutent, sans dépasser 10 studs ici.
+				local drawn = reader.raw(town[2], town[3])
+				expect(math.abs(h - drawn) < 10).to.equal(true)
+				if math.abs(drawn - town[4]) > TOLERANCE or water ~= nil then
 					error(`{town[1]} : {h} au lieu de {town[4]}, eau {water}`)
 				end
 				expect(reader.biome(town[2], town[3])).to.be.ok()
@@ -151,6 +154,53 @@ return function()
 						end
 					end
 				end
+			end
+		end)
+
+		it("pose les routes au sec, à plat en travers et praticables à cheval", function()
+			local checked = 0
+			for _, route in Carte.routes do
+				local before, bx, bz
+				for sx, sz in string.gmatch(route.points, "([^,;]+),([^,;]+),[^,;]+,[^,;]+") do
+					local x, z = tonumber(sx), tonumber(sz)
+					local h, water, _, _, shore, axis, half, way = reader.sample(x, z)
+					expect(way).to.be.ok()
+					expect(axis < 3).to.equal(true)
+					-- Loin de l'eau : aux ponts, le lit de la rivière l'emporte.
+					if water == nil and shore > 40 then
+						if before then
+							local run = math.sqrt((x - bx) ^ 2 + (z - bz) ^ 2)
+							if run > 20 and math.abs(h - before) / run > 0.26 then
+								error(`{route.id} : pente {math.abs(h - before) / run} en {x}, {z}`)
+							end
+						end
+						for _, d in { { 0.7, 0 }, { -0.7, 0 }, { 0, 0.7 }, { 0, -0.7 } } do
+							local side, _, _, _, _, a, w =
+								reader.sample(x + d[1] * half, z + d[2] * half)
+							if a <= w and math.abs(side - h) > 2.2 then
+								error(`{route.id} : dévers de {side - h} en {x}, {z}`)
+							end
+						end
+						before, bx, bz = h, x, z
+						checked += 1
+					else
+						before = nil
+					end
+				end
+			end
+			expect(checked > 800).to.equal(true)
+		end)
+
+		it("lit un extrait rectangulaire comme le continent entier", function()
+			-- Extrait bâti ici même : même grille, bords déclarés à la main.
+			local copy = table.clone(Carte)
+			copy.lignes, copy.case = Carte.taille, 2 * Carte.etendue / (Carte.taille - 1)
+			copy.gauche, copy.haut = -Carte.etendue, -Carte.etendue
+			local other = CarteRelief.new(copy)
+			for x = -4000, 1500, 370 do
+				expect(math.abs(other.height(x, 7000) - reader.height(x, 7000)) < 1e-6).to.equal(
+					true
+				)
 			end
 		end)
 

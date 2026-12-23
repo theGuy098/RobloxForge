@@ -7,7 +7,15 @@
 
 local Data = require("../data/LightShaftsData")
 
-export type Tree = { key: string, x: number, y: number, z: number, height: number }
+-- `radius` : demi-largeur du houppier (studs), quand elle est connue.
+export type Tree = {
+	key: string,
+	x: number,
+	y: number,
+	z: number,
+	height: number,
+	radius: number?,
+}
 export type Place = { id: string, x: number, z: number, radius: number }
 export type Vec = { x: number, y: number, z: number }
 
@@ -67,14 +75,24 @@ function LightShafts.sunStrength(elevationDeg: number): number
 	return clamp01(sample(Data.sunCurve, elevationDeg, 2))
 end
 
--- Teinte (0 à 255) des rayons selon la hauteur du soleil.
-function LightShafts.sunColor(elevationDeg: number): { number }
+-- Teinte (0 à 255) des rayons selon la hauteur du soleil, plus dorée le matin.
+function LightShafts.sunColor(elevationDeg: number, morning: boolean?): { number }
 	local e = math.max(0, elevationDeg)
-	return {
-		sample(Data.colorCurve, e, 2),
-		sample(Data.colorCurve, e, 3),
-		sample(Data.colorCurve, e, 4),
-	}
+	local curve = if morning then Data.morningColorCurve else Data.colorCurve
+	return { sample(curve, e, 2), sample(curve, e, 3), sample(curve, e, 4) }
+end
+
+-- Couvert forestier autour d'un point, de 0 (terrain ouvert) à 1 (sous-bois dense).
+function LightShafts.forestCover(trees: { Tree }, px: number, pz: number): number
+	local reach = Data.FOREST_RADIUS * Data.FOREST_RADIUS
+	local count = 0
+	for _, tree in trees do
+		local dx, dz = tree.x - px, tree.z - pz
+		if tree.height >= Data.MIN_TREE_HEIGHT and dx * dx + dz * dz <= reach then
+			count += 1
+		end
+	end
+	return smooth((count - Data.FOREST_FROM) / (Data.FOREST_FULL - Data.FOREST_FROM))
 end
 
 -- Vrai si (x, z) est dans une ville ou à moins de CITY_MARGIN de ses murs.
@@ -93,7 +111,7 @@ function LightShafts.tier(presetId: string?): Data.Tier
 	return Data.tiers[presetId or Data.DEFAULT_TIER] or Data.tiers[Data.DEFAULT_TIER]
 end
 
--- Couches de Beam d'un rayon : une seule avec la texture dessinée, trois sans.
+-- Couches de Beam d'un rayon : deux avec la texture dessinée, quatre sans.
 function LightShafts.layers(textured: boolean): { Data.Layer }
 	return if textured then Data.texturedLayers else Data.layers
 end
@@ -177,15 +195,24 @@ function LightShafts.candidates(trees: { Tree }, places: { Place }): { Candidate
 	return found
 end
 
--- Garde au plus `limit` trouées : proches de la distance préférée, avec un bonus pour celles déjà posées.
+-- Garde au plus `limit` trouées : proches de la distance préférée, avec un bonus pour celles déjà posées et
+-- pour celles qui sont du côté du soleil (`sun`).
 function LightShafts.select(
 	candidates: { Candidate },
 	px: number,
 	pz: number,
 	limit: number,
-	previous: { [string]: boolean }?
+	previous: { [string]: boolean }?,
+	sun: Vec?
 ): { Choice }
 	local scored: { Choice } = {}
+	local sunX, sunZ = 0, 0
+	if sun ~= nil then
+		local flat = math.sqrt(sun.x * sun.x + sun.z * sun.z)
+		if flat > 1e-6 then
+			sunX, sunZ = sun.x / flat, sun.z / flat
+		end
+	end
 	for _, candidate in candidates do
 		local dx, dz = candidate.x - px, candidate.z - pz
 		local distance = math.sqrt(dx * dx + dz * dz)
@@ -193,6 +220,9 @@ function LightShafts.select(
 			local score = 1 - math.abs(distance - Data.PREFERRED_DISTANCE) / Data.FAR_FADE_END
 			if previous ~= nil and previous[candidate.id] then
 				score += Data.STICKY_BONUS
+			end
+			if distance > 1e-6 then
+				score += Data.SUN_SIDE_BONUS * (dx * sunX + dz * sunZ) / distance
 			end
 			local choice: any = table.clone(candidate)
 			choice.score = score
@@ -205,20 +235,40 @@ function LightShafts.select(
 		end
 		return a.id < b.id
 	end)
-	while #scored > math.max(0, limit) do
-		table.remove(scored)
+	local chosen: { Choice } = {}
+	local spacing = Data.MIN_SPACING * Data.MIN_SPACING
+	for _, choice in scored do
+		if #chosen >= limit then
+			break
+		end
+		local free = true
+		for _, other in chosen do
+			if (other.x - choice.x) ^ 2 + (other.z - choice.z) ^ 2 < spacing then
+				free = false
+				break
+			end
+		end
+		if free then
+			table.insert(chosen, choice)
+		end
 	end
-	return scored
+	return chosen
 end
 
--- Géométrie d'un rayon : il traverse la trouée à CENTER_HEIGHT de la hauteur du couvert, aligné sur le
--- soleil ; monte de UP_LENGTH vers lui et descend vers le sol (DOWN_MAX au plus, jamais dessous).
+-- Géométrie d'un rayon : il traverse le haut du couvert (CENTER_HEIGHT), aligné sur le soleil (pente d'au moins
+-- MIN_SLOPE degrés) ; monte de UP_LENGTH vers lui et descend jusqu'au sol (DOWN_MAX au plus, jamais dessous).
 -- Renvoie le pied (bas) et le haut.
 function LightShafts.geometry(candidate: Candidate, sun: Vec): (Vec, Vec)
 	local length = math.sqrt(sun.x * sun.x + sun.y * sun.y + sun.z * sun.z)
 	local dx, dy, dz = 0, 1, 0
 	if length >= 1e-6 then
 		dx, dy, dz = sun.x / length, sun.y / length, sun.z / length
+	end
+	local slope = math.sin(math.rad(Data.MIN_SLOPE))
+	local flat = math.sqrt(dx * dx + dz * dz)
+	if dy < slope and flat > 1e-6 then
+		local scale = math.sqrt(1 - slope * slope) / flat
+		dx, dy, dz = dx * scale, slope, dz * scale
 	end
 	local centerY = candidate.y + (candidate.canopy - candidate.y) * Data.CENTER_HEIGHT
 	local down = Data.DOWN_MAX

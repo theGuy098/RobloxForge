@@ -1,0 +1,172 @@
+{
+ "controles": {
+  "braise_cruxmont/porte_braise_fermee.glb": {
+   "envers": [
+    "Roof"
+   ],
+   "erreurs": [
+    "faces : 1.1 % de l'image montre l'envers, vue (0, 1, 0) : Roof (100 %)"
+   ],
+   "pieces": 6,
+   "sha256": "2864b3064c7f10bff9aa253b4c7b2b945a6e4c8951e9a4093ea4b93cc64db4ce",
+   "triangles": 32182
+  },
+  "couronne_confins/vigile_maison_1_foyer.glb": {
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "589c6f4c7f8f6c88ddd07e72eb7f7dee669e9ce0c02f201200b865b7ed6c9a24",
+   "triangles": 21526
+  },
+  "steppe_desert/arbre_aux_rubans.glb": {
+   "envers": [
+    "Trunk",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 16.4 % de l'image montre l'envers, vue (-1, 0, -1) : Wood (99 %), Trunk (1 %)"
+   ],
+   "pieces": 4,
+   "sha256": "14890afab9af9e40d967ed464a327ac285243dc00ad1b3c6b34e4960a8dbadd8",
+   "triangles": 24703
+  },
+  "steppe_desert/arbre_aux_rubans_couronne.glb": {
+   "envers": [
+    "Foliage_A",
+    "Foliage_B",
+    "Moss"
+   ],
+   "erreurs": [
+    "faces : 26.5 % de l'image montre l'envers, vue (-1, -1, -1) : Foliage_B (70 %), Moss (19 %), Foliage_A (11 %)"
+   ],
+   "pieces": 3,
+   "sha256": "674d49fe78a65cdd6bebbfd7f38832bbb8039058e81b8e0b4a9601bc896403e1",
+   "triangles": 21608
+  },
+  "steppe_desert/arbre_aux_rubans_offrandes.glb": {
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "270eff7232ef1327fe93177d830cbd76529cbff0b16dcb700508ca2c489a0943",
+   "triangles": 19985
+  },
+  "steppe_desert/arbre_aux_rubans_rubans.glb": {
+   "envers": [
+    "Accent",
+    "RockB",
+    "Sand",
+    "Trim",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 41.1 % de l'image montre l'envers, vue (-1, 0, -1) : Accent (46 %), Trim (36 %), RockB (7 %)"
+   ],
+   "pieces": 5,
+   "sha256": "46fbe5c295798453bcb559ac52b474c32a93eb98d286252c72d5e025cd5a3968",
+   "triangles": 22354
+  },
+  "val_daube_nature/colosse_bas.glb": {
+   "envers": [
+    "Moss",
+    "Rock",
+    "RockB",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 9.9 % de l'image montre l'envers, vue (1, 1, -1) : Rock (45 %), RockB (36 %), Trim (12 %)"
+   ],
+   "pieces": 6,
+   "sha256": "420a11ba459374c96301ea2acd0878134b2a1fe942471a92f69a4d8c673fe61a",
+   "triangles": 34767
+  },
+  "val_daube_nature/colosse_haut.glb": {
+   "envers": [
+    "Moss",
+    "RockB",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 14.0 % de l'image montre l'envers, vue (-1, 0, 1) : RockB (85 %), Trim (13 %), Moss (1 %)"
+   ],
+   "pieces": 6,
+   "sha256": "62102c10083e2c745a67c83bcf6e63268ce4170660b312356f4900c81bf50d2a",
+   "triangles": 40947
+  },
+  "val_daube_nature/colosse_main_fermee.glb": {
+   "envers": [
+    "Rock",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 4.5 % de l'image montre l'envers, vue (0, 1, 0) : Trim (95 %), Rock (5 %)"
+   ],
+   "pieces": 4,
+   "sha256": "4155a18775c89046af3ec06746502fb651ed5527e4e90c2c14806cdd043b87f5",
+   "triangles": 5044
+  },
+  "val_daube_nature/colosse_main_ouverte.glb": {
+   "envers": [
+    "Rock",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 4.0 % de l'image montre l'envers, vue (0, 0, 1) : Trim (97 %), Rock (3 %)"
+   ],
+   "pieces": 4,
+   "sha256": "677af9fadd6f6037bb382e72088e7ad575da9ab07e578112f26d0fed5ba3b3c8",
+   "triangles": 5596
+  },
+  "val_daube_nature/colosse_tete.glb": {
+   "envers": [
+    "RockB",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 4.7 % de l'image montre l'envers, vue (1, 1, 1) : Trim (96 %), RockB (4 %)"
+   ],
+   "pieces": 4,
+   "sha256": "a83f5096dda1dd0e9cf80b0528226f3b088355e8e2b78dddaefc359b84796919",
+   "triangles": 14161
+  }
+ },
+ "fichiers": {
+  "braise_cruxmont/porte_braise_fermee.glb": {
+   "numero": 83546335028563,
+   "sha256": "2864b3064c7f10bff9aa253b4c7b2b945a6e4c8951e9a4093ea4b93cc64db4ce"
+  },
+  "couronne_confins/vigile_maison_1_foyer.glb": {
+   "numero": 138223550023339,
+   "sha256": "589c6f4c7f8f6c88ddd07e72eb7f7dee669e9ce0c02f201200b865b7ed6c9a24"
+  },
+  "steppe_desert/arbre_aux_rubans.glb": {
+   "numero": 83807045222269,
+   "sha256": "14890afab9af9e40d967ed464a327ac285243dc00ad1b3c6b34e4960a8dbadd8"
+  },
+  "steppe_desert/arbre_aux_rubans_couronne.glb": {
+   "numero": 128921268990401,
+   "sha256": "674d49fe78a65cdd6bebbfd7f38832bbb8039058e81b8e0b4a9601bc896403e1"
+  },
+  "steppe_desert/arbre_aux_rubans_offrandes.glb": {
+   "numero": 110507575226414,
+   "sha256": "270eff7232ef1327fe93177d830cbd76529cbff0b16dcb700508ca2c489a0943"
+  },
+  "steppe_desert/arbre_aux_rubans_rubans.glb": {
+   "numero": 88827124036706,
+   "sha256": "46fbe5c295798453bcb559ac52b474c32a93eb98d286252c72d5e025cd5a3968"
+  },
+  "val_daube_nature/colosse_bas.glb": {
+   "numero": 109976594874582,
+   "sha256": "420a11ba459374c96301ea2acd0878134b2a1fe942471a92f69a4d8c673fe61a"
+  },
+  "val_daube_nature/colosse_haut.glb": {
+   "numero": 136820922324139,
+   "sha256": "62102c10083e2c745a67c83bcf6e63268ce4170660b312356f4900c81bf50d2a"
+  },
+  "val_daube_nature/colosse_main_fermee.glb": {
+   "numero": 106872919626396,
+   "sha256": "4155a18775c89046af3ec06746502fb651ed5527e4e90c2c14806cdd043b87f5"
+  },
+  "val_daube_nature/colosse_tete.glb": {
+   "numero": 114752619135027,
+   "sha256": "a83f5096dda1dd0e9cf80b0528226f3b088355e8e2b78dddaefc359b84796919"
+  }
+ }
+}

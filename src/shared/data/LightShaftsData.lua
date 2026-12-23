@@ -2,8 +2,9 @@
 -- Rayons de soleil entre les arbres : réglages purs (aucune API Roblox). La logique est dans
 -- logic/LightShafts.lua, la pose des faisceaux dans controllers/LightShaftsController.lua.
 --
--- Un rayon de lumière est fait de quatre Beam superposés (du cœur étroit au halo large) qui
--- adoucissent les bords faute de texture dégradée.
+-- Un rayon de lumière : deux Beam texturés superposés (un cœur, un halo large), longs de 100 studs, partis du haut du
+-- couvert côté soleil et descendant vers le joueur. Vus vers le soleil, ils s'ouvrent en éventail depuis lui, comme
+-- dans les références (captures 9606, 9611, 9615). Sans texture : quatre couches qui adoucissent les bords.
 
 export type Tier = {
 	-- Rayons posés en même temps ; 0 = rien (palier « rien »).
@@ -16,12 +17,12 @@ export type Layer = { scale: number, alpha: number }
 local LightShaftsData = {}
 
 -- Paliers de qualité (QualityPresets.order) : complet (haut, moyen), réduit (bas), rien (tres_bas).
--- Budget en Beam : haut 40, moyen 28, bas 20 (le plafond du palier bas est de 20).
+-- Budget en Beam texturés : haut 24, moyen 16, bas 10 (le plafond du palier bas est de 20).
 LightShaftsData.tiers = {
 	tres_bas = { shafts = 0 },
 	bas = { shafts = 5 },
-	moyen = { shafts = 7 },
-	haut = { shafts = 10 },
+	moyen = { shafts = 8 },
+	haut = { shafts = 12 },
 } :: { [string]: Tier }
 LightShaftsData.DEFAULT_TIER = "bas"
 
@@ -30,7 +31,7 @@ LightShaftsData.REFRESH = 1
 LightShaftsData.UPDATE = 0.12
 
 -- Arbres considérés autour du joueur (studs).
-LightShaftsData.SEARCH_RADIUS = 80
+LightShaftsData.SEARCH_RADIUS = 300
 -- Un arbre compte comme « grand » au-dessus de cette hauteur (studs) : la lumière passe sous un vrai couvert.
 LightShaftsData.MIN_TREE_HEIGHT = 9
 -- Écart (studs) entre deux troncs voisins pour qu'un rayon passe dans la trouée qui les sépare.
@@ -43,15 +44,24 @@ LightShaftsData.MIN_TREES = 3
 -- Marge (studs) ajoutée au rayon d'une ville : aucun rayon près des bâtiments.
 LightShaftsData.CITY_MARGIN = 40
 
--- Géométrie d'un rayon : il traverse la trouée à CENTER_HEIGHT de la hauteur du couvert, monte vers le
--- soleil sur UP_LENGTH studs et descend vers le sol (au plus DOWN_MAX studs) : à soleil bas, il reste
--- en diagonale dans l'air entre les troncs au lieu de ramper à plat sur l'herbe.
-LightShaftsData.CENTER_HEIGHT = 0.45
-LightShaftsData.UP_LENGTH = 13
-LightShaftsData.DOWN_MAX = 20
+-- Géométrie d'un rayon : il part du haut du couvert (CENTER_HEIGHT de sa hauteur, plus UP_LENGTH vers le soleil) et
+-- descend jusqu'au sol, DOWN_MAX studs au plus. Sous MIN_SLOPE degrés de soleil, il garde cette pente : à l'horizon
+-- vrai, un rayon ramperait à plat et ne se verrait pas.
+LightShaftsData.CENTER_HEIGHT = 0.86
+LightShaftsData.UP_LENGTH = 16
+LightShaftsData.DOWN_MAX = 120
+LightShaftsData.MIN_SLOPE = 14
 -- Largeur (studs) du cœur au sommet et au pied ; chaque couche la multiplie par son `scale`.
-LightShaftsData.WIDTH_TOP = 2.4
-LightShaftsData.WIDTH_BASE = 4.4
+LightShaftsData.WIDTH_TOP = 7
+LightShaftsData.WIDTH_BASE = 20
+-- Rendu : moitié additif, moitié couvrant. Tout additif, le rayon disparaissait sur un ciel clair.
+LightShaftsData.LIGHT_EMISSION = 0.45
+LightShaftsData.BRIGHTNESS = 2.4
+-- Segments d'un Beam. Sa transparence n'est lue qu'aux bouts des segments : avec un seul, un rayon fondu aux deux
+-- bouts est entièrement invisible.
+LightShaftsData.SEGMENTS = 12
+-- Forme le long du rayon : { position, part de l'opacité }. Fondu dans le feuillage, vif juste dessous, il se dissout vers le sol.
+LightShaftsData.profile = { { 0, 0 }, { 0.22, 1 }, { 0.6, 0.7 }, { 1, 0 } } :: { CurvePoint }
 
 -- Couches de Beam, du cœur au halo : échelle de largeur et opacité maximale (1 - transparence) à pleine
 -- intensité. Volontairement faibles : un rayon doux se devine, il n'éblouit pas.
@@ -70,7 +80,8 @@ LightShaftsData.layers = {
 LightShaftsData.TEXTURE_A = "rbxassetid://91931261808603"
 LightShaftsData.TEXTURE_B = "rbxassetid://101207251559014"
 LightShaftsData.texturedLayers = {
-	{ scale = 3.2, alpha = 0.75 },
+	{ scale = 1.9, alpha = 0.72 },
+	{ scale = 1, alpha = 0.72 },
 } :: { Layer }
 
 -- Visibilité selon la hauteur du soleil (degrés au-dessus de l'horizon) : { hauteur, force 0 à 1 }.
@@ -85,21 +96,29 @@ LightShaftsData.sunCurve = {
 	{ 90, 0.06 },
 } :: { CurvePoint }
 
--- Teinte (r, g, b de 0 à 255) selon la hauteur du soleil : ambre bas, blanc crème haut.
+-- Teinte (r, g, b de 0 à 255) selon la hauteur du soleil : or le matin, braise le soir, blanc crème en haut.
 LightShaftsData.colorCurve = {
-	{ 0, 255, 196, 128 },
-	{ 15, 255, 214, 156 },
+	{ 0, 255, 160, 86 },
+	{ 9, 255, 164, 84 },
+	{ 20, 255, 206, 142 },
+	{ 45, 255, 238, 204 },
+	{ 90, 255, 244, 224 },
+} :: { CurvePoint }
+LightShaftsData.morningColorCurve = {
+	{ 0, 255, 176, 120 },
+	{ 9, 255, 190, 112 },
+	{ 20, 255, 218, 160 },
 	{ 45, 255, 238, 204 },
 	{ 90, 255, 244, 224 },
 } :: { CurvePoint }
 
 -- Fondu avec la distance : le rayon s'efface quand on s'en approche et au loin.
 -- Distances (studs) entre la caméra et le segment du rayon.
-LightShaftsData.NEAR_FADE_START = 16
-LightShaftsData.NEAR_FADE_END = 6
+LightShaftsData.NEAR_FADE_START = 45
+LightShaftsData.NEAR_FADE_END = 18
 -- Distance (studs) joueur-pied du rayon.
-LightShaftsData.FAR_FADE_START = 55
-LightShaftsData.FAR_FADE_END = 78
+LightShaftsData.FAR_FADE_START = 250
+LightShaftsData.FAR_FADE_END = 300
 
 -- Respiration lente : période (secondes) entre PERIOD_MIN et PERIOD_MAX selon le rayon, et part de
 -- l'intensité qui varie. Sous « réduire les mouvements » le rayon reste fixe à BREATH_CALM.
@@ -109,11 +128,25 @@ LightShaftsData.BREATH_DEPTH = 0.3
 LightShaftsData.BREATH_CALM = 0.85
 
 -- Bonus de score d'un rayon déjà posé (évite qu'un rayon saute d'une trouée à l'autre).
-LightShaftsData.STICKY_BONUS = 0.4
+LightShaftsData.STICKY_BONUS = 0.5
 -- Distance joueur-rayon (studs) la plus plaisante : ni sous le nez ni au bout de la vue.
-LightShaftsData.PREFERRED_DISTANCE = 32
+LightShaftsData.PREFERRED_DISTANCE = 150
+-- Bonus d'une trouée située du côté du soleil : c'est en regardant vers lui qu'on voit les rayons.
+LightShaftsData.SUN_SIDE_BONUS = 1
+-- Écart minimal (studs) entre deux rayons : ils se répartissent au lieu de s'empiler.
+LightShaftsData.MIN_SPACING = 13
+-- Les trouées sont recalculées quand le joueur a bougé de RESCAN_DISTANCE studs (calcul le plus lourd de la zone).
+LightShaftsData.RESCAN_DISTANCE = 30
 
 -- Un rayon ne bouge pas tant que le soleil n'a pas tourné d'au moins ce produit scalaire de moins que 1.
 LightShaftsData.SUN_EPSILON = 0.0001
+
+-- Couvert forestier (0 à 1) publié pour la brume de sous-bois et les lueurs : grands arbres à moins de FOREST_RADIUS
+-- studs du joueur, de FOREST_FROM (lisière) à FOREST_FULL (sous-bois dense). FOREST_EASE : part du chemin parcourue à
+-- chaque mise à jour, pour entrer dans la brume en quelques secondes.
+LightShaftsData.FOREST_RADIUS = 45
+LightShaftsData.FOREST_FROM = 4
+LightShaftsData.FOREST_FULL = 13
+LightShaftsData.FOREST_EASE = 0.06
 
 return LightShaftsData

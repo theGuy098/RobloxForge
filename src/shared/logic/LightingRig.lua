@@ -26,6 +26,7 @@ export type Goals = {
 	bloom: { [string]: Value },
 	rays: { [string]: Value },
 	clouds: { [string]: Value },
+	water: { [string]: Value },
 }
 
 -- Ce que chaque palier de qualité autorise (QualityPresets : tres_bas, bas, moyen, haut).
@@ -48,6 +49,8 @@ export type Options = {
 	-- Facteurs publiés par CaveAmbienceController (1 = hors grotte).
 	caveAmbient: number?,
 	caveFog: number?,
+	-- Couvert forestier autour du joueur, 0 à 1 (attribut publié par LightShaftsController).
+	forest: number?,
 	tier: Tier?,
 }
 
@@ -60,6 +63,7 @@ export type Rig = {
 	dof: DepthOfFieldEffect,
 	tonemapper: ColorGradingEffect,
 	clouds: Clouds?,
+	terrain: Terrain?,
 }
 
 local LightingRig = {}
@@ -100,9 +104,34 @@ local function scaleColor(c: RGB, factor: number): RGB
 	return { c[1] * factor, c[2] * factor, c[3] * factor }
 end
 
+-- Mélange le réglage de l'heure avec la brume de sous-bois (LightingData.woodsFog). Rend `light` tel quel en terrain
+-- ouvert ou de jour.
+function LightingRig.withWoods(light: any, forest: number?): any
+	local weight = math.clamp(forest or 0, 0, 1) * math.clamp(light.woods or 0, 0, 1)
+	if weight <= 0 then
+		return light
+	end
+	local out = table.clone(light)
+	for key, target in LightingData.woodsFog :: { [string]: Value } do
+		local from = light[key]
+		if type(target) == "table" then
+			local c, t = from :: RGB, target :: RGB
+			out[key] = {
+				c[1] + (t[1] - c[1]) * weight,
+				c[2] + (t[2] - c[2]) * weight,
+				c[3] + (t[3] - c[3]) * weight,
+			}
+		else
+			out[key] = from + (target :: number - from) * weight
+		end
+	end
+	return out
+end
+
 -- Valeurs cibles de chaque objet pour un éclairage donné (sortie de DayNight.lighting).
-function LightingRig.goals(light: any, options: Options?): Goals
+function LightingRig.goals(hourly: any, options: Options?): Goals
 	local opts: Options = options or {}
+	local light = LightingRig.withWoods(hourly, opts.forest)
 	local visibility = math.clamp(opts.visibility or 1, 0, 1)
 	local caveAmbient = opts.caveAmbient or 1
 	local caveFog = opts.caveFog or 1
@@ -127,6 +156,7 @@ function LightingRig.goals(light: any, options: Options?): Goals
 			Offset = light.atmosphereOffset,
 			Haze = light.atmosphereHaze + lost * HAZE_WEATHER_BOOST,
 			Glare = light.atmosphereGlare * visibility,
+			StartDistance = light.atmosphereStart * visibility,
 			Color = light.atmosphereColor,
 			Decay = light.atmosphereDecay,
 		},
@@ -145,6 +175,11 @@ function LightingRig.goals(light: any, options: Options?): Goals
 			Cover = light.cloudCover + (1 - light.cloudCover) * WEATHER_CLOUD_COVER * lost,
 			Density = light.cloudDensity,
 			Color = scaleColor(light.cloudColor, 1 - WEATHER_CLOUD_DARKEN * lost),
+		},
+		water = {
+			WaterColor = light.waterColor,
+			WaterReflectance = light.waterReflectance,
+			WaterWaveSize = light.waterWaves,
 		},
 	}
 end
@@ -214,6 +249,7 @@ function LightingRig.ensure(): (Rig, { Instance })
 		dof = ensureIn(lighting, "DepthOfFieldEffect", DOF_NAME, created),
 		tonemapper = ensureIn(lighting, "ColorGradingEffect", nil, created),
 		clouds = if terrain then ensureIn(terrain, "Clouds", nil, created) else nil,
+		terrain = terrain,
 	}
 	return rig, created
 end
@@ -236,9 +272,6 @@ function LightingRig.applyStatic(rig: Rig)
 	lighting.LightingStyle = (Enum.LightingStyle :: any)[s.lightingStyle]
 	lighting.PrioritizeLightingQuality = s.prioritizeLightingQuality
 	rig.tonemapper.TonemapperPreset = (Enum.TonemapperPreset :: any)[s.tonemapper]
-	-- StartDistance manque encore aux définitions de types du dépôt (propriété récente d'Atmosphere).
-	local atmosphere: any = rig.atmosphere
-	atmosphere.StartDistance = s.atmosphereStartDistance
 	lighting.GeographicLatitude = s.geographicLatitude
 	lighting.EnvironmentDiffuseScale = s.environmentDiffuseScale
 	lighting.EnvironmentSpecularScale = s.environmentSpecularScale
@@ -289,6 +322,12 @@ function LightingRig.targets(
 		table.insert(
 			list,
 			{ object = rig.clouds :: Instance, goals = LightingRig.resolve(goals.clouds) }
+		)
+	end
+	if rig.terrain then
+		table.insert(
+			list,
+			{ object = rig.terrain :: Instance, goals = LightingRig.resolve(goals.water) }
 		)
 	end
 	return list
