@@ -133,3 +133,21 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 62 | Nombre de classes au lancement | **15 excellentes d'abord** : environ 6 de combat, 5 de métier, 2 mixtes, 2 rares ; les autres aux mises à jour |
 | 63 | Que change la voie ? | **Elle voit des secrets différents** : Forge voit la vraie valeur et le passé d'un objet ; Pacte devine les mensonges et les bonnes affaires ; Vie sent les dangers et les traces des morts |
 | 64 | Changer de classe | **Libre, et chaque classe garde ses maîtrises** : on équipe un autre livre en ville, on retrouve sa maîtrise en revenant |
+
+## 14. Combat et monstres
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 65 | Adresse ou niveau ? | **Les deux autant** : un joueur doué peut vaincre bien plus fort que lui, un gros niveau ne sauve pas celui qui joue mal |
+| 66 | Rôles en équipe | **Des rôles souples** : aucune équipe bloquée, un artisan peut être utile (pièges, réparations, potions) |
+| 67 | Espèces de monstres | **Moins d'espèces, bien mieux faites** : 8 à 10 par région, avec comportement, repaire et utilité ; les 38 créatures inspirées des vidéos deviennent les boss et bêtes légendaires |
+| 68 | Origine des monstres | **Ils ont toujours été là** : une nature sauvage et dangereuse |
+
+## 15. Butin, matériaux, forge
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 69 | D'où viennent armes et armures ? | **Moitié joueurs, moitié monstres** : les monstres en lâchent aussi, celles des forgerons sont meilleures |
+| 70 | 2 294 matériaux | **Rangés par région et par famille** : une trentaine à connaître par région, usage clair, livre de collection en 3D, les plus rares pour les chefs-d'œuvre et les secrets |
+| 71 | Fabriquer un objet | « 2 » (**des choix, pas de réflexes** : matériaux, température, technique) « avec des animations extrêmement poussées et élaborées pour chaque étape du processus de forge/artisanat/alchimie » |
+| 72 | Ce que garde un objet | **Nom du forgeron**, **histoire de l'objet** (propriétaires, boss tués, combats), **nom donné à l'arme** (pas de poinçon dessiné) |
