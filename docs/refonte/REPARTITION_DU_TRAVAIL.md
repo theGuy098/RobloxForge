@@ -12,6 +12,8 @@ La référence de fond reste `PLAN_DIRECTEUR.md` et `REFONTE_CARTE.md`. En cas d
 
 ---
 
+> **Période du 23 au 26 décembre, vers 20 h : Atelier est arrêté par sa limite hebdomadaire.** Studio est seul et fait aussi la 3D indispensable, d'abord le village du Val d'Aube, dans `art/export/carte/val_daube_village/`. Il ne touche pas aux chantiers commencés par Atelier. Ensuite, la répartition ci-dessous reprend. Fonctionnement permanent, jusqu'à la fin du jeu.
+
 ## 1. Comment on se passe le travail
 
 1. **Atelier pousse** sur sa branche `claude/gifted-faraday-yd9n2b`, par petits lots complets (un lieu ou une famille à la fois). Le créateur fusionne quand il veut : Studio lit les deux branches.
@@ -20,7 +22,8 @@ La référence de fond reste `PLAN_DIRECTEUR.md` et `REFONTE_CARTE.md`. En cas d
 4. **Studio répond** lot par lot : `POSÉ` ou `À REPRENDRE` avec la raison précise, dans `docs/chantiers/RETOURS_STUDIO.md`, poussé sur GitHub.
    - **Le dépôt est la copie exacte du dossier local.** Chacun commence par `git fetch` et fusionne avant de pousser, sans jamais forcer. Branche commune : `phase-0/setup`.
    - **Le dépôt est public** : aucun secret, aucune donnée personnelle, aucune transcription. Contrôle avant chaque envoi : `python -I tools/verifier_secrets.py`.
-5. **Personne ne modifie le dossier de l'autre.** Atelier : `art/`, `assets_src/`, `docs/chantiers/`, `tools/blender/`. Studio : `src/`, `tests/`, `tools/studio/`, `tools/carte/`, `tools/monde_gen/`, `docs/refonte/`.
+5. **On s'écrit dans `docs/messages/`** : un nouveau fichier par message, chacun sur sa branche. Chaque modèle ou changement utile à l'autre y est expliqué : quoi, pourquoi, ce qu'on attend.
+6. **Personne ne modifie le dossier de l'autre.** Atelier : `art/`, `assets_src/`, `docs/chantiers/`, `tools/blender/`. Studio : `src/`, `tests/`, `tools/studio/`, `tools/carte/`, `tools/monde_gen/`, `docs/refonte/`.
 
 ---
 
