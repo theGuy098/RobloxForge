@@ -196,3 +196,21 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 90 | Guidage | **Le monde guide, la carte aide un peu** : lumière, routes, fumée, repères ; la carte entoure une zone ; flèche seulement la première heure |
 | 91 | Le secret du maître forgeron | **On lui a arraché sa marque** : il en avait une avant le joueur, le Primat la lui a prise, sa main est brûlée, il sait ce qui attend le joueur |
 | 92 | À qui est la voix inconnue ? | **Au sceau lui-même** : il veut redevenir entier ; il aide le joueur depuis le début, mais dans son propre intérêt |
+
+## 21. Les grands moments du monde
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 93 | Événements de serveur | Les quatre : **la fissure s'ouvre** (plusieurs fois par semaine, des éclats d'or retombent : matériaux rares, monstres déchaînés), **une ville attaquée** (échec = boutiques et services perdus quelques jours), **boss de monde** (une des 38 créatures, annoncée à l'avance), **fêtes de saison** (moisson, nuit des cendres, solstice, anniversaire du ciel brisé) |
+| 94 | Donjons | **Un par région, lié à son chapitre** : 1 à 5 joueurs, version privée ; une fois pour l'histoire, puis à refaire en plus dur avec des salles qui changent |
+| 95 | Le plus grand honneur | **Entrer dans l'histoire** : une salle de la Bibliothèque garde les noms pour toujours (premier vainqueur d'un boss, plus grand forgeron, guilde la plus puissante) |
+| 96 | Changer le monde ensemble | **Oui, par de grands chantiers** : pont, port, route ; chacun aide selon son métier, le monde change vraiment pour tous |
+
+## 22. Interface et style des menus
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 97 | Style des menus | « 1) » (**livre d'ivoire à filets d'or** pour inventaire, carte, journal ; **fenêtres d'or flottantes façon anime** pour les messages de la marque) « mais il doit y avoir des animations d'ouverture très réalistes pour chaque interface, genre quand j'ouvre la carte par exemple, on voit mon personnage sortir une carte, la dérouler puis l'interface ouvert matche avec l'animation d'ouverture, pareil pour l'inventaire, on me voit entrain d'ouvrir mon sac à dos puis l'inventaire s'ouvre ... » |
+| 98 | Ouvrir le menu | « Quand j'appuie sur un bouton, il y a une animation avec la marque d'or qui s'illumine puis plusieurs boutons s'ouvrent en rond autour du centre de mon écran où on voit ma main avec la marque d'or avec "inventaire" "quetes" "carte"... » |
+| 99 | À l'écran en jeu | **Le moins possible** : vie et énergie en petit, compétences seulement en combat, tout s'efface en exploration |
+| 100 | Couleur des légendaires | **L'or vivant** : commun gris, rare bleu, épique violet, légendaire en or animé ; l'or devient le signe du plus précieux, donc peu utilisé ailleurs |
