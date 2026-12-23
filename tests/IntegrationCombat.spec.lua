@@ -508,35 +508,14 @@ return function()
 		end)
 
 		it(
-			"mort : aucune pénalité en zone de départ, une perte d'écus plafonnée ensuite, et une tombe récupérable par son propriétaire seulement",
+			"mort : rien avant le niveau 5, ensuite un tiers de niveau et de l'usure face à un monstre",
 			function()
-				expect(DeathPenalty.compute(5, 100000, 0).ecusLost).to.equal(0)
-				local normal = DeathPenalty.compute(30, 10000, 0)
-				expect(normal.ecusLost).to.equal(200)
-				local repeated = DeathPenalty.compute(30, 10000, 10)
-				expect(
-					repeated.ecusLost <= math.floor(10000 * DeathPenalty.DEFAULT_CONFIG.ecusPctCap)
-				).to.equal(true)
-				expect(
-					DeathPenalty.compute(30, 1e12, 0).ecusLost
-						<= DeathPenalty.DEFAULT_CONFIG.ecusCeiling
-				).to.equal(true)
-				expect(normal.xpDebt > 0).to.equal(true)
-				local grave =
-					DeathPenalty.graveReward(normal.ecusLost, { x = 1, y = 2, z = 3 }, 1000)
-				expect(grave.ecus).to.equal(200)
-				local claimed, reason = DeathPenalty.claimGrave(grave, 1100, 42, 42)
-				expect(claimed).to.equal(200)
-				expect(reason).to.equal(nil)
-				local _, stranger = DeathPenalty.claimGrave(grave, 1100, 7, 42)
-				expect(stranger).to.equal("not_owner")
-				local _, late = DeathPenalty.claimGrave(
-					grave,
-					1000 + DeathPenalty.DEFAULT_CONFIG.graveSeconds,
-					42,
-					42
-				)
-				expect(late).to.equal("expired")
+				local start = DeathPenalty.compute(4, { cause = "monster" })
+				expect(start.xpFraction).to.equal(0)
+				local normal = DeathPenalty.compute(30, { cause = "monster" })
+				expect(normal.xpFraction).to.equal(0.33)
+				expect(normal.durabilityLoss).to.equal(10)
+				expect(normal.dropChance).to.equal(0)
 			end
 		)
 
@@ -597,9 +576,8 @@ return function()
 				expect(ok).to.equal(false)
 				expect(reason).to.equal("invalid_input")
 				expect(#StatusEffects.tick(container, 0 / 0)).to.equal(0)
-				local penalty = DeathPenalty.compute(30, -50, -3)
-				expect(penalty.ecusLost).to.equal(0)
-				expect(penalty.xpDebt > 0).to.equal(true)
+				expect(DeathPenalty.compute(-50, { cause = "monster" })).to.equal(nil)
+				expect(DeathPenalty.compute(30, { cause = "?" })).to.equal(nil)
 				local state, why = Durability.new(0)
 				expect(state).to.equal(nil)
 				expect(why).to.equal("invalid_max")

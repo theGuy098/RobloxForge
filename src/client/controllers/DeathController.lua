@@ -8,11 +8,13 @@ local RemoteClient = require(script.Parent.RemoteClient)
 local DeathController = {}
 
 export type DeathSummary = {
-	ecusLost: number,
+	cause: string,
+	xpLost: number,
+	levelsLost: number,
 	durabilityLossPct: number,
-	xpDebt: number,
 	damagedItems: number,
-	graveSeconds: number?,
+	brokenItems: number,
+	droppedItems: number,
 }
 
 local lastSummary: DeathSummary? = nil
@@ -30,23 +32,23 @@ local function toSummary(payload: any): DeathSummary?
 		return nil
 	end
 	if
-		not isCount(payload.ecusLost)
+		not isCount(payload.xpLost)
+		or not isCount(payload.levelsLost)
 		or not isCount(payload.durabilityLossPct)
-		or not isCount(payload.xpDebt)
 		or not isCount(payload.damagedItems)
+		or not isCount(payload.brokenItems)
+		or not isCount(payload.droppedItems)
 	then
 		return nil
 	end
-	local grave: number? = nil
-	if isCount(payload.graveSeconds) then
-		grave = payload.graveSeconds
-	end
 	return {
-		ecusLost = payload.ecusLost,
+		cause = if payload.cause == "player" then "player" else "monster",
+		xpLost = payload.xpLost,
+		levelsLost = payload.levelsLost,
 		durabilityLossPct = payload.durabilityLossPct,
-		xpDebt = payload.xpDebt,
 		damagedItems = payload.damagedItems,
-		graveSeconds = grave,
+		brokenItems = payload.brokenItems,
+		droppedItems = payload.droppedItems,
 	}
 end
 

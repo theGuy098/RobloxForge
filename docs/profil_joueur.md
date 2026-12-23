@@ -1,12 +1,12 @@
-# Profil joueur, schéma version 9
+# Profil joueur, schéma version 11
 
 Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/shared/logic/DataSchema.lua`
-(version courante : **9**). Il sert de référence pour brancher les systèmes qui persistent leur état.
+(version courante : **11**). Il sert de référence pour brancher les systèmes qui persistent leur état.
 
 ## Principes
 
 - Le profil est chargé par `src/server/persistence/DataService.lua`, dans cet ordre :
-  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 9 ;
+  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 11 ;
   2. `DataHealth.repair` répare les valeurs impossibles, sur une copie ;
   3. `DataSchema.validate` refuse le profil s'il reste incohérent (le joueur est alors expulsé sans écriture).
 - Un champ n'est jamais un objet Roblox ni une fonction : nombres, chaînes, booléens et tables de ces types.
@@ -28,6 +28,8 @@ Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/s
 | 6 -> 7 | Tous les champs « version 7 » ci-dessous, avec leur valeur par défaut |
 | 7 -> 8 | Maison personnelle (`house`) et coffre (`storage`), voir « Champs de la version 8 » |
 | 8 -> 9 | Récompenses de dialogue déjà accordées (`dialogueRewarded`), voir « Champs de la version 9 » |
+| 9 -> 10 | Spécialisation du panneau du destin (`specialization`, `""` = aucune) |
+| 10 -> 11 | Champs du PD §24.2 ; l'ancien coffre `storage` passe au coffre du Val d'Aube ; `house` gardé |
 
 La migration 7 n'ajoute que les champs **absents** (`upgraded[key] == nil`) : un champ déjà présent n'est
 jamais réécrit. Migrer un profil déjà à jour ne produit aucune étape. Un profil écrit par une version
@@ -102,6 +104,44 @@ la crée vide et ne touche à aucun autre champ.
 Quand le profil n'est pas chargé, aucune récompense n'est accordée ni inscrite ; seuls les autres effets restent renvoyés.
 Une récompense absente de l'arbre n'a pas d'identifiant et n'est jamais accordée.
 
+## Champs de la version 11
+
+Source unique : `DataSchema.worldDefaults()`. Les autres modules lisent ces champs en acceptant qu'ils
+soient absents (`data.crime or défaut`).
+
+| Champ | Forme | Défaut | Bornes |
+|---|---|---|---|
+| `storyFlags` | `{ [drapeau] = valeur }` (PD §5.13) | `{}` | 100 drapeaux, valeur 32 car. |
+| `mark` | `{ design, shards, hidden }` | `{ 1, 0, false }` | dessin 1 à 6, éclats 0 à 16 |
+| `factions` | `{ public, hidden, ranks, suspicion }` | `""`, `""`, `{}`, 0 | rang 0 à 5, soupçon 0 à 100 |
+| `friendship` | `{ [pnj] = palier }` | `{}` | 40 PNJ, palier 0 (inconnu) à 4 (proche) |
+| `townStorage` | `{ [ville] = { materials, consumables, items } }` | `{}` | 16 villes ; 200 piles de chaque et 100 objets par ville |
+| `crime` | `{ state, bounty, sentence }` | `innocent`, 0, 0 | `innocent`, `suspect`, `criminel`, `prison` ; peine en secondes |
+| `mentor` | `{ master, apprentices, techniques }` | 0, `{}`, `{}` | UserId ; 2 apprentis ; 64 techniques |
+| `guildId` | chaîne | `""` | 64 car. |
+| `lastSafe` | `{ x, y, z, place? }`, facultatif | absent | +/- 10 000 000 |
+| `pages`, `collection` | `{ [id] = vrai }` | `{}` | 500 pages, 3000 matériaux |
+| `settings.options` | `{ [réglage] = booléen, nombre ou texte }` | `{}` | 64 entrées, texte 64 car. |
+
+`storage` reste présent mais vide : `HouseService` (drapeau `house` coupé) le lit encore.
+
+### Champs facultatifs d'un objet
+
+| Champ | Forme | Absent = |
+|---|---|---|
+| `durability` | entier 0 à 100 (0 = brisé, jamais détruit) | 100 |
+| `smithName` | 48 octets ; objet fabriqué | trouvé ou acheté |
+| `givenName` | 48 octets ; déjà filtré par Roblox | pas de nom |
+| `history` | 12 lignes codées de 64 octets au plus (`ItemHistory`) | vide |
+| `upgrade` | entier 0 à 10 | 0 |
+| `storyItem` | booléen : ne tombe pas, ne se vend pas | faux |
+
+Un objet n'est qu'à un endroit : `items` et les coffres de ville ne partagent aucun identifiant, et leur
+total ne dépasse pas 2000. Le profil le plus lourd possible reste sous 4 Mo (test `ProfilV11`).
+
+Réparation : un coffre, un drapeau d'histoire, une page ou un matériau de collection illisible n'est jamais
+effacé. Une durabilité illisible vaut 0, un nom illisible est retiré, une copie d'objet est retirée.
+
 ## Réparation (`DataHealth`)
 
 Règle générale : une réparation ne crée jamais de richesse. Un champ de **réglage ou de confort** se répare
@@ -157,6 +197,7 @@ Ces étapes relèvent des services, qui ne font pas partie de ce schéma. Elles 
   taille du profil (approximation JSON, car le module `serde` n'est pas disponible hors Lune), réparation.
 - `tests/DataExtensionHouse.spec.lua` : migration v7 vers v8 et profil vide, maison et coffre (bornes, réparation).
 - `tests/DataExtensionDialogue.spec.lua` : migration v8 vers v9 et profil vide, bornes, réparation des récompenses.
+- `tests/ProfilV11.spec.lua` : migration des versions 1, 5, 9, 10 et profil abîmé vers v11, bornes, taille maximale.
 - `tests/DialogueFlow.spec.lua` (groupe « récompenses de dialogue ») : récompense unique, reconnexion, identifiants stables.
 - `tests/HouseFlow.spec.lua` : pose, retrait, déplacement, coffre (capacité, retrait inexistant, duplication).
 - `tests/DataSchema.spec.lua` et `tests/DataHealth.spec.lua` : chaîne complète v0 -> v7.

@@ -1,156 +1,139 @@
 --!strict
--- Pénalité de mort DOUCE (logique pure) : jamais de perte d'objet, jamais de perte de niveau.
--- Seuls des écus (plafonnés), un peu de durabilité et une dette d'XP sont concernés. Les morts
--- répétées dans un court laps de temps alourdissent légèrement la pénalité, jusqu'à un plafond.
--- Les écus perdus peuvent être récupérés sur une tombe pendant un temps limité.
--- Le temps, le nombre de morts récentes et la config sont fournis par l'appelant.
+-- Prix de la mort (logique pure), PD §14.1.
+--   * tué par un monstre ou le décor : -33 % d'un niveau d'expérience, -10 % de durabilité sur tout ce qui
+--     est équipé ou porté, aucun objet ne tombe ;
+--   * tué par un joueur : aucune expérience perdue, chaque objet équipé ou porté a 20 % de chance de tomber
+--     (une pile = un objet), -10 % de durabilité sur ce qui reste ;
+--   * avant le niveau 5 : aucune perte ; on ne peut perdre un niveau qu'à partir du niveau 100.
+-- Il n'y a plus ni écus perdus ni tombe. Le hasard est passé par l'appelant.
 
 local DeathPenalty = {}
 
--- Valeurs par défaut, surchargeables par l'appelant. Les pourcentages sont des fractions (0,02 = 2 %),
--- sauf durabilityLossPct et durabilityLossPctCap qui sont en pourcentage de la durabilité maximum.
-DeathPenalty.DEFAULT_CONFIG = {
-	-- Écus perdus : 2 % de la bourse, sans jamais dépasser 5 % ni le plafond absolu.
-	ecusPct = 0.02,
-	ecusPctCap = 0.05,
-	ecusCeiling = 2000,
-	-- Zone de départ (niveau 5 et moins) : aucune perte d'écus, de durabilité ou d'XP.
-	freeUntilLevel = 5,
-	-- Niveau 10 et moins : la pénalité est divisée par deux.
-	reducedUntilLevel = 10,
-	reducedFactor = 0.5,
-	-- Chaque mort récente ajoute 10 %, jusqu'à 4 morts récentes (+40 %) ; au-delà, rien ne grimpe.
-	repeatStep = 0.1,
-	repeatMaxDeaths = 4,
-	-- Durabilité perdue par mort, en pourcentage de la durabilité maximum, et son plafond.
-	durabilityLossPct = 5,
-	durabilityLossPctCap = 10,
-	-- Dette d'XP : 20 XP par niveau atteint, plafonnée. Elle se rembourse avant tout gain d'XP,
-	-- sans jamais faire perdre de niveau.
-	xpDebtPerLevel = 20,
-	xpDebtCap = 2000,
-	-- Une tombe garde les écus perdus pendant 10 minutes.
-	graveSeconds = 600,
+export type Config = {
+	-- Part d'un niveau d'expérience perdue face à un monstre.
+	xpFraction: number,
+	-- Points de durabilité (sur 100) perdus par chaque objet équipé ou porté.
+	durabilityLoss: number,
+	-- Sous ce niveau, mourir ne coûte rien.
+	protectedBelowLevel: number,
+	-- À partir de ce niveau, la perte d'expérience peut faire perdre un niveau.
+	levelLossFromLevel: number,
+	-- Chance, par objet ou par pile, de tomber quand un joueur vous tue.
+	dropChance: number,
+	-- Au-delà de cet écart de niveau en faveur de l'agresseur, la victime ne perd rien.
+	maxKillerLevelGap: number,
+	-- À partir de ce nombre de morts de la même personne par le même agresseur, rien ne tombe plus.
+	repeatKillLimit: number,
 }
 
-export type Config = {
-	ecusPct: number,
-	ecusPctCap: number,
-	ecusCeiling: number,
-	freeUntilLevel: number,
-	reducedUntilLevel: number,
-	reducedFactor: number,
-	repeatStep: number,
-	repeatMaxDeaths: number,
-	durabilityLossPct: number,
-	durabilityLossPctCap: number,
-	xpDebtPerLevel: number,
-	xpDebtCap: number,
-	graveSeconds: number,
-}
+DeathPenalty.DEFAULT_CONFIG = {
+	xpFraction = 0.33,
+	durabilityLoss = 10,
+	protectedBelowLevel = 5,
+	levelLossFromLevel = 100,
+	dropChance = 0.20,
+	maxKillerLevelGap = 30,
+	repeatKillLimit = 10,
+} :: Config
+
+-- Causes admises. « monster » et « environment » ont le même prix.
+DeathPenalty.CAUSES = { monster = true, environment = true, player = true }
 
 export type Penalty = {
-	ecusLost: number,
-	durabilityLossPct: number,
-	xpDebt: number,
+	xpFraction: number,
+	durabilityLoss: number,
+	canLoseLevel: boolean,
+	dropChance: number,
 }
 
-export type Position = { x: number, y: number, z: number }
-
-export type Grave = {
-	ecus: number,
-	expiresAt: number,
-	position: Position,
+export type Context = {
+	cause: string,
+	-- Seulement pour « player ».
+	killerLevel: number?,
+	-- Nombre de fois où cet agresseur a déjà tué cette victime.
+	previousKills: number?,
 }
 
 local function isFinite(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
 end
 
--- Valeur numérique utilisable : un nombre fini, jamais négatif. Le reste compte comme zéro.
-local function nonNegative(value: any): number
-	if not isFinite(value) or value < 0 then
-		return 0
+-- Prix d'une mort au niveau `level`. Renvoie (pénalité, nil) ou (nil, "invalid_input"). Une pénalité nulle
+-- (protection) est une vraie réponse.
+function DeathPenalty.compute(level: number, context: Context, config: Config?): (Penalty?, string?)
+	local cfg = config or DeathPenalty.DEFAULT_CONFIG
+	if
+		not isFinite(level)
+		or level < 1
+		or type(context) ~= "table"
+		or DeathPenalty.CAUSES[context.cause] ~= true
+	then
+		return nil, "invalid_input"
 	end
-	return value
-end
-
--- Pénalité d'une mort au niveau `level`, avec `ecus` dans la bourse et `deathsRecent` morts dans les
--- 10 dernières minutes (morts précédentes, hors celle-ci). Renvoie toujours les trois champs.
-function DeathPenalty.compute(
-	level: number,
-	ecus: number,
-	deathsRecent: number,
-	config: Config?
-): Penalty
-	local cfg: Config = config or (DeathPenalty.DEFAULT_CONFIG :: any)
-	local safeLevel = math.max(1, nonNegative(level))
-	local result: Penalty = { ecusLost = 0, durabilityLossPct = 0, xpDebt = 0 }
-	if safeLevel <= cfg.freeUntilLevel then
-		return result
+	local none: Penalty =
+		{ xpFraction = 0, durabilityLoss = 0, canLoseLevel = false, dropChance = 0 }
+	if level < cfg.protectedBelowLevel then
+		return none, nil
 	end
-
-	local factor = if safeLevel <= cfg.reducedUntilLevel then cfg.reducedFactor else 1
-	local recent = math.min(math.floor(nonNegative(deathsRecent)), cfg.repeatMaxDeaths)
-	local scale = factor * (1 + cfg.repeatStep * recent)
-
-	-- La part d'écus ne dépasse jamais le plafond en pourcentage, même avec beaucoup de morts.
-	local share = math.min(cfg.ecusPct * scale, cfg.ecusPctCap)
-	result.ecusLost = math.min(math.floor(math.floor(nonNegative(ecus)) * share), cfg.ecusCeiling)
-
-	result.durabilityLossPct = math.min(cfg.durabilityLossPct * scale, cfg.durabilityLossPctCap)
-	result.xpDebt = math.min(math.floor(safeLevel * cfg.xpDebtPerLevel * scale), cfg.xpDebtCap)
-	return result
-end
-
--- Tombe créée à la mort si des écus ont été perdus. Renvoie nil s'il n'y a rien à récupérer ou si
--- la position est invalide. La position est recopiée pour ne pas partager la table de l'appelant.
-function DeathPenalty.graveReward(
-	ecusLost: number,
-	position: Position,
-	now: number,
-	graveSeconds: number?
-): Grave?
-	local lost = nonNegative(ecusLost)
-	if lost <= 0 or not isFinite(now) or type(position) ~= "table" then
-		return nil
+	if context.cause ~= "player" then
+		return {
+			xpFraction = cfg.xpFraction,
+			durabilityLoss = cfg.durabilityLoss,
+			canLoseLevel = level >= cfg.levelLossFromLevel,
+			dropChance = 0,
+		},
+			nil
 	end
-	if not (isFinite(position.x) and isFinite(position.y) and isFinite(position.z)) then
-		return nil
+	local killer = context.killerLevel
+	if killer ~= nil and isFinite(killer) and killer - level > cfg.maxKillerLevelGap then
+		return none, nil
 	end
-	local duration = if graveSeconds ~= nil and nonNegative(graveSeconds) > 0
-		then graveSeconds
-		else DeathPenalty.DEFAULT_CONFIG.graveSeconds
+	local chance = cfg.dropChance
+	local previous = context.previousKills
+	if previous ~= nil and isFinite(previous) and previous >= cfg.repeatKillLimit then
+		chance = 0
+	end
 	return {
-		ecus = math.floor(lost),
-		expiresAt = now + duration,
-		position = { x = position.x, y = position.y, z = position.z },
-	}
+		xpFraction = 0,
+		durabilityLoss = cfg.durabilityLoss,
+		canLoseLevel = false,
+		dropChance = chance,
+	},
+		nil
 end
 
--- Récupère les écus d'une tombe. Renvoie (écus, nil) en cas de succès, sinon (0, raison) avec
--- raison "no_grave", "invalid_input", "not_owner" ou "expired". L'appelant supprime la tombe après
--- un succès : elle ne peut pas être réclamée deux fois.
-function DeathPenalty.claimGrave(
-	grave: Grave?,
-	now: number,
-	claimerUserId: number,
-	ownerUserId: number
-): (number, string?)
-	if grave == nil then
-		return 0, "no_grave"
+-- Une chose équipée ou portée. Un objet unique ou une pile comptent chacun pour un.
+export type Carried = {
+	kind: string,
+	id: string,
+	count: number,
+	equipped: boolean?,
+	-- Protections (PD [R78]) : objet d'histoire, payé en Robux, livre de classe actif.
+	storyItem: boolean?,
+	paid: boolean?,
+	activeBook: boolean?,
+}
+
+function DeathPenalty.isProtected(entry: Carried): boolean
+	return entry.storyItem == true or entry.paid == true or entry.activeBook == true
+end
+
+-- Tire ce qui tombe quand un joueur vous tue : un tirage par entrée non protégée, dans l'ordre reçu.
+function DeathPenalty.rollDrops(
+	carried: { Carried },
+	chance: number,
+	rng: () -> number
+): { Carried }
+	local dropped: { Carried } = {}
+	if not isFinite(chance) or chance <= 0 then
+		return dropped
 	end
-	if not isFinite(now) or not isFinite(claimerUserId) or not isFinite(ownerUserId) then
-		return 0, "invalid_input"
+	for _, entry in carried do
+		if not DeathPenalty.isProtected(entry) and rng() < chance then
+			table.insert(dropped, entry)
+		end
 	end
-	if claimerUserId ~= ownerUserId then
-		return 0, "not_owner"
-	end
-	-- À l'instant exact d'expiration, la tombe n'est plus réclamable.
-	if now >= grave.expiresAt then
-		return 0, "expired"
-	end
-	return grave.ecus, nil
+	return dropped
 end
 
 return DeathPenalty

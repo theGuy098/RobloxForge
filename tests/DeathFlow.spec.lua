@@ -1,325 +1,220 @@
 --!nocheck
+-- Mort sur le profil (PD §14.1). Remplace les tests de l'ancienne règle (« jamais de niveau ni d'objet »).
 local Loader = (require :: any)(
 	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
 )
 local DeathFlow = Loader.load("logic", "DeathFlow")
+local Progression = Loader.load("logic", "Progression")
+local Durability = Loader.load("logic", "Durability")
+local DataSchema = Loader.load("logic", "DataSchema")
+local PlayerDefaults = Loader.load("data", "PlayerDefaults")
+local ProgressionData = Loader.load("data", "ProgressionData")
 
-local NOW = 1000
-local NAN = 0 / 0
-local INF = math.huge
+local schema = DataSchema.new(PlayerDefaults)
+local curve = Progression.new(ProgressionData.xp)
+local RULES = { xpRequired = curve.xpRequired, stats = PlayerDefaults }
 
-local function item(uid: string, maxDur: number, current: number): any
-	return { uid = uid, maxDurability = maxDur, current = current }
+local function seeded(seed)
+	local state = seed
+	return function()
+		state = (state * 48271) % 2147483647
+		return state / 2147483647
+	end
+end
+
+local function item(level, extra)
+	local it =
+		{ defId = "epee", itemLevel = level or 10, rarity = "commun", power = 20, damaged = false }
+	for key, value in extra or {} do
+		it[key] = value
+	end
+	return it
+end
+
+-- Profil valide au niveau demandé, tous les points dans la Force jusqu'au plafond.
+local function profile(level, xp)
+	local data = schema.default(1000)
+	data.level = level
+	data.xp = xp or 0
+	local start = PlayerDefaults.startingStatPoints
+	local expected = PlayerDefaults.pointsPerLevel * level + start * #PlayerDefaults.statNames
+	local cap = math.floor(expected * PlayerDefaults.maxStatShare)
+	local force = math.min(cap, expected - start * (#PlayerDefaults.statNames - 1))
+	data.stats[PlayerDefaults.statNames[1]] = force
+	data.unspentPoints = expected - force - start * (#PlayerDefaults.statNames - 1)
+	data.items = { arme = item(10), sac = item(10, { durability = 5 }) }
+	data.equippedWeaponId = "arme"
+	data.materials = { fer_brut = 30 }
+	return data
+end
+
+local function count(map)
+	local n = 0
+	for _ in map do
+		n += 1
+	end
+	return n
 end
 
 return function()
 	describe("DeathFlow", function()
-		describe("morts récentes", function()
-			it("compte les morts dans la fenêtre de 10 minutes", function()
-				local history = { NOW - 10, NOW - 599, NOW - 600, NOW + 1 }
-				-- NOW - 600 est hors fenêtre (exactement 10 minutes), NOW + 1 est dans le futur.
-				expect(DeathFlow.recentDeaths(history, NOW)).to.equal(2)
-			end)
-
-			it("ignore les horodatages invalides", function()
-				expect(DeathFlow.recentDeaths({ NAN, INF, NOW - 1 }, NOW)).to.equal(1)
-			end)
-
-			it("renvoie 0 sans horloge valide ou sans historique", function()
-				expect(DeathFlow.recentDeaths({ NOW - 1 }, NAN)).to.equal(0)
-				expect(DeathFlow.recentDeaths(nil :: any, NOW)).to.equal(0)
-			end)
+		it("monstre : un tiers de niveau, 10 d'usure, aucun objet perdu", function()
+			local needed = curve.xpRequired(20)
+			local data = profile(20, needed - 1)
+			local report = DeathFlow.apply(data, { cause = "monster" }, RULES)
+			expect(report.xpLost).to.equal(math.floor(needed * 0.33 + 0.5))
+			expect(data.xp).to.equal(needed - 1 - report.xpLost)
+			expect(data.level).to.equal(20)
+			expect(count(data.items)).to.equal(2)
+			expect(data.materials.fer_brut).to.equal(30)
+			expect(data.items.arme.durability).to.equal(90)
+			expect(data.items.sac.durability).to.equal(0)
+			expect(report.brokenItems).to.equal(1)
+			expect(Durability.itemEfficiency(data.items.sac)).to.equal(0.3)
+			expect(schema.validate(data)).to.equal(true)
 		end)
 
-		describe("historique des morts", function()
-			it("ajoute la mort et retire celles sorties de la fenêtre", function()
-				local result = DeathFlow.recordDeath({ 300, 900 }, NOW)
-				expect(#result).to.equal(2)
-				expect(result[1]).to.equal(900)
-				expect(result[2]).to.equal(NOW)
-			end)
+		it("sous le niveau 100, la barre s'arrête à zéro", function()
+			local data = profile(99, 5)
+			local report = DeathFlow.apply(data, { cause = "environment" }, RULES)
+			expect(data.level).to.equal(99)
+			expect(data.xp).to.equal(0)
+			expect(report.xpLost).to.equal(5)
+			expect(report.levelsLost).to.equal(0)
+		end)
 
-			it("borne l'historique à MAX_HISTORY en gardant les plus récentes", function()
-				local history = {}
-				for i = 1, 30 do
-					table.insert(history, NOW - i)
+		it("au niveau 100, on perd un niveau, trois points, et le profil reste valide", function()
+			local data = profile(100, 0)
+			local before = data.unspentPoints
+			local force = data.stats[PlayerDefaults.statNames[1]]
+			local report = DeathFlow.apply(data, { cause = "monster" }, RULES)
+			expect(report.levelsLost).to.equal(1)
+			expect(data.level).to.equal(99)
+			expect(data.xp).to.equal(
+				curve.xpRequired(99) - math.floor(curve.xpRequired(100) * 0.33 + 0.5)
+			)
+			local total = data.unspentPoints
+			for _, value in data.stats do
+				total += value
+			end
+			expect(total).to.equal(3 * 99 + 10 * #PlayerDefaults.statNames)
+			expect(before + force > data.unspentPoints + data.stats[PlayerDefaults.statNames[1]]).to.equal(
+				true
+			)
+			local ok, reason = schema.validate(data)
+			expect(reason).to.equal(nil)
+			expect(ok).to.equal(true)
+		end)
+
+		it("retire de l'équipement ce que le nouveau niveau ne permet plus", function()
+			local data = profile(100, 0)
+			data.items.arme.itemLevel = 120
+			local report = DeathFlow.apply(data, { cause = "monster" }, RULES)
+			expect(report.unequipped).to.equal(1)
+			expect(data.equippedWeaponId).to.equal(nil)
+			expect(data.items.arme ~= nil).to.equal(true)
+		end)
+
+		it("avant le niveau 5, mourir ne coûte rien", function()
+			local data = profile(4, 30)
+			local report = DeathFlow.apply(data, { cause = "monster" }, RULES)
+			expect(report.xpLost).to.equal(0)
+			expect(data.xp).to.equal(30)
+			expect(data.items.arme.durability).to.equal(nil)
+		end)
+
+		it("joueur : objets et piles tombent, l'histoire et le livre actif restent", function()
+			local data = profile(50, 100)
+			data.items.sac.storyItem = true
+			data.books = { b1 = { classId = PlayerDefaults.classIds[1], state = "free" } }
+			local report = DeathFlow.apply(data, {
+				cause = "player",
+				killerLevel = 50,
+				rng = function()
+					return 0
+				end,
+			}, RULES)
+			expect(data.xp).to.equal(100)
+			expect(#report.dropped).to.equal(3)
+			expect(data.items.arme).to.equal(nil)
+			expect(data.items.sac ~= nil).to.equal(true)
+			expect(data.equippedWeaponId).to.equal(nil)
+			expect(data.materials.fer_brut).to.equal(nil)
+			expect(data.books.b1).to.equal(nil)
+			expect(data.items.sac.durability).to.equal(0)
+			expect(schema.validate(data)).to.equal(true)
+		end)
+
+		it("refuse sans rien écrire une entrée invalide", function()
+			local data = profile(50, 100)
+			for _, context in { { cause = "?" }, { cause = "player" } } do
+				expect(DeathFlow.apply(data, context, RULES)).to.equal(nil)
+			end
+			expect(DeathFlow.apply(nil, { cause = "monster" }, RULES)).to.equal(nil)
+			expect(data.xp).to.equal(100)
+			expect(data.items.arme.durability).to.equal(nil)
+		end)
+
+		it("ne pénalise pas deux fois en moins de 5 secondes", function()
+			expect(DeathFlow.canPenalize(nil, 100)).to.equal(true)
+			local ok, reason = DeathFlow.canPenalize(100, 104)
+			expect(ok).to.equal(false)
+			expect(reason).to.equal("cooldown")
+			expect(DeathFlow.canPenalize(100, 105)).to.equal(true)
+			expect(DeathFlow.canPenalize(100, 99)).to.equal(false)
+			expect(DeathFlow.canPenalize(nil, 0 / 0)).to.equal(false)
+		end)
+
+		it("revient au dernier endroit sûr, sinon au point de repli", function()
+			local data = profile(10)
+			local fallback = { x = 0, y = 5, z = 0 }
+			expect(DeathFlow.respawnPoint(data.lastSafe, fallback).y).to.equal(5)
+			expect(DeathFlow.setLastSafe(data, { x = 3, y = 4, z = 5 }, "val_daube")).to.equal(true)
+			expect(DeathFlow.respawnPoint(data.lastSafe, fallback).x).to.equal(3)
+			expect(DeathFlow.setLastSafe(data, { x = 0 / 0, y = 0, z = 0 })).to.equal(false)
+			expect(schema.validate(data)).to.equal(true)
+			expect(DeathFlow.respawnPoint(nil, nil)).to.equal(nil)
+		end)
+
+		it(
+			"simulation : 600 morts à graine fixe, profil toujours valide, rien de créé",
+			function()
+				local rng = seeded(20261223)
+				local data = profile(110, 0)
+				for i = 1, 40 do
+					data.items["x" .. i] = item(10)
 				end
-				local result = DeathFlow.recordDeath(history, NOW)
-				expect(#result).to.equal(DeathFlow.MAX_HISTORY)
-				expect(result[#result]).to.equal(NOW)
-			end)
-
-			it("ne modifie pas la table reçue", function()
-				local history = { 900 }
-				DeathFlow.recordDeath(history, NOW)
-				expect(#history).to.equal(1)
-				expect(history[1]).to.equal(900)
-			end)
-
-			it("sans horloge valide, conserve les entrées valides et n'ajoute rien", function()
-				local result = DeathFlow.recordDeath({ 900, NAN }, NAN)
-				expect(#result).to.equal(1)
-				expect(result[1]).to.equal(900)
-			end)
-		end)
-
-		describe("anti-boucle", function()
-			it("autorise une première pénalité", function()
-				local allowed, reason = DeathFlow.canPenalize(nil, NOW)
-				expect(allowed).to.equal(true)
-				expect(reason).to.equal(nil)
-			end)
-
-			it("refuse pendant le délai de 5 s", function()
-				local allowed, reason = DeathFlow.canPenalize(NOW - 2, NOW)
-				expect(allowed).to.equal(false)
-				expect(reason).to.equal("cooldown")
-			end)
-
-			it("autorise exactement 5 s après la dernière pénalité", function()
-				local allowed = DeathFlow.canPenalize(NOW - 5, NOW)
-				expect(allowed).to.equal(true)
-			end)
-
-			it("refuse une horloge qui a reculé", function()
-				local allowed, reason = DeathFlow.canPenalize(NOW + 1, NOW)
-				expect(allowed).to.equal(false)
-				expect(reason).to.equal("invalid_input")
-			end)
-		end)
-
-		describe("pénalité d'une mort", function()
-			it("ne prend rien dans la zone de départ (niveau 5 et moins)", function()
-				local penalty = DeathFlow.planPenalty(5, 10000, {}, NOW, nil)
-				expect(penalty.ecusLost).to.equal(0)
-				expect(penalty.durabilityLossPct).to.equal(0)
-				expect(penalty.xpDebt).to.equal(0)
-			end)
-
-			it("divise la pénalité par deux jusqu'au niveau 10", function()
-				local penalty = DeathFlow.planPenalty(8, 10000, {}, NOW, nil)
-				expect(penalty.ecusLost).to.equal(100)
-				expect(penalty.durabilityLossPct).to.equal(2.5)
-				expect(penalty.xpDebt).to.equal(80)
-			end)
-
-			it("applique la pénalité pleine au-delà du niveau 10", function()
-				local penalty = DeathFlow.planPenalty(20, 10000, {}, NOW, nil)
-				expect(penalty.ecusLost).to.equal(200)
-				expect(penalty.durabilityLossPct).to.equal(5)
-				expect(penalty.xpDebt).to.equal(400)
-			end)
-
-			it("alourdit la pénalité avec les morts récentes", function()
-				local history = { NOW - 10, NOW - 20, NOW - 30, NOW - 40 }
-				local penalty = DeathFlow.planPenalty(20, 10000, history, NOW, nil)
-				local alone = DeathFlow.planPenalty(20, 10000, {}, NOW, nil)
-				expect(penalty.ecusLost > alone.ecusLost).to.equal(true)
-				expect(penalty.ecusLost <= 280).to.equal(true)
-			end)
-
-			it("plafonne le nombre de morts comptées", function()
-				local few = {}
-				local many = {}
-				for i = 1, 4 do
-					table.insert(few, NOW - i)
+				local onGround = 0
+				local initial = count(data.items)
+				for turn = 1, 600 do
+					local cause = if rng() < 0.3 then "player" else "monster"
+					local report = DeathFlow.apply(
+						data,
+						{ cause = cause, killerLevel = data.level, rng = rng },
+						RULES
+					)
+					for _, drop in report.dropped do
+						if drop.kind == "item" then
+							onGround += 1
+						end
+					end
+					-- Il regagne parfois de l'expérience, avec les points qui vont avec.
+					if turn % 3 == 0 then
+						local result = curve.applyXp(
+							data.level,
+							data.xp,
+							math.floor(curve.xpRequired(data.level) * rng())
+						)
+						data.level, data.xp = result.level, result.xp
+						data.unspentPoints += result.levelsGained * PlayerDefaults.pointsPerLevel
+					end
+					expect(data.xp >= 0 and data.level >= 99).to.equal(true)
+					expect(count(data.items) + onGround).to.equal(initial)
+					local ok, reason = schema.validate(data)
+					expect(reason).to.equal(nil)
+					expect(ok).to.equal(true)
 				end
-				for i = 1, 50 do
-					table.insert(many, NOW - i)
-				end
-				local capped = DeathFlow.planPenalty(20, 10000, many, NOW, nil)
-				local four = DeathFlow.planPenalty(20, 10000, few, NOW, nil)
-				expect(capped.ecusLost).to.equal(four.ecusLost)
-				expect(capped.xpDebt).to.equal(four.xpDebt)
-				expect(capped.durabilityLossPct).to.equal(four.durabilityLossPct)
-			end)
-
-			it("ignore les morts hors fenêtre", function()
-				local old = DeathFlow.planPenalty(20, 10000, { NOW - 601 }, NOW, nil)
-				local none = DeathFlow.planPenalty(20, 10000, {}, NOW, nil)
-				expect(old.ecusLost).to.equal(none.ecusLost)
-				expect(old.xpDebt).to.equal(none.xpDebt)
-			end)
-
-			it("plafonne les écus perdus", function()
-				local penalty = DeathFlow.planPenalty(20, 1000000000, {}, NOW, nil)
-				expect(penalty.ecusLost).to.equal(2000)
-			end)
-
-			it("ne perd rien en écus avec une bourse vide, mais garde la durabilité", function()
-				local penalty = DeathFlow.planPenalty(20, 0, {}, NOW, nil)
-				expect(penalty.ecusLost).to.equal(0)
-				expect(penalty.durabilityLossPct).to.equal(5)
-			end)
-
-			it("refuse pendant le délai anti-boucle", function()
-				local penalty, reason = DeathFlow.planPenalty(20, 10000, {}, NOW, NOW - 1)
-				expect(penalty).to.equal(nil)
-				expect(reason).to.equal("cooldown")
-			end)
-
-			it("refuse les entrées invalides", function()
-				local _, reason1 = DeathFlow.planPenalty(NAN, 100, {}, NOW, nil)
-				local _, reason2 = DeathFlow.planPenalty(20, -1, {}, NOW, nil)
-				local _, reason3 = DeathFlow.planPenalty(20, 100, {}, INF, nil)
-				local _, reason4 = DeathFlow.planPenalty(-1, 100, {}, NOW, nil)
-				expect(reason1).to.equal("invalid_input")
-				expect(reason2).to.equal("invalid_input")
-				expect(reason3).to.equal("invalid_input")
-				expect(reason4).to.equal("invalid_input")
-			end)
-
-			it("ignore les horodatages non numériques ou infinis de l'historique", function()
-				local noisy = DeathFlow.planPenalty(20, 10000, { NAN, INF, -INF }, NOW, nil)
-				local none = DeathFlow.planPenalty(20, 10000, {}, NOW, nil)
-				expect(noisy.ecusLost).to.equal(none.ecusLost)
-			end)
-
-			it("est déterministe pour des entrées identiques", function()
-				local history = { NOW - 50, NOW - 90 }
-				local first = DeathFlow.planPenalty(14, 4321, history, NOW, nil)
-				local second = DeathFlow.planPenalty(14, 4321, history, NOW, nil)
-				expect(first.ecusLost).to.equal(second.ecusLost)
-				expect(first.xpDebt).to.equal(second.xpDebt)
-				expect(first.durabilityLossPct).to.equal(second.durabilityLossPct)
-			end)
-		end)
-
-		describe("durabilité des objets équipés", function()
-			it("renvoie une liste vide sans objet équipé", function()
-				expect(#DeathFlow.wearEquipment({}, 5)).to.equal(0)
-			end)
-
-			it("retire la part demandée de la durabilité maximum", function()
-				local changes = DeathFlow.wearEquipment({ item("a", 100, 80) }, 5)
-				expect(changes[1].current).to.equal(75)
-				expect(changes[1].lost).to.equal(5)
-			end)
-
-			it("ne descend jamais sous 0 et renvoie la perte réelle", function()
-				local changes = DeathFlow.wearEquipment({ item("a", 100, 3) }, 10)
-				expect(changes[1].current).to.equal(0)
-				expect(changes[1].lost).to.equal(3)
-			end)
-
-			it("ne supprime aucun objet, même à durabilité nulle", function()
-				local equipped = { item("a", 100, 0), item("b", 50, 20), item("c", 10, 1) }
-				local changes = DeathFlow.wearEquipment(equipped, 100)
-				expect(#changes).to.equal(3)
-				for _, change in changes do
-					expect(change.current).to.equal(0)
-				end
-			end)
-
-			it("borne le pourcentage à 0..100", function()
-				local none = DeathFlow.wearEquipment({ item("a", 100, 60) }, -20)
-				expect(none[1].lost).to.equal(0)
-				local all = DeathFlow.wearEquipment({ item("a", 100, 60) }, 500)
-				expect(all[1].current).to.equal(0)
-			end)
-
-			it("n'use qu'une fois un uid qui apparaît deux fois", function()
-				local changes =
-					DeathFlow.wearEquipment({ item("a", 100, 80), item("a", 100, 80) }, 5)
-				expect(#changes).to.equal(1)
-			end)
-
-			it("ignore les entrées invalides", function()
-				local changes = DeathFlow.wearEquipment({
-					item("", 100, 80),
-					item("b", 0, 0),
-					item("c", NAN, 10),
-					item("d", 100, NAN),
-					{ maxDurability = 100, current = 10 },
-				}, 5)
-				expect(#changes).to.equal(0)
-			end)
-
-			it("garde une durabilité entière parmi les objets sains", function()
-				local changes = DeathFlow.wearEquipment({ item("a", 100, 80), item("b", 40, 5) }, 5)
-				expect(#changes).to.equal(2)
-				expect(changes[2].current).to.equal(3)
-				expect(changes[2].lost).to.equal(2)
-			end)
-		end)
-
-		describe("dette d'XP", function()
-			it("rembourse la dette avant l'XP normale", function()
-				local debt, xp = DeathFlow.payXpDebt(100, 30)
-				expect(debt).to.equal(70)
-				expect(xp).to.equal(0)
-			end)
-
-			it("renvoie l'excédent en XP normale une fois la dette soldée", function()
-				local debt, xp = DeathFlow.payXpDebt(100, 250)
-				expect(debt).to.equal(0)
-				expect(xp).to.equal(150)
-			end)
-
-			it("sans dette, toute l'XP est versée", function()
-				local debt, xp = DeathFlow.payXpDebt(0, 40)
-				expect(debt).to.equal(0)
-				expect(xp).to.equal(40)
-			end)
-
-			it("traite un gain négatif ou invalide comme zéro", function()
-				local debt, xp = DeathFlow.payXpDebt(100, -5)
-				expect(debt).to.equal(100)
-				expect(xp).to.equal(0)
-				local _, invalid = DeathFlow.payXpDebt(0, NAN)
-				expect(invalid).to.equal(0)
-			end)
-
-			it("cumule la dette sans dépasser le plafond", function()
-				expect(DeathFlow.addXpDebt(0, 400, 2000)).to.equal(400)
-				expect(DeathFlow.addXpDebt(1900, 400, 2000)).to.equal(2000)
-			end)
-
-			it("ne réduit jamais une dette déjà au-dessus d'un plafond abaissé", function()
-				expect(DeathFlow.addXpDebt(2500, 10, 2000)).to.equal(2500)
-				expect(DeathFlow.addXpDebt(0, 100, -5)).to.equal(0)
-			end)
-		end)
-
-		describe("point de réapparition", function()
-			it("prend le dernier point sûr, en copie", function()
-				local safe = { x = 1, y = 2, z = 3 }
-				local point = DeathFlow.respawnPoint(safe, { x = 0, y = 0, z = 0 })
-				expect(point).to.be.ok()
-				expect(point.x).to.equal(1)
-				expect(point.z).to.equal(3)
-				expect(point == safe).to.equal(false)
-			end)
-
-			it("revient au point de repli sans dernier point sûr valide", function()
-				local point = DeathFlow.respawnPoint(nil, { x = 9, y = 8, z = 7 })
-				expect(point.x).to.equal(9)
-				local bad = DeathFlow.respawnPoint(
-					{ x = NAN, y = 0, z = 0 },
-					{ x = 4, y = 4, z = 4 }
-				)
-				expect(bad.y).to.equal(4)
-			end)
-
-			it("renvoie nil si aucun point n'est valide", function()
-				expect(DeathFlow.respawnPoint(nil, { x = INF, y = 0, z = 0 })).to.equal(nil)
-			end)
-		end)
-
-		describe("résumé", function()
-			it("compte les objets dont la durabilité a baissé, sans identifiant", function()
-				local penalty = { ecusLost = 200, durabilityLossPct = 5, xpDebt = 400 }
-				local changes = {
-					{ uid = "a", current = 0, lost = 3 },
-					{ uid = "b", current = 5, lost = 0 },
-				}
-				local summary = DeathFlow.summary(penalty, changes)
-				expect(summary.ecusLost).to.equal(200)
-				expect(summary.durabilityLossPct).to.equal(5)
-				expect(summary.xpDebt).to.equal(400)
-				expect(summary.damagedItems).to.equal(1)
-				expect(summary.uid).to.equal(nil)
-			end)
-		end)
+			end
+		)
 	end)
 end

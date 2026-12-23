@@ -1,165 +1,156 @@
 --!strict
--- Mort du personnage (serveur) : à chaque mort appliquée, la pénalité douce calculée par DeathFlow
--- (écus plafonnés, durabilité par objet, dette d'XP), une tombe pour les écus perdus, puis une réapparition
--- au dernier point sûr. Aucun objet n'est retiré et aucun niveau n'est perdu.
+-- Mort du personnage (serveur) : applique le prix décidé par logic/DeathFlow (PD §14.1) au profil, prévient
+-- le joueur et le fait réapparaître au dernier endroit sûr. Aucun objet ne tombe face à un monstre.
 --
--- Ce service ne lit ni n'écrit le profil lui-même : tout passe par `deps` (voir DeathService.start). Le
--- profil n'a pas encore de champ de durabilité par objet ni de dette d'XP (docs/profil_joueur.md), et
--- ajouter ces champs au schéma relève d'une autre tâche.
+-- `DeathService.start()` suffit : chaque dépendance a une valeur par défaut (profil de DataService,
+-- apparition de la carte). Les tests et les autres services peuvent les remplacer.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DeathFlow = require(Shared.logic.DeathFlow)
-local DeathPenalty = require(Shared.logic.DeathPenalty)
+local Progression = require(Shared.logic.Progression)
+local PlayerDefaults = require(Shared.data.PlayerDefaults)
+local ProgressionData = require(Shared.data.ProgressionData)
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 export type Position = DeathFlow.Position
-export type EquippedItem = DeathFlow.EquippedItem
-
--- Ce que le service lit du profil au moment de la mort.
-export type State = {
-	level: number,
-	ecus: number,
-	xpDebt: number,
-	equipped: { EquippedItem },
-	lastSafe: Position?,
-}
-
--- Ce que le service demande d'écrire. `ecusDelta` est négatif pour une perte et positif pour une tombe
--- récupérée. `xpDebt` est la nouvelle dette absolue ; nil signifie « inchangée ».
-export type Change = {
-	ecusDelta: number,
-	xpDebt: number?,
-	items: { DeathFlow.ItemChange },
-}
 
 export type Deps = {
-	-- Lit l'état utile du joueur ; nil si son profil n'est pas chargé.
-	read: (player: Player) -> State?,
-	-- Applique le changement ; renvoie false si la sauvegarde l'a refusé (rien n'est alors compté comme fait).
-	write: (player: Player, change: Change) -> boolean,
-	-- Place le personnage réapparu au point donné (appelé au CharacterAdded qui suit la mort).
-	respawn: (player: Player, position: Position) -> (),
-	-- Point de repli si le joueur n'a pas de dernier point sûr, et lieu de la tombe si la position de mort est inconnue.
-	spawnPoint: Position,
-	-- Horloge en secondes entières. Par défaut os.time ; injectable pour les tests.
+	-- Profil vivant du joueur (modifié sur place), nil s'il n'est pas chargé.
+	getData: ((player: Player) -> any)?,
+	-- Appelé après une mort appliquée, pour rafraîchir la fiche du joueur.
+	onChanged: ((player: Player) -> ())?,
+	-- Appelé quand un objet tombe (mort causée par un joueur).
+	onDropped: ((player: Player, drops: { any }, position: Position) -> ())?,
+	-- Place le personnage réapparu au point donné.
+	respawn: ((player: Player, position: Position) -> ())?,
+	-- Point de repli si le joueur ne s'est encore reposé nulle part.
+	spawnPoint: Position?,
+	-- Horloge en secondes. Par défaut os.clock.
 	now: (() -> number)?,
 }
 
 local DeathService = {}
 
-local deps: Deps? = nil
+local deps: Deps = {}
 local started = false
+local curve = Progression.new(ProgressionData.xp)
+local rng = Random.new()
 
 -- Toutes les tables sont indexées par userId et vidées à la sortie du joueur.
-local histories: { [number]: { number } } = {}
 local lastPenaltyAt: { [number]: number } = {}
 local pendingRespawn: { [number]: Position } = {}
-local graves: { [number]: DeathPenalty.Grave } = {}
+-- Agresseur annoncé par le combat entre joueurs (aucun service ne le fait encore).
+local killers: { [number]: { userId: number, level: number, at: number } } = {}
+-- Nombre de fois où chaque agresseur a tué chaque victime, le temps que la victime reste connectée.
+local killCounts: { [number]: { [number]: number } } = {}
 
-local function currentTime(injected: Deps): number
-	local now = injected.now
-	if now ~= nil then
-		return now()
-	end
-	return os.time()
+local KILLER_MEMORY_SECONDS = 10
+
+local function currentTime(): number
+	local now = deps.now
+	return if now then now() else os.clock()
 end
 
--- Position de la mort, lue sur le modèle du personnage. Nil si Roblox ne peut pas la donner.
-local function positionOf(character: Model): Position?
-	local ok, cframe = pcall(function()
-		return character:GetPivot()
-	end)
-	if not ok then
-		return nil
+-- À appeler par le combat entre joueurs quand `killer` blesse mortellement `victim`.
+function DeathService.reportPlayerKill(victim: Player, killerUserId: number, killerLevel: number)
+	killers[victim.UserId] = { userId = killerUserId, level = killerLevel, at = currentTime() }
+end
+
+-- Retient le dernier endroit sûr du joueur (auberge, camp, village).
+function DeathService.rest(player: Player, position: Vector3, place: string?): boolean
+	local getData = deps.getData
+	local data = getData and getData(player)
+	if data == nil then
+		return false
 	end
-	local origin = (cframe :: CFrame).Position
+	return DeathFlow.setLastSafe(data, { x = position.X, y = position.Y, z = position.Z }, place)
+end
+
+local function positionOf(character: Model): Position
+	local origin = character:GetPivot().Position
 	return { x = origin.X, y = origin.Y, z = origin.Z }
 end
 
 local function onDeath(player: Player, character: Model)
-	local injected = deps
-	if injected == nil then
+	local getData = deps.getData
+	local data = getData and getData(player)
+	if data == nil then
+		AuditLog.record("death_no_profile", { userId = player.UserId }, "warn")
 		return
 	end
 	local userId = player.UserId
-	local now = currentTime(injected)
-	local state = injected.read(player)
-	if state == nil then
-		AuditLog.record("death_no_profile", { userId = userId }, "warn")
-		return
-	end
-
-	local previous = histories[userId] or {}
-	local penalty, reason =
-		DeathFlow.planPenalty(state.level, state.ecus, previous, now, lastPenaltyAt[userId], nil)
-	if penalty == nil then
-		-- Double signal de mort (cooldown) ou profil aberrant : rien n'est appliqué, rien n'est compté.
+	local now = currentTime()
+	local allowed, reason = DeathFlow.canPenalize(lastPenaltyAt[userId], now)
+	if not allowed then
 		AuditLog.record("death_penalty_skipped", { userId = userId, reason = reason }, "info")
 		return
 	end
 
-	-- Les écus perdus ne dépassent jamais la bourse, même si la config change.
-	local ecusLost = math.min(penalty.ecusLost, math.floor(state.ecus))
-	local changes = DeathFlow.wearEquipment(state.equipped, penalty.durabilityLossPct)
-	local debt =
-		DeathFlow.addXpDebt(state.xpDebt, penalty.xpDebt, DeathPenalty.DEFAULT_CONFIG.xpDebtCap)
+	local reported = killers[userId]
+	killers[userId] = nil
+	local killer = if reported ~= nil and now - reported.at <= KILLER_MEMORY_SECONDS
+		then reported
+		else nil
+	local counts = killCounts[userId] or {}
+	killCounts[userId] = counts
 
-	local written = injected.write(player, {
-		ecusDelta = -ecusLost,
-		xpDebt = debt,
-		items = changes,
+	local where = positionOf(character)
+	local report, refusal = DeathFlow.apply(data, {
+		cause = if killer then "player" else "monster",
+		killerLevel = killer and killer.level,
+		previousKills = killer and counts[killer.userId],
+		rng = function()
+			return rng:NextNumber()
+		end,
+	}, {
+		xpRequired = curve.xpRequired,
+		stats = PlayerDefaults,
 	})
-	if not written then
-		-- Rien n'a été écrit : la mort n'est pas comptée, un nouvel essai reste possible.
-		AuditLog.record("death_write_failed", { userId = userId }, "warn")
+	if report == nil then
+		AuditLog.record("death_penalty_refused", { userId = userId, reason = refusal }, "warn")
 		return
 	end
-
-	local recentBefore = DeathFlow.recentDeaths(previous, now)
-	histories[userId] = DeathFlow.recordDeath(previous, now)
 	lastPenaltyAt[userId] = now
-
-	-- Tombe : seulement si des écus ont été perdus. Sans position de mort, elle est posée au point de repli.
-	local graveSeconds: number? = nil
-	if ecusLost > 0 then
-		local graveAt = positionOf(character) or injected.spawnPoint
-		local grave = DeathPenalty.graveReward(ecusLost, graveAt, now, nil)
-		if grave ~= nil then
-			graves[userId] = grave
-			graveSeconds = grave.expiresAt - now
-		end
+	if killer then
+		counts[killer.userId] = (counts[killer.userId] or 0) + 1
 	end
 
-	local point = DeathFlow.respawnPoint(state.lastSafe, injected.spawnPoint)
-	if point ~= nil then
-		pendingRespawn[userId] = point
+	local fallback = deps.spawnPoint or { x = 0, y = 10, z = 0 }
+	local spawnLocation = Workspace:FindFirstChildWhichIsA("SpawnLocation", true)
+	if deps.spawnPoint == nil and spawnLocation ~= nil then
+		local top = spawnLocation.Position
+		fallback = { x = top.X, y = top.Y + 4, z = top.Z }
 	end
+	pendingRespawn[userId] = DeathFlow.respawnPoint(data.lastSafe, fallback) :: Position
 
-	local summary = DeathFlow.summary({
-		ecusLost = ecusLost,
-		durabilityLossPct = penalty.durabilityLossPct,
-		xpDebt = penalty.xpDebt,
-	}, changes)
+	if deps.onDropped and #report.dropped > 0 then
+		deps.onDropped(player, report.dropped, where)
+	end
+	if deps.onChanged then
+		deps.onChanged(player)
+	end
 	RemoteService.push(player, "DeathState", {
-		ecusLost = summary.ecusLost,
-		durabilityLossPct = summary.durabilityLossPct,
-		xpDebt = summary.xpDebt,
-		damagedItems = summary.damagedItems,
-		graveSeconds = graveSeconds,
+		cause = report.cause,
+		xpLost = report.xpLost,
+		levelsLost = report.levelsLost,
+		durabilityLossPct = report.durabilityLossPct,
+		damagedItems = report.damagedItems,
+		brokenItems = report.brokenItems,
+		droppedItems = #report.dropped,
 	})
-
 	AuditLog.record("death_penalty", {
 		userId = userId,
-		level = state.level,
-		ecusLost = summary.ecusLost,
-		durabilityLossPct = summary.durabilityLossPct,
-		xpDebt = summary.xpDebt,
-		damagedItems = summary.damagedItems,
-		recentDeaths = recentBefore,
+		cause = report.cause,
+		level = report.level,
+		xpLost = report.xpLost,
+		levelsLost = report.levelsLost,
+		damagedItems = report.damagedItems,
+		droppedItems = #report.dropped,
 	})
 end
 
@@ -167,28 +158,30 @@ local function onCharacterAdded(player: Player, character: Model)
 	local userId = player.UserId
 	local point = pendingRespawn[userId]
 	pendingRespawn[userId] = nil
-	local injected = deps
-	if point ~= nil and injected ~= nil then
-		-- Enveloppé dans une fonction qui renvoie nil : pcall donne alors (ok, erreur) de façon typée.
-		local ok, err = pcall(function()
-			injected.respawn(player, point)
-			return nil
-		end)
-		if not ok then
-			AuditLog.record("respawn_error", { userId = userId, error = tostring(err) }, "warn")
-		end
-	end
 
-	-- Le Humanoid peut arriver après le personnage : on attend sans bloquer les autres joueurs.
 	local humanoid = character:WaitForChild("Humanoid", 10)
-	if humanoid ~= nil and humanoid:IsA("Humanoid") then
-		humanoid.Died:Connect(function()
-			local ok, err = pcall(function()
-				onDeath(player, character)
-				return nil
+	if humanoid == nil or not humanoid:IsA("Humanoid") then
+		return
+	end
+	humanoid.Died:Connect(function()
+		local ok, err = (pcall :: any)(onDeath, player, character)
+		if not ok then
+			AuditLog.record("death_error", { userId = userId, error = tostring(err) }, "warn")
+		end
+	end)
+	if point ~= nil then
+		-- Après la pose par Roblox au SpawnLocation.
+		task.defer(function()
+			local ok, err = (pcall :: any)(function()
+				local respawn = deps.respawn
+				if respawn then
+					respawn(player, point)
+				else
+					character:PivotTo(CFrame.new(point.x, point.y, point.z))
+				end
 			end)
 			if not ok then
-				AuditLog.record("death_error", { userId = userId, error = tostring(err) }, "warn")
+				AuditLog.record("respawn_error", { userId = userId, error = tostring(err) }, "warn")
 			end
 		end)
 	end
@@ -206,52 +199,37 @@ end
 
 local function forget(player: Player)
 	local userId = player.UserId
-	histories[userId] = nil
 	lastPenaltyAt[userId] = nil
 	pendingRespawn[userId] = nil
-	graves[userId] = nil
+	killers[userId] = nil
+	killCounts[userId] = nil
 end
 
--- Récupère les écus de la tombe du joueur, si elle existe encore. Renvoie (écus, nil) en cas de succès,
--- sinon (0, raison) avec la raison de DeathPenalty.claimGrave ou "not_started" / "write_failed".
-function DeathService.claimGrave(player: Player): (number, string?)
-	local injected = deps
-	if injected == nil then
-		return 0, "not_started"
+function DeathService.start(injected: Deps?)
+	if started then
+		return
 	end
-	local userId = player.UserId
-	local grave = graves[userId]
-	local ecus, reason = DeathPenalty.claimGrave(grave, currentTime(injected), userId, userId)
-	if reason ~= nil then
-		return 0, reason
-	end
-	-- Une tombe ne se récupère qu'une fois : elle est retirée avant l'écriture, et rendue si l'écriture échoue.
-	graves[userId] = nil
-	local written = injected.write(player, { ecusDelta = ecus, items = {} })
-	if not written then
-		graves[userId] = grave
-		return 0, "write_failed"
-	end
-	return ecus, nil
-end
-
-function DeathService.start(injected: Deps)
-	assert(not started, "DeathService already started")
-	assert(
-		type(injected.read) == "function"
-			and type(injected.write) == "function"
-			and type(injected.respawn) == "function",
-		"DeathService : read, write et respawn sont requis"
-	)
 	started = true
-	deps = injected
+	deps = if injected then table.clone(injected) else {}
+	if deps.getData == nil then
+		local DataService = require(script.Parent.Parent.persistence.DataService)
+		deps.getData = DataService.get
+		if deps.onChanged == nil then
+			local ProgressionService = require(script.Parent.ProgressionService)
+			deps.onChanged = function(player: Player)
+				local snapshot = ProgressionService.snapshotOf(player)
+				if snapshot then
+					RemoteService.push(player, "StateChanged", snapshot)
+				end
+			end
+		end
+	end
 
 	Players.PlayerAdded:Connect(watch)
 	Players.PlayerRemoving:Connect(forget)
 	for _, player in Players:GetPlayers() do
 		watch(player)
 	end
-
 	AuditLog.record("death_ready", { cooldown = DeathFlow.COOLDOWN_SECONDS })
 end
 

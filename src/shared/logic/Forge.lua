@@ -4,13 +4,10 @@
 -- Logique pure : les données, le générateur aléatoire (`rng() -> [0, 1)`) et la fabrique
 -- d'identifiants sont injectés.
 
-export type Item = {
-	defId: string,
-	itemLevel: number,
-	rarity: string,
-	power: number,
-	damaged: boolean,
-}
+local DataSchema = require("./DataSchema")
+
+-- La forme d'un objet unique est celle du profil (champs facultatifs compris).
+export type Item = DataSchema.Item
 
 export type Recipe = {
 	id: string,

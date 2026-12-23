@@ -9,6 +9,8 @@ type Pack = { fr: TextTable, en: TextTable }
 
 local packs: { [string]: Pack } = {
 	Commun = require("./textes/Commun"),
+	Atelier = require("./textes/Atelier"),
+	Monde = require("./textes/Monde"),
 }
 
 local fr: TextTable = {}
