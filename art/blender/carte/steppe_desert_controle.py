@@ -8,7 +8,7 @@ import struct
 import sys
 
 DOSSIER = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "export", "carte", "steppe_desert")
-PIECES = {"Trunk", "Foliage_A", "Foliage_B", "Accent", "Glow", "Wall", "Roof", "Wood", "Stone", "Trim", "Glass",
+PIECES = {"Trunk", "Foliage_A", "Foliage_B", "Foliage_C", "Accent", "Glow", "Wall", "Roof", "Wood", "Stone", "Trim", "Glass",
           "Rock", "RockB", "Sand", "Moss"}
 
 
@@ -39,7 +39,7 @@ def main():
     erreurs, total, vus = [], 0, set()
     pire_poids, pire_tri = (0, ""), (0, "")
     for m in man["modeles"]:
-        for cle, ct in (("fichier", "triangles"), ("lod_fichier", "triangles_lod1")):
+        for cle, ct in (("fichier", "triangles"), ("lod_fichier", "triangles_lod1"), ("lod2_fichier", "triangles_lod2")):
             if cle not in m:
                 continue
             nom = m[cle]

@@ -20,26 +20,26 @@
    "fichier": "vigile_bains_vapeur.glb",
    "lod_fichier": "vigile_bains_vapeur_LOD1.glb",
    "triangles": {
-    "total": 22912,
+    "total": 23080,
     "Stone": 7488,
     "Wood": 8184,
     "Glow": 200,
-    "Snow": 6490,
+    "Snow": 6658,
     "Accent": 516,
     "Glass": 34
    },
    "triangles_lod1": {
-    "total": 6867,
+    "total": 6919,
     "Accent": 78,
     "Glass": 27,
-    "Glow": 162,
-    "Snow": 1050,
-    "Stone": 2416,
-    "Wood": 3134
+    "Glow": 164,
+    "Snow": 1056,
+    "Stone": 2450,
+    "Wood": 3144
    },
    "taille": [
     42.0,
-    35.3,
+    33.2,
     30.7
    ],
    "emprise": {
@@ -48,14 +48,24 @@
      20.8
     ],
     "y": [
-     -17.7,
-     17.6
+     -16.7,
+     16.6
     ],
     "z": [
      -0.23,
      30.45
     ]
    },
+   "lod2_fichier": "vigile_bains_vapeur_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1264,
+    "Glow": 144,
+    "Wood": 624,
+    "Snow": 132,
+    "Stone": 336,
+    "Glass": 28
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      86,
@@ -661,6 +671,15 @@
      19.85
     ]
    },
+   "lod2_fichier": "vigile_galerie_angle_LOD2.glb",
+   "triangles_lod2": {
+    "total": 146,
+    "Glow": 12,
+    "Wood": 36,
+    "Trim": 48,
+    "Snow": 50
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Wood": [
      104,
@@ -877,7 +896,7 @@
    },
    "taille": [
     16.6,
-    12.8,
+    12.6,
     19.3
    ],
    "emprise": {
@@ -886,14 +905,23 @@
      8.3
     ],
     "y": [
-     -6.3,
-     6.5
+     -6.2,
+     6.3
     ],
     "z": [
      -0.1,
      19.18
     ]
    },
+   "lod2_fichier": "vigile_galerie_droite_LOD2.glb",
+   "triangles_lod2": {
+    "total": 142,
+    "Glow": 12,
+    "Trim": 24,
+    "Snow": 58,
+    "Wood": 48
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Wood": [
      104,
@@ -1073,7 +1101,7 @@
    },
    "taille": [
     15.2,
-    12.5,
+    12.4,
     19.2
    ],
    "emprise": {
@@ -1082,14 +1110,24 @@
      6.9
     ],
     "y": [
-     -6.2,
-     6.3
+     -6.1,
+     6.2
     ],
     "z": [
      -0.09,
      19.11
     ]
    },
+   "lod2_fichier": "vigile_galerie_escalier_LOD2.glb",
+   "triangles_lod2": {
+    "total": 144,
+    "Glow": 24,
+    "Trim": 24,
+    "Snow": 24,
+    "Wood": 48,
+    "Stone": 24
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Wood": [
      104,
@@ -1274,26 +1312,26 @@
    "fichier": "vigile_maison_1_foyer.glb",
    "lod_fichier": "vigile_maison_1_foyer_LOD1.glb",
    "triangles": {
-    "total": 21526,
+    "total": 21638,
     "Stone": 4830,
     "Wood": 5160,
     "Glow": 460,
-    "Snow": 6536,
+    "Snow": 6648,
     "Accent": 1156,
     "Trim": 3384
    },
    "triangles_lod1": {
-    "total": 6452,
+    "total": 6486,
     "Accent": 296,
     "Glow": 228,
-    "Snow": 970,
-    "Stone": 1200,
-    "Trim": 1282,
-    "Wood": 2476
+    "Snow": 974,
+    "Stone": 1214,
+    "Trim": 1288,
+    "Wood": 2486
    },
    "taille": [
     34.0,
-    30.3,
+    30.0,
     31.8
    ],
    "emprise": {
@@ -1303,13 +1341,24 @@
     ],
     "y": [
      -16.5,
-     13.8
+     13.5
     ],
     "z": [
      -0.23,
      31.58
     ]
    },
+   "lod2_fichier": "vigile_maison_1_foyer_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1188,
+    "Glow": 220,
+    "Trim": 36,
+    "Snow": 120,
+    "Stone": 384,
+    "Wood": 416,
+    "Accent": 12
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      86,
@@ -1843,32 +1892,32 @@
    "fichier": "vigile_maison_2_tisserande.glb",
    "lod_fichier": "vigile_maison_2_tisserande_LOD1.glb",
    "triangles": {
-    "total": 25264,
+    "total": 25420,
     "Stone": 5586,
     "Wood": 7088,
     "Glow": 496,
-    "Snow": 6894,
+    "Snow": 7050,
     "Accent": 1434,
     "Trim": 3766
    },
    "triangles_lod1": {
-    "total": 7570,
+    "total": 7620,
     "Accent": 274,
-    "Glow": 236,
-    "Snow": 1288,
-    "Stone": 1314,
-    "Trim": 1082,
-    "Wood": 3376
+    "Glow": 238,
+    "Snow": 1326,
+    "Stone": 1330,
+    "Trim": 1088,
+    "Wood": 3364
    },
    "taille": [
-    35.5,
+    33.7,
     30.9,
     47.6
    ],
    "emprise": {
     "x": [
-     -17.4,
-     18.0
+     -16.7,
+     17.0
     ],
     "y": [
      -15.5,
@@ -1879,6 +1928,16 @@
      47.41
     ]
    },
+   "lod2_fichier": "vigile_maison_2_tisserande_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1396,
+    "Glow": 250,
+    "Trim": 24,
+    "Snow": 114,
+    "Stone": 192,
+    "Wood": 816
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      104,
@@ -2664,26 +2723,26 @@
    "fichier": "vigile_maison_3_tourelle.glb",
    "lod_fichier": "vigile_maison_3_tourelle_LOD1.glb",
    "triangles": {
-    "total": 19578,
+    "total": 19690,
     "Stone": 6224,
     "Glow": 276,
     "Wood": 4426,
-    "Snow": 5396,
+    "Snow": 5508,
     "Accent": 696,
     "Trim": 2560
    },
    "triangles_lod1": {
-    "total": 5868,
+    "total": 5900,
     "Accent": 36,
     "Glow": 208,
-    "Snow": 830,
-    "Stone": 1432,
-    "Trim": 774,
-    "Wood": 2588
+    "Snow": 832,
+    "Stone": 1448,
+    "Trim": 778,
+    "Wood": 2598
    },
    "taille": [
     32.6,
-    28.0,
+    27.3,
     45.8
    ],
    "emprise": {
@@ -2693,13 +2752,23 @@
     ],
     "y": [
      -15.4,
-     12.6
+     12.0
     ],
     "z": [
      -0.23,
      45.56
     ]
    },
+   "lod2_fichier": "vigile_maison_3_tourelle_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1080,
+    "Glow": 244,
+    "Trim": 44,
+    "Snow": 122,
+    "Stone": 202,
+    "Wood": 468
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      72,
@@ -3383,26 +3452,26 @@
    "fichier": "vigile_maison_4_croupe.glb",
    "lod_fichier": "vigile_maison_4_croupe_LOD1.glb",
    "triangles": {
-    "total": 19246,
+    "total": 19414,
     "Stone": 5244,
     "Glow": 108,
     "Wood": 1540,
-    "Snow": 8254,
+    "Snow": 8422,
     "Accent": 444,
     "Trim": 3656
    },
    "triangles_lod1": {
-    "total": 5766,
+    "total": 5816,
     "Accent": 142,
     "Glow": 98,
-    "Snow": 1570,
-    "Stone": 1372,
-    "Trim": 1314,
-    "Wood": 1270
+    "Snow": 1578,
+    "Stone": 1402,
+    "Trim": 1320,
+    "Wood": 1276
    },
    "taille": [
     42.0,
-    25.4,
+    25.1,
     34.4
    ],
    "emprise": {
@@ -3411,14 +3480,24 @@
      20.8
     ],
     "y": [
-     -12.8,
-     12.6
+     -12.7,
+     12.5
     ],
     "z": [
      -0.24,
      34.13
     ]
    },
+   "lod2_fichier": "vigile_maison_4_croupe_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1066,
+    "Glow": 108,
+    "Trim": 48,
+    "Snow": 154,
+    "Stone": 696,
+    "Wood": 60
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      96,
@@ -3831,42 +3910,52 @@
    "fichier": "vigile_maison_5_en_l.glb",
    "lod_fichier": "vigile_maison_5_en_l_LOD1.glb",
    "triangles": {
-    "total": 25772,
+    "total": 25996,
     "Stone": 6276,
     "Glow": 336,
     "Wood": 4844,
-    "Snow": 8956,
+    "Snow": 9180,
     "Accent": 1092,
     "Trim": 4268
    },
    "triangles_lod1": {
-    "total": 7726,
-    "Accent": 124,
+    "total": 7792,
+    "Accent": 126,
     "Glow": 270,
-    "Snow": 1532,
-    "Stone": 1546,
-    "Trim": 1388,
-    "Wood": 2866
+    "Snow": 1540,
+    "Stone": 1582,
+    "Trim": 1394,
+    "Wood": 2880
    },
    "taille": [
-    39.5,
-    38.3,
+    39.0,
+    37.6,
     40.6
    ],
    "emprise": {
     "x": [
      -19.7,
-     19.8
+     19.3
     ],
     "y": [
      -23.1,
-     15.2
+     14.5
     ],
     "z": [
      -0.25,
      40.35
     ]
    },
+   "lod2_fichier": "vigile_maison_5_en_l_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1426,
+    "Glow": 278,
+    "Trim": 48,
+    "Snow": 212,
+    "Stone": 456,
+    "Wood": 432
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -4802,42 +4891,52 @@
    "fichier": "vigile_maison_6_caves.glb",
    "lod_fichier": "vigile_maison_6_caves_LOD1.glb",
    "triangles": {
-    "total": 15086,
+    "total": 15198,
     "Stone": 5688,
     "Wood": 2048,
     "Trim": 2156,
-    "Snow": 4786,
+    "Snow": 4898,
     "Glow": 144,
     "Accent": 264
    },
    "triangles_lod1": {
-    "total": 4520,
+    "total": 4554,
     "Accent": 36,
     "Glow": 108,
-    "Snow": 984,
-    "Stone": 1376,
-    "Trim": 842,
-    "Wood": 1174
+    "Snow": 988,
+    "Stone": 1390,
+    "Trim": 844,
+    "Wood": 1188
    },
    "taille": [
-    29.5,
-    28.4,
+    28.6,
+    28.2,
     41.9
    ],
    "emprise": {
     "x": [
      -14.9,
-     14.5
+     13.7
     ],
     "y": [
      -15.5,
-     12.8
+     12.7
     ],
     "z": [
      -0.24,
      41.62
     ]
    },
+   "lod2_fichier": "vigile_maison_6_caves_LOD2.glb",
+   "triangles_lod2": {
+    "total": 828,
+    "Glow": 112,
+    "Trim": 24,
+    "Snow": 128,
+    "Stone": 408,
+    "Wood": 156
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      66,
@@ -5354,26 +5453,26 @@
    "fichier": "vigile_maison_7_doyenne.glb",
    "lod_fichier": "vigile_maison_7_doyenne_LOD1.glb",
    "triangles": {
-    "total": 22844,
+    "total": 23012,
     "Stone": 4872,
     "Glow": 144,
     "Wood": 4564,
-    "Snow": 8516,
+    "Snow": 8684,
     "Accent": 732,
     "Trim": 4016
    },
    "triangles_lod1": {
-    "total": 6848,
+    "total": 6896,
     "Accent": 70,
     "Glow": 120,
-    "Snow": 1456,
-    "Stone": 1210,
-    "Trim": 1168,
-    "Wood": 2824
+    "Snow": 1462,
+    "Stone": 1236,
+    "Trim": 1172,
+    "Wood": 2836
    },
    "taille": [
     38.2,
-    30.1,
+    29.2,
     45.0
    ],
    "emprise": {
@@ -5383,13 +5482,23 @@
     ],
     "y": [
      -14.9,
-     15.2
+     14.3
     ],
     "z": [
      -0.25,
      44.8
     ]
    },
+   "lod2_fichier": "vigile_maison_7_doyenne_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1258,
+    "Glow": 144,
+    "Trim": 48,
+    "Snow": 178,
+    "Stone": 348,
+    "Wood": 540
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      92,
@@ -6068,26 +6177,26 @@
    "fichier": "vigile_maison_soins_lunne.glb",
    "lod_fichier": "vigile_maison_soins_lunne_LOD1.glb",
    "triangles": {
-    "total": 32544,
+    "total": 32768,
     "Stone": 8086,
     "Wood": 6944,
     "Glow": 448,
-    "Snow": 9634,
+    "Snow": 9858,
     "Accent": 2244,
     "Trim": 5188
    },
    "triangles_lod1": {
-    "total": 9758,
-    "Accent": 532,
+    "total": 9824,
+    "Accent": 534,
     "Glow": 226,
-    "Snow": 1810,
-    "Stone": 1900,
-    "Trim": 1866,
-    "Wood": 3424
+    "Snow": 1816,
+    "Stone": 1924,
+    "Trim": 1870,
+    "Wood": 3454
    },
    "taille": [
     48.0,
-    36.5,
+    36.0,
     34.1
    ],
    "emprise": {
@@ -6097,13 +6206,24 @@
     ],
     "y": [
      -19.5,
-     17.0
+     16.5
     ],
     "z": [
      -0.24,
      33.88
     ]
    },
+   "lod2_fichier": "vigile_maison_soins_lunne_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1802,
+    "Glow": 202,
+    "Trim": 60,
+    "Snow": 160,
+    "Stone": 684,
+    "Wood": 684,
+    "Accent": 12
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      86,
@@ -6779,42 +6899,52 @@
    "fichier": "vigile_poste_veilleurs.glb",
    "lod_fichier": "vigile_poste_veilleurs_LOD1.glb",
    "triangles": {
-    "total": 28910,
+    "total": 29078,
     "Stone": 5822,
     "Wood": 5288,
     "Glow": 592,
-    "Snow": 8194,
+    "Snow": 8362,
     "Accent": 1256,
     "Trim": 7758
    },
    "triangles_lod1": {
-    "total": 8670,
+    "total": 8718,
     "Accent": 400,
     "Glow": 348,
     "Snow": 1316,
-    "Stone": 1536,
-    "Trim": 2576,
+    "Stone": 1546,
+    "Trim": 2614,
     "Wood": 2494
    },
    "taille": [
-    51.3,
-    32.2,
+    51.2,
+    31.3,
     64.1
    ],
    "emprise": {
     "x": [
-     -24.6,
+     -24.5,
      26.7
     ],
     "y": [
      -17.8,
-     14.5
+     13.6
     ],
     "z": [
      -0.05,
      64.1
     ]
    },
+   "lod2_fichier": "vigile_poste_veilleurs_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1594,
+    "Glow": 336,
+    "Trim": 180,
+    "Snow": 274,
+    "Stone": 312,
+    "Wood": 492
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      96,
@@ -7571,42 +7701,53 @@
    "fichier": "montee_chapelle_col.glb",
    "lod_fichier": "montee_chapelle_col_LOD1.glb",
    "triangles": {
-    "total": 18128,
+    "total": 18296,
     "Stone": 5724,
     "Wood": 1092,
     "Accent": 376,
     "Trim": 3050,
-    "Snow": 6386,
+    "Snow": 6554,
     "Glow": 1500
    },
    "triangles_lod1": {
-    "total": 5430,
-    "Accent": 238,
-    "Glow": 952,
-    "Snow": 1132,
-    "Stone": 1432,
-    "Trim": 1182,
-    "Wood": 494
+    "total": 5486,
+    "Accent": 240,
+    "Glow": 962,
+    "Snow": 1144,
+    "Stone": 1446,
+    "Trim": 1194,
+    "Wood": 500
    },
    "taille": [
-    30.7,
-    39.8,
+    29.8,
+    39.6,
     49.0
    ],
    "emprise": {
     "x": [
-     -15.5,
-     15.2
+     -14.9,
+     14.9
     ],
     "y": [
-     -19.8,
-     20.0
+     -19.7,
+     19.9
     ],
     "z": [
      -0.04,
      49.0
     ]
    },
+   "lod2_fichier": "montee_chapelle_col_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1000,
+    "Glow": 248,
+    "Trim": 24,
+    "Snow": 104,
+    "Stone": 528,
+    "Accent": 12,
+    "Wood": 84
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      104,
@@ -8242,40 +8383,50 @@
    "fichier": "montee_chaussures_adultes.glb",
    "lod_fichier": "montee_chaussures_adultes_LOD1.glb",
    "triangles": {
-    "total": 5112,
+    "total": 5800,
     "Stone": 84,
-    "Wood": 1020,
-    "Trim": 1448,
-    "Snow": 2220,
-    "Accent": 340
+    "Wood": 1068,
+    "Trim": 1912,
+    "Snow": 2380,
+    "Accent": 356
    },
    "triangles_lod1": {
-    "total": 1528,
+    "total": 1736,
     "Accent": 144,
-    "Snow": 300,
+    "Snow": 352,
     "Stone": 34,
-    "Trim": 616,
-    "Wood": 434
+    "Trim": 774,
+    "Wood": 432
    },
    "taille": [
-    18.9,
-    4.2,
+    18.7,
+    4.1,
     2.2
    ],
    "emprise": {
     "x": [
-     -9.5,
-     9.5
+     -9.4,
+     9.4
     ],
     "y": [
      -1.4,
-     2.8
+     2.7
     ],
     "z": [
      0.0,
      2.17
     ]
    },
+   "lod2_fichier": "montee_chaussures_adultes_LOD2.glb",
+   "triangles_lod2": {
+    "total": 312,
+    "Snow": 18,
+    "Stone": 84,
+    "Wood": 130,
+    "Trim": 40,
+    "Accent": 40
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -8347,40 +8498,49 @@
    "fichier": "montee_chaussures_enfants.glb",
    "lod_fichier": "montee_chaussures_enfants_LOD1.glb",
    "triangles": {
-    "total": 4984,
+    "total": 5672,
     "Stone": 36,
-    "Wood": 1020,
-    "Trim": 1448,
-    "Snow": 2140,
-    "Accent": 340
+    "Wood": 1068,
+    "Trim": 1912,
+    "Snow": 2300,
+    "Accent": 356
    },
    "triangles_lod1": {
-    "total": 1489,
+    "total": 1698,
     "Accent": 144,
-    "Snow": 285,
+    "Snow": 336,
     "Stone": 14,
-    "Trim": 614,
+    "Trim": 772,
     "Wood": 432
    },
    "taille": [
-    8.7,
-    4.2,
+    8.6,
+    4.1,
     1.3
    ],
    "emprise": {
     "x": [
      -4.3,
-     4.4
+     4.3
     ],
     "y": [
      -1.4,
-     2.8
+     2.7
     ],
     "z": [
      0.0,
      1.32
     ]
    },
+   "lod2_fichier": "montee_chaussures_enfants_LOD2.glb",
+   "triangles_lod2": {
+    "total": 298,
+    "Snow": 22,
+    "Stone": 36,
+    "Wood": 128,
+    "Trim": 112
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -8452,40 +8612,50 @@
    "fichier": "montee_chaussures_jeunes.glb",
    "lod_fichier": "montee_chaussures_jeunes_LOD1.glb",
    "triangles": {
-    "total": 5056,
+    "total": 5744,
     "Stone": 60,
-    "Wood": 1020,
-    "Trim": 1448,
-    "Snow": 2188,
-    "Accent": 340
+    "Wood": 1068,
+    "Trim": 1912,
+    "Snow": 2348,
+    "Accent": 356
    },
    "triangles_lod1": {
-    "total": 1512,
+    "total": 1720,
     "Accent": 144,
-    "Snow": 292,
+    "Snow": 342,
     "Stone": 24,
-    "Trim": 618,
+    "Trim": 776,
     "Wood": 434
    },
    "taille": [
-    13.9,
-    4.2,
+    13.7,
+    4.1,
     1.8
    ],
    "emprise": {
     "x": [
-     -6.9,
-     7.0
+     -6.8,
+     6.9
     ],
     "y": [
      -1.4,
-     2.8
+     2.7
     ],
     "z": [
      0.0,
      1.81
     ]
    },
+   "lod2_fichier": "montee_chaussures_jeunes_LOD2.glb",
+   "triangles_lod2": {
+    "total": 300,
+    "Snow": 20,
+    "Stone": 60,
+    "Wood": 84,
+    "Trim": 94,
+    "Accent": 42
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -8591,6 +8761,13 @@
      7.82
     ]
    },
+   "lod2_fichier": "montee_escalier_palier_LOD2.glb",
+   "triangles_lod2": {
+    "total": 146,
+    "Glow": 12,
+    "Stone": 134
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -8699,20 +8876,20 @@
    "fichier": "montee_escalier_virage.glb",
    "lod_fichier": "montee_escalier_virage_LOD1.glb",
    "triangles": {
-    "total": 912,
+    "total": 972,
     "Stone": 276,
     "Snow": 308,
     "Wood": 48,
-    "Trim": 220,
+    "Trim": 280,
     "Accent": 48,
     "Glow": 12
    },
    "triangles_lod1": {
-    "total": 268,
+    "total": 290,
     "Glow": 4,
     "Snow": 80,
     "Stone": 90,
-    "Trim": 78,
+    "Trim": 100,
     "Wood": 16
    },
    "taille": [
@@ -8734,6 +8911,13 @@
      8.59
     ]
    },
+   "lod2_fichier": "montee_escalier_virage_LOD2.glb",
+   "triangles_lod2": {
+    "total": 148,
+    "Glow": 12,
+    "Stone": 136
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -8852,18 +9036,18 @@
    "fichier": "montee_escalier_volee.glb",
    "lod_fichier": "montee_escalier_volee_LOD1.glb",
    "triangles": {
-    "total": 3088,
+    "total": 3208,
     "Stone": 1000,
     "Snow": 1648,
     "Wood": 72,
-    "Trim": 272,
+    "Trim": 392,
     "Accent": 96
    },
    "triangles_lod1": {
-    "total": 920,
-    "Snow": 254,
-    "Stone": 498,
-    "Trim": 134,
+    "total": 958,
+    "Snow": 248,
+    "Stone": 486,
+    "Trim": 190,
     "Wood": 34
    },
    "taille": [
@@ -8885,6 +9069,12 @@
      13.99
     ]
    },
+   "lod2_fichier": "montee_escalier_volee_LOD2.glb",
+   "triangles_lod2": {
+    "total": 172,
+    "Stone": 172
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -9030,20 +9220,20 @@
    "fichier": "montee_mat_cloches_a.glb",
    "lod_fichier": "montee_mat_cloches_a_LOD1.glb",
    "triangles": {
-    "total": 2480,
+    "total": 3228,
     "Stone": 480,
     "Wood": 246,
-    "Trim": 722,
-    "Accent": 776,
+    "Trim": 1214,
+    "Accent": 1032,
     "Snow": 256
    },
    "triangles_lod1": {
-    "total": 740,
-    "Accent": 248,
-    "Snow": 32,
-    "Stone": 160,
-    "Trim": 218,
-    "Wood": 82
+    "total": 968,
+    "Wood": 196,
+    "Stone": 246,
+    "Snow": 64,
+    "Accent": 214,
+    "Trim": 248
    },
    "taille": [
     12.7,
@@ -9064,6 +9254,14 @@
      24.6
     ]
    },
+   "lod2_fichier": "montee_mat_cloches_a_LOD2.glb",
+   "triangles_lod2": {
+    "total": 174,
+    "Wood": 46,
+    "Stone": 114,
+    "Snow": 14
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -9198,20 +9396,20 @@
    "fichier": "montee_mat_cloches_b.glb",
    "lod_fichier": "montee_mat_cloches_b_LOD1.glb",
    "triangles": {
-    "total": 1744,
+    "total": 2124,
     "Stone": 480,
     "Wood": 166,
-    "Trim": 498,
-    "Accent": 424,
+    "Trim": 750,
+    "Accent": 552,
     "Snow": 176
    },
    "triangles_lod1": {
-    "total": 519,
-    "Accent": 132,
-    "Snow": 22,
-    "Stone": 164,
-    "Trim": 145,
-    "Wood": 56
+    "total": 632,
+    "Wood": 58,
+    "Accent": 124,
+    "Stone": 256,
+    "Snow": 26,
+    "Trim": 168
    },
    "taille": [
     12.6,
@@ -9232,6 +9430,14 @@
      18.6
     ]
    },
+   "lod2_fichier": "montee_mat_cloches_b_LOD2.glb",
+   "triangles_lod2": {
+    "total": 144,
+    "Wood": 34,
+    "Accent": 44,
+    "Stone": 66
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -9330,20 +9536,20 @@
    "fichier": "montee_mat_cloches_c.glb",
    "lod_fichier": "montee_mat_cloches_c_LOD1.glb",
    "triangles": {
-    "total": 1520,
+    "total": 1888,
     "Stone": 480,
     "Wood": 210,
-    "Trim": 366,
-    "Accent": 352,
+    "Trim": 606,
+    "Accent": 480,
     "Snow": 112
    },
    "triangles_lod1": {
-    "total": 451,
-    "Accent": 108,
-    "Snow": 18,
-    "Stone": 148,
-    "Trim": 113,
-    "Wood": 64
+    "total": 564,
+    "Wood": 114,
+    "Stone": 258,
+    "Trim": 76,
+    "Snow": 28,
+    "Accent": 88
    },
    "taille": [
     5.9,
@@ -9364,6 +9570,13 @@
      13.6
     ]
    },
+   "lod2_fichier": "montee_mat_cloches_c_LOD2.glb",
+   "triangles_lod2": {
+    "total": 140,
+    "Wood": 34,
+    "Stone": 106
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      112,
@@ -9462,26 +9675,26 @@
    "fichier": "montee_refuge_trois_feux.glb",
    "lod_fichier": "montee_refuge_trois_feux_LOD1.glb",
    "triangles": {
-    "total": 35684,
+    "total": 35924,
     "Stone": 8238,
     "Wood": 7148,
     "Glow": 956,
-    "Snow": 9714,
+    "Snow": 9954,
     "Accent": 2240,
     "Trim": 7388
    },
    "triangles_lod1": {
-    "total": 10698,
-    "Accent": 556,
-    "Glow": 502,
-    "Snow": 1556,
-    "Stone": 2386,
-    "Trim": 2378,
-    "Wood": 3320
+    "total": 10770,
+    "Accent": 558,
+    "Glow": 504,
+    "Snow": 1562,
+    "Stone": 2420,
+    "Trim": 2386,
+    "Wood": 3340
    },
    "taille": [
     58.0,
-    44.7,
+    43.8,
     36.8
    ],
    "emprise": {
@@ -9491,13 +9704,24 @@
     ],
     "y": [
      -25.4,
-     19.3
+     18.4
     ],
     "z": [
      -0.03,
      36.8
     ]
    },
+   "lod2_fichier": "montee_refuge_trois_feux_LOD2.glb",
+   "triangles_lod2": {
+    "total": 1974,
+    "Glow": 488,
+    "Trim": 60,
+    "Snow": 170,
+    "Stone": 600,
+    "Wood": 632,
+    "Accent": 24
+   },
+   "facade": "-Y",
    "couleurs_defaut": {
     "Stone": [
      84,

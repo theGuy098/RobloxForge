@@ -32,7 +32,8 @@ def mur(M, f, H, ep, garde=None, coeur="RockB", pierres=("Stone", "Stone", "Rock
     P = np.array([[f(L * i / ns, -0.12, z0 + (H - z0) * j / nz) for i in range(ns + 1)] for j in range(nz + 1)])
     masque = np.array([[not garde(L * (i + 0.5) / ns, z0 + (H - z0) * (j + 0.5) / nz) for i in range(ns)] for j in range(nz)])
     if not masque.all():
-        M.met(coeur, coque(P, ep - 0.24, masque))
+        m = coque(P, ep - 0.24, masque)
+        M.met(coeur, m.alleger(max(160, m.triangles() * 0.3)))
     for face in faces:
         z = z0
         d0 = 0 if face > 0 else -ep
@@ -50,12 +51,11 @@ def mur(M, f, H, ep, garde=None, coeur="RockB", pierres=("Stone", "Stone", "Rock
                 q = [(x + rng.uniform(-.06, .06), y + rng.uniform(-.06, .06)) for x, y in q]
                 cs, cz = (a + b) / 2, z + h / 2
                 fond = [f(x, d0 - 0.3 * face, y) for x, y in q]
-                bas = [f(x, d0 + max(0.0, e - bi * 0.6) * face, y) for x, y in q]
                 ht = [f(x + (bi if x < cs else -bi), d0 + e * face, y + (bi if y < cz else -bi)) for x, y in q]
-                F = [(8, 9, 10, 11)] + [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)] + [(i + 4, (i + 1) % 4 + 4, (i + 1) % 4 + 8, i + 8) for i in range(4)]
+                F = [(4, 5, 6, 7)] + [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)]
                 if face < 0:
                     F = [x[::-1] for x in F]
-                M.met(rng.choice(pierres), Maille([tuple(v) for v in fond + bas + ht], F))
+                M.met(rng.choice(pierres), Maille([tuple(v) for v in fond + ht], F))
             z += h
 
 

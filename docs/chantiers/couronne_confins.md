@@ -19,6 +19,15 @@ Sorties : `art/export/carte/couronne_confins/` (GLB, LOD1, `manifeste.json`), pl
 - Contrôle : 13 modèles, 16,2 Mo, 0 erreur (pièces, triangles, taille, poids, porte franchissable et PNJ, feux,
   bains, lits atteignables, par remplissage sur les collisions du manifeste).
 
+## Lot 2 : Montée des Pèlerins (livré, 11 modèles)
+`montee_refuge_trois_feux` (trois âtres, chalits, enclume dehors), `montee_chapelle_col`, escaliers `volee`/`palier`/`virage`
+(rampes de collision), chaussures `adultes`/`jeunes`/`enfants`, trois mâts à cloches.
+
+## Contrôle et trois distances (lots 1 et 2)
+- `_LOD1` environ 30 %, `_LOD2` environ 5 % (enveloppes fermées des plus gros volumes, lumières comprises).
+- `tools/blender/controle_studio.py -- couronne_confins` : 0 modèle en erreur (complet, LOD1, LOD2).
+- `couronne_confins_controle.py` : 24 modèles, 0 erreur (poids, budgets, marche).
+
 ## Format
 - Origine au centre de la base, façade vers -Y (repère Blender). Roblox : `(x, z, -y)`.
 - Pièces (6 au plus) : `Stone`, `Wood`, `Trim` (ardoise, fer), `Snow`, `Accent`, `Glow` (Neon), `Glass` (eau des bains).
@@ -37,5 +46,5 @@ en jeu. La marche est simulée à partir des boîtes du manifeste, pas avec la p
 visitables (seul le rez-de-chaussée des maisons meublées l'est).
 
 ## Reste
-Lot 2 Montée des Pèlerins, lot 3 fonderie et Escalier des Nuages, lot 4 Dernier-Feu, lot 5 Village arrêté et Enclume
-Fendue, lot 6 planches d'ensemble.
+En pause (priorité Brèchemoulin) : lot 3 fonderie de givre et Escalier des Nuages, lot 4 Dernier-Feu, lot 5 Village arrêté et
+Enclume Fendue, lot 6 planches d'ensemble.

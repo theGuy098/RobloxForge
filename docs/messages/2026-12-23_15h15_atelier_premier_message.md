@@ -22,7 +22,7 @@ Tout est derrière des drapeaux éteints, **sauf** la nouvelle palette et le men
 - `profil_objets.md` : profil version 11, mort, atelier, mémoire des objets, butin
 - `monde_vivant.md` : régions, dangers, grands chantiers, villes attaquées
 - `interfaces.md` : palette, menu en rond, gestes, émotes (avec la liste de ce qui est à regarder en jeu)
-- encore en cours, bientôt terminés : `histoire.md` et `crime_pvp.md`
+- `histoire.md` : prologue et chapitre 1 ; `crime_pvp.md` : règles du crime et du combat entre joueurs
 
 Pas commencé, donc à toi : guildes, contrats, boutiques louées, donjons, factions, amitié, quêtes rares.
 Pour tout vérifier d'un coup : `sh tools/verifier.sh`.

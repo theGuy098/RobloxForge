@@ -42,7 +42,7 @@ def lot_debout(only):
 
 
 LOTS = {"colosse": lot_colosse}
-for nom in ("lieux", "campagne"):
+for nom in ("lieux", "sylve", "campagne"):
     try:
         m = __import__(f"val_daube_nature_{nom}")
         LOTS.update(m.LOTS)
@@ -52,9 +52,9 @@ for nom in ("lieux", "campagne"):
 if __name__ == "__main__":
     S.SORTIE = opt("--sortie", S.SORTIE)
     only = set(opt("--only").split(",")) if "--only" in A else None
+    if "--lot" in A or "--vue" not in A:
+        for l in (opt("--lot").split(",") if "--lot" in A else LOTS):
+            {**LOTS, "debout": lot_debout}[l](only)
     if "--vue" in A:
         import val_daube_nature_vues as VUES
         VUES.faire(opt("--vue").split(","), opt("--dans"))
-    else:
-        for l in (opt("--lot").split(",") if "--lot" in A else LOTS):
-            {**LOTS, "debout": lot_debout}[l](only)

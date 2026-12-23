@@ -9,14 +9,14 @@ lots = json.load(open(R + "/docs/chantiers/suivi_3d.json")); lignes, refus = [],
 for l in lots:
     d = f"art/export/carte/{l['domaine']}"; chemin = f"{R}/{d}/controle_studio.json"
     c = json.load(open(chemin)) if os.path.exists(chemin) else {}
-    pre = tuple(l["prefixes"]); sauf = tuple(l.get("sauf", []))
-    noms = [f[:-4] for f in sorted(os.listdir(f"{R}/{d}")) if f.endswith(".glb") and f.startswith(pre) and not (sauf and f.startswith(sauf))]
+    pre = tuple(l.get("prefixes", [])); exacts = set(l.get("modeles", []))
+    noms = [f[:-4] for f in sorted(os.listdir(f"{R}/{d}")) if f.endswith(".glb") and (f[:-4].split("_LOD")[0] in exacts or (pre and f.startswith(pre)))]
     pleins = [n for n in noms if "_LOD" not in n]
     if l["statut"] == "PRÊT":
         refus += [f"{l['lot']} : {n} {c.get(n, {}).get('erreurs', 'jamais contrôlé')}" for n in noms if c.get(n, {"erreurs": ["x"]})["erreurs"]]
     tri = sum(c.get(n, {}).get("triangles", 0) for n in pleins)
     apercus = ", ".join(f"[{i + 1}](../../art/preview/carte/{a})" for i, a in enumerate(l.get("apercus", [])))
-    mods = ", ".join(f"`{p}*`" for p in l["prefixes"])
+    mods = ", ".join([f"`{p}*`" for p in l.get("prefixes", [])] + [f"`{m}`" for m in l.get("modeles", [])])
     lignes.append(f"| **{l['statut']}** | {l['lot']} | `{l['domaine']}/` : {mods} | {len(pleins)} | {tri // 1000} k | {apercus} | {l['date']} | {l.get('note', '')} |")
 open(R + "/docs/chantiers/SUIVI_3D.md", "w").write("""# Suivi des lots 3D (session Atelier)
 

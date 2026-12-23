@@ -259,8 +259,6 @@ def tablee(m):
             m.poutre("Wood", (x + s * .4, -16.4, 6), (x + s * 3.4, -16.4, 9.4), .6, .7)
     m.bloc("Wood", (0, -16.4, 9.9), (44, 1.2, 1.2), ch=.15)
     c = Casque(42, 21 + 24, 17.5, 1.5, 3.4, 2.6, 1.12, bas=0)
-    c2 = Casque(42, 22, 0, 0)
-    del c2
     with m.at(0, 4.5, 0):   # grand pan avant qui couvre la tablée, pan court à l'arrière
         zf, ye, yf = 31.0, -23.5, 0.5
 
@@ -356,7 +354,6 @@ def tablee_in(m):
     for i in range(7):
         m.poutre("Trim", (-19.5 + 2.2 * i, 5.8, 13.8), (-19.5 + 2.2 * i, 5.8, 17), .24)
     m.poutre("Trim", (-19.8, 5.8, 17), (-6, 5.8, 17), .36)
-    escalier(m, -4.6, 13.0 - 16, .85, 2.6, 15.6, 12.95, 0, garde=False) if False else None
     for s in (-1, 1):       # échelle de meunier
         m.poutre("Wood", (-4.9, 9 + s * .9, .85), (-6.2, 9 + s * .9, 16.6), .3, .5)
     for i in range(11):
@@ -468,8 +465,7 @@ def orgue_maison(m):
     m.lanterne(-2.4, -13.8, 11.6)
     m.point("lampe", -2.4, -13.8, 9)
     suspendre_enseigne(m, -13, -12.8, 12.6, motif="flamme")
-    etal = ((1.4, -15.6), (4.6, -16.2))
-    for x, y in etal:
+    for x, y in ((1.4, -15.6), (4.6, -16.2)):
         tonneau(m, x, y)
     ratelier(m, 11, -16, 0, 0, 5, 7)
     m.col((0, -3.5, 8), (36, 19, 16))
@@ -576,7 +572,7 @@ def forge(m):
         # contreforts d'orgues
         for y in (-FY, -9, 9, FY):
             for q in range(3):
-                m.orgue("Stone", s * (FX + 2.4 + q * 1.9), y + m.j(.8), 0, 27 - q * 8 + m.j(1.5), 2.6, 6, 3, .3)
+                m.orgue("Stone", s * (FX + 2.4 + q * 1.9), y + m.j(.8), 0, 27 - q * 8 + m.j(1.5), 2.6, 6, 2, .3)
     # le marteau de Kolven, au fronton
     m.cyl("Wood", (0, -FY - 3.2, 24), (0, -FY - 3.2, 46), 1.0, 10)
     m.bloc("Trim", (0, -FY - 3.4, 47), (15, 7.4, 8), ch=1.1)
@@ -1055,7 +1051,6 @@ def pont_basalte(m):
         P = [V((-10 + 2 * i, s * 5.4, z(-10 + 2 * i) + 3.3)) for i in range(11)]
         for a, b in zip(P, P[1:]):
             m.poutre("Trim", a, b + (b - a) * .03, .7, .6, ch=.08)
-        m.lanterne(-10, s * 5.4, 0, .01) if False else None
     for x in (-10, 10):
         m.tour("Trim", [(.6, 0), (.9, .6), (1.4, 1.4), (1.2, 1.5)], 8, (x, -5.4, z(x) + 3.4))
         m.flamme("Glow", (x, -5.4, z(x) + 4.4), 1.8, .8, 3)

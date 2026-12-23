@@ -1,9 +1,360 @@
 [
- {"statut":"À CORRIGER","lot":"Colosse tombé","domaine":"val_daube_nature","prefixes":["colosse_"],"apercus":["val_daube_nature_colosse.png","val_daube_nature_colosse_visage.png"],"date":"23/12","note":"Allure validée, mais 3 à 10 % de faces à l'envers : ne pas importer avant la correction"},
- {"statut":"PRÊT","lot":"Vigile-sur-Neige","domaine":"couronne_confins","prefixes":["vigile_"],"apercus":["couronne_confins_vigile.png"],"date":"23/12","note":"Versions très lointaines à venir"},
- {"statut":"À CORRIGER","lot":"Montée des Trois Cents Marches","domaine":"couronne_confins","prefixes":["montee_"],"apercus":["couronne_confins_montee.png"],"date":"23/12","note":"Chaussures, escalier tournant et un mât : faces à l'envers"},
- {"statut":"PRÊT","lot":"Muraille de Cendre","domaine":"braise_cruxmont","prefixes":["muraille_"],"apercus":["braise_cruxmont_porte_fermee.png"],"date":"23/12","note":"Modules de 160 studs, voir braise_cruxmont.md"},
- {"statut":"À CORRIGER","lot":"Porte de Braise","domaine":"braise_cruxmont","prefixes":["porte_braise_"],"apercus":["braise_cruxmont_porte_fermee.png","braise_cruxmont_porte_ouverte.png"],"date":"23/12","note":"0,5 % de faces à l'envers en haut des tenailles"},
- {"statut":"À CORRIGER","lot":"Arbre aux Rubans","domaine":"steppe_desert","prefixes":["arbre_aux_rubans"],"apercus":["steppe_desert_rubans.png","steppe_desert_rubans_loin.png"],"date":"23/12","note":"Rubans et tronc : faces à l'envers"},
- {"statut":"À CORRIGER","lot":"Végétation steppe et désert","domaine":"steppe_desert","prefixes":["palmier","acacia","dattier","epineux","herbes","tapis"],"apercus":["steppe_desert_lot1a.png","steppe_desert_lot1b.png"],"date":"23/12","note":"Dattiers et épineux : faces à l'envers"}
+ {
+  "statut": "PRÊT",
+  "lot": "Village du Val d'Aube",
+  "domaine": "val_daube_village",
+  "modeles": [
+   "maison_colombage",
+   "maison_colombage_interieur",
+   "maison_longere",
+   "maison_longere_interieur",
+   "maison_perron",
+   "maison_ronde",
+   "maison_tisserands"
+  ],
+  "apercus": [
+   "val_daube_village_planche.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Village du Val d'Aube",
+  "domaine": "val_daube_village",
+  "modeles": [
+   "auberge_lueur",
+   "auberge_lueur_etage",
+   "auberge_lueur_salle",
+   "banc_fete",
+   "cloche_felee",
+   "cloche_refondue",
+   "estrade_musiciens",
+   "etal_fruits_village",
+   "etal_jouets",
+   "etal_lanternes",
+   "etal_renverse",
+   "etal_soupe",
+   "forge_haldren",
+   "forge_haldren_atelier",
+   "forge_haldren_chambre",
+   "four_a_pain",
+   "guirlande_24",
+   "guirlande_40",
+   "halle_marche",
+   "lanterne_portee_allumee",
+   "lanterne_portee_eteinte",
+   "lanterne_posee_allumee",
+   "lanterne_posee_eteinte",
+   "maison_equerre",
+   "maison_grande_ferme",
+   "maison_pigeonnier",
+   "mat_lanternes",
+   "moulin_brechemoulin",
+   "moulin_brechemoulin_ailes",
+   "puits_village",
+   "table_fete",
+   "tour_cloche"
+  ],
+  "apercus": [
+   "val_daube_village_planche.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Colosse tombé et Tour de Haute-Garde",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "colosse_bas",
+   "colosse_haut",
+   "colosse_main_fermee",
+   "colosse_main_ouverte",
+   "colosse_tete"
+  ],
+  "apercus": [
+   "val_daube_nature_colosse.png",
+   "val_daube_nature_colosse_visage.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Colosse tombé et Tour de Haute-Garde",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "tour_haute_garde"
+  ],
+  "apercus": [
+   "val_daube_nature_colosse.png",
+   "val_daube_nature_colosse_visage.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Vigile-sur-Neige et Montée des Trois Cents Marches",
+  "domaine": "couronne_confins",
+  "modeles": [
+   "montee_chapelle_col",
+   "montee_chaussures_adultes",
+   "montee_chaussures_enfants",
+   "montee_chaussures_jeunes",
+   "montee_escalier_palier",
+   "montee_escalier_virage",
+   "montee_escalier_volee",
+   "montee_mat_cloches_a",
+   "montee_mat_cloches_b",
+   "montee_mat_cloches_c",
+   "montee_refuge_trois_feux",
+   "vigile_bains_vapeur",
+   "vigile_galerie_angle",
+   "vigile_galerie_droite",
+   "vigile_galerie_escalier",
+   "vigile_maison_1_foyer",
+   "vigile_maison_2_tisserande",
+   "vigile_maison_3_tourelle",
+   "vigile_maison_4_croupe",
+   "vigile_maison_5_en_l",
+   "vigile_maison_6_caves",
+   "vigile_maison_7_doyenne",
+   "vigile_maison_soins_lunne",
+   "vigile_poste_veilleurs"
+  ],
+  "apercus": [
+   "couronne_confins_vigile.png",
+   "couronne_confins_montee.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "brasillon_maison_canal",
+   "brasillon_maison_forgeron",
+   "brasillon_maison_forgeron_interieur",
+   "brasillon_maison_haute",
+   "brasillon_maison_jumelle",
+   "brasillon_maison_orgue",
+   "brasillon_maison_tablee",
+   "brasillon_maison_tablee_interieur",
+   "cruxmont_maison_chevalement",
+   "cruxmont_maison_encastree",
+   "muraille_cendre_a",
+   "muraille_cendre_b",
+   "muraille_cendre_c",
+   "pont_basalte",
+   "pont_grille",
+   "porte_braise_cadre",
+   "porte_braise_fermee",
+   "porte_braise_ouverte",
+   "porte_braise_vantail_droit",
+   "porte_braise_vantail_gauche",
+   "wagonnet_plein",
+   "wagonnet_renverse",
+   "wagonnet_vide"
+  ],
+  "apercus": [
+   "braise_cruxmont_villes.png",
+   "braise_cruxmont_porte_fermee.png",
+   "braise_cruxmont_porte_ouverte.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À REGARDER",
+  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "brasillon_bains",
+   "brasillon_bains_interieur",
+   "brasillon_forge_kolven",
+   "brasillon_forge_kolven_interieur",
+   "brasillon_halle_enclumes",
+   "canal_chute",
+   "canal_croix",
+   "canal_droit",
+   "canal_tete",
+   "canal_virage",
+   "cruxmont_ascenseur_cabine",
+   "cruxmont_ascenseur_contrepoids",
+   "cruxmont_ascenseur_tour",
+   "cruxmont_bouche_mine",
+   "cruxmont_fonderie_oda_interieur",
+   "cruxmont_maison_chevalement_interieur",
+   "cruxmont_maison_encastree_interieur",
+   "passerelle_droite",
+   "passerelle_escalier",
+   "passerelle_palier",
+   "passerelle_pont",
+   "rail_butoir",
+   "rail_courbe",
+   "rail_droit"
+  ],
+  "apercus": [
+   "braise_cruxmont_villes.png",
+   "braise_cruxmont_porte_fermee.png",
+   "braise_cruxmont_porte_ouverte.png"
+  ],
+  "date": "23/12",
+  "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "cruxmont_fonderie_oda",
+   "cruxmont_maison_double",
+   "cruxmont_maison_echelles",
+   "cruxmont_maison_encorbellement",
+   "cruxmont_maison_wagons"
+  ],
+  "apercus": [
+   "braise_cruxmont_villes.png",
+   "braise_cruxmont_porte_fermee.png",
+   "braise_cruxmont_porte_ouverte.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Mareval et Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "auberge_ancre",
+   "auberge_ancre_interieur",
+   "capitainerie",
+   "capitainerie_interieur",
+   "chaine_tour_cloche",
+   "chaine_tour_treuil",
+   "chaine_travee",
+   "chantier_naval_coque",
+   "chantier_naval_halle",
+   "mareval_entrepot",
+   "mareval_grande_grue",
+   "mareval_maison_1_redents",
+   "mareval_maison_2_ardoise",
+   "mareval_maison_3_accastilleur",
+   "mareval_maison_3_interieur",
+   "mareval_maison_4_poupe",
+   "mareval_maison_5_interieur",
+   "mareval_maison_5_tilda",
+   "mareval_maison_6_vigie",
+   "mareval_maison_7_passage",
+   "mareval_maison_8_flotte",
+   "semaphore_indicateur",
+   "semaphore_regulateur",
+   "semaphore_tour"
+  ],
+  "apercus": [
+   "cote_port_planche.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À REGARDER",
+  "lot": "Mareval et Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "anse_maison_3",
+   "anse_maison_4",
+   "quai_cale",
+   "quai_coin",
+   "quai_droit",
+   "quai_escalier"
+  ],
+  "apercus": [
+   "cote_port_planche.png"
+  ],
+  "date": "23/12",
+  "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Mareval et Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "anse_chapelle",
+   "anse_dune_a",
+   "anse_dune_b",
+   "anse_fumoir",
+   "anse_maison_1",
+   "anse_maison_2",
+   "anse_maison_5",
+   "anse_sechoir_filets",
+   "anse_sechoir_poisson"
+  ],
+  "apercus": [
+   "cote_port_planche.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Végétation, Arbre aux Rubans, Ceiba-Mère",
+  "domaine": "steppe_desert",
+  "modeles": [
+   "acacia_parasol_a",
+   "arbre_aux_rubans_couronne",
+   "arbre_aux_rubans_offrandes",
+   "epineux_a",
+   "herbes_steppe_a",
+   "herbes_steppe_b",
+   "tapis_oasis_b"
+  ],
+  "apercus": [
+   "steppe_desert_lot1a.png",
+   "steppe_desert_lot1b.png",
+   "steppe_desert_rubans.png",
+   "steppe_desert_ceiba.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Végétation, Arbre aux Rubans, Ceiba-Mère",
+  "domaine": "steppe_desert",
+  "modeles": [
+   "acacia_parasol_b",
+   "acacia_parasol_c",
+   "acacia_parasol_d",
+   "arbre_aux_rubans",
+   "arbre_aux_rubans_rubans",
+   "ceiba_mere",
+   "ceiba_mere_couronne",
+   "ceiba_mere_vie",
+   "dattier_fleurs_a",
+   "dattier_fleurs_b",
+   "epineux_b",
+   "epineux_c",
+   "herbes_steppe_c",
+   "palmier_bouquet",
+   "palmier_droit",
+   "palmier_jeune",
+   "palmier_mort",
+   "palmier_penche",
+   "tapis_oasis_a",
+   "tapis_oasis_c"
+  ],
+  "apercus": [
+   "steppe_desert_lot1a.png",
+   "steppe_desert_lot1b.png",
+   "steppe_desert_rubans.png",
+   "steppe_desert_ceiba.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ }
 ]

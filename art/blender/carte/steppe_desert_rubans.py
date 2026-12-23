@@ -120,7 +120,7 @@ def plaque(P, c, n, long_, larg, ep, lon, rng):
     """Plaque d'écorce : hexagone irrégulier allongé selon `long_`, soulevé de ep, à bords tombants."""
     u = (long_ - n * long_.dot(n)).normalized()
     v = n.cross(u)
-    contour = [(-0.5, 0), (-0.28, 0.5), (0.24, 0.46), (0.5, 0.02), (0.27, -0.5), (-0.25, -0.46)]
+    contour = [(-0.5, 0), (-0.25, -0.46), (0.27, -0.5), (0.5, 0.02), (0.24, 0.46), (-0.28, 0.5)]  # sens direct
     bas, haut = [], []
     for x, y in contour:
         q = c + u * x * lon * rng.uniform(0.8, 1.25) + v * y * larg * rng.uniform(0.75, 1.2)
@@ -129,12 +129,13 @@ def plaque(P, c, n, long_, larg, ep, lon, rng):
     for k in range(6):
         P.f(bas[k], bas[(k + 1) % 6], haut[(k + 1) % 6], haut[k])
     P.f(*haut)
+    P.f(*reversed(bas))
 
 
 def plateau(m, c, r, ep, nf, L):
     """Étage de feuillage : disque bosselé à bord déchiqueté, feuilles dessus, en bordure et dessous."""
     rng = m.rng
-    A, B, M = m.p("Foliage_A", (84, 92, 40), False), m.p("Foliage_B", (162, 138, 50), False), m.p("Moss", (214, 176, 70), False)
+    A, B, M = m.p("Foliage_A", (84, 92, 40), False), m.p("Foliage_B", (162, 138, 50), False), m.p("Foliage_C", (214, 176, 70), False)
     n = 16 if m.lod == 0 else 10
     sel = rng.uniform(0, 99)
     A.tour([(0.3, -ep * 0.35), (r * 0.62, -ep * 0.3), (r * 0.86, 0), (r * 0.56, ep * 0.45), (0.3, ep * 0.72)], n, c,
@@ -176,7 +177,7 @@ def arbre(m):
                 D.f(prec[q], prec[q + 1], an[q + 1], an[q], double=z <= H_PORTE + 1)
         prec = an
     if not bas:  # sol de la chambre
-        D.tour([(0.2, 0.35), (15.5, 0.25)], 24)
+        D.tour([(15.5, 0.25), (0.2, 0.35)], 24)
 
     # six grosses cordes de bois, cannelées
     seg = 34 if not bas else 14
@@ -207,7 +208,7 @@ def arbre(m):
                fn=lambda q, i, u: (1.12 if q % 3 == 0 else 0.93) * (1 + 0.08 * C.hn(sel, q, i)), torsion=1.6)
 
     # écorce en plaques qui suivent la torsion
-    np_ = 70 if not bas else 12
+    np_ = 56 if not bas else 12
     for j in range(NC):
         for i in range(np_):
             z = 1.5 + (i + rng.uniform(0, 0.6)) * 112 / np_
@@ -495,7 +496,7 @@ def offrandes(m):
 MODELES = [
     ("arbre_aux_rubans", arbre, "Repère majeur. Cordes tressées, passage au sud (porte), chambre creuse. Rock = branches et racines, "
      "Wood = plaques d'écorce, RockB = creux. Toujours chargé de loin, avec sa couronne (LOD1)."),
-    ("arbre_aux_rubans_couronne", couronne, "Couronne en étages, à poser sur l'origine de l'arbre. Moss = feuilles au soleil."),
+    ("arbre_aux_rubans_couronne", couronne, "Couronne en étages, à poser sur l'origine de l'arbre. Foliage_C = feuilles au soleil."),
     ("arbre_aux_rubans_rubans", noues, "Rubans noués, à poser sur l'origine de l'arbre, double face. Accent rouge neuf, Trim blanc neuf, "
      "RockB rouge délavé, Sand blanc jauni, Wood très vieux. Peuvent onduler au vent (vers +X)."),
     ("arbre_aux_rubans_offrandes", offrandes, "Cercle de pierres et offrandes, à poser sur l'origine de l'arbre."),
@@ -532,7 +533,7 @@ def main():
     if not C.flag("--no-export"):
         for nom, f, notes in MODELES:
             # les modèles partagent la même origine : aucun recalage
-            C.livrer(f, nom, ["steppe", "savane"], notes, geant=True, ancre_sol=False)
+            C.livrer(f, nom, ["steppe", "savane"], notes, geant=True, ancre_sol=False, loin=True)
     if not C.flag("--no-render"):
         apercus()
 
