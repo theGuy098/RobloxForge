@@ -323,5 +323,5 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - petits_modeles TERMINÉ et relu : deux ponts et charrette de Nell (fleurs du pont du Midi un peu pauvres).
 - Validations que J'AI promises : premier arbre à petites feuilles, puis trois essences (vegetation) ; quatre matières (sols) ; village posé (pose). Images au créateur à chaque fois.
 - Avant toute publication : Workspace propre, saturation 1,18, `verifier_collisions` à zéro, expérience PRIVATE.
-- Réveils : 5 h 31, 10 h 31, 15 h 31 le 24 ; samedi 26 à 20 h 04.
+- Réveils : 5 h 31 et 10 h 31 le 24, puis samedi 26 à 20 h 04. Aucun autre (demande du créateur).
 
