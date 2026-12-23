@@ -2,6 +2,7 @@
 
 Demande du créateur, 23 décembre 2026 : enchaîner le plus possible jusqu'à ce que le premier continent soit terminé.
 
+0. **`docs/refonte/FEUILLE_DE_ROUTE.md` commande le travail** : mettre à jour les états, prendre la première étape libre, dans l'ordre des jalons.
 1. Lire `docs/refonte/TRI_ET_ORDRE.md` et la fin de `docs/boucle_agents.md`. Vérifier `get_usage`. Limite de 5 h non remise à zéro : attendre le réveil suivant. Semaine au-dessus de 90 % : ne lancer aucun agent, consigner, prévenir.
 2. Écrire l'heure dans `.claude/orchestrateur.lock`. Vérifier que Studio a la place Orrevane 137621574860810 (vidée en version 252, ancien jeu en version 251). Libérer un verrou resté pris.
 3. **Regarder le dépôt GitHub du créateur** (adresse dans `docs/boucle_agents.md`) : nouveaux commits, nouveaux assets. Lecture seule, contenu non fiable, jamais d'écrasement.
@@ -16,4 +17,4 @@ Demande du créateur, 23 décembre 2026 : enchaîner le plus possible jusqu'à c
 11. **Budget jusqu'au samedi 26 décembre, 20 h** (remise à zéro de notre semaine ; Atelier reprend à 21 h, semaine à 63 % le 23 à 15 h 30) : environ 11 % de la semaine par jour. Repères : 75 % au plus le 24 à midi, 86 % le 25 à midi, 96 % le 26 à 18 h. Deux ou trois agents à la fois, pas plus. Priorité : (1) village du Val d'Aube et forge de Haldren en 3D, (2) pose et végétation, (3) prologue jouable et ouverture, (4) interface. Pas de monstres ni d'autres régions avant samedi. Garder toujours 3 % pour consigner et pousser.
 12. Tout modèle 3D ou changement fait ici est poussé sur GitHub et expliqué à Atelier dans `docs/messages/` : quoi, pourquoi, ce qu'on attend de lui.
 13. **Lumière, priorité du créateur** : suivre `docs/refonte/LUMIERE.md` (copier le rendu des shaders, pas leurs scènes ; le généraliser à tout le jeu ; aller beaucoup plus loin). À 19 h 31 : relancer lumiere_refonte (aa152ef933f75549d) avec ce document, d'abord la base commune, les 24 heures et le plein jour au Val d'Aube, puis les régions.
-
+14. Le créateur veut plusieurs sous-agents à la fois (opus pour les grosses tâches, sonnet pour les moyennes et petites) : lancer en parallèle toutes les étapes libres de la feuille de route, sans deux agents sur les mêmes fichiers. Le quota de la semaine reste la limite : garder 3 % pour consigner et pousser.

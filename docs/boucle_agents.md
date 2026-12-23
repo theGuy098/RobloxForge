@@ -279,4 +279,6 @@ https://github.com/theGuy098/RobloxForge.git, branche par défaut `phase-0/setup
 4. Place : lumière du Val d'Aube et Colosse enregistrés. Dossiers temporaires à retirer : ServerStorage._Test_pose, Workspace.Carte.Essai_pose.
 5. Code d'Atelier à brancher : docs/chantiers/interfaces.md, histoire.md, crime_pvp.md, profil_objets.md, monde_vivant.md. AVANT toute publication : déplacer histoire/Suite.lua et Drapeaux.lua côté serveur (ils dévoilent la fin).
 6. Atelier reprend le 26 décembre à 21 h (confirmé par le créateur). En 3D, je n'ai annoncé que la charrette de Nell et les deux ponts.
+- 19 h 40 : agents lancés : fusion acc67dc5050f5c4d3 (dans .claude/fusion2), lumiere_monde a18eaa184987f8b22 (LUMIERE.md), pose a189f8b5c9306fcd8 (Colosse corrigé, village, végétation, textures RF_ ; l'agent `envois` n'a jamais rien envoyé, abandonné). Place version 269 (Val d'Aube planté). Après la fusion : la ramener dans `studio` (voir point 2 de 15 h 55), brancher, pousser les deux branches.
+- 19 h 50 : FEUILLE_DE_ROUTE.md créée (8 jalons). Agents en cours, avec leurs journaux du même nom : fusion acc67dc5050f5c4d3 (1.1), lumiere_monde a18eaa184987f8b22 (1.7, saturation +15 %), pose a189f8b5c9306fcd8 (1.9, 2.2 à 2.4), et lancés à 19 h 50 : terrain_monde (1.5), donjons (2.16), equilibrage (1.6), petits_modeles (2.6). Quota : 5 h à 30 %, semaine à 70 %.
 
