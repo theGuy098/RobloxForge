@@ -169,3 +169,12 @@ Ce journal garde chaque question posée au créateur et sa réponse, dans l'ordr
 | 78 | Ce qui ne tombe jamais | **Livre de classe actif et objets d'histoire** ; tout le reste suit la règle des 20 % |
 | 79 | Tuer sans raison | **Prime, traque et prison** : gardes hostiles, prime sur la tête, prison de la cathédrale (travail ou évasion) où l'on voit des choses que personne ne devrait voir avant la fin (secret) |
 | 80 | Guerres de guildes | **Des lieux à tenir** : mines, ponts, forges anciennes donnent un revenu ou une ressource rare ; batailles à heure annoncée, une ou deux fois par semaine |
+
+## 18. Vivre ensemble
+
+| N° | Question | Réponse du créateur |
+|---|---|---|
+| 81 | Maître et apprenti | **Oui, un vrai lien maître-apprenti** : le maître transmet une technique, l'apprenti aide ; les deux gagnent expérience et titres |
+| 82 | Où habite le joueur ? | **Seulement les guildes** : on vit dans l'étage de sa guilde, à la Tour (pas de maison personnelle) |
+| 83 | Ce qu'on fait en guilde | Les quatre : **aménager un étage de la Tour**, **grands projets**, **coffre et atelier partagés**, **boss de guilde hebdomadaire** |
+| 84 | Gestes de tous les jours | **Cuisiner et manger ensemble** (repas partagé = bonus de groupe), **pêcher** (selon l'heure et la météo). Pas de musique ni de jeux de taverne |
