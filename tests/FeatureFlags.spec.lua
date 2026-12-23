@@ -41,6 +41,8 @@ local RISKY_FLAGS = {
 	"chantiers",
 	"cityAttacks",
 	"rifts",
+	"interfaceGestures",
+	"emotes",
 	"guide",
 }
 
@@ -86,6 +88,8 @@ local EXPECTED_FLAGS = {
 	"chantiers",
 	"cityAttacks",
 	"rifts",
+	"interfaceGestures",
+	"emotes",
 	"guide",
 }
 

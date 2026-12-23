@@ -9,14 +9,11 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
+local Theme = require(script.Parent.Theme)
 
 local Cinematic = {}
 
 local playing = false
-
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local INK = Color3.fromRGB(70, 48, 30)
-local LEATHER = Color3.fromRGB(110, 72, 44)
 
 local function disableControls(disabled: boolean)
 	pcall(function()
@@ -66,7 +63,7 @@ function Cinematic.play(onDone: (() -> ())?)
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	local black = Instance.new("Frame")
-	black.BackgroundColor3 = Color3.new(0, 0, 0)
+	black.BackgroundColor3 = Theme.night.shade
 	black.BorderSizePixel = 0
 	black.Size = UDim2.fromScale(1, 1)
 	black.ZIndex = 5
@@ -75,7 +72,7 @@ function Cinematic.play(onDone: (() -> ())?)
 	-- Bandes de cinéma.
 	for _, top in { true, false } do
 		local bar = Instance.new("Frame")
-		bar.BackgroundColor3 = Color3.new(0, 0, 0)
+		bar.BackgroundColor3 = Theme.night.shade
 		bar.BorderSizePixel = 0
 		bar.Size = UDim2.fromScale(1, 0.1)
 		bar.AnchorPoint = Vector2.new(0, if top then 0 else 1)
@@ -89,7 +86,7 @@ function Cinematic.play(onDone: (() -> ())?)
 	skipLabel.Text = Strings.get("intro_skip")
 	skipLabel.Font = Enum.Font.Gotham
 	skipLabel.TextSize = 14
-	skipLabel.TextColor3 = Color3.fromRGB(200, 200, 205)
+	skipLabel.TextColor3 = Theme.night.muted
 	skipLabel.AnchorPoint = Vector2.new(1, 1)
 	skipLabel.Position = UDim2.new(1, -16, 1, -10)
 	skipLabel.Size = UDim2.fromOffset(260, 20)
@@ -99,7 +96,7 @@ function Cinematic.play(onDone: (() -> ())?)
 
 	-- Boîte de dialogue : parchemin, onglet au nom du personnage.
 	local box = Instance.new("Frame")
-	box.BackgroundColor3 = PARCHMENT
+	box.BackgroundColor3 = Theme.colors.panel
 	box.BorderSizePixel = 0
 	box.AnchorPoint = Vector2.new(0.5, 1)
 	box.Position = UDim2.fromScale(0.5, 0.88)
@@ -111,15 +108,15 @@ function Cinematic.play(onDone: (() -> ())?)
 	boxCorner.CornerRadius = UDim.new(0, 10)
 	boxCorner.Parent = box
 	local boxStroke = Instance.new("UIStroke")
-	boxStroke.Color = LEATHER
+	boxStroke.Color = Theme.colors.accent
 	boxStroke.Thickness = 3
 	boxStroke.Parent = box
 	local tab = Instance.new("TextLabel")
-	tab.BackgroundColor3 = LEATHER
+	tab.BackgroundColor3 = Theme.colors.accent
 	tab.Text = Strings.get("intro_speaker")
 	tab.Font = Enum.Font.Fondamento
 	tab.TextSize = 15
-	tab.TextColor3 = PARCHMENT
+	tab.TextColor3 = Theme.colors.panel
 	tab.Position = UDim2.fromOffset(20, -14)
 	tab.Size = UDim2.fromOffset(120, 26)
 	tab.ZIndex = 5
@@ -131,7 +128,7 @@ function Cinematic.play(onDone: (() -> ())?)
 	line.BackgroundTransparency = 1
 	line.Font = Enum.Font.Fondamento
 	line.TextSize = 22
-	line.TextColor3 = INK
+	line.TextColor3 = Theme.colors.text
 	line.TextWrapped = true
 	line.Text = ""
 	line.Position = UDim2.fromOffset(18, 16)
@@ -146,7 +143,7 @@ function Cinematic.play(onDone: (() -> ())?)
 	title.Text = Strings.get("intro_title")
 	title.Font = Enum.Font.Fondamento
 	title.TextSize = 54
-	title.TextColor3 = Color3.fromRGB(245, 240, 225)
+	title.TextColor3 = Theme.night.text
 	title.TextTransparency = 1
 	title.AnchorPoint = Vector2.new(0.5, 0.5)
 	title.Position = UDim2.fromScale(0.5, 0.42)
@@ -158,7 +155,7 @@ function Cinematic.play(onDone: (() -> ())?)
 	subtitle.Text = Strings.get("intro_subtitle")
 	subtitle.Font = Enum.Font.Fondamento
 	subtitle.TextSize = 22
-	subtitle.TextColor3 = Color3.fromRGB(220, 214, 196)
+	subtitle.TextColor3 = Theme.night.muted
 	subtitle.TextTransparency = 1
 	subtitle.AnchorPoint = Vector2.new(0.5, 0.5)
 	subtitle.Position = UDim2.fromScale(0.5, 0.52)

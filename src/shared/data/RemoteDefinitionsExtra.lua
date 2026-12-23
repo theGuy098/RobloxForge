@@ -32,6 +32,7 @@ local builders: { Builder } = {
 	require("./remotes/Hazard") :: any,
 	require("./remotes/Chantier") :: any,
 	require("./remotes/Monde") :: any,
+	require("./remotes/Gestes") :: any,
 }
 
 return function(validators: any): { Definition }

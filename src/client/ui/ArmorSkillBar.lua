@@ -11,31 +11,35 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
+local CombatPulse = require(script.Parent.CombatPulse)
+local HudFade = require(script.Parent.HudFade)
 local Theme = require(script.Parent.Theme)
 
 local ArmorSkillBar = {}
 
 local SLOTS = { "casque", "plastron", "bottes" }
 local KEYS = { Enum.KeyCode.Z, Enum.KeyCode.X, Enum.KeyCode.Y }
-local TINTS: { [string]: Color3 } = {
-	tissu = Color3.fromRGB(150, 130, 255),
-	cuir = Color3.fromRGB(120, 210, 130),
-	plaque = Color3.fromRGB(255, 190, 90),
-}
+local TINTS = Theme.armorSkill
 
 function ArmorSkillBar.start()
 	local touch = UserInputService.TouchEnabled
-	local side = if touch then 52 else 56
+	local side = if touch then 46 else 56
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "ArmorSkillBar"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = -1
+	-- Même repère que la barre d'état : sinon elles se chevauchent sur un téléphone à encoche.
+	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local holder = Theme.frame(gui, Theme.colors.panel, UDim2.fromOffset(side * 3 + 16, side))
-	holder.BackgroundTransparency = 1
-	holder.AnchorPoint = Vector2.new(0, 1)
-	holder.Position = UDim2.new(0, 24, 1, -78)
+	-- Tactile : au-dessus des compétences de classe, car le pouce gauche occupe le coin. Visible en combat seulement.
+	local holder = HudFade.group(
+		gui,
+		"skills",
+		UDim2.fromOffset(side * 3 + 16, side),
+		if touch then UDim2.new(0.5, 0, 1, -168) else UDim2.new(0, 24, 1, -78),
+		if touch then Vector2.new(0.5, 1) else Vector2.new(0, 1)
+	)
 
 	local readyAt: { [string]: number } = {}
 	local cooldowns: { [string]: number } = {}
@@ -53,6 +57,7 @@ function ArmorSkillBar.start()
 			return
 		end
 		busy = true
+		CombatPulse.beat()
 		local sent, result = RemoteClient.invoke("UseArmorSkill", slot)
 		busy = false
 		if sent and type(result) == "table" and result.ok then
@@ -78,7 +83,7 @@ function ArmorSkillBar.start()
 		name.AutomaticSize = Enum.AutomaticSize.None
 		name.TextXAlignment = Enum.TextXAlignment.Center
 		name.TextYAlignment = Enum.TextYAlignment.Center
-		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
+		local shade = Theme.frame(button, Theme.night.shade, UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
 		shade.Position = UDim2.fromScale(0, 1)
 		shade.BackgroundTransparency = 0.35
@@ -119,12 +124,13 @@ function ArmorSkillBar.start()
 			entry.button.Visible = piece ~= nil
 			if piece then
 				anyWorn = true
-				entry.stroke.Color = TINTS[piece.material] or Color3.new(1, 1, 1)
+				entry.stroke.Color = TINTS[piece.material] or Theme.night.text
 				local label = entry.button:FindFirstChild("Name") :: TextLabel
 				label.Text = piece.skillName
 			end
 		end
 		holder.Visible = anyWorn
+		HudFade.setArmed("armor", anyWorn)
 	end
 
 	local lastRefresh = 0

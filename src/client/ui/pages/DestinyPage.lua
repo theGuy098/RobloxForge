@@ -41,12 +41,7 @@ local BONUS: { [string]: string } = {
 	xp = "expérience gagnée",
 	ecus = "écus gagnés",
 }
-local COLORS: { [string]: Color3 } = {
-	degats = Color3.fromRGB(196, 84, 56),
-	defense = Color3.fromRGB(70, 120, 176),
-	xp = Color3.fromRGB(96, 150, 84),
-	ecus = Color3.fromRGB(206, 166, 64),
-}
+local COLORS = Theme.destiny
 
 local selected = "chasse"
 local RADIUS = { 118, 205, 292 }

@@ -55,7 +55,7 @@ function ZoneTitle.start()
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	-- Petit intitulé sous la minimap.
-	local small = Theme.label(gui, "", if touch then 12 else 15, Color3.fromRGB(255, 240, 205))
+	local small = Theme.label(gui, "", if touch then 12 else 15, Theme.night.text)
 	small.Font = Theme.fonts.title
 	small.AnchorPoint = Vector2.new(1, 0)
 	small.Position = UDim2.new(1, -14, 0, if touch then 96 else 292)
@@ -71,14 +71,14 @@ function ZoneTitle.start()
 	banner.Position = UDim2.fromScale(0.5, 0.14)
 	banner.Size = UDim2.fromOffset(520, 90)
 	banner.Parent = gui
-	local title = Theme.label(banner, "", if touch then 30 else 40, Color3.fromRGB(255, 236, 190))
+	local title = Theme.label(banner, "", if touch then 30 else 40, Theme.night.text)
 	title.Font = Enum.Font.Fondamento
 	title.AutomaticSize = Enum.AutomaticSize.None
 	title.Size = UDim2.new(1, 0, 0, 52)
 	title.TextXAlignment = Enum.TextXAlignment.Center
 	title.TextStrokeTransparency = 0.1
 	title.TextTransparency = 1
-	local sub = Theme.label(banner, "", 16, Color3.fromRGB(236, 214, 170))
+	local sub = Theme.label(banner, "", 16, Theme.night.muted)
 	sub.Font = Theme.fonts.title
 	sub.AutomaticSize = Enum.AutomaticSize.None
 	sub.Size = UDim2.new(1, 0, 0, 22)
@@ -86,7 +86,7 @@ function ZoneTitle.start()
 	sub.TextXAlignment = Enum.TextXAlignment.Center
 	sub.TextStrokeTransparency = 0.2
 	sub.TextTransparency = 1
-	local line = Theme.frame(banner, Color3.fromRGB(230, 190, 110), UDim2.fromOffset(0, 2))
+	local line = Theme.frame(banner, Theme.night.trim, UDim2.fromOffset(0, 2))
 	line.AnchorPoint = Vector2.new(0.5, 0)
 	line.Position = UDim2.new(0.5, 0, 0, 50)
 	line.BackgroundTransparency = 1

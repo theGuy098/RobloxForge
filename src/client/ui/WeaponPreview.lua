@@ -13,7 +13,6 @@ local WeaponPreview = {}
 
 local FIELD_OF_VIEW = 30
 local MARGIN = 1.08
-local BACKGROUND = Color3.fromRGB(74, 60, 46)
 
 local importBasis: WeaponAccess.Basis? = nil
 
@@ -86,10 +85,10 @@ end
 
 function WeaponPreview.create(parent: Instance, weaponId: string, category: string): ViewportFrame
 	local viewport = Instance.new("ViewportFrame")
-	viewport.BackgroundColor3 = BACKGROUND
+	viewport.BackgroundColor3 = Theme.showcase.back
 	viewport.BorderSizePixel = 0
-	viewport.Ambient = Color3.fromRGB(170, 165, 160)
-	viewport.LightColor = Color3.new(1, 1, 1)
+	viewport.Ambient = Theme.showcase.ambient
+	viewport.LightColor = Theme.showcase.light
 	viewport.LightDirection = Vector3.new(-0.5, -1, -0.8)
 	viewport.Parent = parent
 	Theme.corner(viewport, 10)

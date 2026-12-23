@@ -43,10 +43,7 @@ local PANEL_PADDING = 8
 local HEADER_HEIGHT = 36
 local BUTTON_ROW_HEIGHT = Theme.touchSize
 local BUTTON_ROW_BOTTOM = BUTTON_ROW_HEIGHT + PANEL_PADDING
-local PANEL_BACKGROUND = Color3.fromRGB(12, 10, 8)
 local PANEL_TRANSPARENCY = 0.15
-local HEADER_COLOR = Color3.fromRGB(255, 240, 205)
-local EMPTY_COLOR = Color3.fromRGB(200, 210, 220)
 local EMPTY_TEXT = "Aucun avertissement ni erreur récent."
 local TOGGLE_KEY = Enum.KeyCode.F9
 -- Ordre de priorité des affichages : au-dessus de tous les autres écrans (ZoneTitle est à 4).
@@ -131,12 +128,12 @@ local function refresh()
 			label.LayoutOrder = index
 			if #lines == 0 then
 				label.Text = EMPTY_TEXT
-				label.TextColor3 = EMPTY_COLOR
+				label.TextColor3 = Theme.diagnostic.empty
 			else
 				local item = lines[index]
 				local style = DiagnosticFormat.levelStyle(item.level)
 				label.Text = DiagnosticFormat.line(item, maxChars, now)
-				label.TextColor3 = Color3.fromRGB(style.rgb[1], style.rgb[2], style.rgb[3])
+				label.TextColor3 = Theme.rgb(style.rgb)
 			end
 		end
 	end
@@ -217,7 +214,7 @@ local function build(playerGui: PlayerGui): Ui
 
 	local panel = Instance.new("Frame")
 	panel.Name = "Panneau"
-	panel.BackgroundColor3 = PANEL_BACKGROUND
+	panel.BackgroundColor3 = Theme.diagnostic.back
 	panel.BackgroundTransparency = PANEL_TRANSPARENCY
 	panel.BorderSizePixel = 0
 	panel.Position = UDim2.fromOffset(PANEL_MARGIN, PANEL_MARGIN)
@@ -231,7 +228,7 @@ local function build(playerGui: PlayerGui): Ui
 	header.BackgroundTransparency = 1
 	header.Font = Enum.Font.Code
 	header.TextSize = TEXT_SIZE
-	header.TextColor3 = HEADER_COLOR
+	header.TextColor3 = Theme.diagnostic.header
 	header.TextXAlignment = Enum.TextXAlignment.Left
 	header.TextYAlignment = Enum.TextYAlignment.Top
 	header.TextWrapped = true
@@ -255,7 +252,7 @@ local function build(playerGui: PlayerGui): Ui
 	-- Zone de texte pour le copier : elle prend la place de la liste pendant la copie.
 	local copyBox = Instance.new("TextBox")
 	copyBox.Name = "Copie"
-	copyBox.BackgroundColor3 = Color3.fromRGB(28, 24, 20)
+	copyBox.BackgroundColor3 = Theme.diagnostic.field
 	copyBox.BorderSizePixel = 0
 	copyBox.ClearTextOnFocus = false
 	copyBox.MultiLine = true
@@ -264,7 +261,7 @@ local function build(playerGui: PlayerGui): Ui
 	copyBox.TextYAlignment = Enum.TextYAlignment.Top
 	copyBox.Font = Enum.Font.Code
 	copyBox.TextSize = TEXT_SIZE
-	copyBox.TextColor3 = HEADER_COLOR
+	copyBox.TextColor3 = Theme.diagnostic.header
 	copyBox.Position = scroll.Position
 	copyBox.Size = scroll.Size
 	copyBox.Visible = false

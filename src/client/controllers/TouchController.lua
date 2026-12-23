@@ -138,6 +138,10 @@ local function relayout()
 	-- Copie explicite : TouchButtons ne lit que la géométrie, pas le genre de bouton.
 	local placements: { TouchButtons.Placement } = {}
 	for _, button in computed do
+		-- La marque du menu a son propre bouton (ui/MarkMenu), visible même quand le combat est caché.
+		if button.kind == "menu" then
+			continue
+		end
 		table.insert(placements, {
 			id = button.id,
 			anchorX = button.anchorX,

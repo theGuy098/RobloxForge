@@ -257,4 +257,22 @@ function TouchLayout.compute(
 	return buttons
 end
 
+-- La marque : bouton du menu en rond, toujours au même endroit (coin haut opposé au pouce qui attaque), même quand
+-- les boutons de combat sont cachés. Centre et diamètre en pixels de l'écran entier.
+TouchLayout.MARK_SIZE = 56
+function TouchLayout.mark(
+	screen: Screen,
+	leftHanded: boolean
+): { x: number, y: number, size: number }
+	local insets = screen.insets
+	local size = TouchLayout.MARK_SIZE
+	local fromSide = math.max(0, finiteOr(if leftHanded then insets.right else insets.left, 0))
+	local x = fromSide + MARGIN / 2 + size / 2
+	return {
+		x = if leftHanded then finiteOr(screen.width, 0) - x else x,
+		y = math.max(0, finiteOr(insets.top, 0)) + MARGIN / 2 + size / 2,
+		size = size,
+	}
+end
+
 return TouchLayout

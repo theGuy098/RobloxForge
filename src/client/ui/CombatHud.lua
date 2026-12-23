@@ -13,6 +13,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Categories = require(Shared.data.combat.Categories)
 local Profiles = require(Shared.logic.combat.Profiles)
 local CombatController = require(script.Parent.Parent.controllers.combat.CombatController)
+local HudFade = require(script.Parent.HudFade)
 local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
 
@@ -30,7 +31,6 @@ type Slot = {
 }
 
 -- Fond sombre et translucide, pour rester discret sur l'écran de jeu.
-local PANEL_COLOR = Color3.fromRGB(18, 18, 22)
 
 -- Tactile : la zone de saut Roblox occupe le coin bas droit. On la réserve (estimation, à vérifier
 -- sur appareil) : les boutons restent au-dessus, sans chevauchement.
@@ -81,7 +81,7 @@ local function createSlot(parent: Instance, action: string, size: number): Slot
 	button.Name = action
 	button.Text = ""
 	button.AutoButtonColor = false
-	button.BackgroundColor3 = PANEL_COLOR
+	button.BackgroundColor3 = Theme.night.panel
 	button.BackgroundTransparency = 0.45
 	button.Size = UDim2.fromOffset(size, size)
 	button.ClipsDescendants = true
@@ -102,7 +102,7 @@ local function createSlot(parent: Instance, action: string, size: number): Slot
 	caption.TextWrapped = true
 
 	local shade = Instance.new("Frame")
-	shade.BackgroundColor3 = Color3.new(0, 0, 0)
+	shade.BackgroundColor3 = Theme.night.shade
 	shade.BackgroundTransparency = 0.35
 	shade.BorderSizePixel = 0
 	shade.AnchorPoint = Vector2.new(0, 1)
@@ -116,7 +116,7 @@ local function createSlot(parent: Instance, action: string, size: number): Slot
 	timer.Text = ""
 	timer.ZIndex = 3
 
-	local key = label(button, 11, Color3.fromRGB(255, 214, 120))
+	local key = label(button, 11, Theme.night.warn)
 	key.Size = UDim2.new(1, 0, 0, 13)
 	key.Position = UDim2.fromOffset(0, 3)
 	key.ZIndex = 4
@@ -166,12 +166,16 @@ function CombatHud.start()
 		then UDim2.fromOffset(TOUCH_HOLDER, TOUCH_HOLDER)
 		else UDim2.fromOffset(372, 80)
 	holder.Parent = gui
+	-- Les capacités ne se montrent qu'en combat ; au pouce, l'attaque et l'esquive restent, sinon rien ne commence.
+	local fading =
+		HudFade.group(holder, "skills", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Vector2.zero)
 
 	local slots: { [string]: Slot } = {}
 	if touch then
 		-- Attaque au pouce (coin bas droit du carré), le reste en arc autour.
 		for action, at in TOUCH_LAYOUT do
-			local slot = createSlot(holder, action, at.size)
+			local stays = action == "attack" or action == "dodge"
+			local slot = createSlot(if stays then holder else fading, action, at.size)
 			slot.button.Position = UDim2.fromOffset(at.x, at.y)
 			slots[action] = slot
 			local input = CombatController.actions[action]
@@ -188,7 +192,7 @@ function CombatHud.start()
 		local x = 0
 		for _, action in order do
 			local size = if action == "ultimate" then 78 else 64
-			local slot = createSlot(holder, action, size)
+			local slot = createSlot(fading, action, size)
 			slot.button.Position = UDim2.fromOffset(x, 80 - size)
 			slots[action] = slot
 			x += size + 10
@@ -203,7 +207,7 @@ function CombatHud.start()
 		end
 	end
 
-	local combo = label(gui, 30, Color3.fromRGB(255, 214, 120), true)
+	local combo = label(gui, 30, Theme.night.warn, true)
 	-- Le compteur de coups reste à gauche sur tactile : à droite, il couvrirait les capacités.
 	combo.AnchorPoint = if touch then Vector2.new(0, 0.5) else Vector2.new(1, 0.5)
 	combo.Position = if touch then UDim2.new(0, 24, 0.42, 0) else UDim2.new(1, -40, 0.42, 0)
@@ -235,7 +239,7 @@ function CombatHud.start()
 		end
 		local data = Categories.get(category)
 		local profile = Profiles.get(if type(weaponId) == "string" then weaponId else nil, data.id)
-		local tint = Color3.fromRGB(profile.primary[1], profile.primary[2], profile.primary[3])
+		local tint = Theme.rgb(profile.primary)
 		local ranged = data.moveset.family == "bow" or data.moveset.family == "crossbow"
 		local captions: { [string]: string } = {
 			attack = "Attaque",
@@ -279,9 +283,9 @@ function CombatHud.start()
 				pulse(combo, 1.3)
 			end
 		elseif name == "ultimate" then
-			announce(value, Color3.fromRGB(255, 214, 120), 2)
+			announce(value, Theme.night.warn, 2)
 		elseif name == "parry" then
-			announce("Parade !", Color3.fromRGB(190, 232, 255), 0.9)
+			announce("Parade !", Theme.parry, 0.9)
 		elseif name == "refused" and slots[value] then
 			pulse(slots[value].button, 0.85)
 		end
@@ -294,6 +298,7 @@ function CombatHud.start()
 		local menu = gui.Parent and gui.Parent:FindFirstChild("MainMenu")
 		local hidden = PageManager.current() ~= nil
 			or (menu ~= nil and menu:IsA("ScreenGui") and menu.Enabled)
+		HudFade.setArmed("weapon", armed)
 		gui.Enabled = armed and not hidden
 		if not gui.Enabled then
 			return

@@ -37,9 +37,6 @@ export type Spec = {
 }
 
 local HOLD_SECONDS = 0.3
-local INK = Color3.fromRGB(70, 48, 30)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local LEATHER = Color3.fromRGB(110, 72, 44)
 
 local weaponById: { [string]: any } = {}
 for _, weapon in WeaponCatalog.weapons do
@@ -72,7 +69,7 @@ local function consumableOf(id: string): any
 end
 
 local function line(parent: Instance, text: string, color: Color3?, size: number?): TextLabel
-	local label = Theme.label(parent, text, size or 15, color or INK)
+	local label = Theme.label(parent, text, size or 15, color or Theme.colors.text)
 	label.Font = Theme.fonts.body
 	return label
 end
@@ -92,22 +89,22 @@ local function showOverlay(anchor: Instance, title: string, text: string)
 	overlay.Position = UDim2.fromScale(0.5, 0.5)
 	overlay.Size = UDim2.new(0.8, 0, 0, 0)
 	overlay.AutomaticSize = Enum.AutomaticSize.Y
-	overlay.BackgroundColor3 = Color3.fromRGB(28, 20, 14)
+	overlay.BackgroundColor3 = Theme.night.panel
 	overlay.BackgroundTransparency = 0.2 -- 80 % d'opacité
 	overlay.BorderSizePixel = 0
 	overlay.ZIndex = 200
 	overlay.Parent = host
 	Theme.corner(overlay, 12)
-	Theme.stroke(overlay, Color3.fromRGB(240, 220, 160), 2)
+	Theme.stroke(overlay, Theme.night.trim, 2)
 	Theme.padding(overlay, 14)
 	local layout = Theme.listLayout(overlay, 8)
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
-	local head = Theme.label(overlay, title, 22, Color3.fromRGB(255, 232, 150))
+	local head = Theme.label(overlay, title, 22, Theme.night.text)
 	head.Font = Theme.fonts.title
 	head.ZIndex = 201
-	local body = Theme.label(overlay, text, 17, Color3.fromRGB(245, 240, 225))
+	local body = Theme.label(overlay, text, 17, Theme.night.text)
 	body.ZIndex = 201
-	local hint = Theme.label(overlay, "Touchez pour fermer", 14, Color3.fromRGB(190, 180, 160))
+	local hint = Theme.label(overlay, "Touchez pour fermer", 14, Theme.night.muted)
 	hint.ZIndex = 201
 	overlay.Activated:Connect(function()
 		overlay:Destroy()
@@ -118,16 +115,16 @@ end
 local function skillRow(parent: Instance, name: string, text: string)
 	local button = Instance.new("TextButton")
 	button.Size = UDim2.new(1, 0, 0, 40)
-	button.BackgroundColor3 = Color3.fromRGB(233, 220, 190)
+	button.BackgroundColor3 = Theme.colors.panel
 	button.AutoButtonColor = false
 	button.Text = "  " .. name .. "   (maintenir pour lire)"
 	button.Font = Theme.fonts.body
 	button.TextSize = 16
-	button.TextColor3 = INK
+	button.TextColor3 = Theme.colors.text
 	button.TextXAlignment = Enum.TextXAlignment.Left
 	button.Parent = parent
 	Theme.corner(button, 6)
-	Theme.stroke(button, LEATHER, 1)
+	Theme.stroke(button, Theme.colors.accent, 1)
 	local holding = 0
 	button.InputBegan:Connect(function(input: InputObject)
 		if
@@ -152,7 +149,7 @@ end
 -- Fiche d'un matériau : rareté propre, élément, stats, poids, valeur, provenance et usages.
 local function materialSheet(root: Instance, material: any, order: number)
 	local function add(text: string, color: Color3?, size: number?)
-		line(root, text, color or INK, size or 14).LayoutOrder = order
+		line(root, text, color or Theme.colors.text, size or 14).LayoutOrder = order
 		order += 1
 	end
 	if material.stats == nil then
@@ -185,7 +182,8 @@ local function materialSheet(root: Instance, material: any, order: number)
 	end
 	add("Usages : " .. table.concat(usages, ", "))
 	local outputs, seen = {}, {}
-	for _, recipe in recipesByInput[material.id] or {} do
+	local recipes: { any } = recipesByInput[material.id] or {}
+	for _, recipe in recipes do
 		local kind = if recipe.output.kind == "material" then "material_" else "consumable_"
 		local output = Strings.get(kind .. recipe.output.id)
 		if not seen[output] and #outputs < 5 then
@@ -194,7 +192,7 @@ local function materialSheet(root: Instance, material: any, order: number)
 		end
 	end
 	if #outputs > 0 then
-		add("Permet de fabriquer : " .. table.concat(outputs, ", "), MUTED)
+		add("Permet de fabriquer : " .. table.concat(outputs, ", "), Theme.colors.muted)
 	end
 end
 
@@ -202,11 +200,11 @@ end
 function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	local rarity = spec.rarity or "commun"
 	local playerLevel = spec.playerLevel or 1
-	local root = Theme.frame(parent, Color3.fromRGB(233, 220, 190), UDim2.new(1, 0, 0, 0))
+	local root = Theme.frame(parent, Theme.colors.panel, UDim2.new(1, 0, 0, 0))
 	root.Name = "ItemDetail"
 	root.AutomaticSize = Enum.AutomaticSize.Y
 	Theme.corner(root, 8)
-	Theme.stroke(root, LEATHER, 1.5)
+	Theme.stroke(root, Theme.colors.accent, 1.5)
 	Theme.padding(root, 10)
 	Theme.listLayout(root, 6)
 
@@ -239,7 +237,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	if spec.damaged then
 		name ..= " (abîmé)"
 	end
-	local title = Theme.label(head, name, 20, INK)
+	local title = Theme.label(head, name, 20, Theme.colors.text)
 	title.Font = Theme.fonts.title
 	title.Position = UDim2.fromOffset(100, 6)
 	title.Size = UDim2.new(1, -108, 0, 0)
@@ -247,7 +245,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		head,
 		Strings.get("item_rarity_" .. iconRarity),
 		17,
-		RarityFrame.color(iconRarity):Lerp(Color3.new(0, 0, 0), 0.25)
+		RarityFrame.color(iconRarity)
 	)
 	rarityLabel.Font = Theme.fonts.title
 	rarityLabel.Position = UDim2.fromOffset(100, 56)
@@ -257,7 +255,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		local itemLevel = spec.itemLevel or ItemStats.MIN_LEVEL
 		local variant = if piece then piece.level elseif weapon then weapon.itemLevel else 1
 		local usable = ItemStats.canEquip(playerLevel, itemLevel)
-		line(root, `Niveau de l'objet : {itemLevel}`, INK, 16).LayoutOrder = 2
+		line(root, `Niveau de l'objet : {itemLevel}`, Theme.colors.text, 16).LayoutOrder = 2
 		local req = line(
 			root,
 			if usable
@@ -273,28 +271,30 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 			root,
 			`Puissance : {math.floor(power + 0.5)}`
 				.. if capped then `  (bridée à votre niveau {playerLevel})` else "",
-			INK,
+			Theme.colors.text,
 			16
 		).LayoutOrder =
 			4
 		line(
 			root,
 			`Bonus du modèle : +{math.floor((ItemStats.variantBonus(variant) - 1) * 100 + 0.5)} %  ·  Rareté : x{ItemStats.rarityMultiplier[rarity] or 1}`,
-			MUTED,
+			Theme.colors.muted,
 			14
 		).LayoutOrder =
 			5
-		line(root, ItemLore.rules.variant .. " " .. ItemLore.rules.cap, MUTED, 13).LayoutOrder = 6
+		line(root, ItemLore.rules.variant .. " " .. ItemLore.rules.cap, Theme.colors.muted, 13).LayoutOrder =
+			6
 		local order = 7
 		if weapon then
 			local info = ItemLore.categories[weapon.category]
 			if info then
-				line(root, info.name .. " — " .. info.text, INK, 15).LayoutOrder = order
+				line(root, info.name .. " — " .. info.text, Theme.colors.text, 15).LayoutOrder =
+					order
 				order += 1
 			end
 			local category = Categories.byId[weapon.category]
 			if category then
-				local heading = line(root, "Compétences", INK, 16)
+				local heading = line(root, "Compétences", Theme.colors.text, 16)
 				heading.Font = Theme.fonts.title
 				heading.LayoutOrder = order
 				order += 1
@@ -309,10 +309,15 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 				end
 			end
 		elseif piece then
-			line(root, `{piece.name} — {piece.material}, thème {piece.theme}.`, INK, 15).LayoutOrder =
+			line(
+				root,
+				`{piece.name} — {piece.material}, thème {piece.theme}.`,
+				Theme.colors.text,
+				15
+			).LayoutOrder =
 				order
 			order += 1
-			local heading = line(root, "Compétence", INK, 16)
+			local heading = line(root, "Compétence", Theme.colors.text, 16)
 			heading.Font = Theme.fonts.title
 			heading.LayoutOrder = order
 			order += 1
@@ -333,14 +338,14 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 				.. tostring(if material then material.level else 1)
 				.. ". Sert à l'artisanat."
 			)
-		line(root, text, INK, 15).LayoutOrder = 2
+		line(root, text, Theme.colors.text, 15).LayoutOrder = 2
 		if materialRarity ~= "commun" then
 			line(
 				root,
 				"Variante "
 					.. Strings.get("item_rarity_" .. materialRarity):lower()
 					.. " : elle remplace sans souci le matériau commun et relève la rareté en forge libre.",
-				MUTED,
+				Theme.colors.muted,
 				14
 			).LayoutOrder =
 				3
@@ -351,7 +356,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 			line(
 				root,
 				`Rend {math.floor(consumable.amount * 100 + 0.5)} % de la vie maximale. Délai entre deux usages : {consumable.cooldown} s.`,
-				INK,
+				Theme.colors.text,
 				15
 			).LayoutOrder =
 				2

@@ -239,7 +239,7 @@ function GuideHud.start()
 	updatePanelText()
 
 	RunService.RenderStepped:Connect(function()
-		local ok, err = pcall(renderFrame)
+		local ok, err = pcall(renderFrame :: any)
 		if not ok then
 			warn("[RobloxForge] GuideHud : " .. tostring(err))
 		end

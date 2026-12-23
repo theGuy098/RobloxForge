@@ -1,5 +1,5 @@
 --!strict
--- Entrées de menu optionnelles : quelles pages supplémentaires apparaissent dans le menu latéral, selon
+-- Entrées de menu optionnelles : quelles pages supplémentaires apparaissent dans le menu en rond, selon
 -- les drapeaux de ServerConfig.features. Logique pure : aucun service Roblox et aucun Enum ici. La touche
 -- est donnée par son nom (par exemple « L ») : c'est au HUD de la traduire en Enum.KeyCode.
 
@@ -19,6 +19,29 @@ local SPECS: { Spec } = {
 	{ id = "quests", key = "menu_quests", shortcut = "L", feature = "quests" },
 	{ id = "achievements", key = "menu_achievements", shortcut = "U", feature = "rewards" },
 	{ id = "characterSheet", key = "menu_fiche", shortcut = "P", feature = "characterSheet" },
+	-- Réglages : pas de touche, on y va par le menu en rond.
+	{
+		id = "settings",
+		key = "ui_reglages_titre",
+		shortcut = "Unknown",
+		feature = "settingsScreen",
+	},
+}
+
+-- Place de chaque entrée dans le menu en rond, à partir du haut. Une place qui ne bouge jamais s'apprend avec la main.
+local WHEEL_ORDER = {
+	"inventory",
+	"character",
+	"destiny",
+	"classes",
+	"characterSheet",
+	"quests",
+	"map",
+	"achievements",
+	"emotes",
+	"settings",
+	"arsenal",
+	"test",
 }
 
 local MenuEntries = {}
@@ -44,6 +67,29 @@ function MenuEntries.optional(flags: any): { Spec }
 				shortcut = spec.shortcut,
 				feature = spec.feature,
 			})
+		end
+	end
+	return result
+end
+
+-- Trie des identifiants dans l'ordre du menu en rond. Une page inconnue passe à la fin, dans son ordre d'arrivée ;
+-- un doublon n'est gardé qu'une fois.
+function MenuEntries.wheel(ids: { string }): { string }
+	local present: { [string]: boolean } = {}
+	for _, id in ids do
+		present[id] = true
+	end
+	local result: { string } = {}
+	for _, id in WHEEL_ORDER do
+		if present[id] then
+			table.insert(result, id)
+			present[id] = nil
+		end
+	end
+	for _, id in ids do
+		if present[id] then
+			table.insert(result, id)
+			present[id] = nil
 		end
 	end
 	return result

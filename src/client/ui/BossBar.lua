@@ -46,15 +46,15 @@ function BossBar.start()
 	gui.DisplayOrder = 5
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local holder = Theme.frame(gui, Color3.fromRGB(20, 14, 12), UDim2.new(0.42, 0, 0, 44))
+	local holder = Theme.frame(gui, Theme.night.panel, UDim2.new(0.42, 0, 0, 44))
 	holder.AnchorPoint = Vector2.new(0.5, 0)
 	holder.Position = UDim2.new(0.5, 0, 0, 12)
 	holder.BackgroundTransparency = 0.25
 	holder.Visible = false
 	Theme.corner(holder, 10)
-	Theme.stroke(holder, Color3.fromRGB(214, 170, 90), 2)
+	Theme.stroke(holder, Theme.night.trim, 2)
 
-	local title = Theme.label(holder, "", 16, Color3.fromRGB(255, 232, 190))
+	local title = Theme.label(holder, "", 16, Theme.night.text)
 	title.Size = UDim2.new(1, -16, 0, 20)
 	title.Position = UDim2.fromOffset(8, 2)
 	title.AutomaticSize = Enum.AutomaticSize.None
@@ -62,7 +62,7 @@ function BossBar.start()
 	title.Font = Theme.fonts.title
 	title.TextStrokeTransparency = 0.5
 
-	local back, setRatio = Theme.bar(holder, Color3.fromRGB(205, 52, 44), 14)
+	local back, setRatio = Theme.bar(holder, Theme.gauge.boss, 14)
 	back.Position = UDim2.new(0, 10, 1, -20)
 	back.Size = UDim2.new(1, -20, 0, 14)
 

@@ -21,16 +21,6 @@ local Theme = require(script.Parent.Parent.Theme)
 local rules = Market.new(MarketData)
 local MarketPage = {}
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
-local INK = Color3.fromRGB(70, 48, 30)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local DEEP = Color3.fromRGB(88, 56, 34)
-local CREAM = Color3.fromRGB(245, 240, 225)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local GREEN = Color3.fromRGB(88, 128, 70)
-local RED = Color3.fromRGB(160, 62, 48)
-
 local TABS = {
 	{ "sell", "Ventes" },
 	{ "buy", "Achats" },
@@ -236,7 +226,7 @@ local function place<T>(object: T): T
 end
 
 local function note(content: Instance, text: string, color: Color3?)
-	local label = Theme.label(content, text, 16, color or MUTED)
+	local label = Theme.label(content, text, 16, color or Theme.colors.muted)
 	label.Font = Theme.fonts.body
 	place(label)
 end
@@ -257,7 +247,7 @@ local function chips(
 		local button = Theme.button(
 			line,
 			entry[2],
-			if active then GREEN else LEATHER,
+			if active then Theme.colors.good else Theme.colors.accent,
 			UDim2.new(1 / count, -4, 1, 0)
 		)
 		button.TextSize = 14
@@ -296,7 +286,7 @@ local function stepper(
 	maximum: number,
 	set: (number) -> ()
 )
-	note(content, title, INK)
+	note(content, title, Theme.colors.text)
 	local line = place(Theme.frame(content, nil, UDim2.new(1, 0, 0, Theme.touchSize)))
 	line.BackgroundTransparency = 1
 	Theme.listLayout(line, 4, true)
@@ -305,7 +295,7 @@ local function stepper(
 	end
 	local function step(order: number, delta: number)
 		local caption = if delta > 0 then "+" .. delta else tostring(delta)
-		local button = Theme.button(line, caption, LEATHER, UDim2.new(0.18, -4, 1, 0))
+		local button = Theme.button(line, caption, Theme.colors.accent, UDim2.new(0.18, -4, 1, 0))
 		button.LayoutOrder = order
 		button.Activated:Connect(function()
 			set(clamp(value + delta))
@@ -317,15 +307,15 @@ local function stepper(
 	local box = Instance.new("TextBox")
 	box.LayoutOrder = 3
 	box.Size = UDim2.fromScale(0.28, 1)
-	box.BackgroundColor3 = PARCHMENT_DARK
-	box.TextColor3 = INK
+	box.BackgroundColor3 = Theme.colors.panelAlt
+	box.TextColor3 = Theme.colors.text
 	box.Font = Theme.fonts.body
 	box.TextSize = 17
 	box.ClearTextOnFocus = false
 	box.Text = tostring(value)
 	box.Parent = line
 	Theme.corner(box, 6)
-	Theme.stroke(box, LEATHER, 1)
+	Theme.stroke(box, Theme.colors.accent, 1)
 	box.FocusLost:Connect(function()
 		local typed = tonumber(box.Text)
 		if typed ~= nil and typed == typed then
@@ -363,9 +353,9 @@ local function entryRow(
 	itemKey: string?,
 	detail: any?
 )
-	local line = place(Theme.frame(content, PARCHMENT_DARK, UDim2.new(1, 0, 0, 62)))
+	local line = place(Theme.frame(content, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 62)))
 	Theme.corner(line, 8)
-	Theme.stroke(line, LEATHER, 1)
+	Theme.stroke(line, Theme.colors.accent, 1)
 	local indent = 12
 	if itemKey ~= nil then
 		local spec = iconSpec(itemKey, detail)
@@ -375,7 +365,7 @@ local function entryRow(
 			indent = 62
 		end
 	end
-	local label = Theme.label(line, text, 16, INK)
+	local label = Theme.label(line, text, 16, Theme.colors.text)
 	label.Font = Theme.fonts.body
 	label.Position = UDim2.fromOffset(indent, 0)
 	label.Size = UDim2.new(1, -150 - (indent - 12), 1, 0)
@@ -411,17 +401,17 @@ local function toolbar(content: Instance)
 	local box = Instance.new("TextBox")
 	box.LayoutOrder = 1
 	box.Size = UDim2.new(0.5, -6, 1, 0)
-	box.BackgroundColor3 = PARCHMENT_DARK
-	box.TextColor3 = INK
+	box.BackgroundColor3 = Theme.colors.panelAlt
+	box.TextColor3 = Theme.colors.text
 	box.PlaceholderText = "Rechercher…"
-	box.PlaceholderColor3 = MUTED
+	box.PlaceholderColor3 = Theme.colors.muted
 	box.Font = Theme.fonts.body
 	box.TextSize = 17
 	box.ClearTextOnFocus = false
 	box.Text = search
 	box.Parent = line
 	Theme.corner(box, 8)
-	Theme.stroke(box, LEATHER, 1)
+	Theme.stroke(box, Theme.colors.accent, 1)
 	box.FocusLost:Connect(function()
 		search = box.Text
 		refresh()
@@ -435,7 +425,7 @@ local function toolbar(content: Instance)
 	local filters = Theme.button(
 		line,
 		if filtersOpen then "Filtres ▲" else "Filtres ▼",
-		LEATHER,
+		Theme.colors.accent,
 		UDim2.new(0.25, -6, 1, 0)
 	)
 	filters.LayoutOrder = 2
@@ -443,7 +433,7 @@ local function toolbar(content: Instance)
 		filtersOpen = not filtersOpen
 		refresh()
 	end)
-	local sorter = Theme.button(line, sortLabel, LEATHER, UDim2.new(0.25, 0, 1, 0))
+	local sorter = Theme.button(line, sortLabel, Theme.colors.accent, UDim2.new(0.25, 0, 1, 0))
 	sorter.LayoutOrder = 3
 	sorter.Activated:Connect(function()
 		for index, entry in SORTS do
@@ -526,7 +516,7 @@ local function sellListings(content: Instance, state: any)
 			.. listing.unitPrice
 			.. " écus"
 		if listing.owner then
-			entryRow(content, text .. " · ma vente", "Retirer", RED, function()
+			entryRow(content, text .. " · ma vente", "Retirer", Theme.colors.bad, function()
 				send(function()
 					return "Annonce retirée."
 				end, "MarketCancel", listing.id)
@@ -536,7 +526,7 @@ local function sellListings(content: Instance, state: any)
 				content,
 				text,
 				if selected == key then "Fermer" else "Acheter",
-				GREEN,
+				Theme.colors.good,
 				function()
 					toggle(key, 1, listing.unitPrice)
 				end,
@@ -554,7 +544,7 @@ local function sellListings(content: Instance, state: any)
 			buttonRow(content, {
 				{
 					"Acheter " .. count .. " · " .. count * listing.unitPrice .. " écus",
-					GREEN,
+					Theme.colors.good,
 					function()
 						send(
 							traded,
@@ -597,7 +587,7 @@ local function buyListings(content: Instance, state: any)
 			.. listing.unitPrice
 			.. " écus"
 		if listing.owner then
-			entryRow(content, text .. " · ma demande", "Retirer", RED, function()
+			entryRow(content, text .. " · ma demande", "Retirer", Theme.colors.bad, function()
 				send(function()
 					return "Demande retirée."
 				end, "MarketCancel", listing.id)
@@ -607,7 +597,7 @@ local function buyListings(content: Instance, state: any)
 				content,
 				text,
 				if selected == key then "Fermer" else "Vendre",
-				LEATHER,
+				Theme.colors.accent,
 				function()
 					toggle(key, 1, listing.unitPrice)
 				end,
@@ -625,7 +615,7 @@ local function buyListings(content: Instance, state: any)
 			buttonRow(content, {
 				{
 					"Vendre " .. count .. " · " .. count * listing.unitPrice .. " écus",
-					LEATHER,
+					Theme.colors.accent,
 					function()
 						send(
 							traded,
@@ -663,9 +653,17 @@ local function inventoryTab(content: Instance, state: any)
 		if owned.buyQuantity > 0 then
 			text ..= " · demande " .. owned.bestBuy .. " écus"
 		end
-		entryRow(content, text, if selected == key then "Fermer" else "Vendre", LEATHER, function()
-			toggle(key, owned.count, owned.bestSell or owned.bestBuy or 10)
-		end, owned.itemKey, owned.detail)
+		entryRow(
+			content,
+			text,
+			if selected == key then "Fermer" else "Vendre",
+			Theme.colors.accent,
+			function()
+				toggle(key, owned.count, owned.bestSell or owned.bestBuy or 10)
+			end,
+			owned.itemKey,
+			owned.detail
+		)
 		if selected == key then
 			if not unique and owned.count > 1 then
 				quantity = math.min(quantity, owned.count)
@@ -688,7 +686,7 @@ local function inventoryTab(content: Instance, state: any)
 			local actions: { { any } } = {
 				{
 					"Mettre en vente",
-					LEATHER,
+					Theme.colors.accent,
 					function()
 						send(traded, "MarketTrade", "sell", owned.itemKey, count, price)
 					end,
@@ -697,7 +695,7 @@ local function inventoryTab(content: Instance, state: any)
 			if owned.buyQuantity > 0 then
 				table.insert(actions, {
 					"Vendre à " .. owned.bestBuy,
-					GREEN,
+					Theme.colors.good,
 					function()
 						send(traded, "MarketTrade", "sellNow", owned.itemKey, count, owned.bestBuy)
 					end,
@@ -724,7 +722,7 @@ local function ordersTab(content: Instance, state: any)
 				math.ceil(order.expiresIn / 3600)
 			),
 			Texts.get("cancel"),
-			RED,
+			Theme.colors.bad,
 			function()
 				send(function()
 					return Texts.get("done_cancel")
@@ -750,7 +748,7 @@ local function depositTab(content: Instance, state: any)
 			content,
 			Texts.get("deposit_ecus", state.depositEcus),
 			Texts.get("take_ecus"),
-			GREEN,
+			Theme.colors.good,
 			function()
 				send(claimed, "MarketClaimEcus")
 			end
@@ -763,7 +761,7 @@ local function depositTab(content: Instance, state: any)
 				content,
 				Texts.get("deposit_goods", name, stored.count),
 				Texts.get("take", stored.acceptable),
-				GREEN,
+				Theme.colors.good,
 				function()
 					send(claimed, "MarketClaimGoods", stored.itemKey, stored.acceptable)
 				end,
@@ -782,7 +780,7 @@ function MarketPage.build(content: ScrollingFrame)
 	-- La page est un parchemin : le cadre parent prend la couleur, le contenu reste transparent.
 	local window = content.Parent
 	if window ~= nil and window:IsA("Frame") then
-		window.BackgroundColor3 = PARCHMENT
+		window.BackgroundColor3 = Theme.colors.panel
 	end
 	content.BackgroundTransparency = 1
 	if content:FindFirstChildOfClass("UIListLayout") == nil then
@@ -794,8 +792,8 @@ function MarketPage.build(content: ScrollingFrame)
 		return
 	end
 	if not state.inCity then
-		note(content, Texts.get("not_in_city"), RED)
-		buttonRow(content, { { Texts.get("retry"), LEATHER, fetch } })
+		note(content, Texts.get("not_in_city"), Theme.colors.bad)
+		buttonRow(content, { { Texts.get("retry"), Theme.colors.accent, fetch } })
 		return
 	end
 	local header = place(
@@ -812,7 +810,7 @@ function MarketPage.build(content: ScrollingFrame)
 	)
 	header.TextSize = 20
 	if message ~= "" then
-		note(content, message, RED)
+		note(content, message, Theme.colors.bad)
 	end
 
 	local tabs: { { any } } = {}
@@ -820,7 +818,7 @@ function MarketPage.build(content: ScrollingFrame)
 		local id = entry[1]
 		table.insert(tabs, {
 			entry[2] :: any,
-			if id == tab then GREEN else LEATHER,
+			if id == tab then Theme.colors.good else Theme.colors.accent,
 			function()
 				tab = id
 				selected = nil

@@ -13,6 +13,8 @@ local Skills = require(Shared.logic.Skills)
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
+local CombatPulse = require(script.Parent.CombatPulse)
+local HudFade = require(script.Parent.HudFade)
 local Theme = require(script.Parent.Theme)
 
 local SLOTS = 4
@@ -48,7 +50,7 @@ end
 
 function SkillBar.start()
 	local touch = UserInputService.TouchEnabled
-	local side = if touch then 62 else 66
+	local side = if touch then 50 else 66
 	local caster = skills.newCaster(os.clock())
 	local busy = false
 	local messageId = 0
@@ -58,27 +60,27 @@ function SkillBar.start()
 	gui.ResetOnSpawn = false
 	-- Sous les pages et les dialogues du HUD.
 	gui.DisplayOrder = -1
+	-- Même repère que la barre d'état : sinon elles se chevauchent sur un téléphone à encoche.
+	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	local width = side * SLOTS + 8 * (SLOTS - 1)
-	local holder = Theme.frame(gui, Theme.colors.panel, UDim2.fromOffset(width, side + 36))
-	holder.BackgroundTransparency = 1
-	if touch then
-		-- À gauche du bouton d'attaque.
-		holder.AnchorPoint = Vector2.new(1, 1)
-		holder.Position = UDim2.new(1, -12, 1, -350)
-	else
-		holder.AnchorPoint = Vector2.new(0.5, 1)
-		holder.Position = UDim2.new(0.5, 0, 1, -96)
-	end
+	-- Au milieu, au-dessus de la barre d'état ; visible en combat seulement (HudFade).
+	local holder = HudFade.group(
+		gui,
+		"skills",
+		UDim2.fromOffset(width, side + 22),
+		UDim2.new(0.5, 0, 1, -88),
+		Vector2.new(0.5, 1)
+	)
+	local shown = false
 
-	local message = Theme.label(holder, "", 14, Theme.colors.warn)
+	local message = Theme.label(holder, "", 14, Theme.night.warn)
 	message.TextXAlignment = Enum.TextXAlignment.Center
-	message.AnchorPoint = Vector2.new(0, 1)
-	message.Position = UDim2.fromOffset(0, -4)
+	message.Position = UDim2.fromOffset(0, side + 3)
 	message.TextStrokeTransparency = 0.4
 
-	local energyBack, setEnergy = Theme.bar(holder, Color3.fromRGB(80, 180, 235), 14)
+	local energyBack, setEnergy = Theme.bar(holder, Theme.gauge.energy, 14)
 	-- L'énergie s'affiche dans la barre d'état (StatusBar) ; cette barre-ci reste cachée.
 	energyBack.Visible = false
 	energyBack.Position = UDim2.fromOffset(0, side + 8)
@@ -114,6 +116,8 @@ function SkillBar.start()
 		if skill == nil or classes == nil or busy then
 			return
 		end
+		-- Appeler une compétence fait apparaître la barre, même hors combat.
+		CombatPulse.beat()
 		local now = os.clock()
 		skills.regen(caster, now)
 		-- Distance nulle : seul le serveur connaît les cibles.
@@ -165,7 +169,7 @@ function SkillBar.start()
 		name.TextYAlignment = Enum.TextYAlignment.Center
 		name.TextStrokeTransparency = 0.5
 
-		local shade = Theme.frame(button, Color3.new(0, 0, 0), UDim2.fromScale(1, 0))
+		local shade = Theme.frame(button, Theme.night.shade, UDim2.fromScale(1, 0))
 		shade.AnchorPoint = Vector2.new(0, 1)
 		shade.Position = UDim2.fromScale(0, 1)
 		shade.BackgroundTransparency = 0.35
@@ -200,14 +204,16 @@ function SkillBar.start()
 
 	local function rebuild()
 		local list = skillList()
-		holder.Visible = #list > 0
+		shown = #list > 0
+		holder.Visible = shown
+		HudFade.setArmed("class", shown)
 		for index, slot in slots do
 			local skill = list[index]
 			slot.skill = skill
 			slot.button.Visible = skill ~= nil
 			if skill then
 				local color = skill.animation.color
-				local tint = Color3.fromRGB(color[1], color[2], color[3])
+				local tint = Theme.rgb(color)
 				slot.stroke.Color = tint
 				slot.name.Text = skill.name
 			end
@@ -226,7 +232,7 @@ function SkillBar.start()
 	end)
 
 	RunService.RenderStepped:Connect(function()
-		if not holder.Visible then
+		if not shown then
 			return
 		end
 		local now = os.clock()

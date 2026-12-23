@@ -19,14 +19,6 @@ local Theme = require(script.Parent.Parent.Theme)
 
 local ShopPage = {}
 
-local PARCHMENT = Color3.fromRGB(233, 220, 190)
-local PARCHMENT_DARK = Color3.fromRGB(218, 201, 166)
-local INK = Color3.fromRGB(70, 48, 30)
-local LEATHER = Color3.fromRGB(110, 72, 44)
-local MUTED = Color3.fromRGB(128, 102, 78)
-local GREEN = Color3.fromRGB(88, 128, 70)
-local RED = Color3.fromRGB(160, 62, 48)
-
 local KIND_LABEL = {
 	consumable = "Consommable",
 	material = "Matériau",
@@ -119,11 +111,14 @@ end
 local function offerCard(parent: Instance, offer: any, order: number)
 	local left = offer.limit - offer.bought
 	local soldOut = left < 1
-	local card =
-		Theme.frame(parent, if soldOut then PARCHMENT_DARK else PARCHMENT, UDim2.new(1, 0, 0, 78))
+	local card = Theme.frame(
+		parent,
+		if soldOut then Theme.colors.panelAlt else Theme.colors.panel,
+		UDim2.new(1, 0, 0, 78)
+	)
 	card.LayoutOrder = order
 	Theme.corner(card, 8)
-	Theme.stroke(card, LEATHER, 1.5)
+	Theme.stroke(card, Theme.colors.accent, 1.5)
 
 	local icon = ItemIcon.create(card, {
 		kind = offer.kind,
@@ -143,13 +138,18 @@ local function offerCard(parent: Instance, offer: any, order: number)
 		PageManager.refresh()
 	end)
 
-	local title = Theme.label(card, nameOf(offer), 17, if soldOut then MUTED else INK)
+	local title = Theme.label(
+		card,
+		nameOf(offer),
+		17,
+		if soldOut then Theme.colors.muted else Theme.colors.text
+	)
 	title.Font = Theme.fonts.title
 	title.Position = UDim2.fromOffset(76, 8)
 	title.Size = UDim2.new(1, -250, 0, 22)
 	title.AutomaticSize = Enum.AutomaticSize.None
 	title.TextTruncate = Enum.TextTruncate.AtEnd
-	local sub = Theme.label(card, subtitle(offer), 13, MUTED)
+	local sub = Theme.label(card, subtitle(offer), 13, Theme.colors.muted)
 	sub.Position = UDim2.fromOffset(76, 31)
 	sub.Size = UDim2.new(1, -250, 0, 34)
 	sub.AutomaticSize = Enum.AutomaticSize.None
@@ -159,7 +159,7 @@ local function offerCard(parent: Instance, offer: any, order: number)
 		card,
 		if soldOut then "Épuisé pour aujourd'hui" else `Restant : {left} / {offer.limit}`,
 		13,
-		if soldOut then RED else GREEN
+		if soldOut then Theme.colors.bad else Theme.colors.good
 	)
 	limit.TextXAlignment = Enum.TextXAlignment.Right
 	limit.AnchorPoint = Vector2.new(1, 0)
@@ -167,7 +167,7 @@ local function offerCard(parent: Instance, offer: any, order: number)
 	limit.Size = UDim2.fromOffset(150, 16)
 	limit.AutomaticSize = Enum.AutomaticSize.None
 	if offer.rotating then
-		local tag = Theme.label(card, "Offre du jour", 12, Color3.fromRGB(190, 120, 40))
+		local tag = Theme.label(card, "Offre du jour", 12, Theme.colors.warn)
 		tag.TextXAlignment = Enum.TextXAlignment.Right
 		tag.AnchorPoint = Vector2.new(1, 0)
 		tag.Position = UDim2.new(1, -12, 0, 22)
@@ -180,7 +180,7 @@ local function offerCard(parent: Instance, offer: any, order: number)
 		local one = Theme.button(
 			card,
 			`Acheter ({offer.price})`,
-			if ecus >= offer.price then GREEN else MUTED,
+			if ecus >= offer.price then Theme.colors.good else Theme.colors.muted,
 			UDim2.fromOffset(110, 30)
 		)
 		one.AnchorPoint = Vector2.new(1, 1)
@@ -195,7 +195,7 @@ local function offerCard(parent: Instance, offer: any, order: number)
 			buy(offer, 1)
 		end)
 		if left >= 5 and offer.kind ~= "armor" and offer.kind ~= "weapon" then
-			local five = Theme.button(card, "×5", LEATHER, UDim2.fromOffset(80, 30))
+			local five = Theme.button(card, "×5", Theme.colors.accent, UDim2.fromOffset(80, 30))
 			five.AnchorPoint = Vector2.new(1, 1)
 			five.Position = UDim2.new(1, -10, 1, -8)
 			five.TextSize = 14
@@ -210,7 +210,7 @@ local function tabButton(parent: Instance, caption: string, id: string)
 	local button = Theme.button(
 		parent,
 		caption,
-		if tab == id then LEATHER else MUTED,
+		if tab == id then Theme.colors.accent else Theme.colors.muted,
 		UDim2.fromOffset(140, 34)
 	)
 	button.Activated:Connect(function()
@@ -227,7 +227,7 @@ function ShopPage.build(content: ScrollingFrame)
 	Theme.clear(content)
 	local window = content.Parent
 	if window ~= nil and window:IsA("Frame") then
-		window.BackgroundColor3 = PARCHMENT
+		window.BackgroundColor3 = Theme.colors.panel
 	end
 	content.BackgroundTransparency = 1
 	if content:FindFirstChildOfClass("UIListLayout") == nil then
@@ -235,8 +235,12 @@ function ShopPage.build(content: ScrollingFrame)
 	end
 	local shop = State.shop
 	if shop == nil then
-		local wait =
-			Theme.label(content, "Approche-toi d'un marchand pour voir sa boutique.", 15, MUTED)
+		local wait = Theme.label(
+			content,
+			"Approche-toi d'un marchand pour voir sa boutique.",
+			15,
+			Theme.colors.muted
+		)
 		wait.LayoutOrder = 1
 		return
 	end
@@ -244,10 +248,11 @@ function ShopPage.build(content: ScrollingFrame)
 	local head = Theme.title(content, `{shop.name}  ·  {shop.profile}`)
 	head.TextSize = 24
 	head.LayoutOrder = 0
-	local money = Theme.label(content, Strings.get("hud_ecus_short", shop.ecus), 17, INK)
+	local money =
+		Theme.label(content, Strings.get("hud_ecus_short", shop.ecus), 17, Theme.colors.text)
 	money.Font = Theme.fonts.title
 	money.LayoutOrder = 1
-	local timer = Theme.label(content, "", 14, MUTED)
+	local timer = Theme.label(content, "", 14, Theme.colors.muted)
 	timer.LayoutOrder = 2
 	local function updateTimer()
 		local remaining = shop.restockSeconds - (os.clock() - receivedAt)
@@ -276,7 +281,12 @@ function ShopPage.build(content: ScrollingFrame)
 	end)
 
 	if message ~= "" then
-		local note = Theme.label(content, message, 15, if messageIsError then RED else GREEN)
+		local note = Theme.label(
+			content,
+			message,
+			15,
+			if messageIsError then Theme.colors.bad else Theme.colors.good
+		)
 		note.LayoutOrder = 3
 	end
 
@@ -304,19 +314,20 @@ function ShopPage.build(content: ScrollingFrame)
 	else
 		local materials = if State.crafting then State.crafting.materials else {}
 		if #materials == 0 then
-			local empty = Theme.label(content, "Tu n'as aucun matériau à vendre.", 15, MUTED)
+			local empty =
+				Theme.label(content, "Tu n'as aucun matériau à vendre.", 15, Theme.colors.muted)
 			empty.LayoutOrder = 10
 		end
 		for index, material in materials do
-			local line = Theme.frame(content, PARCHMENT, UDim2.new(1, 0, 0, 46))
+			local line = Theme.frame(content, Theme.colors.panel, UDim2.new(1, 0, 0, 46))
 			line.LayoutOrder = 10 + index
 			Theme.corner(line, 8)
-			Theme.stroke(line, LEATHER, 1)
+			Theme.stroke(line, Theme.colors.accent, 1)
 			local label = Theme.label(
 				line,
 				`{ItemIcon.materialName(material.id)}  ×{material.count}`,
 				16,
-				INK
+				Theme.colors.text
 			)
 			local mIcon = ItemIcon.create(line, { kind = "material", id = material.id }, 40)
 			mIcon.Position = UDim2.fromOffset(4, 3)
@@ -327,7 +338,7 @@ function ShopPage.build(content: ScrollingFrame)
 			local one = Theme.button(
 				line,
 				`Vendre ({material.sellValue})`,
-				GREEN,
+				Theme.colors.good,
 				UDim2.fromOffset(120, 34)
 			)
 			one.AnchorPoint = Vector2.new(1, 0.5)
@@ -335,7 +346,7 @@ function ShopPage.build(content: ScrollingFrame)
 			one.Activated:Connect(function()
 				sell(material.id, 1)
 			end)
-			local all = Theme.button(line, "Tout", LEATHER, UDim2.fromOffset(80, 34))
+			local all = Theme.button(line, "Tout", Theme.colors.accent, UDim2.fromOffset(80, 34))
 			all.AnchorPoint = Vector2.new(1, 0.5)
 			all.Position = UDim2.new(1, -10, 0.5, 0)
 			all.Activated:Connect(function()

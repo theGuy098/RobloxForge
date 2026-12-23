@@ -1,13 +1,12 @@
 --!strict
--- Interface permanente : statistiques en bas à gauche (sans fond), menu latéral à droite qui glisse
--- depuis le bord (ouvert par une petite flèche), bouton d'attaque sur mobile.
+-- Pages du jeu et leurs raccourcis. Le menu est la marque dans la main (MarkMenu) : H, croix haute de la manette, ou
+-- le doigt sur la marque ouvrent les entrées en rond.
 -- Raccourcis : I inventaire, C personnage, K classes, B arsenal (créateur du jeu), T test (Studio).
 -- L quêtes et U succès : seulement si leur drapeau est actif dans ServerConfig.features.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 
@@ -26,17 +25,18 @@ local InventoryPage = require(script.Parent.pages.InventoryPage)
 local ArsenalPage = require(script.Parent.pages.ArsenalPage)
 local MarketPage = require(script.Parent.pages.MarketPage)
 local TestPage = require(script.Parent.pages.TestPage)
+local Glyphs = require(script.Parent.Glyphs)
+local MarkMenu = require(script.Parent.MarkMenu)
+local Minimap = require(script.Parent.Minimap)
 local PageManager = require(script.Parent.PageManager)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 
 local Hud = {}
 
-local CREAM = Color3.fromRGB(245, 240, 225)
-local SHADOW = Color3.fromRGB(20, 14, 10)
-local GOLD = Color3.fromRGB(255, 214, 120)
-local LEATHER = Color3.fromRGB(110, 72, 44)
+local UNKNOWN: Enum.KeyCode = (Enum.KeyCode :: any).Unknown
 
--- hidden : pas dans le menu latéral (ouvert depuis le bâtiment correspondant, quand il existera).
+-- hidden : pas dans le menu en rond (ouvert depuis le bâtiment correspondant, quand il existera).
 local MENU = {
 	{
 		id = "inventory",
@@ -129,11 +129,15 @@ local function startPanel(name: string, panel: any)
 	end
 end
 
+local function keyboard(): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
+end
+
 local function statLine(parent: Instance, order: number, size: number, color: Color3): TextLabel
 	local label = Theme.label(parent, "", size, color)
 	label.LayoutOrder = order
 	label.TextStrokeTransparency = 0.25
-	label.TextStrokeColor3 = SHADOW
+	label.TextStrokeColor3 = Theme.night.panel
 	label.AutomaticSize = Enum.AutomaticSize.XY
 	label.Size = UDim2.fromOffset(0, 0)
 	return label
@@ -158,10 +162,10 @@ function Hud.start()
 	-- Remplacé par la barre d'état en bas au milieu (StatusBar) ; gardé caché pour ses mises à jour.
 	stats.Visible = false
 	Theme.listLayout(stats, 2)
-	local levelLabel = statLine(stats, 1, 24, CREAM)
-	local classLabel = statLine(stats, 2, 15, Color3.fromRGB(225, 215, 190))
+	local levelLabel = statLine(stats, 1, 24, Theme.night.text)
+	local classLabel = statLine(stats, 2, 15, Theme.night.muted)
 	local xpBack = Instance.new("Frame")
-	xpBack.BackgroundColor3 = SHADOW
+	xpBack.BackgroundColor3 = Theme.night.panel
 	xpBack.BackgroundTransparency = 0.5
 	xpBack.BorderSizePixel = 0
 	xpBack.Size = UDim2.new(1, 0, 0, 6)
@@ -169,14 +173,14 @@ function Hud.start()
 	xpBack.Parent = stats
 	Theme.corner(xpBack, 3)
 	local xpFill = Instance.new("Frame")
-	xpFill.BackgroundColor3 = GOLD
+	xpFill.BackgroundColor3 = Theme.night.warn
 	xpFill.BorderSizePixel = 0
 	xpFill.Size = UDim2.fromScale(0, 1)
 	xpFill.Parent = xpBack
 	Theme.corner(xpFill, 3)
-	local xpLabel = statLine(stats, 4, 13, Color3.fromRGB(225, 215, 190))
-	local ecusLabel = statLine(stats, 5, 17, GOLD)
-	local badge = statLine(stats, 6, 14, Color3.fromRGB(170, 235, 170))
+	local xpLabel = statLine(stats, 4, 13, Theme.night.muted)
+	local ecusLabel = statLine(stats, 5, 17, Theme.night.warn)
+	local badge = statLine(stats, 6, 14, Theme.night.good)
 
 	local function renderStats()
 		local player = State.player
@@ -197,17 +201,7 @@ function Hud.start()
 			else Strings.get("hud_no_class")
 	end
 
-	-- Menu latéral : une flèche au bord droit ouvre une colonne de boutons qui glisse depuis la droite.
 	local studio = RunService:IsStudio()
-	local column = Instance.new("Frame")
-	column.BackgroundTransparency = 1
-	column.AnchorPoint = Vector2.new(1, 0.5)
-	column.Position = UDim2.new(1, 240, 0.5, 0)
-	column.Size = UDim2.fromOffset(200, 0)
-	column.AutomaticSize = Enum.AutomaticSize.Y
-	column.Parent = gui
-	Theme.listLayout(column, 8)
-
 	-- Menu effectif : la table MENU, avec les pages optionnelles activées insérées juste après « Classes ».
 	-- Sans drapeau actif, le menu est exactement MENU.
 	local features = require(Shared.data.ServerConfig).features
@@ -237,31 +231,16 @@ function Hud.start()
 		end
 	end
 
-	local menuButtons: { [string]: TextButton } = {}
-	for index, entry in menu do
+	local function available(entry: any): boolean
+		if entry.studioOnly == true and not studio then
+			return false
+		end
+		-- attribute : posé par le serveur sur les seuls joueurs autorisés.
+		return entry.attribute == nil or Players.LocalPlayer:GetAttribute(entry.attribute) == true
+	end
+	for _, entry in menu do
 		if entry.studioOnly ~= true or studio then
 			PageManager.register(gui, entry.id, entry.key, entry.build)
-		end
-		if (entry.studioOnly ~= true or studio) and entry.hidden ~= true then
-			local caption = Strings.get(entry.key)
-			if not UserInputService.TouchEnabled then
-				caption = caption .. "  [" .. entry.shortcut.Name .. "]"
-			end
-			local button = Theme.button(column, caption, LEATHER, UDim2.new(1, 0, 0, 46))
-			button.LayoutOrder = index
-			button.Activated:Connect(function()
-				PageManager.toggle(entry.id)
-			end)
-			menuButtons[entry.id] = button
-			local attribute: string? = (entry :: any).attribute
-			if attribute then
-				local player = Players.LocalPlayer
-				local function show()
-					button.Visible = player:GetAttribute(attribute) == true
-				end
-				player:GetAttributeChangedSignal(attribute):Connect(show)
-				show()
-			end
 		end
 	end
 	TestPage.setRefresh(PageManager.refresh)
@@ -284,32 +263,74 @@ function Hud.start()
 		end
 	end
 
-	local open = false
-	local tween = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	local handle = Theme.button(gui, "◀", LEATHER, UDim2.fromOffset(30, 64))
-	handle.AnchorPoint = Vector2.new(1, 0.5)
-	handle.Position = UDim2.new(1, -6, 0.5, 0)
-	handle.TextSize = 20
-	handle.ZIndex = 10
-	local function setOpen(value: boolean)
-		open = value
-		handle.Text = if open then "▶" else "◀"
-		TweenService:Create(column, tween, {
-			Position = if open then UDim2.new(1, -44, 0.5, 0) else UDim2.new(1, 240, 0.5, 0),
-		}):Play()
+	-- Entrées de la roue, relues à chaque ouverture : un accès donné en cours de partie apparaît tout de suite.
+	local settings = MenuEntries.isEnabled(features, "settingsScreen")
+	local function wheelEntries(): { MarkMenu.Entry }
+		local byId: { [string]: MarkMenu.Entry } = {}
+		local ids: { string } = {}
+		local function add(entry: MarkMenu.Entry)
+			byId[entry.id] = entry
+			table.insert(ids, entry.id)
+		end
+		for _, entry in menu do
+			if entry.hidden ~= true and available(entry) then
+				local id: string = entry.id
+				local shortcut: Enum.KeyCode = entry.shortcut
+				add({
+					id = id,
+					caption = Strings.get(entry.key),
+					hint = if keyboard() and shortcut ~= UNKNOWN then `[{shortcut.Name}]` else nil,
+					shapes = Glyphs.get(id),
+					choose = function()
+						PageManager.open(id)
+					end,
+				})
+			end
+		end
+		add({
+			id = "map",
+			caption = Texte.get("interfaces_menu_carte"),
+			shapes = Glyphs.get("map"),
+			choose = function()
+				Minimap.open()
+			end,
+		})
+		if MarkMenu.hasWheel("emotes") then
+			add({
+				id = "emotes",
+				caption = Texte.get("interfaces_menu_gestes"),
+				hint = if keyboard() then "[O]" else nil,
+				shapes = Glyphs.get("emotes"),
+				wheel = "emotes",
+			})
+		end
+		if settings then
+			add({
+				id = "settings",
+				caption = Strings.get("ui_reglages_titre"),
+				shapes = Glyphs.get("settings"),
+				choose = function()
+					local screen = requireOptional("SettingsScreen", function()
+						return require(script.Parent.SettingsScreen)
+					end)
+					if screen ~= nil then
+						screen.open()
+					end
+				end,
+			})
+		end
+		local result: { MarkMenu.Entry } = {}
+		for _, id in MenuEntries.wheel(ids) do
+			table.insert(result, byId[id])
+		end
+		return result
 	end
-	handle.Activated:Connect(function()
-		setOpen(not open)
-	end)
-
-	PageManager.onChange(function(id: string?)
-		if id ~= nil and open then
-			setOpen(false)
-		end
-		for buttonId, button in menuButtons do
-			button.BackgroundColor3 = if buttonId == id then Theme.colors.accent else LEATHER
-		end
-	end)
+	MarkMenu.addWheel("menu", {
+		key = Enum.KeyCode.H,
+		pad = Enum.KeyCode.DPadUp,
+		entries = wheelEntries,
+	})
+	MarkMenu.start()
 
 	UserInputService.InputBegan:Connect(function(input: InputObject)
 		-- Les raccourcis marchent même si une autre action a consommé la touche ;
@@ -324,13 +345,17 @@ function Hud.start()
 			focused:ReleaseFocus()
 		end
 		for _, entry in menu do
-			local button: TextButton? = menuButtons[entry.id]
-			if input.KeyCode == entry.shortcut and button ~= nil and button.Visible then
+			if
+				input.KeyCode == entry.shortcut
+				and input.KeyCode ~= UNKNOWN
+				and entry.hidden ~= true
+				and available(entry)
+			then
 				PageManager.toggle(entry.id)
 			end
 		end
 		if input.KeyCode == Enum.KeyCode.Escape then
-			PageManager.close()
+			PageManager.dismiss()
 		end
 	end)
 

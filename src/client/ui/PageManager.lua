@@ -1,11 +1,17 @@
 --!strict
 -- Pages plein écran partagées (inventaire, personnage, classes, test) : une seule page ouverte à la fois,
 -- ouverture par bouton ou raccourci clavier, fermeture par la croix ou en rappuyant sur le raccourci.
+--
+-- Une ouverture passe par le « portier » (setGate) s'il existe : InterfaceGestures y joue le geste du corps, puis
+-- laisse la page prendre la place de l'objet tenu (`origin`, en pixels de l'écran entier). Sans portier, la page
+-- s'ouvre tout de suite, comme avant.
 
 local GuiService = game:GetService("GuiService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
-local Strings = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").data.Strings)
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
+local GestureTimeline = require(Shared.logic.GestureTimeline)
 local Theme = require(script.Parent.Theme)
 
 export type Page = {
@@ -13,6 +19,15 @@ export type Page = {
 	titleKey: string,
 	build: (content: ScrollingFrame) -> (),
 	refresh: (() -> ())?,
+}
+
+-- Rectangle de l'écran entier (barre du haut comprise), comme Camera:WorldToViewportPoint.
+export type Rect = { x: number, y: number, w: number, h: number }
+
+export type Gate = {
+	-- Appelle `proceed` une seule fois quand l'interface peut s'afficher ; ne l'appelle pas si l'ouverture est annulée.
+	open: (id: string, proceed: (origin: Rect?) -> ()) -> (),
+	closed: (id: string) -> (),
 }
 
 local PageManager = {}
@@ -33,6 +48,8 @@ type Rest = {
 	bgTransparency: number,
 	stroke: UIStroke?,
 	strokeTransparency: number,
+	-- Place de l'objet dont la page est sortie : elle y retourne en se fermant.
+	origin: Rect?,
 }
 
 local rests: { [string]: Rest } = {}
@@ -46,13 +63,78 @@ local frames: { [string]: Frame } = {}
 local current: string? = nil
 local overlay: GuiObject? = nil
 local listeners: { (id: string?) -> () } = {}
+local captured: string? = nil
+local dismissCaptured: (() -> ())? = nil
+local gate: Gate? = nil
 
 function PageManager.onChange(callback: (id: string?) -> ())
 	table.insert(listeners, callback)
 end
 
+-- Interface ouverte : une page, ou ce qui a pris l'écran avec capture() (menu en rond, carte). Tant que cette
+-- fonction ne renvoie pas nil, la souris est libre et le combat ne lit pas les clics.
 function PageManager.current(): string?
+	return current or captured
+end
+
+-- Page réellement ouverte, sans compter les captures.
+function PageManager.page(): string?
 	return current
+end
+
+-- Réserve l'écran pour une interface qui n'est pas une page. `onDismiss` la ferme (coup reçu, Échap, page ouverte).
+-- `release` ne rend que sa propre réservation.
+function PageManager.capture(name: string, onDismiss: (() -> ())?)
+	if captured ~= nil and captured ~= name then
+		PageManager.dismissCaptured()
+	end
+	captured = name
+	dismissCaptured = onDismiss
+end
+
+function PageManager.release(name: string)
+	if captured == name then
+		captured = nil
+		dismissCaptured = nil
+	end
+end
+
+function PageManager.dismissCaptured()
+	local callback = dismissCaptured
+	captured = nil
+	dismissCaptured = nil
+	if callback ~= nil then
+		callback()
+	end
+end
+
+-- Range tout ce qui est ouvert : page, carte, menu en rond.
+function PageManager.dismiss()
+	PageManager.dismissCaptured()
+	if current ~= nil then
+		PageManager.close()
+	end
+end
+
+function PageManager.setGate(value: Gate?)
+	gate = value
+end
+
+-- Fait passer une ouverture par le portier ; sert aussi aux interfaces hors des pages (la carte).
+function PageManager.request(id: string, proceed: (origin: Rect?) -> ())
+	local guard = gate
+	if guard == nil then
+		proceed(nil)
+		return
+	end
+	guard.open(id, proceed)
+end
+
+-- À appeler quand une interface ouverte avec request() se ferme.
+function PageManager.finished(id: string)
+	if gate ~= nil then
+		gate.closed(id)
+	end
 end
 
 function PageManager.register(
@@ -98,6 +180,10 @@ function PageManager.register(
 
 	local header = Theme.frame(window, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 46))
 	Theme.corner(header, 12)
+	-- Tranche dorée mate du livre d'ivoire, sous l'en-tête.
+	local edge = Theme.frame(header, Theme.colors.trim, UDim2.new(1, 0, 0, 2))
+	edge.AnchorPoint = Vector2.new(0, 1)
+	edge.Position = UDim2.fromScale(0, 1)
 	local title = Theme.title(header, Strings.get(titleKey))
 	title.Position = UDim2.fromOffset(16, 0)
 	title.Size = UDim2.new(1, -70, 1, 0)
@@ -189,13 +275,35 @@ local function play(instance: Instance, duration: number, goal: { [string]: any 
 	return tween
 end
 
+-- Position et échelle d'une fenêtre qui couvre exactement `origin` (place de l'objet tenu).
+local function placeOver(rest: Rest, origin: Rect): (UDim2, number)
+	local parent = rest.window.Parent :: GuiObject
+	local size = rest.window.AbsoluteSize / math.max(rest.scale.Scale, 0.01)
+	local at = GestureTimeline.cover(
+		{ w = math.max(size.X, 1), h = math.max(size.Y, 1) },
+		origin,
+		parent.AbsolutePosition.X,
+		-- AbsolutePosition part du bas de la barre de Roblox ; `origin` part du haut de l'écran.
+		parent.AbsolutePosition.Y + GuiService:GetGuiInset().Y
+	)
+	return UDim2.fromOffset(at.x, at.y), at.scale
+end
+
 -- Fenêtre : transparence, échelle et glissement entre l'état « caché » et l'état d'origine.
 local function animateWindow(rest: Rest, opening: boolean, duration: number): Tween
 	local hiddenPosition = rest.position + UDim2.fromOffset(0, SLIDE_PX)
+	local hiddenScale = START_SCALE
+	local hiddenTransparency = 1
+	local origin = rest.origin
+	if origin ~= nil then
+		-- Sortie d'un objet : la page est déjà opaque, elle grandit depuis lui.
+		hiddenPosition, hiddenScale = placeOver(rest, origin)
+		hiddenTransparency = rest.bgTransparency
+	end
 	if opening then
-		rest.window.BackgroundTransparency = 1
+		rest.window.BackgroundTransparency = hiddenTransparency
 		rest.window.Position = hiddenPosition
-		rest.scale.Scale = START_SCALE
+		rest.scale.Scale = hiddenScale
 		if rest.stroke ~= nil then
 			rest.stroke.Transparency = 1
 		end
@@ -207,9 +315,9 @@ local function animateWindow(rest: Rest, opening: boolean, duration: number): Tw
 			{ Transparency = if opening then rest.strokeTransparency else 1 }
 		)
 	end
-	play(rest.scale, duration, { Scale = if opening then 1 else START_SCALE })
+	play(rest.scale, duration, { Scale = if opening then 1 else hiddenScale })
 	return play(rest.window, duration, {
-		BackgroundTransparency = if opening then rest.bgTransparency else 1,
+		BackgroundTransparency = if opening then rest.bgTransparency else hiddenTransparency,
 		Position = if opening then rest.position else hiddenPosition,
 	})
 end
@@ -225,14 +333,12 @@ function PageManager.refresh()
 	pages[id].build(content)
 end
 
-function PageManager.open(id: string)
-	if pages[id] == nil then
-		return
-	end
+local function show(id: string, origin: Rect?)
 	local backdrop = overlay :: GuiObject
 	local wasVisible = backdrop.Visible
 	settle()
 	current = id
+	rests[id].origin = origin
 	for pageId, frame in frames do
 		frame.Visible = pageId == id
 	end
@@ -248,6 +354,21 @@ function PageManager.open(id: string)
 	for _, callback in listeners do
 		callback(id)
 	end
+end
+
+-- Ouvre une page. Passer d'une page à une autre est immédiat : la main tient déjà quelque chose.
+function PageManager.open(id: string)
+	if pages[id] == nil then
+		return
+	end
+	PageManager.dismissCaptured()
+	if current ~= nil then
+		show(id, nil)
+		return
+	end
+	PageManager.request(id, function(origin: Rect?)
+		show(id, origin)
+	end)
 end
 
 function PageManager.close()
@@ -282,6 +403,9 @@ function PageManager.close()
 	end
 	for _, callback in listeners do
 		callback(nil)
+	end
+	if previous ~= nil then
+		PageManager.finished(previous)
 	end
 end
 

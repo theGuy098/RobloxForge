@@ -34,7 +34,6 @@ export type Handle = {
 	connection: RBXScriptConnection,
 }
 
-local PANEL = Color3.fromRGB(18, 18, 22)
 local PANEL_TRANSPARENCY = 0.4
 local PRESSED_TRANSPARENCY = 0.15
 -- Un bouton enfoncé rétrécit un peu : le pouce sent la pression sans cacher la case.
@@ -87,7 +86,7 @@ local function createButton(handle: Handle, id: string): TextButton
 	button.Name = id
 	button.Text = ""
 	button.AutoButtonColor = false
-	button.BackgroundColor3 = PANEL
+	button.BackgroundColor3 = Theme.night.panel
 	button.BackgroundTransparency = PANEL_TRANSPARENCY
 	button.BorderSizePixel = 0
 	button.ClipsDescendants = true
@@ -116,7 +115,7 @@ local function createButton(handle: Handle, id: string): TextButton
 
 	-- Voile de recharge : il descend de haut en bas et s'efface quand la compétence est prête.
 	local shade = Instance.new("Frame")
-	shade.BackgroundColor3 = Color3.new(0, 0, 0)
+	shade.BackgroundColor3 = Theme.night.shade
 	shade.BackgroundTransparency = 0.35
 	shade.BorderSizePixel = 0
 	shade.AnchorPoint = Vector2.new(0, 1)
