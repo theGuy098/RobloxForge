@@ -12,7 +12,7 @@ La référence de fond reste `PLAN_DIRECTEUR.md` et `REFONTE_CARTE.md`. En cas d
 
 ---
 
-> **Période du 23 au 26 décembre, vers 20 h : Atelier est arrêté par sa limite hebdomadaire.** Studio est seul et fait aussi la 3D indispensable, d'abord le village du Val d'Aube, dans `art/export/carte/val_daube_village/`. Il ne touche pas aux chantiers commencés par Atelier. Ensuite, la répartition ci-dessous reprend. Fonctionnement permanent, jusqu'à la fin du jeu.
+> **Période du 23 au 26 décembre, 21 h : Atelier est arrêté par sa limite hebdomadaire.** Studio est seul et fait aussi la 3D indispensable, d'abord le village du Val d'Aube, dans `art/export/carte/val_daube_village/`. Il ne touche pas aux chantiers commencés par Atelier. Ensuite, la répartition ci-dessous reprend. Fonctionnement permanent, jusqu'à la fin du jeu.
 
 ## 1. Comment on se passe le travail
 

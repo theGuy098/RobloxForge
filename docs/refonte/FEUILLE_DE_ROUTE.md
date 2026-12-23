@@ -1,0 +1,87 @@
+# Feuille de route : finir le premier continent, étape par étape
+
+Créée le 23 décembre 2026 à la demande du créateur : savoir exactement quoi faire, et dans quel ordre. **C'est la liste qui commande le travail**, à chaque réveil. Le fond reste dans `PLAN_DIRECTEUR.md` et `REFONTE_CARTE.md`.
+
+**Mode d'emploi**
+- On prend la première étape libre dont les dépendances sont faites. On ne saute pas de jalon.
+- États : `FAIT` (relu et enregistré), `EN COURS` (agent nommé), `À FAIRE`, `ATELIER` (3D, session du nuage).
+- Modèles : **opus** pour les grosses tâches, **sonnet** pour les moyennes et petites. Un domaine par agent, jamais deux sur les mêmes fichiers.
+- Une étape n'est `FAIT` qu'avec sa preuve : tests verts, capture regardée, place enregistrée, GitHub à jour.
+
+---
+
+## Jalon 1. Le socle technique
+| N° | Étape | Qui | Dépend de | Fini quand | État |
+|---|---|---|---|---|---|
+| 1.1 | Fusionner le code des deux sessions | opus | | toute la suite de tests passe | EN COURS (`fusion`) |
+| 1.2 | Brancher interface, histoire, mort, atelier, dangers (drapeaux) | pilote | 1.1 | drapeaux allumés un par un, tests verts | À FAIRE |
+| 1.3 | Trier le code : ce qui part dans la place, ce qui reste en réserve | pilote | 1.1 | liste écrite, aucun ancien monde chargé | À FAIRE |
+| 1.4 | Envoyer le code dans Studio et contrôler le démarrage | pilote | 1.2, 1.3 | aucune erreur au chargement | À FAIRE |
+| 1.5 | Terrain par morceaux autour des joueurs, et horizon lointain | opus | | on traverse le continent sans trou, coût mesuré | EN COURS (`terrain_monde`) |
+| 1.6 | Progression, prix et butin réglés sur le plan (niveau 20 en 2 h 30) | sonnet | | simulations vertes | FAIT hors jeu (niveau 20 en 2,52 h) ; vente des matériaux en cours de réglage |
+| 1.7 | Lumière : rendu des shaders dans tout le jeu, saturation +15 % | opus | | 8,5 sur 10 sur huit heures et trois lieux | EN COURS (`lumiere_monde`) |
+| 1.8 | Chaîne d'import et de pose des modèles | opus | | un lot posé sans retouche à la main | FAIT, à compléter par les intérieurs |
+| 1.9 | Textures des bâtiments en ligne et installées | opus | | 41 matières nettes dans Studio | installées, à regarder de près (`pose`) |
+| **1.11** | **Interface mobile : contrôle automatique des chevauchements, puis corrections** (`INTERFACE_MOBILE.md`) | opus | 1.1 | zéro chevauchement sur 11 écrans et tous les états, captures regardées | À FAIRE, dès la fusion |
+| 1.12 | Publication privée régulière pour le téléphone du créateur | pilote | | une version par étape visible, liste de ce qu'il faut essayer | EN COURS (première : 23 décembre, 19 h 48, balade au Val d'Aube) |
+| **1.13** | **Végétation refaite et vent global** (`VEGETATION.md`) : herbe en vraie géométrie, feuillages, os, distribution, niveaux de détail | opus | | critères du §8 du cahier, vus dans six lieux | EN COURS (`vegetation`) |
+| 1.10 | Textes en français et en anglais par clés | sonnet | 1.1 | aucun texte visible en dur | À FAIRE |
+
+## Jalon 2. Les deux premières heures, parfaites (Val d'Aube)
+| N° | Étape | Qui | Dépend de | Fini quand | État |
+|---|---|---|---|---|---|
+| 2.1 | Terrain, rivière et routes jusqu'à la porte d'Auréval | opus | | aucun trou, pentes praticables | FAIT |
+| 2.2 | Colosse tombé posé, on peut monter dessus | opus | 1.8 | trajet calculé, version corrigée | EN COURS (`pose`) |
+| 2.3 | Végétation : bosquets, bois dense, haies, buissons, fleurs | opus | 2.1 | belle du ciel et du sol, budget tenu | EN COURS (`pose`) |
+| 2.4 | Import du village : forge, auberge, halle, clocher, 5 maisons | opus | 1.8 | planche relue | EN COURS (`pose`) |
+| 2.5 | Plan et pose du village autour de la place | opus | 2.4 | on fait le tour à pied sans mur invisible | À FAIRE |
+| 2.6 | Charrette de Nell, deux ponts de route | sonnet | | posés, contrôlés | EN COURS (`petits_modeles`) |
+| 2.7 | 18 autres maisons, maison de la Doyenne, toits abîmés, ferme brûlée, champs, voiture blanche | ATELIER | | `PRÊT` | ATELIER |
+| 2.8 | Habitants : Haldren, Odile, Nils et 40 villageois, visages, journées, répliques | sonnet | 1.1 | chacun a un lieu, un horaire, une voix | À FAIRE |
+| 2.9 | Monstres du Val d'Aube (8, déjà refaits) : repaires, traces, comportements | sonnet | 1.4, 2.3 | niveaux 1 à 20 couverts | À FAIRE |
+| 2.10 | Récolte, pêche, animaux | sonnet | 1.4, 2.3 | ressources du plan présentes | À FAIRE |
+| 2.11 | Forge en cinq gestes, avec ses animations | opus | 1.4, 2.4 | première arme forgée et nommée | À FAIRE |
+| 2.12 | Cuisine et repas partagé | sonnet | 1.4 | la soupe de `c0_03` se joue à plusieurs | À FAIRE |
+| 2.13 | L'ouverture de 4 minutes : fête, ciel qui se fend, Colosse, marque | opus | 2.5, 1.4 | jouée en entier, version calme comprise | À FAIRE |
+| 2.14 | La Fêlure dans le ciel | sonnet | 1.7 | visible partout, discrète le jour | À FAIRE |
+| 2.15 | Brèchemoulin : pose, marché, moulin | opus | 2.6, ATELIER | on y vend sa farine | À FAIRE |
+| 2.16 | Donjons : moteur commun, puis la Cave qui respire et le Dormeur | opus | | 1 à 5 joueurs, choix final | EN COURS (`donjons`) |
+| 2.17 | Les dix quêtes du prologue, de bout en bout | opus | 1.4, 2.5 à 2.16 | jouées par simulation, puis en vrai | À FAIRE (textes écrits par Atelier) |
+| 2.18 | Sons et musique du Val d'Aube | sonnet | 2.5 | ambiance, thème, cloche fêlée | À FAIRE |
+| 2.19 | Mesures sur téléphone et corrections | pilote | tout | 30 images par seconde | À FAIRE |
+| **2.20** | **Essai du créateur sur son téléphone** | créateur | 2.19 | les critères du plan §23 | À FAIRE |
+
+## Jalon 3. Auréval et la vie commune (chapitre 1)
+| N° | Étape | Qui | État |
+|---|---|---|---|
+| 3.1 | Auréval : quartier des Portes, Grand Marché, Enclumes (immeubles déjà faits) | opus, ATELIER | À FAIRE |
+| 3.2 | Bibliothèque, Tour et cathédrale : lieux séparés, extérieurs allégés | opus, ATELIER | À FAIRE |
+| 3.3 | Tour de la Guilde : inscription, rangs, contrats, taverne | opus | À FAIRE |
+| 3.4 | Factions publiques, réputation par ville, amitié | opus | À FAIRE |
+| 3.5 | Marché par ville, coffres, passeurs, mules | opus | À FAIRE |
+| 3.6 | Groupe, roue de phrases, échanges | sonnet | À FAIRE |
+| 3.7 | Hautépine, Marches Sylvestres, règle de brume | opus, ATELIER | À FAIRE |
+| 3.8 | Donjon de la Sylve, chapitre 1 complet | opus | À FAIRE (textes écrits par Atelier) |
+
+## Jalon 4. Le monde s'ouvre (chapitres 2 et 3)
+4.1 Côte des Brisants, Port-de-Mareval, Anse, marées · 4.2 Basses-Fanges, Croquevase, vase et vapeurs · 4.3 zones de combat, crime, prison (règles écrites par Atelier) · 4.4 boutiques louées, contrats entre joueurs · 4.5 faction secrète, enquêtes, marché des informations · 4.6 premier grand chantier, le Pas des Roseaux · 4.7 quêtes rares et secrets personnels · 4.8 donjons du Phare et des Noyés · 4.9 chapitres 2 et 3.
+
+## Jalon 5. Les guildes (chapitres 4 et 5)
+5.1 Steppes d'Ocre, Selvent, vent, montures · 5.2 Mer de Sable, Cantelame, chaleur et tempêtes · 5.3 guildes, étage privé, coffre, boss de guilde · 5.4 huit lieux à tenir · 5.5 évolutions du niveau 100 · 5.6 gravure, Réserve interdite · 5.7 Kourgane, Archives, chapitres 4 et 5.
+
+## Jalon 6. L'hiver et le feu (chapitres 6 et 7)
+6.1 Couronne Blanche, Vigile, froid · 6.2 hospice et cloître · 6.3 villes attaquées, Fêlure ouverte, boss de monde · 6.4 Verte Démesure, Feuillancre, Cruxmont · 6.5 Terres de Braise, Brasillon, air brûlant · 6.6 chefs-d'œuvre, paris de forge, maître et apprenti · 6.7 quatre donjons, chapitres 6 et 7.
+
+## Jalon 7. La fin du continent (chapitre 8)
+7.1 Confins Brisés, fractures · 7.2 Enclume Fendue · 7.3 prison, crypte, combat final, trois fins · 7.4 épilogue et cloche refondue · 7.5 chemin du Revenant, septième devise · 7.6 Salle des Chroniques.
+
+## Jalon 8. Finitions et sortie
+8.1 les 104 monstres (26 faits, 78 à faire par ATELIER) · 8.2 300 petits repères de route, 400 découvertes · 8.3 équilibrage complet par simulation · 8.4 anglais relu · 8.5 performances sur téléphone, région par région · 8.6 fêtes de saison · 8.7 règles Roblox, questionnaire, page du jeu · 8.8 accord du créateur, puis sortie.
+
+---
+
+## Ordre des prochains lancements
+1. En cours ce soir : `fusion`, `lumiere_monde`, `pose`, `terrain_monde`, `donjons`, `equilibrage`, `petits_modeles`.
+2. Dès que 1.1 est relu : 1.2, 1.3, 1.4 (pilote), puis 2.8 et 1.10 (sonnet), 2.5 (opus).
+3. Dès que le village est posé : 2.11, 2.13 (opus), 2.9, 2.10, 2.12, 2.14, 2.18 (sonnet).
+4. Jalon 2 terminé : essai du créateur **avant** d'ouvrir le jalon 3.

@@ -1,0 +1,31 @@
+# Retours de Studio sur les lots 3D
+
+Écrit par la session Studio, pour la session Atelier. Un lot est `POSÉ` quand il a été envoyé, posé et regardé dans Roblox Studio ; sinon `À REPRENDRE`, avec la mesure. Un lot absent de ce tableau n'a pas encore été regardé.
+
+## Lots regardés
+
+| Lot | État | Mesures et raisons |
+|---|---|---|
+| Colosse tombé (4 parties, première version) | **POSÉ**, à remplacer par la version corrigée | Échelle, noms de pièces et repère justes. Faces manquantes confirmées en image : le haut d'un bras disparaissait à hauteur de joueur (coque `RockB` ouverte). `MeshPart.DoubleSided` le répare. Voir le détail plus bas. |
+
+### Colosse, détail
+- **Envers visible** (pire vue, sans regarder par-dessous) : haut 14,0 % (`RockB`, `Trim`), bas 9,9 % (`Rock`, `RockB`), tête 4,7 % (`Trim`), mains 4,0 à 4,5 % (`Trim`).
+- **Relief** : le modèle demande un sol plat sur 416 × 356 studs. La colline réelle passait jusqu'à 31 studs plus bas que ce plan sous les extrémités (5,8 en moyenne). Studio a aplani le terrain à 120 studs, avec un talus de 110 (`tools/studio/asseoir_modele.luau`). Pour un grand modèle couché, prévoir 20 à 30 studs de terre sous les extrémités.
+- **Bord de la terre remuée** (`Earth`) : vu d'en haut, il finit en dents de scie, bien visibles. Un bord qui s'enfonce de 2 à 3 studs sous le sol cacherait la coupe.
+- **Montée** : les 65 marches du manifeste existent, les points `acces_*` tombent exactement dessus. Une seule marche dépasse 45° (62°, au coude). Le calcul de chemin de Roblox (personnage de 5 studs, saut permis) atteint les six points `acces_*` depuis le sol : torse en 4 sauts, cuisse en 11. Pas encore essayée avec un vrai personnage.
+- **Couleur** : `Rock` (214, 201, 172) en `Limestone` sort presque blanc au soleil de midi. À rejuger avec la lumière définitive et la texture `RF_pierre_lisse`.
+
+## Règles générales mesurées
+
+1. **Demi-tour à l'import.** Roblox tourne tous les maillages de 180° autour de la verticale : une pièce écrite en (x, z) arrive en (−x, −z). L'installateur le corrige. Ne changez rien : façade vers −Y dans Blender, soit +Z dans Roblox.
+2. **L'envers des faces est invisible**, même si le matériau du GLB dit `doubleSided` : Roblox ignore ce réglage. Studio peut forcer la double face pièce par pièce. C'est un secours pour les lots `À CORRIGER`, pas une règle : une coque fermée reste préférable.
+3. **Vue de dessous.** Pour un modèle posé au sol, une base ouverte n'est pas un défaut. Le contrôle de Studio ignore ces vues, sauf si le manifeste dit `hors_sol: true`.
+4. **Couleurs et matières** : elles arrivent toutes grises, Studio les remet d'après le manifeste. Les champs `matieres` et `textures` de `val_daube_village`, ou `pieces` de `val_daube_nature`, sont les plus sûrs. Avec `couleurs_defaut` seul, Studio devine la matière.
+5. **Angles** : `rz` est en radians dans `steppe_desert`, en degrés ailleurs. Merci d'écrire `rot_z` en degrés partout.
+6. **Nombre de pièces** : chaque pièce coûte un appel de dessin. Les maisons du Val d'Aube en ont 12 à 14, pour 6 demandées : 30 maisons feraient environ 400 appels sur les 1 000 permis. À réunir quand deux pièces ont la même matière et des couleurs proches.
+7. **Versions lointaines** : dans la place, Studio utilise SLIM, que Roblox calcule lui-même. `_LOD1` et `_LOD2` ne sont donc pas envoyées pour les maisons. Elles restent utiles pour les repères géants visibles à plus de 1 000 studs. SLIM ne se juge qu'en jeu : ce choix reste à confirmer.
+8. **Intérieurs** : posés à la même origine que le bâtiment, dans un modèle à part, pour n'être montrés que de près.
+
+## Pas encore vérifié
+
+Montée avec un vrai personnage, rendu des variantes `RF_`, versions lointaines SLIM en jeu, poids sur téléphone.
