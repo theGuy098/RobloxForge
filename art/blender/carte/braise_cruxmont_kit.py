@@ -15,7 +15,9 @@ from contextlib import contextmanager
 
 import bpy  # avant bmesh : le module bpy autonome l'exige
 import bmesh
+import numpy as np
 from mathutils import Matrix, Vector, noise
+from mathutils.bvhtree import BVHTree
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 BLENDER = os.path.dirname(ICI)
@@ -72,7 +74,7 @@ MODELES = {}
 
 def modele(nom, style, lot, categorie, notes, unique=False, lod2=False, interieur=None, lod=True):
     def deco(fn):
-        MODELES[nom] = dict(nom=nom, style=style, lot=lot, categorie=categorie, notes=notes, unique=unique, lod2=lod2, fn=fn,
+        MODELES[nom] = dict(nom=nom, style=style, lot=lot, categorie=categorie, notes=notes, unique=unique, lod2=lod2 or categorie in ("maison", "bâtiment unique") or nom == "cruxmont_ascenseur_tour", fn=fn,
                             interieur=interieur, lod=lod)
         return fn
     return deco
@@ -185,7 +187,7 @@ class Mo:
         M = Matrix.Translation(c) @ Matrix.Rotation(rad(rot[2]), 4, "Z") @ Matrix.Rotation(rad(rot[1]), 4, "Y") @ Matrix.Rotation(rad(rot[0]), 4, "X")
         x, y, z = t[0] / 2, t[1] / 2, t[2] / 2
         hy = haut if haut_y is None else haut_y
-        if ch <= 0 or self.lod:
+        if ch < ECO.get(self.nom, 1e-6) or self.lod:   # modèles lourds : les petits chanfreins sautent
             b = [M @ V(p) for p in ((-x, -y, -z), (x, -y, -z), (x, y, -z), (-x, y, -z))]
             h = [M @ V(p) for p in ((-x * haut, -y * hy, z), (x * haut, -y * hy, z), (x * haut, y * hy, z), (-x * haut, y * hy, z))]
             return self.hexa(k, b, h)
@@ -278,6 +280,21 @@ class Mo:
             nu, nv = max(2, nu // 2), max(1, nv // 2)
         D.grille(self, k, f, nu, nv, self.T, ferme)
 
+    def nappe(self, k, f, nu, nv, sens):
+        """Feuille simple dont la face regarde du côté de sens(u, v) (vecteur du repère local)."""
+        if self.lod:
+            nu, nv = max(2, nu // 2), max(1, nv // 2)
+        bm = self.bm(k)
+        fixe = bm.faces.layers.int.get("fixe") or bm.faces.layers.int.new("fixe")
+        g = [[self.v(k, f(i / nu, j / nv)) for i in range(nu + 1)] for j in range(nv + 1)]
+        R3 = self.T.to_3x3()
+        for j in range(nv):
+            for i in range(nu):
+                Q = [g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i]]
+                n = (Q[2].co - Q[0].co).cross(Q[3].co - Q[1].co)
+                q = bm.faces.new(Q if n.dot(R3 @ V(sens((i + .5) / nu, (j + .5) / nv))) >= 0 else Q[::-1])
+                q[fixe] = 1
+
     def rivet(self, k, p, d=(0, -1, 0), r=0.22, n=5):
         if self.lod:
             return
@@ -356,12 +373,16 @@ class Mo:
         # sous-face (planches vues d'en dessous) et corps du toit
         m = max(4, nu // 3)
         s = sous or k
-        self.grille(k, lambda u, v: P2(u, v), m, 5)
-        self.grille(s, lambda u, v: P2(1 - u, v) - nor(1 - u, v) * ep_sous, m, 5)
-        for v0 in (0, 1):
-            self.grille(s, lambda u, t: P2(u, v0) - nor(u, v0) * ep_sous * (1 - t), m, 1)
-        for u0 in (0, 1):
-            self.grille(s, lambda v, t: P2(u0, v) - nor(u0, v) * ep_sous * (1 - t), 5, 1)
+        self.dalle(k, s, P2, nor, ep_sous, m, 5)
+
+    def dalle(self, k, s, P2, nor, ep, nu, nv):
+        """Corps d'un toit : dessus en k, dessous et chants en s, chaque feuille tournée vers le dehors."""
+        self.nappe(k, P2, nu, nv, nor)
+        self.nappe(s, lambda u, v: P2(u, v) - nor(u, v) * ep, nu, nv, lambda u, v: -nor(u, v))
+        for w0 in (0, 1):
+            e = 1 - .02 if w0 else .02
+            self.nappe(s, lambda u, t: P2(u, w0) - nor(u, w0) * ep * (1 - t), nu, 1, lambda u, t: (P2(u, w0) - P2(u, e)))
+            self.nappe(s, lambda v, t: P2(w0, v) - nor(w0, v) * ep * (1 - t), nv, 1, lambda v, t: (P2(w0, v) - P2(e, v)))
 
     def drap(self, k, a, b, h, onde=0.35, nb=3, nu=10, nv=4, ep=0.14, effile=0.0, pli=None, creux=0.4):
         """Linge ou cuir pendu entre a et b, hauteur h ; bas ondulé et irrégulier."""
@@ -467,8 +488,8 @@ def matiere(style, k, force=5.0):
     r = n.new("ShaderNodeValToRGB")
     e = r.color_ramp.elements
     e[0].position, e[1].position = 0.3, 0.75
-    e[0].color = tuple(c * 0.45 for c in col[:3]) + (1,)
-    e[1].color = tuple(min(1, c * 1.75) for c in col[:3]) + (1,)
+    e[0].color = tuple(c * 0.5 for c in col[:3]) + (1,)
+    e[1].color = tuple(min(1, c * 1.45) for c in col[:3]) + (1,)
     for g in (g1, g2):
         li.new(co.outputs["Object"], g.inputs["Vector"])
     li.new(g1.outputs["Fac"], add.inputs[0])
@@ -504,7 +525,8 @@ def objets(m, nom, mats=True):
             for v in bm.verts:
                 v.co.z = max(0.0, v.co.z)
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        fixe = bm.faces.layers.int.get("fixe")
+        bmesh.ops.recalc_face_normals(bm, faces=[f for f in bm.faces if not (fixe and f[fixe])])
         bmesh.ops.triangulate(bm, faces=bm.faces)
         bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=0.0004)
         bmesh.ops.triangulate(bm, faces=bm.faces)
@@ -524,20 +546,150 @@ def objets(m, nom, mats=True):
     return racine, tr
 
 
+def regarder(racine, interieur=False, grille=96):
+    """Lance des rayons comme les verrait un joueur (Roblox ne dessine pas l'envers des faces).
+    Rend (triangles, vus de face, vus de dos), un compte par triangle ; triangles = [(objet, indice)]."""
+    P, T, ou, lueur = [], [], [], []
+    for o in racine.children:
+        base = len(P)
+        P += [v.co[:] for v in o.data.vertices]
+        for f in o.data.polygons:
+            T.append([base + i for i in f.vertices])
+            ou.append((o, f.index))
+            lueur.append(o.data.name.startswith("Glow"))
+    arbre = BVHTree.FromPolygons(P, T, epsilon=0.0)
+    face, dos = np.zeros(len(T), int), np.zeros(len(T), int)
+    A = np.array(P)
+    bas, haut = A.min(0), A.max(0)
+    c, t = (bas + haut) / 2, haut - bas
+    R = np.linalg.norm(t) / 2 + 1
+
+    def tirer(o, d, noter=True):
+        for _ in range(6):   # une lueur n'arrête pas le regard : on contrôle aussi ce qu'il y a derrière
+            q, n, i, _d = arbre.ray_cast(o, d)
+            if i is None:
+                return 0
+            e = n.dot(d) > .001
+            if noter:
+                (dos if e else face)[i] += 1
+            if not lueur[i]:
+                return -1 if e else 1
+            o = q + d * .01
+        return 0
+    if not interieur:
+        dirs = [(math.cos(k * TAU / 16 + .03), math.sin(k * TAU / 16 + .03), -.12) for k in range(16)]
+        dirs += [(math.cos(k * TAU / 8 + .4), math.sin(k * TAU / 8 + .4), -1.0) for k in range(8)] + [(.02, .01, -1)]
+        for d in dirs:
+            d = V(d).normalized()
+            u = d.cross(V((0, 0, 1))).normalized()
+            w = u.cross(d)
+            eu, ew = (sum(abs(x[i]) * t[i] / 2 for i in range(3)) for x in (u, w))
+            for a in np.linspace(-eu, eu, grille):
+                for b in np.linspace(-ew, ew, grille):
+                    tirer(V(c) - d * R * 1.2 + u * a + w * b, d)
+        r0 = math.hypot(t[0], t[1]) / 2 + 6
+        yeux = [V((c[0] + r0 * math.cos(k * TAU / 16 + .2), c[1] + r0 * math.sin(k * TAU / 16 + .2), bas[2] + 5)) for k in range(16)]
+        for o in yeux:
+            v = V((c[0], c[1], o.z)) - o
+            l = v.cross(V((0, 0, 1))).normalized()
+            for a in np.linspace(-r0, r0, 60):
+                for h in np.linspace(bas[2] + .6, haut[2], 60):
+                    q = V((c[0], c[1], h)) + l * a - o
+                    tirer(o, q.normalized())
+    else:   # dedans : des yeux répartis dans les pièces, sauf ceux qui tombent dans un volume plein
+        n = 1500
+        D_ = [V((math.cos(i * 2.39996) * math.sqrt(1 - z * z), math.sin(i * 2.39996) * math.sqrt(1 - z * z), z)) for i in range(n) for z in (1 - 2 * (i + .5) / n,)]
+        for i in range(1, 7):
+            for j in range(1, 7):
+                for z in np.arange(bas[2] + 6.6, haut[2], 7):
+                    o = V((bas[0] + t[0] * i / 7, bas[1] + t[1] * j / 7, z))
+                    e = [tirer(o, d, False) for d in D_[::25]]
+                    if e.count(-1) < .12 * len(e):
+                        for d in D_:
+                            tirer(o, d)
+    return ou, face, dos
+
+
+def reparer(racine, interieur=False):
+    """Retourne les faces vues seulement de dos, double celles qui se voient des deux côtés."""
+    ou, face, dos = regarder(racine, interieur)
+    faits = [0, 0]
+    for o in racine.children:
+        I = [(i, face[g], dos[g]) for g, (q, i) in enumerate(ou) if q is o and dos[g]]
+        if not I:
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.faces.ensure_lookup_table()
+        anciennes = list(bm.faces)
+        for i, a, b in I:
+            f = anciennes[i]
+            if a:
+                g = bm.faces.new([bm.verts.new(v.co - f.normal * .03) for v in reversed(f.verts)])   # une vraie petite épaisseur
+                g.smooth, g.material_index = f.smooth, f.material_index
+                faits[1] += 1
+            else:
+                f.normal_flip()
+                faits[0] += 1
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.set_sharp_from_angle(angle=rad(34))
+    return {o.data.name.split(".")[0]: len(o.data.polygons) for o in racine.children}, faits
+
+
 def alleger(racine, tr, cible):
-    """Decimate des pièces trop lourdes pour tenir `cible` triangles."""
+    """Version lointaine : on retire d'abord les morceaux qu'on ne voit presque pas, puis on simplifie s'il le faut."""
     total = sum(tr.values())
     if total <= cible:
         return tr
-    f = cible / total
+    ou, face, dos = regarder(racine, grille=64)
+    vu = face + dos
+    debut, morceaux = 0, []
     for o in racine.children:
-        md = o.modifiers.new("d", "DECIMATE")
-        md.ratio = max(0.05, f)
-        bpy.context.view_layer.objects.active = o
-        bpy.ops.object.modifier_apply(modifier="d")
-        o.data.validate()
-        tr[o.data.name.split(".")[0]] = len(o.data.polygons)
-    return tr
+        n = len(o.data.polygons)
+        pere = list(range(len(o.data.vertices)))
+
+        def chef(i):
+            while pere[i] != i:
+                pere[i] = pere[pere[i]]
+                i = pere[i]
+            return i
+        for f in o.data.polygons:
+            a = chef(f.vertices[0])
+            for v in f.vertices[1:]:
+                pere[chef(v)] = a
+        g = {}
+        for f in o.data.polygons:
+            g.setdefault(chef(f.vertices[0]), []).append(f.index)
+        for F in g.values():
+            morceaux.append((sum(vu[debut + i] for i in F) / len(F) ** .5, o, F, sum(vu[debut + i] for i in F)))
+        debut += n
+    morceaux.sort(key=lambda q: q[0])
+    perdu, limite, out = 0, .07 * vu.sum(), {}
+    for _, o, F, w in morceaux:
+        if total <= cible or perdu + w > limite:
+            break
+        out.setdefault(o.name, set()).update(F)
+        perdu += w
+        total -= len(F)
+    for o in list(racine.children):
+        if o.name in out:
+            bm = bmesh.new()
+            bm.from_mesh(o.data)
+            bm.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in out[o.name]], context="FACES")
+            bm.to_mesh(o.data)
+            bm.free()
+        if not o.data.polygons:
+            bpy.data.objects.remove(o)
+            continue
+        if total > cible * 1.1:
+            md = o.modifiers.new("d", "DECIMATE")
+            md.ratio = max(.05, cible / total)
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier="d")
+            o.data.validate()
+    return {o.data.name.split(".")[0]: len(o.data.polygons) for o in racine.children}
 
 
 def etendue(racine):
@@ -560,6 +712,11 @@ def glb(racine, chemin):
     bpy.context.view_layer.update()
     bpy.ops.export_scene.gltf(filepath=chemin, export_format="GLB", use_selection=True, export_yup=True, export_texcoords=False,
                               export_animations=False, export_image_format="NONE", export_materials="NONE")
+
+
+# modèles trop lourds : seuil de chanfrein sous lequel on fait une boîte simple
+ECO = {"brasillon_maison_jumelle": .16, "brasillon_maison_canal": .19, "brasillon_maison_forgeron": .06, "brasillon_forge_kolven": .22, "brasillon_forge_kolven_interieur": .1,
+       "brasillon_halle_enclumes": .1, "cruxmont_fonderie_oda": .1}
 
 
 def fabriquer(d, lod=0, suffixe=""):
@@ -614,6 +771,7 @@ def exporter(noms):
         reset()
         m = fabriquer(d)
         rac, tr = objets(m, nom)
+        tr, fait = reparer(rac)
         tot = sum(tr.values())
         lim = TRI_UNIQUE if d["unique"] else TRI_COURANT
         budget(nom, tr, lim)
@@ -626,6 +784,7 @@ def exporter(noms):
             reset()
             mi = fabriquer(d, suffixe="_interieur")
             ri, ti = objets(mi, nom + "_interieur")
+            ti, fait_i = reparer(ri, True)
             budget(nom + "_interieur", ti, TRI_UNIQUE if d["unique"] else TRI_COURANT)
             glb(ri, os.path.join(OUT, nom + "_interieur.glb"))
             e["interieur"] = {"fichier": nom + "_interieur.glb", "triangles": {**ti, "total": sum(ti.values())}}
@@ -638,12 +797,13 @@ def exporter(noms):
                 reset()
                 rl, tl = objets(fabriquer(d, niv), nom)
                 tl = alleger(rl, tl, max(60, part * tot))
+                tl, _ = reparer(rl)
                 f = f"{nom}_LOD{niv}.glb"
                 glb(rl, os.path.join(OUT, f))
                 e[cle], e[f"triangles_lod{niv}"] = f, {**tl, "total": sum(tl.values())}
         res.append(e)
         ko = os.path.getsize(os.path.join(OUT, nom + ".glb")) // 1024
-        print(f"{nom:34s} {tot:6d} tris {tr} lod {e.get('triangles_lod1', {}).get('total')} int {e.get('interieur', {}).get('triangles', {}).get('total')} "
+        print(f"{nom:34s} {tot:6d} tris {tr} lod {e.get('triangles_lod1', {}).get('total')}/{e.get('triangles_lod2', {}).get('total')} faces {fait} int {e.get('interieur', {}).get('triangles', {}).get('total')} "
               f"taille {e['taille']} {ko} Ko {time.time() - t0:.1f}s", flush=True)
         manifeste(res)
     return res

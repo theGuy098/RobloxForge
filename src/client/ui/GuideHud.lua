@@ -160,8 +160,8 @@ local function ensureBeacon(): { part: Part, gui: BillboardGui, text: TextLabel 
 	text.Size = UDim2.new(1, 0, 0, 18)
 	text.Font = Theme.fonts.title
 	text.TextSize = 15
-	text.TextColor3 = Theme.colors.cream
-	text.TextStrokeColor3 = Theme.colors.night
+	text.TextColor3 = Theme.night.text
+	text.TextStrokeColor3 = Theme.night.panel
 	text.TextStrokeTransparency = 0.2
 	text.Parent = gui
 	gui.Adornee = part
@@ -295,7 +295,9 @@ local function build(gui: ScreenGui, touch: boolean)
 	arrow.Text = "▲"
 	arrow.Font = Theme.fonts.title
 	arrow.TextSize = ARROW_SIZE
-	arrow.TextColor3 = Theme.colors.accent
+	arrow.TextColor3 = Theme.night.trim
+	arrow.TextStrokeColor3 = Theme.night.panel
+	arrow.TextStrokeTransparency = 0.2
 	arrow.Size = UDim2.fromOffset(ARROW_SIZE, ARROW_SIZE)
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Visible = false

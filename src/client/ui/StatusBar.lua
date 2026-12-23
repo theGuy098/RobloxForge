@@ -1,6 +1,7 @@
 --!strict
 -- Barre d'état en bas au milieu : niveau, classe, argent, barre d'XP, puis vie (rouge) et énergie (bleue)
--- côte à côte. L'énergie est publiée par SkillBar (attribut EnergyRatio du joueur).
+-- côte à côte. Rien ne reste à l'écran : chaque partie n'apparaît que lorsqu'elle change (HudFade, plan directeur §20.5).
+-- L'énergie est publiée par SkillBar (attribut EnergyRatio du joueur).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,14 +10,11 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local State = require(script.Parent.Parent.controllers.State)
+local HudFade = require(script.Parent.HudFade)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
 local StatusBar = {}
-
-local CREAM = Theme.colors.cream
-local GOLD = Theme.colors.cream
-local SHADOW = Theme.colors.night
 
 local function text(
 	parent: Instance,
@@ -28,7 +26,7 @@ local function text(
 	label.AutomaticSize = Enum.AutomaticSize.None
 	label.TextXAlignment = alignment
 	label.TextStrokeTransparency = 0.3
-	label.TextStrokeColor3 = SHADOW
+	label.TextStrokeColor3 = Theme.night.panel
 	label.Font = Theme.fonts.title
 	return label
 end
@@ -41,14 +39,14 @@ local function bar(
 	thin: boolean?
 ): (TextLabel, (ratio: number) -> ())
 	local radius = if thin then 2 else 6
-	local back = Theme.frame(parent, SHADOW, size)
+	local back = Theme.frame(parent, Theme.night.panel, size)
 	back.Position = position
 	back.BackgroundTransparency = 0.2
 	Theme.corner(back, radius)
-	Theme.stroke(back, Theme.colors.stroke, if thin then 1 else 1.5)
+	Theme.stroke(back, Theme.night.trim, if thin then 1 else 1.5)
 	local fill = Theme.frame(back, color, UDim2.fromScale(0, 1))
 	Theme.corner(fill, radius)
-	local label = text(back, if thin then 9 else 12, CREAM, Enum.TextXAlignment.Center)
+	local label = text(back, if thin then 9 else 12, Theme.night.text, Enum.TextXAlignment.Center)
 	label.Visible = thin ~= true
 	label.Size = UDim2.fromScale(1, 1)
 	label.ZIndex = 3
@@ -67,7 +65,7 @@ function StatusBar.start()
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local holder = Theme.frame(gui, SHADOW, UDim2.fromOffset(460, 52))
+	local holder = Theme.frame(gui, Theme.night.panel, UDim2.fromOffset(460, 52))
 	holder.BackgroundTransparency = 1
 	holder.AnchorPoint = Vector2.new(0.5, 1)
 	holder.Position = UDim2.new(0.5, 0, 1, -8)
@@ -77,21 +75,30 @@ function StatusBar.start()
 		holder.Size = TouchMode.size("status")
 	end
 
-	local level = text(holder, 18, CREAM, Enum.TextXAlignment.Left)
+	-- Niveau, classe, argent et expérience ensemble ; vie et énergie chacune de leur côté.
+	local none = Vector2.zero
+	local progress =
+		HudFade.group(holder, "progress", UDim2.new(1, 0, 0, 28), UDim2.fromOffset(0, 0), none)
+	local health =
+		HudFade.group(holder, "health", UDim2.new(0.5, -3, 0, 17), UDim2.fromOffset(0, 33), none)
+	local energyHolder =
+		HudFade.group(holder, "energy", UDim2.new(0.5, -3, 0, 17), UDim2.new(0.5, 3, 0, 33), none)
+
+	local level = text(progress, 18, Theme.night.text, Enum.TextXAlignment.Left)
 	level.Size = UDim2.new(0.34, 0, 0, 22)
-	local class = text(holder, 13, Theme.colors.creamSoft, Enum.TextXAlignment.Center)
+	local class = text(progress, 13, Theme.night.muted, Enum.TextXAlignment.Center)
 	class.Size = UDim2.new(0.32, 0, 0, 22)
 	class.Position = UDim2.fromScale(0.34, 0)
-	local ecus = text(holder, 16, GOLD, Enum.TextXAlignment.Right)
+	local ecus = text(progress, 16, Theme.night.warn, Enum.TextXAlignment.Right)
 	ecus.Size = UDim2.new(0.34, 0, 0, 22)
 	ecus.Position = UDim2.fromScale(0.66, 0)
 
 	local _, setXp =
-		bar(holder, Theme.colors.stroke, UDim2.fromOffset(0, 24), UDim2.new(1, 0, 0, 4), true)
+		bar(progress, Theme.gauge.xp, UDim2.fromOffset(0, 24), UDim2.new(1, 0, 0, 4), true)
 	local healthLabel, setHealth =
-		bar(holder, Theme.colors.life, UDim2.fromOffset(0, 33), UDim2.new(0.5, -3, 0, 17))
+		bar(health, Theme.gauge.health, UDim2.fromOffset(0, 0), UDim2.fromScale(1, 1))
 	local energyLabel, setEnergy =
-		bar(holder, Theme.colors.energy, UDim2.new(0.5, 3, 0, 33), UDim2.new(0.5, -3, 0, 17))
+		bar(energyHolder, Theme.gauge.energy, UDim2.fromOffset(0, 0), UDim2.fromScale(1, 1))
 
 	RunService.Heartbeat:Connect(function()
 		local player = State.player

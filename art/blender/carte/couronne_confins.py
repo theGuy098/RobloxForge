@@ -20,12 +20,16 @@ import couronne_confins_rendu as R  # noqa: E402
 from common import reset  # noqa: E402
 from trees import export_glb, instantiate  # noqa: E402
 from archi_b import apply_decimate  # noqa: E402
+from couronne_confins_lointain import lointain  # noqa: E402
 
 ART = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ART, "export", "carte", "couronne_confins")
 PREV = os.path.join(ART, "preview", "carte")
 LOTS = ("vigile", "montee", "fonderie", "dernier_feu", "village")
 PART_LIMIT = 10000
+
+
+COQUES = ("montee_mat_cloches",)
 
 
 def load(lots):
@@ -46,6 +50,7 @@ def bbox(parts):
 
 
 def export(d):
+    d.setdefault("lod_coques", d["name"].startswith(COQUES))
     q = 1.0
     while True:
         m, parts = build(d, q)
@@ -64,15 +69,28 @@ def export(d):
     export_glb(os.path.join(OUT, d["name"] + ".glb"))
     _, lp = build(d, 0.3, lod=True)
     ltot = sum(p.tris() for p in lp.values())
-    reset()
-    root = instantiate(lp, d["name"])
-    ratio = min(1.0, 0.3 * total / max(ltot, 1))
-    ltris = apply_decimate(root, ratio) if ratio < 0.97 else {o.name: len(o.data.polygons) for o in root.children}
+    if d.get("lod_coques"):  # pieces fines : la decimation les trouerait, on prend les enveloppes
+        lp = lointain(lp, int(total * 0.3))
+        ltris = {k: p.tris() for k, p in lp.items()}
+        reset()
+        instantiate(lp, d["name"])
+    else:
+        reset()
+        root = instantiate(lp, d["name"])
+        ratio = min(1.0, 0.3 * total / max(ltot, 1))
+        ltris = apply_decimate(root, ratio) if ratio < 0.97 else {o.name: len(o.data.polygons) for o in root.children}
     export_glb(os.path.join(OUT, d["name"] + "_LOD1.glb"))
+    _, lp = build(d, 0.3, lod=True)
+    far = lointain(lp, max(int(total * 0.055), 150))
+    l2 = {k: p.tris() for k, p in far.items()}
+    reset()
+    instantiate(far, d["name"])
+    export_glb(os.path.join(OUT, d["name"] + "_LOD2.glb"))
     e = dict(nom=d["name"], lot=d["lot"], type=d["typ"], visitable=d["visit"],
              fichier=d["name"] + ".glb", lod_fichier=d["name"] + "_LOD1.glb",
              triangles=dict(total=total, **tris), triangles_lod1=dict(total=sum(ltris.values()), **ltris),
              taille=[round(b - a, 1) for a, b in box], emprise=dict(x=[round(v, 1) for v in box[0]], y=[round(v, 1) for v in box[1]], z=[round(v, 2) for v in box[2]]),
+             lod2_fichier=d["name"] + "_LOD2.glb", triangles_lod2=dict(total=sum(l2.values()), **l2), facade="-Y",
              couleurs_defaut=colors, biomes=d["biomes"], notes=d["notes"], budget=d["budget"])
     if m.porte:
         e["porte"] = m.porte

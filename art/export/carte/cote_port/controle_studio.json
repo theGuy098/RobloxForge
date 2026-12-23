@@ -1,0 +1,698 @@
+{
+ "anse_chapelle": {
+  "pieces": 7,
+  "triangles": 7948,
+  "envers": 0.0149,
+  "erreurs": [
+   "envers visible 1.5% vers x=-0 y=12 z=15"
+  ]
+ },
+ "anse_chapelle_LOD1": {
+  "pieces": 7,
+  "triangles": 2535,
+  "envers": 0.0288,
+  "erreurs": [
+   "envers visible 2.9% vers x=0 y=14 z=16"
+  ]
+ },
+ "anse_chapelle_LOD2": {
+  "pieces": 6,
+  "triangles": 596,
+  "envers": 0.0298,
+  "erreurs": [
+   "envers visible 3.0% vers x=0 y=14 z=16"
+  ]
+ },
+ "anse_dune_a": {
+  "pieces": 2,
+  "triangles": 1414,
+  "envers": 0.0336,
+  "erreurs": [
+   "envers visible 3.4% vers x=4 y=-3 z=3"
+  ]
+ },
+ "anse_dune_a_LOD1": {
+  "pieces": 2,
+  "triangles": 270,
+  "envers": 0.0094,
+  "erreurs": []
+ },
+ "anse_dune_a_LOD2": {
+  "pieces": 2,
+  "triangles": 105,
+  "envers": 0.0237,
+  "erreurs": [
+   "envers visible 2.4% vers x=-2 y=-0 z=4"
+  ]
+ },
+ "anse_dune_b": {
+  "pieces": 2,
+  "triangles": 868,
+  "envers": 0.0624,
+  "erreurs": [
+   "envers visible 6.2% vers x=0 y=-2 z=2"
+  ]
+ },
+ "anse_dune_b_LOD1": {
+  "pieces": 2,
+  "triangles": 174,
+  "envers": 0.0142,
+  "erreurs": [
+   "envers visible 1.4% vers x=0 y=-2 z=2"
+  ]
+ },
+ "anse_dune_b_LOD2": {
+  "pieces": 2,
+  "triangles": 64,
+  "envers": 0.0266,
+  "erreurs": [
+   "envers visible 2.7% vers x=3 y=-0 z=2"
+  ]
+ },
+ "anse_fumoir": {
+  "pieces": 6,
+  "triangles": 5042,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "anse_fumoir_LOD1": {
+  "pieces": 6,
+  "triangles": 1605,
+  "envers": 0.0068,
+  "erreurs": []
+ },
+ "anse_fumoir_LOD2": {
+  "pieces": 6,
+  "triangles": 372,
+  "envers": 0.0153,
+  "erreurs": [
+   "envers visible 1.5% vers x=1 y=-0 z=23"
+  ]
+ },
+ "anse_maison_1": {
+  "pieces": 6,
+  "triangles": 8186,
+  "envers": 0.0197,
+  "erreurs": [
+   "envers visible 2.0% vers x=1 y=13 z=8"
+  ]
+ },
+ "anse_maison_1_LOD1": {
+  "pieces": 6,
+  "triangles": 2611,
+  "envers": 0.0376,
+  "erreurs": [
+   "envers visible 3.8% vers x=0 y=14 z=10"
+  ]
+ },
+ "anse_maison_1_LOD2": {
+  "pieces": 4,
+  "triangles": 436,
+  "envers": 0.0425,
+  "erreurs": [
+   "envers visible 4.2% vers x=0 y=14 z=10"
+  ]
+ },
+ "anse_maison_2": {
+  "pieces": 6,
+  "triangles": 9516,
+  "envers": 0.0154,
+  "erreurs": [
+   "envers visible 1.5% vers x=1 y=8 z=11"
+  ]
+ },
+ "anse_maison_2_LOD1": {
+  "pieces": 6,
+  "triangles": 3041,
+  "envers": 0.0276,
+  "erreurs": [
+   "envers visible 2.8% vers x=2 y=10 z=12"
+  ]
+ },
+ "anse_maison_2_LOD2": {
+  "pieces": 6,
+  "triangles": 714,
+  "envers": 0.0384,
+  "erreurs": [
+   "envers visible 3.8% vers x=0 y=9 z=12"
+  ]
+ },
+ "anse_maison_3": {
+  "pieces": 6,
+  "triangles": 8624,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "anse_maison_3_LOD1": {
+  "pieces": 6,
+  "triangles": 2184,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "anse_maison_3_LOD2": {
+  "pieces": 6,
+  "triangles": 466,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "anse_maison_4": {
+  "pieces": 6,
+  "triangles": 7218,
+  "envers": 0.0024,
+  "erreurs": []
+ },
+ "anse_maison_4_LOD1": {
+  "pieces": 6,
+  "triangles": 1334,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "anse_maison_4_LOD2": {
+  "pieces": 5,
+  "triangles": 330,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "anse_maison_5": {
+  "pieces": 6,
+  "triangles": 7464,
+  "envers": 0.0052,
+  "erreurs": [
+   "envers visible 0.5% vers x=-10 y=-2 z=8"
+  ]
+ },
+ "anse_maison_5_LOD1": {
+  "pieces": 6,
+  "triangles": 2304,
+  "envers": 0.0052,
+  "erreurs": []
+ },
+ "anse_maison_5_LOD2": {
+  "pieces": 5,
+  "triangles": 300,
+  "envers": 0.0058,
+  "erreurs": []
+ },
+ "anse_sechoir_filets": {
+  "pieces": 3,
+  "triangles": 3200,
+  "envers": 0.0683,
+  "erreurs": [
+   "envers visible 6.8% vers x=-0 y=0 z=5"
+  ]
+ },
+ "anse_sechoir_filets_LOD1": {
+  "pieces": 3,
+  "triangles": 1016,
+  "envers": 0.0843,
+  "erreurs": [
+   "envers visible 8.4% vers x=0 y=0 z=5"
+  ]
+ },
+ "anse_sechoir_filets_LOD2": {
+  "pieces": 3,
+  "triangles": 223,
+  "envers": 0.224,
+  "erreurs": [
+   "envers visible 22.4% vers x=0 y=0 z=4"
+  ]
+ },
+ "anse_sechoir_poisson": {
+  "pieces": 4,
+  "triangles": 1716,
+  "envers": 0.0043,
+  "erreurs": [
+   "envers visible 0.4% vers x=1 y=-0 z=5"
+  ]
+ },
+ "anse_sechoir_poisson_LOD1": {
+  "pieces": 4,
+  "triangles": 546,
+  "envers": 0.0099,
+  "erreurs": []
+ },
+ "anse_sechoir_poisson_LOD2": {
+  "pieces": 4,
+  "triangles": 111,
+  "envers": 0.343,
+  "erreurs": [
+   "envers visible 34.3% vers x=0 y=-0 z=4"
+  ]
+ },
+ "auberge_ancre": {
+  "pieces": 8,
+  "triangles": 19041,
+  "envers": 0.0024,
+  "erreurs": []
+ },
+ "auberge_ancre_LOD1": {
+  "pieces": 8,
+  "triangles": 5523,
+  "envers": 0.0022,
+  "erreurs": []
+ },
+ "auberge_ancre_LOD2": {
+  "pieces": 7,
+  "triangles": 801,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "auberge_ancre_interieur": {
+  "pieces": 8,
+  "triangles": 26330,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "capitainerie": {
+  "pieces": 8,
+  "triangles": 17360,
+  "envers": 0.0018,
+  "erreurs": []
+ },
+ "capitainerie_LOD1": {
+  "pieces": 8,
+  "triangles": 4327,
+  "envers": 0.0025,
+  "erreurs": []
+ },
+ "capitainerie_LOD2": {
+  "pieces": 7,
+  "triangles": 1247,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "capitainerie_interieur": {
+  "pieces": 8,
+  "triangles": 16232,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "chaine_tour_cloche": {
+  "pieces": 8,
+  "triangles": 6382,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "chaine_tour_cloche_LOD1": {
+  "pieces": 8,
+  "triangles": 1462,
+  "envers": 0.0063,
+  "erreurs": []
+ },
+ "chaine_tour_cloche_LOD2": {
+  "pieces": 5,
+  "triangles": 476,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "chaine_tour_treuil": {
+  "pieces": 6,
+  "triangles": 9102,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "chaine_tour_treuil_LOD1": {
+  "pieces": 6,
+  "triangles": 1712,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "chaine_tour_treuil_LOD2": {
+  "pieces": 5,
+  "triangles": 679,
+  "envers": 0.0074,
+  "erreurs": []
+ },
+ "chaine_travee": {
+  "pieces": 4,
+  "triangles": 4498,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "chaine_travee_LOD1": {
+  "pieces": 3,
+  "triangles": 834,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "chaine_travee_LOD2": {
+  "pieces": 1,
+  "triangles": 324,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "chantier_naval_coque": {
+  "pieces": 2,
+  "triangles": 6696,
+  "envers": 0.0033,
+  "erreurs": []
+ },
+ "chantier_naval_coque_LOD1": {
+  "pieces": 2,
+  "triangles": 2140,
+  "envers": 0.0051,
+  "erreurs": []
+ },
+ "chantier_naval_coque_LOD2": {
+  "pieces": 1,
+  "triangles": 1070,
+  "envers": 0.0093,
+  "erreurs": []
+ },
+ "chantier_naval_halle": {
+  "pieces": 7,
+  "triangles": 10396,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "chantier_naval_halle_LOD1": {
+  "pieces": 7,
+  "triangles": 3321,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "chantier_naval_halle_LOD2": {
+  "pieces": 5,
+  "triangles": 762,
+  "envers": 0.0035,
+  "erreurs": []
+ },
+ "mareval_entrepot": {
+  "pieces": 8,
+  "triangles": 19366,
+  "envers": 0.0025,
+  "erreurs": []
+ },
+ "mareval_entrepot_LOD1": {
+  "pieces": 8,
+  "triangles": 3772,
+  "envers": 0.006,
+  "erreurs": []
+ },
+ "mareval_entrepot_LOD2": {
+  "pieces": 5,
+  "triangles": 902,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "mareval_grande_grue": {
+  "pieces": 8,
+  "triangles": 12992,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "mareval_grande_grue_LOD1": {
+  "pieces": 8,
+  "triangles": 3506,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "mareval_grande_grue_LOD2": {
+  "pieces": 6,
+  "triangles": 978,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_1_redents": {
+  "pieces": 6,
+  "triangles": 8474,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "mareval_maison_1_redents_LOD1": {
+  "pieces": 6,
+  "triangles": 1868,
+  "envers": 0.0052,
+  "erreurs": []
+ },
+ "mareval_maison_1_redents_LOD2": {
+  "pieces": 6,
+  "triangles": 454,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "mareval_maison_2_ardoise": {
+  "pieces": 6,
+  "triangles": 8785,
+  "envers": 0.0037,
+  "erreurs": []
+ },
+ "mareval_maison_2_ardoise_LOD1": {
+  "pieces": 6,
+  "triangles": 1491,
+  "envers": 0.0041,
+  "erreurs": []
+ },
+ "mareval_maison_2_ardoise_LOD2": {
+  "pieces": 6,
+  "triangles": 407,
+  "envers": 0.0037,
+  "erreurs": []
+ },
+ "mareval_maison_3_accastilleur": {
+  "pieces": 6,
+  "triangles": 7128,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "mareval_maison_3_accastilleur_LOD1": {
+  "pieces": 6,
+  "triangles": 1624,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "mareval_maison_3_accastilleur_LOD2": {
+  "pieces": 5,
+  "triangles": 432,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_3_interieur": {
+  "pieces": 8,
+  "triangles": 23806,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_4_poupe": {
+  "pieces": 6,
+  "triangles": 10890,
+  "envers": 0.0017,
+  "erreurs": []
+ },
+ "mareval_maison_4_poupe_LOD1": {
+  "pieces": 6,
+  "triangles": 2282,
+  "envers": 0.0041,
+  "erreurs": []
+ },
+ "mareval_maison_4_poupe_LOD2": {
+  "pieces": 6,
+  "triangles": 556,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "mareval_maison_5_interieur": {
+  "pieces": 8,
+  "triangles": 11366,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_5_tilda": {
+  "pieces": 6,
+  "triangles": 9387,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "mareval_maison_5_tilda_LOD1": {
+  "pieces": 6,
+  "triangles": 1874,
+  "envers": 0.0036,
+  "erreurs": []
+ },
+ "mareval_maison_5_tilda_LOD2": {
+  "pieces": 5,
+  "triangles": 450,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "mareval_maison_6_vigie": {
+  "pieces": 6,
+  "triangles": 7544,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_6_vigie_LOD1": {
+  "pieces": 6,
+  "triangles": 1716,
+  "envers": 0.0066,
+  "erreurs": []
+ },
+ "mareval_maison_6_vigie_LOD2": {
+  "pieces": 6,
+  "triangles": 546,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "mareval_maison_7_passage": {
+  "pieces": 6,
+  "triangles": 8537,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_7_passage_LOD1": {
+  "pieces": 6,
+  "triangles": 1937,
+  "envers": 0.0065,
+  "erreurs": []
+ },
+ "mareval_maison_7_passage_LOD2": {
+  "pieces": 6,
+  "triangles": 559,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "mareval_maison_8_flotte": {
+  "pieces": 6,
+  "triangles": 8988,
+  "envers": 0.0027,
+  "erreurs": []
+ },
+ "mareval_maison_8_flotte_LOD1": {
+  "pieces": 6,
+  "triangles": 1576,
+  "envers": 0.0034,
+  "erreurs": []
+ },
+ "mareval_maison_8_flotte_LOD2": {
+  "pieces": 6,
+  "triangles": 296,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "quai_cale": {
+  "pieces": 5,
+  "triangles": 2844,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "quai_cale_LOD1": {
+  "pieces": 4,
+  "triangles": 440,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "quai_cale_LOD2": {
+  "pieces": 2,
+  "triangles": 210,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "quai_coin": {
+  "pieces": 8,
+  "triangles": 3352,
+  "envers": 0.0027,
+  "erreurs": []
+ },
+ "quai_coin_LOD1": {
+  "pieces": 6,
+  "triangles": 836,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "quai_coin_LOD2": {
+  "pieces": 2,
+  "triangles": 248,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "quai_droit": {
+  "pieces": 6,
+  "triangles": 3452,
+  "envers": 0.0021,
+  "erreurs": []
+ },
+ "quai_droit_LOD1": {
+  "pieces": 5,
+  "triangles": 708,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "quai_droit_LOD2": {
+  "pieces": 2,
+  "triangles": 122,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "quai_escalier": {
+  "pieces": 8,
+  "triangles": 2868,
+  "envers": 0.0024,
+  "erreurs": []
+ },
+ "quai_escalier_LOD1": {
+  "pieces": 7,
+  "triangles": 570,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "quai_escalier_LOD2": {
+  "pieces": 1,
+  "triangles": 140,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "semaphore_indicateur": {
+  "pieces": 4,
+  "triangles": 494,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "semaphore_indicateur_LOD1": {
+  "pieces": 4,
+  "triangles": 154,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "semaphore_indicateur_LOD2": {
+  "pieces": 4,
+  "triangles": 146,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "semaphore_regulateur": {
+  "pieces": 3,
+  "triangles": 580,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "semaphore_regulateur_LOD1": {
+  "pieces": 3,
+  "triangles": 188,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "semaphore_regulateur_LOD2": {
+  "pieces": 3,
+  "triangles": 178,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "semaphore_tour": {
+  "pieces": 8,
+  "triangles": 10032,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "semaphore_tour_LOD1": {
+  "pieces": 8,
+  "triangles": 3204,
+  "envers": 0.0021,
+  "erreurs": []
+ },
+ "semaphore_tour_LOD2": {
+  "pieces": 7,
+  "triangles": 747,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

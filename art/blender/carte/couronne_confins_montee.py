@@ -250,7 +250,7 @@ def _corde(m, a, b, k="Accent"):
     if not m.lod:
         for i in (1, 3):
             p = pts[i]
-            m.box(k, p[0], p[1], p[2] - 0.75, 0.55, 0.08, 1.3, 0.12)
+            m.box(k, p[0], p[1], p[2] - 0.75, 0.55, 0.12, 1.3, 0.02)
 
 
 def _rochers(m, x, y, z, s):
@@ -367,10 +367,11 @@ def _soulier(m, x, y, z, s, cuir, yaw, lacet=True, revers=True):
         bm.faces.new(rings[-1][::-1])
         m.prism_z("Trim", 0, s * 0.09, [(math.cos(a) * w * 0.53 * (1.0 if math.sin(a) > 0 else 0.92), math.sin(a) * s * 0.55) for a in (i / 10 * TAU for i in range(10))])
         cy = -s * 0.26
-        m.lathe(cuir, 0, cy, [(s * 0.28, w * 0.40), (s * 0.55, w * 0.42), (s * 0.74, w * 0.48)], 10, caps=(True, False))
+        m.lathe(cuir, 0, cy, [(s * 0.28, w * 0.40), (s * 0.55, w * 0.42), (s * 0.74, w * 0.48)], 10)
+        m.lathe("Trim", 0, cy, [(s * 0.735, w * 0.36), (s * 0.75, w * 0.36)], 10)
         m.lathe("Trim", 0, cy, [(s * 0.44, w * 0.2), (s * 0.66, w * 0.3)], 8)
         if revers:
-            m.lathe("Snow", 0, cy, [(s * 0.69, w * 0.50), (s * 0.73, w * 0.62), (s * 0.8, w * 0.56), (s * 0.81, w * 0.38), (s * 0.7, w * 0.34)], 10, wob=0.07, caps=(False, False))
+            m.torus("Snow", 0, cy, [(s * 0.69, w * 0.50), (s * 0.73, w * 0.62), (s * 0.8, w * 0.56), (s * 0.81, w * 0.38), (s * 0.7, w * 0.34)], 10, wob=0.05)
         if lacet and not m.lod:
             for i in range(3):
                 fy, fz = -0.04 + i * 0.1, 0.43 - i * 0.04
@@ -417,8 +418,10 @@ reg("montee_chaussures_enfants", "montee", lambda m: chaussures(m, [0.95, 0.85, 
 def _cloche(m, x, y, z, r, corde=1.0):
     m.cylx("Trim", (x, y, z), (x, y, z - corde), 0.08, n=4)
     z -= corde
-    m.lathe("Accent", x, y, [(z - r * 1.55, r), (z - r * 1.35, r * 0.88), (z - r * 0.55, r * 0.64), (z - r * 0.15, r * 0.45), (z, r * 0.12)], 10, caps=(False, True))
-    m.lathe("Trim", x, y, [(z - r * 1.6, r * 1.06), (z - r * 1.42, r * 1.0)], 10, caps=(False, False))
+    # cloche epaisse : paroi interieure, levre, paroi exterieure
+    m.lathe("Accent", x, y, [(z - r * 0.4, 0), (z - r * 0.7, r * 0.42), (z - r * 1.55, r * 0.82), (z - r * 1.55, r),
+                             (z - r * 1.35, r * 0.88), (z - r * 0.55, r * 0.64), (z - r * 0.15, r * 0.45), (z, 0)], 10)
+    m.torus("Trim", x, y, [(z - r * 1.62, r * 0.9), (z - r * 1.62, r * 1.08), (z - r * 1.44, r * 1.02), (z - r * 1.48, r * 0.9)], 10)
     m.cylx("Trim", (x, y, z - r * 0.7), (x, y, z - r * 1.95), 0.06, n=4)
     m.box("Trim", x, y, z - r * 1.98, r * 0.3, r * 0.3, r * 0.3)
     m.pt("cloche", x, y, z - r)

@@ -3,13 +3,13 @@
 -- manette. Les réglages sont gardés en attributs du joueur local : « VolumeMusique » et
 -- « VolumeEffets » (0 à 1), « QualiteEffets » (« haute » ou « basse »).
 
+local Theme = require(script.Parent.Theme)
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
-local Theme = require(script.Parent.Theme)
 local SafeInsets = require(ReplicatedStorage:WaitForChild("Shared").logic.SafeInsets)
 
 local MenuView = {}
@@ -44,11 +44,6 @@ local TEXT = {
 		.. "Merci de faire partie des premiers voyageurs.",
 }
 
-local CREAM = Theme.colors.cream
-local EMBER = Theme.colors.stroke
-local GREY = Theme.colors.creamSoft
-local SHADOW = Theme.colors.night
-
 local player = Players.LocalPlayer
 -- Sur mobile : mise en page recalibrée (cibles >= 44 px à l'écran, colonne plus large).
 local TOUCH = UserInputService.TouchEnabled
@@ -64,7 +59,7 @@ local function label(parent: Instance, text: string, size: number, color: Color3
 	item.Text = text
 	item.TextSize = size
 	item.TextColor3 = color
-	item.TextStrokeColor3 = SHADOW
+	item.TextStrokeColor3 = Theme.titleScreen.shadow
 	item.TextStrokeTransparency = 0.55
 	item.TextXAlignment = Enum.TextXAlignment.Left
 	item.Parent = parent
@@ -73,7 +68,7 @@ end
 
 local function rule(parent: Instance, position: UDim2, width: number)
 	local line = Instance.new("Frame")
-	line.BackgroundColor3 = EMBER
+	line.BackgroundColor3 = Theme.titleScreen.ember
 	line.BorderSizePixel = 0
 	line.Position = position
 	line.Size = UDim2.fromOffset(width, 2)
@@ -82,7 +77,7 @@ local function rule(parent: Instance, position: UDim2, width: number)
 	fade.Transparency = NumberSequence.new(0, 1)
 	fade.Parent = line
 	local gem = Instance.new("Frame")
-	gem.BackgroundColor3 = EMBER
+	gem.BackgroundColor3 = Theme.titleScreen.ember
 	gem.BorderSizePixel = 0
 	gem.AnchorPoint = Vector2.new(0.5, 0.5)
 	gem.Position = position + UDim2.fromOffset(0, 1)
@@ -99,7 +94,7 @@ local function textButton(
 	action: () -> ()
 ): TextButton
 	local button = Instance.new("TextButton")
-	button.BackgroundColor3 = EMBER
+	button.BackgroundColor3 = Theme.titleScreen.ember
 	button.BackgroundTransparency = 1
 	button.BorderSizePixel = 0
 	button.AutoButtonColor = false
@@ -112,7 +107,7 @@ local function textButton(
 	local fade = Instance.new("UIGradient")
 	fade.Transparency = NumberSequence.new(0, 1)
 	fade.Parent = button
-	local text = label(button, caption, size, CREAM)
+	local text = label(button, caption, size, Theme.titleScreen.cream)
 	text.Name = "Caption"
 	text.Position = UDim2.fromOffset(14, 0)
 	text.Size = UDim2.new(1, -14, 1, 0)
@@ -123,7 +118,7 @@ local function textButton(
 			:Play()
 		TweenService:Create(text, info, {
 			Position = UDim2.fromOffset(if on then 26 else 14, 0),
-			TextColor3 = if on then EMBER else CREAM,
+			TextColor3 = if on then Theme.titleScreen.ember else Theme.titleScreen.cream,
 		}):Play()
 	end
 	button.MouseEnter:Connect(function()
@@ -170,7 +165,7 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 
 	-- Voile sombre à gauche pour la lisibilité.
 	local veil = Instance.new("Frame")
-	veil.BackgroundColor3 = Theme.colors.night
+	veil.BackgroundColor3 = Theme.titleScreen.veil
 	veil.BorderSizePixel = 0
 	veil.Size = UDim2.fromScale(0.55, 1)
 	veil.Parent = root
@@ -229,14 +224,14 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		item.TextStrokeTransparency = 1
 		return item
 	end
-	titleLayer(5, SHADOW).TextTransparency = 0.25
-	local title = titleLayer(0, Theme.scene.light)
+	titleLayer(5, Theme.titleScreen.shadow).TextTransparency = 0.25
+	local title = titleLayer(0, Theme.night.select)
 	local gold = Instance.new("UIGradient")
 	gold.Rotation = 90
 	gold.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Theme.colors.cream),
-		ColorSequenceKeypoint.new(0.52, Theme.lighten(Theme.colors.stroke, 0.35)),
-		ColorSequenceKeypoint.new(1, Theme.colors.stroke),
+		ColorSequenceKeypoint.new(0, Theme.titleScreen.gradient[1]),
+		ColorSequenceKeypoint.new(0.52, Theme.titleScreen.gradient[2]),
+		ColorSequenceKeypoint.new(1, Theme.titleScreen.gradient[3]),
 	})
 	gold.Parent = title
 	rule(column, UDim2.fromOffset(8, if TOUCH then 90 else 146), 360)
@@ -314,7 +309,7 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		if TOUCH then 22 else 18,
 		TEXT.soon
 	)
-	customText.TextColor3 = GREY
+	customText.TextColor3 = Theme.titleScreen.grey
 	local optionsButton = textButton(main, TEXT.options, 30, function()
 		open(options)
 	end)
@@ -338,7 +333,7 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		row.Size = UDim2.fromOffset(rowWidth, 80)
 		row.LayoutOrder = order
 		row.Parent = options
-		local name = label(row, caption, 26, CREAM)
+		local name = label(row, caption, 26, Theme.titleScreen.cream)
 		name.Position = UDim2.fromOffset(14, 0)
 		name.Size = UDim2.fromOffset(if TOUCH then 400 else 300, 30)
 
@@ -350,17 +345,17 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 		track.Size = UDim2.fromOffset(220, 44)
 		track.Parent = row
 		local line = Instance.new("Frame")
-		line.BackgroundColor3 = SHADOW
+		line.BackgroundColor3 = Theme.titleScreen.shadow
 		line.BorderSizePixel = 0
 		line.AnchorPoint = Vector2.new(0, 0.5)
 		line.Position = UDim2.fromScale(0, 0.5)
 		line.Size = UDim2.new(1, 0, 0, 8)
 		line.Parent = track
 		local fill = Instance.new("Frame")
-		fill.BackgroundColor3 = EMBER
+		fill.BackgroundColor3 = Theme.titleScreen.ember
 		fill.BorderSizePixel = 0
 		fill.Parent = line
-		local percent = label(row, "", 22, CREAM)
+		local percent = label(row, "", 22, Theme.titleScreen.cream)
 		percent.Position = UDim2.fromOffset(364, 32)
 		percent.Size = UDim2.fromOffset(60, 44)
 
@@ -374,12 +369,12 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 
 		local function step(x: number, sign: string, delta: number): TextButton
 			local button = Instance.new("TextButton")
-			button.BackgroundColor3 = SHADOW
+			button.BackgroundColor3 = Theme.titleScreen.shadow
 			button.BackgroundTransparency = 0.35
 			button.Font = Enum.Font.Fondamento
 			button.Text = sign
 			button.TextSize = 30
-			button.TextColor3 = CREAM
+			button.TextColor3 = Theme.titleScreen.cream
 			button.Position = UDim2.fromOffset(x, 32)
 			button.Size = UDim2.fromOffset(44, 44)
 			button.Parent = row
@@ -487,7 +482,7 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 	optionsBack.LayoutOrder = 5
 	flex(optionsBack, 50)
 
-	local body = label(credits, TEXT.creditsBody, 22, CREAM)
+	local body = label(credits, TEXT.creditsBody, 22, Theme.titleScreen.cream)
 	body.Size = UDim2.fromOffset(rowWidth, 230)
 	if TOUCH then
 		body.AutomaticSize = Enum.AutomaticSize.Y

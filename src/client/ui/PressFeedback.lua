@@ -113,7 +113,7 @@ function PressFeedback.press(button: GuiButton, origin: Vector2?)
 	}
 	presses[button] = state
 	if button.BackgroundTransparency < 1 then
-		state.darkened = Theme.darken(state.restore, PRESS_DARKEN)
+		state.darkened = state.restore:Lerp(Theme.night.shade, PRESS_DARKEN)
 		state.changedColor = true
 		button.BackgroundColor3 = state.darkened
 	end

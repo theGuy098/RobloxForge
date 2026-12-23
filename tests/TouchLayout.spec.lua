@@ -319,4 +319,34 @@ return function()
 			expect(insets.bottom).to.equal(0)
 		end)
 	end)
+
+	describe("TouchLayout : la marque du menu", function()
+		it("reste sous la barre du haut, dans la zone sûre, loin des boutons de combat", function()
+			for _, size in { { 568, 320 }, { 667, 375 }, { 844, 390 }, { 1180, 820 } } do
+				for _, leftHanded in { false, true } do
+					local screen = {
+						width = size[1],
+						height = size[2],
+						insets = { top = 36, bottom = 0, left = 47, right = 47 },
+					}
+					local mark = TouchLayout.mark(screen, leftHanded)
+					expect(mark.size >= TouchLayout.MIN_TARGET).to.equal(true)
+					expect(mark.y - mark.size / 2 >= 36).to.equal(true)
+					expect(mark.x - mark.size / 2 >= 47).to.equal(true)
+					expect(mark.x + mark.size / 2 <= size[1] - 47).to.equal(true)
+					for _, button in TouchLayout.compute(screen, 3, 1, leftHanded) do
+						if button.kind ~= "menu" then
+							local x = button.offsetX + button.sizePx / 2
+							if button.anchorX == 1 then
+								x = size[1] - x
+							end
+							local y = size[2] - button.offsetY - button.sizePx / 2
+							local gap = math.sqrt((x - mark.x) ^ 2 + (y - mark.y) ^ 2)
+							expect(gap > (button.sizePx + mark.size) / 2).to.equal(true)
+						end
+					end
+				end
+			end
+		end)
+	end)
 end

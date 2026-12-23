@@ -73,7 +73,7 @@ function ZoneTitle.start()
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	-- Petit intitulé sous la minimap.
-	local small = Theme.label(gui, "", if touch then 12 else 15, Theme.colors.cream)
+	local small = Theme.label(gui, "", if touch then 12 else 15, Theme.night.text)
 	small.Font = Theme.fonts.title
 	small.AnchorPoint = Vector2.new(1, 0)
 	-- Tactile : sous la pastille de la minimap, même largeur qu'elle ; position et taille lues dans HudLayout.
@@ -83,7 +83,7 @@ function ZoneTitle.start()
 		TouchMode.place(small, "zone_label")
 		small.Size = TouchMode.size("zone_label")
 		-- Pastille sombre : le nom reste lisible sur un ciel clair ou de l'herbe claire.
-		small.BackgroundColor3 = Theme.colors.night
+		small.BackgroundColor3 = Theme.night.panel
 		small.BackgroundTransparency = 0.35
 		Theme.corner(small, 6)
 		local player = Players.LocalPlayer
@@ -113,14 +113,14 @@ function ZoneTitle.start()
 	banner.Position = UDim2.fromScale(0.5, 0.14)
 	banner.Size = UDim2.fromOffset(520, 90)
 	banner.Parent = gui
-	local title = Theme.label(banner, "", if touch then 30 else 40, Theme.colors.cream)
+	local title = Theme.label(banner, "", if touch then 30 else 40, Theme.night.text)
 	title.Font = Enum.Font.Fondamento
 	title.AutomaticSize = Enum.AutomaticSize.None
 	title.Size = UDim2.new(1, 0, 0, 52)
 	title.TextXAlignment = Enum.TextXAlignment.Center
 	title.TextStrokeTransparency = 0.1
 	title.TextTransparency = 1
-	local sub = Theme.label(banner, "", 16, Theme.colors.creamSoft)
+	local sub = Theme.label(banner, "", 16, Theme.night.muted)
 	sub.Font = Theme.fonts.title
 	sub.AutomaticSize = Enum.AutomaticSize.None
 	sub.Size = UDim2.new(1, 0, 0, 22)
@@ -128,7 +128,7 @@ function ZoneTitle.start()
 	sub.TextXAlignment = Enum.TextXAlignment.Center
 	sub.TextStrokeTransparency = 0.2
 	sub.TextTransparency = 1
-	local line = Theme.frame(banner, Theme.colors.stroke, UDim2.fromOffset(0, 2))
+	local line = Theme.frame(banner, Theme.night.trim, UDim2.fromOffset(0, 2))
 	line.AnchorPoint = Vector2.new(0.5, 0)
 	line.Position = UDim2.new(0.5, 0, 0, 50)
 	line.BackgroundTransparency = 1

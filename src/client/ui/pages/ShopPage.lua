@@ -20,14 +20,6 @@ local Theme = require(script.Parent.Parent.Theme)
 
 local ShopPage = {}
 
-local PARCHMENT = Theme.colors.panel
-local PARCHMENT_DARK = Theme.colors.panelAlt
-local INK = Theme.colors.text
-local LEATHER = Theme.colors.accent
-local MUTED = Theme.colors.muted
-local GREEN = Theme.colors.good
-local RED = Theme.colors.bad
-
 -- Au doigt : cartes plus hautes pour des boutons de 44 px sous le texte, et texte arrêté avant les boutons.
 local TOUCH = PageManager.touch
 local BUTTON_HEIGHT = if TOUCH then Theme.touchSize else 30
@@ -145,16 +137,16 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 	local soldOut = left < 1
 	local card = Theme.frame(
 		parent,
-		if soldOut then PARCHMENT_DARK else PARCHMENT,
+		if soldOut then Theme.colors.panelAlt else Theme.colors.panel,
 		UDim2.new(1, 0, 0, CARD_HEIGHT)
 	)
 	card.AutomaticSize = Enum.AutomaticSize.Y
 	card.LayoutOrder = order
 	Theme.corner(card, 8)
-	Theme.stroke(card, LEATHER, 1.5)
+	Theme.stroke(card, Theme.colors.accent, 1.5)
 	RarityFrame.band(card, offer.rarity or "commun", CARD_PAD)
 
-	local column = Theme.frame(card, PARCHMENT, UDim2.fromScale(1, 0))
+	local column = Theme.frame(card, Theme.colors.panel, UDim2.fromScale(1, 0))
 	column.BackgroundTransparency = 1
 	column.AutomaticSize = Enum.AutomaticSize.Y
 	local padding = Instance.new("UIPadding")
@@ -165,7 +157,7 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 	padding.Parent = column
 	Theme.listLayout(column, 6)
 
-	local top = Theme.frame(column, PARCHMENT, UDim2.new(1, 0, 0, ICON_SIZE))
+	local top = Theme.frame(column, Theme.colors.panel, UDim2.new(1, 0, 0, ICON_SIZE))
 	top.BackgroundTransparency = 1
 	top.AutomaticSize = Enum.AutomaticSize.Y
 	top.LayoutOrder = 1
@@ -186,7 +178,7 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 		PageManager.refresh()
 	end)
 
-	local text = Theme.frame(top, PARCHMENT, UDim2.new(1, -TEXT_INDENT, 0, 0))
+	local text = Theme.frame(top, Theme.colors.panel, UDim2.new(1, -TEXT_INDENT, 0, 0))
 	text.BackgroundTransparency = 1
 	text.AutomaticSize = Enum.AutomaticSize.Y
 	text.Position = UDim2.fromOffset(TEXT_INDENT, 0)
@@ -194,19 +186,29 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 	local limitText = if soldOut
 		then Strings.get("ui_boutique_epuise")
 		else Strings.get("ui_boutique_restant", left, offer.limit)
-	local limitColor = if soldOut then RED else INK
+	local limitColor = if soldOut then Theme.colors.bad else Theme.colors.text
 	if compact then
 		-- Carte étroite (deux colonnes) : le nom a toute la largeur et passe à la ligne, la limite vient dessous.
-		local title = Theme.label(text, nameOf(offer), 17, if soldOut then MUTED else INK)
+		local title = Theme.label(
+			text,
+			nameOf(offer),
+			17,
+			if soldOut then Theme.colors.muted else Theme.colors.text
+		)
 		title.Font = Theme.fonts.title
 		title.LayoutOrder = 1
 		local limit = Theme.label(text, limitText, 15, limitColor)
 		limit.LayoutOrder = 2
 	else
-		local nameRow = Theme.frame(text, PARCHMENT, UDim2.new(1, 0, 0, 24))
+		local nameRow = Theme.frame(text, Theme.colors.panel, UDim2.new(1, 0, 0, 24))
 		nameRow.BackgroundTransparency = 1
 		nameRow.LayoutOrder = 1
-		local title = Theme.label(nameRow, nameOf(offer), 17, if soldOut then MUTED else INK)
+		local title = Theme.label(
+			nameRow,
+			nameOf(offer),
+			17,
+			if soldOut then Theme.colors.muted else Theme.colors.text
+		)
 		title.Font = Theme.fonts.title
 		title.Size = UDim2.new(1, -LIMIT_WIDTH, 1, 0)
 		title.AutomaticSize = Enum.AutomaticSize.None
@@ -220,14 +222,14 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 		limit.TextXAlignment = Enum.TextXAlignment.Right
 		limit.TextYAlignment = Enum.TextYAlignment.Center
 	end
-	local sub = Theme.label(text, subtitle(offer), 15, INK)
+	local sub = Theme.label(text, subtitle(offer), 15, Theme.colors.text)
 	sub.LayoutOrder = 3
 
 	-- Une offre épuisée et sans pastille n'a rien à mettre dans la rangée du bas : elle n'est pas créée.
 	if soldOut and not offer.rotating then
 		return
 	end
-	local bottom = Theme.frame(column, PARCHMENT, UDim2.new(1, 0, 0, BUTTON_HEIGHT))
+	local bottom = Theme.frame(column, Theme.colors.panel, UDim2.new(1, 0, 0, BUTTON_HEIGHT))
 	bottom.BackgroundTransparency = 1
 	bottom.LayoutOrder = 2
 	if offer.rotating then
@@ -237,7 +239,7 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 			if compact then text else bottom,
 			Strings.get("ui_boutique_offre_jour"),
 			15,
-			INK
+			Theme.colors.text
 		)
 		tag.AutomaticSize = Enum.AutomaticSize.XY
 		tag.Size = UDim2.new()
@@ -259,15 +261,19 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 		end
 		return
 	end
-	local buttons = Theme.frame(bottom, PARCHMENT, UDim2.fromScale(1, 1))
+	local buttons = Theme.frame(bottom, Theme.colors.panel, UDim2.fromScale(1, 1))
 	buttons.BackgroundTransparency = 1
 	local layout = Theme.listLayout(buttons, 6, true)
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Right
 	layout.VerticalAlignment = Enum.VerticalAlignment.Center
 	local canBuyFive = left >= 5 and offer.kind ~= "armor" and offer.kind ~= "weapon"
 	if canBuyFive then
-		local five =
-			Theme.button(buttons, "×5", LEATHER, UDim2.fromOffset(BUY_FIVE_WIDTH, BUTTON_HEIGHT))
+		local five = Theme.button(
+			buttons,
+			"×5",
+			Theme.colors.accent,
+			UDim2.fromOffset(BUY_FIVE_WIDTH, BUTTON_HEIGHT)
+		)
 		five.LayoutOrder = 1
 		PageManager.setInactive(five, State.shop.ecus < offer.price * 5)
 		five.Activated:Connect(function()
@@ -278,7 +284,7 @@ local function offerCardTouch(parent: Instance, offer: any, order: number, compa
 	local one = Theme.button(
 		buttons,
 		Strings.get("ui_boutique_acheter_prix", offer.price),
-		if affordable then GREEN else MUTED,
+		if affordable then Theme.colors.good else Theme.colors.muted,
 		UDim2.fromOffset(BUY_WIDTH, BUTTON_HEIGHT)
 	)
 	one.LayoutOrder = 2
@@ -299,12 +305,12 @@ local function offerCard(parent: Instance, offer: any, order: number, compact: b
 	local soldOut = left < 1
 	local card = Theme.frame(
 		parent,
-		if soldOut then PARCHMENT_DARK else PARCHMENT,
+		if soldOut then Theme.colors.panelAlt else Theme.colors.panel,
 		UDim2.new(1, 0, 0, CARD_HEIGHT)
 	)
 	card.LayoutOrder = order
 	Theme.corner(card, 8)
-	Theme.stroke(card, LEATHER, 1.5)
+	Theme.stroke(card, Theme.colors.accent, 1.5)
 
 	local icon = ItemIcon.create(card, {
 		kind = offer.kind,
@@ -324,13 +330,18 @@ local function offerCard(parent: Instance, offer: any, order: number, compact: b
 		PageManager.refresh()
 	end)
 
-	local title = Theme.label(card, nameOf(offer), 17, if soldOut then MUTED else INK)
+	local title = Theme.label(
+		card,
+		nameOf(offer),
+		17,
+		if soldOut then Theme.colors.muted else Theme.colors.text
+	)
 	title.Font = Theme.fonts.title
 	title.Position = UDim2.fromOffset(76, 8)
 	title.Size = UDim2.new(1, -250, 0, 22)
 	title.AutomaticSize = Enum.AutomaticSize.None
 	title.TextTruncate = Enum.TextTruncate.AtEnd
-	local sub = Theme.label(card, subtitle(offer), 13, MUTED)
+	local sub = Theme.label(card, subtitle(offer), 13, Theme.colors.muted)
 	sub.Position = UDim2.fromOffset(76, 31)
 	-- Les boutons Acheter / ×5 occupent le bas droit : le sous-titre s'arrête avant eux.
 	sub.Size = if TOUCH then UDim2.new(1, -300, 0, 60) else UDim2.new(1, -250, 0, 34)
@@ -343,7 +354,7 @@ local function offerCard(parent: Instance, offer: any, order: number, compact: b
 			then Strings.get("ui_boutique_epuise_jour")
 			else Strings.get("ui_boutique_restant", left, offer.limit),
 		13,
-		if soldOut then RED else GREEN
+		if soldOut then Theme.colors.bad else Theme.colors.good
 	)
 	limit.TextXAlignment = Enum.TextXAlignment.Right
 	limit.AnchorPoint = Vector2.new(1, 0)
@@ -364,7 +375,7 @@ local function offerCard(parent: Instance, offer: any, order: number, compact: b
 		local one = Theme.button(
 			card,
 			Strings.get("ui_boutique_acheter_prix", offer.price),
-			if ecus >= offer.price then GREEN else MUTED,
+			if ecus >= offer.price then Theme.colors.good else Theme.colors.muted,
 			UDim2.fromOffset(110, BUTTON_HEIGHT)
 		)
 		one.AnchorPoint = Vector2.new(1, 1)
@@ -380,7 +391,8 @@ local function offerCard(parent: Instance, offer: any, order: number, compact: b
 			buy(offer, 1)
 		end)
 		if left >= 5 and offer.kind ~= "armor" and offer.kind ~= "weapon" then
-			local five = Theme.button(card, "×5", LEATHER, UDim2.fromOffset(80, BUTTON_HEIGHT))
+			local five =
+				Theme.button(card, "×5", Theme.colors.accent, UDim2.fromOffset(80, BUTTON_HEIGHT))
 			five.AnchorPoint = Vector2.new(1, 1)
 			five.Position = UDim2.new(1, -10, 1, -8)
 			five.TextSize = 14
@@ -396,7 +408,7 @@ local function tabButton(parent: Instance, caption: string, id: string)
 	local button = Theme.button(
 		parent,
 		caption,
-		if tab == id then LEATHER else MUTED,
+		if tab == id then Theme.colors.accent else Theme.colors.muted,
 		UDim2.fromOffset(140, if TOUCH then Theme.touchSize else 34)
 	)
 	button.Activated:Connect(function()
@@ -413,7 +425,7 @@ function ShopPage.build(content: ScrollingFrame)
 	Theme.clear(content)
 	local window = content.Parent
 	if window ~= nil and window:IsA("Frame") then
-		window.BackgroundColor3 = PARCHMENT
+		window.BackgroundColor3 = Theme.colors.panel
 	end
 	content.BackgroundTransparency = 1
 	if content:FindFirstChildOfClass("UIListLayout") == nil then
@@ -433,10 +445,11 @@ function ShopPage.build(content: ScrollingFrame)
 	local head = Theme.title(content, `{shop.name}  ·  {shop.profile}`)
 	head.TextSize = 24
 	head.LayoutOrder = 0
-	local money = Theme.label(content, Strings.get("hud_ecus_short", shop.ecus), 17, INK)
+	local money =
+		Theme.label(content, Strings.get("hud_ecus_short", shop.ecus), 17, Theme.colors.text)
 	money.Font = Theme.fonts.title
 	money.LayoutOrder = 1
-	local timer = Theme.label(content, "", 14, MUTED)
+	local timer = Theme.label(content, "", 14, Theme.colors.muted)
 	timer.LayoutOrder = 2
 	local function updateTimer()
 		local remaining = shop.restockSeconds - (os.clock() - receivedAt)
@@ -464,7 +477,12 @@ function ShopPage.build(content: ScrollingFrame)
 	end)
 
 	if message ~= "" then
-		local note = Theme.label(content, message, 15, if messageIsError then RED else GREEN)
+		local note = Theme.label(
+			content,
+			message,
+			15,
+			if messageIsError then Theme.colors.bad else Theme.colors.good
+		)
 		note.LayoutOrder = 3
 	end
 
@@ -523,16 +541,19 @@ function ShopPage.build(content: ScrollingFrame)
 			)
 		end
 		for index, material in materials do
-			local line =
-				Theme.frame(content, PARCHMENT, UDim2.new(1, 0, 0, if TOUCH then 56 else 46))
+			local line = Theme.frame(
+				content,
+				Theme.colors.panel,
+				UDim2.new(1, 0, 0, if TOUCH then 56 else 46)
+			)
 			line.LayoutOrder = 10 + index
 			Theme.corner(line, 8)
-			Theme.stroke(line, LEATHER, 1)
+			Theme.stroke(line, Theme.colors.accent, 1)
 			local label = Theme.label(
 				line,
 				`{ItemIcon.materialName(material.id)}  ×{material.count}`,
 				16,
-				INK
+				Theme.colors.text
 			)
 			local mIcon = ItemIcon.create(line, { kind = "material", id = material.id }, 40)
 			mIcon.Position = UDim2.fromOffset(4, 3)
@@ -544,7 +565,7 @@ function ShopPage.build(content: ScrollingFrame)
 			local one = Theme.button(
 				line,
 				Strings.get("ui_boutique_vendre_prix", material.sellValue),
-				GREEN,
+				Theme.colors.good,
 				UDim2.fromOffset(120, if TOUCH then Theme.touchSize else 34)
 			)
 			one.AnchorPoint = Vector2.new(1, 0.5)
@@ -555,7 +576,7 @@ function ShopPage.build(content: ScrollingFrame)
 			local all = Theme.button(
 				line,
 				Strings.get("ui_boutique_tout"),
-				LEATHER,
+				Theme.colors.accent,
 				UDim2.fromOffset(80, if TOUCH then Theme.touchSize else 34)
 			)
 			all.AnchorPoint = Vector2.new(1, 0.5)

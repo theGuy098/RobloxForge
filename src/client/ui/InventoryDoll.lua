@@ -26,13 +26,6 @@ local BUTTON_HEIGHT = if game:GetService("UserInputService").TouchEnabled
 
 local InventoryDoll = {}
 
-local PARCHMENT = Theme.colors.panel
-local PARCHMENT_DARK = Theme.colors.panelAlt
-local INK = Theme.colors.text
-local LEATHER = Theme.colors.accent
-local MUTED = Theme.colors.muted
-local GREEN = Theme.colors.good
-
 local CELL = 74
 local GAP = 6
 local COLUMNS = 4
@@ -86,19 +79,19 @@ local function tile(
 	button.Text = ""
 	button.AutoButtonColor = false
 	button.Size = UDim2.fromOffset(CELL, CELL)
-	button.BackgroundColor3 = if item then PARCHMENT else PARCHMENT_DARK
+	button.BackgroundColor3 = if item then Theme.colors.panel else Theme.colors.panelAlt
 	button.BorderSizePixel = 0
 	button.Parent = parent
 	Theme.corner(button, 8)
 	if item == nil or selected then
 		Theme.stroke(
 			button,
-			if selected then INK else Theme.colors.stroke,
+			if selected then Theme.colors.select else Theme.colors.muted,
 			if selected then 3 else 2
 		)
 	end
 	if item == nil then
-		local name = Theme.label(button, label, 13, MUTED)
+		local name = Theme.label(button, label, 13, Theme.colors.muted)
 		name.TextXAlignment = Enum.TextXAlignment.Center
 		name.TextYAlignment = Enum.TextYAlignment.Center
 		name.TextSize = 13 -- « Nourriture » tient dans la pastille de 74 px
@@ -129,13 +122,13 @@ end
 local function preview(parent: Instance, equipment: { [string]: string }, items: { [string]: any })
 	local frame = Instance.new("ViewportFrame")
 	frame.Size = UDim2.fromOffset(CELL * 2, CELL * 3 + GAP * 2)
-	frame.BackgroundColor3 = PARCHMENT_DARK
+	frame.BackgroundColor3 = Theme.colors.panelAlt
 	frame.BorderSizePixel = 0
-	frame.Ambient = Theme.scene.ambient
-	frame.LightColor = Theme.scene.light
+	frame.Ambient = Theme.showcase.ambient
+	frame.LightColor = Theme.showcase.light
 	frame.Parent = parent
 	Theme.corner(frame, 8)
-	Theme.stroke(frame, LEATHER, 2)
+	Theme.stroke(frame, Theme.colors.accent, 2)
 	local model = ArmorBuilder.mannequin()
 	model.Parent = frame
 	for _, slot in ArmorData.slots do
@@ -156,7 +149,7 @@ end
 function InventoryDoll.build(parent: Instance, order: number)
 	local forge = State.forge
 	if forge == nil then
-		local wait = Theme.label(parent, "Chargement…", 15, MUTED)
+		local wait = Theme.label(parent, "Chargement…", 15, Theme.colors.muted)
 		wait.LayoutOrder = order
 		return
 	end
@@ -177,11 +170,11 @@ function InventoryDoll.build(parent: Instance, order: number)
 		equippedUids[forge.equippedWeaponId] = true
 	end
 
-	local root = Theme.frame(parent, PARCHMENT_DARK, UDim2.new(1, 0, 0, 0))
+	local root = Theme.frame(parent, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 0))
 	root.AutomaticSize = Enum.AutomaticSize.Y
 	root.LayoutOrder = order
 	Theme.corner(root, 12)
-	Theme.stroke(root, LEATHER, 3)
+	Theme.stroke(root, Theme.colors.accent, 3)
 	Theme.padding(root, 12)
 	Theme.listLayout(root, 10)
 
@@ -226,7 +219,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 	side.Position = UDim2.fromOffset(CELL * 3 + GAP * 2 + 14, 0)
 	Theme.listLayout(side, 6)
 	local ecus = State.player and State.player.ecus or 0
-	local money = Theme.label(side, Strings.get("hud_ecus_short", ecus), 17, INK)
+	local money = Theme.label(side, Strings.get("hud_ecus_short", ecus), 17, Theme.colors.text)
 	money.Font = Theme.fonts.title
 	money.LayoutOrder = 1
 	local buttons = Theme.frame(side, nil, UDim2.new(1, 0, 0, BUTTON_HEIGHT))
@@ -234,14 +227,15 @@ function InventoryDoll.build(parent: Instance, order: number)
 	buttons.LayoutOrder = 2
 	Theme.listLayout(buttons, 6, true)
 	for _, caption in { "Tenues", "Garde-robe" } do
-		local b = Theme.button(buttons, caption, MUTED, UDim2.new(0.5, -3, 1, 0))
+		local b = Theme.button(buttons, caption, Theme.colors.muted, UDim2.new(0.5, -3, 1, 0))
 		b.Active = false
 		b.AutoButtonColor = false
 	end
 	local weight = math.clamp(#list / 200, 0, 1)
-	local weightLabel = Theme.label(side, "Poids  " .. math.floor(weight * 100) .. " %", 14, MUTED)
+	local weightLabel =
+		Theme.label(side, "Poids  " .. math.floor(weight * 100) .. " %", 14, Theme.colors.muted)
 	weightLabel.LayoutOrder = 3
-	local _bar, setBar = Theme.bar(side, GREEN, 12)
+	local _bar, setBar = Theme.bar(side, Theme.colors.good, 12)
 	setBar(weight)
 	for _, child in side:GetChildren() do
 		if child:IsA("Frame") and child ~= buttons and child.LayoutOrder == 0 then
@@ -266,7 +260,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 			detailHost,
 			"Choisis un objet : clique dessus pour voir sa fiche et l'équiper.",
 			15,
-			MUTED
+			Theme.colors.muted
 		)
 	else
 		local piece = ArmorData.byId[selected.defId]
@@ -281,7 +275,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 			actions = {
 				{
 					caption = if worn then "Retirer" else "Équiper",
-					color = if worn then LEATHER else GREEN,
+					color = if worn then Theme.colors.accent else Theme.colors.good,
 					onClick = function()
 						if piece then
 							if worn then
@@ -302,7 +296,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 	end
 
 	-- Sac à dos : grille de 4 colonnes.
-	local bagTitle = Theme.label(root, "Sac à dos", 16, INK)
+	local bagTitle = Theme.label(root, "Sac à dos", 16, Theme.colors.text)
 	bagTitle.Font = Theme.fonts.title
 	bagTitle.LayoutOrder = 3
 	local grid = Theme.frame(root, nil, UDim2.new(1, 0, 0, 0))
@@ -360,10 +354,11 @@ function InventoryDoll.build(parent: Instance, order: number)
 		cell.LayoutOrder = index
 	end
 	if shown == 0 then
-		local empty = Theme.label(root, "Sac vide.", 14, MUTED)
+		local empty = Theme.label(root, "Sac vide.", 14, Theme.colors.muted)
 		empty.LayoutOrder = 5
 	end
-	local footer = Theme.label(root, "Valeur estimée au marché : " .. value, 14, MUTED)
+	local footer =
+		Theme.label(root, "Valeur estimée au marché : " .. value, 14, Theme.colors.muted)
 	footer.LayoutOrder = 6
 
 	-- Pièces d'essai (créateur / Studio) : le serveur refuse tout autre joueur.
@@ -371,7 +366,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 		local grant = Theme.button(
 			root,
 			"Se donner les 108 pièces d'essai",
-			LEATHER,
+			Theme.colors.accent,
 			UDim2.fromOffset(300, BUTTON_HEIGHT)
 		)
 		grant.LayoutOrder = 7

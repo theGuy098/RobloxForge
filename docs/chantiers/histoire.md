@@ -8,7 +8,7 @@
 - **Dialogues** : `DialogueTree` (conditions, négation `!`, `flag:x=valeur`, départs conditionnels), `DialogueFlow.applyEffects` (effets tout ou rien, une seule fois, choix définitif), `DialogueService.play` (scène de l'histoire), `DialogueController` et `DialoguePanel`.
 - **Moteur** : `StoryFlow` (pur). `apply(récit, profil, évènement, extra)` est le seul point d'écriture de `mainQuest`. 14 types d'objectifs, embranchements `when`, `validate`.
 - **Service** : `StoryService` place les personnages, joue les scènes, contrôle les gestes (bon point, distance, hauteur), suit les trajets, verse les récompenses, alimente journal et flèche.
-- **Récit** (`src/shared/data/histoire/`) : `Prologue` (c0_00 à c0_10), `Chapitre1` (c1_01 à c1_08), `Suite` (squelette des 62 quêtes des chapitres 2 à 8), `Drapeaux` (11 choix : où écrits, où relus), `Gens`, `Lieux` (seules coordonnées du récit), `Ecriture`, `Recit` (assemblage). Textes d'interface : `textes/Histoire.lua`.
+- **Récit** (`src/shared/data/histoire/`) : `Prologue` (c0_00 à c0_10), `Chapitre1` (c1_01 à c1_08), `Gens`, `Lieux` (seules coordonnées du récit), `Ecriture`, `Recit` (assemblage). Côté serveur seulement (`src/server/histoire/`) : `Suite` (squelette des 62 quêtes des chapitres 2 à 8), `Drapeaux` (11 choix : où écrits, où relus), `RecitComplet`. Textes d'interface : `textes/Histoire.lua`.
 - `NpcService` : un PNJ `forge = true` porte les étiquettes de forge et d'atelier (elles n'existaient que dans le monde de test : forger était impossible sur le continent).
 
 ## Branchement exact
@@ -36,7 +36,7 @@ La simulation joue tout, 16 combinaisons de choix × 12 classes, avec départs e
 **D'abord, pour jouer le prologue et le chapitre 1**
 1. Faire le branchement, jouer du début à la fin en Studio, corriger ce que la simulation ne voit pas (invite, hauteur du sol, taille des textes, ordre des fenêtres, téléphone).
 2. Reposer `Lieux.lua` et `Gens.lua` sur la nouvelle carte. Le Val d'Aube y est provisoirement `anse_aux_mouettes` ; les points n'ont jamais été vus en place.
-3. Déplacer `histoire/Suite.lua` et `Drapeaux.lua` côté serveur **avant toute ouverture au public** : `ReplicatedStorage` est lisible par un client modifié, et le squelette dévoile la fin. `Recit.lua` charge `Suite` : ne lui laisser que les identifiants et niveaux (`Drapeaux` ne sert qu'aux tests). À terme, envoyer aussi les textes au fil du récit.
+3. **Fait** : `Suite.lua` et `Drapeaux.lua` sont dans `src/server/histoire/`, avec `RecitComplet.lua` (chapitres écrits + suite), que joue `StoryService`. `shared/data/histoire/Recit` ne contient plus que les chapitres écrits, dont le client lit les textes. Un test refuse tout titre de la suite dans `shared/` ou `client/`. À terme, envoyer aussi les textes au fil du récit.
 4. Donjons `cave_qui_respire` et `souterrains_de_la_sylve` : une chasse les remplace. Quand ils existent, émettre `GameEvents.emit(player, "dungeonCleared", { target = id })`, puis retirer `standIn`.
 5. Récolte : les quêtes acceptent toute herbe ou tout arbre sauvage (`GatherService`), car `herbe_pale` et `bois_cendre` n'ont pas de point de récolte propre sur le continent (seulement le dossier `Ressources` d'un monde préparé, et quelques coffres de lieux). À poser près du Val si l'on veut la vraie plante.
 6. Langue : le journal, la flèche et les messages de quête partent traduits du serveur, donc en français pour tous. Envoyer les clés et traduire dans `QuestController`. Les scènes, elles, suivent la langue du joueur.

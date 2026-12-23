@@ -1,366 +1,519 @@
 --!strict
--- Le menu de la marque (plan §10.1, §20.4) : le personnage lève la main, la marque s'allume et les boutons
--- s'ouvrent en rond autour d'elle. Sur téléphone, le rond part de la main puis se pose sous le pouce droit ;
--- sur ordinateur, il reste autour de la main. Toucher ailleurs, ou la marque, referme.
--- La géométrie est dans logic/RadialMenu, le minutage dans logic/GesturePlan ; les entrées viennent de Hud.
+-- La marque est le menu (plan directeur, §20.5) : une touche, une croix de manette ou un doigt sur la marque lève la
+-- main, et les entrées s'ouvrent autour d'elle. Appui bref : le menu reste ouvert ; appui maintenu : relâcher choisit.
+-- Règles pures dans logic/RadialMenu ; dessin dans RadialMenuView ; geste du corps joué par le portier de PageManager.
 
+local ContextActionService = game:GetService("ContextActionService")
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local GesturePlan = require(Shared.logic.GesturePlan)
 local HudLayout = require(Shared.logic.HudLayout)
 local RadialMenu = require(Shared.logic.RadialMenu)
-local LineArt = require(script.Parent.LineArt)
-local MarkGlyph = require(script.Parent.MarkGlyph)
-local OpeningFlow = require(script.Parent.OpeningFlow)
+local TouchLayout = require(Shared.logic.TouchLayout)
+local DialoguePanel = require(script.Parent.DialoguePanel)
+local Fissure = require(script.Parent.Fissure)
+local LivingGold = require(script.Parent.LivingGold)
 local PageManager = require(script.Parent.PageManager)
+local RadialMenuView = require(script.Parent.RadialMenuView)
+local Texte = require(script.Parent.Texte)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
-local UiText = require(script.Parent.UiText)
+
+export type Entry = RadialMenuView.Entry & {
+	choose: (() -> ())?,
+	wheel: string?, -- ouvre une autre roue au même endroit, sans baisser la main
+}
+
+export type Wheel = {
+	key: Enum.KeyCode?,
+	pad: Enum.KeyCode?,
+	entries: () -> { Entry },
+}
 
 local MarkMenu = {}
 
-export type Entry = {
-	id: string,
-	textKey: string,
-	icon: string,
-	-- Touche affichée à côté du nom, sur ordinateur.
-	shortcut: string?,
-	-- Bouton montré seulement si cette fonction répond vrai.
-	visible: (() -> boolean)?,
-	action: () -> (),
-}
+local CAPTURE = "menu"
+local ACTIONS = "MarkMenuNavigation"
+local UNKNOWN: Enum.KeyCode = (Enum.KeyCode :: any).Unknown
+local PRIORITY = 3000 -- au-dessus de la caméra et des déplacements
+-- L'aide « votre marque [H] » disparaît une fois le menu ouvert ce nombre de fois.
+local HINT_OPENINGS = 3
 
-local VEIL = 0.5 -- transparence du voile de nuit derrière le rond
-local GLYPH_TOUCH, GLYPH_MOUSE = 92, 124 -- px : la marque au centre
-local ICON_SHARE = 0.5 -- part du bouton prise par l'icône
-local POP = 0.16 -- s : apparition d'un bouton
-local CLOSE_TIME = 0.12 -- s
-local LABEL_SIZE = 17
-
-local gui: ScreenGui? = nil
+local wheels: { [string]: Wheel } = {}
+local state = RadialMenu.closed()
+local active: string? = nil
 local entries: { Entry } = {}
-local level: () -> number = function()
-	return 1
-end
-local stage: TextButton? = nil
-local loop: RBXScriptConnection? = nil
-local opened = false
-local listeners: { (open: boolean) -> () } = {}
-local finishOpening: (() -> ())? = nil
+local view: RadialMenuView.View? = nil
+local gui: ScreenGui? = nil
+local probe: ScreenGui? = nil
+local catcher: TextButton? = nil
+local hintLabel: TextLabel? = nil
+local openings = 0
+-- Pointeur au moment de l'ouverture, et s'il a bougé depuis.
+local start = { x = 0, y = 0 }
+local pointer = { x = 0, y = 0 }
+local awake = false
+-- Un doigt a franchement glissé depuis la marque.
+local dragged = false
+local token = 0
 
-function MarkMenu.onChange(callback: (open: boolean) -> ())
-	table.insert(listeners, callback)
+-- Au doigt, la minimap, le guide et les indices s'effacent pendant que la roue est ouverte (voir HudLayout).
+local function announce(open: boolean)
+	Players.LocalPlayer:SetAttribute(HudLayout.DRAWER_ATTRIBUTE, open and TouchMode.isTouch())
+end
+
+local function reducedMotion(): boolean
+	return GuiService.ReducedMotionEnabled or not PageManager.animationsEnabled
+end
+
+-- Écran entier et marges sûres, en pixels.
+local function screen(): RadialMenu.Screen
+	local full, safe = gui :: ScreenGui, probe :: ScreenGui
+	local size = full.AbsoluteSize
+	local offset = safe.AbsolutePosition - full.AbsolutePosition
+	local rest = size - safe.AbsoluteSize - offset
+	return {
+		width = size.X,
+		height = size.Y,
+		insets = {
+			-- La barre de Roblox compte aussi : ses boutons prendraient les appuis.
+			top = math.max(0, offset.Y, GuiService:GetGuiInset().Y),
+			bottom = math.max(0, rest.Y),
+			left = math.max(0, offset.X),
+			right = math.max(0, rest.X),
+		},
+	}
+end
+
+-- Position d'une entrée (souris, doigt) dans le repère de l'écran entier.
+local function toScreen(input: InputObject): (number, number)
+	local origin = (gui :: ScreenGui).AbsolutePosition
+	return input.Position.X - origin.X, input.Position.Y - origin.Y
+end
+
+local function mouse(): (number, number)
+	local at = UserInputService:GetMouseLocation()
+	return at.X, at.Y
+end
+
+local function blocked(): boolean
+	if DialoguePanel.isOpen() or UserInputService:GetFocusedTextBox() ~= nil then
+		return true
+	end
+	local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	if playerGui == nil or playerGui:FindFirstChild("Cinematic") ~= nil then
+		return true
+	end
+	local title = playerGui:FindFirstChild("MainMenu")
+	return title ~= nil and title:IsA("ScreenGui") and title.Enabled
+end
+
+local function setSelected(index: number?)
+	state = RadialMenu.select(state, index)
+	if view ~= nil then
+		view.select(state.selected)
+	end
+end
+
+local apply: (result: RadialMenu.Result) -> ()
+
+local function hide()
+	token += 1
+	if view ~= nil then
+		view.close()
+		view = nil
+	end
+	ContextActionService:UnbindAction(ACTIONS)
+	if catcher ~= nil then
+		catcher.Visible = false
+	end
+	if active ~= nil then
+		active = nil
+		announce(false)
+		PageManager.release(CAPTURE)
+		PageManager.finished(CAPTURE)
+	end
+end
+
+local function dismiss()
+	state = RadialMenu.closed()
+	hide()
+end
+
+-- Dessine la roue `id` autour du point (x, y).
+local function draw(id: string, x: number, y: number)
+	entries = wheels[id].entries()
+	if view ~= nil then
+		view.destroy()
+	end
+	view = RadialMenuView.open(
+		gui :: ScreenGui,
+		RadialMenu.layout(#entries, screen(), x, y),
+		entries,
+		Texte.get("interfaces_menu_centre"),
+		reducedMotion()
+	)
+	setSelected(nil)
+end
+
+local function navigate(_: string, inputState: Enum.UserInputState, input: InputObject)
+	local current = view
+	if current == nil then
+		return Enum.ContextActionResult.Sink
+	end
+	local key = input.KeyCode
+	if key == Enum.KeyCode.Thumbstick2 then
+		setSelected(
+			RadialMenu.pickStick(current.layout, input.Position.X, input.Position.Y, state.selected)
+		)
+	elseif inputState == Enum.UserInputState.Begin then
+		if key == Enum.KeyCode.ButtonA or key == Enum.KeyCode.Return then
+			if state.selected ~= nil then
+				apply(RadialMenu.confirm(state, state.selected))
+			end
+		elseif key == Enum.KeyCode.ButtonB then
+			dismiss()
+		elseif key == Enum.KeyCode.Left or key == Enum.KeyCode.DPadLeft then
+			setSelected(RadialMenu.step(current.layout, state.selected, -1))
+		elseif key == Enum.KeyCode.Right or key == Enum.KeyCode.DPadRight then
+			setSelected(RadialMenu.step(current.layout, state.selected, 1))
+		end
+	end
+	return Enum.ContextActionResult.Sink
+end
+
+local function show(id: string)
+	active = id
+	announce(true)
+	token += 1
+	local mine = token
+	awake, dragged = false, false
+	PageManager.capture(CAPTURE, dismiss)
+	if catcher ~= nil then
+		catcher.Visible = true
+	end
+	ContextActionService:BindActionAtPriority(
+		ACTIONS,
+		navigate,
+		false,
+		PRIORITY,
+		Enum.KeyCode.Thumbstick2,
+		Enum.KeyCode.ButtonA,
+		Enum.KeyCode.ButtonB,
+		Enum.KeyCode.DPadLeft,
+		Enum.KeyCode.DPadRight,
+		Enum.KeyCode.Left,
+		Enum.KeyCode.Right,
+		Enum.KeyCode.Return
+	)
+	openings += 1
+	if hintLabel ~= nil and openings >= HINT_OPENINGS then
+		hintLabel:Destroy()
+		hintLabel = nil
+	end
+	PageManager.request(CAPTURE, function(origin: PageManager.Rect?)
+		if mine ~= token or active == nil then
+			return
+		end
+		local size = (gui :: ScreenGui).AbsoluteSize
+		local x = if origin then origin.x + origin.w / 2 else size.X / 2
+		local y = if origin then origin.y + origin.h / 2 else size.Y / 2
+		draw(active :: string, x, y)
+	end)
+end
+
+apply = function(result: RadialMenu.Result)
+	state = result.state
+	if not result.closed then
+		return
+	end
+	local chosen = if result.activate then entries[result.activate] else nil
+	if chosen ~= nil and chosen.wheel ~= nil and wheels[chosen.wheel] ~= nil and view ~= nil then
+		-- Même main levée, autre roue. Rien n'est plus maintenu : il faut choisir franchement.
+		local x, y = view.layout.x, view.layout.y
+		active = chosen.wheel
+		state = { open = true, pressedAt = nil, selected = nil }
+		draw(active :: string, x, y)
+		start.x, start.y = pointer.x, pointer.y
+		awake = false
+		return
+	end
+	hide()
+	if chosen ~= nil and chosen.choose ~= nil then
+		chosen.choose()
+	end
+end
+
+-- Ouvre une roue, ou referme celle qui est ouverte.
+function MarkMenu.press(id: string, x: number, y: number)
+	if wheels[id] == nil or (not state.open and blocked()) then
+		return
+	end
+	if not state.open then
+		PageManager.dismiss()
+	end
+	start.x, start.y = x, y
+	pointer.x, pointer.y = x, y
+	local result = RadialMenu.press(state, os.clock())
+	state = result.state
+	if result.opened then
+		show(id)
+	elseif result.closed then
+		hide()
+	end
+end
+
+function MarkMenu.release()
+	-- Le menu n'est pas encore dessiné (la main monte) : l'appui bref le laisse s'ouvrir.
+	apply(RadialMenu.release(state, os.clock(), dragged))
 end
 
 function MarkMenu.isOpen(): boolean
-	return opened
+	return state.open
 end
 
-local function stopLoop()
-	if loop ~= nil then
-		loop:Disconnect()
-		loop = nil
-	end
-	finishOpening = nil
+function MarkMenu.hasWheel(id: string): boolean
+	return wheels[id] ~= nil
 end
 
-function MarkMenu.close()
-	if not opened then
+function MarkMenu.addWheel(id: string, wheel: Wheel)
+	wheels[id] = wheel
+end
+
+local function move(x: number, y: number)
+	pointer.x, pointer.y = x, y
+	local current = view
+	if current == nil then
 		return
 	end
-	opened = false
-	stopLoop()
-	Players.LocalPlayer:SetAttribute(HudLayout.DRAWER_ATTRIBUTE, false)
-	OpeningFlow.finish()
-	local old = stage
-	stage = nil
-	if old ~= nil then
-		if OpeningFlow.animationsActive() then
-			-- Fondu bref du voile et des boutons ; le menu ne répond déjà plus.
-			old.Interactable = false
-			local started = os.clock()
-			local scale = Instance.new("UIScale")
-			scale.Parent = old:FindFirstChild("Rond")
-			local connection: RBXScriptConnection? = nil
-			connection = RunService.RenderStepped:Connect(function()
-				local a = math.min(1, (os.clock() - started) / CLOSE_TIME)
-				old.BackgroundTransparency = VEIL + (1 - VEIL) * a
-				scale.Scale = 1 - 0.25 * a
-				if a >= 1 and connection ~= nil then
-					connection:Disconnect()
-					old:Destroy()
-				end
-			end)
-		else
-			old:Destroy()
+	if not awake then
+		local dx, dy = x - start.x, y - start.y
+		if dx * dx + dy * dy < RadialMenu.WAKE * RadialMenu.WAKE then
+			return
 		end
+		awake = true
 	end
-	for _, callback in listeners do
-		callback(false)
-	end
+	setSelected(RadialMenu.aim(current.layout, start.x, start.y, x, y, state.pressedAt ~= nil))
 end
 
-type Petal = { button: TextButton, label: TextLabel, scale: UIScale, slot: RadialMenu.Slot }
+-- Appui franc sur l'écran, menu ouvert : une entrée, ou n'importe où ailleurs pour fermer.
+local function tap(x: number, y: number)
+	local current = view
+	if current == nil then
+		return
+	end
+	if state.pressedAt ~= nil then
+		-- Clic pendant que la touche est maintenue : il vaut un relâchement.
+		if state.selected ~= nil then
+			apply(RadialMenu.confirm(state, state.selected))
+		end
+		return
+	end
+	local index = RadialMenu.touchAt(current.layout, x, y)
+	if index == nil and not RadialMenu.isOutside(current.layout, x, y) then
+		index = RadialMenu.pick(current.layout, x, y)
+	end
+	apply(RadialMenu.confirm(state, index))
+end
 
-local function petal(
-	parent: Frame,
-	entry: Entry,
-	layout: RadialMenu.Layout,
-	slot: RadialMenu.Slot
-): Petal
+-- La marque sur téléphone : un disque de nuit fêlé d'or, dans le coin opposé au pouce qui attaque.
+local function buildMark(parent: ScreenGui)
 	local button = Instance.new("TextButton")
-	button.Name = "Petale_" .. entry.id
-	button.Text = ""
-	button.AutoButtonColor = false
-	button.BackgroundColor3 = Theme.colors.panel
-	button.BorderSizePixel = 0
+	button.Name = "Mark"
 	button.AnchorPoint = Vector2.new(0.5, 0.5)
-	button.Size = UDim2.fromOffset(layout.button, layout.button)
-	button.ZIndex = 3
+	button.AutoButtonColor = false
+	button.BackgroundColor3 = Theme.night.panel
+	button.BackgroundTransparency = 0.3
+	button.BorderSizePixel = 0
+	button.Text = ""
+	button.ZIndex = 2
 	button.Parent = parent
-	Theme.corner(button, layout.button // 2)
-	Theme.stroke(button, Theme.colors.stroke, 1.5)
-	local scale = Instance.new("UIScale")
-	scale.Parent = button
-	LineArt.icon(button, entry.icon, math.floor(layout.button * ICON_SHARE), Theme.colors.text)
-
-	local text = UiText.get(entry.textKey)
-	if entry.shortcut ~= nil then
-		text ..= `  {entry.shortcut}`
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.5, 0)
+	corner.Parent = button
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Theme.gold.mask
+	stroke.Thickness = 1.5
+	stroke.Parent = button
+	LivingGold.apply(stroke, 90)
+	local size = TouchLayout.MARK_SIZE
+	local middle = size / 2
+	-- Trois fêlures qui partent de la paume : même motif que le menu.
+	for i, angle in { 80, 205, 320 } do
+		local a = math.rad(angle)
+		LivingGold.crack(
+			button,
+			Fissure.build(
+				middle,
+				middle,
+				middle + math.cos(a) * size * 0.4,
+				middle + math.sin(a) * size * 0.4,
+				{ seed = i * 11, steps = 4, branches = 1, width = 3 }
+			),
+			Theme.gold.core,
+			3
+		)
 	end
-	local label = Theme.label(parent, text, LABEL_SIZE, Theme.colors.cream)
-	label.Font = Theme.fonts.title
-	label.Name = "Nom_" .. entry.id
-	label.AutomaticSize = Enum.AutomaticSize.None
-	label.Size = UDim2.fromOffset(RadialMenu.LABEL_WIDTH, RadialMenu.LABEL_HEIGHT)
-	label.AnchorPoint = Vector2.new(if slot.side > 0 then 0 else 1, 0.5)
-	label.TextXAlignment = if slot.side > 0
-		then Enum.TextXAlignment.Left
-		else Enum.TextXAlignment.Right
+
+	local function place()
+		local at = TouchLayout.mark(screen(), false)
+		button.Position = UDim2.fromOffset(at.x, at.y)
+		button.Size = UDim2.fromOffset(at.size, at.size)
+	end
+	parent:GetPropertyChangedSignal("AbsoluteSize"):Connect(place);
+	(probe :: ScreenGui):GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+	place()
+
+	local finger: InputObject? = nil
+	button.InputBegan:Connect(function(input: InputObject)
+		if input.UserInputType == Enum.UserInputType.Touch and finger == nil then
+			finger = input
+			local x, y = toScreen(input)
+			MarkMenu.press("menu", x, y)
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input: InputObject)
+		if input == finger then
+			local x, y = toScreen(input)
+			move(x, y)
+			dragged = awake
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(input: InputObject)
+		if input == finger then
+			finger = nil
+			MarkMenu.release()
+		end
+	end)
+	-- Cachée avec le menu titre, un dialogue ou une page ; pas quand la roue est ouverte : elle sert à la refermer.
+	task.spawn(function()
+		while button.Parent ~= nil do
+			button.Visible = state.open or (PageManager.current() == nil and not blocked())
+			task.wait(0.2)
+		end
+	end)
+end
+
+-- Sur ordinateur, une aide discrète jusqu'à ce que le geste soit acquis.
+local function buildHint(parent: ScreenGui)
+	local label = Theme.label(parent, "", 15, Theme.night.muted)
+	label.Name = "MarkHint"
+	label.AnchorPoint = Vector2.new(0, 1)
+	label.AutomaticSize = Enum.AutomaticSize.XY
+	label.Position = UDim2.new(0, 24, 1, -24)
+	label.Size = UDim2.fromOffset(0, 0)
+	label.TextStrokeColor3 = Theme.night.panel
+	label.TextStrokeTransparency = 0.3
 	label.TextWrapped = false
-	label.TextStrokeColor3 = Theme.colors.night
-	label.TextStrokeTransparency = 0.35
-	label.ZIndex = 3
-	button.Activated:Connect(function()
-		MarkMenu.close()
-		entry.action()
-	end)
-	PageManager.addPressFeedback(button)
-	return { button = button, label = label, scale = scale, slot = slot }
-end
-
-function MarkMenu.open()
-	local host = gui
-	if opened or host == nil then
-		return
-	end
-	opened = true
-	Players.LocalPlayer:SetAttribute(HudLayout.DRAWER_ATTRIBUTE, true)
-	local touch = TouchMode.isTouch()
-	local moving = OpeningFlow.animationsActive()
-	local plan = OpeningFlow.plan("menu", false)
-
-	local shown: { Entry } = {}
-	for _, entry in entries do
-		if entry.visible == nil or entry.visible() then
-			table.insert(shown, entry)
+	hintLabel = label
+	local function caption()
+		local key = wheels.menu and wheels.menu.key
+		if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
+			key = wheels.menu and wheels.menu.pad
 		end
+		label.Text = if key then `{Texte.get("interfaces_menu_astuce")}  [{key.Name}]` else ""
 	end
-
-	local veil = Instance.new("TextButton")
-	veil.Name = "MenuMarque"
-	veil.Text = ""
-	veil.AutoButtonColor = false
-	veil.BackgroundColor3 = Theme.colors.night
-	veil.BackgroundTransparency = 1
-	veil.BorderSizePixel = 0
-	veil.Size = UDim2.fromScale(1, 1)
-	veil.ZIndex = 1
-	veil.Parent = host
-	stage = veil
-
-	local size = host.AbsoluteSize
-	local presenter = OpeningFlow.presenter
-	local hand = if presenter ~= nil then presenter.origin() else nil
-	local layout = RadialMenu.layout(
-		#shown,
-		size.X,
-		size.Y,
-		touch,
-		if hand ~= nil then hand.X else nil,
-		if hand ~= nil then hand.Y else nil
-	)
-	local target = Vector2.new(layout.cx, layout.cy)
-
-	local wheel = Instance.new("Frame")
-	wheel.Name = "Rond"
-	wheel.BackgroundTransparency = 1
-	wheel.AnchorPoint = Vector2.new(0.5, 0.5)
-	wheel.Size = UDim2.fromOffset(2, 2)
-	wheel.ZIndex = 2
-	wheel.Parent = veil
-	-- Cercle d'or mat qui relie les boutons.
-	local ring = Instance.new("Frame")
-	ring.Name = "Cercle"
-	ring.BackgroundTransparency = 1
-	ring.AnchorPoint = Vector2.new(0.5, 0.5)
-	ring.Position = UDim2.fromScale(0.5, 0.5)
-	ring.ZIndex = 1
-	ring.Parent = wheel
-	local round = Instance.new("UICorner")
-	round.CornerRadius = UDim.new(0.5, 0)
-	round.Parent = ring
-	Theme.stroke(ring, Theme.colors.stroke, 1)
-
-	-- La marque, au centre : la toucher referme.
-	local center = Instance.new("TextButton")
-	center.Name = "Centre"
-	center.Text = ""
-	center.BackgroundTransparency = 1
-	center.AnchorPoint = Vector2.new(0.5, 0.5)
-	center.Position = UDim2.fromScale(0.5, 0.5)
-	center.ZIndex = 2
-	center.Parent = wheel
-	local glyphSize = if touch then GLYPH_TOUCH else GLYPH_MOUSE
-	center.Size = UDim2.fromOffset(glyphSize, glyphSize)
-	local glyph = MarkGlyph.onNight(center, glyphSize, level())
-	glyph.frame.AnchorPoint = Vector2.new(0.5, 0.5)
-	glyph.frame.Position = UDim2.fromScale(0.5, 0.5)
-	center.Activated:Connect(MarkMenu.close)
-
-	local petals: { Petal } = {}
-	for index, entry in shown do
-		table.insert(petals, petal(wheel, entry, layout, layout.slots[index]))
-	end
-
-	local spread = plan.revealTime * 0.5
-	local function step(elapsed: number)
-		local a = GesturePlan.reveal(plan, elapsed)
-		-- La marque part de la main dès le premier instant, puis va se poser.
-		local travel = if plan.total > 0 then math.clamp(elapsed / plan.total, 0, 1) else 1
-		travel = 1 - (1 - travel) ^ 3
-		local from = hand or target
-		local at = from:Lerp(target, travel)
-		wheel.Position = UDim2.fromOffset(at.X, at.Y)
-		veil.BackgroundTransparency = 1 - (1 - VEIL) * math.max(a, travel * 0.6)
-		ring.Size = UDim2.fromOffset(layout.radius * 2 * a, layout.radius * 2 * a)
-		for index, item in petals do
-			local begin = plan.revealAt + RadialMenu.delay(index, #petals, spread)
-			local b = if plan.total <= 0
-				then 1
-				else math.clamp(
-					(elapsed - begin) / math.max(POP, plan.revealTime - spread),
-					0,
-					1
-				)
-			b = 1 - (1 - b) ^ 3
-			local dx, dy = (item.slot.x - layout.cx) * b, (item.slot.y - layout.cy) * b
-			item.button.Position = UDim2.new(0.5, dx, 0.5, dy)
-			item.button.Visible = b > 0
-			item.scale.Scale = if moving then 0.5 + 0.5 * b else 1
-			local reach = item.slot.side * (layout.button / 2 + RadialMenu.LABEL_GAP)
-			item.label.Position = UDim2.new(0.5, dx + reach, 0.5, dy)
-			item.label.TextTransparency = 1 - b
-			item.label.TextStrokeTransparency = 1 - 0.65 * b
-		end
-	end
-	local started = os.clock()
-	step(0)
-	finishOpening = function()
-		stopLoop()
-		step(GesturePlan.skip(plan) + POP)
-	end
-	loop = RunService.RenderStepped:Connect(function()
-		local elapsed = os.clock() - started
-		step(elapsed)
-		if elapsed >= plan.total + POP then
-			stopLoop()
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(caption)
+	caption()
+	task.spawn(function()
+		while label.Parent ~= nil do
+			label.Visible = PageManager.current() == nil and not blocked()
+			task.wait(0.25)
 		end
 	end)
-	-- Pendant l'ouverture, le premier toucher l'achève ; ensuite, toucher à côté referme.
-	veil.Activated:Connect(function()
-		local finish = finishOpening
-		if finish ~= nil then
-			finish()
-		else
-			MarkMenu.close()
-		end
-	end)
-	for _, callback in listeners do
-		callback(true)
-	end
 end
 
-function MarkMenu.toggle()
-	if opened then
-		MarkMenu.close()
-	else
-		MarkMenu.open()
-	end
-end
-
--- Bouton permanent : la marque, seule, à portée du pouce droit (à gauche du saut) ou au bord sur ordinateur.
-local function buildHandle(host: ScreenGui, touch: boolean): TextButton
-	local handle = Instance.new("TextButton")
-	handle.Name = "BoutonMarque"
-	handle.Text = ""
-	handle.AutoButtonColor = false
-	handle.BackgroundColor3 = Theme.colors.night
-	handle.BackgroundTransparency = HudLayout.style.faceTransparency
-	handle.BorderSizePixel = 0
-	handle.ZIndex = 1
-	handle.Parent = host
-	if touch then
-		TouchMode.place(handle, "menu")
-		handle.Size = TouchMode.size("menu")
-	else
-		handle.AnchorPoint = Vector2.new(1, 1)
-		handle.Position = UDim2.new(1, -24, 1, -116)
-		handle.Size = UDim2.fromOffset(56, 56)
-	end
-	Theme.corner(handle, handle.Size.X.Offset // 2)
-	Theme.stroke(handle, Theme.colors.stroke, 1.5)
-	local size = math.floor(handle.Size.X.Offset * 0.7)
-	local glyph = MarkGlyph.onNight(handle, size, level())
-	glyph.frame.AnchorPoint = Vector2.new(0.5, 0.5)
-	glyph.frame.Position = UDim2.fromScale(0.5, 0.5)
-	handle.Activated:Connect(MarkMenu.toggle)
-	PageManager.addPressFeedback(handle)
-	return handle
-end
-
--- `list` : boutons du rond. `levelOf` : niveau du joueur (dessin de la marque).
-function MarkMenu.start(list: { Entry }, levelOf: () -> number)
+function MarkMenu.start()
 	if gui ~= nil then
 		return
 	end
-	entries = list
-	level = levelOf
-	local host = Instance.new("ScreenGui")
-	host.Name = "MarkMenu"
-	host.ResetOnSpawn = false
-	host.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	-- Au-dessus du combat et de la minimap, sous les pages ouvertes.
-	host.DisplayOrder = 20
-	host.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	gui = host
-	local handle = buildHandle(host, TouchMode.isTouch())
-	-- Page, dialogue ou combat au-dessus : la marque se range. HudPresenceController pose cet attribut.
-	local player = Players.LocalPlayer
-	local function sync()
-		handle.Visible = player:GetAttribute("HudMark") ~= false and PageManager.current() == nil
-	end
-	player:GetAttributeChangedSignal("HudMark"):Connect(sync)
-	PageManager.onChange(function(id: string?)
-		if id ~= nil then
-			MarkMenu.close()
+	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+	local full = Instance.new("ScreenGui")
+	full.Name = "MarkMenu"
+	full.ResetOnSpawn = false
+	full.ScreenInsets = Enum.ScreenInsets.None
+	full.DisplayOrder = 15
+	full.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	full.Parent = playerGui
+	gui = full
+	-- Vide : sert seulement à mesurer l'encoche et les bords arrondis.
+	local safe = Instance.new("ScreenGui")
+	safe.Name = "MarkMenuSafeArea"
+	safe.ResetOnSpawn = false
+	safe.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	safe.Parent = playerGui
+	probe = safe
+
+	-- Prend tous les clics tant que le menu est ouvert : rien ne passe au monde ni aux boutons dessous.
+	local net = Instance.new("TextButton")
+	net.Name = "Catcher"
+	net.AutoButtonColor = false
+	net.BackgroundTransparency = 1
+	net.Modal = true
+	net.Size = UDim2.fromScale(1, 1)
+	net.Text = ""
+	net.Visible = false
+	net.ZIndex = 1
+	net.Parent = full
+	catcher = net
+	net.InputBegan:Connect(function(input: InputObject)
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+		then
+			local x, y = toScreen(input)
+			tap(x, y)
+		elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
+			dismiss()
 		end
-		sync()
 	end)
-	sync()
+
+	UserInputService.InputBegan:Connect(function(input: InputObject)
+		for id, wheel in wheels do
+			if
+				input.KeyCode ~= UNKNOWN
+				and (input.KeyCode == wheel.key or input.KeyCode == wheel.pad)
+			then
+				local x, y = mouse()
+				MarkMenu.press(id, x, y)
+				return
+			end
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(input: InputObject)
+		for _, wheel in wheels do
+			if
+				input.KeyCode ~= UNKNOWN
+				and (input.KeyCode == wheel.key or input.KeyCode == wheel.pad)
+			then
+				MarkMenu.release()
+				return
+			end
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input: InputObject)
+		if state.open and input.UserInputType == Enum.UserInputType.MouseMovement then
+			local x, y = mouse()
+			move(x, y)
+		end
+	end)
+	-- Fenêtre quittée pendant l'appui : le relâchement n'arriverait jamais.
+	UserInputService.WindowFocusReleased:Connect(dismiss)
+
+	if
+		TouchLayout.isTouchPrimary(
+			UserInputService.TouchEnabled,
+			UserInputService.KeyboardEnabled,
+			UserInputService.MouseEnabled
+		)
+	then
+		buildMark(full)
+	else
+		buildHint(full)
+	end
 end
 
 return MarkMenu

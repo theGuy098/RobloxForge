@@ -1,24 +1,24 @@
 --!strict
--- Serveur des conversations avec les PNJ : ouvre une conversation sur demande (remote DialogueOpen), reçoit
--- les choix (DialogueChoose) et renvoie le nœud courant (DialogueNode). Il garde une session par joueur
--- (shared/logic/DialogueFlow.lua) et contrôle la distance au PNJ à chaque action. L'arbre et ses règles
--- viennent de shared/logic/DialogueTree.lua. Tous les effets d'une réponse passent par une seule transaction
--- (shared/logic/DialogueEffects.lua) : ils sont tous appliqués, ou la réponse est refusée et rien ne change.
--- Les récompenses déjà données sont inscrites dans le profil (champ dialogueRewarded) : une reconnexion ne
--- peut donc pas les redonner.
---
--- Une seule fenêtre pour tout le jeu : les conversations de l'histoire passent aussi par ici (`openTree`,
--- `setProvider`). Le client ne reçoit jamais que la réplique en cours et ses réponses.
--- Désactivé par défaut : ServerConfig.features.dialogue (voir docs/chantiers/histoire.md).
+-- Serveur des conversations : ouvre une conversation sur demande (remote DialogueOpen) ou pour l'histoire
+-- (`play`), reçoit les choix (DialogueChoose) et renvoie le nœud courant (DialogueNode). Il garde une session
+-- par joueur (shared/logic/DialogueFlow.lua) et contrôle la distance à chaque action.
+-- Les effets d'une réplique s'appliquent tous ou aucun, avant que la conversation n'avance
+-- (DialogueFlow.applyEffects) ; les gains déjà pris sont inscrits dans le profil (dialogueRewarded).
+-- Désactivé par défaut : ServerConfig.features.dialogue.
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Books = require(Shared.logic.Books)
+local ClassData = require(Shared.data.ClassData)
+local Classes = require(Shared.logic.Classes)
+local ConsumableData = require(Shared.data.ConsumableData)
 local DialogueFlow = require(Shared.logic.DialogueFlow)
-local DialogueEffects = require(Shared.logic.DialogueEffects)
 local DialogueTrees = require(Shared.data.DialogueTrees)
+local MaterialData = require(Shared.data.MaterialData)
+local ProgressionData = require(Shared.data.ProgressionData)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local AuditLog = require(script.Parent.AuditLog)
@@ -26,31 +26,27 @@ local ClassService = require(script.Parent.ClassService)
 local CraftingService = require(script.Parent.CraftingService)
 local ForgeService = require(script.Parent.ForgeService)
 local GameEvents = require(script.Parent.GameEvents)
+local NpcService = require(script.Parent.NpcService)
 local ProgressionService = require(script.Parent.ProgressionService)
 
 export type Point = DialogueFlow.Point
 
--- Réglages injectés par le démarrage (voir docs/dialogues_integration.md).
+-- Réglages injectés par le démarrage.
 export type Options = {
 	-- Position actuelle d'un PNJ (identifiant du PNJ) ; nil si inconnue. Sans elle, aucune conversation
 	-- ne s'ouvre : le serveur refuse plutôt que de deviner une position.
 	positionOf: ((npcId: string) -> Vector3?)?,
-	-- Contexte joueur lu par les conditions des réponses ; par défaut, tout ce que le profil contient
-	-- (niveau, sac, quêtes, réputation, drapeaux, amitié : DialogueEffects.contextOf).
+	-- Contexte joueur lu par les conditions des réponses ; par défaut, tout le profil.
 	contextOf: ((player: Player) -> DialogueFlow.Context)?,
 }
 
--- Conversation ouverte par un autre service (l'histoire).
-export type Conversation = {
+-- Scène jouée pour l'histoire (voir `play`).
+export type Scene = {
 	tree: any,
-	-- Point autour duquel on parle, quand ce n'est pas un PNJ connu (repère, corps d'un animal).
-	position: Vector3?,
-	-- Distance maximale pour cette conversation ; celle de DialogueFlow sinon.
-	maxDistance: number?,
-	-- Appelée quand la conversation est allée à son terme, effets déjà appliqués.
-	onCompleted: ((player: Player) -> ())?,
-	-- Appelée pour chaque choix d'histoire posé (drapeau, valeur).
-	onChoice: ((player: Player, flag: string, value: string) -> ())?,
+	-- Où se tient la scène en ce moment : personnage ou objet.
+	at: () -> Vector3?,
+	-- Appelé à la fin ; `completed` est faux si le joueur a remis la conversation à plus tard.
+	onEnd: (completed: boolean) -> (),
 }
 
 local DialogueService = {}
@@ -60,6 +56,44 @@ local SWEEP_SECONDS = 30
 
 local sessions = DialogueFlow.newSessions()
 local options: Options = {}
+local started = false
+-- Conversation en cours de chaque joueur : son arbre, sa position, et la suite à donner.
+local scenes: { [Player]: Scene } = {}
+-- États de quêtes et drapeaux calculés fournis par l'histoire (voir `setStoryContext`).
+local storyContext: ((player: Player, data: any) -> ({ [string]: string }, { [string]: string }))? =
+	nil
+
+local classes = Classes.new(ClassData, ProgressionData.stats.affinity)
+local books = Books.new({
+	changeCooldownSeconds = ClassData.changeCooldownSeconds,
+	commonBookPrice = ClassData.commonBookPrice,
+	maxBooksPerPlayer = ClassData.maxBooksPerPlayer,
+}, classes)
+
+local knownMaterials: { [string]: boolean } = {}
+for _, material in MaterialData.materials do
+	knownMaterials[material.id] = true
+end
+local knownConsumables: { [string]: boolean } = {}
+for _, consumable in ConsumableData.consumables do
+	knownConsumables[consumable.id] = true
+end
+
+local function newEnv(): DialogueFlow.Env
+	return {
+		now = os.time(),
+		isMaterial = function(id: string): boolean
+			return knownMaterials[id] == true
+		end,
+		isConsumable = function(id: string): boolean
+			return knownConsumables[id] == true
+		end,
+		books = books,
+		newId = function(): string
+			return HttpService:GenerateGUID(false)
+		end,
+	}
+end
 
 local function toPoint(position: Vector3): Point
 	return { x = position.X, y = position.Y, z = position.Z }
@@ -79,231 +113,201 @@ local function playerPoint(player: Player): Point?
 	return toPoint(root.Position)
 end
 
-local function npcPoint(npcId: string): Point?
-	local positionOf = options.positionOf
-	if positionOf == nil then
-		return nil
-	end
-	local position = positionOf(npcId)
-	if position == nil then
-		return nil
-	end
-	return toPoint(position)
+local function scenePoint(scene: Scene): Point?
+	local position = scene.at()
+	return if position ~= nil then toPoint(position) else nil
 end
 
--- Conversation en cours ouverte par un autre service, par joueur.
-local conversations: { [Player]: Conversation } = {}
-local provider: ((player: Player, npcId: string) -> Conversation?)? = nil
-
--- Contexte du joueur pour les conditions : celui de `contextOf` si le démarrage en fournit un.
 local function contextOf(player: Player): DialogueFlow.Context
 	local custom = options.contextOf
 	if custom ~= nil then
 		return custom(player)
 	end
-	return DialogueEffects.contextOf(DataService.get(player))
+	local data = DataService.get(player)
+	local quests, extra = nil, nil
+	if storyContext ~= nil and data ~= nil then
+		quests, extra = storyContext(player, data)
+	end
+	return DialogueFlow.contextOf(data, quests, extra)
 end
 
--- Applique des effets au profil, tout ou rien, puis renvoie au client ce qui a changé. `tree` : arbre d'où ils
--- viennent (chaque récompense n'est alors donnée qu'une fois). Renvoie (le plan, nil) ou (nil, raison).
-function DialogueService.applyEffects(
-	player: Player,
-	effects: { any },
-	tree: any?,
-	npcId: string?
-): (DialogueEffects.Plan?, string?)
-	local data = DataService.get(player)
-	local plan, reason = DialogueEffects.plan(data, effects, {
-		now = os.time(),
-		newId = function()
-			return HttpService:GenerateGUID(false)
-		end,
-		tree = tree,
-		npcId = npcId,
-	})
-	if plan == nil then
-		AuditLog.record("dialogue_effects_refused", {
-			userId = player.UserId,
-			tree = if tree ~= nil then tree.id or tree.npcId else nil,
-			reason = reason,
-		}, "warn")
-		return nil, reason
+-- Suite d'une réplique acceptée : ce que le profil seul ne fait pas (expérience, quête, boutique, envois).
+local function followUp(player: Player, applied: DialogueFlow.Applied)
+	if applied.xp > 0 then
+		local ok = pcall(ProgressionService.grant, player, applied.xp, 0)
+		if not ok then
+			AuditLog.record(
+				"dialogue_effect_failed",
+				{ userId = player.UserId, kind = "giveXp" },
+				"warn"
+			)
+		end
 	end
-	DialogueEffects.commit(data, plan)
-	if plan.xp > 0 or plan.ecus > 0 then
-		ProgressionService.grant(player, plan.xp, plan.ecus)
-	end
-	-- Affichage seulement : une erreur ici ne doit pas défaire ce qui est déjà acquis.
-	if plan.bagChanged then
+	if applied.inventory then
 		pcall(ForgeService.pushInitial, player)
 		pcall(CraftingService.pushInitial, player)
 	end
-	if plan.booksChanged then
+	if applied.book ~= nil then
 		pcall(ClassService.pushInitial, player)
+		pcall(ProgressionService.pushInitial, player)
 	end
-	return plan, nil
+	for _, questId in applied.quests do
+		-- Une quête principale démarre d'elle-même : seules les quêtes secondaires sont à accepter ici.
+		pcall(NpcService.startQuest, player, questId)
+	end
+	for flag, value in applied.flags do
+		pcall(GameEvents.emit, player, "choiceMade", { target = flag, value = value })
+	end
 end
 
 -- Envoie au joueur l'état de la conversation : le nœud courant, ou la fin, ou le motif de refus.
-local function push(player: Player, npcId: string?, result: DialogueFlow.Result, actions: { any }?)
+local function push(player: Player, scene: Scene?, result: DialogueFlow.Result, shop: string?)
 	local payload: { [string]: any } = {
 		ok = result.ok,
 		reason = result.reason,
-		npcId = npcId,
+		npcId = if scene ~= nil then scene.tree.npcId else nil,
 		ended = result.ended,
-		actions = actions,
+		shop = shop,
 	}
 	if result.view ~= nil then
 		payload.speaker = result.view.speaker
 		payload.text = result.view.text
 		payload.options = result.view.options
+		if scene ~= nil then
+			payload.keyed = scene.tree.keyed == true
+			payload.position = scene.at()
+		end
 	end
 	RemoteService.push(player, "DialogueNode", payload)
 end
 
--- Requête pour DialogueFlow : les effets sont appliqués avant que la conversation avance. `out` reçoit les
--- demandes d'interface et les choix, traités une fois la réplique suivante envoyée.
-local function requestOf(
+local function refuse(player: Player, scene: Scene?, reason: string)
+	DialogueFlow.close(sessions, player.UserId)
+	scenes[player] = nil
+	push(player, scene, { ok = false, reason = reason, effects = {}, ended = true })
+end
+
+-- Requête commune à l'ouverture et au choix. `box.applied` reçoit ce qui reste à faire après l'écriture.
+local function requestFor(
 	player: Player,
 	at: Point,
 	npc: Point,
-	tree: any,
-	maxDistance: number?,
-	out: { actions: { any }, choices: { any } }
+	box: { applied: DialogueFlow.Applied? }
 ): DialogueFlow.Request
 	return {
 		now = os.clock(),
 		context = contextOf(player),
 		player = at,
 		npc = npc,
-		maxDistance = maxDistance,
-		apply = function(effects: { any }): boolean
-			local plan = DialogueService.applyEffects(player, effects, tree, tree.npcId)
-			if plan == nil then
-				return false
+		commit = function(tree: any, effects: { any }): (boolean, string?)
+			local applied, reason =
+				DialogueFlow.applyEffects(DataService.get(player), tree, effects, newEnv())
+			if applied == nil then
+				AuditLog.record(
+					"dialogue_effects_refused",
+					{ userId = player.UserId, tree = tree.id or tree.npcId, reason = reason },
+					"warn"
+				)
+				return false, reason
 			end
-			for _, action in plan.actions do
-				table.insert(out.actions, action)
-			end
-			for _, choice in plan.choices do
-				table.insert(out.choices, choice)
-			end
-			return true
+			box.applied = applied
+			return true, nil
+		end,
+		refresh = function(): DialogueFlow.Context
+			return contextOf(player)
 		end,
 	}
 end
 
-local function pointOf(player: Player, npcId: string): Point?
-	local conversation = conversations[player]
-	if conversation ~= nil and conversation.position ~= nil then
-		return toPoint(conversation.position)
-	end
-	return npcPoint(npcId)
-end
-
--- Ouvre `conversation` : point d'entrée unique, pour les arbres livrés comme pour l'histoire. Renvoie vrai si
--- la fenêtre s'est ouverte. Le fait de jeu « on a parlé à ce PNJ » n'est émis qu'ici.
-function DialogueService.openTree(player: Player, conversation: Conversation): boolean
-	local tree = conversation.tree
-	conversations[player] = conversation
-	local at = playerPoint(player)
-	local npc = pointOf(player, tree.npcId)
+local function open(player: Player, scene: Scene): boolean
+	local at, npc = playerPoint(player), scenePoint(scene)
 	if at == nil or npc == nil then
 		-- Une conversation précédente ne doit pas rester utilisable pendant que la position est inconnue.
-		DialogueFlow.close(sessions, player.UserId)
-		conversations[player] = nil
-		push(player, tree.npcId, {
-			ok = false,
-			reason = if at == nil then "no_character" else "npc_unknown_position",
-			effects = {},
-			ended = true,
-		})
+		refuse(player, scene, if at == nil then "no_character" else "npc_unknown_position")
 		return false
 	end
-	local out = { actions = {}, choices = {} }
-	local request = requestOf(player, at, npc, tree, conversation.maxDistance, out)
-	local result = DialogueFlow.open(sessions, player.UserId, tree, request)
-	push(player, tree.npcId, result, out.actions)
-	if not result.ok then
-		conversations[player] = nil
-		return false
+	local box: { applied: DialogueFlow.Applied? } = {}
+	local result =
+		DialogueFlow.open(sessions, player.UserId, scene.tree, requestFor(player, at, npc, box))
+	if result.ok then
+		scenes[player] = scene
+	else
+		scenes[player] = nil
 	end
-	pcall(GameEvents.emit, player, "npcConversation", { target = tree.npcId })
-	return true
-end
-
--- Conversation que l'histoire veut avoir avec ce PNJ, sinon rien. NpcService l'appelle avant d'ouvrir son
--- panneau habituel : vrai = la fenêtre est déjà prise, ne rien ouvrir d'autre.
-function DialogueService.tryOpen(player: Player, npcId: string): boolean
-	local ask = provider
-	local conversation = if ask ~= nil then ask(player, npcId) else nil
-	return conversation ~= nil and DialogueService.openTree(player, conversation)
-end
-
--- Branche la source de conversations de l'histoire (StoryService).
-function DialogueService.setProvider(source: ((player: Player, npcId: string) -> Conversation?)?)
-	provider = source
-end
-
--- Vrai si ce joueur est en pleine conversation.
-function DialogueService.isTalking(player: Player): boolean
-	return DialogueFlow.npcOf(sessions, player.UserId) ~= nil
+	push(player, scene, result, if box.applied ~= nil then box.applied.shop else nil)
+	if box.applied ~= nil then
+		followUp(player, box.applied)
+	end
+	return result.ok
 end
 
 local function onOpen(player: Player, npcId: string)
-	if DialogueService.tryOpen(player, npcId) then
-		return
-	end
-	local tree = DialogueTrees.trees[npcId]
-	if tree == nil then
-		push(player, npcId, { ok = false, reason = "unknown_npc", effects = {}, ended = true })
-		return
-	end
-	DialogueService.openTree(player, { tree = tree })
+	open(player, {
+		tree = DialogueTrees.trees[npcId],
+		at = function(): Vector3?
+			local positionOf = options.positionOf
+			return if positionOf ~= nil then positionOf(npcId) else nil
+		end,
+		onEnd = function() end,
+	})
 end
 
 local function onChoose(player: Player, index: number)
-	local npcId = DialogueFlow.npcOf(sessions, player.UserId)
-	local tree = DialogueFlow.treeOf(sessions, player.UserId)
-	local conversation = conversations[player]
-	if npcId == nil or tree == nil or conversation == nil then
-		push(player, nil, { ok = false, reason = "no_session", effects = {}, ended = true })
+	local scene = scenes[player]
+	if scene == nil or DialogueFlow.npcOf(sessions, player.UserId) == nil then
+		refuse(player, nil, "no_session")
 		return
 	end
-	local at = playerPoint(player)
-	local npc = pointOf(player, npcId)
-	-- Position inconnue : on ne laisse pas avancer la conversation sans savoir où est le PNJ.
+	local at, npc = playerPoint(player), scenePoint(scene)
+	-- Position inconnue : on ne laisse pas avancer la conversation sans savoir où elle se tient.
 	if at == nil or npc == nil then
-		DialogueFlow.close(sessions, player.UserId)
-		conversations[player] = nil
-		push(player, npcId, { ok = false, reason = "no_character", effects = {}, ended = true })
+		refuse(player, scene, "no_character")
 		return
 	end
-	local out = { actions = {}, choices = {} }
-	local request = requestOf(player, at, npc, tree, conversation.maxDistance, out)
-	local result = DialogueFlow.choose(sessions, player.UserId, index, request)
+	local box: { applied: DialogueFlow.Applied? } = {}
+	local result =
+		DialogueFlow.choose(sessions, player.UserId, index, requestFor(player, at, npc, box))
 	if result.ended then
-		conversations[player] = nil
+		scenes[player] = nil
 	end
-	push(player, npcId, result, out.actions)
-	if conversation.onChoice ~= nil then
-		for _, choice in out.choices do
-			conversation.onChoice(player, choice.flag, choice.value)
-		end
+	push(player, scene, result, if box.applied ~= nil then box.applied.shop else nil)
+	if box.applied ~= nil then
+		followUp(player, box.applied)
 	end
-	if result.ok and result.completed and conversation.onCompleted ~= nil then
-		conversation.onCompleted(player)
+	if result.ok and result.ended then
+		scene.onEnd(result.completed == true)
 	end
 end
 
+-- Joue une scène de l'histoire. Renvoie faux si elle n'a pas pu s'ouvrir (trop loin, service éteint).
+function DialogueService.play(player: Player, scene: Scene): boolean
+	if not started then
+		return false
+	end
+	return open(player, scene)
+end
+
+-- Branche ce que l'histoire sait du joueur : états de ses quêtes, drapeaux calculés (jamais enregistrés).
+function DialogueService.setStoryContext(provider: (
+	player: Player,
+	data: any
+) -> ({ [string]: string }, { [string]: string }))
+	storyContext = provider
+end
+
 function DialogueService.start(config: Options?)
+	assert(not started, "DialogueService already started")
+	started = true
 	options = config or {}
 	RemoteService.on("DialogueOpen", onOpen)
 	RemoteService.on("DialogueChoose", onChoose)
+	NpcService.setTreeLookup(function(npcId: string): boolean
+		return DialogueTrees.trees[npcId] ~= nil
+	end)
 	-- Une conversation ne survit pas à la déconnexion du joueur. Les récompenses, elles, sont dans le profil.
 	Players.PlayerRemoving:Connect(function(player: Player)
 		DialogueFlow.close(sessions, player.UserId)
-		conversations[player] = nil
+		scenes[player] = nil
 	end)
 	-- Filet de sécurité : les conversations inactives depuis trop longtemps sont retirées périodiquement.
 	-- Une erreur de balayage est journalisée sans arrêter la boucle (F4).

@@ -16,7 +16,6 @@ local WeaponPreview = {}
 
 local FIELD_OF_VIEW = 30
 local MARGIN = 1.08
-local BACKGROUND = Theme.darken(Theme.colors.panelAlt, 0.12)
 
 local importBasis: WeaponAccess.Basis? = nil
 
@@ -112,10 +111,10 @@ function WeaponPreview.create(
 	skin: number?
 ): ViewportFrame
 	local viewport = Instance.new("ViewportFrame")
-	viewport.BackgroundColor3 = BACKGROUND
+	viewport.BackgroundColor3 = Theme.showcase.back
 	viewport.BorderSizePixel = 0
-	viewport.Ambient = Theme.scene.ambient
-	viewport.LightColor = Theme.scene.light
+	viewport.Ambient = Theme.showcase.ambient
+	viewport.LightColor = Theme.showcase.light
 	viewport.LightDirection = Vector3.new(-0.5, -1, -0.8)
 	viewport.Parent = parent
 	Theme.corner(viewport, 10)
@@ -143,7 +142,7 @@ function WeaponPreview.create(
 			end)
 		end
 	else
-		local label = Theme.label(viewport, Strings.get("arsenal_no_model"), 15, Theme.colors.text)
+		local label = Theme.label(viewport, Strings.get("arsenal_no_model"), 15, Theme.colors.cream)
 		label.TextXAlignment = Enum.TextXAlignment.Center
 		label.Position = UDim2.fromScale(0, 0.4)
 	end

@@ -76,19 +76,41 @@ local function quest(name: string, payload: { [string]: any }): QuestSignal
 	return { name = name, payload = payload }
 end
 
--- Un monstre ordinaire : compté pour les succès ; l'objectif « abattre dans une zone » n'est envoyé que si
--- l'appelant connaît la zone (sinon la quête n'a rien à compter, ce qui est voulu).
+-- Détails facultatifs d'un monstre abattu : zone de chasse, espèce, région. Renvoie nil si l'un d'eux est
+-- présent mais mal formé (le fait entier est alors refusé).
+local function monsterDetails(
+	fields: { [string]: any }
+): { zone: string?, species: string?, region: string? }?
+	local zone, zoneOk = optionalId(fields, "zone")
+	local species, speciesOk = optionalId(fields, "species")
+	local region, regionOk = optionalId(fields, "region")
+	if not zoneOk or not speciesOk or not regionOk then
+		return nil
+	end
+	return { zone = zone, species = species, region = region }
+end
+
+-- Un monstre ordinaire : compté pour les succès, et pour l'objectif « abattre » si l'appelant sait où ou
+-- quoi. Un seul évènement par monstre, quelle que soit la façon dont l'objectif le désigne (zone, espèce ou
+-- région) : une bête ne compte jamais deux fois. `target`, s'il est donné, est la zone : les succès de zone le lisent.
 local function monsterKilled(fields: { [string]: any }): (Plan?, string?)
-	local zone, valid = optionalId(fields, "target")
-	if not valid then
+	local target, valid = optionalId(fields, "target")
+	local details = monsterDetails(fields)
+	if not valid or details == nil then
 		return nil, "invalid_payload"
 	end
 	local quests = {}
 	local stats: { StatSignal } = { { stat = "monsters_killed", delta = 1 } }
-	if zone ~= nil then
-		table.insert(quests, quest("kill", { target = zone }))
-		-- Succès « par zone » : ils ne portent que sur les zones du bestiaire (zone_rives, zone_champs_de_sel...).
-		table.insert(stats, { stat = "zone_monsters_killed", key = zone, delta = 1 })
+	local main = target or details.zone or details.species or details.region
+	if main ~= nil then
+		table.insert(
+			quests,
+			quest("kill", { target = main, species = details.species, region = details.region })
+		)
+	end
+	-- Succès « par zone » : `target` est la zone de chasse du bestiaire (zone_rives, zone_champs_de_sel...).
+	if target ~= nil then
+		table.insert(stats, { stat = "zone_monsters_killed", key = target, delta = 1 })
 	end
 	return { quests = quests, stats = stats }, nil
 end
@@ -96,17 +118,79 @@ end
 -- Un boss : objectif « abattre » de l'intrigue (cible = identifiant du boss), plus les succès globaux et par boss.
 local function bossKilled(fields: { [string]: any }): (Plan?, string?)
 	local boss = requiredId(fields, "target")
-	if boss == nil then
+	local details = monsterDetails(fields)
+	if boss == nil or details == nil then
 		return nil, "invalid_payload"
 	end
 	return {
-		quests = { quest("kill", { target = boss }) },
+		quests = {
+			quest("kill", { target = boss, species = details.species, region = details.region }),
+		},
 		stats = {
 			{ stat = "bosses_killed", delta = 1 },
 			{ stat = "boss_killed", key = boss, delta = 1 },
 		},
 	},
 		nil
+end
+
+-- Arrivée dans un lieu (ville, relais, repère). Émis à chaque arrivée, pas seulement la première : une quête
+-- peut demander de revenir. `first` : lieu jamais vu, le seul cas compté par les succès ; `town` : ville ou relais.
+local function placeReached(fields: { [string]: any }): (Plan?, string?)
+	local place = requiredId(fields, "target")
+	local region, regionOk = optionalId(fields, "region")
+	if place == nil or not regionOk then
+		return nil, "invalid_payload"
+	end
+	local stats: { StatSignal } = {}
+	if fields.first == true then
+		table.insert(stats, { stat = "places_discovered", delta = 1 })
+		if fields.town == true then
+			table.insert(stats, { stat = "towns_visited", delta = 1 })
+		end
+	end
+	return {
+		quests = {
+			quest("zoneEntered:" .. place, {}),
+			quest("reach", { target = place, region = region }),
+		},
+		stats = stats,
+	},
+		nil
+end
+
+-- Une remise réussie : `target` a reçu `amount` exemplaires de `item` (déjà retirés de l'inventaire).
+local function deliveryDone(fields: { [string]: any }): (Plan?, string?)
+	local receiver, item = requiredId(fields, "target"), requiredId(fields, "item")
+	local amount, validAmountField = optionalAmount(fields)
+	if receiver == nil or item == nil or fields.amount == nil or not validAmountField then
+		return nil, "invalid_payload"
+	end
+	return {
+		quests = { quest("deliver", { target = receiver, item = item, amount = amount }) },
+		stats = {},
+	},
+		nil
+end
+
+-- Faits de l'histoire, sans succès associé : choix enregistré, geste sur un objet, repos, marque, étape
+-- d'escorte, donjon fini. Le nom de l'évènement de quête est celui de l'objectif (voir StoryFlow).
+local STORY_FACTS: { [string]: string } = {
+	choiceMade = "choose",
+	objectUsed = "interact",
+	restTaken = "rest",
+	markUsed = "useMark",
+	escortStep = "escort",
+	dungeonCleared = "dungeon",
+}
+
+local function storyFact(name: string, fields: { [string]: any }): (Plan?, string?)
+	local target = requiredId(fields, "target")
+	local value, valueOk = optionalId(fields, "value")
+	if target == nil or not valueOk then
+		return nil, "invalid_payload"
+	end
+	return { quests = { quest(name, { target = target, value = value }) }, stats = {} }, nil
 end
 
 -- Une ressource récoltée : le tutoriel veut seulement « récolté », l'intrigue veut la quantité d'un matériau.
@@ -124,7 +208,11 @@ local function resourceGathered(fields: { [string]: any }): (Plan?, string?)
 	return {
 		quests = {
 			quest("gathered", {}),
-			quest("gather", { target = material, amount = amount }),
+			quest("gather", {
+				target = material,
+				amount = amount,
+				kind = if type(fields.kind) == "string" then validId(fields.kind) else nil,
+			}),
 		},
 		stats = stats,
 	},
@@ -178,12 +266,17 @@ local function itemCrafted(fields: { [string]: any }): (Plan?, string?)
 		nil
 end
 
--- Une arme forgée : aucun objectif de quête ne la demande, seul le succès la compte.
-local function weaponForged(_fields: { [string]: any }): (Plan?, string?)
+-- Une arme forgée : objectif « forger » de l'histoire (la catégorie est facultative) et succès.
+local function weaponForged(fields: { [string]: any }): (Plan?, string?)
+	local category, valid = optionalId(fields, "target")
+	if not valid then
+		return nil, "invalid_payload"
+	end
 	return {
-		quests = {},
+		quests = { quest("forge", { target = category or "arme" }) },
 		stats = { { stat = "weapons_forged", delta = 1 } },
-	}, nil
+	},
+		nil
 end
 
 -- Un butin reçu hors coffre et hors récolte (monstre, gibier, boss) : le tutoriel le compte comme « butin ramassé ».
@@ -272,8 +365,41 @@ function GameEventMap.plan(eventName: string, payload: any): (Plan?, string?)
 		return questCompleted(fields)
 	elseif eventName == "townVisited" then
 		return townVisited(fields)
+	elseif eventName == "placeReached" then
+		return placeReached(fields)
+	elseif eventName == "deliveryDone" then
+		return deliveryDone(fields)
+	elseif STORY_FACTS[eventName] ~= nil then
+		return storyFact(STORY_FACTS[eventName], fields)
 	end
 	return nil, "unknown_event"
+end
+
+-- Lieux occupés et lieux où l'on vient d'entrer. `inside` : lieux occupés au passage précédent (non modifié).
+-- On n'en sort qu'au-delà du rayon plus `margin` : un joueur qui longe la limite n'arrive pas dix fois.
+-- `places` : { id, x, z, radius }. Une position abîmée ne change rien.
+function GameEventMap.arrivals(
+	places: { any },
+	inside: { [string]: boolean },
+	x: number,
+	z: number,
+	margin: number
+): ({ string }, { [string]: boolean })
+	if x ~= x or z ~= z then
+		return {}, inside
+	end
+	local entered: { string } = {}
+	local now: { [string]: boolean } = {}
+	for _, place in places do
+		local limit = place.radius + (if inside[place.id] then margin else 0)
+		if (place.x - x) ^ 2 + (place.z - z) ^ 2 <= limit ^ 2 then
+			now[place.id] = true
+			if not inside[place.id] then
+				table.insert(entered, place.id)
+			end
+		end
+	end
+	return entered, now
 end
 
 -- Fait « kill » : un boss mondial vient d'être tué. Ce n'est ni un fait de quête ni un fait de succès : il

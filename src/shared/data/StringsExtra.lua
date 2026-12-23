@@ -11,6 +11,9 @@ local packs: { [string]: Pack } = {
 	Commun = require("./textes/Commun"),
 	Atelier = require("./textes/Atelier"),
 	Monde = require("./textes/Monde"),
+	Interfaces = require("./textes/Interfaces"),
+	Crime = require("./textes/Crime"),
+	Histoire = require("./textes/Histoire"),
 }
 
 local fr: TextTable = {}

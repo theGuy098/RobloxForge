@@ -1,0 +1,502 @@
+--!strict
+-- L'histoire côté serveur : relie le moteur pur (shared/logic/StoryFlow) et le récit (server/histoire/RecitComplet) au
+-- monde. Il place les personnages, ouvre les scènes, suit les trajets, contrôle les gestes sur les objets,
+-- enregistre l'avancement (`mainQuest`) et verse les récompenses.
+--
+-- Le serveur décide : le client n'envoie que « je touche ce point » (StoryInteract). Tout le reste vient des
+-- faits de jeu (GameEvents) et des conversations (DialogueService).
+-- Désactivé par défaut : ServerConfig.features.story. Demande aussi `quests` et `dialogue`.
+-- À démarrer après QuestService et DialogueService, et avant NpcService.spawnWorld.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ContinentData = require(Shared.data.ContinentData)
+local Lieux = require(Shared.data.histoire.Lieux)
+local NpcData = require(Shared.data.NpcData)
+local NpcLines = require(Shared.data.NpcLines)
+local Recit = require(script.Parent.Parent.histoire.RecitComplet) :: any
+local ServerConfig = require(Shared.data.ServerConfig)
+local Strings = require(Shared.data.Strings)
+local NpcRoster = require(Shared.logic.NpcRoster)
+local QuestFlow = require(Shared.logic.QuestFlow)
+local StoryFlow = require(Shared.logic.StoryFlow)
+local DataService = require(script.Parent.Parent.persistence.DataService)
+local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local AuditLog = require(script.Parent.AuditLog)
+local DialogueService = require(script.Parent.DialogueService)
+local ForgeService = require(script.Parent.ForgeService)
+local GameEvents = require(script.Parent.GameEvents)
+local NpcService = require(script.Parent.NpcService)
+local QuestService = require(script.Parent.QuestService)
+
+local StoryService = {}
+
+-- Période de suivi : trajets, niveau gagné, livre ouvert, point proche.
+local WATCH_SECONDS = 1
+-- Distance à laquelle le point à toucher est montré au joueur (studs).
+local SHOW_DISTANCE = 90
+-- Écart de hauteur toléré entre le joueur et un point (studs) : pas de geste depuis un pont ou un toit voisin.
+local HEIGHT_TOLERANCE = 10
+-- Marge de distance pour la latence.
+local TOLERANCE = 4
+-- Recherche du sol sous un point : départ au-dessus du joueur, longueur du rayon.
+local RAY_UP = 12
+local RAY_LENGTH = 90
+-- Un progrès peut en ouvrir un autre aussitôt (arrivée déjà faite) : borne de sécurité.
+local MAX_CHAIN = 8
+
+-- Fait émis quand le joueur touche un point, selon l'objectif.
+local GESTURE_FACT = {
+	interact = "objectUsed",
+	useMark = "markUsed",
+	rest = "restTaken",
+}
+
+local story: any = Recit
+local started = false
+local centers: { [string]: any } = {}
+-- Dernier point envoyé à chaque joueur, pour ne pousser qu'un changement.
+local shown: { [Player]: string } = {}
+-- Dernier affichage connu (quête, objectif, niveau suffisant) : le journal suit un gain de niveau.
+local lastView: { [Player]: string } = {}
+
+local function extraOf(player: Player): { [string]: string }
+	return { secret = tostring(StoryFlow.variant(player.UserId, Recit.secrets)) }
+end
+
+local function currentOf(player: Player, data: any): (any, any, any)
+	local state = StoryFlow.load(story, data.mainQuest)
+	local context = StoryFlow.contextOf(state, data, extraOf(player))
+	return StoryFlow.current(story, state, context), state, context
+end
+
+local function rootOf(player: Player): BasePart?
+	local character = player.Character
+	local humanoid = if character ~= nil then character:FindFirstChildOfClass("Humanoid") else nil
+	local root = if character ~= nil then character:FindFirstChild("HumanoidRootPart") else nil
+	if humanoid == nil or humanoid.Health <= 0 or root == nil or not root:IsA("BasePart") then
+		return nil
+	end
+	return root
+end
+
+local function flatDistance(position: Vector3, x: number, z: number): number
+	return math.sqrt((position.X - x) ^ 2 + (position.Z - z) ^ 2)
+end
+
+-- Hauteur du sol sous un point, cherchée à partir de la hauteur du joueur (il est proche, au même étage).
+local function groundAt(x: number, z: number, from: Vector3): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	local ignored: { Instance } = {}
+	for _, player in Players:GetPlayers() do
+		if player.Character ~= nil then
+			table.insert(ignored, player.Character)
+		end
+	end
+	params.FilterDescendantsInstances = ignored
+	local origin = Vector3.new(x, from.Y + RAY_UP, z)
+	local hit = Workspace:Raycast(origin, Vector3.new(0, -RAY_LENGTH, 0), params)
+	return if hit ~= nil then hit.Position.Y else from.Y
+end
+
+-- Point de l'objectif en cours : identifiant, données, position au sol, distance. Nil s'il n'y en a pas.
+local function gesturePoint(player: Player, now: any): (string?, any, number?, number?)
+	if now == nil or now.objective == nil then
+		return nil, nil, nil, nil
+	end
+	local objective = now.objective
+	local id: string? = nil
+	if objective.type == "escort" then
+		return nil, nil, nil, nil
+	elseif objective.path ~= nil then
+		id = objective.path[now.count + 1]
+	elseif objective.scene ~= nil then
+		id = story.scenes[objective.scene].npcId
+	elseif StoryFlow.GESTURES[objective.type] then
+		id = objective.target
+	end
+	local point = if id ~= nil then story.points[id] else nil
+	if point == nil then
+		return nil, nil, nil, nil
+	end
+	local x, z = Lieux.position(point, centers)
+	return id, point, x, z
+end
+
+-- Envoie le point à toucher s'il est proche, ou rien. Ne pousse que lors d'un changement.
+local function pushPoint(player: Player, now: any)
+	local id, point, x, z = gesturePoint(player, now)
+	local root = rootOf(player)
+	local near = id ~= nil
+		and root ~= nil
+		and x ~= nil
+		and z ~= nil
+		and flatDistance(root.Position, x, z) <= SHOW_DISTANCE
+	local signature = if near then id :: string else ""
+	if shown[player] == signature then
+		return
+	end
+	shown[player] = signature
+	if not near then
+		RemoteService.push(player, "StoryState", {})
+		return
+	end
+	local at = (root :: BasePart).Position
+	RemoteService.push(player, "StoryState", {
+		id = id,
+		position = Vector3.new(
+			x :: number,
+			groundAt(x :: number, z :: number, at) + 2,
+			z :: number
+		),
+		name = "hist_lieu_" .. id :: string,
+		action = "hist_geste_" .. point.geste,
+		radius = point.radius or Lieux.reach,
+	})
+end
+
+-- Lignes montrées au joueur après un progrès.
+local function messagesFor(changes: { any }, now: any): { string }
+	local list: { string } = {}
+	for _, change in changes do
+		if change.kind == "questDone" then
+			local quest = story.byId[change.questId]
+			table.insert(list, Strings.get("hist_quete_finie", Strings.get(quest.title)))
+		elseif change.kind == "chapterDone" then
+			for _, chapter in Recit.chapters do
+				if chapter.id == change.chapter then
+					table.insert(
+						list,
+						Strings.get("hist_chapitre_fini", Strings.get(chapter.title))
+					)
+				end
+			end
+		elseif change.kind == "questStarted" and now ~= nil and now.objective ~= nil then
+			table.insert(list, Strings.get("hist_quete_debut", Strings.get(now.quest.title)))
+		end
+	end
+	return list
+end
+
+local progress: (player: Player, event: any, depth: number) -> boolean
+
+-- Objectif « aller à » ouvert alors que le joueur y est déjà : il est rempli tout de suite.
+local function standing(player: Player, now: any, depth: number)
+	local objective = if now ~= nil then now.objective else nil
+	if objective ~= nil and objective.type == "reach" and depth < MAX_CHAIN then
+		if NpcService.placesOf(player)[objective.target] then
+			progress(player, { type = "reach", target = objective.target }, depth + 1)
+		end
+	end
+end
+
+-- Applique un évènement au récit d'un joueur, verse ce qui est gagné et met l'affichage à jour.
+progress = function(player: Player, event: any, depth: number): boolean
+	local data = DataService.get(player)
+	if data == nil then
+		return false
+	end
+	local changes, moved = StoryFlow.apply(story, data, event, extraOf(player))
+	if not moved then
+		return false
+	end
+	-- L'avancement est déjà écrit : une récompense qui échoue est journalisée, jamais donnée deux fois.
+	for _, change in changes do
+		if change.kind == "questDone" then
+			AuditLog.record("story_quest_done", { userId = player.UserId, quest = change.questId })
+			QuestService.reward(player, change.reward)
+			-- Fait de jeu : une quête principale finie compte pour les succès, comme celles de l'ancien prologue.
+			pcall(GameEvents.emit, player, "questCompleted", { kind = "main" })
+		end
+	end
+	local now = currentOf(player, data)
+	QuestService.refresh(player, messagesFor(changes, now))
+	pushPoint(player, now)
+	standing(player, now, depth)
+	return true
+end
+
+-- Joue la scène d'un objectif. À la fin, l'objectif est rempli ; remise à plus tard, rien ne change.
+local function playScene(player: Player, scene: any, at: () -> Vector3?): boolean
+	return DialogueService.play(player, {
+		tree = scene,
+		at = at,
+		onEnd = function(completed: boolean)
+			if completed then
+				progress(player, { type = "scene", target = scene.id }, 0)
+			end
+		end,
+	})
+end
+
+-- Remise d'objets : les matériaux sont retirés (tout ou rien), puis le fait est signalé.
+local function deliver(player: Player, npcId: string)
+	local data = DataService.get(player)
+	if data == nil then
+		return
+	end
+	local now = currentOf(player, data)
+	if now == nil or now.objective == nil or now.objective.type ~= "deliver" then
+		return
+	end
+	local due = QuestFlow.deliveryDue(
+		now.objective,
+		now.count,
+		{ materials = data.materials, talkingTo = npcId }
+	)
+	if due ~= nil and QuestFlow.takeMaterial(data.materials, due.item, due.amount) then
+		ForgeService.pushInitial(player)
+		GameEvents.emit(player, "deliveryDone", {
+			target = now.objective.target,
+			item = due.item,
+			amount = due.amount,
+		})
+	end
+end
+
+-- Fait de jeu reçu de GameEvents (noms et charges : GameEventMap). Un nom sans rapport ne fait rien.
+function StoryService.receive(player: Player, eventName: string, payload: any)
+	local event = if started then StoryFlow.eventFrom(eventName, payload) else nil
+	if event == nil then
+		return
+	end
+	progress(player, event, 0)
+	if event.type == "talk" and event.target ~= nil then
+		deliver(player, event.target)
+	end
+end
+
+-- Le joueur s'adresse à un personnage : la scène de l'objectif en cours, s'il y en a une ici.
+local function onNpcOpened(player: Player, npcId: string): boolean
+	local data = DataService.get(player)
+	if data == nil then
+		return false
+	end
+	local _, state, context = currentOf(player, data)
+	local scene = StoryFlow.sceneAt(story, state, context, npcId)
+	if scene == nil then
+		return false
+	end
+	return playScene(player, scene, function(): Vector3?
+		return NpcService.positionOfId(npcId)
+	end)
+end
+
+-- Le joueur touche un point du monde : accepté seulement si c'est celui de son objectif, et à portée.
+local function onInteract(player: Player, pointId: string)
+	local data = DataService.get(player)
+	local root = rootOf(player)
+	if data == nil or root == nil then
+		return
+	end
+	local now = currentOf(player, data)
+	local id, point, x, z = gesturePoint(player, now)
+	if id == nil or id ~= pointId or x == nil or z == nil then
+		return -- point d'un objectif déjà fini (double appui) : rien à signaler
+	end
+	local at = root.Position
+	local ground = groundAt(x, z, at)
+	if
+		flatDistance(at, x, z) > (point.radius or Lieux.reach) + TOLERANCE
+		or math.abs(at.Y - ground) > HEIGHT_TOLERANCE
+	then
+		AuditLog.record("story_point_too_far", { userId = player.UserId, point = pointId }, "warn")
+		return
+	end
+	local objective = now.objective
+	if objective.scene ~= nil then
+		local position = Vector3.new(x, ground + 2, z)
+		playScene(player, story.scenes[objective.scene], function(): Vector3?
+			return position
+		end)
+		return
+	end
+	local fact = GESTURE_FACT[objective.type]
+	if fact ~= nil then
+		GameEvents.emit(player, fact, { target = pointId })
+	end
+end
+
+-- Suivi d'un joueur : étape de trajet franchie, niveau devenu suffisant, point à montrer.
+local function watch(player: Player)
+	local data = DataService.get(player)
+	if data == nil then
+		return
+	end
+	-- Ce qui change sans évènement : niveau atteint, livre de classe ouvert, embranchement fermé.
+	if progress(player, nil, 0) then
+		return
+	end
+	local now = currentOf(player, data)
+	local root = rootOf(player)
+	local objective = if now ~= nil then now.objective else nil
+	if objective ~= nil and objective.type == "escort" and root ~= nil then
+		local step = objective.path[now.count + 1]
+		local x, z = Lieux.position(story.points[step], centers)
+		if x ~= nil and z ~= nil and flatDistance(root.Position, x, z) <= Lieux.escortReach then
+			GameEvents.emit(player, "escortStep", { target = objective.target, value = step })
+			return
+		end
+	end
+	local view = if now == nil
+		then ""
+		else now.quest.id .. (if now.locked then "/verrou" else "/ouvert")
+	if lastView[player] ~= view then
+		lastView[player] = view
+		-- Première connexion, ou niveau atteint : l'affichage suit.
+		QuestService.refresh(player)
+		standing(player, now, 0)
+	end
+	pushPoint(player, now)
+end
+
+-- Affichage : quête en cours, au format attendu par QuestService.useStory.
+local function questView(player: Player, data: any): any
+	local now = currentOf(player, data)
+	if now == nil then
+		return nil
+	end
+	local label = Strings.get("hist_suite")
+	if now.locked and not now.coming then
+		label = Strings.get("hist_plus_tard", now.quest.level)
+	elseif now.objective ~= nil then
+		label = Strings.get(now.objective.label)
+	end
+	return {
+		questId = now.quest.id,
+		title = Strings.get(now.quest.title),
+		index = StoryFlow.load(story, data.mainQuest).index,
+		total = #now.quest.objectives,
+		label = label,
+		count = now.count,
+		required = now.required,
+		level = now.quest.level,
+	}
+end
+
+-- Où aller : personnage, point, étape, repère ou ville. Nil quand l'objectif se fait n'importe où.
+local function targetOf(player: Player, data: any): any
+	local now = currentOf(player, data)
+	local objective = if now ~= nil then now.objective else nil
+	if objective == nil then
+		return nil
+	end
+	local spot = StoryFlow.pointOf(story, objective, now.count) or story.reperes[objective.target]
+	if spot ~= nil then
+		local x, z = Lieux.position(spot, centers)
+		return if x ~= nil and z ~= nil then { x = x, z = z } else nil
+	end
+	local npc = NpcService.positionOfId(objective.at or objective.target)
+	if npc ~= nil then
+		return { x = npc.X, z = npc.Z }
+	end
+	for _, city in ContinentData.cities do
+		if city.id == objective.target then
+			return { x = city.x, z = city.z }
+		end
+	end
+	return nil
+end
+
+-- Personnages du récit absents de la carte. Un identifiant que la carte connaît déjà gagne (NpcService).
+local function people(): { any }
+	local list: { any } = {}
+	for _, person in Recit.people do
+		table.insert(list, {
+			id = person.id,
+			place = person.place,
+			role = person.role,
+			name = person.name,
+			title = person.title,
+			authored = true,
+			forge = person.forge,
+			female = person.female,
+			x = person.x,
+			z = person.z,
+			faceX = 0,
+			faceZ = 0,
+			look = NpcRoster.look(NpcLines, person.id, NpcData.outfits.habitant),
+			dialogue = {
+				start = { text = Strings.get("hist_salut_" .. person.id), choices = {} },
+			},
+		})
+	end
+	return list
+end
+
+-- Pièces manquantes au câblage, ou nil si tout est là. L'histoire refuse de démarrer à moitié.
+local function missing(): string?
+	local features = ServerConfig.features :: any
+	if features.quests ~= true or features.dialogue ~= true then
+		return "les drapeaux `quests` et `dialogue` doivent être allumés"
+	end
+	if Strings.get("hist_continuer") == "hist_continuer" then
+		return "textes/Histoire n'est pas listé dans StringsExtra"
+	end
+	local problems = StoryFlow.validate(story)
+	if #problems > 0 then
+		return problems[1]
+	end
+	return nil
+end
+
+function StoryService.start()
+	assert(not started, "StoryService already started")
+	local problem = missing()
+	if problem ~= nil then
+		warn("[RobloxForge] StoryService non démarré : " .. problem)
+		return
+	end
+	started = true
+	centers = NpcData.places
+
+	NpcService.addPeople({}, people())
+	local marks: { any } = {}
+	for id, spot in Recit.reperes do
+		local x, z = Lieux.position(spot, centers)
+		if x ~= nil and z ~= nil then
+			table.insert(marks, { id = id, x = x, z = z, radius = spot.radius })
+		end
+	end
+	NpcService.watchPlaces(marks)
+	NpcService.setOpener(onNpcOpened)
+	DialogueService.setStoryContext(
+		function(player: Player, data: any): ({ [string]: string }, { [string]: string })
+			return StoryFlow.questStates(StoryFlow.load(story, data.mainQuest)), extraOf(player)
+		end
+	)
+	QuestService.useStory({
+		entries = function(player: Player, data: any): { any }
+			local _, state, context = currentOf(player, data)
+			return StoryFlow.journalEntries(story, state, context, function(key: string): string
+				return Strings.get(key)
+			end)
+		end,
+		quest = questView,
+		target = targetOf,
+	})
+	RemoteService.on("StoryInteract", onInteract)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		shown[player] = nil
+		lastView[player] = nil
+	end)
+	task.spawn(function()
+		while true do
+			QuestFlow.forEachIsolated(Players:GetPlayers(), watch, function(player, message)
+				AuditLog.record(
+					"story_watch_failed",
+					{ userId = player.UserId, error = message },
+					"warn"
+				)
+			end)
+			task.wait(WATCH_SECONDS)
+		end
+	end)
+end
+
+return StoryService

@@ -32,12 +32,16 @@ function TouchMode.isTouch(): boolean
 	return isTouchNow()
 end
 
--- Pose l'ancre et la position d'un objet d'après l'élément `id` de HudLayout.
-function TouchMode.place(object: GuiObject, id: string)
+-- Position et ancre de l'élément `id` de HudLayout (pour HudFade.group, qui crée le cadre lui-même).
+function TouchMode.spot(id: string): (UDim2, Vector2)
 	local element = HudLayout.get(id)
 	local anchorX, anchorY, scaleX, offsetX, scaleY, offsetY = HudLayout.placement(element)
-	object.AnchorPoint = Vector2.new(anchorX, anchorY)
-	object.Position = UDim2.new(scaleX, offsetX, scaleY, offsetY)
+	return UDim2.new(scaleX, offsetX, scaleY, offsetY), Vector2.new(anchorX, anchorY)
+end
+
+-- Pose l'ancre et la position d'un objet d'après l'élément `id` de HudLayout.
+function TouchMode.place(object: GuiObject, id: string)
+	object.Position, object.AnchorPoint = TouchMode.spot(id)
 end
 
 -- Taille en pixels de l'élément `id`.
@@ -64,7 +68,7 @@ function TouchMode.bindPress(button: GuiButton, stroke: UIStroke?, face: Color3?
 	-- Valeurs de repos relevées à chaque début d'appui : le contour peut changer de teinte entre deux appuis.
 	local restColor = button.BackgroundColor3
 	local restTransparency = button.BackgroundTransparency
-	local restStroke = if stroke then stroke.Color else Color3.new()
+	local restStroke = if stroke then stroke.Color else color(style.caption)
 	local restThickness = if stroke then stroke.Thickness else 0
 	local pressedNow = false
 	local down: { [InputObject]: boolean } = {}

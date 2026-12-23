@@ -7,6 +7,7 @@ Ces images sont des simulations : un mannequin en blocs et un dessin 2D, calcul�
 - **Palette** : `ui/Palette` (jour ivoire, nuit, or, raretés, objets tenus) ; `Theme` est bâti dessus.
 - **Menu en rond** : `ui/MarkMenu`, `ui/RadialMenuView`, `logic/RadialMenu`. Touche H, croix haute, ou la marque au
   doigt. Remplace la colonne de `Hud.lua` ; les raccourcis de chaque page restent. Échap range tout.
+  La seconde invite des PNJ (forge, atelier, marché) prenait aussi H : elle est passée sur 5 (`NpcData.servicePrompt`).
 - **Écran vide** : `logic/HudVisibility`, `ui/HudFade`, `ui/CombatPulse`. Vie, énergie et expérience ne se montrent que
   si elles changent ; compétences en combat seulement. Au doigt, attaque et esquive restent.
   Barres de compétences recentrées sur téléphone (celle de classe sortait de l'écran).

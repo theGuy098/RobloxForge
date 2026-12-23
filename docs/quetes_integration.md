@@ -62,7 +62,7 @@ deux événements distincts.
 | `crafted` | fabrication achevée | aucune | `CraftingService` |
 | `craft` | fabrication achevée (intrigue) | `{ target = id de l'objet, amount }` | `CraftingService` |
 | `potionUsed` | potion consommée | aucune | service qui consomme les potions (à localiser) |
-| `zoneEntered:<id>` | entrée dans un lieu | aucune | `MapTeleportService` / `PoiService` |
+| `zoneEntered:<id>` | entrée dans un lieu | aucune | `NpcService` (`placeReached`), seul émetteur |
 | `reach` | arrivée dans un lieu (intrigue) | `{ target = id du lieu }` | même émetteur que `zoneEntered` |
 | `kill` | créature abattue (intrigue) | `{ target = id de zone ou de boss }` (1 par défaut) | `CombatService` à la mort d'un monstre |
 | `level` | niveau atteint (intrigue) | `{ level = nouveau niveau }` | appelant de `ProgressionService.grant` (voir §6) |

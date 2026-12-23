@@ -16,12 +16,7 @@ local TouchMode = require(script.Parent.TouchMode)
 
 local LootToast = {}
 
-local COLORS: { [string]: Color3 } = {
-	commun = Theme.colors.rarityNight.commun,
-	rare = Theme.colors.rarityNight.rare,
-	epique = Theme.colors.rarityNight.epique,
-	legendaire = Theme.colors.rarityNight.legendaire,
-}
+local COLORS = Theme.night.rarity
 
 local function itemName(defId: string): string
 	local piece = ArmorData.byId[defId]
@@ -78,7 +73,7 @@ function LootToast.start()
 		local label = Instance.new("TextLabel")
 		label.LayoutOrder = counter
 		label.Size = UDim2.new(1, 0, 0, 24)
-		label.BackgroundColor3 = Theme.colors.night
+		label.BackgroundColor3 = Theme.night.panel
 		label.BackgroundTransparency = 0.25
 		label.TextColor3 = color
 		label.Font = Enum.Font.GothamBold
@@ -113,9 +108,9 @@ function LootToast.start()
 
 	RemoteClient.listen("LootReceived", function(payload: any)
 		local title = if payload.source == "boss" then "Butin du boss" else "Coffre ouvert"
-		line(title, Theme.colors.cream)
+		line(title, Theme.night.text)
 		if payload.ecus > 0 then
-			line(`+{payload.ecus} écus`, Theme.colors.cream)
+			line(`+{payload.ecus} écus`, Theme.night.warn)
 		end
 		for _, material in payload.materials do
 			line(`+{material.count} {materialName(material.id)}`, COLORS.commun)
@@ -127,7 +122,7 @@ function LootToast.start()
 			)
 		end
 		if payload.full then
-			line("Sac plein : certains équipements sont perdus.", Theme.colors.badNight)
+			line("Sac plein : certains équipements sont perdus.", Theme.night.bad)
 		end
 	end)
 end

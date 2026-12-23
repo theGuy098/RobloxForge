@@ -106,7 +106,7 @@ def main():
     m = json.load(open(os.path.join(DOS, "manifeste.json"), encoding="utf-8"))["modeles"]
     err, poids, groupes = [], 0, {}
     for f in m:
-        for cle, tri in (("fichier", "triangles"), ("lod_fichier", "triangles_lod1")):
+        for cle, tri in (("fichier", "triangles"), ("lod_fichier", "triangles_lod1"), ("lod2_fichier", "triangles_lod2")):
             if not f.get(cle):
                 continue
             ch = os.path.join(DOS, f[cle])
@@ -116,7 +116,7 @@ def main():
             e = []
             if racines != [f["nom"]]:
                 e.append(f"racine {racines}")
-            if set(g) - NOMS or len(g) > 6:
+            if set(g) - NOMS or len(g) > 8:
                 e.append(f"pièces {list(g)}")
             V = np.concatenate([v for v, _ in g.values()])
             for n, (v, i) in g.items():
@@ -139,7 +139,7 @@ def main():
             groupes.setdefault(f["repere_de"], []).append(f)
         elif "depart" in f.get("points", {}):
             groupes[f["nom"]] = [f]
-    presents = {os.path.basename(x) for x in os.listdir(DOS)} - {f.get(k) for f in m for k in ("fichier", "lod_fichier")} - {"manifeste.json"}
+    presents = {os.path.basename(x) for x in os.listdir(DOS)} - {f.get(k) for f in m for k in ("fichier", "lod_fichier", "lod2_fichier")} - {"manifeste.json", "controle_studio.json"}
     if presents:
         err.append(f"fichiers hors manifeste : {presents}")
     for n, l in groupes.items():

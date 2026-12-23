@@ -19,14 +19,6 @@ local Theme = require(script.Parent.Parent.Theme)
 
 local InventoryPage = {}
 
-local PARCHMENT = Theme.colors.panel
-local PARCHMENT_DARK = Theme.colors.panelAlt
-local INK = Theme.colors.text
-local LEATHER = Theme.colors.accent
-local MUTED = Theme.colors.muted
-local GREEN = Theme.colors.good
-local RED = Theme.colors.bad
-
 local rarityById: { [string]: string } = {}
 for _, def in ClassData.classes do
 	rarityById[def.id] = def.rarity
@@ -37,18 +29,18 @@ local pickedMaterial: string? = nil
 local pickedConsumable: string? = nil
 
 local function note(parent: Instance, text: string, size: number?, color: Color3?): TextLabel
-	local label = Theme.label(parent, text, size or 15, color or MUTED)
+	local label = Theme.label(parent, text, size or 15, color or Theme.colors.muted)
 	label.Font = Theme.fonts.body
 	return label
 end
 
 -- Carte de zone : parchemin plus foncé, bordure de cuir, titre en tête.
 local function zone(parent: Instance, title: string, order: number): Frame
-	local box = Theme.frame(parent, PARCHMENT_DARK, UDim2.new(1, 0, 0, 0))
+	local box = Theme.frame(parent, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 0))
 	box.AutomaticSize = Enum.AutomaticSize.Y
 	box.LayoutOrder = order
 	Theme.corner(box, 10)
-	Theme.stroke(box, LEATHER, 2)
+	Theme.stroke(box, Theme.colors.accent, 2)
 	Theme.padding(box, 12)
 	Theme.listLayout(box, 6)
 	local head = Theme.title(box, title)
@@ -65,17 +57,18 @@ local function row(
 	color: Color3?,
 	action: (() -> ())?
 )
-	local line = Theme.frame(parent, PARCHMENT, UDim2.new(1, 0, 0, 46))
+	local line = Theme.frame(parent, Theme.colors.panel, UDim2.new(1, 0, 0, 46))
 	Theme.corner(line, 8)
-	Theme.stroke(line, LEATHER, 1)
-	local label = Theme.label(line, text, 16, INK)
+	Theme.stroke(line, Theme.colors.accent, 1)
+	local label = Theme.label(line, text, 16, Theme.colors.text)
 	label.Font = Theme.fonts.body
 	label.Position = UDim2.fromOffset(10, 0)
 	label.Size = UDim2.new(1, if caption then -130 else -20, 1, 0)
 	label.AutomaticSize = Enum.AutomaticSize.None
 	label.TextYAlignment = Enum.TextYAlignment.Center
 	if caption ~= nil and action ~= nil then
-		local button = Theme.button(line, caption, color or LEATHER, UDim2.fromOffset(112, 36))
+		local button =
+			Theme.button(line, caption, color or Theme.colors.accent, UDim2.fromOffset(112, 36))
 		button.AnchorPoint = Vector2.new(1, 0.5)
 		button.Position = UDim2.new(1, -6, 0.5, 0)
 		button.Activated:Connect(action)
@@ -119,7 +112,7 @@ local function stackGrid(
 			cell.Parent = grid
 			ItemIcon.create(cell, { kind = kind, id = entry.id, count = size }, 68)
 			if picked == entry.id then
-				Theme.stroke(cell, INK, 3)
+				Theme.stroke(cell, Theme.colors.select, 3)
 			end
 			cell.Activated:Connect(function()
 				onPick(entry.id)
@@ -152,7 +145,7 @@ local function consumablesZone(parent: Instance, order: number)
 			actions = {
 				{
 					caption = Strings.get("ui_inv_utiliser"),
-					color = GREEN,
+					color = Theme.colors.good,
 					onClick = function()
 						use(id)
 					end,
@@ -165,7 +158,7 @@ end
 
 local function storageZone(parent: Instance, order: number)
 	local box = zone(parent, Strings.get("ui_inv_materiaux"), order)
-	note(box, Strings.get("ui_inv_stockage_indice"), 13, MUTED).LayoutOrder = 1
+	note(box, Strings.get("ui_inv_stockage_indice"), 13, Theme.colors.muted).LayoutOrder = 1
 	local materials = if State.crafting then State.crafting.materials else {}
 	if #materials == 0 then
 		note(box, Strings.get("ui_inv_aucun_materiau")).LayoutOrder = 3
@@ -226,7 +219,7 @@ function InventoryPage.build(content: ScrollingFrame)
 	-- Page en parchemin : le cadre prend la couleur, le contenu reste transparent.
 	local window = content.Parent
 	if window ~= nil and window:IsA("Frame") then
-		window.BackgroundColor3 = PARCHMENT
+		window.BackgroundColor3 = Theme.colors.panel
 	end
 	content.BackgroundTransparency = 1
 	if content:FindFirstChildOfClass("UIListLayout") == nil then
@@ -250,7 +243,7 @@ function InventoryPage.build(content: ScrollingFrame)
 	head.TextSize = 24
 	head.LayoutOrder = 0
 	if message ~= "" then
-		note(content, message, 15, RED).LayoutOrder = 1
+		note(content, message, 15, Theme.colors.bad).LayoutOrder = 1
 	end
 	InventoryDoll.build(content, 2)
 	consumablesZone(content, 3)

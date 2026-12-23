@@ -172,7 +172,7 @@ function MainMenu.show(onPlay: () -> ())
 	blocker.Parent = gui
 
 	local black = Instance.new("Frame")
-	black.BackgroundColor3 = Theme.colors.night
+	black.BackgroundColor3 = Theme.night.shade
 	black.BorderSizePixel = 0
 	black.Size = UDim2.fromScale(1, 1)
 	black.ZIndex = 10

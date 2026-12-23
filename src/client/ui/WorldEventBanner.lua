@@ -47,7 +47,7 @@ function WorldEventBanner.start()
 	gui.DisplayOrder = DISPLAY_ORDER
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local holder = Theme.frame(gui, Theme.colors.night, UDim2.new(0.4, 0, 0, 36))
+	local holder = Theme.frame(gui, Theme.night.panel, UDim2.new(0.4, 0, 0, 36))
 	holder.AnchorPoint = Vector2.new(0.5, 0)
 	holder.Position = UDim2.new(0.5, 0, 0, 62)
 	if touch then
@@ -59,9 +59,9 @@ function WorldEventBanner.start()
 	holder.BackgroundTransparency = 0.3
 	holder.Visible = false
 	Theme.corner(holder, 10)
-	Theme.stroke(holder, Theme.colors.stroke, 2)
+	Theme.stroke(holder, Theme.night.trim, 2)
 
-	local label = Theme.label(holder, "", 15, Theme.colors.cream)
+	local label = Theme.label(holder, "", 15, Theme.night.text)
 	label.Size = UDim2.new(1, -16, 1, 0)
 	label.Position = UDim2.fromOffset(8, 0)
 	label.AutomaticSize = Enum.AutomaticSize.None

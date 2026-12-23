@@ -11,6 +11,7 @@ import random
 import sys
 
 import bpy
+import bmesh
 from mathutils import Matrix, Vector
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +22,7 @@ MANIFEST = os.path.join(OUT, "manifeste.json")
 TAU = math.tau
 UP = Vector((0, 0, 1))
 MAX_PIECE = 10000
+EP = 0.0015  # épaisseur des rubans, pétales et autres minces
 
 # Couleurs par défaut (sRGB 0-255). Palette REFONTE_CARTE §6.5, §6.6, §6.8.
 COUL = {
@@ -122,10 +124,18 @@ class Piece:
         return len(self.vs) - 1
 
     def f(self, *i, double=False):
+        if double and len(i) == 4:
+            # Un quadrilatère gauche doit garder la même diagonale des deux côtés, sinon les faces se croisent.
+            self.f(i[0], i[1], i[2], double=True)
+            self.f(i[0], i[2], i[3], double=True)
+            return
         self.fs.append(i)
         if double:
-            # Sommets propres à la face arrière : les normales des deux côtés restent justes.
-            self.fs.append(tuple(self.v(self.vs[k]) for k in reversed(i)))
+            # Revers à sommets propres, juste derrière : deux vraies faces, jamais confondues.
+            a, b, c = (Vector(self.vs[k]) for k in (i[0], i[1], i[2]))
+            n = (b - a).cross(c - a)
+            n = n.normalized() * EP if n.length > 1e-9 else Vector((0, 0, EP))
+            self.fs.append(tuple(self.v(Vector(self.vs[k]) - n) for k in reversed(i)))
 
     def poly(self, pts, double=False):
         self.f(*[self.v(p) for p in pts], double=double)
@@ -134,7 +144,7 @@ class Piece:
         return sum(len(f) - 2 for f in self.fs)
 
     # ---- formes ------------------------------------------------------------------------------
-    def tube(self, pts, rs, cotes=6, fn=None, bout=True, fond=False, torsion=0.0):
+    def tube(self, pts, rs, cotes=6, fn=None, bout=True, fond=True, torsion=0.0):
         """Tube le long d'une polyligne. fn(k, i, t) -> facteur de rayon ; torsion en radians sur la longueur."""
         n = len(pts)
         rs = rs if len(rs) == n else [rs[0] + (rs[-1] - rs[0]) * i / (n - 1) for i in range(n)]
@@ -162,11 +172,11 @@ class Piece:
             s = self.v(pts[-1] + t * rs[-1] * 0.7)
             for k in range(cotes):
                 self.f(anneaux[-1][k], anneaux[-1][(k + 1) % cotes], s)
+        # Les deux extrémités sont fermées : Roblox ne dessine pas l'envers, un tuyau ouvert serait un trou.
         if fond:
-            t = (pts[0] - pts[1]).normalized()
-            s = self.v(pts[0] + t * rs[0] * 0.2)
-            for k in range(cotes):
-                self.f(anneaux[0][(k + 1) % cotes], anneaux[0][k], s)
+            self.f(*reversed(anneaux[0]))
+        if not bout:
+            self.f(*anneaux[-1])
         return anneaux
 
     def boite(self, c, taille, rz=0.0, m=None, jit=0.0, rng=None):
@@ -226,7 +236,10 @@ class Piece:
             self.f(base + a, base + b, base + d)
 
     def feuille(self, p, d, n, L, larg, pli=0.15, double=False):
-        """Feuille pliée (4 triangles) : base p, direction d, face visible n."""
+        """Feuille pliée (4 triangles) : base p, direction d, face visible n.
+
+        Hors des pièces « Foliage » (cartes de feuilles), un pétale a toujours ses deux faces."""
+        double = double or not self.nom.startswith("Foliage")
         d = Vector(d).normalized()
         n = Vector(n)
         n = n - d * n.dot(d)
@@ -370,6 +383,7 @@ def objet(nom, piece, racine):
     me = bpy.data.meshes.new(nom)
     me.from_pydata(piece.vs, [], piece.fs)
     me.validate(clean_customdata=False)
+    orienter(me)
     me.materials.append(matiere(piece.nom, piece.coul))
     if piece.lisse:
         me.shade_smooth()
@@ -378,6 +392,30 @@ def objet(nom, piece, racine):
     bpy.context.collection.objects.link(o)
     o.parent = racine
     return o
+
+
+def orienter(me):
+    """Chaque îlot fermé a ses normales vers l'extérieur."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    vus = set()
+    for f in bm.faces:
+        if f in vus:
+            continue
+        ilot, pile = [], [f]
+        vus.add(f)
+        while pile:
+            g = pile.pop()
+            ilot.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h not in vus:
+                        vus.add(h)
+                        pile.append(h)
+        if all(len(e.link_faces) == 2 for g in ilot for e in g.edges):
+            bmesh.ops.recalc_face_normals(bm, faces=ilot)
+    bm.to_mesh(me)
+    bm.free()
 
 
 def instancier(m, pos=(0, 0, 0), rz=0.0, ech=1.0):
@@ -413,7 +451,99 @@ def _exporter(m, chemin, ratio=None):
     return tri
 
 
-def livrer(faire, nom, biomes, notes, graine=1, lod="refaire", geant=False, ancre_sol=True):
+def _ilots(p):
+    pere = list(range(len(p.vs)))
+
+    def racine(i):
+        while pere[i] != i:
+            pere[i] = pere[pere[i]]
+            i = pere[i]
+        return i
+
+    for f in p.fs:
+        for k in f[1:]:
+            pere[racine(k)] = racine(f[0])
+    res = {}
+    for f in p.fs:
+        res.setdefault(racine(f[0]), []).append(f)
+    return list(res.values())
+
+
+def _aire(p, fs):
+    s = 0.0
+    for f in fs:
+        a = Vector(p.vs[f[0]])
+        for i in range(1, len(f) - 1):
+            s += (Vector(p.vs[f[i]]) - a).cross(Vector(p.vs[f[i + 1]]) - a).length / 2
+    return s
+
+
+def lointain(m, part=0.05):
+    """Version très lointaine (environ 5 % des triangles).
+
+    Les grands volumes (fûts, branches, cœurs) sont décimés ; des petits éléments (feuilles, rubans, pierres), une partie
+    seulement est gardée, réduite à un triangle double face ou un octaèdre, et agrandie pour tenir la même surface."""
+    res = Modele(m.nom, m.graine, 2)
+    res.hors_sol = m.hors_sol
+    for nom, p in m.pieces.items():
+        if not p.fs:
+            continue
+        q = res.p(nom, p.coul, p.lisse)
+        gros, petits = [], []
+        for il in _ilots(p):
+            (gros if sum(len(f) - 2 for f in il) > 40 else petits).append(il)
+        if gros:
+            vider()
+            tmp = Piece(nom, p.coul, False)
+            corr = {}
+            for il in gros:
+                for f in il:
+                    for k in f:
+                        if k not in corr:
+                            corr[k] = tmp.v(p.vs[k])
+                    tmp.fs.append(tuple(corr[k] for k in f))
+            o = objet(nom, tmp, None)
+            mod = o.modifiers.new("d", "DECIMATE")
+            mod.ratio = max(part * 1.4, 0.04)
+            me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+            base = len(q.vs)
+            q.vs += [tuple(v.co) for v in me.vertices]
+            q.fs += [tuple(base + i for i in f.vertices) for f in me.polygons]
+        if not petits:
+            continue
+        petits.sort(key=lambda il: -_aire(p, il))
+        budget = max(24, int(sum(len(f) - 2 for il in petits for f in il) * part))
+        pts = [[Vector(p.vs[k]) for k in {k for f in il for k in f}] for il in petits]
+        epais = []
+        for v in pts:
+            ext = sorted(max(x[i] for x in v) - min(x[i] for x in v) for i in range(3))
+            epais.append(ext[0] > ext[2] * 0.35)
+        n = max(1, budget // (8 if sum(epais) > len(epais) / 2 else 2))
+        pas = max(1.0, len(petits) / n)
+        gardes = [int(i * pas) for i in range(n) if int(i * pas) < len(petits)]
+        tout = sum(_aire(p, il) for il in petits)
+        ech = min(3.2, math.sqrt(tout / max(1e-6, sum(_aire(p, petits[i]) for i in gardes))))
+        for i in gardes:
+            v = pts[i]
+            c = sum(v, Vector()) / len(v)
+            if epais[i]:
+                d = [max(abs(x[j] - c[j]) for x in v) * ech for j in range(3)]
+                s = [q.v(c + Vector(t)) for t in ((d[0], 0, 0), (0, d[1], 0), (-d[0], 0, 0), (0, -d[1], 0), (0, 0, d[2]), (0, 0, -d[2]))]
+                for k in range(4):
+                    q.f(s[k], s[(k + 1) % 4], s[4])
+                    q.f(s[(k + 1) % 4], s[k], s[5])
+            else:
+                a = max(v, key=lambda x: (x - c).length)
+                b = max(v, key=lambda x: (x - a).length)
+                d = max(v, key=lambda x: (x - a).cross(b - a).length)
+                tri = [c + (x - c) * ech for x in (a, b, d)]
+                q.f(*[q.v(x) for x in tri], double=True)
+    for p in res.pieces.values():
+        p.vs = [(x, y, max(z, 0.0)) for x, y, z in p.vs]
+    return res
+
+
+def livrer(faire, nom, biomes, notes, graine=1, lod="refaire", geant=False, ancre_sol=True, loin=False):
     """faire(Modele) remplit le modèle. lod : "refaire" (construction allégée) ou un ratio Decimate ou None."""
     m = Modele(nom, graine, 0)
     faire(m)
@@ -443,6 +573,15 @@ def livrer(faire, nom, biomes, notes, graine=1, lod="refaire", geant=False, ancr
             tl = _exporter(m, os.path.join(OUT, nom + "_LOD1.glb"), ratio=lod)
         entree["lod_fichier"] = nom + "_LOD1.glb"
         entree["triangles_lod1"] = tl
+    if loin:
+        bas2 = lointain(m)
+        if ancre_sol:
+            bas2.poser()
+        entree["triangles_lod2"] = _exporter(bas2, os.path.join(OUT, nom + "_LOD2.glb"))
+        entree["lod2_fichier"] = nom + "_LOD2.glb"
+    mn2, mx2 = m.bornes()
+    entree["facade"] = "-Y"
+    entree["emprise"] = [round(mn2[0], 1), round(mn2[1], 1), round(mx2[0], 1), round(mx2[1], 1)]
     if m.hors_sol:
         entree["hors_sol"] = True
     if m.porte:

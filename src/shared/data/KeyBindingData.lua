@@ -270,6 +270,16 @@ KeyBindingData.fixedKeys = {
 		reason = "Affichage du diagnostic (DiagnosticOverlay), outil technique.",
 	},
 	{
+		id = "markMenu",
+		keys = { "H", "DPadUp" },
+		reason = "Menu en rond (MarkMenu) : la marque levée, à la même place pour tous.",
+	},
+	{
+		id = "emoteWheel",
+		keys = { "O", "DPadDown" },
+		reason = "Roue des gestes et des phrases (EmoteController), drapeau emotes.",
+	},
+	{
 		id = "testPage",
 		keys = { "T" },
 		reason = "Page de test, disponible seulement dans Studio.",

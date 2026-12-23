@@ -1,9 +1,7 @@
 --!strict
--- La carte (plan §18.2, §20.4). Elle s'ouvre par un geste (rouleau déroulé, voir OpeningFlow) depuis le menu de
--- la marque : Minimap.open. La petite carte ronde ne reste à l'écran qu'avec l'option d'aide (attribut
--- « HudMinimap », posé par HudPresenceController) ; en exploration l'écran est vide.
--- La quête suivie est entourée d'une zone (logic/ZoneHint), jamais marquée d'un point.
--- Carte du monde : zoom (molette ou pincement), déplacement au glisser, et
+-- Minimap : carte circulaire montrant les alentours du joueur (en haut à droite au bureau ; sur téléphone,
+-- à gauche, à côté du bouton de menu : emplacement lu dans HudLayout).
+-- Un clic ouvre la carte du monde : zoom (molette ou pincement), déplacement au glisser, et
 -- téléportation par clic gauche (ou toucher) sur une ville ou un relais, pour tous les joueurs ;
 -- le serveur revérifie le lieu et le personnage.
 --
@@ -16,6 +14,7 @@
 -- 132 km ; sans lui, le monde local de 3072 studs, avec ses trois villes (WorldPlaces), dessiné d'après
 -- Workspace.Terrain (LocalTerrainSampler, relevé réparti sur plusieurs images et gardé en mémoire).
 
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -35,19 +34,14 @@ local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local LocalTerrainSampler = require(script.Parent.LocalTerrainSampler)
 local MapRender = require(script.Parent.MapRender)
-local OpeningFlow = require(script.Parent.OpeningFlow)
-local PageReveal = require(script.Parent.PageReveal)
 local QuestMarker = require(script.Parent.QuestMarker)
+local Morph = require(script.Parent.Morph)
+local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 local WorldMode = require(script.Parent.WorldMode)
 
 local Minimap = {}
-
--- Remplacées au démarrage : sans effet tant que la carte n'existe pas.
-Minimap.open = function() end
-Minimap.close = function() end
-Minimap.toggle = function() end
 
 -- Textes de la carte (gardés ici : la table Strings n'est pas modifiée par cette fonctionnalité).
 local TEXT = {
@@ -65,6 +59,7 @@ local TEXT = {
 	drawing = "Tracé de la carte… %d %%",
 }
 
+local MAP = "map" -- nom de la carte pour PageManager
 -- Déplacement maximal (pixels) d'un appui qui compte encore comme un clic.
 local CLICK_SLOP = 6
 -- Étendue du monde couverte par la carte : fixée au démarrage d'après le monde chargé (continent : 2 x 66 km ;
@@ -82,7 +77,6 @@ local CLIP_PX = 210 -- côté de la fenêtre circulaire de la minimap
 local QUEST_RADIUS = CLIP_PX / 2 - 14 -- le repère de quête reste entier dans la fenêtre ronde
 -- Largeur du cadre de la minimap avant réduction (px) : la réduction tactile l'amène à HudLayout (115 px).
 local ZOOM_REFERENCE = 230
-local BACKDROP_REST = 0.45 -- transparence du voile derrière la grande carte
 local DIALOG_BUTTON_HEIGHT = 44 -- px : cible tactile minimale
 local MIN_ZOOM, MAX_ZOOM = 1, 8
 
@@ -95,12 +89,6 @@ local MINI_DETAIL_DRIFT = 700.0 -- écart au centre du détail qui déclenche un
 local BIG_DETAIL_IMAGE = 512 -- détail de la carte agrandie
 local DETAIL_MIN_ZOOM = 2.5
 local LABEL_HEIGHT = 22
-
-local INK = Theme.colors.text
-local GOLD = Theme.colors.stroke
-local SHADOW = Theme.colors.night
-local CREAM = Theme.colors.cream
-local PAPER = Theme.colors.panelAlt
 
 local prettify = MapMath.prettify
 
@@ -144,8 +132,8 @@ local function newIcon(parent: Instance, city: any, k: number, zindex: number): 
 		if kind == "capitale" then 0.78 else 1
 	)
 	body.BackgroundColor3 = if kind == "relais"
-		then INK
-		else if kind == "capitale" then GOLD else CREAM
+		then Theme.map.ink
+		else if kind == "capitale" then Theme.map.capital else Theme.map.place
 	body.BorderSizePixel = 0
 	body.ZIndex = zindex
 	body.Rotation = if kind == "capitale" then 45 else 0
@@ -156,7 +144,7 @@ local function newIcon(parent: Instance, city: any, k: number, zindex: number): 
 		corner.Parent = body
 	end
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = INK
+	stroke.Color = Theme.map.ink
 	stroke.Thickness = if kind == "relais" then 1 else 2
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = body
@@ -165,7 +153,7 @@ local function newIcon(parent: Instance, city: any, k: number, zindex: number): 
 		dot.AnchorPoint = Vector2.new(0.5, 0.5)
 		dot.Position = UDim2.fromScale(0.5, 0.5)
 		dot.Size = UDim2.fromScale(0.36, 0.36)
-		dot.BackgroundColor3 = INK
+		dot.BackgroundColor3 = Theme.map.ink
 		dot.BorderSizePixel = 0
 		dot.ZIndex = zindex
 		dot.Parent = body
@@ -331,6 +319,9 @@ local function newDetailLayer(
 	return layer
 end
 
+-- Ouvre la grande carte (menu en rond, bouton de la mini-carte) ; branchée par start().
+Minimap.open = function() end
+
 function Minimap.start()
 	local player = Players.LocalPlayer
 	local alive = true
@@ -416,7 +407,7 @@ function Minimap.start()
 		if supported and worldContent ~= nil then
 			local layer = Instance.new("ImageLabel")
 			layer.Name = "WorldImage"
-			layer.BackgroundColor3 = PAPER
+			layer.BackgroundColor3 = Theme.map.paper
 			layer.BorderSizePixel = 0
 			layer.Size = UDim2.fromScale(1, 1)
 			layer.ImageContent = worldContent
@@ -426,7 +417,7 @@ function Minimap.start()
 			table.insert(fallbackTargets, container)
 			local plain = Instance.new("Frame")
 			plain.Name = "WorldPlain"
-			plain.BackgroundColor3 = PAPER
+			plain.BackgroundColor3 = Theme.map.paper
 			plain.BorderSizePixel = 0
 			plain.Size = UDim2.fromScale(1, 1)
 			plain.ZIndex = 1
@@ -454,22 +445,19 @@ function Minimap.start()
 	holder.Position = UDim2.new(1, -14, 0, 14)
 	holder.Size = UDim2.fromOffset(230, 268)
 	holder.Parent = gui
-	-- Visible seulement avec l'option d'aide, et jamais sous le menu ouvert.
-	local function syncDrawer()
-		holder.Visible = player:GetAttribute("HudMinimap") == true
-			and player:GetAttribute(HudLayout.DRAWER_ATTRIBUTE) ~= true
-	end
-	player:GetAttributeChangedSignal("HudMinimap"):Connect(syncDrawer)
-	player:GetAttributeChangedSignal(HudLayout.DRAWER_ATTRIBUTE):Connect(syncDrawer)
-	syncDrawer()
 	if touch then
 		-- Mobile : carte réduite de moitié, à gauche à côté du bouton de menu. Le coin haut droit ne lui
 		-- appartient plus (il cachait des boutons) : l'emplacement vient de HudLayout, qui vérifie qu'aucun
-		-- autre élément ne s'y trouve.
+		-- autre élément ne s'y trouve. Le menu latéral ouvert la recouvrirait : elle s'efface alors.
 		local shrink = Instance.new("UIScale")
 		shrink.Scale = HudLayout.get("minimap").w / ZOOM_REFERENCE
 		shrink.Parent = holder
 		TouchMode.place(holder, "minimap")
+		local function syncDrawer()
+			holder.Visible = player:GetAttribute(HudLayout.DRAWER_ATTRIBUTE) ~= true
+		end
+		player:GetAttributeChangedSignal(HudLayout.DRAWER_ATTRIBUTE):Connect(syncDrawer)
+		syncDrawer()
 	end
 
 	local ring = Theme.parchment(holder, UDim2.new(1, 0, 1, -38))
@@ -508,8 +496,8 @@ function Minimap.start()
 	north.Font = Theme.fonts.title
 	-- Tactile : la pastille est réduite de moitié ; 24 px donnent 12 px à l'écran.
 	north.TextSize = if touch then 24 else 16
-	north.TextColor3 = CREAM
-	north.TextStrokeColor3 = SHADOW
+	north.TextColor3 = Theme.map.place
+	north.TextStrokeColor3 = Theme.night.panel
 	north.TextStrokeTransparency = 0.2
 	north.AnchorPoint = Vector2.new(0.5, 0)
 	north.Position = UDim2.new(0.5, 0, 0, 4)
@@ -522,8 +510,8 @@ function Minimap.start()
 	arrow.Text = "▲"
 	arrow.Font = Theme.fonts.body
 	arrow.TextSize = if touch then 30 else 22
-	arrow.TextColor3 = GOLD
-	arrow.TextStrokeColor3 = SHADOW
+	arrow.TextColor3 = Theme.map.capital
+	arrow.TextStrokeColor3 = Theme.night.panel
 	arrow.TextStrokeTransparency = 0.15
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Position = UDim2.fromScale(0.5, 0.5)
@@ -539,8 +527,8 @@ function Minimap.start()
 	zoneLabel.Text = ""
 	zoneLabel.Font = Theme.fonts.title
 	zoneLabel.TextSize = 18
-	zoneLabel.TextColor3 = CREAM
-	zoneLabel.TextStrokeColor3 = SHADOW
+	zoneLabel.TextColor3 = Theme.map.place
+	zoneLabel.TextStrokeColor3 = Theme.night.panel
 	zoneLabel.TextStrokeTransparency = 0.25
 	zoneLabel.AnchorPoint = Vector2.new(0.5, 0)
 	zoneLabel.Position = UDim2.new(0.5, 0, 1, 4)
@@ -591,15 +579,14 @@ function Minimap.start()
 	local backdrop = Instance.new("Frame")
 	backdrop.Name = "Expanded"
 	backdrop.BackgroundColor3 = Theme.colors.backdrop
-	backdrop.BackgroundTransparency = BACKDROP_REST
+	backdrop.BackgroundTransparency = 0.45
 	backdrop.Size = UDim2.fromScale(1, 1)
 	backdrop.Visible = false
 	backdrop.Active = true
 	backdrop.ZIndex = 20
 	backdrop.Parent = gui
 
-	local reveal = PageReveal.wrap(backdrop, "Carte")
-	local panel = Theme.parchment(reveal.holder, UDim2.fromScale(0.82, 0.82))
+	local panel = Theme.parchment(backdrop, UDim2.fromScale(0.82, 0.82))
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
 	panel.Active = true
@@ -692,9 +679,9 @@ function Minimap.start()
 		text.Text = string.upper(prettify(region.id))
 		text.Font = Theme.fonts.title
 		text.TextSize = 22
-		text.TextColor3 = INK
+		text.TextColor3 = Theme.map.ink
 		text.TextTransparency = 0.38
-		text.TextStrokeColor3 = CREAM
+		text.TextStrokeColor3 = Theme.map.place
 		text.TextStrokeTransparency = 0.8
 		text.AnchorPoint = Vector2.new(0.5, 0.5)
 		text.Position = UDim2.fromScale(toScale(region.x, region.z))
@@ -711,7 +698,7 @@ function Minimap.start()
 	cartoucheText.Text = cartoucheName
 	cartoucheText.Font = Theme.fonts.title
 	cartoucheText.TextScaled = true
-	cartoucheText.TextColor3 = INK
+	cartoucheText.TextColor3 = Theme.map.ink
 	cartoucheText.Position = UDim2.fromScale(cartouche.x0 + 0.01, cartouche.y0 + 0.012)
 	cartoucheText.Size =
 		UDim2.fromScale(cartouche.x1 - cartouche.x0 - 0.02, cartouche.y1 - cartouche.y0 - 0.024)
@@ -722,7 +709,7 @@ function Minimap.start()
 	roseNorth.Text = TEXT.north
 	roseNorth.Font = Theme.fonts.title
 	roseNorth.TextScaled = true
-	roseNorth.TextColor3 = INK
+	roseNorth.TextColor3 = Theme.map.ink
 	roseNorth.AnchorPoint = Vector2.new(0.5, 1)
 	roseNorth.Position =
 		UDim2.fromScale(MapRender.ROSE.x, MapRender.ROSE.y - MapRender.ROSE.r - 0.004)
@@ -739,8 +726,8 @@ function Minimap.start()
 		text.Text = village.name
 		text.Font = Theme.fonts.title
 		text.TextSize = 14
-		text.TextColor3 = INK
-		text.TextStrokeColor3 = CREAM
+		text.TextColor3 = Theme.map.ink
+		text.TextStrokeColor3 = Theme.map.place
 		text.TextStrokeTransparency = 0.35
 		text.AnchorPoint = Vector2.new(0.5, 0)
 		text.Position = UDim2.fromScale(toScale(village.x, village.z))
@@ -769,8 +756,8 @@ function Minimap.start()
 		label.Text = name
 		label.Font = Theme.fonts.title
 		label.TextSize = size
-		label.TextColor3 = INK
-		label.TextStrokeColor3 = CREAM
+		label.TextColor3 = Theme.map.ink
+		label.TextStrokeColor3 = Theme.map.place
 		label.TextStrokeTransparency = 0.3
 		label.AnchorPoint = Vector2.new(0.5, 0)
 		label.Position = UDim2.new(
@@ -834,14 +821,14 @@ function Minimap.start()
 	marker.Text = "▲"
 	marker.Font = Theme.fonts.body
 	marker.TextSize = 26
-	marker.TextColor3 = GOLD
-	marker.TextStrokeColor3 = SHADOW
+	marker.TextColor3 = Theme.map.capital
+	marker.TextStrokeColor3 = Theme.night.panel
 	marker.TextStrokeTransparency = 0.1
 	marker.AnchorPoint = Vector2.new(0.5, 0.5)
 	marker.Size = UDim2.fromOffset(30, 30)
 	marker.ZIndex = 30
 	marker.Parent = expandedWorld
-	local questZone = QuestMarker.zone(expandedWorld, 6)
+	local questBigIcon = QuestMarker.icon(expandedWorld, 20, 29)
 
 	-- Fenêtre de la vue agrandie : zoom 1 = continent entier.
 	local view = { zoom = 1.0, cx = 0.0, cz = 0.0 }
@@ -884,7 +871,7 @@ function Minimap.start()
 	-- Fenêtre de confirmation de téléportation.
 	local dialogBlock = Instance.new("Frame")
 	dialogBlock.Name = "TeleportBlock"
-	dialogBlock.BackgroundColor3 = SHADOW
+	dialogBlock.BackgroundColor3 = Theme.night.panel
 	dialogBlock.BackgroundTransparency = 0.55
 	dialogBlock.BorderSizePixel = 0
 	dialogBlock.Size = UDim2.fromScale(1, 1)
@@ -945,33 +932,25 @@ function Minimap.start()
 	local pinchScale: number? = nil
 	local openToken = 0
 
-	local stopOpening: (() -> ())? = nil
-	local isOpen = false
 	local function closeMap()
-		if not isOpen then
+		if not backdrop.Visible then
 			return
 		end
-		isOpen = false
 		openToken += 1
-		if stopOpening ~= nil then
-			stopOpening()
-			stopOpening = nil
-		end
-		reveal.rest()
-		OpeningFlow.finish()
 		backdrop.Visible = false
 		closeDialog()
 		disconnectAll(openConnections)
 		dragging = false
+		PageManager.release(MAP)
+		PageManager.finished(MAP)
 	end
 	-- Les gestionnaires d'entrée sont connectés à l'ouverture seulement et retirés à la fermeture.
 	local connectOpenInputs: () -> ()
 
-	local function openMap()
-		if isOpen then
+	local function showMap(origin: PageManager.Rect?)
+		if backdrop.Visible then
 			return
 		end
-		isOpen = true
 		-- Ouverture centrée sur le joueur, le centre restant dans les limites de la carte. Continent : zoom 2. Monde
 		-- local (3072 studs) : zoom 1, le monde entier et ses trois villes d'un coup d'oeil.
 		view.zoom = if continentMode then 2 else MIN_ZOOM
@@ -983,20 +962,29 @@ function Minimap.start()
 			view.cx, view.cz = 0, 0
 		end
 		openToken += 1
-		stopOpening =
-			OpeningFlow.start("map", { backdrop = backdrop, reveal = reveal, rest = BACKDROP_REST })
-		refreshView()
+		backdrop.Visible = true
+		-- Tant que la carte est ouverte, la souris est libre et le combat ne lit pas les clics.
+		PageManager.capture(MAP, closeMap)
+		Morph.grow(
+			panel,
+			origin,
+			GuiService.ReducedMotionEnabled or not PageManager.animationsEnabled,
+			function()
+				if backdrop.Visible then
+					refreshView()
+				end
+			end
+		)
 		connectOpenInputs()
 	end
-	Minimap.open = openMap
-	Minimap.close = closeMap
-	Minimap.toggle = function()
-		if isOpen then
-			closeMap()
-		else
-			openMap()
+
+	local function openMap()
+		if backdrop.Visible or PageManager.page() ~= nil then
+			return
 		end
+		PageManager.request(MAP, showMap)
 	end
+	Minimap.open = openMap
 
 	yesButton.Activated:Connect(function()
 		local city = asked
@@ -1204,7 +1192,7 @@ function Minimap.start()
 		if detail ~= nil then
 			local token = openToken
 			task.spawn(function()
-				while alive and isOpen and token == openToken do
+				while alive and backdrop.Visible and token == openToken do
 					if view.zoom >= DETAIL_MIN_ZOOM and not detail.busy() then
 						local visible = fullSpan / view.zoom
 						local window = detail.window()
@@ -1242,13 +1230,10 @@ function Minimap.start()
 			QuestMarker.placeRound(questIcon, px, pz, miniPxPerStud, QUEST_RADIUS)
 			if backdrop.Visible then
 				marker.Position = UDim2.fromScale(toScale(px, pz))
-				local quest = QuestMarker.circle()
-				questZone.Visible = quest ~= nil
+				local quest = QuestMarker.target()
+				questBigIcon.Visible = quest ~= nil
 				if quest ~= nil then
-					questZone.Position = UDim2.fromScale(toScale(quest.x, quest.z))
-					-- Au moins 34 px : une zone reste visible quand toute la carte est affichée.
-					local diameter = math.max(34, quest.radius * 2 * pxPerStud())
-					questZone.Size = UDim2.fromOffset(diameter, diameter)
+					questBigIcon.Position = UDim2.fromScale(toScale(quest.x, quest.z))
 				end
 			end
 			local detail = miniDetail

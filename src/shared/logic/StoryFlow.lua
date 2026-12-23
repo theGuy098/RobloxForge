@@ -1,14 +1,12 @@
 --!strict
--- Moteur d'histoire : fait avancer un livre de quêtes (chapitres, étapes, objectifs, choix). Logique pure : le
--- livre est passé par l'appelant et n'existe que côté serveur ; rien ici ne dit ce que l'histoire raconte.
+-- Moteur de l'histoire (logique pure, aucune API Roblox) : chapitres, quêtes, objectifs, embranchements.
+-- Les données (`story`) viennent de server/histoire/RecitComplet. L'avancement tient dans le champ `mainQuest` du
+-- profil, même forme que l'ancien prologue : { current, index, count, done }. Les choix vivent dans
+-- `storyFlags` et arrivent ici par le contexte (DialogueFlow.contextOf).
 --
--- Une quête est une suite d'ÉTAPES ; les objectifs d'une même étape se font dans l'ordre qu'on veut. Un objectif
--- peut dépendre d'un choix (`when`) : non concerné, il compte comme fait. La quête suivante peut aussi dépendre
--- d'un choix (`next`). Aucune fonction ne modifie l'état reçu.
---
--- Sauvegarde, dans `storyFlags` (profil v11) : « q » (quête en cours, « - » si le livre est fini), « q_pas »
--- (étape) et « q_compte » (« 1,0,3 »). Les quêtes finies vont dans `mainQuest.done`, sans toucher au reste de
--- `mainQuest` : l'ancienne intrigue, archivée, garde sa place.
+-- Embranchement : une quête ou un objectif peut porter `when`, une liste de conditions de DialogueTree. Si
+-- elles ne passent pas, il est sauté. Les chemins se rejoignent donc toujours, et rien ne peut bloquer.
+-- `index` reste la position dans la liste écrite, sautés compris : une sauvegarde garde son sens.
 
 -- Chargement d'un module voisin, dans Roblox comme dans les tests Lune.
 local function load(group: string, name: string): any
@@ -18,90 +16,72 @@ local function load(group: string, name: string): any
 	return (require :: any)("../" .. group .. "/" .. name)
 end
 
+local DialogueFlow = load("logic", "DialogueFlow")
 local DialogueTree = load("logic", "DialogueTree")
 
-export type Text = { fr: string, en: string }
-export type Item = { item: string, count: number }
--- Une façon de contribuer à un petit chantier : donner (début d'identifiant des objets) ou travailler.
-export type Way = {
-	id: string,
-	label: Text,
-	units: number,
-	prefixes: { string }?,
-	count: number?,
-	hold: number?,
-}
+-- Types d'objectif. Un objectif avec `scene` se termine quand la scène est jouée jusqu'au bout.
+--   talk (parler), reach (aller), kill (abattre), gather (récolter), craft (fabriquer), deliver (remettre),
+--   forge (forger une arme), choose (choix définitif), class (avoir un livre de classe ouvert),
+--   escort (suivre des étapes dans l'ordre), useMark (poser la marque), rest (se reposer),
+--   interact (geste sur un objet), dungeon (finir un donjon ; `standIn` le remplace tant qu'il n'existe pas).
 export type Objective = {
 	type: string,
-	-- Ce qui est visé : PNJ, repère, espèce, objet, donjon, drapeau de choix... `targets` : plusieurs réponses justes.
-	target: string?,
-	targets: { string }?,
+	target: string,
+	-- Autres cibles acceptées (espèces, matériaux…). La cible « * » accepte tout.
+	also: { string }?,
+	kind: string?,
+	item: string?,
 	count: number?,
-	label: Text,
-	-- Conditions de dialogue ; non remplies = objectif sans objet, donc fait.
-	when: { string }?,
-	-- Repère où aller. Avec `gesture`, l'objectif se fait par un geste à cet endroit.
-	mark: string?,
-	gesture: Text?,
-	hold: number?,
-	gives: { Item }?,
-	takes: { Item }?,
-	ways: { Way }?,
-	-- Conversation ou scène filmée qui porte l'objectif.
 	scene: string?,
-	film: string?,
-	-- PNJ qui propose un choix, trajet d'une escorte.
-	npc: string?,
-	route: string?,
+	-- Où se joue la scène d'un choix, dont la cible est le drapeau.
+	at: string?,
+	-- Points à franchir ou à toucher dans l'ordre (escorte, geste répété).
+	path: { string }?,
+	when: { string }?,
+	standIn: Objective?,
+	label: string,
 }
-export type Reward = {
-	xp: number,
-	ecus: number?,
-	effects: { any }?,
-}
+
 export type Quest = {
 	id: string,
 	chapter: string,
-	title: Text,
-	summary: Text,
+	title: string,
 	level: number,
-	giver: string?,
-	-- Guidage : « fleche » (première heure) ou « zone » (PD §18.2).
-	guide: string?,
-	steps: { { Objective } },
-	reward: Reward,
-	next: any?,
+	when: { string }?,
+	objectives: { Objective },
+	reward: { xp: number, ecus: number, materials: any?, consumables: any? },
+	-- Quête annoncée mais pas encore écrite : l'histoire s'arrête devant, proprement.
+	coming: boolean?,
 }
-export type Phase = { key: string, value: string, when: { string } }
-export type Book = {
-	first: string,
+
+export type Story = {
 	quests: { Quest },
 	byId: { [string]: Quest },
-	phases: { Phase },
+	order: { [string]: number },
+	scenes: { [string]: any },
+	points: { [string]: any },
 }
+
 export type State = {
-	quest: string?,
-	step: number,
-	counts: { number },
+	current: string?,
+	index: number,
+	count: number,
 	done: { [string]: boolean },
 }
+
 export type Event = {
 	type: string,
 	target: string?,
-	-- Autres noms de la même cible (zone de chasse d'une espèce, famille d'un objet).
-	also: { string }?,
+	species: string?,
+	region: string?,
+	kind: string?,
+	item: string?,
+	value: string?,
 	amount: number?,
-	level: number?,
 }
-export type Change = {
-	kind: string,
-	quest: string,
-	step: number?,
-	index: number?,
-	count: number?,
-	required: number?,
-	reward: Reward?,
-}
+
+-- Ce qui vient de changer, dans l'ordre : objectiveDone, questDone (avec `reward`), questStarted, chapterDone.
+export type Change = { kind: string, questId: string?, chapter: string?, reward: any? }
 
 local StoryFlow = {}
 
@@ -112,453 +92,367 @@ StoryFlow.TYPES = {
 	gather = true,
 	craft = true,
 	deliver = true,
+	forge = true,
+	choose = true,
+	class = true,
 	escort = true,
-	choice = true,
+	useMark = true,
+	rest = true,
 	interact = true,
-	clue = true,
 	dungeon = true,
-	project = true,
-	level = true,
-} :: { [string]: boolean }
+}
+-- Objectifs accomplis d'un geste sur un point du monde (voir `points`).
+StoryFlow.GESTURES = { useMark = true, rest = true, interact = true }
 
--- Liste lue sans risque : une liste absente se lit comme une liste vide.
-local function each<T>(list: { T }?): { T }
-	return list or {}
-end
-
--- Bornes de structure et de texte, vérifiées par `validate`.
-StoryFlow.MAX_STEPS = 9
-StoryFlow.MAX_OBJECTIVES = 6
-StoryFlow.MAX_COUNT = 999
-StoryFlow.MAX_LABEL = 80
-StoryFlow.MAX_TITLE = 60
-StoryFlow.MAX_SUMMARY = 160
-local MAX_AMOUNT = 1000
-
--- Clés de sauvegarde dans `storyFlags`.
-local KEY_QUEST, KEY_STEP, KEY_COUNTS = "q", "q_pas", "q_compte"
-local FINISHED = "-"
-
-function StoryFlow.book(first: string, quests: { Quest }, phases: { Phase }?): Book
-	local byId: { [string]: Quest } = {}
-	for _, quest in quests do
-		byId[quest.id] = quest
+local function whole(value: any): number?
+	if type(value) == "number" and value == value and math.abs(value) < 1e9 then
+		return math.floor(value)
 	end
-	return { first = first, quests = quests, byId = byId, phases = phases or {} }
+	return nil
 end
 
 function StoryFlow.required(objective: Objective): number
+	if objective.path ~= nil then
+		return #objective.path
+	end
+	if objective.type == "dungeon" and objective.standIn ~= nil then
+		return objective.standIn.count or 1
+	end
 	return objective.count or 1
 end
 
--- Quête qui suit `quest`, selon les choix faits. nil : le livre s'arrête là.
-function StoryFlow.nextOf(quest: Quest, context: any): string?
-	local following = quest.next
-	if type(following) == "string" then
-		return following
-	elseif type(following) == "table" then
-		for _, branch in following :: { any } do
-			if DialogueTree.met(branch.when, context) then
-				return branch.quest
-			end
+local function copy(state: State): State
+	return {
+		current = state.current,
+		index = state.index,
+		count = state.count,
+		done = table.clone(state.done),
+	}
+end
+
+-- Première quête non faite, dans l'ordre du récit, à partir de `from`.
+local function nextQuest(story: Story, done: { [string]: boolean }, from: number): string?
+	for index = from, #story.quests do
+		if done[story.quests[index].id] ~= true then
+			return story.quests[index].id
 		end
 	end
 	return nil
 end
 
-local function blank(quest: Quest?, step: number): { number }
-	local counts: { number } = {}
-	local objectives = if quest ~= nil then quest.steps[step] else nil
-	for i = 1, if objectives ~= nil then #objectives else 0 do
-		counts[i] = 0
+-- Objectif déjà rempli par ce que l'on sait du joueur, sans attendre d'évènement.
+local function alreadyMet(objective: Objective, context: any): boolean
+	if objective.type == "choose" then
+		return DialogueTree.meets({ "flag:" .. objective.target }, context)
 	end
-	return counts
+	return objective.type == "class" and context.hasClass == true
 end
 
-local function copy(state: State): State
-	return {
-		quest = state.quest,
-		step = state.step,
-		counts = table.clone(state.counts),
-		done = table.clone(state.done),
-	}
-end
-
-local function complete(objective: Objective, count: number, context: any): boolean
-	if not DialogueTree.met(objective.when, context) then
-		return true
-	end
-	return count >= StoryFlow.required(objective)
-end
-
--- Objectifs qui se remplissent tout seuls : niveau atteint, choix déjà fait.
-local function refresh(objective: Objective, count: number, context: any): number
-	if objective.type == "level" then
-		return math.clamp(context.level or 0, count, StoryFlow.required(objective))
-	elseif objective.type == "choice" then
-		local value = (context.flags or {})[objective.target or ""]
-		if type(value) == "string" and value ~= "" then
-			return 1
-		end
-	end
-	return count
-end
-
--- Passe les étapes et les quêtes terminées, jusqu'à la première chose qui reste à faire.
-local function settle(book: Book, state: State, context: any, changes: { Change })
-	-- Garde-fou : jamais plus de tours que d'étapes dans tout le livre.
-	for _ = 1, #book.quests * StoryFlow.MAX_STEPS do
-		local quest = if state.quest ~= nil then book.byId[state.quest] else nil
-		if quest == nil then
+-- Avance tant qu'il n'y a rien à faire : sauts d'embranchement, objectifs déjà remplis, quête finie.
+-- Modifie `state` (une copie faite par l'appelant) et remplit `changes`.
+local function settle(story: Story, state: State, context: any, changes: { Change })
+	while state.current ~= nil do
+		local quest = story.byId[state.current]
+		if quest.coming then
 			return
 		end
-		local objectives = quest.steps[state.step]
-		for index, objective in objectives do
-			local before = state.counts[index] or 0
-			state.counts[index] = refresh(objective, before, context)
-			if before < StoryFlow.required(objective) and state.counts[index] > before then
-				table.insert(changes, {
-					kind = if state.counts[index] >= StoryFlow.required(objective)
-						then "objectiveDone"
-						else "progress",
-					quest = quest.id,
-					step = state.step,
-					index = index,
-					count = state.counts[index],
-					required = StoryFlow.required(objective),
-				})
-			end
-		end
-		for index, objective in objectives do
-			if not complete(objective, state.counts[index] or 0, context) then
-				return
-			end
-		end
-		if state.step < #quest.steps then
-			state.step += 1
-			state.counts = blank(quest, state.step)
-			table.insert(changes, { kind = "stepStarted", quest = quest.id, step = state.step })
+		local position = story.order[quest.id]
+		if
+			state.index == 1
+			and state.count == 0
+			and not DialogueTree.meets(quest.when, context)
+		then
+			state.current = nextQuest(story, state.done, position + 1)
 			continue
 		end
-		state.done[quest.id] = true
-		table.insert(changes, { kind = "questDone", quest = quest.id, reward = quest.reward })
-		local following = StoryFlow.nextOf(quest, context)
-		state.step = 1
-		if following == nil or book.byId[following] == nil then
-			state.quest = nil
-			state.counts = {}
-			table.insert(changes, { kind = "bookDone", quest = quest.id })
+		if (context.level or 1) < quest.level then
 			return
 		end
-		state.quest = following
-		state.counts = blank(book.byId[following], 1)
-		table.insert(changes, { kind = "questStarted", quest = following })
+		local objective = quest.objectives[state.index]
+		if objective == nil then
+			state.done[quest.id] = true
+			table.insert(changes, { kind = "questDone", questId = quest.id, reward = quest.reward })
+			local following = nextQuest(story, state.done, position + 1)
+			state.current, state.index, state.count = following, 1, 0
+			local chapter = if following ~= nil then story.byId[following].chapter else nil
+			if chapter ~= quest.chapter then
+				table.insert(changes, { kind = "chapterDone", chapter = quest.chapter })
+			end
+			if following ~= nil then
+				table.insert(changes, { kind = "questStarted", questId = following })
+			end
+		elseif not DialogueTree.meets(objective.when, context) then
+			state.index += 1
+			state.count = 0
+		elseif alreadyMet(objective, context) then
+			state.index += 1
+			state.count = 0
+			table.insert(changes, { kind = "objectiveDone", questId = quest.id })
+		else
+			return
+		end
 	end
 end
 
-function StoryFlow.newState(book: Book): State
-	return { quest = book.first, step = 1, counts = blank(book.byId[book.first], 1), done = {} }
-end
-
--- Relit l'avancement dans le profil. Tout ce qui est abîmé revient au début de l'étape ou de la quête, jamais
--- plus loin que là où le joueur était. Un livre qui a reçu une suite depuis la dernière visite reprend à la suite.
-function StoryFlow.load(book: Book, data: any, context: any): State
-	local flags = (if type(data) == "table" then data.storyFlags else nil) or {}
-	local main = (if type(data) == "table" then data.mainQuest else nil) or {}
+-- Avancement lu dans le profil, réparé si besoin. Une quête inconnue (ancien prologue) ou déjà faite renvoie à
+-- la première quête non faite ; les quêtes faites, même inconnues ici, sont gardées telles quelles.
+function StoryFlow.load(story: Story, saved: any): State
 	local done: { [string]: boolean } = {}
-	for id in book.byId do
-		if type(main.done) == "table" and main.done[id] == true then
-			done[id] = true
-		end
-	end
-	local saved = flags[KEY_QUEST]
-	if saved == FINISHED or (saved ~= nil and book.byId[saved] == nil) then
-		-- Dernière quête faite en suivant le fil depuis le début, puis sa suite si elle existe maintenant.
-		local id: string? = book.first
-		for _ = 1, #book.quests do
-			if id == nil or not done[id] then
-				break
-			end
-			id = StoryFlow.nextOf(book.byId[id], context)
-		end
-		if id ~= nil and book.byId[id] == nil then
-			id = nil
-		end
-		return {
-			quest = id,
-			step = 1,
-			counts = blank(if id ~= nil then book.byId[id] else nil, 1),
-			done = done,
-		}
-	end
-	local quest = if saved ~= nil then book.byId[saved] else nil
-	if quest == nil then
-		local fresh = StoryFlow.newState(book)
-		fresh.done = done
-		return fresh
-	end
-	local step = tonumber(flags[KEY_STEP]) or 1
-	if quest.steps[step] == nil then
-		step = 1
-	end
-	local counts = blank(quest, step)
-	local parts = string.split(flags[KEY_COUNTS] or "", ",")
-	for index, objective in quest.steps[step] do
-		local value = tonumber(parts[index])
-		if value ~= nil and value == math.floor(value) then
-			counts[index] = math.clamp(value, 0, StoryFlow.required(objective))
-		end
-	end
-	return { quest = quest.id, step = step, counts = counts, done = done }
-end
-
--- Écrit l'avancement dans le profil. `mainQuest.current` (ancienne intrigue) n'est pas touché.
-function StoryFlow.save(state: State, data: any)
-	local flags = table.clone(data.storyFlags or {})
-	flags[KEY_QUEST] = state.quest or FINISHED
-	flags[KEY_STEP] = tostring(state.step)
-	local parts: { string } = {}
-	for index, count in state.counts do
-		parts[index] = tostring(count)
-	end
-	flags[KEY_COUNTS] = table.concat(parts, ",")
-	data.storyFlags = flags
-	local main = data.mainQuest or { index = 0, count = 0, done = {} }
-	main.done = main.done or {}
-	for id in state.done do
-		main.done[id] = true
-	end
-	data.mainQuest = main
-end
-
-local function names(event: Event): { [string]: boolean }
-	local set: { [string]: boolean } = {}
-	if event.target ~= nil then
-		set[event.target] = true
-	end
-	for _, name in each(event.also) do
-		set[name] = true
-	end
-	return set
-end
-
-local function aims(objective: Objective, set: { [string]: boolean }): boolean
-	if objective.target ~= nil and set[objective.target] then
-		return true
-	end
-	for _, target in each(objective.targets) do
-		if set[target] then
-			return true
-		end
-	end
-	return false
-end
-
--- Premier objectif encore à faire de ce type qui vise cette cible. nil si le fait ne concerne pas l'étape.
-function StoryFlow.wanted(
-	book: Book,
-	state: State,
-	context: any,
-	kind: string,
-	event: Event
-): (number?, Objective?)
-	local quest = if state.quest ~= nil then book.byId[state.quest] else nil
-	if quest == nil then
-		return nil, nil
-	end
-	local set = names(event)
-	for index, objective in quest.steps[state.step] do
-		if
-			objective.type == kind
-			and not complete(objective, state.counts[index] or 0, context)
-			and aims(objective, set)
-		then
-			return index, objective
-		end
-	end
-	return nil, nil
-end
-
--- Fait avancer l'histoire avec un fait de jeu. Renvoie (nouvel état, changements) ; aucun changement = le fait ne
--- comptait pas. « level » et « refresh » ne portent pas de cible : ils relisent seulement le contexte.
-function StoryFlow.advance(
-	book: Book,
-	state: State,
-	event: Event,
-	context: any
-): (State, { Change })
-	local following = copy(state)
-	local changes: { Change } = {}
-	if event.type == "level" or event.type == "refresh" then
-		settle(book, following, context, changes)
-		return following, changes
-	end
-	local amount = event.amount or 1
-	if
-		not StoryFlow.TYPES[event.type]
-		or type(amount) ~= "number"
-		or amount ~= math.floor(amount)
-		or amount < 1
-		or amount > MAX_AMOUNT
-	then
-		return following, changes
-	end
-	local index, objective = StoryFlow.wanted(book, state, context, event.type, event)
-	if index == nil or objective == nil then
-		return following, changes
-	end
-	local required = StoryFlow.required(objective)
-	following.counts[index] = math.min((following.counts[index] or 0) + amount, required)
-	table.insert(changes, {
-		kind = if following.counts[index] >= required then "objectiveDone" else "progress",
-		quest = following.quest :: string,
-		step = following.step,
-		index = index,
-		count = following.counts[index],
-		required = required,
-	})
-	settle(book, following, context, changes)
-	return following, changes
-end
-
--- Objectif que ce geste, à ce repère, peut faire avancer (`way` : façon d'aider un petit chantier).
-function StoryFlow.gesture(
-	book: Book,
-	state: State,
-	context: any,
-	mark: string,
-	wayId: string?
-): (Objective?, Way?)
-	local quest = if state.quest ~= nil then book.byId[state.quest] else nil
-	if quest == nil then
-		return nil, nil
-	end
-	for index, objective in quest.steps[state.step] do
-		if
-			objective.mark ~= mark
-			or complete(objective, state.counts[index] or 0, context)
-			or (objective.gesture == nil and objective.ways == nil)
-		then
-			continue
-		end
-		if objective.ways == nil then
-			return objective, nil
-		end
-		for _, way in objective.ways do
-			if way.id == wayId then
-				return objective, way
+	local fields = if type(saved) == "table" then saved else {}
+	if type(fields.done) == "table" then
+		for id, value in fields.done :: { [any]: any } do
+			if type(id) == "string" and value == true then
+				done[id] = true
 			end
 		end
 	end
-	return nil, nil
-end
-
--- Fait de jeu produit quand ce geste réussit.
-function StoryFlow.eventOf(objective: Objective, way: Way?): Event
-	local given = if objective.gives ~= nil then objective.gives[1] else nil
+	local current = fields.current
+	if type(current) ~= "string" or story.byId[current] == nil or done[current] then
+		return { current = nextQuest(story, done, 1), index = 1, count = 0, done = done }
+	end
+	local objectives = story.byId[current].objectives
+	local index = math.clamp(whole(fields.index) or 1, 1, #objectives + 1)
+	local objective = objectives[index]
+	local limit = if objective ~= nil then math.max(0, StoryFlow.required(objective) - 1) else 0
 	return {
-		type = objective.type,
-		target = objective.target or (objective.targets or {})[1],
-		amount = if way ~= nil
-			then way.units
-			elseif objective.type == "gather" and given ~= nil then given.count
-			else 1,
+		current = current,
+		index = index,
+		count = math.clamp(whole(fields.count) or 0, 0, limit),
+		done = done,
 	}
 end
 
-function StoryFlow.text(text: Text, language: string): string
-	return if language == "en" then text.en else text.fr
+-- Forme écrite dans le profil (`mainQuest`).
+function StoryFlow.save(state: State): State
+	return copy(state)
 end
 
--- Objectifs de l'étape en cours, pour l'écran. Un indice (`clue`) ne donne jamais son repère : le client reçoit
--- seulement la chaleur de la marque.
-function StoryFlow.objectives(
-	book: Book,
+-- Quête et objectif en cours, ou nil si le récit est fini. `locked` : niveau insuffisant. `coming` : la suite
+-- n'est pas encore écrite. Dans ces deux cas, `objective` est nil.
+function StoryFlow.current(
+	story: Story,
+	state: State,
+	context: any
+): {
+	quest: Quest,
+	objective: Objective?,
+	count: number,
+	required: number,
+	locked: boolean,
+	coming: boolean,
+}?
+	local quest = if state.current ~= nil then story.byId[state.current] else nil
+	if quest == nil then
+		return nil
+	end
+	local locked = (context.level or 1) < quest.level
+	local coming = quest.coming == true
+	local objective = if locked or coming then nil else quest.objectives[state.index]
+	return {
+		quest = quest,
+		objective = objective,
+		count = state.count,
+		required = if objective ~= nil then StoryFlow.required(objective) else 1,
+		locked = locked,
+		coming = coming,
+	}
+end
+
+local function hits(objective: Objective, id: string?): boolean
+	if id == nil then
+		return false
+	end
+	return id == objective.target
+		or objective.target == "*"
+		or (objective.also ~= nil and table.find(objective.also, id) ~= nil)
+end
+
+-- Ce qu'un évènement apporte à l'objectif : 0 s'il ne le concerne pas.
+local function progressFor(objective: Objective, count: number, event: Event): number
+	local amount = math.max(0, whole(event.amount) or 1)
+	if objective.type == "dungeon" then
+		if event.type == "dungeon" and hits(objective, event.target) then
+			return StoryFlow.required(objective)
+		end
+		return if objective.standIn ~= nil then progressFor(objective.standIn, count, event) else 0
+	end
+	if objective.scene ~= nil then
+		return if event.type == "scene" and event.target == objective.scene then 1 else 0
+	end
+	if event.type ~= objective.type then
+		return 0
+	end
+	if objective.type == "kill" then
+		local matched = hits(objective, event.target)
+			or hits(objective, event.species)
+			or hits(objective, event.region)
+		return if matched then 1 else 0
+	elseif objective.type == "gather" then
+		local matched = hits(objective, event.target)
+			or (objective.kind ~= nil and objective.kind == event.kind)
+		return if matched then amount else 0
+	elseif objective.path ~= nil then
+		-- Les étapes se franchissent dans l'ordre : on ne saute pas un morceau de route.
+		local reached = if objective.type == "escort" then event.value else event.target
+		return if reached ~= nil and reached == objective.path[count + 1] then 1 else 0
+	elseif objective.type == "deliver" then
+		return if hits(objective, event.target) and event.item == objective.item then amount else 0
+	elseif objective.type == "forge" then
+		return if objective.target == "arme" or hits(objective, event.target) then 1 else 0
+	elseif objective.type == "reach" then
+		return if hits(objective, event.target) or hits(objective, event.region) then 1 else 0
+	elseif objective.type == "choose" or objective.type == "class" then
+		return 0 -- réglés par le contexte (voir `alreadyMet`)
+	end
+	return if hits(objective, event.target) then amount else 0
+end
+
+-- Fait avancer l'histoire. `event` nil : simple mise à jour (niveau gagné, drapeau posé, connexion).
+-- L'état reçu n'est jamais modifié. Renvoie le nouvel état, ce qui a changé, et vrai si quelque chose a bougé.
+function StoryFlow.advance(
+	story: Story,
+	state: State,
+	event: Event?,
+	context: any
+): (State, { Change }, boolean)
+	local result = copy(state)
+	local changes: { Change } = {}
+	settle(story, result, context, changes)
+	local moved = false
+	local now = StoryFlow.current(story, result, context)
+	if event ~= nil and now ~= nil and now.objective ~= nil then
+		local gain = progressFor(now.objective, result.count, event)
+		if gain > 0 then
+			moved = true
+			result.count = math.min(now.required, result.count + gain)
+			if result.count >= now.required then
+				result.index += 1
+				result.count = 0
+				table.insert(changes, { kind = "objectiveDone", questId = now.quest.id })
+				settle(story, result, context, changes)
+			end
+		end
+	end
+	moved = moved
+		or result.current ~= state.current
+		or result.index ~= state.index
+		or result.count ~= state.count
+	return result, changes, moved
+end
+
+-- Contexte du récit lu dans un profil : niveau, objets, drapeaux, états des quêtes. `extra` : drapeaux
+-- calculés, jamais enregistrés (voir `variant`).
+function StoryFlow.contextOf(state: State, data: any, extra: { [string]: string }?): any
+	return DialogueFlow.contextOf(data, StoryFlow.questStates(state), extra)
+end
+
+-- Évènement du récit tiré d'un signal de quête (GameEventMap), ou nil s'il ne concerne pas l'histoire.
+function StoryFlow.eventFrom(name: string, payload: any): Event?
+	if not StoryFlow.TYPES[name] then
+		return nil
+	end
+	local fields: { [string]: any } = if type(payload) == "table" then payload else {}
+	local function text(key: string): string?
+		return if type(fields[key]) == "string" then fields[key] else nil
+	end
+	return {
+		type = name,
+		target = text("target"),
+		species = text("species"),
+		region = text("region"),
+		kind = text("kind"),
+		item = text("item"),
+		value = text("value"),
+		amount = whole(fields.amount),
+	}
+end
+
+-- Lit l'avancement du profil, applique un évènement et réécrit `data.mainQuest` en une fois. Seul point
+-- d'écriture : les récompenses à verser sont dans les changements `questDone`, qui n'arrivent qu'une fois.
+function StoryFlow.apply(
+	story: Story,
+	data: any,
+	event: Event?,
+	extra: { [string]: string }?
+): ({ Change }, boolean)
+	local state = StoryFlow.load(story, data.mainQuest)
+	local result, changes, moved =
+		StoryFlow.advance(story, state, event, StoryFlow.contextOf(state, data, extra))
+	if moved then
+		data.mainQuest = StoryFlow.save(result)
+	end
+	return changes, moved
+end
+
+-- Scène à jouer quand le joueur s'adresse à ce personnage ou touche cet objet, ou nil.
+function StoryFlow.sceneAt(story: Story, state: State, context: any, targetId: string): any?
+	local now = StoryFlow.current(story, state, context)
+	local objective = if now ~= nil then now.objective else nil
+	if objective == nil or objective.scene == nil then
+		return nil
+	end
+	local scene = story.scenes[objective.scene]
+	return if scene ~= nil and scene.npcId == targetId then scene else nil
+end
+
+-- Point du monde où l'objectif se joue (objet à toucher, prochaine étape d'escorte), ou nil.
+function StoryFlow.pointOf(story: Story, objective: Objective?, count: number): any?
+	if objective == nil then
+		return nil
+	end
+	if objective.path ~= nil then
+		return story.points[objective.path[count + 1] or ""]
+	end
+	if objective.scene ~= nil then
+		return story.points[story.scenes[objective.scene].npcId]
+	end
+	return if StoryFlow.GESTURES[objective.type] then story.points[objective.target] else nil
+end
+
+-- États des quêtes pour les conditions de dialogue : « active » ou « done ».
+function StoryFlow.questStates(state: State): { [string]: string }
+	local states: { [string]: string } = {}
+	for id in state.done do
+		states[id] = "done"
+	end
+	if state.current ~= nil then
+		states[state.current] = "active"
+	end
+	return states
+end
+
+-- Entrées du journal (format de QuestJournal) : ce qui est fait, ce qui est en cours, et rien de la suite, pour
+-- ne pas la dévoiler. `text` traduit une clé.
+function StoryFlow.journalEntries(
+	story: Story,
 	state: State,
 	context: any,
-	language: string
-): { { [string]: any } }
-	local quest = if state.quest ~= nil then book.byId[state.quest] else nil
-	local list: { { [string]: any } } = {}
-	if quest == nil then
-		return list
-	end
-	for index, objective in quest.steps[state.step] do
-		if not DialogueTree.met(objective.when, context) then
-			continue
-		end
-		local count = state.counts[index] or 0
-		local line: { [string]: any } = {
-			type = objective.type,
-			label = StoryFlow.text(objective.label, language),
-			count = count,
-			required = StoryFlow.required(objective),
-			done = complete(objective, count, context),
-		}
-		if objective.type ~= "clue" and not line.done then
-			line.mark = objective.mark
-				or (if objective.type == "reach" then objective.target else nil)
-			line.npc = objective.npc
-				or (
-					if objective.type == "talk" or objective.type == "deliver"
-						then objective.target
-						else nil
-				)
-			line.gesture = if objective.gesture ~= nil
-				then StoryFlow.text(objective.gesture, language)
-				else nil
-			line.hold = objective.hold
-			if objective.ways ~= nil then
-				line.ways = {}
-				for _, way in objective.ways do
-					table.insert(line.ways, {
-						id = way.id,
-						label = StoryFlow.text(way.label, language),
-						hold = way.hold,
-					})
-				end
-			end
-		end
-		table.insert(list, line)
-	end
-	return list
-end
-
--- Premier objectif encore à faire (celui que montrent la ligne de suivi et le marqueur).
-function StoryFlow.current(book: Book, state: State, context: any): (Objective?, number)
-	local quest = if state.quest ~= nil then book.byId[state.quest] else nil
-	if quest ~= nil then
-		for index, objective in quest.steps[state.step] do
-			if not complete(objective, state.counts[index] or 0, context) then
-				return objective, state.counts[index] or 0
-			end
-		end
-	end
-	return nil, 0
-end
-
--- Lignes du journal, au format de QuestJournal : quêtes faites et quête en cours. Les quêtes à venir n'y sont
--- JAMAIS, même verrouillées : leur titre raconterait la suite.
-function StoryFlow.journalEntries(book: Book, state: State, context: any, language: string): { any }
-	local entries: { any } = {}
-	for _, quest in book.quests do
-		if state.done[quest.id] or state.quest == quest.id then
+	text: (key: string) -> string
+): { any }
+	local entries = {}
+	for _, quest in story.quests do
+		if state.done[quest.id] == true then
+			table.insert(entries, {
+				id = quest.id,
+				source = "main",
+				title = text(quest.title),
+				level = quest.level,
+				status = "done",
+			})
+		elseif quest.id == state.current and not quest.coming then
+			local now = StoryFlow.current(story, state, context)
 			local entry: { [string]: any } = {
 				id = quest.id,
 				source = "main",
-				title = StoryFlow.text(quest.title, language),
+				title = text(quest.title),
 				level = quest.level,
-				status = if state.quest == quest.id then "active" else "done",
-				xp = quest.reward.xp,
-				ecus = quest.reward.ecus or 0,
+				status = "locked",
 			}
-			if state.quest == quest.id then
-				local objective, count = StoryFlow.current(book, state, context)
-				if objective ~= nil then
-					entry.label = StoryFlow.text(objective.label, language)
-					entry.count = count
-					entry.required = StoryFlow.required(objective)
-				end
+			if now ~= nil and now.objective ~= nil then
+				entry.status = "active"
+				entry.label = text(now.objective.label)
+				entry.count = now.count
+				entry.required = now.required
 			end
 			table.insert(entries, entry)
 		end
@@ -566,150 +460,90 @@ function StoryFlow.journalEntries(book: Book, state: State, context: any, langua
 	return entries
 end
 
--- Ce que le monde montre à ce joueur seulement (PD §24.3) : pour chaque clé, la première valeur dont les
--- conditions sont remplies. Rien n'est dit des autres valeurs possibles.
-function StoryFlow.phases(book: Book, context: any): { [string]: string }
-	local result: { [string]: string } = {}
-	for _, phase in book.phases do
-		if result[phase.key] == nil and DialogueTree.met(phase.when, context) then
-			result[phase.key] = phase.value
-		end
-	end
-	return result
+-- Variante d'un secret, de 1 à `variants`, tirée de l'identité du joueur : toujours la même pour lui.
+function StoryFlow.variant(userId: number, variants: number): number
+	local id = math.abs(whole(userId) or 0)
+	-- Mélange simple : deux comptes créés à la suite n'ont pas forcément des secrets voisins.
+	return (id * 7919 + math.floor(id / 97)) % variants + 1
 end
 
-local function checkText(text: any, max: number, where: string, report: (string) -> ())
-	if type(text) ~= "table" then
-		report(where .. " : texte absent")
-		return
-	end
-	for _, language in { "fr", "en" } do
-		local length = if type(text[language]) == "string" then utf8.len(text[language]) else nil
-		if length == nil or length == 0 or length > max then
-			report(`{where} : texte {language} absent, vide ou de plus de {max} caractères`)
+-- ---------------------------------------------------------------------------------------------
+-- Contrôle des données
+-- ---------------------------------------------------------------------------------------------
+
+local function checkConditions(list: { string }?, where: string, report: (string) -> ())
+	for _, text in list or {} :: { string } do
+		local _, reason = DialogueTree.parse(text)
+		if reason ~= nil then
+			report(where .. " : " .. reason)
 		end
 	end
 end
 
--- Défauts du livre, triés. `known(groupe, id)` (facultatif) dit si un repère, une scène, un film, un PNJ, un
--- objet ou un trajet existe.
-function StoryFlow.validate(
-	book: Book,
-	known: ((group: string, id: string) -> boolean)?
-): { string }
+-- Liste les défauts du récit (vide = jouable) : identifiants, types, scènes, points, conditions.
+function StoryFlow.validate(story: Story): { string }
 	local problems: { string } = {}
-	local function report(message: string)
-		table.insert(problems, message)
+	local function report(text: string)
+		table.insert(problems, text)
 	end
-	local function check(group: string, id: string?, where: string)
-		if id ~= nil and known ~= nil and not known(group, id) then
-			report(`{where} : {group} inconnu « {id} »`)
-		end
-	end
-	local function checkWhen(when: { string }?, where: string)
-		for _, text in each(when) do
-			local _, reason = DialogueTree.parse(text)
-			if reason ~= nil then
-				report(where .. " : " .. reason)
-			end
-		end
-	end
-	if book.byId[book.first] == nil then
-		report("première quête absente")
-	end
-	local reached: { [string]: boolean } = { [book.first] = true }
-	for _, quest in book.quests do
-		if book.byId[quest.id] ~= quest then
+	local seen: { [string]: boolean } = {}
+	local level = 0
+	for _, quest in story.quests do
+		if seen[quest.id] then
 			report(quest.id .. " : identifiant en double")
 		end
-		checkText(quest.title, StoryFlow.MAX_TITLE, quest.id .. " titre", report)
-		checkText(quest.summary, StoryFlow.MAX_SUMMARY, quest.id .. " résumé", report)
-		if #quest.steps < 1 or #quest.steps > StoryFlow.MAX_STEPS then
-			report(quest.id .. " : nombre d'étapes")
+		seen[quest.id] = true
+		if quest.level < level then
+			report(quest.id .. " : niveau plus bas que la quête précédente")
 		end
-		if quest.reward.xp < 0 or (quest.reward.ecus or 0) < 0 then
-			report(quest.id .. " : récompense négative")
-		end
-		local branches: { any } = if type(quest.next) == "string"
-			then { { quest = quest.next } }
-			else quest.next or {}
-		for i, branch in branches do
-			reached[branch.quest] = true
-			checkWhen(branch.when, quest.id .. " suite")
-			if i == #branches and branch.when ~= nil and #branch.when > 0 then
-				report(quest.id .. " : la dernière suite doit être sans condition")
-			end
-			if book.byId[branch.quest] == nil then
-				report(`{quest.id} : suite inconnue « {branch.quest} »`)
+		level = quest.level
+		checkConditions(quest.when, quest.id, report)
+		-- `when` est relu tant que la quête n'a pas avancé : un choix qu'elle fait elle-même la ferait sauter.
+		for _, objective in quest.objectives do
+			for _, text in quest.when or {} :: { string } do
+				if objective.type == "choose" and string.find(text, objective.target, 1, true) then
+					report(quest.id .. " : dépend de son propre choix")
+				end
 			end
 		end
-		for step, objectives in quest.steps do
-			if #objectives < 1 or #objectives > StoryFlow.MAX_OBJECTIVES then
-				report(`{quest.id} étape {step} : nombre d'objectifs`)
-			end
-			for index, objective in objectives do
-				local where = `{quest.id} étape {step}.{index}`
-				local count = StoryFlow.required(objective)
-				if not StoryFlow.TYPES[objective.type] then
-					report(where .. " : type inconnu " .. tostring(objective.type))
+		if #quest.objectives == 0 then
+			report(quest.id .. " : aucun objectif")
+		end
+		for index, objective in quest.objectives do
+			local where = quest.id .. " objectif " .. index
+			checkConditions(objective.when, where, report)
+			if not StoryFlow.TYPES[objective.type] then
+				report(where .. " : type inconnu « " .. tostring(objective.type) .. " »")
+			elseif not quest.coming then
+				local scene = if objective.scene ~= nil then story.scenes[objective.scene] else nil
+				if objective.scene ~= nil and scene == nil then
+					report(where .. " : scène absente « " .. objective.scene .. " »")
 				end
-				if count ~= math.floor(count) or count < 1 or count > StoryFlow.MAX_COUNT then
-					report(where .. " : quantité")
+				if objective.type == "choose" and scene == nil then
+					report(where .. " : un choix se fait dans une scène")
 				end
-				if
-					objective.type ~= "level"
-					and objective.target == nil
-					and #(objective.targets or {}) == 0
-				then
-					report(where .. " : sans cible")
+				if scene ~= nil and scene.npcId ~= (objective.at or objective.target) then
+					report(where .. " : la scène se joue ailleurs (" .. scene.npcId .. ")")
 				end
-				if objective.type == "choice" and objective.scene == nil then
-					report(where .. " : choix sans conversation")
+				if StoryFlow.GESTURES[objective.type] and story.points[objective.target] == nil then
+					report(where .. " : point absent « " .. objective.target .. " »")
 				end
-				if objective.type == "clue" and objective.scene == nil then
-					report(where .. " : indice sans récit")
+				if objective.type == "escort" and objective.path == nil then
+					report(where .. " : trajet absent")
 				end
-				if objective.gesture ~= nil then
-					checkText(objective.gesture, 40, where .. " geste", report)
-					if objective.mark == nil then
-						report(where .. " : geste sans repère")
+				if objective.path ~= nil then
+					for _, id in objective.path do
+						if story.points[id] == nil then
+							report(where .. " : étape absente « " .. id .. " »")
+						end
 					end
 				end
-				checkText(objective.label, StoryFlow.MAX_LABEL, where, report)
-				checkWhen(objective.when, where)
-				check("repère", objective.mark, where)
-				check("scène", objective.scene, where)
-				check("film", objective.film, where)
-				check("pnj", objective.npc, where)
-				check("trajet", objective.route, where)
-				if objective.type == "talk" or objective.type == "deliver" then
-					check("pnj", objective.target, where)
-				elseif objective.type == "reach" then
-					check("repère", objective.target, where)
-				end
-				for _, list in { each(objective.gives), each(objective.takes) } do
-					for _, entry in list do
-						check("objet", entry.item, where)
-					end
-				end
-				for _, way in each(objective.ways) do
-					checkText(way.label, 40, where .. " façon " .. way.id, report)
-					if way.prefixes == nil and way.hold == nil then
-						report(where .. " : façon gratuite " .. way.id)
-					end
+				if StoryFlow.required(objective) < 1 then
+					report(where .. " : quantité nulle")
 				end
 			end
 		end
 	end
-	for _, quest in book.quests do
-		if not reached[quest.id] then
-			report(quest.id .. " : jamais atteinte")
-		end
-	end
-	for _, phase in book.phases do
-		checkWhen(phase.when, "décor " .. phase.key)
-	end
-	table.sort(problems)
 	return problems
 end
 

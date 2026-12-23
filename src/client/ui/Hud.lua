@@ -1,8 +1,8 @@
 --!strict
--- Pages du joueur et menu de la marque : enregistre les pages (PageManager), les range en rubans du livre et
--- dans le rond de la marque (MarkMenu), et branche les raccourcis.
--- Raccourcis : ² la marque, I sac, O carte, C personnage, N marque (trois axes), K classes, B arsenal (créateur
--- du jeu), T test (Studio). L carnet et U succès : seulement si leur drapeau est actif.
+-- Pages du jeu et leurs raccourcis. Le menu est la marque dans la main (MarkMenu) : H, croix haute de la manette, ou
+-- le doigt sur la marque ouvrent les entrées en rond.
+-- Raccourcis : I inventaire, C personnage, K classes, B arsenal (créateur du jeu), T test (Studio).
+-- L quêtes et U succès : seulement si leur drapeau est actif dans ServerConfig.features.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,74 +17,46 @@ local MenuEntries = require(Shared.logic.MenuEntries)
 local State = require(script.Parent.Parent.controllers.State)
 local CharacterPage = require(script.Parent.pages.CharacterPage)
 local ClassesPage = require(script.Parent.pages.ClassesPage)
-local MarkPage = require(script.Parent.pages.MarkPage)
+local DestinyPage = require(script.Parent.pages.DestinyPage)
 local ForgePage = require(script.Parent.pages.ForgePage)
 local WorkshopPage = require(script.Parent.pages.WorkshopPage)
-local SettingsPage = require(script.Parent.pages.SettingsPage)
 local ShopPage = require(script.Parent.pages.ShopPage)
 local InventoryPage = require(script.Parent.pages.InventoryPage)
 local ArsenalPage = require(script.Parent.pages.ArsenalPage)
 local MarketPage = require(script.Parent.pages.MarketPage)
 local TestPage = require(script.Parent.pages.TestPage)
-local PageManager = require(script.Parent.PageManager)
+local Glyphs = require(script.Parent.Glyphs)
 local MarkMenu = require(script.Parent.MarkMenu)
 local Minimap = require(script.Parent.Minimap)
-local TouchMode = require(script.Parent.TouchMode)
-local UiText = require(script.Parent.UiText)
+local PageManager = require(script.Parent.PageManager)
+local Texte = require(script.Parent.Texte)
+local Theme = require(script.Parent.Theme)
+
+local Hud = {}
 
 -- Ordre d'affichage de l'écran du HUD : relevé (au-dessus de la minimap, des boutons et du guidage)
 -- tant qu'une page est ouverte.
 local HUD_DISPLAY_ORDER = 0
 local PAGE_DISPLAY_ORDER = 30
 
-local Hud = {}
+local UNKNOWN: Enum.KeyCode = (Enum.KeyCode :: any).Unknown
 
--- Toutes les lettres sont prises : la touche sous Échap (² en AZERTY) ouvre la marque.
-local MENU_KEY = Enum.KeyCode.Backquote
-local MAP_KEY = Enum.KeyCode.O
-
--- hidden : pas dans le rond (ouvert depuis le bâtiment ou le marchand). icon, textKey : bouton du rond.
+-- hidden : pas dans le menu en rond (ouvert depuis le bâtiment correspondant, quand il existera).
 local MENU = {
 	{
 		id = "inventory",
 		key = "menu_inventory",
 		shortcut = Enum.KeyCode.I,
-		icon = "bag",
-		textKey = "interface_menu_sac",
 		build = InventoryPage.build,
 	},
 	{
 		id = "character",
 		key = "menu_stats",
 		shortcut = Enum.KeyCode.C,
-		icon = "person",
-		textKey = "interface_menu_corps",
 		build = CharacterPage.build,
 	},
-	{
-		id = "classes",
-		key = "menu_classes",
-		shortcut = Enum.KeyCode.K,
-		build = ClassesPage.build,
-		icon = "book",
-		textKey = "interface_menu_livres",
-	},
-	{
-		id = "destiny",
-		key = UiText.get("interface_marque"),
-		shortcut = Enum.KeyCode.N,
-		build = MarkPage.build,
-		icon = "mark",
-		textKey = "interface_marque",
-	},
-	{
-		id = SettingsPage.id,
-		key = UiText.get("interface_menu_reglages"),
-		shortcut = (Enum.KeyCode :: any).Unknown,
-		build = SettingsPage.build,
-		icon = "settings",
-		textKey = "interface_menu_reglages",
-	},
+	{ id = "classes", key = "menu_classes", shortcut = Enum.KeyCode.K, build = ClassesPage.build },
+	{ id = "destiny", key = "menu_destiny", shortcut = Enum.KeyCode.N, build = DestinyPage.build },
 	{
 		id = "forge",
 		key = "menu_forge",
@@ -120,8 +92,6 @@ local MENU = {
 		shortcut = Enum.KeyCode.B,
 		build = ArsenalPage.build,
 		attribute = "ArsenalAccess",
-		icon = "sword",
-		textKey = "menu_arsenal",
 	},
 	{
 		id = "test",
@@ -129,32 +99,7 @@ local MENU = {
 		shortcut = Enum.KeyCode.T,
 		build = TestPage.build,
 		studioOnly = true,
-		icon = "flask",
-		textKey = "menu_test",
 	},
-}
-
--- Ordre du rond, dans le sens des aiguilles depuis le haut droit : le plus utile au plus près du pouce.
-local WHEEL_ORDER = {
-	"map",
-	"inventory",
-	"quests",
-	"settings",
-	"character",
-	"classes",
-	"destiny",
-	"characterSheet",
-	"achievements",
-	"arsenal",
-	"test",
-}
--- Rubans du livre : les pages que le joueur ouvre l'une après l'autre.
-local RIBBON_ORDER = { "inventory", "quests", "destiny", "character", "classes" }
--- Icône et nom des pages optionnelles (leur clé de titre sert de nom, sauf pour le carnet).
-local OPTIONAL_LOOK: { [string]: { icon: string, textKey: string? } } = {
-	quests = { icon = "journal", textKey = "interface_menu_carnet" },
-	achievements = { icon = "star" },
-	characterSheet = { icon = "sheet" },
 }
 
 -- Pages optionnelles (drapeau dans ServerConfig.features). Le require reste dans une fonction : sans drapeau,
@@ -189,6 +134,20 @@ local function startPanel(name: string, panel: any)
 	end
 end
 
+local function keyboard(): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
+end
+
+local function statLine(parent: Instance, order: number, size: number, color: Color3): TextLabel
+	local label = Theme.label(parent, "", size, color)
+	label.LayoutOrder = order
+	label.TextStrokeTransparency = 0.25
+	label.TextStrokeColor3 = Theme.night.panel
+	label.AutomaticSize = Enum.AutomaticSize.XY
+	label.Size = UDim2.fromOffset(0, 0)
+	return label
+end
+
 function Hud.start()
 	local gui = Instance.new("ScreenGui")
 	gui.DisplayOrder = HUD_DISPLAY_ORDER
@@ -198,8 +157,57 @@ function Hud.start()
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-	local studio = RunService:IsStudio()
+	-- Statistiques : bas à gauche, sans fond.
+	local stats = Instance.new("Frame")
+	stats.BackgroundTransparency = 1
+	stats.AnchorPoint = Vector2.new(0, 1)
+	stats.Position = UDim2.new(0, 18, 1, -18)
+	stats.Size = UDim2.fromOffset(280, 0)
+	stats.AutomaticSize = Enum.AutomaticSize.Y
+	stats.Parent = gui
+	-- Remplacé par la barre d'état en bas au milieu (StatusBar) ; gardé caché pour ses mises à jour.
+	stats.Visible = false
+	Theme.listLayout(stats, 2)
+	local levelLabel = statLine(stats, 1, 24, Theme.night.text)
+	local classLabel = statLine(stats, 2, 15, Theme.night.muted)
+	local xpBack = Instance.new("Frame")
+	xpBack.BackgroundColor3 = Theme.night.panel
+	xpBack.BackgroundTransparency = 0.5
+	xpBack.BorderSizePixel = 0
+	xpBack.Size = UDim2.new(1, 0, 0, 6)
+	xpBack.LayoutOrder = 3
+	xpBack.Parent = stats
+	Theme.corner(xpBack, 3)
+	local xpFill = Instance.new("Frame")
+	xpFill.BackgroundColor3 = Theme.night.warn
+	xpFill.BorderSizePixel = 0
+	xpFill.Size = UDim2.fromScale(0, 1)
+	xpFill.Parent = xpBack
+	Theme.corner(xpFill, 3)
+	local xpLabel = statLine(stats, 4, 13, Theme.night.muted)
+	local ecusLabel = statLine(stats, 5, 17, Theme.night.warn)
+	local badge = statLine(stats, 6, 14, Theme.night.good)
 
+	local function renderStats()
+		local player = State.player
+		if player == nil then
+			return
+		end
+		levelLabel.Text = Strings.get("hud_level_short", player.level)
+		xpFill.Size =
+			UDim2.fromScale(math.clamp(player.xp / math.max(1, player.xpRequired), 0, 1), 1)
+		xpLabel.Text = Strings.get("hud_xp_short", player.xp, player.xpRequired)
+		ecusLabel.Text = Strings.get("hud_ecus_short", player.ecus)
+		badge.Text = if player.unspentPoints > 0
+			then Strings.get("hud_points_badge", player.unspentPoints)
+			else ""
+		local classes = State.classes
+		classLabel.Text = if classes and classes.classId
+			then Strings.get("class_" .. classes.classId)
+			else Strings.get("hud_no_class")
+	end
+
+	local studio = RunService:IsStudio()
 	-- Menu effectif : la table MENU, avec les pages optionnelles activées insérées juste après « Classes ».
 	-- Sans drapeau actif, le menu est exactement MENU.
 	local features = require(Shared.data.ServerConfig).features
@@ -223,73 +231,24 @@ function Hud.start()
 						key = spec.key,
 						shortcut = (Enum.KeyCode :: any)[spec.shortcut],
 						build = page.build,
-						icon = OPTIONAL_LOOK[spec.id].icon,
-						textKey = OPTIONAL_LOOK[spec.id].textKey or spec.key,
 					})
 				end
 			end
 		end
 	end
 
-	-- Une entrée réservée (attribut posé par le serveur) n'est proposée, au rond comme au clavier, qu'à qui l'a.
-	local player = Players.LocalPlayer
-	local function allowed(entry: any): boolean
-		return entry.attribute == nil or player:GetAttribute(entry.attribute) == true
+	local function available(entry: any): boolean
+		if entry.studioOnly == true and not studio then
+			return false
+		end
+		-- attribute : posé par le serveur sur les seuls joueurs autorisés.
+		return entry.attribute == nil or Players.LocalPlayer:GetAttribute(entry.attribute) == true
 	end
-	local byId: { [string]: any } = {}
 	for _, entry in menu do
 		if entry.studioOnly ~= true or studio then
-			byId[entry.id] = entry
-		end
-	end
-	local ribbons: { PageManager.Ribbon } = {}
-	for _, id in RIBBON_ORDER do
-		if byId[id] ~= nil then
-			table.insert(ribbons, { id = id, icon = byId[id].icon })
-		end
-	end
-	PageManager.setRibbons(ribbons)
-	for _, entry in menu do
-		if byId[entry.id] ~= nil then
 			PageManager.register(gui, entry.id, entry.key, entry.build)
 		end
 	end
-
-	-- Le rond de la marque.
-	local touch = TouchMode.isTouch()
-	local function keyName(key: Enum.KeyCode): string?
-		return if touch or key.Name == "Unknown" then nil else key.Name
-	end
-	local wheel: { MarkMenu.Entry } = {}
-	for _, id in WHEEL_ORDER do
-		local entry = byId[id]
-		if id == "map" then
-			table.insert(wheel, {
-				id = id,
-				textKey = "interface_menu_carte",
-				icon = "map",
-				shortcut = keyName(MAP_KEY),
-				action = Minimap.open,
-			})
-		elseif entry ~= nil and entry.hidden ~= true then
-			table.insert(wheel, {
-				id = id,
-				textKey = entry.textKey,
-				icon = entry.icon,
-				shortcut = keyName(entry.shortcut),
-				visible = function()
-					return allowed(entry)
-				end,
-				action = function()
-					PageManager.open(id)
-				end,
-			})
-		end
-	end
-	MarkMenu.start(wheel, function(): number
-		local state = State.player
-		return if state ~= nil and type(state.level) == "number" then state.level else 1
-	end)
 	TestPage.setRefresh(PageManager.refresh)
 	ArsenalPage.start()
 	MarketPage.start()
@@ -310,10 +269,80 @@ function Hud.start()
 		end
 	end
 
+	-- Page ouverte : cet écran (page comprise) passe au-dessus du reste du HUD (minimap, boutons de combat, guidage,
+	-- indices) qui reste en arrière-plan ; fermée : ordre d'origine.
 	PageManager.onChange(function(id: string?)
-		-- Page ouverte : cet écran passe au-dessus du reste du HUD ; fermée : ordre d'origine.
 		gui.DisplayOrder = if id ~= nil then PAGE_DISPLAY_ORDER else HUD_DISPLAY_ORDER
 	end)
+
+	-- Entrées de la roue, relues à chaque ouverture : un accès donné en cours de partie apparaît tout de suite.
+	local settings = MenuEntries.isEnabled(features, "settingsScreen")
+	local function wheelEntries(): { MarkMenu.Entry }
+		local byId: { [string]: MarkMenu.Entry } = {}
+		local ids: { string } = {}
+		local function add(entry: MarkMenu.Entry)
+			byId[entry.id] = entry
+			table.insert(ids, entry.id)
+		end
+		for _, entry in menu do
+			if entry.hidden ~= true and available(entry) then
+				local id: string = entry.id
+				local shortcut: Enum.KeyCode = entry.shortcut
+				add({
+					id = id,
+					caption = Strings.get(entry.key),
+					hint = if keyboard() and shortcut ~= UNKNOWN then `[{shortcut.Name}]` else nil,
+					shapes = Glyphs.get(id),
+					choose = function()
+						PageManager.open(id)
+					end,
+				})
+			end
+		end
+		add({
+			id = "map",
+			caption = Texte.get("interfaces_menu_carte"),
+			shapes = Glyphs.get("map"),
+			choose = function()
+				Minimap.open()
+			end,
+		})
+		if MarkMenu.hasWheel("emotes") then
+			add({
+				id = "emotes",
+				caption = Texte.get("interfaces_menu_gestes"),
+				hint = if keyboard() then "[O]" else nil,
+				shapes = Glyphs.get("emotes"),
+				wheel = "emotes",
+			})
+		end
+		if settings then
+			add({
+				id = "settings",
+				caption = Strings.get("ui_reglages_titre"),
+				shapes = Glyphs.get("settings"),
+				choose = function()
+					local screen = requireOptional("SettingsScreen", function()
+						return require(script.Parent.SettingsScreen)
+					end)
+					if screen ~= nil then
+						screen.open()
+					end
+				end,
+			})
+		end
+		local result: { MarkMenu.Entry } = {}
+		for _, id in MenuEntries.wheel(ids) do
+			table.insert(result, byId[id])
+		end
+		return result
+	end
+	MarkMenu.addWheel("menu", {
+		key = Enum.KeyCode.H,
+		pad = Enum.KeyCode.DPadUp,
+		entries = wheelEntries,
+	})
+	MarkMenu.start()
 
 	UserInputService.InputBegan:Connect(function(input: InputObject)
 		-- Les raccourcis marchent même si une autre action a consommé la touche ;
@@ -330,27 +359,23 @@ function Hud.start()
 		for _, entry in menu do
 			if
 				input.KeyCode == entry.shortcut
-				and byId[entry.id] ~= nil
+				and input.KeyCode ~= UNKNOWN
 				and entry.hidden ~= true
-				and allowed(entry)
+				and available(entry)
 			then
-				Minimap.close()
 				PageManager.toggle(entry.id)
 			end
 		end
-		if input.KeyCode == MENU_KEY then
-			MarkMenu.toggle()
-		elseif input.KeyCode == MAP_KEY then
-			PageManager.close()
-			Minimap.toggle()
-		elseif input.KeyCode == Enum.KeyCode.Escape then
-			MarkMenu.close()
-			Minimap.close()
-			PageManager.close()
+		if input.KeyCode == Enum.KeyCode.Escape then
+			PageManager.dismiss()
 		end
 	end)
 
-	State.onChange(PageManager.refresh)
+	State.onChange(function()
+		renderStats()
+		PageManager.refresh()
+	end)
+	renderStats()
 
 	-- Postes de forge et d'atelier : un prompt ouvre la page correspondante.
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)

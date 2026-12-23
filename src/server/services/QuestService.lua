@@ -38,6 +38,10 @@ local SideQuestData = require(Shared.data.SideQuestData)
 local Strings = require(Shared.data.Strings)
 local WorldData = require(Shared.data.WorldData)
 
+-- Quand l'histoire (StoryService) est allumée, elle remplace l'ancien prologue : ce service ne garde alors
+-- que le tutoriel, et affiche dans le journal les quêtes que l'histoire lui fournit.
+local storyOn = (ServerConfig.features :: any).story == true
+
 -- Période de contrôle des délais du tutoriel : l'indice et le bouton « passer » apparaissent sans
 -- qu'un événement de jeu soit nécessaire, donc le serveur doit pousser le changement lui-même.
 local HEARTBEAT_SECONDS = 5
@@ -45,26 +49,33 @@ local HEARTBEAT_SECONDS = 5
 local DATA_WAIT_TRIES = 60
 local DATA_WAIT_SECONDS = 0.5
 
--- Surveillance serveur des faits que aucun autre service n'émet : déplacement, arrivée dans un lieu, niveau.
+-- Surveillance serveur des faits qu'aucun autre service n'émet : déplacement et niveau. L'arrivée dans un lieu
+-- vient de NpcService (`placeReached`).
 -- Période de contrôle d'un joueur, en secondes (un contrôle ne coûte qu'une lecture de position).
 local WATCH_SECONDS = 1.5
 -- Distance parcourue (studs) à partir de laquelle le joueur « s'est déplacé » (étape du tutoriel).
 local MOVED_DISTANCE = 6
--- Délai entre deux nouvelles tentatives de l'objectif « atteindre » tant que le joueur est dans le lieu :
--- un objectif tenté avant le niveau requis est ignoré, il doit être refait après la montée de niveau.
-local REACH_RETRY_SECONDS = 10
 
 local QuestService = {}
 
 type Watch = {
 	level: number?,
-	place: string?,
 	origin: Vector3?,
 	moved: boolean,
-	reachTriedAt: number,
 	-- Empreinte des quêtes secondaires au dernier contrôle (voir QuestGuide.signature).
 	sides: string?,
 }
+
+-- Ce que l'histoire fournit à l'affichage (voir `useStory`).
+type StoryView = {
+	entries: (player: Player, data: any) -> { any },
+	quest: (player: Player, data: any) -> any,
+	target: (player: Player, data: any) -> Guide.Point?,
+}
+local story: StoryView? = nil
+
+-- Un évènement peut en enchaîner d'autres (arrivée déjà faite, remise) : borne de sécurité.
+local MAX_CHAIN = 8
 
 local started = false
 local watches: { [Player]: Watch } = {}
@@ -244,25 +255,32 @@ local function sideEntriesOf(player: Player, data: DataService.PlayerData): { an
 	)
 end
 
--- Journal reconstruit à chaque fois : intrigue, puis quêtes secondaires. Seule la quête choisie est stockée.
--- Renvoie le journal et la quête réellement liée (le choix du joueur, sinon l'intrigue en cours).
-local function journalOf(player: Player, data: DataService.PlayerData): (any, any?)
+-- Intrigue affichée : l'histoire si elle est allumée, sinon le prologue. Renvoie les lignes du journal,
+-- l'identifiant de la quête en cours et le niveau du joueur.
+local function mainLine(player: Player, data: DataService.PlayerData): ({ any }, string?, number)
+	if storyOn then
+		local view = if story ~= nil then story.quest(player, data) else nil
+		return if story ~= nil then story.entries(player, data) else {},
+			if view ~= nil then view.questId else nil,
+			(data :: any).level
+	end
 	local mainState = QuestFlow.mainFromSaved(data.mainQuest, data.level, flowOptions())
-	local entries = QuestGuide.openTraining(
-		QuestFlow.journalEntries(mainState, flowOptions()),
-		mainState.current,
-		mainState.level,
-		guideTexts
-	)
+	local entries = QuestFlow.journalEntries(mainState, flowOptions())
 	-- Titres de l'intrigue de la place : le client les traduit par leur clé (quest_<id>_title). Ces textes sont ceux
 	-- de la variante locale ; sur le continent les titres d'origine restent en français faute de clé.
 	if not WorldPlaces.isContinent(Workspace:FindFirstChild("World")) then
 		for _, entry in entries do
-			if entry.source == "main" then
-				entry.titleKey = guideTexts.titleKey(entry.id)
-			end
+			entry.titleKey = guideTexts.titleKey(entry.id)
 		end
 	end
+	return entries, mainState.current, mainState.level
+end
+
+-- Journal reconstruit à chaque fois : intrigue, puis quêtes secondaires. Seule la quête choisie est stockée.
+-- Renvoie le journal et la quête réellement liée (le choix du joueur, sinon l'intrigue en cours).
+local function journalOf(player: Player, data: DataService.PlayerData): (any, any?)
+	local lines, currentId, level = mainLine(player, data)
+	local entries = QuestGuide.openTraining(lines, currentId, level, guideTexts)
 	for _, entry in sideEntriesOf(player, data) do
 		table.insert(entries, entry)
 	end
@@ -270,7 +288,7 @@ local function journalOf(player: Player, data: DataService.PlayerData): (any, an
 	local chosen = if type(saved) == "table" and type(saved.tracked) == "string"
 		then saved.tracked
 		else nil
-	local linked = QuestGuide.linked(entries, chosen, mainState.current)
+	local linked = QuestGuide.linked(entries, chosen, currentId)
 	local journal =
 		QuestJournal.new(entries, { tracked = if linked ~= nil then linked.id else nil })
 	return journal, linked
@@ -279,7 +297,10 @@ end
 -- Écrit l'avancement dans le profil : le seul endroit où `tutorial` et `mainQuest` sont modifiés.
 local function commit(data: DataService.PlayerData, progress: any)
 	TutorialService.commit(data, progress.plan)
-	data.mainQuest = QuestFlow.mainToSaved(progress.mainQuest)
+	-- L'histoire garde elle-même son avancement dans le même champ : ne jamais l'écraser ici.
+	if not storyOn then
+		data.mainQuest = QuestFlow.mainToSaved(progress.mainQuest)
+	end
 end
 
 -- Identifiants de consommables livrés : seuls ceux-ci peuvent entrer dans le stock d'un joueur.
@@ -413,6 +434,9 @@ local function linkedTarget(
 		local camp = QuestGuide.trainingCamp(campCache, level)
 		return if camp ~= nil then { x = camp.x, z = camp.z } else nil
 	end
+	if storyOn then
+		return if story ~= nil then story.target(player, data) else nil
+	end
 	local current = MainQuest.current(progress.mainQuest, mainData())
 	if current == nil then
 		return nil
@@ -427,8 +451,21 @@ local function guideOf(
 	progress: any,
 	linked: any?
 ): any?
-	if not ServerConfig.features.guide or linked == nil then
+	if not ServerConfig.features.guide then
 		return nil
+	end
+	if linked == nil then
+		-- Histoire arrivée au bout de ce qui est écrit : le dire, sans rien pointer.
+		local view = if storyOn and story ~= nil then story.quest(player, data) else nil
+		return if view ~= nil
+			then {
+				questId = view.questId,
+				source = "main",
+				title = view.title,
+				label = view.label,
+				places = {},
+			}
+			else nil
 	end
 	return {
 		questId = linked.id,
@@ -465,7 +502,10 @@ end
 local function pushState(player: Player, data: DataService.PlayerData, messages: { string })
 	local progress = progressOf(player, data)
 	local journal, linked = journalOf(player, data)
-	local view = QuestFlow.view(progress, journal:trackedLine(), flowOptions())
+	local view: any = QuestFlow.view(progress, journal:trackedLine(), flowOptions())
+	if storyOn then
+		view.quest = if story ~= nil then story.quest(player, data) else nil
+	end
 	-- Journal complet et quête suivie : la liste est bornée et nettoyée par QuestFlow.compactJournal.
 	local tracked = journal:tracked()
 	local compact =
@@ -483,17 +523,44 @@ local function pushState(player: Player, data: DataService.PlayerData, messages:
 	lastStage[player] = view.tutorial.stage
 end
 
--- Lieu (ville, relais) qui contient le point (x, z) dans le monde chargé, ou nil.
-local function placeAt(x: number, z: number): string?
-	local best: string? = nil
-	local bestDistance = math.huge
-	for _, place in WorldPlaces.cities(isContinent()) do
-		local distance = math.sqrt((place.x - x) ^ 2 + (place.z - z) ^ 2)
-		if distance <= place.radius and distance < bestDistance then
-			best, bestDistance = place.id, distance
-		end
+-- Après un évènement : une remise due au PNJ à qui l'on parle est faite (matériaux retirés d'abord, tout ou
+-- rien, puis `deliveryDone`), et un objectif « aller à » est validé si le joueur y est déjà.
+local function followUp(player: Player, eventName: string, payload: any, depth: number)
+	local data = DataService.get(player)
+	if data == nil or storyOn or depth >= MAX_CHAIN then
+		return
 	end
-	return best
+	local state = progressOf(player, data).mainQuest
+	local current = MainQuest.current(state, mainData())
+	local quest = if current ~= nil then MainQuest.find(current.questId, mainData()) else nil
+	-- Niveau trop bas : l'évènement serait accepté sans rien faire avancer, et la remise perdue.
+	if current == nil or quest == nil or state.level < quest.level then
+		return
+	end
+	local talkingTo = if eventName == "talk" and type(payload) == "table"
+		then payload.target
+		else nil
+	local due = QuestFlow.deliveryDue(
+		current.objective,
+		current.count,
+		{ materials = data.materials, talkingTo = talkingTo }
+	)
+	if due ~= nil then
+		if QuestFlow.takeMaterial(data.materials, due.item, due.amount) then
+			ForgeService.pushInitial(player)
+			GameEvents.emit(player, "deliveryDone", {
+				target = current.objective.target,
+				item = due.item,
+				amount = due.amount,
+			})
+		end
+		return
+	end
+	local name, standing =
+		QuestFlow.standingEvent(current.objective, { places = NpcService.placesOf(player) })
+	if name ~= nil and QuestService.notify(player, name, standing) then
+		followUp(player, name, standing, depth + 1)
+	end
 end
 
 -- Point d'entrée unique : un autre service signale un fait de jeu. Renvoie true si l'événement a été
@@ -501,6 +568,9 @@ end
 function QuestService.notify(player: Player, eventName: string, payload: any): boolean
 	local data = DataService.get(player)
 	if data == nil then
+		return false
+	end
+	if storyOn and QuestFlow.isQuestEvent(eventName) then
 		return false
 	end
 	local progress = progressOf(player, data)
@@ -525,53 +595,39 @@ function QuestService.notify(player: Player, eventName: string, payload: any): b
 			pcall(GameEvents.emit, player, "questCompleted", { kind = "main" })
 		end
 	end
-	-- Parler au destinataire d'une remise en cours remet le matériau : l'inventaire est débité ici, côté serveur.
-	if eventName == "talk" and type(payload) == "table" and type(payload.target) == "string" then
-		QuestService.deliverIfDue(player, payload.target)
-	end
 	return true
 end
 
--- Remise de matériau de l'intrigue : si l'objectif courant est de remettre un matériau à ce PNJ, que le niveau
--- est atteint et que le stock suffit, le serveur débite le stock puis envoie l'évènement `deliver`.
--- Renvoie vrai si la remise a eu lieu.
-function QuestService.deliverIfDue(player: Player, npcId: string): boolean
+-- Reçu de GameEvents : l'évènement, puis ce qu'il rend possible (remise, arrivée déjà faite).
+function QuestService.receive(player: Player, eventName: string, payload: any)
+	QuestService.notify(player, eventName, payload)
+	followUp(player, eventName, payload, 0)
+end
+
+-- Branche l'histoire sur l'affichage (journal, suivi, flèche). Appelé par StoryService au démarrage.
+function QuestService.useStory(view: StoryView)
+	story = view
+end
+
+-- Verse une récompense de quête (même chemin que l'ancien prologue). Appelé par StoryService.
+function QuestService.reward(player: Player, reward: any)
 	local data = DataService.get(player)
-	if data == nil then
-		return false
+	if data ~= nil then
+		grantReward(player, data, {
+			xp = reward.xp or 0,
+			ecus = reward.ecus or 0,
+			materials = reward.materials or {},
+			consumables = reward.consumables or {},
+		})
 	end
-	local progress = progressOf(player, data)
-	local current = MainQuest.current(progress.mainQuest, mainData())
-	if current == nil then
-		return false
+end
+
+-- Renvoie l'état affiché, avec d'éventuels messages. L'histoire l'appelle après chaque progrès.
+function QuestService.refresh(player: Player, messages: { string }?)
+	local data = DataService.get(player)
+	if data ~= nil then
+		pushState(player, data, messages or {})
 	end
-	local objective = current.objective
-	local quest = MainQuest.find(current.questId, mainData())
-	local item = objective.item
-	if
-		objective.type ~= "deliver"
-		or objective.target ~= npcId
-		or item == nil
-		or quest == nil
-		or progress.mainQuest.level < quest.level
-	then
-		return false
-	end
-	local needed = current.required - current.count
-	local materials: { [string]: number } = (data :: any).materials
-	local stock = materials[item] or 0
-	if needed < 1 or stock < needed then
-		return false
-	end
-	materials[item] = stock - needed
-	if
-		not QuestService.notify(player, "deliver", { target = npcId, item = item, amount = needed })
-	then
-		materials[item] = stock
-		return false
-	end
-	ForgeService.pushInitial(player)
-	return true
 end
 
 -- Passe le tutoriel (« step » ou « tutorial ») à la demande du joueur.
@@ -615,7 +671,8 @@ end
 -- reste en repli. Sur le continent les textes d'origine n'ont pas de clé : ils s'affichent tels quels.
 local function storyFor(player: Player, npcId: string): any?
 	local data = DataService.get(player)
-	if data == nil then
+	-- L'histoire allumée joue ses propres scènes (StoryService) : pas de récit de l'ancien prologue.
+	if data == nil or storyOn then
 		return nil
 	end
 	local progress = progressOf(player, data)
@@ -703,8 +760,7 @@ local function heartbeat()
 	end
 end
 
--- Un contrôle : niveau (évènement `level`), premier déplacement (`moved`), entrée dans un lieu
--- (`zoneEntered:<id>`) et objectif « atteindre » du lieu où se tient le joueur (`reach`).
+-- Un contrôle : niveau (évènement `level`) et premier déplacement (`moved`).
 local function watchPlayer(player: Player)
 	local data = DataService.get(player)
 	local root = rootOf(player)
@@ -713,7 +769,7 @@ local function watchPlayer(player: Player)
 	end
 	local watch = watches[player]
 	if watch == nil then
-		watch = { level = nil, place = nil, origin = nil, moved = false, reachTriedAt = 0 }
+		watch = { level = nil, origin = nil, moved = false }
 		watches[player] = watch
 	end
 	local level = (data :: any).level
@@ -722,7 +778,8 @@ local function watchPlayer(player: Player)
 		local gained = watch.level ~= nil
 		watch.level = level
 		if gained then
-			QuestService.notify(player, "level", { level = level })
+			-- `receive` : un objectif « atteindre » ouvert par ce niveau est rempli si le joueur est déjà sur place.
+			QuestService.receive(player, "level", { level = level })
 		end
 	end
 
@@ -742,29 +799,6 @@ local function watchPlayer(player: Player)
 	elseif not watch.moved and (position - watch.origin).Magnitude >= MOVED_DISTANCE then
 		watch.moved = true
 		QuestService.notify(player, "moved", nil)
-	end
-
-	local place = placeAt(position.X, position.Z)
-	if place ~= watch.place then
-		watch.place = place
-		watch.reachTriedAt = 0
-		if place ~= nil then
-			QuestService.notify(player, "zoneEntered:" .. place, nil)
-		end
-	end
-	if place == nil then
-		return
-	end
-	local current = MainQuest.current(progressOf(player, data).mainQuest, mainData())
-	local now = os.clock()
-	if
-		current ~= nil
-		and current.objective.type == "reach"
-		and current.objective.target == place
-		and now - watch.reachTriedAt >= REACH_RETRY_SECONDS
-	then
-		watch.reachTriedAt = now
-		QuestService.notify(player, "reach", { target = place })
 	end
 end
 
