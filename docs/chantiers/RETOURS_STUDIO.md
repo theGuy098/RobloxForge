@@ -6,7 +6,12 @@
 
 | Lot | État | Mesures et raisons |
 |---|---|---|
-| Colosse tombé (4 parties, première version) | **POSÉ**, à remplacer par la version corrigée | Échelle, noms de pièces et repère justes. Faces manquantes confirmées en image : le haut d'un bras disparaissait à hauteur de joueur (coque `RockB` ouverte). `MeshPart.DoubleSided` le répare. Voir le détail plus bas. |
+| Colosse tombé (4 parties, première version) | remplacé | Échelle, noms de pièces et repère justes. Faces manquantes confirmées en image : le haut d'un bras disparaissait à hauteur de joueur (coque `RockB` ouverte). `MeshPart.DoubleSided` le répare. Voir le détail plus bas. |
+
+| Colosse tombé (version corrigée) | **POSÉ** | Aucune face manquante vue, `DoubleSided` retiré. 20 pièces solides. `colosse_haut` et `cloche_felee` ont échoué au premier envoi (« Unknown Error »), réussi au second. |
+| Village : `maison_colombage`, `maison_longere` et leurs intérieurs, `maison_perron`, `maison_ronde`, `maison_tisserands` | **POSÉ** | Couleurs des pièces réunies justes (rapports peints aux sommets). Colombage et longère visitables ; les trois autres ont une porte fermée. |
+| Village : `auberge_lueur`, `forge_haldren` (et leurs intérieurs), `halle_marche`, `tour_cloche`, `cloche_felee` | **POSÉ** en double face, `Wood` **À REPRENDRE** | `Wood` a ses faces à l'envers : 21 à 47 % de l'image. À corriger pour l'éclairage et le poids. Un poteau `Wood` de la salle est au milieu de la porte de l'auberge. |
+| Fête du village (13 modèles) | envoyé, pas encore regardé | `Wood` à l'envers : 17 à 57 % de l'image. |
 
 ### Colosse, détail
 - **Envers visible** (pire vue, sans regarder par-dessous) : haut 14,0 % (`RockB`, `Trim`), bas 9,9 % (`Rock`, `RockB`), tête 4,7 % (`Trim`), mains 4,0 à 4,5 % (`Trim`).
@@ -25,6 +30,11 @@
 6. **Nombre de pièces** : chaque pièce coûte un appel de dessin. Les maisons du Val d'Aube en ont 12 à 14, pour 6 demandées : 30 maisons feraient environ 400 appels sur les 1 000 permis. À réunir quand deux pièces ont la même matière et des couleurs proches.
 7. **Versions lointaines** : dans la place, Studio utilise SLIM, que Roblox calcule lui-même. `_LOD1` et `_LOD2` ne sont donc pas envoyées pour les maisons. Elles restent utiles pour les repères géants visibles à plus de 1 000 studs. SLIM ne se juge qu'en jeu : ce choix reste à confirmer.
 8. **Intérieurs** : posés à la même origine que le bâtiment, dans un modèle à part, pour n'être montrés que de près.
+
+9. **Tout doit être solide.** Une pièce visible ne se traverse pas, sauf feuillage, herbe, flamme, eau, papier et tissu fin. Studio calcule la collision sur vos maillages et la contrôle par rayons (`tools/studio/verifier_collisions.luau`, tolérance d'un stud).
+10. **Porte ouverte = mur coupé.** La collision calculée bouche une embrasure percée dans un seul maillage. Pour un bâtiment visitable, gardez dans le manifeste des boîtes de murs exactes, avec le vide de la porte, et ajoutez cheminées, pignons et bassins : ils y manquent aujourd'hui.
+11. **Une matière par pièce.** Dans les intérieurs, papier de lanterne, bougies et pages de livre sont réunis avec le tissu et prennent sa trame.
+12. **`rot_z` en radians** dans `val_daube_village`, en degrés dans `couronne_confins` : merci de choisir les degrés.
 
 ## Pas encore vérifié
 

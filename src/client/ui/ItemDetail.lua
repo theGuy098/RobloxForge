@@ -245,7 +245,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	Theme.corner(root, 8)
 	Theme.stroke(root, Theme.colors.accent, 1.5)
 	Theme.padding(root, 10)
-	Theme.listLayout(root, 6)
+	Theme.listLayout(root, Theme.gap)
 
 	-- En-tête : icône + nom.
 	local head = Theme.frame(root, nil, UDim2.new(1, 0, 0, 92))
@@ -406,7 +406,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		local bar = Theme.frame(root, nil, UDim2.new(1, 0, 0, BUTTON_HEIGHT + 4))
 		bar.BackgroundTransparency = 1
 		bar.LayoutOrder = 50
-		Theme.listLayout(bar, 6, true)
+		Theme.listLayout(bar, Theme.gap, true)
 		for _, action in spec.actions do
 			local button = Theme.button(
 				bar,

@@ -337,3 +337,4 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Donjons : trois abus corrigés (8c69b82).
 - Samedi, d'abord : verrou et place propres (pose tenait le verrou à 5 h 42 ; ranger ce qui est à moitié posé AVANT toute publication ; dernière version publiée saine : 0 h 37), relire les images de vegetation, sols, eau, pose, interface_mobile, puis les relancer tous avec les 12 en attente.
 
+- interface_mobile (a5733dede62b7f870) : contrôle à 0 faute, 13 écrans, français et anglais, EN SIMULATION. Samedi : captures Studio aux trois tailles, `FOUILLE=1 lune run tools/interface/controler tout tout`, écrans de mort et de groupe, textes en dur de cinq pages.

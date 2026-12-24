@@ -159,6 +159,12 @@ for cx = x0, x1 - VOXEL, MORCEAU * VOXEL do
 				end
 				local n = if poids > 0 then h + (somme / poids - h) * fort else h
 				change = change or fort > 0
+				-- L'herbe animée du terrain ne pousse que sur Grass : sous un bâtiment elle percerait le plancher.
+				if
+					poids >= 1000 and (m == Enum.Material.Grass or m == Enum.Material.LeafyGrass)
+				then
+					m = Enum.Material.Ground
+				end
 				cibles[a][b], matieres[a][b] = n, m
 				mini, maxi = math.min(mini, n, h), math.max(maxi, n, h)
 			end
@@ -223,6 +229,12 @@ for _, l in lots do
 			CollectionService:AddTag(i, "InterieurCarte")
 		end
 		i.Parent = m
+	end
+	-- Bâtiments ouverts : murs en boîtes (manifeste) avec le vide de la porte. La collision calculée sur le maillage
+	-- (PreciseConvexDecomposition) bouche les embrasures ; Wall et Stone y sont donc sans collision.
+	local murs = bib:FindFirstChild("Murs_" .. l.nom)
+	if murs then
+		murs:Clone().Parent = m
 	end
 	local socle = Instance.new("Part")
 	socle.Name, socle.Size, socle.CFrame, socle.Transparency =
