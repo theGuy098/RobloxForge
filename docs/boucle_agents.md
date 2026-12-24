@@ -325,3 +325,9 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Avant toute publication : Workspace propre, saturation 1,18, `verifier_collisions` à zéro, expérience PRIVATE.
 - Réveils : 5 h 31 et 10 h 31 le 24, puis samedi 26 à 20 h 04. Aucun autre (demande du créateur).
 
+## 24 décembre, 5 h 31 (semaine à 93 %)
+- Les 18 agents ont été coupés vers 1 h 20 (limite de 5 h). Travail poussé (8ae3781). Place propre, version publiée inchangée depuis 0 h 37.
+- Relancés, avec consigne d'aller au résultat visible : vegetation (érable accepté 7,5/10, série des essences du Val d'Aube autorisée, arbres avant herbe), sols (application autorisée si 7/10), eau (constat : niveau graphique 3 = eau opaque, il faut des nappes), pose (village), interface_mobile (anglais), demarrage (init à laisser valides).
+- **À RELANCER SAMEDI 20 h 04, coupés trop tôt pour être relancés avec le peu qui reste** : lumiere_monde, terrain_monde, donjons, habitants, monstres_val, recolte, forge, cuisine, ouverture, prologue, crime, sons (identifiants dans le tableau de 1 h). habitants, monstres_val, recolte, cuisine et sons n'ont presque rien écrit au journal : repartir de leur consigne.
+- Avant de publier : relire les images moi-même, saturation 0,227 à 16 h 36, eau, Workspace propre, verifier_collisions.
+
