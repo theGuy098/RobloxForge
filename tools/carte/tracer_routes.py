@@ -6,8 +6,8 @@ Le tracé officiel donne une suite de points tous les kilomètres. Entre eux, la
 les pentes et longe l'eau au lieu d'y entrer, sans s'éloigner de plus de 420 studs. Puis elle est adoucie, et son
 profil est limité à une pente praticable à cheval. Déterministe.
 
-La Montée des Pèlerins (LACETS) se trace autrement : 2 000 studs de dénivelé sur 2 700 de distance. La recherche tient
-compte du cap, chaque demi-tour coûte : elle dessine donc de longs lacets, taillés dans la roche.
+La Montée des Pèlerins (LACETS) se trace autrement : 2 000 studs de dénivelé sur 2 700 de distance. relief.py y
+taille un versant régulier, que la route gravit en longs lacets à pente constante.
 
 Usage : python tools/carte/tracer_routes.py           (tout retracer : le Val d'Aube, déjà sculpté, bougerait)
         python tools/carte/tracer_routes.py --suite   (garde les routes existantes, remet leur altitude sur le relief
@@ -48,8 +48,9 @@ ROUTES = {
 BRETELLES = {"porte_sud": ("principale", 18.0, "route_de_la_farine", (-2030.0, 2350.0), [(-1500.0, 2330.0), (-700.0, 2200.0)])}
 
 
-# route : (type, largeur, pente maximale, écart permis au tracé, maille, coût d'un demi-tour en studs)
-LACETS = {"montee_des_pelerins": ("sentier", 9.0, 0.25, 520.0, 20.0, 420.0)}
+# route : (type, largeur, pente des lacets, points du tracé officiel au pied et au sommet du versant)
+LACETS = {"montee_des_pelerins": ("sentier", 9.0, 0.24, 4, 6)}
+MARGE_PENTE = 1.3  # le profil fini peut dépasser d'autant la pente visée : il colle alors au terrain
 VAL = (-4900.0, 1748.0, 1652.0, 9152.0)  # déjà sculpté dans la place : aucune route n'y bouge
 
 
@@ -140,44 +141,32 @@ def chercher(a, b, officiel):
     return np.array([(x0 + j * PAS, z0 + i * PAS) for i, j in chemin[::-1]])
 
 
-def lacets(officiel, pente, couloir, pas, virage):
-    """Chemin en lacets : état = (case, cap). Une pente au-delà de la limite se paie en remblai ou en tranchée."""
-    marge = couloir + 60
-    x0, z0 = officiel.min(axis=0) - marge
-    x1, z1 = officiel.max(axis=0) + marge
-    X, Z = np.meshgrid(np.arange(x0, x1, pas), np.arange(z0, z1, pas))
-    ecart = distance_ligne(X, Z, officiel)
-    h = hauteur(X, Z)
-    dep, arr = [(int(round((p[1] - z0) / pas)), int(round((p[0] - x0) / pas))) for p in (officiel[0], officiel[-1])]
-    caps = [math.atan2(a, b) for a, b in VOISINS]
-    longs = [pas * math.hypot(a, b) for a, b in VOISINS]
-    tour = [[virage * (abs(math.remainder(a - b, 2 * math.pi)) / math.pi) ** 1.5 for b in caps] for a in caps]
-    cout, venu, tas = {(dep, 0): 0.0}, {}, [(0.0, dep, 0)]
-    fin = None
-    while tas:
-        c, n, k = heapq.heappop(tas)
-        if n == arr:
-            fin = (n, k)
-            break
-        if c > cout[(n, k)]:
-            continue
-        for q, (di, dj) in enumerate(VOISINS):
-            m = (n[0] + di, n[1] + dj)
-            if not (0 <= m[0] < X.shape[0] and 0 <= m[1] < X.shape[1]) or ecart[m] > couloir:
-                continue
-            raide = abs(h[m] - h[n]) / longs[q] / pente
-            c2 = c + longs[q] * (1 + 0.6 * raide ** 2 + 14 * max(0.0, raide - 0.95)) + (tour[k][q] if n != dep else 0)
-            if c2 < cout.get((m, q), 1e18):
-                cout[(m, q)], venu[(m, q)] = c2, (n, k)
-                heapq.heappush(tas, (c2, m, q))
-    chemin = [fin]
-    while chemin[-1] in venu:
-        chemin.append(venu[chemin[-1]])
-    p = np.array([(x0 + j * pas, z0 + i * pas) for (i, j), _ in chemin[::-1]])
-    p[0], p[-1] = officiel[0], officiel[-1]
-    q = egaliser(p, 8.0)
-    q = np.column_stack([ndi.gaussian_filter1d(q[:, k], 3.0, mode="nearest") for k in (0, 1)])
-    return egaliser(q, 14.0)
+def lacets(officiel, pente, pied, sommet):
+    """Approche ordinaire jusqu'au pied, puis zigzag à pente constante sur le versant taillé par relief.py."""
+    v = json.load(open(os.path.join(RACINE, "docs", "carte", "versant_pelerins.json"), encoding="utf-8"))
+    bas, haut, demi = np.array(v["bas"]), np.array(v["haut"]), v["demi"]
+    axe = haut[:2] - bas[:2]
+    longue = np.hypot(*axe)
+    axe /= longue
+    cote = np.array([-axe[1], axe[0]])
+    denivele = haut[2] - bas[2]
+    # Un bras traverse 2 x demi ; le nombre de bras se déduit de la pente voulue.
+    bras = int(round(math.sqrt((denivele / pente) ** 2 - longue ** 2) / (2 * demi)))
+    bords = [bas[:2]]
+    for k in range(bras):
+        # Premier et dernier demi-bras : du centre au bord, du bord au centre.
+        t = (k + 0.5) / bras
+        bords.append(bas[:2] + axe * longue * t + cote * demi * (1 if k % 2 == 0 else -1))
+    bords.append(haut[:2])
+    p = egaliser(np.array(bords), 8.0)
+    s = np.arange(len(p)) * 8.0
+    p = p + np.outer(7 * np.sin(s / 83.0) + 4 * np.sin(s / 41.0), axe)  # aucun bras n'est tiré à la règle
+    p = np.column_stack([ndi.gaussian_filter1d(p[:, k], 3.5, mode="nearest") for k in (0, 1)])
+    def relier(points):
+        return adoucir(np.vstack([chercher(a, b, np.array([a, b])) for a, b in zip(points[:-1], points[1:])]), 7)
+    debut = relier(np.vstack([officiel[:pied + 1], bas[:2]]) if np.hypot(*(officiel[pied] - bas[:2])) > 30 else officiel[:pied + 1])
+    fin = relier(np.vstack([haut[:2], officiel[sommet:]]))
+    return egaliser(np.vstack([debut[:-1], p, fin[1:]]), 14.0)
 
 
 def egaliser(p, pas):
@@ -243,10 +232,10 @@ def suite():
         y = p[:, 2] + (neuf - p[:, 2]) * t * t * (3 - 2 * t)
         print(f"{nom:20} altitude reprise sur {int((np.abs(y - p[:, 2]) > 0.3).sum())} points sur {len(p)}, écart max {np.abs(y - p[:, 2]).max():.1f}")
         r["points"] = [[a, b, c if w == 0 else round(float(v), 2)] for (a, b, c), v, w in zip(r["points"], y, t)]
-    for nom, (genre, large, pente, couloir, pas, virage) in LACETS.items():
+    for nom, (genre, large, pente, pied, sommet) in LACETS.items():
         officiel = np.array(next(r for r in OFFICIEL["routes"] if r["id"] == nom)["points"], float)
-        p = lacets(officiel, pente, couloir, pas, virage)
-        y, s, _ = profil(p, [], pente)
+        p = lacets(officiel, pente, pied, sommet)
+        y, s, _ = profil(p, [], pente * MARGE_PENTE)
         base = hauteur(p[:, 0], p[:, 1])
         q = np.abs(np.diff(y)) / np.diff(s)
         print(f"{nom:20} {s[-1]:.0f} studs (officiel {np.hypot(*np.diff(officiel, axis=0).T).sum():.0f}), pente max {q.max():.2f}, tranchée {np.max(base - y):.0f}, remblai {np.max(y - base):.0f}")

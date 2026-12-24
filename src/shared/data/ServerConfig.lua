@@ -4,11 +4,24 @@
 
 export type Category = { id: string, minIndex: number }
 
+-- Profil de démarrage : ce que les deux init lancent. Les noms sont ceux des modules, sans leur dossier.
+export type Profile = {
+	features: { string }, -- drapeaux allumés ; tous les autres sont éteints
+	services: { string }, -- services sans drapeau à démarrer (server/init.server.lua)
+	controllers: { string }, -- modules client sans drapeau à démarrer (client/init.client.lua)
+	menu: boolean, -- menu d'arrivée avant d'entrer dans le monde
+	slimeIntro: boolean, -- ancienne scène d'accueil du slime
+	oldWorld: boolean, -- charge l'ancien monde de 3 072 studs (server/AncienMonde.lua, hors de la place)
+	storeName: string?, -- sauvegarde à part ; nil = celle du jeu
+}
+
 export type ServerConfig = {
 	storeName: string,
 	sessionKeyPrefix: string,
 	useLiveStoreInStudio: boolean,
 	bootstrapWorld: boolean,
+	profile: string,
+	profiles: { [string]: Profile },
 	features: { [string]: boolean },
 	kickMessages: { [string]: string },
 	remotes: {
@@ -40,12 +53,15 @@ local ServerConfig: ServerConfig = {
 	useLiveStoreInStudio = false,
 	-- Lieu sans Workspace.World : générer le continent depuis le code (voir BootstrapService).
 	bootstrapWorld = true,
-	-- Fonctions récentes, jamais validées en Studio : chacune se coupe ici sans toucher au code.
+	-- Profil lu par défaut. L'attribut `Profil` posé sur ReplicatedStorage.Shared (tools/studio/envoyer_code) gagne.
+	profile = "balade",
+	profiles = {}, -- remplis plus bas
+	-- Tous les drapeaux, éteints : c'est le profil de démarrage qui allume (voir `profiles` plus bas).
 	features = {
-		cliffWalls = true, -- parois de roche du plateau
-		caveAmbience = true, -- ambiance des grottes
-		music = true, -- musique par région (silencieuse tant qu'aucun asset n'est renseigné)
-		dayNightWeather = true, -- cycle jour/nuit, météo et lumières du soir : images contrôlées aux six heures clés
+		cliffWalls = false, -- parois de roche du plateau
+		caveAmbience = false, -- ambiance des grottes
+		music = false, -- musique par région (silencieuse tant qu'aucun asset n'est renseigné)
+		dayNightWeather = false, -- cycle jour/nuit, météo et lumières du soir : images contrôlées aux six heures clés
 		audioMix = false, -- groupes de volumes ; SfxController gère déjà les volumes
 		bossTelegraph = false, -- annonces de phase et télégraphes des boss : à valider en Studio
 		settingsScreen = false, -- panneau de réglages (à ouvrir via SettingsScreen.toggle)
@@ -73,7 +89,7 @@ local ServerConfig: ServerConfig = {
 		training = false, -- mannequin d'entraînement + mode spectateur
 		dialogue = false, -- arbres de dialogue serveur : à valider en Studio
 		monetisation = false, -- achats : seulement après renseignement des productId (MonetisationData)
-		quests = true, -- tutoriel, quête principale et quêtes secondaires : déroulés de bout en bout par les tests
+		quests = false, -- tutoriel, quête principale et quêtes secondaires : déroulés de bout en bout par les tests
 		rewards = false, -- récompense quotidienne, succès, réputation : à valider en Studio
 		cinematics = false, -- cinématiques (caméra scriptée) : à valider en Studio
 		social = false, -- groupe + chat filtré (TextService) : à valider en Studio avant activation
@@ -84,12 +100,14 @@ local ServerConfig: ServerConfig = {
 		-- Évènements en direct : notes de patch et retours joueurs (filtrage TextService à valider en Studio).
 		liveOps = false,
 		-- Bandeau d'indice du tutoriel : dépend de `quests`, ne jamais l'activer seul.
-		tutorialHints = true,
+		tutorialHints = false,
 		-- Évènements mondiaux (boss mondial à horaire fixe, saisons) : annonce et bandeau, à valider en Studio.
 		worldEvents = false,
 		-- Guidage vers l'objectif de la quête principale (flèche à l'écran, passage gratuit par le passeur,
 		-- désactivable). Dépend de `quests` : ne jamais l'activer seul. À valider en Studio.
-		guide = true,
+		guide = false,
+		lightShafts = false, -- rayons entre les arbres et lueurs de forêt la nuit
+		water = false, -- nappes d'eau : courant, écume, éclats (EauController)
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",
@@ -121,5 +139,154 @@ local ServerConfig: ServerConfig = {
 	},
 	audit = { bufferSize = 500 },
 }
+
+-- Socle d'un jeu avec sauvegarde : progression, sac, classes et pages. Aucun ne pose d'objet dans le monde.
+local PLAYER_SERVICES = {
+	"ServerCategoryService",
+	"ProgressionService",
+	"ClassService",
+	"ForgeService",
+	"CraftingService",
+	"DestinyService",
+	"LoadoutService",
+	"ArmorModelService",
+	"CombatActionService",
+	"SkillService",
+	"FinisherService",
+	"NpcService",
+	"ShopService",
+}
+
+local PLAYER_CONTROLLERS = {
+	"State",
+	"Hud",
+	"LootToast",
+	"StatusBar",
+	"ZoneTitle",
+	"BossBar",
+	"Minimap",
+	"DialoguePanel",
+	"CombatController",
+	"CombatHud",
+	"VfxController",
+	"MonsterVisuals",
+	"SkillBar",
+	"ArmorSkillBar",
+	"NpcMarcheController",
+	"NpcDetailController",
+	"NpcVoiceController",
+	"SfxController",
+	"MapAnimController",
+	"AmbientParticlesController",
+	"PlayerMomentsController",
+	"FinisherPlayer",
+	"LightQualityController",
+	"MouseLockController",
+	"MovementController",
+}
+
+local function with(list: { string }, more: { string }): { string }
+	local all = table.clone(list)
+	for _, name in more do
+		table.insert(all, name)
+	end
+	return all
+end
+
+ServerConfig.profiles = {
+	-- Se promener dans le Val d'Aube : lumière, eau, végétation et réglages. Aucune sauvegarde n'est lue ni écrite.
+	balade = {
+		features = { "dayNightWeather", "lightShafts", "water", "settingsScreen" },
+		services = { "AntiCheatService", "ErrorTelemetryService" },
+		controllers = {
+			"ExplorationController",
+			"MapAnimController",
+			"LightQualityController",
+			"MovementController",
+			"MouseLockController",
+		},
+		menu = false,
+		slimeIntro = false,
+		oldWorld = false,
+	},
+	-- Jalon 2 : les deux premières heures, au Val d'Aube.
+	val_daube = {
+		features = {
+			"dayNightWeather",
+			"lightShafts",
+			"water",
+			"settingsScreen",
+			"music",
+			"quests",
+			"dialogue",
+			"story",
+			"guide",
+			"death",
+			"monsterModels",
+			"interfaceGestures",
+			"emotes",
+		},
+		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
+		controllers = PLAYER_CONTROLLERS,
+		menu = true,
+		slimeIntro = false,
+		oldWorld = false,
+	},
+	-- L'ancien jeu (version 251 de la place), tel qu'il démarrait avant la refonte. Refusé dans la place Orrevane.
+	ancien = {
+		features = {
+			"cliffWalls",
+			"caveAmbience",
+			"music",
+			"dayNightWeather",
+			"quests",
+			"tutorialHints",
+			"guide",
+		},
+		services = with({
+			"AntiCheatService",
+			"ErrorTelemetryService",
+			"ChestService",
+			"GatherService",
+			"PoiService",
+			"MarketService",
+			"MapTeleportService",
+			"RespawnService",
+		}, PLAYER_SERVICES),
+		controllers = with(PLAYER_CONTROLLERS, { "ChestController" }),
+		menu = true,
+		slimeIntro = true,
+		oldWorld = true,
+	},
+}
+
+-- Applique un profil : lui seul décide des drapeaux. Un nom inconnu garde le profil courant.
+local function apply(name: string)
+	local profile = ServerConfig.profiles[name]
+	if profile == nil then
+		warn("[RobloxForge] profil de démarrage inconnu : " .. name)
+		return
+	end
+	ServerConfig.profile = name
+	for flag in ServerConfig.features do
+		ServerConfig.features[flag] = false
+	end
+	for _, flag in profile.features do
+		assert(ServerConfig.features[flag] ~= nil, "drapeau inconnu dans un profil : " .. flag)
+		ServerConfig.features[flag] = true
+	end
+	if profile.storeName ~= nil then
+		ServerConfig.storeName = profile.storeName
+	end
+end
+
+apply(ServerConfig.profile)
+-- Hors de Roblox (tests Lune), `game` n'existe pas : le profil par défaut reste en place.
+if game ~= nil then
+	local chosen = ((script :: any).Parent.Parent :: Instance):GetAttribute("Profil")
+	if type(chosen) == "string" and chosen ~= ServerConfig.profile then
+		apply(chosen)
+	end
+end
 
 return ServerConfig

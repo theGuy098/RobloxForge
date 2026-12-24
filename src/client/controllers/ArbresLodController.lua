@@ -13,6 +13,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArbresLod = require(Shared.logic.ArbresLod)
 local ColorationArbres = require(Shared.logic.ColorationArbres)
 local QualityController = require(script.Parent.QualitySafe)
+local VentController = require(script.Parent.VentController)
 
 local TAG = "ArbrePremium"
 local BIBLIOTHEQUE = "ModelesArbres" -- ReplicatedStorage : dossiers proche et moyen, un Model par arbre
@@ -38,6 +39,7 @@ local function cacher(base: Model, cache: boolean)
 end
 
 local function rendre(copie: Model)
+	VentController.retirer(copie)
 	copie.Parent = nil
 	if #reserve < RESERVE then
 		table.insert(reserve, copie)
@@ -86,6 +88,7 @@ local function montrer(fiche: Fiche, niveau: ArbresLod.Niveau): boolean
 			ColorationArbres.appliquer(neuve, palette)
 		end
 		neuve.Parent = dossier
+		VentController.inscrire(neuve, tostring(base:GetAttribute("Modele")))
 	end
 	cacher(base, neuve ~= nil)
 	if fiche.copie ~= nil then
@@ -170,6 +173,7 @@ function ArbresLodController.stop()
 	table.clear(connections)
 	for _, fiche in fiches do
 		if fiche.copie ~= nil then
+			VentController.retirer(fiche.copie)
 			fiche.copie:Destroy()
 			cacher(fiche.base, false)
 		end

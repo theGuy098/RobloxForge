@@ -298,7 +298,8 @@ local function stepper(
 	end
 	local function step(order: number, delta: number)
 		local caption = if delta > 0 then "+" .. delta else tostring(delta)
-		local button = Theme.button(line, caption, Theme.colors.accent, UDim2.new(0.18, -Theme.gap, 1, 0))
+		local button =
+			Theme.button(line, caption, Theme.colors.accent, UDim2.new(0.18, -Theme.gap, 1, 0))
 		button.LayoutOrder = order
 		button.Activated:Connect(function()
 			set(clamp(value + delta))

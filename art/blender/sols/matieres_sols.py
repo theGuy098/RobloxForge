@@ -114,27 +114,27 @@ def relief_falaise(rng, S):
     ondule = 0.018 * bruit(rng, G, 2, 2)
     h = 0.45 * bruit(rng, G, 2, 1)
     # Grands blocs couchés, facettes inclinées, puis éclats : aucune arête de maçonnerie grâce à la déformation.
-    for nombre, amp, incl, arete, etire in ((38, 0.62, 2.6, 0.16, 2.3), (170, 0.22, 2.4, 0.07, 2.0), (620, 0.07, 1.6, 0.03, 1.6)):
-        d, num, v = cellules(rng, G, nombre, 0.02 if nombre < 100 else 0.012, etire)
+    for nombre, amp, incl, arete, etire in ((34, 0.66, 3.4, 0.13, 2.0), (120, 0.24, 3.6, 0.045, 1.8), (420, 0.05, 2.4, 0.02, 1.5)):
+        d, num, v = cellules(rng, G, nombre, 0.009 if nombre < 100 else 0.005, etire)
         k = rng.standard_normal((nombre, 3))
         plan = amp * 0.75 * k[num, 0] + incl * amp * (k[num, 1] * v[..., 0] * 1.2 + (0.8 + k[num, 2]) * -v[..., 1] * 2.6)
         h = h + plan - amp * 0.8 * np.exp(-d * S / arete)
-        if nombre == 38:
+        if nombre == 34:
             grand, bloc = d, rng.random(nombre)[num]
-        if nombre == 170:
+        if nombre == 120:
             moyen = d
     # Strates : bancs d'épaisseurs inégales, le haut de chaque banc fait une petite corniche.
-    limites = np.sort(rng.random(13))
+    limites = np.sort(rng.random(9))
     yy = (y + ondule) % 1
-    rang = np.searchsorted(limites, yy) % 13
+    rang = np.searchsorted(limites, yy) % 9
     bas = limites[rang - 1]
     ep = (limites[rang] - bas) % 1
     t = ((yy - bas) % 1) / np.maximum(ep, 1e-3)
-    h = h + 0.30 * rng.standard_normal(13)[rang] + 0.20 * lisse(0, 0.8, t) - 0.34 * np.exp(-((np.minimum(t, 1 - t) * ep * S / 0.10) ** 2))
+    h = h + 0.30 * rng.standard_normal(9)[rang] + 0.20 * lisse(0, 0.8, t) - 0.34 * np.exp(-((np.minimum(t, 1 - t) * ep * S / 0.10) ** 2))
     h = h + 0.03 * bruit(rng, G, 40, 2, (0.6, 1.3))
     h = gaussian_filter(h, 0.9, mode="wrap")
-    fente = np.maximum(np.exp(-grand * S / 0.10), 0.6 * np.exp(-moyen * S / 0.06))
-    return h, [], {"bloc": bloc, "strate": rng.random(13)[rang], "fente": fente}
+    fente = np.maximum(np.exp(-grand * S / 0.10), 0.35 * np.exp(-moyen * S / 0.05))
+    return h, [], {"bloc": bloc, "strate": rng.random(9)[rang], "fente": fente}
 
 
 def relief_rive(rng, S):
@@ -234,14 +234,14 @@ def peindre(nom):
     moyen = haut - gaussian_filter(haut, 0.45 * px, mode="wrap")
     large = haut - gaussian_filter(haut, 2.0 * px, mode="wrap")
     arete, creux = np.clip(fin / (2.2 * fin.std()), 0, 1), np.clip(-fin / (2.2 * fin.std()), 0, 1)
-    t = np.clip(0.5 + 0.17 * moyen / moyen.std() + 0.10 * large / large.std(), 0, 1)
+    t = np.clip(0.5 + 0.17 * moyen / moyen.std() + {"falaise": 0.10}.get(nom, 0.04) * large / large.std(), 0, 1)
     p1, p2 = touches(rng, 7), touches(rng, 18)
     ton = 0.55 * t + 0.27 * p1 + 0.18 * p2
     rug = np.full((N, N), 0.93)
     if nom == "chemin":
-        img = degrade(ton * 1.25 - 0.12, rvb(98, 74, 54), rvb(128, 99, 70), rvb(152, 121, 86), rvb(180, 149, 108))
+        img = degrade(ton * 1.25 - 0.12, rvb(108, 83, 60), rvb(132, 103, 74), rvb(152, 121, 87), rvb(174, 143, 104))
         img = melange(img, img * rvb(268, 252, 228), m["seche"] * (0.35 + 0.5 * m["cel"]))
-        img = melange(img, rvb(70, 51, 42), 0.5 * m["fente"] * (1 - pierre))
+        img = melange(img, rvb(70, 51, 42), 0.38 * m["fente"] * (1 - pierre))
         caillou = degrade(0.25 + 0.5 * h1 + 0.35 * (t - 0.5) + 0.15 * (p2 - 0.4), rvb(104, 99, 96), rvb(136, 128, 117), rvb(166, 154, 134), rvb(188, 172, 146))
         caillou = melange(caillou, rvb(150, 118, 94), 0.45 * lisse(0.7, 0.8, h2))
         img = melange(img, caillou, pierre)
@@ -280,10 +280,15 @@ def peindre(nom):
         rug = rug - 0.05 * feuille - 0.05 * pierre
         ombre, clair, fa, fc = rvb(138, 108, 116), rvb(206, 178, 138), 0.38, 0.45
     # Occlusion fondue : l'ombre tourne au violet froid, jamais au gris ; les arêtes prennent la lumière.
-    img = img * melange(ombre[None, None] * 0.55, np.ones(3)[None, None], np.clip(ao, 0, 1) ** 0.9)
+    fond = {"falaise": 0.60}.get(nom, 0.80)  # sol plat : ombre légère, sinon des taches noires se répètent
+    ao = lisse(0.0, {"falaise": 1.0}.get(nom, 0.85), ao)
+    img = img * melange(ombre[None, None] * fond, np.ones(3)[None, None], ao)
     img = melange(img, img * ombre, 0.8 * creux)
     img = melange(img, clair[None, None] * np.ones_like(img), fa * arete * fc / 0.45)
     srgb = np.clip(img, 0, 1) ** (1 / 2.2)
+    if nom != "falaise":  # les grandes ondulations viennent des voxels ; dans l'image, elles feraient des taches
+        for k in (0, 1):
+            n[..., k] -= 0.85 * gaussian_filter(n[..., k], 0.55 * px, mode="wrap")
     n[..., :2] *= {"falaise": 0.9}.get(nom, 1.15)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
     SORTIE.mkdir(parents=True, exist_ok=True)

@@ -62,8 +62,6 @@ local FERTILE = { Grass = true, LeafyGrass = true, Ground = true, Mud = true }
 local DEMI_ROUTE = 7.5 -- studs : moitié de la chaussée et de son bord usé
 local PENTE_MAX = 0.80 -- composante verticale minimale de la normale
 local ENFOUI = 0.35 -- studs : aucune racine ne flotte sur une pente
-local HAUTEUR_TRONC = 9 -- studs de collision : un joueur ne grimpe pas dans le feuillage
-local RAYON_TRONC = { ["01"] = 0.45, ["02"] = 0.8, ["03"] = 0.95, ["04"] = 1.4 }
 local TRIS = { proche = 3658, moyen = 977, loin = 317 } -- moyennes de la série
 local SECONDES, PAR_PAUSE = 60, 40
 
@@ -105,6 +103,17 @@ local function sorteDe(r)
 		return "route"
 	end
 	return if FERTILE[nom] and r.Normal.Y > PENTE_MAX then "pre" else "roche"
+end
+
+local POUSSE = 4 -- studs : une pousse plus basse se traverse
+-- Un tronc arrête le joueur suivant sa vraie forme, fourche et racines comprises ; aucun bloc invisible autour.
+local function rendreSolide(p)
+	local forme = game:GetService("AssetService"):CreateMeshPartAsync(
+		p.MeshContent,
+		{ CollisionFidelity = Enum.CollisionFidelity.PreciseConvexDecomposition }
+	)
+	p:ApplyMesh(forme)
+	p.CanCollide, p.CanQuery = true, true
 end
 
 if ACTION == "bibliotheque" then
@@ -154,6 +163,10 @@ if ACTION == "bibliotheque" then
 				p.Name, p.Material = role, Enum.Material.SmoothPlastic
 				p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery = true, false, false, false
 				p.CastShadow = PORTE_OMBRE[role] == true
+				-- La version loin est celle du serveur : c'est elle qui arrête, même cachée par une version proche.
+				if lot[1] == "loin" and string.sub(role, 1, 5) == "Tronc" then
+					rendreSolide(p)
+				end
 				if string.sub(role, 1, 5) == "Feuil" or role == "Fleurs" then
 					local sa = Instance.new("SurfaceAppearance")
 					sa.ColorMap, sa.RoughnessMap = PLANCHE, PLANCHE
@@ -284,14 +297,13 @@ for _, p in plants do
 	m:SetAttribute("Biome", BIOME)
 	m:SetAttribute("Graine", g)
 	Coloration.appliquer(m, Coloration.pour(BIOME, g))
-	local r = RAYON_TRONC[string.sub(p.modele, -2)]
-	local tronc = Instance.new("Part")
-	tronc.Name, tronc.Size = "Collision", Vector3.new(r * 2, HAUTEUR_TRONC, r * 2)
-	tronc.CFrame = CFrame.new(0, HAUTEUR_TRONC / 2, 0)
-	tronc.Transparency, tronc.Anchored, tronc.CastShadow, tronc.CanTouch = 1, true, false, false
-	tronc.Parent = m
 	m.WorldPivot = CFrame.identity
 	m:ScaleTo(p.echelle)
+	for _, q in m:GetChildren() do
+		if q:IsA("BasePart") and q.CanCollide and q.Size.Y < POUSSE then
+			q.CanCollide, q.CanQuery = false, false
+		end
+	end
 	m:PivotTo(CFrame.new(p.x, p.y - ENFOUI, p.z) * CFrame.Angles(0, (g % 628) / 100, 0))
 	CollectionService:AddTag(m, "ArbrePremium")
 	m.Parent = arbres

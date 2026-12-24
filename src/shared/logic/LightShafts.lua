@@ -107,6 +107,99 @@ function LightShafts.inCity(places: { Place }, x: number, z: number): boolean
 	return false
 end
 
+-- Ouverture : centre, direction vers l'intérieur (horizontale ou non), taille du passage et longueur du rayon.
+export type Opening = {
+	id: string,
+	x: number,
+	y: number,
+	z: number,
+	inward: Vec,
+	width: number,
+	height: number,
+	length: number,
+	force: number,
+}
+export type OpeningRay = {
+	base: Vec,
+	top: Vec,
+	alpha: number, -- opacité avant respiration et fondus, 0 à 1
+	color: { number },
+}
+
+-- Rayon d'une ouverture à l'heure du soleil donné : plein soleil s'il lui fait face, clarté du ciel sinon, lune la nuit.
+function LightShafts.openingRay(opening: Opening, sun: Vec, morning: boolean): OpeningRay
+	local elevation = LightShafts.elevation(sun)
+	local length = math.max(1e-6, math.sqrt(sun.x * sun.x + sun.y * sun.y + sun.z * sun.z))
+	local sx, sy, sz = sun.x / length, sun.y / length, sun.z / length
+	local into = opening.inward
+	-- La lumière voyage à l'opposé du soleil : elle entre si ce trajet va vers l'intérieur.
+	local facing = -(sx * into.x + sy * into.y + sz * into.z)
+	local dx, dy, dz: number
+	local alpha, color
+	if elevation > 0 and facing > Data.OPENING_SUN_FACING then
+		dx, dy, dz = -sx, -sy, -sz
+		local entered =
+			smooth((facing - Data.OPENING_SUN_FACING) / (1 - Data.OPENING_SUN_FACING) * 2)
+		alpha = math.max(Data.OPENING_SUN_MIN, LightShafts.sunStrength(elevation))
+			* math.max(entered, Data.OPENING_SKY_FORCE)
+		color = LightShafts.sunColor(elevation, morning)
+	else
+		local slope = math.rad(Data.OPENING_SKY_SLOPE)
+		local flat = math.max(1e-6, math.sqrt(into.x * into.x + into.z * into.z))
+		dx = into.x / flat * math.cos(slope)
+		dy = -math.sin(slope)
+		dz = into.z / flat * math.cos(slope)
+		local dawn = Data.OPENING_DAWN
+		local day = smooth((elevation - dawn[1]) / (dawn[2] - dawn[1]))
+		local moon, sky = Data.OPENING_MOON_COLOR, Data.OPENING_SKY_COLOR
+		alpha = Data.OPENING_MOON_FORCE + (Data.OPENING_SKY_FORCE - Data.OPENING_MOON_FORCE) * day
+		color = {
+			moon[1] + (sky[1] - moon[1]) * day,
+			moon[2] + (sky[2] - moon[2]) * day,
+			moon[3] + (sky[3] - moon[3]) * day,
+		}
+	end
+	return {
+		top = { x = opening.x, y = opening.y, z = opening.z },
+		base = {
+			x = opening.x + dx * opening.length,
+			y = opening.y + dy * opening.length,
+			z = opening.z + dz * opening.length,
+		},
+		alpha = clamp01(alpha * opening.force) * Data.OPENING_ALPHA,
+		color = color,
+	}
+end
+
+-- Les `limit` ouvertures les plus proches de (px, py, pz), à moins de OPENING_RADIUS ; ordre stable.
+function LightShafts.nearestOpenings(
+	openings: { Opening },
+	px: number,
+	py: number,
+	pz: number,
+	limit: number
+): { Opening }
+	local near: { { opening: Opening, distance: number } } = {}
+	for _, opening in openings do
+		local dx, dy, dz = opening.x - px, opening.y - py, opening.z - pz
+		local distance = math.sqrt(dx * dx + dy * dy + dz * dz)
+		if distance <= Data.OPENING_RADIUS then
+			table.insert(near, { opening = opening, distance = distance })
+		end
+	end
+	table.sort(near, function(a, b)
+		if a.distance ~= b.distance then
+			return a.distance < b.distance
+		end
+		return a.opening.id < b.opening.id
+	end)
+	local out: { Opening } = {}
+	for index = 1, math.min(limit, #near) do
+		table.insert(out, near[index].opening)
+	end
+	return out
+end
+
 function LightShafts.tier(presetId: string?): Data.Tier
 	return Data.tiers[presetId or Data.DEFAULT_TIER] or Data.tiers[Data.DEFAULT_TIER]
 end
@@ -118,7 +211,7 @@ end
 
 -- Nombre de Beam posés pour ce palier (pour le budget).
 function LightShafts.beamCount(tier: Data.Tier, textured: boolean?): number
-	return tier.shafts * #LightShafts.layers(textured == true)
+	return (tier.shafts + tier.openings) * #LightShafts.layers(textured == true)
 end
 
 local function seedOf(id: string): number

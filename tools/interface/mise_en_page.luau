@@ -106,7 +106,8 @@ function Layout.measureText(node, info, width, height)
 		return w, lines * corps * lineHeight, broken
 	end
 	if node.TextScaled then
-		local top = math.floor(math.min(if limit then limit.MaxTextSize else 100, math.max(height, 1)))
+		local top =
+			math.floor(math.min(if limit then limit.MaxTextSize else 100, math.max(height, 1)))
 		local bottom = if limit then limit.MinTextSize else 1
 		for corps = math.max(top, bottom), bottom, -1 do
 			local w, h, broken = at(corps)
@@ -123,8 +124,16 @@ function Layout.measureText(node, info, width, height)
 end
 
 local GUI = {
-	Frame = true, TextLabel = true, TextButton = true, TextBox = true, ImageLabel = true, ImageButton = true,
-	ScrollingFrame = true, CanvasGroup = true, ViewportFrame = true, VideoFrame = true,
+	Frame = true,
+	TextLabel = true,
+	TextButton = true,
+	TextBox = true,
+	ImageLabel = true,
+	ImageButton = true,
+	ScrollingFrame = true,
+	CanvasGroup = true,
+	ViewportFrame = true,
+	VideoFrame = true,
 }
 Layout.GUI = GUI
 
@@ -188,7 +197,10 @@ local function pads(info, w, h)
 	if p == nil then
 		return 0, 0, 0, 0
 	end
-	return ref(p.PaddingLeft, w), ref(p.PaddingRight, w), ref(p.PaddingTop, h), ref(p.PaddingBottom, h)
+	return ref(p.PaddingLeft, w),
+		ref(p.PaddingRight, w),
+		ref(p.PaddingTop, h),
+		ref(p.PaddingBottom, h)
 end
 
 local arrange
@@ -294,7 +306,10 @@ arrange = function(node, info, iw, ih)
 			end
 			line.size += along + (if #line.items > 0 then gap else 0)
 			line.thick = math.max(line.thick, across)
-			table.insert(line.items, { node = child, w = w, h = h, s = s, along = along, across = across })
+			table.insert(
+				line.items,
+				{ node = child, w = w, h = h, s = s, along = along, across = across }
+			)
 		end
 		local ax, ay = ALIGN[layout.HorizontalAlignment.Name], ALIGN[layout.VerticalAlignment.Name]
 		local total = 0
@@ -315,11 +330,15 @@ arrange = function(node, info, iw, ih)
 		for _, line in lines do
 			local at = if horizontal then ax * (iw - line.size) else ay * (ih - line.size)
 			for _, item in line.items do
-				local free = (if #lines == 1 then (if horizontal then ih else iw) else line.thick) - item.across
+				local free = (if #lines == 1 then (if horizontal then ih else iw) else line.thick)
+					- item.across
 				local base = if #lines == 1 then 0 else cross
 				local off = base + (if horizontal then ay else ax) * free
 				table.insert(places, {
-					node = item.node, w = item.w, h = item.h, s = item.s,
+					node = item.node,
+					w = item.w,
+					h = item.h,
+					s = item.s,
 					x = if horizontal then at else off,
 					y = if horizontal then off else at,
 				})
@@ -344,7 +363,10 @@ arrange = function(node, info, iw, ih)
 			local column, row = (index - 1) % per, (index - 1) // per
 			local w, h = clampSize(infoOf(child), cw, ch)
 			table.insert(places, {
-				node = child, w = w, h = h, s = infoOf(child).scale,
+				node = child,
+				w = w,
+				h = h,
+				s = infoOf(child).scale,
 				x = ox + column * (cw + gx) + (cw - w) / 2,
 				y = oy + row * (ch + gy) + (ch - h) / 2,
 			})
@@ -364,7 +386,12 @@ arrange = function(node, info, iw, ih)
 end
 
 local function intersect(a, b)
-	return { x0 = math.max(a.x0, b.x0), y0 = math.max(a.y0, b.y0), x1 = math.min(a.x1, b.x1), y1 = math.min(a.y1, b.y1) }
+	return {
+		x0 = math.max(a.x0, b.x0),
+		y0 = math.max(a.y0, b.y0),
+		x1 = math.min(a.x1, b.x1),
+		y1 = math.min(a.y1, b.y1),
+	}
 end
 Layout.intersect = intersect
 
@@ -379,7 +406,8 @@ function Layout.compute(gui, area)
 		local inner = scale * place.s
 		local rect = { x0 = ox + place.x * scale, y0 = oy + place.y * scale }
 		rect.x1, rect.y1 = rect.x0 + place.w * inner, rect.y0 + place.h * inner
-		local item = { node = node, rect = rect, clip = clip, scale = inner, alpha = alpha, depth = depth }
+		local item =
+			{ node = node, rect = rect, clip = clip, scale = inner, alpha = alpha, depth = depth }
 		out[node] = item
 		local l, r, t, b = pads(info, place.w, place.h)
 		local iw, ih = place.w - l - r, place.h - t - b
@@ -390,20 +418,31 @@ function Layout.compute(gui, area)
 			local x0 = rect.x0 + (l + fx * (iw - tw)) * inner
 			local y0 = rect.y0 + (t + fy * (ih - th)) * inner
 			item.text = {
-				content = Layout.plain(node), w = tw, h = th, size = corps * inner, broken = broken, iw = iw, ih = ih,
+				content = Layout.plain(node),
+				w = tw,
+				h = th,
+				size = corps * inner,
+				broken = broken,
+				iw = iw,
+				ih = ih,
 				rect = { x0 = x0, y0 = y0, x1 = x0 + tw * inner, y1 = y0 + th * inner },
 			}
 		end
 		table.insert(items, item)
 		local class = node.ClassName
-		local childClip = if node.ClipsDescendants or class == "ScrollingFrame" or class == "CanvasGroup"
+		local childClip = if node.ClipsDescendants
+				or class == "ScrollingFrame"
+				or class == "CanvasGroup"
 			then intersect(clip, rect)
 			else clip
-		local childAlpha = if class == "CanvasGroup" then alpha * (1 - node.GroupTransparency) else alpha
+		local childAlpha = if class == "CanvasGroup"
+			then alpha * (1 - node.GroupTransparency)
+			else alpha
 		local sx, sy = 0, 0
 		if class == "ScrollingFrame" then
 			local canvas = node.CanvasSize
-			local cw, ch = math.max(place.w, ref(canvas.X, place.w)), math.max(place.h, ref(canvas.Y, place.h))
+			local cw, ch =
+				math.max(place.w, ref(canvas.X, place.w)), math.max(place.h, ref(canvas.Y, place.h))
 			local auto = node.AutomaticCanvasSize.Name
 			if auto ~= "None" then
 				local ew, eh = arrange(node, info, iw, ih)
@@ -431,7 +470,15 @@ function Layout.compute(gui, area)
 				return if a ~= c then a < c else p.index < q.index
 			end)
 			for _, child in places do
-				visit(child, rect.x0 + (l - sx) * inner, rect.y0 + (t - sy) * inner, inner, childClip, childAlpha, depth + 1)
+				visit(
+					child,
+					rect.x0 + (l - sx) * inner,
+					rect.y0 + (t - sy) * inner,
+					inner,
+					childClip,
+					childAlpha,
+					depth + 1
+				)
 			end
 		end
 	end

@@ -176,10 +176,11 @@ put(cf & (slope < 0.25) & (nB > -0.3), "champ_bataille_ancien")
 put(cf & (nC > 1.1), "foret_petrifiee")
 
 # --- 3. relief et eau : sommets, glaciers, lacs, rivières, côtes, salines, oasis -------------------------
-put((temp < 0.34) & (h > 1100) & (slope < 0.42), "glacier")
 put(h > 2000, "hauts_pics_enneiges")
+# Les hautes vallées des chaînes froides portent la glace ; les crêtes et les versants raides, la neige.
+put((temp < 0.34) & (h > 1100) & (slope < 0.6) & (tpi < 60) & ~r["terres_de_braise"], "glacier")
 put(np.hypot(X - vx, Z - vz) < 4300, "volcan_actif")
-put((slope > 0.55) & (h > 1300), "hauts_pics_enneiges")
+put((slope > 0.6) & (h > 1300), "hauts_pics_enneiges")
 cote = (dist_coast < 6000) & land
 put(cote & cb & (slope > 0.25), "fjords")
 put((dist_coast < 4200) & (slope > 0.2) & ~cb & ~vd, "cote_rocheuse")

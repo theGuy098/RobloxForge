@@ -266,7 +266,9 @@ function CombatHud.start()
 			attack = Texte.get("interfaces_combat_attaque"),
 			guard = if ranged
 				then Texte.get("interfaces_combat_roulade")
-				elseif data.moveset.family == "staff" then Texte.get("interfaces_combat_barriere")
+				elseif data.moveset.family == "staff" then Texte.get(
+					"interfaces_combat_barriere"
+				)
 				else Texte.get("interfaces_combat_garde"),
 			dodge = Texte.get("interfaces_combat_esquive"),
 			skill1 = data.skills[1] and data.skills[1].name or "",
@@ -329,12 +331,14 @@ function CombatHud.start()
 			local remaining, duration = CombatController.cooldown(action)
 			if remaining > 0 and duration > 0 then
 				slot.wasCooling = true
+				slot.caption.Visible = false
 				slot.shade.Size = UDim2.fromScale(1, remaining / duration)
 				slot.timer.Text = if remaining >= 1
 					then tostring(math.ceil(remaining))
 					else string.format("%.1f", remaining)
 			elseif slot.wasCooling then
 				slot.wasCooling = false
+				slot.caption.Visible = true
 				slot.shade.Size = UDim2.fromScale(1, 0)
 				slot.timer.Text = ""
 				pulse(slot.button, 1.18)

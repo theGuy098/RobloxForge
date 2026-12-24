@@ -8,6 +8,8 @@ local Audit = require("./audit")
 
 local size, language, scene = process.args[1], process.args[2], process.args[3]
 local count = 0
+-- FOUILLE=1 : touche aussi les boutons de chaque page (onglets, fiches), plus long.
+Audit.fouille = process.env.FOUILLE ~= nil
 Audit.chrono = process.env.CHRONO ~= nil
 local function run()
 	for _, row in Audit.lance(size, language, scene) do

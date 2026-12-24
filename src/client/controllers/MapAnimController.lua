@@ -12,6 +12,7 @@ local Workspace = game:GetService("Workspace")
 
 local BridgeAnimator = require(script.Parent.BridgeAnimator)
 local VegetationController = require(script.Parent.VegetationController)
+local VentController = require(script.Parent.VentController)
 local ContinentData = require(ReplicatedStorage:WaitForChild("Shared").data.ContinentData)
 local WorldPlaces = require(ReplicatedStorage:WaitForChild("Shared").logic.WorldPlaces)
 
@@ -357,6 +358,7 @@ function MapAnimController.start()
 		table.clear(movedFrames)
 		stepMap(now)
 		stepCritters(center, now, math.min(delta, 0.1))
+		VentController.step(Workspace:GetServerTimeNow(), camera.CFrame)
 		VegetationController.step(now, movedParts, movedFrames, camera.CFrame.Position)
 		-- Enum.BulkMoveMode n'a pas de valeur « None » (FireAllEvents / FireCFrameChanged
 		-- seulement) : FireCFrameChanged est déjà le mode le plus léger.

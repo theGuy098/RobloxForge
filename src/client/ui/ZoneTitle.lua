@@ -37,7 +37,8 @@ local function placeAt(x: number, z: number): (string, string)
 		for _, city in WorldPlaces.cities(false) do
 			local dx, dz = x - city.x, z - city.z
 			if dx * dx + dz * dz < (city.radius + 40) ^ 2 then
-				return (NpcData.placeNames :: any)[city.id] or prettify(city.id), Texte.get("interfaces_zone_sure")
+				return (NpcData.placeNames :: any)[city.id] or prettify(city.id),
+					Texte.get("interfaces_zone_sure")
 			end
 		end
 		return Strings.get("map_zone_wild"), Strings.get("map_zone_wild_sub")
@@ -52,7 +53,8 @@ local function placeAt(x: number, z: number): (string, string)
 	for _, city in ContinentData.cities do
 		local dx, dz = x - city.x, z - city.z
 		if dx * dx + dz * dz < (city.radius + 40) ^ 2 then
-			return (NpcData.placeNames :: any)[city.id] or prettify(city.id), Texte.get("interfaces_zone_sure")
+			return (NpcData.placeNames :: any)[city.id] or prettify(city.id),
+				Texte.get("interfaces_zone_sure")
 		end
 	end
 	local zone = spawning.zoneAt(x, z)
@@ -68,10 +70,8 @@ function ZoneTitle.start()
 	gui.Name = "ZoneTitle"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 4
-	-- Tactile : même origine que la minimap (sous la barre Roblox, CoreUISafeInsets) pour s'y accrocher.
-	gui.ScreenInsets = if touch
-		then Enum.ScreenInsets.CoreUISafeInsets
-		else Enum.ScreenInsets.DeviceSafeInsets
+	-- Même origine que la minimap (sous la barre Roblox, CoreUISafeInsets) pour s'y accrocher.
+	gui.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	HudCurtain.add(gui)
 
@@ -80,7 +80,7 @@ function ZoneTitle.start()
 	small.Font = Theme.fonts.title
 	small.AnchorPoint = Vector2.new(1, 0)
 	-- Tactile : sous la pastille de la minimap, même largeur qu'elle ; position et taille lues dans HudLayout.
-	small.Position = UDim2.new(1, -14, 0, 292)
+	small.Position = UDim2.new(1, -14, 0, 250)
 	small.Size = UDim2.fromOffset(230, 20)
 	if touch then
 		TouchMode.place(small, "zone_label")

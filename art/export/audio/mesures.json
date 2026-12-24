@@ -1,0 +1,504 @@
+{
+ "amb_cave_air": {
+  "boucle": true,
+  "duree_ogg_s": 28.0,
+  "duree_s": 28.0,
+  "niveau_rms_dbfs": -29.1,
+  "ok_finite": true,
+  "pic_dbfs": -12.9,
+  "raccord_ogg": {
+   "ecart_niveau_db": 0.78,
+   "saut_sur_p99": 0.44
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 0.77,
+   "saut_sur_p99": 0.41
+  },
+  "role": "air froid et grave d'une cave ou d'une grotte",
+  "taille_octets": 243650
+ },
+ "amb_cloche_a": {
+  "boucle": false,
+  "duree_ogg_s": 8.0,
+  "duree_s": 8.0,
+  "niveau_rms_dbfs": -18.7,
+  "ok_finite": true,
+  "pic_dbfs": -2.9,
+  "role": "cloche du village : note fausse et belle (signature)",
+  "taille_octets": 41157
+ },
+ "amb_cloche_b": {
+  "boucle": false,
+  "duree_ogg_s": 8.0,
+  "duree_s": 8.0,
+  "niveau_rms_dbfs": -17.9,
+  "ok_finite": true,
+  "pic_dbfs": -2.7,
+  "role": "même cloche entendue de loin, étouffée",
+  "taille_octets": 30501
+ },
+ "amb_cloche_c": {
+  "boucle": false,
+  "duree_ogg_s": 8.0,
+  "duree_s": 8.0,
+  "niveau_rms_dbfs": -18.1,
+  "ok_finite": true,
+  "pic_dbfs": -3.0,
+  "role": "même cloche sans défaut (réservée au dernier acte)",
+  "taille_octets": 26336
+ },
+ "amb_colosse": {
+  "boucle": true,
+  "duree_ogg_s": 30.0,
+  "duree_s": 30.0,
+  "niveau_rms_dbfs": -27.1,
+  "ok_finite": true,
+  "pic_dbfs": -13.3,
+  "raccord_ogg": {
+   "ecart_niveau_db": 1.34,
+   "saut_sur_p99": 0.06
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 1.27,
+   "saut_sur_p99": 0.14
+  },
+  "role": "présence grave près du Colosse tombé",
+  "taille_octets": 227677
+ },
+ "amb_enclume_1": {
+  "boucle": false,
+  "duree_ogg_s": 1.6,
+  "duree_s": 1.6,
+  "niveau_rms_dbfs": -17.5,
+  "ok_finite": true,
+  "pic_dbfs": -2.9,
+  "role": "marteau sur l'enclume",
+  "taille_octets": 9038
+ },
+ "amb_enclume_2": {
+  "boucle": false,
+  "duree_ogg_s": 1.6,
+  "duree_s": 1.6,
+  "niveau_rms_dbfs": -17.6,
+  "ok_finite": true,
+  "pic_dbfs": -3.0,
+  "role": "marteau sur l'enclume",
+  "taille_octets": 9654
+ },
+ "amb_enclume_3": {
+  "boucle": false,
+  "duree_ogg_s": 1.6,
+  "duree_s": 1.6,
+  "niveau_rms_dbfs": -18.8,
+  "ok_finite": true,
+  "pic_dbfs": -3.5,
+  "role": "marteau sur l'enclume",
+  "taille_octets": 9233
+ },
+ "amb_etincelle_1": {
+  "boucle": false,
+  "duree_ogg_s": 0.547,
+  "duree_s": 0.55,
+  "niveau_rms_dbfs": -33.5,
+  "ok_finite": true,
+  "pic_dbfs": -5.7,
+  "role": "gerbe d'étincelles",
+  "taille_octets": 4859
+ },
+ "amb_etincelle_2": {
+  "boucle": false,
+  "duree_ogg_s": 0.547,
+  "duree_s": 0.55,
+  "niveau_rms_dbfs": -36.5,
+  "ok_finite": true,
+  "pic_dbfs": -5.5,
+  "role": "gerbe d'étincelles",
+  "taille_octets": 5155
+ },
+ "amb_etincelle_3": {
+  "boucle": false,
+  "duree_ogg_s": 0.57,
+  "duree_s": 0.55,
+  "niveau_rms_dbfs": -34.5,
+  "ok_finite": true,
+  "pic_dbfs": -5.7,
+  "role": "gerbe d'étincelles",
+  "taille_octets": 4899
+ },
+ "amb_feu": {
+  "boucle": true,
+  "duree_ogg_s": 12.0,
+  "duree_s": 12.0,
+  "niveau_rms_dbfs": -39.9,
+  "ok_finite": true,
+  "pic_dbfs": -3.9,
+  "raccord_ogg": {
+   "ecart_niveau_db": 0.03,
+   "saut_sur_p99": 0.07
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 0.07,
+   "saut_sur_p99": 0.04
+  },
+  "role": "feu de camp ou de cheminée : craquements et ronflement",
+  "taille_octets": 120272
+ },
+ "amb_forge_braise": {
+  "boucle": true,
+  "duree_ogg_s": 24.0,
+  "duree_s": 24.0,
+  "niveau_rms_dbfs": -35.6,
+  "ok_finite": true,
+  "pic_dbfs": -3.8,
+  "raccord_ogg": {
+   "ecart_niveau_db": 2.98,
+   "saut_sur_p99": 0.07
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 3.1,
+   "saut_sur_p99": 0.04
+  },
+  "role": "braise de forge qui respire au rythme du soufflet",
+  "taille_octets": 209262
+ },
+ "amb_goutte_1": {
+  "boucle": false,
+  "duree_ogg_s": 2.4,
+  "duree_s": 2.4,
+  "niveau_rms_dbfs": -23.1,
+  "ok_finite": true,
+  "pic_dbfs": -4.6,
+  "role": "goutte dans une cave, avec écho",
+  "taille_octets": 20906
+ },
+ "amb_goutte_2": {
+  "boucle": false,
+  "duree_ogg_s": 2.4,
+  "duree_s": 2.4,
+  "niveau_rms_dbfs": -23.2,
+  "ok_finite": true,
+  "pic_dbfs": -3.6,
+  "role": "goutte dans une cave, avec écho",
+  "taille_octets": 21150
+ },
+ "amb_goutte_3": {
+  "boucle": false,
+  "duree_ogg_s": 2.4,
+  "duree_s": 2.4,
+  "niveau_rms_dbfs": -23.3,
+  "ok_finite": true,
+  "pic_dbfs": -5.3,
+  "role": "goutte dans une cave, avec écho",
+  "taille_octets": 20383
+ },
+ "amb_goutte_4": {
+  "boucle": false,
+  "duree_ogg_s": 2.4,
+  "duree_s": 2.4,
+  "niveau_rms_dbfs": -22.4,
+  "ok_finite": true,
+  "pic_dbfs": -4.8,
+  "role": "goutte dans une cave, avec écho",
+  "taille_octets": 20540
+ },
+ "amb_nuit_grillons": {
+  "boucle": true,
+  "duree_ogg_s": 20.0,
+  "duree_s": 20.0,
+  "niveau_rms_dbfs": -33.2,
+  "ok_finite": true,
+  "pic_dbfs": -13.4,
+  "raccord_ogg": {
+   "ecart_niveau_db": 13.29,
+   "saut_sur_p99": 0.2
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 13.78,
+   "saut_sur_p99": 0.21
+  },
+  "role": "nuit d'été : grillons seuls, très bas",
+  "taille_octets": 199209
+ },
+ "amb_riviere_loin": {
+  "boucle": true,
+  "duree_ogg_s": 20.0,
+  "duree_s": 20.0,
+  "niveau_rms_dbfs": -27.2,
+  "ok_finite": true,
+  "pic_dbfs": -12.8,
+  "raccord_ogg": {
+   "ecart_niveau_db": 0.75,
+   "saut_sur_p99": 0.08
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 0.72,
+   "saut_sur_p99": 0.01
+  },
+  "role": "rivière entendue de loin : grondement sourd",
+  "taille_octets": 175721
+ },
+ "amb_riviere_pres": {
+  "boucle": true,
+  "duree_ogg_s": 16.0,
+  "duree_s": 16.0,
+  "niveau_rms_dbfs": -26.3,
+  "ok_finite": true,
+  "pic_dbfs": -9.4,
+  "raccord_ogg": {
+   "ecart_niveau_db": 1.18,
+   "saut_sur_p99": 0.35
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 1.17,
+   "saut_sur_p99": 0.41
+  },
+  "role": "rivière proche : clapot et bulles",
+  "taille_octets": 143717
+ },
+ "amb_trempe": {
+  "boucle": false,
+  "duree_ogg_s": 2.2,
+  "duree_s": 2.2,
+  "niveau_rms_dbfs": -24.5,
+  "ok_finite": true,
+  "pic_dbfs": -5.2,
+  "role": "pièce plongée dans l'eau : sifflement",
+  "taille_octets": 23718
+ },
+ "amb_vent_feuilles": {
+  "boucle": true,
+  "duree_ogg_s": 22.0,
+  "duree_s": 22.0,
+  "niveau_rms_dbfs": -35.0,
+  "ok_finite": true,
+  "pic_dbfs": -5.4,
+  "raccord_ogg": {
+   "ecart_niveau_db": 3.41,
+   "saut_sur_p99": 0.53
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 3.28,
+   "saut_sur_p99": 0.62
+  },
+  "role": "vent dans les feuilles, sous les arbres et les haies",
+  "taille_octets": 262088
+ },
+ "amb_vent_herbe": {
+  "boucle": true,
+  "duree_ogg_s": 24.0,
+  "duree_s": 24.0,
+  "niveau_rms_dbfs": -27.2,
+  "ok_finite": true,
+  "pic_dbfs": -9.6,
+  "raccord_ogg": {
+   "ecart_niveau_db": 0.06,
+   "saut_sur_p99": 0.0
+  },
+  "raccord_pcm": {
+   "ecart_niveau_db": 0.09,
+   "saut_sur_p99": 0.03
+  },
+  "role": "vent dans l'herbe haute, accordé à Wind.calm et Wind.gust",
+  "taille_octets": 212026
+ },
+ "pas_bois_1": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -21.2,
+  "ok_finite": true,
+  "pic_dbfs": -4.5,
+  "role": "pas sur sol de type bois",
+  "taille_octets": 6350
+ },
+ "pas_bois_2": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -22.9,
+  "ok_finite": true,
+  "pic_dbfs": -4.5,
+  "role": "pas sur sol de type bois",
+  "taille_octets": 6383
+ },
+ "pas_bois_3": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -20.8,
+  "ok_finite": true,
+  "pic_dbfs": -4.3,
+  "role": "pas sur sol de type bois",
+  "taille_octets": 6283
+ },
+ "pas_bois_4": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -21.2,
+  "ok_finite": true,
+  "pic_dbfs": -4.4,
+  "role": "pas sur sol de type bois",
+  "taille_octets": 6340
+ },
+ "pas_eau_1": {
+  "boucle": false,
+  "duree_ogg_s": 0.453,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -21.4,
+  "ok_finite": true,
+  "pic_dbfs": -4.7,
+  "role": "pas sur sol de type eau",
+  "taille_octets": 7975
+ },
+ "pas_eau_2": {
+  "boucle": false,
+  "duree_ogg_s": 0.453,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -22.1,
+  "ok_finite": true,
+  "pic_dbfs": -5.3,
+  "role": "pas sur sol de type eau",
+  "taille_octets": 7936
+ },
+ "pas_eau_3": {
+  "boucle": false,
+  "duree_ogg_s": 0.453,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -21.1,
+  "ok_finite": true,
+  "pic_dbfs": -4.2,
+  "role": "pas sur sol de type eau",
+  "taille_octets": 7965
+ },
+ "pas_eau_4": {
+  "boucle": false,
+  "duree_ogg_s": 0.453,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -20.9,
+  "ok_finite": true,
+  "pic_dbfs": -4.6,
+  "role": "pas sur sol de type eau",
+  "taille_octets": 7977
+ },
+ "pas_herbe_1": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -24.5,
+  "ok_finite": true,
+  "pic_dbfs": -5.1,
+  "role": "pas sur sol de type herbe",
+  "taille_octets": 7831
+ },
+ "pas_herbe_2": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -25.2,
+  "ok_finite": true,
+  "pic_dbfs": -5.0,
+  "role": "pas sur sol de type herbe",
+  "taille_octets": 7836
+ },
+ "pas_herbe_3": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -22.6,
+  "ok_finite": true,
+  "pic_dbfs": -4.2,
+  "role": "pas sur sol de type herbe",
+  "taille_octets": 7940
+ },
+ "pas_herbe_4": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -25.4,
+  "ok_finite": true,
+  "pic_dbfs": -4.7,
+  "role": "pas sur sol de type herbe",
+  "taille_octets": 7865
+ },
+ "pas_pierre_1": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -29.4,
+  "ok_finite": true,
+  "pic_dbfs": -5.2,
+  "role": "pas sur sol de type pierre",
+  "taille_octets": 7393
+ },
+ "pas_pierre_2": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -29.5,
+  "ok_finite": true,
+  "pic_dbfs": -4.9,
+  "role": "pas sur sol de type pierre",
+  "taille_octets": 7463
+ },
+ "pas_pierre_3": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -27.6,
+  "ok_finite": true,
+  "pic_dbfs": -4.8,
+  "role": "pas sur sol de type pierre",
+  "taille_octets": 7475
+ },
+ "pas_pierre_4": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -28.1,
+  "ok_finite": true,
+  "pic_dbfs": -4.6,
+  "role": "pas sur sol de type pierre",
+  "taille_octets": 7441
+ },
+ "pas_terre_1": {
+  "boucle": false,
+  "duree_ogg_s": 0.472,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -25.8,
+  "ok_finite": true,
+  "pic_dbfs": -4.5,
+  "role": "pas sur sol de type terre",
+  "taille_octets": 7238
+ },
+ "pas_terre_2": {
+  "boucle": false,
+  "duree_ogg_s": 0.447,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -21.2,
+  "ok_finite": true,
+  "pic_dbfs": -4.6,
+  "role": "pas sur sol de type terre",
+  "taille_octets": 7703
+ },
+ "pas_terre_3": {
+  "boucle": false,
+  "duree_ogg_s": 0.472,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -25.0,
+  "ok_finite": true,
+  "pic_dbfs": -4.9,
+  "role": "pas sur sol de type terre",
+  "taille_octets": 7463
+ },
+ "pas_terre_4": {
+  "boucle": false,
+  "duree_ogg_s": 0.472,
+  "duree_s": 0.45,
+  "niveau_rms_dbfs": -26.1,
+  "ok_finite": true,
+  "pic_dbfs": -4.7,
+  "role": "pas sur sol de type terre",
+  "taille_octets": 7439
+ }
+}

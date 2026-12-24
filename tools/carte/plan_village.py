@@ -15,33 +15,34 @@ import sys
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from shapely.affinity import rotate, translate  # noqa: E402
-from shapely.geometry import LineString, Point, Polygon, box  # noqa: E402
-from shapely.ops import unary_union  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from shapely.affinity import rotate, translate
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "docs/refonte/donnees/plan_val_daube.json"
 IMAGE = RACINE / "docs/captures/pose/plan_village.png"
 X0, Z0, PAS = -760, 6640, 10
 
-PLACE = Polygon([(-262, 7100), (-248, 7062), (-206, 7046), (-160, 7056), (-140, 7092), (-152, 7130), (-196, 7148),
-                 (-242, 7138)])
+PLACE = Polygon([(-278, 7122), (-262, 7078), (-212, 7046), (-160, 7056), (-140, 7092), (-152, 7130), (-196, 7158),
+                 (-236, 7180), (-274, 7168)])
+ARRIVEE = Point(-250, 7150)  # le joueur y apparaît et regarde le Colosse, au sud-est : rien devant lui
 RUES = {  # axe, largeur
     "Route du Festival": ([(-228, 7124), (-262, 7052), (-318, 6934), (-383, 6882), (-401, 6861), (-469, 6754)], 13),
     "Route des Roseaux": ([(-230, 7130), (-177, 7147), (-121, 7149), (-68, 7168), (-18, 7193), (36, 7237), (102, 7288)], 12),
     "Rue du Ruisseau": ([(-150, 7084), (-90, 7062), (-20, 7050), (60, 7058), (140, 7046), (215, 7058)], 9),
     "Ruelle du Lavoir": ([(-206, 7050), (-196, 7000), (-168, 6950), (-150, 6905)], 7),
     "Chemin des Vergers": ([(-262, 7092), (-330, 7078), (-410, 7088), (-500, 7070), (-580, 7084)], 8),
-    "Ruelle de la Forge": ([(-90, 7062), (-74, 7010), (-30, 6968), (40, 6952)], 7),
+    "Ruelle de la Forge": ([(40, 7056), (32, 7010), (4, 6970), (-70, 6950)], 7),
 }
 # Bâtiments uniques : nom, x, z, lacet, raison.
 UNIQUES = [
     ("tour_cloche", -192, 7112, 0, "au bout de la Route du Festival, le Colosse juste derrière : première image du village"),
-    ("auberge_lueur", -304, 7122, 74, "ouvre sur la place, premier toit pour qui arrive de Brèchemoulin"),
-    ("halle_marche", -128, 7024, -140, "côté du ruisseau, un grand côté ouvert vers la place"),
-    ("forge_haldren", -42, 7010, 0, "un peu à l'écart, près de l'eau : bruit et feu loin des chaumes"),
+    ("auberge_lueur", -316, 7134, 82, "ouvre sur la place, premier toit pour qui arrive de Brèchemoulin"),
+    ("halle_marche", -122, 7022, -44, "côté du ruisseau, un grand côté ouvert vers la place"),
+    ("forge_haldren", -30, 7008, 0, "un peu à l'écart, près de l'eau : bruit et feu loin des chaumes"),
 ]
 MARGE = {"tour_cloche": 4, "auberge_lueur": 6, "halle_marche": 5, "forge_haldren": 8}
 MAISONS = ["maison_colombage", "maison_longere", "maison_ronde", "maison_tisserands", "maison_perron"]
@@ -54,7 +55,7 @@ DENIVELE_MAX = 7.5  # studs sous un bâtiment : au-delà, il faudrait un gros te
 
 
 def hauteurs(p):
-    lignes = [x.strip().split(",") for x in open(p, encoding="utf-8")]
+    lignes = [x.split(",") for x in pathlib.Path(p).read_text(encoding="utf-8").split()]
     return (np.array([[float(c.rstrip("w")) for c in x] for x in lignes]),
             np.array([[c.endswith("w") for c in x] for x in lignes]))
 
@@ -84,8 +85,12 @@ def main():
     ruisseau = unary_union([box(X0 + i * PAS - 9, Z0 + j * PAS - 9, X0 + i * PAS + 9, Z0 + j * PAS + 9)
                             for j, i in zip(*np.nonzero(eau), strict=True)])
     lots, pris = [], []
+    vue = LineString([ARRIVEE, (-100, 7450)]).buffer(22, cap_style="flat")
+    libre = ARRIVEE.buffer(28).union(vue)
     for nom, x, z, lacet, raison in UNIQUES:
         p = emprise(nom, x, z, lacet)
+        if p.intersects(libre):
+            print("gêne l'arrivée :", nom)
         bas, haut = sol(p)
         lots.append({"nom": nom, "x": x, "z": z, "lacet": lacet, "sol": round((bas + haut) / 2, 1),
                      "denivele": round(haut - bas, 1), "raison": raison})
@@ -125,7 +130,7 @@ def main():
             lacet = round(math.degrees(math.atan2(-nx, -nz)) + alea.uniform(-9, 9))
             p = emprise(nom, x, z, lacet)
             bas, haut = sol(p)
-            if (haut - bas > DENIVELE_MAX or p.intersects(voirie) or p.intersects(PLACE) or p.distance(ruisseau) < 6
+            if (haut - bas > DENIVELE_MAX or p.intersects(voirie) or p.intersects(PLACE) or p.distance(ruisseau) < 6 or p.intersects(libre)
                     or any(p.buffer(5).intersects(q) for q in pris)):
                 continue
             lot = {"nom": nom, "x": x, "z": z, "lacet": lacet, "sol": round((bas + haut) / 2, 1),

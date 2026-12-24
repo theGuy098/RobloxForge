@@ -11,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
 local DialogueController = require(script.Parent.Parent.controllers.DialogueController)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
+local LootToast = require(script.Parent.LootToast)
 local PageManager = require(script.Parent.PageManager)
 local ShopPage = require(script.Parent.pages.ShopPage)
 local Texte = require(script.Parent.Texte)
@@ -418,6 +419,11 @@ end
 
 -- Annonce brève en haut de l'écran.
 function DialoguePanel.notify(value: string)
+	if TOUCH then
+		-- Au doigt, une seule file d'annonces : la bande du haut, avec le butin.
+		LootToast.announce(value)
+		return
+	end
 	noticeId += 1
 	local id = noticeId
 	toast.Text = value
@@ -441,7 +447,8 @@ function DialoguePanel.start()
 	local touch = TOUCH
 	window = Theme.parchment(gui, PLAIN_SIZE)
 	window.AnchorPoint = if touch then Vector2.new(0.5, 0.5) else Vector2.new(0.5, 1)
-	window.Position = if touch then UDim2.new(0.5, 0, 0.5, (TAB - TREE_GAP) // 2)
+	window.Position = if touch
+		then UDim2.new(0.5, 0, 0.5, (TAB - TREE_GAP) // 2)
 		else UDim2.new(0.5, 0, 1, -80)
 	window.Visible = false
 	windowLimits = Instance.new("UISizeConstraint")
@@ -477,24 +484,18 @@ function DialoguePanel.start()
 	body.Size = UDim2.new(1, -36, 1, -(BODY_TOP + FOOTER_ROOM))
 	body.Parent = window
 
-	-- Mobile : pages défilantes (texte long, plusieurs réponses) au lieu d'être coupées.
+	-- Pages défilantes (texte long, plusieurs réponses) au lieu d'être coupées.
 	local function newPage(): GuiObject
-		if touch then
-			local scroller = Instance.new("ScrollingFrame")
-			scroller.BackgroundTransparency = 1
-			scroller.BorderSizePixel = 0
-			scroller.Size = UDim2.fromScale(1, 1)
-			scroller.CanvasSize = UDim2.new()
-			scroller.AutomaticCanvasSize = Enum.AutomaticSize.Y
-			scroller.ScrollingDirection = Enum.ScrollingDirection.Y
-			scroller.ScrollBarThickness = 4
-			scroller.Parent = body
-			return scroller
-		end
-		local frame = Theme.frame(body, PARCHMENT, UDim2.fromScale(1, 1))
-		frame.BackgroundTransparency = 1
-		frame.ClipsDescendants = true
-		return frame
+		local scroller = Instance.new("ScrollingFrame")
+		scroller.BackgroundTransparency = 1
+		scroller.BorderSizePixel = 0
+		scroller.Size = UDim2.fromScale(1, 1)
+		scroller.CanvasSize = UDim2.new()
+		scroller.AutomaticCanvasSize = Enum.AutomaticSize.Y
+		scroller.ScrollingDirection = Enum.ScrollingDirection.Y
+		scroller.ScrollBarThickness = 4
+		scroller.Parent = body
+		return scroller
 	end
 	pageText = newPage()
 	Theme.listLayout(pageText, TREE_GAP)
@@ -509,9 +510,11 @@ function DialoguePanel.start()
 	footer.Size = UDim2.new(1, -36, 0, if touch then 48 else 40)
 	footer.Parent = window
 
-	footerBack = Theme.button(footer, Texte.get("interfaces_retour"), LEATHER, UDim2.new(0.3, 0, 1, 0))
+	footerBack =
+		Theme.button(footer, Texte.get("interfaces_retour"), LEATHER, UDim2.new(0.3, 0, 1, 0))
 	footerBack.Visible = false
-	footerNext = Theme.button(footer, Texte.get("interfaces_suite"), LEATHER, UDim2.new(0.3, 0, 1, 0))
+	footerNext =
+		Theme.button(footer, Texte.get("interfaces_suite"), LEATHER, UDim2.new(0.3, 0, 1, 0))
 	footerNext.AnchorPoint = Vector2.new(1, 0)
 	footerNext.Position = UDim2.new(1, 0, 0, 0)
 	footerNext.Visible = false
@@ -534,12 +537,7 @@ function DialoguePanel.start()
 	toast = Theme.label(gui, "", 16)
 	toast.AnchorPoint = Vector2.new(0.5, 0)
 	toast.Position = UDim2.new(0.5, 0, 0, 70)
-	toast.Size = if touch then UDim2.fromScale(0.6, 0) else UDim2.fromOffset(320, 0)
-	if touch then
-		local toastLimit = Instance.new("UISizeConstraint")
-		toastLimit.MaxSize = Vector2.new(320, math.huge)
-		toastLimit.Parent = toast
-	end
+	toast.Size = UDim2.fromOffset(320, 0)
 	toast.TextXAlignment = Enum.TextXAlignment.Center
 	toast.BackgroundColor3 = PARCHMENT
 	toast.BackgroundTransparency = 0.05

@@ -42,6 +42,15 @@ local function materialName(id: string): string
 	return if ok then text else id
 end
 
+local announceLine: ((text: string, color: Color3) -> ())? = nil
+
+-- Annonce d'une ligne (passeur, quête...) dans la même file que le butin. Sans effet avant le démarrage.
+function LootToast.announce(text: string)
+	if announceLine ~= nil then
+		announceLine(text, Theme.night.text)
+	end
+end
+
 function LootToast.start()
 	local touch = TouchMode.isTouch()
 	local player = Players.LocalPlayer
@@ -129,11 +138,13 @@ function LootToast.start()
 		flowing = true
 		player:SetAttribute("LootVisible", true)
 		while #pending > 0 do
-			if not touch or layout.AbsoluteContentSize.Y + HudLayout.LOOT_LINE <= room() then
+			-- Une fenêtre ouverte cache le butin : il attend qu'on puisse le lire.
+			local free = not touch or layout.AbsoluteContentSize.Y + HudLayout.LOOT_LINE <= room()
+			if free and not HudCurtain.covered() then
 				local nextLine = table.remove(pending, 1) :: { text: string, color: Color3 }
 				line(nextLine.text, nextLine.color)
 			end
-			task.wait(if touch then LINE_DELAY else 0)
+			task.wait(if touch or HudCurtain.covered() then LINE_DELAY else 0)
 		end
 		while list:FindFirstChildOfClass("TextLabel") ~= nil and #pending == 0 do
 			task.wait(0.2)
@@ -147,6 +158,10 @@ function LootToast.start()
 	end
 	local function say(text: string, color: Color3)
 		table.insert(pending, { text = text, color = color })
+	end
+	announceLine = function(text: string, color: Color3)
+		say(text, color)
+		task.spawn(flow)
 	end
 
 	RemoteClient.listen("LootReceived", function(payload: any)

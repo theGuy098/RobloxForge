@@ -9,6 +9,8 @@
 export type Tier = {
 	-- Rayons posés en même temps ; 0 = rien (palier « rien »).
 	shafts: number,
+	-- Rayons d'ouverture en même temps (fenêtre, porte, clocher, grotte), en plus des précédents.
+	openings: number,
 }
 
 export type CurvePoint = { number }
@@ -17,12 +19,12 @@ export type Layer = { scale: number, alpha: number }
 local LightShaftsData = {}
 
 -- Paliers de qualité (QualityPresets.order) : complet (haut, moyen), réduit (bas), rien (tres_bas).
--- Budget en Beam texturés : haut 24, moyen 16, bas 10 (le plafond du palier bas est de 20).
+-- Budget en Beam texturés, ouvertures comprises : haut 40, moyen 26, bas 16 (le plafond du palier bas est de 20).
 LightShaftsData.tiers = {
-	tres_bas = { shafts = 0 },
-	bas = { shafts = 5 },
-	moyen = { shafts = 8 },
-	haut = { shafts = 12 },
+	tres_bas = { shafts = 0, openings = 0 },
+	bas = { shafts = 5, openings = 3 },
+	moyen = { shafts = 8, openings = 5 },
+	haut = { shafts = 12, openings = 8 },
 } :: { [string]: Tier }
 LightShaftsData.DEFAULT_TIER = "bas"
 
@@ -148,5 +150,36 @@ LightShaftsData.FOREST_RADIUS = 45
 LightShaftsData.FOREST_FROM = 4
 LightShaftsData.FOREST_FULL = 13
 LightShaftsData.FOREST_EASE = 0.06
+
+-- RAYONS D'OUVERTURE : partout où la lumière traverse quelque chose. Une ouverture est
+--   - une pièce ou une attache étiquetée OPENING_TAG ; elle regarde vers l'INTÉRIEUR (LookVector) ; attributs
+--     facultatifs « Largeur », « Hauteur », « Longueur » (studs), « Force » (0 à 1) ;
+--   - ou une attache « PointCarte » posée avec un bâtiment (poser_modele.luau) dont le nom figure dans OPENING_POINTS.
+LightShaftsData.OPENING_TAG = "OrreRayon"
+LightShaftsData.POINT_TAG = "PointCarte"
+-- lift : hauteur du centre de l'ouverture au-dessus du point (posé au seuil).
+LightShaftsData.OPENING_POINTS = {
+	porte = { width = 5, height = 8.5, length = 22, lift = 4.5, force = 0.7 },
+	fenetre = { width = 3.2, height = 4.5, length = 18, lift = 0, force = 1 },
+	clocher = { width = 5, height = 9, length = 30, lift = 0, force = 0.9 },
+	grotte = { width = 12, height = 12, length = 60, lift = 5, force = 1 },
+} :: { [string]: { width: number, height: number, length: number, lift: number, force: number } }
+LightShaftsData.OPENING_DEFAULT =
+	{ width = 4, height = 6, length = 20, lift = 0, force = 1 }
+LightShaftsData.OPENING_RADIUS = 90 -- studs autour du joueur
+-- Le soleil entre en plein si l'ouverture lui fait face ; sous SUN_FACING (cosinus), seule la clarté du ciel entre :
+-- un rayon plus pâle et bleuté, qui tombe de SKY_SLOPE degrés. La lune fait de même, plus faible encore.
+LightShaftsData.OPENING_SUN_FACING = 0.12
+LightShaftsData.OPENING_SKY_FORCE = 0.34
+LightShaftsData.OPENING_MOON_FORCE = 0.2
+LightShaftsData.OPENING_SKY_SLOPE = 34
+LightShaftsData.OPENING_SKY_COLOR = { 206, 222, 255 }
+LightShaftsData.OPENING_MOON_COLOR = { 146, 168, 236 }
+-- Élévation du soleil (degrés) où la clarté du ciel remplace celle de la lune.
+LightShaftsData.OPENING_DAWN = { -8, 2 }
+-- Soleil haut : un rayon d'ouverture reste visible à midi, contrairement à ceux des sous-bois.
+LightShaftsData.OPENING_SUN_MIN = 0.55
+LightShaftsData.OPENING_SPREAD = 1.7 -- élargissement du rayon entre l'ouverture et son pied
+LightShaftsData.OPENING_ALPHA = 0.62 -- opacité maximale : on voit toujours la pièce à travers
 
 return LightShaftsData

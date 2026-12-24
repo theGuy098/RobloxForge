@@ -162,7 +162,7 @@ def nuance(rng, jeune=0.0):
 
 # part des rameaux gardés et agrandissement, par niveau ; les cases « masse » dessinent des feuilles plus petites,
 # pour que la taille apparente d'une feuille reste la même à toutes les distances
-PART = ((1.0, 1.0), (0.36, 1.60), (0.15, 2.45))
+PART = ((1.0, 1.0), (0.36, 1.60), (0.24, 2.10))
 
 
 def poser_feuilles(pl, e, feuilles, rng, z0, H, R):
@@ -186,7 +186,7 @@ def poser_feuilles(pl, e, feuilles, rng, z0, H, R):
             else:
                 y = unit(d + r2.normal(0, 0.28, 3) + dehors * 0.25 - HAUT * e.get("tombe", 0.12) * (1 if m else 0.3))
                 base = pt - d * t0 * 0.10 * m
-            nf = unit(ray * 0.45 + HAUT * 0.75 + dehors * 0.35 + r2.normal(0, 0.32, 3))
+            nf = unit(ray * 0.55 + HAUT * 0.35 + dehors * 0.75 + r2.normal(0, 0.30, 3))
             taille = t0 * gros * (0.62 if jeune else r2.uniform(0.80, 1.18))
             clair = 0.10 + 0.28 * lisse(-0.6, 0.8, ray[2]) + 0.34 * prof + 0.18 * lisse(z0, H, pt[2]) + (0.20 if jeune else 0) + 0.03 * m + r2.uniform(-0.05, 0.05)
             role, g = role_de(pl, clair)

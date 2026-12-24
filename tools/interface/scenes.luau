@@ -125,7 +125,8 @@ local function donnees(w)
 		end
 	end
 	data.classId = ClassData.classes[1].id
-	data.classes = { classId = data.classId, books = books, cooldown = 0, price = ClassData.commonBookPrice }
+	data.classes =
+		{ classId = data.classId, books = books, cooldown = 0, price = ClassData.commonBookPrice }
 
 	local rarities = { "commun", "rare", "epique", "legendaire" }
 	local items, equipment = {}, {}
@@ -167,13 +168,24 @@ local function donnees(w)
 	local recipes = {}
 	for index, recipe in RecipeData.recipes do
 		if index <= 12 then
-			table.insert(recipes, { id = recipe.id, output = recipe.output, inputs = recipe.inputs, failureChance = 0.12 })
+			table.insert(
+				recipes,
+				{
+					id = recipe.id,
+					output = recipe.output,
+					inputs = recipe.inputs,
+					failureChance = 0.12,
+				}
+			)
 		end
 	end
 	local offers = {}
 	for index, weapon in WeaponCatalog.weapons do
 		if index <= 6 then
-			table.insert(offers, { id = weapon.id, name = weapon.name, category = weapon.category, price = 123456 })
+			table.insert(
+				offers,
+				{ id = weapon.id, name = weapon.name, category = weapon.category, price = 123456 }
+			)
 		end
 	end
 	data.forge = {
@@ -408,7 +420,10 @@ function Scenes.ouvre(ecran, langue)
 		end)
 	end
 	w.character:SetAttribute("WeaponId", "arme1")
-	w.character:SetAttribute("WeaponCategory", w.module("src/shared/data/WeaponCatalog.lua").categories[1].id)
+	w.character:SetAttribute(
+		"WeaponCategory",
+		w.module("src/shared/data/WeaponCatalog.lua").categories[1].id
+	)
 	w.character:SetAttribute("Sheathed", true)
 	w.pages = w.module("src/client/ui/PageManager.lua")
 	w.horsVue = false
@@ -437,7 +452,8 @@ end
 
 function Scenes.clique(w, wanted)
 	local node = Scenes.trouve(w, function(node)
-		return node:IsA("GuiButton") and (node.Name == wanted or (node:IsA("TextButton") and node.Text == wanted))
+		return node:IsA("GuiButton")
+			and (node.Name == wanted or (node:IsA("TextButton") and node.Text == wanted))
 	end)
 	assert(node ~= nil, "bouton introuvable : " .. wanted)
 	w.fire(node, "Activated")
@@ -472,6 +488,7 @@ function Scenes.repos(w)
 	if greybox then
 		greybox:Destroy()
 	end
+	w.envoie("StateChanged", w.donnees.player)
 	w.envoie("QuestState", w.donnees.questState(false, nil))
 	w.envoie("WorldEventState", { boss = {}, seasons = {} })
 	w.avance(9, 0.15)
@@ -486,6 +503,36 @@ end)
 scene("combat", function(w)
 	w.character:SetAttribute("Sheathed", false)
 	w.player:SetAttribute("EnergyRatio", 0.5)
+	blesse(w, 34)
+	w.avance(1.5)
+end)
+scene("recharges", function(w)
+	w.character:SetAttribute("Sheathed", false)
+	blesse(w, 34)
+	w.reponses.UseSkill = { ok = true, resource = 50, cooldown = 128 }
+	w.reponses.UseArmorSkill = { ok = true, cooldown = 128 }
+	local controller = w.module("src/client/controllers/combat/CombatController.lua")
+	local before = controller.cooldown
+	controller.cooldown = function()
+		return 128, 200
+	end
+	w.avance(1.5)
+	for _, name in { "SkillBar", "ArmorSkillBar" } do
+		for _, node in w.playerGui:FindFirstChild(name):GetDescendants() do
+			if node:IsA("GuiButton") then
+				w.fire(node, "Activated")
+				w.avance(0.1)
+			end
+		end
+	end
+	w.avance(0.5)
+	controller.cooldown = before
+end)
+scene("niveau_un", function(w)
+	w.character:SetAttribute("Sheathed", false)
+	local low = table.clone(w.donnees.player)
+	low.level = 1
+	w.envoie("StateChanged", low)
 	blesse(w, 34)
 	w.avance(1.5)
 end)
@@ -504,7 +551,13 @@ scene("combat_boss_et_butin", function(w)
 	local boss = w.env.Instance.new("Part")
 	boss.Position = w.env.Vector3.new(5, 5, 5)
 	for key, value in
-		{ Boss = true, Health = 1234567, MaxHealth = 2345678, Level = 128, DisplayName = "Morvane, la Reine des Braises éteintes" }
+		{
+			Boss = true,
+			Health = 1234567,
+			MaxHealth = 2345678,
+			Level = 128,
+			DisplayName = "Morvane, la Reine des Braises éteintes",
+		}
 	do
 		boss:SetAttribute(key, value)
 	end
@@ -519,8 +572,14 @@ function Scenes.butin(w)
 	w.envoie("LootReceived", {
 		source = "boss",
 		ecus = 1234567,
-		materials = { { id = w.donnees.forge.materials[1].id, count = 1234 }, { id = w.donnees.forge.materials[2].id, count = 12 } },
-		items = { { defId = ArmorData.pieces[1].id, rarity = "legendaire" }, { defId = ArmorData.pieces[2].id, rarity = "epique" } },
+		materials = {
+			{ id = w.donnees.forge.materials[1].id, count = 1234 },
+			{ id = w.donnees.forge.materials[2].id, count = 12 },
+		},
+		items = {
+			{ defId = ArmorData.pieces[1].id, rarity = "legendaire" },
+			{ defId = ArmorData.pieces[2].id, rarity = "epique" },
+		},
 		full = true,
 	})
 end
@@ -542,9 +601,21 @@ scene("indice_tutoriel", function(w)
 end)
 scene("tout_arrive_a_la_fois", function(w)
 	w.horsVue = true
-	w.envoie("QuestState", w.donnees.questState(true, { id = "combat", title = "Combattre", pc = "Frappez.", touch = "Touchez Attaque." }))
+	w.envoie(
+		"QuestState",
+		w.donnees.questState(
+			true,
+			{ id = "combat", title = "Combattre", pc = "Frappez.", touch = "Touchez Attaque." }
+		)
+	)
 	w.envoie("WorldEventState", {
-		boss = { { name = "Morvane, la Reine des Braises éteintes", phase = "apparition", minutesLeft = 12 } },
+		boss = {
+			{
+				name = "Morvane, la Reine des Braises éteintes",
+				phase = "apparition",
+				minutesLeft = 12,
+			},
+		},
 		seasons = {},
 	})
 	Scenes.butin(w)
@@ -553,14 +624,21 @@ scene("tout_arrive_a_la_fois", function(w)
 end)
 scene("evenement", function(w)
 	w.envoie("WorldEventState", {
-		boss = { { name = "Morvane, la Reine des Braises éteintes", phase = "apparition", minutesLeft = 12 } },
+		boss = {
+			{
+				name = "Morvane, la Reine des Braises éteintes",
+				phase = "apparition",
+				minutesLeft = 12,
+			},
+		},
 		seasons = {},
 	})
 	w.avance(1)
 end)
 scene("zone", function(w)
 	w.fait(function()
-		w.module("src/client/ui/DialoguePanel.lua").notify("Vous arrivez à Brèchemoulin, 1 234 écus de péage.")
+		w.module("src/client/ui/DialoguePanel.lua")
+			.notify("Vous arrivez à Brèchemoulin, 1 234 écus de péage.")
 	end)
 	w.avance(0.5)
 end)
@@ -588,11 +666,30 @@ local function parole(w, more)
 		job = "Marchand de curiosités et passeur de la rive nord",
 		text = "Vous voilà enfin. La cloche s'est fêlée cette nuit, et personne au village n'ose monter voir ce qui l'a frappée. Si vous y allez, emportez une lanterne : l'escalier n'a plus de rampe.",
 		quests = {
-			{ id = quests[1].id, title = quests[1].title, objective = "Rapporter 12 fragments de la cloche", status = "available", xp = 123456, ecus = 98765, level = 12 },
-			{ id = quests[2].id, title = quests[2].title, objective = "Vaincre 24 gélatins", status = "active", xp = 123456, ecus = 98765, level = 12 },
+			{
+				id = quests[1].id,
+				title = quests[1].title,
+				objective = "Rapporter 12 fragments de la cloche",
+				status = "available",
+				xp = 123456,
+				ecus = 98765,
+				level = 12,
+			},
+			{
+				id = quests[2].id,
+				title = quests[2].title,
+				objective = "Vaincre 24 gélatins",
+				status = "active",
+				xp = 123456,
+				ecus = 98765,
+				level = 12,
+			},
 		},
 		choices = {
-			{ label = "Parlez-moi de la cloche et de ceux qui l'ont fondue autrefois.", next = "a" },
+			{
+				label = "Parlez-moi de la cloche et de ceux qui l'ont fondue autrefois.",
+				next = "a",
+			},
 			{ label = "Au revoir." },
 		},
 		shop = true,
@@ -629,9 +726,21 @@ scene("dialogue_histoire", function(w)
 		text = "La cloche s'est fêlée cette nuit. Personne n'ose monter voir ce qui l'a frappée, et moi, je suis trop vieux pour l'escalier. Vous iriez ?",
 		position = w.env.Vector3.new(0, 5, 0),
 		options = {
-			{ exit = false, index = 1, text = "J'y vais tout de suite. Donnez-moi votre lanterne et la clé du clocher." },
-			{ exit = false, index = 2, text = "Qu'est-ce qui pourrait fêler une cloche de cette taille ?" },
-			{ exit = false, index = 3, text = "Je ne suis pas assez payé pour monter là-haut en pleine nuit." },
+			{
+				exit = false,
+				index = 1,
+				text = "J'y vais tout de suite. Donnez-moi votre lanterne et la clé du clocher.",
+			},
+			{
+				exit = false,
+				index = 2,
+				text = "Qu'est-ce qui pourrait fêler une cloche de cette taille ?",
+			},
+			{
+				exit = false,
+				index = 3,
+				text = "Je ne suis pas assez payé pour monter là-haut en pleine nuit.",
+			},
 			{ index = 4, text = "Au revoir.", exit = true },
 		},
 	})
@@ -694,7 +803,13 @@ scene("recompense_du_jour", function(w)
 		lastClaimDay = 0,
 		claimable = true,
 		secondsUntilNext = 3600,
-		reward = { ecus = 1234567, materials = { [w.donnees.forge.materials[1].id] = 1234, [w.donnees.forge.materials[2].id] = 12 } },
+		reward = {
+			ecus = 1234567,
+			materials = {
+				[w.donnees.forge.materials[1].id] = 1234,
+				[w.donnees.forge.materials[2].id] = 12,
+			},
+		},
 	})
 	w.avance(1)
 end, { fenetre = true })

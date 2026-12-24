@@ -233,8 +233,12 @@ function InventoryDoll.build(parent: Instance, order: number)
 		b.AutoButtonColor = false
 	end
 	local weight = math.clamp(#list / 200, 0, 1)
-	local weightLabel =
-		Theme.label(side, Texte.get("interfaces_sac_poids", math.floor(weight * 100)), 14, Theme.colors.muted)
+	local weightLabel = Theme.label(
+		side,
+		Texte.get("interfaces_sac_poids", math.floor(weight * 100)),
+		14,
+		Theme.colors.muted
+	)
 	weightLabel.LayoutOrder = 3
 	local _bar, setBar = Theme.bar(side, Theme.colors.good, 12)
 	setBar(weight)
@@ -257,12 +261,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 	Theme.listLayout(detailHost, 4)
 	if selected == nil then
 		selectedId = nil
-		Theme.label(
-			detailHost,
-			Texte.get("interfaces_sac_aide"),
-			15,
-			Theme.colors.muted
-		)
+		Theme.label(detailHost, Texte.get("interfaces_sac_aide"), 15, Theme.colors.muted)
 	else
 		local piece = ArmorData.byId[selected.defId]
 		local worn = equippedUids[selected.id] == true
@@ -275,7 +274,9 @@ function InventoryDoll.build(parent: Instance, order: number)
 			playerLevel = forge.playerLevel or 1,
 			actions = {
 				{
-					caption = if worn then Texte.get("interfaces_sac_retirer") else Texte.get("interfaces_sac_equiper"),
+					caption = if worn
+						then Texte.get("interfaces_sac_retirer")
+						else Texte.get("interfaces_sac_equiper"),
 					color = if worn then Theme.colors.accent else Theme.colors.good,
 					onClick = function()
 						if piece then
@@ -358,8 +359,12 @@ function InventoryDoll.build(parent: Instance, order: number)
 		local empty = Theme.label(root, Texte.get("interfaces_sac_vide"), 14, Theme.colors.muted)
 		empty.LayoutOrder = 5
 	end
-	local footer =
-		Theme.label(root, Texte.get("interfaces_sac_valeur", tostring(value)), 14, Theme.colors.muted)
+	local footer = Theme.label(
+		root,
+		Texte.get("interfaces_sac_valeur", tostring(value)),
+		14,
+		Theme.colors.muted
+	)
 	footer.LayoutOrder = 6
 
 	-- Pièces d'essai (créateur / Studio) : le serveur refuse tout autre joueur.

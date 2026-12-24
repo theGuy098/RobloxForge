@@ -84,9 +84,12 @@ function WorldEventBanner.start()
 	local wanted = false
 	local function sync()
 		holder.Visible = wanted
-			and not (touch and HudLayout.outranked("WorldEventVisible", function(name: string)
-				return player:GetAttribute(name) == true
-			end))
+			and not (
+				touch
+				and HudLayout.outranked("WorldEventVisible", function(name: string)
+					return player:GetAttribute(name) == true
+				end)
+			)
 	end
 	WorldEventController.onChanged(function(state: WorldEventController.WorldEventState)
 		local text = textOf(state)

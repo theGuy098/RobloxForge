@@ -76,6 +76,8 @@ local function simulate(options)
 		problems = {},
 		opened = {},
 	}
+	-- Un ennemi au-dessus du joueur fait plus mal (même règle que MonsterAI.damageFraction).
+	local gap = 1 + math.max(0, run.level - options.level) * MonsterAIData.damage.perLevelGap
 	local bots, foes = {}, {}
 	local handle
 
@@ -111,7 +113,8 @@ local function simulate(options)
 							* (if foe.elite then 1.6 else 1),
 						damage = MonsterAIData.damage.baseFraction
 							* info.damageFactor
-							* event.damage,
+							* event.damage
+							* gap,
 						next = now + 2 + rng() * FOE_PERIOD,
 						hitters = {},
 					}
@@ -159,7 +162,7 @@ local function simulate(options)
 					if event.parry and rng() < b.skill.parry then
 						handle(DungeonRun.parried(run, userId, now))
 					else
-						b.hp -= event.damage
+						b.hp -= event.damage * gap
 					end
 				end
 			end

@@ -356,7 +356,12 @@ function Faux.monde(options)
 		elseif kind == "DeviceSafeInsets" then
 			return { x0 = insets.left, y0 = 0, x1 = w - insets.right, y1 = h - insets.bottom }
 		elseif kind == "TopbarSafeInsets" then
-			return { x0 = insets.left + Faux.TOPBAR_LEFT, y0 = 0, x1 = w - insets.right, y1 = insets.top }
+			return {
+				x0 = insets.left + Faux.TOPBAR_LEFT,
+				y0 = 0,
+				x1 = w - insets.right,
+				y1 = insets.top,
+			}
 		end
 		return { x0 = insets.left, y0 = insets.top, x1 = w - insets.right, y1 = h - insets.bottom }
 	end
@@ -415,7 +420,9 @@ function Faux.monde(options)
 			-- Caché : taille déduite des seules propriétés.
 			if key == "AbsoluteSize" and Layout.GUI[class] then
 				local size, host = inst.Size, Vector2.zero
-				if parent and (Layout.GUI[data(parent).class] or data(parent).class == "ScreenGui") then
+				if
+					parent and (Layout.GUI[data(parent).class] or data(parent).class == "ScreenGui")
+				then
 					host = geometryOf(parent, "AbsoluteSize")
 				end
 				return Vector2.new(
@@ -455,7 +462,8 @@ function Faux.monde(options)
 		elseif methods[key] then
 			return methods[key]
 		elseif
-			GEOMETRY[key] and (Layout.GUI[d.class] or d.class == "ScreenGui" or string.find(d.class, "^UI"))
+			GEOMETRY[key]
+			and (Layout.GUI[d.class] or d.class == "ScreenGui" or string.find(d.class, "^UI"))
 		then
 			return geometryOf(inst, key)
 		elseif EVENTS[key] then
@@ -489,8 +497,9 @@ function Faux.monde(options)
 			return
 		end
 		if key == "IgnoreGuiInset" then
-			d.props.ScreenInsets =
-				if value then Enum.ScreenInsets.DeviceSafeInsets else Enum.ScreenInsets.CoreUISafeInsets
+			d.props.ScreenInsets = if value
+				then Enum.ScreenInsets.DeviceSafeInsets
+				else Enum.ScreenInsets.CoreUISafeInsets
 		end
 		if Layout.GUI[d.class] and key ~= "Name" and value ~= nil then
 			local known, default = defaultOf(d.class, key)
@@ -623,7 +632,8 @@ function Faux.monde(options)
 	function methods:Clone()
 		local d, copy = data(self), new(data(self).class)
 		local c = data(copy)
-		c.props, c.attributes, c.tags = table.clone(d.props), table.clone(d.attributes), table.clone(d.tags)
+		c.props, c.attributes, c.tags =
+			table.clone(d.props), table.clone(d.attributes), table.clone(d.tags)
 		for _, child in d.children do
 			setParent(child:Clone(), copy)
 		end
@@ -752,7 +762,9 @@ function Faux.monde(options)
 	data(terrain).souple = true
 	terrain.Name = "Terrain"
 	for _, name in { "WaterColor", "WaterTransparency" } do
-		data(terrain).props[name] = if name == "WaterColor" then roblox.Color3.new(0, 0.3, 0.5) else 0.3
+		data(terrain).props[name] = if name == "WaterColor"
+			then roblox.Color3.new(0, 0.3, 0.5)
+			else 0.3
 	end
 	setParent(terrain, workspace)
 
@@ -773,7 +785,9 @@ function Faux.monde(options)
 		KeyboardEnabled = not touch,
 		MouseEnabled = not touch,
 		GamepadEnabled = false,
-		PreferredInput = if touch then Enum.PreferredInput.Touch else Enum.PreferredInput.KeyboardAndMouse,
+		PreferredInput = if touch
+			then Enum.PreferredInput.Touch
+			else Enum.PreferredInput.KeyboardAndMouse,
 		GetMouseLocation = always(Vector2.new(options.width / 2, options.height / 2)),
 		GetLastInputType = always(
 			if touch then Enum.UserInputType.Touch else Enum.UserInputType.MouseMovement
@@ -1116,7 +1130,14 @@ function Faux.monde(options)
 	end
 
 	-- KeyCode.Unknown manque à la base de Lune.
-	local keyCodes = setmetatable({ Unknown = { Name = "Unknown", Value = 0, __type = "EnumItem" } }, { __index = function(_, name) return Enum.KeyCode[name] end })
+	local keyCodes = setmetatable(
+		{ Unknown = { Name = "Unknown", Value = 0, __type = "EnumItem" } },
+		{
+			__index = function(_, name)
+				return Enum.KeyCode[name]
+			end,
+		}
+	)
 	env.Enum = setmetatable({ KeyCode = keyCodes }, {
 		__index = function(_, name)
 			return Enum[name]
@@ -1163,7 +1184,9 @@ function Faux.monde(options)
 			for _, f in world.rendus do
 				task.spawn(f, STEP)
 			end
-			for _, name in { "PreRender", "RenderStepped", "PreSimulation", "Heartbeat", "PostSimulation" } do
+			for _, name in
+				{ "PreRender", "RenderStepped", "PreSimulation", "Heartbeat", "PostSimulation" }
+			do
 				fire(services.RunService, name, STEP)
 			end
 			for _, watch in geometryWatch do

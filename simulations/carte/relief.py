@@ -454,6 +454,7 @@ MONTAGNE = {"couronne_blanche": 1.0, "verte_demesure": 1.0, "confins_brises": 1.
 PIED, GAIN, CRETES = 450.0, 0.95, 120.0   # altitude où l'accentuation commence, gain au-dessus, arêtes ajoutées (studs)
 SOMMET = 2800.0                           # plus haut point du continent
 VOLCAN = {"x": 11000.0, "z": 5250.0, "haut": 2230.0, "large": 1500.0, "levre": 330.0, "fond": 1580.0}
+PELERINS = {"bas": (11000.0, -19390.0, 30.0), "haut": (11060.0, -17110.0, 2000.0), "demi": 470.0}  # x, z, y du versant
 BIBLIOTHEQUE_Y = 103.0                    # altitude officielle du quartier des Savoirs
 CATHEDRALE_Y = 2000.0                     # au-dessus de la mer de nuages (1 400 à 1 600)
 DUNES = {"part": 0.29, "longueur": 430.0, "hauteur": 40.0, "vent": math.radians(28)}  # part de la Mer de Sable
@@ -531,6 +532,18 @@ def retoucher_monde(h):
     eperon = 150.0 * (1.0 - 1.3 * np.abs(fbm(1.8, 30, 100, 92))) * lisse01(60.0, 700.0, bord)
     bas = CATHEDRALE_Y - bord * np.clip(relief_, 0.65, 1.7) + eperon
     g = np.where(bord < 2600, np.minimum(np.maximum(g, bas), CATHEDRALE_Y + bord * 1.1), g)
+
+    # Versant de la Montée des Pèlerins : un plan incliné entre deux murs de roche, que les lacets de
+    # tracer_routes.py gravissent à pente constante sans tranchée ni remblai.
+    (ax_, az_, ay_), (bx_, bz_, by_) = PELERINS["bas"], PELERINS["haut"]
+    longue = math.hypot(bx_ - ax_, bz_ - az_)
+    ux_, uz_ = (bx_ - ax_) / longue, (bz_ - az_) / longue
+    avance = ((xw - ax_) * ux_ + (zw - az_) * uz_) / longue
+    cote = np.abs((xw - ax_) * uz_ - (zw - az_) * ux_)
+    plan_ = ay_ + (by_ - ay_) * np.clip(avance, 0, 1)
+    prise = (1 - lisse01(PELERINS["demi"] + 60.0, PELERINS["demi"] + 520.0, cote)) * lisse01(-0.14, -0.02, avance) * (1 - lisse01(1.10, 1.28, avance))
+    g = g + (plan_ - g) * prise
+    json.dump(PELERINS, open(os.path.join(DOCS, "versant_pelerins.json"), "w", encoding="utf-8"))
 
     # La Grande Bibliothèque : une assise de plain-pied avec le quartier des Savoirs, talus doux.
     bib = next(b for b in OFFICIEL["batiments_geants"] if b["id"] == "bibliotheque")

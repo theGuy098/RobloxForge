@@ -67,8 +67,12 @@ local function row(
 	label.AutomaticSize = Enum.AutomaticSize.None
 	label.TextYAlignment = Enum.TextYAlignment.Center
 	if caption ~= nil and action ~= nil then
-		local button =
-			Theme.button(line, caption, color or Theme.colors.accent, UDim2.fromOffset(112, if PageManager.touch then Theme.touchSize else 36))
+		local button = Theme.button(
+			line,
+			caption,
+			color or Theme.colors.accent,
+			UDim2.fromOffset(112, if PageManager.touch then Theme.touchSize else 36)
+		)
 		button.AnchorPoint = Vector2.new(1, 0.5)
 		button.Position = UDim2.new(1, -6, 0.5, 0)
 		button.Activated:Connect(action)

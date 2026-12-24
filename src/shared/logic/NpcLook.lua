@@ -19,6 +19,22 @@ export type Part = {
 	color: Color,
 	material: string,
 }
+-- Visage et tenue imposés à un personnage écrit à la main (habitants nommés du Val d'Aube, shared/data/NpcValDAube).
+-- Chaque champ absent reste tiré de l'identifiant. Couleurs : { r, g, b }. `extras` : détails en plus, tous posés.
+export type Signature = {
+	skin: Color?,
+	hair: Color?,
+	eye: Color?,
+	cloth: Color?,
+	legs: Color?,
+	accent: Color?,
+	hairStyle: string?,
+	beard: string?,
+	headwear: string?,
+	garment: string?,
+	cape: boolean?,
+	extras: { string }?,
+}
 export type Input = {
 	id: string,
 	role: string,
@@ -28,6 +44,7 @@ export type Input = {
 	-- Lieu d'habitation : donne la palette de la ville (NpcLook.cityPalettes).
 	place: string?,
 	look: { cloth: Color, legs: Color, body: number },
+	signature: Signature?,
 }
 export type Look = {
 	trade: string,
@@ -1011,6 +1028,24 @@ function NpcLook.describe(npc: Input): Look
 		or trade == "intendant"
 		or random(10) == 1
 
+	-- Signature écrite à la main : elle passe après tous les tirages, donc le reste de l'apparence ne bouge pas.
+	local signature = npc.signature
+	if signature ~= nil then
+		skin = signature.skin or skin
+		hair = signature.hair or hair
+		eye = signature.eye or eye
+		cloth = signature.cloth or cloth
+		legs = signature.legs or legs
+		accent = signature.accent or accent
+		hairStyle = signature.hairStyle or hairStyle
+		beard = if female then "aucune" else signature.beard or beard
+		headwear = signature.headwear or headwear
+		garment = signature.garment or garment
+		if signature.cape ~= nil then
+			cape = signature.cape
+		end
+	end
+
 	local gloves = trade == "garde"
 		or trade == "forgeron"
 		or trade == "chasseur"
@@ -1163,15 +1198,23 @@ function NpcLook.describe(npc: Input): Look
 			table.insert(extras, kind)
 		end
 	end
-	extra("lunettes", 3, 14)
+	if signature ~= nil and signature.extras ~= nil then
+		for _, kind in signature.extras do
+			if room(3) then
+				addExtra(add, kind, accent, leather)
+				table.insert(extras, kind)
+			end
+		end
+	end
+	extra("lunettes", 3, if signature ~= nil then 0 else 14)
 	if female then
-		extra("boucles_oreilles", 2, 30)
+		extra("boucles_oreilles", 2, if signature ~= nil then 0 else 30)
 	end
 	if trade ~= "garde" then
 		if garment == "tunique" and apron == nil then
-			extra("gilet", 2, 30)
+			extra("gilet", 2, if signature ~= nil then 0 else 30)
 		end
-		extra("echarpe", 2, 22)
+		extra("echarpe", 2, if signature ~= nil then 0 else 22)
 	end
 
 	cape = cape and room(3)

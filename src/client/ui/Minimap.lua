@@ -325,7 +325,9 @@ function Minimap.start()
 	local cartoucheName = if continentMode
 		then Texte.get("interfaces_carte_cartouche")
 		else Strings.get("map_cartouche_local")
-	local mapTitle = if continentMode then Texte.get("interfaces_carte_title") else Strings.get("map_title_local")
+	local mapTitle = if continentMode
+		then Texte.get("interfaces_carte_title")
+		else Strings.get("map_title_local")
 
 	-- Tracé d'une image : relief du continent, ou relevé du monde local (grille remplie par le sampler).
 	local function render(opts: MapRender.Options, sink: MapRender.Sink): MapRender.Handle
@@ -903,8 +905,12 @@ function Minimap.start()
 	yesButton.AnchorPoint = Vector2.new(0.5, 1)
 	yesButton.Position = UDim2.new(0.28, 0, 1, -16)
 	yesButton.ZIndex = 42
-	local noButton =
-		Theme.button(dialog, Texte.get("interfaces_carte_no"), Theme.colors.bad, UDim2.fromOffset(130, DIALOG_BUTTON_HEIGHT))
+	local noButton = Theme.button(
+		dialog,
+		Texte.get("interfaces_carte_no"),
+		Theme.colors.bad,
+		UDim2.fromOffset(130, DIALOG_BUTTON_HEIGHT)
+	)
 	noButton.AnchorPoint = Vector2.new(0.5, 1)
 	noButton.Position = UDim2.new(0.72, 0, 1, -16)
 	noButton.ZIndex = 42

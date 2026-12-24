@@ -39,6 +39,7 @@ local SkillBar = {}
 type Slot = {
 	button: TextButton,
 	name: TextLabel,
+	key: TextLabel?,
 	shade: Frame,
 	timer: TextLabel,
 	stroke: UIStroke,
@@ -220,10 +221,11 @@ function SkillBar.start()
 		timer.TextStrokeTransparency = 0.2
 		timer.ZIndex = 3
 
+		local key: TextLabel? = nil
 		if not touch then
-			local key = Theme.label(button, tostring(index), 11, Theme.colors.warn)
-			key.Position = UDim2.fromOffset(5, 2)
-			key.ZIndex = 4
+			key = Theme.label(button, tostring(index), 11, Theme.colors.warn)
+			(key :: TextLabel).Position = UDim2.fromOffset(5, 2);
+			(key :: TextLabel).ZIndex = 4
 		end
 
 		button.Activated:Connect(function()
@@ -232,6 +234,7 @@ function SkillBar.start()
 		slots[index] = {
 			button = button,
 			name = name,
+			key = key,
 			shade = shade,
 			timer = timer,
 			stroke = stroke,
@@ -254,13 +257,17 @@ function SkillBar.start()
 		slot.name.TextColor3 = if unavailable
 			then TouchMode.color(style.unavailableCaption)
 			else Theme.colors.text
-		-- Le nom d'une capacité en recharge reste lisible (l'ancien 0,7 le rendait presque invisible).
-		slot.name.TextTransparency = if state == "cooling" then 0.4 else 0
+		-- En recharge, le compteur seul : le nom écrit dessous rendait les deux illisibles.
+		slot.name.Visible = state ~= "cooling"
 		slot.name.TextStrokeTransparency = if unavailable then 0.2 else 0.5
 		slot.stroke.Transparency = if unavailable then 0.45 else 0
 		-- Verrouillé : le nom reste lisible en haut et « Niv. N » se range dessous en 12 px. Écrits l'un sur
 		-- l'autre (nom + « Niv. 5 » en 20 px), ils devenaient illisibles (mesuré à l'essai complet sur 666 x 374).
 		local locked = state == "locked"
+		-- La touche d'une capacité verrouillée ne sert pas encore : la place revient au nom.
+		if slot.key ~= nil then
+			slot.key.Visible = not locked
+		end
 		slot.name.Size = if locked
 			then UDim2.new(1, -6, LOCKED_NAME_SHARE, -3)
 			else UDim2.new(1, -6, 1, -6)

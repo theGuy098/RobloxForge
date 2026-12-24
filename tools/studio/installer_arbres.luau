@@ -37,7 +37,6 @@ local MARGE_RECOLTE = 14 -- studs autour d'un gisement
 local PENTE_MAX = 0.80 -- composante verticale minimale de la normale du sol
 local COTE = 1440 -- studs : demi-côté utile du monde
 local ENFOUI = 0.35 -- studs : pied légèrement enterré, aucune racine ne flotte sur une pente
-local HAUTEUR_COLLISION = 9 -- studs : un joueur ne grimpe pas dans le feuillage
 -- Rayon des troncs (studs), repris du générateur, et facteur par âge.
 local TRONCS = {
 	erable_fourchu = 0.74,
@@ -61,7 +60,6 @@ local TRONCS = {
 	sapin = 0.66,
 	epicea = 0.58,
 }
-local AGES = { ["01"] = 0.5, ["02"] = 1, ["03"] = 1, ["04"] = 1.42 }
 local TRIS = { proche = 3658, moyen = 977, loin = 317 } -- moyennes de la série (arbres.json)
 
 local Workspace, RS, SS =
@@ -110,6 +108,17 @@ local ROLES = {
 -- contre-jour (essais 1531 à 1536). L'ombre au sol garde ses trous de lumière et coûte la moitié.
 local PORTE_OMBRE = { Tronc = true, Tronc_clair = true, Feuilles_lumiere = true }
 
+local POUSSE = 4 -- studs : une pousse plus basse se traverse
+-- Un tronc arrête le joueur suivant sa vraie forme, fourche et racines comprises ; aucun bloc invisible autour.
+local function rendreSolide(p)
+	local forme = game:GetService("AssetService"):CreateMeshPartAsync(
+		p.MeshContent,
+		{ CollisionFidelity = Enum.CollisionFidelity.PreciseConvexDecomposition }
+	)
+	p:ApplyMesh(forme)
+	p.CanCollide, p.CanQuery = true, true
+end
+
 local function preparer(source, nom)
 	local m = Instance.new("Model")
 	m.Name = nom
@@ -130,7 +139,9 @@ local function preparer(source, nom)
 		p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery = true, false, false, false
 		p.Material = Enum.Material.SmoothPlastic
 		p.CastShadow = PORTE_OMBRE[role] == true
-		p.CollisionFidelity = Enum.CollisionFidelity.Box
+		if string.sub(role, 1, 5) == "Tronc" and p.Size.Y >= POUSSE then
+			rendreSolide(p)
+		end
 		if string.sub(role, 1, 5) == "Feuil" or role == "Fleurs" then
 			local sa = Instance.new("SurfaceAppearance")
 			sa.ColorMap = PLANCHE
@@ -366,16 +377,13 @@ local function poser(modele, biome, voisin, melange, position, echelle, dossier,
 	m:SetAttribute("Melange", melange)
 	m:SetAttribute("Pose", marque)
 	Coloration.appliquer(m, Coloration.pour(biome, g, voisin, melange))
-	local essence, age = string.sub(modele, 1, -4), string.sub(modele, -2)
-	local r = TRONCS[essence] * AGES[age]
-	local tronc = Instance.new("Part")
-	tronc.Name = "Collision"
-	tronc.Size = Vector3.new(r * 2.1, HAUTEUR_COLLISION, r * 2.1)
-	tronc.CFrame = CFrame.new(0, HAUTEUR_COLLISION / 2, 0)
-	tronc.Transparency, tronc.Anchored, tronc.CastShadow = 1, true, false
-	tronc.Parent = m
 	m.WorldPivot = CFrame.new()
 	m:ScaleTo(echelle)
+	for _, q in m:GetChildren() do
+		if q:IsA("BasePart") and q.CanCollide and q.Size.Y < POUSSE then
+			q.CanCollide, q.CanQuery = false, false
+		end
+	end
 	m:PivotTo(CFrame.new(position - Vector3.yAxis * ENFOUI) * CFrame.Angles(0, (g % 628) / 100, 0))
 	m.Parent = dossier
 	CollectionService:AddTag(m, "ArbrePremium")

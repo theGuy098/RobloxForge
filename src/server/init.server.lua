@@ -1,5 +1,10 @@
 --!strict
--- Point d'entrée serveur : affiche l'avancement dans la console, puis démarre les services.
+-- Point d'entrée serveur. Le profil de démarrage (ServerConfig.profiles) dit quoi lancer ; chaque service part dans
+-- son propre fil, protégé : absent, en panne ou en attente, il n'arrête pas les autres et son erreur est écrite.
+--   startFeature("drapeau", "Nom", chargeur) : démarre si le drapeau est allumé ;
+--   service("Nom", chargeur) : démarre si le profil cite ce nom dans `services`.
+-- Les `require` restent DANS les chargeurs : un module que le profil n'utilise pas peut manquer dans la place.
+-- tools/demarrage/manifeste.luau lit ces blocs pour savoir quels modules envoyer.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -7,73 +12,70 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ServerConfig = require(Shared.data.ServerConfig)
-local StatusReport = require(Shared.logic.StatusReport)
-
+local Demarrage = require(Shared.logic.Demarrage)
 local AuditLog = require(script.services.AuditLog)
--- Services récents, non encore éprouvés en Studio : leur échec ne doit jamais empêcher le serveur de démarrer.
-local function optional(name: string, loader: () -> any): any
-	local ok, result = pcall(loader)
-	if not ok then
-		warn("[RobloxForge] service optionnel indisponible : " .. name .. " : " .. tostring(result))
-		return nil
-	end
-	return result
-end
-local AntiCheatService = optional("AntiCheatService", function()
-	return require(script.services.AntiCheatService)
-end)
-local ErrorTelemetryService = optional("ErrorTelemetryService", function()
-	return require(script.services.ErrorTelemetryService)
-end)
-local BootstrapService = require(script.services.BootstrapService)
-local BridgeService = require(script.services.BridgeService)
-local FinisherService = require(script.services.FinisherService)
-local ClassService = require(script.services.ClassService)
-local ChestService = require(script.services.ChestService)
-local DestinyService = require(script.services.DestinyService)
-local GatherService = require(script.services.GatherService)
-local PoiService = require(script.services.PoiService)
-local CraftingService = require(script.services.CraftingService)
-local ForgeService = require(script.services.ForgeService)
-local CombatActionService = require(script.services.CombatActionService)
-local GreyboxService = require(script.services.GreyboxService)
-local LoadoutService = require(script.services.LoadoutService)
-local ShopService = require(script.services.ShopService)
-local ArmorModelService = require(script.services.ArmorModelService)
-local SkillService = require(script.services.SkillService)
-local MarketService = require(script.services.MarketService)
-local MapTeleportService = require(script.services.MapTeleportService)
-local RespawnService = require(script.services.RespawnService)
-local NpcService = require(script.services.NpcService)
-local WorldService = require(script.services.WorldService)
-local TerrainService = require(script.services.TerrainService)
-local PlateauService = require(script.services.PlateauService)
-local CaveService = require(script.services.CaveService)
-local CityService = require(script.services.CityService)
-local PlayerService = require(script.services.PlayerService)
-local ProgressionService = require(script.services.ProgressionService)
 local RemoteService = require(script.remotes.RemoteService)
-local ServerCategoryService = require(script.services.ServerCategoryService)
 
-for _, line in StatusReport.lines() do
-	print(line)
+-- Au-delà, un service encore en train de démarrer est signalé (il attend sans doute un objet absent de la place).
+local SLOW_START_SECONDS = 20
+
+local profile = ServerConfig.profiles[ServerConfig.profile]
+local wanted = Demarrage.set(profile.services)
+local launcher = Demarrage.new({
+	spawn = task.spawn :: any,
+	log = function(message: string)
+		warn("[RobloxForge] " .. message)
+	end,
+})
+
+local function startFeature(flag: string, name: string, loader: () -> any)
+	if ServerConfig.features[flag] then
+		launcher.run(name, loader)
+	end
+end
+
+local function service(name: string, loader: () -> any)
+	if wanted[name] then
+		launcher.run(name, loader)
+	end
 end
 
 AuditLog.configure(ServerConfig.audit.bufferSize)
-
 RemoteService.start({ enableDebug = RunService:IsStudio() })
--- Services activables par drapeau (ServerConfig.features), chargés et démarrés en protégé.
-local function startFeature(flag: string, name: string, loader: () -> any)
-	if not ServerConfig.features[flag] then
-		return
-	end
-	local ok, err = pcall(function()
-		loader().start()
-	end)
-	if not ok then
-		warn("[RobloxForge] " .. name .. " : " .. tostring(err))
-	end
-end
+
+-- Informations publiques du serveur. La catégorie (Cercle) reste cachée au joueur.
+RemoteService.on("GetServerInfo", function(_: Player): any
+	return {
+		players = #Players:GetPlayers(),
+		maxPlayers = ServerConfig.matchmaking.serverSize,
+		serverTime = os.time(),
+	}
+end)
+
+RemoteService.on("DebugEcho", function(_: Player, text: string, number: number): any
+	return { text = text, number = number }
+end)
+
+-- 1. Surveillance.
+service("AntiCheatService", function()
+	return require(script.services.AntiCheatService)
+end)
+service("ErrorTelemetryService", function()
+	local ErrorTelemetryService = require(script.services.ErrorTelemetryService)
+	return {
+		start = function()
+			RemoteService.on(
+				"ReportClientError",
+				function(player: Player, message: string, trace: string)
+					pcall(ErrorTelemetryService.recordClient, player, message, trace)
+				end
+			)
+			ErrorTelemetryService.start()
+		end,
+	}
+end)
+
+-- 2. Fonctions à drapeau.
 startFeature("social", "PartyService", function()
 	return require(script.services.PartyService)
 end)
@@ -83,56 +85,44 @@ end)
 startFeature("liveOps", "LiveOpsService", function()
 	return require(script.services.LiveOpsService)
 end)
-local RewardService: any = nil
-if ServerConfig.features.rewards then
-	local okLoad, loaded = pcall(function()
-		return require(script.services.RewardService)
-	end)
-	if okLoad then
-		RewardService = loaded
-	else
-		warn("[RobloxForge] RewardService : " .. tostring(loaded))
-	end
-end
 startFeature("rewards", "RewardService", function()
-	return RewardService
+	return require(script.services.RewardService)
 end)
--- Achats : démarrés seulement derrière le drapeau (aucun produit n'est configuré tant que MonetisationData est vide).
-if ServerConfig.features.monetisation then
-	local ok, err = pcall(function()
-		local DataService = require(script.persistence.DataService)
-		local Receipt = require(Shared.logic.Receipt)
-		local PurchaseService = require(script.services.PurchaseService)
-		PurchaseService.start({
-			load = function(userId: number)
-				local player = Players:GetPlayerByUserId(userId)
-				local data = if player ~= nil then DataService.get(player) else nil
-				if data == nil then
-					return nil -- profil non chargé : Roblox rejouera le reçu
-				end
-				return Receipt.deserialize((data :: any).monetisation)
-			end,
-			save = function(userId: number, state): boolean
-				local player = Players:GetPlayerByUserId(userId)
-				local data: any = if player ~= nil then DataService.get(player) else nil
-				if player == nil or data == nil then
+-- Achats : aucun produit n'est configuré tant que MonetisationData est vide.
+startFeature("monetisation", "PurchaseService", function()
+	return {
+		start = function()
+			local DataService = require(script.persistence.DataService)
+			local Receipt = require(Shared.logic.Receipt)
+			local PurchaseService = require(script.services.PurchaseService)
+			PurchaseService.start({
+				load = function(userId: number)
+					local player = Players:GetPlayerByUserId(userId)
+					local data = if player ~= nil then DataService.get(player) else nil
+					if data == nil then
+						return nil -- profil non chargé : Roblox rejouera le reçu
+					end
+					return Receipt.deserialize((data :: any).monetisation)
+				end,
+				save = function(userId: number, state): boolean
+					local player = Players:GetPlayerByUserId(userId)
+					local data: any = if player ~= nil then DataService.get(player) else nil
+					if player == nil or data == nil then
+						return false
+					end
+					local previous = data.monetisation
+					data.monetisation = Receipt.serialize(state)
+					local flushOk, confirmed = pcall(DataService.flush, player)
+					if flushOk and confirmed == true then
+						return true
+					end
+					data.monetisation = previous -- annule : un rejeu doit pouvoir réussir
 					return false
-				end
-				local previous = data.monetisation
-				data.monetisation = Receipt.serialize(state)
-				local flushOk, confirmed = pcall(DataService.flush, player)
-				if flushOk and confirmed == true then
-					return true
-				end
-				data.monetisation = previous -- annule : un rejeu doit pouvoir réussir
-				return false
-			end,
-		})
-	end)
-	if not ok then
-		warn("[RobloxForge] PurchaseService : " .. tostring(err))
-	end
-end
+				end,
+			})
+		end,
+	}
+end)
 startFeature("mounts", "MountService", function()
 	return require(script.services.MountService)
 end)
@@ -144,6 +134,7 @@ startFeature("quests", "QuestService", function()
 end)
 startFeature("dialogue", "DialogueService", function()
 	local DialogueService = require(script.services.DialogueService)
+	local NpcService = require(script.services.NpcService)
 	return {
 		start = function()
 			DialogueService.start({ positionOf = NpcService.positionOfId })
@@ -192,6 +183,7 @@ end)
 startFeature("worldState", "WorldStateService", function()
 	return require(script.services.WorldStateService)
 end)
+-- Chantiers et villes attaquées vivent dans l'état commun : sans `worldState`, rien à faire.
 if ServerConfig.features.worldState then
 	startFeature("chantiers", "ChantierService", function()
 		return {
@@ -229,112 +221,105 @@ if ServerConfig.features.worldState then
 		}
 	end)
 end
-if AntiCheatService then
-	local ok, err = pcall(AntiCheatService.start)
-	if not ok then
-		warn("[RobloxForge] AntiCheatService : " .. tostring(err))
-	end
-end
-if ErrorTelemetryService then
-	local ok, err = pcall(ErrorTelemetryService.start)
-	if not ok then
-		warn("[RobloxForge] ErrorTelemetryService : " .. tostring(err))
-	end
-	RemoteService.on("ReportClientError", function(player: Player, message: string, trace: string)
-		pcall(ErrorTelemetryService.recordClient, player, message, trace)
+
+-- 3. Socle du jeu.
+service("ProgressionService", function()
+	return require(script.services.ProgressionService)
+end)
+service("ClassService", function()
+	return require(script.services.ClassService)
+end)
+service("ForgeService", function()
+	return require(script.services.ForgeService)
+end)
+service("CraftingService", function()
+	return require(script.services.CraftingService)
+end)
+service("ChestService", function()
+	return require(script.services.ChestService)
+end)
+service("DestinyService", function()
+	return require(script.services.DestinyService)
+end)
+service("GatherService", function()
+	return require(script.services.GatherService)
+end)
+service("PoiService", function()
+	return require(script.services.PoiService)
+end)
+service("MarketService", function()
+	return require(script.services.MarketService)
+end)
+service("LoadoutService", function()
+	return require(script.services.LoadoutService)
+end)
+service("ShopService", function()
+	return require(script.services.ShopService)
+end)
+service("ArmorModelService", function()
+	return require(script.services.ArmorModelService)
+end)
+service("CombatActionService", function()
+	return require(script.services.CombatActionService)
+end)
+service("SkillService", function()
+	return require(script.services.SkillService)
+end)
+service("FinisherService", function()
+	return require(script.services.FinisherService)
+end)
+service("NpcService", function()
+	return require(script.services.NpcService)
+end)
+service("MapTeleportService", function()
+	return require(script.services.MapTeleportService)
+end)
+service("RespawnService", function()
+	return require(script.services.RespawnService)
+end)
+-- Ancien monde : seulement avec le profil `ancien`, jamais dans la place de la refonte.
+if profile.oldWorld then
+	launcher.run("AncienMonde", function()
+		return require(script.AncienMonde)
 	end)
 end
-
--- Informations publiques du serveur. La catégorie (Cercle) reste cachée au joueur.
-RemoteService.on("GetServerInfo", function(_: Player): any
-	return {
-		players = #Players:GetPlayers(),
-		maxPlayers = ServerConfig.matchmaking.serverSize,
-		serverTime = os.time(),
-	}
+service("ServerCategoryService", function()
+	return require(script.services.ServerCategoryService)
 end)
 
-RemoteService.on("DebugEcho", function(_: Player, text: string, number: number): any
-	return { text = text, number = number }
-end)
-
-PlayerService.onReady(function(player, data)
-	print(string.format("[RobloxForge] %s prêt (niveau %d)", player.Name, data.level))
-	ServerCategoryService.assess(player, data)
-	ProgressionService.pushInitial(player)
-	ClassService.pushInitial(player)
-	ForgeService.pushInitial(player)
-	CraftingService.pushInitial(player)
-	ChestService.pushInitial(player)
-	DestinyService.pushInitial(player)
-	if RewardService then
-		pcall(RewardService.pushInitial, player)
-	end
-end)
-
-PlayerService.onLeaving(function(player)
-	MarketService.forget(player)
-	RemoteService.forget(player)
-	SkillService.forget(player)
-	CraftingService.forget(player)
-	ServerCategoryService.playerLeft(player)
-	if RewardService then
-		pcall(RewardService.forget, player)
-	end
-end)
-
-ProgressionService.start()
-ClassService.start()
-ForgeService.start()
-CraftingService.start()
-ChestService.start()
-DestinyService.start()
-GatherService.start()
-PoiService.start()
-MarketService.start()
-LoadoutService.start()
-ShopService.start()
-ArmorModelService.start()
-CombatActionService.start()
-SkillService.start()
-FinisherService.start()
-NpcService.start()
-MapTeleportService.start()
-RespawnService.start()
-local world = workspace:FindFirstChild("World")
-local bootstrapped = false
-if world == nil and ServerConfig.bootstrapWorld then
-	world, bootstrapped = BootstrapService.ensureWorld()
-end
-if world then
-	WorldService.start(world)
-	if world:GetAttribute("Continent") then
-		TerrainService.start({ generateStart = bootstrapped })
-		if bootstrapped then
-			BootstrapService.start(TerrainService)
-		end
-		PlateauService.start()
-		CaveService.start()
-		if ServerConfig.features.cliffWalls then
-			local ok, err = pcall(function()
-				require(script.services.CliffWallService).start()
-			end)
-			if not ok then
-				warn("[RobloxForge] CliffWallService : " .. tostring(err))
-			end
-		end
-		CityService.start()
-		NpcService.spawnWorld()
-		BridgeService.start()
-	end
+-- 4. Profils des joueurs, en dernier : chaque service est déjà prêt à recevoir le premier arrivé. Un profil de
+-- démarrage sans ProgressionService (la balade) ne lit et n'écrit aucune sauvegarde.
+if wanted.ProgressionService then
+	launcher.run("PlayerService", function()
+		local PlayerService = require(script.services.PlayerService)
+		PlayerService.onReady(function(player, data)
+			print(string.format("[RobloxForge] %s prêt (niveau %d)", player.Name, data.level))
+			launcher.each("assess", player, data)
+			launcher.each("pushInitial", player)
+		end)
+		PlayerService.onLeaving(function(player)
+			launcher.each("forget", player)
+			launcher.each("playerLeft", player)
+			RemoteService.forget(player)
+		end)
+		return PlayerService
+	end)
 else
-	GreyboxService.start()
+	Players.PlayerRemoving:Connect(RemoteService.forget)
 end
-ServerCategoryService.start()
-PlayerService.start()
 
+task.delay(SLOW_START_SECONDS, function()
+	for _, name in launcher.named("en_cours") do
+		warn("[RobloxForge] " .. name .. " : démarrage toujours en attente")
+	end
+end)
 print(
-	"[RobloxForge] Phases 3 à 7 : persistance, remotes, progression, classes, forge, artisanat et prototype gris démarrés"
+	string.format(
+		"[RobloxForge] profil « %s » : %d services démarrés, %d en erreur",
+		ServerConfig.profile,
+		#launcher.named("demarre"),
+		#launcher.named("erreur")
+	)
 )
 
 -- À chaque (ré)apparition, le moteur charge d'abord ce qui entoure le personnage : sans cela, après une
@@ -349,7 +334,7 @@ local function streamAroundSpawn(player: Player)
 		end
 	end)
 end
-game:GetService("Players").PlayerAdded:Connect(streamAroundSpawn)
-for _, existing in game:GetService("Players"):GetPlayers() do
+Players.PlayerAdded:Connect(streamAroundSpawn)
+for _, existing in Players:GetPlayers() do
 	streamAroundSpawn(existing)
 end

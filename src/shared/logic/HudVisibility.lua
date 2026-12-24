@@ -88,7 +88,8 @@ function HudVisibility.wanted(state: State, inputs: Inputs): { [string]: boolean
 			or now - state.health.changedAt < stay.health,
 		energy = all or inputs.inCombat or now - state.energy.changedAt < stay.energy,
 		progress = all or now - state.progress.changedAt < stay.progress,
-		skills = inputs.armed and (if inputs.compact == true and all then false else all or inputs.inCombat),
+		skills = inputs.armed
+			and (if inputs.compact == true and all then false else all or inputs.inCombat),
 	}
 end
 

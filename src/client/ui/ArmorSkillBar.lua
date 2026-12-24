@@ -44,19 +44,26 @@ function ArmorSkillBar.start()
 	if touch then
 		position, anchor = TouchMode.spot("armorbar")
 	end
-	local holder =
-		HudFade.group(
-			gui,
-			"skills",
-			UDim2.fromOffset(width * 3 + HudLayout.SKILL_GAP * 2, side),
-			position,
-			anchor
-		)
+	local holder = HudFade.group(
+		gui,
+		"skills",
+		UDim2.fromOffset(width * 3 + HudLayout.SKILL_GAP * 2, side),
+		position,
+		anchor
+	)
 
 	local readyAt: { [string]: number } = {}
 	local cooldowns: { [string]: number } = {}
 	local pieces: { [string]: any } = {}
-	local buttons: { [string]: { button: TextButton, shade: Frame, timer: TextLabel, stroke: UIStroke } } =
+	local buttons: {
+		[string]: {
+			button: TextButton,
+			name: TextLabel,
+			shade: Frame,
+			timer: TextLabel,
+			stroke: UIStroke,
+		},
+	} =
 		{}
 	local busy = false
 
@@ -80,7 +87,8 @@ function ArmorSkillBar.start()
 	end
 
 	for index, slot in SLOTS do
-		local button = Theme.button(holder, "", Theme.colors.panelAlt, UDim2.fromOffset(width, side))
+		local button =
+			Theme.button(holder, "", Theme.colors.panelAlt, UDim2.fromOffset(width, side))
 		button.Position = UDim2.fromOffset((index - 1) * (width + HudLayout.SKILL_GAP), 0)
 		button.ClipsDescendants = true
 		Theme.corner(button, 10)
@@ -116,6 +124,9 @@ function ArmorSkillBar.start()
 		timer.TextXAlignment = Enum.TextXAlignment.Center
 		timer.ZIndex = 3
 		if not touch then
+			-- Bureau : la touche en haut à gauche, le nom dessous.
+			name.Position = UDim2.fromOffset(2, 15)
+			name.Size = UDim2.new(1, -4, 1, -17)
 			local key = Theme.label(button, KEYS[index].Name, 10, Theme.colors.warn)
 			key.Position = UDim2.fromOffset(4, 1)
 			key.ZIndex = 4
@@ -123,7 +134,8 @@ function ArmorSkillBar.start()
 		button.Activated:Connect(function()
 			use(slot)
 		end)
-		buttons[slot] = { button = button, shade = shade, timer = timer, stroke = stroke }
+		buttons[slot] =
+			{ button = button, name = name, shade = shade, timer = timer, stroke = stroke }
 	end
 
 	-- Pièces portées, relues sur l'état de la forge (équipement et objets).
@@ -177,6 +189,7 @@ function ArmorSkillBar.start()
 				entry.timer.Text = tostring(math.ceil(remaining))
 				if not cooling[slot] then
 					cooling[slot] = true
+					entry.name.Visible = false
 					entry.shade.BackgroundTransparency = style.shadeTransparency
 					entry.stroke.Transparency = 0.45
 				end
@@ -185,6 +198,7 @@ function ArmorSkillBar.start()
 				entry.timer.Text = ""
 				if cooling[slot] then
 					cooling[slot] = false
+					entry.name.Visible = true
 					entry.stroke.Transparency = 0
 				end
 			end
