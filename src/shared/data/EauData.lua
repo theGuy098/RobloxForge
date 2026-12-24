@@ -1,8 +1,8 @@
 --!strict
 -- Apparence de l'eau, par type (rivière, lac, mer, marais). Données pures.
 --
--- Constat (24 décembre, docs/captures/eau) : au niveau graphique bas, celui des téléphones, l'eau du terrain est un
--- aplat opaque quelle que soit sa transparence, et ne reflète que le ciel. Le haut-fond, le courant et l'écume sont donc
+-- Constat (24 décembre, docs/captures/eau) : au niveau graphique 3, proche d'un téléphone, l'eau du terrain est un aplat
+-- bleu où le fond se devine à peine, quelle que soit sa transparence, et ne reflète que le ciel. Le haut-fond, le courant et l'écume sont donc
 -- des Beam posés à plat juste au-dessus de l'eau : visibles à tous les niveaux, sans collision, et leur texture
 -- défile seule (aucune boucle par image). Pose : tools/eau/installer_eau.luau. Affichage : EauController.
 
@@ -31,14 +31,16 @@ export type TypeEau = {
 	couches: { Couche },
 }
 
-local COURANT = "rbxassetid://99068979657042" -- art/eau/courant.png
-local RIVE = "rbxassetid://96693432271486" -- art/eau/rive.png
-local ECUME = "rbxassetid://115243532703020" -- art/eau/ecume.png
+local COURANT = "rbxassetid://118016964352865" -- art/eau/courant.png, tournée (_v2) : un Beam lit la hauteur de l'image le long de son trajet
+local RIVE = "rbxassetid://72382612936605" -- art/eau/rive.png
+-- Texture du moteur, teintée en vert sombre : masses floues qui évoquent les arbres renversés.
+local OMBRES = "rbxasset://textures/particles/smoke_main.dds"
+local ECUME = "rbxassetid://97582762375597" -- art/eau/ecume.png
 
 local EauData = {}
 
 EauData.ETIQUETTE = "EauNappe" -- pièce invisible qui porte les bandes d'un tronçon ; attribut TypeEau
-EauData.TRONCON = 48 -- studs de rivière par pièce : assez court pour suivre les méandres
+EauData.TRONCON = 96 -- studs de rivière par pièce ; à 48, 120 appels de dessin de plus à l'écran, contre 74 ici
 EauData.PERIODE = 0.5 -- secondes entre deux choix des tronçons affichés
 EauData.FONDU = 0.15 -- part de l'écart de transparence rattrapée à chaque passage
 -- Portée d'affichage (studs) par palier, de « très bas » à « haut ».
@@ -48,19 +50,38 @@ local function couche(c: Couche): Couche
 	return c
 end
 
+-- Débord large : au niveau graphique bas, le relief simplifié laisse un jour bleu de 5 studs au pied des berges.
+-- Teinte froide : la saturation du monde rend le sable orange sans elle. Hauteurs : sous 0,3 stud, les vagues percent.
 local rive = couche({
 	nom = "Rive",
 	texture = RIVE,
 	lieu = "rives",
-	part = 0.36,
-	min = 5,
-	max = 13,
-	debord = 1.5,
+	part = 0.62,
+	min = 14,
+	max = 22,
+	debord = 7,
 	repetition = 24,
 	vitesse = 0,
-	hauteur = 0.08,
-	transparence = 0.12,
-	teinte = { 255, 255, 255 },
+	hauteur = 0.42,
+	transparence = 0.04,
+	teinte = { 164, 178, 200 },
+	emission = 0,
+	palier = 1,
+})
+-- Ombre verte des berges dans l'eau : une évocation, pas un vrai reflet (le moteur n'en fait qu'aux niveaux hauts).
+local reflet = couche({
+	nom = "Reflet",
+	texture = OMBRES,
+	lieu = "rives",
+	part = 0.5,
+	min = 6,
+	max = 18,
+	debord = -3,
+	repetition = 12,
+	vitesse = 0.25,
+	hauteur = 0.36,
+	transparence = 0,
+	teinte = { 16, 40, 34 },
 	emission = 0,
 	palier = 1,
 })
@@ -74,9 +95,9 @@ local courant = couche({
 	debord = 0,
 	repetition = 48,
 	vitesse = 3.2,
-	hauteur = 0.14,
-	transparence = 0.35,
-	teinte = { 214, 236, 240 },
+	hauteur = 0.48,
+	transparence = 0.5,
+	teinte = { 206, 230, 236 },
 	emission = 0.15,
 	palier = 1,
 })
@@ -91,12 +112,13 @@ local eclats = couche({
 	debord = 0,
 	repetition = 24,
 	vitesse = 4.6,
-	hauteur = 0.2,
-	transparence = 0.55,
+	hauteur = 0.54,
+	transparence = 0.66,
 	teinte = { 255, 246, 228 },
 	emission = 0.3,
 	palier = 2,
 })
+-- Ourlet d'écume : pour la mer. Essayé en rivière, il faisait des cordes blanches et coûtait deux bandes.
 local ecume = couche({
 	nom = "Ecume",
 	texture = ECUME,
@@ -107,7 +129,7 @@ local ecume = couche({
 	debord = 0.7,
 	repetition = 16,
 	vitesse = 1.1,
-	hauteur = 0.17,
+	hauteur = 0.5,
 	transparence = 0.5,
 	teinte = { 240, 246, 244 },
 	emission = 0,
@@ -130,7 +152,7 @@ EauData.types = {
 			{ profondeur = 4.6, matiere = "Ground" },
 			{ profondeur = math.huge, matiere = "Mud" },
 		},
-		couches = { rive, courant, eclats, ecume },
+		couches = { rive, reflet, courant, eclats },
 	},
 	-- Lac : presque immobile, haut-fond plus large.
 	lac = {
@@ -140,7 +162,7 @@ EauData.types = {
 			{ profondeur = math.huge, matiere = "Mud" },
 		},
 		couches = {
-			avec(rive, { min = 14, max = 20 }),
+			avec(rive, { min = 20, max = 30 }),
 			avec(courant, { vitesse = 0.5, transparence = 0.6, max = 80 }),
 		},
 	},
@@ -149,10 +171,17 @@ EauData.types = {
 		transparence = 0.45,
 		lit = { { profondeur = math.huge, matiere = "Sand" } },
 		couches = {
-			avec(rive, { min = 20, max = 28, repetition = 48 }),
+			avec(rive, { min = 28, max = 40, repetition = 48 }),
 			avec(
 				ecume,
-				{ min = 6, max = 9, repetition = 32, vitesse = 0.6, transparence = 0.25, palier = 1 }
+				{
+					min = 6,
+					max = 9,
+					repetition = 32,
+					vitesse = 0.6,
+					transparence = 0.25,
+					palier = 1,
+				}
 			),
 		},
 	},
@@ -176,7 +205,7 @@ EauData.obstacle = {
 	transparence = 0.2,
 	repetition = 9,
 	vitesse = 2.4,
-	hauteur = 0.24,
+	hauteur = 0.6,
 	texture = ECUME,
 }
 

@@ -56,8 +56,8 @@ end
 for i = 2, #sections - 1 do
 	local a, s, b = sections[i - 1], sections[i], sections[i + 1]
 	if a and s and b then
-		s.gl = (a.g + 2 * s.g + b.g) / 4
-		s.dl = (a.d + 2 * s.d + b.d) / 4
+		s.gl = math.max(s.g, (a.g + 2 * s.g + b.g) / 4) -- jamais en deçà de l'eau
+		s.dl = math.min(s.d, (a.d + 2 * s.d + b.d) / 4)
 	end
 end
 
@@ -169,7 +169,7 @@ local function bande(piece, c, a, b, ta, tb, la, lb, ha, hb)
 	beam.Attachment0, beam.Attachment1 = attache(a, ta, ha), attache(b, tb, hb)
 	beam.CurveSize0, beam.CurveSize1 = longueur / 3, longueur / 3
 	beam.Width0, beam.Width1 = la, lb
-	beam.Segments = 6
+	beam.Segments = 10
 	beam.FaceCamera = false
 	beam.Texture = c.texture
 	-- Étiré : un nombre entier d'images par tronçon, donc aucun raccord visible entre deux tronçons.
