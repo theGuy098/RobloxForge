@@ -13,7 +13,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared.logic.HudLayout)
 local RadialMenu = require(Shared.logic.RadialMenu)
 local TouchLayout = require(Shared.logic.TouchLayout)
-local DialoguePanel = require(script.Parent.DialoguePanel)
 local Fissure = require(script.Parent.Fissure)
 local LivingGold = require(script.Parent.LivingGold)
 local PageManager = require(script.Parent.PageManager)
@@ -36,6 +35,7 @@ export type Wheel = {
 local MarkMenu = {}
 
 local CAPTURE = "menu"
+local DIALOGUE = "dialogue"
 local ACTIONS = "MarkMenuNavigation"
 local UNKNOWN: Enum.KeyCode = (Enum.KeyCode :: any).Unknown
 local PRIORITY = 3000 -- au-dessus de la caméra et des déplacements
@@ -100,7 +100,8 @@ local function mouse(): (number, number)
 end
 
 local function blocked(): boolean
-	if DialoguePanel.isOpen() or UserInputService:GetFocusedTextBox() ~= nil then
+	-- Une conversation réserve l'écran sous ce nom (DialoguePanel) ; le nom suffit, sans charger la boutique avec elle.
+	if PageManager.current() == DIALOGUE or UserInputService:GetFocusedTextBox() ~= nil then
 		return true
 	end
 	local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")

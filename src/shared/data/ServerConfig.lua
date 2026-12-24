@@ -203,7 +203,6 @@ ServerConfig.profiles = {
 			"MapAnimController",
 			"LightQualityController",
 			"MovementController",
-			"MouseLockController",
 		},
 		menu = false,
 		slimeIntro = false,

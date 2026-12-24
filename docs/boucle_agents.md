@@ -331,3 +331,9 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - **À RELANCER SAMEDI 20 h 04, coupés trop tôt pour être relancés avec le peu qui reste** : lumiere_monde, terrain_monde, donjons, habitants, monstres_val, recolte, forge, cuisine, ouverture, prologue, crime, sons (identifiants dans le tableau de 1 h). habitants, monstres_val, recolte, cuisine et sons n'ont presque rien écrit au journal : repartir de leur consigne.
 - Avant de publier : relire les images moi-même, saturation 0,227 à 16 h 36, eau, Workspace propre, verifier_collisions.
 
+## 24 décembre, 5 h 45 : SEMAINE À 99 %, arrêt jusqu'à samedi 26, 20 h 04
+- demarrage (a7789de732f4855c1) TERMINÉ : profils balade / val_daube / ancien, essai Lune des vrais init 8/8, docs/refonte/TRI_CODE.md. Rien exécuté dans Studio. Prénom secret retiré de NpcLines par le pilote.
+- ENVOI DU CODE, choix du pilote : NE PAS allumer « Allow HTTP Requests ». Envoyer `.claude/envoi/balade/code_balade.rbxm` (copié dans art/export, ne pas pousser) comme modèle PRIVÉ par open_cloud_invoke, puis InsertService:LoadAsset, ranger, `2_verifier`, `3_activer`. Relancer `python tools/studio/envoyer_code.py balade` avant.
+- Donjons : trois abus corrigés (8c69b82).
+- Samedi, d'abord : verrou et place propres (pose tenait le verrou à 5 h 42 ; ranger ce qui est à moitié posé AVANT toute publication ; dernière version publiée saine : 0 h 37), relire les images de vegetation, sols, eau, pose, interface_mobile, puis les relancer tous avec les 12 en attente.
+

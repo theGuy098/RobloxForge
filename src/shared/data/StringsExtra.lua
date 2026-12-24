@@ -7,13 +7,24 @@
 type TextTable = { [string]: string }
 type Pack = { fr: TextTable, en: TextTable }
 
+-- Textes d'une fonction à drapeau : le module n'est envoyé dans la place que si le profil l'allume (voir
+-- tools/demarrage/manifeste.luau), pour qu'aucun joueur ne reçoive des textes qu'il ne peut pas encore lire en jeu.
+local function optional(name: string, _flag: string): Pack
+	if game ~= nil then
+		local module = (script :: any).Parent.textes:FindFirstChild(name)
+		return if module ~= nil then (require :: any)(module) else { fr = {}, en = {} }
+	end
+	return (require :: any)("./textes/" .. name)
+end
+
 local packs: { [string]: Pack } = {
 	Commun = require("./textes/Commun"),
 	Atelier = require("./textes/Atelier"),
 	Monde = require("./textes/Monde"),
 	Interfaces = require("./textes/Interfaces"),
-	Crime = require("./textes/Crime"),
-	Histoire = require("./textes/Histoire"),
+	Crime = optional("Crime", "crime"),
+	Histoire = optional("Histoire", "story"),
+	Donjon = optional("Donjon", "dungeons"),
 }
 
 local fr: TextTable = {}

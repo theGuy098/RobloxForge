@@ -1,5 +1,14 @@
 {
  "chemin_couleur": 140390646018972,
  "chemin_normale": 93746119388238,
- "chemin_rugosite": 136169458385974
+ "chemin_rugosite": 136169458385974,
+ "falaise_couleur": 139695974053590,
+ "falaise_normale": 129627418071552,
+ "falaise_rugosite": 114968807548623,
+ "rive_couleur": 137863776026088,
+ "rive_normale": 129022673399172,
+ "rive_rugosite": 99189579124356,
+ "terre_nue_couleur": 120568126481416,
+ "terre_nue_normale": 76043295916638,
+ "terre_nue_rugosite": 120743898506292
 }

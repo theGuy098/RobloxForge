@@ -5,6 +5,7 @@ local Loader = (require :: any)(
 )
 local CarteSols = Loader.load("logic", "CarteSols")
 local Carte = Loader.load("data", "carte")
+local SolsData = Loader.load("data", "SolsData")
 
 -- Matières acceptées par le terrain ; « Pebble », citée par data/monde/biomes, n'en fait pas partie.
 local TERRAIN = {}
@@ -104,6 +105,29 @@ return function()
 			end
 			expect(paved + dirt).to.equal(1001)
 			expect(paved > 600 and dirt > 40).to.equal(true)
+		end)
+
+		it("peint le Val d'Aube avec des cases libres, distinctes et complètes", function()
+			expect(CarteSols.slot(SolsData, "val_daube", "Ground", true)).to.equal(23)
+			expect(CarteSols.slot(SolsData, "val_daube", "Ground", false)).to.equal(26)
+			expect(CarteSols.slot(SolsData, "val_daube", "Grass", false)).to.equal(nil)
+			expect(CarteSols.slot(SolsData, "inconnue", "Ground", true)).to.equal(nil)
+			local seen = {}
+			for _, case in SolsData.cases do
+				expect(case.numero >= 23 and case.numero <= 63).to.equal(true)
+				expect(seen[case.numero]).to.equal(nil)
+				seen[case.numero] = true
+				expect(SolsData.matieres[case.matiere]).to.be.ok()
+			end
+			for _, paint in SolsData.regions do
+				for material, key in paint do
+					local slot = SolsData.cases[key]
+					expect(slot).to.be.ok()
+					-- La matière de base donne le son des pas : elle doit rester celle d'origine.
+					local base = SolsData.matieres[slot.matiere].base
+					expect(base).to.equal(if material == "route" then "Ground" else material)
+				end
+			end
 		end)
 	end)
 end

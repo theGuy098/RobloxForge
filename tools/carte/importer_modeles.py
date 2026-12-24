@@ -57,6 +57,7 @@ MATIERES_MODELE = {
 }
 # Angles notés « rz » : en radians dans steppe_desert, en degrés ailleurs.
 RADIANS = {"steppe_desert"}
+RADIANS_ROT_Z = {"val_daube_village"}  # même champ que couronne_confins, qui l'écrit en degrés
 
 
 # ------------------------------------------------------------------------------------------------- lecture
@@ -256,7 +257,7 @@ def rot_quat(q):
 
 def angle(domaine, o):
     if "rot_z" in o:
-        return math.radians(o["rot_z"])
+        return o["rot_z"] if domaine in RADIANS_ROT_Z else math.radians(o["rot_z"])
     rz = o.get("rz", 0.0)
     return rz if domaine in RADIANS else math.radians(rz)
 

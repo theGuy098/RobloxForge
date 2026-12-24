@@ -223,9 +223,10 @@ function SkillBar.start()
 
 		local key: TextLabel? = nil
 		if not touch then
-			key = Theme.label(button, tostring(index), 11, Theme.colors.warn)
-			(key :: TextLabel).Position = UDim2.fromOffset(5, 2);
-			(key :: TextLabel).ZIndex = 4
+			local shortcut = Theme.label(button, tostring(index), 11, Theme.colors.warn)
+			shortcut.Position = UDim2.fromOffset(5, 2)
+			shortcut.ZIndex = 4
+			key = shortcut
 		end
 
 		button.Activated:Connect(function()

@@ -37,6 +37,7 @@ local builders: { Builder } = {
 	require("./remotes/Pvp") :: any,
 	require("./remotes/Crime") :: any,
 	require("./remotes/Story") :: any,
+	require("./remotes/Donjon") :: any,
 }
 
 return function(validators: any): { Definition }

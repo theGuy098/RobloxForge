@@ -1,10 +1,13 @@
 --!nocheck
--- Garde-fou sur les drapeaux de ServerConfig.features. Un drapeau « risqué » n'a jamais été validé en Studio :
--- il doit rester à false par défaut. Activer un tel drapeau doit modifier ce test volontairement, après essai.
+-- Garde-fou sur les drapeaux de ServerConfig.features et sur les profils de démarrage, qui seuls les allument. Un
+-- drapeau « risqué » n'a jamais été validé en Studio : le profil par défaut n'en allume que ceux listés ici.
 local Loader = (require :: any)(
 	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
 )
 local ServerConfig = Loader.load("data", "ServerConfig")
+
+-- Ce que la balade (profil par défaut) a le droit d'allumer : lumière, eau et réglages, rien d'autre.
+local BALADE_FLAGS = { "dayNightWeather", "lightShafts", "water", "settingsScreen" }
 
 -- Drapeaux à false tant qu'ils ne sont pas validés en Studio (voir les commentaires de ServerConfig).
 local RISKY_FLAGS = {
@@ -41,6 +44,8 @@ local RISKY_FLAGS = {
 	"story",
 	"interfaceGestures",
 	"emotes",
+	"lightShafts",
+	"water",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -94,6 +99,8 @@ local EXPECTED_FLAGS = {
 	"interfaceGestures",
 	"emotes",
 	"guide",
+	"lightShafts",
+	"water",
 }
 
 local function keysOf(map: { [string]: any }): { string }
@@ -164,9 +171,10 @@ return function()
 	end)
 
 	describe("garde-fou des drapeaux risqués", function()
-		it("chaque drapeau risqué est à false", function()
+		it("chaque drapeau risqué est à false, sauf ceux de la balade", function()
+			local balade = setOf(BALADE_FLAGS)
 			for _, name in RISKY_FLAGS do
-				expect(features[name]).to.equal(false)
+				expect(features[name]).to.equal(balade[name] == true)
 			end
 		end)
 
@@ -185,14 +193,63 @@ return function()
 				expect(type(features[name])).to.equal("boolean")
 			end
 		end)
+	end)
 
-		it("aucun drapeau n'est actif sans figurer dans la liste sûre", function()
-			local safe = setOf(SAFE_FLAGS)
+	describe("profils de démarrage", function()
+		it("la balade est le profil par défaut, et n'allume que ses drapeaux", function()
+			expect(ServerConfig.profile).to.equal("balade")
+			local balade = setOf(BALADE_FLAGS)
 			for name, value in features do
-				if value == true then
-					expect(safe[name]).to.equal(true)
+				expect(value).to.equal(balade[name] == true)
+			end
+		end)
+
+		it("chaque profil ne cite que des drapeaux connus, sans doublon", function()
+			for _, profile in ServerConfig.profiles do
+				local seen = setOf(profile.features)
+				expect(#keysOf(seen)).to.equal(#profile.features)
+				for name in seen do
+					expect(features[name]).to.never.equal(nil)
+				end
+				expect(#keysOf(setOf(profile.services))).to.equal(#profile.services)
+				expect(#keysOf(setOf(profile.controllers))).to.equal(#profile.controllers)
+			end
+		end)
+
+		it("seul le profil « ancien » charge l'ancien monde", function()
+			for name, profile in ServerConfig.profiles do
+				expect(profile.oldWorld).to.equal(name == "ancien")
+			end
+		end)
+
+		it(
+			"la balade n'a ni sauvegarde, ni combat, ni histoire, ni progression affichée",
+			function()
+				local balade = ServerConfig.profiles.balade
+				local names = setOf(balade.services)
+				for _, name in balade.controllers do
+					names[name] = true
+				end
+				for _, name in
+					{
+						"ProgressionService",
+						"CombatActionService",
+						"NpcService",
+						"State",
+						"Hud",
+						"StatusBar",
+						"CombatController",
+						"CombatHud",
+					}
+				do
+					expect(names[name]).to.equal(nil)
 				end
 			end
+		)
+
+		it("val_daube allume ce que l'histoire exige", function()
+			local flags = setOf(ServerConfig.profiles.val_daube.features)
+			expect(flags.story and flags.quests and flags.dialogue).to.equal(true)
 		end)
 	end)
 end

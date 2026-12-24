@@ -1,148 +1,187 @@
 --!strict
--- Point d'entrée client : état du joueur, interface (carte, menu, pages) et contrôle du combat.
+-- Point d'entrée client. Le profil de démarrage (ServerConfig.profiles) dit quoi lancer ; chaque module part dans son
+-- propre fil, protégé : absent, en panne ou en attente d'un remote, il ne retient pas les autres.
+--   startOptional(drapeau, nom, chargeur) : démarre si le drapeau est allumé ;
+--   controller(nom, chargeur) : démarre si le profil cite ce nom dans `controllers`.
+-- Les `require` restent DANS les chargeurs : un module que le profil n'utilise pas peut manquer dans la place.
+-- tools/demarrage/manifeste.luau lit ces blocs pour savoir quels modules envoyer.
 
-local CombatController = require(script.controllers.combat.CombatController)
-local NpcMarcheController = require(script.controllers.NpcMarcheController)
-local NpcDetailController = require(script.controllers.NpcDetailController)
-local NpcVoiceController = require(script.controllers.NpcVoiceController)
-local Cinematic = require(script.ui.Cinematic)
-local RemoteClient = require(script.controllers.RemoteClient)
-local State = require(script.controllers.State)
-local VfxController = require(script.controllers.VfxController)
-local SkillBar = require(script.ui.SkillBar)
-local DialoguePanel = require(script.ui.DialoguePanel)
-local Hud = require(script.ui.Hud)
-local Minimap = require(script.ui.Minimap)
-local CombatHud = require(script.ui.CombatHud)
-local MainMenu = require(script.ui.MainMenu)
-local SfxController = require(script.controllers.SfxController)
-local MapAnimController = require(script.controllers.MapAnimController)
-local AmbientParticlesController = require(script.controllers.AmbientParticlesController)
-local PlayerMomentsController = require(script.controllers.PlayerMomentsController)
-local FinisherPlayer = require(script.controllers.FinisherPlayer)
-local LightQualityController = require(script.controllers.LightQualityController)
-local QualityController = require(script.controllers.QualityController)
-local DiagnosticController = require(script.controllers.DiagnosticController)
-local DiagnosticOverlay = require(script.ui.DiagnosticOverlay)
-local LanguageController = require(script.controllers.LanguageController)
-local MouseLockController = require(script.controllers.MouseLockController)
-local MovementController = require(script.controllers.MovementController)
-local MonsterVisuals = require(script.controllers.MonsterVisuals)
-local LootToast = require(script.ui.LootToast)
-local StatusBar = require(script.ui.StatusBar)
-local ZoneTitle = require(script.ui.ZoneTitle)
-local BossBar = require(script.ui.BossBar)
-local ArmorSkillBar = require(script.ui.ArmorSkillBar)
-local ChestController = require(script.controllers.ChestController)
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local ServerConfig = require(Shared.data.ServerConfig)
+local Demarrage = require(Shared.logic.Demarrage)
 
 -- Attente maximale, après « Jouer », de la fin des démarrages et du profil du joueur (secondes).
 local START_WAIT_SECONDS = 12
 
-task.spawn(function()
-	-- Diagnostic en premier : il capte les erreurs des autres contrôleurs (surcouche masquée par défaut :
-	-- 4 appuis dans le coin supérieur gauche, ou F9 sur PC). Ne doit jamais empêcher le démarrage.
-	pcall(DiagnosticController.start)
-	pcall(LanguageController.start)
-	-- Démarre un module sans jamais bloquer les suivants : une erreur est signalée, le reste continue.
-	local function safeStart(name: string, start: () -> ())
-		local started, result = pcall(start :: any)
-		if not started then
-			warn("[RobloxForge] " .. name .. " : " .. tostring(result))
-		end
-	end
+local profile = ServerConfig.profiles[ServerConfig.profile]
+local wanted = Demarrage.set(profile.controllers)
+local launcher = Demarrage.new({
+	spawn = task.spawn :: any,
+	log = function(message: string)
+		warn("[RobloxForge] " .. message)
+	end,
+})
 
-	safeStart("QualityController", QualityController.start)
-	pcall(DiagnosticOverlay.start)
-	-- 1. Le strict nécessaire au menu, puis le menu : c'est la première chose que voit le joueur.
-	-- Dans son propre fil : l'écoute d'un remote absent peut attendre 30 s, le menu ne doit pas en dépendre.
-	task.spawn(safeStart, "State", State.start)
-	safeStart("Hud", Hud.start)
-	local startupDone = false
-	safeStart("MainMenu", function()
-		MainMenu.show(function()
-			task.spawn(function()
-				-- Le joueur peut cliquer avant la fin des démarrages ci-dessous, ou avant l'arrivée de son profil :
-				-- on attend les deux, mais jamais sans limite.
-				local deadline = os.clock() + START_WAIT_SECONDS
-				while (not startupDone or State.player == nil) and os.clock() < deadline do
-					task.wait()
-				end
-				-- Première arrivée : cinématique du slime, puis on note qu'elle a été vue.
-				if State.player ~= nil and State.player.introSeen == false then
-					task.delay(1.5, function()
-						Cinematic.play(function()
-							RemoteClient.fire("IntroSeen")
-						end)
-					end)
-				else
-					-- Cinématique déjà vue (ou profil absent) : le slime d'accueil ne reste pas en ville.
-					Cinematic.dismissSlime()
-				end
-			end)
-		end)
-	end)
-
-	-- Simple message de diagnostic : l'aller-retour réseau ne doit rien retarder.
-	task.spawn(function()
-		local ok, info = RemoteClient.invoke("GetServerInfo")
-		if ok then
-			print(
-				string.format(
-					"[RobloxForge] connecté : %d/%d joueurs sur ce serveur",
-					info.players,
-					info.maxPlayers
-				)
-			)
-		else
-			warn("[RobloxForge] le serveur n'a pas répondu à GetServerInfo")
-		end
-	end)
-
-	-- 2. Le jeu, derrière le menu : un module par image, pour que le menu reste fluide sur téléphone.
-	-- L'ordre compte : combat et interface d'abord, ambiance ensuite.
-	local coreStarts: { { name: string, run: () -> () } } = {
-		{ name = "LootToast", run = LootToast.start },
-		{ name = "StatusBar", run = StatusBar.start },
-		{ name = "ZoneTitle", run = ZoneTitle.start },
-		{ name = "BossBar", run = BossBar.start },
-		{ name = "ChestController", run = ChestController.start },
-		{ name = "Minimap", run = Minimap.start },
-		{ name = "DialoguePanel", run = DialoguePanel.start },
-		{ name = "CombatController", run = CombatController.start },
-		{ name = "CombatHud", run = CombatHud.start },
-		{ name = "VfxController", run = VfxController.start },
-		{ name = "MonsterVisuals", run = MonsterVisuals.start },
-		{ name = "SkillBar", run = SkillBar.start },
-		{ name = "ArmorSkillBar", run = ArmorSkillBar.start },
-		{ name = "NpcMarcheController", run = NpcMarcheController.start },
-		{ name = "NpcDetailController", run = NpcDetailController.start },
-		{ name = "NpcVoiceController", run = NpcVoiceController.start },
-		{ name = "SfxController", run = SfxController.start },
-		{ name = "MapAnimController", run = MapAnimController.start },
-		{ name = "AmbientParticlesController", run = AmbientParticlesController.start },
-		{ name = "PlayerMomentsController", run = PlayerMomentsController.start },
-		{ name = "FinisherPlayer", run = FinisherPlayer.start },
-		{ name = "LightQualityController", run = LightQualityController.start },
-		{ name = "MouseLockController", run = MouseLockController.start },
-		{ name = "MovementController", run = MovementController.start },
-	}
-	for _, entry in coreStarts do
+-- Un module par image : l'écran reste fluide sur téléphone pendant le démarrage.
+local function startOptional(flag: string, name: string, loader: () -> any)
+	if ServerConfig.features[flag] then
 		task.wait()
-		-- Un fil par module : celui qui attend un remote ne retient pas les suivants.
-		task.spawn(safeStart, entry.name, entry.run)
+		launcher.run(name, loader)
 	end
+end
 
-	-- 3. Fonctions récentes activables dans ServerConfig.features (chargées en protégé).
-	local features = require(game:GetService("ReplicatedStorage").Shared.data.ServerConfig).features
-	local function startOptional(flag: string, path: string, loader: () -> any)
-		if not features[flag] then
+local function controller(name: string, loader: () -> any)
+	if wanted[name] then
+		task.wait()
+		launcher.run(name, loader)
+	end
+end
+
+-- Menu d'arrivée, puis l'ancienne scène du slime si le profil la garde.
+local function showMenu(finished: () -> boolean)
+	local MainMenu = require(script.ui.MainMenu)
+	MainMenu.show(function()
+		if not profile.slimeIntro then
 			return
 		end
-		task.wait()
-		safeStart(path, function()
-			loader().start()
+		task.spawn(function()
+			local State = require(script.controllers.State)
+			local Cinematic = require(script.ui.Cinematic)
+			-- Le joueur peut cliquer avant la fin des démarrages, ou avant l'arrivée de son profil : on attend les
+			-- deux, mais jamais sans limite.
+			local deadline = os.clock() + START_WAIT_SECONDS
+			while (not finished() or State.player == nil) and os.clock() < deadline do
+				task.wait()
+			end
+			-- Première arrivée : cinématique du slime, puis on note qu'elle a été vue.
+			if State.player ~= nil and State.player.introSeen == false then
+				task.delay(1.5, function()
+					Cinematic.play(function()
+						require(script.controllers.RemoteClient).fire("IntroSeen")
+					end)
+				end)
+			else
+				-- Cinématique déjà vue (ou profil absent) : le slime d'accueil ne reste pas en ville.
+				Cinematic.dismissSlime()
+			end
+		end)
+	end)
+end
+
+task.spawn(function()
+	-- 1. Diagnostic en premier : il capte les erreurs des autres (surcouche masquée par défaut : 4 appuis dans le
+	-- coin supérieur gauche, ou F9 sur PC). Puis la langue, avant tout texte affiché, et la qualité.
+	launcher.run("DiagnosticController", function()
+		return require(script.controllers.DiagnosticController)
+	end)
+	launcher.run("LanguageController", function()
+		return require(script.controllers.LanguageController)
+	end)
+	launcher.run("QualityController", function()
+		return require(script.controllers.QualityController)
+	end)
+	launcher.run("DiagnosticOverlay", function()
+		return require(script.ui.DiagnosticOverlay)
+	end)
+
+	-- 2. Le strict nécessaire au menu, puis le menu : c'est la première chose que voit le joueur.
+	controller("State", function()
+		return require(script.controllers.State)
+	end)
+	controller("Hud", function()
+		return require(script.ui.Hud)
+	end)
+	local startupDone = false
+	if profile.menu then
+		launcher.run("MainMenu", function()
+			return {
+				start = function()
+					showMenu(function(): boolean
+						return startupDone
+					end)
+				end,
+			}
 		end)
 	end
+
+	-- 3. Le jeu, derrière le menu. L'ordre compte : combat et interface d'abord, ambiance ensuite.
+	controller("LootToast", function()
+		return require(script.ui.LootToast)
+	end)
+	controller("StatusBar", function()
+		return require(script.ui.StatusBar)
+	end)
+	controller("ZoneTitle", function()
+		return require(script.ui.ZoneTitle)
+	end)
+	controller("BossBar", function()
+		return require(script.ui.BossBar)
+	end)
+	controller("ChestController", function()
+		return require(script.controllers.ChestController)
+	end)
+	controller("Minimap", function()
+		return require(script.ui.Minimap)
+	end)
+	controller("DialoguePanel", function()
+		return require(script.ui.DialoguePanel)
+	end)
+	controller("CombatController", function()
+		return require(script.controllers.combat.CombatController)
+	end)
+	controller("CombatHud", function()
+		return require(script.ui.CombatHud)
+	end)
+	controller("VfxController", function()
+		return require(script.controllers.VfxController)
+	end)
+	controller("MonsterVisuals", function()
+		return require(script.controllers.MonsterVisuals)
+	end)
+	controller("SkillBar", function()
+		return require(script.ui.SkillBar)
+	end)
+	controller("ArmorSkillBar", function()
+		return require(script.ui.ArmorSkillBar)
+	end)
+	controller("NpcMarcheController", function()
+		return require(script.controllers.NpcMarcheController)
+	end)
+	controller("NpcDetailController", function()
+		return require(script.controllers.NpcDetailController)
+	end)
+	controller("NpcVoiceController", function()
+		return require(script.controllers.NpcVoiceController)
+	end)
+	controller("SfxController", function()
+		return require(script.controllers.SfxController)
+	end)
+	controller("MapAnimController", function()
+		return require(script.controllers.MapAnimController)
+	end)
+	controller("AmbientParticlesController", function()
+		return require(script.controllers.AmbientParticlesController)
+	end)
+	controller("PlayerMomentsController", function()
+		return require(script.controllers.PlayerMomentsController)
+	end)
+	controller("FinisherPlayer", function()
+		return require(script.controllers.FinisherPlayer)
+	end)
+	controller("LightQualityController", function()
+		return require(script.controllers.LightQualityController)
+	end)
+	controller("MouseLockController", function()
+		return require(script.controllers.MouseLockController)
+	end)
+	controller("MovementController", function()
+		return require(script.controllers.MovementController)
+	end)
+	controller("ExplorationController", function()
+		return require(script.controllers.ExplorationController)
+	end)
+
+	-- 4. Fonctions à drapeau.
 	startOptional("caveAmbience", "CaveAmbienceController", function()
 		return require(script.controllers.CaveAmbienceController)
 	end)
@@ -155,6 +194,13 @@ task.spawn(function()
 	-- Fenêtres et lanternes du soir : suivent l'heure du même cycle.
 	startOptional("dayNightWeather", "NightLightsController", function()
 		return require(script.controllers.NightLightsController)
+	end)
+	-- Mène aussi les lueurs de forêt (ForestGlowsController).
+	startOptional("lightShafts", "LightShaftsController", function()
+		return require(script.controllers.LightShaftsController)
+	end)
+	startOptional("water", "EauController", function()
+		return require(script.controllers.EauController)
 	end)
 	startOptional("audioMix", "AudioMixController", function()
 		return require(script.controllers.AudioMixController)
@@ -231,4 +277,12 @@ task.spawn(function()
 		return require(script.ui.WorldEventBanner)
 	end)
 	startupDone = true
+	print(
+		string.format(
+			"[RobloxForge] profil « %s » : %d modules démarrés, %d en erreur",
+			ServerConfig.profile,
+			#launcher.named("demarre"),
+			#launcher.named("erreur")
+		)
+	)
 end)

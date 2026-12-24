@@ -25,12 +25,30 @@ CASES = {
 # carré plein au coin d'une case : les vraies feuilles en géométrie y lisent un gris uni ; les cartes l'évitent (MARGE)
 PLEIN = (1 - 8 / 2048, 1 - 8 / 2048)
 MARGE = {15: 0.0120}
+# seconde planche (rameaux_b.png) : essences du Val d'Aube ; numéros décalés de 100
+CASES |= {
+    "chene": [100], "chene_masse": [101], "chataignier": [102], "chataignier_masse": [103], "ovale": [104], "ovale_masse": [105],
+    "cerisier_fleur": [106], "peuplier": [107], "peuplier_masse": [108], "frene": [109], "frene_masse": [110],
+    "bouleau": [111], "bouleau_masse": [112], "noyer": [113], "noyer_masse": [114], "orme": [115],
+}
+MARGE[115] = 0.0120
+COMPOSEES = {"c_frene": (4, 0.34, 0.95), "c_noyer": (3, 0.46, 1.0)}  # paires de folioles, longueur d'une foliole, écart
 pf.DEMI["aiguille2"] = [(0, 0), (0.055, 0.12), (0.060, 0.62), (0, 1)]
 pf.DEMI["noisetier"] = pf._dents(0.42, 6, creux=0.86, bas=0.52)
 pf.DEMI["aubepine"] = [(0, 0), (0.06, 0.18), (0.30, 0.24), (0.20, 0.40), (0.36, 0.52), (0.20, 0.62), (0.26, 0.80), (0.10, 0.84), (0, 1)]
 
 
 def feuille(img, forme, x, y, a, t, ton, ss):
+    if forme in COMPOSEES:  # folioles de part et d'autre d'une nervure
+        paires, part, ecart = COMPOSEES[forme]
+        dx, dy = math.sin(a), -math.cos(a)
+        pf.tige(img, (x, y), (x + dx * t * 0.8, y + dy * t * 0.8), max(1, t * 0.03), ton * 0.55)
+        for j in range(paires):
+            k = 0.18 + 0.60 * j / (paires - 1)
+            for s in (-1, 1):
+                pf.poser_feuille(img, "foliole", x + dx * t * k, y + dy * t * k, a + s * ecart, t * part, ton * (0.93 if s < 0 else 1.0), ss, 0.3)
+        pf.poser_feuille(img, "foliole", x + dx * t * 0.74, y + dy * t * 0.74, a, t * part, ton, ss, 0.3)
+        return
     pf.poser_feuille(img, forme, x, y, a, t, ton, ss, 0.34)
     # nervure claire : la feuille se lit une à une de près
     ca, sa = math.sin(a), -math.cos(a)
@@ -159,16 +177,47 @@ DESSINS = {
 }
 
 
-def planche(chemin, cote=2048, ss=2, graine=23):
+def fleurs_cerisier(img, rng, ss):
+    masse(img, "ovale", rng, ss, 0.075, 120, 0.44)
+    T = img.shape[0]
+    for _ in range(17):
+        a, q = rng.uniform(0, 6.283), 0.40 * math.sqrt(rng.random())
+        for j in range(8):
+            x, y, r, d = 0.5 + math.sin(a) * q + rng.gauss(0, 0.032), 0.48 - math.cos(a) * q + rng.gauss(0, 0.032), rng.uniform(0.030, 0.038), rng.uniform(0, 6)
+            for i in range(5):
+                pf.poser_feuille(img, "petale", T * x, T * y, d + i * 1.2566, T * r, rng.uniform(0.92, 1.0), ss, 0.15)
+
+
+DESSINS_B = {
+    0: lambda i, r, s: rameau(i, "chene", r, s, 0.145, 7, 6, vide=0.20),
+    1: lambda i, r, s: masse(i, "chene", r, s, 0.092, 250, 0.46),
+    2: lambda i, r, s: rameau(i, "chataignier", r, s, 0.160, 8, 7, vide=0.18),
+    3: lambda i, r, s: masse(i, "chataignier", r, s, 0.095, 340, 0.46),
+    4: lambda i, r, s: rameau(i, "ovale", r, s, 0.115, 9, 7, vide=0.18),
+    5: lambda i, r, s: masse(i, "ovale", r, s, 0.072, 330, 0.46),
+    6: fleurs_cerisier,
+    7: lambda i, r, s: rameau(i, "peuplier", r, s, 0.110, 9, 7, vide=0.18),
+    8: lambda i, r, s: masse(i, "peuplier", r, s, 0.070, 330, 0.46),
+    9: lambda i, r, s: rameau(i, "c_frene", r, s, 0.23, 5, 5, vide=0.32),
+    10: lambda i, r, s: masse(i, "c_frene", r, s, 0.170, 105, 0.45),
+    11: lambda i, r, s: rameau(i, "bouleau", r, s, 0.088, 11, 8, vide=0.18),
+    12: lambda i, r, s: masse(i, "bouleau", r, s, 0.056, 480, 0.46),
+    13: lambda i, r, s: rameau(i, "c_noyer", r, s, 0.22, 5, 5, vide=0.35),
+    14: lambda i, r, s: masse(i, "c_noyer", r, s, 0.160, 80, 0.46),
+    15: lambda i, r, s: rameau(i, "bouleau", r, s, 0.110, 10, 7, ouvert=1.1, vide=0.16),
+}
+
+
+def planche(chemin, cote=2048, ss=2, graine=23, dessins=None):
     c = cote * ss // GRILLE
     tout = np.zeros((cote * ss, cote * ss, 2), np.float32)
-    for n, dessin in DESSINS.items():
+    for n, dessin in (dessins or DESSINS).items():
         img = np.zeros((c, c, 2), np.float32)
         dessin(img, random.Random(graine * 100 + n), ss)
         b = 3 * ss
         img[:, :b, 1] = img[:, -b:, 1] = 0
         img[:b, :, 1] = 0
-        if n not in (4, 5, 7):
+        if dessins or n not in (4, 5, 7):
             img[-b:, :, 1] = 0
         tout[n // GRILLE * c : (n // GRILLE + 1) * c, n % GRILLE * c : (n % GRILLE + 1) * c] = img
         print("case", n, "couverture %.2f" % img[..., 1].mean(), flush=True)
@@ -246,6 +295,9 @@ def ecorces(dossier, l=512, h=1024):
 
 if __name__ == "__main__":
     ou = sys.argv[1]
+    if "b" in sys.argv[2:]:
+        planche(os.path.join(ou, "rameaux_b.png"), graine=41, dessins=DESSINS_B)
+        sys.exit()
     if "ecorces" not in sys.argv[2:]:
         planche(os.path.join(ou, "rameaux.png"))
     ecorces(ou)

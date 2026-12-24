@@ -12,7 +12,7 @@ local HudCurtain = {}
 local MENU = "menu"
 
 local screens: { ScreenGui } = {}
-local covers: { [string]: boolean } = {}
+local covers: { [string]: true } = {}
 local listeners: { (covered: boolean) -> () } = {}
 local covered = false
 local connection: RBXScriptConnection? = nil
@@ -58,7 +58,11 @@ end
 
 -- Fenêtre qui ne prend ni la souris ni les commandes (message d'or sans choix) : masque quand même l'écran de jeu.
 function HudCurtain.cover(name: string, on: boolean)
-	covers[name] = if on then true else nil
+	if on then
+		covers[name] = true
+	else
+		covers[name] = nil
+	end
 	watch()
 end
 

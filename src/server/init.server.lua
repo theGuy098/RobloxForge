@@ -1,8 +1,8 @@
 --!strict
 -- Point d'entrée serveur. Le profil de démarrage (ServerConfig.profiles) dit quoi lancer ; chaque service part dans
 -- son propre fil, protégé : absent, en panne ou en attente, il n'arrête pas les autres et son erreur est écrite.
---   startFeature("drapeau", "Nom", chargeur) : démarre si le drapeau est allumé ;
---   service("Nom", chargeur) : démarre si le profil cite ce nom dans `services`.
+--   startFeature(drapeau, nom, chargeur) : démarre si le drapeau est allumé ;
+--   service(nom, chargeur) : démarre si le profil cite ce nom dans `services`.
 -- Les `require` restent DANS les chargeurs : un module que le profil n'utilise pas peut manquer dans la place.
 -- tools/demarrage/manifeste.luau lit ces blocs pour savoir quels modules envoyer.
 
@@ -66,8 +66,9 @@ service("ErrorTelemetryService", function()
 		start = function()
 			RemoteService.on(
 				"ReportClientError",
-				function(player: Player, message: string, trace: string)
+				function(player: Player, message: string, trace: string): any
 					pcall(ErrorTelemetryService.recordClient, player, message, trace)
+					return nil
 				end
 			)
 			ErrorTelemetryService.start()

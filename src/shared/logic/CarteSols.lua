@@ -146,4 +146,16 @@ function CarteSols.pick(
 	return if streak(x, z, dx, dz) + 0.3 * grain(x, z) > BARE then kind.patch else kind.ground
 end
 
+-- Case peinte du terrain (SolidMaterialIndex) pour une matière de `pick` ; nil : garder la matière d'origine.
+-- `sols` : SolsData, passé en argument car ce module est aussi copié seul par 40_zone_terrain.luau.
+-- `onRoad` : la terre d'un chemin n'est pas celle d'un talus ou d'un sous-bois.
+function CarteSols.slot(sols: any, region: string, material: string, onRoad: boolean): number?
+	local paint = sols.regions[region]
+	if not paint then
+		return nil
+	end
+	local key = if onRoad and material == "Ground" then paint.route else paint[material]
+	return if key then sols.cases[key].numero else nil
+end
+
 return CarteSols

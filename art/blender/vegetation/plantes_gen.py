@@ -32,6 +32,7 @@ class Plante(Arbre):
         self.secteurs = secteurs
         self.pivots = {}  # secteur -> point
         self.haut = np.zeros(3)
+        self.bois = "Tronc"
 
     def piece(self, role):
         p = self[role]
@@ -65,7 +66,7 @@ def interpole(g, t):
 # ------------------------------------------------------------------------------------------------ bois
 def tube(pl, pts, ray, cotes, col, poids, rng, evase=None, cannel=0.0, gris=1.0, bout=False):
     """Tube à écorce. poids(k) : influences d'os de l'anneau k. Normales lisses : l'écorce fait le relief."""
-    p = pl.piece("Tronc")
+    p = pl.piece(pl.bois)
     n, pas = len(pts), 1 / 4
     T = [unit(pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]) for i in range(n)]
     u = unit(croix(T[0], [0.31, 0.95, 0.05]))
@@ -99,7 +100,9 @@ def tube(pl, pts, ray, cotes, col, poids, rng, evase=None, cannel=0.0, gris=1.0,
 
 # ------------------------------------------------------------------------------------------------ feuilles
 def uv_case(case, u, v):
-    pas, b = 1 / GRILLE, MARGE.get(case, 0.0010)
+    b = MARGE.get(case, 0.0010)
+    case %= 100
+    pas = 1 / GRILLE
     return (case % GRILLE) * pas + b + u * (pas - 2 * b), (case // GRILLE) * pas + b + v * (pas - 2 * b)
 
 
@@ -115,7 +118,7 @@ def carte(pl, role, base, y, nf, L, H, case, g, teinte, centre, dehors, s, soupl
     for sy, sx in ((0, -1), (0, 1), (1, 1), (1, -1)):
         pos = base + x * sx * L / 2 + y * sy * H + nf * vrille * L * sx * (1 if sy else -1)
         rond = unit(unit(pos - centre) * 0.9 + dehors * 0.45 + HAUT * 0.5)
-        f = g * (0.80 + 0.13 * sy + 0.13 * lisse(-0.5, 0.9, rond[2]))
+        f = g * (0.87 + 0.08 * sy + 0.10 * lisse(-0.5, 0.9, rond[2]))
         q.append(sommet(p, pos, rond, [min(1.0, f * t) for t in teinte],
                         uv_case(case, 0.5 + (-sx if miroir else sx) / 2, 1 - sy), feuilles_os(s, souple * sy)))
     p.tri(q[0], q[1], q[2], nf)
@@ -146,18 +149,18 @@ def vraie_feuille(pl, role, base, y, nf, t, forme, g, teinte, s):
 
 def role_de(pl, s):
     if pl.niveau == 2:  # deux pièces au loin : moins d'appels de dessin
-        return ("Feuilles_ombre", 0.95 + 0.05 * s) if s < 0.42 else ("Feuilles_lumiere", 0.66 + 0.34 * min(1, (s - 0.42) * 2))
+        return ("Feuilles_ombre", 0.95 + 0.05 * s) if s < 0.42 else ("Feuilles_lumiere", 0.60 + 0.34 * min(1, (s - 0.42) * 2))
     if s < 0.36:
-        return "Feuilles_ombre", 0.78 + 0.22 * max(0, s) / 0.36
-    if s < 0.70:
-        return "Feuilles_milieu", 0.82 + 0.18 * (s - 0.36) / 0.34
-    return "Feuilles_lumiere", 0.86 + 0.14 * min(1, (s - 0.70) / 0.30)
+        return "Feuilles_ombre", 0.90 + 0.10 * max(0, s) / 0.36
+    if s < 0.74:
+        return "Feuilles_milieu", 0.88 + 0.12 * (s - 0.36) / 0.38
+    return "Feuilles_lumiere", 0.84 + 0.16 * min(1, (s - 0.74) / 0.26)
 
 
 def nuance(rng, jeune=0.0):
     """Teinte propre à un rameau, autour du blanc : plus jaune (jeune, mûr) ou plus froide."""
     c = float(np.clip(rng.normal(0, 0.035), -0.08, 0.08))
-    return (1.0 - max(0, -c) * 1.2, 1.0 - abs(c) * 0.25, 0.94 - max(0, c) * 2.0 - 0.18 * jeune)
+    return (1.0 - max(0, -c) * 1.2, 1.0 - abs(c) * 0.25, 0.94 - max(0, c) * 2.0 - 0.10 * jeune)
 
 
 # part des rameaux gardés et agrandissement, par niveau ; les cases « masse » dessinent des feuilles plus petites,
@@ -167,6 +170,7 @@ PART = ((1.0, 1.0), (0.36, 1.60), (0.24, 2.10))
 
 def poser_feuilles(pl, e, feuilles, rng, z0, H, R):
     part, gros = PART[pl.niveau]
+    part *= e.get("part", (1, 1, 1))[pl.niveau]
     C, t0 = e["cases"], e["carte"]
     c0 = np.array([0, 0, z0 + (H - z0) * 0.42])
     garde = np.random.default_rng(5).random(len(feuilles)) < part
@@ -179,16 +183,16 @@ def poser_feuilles(pl, e, feuilles, rng, z0, H, R):
             r2 = np.random.default_rng(int(jet[m] * 1e9))
             if not garde[i] or (pl.niveau == 2 and m):
                 continue
-            jeune = m == 1 and k > 0.62 and prof > 0.55 and r2.random() < e.get("jeunes", 0.5)
+            jeune = pl.niveau < 2 and m == 1 and k > 0.70 and prof > 0.62 and r2.random() < e.get("jeunes", 0.35)
             if jeune:
                 y = unit(d * 0.7 + HAUT * 0.55 + dehors * 0.35 + r2.normal(0, 0.16, 3))
                 base = pt + d * t0 * 0.42
             else:
                 y = unit(d + r2.normal(0, 0.28, 3) + dehors * 0.25 - HAUT * e.get("tombe", 0.12) * (1 if m else 0.3))
                 base = pt - d * t0 * 0.10 * m
-            nf = unit(ray * 0.55 + HAUT * 0.35 + dehors * 0.75 + r2.normal(0, 0.30, 3))
+            nf = unit(ray * 0.55 + HAUT * 0.35 + dehors * 0.75 + r2.normal(0, 0.20, 3))
             taille = t0 * gros * (0.62 if jeune else r2.uniform(0.80, 1.18))
-            clair = 0.10 + 0.28 * lisse(-0.6, 0.8, ray[2]) + 0.34 * prof + 0.18 * lisse(z0, H, pt[2]) + (0.20 if jeune else 0) + 0.03 * m + r2.uniform(-0.05, 0.05)
+            clair = 0.10 + 0.28 * lisse(-0.6, 0.8, ray[2]) + 0.34 * prof + 0.18 * lisse(z0, H, pt[2]) + (0.10 if jeune else 0) + 0.03 * m + r2.uniform(-0.11, 0.11)
             role, g = role_de(pl, clair)
             cases = C["jeune"] if jeune else (C["masse"] if pl.niveau else C["mur"])
             if C.get("fleur") and prof > 0.6 and r2.random() < e["fleurs"]:
@@ -197,7 +201,7 @@ def poser_feuilles(pl, e, feuilles, rng, z0, H, R):
                 base = base - y * taille * 0.35
             vu = unit(dehors * 0.8 + ray * 0.5 + HAUT * 0.15)
             carte(pl, role, base, y, nf, taille, taille * 1.05, cases[int(r2.integers(len(cases)))], g, nuance(r2, float(jeune)), centre - vu * rayon * 0.5, vu, s,
-                  r2.uniform(0.35, 1.0), r2.uniform(-0.20, 0.20), r2.random() < 0.5)
+                  r2.uniform(0.35, 1.0), r2.uniform(0.15, 0.24) * (1 if r2.random() < 0.5 else -1), r2.random() < 0.5)
     for i in bas:
         pt, d, k, s = feuilles[i][:4]
         r2 = np.random.default_rng(900 + i)
@@ -224,7 +228,7 @@ def feuillu(pl, e, rng):
         r *= 1 + 0.13 * math.sin(2 * a + ph[0] + 2 * f) + 0.10 * math.sin(3 * a + ph[1] - 4 * f)
         for ta, tf, tr_ in trous:
             d = abs((a - ta + math.pi) % (2 * math.pi) - math.pi) / 1.1
-            r *= 1 - 0.42 * math.exp(-((d / tr_) ** 2 + ((f - tf) / (tr_ * 0.5)) ** 2))
+            r *= 1 - 0.32 * math.exp(-((d / tr_) ** 2 + ((f - tf) / (tr_ * 0.5)) ** 2))
         return r
 
     nr = e["racines"]
@@ -248,15 +252,15 @@ def feuillu(pl, e, rng):
             s = np.array([-d[1], d[0], 0]) * rng.uniform(-0.5, 0.5)
             L = r0 * rng.uniform(1.4, 2.6)
             g = courbe([d * r0 + HAUT * r0 * 0.75, d * r0 * 1.7 + s * r0 * 0.4 + HAUT * r0 * 0.30, d * (r0 * 1.5 + L * 0.65) + s * L * 0.6 + HAUT * r0 * 0.06, d * (r0 * 1.5 + L) + s * L - HAUT * 0.45], 4 - niv)
-            tube(pl, g, list(np.linspace(r0 * 0.38, 0.03, len(g))), 6 - 2 * niv, col, lambda i: {"Base": 1.0}, rng, gris=0.92)
+            tube(pl, g, list(np.linspace(r0 * 0.38, 0.03, len(g))), 6 - 3 * niv, col, lambda i: {"Base": 1.0}, rng, gris=0.92)
 
     # 2. maîtresses, une par secteur d'os
     axes, M = [], pl.secteurs
     for i in range(M):
         a = ph[0] + 2 * math.pi * i / M + rng.uniform(-0.25, 0.25)
         d = np.array([math.cos(a), math.sin(a), 0])
-        cime = (H - 1.2) * (1.0 if i == 0 else rng.uniform(0.80, 0.95))
-        ec = e["ecart"] * (0.55 if i == 0 else rng.uniform(0.9, 1.15))
+        cime = (H - 1.2) * (1.0 if i == 0 else rng.uniform(0.74, 0.88))
+        ec = e["ecart"] * (0.10 if i == 0 else rng.uniform(0.9, 1.15))
         q, dz = tr[-1], cime - zf
         g = courbe([q - unit(q - tr[-2]) * r0 * 0.9, q + d * ec * 0.35 + HAUT * dz * 0.16, q + d * ec * 0.85 + HAUT * dz * 0.50 + rng.normal(0, 0.35, 3), q + d * ec + HAUT * dz], (9, 6, 3)[niv])
         rr = [r0 * (0.66 if i == 0 else 0.56) * (1 - 0.90 * (k / (len(g) - 1)) ** 0.8) for k in range(len(g))]
@@ -267,20 +271,20 @@ def feuillu(pl, e, rng):
     # 3. branches
     feuilles, nb, dec = [], e["branches"], rng.random() * 6.28
     for i in range(nb):
-        g0, rr, s = axes[i % M]
+        g0, rr, s = axes[i % M if i < nb * 0.7 else 0]  # la flèche centrale porte les dernières
         f = (i + rng.uniform(0.1, 0.9)) / nb
         tk = 0.14 + 0.84 * f ** 0.9
         p0, r = interpole(g0, tk), float(np.interp(tk, np.linspace(0, 1, len(rr)), rr))
         libre = math.atan2(p0[1], p0[0])
         a = dec + i * GOLD + rng.uniform(-0.3, 0.3)
-        a = libre + ((a - libre + math.pi) % (2 * math.pi) - math.pi) * 0.62  # du côté libre de la maîtresse
+        a = libre + ((a - libre + math.pi) % (2 * math.pi) - math.pi) * (1.0 if g0 is axes[0][0] else 0.62)  # du côté libre de la maîtresse
         L = max(2.2, (enveloppe(p0[2] + 1.5, a) - 0.5 * math.hypot(p0[0], p0[1])) * rng.uniform(0.82, 1.08))
         d = unit([math.cos(a), math.sin(a), e["montee"] * (0.55 + 0.75 * f)])
         lat = unit(croix(HAUT, d))
         tors = lat * rng.uniform(-0.16, 0.16) * L
-        g = courbe([p0, p0 + d * L * 0.36 + tors * 0.5, p0 + d * L * 0.72 + tors - HAUT * L * 0.05, p0 + d * L + tors * 0.4 - HAUT * L * e["retombe"]], (5, 3, 2)[niv])
+        g = courbe([p0, p0 + d * L * 0.36 + tors * 0.5, p0 + d * L * 0.72 + tors - HAUT * L * 0.05, p0 + d * L + tors * 0.4 - HAUT * L * e["retombe"]], (5, 2, 1)[niv])
         rb = min(r * 0.62, 0.10 + 0.034 * L)
-        tube(pl, g, [rb * (1 - 0.82 * k / (len(g) - 1)) for k in range(len(g))], (6, 4, 3)[niv], col, lambda k, s=s: {f"B{s}": 1.0}, rng, gris=0.95)
+        tube(pl, g, [rb * (1 - 0.82 * k / (len(g) - 1)) for k in range(len(g))], (6, 3, 3)[niv], col, lambda k, s=s: {f"B{s}": 1.0}, rng, gris=0.95)
         # 4. branches secondaires, puis rameaux
         m = max(3, round(e["secondes"] * L / R * 1.25))
         for j in range(m + 1):
@@ -293,7 +297,7 @@ def feuillu(pl, e, rng):
                 d2, L2 = unit(g[-1] - g[-2] + HAUT * 0.2), 1.3
             fin = q + d2 * L2 + HAUT * L2 * rng.uniform(-0.05, 0.16)
             mi = (q + fin) / 2 + rng.normal(0, 0.05, 3) * L2
-            if niv < 2 and j < m:
+            if j < m and (niv == 0 or (niv == 1 and L2 > 2.6)):
                 tube(pl, [q, mi, fin] if niv == 0 and L2 > 2.6 else [q, fin], [rb * 0.42, rb * 0.26, 0.02] if niv == 0 and L2 > 2.6 else [rb * 0.42, 0.02], 3, col, lambda k, s=s: {f"B{s}": 1.0}, rng, gris=0.90)
             n3 = e["rameaux"] + (j == m)
             for c in range(n3):
@@ -455,12 +459,34 @@ def arbuste(pl, e, rng):
 
 ESPECES = {
     "erable": dict(genre="feuillu", hauteur=25.5, couronne=8.2, rayon=10.2, profil=[0.80, 1.0, 0.98, 0.78, 0.40], tronc=0.78, ecorce="fissuree", fourche=7.0, ecart=4.0,
-                   branches=22, secondes=4, rameaux=5, montee=0.55, retombe=0.10, trous=4, racines=6, penche=0.9, carte=2.7, couches=3, jeunes=0.45,
+                   branches=22, secondes=4, rameaux=5, montee=0.55, retombe=0.10, trous=4, racines=6, penche=0.9, carte=2.7, couches=3,
                    vraies=90, feuille=0.50, contour="erable", cases=dict(mur=CASES["erable"], jeune=CASES["erable_jeune"], masse=CASES["erable_masse"])),
     "saule": dict(genre="feuillu", hauteur=20.5, couronne=8.6, rayon=9.4, profil=[0.95, 1.0, 0.86, 0.50], tronc=1.15, ecorce="crevassee", fourche=5.2, ecart=4.4,
                   branches=15, secondes=4, rameaux=3, montee=0.75, retombe=0.26, trous=3, racines=7, penche=1.8, carte=2.4, couches=2, tombe=0.6, lanieres=0.95, longueur=13.0,
-                  cases=dict(mur=CASES["saule_jeune"], jeune=CASES["saule_jeune"], masse=CASES["saule_jeune"])),
+                  part=(1, 1, 1.5), cases=dict(mur=CASES["saule_jeune"], jeune=CASES["saule_jeune"], masse=CASES["saule_jeune"])),
     "sapin": dict(genre="conifere", hauteur=33, couronne=3.4, rayon=7.6, etages=17, branches=9, tronc=0.72, ecorce="ecailles", chute=0.42, carte=2.5),
+    "chene": dict(genre="feuillu", hauteur=25, couronne=7.6, rayon=13.2, profil=[0.88, 1.0, 0.92, 0.72, 0.42], tronc=1.22, ecorce="fissuree", fourche=5.4, ecart=6.0,
+                  branches=24, secondes=5, rameaux=4, montee=0.38, retombe=0.08, trous=5, racines=7, penche=1.0, carte=2.9, couches=3,
+                  vraies=90, feuille=0.50, contour="ovale", cases=dict(mur=CASES["chene"], jeune=CASES["chene"], masse=CASES["chene_masse"])),
+    "chataignier": dict(genre="feuillu", hauteur=27, couronne=7.4, rayon=11.6, profil=[0.95, 1.0, 0.92, 0.72, 0.42], tronc=1.12, ecorce="crevassee", fourche=8.0, ecart=4.6,
+                        branches=23, secondes=4, rameaux=4, montee=0.45, retombe=0.12, trous=4, racines=7, penche=0.8, carte=3.0, couches=3,
+                        vraies=60, feuille=0.60, contour="lame", cases=dict(mur=CASES["chataignier"], jeune=CASES["chataignier"], masse=CASES["chataignier_masse"])),
+    "orme": dict(genre="feuillu", hauteur=28, couronne=10.0, rayon=11.2, profil=[0.45, 0.78, 1.0, 0.96, 0.62], tronc=0.82, ecorce="fissuree", fourche=8.0, ecart=5.6,
+                 branches=22, secondes=4, rameaux=4, montee=0.80, retombe=0.22, trous=4, racines=6, penche=1.0, carte=2.7, couches=3, cases=dict(mur=CASES["orme"], jeune=CASES["orme"], masse=CASES["ovale_masse"])),
+    "hetre": dict(genre="feuillu", hauteur=31, couronne=8.4, rayon=9.6, profil=[0.80, 1.0, 1.0, 0.86, 0.52], tronc=0.92, ecorce="lisse", fourche=9.0, ecart=3.2,
+                  branches=26, secondes=4, rameaux=4, montee=0.55, retombe=0.10, trous=3, racines=7, penche=0.6, carte=2.7, couches=3, cases=dict(mur=CASES["ovale"], jeune=CASES["ovale"], masse=CASES["ovale_masse"])),
+    "frene": dict(genre="feuillu", hauteur=31, couronne=10.0, rayon=8.8, profil=[0.70, 0.95, 1.0, 0.90, 0.55], tronc=0.72, ecorce="fissuree", fourche=8.5, ecart=3.6,
+                  branches=22, secondes=4, rameaux=4, montee=0.90, retombe=0.10, trous=5, racines=5, penche=0.8, carte=2.8, couches=3, cases=dict(mur=CASES["frene"], jeune=CASES["frene"], masse=CASES["frene_masse"])),
+    "bouleau": dict(genre="feuillu", hauteur=27.5, couronne=8.6, rayon=6.0, profil=[0.85, 1.0, 0.95, 0.76, 0.45], tronc=0.44, ecorce="lisse", bois="Tronc_clair", fourche=9.0, ecart=1.8,
+                    branches=26, secondes=3, rameaux=4, montee=0.85, retombe=0.34, trous=4, racines=5, penche=0.9, carte=2.4, couches=3, tombe=0.55, cases=dict(mur=CASES["bouleau"], jeune=CASES["bouleau"], masse=CASES["bouleau_masse"])),
+    "noyer": dict(genre="feuillu", hauteur=22, couronne=6.6, rayon=11.2, profil=[0.90, 1.0, 0.92, 0.70, 0.42], tronc=0.92, ecorce="crevassee", fourche=4.8, ecart=5.0,
+                  branches=20, secondes=4, rameaux=4, montee=0.45, retombe=0.10, trous=5, racines=6, penche=1.0, carte=3.0, couches=3, cases=dict(mur=CASES["noyer"], jeune=CASES["noyer"], masse=CASES["noyer_masse"])),
+    "peuplier": dict(genre="feuillu", hauteur=36, couronne=4.6, rayon=4.0, profil=[0.70, 0.95, 1.0, 0.85, 0.45], tronc=0.66, ecorce="fissuree", fourche=6.0, ecart=0.9,
+                     branches=34, secondes=3, rameaux=3, montee=2.2, retombe=-0.05, trous=2, racines=5, penche=0.4, carte=2.4, couches=3, cases=dict(mur=CASES["peuplier"], jeune=CASES["peuplier"], masse=CASES["peuplier_masse"])),
+    "cerisier": dict(genre="feuillu", hauteur=9.5, couronne=2.7, rayon=5.0, profil=[0.85, 1.0, 0.90, 0.60], tronc=0.30, ecorce="lisse", fourche=2.0, ecart=1.9,
+                     branches=13, secondes=4, rameaux=3, montee=0.55, retombe=0.10, trous=3, racines=4, penche=0.5, carte=1.9, couches=3, fleurs=0.42, cases=dict(mur=CASES["ovale"], jeune=CASES["ovale"], masse=CASES["ovale_masse"], fleur=CASES["cerisier_fleur"])),
+    "pommier": dict(genre="feuillu", hauteur=8.6, couronne=2.5, rayon=4.6, profil=[0.92, 1.0, 0.90, 0.60], tronc=0.32, ecorce="fissuree", fourche=1.8, ecart=1.8,
+                    branches=12, secondes=4, rameaux=3, montee=0.45, retombe=0.14, trous=3, racines=4, penche=0.7, carte=1.9, couches=3, cases=dict(mur=CASES["ovale"], jeune=CASES["ovale"], masse=CASES["ovale_masse"])),
     "noisetier": dict(genre="arbuste", hauteur=8.2, rayon=4.6, tronc=0.16, ecorce="lisse", cannes=11, secondes=4, rameaux=2, arque=0.20, nu=0.22, carte=1.9, couches=4, jeunes=0.5,
                       vraies=60, feuille=0.36, contour="ovale", cases=dict(mur=CASES["noisetier"], jeune=CASES["noisetier"], masse=CASES["arbuste_masse"])),
     "aubepine": dict(genre="arbuste", hauteur=6.2, rayon=4.0, tronc=0.20, ecorce="fissuree", cannes=9, secondes=6, rameaux=2, arque=0.34, nu=0.10, carte=1.7, couches=3, jeunes=0.35, fleurs=0.34,
@@ -470,9 +496,20 @@ SECTEURS = {"feuillu": 3, "conifere": 3, "arbuste": 2}
 GENRES = {"feuillu": feuillu, "conifere": conifere, "arbuste": arbuste}
 
 
+def jeune(e):
+    """Arbre d'une dizaine à une quinzaine d'années : plus petit, tronc mince, houppier compact ; les feuilles gardent leur taille."""
+    k = 0.58
+    return dict({c: e[c] * k for c in ("hauteur", "couronne", "rayon", "fourche", "ecart", "penche")}, tronc=e["tronc"] * 0.42, branches=round(e["branches"] * 0.62),
+                rameaux=3, racines=4, trous=2, carte=e["carte"] * 0.80, vraies=0, longueur=e.get("longueur", 0) * 0.5)
+
+
 def plante(nom, espece, graine, niveau=0, **change):
-    e = dict(ESPECES[espece], **change)
+    e = dict(ESPECES[espece])
+    if change.pop("age", None) == "jeune":
+        e.update(jeune(e))
+    e.update(change)
     pl = Plante(nom, niveau, SECTEURS[e["genre"]])
+    pl.bois = e.get("bois", "Tronc")
     GENRES[e["genre"]](pl, e, np.random.default_rng(graine))
     return pl
 
@@ -500,7 +537,7 @@ def ecrire_glb(chemin, plantes, avec_os=True):
             pos = {"Racine": np.zeros(3), "Base": np.zeros(3), "Haut": pl.haut}
             for s in range(1, pl.secteurs + 1):
                 pos[f"B{s}"] = pl.pivots[s]
-                P = [q for r, p in pl.pieces.items() if r != "Tronc" for q, w in zip(p.P, p.W) if f"F{s}" in w]
+                P = [q for r, p in pl.pieces.items() if not r.startswith("Tronc") for q, w in zip(p.P, p.W) if f"F{s}" in w]
                 pos[f"F{s}"] = np.mean(P, 0) if P else pos[f"B{s}"]
             etage = pl.nom.startswith("sapin")  # conifère : les secteurs s'empilent, chacun porte le suivant
             parent = {"Base": "Racine", "Haut": "Base"}
@@ -534,7 +571,7 @@ def ecrire_glb(chemin, plantes, avec_os=True):
                         J[i, j], W[i, j] = noms.index(n), v
                 at["JOINTS_0"], at["WEIGHTS_0"] = acc(J, 5121, "VEC4", 34962), acc(W / W.sum(1, keepdims=True), 5126, "VEC4", 34962)
             ind = acc(np.array(p.I, np.uint32).reshape(-1), 5125, "SCALAR", 34963)
-            meshes.append({"name": f"{pl.nom}__{role}", "primitives": [{"attributes": at, "indices": ind, "material": 0 if role == "Tronc" else 1}]})
+            meshes.append({"name": f"{pl.nom}__{role}", "primitives": [{"attributes": at, "indices": ind, "material": 0 if role.startswith("Tronc") else 1}]})
             nodes.append({"name": f"{pl.nom}__{role}", "mesh": len(meshes) - 1, **({"skin": len(skins) - 1} if a_os else {})})
             kids.append(len(nodes) - 1)
         nodes.append({"name": pl.nom, "children": kids})

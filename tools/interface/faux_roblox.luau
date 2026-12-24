@@ -1149,6 +1149,15 @@ function Faux.monde(options)
 	function world.module(path)
 		return requireModule(byPath[path] or error("module introuvable : " .. path, 2), path)
 	end
+	-- Chemins de tous les modules chargés jusqu'ici, triés (liste d'envoi d'une version réduite).
+	function world.charges()
+		local list = {}
+		for inst in loaded do
+			table.insert(list, paths[inst])
+		end
+		table.sort(list)
+		return list
+	end
 	-- Exécute une fonction dans un fil du monde ; les attentes avancent l'horloge.
 	function world.fait(f)
 		local done, result = false, nil

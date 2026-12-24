@@ -145,7 +145,7 @@ NpcLines.femaleNames = {
 	"Wilhelmine",
 	"Zoé",
 	"Gervaise",
-	"Ysaline",
+	"Aubeline",
 	"Brigide",
 	"Célinde",
 	"Dagmar",

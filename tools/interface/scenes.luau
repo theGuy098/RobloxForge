@@ -8,7 +8,9 @@ local Scenes = {}
 local BAR = 58 -- barre du haut de Roblox (HudLayout.TOP_BAR)
 local function phone(width, height, side, bottom)
 	return {
-		name = `{width}x{height}`,
+		name = if width == 667 and side > 0
+			then `{width}x{height}-bords{side}`
+			else `{width}x{height}`,
 		width = width,
 		height = height,
 		touch = true,
@@ -30,8 +32,10 @@ end
 Scenes.ecrans = {
 	phone(640, 360, 0, 0),
 	phone(667, 375, 0, 0),
+	phone(667, 375, 27, 0),
 	phone(740, 360, 27, 0),
 	phone(812, 375, 44, 21),
+	phone(814, 380, 27, 0), -- téléphone du créateur
 	phone(844, 390, 47, 21),
 	phone(896, 414, 48, 21),
 	phone(915, 412, 27, 0),
@@ -168,15 +172,12 @@ local function donnees(w)
 	local recipes = {}
 	for index, recipe in RecipeData.recipes do
 		if index <= 12 then
-			table.insert(
-				recipes,
-				{
-					id = recipe.id,
-					output = recipe.output,
-					inputs = recipe.inputs,
-					failureChance = 0.12,
-				}
-			)
+			table.insert(recipes, {
+				id = recipe.id,
+				output = recipe.output,
+				inputs = recipe.inputs,
+				failureChance = 0.12,
+			})
 		end
 	end
 	local offers = {}

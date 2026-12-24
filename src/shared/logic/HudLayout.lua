@@ -166,10 +166,10 @@ local COMBAT: { CombatSpec } = {
 -- Barre de compétences : 4 cases de 56 px et 3 écarts de 8 px.
 HudLayout.SKILL_SIDE = 56
 HudLayout.SKILL_GAP = 8
--- Capacités d'armure : 3 cases de 48 px de haut, mêmes écarts ; 68 px de large pour qu'aucun mot de leur nom ne soit
+-- Capacités d'armure : 3 cases de 48 px de haut, mêmes écarts ; 64 px de large pour qu'aucun mot de leur nom ne soit
 -- coupé (« Bénédiction » demande 60 px à 12 points).
 HudLayout.ARMOR_SIDE = 48
-HudLayout.ARMOR_WIDTH = 68
+HudLayout.ARMOR_WIDTH = 64
 
 local list: { Element } = {
 	el("menu", "permanent", "core", 0, 0, MENU_X, MENU_Y, MENU_SIZE, MENU_SIZE, true),
@@ -216,7 +216,8 @@ local list: { Element } = {
 		"core",
 		0.5,
 		1,
-		0,
+		-- Décalée vers la gauche : 8 px libres avant la garde, même sur 667 px de large avec des bords de 27.
+		-10,
 		-- Juste au-dessus des compétences : 66 + 56, plus l'écart entre deux cibles.
 		66 + HudLayout.SKILL_SIDE + HudLayout.SKILL_GAP,
 		HudLayout.ARMOR_WIDTH * 3 + HudLayout.SKILL_GAP * 2,

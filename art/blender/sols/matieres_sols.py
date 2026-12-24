@@ -258,10 +258,10 @@ def peindre(nom):
         rug = rug - 0.04 * m["strate"] + 0.03 * lichen
         ombre, clair, fa, fc = rvb(128, 120, 142), rvb(214, 204, 184), 0.45, 0.6
     elif nom == "rive":
-        img = degrade(ton * 1.2 - 0.1, rvb(138, 116, 86), rvb(168, 144, 107), rvb(192, 168, 126), rvb(210, 188, 146))
-        img = melange(img, rvb(214, 192, 150), 0.35 * m["ride"])
+        img = degrade(ton * 1.2 - 0.1, rvb(126, 106, 80), rvb(152, 130, 98), rvb(172, 149, 113), rvb(190, 168, 130))
+        img = melange(img, rvb(196, 174, 136), 0.35 * m["ride"])
         boue = degrade(ton, rvb(82, 70, 58), rvb(104, 89, 71), rvb(126, 108, 84))
-        img = melange(img, boue, 0.9 * m["vase"])
+        img = melange(img, boue, 0.42 * m["vase"])  # plus fort, les flaques de vase se lisent comme un motif
         galet = degrade(h1 + 0.2 * (t - 0.5), rvb(98, 100, 106), rvb(134, 130, 124), rvb(166, 156, 140), rvb(196, 184, 162))
         galet = melange(galet, rvb(150, 112, 90), 0.6 * lisse(0.78, 0.84, h2))
         galet = melange(galet, rvb(104, 116, 112), 0.55 * lisse(0.2, 0.14, h2))

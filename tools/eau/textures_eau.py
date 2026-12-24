@@ -11,6 +11,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter
 
 OUT = Path(__file__).resolve().parents[2] / "art" / "eau"
+ENVOI = OUT.parents[0] / "export" / "envoi" / "eau"
 W, H = 512, 256
 rng = np.random.default_rng(1207)
 
@@ -38,10 +39,15 @@ def doux(a, b, x):
 
 def sauver(nom, rgb, alpha):
     img = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)[..., None]])
-    Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGBA").save(OUT / nom)
+    im = Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGBA")
+    im.save(OUT / nom)
+    # Un Beam lit la HAUTEUR de l'image le long de son trajet (vu dans Studio) : on envoie donc l'image tournée,
+    # bord « haut » (la terre, pour rive) à gauche.
+    im.transpose(Image.Transpose.TRANSPOSE).save(ENVOI / f"eau_{nom[:-4]}_v2.png")
 
 
 OUT.mkdir(parents=True, exist_ok=True)
+ENVOI.mkdir(parents=True, exist_ok=True)
 v = (np.arange(H) + 0.5)[:, None] / H  # 0 en haut, 1 en bas
 bord = doux(0, 0.22, v) * doux(0, 0.22, 1 - v)
 

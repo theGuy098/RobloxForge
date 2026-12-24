@@ -19,6 +19,8 @@ local TouchMode = require(script.Parent.TouchMode)
 
 local StatusBar = {}
 
+local STATUS_SIDE = 12 -- marge de droite de la barre levée (px)
+
 local function text(
 	parent: Instance,
 	size: number,
@@ -111,8 +113,9 @@ function StatusBar.start()
 		if touch and raised ~= (PageManager.current() == "menu") then
 			raised = not raised
 			if raised then
-				holder.AnchorPoint = Vector2.new(0.5, 0)
-				holder.Position = UDim2.new(0.5, 0, 0, HudLayout.STATUS_RAISED_Y)
+				-- Collée à droite : à gauche, la place est au menu de Roblox.
+				holder.AnchorPoint = Vector2.new(1, 0)
+				holder.Position = UDim2.new(1, -STATUS_SIDE, 0, HudLayout.STATUS_RAISED_Y)
 			else
 				TouchMode.place(holder, "status")
 			end
