@@ -201,6 +201,8 @@ function DungeonRun.join(run: Run, userId: number, info: Info): (boolean, any)
 		run.members[userId] = member
 	end
 	local entered = member :: Member
+	-- Au retour, la fiche du joueur est relue : voie, délai du boss et choix ont pu changer pendant l'absence.
+	entered.info = info
 	entered.status = "dedans"
 	entered.awaySince = nil
 	entered.down = false
@@ -499,6 +501,8 @@ function DungeonRun.openChest(run: Run, userId: number, roomId: string): { Event
 	if
 		member == nil
 		or room == nil
+		-- Partie rouverte pour le seul choix : ses salles sont déjà faites, ses coffres ne se reprennent pas.
+		or run.onlyChoice
 		or member.down
 		or member.room ~= roomId
 		or (room.kind ~= "tresor" and room.kind ~= "voie")

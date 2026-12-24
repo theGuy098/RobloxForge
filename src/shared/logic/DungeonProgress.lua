@@ -78,6 +78,27 @@ function DungeonProgress.bossReady(progress: Progress, delaySeconds: number, wal
 		or progress.lastBossAt > wall + CLOCK_MARGIN
 end
 
+-- Récompense finale au moment de payer. La partie a jugé le délai du boss à l'entrée ; le joueur a pu toucher ce butin
+-- dans une autre partie depuis (sortie puis retour, part gardée). Le profil tranche ici, juste avant le versement.
+function DungeonProgress.atPayment(
+	data: any,
+	dungeonId: string,
+	reward: any,
+	delaySeconds: number,
+	wall: number
+): any
+	if
+		not reward.bossLoot
+		or DungeonProgress.bossReady(DungeonProgress.read(data, dungeonId), delaySeconds, wall)
+	then
+		return reward
+	end
+	local late = table.clone(reward)
+	late.bossLoot = false
+	late.materials = {}
+	return late
+end
+
 function DungeonProgress.recordWin(
 	data: any,
 	dungeonId: string,

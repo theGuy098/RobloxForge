@@ -121,7 +121,8 @@ local function toAll(live: Live, key: string, extra: any?)
 end
 
 -- Verse une récompense. Rend faux si le profil n'est pas là : elle reste due.
-local function pay(player: Player, reward: any, def: any, difficulty: string): boolean
+local function pay(player: Player, promised: any, def: any, difficulty: string): boolean
+	local reward = promised
 	if paid[reward.id] then
 		return true
 	end
@@ -130,6 +131,17 @@ local function pay(player: Player, reward: any, def: any, difficulty: string): b
 		return false
 	end
 	paid[reward.id] = true
+	if reward.source == "donjon" then
+		reward = DungeonProgress.atPayment(
+			data,
+			def.id,
+			reward,
+			def.rewards.bossDelaySeconds,
+			deps.wall()
+		)
+		-- Noté avant de verser : deux parts payées en même temps ne donnent pas deux butins de boss.
+		DungeonProgress.recordWin(data, def.id, difficulty, reward.bossLoot, deps.wall())
+	end
 	if reward.kills > 0 then
 		deps.rewardKill(player, reward.level, reward.kills, nil)
 	end
@@ -137,7 +149,6 @@ local function pay(player: Player, reward: any, def: any, difficulty: string): b
 		deps.materials(player, reward.source, reward.materials)
 	end
 	if reward.source == "donjon" then
-		DungeonProgress.recordWin(data, def.id, difficulty, reward.bossLoot, deps.wall())
 		deps.emit(player, "dungeonCleared", { target = def.id })
 	end
 	AuditLog.record("dungeon_reward", {
@@ -504,9 +515,16 @@ function DungeonService.enter(
 		end
 	end
 	local joined = live :: Live
-	-- Le joueur a pu partir pendant la construction.
-	if deps.getData(player) == nil then
+	-- La construction rend la main : le joueur a pu partir, ou dépenser sa préparation ailleurs. Tout est relu ici, et
+	-- plus rien n'attend jusqu'au retrait.
+	local fresh = deps.getData(player)
+	if fresh == nil then
 		return false, "place"
+	end
+	data = fresh
+	bag = data.consumables or {}
+	if need ~= nil and (bag[need.item] or 0) < need.count then
+		return false, "preparation"
 	end
 	local ok, result = DungeonRun.join(joined.run, userId, infoOf(player, data, def))
 	if not ok then
