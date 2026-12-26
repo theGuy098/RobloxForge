@@ -270,7 +270,11 @@ def voiture_f(f):
     _voiture(f, (7, -30, 5), (0, 0, 7), 34, (), 0, 0, True)
 
 
-PLANCHES = {"voiture_blanche": ("voiture_a", "voiture_b", "voiture_c", "voiture_d", "voiture_e", "voiture_f"),
+def voiture_g(f):
+    _voiture(f, (1.6, -2.3, 8.9), (-0.6, 4.0, 6.0), 18, (), 95)
+
+
+PLANCHES = {"voiture_blanche": ("voiture_a", "voiture_b", "voiture_c", "voiture_d", "voiture_g", "voiture_f"),
             "lueurs": ("lueurs_champ", "lueurs_soir", "lueurs_pierres", "lueurs_autel", "lueurs_tombees", "lueurs_passerelle"),
             "pont_casse": ("pont_a", "pont_b", "pont_c", "pont_d", "pont_e", "pont_f"),
             "ferme_brulee": ("ferme_a", "ferme_b", "ferme_c", "ferme_forge", "ferme_montant", "ferme_haut"),

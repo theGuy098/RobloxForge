@@ -75,6 +75,7 @@ def menhir(M, p, h, rx, ry, rng, rz=0.0, penche=(0.0, 0.0), piece="Stone", gravu
     if coupe:                     # sommet brisé
         for dz, k in ((0.0, 0.35), (0.35, -0.6), (0.2, 0.15)):
             m = trancher(m, h * coupe + dz, (k + rng.uniform(-.15, .15), rng.uniform(-.35, .35), 1.0))
+    m.refaire(0.16, 90 * h if not coupe else 100 * h * coupe)
     pose = Matrix.Translation(p) @ Euler((dg(penche[0]), dg(penche[1]), rz)).to_matrix().to_4x4()
     bvh = m.bvh()
     if gravure:
@@ -120,7 +121,7 @@ def lampion(M, c, rng, s=1.0, allume=True, incline=(0.0, 0.0), rz=0.0, nom=True,
         M.met("Glow" if allume else "Paper", tour(pr, n).va(pose))
     for i in range(n):
         a = TAU * i / n
-        M.met("Wood", tube([((r + 0.03) * math.cos(a), (r + 0.03) * math.sin(a), z) for r, z in pr], 0.045, 4).va(pose))
+        M.met("Wood", tube([((r + 0.065) * math.cos(a), (r + 0.065) * math.sin(a), z) for r, z in pr], 0.045, 4).va(pose))
     M.met("Wood", tour([(0.46, 0), (0.5, 0.05), (0.48, 0.16), (0.01, 0.17)], n).va(pose), tour([(0.01, 1.68), (0.62, 1.68), (0.64, 1.75), (0.36, 1.98), (0.12, 2.06), (0.01, 2.07)], n).va(pose))
     M.met("Trim", tube([(0.26 * math.cos(t), 0, 2.02 + 0.34 * math.sin(t)) for t in np.linspace(0, math.pi, 7)], 0.035, 4).va(pose))
     if nom:
@@ -179,7 +180,7 @@ def porte_pierres():
     menhir(M, (-6.0, 0, 0), 15.0, 2.3, 1.8, rng, dg(4), (0, 2.5), "Stone", True, 0.86)
     menhir(M, (6.0, 0.2, 0), 15.2, 2.5, 1.7, rng, dg(-5), (1.5, -2), "Stone", True, 0.86)
     m = fourreau([(-9.4, 1.0, 1.0, 0, 0.1), (-8.8, 1.45, 1.5, 0, 0), (-4, 1.6, 1.75, 0.1, -0.1), (0, 1.5, 1.7, 0.16, 0), (4.5, 1.65, 1.8, 0, 0.1), (8.6, 1.4, 1.5, 0.1, 0), (9.3, 0.9, 1.0, 0.1, 0)], 22, 30, 3.6)
-    m.bruite(0.3, 4.0, 21, 3).eclats(0.5, 2.6, 8, 0.3)
+    m.bruite(0.3, 4.0, 21, 3).eclats(0.5, 2.6, 8, 0.3).refaire(0.16, 1400)
     M.met("RockB", m.va(Matrix.Translation((0, 0.1, 14.35)) @ Matrix.Rotation(dg(2.2), 4, "Y") @ Matrix.Rotation(math.pi / 2, 4, "Y")))
     M.col((0, 0.1, 14.35), (18.4, 3.2, 2.9), 0, 0, dg(2.2))
     for p in ((-6, 0, 0), (6, 0.2, 0)):
@@ -238,8 +239,9 @@ def lanternes_tombees():
     rng = M.rng
     for i, (x, y, z, s, on, inc, cr) in enumerate(((-3.6, -1.2, 0.15, 1.35, True, (16, 10), False), (-0.6, 1.9, 0.45, 1.2, False, (70, 0), True), (2.8, -0.9, 0.05, 1.45, True, (-20, 14), False),
                                                    (4.9, 2.4, 0.5, 1.1, False, (96, 30), True), (0.6, -3.2, 0.0, 1.0, True, (24, -18), False))):
-        lampion(M, (x, y, z), rng, s, on, inc, rng.uniform(0, 6), True, cr)
-        M.col((x, y, 0.7 * s), (1.4 * s, 1.4 * s, 1.5 * s))
+        rz = rng.uniform(0, 6)
+        lampion(M, (x, y, z), rng, s, on, inc, rz, True, cr)
+        M.colm(Matrix.Translation((x, y, z)) @ Euler((dg(inc[0]), dg(inc[1]), rz)).to_matrix().to_4x4() @ Matrix.Translation((0, 0, 1.0 * s)), (1.25 * s, 1.25 * s, 1.95 * s))
         for _ in range(4):
             a, d = rng.uniform(0, 6), rng.uniform(0.8, 1.5) * s
             M.met("Stone", roche(rng, rng.uniform(0.18, 0.4), 0.6, 1, 0.3).place((x + d * math.cos(a), y + d * math.sin(a), 0.02), a))
@@ -361,7 +363,7 @@ def lot_lueurs(only):
     for nom, fn, note in MODULES:
         if not only or nom in only:
             vider()
-            exporter(fn(), PRE, note + " Points nom_* : place d'un prénom (texte du jeu). Champ des Lueurs (-1580, 5450).", usage="module à répéter", lod=0.45, lod2=0.22)
+            exporter(fn(), PRE, note + (" Points nom_* : étiquettes vierges, texte fourni par le jeu." if "lanterne" in note.lower() else "") + " Champ des Lueurs (-1580, 5450).", usage="module à répéter", lod=0.75 if "tombees" in nom else 0.45, lod2=0.5 if "tombees" in nom else 0.22)
 
 
 LOTS = {"lueurs": lot_lueurs}

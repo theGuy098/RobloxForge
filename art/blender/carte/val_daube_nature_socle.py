@@ -145,12 +145,23 @@ class Maille:
         n = self.triangles()
         if n <= cible:
             return self
+        def regle(o):
+            o.modifiers.new("d", "DECIMATE").ratio = cible / n
+        return self._modifie(regle)
+
+    def refaire(self, maille, cible):
+        """Refait la peau par voxels : plus aucun repli ni croisement (formes taillées puis bruitées), puis allège."""
+        def regle(o):
+            r = o.modifiers.new("r", "REMESH")
+            r.mode, r.voxel_size = "VOXEL", maille
+        return self._modifie(regle).alleger(cible)
+
+    def _modifie(self, regle):
         me = bpy.data.meshes.new("tmp")
         me.from_pydata(self.V.tolist(), [], self.F)
         o = bpy.data.objects.new("tmp", me)
         bpy.context.scene.collection.objects.link(o)
-        d = o.modifiers.new("d", "DECIMATE")
-        d.ratio = cible / n
+        regle(o)
         e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
         m2 = e.to_mesh()
         co = np.empty(len(m2.vertices) * 3)

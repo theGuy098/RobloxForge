@@ -1,6 +1,26 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Champ des Lueurs, huit modules",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "lueurs_pierre_levee",
+   "lueurs_pierres_trio",
+   "lueurs_porte_pierres",
+   "lueurs_autel",
+   "lueurs_lanternes_tombees",
+   "lueurs_passerelle_droite",
+   "lueurs_passerelle_coude",
+   "lueurs_fleurs"
+  ],
+  "apercus": [
+   "val_daube_nature_lueurs.png"
+  ],
+  "date": "26/12",
+  "note": "Étiquettes des lanternes vierges : points nom_* du manifeste. Passerelles : dessus à 1,4 stud, 6 de large, raccords au manifeste"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Trois maisons au toit crevé, abîmées et réparées",
   "domaine": "val_daube_maisons_b",
   "modeles": [

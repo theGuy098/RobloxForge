@@ -109,22 +109,20 @@
  },
  "lueurs_autel": {
   "pieces": 8,
-  "triangles": 9787,
-  "envers": 0.0066,
-  "erreurs": [
-   "envers visible 0.7% vers x=-2 y=7 z=5"
-  ]
+  "triangles": 9676,
+  "envers": 0.0014,
+  "erreurs": []
  },
  "lueurs_autel_LOD1": {
   "pieces": 8,
-  "triangles": 4573,
-  "envers": 0.0062,
+  "triangles": 4524,
+  "envers": 0.0024,
   "erreurs": []
  },
  "lueurs_autel_LOD2": {
   "pieces": 8,
   "triangles": 2220,
-  "envers": 0.0081,
+  "envers": 0.0069,
   "erreurs": []
  },
  "lueurs_fleurs": {
@@ -148,24 +146,20 @@
  "lueurs_lanternes_tombees": {
   "pieces": 6,
   "triangles": 3069,
-  "envers": 0.005,
-  "erreurs": [
-   "envers visible 0.5% vers x=-0 y=-1 z=3"
-  ]
+  "envers": 0.0,
+  "erreurs": []
  },
  "lueurs_lanternes_tombees_LOD1": {
   "pieces": 6,
-  "triangles": 1429,
-  "envers": 0.0106,
+  "triangles": 2339,
+  "envers": 0.0037,
   "erreurs": []
  },
  "lueurs_lanternes_tombees_LOD2": {
   "pieces": 6,
-  "triangles": 773,
-  "envers": 0.0432,
-  "erreurs": [
-   "envers visible 4.3% vers x=1 y=-1 z=3"
-  ]
+  "triangles": 1491,
+  "envers": 0.0055,
+  "erreurs": []
  },
  "lueurs_passerelle_coude": {
   "pieces": 3,
@@ -188,75 +182,73 @@
  "lueurs_passerelle_droite": {
   "pieces": 4,
   "triangles": 2786,
-  "envers": 0.0005,
+  "envers": 0.0,
   "erreurs": []
  },
  "lueurs_passerelle_droite_LOD1": {
   "pieces": 4,
   "triangles": 1255,
-  "envers": 0.0006,
+  "envers": 0.0004,
   "erreurs": []
  },
  "lueurs_passerelle_droite_LOD2": {
   "pieces": 4,
   "triangles": 628,
-  "envers": 0.0036,
+  "envers": 0.0039,
   "erreurs": []
  },
  "lueurs_pierre_levee": {
   "pieces": 6,
-  "triangles": 3320,
-  "envers": 0.0031,
+  "triangles": 3303,
+  "envers": 0.0028,
   "erreurs": []
  },
  "lueurs_pierre_levee_LOD1": {
   "pieces": 6,
-  "triangles": 1485,
-  "envers": 0.0026,
+  "triangles": 1493,
+  "envers": 0.0032,
   "erreurs": []
  },
  "lueurs_pierre_levee_LOD2": {
   "pieces": 6,
-  "triangles": 722,
-  "envers": 0.0025,
+  "triangles": 732,
+  "envers": 0.0029,
   "erreurs": []
  },
  "lueurs_pierres_trio": {
   "pieces": 4,
-  "triangles": 5810,
-  "envers": 0.0056,
-  "erreurs": [
-   "envers visible 0.6% vers x=-2 y=1 z=5"
-  ]
+  "triangles": 5106,
+  "envers": 0.0036,
+  "erreurs": []
  },
  "lueurs_pierres_trio_LOD1": {
   "pieces": 4,
-  "triangles": 2549,
-  "envers": 0.0042,
+  "triangles": 2288,
+  "envers": 0.003,
   "erreurs": []
  },
  "lueurs_pierres_trio_LOD2": {
   "pieces": 4,
-  "triangles": 1219,
-  "envers": 0.0026,
+  "triangles": 1103,
+  "envers": 0.0018,
   "erreurs": []
  },
  "lueurs_porte_pierres": {
   "pieces": 8,
-  "triangles": 8545,
-  "envers": 0.0036,
+  "triangles": 9421,
+  "envers": 0.004,
   "erreurs": []
  },
  "lueurs_porte_pierres_LOD1": {
   "pieces": 8,
-  "triangles": 3866,
-  "envers": 0.0051,
+  "triangles": 4188,
+  "envers": 0.0045,
   "erreurs": []
  },
  "lueurs_porte_pierres_LOD2": {
   "pieces": 8,
-  "triangles": 1902,
-  "envers": 0.0038,
+  "triangles": 2157,
+  "envers": 0.0046,
   "erreurs": []
  },
  "pont_casse": {
