@@ -30,7 +30,7 @@ MATS = {
     "StoneB": ((140, 131, 114), "Limestone", "pierre_lisse"),
     "Moss": ((100, 116, 60), "Grass", None),
     "Wood": ((136, 108, 80), "Wood", "poutre"),
-    "WoodB": ((188, 154, 108), "Wood", "bois"),
+    "WoodB": ((200, 164, 114), "Wood", "bois"),
     "Trim": ((72, 68, 64), "Metal", "metal_martele"),
     "Earth": ((112, 86, 60), "Ground", "terre"),
     "Straw": ((214, 178, 100), "Grass", "chaume"),
@@ -43,10 +43,33 @@ MATS = {
     "Grape": ((106, 62, 108), "SmoothPlastic", None),
     "Foliage": ((106, 140, 62), "Grass", None),
     "Foliage_B": ((158, 188, 76), "Grass", None),
-    "Fleur": ((238, 232, 214), "Grass", None),
+    "Fleur": ((255, 253, 242), "Grass", None),
     "Herbe": ((226, 186, 92), "Grass", None),
     "Herbe_B": ((206, 160, 72), "Grass", None),
 }
+
+
+def tour(profil, n=16, module=None):
+    """Comme le socle ; un profil fermé (dernier point = premier) donne un anneau étanche, sans couture ouverte."""
+    if len(profil) < 4 or tuple(profil[0]) != tuple(profil[-1]):
+        return S.tour(profil, n, module)
+    pr = profil[:-1]
+    t = np.arange(n) * TAU / n
+    V = [(r * math.cos(a), r * math.sin(a), z) for r, z in pr for a in t]
+    k = len(pr)
+    F = [(j * n + i, j * n + (i + 1) % n, ((j + 1) % k) * n + (i + 1) % n, ((j + 1) % k) * n + i) for j in range(k) for i in range(n)]
+    return Maille(V, F)
+
+
+def lame(l, w, pli=0.25, courbe=0.3, ep=0.035):
+    """Feuille en deux faces décalées (deux faces confondues seraient fusionnées à l'export)."""
+    m = feuille(l, w, pli, courbe)
+    F = m.F[:len(m.F) // 2]
+    n = len(m.V)
+    bord = {(a, b) for f in F for a, b in zip(f, f[1:] + f[:1])}
+    cotes = [(b, a, a + n, b + n) for a, b in bord if (b, a) not in bord]
+    G = F + [tuple(i + n for i in f[::-1]) for f in F] + cotes
+    return Maille(np.concatenate([m.V, m.V - np.array((0, 0, ep))]), G)
 
 
 class Modele(S.Modele):
@@ -218,6 +241,9 @@ def mat_carte(rgb, atlas):
     li.new(t.outputs["Color"], e[0])
     out = [s for s in mul.outputs if s.type == "RGBA"][0]
     li.new(out, b.inputs["Base Color"])
+    if min(rgb) > 220:
+        li.new(out, b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 0.18
     seuil = n.new("ShaderNodeMath")
     seuil.operation = "GREATER_THAN"
     seuil.inputs[1].default_value = 0.4

@@ -1,6 +1,27 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Décor des champs : meules, gerbes, épouvantail, ruches, brouette, abreuvoir, tas de bois",
+  "domaine": "val_daube_champs",
+  "modeles": [
+   "meule_conique",
+   "meule_coiffee",
+   "meule_entamee",
+   "gerbes_ble",
+   "epouvantail_a",
+   "ruches",
+   "brouette_outils",
+   "abreuvoir_pre",
+   "tas_de_bois"
+  ],
+  "apercus": [
+   "val_daube_champs_lot3.png"
+  ],
+  "date": "26/12",
+  "note": "bottes_foin et epouvantail_b suivent, en cours de reprise"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Maison de la Doyenne (meublée) et maison de l'apiculteur",
   "domaine": "val_daube_maisons_b",
   "modeles": [

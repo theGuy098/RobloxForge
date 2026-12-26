@@ -11,6 +11,262 @@
  },
  "modeles": [
   {
+   "nom": "abreuvoir_pre",
+   "lot": 3,
+   "fichier": "abreuvoir_pre.glb",
+   "triangles": {
+    "Stone": 352,
+    "StoneB": 220,
+    "Water": 44,
+    "Trim": 44,
+    "Moss": 240,
+    "Herbe": 40,
+    "total": 940
+   },
+   "niveau_sol": 1.5,
+   "taille": [
+    10.1,
+    4.5,
+    6.3
+   ],
+   "emprise": {
+    "min": [
+     -5.55,
+     -2.25
+    ],
+    "max": [
+     4.5,
+     2.25
+    ]
+   },
+   "pieces": {
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "StoneB": {
+     "couleur": [
+      140,
+      131,
+      114
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Water": {
+     "couleur": [
+      86,
+      128,
+      140
+     ],
+     "matiere": "Glass",
+     "variante": null
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Moss": {
+     "couleur": [
+      100,
+      116,
+      60
+     ],
+     "matiere": "Grass",
+     "variante": null
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "taille": [
+      8.0,
+      3.2,
+      5.4
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      -4.78,
+      0.0,
+      2.4
+     ],
+     "taille": [
+      1.55,
+      1.4,
+      7.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "points": {
+    "eau": [
+     0.0,
+     0.0,
+     3.45
+    ]
+   },
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Auge de pierre des prés, borne et goulot."
+  },
+  {
+   "nom": "brouette_outils",
+   "lot": 3,
+   "fichier": "brouette_outils.glb",
+   "triangles": {
+    "Wood": 848,
+    "WoodB": 378,
+    "Trim": 476,
+    "Earth": 333,
+    "Legume": 880,
+    "Foliage_B": 176,
+    "total": 3091
+   },
+   "niveau_sol": 0.52,
+   "taille": [
+    10.9,
+    4.1,
+    6.0
+   ],
+   "emprise": {
+    "min": [
+     -3.61,
+     -1.5
+    ],
+    "max": [
+     7.25,
+     2.64
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      200,
+      164,
+      114
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Earth": {
+     "couleur": [
+      112,
+      86,
+      60
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Legume": {
+     "couleur": [
+      150,
+      180,
+      122
+     ],
+     "matiere": "SmoothPlastic",
+     "variante": null
+    },
+    "Foliage_B": {
+     "couleur": [
+      158,
+      188,
+      76
+     ],
+     "matiere": "Grass",
+     "variante": null
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -0.8,
+      0.0,
+      0.42
+     ],
+     "taille": [
+      5.6,
+      2.9,
+      5.8
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      2.9,
+      0.0,
+      1.92
+     ],
+     "taille": [
+      1.8,
+      2.5,
+      1.0
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      4.95,
+      1.75,
+      1.32
+     ],
+     "taille": [
+      3.1,
+      1.1,
+      7.6
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Brouette chargée de légumes et trois outils plantés."
+  },
+  {
    "nom": "cloture_bois_16",
    "lot": 1,
    "fichier": "cloture_bois_16.glb",
@@ -639,6 +895,219 @@
    ],
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Clôture de branches tressées (plessis), 16 studs."
+  },
+  {
+   "nom": "epouvantail_a",
+   "lot": 3,
+   "fichier": "epouvantail_a.glb",
+   "triangles": {
+    "Wood": 122,
+    "Cloth": 864,
+    "Straw": 796,
+    "Rope": 462,
+    "ClothB": 88,
+    "Canvas": 140,
+    "Trim": 92,
+    "Stone": 120,
+    "total": 2684
+   },
+   "niveau_sol": 2.7,
+   "taille": [
+    6.5,
+    3.2,
+    10.3
+   ],
+   "emprise": {
+    "min": [
+     -3.27,
+     -1.58
+    ],
+    "max": [
+     3.18,
+     1.59
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Cloth": {
+     "couleur": [
+      136,
+      70,
+      56
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Rope": {
+     "couleur": [
+      150,
+      118,
+      76
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "ClothB": {
+     "couleur": [
+      78,
+      96,
+      112
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Canvas": {
+     "couleur": [
+      192,
+      178,
+      142
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.02,
+      4.2
+     ],
+     "taille": [
+      0.9,
+      0.85,
+      9.0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Épouvantail : bras en croix, chemise rouge, chapeau de paille."
+  },
+  {
+   "nom": "gerbes_ble",
+   "lot": 3,
+   "fichier": "gerbes_ble.glb",
+   "triangles": {
+    "Straw": 1944,
+    "Rope": 576,
+    "Herbe_B": 120,
+    "total": 2640
+   },
+   "niveau_sol": 0.25,
+   "taille": [
+    8.4,
+    6.1,
+    5.1
+   ],
+   "emprise": {
+    "min": [
+     -3.62,
+     -2.91
+    ],
+    "max": [
+     4.82,
+     3.17
+    ]
+   },
+   "pieces": {
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Rope": {
+     "couleur": [
+      150,
+      118,
+      76
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Herbe_B": {
+     "couleur": [
+      206,
+      160,
+      72
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.55
+     ],
+     "taille": [
+      3.6,
+      3.6,
+      6.6
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      3.6,
+      -0.6,
+      0.15
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      5.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Faisceau de cinq gerbes de blé et une gerbe seule."
   },
   {
    "nom": "haie_angle",
@@ -1525,6 +1994,316 @@
    "notes": "Haie avec une trouée de 6 studs au milieu (passage libre), module de 16."
   },
   {
+   "nom": "meule_coiffee",
+   "lot": 3,
+   "fichier": "meule_coiffee.glb",
+   "triangles": {
+    "Stone": 416,
+    "Wood": 140,
+    "Straw": 1004,
+    "Rope": 288,
+    "Herbe": 632,
+    "total": 2480
+   },
+   "niveau_sol": 1.0,
+   "taille": [
+    10.8,
+    10.7,
+    11.6
+   ],
+   "emprise": {
+    "min": [
+     -5.43,
+     -5.39
+    ],
+    "max": [
+     5.37,
+     5.31
+    ]
+   },
+   "pieces": {
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Rope": {
+     "couleur": [
+      150,
+      118,
+      76
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Herbe": {
+     "couleur": [
+      226,
+      186,
+      92
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.25
+     ],
+     "taille": [
+      6.8,
+      6.8,
+      8.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      7.75
+     ],
+     "taille": [
+      4.4,
+      4.4,
+      2.5
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Meule sur plateforme, coiffée d'un toit de chaume."
+  },
+  {
+   "nom": "meule_conique",
+   "lot": 3,
+   "fichier": "meule_conique.glb",
+   "triangles": {
+    "Straw": 920,
+    "Wood": 52,
+    "Rope": 112,
+    "Herbe": 544,
+    "total": 1628
+   },
+   "niveau_sol": 3.04,
+   "taille": [
+    11.2,
+    11.4,
+    14.7
+   ],
+   "emprise": {
+    "min": [
+     -5.54,
+     -5.71
+    ],
+    "max": [
+     5.7,
+     5.73
+    ]
+   },
+   "pieces": {
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Rope": {
+     "couleur": [
+      150,
+      118,
+      76
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Herbe": {
+     "couleur": [
+      226,
+      186,
+      92
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.29
+     ],
+     "taille": [
+      6.6,
+      6.6,
+      8.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      10.04
+     ],
+     "taille": [
+      3.6,
+      3.6,
+      3.0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Grande meule conique à perche."
+  },
+  {
+   "nom": "meule_entamee",
+   "lot": 3,
+   "fichier": "meule_entamee.glb",
+   "triangles": {
+    "Straw": 860,
+    "Wood": 24,
+    "Trim": 98,
+    "Herbe": 288,
+    "total": 1270
+   },
+   "niveau_sol": 3.04,
+   "taille": [
+    11.7,
+    11.3,
+    8.7
+   ],
+   "emprise": {
+    "min": [
+     -5.63,
+     -5.71
+    ],
+    "max": [
+     6.03,
+     5.61
+    ]
+   },
+   "pieces": {
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Herbe": {
+     "couleur": [
+      226,
+      186,
+      92
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      1.15,
+      2.84
+     ],
+     "taille": [
+      8.0,
+      4.9,
+      5.6
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      1.2,
+      6.74
+     ],
+     "taille": [
+      4.8,
+      2.4,
+      2.2
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Meule basse entamée par devant, fourche plantée."
+  },
+  {
    "nom": "muret_angle",
    "lot": 1,
    "fichier": "muret_angle.glb",
@@ -2151,6 +2930,254 @@
    ],
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Passage à échalier : marche de 1,25, dalle à 2,5, ouverture de 4,4 studs."
+  },
+  {
+   "nom": "ruches",
+   "lot": 3,
+   "fichier": "ruches.glb",
+   "triangles": {
+    "Wood": 1496,
+    "Straw": 2904,
+    "Trim": 132,
+    "WoodB": 792,
+    "Foliage": 500,
+    "Fleur": 1200,
+    "total": 7024
+   },
+   "niveau_sol": 1.2,
+   "taille": [
+    10.2,
+    5.1,
+    7.4
+   ],
+   "emprise": {
+    "min": [
+     -4.73,
+     -2.57
+    ],
+    "max": [
+     5.47,
+     2.55
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "WoodB": {
+     "couleur": [
+      200,
+      164,
+      114
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Foliage": {
+     "couleur": [
+      106,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null
+    },
+    "Fleur": {
+     "couleur": [
+      255,
+      253,
+      242
+     ],
+     "matiere": "Grass",
+     "variante": null
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.05,
+      1.7
+     ],
+     "taille": [
+      8.4,
+      2.3,
+      7.0
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      -4.35,
+      -0.05,
+      2.5
+     ],
+     "taille": [
+      0.5,
+      3.0,
+      8.6
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      4.35,
+      -0.05,
+      2.5
+     ],
+     "taille": [
+      0.5,
+      3.0,
+      8.6
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      6.45
+     ],
+     "taille": [
+      9.5,
+      3.8,
+      0.9
+     ],
+     "rot_z": 0
+    }
+   ],
+   "points": {
+    "abeilles": [
+     0.0,
+     -1.5,
+     4.4
+    ]
+   },
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Trois ruches de paille sur un banc, sous un auvent de bardeaux."
+  },
+  {
+   "nom": "tas_de_bois",
+   "lot": 3,
+   "fichier": "tas_de_bois.glb",
+   "triangles": {
+    "Wood": 2966,
+    "WoodB": 6372,
+    "Trim": 44,
+    "total": 9382
+   },
+   "niveau_sol": 1.5,
+   "taille": [
+    12.6,
+    4.7,
+    7.7
+   ],
+   "emprise": {
+    "min": [
+     -4.79,
+     -2.56
+    ],
+    "max": [
+     7.83,
+     2.17
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      200,
+      164,
+      114
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.35
+     ],
+     "taille": [
+      9.0,
+      3.9,
+      7.7
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      -0.02,
+      6.95
+     ],
+     "taille": [
+      9.6,
+      4.45,
+      1.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      6.0,
+      -0.6,
+      0.78
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      4.55
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Bûches rangées sous un appentis, billot et hache."
   }
  ]
 }

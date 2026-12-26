@@ -11,8 +11,8 @@ def paille_cartes(M, rng, p, dehors, l, h, pend=True):
     d = Vector(dehors).normalized()
     x = Vector((0, 0, 1)).cross(d)
     x = x.normalized() if x.length > 0.1 else Vector((1, 0, 0))
-    y = (Vector((0, 0, -1 if pend else 1)) + d * 0.35).normalized()
-    M.carte("Herbe", CULTURES, 3, 2, Vector(p), x, y, l, h, d, rng.random() < 0.5)
+    y = (Vector((0, 0, -1 if pend else 1)) + d * 0.85).normalized()
+    M.carte("Herbe", CULTURES, 3, 2, Vector(p) + d * 0.16, x, y, l, h, d, rng.random() < 0.5)
 
 
 def brins_au_sol(M, rng, r, n=26):
@@ -101,7 +101,7 @@ def meule_entamee():
         m = tour(pr, 36, lambda t, z: 1 + 0.05 * np.sin(t * 15 + z))
         m.bruite(0.1, 1.2, 5, 2)
         # la face avant (-Y) est entamée : une coupe droite dans la meule
-        m.V[:, 1] = np.maximum(m.V[:, 1], -1.5 + 0.25 * np.sin(m.V[:, 0] * 2.3) + 0.22 * m.V[:, 2].clip(0, 5))
+        m.V[:, 1] = np.maximum(m.V[:, 1], -1.5 + 0.22 * m.V[:, 2].clip(0, 5))
         M.met("Straw", m)
         for a in np.linspace(-0.1, math.pi + 0.1, 17):
             for z, r in ((1.3, 4.4), (2.7, 4.0), (4.1, 2.7)):
@@ -143,8 +143,8 @@ def gerbe(M, rng, p, h=3.4, lean=(0, 0)):
     M.met("Rope", tour([(0.34, -0.1), (0.46, 0.0), (0.34, 0.1), (0.24, 0.0), (0.34, -0.1)], 12).place((x + tx * 0.6, y + ty * 0.6, z + h * 0.6)))
     for i in range(5):
         a = TAU * i / 5 + rng.uniform(-.3, .3)
-        M.carte("Herbe_B", CULTURES, 0, 2, (x + tx * 0.7, y + ty * 0.7, z + h * 0.55), (-math.sin(a), math.cos(a), 0),
-                (math.cos(a) * 0.35, math.sin(a) * 0.35, 1), 1.7, h * 0.65, (math.cos(a), math.sin(a), 0.4))
+        M.carte("Herbe_B", CULTURES, 0, 2, (x + tx * 0.9 + 0.3 * math.cos(a), y + ty * 0.9 + 0.3 * math.sin(a), z + h * 0.84), (-math.sin(a), math.cos(a), 0),
+                (math.cos(a) * 0.45, math.sin(a) * 0.45, 1), 1.5, h * 0.42, (math.cos(a), math.sin(a), 0.4))
 
 
 def gerbes():
@@ -234,9 +234,9 @@ def tete_sac(M, rng, p, r=0.75):
 
 
 def chapeau(M, rng, p, piece="Straw", pointu=1.0):
-    pr = [(0.01, -0.05), (1.55, -0.1), (1.6, 0.0), (0.82, 0.22), (0.68, 0.9 * pointu), (0.3, 1.25 * pointu), (0.01, 1.3 * pointu)]
+    pr = [(0.02, -0.08), (1.55, -0.14), (1.62, -0.02), (1.5, 0.06), (0.82, 0.22), (0.68, 0.9 * pointu), (0.3, 1.25 * pointu), (0.01, 1.3 * pointu)]
     m = tour(pr, 18)
-    m.bruite(0.07, 0.8, rng.randrange(99), 2)
+    m.bruite(0.03, 0.8, rng.randrange(99), 2)
     M.met(piece, m.place(p, 0, 0.13, -0.09))
     M.met("Rope", tour([(0.8, 0.2), (0.86, 0.34), (0.75, 0.46), (0.68, 0.34), (0.8, 0.2)], 16).place(p, 0, 0.13, -0.09))
 
@@ -270,12 +270,12 @@ def epouvantail(nom, variante):
             paille_poignet(M, rng, (-1.95, 0.05, 5.04), (-1, 0, 0.15))
             paille_poignet(M, rng, (1.65, 0.05, 3.58), (0.7, 0, -0.7))
             tete_sac(M, rng, (0.05, -0.08, 5.6), 0.7)
-            chapeau(M, rng, (0.05, -0.08, 6.12), "Canvas", 1.7)
+            chapeau(M, rng, (0.05, -0.08, 6.12), "Cloth", 1.15)
             M.met("Cloth", tour([(0.42, -0.18), (0.72, 0.0), (0.42, 0.18), (0.3, 0.0), (0.42, -0.18)], 14).place((0.05, -0.05, 4.95), 0, 0.12))
             P = np.array([[(0.35 + 0.45 * i + 0.1 * v, -0.85 - 0.06 * math.sin(v * 5), 4.85 - v * 2.0) for i in range(2)] for v in np.linspace(0, 1, 7)])
             nappe(M, "Cloth", P[:, ::-1], 0.08)
             # corbeau perché sur le bras haut
-            c = Vector((-1.75, 0.05, 5.52))
+            c = Vector((-2.15, 0.0, 5.57))
             corps = tour([(0.01, -0.55), (0.2, -0.3), (0.3, 0.05), (0.2, 0.3), (0.01, 0.42)], 10)
             M.met("Trim", corps.place(c, 0, 0, math.pi / 2 - 0.45))
             M.met("Trim", tour([(0.01, -0.2), (0.19, -0.05), (0.14, 0.14), (0.01, 0.19)], 9).place(c + Vector((0.45, 0, 0.28))))
@@ -326,8 +326,13 @@ def ruches():
                 M.met("WoodB" if rng.random() < 0.4 else "Wood", poutre(tuple(a), tuple(b), w - 0.04, 0.14, 0.03))
                 x += w
         for x, y in ((-3.9, -1.8), (-1.3, 1.7), (1.6, -1.7), (4.6, 0.6), (0.3, 1.8)):
-            M.met("Foliage", brin(0.9, 0.3, 0.5, 2).place((x, y, -0.1), rng.uniform(0, 6)))
-            fleur(M, "Foliage", "Fleur", (x + 0.35, y, -0.05), rng, rng.uniform(1.0, 1.6), 0.32)
+            M.met("Foliage", lame(0.9, 0.34, 0.3, 0.3).place((x, y, 0.0), rng.uniform(0, 6), 0, -0.9))
+            for k in range(3):
+                hx, hy, h = x + 0.35 + rng.uniform(-.4, .4), y + rng.uniform(-.3, .3), rng.uniform(0.7, 1.4)
+                M.met("Foliage", tb([(hx, hy, -0.15), (hx, hy, h)], 0.06, 4))
+                M.met("Foliage", lame(0.45, 0.28, 0.2, 0.2).place((hx, hy, h * 0.4), rng.uniform(0, 6), 0, -0.5))
+                for i in range(5):
+                    M.met("Fleur", lame(0.3, 0.24, 0.1, -0.2).place((hx, hy, h), TAU * i / 5, 0, -0.25))
         M.boite_col(-4.2, 4.2, -1.2, 1.1, -FOND, 4.0)
         M.boite_col(-4.6, -4.1, -1.55, 1.45, -FOND, 5.6)
         M.boite_col(4.1, 4.6, -1.55, 1.45, -FOND, 5.6)
@@ -398,7 +403,7 @@ def brouette():
             x, y = rng.uniform(-1.1, 1.1), rng.uniform(-0.6, 0.6)
             r = rng.uniform(0.28, 0.42)
             M.met("Legume", roche(rng, r, 0.85, 2, 0.15, 2).place((x, y, 2.75 - 0.18 * (x * x + y * y))))
-            M.met("Foliage_B", feuille(0.85, 0.45, 0.2, 0.2).place((x, y, 2.85 - 0.18 * (x * x + y * y)), rng.uniform(0, 6), 0, -0.45))
+            M.met("Foliage_B", lame(0.85, 0.45, 0.2, 0.2).place((x, y, 2.85 - 0.18 * (x * x + y * y)), rng.uniform(0, 6), 0, -0.45))
         outil(M, rng, "beche", (3.7, 1.9, 0), (0.25, 0.3))
         outil(M, rng, "fourche", (5.0, 1.4, 0.85), (-0.3, 0.2))
         outil(M, rng, "rateau", (6.2, 1.9, 0), (0.15, -0.2))
@@ -454,7 +459,7 @@ def buche(M, rng, x, z, y0, y1, r):
     """Bûche couchée le long de Y : écorce sombre, bouts clairs en retrait."""
     a = rng.uniform(0, 1)
     n = 9
-    ecorce = tube([(x, y0, z), (x + rng.uniform(-.05, .05), (y0 + y1) / 2, z + rng.uniform(-.04, .04)), (x, y1, z)], r, n, False)
+    ecorce = tube([(x, y0, z), (x + rng.uniform(-.05, .05), (y0 + y1) / 2, z + rng.uniform(-.04, .04)), (x, y1, z)], r, n, True)
     M.met("Wood", ecorce)
     for y, s in ((y0, -1), (y1, 1)):
         m = tour([(0.01, -0.12), (r * 1.0, -0.12), (r * 0.99, 0.0), (r * 0.82, 0.05), (0.01, 0.06)], n)
