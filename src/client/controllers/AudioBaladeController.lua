@@ -1,0 +1,217 @@
+--!strict
+-- Ambiance sonore du Val d'Aube pour le profil « balade » : vent (accordé à Wind), rivière, forge, nuit,
+-- Colosse et cloche du village. Audio API : AudioPlayer -> Wire -> AudioDeviceOutput (lit) ou AudioEmitter
+-- (cloche). Ne dépend ni de Workspace.World ni de WorldPlaces ni de l'ancien monde.
+-- Les niveaux viennent de shared/logic/AudioAmbiance (pur, testé). Tant que AudioAssets.ids est vide,
+-- aucune couche n'a de fichier : le contrôleur ne crée rien et reste silencieux.
+-- Réglage respecté : attribut « VolumeEffets » du joueur (0 à 1), comme SfxController.
+
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AudioAmbiance = require(Shared.logic.AudioAmbiance)
+local AudioAmbianceData = require(Shared.data.AudioAmbianceData)
+local AudioAssets = require(Shared.data.AudioAssets)
+local SfxData = require(Shared.data.SfxData)
+local Wind = require(Shared.logic.Wind)
+
+local AudioBaladeController = {}
+
+local TICK = 0.1
+local SENSE_EVERY = 1.5
+local WATER_RADII = { 0, 20, 45, 90, 140 }
+local WATER_DIRECTIONS = 6
+local BELL_LIFETIME = 12
+local MIN_VOLUME = 0.001
+
+local localPlayer = Players.LocalPlayer
+local running = false
+local folder: Folder? = nil
+local output: AudioDeviceOutput? = nil
+
+type Layer = { player: AudioPlayer, level: number }
+
+local waterParams = RaycastParams.new()
+waterParams.FilterType = Enum.RaycastFilterType.Include
+waterParams.FilterDescendantsInstances = { Workspace.Terrain }
+waterParams.IgnoreWater = false
+
+local function effectsVolume(): number
+	return SfxData.volume(localPlayer:GetAttribute("VolumeEffets"), SfxData.defaults.VolumeEffets)
+end
+
+local function wire(source: Instance, target: Instance)
+	local link = Instance.new("Wire")
+	link.SourceInstance = source
+	link.TargetInstance = target
+	link.Parent = target
+end
+
+local function serverNow(): number
+	local ok, now = pcall(function()
+		return Workspace:GetServerTimeNow()
+	end)
+	return if ok and typeof(now) == "number" then now else os.clock()
+end
+
+-- Distance à l'eau du terrain la plus proche (studs), nil si rien à moins de 140 studs.
+local function nearestWater(position: Vector3): number?
+	for _, radius in WATER_RADII do
+		for step = 0, if radius == 0 then 0 else WATER_DIRECTIONS - 1 do
+			local angle = step * 2 * math.pi / WATER_DIRECTIONS
+			local from = position
+				+ Vector3.new(math.cos(angle) * radius, 25, math.sin(angle) * radius)
+			local hit = Workspace:Raycast(from, Vector3.new(0, -120, 0), waterParams)
+			if hit and hit.Material == Enum.Material.Water then
+				return radius
+			end
+		end
+	end
+	return nil
+end
+
+local function root(): BasePart?
+	local character = localPlayer.Character
+	local part = character and character:FindFirstChild("HumanoidRootPart")
+	return if part and part:IsA("BasePart") then part else nil
+end
+
+local function makeLayers(): { [string]: Layer }
+	local layers: { [string]: Layer } = {}
+	for name, def in AudioAmbianceData.layers do
+		local asset = AudioAssets.asset(def.file)
+		if asset and folder and output then
+			local player = Instance.new("AudioPlayer")
+			player.Name = def.file
+			player.Asset = asset
+			player.Looping = true
+			player.Volume = 0
+			player.Parent = folder
+			wire(player, output)
+			layers[name] = { player = player, level = 0 }
+		end
+	end
+	return layers
+end
+
+-- Une sonnerie de cloche en 3D à la tour du village (version lointaine au-delà de 260 studs).
+local function ringBell(from: Vector3)
+	if folder == nil then
+		return
+	end
+	local place = AudioAmbianceData.places.cloche
+	local at = Vector3.new(place.x, from.Y + 20, place.z)
+	local file = AudioAmbiance.bellFile((from - at).Magnitude)
+	local asset = if file then AudioAssets.asset(file) else nil
+	if file == nil or asset == nil then
+		return
+	end
+	local attachment = Instance.new("Attachment")
+	attachment.Name = "Cloche"
+	attachment.Parent = Workspace.Terrain
+	attachment.WorldPosition = at
+	local emitter = Instance.new("AudioEmitter")
+	emitter:SetDistanceAttenuation({
+		[0] = 1,
+		[60] = 0.7,
+		[260] = 0.35,
+		[AudioAmbianceData.bell.maxDistance] = 0,
+	})
+	emitter.Parent = attachment
+	local player = Instance.new("AudioPlayer")
+	player.Asset = asset
+	player.Volume = AudioAmbianceData.bell.volume * effectsVolume()
+	player.Parent = attachment
+	wire(player, emitter)
+	player.Ended:Once(function()
+		attachment:Destroy()
+	end)
+	task.delay(BELL_LIFETIME, function()
+		attachment:Destroy()
+	end)
+	player:Play()
+end
+
+local function loop()
+	local mobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	local layers = makeLayers()
+	local targets: { [string]: number } = {}
+	local sinceSense = SENSE_EVERY
+	local lastClock = Lighting.ClockTime
+	while running do
+		local part = root()
+		sinceSense += TICK
+		if part and sinceSense >= SENSE_EVERY then
+			sinceSense = 0
+			local _, _, gust = Wind.breath(serverNow())
+			local calm = Wind.calm(serverNow())
+			targets = AudioAmbiance.levels({
+				night = AudioAmbiance.isNight(Lighting.ClockTime),
+				x = part.Position.X,
+				z = part.Position.Z,
+				water = nearestWater(part.Position),
+				calm = calm,
+				gust = gust,
+			}, mobile)
+		end
+		local effects = effectsVolume()
+		for name, layer in layers do
+			layer.level = AudioAmbiance.fade(layer.level, targets[name] or 0, TICK)
+			local volume = layer.level * AudioAmbianceData.layers[name].volume * effects
+			layer.player.Volume = volume
+			local audible = volume > MIN_VOLUME
+			if audible and not layer.player.IsPlaying then
+				layer.player:Play()
+			elseif not audible and layer.player.IsPlaying then
+				layer.player:Stop()
+			end
+		end
+		local clock = Lighting.ClockTime
+		if part and AudioAmbiance.bellHour(lastClock, clock) then
+			ringBell(part.Position)
+		end
+		lastClock = clock
+		task.wait(TICK)
+	end
+	for _, layer in layers do
+		layer.player:Destroy()
+	end
+end
+
+function AudioBaladeController.start()
+	if running then
+		return
+	end
+	running = true
+	local group = Instance.new("Folder")
+	group.Name = "AudioBalade"
+	group.Parent = game:GetService("SoundService")
+	local device = Instance.new("AudioDeviceOutput")
+	device.Player = localPlayer
+	device.Parent = group
+	folder, output = group, device
+	task.spawn(loop)
+end
+
+function AudioBaladeController.stop()
+	running = false
+	if folder then
+		folder:Destroy()
+		folder = nil
+		output = nil
+	end
+end
+
+-- Pour les autres agents et le pilote : sonnerie immédiate (essai).
+function AudioBaladeController.ringBell()
+	local part = root()
+	if part then
+		ringBell(part.Position)
+	end
+end
+
+return AudioBaladeController

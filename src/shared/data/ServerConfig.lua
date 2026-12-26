@@ -107,6 +107,7 @@ local ServerConfig: ServerConfig = {
 		-- désactivable). Dépend de `quests` : ne jamais l'activer seul. À valider en Studio.
 		guide = false,
 		lightShafts = false, -- rayons entre les arbres et lueurs de forêt la nuit
+		audioBalade = false, -- ambiance sonore du Val d'Aube (AudioBaladeController), muette sans identifiants de sons
 		water = false, -- nappes d'eau : courant, écume, éclats (EauController)
 	},
 	kickMessages = {
@@ -196,7 +197,14 @@ end
 ServerConfig.profiles = {
 	-- Se promener dans le Val d'Aube : lumière, eau, végétation et réglages. Aucune sauvegarde n'est lue ni écrite.
 	balade = {
-		features = { "dayNightWeather", "lightShafts", "water", "settingsScreen" },
+		features = {
+			"dayNightWeather",
+			"lightShafts",
+			"water",
+			"settingsScreen",
+			"audioBalade",
+			"footsteps",
+		},
 		services = { "AntiCheatService", "ErrorTelemetryService" },
 		controllers = {
 			"ExplorationController",
@@ -215,7 +223,8 @@ ServerConfig.profiles = {
 			"lightShafts",
 			"water",
 			"settingsScreen",
-			"music",
+			"audioBalade",
+			"footsteps",
 			"quests",
 			"dialogue",
 			"story",

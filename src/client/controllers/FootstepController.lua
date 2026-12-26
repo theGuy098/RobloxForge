@@ -20,6 +20,7 @@ local Footsteps = require(Shared.logic.Footsteps)
 local FootstepPlan = require(Shared.logic.FootstepPlan)
 local SfxCustom = require(Shared.data.SfxCustom)
 local SfxData = require(Shared.data.SfxData)
+local AudioAssets = require(Shared.data.AudioAssets)
 
 local FootstepController = {}
 
@@ -44,7 +45,8 @@ local loopActive = false
 local function hasStepSounds(): boolean
 	for _, family in Footsteps.FAMILIES do
 		for index = 1, 4 do
-			if SfxCustom.sounds[Footsteps.soundId(family, index - 1)] ~= nil then
+			local id = Footsteps.soundId(family, index - 1)
+			if SfxCustom.sounds[id] ~= nil or AudioAssets.stepAsset(id) ~= nil then
 				return true
 			end
 		end
@@ -80,7 +82,8 @@ end
 local function playStep(root: BasePart, family: string, step: number)
 	local id = Footsteps.soundId(family, step)
 	local data = SfxCustom.sounds[id]
-	if data == nil or not Footsteps.canStart(active, mobile) then
+	local asset = if data then data.asset else AudioAssets.stepAsset(id)
+	if asset == nil or not Footsteps.canStart(active, mobile) then
 		return
 	end
 
@@ -90,7 +93,7 @@ local function playStep(root: BasePart, family: string, step: number)
 
 	local sound = Instance.new("Sound")
 	sound.Name = id
-	sound.SoundId = data.asset
+	sound.SoundId = asset
 	sound.PlaybackSpeed = variation.pitch
 
 	-- Le groupe « Effects » applique déjà le réglage du joueur. Sans lui, on applique le réglage des effets ici.
