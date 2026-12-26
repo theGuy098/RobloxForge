@@ -68,6 +68,7 @@ def semis(M, rng, piece, case, rangs_, l, h, z, par_rang, zigzag=0.55, piece_b=N
             demi = abs(math.cos(a)) * ll / 2
             x = min(max(x, -C + demi), C - demi)
             yy = y + (zigzag if i % 2 else -zigzag) * 0.5 + rng.uniform(-0.2, 0.2)
+            yy = min(max(yy, -C + 0.45), C - 0.45)
             p = piece_b if piece_b and rng.random() < 0.3 else piece
             carte_debout(M, rng, p, case, x, yy, z, ll, h * rng.uniform(0.88, 1.12), a)
 
@@ -110,34 +111,79 @@ def ble_coupe():
     return lambda: exporter("parcelle_ble_coupe", construire, 4, "Chaume après la moisson, deux andains et quatre moyettes.")
 
 
+def feuille_chou_q(M, piece, rangs_, up):
+    """Feuille en carte pliée : rangs_ = [[points] ...] du pied à la pointe, même nombre de points par rang."""
+    nt, ns = len(rangs_), len(rangs_[0])
+    for j in range(nt - 1):
+        for i in range(ns - 1):
+            P = [rangs_[j][i], rangs_[j][i + 1], rangs_[j + 1][i + 1], rangs_[j + 1][i]]
+            st = [(i / (ns - 1), j / (nt - 1)), ((i + 1) / (ns - 1), j / (nt - 1)), ((i + 1) / (ns - 1), (j + 1) / (nt - 1)), (i / (ns - 1), (j + 1) / (nt - 1))]
+            n = (Vector(P[1]) - Vector(P[0])).cross(Vector(P[3]) - Vector(P[0]))
+            M.quad(piece, POTAGER, 0, 2, P, st, (n if n.dot(Vector(up)) > 0 else -n) + Vector((0, 0, 0.6)))
+
+
+def modele_chou(rng):
+    """Un chou type, rayon 1 : huit feuilles extérieures ondulées, deux feuilles qui enveloppent la pomme."""
+    dehors = []
+    for k in range(8):
+        a = TAU * k / 8 + rng.uniform(-.2, .2)
+        haut = k % 2  # une couronne basse étalée, une couronne relevée
+        L = rng.uniform(0.92, 1.08) * (0.86 if haut else 1.08)
+        w = rng.uniform(0.82, 1.0)
+        u = Vector((math.cos(a), math.sin(a), 0))
+        v = Vector((-math.sin(a), math.cos(a), 0))
+        z0 = 0.08 + 0.1 * haut
+        zm = z0 + rng.uniform(0.15, 0.3) + 0.22 * haut
+        z1 = z0 + rng.uniform(0.2, 0.45) + 0.42 * haut
+        vr = rng.uniform(-.14, .14)
+        rangs_ = [[u * 0.12 - v * w * 0.3 + Vector((0, 0, z0)), u * 0.12 + v * w * 0.3 + Vector((0, 0, z0))],
+                  [u * L * 0.62 - v * w * 0.52 + Vector((0, 0, zm - vr)), u * L * 0.62 + v * w * 0.52 + Vector((0, 0, zm + vr))],
+                  [u * L * 1.08 - v * w * 0.46 + Vector((0, 0, z1 + vr)), u * L * 1.08 + v * w * 0.46 + Vector((0, 0, z1 - vr))]]
+        dehors.append((rangs_, u))
+    enveloppes = []
+    a0 = rng.uniform(0, 6)
+    for k in range(2):
+        am = a0 + k * 2.7
+        rangs_ = []
+        for el, r, demi in ((-0.95, 0.40, 0.5), (0.0, 0.62, 1.15), (0.95 - 0.25 * k, 0.60, 0.7)):
+            ligne = []
+            for i in range(3):
+                az = am + demi * (i - 1)
+                rr = r + 0.02 + 0.02 * k
+                ligne.append(Vector((rr * math.cos(el) * math.cos(az), rr * math.cos(el) * math.sin(az), 0.66 + rr * math.sin(el))))
+            rangs_.append(ligne)
+        enveloppes.append((rangs_, Vector((math.cos(am), math.sin(am), 0))))
+    return dehors, enveloppes
+
+
 def choux():
     def construire(lod):
         M = Modele("parcelle_choux")
         rng = M.rng
-        pas = sol(M, rng, 6, 0.55, 0.05)
-        for j in range(6):
+        pas = sol(M, rng, 5, 0.5, 0.05)
+        types = [modele_chou(rng) for _ in range(3)]
+        for j in range(5):
             y = -C + pas * (j + 0.5)
-            for i in range(8):
-                x = -C + 4 * (i + 0.5) + rng.uniform(-.35, .35)
-                e = rng.uniform(0.85, 1.2)
-                z = 0.55
-                pomme = tour([(0.01, 0.0), (0.55, 0.15), (0.72, 0.55), (0.5, 0.98), (0.01, 1.12)], 7)
-                pomme.V += np.array([[rng.uniform(-.06, .06) for _ in range(3)]] * len(pomme.V))
-                M.met("Legume", pomme.place((x, y, z), rng.uniform(0, 6), e=e))
-                for k in range(5):  # grandes feuilles étalées, bords relevés
-                    a = TAU * k / 5 + rng.uniform(-.25, .25)
-                    w = rng.uniform(0.95, 1.2) * e
-                    u = Vector((math.cos(a), math.sin(a), 0))
-                    v = Vector((-math.sin(a), math.cos(a), 0))
-                    c = Vector((x, y, z + 0.05))
-                    P = [c + u * 0.2, c + u * 0.95 * e + v * w * 0.55 + Vector((0, 0, 0.38)), c + u * 1.65 * e + Vector((0, 0, 0.5 + rng.uniform(-.15, .2))),
-                         c + u * 0.95 * e - v * w * 0.55 + Vector((0, 0, 0.38))]
-                    V = [tuple(p) for p in P] + [(p.x, p.y, p.z - 0.05) for p in P]
-                    M.met("Foliage", Maille(V, [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]))
+            for i in range(11):
+                x = -C + 2 * C / 11 * (i + 0.5) + rng.uniform(-.2, .2)
+                yy = y + rng.uniform(-.3, .3)
+                e = rng.uniform(0.84, 1.12)
+                t = rng.randrange(3)
+                R = Matrix.Translation((x, yy, 0.45)) @ Matrix.Rotation(rng.uniform(0, TAU), 4, "Z") @ Matrix.Diagonal((e, e, e, 1))
+                R3 = R.to_3x3()
+                dehors, enveloppes = types[t]
+                for n, (rangs_, u) in enumerate(dehors):
+                    feuille_chou_q(M, "Foliage_B" if (n + t) % 3 == 0 else "Foliage", [[R @ p for p in l] for l in rangs_], (0, 0, 1))
+                for rangs_, u in enveloppes:
+                    feuille_chou_q(M, "Foliage_B", [[R @ p for p in l] for l in rangs_], R3 @ u)
+                pomme = tour([(0.01, 0.12), (0.46, 0.28), (0.62, 0.62), (0.52, 0.98), (0.27, 1.19), (0.01, 1.25)], 7)
+                M.met("Legume", pomme.va(R))
         M.mats["Earth"] = ((108, 82, 56), "Ground", "terre")
-        M.mats["Foliage"] = ((110, 150, 104), "Grass", None)
+        M.mats["Foliage"] = ((104, 158, 132), "Grass", None)
+        M.mats["Foliage_B"] = ((150, 192, 138), "Grass", None)
+        M.mats["Legume"] = ((176, 206, 146), "SmoothPlastic", None)
         return M
-    return lambda: exporter("parcelle_choux", construire, 4, "Six rangs de choux pommés sur billons.")
+    return lambda: exporter("parcelle_choux", construire, 4, "Cinq rangs serrés de choux pommés (trois choux types répétés).")
 
 
 def vignes():
@@ -148,24 +194,32 @@ def vignes():
         pas = 2 * C / 6
         for j in range(6):
             y = -C + pas * (j + 0.5)
-            for x in np.linspace(-C + 0.3, C - 0.3, 6):  # piquets
+            for x in np.linspace(-C + 0.3, C - 0.3, 5):  # piquets
                 M.met("Wood", boite((0.28, 0.28, 3.9)).place((x, y, 1.6), rng.uniform(-.3, .3), rng.uniform(-.04, .04), rng.uniform(-.04, .04)))
-            for z in (1.7, 2.9):  # deux fils
+            for z in (1.85, 3.0):  # deux fils
                 M.met("Trim", tube([(-C + 0.2, y, z), (C - 0.2, y, z)], 0.035, 3, True))
-            for i in range(10):  # ceps tordus
-                x = -C + 3.2 * (i + 0.5)
-                pts = [(x, y, -0.2), (x + rng.uniform(-.3, .3), y + rng.uniform(-.2, .2), 0.8), (x + rng.uniform(-.35, .35), y, 1.65)]
-                M.met("Wood", tube(pts, [0.2, 0.14, 0.11], 4, True))
-                for k in range(2):
-                    carte_debout(M, rng, "Foliage" if k else "Foliage_B", 12, x + (k - 0.5) * 1.4, y + rng.uniform(-.2, .2), 1.1 + rng.uniform(-.2, .3),
-                                 2.0, 2.3, rng.uniform(-.35, .35), 0.2, RAMEAUX)
-                carte_debout(M, rng, "Foliage_B", 15, x + rng.uniform(-.5, .5), y, 2.1, 2.2, 1.7, rng.uniform(-.5, .5), 0.25, RAMEAUX)
-                if i % 2 == 0:  # grappes
-                    g = Vector((x + rng.uniform(-.5, .5), y + rng.choice((-0.35, 0.35)), 1.55))
-                    M.met("Grape", tour([(0.01, -0.62), (0.16, -0.4), (0.27, -0.12), (0.2, 0.05), (0.01, 0.1)], 5).place(g))
+            for i in range(8):  # ceps tordus
+                x = -C + 4 * (i + 0.5) + rng.uniform(-.3, .3)
+                pts = [(x, y, -0.2), (x + rng.uniform(-.35, .35), y + rng.uniform(-.2, .2), 1.0), (x + rng.uniform(-.35, .35), y, 1.9)]
+                M.met("Wood", tube(pts, [0.21, 0.14, 0.1], 3, True))
+            for i in range(30):  # haie de feuillage continue le long des fils
+                x = -C + 1.15 + (2 * C - 2.3) * i / 29 + rng.uniform(-.25, .25)
+                carte_debout(M, rng, "Foliage_B" if i % 2 else "Foliage", 12 if i % 3 else 15, x, y + rng.uniform(-.28, .28),
+                             1.55 + rng.uniform(-.1, .3), 2.1, 1.9 + rng.uniform(-.2, .3), rng.uniform(-.45, .45), 0.22, RAMEAUX)
+            for i in range(17):  # grappes qui pendent sous le feuillage, des deux côtés
+                x = -C + 1.2 + (2 * C - 2.4) * i / 16 + rng.uniform(-.4, .4)
+                s = 1 if i % 2 else -1
+                l, h = rng.uniform(0.72, 0.95), rng.uniform(0.95, 1.3)
+                z = rng.uniform(0.7, 0.95)
+                a = rng.uniform(-.4, .4)
+                for da in (0.0, math.pi / 2):
+                    M.carte("Grape", POTAGER, 1, 2, (x, y + s * 0.42, z), (math.cos(a + da), math.sin(a + da), 0), (0, 0, 1), l, h, (0, s, 0.5))
         M.mats["Earth"] = ((132, 102, 70), "Ground", "terre")
+        M.mats["Foliage"] = ((140, 178, 76), "Grass", None)
+        M.mats["Foliage_B"] = ((184, 214, 96), "Grass", None)
+        M.mats["Grape"] = ((128, 74, 146), "SmoothPlastic", None)
         return M
-    return lambda: exporter("parcelle_vignes", construire, 4, "Six rangs de vigne basse sur piquets et fils, grappes noires.")
+    return lambda: exporter("parcelle_vignes", construire, 4, "Six rangs de vigne basse sur piquets et fils, grappes qui pendent.")
 
 
 def sillons():
@@ -228,9 +282,12 @@ DAMIER = [("parcelle_ble_mur", -32, 0), ("parcelle_choux", 0, 0), ("parcelle_vig
           ("parcelle_ble_coupe", -32, 32), ("parcelle_lin", 0, 32), ("parcelle_sillons", 32, 32)]
 VUES = {
     "damier": vue(DAMIER, (10, -88, 62), (0, 14, 0), 38, [(-16, -3)]),
-    "ble": vue(DAMIER, (-10, -30, 9), (-24, -4, 1.5), 34, [(-15, -10)]),
-    "choux_lin": vue(DAMIER, (16, -17, 11), (2, 8, 0), 32, [(8, -2)]),
-    "vignes": vue(DAMIER, (54, -18, 9), (34, -5, 1.5), 34, [(46, -10)]),
-    "coupe": vue(DAMIER, (-12, 14, 10), (-32, 33, 0.5), 32, [(-18, 24)]),
-    "sillons": vue(DAMIER, (50, 14, 9), (32, 30, 0), 34, [(40, 22)]),
+    "choux": vue(DAMIER, (12, -17, 9), (1, -7, 0.5), 34, [(9, -9)]),
+    "vignes": vue(DAMIER, (50, -18, 8), (33, -8, 1.5), 36, [(45, -13.3)]),
+    "choux_tres_pres": vue(DAMIER, (3.5, -18.6, 4.6), (0.3, -13.4, 0.8), 40),
+    "vignes_tres_pres": vue(DAMIER, (35.5, -18.2, 3.2), (31.5, -13.33, 1.7), 36),
+    "ble_tres_pres": vue(DAMIER, (-29, -22, 4.6), (-31, -12, 2), 36),
+    "coupe_tres_pres": vue(DAMIER, (-35, 17, 5), (-40.5, 25, 0.8), 36),
+    "lin_tres_pres": vue(DAMIER, (4, 13, 4.2), (0, 20, 1.3), 36),
+    "sillons_tres_pres": vue(DAMIER, (36, 17, 4.5), (32, 24, 0.3), 36),
 }

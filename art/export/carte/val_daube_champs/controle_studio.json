@@ -6,9 +6,9 @@
   "erreurs": []
  },
  "bottes_foin": {
-  "pieces": 3,
-  "triangles": 1148,
-  "envers": 0.0005,
+  "pieces": 2,
+  "triangles": 7408,
+  "envers": 0.0,
   "erreurs": []
  },
  "brouette_outils": {
@@ -127,14 +127,14 @@
  },
  "epouvantail_a": {
   "pieces": 8,
-  "triangles": 2684,
+  "triangles": 5556,
   "envers": 0.0002,
   "erreurs": []
  },
  "epouvantail_b": {
   "pieces": 8,
-  "triangles": 2484,
-  "envers": 0.0,
+  "triangles": 5556,
+  "envers": 0.0006,
   "erreurs": []
  },
  "gerbes_ble": {
@@ -357,6 +357,42 @@
   "pieces": 3,
   "triangles": 272,
   "envers": 0.0001,
+  "erreurs": []
+ },
+ "parcelle_ble_coupe": {
+  "pieces": 5,
+  "triangles": 2166,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "parcelle_ble_mur": {
+  "pieces": 3,
+  "triangles": 1790,
+  "envers": 0.0022,
+  "erreurs": []
+ },
+ "parcelle_choux": {
+  "pieces": 3,
+  "triangles": 3742,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "parcelle_lin": {
+  "pieces": 3,
+  "triangles": 2710,
+  "envers": 0.0023,
+  "erreurs": []
+ },
+ "parcelle_sillons": {
+  "pieces": 2,
+  "triangles": 2620,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "parcelle_vignes": {
+  "pieces": 6,
+  "triangles": 3766,
+  "envers": 0.0021,
   "erreurs": []
  },
  "ruches": {

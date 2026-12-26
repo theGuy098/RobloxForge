@@ -22,6 +22,7 @@ S.TEXTURES = os.path.join(BROUILLON, "tex")  # liens vers les textures des bâti
 S.textures.TEXTURES.update({"poutre": ("Wood", 7, 1.7), "terre": ("Ground", 18, 3.5), "chaume": ("Grass", 9, 7.0)})
 RAMEAUX = os.path.join(S.ART, "export", "vegetation", "rameaux.png")
 CULTURES = os.path.join(SORTIE, "textures", "cultures.png")
+POTAGER = os.path.join(SORTIE, "textures", "potager.png")
 FOND = 3.0  # profondeur enterrée
 
 # pièce : (couleur, matière Roblox, texture)
@@ -44,8 +45,8 @@ MATS = {
     "Foliage": ((106, 140, 62), "Grass", None),
     "Foliage_B": ((158, 188, 76), "Grass", None),
     "Fleur": ((255, 253, 242), "Grass", None),
-    "Herbe": ((226, 186, 92), "Grass", None),
-    "Herbe_B": ((206, 160, 72), "Grass", None),
+    "Herbe": ((242, 204, 104), "Grass", None),
+    "Herbe_B": ((226, 178, 80), "Grass", None),
 }
 
 
@@ -91,6 +92,14 @@ class Modele(S.Modele):
         n = Vector(normale) if normale else x.cross(y)
         c = self.cartes.setdefault(piece, {"atlas": atlas, "q": []})
         c["q"].append((P, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], n.normalized()))
+
+    def quad(self, piece, atlas, case, grille, P, st, normale):
+        """Quadrilatère quelconque d'une carte pliée : st = (s, t) des quatre coins dans la case (t = 0 au pied)."""
+        col, lig = case % grille, case // grille
+        pas, m = 1 / grille, 0.003
+        uv = [(col * pas + m + s * (pas - 2 * m), 1 - (lig + 1) * pas + m + t * (pas - 2 * m)) for s, t in st]
+        c = self.cartes.setdefault(piece, {"atlas": atlas, "q": []})
+        c["q"].append(([Vector(p) for p in P], uv, Vector(normale).normalized()))
 
     def boite_col(self, x0, x1, y0, y1, z0, z1):
         self.collisions.append(dict(centre=[round((x0 + x1) / 2, 2), round((y0 + y1) / 2, 2), round((z0 + z1) / 2, 2)],
@@ -241,9 +250,8 @@ def mat_carte(rgb, atlas):
     li.new(t.outputs["Color"], e[0])
     out = [s for s in mul.outputs if s.type == "RGBA"][0]
     li.new(out, b.inputs["Base Color"])
-    if min(rgb) > 220:
-        li.new(out, b.inputs["Emission Color"])
-        b.inputs["Emission Strength"].default_value = 0.18
+    li.new(out, b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 0.18 if min(rgb) > 220 or "cultures" in atlas else 0.08 if "potager" in atlas else 0.0
     seuil = n.new("ShaderNodeMath")
     seuil.operation = "GREATER_THAN"
     seuil.inputs[1].default_value = 0.4

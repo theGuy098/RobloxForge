@@ -138,6 +138,108 @@
    "notes": "Auge de pierre des prés, borne et goulot."
   },
   {
+   "nom": "bottes_foin",
+   "lot": 3,
+   "fichier": "bottes_foin.glb",
+   "triangles": {
+    "Straw": 5488,
+    "Rope": 1920,
+    "total": 7408
+   },
+   "niveau_sol": 0.04,
+   "taille": [
+    9.2,
+    9.2,
+    3.4
+   ],
+   "emprise": {
+    "min": [
+     -5.17,
+     -4.78
+    ],
+    "max": [
+     4.01,
+     4.45
+    ]
+   },
+   "pieces": {
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Rope": {
+     "couleur": [
+      150,
+      118,
+      76
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.05,
+      -0.66
+     ],
+     "taille": [
+      6.6,
+      1.9,
+      4.6
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      0.05,
+      2.42
+     ],
+     "taille": [
+      3.2,
+      1.8,
+      1.55
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      -4.1,
+      -0.4,
+      -0.66
+     ],
+     "taille": [
+      1.8,
+      3.2,
+      4.6
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.4,
+      -2.3,
+      -0.66
+     ],
+     "taille": [
+      3.0,
+      2.0,
+      4.6
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Tas de cinq bottes liées."
+  },
+  {
    "nom": "brouette_outils",
    "lot": 3,
    "fichier": "brouette_outils.glb",
@@ -304,9 +406,9 @@
     },
     "WoodB": {
      "couleur": [
-      188,
-      154,
-      108
+      200,
+      164,
+      114
      ],
      "matiere": "Wood",
      "variante": "RF_bois"
@@ -407,9 +509,9 @@
     },
     "WoodB": {
      "couleur": [
-      188,
-      154,
-      108
+      200,
+      164,
+      114
      ],
      "matiere": "Wood",
      "variante": "RF_bois"
@@ -510,9 +612,9 @@
     },
     "WoodB": {
      "couleur": [
-      188,
-      154,
-      108
+      200,
+      164,
+      114
      ],
      "matiere": "Wood",
      "variante": "RF_bois"
@@ -627,9 +729,9 @@
     },
     "WoodB": {
      "couleur": [
-      188,
-      154,
-      108
+      200,
+      164,
+      114
      ],
      "matiere": "Wood",
      "variante": "RF_bois"
@@ -771,9 +873,9 @@
     },
     "WoodB": {
      "couleur": [
-      188,
-      154,
-      108
+      200,
+      164,
+      114
      ],
      "matiere": "Wood",
      "variante": "RF_bois"
@@ -831,9 +933,9 @@
     },
     "WoodB": {
      "couleur": [
-      188,
-      154,
-      108
+      200,
+      164,
+      114
      ],
      "matiere": "Wood",
      "variante": "RF_bois"
@@ -902,29 +1004,29 @@
    "fichier": "epouvantail_a.glb",
    "triangles": {
     "Wood": 122,
-    "Cloth": 864,
+    "Cloth": 2664,
+    "Rope": 1534,
     "Straw": 796,
-    "Rope": 462,
     "ClothB": 88,
     "Canvas": 140,
     "Trim": 92,
     "Stone": 120,
-    "total": 2684
+    "total": 5556
    },
    "niveau_sol": 2.7,
    "taille": [
-    6.5,
+    6.3,
     3.2,
     10.3
    ],
    "emprise": {
     "min": [
-     -3.27,
+     -3.08,
      -1.58
     ],
     "max": [
-     3.18,
-     1.59
+     3.21,
+     1.57
     ]
    },
    "pieces": {
@@ -946,15 +1048,6 @@
      "matiere": "Fabric",
      "variante": null
     },
-    "Straw": {
-     "couleur": [
-      214,
-      178,
-      100
-     ],
-     "matiere": "Grass",
-     "variante": "RF_chaume"
-    },
     "Rope": {
      "couleur": [
       150,
@@ -963,6 +1056,15 @@
      ],
      "matiere": "Fabric",
      "variante": null
+    },
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
     },
     "ClothB": {
      "couleur": [
@@ -1018,6 +1120,129 @@
    ],
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Épouvantail : bras en croix, chemise rouge, chapeau de paille."
+  },
+  {
+   "nom": "epouvantail_b",
+   "lot": 3,
+   "fichier": "epouvantail_b.glb",
+   "triangles": {
+    "Wood": 154,
+    "ClothB": 2664,
+    "Rope": 824,
+    "Straw": 264,
+    "Canvas": 140,
+    "Trim": 286,
+    "Cloth": 1104,
+    "Stone": 120,
+    "total": 5556
+   },
+   "niveau_sol": 2.71,
+   "taille": [
+    5.6,
+    3.2,
+    10.3
+   ],
+   "emprise": {
+    "min": [
+     -3.16,
+     -1.65
+    ],
+    "max": [
+     2.48,
+     1.52
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "ClothB": {
+     "couleur": [
+      78,
+      96,
+      112
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Rope": {
+     "couleur": [
+      150,
+      118,
+      76
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Canvas": {
+     "couleur": [
+      192,
+      178,
+      142
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Cloth": {
+     "couleur": [
+      136,
+      70,
+      56
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.02,
+      4.21
+     ],
+     "taille": [
+      0.9,
+      0.85,
+      9.0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Épouvantail : houppelande bleue, chapeau pointu, corbeau sur le bras."
   },
   {
    "nom": "gerbes_ble",
@@ -1185,9 +1410,9 @@
     },
     "Fleur": {
      "couleur": [
-      238,
-      232,
-      214
+      255,
+      253,
+      242
      ],
      "matiere": "Grass",
      "variante": null,
@@ -1343,9 +1568,9 @@
     },
     "Fleur": {
      "couleur": [
-      238,
-      232,
-      214
+      255,
+      253,
+      242
      ],
      "matiere": "Grass",
      "variante": null,
@@ -1476,9 +1701,9 @@
     },
     "Fleur": {
      "couleur": [
-      238,
-      232,
-      214
+      255,
+      253,
+      242
      ],
      "matiere": "Grass",
      "variante": null,
@@ -1621,9 +1846,9 @@
     },
     "Fleur": {
      "couleur": [
-      238,
-      232,
-      214
+      255,
+      253,
+      242
      ],
      "matiere": "Grass",
      "variante": null,
@@ -1766,9 +1991,9 @@
     },
     "Fleur": {
      "couleur": [
-      238,
-      232,
-      214
+      255,
+      253,
+      242
      ],
      "matiere": "Grass",
      "variante": null,
@@ -1911,9 +2136,9 @@
     },
     "Fleur": {
      "couleur": [
-      238,
-      232,
-      214
+      255,
+      253,
+      242
      ],
      "matiere": "Grass",
      "variante": null,
@@ -2930,6 +3155,532 @@
    ],
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Passage à échalier : marche de 1,25, dalle à 2,5, ouverture de 4,4 studs."
+  },
+  {
+   "nom": "parcelle_ble_coupe",
+   "lot": 4,
+   "fichier": "parcelle_ble_coupe.glb",
+   "triangles": {
+    "Earth": 470,
+    "Straw": 456,
+    "Rope": 256,
+    "Herbe": 488,
+    "Herbe_B": 496,
+    "total": 2166
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    32.7,
+    32.0,
+    6.3
+   ],
+   "emprise": {
+    "min": [
+     -16.02,
+     -16.0
+    ],
+    "max": [
+     16.63,
+     16.0
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      158,
+      128,
+      78
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Straw": {
+     "couleur": [
+      214,
+      178,
+      100
+     ],
+     "matiere": "Grass",
+     "variante": "RF_chaume"
+    },
+    "Rope": {
+     "couleur": [
+      150,
+      118,
+      76
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Herbe": {
+     "couleur": [
+      242,
+      204,
+      104
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe_B": {
+     "couleur": [
+      226,
+      178,
+      80
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.59
+     ],
+     "taille": [
+      32.0,
+      32.0,
+      3.18
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      -16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Chaume après la moisson, deux andains et quatre moyettes."
+  },
+  {
+   "nom": "parcelle_ble_mur",
+   "lot": 4,
+   "fichier": "parcelle_ble_mur.glb",
+   "triangles": {
+    "Earth": 470,
+    "Herbe_B": 496,
+    "Herbe": 824,
+    "total": 1790
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    32.4,
+    33.2,
+    6.6
+   ],
+   "emprise": {
+    "min": [
+     -16.17,
+     -16.65
+    ],
+    "max": [
+     16.22,
+     16.54
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      150,
+      122,
+      74
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Herbe_B": {
+     "couleur": [
+      226,
+      178,
+      80
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe": {
+     "couleur": [
+      242,
+      204,
+      104
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.59
+     ],
+     "taille": [
+      32.0,
+      32.0,
+      3.18
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      -16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Blé mûr, hauteur 3 studs ; on le traverse."
+  },
+  {
+   "nom": "parcelle_lin",
+   "lot": 4,
+   "fichier": "parcelle_lin.glb",
+   "triangles": {
+    "Earth": 470,
+    "Herbe": 1120,
+    "Fleur": 1120,
+    "total": 2710
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    32.2,
+    32.9,
+    5.5
+   ],
+   "emprise": {
+    "min": [
+     -16.12,
+     -16.43
+    ],
+    "max": [
+     16.12,
+     16.42
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      124,
+      100,
+      66
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Herbe": {
+     "couleur": [
+      118,
+      158,
+      92
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur": {
+     "couleur": [
+      128,
+      158,
+      236
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.59
+     ],
+     "taille": [
+      32.0,
+      32.0,
+      3.18
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      -16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Lin en fleur, bleu, hauteur 2 studs ; on le traverse."
+  },
+  {
+   "nom": "parcelle_sillons",
+   "lot": 4,
+   "fichier": "parcelle_sillons.glb",
+   "triangles": {
+    "Earth": 2380,
+    "Stone": 240,
+    "total": 2620
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    32.0,
+    32.0,
+    3.7
+   ],
+   "emprise": {
+    "min": [
+     -16.0,
+     -16.0
+    ],
+    "max": [
+     16.0,
+     16.0
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      116,
+      86,
+      58
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.63
+     ],
+     "taille": [
+      32.0,
+      32.0,
+      3.26
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      -16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Sillons frais, mottes et cailloux."
   },
   {
    "nom": "ruches",

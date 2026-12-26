@@ -1,6 +1,53 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Champs complets : cultures, meules, épouvantails, haies, murets et clôtures",
+  "domaine": "val_daube_champs",
+  "modeles": [
+   "abreuvoir_pre",
+   "bottes_foin",
+   "brouette_outils",
+   "cloture_bois_16",
+   "cloture_bois_32",
+   "cloture_bois_angle",
+   "cloture_portail",
+   "cloture_portail_porte",
+   "cloture_tressee",
+   "epouvantail_a",
+   "epouvantail_b",
+   "gerbes_ble",
+   "haie_angle",
+   "haie_bout",
+   "haie_droite_32",
+   "haie_droite_a",
+   "haie_droite_b",
+   "haie_trouee",
+   "meule_coiffee",
+   "meule_conique",
+   "meule_entamee",
+   "muret_angle",
+   "muret_bout",
+   "muret_droit_16",
+   "muret_droit_32",
+   "muret_echalier",
+   "parcelle_ble_coupe",
+   "parcelle_ble_mur",
+   "parcelle_lin",
+   "parcelle_sillons",
+   "ruches",
+   "tas_de_bois"
+  ],
+  "apercus": [
+   "val_daube_champs_lot1.png",
+   "val_daube_champs_lot2.png",
+   "val_daube_champs_lot3.png",
+   "val_daube_champs_lot4.png"
+  ],
+  "date": "26/12",
+  "note": "Tout le dossier est à reprendre : textures/cultures.png a changé. Choux et vignes suivent, en reprise. Le blé et le lin peuvent dépasser d'environ 0,6 stud"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Voiture blanche et sa portière",
   "domaine": "val_daube_nature",
   "modeles": [
@@ -136,27 +183,6 @@
  },
  {
   "statut": "PRÊT",
-  "lot": "Décor des champs : meules, gerbes, épouvantail, ruches, brouette, abreuvoir, tas de bois",
-  "domaine": "val_daube_champs",
-  "modeles": [
-   "meule_conique",
-   "meule_coiffee",
-   "meule_entamee",
-   "gerbes_ble",
-   "epouvantail_a",
-   "ruches",
-   "brouette_outils",
-   "abreuvoir_pre",
-   "tas_de_bois"
-  ],
-  "apercus": [
-   "val_daube_champs_lot3.png"
-  ],
-  "date": "26/12",
-  "note": "bottes_foin et epouvantail_b suivent, en cours de reprise"
- },
- {
-  "statut": "PRÊT",
   "lot": "Maison de la Doyenne (meublée) et maison de l'apiculteur",
   "domaine": "val_daube_maisons_b",
   "modeles": [
@@ -171,36 +197,6 @@
   ],
   "date": "26/12",
   "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
- },
- {
-  "statut": "PRÊT",
-  "lot": "Haies bocagères, murets et clôtures du Val d'Aube",
-  "domaine": "val_daube_champs",
-  "modeles": [
-   "haie_droite_a",
-   "haie_droite_b",
-   "haie_droite_32",
-   "haie_angle",
-   "haie_bout",
-   "haie_trouee",
-   "muret_droit_16",
-   "muret_droit_32",
-   "muret_angle",
-   "muret_bout",
-   "muret_echalier",
-   "cloture_bois_16",
-   "cloture_bois_32",
-   "cloture_bois_angle",
-   "cloture_portail",
-   "cloture_portail_porte",
-   "cloture_tressee"
-  ],
-  "apercus": [
-   "val_daube_champs_lot2.png",
-   "val_daube_champs_lot1.png"
-  ],
-  "date": "26/12",
-  "note": "Modules de 16 et 32 studs qui se raccordent. Feuillage : atlas art/export/vegetation/rameaux.png, déjà à deux faces, vent à brancher"
  },
  {
   "statut": "PRÊT",

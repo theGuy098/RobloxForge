@@ -163,19 +163,48 @@ def gerbes():
 
 
 def botte(M, rng, c, t=(3.2, 1.8, 1.6), rz=0.0):
+    """Botte : sections rectangulaires arrondies le long de X, étranglées sous les ficelles, bouts fermés et bombés."""
     l, w, h = t
-    m = boite(t, 0.3)
-    m.V += np.array([[rng.uniform(-.08, .08) for _ in range(3)] for _ in m.V])
-    M.met("Straw", m.place((c[0], c[1], c[2] + h / 2), rz))
     R = Matrix.Translation(c) @ Matrix.Rotation(rz, 4, "Z")
-    for x in (-l * 0.24, l * 0.24):  # deux liens
-        pts = [R @ Vector((x, y, z)) for y, z in ((-w / 2 - .04, 0.2), (-w / 2 - .04, h - .2), (-w / 2 + .25, h + .04), (w / 2 - .25, h + .04), (w / 2 + .04, h - .2), (w / 2 + .04, 0.2))]
-        M.met("Rope", tb([tuple(p) for p in pts], 0.07, 4))
-    for s in (-1, 1):  # bouts hérissés
-        for k in range(2):
-            d = R.to_3x3() @ Vector((s, 0, 0))
-            y = R.to_3x3() @ Vector((0, -0.6 + 1.2 * k, 0))
-            M.carte("Herbe", CULTURES, 3, 2, R @ Vector((s * (l / 2 - 0.15), -0.45 + 0.9 * k, h * 0.5)), R.to_3x3() @ Vector((0, 1, 0)), d, w * 0.55, 0.55, (0, 0, 1))
+    lien = l * 0.24
+
+    def serre(x):
+        return 1 - 0.11 * math.exp(-((abs(x) - lien) / 0.13) ** 2)
+    n = 20
+    xs = [-l / 2, -l / 2 + 0.16, -lien - 0.35, -lien - 0.13, -lien, -lien + 0.13, -lien + 0.35, 0.0,
+          lien - 0.35, lien - 0.13, lien, lien + 0.13, lien + 0.35, l / 2 - 0.16, l / 2]
+    ang = np.arange(n) * TAU / n
+
+    def anneau_(x, k):
+        sec, _ = section(w / 2 * k, h / 2 * k, 4.5, n)
+        return [(x, y, h / 2 + z) for y, z in sec]
+    P = np.array([anneau_(x, serre(x) * (0.9 if abs(x) >= l / 2 else 1.0)) for x in xs])
+    P[1:-1, :, 1:] += np.array([[[rng.uniform(-.045, .045) for _ in range(2)] for _ in range(n)] for _ in xs[1:-1]])
+    m = grille_maille(P, True)
+    nx = len(xs)
+    V, F = [tuple(v) for v in m.V], list(m.F)
+    for bout, s_ in ((0, -1), (nx - 1, 1)):  # fond bombé vers le dehors, jamais creux
+        k = len(V)
+        V.append((s_ * (l / 2 + 0.14), 0.0, h / 2))
+        for i in range(n):
+            q = (bout * n + i, bout * n + (i + 1) % n, k)
+            F.append(q if s_ > 0 else (q[1], q[0], q[2]))
+    m = Maille(V, F)
+    T = np.array([(f[0], f[i], f[i + 1]) for f in m.F for i in range(1, len(f) - 1)])
+    if np.einsum("ij,ij->", m.V[T[:, 0]], np.cross(m.V[T[:, 1]], m.V[T[:, 2]])) < 0:
+        m.F = [f[::-1] for f in m.F]
+    M.met("Straw", m.va(R))
+    for x in (-lien, lien):  # ficelle tendue tout autour, enfoncée dans la paille
+        sec, _ = section(w / 2 * serre(x) + 0.03, h / 2 * serre(x) + 0.03, 4.5, n)
+        pts = [tuple(R @ Vector((x, y, h / 2 + z))) for y, z in sec]
+        M.met("Rope", tb(pts + pts[:2], 0.07, 4))
+        M.met("Rope", tb([tuple(R @ Vector((x, -w * 0.12, h + 0.04))), tuple(R @ Vector((x + 0.07, 0, h + 0.14))), tuple(R @ Vector((x, w * 0.12, h + 0.02)))], 0.07, 4))
+    for s_ in (-1, 1):  # brins courts coupés qui dépassent
+        for _ in range(26):
+            y, z = rng.uniform(-w * 0.4, w * 0.4), rng.uniform(h * 0.12, h * 0.88)
+            a_ = R @ Vector((s_ * (l / 2 - 0.1), y, z))
+            b_ = R @ Vector((s_ * (l / 2 + rng.uniform(0.16, 0.38)), y * 1.1 + rng.uniform(-.1, .1), h / 2 + (z - h / 2) * 1.1 + rng.uniform(-.1, .1)))
+            M.met("Straw", tb([tuple(a_), tuple(b_)], [0.05, 0.02], 3))
 
 
 def bottes():
@@ -199,18 +228,74 @@ def nappe(M, piece, P, ep=0.09):
 
 
 def manteau(M, rng, piece, z_haut, z_bas, r_haut, r_bas, c=(0, 0, 0), dechire=0.45):
-    """Corps de chemise ou robe en lambeaux : tube épais ouvert en bas, ourlet dentelé."""
-    n, nv = 26, 7
+    """Robe en lambeaux : tube épais à plis, ourlet dentelé, couture devant. Rend la fonction de surface f(angle, v)."""
+    n, nv = 56, 9
+    dent = [rng.uniform(-dechire, dechire) for _ in range(n // 2)]
+    ph = rng.uniform(0, 6)
+
+    def surf(a, v, d=0.0):
+        r = r_haut + (r_bas - r_haut) * v
+        pli = math.sin(a * 9 + ph + math.sin(v * 3) * 0.8) + 0.45 * math.sin(a * 17 - v * 5)
+        r += (0.025 + 0.15 * v) * pli + 0.035 * math.sin(v * 19 + a * 3) * (1 - v) + (d + 0.095 if d else 0.0)  # l'étoffe s'épaissit vers le dehors
+        return Vector((c[0] + r * math.cos(a) * 1.15, c[1] + r * math.sin(a) * 0.72, c[2] + z_haut + (z_bas - z_haut) * v))
     P = np.empty((nv, n + 1, 3))
-    dent = [rng.uniform(-dechire, dechire) for _ in range(n)]
     for j in range(nv):
         v = j / (nv - 1)
         for i in range(n + 1):
-            a = TAU * (i % n) / n
-            r = r_haut + (r_bas - r_haut) * v + 0.1 * math.sin(a * 6 + v * 3) * v
-            z = z_haut + (z_bas - z_haut) * v + (dent[i % n] if j == nv - 1 else 0)
-            P[j, i] = (c[0] + r * math.cos(a) * 1.15, c[1] + r * math.sin(a) * 0.72, c[2] + z)
+            P[j, i] = surf(TAU * (i % n) / n, v)
+            if j == nv - 1:
+                P[j, i, 2] += dent[(i % n) // 2] * (1 if i % 2 else 0.45)
     nappe(M, piece, P)
+    devant = -math.pi / 2 + 0.12
+    M.met("Rope", tb([tuple(surf(devant, v, 0.02)) for v in np.linspace(0.04, 0.82, 14)], 0.028, 4))
+    for v in np.linspace(0.08, 0.8, 11):  # points de couture en travers
+        M.met("Rope", tb([tuple(surf(devant - 0.1, v, 0.035)), tuple(surf(devant + 0.1, v + 0.018, 0.035))], 0.028, 4))
+    for i in range(30):  # points d'ourlet
+        a = TAU * i / 30
+        M.met("Rope", tb([tuple(surf(a, 0.78, 0.03)), tuple(surf(a + 0.11, 0.78, 0.03))], 0.025, 4))
+    return surf
+
+
+def manche(M, piece, pts, rayons):
+    """Manche froissée : bourrelets le long du bras."""
+    P = [Vector(p) for p in pts]
+    q, r = [], []
+    n = 12
+    for i in range(n + 1):
+        t = i / n * (len(P) - 1)
+        k = min(int(t), len(P) - 2)
+        f = t - k
+        q.append(tuple(P[k].lerp(P[k + 1], f)))
+        r.append((rayons[k] * (1 - f) + rayons[k + 1] * f) * (1.0 + (0.09 * math.sin(i * 2.3) + 0.05 * math.sin(i * 5.1)) * (0 < i < n)))
+    M.met(piece, tube(q, r, 12, True, 0.8))
+
+
+def etoffe(M, piece, pts, larg, ep=0.07):
+    """Pan de tissu : ruban épais le long de pts, largeur donnée point par point (effilé), pli en gouttière."""
+    P = np.empty((len(pts), 3, 3))
+    for i, (p, l) in enumerate(zip(pts, larg)):
+        for j, (s, creux) in enumerate(((-0.5, 0.0), (0.0, 0.09), (0.5, 0.01))):
+            P[i, j] = (p[0] + s * l, p[1] - creux * (l / 0.5), p[2] + s * 0.06)
+    m = coque(P, ep)
+    T = np.array([(f[0], f[i], f[i + 1]) for f in m.F for i in range(1, len(f) - 1)])
+    if np.einsum("ij,ij->", m.V[T[:, 0]] - m.V[0], np.cross(m.V[T[:, 1]] - m.V[0], m.V[T[:, 2]] - m.V[0])) < 0:
+        m.F = [f[::-1] for f in m.F]
+    M.met(piece, m)
+
+
+def echarpe(M, rng, piece, z):
+    """Écharpe nouée au cou : deux tours, un nœud, deux pans courbes et effilés."""
+    for dz, r, ph in ((0.0, 0.56, 0.0), (0.16, 0.5, 2.0)):
+        pts = [((r + 0.04 * math.sin(a * 5 + ph)) * math.cos(a) * 1.05, -0.04 + r * 0.9 * math.sin(a), z + dz + 0.07 * math.sin(a * 2 + ph))
+               for a in np.linspace(0, TAU, 19)]
+        M.met(piece, tube(pts + pts[1:2], 0.14, 8, True, 0.75))
+    n = tour([(0.01, -0.2), (0.17, -0.13), (0.22, 0.03), (0.15, 0.17), (0.01, 0.2)], 10)
+    n.bruite(0.035, 0.25, 4, 2)
+    M.met(piece, n.place((0.28, -0.6, z - 0.04), e=(1.15, 0.85, 1.0)))
+    etoffe(M, piece, [(0.28, -0.62, z - 0.12), (0.4, -0.8, z - 0.5), (0.58, -0.9, z - 0.95), (0.66, -0.98, z - 1.4), (0.6, -1.08, z - 1.85), (0.66, -1.16, z - 2.2)],
+           [0.2, 0.36, 0.46, 0.44, 0.28, 0.05])
+    etoffe(M, piece, [(0.2, -0.64, z - 0.1), (-0.05, -0.8, z - 0.38), (-0.2, -0.86, z - 0.75), (-0.17, -0.92, z - 1.1), (-0.27, -0.98, z - 1.38)],
+           [0.18, 0.3, 0.36, 0.24, 0.04])
 
 
 def paille_poignet(M, rng, p, d, n=11, l=0.9):
@@ -248,32 +333,36 @@ def epouvantail(nom, variante):
         M.met("Wood", rondin(rng, (0, 0.05, -FOND + 0.3), (0.05, 0.05, 5.6), 0.27, 0.2, 7, 5))
         if variante == 0:  # bras en croix, chemise et chapeau de paille
             M.met("Wood", rondin(rng, (-2.9, 0.05, 4.45), (2.9, 0.05, 4.7), 0.17, 0.15, 6, 5))
-            manteau(M, rng, "Cloth", 4.95, 2.3, 0.55, 1.05)
+            surf = manteau(M, rng, "Cloth", 4.95, 2.3, 0.55, 1.05)
             for s in (-1, 1):
                 z = 4.55 + 0.07 * s
-                m = tube([(s * 0.3, 0.05, z + 0.05), (s * 1.4, 0.05, z - 0.08), (s * 2.35, 0.05, z)], [0.52, 0.4, 0.34], 10, True, 0.8)
-                M.met("Cloth", m)
+                manche(M, "Cloth", [(s * 0.3, 0.05, z + 0.05), (s * 1.4, 0.05, z - 0.08), (s * 2.35, 0.05, z)], [0.52, 0.4, 0.34])
                 paille_poignet(M, rng, (s * 2.3, 0.05, z), (s, 0, -0.25))
                 M.met("Rope", tube([(s * 2.18, 0.05, z - 0.36), (s * 2.18, 0.4, z), (s * 2.18, 0.05, z + 0.36), (s * 2.18, -0.3, z), (s * 2.18, 0.05, z - 0.36)], 0.06, 4))
-                m = boite((0.55, 0.06, 0.6), 0.02)
-                M.met("ClothB", m.place((s * 0.45, -0.72, 3.4 - 0.3 * s), 0, 0, 0.1 * s))
+                a0, v0 = -math.pi / 2 + 0.55 * s, 0.6 + 0.1 * s  # pièce rapportée, plaquée sur les plis
+                G = np.array([[surf(a0 + da, v0 + dv, 0.1) for da in np.linspace(-0.3, 0.3, 4)] for dv in np.linspace(0.11, -0.11, 3)])
+                m = coque(G, 0.06)
+                if (surf(a0, v0, 1.0) - surf(a0, v0)).dot(Vector(m.normales()[5])) < 0:
+                    m = coque(G[:, ::-1], 0.06)
+                M.met("ClothB", m)
+                for da in (-0.24, -0.08, 0.08, 0.24):
+                    for dv in (-0.11, 0.11):
+                        M.met("Rope", tb([tuple(surf(a0 + da, v0 + dv * 0.7, 0.13)), tuple(surf(a0 + da, v0 + dv * 1.35, 0.1))], 0.026, 4))
             tete_sac(M, rng, (0.03, 0, 5.75))
             chapeau(M, rng, (0.03, 0, 6.33))
             paille_poignet(M, rng, (0, 0, 2.6), (0, 0, -1), 22, 1.1)
-            M.met("Rope", tube([(1.1 * 0.68 * math.cos(a), 0.8 * 0.6 * math.sin(a), 3.55) for a in np.linspace(0, TAU, 17)], 0.09, 5))
+            M.met("Rope", tube([tuple(surf(a, 0.42, 0.08)) for a in np.linspace(0, TAU, 45)], 0.08, 5))
         else:  # un bras tombant, longue houppelande bleue, écharpe et corbeau
             M.met("Wood", rondin(rng, (-2.4, 0.05, 5.2), (0.2, 0.05, 4.6), 0.17, 0.15, 6, 4))
             M.met("Wood", rondin(rng, (0, 0.05, 4.6), (2.1, 0.05, 3.3), 0.16, 0.13, 6, 4))
             manteau(M, rng, "ClothB", 4.9, 1.1, 0.55, 1.35, dechire=0.6)
-            M.met("ClothB", tube([(-0.3, 0.05, 4.6), (-1.2, 0.05, 4.9), (-2.0, 0.05, 5.05)], [0.5, 0.36, 0.3], 10, True, 0.8))
-            M.met("ClothB", tube([(0.3, 0.05, 4.45), (1.1, 0.05, 3.95), (1.7, 0.05, 3.55)], [0.5, 0.36, 0.3], 10, True, 0.8))
+            manche(M, "ClothB", [(-0.3, 0.05, 4.6), (-1.2, 0.05, 4.9), (-2.0, 0.05, 5.05)], [0.5, 0.36, 0.3])
+            manche(M, "ClothB", [(0.3, 0.05, 4.45), (1.1, 0.05, 3.95), (1.7, 0.05, 3.55)], [0.5, 0.36, 0.3])
             paille_poignet(M, rng, (-1.95, 0.05, 5.04), (-1, 0, 0.15))
             paille_poignet(M, rng, (1.65, 0.05, 3.58), (0.7, 0, -0.7))
             tete_sac(M, rng, (0.05, -0.08, 5.6), 0.7)
             chapeau(M, rng, (0.05, -0.08, 6.12), "Cloth", 1.15)
-            M.met("Cloth", tour([(0.42, -0.18), (0.72, 0.0), (0.42, 0.18), (0.3, 0.0), (0.42, -0.18)], 14).place((0.05, -0.05, 4.95), 0, 0.12))
-            P = np.array([[(0.35 + 0.45 * i + 0.1 * v, -0.85 - 0.06 * math.sin(v * 5), 4.85 - v * 2.0) for i in range(2)] for v in np.linspace(0, 1, 7)])
-            nappe(M, "Cloth", P[:, ::-1], 0.08)
+            echarpe(M, rng, "Cloth", 4.93)
             # corbeau perché sur le bras haut
             c = Vector((-2.15, 0.0, 5.57))
             corps = tour([(0.01, -0.55), (0.2, -0.3), (0.3, 0.05), (0.2, 0.3), (0.01, 0.42)], 10)

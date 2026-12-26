@@ -55,7 +55,7 @@ def case_ble(d, rng):
         for k in range(6):
             px, py = x + math.sin(a) * k * 9 * SS, y - math.cos(a) * k * 9 * SS
             for s in (-1, 1):
-                grain(d, px, py, a + s * 0.45, 17 * SS, 4.4 * SS, ton * rng.uniform(0.95, 1.12))
+                grain(d, px, py, a + s * 0.45, 19 * SS, 6.0 * SS, ton * rng.uniform(0.95, 1.12))
         for s in (-0.25, 0.05, 0.3):  # barbes
             px, py = x + math.sin(a) * 45 * SS, y - math.cos(a) * 45 * SS
             d.line([(px, py), (px + math.sin(a + s) * 30 * SS, py - math.cos(a + s) * 30 * SS)], fill=gris(ton), width=SS)
@@ -105,9 +105,67 @@ def main():
     out = Image.new("RGBA", (C * 2, C * 2), (170, 170, 170, 0))
     for i, x in enumerate(im):
         out.paste(x.resize((C, C), Image.LANCZOS), (C * (i % 2), C * (i // 2)))
+    # la teinte multiplie ce gris : on l'éclaircit pour que le blé reste doré et le lin bleu à l'ombre
+    r, g, b, a = out.split()
+    r, g, b = (c.point(lambda v: int(255 * (v / 255) ** 0.45)) for c in (r, g, b))
+    out = Image.merge("RGBA", (r, g, b, a))
     os.makedirs(SORTIE, exist_ok=True)
     out.save(os.path.join(SORTIE, "cultures.png"), optimize=True)
 
 
+def feuille_chou(d, rng):
+    """Grande feuille ronde à bord ondulé ; pied en bas, nervure maîtresse claire et nervures latérales."""
+    W = C * SS
+    bord = []
+    for i in range(96):
+        a = i / 96 * math.tau
+        k = 1 + 0.035 * math.sin(a * 11) + 0.022 * math.sin(a * 23 + 1)
+        x = 0.5 + 0.47 * math.sin(a) * k * (0.80 + 0.20 * max(0.0, math.cos(a)) ** 0.3 if math.cos(a) > -0.3 else 0.80 + 0.6 * math.cos(a) * 0.5)
+        y = 0.50 - 0.47 * math.cos(a) * k
+        bord.append((W * x, W * min(0.99, y)))
+    d.polygon(bord, fill=gris(0.66), outline=gris(0.86), width=9 * SS)
+    for i in range(420):  # nuances de la peau
+        x, y, r = rng.uniform(0.2, 0.8), rng.uniform(0.15, 0.82), rng.uniform(5, 16) * SS
+        d.ellipse([W * x - r, W * y - r, W * x + r, W * y + r], fill=gris(rng.uniform(0.60, 0.73)))
+    for k, (y0, lg, a) in enumerate(((0.82, 0.36, 1.05), (0.68, 0.34, 0.90), (0.54, 0.29, 0.80), (0.40, 0.22, 0.65), (0.27, 0.13, 0.5))):
+        for s in (-1, 1):
+            p = (W * 0.5, W * y0)
+            m = (W * (0.5 + s * lg * 0.55 * math.sin(a)), W * (y0 - lg * 0.45 * math.cos(a)))
+            q = (W * (0.5 + s * lg * math.sin(a)), W * (y0 - lg * 0.95 * math.cos(a) - 0.05))
+            d.line([p, m], fill=gris(0.93), width=int((9 - k) * SS), joint="curve")
+            d.line([m, q], fill=gris(0.86), width=int(max(2, 6 - k) * SS))
+    d.polygon([(W * 0.455, W), (W * 0.545, W), (W * 0.507, W * 0.10), (W * 0.493, W * 0.10)], fill=gris(0.97))
+
+
+def grappe(d, rng):
+    """Grappe de petits grains ronds, queue en haut, pointe en bas."""
+    W = C * SS
+    d.line([(W * 0.5, 0), (W * 0.5, W * 0.14)], fill=gris(0.5), width=16 * SS)
+    r = W * 0.085
+    grains = []
+    for j, n in enumerate((3, 5, 5, 4, 4, 3, 2, 1)):
+        for i in range(n):
+            x = 0.5 + (i - (n - 1) / 2) * 0.148 + rng.uniform(-0.03, 0.03)
+            y = 0.17 + j * 0.105 + rng.uniform(-0.025, 0.025)
+            grains.append((W * x, W * y))
+    rng.shuffle(grains)
+    for x, y in grains:
+        t = rng.uniform(0.62, 0.88)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=gris(t * 0.55))
+        d.ellipse([x - r * 0.86, y - r * 0.9, x + r * 0.7, y + r * 0.66], fill=gris(t))
+        d.ellipse([x - r * 0.48, y - r * 0.55, x - r * 0.08, y - r * 0.15], fill=gris(1.0))
+
+
+def potager():
+    """potager.png : case 0 feuille de chou, case 1 grappe de raisin."""
+    out = Image.new("RGBA", (C * 2, C * 2), (170, 170, 170, 0))
+    for i, f in enumerate((feuille_chou, grappe)):
+        im = Image.new("RGBA", (C * SS, C * SS), (170, 170, 170, 0))
+        f(ImageDraw.Draw(im), random.Random(21 + i))
+        out.paste(im.resize((C, C), Image.LANCZOS), (C * i, 0))
+    out.save(os.path.join(SORTIE, "potager.png"), optimize=True)
+
+
 if __name__ == "__main__":
     main()
+    potager()
