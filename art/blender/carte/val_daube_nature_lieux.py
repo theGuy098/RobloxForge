@@ -1,4 +1,4 @@
-"""Lieux de l'histoire : Tour de Haute-Garde, Ferme brûlée des Sorel, Pont-Cassé de l'Aube (trois états)."""
+"""Lieux de l'histoire : Tour de Haute-Garde, Ferme brûlée, Pont-Cassé de l'Aube (trois états)."""
 from val_daube_nature_batir import *  # noqa: F401,F403
 from val_daube_nature_colosse import mousse
 
@@ -220,11 +220,11 @@ def tour_haute_garde():
     return M
 
 
-# ------------------------------------------------------------------ Ferme brûlée des Sorel
+# ------------------------------------------------------------------ Ferme brûlée
 
-def ferme_sorel():
+def ferme_brulee():
     NOIR = ((62, 54, 50), "Wood", "bois")
-    M = Modele("ferme_sorel", mats("Stone", "RockB", "Trim", "Foliage_A", "Glow", Wood=NOIR), 30)
+    M = Modele("ferme_brulee", mats("Stone", "RockB", "Trim", "Foliage_A", "Glow", Wood=NOIR), 30)
     rng = M.rng
     L, W, EP = 44.0, 24.0, 2.0       # maison selon X, façade vers -Y
     x0, x1, y0, y1 = -L / 2, L / 2, -W / 2, W / 2
@@ -590,7 +590,7 @@ LX0 = 45.0
 def lot_aube(only):
     for nom, fn, biomes, note, usage in (
             ("tour_haute_garde", tour_haute_garde, AUBE, "Tour de guet ruinée ; porte vers -Y, banc et parapet vers +Y (nord, Auréval). Poser à (-3190, 3190).", "unique"),
-            ("ferme_sorel", ferme_sorel, AUBE, "Ferme brûlée il y a douze ans ; appentis de forge à l'ouest. Poser à (-2870, 8940).", "unique"),
+            ("ferme_brulee", ferme_brulee, AUBE, "Ferme brûlée il y a douze ans ; appentis de forge à l'ouest. Poser à (-2870, 8940).", "unique"),
             ("pont_aube_casse", lambda: pont("casse"), AUBE, "Pont, état 1. Lit de la rivière à z = 0, berge à niveau_sol, eau à niveau_eau. Poser à (-4480, 8350).", "unique, état"),
             ("pont_aube_chantier", lambda: pont("chantier"), AUBE, "Pont, état 2 : cintre, échafaudage, chèvre, passerelle étroite.", "unique, état"),
             ("pont_aube_repare", lambda: pont("repare"), AUBE, "Pont, état 3 : pierres neuves plus claires, lanternes, plaque des noms.", "unique, état")):
