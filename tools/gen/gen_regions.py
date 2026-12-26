@@ -100,7 +100,7 @@ def main():
                 runs += [j, row[j]]
         out.append("\t{%s}," % ",".join(map(str, runs)))
     out += ["} :: { { number } }", "", "return RegionMap", ""]
-    with open(os.path.join(ROOT, "src", "shared", "data", "RegionMap.lua"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "src", "shared", "data", "RegionMap.lua"), "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(out))
     print("RegionMap.lua écrit : %d villes, %d lieux, grille %d" % (len(carte["villes"]), len(carte["lieux"]), n))
 
