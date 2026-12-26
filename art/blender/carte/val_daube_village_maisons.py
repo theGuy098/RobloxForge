@@ -772,7 +772,8 @@ def ferme(m):
                 for x in (pc[0] - .4, pc[1] + .4):
                     m.poutre("Wood", (x, -.1, 0), (x, -.1, 14.6), 1.0, g=.05)
                 m.poutre("Wood", (pc[0] - 1.4, -.1, 14.6), (pc[1] + 1.4, -.1, 14.6), 1.1, 1.2, g=.05)
-                m.bx("Wood", pc[0], 4.5, 0, 12, .2, 14)
+                m.bx("Wood", pc[0], 4.5, 0, 12, .2, 14), m.bx("Wood", pc[0], .9, 14, 12, 3.8, .2)
+                m.bx("Wood", pc[0] - .2, .9, 0, .2, 3.8, 14), m.bx("Wood", pc[1], .9, 0, .2, 3.8, 14)
                 for s in (-1, 1):   # vantaux ouverts vers l'extérieur
                     def grand(v, s=s):
                         for i in range(5):
@@ -799,7 +800,7 @@ def ferme(m):
         return smin(33 - 1.2 * math.hypot(y, .9), 35 - 1.6 * max(0, x - 13), 3) + o
     m.mat["Chaume"] = ((182, 150, 100), "Grass", "chaume")
     with m.a(8, 2):
-        m.chaume(23, 14, hg, 38, 18, cle="Paille")
+        m.chaume(23, 14, hg, 38, 18, cle="Paille", dessous=True)
         m.crete(hg, -19.5, 13.5, cle="Paille")
     # cour : clôture, meule de foin, abreuvoir, charrette
     m.palissade([(-36, -11), (-36, -30), (-20, -30)], 3.4), m.palissade([(-8, -30), (28, -30), (28, -10)], 3.4)

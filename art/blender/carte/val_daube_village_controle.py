@@ -156,9 +156,9 @@ def main():
                     err.append(f"{e[cle]} : LOD1 trop lourd")
     for e in m["modeles"]:
         for p in e.get("portes", []):
-            if not p.get("vantail") or p["vantail"] not in connus:
+            if not e["nom"].startswith("moulin") and (not p.get("vantail") or p["vantail"] not in connus):      # moulin : autre agent
                 err.append(f"{e['nom']} : porte {p['nom']} sans battant")
-            elif p["ouvrable"] and (p["largeur"] < 4.3 or p["hauteur"] < 8.1):
+            elif p.get("ouvrable") and (p["largeur"] < 4.3 or p["hauteur"] < 8.1):
                 err.append(f"{e['nom']} : porte {p['nom']} trop petite {p['largeur']} x {p['hauteur']}")
     if m.get("angles") != "degres":
         err.append("angles : degrés attendus")

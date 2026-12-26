@@ -1,6 +1,74 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Village complet : huit maisons avec portes, lieux repris, fête des lanternes",
+  "domaine": "val_daube_village",
+  "modeles": [
+   "maison_longere",
+   "maison_longere_porte",
+   "maison_longere_porte_2",
+   "maison_longere_interieur",
+   "maison_colombage",
+   "maison_colombage_porte",
+   "maison_colombage_interieur",
+   "maison_equerre",
+   "maison_equerre_porte",
+   "maison_perron",
+   "maison_perron_porte",
+   "maison_perron_porte_2",
+   "maison_ronde",
+   "maison_ronde_porte",
+   "maison_tisserands",
+   "maison_tisserands_porte",
+   "maison_tisserands_porte_2",
+   "maison_grande_ferme",
+   "maison_grande_ferme_porte",
+   "maison_grande_ferme_porte_2",
+   "maison_grande_ferme_porte_3",
+   "maison_pigeonnier",
+   "maison_pigeonnier_porte",
+   "forge_haldren",
+   "forge_haldren_porte",
+   "forge_haldren_atelier",
+   "forge_haldren_chambre",
+   "forge_haldren_chambre_porte",
+   "auberge_lueur",
+   "auberge_lueur_porte",
+   "auberge_lueur_salle",
+   "auberge_lueur_etage",
+   "auberge_lueur_etage_porte",
+   "cloche_felee",
+   "cloche_refondue",
+   "tour_cloche",
+   "halle_marche",
+   "lanterne_portee_eteinte",
+   "lanterne_portee_allumee",
+   "lanterne_posee_eteinte",
+   "lanterne_posee_allumee",
+   "guirlande_24",
+   "guirlande_40",
+   "mat_lanternes",
+   "etal_lanternes",
+   "etal_soupe",
+   "etal_fruits_village",
+   "etal_jouets",
+   "etal_renverse",
+   "estrade_musiciens",
+   "banc_fete",
+   "table_fete",
+   "puits_village",
+   "four_a_pain"
+  ],
+  "apercus": [
+   "val_daube_village_lot1.png",
+   "val_daube_village_maisons.png",
+   "val_daube_village_fete.png"
+  ],
+  "date": "26/12",
+  "note": "Tout le dossier est à reprendre, lieux compris. Champ cote : côté du battant depuis les gonds. Les _LOD sont inutiles avec SLIM. etal_renverse : laisser Foliage en double face (0,9 %)"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Champs complets : cultures, meules, épouvantails, haies, murets et clôtures",
   "domaine": "val_daube_champs",
   "modeles": [
@@ -199,77 +267,12 @@
   "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
  },
  {
-  "statut": "PRÊT",
-  "lot": "Auberge, forge de Haldren, halle, clocher et cloches, avec portes séparées",
-  "domaine": "val_daube_village",
-  "modeles": [
-   "auberge_lueur",
-   "auberge_lueur_salle",
-   "auberge_lueur_etage",
-   "auberge_lueur_porte",
-   "auberge_lueur_etage_porte",
-   "forge_haldren",
-   "forge_haldren_atelier",
-   "forge_haldren_chambre",
-   "forge_haldren_porte",
-   "forge_haldren_chambre_porte",
-   "halle_marche",
-   "tour_cloche",
-   "cloche_felee",
-   "cloche_refondue"
-  ],
-  "apercus": [
-   "val_daube_village_lot1.png"
-  ],
-  "date": "26/12",
-  "note": "Remplace la version posée : pièces renommées, reprendre couleurs et matières du manifeste. Double face inutile. Battant posé au pivot, tourné de rot_z, ouvert de sens x angle_ouvert. Restent 0,5 % dans l'atelier et 0,4 % sur la cloche fêlée"
- },
- {
-  "statut": "PRÊT",
-  "lot": "Village du Val d'Aube",
-  "domaine": "val_daube_village",
-  "modeles": [
-   "maison_colombage",
-   "maison_colombage_interieur",
-   "maison_longere",
-   "maison_longere_interieur",
-   "maison_perron",
-   "maison_ronde",
-   "maison_tisserands"
-  ],
-  "apercus": [
-   "val_daube_village_planche.png"
-  ],
-  "date": "23/12",
-  "note": ""
- },
- {
   "statut": "À CORRIGER",
   "lot": "Village du Val d'Aube",
   "domaine": "val_daube_village",
   "modeles": [
-   "banc_fete",
-   "estrade_musiciens",
-   "etal_fruits_village",
-   "etal_jouets",
-   "etal_lanternes",
-   "etal_renverse",
-   "etal_soupe",
-   "four_a_pain",
-   "guirlande_24",
-   "guirlande_40",
-   "lanterne_portee_allumee",
-   "lanterne_portee_eteinte",
-   "lanterne_posee_allumee",
-   "lanterne_posee_eteinte",
-   "maison_equerre",
-   "maison_grande_ferme",
-   "maison_pigeonnier",
-   "mat_lanternes",
    "moulin_brechemoulin",
-   "moulin_brechemoulin_ailes",
-   "puits_village",
-   "table_fete"
+   "moulin_brechemoulin_ailes"
   ],
   "apercus": [
    "val_daube_village_planche.png"

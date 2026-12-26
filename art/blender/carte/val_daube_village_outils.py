@@ -172,6 +172,7 @@ class Modele:
 
     def toile(self, cle, pts, faces, ep=0.09):
         """Nappe mince fermée (tissu, ruban, papier) : deux peaux et un ourlet. ep = épaisseur."""
+        ep = min(ep, .008) if self.lod > 1 else ep
         P = [Vector(p) for p in pts]
         N = [Vector() for _ in P]
         bord = {}
@@ -186,12 +187,13 @@ class Modele:
         k = len(P)
         Q = [tuple(p + n * ep / 2) for p, n in zip(P, N)] + [tuple(p - n * ep / 2) for p, n in zip(P, N)]
         F = [tuple(f) for f in faces] + [tuple(i + k for i in f)[::-1] for f in faces]
-        if self.lod < 2:
-            F += [(a + k, b + k, b, a) for a, b in bord if (b, a) not in bord]
+        ourlet = [(a + k, b + k, b, a) for a, b in bord if (b, a) not in bord]
+        F += ourlet if self.lod < 2 else ourlet[:1]     # au loin, un seul raccord : les deux peaux restent ou partent ensemble
         bm = self.bm(cle)
         vs = [bm.verts.new(self.T @ Vector(p)) for p in Q]
         for f in F:
-            bm.faces.new([vs[i] for i in f])
+            q = bm.faces.new([vs[i] for i in f])
+            q.tag = self.lod > 1        # sans ourlet, chaque peau garde son sens
         return vs
 
     def _echelle(self):
@@ -836,16 +838,16 @@ class Modele:
             self.faitage((a[0] - .3, ym, zf + .7), (b[0] + .3, ym, zf + .7), pente=(zf - ze) / (ym - y0))
         return zb
 
-    def chaume(self, lx, ly, hf, nx=38, ny=20, ep=1.7, coin=3.5, bruit=0.16, cle="Roof", meches=True, fond=3.2):
+    def chaume(self, lx, ly, hf, nx=38, ny=20, ep=1.7, coin=3.5, bruit=0.16, cle="Roof", meches=True, fond=3.2, dessous=False):
         """Toit de chaume : champ de hauteur hf(x, y) sur un rectangle aux coins ronds (demi-côtés lx, ly), bord épais et arrondi."""
         if coin < .8 * min(lx, ly):
             self.col_champ(hf, lx, ly)
-        else:       # toit rond : douze secteurs, trois rangs
+        else:       # toit rond : douze secteurs, quatre rangs
             for i in range(12):
                 a, b = TAU * i / 12, TAU * (i + 1) / 12
-                for r0, r1 in ((.99, .7), (.7, .38), (.38, .06)):
+                for r0, r1 in ((1.04, .82), (.82, .6), (.6, .34), (.34, .06)):
                     P = [(lx * r * math.cos(t), ly * r * math.sin(t)) for r, t in ((r0, a), (r0, b), (r1, b), (r1, a))]
-                    self.col_pan(*[(x, y, sum(hf(*q) for q in (P[:2] if k < 2 else P[2:])) / 2) for k, (x, y) in enumerate(P)], ep=1.1, monte=-.5)
+                    self.col_pan(*[(x, y, sum(hf(*q) for q in (P[:2] if k < 2 else P[2:])) / 2) for k, (x, y) in enumerate(P)], ep=1.5, monte=-.7)
         if self.lod:
             nx, ny = max(8, nx // 3), max(8, ny // 3)
         gr = Vector((self.u(0, 50), self.u(0, 50), 0))
@@ -892,6 +894,11 @@ class Modele:
                 q = (k + 1) % N
                 faces.append((an[k], an[q], prev[q], prev[k]))
             prev = an
+        if dessous:         # doublure sous la paille, de la sous-face jusqu'au faîte
+            f = [len(pts) + k for k in range(N)]
+            xm = max(abs(pts[k][0]) for k in prev) - .5
+            pts += [(max(-xm, min(xm, pts[k][0])), 0, hf(max(-xm, min(xm, pts[k][0])), 0) - ep) for k in prev]
+            faces += [(f[k], f[(k + 1) % N], prev[(k + 1) % N], prev[k]) for k in range(N)]
         self.ajoute(cle, pts, faces)
         if meches and not self.lod:
             for _ in range(int(N * 1.3)):
@@ -1369,7 +1376,7 @@ class Modele:
             if b - a > .05 and d - c > .05:
                 self.bx(cle, a, c, z0, b - a, d - c, .35)
                 if col:
-                    self.col(((a + b) / 2, (c + d) / 2, z - .5), (b - a, d - c, 1))
+                    self.col(((a + b) / 2, (c + d) / 2, z - .5), (b - a + .3, d - c + .3, 1))      # recouvrement : la déformation écarte un peu les boîtes
         if axe == "Y":
             n = round((x1 - x0) / pas)
             for i in range(1, n):
@@ -1393,13 +1400,13 @@ class Modele:
             self.tour(papier, prof if not fin else prof[::2] + [prof[-1]], 8 if fin else 24,
                       module=None if fin else (lambda a, t, h: 1 - .07 * (1 - abs(math.cos(a * 4)) ** .6)), bouchons=False)
             if fin:
-                self.tour("Paille", [(.45, z - .05), (.48, z), (.45, z + .06)], 8, bouchons=False)
+                self.tour("Paille", [(.45, z - .12), (.5, z - .06), (.45, z - .015), (.4, z - .06), (.45, z - .12)], 8, bouchons=False)
                 return
             for i in range(8):
                 a = TAU * i / 8
-                self.tube("Paille", [((r + .012) * math.cos(a), (r + .012) * math.sin(a), h) for r, h in prof[:-1]], .022, 3)
-            self.anneau("Paille", (0, 0, z), .45, .05, 16, 5)
-            self.anneau("Paille", (0, 0, z + 1.15), .865, .02, 16, 3)
+                self.tube("Paille", [((r + .033) * math.cos(a), (r + .033) * math.sin(a), h) for r, h in prof[:-1]], .018, 3)      # osier posé sur le papier, sans le traverser
+            self.anneau("Paille", (0, 0, z - .065), .45, .05, 16, 5)
+            self.anneau("Paille", (0, 0, z + 1.15), .915, .018, 16, 3)
             for i in range(4):
                 a = TAU * i / 4 + .4
                 self.poutre("Trim", (.44 * math.cos(a), .44 * math.sin(a), z), (.13 * math.cos(a), .13 * math.sin(a), .16), .025)
@@ -1408,7 +1415,7 @@ class Modele:
             if allumee:
                 self.flamme(0, 0, .2, .3, .08)
             # couture d'étain : une déchirure recousue
-            P = [(.875 * math.cos(-1.9 + q * .25), .875 * math.sin(-1.9 + q * .25), z + .75 + q * .62 + .07 * math.sin(q * 9)) for q in (0, .2, .4, .6, .8, 1)]
+            P = [(.9 * math.cos(-1.9 + q * .25), .9 * math.sin(-1.9 + q * .25), z + .75 + q * .62 + .07 * math.sin(q * 9)) for q in (0, .2, .4, .6, .8, 1)]
             self.tube("Etain", P, .026, 4)
             for p in P[1:-1]:
                 self.poutre("Etain", (p[0], p[1], p[2] - .08), (p[0] * 1.01, p[1] * 1.01, p[2] + .08), .03)
@@ -1470,7 +1477,14 @@ class Modele:
         """Oriente, déforme (murs et faîtes jamais droits), triangule, fond les matières par pièce. Rend {pièce: triangles}.
         plafond = triangles gardés (les plus petits îlots partent) ; couleurs = {pièce: rgb} imposées aux versions lointaines."""
         if self.deforme:
-            self.collisions = [(tuple(self.deforme(Vector(c))) if c[2] > .8 else c, t, a, p) for c, t, a, p in self.collisions]
+            def suit(c, t, a, p):       # une boîte droite garde ses deux bouts sur le maillage déformé
+                if c[2] <= .8:
+                    return c, t, a, p
+                if p:
+                    return tuple(self.deforme(Vector(c))), t, a, p
+                b, h = (self.deforme(Vector((c[0], c[1], c[2] + s * t[2] / 2))) for s in (-1, 1))
+                return tuple((b + h) / 2), (t[0], t[1], h.z - b.z), a, p
+            self.collisions = [suit(*q) for q in self.collisions]
             for v in self.vantaux:
                 v["pivot"] = self.deforme(v["pivot"])
         lots = []

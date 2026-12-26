@@ -409,7 +409,7 @@ def chambre(m):
             with m.a(2.1, -.6, .1):
                 m.lanterne_ciel(False, e=.7)
     m.plafond(-17, 17, -13.4, 12, FH2 + .5, 4.3, 1.0)
-    m.point("lit", -10.6, -7, FZ), m.point("fenetre_place", -8, -9.4, FZ), m.point("porte_close", 3.6, -.8, FZ), m.point("table", -3, -7, FZ)
+    m.point("lit", -10.6, -7, FZ), m.point("fenetre_place", -8, -9.4, FZ), m.point("porte_close", 3, -2.4, FZ), m.point("table", -3, -7, FZ)
 
 
 # ================================================================================================= auberge
@@ -640,7 +640,10 @@ def cloche(m, felee=True):
 
     def bord(j, i):     # la fente s'amincit vers le haut
         return .5 * (j / 9)
-    for q in (0, 1):
+    if m.lod:       # de loin : une seule paroi close, sans fêlure
+        k = 2 if m.lod == 1 else 4
+        m.tour("Bronze", prof[:-1][::k] + prof[-1:] + inte[:-1][::k][::-1] + prof[:1], 32 if m.lod == 1 else 16, bouchons=False)
+    for q in (0, 1) if not m.lod else ():
         for j in range(9):
             for i in range(n):
                 fendu = felee and not m.lod and (j + 1) in ligne and i == c0 + ligne[j + 1]

@@ -6,7 +6,7 @@ Usage (depuis la racine) :
     sh tools/blender/file4.sh art/blender/carte/val_daube_village.py -- --vue "nom[+nom2],azimut,élévation,distance[,tx,ty,tz[,focale[,soir]]]" [--lod 1|2]
     python3 art/blender/carte/val_daube_village_controle.py            (relit chaque GLB, sans Blender)
 
---fast : pas de versions lointaines. --vue écrit dans le brouillon, jamais dans le dépôt. Textures : val_daube_village_textures.py.
+--lointain : fabrique aussi les versions _LOD1/_LOD2 (inutile : Studio utilise SLIM). --vue écrit dans le brouillon, jamais dans le dépôt. Textures : val_daube_village_textures.py.
 Un battant de porte n'est jamais soudé : `<nom>_porte.glb`, origine sur les gonds, au sol (champ `portes` du manifeste). Angles en degrés.
 Les lieux visitables sont livrés en plusieurs GLB de même origine (champ `groupe` du manifeste).
 """
@@ -70,7 +70,7 @@ def produire(r):
         e["porte"] = e["portes"][0]["position"]
     e["collisions"] = [dict(centre=arr(c), taille=arr(s), rot_z=round(math.degrees(rz) % 360, 2), pente=round(math.degrees(p), 2)) for c, s, rz, p in m.collisions]
     e["points"], e["lumieres"] = m.points, m.lumieres
-    if r["lod"] and "--fast" not in ARGS:
+    if r["lod"] and "--lointain" in ARGS:      # Studio simplifie lui-même (SLIM) : plus de versions lointaines par défaut
         for k, part, mini in ((1, .30, 90), (2, .05, 60)):
             _, tl, _ = O.exporter(nom, r["fn"], r["teintes"], os.path.join(O.SORTIE, f"{nom}_LOD{k}.glb"), k, max(mini, int(tot * part)), e["couleurs_defaut"])
             e[f"lod{k}_fichier"], e[f"triangles_lod{k}"] = f"{nom}_LOD{k}.glb", dict(total=sum(tl.values()), **tl)
@@ -108,7 +108,7 @@ def manifeste(entrees):
     for e in entrees:
         v = anciens.get(e["nom"])
         for k in ("lod1_fichier", "triangles_lod1", "lod2_fichier", "triangles_lod2"):
-            if v and k not in e and k in v:
+            if v and k not in e and k in v and not e["nom"].startswith("cloche_"):
                 e[k] = v[k]
         anciens[e["nom"]] = e
     ordre = []

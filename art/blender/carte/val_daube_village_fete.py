@@ -2,7 +2,7 @@
 import math
 
 from val_daube_village_maisons import dalles
-from val_daube_village_outils import ALIAS_FETE, BARDEAU, D, Matrix, lerp, penche
+from val_daube_village_outils import ALIAS_FETE, BARDEAU, LISSE, D, Matrix, lerp, penche
 
 MODELES = []
 # les lanternes gardent leur ruban (AccentB, recoloré selon le joueur) et leur papier (Papier, allumable) à part
@@ -11,14 +11,14 @@ LANTERNE = {k: v for k, v in ALIAS_FETE.items() if k not in ("AccentB", "Papier"
 
 def modele(nom, notes, teintes=None, alias=None, lod=True):
     def deco(fn):
-        MODELES.append(dict(nom=nom, fn=fn, notes=notes, teintes=dict(teintes or {}, _alias=alias or ALIAS_FETE), groupe=nom, lod=lod, lot="fete"))
+        MODELES.append(dict(nom=nom, fn=fn, notes=notes, teintes=dict(dict(LISSE, **(teintes or {})), _alias=alias or ALIAS_FETE), groupe=nom, lod=lod, lot="fete"))
         return fn
     return deco
 
 
 # ------------------------------------------------------------------------------------------------- lanterne du ciel
 def _lanterne(nom, allumee, posee, notes):
-    @modele(nom, notes, dict(AccentB=(196, 70, 56)), LANTERNE)
+    @modele(nom, notes, dict(AccentB=(196, 70, 56)), dict(LANTERNE, Cire="Glow" if allumee else "Papier"))
     def f(m):
         if posee:
             # petit chevalet d'osier et de bois où attend la lanterne
@@ -38,7 +38,7 @@ def _lanterne(nom, allumee, posee, notes):
 
 
 _lanterne("lanterne_portee_eteinte", False, False, "Lanterne du ciel tenue à deux mains, éteinte ; couture d'étain, ruban au nom (`AccentB` : couleur selon le choix du joueur). Suspendu : origine sous la coupelle.")
-_lanterne("lanterne_portee_allumee", True, False, "La même, allumée ; c'est aussi celle qui monte au ciel (LOD1 pour les centaines d'autres).")
+_lanterne("lanterne_portee_allumee", True, False, "La même, allumée ; c'est aussi celle qui monte au ciel (LOD1 pour les centaines d'autres). Suspendu : origine sous la coupelle.")
 _lanterne("lanterne_posee_eteinte", False, True, "Lanterne du ciel posée sur son chevalet, éteinte.")
 _lanterne("lanterne_posee_allumee", True, True, "Lanterne du ciel posée sur son chevalet, allumée.")
 
@@ -82,7 +82,7 @@ for _nom, _L, _n, _c in (("guirlande_24", 24, 4, 2.2), ("guirlande_40", 40, 6, 3
 
 
 @modele("mat_lanternes", "Grand mât de la fête : fût peint en spirale, roue de lanternes, rubans, couronne de feuilles, banc rond de pierre.",
-        dict(Accent=((84, 122, 116), "Fabric", "tapis"), Foliage=(96, 126, 62)))
+        dict(Accent=((84, 122, 116), "Fabric", "tapis"), Foliage=((96, 126, 62), "SmoothPlastic", None)), dict(ALIAS_FETE, Paille="Wood"))
 def mat(m):
     m.tour("Stone", [(4.4, 0), (4.3, 1.5), (4.45, 1.55)], 16, module=lambda a, t, z: 1 + .02 * math.sin(a * 7)), m.tour("StoneB", [(4.7, 1.5), (4.8, 1.7), (4.7, 2.0), (2.6, 2.05)], 20)
     m.tour("Stone", [(2.6, 2), (2.3, 3.4), (1.2, 3.9)], 12), m.col((0, 0, 1), (8.8, 8.8, 2)), m.col((0, 0, 15), (2, 2, 30))
@@ -133,11 +133,11 @@ def mat(m):
 def etal_base(m, w=9, d=4.6, h=10, toile=("AccentB", "Cloth"), bois="WoodB"):
     """Charpente d'étal : comptoir de planches, quatre poteaux, toile rayée qui pend en festons."""
     for sx in (-1, 1):
-        m.poutre("Wood", (sx * w / 2, -d / 2, 0), (sx * w / 2, -d / 2, h - 1.8), .4, g=.03), m.poutre("Wood", (sx * w / 2, d / 2, 0), (sx * w / 2, d / 2, h), .4, g=.03)
-        m.poutre("Wood", (sx * w / 2, -d / 2 - .9, h - 2.3), (sx * w / 2, d / 2 + .4, h + .2), .3, .34)
+        m.poutre("Wood", (sx * w / 2, -d / 2, 0), (sx * w / 2, -d / 2, h - 1.8), .4, g=.03, col=True), m.poutre("Wood", (sx * w / 2, d / 2, 0), (sx * w / 2, d / 2, h), .4, g=.03, col=True)
+        m.poutre("Wood", (sx * w / 2, -d / 2 - .9, h - 2.3), (sx * w / 2, d / 2 + .4, h + .2), .3, .34, col=True)
         m.poutre("Wood", (sx * w / 2, -d / 2, h - 3.6), (sx * (w / 2 - 1.6), -d / 2, h - 2), .26)
     for y, z in ((-d / 2, h - 1.8), (d / 2, h)):
-        m.poutre("Wood", (-w / 2 - .4, y, z), (w / 2 + .4, y, z), .34, .4)
+        m.poutre("Wood", (-w / 2 - .4, y, z), (w / 2 + .4, y, z), .34, .4, col=True)
     for i in range(4):
         m.bc(bois, m.u(-.06, .06), -d / 2 + .2 + i * .72, 3.35, w + .5, .69, .24, g=.02)
     for i in range(int(w / .82)):
@@ -243,7 +243,7 @@ def etal_renverse(m):
             m.bc("WoodB", m.u(-.3, .3), -1.7 + i * .82, 0, 9.4, .76, .26, g=.03)
         for x in (-3.8, 3.6):
             m.poutre("Wood", (x, -2.1, -.3), (x, 2.1, -.3), .4), m.poutre("Wood", (x, 1.7, -.4), (x + .4, 2.4, 2.4), .36)
-    m.poutre("Wood", (-4.7, -2.4, .25), (3.2, -3.4, .9), .42, g=.05), m.poutre("Wood", (4.6, 3, .2), (5.6, -2.4, .3), .42, g=.05), m.poutre("Wood", (-4.6, 2.2, 0), (-4.1, 1.6, 3.6), .42, g=.05, fin=.6)
+    m.poutre("Wood", (-4.7, -2.4, .25), (3.2, -3.4, .9), .42, g=.05, col=True), m.poutre("Wood", (4.6, 3, .2), (5.6, -2.4, .3), .42, g=.05, col=True), m.poutre("Wood", (-4.6, 2.2, 0), (-4.1, 1.6, 3.6), .42, g=.05, fin=.6, col=True)
     n = 9
     P = [(-4.6 + 9.6 * i / n, -2.9 + 5.8 * j / 7 + .5 * math.sin(i * 1.3), .22 + (3.7 - .1 * i) * max(0, math.sin(math.pi * min(1, (j + .4) / 6.4))) * (.55 + .4 * math.sin(i * .9 + j * .5) ** 2) * (.55 if i > 6 else 1)) for i in range(n + 1) for j in range(8)]
     for i in range(3, n):
@@ -290,7 +290,7 @@ def estrade(m):
     m.col_rampe((12.6, 2, 0), (9, 2, h), 3.6)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            m.poutre("Wood", (sx * 8.6, sy * 5, 0), (sx * 8.4, sy * 4.9, 13.5 if sy > 0 else 12), .5, g=.04)
+            m.poutre("Wood", (sx * 8.6, sy * 5, 0), (sx * 8.4, sy * 4.9, 13.5 if sy > 0 else 12), .5, g=.04, col=True)
             m.touffe("Foliage", (sx * 8.4, sy * 4.9, 13.4 if sy > 0 else 11.9), .9, 26, .9)
             for i in range(4):
                 m.fleur((sx * 8.4 + m.u(-.8, .8), sy * 4.9 - .5, (13.6 if sy > 0 else 12.1) + m.u(-.2, .7)), .24)
@@ -324,9 +324,10 @@ def banc_fete(m):
     n = 7
     P = [(x + m.u(-.05, .05), 1.0 * math.cos(math.pi * i / n + math.pi), 2.0 + 1.0 * -math.sin(math.pi * i / n)) for x in (-3.6, -1.2, 1.2, 3.6) for i in range(n + 1)]
     F = [(j * 8 + i, j * 8 + i + 1, j * 8 + 9 + i, j * 8 + 8 + i) for j in range(3) for i in range(n)]
-    m.ajoute("Wood", P, F), m.bx("WoodB", -3.55, -.94, 1.98, 7.1, 1.88, .1, .02)
+    F += [(j * 8 + 7, j * 8, j * 8 + 8, j * 8 + 15) for j in range(3)] + [tuple(range(8))[::-1], tuple(range(24, 32))]
+    m.ajoute("Wood", P, F), m.bx("WoodB", -3.55, -.96, 1.97, 7.1, 1.92, .11, .02)
     for s in (0, 3):
-        m.ajoute("WoodB", P[s * 8:s * 8 + 8], (tuple(range(8)) if s else tuple(range(8))[::-1],))
+        m.ajoute("WoodB", [(x + (.02 if s else -.02), y, z) for x, y, z in P[s * 8:s * 8 + 8]], (tuple(range(8)) if s else tuple(range(8))[::-1],))
     for sx in (-2.5, 2.5):
         for sy in (-1, 1):
             m.poutre("Wood", (sx * 1.12, sy * .95, 0), (sx, sy * .45, 1.5), .34, g=.02)
@@ -340,7 +341,7 @@ def table_fete(m):
     F = [(i * 4 + j, i * 4 + 4 + j, i * 4 + 5 + j, i * 4 + 1 + j) for i in range(16) for j in range(3)]
     m.toile("Cloth", P, F), m.bc("AccentB", 0, 0, 3.29, 12.8, .9, .04)
     for s in (-1, 1):
-        m.banc(0, s * 3.1, 12.6), m.col((0, s * 3.1, 1), (12.6, 1.1, 2.1))
+        m.banc(0, s * 3.1, 12.6)
         for i in range(5):
             x = -5 + i * 2.5
             m.bol(x, s * 1.2, 3.28, .42), m.chope(x + .8, s * 1.05, 3.28)
@@ -362,15 +363,15 @@ def puits(m):
             a = math.tau * (i + .5 * (j % 2)) / n
             with m.a(0, 0, 0, math.degrees(a)):
                 m.pierre("Stone", (3.0, 0, .6 + j * .98), (1.35, 1.42, 1.02), 0, .06)
-    m.tour("Trim", [(2.45, .1), (2.45, 3)], 14, bouchons=False), m.tour("Accent", [(2.5, 1.2), (.02, 1.22)], 14, bouchons=False)
+    m.tour("Trim", [(2.45, .1), (2.6, .1), (2.6, 3), (2.45, 3), (2.45, .1)], 14, bouchons=False), m.tour("Accent", [(2.5, 1.2), (.02, 1.22)], 14, bouchons=False)
     for i in range(10):
         a = math.tau * i / 10
         with m.a(0, 0, 0, math.degrees(a)):
             m.bc("StoneB", 3.05, 0, 3.25, 1.75, 1.92 + m.u(-.05, .05), .5, g=.05)
     for s in (-1, 1):
-        m.poutre("Wood", (s * 3.4, 0, 0), (s * 3.3, 0, 10.4), .75, g=.05), m.poutre("Wood", (s * 3.3, -2.8, 10), (s * 3.3, 2.8, 10), .5, .6), m.poutre("Wood", (s * 3.35, 0, 7.6), (s * 3.3, -2.2, 9.8), .38), m.poutre("Wood", (s * 3.35, 0, 7.6), (s * 3.3, 2.2, 9.8), .38)
+        m.poutre("Wood", (s * 3.4, 0, 0), (s * 3.3, 0, 10.4), .75, g=.05, col=True), m.poutre("Wood", (s * 3.3, -2.8, 10), (s * 3.3, 2.8, 10), .5, .6), m.poutre("Wood", (s * 3.35, 0, 7.6), (s * 3.3, -2.2, 9.8), .38), m.poutre("Wood", (s * 3.35, 0, 7.6), (s * 3.3, 2.2, 9.8), .38)
     m.deux_pans(-3.9, 3.9, -2.8, 2.8, 10.2, 13.6, 1.1, .9, rang=1.5, larg=1.6)
-    m.cyl("WoodB", (-2.9, 0, 6.6), (2.9, 0, 6.6), .5, n=12), m.cyl("Trim", (-3.9, 0, 6.6), (4.3, 0, 6.6), .14, n=8), m.poutre("Trim", (4.3, 0, 6.6), (4.3, -1.1, 5.9), .18), m.cyl("WoodB", (4.2, -1.1, 5.9), (5.1, -1.1, 5.9), .13, n=8)
+    m.cyl("WoodB", (-2.9, 0, 6.6), (2.9, 0, 6.6), .5, n=12), m.col((0, 0, 6.6), (8.2, 1, 1)), m.cyl("Trim", (-3.9, 0, 6.6), (4.3, 0, 6.6), .14, n=8), m.poutre("Trim", (4.3, 0, 6.6), (4.3, -1.1, 5.9), .18), m.cyl("WoodB", (4.2, -1.1, 5.9), (5.1, -1.1, 5.9), .13, n=8)
     m.tube("Paille", [(-.9 + 1.8 * i / 40, .56 * math.cos(i * 1.4), 6.6 + .56 * math.sin(i * 1.4)) for i in range(41)], .08, 4), m.poutre("Paille", (.9, -.5, 6.5), (.9, -.5, 4.7), .1), m.seau(.9, -.5, 3.7)
     m.bc("StoneB", -5.4, -1.6, .8, 2.2, 4.6, 1.6, g=.08), m.bc("Accent", -5.4, -1.6, 1.58, 1.5, 3.9, .1), m.seau(3.9, -3.3)
     with m.a(1.6, -2.8, 3.5):
@@ -405,15 +406,15 @@ def four(m):
         for y in (-7, 5.4):
             m.poutre("Wood", (sx * 6.2, y, 0), (sx * 6.2, y, 10), .7, g=.05), m.pierre("Stone", (sx * 6.2, y, .4), (1.4, 1.4, .9)), m.col((sx * 6.2, y, 5), (.8, .8, 10))
             m.poutre("Wood", (sx * 6.2, y, 7.6), (sx * 4.2, y, 9.8), .4, arc=.2)
-        m.poutre("Wood", (sx * 6.2, -7.6, 10), (sx * 6.2, 6, 10), .6, .7)
+        m.poutre("Wood", (sx * 6.2, -7.6, 10), (sx * 6.2, 6, 10), .6, .7, col=True)
     for y in (-7, 5.4):
-        m.poutre("Wood", (-6.6, y, 10), (6.6, y, 10), .6, .7)
+        m.poutre("Wood", (-6.6, y, 10), (6.6, y, 10), .6, .7, col=True)
     m.deux_pans(-6.2, 6.2, -7, 5.4, 10.4, 15.4, 1.3, 1.2, rang=1.8, larg=1.9)
     m.poutre("WoodB", (3.6, -4.8, .1), (4.7, -4.0, 8.4), .18), m.bc("WoodB", 4.72, -3.95, 8.9, 1.2, .12, 1.5)
     with m.a(-4.6, -8.2):       # pétrin et planche de miches
         m.table(0, 0, 5.4, 2.4, 0, 3, col=True)
         for p in ((-1.9, .3), (-.9, -.3), (.1, .35), (1.1, -.25), (2, .3)):
             m.miche(*p, 3, .56)
-    m.sac(4.4, -7.2, 0, 1, "Pain"), m.panier(2.6, -7.6, 0, "Pain"), m.col((0, .8, 4), (10, 9.4, 8)), m.point("boulanger", 0, -6.8, 0)
+    m.sac(4.4, -7.2, 0, 1, "Pain"), m.panier(2.6, -7.6, 0, "Pain"), m.col((0, .7, 1.8), (10.6, 10.2, 3.6)), m.col((0, 1.2, 5), (8.2, 6.4, 3)), m.col((0, 1.2, 5), (6.4, 8.2, 3)), m.col((0, 1.2, 7.2), (5.2, 5.2, 2)), m.col((0, -2.8, 5.1), (4.6, 2.2, 3.2)), m.point("boulanger", 0, -6.8, 0)
     with m.a(-7.2, -1, 0, -90):
         m.buches(0, -2, 5, 4)
