@@ -1,6 +1,31 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Trois maisons au toit crevé, abîmées et réparées",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_toit_a_abimee",
+   "maison_toit_a_abimee_porte",
+   "maison_toit_a_reparee",
+   "maison_toit_a_reparee_porte",
+   "maison_toit_b_abimee",
+   "maison_toit_b_abimee_porte",
+   "maison_toit_b_reparee",
+   "maison_toit_b_reparee_porte",
+   "maison_toit_c_abimee",
+   "maison_toit_c_abimee_porte",
+   "maison_toit_c_reparee",
+   "maison_toit_c_reparee_porte",
+   "maison_toit_a_interieur"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot2.png"
+  ],
+  "date": "26/12",
+  "note": "a : école (classe meublée), b : charretier, c : pêcheur. Pour réparer : changer le modèle ET ses collisions, garder la porte et l'intérieur. Le battant de b sort à 0,6 % à la grille par défaut, 0 % à la grille 480 : faux positif"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Grand moulin visitable, ses machines, et entrée de la cave",
   "domaine": "brechemoulin",
   "modeles": [

@@ -29,16 +29,46 @@
   "envers": 0.0003,
   "erreurs": []
  },
+ "maison_potier": {
+  "pieces": 6,
+  "triangles": 19306,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_potier_interieur": {
+  "pieces": 6,
+  "triangles": 7500,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_potier_porte": {
+  "pieces": 3,
+  "triangles": 364,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_sabotier": {
+  "pieces": 5,
+  "triangles": 19444,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_sabotier_porte": {
+  "pieces": 2,
+  "triangles": 376,
+  "envers": 0.0002,
+  "erreurs": []
+ },
  "maison_toit_a_abimee": {
   "pieces": 6,
-  "triangles": 18248,
+  "triangles": 18196,
   "envers": 0.0001,
   "erreurs": []
  },
  "maison_toit_a_abimee_porte": {
   "pieces": 2,
   "triangles": 376,
-  "envers": 0.0002,
+  "envers": 0.0001,
   "erreurs": []
  },
  "maison_toit_a_interieur": {
@@ -56,7 +86,7 @@
  "maison_toit_a_reparee_porte": {
   "pieces": 2,
   "triangles": 376,
-  "envers": 0.0004,
+  "envers": 0.0001,
   "erreurs": []
  },
  "maison_toit_b_abimee": {
@@ -80,13 +110,13 @@
  "maison_toit_b_reparee_porte": {
   "pieces": 2,
   "triangles": 316,
-  "envers": 0.0005,
+  "envers": 0.0002,
   "erreurs": []
  },
  "maison_toit_c_abimee": {
   "pieces": 6,
-  "triangles": 15338,
-  "envers": 0.0002,
+  "triangles": 15386,
+  "envers": 0.0003,
   "erreurs": []
  },
  "maison_toit_c_abimee_porte": {
@@ -97,14 +127,14 @@
  },
  "maison_toit_c_reparee": {
   "pieces": 6,
-  "triangles": 13954,
-  "envers": 0.0002,
+  "triangles": 14050,
+  "envers": 0.0003,
   "erreurs": []
  },
  "maison_toit_c_reparee_porte": {
   "pieces": 2,
   "triangles": 316,
-  "envers": 0.0003,
+  "envers": 0.0002,
   "erreurs": []
  }
 }
