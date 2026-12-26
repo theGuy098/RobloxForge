@@ -46,7 +46,7 @@ CharacterCreation.RESERVED = {
 CharacterCreation.DEFAULT_NAME = "Voyageur"
 
 -- Noms proposés par le tirage aléatoire : tous valides, pour que le tirage ne produise jamais de faute.
-local NAME_POOL = { "Aldric", "Mira", "Corvin", "Lysa", "Tobin", "Elara", "Brann", "Sorel" }
+local NAME_POOL = { "Aldric", "Mira", "Corvin", "Lysa", "Tobin", "Elara", "Brann", "Maelo" }
 
 -- Lettres acceptées : ASCII et lettres accentuées du français. Une liste fermée est plus sûre que les
 -- classes Unicode, que les motifs Lua ne savent pas exprimer.

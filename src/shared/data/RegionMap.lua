@@ -47,7 +47,7 @@ RegionMap.towns = {
 RegionMap.places = {
 	{ id = "champ_des_lueurs", name = "Champ des Lueurs", kind = "regional", x = -1580, z = 5450, region = "val_d_aube" },
 	{ id = "haute_garde", name = "Tour de Haute-Garde", kind = "majeur", x = -3190, z = 3190, region = "val_d_aube" },
-	{ id = "ferme_des_sorel", name = "Ferme brûlée des Sorel", kind = "regional", x = -2870, z = 8940, region = "val_d_aube" },
+	{ id = "ferme_brulee", name = "Ferme brûlée", kind = "regional", x = -2870, z = 8940, region = "val_d_aube" },
 	{ id = "pont_des_noces", name = "Pont-Cassé de l'Aube", kind = "regional", x = -4480, z = 8350, region = "val_d_aube" },
 	{ id = "scierie_noire", name = "Scierie noire", kind = "a_tenir", x = -100, z = -13190, region = "marches_sylvestres" },
 	{ id = "cloches_a_brume", name = "Relais des Cloches à brume", kind = "regional", x = -350, z = -6290, region = "marches_sylvestres" },

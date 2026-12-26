@@ -13,6 +13,9 @@ import os
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+
+# Secret d'auteur (plan directeur §3) : identifiant et nom complets de la carte -> version que le joueur peut voir.
+NOMS_PUBLICS = {"ferme_des_sorel": ("ferme_brulee", "Ferme brûlée")}
 # Table de correspondance (REFONTE_CARTE §9.3). La Côte des Brisants n'a pas d'ancienne région.
 OLD = {
     "val_d_aube": "rives", "marches_sylvestres": "sylve_grise", "basses_fanges": "brume_noire",
@@ -73,6 +76,9 @@ def main():
             q(t["id"]), q(t["nom"]), q(t["type"]), t["x"], t["z"], t["rayon"], q(t["region"])))
     out += ["} :: { Town }", "", "-- stylua: ignore", "RegionMap.places = {"]
     for p in carte["lieux"]:
+        # Ce fichier part chez les joueurs : un nom que le récit garde pour plus tard y prend son nom public.
+        if p["id"] in NOMS_PUBLICS:
+            p = dict(p, id=NOMS_PUBLICS[p["id"]][0], name=NOMS_PUBLICS[p["id"]][1], nom=NOMS_PUBLICS[p["id"]][1])
         out.append("\t{ id = %s, name = %s, kind = %s, x = %d, z = %d, region = %s }," % (
             q(p["id"]), q(p["nom"]), q(p["categorie"]), p["x"], p["z"], q(p["region"])))
     out += [
