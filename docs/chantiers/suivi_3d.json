@@ -1,6 +1,24 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Maisons du boulanger, de la lavandière et du berger",
+  "domaine": "val_daube_maisons_c",
+  "modeles": [
+   "maison_boulanger",
+   "maison_boulanger_porte",
+   "maison_lavandiere",
+   "maison_lavandiere_porte",
+   "maison_berger",
+   "maison_berger_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_c_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "Dans 40 x 44 studs, socle à -3. maison_boulanger_interieur est en reprise : garder la porte fermée en attendant. Lavandière et berger ne se visitent pas, mais la galerie et la bergerie sont ouvertes"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Décor des champs : meules, gerbes, épouvantail, ruches, brouette, abreuvoir, tas de bois",
   "domaine": "val_daube_champs",
   "modeles": [
