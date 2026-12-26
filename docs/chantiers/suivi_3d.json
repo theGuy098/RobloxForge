@@ -1,6 +1,28 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Grand moulin visitable, ses machines, et entrée de la cave",
+  "domaine": "brechemoulin",
+  "modeles": [
+   "grand_moulin",
+   "grand_moulin_ailes",
+   "grand_moulin_gouvernail",
+   "grand_moulin_interieur",
+   "grand_moulin_rouet",
+   "grand_moulin_arbre",
+   "grand_moulin_porte",
+   "grand_moulin_porte_droite",
+   "grand_moulin_porte_galerie",
+   "cave_entree"
+  ],
+  "apercus": [
+   "brechemoulin_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "Ailes, gouvernail, rouet et arbre sont séparés pour tourner : axes dans le manifeste. LOD1 et LOD2 pour les repères. Les autres modèles du dossier ne sont pas encore relus"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Ferme brûlée, pont cassé en trois états, tour corrigée",
   "domaine": "val_daube_nature",
   "modeles": [
