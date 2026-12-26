@@ -21,4 +21,5 @@ Demande du créateur, 23 décembre 2026 : enchaîner le plus possible jusqu'à c
 15. Beaucoup de captures au créateur, à chaque étape : plusieurs par domaine (paysages, modèles, interface, avant et après).
 16. **Tout modèle posé est solide** : `tools/studio/verifier_collisions.luau` à zéro pièce traversable avant chaque publication (feuillages, herbes, flammes, eau et tissus fins exceptés).
 17. **Réveils (créateur, 24 décembre, 1 h)** : seulement 5 h 31 et 10 h 31 le 24, puis samedi 26 à 20 h 04. **N'en programmer aucun autre avant samedi** : la limite de la semaine sera atteinte. Cela remplace la fin du point 8. 18 agents à la fois permis (remplace les nombres des points 5 et 11).
+18. **Depuis le samedi 26 décembre** : la semaine est remise à zéro (jusqu'au 2 janvier, 20 h). Les réveils reprennent toutes les 5 h ; chacun programme le suivant. Le point 17 ne vaut plus.
 

@@ -71,9 +71,10 @@ if ACTION == "bibliotheque" then
 			q:ClearAllChildren()
 			q.Name, q.Material = role, Enum.Material.SmoothPlastic
 			q.Anchored, q.CanCollide, q.CanTouch, q.CanQuery = true, false, false, false
-			q.CastShadow = role ~= "Feuilles_ombre"
-				and role ~= "Feuilles_milieu"
-				and role ~= "Fleurs"
+			-- De près, sans l'ombre de la couche du milieu, les feuilles brillent en blanc à contre-jour.
+			q.CastShadow = string.sub(role, 1, 5) == "Tronc"
+				or role == "Feuilles_lumiere"
+				or (role == "Feuilles_milieu" and niveau == "moyen")
 			local sa = Instance.new("SurfaceAppearance")
 			if string.sub(role, 1, 5) == "Tronc" then
 				local forme = AssetService:CreateMeshPartAsync(

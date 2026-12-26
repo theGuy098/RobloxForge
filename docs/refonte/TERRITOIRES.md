@@ -1,4 +1,4 @@
-# Territoires des agents (24 décembre 2026)
+# Territoires des agents (mis à jour le 26 décembre 2026, 20 h 10)
 
 Le créateur a demandé beaucoup d'agents en même temps, **sans qu'ils se marchent dessus**. Ce tableau commande. Un fichier n'a qu'un seul propriétaire.
 
@@ -38,5 +38,17 @@ Le créateur a demandé beaucoup d'agents en même temps, **sans qu'ils se march
 | `crime` | 4.3 | `PvpService`, `CrimeService`, `PrisonService`, `Pvp`, `Crime`, `Prison`, `Bounty`, `CombatLogout`, `DeathService`, `CombatService` | non |
 | `sons` | 2.18 | `Audio*`, `Music*`, `Sfx*`, `Footstep*`, `art/audio` | non |
 
+| `guilde` | 3.3 | `GuildeService` (nouveau), `Contrats*`, `Rangs*`, `textes/Guilde` ; `Guild.lua` | non |
+| `reputation` | 3.4 | `Reputation*`, `Factions*`, `Amitie*`, `textes/Reputation` | non |
+| `marche` | 3.5 | `MarketService`, `Market*`, `Auction`, `Storage`, `Coffres*`, `Passeurs*`, `textes/Marche` | non |
+
+## Précisions du 26 décembre
+- **Identifiant de Studio changé** : toujours le relire avec `list_roblox_studios`.
+- **Ne jamais relancer** `40_zone_terrain.luau`, `planter_zone.luau`, `installer_arbres.luau` ni `TerrainService.start` au Val d'Aube : ils effaceraient les sols, l'assise du village ou les nouveaux arbres.
+- `ServerStorage` : `_Test_pose` (outil de `pose`), `Sauvegarde_Sols`, `_Anciens_arbres`, `ArbresPetitesFeuilles`, `ModelesVillage`, `ArbresDeplaces` se gardent.
+- `demarrage` est terminé : le **pilote** garde les fichiers de branchement. Ce qu'il a demandé à chacun : `.claude/branchement/demarrage.md`.
+- Profils : `balade` (défaut) et `val_daube` dans `ServerConfig.profiles`. `tests/DemarrageEssai.spec.lua` lance les vrais init : relance-le après ton travail.
+- Atelier (3D) reprend ce soir à 21 h : les maisons, lieux et monstres sont à elle.
+
 ## En réserve, à lancer dès qu'une place se libère
-`maisons_val` (2.7, 3D) · `guilde` (3.3) · `reputation` (3.4) · `marche` (3.5) · `groupe` (3.6) · `textes` (1.10, après `demarrage` et `interface_mobile`).
+`groupe` (3.6) · `textes` (1.10, après `demarrage` et `interface_mobile`).

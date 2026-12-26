@@ -341,3 +341,20 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - 5 h 50, TROISIÈME PUBLICATION PRIVÉE (vérifiée PRIVATE) : village (4 bâtiments, 5 maisons), quatre matières de sol, rivière (nappes, galets), premières essences à petites feuilles. Relue en image par le pilote, pas essayée sur téléphone.
 - Terminés pour ce soir : sols a41cc7639848cf029, eau a875dd4e7a4d971fa, pose a189f8b5c9306fcd8. vegetation continue peut-être : remplacement des arbres en cours (anciens dans ServerStorage._Anciens_arbres), NON publié au-delà de 5 h 50.
 - SAMEDI, défauts connus à corriger : quelques murs de l'auberge, de la forge, du colombage et de la longère traversables par endroits (2 à 10 % sur 7 pièces, surtout en hauteur) ; poteau au milieu de la porte de l'auberge ; place et ruelles en herbe (à paver) ; mobilier, ponts et charrette à poser ; chemins en tirets au loin ; lanternes et livres avec la trame du tapis. Ne pas supprimer ServerStorage._Test_pose ni Sauvegarde_Sols. NE JAMAIS lancer TerrainService.start ni relancer 40_zone_terrain ici.
+
+## Samedi 26 décembre, 20 h 15 : 17 AGENTS EN PARALLÈLE (semaine à 1 %)
+- QUATRIÈME PUBLICATION PRIVÉE à 20 h 05 : les 3 038 arbres du Val d'Aube à petites feuilles. Quelqu'un (le créateur sans doute) avait publié le 25 à 18 h 05. Identifiant de Studio : 8c65951f-c0d1-4bb0-bf2d-78b9986e5c41 (à relire).
+- À vérifier : fines bandes d'eau visibles à travers l'herbe vers (-400, 7230) depuis (-400, 100, 7260).
+| Agent | Identifiant | Agent | Identifiant |
+|---|---|---|---|
+| vegetation (nouveau) | ab3897c20fb123809 | recolte | ad6f729aa86cad958 |
+| sols (nouveau) | a58e51505e98210bc | forge | af5bab2d4c0deab2d |
+| pose (nouveau) | aa4c3e0ff9b977935 | cuisine | a30b36fa49b5dd524 |
+| lumiere_monde (nouveau) | a52acfca8573658cd | ouverture | a2296dc0130409b8a |
+| terrain_monde (nouveau) | a7bb659f6ce8c8c24 | prologue | afa93e7c6ac0af29e |
+| donjons | afadc529f29b64c8e | crime | a7e0e20daeec1bb24 |
+| habitants | aad2ee9cee19ff812 | sons | ab8bd7710e53d05b3 |
+| monstres_val | a2c6dcbcff59d9858 | guilde, reputation, marche | lancés à 20 h 12, journaux du même nom |
+- PILOTE : envoyer le profil « balade » dans la place (code_balade.rbxm en modèle privé), après relance de `python tools/studio/envoyer_code.py balade` et essai Lune ; relire et publier par étapes. En attente : `eau` (écume des ponts, retour téléphone), `interface_mobile` (captures Studio, écrans neufs), `groupe`, `textes`.
+- Réveil suivant : dimanche 27, 1 h 02, puis toutes les 5 h.
+
