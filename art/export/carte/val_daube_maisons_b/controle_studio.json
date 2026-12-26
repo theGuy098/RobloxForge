@@ -1,0 +1,110 @@
+{
+ "maison_apiculteur": {
+  "pieces": 6,
+  "triangles": 19667,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_apiculteur_porte": {
+  "pieces": 2,
+  "triangles": 316,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_doyenne": {
+  "pieces": 6,
+  "triangles": 19238,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_doyenne_interieur": {
+  "pieces": 6,
+  "triangles": 14642,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_doyenne_porte": {
+  "pieces": 3,
+  "triangles": 364,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "maison_toit_a_abimee": {
+  "pieces": 6,
+  "triangles": 18248,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_toit_a_abimee_porte": {
+  "pieces": 2,
+  "triangles": 376,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_toit_a_interieur": {
+  "pieces": 4,
+  "triangles": 4134,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_toit_a_reparee": {
+  "pieces": 6,
+  "triangles": 16934,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_toit_a_reparee_porte": {
+  "pieces": 2,
+  "triangles": 376,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "maison_toit_b_abimee": {
+  "pieces": 6,
+  "triangles": 18740,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "maison_toit_b_abimee_porte": {
+  "pieces": 2,
+  "triangles": 316,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_toit_b_reparee": {
+  "pieces": 6,
+  "triangles": 18194,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "maison_toit_b_reparee_porte": {
+  "pieces": 2,
+  "triangles": 316,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "maison_toit_c_abimee": {
+  "pieces": 6,
+  "triangles": 15338,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_toit_c_abimee_porte": {
+  "pieces": 2,
+  "triangles": 316,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_toit_c_reparee": {
+  "pieces": 6,
+  "triangles": 13954,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "maison_toit_c_reparee_porte": {
+  "pieces": 2,
+  "triangles": 316,
+  "envers": 0.0003,
+  "erreurs": []
+ }
+}

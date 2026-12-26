@@ -1,6 +1,23 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Maison de la Doyenne (meublée) et maison de l'apiculteur",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_doyenne",
+   "maison_doyenne_interieur",
+   "maison_doyenne_porte",
+   "maison_apiculteur",
+   "maison_apiculteur_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Tour de Haute-Garde, visitable jusqu'à la guette",
   "domaine": "val_daube_nature",
   "modeles": [
