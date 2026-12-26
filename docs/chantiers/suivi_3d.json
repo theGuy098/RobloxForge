@@ -1,6 +1,36 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Haies bocagères, murets et clôtures du Val d'Aube",
+  "domaine": "val_daube_champs",
+  "modeles": [
+   "haie_droite_a",
+   "haie_droite_b",
+   "haie_droite_32",
+   "haie_angle",
+   "haie_bout",
+   "haie_trouee",
+   "muret_droit_16",
+   "muret_droit_32",
+   "muret_angle",
+   "muret_bout",
+   "muret_echalier",
+   "cloture_bois_16",
+   "cloture_bois_32",
+   "cloture_bois_angle",
+   "cloture_portail",
+   "cloture_portail_porte",
+   "cloture_tressee"
+  ],
+  "apercus": [
+   "val_daube_champs_lot2.png",
+   "val_daube_champs_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "Modules de 16 et 32 studs qui se raccordent. Feuillage : atlas art/export/vegetation/rameaux.png, déjà à deux faces, vent à brancher"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Auberge, forge de Haldren, halle, clocher et cloches, avec portes séparées",
   "domaine": "val_daube_village",
   "modeles": [
@@ -24,28 +54,6 @@
   ],
   "date": "26/12",
   "note": "Remplace la version posée : pièces renommées, reprendre couleurs et matières du manifeste. Double face inutile. Battant posé au pivot, tourné de rot_z, ouvert de sens x angle_ouvert. Restent 0,5 % dans l'atelier et 0,4 % sur la cloche fêlée"
- },
- {
-  "statut": "PRÊT",
-  "lot": "Murets de pierre sèche et clôtures du Val d'Aube",
-  "domaine": "val_daube_champs",
-  "modeles": [
-   "muret_droit_32",
-   "muret_angle",
-   "muret_bout",
-   "muret_echalier",
-   "cloture_bois_16",
-   "cloture_bois_32",
-   "cloture_bois_angle",
-   "cloture_portail",
-   "cloture_portail_porte",
-   "cloture_tressee"
-  ],
-  "apercus": [
-   "val_daube_champs_lot1.png"
-  ],
-  "date": "26/12",
-  "note": "Modules de 16 et 32 studs qui se raccordent ; muret_droit_16 suit"
  },
  {
   "statut": "PRÊT",

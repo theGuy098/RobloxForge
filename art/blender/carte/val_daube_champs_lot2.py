@@ -3,7 +3,7 @@ from val_daube_champs_kit import *  # noqa: F401,F403
 
 # cases de rameaux.png (4 x 4) : noisetier, aubépine, aubépine en fleur, arbuste en masse
 NOISETIER, AUBEPINE, AUB_FLEUR, MASSE = 12, 13, 14, 15
-H_HAIE, DEMI = 7.0, 2.2
+H_HAIE, DEMI = 6.4, 2.2
 
 
 def profil(z):
@@ -49,7 +49,7 @@ def feuillage(M, rng, x0, x1, lod, p=(0, 0, 0), rz=0.0, haut=lambda x: H_HAIE, f
             for i in range(nx):
                 x = x0 + (x1 - x0) * (i + rng.uniform(0.15, 0.85)) / nx
                 z = 0.6 + (haut(x) - 1.6) * (j + rng.uniform(0.1, 0.9)) / nz
-                w = profil(z * H_HAIE / haut(x))
+                w = profil(z * H_HAIE / haut(x)) * (1 + 0.2 * math.sin(x * 1.7 + j * 1.9 + side))
                 dehors = side * w * rng.uniform(0.55, 1.0)
                 up = (rng.uniform(-0.6, 0.6), side * rng.uniform(0.1, 0.55), rng.uniform(0.6, 1.0))
                 clair = dehors * side > 1.25 and z > 2.2
@@ -74,6 +74,23 @@ def feuillage(M, rng, x0, x1, lod, p=(0, 0, 0), rz=0.0, haut=lambda x: H_HAIE, f
              (rng.uniform(-.35, .35), rng.uniform(-.35, .35), 1), rng.choice((NOISETIER, AUBEPINE)), t * rng.uniform(0.8, 1.1))
         if lod < 2:  # dessus couché : vu d'en haut ou de la pente
             pose("Foliage_B", (x, -t * 0.45, h - 1.45 + rng.uniform(-.3, .2)), (0, 0, 1), (rng.uniform(-.4, .4), 1, 0.12), MASSE, t)
+    x = x0 + rng.uniform(1.5, 3.5)
+    while x < x1 - 1.5:  # pousses folles : la silhouette n'est jamais une règle
+        for k in range(3 if lod == 0 else 1):
+            pose("Foliage_B" if k else "Foliage", (x + rng.uniform(-.6, .6), rng.uniform(-0.8, 0.8), haut(x) - 1.3 + 0.55 * k),
+                 (math.cos(k * 2.1), math.sin(k * 2.1), 0.3), (rng.uniform(-.55, .55), rng.uniform(-.4, .4), 1),
+                 rng.choice((NOISETIER, AUBEPINE)), t * (1.05 - 0.18 * k))
+        x += rng.uniform(3.5, 6.0)
+    x = x0 + rng.uniform(2.0, 4.0)
+    while lod == 0 and x < x1 - 2.0:  # houppes : des cépées dépassent en dômes, la haie se lit de loin comme une file d'arbustes
+        hx, r, y0_ = x, rng.uniform(1.3, 1.9), rng.uniform(-0.4, 0.4)
+        c = Vector((hx, y0_, haut(hx) - 0.9 + rng.uniform(0.0, 1.5)))
+        for i in range(18):
+            a, e = i * 2.4 + rng.uniform(-.3, .3), rng.uniform(-0.15, 1.35)
+            d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
+            pose("Foliage_B" if e > 0.5 else "Foliage", c + d * r * 0.55 - Vector((0, 0, 0.7)), (d.x, d.y, 0.3),
+                 (d.x * 0.7, d.y * 0.7, 0.75), rng.choice((NOISETIER, AUBEPINE, MASSE)), t * rng.uniform(0.85, 1.05))
+        x += rng.uniform(5.0, 8.0)
     for fin, xb, s in ((fin0, x0, -1), (fin1, x1, 1)):
         if not fin:
             continue
@@ -237,6 +254,8 @@ def vue(places, cam, cible, focale=40, joueurs=(), **k):
 ENS = [("haie_angle", -24, 0), ("haie_droite_a", -8, 0), ("haie_trouee", 8, 0), ("haie_droite_b", 24, 0), ("haie_bout", 36, 0),
        ("haie_droite_32", -24, 24, 90)]
 VUES = {
+    "haie_loin": vue(ENS, (60, -150, 45), (4, 8, 3), 45),
+    "haie_tres_pres": vue(ENS, (-9, -8.5, 4.6), (-7, 0, 3.6), 34),
     "haies_assemblees": vue(ENS, (24, -58, 26), (0, 6, 2), 34, [(8, -5)]),
     "haie_joueur": vue(ENS, (-1, -17, 6), (8, 0, 3), 30, [(9, -5)]),
     "haie_raccord": vue(ENS, (-8, -20, 9), (-15, 0, 3), 36, [(-12, -5)]),

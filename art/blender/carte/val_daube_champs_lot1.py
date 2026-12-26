@@ -4,12 +4,17 @@ from val_daube_champs_kit import *  # noqa: F401,F403
 H_MUR, EP = 3.5, 1.9
 
 
+def gigue(rng, m, jit):
+    """Déplace les huit coins d'un bloc ; les trois sommets d'un coin chanfreiné bougent ensemble (aucune face ne se retourne)."""
+    d = np.array([[rng.uniform(-jit, jit) for _ in range(3)] for _ in range(8)])
+    m.V += np.repeat(d, len(m.V) // 8, axis=0) if len(m.V) == 24 else d
+
+
 def pierre(rng, a, b, z0, z1, y0, y1, lod, jit=0.09):
     """Moellon entre x = a..b, sur l'épaisseur y0..y1 : coins chanfreinés au premier plan, simple bloc au loin."""
     g = 0.045
-    m = boite((b - a - 2 * g, y1 - y0, z1 - z0 - g), 0.2 if lod == 0 else 0.0)
-    d = np.array([[rng.uniform(-jit, jit) for _ in range(3)] for _ in m.V])
-    m.V += d
+    m = boite((b - a - 2 * g, y1 - y0, z1 - z0 - g), min(0.2, 0.28 * (b - a), 0.28 * (z1 - z0)) if lod == 0 else 0.0)
+    gigue(rng, m, min(jit, 0.13 * (b - a), 0.13 * (z1 - z0), 0.13 * (y1 - y0)))
     m.place(((a + b) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
     return m
 
@@ -52,7 +57,7 @@ def pan_de_mur(M, rng, x0, x1, haut, lod, rz=0.0, p=(0, 0, 0), couvert=True, mou
                 if x1 - b < 0.6:
                     b = x1
                 x += l if b < x1 else 99
-                if b - a < 0.3:
+                if b - a < 0.5:
                     continue
                 top = haut((a + b) / 2) - (0.45 if couvert else 0)
                 if z > top - 0.3:
@@ -124,7 +129,7 @@ def angle_m():
                 hh = rng.uniform(0.7, 0.9)
                 t = (2.5, 1.95) if i % 2 else (1.95, 2.5)
                 m = boite((t[0] * rng.uniform(0.9, 1.05), t[1] * rng.uniform(0.9, 1.05), min(hh, H_MUR - 0.45 - z) - 0.05), 0.14)
-                m.V += np.array([[rng.uniform(-0.09, 0.09) for _ in range(3)] for _ in m.V])
+                gigue(rng, m, 0.09)
                 M.met("Stone" if i % 3 else "StoneB", m.place(((t[0] - EP) / 2 - 0.06, (t[1] - EP) / 2 - 0.06, z + hh / 2)))
                 z += hh
                 i += 1
@@ -316,8 +321,7 @@ def portail():
         return M
 
     def faire():
-        exporter("cloture_portail_porte", vantail, 1, "Vantail du portail de clôture ; origine sur les gonds, au sol ; porte vers +X fermée.",
-                 lods=(0, 1, 2), sens="ouvre vers +Y")
+        exporter("cloture_portail_porte", vantail, 1, "Vantail du portail de clôture ; origine sur les gonds, au sol ; porte vers +X fermée.", sens="ouvre vers +Y")
         exporter("cloture_portail", construire, 1, "Module de 16 studs, ouverture de 8 ; le vantail est à part.",
                  porte=dict(nom="portail", position=[0, 0, 0], largeur=8.0, hauteur=4.0, vantail="cloture_portail_porte.glb",
                             pivot=[-3.95, 0, 0], sens="vers +Y (90 degrés)"))

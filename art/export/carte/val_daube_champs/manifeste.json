@@ -110,17 +110,6 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "Wood": 180,
-    "WoodB": 48,
-    "total": 228
-   },
-   "lod_fichier": "cloture_bois_16_LOD1.glb",
-   "triangles_lod2": {
-    "Wood": 228,
-    "total": 228
-   },
-   "lod2_fichier": "cloture_bois_16_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Clôture de bois à trois lisses, 16 studs ; bouts à mi-travée."
   },
@@ -224,17 +213,6 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "Wood": 348,
-    "WoodB": 72,
-    "total": 420
-   },
-   "lod_fichier": "cloture_bois_32_LOD1.glb",
-   "triangles_lod2": {
-    "Wood": 420,
-    "total": 420
-   },
-   "lod2_fichier": "cloture_bois_32_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Clôture de bois à trois lisses, 32 studs ; bouts à mi-travée."
   },
@@ -351,17 +329,6 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "Wood": 132,
-    "WoodB": 48,
-    "total": 180
-   },
-   "lod_fichier": "cloture_bois_angle_LOD1.glb",
-   "triangles_lod2": {
-    "Wood": 180,
-    "total": 180
-   },
-   "lod2_fichier": "cloture_bois_angle_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Angle droit : poteau de coin à l'origine, bras de 8 studs vers +X et +Y."
   },
@@ -488,17 +455,6 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "Wood": 144,
-    "WoodB": 48,
-    "total": 192
-   },
-   "lod_fichier": "cloture_portail_LOD1.glb",
-   "triangles_lod2": {
-    "Wood": 192,
-    "total": 192
-   },
-   "lod2_fichier": "cloture_portail_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "portes": [
     {
@@ -577,20 +533,6 @@
     }
    },
    "collisions": [],
-   "triangles_lod1": {
-    "Wood": 60,
-    "WoodB": 96,
-    "Trim": 124,
-    "total": 280
-   },
-   "lod_fichier": "cloture_portail_porte_LOD1.glb",
-   "triangles_lod2": {
-    "Wood": 60,
-    "WoodB": 12,
-    "Trim": 124,
-    "total": 196
-   },
-   "lod2_fichier": "cloture_portail_porte_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Vantail du portail de clôture ; origine sur les gonds, au sol ; porte vers +X fermée.",
    "sens": "ouvre vers +Y"
@@ -695,41 +637,914 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "Wood": 692,
-    "WoodB": 328,
-    "total": 1020
-   },
-   "lod_fichier": "cloture_tressee_LOD1.glb",
-   "triangles_lod2": {
-    "Wood": 12,
-    "total": 12
-   },
-   "lod2_fichier": "cloture_tressee_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Clôture de branches tressées (plessis), 16 studs."
+  },
+  {
+   "nom": "haie_angle",
+   "lot": 2,
+   "fichier": "haie_angle.glb",
+   "triangles": {
+    "Earth": 280,
+    "Wood": 784,
+    "Foliage": 700,
+    "Foliage_B": 640,
+    "Fleur": 40,
+    "Herbe": 148,
+    "total": 2592
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    12.3,
+    12.5,
+    12.3
+   ],
+   "emprise": {
+    "min": [
+     -3.88,
+     -4.05
+    ],
+    "max": [
+     8.4,
+     8.4
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      96,
+      82,
+      52
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Foliage": {
+     "couleur": [
+      106,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage_B": {
+     "couleur": [
+      158,
+      188,
+      76
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur": {
+     "couleur": [
+      238,
+      232,
+      214
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      3.2,
+      0.0,
+      4.4
+     ],
+     "taille": [
+      9.6,
+      3.2,
+      8.8
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      4.8,
+      4.4
+     ],
+     "taille": [
+      3.2,
+      6.4,
+      8.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      8,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      8,
+      3.0
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Angle droit de haie : coin à l'origine, bras de 8 studs vers +X et +Y."
+  },
+  {
+   "nom": "haie_bout",
+   "lot": 2,
+   "fichier": "haie_bout.glb",
+   "triangles": {
+    "Earth": 140,
+    "Wood": 504,
+    "Foliage": 364,
+    "Foliage_B": 316,
+    "Fleur": 24,
+    "Herbe": 72,
+    "total": 1420
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    8.4,
+    7.2,
+    12.0
+   ],
+   "emprise": {
+    "min": [
+     -4.4,
+     -3.72
+    ],
+    "max": [
+     4.0,
+     3.49
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      96,
+      82,
+      52
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Foliage": {
+     "couleur": [
+      106,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage_B": {
+     "couleur": [
+      158,
+      188,
+      76
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur": {
+     "couleur": [
+      238,
+      232,
+      214
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -0.4,
+      0.0,
+      3.9
+     ],
+     "taille": [
+      7.2,
+      3.2,
+      7.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -4,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Fin de haie de 8 studs ; raccord côté -X (tourner de 180° pour l'autre bout)."
+  },
+  {
+   "nom": "haie_droite_32",
+   "lot": 2,
+   "fichier": "haie_droite_32.glb",
+   "triangles": {
+    "Earth": 524,
+    "Wood": 1680,
+    "Foliage": 1460,
+    "Foliage_B": 1272,
+    "Fleur": 56,
+    "Herbe": 304,
+    "total": 5296
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    32.8,
+    8.8,
+    12.7
+   ],
+   "emprise": {
+    "min": [
+     -16.4,
+     -4.28
+    ],
+    "max": [
+     16.4,
+     4.48
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      96,
+      82,
+      52
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Foliage": {
+     "couleur": [
+      106,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage_B": {
+     "couleur": [
+      158,
+      188,
+      76
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur": {
+     "couleur": [
+      238,
+      232,
+      214
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.4
+     ],
+     "taille": [
+      32.0,
+      3.2,
+      8.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Haie bocagère droite, 32 studs, environ 7 de haut, sur talus."
+  },
+  {
+   "nom": "haie_droite_a",
+   "lot": 2,
+   "fichier": "haie_droite_a.glb",
+   "triangles": {
+    "Earth": 268,
+    "Wood": 728,
+    "Foliage": 720,
+    "Foliage_B": 648,
+    "Fleur": 24,
+    "Herbe": 148,
+    "total": 2536
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    16.8,
+    7.8,
+    12.5
+   ],
+   "emprise": {
+    "min": [
+     -8.4,
+     -4.11
+    ],
+    "max": [
+     8.4,
+     3.69
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      96,
+      82,
+      52
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Foliage": {
+     "couleur": [
+      106,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage_B": {
+     "couleur": [
+      158,
+      188,
+      76
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur": {
+     "couleur": [
+      238,
+      232,
+      214
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.4
+     ],
+     "taille": [
+      16.0,
+      3.2,
+      8.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Haie bocagère droite, 16 studs, environ 7 de haut, sur talus."
+  },
+  {
+   "nom": "haie_droite_b",
+   "lot": 2,
+   "fichier": "haie_droite_b.glb",
+   "triangles": {
+    "Earth": 268,
+    "Wood": 784,
+    "Foliage": 744,
+    "Foliage_B": 624,
+    "Fleur": 32,
+    "Herbe": 148,
+    "total": 2600
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    16.8,
+    7.5,
+    11.7
+   ],
+   "emprise": {
+    "min": [
+     -8.4,
+     -3.72
+    ],
+    "max": [
+     8.4,
+     3.8
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      96,
+      82,
+      52
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Foliage": {
+     "couleur": [
+      106,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage_B": {
+     "couleur": [
+      158,
+      188,
+      76
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur": {
+     "couleur": [
+      238,
+      232,
+      214
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.4
+     ],
+     "taille": [
+      16.0,
+      3.2,
+      8.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Haie bocagère droite, 16 studs, environ 7 de haut, sur talus."
+  },
+  {
+   "nom": "haie_trouee",
+   "lot": 2,
+   "fichier": "haie_trouee.glb",
+   "triangles": {
+    "Earth": 184,
+    "Wood": 636,
+    "Foliage": 436,
+    "Foliage_B": 372,
+    "Fleur": 32,
+    "Herbe": 88,
+    "total": 1748
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    16.8,
+    7.9,
+    10.8
+   ],
+   "emprise": {
+    "min": [
+     -8.4,
+     -4.1
+    ],
+    "max": [
+     8.4,
+     3.76
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      96,
+      82,
+      52
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Foliage": {
+     "couleur": [
+      106,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage_B": {
+     "couleur": [
+      158,
+      188,
+      76
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur": {
+     "couleur": [
+      238,
+      232,
+      214
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/vegetation/rameaux.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -5.5,
+      0.0,
+      4.4
+     ],
+     "taille": [
+      5.0,
+      3.2,
+      8.8
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      5.5,
+      0.0,
+      4.4
+     ],
+     "taille": [
+      5.0,
+      3.2,
+      8.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Haie avec une trouée de 6 studs au milieu (passage libre), module de 16."
   },
   {
    "nom": "muret_angle",
    "lot": 1,
    "fichier": "muret_angle.glb",
    "triangles": {
-    "StoneB": 1716,
-    "Stone": 3564,
-    "Moss": 120,
+    "StoneB": 2156,
+    "Stone": 3476,
+    "Moss": 100,
     "Herbe": 80,
-    "total": 5480
+    "total": 5812
    },
    "niveau_sol": 3.01,
    "taille": [
     9.8,
-    9.9,
+    9.7,
     7.0
    ],
    "emprise": {
     "min": [
-     -1.79,
-     -1.85
+     -1.8,
+     -1.66
     ],
     "max": [
      8.0,
@@ -832,17 +1647,6 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "StoneB": 288,
-    "Stone": 264,
-    "total": 552
-   },
-   "lod_fichier": "muret_angle_LOD1.glb",
-   "triangles_lod2": {
-    "Stone": 24,
-    "total": 24
-   },
-   "lod2_fichier": "muret_angle_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Angle droit de muret : coin à l'origine, bras de 8 studs vers +X et +Y."
   },
@@ -851,25 +1655,26 @@
    "lot": 1,
    "fichier": "muret_bout.glb",
    "triangles": {
-    "StoneB": 892,
-    "Stone": 1228,
+    "StoneB": 936,
+    "Stone": 1272,
+    "Moss": 40,
     "Herbe": 72,
-    "total": 2192
+    "total": 2320
    },
    "niveau_sol": 3.01,
    "taille": [
     9.3,
-    3.5,
+    3.4,
     6.8
    ],
    "emprise": {
     "min": [
      -4.0,
-     -1.75
+     -1.6
     ],
     "max": [
-     5.27,
-     1.74
+     5.31,
+     1.81
     ]
    },
    "pieces": {
@@ -890,6 +1695,15 @@
      ],
      "matiere": "Limestone",
      "variante": "RF_pierre_lisse"
+    },
+    "Moss": {
+     "couleur": [
+      100,
+      116,
+      60
+     ],
+     "matiere": "Grass",
+     "variante": null
     },
     "Herbe": {
      "couleur": [
@@ -947,46 +1761,147 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "StoneB": 220,
-    "Stone": 124,
-    "total": 344
-   },
-   "lod_fichier": "muret_bout_LOD1.glb",
-   "triangles_lod2": {
-    "Stone": 52,
-    "StoneB": 40,
-    "total": 92
-   },
-   "lod2_fichier": "muret_bout_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Fin de muret qui s'éboule, 8 studs ; raccord côté -X (tourner de 180° pour l'autre bout)."
+  },
+  {
+   "nom": "muret_droit_16",
+   "lot": 1,
+   "fichier": "muret_droit_16.glb",
+   "triangles": {
+    "StoneB": 1824,
+    "Stone": 3344,
+    "Moss": 100,
+    "Herbe": 96,
+    "total": 5364
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    16.0,
+    3.8,
+    7.0
+   ],
+   "emprise": {
+    "min": [
+     -8.0,
+     -1.95
+    ],
+    "max": [
+     8.0,
+     1.82
+    ]
+   },
+   "pieces": {
+    "StoneB": {
+     "couleur": [
+      140,
+      131,
+      114
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Moss": {
+     "couleur": [
+      100,
+      116,
+      60
+     ],
+     "matiere": "Grass",
+     "variante": null
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.26
+     ],
+     "taille": [
+      16.0,
+      1.9,
+      6.5
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Muret de pierre sèche droit, 16 studs, 3.5 de haut."
   },
   {
    "nom": "muret_droit_32",
    "lot": 1,
    "fichier": "muret_droit_32.glb",
    "triangles": {
-    "StoneB": 3572,
-    "Stone": 6336,
+    "StoneB": 3748,
+    "Stone": 6292,
     "Moss": 200,
     "Herbe": 200,
-    "total": 10308
+    "total": 10440
    },
    "niveau_sol": 3.01,
    "taille": [
     32.0,
-    3.7,
+    3.9,
     7.0
    ],
    "emprise": {
     "min": [
      -16.0,
-     -1.84
+     -1.88
     ],
     "max": [
      16.0,
-     1.81
+     2.02
     ]
    },
    "pieces": {
@@ -1072,17 +1987,6 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "StoneB": 576,
-    "Stone": 468,
-    "total": 1044
-   },
-   "lod_fichier": "muret_droit_32_LOD1.glb",
-   "triangles_lod2": {
-    "Stone": 12,
-    "total": 12
-   },
-   "lod2_fichier": "muret_droit_32_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Muret de pierre sèche droit, 32 studs, 3.5 de haut."
   },
@@ -1091,13 +1995,14 @@
    "lot": 1,
    "fichier": "muret_echalier.glb",
    "triangles": {
-    "StoneB": 2344,
-    "Stone": 2948,
+    "StoneB": 2136,
+    "Stone": 3388,
+    "Moss": 60,
     "Wood": 104,
     "Herbe": 80,
-    "total": 5476
+    "total": 5768
    },
-   "niveau_sol": 3.01,
+   "niveau_sol": 3.0,
    "taille": [
     16.0,
     4.7,
@@ -1132,6 +2037,15 @@
      "matiere": "Limestone",
      "variante": "RF_pierre_lisse"
     },
+    "Moss": {
+     "couleur": [
+      100,
+      116,
+      60
+     ],
+     "matiere": "Grass",
+     "variante": null
+    },
     "Wood": {
      "couleur": [
       136,
@@ -1160,7 +2074,7 @@
      "centre": [
       -5.1,
       0.0,
-      3.26
+      3.25
      ],
      "taille": [
       5.8,
@@ -1173,7 +2087,7 @@
      "centre": [
       5.1,
       0.0,
-      3.26
+      3.25
      ],
      "taille": [
       5.8,
@@ -1186,7 +2100,7 @@
      "centre": [
       0.0,
       0.0,
-      2.76
+      2.75
      ],
      "taille": [
       4.4,
@@ -1199,7 +2113,7 @@
      "centre": [
       0.0,
       0.0,
-      2.13
+      2.12
      ],
      "taille": [
       3.2,
@@ -1214,7 +2128,7 @@
      "position": [
       -8,
       0,
-      3.01
+      3.0
      ],
      "direction": [
       -1,
@@ -1226,7 +2140,7 @@
      "position": [
       8,
       0,
-      3.01
+      3.0
      ],
      "direction": [
       1,
@@ -1235,20 +2149,6 @@
      ]
     }
    ],
-   "triangles_lod1": {
-    "StoneB": 332,
-    "Stone": 364,
-    "Wood": 104,
-    "total": 800
-   },
-   "lod_fichier": "muret_echalier_LOD1.glb",
-   "triangles_lod2": {
-    "Stone": 124,
-    "StoneB": 44,
-    "Wood": 104,
-    "total": 272
-   },
-   "lod2_fichier": "muret_echalier_LOD2.glb",
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Passage à échalier : marche de 1,25, dalle à 2,5, ouverture de 4,4 studs."
   }

@@ -1,4 +1,4 @@
-"""Kit du domaine val_daube_champs : modèle avec cartes de feuillage, export en trois distances, manifeste, rendus.
+"""Kit du domaine val_daube_champs : modèle avec cartes de feuillage, export, manifeste, rendus.
 
 1 unité = 1 stud, Z haut, façade vers -Y. On modélise avec le sol à z = 0 et la partie enterrée en dessous (jusqu'à -3) ;
 à l'export tout remonte pour que la base soit à z = 0 et le manifeste note `niveau_sol`.
@@ -41,8 +41,8 @@ MATS = {
     "Water": ((86, 128, 140), "Glass", None),
     "Legume": ((150, 180, 122), "SmoothPlastic", None),
     "Grape": ((106, 62, 108), "SmoothPlastic", None),
-    "Foliage": ((86, 116, 52), "Grass", None),
-    "Foliage_B": ((128, 158, 66), "Grass", None),
+    "Foliage": ((106, 140, 62), "Grass", None),
+    "Foliage_B": ((158, 188, 76), "Grass", None),
     "Fleur": ((238, 232, 214), "Grass", None),
     "Herbe": ((226, 186, 92), "Grass", None),
     "Herbe_B": ((206, 160, 72), "Grass", None),
@@ -133,8 +133,8 @@ def ecrire(M, chemin):
     return tri, dz
 
 
-def exporter(nom, construire, lot, notes="", lods=(0, 1, 2), porte=None, **extra):
-    """construire(lod) -> Modele. Écrit <nom>.glb, _LOD1, _LOD2 et la fiche du manifeste."""
+def exporter(nom, construire, lot, notes="", lods=(0,), porte=None, **extra):
+    """construire(lod) -> Modele. Écrit <nom>.glb et la fiche du manifeste (pas de LOD : Studio utilise SLIM)."""
     os.makedirs(SORTIE, exist_ok=True)
     f = dict(nom=nom, lot=lot, fichier=f"{nom}.glb")
     for lod in lods:
@@ -171,8 +171,7 @@ def exporter(nom, construire, lot, notes="", lods=(0, 1, 2), porte=None, **extra
     f["notes"] = notes
     f.update(extra)
     ecrire_fiche(f)
-    print(f"EXPORT {nom:26s} {S.tri_txt(f['triangles'])} | LOD {f.get('triangles_lod1', {}).get('total', '-')}/"
-          f"{f.get('triangles_lod2', {}).get('total', '-')} | {f['taille']}", flush=True)
+    print(f"EXPORT {nom:26s} {S.tri_txt(f['triangles'])} | {f['taille']}", flush=True)
     return f
 
 
