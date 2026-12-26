@@ -1,6 +1,23 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Maisons du potier et du sabotier",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_potier",
+   "maison_potier_porte",
+   "maison_potier_interieur",
+   "maison_sabotier",
+   "maison_sabotier_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot3.png"
+  ],
+  "date": "26/12",
+  "note": "Moins de 20 000 triangles chacune. Le potier se visite, l'atelier du sabotier est ouvert mais sa porte est décorative"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Champ des Lueurs, huit modules",
   "domaine": "val_daube_nature",
   "modeles": [
