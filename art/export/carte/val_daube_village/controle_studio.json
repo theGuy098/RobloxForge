@@ -1,27 +1,33 @@
 {
  "auberge_lueur": {
   "pieces": 8,
-  "triangles": 31018,
-  "envers": 0.1995,
-  "erreurs": [
-   "envers visible 20.0% vers x=-3 y=1 z=14"
-  ]
+  "triangles": 32336,
+  "envers": 0.0013,
+  "erreurs": []
  },
  "auberge_lueur_etage": {
-  "pieces": 8,
-  "triangles": 9300,
-  "envers": 0.1844,
-  "erreurs": [
-   "envers visible 18.4% vers x=-2 y=-6 z=20"
-  ]
+  "pieces": 7,
+  "triangles": 8472,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "auberge_lueur_etage_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "auberge_lueur_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0,
+  "erreurs": []
  },
  "auberge_lueur_salle": {
-  "pieces": 8,
-  "triangles": 20002,
-  "envers": 0.2058,
-  "erreurs": [
-   "envers visible 20.6% vers x=-0 y=0 z=8"
-  ]
+  "pieces": 7,
+  "triangles": 20058,
+  "envers": 0.0013,
+  "erreurs": []
  },
  "banc_fete": {
   "pieces": 2,
@@ -33,19 +39,15 @@
  },
  "cloche_felee": {
   "pieces": 3,
-  "triangles": 4494,
-  "envers": 0.1599,
-  "erreurs": [
-   "envers visible 16.0% vers x=0 y=-0 z=0"
-  ]
+  "triangles": 4602,
+  "envers": 0.002,
+  "erreurs": []
  },
  "cloche_refondue": {
   "pieces": 3,
   "triangles": 4402,
-  "envers": 0.1542,
-  "erreurs": [
-   "envers visible 15.4% vers x=0 y=-0 z=0"
-  ]
+  "envers": 0.0018,
+  "erreurs": []
  },
  "estrade_musiciens": {
   "pieces": 11,
@@ -101,29 +103,34 @@
   ]
  },
  "forge_haldren": {
-  "pieces": 8,
-  "triangles": 18658,
-  "envers": 0.1561,
-  "erreurs": [
-   "envers visible 15.6% vers x=-2 y=-4 z=20"
-  ]
+  "pieces": 7,
+  "triangles": 19142,
+  "envers": 0.0007,
+  "erreurs": []
  },
  "forge_haldren_atelier": {
-  "pieces": 9,
-  "triangles": 19974,
-  "envers": 0.1642,
-  "erreurs": [
-   "9 pièces",
-   "envers visible 16.4% vers x=-1 y=5 z=9"
-  ]
+  "pieces": 8,
+  "triangles": 20454,
+  "envers": 0.0018,
+  "erreurs": []
  },
  "forge_haldren_chambre": {
   "pieces": 7,
-  "triangles": 6154,
-  "envers": 0.1536,
-  "erreurs": [
-   "envers visible 15.4% vers x=0 y=-1 z=20"
-  ]
+  "triangles": 6144,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "forge_haldren_chambre_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "forge_haldren_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0,
+  "erreurs": []
  },
  "four_a_pain": {
   "pieces": 13,
@@ -135,65 +142,59 @@
   ]
  },
  "guirlande_24": {
-  "pieces": 6,
-  "triangles": 5420,
-  "envers": 0.2863,
+  "pieces": 3,
+  "triangles": 5860,
+  "envers": 0.0232,
   "erreurs": [
-   "envers visible 28.6% vers x=-1 y=0 z=-2"
+   "envers visible 2.3% vers x=-2 y=-0 z=-3"
   ]
  },
  "guirlande_40": {
-  "pieces": 6,
-  "triangles": 4508,
-  "envers": 0.2889,
+  "pieces": 3,
+  "triangles": 4948,
+  "envers": 0.0232,
   "erreurs": [
-   "envers visible 28.9% vers x=-3 y=0 z=-3"
+   "envers visible 2.3% vers x=-3 y=-0 z=-5"
   ]
  },
  "halle_marche": {
-  "pieces": 8,
-  "triangles": 16548,
-  "envers": 0.223,
-  "erreurs": [
-   "envers visible 22.3% vers x=0 y=-1 z=12"
-  ]
+  "pieces": 7,
+  "triangles": 16264,
+  "envers": 0.0001,
+  "erreurs": []
  },
  "lanterne_portee_allumee": {
-  "pieces": 6,
-  "triangles": 1264,
-  "envers": 0.1584,
+  "pieces": 4,
+  "triangles": 1344,
+  "envers": 0.0546,
   "erreurs": [
-   "envers visible 15.8% vers x=-0 y=-0 z=0"
+   "envers visible 5.5% vers x=0 y=0 z=1"
   ]
  },
  "lanterne_portee_eteinte": {
-  "pieces": 6,
-  "triangles": 1228,
-  "envers": 0.0283,
-  "erreurs": [
-   "envers visible 2.8% vers x=-0 y=-1 z=-0"
-  ]
+  "pieces": 4,
+  "triangles": 1308,
+  "envers": 0.0003,
+  "erreurs": []
  },
  "lanterne_posee_allumee": {
-  "pieces": 7,
-  "triangles": 1624,
-  "envers": 0.4828,
+  "pieces": 5,
+  "triangles": 1704,
+  "envers": 0.023,
   "erreurs": [
-   "envers visible 48.3% vers x=-0 y=0 z=1"
+   "envers visible 2.3% vers x=0 y=0 z=3"
   ]
  },
  "lanterne_posee_eteinte": {
-  "pieces": 7,
-  "triangles": 1588,
-  "envers": 0.235,
-  "erreurs": [
-   "envers visible 23.5% vers x=-0 y=0 z=1"
-  ]
+  "pieces": 5,
+  "triangles": 1668,
+  "envers": 0.0004,
+  "erreurs": []
  },
  "maison_colombage": {
   "pieces": 6,
-  "triangles": 14140,
-  "envers": 0.0009,
+  "triangles": 14340,
+  "envers": 0.0005,
   "erreurs": []
  },
  "maison_colombage_LOD1": {
@@ -204,112 +205,180 @@
  },
  "maison_colombage_LOD2": {
   "pieces": 6,
-  "triangles": 704,
+  "triangles": 716,
   "envers": 0.0,
   "erreurs": []
  },
  "maison_colombage_interieur": {
-  "pieces": 6,
+  "pieces": 7,
   "triangles": 11696,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_colombage_porte": {
+  "pieces": 2,
+  "triangles": 428,
   "envers": 0.0,
   "erreurs": []
  },
  "maison_equerre": {
   "pieces": 6,
-  "triangles": 16564,
-  "envers": 0.0064,
-  "erreurs": [
-   "envers visible 0.6% vers x=8 y=18 z=3"
-  ]
+  "triangles": 16830,
+  "envers": 0.0002,
+  "erreurs": []
  },
  "maison_equerre_LOD1": {
   "pieces": 6,
-  "triangles": 3698,
-  "envers": 0.0013,
+  "triangles": 3746,
+  "envers": 0.0015,
   "erreurs": []
  },
  "maison_equerre_LOD2": {
   "pieces": 6,
-  "triangles": 828,
-  "envers": 0.0003,
+  "triangles": 840,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_equerre_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0,
   "erreurs": []
  },
  "maison_grande_ferme": {
   "pieces": 6,
-  "triangles": 19295,
-  "envers": 0.0069,
+  "triangles": 18912,
+  "envers": 0.0071,
   "erreurs": [
    "envers visible 0.7% vers x=13 y=2 z=20"
   ]
  },
  "maison_grande_ferme_LOD1": {
   "pieces": 6,
-  "triangles": 4876,
-  "envers": 0.0064,
+  "triangles": 4900,
+  "envers": 0.0057,
   "erreurs": []
  },
  "maison_grande_ferme_LOD2": {
   "pieces": 5,
-  "triangles": 964,
-  "envers": 0.0189,
+  "triangles": 944,
+  "envers": 0.0187,
   "erreurs": [
    "envers visible 1.9% vers x=-36 y=1 z=27"
   ]
  },
+ "maison_grande_ferme_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_grande_ferme_porte_2": {
+  "pieces": 1,
+  "triangles": 120,
+  "envers": 0.0024,
+  "erreurs": []
+ },
+ "maison_grande_ferme_porte_3": {
+  "pieces": 1,
+  "triangles": 120,
+  "envers": 0.0022,
+  "erreurs": []
+ },
  "maison_longere": {
   "pieces": 6,
-  "triangles": 16476,
-  "envers": 0.0037,
+  "triangles": 17184,
+  "envers": 0.0022,
   "erreurs": []
  },
  "maison_longere_LOD1": {
   "pieces": 6,
-  "triangles": 3689,
-  "envers": 0.0024,
+  "triangles": 3713,
+  "envers": 0.0027,
   "erreurs": []
  },
  "maison_longere_LOD2": {
   "pieces": 3,
-  "triangles": 822,
-  "envers": 0.0107,
+  "triangles": 858,
+  "envers": 0.0047,
   "erreurs": []
  },
  "maison_longere_interieur": {
-  "pieces": 6,
-  "triangles": 8814,
+  "pieces": 7,
+  "triangles": 8906,
   "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_longere_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_longere_porte_2": {
+  "pieces": 2,
+  "triangles": 96,
+  "envers": 0.0003,
   "erreurs": []
  },
  "maison_perron": {
   "pieces": 6,
-  "triangles": 11302,
-  "envers": 0.0027,
+  "triangles": 10358,
+  "envers": 0.0025,
   "erreurs": []
  },
  "maison_perron_LOD1": {
   "pieces": 6,
-  "triangles": 3300,
+  "triangles": 3096,
   "envers": 0.0024,
   "erreurs": []
  },
  "maison_perron_LOD2": {
-  "pieces": 3,
-  "triangles": 564,
-  "envers": 0.0012,
+  "pieces": 2,
+  "triangles": 516,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "maison_perron_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_perron_porte_2": {
+  "pieces": 2,
+  "triangles": 768,
+  "envers": 0.0001,
   "erreurs": []
  },
  "maison_pigeonnier": {
   "pieces": 6,
-  "triangles": 18988,
-  "envers": 0.0016,
-  "erreurs": [
-   "Roof : 10098 triangles"
-  ]
+  "triangles": 19366,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_pigeonnier_LOD1": {
+  "pieces": 6,
+  "triangles": 4016,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "maison_pigeonnier_LOD2": {
+  "pieces": 5,
+  "triangles": 962,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_pigeonnier_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0,
+  "erreurs": []
  },
  "maison_ronde": {
   "pieces": 6,
-  "triangles": 9902,
-  "envers": 0.0018,
+  "triangles": 9722,
+  "envers": 0.0009,
   "erreurs": []
  },
  "maison_ronde_LOD1": {
@@ -320,52 +389,66 @@
  },
  "maison_ronde_LOD2": {
   "pieces": 5,
-  "triangles": 494,
+  "triangles": 486,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_ronde_porte": {
+  "pieces": 2,
+  "triangles": 428,
   "envers": 0.0001,
   "erreurs": []
  },
  "maison_tisserands": {
   "pieces": 6,
-  "triangles": 14900,
+  "triangles": 14280,
   "envers": 0.0003,
   "erreurs": []
  },
  "maison_tisserands_LOD1": {
   "pieces": 6,
-  "triangles": 4424,
+  "triangles": 4280,
   "envers": 0.0002,
   "erreurs": []
  },
  "maison_tisserands_LOD2": {
   "pieces": 5,
-  "triangles": 744,
+  "triangles": 708,
   "envers": 0.0,
   "erreurs": []
  },
+ "maison_tisserands_porte": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_tisserands_porte_2": {
+  "pieces": 2,
+  "triangles": 428,
+  "envers": 0.0001,
+  "erreurs": []
+ },
  "mat_lanternes": {
-  "pieces": 12,
-  "triangles": 22118,
-  "envers": 0.2639,
+  "pieces": 6,
+  "triangles": 23576,
+  "envers": 0.009,
   "erreurs": [
-   "12 pièces",
-   "envers visible 26.4% vers x=0 y=-0 z=27"
+   "Cloth : 12924 triangles",
+   "envers visible 0.9% vers x=1 y=-0 z=24"
   ]
  },
  "moulin_brechemoulin": {
-  "pieces": 8,
+  "pieces": 6,
   "triangles": 10620,
-  "envers": 0.1495,
-  "erreurs": [
-   "envers visible 14.9% vers x=1 y=2 z=21"
-  ]
+  "envers": 0.0005,
+  "erreurs": []
  },
  "moulin_brechemoulin_ailes": {
   "pieces": 5,
-  "triangles": 1712,
-  "envers": 0.7143,
-  "erreurs": [
-   "envers visible 71.4% vers x=2 y=-0 z=0"
-  ]
+  "triangles": 1920,
+  "envers": 0.0,
+  "erreurs": []
  },
  "puits_village": {
   "pieces": 12,
@@ -386,11 +469,9 @@
   ]
  },
  "tour_cloche": {
-  "pieces": 8,
-  "triangles": 7557,
-  "envers": 0.1785,
-  "erreurs": [
-   "envers visible 17.9% vers x=0 y=0 z=30"
-  ]
+  "pieces": 6,
+  "triangles": 7602,
+  "envers": 0.0013,
+  "erreurs": []
  }
 }

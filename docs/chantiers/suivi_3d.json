@@ -1,6 +1,32 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Auberge, forge de Haldren, halle, clocher et cloches, avec portes séparées",
+  "domaine": "val_daube_village",
+  "modeles": [
+   "auberge_lueur",
+   "auberge_lueur_salle",
+   "auberge_lueur_etage",
+   "auberge_lueur_porte",
+   "auberge_lueur_etage_porte",
+   "forge_haldren",
+   "forge_haldren_atelier",
+   "forge_haldren_chambre",
+   "forge_haldren_porte",
+   "forge_haldren_chambre_porte",
+   "halle_marche",
+   "tour_cloche",
+   "cloche_felee",
+   "cloche_refondue"
+  ],
+  "apercus": [
+   "val_daube_village_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "Remplace la version posée : pièces renommées, reprendre couleurs et matières du manifeste. Double face inutile. Battant posé au pivot, tourné de rot_z, ouvert de sens x angle_ouvert. Restent 0,5 % dans l'atelier et 0,4 % sur la cloche fêlée"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Murets de pierre sèche et clôtures du Val d'Aube",
   "domaine": "val_daube_champs",
   "modeles": [
@@ -45,25 +71,16 @@
   "lot": "Village du Val d'Aube",
   "domaine": "val_daube_village",
   "modeles": [
-   "auberge_lueur",
-   "auberge_lueur_etage",
-   "auberge_lueur_salle",
    "banc_fete",
-   "cloche_felee",
-   "cloche_refondue",
    "estrade_musiciens",
    "etal_fruits_village",
    "etal_jouets",
    "etal_lanternes",
    "etal_renverse",
    "etal_soupe",
-   "forge_haldren",
-   "forge_haldren_atelier",
-   "forge_haldren_chambre",
    "four_a_pain",
    "guirlande_24",
    "guirlande_40",
-   "halle_marche",
    "lanterne_portee_allumee",
    "lanterne_portee_eteinte",
    "lanterne_posee_allumee",
@@ -75,8 +92,7 @@
    "moulin_brechemoulin",
    "moulin_brechemoulin_ailes",
    "puits_village",
-   "table_fete",
-   "tour_cloche"
+   "table_fete"
   ],
   "apercus": [
    "val_daube_village_planche.png"
