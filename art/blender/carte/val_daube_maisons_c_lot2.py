@@ -1,6 +1,5 @@
 """Lot 2 : le charron (grange à toit brisé, roue au fronton, charrette à trois roues), l'herboriste (flèche tordue de bardeaux, serre,
 jardin de simples), la jumelle (deux familles, deux pignons, une seule cheminée)."""
-from val_daube_maisons_c_lot1 import tapis
 from val_daube_maisons_c_socle import TAU, TUILE, Matrix, Vector, cote, lerp, math, modele, plis
 
 # ================================================================================================= 4. le charron
@@ -161,58 +160,6 @@ def _pan(u, v, s, yb, yh, i):
     k = .22
     a, b, t = (PROFIL[0], PROFIL[1], v / k) if v < k else (PROFIL[1], PROFIL[2], (v - k) / (1 - k))
     return (-s * lerp(a[0], b[0], t), y, lerp(a[1], b[1], t))
-
-
-@modele("maison_charron_interieur", "Atelier du charron : établi, roue au chevalet, tour à grand volant, mur d'outils, forge ; mezzanine avec lit et table. À charger de près.",
-        dict(Accent=(72, 104, 96), AccentB=(190, 120, 66), WoodB=(168, 128, 84)), "charron", True, 2)
-def charron_int(m):
-    _charron_def(m)
-    x0, x1, y0, y1, H = -9.9, 9.9, -6.9, 9.9, 14.6
-    m.bx("Sol", x0, y0, .5, x1 - x0, y1 - y0, .1)
-    m.plafond(x0, x1, 1.6, y1, H, 3.6, trou=(-9.8, -6.2, 1.6, 7.4))
-    m.poutre("Wood", (x0, 1.5, H - .75), (x1, 1.5, H - .75), .9, 1.3, g=.03), m.boite(x0, x1, 1, 2, H - 1.4, H), m.col_rampe((-6.42, -5.8, 4.6), (-6.42, 7.4, H + 4), .4, 2.6)
-    m.escalier((-8, -5.8, .6), (-8, 7.4, H), 3.4, rampe=(1,))
-    m.garde_corps((-6.1, 1.6), (9.8, 1.6), 3.4, H, croix=True), m.garde_corps((-6.1, 1.6), (-6.1, 7.4), 3.4, H)
-    with m.a(0, 0, .6):
-        with m.a(8.2, -2.2, 0, -90):                                             # établi contre le mur est
-            m.bc("WoodB", 0, 0, 3.2, 7.4, 2.4, .5, g=.03), m.boite(-3.7, 3.7, -1.2, 1.2, 0, 3.45)
-            for x in (-3, 3):
-                for y in (-.8, .8):
-                    m.poutre("Wood", (x, y, 0), (x, y, 3), .6, g=.03)
-            m.bc("WoodB", 0, 0, 1, 6.4, 1.8, .2), m.bc("Wood", -2.6, -1.4, 2.8, 1.4, .4, 1.5), m.cyl("Trim", (-2.6, -2.3, 2.7), (-2.6, -1.4, 2.7), .13, n=6), m.poutre("WoodB", (-3.1, -2.2, 2.7), (-2.1, -2.2, 2.7), .12)
-            m.poutre("WoodB", (-.6, -.3, 3.55), (1.4, .1, 3.6), .3), m.poutre("WoodB", (.2, .5, 3.55), (2.6, .3, 3.6), .3), m.bc("Wood", 2.4, -.5, 3.7, 1.2, .5, .5, 20), m.cruche(-1.6, .4, 3.45, .6)
-        with m.a(9.8, -2.2, 0, -90):                                             # mur d'outils
-            m.bc("WoodB", 0, -.12, 7.6, 7.6, .2, 3.6)
-            for i in range(9):
-                x, k = -3.3 + i * .82, i % 4
-                m.poutre("Wood", (x, -.35, 6.4), (x + .05, -.35, 8.4), .13)
-                if k == 0:
-                    m.bc("Trim", x, -.35, 8.5, .8, .22, .35)
-                elif k == 1:
-                    m.bc("Etain", x, -.35, 6.3, .5, .08, .9)
-                elif k == 2:
-                    m.hexa("Etain", [(x - .5, -.42, 5.9), (x + .1, -.42, 6.2), (x + .1, -.3, 6.2), (x - .5, -.3, 5.9)], [(x - .5, -.42, 6.9), (x + .1, -.42, 6.7), (x + .1, -.3, 6.7), (x - .5, -.3, 6.9)])
-                else:
-                    m.anneau("Trim", (x, -.35, 6.1), .35, .06, 8, 4, "Y")
-        with m.a(-1, -1.6, 0, 20):                                               # roue au chevalet
-            for s in (-1, 1):
-                m.poutre("Wood", (-1.6, s * 1.1, 0), (0, s * .75, 3.9), .4), m.poutre("Wood", (1.6, s * 1.1, 0), (0, s * .75, 3.9), .4), m.poutre("Wood", (-1.2, s, .9), (1.2, s, .9), .3)
-            m.roue((0, 0, 4.0), 2.5, "Y", 12, .42, False, n=24), m.poutre("Trim", (0, -1.2, 4), (0, 1.2, 4), .2), m.boite(-2.4, 2.4, -1.1, 1.1, 0, 6.3)
-        with m.a(4.6, 6.6, 0, 0):                                                # tour à grand volant
-            m.roue((-2.6, 0, 3.4), 3.0, "X", 6, .45, n=24), m.poutre("Wood", (-3.4, 0, 0), (-3.4, 0, 3.6), .5), m.poutre("Wood", (-1.8, 0, 0), (-1.8, 0, 3.6), .5), m.poutre("Trim", (-3.6, 0, 3.4), (-1.4, 0, 3.4), .2)
-            m.bc("WoodB", 1.6, 0, 2.9, 5, 1.1, .4), m.poutre("Wood", (-.4, 0, 0), (-.4, 0, 4), .6), m.poutre("Wood", (3.6, 0, 0), (3.6, 0, 4), .6)
-            m.tour("WoodB", [(.3, 0), (.5, .4), (.4, 1), (.75, 1.6), (.75, 2.1), (.35, 2.6), (.3, 3.4)], 10, m=Matrix.Translation((-.1, 0, 3.6)) @ Matrix.Rotation(math.pi / 2, 4, "Y")), m.boite(-3.7, 4, -.6, .6, 0, 4), m.boite(-3, -2.2, -2.8, 2.8, .4, 6.4)
-        for i in range(12):                                                      # rais en faisceau
-            m.poutre("WoodB", (-3.4 + (i % 4) * .3, 8.6 + (i // 4) * .28, 0), (-3.2 + (i % 4) * .24, 9.2 + (i // 4) * .2, 4.6 + m.u(-.2, .2)), .2)
-        m.boite(-3.6, -2.2, 8.4, 9.9, 0, 4.4), m.sac(-1.2, 8.8, 0, .9), m.tonneau(8.8, 8.8), m.tabouret(3.6, -1.4)
-        for i in range(24):                                                      # copeaux
-            m.bc("Pain", m.u(-3, 8), m.u(-5, 5), .06, .5, .16, .08, m.u(0, 180))
-    m.lampe(2.4, -1.8, 21, 1.3, 6.8, 30, 1.9), m.lampe(4, 5.6, 13.2, 1, 1.2), m.lampe(1, 6, 28.6, 1.1, 5.4, 28, 1.6)
-    m.poutre("Wood", (x0, -1.8, 21), (x1, -1.8, 21), .8, 1.0, g=.03), m.boite(x0, x1, -2.2, -1.4, 20.5, 21.5)
-    with m.a(0, 0, H):                                                           # mezzanine
-        m.lit(7, 6, 0, 0), m.coffre(3.2, 8.8, 0), m.table(-1.4, 6, 4.6, 2.4), m.chaise(-1.4, 4.1, 180), m.tabouret(1.6, 6), m.bougie(-2.4, 6, 3.2), m.miche(-.8, 6.2, 3.2, .5), m.cruche(.2, 5.6, 3.2, .7)
-        m.armoire(-4.4, 8.9, 0, 0, 3.6, 6), tapis(m, 3.2, 5, 4, 3.4)
-    m.point("charron_etabli", 5.4, -2.2, .6), m.point("charron_roue", -1.8, -4.6, .6), m.point("mezzanine", 2, 3.4, H), m.point("lit", 4, 6, H)
 
 
 # ================================================================================================= 5. l'herboriste

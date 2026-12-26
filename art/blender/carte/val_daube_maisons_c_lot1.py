@@ -3,12 +3,6 @@ le berger (longue bergerie basse sous un toit de lauzes, borie et parc de pierre
 from val_daube_maisons_c_socle import CHAUME, LAUZE, TAU, TUILE, Matrix, Vector, cote, lerp, math, modele, plis
 
 
-def tapis(m, x, y, a, b, cle="AccentB", bord="Cloth", rz=0):
-    with m.a(x, y, .03, rz):
-        m.bc(bord, 0, 0, .03, a, b, .06)
-        m.bc(cle, 0, 0, .06, a - .7, b - .7, .07)
-
-
 # ================================================================================================= 1. le boulanger
 BX0, BX1, BY0, BY1 = -11, 6, -10, 9
 B_PORTE, B_BAIE = (2, 7, .5, 9.2), (9, 15.4, 4, 9.2)
@@ -206,69 +200,6 @@ def O_sac(m):
     j = [m.u(.92, 1.08) for _ in range(9)]
     m.tour("Cloth", [(.5, -1.9), (.85, -1.6), (.95, -.8), (.75, 0), (.35, .4), (.5, .7)], 9, module=lambda a, t, h: j[int(a / TAU * 9 + .5) % 9])
     m.anneau("Paille", (0, 0, .42), .38, .07, 8, 4)
-
-
-@modele("maison_boulanger_interieur", "Fournil et boutique : gueule du four, pétrin, râteliers à pains, comptoir ; à l'étage, la chambre sous les épis. À charger de près.",
-        dict(AccentB=(196, 84, 58), Accent=(150, 70, 44)), "boulanger", True, 1)
-def boulanger_int(m):
-    _boulanger_def(m)
-    tr = (-8.8, 4.6, 4.2, 7.8)
-    m.bx("Sol", -9.8, -8.8, .5, 14.6, 16.6, .1)
-    m.plafond(-9.8, 4.8, -8.8, 7.8, 13.6, 3.6, trou=tr)
-    m.bx("Sol", -10.1, -10.2, 13.25, 15.2, 1.4, .35), m.boite(-10.1, 5.1, -10.2, -8.8, 12.6, 13.6)
-    m.escalier((4.3, 6, .6), (-8.6, 6, 13.6), 3.4, rampe=(1,))
-    m.garde_corps((-8.8, 4.1), (4.6, 4.1), 3.4, 13.6)
-    # comptoir et râteliers
-    with m.a(0, 0, .6):
-        with m.a(1.6, -4.6, 0):
-            m.bc("WoodB", 0, 0, 3.4, 6.2, 1.9, .3, g=.02), m.bc("Wood", 0, .2, 1.7, 5.8, 1.3, 3.2)
-            for i in range(4):
-                m.biseau("WoodB", (-2.1 + i * 1.4, -.52, 1.7), (1.15, .16, 2.4), .06)
-            m.boite(-3.1, 3.1, -.95, .95, 0, 3.5)
-            for i in range(4):
-                m.miche(-2.4 + i * 1.15, .1, 3.55, .5)
-            m.bol(2.3, 0, 3.55, .5, "Etain")
-        with m.a(-9.8, 0, 0, 90):                                                # râtelier contre le mur ouest
-            for z in (2.4, 4.4, 6.4, 8.2):
-                m.bc("WoodB", 0, -.8, z, 7.6, 1.5, .18, g=.015)
-                for i in range(6):
-                    if z < 8 or i % 2:
-                        m.miche(-3.1 + i * 1.22, -.8, z + .1, m.u(.46, .56))
-            for x in (-3.8, 0, 3.8):
-                m.poutre("Wood", (x, -.2, 0), (x, -.2, 9), .3), m.poutre("Wood", (x, -1.45, 0), (x, -1.45, 9), .3)
-            m.boite(-4, 4, -1.6, 0, 0, 9)
-        with m.a(-3.6, .6, 0, 90):                                               # pétrin de bois
-            m.hexa("WoodB", [(-2.3, -.7, 1.5), (2.3, -.7, 1.5), (2.3, .7, 1.5), (-2.3, .7, 1.5)], [(-2.7, -1.2, 3), (2.7, -1.2, 3), (2.7, 1.2, 3), (-2.7, 1.2, 3)])
-            m.hexa("Cloth", [(-2.4, -.95, 2.8), (2.4, -.95, 2.8), (2.4, .95, 2.8), (-2.4, .95, 2.8)], [(-1.7, -.6, 3.45), (1.8, -.5, 3.5), (1.6, .6, 3.4), (-1.9, .5, 3.5)])
-            for s in (-1, 1):
-                m.poutre("Wood", (s * 1.9, -1, 0), (s * 1.9, .9, 2.2), .3), m.poutre("Wood", (s * 1.9, 1, 0), (s * 1.9, -.9, 2.2), .3)
-            m.boite(-2.7, 2.7, -1.2, 1.2, 0, 3.2)
-        m.sac(3.8, -7.8, 0, 1.0), m.sac(2.1, -7.9, 0, .9)
-        # fournil
-        with m.a(11, .35, -.1, 180):                                             # gueule du four (vers +Y)
-            m.bx("Stone", -3.3, -.9, 0, 6.6, 1.6, 2.9), m.boite(-3.3, 3.3, -.9, .7, 0, 8.4)
-            m.bx("Stone", -3.3, -.5, 2.9, 2, 1.2, 3), m.bx("Stone", 1.3, -.5, 2.9, 2, 1.2, 3), m.bx("Stone", -3.3, -.5, 5.6, 6.6, 1.2, 2.8)
-            m.bc("StoneB", 0, -.9, 3.0, 4.2, 1.5, .3)
-            m.voute("StoneB", (0, 0, 3.6), 1.3, 1.5, 7, .85, -.85, -.3)
-            m.bx("Charbon", -1.35, .25, 3, 2.7, .3, 2.7)
-            m.feu(0, -.02, 3.15, .55)
-        for k, (x, c) in enumerate(((7.4, "WoodB"), (7.9, "Wood"))):             # pelles à pain
-            m.poutre(c, (x, 1.4 + k * .4, 0), (x - .3, .9 + k * .3, 8.6), .14)
-            m.bc(c, x - .31, .9 + k * .3, 8.4, 1.1, .12, 1.7)
-        m.buches(11.4, 4.6, 2.6, 3.6, 1.9, 0)
-        m.caisse(8.4, 5.8, 0, (2.2, 1.8, 1.7), 8, "Pain")
-        m.tonneau(7.5, 3.4, 0, .85, 2.3)
-        tapis(m, -4.8, -6, 4, 2.4)
-    m.lampe(-4.6, -4.4, 12.6), m.lampe(2, -1, 12.6), m.lampe(10.8, 3.6, 13, 1, 3), m.lampe(-2.5, -3, 33, 1.2, 9, 30, 1.8)
-    m.pendus(-4, -2, 12.4, 6, "oignons")
-    m.pendus(2, 1.4, 12.4, 4, "herbes")
-    # la chambre
-    with m.a(0, 0, 13.6):
-        m.lit(-7.4, -4.6, 0, 180), m.coffre(-7.4, 1.2, 0)
-        m.armoire(3.2, -2, 0, -90, 4.2, 6.6)
-        m.table(-1.6, -8.6, 4.4, 2), m.tabouret(-1.6, -6.7), m.bougie(-2.8, -8.7, 3.2), m.bol(-.6, -8.6, 3.2)
-        tapis(m, -2.6, -2.6, 5, 4)
-    m.point("boulanger_comptoir", 1.6, -2.4, .6), m.point("boulanger_four", 11, 3.4, .6), m.point("etage", -2, 0, 13.6), m.point("lit", -4.4, -4.6, 13.6)
 
 
 # ================================================================================================= 2. la lavandière

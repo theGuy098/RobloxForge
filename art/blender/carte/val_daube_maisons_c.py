@@ -23,6 +23,7 @@ O = S.O
 for n_ in (1, 2, 3):
     if os.path.exists(os.path.join(O.ICI, f"val_daube_maisons_c_lot{n_}.py")):
         importlib.import_module(f"val_daube_maisons_c_lot{n_}")
+import val_daube_maisons_c_interieurs  # noqa: E402,F401  (s'ajoute aux MODELES)
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
 
@@ -58,6 +59,8 @@ def produire(r):
         e["porte"], e["portes"] = m.portes[0]["position"], m.portes
     e["collisions"] = [dict(centre=arr(c), taille=arr(s), rot_z=round(math.degrees(rz), 2), pente=round(math.degrees(p), 2)) for c, s, rz, p in m.collisions]
     e["points"], e["lumieres"] = m.points, m.lumieres
+    if getattr(m, "a_poser", None):
+        e["a_poser"] = m.a_poser                                                 # éléments que Studio pose lui-même
     print(f"MODELE {nom:30s} {tot:6d} tri {len(tri)}p {os.path.getsize(os.path.join(O.SORTIE, nom + '.glb')) // 1024} Ko {arr(mn, 1)} {arr(mx, 1)} "
           f"{time.time() - t:.0f} s {tri} col={len(m.collisions)} ouverts={m.ouverts} {'ALERTE ' + str(alerte) if alerte else ''}", flush=True)
     r_ = [e]

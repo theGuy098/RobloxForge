@@ -279,6 +279,7 @@ class Maison(O.Modele):
             with self.a(x, y, 0, self.u(0, 60)):
                 e = self.u(.8, 1.2)
                 self.tour("StoneB", [(r * .9, -1.6), (r, 0), (r * .95, .17), (r * .84, .22)], 7, module=lambda a, t, z: 1 + .13 * math.sin(a * 2 + r * 7) * e)
+                self.col((0, 0, -.65), (r * 1.6, r * 1.6, 1.7))
 
     def muret(self, pts, h=2.6, ep=1.3, cle="Stone", chape=True):
         """Mur de pierres sèches le long d'une ligne brisée, avec sa collision."""

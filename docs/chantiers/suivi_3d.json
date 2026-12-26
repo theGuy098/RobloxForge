@@ -1,6 +1,39 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Charron, herboriste, maison jumelle, grande chaumière, boulangerie meublée",
+  "domaine": "val_daube_maisons_c",
+  "modeles": [
+   "maison_boulanger",
+   "maison_boulanger_porte",
+   "maison_boulanger_interieur",
+   "maison_lavandiere",
+   "maison_lavandiere_porte",
+   "maison_berger",
+   "maison_berger_porte",
+   "maison_charron",
+   "maison_charron_porte_g",
+   "maison_charron_porte_d",
+   "maison_charron_interieur",
+   "maison_herboriste",
+   "maison_herboriste_porte",
+   "maison_jumelle",
+   "maison_jumelle_porte_gauche",
+   "maison_jumelle_porte_droite",
+   "maison_chaume_haute",
+   "maison_chaume_haute_porte",
+   "maison_chaume_haute_porte_etage"
+  ],
+  "apercus": [
+   "val_daube_maisons_c_lot1.png",
+   "val_daube_maisons_c_lot2.png",
+   "val_daube_maisons_c_interieurs.png"
+  ],
+  "date": "26/12",
+  "note": "Boulanger et charron se visitent : intérieurs prêts, la porte du boulanger peut s'ouvrir. Lot 1 réexporté, à reprendre. Placer le charron loin de maison_toit_b (charretier). maison_veuve_au_jardin est en reprise"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Village complet : huit maisons avec portes, lieux repris, fête des lanternes",
   "domaine": "val_daube_village",
   "modeles": [
@@ -230,24 +263,6 @@
   ],
   "date": "26/12",
   "note": "Tour à reprendre : lierre à deux faces, 274 boîtes au lieu de 383. Pont : trois états de même origine, à échanger sur place ; le cassé ne se traverse pas (voulu)"
- },
- {
-  "statut": "PRÊT",
-  "lot": "Maisons du boulanger, de la lavandière et du berger",
-  "domaine": "val_daube_maisons_c",
-  "modeles": [
-   "maison_boulanger",
-   "maison_boulanger_porte",
-   "maison_lavandiere",
-   "maison_lavandiere_porte",
-   "maison_berger",
-   "maison_berger_porte"
-  ],
-  "apercus": [
-   "val_daube_maisons_c_lot1.png"
-  ],
-  "date": "26/12",
-  "note": "Dans 40 x 44 studs, socle à -3. maison_boulanger_interieur est en reprise : garder la porte fermée en attendant. Lavandière et berger ne se visitent pas, mais la galerie et la bergerie sont ouvertes"
  },
  {
   "statut": "PRÊT",

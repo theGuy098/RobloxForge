@@ -18,8 +18,8 @@
   "erreurs": []
  },
  "maison_boulanger_interieur": {
-  "pieces": 4,
-  "triangles": 7440,
+  "pieces": 5,
+  "triangles": 13999,
   "envers": 0.0,
   "erreurs": []
  },
@@ -36,8 +36,8 @@
   "erreurs": []
  },
  "maison_charron_interieur": {
-  "pieces": 3,
-  "triangles": 6000,
+  "pieces": 4,
+  "triangles": 12668,
   "envers": 0.0,
   "erreurs": []
  },
@@ -53,10 +53,28 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "maison_chaume_haute": {
+  "pieces": 6,
+  "triangles": 14662,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_chaume_haute_porte": {
+  "pieces": 1,
+  "triangles": 468,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_chaume_haute_porte_etage": {
+  "pieces": 2,
+  "triangles": 472,
+  "envers": 0.0002,
+  "erreurs": []
+ },
  "maison_herboriste": {
   "pieces": 6,
-  "triangles": 20158,
-  "envers": 0.0001,
+  "triangles": 19716,
+  "envers": 0.0,
   "erreurs": []
  },
  "maison_herboriste_porte": {
@@ -90,6 +108,18 @@
   "erreurs": []
  },
  "maison_lavandiere_porte": {
+  "pieces": 2,
+  "triangles": 472,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_veuve_au_jardin": {
+  "pieces": 6,
+  "triangles": 18942,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_veuve_au_jardin_porte": {
   "pieces": 2,
   "triangles": 472,
   "envers": 0.0001,
