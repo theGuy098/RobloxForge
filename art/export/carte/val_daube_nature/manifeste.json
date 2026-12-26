@@ -17143,6 +17143,899 @@
    ],
    "visitable": true,
    "niveau_sol": 2.59
+  },
+  {
+   "nom": "voiture_blanche",
+   "fichier": "voiture_blanche.glb",
+   "lod_fichier": "voiture_blanche_LOD1.glb",
+   "triangles": {
+    "Wall": 3252,
+    "Wood": 3909,
+    "Roof": 732,
+    "Trim": 5463,
+    "Glass": 72,
+    "Cloth": 3176,
+    "Accent": 407,
+    "Glow": 96,
+    "total": 17107
+   },
+   "triangles_lod1": {
+    "Wall": 1311,
+    "Wood": 1553,
+    "Roof": 292,
+    "Trim": 2173,
+    "Glass": 18,
+    "Cloth": 1270,
+    "Accent": 164,
+    "Glow": 38,
+    "total": 6819
+   },
+   "triangles_lod2": {
+    "Wall": 651,
+    "Wood": 768,
+    "Roof": 146,
+    "Trim": 1087,
+    "Glass": 7,
+    "Cloth": 659,
+    "Accent": 74,
+    "Glow": 18,
+    "total": 3410
+   },
+   "lod2_fichier": "voiture_blanche_LOD2.glb",
+   "taille": [
+    9.3,
+    25.3,
+    12.9
+   ],
+   "facade": "-Y (Roblox : +Z)",
+   "emprise": [
+    9.3,
+    25.3
+   ],
+   "bornes": [
+    [
+     -4.66,
+     -16.21,
+     -0.0
+    ],
+    [
+     4.66,
+     9.13,
+     12.88
+    ]
+   ],
+   "pieces": {
+    "Wall": {
+     "couleur": [
+      232,
+      230,
+      222
+     ],
+     "matiere": "SmoothPlastic",
+     "variante": null
+    },
+    "Wood": {
+     "couleur": [
+      214,
+      210,
+      199
+     ],
+     "matiere": "SmoothPlastic",
+     "variante": null
+    },
+    "Roof": {
+     "couleur": [
+      206,
+      205,
+      200
+     ],
+     "matiere": "SmoothPlastic",
+     "variante": null
+    },
+    "Trim": {
+     "couleur": [
+      126,
+      124,
+      120
+     ],
+     "matiere": "Metal",
+     "variante": null
+    },
+    "Glass": {
+     "couleur": [
+      216,
+      224,
+      224
+     ],
+     "matiere": "Glass",
+     "variante": null
+    },
+    "Cloth": {
+     "couleur": [
+      222,
+      219,
+      210
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    },
+    "Accent": {
+     "couleur": [
+      58,
+      54,
+      56
+     ],
+     "matiere": "Leather",
+     "variante": null
+    },
+    "Glow": {
+     "couleur": [
+      150,
+      160,
+      158
+     ],
+     "matiere": "Neon",
+     "variante": null
+    }
+   },
+   "biomes": [
+    "capitale",
+    "prairie_vallonnee"
+   ],
+   "usage": "véhicule",
+   "notes": "Voiture fermée, avant et timon vers -Y, sans chevaux. Aucun blason. Portière à part, la même des deux côtés.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -3.35,
+      4.25
+     ],
+     "taille": [
+      5.0,
+      1.9,
+      1.5
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      3.35,
+      4.25
+     ],
+     "taille": [
+      5.0,
+      1.9,
+      1.5
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -6.4,
+      2.55
+     ],
+     "taille": [
+      5.4,
+      0.8,
+      0.9
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -4.0,
+      -6.4,
+      2.35
+     ],
+     "taille": [
+      0.5,
+      3.38,
+      4.46
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      4.0,
+      -6.4,
+      2.35
+     ],
+     "taille": [
+      0.5,
+      3.38,
+      4.46
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      6.1,
+      3.25
+     ],
+     "taille": [
+      5.4,
+      0.8,
+      0.9
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -4.0,
+      6.1,
+      3.05
+     ],
+     "taille": [
+      0.5,
+      4.39,
+      5.79
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      4.0,
+      6.1,
+      3.05
+     ],
+     "taille": [
+      0.5,
+      4.39,
+      5.79
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -11.2,
+      2.85
+     ],
+     "taille": [
+      0.6,
+      9.2,
+      0.7
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -6.3,
+      6.0
+     ],
+     "taille": [
+      4.6,
+      1.5,
+      1.5
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -7.8,
+      4.4
+     ],
+     "taille": [
+      4.2,
+      1.9,
+      0.4
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -9.05,
+      5.2
+     ],
+     "taille": [
+      4.2,
+      0.4,
+      1.4
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -3.07,
+      0.0,
+      2.35
+     ],
+     "taille": [
+      0.95,
+      2.0,
+      0.2
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -3.6,
+      0.0,
+      1.2
+     ],
+     "taille": [
+      0.95,
+      2.1,
+      0.2
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      3.07,
+      0.0,
+      2.35
+     ],
+     "taille": [
+      0.95,
+      2.0,
+      0.2
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      3.6,
+      0.0,
+      1.2
+     ],
+     "taille": [
+      0.95,
+      2.1,
+      0.2
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      7.0,
+      3.45
+     ],
+     "taille": [
+      3.8,
+      1.5,
+      0.2
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      6.85,
+      4.55
+     ],
+     "taille": [
+      3.2,
+      1.25,
+      1.9
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -3.1,
+      -3.45,
+      7.2
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      8.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -3.1,
+      3.45,
+      7.2
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      8.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      -3.05,
+      0.0,
+      11.1
+     ],
+     "taille": [
+      0.45,
+      3.9,
+      0.4
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      3.1,
+      -3.45,
+      7.2
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      8.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      3.1,
+      3.45,
+      7.2
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      8.0
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      3.05,
+      0.0,
+      11.1
+     ],
+     "taille": [
+      0.45,
+      3.9,
+      0.4
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      -4.85,
+      7.4
+     ],
+     "taille": [
+      6.2,
+      0.45,
+      7.6
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      4.85,
+      7.4
+     ],
+     "taille": [
+      6.2,
+      0.45,
+      7.6
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.3
+     ],
+     "taille": [
+      5.6,
+      8.2,
+      0.5
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      11.7
+     ],
+     "taille": [
+      6.7,
+      10.3,
+      1.1
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      12.55
+     ],
+     "taille": [
+      3.6,
+      6.4,
+      0.7
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      12.0,
+      0.8
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "points": {
+    "depart": [
+     9.0,
+     0.0,
+     0.0
+    ],
+    "attelage": [
+     0.0,
+     -15.4,
+     3.3
+    ],
+    "cocher": [
+     0.0,
+     -6.3,
+     7.2
+    ],
+    "passager_avant": [
+     0.0,
+     -3.2,
+     5.6
+    ],
+    "passager_arriere": [
+     0.0,
+     3.2,
+     5.6
+    ],
+    "lumiere_g": [
+     -3.75,
+     -5.0,
+     8.4
+    ],
+    "lumiere_d": [
+     3.75,
+     -5.0,
+     8.4
+    ],
+    "fenetre": [
+     3.3,
+     0.0,
+     8.6
+    ]
+   },
+   "portes": [
+    {
+     "nom": "cote_est",
+     "position": [
+      3.36,
+      0,
+      3.55
+     ],
+     "rot_z": 90,
+     "largeur": 3.9,
+     "hauteur": 7.35,
+     "vantail": "voiture_blanche_porte.glb",
+     "pivot": [
+      3.36,
+      -1.95,
+      3.55
+     ],
+     "vantail_rot_z": 0,
+     "sens": "vers le dehors (+X), angle négatif, 100 degrés au plus"
+    },
+    {
+     "nom": "cote_ouest",
+     "position": [
+      -3.36,
+      0,
+      3.55
+     ],
+     "rot_z": -90,
+     "largeur": 3.9,
+     "hauteur": 7.35,
+     "vantail": "voiture_blanche_porte.glb",
+     "pivot": [
+      -3.36,
+      1.95,
+      3.55
+     ],
+     "vantail_rot_z": 180,
+     "sens": "vers le dehors (-X), angle négatif, 100 degrés au plus"
+    }
+   ],
+   "visitable": true,
+   "transparence": {
+    "Glass": 0.7
+   },
+   "roues": {
+    "rayon_avant": 2.35,
+    "rayon_arriere": 3.05
+   },
+   "niveau_sol": 0.0
+  },
+  {
+   "nom": "voiture_blanche_porte",
+   "fichier": "voiture_blanche_porte.glb",
+   "lod_fichier": "voiture_blanche_porte_LOD1.glb",
+   "triangles": {
+    "Wall": 648,
+    "Trim": 838,
+    "Glass": 12,
+    "Cloth": 684,
+    "total": 2182
+   },
+   "triangles_lod1": {
+    "Wall": 258,
+    "Trim": 336,
+    "Glass": 12,
+    "Cloth": 272,
+    "total": 878
+   },
+   "triangles_lod2": {
+    "Wall": 128,
+    "Trim": 168,
+    "Glass": 12,
+    "Cloth": 139,
+    "total": 447
+   },
+   "lod2_fichier": "voiture_blanche_porte_LOD2.glb",
+   "taille": [
+    1.4,
+    3.9,
+    7.4
+   ],
+   "facade": "-Y (Roblox : +Z)",
+   "emprise": [
+    1.4,
+    3.9
+   ],
+   "bornes": [
+    [
+     -0.96,
+     -0.08,
+     0.0
+    ],
+    [
+     0.4,
+     3.85,
+     7.35
+    ]
+   ],
+   "pieces": {
+    "Wall": {
+     "couleur": [
+      232,
+      230,
+      222
+     ],
+     "matiere": "SmoothPlastic",
+     "variante": null
+    },
+    "Trim": {
+     "couleur": [
+      126,
+      124,
+      120
+     ],
+     "matiere": "Metal",
+     "variante": null
+    },
+    "Glass": {
+     "couleur": [
+      216,
+      224,
+      224
+     ],
+     "matiere": "Glass",
+     "variante": null
+    },
+    "Cloth": {
+     "couleur": [
+      222,
+      219,
+      210
+     ],
+     "matiere": "Fabric",
+     "variante": null
+    }
+   },
+   "biomes": [
+    "capitale",
+    "prairie_vallonnee"
+   ],
+   "usage": "véhicule",
+   "notes": "Portière de voiture_blanche. Origine sur l'axe des gonds ; poser au `pivot` du manifeste avec `vantail_rot_z`.",
+   "collisions": [
+    {
+     "centre": [
+      -0.12,
+      1.95,
+      3.67
+     ],
+     "taille": [
+      0.35,
+      3.8,
+      7.35
+     ],
+     "quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "transparence": {
+    "Glass": 0.7
+   },
+   "origine": "axe des gonds, bas de l'embrasure",
+   "dehors": "+X",
+   "visitable": false
   }
  ]
 }
