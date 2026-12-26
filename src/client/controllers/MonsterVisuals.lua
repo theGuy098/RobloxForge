@@ -203,6 +203,11 @@ local function create(anchor: BasePart)
 	if choix.echelle ~= nil then
 		model:ScaleTo(model:GetScale() * choix.echelle)
 	end
+	-- Boss de donjon : taille voulue par le serveur, au-delà des variantes ordinaires.
+	local grand = anchor:GetAttribute("EchelleBoss")
+	if type(grand) == "number" then
+		model:ScaleTo(model:GetScale() * math.clamp(grand, 1, 12))
+	end
 	place(model, anchor)
 	local rig = ModelAnimator.new(model)
 	local def = Catalogue[source :: string]

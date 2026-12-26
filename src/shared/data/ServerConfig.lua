@@ -107,6 +107,7 @@ local ServerConfig: ServerConfig = {
 		-- désactivable). Dépend de `quests` : ne jamais l'activer seul. À valider en Studio.
 		guide = false,
 		lightShafts = false, -- rayons entre les arbres et lueurs de forêt la nuit
+		dungeons = false, -- donjons : la Cave qui respire ; jamais vue dans Studio, à valider avant d'allumer
 		audioBalade = false, -- ambiance sonore du Val d'Aube (AudioBaladeController), muette sans identifiants de sons
 		water = false, -- nappes d'eau : courant, écume, éclats (EauController)
 	},

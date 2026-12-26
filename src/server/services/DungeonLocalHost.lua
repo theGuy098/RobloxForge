@@ -14,11 +14,15 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary) :: any
 local CombatConfig = require(Shared.data.CombatConfig) :: any
+local ServerConfig = require(Shared.data.ServerConfig) :: any
 local Strings = require(Shared.data.Strings)
 local Reglages = require(Shared.data.donjons.Reglages) :: any
+local BalanceTuningApply = require(Shared.logic.BalanceTuningApply) :: any
+local DungeonEntrees = require(script.Parent.Parent.donjons.DungeonEntrees)
 local AntiCheatService = require(script.Parent.AntiCheatService)
 local CombatService = require(script.Parent.CombatService)
-local WorldService = require(script.Parent.WorldService) :: any
+local MonsterService = require(script.Parent.MonsterService) :: any
+local VISIBLE = "Greybox" -- dossier où les clients cherchent les monstres (MonsterVisuals, BossBar)
 
 -- Coin désert, hors des 132 km du continent ; assez bas pour rester sous les rayons lancés de y = 600.
 local BASE = Vector3.new(-70000, 300, -70000)
@@ -31,6 +35,8 @@ local GRACE_SECONDS = 6
 local STREAM_SECONDS = 5
 local ENTRANCE_REACH = 45
 local ENTRANCE_RETRY = 5
+-- Essais au lieu définitif avant de se contenter de l'entrée provisoire.
+local ENTRANCE_TRIES = 3
 -- Force du vent rapportée à la masse du personnage : se sent, sans l'emporter.
 local WIND_FORCE = 45
 local ELITE = { health = 1.6, damage = 1.25 }
@@ -76,12 +82,109 @@ for _, zone in Bestiary.zones do
 	end
 end
 
--- Raison de ne pas démarrer, ou nil. Sans la ligne de WorldService, un ennemi de donjon renaîtrait en 6 secondes.
+-- Ennemis de toutes les parties, dans la liste vivante que MonsterService anime.
+type Foe = {
+	monster: any,
+	hitters: { [number]: boolean },
+	down: (hitters: { number }) -> (),
+}
+local monsters: { any } = {}
+local entrusted: { [any]: Foe } = {}
+local damagePerSecond: (level: number) -> number
+
+-- Raison de ne pas démarrer, ou nil. L'ancien monde a sa propre boucle de monstres, qu'on ne lance pas deux fois.
 function DungeonLocalHost.missing(): string?
-	if type(WorldService.entrust) ~= "function" then
-		return "WorldService.entrust manque (voir .claude/branchement/donjons.md)"
+	local profile = ServerConfig.profiles[ServerConfig.profile]
+	if type(MonsterService.register) ~= "function" and profile ~= nil and profile.oldWorld then
+		return "MonsterService.register manque dans l'ancien monde (voir .claude/branchement/donjons.md)"
 	end
 	return nil
+end
+
+local function visibleFolder(): Instance
+	local folder = Workspace:FindFirstChild(VISIBLE)
+	if folder == nil then
+		folder = Instance.new("Folder")
+		folder.Name = VISIBLE
+		folder.Parent = Workspace
+	end
+	return folder :: Instance
+end
+
+local function showHealth(monster: any)
+	monster.part:SetAttribute("Health", math.max(0, monster.health))
+	monster.part:SetAttribute("MaxHealth", monster.maxHealth)
+end
+
+local function removeMonster(monster: any)
+	entrusted[monster] = nil
+	local index = table.find(monsters, monster)
+	if index ~= nil then
+		table.remove(monsters, index)
+	end
+	monster.health = 0
+	monster.part:Destroy()
+end
+
+-- Un ennemi ordinaire : même corps, mêmes règles de vie et de dégâts que les monstres du monde.
+local function spawnMonster(id: string, level: number, at: Vector3, yaw: number, tune: any): any
+	local entry = species[id]
+	local main = entry.colors[1]
+	local scale = math.clamp(entry.size, 2, 16)
+	local part = Instance.new("Part")
+	part.Name = id
+	part.Size = Vector3.new(scale, scale * 0.8, scale)
+	part.Color = Color3.fromRGB(main[1], main[2], main[3])
+	part.Material = Enum.Material.SmoothPlastic
+	part.Anchored = true
+	part.CanCollide = false
+	part.CFrame = CFrame.new(at + Vector3.new(0, scale * 0.4, 0)) * CFrame.Angles(0, yaw, 0)
+	part:SetAttribute("Species", id)
+	part:SetAttribute("Silhouette", entry.silhouette)
+	part:SetAttribute("Level", level)
+	part:SetAttribute("Boss", false)
+	part:SetAttribute("DisplayName", entry.name)
+	local health = damagePerSecond(level) * CombatConfig.killSecondsTarget * entry.healthFactor
+	local damage = entry.damageFactor
+	local ok, tuned = pcall(BalanceTuningApply.scaledStats, id, { hp = health, damage = damage })
+	if ok then
+		health, damage = tuned.hp, tuned.damage
+	end
+	health = math.max(1, math.floor(health * tune.health + 0.5))
+	local monster = {
+		part = part,
+		name = entry.name,
+		level = level,
+		health = health,
+		maxHealth = health,
+		vfxId = id,
+		body = MonsterService.newBody(part, false, damage * tune.damage),
+	}
+	showHealth(monster)
+	part.Parent = visibleFolder()
+	table.insert(monsters, monster)
+	return monster
+end
+
+local function hurtMonster(monster: any, amount: number, player: Player)
+	local foe = entrusted[monster]
+	if foe == nil or monster.health <= 0 then
+		return
+	end
+	foe.hitters[player.UserId] = true
+	monster.health -= math.floor(amount + 0.5)
+	showHealth(monster)
+	if monster.health > 0 then
+		MonsterService.provoke(monster, player)
+		return
+	end
+	local ids: { number } = {}
+	for userId in foe.hitters do
+		table.insert(ids, userId)
+	end
+	pcall(MonsterService.playDeath, monster)
+	removeMonster(monster)
+	foe.down(ids)
 end
 
 local function toWorld(space: Space, x: number, z: number, y: number?): Vector3
@@ -498,7 +601,7 @@ function host.close(id: string)
 	end
 	for key, foe in space.foes do
 		space.foes[key] = nil
-		WorldService.removeMonster(foe.monster)
+		removeMonster(foe.monster)
 	end
 	if space.boss ~= nil then
 		space.boss:Destroy()
@@ -592,33 +695,30 @@ end
 function host.foes(id: string, event: any)
 	local space = spaces[id]
 	local room = if space ~= nil then space.plan.byId[event.room] else nil
-	local parent = Workspace:FindFirstChild("Greybox")
-	if space == nil or room == nil or parent == nil then
+	if space == nil or room == nil then
 		return
 	end
 	for i, foe in event.foes do
 		local angle = i / #event.foes * math.pi * 2
 		local x = room.x + math.cos(angle) * room.w * 0.28
 		local z = room.z + room.d * 0.6 + math.sin(angle) * room.d * 0.22
-		local monster = WorldService.spawnSpecial(
-			{ species = species[foe.species], boss = false },
+		local boost = if foe.elite then ELITE else { health = 1, damage = 1 }
+		local monster = spawnMonster(
+			foe.species,
 			event.level,
 			toWorld(space, x, z),
 			angle,
-			parent
+			{ health = event.health * boost.health, damage = event.damage * boost.damage }
 		)
-		local boost = if foe.elite then ELITE else { health = 1, damage = 1 }
-		monster.maxHealth =
-			math.max(1, math.floor(monster.maxHealth * event.health * boost.health + 0.5))
-		monster.health = monster.maxHealth
-		monster.part:SetAttribute("Health", monster.health)
-		monster.part:SetAttribute("MaxHealth", monster.maxHealth)
-		monster.body.damageFactor *= event.damage * boost.damage
 		space.foes[foe.key] = { room = event.room, monster = monster }
-		WorldService.entrust(monster, function(hitters: { number })
-			space.foes[foe.key] = nil
-			space.callbacks.foeDown(foe.key, hitters)
-		end)
+		entrusted[monster] = {
+			monster = monster,
+			hitters = {},
+			down = function(hitters: { number })
+				space.foes[foe.key] = nil
+				space.callbacks.foeDown(foe.key, hitters)
+			end,
+		}
 	end
 end
 
@@ -630,7 +730,7 @@ function host.clear(id: string, roomId: string)
 	for key, foe in table.clone(space.foes) do
 		if foe.room == roomId then
 			space.foes[key] = nil
-			WorldService.removeMonster(foe.monster)
+			removeMonster(foe.monster)
 		end
 	end
 end
@@ -651,7 +751,7 @@ local function spawnBoss(space: Space): BasePart
 	part:SetAttribute("EchelleBoss", def.scale)
 	part:SetAttribute("DisplayName", Strings.get(def.nameKey))
 	part:SetAttribute("Dort", true)
-	part.Parent = Workspace:FindFirstChild("Greybox") or space.folder
+	part.Parent = visibleFolder()
 	space.boss = part
 	space.bossEffects = {}
 	return part
@@ -797,9 +897,27 @@ local function strike(player: Player, id: string, fraction: number): boolean
 	return countStuns(effects) > 0
 end
 
--- Boss frappables, au même format que les monstres du monde.
-local function bossFoes(): { CombatService.Foe }
+-- Ennemis et boss frappables, au même format que les monstres du monde.
+local function allFoes(): { CombatService.Foe }
 	local list: { CombatService.Foe } = {}
+	for monster in entrusted do
+		if monster.health > 0 then
+			table.insert(list, {
+				key = monster,
+				part = monster.part,
+				effects = monster.body.effects,
+				alive = function(): boolean
+					return monster.health > 0 and monster.part.Parent ~= nil
+				end,
+				damage = function(amount: number, player: Player)
+					hurtMonster(monster, amount, player)
+				end,
+				engaged = function(): boolean
+					return MonsterService.isEngaged(monster)
+				end,
+			})
+		end
+	end
 	for _, space in spaces do
 		local part = space.boss
 		if part ~= nil and space.bossOpen then
@@ -826,29 +944,29 @@ local entrances: { [string]: Vector3 } = {}
 
 -- Trois pierres devant l'entrée, une par difficulté. Le sol peut n'être chargé que plus tard : on réessaie.
 function DungeonLocalHost.entrance(def: any, request: (Player, string, string) -> any)
-	local Lieux = require(Shared.data.histoire.Lieux) :: any
-	local NpcData = require(Shared.data.NpcData) :: any
-	local place = Lieux.reperes[def.id]
-	local x, z = nil, nil
-	if place ~= nil then
-		x, z = Lieux.position(place, NpcData.places)
-	end
-	if x == nil or z == nil then
-		warn("[RobloxForge] entrée de donjon sans repère : " .. def.id)
-		return
-	end
+	local spots = DungeonEntrees[def.id]
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
 	params.FilterDescendantsInstances = { Workspace.Terrain }
+	local function groundAt(place: { x: number, z: number }): Vector3?
+		local from = Vector3.new(place.x, 900, place.z)
+		local hit = Workspace:Raycast(from, Vector3.new(0, -1100, 0), params)
+		return if hit ~= nil and hit.Material ~= Enum.Material.Water then hit.Position else nil
+	end
 	task.spawn(function()
-		local hit: RaycastResult? = nil
-		while hit == nil do
-			hit = Workspace:Raycast(Vector3.new(x, 900, z), Vector3.new(0, -1100, 0), params)
-			if hit == nil then
+		local found: Vector3? = nil
+		local tries = 0
+		while found == nil do
+			found = groundAt(spots.lieu)
+			tries += 1
+			if found == nil and tries >= ENTRANCE_TRIES then
+				found = groundAt(spots.attente)
+			end
+			if found == nil then
 				task.wait(ENTRANCE_RETRY)
 			end
 		end
-		local ground = (hit :: RaycastResult).Position
+		local ground = found :: Vector3
 		local folder = Instance.new("Folder")
 		folder.Name = "EntreeDonjon"
 		folder.Parent = Workspace
@@ -898,7 +1016,15 @@ function DungeonLocalHost.deps(): any
 	local LootService = require(services.LootService)
 	local PartyService = require(services.PartyService)
 	local ProgressionService = require(services.ProgressionService)
-	CombatService.registerFoes(bossFoes)
+	damagePerSecond = function(level: number): number
+		return ProgressionService.referenceDamage(level) / CombatConfig.attackCooldown
+	end
+	CombatService.registerFoes(allFoes)
+	if type(MonsterService.register) == "function" then
+		MonsterService.register(monsters, showHealth)
+	else
+		MonsterService.start(monsters, true, showHealth)
+	end
 	return {
 		host = host,
 		getData = DataService.get,
@@ -910,9 +1036,7 @@ function DungeonLocalHost.deps(): any
 			local at: Vector3? = entrances[dungeonId]
 			return root ~= nil and at ~= nil and (root.Position - at).Magnitude <= ENTRANCE_REACH
 		end,
-		damagePerSecond = function(level: number): number
-			return ProgressionService.referenceDamage(level) / CombatConfig.attackCooldown
-		end,
+		damagePerSecond = damagePerSecond,
 		rewardKill = function(player: Player, level: number, factor: number, id: string?)
 			ProgressionService.rewardKill(player, level, factor, id)
 		end,

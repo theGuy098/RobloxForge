@@ -35,8 +35,8 @@ Reglages.difficulties = {
 	},
 	heroique = {
 		monsters = 1,
-		health = 1.7,
-		damage = 1.5,
+		health = 1.5,
+		damage = 1.7,
 		level = 5,
 		reward = 1.8,
 		needs = "normale",

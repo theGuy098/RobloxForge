@@ -569,6 +569,12 @@ function DungeonService.leave(player: Player, reason: string): boolean
 	return true
 end
 
+-- La salle `roomId` de la partie `id` est-elle finie ? Pour les tests et le diagnostic.
+function DungeonService.salleFinie(id: string, roomId: string): boolean
+	local live = lives[id]
+	return live ~= nil and live.run.rooms[roomId].status == "faite"
+end
+
 function DungeonService.isInside(player: Player): boolean
 	local live = liveOf[player.UserId]
 	local member = if live ~= nil then live.run.members[player.UserId] else nil

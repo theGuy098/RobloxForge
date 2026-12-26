@@ -48,6 +48,7 @@ local RISKY_FLAGS = {
 	"lightShafts",
 	"water",
 	"audioBalade",
+	"dungeons",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -104,6 +105,7 @@ local EXPECTED_FLAGS = {
 	"lightShafts",
 	"water",
 	"audioBalade",
+	"dungeons",
 }
 
 local function keysOf(map: { [string]: any }): { string }
