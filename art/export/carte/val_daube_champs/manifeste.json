@@ -1,0 +1,1256 @@
+{
+ "domaine": "val_daube_champs",
+ "angles": "degres",
+ "unite": "1 unité = 1 stud, Z haut dans Blender (GLB : Y haut) ; origine au centre du module, base à z = 0",
+ "champs": {
+  "niveau_sol": "hauteur, dans le modèle, où doit tomber le sol du terrain : tout ce qui est dessous est enterré",
+  "collisions": "boîtes invisibles : centre, taille, rot_z en degrés (repère Blender ; Roblox = (x, z, -y))",
+  "raccords": "bouts qui se raccordent : position et direction sortante ; poser deux modules raccord contre raccord",
+  "atlas": "pièce de cartes : SurfaceAppearance ou TextureID avec cette image (gris + alpha, teinte = couleur), déjà à deux faces",
+  "variante": "MaterialVariant RF_ (textures des bâtiments et du village)"
+ },
+ "modeles": [
+  {
+   "nom": "cloture_bois_16",
+   "lot": 1,
+   "fichier": "cloture_bois_16.glb",
+   "triangles": {
+    "Wood": 1092,
+    "WoodB": 288,
+    "Herbe": 32,
+    "total": 1412
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    16.1,
+    1.1,
+    7.2
+   ],
+   "emprise": {
+    "min": [
+     -8.03,
+     -0.56
+    ],
+    "max": [
+     8.04,
+     0.56
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      188,
+      154,
+      108
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.05,
+      3.31
+     ],
+     "taille": [
+      16.0,
+      0.8,
+      6.6
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "Wood": 180,
+    "WoodB": 48,
+    "total": 228
+   },
+   "lod_fichier": "cloture_bois_16_LOD1.glb",
+   "triangles_lod2": {
+    "Wood": 228,
+    "total": 228
+   },
+   "lod2_fichier": "cloture_bois_16_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Clôture de bois à trois lisses, 16 studs ; bouts à mi-travée."
+  },
+  {
+   "nom": "cloture_bois_32",
+   "lot": 1,
+   "fichier": "cloture_bois_32.glb",
+   "triangles": {
+    "Wood": 1640,
+    "WoodB": 916,
+    "Herbe": 64,
+    "total": 2620
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    32.1,
+    1.7,
+    7.2
+   ],
+   "emprise": {
+    "min": [
+     -16.02,
+     -0.82
+    ],
+    "max": [
+     16.04,
+     0.92
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      188,
+      154,
+      108
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.05,
+      3.31
+     ],
+     "taille": [
+      32.0,
+      0.8,
+      6.6
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "Wood": 348,
+    "WoodB": 72,
+    "total": 420
+   },
+   "lod_fichier": "cloture_bois_32_LOD1.glb",
+   "triangles_lod2": {
+    "Wood": 420,
+    "total": 420
+   },
+   "lod2_fichier": "cloture_bois_32_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Clôture de bois à trois lisses, 32 studs ; bouts à mi-travée."
+  },
+  {
+   "nom": "cloture_bois_angle",
+   "lot": 1,
+   "fichier": "cloture_bois_angle.glb",
+   "triangles": {
+    "Wood": 836,
+    "WoodB": 250,
+    "Herbe": 28,
+    "total": 1114
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    8.9,
+    8.8,
+    7.5
+   ],
+   "emprise": {
+    "min": [
+     -0.87,
+     -0.83
+    ],
+    "max": [
+     8.02,
+     8.02
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      188,
+      154,
+      108
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      3.77,
+      0.0,
+      3.31
+     ],
+     "taille": [
+      8.45,
+      0.9,
+      6.6
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      4.22,
+      3.31
+     ],
+     "taille": [
+      0.9,
+      7.55,
+      6.6
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      8,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      8,
+      3.01
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "Wood": 132,
+    "WoodB": 48,
+    "total": 180
+   },
+   "lod_fichier": "cloture_bois_angle_LOD1.glb",
+   "triangles_lod2": {
+    "Wood": 180,
+    "total": 180
+   },
+   "lod2_fichier": "cloture_bois_angle_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Angle droit : poteau de coin à l'origine, bras de 8 studs vers +X et +Y."
+  },
+  {
+   "nom": "cloture_portail",
+   "lot": 1,
+   "fichier": "cloture_portail.glb",
+   "triangles": {
+    "Wood": 548,
+    "WoodB": 628,
+    "Stone": 40,
+    "Herbe": 40,
+    "total": 1256
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    16.1,
+    2.4,
+    8.4
+   ],
+   "emprise": {
+    "min": [
+     -8.06,
+     -1.28
+    ],
+    "max": [
+     8.05,
+     1.17
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      188,
+      154,
+      108
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -6.0,
+      -0.02,
+      3.41
+     ],
+     "taille": [
+      4.0,
+      0.85,
+      6.8
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      6.0,
+      -0.02,
+      3.41
+     ],
+     "taille": [
+      4.0,
+      0.85,
+      6.8
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "Wood": 144,
+    "WoodB": 48,
+    "total": 192
+   },
+   "lod_fichier": "cloture_portail_LOD1.glb",
+   "triangles_lod2": {
+    "Wood": 192,
+    "total": 192
+   },
+   "lod2_fichier": "cloture_portail_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "portes": [
+    {
+     "nom": "portail",
+     "position": [
+      0,
+      0,
+      3.01
+     ],
+     "largeur": 8.0,
+     "hauteur": 4.0,
+     "vantail": "cloture_portail_porte.glb",
+     "pivot": [
+      -3.95,
+      0,
+      0
+     ],
+     "sens": "vers +Y (90 degrés)"
+    }
+   ],
+   "notes": "Module de 16 studs, ouverture de 8 ; le vantail est à part."
+  },
+  {
+   "nom": "cloture_portail_porte",
+   "lot": 1,
+   "fichier": "cloture_portail_porte.glb",
+   "triangles": {
+    "Wood": 220,
+    "WoodB": 128,
+    "Trim": 124,
+    "total": 472
+   },
+   "niveau_sol": -0.45,
+   "taille": [
+    8.0,
+    0.8,
+    3.5
+   ],
+   "emprise": {
+    "min": [
+     -0.2,
+     -0.37
+    ],
+    "max": [
+     7.76,
+     0.42
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      188,
+      154,
+      108
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    }
+   },
+   "collisions": [],
+   "triangles_lod1": {
+    "Wood": 60,
+    "WoodB": 96,
+    "Trim": 124,
+    "total": 280
+   },
+   "lod_fichier": "cloture_portail_porte_LOD1.glb",
+   "triangles_lod2": {
+    "Wood": 60,
+    "WoodB": 12,
+    "Trim": 124,
+    "total": 196
+   },
+   "lod2_fichier": "cloture_portail_porte_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Vantail du portail de clôture ; origine sur les gonds, au sol ; porte vers +X fermée.",
+   "sens": "ouvre vers +Y"
+  },
+  {
+   "nom": "cloture_tressee",
+   "lot": 1,
+   "fichier": "cloture_tressee.glb",
+   "triangles": {
+    "Wood": 3568,
+    "WoodB": 1624,
+    "Herbe": 40,
+    "total": 5232
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    16.1,
+    2.5,
+    6.9
+   ],
+   "emprise": {
+    "min": [
+     -8.04,
+     -1.04
+    ],
+    "max": [
+     8.04,
+     1.45
+    ]
+   },
+   "pieces": {
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "WoodB": {
+     "couleur": [
+      188,
+      154,
+      108
+     ],
+     "matiere": "Wood",
+     "variante": "RF_bois"
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.21
+     ],
+     "taille": [
+      16.0,
+      0.8,
+      6.4
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "Wood": 692,
+    "WoodB": 328,
+    "total": 1020
+   },
+   "lod_fichier": "cloture_tressee_LOD1.glb",
+   "triangles_lod2": {
+    "Wood": 12,
+    "total": 12
+   },
+   "lod2_fichier": "cloture_tressee_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Clôture de branches tressées (plessis), 16 studs."
+  },
+  {
+   "nom": "muret_angle",
+   "lot": 1,
+   "fichier": "muret_angle.glb",
+   "triangles": {
+    "StoneB": 1716,
+    "Stone": 3564,
+    "Moss": 120,
+    "Herbe": 80,
+    "total": 5480
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    9.8,
+    9.9,
+    7.0
+   ],
+   "emprise": {
+    "min": [
+     -1.79,
+     -1.85
+    ],
+    "max": [
+     8.0,
+     8.0
+    ]
+   },
+   "pieces": {
+    "StoneB": {
+     "couleur": [
+      140,
+      131,
+      114
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Moss": {
+     "couleur": [
+      100,
+      116,
+      60
+     ],
+     "matiere": "Grass",
+     "variante": null
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      3.52,
+      0.0,
+      3.26
+     ],
+     "taille": [
+      8.95,
+      1.9,
+      6.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      4.47,
+      3.26
+     ],
+     "taille": [
+      1.9,
+      7.05,
+      6.5
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      8,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      8,
+      3.01
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "StoneB": 288,
+    "Stone": 264,
+    "total": 552
+   },
+   "lod_fichier": "muret_angle_LOD1.glb",
+   "triangles_lod2": {
+    "Stone": 24,
+    "total": 24
+   },
+   "lod2_fichier": "muret_angle_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Angle droit de muret : coin à l'origine, bras de 8 studs vers +X et +Y."
+  },
+  {
+   "nom": "muret_bout",
+   "lot": 1,
+   "fichier": "muret_bout.glb",
+   "triangles": {
+    "StoneB": 892,
+    "Stone": 1228,
+    "Herbe": 72,
+    "total": 2192
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    9.3,
+    3.5,
+    6.8
+   ],
+   "emprise": {
+    "min": [
+     -4.0,
+     -1.75
+    ],
+    "max": [
+     5.27,
+     1.74
+    ]
+   },
+   "pieces": {
+    "StoneB": {
+     "couleur": [
+      140,
+      131,
+      114
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -1.75,
+      0.0,
+      3.26
+     ],
+     "taille": [
+      4.5,
+      1.9,
+      6.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      2.05,
+      0.0,
+      2.51
+     ],
+     "taille": [
+      3.1,
+      1.9,
+      5.0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -4,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "StoneB": 220,
+    "Stone": 124,
+    "total": 344
+   },
+   "lod_fichier": "muret_bout_LOD1.glb",
+   "triangles_lod2": {
+    "Stone": 52,
+    "StoneB": 40,
+    "total": 92
+   },
+   "lod2_fichier": "muret_bout_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Fin de muret qui s'éboule, 8 studs ; raccord côté -X (tourner de 180° pour l'autre bout)."
+  },
+  {
+   "nom": "muret_droit_32",
+   "lot": 1,
+   "fichier": "muret_droit_32.glb",
+   "triangles": {
+    "StoneB": 3572,
+    "Stone": 6336,
+    "Moss": 200,
+    "Herbe": 200,
+    "total": 10308
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    32.0,
+    3.7,
+    7.0
+   ],
+   "emprise": {
+    "min": [
+     -16.0,
+     -1.84
+    ],
+    "max": [
+     16.0,
+     1.81
+    ]
+   },
+   "pieces": {
+    "StoneB": {
+     "couleur": [
+      140,
+      131,
+      114
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Moss": {
+     "couleur": [
+      100,
+      116,
+      60
+     ],
+     "matiere": "Grass",
+     "variante": null
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.26
+     ],
+     "taille": [
+      32.0,
+      1.9,
+      6.5
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "StoneB": 576,
+    "Stone": 468,
+    "total": 1044
+   },
+   "lod_fichier": "muret_droit_32_LOD1.glb",
+   "triangles_lod2": {
+    "Stone": 12,
+    "total": 12
+   },
+   "lod2_fichier": "muret_droit_32_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Muret de pierre sèche droit, 32 studs, 3.5 de haut."
+  },
+  {
+   "nom": "muret_echalier",
+   "lot": 1,
+   "fichier": "muret_echalier.glb",
+   "triangles": {
+    "StoneB": 2344,
+    "Stone": 2948,
+    "Wood": 104,
+    "Herbe": 80,
+    "total": 5476
+   },
+   "niveau_sol": 3.01,
+   "taille": [
+    16.0,
+    4.7,
+    8.3
+   ],
+   "emprise": {
+    "min": [
+     -8.0,
+     -2.33
+    ],
+    "max": [
+     8.0,
+     2.33
+    ]
+   },
+   "pieces": {
+    "StoneB": {
+     "couleur": [
+      140,
+      131,
+      114
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Stone": {
+     "couleur": [
+      170,
+      160,
+      142
+     ],
+     "matiere": "Limestone",
+     "variante": "RF_pierre_lisse"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Herbe": {
+     "couleur": [
+      112,
+      140,
+      62
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/cultures.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -5.1,
+      0.0,
+      3.26
+     ],
+     "taille": [
+      5.8,
+      1.9,
+      6.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      5.1,
+      0.0,
+      3.26
+     ],
+     "taille": [
+      5.8,
+      1.9,
+      6.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.76
+     ],
+     "taille": [
+      4.4,
+      1.9,
+      5.5
+     ],
+     "rot_z": 0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.13
+     ],
+     "taille": [
+      3.2,
+      4.5,
+      4.25
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -8,
+      0,
+      3.01
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      8,
+      0,
+      3.01
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "triangles_lod1": {
+    "StoneB": 332,
+    "Stone": 364,
+    "Wood": 104,
+    "total": 800
+   },
+   "lod_fichier": "muret_echalier_LOD1.glb",
+   "triangles_lod2": {
+    "Stone": 124,
+    "StoneB": 44,
+    "Wood": 104,
+    "total": 272
+   },
+   "lod2_fichier": "muret_echalier_LOD2.glb",
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Passage à échalier : marche de 1,25, dalle à 2,5, ouverture de 4,4 studs."
+  }
+ ]
+}
