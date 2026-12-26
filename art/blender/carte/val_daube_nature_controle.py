@@ -128,7 +128,7 @@ def main():
                 if not np.isfinite(v).all():
                     e.append(f"{n} : points invalides")
             base = V[:, 1].min()
-            if not f.get("repere_de") and abs(base) > (0.05 if cle == "fichier" else 0.6):
+            if not f.get("repere_de") and not (0.6 if cle != "fichier" else 0.05) >= base >= -(0.05 if cle == "fichier" else 0.6 + f.get("niveau_sol", 0)):
                 e.append(f"base à {base:.2f}")
             if cle == "fichier" and np.abs((V.max(0) - V.min(0))[[0, 2, 1]] - f["taille"]).max() > 0.2:
                 e.append("taille différente du manifeste")

@@ -52,9 +52,12 @@ for nom in ("lieux", "sylve", "campagne"):
 if __name__ == "__main__":
     S.SORTIE = opt("--sortie", S.SORTIE)
     only = set(opt("--only").split(",")) if "--only" in A else None
-    if "--lot" in A or "--vue" not in A:
+    if "--lot" in A or not {"--vue", "--planche"} & set(A):
         for l in (opt("--lot").split(",") if "--lot" in A else LOTS):
             {**LOTS, "debout": lot_debout}[l](only)
     if "--vue" in A:
         import val_daube_nature_vues as VUES
         VUES.faire(opt("--vue").split(","), opt("--dans"))
+    if "--planche" in A:
+        import val_daube_nature_vues as VUES
+        VUES.planche_vues(opt("--planche").split(","), opt("--dans"))

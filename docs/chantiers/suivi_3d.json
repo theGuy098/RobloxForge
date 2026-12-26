@@ -1,6 +1,19 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Tour de Haute-Garde, visitable jusqu'à la guette",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "tour_haute_garde"
+  ],
+  "apercus": [
+   "val_daube_nature_tour_haute_garde.png"
+  ],
+  "date": "26/12",
+  "note": "Repère géant, avec LOD1 et LOD2. Position prévue (-3190, 3190). niveau_sol : tout ce qui est dessous s'enterre. 383 boîtes de collision : à regrouper si c'est trop lourd"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Haies bocagères, murets et clôtures du Val d'Aube",
   "domaine": "val_daube_champs",
   "modeles": [
@@ -125,20 +138,6 @@
   ],
   "date": "23/12",
   "note": ""
- },
- {
-  "statut": "À CORRIGER",
-  "lot": "Colosse tombé et Tour de Haute-Garde",
-  "domaine": "val_daube_nature",
-  "modeles": [
-   "tour_haute_garde"
-  ],
-  "apercus": [
-   "val_daube_nature_colosse.png",
-   "val_daube_nature_colosse_visage.png"
-  ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
  },
  {
   "statut": "PRÊT",

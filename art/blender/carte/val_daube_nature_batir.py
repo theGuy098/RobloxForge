@@ -23,17 +23,21 @@ def rond(c, r, a0=0.0, a1=TAU, fruit=None):
 
 
 def mur(M, f, H, ep, garde=None, coeur="RockB", pierres=("Stone", "Stone", "RockB"), rang=(1.7, 2.3), long_=(2.2, 4.6), saillie=(0.05, 0.4),
-        faces=(1, -1), z0=0.0, pas=1.5, densite=1.0, ferme=False, rng=None):
+        faces=(1, -1), z0=0.0, pas=1.5, densite=1.0, ferme=False, rng=None, reste=0.3, coupes=(), coupes_z=()):
     """Mur de pierres posées une à une sur un cœur de mortier. garde(s, z) -> faux là où le mur manque (ruine, baie)."""
     rng = rng or M.rng
     L = f.L
     garde = garde or (lambda s, z: True)
     ns, nz = max(2, round(L / pas)), max(2, round((H - z0) / pas))
-    P = np.array([[f(L * i / ns, -0.12, z0 + (H - z0) * j / nz) for i in range(ns + 1)] for j in range(nz + 1)])
-    masque = np.array([[not garde(L * (i + 0.5) / ns, z0 + (H - z0) * (j + 0.5) / nz) for i in range(ns)] for j in range(nz)])
+    S, Z = np.linspace(0, L, ns + 1), np.linspace(z0, H, nz + 1)
+    for t, cs_ in ((S, coupes), (Z, coupes_z)):      # le bord des baies tombe pile sur la grille
+        for c in cs_:
+            t[1 + np.abs(t[1:-1] - c).argmin()] = c
+    P = np.array([[f(a, -0.12, b) for a in S] for b in Z])
+    masque = np.array([[not garde((a + a1) / 2, (b + b1) / 2) for a, a1 in zip(S, S[1:])] for b, b1 in zip(Z, Z[1:])])
     if not masque.all():
         m = coque(P, ep - 0.24, masque)
-        M.met(coeur, m.alleger(max(160, m.triangles() * 0.3)))
+        M.met(coeur, m.alleger(max(160, m.triangles() * reste)))
     for face in faces:
         z = z0
         d0 = 0 if face > 0 else -ep
@@ -46,6 +50,11 @@ def mur(M, f, H, ep, garde=None, coeur="RockB", pierres=("Stone", "Stone", "Rock
                 s += l
                 if b - a < 0.5 or rng.random() > densite or not garde((a + b) / 2, z + h * 0.5) or not garde((a + b) / 2, z + h * 0.85):
                     continue
+                zm = z + h * 0.5                 # la pierre s'arrête au bord d'une baie, elle ne la bouche pas
+                while b - a > 0.7 and not garde(b - 0.1, zm):
+                    b -= 0.3
+                while b - a > 0.7 and not garde(a + 0.1, zm):
+                    a += 0.3
                 e, j, bi = rng.uniform(*saillie), 0.07, 0.22
                 q = [(a + j, z + j), (b - j, z + j), (b - j, z + h - j), (a + j, z + h - j)]
                 q = [(x + rng.uniform(-.06, .06), y + rng.uniform(-.06, .06)) for x, y in q]
@@ -53,9 +62,9 @@ def mur(M, f, H, ep, garde=None, coeur="RockB", pierres=("Stone", "Stone", "Rock
                 fond = [f(x, d0 - 0.3 * face, y) for x, y in q]
                 ht = [f(x + (bi if x < cs else -bi), d0 + e * face, y + (bi if y < cz else -bi)) for x, y in q]
                 F = [(4, 5, 6, 7)] + [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)]
-                if face < 0:
-                    F = [x[::-1] for x in F]
-                M.met(rng.choice(pierres), Maille([tuple(v) for v in fond + ht], F))
+                if face < 0:                  # vue du dedans : pierre fermée, pour que son sens soit sûr
+                    F = [x[::-1] for x in F] + [(0, 1, 2, 3)]
+                M.met(rng.choice(pierres(cs, cz) if callable(pierres) else pierres), Maille([tuple(v) for v in fond + ht], F))
             z += h
 
 
@@ -100,7 +109,7 @@ def bloc(rng, l, w, h, biseau=0.25, jeu=0.12):
     return m
 
 
-def dallage(M, piece, inside, x0, y0, x1, y1, z, rng, t=(2.0, 4.0), ep=0.5, jeu=0.18):
+def dallage(M, piece, inside, x0, y0, x1, y1, z, rng, t=(2.0, 4.0), ep=0.5, jeu=0.18, ferme=False):
     """Dalles irrégulières posées en rangs ; inside(x, y) filtre ; z = nombre ou fonction."""
     y = y0
     while y < y1:
@@ -111,8 +120,9 @@ def dallage(M, piece, inside, x0, y0, x1, y1, z, rng, t=(2.0, 4.0), ep=0.5, jeu=
             cx, cy = x + l / 2, y + h / 2
             if inside(cx, cy):
                 zz = z(cx, cy) if callable(z) else z
-                m = boite((l - 0.12, h - 0.12, ep), 0.1)
-                m.F = [f for f in m.F if m.V[list(f)][:, 2].max() > -ep / 2 + 0.11]
+                m = pave(rng, l - 0.12, h - 0.12, ep, 0.1, 0.02) if ferme else boite((l - 0.12, h - 0.12, ep), 0.1)
+                if not ferme:                 # dessous jamais vu : retiré ; ferme=True pour un étage
+                    m.F = [f for f in m.F if m.V[list(f)][:, 2].max() > -ep / 2 + 0.11]
                 M.met(piece if isinstance(piece, str) else rng.choice(piece), m.place((cx, cy, zz - ep / 2 + rng.uniform(-jeu, jeu) * 0.5), rng.uniform(-.015, .015), rng.uniform(-.02, .02), rng.uniform(-.02, .02)))
             x += l
         y += h
@@ -174,6 +184,37 @@ def lierre(M, piece, bvh, depart, haut, rng, n=26, larg=5.0, t=(0.7, 1.4)):
                                                              @ Euler((rng.uniform(-.3, .3), rng.uniform(-.1, .5), -math.pi / 2 + rng.uniform(-1, 1))).to_matrix().to_4x4()))
 
 
+def grimpe(M, piece, bvh, pieds, haut, rng, n=6, t=(0.55, 0.95), tige=None, dense=3):
+    """Lierre qui pousse : des tiges partent du pied, suivent la surface et portent leurs feuilles serrées (plus petites en haut)."""
+    a, b = Vector(pieds[0]), Vector(pieds[1])
+    for k in range(n):
+        p = a.lerp(b, (k + rng.random()) / n)
+        h1 = haut * rng.uniform(0.35, 1.0) * (0.55 + 0.45 * math.sin(math.pi * (k + 0.5) / n))
+        dx, pts, z = rng.uniform(-.3, .3), [], 0.0
+        while z < h1:
+            h, no, _, d = bvh.find_nearest(p)
+            if h is None or d > 3:
+                break
+            q = h + no * 0.1
+            pts.append(tuple(q))
+            u = z / h1
+            r = no.to_track_quat("Z", "Y").to_matrix().to_4x4()
+            for _k in range(max(1, round(dense * (1.15 - u) + rng.uniform(-.4, .4)))):
+                e = rng.uniform(*t) * (1.15 - 0.55 * u)
+                et = 1.5 * (1.1 - u)
+                m = Matrix.Translation(q + no * rng.uniform(0.02, 0.16) + r.to_3x3() @ Vector((rng.uniform(-et, et), rng.uniform(-.6, .6), 0))) @ r
+                M.met(piece, feuille(e, e * 0.85, 0.12, 0.1).va(m @ Euler((rng.uniform(-.2, .2), rng.uniform(0, .4), -math.pi / 2 + rng.uniform(-.9, .9))).to_matrix().to_4x4()))
+            lat = no.cross(Vector((0, 0, 1)))
+            dx = 0.75 * dx + rng.uniform(-.35, .35)
+            if lat.length > 0.3:
+                p = h + lat.normalized() * dx + Vector((0, 0, 0.85))
+            else:
+                p = h - Vector((no.x, no.y, 0)) * 0 + Vector((0, 0, 0.85))
+            z += 0.85
+        if tige and len(pts) > 2:
+            M.met(tige, tube(pts[::2] + [pts[-1]], 0.09, 3, False))
+
+
 def touffe(M, piece, p, rng, n=6, h=(1.2, 2.6), w=0.22, r=0.5):
     for _ in range(n):
         M.met(piece, brin(rng.uniform(*h), w * rng.uniform(0.7, 1.3), rng.uniform(0.15, 0.7), 2).place((p[0] + rng.gauss(0, r), p[1] + rng.gauss(0, r), p[2]), rng.uniform(0, TAU)))
@@ -196,11 +237,62 @@ def eboulis(M, pieces, c, r, n, rng, t=(0.8, 2.6), taille=True, z=0.0):
         a, d = rng.uniform(0, TAU), abs(rng.gauss(0, 0.5)) * r
         q = rng.uniform(*t) * (1.1 - 0.4 * min(1, d / r))
         zz = z + max(0, (1 - d / (r * 0.8))) * r * 0.22
-        m = bloc(rng, q * rng.uniform(1.1, 1.9), q, q * rng.uniform(0.6, 0.9), 0.2) if taille and rng.random() < 0.7 else roche(rng, q * 0.7, 0.75, 1, 0.3)
+        m = pave(rng, q * rng.uniform(1.1, 1.9), q, q * rng.uniform(0.6, 0.9), 0.22, 0.14) if taille and rng.random() < 0.7 else roche(rng, q * 0.7, 0.75, 1, 0.3)
         m.place((0, 0, 0), rng.uniform(0, 6), rng.uniform(-.7, .7), rng.uniform(-.5, .5))
         m.V[:, 2] += zz - m.V[:, 2].min() - q * 0.18
         m.V[:, :2] += (c[0] + math.cos(a) * d, c[1] + math.sin(a) * d)
         M.met(rng.choice(pieces), m.couper(z))
+
+
+def eboulis_solide(M, pieces, c, r, n, rng, t=(0.8, 2.6), z=0.0, mini=1.5):
+    """Éboulis dont les grosses pierres arrêtent le joueur."""
+    avant = {p: len(l) for p, l in M.g.items()}
+    eboulis(M, pieces, c, r, n, rng, t, True, z)
+    for p in set(pieces):
+        for m in M.g.get(p, [])[avant.get(p, 0):]:
+            if len(m.V) and np.sort(np.ptp(m.V, axis=0))[1] > mini:
+                q, tt = autour(m)
+                M.colm(q, [v * 0.88 for v in tt])
+
+
+def col_mur(M, f, ep, s0, s1, z0, haut, n, retrait=0.0, dehors=0.0):
+    """Boîtes d'un mur entre s0 et s1, en n pans ; haut = nombre ou fonction de s (crête d'une ruine)."""
+    for i in range(n):
+        a, b = s0 + (s1 - s0) * i / n, s0 + (s1 - s0) * (i + 1) / n
+        h = float(np.mean([haut(a + (b - a) * k / 4) for k in range(5)])) - retrait if callable(haut) else haut
+        if h - z0 < 0.6:
+            continue
+        p, q = f(a, dehors, 0), f(b, dehors, 0)
+        p2, q2 = f(a, -ep, 0), f(b, -ep, 0)
+        d = q - p
+        larg = max(d.length, (q2 - p2).length)
+        c = (p + q + p2 + q2) / 4
+        M.col((c.x, c.y, (z0 + h) / 2), (larg, ((p + q) / 2 - (p2 + q2) / 2).length, h - z0), math.atan2(d.y, d.x))
+
+
+def col_ruine(M, f, ep, haut, z0=0.0, baies=(), pas=3.0, retrait=0.3):
+    """Collisions d'un mur droit ruiné ; haut(s) = crête ; baies = [(centre, demi-largeur, bas, haut)] laissées vides."""
+    bords = sorted({0.0, f.L} | {min(max(c + k * w, 0), f.L) for c, w, _, _ in baies for k in (-1, 1)})
+    for a, b in zip(bords, bords[1:]):
+        if b - a < 0.2:
+            continue
+        n = max(1, round((b - a) / pas))
+        baie = [q for q in baies if q[0] - q[1] < (a + b) / 2 < q[0] + q[1]]
+        if not baie:
+            col_mur(M, f, ep, a, b, z0, haut, n, retrait, 0.2)
+            continue
+        _, _, bas, sommet = baie[0]
+        if bas > z0 + 0.4:
+            col_mur(M, f, ep, a, b, z0, lambda s, bas=bas: min(bas, haut(s)), 1, 0.0, 0.2)
+        col_mur(M, f, ep, a, b, sommet, haut, 1, retrait, 0.2)
+
+
+def etoffe(M, piece, f, l, h, rng, ep=0.1, n=9, nv=14, usure=0.6):
+    """Bannière pendue : f(u, v) -> point (u, v de 0 à 1, v vers le bas), bord bas déchiré, deux faces et une épaisseur."""
+    P = np.array([[tuple(f(i / (n - 1), j / (nv - 1))) for i in range(n)] for j in range(nv)])
+    k = rng.randrange(99)
+    ma = np.array([[(j + 0.5) / (nv - 1) > 1 - usure * (0.25 + 0.35 * float(bruit([[i * 1.0, k, 0]], 1.6)[0])) for i in range(n - 1)] for j in range(nv - 1)])
+    M.met(piece, coque(P, ep, np.logical_or.accumulate(ma, axis=0)))
 
 
 def lanterne(M, c, s=1.0, bois="Trim", lueur="Glow", chaine=0.0, papier=False):
@@ -296,7 +388,7 @@ def drapeau(M, piece, p, l, h, rng, rz=0.0, usure=0.5, n=14):
     P = np.stack([u * l, 0.9 * np.sin(u * 7 + v * 1.4) * u, -v * h + 0.5 * np.sin(u * 5) * u - 0.6 * u * u], 2)
     b = bruit(np.stack([u.ravel() * 5, v.ravel() * 4, 0 * u.ravel()], 1), 0.7, rng.randrange(99)).reshape(u.shape)[:-1, :-1]
     m = grille_maille(P)
-    k = (u[:-1, :-1] + usure * 0.35 * b < 1 - 0.25 * usure).ravel()
+    k = np.logical_and.accumulate(u[:-1, :-1] + usure * 0.35 * b < 1 - 0.25 * usure, axis=1).ravel()   # jamais de lambeau détaché
     m.F = [f for f, o in zip(m.F, k) if o]
     m = compacter(m)
     m.F += [f[::-1] for f in m.F]

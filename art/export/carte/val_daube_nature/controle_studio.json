@@ -89,20 +89,40 @@
   "envers": 0.0102,
   "erreurs": []
  },
+ "ferme_brulee": {
+  "pieces": 8,
+  "triangles": 24806,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "ferme_brulee_LOD1": {
+  "pieces": 8,
+  "triangles": 8557,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "ferme_brulee_LOD2": {
+  "pieces": 8,
+  "triangles": 1100,
+  "envers": 0.0091,
+  "erreurs": []
+ },
  "tour_haute_garde": {
-  "pieces": 6,
-  "triangles": 28289,
-  "envers": 0.0102,
-  "erreurs": [
-   "envers visible 1.0% vers x=-2 y=6 z=73"
-  ]
+  "pieces": 8,
+  "triangles": 31266,
+  "envers": 0.0009,
+  "erreurs": []
  },
  "tour_haute_garde_LOD1": {
-  "pieces": 6,
-  "triangles": 11094,
-  "envers": 0.0205,
-  "erreurs": [
-   "envers visible 2.0% vers x=1 y=2 z=62"
-  ]
+  "pieces": 8,
+  "triangles": 10026,
+  "envers": 0.0087,
+  "erreurs": []
+ },
+ "tour_haute_garde_LOD2": {
+  "pieces": 8,
+  "triangles": 2103,
+  "envers": 0.0045,
+  "erreurs": []
  }
 }
