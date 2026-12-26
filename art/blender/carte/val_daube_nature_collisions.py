@@ -15,7 +15,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from val_daube_nature_controle import DOS, lire, rot
 
-LIBRES = ("Foliage", "Glow", "Moss", "Cloth", "Accent", "Fleur", "Trim")
+LIBRES = ("Foliage", "Glow", "Moss", "Cloth", "Accent", "Fleur", "Trim", "Paper")
 rng = np.random.default_rng(1)
 
 
@@ -47,7 +47,7 @@ for f in json.load(open(os.path.join(DOS, "manifeste.json"), encoding="utf-8"))[
         continue
     _, g = lire(os.path.join(DOS, f["fichier"]))
     toZ = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)  # noqa: E731
-    sol = f.get("niveau_sol", 0.0) + 0.3
+    sol = f.get("niveau_eau", f.get("niveau_sol", 0.0)) + 0.3
     B = [(rot(b["quat_wxyz"]), np.array(b["centre"]), np.array(b["taille"]) / 2) for b in f["collisions"]]
 
     def ecart(P, sauf=None):

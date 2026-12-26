@@ -431,8 +431,13 @@ def roche(rng, r, aplat=0.7, sub=2, rude=0.35, facettes=6, cible=None):
 def feuille(l, w, pli=0.25, courbe=0.3):
     """Feuille double face, pliée sur sa nervure, selon +X, dos vers le haut (8 triangles)."""
     V = [(0, 0, 0), (l * 0.45, w / 2, pli * w), (l * 0.45, -w / 2, pli * w), (l * 0.5, 0, 0), (l, 0, -courbe * l)]
-    F = [(0, 3, 1), (3, 4, 1), (0, 2, 3), (3, 2, 4)]
-    return Maille(V, F + [f[::-1] for f in F])
+    return deux_faces(V, [(0, 3, 1), (3, 4, 1), (0, 2, 3), (3, 2, 4)])
+
+
+def deux_faces(V, F):
+    """Carte à deux faces : l'envers a ses propres points, sinon Blender le retire comme un doublon."""
+    n = len(V)
+    return Maille(list(V) + list(V), F + [tuple(i + n for i in f[::-1]) for f in F])
 
 
 def brin(l, w, courbe=0.35, n=2):
@@ -446,7 +451,7 @@ def brin(l, w, courbe=0.35, n=2):
     for i in range(n - 1):
         F.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
     F.append((2 * n - 2, 2 * n - 1, 2 * n))
-    return Maille(V, F + [f[::-1] for f in F])
+    return deux_faces(V, F)
 
 
 # ------------------------------------------------------------------ faces étanches (Roblox ne dessine pas l'envers)
@@ -485,7 +490,7 @@ def epurer(m, diag, garde):
     return compacter(Maille(m.V, [f for k, f in zip(il, m.F) if k not in sauf])) if sauf else m
 
 
-def trianguler(m):
+def trianguler(m, cartes=False):
     me = bpy.data.meshes.new("t")
     me.from_pydata(m.V.tolist(), [], m.F)
     me.validate()
@@ -500,7 +505,8 @@ def trianguler(m):
     for f in bm.faces:
         cles.setdefault(frozenset(v for v in f.verts), []).append(f)
     seules = [l[0] for l in cles.values() if len(l) == 1]
-    bmesh.ops.recalc_face_normals(bm, faces=seules)
+    if not cartes:
+        bmesh.ops.recalc_face_normals(bm, faces=seules)
     bm.to_mesh(me)
     bm.free()
     me.validate()
@@ -509,7 +515,9 @@ def trianguler(m):
     T = np.empty(len(me.polygons) * 3, dtype=np.int64)
     me.polygons.foreach_get("vertices", T)
     bpy.data.meshes.remove(me)
-    return V.reshape(-1, 3), T.reshape(-1, 3)
+    V, T = V.reshape(-1, 3), T.reshape(-1, 3)
+    aire = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1)
+    return V, T[aire > 1e-6]
 
 
 def _dirs(m):
@@ -610,6 +618,7 @@ class Modele:
         self.rng = graine(nom)
         self.g = {}
         self.collisions, self.points, self.info = [], {}, {}
+        self.strict = False  # teste aussi chaque face des volumes fermés (formes bruitées qui se replient)
         self.lointain = {}  # pièce -> maille simple qui la remplace dans la version _LOD2
 
     def met(self, piece, *mailles):
@@ -685,8 +694,8 @@ class Modele:
                 m = epurer(m, diag * epure, n * facteur * 0.6)
             if facteur < 1:
                 m.alleger(max(12, n * facteur))
-            G[piece] = trianguler(m)
-        etancher(G, self.info.get("niveau_sol", 0.0), diag, strict=facteur < 1)
+            G[piece] = trianguler(m, piece.startswith(DOUBLES))
+        etancher(G, self.info.get("niveau_sol", 0.0), diag, strict=self.strict or facteur < 1)
         r = {}
         for piece, (V, T) in G.items():
             n = len(T)
@@ -816,9 +825,9 @@ def matiere(cle, rgb, matiere_, texture, brume=True):
     b.inputs["Base Color"].default_value = coul
     b.inputs["Roughness"].default_value = 0.8
     if matiere_ == "Neon":
-        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = coul, 5.0
+        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = coul, 1.8  # proche du néon de Roblox
     if matiere_ == "Glass":
-        b.inputs["Alpha"].default_value, b.inputs["Roughness"].default_value = 0.45, 0.15
+        b.inputs["Alpha"].default_value, b.inputs["Roughness"].default_value = 0.3, 0.15
     if texture:
         studs, force = textures.TEXTURES[texture][1:]
         co, ma = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeMapping")

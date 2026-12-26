@@ -141,7 +141,7 @@ def ferme_b(f):
 
 
 def ferme_c(f):
-    _ferme(f, (0, 8.5, 6), (16, -3, 5.4), 18, ((4, -5, 0.3),))
+    _ferme(f, (-3, -5, 8.5), (18, 2.5, 5), 20, ((4.5, 5.5, 0.3),))
 
 
 def ferme_forge(f):
@@ -156,7 +156,124 @@ def ferme_haut(f):
     _ferme(f, (-20, -46, 62), (-4, 0, 2), 28, ((-1.5, -16, 0),))
 
 
-PLANCHES = {"ferme_brulee": ("ferme_a", "ferme_b", "ferme_c", "ferme_forge", "ferme_montant", "ferme_haut"),
+def _pont(f, nom, cam, cible, focale=30, joueurs=(), **k):
+    """Berges et eau d'aperçu seulement : le relief vient de Studio."""
+    poser(nom, (0, 0, -2.6))
+    for s in (-1, 1):
+        g = np.linspace(0, 1, 40)
+        P = np.array([[(s * (46 + 260 * a ** 1.6), y, 14 - 15 * (1 - lisse(0, 0.09, a)) + 1.2 * float(bruit([[a * 60, y, s]], 16)[0]) * lisse(0.05, 0.2, a)) for a in g] for y in np.linspace(-260, 260, 60)])
+        m = grille_maille(P)
+        ajouter(m if m.normales()[:, 2].mean() > 0 else Maille(m.V, [q[::-1] for q in m.F]), (122, 140, 78), "Grass", "gazon")
+    ajouter(grille_maille(np.array([[(x, y, 4.0) for x in (-60, 60)] for y in (-260, 260)])), (62, 96, 104), "SmoothPlastic")
+    for p in joueurs:
+        joueur(p, 1.4)
+    rendre(f, cam, cible, focale, RES, ECH, **k)
+
+
+def pont_a(f):
+    _pont(f, "pont_casse", (-52, -92, 40), (0, 0, 9), 28, ((-20, 0, 17.6),))
+
+
+def pont_b(f):
+    _pont(f, "pont_casse_chantier", (-52, -92, 40), (0, 0, 9), 28, ((-20, 0, 17.6),))
+
+
+def pont_c(f):
+    _pont(f, "pont_casse_repare", (-52, -92, 40), (0, 0, 9), 28, ((-20, 0, 17.6),))
+
+
+def pont_d(f):
+    _pont(f, "pont_casse_chantier", (-24, 3.4, 24), (4, 2, 17.5), 24, ((-14, 3, 18),))
+
+
+def pont_e(f):
+    _pont(f, "pont_casse_repare", (-66, -9, 21), (-20, -1, 18), 26, ((-40, 2, 15.4),))
+
+
+def pont_f(f):
+    _pont(f, "pont_casse", (-30, 2, 24), (6, 0, 14), 24, ((-15, 3, 18),))
+
+
+def _lueurs(f, poses, cam, cible, focale=30, joueurs=(), soir=False, **k):
+    for nom, x, y, rz in poses:
+        poser("lueurs_" + nom, (x, y, -_niveau("lueurs_" + nom)), math.radians(rz))
+    sol(400)
+    for p in joueurs:
+        joueur(p, 0.5)
+    if soir:
+        k.update(soleil=0.5, couleur=(0.75, 0.8, 1), ciel=((0.10, 0.14, 0.27), (0.42, 0.34, 0.36)), ambiance=0.55)
+    rendre(f, cam, cible, focale, RES, ECH, **k)
+
+
+CHAMP = [("porte_pierres", 0, 26, 0), ("autel", 16, 34, -20), ("pierre_levee", -14, 30, 15), ("pierres_trio", 27, 14, 20), ("passerelle_droite", -18, 8, 0), ("passerelle_coude", -2, 8, 0), ("lanternes_tombees", 9, 8, 0),
+         ("fleurs", -10, 18, 0), ("fleurs", 14, 18, 90), ("fleurs", 4, 14, 45), ("fleurs", -22, 0, 160), ("fleurs", 20, 5, 20)]
+
+
+def lueurs_champ(f):
+    _lueurs(f, CHAMP, (-14, -34, 17), (3, 16, 5), 27, ((-1, 16, 1.4), (12, 14, 0)))
+
+
+def lueurs_soir(f):
+    _lueurs(f, CHAMP, (-10, -12, 7), (2, 22, 6), 25, ((3.6, 18, 0),), True, lampes=[((9, 6, 2.5), (255, 190, 110), 900), ((0, 24, 9), (255, 190, 110), 1500), ((-18, 9.7, 5.5), (255, 190, 110), 700)])
+
+
+def lueurs_pierres(f):
+    _lueurs(f, [("pierre_levee", -13, 0, 0), ("pierres_trio", 4, 0, 0)], (-10, -32, 9), (-1, 0, 6.5), 30, ((-5.5, -6, 0),))
+
+
+def lueurs_autel(f):
+    _lueurs(f, [("autel", 0, 0, 0)], (-9, -17, 8.5), (0.3, 0.5, 4.2), 30, ((7.5, -5, 0),))
+
+
+def lueurs_tombees(f):
+    _lueurs(f, [("lanternes_tombees", 0, 0, 0), ("fleurs", 8, 6, 0)], (-5, -11, 5), (0.4, 0, 1.2), 30)
+
+
+def lueurs_passerelle(f):
+    _lueurs(f, [("passerelle_droite", -8, 0, 0), ("passerelle_coude", 8, 0, 0), ("fleurs", -4, -6, 0)], (-13, -17, 9), (0, 1.5, 2.5), 28, ((-6, 0, 1.4),))
+
+
+def _voiture(f, cam, cible, focale=30, joueurs=(), ouverte=0.0, rz=0.0, soir=False, **k):
+    poser("voiture_blanche", (0, 0, 0))
+    fiche = {x["nom"]: x for x in json.load(open(os.path.join(SORTIE, "manifeste.json"), encoding="utf-8"))["modeles"]}["voiture_blanche"]
+    for i, p in enumerate(fiche["portes"]):
+        poser("voiture_blanche_porte", p["pivot"], math.radians(p["vantail_rot_z"] - (ouverte if i == 0 else 0)))
+    ajouter(grille_maille(np.array([[(x, y, 0.0) for x in np.linspace(-300, 300, 20)] for y in np.linspace(-300, 300, 20)])), (150, 142, 128), "Limestone", "pierre_lisse")
+    for p in joueurs:
+        joueur(p, 0.5)
+    if soir:
+        k.update(soleil=0.7, couleur=(0.8, 0.85, 1), ciel=((0.16, 0.2, 0.3), (0.5, 0.5, 0.52)), ambiance=0.6)
+    rendre(f, cam, cible, focale, RES, ECH, **k)
+
+
+def voiture_a(f):
+    _voiture(f, (21, -25, 9), (0, -2.5, 6), 32, ((8.5, 2, 0),))
+
+
+def voiture_b(f):
+    _voiture(f, (30, 0, 7), (0, -2.8, 6.2), 34, ((7.5, -9, 0),))
+
+
+def voiture_c(f):
+    _voiture(f, (-17, 22, 11), (0, 0, 6), 31)
+
+
+def voiture_d(f):
+    _voiture(f, (12, -7.5, 8), (1.5, 0.6, 6.6), 27, (), 95)
+
+
+def voiture_e(f):
+    _voiture(f, (9.5, 3.6, 6.8), (3.2, 0, 7), 30)
+
+
+def voiture_f(f):
+    _voiture(f, (7, -30, 5), (0, 0, 7), 34, (), 0, 0, True)
+
+
+PLANCHES = {"voiture_blanche": ("voiture_a", "voiture_b", "voiture_c", "voiture_d", "voiture_e", "voiture_f"),
+            "lueurs": ("lueurs_champ", "lueurs_soir", "lueurs_pierres", "lueurs_autel", "lueurs_tombees", "lueurs_passerelle"),
+            "pont_casse": ("pont_a", "pont_b", "pont_c", "pont_d", "pont_e", "pont_f"),
+            "ferme_brulee": ("ferme_a", "ferme_b", "ferme_c", "ferme_forge", "ferme_montant", "ferme_haut"),
             "tour_haute_garde": ("tour_a", "tour_b", "tour_c", "tour_d", "tour_porte", "tour_loin")}
 
 

@@ -1,6 +1,25 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Ferme brûlée, pont cassé en trois états, tour corrigée",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "ferme_brulee",
+   "pont_casse",
+   "pont_casse_chantier",
+   "pont_casse_repare",
+   "tour_haute_garde"
+  ],
+  "apercus": [
+   "val_daube_nature_ferme_brulee.png",
+   "val_daube_nature_pont_casse.png",
+   "val_daube_nature_tour_haute_garde.png"
+  ],
+  "date": "26/12",
+  "note": "Tour à reprendre : lierre à deux faces, 274 boîtes au lieu de 383. Pont : trois états de même origine, à échanger sur place ; le cassé ne se traverse pas (voulu)"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Maisons du boulanger, de la lavandière et du berger",
   "domaine": "val_daube_maisons_c",
   "modeles": [
@@ -54,19 +73,6 @@
   ],
   "date": "26/12",
   "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
- },
- {
-  "statut": "PRÊT",
-  "lot": "Tour de Haute-Garde, visitable jusqu'à la guette",
-  "domaine": "val_daube_nature",
-  "modeles": [
-   "tour_haute_garde"
-  ],
-  "apercus": [
-   "val_daube_nature_tour_haute_garde.png"
-  ],
-  "date": "26/12",
-  "note": "Repère géant, avec LOD1 et LOD2. Position prévue (-3190, 3190). niveau_sol : tout ce qui est dessous s'enterre. 383 boîtes de collision : à regrouper si c'est trop lourd"
  },
  {
   "statut": "PRÊT",

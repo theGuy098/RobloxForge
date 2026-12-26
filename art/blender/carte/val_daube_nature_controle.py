@@ -12,7 +12,7 @@ import numpy as np
 
 DOS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "export", "carte", "val_daube_nature")
 TYPES = {5121: ("B", 1), 5123: ("<u2", 2), 5125: ("<u4", 4), 5126: ("<f4", 4)}
-NOMS = {"Rock", "RockB", "Trim", "Accent", "Moss", "Earth", "Wood", "Stone", "Wall", "Roof", "Glow", "Glass", "Foliage_A", "Foliage_B", "Trunk", "Water", "Cloth"}
+NOMS = {"Rock", "RockB", "Trim", "Accent", "Moss", "Earth", "Wood", "Stone", "Wall", "Roof", "Glow", "Glass", "Foliage_A", "Foliage_B", "Trunk", "Water", "Cloth", "Paper", "Fleur_A", "Fleur_B"}
 
 
 def lire(chemin):

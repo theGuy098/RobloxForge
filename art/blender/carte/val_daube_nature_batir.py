@@ -184,26 +184,43 @@ def lierre(M, piece, bvh, depart, haut, rng, n=26, larg=5.0, t=(0.7, 1.4)):
                                                              @ Euler((rng.uniform(-.3, .3), rng.uniform(-.1, .5), -math.pi / 2 + rng.uniform(-1, 1))).to_matrix().to_4x4()))
 
 
-def grimpe(M, piece, bvh, pieds, haut, rng, n=6, t=(0.55, 0.95), tige=None, dense=3):
-    """Lierre qui pousse : des tiges partent du pied, suivent la surface et portent leurs feuilles serrées (plus petites en haut)."""
+def petite_feuille(e):
+    """Feuille de lierre en losange plié, deux faces (4 triangles)."""
+    V = [(0, 0, 0), (e * 0.4, e * 0.46, e * 0.12), (e, 0, -e * 0.08), (e * 0.4, -e * 0.46, e * 0.12)]
+    return deux_faces(V, [(0, 2, 1), (0, 3, 2)])
+
+
+def grimpe(M, piece, bvh, pieds, haut, rng, n=6, t=(0.32, 0.5), tige=None, dense=7, large=1.0):
+    """Lierre qui pousse : des tiges partent du pied, suivent la surface et portent leurs feuilles serrées (plus petites en haut).
+    Feuilles de 0,2 à 0,5 stud : règle du créateur."""
     a, b = Vector(pieds[0]), Vector(pieds[1])
     for k in range(n):
         p = a.lerp(b, (k + rng.random()) / n)
         h1 = haut * rng.uniform(0.35, 1.0) * (0.55 + 0.45 * math.sin(math.pi * (k + 0.5) / n))
         dx, pts, z = rng.uniform(-.3, .3), [], 0.0
+        dehors = None                    # direction du dehors, lissée : les joints entre les pierres n'attirent pas la tige
         while z < h1:
-            h, no, _, d = bvh.find_nearest(p)
-            if h is None or d > 3:
+            if dehors is None:
+                h, no, _, d = bvh.find_nearest(p)
+                if h is None or d > 4:
+                    break
+                dehors = (p - h) if (p - h).length > 0.05 else no
+                dehors = Vector((dehors.x, dehors.y, 0)).normalized()
+            h, no, _, d = bvh.ray_cast(p + dehors * 2.0, -dehors, 4.5)
+            if h is None:
                 break
+            if no.dot(dehors) > 0.6:
+                dehors = (dehors * 0.6 + Vector((no.x, no.y, 0)) * 0.4).normalized()
+            no = dehors
             q = h + no * 0.1
             pts.append(tuple(q))
             u = z / h1
             r = no.to_track_quat("Z", "Y").to_matrix().to_4x4()
             for _k in range(max(1, round(dense * (1.15 - u) + rng.uniform(-.4, .4)))):
-                e = rng.uniform(*t) * (1.15 - 0.55 * u)
-                et = 1.5 * (1.1 - u)
-                m = Matrix.Translation(q + no * rng.uniform(0.02, 0.16) + r.to_3x3() @ Vector((rng.uniform(-et, et), rng.uniform(-.6, .6), 0))) @ r
-                M.met(piece, feuille(e, e * 0.85, 0.12, 0.1).va(m @ Euler((rng.uniform(-.2, .2), rng.uniform(0, .4), -math.pi / 2 + rng.uniform(-.9, .9))).to_matrix().to_4x4()))
+                e = rng.uniform(*t) * (1.0 - 0.35 * u)
+                et = large * (1.1 - 0.8 * u)
+                m = Matrix.Translation(q + no * rng.uniform(0.02, 0.16) + r.to_3x3() @ Vector((rng.uniform(-et, et), rng.uniform(-.45, .45), 0))) @ r
+                M.met(piece, petite_feuille(e).va(m @ Euler((rng.uniform(-.2, .2), rng.uniform(0, .4), -math.pi / 2 + rng.uniform(-.9, .9))).to_matrix().to_4x4()))
             lat = no.cross(Vector((0, 0, 1)))
             dx = 0.75 * dx + rng.uniform(-.35, .35)
             if lat.length > 0.3:
@@ -270,7 +287,7 @@ def col_mur(M, f, ep, s0, s1, z0, haut, n, retrait=0.0, dehors=0.0):
         M.col((c.x, c.y, (z0 + h) / 2), (larg, ((p + q) / 2 - (p2 + q2) / 2).length, h - z0), math.atan2(d.y, d.x))
 
 
-def col_ruine(M, f, ep, haut, z0=0.0, baies=(), pas=3.0, retrait=0.3):
+def col_ruine(M, f, ep, haut, z0=0.0, baies=(), pas=4.5, retrait=0.3):
     """Collisions d'un mur droit ruiné ; haut(s) = crête ; baies = [(centre, demi-largeur, bas, haut)] laissées vides."""
     bords = sorted({0.0, f.L} | {min(max(c + k * w, 0), f.L) for c, w, _, _ in baies for k in (-1, 1)})
     for a, b in zip(bords, bords[1:]):
@@ -391,7 +408,7 @@ def drapeau(M, piece, p, l, h, rng, rz=0.0, usure=0.5, n=14):
     k = np.logical_and.accumulate(u[:-1, :-1] + usure * 0.35 * b < 1 - 0.25 * usure, axis=1).ravel()   # jamais de lambeau détaché
     m.F = [f for f, o in zip(m.F, k) if o]
     m = compacter(m)
-    m.F += [f[::-1] for f in m.F]
+    # une seule nappe : `etancher` lui donne son envers à l'export
     M.met(piece, m.place(p, rz))
 
 

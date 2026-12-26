@@ -6,7 +6,7 @@ AUBE = ["prairie_vallonnee", "bocage_agricole"]
 P_ = {
     "Stone": (PIERRE, "Limestone", "pierre_lisse"), "RockB": (PIERRE_B, "Limestone", "pierre_lisse"), "Wood": (BOIS_GRIS, "Wood", "bois"),
     "Trim": ((84, 78, 74), "Metal", "metal_martele"), "Foliage_A": ((86, 112, 58), "Grass", None), "Accent": ((138, 62, 48), "Fabric", None),
-    "Glow": (LUEUR, "Neon", None), "Moss": ((140, 142, 90), "Grass", "gazon"), "Cloth": ((222, 212, 190), "Fabric", None),
+    "Glow": ((206, 156, 88), "Neon", None), "Moss": ((140, 142, 90), "Grass", "gazon"), "Cloth": ((222, 212, 190), "Fabric", None),
 }
 
 
@@ -94,8 +94,8 @@ def tour_haute_garde():
         a = math.degrees((s / RP - math.pi / 2) % TAU)
         return z < HC(a) and (z < 63.6 or merlon(s))
     mur(M, fpz, 67.5, 2.0, cren, pierres=("Stone", "Stone", "RockB"), rang=(1.8, 2.3), long_=(2.4, 4.4), z0=58.2, ferme=True)
-    for i in range(48):          # collisions du parapet : appui continu, puis merlons
-        s0, s1 = fpz.L * i / 48, fpz.L * (i + 1) / 48
+    for i in range(24):          # collisions du parapet : appui continu, puis merlons
+        s0, s1 = fpz.L * i / 24, fpz.L * (i + 1) / 24
         a = math.degrees(((s0 + s1) / 2 / RP - math.pi / 2) % TAU)
         if HC(a) > 60:
             col_mur(M, fpz, 2.0, s0, s1, 58.2, min(HC(a), 63.7), 1, dehors=0.2)
@@ -103,7 +103,7 @@ def tour_haute_garde():
         s0, s1 = 9.7 * k, min(9.7 * k + 6.2, fpz.L)
         a = math.degrees(((s0 + s1) / 2 / RP - math.pi / 2) % TAU)
         if HC(a) > 66 and s1 - s0 > 1:
-            col_mur(M, fpz, 2.0, s0, s1, 63.6, 67.3, 2, dehors=0.2)
+            col_mur(M, fpz, 2.0, s0, s1, 63.6, 67.3, 1, dehors=0.2)
     # escalier : dalles encastrées dans le mur, noyau vide
     A0, TOT, N = -50, 464, 58
     larg = 5.2
@@ -113,7 +113,7 @@ def tour_haute_garde():
         M.met("Stone" if i % 5 else "RockB", m)
         if i % 2 == 0:
             M.met("RockB", bloc(rng, 2.4, 1.0, 1.0, 0, 0.08).place((RI - 0.9, 0, z - 1.4)).va(Matrix.Rotation(a, 4, "Z")))
-    nr = 29
+    nr = 24
     for i in range(nr):
         a0, a1 = dg(A0 + TOT * i / nr), dg(A0 + TOT * (i + 1) / nr)
         z0, z1 = ZP * i / nr, ZP * (i + 1) / nr
@@ -159,7 +159,7 @@ def tour_haute_garde():
         a, b = (max(-x, -9 + rng.uniform(-2, 2)), y, ZP - 1.25), (x if abs(y) > 7 else 8.6, y, ZP - 1.25)
         M.solide("Wood", poutre(a, b, 1.0, 1.3))
     dallage(M, ("Stone", "Stone", "RockB"), sol_haut, -RI - 1, -RI - 1, RI + 1, RI + 1, ZP, rng, (2.4, 4.2), 0.6, ferme=True)
-    M.zone(sol_haut, -15, -15, 15, 15, ZP, 0.8)
+    M.zone(sol_haut, -15, -15, 15, 15, ZP, 0.8, 1.5)
     # garde-corps de fortune du côté effondré
     G = [(-9.5, 9.6), (-7.2, 4.6), (-6.4, -1.6), (-6.6, -7.4), (-4.6, -11.4)]
     for x, y in G:
@@ -200,28 +200,28 @@ def tour_haute_garde():
     eboulis_solide(M, ("Stone", "RockB"), (-25, 2), 14, 52, rng, (1.2, 3.8), -0.4)
     eboulis_solide(M, ("Stone", "RockB"), (-5, 1), 5, 12, rng, (0.7, 1.7), 0.1)
     b = Maille(np.zeros((0, 3)), []).plus(M.piece("Stone")).bvh()
-    for a0, a1, h, n in ((300, 334, 44, 8), (48, 74, 30, 5), (228, 243, 22, 4)):
-        grimpe(M, "Foliage_A", b, [((RO + 3) * math.cos(dg(q)), (RO + 3) * math.sin(dg(q)), 0.2) for q in (a0, a1)], h, rng, n, (0.8, 1.3), dense=2)
+    for a0, a1, h, n in ((302, 326, 34, 3), (246, 258, 20, 2)):
+        grimpe(M, "Foliage_A", b, [((RO + 3) * math.cos(dg(q)), (RO + 3) * math.sin(dg(q)), 0.2) for q in (a0, a1)], h, rng, n + 2, dense=6)
     mousse(M, ("Stone", "RockB"), 0.75, 0.36, 5, 0.06, 1300)
-    # collisions du fût : 32 pans, porte libre, pied évasé
+    # collisions du fût : 20 pans, porte libre, pied évasé
     fm = rond((0, 0), RO, dg(-90), dg(270))
-    for i in range(32):
-        s0, s1 = fm.L * (i - 0.5) / 32, fm.L * (i + 0.5) / 32
-        a = (-90 + 360 * i / 32) % 360
+    for i in range(20):
+        s0, s1 = fm.L * (i - 0.5) / 20, fm.L * (i + 0.5) / 20
+        a = (-90 + 360 * i / 20) % 360
         haut = lambda s: HT(math.degrees((s / RO - math.pi / 2) % TAU))  # noqa: E731
         if i == 0:
             col_mur(M, fm, EP + 0.4, -3.15, 3.15, 9.5, 59, 1, dehors=0.2)
             continue
-        if i in (1, 31):
+        if i in (1, 19):
             s0, s1 = (3.15, s1) if i == 1 else (s0, fm.L - 3.15)
         col_mur(M, fm, EP + 0.4, s0, s1, FO, haut, 1, dehors=0.25)
-        for z0, z1, e in ((FO, 2.6, 2.6), (2.6, 5.4, 1.5), (5.4, 8.4, 0.7)):
+        for z0, z1, e in ((FO, 3.4, 2.3), (3.4, 8.4, 1.0)):
             col_mur(M, fm, 0, s0, s1, z0, z1, 1, dehors=e)
     M.points.update(depart=[0, -30, 0], porte=[0, -RO - 1, 0], acces_demi_etage=[-3, -1, zm], acces_plateforme=[0, 2, ZP], acces_guette=[0, -16, ZP], acces_banc=[0.5, 9.0, ZP], feu=[c[0], c[1], ZP + 4.4],
                     drapeau=[-4.1, 15.6, ZP + 24.6])
     M.info["portes"] = [dict(nom="entree", position=[0, -RO, 0], largeur=6.2, hauteur=9.4, vantail=None, note="embrasure libre, vieux vantail posé contre le mur")]
     M.info["visitable"] = True
-    plafonner(M, 9000)
+    plafonner(M, 8200)
     M.info["niveau_sol"] = round(M.poser_au_sol(), 2)
     for p in M.info["portes"]:
         p["position"][2] = M.info["niveau_sol"]
@@ -325,7 +325,7 @@ def guette(M, rng, RO, ZP):
     etoffe(M, "Accent", pli, 5, 19, rng, 0.12, 12, 18, 0.4)
     M.met("Trim", tube([(cx + (R + 0.8) * math.cos(dg(a)), cy + (R + 0.8) * math.sin(dg(a)), 63.5) for a in np.linspace(242, 298, 8)], 0.16, 6))
     # collisions : pans autour de l'entrée, encorbellement, toit
-    n = 16
+    n = 10
     for i in range(1, n):
         s0, s1 = f.L * (i - 0.5) / n, f.L * (i + 0.5) / n
         s0, s1 = max(s0, 2.35), min(s1, f.L - 2.35)
@@ -333,14 +333,14 @@ def guette(M, rng, RO, ZP):
         col_mur(M, f, ep + 0.1, s0, s1, 52, 79.6 - 9 * float(bosse(d, 118, 34)), 1, dehors=0.15)
     for z0, z1, r in ((44, 47.5, 2.6), (47.5, 52, 4.6)):
         M.col((cx, cy - r / 2, (z0 + z1) / 2), (r * 1.6, r, z1 - z0))
-    for j in range(5):
-        r, z = pr(j / 5 + 0.1)
-        h = (ZS - ZT) / 5
+    for j in range(3):
+        r, z = pr(j / 3 + 0.16)
+        h = (ZS - ZT) / 3
         for k in range(8):
             a = TAU * k / 8
-            if not perce(a, j / 5 + 0.1) and r > 1.2:
+            if not perce(a, j / 3 + 0.16) and r > 1.8:
                 M.col((cx + (r - 0.4) * math.cos(a), cy + (r - 0.4) * math.sin(a), z), (0.9, 2 * r * math.tan(math.pi / 8) * 0.92, h), a, 0, -math.atan2(RT, ZS - ZT))
-        if r <= 1.6:
+        if r <= 1.8:
             M.col((cx, cy, z), (r * 1.6, r * 1.6, h))
 
 
@@ -415,7 +415,10 @@ def ferme_brulee():
             x = x1 - 1.5 - i * 1.7
             k = max(0.25, 1 - (i / 9) ** 1.5 * rng.uniform(0.6, 1.1)) if i > 3 else 1.0
             a, b = Vector((x, s * (W / 2 + 1.4), ZT - 1.2)), Vector((x, 0, ZF + 0.5))
-            M.solide("Wood", poutre(a, a.lerp(b, k), 0.38, 0.5, 0.06))
+            M.met("Wood", poutre(a, a.lerp(b, k), 0.38, 0.5, 0.06))
+    for s in (-1, 1):                # un pan de chevrons serrés = une seule boîte inclinée
+        a, b = Vector((x1 - 5.2, s * (W / 2 + 1.4), ZT - 1.2)), Vector((x1 - 5.2, 0, ZF + 0.5))
+        M.rampe(a + Vector((0, 0, 0.2)), b, 7.6, 0.6)
     for a, b in (((-19, -9, 0.5), (-6, 6, 11.5)), ((-13, 9, 0.4), (-2, -5, 1.0)), ((2, 9.5, 6.4), (9, -2, 0.6)), ((-17, 3, 0.5), (-9, -6, 0.9)), ((-8, 10, 11), (-1, 2, 0.5))):
         M.solide("Wood", poutre(a, b, 0.95, 1.1))
     # sol : dalles sous la cendre, gravats
@@ -427,8 +430,8 @@ def ferme_brulee():
     pres = np.minimum(np.hypot(X - (x0 + porte), (Y - y0) * 0.7), np.hypot((X - x0) * 0.7, Y))
     M.met("RockB", coque(np.stack([X, Y, 0.12 + 0.2 * b_ + 0.75 * bord ** 2 * lisse(4, 8, pres)], 2), 0.5))
     M.col((0, 0, -0.4), (L - 2 * EP, W - 2 * EP, 1.2))
-    eboulis_solide(M, ("Stone", "RockB"), (8, -13), 6, 22, rng, (0.7, 1.9))
-    eboulis_solide(M, ("Stone", "RockB"), (6, 12.5), 6, 18, rng, (0.7, 1.9))
+    eboulis_solide(M, ("Stone", "RockB"), (8, -13), 6, 22, rng, (0.7, 1.9), mini=1.8)
+    eboulis_solide(M, ("Stone", "RockB"), (6, 12.5), 6, 18, rng, (0.7, 1.9), mini=1.8)
     # intérieur : table brûlée, deux bancs dont un renversé, lit de fer, coffre
     M.solide("Wood", *(planche(rng, 7.6 - (i == 2) * 3, 1.1, 0.35).place((9 - (i == 2) * 1.4, -1.1 + i * 1.12, 3.0), 0.03) for i in range(3)))
     for x, y in ((5.8, -1), (12.2, -1), (5.8, 1.1), (12.2, 1.1)):
@@ -492,9 +495,9 @@ def ferme_brulee():
             M.met("Cloth", boite((0.24, 0.15, 0.05)).place(tuple(q + Vector((0.15 * math.cos(TAU * k / 5), 0.15 * math.sin(TAU * k / 5), 0.05))), TAU * k / 5, 0, -0.35))
     # la nature revient : herbes, ronces, lierre sur le pignon
     b = Maille(np.zeros((0, 3)), []).plus(M.piece("Stone"), M.piece("RockB")).bvh()
-    grimpe(M, "Foliage_A", b, ((x1 + 0.6, -2, 0.2), (x1 + 0.6, 10, 0.2)), 24, rng, 9, (0.7, 1.2), dense=3)
-    grimpe(M, "Foliage_A", b, ((x0 + 3, y1 + 0.6, 0.2), (x0 + 12, y1 + 0.6, 0.2)), 11, rng, 5, (0.7, 1.1), dense=3)
-    grimpe(M, "Foliage_A", b, ((x0 + 1, y0 - 0.6, 0.2), (x0 + 6, y0 - 0.6, 0.2)), 9, rng, 3, (0.7, 1.1), dense=3)
+    grimpe(M, "Foliage_A", b, ((x1 + 0.6, -2, 0.2), (x1 + 0.6, 10, 0.2)), 24, rng, 9, dense=5)
+    grimpe(M, "Foliage_A", b, ((x0 + 3, y1 + 0.6, 0.2), (x0 + 12, y1 + 0.6, 0.2)), 11, rng, 6, dense=5)
+    grimpe(M, "Foliage_A", b, ((x0 + 1, y0 - 0.6, 0.2), (x0 + 6, y0 - 0.6, 0.2)), 9, rng, 4, dense=5)
     libre = lambda x, y: (abs(x - (x0 + porte)) < 4 and y < y0 + 6) or (abs(y) < 3 and abs(x - x0) < 5) or math.hypot(x - fx, y - 3) < 5  # noqa: E731
     for i in range(70):           # herbes hautes au pied des murs, dans la salle ouverte au ciel, et achillées blanches
         if i % 3:
@@ -503,7 +506,7 @@ def ferme_brulee():
             x, y = rng.uniform(x0 - 15, x1 - 14), rng.uniform(y0 + 3, y1 - 3)
         if libre(x, y):
             continue
-        touffe(M, "Foliage_A", (x, y, 0.1), rng, 8, (0.8, 2.4), 0.15, 0.4)
+        touffe(M, "Foliage_A", (x, y, 0.1), rng, 8, (1.2, 3.2), 0.22, 0.55)
         if i % 4 == 0:
             for _k in range(2):
                 q, h = (x + rng.uniform(-.7, .7), y + rng.uniform(-.7, .7)), rng.uniform(1.7, 2.5)
@@ -531,9 +534,9 @@ def ferme_brulee():
 
 def pont(etat):
     """etat : casse, chantier, repare. Mêmes dimensions, mêmes culées : on remplace l'un par l'autre."""
-    neuf = ((206, 194, 168), "Limestone", "pierre_lisse")
-    noms = {"casse": ("Stone", "RockB", "Moss", "Wood", "Foliage_A"), "chantier": ("Stone", "RockB", "Wood", "Trim", "Foliage_A"), "repare": ("Stone", "RockB", "Moss", "Trim", "Glow")}[etat]
-    M = Modele(f"pont_aube_{etat}", mats(*noms, Accent=neuf), 30)
+    neuf = ((198, 186, 160), "Limestone", "pierre_lisse")
+    noms = {"casse": ("Stone", "RockB", "Moss", "Wood", "Foliage_A"), "chantier": ("Stone", "RockB", "Wood", "Trim", "Foliage_A", "Cloth"), "repare": ("Stone", "RockB", "Moss", "Trim", "Glow", "Foliage_A")}[etat]
+    M = Modele("pont_casse" + {"casse": "", "chantier": "_chantier", "repare": "_repare"}[etat], mats(*noms, Accent=neuf), 30)
     rng = graine("pont_aube")                    # même hasard : mêmes vieilles pierres dans les trois états
     LX, W2, ZB = 48.0, 8.0, 14.0                 # demi-longueur, demi-largeur, niveau de la berge
     zt = lambda x: ZB + 4.2 * (1 - (x / LX) ** 2)  # tablier en dos d'âne  # noqa: E731
@@ -604,15 +607,15 @@ def pont(etat):
             m.V[:, 0] *= np.where(m.V[:, 1] * s > 0, 0.3, 1.0) * np.where(up, 0.35, 1)
             m.V[up, 1] = -s * 1.6
             M.met("Stone", m.place((x, s * (W2 + 1.6), 11.3)))
-        M.met("RockB", boite((6.6, 2 * W2 + 3, 0.9), 0.2).place((x, 0, 0.45)))
+        M.solide("RockB", boite((6.6, 2 * W2 + 3, 3.5), 0.2).place((x, 0, -0.85)))
     for sx in (-1, 1):
-        M.met("RockB", boite((8, 2 * W2 - 0.4, ZB - 0.3), 0).place((sx * (LX + 3.6), 0, (ZB - 0.3) / 2)))
+        M.met("RockB", boite((8, 2 * W2 - 0.4, ZB + 2.3), 0).place((sx * (LX + 3.6), 0, (ZB - 0.3 - 2.6) / 2)))
     # pavage
     def pave(x, y):
         return abs(y) < W2 - 1.0
     for p, cond in (("vieux", lambda x, y: pave(x, y) and not dans_breche(x, 17 + y * 0.6)),) + ((("neuf", lambda x, y: pave(x, y) and dans_breche(x, 17 + y * 0.6)),) if not casse else ()):
         dallage(M, ("RockB", "Stone", "RockB") if p == "vieux" else "Accent", cond, -LX - 7, -W2 + 1, LX + 7, W2 - 1, lambda x, y: zt(max(-LX, min(LX, x))) + 0.1, graine("pave" + p), (2.0, 3.4), 0.7, 0.16)
-    for x0, x1 in ((-LX - 7, cg - 1.5), (cd + 1.5, LX + 7)) if casse else ((-LX - 7, LX + 7),):   # remplissage sous le pavage
+    for x0, x1 in ((-LX - 7, cg - 0.6), (cd + 0.6, LX + 7)) if casse else ((-LX - 7, LX + 7),):   # remplissage sous le pavage
         X = np.linspace(x0, x1, 22)
         Z = np.array([zt(max(-LX, min(LX, x))) - 0.45 for x in X])
         P = np.array([[(x, y, z) for x, z in zip(X, Z)] for y in (-W2 + 0.4, W2 - 0.4)])
@@ -621,10 +624,30 @@ def pont(etat):
             if b > a:
                 za, zb = (zt(max(-LX, min(LX, q))) + 0.1 for q in (a, b))
                 M.rampe((a - 0.3, 0, za), (b + 0.3, 0, zb), 2 * W2, 2.0)
+        n = max(3, round((x1 - x0) / 11))
+        for i in range(n):                        # parapets, par tronçons qui suivent le dos d'âne
+            a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
+            za, zb = (zt(max(-LX, min(LX, q))) for q in (a, b))
+            for s in (-1, 1):
+                M.col(((a + b) / 2, s * (W2 - 0.4), (za + zb) / 2 + 1.0), (math.dist((a, za), (b, zb)) + 0.2, 1.9, 4.2), 0, 0, -math.atan2(zb - za, b - a))
+    for sx in (-1, 1):
         for s in (-1, 1):
-            M.col(((x0 + x1) / 2, s * (W2 - 0.5), ZB + 4), (x1 - x0, 1.4, 9))
+            M.col((sx * (LX + 5.6), s * (W2 - 0.3), ZB + 3.2), (2.8, 2.8, 8.4))
+    for z in (-0.6, 3.2, 7.0, 10.8, 14.4):        # maçonnerie sous le tablier : piles, tympans, culées
+        X = np.arange(-LX - 7, LX + 7.01, 0.5)
+        plein = [z + 1.9 < zt(max(-LX, min(LX, x))) - 0.2 and not vide(x, z) and not (casse and dans_breche(x, z)) for x in X] + [False]
+        d = None
+        for i, o in enumerate(plein):
+            if o and d is None:
+                d = X[i]
+            elif not o and d is not None:
+                if X[i - 1] - d > 0.9:
+                    M.col(((d + X[i - 1]) / 2, 0, z), (X[i - 1] - d, 2 * W2 + 0.3, 3.8))
+                d = None
+    for x in (-16.2, 16.2):
+        M.col((x, 0, 5.2), (4.4, 2 * W2 + 6, 10.5))
     if casse:                                     # pierres dans le lit, coupes déchiquetées
-        eboulis(M, ("Stone", "RockB"), (0, 1), 13, 46 if etat == "casse" else 16, graine("chute"), (1.2, 3.6))
+        eboulis_solide(M, ("Stone", "RockB"), (0, 1), 13, 46 if etat == "casse" else 16, graine("chute"), (1.2, 3.6), mini=2.2)
         for x, q in ((cg - 1.5, 1), (cd + 1.5, -1)):
             for _ in range(16):
                 M.met(rng.choice(("Stone", "RockB")), bloc(rng, rng.uniform(1.6, 3.4), rng.uniform(1.4, 2.6), rng.uniform(1, 1.8), 0.2, 0.15).place(
@@ -652,16 +675,12 @@ def pont(etat):
         mousse(M, ("Stone", "RockB"), 0.75, 0.36, 5, 0.06, 2600)
     if "Foliage_A" in M.mats:
         b = M.piece("Stone").bvh()
-        for x, y, h, n in ((-38, -W2, 9, 46), (36, -W2, 8, 40), (-20, W2, 7, 34), (22, W2, 9, 40)):
-            lierre(M, "Foliage_A", b, (x, y, 7), h, rng, n, 6, (0.7, 1.3))
-        for _ in range(30):
-            sx = rng.choice((-1, 1))
-            touffe(M, "Foliage_A", (sx * (LX + rng.uniform(0, 8)), rng.choice((-1, 1)) * (W2 + rng.uniform(0.3, 2)), ZB), rng, 5, (1, 2.6))
+        for x, y, h, n in ((-39, -W2 - 1, 11, 8), (36, -W2 - 1, 10, 7), (-37, W2 + 1, 12, 8), (41, W2 + 1, 9, 6)):
+            grimpe(M, "Foliage_A", b, ((x - 4, y, 4.5), (x + 4, y, 4.5)), h, graine(f"lierre{x}"), n)
     M.points.update(depart=[-LX - 6, 0, ZB], **{("acces_rive_est" if etat != "casse" else "rive_est"): [LX + 5, 0, ZB]}, milieu=[0, 0, zt(0)])
-    M.info.update(niveau_sol=ZB, niveau_eau=4.0, vide=[[-LX, -40, LX, 40]], passage={"casse": "fermé", "chantier": "passerelle étroite", "repare": "ouvert"}[etat])
+    M.info.update(niveau_sol=ZB + 2.6, niveau_eau=6.6, visitable=True, etat=etat, vide=[[-LX, -40, LX, 40]], passage={"casse": "fermé", "chantier": "passerelle étroite", "repare": "ouvert"}[etat])
     plafonner(M)
-    a, z = M.bornes()
-    print("  bas", a[2])
+    M.decaler(2.6)                               # fondations enterrées ; même décalage pour les trois états
     return M
 
 
@@ -690,10 +709,14 @@ def chantier(M, rng, zt, arche, cg, cd, W2, ZB):
             M.met("Wood", poutre(p, q, 0.6, 0.9, 0))
         M.met("Wood", poutre((c - r + 0.4, y, n), (c + r - 0.4, y, n), 0.7, 0.9, 0))
         for x in (-6.5, 0, 6.5):
-            M.met("Wood", poutre((c + x, y, 0), (c + x, y, n + math.sqrt((r - 1.2) ** 2 - x * x)), 0.7, 0.7, 0))
+            M.solide("Wood", poutre((c + x, y, 0), (c + x, y, n + math.sqrt((r - 1.2) ** 2 - x * x)), 0.7, 0.7, 0))
         M.met("Wood", poutre((c - 6.5, y, n), (c, y, n + r - 1.5), 0.45, 0.5, 0), poutre((c + 6.5, y, n), (c, y, n + r - 1.5), 0.45, 0.5, 0))
     for a in np.linspace(0.12, math.pi - 0.12, 24):
         M.met("Wood", planche(rng, 2 * W2 - 0.6, 1.25, 0.3).va(Matrix.Translation((c + (r - 0.25) * math.cos(a), 0, n + (r - 0.25) * math.sin(a))) @ Matrix.Rotation(-(a - math.pi / 2), 4, "Y") @ Matrix.Rotation(math.pi / 2, 4, "Z")))
+    for i in range(8):
+        a = math.pi * (i + 0.5) / 8
+        q = r - 0.25
+        M.col((c + q * math.cos(a), 0, n + q * math.sin(a)), (0.5, 2 * W2 - 0.6, 2 * q * math.tan(math.pi / 16)), 0, 0, -a)
     # premiers claveaux neufs qui remontent des deux côtés
     for s in (-1, 1):
         g = lambda q, d, z, s=s: Vector((q, s * (W2 + d), z))  # noqa: E731
@@ -721,7 +744,7 @@ def chantier(M, rng, zt, arche, cg, cd, W2, ZB):
     y = -W2 - 3.2
     for x in (-11, -4, 4, 11):
         for yy in (y - 1.6, y + 1.6):
-            M.met("Wood", rondin(rng, (x, yy, 0), (x + rng.uniform(-.2, .2), yy, 22 + rng.uniform(-1, 2)), 0.3, 0.22, 6, 3))
+            M.solide("Wood", rondin(rng, (x, yy, 0), (x + rng.uniform(-.2, .2), yy, 22 + rng.uniform(-1, 2)), 0.3, 0.22, 6, 3))
         for z in (7, 14.5):
             M.met("Wood", rondin(rng, (x, y - 2.4, z), (x, y + 2.4, z), 0.22, 0.2, 5, 2))
     for z in (7.4, 14.9):
@@ -738,11 +761,11 @@ def chantier(M, rng, zt, arche, cg, cd, W2, ZB):
     # chèvre de levage avec treuil et claveau suspendu
     gx, gz = cd + 9.5, zt(cd + 9.5)
     for y_ in (-4.4, 4.4):
-        M.met("Wood", poutre((gx, y_ * 1.0 - 0.6, gz), (gx - 7.5, 0 - 0.6 + y_ * 0.06, gz + 17), 0.8, 0.8))
-    M.met("Wood", poutre((gx + 8, -0.6, gz - 0.4), (gx - 7.2, -0.6, gz + 16.6), 0.6, 0.6), poutre((gx - 1.2, -4.6, gz + 3), (gx - 1.2, 3.4, gz + 3), 0.9, 0.9))
+        M.solide("Wood", poutre((gx, y_ * 1.0 - 0.6, gz), (gx - 7.5, 0 - 0.6 + y_ * 0.06, gz + 17), 0.8, 0.8))
+    M.solide("Wood", poutre((gx + 8, -0.6, gz - 0.4), (gx - 7.2, -0.6, gz + 16.6), 0.6, 0.6), poutre((gx - 1.2, -4.6, gz + 3), (gx - 1.2, 3.4, gz + 3), 0.9, 0.9))
     M.met("Trim", tour([(0.01, -0.4), (1.1, -0.4), (1.1, -0.25), (0.8, -0.1), (0.8, 0.1), (1.1, 0.25), (1.1, 0.4), (0.01, 0.4)], 14).va(Matrix.Translation((gx - 7.5, -0.6, gz + 15.9)) @ Matrix.Rotation(math.pi / 2, 4, "X")))
     M.met("Trim", corde([(gx - 8.2, -0.6, gz + 16), (gx - 8.2, -0.6, gz + 6)], 0.12), corde([(gx - 6.8, -0.6, gz + 16), (gx - 1.2, -0.6, gz + 3.4)], 0.12))
-    M.met("Accent", bloc(rng, 2.8, 1.6, 1.9, 0.18, 0.05).place((gx - 8.2, -0.6, gz + 4.6), 0.4))
+    M.solide("Accent", bloc(rng, 2.8, 1.6, 1.9, 0.18, 0.05).place((gx - 8.2, -0.6, gz + 4.6), 0.4))
     M.met("Trim", tube([(gx - 9.6, -0.6, gz + 3.5), (gx - 9.0, -0.6, gz + 5.7), (gx - 8.2, -0.6, gz + 6.4), (gx - 7.4, -0.6, gz + 5.7), (gx - 6.8, -0.6, gz + 3.5)], 0.1, 5))
     # pierres neuves taillées, en piles sur la rive ouest, outils
     for i in range(3):
@@ -760,12 +783,12 @@ def lot_aube(only):
     for nom, fn, biomes, note, usage in (
             ("tour_haute_garde", tour_haute_garde, AUBE, "Tour de guet ruinée ; porte et guette vers -Y, banc et table d'orientation vers +Y (nord, Auréval). Poser à (-3190, 3190), rot_z = 0.", "unique"),
             ("ferme_brulee", ferme_brulee, AUBE, "Ferme brûlée, incendie ancien ; façade vers -Y, appentis de forge à l'ouest (-X). Poser à (-2870, 8940), rot_z libre.", "unique"),
-            ("pont_aube_casse", lambda: pont("casse"), AUBE, "Pont, état 1. Lit de la rivière à z = 0, berge à niveau_sol, eau à niveau_eau. Poser à (-4480, 8350).", "unique, état"),
-            ("pont_aube_chantier", lambda: pont("chantier"), AUBE, "Pont, état 2 : cintre, échafaudage, chèvre, passerelle étroite.", "unique, état"),
-            ("pont_aube_repare", lambda: pont("repare"), AUBE, "Pont, état 3 : pierres neuves plus claires, lanternes, plaque des noms.", "unique, état")):
+            ("pont_casse", lambda: pont("casse"), AUBE, "Pont, état 1. Lit de la rivière à z = 2,6, berge à niveau_sol, eau à niveau_eau ; le pont suit X. Les trois états ont la même origine. Poser à (-4480, 8350).", "unique, état"),
+            ("pont_casse_chantier", lambda: pont("chantier"), AUBE, "Pont, état 2 : cintre, échafaudage, chèvre, passerelle étroite.", "unique, état"),
+            ("pont_casse_repare", lambda: pont("repare"), AUBE, "Pont, état 3 : pierres neuves plus claires, lanternes, plaque des noms.", "unique, état")):
         if not only or nom in only:
             vider()
-            exporter(fn(), biomes, note, usage=usage, **({"lod": 0.28, "lod2": 0.08} if nom.startswith("tour") else {}))
+            exporter(fn(), biomes, note, usage=usage, **({"lod": 0.28, "lod2": 0.13 if "chantier" in nom else 0.08} if nom[:4] in ("tour", "pont") else {}))
 
 
 LOTS = {"aube": lot_aube}
