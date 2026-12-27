@@ -1,6 +1,25 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Val d'Aube : écurie du passeur, poste de garde et pignon de la longère",
+  "domaine": "val_daube_maisons_c",
+  "modeles": [
+   "ecurie_passeur",
+   "ecurie_passeur_interieur",
+   "ecurie_passeur_porte_d",
+   "ecurie_passeur_porte_g",
+   "poste_de_garde",
+   "poste_de_garde_interieur",
+   "poste_de_garde_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_c_lot4.png"
+  ],
+  "date": "27/12",
+  "note": "La longère corrigée est dans val_daube_village ; escalier du guet à essayer à pied"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Hautépine : auberge, fourreur Osvin et clocher de brume",
   "domaine": "hautepine",
   "modeles": [

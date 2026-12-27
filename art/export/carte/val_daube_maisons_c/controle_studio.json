@@ -1,4 +1,28 @@
 {
+ "ecurie_passeur": {
+  "pieces": 6,
+  "triangles": 21812,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "ecurie_passeur_interieur": {
+  "pieces": 4,
+  "triangles": 15928,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ecurie_passeur_porte_d": {
+  "pieces": 2,
+  "triangles": 380,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "ecurie_passeur_porte_g": {
+  "pieces": 2,
+  "triangles": 380,
+  "envers": 0.0002,
+  "erreurs": []
+ },
  "maison_berger": {
   "pieces": 5,
   "triangles": 14323,
@@ -122,6 +146,24 @@
  "maison_veuve_au_jardin_porte": {
   "pieces": 2,
   "triangles": 472,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "poste_de_garde": {
+  "pieces": 6,
+  "triangles": 14560,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "poste_de_garde_interieur": {
+  "pieces": 4,
+  "triangles": 3312,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poste_de_garde_porte": {
+  "pieces": 1,
+  "triangles": 400,
   "envers": 0.0001,
   "erreurs": []
  }

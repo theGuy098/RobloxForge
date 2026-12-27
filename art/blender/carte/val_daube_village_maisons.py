@@ -86,6 +86,26 @@ def longere_hf(x, y):
     return smin(27 - 1.28 * math.hypot(y, .9), 29 - 1.6 * max(0, abs(x) - 16), 3) + leve * bord
 
 
+def pignon_chaume(m, L, h, x, hf, t, cle, ancien, dedans=None, n=16):
+    """Pignon mené jusque dans l'épaisseur du chaume, sans le percer (x = distance du mur au milieu du toit, hf = dessus du chaume).
+    Collisions : celles de l'ancien triangle rogné, ancien = (zf, coupe)."""
+    if m.lod:
+        return m.pignon(cle, 0, L, h, ancien[0], t, dedans=dedans, coupe=ancien[1])
+    m.ajoute = lambda *a, **k: None         # le triangle ne laisse que ses boîtes
+    m.pignon(cle, 0, L, h, ancien[0], t, dedans=dedans, coupe=ancien[1])
+    del m.ajoute
+
+    def P(y, x):
+        return [(0, y, h), (L, y, h)] + [(L * (1 - i / n), y, max(h + .03, hf(x, L * (.5 - i / n)) - .75)) for i in range(n + 1)]
+    a, b = P(0, x), P(t, x - t)
+    k = len(a)
+    F = [tuple(range(k))] + [(i, i + k, (i + 1) % k + k, (i + 1) % k) for i in range(k)]
+    if not dedans:
+        return m.ajoute(cle, a + b, F + [tuple(range(k, 2 * k))[::-1]])
+    m.ajoute(cle, a + b, F)
+    m.ajoute(dedans, b, [tuple(range(k))[::-1]])
+
+
 LONG_PORTE = (15.2, 20.2, .5, 9.0)
 
 
@@ -114,17 +134,17 @@ def longere(m):
     with cote(m, "O", x0, x1, y0, y1) as L:
         f = (11.5, 14.5, 4.4, 8)
         m.mur("Wall", 0, L, 0, h, 1.2, [f], "WallB")
-        m.pignon("Wall", 0, L, h, 23, 1.2, dedans="WallB", coupe=19)
+        pignon_chaume(m, L, h, 18.5, longere_hf, 1.2, "Wall", (23, 19), "WallB")
         m.soubassement(0, L, 3.4)
         m.fenetre(*f, 1.2)
         m.fenetre(8, 11, 12.6, 15.8, volets=None, applique=True, carreaux=(2, 2))
         outils_jardin(m, 4, -.6)
     with cote(m, "E", x0, x1, y0, y1) as L:
         m.mur("Wall", 0, L, 0, h, 1.2, [], "WallB")
-        m.pignon("Wall", 0, L, h, 23, 1.2, dedans="WallB", coupe=19)
+        pignon_chaume(m, L, h, 18.5, longere_hf, 1.2, "Wall", (23, 19), "WallB")
     m.chaine(x0 + .5, y0 + .5, 0, 7.5)
     with m.a((x0 + x1) / 2, 0):
-        m.chaume(21.6, 12.2, longere_hf, 38, 18)
+        m.chaume(21.6, 12.2, longere_hf, 38, 18, dessous=True)
         m.crete(longere_hf, -14.5, 14.5)
     # fermes de charpente visibles de l'intérieur
     for x in (-13, -3.5, 6):
@@ -158,7 +178,7 @@ def longere(m):
             m.feuille("Paille", (m.u(4, 9.4), .5, .4), (m.u(-1, 1), m.u(-1.4, -.2), m.u(.05, .5)), (0, 0, 1), m.u(.8, 1.5), .13)
     with cote(m, "E", a0, a1, b0, b1) as L:
         m.mur("Stone", 0, L, 0, 9.4, 1)
-        m.pignon("WoodB", 0, L, 9.4, 18, .8, coupe=14.5)
+        pignon_chaume(m, L, 9.4, 7, hb, .8, "WoodB", (18, 14.5))
         m.poutre("Wood", (0, -.1, 9.5), (L, -.1, 9.5), .7)
         m.buches(6.5, -2.5, 6, 3.4)
     with cote(m, "N", a0, a1, b0, b1) as L:

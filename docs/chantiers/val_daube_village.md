@@ -48,3 +48,6 @@ porte ouvrable. `controle` vérifie formats, poids, portes, et calcule un parcou
 - Les modèles posés au sol sont ouverts en dessous (`verifier_faces.py` le signale) : ne pas les surélever.
 - Le mât, les cordes, fanions et lanternes n'ont pas de boîtes en hauteur ; `etal_soupe` : la marmite dépasse de sa boîte de comptoir.
 - Halle : les deux fermes de bout, qui crevaient le toit, ont été retirées.
+
+- 27/12 : pignons de `maison_longere` menés jusque dans le chaume (trou au pignon -X), GLB réexporté. Image : `art/preview/carte/val_daube_maisons_c_longere_pignons.png`.
+  Les LOD1 et LOD2 gardent l'ancien pignon. `verifier_faces --sans-dessous` : 0 objet au-dessus de 0,4 % ; `controle_studio` : 0 erreur.

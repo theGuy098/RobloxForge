@@ -174,13 +174,13 @@
    "lot": "maisons",
    "fichier": "maison_longere.glb",
    "triangles": {
-    "total": 17186,
+    "total": 17546,
     "Stone": 1164,
-    "Wall": 798,
-    "Wood": 6886,
+    "Wall": 922,
+    "Wood": 6946,
     "Glass": 104,
     "Foliage": 2374,
-    "Roof": 5860
+    "Roof": 6036
    },
    "taille": [
     56.85,
