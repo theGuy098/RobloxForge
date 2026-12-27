@@ -1,6 +1,31 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Hautépine, lots 3 et 4 : 6 maisons et 6 services",
+  "domaine": "hautepine",
+  "modeles": [
+   "hautepine_maison_pilotis",
+   "hautepine_maison_double",
+   "hautepine_maison_bardeaux",
+   "hautepine_maison_charbonnier",
+   "hautepine_maison_bucheron",
+   "hautepine_maison_racines",
+   "ecurie_brume",
+   "forge_seve",
+   "halle_aux_bois",
+   "maison_des_dix_lits",
+   "porte_hautepine",
+   "poste_forestiers"
+  ],
+  "apercus": [
+   "hautepine_lot3.png",
+   "hautepine_lot4.png"
+  ],
+  "date": "27/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Mât des Rubans et Halle des Échos",
   "domaine": "reperes_villes",
   "modeles": [
