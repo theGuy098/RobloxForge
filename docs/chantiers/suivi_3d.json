@@ -1,6 +1,26 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Hautépine : auberge, fourreur Osvin et clocher de brume",
+  "domaine": "hautepine",
+  "modeles": [
+   "auberge_hautepine",
+   "auberge_hautepine_interieur",
+   "auberge_hautepine_porte",
+   "auberge_hautepine_porte2",
+   "fourreur_osvin",
+   "clocher_brume",
+   "clocher_brume_cloche",
+   "clocher_brume_porte"
+  ],
+  "apercus": [
+   "hautepine_lot2.png"
+  ],
+  "date": "27/12",
+  "note": "Brancher : docs/chantiers/hautepine.md"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Porte sud d'Auréval",
   "domaine": "aureval_portes",
   "modeles": [

@@ -1,13 +1,73 @@
 {
+ "auberge_hautepine": {
+  "pieces": 7,
+  "triangles": 34682,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "auberge_hautepine_interieur": {
+  "pieces": 8,
+  "triangles": 14900,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "auberge_hautepine_porte": {
+  "pieces": 4,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "auberge_hautepine_porte2": {
+  "pieces": 3,
+  "triangles": 348,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "clocher_brume": {
+  "pieces": 7,
+  "triangles": 33324,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "clocher_brume_LOD1": {
+  "pieces": 6,
+  "triangles": 9996,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "clocher_brume_LOD2": {
+  "pieces": 5,
+  "triangles": 1666,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "clocher_brume_cloche": {
+  "pieces": 5,
+  "triangles": 1978,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "clocher_brume_porte": {
+  "pieces": 4,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fourreur_osvin": {
+  "pieces": 6,
+  "triangles": 19882,
+  "envers": 0.0001,
+  "erreurs": []
+ },
  "pavillon_chasse": {
   "pieces": 8,
-  "triangles": 34682,
+  "triangles": 34878,
   "envers": 0.0001,
   "erreurs": []
  },
  "pavillon_chasse_interieur": {
   "pieces": 8,
-  "triangles": 12616,
+  "triangles": 14932,
   "envers": 0.0,
   "erreurs": []
  },
@@ -19,13 +79,13 @@
  },
  "scierie_maelis": {
   "pieces": 7,
-  "triangles": 30618,
+  "triangles": 30814,
   "envers": 0.0001,
   "erreurs": []
  },
  "scierie_maelis_interieur": {
   "pieces": 8,
-  "triangles": 7324,
+  "triangles": 11278,
   "envers": 0.0,
   "erreurs": []
  },

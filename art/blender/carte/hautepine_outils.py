@@ -238,11 +238,11 @@ def champignons(self, x, y, z, rz=0.0, n=3, e=1.0, cle="Champi", pas=.8):
         r = e * self.u(.45, .85)
         with self.a(x + self.u(-.5, .5) * e, y, z + i * pas * e, rz):
             k = 7
-            bord = [(r * math.cos(math.pi * (1 + j / (k - 1))) * 1.1, r * math.sin(math.pi * (1 + j / (k - 1)))) for j in range(k)]
-            haut = [(a, b + .15, .06) for a, b in bord]
-            pts = haut + [(a * .72, b * .72 + .15, .34) for a, b in bord] + [(a * .66, b * .6 + .15, -.3) for a, b in bord]
-            f = [(j, j + 1, k + j + 1, k + j) for j in range(k - 1)] + [(2 * k + j, 2 * k + j + 1, j + 1, j) for j in range(k - 1)]
-            f += [tuple(range(k, 2 * k)), tuple(range(2 * k, 3 * k))[::-1], (0, k, 2 * k - 1, k - 1, 3 * k - 1, 2 * k)]
+            bord = [(r * math.cos(math.pi * (1 + j / (k - 1))) * 1.05, r * math.sin(math.pi * (1 + j / (k - 1)))) for j in range(k)]
+            an = [(1.0, .02), (.93, .2), (.5, .46), (.8, -.1), (.3, -.62)]          # bord, lèvre, bosse ; dessous en console
+            pts = [(a * q, b * q + .15, h * (.55 + .45 * r / e)) for q, h in an for a, b in bord]
+            f = [(o * k + j, o * k + j + 1, h * k + j + 1, h * k + j) for o, h in ((0, 1), (1, 2), (3, 0), (4, 3)) for j in range(k - 1)]
+            f += [tuple(range(2 * k, 3 * k)), tuple(range(4 * k, 5 * k))[::-1], (0, k, 2 * k, 3 * k - 1, 2 * k - 1, k - 1, 4 * k - 1, 5 * k - 1, 4 * k, 3 * k)]
             self.ajoute(cle, pts, f)
 
 
@@ -413,8 +413,9 @@ def peau(self, cle, x, y, z, w=2.6, h=4.0, m=None, rz=0.0, creux=.18, dos=None, 
                 a = a * (1 if k == 1 else min(1, .42 / max(a, .42)) * .62)
                 b = b * (1 if k == 1 else .86)
                 g = creux * (1 - b * b) * .8
-                P += [(-a * w * q, dy, b * h / 2), (-a * w * .45, dy - g * .7, b * h / 2), (0, dy - g, b * h / 2), (a * w * .45, dy - g * .7, b * h / 2), (a * w * q, dy, b * h / 2)]
-            F = [(i * 5 + s, i * 5 + 5 + s, i * 5 + 6 + s, i * 5 + 1 + s) for i in range(len(PEAU) - 1) for s in range(4)]
+                P += [(-a * w * q, dy, b * h / 2), (-a * w * .45, dy - g * .7, b * h / 2), (0, dy - g, b * h / 2), (a * w * .45, dy - g * .7, b * h / 2), (a * w * q, dy, b * h / 2)][::1 if w > 1.05 else 2]
+            nc = 5 if w > 1.05 else 3                   # les petites peaux se contentent de trois colonnes
+            F = [(i * nc + s, i * nc + nc + s, i * nc + nc + 1 + s, i * nc + 1 + s) for i in range(len(PEAU) - 1) for s in range(nc - 1)]
             self.toile(c, P, F, ep)
 
 

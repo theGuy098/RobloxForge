@@ -15,6 +15,10 @@ VUES = {
               ("scierie_maelis_interieur", "cam:-11;-9.5;6;5;5;4.5;18", True), ("scierie_maelis_interieur", "cam:-17.6;-4.0;6.4;-26;5;3.8;17", False), ("scierie_maelis", "haut", False),
               ("pavillon_chasse", "face", False), ("pavillon_chasse", "cam:-13;-31;5.5;0;-9;14;26", True), ("pavillon_chasse", "arriere", False),
               ("pavillon_chasse_interieur", "cam:12.5;-5.5;12;-9;8;10.5;17", False), ("pavillon_chasse_interieur", "cam:-14.5;-5;12;9;8;10.5;17", False), ("pavillon_chasse", "haut", False)]),
+    "2": (3, [("auberge_hautepine", "face", False), ("auberge_hautepine", "cam:-9;-31;5.5;1;0;11;24", True), ("auberge_hautepine", "arriere", False),
+              ("auberge_hautepine_interieur", "cam:1.5;-6.6;6.4;-4;8;5;16", True), ("auberge_hautepine_interieur", "cam:-6.5;5.5;7;6;0;4.5;16", False), ("auberge_hautepine_interieur", "cam:13.5;-1.5;11.6;24;6;8;17", False),
+              ("fourreur_osvin", "face", False), ("fourreur_osvin", "cam:3;-24;5.5;0;0;10;24", False), ("fourreur_osvin", "arriere", False),
+              ("clocher_brume", "cam:-55;-135;14;0;0;54;24", False), ("clocher_brume", "cam:2;-34;5;0;0;28;16", True), ("clocher_brume", "cam:-9;-9;53;4;3;57;16", False)]),
 }
 RES = (640, 432)
 

@@ -4,11 +4,14 @@ Modèles : `art/export/carte/hautepine/` (GLB, `manifeste.json`, `controle_studi
 Code : `art/blender/carte/hautepine.py` (lanceur), `hautepine_socle.py` (copie réglée des outils du Val d'Aube), `hautepine_outils.py` (formes du bourg),
 `hautepine_lot1.py`, `hautepine_planches.py`, `hautepine_parcours.py` (contrôle à pied, sans Blender).
 
-## Ce qui existe : lot 1 sur 4
+## Ce qui existe : lots 1 et 2 sur 4
 | Modèle | Triangles | Pièces séparées | Intérieur |
 |---|---|---|---|
-| `scierie_maelis` | 30 618 | `_porte`, `_roue` (roue à eau, arbre et rouet), `_scie` (lame, arbre et pignon) | `scierie_maelis_interieur` (7 324) : logis et mur d'outils de la halle |
-| `pavillon_chasse` | 34 682 | `_porte` | `pavillon_chasse_interieur` (12 616) : salle des chasseurs |
+| `scierie_maelis` | 30 814 | `_porte`, `_roue` (roue à eau, arbre et rouet), `_scie` (lame, arbre et pignon) | `scierie_maelis_interieur` (11 278) : logis et mur d'outils de la halle |
+| `pavillon_chasse` | 34 878 | `_porte` | `pavillon_chasse_interieur` (14 932) : salle des chasseurs |
+| `auberge_hautepine` | 34 682 | `_porte`, `_porte2` | `auberge_hautepine_interieur` (14 900) : grande salle, chambrée |
+| `fourreur_osvin` | 19 882 | | ouvert sur la rue, dans le même GLB |
+| `clocher_brume` | 33 324 (+ LOD1, LOD2) | `_porte`, `_cloche` | salle de la corde, dans le même GLB |
 
 8 pièces au plus par modèle, 10 000 triangles au plus par pièce, environ 55 x 56 et 59 x 45 studs.
 
@@ -47,4 +50,10 @@ sh tools/blender/file4.sh tools/blender/controle_studio.py -- hautepine
   Il reste les racines, des lanternes, les lustres et les trophées en hauteur, de petits objets.
 
 ## Reste
-Lot 2 (`auberge_hautepine`, `fourreur_osvin`, `clocher_brume`), lot 3 (six maisons), lot 4 (passerelles, porte, palissade, petit mobilier).
+Lot 3 (six maisons), lot 4 (passerelles, porte, palissade, petit mobilier).
+
+## Lot 2 : vérifié le 27/12 (hors Studio)
+- Planche : `art/preview/carte/hautepine_lot2.png`.
+- Corrigé : plafond de la grande salle de l'auberge sans face inférieure (trou dans Roblox) ; comptoir ajusté pour que la place de l'aubergiste soit atteignable.
+- `controle_studio` : 0 erreur. `hautepine_parcours.py` : 5 modèles ok, tous les points atteints. `verifier_faces --sans-dessous` : 0 objet au-dessus de 0,4 %
+  (vu par dessous, seul `clocher_brume_LOD2` dépasse : 3,7 %).

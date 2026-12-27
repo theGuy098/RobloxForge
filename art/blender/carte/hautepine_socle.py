@@ -67,7 +67,7 @@ MATIERES = {
     "FourN": ((58, 50, 46), "Fabric", "fourrure", "fourrure noire"),
     "FourC": ((206, 192, 166), "Fabric", "fourrure", "fourrure claire"),
     "Mousse": ((98, 118, 72), "LeafyGrass", None, "coussins de mousse"),
-    "Champi": ((196, 152, 96), "SmoothPlastic", None, "champignons en console"),
+    "Champi": ((172, 122, 76), "SmoothPlastic", None, "champignons en console"),
     "Wood": ((82, 63, 50), "Wood", "poutre", "charpente sombre"),
     "WoodB": ((122, 94, 68), "Wood", "bois", "planches claires"),
     "RoofN": ((198, 150, 100), "Wood", "bois", "tuiles ou planches neuves d'une réparation"),
@@ -256,7 +256,7 @@ class Modele:
                 self._pan_col(a, b, c, d, ep, n=max(1, min(3, round(abs((b - a).length - (c - d).length) / 3))))
                 i = k
 
-    def pavillon(self, profil, cotes="SENO", col=True, trous=None, neufs=None, aretier="RoofB", **kw):
+    def pavillon(self, profil, cotes="SENO", col=True, trous=None, neufs=None, aretier="RoofB", nu=6, **kw):
         """Toit à quatre pans courbes (coyau, flèche) centré sur l'origine : profil [(demi-côté, z)] de l'égout à la pointe.
         trous et neufs = {côté: fonction(s, v)}."""
         L = [0.0]
@@ -275,7 +275,7 @@ class Modele:
         for c in cotes:
             with self.a(0, 0, 0, dict(S=0, E=90, N=180, O=270)[c]):
                 t = (trous or {}).get(c)
-                self.couverture(f, 6, len(profil) * 2, trou=t, neuf=(neufs or {}).get(c), **kw)
+                self.couverture(f, nu, len(profil) * 2, trou=t, neuf=(neufs or {}).get(c), **kw)
                 if col:
                     self._col_surface(f, 8 if t else 1, 8 if t else len(profil) + 2, .3 + kw.get("ep", .36) * .8 + .1, t)
                 n = max(4, round(L[-1] / 2.2))
