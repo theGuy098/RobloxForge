@@ -921,5 +921,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "arachne_prisme",
+  "nom": "ARACHNE PRISME",
+  "region": "Mines de Cruxmont",
+  "rang": "elite",
+  "morphotype": "Octopode",
+  "hauteur": 6,
+  "triangles": 7242,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "standard",
+   "cone": {
+    "variante": "jet",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "taupe_mineuse",
+  "nom": "TAUPE MINEUSE",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 5,
+  "triangles": 4062,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "trot",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scarabee_geode",
+  "nom": "SCARABÉE GÉODE",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Hexapode",
+  "hauteur": 3.5,
+  "triangles": 3270,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chauve_cristal",
+  "nom": "CHAUVE-CRISTAL ÉCHO",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5.5,
+  "triangles": 4260,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

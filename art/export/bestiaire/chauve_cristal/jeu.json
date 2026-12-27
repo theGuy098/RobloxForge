@@ -1,0 +1,17 @@
+{
+ "id": "chauve_cristal",
+ "morphotype": "Volant",
+ "taille": 5.5,
+ "rang": "commun",
+ "style": {
+  "m1": "morsure",
+  "allure": "tremblant",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

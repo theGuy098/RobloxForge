@@ -1,0 +1,17 @@
+{
+ "id": "scarabee_geode",
+ "morphotype": "Hexapode",
+ "taille": 3.5,
+ "rang": "commun",
+ "style": {
+  "m1": "corne",
+  "allure": "lourd",
+  "cone": {
+   "variante": "jet",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

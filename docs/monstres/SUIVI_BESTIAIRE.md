@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 36 sur 127
+# Monstres des fiches prêts à installer : 40 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -40,3 +40,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `basilic_tourbeux` | Basses-Fanges | elite | Hexapode | 5 | 7099 | 18 | coup_queue, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/basilic_tourbeux.png), [poses](../../art/preview/bestiaire/basilic_tourbeux_poses.jpg) | 27/12 |  |
 | `sorciere_des_vases` | Basses-Fanges | rare | Bipede | 6 | 5475 | 20 | crachat, boiteux, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sorciere_des_vases.png), [poses](../../art/preview/bestiaire/sorciere_des_vases_poses.jpg) | 27/12 |  |
 | `belier_foudre` | Steppes d'Ocre et cimes | elite | Quadrupede | 8 | 7312 | 22 | corne, bondissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/belier_foudre.png), [poses](../../art/preview/bestiaire/belier_foudre_poses.jpg) | 27/12 |  |
+| `arachne_prisme` | Mines de Cruxmont | elite | Octopode | 6 | 7242 | 22 | morsure, standard, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/arachne_prisme.png), [poses](../../art/preview/bestiaire/arachne_prisme_poses.jpg) | 27/12 |  |
+| `taupe_mineuse` | Mines de Cruxmont | commun | Bipede | 5 | 4062 | 18 | griffes, trot, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/taupe_mineuse.png), [poses](../../art/preview/bestiaire/taupe_mineuse_poses.jpg) | 27/12 |  |
+| `scarabee_geode` | Mines de Cruxmont | commun | Hexapode | 3.5 | 3270 | 17 | corne, lourd, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scarabee_geode.png), [poses](../../art/preview/bestiaire/scarabee_geode_poses.jpg) | 27/12 |  |
+| `chauve_cristal` | Mines de Cruxmont | commun | Volant | 5.5 | 4260 | 10 | morsure, tremblant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/chauve_cristal.png), [poses](../../art/preview/bestiaire/chauve_cristal_poses.jpg) | 27/12 |  |

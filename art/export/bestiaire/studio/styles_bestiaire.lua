@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 36 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 40 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -11,6 +11,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	arachne_prisme = {
+		m1 = "morsure",
+		allure = "standard",
+		cone = {
+			variante = "jet",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
 		},
 	},
 	archidruide_ancien = {
@@ -79,6 +90,17 @@ return {
 		},
 		charge = {
 			variante = "bond",
+		},
+	},
+	chauve_cristal = {
+		m1 = "morsure",
+		allure = "tremblant",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	crabe_au_temple = {
@@ -308,6 +330,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	scarabee_geode = {
+		m1 = "corne",
+		allure = "lourd",
+		cone = {
+			variante = "jet",
+			effet = "saignement",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	seigneur_a_ramure = {
 		m1 = "lame",
 		allure = "lourd",
@@ -347,6 +380,17 @@ return {
 		cone = {
 			variante = "attrape",
 			effet = "saignement",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	taupe_mineuse = {
+		m1 = "griffes",
+		allure = "trot",
+		cone = {
+			variante = "balayage",
+			effet = "repousse",
 		},
 		charge = {
 			variante = "ruee",
