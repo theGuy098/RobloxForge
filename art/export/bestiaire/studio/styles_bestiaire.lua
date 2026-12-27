@@ -1,9 +1,20 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 10 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 13 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	chaman_cepe = {
 		m1 = "lame",
+		allure = "standard",
+		cone = {
+			variante = "souffle",
+			effet = "poison",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
+	docteur_corbin = {
+		m1 = "ecrasement",
 		allure = "standard",
 		cone = {
 			variante = "souffle",
@@ -81,6 +92,17 @@ return {
 			effet = "repousse",
 		},
 	},
+	scaphandrier_noye = {
+		m1 = "ecrasement",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	seigneur_a_ramure = {
 		m1 = "lame",
 		allure = "lourd",
@@ -101,6 +123,17 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	triton_harponneur = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	tronc_grincheux = {

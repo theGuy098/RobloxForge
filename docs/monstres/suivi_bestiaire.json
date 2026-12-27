@@ -290,5 +290,77 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "docteur_corbin",
+  "nom": "DOCTEUR CORBIN",
+  "region": "Basses-Fanges",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 8,
+  "triangles": 6393,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scaphandrier_noye",
+  "nom": "SCAPHANDRIER NOYÉ",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 8,
+  "triangles": 7702,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "triton_harponneur",
+  "nom": "TRITON HARPONNEUR",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6.5,
+  "triangles": 5278,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": "queue de poisson, pas de jambes"
  }
 ]

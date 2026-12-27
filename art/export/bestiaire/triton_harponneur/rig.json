@@ -1,0 +1,41 @@
+{
+ "id": "triton_harponneur",
+ "morphotype": "Bipede",
+ "rang": "rare",
+ "hauteur": 6.5,
+ "triangles": 5278,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Bassin", "parent": "Racine", "pivot": [0.3217, 2.7637, -0.4773], "c0": [0.3217, 2.7637, -0.4773]},
+  {"nom": "Poitrine", "parent": "Bassin", "pivot": [0.3217, 3.2415, -0.4773], "c0": [0.0, 0.4778, 0.0]},
+  {"nom": "HancheG", "parent": "Bassin", "pivot": [-0.0127, 2.477, -0.4773], "c0": [-0.3344, -0.2867, 0.0]},
+  {"nom": "HancheD", "parent": "Bassin", "pivot": [0.6562, 2.477, -0.4773], "c0": [0.3345, -0.2867, 0.0]},
+  {"nom": "Cou", "parent": "Poitrine", "pivot": [0.3217, 4.3881, -0.4773], "c0": [0.0, 1.1466, 0.0]},
+  {"nom": "EpauleG", "parent": "Poitrine", "pivot": [-0.4905, 4.1493, -0.4773], "c0": [-0.8122, 0.9078, 0.0]},
+  {"nom": "EpauleD", "parent": "Poitrine", "pivot": [1.134, 4.1493, -0.4773], "c0": [0.8123, 0.9078, 0.0]},
+  {"nom": "GenouG", "parent": "HancheG", "pivot": [-0.0127, 1.3303, -0.1907], "c0": [0.0, -1.1467, 0.2866]},
+  {"nom": "GenouD", "parent": "HancheD", "pivot": [0.6562, 1.3303, -0.1907], "c0": [0.0, -1.1467, 0.2866]},
+  {"nom": "Tete", "parent": "Cou", "pivot": [0.3217, 4.6748, -0.5251], "c0": [0.0, 0.2867, -0.0478]},
+  {"nom": "CoudeG", "parent": "EpauleG", "pivot": [-0.9683, 3.4804, -0.5251], "c0": [-0.4778, -0.6689, -0.0478]},
+  {"nom": "CoudeD", "parent": "EpauleD", "pivot": [1.7073, 3.4804, -0.5251], "c0": [0.5733, -0.6689, -0.0478]},
+  {"nom": "PiedG", "parent": "GenouG", "pivot": [-0.0127, 0.3748, 0.096], "c0": [0.0, -0.9555, 0.2867]},
+  {"nom": "PiedD", "parent": "GenouD", "pivot": [0.6562, 0.3748, 0.096], "c0": [0.0, -0.9555, 0.2867]},
+  {"nom": "MainG", "parent": "CoudeG", "pivot": [-1.0638, 3.0026, -0.9551], "c0": [-0.0955, -0.4778, -0.43]},
+  {"nom": "MainD", "parent": "CoudeD", "pivot": [1.8029, 3.2892, -1.0985], "c0": [0.0956, -0.1912, -0.5734]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_triton_harponneur__Bassin__peau", "articulation": "Bassin", "role": "peau", "triangles": 1275, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [-0.4009, 1.5964, 0.19], "taille": [3.855, 3.1928, 2.7725]},
+  {"nom": "Monstre_triton_harponneur__CoudeD__peau", "articulation": "CoudeD", "role": "peau", "triangles": 88, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [1.8638, 3.2619, -0.574], "taille": [0.6819, 0.8116, 1.0113]},
+  {"nom": "Monstre_triton_harponneur__CoudeG__peau", "articulation": "CoudeG", "role": "peau", "triangles": 88, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [-1.1716, 3.2604, -0.5323], "taille": [0.7794, 0.8087, 0.928]},
+  {"nom": "Monstre_triton_harponneur__EpauleD__peau", "articulation": "EpauleD", "role": "peau", "triangles": 80, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [1.3891, 3.8469, -0.486], "taille": [0.9336, 1.0325, 0.574]},
+  {"nom": "Monstre_triton_harponneur__EpauleG__peau", "articulation": "EpauleG", "role": "peau", "triangles": 80, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [-0.7109, 3.8503, -0.4974], "taille": [0.8412, 1.0257, 0.575]},
+  {"nom": "Monstre_triton_harponneur__MainD__peau", "articulation": "MainD", "role": "peau", "triangles": 624, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [1.8506, 3.0981, -1.2576], "taille": [0.9556, 6.02, 0.6372]},
+  {"nom": "Monstre_triton_harponneur__MainG__peau", "articulation": "MainG", "role": "peau", "triangles": 961, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [-1.1594, 1.9381, -1.1238], "taille": [1.6772, 2.3869, 0.6603]},
+  {"nom": "Monstre_triton_harponneur__Poitrine__lueur_branchie", "articulation": "Poitrine", "role": "lueur_branchie", "triangles": 368, "materiau": "Neon", "couleur": [255, 93, 115], "centre": [0.3217, 3.7509, -0.0403], "taille": [1.5852, 2.0907, 1.9104]},
+  {"nom": "Monstre_triton_harponneur__Poitrine__peau", "articulation": "Poitrine", "role": "peau", "triangles": 606, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [0.3217, 3.7735, -0.1811], "taille": [2.4685, 2.1152, 2.1787]},
+  {"nom": "Monstre_triton_harponneur__Tete__lueur_branchie", "articulation": "Tete", "role": "lueur_branchie", "triangles": 92, "materiau": "Neon", "couleur": [255, 93, 115], "centre": [0.3126, 5.7394, 0.1771], "taille": [0.1729, 1.5212, 1.4801]},
+  {"nom": "Monstre_triton_harponneur__Tete__lueur_oeil", "articulation": "Tete", "role": "lueur_oeil", "triangles": 72, "materiau": "Neon", "couleur": [255, 200, 74], "centre": [0.3217, 5.3315, -1.0413], "taille": [1.6219, 0.4729, 0.2987]},
+  {"nom": "Monstre_triton_harponneur__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 944, "materiau": "SmoothPlastic", "texture": "triton_harponneur.png", "centre": [0.3217, 5.5014, -0.291], "taille": [2.3812, 1.978, 2.3985]}
+ ]
+}

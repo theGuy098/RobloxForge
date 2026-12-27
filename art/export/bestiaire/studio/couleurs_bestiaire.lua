@@ -1,10 +1,15 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 10 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 13 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	chaman_cepe = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.7137, 1, 0.4784, "Neon", 0 },
+	},
+	docteur_corbin = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_fumee = { 0.498, 0.8784, 0.251, "Neon", 0 },
+		lueur_verre = { 0.6118, 1, 0.3412, "Neon", 0 },
 	},
 	dragon_coeur_racine = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -37,6 +42,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_oeil = { 1, 0.6235, 0.1098, "Neon", 0 },
 	},
+	scaphandrier_noye = {
+		lueur_flamme = { 0.4863, 1, 0.8235, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_flamme_claire = { 0.8784, 1, 0.9569, "Neon", 0 },
+	},
 	seigneur_a_ramure = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3608, 1, 0.8157, "Neon", 0 },
@@ -47,6 +57,11 @@ return {
 		lueur_rose = { 0.8471, 0.251, 0.3725, "Neon", 0 },
 		lueur_rose_c = { 0.9333, 0.5412, 0.5961, "Neon", 0 },
 		lueur_or = { 0.9412, 0.6039, 0.2039, "Neon", 0 },
+	},
+	triton_harponneur = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_branchie = { 1, 0.3647, 0.451, "Neon", 0 },
+		lueur_oeil = { 1, 0.7843, 0.2902, "Neon", 0 },
 	},
 	tronc_grincheux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

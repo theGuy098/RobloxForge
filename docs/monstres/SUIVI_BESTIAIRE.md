@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 10 sur 127
+# Monstres des fiches prêts à installer : 13 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -14,3 +14,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `dryade_sauvageonne` | Marches Sylvestres | rare | Bipede | 6.0 | 6201 | 30 | lame, standard, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/dryade_sauvageonne.png), [poses](../../art/preview/bestiaire/dryade_sauvageonne_poses.jpg) | 27/12 |  |
 | `hibou_augure` | Marches Sylvestres | rare | Volant | 6.5 | 5243 | 15 | bec, standard, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/hibou_augure.png), [poses](../../art/preview/bestiaire/hibou_augure_poses.jpg) | 27/12 |  |
 | `sanglier_chenelame` | Marches Sylvestres | elite | Quadrupede | 5.0 | 6575 | 26 | corne, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sanglier_chenelame.png), [poses](../../art/preview/bestiaire/sanglier_chenelame_poses.jpg) | 27/12 |  |
+| `docteur_corbin` | Basses-Fanges | rare | Bipede | 8 | 6393 | 18 | ecrasement, standard, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/docteur_corbin.png), [poses](../../art/preview/bestiaire/docteur_corbin_poses.jpg) | 27/12 |  |
+| `scaphandrier_noye` | Côte des Brisants | elite | Massif | 8 | 7702 | 20 | ecrasement, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scaphandrier_noye.png), [poses](../../art/preview/bestiaire/scaphandrier_noye_poses.jpg) | 27/12 |  |
+| `triton_harponneur` | Côte des Brisants | rare | Bipede | 6.5 | 5278 | 12 | lame, glissant, attrape, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/triton_harponneur.png), [poses](../../art/preview/bestiaire/triton_harponneur_poses.jpg) | 27/12 | queue de poisson, pas de jambes |
