@@ -49,3 +49,6 @@ docs/captures/*.zip
 # Copies faites pour l envoi vers Roblox (originaux ailleurs dans le dépôt)
 art/export/envoi/**/*.png
 art/export/envoi/**/*.rbxm
+
+# Archives préparées pour le créateur (copies)
+livraisons/
