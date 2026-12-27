@@ -367,3 +367,4 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - PILOTE : envoyer les sons (3 bandes et boucles, art/export/audio) après contrôle du nombre d'envois gratuits ; `sons` a refusé de le faire sans l'accord direct du créateur, qui a autorisé les envois d'assets le 23 décembre.
 - Réveil suivant : 6 h 02.
 
+- SONS : envoi refusé par Roblox le 27 à 1 h 20, limite de 100 sons par 30 jours atteinte, libérée le 29 décembre à 19 h 14 (gratuit). Réveil prévu le 29 à 19 h 17 : 3 bandes et 5 boucles. Ne pas renvoyer avant.
