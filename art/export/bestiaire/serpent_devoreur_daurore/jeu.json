@@ -1,0 +1,17 @@
+{
+ "id": "serpent_devoreur_daurore",
+ "morphotype": "Serpentiforme",
+ "taille": 15,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

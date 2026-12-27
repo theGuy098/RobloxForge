@@ -1,0 +1,17 @@
+{
+ "id": "sphinge_des_enigmes",
+ "morphotype": "Quadrupede",
+ "taille": 8,
+ "rang": "legendaire",
+ "style": {
+  "m1": "griffes",
+  "allure": "standard",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

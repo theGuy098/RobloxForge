@@ -1692,5 +1692,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "ver_fouisseur",
+  "nom": "VER FOUISSEUR DE SABLE",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Serpentiforme",
+  "hauteur": 7,
+  "triangles": 5458,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sphinge_des_enigmes",
+  "nom": "SPHINGE DES ÉNIGMES",
+  "region": "Mer de Sable",
+  "rang": "legendaire",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 7182,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "standard",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "serpent_devoreur_daurore",
+  "nom": "APOPHIS, LE DÉVOREUR D’AURORE",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "Serpentiforme",
+  "hauteur": 15,
+  "triangles": 13908,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "pharaon_scarabee",
+  "nom": "PHARAON SCARABION",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 9,
+  "triangles": 9420,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

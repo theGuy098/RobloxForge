@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 68 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 72 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -212,6 +212,10 @@ return {
 		lueur_azur = { 0.3608, 0.8824, 1, "Neon", 0 },
 		lueur_eclair = { 1, 0.8235, 0.2471, "Neon", 0 },
 	},
+	pharaon_scarabee = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.302, 0.2392, "Neon", 0 },
+	},
 	poisson_globe = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
@@ -256,6 +260,10 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3608, 1, 0.8157, "Neon", 0 },
 	},
+	serpent_devoreur_daurore = {
+		lueur = { 1, 0.3529, 0.1216, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
 	sirene_abyssale = {
 		lueur_chant = { 0.4863, 1, 0.8941, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -264,6 +272,10 @@ return {
 	sorciere_des_vases = {
 		lueur = { 0.6157, 1, 0.3412, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	sphinge_des_enigmes = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.3333, 0.902, 1, "Neon", 0 },
 	},
 	sylvain_ronceux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -306,6 +318,10 @@ return {
 	vautour_couronne = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3255, 0.8157, 0.8784, "Neon", 0 },
+	},
+	ver_fouisseur = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.8784, 0.5412, "Neon", 0 },
 	},
 	vieux_bayou = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 68 sur 127
+# Monstres des fiches prêts à installer : 72 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -72,3 +72,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `salamandrin` | Terres de Braise | commun | Quadrupede | 2.5 | 3474 | 28 | crachat, trot, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/salamandrin.png), [poses](../../art/preview/bestiaire/salamandrin_poses.jpg) | 27/12 |  |
 | `docteur_corbin` | Basses-Fanges | rare | Bipede | 8 | 6393 | 18 | lame, standard, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/docteur_corbin.png), [poses](../../art/preview/bestiaire/docteur_corbin_poses.jpg) | 27/12 |  |
 | `scaphandrier_noye` | Côte des Brisants | elite | Massif | 8 | 7702 | 20 | coup_poing, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scaphandrier_noye.png), [poses](../../art/preview/bestiaire/scaphandrier_noye_poses.jpg) | 27/12 |  |
+| `ver_fouisseur` | Mer de Sable | rare | Serpentiforme | 7 | 5458 | 9 | morsure, rampant, attrape, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/ver_fouisseur.png), [poses](../../art/preview/bestiaire/ver_fouisseur_poses.jpg) | 27/12 |  |
+| `sphinge_des_enigmes` | Mer de Sable | legendaire | Quadrupede | 8 | 7182 | 25 | griffes, standard, onde, bond | celles du jeu | [planche](../../art/preview/bestiaire/sphinge_des_enigmes.png), [poses](../../art/preview/bestiaire/sphinge_des_enigmes_poses.jpg) | 27/12 |  |
+| `serpent_devoreur_daurore` | Mer de Sable | boss | Serpentiforme | 15 | 13908 | 12 | morsure, glissant, souffle, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/serpent_devoreur_daurore.png), [poses](../../art/preview/bestiaire/serpent_devoreur_daurore_poses.jpg) | 27/12 |  |
+| `pharaon_scarabee` | Mer de Sable | boss | Flottant | 9 | 9420 | 8 | lame, glissant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/pharaon_scarabee.png), [poses](../../art/preview/bestiaire/pharaon_scarabee_poses.jpg) | 27/12 |  |

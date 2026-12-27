@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 68 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 72 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -518,6 +518,17 @@ return {
 			effet = "etourdit",
 		},
 	},
+	pharaon_scarabee = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	poisson_globe = {
 		m1 = "morsure",
 		allure = "glissant",
@@ -630,6 +641,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	serpent_devoreur_daurore = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	sirene_abyssale = {
 		m1 = "tentacule",
 		allure = "glissant",
@@ -650,6 +672,17 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	sphinge_des_enigmes = {
+		m1 = "griffes",
+		allure = "standard",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
 		},
 	},
 	sylvain_ronceux = {
@@ -735,6 +768,17 @@ return {
 		cone = {
 			variante = "cri",
 			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	ver_fouisseur = {
+		m1 = "morsure",
+		allure = "rampant",
+		cone = {
+			variante = "attrape",
+			effet = "attire",
 		},
 		charge = {
 			variante = "plongeon",
