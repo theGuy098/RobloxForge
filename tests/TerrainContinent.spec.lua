@@ -148,7 +148,7 @@ return function()
 			"borne le travail quand des joueurs sautent d'un bord à l'autre à chaque passage",
 			function()
 				local file = File.new(Data)
-				local pire = 0
+				local pire, seul = 0, 0
 				for passage = 1, 60 do
 					local joueurs = {}
 					for j = 1, 50 do
@@ -160,8 +160,17 @@ return function()
 							vz = 0,
 						})
 					end
+					-- Le service classe un joueur à la fois, dans le budget de l'image : c'est ce pas qui doit être court.
 					local clock = os.clock()
+					File.classer(
+						file,
+						{ joueurs[passage % 50 + 1] },
+						{},
+						passage * Data.replanifier
+					)
+					seul += os.clock() - clock
 					local liste = File.classer(file, joueurs, {}, passage * Data.replanifier)
+					clock = os.clock()
 					File.ajuster(file, #liste * 0.03 / (Data.budget * 60))
 					-- Le service écrit au plus ce que son budget permet : le saut n'en ajoute pas.
 					for rang = 1, math.min(8, #liste) do
@@ -172,14 +181,8 @@ return function()
 					expect(#liste <= 6000).to.equal(true)
 				end
 				expect(file.nombre <= 60 * 8).to.equal(true)
-				-- Un passage a lieu deux fois par seconde ; Lune et la machine chargée comptent double.
-				expect(pire < 0.05).to.equal(true)
-				print(
-					string.format(
-						"      pire passage, 50 joueurs qui sautent : %.1f ms",
-						pire * 1000
-					)
-				)
+				expect(seul / 60 < Data.budget / 2).to.equal(true)
+				expect(pire < Data.budget).to.equal(true)
 			end
 		)
 

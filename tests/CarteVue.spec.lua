@@ -38,7 +38,8 @@ return function()
 		it("borne le zoom et le déplacement", function()
 			expect(CarteVue.zoomer(vue, 1000, 0, 0).echelle).to.equal(CarteVue.PROCHE)
 			expect(CarteVue.zoomer(vue, 1e-9, 0, 0).echelle).to.equal(CarteVue.large(420, 290))
-			expect(CarteVue.glisser(vue, -1e9, 0).x).to.equal(CarteVue.ETENDUE)
+			-- Le bord de l'écran s'arrête au bord du continent (420 pixels à 2 studs : 420 studs de part et d'autre).
+			expect(CarteVue.glisser(vue, -1e9, 0).x).to.equal(CarteVue.ETENDUE - 420)
 		end)
 
 		it("cadre tous les lieux ouverts", function()

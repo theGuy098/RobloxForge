@@ -211,7 +211,7 @@ function CarteRelief.new(data: Data): Reader
 	local rivers = indexLines(data.eaux.rivieres, BANK + RIVER_WARP)
 	local ways = indexLines(data.routes or {}, SHOULDER + 4)
 	local lakes = data.eaux.lacs
-	local calm = data.calmes or {}
+	local calm: { { x0: number, x1: number, z0: number, z1: number } } = data.calmes or {}
 	local step, base, last = data.pas, data.base, n - 1
 	local lastRow = rows - 1
 

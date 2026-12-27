@@ -8,7 +8,7 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 
 | Biome | Surface (km² studs) | Plus grand disque (min de marche) | Statut |
 |---|---|---|---|
-| prairie_vallonnee | 560 | 6.6 | OK |
+| prairie_vallonnee | 561 | 6.6 | OK |
 | bocage_agricole | 352 | 8.8 | OK |
 | foret_feuillus | 707 | 8.2 | OK |
 | foret_coniferes | 45 | 1.7 | petit (< 4 min) |
@@ -37,7 +37,7 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 | volcan_actif | 2 | 0.8 | petit (< 4 min) |
 | plaine_cendres | 247 | 6.1 | OK |
 | champs_geothermiques | 178 | 4.0 | petit (< 4 min) |
-| plateau_foudroye | 175 | 8.3 | OK |
+| plateau_foudroye | 176 | 8.3 | OK |
 | foret_petrifiee | 143 | 4.6 | OK |
 | cote_rocheuse | 240 | 4.4 | OK |
 | plages_dunes_cotieres | 678 | 2.5 | petit (< 4 min) |
@@ -46,7 +46,7 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 | grottes_cristallines | 0 | - | ponctuel (carte de points) |
 | gouffres_profonds | 0 | - | ponctuel (carte de points) |
 | foret_champignons | 89 | 4.4 | OK |
-| bois_feerique | 112 | 8.0 | OK |
+| bois_feerique | 113 | 8.0 | OK |
 | iles_flottantes | 0 | - | ponctuel (carte de points) |
 | terres_corrompues | 611 | 10.1 | OK |
 | champ_bataille_ancien | 260 | 6.3 | OK |

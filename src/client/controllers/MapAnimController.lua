@@ -12,6 +12,8 @@ local Workspace = game:GetService("Workspace")
 
 local BridgeAnimator = require(script.Parent.BridgeAnimator)
 local VegetationController = require(script.Parent.VegetationController)
+local ServerConfig =
+	require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").data.ServerConfig)
 local VentController = require(script.Parent.VentController)
 local ContinentData = require(ReplicatedStorage:WaitForChild("Shared").data.ContinentData)
 local WorldPlaces = require(ReplicatedStorage:WaitForChild("Shared").logic.WorldPlaces)
@@ -330,7 +332,10 @@ end
 
 function MapAnimController.start()
 	local light = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-	createCritters(light)
+	-- Insectes, oiseaux et plantes en formes simples : ancien monde seulement. La faune de la refonte a ses modèles.
+	if ServerConfig.profiles[ServerConfig.profile].oldWorld then
+		createCritters(light)
+	end
 	VegetationController.start()
 	local elapsed = REFRESH
 	flockAt = os.clock() - 20

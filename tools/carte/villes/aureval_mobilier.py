@@ -8,7 +8,7 @@ SORTIE = RACINE / "art/export/envoi/aureval"
 NOMS = ("porte_ville rempart_droit rempart_tour fontaine_statue fontaine_vasque fontaine_bassin_jets statue_cavalier statue_lion "
         "statue_heros etal_fruits etal_poisson etal_tissus etal_armes etal_herbes etal_boulanger lampadaire_fer lampadaire_double "
         "banc_pierre banc_fer charrette charrette_foin tonneaux_pile caisses_pile arbre_pot arbre_pot_topiaire jardiniere "
-        "puits_couvert abreuvoir brasero panneau_route kiosque escalier_monumental").split()
+        "puits_couvert abreuvoir panneau_route kiosque escalier_monumental").split()
 ECART = 60.0  # studs entre deux modèles : l'import garde des pièces séparées et lisibles
 
 fiches = {m["nom"]: m for m in json.loads((SOURCE / "manifeste.json").read_text(encoding="utf8"))["modeles"]}

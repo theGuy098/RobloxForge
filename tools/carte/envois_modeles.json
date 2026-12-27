@@ -1079,6 +1079,61 @@
    "numero": 88827124036706,
    "sha256": "46fbe5c295798453bcb559ac52b474c32a93eb98d286252c72d5e025cd5a3968"
   },
+  "val_daube_maisons_b/maison_doyenne.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "168e4e913b76c6e239b19d29c30f36af4084649f89c8495a44b8f6c1f0740386"
+  },
+  "val_daube_maisons_b/maison_doyenne_interieur.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "f162ab1f15e2da7367475292438eec327b198dad972fe283d058052913c4719c"
+  },
+  "val_daube_maisons_b/maison_doyenne_porte.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "39a055a294e4c39f01d22a88185ef38ad9b14b4349027b662891b8fbbbef98af"
+  },
+  "val_daube_maisons_b/maison_toit_a_abimee.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "0dd4f5f579e77f141c04250e7fc88f046d1f048088e0542e0d7f78a930a9a076"
+  },
+  "val_daube_maisons_b/maison_toit_a_abimee_porte.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "ed2c35d7d189b1543ab3155f4c1deeb66dcd52ec613cc2d854d52882c2dbe5cd"
+  },
+  "val_daube_maisons_b/maison_toit_a_interieur.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "2b18b1b0ed5203212886721aee9e384fd973c2c999d7a3162a6060410331ede6"
+  },
+  "val_daube_maisons_c/maison_boulanger.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "84453c891f267eccc30b65c722effc2d9d0a975734660ed2c83947e21641e2b2"
+  },
+  "val_daube_maisons_c/maison_boulanger_interieur.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "1a0e703df579c4201177baff7b7ecafffc3cecdd2ed0f0bb0b52390cf5f9fa20"
+  },
+  "val_daube_maisons_c/maison_boulanger_porte.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "9192d1abee84136a2e70198a442b88ea99dbc8cdc0d2f56563425975c692d6eb"
+  },
+  "val_daube_maisons_c/maison_herboriste.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "742ce28986fd25dca6905b3606b229fe092f057c9168d71568c57caf400c1f5d"
+  },
+  "val_daube_maisons_c/maison_herboriste_porte.glb": {
+   "fondu": "vda_3",
+   "numero": 80347598455417,
+   "sha256": "60ef85196dae3ca2a5cfd41172c9f0439ccc40a9dc425cc62cea3a76080021b7"
+  },
   "val_daube_nature/colosse_bas.glb": {
    "numero": 134346045813529,
    "sha256": "ff10d0d49cb7faa330340e28b9beac38e0c4616ea6993bd554095a823e9c672c"

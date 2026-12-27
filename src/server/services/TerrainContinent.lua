@@ -13,7 +13,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CarteRelief = require(Shared.logic.CarteRelief)
 local CarteSols = require(Shared.logic.CarteSols)
-local Data = require(Shared.data.TerrainContinentData)
+local Data = require(Shared.data.TerrainContinentData) :: any
 local File = require(Shared.logic.TerrainContinentFile)
 local Morceau = require(Shared.logic.TerrainContinentMorceau)
 
@@ -53,8 +53,13 @@ local connection: RBXScriptConnection? = nil
 local file: File.File? = nil
 local lecteur: any = nil
 local outils: Morceau.Outils? = nil
-local demandes: { File.Demande } = {}
-local suivante = 1
+-- Demandes de chaque joueur, de la plus urgente à la moins urgente, refaites à tour de rôle : classer cinquante joueurs
+-- d'un coup prendrait plus d'une image. `voyages` : endroits à préparer, toujours servis d'abord.
+type Suite = { liste: { File.Demande }, rang: number }
+local suites: { [Player]: Suite } = {}
+local voyages: Suite = { liste = {}, rang = 1 }
+local tour = 0
+local arriere = 0 -- joueurs qui attendent leur classement
 local ouvrage: Ouvrage? = nil
 local interets: { File.Interet } = {}
 local depuisPlan = math.huge
@@ -87,16 +92,59 @@ local function croyable(root: BasePart): boolean
 	return File.plausible(Data, p.X, p.Z) and p.Y > ALTITUDE_MIN and p.Y < ALTITUDE_MAX
 end
 
+local function etat(player: Player): File.Joueur?
+	local root = racine(player)
+	if not root or not croyable(root) then
+		return nil
+	end
+	local p, v = root.Position, root.AssemblyLinearVelocity
+	return { x = p.X, z = p.Z, vx = v.X, vz = v.Z }
+end
+
 local function positions(): { File.Joueur }
 	local liste: { File.Joueur } = {}
 	for _, player in Players:GetPlayers() do
-		local root = racine(player)
-		if root and croyable(root) then
-			local p, v = root.Position, root.AssemblyLinearVelocity
-			table.insert(liste, { x = p.X, z = p.Z, vx = v.X, vz = v.Z })
+		local joueur = etat(player)
+		if joueur then
+			table.insert(liste, joueur)
 		end
 	end
 	return liste
+end
+
+local function tete(suite: Suite): File.Demande?
+	local f = file :: File.File
+	local demande = suite.liste[suite.rang]
+	while demande and f.charges[File.cle(demande.i, demande.k)] do
+		suite.rang += 1
+		demande = suite.liste[suite.rang]
+	end
+	return demande
+end
+
+-- La demande la plus urgente de toutes, retirée de sa suite.
+local function prendre(): File.Demande?
+	local demande, suite = tete(voyages), voyages
+	if not demande then
+		for _, autre in suites do
+			local candidate = tete(autre)
+			if candidate and (not demande or candidate.cout < demande.cout) then
+				demande, suite = candidate, autre
+			end
+		end
+	end
+	if demande then
+		suite.rang += 1
+	end
+	return demande
+end
+
+local function enAttente(): number
+	local total = math.max(#voyages.liste - voyages.rang + 1, 0)
+	for _, suite in suites do
+		total += math.max(#suite.liste - suite.rang + 1, 0)
+	end
+	return total
 end
 
 local function ecrire(r: Morceau.Resultat)
@@ -142,15 +190,10 @@ end
 local function avancer(maintenant: number): boolean
 	local f, o = file :: File.File, ouvrage
 	if not o then
-		local demande = demandes[suivante]
-		while demande and f.charges[File.cle(demande.i, demande.k)] do
-			suivante += 1
-			demande = demandes[suivante]
-		end
+		local demande = prendre()
 		if not demande then
 			return false
 		end
-		suivante += 1
 		ouvrage = {
 			i = demande.i,
 			k = demande.k,
@@ -226,11 +269,16 @@ end
 local function planifier(maintenant: number)
 	local f = file :: File.File
 	local joueurs = positions()
-	demandes = File.classer(f, joueurs, interets, maintenant)
-	suivante = 1
+	voyages = { liste = File.classer(f, {}, interets, maintenant), rang = 1 }
+	for player in suites do
+		if player.Parent ~= Players then
+			suites[player] = nil
+		end
+	end
+	arriere = math.max(#Players:GetPlayers(), 1)
 	local reste = if ouvrage then 1 else 0
 	-- Part de temps réellement disponible par seconde, à soixante images.
-	File.ajuster(f, (#demandes + reste) * moyenne / (Data.budget * 60))
+	File.ajuster(f, (enAttente() + reste) * moyenne / (Data.budget * 60))
 	local retraits = File.perimes(f, joueurs, interets, maintenant)
 	for index, morceau in retraits do
 		if index > Data.retraitsParPlan then
@@ -238,6 +286,21 @@ local function planifier(maintenant: number)
 		end
 		effacer(morceau.i, morceau.k)
 		File.oter(f, morceau.i, morceau.k)
+	end
+end
+
+-- Reclasse les demandes d'un joueur, chacun son tour.
+local function classerSuivant(maintenant: number)
+	local liste = Players:GetPlayers()
+	arriere -= 1
+	tour = tour % math.max(#liste, 1) + 1
+	local player = liste[tour]
+	local joueur = if player then etat(player) else nil
+	if joueur then
+		suites[player] =
+			{ liste = File.classer(file :: File.File, { joueur }, {}, maintenant), rang = 1 }
+	elseif player then
+		suites[player] = nil
 	end
 end
 
@@ -254,6 +317,12 @@ local function battre(dt: number)
 		elseif dt > Data.imageTendue then Data.budgetTendu
 		else Data.budget
 	local fin = maintenant + budget
+	-- Assez de joueurs par image pour en faire le tour entre deux plans, au plus la moitié du temps permis.
+	local quota = math.ceil(#Players:GetPlayers() * dt / Data.replanifier)
+	while arriere > 0 and quota > 0 and os.clock() < maintenant + budget / 2 do
+		quota -= 1
+		classerSuivant(maintenant)
+	end
 	while os.clock() < fin do
 		if not avancer(maintenant) then
 			break
@@ -274,13 +343,13 @@ function TerrainContinent.start()
 	})
 	outils = {
 		lecteur = lecteur,
-		sols = CarteSols,
-		matieres = matieres,
+		sols = CarteSols :: any,
+		matieres = matieres :: any,
 		air = Enum.Material.Air,
 		voxel = Data.voxel,
 		epaisseur = Data.epaisseur,
 		vides = Data.vides,
-	}
+	} :: Morceau.Outils
 	file = File.new(Data)
 	depuisPlan = math.huge
 	connection = RunService.Heartbeat:Connect(battre)
@@ -298,7 +367,7 @@ function TerrainContinent.stop()
 			root.Anchored = false
 		end
 	end
-	demandes, suivante, ouvrage, file = {}, 1, nil, nil
+	suites, voyages, ouvrage, file = {}, { liste = {}, rang = 1 }, nil, nil
 	table.clear(interets)
 end
 
@@ -345,7 +414,7 @@ function TerrainContinent.mesurer(): Mesures
 	local f = file
 	mesures.presents = if f then f.nombre else 0
 	mesures.rayon = if f then f.rayon else 0
-	mesures.attente = math.max(#demandes - suivante + 1, 0)
+	mesures.attente = enAttente()
 	local n = math.max(mesures.morceaux, 1)
 	mesures.calculMs, mesures.ecritureMs = calculTotal / n * 1000, ecritureTotale / n * 1000
 	return table.clone(mesures)

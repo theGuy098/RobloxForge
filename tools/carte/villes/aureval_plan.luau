@@ -145,18 +145,15 @@ for _, lieu in Donnees.lieux do
 	end
 	fs.writeFile(
 		`{sortie}/plan_{lieu.id}.json`,
-		serde.encode(
-			"json",
-			{
-				plan = plan,
-				lieu = lieu,
-				relief = relief,
-				brut = brut,
-				grille = GRILLE,
-				demi = R,
-				defauts = defauts,
-				mesures = mesures,
-			}
-		)
+		serde.encode("json", {
+			plan = plan,
+			lieu = lieu,
+			relief = relief,
+			brut = brut,
+			grille = GRILLE,
+			demi = R,
+			defauts = defauts,
+			mesures = mesures,
+		})
 	)
 end

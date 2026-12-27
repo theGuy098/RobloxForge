@@ -53,13 +53,15 @@ function CarteVue.large(w: number, h: number): number
 	return 2 * CarteVue.ETENDUE / math.max(1, math.min(w, h))
 end
 
--- Vue corrigée : zoom dans ses limites, centre sur le continent.
+-- Vue corrigée : zoom dans ses limites, et jamais de vide au-delà du continent tant que l'écran peut être rempli.
 function CarteVue.borner(vue: Vue): Vue
-	local limite = CarteVue.ETENDUE
+	local echelle = math.clamp(vue.echelle, CarteVue.PROCHE, CarteVue.large(vue.w, vue.h))
+	local libreX = math.max(0, CarteVue.ETENDUE - vue.w * echelle / 2)
+	local libreZ = math.max(0, CarteVue.ETENDUE - vue.h * echelle / 2)
 	return {
-		x = math.clamp(vue.x, -limite, limite),
-		z = math.clamp(vue.z, -limite, limite),
-		echelle = math.clamp(vue.echelle, CarteVue.PROCHE, CarteVue.large(vue.w, vue.h)),
+		x = math.clamp(vue.x, -libreX, libreX),
+		z = math.clamp(vue.z, -libreZ, libreZ),
+		echelle = echelle,
 		w = vue.w,
 		h = vue.h,
 	}
@@ -189,13 +191,16 @@ function CarteVue.disposer(
 	end)
 	local prises = table.clone(obstacles)
 	local places: { [string]: Rect } = {}
-	for _, e in ordre do
+	for _, demande in ordre do
+		-- Pixels entiers : un texte à cheval sur deux pixels est flou.
+		local e = table.clone(demande)
+		e.x, e.y = math.round(e.x), math.round(e.y)
 		if e.x < 0 or e.y < 0 or e.x > w or e.y > h then
 			continue
 		end
 		local droite, gauche = e.x + ECART_POINT, e.x - ECART_POINT - e.w
 		local haut, bas = e.y - ECART_POINT - e.h, e.y + ECART_POINT
-		local milieuX, milieuY = e.x - e.w / 2, e.y - e.h / 2
+		local milieuX, milieuY = math.floor(e.x - e.w / 2), math.floor(e.y - e.h / 2)
 		local essais: { { number } } = if e.centree
 			then { { milieuX, milieuY } }
 			else {

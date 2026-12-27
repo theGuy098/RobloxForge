@@ -13,6 +13,11 @@ local MusicDirector = require(ReplicatedStorage:WaitForChild("Shared").logic.Mus
 local PlateauDensity = require(ReplicatedStorage:WaitForChild("Shared").logic.PlateauDensity)
 local WorldPlaces = require(ReplicatedStorage:WaitForChild("Shared").logic.WorldPlaces)
 local QualityController = require(script.Parent.QualitySafe)
+local ServerConfig = require(ReplicatedStorage:WaitForChild("Shared").data.ServerConfig)
+
+-- Plantes en formes simples de l'ancien monde : jamais dans la refonte, dont les arbres sont de vrais modèles posés
+-- (retour du créateur, 27 décembre : « retire tous les arbres qui ne sont pas ultra qualitatifs »).
+local OLD_PLANTS = ServerConfig.profiles[ServerConfig.profile].oldWorld
 
 local CELL = 32
 local SNOW_LINE, PINE_LINE = 520, 150
@@ -680,6 +685,9 @@ function VegetationController.step(
 end
 
 function VegetationController.start()
+	if not OLD_PLANTS then
+		return
+	end
 	local light = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 	local budget = if light then MOBILE else DESKTOP
 	root = Instance.new("Folder")

@@ -41,6 +41,7 @@ local TROP_FIN = 5 -- une image est demandée à partir de ce nombre de ses pixe
 local VUE_LIEU = 1.6 -- zoom sur un lieu choisi dans la liste (studs par pixel)
 -- Zooms (studs par pixel) où s'écrivent les villes et les régions.
 local VILLES_DE, VILLES_A, REGIONS_DE = 9, 70, 22
+local PASTILLES_A = 40 -- plus loin, les pastilles d'un même coin couvriraient le pays : seuls restent les points
 local VITESSE = 13 -- glissement de la vue vers son but (par seconde)
 local DUREE_MESSAGE = 4 -- secondes
 
@@ -350,14 +351,17 @@ local function dessiner()
 		local id = "lieu_" .. lieu.id
 		parId[id] = lieu
 		local px, py = CarteVue.versEcran(vue, lieu.x, lieu.z)
-		table.insert(demandes, {
-			id = id,
-			x = px,
-			y = py,
-			w = math.ceil(largeurTexte(CarteTexte.nom(lieu), TAILLE_PASTILLE)) + 26,
-			h = CIBLE,
-			priorite = if actuel ~= nil and actuel.id == lieu.id then 0 else rang,
-		})
+		local choisi = actuel ~= nil and actuel.id == lieu.id
+		if choisi or vue.echelle < PASTILLES_A then
+			table.insert(demandes, {
+				id = id,
+				x = px,
+				y = py,
+				w = math.ceil(largeurTexte(CarteTexte.nom(lieu), TAILLE_PASTILLE)) + 26,
+				h = CIBLE,
+				priorite = if choisi then 0 else rang,
+			})
+		end
 		poserPoint(lieu.x, lieu.z, "lieu", 20, 4)
 	end
 	local function noms(
@@ -573,10 +577,10 @@ local function commande(nom: string, texte: string, ordre: number, quand: () -> 
 end
 
 local function construireCarte(cadre: Frame)
-	carte = Theme.frame(cadre, Theme.map.paper)
+	carte = Theme.frame(cadre, Theme.rgb(CarteImages.mer))
 	carte.Name = "Monde"
 	carte.ClipsDescendants = true
-	Theme.corner(carte, 10)
+	Theme.corner(carte, 3) -- presque carré : ClipsDescendants coupe les images à angle droit
 	Theme.stroke(carte, Theme.colors.trim, 3)
 
 	local function plan(nom: string, rang: number): Frame
@@ -766,7 +770,17 @@ local function cadrer()
 		local x, z = corps.Position.X, corps.Position.Z
 		points = { { x = x - 400, z = z - 400 }, { x = x + 400, z = z + 400 } }
 	end
-	vue, but, sale = CarteVue.cadrer(points, vue.w, vue.h, MARGE_CADRAGE), nil, true
+	-- La colonne des commandes, à droite, ne compte pas dans la place libre.
+	local colonne = CIBLE + 2 * GAP
+	local cadree = CarteVue.cadrer(points, vue.w - colonne, vue.h, MARGE_CADRAGE)
+	vue = CarteVue.borner({
+		x = cadree.x + colonne / 2 * cadree.echelle,
+		z = cadree.z,
+		echelle = cadree.echelle,
+		w = vue.w,
+		h = vue.h,
+	})
+	but, sale = nil, true
 end
 
 -- Demande les lieux au serveur ; sans effet hors du voyage libre.

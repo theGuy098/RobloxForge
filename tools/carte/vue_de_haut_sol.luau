@@ -10,7 +10,10 @@ local CarteRelief = require("../../src/shared/logic/CarteRelief")
 local CarteSols = require("../../src/shared/logic/CarteSols")
 
 local x0, z0, cote, n =
-	tonumber(process.args[1]), tonumber(process.args[2]), tonumber(process.args[3]), tonumber(process.args[4])
+	tonumber(process.args[1]),
+	tonumber(process.args[2]),
+	tonumber(process.args[3]),
+	tonumber(process.args[4])
 local carte = CarteRelief.new(require("../../src/shared/data/carte"))
 local ROUTES = { sentier = 1, secondaire = 2, principale = 3 }
 local pas = cote / n
@@ -31,7 +34,8 @@ for j = 0, n - 1 do
 		if pas > 12 then
 			dx, dz = pente, 0
 		end
-		local matiere = CarteSols.pick(carte.biome(x, z), x, z, dx, dz, rive, niveau ~= nil, axe, demi, genre)
+		local matiere =
+			CarteSols.pick(carte.biome(x, z), x, z, dx, dz, rive, niveau ~= nil, axe, demi, genre)
 		local rang = rangs[matiere]
 		if rang == nil then
 			table.insert(noms, matiere)

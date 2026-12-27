@@ -149,7 +149,9 @@ local function lire(c: Chantier, a: number)
 	local r, voxel, sample = c.resultat, c.outils.voxel, c.outils.lecteur.sample
 	local d = r.profondeur
 	local hauteurs, niveaux, rives =
-		table.create(d + 2, 0), table.create(d + 2, false :: number | false), table.create(d + 2)
+		table.create(d + 2, 0) :: { number },
+		table.create(d + 2, false) :: { any },
+		table.create(d + 2) :: { any }
 	local x = r.x0 + (a - 0.5) * voxel
 	local bas, haut = c.bas, c.haut
 	for b = 0, d + 1 do
@@ -235,7 +237,7 @@ local function remplir(c: Chantier, a: number)
 				matieres[y][b] = matiere
 				solides[y][b] = plein
 			end
-			if niveau and plein < 1 then
+			if type(niveau) == "number" and plein < 1 then
 				if not dedans then
 					local eau = math.clamp(0.5 + (niveau - centre) / voxel, 0, 1)
 					if eau > SEUIL then

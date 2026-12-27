@@ -468,6 +468,7 @@ local tuiles: {{ Tuile }} = {{
 return {{
 	tuiles = tuiles,
 	cadre = "{image('cadre')}",
+	mer = {{ {', '.join(str(round(v)) for v in EAU_FOND)} }}, -- couleur du large, autour des images
 	-- Planche d'icônes : place de chaque dessin, en cases de `cote` pixels.
 	icones = {{
 		image = "{image('icones')}",
