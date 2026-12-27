@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 84 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 87 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -230,6 +230,11 @@ return {
 		lueur_oeil = { 1, 0.4824, 0.8353, "Neon", 0 },
 		lueur_oeuf = { 0.3373, 0.902, 0.8784, "Neon", 0 },
 	},
+	meduse_du_neant = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_blanc = { 1, 1, 1, "Neon", 0 },
+		lueur_cyan = { 0.2196, 1, 0.8784, "Neon", 0 },
+	},
 	momie_archiviste = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_oeil = { 0.4118, 0.9412, 0.7686, "Neon", 0 },
@@ -239,6 +244,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.2863, 0.7137, 0.9098, "Neon", 0 },
 	},
+	omega_9 = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_cyan = { 0, 0.8353, 1, "Neon", 0 },
+		lueur_rouge = { 1, 0.2314, 0.1882, "Neon", 0 },
+	},
 	ours_glacerune = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3608, 0.8392, 1, "Neon", 0 },
@@ -247,6 +257,12 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_azur = { 0.3608, 0.8824, 1, "Neon", 0 },
 		lueur_eclair = { 1, 0.8235, 0.2471, "Neon", 0 },
+	},
+	phalene_astrale = {
+		lueur_cyan = { 0.4353, 0.9529, 1, "Neon", 0 },
+		lueur_etoile = { 1, 0.9137, 0.651, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_blanc = { 1, 1, 1, "Neon", 0 },
 	},
 	pharaon_scarabee = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

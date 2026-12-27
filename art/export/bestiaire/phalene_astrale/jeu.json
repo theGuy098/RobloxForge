@@ -1,0 +1,17 @@
+{
+ "id": "phalene_astrale",
+ "morphotype": "Volant",
+ "taille": 9,
+ "rang": "légendaire",
+ "style": {
+  "m1": "griffes",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

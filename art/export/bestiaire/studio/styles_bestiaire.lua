@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 84 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 87 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -561,6 +561,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	meduse_du_neant = {
+		m1 = "tentacule",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	momie_archiviste = {
 		m1 = "tentacule",
 		allure = "boiteux",
@@ -578,6 +589,17 @@ return {
 		cone = {
 			variante = "onde",
 			effet = "gel",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	omega_9 = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
 		},
 		charge = {
 			variante = "ruee",
@@ -604,6 +626,17 @@ return {
 		charge = {
 			variante = "ruee",
 			effet = "etourdit",
+		},
+	},
+	phalene_astrale = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	pharaon_scarabee = {

@@ -1,0 +1,17 @@
+{
+ "id": "omega_9",
+ "morphotype": "Bipede",
+ "taille": 15,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "lourd",
+  "cone": {
+   "variante": "rayon",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

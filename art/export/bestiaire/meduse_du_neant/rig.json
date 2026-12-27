@@ -1,0 +1,29 @@
+{
+ "id": "meduse_du_neant",
+ "morphotype": "Flottant",
+ "rang": "légendaire",
+ "hauteur": 10,
+ "triangles": 6754,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0392, 5.863, -0.3596], "c0": [0.0392, 5.863, -0.3596]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0392, 6.6192, -2.139], "c0": [0.0, 0.7562, -1.7794]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.1174, 5.5961, -0.3596], "c0": [-1.1566, -0.2669, 0.0]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.1958, 5.5961, -0.3596], "c0": [1.1566, -0.2669, 0.0]},
+  {"nom": "Couronne", "parent": "Corps", "pivot": [0.0392, 8.2651, -0.3596], "c0": [0.0, 2.4021, 0.0]},
+  {"nom": "Fragments", "parent": "Corps", "pivot": [0.0392, 5.3292, -0.3596], "c0": [0.0, -0.5338, 0.0]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_meduse_du_neant__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 690, "materiau": "SmoothPlastic", "texture": "meduse_du_neant.png", "centre": [1.5336, 3.3886, -0.5119], "taille": [2.6593, 4.8198, 4.937]},
+  {"nom": "Monstre_meduse_du_neant__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 690, "materiau": "SmoothPlastic", "texture": "meduse_du_neant.png", "centre": [-1.4552, 3.3886, -0.5119], "taille": [2.6593, 4.8198, 4.937]},
+  {"nom": "Monstre_meduse_du_neant__Corps__lueur_blanc", "articulation": "Corps", "role": "lueur_blanc", "triangles": 270, "materiau": "Neon", "couleur": [255, 255, 255], "centre": [0.0307, 6.2333, 0.045], "taille": [6.2193, 0.2582, 5.6944]},
+  {"nom": "Monstre_meduse_du_neant__Corps__lueur_cyan", "articulation": "Corps", "role": "lueur_cyan", "triangles": 1350, "materiau": "Neon", "couleur": [56, 255, 224], "centre": [0.0392, 3.2478, 0.0], "taille": [6.0865, 6.4957, 5.6509]},
+  {"nom": "Monstre_meduse_du_neant__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2290, "materiau": "SmoothPlastic", "texture": "meduse_du_neant.png", "centre": [0.0392, 4.0905, -0.3592], "taille": [6.2103, 7.9045, 6.2095]},
+  {"nom": "Monstre_meduse_du_neant__Couronne__peau", "articulation": "Couronne", "role": "peau", "triangles": 130, "materiau": "SmoothPlastic", "texture": "meduse_du_neant.png", "centre": [-0.1769, 8.8798, -0.3693], "taille": [4.3055, 2.2404, 4.5046]},
+  {"nom": "Monstre_meduse_du_neant__Fragments__peau", "articulation": "Fragments", "role": "peau", "triangles": 486, "materiau": "SmoothPlastic", "texture": "meduse_du_neant.png", "centre": [0.0, 5.0855, 0.5971], "taille": [9.4447, 2.418, 6.3577]},
+  {"nom": "Monstre_meduse_du_neant__Tete__lueur_blanc", "articulation": "Tete", "role": "lueur_blanc", "triangles": 84, "materiau": "Neon", "couleur": [255, 255, 255], "centre": [0.1282, 6.7485, -3.6826], "taille": [0.7473, 0.7734, 0.1868]},
+  {"nom": "Monstre_meduse_du_neant__Tete__lueur_cyan", "articulation": "Tete", "role": "lueur_cyan", "triangles": 40, "materiau": "Neon", "couleur": [56, 255, 224], "centre": [0.0392, 6.6192, -3.2788], "taille": [1.7785, 1.7785, 0.0819]},
+  {"nom": "Monstre_meduse_du_neant__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 724, "materiau": "SmoothPlastic", "texture": "meduse_du_neant.png", "centre": [0.0392, 6.6192, -2.8048], "taille": [3.102, 3.1966, 1.652]}
+ ]
+}

@@ -2076,5 +2076,77 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "omega_9",
+  "nom": "OMEGA-9",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 15,
+  "triangles": 13718,
+  "pieces": 27,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "phalene_astrale",
+  "nom": "PHALÈNE ASTRALE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "légendaire",
+  "morphotype": "Volant",
+  "hauteur": 9,
+  "triangles": 8922,
+  "pieces": 24,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "meduse_du_neant",
+  "nom": "MÉDUSE DU NÉANT",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "légendaire",
+  "morphotype": "Flottant",
+  "hauteur": 10,
+  "triangles": 6754,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "tentacule",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

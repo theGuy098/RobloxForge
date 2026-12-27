@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 84 sur 127
+# Monstres des fiches prêts à installer : 87 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -88,3 +88,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `tete_de_pierre` | Verte Démesure | elite | Massif | 7 | 4778 | 17 | coup_poing, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/tete_de_pierre.png), [poses](../../art/preview/bestiaire/tete_de_pierre_poses.jpg) | 27/12 |  |
 | `mandragore_imperatrice` | Verte Démesure | boss | Massif | 12 | 11278 | 16 | morsure, lourd, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/mandragore_imperatrice.png), [poses](../../art/preview/bestiaire/mandragore_imperatrice_poses.jpg) | 27/12 |  |
 | `serpent_a_plumes_solaire` | Verte Démesure | boss | Serpentiforme | 9 | 8296 | 9 | morsure, rampant, rayon, bond | celles du jeu | [planche](../../art/preview/bestiaire/serpent_a_plumes_solaire.png), [poses](../../art/preview/bestiaire/serpent_a_plumes_solaire_poses.jpg) | 27/12 |  |
+| `omega_9` | Confins Brisés et Fêlure | boss | Bipede | 15 | 13718 | 27 | coup_poing, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/omega_9.png), [poses](../../art/preview/bestiaire/omega_9_poses.jpg) | 27/12 |  |
+| `phalene_astrale` | Confins Brisés et Fêlure | légendaire | Volant | 9 | 8922 | 24 | griffes, glissant, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/phalene_astrale.png), [poses](../../art/preview/bestiaire/phalene_astrale_poses.jpg) | 27/12 |  |
+| `meduse_du_neant` | Confins Brisés et Fêlure | légendaire | Flottant | 10 | 6754 | 10 | tentacule, glissant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/meduse_du_neant.png), [poses](../../art/preview/bestiaire/meduse_du_neant_poses.jpg) | 27/12 |  |
