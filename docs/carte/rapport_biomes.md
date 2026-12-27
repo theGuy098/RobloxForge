@@ -8,9 +8,9 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 
 | Biome | Surface (km² studs) | Plus grand disque (min de marche) | Statut |
 |---|---|---|---|
-| prairie_vallonnee | 561 | 6.6 | OK |
-| bocage_agricole | 352 | 8.8 | OK |
-| foret_feuillus | 707 | 8.2 | OK |
+| prairie_vallonnee | 558 | 6.6 | OK |
+| bocage_agricole | 354 | 9.3 | OK |
+| foret_feuillus | 706 | 8.2 | OK |
 | foret_coniferes | 45 | 1.7 | petit (< 4 min) |
 | vallee_fluviale | 349 | 6.6 | OK |
 | marais_tempere | 367 | 9.4 | OK |
@@ -66,7 +66,7 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 
 ## Mélange des transitions
 
-- Part de cellules de transition (second biome > 20 %) : 22.2 %
+- Part de cellules de transition (second biome > 20 %) : 22.1 %
 
 ## À surveiller
 

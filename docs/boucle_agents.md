@@ -391,3 +391,4 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Ensuite : ville_braise, ville_nord, routes, vegetation (planter les arbres et buissons A de l'inventaire, puis herbe), sols (selon la photo), lumiere_monde.
 - Réveil suivant : 16 h 02.
 
+- 11 h 20 : `inventaire` ac0b570b0f6ae1dd8 : seuls les 24 arbres à petites feuilles (12 essences) sont A ; buissons_a/b/c à 7-7,5 ; tout le reste écarté. vegetation ab3897c20fb123809 relancé : replanter le Val d'Aube, herbe, puis conifères au niveau A (attendus par Hautépine). Sept agents actifs.

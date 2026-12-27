@@ -9,7 +9,7 @@ Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 102
 
 ## Régions (≥ 4 formes de relief à plus de 2 % de leur surface)
 
-- OK : val_d_aube : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 85 à 1,609
+- OK : val_d_aube : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 46 à 1,609
 - OK : marches_sylvestres : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 38 à 2,364
 - OK : cote_des_brisants : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,249
 - OK : steppes_d_ocre : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,182
@@ -24,7 +24,7 @@ Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 102
 
 - OK : fleuve_d_aube : lit strictement descendant (source 1,527 -> 74 studs)
 - OK : riviere_de_braise : lit strictement descendant (source 1,329 -> 640 studs)
-- **ÉCHEC** : riviere_de_la_sylve : lit strictement descendant (source 121 -> 88 studs)
+- OK : riviere_de_la_sylve : lit strictement descendant (source 121 -> 88 studs)
 - OK : fleuve_des_brisants : lit strictement descendant (source 164 -> 2 studs)
 - OK : riviere_d_ocre : lit strictement descendant (source 61 -> 61 studs)
 - OK : riviere_verte : lit strictement descendant (source 784 -> 2 studs)
@@ -38,9 +38,9 @@ Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 102
 ## Part des formes (terre)
 
 - crête : 23.5 %
-- vallée : 33.6 %
+- vallée : 33.5 %
 - plateau : 0.4 %
-- versant : 33.5 %
+- versant : 33.4 %
 - falaise : 14.8 %
 - colline : 34.0 %
 - plaine : 13.4 %
