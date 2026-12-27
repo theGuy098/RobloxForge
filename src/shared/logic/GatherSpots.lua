@@ -87,7 +87,11 @@ function GatherSpots.cell(ctx: Context, cx: number, cz: number): { Node }
 		end
 		local h, water, _, slope, farShore, roadAxis, roadHalf = ctx.reader.sample(x, z)
 		local shore = math.min(farShore, GatherSpots.FAR) -- l'infini devient « très loin »
-		if water ~= nil or shore < region.waterMargin or roadAxis - roadHalf < region.roadMargin then
+		if
+			water ~= nil
+			or shore < region.waterMargin
+			or roadAxis - roadHalf < region.roadMargin
+		then
 			continue
 		end
 		local biome = ctx.reader.biome(x, z)
@@ -187,7 +191,9 @@ end
 
 -- Unités d'un gisement neuf à cette heure (la rosée et le soir en ajoutent une).
 function GatherSpots.stock(kindCfg: any, hour: number): number
-	local extra = if kindCfg.boost ~= nil and GatherSpots.inWindow(hour, kindCfg.boostHours) then 1 else 0
+	local extra = if kindCfg.boost ~= nil and GatherSpots.inWindow(hour, kindCfg.boostHours)
+		then 1
+		else 0
 	return kindCfg.stock + extra
 end
 

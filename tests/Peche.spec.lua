@@ -48,13 +48,23 @@ return function()
 		it("dépendent de l'heure, de la météo et de l'endroit de l'eau", function()
 			local noon = Peche.weights(region, 12, "clair", "courant")
 			local night = Peche.weights(region, 23, "clair", "fosse")
-			expect(weightOf(night, "poisson_anguille") > weightOf(noon, "poisson_anguille")).to.equal(true)
-			expect(weightOf(noon, "poisson_perche") > weightOf(night, "poisson_perche")).to.equal(true)
+			expect(weightOf(night, "poisson_anguille") > weightOf(noon, "poisson_anguille")).to.equal(
+				true
+			)
+			expect(weightOf(noon, "poisson_perche") > weightOf(night, "poisson_perche")).to.equal(
+				true
+			)
 			local rain = Peche.weights(region, 23, "pluie", "fosse")
-			expect(weightOf(rain, "poisson_anguille") > weightOf(night, "poisson_anguille")).to.equal(true)
+			expect(weightOf(rain, "poisson_anguille") > weightOf(night, "poisson_anguille")).to.equal(
+				true
+			)
 			-- La truite aime le courant, pas le fond du lac.
-			expect(weightOf(Peche.weights(region, 8, "clair", "courant"), "poisson_truite") > 0).to.equal(true)
-			expect(weightOf(Peche.weights(region, 8, "clair", "profond"), "poisson_truite")).to.equal(0)
+			expect(weightOf(Peche.weights(region, 8, "clair", "courant"), "poisson_truite") > 0).to.equal(
+				true
+			)
+			expect(weightOf(Peche.weights(region, 8, "clair", "profond"), "poisson_truite")).to.equal(
+				0
+			)
 			-- Tous les poissons mordent quelque part.
 			local seen = {}
 			for hour = 0, 23 do
@@ -113,7 +123,9 @@ return function()
 			expect(Peche.recent(rules, state, 120, 52, 51)).to.equal(3)
 			expect(Peche.recent(rules, state, 120, 90, 90)).to.equal(0)
 			expect(Peche.recent(rules, state, 100 + rules.spotMemory + 10, 52, 51)).to.equal(0)
-			expect(Peche.waitSeconds(rules, 0.5, 3) > Peche.waitSeconds(rules, 0.5, 0)).to.equal(true)
+			expect(Peche.waitSeconds(rules, 0.5, 3) > Peche.waitSeconds(rules, 0.5, 0)).to.equal(
+				true
+			)
 		end)
 	end)
 
@@ -174,7 +186,9 @@ return function()
 			expect(state.biteAt >= 10 + rules.waitMin).to.equal(true)
 			expect(Peche.update(rules, state, 10.5)).to.equal(nil)
 			expect(Peche.update(rules, state, state.biteAt + 0.01)).to.equal("touche")
-			expect(Peche.update(rules, state, state.biteAt + rules.biteWindow + 0.1)).to.equal("echappee")
+			expect(Peche.update(rules, state, state.biteAt + rules.biteWindow + 0.1)).to.equal(
+				"echappee"
+			)
 			expect(state.phase).to.equal("idle")
 		end)
 
@@ -244,16 +258,19 @@ return function()
 			end
 		end)
 
-		it("casse la ligne de qui tire sans relâche, et perd le poisson de qui ne tire pas", function()
-			local always = function()
-				return true
+		it(
+			"casse la ligne de qui tire sans relâche, et perd le poisson de qui ne tire pas",
+			function()
+				local always = function()
+					return true
+				end
+				local never = function()
+					return false
+				end
+				expect((fight("poisson_silure", false, always))).to.equal("casse")
+				expect((fight("poisson_carpe", false, never))).to.equal("echappe")
 			end
-			local never = function()
-				return false
-			end
-			expect((fight("poisson_silure", false, always))).to.equal("casse")
-			expect((fight("poisson_carpe", false, never))).to.equal("echappe")
-		end)
+		)
 
 		it("ne casse jamais en version simple et se gagne en tenant appuyé", function()
 			for _, fish in region.fish do
@@ -289,58 +306,88 @@ return function()
 	end)
 
 	describe("expérience et revenu (cibles)", function()
-		it("donnent à une heure de pêche l'expérience d'une heure de combat, à 10 % près, plafond compris", function()
-			if game ~= nil then
-				return
+		it(
+			"donnent à une heure de pêche l'expérience d'une heure de combat, à 10 % près, plafond compris",
+			function()
+				if game ~= nil then
+					return
+				end
+				local _, perHour = Peche.pace(rules, region, 0.6)
+				expect(perHour > 30 and perHour < 140).to.equal(true)
+				for _, level in { 5, 10, 15, 20 } do
+					local ledger, total, count = GatherRules.newLedger(), 0, math.floor(perHour)
+					for i = 1, count do
+						total += GatherRules.xp(
+							progression,
+							GatherRegions.rules,
+							ledger,
+							i * 3600 / count,
+							level,
+							level,
+							rules.xpMinutesPerCatch
+						)
+					end
+					local combat = ProgressionData.xp.monstersPerMinute
+						* 60
+						* progression.xpPerMonster(level)
+					local ratio = total / combat
+					if math.abs(ratio - 1) > 0.1 then
+						error(
+							`niveau {level} : pêche {total} contre combat {combat} ({ratio}, {perHour} prises/h)`
+						)
+					end
+					-- Un pêcheur deux fois plus rapide n'obtient pas plus que le plafond.
+					local fast = GatherRules.newLedger()
+					local fastTotal = 0
+					for i = 1, math.floor(perHour * 2) do
+						fastTotal += GatherRules.xp(
+							progression,
+							GatherRegions.rules,
+							fast,
+							i * 1800 / count,
+							level,
+							level,
+							rules.xpMinutesPerCatch
+						)
+					end
+					expect(fastTotal <= combat * 1.1 + progression.xpPerMinute(level)).to.equal(
+						true
+					)
+				end
 			end
-			local _, perHour = Peche.pace(rules, region, 0.6)
-			expect(perHour > 30 and perHour < 140).to.equal(true)
-			for _, level in { 5, 10, 15, 20 } do
-				local ledger, total, count = GatherRules.newLedger(), 0, math.floor(perHour)
-				for i = 1, count do
-					total += GatherRules.xp(progression, GatherRegions.rules, ledger, i * 3600 / count, level, level, rules.xpMinutesPerCatch)
-				end
-				local combat = ProgressionData.xp.monstersPerMinute * 60 * progression.xpPerMonster(level)
-				local ratio = total / combat
-				if math.abs(ratio - 1) > 0.1 then
-					error(`niveau {level} : pêche {total} contre combat {combat} ({ratio}, {perHour} prises/h)`)
-				end
-				-- Un pêcheur deux fois plus rapide n'obtient pas plus que le plafond.
-				local fast = GatherRules.newLedger()
-				local fastTotal = 0
-				for i = 1, math.floor(perHour * 2) do
-					fastTotal += GatherRules.xp(progression, GatherRegions.rules, fast, i * 1800 / count, level, level, rules.xpMinutesPerCatch)
-				end
-				expect(fastTotal <= combat * 1.1 + progression.xpPerMinute(level)).to.equal(true)
-			end
-		end)
+		)
 
-		it("rapportent, vendues aux PNJ, entre 60 % et 110 % du revenu horaire cible du niveau 10", function()
-			if game ~= nil then
-				return
-			end
-			local fs = (require :: any)("@lune/fs")
-			local serde = (require :: any)("@lune/serde")
-			local p = serde.decode("json", fs.readFile("simulations/params.json"))
-			local _, perHour = Peche.pace(rules, region, 0.6)
-			-- Valeur moyenne d'une prise, sur 24 heures, les cinq temps (poids de la région) et les cinq habitats.
-			local value, total = 0, 0
-			for hour = 0, 23 do
-				for _, habitat in HABITATS do
-					for _, item in Peche.weights(region, hour, "clair", habitat) do
-						value += item.weight * MaterialData.byId[item.fish.id].value
-						total += item.weight
+		it(
+			"rapportent, vendues aux PNJ, entre 60 % et 110 % du revenu horaire cible du niveau 10",
+			function()
+				if game ~= nil then
+					return
+				end
+				local fs = (require :: any)("@lune/fs")
+				local serde = (require :: any)("@lune/serde")
+				local p = serde.decode("json", fs.readFile("simulations/params.json"))
+				local _, perHour = Peche.pace(rules, region, 0.6)
+				-- Valeur moyenne d'une prise, sur 24 heures, les cinq temps (poids de la région) et les cinq habitats.
+				local value, total = 0, 0
+				for hour = 0, 23 do
+					for _, habitat in HABITATS do
+						for _, item in Peche.weights(region, hour, "clair", habitat) do
+							value += item.weight * MaterialData.byId[item.fish.id].value
+							total += item.weight
+						end
 					end
 				end
+				local average = value / total
+				-- 1 prise, et 2 pour les belles prises (supposées sur un tiers des combats).
+				local income = perHour * (1 + 1 / 3) * average * p.artisanat.ratio_vente_pnj
+				local target = p.prix_reference.revenu_horaire_cible["10"]
+				local ratio = income / target
+				if ratio < 0.6 or ratio > 1.1 then
+					error(
+						`revenu de pêche {income} pour une cible de {target} ({ratio}, {perHour} prises/h, {average} écus)`
+					)
+				end
 			end
-			local average = value / total
-			-- 1 prise, et 2 pour les belles prises (supposées sur un tiers des combats).
-			local income = perHour * (1 + 1 / 3) * average * p.artisanat.ratio_vente_pnj
-			local target = p.prix_reference.revenu_horaire_cible["10"]
-			local ratio = income / target
-			if ratio < 0.6 or ratio > 1.1 then
-				error(`revenu de pêche {income} pour une cible de {target} ({ratio}, {perHour} prises/h, {average} écus)`)
-			end
-		end)
+		)
 	end)
 end

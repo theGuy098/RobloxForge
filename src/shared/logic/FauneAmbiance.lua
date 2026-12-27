@@ -31,7 +31,12 @@ export type Context = {
 }
 
 -- Rayon de bruit d'un joueur selon son allure, en studs.
-function FauneAmbiance.noiseRadius(cfg: any, speed: number, jumping: boolean, fighting: boolean): number
+function FauneAmbiance.noiseRadius(
+	cfg: any,
+	speed: number,
+	jumping: boolean,
+	fighting: boolean
+): number
 	local radius = 0
 	if speed > 14 then
 		radius = cfg.noise.run
@@ -54,7 +59,11 @@ function FauneAmbiance.faunaBiome(mapBiome: string?, shore: number, shoreMax: nu
 	end
 	if mapBiome == "vallee_fluviale" and shore <= shoreMax then
 		return "rivage"
-	elseif mapBiome == "prairie_vallonnee" or mapBiome == "bocage_agricole" or mapBiome == "vallee_fluviale" then
+	elseif
+		mapBiome == "prairie_vallonnee"
+		or mapBiome == "bocage_agricole"
+		or mapBiome == "vallee_fluviale"
+	then
 		return "prairie"
 	elseif mapBiome == "foret_feuillus" or mapBiome == "lande_bruyere" then
 		return "lisiere"
@@ -63,13 +72,21 @@ function FauneAmbiance.faunaBiome(mapBiome: string?, shore: number, shoreMax: nu
 end
 
 -- Réaction d'un animal : distance au joueur le plus proche, bruit (rayon), heure de jeu.
-function FauneAmbiance.mode(cfg: any, species: any, distance: number, noise: number, hour: number): Mode
+function FauneAmbiance.mode(
+	cfg: any,
+	species: any,
+	distance: number,
+	noise: number,
+	hour: number
+): Mode
 	local resting = species.kind ~= "poisson" and Faune.activity(species.animal, hour) < 0.5
 	local k = if resting then cfg.restFactor else 1
 	local fleeRadius = species.flee * k + noise * 0.6
 	local alertRadius = species.alert * k + noise
 	if distance < fleeRadius then
-		return if species.kind == "echassier" or species.kind == "oiseau_sol" then "envol" else "fuite"
+		return if species.kind == "echassier" or species.kind == "oiseau_sol"
+			then "envol"
+			else "fuite"
 	elseif distance < alertRadius then
 		return "alerte"
 	end
@@ -175,7 +192,11 @@ function FauneAmbiance.fish(ctx: Context, cx: number, cz: number): { Spawn }
 				y = level - math.min(level - h, 4) * 0.5, -- à mi-profondeur, jamais plus bas que 2 studs
 				z = z,
 				yaw = yaw,
-				count = math.clamp(fish.group[1] + math.floor(groupRoll * (fish.group[2] - fish.group[1] + 1)), fish.group[1], fish.group[2]),
+				count = math.clamp(
+					fish.group[1] + math.floor(groupRoll * (fish.group[2] - fish.group[1] + 1)),
+					fish.group[1],
+					fish.group[2]
+				),
 			})
 		end
 	end

@@ -7,8 +7,15 @@ local Loader = (require :: any)(
 local ServerConfig = Loader.load("data", "ServerConfig")
 
 -- Ce que la balade (profil par défaut) a le droit d'allumer : lumière, eau et réglages, rien d'autre.
-local BALADE_FLAGS =
-	{ "dayNightWeather", "lightShafts", "water", "settingsScreen", "audioBalade", "footsteps" }
+local BALADE_FLAGS = {
+	"dayNightWeather",
+	"lightShafts",
+	"water",
+	"settingsScreen",
+	"audioBalade",
+	"footsteps",
+	"voyageLibre",
+}
 
 -- Drapeaux à false tant qu'ils ne sont pas validés en Studio (voir les commentaires de ServerConfig).
 local RISKY_FLAGS = {
@@ -49,6 +56,7 @@ local RISKY_FLAGS = {
 	"water",
 	"audioBalade",
 	"dungeons",
+	"voyageLibre",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -106,6 +114,7 @@ local EXPECTED_FLAGS = {
 	"water",
 	"audioBalade",
 	"dungeons",
+	"voyageLibre",
 }
 
 local function keysOf(map: { [string]: any }): { string }

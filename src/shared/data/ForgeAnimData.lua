@@ -17,7 +17,7 @@ export type Geste = {
 
 -- Pince tenue en avant, poing fermé, pouce vers la lame.
 local PINCE = { f = { 0, -1, -0.08 }, p = { 0.94, 0, 0.34 } }
-local PLACE_LAME = { -0.72, 2.78, -0.72 }
+local PLACE_LAME = { -0.52, 2.78, -0.72 }
 
 local function pince(change: { number }?): any
 	return { world = change or PLACE_LAME, f = PINCE.f, p = PINCE.p }
@@ -135,7 +135,7 @@ ForgeAnimData.gestes = {
 				hips = { y = -0.32, yaw = 2 },
 				chest = { lean = 24, yaw = 9, tilt = 3 },
 				head = { lean = 10, yaw = -6 },
-				R = { world = { 0.3, 3.08, -1.12 }, f = { 0, -1, 0.02 }, p = { -1, 0, 0 } },
+				R = { world = { 0.05, 3.2, -0.95 }, f = { 0, -1, 0.02 }, p = { -1, 0, 0 } },
 			},
 			{
 				t = 1.12,
@@ -305,7 +305,7 @@ ForgeAnimData.objets = {
 				color = "iron",
 				pivot = { 0.07, 0, 0.02 },
 				rot = { 0, 4, 0 },
-			},
+			} :: any,
 			{
 				size = { 0.07, 0.08, 1.05 },
 				color = "iron",
@@ -407,7 +407,7 @@ ForgeAnimData.objets = {
 				color = "iron",
 				pivot = { 0.07, 0, 0.02 },
 				rot = { 0, 4, 0 },
-			},
+			} :: any,
 			{
 				size = { 0.07, 0.08, 1.05 },
 				color = "iron",

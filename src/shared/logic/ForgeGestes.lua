@@ -225,7 +225,8 @@ end
 function ForgeGestes.new(feux: { Data.Choix }?)
 	local regles = {}
 	local tousLesFeux: { Data.Choix } = { Data.premierFeu }
-	for _, feu in feux or {} do
+	local appris: { Data.Choix } = feux or AUCUN
+	for _, feu in appris do
 		table.insert(tousLesFeux, feu)
 	end
 

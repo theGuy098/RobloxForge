@@ -1,8 +1,10 @@
 --!strict
--- Fenêtres et lanternes du soir : de 17 h 30 à 7 h, les vitres (rôle « Glass ») et les lanternes (rôle
+-- Fenêtres et lanternes du soir : du couchant au matin, les vitres (rôle « Glass ») et les lanternes (rôle
 -- « Glow », ou petites pièces Neon des villes) prennent une teinte chaude, avec un fondu progressif
--- à l'allumage et à l'extinction. Quelques PointLight (8 au plus, 4 en qualité basse, sans ombre) éclairent
--- le sol autour du joueur.
+-- à l'allumage et à l'extinction. Quelques PointLight (8 au plus, 4 en qualité basse) éclairent autour du joueur.
+-- Lieux de la carte (Workspace.Carte) : les maisons s'allument une à une, vitres et lampes ensemble ; les lampes sont
+-- les attaches « PointCarte » du manifeste. Celles d'intérieur brûlent aussi le jour ; les plus proches (2 sur
+-- téléphone, 3 sinon) portent une ombre, et les feux vacillent.
 --
 -- Coût :
 --   - un seul parcours du monde au démarrage, découpé en tranches (SCAN_CHUNK), puis DescendantAdded ;
@@ -12,6 +14,7 @@
 -- L'heure vient de Lighting.ClockTime : le jour/nuit (AtmosphereController, drapeau dayNightWeather)
 -- la fait avancer. Tant qu'elle reste à la valeur statique de jour, rien ne s'allume.
 
+local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -22,6 +25,20 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local NightLights = require(Shared.logic.NightLights)
 local Data = require(Shared.data.NightLightsData)
 local QualityController = require(script.Parent.QualitySafe)
+local VfxPool = require(script.Parent.VfxPool)
+
+-- Ce qui peut porter une PointLight : une pièce de l'ancien monde, ou une attache de la carte.
+type Source = {
+	holder: Instance,
+	kind: NightLights.Kind,
+	turn: number?,
+	range: number,
+	brightness: number,
+	color: Color3,
+	indoor: boolean,
+	fire: boolean,
+	reach: number,
+}
 
 type Entry = {
 	part: BasePart,
@@ -32,9 +49,13 @@ type Entry = {
 	neon: boolean,
 	dayColor: Color3,
 	dayMaterial: Enum.Material,
+	turn: number?,
+	applied: number,
 }
 
-type Slot = { light: PointLight, entry: Entry? }
+-- `gain` : montée douce d'une lampe qui vient d'être choisie.
+type Slot = { light: PointLight, source: Source?, gain: number }
+type Root = { instance: Instance, map: boolean }
 
 -- Matériau mat d'une lanterne Neon hors de la nuit (la teinte vient de NightLightsData.DAY_GLOW_SHADE).
 local DAY_GLOW_MATERIAL = Enum.Material.SmoothPlastic
@@ -47,12 +68,17 @@ local started = false
 local entries: { Entry } = {}
 -- Pièces suivies, avec leur entrée : une pièce revenue du streaming est le même objet, on la retrouve ici.
 local known: { [BasePart]: Entry } = {}
+local sources: { [Instance]: Source } = {}
 local slots: { Slot } = {}
+-- Lumières posées en dur dans la place, éteintes tant que ce contrôleur tourne.
+local statics: { [PointLight]: boolean } = {}
 local connections: { RBXScriptConnection } = {}
 local appliedLevel = 0
 local accumulator = 0
 local tickCount = 0
 local scanToken = 0
+local clock = 0
+local flickerClock = 0
 
 local function toRgb(color: Color3): NightLights.RGB
 	return { color.R * 255, color.G * 255, color.B * 255 }
@@ -85,12 +111,75 @@ local function inspectAncestors(part: BasePart): (boolean, string?)
 	return false, exclusion
 end
 
-local function consider(instance: Instance)
+local function positionOf(source: Source): Vector3
+	local holder = source.holder
+	if holder:IsA("Attachment") then
+		return holder.WorldPosition
+	end
+	return (holder :: BasePart).Position
+end
+
+-- Maison (enfant direct du village) qui porte `instance`, et vrai si l'on est dans un de ses intérieurs.
+local function houseOf(instance: Instance, root: Instance): (Instance?, boolean)
+	local current: Instance? = instance
+	local inside = false
+	while current ~= nil and current.Parent ~= root do
+		inside = inside or CollectionService:HasTag(current, Data.INTERIOR_TAG)
+		current = current.Parent
+	end
+	return current, inside
+end
+
+local function considerLamp(attachment: Attachment, root: Root)
+	if
+		not root.map
+		or sources[attachment] ~= nil
+		or not Data.LAMP_NAMES[attachment.Name]
+		or not CollectionService:HasTag(attachment, Data.LAMP_TAG)
+	then
+		return
+	end
+	local range, intensity = attachment:GetAttribute("Portee"), attachment:GetAttribute("Intensite")
+	local color = attachment:GetAttribute("Couleur")
+	if type(range) ~= "number" or type(intensity) ~= "number" or typeof(color) ~= "Color3" then
+		return
+	end
+	local house = houseOf(attachment, root.instance)
+	local lamp = NightLights.lamp(range, intensity, color.G * 255)
+	sources[attachment] = {
+		holder = attachment,
+		kind = "glow",
+		turn = NightLights.turn(if house then house.Name else attachment.Name),
+		range = lamp.range,
+		brightness = lamp.brightness,
+		color = if lamp.indoor
+			then color:Lerp(fromRgb(Data.INDOOR_CREAM), Data.INDOOR_CREAM_MIX)
+			else color,
+		indoor = lamp.indoor,
+		fire = lamp.fire,
+		reach = Data.LAMP_MAX_DISTANCE,
+	}
+end
+
+local function consider(instance: Instance, root: Root)
+	if instance:IsA("PointLight") and instance.Name == Data.STATIC_NAME then
+		statics[instance] = true
+		instance.Enabled = false
+		return
+	end
+	if instance:IsA("Attachment") then
+		considerLamp(instance, root)
+		return
+	end
 	if #entries >= Data.MAX_PARTS or not instance:IsA("BasePart") or known[instance] then
 		return
 	end
 	local size = instance.Size
 	local role = instance:GetAttribute("Role")
+	-- Carte : la pièce s'appelle « Glass » ou « Glow » et regroupe toutes celles de la maison.
+	if root.map and (instance.Name == Data.ROLE_GLASS or instance.Name == Data.ROLE_GLOW) then
+		role = instance.Name
+	end
 	local kind = NightLights.classify(
 		if type(role) == "string" then role else nil,
 		instance.Material.Name,
@@ -101,21 +190,44 @@ local function consider(instance: Instance)
 	if kind == nil then
 		return
 	end
-	local transient, exclusion = inspectAncestors(instance)
-	if transient or not NightLights.allowed(kind :: NightLights.Kind, exclusion) then
-		return
+	local found: NightLights.Kind = kind :: NightLights.Kind
+	local turn: number? = nil
+	if root.map then
+		local house, inside = houseOf(instance, root.instance)
+		if house == nil or inside then
+			return
+		end
+		turn = NightLights.turn(house.Name)
+	else
+		local transient, exclusion = inspectAncestors(instance)
+		if transient or not NightLights.allowed(found, exclusion) then
+			return
+		end
+		sources[instance] = {
+			holder = instance,
+			kind = found,
+			turn = nil,
+			range = Data.LIGHT_RANGE,
+			brightness = Data.LIGHT_BRIGHTNESS,
+			color = fromRgb(Data.LIGHT_COLOR),
+			indoor = false,
+			fire = false,
+			reach = Data.LIGHT_MAX_DISTANCE,
+		}
 	end
 	local wasNeon = instance.Material == Enum.Material.Neon
-	local dayRgb = NightLights.dayColor(kind :: NightLights.Kind, toRgb(instance.Color), wasNeon)
+	local dayRgb = NightLights.dayColor(found, toRgb(instance.Color), wasNeon)
 	local entry: Entry = {
 		part = instance,
-		kind = kind :: NightLights.Kind,
+		kind = found,
 		color = instance.Color,
 		material = instance.Material,
 		transparency = instance.Transparency,
 		neon = false,
 		dayColor = fromRgb(dayRgb),
-		dayMaterial = if wasNeon and kind == "glow" then DAY_GLOW_MATERIAL else instance.Material,
+		dayMaterial = if wasNeon and found == "glow" then DAY_GLOW_MATERIAL else instance.Material,
+		turn = turn,
+		applied = -1,
 	}
 	table.insert(entries, entry)
 	known[instance] = entry
@@ -135,6 +247,7 @@ end
 
 local function applyEntry(entry: Entry, level: number)
 	local part = entry.part
+	entry.applied = level
 	local wantNeon = NightLights.useNeon(level)
 	part.Color = fromRgb(NightLights.color(entry.kind, toRgb(entry.dayColor), level))
 	part.Transparency = NightLights.transparency(entry.kind, entry.transparency, level)
@@ -152,39 +265,57 @@ end
 -- s'accumulent jusqu'à MAX_PARTS et plus aucune lanterne n'est enregistrée.
 local PURGE_EVERY_TICKS = 20
 
--- Oublie les pièces qui ne sont plus dans le monde (déchargées ou détruites).
+local function forget(index: number)
+	local part = entries[index].part
+	known[part] = nil
+	sources[part] = nil
+	table.remove(entries, index)
+end
+
+-- Oublie les pièces et les lampes qui ne sont plus dans le monde (déchargées ou détruites).
 local function purge()
 	for index = #entries, 1, -1 do
-		local entry = entries[index]
-		if entry.part.Parent == nil then
-			known[entry.part] = nil
-			table.remove(entries, index)
+		if entries[index].part.Parent == nil then
+			forget(index)
+		end
+	end
+	for holder in sources do
+		if not holder:IsDescendantOf(Workspace) then
+			sources[holder] = nil
+		end
+	end
+	for light in statics do
+		if not light:IsDescendantOf(Workspace) then
+			statics[light] = nil
 		end
 	end
 end
 
--- Écrit le niveau sur toutes les pièces suivies ; retire celles qui n'existent plus.
-local function applyAll(level: number)
+-- Porte chaque pièce suivie à son niveau du moment ; retire celles qui n'existent plus.
+local function applyAll(hour: number)
 	for index = #entries, 1, -1 do
 		local entry = entries[index]
+		local level = NightLights.level(hour, entry.turn)
 		if entry.part.Parent == nil then
-			known[entry.part] = nil
-			table.remove(entries, index)
-		else
+			forget(index)
+		elseif
+			math.abs(level - entry.applied) >= Data.LEVEL_EPSILON
+			or (level ~= entry.applied and (level == 0 or level == 1))
+		then
 			applyEntry(entry, level)
 		end
 	end
-	appliedLevel = level
+	appliedLevel = NightLights.level(hour)
 end
 
-local function lightLimit(): number
+local function quality(): (string?, boolean)
 	local player = Players.LocalPlayer
 	local lowEffects = player ~= nil and player:GetAttribute("QualiteEffets") == "basse"
 	local id: string? = nil
 	if type((QualityController :: any).current) == "function" then
 		id = (QualityController :: any).current()
 	end
-	return NightLights.maxLights(id, lowEffects)
+	return id, lowEffects
 end
 
 local function ensureSlot(index: number): Slot
@@ -195,54 +326,86 @@ local function ensureSlot(index: number): Slot
 	local light = Instance.new("PointLight")
 	light.Name = "LumiereDuSoir"
 	light.Shadows = false
-	light.Range = Data.LIGHT_RANGE
-	light.Color = fromRgb(Data.LIGHT_COLOR)
 	light.Brightness = 0
 	light.Enabled = false
-	local created: Slot = { light = light, entry = nil }
+	local created: Slot = { light = light, source = nil, gain = 0 }
 	slots[index] = created
 	return created
 end
 
 local function releaseSlot(slot: Slot)
-	slot.entry = nil
+	slot.source = nil
+	slot.gain = 0
 	slot.light.Enabled = false
 	slot.light.Parent = nil
 end
 
--- Choisit les pièces qui portent une lumière : les plus proches du joueur, sans dépasser le plafond.
-local function refreshLights(level: number)
+local function listener(): Vector3?
 	local character = Players.LocalPlayer and Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local limit = lightLimit()
-	if level <= 0 or root == nil or not root:IsA("BasePart") then
+	return if root ~= nil and root:IsA("BasePart") then root.Position else nil
+end
+
+local function sourceLevel(source: Source): number
+	return if source.indoor then 1 else NightLights.level(Lighting.ClockTime, source.turn)
+end
+
+-- Éclat de chaque lampe allumée : heure, distance, montée, vacillement des feux.
+local function shine(delta: number)
+	local origin = listener()
+	if origin == nil then
+		return
+	end
+	local calm = VfxPool.reducedMotion()
+	for _, slot in slots do
+		local source = slot.source
+		if source ~= nil then
+			slot.gain = math.min(1, slot.gain + delta / Data.GAIN_SECONDS)
+			local value = source.brightness * sourceLevel(source) * slot.gain
+			if source.reach == Data.LAMP_MAX_DISTANCE then
+				value *= NightLights.distanceGain((positionOf(source) - origin).Magnitude)
+			end
+			if source.fire then
+				value *= NightLights.flicker(clock, source.turn or 0, calm)
+			end
+			slot.light.Brightness = value
+		end
+	end
+end
+
+-- Choisit les sources qui portent une lumière : les plus proches du joueur, sans dépasser le plafond.
+local function refreshLights()
+	local id, lowEffects = quality()
+	local limit = NightLights.maxLights(id, lowEffects)
+	local origin = listener()
+	if origin == nil then
 		for _, slot in slots do
 			releaseSlot(slot)
 		end
 		return
 	end
-	local held: { [Entry]: Slot } = {}
+	local held: { [Source]: Slot } = {}
 	for _, slot in slots do
-		if slot.entry ~= nil then
-			held[slot.entry] = slot
+		if slot.source ~= nil then
+			held[slot.source] = slot
 		end
 	end
 	local candidates: { NightLights.Candidate } = {}
-	local byIndex: { Entry } = {}
-	for _, entry in entries do
-		if entry.part.Parent ~= nil then
-			local position = entry.part.Position
+	local byIndex: { Source } = {}
+	for _, source in sources do
+		if sourceLevel(source) > 0 and source.holder.Parent ~= nil then
+			local position = positionOf(source)
 			table.insert(candidates, {
 				x = position.X,
 				y = position.Y,
 				z = position.Z,
-				kind = entry.kind,
-				sticky = held[entry] ~= nil,
+				kind = source.kind,
+				sticky = held[source] ~= nil,
+				reach = source.reach,
 			})
-			table.insert(byIndex, entry)
+			table.insert(byIndex, source)
 		end
 	end
-	local origin = root.Position
 	local picked = NightLights.pick(
 		candidates,
 		{ origin.X, origin.Y, origin.Z },
@@ -250,68 +413,67 @@ local function refreshLights(level: number)
 		Data.LIGHT_MAX_DISTANCE,
 		Data.LIGHT_MIN_SPACING
 	)
-	local chosen: { [Entry]: boolean } = {}
+	local chosen: { [Source]: boolean } = {}
 	for _, index in picked do
 		chosen[byIndex[index]] = true
 	end
 	-- Libère les lumières qui ne sont plus retenues (ou au-delà du plafond de qualité).
 	for index, slot in slots do
-		if slot.entry ~= nil and (chosen[slot.entry] ~= true or index > limit) then
+		if slot.source ~= nil and (chosen[slot.source] ~= true or index > limit) then
+			held[slot.source] = nil
 			releaseSlot(slot)
 		end
 	end
-	-- Pose les nouvelles lumières sur des emplacements libres.
+	-- Pose les nouvelles lumières sur des emplacements libres, et les ombres sur les intérieurs les plus proches.
 	local freeIndex = 1
+	local shadows = NightLights.maxShadows(id, lowEffects)
 	for _, index in picked do
-		local entry = byIndex[index]
-		if held[entry] == nil or held[entry].entry ~= entry then
-			while freeIndex <= limit and ensureSlot(freeIndex).entry ~= nil do
+		local source = byIndex[index]
+		local slot = held[source]
+		if slot == nil then
+			while freeIndex <= limit and ensureSlot(freeIndex).source ~= nil do
 				freeIndex += 1
 			end
 			if freeIndex > limit then
 				break
 			end
-			local slot = ensureSlot(freeIndex)
-			slot.entry = entry
-			slot.light.Parent = entry.part
+			slot = ensureSlot(freeIndex)
+			slot.source = source
+			slot.light.Color = source.color
+			slot.light.Parent = source.holder
 			slot.light.Enabled = true
 		end
-	end
-	for _, slot in slots do
-		if slot.entry ~= nil then
-			slot.light.Brightness = NightLights.brightness(level)
+		local shaded = source.indoor and shadows > 0
+		if shaded then
+			shadows -= 1
 		end
+		slot.light.Shadows = shaded
+		slot.light.Range = if source.indoor and not shaded
+			then source.range * Data.NO_SHADOW_RANGE
+			else source.range
 	end
 end
 
 local function step()
-	local level = NightLights.level(Lighting.ClockTime)
 	tickCount += 1
 	if tickCount % PURGE_EVERY_TICKS == 0 then
 		purge()
 	end
-	local changed = math.abs(level - appliedLevel) >= Data.LEVEL_EPSILON
-		or (level == 0 and appliedLevel ~= 0)
-		or (level == 1 and appliedLevel ~= 1)
-	if changed then
-		applyAll(level)
-	end
-	if level > 0 or changed then
-		if tickCount % Data.LIGHT_REFRESH_TICKS == 0 or changed then
-			refreshLights(level)
-		end
+	applyAll(Lighting.ClockTime)
+	if tickCount % Data.LIGHT_REFRESH_TICKS == 0 then
+		refreshLights()
 	end
 end
 
 -- Parcours initial découpé en tranches pour ne jamais figer une image.
-local function scan(token: number, root: Instance)
-	local all = root:GetDescendants()
+local function scan(token: number, root: Root)
+	local all = root.instance:GetDescendants()
 	local examined = 0
 	for _, instance in all do
 		if token ~= scanToken then
 			return
 		end
-		consider(instance)
+		consider(instance, root)
 		examined += 1
 		if examined % Data.SCAN_CHUNK == 0 then
 			task.wait()
@@ -319,30 +481,30 @@ local function scan(token: number, root: Instance)
 	end
 	-- Les pièces trouvées prennent tout de suite le niveau courant (look de jour compris).
 	if token == scanToken then
-		applyAll(appliedLevel)
+		applyAll(Lighting.ClockTime)
 	end
 end
 
 -- Suit le décor : pièces déjà là, puis celles qui arrivent (flux de la carte).
-local function watch(token: number, world: Instance)
+local function watch(token: number, root: Root)
 	table.insert(
 		connections,
-		world.DescendantAdded:Connect(function(instance)
+		root.instance.DescendantAdded:Connect(function(instance)
 			local existing = if instance:IsA("BasePart") then known[instance] else nil
 			if existing ~= nil then
 				-- Même pièce revenue du streaming : le serveur a remis ses réglages de jour, on réapplique le niveau.
-				applyEntry(existing, appliedLevel)
+				applyEntry(existing, NightLights.level(Lighting.ClockTime, existing.turn))
 				return
 			end
-			consider(instance)
+			consider(instance, root)
 			-- Une pièce qui arrive en pleine nuit s'allume avec les autres.
 			local entry = entries[#entries]
 			if entry ~= nil and entry.part == instance then
-				applyEntry(entry, appliedLevel)
+				applyEntry(entry, NightLights.level(Lighting.ClockTime, entry.turn))
 			end
 		end)
 	)
-	scan(token, world)
+	scan(token, root)
 end
 
 function NightLightsController.start()
@@ -352,16 +514,27 @@ function NightLightsController.start()
 	started = true
 	scanToken += 1
 	local token = scanToken
-	task.spawn(function()
-		-- Le décor seulement : monstres, coffres et effets vivent ailleurs dans Workspace et gardent leurs lueurs.
-		local world = Workspace:WaitForChild("World", WORLD_WAIT_SECONDS)
-		if world ~= nil and token == scanToken then
-			watch(token, world)
-		end
-	end)
+	-- Le décor seulement : monstres, coffres et effets vivent ailleurs dans Workspace et gardent leurs lueurs.
+	for _, root in Data.ROOTS do
+		task.spawn(function()
+			local current: Instance? = Workspace
+			for _, name in root.path do
+				current = if current then current:WaitForChild(name, WORLD_WAIT_SECONDS) else nil
+			end
+			if current ~= nil and token == scanToken then
+				watch(token, { instance = current, map = root.map })
+			end
+		end)
+	end
 	table.insert(
 		connections,
 		RunService.Heartbeat:Connect(function(dt: number)
+			clock += dt
+			flickerClock += dt
+			if flickerClock >= Data.FLICKER_SECONDS then
+				shine(flickerClock)
+				flickerClock = 0
+			end
 			accumulator += dt
 			if accumulator < Data.TICK_SECONDS then
 				return
@@ -388,6 +561,13 @@ function NightLightsController.stop()
 	end
 	table.clear(entries)
 	table.clear(known)
+	table.clear(sources)
+	for light in statics do
+		if light.Parent ~= nil then
+			light.Enabled = true
+		end
+	end
+	table.clear(statics)
 	for _, slot in slots do
 		slot.light:Destroy()
 	end
@@ -401,7 +581,7 @@ end
 function NightLightsController.state(): (number, number, number)
 	local lit = 0
 	for _, slot in slots do
-		if slot.entry ~= nil then
+		if slot.source ~= nil then
 			lit += 1
 		end
 	end

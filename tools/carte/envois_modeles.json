@@ -536,6 +536,22 @@
    "numero": 120062536025581,
    "sha256": "93c1ef1aa24982268e1fb0446dffc75c94a3035c34cdec7d05559da163d700db"
   },
+  "val_daube_route/charrette_nell.glb": {
+   "numero": 85777825258301,
+   "sha256": "bfc863a43d6b23410362d5a251f0e129ddbb8a16e868c0b646ce081d7d4cf33d"
+  },
+  "val_daube_route/charrette_nell_roue.glb": {
+   "numero": 78715875259616,
+   "sha256": "a1cc5dfd422d1fb1c41e9076ed9502de5f1f152c0fbb80ad8174d05bd5182223"
+  },
+  "val_daube_route/pont_festival.glb": {
+   "numero": 104577479902559,
+   "sha256": "1a0ea0b7222874c7d1f7673cee549ee41d8f7fe38fcc798c4283c57fae0117b0"
+  },
+  "val_daube_route/pont_midi.glb": {
+   "numero": 104212154431854,
+   "sha256": "155e246adecb44eb0320a929c549a1318e5768262817b122e1be99eab8300b94"
+  },
   "val_daube_village/auberge_lueur.glb": {
    "numero": 122012403647542,
    "sha256": "be8c7e110697a8e47956f4b99ca5a6d9e0b44e6d9968b558eca34c1986f9936e"

@@ -222,7 +222,8 @@ local function tracesDe(
 			+ math.floor(tirage(graine, index, t, 1) * (modele.nombre[2] - modele.nombre[1] + 1))
 		for k = 1, n do
 			local d = modele.distance[1]
-				+ tirage(graine, index, t * 31 + k, 2) * (modele.distance[2] - modele.distance[1])
+				+ tirage(graine, index, t * 31 + k, 2)
+					* (modele.distance[2] - modele.distance[1])
 			local ecart = (tirage(graine, index, t * 31 + k, 3) - 0.5) * 0.9
 			local a = cap + ecart
 			local tx, tz = x + math.cos(a) * d, z + math.sin(a) * d
@@ -278,13 +279,18 @@ function ReperesMonstres.placer(
 					if not trop then
 						local nombre = espece.groupe[1]
 							+ math.floor(
-								tirage(graine, sel, i, 900) * (espece.groupe[2] - espece.groupe[1] + 1)
+								tirage(graine, sel, i, 900)
+									* (espece.groupe[2] - espece.groupe[1] + 1)
 							)
 						local membres = { { x = x, y = altitude :: number, z = z } }
 						for m = 2, nombre do
 							for tentative = 1, 12 do
-								local a = tirage(graine, sel, i * 100 + m, tentative * 2) * math.pi * 2
-								local rr = 3 + tirage(graine, sel, i * 100 + m, tentative * 2 + 1) * espece.groupeRayon
+								local a = tirage(graine, sel, i * 100 + m, tentative * 2)
+									* math.pi
+									* 2
+								local rr = 3
+									+ tirage(graine, sel, i * 100 + m, tentative * 2 + 1)
+										* espece.groupeRayon
 								local mx, mz = x + math.cos(a) * rr, z + math.sin(a) * rr
 								local libre, y = pointLibre(region, reader, obstacle, mx, mz, true)
 								if libre then
@@ -302,7 +308,16 @@ function ReperesMonstres.placer(
 							yaw = math.atan2(region.centre.z - z, region.centre.x - x),
 							niveau = ReperesMonstres.niveauA(espece, d),
 							membres = membres,
-							traces = tracesDe(region, espece, reader, obstacle, graine, rang * 1000 + i, x, z),
+							traces = tracesDe(
+								region,
+								espece,
+								reader,
+								obstacle,
+								graine,
+								rang * 1000 + i,
+								x,
+								z
+							),
 						})
 						rapport.poses += 1
 						rapport.parEspece[id] += 1

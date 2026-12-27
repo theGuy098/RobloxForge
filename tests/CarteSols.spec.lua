@@ -107,6 +107,15 @@ return function()
 			expect(paved > 600 and dirt > 40).to.equal(true)
 		end)
 
+		-- Surfaces posées par peindre_chemins.luau : elles n'ont pas de matière d'origine du même nom.
+		local SURFACES: { [string]: string } = {
+			route = "Ground",
+			battue = "Ground",
+			lisiere = "LeafyGrass", -- pas Grass : aucun brin animé ne doit pousser au bord des chemins
+			pave = "Cobblestone",
+			pave_use = "Cobblestone",
+		}
+
 		it("peint le Val d'Aube avec des cases libres, distinctes et complètes", function()
 			expect(CarteSols.slot(SolsData, "val_daube", "Ground", true)).to.equal(23)
 			expect(CarteSols.slot(SolsData, "val_daube", "Ground", false)).to.equal(26)
@@ -125,7 +134,7 @@ return function()
 					expect(slot).to.be.ok()
 					-- La matière de base donne le son des pas : elle doit rester celle d'origine.
 					local base = SolsData.matieres[slot.matiere].base
-					expect(base).to.equal(if material == "route" then "Ground" else material)
+					expect(base).to.equal(SURFACES[material] or material)
 				end
 			end
 		end)

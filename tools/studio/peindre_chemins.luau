@@ -15,9 +15,11 @@ return function(reglages: { mode: string, budget: number?, debut: number?, sols:
 		"r,13;-228,7124;-283,7011;-304,6958;-318,6934;-338,6915;-383,6882;-401,6861;-469,6754;-495,6689;-510,6666;-552,6629;-576,6615;-711,6576;-822,6559;-849,6562;-902,6580;-930,6584;-1000,6575;-1056,6573;-1112,6568;-1196,6571;-1251,6564;-1279,6562;-1335,6568;-1362,6565;-1388,6554;-1516,6467;-1541,6456;-1609,6440;-1682,6397;-1803,6362;-1871,6347;-1936,6321;-1991,6309;-2016,6296;-2035,6276;-2078,6203;-2112,6126;-2155,6055;-2177,6003;-2193,5980;-2248,5937",
 		"r,12;-230,7130;-204,7140;-177,7147;-121,7149;-68,7168;-18,7193;36,7237;83,7268;102,7288;138,7348;175,7389;192,7412;232,7501;252,7554;264,7579;283,7599;328,7632;347,7653;377,7701;432,7764;476,7818;504,7850;524,7902;531,7914;552,7932;588,7954;619,7982;652,8008;703,8056;709,8068;710,8082;702,8138;706,8193;698,8234;698,8248;706,8275;720,8300;729,8310;775,8341;784,8352;796,8377;814,8459;823,8543;822,8557;804,8594;801,8608;802,8622;807,8635;827,8672;831,8699;829,8727;821,8754;800,8806;804,8875;784,8928;771,9010;749,9091;738,9117",
 		"v,9;-150,7084;-90,7062;-20,7050;60,7058;140,7046;215,7058",
-		"v,7;-206,7050;-196,7000;-168,6950;-150,6905",
+		"v,7;-206,7050;-196,7000;-168,6950;-150,6905;-158,6862;-150,6830", -- jusqu'à la berge : le lavoir
 		"v,8;-262,7092;-330,7078;-410,7088;-500,7070;-580,7084",
-		"v,7;40,7056;32,7010;4,6970;-70,6950",
+		"v,7;40,7056;32,7010;4,6970;-70,6950;-100,6912;-151,6893", -- rejoint la ruelle du lavoir
+		"f,6;-580,7084;-622,7090", -- f : le chemin se perd dans le pré
+		"f,6;215,7058;256,7066",
 		"p,6;-179,7163;-177,7147",
 		"p,6;-140,7158;-141,7148",
 		"p,8;-299,7136;-268,7128", -- auberge
@@ -74,9 +76,10 @@ return function(reglages: { mode: string, budget: number?, debut: number?, sols:
 	local ici = Sols.regions.val_daube
 	local PAVE, USE = Sols.cases[ici.pave].numero, Sols.cases[ici.pave_use].numero
 	local CHEMIN, LISIERE = Sols.cases[ici.route].numero, Sols.cases[ici.lisiere].numero
+	local BATTUE = Sols.cases[ici.battue].numero
 	local RIVE, FALAISE = Sols.cases[ici.Mud].numero, Sols.cases[ici.Rock].numero
 	local GROUND = 14 -- case d'origine de la terre, posée par poser_village.luau sous les bâtiments
-	local RANG = { [LISIERE] = 1, [CHEMIN] = 2, [USE] = 3, [PAVE] = 4 }
+	local RANG = { [LISIERE] = 1, [CHEMIN] = 2, [BATTUE] = 3, [USE] = 4, [PAVE] = 5 }
 
 	local segments = {}
 	for _, trace in TRACES do
@@ -133,15 +136,25 @@ return function(reglages: { mode: string, budget: number?, debut: number?, sols:
 			local a = axe(s, x, z)
 			if s.genre == "u" then
 				usure = usure or a < s.demi * 0.7 + 4 * moyen
+			elseif s.genre == "f" then
+				if a < 3 + 3 * grain then
+					proposer(LISIERE)
+				end
 			else
 				local coeur = math.max(COEUR_MINI, s.demi * 0.85 + 2.2 * grain + 1.5 * moyen)
 				if a < coeur then
-					-- Pierres de plus en plus rares en s'éloignant de la place ; le milieu, usé, reste en terre.
+					-- Pierres de plus en plus rares en s'éloignant de la place ; le milieu, usé, est tassé et lisse.
 					local pierres = 1 - bord / 60 + 0.9 * moyen + 0.5 * grain
-					local milieu = a < 2 and s.demi > 4 and bord > 12 and moyen > -0.15
-					proposer(
-						if s.genre ~= "p" and pierres > 0.5 and not milieu then USE else CHEMIN
-					)
+					local milieu = a < math.max(2, coeur * 0.62) + 1.2 * grain
+					if
+						s.genre ~= "p"
+						and pierres > 0.5
+						and not (milieu and bord > 12 and moyen > -0.15)
+					then
+						proposer(USE)
+					else
+						proposer(if milieu then BATTUE else CHEMIN)
+					end
 				elseif a < coeur + 3.4 + 2.5 * grain then
 					proposer(LISIERE)
 				end
@@ -322,7 +335,7 @@ return function(reglages: { mode: string, budget: number?, debut: number?, sols:
 						and pz > VILLAGE[3]
 						and pz < VILLAGE[4]
 					if not case and dansVillage and ancien == GROUND then
-						case = CHEMIN
+						case = if grain > 0.1 then CHEMIN else BATTUE
 					elseif not case and dansVillage and ancien ~= CHEMIN then
 						for _, v in { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } do
 							local n = avant[a + v[1]] and avant[a + v[1]][c + v[2]]

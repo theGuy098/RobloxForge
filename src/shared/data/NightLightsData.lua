@@ -4,12 +4,53 @@
 
 local NightLightsData = {}
 
--- Fondus : allumage progressif de 17 h 30 à 18 h 30, extinction progressive de 6 h à 7 h.
--- Entre les deux (18 h 30 à 6 h), tout est allumé ; de 7 h à 17 h 30, tout est éteint.
-NightLightsData.FADE_IN_START = 17.5
-NightLightsData.FADE_IN_END = 18.5
+-- ATTENTION : c'est l'heure du SOLEIL (Lighting.ClockTime), pas l'heure affichée. Le soir, le soleil ralentit
+-- (LightingData.sunShift) : 17,3 vaut 17 h 48 affichées, 17,9 vaut 18 h 55. Les fenêtres s'allument donc pendant le
+-- couchant, encore bien clair, et tout brille à la nuit.
+-- Fondus : allumage de 17,3 à 17,9, extinction de 6 h à 7 h. Entre les deux, tout est allumé ; le jour, tout est éteint.
+NightLightsData.FADE_IN_START = 17.3
+NightLightsData.FADE_IN_END = 17.9
 NightLightsData.FADE_OUT_START = 6
 NightLightsData.FADE_OUT_END = 7
+-- Maisons de la carte : chacune s'allume à son tour dans cette fenêtre, en une part SOLO de sa durée (environ 12 s).
+NightLightsData.SOLO_FADE = 0.2
+
+-- Où chercher les lumières : chemins sous Workspace. Le premier est l'ancien monde (pièces à rôle « Glow » et
+-- « Glass »), les autres les lieux de la carte, où les vitres d'une maison ne font qu'une pièce nommée « Glass », ses
+-- lanternes une pièce « Glow », et où chaque lampe est une attache « PointCarte » (tools/studio/poser_village.luau).
+NightLightsData.ROOTS = {
+	{ path = { "World" }, map = false },
+	{ path = { "Carte", "ValDAube", "Village" }, map = true },
+} :: { { path: { string }, map: boolean } }
+NightLightsData.LAMP_TAG = "PointCarte"
+NightLightsData.LAMP_NAMES = { lumiere = true } :: { [string]: boolean }
+-- Intérieurs (étiquette posée par `pose`) : leurs feux et bougies gardent leur éclat, de jour comme de nuit.
+NightLightsData.INTERIOR_TAG = "InterieurCarte"
+-- Lumière posée en dur dans la place pour les parties sans script (tools/studio/poser_lumieres_village.luau) :
+-- éteinte dès que ce contrôleur prend la main.
+NightLightsData.STATIC_NAME = "LumierePosee"
+-- Une lampe plus forte que ce seuil (attribut Intensite) est à l'intérieur : elle brûle aussi le jour.
+NightLightsData.INDOOR_INTENSITY = 1.8
+-- Du feu, et non une bougie : part de vert de la couleur sous ce seuil (0 à 255). Il vacille.
+NightLightsData.FIRE_GREEN = 165
+-- Échelles entre les attributs du manifeste et une PointLight, réglées à l'oeil au village (captures 9846 à 9848).
+NightLightsData.LAMP_RANGE_SCALE = 1.5
+NightLightsData.LAMP_BRIGHTNESS_SCALE = 1.7
+-- À l'intérieur : bien moins fort et plus crème, sinon les murs clairs brûlent (captures 9851 puis 9855).
+NightLightsData.INDOOR_BRIGHTNESS_SCALE = 0.5
+NightLightsData.INDOOR_CREAM = { 255, 220, 186 } :: { number }
+NightLightsData.INDOOR_CREAM_MIX = 0.45
+NightLightsData.LAMP_MAX_RANGE = 48 -- studs
+NightLightsData.LAMP_MAX_DISTANCE = 190 -- studs : le village se voit de loin
+NightLightsData.LAMP_FADE = 40 -- studs : une lampe naît et meurt en douceur au bord de cette distance
+-- Lampes d'intérieur les plus proches qui portent une ombre (sans elle, leur lumière traverse les murs).
+NightLightsData.MAX_SHADOWS = 3
+NightLightsData.MAX_SHADOWS_LOW = 2
+-- Sans ombre, une lampe d'intérieur se resserre pour ne pas éclairer l'herbe à travers le mur.
+NightLightsData.NO_SHADOW_RANGE = 0.6
+NightLightsData.FLICKER_DEPTH = 0.16 -- part de l'éclat qui vacille
+NightLightsData.FLICKER_SECONDS = 0.08
+NightLightsData.GAIN_SECONDS = 0.8 -- montée d'une lampe qui vient d'être choisie
 
 -- Lumières ponctuelles : au plus 8 autour du joueur (4 en qualité basse), jamais d'ombre.
 NightLightsData.MAX_LIGHTS = 8
@@ -27,12 +68,14 @@ NightLightsData.GLOW_PRIORITY = 0.7
 NightLightsData.STICKY_FACTOR = 0.8
 
 -- Teinte chaude des pièces : mélange de la couleur d'origine vers la couleur de nuit.
-NightLightsData.GLOW_COLOR = { 255, 184, 92 } :: { number }
-NightLightsData.GLOW_MIX = 0.85
-NightLightsData.GLASS_COLOR = { 255, 208, 130 } :: { number }
-NightLightsData.GLASS_MIX = 0.8
+-- Teintes sombres exprès : en Neon, un orange clair vire au jaune citron (vu : 226, 150, 66 est citron, capture 9846 ;
+-- 190, 100, 42 est ambré, 9853).
+NightLightsData.GLOW_COLOR = { 206, 114, 48 } :: { number }
+NightLightsData.GLOW_MIX = 1
+NightLightsData.GLASS_COLOR = { 190, 100, 42 } :: { number }
+NightLightsData.GLASS_MIX = 1
 -- Une vitre allumée devient presque transparente à l'oeil : transparence visée à pleine nuit.
-NightLightsData.GLASS_NIGHT_TRANSPARENCY = 0.2
+NightLightsData.GLASS_NIGHT_TRANSPARENCY = 0.1
 -- Au-dessus de ce niveau (0 à 1), la pièce passe en matériau Neon ; en dessous, matériau d'origine.
 NightLightsData.NEON_LEVEL = 0.08
 

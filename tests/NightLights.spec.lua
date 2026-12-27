@@ -11,27 +11,27 @@ end
 
 return function()
 	describe("NightLights.level : fondus du soir et du matin", function()
-		it("est éteint en journée, de 7 h à 17 h 30", function()
-			for _, hour in { 7, 9, 12, 15.6, 17, 17.5 } do
+		it("est éteint en journée, de 7 h jusqu'au couchant", function()
+			for _, hour in { 7, 9, 12, 15.6, 16.57, 17.3 } do
 				expect(NightLights.level(hour)).to.equal(0)
 			end
 		end)
 
-		it("est plein de 18 h 30 à 6 h", function()
-			for _, hour in { 18.5, 20, 23, 0, 3, 5.99 } do
+		it("est plein de la dernière lueur à 6 h", function()
+			for _, hour in { 17.9, 18.5, 20, 23, 0, 3, 5.99 } do
 				expect(NightLights.level(hour)).to.equal(1)
 			end
 		end)
 
-		it("monte progressivement entre 17 h 30 et 18 h 30, sans saut", function()
+		it("monte progressivement pendant le couchant, sans saut", function()
 			local previous = 0
 			for step = 0, 100 do
-				local value = NightLights.level(17.5 + step * 0.01)
+				local value = NightLights.level(17.3 + step * 0.006)
 				expect(value >= previous).to.be.ok()
 				expect(value - previous < 0.06).to.be.ok()
 				previous = value
 			end
-			expect(NightLights.level(18)).to.be.near(0.5, 0.001)
+			expect(NightLights.level(17.6)).to.be.near(0.5, 0.001)
 		end)
 
 		it("descend progressivement entre 6 h et 7 h, sans saut", function()
@@ -49,6 +49,92 @@ return function()
 			expect(NightLights.level(24 + 20)).to.equal(1)
 			expect(NightLights.level(0 / 0)).to.equal(0)
 			expect(NightLights.level(math.huge)).to.equal(0)
+		end)
+	end)
+
+	describe("NightLights.level avec un tour : les maisons s'allument une à une", function()
+		it("commence et finit dans la fenêtre commune, chaque maison à son moment", function()
+			for _, turn in { 0, 0.3, 0.7, 1 } do
+				expect(NightLights.level(Data.FADE_IN_START, turn)).to.equal(0)
+				expect(NightLights.level(Data.FADE_IN_END, turn)).to.be.near(1, 0.0001)
+				expect(NightLights.level(Data.FADE_OUT_START, turn)).to.equal(1)
+				expect(NightLights.level(Data.FADE_OUT_END, turn)).to.be.near(0, 0.0001)
+			end
+			local middle = (Data.FADE_IN_START + Data.FADE_IN_END) / 2
+			expect(NightLights.level(middle, 0)).to.equal(1)
+			expect(NightLights.level(middle, 1)).to.equal(0)
+		end)
+
+		it(
+			"donne des tours différents aux neuf bâtiments du Val d'Aube, toujours les mêmes",
+			function()
+				local seen, count = {}, 0
+				for _, name in
+					{
+						"tour_cloche_-192_7112",
+						"auberge_lueur_-316_7134",
+						"halle_marche_-122_7022",
+						"forge_haldren_-30_7008",
+						"maison_colombage_-180_7176",
+						"maison_perron_-135_7174",
+						"maison_ronde_-57_7087",
+						"maison_longere_-48_7132",
+						"maison_tisserands_-6_7081",
+					}
+				do
+					local turn = NightLights.turn(name)
+					expect(turn >= 0 and turn <= 1).to.equal(true)
+					expect(NightLights.turn(name)).to.equal(turn)
+					if not seen[turn] then
+						seen[turn] = true
+						count += 1
+					end
+				end
+				expect(count >= 7).to.equal(true)
+			end
+		)
+	end)
+
+	describe("NightLights.lamp : lampes de la carte", function()
+		it(
+			"distingue la lanterne d'une porte, la salle de l'auberge et le foyer de la forge",
+			function()
+				local door = NightLights.lamp(14, 0.9, 190)
+				expect(door.indoor).to.equal(false)
+				expect(door.fire).to.equal(false)
+				local hall = NightLights.lamp(32, 2, 190)
+				expect(hall.indoor).to.equal(true)
+				expect(hall.fire).to.equal(false)
+				expect(hall.range <= Data.LAMP_MAX_RANGE).to.equal(true)
+				local hearth = NightLights.lamp(36, 2.6, 140)
+				expect(hearth.indoor and hearth.fire).to.equal(true)
+			end
+		)
+
+		it(
+			"vacille sans jamais s'éteindre ni dépasser son éclat ; fixe si mouvements réduits",
+			function()
+				for step = 0, 400 do
+					local value = NightLights.flicker(step * 0.05, 0.4, false)
+					expect(value <= 1.0001 and value >= 1 - Data.FLICKER_DEPTH - 0.0001).to.equal(
+						true
+					)
+				end
+				expect(NightLights.flicker(1, 0.4, true)).to.equal(
+					NightLights.flicker(9, 0.4, true)
+				)
+			end
+		)
+
+		it("naît et meurt en douceur au bord de sa distance", function()
+			expect(NightLights.distanceGain(Data.LAMP_MAX_DISTANCE)).to.equal(0)
+			expect(NightLights.distanceGain(20)).to.equal(1)
+		end)
+
+		it("ne porte jamais plus de deux ombres sur téléphone", function()
+			expect(NightLights.maxShadows("bas", false)).to.equal(2)
+			expect(NightLights.maxShadows("haut", true)).to.equal(2)
+			expect(NightLights.maxShadows("haut", false)).to.equal(3)
 		end)
 	end)
 

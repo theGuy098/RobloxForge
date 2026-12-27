@@ -58,6 +58,8 @@ local LightShaftsController = {}
 -- Dossiers du monde où vivent les arbres posés dans la place, et préfixe du nom de modèle d'un arbre.
 local TREE_FOLDERS = { "Vegetation", "DecorNature" }
 local TREE_PREFIX = "Arbre"
+-- Nouvelle carte : Workspace.Carte.<région>.Arbres (modèles « Arbre… ») et Workspace.Carte.<région>.Village (bâtiments).
+local MAP_FOLDER, MAP_TREES, MAP_VILLAGE = "Carte", "Arbres", "Village"
 -- Attente du monde au démarrage (secondes) et taille d'une tranche de recensement.
 local WORLD_WAIT_SECONDS = 60
 local SCAN_CHUNK = 40
@@ -177,6 +179,30 @@ local function watchFolder(folder: Instance, token: number)
 				task.wait()
 			end
 		end
+	end
+end
+
+local function scanMap(token: number)
+	local map = Workspace:WaitForChild(MAP_FOLDER, WORLD_WAIT_SECONDS)
+	if map == nil or token ~= scanToken then
+		return
+	end
+	local function watchRegion(region: Instance)
+		local folder = region:WaitForChild(MAP_TREES, WORLD_WAIT_SECONDS)
+		if folder ~= nil and token == scanToken then
+			watchFolder(folder, token)
+		end
+	end
+	table.insert(
+		treeConnections,
+		map.ChildAdded:Connect(function(region: Instance)
+			if token == scanToken then
+				watchRegion(region)
+			end
+		end)
+	)
+	for _, region in map:GetChildren() do
+		task.spawn(watchRegion, region)
 	end
 end
 
@@ -306,7 +332,26 @@ local function toVec(v: Vector3): LightShafts.Vec
 	return { x = v.X, y = v.Y, z = v.Z }
 end
 
+-- Villages de la carte : centre et rayon tirés des bâtiments présents (peu nombreux, lus tous les RESCAN_DISTANCE studs).
+local function mapPlaces(map: Instance): { LightShafts.Place }
+	local places: { LightShafts.Place } = {}
+	for _, region in map:GetChildren() do
+		local village = region:FindFirstChild(MAP_VILLAGE)
+		for _, house in if village then village:GetChildren() else {} do
+			if house:IsA("Model") then
+				local position = house:GetPivot().Position
+				table.insert(places, { id = house.Name, x = position.X, z = position.Z, radius = 0 })
+			end
+		end
+	end
+	return places
+end
+
 local function cityPlaces(): { LightShafts.Place }
+	local map = Workspace:FindFirstChild(MAP_FOLDER)
+	if map ~= nil then
+		return mapPlaces(map)
+	end
 	local list = WorldPlaces.cities(WorldPlaces.isContinent(Workspace:FindFirstChild("World")))
 	local places: { LightShafts.Place } = {}
 	for _, place in list do
@@ -499,6 +544,7 @@ function LightShaftsController.start()
 	scanToken += 1
 	local token = scanToken
 	task.spawn(scanWorld, token)
+	task.spawn(scanMap, token)
 	refreshClock = Data.REFRESH
 	table.insert(connections, RunService.Heartbeat:Connect(onFrame))
 	local changed = (QualityController :: any).onChanged

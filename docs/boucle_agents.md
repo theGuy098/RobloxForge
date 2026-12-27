@@ -368,3 +368,5 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Réveil suivant : 6 h 02.
 
 - SONS : envoi refusé par Roblox le 27 à 1 h 20, limite de 100 sons par 30 jours atteinte, libérée le 29 décembre à 19 h 14 (gratuit). Réveil prévu le 29 à 19 h 17 : 3 bandes et 5 boucles. Ne pas renvoyer avant.
+- **1 h 30 : PRIORITÉ DU CRÉATEUR = LA CARTE** (villes, routes, bâtiments déjà modélisés, minicarte), le reste ensuite. Équipe carte dans TERRITOIRES.md. EN PAUSE : ouverture, forge, cuisine, recolte, monstres_val, prologue, crime, marche, guilde, reputation, sons. habitants TERMINÉ (43 habitants, .claude/branchement/habitants.md à intégrer par le pilote).
+

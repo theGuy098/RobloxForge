@@ -49,6 +49,30 @@ SolsData.matieres = {
 		rugosite = 120743898506292,
 		carreau = 12,
 	},
+	-- Place du village : pierres de tailles mêlées, joints de terre et de mousse.
+	pave = {
+		base = "Cobblestone",
+		couleur = 111151090652910,
+		relief = 81415108090536,
+		rugosite = 112990342850098,
+		carreau = 13,
+	},
+	-- Les mêmes pierres à demi enterrées : abords de la place, départ des rues.
+	pave_use = {
+		base = "Cobblestone",
+		couleur = 84573866791991,
+		relief = 95727283831338,
+		rugosite = 119854402925457,
+		carreau = 13,
+	},
+	-- Gazon piétiné entre l'herbe haute et tout le reste. LeafyGrass : aucun brin animé n'y pousse.
+	herbe_rase = {
+		base = "LeafyGrass",
+		couleur = 84123118490822,
+		relief = 112543209610491,
+		rugosite = 122962795351816,
+		carreau = 11,
+	},
 } :: { [string]: Matiere }
 
 -- Teintes réglées dans Studio, soleil bas : les terres viraient à l'orange en blanc pur.
@@ -57,6 +81,10 @@ SolsData.cases = {
 	val_falaise = { numero = 24, matiere = "falaise", teinte = { 240, 236, 226 } },
 	val_rive = { numero = 25, matiere = "rive", teinte = { 200, 212, 216 } },
 	val_terre_nue = { numero = 26, matiere = "terre_nue", teinte = { 190, 214, 212 } },
+	val_pave = { numero = 27, matiere = "pave", teinte = { 250, 245, 236 } },
+	val_pave_use = { numero = 28, matiere = "pave_use", teinte = { 236, 236, 230 } },
+	val_lisiere = { numero = 29, matiere = "herbe_rase", teinte = { 235, 245, 235 } },
+	val_battue = { numero = 30, matiere = "terre_battue", teinte = { 226, 232, 236 } },
 } :: { [string]: Case }
 
 -- Matière rendue par CarteSols (Enum.Material) vers la case de chaque région. « route » : la terre des chemins,
@@ -67,6 +95,10 @@ SolsData.regions = {
 		Mud = "val_rive",
 		Rock = "val_falaise",
 		route = "val_chemin",
+		battue = "val_battue", -- milieu usé des chemins
+		lisiere = "val_lisiere", -- bord de tous les chemins
+		pave = "val_pave",
+		pave_use = "val_pave_use",
 	},
 } :: { [string]: { [string]: string } }
 

@@ -461,6 +461,7 @@ function ForgeSeance.new(deps: Deps)
 			rarity = item.rarity,
 			nom = item.givenName,
 			artisan = item.smithName,
+			lieu = deps.lieu(joueur) or "",
 			jour = deps.jour(),
 			niveaux = resultat.niveaux,
 			chances = chances,

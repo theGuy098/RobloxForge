@@ -67,6 +67,11 @@ export type Context = {
 	runSpeed: number?,
 	-- Attaque en cours : le monstre suit sa cible du regard sans avancer.
 	busy: boolean?,
+	-- Réglages d'espèce (MonsterAIComportements) : rayon de repérage, agressivité et immobilité à la place
+	-- de ceux du profil et du niveau. Absents : comportement d'origine.
+	detectRadius: number?,
+	aggressive: boolean?,
+	immobile: boolean?,
 	isSafe: (x: number, z: number) -> boolean,
 	random: () -> number,
 }
@@ -162,8 +167,12 @@ function MonsterAI.new(config: Config): MonsterAI
 		local reach = context.reach
 		local walkSpeed = context.walkSpeed or profile.wanderSpeed
 
-		if brain.mode == "idle" and isAggressive(context.level, context.boss) then
-			local spotted = nearest(context, profile.detectRadius)
+		local aggressive = context.aggressive
+		if aggressive == nil then
+			aggressive = isAggressive(context.level, context.boss)
+		end
+		if brain.mode == "idle" and aggressive then
+			local spotted = nearest(context, context.detectRadius or profile.detectRadius)
 			if spotted then
 				brain.mode = "chase"
 				brain.targetId = spotted.id
@@ -172,6 +181,10 @@ function MonsterAI.new(config: Config): MonsterAI
 		end
 
 		if brain.mode == "idle" then
+			if context.immobile then
+				brain.goalX, brain.goalZ = nil, nil
+				return decision
+			end
 			local goalX, goalZ = brain.goalX, brain.goalZ
 			if goalX and goalZ then
 				decision.x, decision.z = toward(x, z, goalX, goalZ, walkSpeed * context.dt)

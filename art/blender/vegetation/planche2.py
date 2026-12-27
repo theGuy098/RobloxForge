@@ -238,6 +238,16 @@ DESSINS_B = {
 }
 
 
+def relever(g, a, ss, force=((7, 0.9), (20, 0.7))):
+    """Renforce l'écart entre une feuille et ses voisines à deux échelles, pour qu'il en reste après réduction de la texture."""
+    flou = lambda z, q: np.asarray(Image.fromarray((np.clip(z, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(q * ss))).astype(np.float32) / 255
+    out = g.copy()
+    for q, k in force:
+        fa = flou(a, q)
+        out += k * np.where(fa > 0.02, g - flou(g * a, q) / np.maximum(fa, 0.02), 0)
+    return np.where(a > 0, np.clip(out * 1.06, 0.16, 1.0), g)
+
+
 def planche(chemin, cote=2048, ss=2, graine=23, dessins=None):
     c = cote * ss // GRILLE
     tout = np.zeros((cote * ss, cote * ss, 2), np.float32)
@@ -256,6 +266,7 @@ def planche(chemin, cote=2048, ss=2, graine=23, dessins=None):
     flou = lambda z: np.asarray(Image.fromarray((z * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10 * ss))).astype(np.float32)
     fg, fa = flou(g * a), flou(a)
     g = np.where(a > 0, g * 255, np.where(fa > 8, fg / np.maximum(fa, 1) * 255, 190))
+    g = relever(g / 255, a, ss) * 255
     petit = lambda z: Image.fromarray(np.clip(z, 0, 255).astype(np.uint8)).resize((cote, cote), Image.LANCZOS)
     G = petit(g)
     Image.merge("RGBA", (G, G, G, petit(a * 255))).save(chemin, optimize=True)

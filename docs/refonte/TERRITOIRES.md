@@ -50,5 +50,25 @@ Le créateur a demandé beaucoup d'agents en même temps, **sans qu'ils se march
 - Profils : `balade` (défaut) et `val_daube` dans `ServerConfig.profiles`. `tests/DemarrageEssai.spec.lua` lance les vrais init : relance-le après ton travail.
 - Atelier (3D) reprend ce soir à 21 h : les maisons, lieux et monstres sont à elle.
 
+## PRIORITÉ DU CRÉATEUR, 27 décembre, 1 h 30 : LA CARTE
+« Bosser le plus possible sur la map, ajoute le plus de villes, routes, bâtiments déjà modélisés en priorité, ajoute aussi la minimap (vue de haut de la map) en priorité, puis bosse sur le reste. »
+| Agent | Territoire dans Studio (`Workspace.Carte`) | Fichiers | Lieux |
+|---|---|---|---|
+| `terrain_monde` | terrain hors du Val d'Aube, corridors de routes | `simulations/carte`, `tools/carte/{chaine,tracer_routes,exporter_grille}.py`, `data/carte/*`, `TerrainContinent*`, `HorizonController` | tout le continent |
+| `pose` | `ValDAube` (sauf `Arbres`), `Brechemoulin` | déjà listés | Val d'Aube, Brèchemoulin (-2950, 5050) |
+| `ville_aureval` | `Aureval` | `tools/carte/villes/aureval*`, `tools/studio/villes/aureval*` | Auréval (-1000, -1000), rayon 4 000, dix quartiers ; Tour (-3800, -5400), Bibliothèque (700, -2600) |
+| `ville_cote` | `Cote` | `.../cote*` | Port-de-Mareval (-27450, 1000), Anse-aux-Mouettes (-25300, 11950) |
+| `ville_nord` | `Nord` | `.../nord*` | Vigile-sur-Neige (5850, -21900), Montée des Pèlerins, cathédrale (9500, -16500) |
+| `ville_braise` | `Braise` | `.../braise*` | Brasillon (13700, 8350), Cruxmont (16700, -4850), Porte et muraille |
+| `routes` | `Routes` | `tools/carte/routes_decor*`, `tools/studio/villes/routes*`, `data/carte/DecorRoutes` | ponts, bornes, relais, repères et hameaux le long des 18 routes |
+| `carte_ui` | aucun | `Minimap.lua`, `MapRender.lua`, `CartePage*`, `CarteImages*`, `tools/carte/vue_de_haut*` | minicarte et grande carte |
+
+Règles de l'équipe carte :
+- **Relief** : `terrain_monde` écrit `.claude/branchement/relief.md` et y note « FIGÉ » pour chaque ville dès que son terrain ne bougera plus, villes d'abord. Avant ce mot : plan, bibliothèque, envois. Après : terrain de la ville, puis pose. Le terrain d'une ville est écrit par l'agent de la ville, dans son rectangle seulement, depuis CarteRelief (`40_zone_terrain.luau` avec ses paramètres ; interdit au Val d'Aube).
+- **Seulement des modèles au niveau de détail final.** Un modèle d'une ancienne version qui n'y est pas reste au placard ; un lieu sans modèle garde un emplacement libre, noté pour Atelier.
+- **Tout est solide**, sans mur invisible (`tools/studio/verifier_collisions.luau`), portes libres, trois distances ou SLIM, instances partagées. Zones denses : 500 000 triangles et 500 appels de dessin au plus vus d'une rue.
+- Réutilise l'outil de `pose` (`tools/studio/fabrique_village.luau`, `poser_village.luau`, `tools/carte/importer_modeles.py`, `envois_modeles.json`) au lieu d'en refaire un.
+- Un rectangle de ville publié reste propre à chaque étape : je publie souvent.
+
 ## En réserve, à lancer dès qu'une place se libère
 `groupe` (3.6) · `textes` (1.10, après `demarrage` et `interface_mobile`).

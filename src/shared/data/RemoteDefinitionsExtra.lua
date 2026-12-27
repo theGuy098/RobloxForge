@@ -38,6 +38,10 @@ local builders: { Builder } = {
 	require("./remotes/Crime") :: any,
 	require("./remotes/Story") :: any,
 	require("./remotes/Donjon") :: any,
+	require("./remotes/Voyage") :: any,
+	require("./remotes/Cuisine") :: any,
+	require("./remotes/Forge") :: any,
+	require("./remotes/Recolte") :: any,
 }
 
 return function(validators: any): { Definition }

@@ -79,21 +79,24 @@ end
 
 return function()
 	describe("ReperesMonstres", function()
-		it("couvre tous les niveaux de 1 à 20, au moins deux espèces par niveau sauf aux bouts", function()
-			local par = {}
-			for _, id in region.especes do
-				local e = Data.especes[id]
-				for n = e.niveaux[1], e.niveaux[2] do
-					par[n] = (par[n] or 0) + 1
+		it(
+			"couvre tous les niveaux de 1 à 20, au moins deux espèces par niveau sauf aux bouts",
+			function()
+				local par = {}
+				for _, id in region.especes do
+					local e = Data.especes[id]
+					for n = e.niveaux[1], e.niveaux[2] do
+						par[n] = (par[n] or 0) + 1
+					end
+				end
+				for n = 1, 20 do
+					expect(par[n] ~= nil).to.equal(true)
+				end
+				for n = 2, 18 do
+					expect(par[n] >= 2).to.equal(true)
 				end
 			end
-			for n = 1, 20 do
-				expect(par[n] ~= nil).to.equal(true)
-			end
-			for n = 2, 18 do
-				expect(par[n] >= 2).to.equal(true)
-			end
-		end)
+		)
 
 		it("pose 8 espèces, avec des niveaux dans leur plage, sur 500 graines", function()
 			local manque = 0
@@ -114,40 +117,43 @@ return function()
 			expect(manque).to.equal(0)
 		end)
 
-		it("ne pose jamais dans l'eau, un tronc, une pente raide, le village ni près de l'arrivée (500 graines)", function()
-			for graine = 1, GRAINES do
-				local repaires = placer(graine)
-				for _, r in repaires do
-					for _, m in r.membres do
-						local h, eau, _, pente = reader.sample(m.x, m.z)
-						if eau ~= nil then
-							error(`graine {graine} {r.id} dans l'eau`)
-						end
-						if pente > Data.penteMax * 1.4 then
-							error(`graine {graine} {r.id} pente {pente}`)
-						end
-						if obstacle(m.x, m.z, Data.degagement) then
-							error(`graine {graine} {r.id} contre un tronc`)
-						end
-						for _, v in region.villages do
-							if distance(m.x, m.z, v.x, v.z) < v.r then
-								error(`graine {graine} {r.id} dans le village`)
+		it(
+			"ne pose jamais dans l'eau, un tronc, une pente raide, le village ni près de l'arrivée (500 graines)",
+			function()
+				for graine = 1, GRAINES do
+					local repaires = placer(graine)
+					for _, r in repaires do
+						for _, m in r.membres do
+							local h, eau, _, pente = reader.sample(m.x, m.z)
+							if eau ~= nil then
+								error(`graine {graine} {r.id} dans l'eau`)
 							end
-						end
-						for _, a in region.arrivees do
-							if distance(m.x, m.z, a.x, a.z) < 150 then
-								error(`graine {graine} {r.id} près de l'arrivée`)
+							if pente > Data.penteMax * 1.4 then
+								error(`graine {graine} {r.id} pente {pente}`)
 							end
+							if obstacle(m.x, m.z, Data.degagement) then
+								error(`graine {graine} {r.id} contre un tronc`)
+							end
+							for _, v in region.villages do
+								if distance(m.x, m.z, v.x, v.z) < v.r then
+									error(`graine {graine} {r.id} dans le village`)
+								end
+							end
+							for _, a in region.arrivees do
+								if distance(m.x, m.z, a.x, a.z) < 150 then
+									error(`graine {graine} {r.id} près de l'arrivée`)
+								end
+							end
+							expect(math.abs(h - m.y) < 0.01).to.equal(true)
 						end
-						expect(math.abs(h - m.y) < 0.01).to.equal(true)
-					end
-					for _, t in r.traces do
-						local _, eau = reader.sample(t.x, t.z)
-						expect(eau).to.equal(nil)
+						for _, t in r.traces do
+							local _, eau = reader.sample(t.x, t.z)
+							expect(eau).to.equal(nil)
+						end
 					end
 				end
 			end
-		end)
+		)
 
 		it("rend les mêmes repaires pour la même graine, d'autres pour une autre", function()
 			local a = placer(12)
@@ -195,7 +201,10 @@ return function()
 			local repaires = placer(9)
 			for i = 1, #repaires do
 				for j = i + 1, #repaires do
-					expect(distance(repaires[i].x, repaires[i].z, repaires[j].x, repaires[j].z) >= region.separation).to.equal(true)
+					expect(
+						distance(repaires[i].x, repaires[i].z, repaires[j].x, repaires[j].z)
+							>= region.separation
+					).to.equal(true)
 				end
 			end
 		end)

@@ -78,7 +78,10 @@ end
 local function inWindows(hour: number, windows: { { number } }): boolean
 	for _, w in windows do
 		local from, to = w[1], w[2]
-		if (from <= to and hour >= from and hour < to) or (from > to and (hour >= from or hour < to)) then
+		if
+			(from <= to and hour >= from and hour < to)
+			or (from > to and (hour >= from or hour < to))
+		then
 			return true
 		end
 	end
@@ -86,7 +89,12 @@ local function inWindows(hour: number, windows: { { number } }): boolean
 end
 
 -- Poids de chaque poisson dans ces conditions : liste { fish, weight } (poids nul exclus).
-function Peche.weights(region: any, hour: number, weather: string, habitat: string): { { fish: any, weight: number } }
+function Peche.weights(
+	region: any,
+	hour: number,
+	weather: string,
+	habitat: string
+): { { fish: any, weight: number } }
 	local out = {}
 	for _, fish in region.fish do
 		local base = fish.habitats[habitat]
@@ -312,7 +320,11 @@ function Peche.landed(rules: any, state: State): Catch?
 	end
 	local share = if state.total > 0 then state.good / state.total else 0
 	Peche.cancel(state)
-	return { fish = fish, big = share >= rules.goodShareForBig and not fish.legendary, goodShare = share }
+	return {
+		fish = fish,
+		big = share >= rules.goodShareForBig and not fish.legendary,
+		goodShare = share,
+	}
 end
 
 -- Rythme moyen d'un pêcheur appliqué : secondes par poisson pris et prises par heure. `efficiency` : part du

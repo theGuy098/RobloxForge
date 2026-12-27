@@ -1,10 +1,10 @@
-"""Tapis d'herbe en vraie géométrie (Python + numpy, sans Blender), à graine fixe : douze familles de touffes, assemblées en
-carreaux de 16 studs. Aucune texture : la couleur finale est portée par les sommets, le jeu la teinte à peine par région.
+"""Tapis d'herbe en vraie géométrie (Python + numpy, sans Blender), à graine fixe : un gazon de brins fins, des touffes et des
+plantes par-dessus, assemblés en carreaux de 8 studs. Aucune texture : la couleur est portée par les sommets.
 
-Un seul squelette pour tous les carreaux, donc un seul GLB : 16 cases de 4 studs, chacune avec un os de sol S (le jeu le pose
-sur le relief, ou l'enfonce pour éclaircir et cacher) et un os de vent V, son enfant, qui pousse les pointes des brins.
-Chaque carreau existe en deux niveaux : proche (brins courbés, épis, fleurs) et loin (brins larges d'un triangle).
-Usage : python herbe_gen.py <sortie.glb>
+Le jeu incline chaque carreau sur le sol : 8 studs suivent le relief sans os. Quatre os de vent V1 à V4 (un par case de
+4 studs) poussent les pointes des brins ; sans eux, le carreau reste droit et ne coûte rien au processeur.
+Deux niveaux : proche (brins fins, touffes courbées, épis, fleurs) et loin (peu de brins, plus larges, même silhouette).
+Usage : python herbe_gen.py <sortie.glb> [apercu.jpg]
 """
 import json
 import math
@@ -13,7 +13,7 @@ import sys
 
 import numpy as np
 
-COTE, CASES = 16.0, 4
+COTE, CASES = 8.0, 2
 PAS = COTE / CASES
 UP = np.array([0.0, 0.0, 1.0])
 
@@ -56,8 +56,9 @@ def brin(T, r, pied, az, h, penche, larg, col, ton=1.0, seg=2):
     n = UP * 0.8 + d * 0.45
     n = n / np.linalg.norm(n)
     c0, c1 = [v * ton for v in col[0]], [v * ton for v in col[1]]
-    if T.loin:
-        a, b = T.s(pied - x * 2.0 - UP * 0.2, n, c0, 0), T.s(pied + x * 2.0 - UP * 0.2, n, c0, 0)
+    if T.loin or seg == 1:
+        e = 2.1 if T.loin else 1.15
+        a, b = T.s(pied - x * e - UP * 0.2, n, c0, 0), T.s(pied + x * e - UP * 0.2, n, c0, 0)
         T.t(a, b, T.s(pied + d * penche * h + UP * h, n, c1, 1))
         return pied + d * penche * h + UP * h
     av = None
@@ -78,7 +79,7 @@ def brin(T, r, pied, az, h, penche, larg, col, ton=1.0, seg=2):
 
 def touffe(T, r, c, n, h, ecart, larg, col, penche=(0.15, 0.55), ray=0.22, seg=2):
     ton = r.uniform(0.86, 1.10)
-    n = max(3, round(n * (0.5 if T.loin else 1)))
+    n = max(3, round(n * (0.42 if T.loin else 1)))
     for i in range(n):
         a = i * 2.39996 + r.uniform(-0.5, 0.5)
         q = ray * math.sqrt(r.random())
@@ -271,52 +272,86 @@ def terre(T, r, c):
 
 
 # ------------------------------------------------------------------------------------------------ compositions
-# touffes par carreau, part de trouées, {famille: poids}
+def paquerette(T, r, c):
+    """Pâquerette rase : rosette et deux ou trois petites fleurs."""
+    for i in range(4 if not T.loin else 2):
+        feuille(T, c, i * 1.57 + r.uniform(-0.3, 0.3), r.uniform(0.18, 0.28), 0.12, 0.2, (88, 124, 54))
+    for _ in range(3 if not T.loin else 1):
+        corolle(T, r, tige_fleur(T, r, c + r.normal(0, 0.14, 3) * [1, 1, 0], r.uniform(0.28, 0.5), FRAIS), 0.105 if not T.loin else 0.14, 6, (238, 234, 224), (222, 176, 62) if not T.loin else None, 0.2)
+
+
+def bouton_or(T, r, c):
+    touffe(T, r, c, 4, 0.7, 0.2, 0.06, FRAIS)
+    for _ in range(3 if not T.loin else 1):
+        corolle(T, r, tige_fleur(T, r, c + r.normal(0, 0.2, 3) * [1, 1, 0], r.uniform(0.8, 1.3), FRAIS), 0.12, 5, (232, 196, 58), None, 0.25, 0.35)
+
+
+def ortie(T, r, c):
+    """Mauvaise herbe dressée : tiges carrées, feuilles opposées qui rapetissent vers le haut."""
+    for _ in range(3 if not T.loin else 2):
+        p, h = c + r.normal(0, 0.16, 3) * [1, 1, 0], r.uniform(1.0, 1.7)
+        brin(T, r, p, r.uniform(0, 6.28), h, 0.06, 0.05, SOMBRE)
+        m = 4 if not T.loin else 2
+        for j in range(m):
+            k = (j + 1) / m
+            for a in (j * 1.57, j * 1.57 + 3.14):
+                feuille(T, p + UP * h * k * 0.92, a, 0.42 * (1.15 - 0.6 * k), 0.20 * (1.2 - 0.6 * k), -0.25, (70, 106, 48), 0.4 + 0.5 * k)
+
+
+# gazon : brins par stud carré, hauteur, couleurs ; touffes et plantes par carreau : (nombre, {famille: poids}) ; part de trouées
 COMPOSITIONS = {
-    "pre": (150, 0.10, {fetuque: 5, raygrass: 6, bleutee: 2, trefle: 2, plantain: 1, pissenlit: 1, marguerite: 0.6}),
-    "haute": (135, 0.06, {dactyle: 5, raygrass: 5, folle: 2, bleutee: 2, achillee: 0.6, scabieuse: 0.6}),
-    "fleurie": (140, 0.10, {raygrass: 5, fetuque: 4, marguerite: 2.2, scabieuse: 1.6, achillee: 1.2, pissenlit: 1, trefle: 1.5}),
-    "seche": (105, 0.28, {folle: 5, bleutee: 4, fetuque: 3, achillee: 0.6, plantain: 0.5}),
-    "rase": (120, 0.30, {fetuque: 8, trefle: 3, plantain: 2, pissenlit: 1.4, bleutee: 1.5}),
-    "rive": (110, 0.12, {jonc: 5, raygrass: 4, dactyle: 2, scabieuse: 0.4}),
-    "sousbois": (75, 0.34, {fougere: 4, fetuque: 3, trefle: 3, bleutee: 2, plantain: 1}),
+    "rase": dict(brins=8.0, haut=(0.28, 0.62), tons=(VERT, FRAIS, VERT), touffes=(9, {fetuque: 5, bleutee: 1}), plantes=(8, {trefle: 4, paquerette: 3, plantain: 2, pissenlit: 1.4}), vide=0.22),
+    "bord": dict(brins=3.2, haut=(0.25, 0.70), tons=(VERT, SEC, VERT), touffes=(11, {fetuque: 5, raygrass: 1, bleutee: 2}), plantes=(5, {plantain: 3, pissenlit: 2, trefle: 2, ortie: 0.6}), vide=0.45, terre=1),
+    "pre": dict(brins=8.5, haut=(0.55, 1.15), tons=(VERT, FRAIS, VERT, BLEUTE), touffes=(20, {fetuque: 4, raygrass: 6, bleutee: 2}), plantes=(5, {trefle: 2, bouton_or: 2, marguerite: 0.8, plantain: 1, achillee: 0.5}), vide=0.12),
+    "fleurie": dict(brins=7.5, haut=(0.55, 1.20), tons=(FRAIS, VERT, VERT), touffes=(15, {raygrass: 5, fetuque: 3, bleutee: 1}), plantes=(11, {marguerite: 3, scabieuse: 2, bouton_or: 3, achillee: 1.4, trefle: 1}), vide=0.12),
+    "haute": dict(brins=7.0, haut=(0.9, 1.7), tons=(VERT, FRAIS, VERT, SEC), touffes=(20, {dactyle: 5, raygrass: 4, folle: 2, bleutee: 1.5}), plantes=(4, {achillee: 1, scabieuse: 1, marguerite: 1, ortie: 0.8}), vide=0.08),
+    "seche": dict(brins=5.5, haut=(0.5, 1.1), tons=(SEC, VERT, SEC, BLEUTE), touffes=(16, {folle: 4, bleutee: 4, fetuque: 3}), plantes=(3, {achillee: 1, plantain: 1}), vide=0.30, terre=1),
+    "rive": dict(brins=6.0, haut=(0.6, 1.3), tons=(SOMBRE, VERT, FRAIS), touffes=(14, {jonc: 4, raygrass: 4, dactyle: 2}), plantes=(4, {scabieuse: 1, bouton_or: 1, ortie: 1}), vide=0.15),
+    "sousbois": dict(brins=2.6, haut=(0.3, 0.7), tons=(SOMBRE, VERT), touffes=(7, {fetuque: 4, bleutee: 2}), plantes=(7, {fougere: 4, trefle: 3, ortie: 0.6}), vide=0.35, terre=1),
 }
-VARIANTES = 2
+VARIANTES = 3
+BORNES = {False: (650, 1900), True: (90, 420)}  # triangles par carreau de 8 studs
 
 
 def carreau(nom, var, loin):
-    n, vide, poids = COMPOSITIONS[nom]
+    C = COMPOSITIONS[nom]
     r = np.random.default_rng([sorted(COMPOSITIONS).index(nom), var])
     T = Tapis(f"{nom}_{var}" + ("_loin" if loin else ""), loin)
-    fam, w = list(poids), np.array(list(poids.values()), float)
-    # zones de trouée, et taches d'une même famille : une prairie pousse par plaques
-    trous = [(r.uniform(-7, 7, 2), r.uniform(0.9, 1.9)) for _ in range(round(vide * 22))]
-    taches = [(r.uniform(-8, 8, 2), fam[int(r.choice(len(fam), p=w / w.sum()))]) for _ in range(14)]
-    poses = []
-    for i in range(n * 3):
-        if len(poses) >= n:
-            break
-        q = r.uniform(-COTE / 2, COTE / 2, 2)
-        if any(np.hypot(*(q - c)) < k for c, k in trous) or any(np.hypot(*(q - o)) < 0.42 for o in poses):
+    demi = COTE / 2
+    trous = [(r.uniform(-demi, demi, 2), r.uniform(0.45, 1.05)) for _ in range(round(C["vide"] * 16))]
+    # densité et teinte par plaques douces : aucun semis régulier, aucune couleur unie
+    ph = r.uniform(0, 6.28, 6)
+    onde = lambda q: 0.5 + 0.25 * math.sin(q[0] * 1.1 + ph[0] + math.sin(q[1] * 0.7 + ph[1])) + 0.25 * math.sin(q[1] * 1.3 + ph[2] + math.sin(q[0] * 0.9 + ph[3]))
+    libre = lambda q, m=1.0: not any(np.hypot(*(q - c)) < k * m for c, k in trous)
+
+    def case(q):
+        T.case = int(np.clip((q[0] + demi) // PAS, 0, CASES - 1)) * CASES + int(np.clip((q[1] + demi) // PAS, 0, CASES - 1))
+        return np.array([q[0], q[1], 0.0])
+
+    n = round(C["brins"] * COTE * COTE * (0.20 if loin else 1))
+    for i in range(n):
+        q = r.uniform(-demi, demi, 2)
+        o = onde(q)
+        if r.random() > 0.55 + 0.6 * o or not libre(q):
             continue
-        poses.append(q)
-    for i, q in enumerate(poses):
-        rr = np.random.default_rng([i, var, 77])  # mêmes touffes aux deux niveaux
-        if loin and rr.random() < 0.35:
-            continue
-        T.case = int(min(CASES - 1, (q[0] + COTE / 2) // PAS)) * CASES + int(min(CASES - 1, (q[1] + COTE / 2) // PAS))
-        d = [np.hypot(*(q - c)) for c, _ in taches]
-        f = taches[int(np.argmin(d))][1] if rr.random() < 0.62 else fam[int(rr.choice(len(fam), p=w / w.sum()))]
-        f(T, rr, np.array([q[0], q[1], 0.0]))
+        ton = C["tons"][min(len(C["tons"]) - 1, int((o * 0.8 + r.uniform(0, 0.35)) * len(C["tons"])))]
+        h = r.uniform(*C["haut"]) * (0.72 + 0.5 * o)
+        brin(T, r, case(q), r.uniform(0, 6.28), h, r.uniform(0.12, 0.60), r.uniform(0.050, 0.085), ton, r.uniform(0.82, 1.12), 1 if h < 0.75 or i % 3 else 2)
+    for (nb, poids), ecart in ((C["touffes"], 0.7), (C["plantes"], 0.9)):
+        fam, w = list(poids), np.array(list(poids.values()), float)
+        coeurs = [(r.uniform(-demi, demi, 2), fam[int(r.choice(len(fam), p=w / w.sum()))]) for _ in range(5)]
+        for i in range(nb):
+            rr = np.random.default_rng([i, var, 77, nb])  # mêmes touffes aux deux niveaux
+            q = rr.uniform(-demi, demi, 2)
+            if not libre(q, 0.8) or (loin and rr.random() < 0.30):
+                continue
+            f = coeurs[int(np.argmin([np.hypot(*(q - c)) for c, _ in coeurs]))][1] if rr.random() < 0.6 else fam[int(rr.choice(len(fam), p=w / w.sum()))]
+            f(T, rr, case(q))
     if not loin:
-        for c, k in trous:
-            q = np.clip(c, -7, 7)
-            T.case = int((q[0] + 8) // PAS) * CASES + int((q[1] + 8) // PAS)
-            terre(T, r, np.array([q[0], q[1], 0.0]))
-        for _ in range(7):
-            q = r.uniform(-7.5, 7.5, 2)
-            T.case = int((q[0] + 8) // PAS) * CASES + int((q[1] + 8) // PAS)
-            caillou(T, r, np.array([q[0], q[1], 0.0]))
+        for c, k in trous[: 2 * C.get("terre", 0)]:
+            terre(T, r, case(np.clip(c, -3.2, 3.2)))
+        for _ in range(2):
+            caillou(T, r, case(r.uniform(-3.7, 3.7, 2)))
     return T
 
 
@@ -332,16 +367,14 @@ def ecrire(chemin, tapis):
         return len(accs) - 1
 
     conv = lambda A: np.array(A, np.float32)[:, [0, 2, 1]] * np.array([1, 1, -1], np.float32)
-    centres = [((i + 0.5) * PAS - 8, (j + 0.5) * PAS - 8) for i in range(CASES) for j in range(CASES)]
-    nodes.append({"name": "Racine", "children": []})
+    centres = [((i + 0.5) * PAS - COTE / 2, (j + 0.5) * PAS - COTE / 2) for i in range(CASES) for j in range(CASES)]
+    nodes.append({"name": "Racine", "children": list(range(1, len(centres) + 1))})
     ibm = [np.eye(4, dtype=np.float32)]
     for k, (x, y) in enumerate(centres):
-        nodes.append({"name": f"S{k + 1}", "translation": [x, 0, -y], "children": [len(nodes) + 1]})
-        nodes[0]["children"].append(len(nodes) - 1)
-        nodes.append({"name": f"V{k + 1}"})
+        nodes.append({"name": f"V{k + 1}", "translation": [x, 0, -y]})
         m = np.eye(4, dtype=np.float32)
         m[3, :3] = [-x, 0, y]
-        ibm += [m, m]
+        ibm.append(m)
     skin = {"joints": list(range(len(nodes))), "skeleton": 0, "inverseBindMatrices": acc(np.array(ibm).reshape(-1, 16), 5126, "MAT4")}
     kids = [0]
     for T in tapis:
@@ -350,7 +383,7 @@ def ecrire(chemin, tapis):
         C[:, :3] = np.round(np.array(T.C) * 65535)
         J, W = np.zeros((len(P), 4), np.uint8), np.zeros((len(P), 4), np.float32)
         for i, (c, w) in enumerate(T.W):
-            J[i, :2], W[i, :2] = (1 + 2 * c, 2 + 2 * c), (1 - w, w)
+            J[i, :2], W[i, :2] = (0, 1 + c), (1 - w, w)
         at = {"POSITION": acc(P, 5126, "VEC3", 34962, min=P.min(0).tolist(), max=P.max(0).tolist()), "NORMAL": acc(N, 5126, "VEC3", 34962),
               "COLOR_0": acc(C, 5123, "VEC4", 34962, normalized=True), "JOINTS_0": acc(J, 5121, "VEC4", 34962), "WEIGHTS_0": acc(W, 5126, "VEC4", 34962)}
         meshes.append({"name": f"herbe__{T.nom}", "primitives": [{"attributes": at, "indices": acc(np.array(T.I, np.uint32).reshape(-1), 5125, "SCALAR", 34963), "material": 0}]})
@@ -369,8 +402,74 @@ def ecrire(chemin, tapis):
         f.write(struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(buf), 0x004E4942) + bytes(buf))
 
 
+def apercu(chemin, L):
+    """Vue rasante d'un pré fait des carreaux d'une composition, par la trame du dossier arbres_premium."""
+    import os
+
+    ici = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(ici, "..", "arbres_premium"))
+    from PIL import Image
+
+    L2 = {T.nom: T for T in L}
+    ims = []
+    for nom in COMPOSITIONS:
+        ims.append(trame([(L2[f"{nom}_{1 + (i * 2 + j) % VARIANTES}" + ("" if j < 2 else "_loin")], (i - 1.5) * COTE, j * COTE, (i + j) % 4) for j in range(4) for i in range(4)]))
+    o = Image.new("RGB", (ims[0].width * 2, ims[0].height * ((len(ims) + 1) // 2)))
+    for k, im in enumerate(ims):
+        o.paste(im, (k % 2 * im.width, k // 2 * im.height))
+    o.save(chemin, quality=88)
+
+
+def trame(poses, W=1000, H=560, oeil=4.6, recul=9.0, foc=900.0):
+    """Petit rendu à profondeur (numpy) : caméra à hauteur de joueur, lumière haute."""
+    from PIL import Image
+
+    ss = 2
+    W, H, foc = W * ss, H * ss, foc * ss
+    img = np.zeros((H, W, 3), np.float32)
+    img[:] = (150, 190, 215)
+    hz = int(H * 0.30)
+    img[hz:] = (58, 78, 36)
+    prof = np.full((H, W), 1e9, np.float32)
+    sol = np.arange(H)
+    d = oeil * foc / np.maximum(sol - hz, 1)
+    prof[hz + 1 :] = np.minimum(1e8, d[hz + 1 :, None] + 0.6)
+    lum = np.array([0.4, -0.5, 0.76])
+    for T, ox, oy, q in poses:
+        P, C, N = np.array(T.P), np.array(T.C), np.array(T.N)
+        for _ in range(q):
+            P, N = np.stack([-P[:, 1], P[:, 0], P[:, 2]], 1), np.stack([-N[:, 1], N[:, 0], N[:, 2]], 1)
+        N = N / np.linalg.norm(N, axis=1, keepdims=True)
+        C = C * (0.55 + 0.6 * np.clip(N @ lum, 0, 1))[:, None] * 255
+        x, y, z = P[:, 0] + ox, P[:, 1] + oy + recul, P[:, 2]
+        X, Y = W / 2 + x / np.maximum(y, 0.5) * foc, hz + (oeil - z) / np.maximum(y, 0.5) * foc
+        for a, b, c in T.I:
+            if min(y[a], y[b], y[c]) < 1.5:
+                continue
+            x0, x1 = max(0, int(min(X[a], X[b], X[c]))), min(W - 1, int(max(X[a], X[b], X[c])) + 1)
+            y0, y1 = max(0, int(min(Y[a], Y[b], Y[c]))), min(H - 1, int(max(Y[a], Y[b], Y[c])) + 1)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            aire = (X[b] - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (Y[b] - Y[a])
+            if abs(aire) < 1e-6:
+                continue
+            yy, xx = np.mgrid[y0:y1, x0:x1] + 0.5
+            u = ((X[b] - xx) * (Y[c] - yy) - (X[c] - xx) * (Y[b] - yy)) / aire
+            v = ((X[c] - xx) * (Y[a] - yy) - (X[a] - xx) * (Y[c] - yy)) / aire
+            w = 1 - u - v
+            zz = u * y[a] + v * y[b] + w * y[c]
+            m = (u >= 0) & (v >= 0) & (w >= 0) & (zz < prof[y0:y1, x0:x1])
+            if m.any():
+                prof[y0:y1, x0:x1][m] = zz[m]
+                img[y0:y1, x0:x1][m] = (u[..., None] * C[a] + v[..., None] * C[b] + w[..., None] * C[c])[m]
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((W // ss, H // ss), Image.LANCZOS)
+
+
 if __name__ == "__main__":
     L = [carreau(n, v, loin) for n in COMPOSITIONS for v in range(1, VARIANTES + 1) for loin in (False, True)]
     for T in L:
-        print(T.nom, len(T.I), "triangles", len(T.P), "sommets")
+        bas, haut = BORNES[T.loin]
+        print(f"{T.nom:18s} {len(T.I):5d} triangles {len(T.P):5d} sommets  {max(p[2] for p in T.P):.1f} studs", "" if bas <= len(T.I) <= haut else "HORS BORNES")
     ecrire(sys.argv[1], L)
+    if len(sys.argv) > 2:
+        apercu(sys.argv[2], L)

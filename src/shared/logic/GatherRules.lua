@@ -165,7 +165,10 @@ function GatherRules.xp(
 ): number
 	prune(ledger.xp, now, rules.hourSeconds)
 	local xp = math.floor(
-		minutes * progression.xpPerMinute(nodeLevel) * progression.gapMultiplier(playerLevel, nodeLevel) + 0.5
+		minutes
+				* progression.xpPerMinute(nodeLevel)
+				* progression.gapMultiplier(playerLevel, nodeLevel)
+			+ 0.5
 	)
 	local equivalent = xp / math.max(1, progression.xpPerMinute(playerLevel))
 	if xp <= 0 or sum(ledger.xp) + equivalent > rules.xpMinutesPerHour then

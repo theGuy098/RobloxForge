@@ -171,7 +171,7 @@ function ValDAube.prepare()
 	for _, habitant in Data.habitants do
 		local perKind: { [string]: Compiled } = {}
 		for _, kind in KINDS do
-			perKind[kind] = compile(habitant, kind)
+			perKind[kind] = compile(habitant, kind :: Jour)
 		end
 		compiled[habitant.id] = perKind
 	end
@@ -244,7 +244,10 @@ end
 -- Point où se tient un habitant dans un lieu. Plusieurs habitants du même lieu s'écartent de quelques studs
 -- (écart fixé par leur identifiant : même résultat partout). `source` : "point" (posé) ou "zone" (repli).
 local SPREAD_MIN, SPREAD_MAX = 3, 12
-function ValDAube.pointOf(lieu: string, habitantId: string): { x: number, y: number?, z: number, yaw: number?, source: string }?
+function ValDAube.pointOf(
+	lieu: string,
+	habitantId: string
+): { x: number, y: number?, z: number, yaw: number?, source: string }?
 	local def = lieuOf(lieu)
 	if def == nil then
 		return nil
@@ -303,7 +306,15 @@ Budget.caps = {
 	bas = { animated = 4, simple = 6, animatedRadius = 45, simpleRadius = 110, viewRadius = 170 },
 	moyen = { animated = 8, simple = 12, animatedRadius = 60, simpleRadius = 140, viewRadius = 210 },
 	haut = { animated = 12, simple = 20, animatedRadius = 75, simpleRadius = 180, viewRadius = 260 },
-} :: { [string]: { animated: number, simple: number, animatedRadius: number, simpleRadius: number, viewRadius: number } }
+} :: {
+	[string]: {
+		animated: number,
+		simple: number,
+		animatedRadius: number,
+		simpleRadius: number,
+		viewRadius: number,
+	},
+}
 
 -- Plafond de pièces de la tenue (NpcLook.maxParts) selon le niveau de détail.
 Budget.partsCap = { animated = 35, simple = 14 }
@@ -333,14 +344,14 @@ function Budget.assign(candidates: { Candidate }, quality: string): Assignment
 	end)
 	local result: Assignment = { animated = {}, simple = {}, absent = {} }
 	for _, c in order do
-		local far = c.distance > caps.viewRadius or (not c.visible and c.distance > caps.animatedRadius)
-		if far then
-			table.insert(result.absent, c.id)
-		elseif #result.animated < caps.animated and c.distance <= caps.animatedRadius then
+		local far = c.distance > caps.viewRadius
+			or (not c.visible and c.distance > caps.animatedRadius)
+		if not far and #result.animated < caps.animated and c.distance <= caps.animatedRadius then
 			table.insert(result.animated, c.id)
-		elseif #result.simple < caps.simple and c.distance <= caps.simpleRadius then
+		elseif not far and #result.simple < caps.simple and c.distance <= caps.simpleRadius then
 			table.insert(result.simple, c.id)
 		else
+			-- Trop loin, ou plus de place dans le budget : absent.
 			table.insert(result.absent, c.id)
 		end
 	end
@@ -393,7 +404,7 @@ function ValDAube.validate(): { string }
 	if #problems == 0 then
 		for _, h in Data.habitants do
 			for _, kind in KINDS do
-				local day = ValDAube.day(h.id, kind) :: Compiled
+				local day = ValDAube.day(h.id, kind :: Jour) :: Compiled
 				for slot = 1, SLOTS do
 					local lieu, act = lieuOf(day.places[slot]), day.acts[slot]
 					local rule = Lieux.activites[act]

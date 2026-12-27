@@ -108,7 +108,15 @@ local regions: { [string]: Region } = {
 				nil,
 				1
 			),
-			fish("poisson_carpe", 6, 0.5, 12, { fosse = 2, calme = 3, profond = 2 }, { { 5, 9 }, { 17, 22 } }, 0.3),
+			fish(
+				"poisson_carpe",
+				6,
+				0.5,
+				12,
+				{ fosse = 2, calme = 3, profond = 2 },
+				{ { 5, 9 }, { 17, 22 } },
+				0.3
+			),
 			fish(
 				"poisson_brochet",
 				4.5,
@@ -129,7 +137,15 @@ local regions: { [string]: Region } = {
 				0.35,
 				{ clair = 1.3, pluie = 0.8 }
 			),
-			fish("poisson_perche", 6, 0.35, 8, { courant = 2, calme = 2, gue = 1 }, { { 9, 18 } }, 0.4),
+			fish(
+				"poisson_perche",
+				6,
+				0.35,
+				8,
+				{ courant = 2, calme = 2, gue = 1 },
+				{ { 9, 18 } },
+				0.4
+			),
 			fish(
 				"poisson_anguille",
 				3.5,

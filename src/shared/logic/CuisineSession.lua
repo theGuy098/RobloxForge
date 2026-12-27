@@ -15,8 +15,14 @@ export type Buff = {
 	startedAt: number,
 	expiresAt: number,
 }
+export type Cooking = {
+	selection: Cuisine.Selection,
+	startedAt: number,
+	basket: boolean,
+	seconds: number,
+}
 export type Session = {
-	cooking: { selection: Cuisine.Selection, startedAt: number, basket: boolean, seconds: number }?,
+	cooking: Cooking?,
 	ready: { Ready },
 	buff: Buff?,
 	lastBegin: number,
@@ -116,8 +122,13 @@ function CuisineSession.begin(
 	end
 	local result = Cuisine.result(selection, 1)
 	local seconds = if result ~= nil then result.seconds else 10
-	session.cooking =
-		{ selection = table.clone(selection), startedAt = now, basket = basket, seconds = seconds }
+	local cooking: Cooking = {
+		selection = table.clone(selection),
+		startedAt = now,
+		basket = basket,
+		seconds = seconds,
+	}
+	session.cooking = cooking
 	session.lastBegin = now
 	return true, nil, seconds
 end

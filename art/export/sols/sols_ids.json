@@ -10,5 +10,14 @@
  "rive_rugosite": 99189579124356,
  "terre_nue_couleur": 120568126481416,
  "terre_nue_normale": 76043295916638,
- "terre_nue_rugosite": 120743898506292
+ "terre_nue_rugosite": 120743898506292,
+ "pave_couleur": 111151090652910,
+ "pave_normale": 81415108090536,
+ "pave_rugosite": 112990342850098,
+ "pave_use_couleur": 84573866791991,
+ "pave_use_normale": 95727283831338,
+ "pave_use_rugosite": 119854402925457,
+ "herbe_rase_couleur": 84123118490822,
+ "herbe_rase_normale": 112543209610491,
+ "herbe_rase_rugosite": 122962795351816
 }

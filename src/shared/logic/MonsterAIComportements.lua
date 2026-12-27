@@ -152,6 +152,10 @@ function Comportements.decider(
 	local rayonPlein = if estNuit(ctx.hour) then profil.detection.nuit else profil.detection.jour
 	local distance = ctx.distance
 	local proche = distance ~= nil and distance <= profil.alerte
+	-- Un peureux fuit aussi au cri des siens.
+	if profil.archetype == "peureux" and ctx.bandeAlertee then
+		proche = true
+	end
 	if distance ~= nil and distance <= math.max(profil.alerte, rayonPlein) * 1.5 then
 		etat.vuDernier = now
 	end
@@ -246,7 +250,11 @@ function Comportements.decider(
 			return d
 		end
 		local d = base(if etat.phase == "prevenu" then "calme" else "veille")
-		if distance ~= nil and distance <= profil.alerte * PREVENU_RELACHE and etat.phase == "prevenu" then
+		if
+			distance ~= nil
+			and distance <= profil.alerte * PREVENU_RELACHE
+			and etat.phase == "prevenu"
+		then
 			d.phase = "prevenu"
 			d.immobile = true
 		else

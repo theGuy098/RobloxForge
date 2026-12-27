@@ -22,7 +22,7 @@ local ledgers: { [number]: GatherRules.Ledger } = {}
 -- Relief du continent dessiné (créé une seule fois).
 function GatherShared.reader(): any
 	if reader == nil then
-		reader = CarteRelief.new(Carte)
+		reader = CarteRelief.new(Carte :: any)
 	end
 	return reader
 end

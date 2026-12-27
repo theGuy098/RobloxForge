@@ -235,7 +235,10 @@ return function()
 							for _, other in KINDS do
 								local to = ValDAube.day(h.id, other).places[1]
 								if ValDAube.travelMinutes(day.places[slot], to) > limit then
-									table.insert(failures, h.cle .. " " .. kind .. ">" .. other .. " minuit")
+									table.insert(
+										failures,
+										h.cle .. " " .. kind .. ">" .. other .. " minuit"
+									)
 								end
 							end
 						else
@@ -269,7 +272,9 @@ return function()
 				for slot = 1, SLOTS do
 					local lieu, act = Lieux.lieux[day.places[slot]], day.acts[slot]
 					local covered = lieu.indoors or lieu.abri
-					if not covered and (act == "travailler" or act == "vendre" or act == "veiller") then
+					if
+						not covered and (act == "travailler" or act == "vendre" or act == "veiller")
+					then
 						if not h.aimeLaPluie then
 							table.insert(failures, h.cle .. " " .. slot .. " " .. day.places[slot])
 						end
@@ -331,21 +336,26 @@ return function()
 			end
 			each(function(h)
 				local lieu = ValDAube.lieuAt(h.id, 10.25, "normal")
-				expect(table.find(ValDAube.presents(lieu, 10.25, "normal"), h.id) ~= nil).to.equal(true)
+				expect(table.find(ValDAube.presents(lieu, 10.25, "normal"), h.id) ~= nil).to.equal(
+					true
+				)
 			end)
 		end)
 
-		it("donne un point par lieu, écarté par habitant, sans coordonnée écrite dans les données", function()
-			local a = ValDAube.pointOf("lavoir", "val_daube_berthe")
-			local b = ValDAube.pointOf("lavoir", "val_daube_fanchon")
-			local again = ValDAube.pointOf("lavoir", "val_daube_berthe")
-			expect(a.source).to.equal("zone")
-			expect(a.x).to.equal(again.x)
-			expect(a.x ~= b.x or a.z ~= b.z).to.equal(true)
-			local zone = Lieux.zones.lavoir
-			expect(math.sqrt((a.x - zone.x) ^ 2 + (a.z - zone.z) ^ 2) <= 12.5).to.equal(true)
-			expect(ValDAube.pointOf("nulle_part", "x")).never.to.be.ok()
-		end)
+		it(
+			"donne un point par lieu, écarté par habitant, sans coordonnée écrite dans les données",
+			function()
+				local a = ValDAube.pointOf("lavoir", "val_daube_berthe")
+				local b = ValDAube.pointOf("lavoir", "val_daube_fanchon")
+				local again = ValDAube.pointOf("lavoir", "val_daube_berthe")
+				expect(a.source).to.equal("zone")
+				expect(a.x).to.equal(again.x)
+				expect(a.x ~= b.x or a.z ~= b.z).to.equal(true)
+				local zone = Lieux.zones.lavoir
+				expect(math.sqrt((a.x - zone.x) ^ 2 + (a.z - zone.z) ^ 2) <= 12.5).to.equal(true)
+				expect(ValDAube.pointOf("nulle_part", "x")).never.to.be.ok()
+			end
+		)
 
 		it("préfère les points nommés posés par pose quand ils existent", function()
 			ValDAube.setPoints({ maison_forge_1 = { x = 10, y = 70, z = 20, yaw = 1 } })
@@ -391,9 +401,11 @@ return function()
 					seen[id] = true
 				end
 			end
-			local far = ValDAube.Budget.assign({ { id = "a", distance = 900, visible = true } }, "haut")
+			local far =
+				ValDAube.Budget.assign({ { id = "a", distance = 900, visible = true } }, "haut")
 			expect(far.absent[1]).to.equal("a")
-			local hidden = ValDAube.Budget.assign({ { id = "b", distance = 80, visible = false } }, "haut")
+			local hidden =
+				ValDAube.Budget.assign({ { id = "b", distance = 80, visible = false } }, "haut")
 			expect(hidden.absent[1]).to.equal("b")
 		end)
 
@@ -408,9 +420,12 @@ return function()
 		end)
 
 		it("simplifie ceux qui dépassent le rayon d'animation mais restent en vue", function()
-			local result = ValDAube.Budget.assign({ { id = "c", distance = 90, visible = true } }, "moyen")
+			local result =
+				ValDAube.Budget.assign({ { id = "c", distance = 90, visible = true } }, "moyen")
 			expect(result.simple[1]).to.equal("c")
-			expect(ValDAube.Budget.partsCap.simple < ValDAube.Budget.partsCap.animated).to.equal(true)
+			expect(ValDAube.Budget.partsCap.simple < ValDAube.Budget.partsCap.animated).to.equal(
+				true
+			)
 			expect(ValDAube.Budget.partsCap.animated <= NpcLook.maxParts).to.equal(true)
 		end)
 
@@ -423,11 +438,25 @@ return function()
 	end)
 
 	describe("visages et tenues", function()
-		local FEMALE_HAIR =
-			{ long = true, chignon = true, queue = true, tresse = true, carre = true, boucles = true, couettes = true }
+		local FEMALE_HAIR = {
+			long = true,
+			chignon = true,
+			queue = true,
+			tresse = true,
+			carre = true,
+			boucles = true,
+			couettes = true,
+		}
 		local MALE_HAIR = {
-			court = true, herisse = true, carre = true, boucles = true, queue = true,
-			long = true, crete = true, couronne = true, chauve = true,
+			court = true,
+			herisse = true,
+			carre = true,
+			boucles = true,
+			queue = true,
+			long = true,
+			crete = true,
+			couronne = true,
+			chauve = true,
 		}
 
 		it("donne à chacun un visage et une tenue qu'aucun autre n'a", function()
@@ -435,8 +464,14 @@ return function()
 			each(function(h)
 				local s = h.signature
 				local key = table.concat({
-					s.hairStyle, table.concat(s.hair, "."), table.concat(s.cloth, "."),
-					table.concat(s.accent, "."), s.headwear, s.beard, s.garment, table.concat(s.skin, "."),
+					s.hairStyle,
+					table.concat(s.hair, "."),
+					table.concat(s.cloth, "."),
+					table.concat(s.accent, "."),
+					s.headwear,
+					s.beard,
+					s.garment,
+					table.concat(s.skin, "."),
 				}, "|")
 				expect(seen[key]).never.to.be.ok()
 				seen[key] = h.cle
@@ -453,29 +488,35 @@ return function()
 			end)
 		end)
 
-		it("passe par NpcLook : la signature est respectée et le plafond de pièces tenu", function()
-			each(function(h)
-				local look = NpcLook.describe({
-					id = h.id,
-					role = "habitant",
-					name = h.prenom,
-					title = h.titre,
-					female = h.female,
-					place = "val_daube",
-					look = { cloth = h.signature.cloth, legs = { 90, 80, 70 }, body = 1 },
-					signature = h.signature,
-				})
-				expect(look.hairStyle).to.equal(h.signature.hairStyle)
-				expect(look.headwear).to.equal(h.signature.headwear)
-				expect(look.garment).to.equal(h.signature.garment)
-				expect(look.skin[1]).to.equal(h.signature.skin[1])
-				expect(#look.parts <= NpcLook.maxParts).to.equal(true)
-			end)
-		end)
+		it(
+			"passe par NpcLook : la signature est respectée et le plafond de pièces tenu",
+			function()
+				each(function(h)
+					local look = NpcLook.describe({
+						id = h.id,
+						role = "habitant",
+						name = h.prenom,
+						title = h.titre,
+						female = h.female,
+						place = "val_daube",
+						look = { cloth = h.signature.cloth, legs = { 90, 80, 70 }, body = 1 },
+						signature = h.signature,
+					})
+					expect(look.hairStyle).to.equal(h.signature.hairStyle)
+					expect(look.headwear).to.equal(h.signature.headwear)
+					expect(look.garment).to.equal(h.signature.garment)
+					expect(look.skin[1]).to.equal(h.signature.skin[1])
+					expect(#look.parts <= NpcLook.maxParts).to.equal(true)
+				end)
+			end
+		)
 
 		it("laisse l'apparence inchangée sans signature", function()
 			local input = {
-				id = "x1", role = "habitant", name = "Test", title = "Boulanger",
+				id = "x1",
+				role = "habitant",
+				name = "Test",
+				title = "Boulanger",
 				look = { cloth = { 200, 200, 200 }, legs = { 90, 80, 70 }, body = 1 },
 			}
 			local a = NpcLook.describe(input)
@@ -487,7 +528,8 @@ return function()
 
 	describe("voix", function()
 		local FIELDS = { "nom", "signe", "detail", "sur", "apres" }
-		local BANNED_IN_DAILY = { "colosse", "colossus", "géant", "giant", "marque", "mark ", "éclat", "shard" }
+		local BANNED_IN_DAILY =
+			{ "colosse", "colossus", "géant", "giant", "marque", "mark ", "éclat", "shard" }
 
 		it("existent en français et en anglais pour chacun, avec les mêmes clés", function()
 			for key in Habitants.fr do
@@ -506,20 +548,23 @@ return function()
 			end)
 		end)
 
-		it("comptent trois répliques du quotidien au moins, sans rien de la nuit de la fête", function()
-			each(function(h)
-				for _, lang in { "fr", "en" } do
-					for i = 1, 3 do
-						local text = Habitants[lang]["hab_" .. h.cle .. "_dit" .. i]
-						expect(text ~= nil).to.equal(true)
-						local lower = string.lower(text)
-						for _, word in BANNED_IN_DAILY do
-							expect(string.find(lower, word, 1, true)).never.to.be.ok()
+		it(
+			"comptent trois répliques du quotidien au moins, sans rien de la nuit de la fête",
+			function()
+				each(function(h)
+					for _, lang in { "fr", "en" } do
+						for i = 1, 3 do
+							local text = Habitants[lang]["hab_" .. h.cle .. "_dit" .. i]
+							expect(text ~= nil).to.equal(true)
+							local lower = string.lower(text)
+							for _, word in BANNED_IN_DAILY do
+								expect(string.find(lower, word, 1, true)).never.to.be.ok()
+							end
 						end
 					end
-				end
-			end)
-		end)
+				end)
+			end
+		)
 
 		it("ont une réplique sur un autre habitant, qui le nomme dans les deux langues", function()
 			each(function(h)
@@ -532,21 +577,28 @@ return function()
 			end)
 		end)
 
-		it("changent après l'ouverture : la réplique d'après n'est pas celle du quotidien", function()
-			each(function(h)
-				for _, lang in { "fr", "en" } do
-					local after = Habitants[lang]["hab_" .. h.cle .. "_apres"]
-					for i = 1, 3 do
-						expect(after).never.to.equal(Habitants[lang]["hab_" .. h.cle .. "_dit" .. i])
+		it(
+			"changent après l'ouverture : la réplique d'après n'est pas celle du quotidien",
+			function()
+				each(function(h)
+					for _, lang in { "fr", "en" } do
+						local after = Habitants[lang]["hab_" .. h.cle .. "_apres"]
+						for i = 1, 3 do
+							expect(after).never.to.equal(
+								Habitants[lang]["hab_" .. h.cle .. "_dit" .. i]
+							)
+						end
 					end
-				end
-			end)
-		end)
+				end)
+			end
+		)
 
 		it("sont traduites : l'anglais n'est pas une copie du français", function()
 			each(function(h)
 				for _, field in { "detail", "sur", "apres", "dit1", "dit2", "dit3" } do
-					local fr, en = Habitants.fr["hab_" .. h.cle .. "_" .. field], Habitants.en["hab_" .. h.cle .. "_" .. field]
+					local fr, en =
+						Habitants.fr["hab_" .. h.cle .. "_" .. field],
+						Habitants.en["hab_" .. h.cle .. "_" .. field]
 					expect(fr).never.to.equal(en)
 				end
 			end)
@@ -563,7 +615,8 @@ return function()
 	describe("secret d'auteur (plan §3)", function()
 		-- Mots qu'aucun texte ni donnée joueur ne doit contenir avant le moment prévu. « sceau » : mot entier
 		-- (« faisceau » est permis).
-		local SECRET_WORDS = { "ysaline", "séverin", "severin", "sorel", "apaisé", "apaise", "premier forgeron" }
+		local SECRET_WORDS =
+			{ "ysaline", "séverin", "severin", "sorel", "apaisé", "apaise", "premier forgeron" }
 		local SECRET_WHOLE = { "sceau", "sceaux", "seal", "seals" }
 
 		local function leaks(text)
@@ -592,8 +645,13 @@ return function()
 
 		it("retire les noms du plan des prénoms tirés au hasard", function()
 			local banned = {
-				Ysaline = true, ["Séverin"] = true, Brune = true, Odile = true,
-				Ombeline = true, Anatole = true, Gaspard = true,
+				Ysaline = true,
+				["Séverin"] = true,
+				Brune = true,
+				Odile = true,
+				Ombeline = true,
+				Anatole = true,
+				Gaspard = true,
 			}
 			for _, list in { NpcLines.femaleNames, NpcLines.maleNames } do
 				for _, name in list do
@@ -618,4 +676,32 @@ return function()
 					local lower = string.lower(text)
 					for _, word in { "ysaline", "séverin", "severin", "sorel" } do
 						if string.find(lower, word, 1, true) then
-							table.insert(failures, path .. " : " 
+							table.insert(failures, path .. " : " .. word)
+						end
+					end
+				end
+			end
+			scan("src/client")
+			for _, file in
+				{
+					"src/shared/data/NpcValDAube.lua",
+					"src/shared/data/NpcValDAubeLieux.lua",
+					"src/shared/data/NpcLines.lua",
+					"src/shared/data/textes/Habitants.lua",
+					"src/shared/logic/npc/ValDAube.lua",
+				}
+			do
+				scan(file)
+			end
+			for _, file in
+				{ "src/shared/data/NpcValDAube.lua", "src/shared/data/textes/Habitants.lua" }
+			do
+				local leak = leaks(fs.readFile(file))
+				if leak ~= nil then
+					table.insert(failures, file .. " : " .. leak)
+				end
+			end
+			expect(table.concat(failures, "\n")).to.equal("")
+		end)
+	end)
+end

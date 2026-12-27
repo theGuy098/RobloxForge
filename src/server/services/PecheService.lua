@@ -52,7 +52,7 @@ local function stateOf(player: Player): Peche.State
 end
 
 local function dropRod(player: Player)
-	local rod = rods[player.UserId]
+	local rod: Model? = rods[player.UserId]
 	if rod ~= nil then
 		rod:Destroy()
 		rods[player.UserId] = nil
@@ -62,7 +62,8 @@ end
 local function holdRod(player: Player)
 	dropRod(player)
 	local character = player.Character
-	local hand = character and (character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm"))
+	local hand = character
+		and (character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm"))
 	if hand == nil or not hand:IsA("BasePart") then
 		return
 	end
@@ -174,7 +175,12 @@ local function reward(player: Player, caught: Peche.Catch)
 		"recolte",
 		{ ecus = 0, materials = { { id = fishId, count = units } }, equipment = {} }
 	)
-	pcall(GameEvents.emit, player, "resourceGathered", { target = fishId, amount = units, kind = "peche" })
+	pcall(
+		GameEvents.emit,
+		player,
+		"resourceGathered",
+		{ target = fishId, amount = units, kind = "peche" }
+	)
 	local xp = GatherRules.xp(
 		progression,
 		GatherRegions.rules,
@@ -247,9 +253,11 @@ function PecheService.start()
 			Peche.step(rules, state, os.clock())
 			Peche.setReeling(state, on)
 		end
+		return { ok = true }
 	end)
 	RemoteService.on("PecheAnnuler", function(player: Player)
 		finishState(player, "echappe")
+		return { ok = true }
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		dropRod(player)

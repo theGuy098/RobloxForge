@@ -260,7 +260,10 @@ Lieux.rues = {
 } :: { [string]: { zone: string, nom: string, lots: number } }
 
 local function house(id: string, zone: string, ancre: string, fr: string, en: string)
-	add(id, { zone = zone, indoors = true, lit = true, table = true, ancre = ancre, fr = fr, en = en })
+	add(
+		id,
+		{ zone = zone, indoors = true, lit = true, table = true, ancre = ancre, fr = fr, en = en }
+	)
 end
 for key, rue in Lieux.rues do
 	for rang = 1, rue.lots do
@@ -586,4 +589,8 @@ Lieux.fetes = {
 		{ "16:30", "place_village", "veiller" },
 		{ "18:00", "place_village", "manger" },
 		{ "19:30", "champ_des_lueurs", "celebrer" },
-		{ "21
+		{ "21:30", "@maison", "dormir" },
+	}),
+} :: { [string]: { { string } } }
+
+return Lieux

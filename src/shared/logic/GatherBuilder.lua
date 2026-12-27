@@ -122,7 +122,13 @@ local function build(kind: string, seed: number, tint: Color3): Model
 		end
 	elseif kind == "verger" then
 		-- Pommier bas : tronc, couronne ronde, fruits rouges.
-		part(model, Vector3.new(0.9, 3.2, 0.9), at(0, 1.6), Color3.fromRGB(110, 80, 56), Enum.Material.Wood)
+		part(
+			model,
+			Vector3.new(0.9, 3.2, 0.9),
+			at(0, 1.6),
+			Color3.fromRGB(110, 80, 56),
+			Enum.Material.Wood
+		)
 		part(
 			model,
 			Vector3.new(6.2, 4.4, 6.2),
@@ -135,7 +141,11 @@ local function build(kind: string, seed: number, tint: Color3): Model
 			part(
 				model,
 				Vector3.new(0.5, 0.5, 0.5),
-				at(rng:NextNumber(-2.2, 2.2), 3.6 + rng:NextNumber(0, 1.6), rng:NextNumber(-2.2, 2.2)),
+				at(
+					rng:NextNumber(-2.2, 2.2),
+					3.6 + rng:NextNumber(0, 1.6),
+					rng:NextNumber(-2.2, 2.2)
+				),
 				Color3.fromRGB(190, 52, 44),
 				Enum.Material.Plastic,
 				Enum.PartType.Ball
@@ -146,8 +156,20 @@ local function build(kind: string, seed: number, tint: Color3): Model
 		for _ = 1, 12 do
 			local h = 2.2 + rng:NextNumber(0, 1.8)
 			local x, z = rng:NextNumber(-1.4, 1.4), rng:NextNumber(-1.4, 1.4)
-			part(model, Vector3.new(0.14, h, 0.14), at(x, h / 2, z), tint:Lerp(Color3.fromRGB(150, 160, 90), 0.5), Enum.Material.Grass)
-			part(model, Vector3.new(0.3, 0.7, 0.3), at(x, h + 0.2, z), Color3.fromRGB(120, 86, 56), Enum.Material.Wood)
+			part(
+				model,
+				Vector3.new(0.14, h, 0.14),
+				at(x, h / 2, z),
+				tint:Lerp(Color3.fromRGB(150, 160, 90), 0.5),
+				Enum.Material.Grass
+			)
+			part(
+				model,
+				Vector3.new(0.3, 0.7, 0.3),
+				at(x, h + 0.2, z),
+				Color3.fromRGB(120, 86, 56),
+				Enum.Material.Wood
+			)
 		end
 	else -- champ cultivé : 4 rangs de cultures sur un carré de terre
 		part(
@@ -189,7 +211,13 @@ function GatherBuilder.buildTool(tool: string): Model
 	local model = Instance.new("Model")
 	model.Name = "OutilRecolte"
 	local wood, metal = Color3.fromRGB(122, 86, 58), Color3.fromRGB(168, 170, 178)
-	local function piece(size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, shape: Enum.PartType?): Part
+	local function piece(
+		size: Vector3,
+		cf: CFrame,
+		color: Color3,
+		material: Enum.Material,
+		shape: Enum.PartType?
+	): Part
 		local p = Instance.new("Part")
 		p.Size = size
 		p.CFrame = cf
@@ -216,12 +244,28 @@ function GatherBuilder.buildTool(tool: string): Model
 		piece(Vector3.new(0.2, 0.25, 2.2), CFrame.new(0, 1.4, 0), metal, Enum.Material.Metal)
 	elseif tool == "faucille" then
 		handle = piece(Vector3.new(0.22, 1, 0.22), CFrame.new(), wood, Enum.Material.Wood)
-		piece(Vector3.new(0.12, 0.2, 1.4), CFrame.new(0, 0.6, 0.6) * CFrame.Angles(-0.5, 0, 0), metal, Enum.Material.Metal)
+		piece(
+			Vector3.new(0.12, 0.2, 1.4),
+			CFrame.new(0, 0.6, 0.6) * CFrame.Angles(-0.5, 0, 0),
+			metal,
+			Enum.Material.Metal
+		)
 	elseif tool == "canne" then
 		handle = piece(Vector3.new(0.18, 5.5, 0.18), CFrame.new(), wood, Enum.Material.Wood)
-		piece(Vector3.new(0.3, 0.3, 0.3), CFrame.new(0, 0.6, 0.2), metal, Enum.Material.Metal, Enum.PartType.Ball)
+		piece(
+			Vector3.new(0.3, 0.3, 0.3),
+			CFrame.new(0, 0.6, 0.2),
+			metal,
+			Enum.Material.Metal,
+			Enum.PartType.Ball
+		)
 	else -- panier
-		handle = piece(Vector3.new(1.4, 0.9, 1.4), CFrame.new(), Color3.fromRGB(176, 138, 84), Enum.Material.Wood)
+		handle = piece(
+			Vector3.new(1.4, 0.9, 1.4),
+			CFrame.new(),
+			Color3.fromRGB(176, 138, 84),
+			Enum.Material.Wood
+		)
 		piece(Vector3.new(1.2, 0.1, 0.1), CFrame.new(0, 0.7, 0), wood, Enum.Material.Wood)
 	end
 	model.PrimaryPart = handle

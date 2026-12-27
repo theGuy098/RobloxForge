@@ -3,40 +3,42 @@
 -- essence : même pied, même orientation, même hauteur, même nuance de région. À lancer en Edit, sous verrou.
 -- Aucun script du jeu n'est nécessaire : version moyenne près des routes et du village, version loin ailleurs.
 -- Les anciens arbres vont dans ServerStorage._Anciens_arbres/<essence> ; "revenir" les remet.
---   "bibliotheque" | "compter" | "remplacer" | "revenir"
+--   "bibliotheque" (remplace la bibliothèque) | "compter" | "remplacer" | "revenir"
+--   "actualiser" : repose les arbres déjà remplacés avec la bibliothèque du moment (tous, ou ceux d'une ESSENCE)
 local ACTION, ESSENCE = "compter", "erable"
-local LOTS = { 82849193556165, 72415910034430, 130720277969647 } -- arbres_lot1 à 3
-local PLANCHE_A, PLANCHE_B = "rbxassetid://84603233064627", "rbxassetid://137309980684058"
+local LOTS = { 119904687502522, 78643302779465, 90194650657122 } -- arbres_lot1 à 3
+local PLANCHE_A, PLANCHE_B = "rbxassetid://81409918042641", "rbxassetid://76156909838240"
 local ECORCE, RELIEF = "rbxassetid://120981039626918", "rbxassetid://103077911287513"
+local MAT = "rbxassetid://122044125330147" -- image blanche : rugosité 1
 local PRES_ROUTE, PRES_VILLAGE = 70, 300 -- studs : version moyenne en deçà
 local VILLAGE = Vector3.new(-250, 0, 7150)
 local POUSSE = 4 -- studs : une pousse plus basse se traverse
 -- Triangles par modèle : { moyen, loin } (sortie de serie2.py).
 local TRIS = {
-	erable_a = { 2027, 454 },
-	erable_b = { 2018, 468 },
-	erable_j = { 1007, 241 },
-	chene_a = { 2081, 496 },
-	chene_b = { 2192, 502 },
-	chene_j = { 1265, 290 },
-	chataignier_a = { 1901, 436 },
-	chataignier_b = { 1928, 430 },
-	chataignier_j = { 1064, 251 },
-	orme_a = { 1742, 397 },
-	orme_j = { 998, 225 },
-	hetre_a = { 2186, 487 },
-	hetre_b = { 2153, 491 },
-	hetre_j = { 1130, 280 },
-	frene_a = { 1721, 401 },
-	frene_b = { 1757, 419 },
-	bouleau_a = { 1697, 413 },
-	bouleau_b = { 1718, 414 },
-	bouleau_j = { 941, 242 },
-	saule_a = { 1387, 420 },
-	cerisier_a = { 893, 225 },
-	pommier_a = { 839, 209 },
-	noyer_a = { 1658, 377 },
-	peuplier_a = { 1772, 473 },
+	erable_a = { 3461, 478 },
+	erable_b = { 3434, 500 },
+	erable_j = { 1709, 269 },
+	chene_a = { 3437, 528 },
+	chene_b = { 3644, 532 },
+	chene_j = { 2123, 322 },
+	chataignier_a = { 3125, 468 },
+	chataignier_b = { 3152, 466 },
+	chataignier_j = { 1766, 279 },
+	orme_a = { 2900, 433 },
+	orme_j = { 1694, 261 },
+	hetre_a = { 3644, 517 },
+	hetre_b = { 3581, 523 },
+	hetre_j = { 1916, 310 },
+	frene_a = { 2903, 433 },
+	frene_b = { 2969, 451 },
+	bouleau_a = { 2921, 441 },
+	bouleau_b = { 2978, 442 },
+	bouleau_j = { 1649, 270 },
+	saule_a = { 1967, 478 },
+	cerisier_a = { 1571, 259 },
+	pommier_a = { 1481, 237 },
+	noyer_a = { 2750, 413 },
+	peuplier_a = { 3014, 499 },
 }
 -- Axes x, z des routes, comme dans planter_zone.luau.
 local ROUTES = {
@@ -53,7 +55,11 @@ local function dossier(nom, parent)
 	d.Name, d.Parent = nom, parent
 	return d
 end
-local bibliotheque = dossier("ArbresPetitesFeuilles", SS)
+local NOM_BIBLIOTHEQUE = "ArbresPetitesFeuilles"
+if ACTION == "bibliotheque" and SS:FindFirstChild(NOM_BIBLIOTHEQUE) then
+	SS[NOM_BIBLIOTHEQUE]:Destroy()
+end
+local bibliotheque = dossier(NOM_BIBLIOTHEQUE, SS)
 
 if ACTION == "bibliotheque" then
 	local n = 0
@@ -90,6 +96,7 @@ if ACTION == "bibliotheque" then
 					then PLANCHE_A
 					else PLANCHE_B
 				sa.AlphaMode = Enum.AlphaMode.Transparency
+				sa.RoughnessMap = MAT -- sans elle, le soleil bas fait un reflet blanc sur les feuilles à contre-jour
 				q.DoubleSided = true
 			end
 			sa.Parent = q
@@ -110,7 +117,7 @@ end
 
 -- Nuance d'un arbre : même calcul que ColorationArbres.varier, palette val_d_aube (écorce : gris brun, plus d'orange).
 local OMBRE, MILIEU, LUMIERE = { 28, 74, 44 }, { 74, 118, 52 }, { 138, 164, 74 }
-local TRONC, FLEURS, CLAIRE = { 128, 112, 94 }, { 246, 232, 208 }, { 238, 232, 222 }
+local TRONC, FLEURS, CLAIRE = { 128, 112, 94 }, { 214, 194, 184 }, { 238, 232, 222 }
 local function mixer(a, b, t)
 	return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t }
 end
@@ -186,6 +193,43 @@ if ACTION == "compter" then
 		n += 1
 	end
 	return string.format("%d arbres, %d en version moyenne, %d triangles en tout", n, moyens, total)
+end
+
+if ACTION == "actualiser" then
+	local n, tris = 0, 0
+	for _, vieux in arbres:GetChildren() do
+		local nom, niveau = vieux:GetAttribute("Modele"), vieux:GetAttribute("Niveau")
+		if niveau == nil or (ESSENCE ~= "tout" and essenceDe(nom) ~= ESSENCE) then
+			continue
+		end
+		local m = bibliotheque[niveau][nom]:Clone()
+		m.Name = vieux.Name
+		for cle, valeur in vieux:GetAttributes() do
+			m:SetAttribute(cle, valeur)
+		end
+		local tons = couleurs(vieux:GetAttribute("Graine"))
+		for _, p in m:GetChildren() do
+			p.Color, p.SurfaceAppearance.Color = tons[p.Name], tons[p.Name]
+		end
+		m:ScaleTo(haut(vieux) / haut(m))
+		m:PivotTo(vieux:GetPivot())
+		for _, p in m:GetChildren() do
+			if p.CanCollide and p.Size.Y < POUSSE then
+				p.CanCollide, p.CanQuery = false, false
+			end
+		end
+		for _, t in vieux:GetTags() do
+			m:AddTag(t)
+		end
+		vieux:Destroy()
+		m.Parent = arbres
+		n += 1
+		tris += TRIS[nom][if niveau == "moyen" then 1 else 2]
+		if n % 40 == 0 then
+			task.wait()
+		end
+	end
+	return string.format("%s : %d arbres actualisés, %d triangles", ESSENCE, n, tris)
 end
 
 local anciens = dossier(ESSENCE, dossier("_Anciens_arbres", SS))

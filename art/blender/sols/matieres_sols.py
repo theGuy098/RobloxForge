@@ -13,7 +13,7 @@ RACINE = ICI.parents[2]
 TMP = RACINE / ".claude" / "tmp_sols"
 SORTIE = RACINE / "art" / "export" / "sols"
 N, G = 1024, 720  # image finale ; grille sculptée envoyée à Blender
-CARREAU = {"chemin": 14.0, "falaise": 24.0, "rive": 14.0, "terre_nue": 12.0, "pave": 13.0, "pave_use": 13.0, "herbe_rase": 11.0}  # studs par carreau
+CARREAU = {"chemin": 14.0, "falaise": 24.0, "rive": 14.0, "terre_nue": 12.0, "pave": 13.0, "pave_use": 13.0, "herbe_rase": 11.0, "terre_battue": 16.0}  # studs par carreau
 BLENDER = "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 
 
@@ -244,9 +244,28 @@ def relief_herbe_rase(rng, S):
     return h, P, {"nu": lisse(0.3, 1.2, nu)}
 
 
+def relief_terre_battue(rng, S):
+    """Milieu des chemins, tassé par les pas et les roues : presque lisse, gravier affleurant, rares fissures."""
+    h = 0.08 * bruit(rng, G, 3, 2)
+    # Croûte tassée : petites plaques usées, à peine inclinées, aux arêtes fondues ; puis le grain de la terre.
+    for nombre, incl, flou in ((130, 0.10, 3.0), (620, 0.12, 1.6)):
+        _, num, v = cellules(rng, G, nombre, 0.02)
+        k = rng.standard_normal((nombre, 3))[num]
+        plaque = 0.010 * k[..., 0] + incl * S * 0.5 * (k[..., 1] * v[..., 0] + k[..., 2] * v[..., 1]) * 0.35
+        h = h + gaussian_filter(plaque, flou, mode="wrap")
+    h = h + 0.012 * bruit(rng, G, 16, 3) + 0.004 * bruit(rng, G, 48, 2)
+    tasse = bruit(rng, G, 2.3, 2)
+    P, deja = [], []
+    for nombre, a, b, seuil, ec in ((34, 0.16, 0.34, 0.2, 1.3), (420, 0.06, 0.14, 0.15, 1.1), (1500, 0.022, 0.055, -0.3, 1.05)):
+        s = semer(rng, nombre, a / S, b / S, tasse, seuil, ec, deja)
+        deja += s
+        P += [("galet", x_, y_, r, 0.45, -0.16) for x_, y_, r in s]
+    return h, P, {"tasse": lisse(-1.0, 1.2, tasse), "poudre": lisse(0.2, 1.4, bruit(rng, G, 5, 3))}
+
+
 RELIEFS = {"chemin": relief_chemin, "falaise": relief_falaise, "rive": relief_rive, "terre_nue": relief_terre_nue,
-           "pave": relief_pave, "pave_use": relief_pave_use, "herbe_rase": relief_herbe_rase}
-GRAINES = {"chemin": 11, "falaise": 23, "rive": 37, "terre_nue": 41, "pave": 53, "pave_use": 59, "herbe_rase": 67}
+           "pave": relief_pave, "pave_use": relief_pave_use, "herbe_rase": relief_herbe_rase, "terre_battue": relief_terre_battue}
+GRAINES = {"chemin": 11, "falaise": 23, "rive": 37, "terre_nue": 41, "pave": 53, "pave_use": 59, "herbe_rase": 67, "terre_battue": 71}
 
 
 def preparer(nom):
@@ -366,6 +385,13 @@ def peindre(nom):
         img = melange(img, brins(h1, h2, t), bois)
         rug = rug - 0.13 * dessus * (1 - 0.6 * m["bord"])  # pierre polie par les pas
         ombre, clair, fa, fc = rvb(142, 120, 130), rvb(224, 210, 184), 0.40, 0.5
+    elif nom == "terre_battue":
+        img = degrade(ton * 0.8 + 0.12, rvb(122, 98, 74), rvb(143, 118, 90), rvb(161, 136, 105), rvb(180, 156, 122))
+        img = melange(img, img * rvb(262, 254, 240), 0.8 * m["poudre"])  # poussière claire
+        img = melange(img, img * rvb(222, 214, 210), 0.6 * m["tasse"])
+        caillou = degrade(0.25 + 0.55 * h1 + 0.3 * (t - 0.5), rvb(118, 111, 104), rvb(148, 139, 126), rvb(180, 168, 146))
+        img = melange(img, melange(caillou, img, np.full((N, N), 0.15)), pierre)
+        ombre, clair, fa, fc = rvb(170, 142, 138), rvb(214, 194, 160), 0.22, 0.4
     elif nom == "herbe_rase":
         img = degrade(ton * 1.25 - 0.12, rvb(84, 66, 46), rvb(108, 86, 59), rvb(130, 105, 73), rvb(150, 124, 87))
         caillou = degrade(0.3 + 0.5 * h1, rvb(108, 103, 98), rvb(136, 130, 118), rvb(164, 154, 134))
@@ -387,13 +413,13 @@ def peindre(nom):
     fond = {"falaise": 0.60}.get(nom, 0.80)  # sol plat : ombre légère, sinon des taches noires se répètent
     ao = lisse(0.0, {"falaise": 1.0}.get(nom, 0.85), ao)
     img = img * melange(ombre[None, None] * fond, np.ones(3)[None, None], ao)
-    img = melange(img, img * ombre, 0.8 * creux)
+    img = melange(img, img * ombre, {"terre_battue": 0.4}.get(nom, 0.8) * creux)
     img = melange(img, clair[None, None] * np.ones_like(img), fa * arete * fc / 0.45)
     srgb = np.clip(img, 0, 1) ** (1 / 2.2)
     if nom != "falaise":  # les grandes ondulations viennent des voxels ; dans l'image, elles feraient des taches
         for k in (0, 1):
             n[..., k] -= 0.85 * gaussian_filter(n[..., k], 0.55 * px, mode="wrap")
-    n[..., :2] *= {"falaise": 0.9}.get(nom, 1.15)
+    n[..., :2] *= {"falaise": 0.9, "terre_battue": 0.85}.get(nom, 1.15)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
     SORTIE.mkdir(parents=True, exist_ok=True)
     def ecrire(a, suffixe):  # la ligne 0 de Blender est en bas

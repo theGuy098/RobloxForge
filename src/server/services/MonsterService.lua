@@ -4,7 +4,9 @@
 -- shared/logic/monstres/Attaques ; ici on déplace, on marque les zones, on publie l'état et on
 -- blesse. Les attaques en cours sont suivies à chaque image pour frapper à l'heure.
 
+local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
+local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -15,6 +17,12 @@ local MonsterAIData = require(Shared.data.MonsterAIData)
 local Catalogue = require(Shared.data.monstres.catalogue)
 local Equilibrage = require(Shared.data.monstres.equilibrage)
 local MonsterAI = require(Shared.logic.MonsterAI)
+local Comportements = require(Shared.logic.MonsterAIComportements)
+local Reapparition = require(Shared.logic.MonsterAIReapparition)
+local Veille = require(Shared.logic.MonsterAIVeille)
+local ReperesData = require(Shared.data.ReperesMonstresData)
+local GameClock = require(Shared.logic.GameClock)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Attaques = require(Shared.logic.monstres.Attaques)
 local Styles = require(Shared.logic.monstres.Styles)
 local Skills = require(Shared.logic.Skills)
@@ -24,6 +32,16 @@ local WorldPlaces = require(Shared.logic.WorldPlaces)
 local CombatService = require(script.Parent.CombatService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local VfxService = require(script.Parent.VfxService)
+
+-- Étiquette des foyers et torches posés dans le monde (CollectionService) ; une torche portée pose
+-- l'attribut `Torche` sur le joueur. Les bêtes qui craignent le feu s'en écartent.
+local FIRE_TAG = "Feu"
+local FIRE_REACH = 14 -- studs entre le feu et le monstre
+-- Veille : taille des cases de la grille (studs) et période de reconstruction (s).
+local SLEEP_CELL = 128
+local SLEEP_REBUILD = 3
+-- Sans joueur ni monstre éveillé, la boucle ralentit à ce pas (s).
+local IDLE_TICK = 0.5
 
 local MARKER_NAME = "AttackWarning" -- un Model : retiré aussi des copies de la finition
 local MARKER_COLOR = Color3.fromRGB(230, 50, 40)
@@ -64,6 +82,12 @@ export type Body = {
 	covered: number,
 	touched: { [Player]: boolean },
 	marker: Model?,
+	-- Comportement d'espèce (data/ReperesMonstresData) ; nil pour les monstres sans fiche de repaire.
+	comportement: ReperesData.Comportement?,
+	heures: { { number } }?,
+	etatComp: Comportements.Etat?,
+	-- Instants jusqu'auxquels la bande l'a alerté, et jusqu'où il fuit.
+	alerteJusqu: number,
 }
 
 export type Monster = {
@@ -92,6 +116,19 @@ local spawnPoints: { Vector3 } = {}
 local continent = false
 
 local bodies: { [BasePart]: Body } = {}
+-- Zones sûres ajoutées par les services (village, camps) : { x, z, rayon }.
+local safeZones: { { x: number, z: number, r: number } } = {}
+type Listing = {
+	monsters: { Monster },
+	onHealed: (Monster) -> (),
+	index: Veille.Index,
+	rebuildAt: number,
+	-- Monstres déjà éveillés : ils sont simulés à chaque pas jusqu'à leur retour au calme.
+	awake: { [Monster]: boolean },
+}
+local listings: { Listing } = {}
+local running = false
+local started = false
 -- Monstres qui ont une attaque en cours.
 local fighting: { [Body]: Monster } = {}
 
@@ -102,6 +139,11 @@ groundParams.FilterDescendantsInstances = { Workspace.Terrain }
 local function isSafe(x: number, z: number): boolean
 	for _, point in spawnPoints do
 		if (x - point.X) ^ 2 + (z - point.Z) ^ 2 < MonsterAIData.spawnSafeRadius ^ 2 then
+			return true
+		end
+	end
+	for _, zone in safeZones do
+		if (x - zone.x) ^ 2 + (z - zone.z) ^ 2 < zone.r ^ 2 then
 			return true
 		end
 	end
@@ -122,6 +164,10 @@ local function groundAt(x: number, y: number, z: number): number?
 		return hit.Position.Y
 	end
 	return nil
+end
+
+local function alive(monster: { health: number, part: Part }): boolean
+	return monster.health > 0 and monster.part.Parent ~= nil
 end
 
 local function flatten(vector: Vector3): Vector3
@@ -162,7 +208,23 @@ function MonsterService.newBody(part: Part, boss: boolean, damageFactor: number)
 		covered = 0,
 		touched = {},
 		marker = nil,
+		comportement = nil,
+		heures = nil,
+		etatComp = nil,
+		alerteJusqu = 0,
 	}
+	local fiche = if type(species) == "string" then ReperesData.especes[species] else nil
+	if fiche then
+		body.comportement = fiche.comportement
+		body.heures = fiche.heures
+		body.etatComp = Comportements.nouvelEtat(os.clock())
+		-- Chaque attaque s'annonce 0,5 s au moins (plan 13.1).
+		local annonce = Comportements.dureeAnnonce(fiche.comportement)
+		local profil = body.profil
+		profil.m1.preparation = math.max(profil.m1.preparation, annonce)
+		profil.charge.preparation = math.max(profil.charge.preparation, annonce)
+		profil.cone.preparation = math.max(profil.cone.preparation, annonce)
+	end
 	part:SetAttribute("AnimState", "idle")
 	part:SetAttribute("AttackCount", 0)
 	part:SetAttribute("AttackCancel", 0)
@@ -286,6 +348,10 @@ function MonsterService.reset(monster: Monster)
 	body.etat = attaques.nouvelEtat()
 	body.brain = ai.newBrain()
 	body.engaged = false
+	body.alerteJusqu = 0
+	if body.etatComp then
+		Comportements.reinitialiser(body.etatComp, os.clock())
+	end
 	table.clear(body.effects)
 	monster.part:SetAttribute("AnimState", "idle")
 	monster.part:SetAttribute("Frozen", false)
@@ -631,6 +697,9 @@ local function launch(
 				else nil
 		) or ""
 	)
+	if body.comportement then
+		part:SetAttribute("AttackSign", body.comportement.annonce.signe)
+	end
 	part:SetAttribute("AttackStart", Workspace:GetServerTimeNow())
 	part:SetAttribute("AttackPrepare", attaque.preparation)
 	part:SetAttribute("AttackDuration", attaque.duree)
@@ -665,12 +734,168 @@ local function move(monster: Monster, decision: MonsterAI.Decision)
 	end
 end
 
+local hourNow = 12
+
+local function currentHour(): number
+	return GameClock.hour(
+		ServerConfig.features.dayNightWeather,
+		Workspace:GetServerTimeNow(),
+		Lighting.ClockTime
+	)
+end
+
+-- Position du feu le plus proche (foyer étiqueté ou joueur qui porte une torche) à moins de FIRE_REACH.
+local function fireNear(position: Vector3, seen: { Seen }): Vector3?
+	for _, item in seen do
+		if item.player:GetAttribute("Torche") == true then
+			if flatten(item.position - position).Magnitude <= FIRE_REACH then
+				return item.position
+			end
+		end
+	end
+	for _, fire in CollectionService:GetTagged(FIRE_TAG) do
+		if fire:IsA("BasePart") then
+			if flatten(fire.Position - position).Magnitude <= FIRE_REACH then
+				return fire.Position
+			end
+		end
+	end
+	return nil
+end
+
+-- Cri de l'espèce : les siens, dans le rayon, répondent après le délai (poursuite, ou fuite pour un peureux).
+local function callPack(monster: Monster, appel: any, target: Seen?, listing: Listing)
+	local origin = monster.part.Position
+	local species = monster.part:GetAttribute("Species")
+	increment(monster.part, "CallCount")
+	monster.part:SetAttribute("CallSign", appel.signe)
+	for _, other in listing.monsters do
+		if
+			other ~= monster
+			and alive(other)
+			and other.part:GetAttribute("Species") == species
+			and flatten(other.part.Position - origin).Magnitude <= appel.rayon
+		then
+			task.delay(appel.delai, function()
+				if not alive(other) then
+					return
+				end
+				other.body.alerteJusqu = os.clock() + 6
+				local profil = other.body.comportement
+				if target and profil and profil.archetype ~= "peureux" then
+					ai.provoke(other.body.brain, target.player.UserId)
+				end
+			end)
+		end
+	end
+end
+
+-- Applique le comportement d'espèce. Renvoie la décision et vrai si le monstre a déjà bougé (fuite,
+-- curiosité) : MonsterAI n'a alors rien à décider ce pas-ci.
+local function behave(
+	monster: Monster,
+	seen: { Seen },
+	now: number,
+	dt: number,
+	listing: Listing
+): (Comportements.Decision?, boolean)
+	local body, part = monster.body, monster.part
+	local profil, etat = body.comportement, body.etatComp
+	if profil == nil or etat == nil or body.heures == nil then
+		return nil, false
+	end
+	local position = part.Position
+	local near: Seen? = nil
+	local nearDistance: number? = nil
+	for _, item in seen do
+		if not item.safe then
+			local d = flatten(item.position - position).Magnitude
+			if nearDistance == nil or d < nearDistance then
+				near, nearDistance = item, d
+			end
+		end
+	end
+	local fire = fireNear(position, seen)
+	local dec = Comportements.decider(profil, body.heures, etat, {
+		now = now,
+		hour = hourNow,
+		distance = nearDistance,
+		vie = monster.health / monster.maxHealth,
+		feuProche = fire ~= nil,
+		bandeAlertee = now < body.alerteJusqu,
+		poursuite = body.brain.mode == "chase",
+		pacifique = not ai.isAggressive(monster.level, body.boss),
+	})
+	part:SetAttribute("Comportement", dec.phase)
+	part:SetAttribute("VulnerableFeu", dec.vulnerableFeu or 0)
+	if dec.annonce and etat.annonceFin > now then
+		if part:GetAttribute("Annonce") ~= dec.annonce.signe then
+			part:SetAttribute("Annonce", dec.annonce.signe)
+			part:SetAttribute("AnnonceFin", Workspace:GetServerTimeNow() + (etat.annonceFin - now))
+		end
+	elseif part:GetAttribute("Annonce") ~= "" and (etat.annonceFin <= now) then
+		part:SetAttribute("Annonce", "")
+	end
+	if dec.appel then
+		callPack(monster, dec.appel, near, listing)
+	end
+
+	local homePosition = body.home.Position
+	if dec.fuite and (near or fire) then
+		local threat = if fire then fire else (near :: Seen).position
+		cancelAttack(body)
+		body.brain.mode, body.brain.targetId = "idle", nil
+		body.brain.goalX, body.brain.goalZ = nil, nil
+		local walk = body.runSpeed or MonsterAIData.normal.chaseSpeed
+		local x, z, done = Comportements.positionFuite(
+			position.X,
+			position.Z,
+			threat.X,
+			threat.Z,
+			homePosition.X,
+			homePosition.Z,
+			walk * dec.fuite.vitesse,
+			dt,
+			dec.fuite.distance
+		)
+		if not done then
+			move(monster, { x = x, z = z, faceX = x * 2 - position.X, faceZ = z * 2 - position.Z })
+			part:SetAttribute("AnimState", "run")
+			return dec, true
+		end
+		return dec, false
+	end
+	if dec.approche and near and body.brain.mode == "idle" then
+		local tooFar = flatten(position - homePosition).Magnitude > MonsterAIData.wanderRadius * 3
+		if not tooFar then
+			local target = (near :: Seen).position
+			local x, z = Comportements.positionApproche(
+				position.X,
+				position.Z,
+				target.X,
+				target.Z,
+				dec.approche,
+				(body.walkSpeed or MonsterAIData.normal.wanderSpeed) * 1.3,
+				dt
+			)
+			move(monster, { x = x, z = z, faceX = target.X, faceZ = target.Z })
+			part:SetAttribute(
+				"AnimState",
+				if x ~= position.X or z ~= position.Z then "walk" else "idle"
+			)
+			return dec, true
+		end
+	end
+	return dec, false
+end
+
 local function simulate(
 	monster: Monster,
 	seen: { Seen },
 	now: number,
 	dt: number,
-	onHealed: (Monster) -> ()
+	onHealed: (Monster) -> (),
+	listing: Listing
 )
 	local part = monster.part
 	local body = monster.body
@@ -718,6 +943,10 @@ local function simulate(
 			safe = item.safe,
 		})
 	end
+	local dec, handled = behave(monster, seen, now, dt, listing)
+	if handled then
+		return
+	end
 	local decision = ai.step(body.brain, {
 		now = now,
 		dt = dt * CombatService.skills.speedMultiplier(body.effects, now),
@@ -731,7 +960,12 @@ local function simulate(
 		targets = targets,
 		reach = body.profil.m1.rayon,
 		walkSpeed = body.walkSpeed,
-		runSpeed = body.runSpeed,
+		runSpeed = if dec and (body.runSpeed or dec.vitesse ~= 1)
+			then (body.runSpeed or MonsterAIData.normal.chaseSpeed) * dec.vitesse
+			else body.runSpeed,
+		detectRadius = if dec then dec.rayonRepere else nil,
+		aggressive = if dec then dec.agressif else nil,
+		immobile = if dec then dec.immobile else nil,
 		busy = attaque ~= nil,
 		isSafe = isSafe,
 		random = function(): number
@@ -768,6 +1002,10 @@ local function simulate(
 	if item == nil or item.safe or not atHeight(part, item.position) then
 		return
 	end
+	-- L'avertissement ou l'annonce d'embuscade dure : aucun coup ne part avant sa fin.
+	if body.etatComp and now < body.etatComp.annonceFin then
+		return
+	end
 	local distance = flatten(item.position - part.Position).Magnitude
 	local genre: Attaques.Genre? = attaques.choisir(body.etat, body.profil, control, distance, now)
 	if genre then
@@ -789,20 +1027,87 @@ local function onFoeHit(foe: CombatService.Foe, kind: CombatService.HitKind)
 	end
 end
 
--- `monsters` est la liste vivante tenue par WorldService.
-function MonsterService.start(
-	monsters: { Monster },
-	isContinent: boolean,
-	onHealed: (Monster) -> ()
-)
-	continent = isContinent
-	for _, item in Workspace:GetDescendants() do
-		if item:IsA("SpawnLocation") then
-			table.insert(spawnPoints, item.Position)
+local wake = alive
+
+local function indexItems(monsters: { Monster }): { Veille.Item }
+	local items: { Veille.Item } = {}
+	for _, monster in monsters do
+		local home = monster.body.home.Position
+		table.insert(items, { x = home.X, z = home.Z, key = monster })
+	end
+	return items
+end
+
+-- Un pas de la boucle unique. Renvoie la pause avant le suivant : longue quand personne n'est là et que
+-- tous les monstres dorment.
+local function step(now: number, dt: number): number
+	local seen = lookAround()
+	hourNow = currentHour()
+	local points: { Veille.Point } = {}
+	for _, item in seen do
+		table.insert(points, { x = item.position.X, z = item.position.Z })
+	end
+	local radius = MonsterAIData.activeRadius + MonsterAIData.wanderRadius + 2
+	local anyAwake = false
+	for _, listing in listings do
+		if now >= listing.rebuildAt or listing.index.count ~= #listing.monsters then
+			Veille.reconstruire(listing.index, indexItems(listing.monsters))
+			listing.rebuildAt = now + SLEEP_REBUILD
+		end
+		local done: { [Monster]: boolean } = {}
+		if #points > 0 then
+			for _, key in Veille.proches(listing.index, points, radius) do
+				local monster = key :: Monster
+				if wake(monster) then
+					local position = monster.part.Position
+					local near = false
+					for _, item in seen do
+						local offset = item.position - position
+						if offset.X ^ 2 + offset.Z ^ 2 < MonsterAIData.activeRadius ^ 2 then
+							near = true
+							break
+						end
+					end
+					if near or listing.awake[monster] then
+						done[monster] = true
+						simulate(monster, seen, now, dt, listing.onHealed, listing)
+						if monster.body.brain.mode ~= "idle" then
+							listing.awake[monster] = true
+						end
+					end
+				end
+			end
+		end
+		for monster in listing.awake do
+			if not wake(monster) then
+				listing.awake[monster] = nil
+			elseif not done[monster] then
+				simulate(monster, seen, now, dt, listing.onHealed, listing)
+				if monster.body.brain.mode == "idle" then
+					listing.awake[monster] = nil
+				end
+			end
+		end
+		if next(listing.awake) ~= nil then
+			anyAwake = true
 		end
 	end
+	if #points == 0 and not anyAwake then
+		return IDLE_TICK
+	end
+	return MonsterAIData.tickSeconds
+end
+
+local heartbeat: RBXScriptConnection? = nil
+
+local function launch_loops()
+	if started then
+		return
+	end
+	started = true
+	running = true
 	CombatService.onFoeHit(onFoeHit)
-	RunService.Heartbeat:Connect(function()
+	heartbeat = RunService.Heartbeat:Connect(function()
 		local now = os.clock()
 		for _, monster in fighting do
 			progress(monster, now)
@@ -810,34 +1115,102 @@ function MonsterService.start(
 	end)
 	task.spawn(function()
 		local previous = os.clock()
-		while true do
-			task.wait(MonsterAIData.tickSeconds)
+		local pause = MonsterAIData.tickSeconds
+		while running do
+			task.wait(pause)
 			local now = os.clock()
 			-- Borne le pas pour éviter les bonds après un à-coup du serveur.
 			local dt = math.min(now - previous, 0.3)
 			previous = now
-			local seen = lookAround()
-			for _, monster in monsters do
-				if monster.health <= 0 then
-					continue
-				end
-				local active = monster.body.brain.mode ~= "idle"
-				if not active then
-					local position = monster.part.Position
-					for _, item in seen do
-						local offset = item.position - position
-						if offset.X ^ 2 + offset.Z ^ 2 < MonsterAIData.activeRadius ^ 2 then
-							active = true
-							break
-						end
-					end
-				end
-				if active then
-					simulate(monster, seen, now, dt, onHealed)
-				end
-			end
+			pause = step(now, dt)
 		end
 	end)
+end
+
+-- Ajoute une liste vivante de monstres aux boucles, lancées au premier appel (une seule boucle pour tous).
+function MonsterService.register(monsters: { Monster }, onHealed: (Monster) -> ())
+	for _, listing in listings do
+		if listing.monsters == monsters then
+			return
+		end
+	end
+	table.insert(listings, {
+		monsters = monsters,
+		onHealed = onHealed,
+		index = Veille.new(SLEEP_CELL),
+		rebuildAt = 0,
+		awake = {},
+	})
+	launch_loops()
+end
+
+-- Zone où aucun monstre n'entre et où les joueurs sont à l'abri (village, camp).
+function MonsterService.addSafeZone(x: number, z: number, radius: number)
+	table.insert(safeZones, { x = x, z = z, r = radius })
+end
+
+-- Arrête les boucles (fin de partie, essais). Les listes inscrites restent, `register` les relance.
+function MonsterService.stop()
+	running = false
+	started = false
+	if heartbeat then
+		heartbeat:Disconnect()
+		heartbeat = nil
+	end
+end
+
+-- Réapparition qui ne se fait jamais sous les yeux : après `delay`, `callback` attend qu'aucun joueur ne
+-- puisse voir le repaire (à moins de 90 studs, ou sans obstacle de terrain jusqu'à 260 studs).
+function MonsterService.respawnWhenUnseen(monster: Monster, delay: number, callback: () -> ())
+	task.delay(delay, function()
+		local home = monster.body.home.Position
+		local function seesLair(player: Reapparition.Point, _point: Reapparition.Point): boolean
+			local from = Vector3.new(player.x, (player :: any).y, player.z)
+			local to = home + Vector3.new(0, 3, 0)
+			return Workspace:Raycast(from, to - from, groundParams) == nil
+		end
+		while monster.part.Parent ~= nil do
+			local players: { Reapparition.Point } = {}
+			for _, player in Players:GetPlayers() do
+				local root = player.Character
+					and player.Character:FindFirstChild("HumanoidRootPart")
+				if root then
+					local p = (root :: BasePart).Position
+					table.insert(players, { x = p.X, z = p.Z, y = p.Y + 2 } :: any)
+				end
+			end
+			if
+				Reapparition.invisible(
+					{ x = home.X, z = home.Z },
+					players,
+					Reapparition.regles,
+					seesLair
+				)
+			then
+				callback()
+				return
+			end
+			task.wait(Reapparition.regles.essai)
+		end
+	end)
+end
+
+-- `monsters` est la liste vivante du service qui crée les monstres. Premier appel : lance les boucles ;
+-- les suivants (et `register`) ajoutent leur liste aux mêmes boucles.
+function MonsterService.start(
+	monsters: { Monster },
+	isContinent: boolean,
+	onHealed: (Monster) -> ()
+)
+	if not started then
+		continent = isContinent
+		for _, item in Workspace:GetDescendants() do
+			if item:IsA("SpawnLocation") then
+				table.insert(spawnPoints, item.Position)
+			end
+		end
+	end
+	MonsterService.register(monsters, onHealed)
 end
 
 return MonsterService

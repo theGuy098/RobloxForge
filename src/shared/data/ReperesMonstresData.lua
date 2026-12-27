@@ -128,7 +128,7 @@ ReperesMonstresData.especes = {
 			detection = { jour = 22, nuit = 18 },
 			alerte = 16,
 			annonce = { secondes = 0.6, signe = "gelatin_ramasse" },
-			fuite = nil,
+			fuite = { pv = 0.15, vitesse = 1.2, distance = 25 },
 			appel = nil,
 			feu = "indifferent",
 			calme = 6,
@@ -215,7 +215,7 @@ ReperesMonstresData.especes = {
 			detection = { jour = 11, nuit = 14 },
 			alerte = 18,
 			annonce = { secondes = 0.8, signe = "herisson_boule" },
-			fuite = nil,
+			fuite = { pv = 0.2, vitesse = 1.2, distance = 25 },
 			appel = nil,
 			feu = "indifferent",
 			calme = 10,
@@ -238,6 +238,7 @@ ReperesMonstresData.especes = {
 		traces = {
 			{ genre = "plumes", nombre = { 3, 6 }, distance = { 6, 40 } },
 			{ genre = "os", nombre = { 1, 3 }, distance = { 0, 8 } },
+			{ genre = "nid", nombre = { 1, 1 }, distance = { 2, 6 } },
 		},
 		comportement = {
 			archetype = "curieux",
@@ -267,6 +268,7 @@ ReperesMonstresData.especes = {
 		traces = {
 			{ genre = "plumes", nombre = { 2, 4 }, distance = { 4, 25 } },
 			{ genre = "os", nombre = { 2, 3 }, distance = { 0, 6 } },
+			{ genre = "nid", nombre = { 1, 1 }, distance = { 1, 4 } },
 		},
 		comportement = {
 			archetype = "embuscade",
@@ -333,7 +335,7 @@ ReperesMonstresData.especes = {
 			alerte = 10,
 			annonce = { secondes = 0.9, signe = "epouvantail_se_redresse" },
 			fuite = nil,
-			appel = nil,
+			appel = { rayon = 40, delai = 1, signe = "crecelle" },
 			feu = "vulnerable",
 			calme = 16,
 		},

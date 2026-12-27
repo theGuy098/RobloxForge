@@ -1,0 +1,406 @@
+--!strict
+-- Récolte et pêche côté client : n'affiche que ce que le serveur annonce et n'envoie que des intentions.
+--   * Gisement : l'invite (appui court) lance le geste ; une jauge très courte, un seul bouton large ; la qualité
+--     vient de l'instant de l'appui, jugé par le serveur. Version simple : un seul appui, sans viser.
+--   * Pêche : touche F (ou `RecolteController.openFishing()` depuis un bouton de l'interface) ; un seul bouton :
+--     Lancer, Ferrer !, puis Tirer (maintenu), avec la tension et la fatigue du poisson.
+-- Aucun élément permanent : les écrans naissent avec le geste et disparaissent avec lui. Place de l'écran de
+-- pêche : bas du centre, au-dessus de la barre de compétences (voir .claude/branchement/recolte.md).
+
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
+local Textes = require(Shared.data.textes.Recolte)
+local RemoteClient = require(script.Parent.RemoteClient)
+local Theme = require(script.Parent.Parent.ui.Theme)
+
+local RecolteController = {}
+
+local localPlayer = Players.LocalPlayer
+local FISH_KEY = Enum.KeyCode.F
+local RESULT_SECONDS = 2.2
+local EASY_READY = 0.5 -- part de la durée avant laquelle l'appui est permis en version simple
+local PANEL_WIDTH = 360
+
+local gui: ScreenGui? = nil
+local busy = false
+local connections: { RBXScriptConnection } = {}
+
+-- Texte : table partagée si la clé y est, sinon directement le module de textes (une clé ne s'affiche jamais brute).
+local function t(key: string, ...: any): string
+	if Strings.has(key) then
+		return Strings.get(key, ...)
+	end
+	local pack: { [string]: string } = if Strings.getLanguage() == "en"
+		then Textes.en
+		else Textes.fr
+	local template = pack[key]
+	if template == nil then
+		return key
+	end
+	if select("#", ...) == 0 then
+		return template
+	end
+	local ok, text = pcall(string.format, template, ...)
+	return if ok then text else template
+end
+
+local function simple(): boolean
+	return localPlayer:GetAttribute("RecolteSimple") == true
+end
+
+local function closeGui()
+	if gui ~= nil then
+		gui:Destroy()
+		gui = nil
+	end
+end
+
+-- Panneau au bas du centre ; `height` en pixels.
+local function openPanel(height: number): Frame
+	closeGui()
+	local screen = Instance.new("ScreenGui")
+	screen.Name = "Recolte"
+	screen.ResetOnSpawn = false
+	screen.DisplayOrder = 20
+	screen.Parent = localPlayer:WaitForChild("PlayerGui")
+	gui = screen
+	local panel = Theme.frame(screen, Theme.colors.panel, UDim2.fromOffset(PANEL_WIDTH, height))
+	panel.AnchorPoint = Vector2.new(0.5, 1)
+	panel.Position = UDim2.new(0.5, 0, 1, -110)
+	Theme.corner(panel, 10)
+	Theme.stroke(panel, Theme.colors.stroke, 2)
+	Theme.padding(panel, 10)
+	local layout = Theme.listLayout(panel, 8)
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	return panel
+end
+
+local function message(panel: Frame, text: string, color: Color3?): TextLabel
+	local label = Theme.label(panel, text, 17, color)
+	label.TextXAlignment = Enum.TextXAlignment.Center
+	return label
+end
+
+local function bigButton(panel: Frame, caption: string, color: Color3?): TextButton
+	local button = Theme.button(panel, caption, color, UDim2.new(0.8, 0, 0, 56))
+	button.TextSize = 22
+	return button
+end
+
+local function reasonText(reason: string?): string
+	local key = "recolte_" .. tostring(reason)
+	if reason == "vide" or reason == "loin" or reason == "trop_vite" or reason == "plafond" then
+		return t(key)
+	end
+	return t("recolte_rate")
+end
+
+-- Geste de récolte -----------------------------------------------------------------------------------------------
+
+local function showResult(text: string)
+	local panel = openPanel(70)
+	message(panel, text)
+	local shown = gui
+	task.delay(RESULT_SECONDS, function()
+		if gui == shown and not busy then
+			closeGui()
+		end
+	end)
+end
+
+local function gather(nodeId: string)
+	if busy then
+		return
+	end
+	busy = true
+	local easy = simple()
+	local ok, answer = RemoteClient.invoke("RecolteCommencer", nodeId, easy)
+	if not ok or type(answer) ~= "table" or answer.ok ~= true then
+		busy = false
+		showResult(reasonText(if type(answer) == "table" then answer.reason else nil))
+		return
+	end
+	local duration: number = answer.duration
+	local panel = openPanel(if easy then 130 else 150)
+	message(panel, t(if easy then "recolte_geste_simple" else "recolte_geste_consigne"))
+	local track = Theme.frame(panel, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 26))
+	Theme.corner(track, 6)
+	Theme.stroke(track, Theme.colors.stroke, 1)
+	local marker = Theme.frame(track, Theme.colors.accentDeep, UDim2.new(0, 6, 1, 8))
+	marker.AnchorPoint = Vector2.new(0.5, 0.5)
+	marker.Position = UDim2.fromScale(0, 0.5)
+	marker.ZIndex = 3
+	if not easy then
+		local width: number = answer.width
+		local sweet: number = answer.sweet
+		local zone =
+			Theme.frame(track, Theme.colors.good, UDim2.fromScale(math.min(width * 2, 1), 1))
+		zone.AnchorPoint = Vector2.new(0.5, 0)
+		zone.Position = UDim2.fromScale(sweet, 0)
+		zone.BackgroundTransparency = 0.25
+		zone.ZIndex = 2
+	end
+	local button = bigButton(panel, t("recolte_geste_bouton"), Theme.colors.accent)
+	local started = os.clock()
+	local done = false
+	if easy then
+		button.Active = false
+		button.BackgroundTransparency = 0.5
+	end
+	TweenService:Create(
+		marker,
+		TweenInfo.new(duration, Enum.EasingStyle.Linear),
+		{ Position = UDim2.fromScale(1, 0.5) }
+	):Play()
+	local function press()
+		if done then
+			return
+		end
+		if easy and os.clock() - started < duration * EASY_READY then
+			return
+		end
+		done = true
+		local finished, result = RemoteClient.invoke("RecolteTerminer", answer.token)
+		busy = false
+		if
+			finished
+			and type(result) == "table"
+			and result.ok == true
+			and (result.units or 0) > 0
+		then
+			showResult(
+				t(
+					"recolte_obtenu",
+					result.name or result.material,
+					result.units,
+					t("recolte_qualite_" .. tostring(result.tier))
+				)
+			)
+		elseif finished and type(result) == "table" and result.empty == true then
+			showResult(t("recolte_vide"))
+		else
+			showResult(reasonText(if type(result) == "table" then result.reason else nil))
+		end
+	end
+	button.Activated:Connect(press)
+	-- Le geste expire sans appui : l'écran disparaît, le serveur oublie la session au prochain geste.
+	task.delay(duration + 1.5, function()
+		if not done then
+			done = true
+			busy = false
+			closeGui()
+		end
+	end)
+	if easy then
+		task.delay(duration * EASY_READY, function()
+			if not done and button.Parent ~= nil then
+				button.Active = true
+				button.BackgroundTransparency = 0
+			end
+		end)
+	end
+end
+
+-- Pêche ----------------------------------------------------------------------------------------------------------
+
+local fishing = false
+local fishButton: TextButton? = nil
+local fishInfo: TextLabel? = nil
+local setTension: ((ratio: number) -> ())? = nil
+local setFatigue: ((ratio: number) -> ())? = nil
+local fishPhase = "idle"
+
+local function setFishPhase(phase: string, text: string?)
+	fishPhase = phase
+	local button, info = fishButton, fishInfo
+	if button == nil or info == nil then
+		return
+	end
+	local captions = {
+		idle = t("peche_lancer"),
+		attente = t("peche_attente"),
+		touche = t("peche_ferrer"),
+		combat = t("peche_tirer"),
+	}
+	button.Text = captions[phase] or t("peche_lancer")
+	button.Active = phase ~= "attente"
+	button.BackgroundColor3 = if phase == "touche" then Theme.colors.warn else Theme.colors.accent
+	info.Text = text
+		or (
+			if phase == "combat"
+				then t(if simple() then "peche_consigne_simple" else "peche_consigne")
+				else ""
+		)
+end
+
+local function closeFishing()
+	if fishing then
+		RemoteClient.fire("PecheAnnuler")
+	end
+	fishing = false
+	fishButton, fishInfo, setTension, setFatigue = nil, nil, nil, nil
+	closeGui()
+end
+
+local function openFishing()
+	if fishing or busy then
+		return
+	end
+	fishing = true
+	local panel = openPanel(210)
+	fishInfo = message(panel, "")
+	local tensionBar, tension = Theme.bar(panel, Theme.colors.warn, 14)
+	local fatigueBar, fatigue = Theme.bar(panel, Theme.colors.good, 14)
+	tensionBar.Size = UDim2.new(0.9, 0, 0, 14)
+	fatigueBar.Size = UDim2.new(0.9, 0, 0, 14)
+	setTension, setFatigue = tension, fatigue
+	local button = bigButton(panel, t("peche_lancer"), Theme.colors.accent)
+	fishButton = button
+	local close = Theme.button(panel, "x", Theme.colors.panelAlt, UDim2.fromOffset(44, 44))
+	close.Activated:Connect(closeFishing)
+	setFishPhase("idle")
+	button.Activated:Connect(function()
+		if fishPhase == "idle" then
+			local ok, answer = RemoteClient.invoke("PecheLancer", simple())
+			if ok and type(answer) == "table" and answer.ok == true then
+				setFishPhase("attente")
+			else
+				local reason = if type(answer) == "table" then answer.reason else nil
+				setFishPhase(
+					"idle",
+					t(if reason == "pas_d_eau" then "peche_pas_d_eau" else "peche_mort")
+				)
+			end
+		elseif fishPhase == "touche" then
+			local ok, answer = RemoteClient.invoke("PecheFerrer")
+			if not (ok and type(answer) == "table" and answer.ok == true) then
+				setFishPhase("idle", t("peche_trop_tot"))
+			end
+		end
+	end)
+	-- Combat : maintenir tire, relâcher lâche.
+	button.MouseButton1Down:Connect(function()
+		if fishPhase == "combat" then
+			RemoteClient.fire("PecheTirer", true)
+		end
+	end)
+	button.MouseButton1Up:Connect(function()
+		if fishPhase == "combat" then
+			RemoteClient.fire("PecheTirer", false)
+		end
+	end)
+end
+
+local function onFishState(payload: any)
+	if type(payload) ~= "table" or not fishing then
+		return
+	end
+	local phase = payload.phase
+	if phase == "attente" then
+		setFishPhase("attente", t("peche_attente"))
+	elseif phase == "touche" then
+		setFishPhase("touche", t("peche_touche"))
+	elseif phase == "combat" then
+		if fishPhase ~= "combat" then
+			setFishPhase("combat")
+		end
+		if setTension and setFatigue then
+			setTension(payload.tension or 0)
+			setFatigue(1 - (payload.fatigue or 1))
+		end
+	elseif phase == "prise" then
+		setFishPhase(
+			"idle",
+			if (payload.units or 0) > 0
+				then t("peche_prise", payload.name or payload.material, payload.units)
+				else t("recolte_plafond")
+		)
+	elseif phase == "casse" then
+		setFishPhase("idle", t("peche_casse"))
+	elseif phase == "echappe" then
+		setFishPhase("idle", t("peche_echappe"))
+	elseif phase == "echappee" then
+		setFishPhase("idle", t("peche_echappee"))
+	elseif phase == "trop_tot" then
+		setFishPhase("idle", t("peche_trop_tot"))
+	end
+end
+
+-- Invites ----------------------------------------------------------------------------------------------------------
+
+-- Les textes des invites suivent la langue du joueur : le serveur n'envoie que le genre de gisement.
+local function localize(prompt: ProximityPrompt)
+	local kind = prompt:GetAttribute("GatherKind")
+	if type(kind) == "string" then
+		prompt.ObjectText = t("recolte_objet_" .. kind)
+		prompt.ActionText = t("recolte_action_" .. kind)
+	end
+end
+
+function RecolteController.openFishing()
+	openFishing()
+end
+
+function RecolteController.stop()
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	table.clear(connections)
+	closeGui()
+end
+
+function RecolteController.start()
+	table.insert(
+		connections,
+		ProximityPromptService.PromptTriggered:Connect(
+			function(prompt: ProximityPrompt, player: Player)
+				local id = prompt:GetAttribute("GatherId")
+				if player == localPlayer and type(id) == "string" then
+					gather(id)
+				end
+			end
+		)
+	)
+	table.insert(
+		connections,
+		ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
+			localize(prompt)
+		end)
+	)
+	table.insert(
+		connections,
+		UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
+			if not processed and input.KeyCode == FISH_KEY then
+				if fishing then
+					closeFishing()
+				else
+					openFishing()
+				end
+			end
+		end)
+	)
+	-- L'attente du remote peut durer (pêche éteinte côté serveur) : hors du démarrage.
+	task.spawn(function()
+		local listener = RemoteClient.listen("PecheEtat", onFishState)
+		if listener ~= nil then
+			table.insert(connections, listener)
+		end
+	end)
+	-- Rien ne reste à l'écran si le personnage tombe.
+	table.insert(
+		connections,
+		localPlayer.CharacterRemoving:Connect(function()
+			busy = false
+			fishing = false
+			closeGui()
+		end)
+	)
+end
+
+return RecolteController

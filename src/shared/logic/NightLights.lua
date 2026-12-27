@@ -6,7 +6,17 @@ local NightLightsData = require("../data/NightLightsData")
 
 export type RGB = { number }
 export type Kind = "glow" | "glass"
-export type Candidate = { x: number, y: number, z: number, kind: Kind, sticky: boolean }
+-- `reach` : distance au-delà de laquelle ce candidat est ignoré (celle de l'appel sinon).
+export type Candidate = {
+	x: number,
+	y: number,
+	z: number,
+	kind: Kind,
+	sticky: boolean,
+	reach: number?,
+}
+-- Réglage d'une PointLight tiré des attributs d'une attache « PointCarte ».
+export type Lamp = { range: number, brightness: number, indoor: boolean, fire: boolean }
 
 local NightLights = {}
 
@@ -19,23 +29,79 @@ local function isFinite(value: number): boolean
 	return value == value and value > -math.huge and value < math.huge
 end
 
--- Niveau d'allumage de 0 (éteint) à 1 (plein), avec fondus lissés aux deux bouts de la nuit.
-function NightLights.level(clock: number): number
+-- Fenêtre propre à une source : `turn` (0 à 1) est son tour dans la fenêtre commune ; sans tour, toute la fenêtre.
+local function window(from: number, to: number, turn: number?): (number, number)
+	if turn == nil then
+		return from, to
+	end
+	local solo = (to - from) * NightLightsData.SOLO_FADE
+	local start = from + (to - from - solo) * math.clamp(turn, 0, 1)
+	return start, start + solo
+end
+
+-- Niveau d'allumage de 0 (éteint) à 1 (plein), avec fondus lissés aux deux bouts de la nuit. `turn` : voir `window`.
+function NightLights.level(clock: number, turn: number?): number
 	if not isFinite(clock) then
 		return 0
 	end
 	local hour = clock % 24
 	local d = NightLightsData
-	if hour >= d.FADE_IN_END or hour < d.FADE_OUT_START then
-		return 1
-	end
 	if hour >= d.FADE_IN_START then
-		return smooth((hour - d.FADE_IN_START) / (d.FADE_IN_END - d.FADE_IN_START))
+		local from, to = window(d.FADE_IN_START, d.FADE_IN_END, turn)
+		return smooth((hour - from) / (to - from))
 	end
 	if hour < d.FADE_OUT_END then
-		return 1 - smooth((hour - d.FADE_OUT_START) / (d.FADE_OUT_END - d.FADE_OUT_START))
+		local from, to = window(d.FADE_OUT_START, d.FADE_OUT_END, turn)
+		return 1 - smooth((hour - from) / (to - from))
 	end
 	return 0
+end
+
+-- Tour d'une maison (0 à 1), tiré de son nom : fixe, le même pour ses vitres et ses lampes.
+function NightLights.turn(name: string): number
+	local seed = 0
+	for i = 1, #name do
+		seed = (seed * 31 + string.byte(name, i)) % 9973
+	end
+	return seed % 101 / 100
+end
+
+-- Lampe décrite par les attributs Portee, Intensite et Couleur (canal vert, 0 à 255) d'une attache.
+function NightLights.lamp(range: number, intensity: number, green: number): Lamp
+	local d = NightLightsData
+	local indoor = intensity >= d.INDOOR_INTENSITY
+	return {
+		range = math.min(range * d.LAMP_RANGE_SCALE, d.LAMP_MAX_RANGE),
+		brightness = intensity
+			* (if indoor then d.INDOOR_BRIGHTNESS_SCALE else d.LAMP_BRIGHTNESS_SCALE),
+		indoor = indoor,
+		fire = green <= d.FIRE_GREEN,
+	}
+end
+
+-- Éclat d'une lampe selon sa distance au joueur : plein, puis nul au bord de sa portée d'affichage.
+function NightLights.distanceGain(distance: number): number
+	local d = NightLightsData
+	return smooth((d.LAMP_MAX_DISTANCE - distance) / d.LAMP_FADE)
+end
+
+-- Vacillement d'un feu : trois ondes de périodes sans rapport, entre 1 - FLICKER_DEPTH et 1. `calm` : fixe.
+function NightLights.flicker(time: number, turn: number, calm: boolean): number
+	local depth = NightLightsData.FLICKER_DEPTH
+	if calm then
+		return 1 - depth / 2
+	end
+	local t = time + turn * 50
+	local wave = (math.sin(t * 7.3) + math.sin(t * 12.1 + 1.7) * 0.6 + math.sin(t * 3.1) * 0.8)
+		/ 2.4
+	return 1 - depth * (0.5 - 0.5 * wave)
+end
+
+-- Ombres permises en même temps : 2 sur téléphone, 3 sinon.
+function NightLights.maxShadows(presetId: string?, lowEffects: boolean): number
+	return if NightLights.maxLights(presetId, lowEffects) == NightLightsData.MAX_LIGHTS_LOW
+		then NightLightsData.MAX_SHADOWS_LOW
+		else NightLightsData.MAX_SHADOWS
 end
 
 -- Nombre de lumières ponctuelles permises : 4 en qualité basse (préréglage bas ou très bas, ou effets
@@ -180,11 +246,11 @@ function NightLights.pick(
 ): { number }
 	local d = NightLightsData
 	local scored: { { index: number, score: number } } = {}
-	local maxSquared = maxDistance * maxDistance
 	for index, c in candidates do
 		local dx, dy, dz = c.x - origin[1], c.y - origin[2], c.z - origin[3]
 		local squared = dx * dx + dy * dy + dz * dz
-		if squared <= maxSquared then
+		local reach = c.reach or maxDistance
+		if squared <= reach * reach then
 			local score = math.sqrt(squared)
 			if c.kind == "glow" then
 				score *= d.GLOW_PRIORITY

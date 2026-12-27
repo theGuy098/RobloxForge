@@ -12,6 +12,7 @@ géants : ailleurs SLIM les remplace). Un contenu déjà envoyé n'est jamais re
 Repère : manifestes en Blender (x, y, z) ; Roblox = (x, z, -y). 1 unité = 1 stud.
 """
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -57,7 +58,7 @@ MATIERES_MODELE = {
 }
 # Angles notés « rz » : en radians dans steppe_desert, en degrés ailleurs.
 RADIANS = {"steppe_desert"}
-RADIANS_ROT_Z = {"val_daube_village"}  # même champ que couronne_confins, qui l'écrit en degrés
+RADIANS_ROT_Z = set()  # val_daube_village est passé en degrés le 26 décembre
 
 
 # ------------------------------------------------------------------------------------------------- lecture
@@ -78,8 +79,20 @@ def garder(r):
     ecrire(REGISTRE, json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
 
 
+@functools.lru_cache
 def manifeste(domaine):
-    return lire_json(CARTE / domaine / "manifeste.json")
+    """Manifeste du domaine. Un vantail décrit seulement dans les `portes` de son bâtiment devient un modèle à part."""
+    d = lire_json(CARTE / domaine / "manifeste.json")
+    connus = {m["nom"] for m in d["modeles"]}
+    for m in list(d["modeles"]):
+        liste = m.get("portes") or []
+        for q in liste if isinstance(liste, list) else []:
+            nom = pathlib.Path(q.get("vantail") or "").stem if isinstance(q, dict) else ""
+            if nom and nom not in connus:
+                connus.add(nom)
+                d["modeles"].append({"nom": nom, "fichier": q["vantail"], "vantail_de": m["nom"], "triangles": {
+                    "total": q.get("triangles", 0)}, **{k: q[k] for k in ("couleurs_defaut", "matieres", "textures") if k in q}})
+    return d
 
 
 def modeles(cles):
@@ -325,7 +338,7 @@ def matieres(domaine, m):
         defaut = {"Wall": ("Plaster", "RF_torchis"), "Foliage": ("LeafyGrass", None)}
         return {k: (c, *((m["matieres"][k], m.get("textures", {}).get(k)) if k in m["matieres"]
                          else defaut.get(k, ("SmoothPlastic", None))))
-                for k, c in couleurs_glb(CARTE / domaine / m["fichier"]).items()}
+                for k, c in (couleurs_glb(CARTE / domaine / m["fichier"]) | m.get("couleurs_defaut", {})).items()}
     if "pieces" in m:
         return {k: (v["couleur"], v["matiere"], v.get("variante")) for k, v in m["pieces"].items()}
     styles = manifeste(domaine).get("styles") or {}

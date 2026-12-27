@@ -1,8 +1,8 @@
 """Retouches dirigées du continent (REFONTE_CARTE §2, §6, §7.8), appelées par relief.py. Tout est en studs du jeu.
 
-Ordre : 1. grande forme (chaînes, volcan, massif de la cathédrale) ; 2. érosion, qui donne crêtes et vallées et se
-plie aux rivières et aux routes ; 3. pièces taillées à la main : cratère, terrasse de la cathédrale, mésas, dunes,
-paliers sous les villes. Le Val d'Aube, déjà sculpté dans la place, est repris à l'identique de val_daube_fige.npz.
+Ordre : 1. grande forme (chaînes, volcan, massif de la cathédrale) ; 2. sol des villes ; 3. érosion, qui donne crêtes
+et vallées et se plie aux villes, aux rivières et aux routes ; 4. pièces taillées à la main : cratère, terrasse de la cathédrale, mésas,
+dunes. Le Val d'Aube, déjà sculpté dans la place, est repris à l'identique de val_daube_fige.npz.
 """
 import json
 import math
@@ -24,6 +24,9 @@ REGIONS = {"couronne_blanche": (1.0, 1.0, 0.62), "verte_demesure": (1.0, 0.85, 0
            "cote_des_brisants": (0.6, 0.50, 0.44)}
 PIED, GAIN = 450.0, 1.0        # altitude où l'accentuation commence (studs), gain au-dessus
 SOMMET = 2800.0                # plus haut point du continent
+PENTE_VILLE, PALIER = 0.10, 0.45  # pente du sol d'une ville (une rue suit la pente sans peine), part rangée en paliers
+QUAI = 5.0                     # altitude d'un quai au bord de la mer
+VILLES_FIGEES = os.path.join(ICI, "villes_figees.npz")  # écrit par tools/carte/figer_villes.py ; repris à l'identique
 PASSES = 70                    # passes d'érosion
 FORCE = 0.10                   # creusement d'une case qui ne draine qu'elle-même
 VOLCAN = {"x": 11000.0, "z": 5250.0, "haut": 2350.0, "large": 1750.0, "levre": 330.0, "fond": 1500.0}
@@ -50,6 +53,25 @@ def profil_doux(sol, s, pente):
     return ndi.gaussian_filter1d(0.5 * ((sol[None, :] + d).min(axis=1) + (sol[None, :] - d).max(axis=1)), 3, mode="nearest")
 
 
+def borner_pente(a, pas):
+    """Relief le plus proche de `a` dont deux cases voisines ne diffèrent jamais de plus de `pas` (1,41 en diagonale)."""
+    def enveloppe(b):
+        while True:
+            suivant = b
+            for di, dj, k in ((1, 0, 1), (0, 1, 1), (1, 1, 1.414), (1, -1, 1.414)):
+                for signe in (1, -1):
+                    voisin = np.roll(suivant, (di * signe, dj * signe), axis=(0, 1)) + k * pas
+                    if di:
+                        voisin[0 if di * signe > 0 else -1] = np.inf
+                    if dj:
+                        voisin[:, 0 if dj * signe > 0 else -1] = np.inf
+                    suivant = np.minimum(suivant, voisin)
+            if np.array_equal(suivant, b):
+                return b
+            b = suivant
+    return 0.5 * (enveloppe(a) - enveloppe(-a))
+
+
 def retoucher(h, c):
     """h : hauteurs du dessin (échelle double). c : contexte de relief.py (grilles, bruit, eau, données officielles)."""
     N, land, reg, REG_IDS, OFFICIEL, fbm, courbe = (c[k] for k in ("N", "land", "region_idx", "REG_IDS", "OFFICIEL", "fbm", "courbe"))
@@ -73,7 +95,7 @@ def retoucher(h, c):
 
     fige = np.load(os.path.join(ICI, "val_daube_fige.npz"))
     zx0, zx1, zz0, zz1 = fige["zone"]
-    libre = lisse01(650.0, 2200.0, rectangle((zx0 + zx1) / 2, (zz0 + zz1) / 2, zx1 - zx0, zz1 - zz0))
+    libre = lisse01(200.0, 1500.0, rectangle((zx0 + zx1) / 2, (zz0 + zz1) / 2, zx1 - zx0, zz1 - zz0))
     fleuves = np.vstack([np.column_stack([c["river_paths"][k] * JEU, c["river_bed"][k] * JEU]) for k in c["river_paths"]])
     d_eau, k_eau = plus_proche(fleuves[:, :2])  # un point de fleuve tous les 50 studs
     lit = fleuves[k_eau, 2]
@@ -91,6 +113,17 @@ def retoucher(h, c):
             a[reg == i] = REGIONS[rid][rang]
         return ndi.gaussian_filter(a, sigma)
 
+    # Lits trop hauts : une rivière descend au creux du pays qu'elle traverse, sinon elle coulerait sur une digue.
+    # Le Fleuve d'Aube et le ruisseau passent au Val d'Aube : ils ne bougent pas.
+    creux = ndi.minimum_filter(ndi.gaussian_filter(g, 2.0), size=17)
+    for nom, p in c["river_paths"].items():
+        if nom in ("fleuve_d_aube", "ruisseau_du_val"):
+            continue
+        y = c["river_bed"][nom] * JEU
+        vers = np.minimum(y, np.where(lire(d_lac, *(p * JEU).T) < 60, y, lire(creux, *(p * JEU).T) - 3.0))
+        c["river_bed"][nom] = np.maximum(np.minimum.accumulate(ndi.gaussian_filter1d(vers, 2, mode="nearest")), y[-1]) / JEU
+    lit = np.concatenate([c["river_bed"][k] * JEU for k in c["river_paths"]])[k_eau]
+
     # 1. Grande forme : les chaînes montent, le volcan et le massif de la cathédrale s'ajoutent.
     masse = ndi.gaussian_filter(g, 3.0)
     d_officiel = plus_proche(np.vstack([courbe(r["points"], 40.0) for r in OFFICIEL["routes"] if r["id"] != "montee_des_pelerins"]))[0]
@@ -105,17 +138,65 @@ def retoucher(h, c):
     g = np.where(d_cath < 4200, np.maximum(np.minimum(g, CATHEDRALE_Y + 200 + 0.6 * np.maximum(d_cath, 0)), massif), g)
     cible = np.where(land, flou(g, 4.5, land), g)
 
-    # 2. Érosion. Rugosité inégale : de vraies plaines à côté de pays très découpés, jamais un grain uniforme.
+    # Rives des lacs : pleines tout autour, doux glacis. La rive exacte, irrégulière, est dessinée par CarteRelief.
+    bas, plafond = np.full((N, N), -1e9), np.full((N, N), 1e9)
+    for lk in c["LACS"]:
+        r_, niveau = lk["r"] * JEU, lk["niveau"] * JEU
+        d = np.hypot(xw - lk["c"][0] * JEU, zw - lk["c"][1] * JEU) - r_
+        anneau = (d > -0.12 * r_) & land
+        bas = np.where(anneau & (d < 0.12 * r_ + 900), np.maximum(bas, niveau + 2.0 - np.maximum(0, d - 0.12 * r_ - 100) * 0.05), bas)
+        plafond = np.where(anneau, np.minimum(plafond, niveau + 4.0 + np.maximum(0, d - 0.10 * r_) * 0.20 + np.maximum(0, d - 1200.0) * 1.0), plafond)
+        d_lac = np.where(np.abs(d) < 0.12 * r_ + 1, np.where(anneau, np.maximum(d_lac, 1.0), d_lac), d_lac)
+
+    # 2. Villes : un sol où l'on bâtit. Pente bornée partout, paliers doux, port au ras de l'eau, altitude officielle
+    # au centre. Les villes du Val d'Aube (déjà sculptées) n'en sont pas. L'érosion viendra se raccorder autour.
+    bib = next(b for b in OFFICIEL["batiments_geants"] if b["id"] == "bibliotheque")
+    d_bib = np.maximum(rectangle(bib["x"], bib["z"], bib["emprise"][0] + 80, bib["emprise"][1] + 80, 150.0), 0)
+    for v in OFFICIEL["villes"]:
+        if v["id"] not in TERRASSES:
+            continue
+        marche, garde = TERRASSES[v["id"]]
+        r = np.hypot(xw - v["x"], zw - v["z"])
+        k = int(v["rayon"] * 1.7 / case) + 6
+        ci, cj = int((v["z"] + E) / case), int((v["x"] + E) / case)
+        f = np.s_[max(ci - k, 0):ci + k + 1, max(cj - k, 0):cj + k + 1]
+        y0 = float(v["altitude"])
+        a = y0 + (cible[f] - lire(cible, v["x"], v["z"])) * garde
+        # Terre seule : la côte est une borne basse, pas une pente à respecter.
+        mer = cote_mer[f]
+        a = np.where(land[f], np.minimum(a, QUAI + mer * 0.10), QUAI)
+        a = np.clip(a, bas[f], plafond[f])
+        a = borner_pente(a, PENTE_VILLE * case)
+        a = np.minimum(a, np.where(d_eau[f] < 900, lit[f] + 4.0 + np.maximum(0, d_eau[f] - 45.0) * PENTE_VILLE, 1e9))
+        a = np.maximum(a, np.where(d_eau[f] < 500, lit[f] + 3.0, -1e9))
+        a = np.clip(a, bas[f], plafond[f])
+        if v["id"] == "aureval":
+            a = np.where(d_bib[f] < 1500, np.clip(a, BIBLIOTHEQUE_Y - d_bib[f] * PENTE_VILLE, BIBLIOTHEQUE_Y + d_bib[f] * PENTE_VILLE), a)
+        a = borner_pente(a, PENTE_VILLE * case)
+        a = ndi.gaussian_filter(a, 0.8)
+        a += (y0 - float(a[ci - f[0].start, cj - f[1].start])) * np.exp(-(r[f] / 350.0) ** 2)
+        q = (a - y0) / marche  # paliers : la moitié de la montée se fait sur la moitié du chemin
+        e = q - np.round(q)
+        a = y0 + marche * (np.round(q) + e * (1 - PALIER) + PALIER * 0.5 * np.sign(e) * lisse01(0.12, 0.5, np.abs(e)))
+        a = np.maximum(a, 3.0)
+        dedans = v["rayon"] * 0.95
+        ouvert = np.maximum(0, r[f] - dedans)
+        jeu = ouvert * 0.40 + (1 - libre[f]) * 1e4
+        cible[f] = np.where(land[f], cible[f] + (a - cible[f]) * (1 - lisse01(dedans, dedans * 1.6, r[f])) * (libre[f] > 0), cible[f])
+        sel = land[f] & (r[f] < dedans + 1500)
+        bas[f] = np.where(sel, np.maximum(bas[f], a - jeu), bas[f])
+        plafond[f] = np.where(sel, np.maximum(np.minimum(plafond[f], a + jeu), bas[f]), plafond[f])
+
+    # 3. Érosion. Rugosité inégale : de vraies plaines à côté de pays très découpés, jamais un grain uniforme.
     rugueux = np.exp(0.8 * np.clip(fbm(2.6, 2, 11, 80), -1.8, 1.5))
     haut = lisse01(300.0, 1000.0, cible)
     force = FORCE * par_region(1, 8) * (rugueux * (1 - haut) + haut * 1.5)
     versant = par_region(2, 8) * (0.85 + 0.25 * rugueux.clip(0, 1.6))
     pente = (versant * (1 - haut) + 1.12 * haut) * (1 + 0.13 * fbm(1.6, 24, 110, 82))
-    base = ~land | (d_eau < 0.75 * case) | (d_lac < 0)
-    g = np.where(land & (d_eau < 0.75 * case) & (libre > 0), np.minimum(g, lit + 1.0), g)
+    eau_fixe = land & (d_eau < 0.75 * case) & (libre > 0)
+    base = ~land | eau_fixe | (d_lac < 0)
     # Enveloppe : berges au-dessus de l'eau, puis un couloir à pente douce le long de chaque route.
-    bas = np.where(d_eau < 700, lit + 2.0 - 900.0 * (d_eau / 700.0) ** 4, -1e9)
-    plafond = np.full((N, N), 1e9)
+    bas = np.maximum(bas, np.where((d_eau < 700) & (d_lac > 0), lit + 2.0 - 900.0 * (d_eau / 700.0) ** 4, -1e9))
     trajets = []
     for r in OFFICIEL["routes"]:
         if r["id"] == "montee_des_pelerins":
@@ -131,28 +212,84 @@ def retoucher(h, c):
     tout = np.vstack(trajets)
     d_route, k_route = plus_proche(tout[:, :2])
     y_route = tout[k_route, 2]
-    ecart = 4.0 + np.maximum(0, d_route - 70.0) * 0.42 + np.maximum(0, d_route - 500.0) * 1.5 + (1 - libre) * 1e4
-    bas, plafond = np.maximum(bas, y_route - ecart), np.minimum(plafond, y_route + ecart)
+    ecart = 4.0 + np.maximum(0, d_route - 70.0) * 0.42 + np.maximum(0, d_route - 500.0) * 1.5 + (1 - libre) * 1e4 + (1 - villes) * 1e4
+    bas = np.maximum(bas, np.minimum(y_route - ecart, plafond))
+    plafond = np.maximum(np.minimum(plafond, y_route + ecart), bas)
     # Versant de la Montée des Pèlerins : 2 000 studs de montée sur 2 300 de distance, face ravinée de couloirs.
     (ax_, az_, ay_), (bx_, bz_, by_) = PELERINS["bas"], PELERINS["haut"]
     longue = math.hypot(bx_ - ax_, bz_ - az_)
     ux_, uz_ = (bx_ - ax_) / longue, (bz_ - az_) / longue
     avance = ((xw - ax_) * ux_ + (zw - az_) * uz_) / longue
     travers = (xw - ax_) * uz_ - (zw - az_) * ux_
-    couloirs = 26.0 * np.sin(travers / 71.0 + 1.6 * fbm(2.0, 6, 40, 94)) * np.sin(np.pi * np.clip(avance, 0, 1)) ** 0.5
+    couloirs = 20.0 * np.sin(travers / 71.0 + 1.6 * fbm(2.0, 6, 40, 94)) * np.sin(np.pi * np.clip(avance, 0, 1)) ** 0.5
     plan_ = ay_ + (by_ - ay_) * np.clip(avance, 0, 1) + couloirs
     hors = np.maximum(np.abs(travers) - PELERINS["demi"] - 40.0, 0) + longue * np.maximum(np.maximum(-avance, avance - 1.0), 0)
-    jeu = 12.0 + hors * (0.8 + 0.25 * fbm(1.8, 14, 60, 96))
-    jeu = np.where(hors < 900, np.maximum(jeu, 12.0), 1e9)
-    bas, plafond = np.maximum(bas, plan_ - jeu), np.minimum(plafond, np.maximum(plan_ + jeu, bas))
-    poids = libre * (0.3 + 0.7 * lieux)
+    jeu = np.where(hors < 1200, 10.0 + hors * np.clip(0.8 + 0.25 * fbm(1.8, 14, 60, 96), 0.45, 1.3), 1e9)
+    bas = np.maximum(bas, plan_ - jeu)
+    plafond = np.maximum(np.minimum(plafond, plan_ + jeu), bas)
+    json.dump(PELERINS, open(os.path.join(ICI, "..", "..", "docs", "carte", "versant_pelerins.json"), "w", encoding="utf-8"))
     fixe = libre <= 0
-    bas, plafond = np.where(fixe, -1e9, bas), np.where(fixe, 1e9, np.maximum(plafond, bas))
-    g, aire = eroder(np.where(land, np.maximum(cible, bas), g) * (~fixe) + avant * fixe, cible, base, force, pente * case, np.where(fixe, 0.0, poids),
-                     bas, plafond, PASSES, diffusion=0.10 * (1 - haut))
-    c["aire"] = aire
-    return g, dict(locals())
+    bas, plafond = np.where(fixe, -1e9, bas), np.where(fixe, 1e9, plafond)
+    depart = avant * (1 - libre) + cible * libre
+    depart = np.where(eau_fixe, np.minimum(depart, lit + 1.0), depart)
+    depart = np.where(~land | (d_lac < 0), avant, np.where(base, depart, np.clip(depart, bas, plafond)))
+    g, c["aire"] = eroder(depart, cible, base, force, pente * case, np.where(fixe, 0.0, libre * (0.35 + 0.65 * lieux)), bas, plafond, PASSES,
+                          diffusion=0.10 * (1 - haut) * libre)
 
+    # 4. Pièces taillées. Les sommets s'étirent jusqu'à SOMMET : les crêtes s'affinent sans que les versants grossissent.
+    loin = libre * villes * lieux * lisse01(200.0, 900.0, d_route)
+    etire = lisse01(0.0, 1500.0, d_cath) * loin * lisse01(300.0, 900.0, hors)
+    k = (SOMMET - 1100.0) / max(float((g * (etire > 0.9)).max()) - 1100.0, 1.0)
+    g = np.where(g > 1100, g + (g - 1100) * (k - 1) * etire, g)
+    # Cratère : une lèvre ébréchée, un fond plat.
+    levre = VOLCAN["levre"] * (1 + 0.18 * fbm(1.8, 20, 80, 98))
+    g = np.where(rv < VOLCAN["levre"] * 2.2, np.minimum(g, VOLCAN["fond"] + 380.0 * np.clip(rv / levre, 0, 2.4) ** 2.4), g)
+    # Terrasse de la cathédrale : plate sous le bâtiment, au bord rongé, bordée de parois et d'éperons.
+    bord = np.maximum(rectangle(cath["x"], cath["z"], cath["emprise"][0] + 120, cath["emprise"][1] + 120, 90.0) - 150.0 * (1 + fbm(1.9, 18, 80, 90)).clip(0, 2.4), 0)
+    raideur = np.clip(1.1 + 0.45 * fbm(1.8, 20, 70, 92), 0.6, 1.9)
+    g = np.where(bord < 1500, np.clip(g, CATHEDRALE_Y - bord * raideur - np.maximum(0, bord - 500) * 3, CATHEDRALE_Y + bord * 0.9), g)
+    # Mésas des Steppes d'Ocre : tables et gradins de grès.
+    steppe = ndi.gaussian_filter((reg == REG_IDS.index("steppes_d_ocre")).astype(float), 5) * land
+    champ = fbm(2.3, 5, 30, 100)
+    table = steppe * lisse01(0.0, 0.5, champ - np.quantile(champ[steppe > 0.5], 1 - MESAS["part"])) * loin * lisse01(40, 130, g) * lisse01(200, 700, d_eau) * (d_lac > 300)
+    q = (g + 25.0 * fbm(2.0, 20, 60, 102)) / MESAS["palier"]
+    e = q - np.floor(q)
+    g = g + (MESAS["palier"] * (np.floor(q) + lisse01(0.62, 0.98, e)) - g) * 0.85 * ndi.gaussian_filter(table, 1.0)
+    # Dunes : une nappe de sable adoucie, puis de grandes dunes couchées par le vent (versant long, face raide).
+    ds = (reg == REG_IDS.index("mer_de_sable")) & land
+    coeur = np.minimum(np.hypot(xw + 1500, zw - 20300), np.hypot(xw - 2500, zw - 24500))
+    note = -coeur / 9000.0 + 0.45 * fbm(2.2, 4, 26, 84) - 1.2 * np.maximum(0, g - 260) / 260
+    note = np.where(ds & (cote_mer > 700) & (libre > 0.99) & (d_eau > 260) & (d_lac > 350), note, -99.0)
+    seuil = np.sort(note[ds])[int((1 - DUNES["part"]) * ds.sum())]
+    erg = ndi.gaussian_filter((note > seuil).astype(float), 1.6)
+    corridor = lisse01(70.0, 420.0, d_route) * villes * lieux
+    nappe = ndi.gaussian_filter(g, 420.0 / case)
+    g = np.where(ds, g + (nappe * 0.55 + g * 0.45 - g) * erg * corridor, g)
+    phase = (xw * math.cos(DUNES["vent"]) + zw * math.sin(DUNES["vent"]) + 260.0 * fbm(2.4, 6, 40, 86)) / DUNES["longueur"]
+    f = phase - np.floor(phase)
+    vague = np.where(f < 0.7, lisse01(0, 0.7, f), 1 - lisse01(0.7, 1.0, f))
+    g = g + DUNES["hauteur"] * np.clip(0.75 + 0.4 * fbm(2.0, 14, 60, 88), 0.15, 1.4) * (vague - 0.35) * erg * corridor
+    np.save(os.path.join(ICI, "sortie", "erg.npy"), (erg * corridor > 0.4))
 
-if __name__ == "__main__":
-    print("module appelé par relief.py")
+    # 5. Val d'Aube, puis villes figées : reprises à l'identique.
+    out = np.where(land, np.maximum(g / JEU, 1.0), h).astype(np.float32)
+    out[(d_lac < 0) & land] = h[(d_lac < 0) & land]
+    s = np.s_[int(fige["i0"]):int(fige["i0"]) + fige["hauteur"].shape[0], int(fige["j0"]):int(fige["j0"]) + fige["hauteur"].shape[1]]
+    # Au-delà de deux cases du Val, plus aucune case ne pèse sur lui : la bordure de l'extrait peut se raccorder.
+    ecart = float(np.abs(out[s] - fige["hauteur"])[libre[s] <= 0].max())
+    assert ecart < 0.01, f"la retouche déborde sur le Val d'Aube ({ecart:.2f})"
+    out[s] = np.where(libre[s] <= 0, fige["hauteur"], out[s])
+    if os.path.exists(VILLES_FIGEES):
+        v = np.load(VILLES_FIGEES)
+        w = lisse01(0.0, 1.0, v["poids"])
+        out = np.where(w > 0, out + (v["hauteur"] - out) * w, out).astype(np.float32)
+        out = np.where(v["poids"] >= 1, v["hauteur"], out)
+    for v in OFFICIEL["villes"]:
+        dans = (np.hypot(xw - v["x"], zw - v["z"]) < v["rayon"] * 0.9) & land & (d_lac > 0) & (libre > 0.99)
+        if dans.any():
+            q = np.hypot(*np.gradient(out * JEU, case))[dans]
+            print(f"{v['id']} : pente médiane {np.median(q):.2f}, 90 % {np.percentile(q, 90):.2f}, 99 % {np.percentile(q, 99):.2f}")
+    pic = np.unravel_index(np.argmax(out), out.shape)
+    print(f"sommet {out.max() * JEU:.0f} en ({xw[pic]:.0f}, {zw[pic]:.0f}) ; dunes {(erg * corridor > 0.4)[ds].mean() * 100:.0f} % de la Mer de Sable ; "
+          f"terre au-dessus de 1 400 : {(out * JEU > 1400).sum() * case * case / 1e6:.1f} km2")
+    return out

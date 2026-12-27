@@ -80,6 +80,8 @@ local NpcService = {}
 -- activateLocalWorld).
 local places: { [string]: { x: number, y: number, z: number } } = NpcData.places
 local localWorld = false
+-- Village posé dans Workspace.Carte (sans Workspace.World) : le sol se mesure aussi, voir openValDAube.
+local valDaube = false
 local spawnStarted = false
 -- Hauteur du rayon de recherche du sol au-dessus de la hauteur du lieu (studs) : sous les auvents des étals et des
 -- forges (au moins 5 studs au-dessus du sol), au-dessus des petites bosses du terrain (moins de 2 studs).
@@ -885,7 +887,9 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 	local lift = model:GetPivot().Position.Y - (sole or box.Position.Y - size.Y / 2)
 	local fallback = place.y + ContinentData.groundOffset + 0.3
 	-- Monde local : le sol réel (terrain lisse ou ponton), pas la hauteur moyenne du lieu.
-	local measured = if localWorld then groundAt(place.x + npc.x, place.z + npc.z, place.y) else nil
+	local measured = if localWorld or valDaube
+		then groundAt(place.x + npc.x, place.z + npc.z, place.y)
+		else nil
 	local ground = if measured then measured + 0.3 else fallback
 	local feet = Vector3.new(place.x + npc.x, ground + lift, place.z + npc.z)
 	local yaw = Marche.yawToward(npc.faceX - npc.x, npc.faceZ - npc.z)
@@ -1284,6 +1288,14 @@ function NpcService.spawnWorld()
 			task.wait(NpcMarcheData.server.interval)
 		end
 	end)
+end
+
+-- Ouvre les habitants d'un village posé dans Workspace.Carte, sans Workspace.World : le sol à mesurer est le terrain
+-- et le village lui-même. À appeler après `addPeople`. NON VÉRIFIÉ EN STUDIO.
+function NpcService.openValDAube(village: Instance)
+	valDaube = true
+	groundParams.FilterDescendantsInstances = { Workspace.Terrain, village }
+	NpcService.spawnWorld()
 end
 
 -- Branche la règle du trajet guidé (appelée par QuestService au démarrage, si `guide` est actif).

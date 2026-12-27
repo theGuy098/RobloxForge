@@ -76,7 +76,7 @@ end
 
 -- Outil tenu pendant le geste : soudé à la main droite, retiré à la fin.
 local function dropTool(player: Player)
-	local tool = tools[player.UserId]
+	local tool: Model? = tools[player.UserId]
 	if tool ~= nil then
 		tool:Destroy()
 		tools[player.UserId] = nil
@@ -86,7 +86,8 @@ end
 local function holdTool(player: Player, toolName: string)
 	dropTool(player)
 	local character = player.Character
-	local hand = character and (character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm"))
+	local hand = character
+		and (character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm"))
 	if hand == nil or not hand:IsA("BasePart") then
 		return
 	end
@@ -122,8 +123,13 @@ local function groundY(node: GatherSpots.Node): number
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { folder :: Folder }
-	local hit = Workspace:Raycast(Vector3.new(node.x, node.y + 40, node.z), Vector3.new(0, -80, 0), params)
-	if hit ~= nil and hit.Material ~= Enum.Material.Water and math.abs(hit.Position.Y - node.y) <= 15 then
+	local hit =
+		Workspace:Raycast(Vector3.new(node.x, node.y + 40, node.z), Vector3.new(0, -80, 0), params)
+	if
+		hit ~= nil
+		and hit.Material ~= Enum.Material.Water
+		and math.abs(hit.Position.Y - node.y) <= 15
+	then
 		return hit.Position.Y
 	end
 	return node.y
@@ -209,7 +215,9 @@ local function stream()
 	end
 	for id, state in nodes do
 		local base = state.model.PrimaryPart
-		if base == nil or not nearAny(positions, base.Position.X, base.Position.Z, UNLOAD_RADIUS) then
+		if
+			base == nil or not nearAny(positions, base.Position.X, base.Position.Z, UNLOAD_RADIUS)
+		then
 			state.model:Destroy()
 			nodes[id] = nil
 		elseif state.stock <= 0 and state.readyAt <= now then
@@ -230,7 +238,12 @@ end
 local function begin(player: Player, nodeId: string, easy: boolean): { [string]: any }
 	local state = nodes[nodeId]
 	local root = rootOf(player)
-	if state == nil or root == nil or state.model.PrimaryPart == nil or DataService.get(player) == nil then
+	if
+		state == nil
+		or root == nil
+		or state.model.PrimaryPart == nil
+		or DataService.get(player) == nil
+	then
 		return say("loin")
 	end
 	if state.stock <= 0 then
@@ -274,7 +287,13 @@ local function finish(player: Player, token: number): { [string]: any }
 	local root = rootOf(player)
 	local data = DataService.get(player)
 	releaseSession(player)
-	if open == nil or state == nil or root == nil or data == nil or state.model.PrimaryPart == nil then
+	if
+		open == nil
+		or state == nil
+		or root == nil
+		or data == nil
+		or state.model.PrimaryPart == nil
+	then
 		ledger.open = nil
 		return say("pas_de_geste")
 	end
@@ -301,7 +320,14 @@ local function finish(player: Player, token: number): { [string]: any }
 	end
 	local wanted = GatherRules.units(rules, outcome.tier)
 	local taken = GatherRules.take(state.stock, wanted, others)
-	local pool = GatherSpots.pool(cfg, rules, gameHour(), state.node.level, state.node.biome, outcome.tier == 2)
+	local pool = GatherSpots.pool(
+		cfg,
+		rules,
+		gameHour(),
+		state.node.level,
+		state.node.biome,
+		outcome.tier == 2
+	)
 	local materialId = GatherSpots.choose(pool, random:NextNumber())
 	local granted = GatherRules.capUnits(rules, ledger, now, taken)
 	if materialId == nil or granted <= 0 then
@@ -320,7 +346,12 @@ local function finish(player: Player, token: number): { [string]: any }
 		{ ecus = 0, materials = { { id = materialId, count = granted } }, equipment = {} }
 	)
 	-- Après le butin : un fait de quête ne précède jamais la récolte réelle.
-	pcall(GameEvents.emit, player, "resourceGathered", { target = materialId, amount = granted, kind = state.node.kind })
+	pcall(
+		GameEvents.emit,
+		player,
+		"resourceGathered",
+		{ target = materialId, amount = granted, kind = state.node.kind }
+	)
 	local xp = GatherRules.xp(
 		progression,
 		rules,
