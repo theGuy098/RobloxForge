@@ -1,6 +1,25 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Porte sud d'Auréval",
+  "domaine": "aureval_portes",
+  "modeles": [
+   "porte_sud_bas",
+   "porte_sud_haut",
+   "porte_sud_interieur",
+   "porte_sud_herse_basse",
+   "porte_sud_herse_haute",
+   "porte_sud_vantail_gauche",
+   "porte_sud_vantail_droit"
+  ],
+  "apercus": [
+   "aureval_portes_sud.png"
+  ],
+  "date": "27/12",
+  "note": "Brancher : docs/chantiers/aureval_portes.md ; façade à l'ouest, seuil à y 193"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Hautépine, lot 1 : scierie et pavillon de chasse",
   "domaine": "hautepine",
   "modeles": [
