@@ -1,0 +1,941 @@
+{
+ "version": 1,
+ "domaine": "arbres_cote_givre",
+ "unite": "1 unité = 1 stud, Z haut, pied à z = 0 (GLB : Y haut)",
+ "couleurs": "Couleur vue = couleurs_defaut x texture (gris + alpha, coupure à 0,5) x couleur de sommet (COLOR_0, sRGB direct).",
+ "textures_source": "art/export/vegetation (rameaux_d.png, ecorces_couleur.png, ecorces_relief.png)",
+ "distances": "proche (avec os) jusqu'à 60 studs ; _LOD1 jusqu'à 180 ; _LOD2 au-delà",
+ "modeles": [
+  {
+   "nom": "pin_maritime_parasol",
+   "fichier": "pin_maritime_parasol.glb",
+   "lods": [
+    "pin_maritime_parasol_LOD1.glb",
+    "pin_maritime_parasol_LOD2.glb"
+   ],
+   "poids": 3,
+   "taille": [
+    28.25,
+    26.56,
+    34.87
+   ],
+   "hauteur": 34.27,
+   "triangles": {
+    "proche": {
+     "total": 4840,
+     "Tronc": 2680,
+     "Feuilles_lumiere": 566,
+     "Feuilles_milieu": 902,
+     "Feuilles_ombre": 692
+    },
+    "moyen": {
+     "total": 876,
+     "Tronc": 568,
+     "Feuilles_lumiere": 74,
+     "Feuilles_milieu": 120,
+     "Feuilles_ombre": 114
+    },
+    "loin": {
+     "total": 252,
+     "Tronc": 84,
+     "Feuilles_lumiere": 80,
+     "Feuilles_ombre": 88
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     208,
+     234,
+     124
+    ],
+    "Feuilles_milieu": [
+     160,
+     208,
+     108
+    ],
+    "Feuilles_ombre": [
+     120,
+     172,
+     100
+    ],
+    "Tronc": [
+     206,
+     132,
+     92
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_d.png",
+    "Feuilles_milieu": "rameaux_d.png",
+    "Feuilles_ombre": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0,
+      3.74
+     ],
+     "taille": [
+      1.6,
+      1.6,
+      7.48
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      11.22
+     ],
+     "taille": [
+      1.39,
+      1.39,
+      7.48
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      18.7
+     ],
+     "taille": [
+      1.18,
+      1.18,
+      7.48
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "pin_maritime_penche",
+   "fichier": "pin_maritime_penche.glb",
+   "lods": [
+    "pin_maritime_penche_LOD1.glb",
+    "pin_maritime_penche_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    24.15,
+    21.74,
+    26.0
+   ],
+   "hauteur": 25.4,
+   "triangles": {
+    "proche": {
+     "total": 3912,
+     "Tronc": 2428,
+     "Feuilles_lumiere": 380,
+     "Feuilles_milieu": 596,
+     "Feuilles_ombre": 508
+    },
+    "moyen": {
+     "total": 728,
+     "Tronc": 524,
+     "Feuilles_lumiere": 44,
+     "Feuilles_milieu": 88,
+     "Feuilles_ombre": 72
+    },
+    "loin": {
+     "total": 188,
+     "Tronc": 80,
+     "Feuilles_lumiere": 50,
+     "Feuilles_ombre": 58
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     208,
+     234,
+     124
+    ],
+    "Feuilles_milieu": [
+     160,
+     208,
+     108
+    ],
+    "Feuilles_ombre": [
+     120,
+     172,
+     100
+    ],
+    "Tronc": [
+     206,
+     132,
+     92
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_d.png",
+    "Feuilles_milieu": "rameaux_d.png",
+    "Feuilles_ombre": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.71,
+      0,
+      2.75
+     ],
+     "taille": [
+      1.38,
+      1.38,
+      5.5
+     ]
+    },
+    {
+     "centre": [
+      2.52,
+      0,
+      8.25
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      5.5
+     ]
+    },
+    {
+     "centre": [
+      4.85,
+      0,
+      13.75
+     ],
+     "taille": [
+      1.02,
+      1.02,
+      5.5
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "tamaris_fleur",
+   "fichier": "tamaris_fleur.glb",
+   "lods": [
+    "tamaris_fleur_LOD1.glb",
+    "tamaris_fleur_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    12.59,
+    12.62,
+    14.46
+   ],
+   "hauteur": 13.96,
+   "triangles": {
+    "proche": {
+     "total": 4424,
+     "Tronc": 1924,
+     "Feuilles_milieu": 764,
+     "Feuilles_ombre": 268,
+     "Feuilles_lumiere": 112,
+     "Feuilles_fleur": 1356
+    },
+    "moyen": {
+     "total": 486,
+     "Tronc": 386,
+     "Feuilles_milieu": 18,
+     "Feuilles_fleur": 72,
+     "Feuilles_ombre": 4,
+     "Feuilles_lumiere": 6
+    },
+    "loin": {
+     "total": 110,
+     "Tronc": 80,
+     "Feuilles_fleur": 26,
+     "Feuilles_lumiere": 2,
+     "Feuilles_ombre": 2
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_fleur": [
+     255,
+     196,
+     212
+    ],
+    "Feuilles_lumiere": [
+     196,
+     218,
+     166
+    ],
+    "Feuilles_milieu": [
+     154,
+     190,
+     140
+    ],
+    "Feuilles_ombre": [
+     116,
+     156,
+     118
+    ],
+    "Tronc": [
+     150,
+     112,
+     96
+    ]
+   },
+   "matieres": {
+    "Feuilles_fleur": "Grass",
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_fleur": "rameaux_d.png",
+    "Feuilles_lumiere": "rameaux_d.png",
+    "Feuilles_milieu": "rameaux_d.png",
+    "Feuilles_ombre": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      1.56
+     ],
+     "taille": [
+      1.32,
+      1.32,
+      3.12
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "tamaris_vert",
+   "fichier": "tamaris_vert.glb",
+   "lods": [
+    "tamaris_vert_LOD1.glb",
+    "tamaris_vert_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    11.15,
+    9.73,
+    12.12
+   ],
+   "hauteur": 11.62,
+   "triangles": {
+    "proche": {
+     "total": 5212,
+     "Tronc": 2212,
+     "Feuilles_ombre": 196,
+     "Feuilles_milieu": 1896,
+     "Feuilles_lumiere": 908
+    },
+    "moyen": {
+     "total": 556,
+     "Tronc": 436,
+     "Feuilles_milieu": 68,
+     "Feuilles_lumiere": 44,
+     "Feuilles_ombre": 8
+    },
+    "loin": {
+     "total": 126,
+     "Tronc": 90,
+     "Feuilles_lumiere": 32,
+     "Feuilles_ombre": 4
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     196,
+     218,
+     166
+    ],
+    "Feuilles_milieu": [
+     154,
+     190,
+     140
+    ],
+    "Feuilles_ombre": [
+     116,
+     156,
+     118
+    ],
+    "Tronc": [
+     150,
+     112,
+     96
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_d.png",
+    "Feuilles_milieu": "rameaux_d.png",
+    "Feuilles_ombre": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      1.26
+     ],
+     "taille": [
+      1.01,
+      1.01,
+      2.52
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "olivier_vieux",
+   "fichier": "olivier_vieux.glb",
+   "lods": [
+    "olivier_vieux_LOD1.glb",
+    "olivier_vieux_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    20.24,
+    17.95,
+    16.96
+   ],
+   "hauteur": 16.46,
+   "triangles": {
+    "proche": {
+     "total": 4946,
+     "Tronc": 2954,
+     "Feuilles_lumiere": 464,
+     "Feuilles_milieu": 798,
+     "Feuilles_ombre": 730
+    },
+    "moyen": {
+     "total": 982,
+     "Tronc": 638,
+     "Feuilles_lumiere": 76,
+     "Feuilles_milieu": 150,
+     "Feuilles_ombre": 118
+    },
+    "loin": {
+     "total": 240,
+     "Tronc": 134,
+     "Feuilles_lumiere": 52,
+     "Feuilles_ombre": 54
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     200,
+     214,
+     172
+    ],
+    "Feuilles_milieu": [
+     152,
+     178,
+     132
+    ],
+    "Feuilles_ombre": [
+     114,
+     142,
+     108
+    ],
+    "Tronc": [
+     166,
+     148,
+     126
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_d.png",
+    "Feuilles_milieu": "rameaux_d.png",
+    "Feuilles_ombre": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0,
+      0.87
+     ],
+     "taille": [
+      3.66,
+      3.66,
+      1.73
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      2.6
+     ],
+     "taille": [
+      3.43,
+      3.43,
+      1.73
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      4.33
+     ],
+     "taille": [
+      3.2,
+      3.2,
+      1.73
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "olivier_jeune",
+   "fichier": "olivier_jeune.glb",
+   "lods": [
+    "olivier_jeune_LOD1.glb",
+    "olivier_jeune_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    8.97,
+    8.35,
+    10.89
+   ],
+   "hauteur": 10.39,
+   "triangles": {
+    "proche": {
+     "total": 2368,
+     "Tronc": 1540,
+     "Feuilles_lumiere": 186,
+     "Feuilles_milieu": 334,
+     "Feuilles_ombre": 308
+    },
+    "moyen": {
+     "total": 502,
+     "Tronc": 372,
+     "Feuilles_lumiere": 32,
+     "Feuilles_milieu": 48,
+     "Feuilles_ombre": 50
+    },
+    "loin": {
+     "total": 132,
+     "Tronc": 90,
+     "Feuilles_lumiere": 20,
+     "Feuilles_ombre": 22
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     200,
+     214,
+     172
+    ],
+    "Feuilles_milieu": [
+     152,
+     178,
+     132
+    ],
+    "Feuilles_ombre": [
+     114,
+     142,
+     108
+    ],
+    "Tronc": [
+     166,
+     148,
+     126
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_d.png",
+    "Feuilles_milieu": "rameaux_d.png",
+    "Feuilles_ombre": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0,
+      0.63
+     ],
+     "taille": [
+      0.96,
+      0.96,
+      1.27
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      1.9
+     ],
+     "taille": [
+      0.89,
+      0.89,
+      1.27
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      3.17
+     ],
+     "taille": [
+      0.82,
+      0.82,
+      1.27
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "givre_grand",
+   "fichier": "givre_grand.glb",
+   "lods": [
+    "givre_grand_LOD1.glb",
+    "givre_grand_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    17.08,
+    19.23,
+    35.27
+   ],
+   "hauteur": 34.67,
+   "triangles": {
+    "proche": {
+     "total": 11384,
+     "Tronc": 5214,
+     "Glace": 3010,
+     "Cristaux": 2728,
+     "Feuilles_givre": 432
+    },
+    "moyen": {
+     "total": 1406,
+     "Tronc": 754,
+     "Cristaux": 378,
+     "Glace": 156,
+     "Feuilles_givre": 118
+    },
+    "loin": {
+     "total": 228,
+     "Tronc": 112,
+     "Feuilles_givre": 40,
+     "Glace": 6,
+     "Cristaux": 70
+    }
+   },
+   "couleurs_defaut": {
+    "Cristaux": [
+     124,
+     196,
+     255
+    ],
+    "Feuilles_givre": [
+     226,
+     242,
+     255
+    ],
+    "Glace": [
+     200,
+     236,
+     255
+    ],
+    "Tronc": [
+     206,
+     222,
+     248
+    ]
+   },
+   "matieres": {
+    "Cristaux": "Glass",
+    "Feuilles_givre": "Grass",
+    "Glace": "Ice",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Cristaux": "rameaux_d.png",
+    "Feuilles_givre": "rameaux_d.png",
+    "Glace": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0,
+      3.19
+     ],
+     "taille": [
+      1.94,
+      1.94,
+      6.38
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      9.57
+     ],
+     "taille": [
+      1.69,
+      1.69,
+      6.38
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      15.95
+     ],
+     "taille": [
+      1.43,
+      1.43,
+      6.38
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "givre_tordu",
+   "fichier": "givre_tordu.glb",
+   "lods": [
+    "givre_tordu_LOD1.glb",
+    "givre_tordu_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    16.58,
+    15.21,
+    22.53
+   ],
+   "hauteur": 22.03,
+   "triangles": {
+    "proche": {
+     "total": 8102,
+     "Tronc": 3900,
+     "Glace": 1890,
+     "Cristaux": 2024,
+     "Feuilles_givre": 288
+    },
+    "moyen": {
+     "total": 956,
+     "Tronc": 604,
+     "Glace": 126,
+     "Feuilles_givre": 72,
+     "Cristaux": 154
+    },
+    "loin": {
+     "total": 210,
+     "Tronc": 92,
+     "Feuilles_givre": 30,
+     "Glace": 18,
+     "Cristaux": 70
+    }
+   },
+   "couleurs_defaut": {
+    "Cristaux": [
+     124,
+     196,
+     255
+    ],
+    "Feuilles_givre": [
+     226,
+     242,
+     255
+    ],
+    "Glace": [
+     200,
+     236,
+     255
+    ],
+    "Tronc": [
+     206,
+     222,
+     248
+    ]
+   },
+   "matieres": {
+    "Cristaux": "Glass",
+    "Feuilles_givre": "Grass",
+    "Glace": "Ice",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Cristaux": "rameaux_d.png",
+    "Feuilles_givre": "rameaux_d.png",
+    "Glace": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0,
+      1.98
+     ],
+     "taille": [
+      1.6,
+      1.6,
+      3.96
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      5.94
+     ],
+     "taille": [
+      1.39,
+      1.39,
+      3.96
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0,
+      9.9
+     ],
+     "taille": [
+      1.18,
+      1.18,
+      3.96
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "givre_buisson",
+   "fichier": "givre_buisson.glb",
+   "lods": [
+    "givre_buisson_LOD1.glb",
+    "givre_buisson_LOD2.glb"
+   ],
+   "poids": 3,
+   "taille": [
+    10.0,
+    11.75,
+    9.03
+   ],
+   "hauteur": 8.53,
+   "triangles": {
+    "proche": {
+     "total": 7852,
+     "Tronc": 3486,
+     "Glace": 1830,
+     "Cristaux": 2200,
+     "Feuilles_givre": 336
+    },
+    "moyen": {
+     "total": 978,
+     "Tronc": 466,
+     "Glace": 126,
+     "Feuilles_givre": 92,
+     "Cristaux": 294
+    },
+    "loin": {
+     "total": 164,
+     "Tronc": 56,
+     "Feuilles_givre": 22,
+     "Cristaux": 80,
+     "Glace": 6
+    }
+   },
+   "couleurs_defaut": {
+    "Cristaux": [
+     124,
+     196,
+     255
+    ],
+    "Feuilles_givre": [
+     226,
+     242,
+     255
+    ],
+    "Glace": [
+     200,
+     236,
+     255
+    ],
+    "Tronc": [
+     206,
+     222,
+     248
+    ]
+   },
+   "matieres": {
+    "Cristaux": "Glass",
+    "Feuilles_givre": "Grass",
+    "Glace": "Ice",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Cristaux": "rameaux_d.png",
+    "Feuilles_givre": "rameaux_d.png",
+    "Glace": "rameaux_d.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      0.84
+     ],
+     "taille": [
+      0.72,
+      0.72,
+      1.68
+     ]
+    }
+   ]
+  }
+ ]
+}

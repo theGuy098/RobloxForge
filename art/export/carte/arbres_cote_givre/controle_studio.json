@@ -1,0 +1,172 @@
+{
+ "givre_buisson": {
+  "pieces": 4,
+  "triangles": 7852,
+  "envers": 0.0181,
+  "erreurs": [
+   "envers visible 1.8% vers x=-0 y=1 z=3"
+  ]
+ },
+ "givre_buisson_LOD1": {
+  "pieces": 4,
+  "triangles": 978,
+  "envers": 0.0027,
+  "erreurs": []
+ },
+ "givre_buisson_LOD2": {
+  "pieces": 4,
+  "triangles": 164,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "givre_grand": {
+  "pieces": 4,
+  "triangles": 11384,
+  "envers": 0.0063,
+  "erreurs": [
+   "envers visible 0.6% vers x=1 y=2 z=20"
+  ]
+ },
+ "givre_grand_LOD1": {
+  "pieces": 4,
+  "triangles": 1406,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "givre_grand_LOD2": {
+  "pieces": 4,
+  "triangles": 228,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "givre_tordu": {
+  "pieces": 4,
+  "triangles": 8102,
+  "envers": 0.0101,
+  "erreurs": [
+   "envers visible 1.0% vers x=0 y=1 z=12"
+  ]
+ },
+ "givre_tordu_LOD1": {
+  "pieces": 4,
+  "triangles": 956,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "givre_tordu_LOD2": {
+  "pieces": 4,
+  "triangles": 210,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "olivier_jeune": {
+  "pieces": 4,
+  "triangles": 2368,
+  "envers": 0.0022,
+  "erreurs": []
+ },
+ "olivier_jeune_LOD1": {
+  "pieces": 4,
+  "triangles": 502,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "olivier_jeune_LOD2": {
+  "pieces": 3,
+  "triangles": 132,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "olivier_vieux": {
+  "pieces": 4,
+  "triangles": 4946,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "olivier_vieux_LOD1": {
+  "pieces": 4,
+  "triangles": 982,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "olivier_vieux_LOD2": {
+  "pieces": 3,
+  "triangles": 240,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "pin_maritime_parasol": {
+  "pieces": 4,
+  "triangles": 4840,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "pin_maritime_parasol_LOD1": {
+  "pieces": 4,
+  "triangles": 876,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pin_maritime_parasol_LOD2": {
+  "pieces": 3,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pin_maritime_penche": {
+  "pieces": 4,
+  "triangles": 3912,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pin_maritime_penche_LOD1": {
+  "pieces": 4,
+  "triangles": 728,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pin_maritime_penche_LOD2": {
+  "pieces": 3,
+  "triangles": 188,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tamaris_fleur": {
+  "pieces": 5,
+  "triangles": 4424,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tamaris_fleur_LOD1": {
+  "pieces": 5,
+  "triangles": 486,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tamaris_fleur_LOD2": {
+  "pieces": 4,
+  "triangles": 110,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tamaris_vert": {
+  "pieces": 4,
+  "triangles": 5212,
+  "envers": 0.0096,
+  "erreurs": [
+   "envers visible 1.0% vers x=1 y=0 z=7"
+  ]
+ },
+ "tamaris_vert_LOD1": {
+  "pieces": 4,
+  "triangles": 556,
+  "envers": 0.0084,
+  "erreurs": []
+ },
+ "tamaris_vert_LOD2": {
+  "pieces": 3,
+  "triangles": 126,
+  "envers": 0.0004,
+  "erreurs": []
+ }
+}

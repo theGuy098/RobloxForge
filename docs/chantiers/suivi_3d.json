@@ -1,6 +1,27 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Arbres de la côte et de givre : 9 arbres",
+  "domaine": "arbres_cote_givre",
+  "modeles": [
+   "pin_maritime_parasol",
+   "pin_maritime_penche",
+   "tamaris_fleur",
+   "tamaris_vert",
+   "olivier_vieux",
+   "olivier_jeune",
+   "givre_grand",
+   "givre_tordu",
+   "givre_buisson"
+  ],
+  "apercus": [
+   "arbres_cote_givre.png"
+  ],
+  "date": "28/12",
+  "note": "texture rameaux_d.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Navires et barques de Mareval et de Croquevase",
   "domaine": "navires",
   "modeles": [
