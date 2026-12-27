@@ -9,7 +9,7 @@ Exigences communes : niveau de détail final, aucune forme simple ; solide, boî
 
 | N° | P. | Modèle | Pour quoi, où | Précisions | Demandé par | État |
 |---|---|---|---|---|---|---|
-| 1 | 1 | Porte sud d'Auréval (bas et haut) | entrée de la capitale, (-850, 1899) | emprises réservées 128 × 63 et 105 × 37 | ville_aureval | EN COURS (Atelier) |
+| 1 | 1 | Porte sud d'Auréval (bas et haut) | entrée de la capitale, (-850, 1899) | emprises réservées 128 × 63 et 105 × 37 | ville_aureval | PRÊT (`docs/chantiers/aureval_portes.md`) |
 | 2 | 1 | Sapin, épicéa, pin, cèdre : 2 ou 3 formes chacun | Hautépine (874 arbres au plan), Vigile, Montée | niveau des 24 arbres à petites feuilles (`art/blender/vegetation/serie2.py`, `plantes_gen.py`) : cartes de rameaux de 15 à 40 aiguilles ou touffes, vraie écorce, tronc solide, versions moyenne (2 000 triangles) et loin (500) | vegetation | EN COURS (Atelier) |
 | 3 | 1 | Auberge, forge, écurie de Nell, poste d'Ulric | Brèchemoulin | relevés par ta relecture §4 | pose | À FAIRE |
 | 4 | 1 | Écurie du passeur, poste de garde | Val d'Aube, (-545, 7045) et (-500, 6775) | ta relecture §1 | pose | EN COURS (Atelier) |
