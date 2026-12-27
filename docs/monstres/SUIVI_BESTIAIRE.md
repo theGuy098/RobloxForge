@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 44 sur 127
+# Monstres des fiches prêts à installer : 48 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -39,7 +39,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `sangsue_lanterne` | Basses-Fanges | commun | Serpentiforme | 5.5 | 4071 | 14 | morsure, rampant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sangsue_lanterne.png), [poses](../../art/preview/bestiaire/sangsue_lanterne_poses.jpg) | 27/12 |  |
 | `basilic_tourbeux` | Basses-Fanges | elite | Hexapode | 5 | 7099 | 18 | coup_queue, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/basilic_tourbeux.png), [poses](../../art/preview/bestiaire/basilic_tourbeux_poses.jpg) | 27/12 |  |
 | `sorciere_des_vases` | Basses-Fanges | rare | Bipede | 6 | 5475 | 20 | crachat, boiteux, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sorciere_des_vases.png), [poses](../../art/preview/bestiaire/sorciere_des_vases_poses.jpg) | 27/12 |  |
-| `belier_foudre` | Steppes d'Ocre et cimes | elite | Quadrupede | 8 | 7312 | 22 | corne, bondissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/belier_foudre.png), [poses](../../art/preview/bestiaire/belier_foudre_poses.jpg) | 27/12 |  |
 | `arachne_prisme` | Mines de Cruxmont | elite | Octopode | 6 | 7242 | 22 | morsure, standard, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/arachne_prisme.png), [poses](../../art/preview/bestiaire/arachne_prisme_poses.jpg) | 27/12 |  |
 | `taupe_mineuse` | Mines de Cruxmont | commun | Bipede | 5 | 4062 | 18 | griffes, trot, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/taupe_mineuse.png), [poses](../../art/preview/bestiaire/taupe_mineuse_poses.jpg) | 27/12 |  |
 | `scarabee_geode` | Mines de Cruxmont | commun | Hexapode | 3.5 | 3270 | 17 | corne, lourd, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scarabee_geode.png), [poses](../../art/preview/bestiaire/scarabee_geode_poses.jpg) | 27/12 |  |
@@ -48,3 +47,8 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `gorgonite` | Mines de Cruxmont | rare | Flottant | 7 | 5419 | 8 | crachat, glissant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/gorgonite.png), [poses](../../art/preview/bestiaire/gorgonite_poses.jpg) | 27/12 |  |
 | `scorpionceau_des_dunes` | Mer de Sable | commun | Octopode | 4.5 | 4508 | 23 | piqure, trot, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scorpionceau_des_dunes.png), [poses](../../art/preview/bestiaire/scorpionceau_des_dunes_poses.jpg) | 27/12 |  |
 | `guerrier_crocodile` | Mer de Sable | boss | BipedeBestial | 12 | 10928 | 29 | lame, lourd, balayage, bond | celles du jeu | [planche](../../art/preview/bestiaire/guerrier_crocodile.png), [poses](../../art/preview/bestiaire/guerrier_crocodile_poses.jpg) | 27/12 |  |
+| `golem_menhir` | Steppes d'Ocre et cimes | elite | Massif | 8 | 6882 | 29 | coup_poing, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/golem_menhir.png), [poses](../../art/preview/bestiaire/golem_menhir_poses.jpg) | 27/12 |  |
+| `yack_caravanier` | Steppes d'Ocre et cimes | rare | Quadrupede | 7 | 6588 | 21 | corne, lourd, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/yack_caravanier.png), [poses](../../art/preview/bestiaire/yack_caravanier_poses.jpg) | 27/12 |  |
+| `jeune_wyverne` | Steppes d'Ocre et cimes | commun | Volant | 5 | 3569 | 9 | morsure, bondissant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/jeune_wyverne.png), [poses](../../art/preview/bestiaire/jeune_wyverne_poses.jpg) | 27/12 |  |
+| `bouquetin_gravelame` | Steppes d'Ocre et cimes | commun | Quadrupede | 5.5 | 4078 | 21 | corne, bondissant, onde, bond | celles du jeu | [planche](../../art/preview/bestiaire/bouquetin_gravelame.png), [poses](../../art/preview/bestiaire/bouquetin_gravelame_poses.jpg) | 27/12 |  |
+| `belier_foudre` | Steppes d'Ocre et cimes | elite | Quadrupede | 8 | 7276 | 22 | corne, bondissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/belier_foudre.png), [poses](../../art/preview/bestiaire/belier_foudre_poses.jpg) | 27/12 |  |

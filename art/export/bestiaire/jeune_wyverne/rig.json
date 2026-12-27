@@ -1,0 +1,30 @@
+{
+ "id": "jeune_wyverne",
+ "morphotype": "Volant",
+ "rang": "commun",
+ "hauteur": 5,
+ "triangles": 3569,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 1.8181, -0.5019], "c0": [0.0, 1.8181, -0.5019]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 2.7814, -1.161], "c0": [0.0, 0.9633, -0.6591]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.6591, 2.5786, -0.4512], "c0": [-0.6591, 0.7605, 0.0507]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.6591, 2.5786, -0.4512], "c0": [0.6591, 0.7605, 0.0507]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.6084, 1.3111, -0.5019], "c0": [-0.6084, -0.507, 0.0]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.6084, 1.3111, -0.5019], "c0": [0.6084, -0.507, 0.0]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-2.028, 3.5926, -0.2991], "c0": [-1.3689, 1.014, 0.1521]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [2.028, 3.5926, -0.2991], "c0": [1.3689, 1.014, 0.1521]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_jeune_wyverne__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 118, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [1.2728, 2.6279, -0.4489], "taille": [1.8257, 2.3294, 0.5898]},
+  {"nom": "Monstre_jeune_wyverne__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 118, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [-1.2728, 2.6279, -0.4489], "taille": [1.8257, 2.3294, 0.5898]},
+  {"nom": "Monstre_jeune_wyverne__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 297, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [2.9191, 3.0651, -0.3955], "taille": [2.0971, 3.022, 0.5171]},
+  {"nom": "Monstre_jeune_wyverne__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 297, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [-2.9191, 3.0651, -0.3955], "taille": [2.0971, 3.022, 0.5171]},
+  {"nom": "Monstre_jeune_wyverne__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 881, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [0.0, 1.9188, 0.5273], "taille": [1.7238, 2.2728, 4.6339]},
+  {"nom": "Monstre_jeune_wyverne__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 318, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [0.7098, 0.9297, -0.8668], "taille": [1.2907, 1.8595, 1.6448]},
+  {"nom": "Monstre_jeune_wyverne__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 318, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [-0.7098, 0.9297, -0.8668], "taille": [1.2907, 1.8595, 1.6448]},
+  {"nom": "Monstre_jeune_wyverne__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [240, 180, 41], "centre": [0.0, 3.6024, -2.1945], "taille": [1.6314, 0.3869, 0.2973]},
+  {"nom": "Monstre_jeune_wyverne__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1186, "materiau": "SmoothPlastic", "texture": "jeune_wyverne.png", "centre": [0.0, 3.7042, -1.4601], "taille": [3.2732, 2.5916, 2.7682]}
+ ]
+}

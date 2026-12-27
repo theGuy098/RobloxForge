@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 44 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 48 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -68,6 +68,17 @@ return {
 		charge = {
 			variante = "ruee",
 			effet = "repousse",
+		},
+	},
+	bouquetin_gravelame = {
+		m1 = "corne",
+		allure = "bondissant",
+		cone = {
+			variante = "onde",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "bond",
 		},
 	},
 	cerf_lunaire = {
@@ -184,6 +195,17 @@ return {
 			variante = "bond",
 		},
 	},
+	golem_menhir = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	gorgonite = {
 		m1 = "crachat",
 		allure = "glissant",
@@ -248,6 +270,17 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	jeune_wyverne = {
+		m1 = "morsure",
+		allure = "bondissant",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	kobold_prospecteur = {
@@ -493,6 +526,17 @@ return {
 		},
 		charge = {
 			variante = "roulade",
+		},
+	},
+	yack_caravanier = {
+		m1 = "corne",
+		allure = "lourd",
+		cone = {
+			variante = "balayage",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 }

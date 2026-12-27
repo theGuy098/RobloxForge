@@ -1,0 +1,17 @@
+{
+ "id": "golem_menhir",
+ "morphotype": "Massif",
+ "taille": 8,
+ "rang": "elite",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

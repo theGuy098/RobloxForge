@@ -1,0 +1,17 @@
+{
+ "id": "jeune_wyverne",
+ "morphotype": "Volant",
+ "taille": 5,
+ "rang": "commun",
+ "style": {
+  "m1": "morsure",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

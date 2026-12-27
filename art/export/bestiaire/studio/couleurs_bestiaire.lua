@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 44 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 48 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -28,6 +28,10 @@ return {
 		lueur_feu = { 1, 0.7098, 0.1804, "Neon", 0 },
 		lueur_flamme = { 1, 0.949, 0.6275, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	bouquetin_gravelame = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.3098, 0.6392, 0.7804, "Neon", 0 },
 	},
 	cerf_lunaire = {
 		lueur_etoile = { 0.8627, 0.9098, 1, "Neon", 0 },
@@ -76,6 +80,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.898, 0.3608, "Neon", 0 },
 	},
+	golem_menhir = {
+		lueur_rune = { 0.2471, 0.8157, 0.9098, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_ivoire = { 0.9098, 0.9882, 1, "Neon", 0 },
+	},
 	gorgonite = {
 		lueur = { 0.8392, 1, 0.302, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -102,6 +111,10 @@ return {
 	},
 	hippocampe_paladin = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	jeune_wyverne = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.9412, 0.7059, 0.1608, "Neon", 0 },
 	},
 	kobold_prospecteur = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -208,5 +221,9 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_lanterne = { 1, 0.6157, 0.1804, "Neon", 0 },
 		lueur_oeil = { 1, 0.7608, 0.1804, "Neon", 0 },
+	},
+	yack_caravanier = {
+		lueur = { 1, 0.8275, 0.4196, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
 }

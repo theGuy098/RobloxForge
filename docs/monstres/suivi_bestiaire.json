@@ -898,31 +898,6 @@
   "note": ""
  },
  {
-  "id": "belier_foudre",
-  "nom": "BÉLIER FOUDRE",
-  "region": "Steppes d'Ocre et cimes",
-  "rang": "elite",
-  "morphotype": "Quadrupede",
-  "hauteur": 8,
-  "triangles": 7312,
-  "pieces": 22,
-  "animations": [],
-  "style": {
-   "m1": "corne",
-   "allure": "bondissant",
-   "cone": {
-    "variante": "onde",
-    "effet": "etourdit"
-   },
-   "charge": {
-    "variante": "ruee",
-    "effet": "etourdit"
-   }
-  },
-  "date": "27/12",
-  "note": ""
- },
- {
   "id": "arachne_prisme",
   "nom": "ARACHNE PRISME",
   "region": "Mines de Cruxmont",
@@ -1109,6 +1084,127 @@
    },
    "charge": {
     "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "golem_menhir",
+  "nom": "GOLEM-MENHIR RUNIQUE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 8,
+  "triangles": 6882,
+  "pieces": 29,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "yack_caravanier",
+  "nom": "YACK CARAVANIER",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 7,
+  "triangles": 6588,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "jeune_wyverne",
+  "nom": "WYVERNON DES FALAISES",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5,
+  "triangles": 3569,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "bouquetin_gravelame",
+  "nom": "BOUQUETIN GRAVELAME",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.5,
+  "triangles": 4078,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "belier_foudre",
+  "nom": "BÉLIER FOUDRE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 7276,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
    }
   },
   "date": "27/12",
