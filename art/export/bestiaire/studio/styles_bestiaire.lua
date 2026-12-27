@@ -1,7 +1,30 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 13 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 17 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
+	abeille_ouvriere = {
+		m1 = "piqure",
+		allure = "glissant",
+		cone = {
+			variante = "jet",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	bernard_canon = {
+		m1 = "pince",
+		allure = "lourd",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "repousse",
+		},
+	},
 	chaman_cepe = {
 		m1 = "lame",
 		allure = "standard",
@@ -47,11 +70,33 @@ return {
 			variante = "bond",
 		},
 	},
+	grenouille_alambic = {
+		m1 = "crachat",
+		allure = "bondissant",
+		cone = {
+			variante = "jet",
+			effet = "poison",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
 	hibou_augure = {
 		m1 = "bec",
 		allure = "standard",
 		cone = {
 			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	luciole_lanternier = {
+		m1 = "piqure",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
 			effet = "etourdit",
 		},
 		charge = {

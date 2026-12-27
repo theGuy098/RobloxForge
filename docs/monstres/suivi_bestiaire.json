@@ -362,5 +362,102 @@
   },
   "date": "27/12",
   "note": "queue de poisson, pas de jambes"
+ },
+ {
+  "id": "abeille_ouvriere",
+  "nom": "ABEILLE OUVRIÈRE ROYALE",
+  "region": "Val d'Aube et champs",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5,
+  "triangles": 4122,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "grenouille_alambic",
+  "nom": "GRENOUILLE ALAMBIC",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 5510,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "luciole_lanternier",
+  "nom": "LUCIOLE LANTERNIER",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5,
+  "triangles": 4120,
+  "pieces": 11,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "bernard_canon",
+  "nom": "BERNARD CANON",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Crustace",
+  "hauteur": 5,
+  "triangles": 5954,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "pince",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

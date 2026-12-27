@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 13 sur 127
+# Monstres des fiches prêts à installer : 17 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -17,3 +17,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `docteur_corbin` | Basses-Fanges | rare | Bipede | 8 | 6393 | 18 | ecrasement, standard, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/docteur_corbin.png), [poses](../../art/preview/bestiaire/docteur_corbin_poses.jpg) | 27/12 |  |
 | `scaphandrier_noye` | Côte des Brisants | elite | Massif | 8 | 7702 | 20 | ecrasement, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scaphandrier_noye.png), [poses](../../art/preview/bestiaire/scaphandrier_noye_poses.jpg) | 27/12 |  |
 | `triton_harponneur` | Côte des Brisants | rare | Bipede | 6.5 | 5278 | 12 | lame, glissant, attrape, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/triton_harponneur.png), [poses](../../art/preview/bestiaire/triton_harponneur_poses.jpg) | 27/12 | queue de poisson, pas de jambes |
+| `abeille_ouvriere` | Val d'Aube et champs | commun | Volant | 5 | 4122 | 9 | piqure, glissant, jet, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/abeille_ouvriere.png), [poses](../../art/preview/bestiaire/abeille_ouvriere_poses.jpg) | 27/12 |  |
+| `grenouille_alambic` | Basses-Fanges | commun | Quadrupede | 6 | 5510 | 22 | crachat, bondissant, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/grenouille_alambic.png), [poses](../../art/preview/bestiaire/grenouille_alambic_poses.jpg) | 27/12 |  |
+| `luciole_lanternier` | Basses-Fanges | commun | Volant | 5 | 4120 | 11 | piqure, glissant, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/luciole_lanternier.png), [poses](../../art/preview/bestiaire/luciole_lanternier_poses.jpg) | 27/12 |  |
+| `bernard_canon` | Côte des Brisants | rare | Crustace | 5 | 5954 | 21 | pince, lourd, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/bernard_canon.png), [poses](../../art/preview/bestiaire/bernard_canon_poses.jpg) | 27/12 |  |

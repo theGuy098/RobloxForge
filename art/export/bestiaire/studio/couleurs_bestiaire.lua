@@ -1,7 +1,16 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 13 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 17 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
+	abeille_ouvriere = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 1, 1, "Neon", 0 },
+	},
+	bernard_canon = {
+		lueur_feu = { 1, 0.7098, 0.1804, "Neon", 0 },
+		lueur_flamme = { 1, 0.949, 0.6275, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
 	chaman_cepe = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.7137, 1, 0.4784, "Neon", 0 },
@@ -22,10 +31,21 @@ return {
 		lueur_seve = { 1, 0.9412, 0.7608, "Neon", 0 },
 		lueur_bourgeon = { 0.9098, 0.4157, 0.5412, "Neon", 0 },
 	},
+	grenouille_alambic = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_bulle = { 0.8471, 1, 0.949, "Neon", 0 },
+		lueur_liquide = { 0.2824, 0.9098, 0.7059, "Neon", 0 },
+	},
 	hibou_augure = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_oeil = { 0.9137, 0.698, 0.2353, "Neon", 0 },
 		lueur_rune = { 0.4353, 0.9059, 0.7843, "Neon", 0 },
+	},
+	luciole_lanternier = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_lanterne = { 0.9098, 1, 0.4157, "Neon", 0 },
+		lueur_oeil = { 0.7843, 1, 0.4392, "Neon", 0 },
+		lueur_reflet = { 1, 1, 1, "Neon", 0 },
 	},
 	lynx_mousseux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

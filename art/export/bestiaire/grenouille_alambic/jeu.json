@@ -1,0 +1,17 @@
+{
+ "id": "grenouille_alambic",
+ "morphotype": "Quadrupede",
+ "taille": 6,
+ "rang": "commun",
+ "style": {
+  "m1": "crachat",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}
