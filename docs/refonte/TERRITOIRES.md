@@ -56,11 +56,13 @@ Le créateur a demandé beaucoup d'agents en même temps, **sans qu'ils se march
 |---|---|---|---|
 | `terrain_monde` | terrain hors du Val d'Aube, corridors de routes | `simulations/carte`, `tools/carte/{chaine,tracer_routes,exporter_grille}.py`, `data/carte/*`, `TerrainContinent*`, `HorizonController` | tout le continent |
 | `pose` | `ValDAube` (sauf `Arbres`), `Brechemoulin` | déjà listés | Val d'Aube, Brèchemoulin (-2950, 5050) |
-| `ville_aureval` | `Aureval` | `tools/carte/villes/aureval*`, `tools/studio/villes/aureval*` | Auréval (-1000, -1000), rayon 4 000, dix quartiers ; Tour (-3800, -5400), Bibliothèque (700, -2600) |
+| `ville_aureval` | `Aureval` | `tools/carte/villes/aureval*`, `tools/studio/villes/aureval*` | Auréval (-1000, -1000), rayon 4 000, dix quartiers (la Tour et la Bibliothèque sont à `geants`) |
 | `ville_cote` | `Cote` | `.../cote*` | Port-de-Mareval (-27450, 1000), Anse-aux-Mouettes (-25300, 11950) |
-| `ville_nord` | `Nord` | `.../nord*` | Vigile-sur-Neige (5850, -21900), Montée des Pèlerins, cathédrale (9500, -16500) |
+| `ville_nord` | `Nord` | `.../nord*` | Vigile-sur-Neige (5850, -21900), Montée des Pèlerins (la cathédrale est à `geants`) |
 | `ville_braise` | `Braise` | `.../braise*` | Brasillon (13700, 8350), Cruxmont (16700, -4850), Porte et muraille |
 | `routes` | `Routes` | `tools/carte/routes_decor*`, `tools/studio/villes/routes*`, `data/carte/DecorRoutes` | ponts, bornes, relais, repères et hameaux le long des 18 routes |
+| `geants` | `Geants` | `tools/carte/villes/geants*`, `tools/studio/villes/geants*` | Bibliothèque (700, -2600), Tour (-3800, -5400), cathédrale (9500, -16500) et leurs abords |
+| `ville_sylve` | `Sylve`, `Fanges`, `Steppes` | `.../sylve*` | Hautépine, Croquevase, Selvent |
 | `carte_ui` | aucun | `Minimap.lua`, `MapRender.lua`, `CartePage*`, `CarteImages*`, `tools/carte/vue_de_haut*` | minicarte et grande carte |
 
 Règles de l'équipe carte :

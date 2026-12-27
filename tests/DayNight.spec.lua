@@ -325,6 +325,30 @@ return function()
 		end)
 	end)
 
+	describe("DayNight.clockTime : jour et nuit de durées différentes", function()
+		local cfg = {
+			cycleSeconds = 480,
+			offsetSeconds = 0,
+			daySeconds = 360,
+			dayFrom = 5,
+			dayTo = 20,
+		}
+		it("donne 6 minutes de jour et 2 minutes de nuit, sans saut", function()
+			local jour, avant = 0, DayNight.clockTime(0, cfg)
+			for step = 1, 4800 do
+				local heure = DayNight.clockTime(step / 10, cfg)
+				expect(heure >= 0 and heure < 24).to.equal(true)
+				if heure >= 5 and heure < 20 then
+					jour += 0.1
+				end
+				expect((heure - avant) % 24 < 0.02).to.equal(true)
+				avant = heure
+			end
+			expect(jour).to.be.near(360, 1)
+			expect(DayNight.clockTime(480, cfg)).to.be.near(5, 1e-6)
+		end)
+	end)
+
 	describe("DayNight.groundLuma : lisibilité du sol", function()
 		it(
 			"colle aux mesures faites dans Studio à 0 h, 12 h, 16 h 36 et 17 h 18 (37, 77, 53, 47)",

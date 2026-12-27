@@ -402,4 +402,6 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - À CHAQUE VILLE POSÉE : ajouter son entrée à LieuxVisite (dossier sous Workspace.Carte), renvoyer le code, publier.
 - Ne jamais supprimer en bloc le contenu de .claude/studio.file (refusé par la sécurité) : les tickets expirent seuls en 2 min 30.
 - Relances du créateur : 27 à 21 h 01 ; 28 à 2 h 01, 7 h 01, 12 h 01, 17 h 01. Sons : 29 à 19 h 17. Photo des dalles 11 à 13 toujours attendue.
+- 16 h 15, DEMANDES DU CRÉATEUR : le plus d'agents possible sur les villes, terrain de TOUTE la map, les trois géants avec leurs abords, jour de 6 min et nuit de 2 min, vraies couleurs de ciel à chaque moment. ONZE AGENTS : les six villes et la végétation, plus terrain_monde a7bb659f6ce8c8c24 (TerrainContinent en jeu, preparer(x, z) pour la téléportation), lumiere_monde a52acfca8573658cd (dix ciels), routes a3eaf75dc3628ddb7, geants a475d44483d40ba0f (nouveau), ville_sylve a796256db1b1e1fc1 (nouveau : Hautépine, Croquevase, Selvent).
+- Cycle 6 + 2 min FAIT dans le code (DayNight.clockTime, ServerConfig balade), PAS ENCORE ENVOYÉ : partira avec les ciels et TerrainContinent à la prochaine version.
 

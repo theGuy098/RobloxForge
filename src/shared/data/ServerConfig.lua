@@ -13,6 +13,9 @@ export type Profile = {
 	slimeIntro: boolean, -- ancienne scène d'accueil du slime
 	oldWorld: boolean, -- charge l'ancien monde de 3 072 studs (server/AncienMonde.lua, hors de la place)
 	cycleSeconds: number?, -- durée d'un jour de jeu en secondes réelles ; nil = celle de DayNight (40 min)
+	daySeconds: number?, -- part du cycle passée de jour (voir DayNight.Config)
+	dayFrom: number?,
+	dayTo: number?,
 	storeName: string?, -- sauvegarde à part ; nil = celle du jeu
 }
 
@@ -218,7 +221,11 @@ ServerConfig.profiles = {
 			"LightQualityController",
 			"MovementController",
 		},
-		cycleSeconds = 960, -- 16 min : un coucher de soleil à chaque essai, sans attendre
+		-- Demande du créateur : 6 minutes de jour, 2 minutes de nuit.
+		cycleSeconds = 480,
+		daySeconds = 360,
+		dayFrom = 5,
+		dayTo = 20,
 		menu = false,
 		slimeIntro = false,
 		oldWorld = false,

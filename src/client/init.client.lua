@@ -15,7 +15,10 @@ local START_WAIT_SECONDS = 12
 
 local profile = ServerConfig.profiles[ServerConfig.profile]
 if profile.cycleSeconds ~= nil then
-	require(Shared.logic.DayNight).DEFAULT_CONFIG.cycleSeconds = profile.cycleSeconds
+	local clock = require(Shared.logic.DayNight).DEFAULT_CONFIG
+	clock.cycleSeconds = profile.cycleSeconds
+	clock.daySeconds, clock.dayFrom, clock.dayTo =
+		profile.daySeconds, profile.dayFrom, profile.dayTo
 end
 local wanted = Demarrage.set(profile.controllers)
 local launcher = Demarrage.new({

@@ -22,6 +22,11 @@ export type Config = {
 	cycleSeconds: number,
 	-- Décalage de l'horloge, en secondes réelles : permet de caler l'aube sans toucher au serveur.
 	offsetSeconds: number,
+	-- Jour et nuit de durées différentes : le jour va de `dayFrom` à `dayTo` (heures de jeu) en `daySeconds`, le reste
+	-- passe en cycleSeconds - daySeconds. Absent : le temps coule partout à la même vitesse.
+	daySeconds: number?,
+	dayFrom: number?,
+	dayTo: number?,
 }
 
 export type Lighting = {
@@ -217,6 +222,21 @@ function DayNight.clockTime(serverTimeSeconds: number, config: Config?): number
 	local time = if isFinite(serverTimeSeconds) then serverTimeSeconds else 0
 	-- Le modulo de Luau reste positif, y compris pour une heure serveur négative.
 	local inCycle = (time + offset) % cycle
+	local daySeconds, from, to = cfg.daySeconds, cfg.dayFrom, cfg.dayTo
+	if
+		daySeconds ~= nil
+		and from ~= nil
+		and to ~= nil
+		and daySeconds > 0
+		and daySeconds < cycle
+		and from < to
+	then
+		-- Le cycle commence à l'aube : d'abord le jour, puis la nuit.
+		if inCycle < daySeconds then
+			return from + inCycle / daySeconds * (to - from)
+		end
+		return (to + (inCycle - daySeconds) / (cycle - daySeconds) * (24 - to + from)) % 24
+	end
 	return inCycle / cycle * 24
 end
 
