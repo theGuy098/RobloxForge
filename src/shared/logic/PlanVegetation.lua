@@ -25,6 +25,7 @@ export type Zone = {
 	foyers: { Foyer }?,
 	reserves: { Cercle }, -- lieux à laisser libres (Colosse, clairières...)
 	vues: { Vue }?, -- perspectives à garder
+	routes: { { demi: number, axe: { number } } }?, -- axes x, z ; lus par l'appelant pour reconnaître un chemin
 	partBoisee: number?, -- part du pays couverte par les bois
 }
 export type Plant = {
@@ -43,9 +44,9 @@ local LOIN = 1e6
 local PART_BOISEE = 0.12
 local ECART_MIN = 7.5 -- studs entre deux troncs, partout
 local ECART_BOIS = 18 -- studs entre deux grands arbres d'un bois
-local ECART_LISIERE = 12.5
-local LISIERE = 0.085 -- largeur de la lisière, en densité
-local SEMIS = 0.11 -- au-delà de la lisière, des arbres de plus en plus rares
+local ECART_LISIERE = 14
+local LISIERE = 0.04 -- largeur de la lisière, en densité
+local SEMIS = 0.09 -- au-delà de la lisière, des arbres de plus en plus rares
 local ROUTE_MARGE = 17 -- studs entre un tronc et la chaussée
 local ROUTE_BUISSON = 9
 local EAU_MARGE = 5 -- studs entre un tronc et l'eau
@@ -61,12 +62,23 @@ type Melange = { { string | number } }
 -- Peuplements : { modèle, poids }. Le bruit des essences choisit un peuplement par lieu, comme dans un vrai bois.
 local PEUPLEMENTS: { Melange } = {
 	{ { "hetre_a", 5 }, { "hetre_b", 5 }, { "chene_b", 1 }, { "frene_a", 1 } },
-	{ { "chene_a", 5 }, { "chene_b", 4 }, { "chataignier_a", 2 }, { "erable_b", 1 }, { "bouleau_a", 1 } },
+	{
+		{ "chene_a", 5 },
+		{ "chene_b", 4 },
+		{ "chataignier_a", 2 },
+		{ "erable_b", 1 },
+		{ "bouleau_a", 1 },
+	},
 	{ { "chataignier_a", 4 }, { "chataignier_b", 4 }, { "chene_a", 2 }, { "orme_a", 1 } },
 	{ { "erable_a", 4 }, { "erable_b", 4 }, { "frene_b", 3 }, { "orme_a", 2 }, { "bouleau_b", 1 } },
 }
-local SOUS_BOIS: Melange =
-	{ { "hetre_j", 3 }, { "chene_j", 2 }, { "chataignier_j", 2 }, { "erable_j", 2 }, { "bouleau_j", 1 } }
+local SOUS_BOIS: Melange = {
+	{ "hetre_j", 3 },
+	{ "chene_j", 2 },
+	{ "chataignier_j", 2 },
+	{ "erable_j", 2 },
+	{ "bouleau_j", 1 },
+}
 local LISIERES: Melange = {
 	{ "bouleau_a", 3 },
 	{ "bouleau_b", 3 },
@@ -97,7 +109,13 @@ local HAIE_ARBRES: Melange = {
 	{ "noyer_a", 0.6 },
 }
 local ALLEES: { string } = { "peuplier_a", "orme_a", "noyer_a", "chataignier_b", "frene_b" }
-local ISOLES: Melange = { { "chene_a", 4 }, { "chene_b", 3 }, { "chataignier_a", 2 }, { "noyer_a", 2 }, { "orme_a", 1 } }
+local ISOLES: Melange = {
+	{ "chene_a", 4 },
+	{ "chene_b", 3 },
+	{ "chataignier_a", 2 },
+	{ "noyer_a", 2 },
+	{ "orme_a", 1 },
+}
 local VERGER: Melange = { { "pommier_a", 5 }, { "cerisier_a", 2 }, { "noyer_a", 0.6 } }
 local PLACE = { "chene_a", "chataignier_a", "orme_a", "chene_b" }
 
@@ -129,6 +147,14 @@ local B_OMBRE: Melange = {
 }
 local B_EAU: Melange =
 	{ { "BuissonB_roseaux_01", 3 }, { "BuissonB_roseaux_02", 2 }, { "BuissonB_roseaux_03", 3 } }
+
+local ROCHERS = 26
+local ROCHES: Melange = {
+	{ "rocher_moyen_a", 3 },
+	{ "rocher_gros_a", 1 },
+	{ "dalles_empilees", 2 },
+	{ "rocher_petit_a", 2 },
+}
 
 local PlanVegetation = {}
 PlanVegetation.ECART_MIN = ECART_MIN
@@ -228,7 +254,10 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 	local function creux(x: number, z: number): number
 		local s = 0
 		for k = 0, 7 do
-			s += haut(x + ANNEAU * math.cos(k * math.pi / 4), z + ANNEAU * math.sin(k * math.pi / 4))
+			s += haut(
+				x + ANNEAU * math.cos(k * math.pi / 4),
+				z + ANNEAU * math.sin(k * math.pi / 4)
+			)
 		end
 		return math.clamp(s / 8 - haut(x, z), -CREUX_MAX, CREUX_MAX)
 	end
@@ -237,15 +266,23 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 	local foyers: { Foyer } = zone.foyers or {}
 	local function brut(x: number, z: number): number
 		-- Le lieu lu est d'abord déplacé par un bruit : les contours deviennent sinueux, avec des langues et des anses.
-		local wx = x + 90 * math.noise(x / 260, z / 260, g + 11) + 34 * math.noise(x / 85, z / 85, g + 23)
-		local wz = z + 90 * math.noise(x / 260, z / 260, g + 37) + 34 * math.noise(x / 85, z / 85, g + 51)
+		local wx = x
+			+ 90 * math.noise(x / 260, z / 260, g + 11)
+			+ 34 * math.noise(x / 85, z / 85, g + 23)
+		local wz = z
+			+ 90 * math.noise(x / 260, z / 260, g + 37)
+			+ 34 * math.noise(x / 85, z / 85, g + 51)
 		local f = 0.62 * math.noise(wx / 720, wz / 720, g)
 			+ 0.40 * math.noise(wx / 270, wz / 270, g + 5)
 			+ 0.17 * math.noise(wx / 105, wz / 105, g + 9)
 		local px, pz = pente(x, z)
 		local raide = math.sqrt(px * px + pz * pz)
 		-- Les prés prennent le plat ; les bois restent aux creux et aux versants, surtout au nord (z petit : nord).
-		f += 0.011 * creux(x, z) + 0.45 * math.min(raide, 0.4) * (1 + 0.35 * math.clamp(pz * 4, -1, 1))
+		f += 0.011 * creux(x, z) + 0.45 * math.min(raide, 0.4) * (1 + 0.35 * math.clamp(
+			pz * 4,
+			-1,
+			1
+		))
 		for _, c in foyers do
 			local d = ((x - c.x) ^ 2 + (z - c.z) ^ 2) / (c.r * c.r)
 			f += c.poids * math.exp(-d)
@@ -314,7 +351,8 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 		if not buisson then
 			for _, v in vues do
 				local dx, dz = v.x2 - v.x1, v.z2 - v.z1
-				local t = math.clamp(((x - v.x1) * dx + (z - v.z1) * dz) / (dx * dx + dz * dz), 0, 1)
+				local t =
+					math.clamp(((x - v.x1) * dx + (z - v.z1) * dz) / (dx * dx + dz * dz), 0, 1)
 				if (x - v.x1 - dx * t) ^ 2 + (z - v.z1 - dz * t) ^ 2 < v.l * v.l then
 					return false
 				end
@@ -377,7 +415,8 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 	-- Un buisson ne se pose que là où quelqu'un passe.
 	local function vu(x: number, z: number): boolean
 		local r = lire(versRoute, x, z)
-		return (r >= 0 and r < BUISSON_ROUTE) or dans(zone.village, x, z, BUISSON_VILLAGE - zone.village.r)
+		return (r >= 0 and r < BUISSON_ROUTE)
+			or dans(zone.village, x, z, BUISSON_VILLAGE - zone.village.r)
 	end
 
 	-- 2. Grands arbres de la place, puis vergers : ils ont priorité sur tout.
@@ -391,8 +430,11 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 		for u = -c.r, c.r, 21 do
 			for v = -c.r, c.r, 19 do
 				local ju, jv = u + rng.nombre(-4.5, 4.5), v + rng.nombre(-4.5, 4.5)
-				local x, z = c.x + ju * math.cos(a) - jv * math.sin(a), c.z + ju * math.sin(a) + jv * math.cos(a)
-				local bord = math.sqrt(ju * ju + jv * jv) / c.r + 0.5 * math.noise(x / 40, z / 40, g)
+				local x, z =
+					c.x + ju * math.cos(a) - jv * math.sin(a),
+					c.z + ju * math.sin(a) + jv * math.cos(a)
+				local bord = math.sqrt(ju * ju + jv * jv) / c.r
+					+ 0.5 * math.noise(x / 40, z / 40, g)
 				if bord < 0.95 and rng.nombre() < 0.78 then
 					planter(x, z, tirer(VERGER), 0.85, 1.12, "verger", 13)
 				end
@@ -407,7 +449,8 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 			if e > 0 and e < RIVE then
 				local x = zone.x0 + (i - 0.5 + rng.nombre(-0.5, 0.5)) * CASE
 				local z = zone.z0 + (j - 0.5 + rng.nombre(-0.5, 0.5)) * CASE
-				local n = math.noise(x / 125, z / 125, g + 3.1) + 0.5 * math.noise(x / 46, z / 46, g + 4.7)
+				local n = math.noise(x / 125, z / 125, g + 3.1)
+					+ 0.5 * math.noise(x / 46, z / 46, g + 4.7)
 				local pousse = math.clamp(0.30 + 1.5 * n, 0, 1) * (1 - e / RIVE) * 0.42
 				if rng.nombre() < pousse then
 					planter(x, z, tirer(RIVES), 0.72, 1.12, "rive", 12)
@@ -425,7 +468,8 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 	local candidats: { { number } } = {}
 	for x = zone.x0 + 12, zone.x1 - 12, MAILLE_BOIS do
 		for z = zone.z0 + 12, zone.z1 - 12, MAILLE_BOIS do
-			local cx, cz = x + rng.nombre(-0.5, 0.5) * MAILLE_BOIS, z + rng.nombre(-0.5, 0.5) * MAILLE_BOIS
+			local cx, cz =
+				x + rng.nombre(-0.5, 0.5) * MAILLE_BOIS, z + rng.nombre(-0.5, 0.5) * MAILLE_BOIS
 			if densite(cx, cz) > -SEMIS then
 				table.insert(candidats, { cx, cz })
 			end
@@ -442,14 +486,27 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 		end
 		local d = densite(x, z)
 		if d > LISIERE then
-			local n = math.noise(x / 230, z / 230, g + 61) + 0.3 * math.noise(x / 60, z / 60, g + 67)
-			local peuplement = PEUPLEMENTS[math.clamp(math.floor((n + 0.42) / 0.84 * #PEUPLEMENTS) + 1, 1, #PEUPLEMENTS)]
+			local n = math.noise(x / 230, z / 230, g + 61)
+				+ 0.3 * math.noise(x / 60, z / 60, g + 67)
+			local peuplement = PEUPLEMENTS[math.clamp(
+				math.floor((n + 0.42) / 0.84 * #PEUPLEMENTS) + 1,
+				1,
+				#PEUPLEMENTS
+			)]
 			local u = rng.nombre()
-			if u < 0.72 then
+			if u < 0.79 then
 				-- Des arbres plus hauts au coeur, plus bas vers le bord : la cime du bois est bombée.
 				local coeur = math.clamp((d - LISIERE) / 0.25, 0, 1)
-				planter(x, z, tirer(peuplement), 0.78 + 0.12 * coeur, 1.02 + 0.16 * coeur, "bois", ECART_BOIS)
-			elseif u < 0.86 then
+				planter(
+					x,
+					z,
+					tirer(peuplement),
+					0.78 + 0.12 * coeur,
+					1.02 + 0.16 * coeur,
+					"bois",
+					ECART_BOIS
+				)
+			elseif u < 0.88 then
 				planter(x, z, tirer(SOUS_BOIS), 0.7, 1.15, "sousbois", 10)
 			elseif u < 0.95 and vu(x, z) then
 				planter(x, z, tirer(B_OMBRE), 0.75, 1.15, "buisson")
@@ -464,7 +521,7 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 		else
 			local proche = 1 + d / SEMIS -- 1 contre la lisière, 0 au loin
 			local u = rng.nombre()
-			if u < 0.09 * proche * proche then
+			if u < 0.075 * proche * proche then
 				planter(x, z, tirer(LISIERES), 0.6, 1.05, "semis", 15)
 			elseif u < 0.17 * proche * proche and vu(x, z) then
 				planter(x, z, tirer(B_LISIERE), 0.7, 1.1, "buisson")
@@ -538,8 +595,12 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 				local x = zone.x0 + (i - 0.5 + rng.nombre(-0.4, 0.4)) * CASE
 				local z = zone.z0 + (j - 0.5 + rng.nombre(-0.4, 0.4)) * CASE
 				local n = math.noise(x / 170, z / 170, g + 71)
-				if n > 0.05 and rng.nombre() < 0.16 and not dans(zone.village, x, z, 0) then
-					local k = math.clamp(math.floor((math.noise(x / 400, z / 400, g + 83) + 0.4) / 0.8 * #ALLEES) + 1, 1, #ALLEES)
+				if n > -0.02 and rng.nombre() < 0.2 and not dans(zone.village, x, z, 0) then
+					local k = math.clamp(
+						math.floor((math.noise(x / 400, z / 400, g + 83) + 0.4) / 0.8 * #ALLEES) + 1,
+						1,
+						#ALLEES
+					)
 					planter(x, z, ALLEES[k], 0.8, 1.08, "route", 34)
 				elseif rng.nombre() < 0.022 then
 					planter(x, z, tirer(if n > 0 then B_LISIERE else B_SEC), 0.7, 1.1, "buisson")
@@ -556,19 +617,68 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 			continue
 		elseif vu(x, z) and c < -2 and math.noise(x / 90, z / 90, g + 91) > 0.12 then
 			for _ = 1, 2 + rng.entier(4) do
-				planter(x + rng.nombre(-16, 16), z + rng.nombre(-16, 16), tirer(B_SEC), 0.8, 1.25, "buisson")
+				planter(
+					x + rng.nombre(-16, 16),
+					z + rng.nombre(-16, 16),
+					tirer(B_SEC),
+					0.8,
+					1.25,
+					"buisson"
+				)
 			end
-		elseif not serre(x, z, ISOLE_ECART) and rng.nombre() < 0.75 then
+		elseif
+					-- De grands prés restent nus ; ailleurs, les vieux arbres vont par familles.
+			math.noise(x / 520, z / 520, g + 101)
+					+ 0.4 * math.noise(x / 150, z / 150, g + 103)
+				> 0.02
+			and not serre(x, z, ISOLE_ECART)
+		then
 			if planter(x, z, tirer(ISOLES), 0.95, 1.22, "isole") and rng.nombre() < 0.42 then
 				for _ = 1, 1 + rng.entier(4) do
 					local a, q = rng.nombre(0, 2 * math.pi), rng.nombre(13, 34)
-					planter(x + math.cos(a) * q, z + math.sin(a) * q, tirer(LISIERES), 0.65, 1.05, "bouquet", 12)
+					planter(
+						x + math.cos(a) * q,
+						z + math.sin(a) * q,
+						tirer(LISIERES),
+						0.65,
+						1.05,
+						"bouquet",
+						12
+					)
 				end
 			end
 		end
 	end
 
-	-- 8. Jardins : autour des maisons, un fruitier et quelques buissons, jamais devant une rue.
+	-- 8. Rochers : ils affleurent sur les crêtes et les versants raides, par familles, jamais au milieu d'un pré plat.
+	local pierres = 0
+	for _ = 1, 4000 do
+		local x, z = rng.nombre(zone.x0 + 40, zone.x1 - 40), rng.nombre(zone.z0 + 40, zone.z1 - 40)
+		local px, pz = pente(x, z)
+		local raide = math.sqrt(px * px + pz * pz)
+		if
+			pierres < ROCHERS
+			and (raide > 0.24 or creux(x, z) < -5)
+			and math.noise(x / 210, z / 210, g + 131) > 0.12
+			and not dans(zone.village, x, z, 0)
+			and planter(x, z, tirer(ROCHES), 0.5, 1.0, "rocher", 24)
+		then
+			pierres += 1
+			for _ = 1, rng.entier(3) do
+				planter(
+					x + rng.nombre(-22, 22),
+					z + rng.nombre(-22, 22),
+					"rocher_petit_a",
+					0.35,
+					0.8,
+					"rocher",
+					9
+				)
+			end
+		end
+	end
+
+	-- 9. Jardins : autour des maisons, un fruitier et quelques buissons, jamais devant une rue.
 	for _, m in maisons do
 		for _ = 1, 3 do
 			local a, q = rng.nombre(0, 2 * math.pi), m.r + rng.nombre(11, 24)
@@ -581,6 +691,21 @@ function PlanVegetation.plan(zone: Zone, sol: Sol): { Plant }
 		end
 	end
 	return plants
+end
+
+-- Distance (studs) au bord du chemin le plus proche, négative sur le chemin.
+function PlanVegetation.versChemin(zone: Zone, x: number, z: number): number
+	local mieux = LOIN
+	for _, r in zone.routes or {} do
+		local axe = r.axe
+		for i = 1, #axe - 3, 2 do
+			local ax, az, dx, dz = axe[i], axe[i + 1], axe[i + 2] - axe[i], axe[i + 3] - axe[i + 1]
+			local t = math.clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1)
+			mieux =
+				math.min(mieux, math.sqrt((x - ax - dx * t) ^ 2 + (z - az - dz * t) ^ 2) - r.demi)
+		end
+	end
+	return mieux
 end
 
 return PlanVegetation

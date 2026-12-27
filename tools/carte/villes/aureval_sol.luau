@@ -61,16 +61,18 @@ end
 
 -- Altitude des rues proches : moyenne pondérée, et distance au bord de la plus proche.
 local function lire(index, x, z, portee)
-	local mieux, somme, poids = math.huge, 0, 0
+	local mieux, somme, poids, banquette = math.huge, 0, 0, BANQUETTE
 	index.pres(x, z, portee, function(p)
 		local d = math.max(VilleGeo.dist(x, z, p.x, p.z) - p.demi, 0)
-		mieux = math.min(mieux, d)
+		if d < mieux then
+			mieux, banquette = d, p.banquette or BANQUETTE
+		end
 		local w = 1 / (1 + d) ^ 4
 		somme += w * p.y
 		poids += w
 		return nil
 	end)
-	return if poids > 0 then somme / poids else nil, mieux
+	return if poids > 0 then somme / poids else nil, mieux, banquette
 end
 
 function M.creer(lieu, hauteur)
@@ -138,15 +140,15 @@ function M.creer(lieu, hauteur)
 		if dp <= 0 then
 			return yPlace
 		end
-		local y, d = lire(index, x, z, PORTEE)
-		if y and d < PORTEE then
-			local jeu = math.max(0, d - BANQUETTE) * TALUS
-			h = math.clamp(h, y - jeu, y + jeu)
-		end
 		-- Esplanades mises à plat à une altitude donnée, bord en talus.
 		for _, q in plateaux do
 			local e = VilleGeo.distance(q.r, x, z) * TALUS
 			h = math.clamp(h, q.y - e, q.y + e)
+		end
+		local y, d, banquette = lire(index, x, z, PORTEE)
+		if y and d < PORTEE then
+			local jeu = math.max(0, d - banquette) * TALUS
+			h = math.clamp(h, y - jeu, y + jeu)
 		end
 		return h
 	end
@@ -188,7 +190,13 @@ function M.niveler(plans, sol)
 				)
 			end
 			for i, p in rue.points do
-				index.ajouter(p.x, p.z, { x = p.x, z = p.z, y = y[i], demi = rue.largeur / 2 })
+				index.ajouter(p.x, p.z, {
+					x = p.x,
+					z = p.z,
+					y = y[i],
+					demi = lieu.largeurs[voie.rang] / 2,
+					banquette = lieu.banquettes and lieu.banquettes[nom],
+				})
 			end
 		end
 	end

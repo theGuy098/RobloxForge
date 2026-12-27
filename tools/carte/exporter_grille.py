@@ -133,6 +133,16 @@ def lire_calmes():
         yield b["x"] - a, b["x"] + a, b["z"] - c, b["z"] + c
 
 
+def lire_figes():
+    """Rectangles au sol définitif (figer_villes.py) et Val d'Aube : la rive d'un lac n'y change plus."""
+    liste = os.path.join(RACINE, "simulations", "carte", "villes_figees.json")
+    return [(-4900, 1748, 1652, 9152), *(json.load(open(liste, encoding="utf-8")).values() if os.path.exists(liste) else [])]
+
+
+def texte_rects(liste):
+    return "{" + ",".join(f"{{x0={a:g},x1={b:g},z0={c:g},z1={d:g}}}" for a, b, c, d in liste) + "}"
+
+
 def texte_calmes():
     return "{" + ",".join(f"{{x0={a:g},x1={b:g},z0={c:g},z1={d:g}}}" for a, b, c, d in lire_calmes()) + "}"
 
@@ -169,7 +179,7 @@ def exporter_zone(q, etendue, x0, x1, z0, z1, fichier):
     texte = (f'return{{taille={j1 - j0 + 1},lignes={i1 - i0 + 1},case={case:.6f},gauche={-etendue + j0 * case:.4f},haut={-etendue + i0 * case:.4f},'
              f'etendue={etendue:g},pas={PAS:g},base={BASE_H:g},\nhauteurs={{\n' + "".join(f'"{ch[i:i + 200]}",\n' for i in range(0, len(ch), 200)) + '},\n'
              f'biomes="{coder_suites(np.searchsorted(pb, biomes[s]))}",\n'
-             f'eaux={{rivieres={{{",".join(rivieres)}}},lacs={{{",".join(lacs)}}}}},\nroutes={{{",".join(routes)}}},\ncalmes={texte_calmes()},\n'
+             f'eaux={{rivieres={{{",".join(rivieres)}}},lacs={{{",".join(lacs)}}}}},\nroutes={{{",".join(routes)}}},\ncalmes={texte_calmes()},figes={texte_rects(lire_figes())},\n'
              f'nomsBiomes={{{",".join(chr(34) + slugs[b - 1] + chr(34) for b in pb[1:])}}}}}\n')
     with open(fichier, "w", encoding="utf-8", newline="") as f:
         f.write(texte)
@@ -224,6 +234,8 @@ def main():
            "\teaux = require(\"./carte/Eaux\"),\n\troutes = require(\"./carte/Routes\"),\n"
            "\t-- Terrains à bâtir : le détail fin du sol s'y efface.\n\tcalmes = {\n"
            + "".join(f"\t\t{{ x0 = {a:g}, x1 = {b:g}, z0 = {c:g}, z1 = {d:g} }},\n" for a, b, c, d in lire_calmes()) + "\t},\n"
+           "\t-- Sol définitif : villes figées et Val d'Aube.\n\tfiges = {\n"
+           + "".join(f"\t\t{{ x0 = {a:g}, x1 = {b:g}, z0 = {c:g}, z1 = {d:g} }},\n" for a, b, c, d in lire_figes()) + "\t},\n"
            f"\tnomsBiomes = {{\n{liste}\n\t}},\n}}\n")
     # Un ancien morceau en trop serait envoyé aux joueurs pour rien.
     for f in os.listdir(DEST):

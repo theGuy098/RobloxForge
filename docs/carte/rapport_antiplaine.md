@@ -2,9 +2,9 @@
 
 Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 1024, cellule 129 studs. Pente = dz/dx, quasi plat si pente < 4,5 % (environ 2,6 degrés).
 
-- OK : terrain quasi plat : 9.4 % de la terre (limite 30 %)
+- OK : terrain quasi plat : 9.6 % de la terre (limite 30 %)
 - **ÉCHEC** : plus grande zone plate continue : environ 4.0 min de marche (limite 3 min)
-- OK : plage d'altitude utilisée : 100 % de 20 tranches de 0 à 4,040 studs (limite 70 %)
+- OK : plage d'altitude utilisée : 100 % de 20 tranches de 0 à 4,038 studs (limite 70 %)
 - OK : bordure côtière en montagne : 1 % (le continent est bordé de côtes)
 
 ## Régions (≥ 4 formes de relief à plus de 2 % de leur surface)
@@ -14,10 +14,10 @@ Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 102
 - OK : cote_des_brisants : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,249
 - OK : steppes_d_ocre : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,182
 - OK : mer_de_sable : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 1,821
-- OK : basses_fanges : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,599
+- OK : basses_fanges : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,591
 - OK : terres_de_braise : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude 54 à 4,193
 - OK : couronne_blanche : 8 formes (crête, vallée, plateau, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 4,000
-- OK : verte_demesure : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,530
+- OK : verte_demesure : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,664
 - OK : confins_brises : 7 formes (crête, vallée, versant, falaise, colline, plaine, cuvette) ; altitude -60 à 2,810
 
 ## Rivières
@@ -42,8 +42,8 @@ Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 102
 - plateau : 0.4 %
 - versant : 33.4 %
 - falaise : 14.8 %
-- colline : 34.0 %
-- plaine : 13.4 %
+- colline : 33.8 %
+- plaine : 13.6 %
 - cuvette : 17.3 %
 
 Remarque : la hauteur de la carte est schématique-réelle (max 5,600 studs). L'import terrain Roblox est limité à ±32 000 studs de côté : chaque lieu (option A) est découpé à l'étape 5.

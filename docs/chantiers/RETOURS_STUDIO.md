@@ -46,5 +46,11 @@ Montée avec un vrai personnage, rendu des variantes `RF_`, versions lointaines 
 |---|---|---|---|
 | 1 | auberge (salle, étage, 4 vantaux), forge (atelier, chambre, 2 vantaux), halle, clocher, cloche fêlée | **POSÉ** | 0 pièce traversable, 0 mur invisible, portes libres. Plus de poteau dans la porte, `Wood` à l'endroit : la double face a été retirée. Superbe. |
 | 2 | colombage, longère, perron, ronde, tisserands et leurs vantaux | **POSÉ** | 0 pièce traversable. **À CORRIGER** : longère, pignon de façade latérale (−X) : le mur s'arrête à 18,9 studs, on voit le ciel entre lui et le chaume (capture `docs/captures/pose/9643_longere_et_ronde.jpg`). |
+| 3 | doyenne (meublée), école abîmée (classe), boulanger (meublé), herboriste | **POSÉ** | 0 pièce traversable. Doyenne : une boîte dépasse de 3 studs sous le toit, à 14 studs du sol, vers (15, 13,5, 9) du modèle ; sans gravité. |
+| 4 | apiculteur, chaume haute, veuve au jardin, lavandière | **POSÉ** | 0 pièce traversable. L'arbre fleuri de la veuve reste à poser au point `arbre`. |
+| 5 | sabotier, charretier abîmé, jumelle, pigeonnier, équerre | **POSÉ** | 0 pièce traversable, 0 mur invisible. |
+| 6 | potier (meublé), berger, pêcheur abîmé, charron (meublé), grande ferme | **POSÉ** | 0 pièce traversable. Grange de la ferme : la paille occupe une partie du passage gauche (3 points sur 9). |
+
+Ta relecture (`docs/plans_villes/RELECTURE_STUDIO.md` §1) a été suivie : du côté de la Tour, seulement des toits bas (potier 28 studs, veuve 28, pêcheur 30), la chaume haute est partie au Chemin des Vergers, le charretier à l'entrée du village, la Doyenne contre la place.
 
 Ce qui marche bien : vantaux au pivot, `ouvrable`, embrasures libres, une matière par pièce. Boîtes ajoutées par Studio là où le manifeste laissait un trou : chaînes d'angle, seuils, sillons du potager (12 à l'auberge, 26 à la forge, 25 au colombage, 15 à la longère). Pas besoin de les écrire, `tools/carte/lots_village.py` les calcule.

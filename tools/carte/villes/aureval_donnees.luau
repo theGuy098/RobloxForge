@@ -20,21 +20,23 @@ local lieux = {
 		place = { nom = "Place des Arrivants", x = -760, z = 1450, r = 46 },
 		familles = { ville = 1 }, exclus = {}, largeurs = { 20, 14, 10, 34 },
 		publics = { "relais", "hospice", "caserne", "bains" },
-		axes = { "Montée de la Porte", "Grande Descente", "Rue des Écuries", "Rue des Lanterniers", "Allée de la Tour", "Rue du Rempart", "Chemin de la Porte" },
-		-- Altitudes de raccord : la route figée arrive à 214 en (-942, 1964) ; le seuil de la porte est à 222.
-		departs = { ["Montée de la Porte"] = 222, ["Chemin de la Porte"] = 214.1 },
-		arrivees = { ["Chemin de la Porte"] = 222 },
-		plateaux = { { x = -850, z = 1899, w = 250, d = 74, yaw = 0, y = 222 }, { x = -800, z = 1806, w = 66, d = 66, yaw = 0, y = 215 } },
+		axes = { "Montée de la Porte", "Grande Descente", "Rue des Écuries", "Rue des Lanterniers", "Allée de la Tour", "Bretelle de la Porte" },
+		-- La porte est au fond d'un col taillé dans la crête (y 193, la roche monte à 224 et plus de chaque côté) : la
+		-- bretelle, partie de la Route de la Farine à 53,5, et la montée tiennent ainsi sous 12 %.
+		departs = { ["Montée de la Porte"] = 193, ["Bretelle de la Porte"] = 53.5 },
+		arrivees = { ["Bretelle de la Porte"] = 193 },
+		banquettes = { ["Bretelle de la Porte"] = 5 },
+		plateaux = { { x = -850, z = 1899, w = 150, d = 74, yaw = 0, y = 193 }, { x = -800, z = 1806, w = 62, d = 62, yaw = 0, y = 189 } },
+		rectangle = { x0 = -1920, x1 = -128, z0 = 896, z1 = 2432 },
 		voies = {
 			-- Trois branches à 12 % au plus, chacune sur sa terrasse.
 			{ nom = "Montée de la Porte", rang = 1, points = pts(-850, 1866, -866, 1826, -950, 1802, -1060, 1798, -1160, 1784, -1212, 1742, -1170, 1702, -1070, 1698, -960, 1706, -860, 1696, -800, 1668, -776, 1626, -812, 1592, -900, 1598, -980, 1588, -1010, 1552, -960, 1512, -860, 1484, -760, 1450) },
-			{ nom = "Chemin de la Porte", rang = 1, points = pts(-942, 1964, -908, 1974, -872, 1964, -852, 1936) },
+			{ nom = "Bretelle de la Porte", rang = 1, points = pts(-1883, 2392, -1774, 2371, -1628, 2287, -1490, 2276, -1397, 2294, -1331, 2273, -1252, 2248, -1142, 2140, -1040, 2042, -942, 1966, -908, 1974, -872, 1964, -852, 1936) },
 			{ nom = "Grande Descente", rang = 1, points = pts(-760, 1450, -738, 1380, -745, 1300, -760, 1230, -750, 1160) },
 			-- Couloir de vue vers la Tour de la Guilde (cap 336°), 34 studs, sans arbre.
 			{ nom = "Allée de la Tour", rang = 4, points = pts(-760, 1450, -811, 1336, -862, 1222) },
-			{ nom = "Rue des Écuries", rang = 1, points = pts(-760, 1450, -850, 1420, -940, 1432, -1040, 1410, -1130, 1400, -1240, 1370) },
+			{ nom = "Rue des Écuries", rang = 1, points = pts(-760, 1450, -850, 1420, -940, 1432, -1040, 1410, -1130, 1395, -1240, 1365, -1335, 1335) },
 			{ nom = "Rue des Lanterniers", rang = 2, points = pts(-760, 1450, -690, 1480, -610, 1482, -540, 1510, -470, 1500) },
-			{ nom = "Rue du Rempart", rang = 2, points = pts(-1170, 1702, -1200, 1620, -1190, 1530, -1130, 1400) },
 		},
 		parvis = {},
 		parcs = {
@@ -68,11 +70,11 @@ local lieux = {
 		voies = {
 			{ nom = "Grande Descente", rang = 1, points = pts(-700, -500, -690, -400, -715, -300, -700, -190, -725, -90, -715, 20) },
 			-- Avenue droite, cap 34° : au bout, le dôme de la Bibliothèque.
-			{ nom = "Cours des Savoirs", rang = 4, points = pts(-700, -500, -588, -666, -476, -832, -398, -948) },
+			{ nom = "Cours des Savoirs", rang = 4, points = pts(-700, -500, -588, -666, -476, -832, -336, -1040) },
 			{ nom = "Rue des Libraires", rang = 1, points = pts(-700, -500, -590, -560, -480, -610, -370, -640, -260, -700) },
-			{ nom = "Rue du Pont", rang = 1, points = pts(-700, -500, -800, -520, -900, -510, -1010, -545, -1120, -560, -1230, -600) },
+			{ nom = "Rue du Pont", rang = 1, points = pts(-700, -500, -800, -520, -900, -510, -1010, -545, -1120, -555, -1230, -580, -1330, -581) },
 			{ nom = "Chaussée de la Farine", rang = 1, points = pts(-700, -500, -780, -420, -870, -350, -940, -260, -1040, -190, -1130, -110) },
-			{ nom = "Rue des Orfèvres", rang = 1, points = pts(-700, -500, -720, -610, -760, -710, -750, -820, -800, -930, -790, -1000) },
+			{ nom = "Rue des Orfèvres", rang = 1, points = pts(-700, -500, -720, -610, -760, -710, -750, -820, -800, -910, -836, -984) },
 			{ nom = "Rue du Levant", rang = 1, points = pts(-700, -500, -590, -470, -480, -480, -370, -440, -240, -450) },
 			{ nom = "Cours Neuf", rang = 2, boucle = true, points = pts(-440, -480, -470, -620, -580, -730, -755, -765, -900, -690, -975, -535, -925, -330, -800, -215, -705, -195, -560, -250, -470, -350) },
 		},

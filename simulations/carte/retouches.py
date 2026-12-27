@@ -190,14 +190,20 @@ def retoucher(h, c):
     cible = np.where(land, flou(g, 3.6, land), g)
 
     # Rives des lacs : pleines tout autour, doux glacis. La rive exacte, irrégulière, est dessinée par CarteRelief.
+    # Loin des terrains figés, cette rive s'écarte davantage du cercle (WIDE_BAY) : l'anneau de rive y est plus large.
     bas, plafond = np.full((N, N), -1e9), np.full((N, N), 1e9)
+    liste = os.path.join(ICI, "villes_figees.json")
+    figees = json.load(open(liste, encoding="utf-8")) if os.path.exists(liste) else {}
+    d_fige = np.min([np.maximum(np.maximum(a - xw, xw - b), np.maximum(e - zw, zw - f_)) for a, b, e, f_ in [(zx0, zx1, zz0, zz1), *figees.values()]], axis=0)
+    rive_libre = lisse01(0.0, 900.0, d_fige)
     for lk in c["LACS"]:
         r_, niveau = lk["r"] * JEU, lk["niveau"] * JEU
         d = np.hypot(xw - lk["c"][0] * JEU, zw - lk["c"][1] * JEU) - r_
-        anneau = (d > -0.12 * r_) & land
-        bas = np.where(anneau, np.maximum(bas, niveau + 2.0 - np.maximum(0, d - 0.12 * r_ - 100) * 0.25), bas)
-        plafond = np.where(anneau, np.minimum(plafond, niveau + 4.0 + np.maximum(0, d - 0.10 * r_) * 0.20 + np.maximum(0, d - 0.10 * r_ - 200.0) * 1.2), plafond)
-        d_lac = np.where(np.abs(d) < 0.12 * r_ + 1, np.where(anneau, np.maximum(d_lac, 1.0), d_lac), d_lac)
+        w_ = r_ * (0.12 + 0.20 * rive_libre)
+        anneau = (d > -w_) & land
+        bas = np.where(anneau, np.maximum(bas, niveau + 2.0 - np.maximum(0, d - w_ - 100) * 0.25), bas)
+        plafond = np.where(anneau, np.minimum(plafond, niveau + 4.0 + np.maximum(0, d - 0.85 * w_) * 0.20 + np.maximum(0, d - 0.85 * w_ - 200.0) * 1.2), plafond)
+        d_lac = np.where(np.abs(d) < w_ + 1, np.where(anneau, np.maximum(d_lac, 1.0), d_lac), d_lac)
 
     # 2. Villes : un sol où l'on bâtit. Pente bornée partout, paliers doux, port au ras de l'eau, altitude officielle
     # au centre. Les villes du Val d'Aube (déjà sculptées) n'en sont pas. L'érosion viendra se raccorder autour.
@@ -321,9 +327,14 @@ def retoucher(h, c):
     levre = VOLCAN["levre"] * (1 + 0.18 * fbm(1.8, 20, 80, 98))
     g = np.where(rv < VOLCAN["levre"] * 2.2, np.minimum(g, VOLCAN["fond"] + 380.0 * np.clip(rv / levre, 0, 2.4) ** 2.4), g)
     # Terrasse de la cathédrale : plate sous le bâtiment, au bord rongé, bordée de parois et d'éperons.
-    bord = np.maximum(rectangle(cath["x"], cath["z"], cath["emprise"][0] + 120, cath["emprise"][1] + 120, 90.0) - 150.0 * (1 + fbm(1.9, 18, 80, 90)).clip(0, 2.4), 0)
+    # Au-delà de l'emprise, des épaules inégales descendent en gradins : le massif n'a plus ni angle ni bord droit.
+    brut = np.maximum(rectangle(cath["x"], cath["z"], cath["emprise"][0] + 60, cath["emprise"][1] + 60, 90.0), 0)
+    epaule = np.clip(330.0 + 330.0 * bruit(6, 12) + 130.0 * bruit(2.5, 13), 25.0, 1050.0) * lisse01(120.0, 520.0, hors)
+    bord = np.maximum(brut - epaule, 0)
+    gradin = np.minimum(brut, epaule) * 0.16
+    gradin = gradin + 14.0 * np.sin(gradin / 14.0 * 2 * np.pi) / (2 * np.pi) * 0.9
     raideur = np.clip(1.1 + 0.45 * fbm(1.8, 20, 70, 92), 0.6, 1.9)
-    g = np.where(bord < 1500, np.clip(g, CATHEDRALE_Y - bord * raideur - np.maximum(0, bord - 500) * 3, CATHEDRALE_Y + bord * 0.9), g)
+    g = np.where(bord < 1500, np.clip(g, CATHEDRALE_Y - gradin - bord * raideur - np.maximum(0, bord - 500) * 3, CATHEDRALE_Y - gradin * (brut > 0) + brut * 0.10 + bord * 0.9), g)
     # Mésas des Steppes d'Ocre : tables et gradins de grès.
     steppe = ndi.gaussian_filter((reg == REG_IDS.index("steppes_d_ocre")).astype(float), 5) * land
     champ = fbm(2.3, 5, 30, 100)

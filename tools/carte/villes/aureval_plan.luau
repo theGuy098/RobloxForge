@@ -37,6 +37,24 @@ local function ajouterVoisins(cible, liste, lieu)
 	end
 	return cible
 end
+-- Les routes figées du continent traversent les quartiers : rien ne se bâtit dessus.
+for _, route in carte.routes do
+	local a = nil
+	for x, z, _, l in string.gmatch(route.points, "([^,;]+),([^,;]+),([^,;]+),([^,;]+)") do
+		local c = { x = tonumber(x), z = tonumber(z) }
+		if a then
+			table.insert(troncons, {
+				nom = route.id,
+				x = (a.x + c.x) / 2,
+				z = (a.z + c.z) / 2,
+				w = tonumber(l) + 4,
+				d = VilleGeo.dist(a.x, a.z, c.x, c.z),
+				yaw = math.deg(math.atan2(c.x - a.x, c.z - a.z)),
+			})
+		end
+		a = c
+	end
+end
 local plans = {}
 for _, lieu in Donnees.lieux do
 	local catalogue = {}

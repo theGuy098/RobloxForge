@@ -10,33 +10,33 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 |---|---|---|---|
 | prairie_vallonnee | 558 | 6.6 | OK |
 | bocage_agricole | 354 | 9.3 | OK |
-| foret_feuillus | 706 | 8.2 | OK |
+| foret_feuillus | 695 | 8.2 | OK |
 | foret_coniferes | 45 | 1.7 | petit (< 4 min) |
-| vallee_fluviale | 349 | 6.6 | OK |
-| marais_tempere | 367 | 9.4 | OK |
+| vallee_fluviale | 348 | 6.6 | OK |
+| marais_tempere | 380 | 9.4 | OK |
 | lande_bruyere | 333 | 5.9 | OK |
 | falaises_calcaires | 53 | 4.4 | OK |
 | taiga | 316 | 7.8 | OK |
 | toundra | 116 | 4.0 | petit (< 4 min) |
-| glacier | 33 | 1.6 | petit (< 4 min) |
-| hauts_pics_enneiges | 388 | 8.4 | OK |
+| glacier | 32 | 1.6 | petit (< 4 min) |
+| hauts_pics_enneiges | 392 | 8.9 | OK |
 | foret_givree | 83 | 3.8 | petit (< 4 min) |
 | fjords | 58 | 4.0 | petit (< 4 min) |
 | desert_dunes | 572 | 7.8 | OK |
 | desert_rocheux | 361 | 4.3 | OK |
 | canyons_mesas | 457 | 6.9 | OK |
-| savane | 567 | 8.0 | OK |
+| savane | 568 | 8.0 | OK |
 | steppe | 54 | 3.0 | petit (< 4 min) |
 | oasis | 60 | 3.2 | petit (< 4 min) |
-| salines | 102 | 5.4 | OK |
+| salines | 100 | 5.4 | OK |
 | jungle | 870 | 9.8 | OK |
 | mangrove | 465 | 7.1 | OK |
 | foret_bambous | 313 | 4.7 | OK |
 | archipel_tropical | 0 | - | ponctuel (carte de points) |
-| foret_nuages | 326 | 6.5 | OK |
+| foret_nuages | 323 | 6.5 | OK |
 | volcan_actif | 2 | 0.8 | petit (< 4 min) |
 | plaine_cendres | 247 | 6.1 | OK |
-| champs_geothermiques | 178 | 4.0 | petit (< 4 min) |
+| champs_geothermiques | 177 | 4.0 | petit (< 4 min) |
 | plateau_foudroye | 176 | 8.3 | OK |
 | foret_petrifiee | 143 | 4.6 | OK |
 | cote_rocheuse | 240 | 4.4 | OK |
@@ -48,8 +48,8 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 | foret_champignons | 89 | 4.4 | OK |
 | bois_feerique | 113 | 8.0 | OK |
 | iles_flottantes | 0 | - | ponctuel (carte de points) |
-| terres_corrompues | 611 | 10.1 | OK |
-| champ_bataille_ancien | 260 | 6.3 | OK |
+| terres_corrompues | 614 | 10.1 | OK |
+| champ_bataille_ancien | 257 | 6.0 | OK |
 
 ## Biomes par région (minimum 3)
 

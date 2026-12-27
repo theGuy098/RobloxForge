@@ -29,6 +29,8 @@ export type Data = {
 	},
 	routes: { Line }?,
 	-- Terrains à bâtir : les petites bosses du sol s'y effacent.
+	-- Rectangles dont le sol ne bouge plus : les rives d'un lac y gardent leur dessin d'origine.
+	figes: { { x0: number, x1: number, z0: number, z1: number } }?,
 	calmes: { { x0: number, x1: number, z0: number, z1: number } }?,
 	nomsBiomes: { string },
 }
@@ -61,6 +63,8 @@ local FREEBOARD = 1.2 -- hauteur minimale de la berge au-dessus de l'eau (studs)
 local LAKE_WARP, RIVER_WARP = 26, 7 -- rives irrégulières (studs)
 local RIVER_DEPTH = 6 -- fond minimal au milieu (studs) : moins profonde, l'eau disparaît vue de loin
 local BAY, BAY_SCALE = 0.09, 0.55 -- grandes anses d'un lac, en part de son rayon : jamais un cercle parfait
+local WIDE_BAY = 0.17 -- supplément loin des terrains figés : criques et presqu'îles, visibles jusque sur la carte
+local FROZEN_EDGE = 900 -- distance à un terrain figé où ce supplément atteint sa pleine valeur (studs)
 local CALM_EDGE = 250 -- bordure où le sol d'une ville reprend ses bosses (studs)
 local CALM = 0.22 -- part des bosses gardée sous une ville
 local ISLAND = 150 -- distance à la rive au-delà de laquelle une terre émergée est une île (studs)
@@ -234,6 +238,28 @@ function CarteRelief.new(data: Data): Reader
 		return b + 0.5 * t * (k1 + t * (k2 + t * k3)), 0.5 * (k1 + t * (2 * k2 + 3 * t * k3))
 	end
 
+	local frozen: { { x0: number, x1: number, z0: number, z1: number } } = data.figes or {}
+	-- Écart d'une rive au cercle dessiné : une grande houle, et une seconde plus courte.
+	local function shoreline(x: number, z: number, r: number): number
+		local scale = r * BAY_SCALE
+		local wave = BAY * math.noise(x / scale, z / scale, 13.7)
+		local away = math.huge
+		for _, f in frozen do
+			local ox = math.max(f.x0 - x, x - f.x1, 0)
+			local oz = math.max(f.z0 - z, z - f.z1, 0)
+			away = math.min(away, math.max(ox, oz))
+		end
+		local free = smooth(0, FROZEN_EDGE, away)
+		if free > 0 then
+			wave += free * WIDE_BAY * (math.noise(x / (r * 0.8), z / (r * 0.8), 21.3) + 0.45 * math.noise(
+				x / (r * 0.27),
+				z / (r * 0.27),
+				27.9
+			))
+		end
+		return r * wave
+	end
+
 	-- 1 en pleine nature, CALM au milieu d'une ville.
 	local function rough(x: number, z: number): number
 		local inside = 0
@@ -299,19 +325,17 @@ function CarteRelief.new(data: Data): Reader
 
 		for _, lake in lakes do
 			local dx, dz = x - lake.x, z - lake.z
-			local reach = lake.r * (1 + BAY) + BANK + LAKE_WARP
+			local reach = lake.r * (1 + BAY + WIDE_BAY * 1.3) + BANK + LAKE_WARP
 			if dx * dx + dz * dz < reach * reach then
 				local out = math.sqrt(dx * dx + dz * dz)
 					- lake.r
 					+ LAKE_WARP * math.noise(x / 190, z / 190, 3.3)
-					+ lake.r
-						* BAY
-						* math.noise(x / (lake.r * BAY_SCALE), z / (lake.r * BAY_SCALE), 13.7)
+					+ shoreline(x, z, lake.r)
 				inLake = inLake or out < 0
 				shore = math.min(shore, out)
 				-- Loin des rives, un fond plus haut que l'eau est une île dessinée (Tour de la Guilde).
 				-- Plus près, seule une vraie butte compte : la rive pleine de la grille n'est pas une île.
-				local isle = if out < -ISLAND - lake.r * 0.2 then -3 else 5
+				local isle = if out < -ISLAND - lake.r * 0.35 then -3 else 5
 				if out < -ISLAND and ground > lake.y + isle then
 					if h < lake.y then
 						level, kind = lake.y, "lac"

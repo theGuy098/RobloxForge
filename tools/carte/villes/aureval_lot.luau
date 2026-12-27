@@ -136,6 +136,9 @@ local function cale(v, f)
 end
 local x0, x1 = cale(lieu.centre.x - R, math.floor), cale(lieu.centre.x + R, math.ceil)
 local z0, z1 = cale(lieu.centre.z - R, math.floor), cale(lieu.centre.z + R, math.ceil)
+if lieu.rectangle then
+	x0, x1, z0, z1 = lieu.rectangle.x0, lieu.rectangle.x1, lieu.rectangle.z0, lieu.rectangle.z1
+end
 local nx, nz = (x1 - x0) / VOXEL, (z1 - z0) / VOXEL
 local hauteurs, matieres, eau, mini, maxi = {}, {}, {}, math.huge, -math.huge
 for i = 0, nx - 1 do

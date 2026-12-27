@@ -7,7 +7,8 @@
 --   return E.couloir({ morceaux = "i,k0,k1;...", secondes = 100, debut = 1 })                -- le long d'une route
 --   return E.effacer({ x0 = ..., x1 = ..., z0 = ..., z1 = ... })                             -- remet la zone à vide
 -- Chaque appel rend « à suivre : debut = N » tant qu'il reste du travail. Bords arrondis à 4 studs. Refuse tout ce qui
--- touche au Val d'Aube. Rejouable : ce qui se trouvait là est remplacé. À faire AVANT de poser ou d'aplanir.
+-- touche au Val d'Aube. Ce qui est écrit s'inscrit dans l'attribut `TerrainEcrit` de workspace.Terrain : en jeu,
+-- TerrainContinent ne réécrit ni n'efface jamais ces morceaux. Rejouable : ce qui se trouvait là est remplacé. À faire AVANT de poser ou d'aplanir.
 local Monde = script.Parent or game:GetService("ServerStorage")._Outils_carte.Monde
 local CarteRelief = require(Monde.CarteRelief)
 local CarteSols = require(Monde.CarteSols)
@@ -18,6 +19,8 @@ local Terrain = workspace.Terrain
 local VOXEL, COTE = 4, 128
 local BAS, HAUT = -512, 3072 -- tranche effacée avant l'écriture (studs)
 local VAL = { x0 = -4900, x1 = 1748, z0 = 1652, z1 = 9152 }
+
+local INSCRIT = "TerrainEcrit" -- « i,k0,k1;... » : morceaux de 128 studs sculptés dans la place
 
 local Ecrivain = {}
 local lecteur
@@ -38,6 +41,51 @@ local outils = {
 function Ecrivain.lecteur()
 	lecteur = lecteur or CarteRelief.new(require(Monde.carte))
 	return lecteur
+end
+
+local function lireInscrits()
+	local set = {}
+	for i, k0, k1 in
+		string.gmatch(Terrain:GetAttribute(INSCRIT) or "", "([^,;]+),([^,;]+),([^,;]+)")
+	do
+		for k = tonumber(k0), tonumber(k1) do
+			set[`{i},{k}`] = { tonumber(i), k }
+		end
+	end
+	return set
+end
+
+local function inscrire(set)
+	local liste = {}
+	for _, m in set do
+		table.insert(liste, m)
+	end
+	table.sort(liste, function(a, b)
+		return if a[1] ~= b[1] then a[1] < b[1] else a[2] < b[2]
+	end)
+	local texte, n = {}, 1
+	while n <= #liste do
+		local i, k0, k1 = liste[n][1], liste[n][2], liste[n][2]
+		while liste[n + 1] and liste[n + 1][1] == i and liste[n + 1][2] == k1 + 1 do
+			n += 1
+			k1 += 1
+		end
+		table.insert(texte, `{i},{k0},{k1}`)
+		n += 1
+	end
+	Terrain:SetAttribute(INSCRIT, table.concat(texte, ";"))
+end
+
+-- Un morceau est à nous s'il est entièrement écrit ici, ou si ce qui manque est le Val d'Aube.
+local function marquer(set, r, present)
+	local i, k = r.x0 // COTE, r.z0 // COTE
+	local x0, x1, z0, z1 = i * COTE, (i + 1) * COTE, k * COTE, (k + 1) * COTE
+	if r.z1 == VAL.z0 then
+		z1 = VAL.z0
+	end
+	if r.x0 == x0 and r.x1 == x1 and r.z0 == z0 and r.z1 == z1 then
+		set[`{i},{k}`] = if present then { i, k } else nil
+	end
 end
 
 local function vider(r)
@@ -75,8 +123,9 @@ local function ecrire(r, propre)
 	return m.largeur * m.hauteur * m.profondeur
 end
 
-local function derouler(rects, o, faire)
+local function derouler(rects, o, present, faire)
 	local clock, cases = os.clock(), 0
+	local inscrits = lireInscrits()
 	for index = o.debut or 1, #rects do
 		local r = rects[index]
 		assert(
@@ -84,11 +133,14 @@ local function derouler(rects, o, faire)
 			"cette zone touche au Val d'Aube : refusé"
 		)
 		cases += faire(r) or 0
+		marquer(inscrits, r, present)
 		task.wait()
 		if os.clock() - clock > (o.secondes or 100) and index < #rects then
+			inscrire(inscrits)
 			return `à suivre : debut = {index + 1} sur {#rects} ({math.round(cases / 1e5) / 10} M cases)`
 		end
 	end
+	inscrire(inscrits)
 	return `fini : {#rects} morceaux, {math.round(os.clock() - clock)} s, {math.round(cases / 1e5) / 10} M cases`
 end
 
@@ -96,22 +148,28 @@ local function decouper(o)
 	local x0, x1 = math.round(o.x0 / VOXEL) * VOXEL, math.round(o.x1 / VOXEL) * VOXEL
 	local z0, z1 = math.round(o.z0 / VOXEL) * VOXEL, math.round(o.z1 / VOXEL) * VOXEL
 	local rects = {}
-	for x = x0, x1 - 1, COTE do
-		for z = z0, z1 - 1, COTE do
-			table.insert(rects, { x0 = x, x1 = math.min(x + COTE, x1), z0 = z, z1 = math.min(z + COTE, z1) })
+	-- Découpe sur la grille des morceaux du jeu, quels que soient les bords demandés.
+	for i = x0 // COTE, (x1 - 1) // COTE do
+		for k = z0 // COTE, (z1 - 1) // COTE do
+			table.insert(rects, {
+				x0 = math.max(i * COTE, x0),
+				x1 = math.min((i + 1) * COTE, x1),
+				z0 = math.max(k * COTE, z0),
+				z1 = math.min((k + 1) * COTE, z1),
+			})
 		end
 	end
 	return rects
 end
 
 function Ecrivain.zone(o)
-	return derouler(decouper(o), o, function(r)
+	return derouler(decouper(o), o, true, function(r)
 		return ecrire(r, o.propre)
 	end)
 end
 
 function Ecrivain.effacer(o)
-	return derouler(decouper(o), o, vider)
+	return derouler(decouper(o), o, false, vider)
 end
 
 function Ecrivain.couloir(o)
@@ -126,9 +184,16 @@ function Ecrivain.couloir(o)
 			})
 		end
 	end
-	return derouler(rects, o, if o.effacer then vider else function(r)
-		return ecrire(r, o.propre)
-	end)
+	return derouler(
+		rects,
+		o,
+		not o.effacer,
+		if o.effacer
+			then vider
+			else function(r)
+				return ecrire(r, o.propre)
+			end
+	)
 end
 
 return Ecrivain

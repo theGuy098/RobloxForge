@@ -1,15 +1,364 @@
 {
  "controles": {
+  "braise_cruxmont/brasillon_bains.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "a362ed7952c287456aaf25cdb9ab1a0c521147a5013e7f90158fa140eec77528",
+   "triangles": 24534
+  },
+  "braise_cruxmont/brasillon_forge_kolven.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "a5ffc20f9743aad58b1240c578168f61644b16434835d0ae28fd4a4b1100b623",
+   "triangles": 25131
+  },
+  "braise_cruxmont/brasillon_halle_enclumes.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Roof"
+   ],
+   "erreurs": [
+    "faces : 0.5 % de l'image montre l'envers, vue (1, 0, 0) : Roof (86 %), Glow (14 %)"
+   ],
+   "pieces": 6,
+   "sha256": "4547538770043f741cd100591457e0374e70c5b0414921c926ba9237170c2350",
+   "triangles": 31670
+  },
+  "braise_cruxmont/brasillon_maison_canal.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "4c2e33ebc3527de4c3bc092574da52f22b6ebeea6db7428d842f4c172cc9e735",
+   "triangles": 19449
+  },
+  "braise_cruxmont/brasillon_maison_forgeron.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "94ae79f2b18e23ecd54600d052e4d8d6cac2a40f49fe01fe39be98067c358a7c",
+   "triangles": 19851
+  },
+  "braise_cruxmont/brasillon_maison_haute.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "e001e63dbba4f609a717ea1accd1dc5a4ae8a213dc4a109b6d39e6ca046b947e",
+   "triangles": 18384
+  },
+  "braise_cruxmont/brasillon_maison_jumelle.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "d6524b999150f2164b4b9a83433b262b5b0564ad2c5aaf63485c0ced4698f43a",
+   "triangles": 19561
+  },
+  "braise_cruxmont/brasillon_maison_orgue.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Roof",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 0.4 % de l'image montre l'envers, vue (0, 1, -1) : Glow (98 %), Roof (2 %)"
+   ],
+   "pieces": 6,
+   "sha256": "052e70fd9cc36ae0ecaa43872b43b8b59dc5cafa2af6a10dd4ccfbef7e6dfd17",
+   "triangles": 12281
+  },
+  "braise_cruxmont/brasillon_maison_tablee.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "6ee36dac10ceffac3352ba4097695edd60b02d59a32bfb0ff75fb7b83f395bdf",
+   "triangles": 19555
+  },
+  "braise_cruxmont/canal_chute.glb": {
+   "envers": [
+    "Glow"
+   ],
+   "erreurs": [
+    "faces : 0.8 % de l'image montre l'envers, vue (0, 0, -1) : Glow (100 %)"
+   ],
+   "pieces": 4,
+   "sha256": "08c97210afd11ed97e46cb15dc67a1221ef17abd9d2b5503a37ccc2bda0955a2",
+   "triangles": 1626
+  },
+  "braise_cruxmont/canal_croix.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "568ce2cb311e7f812eee9f1b155852d5ac4d14e79fb6fd992888f14f2f8ae011",
+   "triangles": 3009
+  },
+  "braise_cruxmont/canal_droit.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "0da9ddcf07263ddc5b2bc370a0bb4c36a2d587a749f4359a31f8463db2085c8e",
+   "triangles": 1203
+  },
+  "braise_cruxmont/canal_tete.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "5ae525580e5f153c0188eff2d63174c2659c289a92f8d7121700ff233ad9c776",
+   "triangles": 1040
+  },
+  "braise_cruxmont/canal_virage.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "172284425128a133470dcb8e2074a4ef0b264768b05323a8fd5a546966487a4d",
+   "triangles": 881
+  },
+  "braise_cruxmont/cruxmont_ascenseur_cabine.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "73786d0e5c8fa014d4d39658881b77cfe11a141cea282f81d5be4bb8d8a06498",
+   "triangles": 2140
+  },
+  "braise_cruxmont/cruxmont_ascenseur_contrepoids.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "18e50c964b16ad872017fa066bebad9c3fb2e234ae67d06088436f8e4cc3be9c",
+   "triangles": 788
+  },
+  "braise_cruxmont/cruxmont_ascenseur_tour.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 5,
+   "sha256": "3a02c2d7a690d6b6ec1ec9c8c5646358cd7a2d95fb82c66a19752a5523c442ae",
+   "triangles": 7848
+  },
+  "braise_cruxmont/cruxmont_bouche_mine.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "1b7ff33617a3fb28095bb0fa1d70bc146001bbed3c0cae3da275c5998d5ee6b8",
+   "triangles": 16298
+  },
+  "braise_cruxmont/cruxmont_fonderie_oda.glb": {
+   "envers": [],
+   "erreurs": [
+    "Trim : 15038 triangles, 10000 au plus"
+   ],
+   "pieces": 6,
+   "sha256": "0e2c2dbe9e5c3f9bbd4c469957e55fe5138c1b019bc619543473d49048ed5a87",
+   "triangles": 27524
+  },
+  "braise_cruxmont/cruxmont_maison_chevalement.glb": {
+   "envers": [
+    "Roof",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 0.5 % de l'image montre l'envers, vue (0, 0, -1) : Trim (100 %)"
+   ],
+   "pieces": 6,
+   "sha256": "73b7b0142034523bf47c42b91124945e8cd0d5a4a6841d8e26c78a516b7af866",
+   "triangles": 15884
+  },
+  "braise_cruxmont/cruxmont_maison_double.glb": {
+   "envers": [
+    "Glow",
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 64.4 % de l'image montre l'envers, vue (0, 0, -1) : Stone (93 %), Glow (7 %)"
+   ],
+   "pieces": 6,
+   "sha256": "0e0277bfac943c5a53c978cb05c9f32dc361875653369aee94f42646ddf69875",
+   "triangles": 11086
+  },
+  "braise_cruxmont/cruxmont_maison_echelles.glb": {
+   "envers": [
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 89.5 % de l'image montre l'envers, vue (0, 0, -1) : Stone (100 %)"
+   ],
+   "pieces": 6,
+   "sha256": "3de656f751d194567ed2455c4e8e8107a2b29e27fcc58bdfeb61431324e8342c",
+   "triangles": 13104
+  },
+  "braise_cruxmont/cruxmont_maison_encastree.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "c72fa2e5414f3254ade2394c5ba95001d3b0b033a6dc60eeed7d21b364abb37b",
+   "triangles": 9069
+  },
+  "braise_cruxmont/cruxmont_maison_encorbellement.glb": {
+   "envers": [
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 90.2 % de l'image montre l'envers, vue (0, 0, -1) : Stone (100 %)"
+   ],
+   "pieces": 5,
+   "sha256": "2941ffcfb8d4b0b7ea8799d1720614b8a7e1aa875eb2343ada863338ad72910b",
+   "triangles": 9810
+  },
+  "braise_cruxmont/cruxmont_maison_wagons.glb": {
+   "envers": [
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 90.5 % de l'image montre l'envers, vue (0, 0, -1) : Stone (100 %)"
+   ],
+   "pieces": 6,
+   "sha256": "3ee923fd36952ae8cf578a279af7378e3aaf3204ba444482e1e7b29ec5991736",
+   "triangles": 10826
+  },
+  "braise_cruxmont/muraille_cendre_a.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "97d0077cc04a426e9afac7a670e06834b8822d4d08909e86d69e7e6285eba1ab",
+   "triangles": 7431
+  },
+  "braise_cruxmont/muraille_cendre_b.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "c169ea52206880b91b8641429ff21c83b7643ea630236ea313e00bffa8810a1b",
+   "triangles": 9052
+  },
+  "braise_cruxmont/muraille_cendre_c.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 5,
+   "sha256": "fba8bccdb2136d02fc86996dd0864678bad81cfde88e5379479ae0517142ac2b",
+   "triangles": 13699
+  },
+  "braise_cruxmont/passerelle_droite.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "4536092fbc45252dc44aad8fac000935626c1722bd27c06ffbec5d8fd676d9e3",
+   "triangles": 1802
+  },
+  "braise_cruxmont/passerelle_escalier.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "286c70ab9635bed938ddf36359cf4103cc466e8758a5c0b108099e9b1adee13a",
+   "triangles": 1100
+  },
+  "braise_cruxmont/passerelle_palier.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "2b47d75af0d2a2a3cc968f0f0bde044d2d40372eeba3f4a053998172877c3873",
+   "triangles": 1710
+  },
+  "braise_cruxmont/passerelle_pont.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "9be9e1e003838d482f1d20a0bab0669eaa2bf577d98f71e5011e9feb3dcfd889",
+   "triangles": 3956
+  },
+  "braise_cruxmont/pont_basalte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "34847ed0af128cd5ba05b67e3cad9de50851f9c41f52cd28635a8f31a81ab2fd",
+   "triangles": 2344
+  },
+  "braise_cruxmont/pont_grille.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "9fda20072914edfe768c0af1fe246f80dc73e3869d0b2eff5f625d5e53d0356b",
+   "triangles": 2272
+  },
+  "braise_cruxmont/porte_braise_cadre.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "ed7db982e3dc55712e9c6827d66192d9f2a8fc6958f9948e0afd7df1ecffa1f4",
+   "triangles": 21758
+  },
   "braise_cruxmont/porte_braise_fermee.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "7dce8988572a0fd75a891b1862310fa1dcdafc9ebcf8db3e53b3add61cacabc9",
+   "triangles": 32550
+  },
+  "braise_cruxmont/porte_braise_ouverte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "8e5069d2d050a2c08cd0b563e9ff51f5afdff2aeb43425fc4bdfad3168933a43",
+   "triangles": 33970
+  },
+  "braise_cruxmont/porte_braise_vantail_droit.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "32cd9c0281196444fd62f2857ed9e15ec02ec71400ea964a278165f1bd0fa7e2",
+   "triangles": 5365
+  },
+  "braise_cruxmont/porte_braise_vantail_gauche.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "bb39352e300ff84f183e496810c38743df7bfe6b4cb0441a5844e83bd3e096f5",
+   "triangles": 5430
+  },
+  "braise_cruxmont/rail_butoir.glb": {
    "envers": [
     "Roof"
    ],
    "erreurs": [
-    "faces : 1.1 % de l'image montre l'envers, vue (0, 1, 0) : Roof (100 %)"
+    "faces : 0.6 % de l'image montre l'envers, vue (0, 1, 0) : Roof (100 %)"
    ],
-   "pieces": 6,
-   "sha256": "2864b3064c7f10bff9aa253b4c7b2b945a6e4c8951e9a4093ea4b93cc64db4ce",
-   "triangles": 32182
+   "pieces": 4,
+   "sha256": "afeee07e2dd0356ba9f8539c2bd95318384da8de2e264d377e444e9f26c0201a",
+   "triangles": 1074
+  },
+  "braise_cruxmont/rail_courbe.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "b595aa2f4d039e7385e8f46060c1ebbab2c1366cca9e48d29dae4038dcc8adeb",
+   "triangles": 964
+  },
+  "braise_cruxmont/rail_droit.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "b01d6016a3243437e12622b0fe2763f2f00970ee68513cb3f6342fd2866d3e06",
+   "triangles": 584
+  },
+  "braise_cruxmont/wagonnet_plein.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "30aab3ae0b069a287d9d523bcbf4c1fdb9baf1ce7bf1ffee3c8199d6b19b5ca4",
+   "triangles": 1930
+  },
+  "braise_cruxmont/wagonnet_renverse.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "c6516e09c450ee8adcecb91e51c99e8958ee8a38cb2cc02f3fa1de4a2eb6397a",
+   "triangles": 1932
+  },
+  "braise_cruxmont/wagonnet_vide.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "4cd1224e498fe4f14f0ba91b6f671f55927e73207d9f534910be0206a39e4254",
+   "triangles": 1716
   },
   "brechemoulin/pile_de_sacs.glb": {
    "envers": [],

@@ -20,6 +20,7 @@ local Morceau = require(Shared.logic.TerrainContinentMorceau)
 local TERRAIN = Workspace.Terrain
 -- Un personnage sans sol est tenu sur place : attributs posés sur sa racine.
 local TENU = "TerrainContinentTenu"
+local ECRIT = "TerrainEcrit" -- attribut du terrain : morceaux déjà dans la place
 local ENTREE_MARGE = 6 -- hauteur ajoutée quand un joueur est reposé sur un sol écrit sous lui (studs)
 local SOUS_LE_SOL = 12 -- plus bas que le sol d'autant : le joueur est tombé avant l'écriture (studs)
 
@@ -350,7 +351,13 @@ function TerrainContinent.start()
 		epaisseur = Data.epaisseur,
 		vides = Data.vides,
 	} :: Morceau.Outils
-	file = File.new(Data)
+	-- Villes et couloirs sculptés dans Studio : tools/studio/ecrire_terrain.luau les inscrit sur le terrain lui-même.
+	local reglages: any = table.clone(Data)
+	local ecrit = TERRAIN:GetAttribute(ECRIT)
+	if type(ecrit) == "string" then
+		reglages.couloirs = `{reglages.couloirs};{ecrit}`
+	end
+	file = File.new(reglages)
 	depuisPlan = math.huge
 	connection = RunService.Heartbeat:Connect(battre)
 end

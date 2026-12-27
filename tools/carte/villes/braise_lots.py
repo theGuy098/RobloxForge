@@ -1,0 +1,92 @@
+"""Lots de Brasillon et de Cruxmont : lots_village.py, avec le manifeste d'Atelier traduit à la volée.
+
+    python tools/carte/villes/braise_lots.py controler              contrôle les modèles posés (faces, poids)
+    python tools/carte/villes/braise_lots.py preparer braise_1      prépare un lot de LOTS (voir LISEZMOI_POSE.md)
+    python tools/carte/villes/braise_lots.py noter braise_1_maillages <numéro>
+
+Ce que la traduction ajoute, sans toucher au manifeste : les intérieurs deviennent des modèles, les portes reçoivent un
+pivot (leur passage reste libre), les feux et lampes deviennent des « lumiere », et les toits d'obsidienne une ardoise
+mate (le marbre noir brille).
+"""
+import copy
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import importer_modeles as imp  # noqa: E402
+import lots_village as lv  # noqa: E402
+
+DOMAINE = "braise_cruxmont"
+LOTS = {
+    "braise_1": ["brasillon_maison_canal", "brasillon_maison_forgeron", "brasillon_maison_haute", "brasillon_maison_jumelle",
+                 "brasillon_maison_orgue", "brasillon_maison_tablee"],
+    "braise_2": ["brasillon_forge_kolven", "brasillon_bains", "brasillon_halle_enclumes", "canal_droit", "canal_virage",
+                 "canal_croix", "canal_chute", "canal_tete", "pont_basalte", "pont_grille"],
+    "braise_3": ["porte_braise_fermee", "porte_braise_ouverte", "porte_braise_cadre", "porte_braise_vantail_gauche",
+                 "porte_braise_vantail_droit", "muraille_cendre_a", "muraille_cendre_b", "muraille_cendre_c"],
+    "braise_4": ["cruxmont_maison_encastree", "cruxmont_maison_chevalement", "cruxmont_bouche_mine", "cruxmont_ascenseur_tour",
+                 "cruxmont_ascenseur_cabine", "cruxmont_ascenseur_contrepoids", "rail_droit", "rail_courbe", "rail_butoir",
+                 "wagonnet_vide", "wagonnet_plein", "wagonnet_renverse", "passerelle_droite", "passerelle_escalier",
+                 "passerelle_palier", "passerelle_pont"],
+}
+# Genre du manifeste : (portée, intensité, couleur) de la lampe posée dans Studio.
+LAMPES = {"lampe": (15, 0.8, [255, 178, 104]), "feu": (22, 1.2, [255, 132, 58]), "feu_vivant": (44, 2.0, [255, 132, 58]),
+          "braise": (60, 2.0, [255, 120, 48])}
+MATES = {"Marble": ("Slate", "RF_ardoise")}  # aucun reflet
+TOIT = {(44, 38, 50): [70, 62, 76], (36, 31, 42): [62, 55, 68]}  # la texture d'ardoise assombrit : obsidienne relevée
+
+_origine, _cache = imp.manifeste, {}
+
+
+def traduire(m0):
+    m = copy.deepcopy(m0)
+    for st in m["styles"].values():
+        for p in st.values():
+            if p["matiere"] in MATES:
+                p["matiere"], p["variante"] = MATES[p["matiere"]]
+    sortie = []
+    for x in m["modeles"]:
+        x["points"] = [p for p in x.get("points", []) if isinstance(p, dict)]
+        x["lumieres"] = [{"position": p["pos"], "portee": LAMPES[p["genre"]][0], "intensite": LAMPES[p["genre"]][1],
+                          "couleur": LAMPES[p["genre"]][2]} for p in x["points"] if p["genre"] in LAMPES]
+        dedans = x.pop("interieur", None)
+        dedans = dedans if isinstance(dedans, dict) else None
+        x["portes"] = [{"nom": q["nom"], "position": q["pos"], "rot_z": q.get("rz", 0), "ouvrable": bool(dedans),
+                        "pivot": [q["pos"][0] - q["largeur"] / 2, q["pos"][1], q["pos"][2]]} for q in x.pop("porte", [])]
+        x["couleurs_defaut"] = {k: TOIT.get(tuple(c), c) for k, c in x["couleurs_defaut"].items()}
+        sortie.append(x)
+        if dedans:
+            nom = Path(dedans["fichier"]).stem
+            x["interieur"], x["visitable"] = nom, True
+            base = {k: v["couleur"] for k, v in m["styles"][x["style"]].items()}
+            sortie.append({"nom": nom, "fichier": dedans["fichier"], "style": x["style"], "triangles": dedans["triangles"],
+                           "couleurs_defaut": {k: TOIT.get(tuple(c), c) for k, c in base.items()}, "groupe": x["nom"]})
+    m["modeles"] = sortie
+    return m
+
+
+def manifeste(domaine):
+    if domaine != DOMAINE:
+        return _origine(domaine)
+    if domaine not in _cache:
+        _cache[domaine] = traduire(_origine(domaine))
+    return _cache[domaine]
+
+
+imp.manifeste = manifeste
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1] == "controler":
+        noms = [n for l in LOTS.values() for n in l]
+        noms += [m["interieur"] for m in manifeste(DOMAINE)["modeles"] if m.get("interieur") and m["nom"] in noms]
+        return imp.controler([f"{DOMAINE}/{n}" for n in noms], False)
+    if sys.argv[1] == "preparer":
+        return lv.preparer(sys.argv[2], [f"{DOMAINE}/{n}" for n in LOTS[sys.argv[2]]])
+    sys.argv = ["lots_village.py", *sys.argv[1:]]
+    return lv.main()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

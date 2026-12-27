@@ -1,0 +1,18 @@
+{
+ "braise_cruxmont/cruxmont_maison_encastree.glb": "c72fa2e5414f3254ade2394c5ba95001d3b0b033a6dc60eeed7d21b364abb37b",
+ "braise_cruxmont/cruxmont_maison_chevalement.glb": "73b7b0142034523bf47c42b91124945e8cd0d5a4a6841d8e26c78a516b7af866",
+ "braise_cruxmont/cruxmont_bouche_mine.glb": "1b7ff33617a3fb28095bb0fa1d70bc146001bbed3c0cae3da275c5998d5ee6b8",
+ "braise_cruxmont/cruxmont_ascenseur_tour.glb": "3a02c2d7a690d6b6ec1ec9c8c5646358cd7a2d95fb82c66a19752a5523c442ae",
+ "braise_cruxmont/cruxmont_ascenseur_cabine.glb": "73786d0e5c8fa014d4d39658881b77cfe11a141cea282f81d5be4bb8d8a06498",
+ "braise_cruxmont/cruxmont_ascenseur_contrepoids.glb": "18e50c964b16ad872017fa066bebad9c3fb2e234ae67d06088436f8e4cc3be9c",
+ "braise_cruxmont/rail_droit.glb": "b01d6016a3243437e12622b0fe2763f2f00970ee68513cb3f6342fd2866d3e06",
+ "braise_cruxmont/rail_courbe.glb": "b595aa2f4d039e7385e8f46060c1ebbab2c1366cca9e48d29dae4038dcc8adeb",
+ "braise_cruxmont/rail_butoir.glb": "afeee07e2dd0356ba9f8539c2bd95318384da8de2e264d377e444e9f26c0201a",
+ "braise_cruxmont/wagonnet_vide.glb": "4cd1224e498fe4f14f0ba91b6f671f55927e73207d9f534910be0206a39e4254",
+ "braise_cruxmont/wagonnet_plein.glb": "30aab3ae0b069a287d9d523bcbf4c1fdb9baf1ce7bf1ffee3c8199d6b19b5ca4",
+ "braise_cruxmont/wagonnet_renverse.glb": "c6516e09c450ee8adcecb91e51c99e8958ee8a38cb2cc02f3fa1de4a2eb6397a",
+ "braise_cruxmont/passerelle_droite.glb": "4536092fbc45252dc44aad8fac000935626c1722bd27c06ffbec5d8fd676d9e3",
+ "braise_cruxmont/passerelle_escalier.glb": "286c70ab9635bed938ddf36359cf4103cc466e8758a5c0b108099e9b1adee13a",
+ "braise_cruxmont/passerelle_palier.glb": "2b47d75af0d2a2a3cc968f0f0bde044d2d40372eeba3f4a053998172877c3873",
+ "braise_cruxmont/passerelle_pont.glb": "9be9e1e003838d482f1d20a0bab0669eaa2bf577d98f71e5011e9feb3dcfd889"
+}
