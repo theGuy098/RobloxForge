@@ -6,49 +6,38 @@ from shapely.ops import unary_union
 
 from moteur import Ville, lisser, polygone, tache, troncon
 
-# nom : largeur, profondeur, hauteur, priorité, description
+# nom : largeur, profondeur, hauteur, priorité, description. Un « habillage » change la façade sans refaire la maison.
 MAISONS = {
     "hautepine_maison_racines": (36, 32, 38, "P1", "Maison prise dans les racines d'un arbre tombé : le tronc fait le faîte, porte entre deux racines"),
-    "hautepine_maison_bucheron": (34, 28, 36, "P1", "Rondins, large auvent, tas de bois contre le mur, scie accrochée"),
+    "hautepine_maison_bucheron": (36, 28, 36, "P1", "Rondins, large auvent. Habillages : tas de bois et scie ; atelier ouvert de tonnelier, cercles et douves"),
     "hautepine_maison_bardeaux": (24, 28, 54, "P1", "Étroite et haute, toute en bardeaux gris-vert, fenêtre ronde sous le faîte"),
     "hautepine_maison_pilotis": (32, 26, 40, "P1", "Posée à 6 studs du sol, escalier de bois, plancher au niveau des passerelles"),
     "hautepine_maison_double": (44, 26, 38, "P1", "Deux logis sous un même toit cassé, deux portes, un seul perron"),
-    "hautepine_maison_charbonnier": (30, 26, 30, "P1", "Basse, murs noircis, toit de mottes et de mousse, appentis à sacs"),
-    "hautepine_maison_archer": (32, 26, 40, "P2", "Galerie à l'étage où sèchent des arcs, cible peinte sur le pignon"),
-    "hautepine_maison_tonnelier": (36, 28, 36, "P2", "Façade ouverte en atelier, cercles et douves pendus à l'auvent"),
-    "hautepine_maison_cordiere": (28, 26, 42, "P2", "Longue poutre sortie du pignon, cordes de liber qui en tombent"),
-    "hautepine_maison_miel": (30, 28, 34, "P2", "Ruches de paille dans les niches du mur sud, toit à deux croupes"),
-    "hautepine_maison_balcon": (34, 26, 48, "P2", "Balcon sur les trois côtés, garde-corps en branches tordues"),
-    "hautepine_maison_apprentis": (56, 26, 34, "P2", "Dortoir long à six lucarnes, trois portes, banc continu"),
+    "hautepine_maison_charbonnier": (32, 28, 30, "P1", "Basse, toit de mottes et de mousse qui touche le sol d'un côté. Habillages : murs noircis et sacs ; fougères et jardin"),
+    "hautepine_maison_archer": (34, 26, 44, "P2", "Galerie à l'étage, garde-corps en branches tordues. Habillages : arcs qui sèchent ; linge et fleurs d'ombre"),
+    "hautepine_maison_cordiere": (28, 26, 40, "P2", "Longue poutre sortie du pignon. Habillages : cordes de liber ; paniers d'osier"),
+    "hautepine_maison_miel": (28, 26, 34, "P2", "Petite, toit à deux croupes, niches dans le mur sud. Habillages : ruches de paille ; herbes et paniers de cueillette"),
     "hautepine_maison_tanneur": (38, 30, 34, "P2", "Cadres à peaux contre le mur, cuves sous un auvent"),
-    "hautepine_maison_cueilleuse": (26, 24, 34, "P2", "Petite, couverte de fougères sèches et de paniers"),
-    "hautepine_maison_tronc": (26, 26, 46, "P3", "Creusée dans un tronc debout, toit rond de bardeaux"),
+    "hautepine_maison_tronc": (26, 26, 46, "P2", "Creusée dans un tronc debout, toit rond de bardeaux"),
     "hautepine_maison_trois_toits": (44, 34, 44, "P3", "Trois petits toits qui montent en escalier autour d'une cheminée"),
-    "hautepine_maison_vannier": (28, 24, 32, "P3", "Murs d'osier tressé et de torchis, porche en berceau"),
     "hautepine_maison_conteuse": (30, 30, 40, "P3", "Presque ronde, foyer au centre, banc tout autour"),
     "hautepine_maison_veilleur": (24, 24, 58, "P3", "Tour-logis de guetteur, lanterne verte au sommet"),
-    "hautepine_maison_fougeres": (34, 28, 32, "P3", "Toit vert qui descend jusqu'au sol d'un côté"),
     "hautepine_fumoir": (18, 16, 26, "P2", "Fumoir à gibier, trois sorties de fumée"),
-    "hautepine_remise": (22, 16, 18, "P2", "Remise à bois ouverte, mousse sur le toit"),
-    "hautepine_etable": (40, 26, 28, "P2", "Étable à mules, foin sous le toit"),
+    "hautepine_remise": (24, 18, 20, "P2", "Remise ouverte, mousse sur le toit. Habillages : bois ; foin et mule"),
 }
-POIDS = {"hautepine_maison_racines": .7, "hautepine_maison_tronc": .7, "hautepine_maison_veilleur": .5, "hautepine_maison_apprentis": .5,
-         "hautepine_fumoir": .9, "hautepine_remise": 1.3, "hautepine_etable": .7}
-
-
-def palette(*metiers):
-    """Toutes les maisons, avec trois fois plus de celles du métier de la clairière."""
-    return {n: POIDS.get(n, 1) * (3 if any(k in n for k in metiers) else 1) for n in MAISONS}
+POIDS = {"hautepine_maison_racines": .8, "hautepine_maison_tronc": .9, "hautepine_maison_veilleur": .5, "hautepine_maison_trois_toits": .8,
+         "hautepine_maison_double": .9, "hautepine_fumoir": .8, "hautepine_remise": 1.1}
+PALETTE = {n: POIDS.get(n, 1) for n in MAISONS}
 
 
 CLAIRIERES = {  # nom : (centre x, z, demi-axes, angle, métiers)
-    "Clairière des Scieurs": (-1470, -10775, 62, 46, 70, ("bucheron", "remise", "tonnelier")),
+    "Clairière des Scieurs": (-1470, -10775, 62, 46, 70, ("bucheron", "remise")),
     "Clairière des Chasseurs": (-1330, -10985, 52, 40, -20, ("archer", "fumoir", "tanneur")),
-    "Clairière des Peaux": (-1290, -10560, 46, 34, 30, ("tanneur", "cordiere", "vannier")),
-    "Clairière des Archers": (-745, -10940, 56, 36, -35, ("archer", "cordiere", "balcon")),
-    "Clairière des Ruches": (-760, -10590, 44, 38, 10, ("miel", "cueilleuse", "fougeres")),
+    "Clairière des Peaux": (-1290, -10560, 46, 34, 30, ("tanneur", "cordiere")),
+    "Clairière des Archers": (-745, -10940, 56, 36, -35, ("archer", "veilleur")),
+    "Clairière des Ruches": (-760, -10590, 44, 38, 10, ("miel", "charbonnier")),
     "Clairière du Charbon": (-1080, -11180, 46, 32, 15, ("charbonnier", "remise", "racines")),
-    "Clairière des Conteuses": (-1010, -10480, 38, 30, 60, ("conteuse", "trois_toits", "vannier")),
+    "Clairière des Conteuses": (-1010, -10480, 38, 30, 60, ("conteuse", "trois_toits")),
     "Clairière des Dix": (-500, -10760, 34, 28, 0, ("double", "pilotis")),
 }
 
@@ -106,7 +95,7 @@ def dessiner():
     v.unique("forge_seve", -940, -10705, vers="place", raison="au bord de la route : on entend le marteau avant de voir la place", service="forge", titre="Forge à la sève", recherche=80)
     v.unique("ecurie_brume", -1080, -10590, vers="rue", raison="au bord de la Route de la Sylve, avant la foule", service="ecurie", titre="Écurie de la Brume", recherche=70)
     v.unique("poste_forestiers", -1210, -10350, vers="rue", raison="tient l'entrée sud et regarde la route", service="garde", titre="Poste des forestiers", recherche=70)
-    v.unique("hospice_mousses", -720, -10680, vers=(-760, -10590), raison="au calme, près des ruches et des herbes", service="hospice", titre="Maison des Mousses", recherche=90)
+    v.unique("hospice_mousses", -738, -10652, vers=(-760, -10590), raison="au calme, près des ruches et des herbes", service="hospice", titre="Maison des Mousses", recherche=90)
     v.unique("maison_des_dix_lits", -470, -10800, vers=(-500, -10760), raison="dernière clairière avant la forêt : dix lits vides", service="porte_fermee", titre="Maison des dix lits", recherche=70)
     v.unique("tribune_grande_chasse", -1300, -10925, vers=(-1330, -10985), raison="départ de la Grande Chasse", titre="Tribune de la Grande Chasse", recherche=80, isole=True)
     v.unique("porte_hautepine", -1245, -10288, vers=208, raison="la route passe entre les deux troncs", titre="Porte de la Sylve", recherche=0, sur_rue=True, isole=True)
@@ -151,10 +140,13 @@ def dessiner():
     ville = polygone(tache(-1060, -10790, 640, 520, 0, n=22, irr=.10, graine=7)).intersection(est)  # la rive ouest reste à la forêt
     sentes = v.tisser(ville, 96, 6, "sentier", kp=1.0, boucles=.75, nombre=34, sol="aiguilles et copeaux", prefixe="Sente")
     for n, c in CLAIRIERES.items():
-        v.couronner(n, palette(*c[5]), ecart=(6, 18), doublon=105, tourne=9)
+        vedettes = [m for m in MAISONS if any(k in m for k in c[5])]
+        v.couronner(n, v.assortiment(PALETTE, 8, vedettes, n), ecart=(6, 18), doublon=105, tourne=9)
     axes = ["Rue des Grumes", "Allée de la Grande Chasse", "Route du Gel", "Route de la Sylve"] + [r for r in v.rues if r.startswith("Chemin")]
-    v.border(axes, palette("bucheron", "balcon"), ecart=(6, 26), retrait=(3, 14), tourne=12, forme=ville, doublon=125)
-    v.border(sentes, palette("cueilleuse", "fougeres", "tronc", "pilotis"), ecart=(6, 24), retrait=(3, 12), tourne=16, forme=ville, doublon=115, limite=330 - len(v.lots))
+    for r in axes:
+        v.border([r], v.assortiment(PALETTE, 10, graine=r), ecart=(6, 26), retrait=(3, 14), tourne=12, forme=ville, doublon=118)
+    for r in sentes:
+        v.border([r], v.assortiment(PALETTE, 9, graine=r), ecart=(6, 24), retrait=(3, 12), tourne=16, forme=ville, doublon=112, limite=330 - len(v.lots))
 
     v.elaguer(sentes)
     # Eau : le bief en bois prend la source sur le versant ouest et passe au-dessus de la rivière.
@@ -162,7 +154,7 @@ def dessiner():
     v.infos["ouvrages"] = [{"nom": "Bief des Hérons", "genre": "aqueduc de bois sur pieux", "largeur": 4, "eau": round(s["sol"] + 14.7, 1),
                             "axe": [[round(s["x"] - 30), round(s["z"] - 18)], [round(s["x"] - 150), round(s["z"] - 40)], [-1872, -10877]],
                             "note": "part d'une source à créer sur le versant, sol à 60, passe la rivière et arrive au chenal de la scierie (`eau` du manifeste)"},
-                           {"nom": "Pont du Gel", "genre": "pont de bois couvert", "largeur": 18, "axe": [[-979, -11550], [-998, -11650]], "note": "Route du Gel ; la rivière fait 60 studs de large ici, vers (-990, -11600)"}]
+                           {"nom": "Pont du Gel", "genre": "pont de bois couvert", "largeur": 18, "axe": [[-979, -11550], [-998, -11650]], "note": "Route du Gel ; tablier à 45, portée 56, milieu (-991, -11610) dans `RELIEF_VILLES.md`"}]
 
     v.zone("Pré du Tir", "piste", tache(-680, -11020, 34, 58, 20, graine=4), ferme=False, note="cibles d'écorce, concours de la Grande Chasse")
     v.parcelles("Coupes replantées", tache(-1180, -10290, 190, 60, -20, graine=9), ["bosquet", "bosquet", "tourbe"], 46, 90)
@@ -198,6 +190,7 @@ def dessiner():
     v.point("arrivee", *v.devant("ecurie_brume", 14, 14), "arrivée du passeur")
     v.arrivee = {"x": -1245, "z": -10288, "par": "Route de la Sylve, depuis Auréval"}
     v.infos.update({
+        "croquis": {"x": -1008, "z": -10690, "cap": 338},
         "sous_titre": "La ville qui parle bas : huit clairières sous les grands arbres",
         "couleurs": {"sol": ["#7e9a6a", "#93a874", "#a9b283", "#b5ac86"], "eau": "#4f8a86", "rive": "#234f4c"},
         "cadre": [-1790, -11400, -340, -10130]})

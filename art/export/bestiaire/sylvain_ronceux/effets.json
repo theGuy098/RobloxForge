@@ -1,0 +1,25 @@
+{
+ "attack_sylvain_ronceux": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "RoseG", "offset": [0, 0, 0], "repere": "impact", "delay": 0, "texture": "leaf", "color": [167, 201, 87], "color2": [94, 140, 58], "size": 1.0, "duration": 0.35, "count": 14, "speed": 4},
+  {"kind": "sweep", "anchor": "weapon", "joint": "Fouet3G", "offset": [0, 0, 0], "repere": "impact", "color": [167, 201, 87], "color2": [94, 140, 58], "size": 4.5, "duration": 0.3},
+  {"kind": "burst", "anchor": "weapon", "joint": "RoseG", "offset": [0, 0.2, 0], "repere": "impact", "texture": "leaf", "color": [200, 56, 90], "color2": [244, 231, 197], "size": 0.4, "duration": 0.6, "count": 12, "speed": 6},
+  {"kind": "burst", "anchor": "target", "joint": "RoseG", "offset": [0, 0, 0], "repere": "impact", "texture": "leaf", "color": [94, 140, 58], "color2": [167, 201, 87], "size": 0.5, "duration": 0.4, "count": 10, "speed": 7}
+ ]},
+ "special_sylvain_ronceux": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "MainD", "offset": [0, 0, 0], "repere": "impact", "texture": "smoke", "color": [167, 201, 87], "color2": [94, 140, 58], "size": 6, "duration": 0.55},
+  {"kind": "burst", "anchor": "ground", "joint": "MainD", "offset": [0, 0.1, 0], "repere": "impact", "texture": "shard", "color": [110, 82, 54], "color2": [74, 53, 38], "size": 0.7, "duration": 0.8, "count": 14, "speed": 8},
+  {"kind": "burst", "anchor": "ground", "joint": "MainD", "offset": [0, 0.1, 0], "repere": "impact", "texture": "smoke", "color": [160, 130, 96], "color2": [110, 82, 54], "size": 0.9, "duration": 0.6, "count": 8, "speed": 4},
+  {"kind": "burst", "anchor": "ground", "joint": "MainD", "offset": [0, 0.2, 0], "repere": "impact", "texture": "leaf", "color": [167, 201, 87], "color2": [94, 140, 58], "size": 0.45, "duration": 1.0, "count": 16, "speed": 7},
+  {"kind": "decal", "anchor": "ground", "joint": "Bassin", "offset": [0, 0, 0], "repere": "impact", "delay": 0.1, "texture": "rune", "color": [94, 140, 58], "color2": [167, 201, 87], "size": 5, "duration": 1.4}
+ ]},
+ "death_sylvain_ronceux": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Coeur", "offset": [0, 0, -0.2], "delay": 0.2, "texture": "leaf", "color": [200, 56, 90], "color2": [244, 231, 197], "size": 0.4, "duration": 0.9, "count": 16, "speed": 4},
+  {"kind": "burst", "anchor": "caster", "joint": "Couronne", "offset": [0, 0.3, 0], "delay": 1.1, "texture": "leaf", "color": [167, 201, 87], "color2": [94, 140, 58], "size": 0.45, "duration": 0.7, "count": 18, "speed": 3},
+  {"kind": "burst", "anchor": "ground", "joint": "MainD", "offset": [0, 0.1, 0], "delay": 0.76, "texture": "smoke", "color": [160, 130, 96], "color2": [110, 82, 54], "size": 0.9, "duration": 0.5, "count": 8, "speed": 5},
+  {"kind": "burst", "anchor": "ground", "joint": "Poitrine", "offset": [0, 0.1, 0], "delay": 1.07, "texture": "smoke", "color": [176, 146, 110], "color2": [110, 82, 54], "size": 1.6, "duration": 0.8, "count": 18, "speed": 9}
+ ]},
+ "aura_sylvain_ronceux": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Coeur", "offset": [0, 0, -0.15], "loop": true, "texture": "spark", "color": [200, 56, 90], "color2": [244, 231, 197], "size": 0.2, "duration": 1.6, "count": 4, "speed": 0.8},
+  {"kind": "aura", "anchor": "caster", "joint": "Couronne", "offset": [0, 0.2, 0], "loop": true, "texture": "leaf", "color": [167, 201, 87], "color2": [94, 140, 58], "size": 0.22, "duration": 2.4, "count": 3, "speed": 0.6}
+ ]}
+}

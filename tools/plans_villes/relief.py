@@ -3,7 +3,7 @@
     python tools/plans_villes/relief.py --source <dossier>   refait tous les relevés (tools/plans_villes/relevés/*.npz)
 
 `<dossier>` contient src/shared/logic/CarteRelief.lua et src/shared/data/carte : un dépôt à jour de la session Studio,
-ou un extrait fait sans rien modifier : git archive origin/studio src/shared | tar x -C <dossier>.
+de préférence un extrait hors du dépôt : git archive HEAD src/shared | tar x -C <dossier>.
 Les relevés sont gardés dans le dépôt : dessiner et contrôler un plan ne demande ni lune ni la branche Studio.
 """
 import argparse
@@ -19,7 +19,7 @@ import numpy as np
 ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 RELEVES = ICI / "releves"
-CARTE = RACINE / "docs/plan_directeur/donnees/carte_orrevane.json"
+CARTE = RACINE / "docs/refonte/donnees/carte_orrevane.json"
 PAS = 10
 
 # Rectangle relevé autour de chaque lieu : demi-largeur, en studs.
@@ -117,7 +117,11 @@ def routes_carte(source):
     sortie = {}
     for nom, genre, points in re.findall(r'id = "([^"]+)", type = "([^"]+)", points = "([^"]+)"', texte):
         p = [list(map(float, q.split(","))) for q in points.split(";")]
-        sortie[nom] = {"type": genre, "largeur": p[0][3], "points": [[q[0], q[1]] for q in p]}
+        # Une route est coupée en morceaux là où elle suit une autre route : on les garde tous.
+        r = sortie.setdefault(nom, {"type": genre, "largeur": p[0][3], "morceaux": []})
+        r["morceaux"].append([[q[0], q[1]] for q in p])
+    for r in sortie.values():
+        r["points"] = max(r["morceaux"], key=len)
     return sortie
 
 

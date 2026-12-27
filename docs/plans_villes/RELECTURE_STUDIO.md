@@ -67,7 +67,7 @@ Sources : `cote_plan.py`, `mareval_plan.json`, planche `plan_mareval_large.jpg`.
 
 ## 4. Brèchemoulin
 Plan de l'agent `pose` pas encore poussé. Trois conseils, mesurés sur le relief figé.
-1. **L'entrée de la Cave est annoncée à deux endroits** : (−2864, 4992) dans `DungeonEntrees.lua`, (−3150, 5300) dans `carte_orrevane.json`. Choisir avant de poser : la quête dit « sous son moulin », donc le moulin doit suivre.
+1. **L'entrée de la Cave est tranchée : (−2864, 4992)**, sous le grand moulin (`RELIEF_VILLES.md`). La position (−3150, 5300) de `carte_orrevane.json` est périmée. Le moulin se pose donc au-dessus de cette entrée, et sa porte ne doit pas la boucher.
 2. **Quatre repères sont possibles depuis le carrefour** (−2940, 5060) : Tour de la Guilde (cap 355°), Bibliothèque (25°), Cathédrale (30°) et le grand moulin. Ne rien construire de haut dans les 230 studs au nord et au nord-est.
 3. **Manquent quatre bâtiments** : auberge, forge, écurie de Nell, poste d'Ulric.
 
@@ -75,5 +75,5 @@ Plan de l'agent `pose` pas encore poussé. Trois conseils, mesurés sur le relie
 Bien réglés, mais faits pour l'ancien monde : mauvaises positions, 256 immeubles de capitale pour un village, 179 maisons de séries refusées (`village_*`, `campagne_*`). À ranger comme archives pour que personne ne les repose.
 
 ## 6. Avant de poser
-- Le relief a beaucoup changé cette nuit hors du Val d'Aube : jusqu'à 770 studs autour de Brasillon, 540 à Cruxmont. Aucune ville n'est notée figée dans le dépôt (`villes_figees.json` absent). Recalculer chaque plan après le gel.
+- Depuis cette relecture, le terrain des 14 lieux est figé (`docs/refonte/RELIEF_VILLES.md`). J'ai refait les relevés : seul Auréval a encore bougé, de 1,6 stud en moyenne. Les mesures ci-dessus restent valables ; les pentes d'Auréval sont à reprendre sur le sol final.
 - `relecture.py` se relance en une minute sur tout nouveau plan.

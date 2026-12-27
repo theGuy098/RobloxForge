@@ -16,6 +16,7 @@ from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon
 
 import controle
+import croquis
 
 ENCRE, IVOIRE, OR = "#33261a", "#f6efdf", "#b8801f"
 GENRES = {"principale": "#fff6dc", "secondaire": "#fbeecb", "ruelle": "#f3e2b9", "sentier": "#dcc596", "escalier": "#f7d9b0",
@@ -25,7 +26,7 @@ ZONES = {"ble": "#e3c363", "labour": "#a97f56", "colza": "#ddc94a", "pature": "#
          "cour": "#e6d8b8", "ruine": "#9a8f80", "cimetiere": "#b9b79b", "sechoir": "#cdbb8e", "greve": "#eadcae", "roche": "#9b9084",
          "enclos": "#c9b27a", "piste": "#d8b483", "jardin": "#9cc07a", "bassin": "#7fb3c4", "lave": "#e0601f", "tourbe": "#7a6a4a",
          "roseliere": "#a7a861", "sel": "#f0ece0", "neige": "#ffffff", "carriere": "#b3a28d", "tente": "#d8a878", "lin": "#a9b9d6",
-         "dalle": "#d8cdb8", "place_libre": "#eadfc4"}
+         "dalle": "#d8cdb8", "place_libre": "#eadfc4", "trace": "#dcc08c"}
 ETATS = {"pret": "#b4583a", "a_corriger": "#cf8b45", "ancien": "#8d6f9c", "a_faire": "#4d7ba6"}
 NOMS_ETATS = {"pret": "modèle prêt", "a_corriger": "modèle livré, à corriger", "ancien": "modèle ancien, à refaire", "a_faire": "modèle à fabriquer"}
 
@@ -69,10 +70,13 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
         z0, z1 = z0 - (1750 / k - H) / 2, z1 + (1750 / k - H) / 2
         H = z1 - z0
     lw, hh, colonne, tete = L * k, H * k, 900, 110
-    dpi = 100
-    fig = plt.figure(figsize=((lw + colonne) / dpi, (hh + tete) / dpi), dpi=dpi, facecolor=IVOIRE)
-    W, T = lw + colonne, hh + tete
-    ax = fig.add_axes([0, 0, lw / W, hh / T])
+    dpi, W = 100, lw + colonne
+    bande = W * croquis.hauteur(d) / croquis.CHAMP
+    T = hh + tete + bande
+    fig = plt.figure(figsize=(W / dpi, T / dpi), dpi=dpi, facecolor=IVOIRE)
+    plt.rcParams["font.family"] = "DejaVu Sans"
+    croquis.dessiner(d, p, fig.add_axes([0, 0, 1, bande / T]))
+    ax = fig.add_axes([0, bande / T, lw / W, hh / T])
     ax.set_xlim(x0, x1), ax.set_ylim(z1, z0), ax.axis("off")
     plt.rcParams["font.family"] = "DejaVu Sans"
 
@@ -99,7 +103,7 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
     ax.contour(p.R.X, p.R.Z, m, [.5], colors=[c.get("rive", "#2f6478")], linewidths=1.6, zorder=2)
     for t in d.get("relief", []):
         if t["genre"] == "eau_a_creuser":
-            ax.add_patch(PathPatch(_chemin(Polygon(t["forme"])), fc=t.get("couleur", c.get("eau", "#5f9fb5")), ec="#184a60", lw=1.8, ls="--", zorder=2.2))
+            ax.add_patch(PathPatch(_chemin(Polygon(t["forme"], t.get("trous"))), fc=t.get("couleur", c.get("eau", "#5f9fb5")), ec="#184a60", lw=1.6, zorder=2.2))
         elif t["genre"] == "plateforme":
             ax.add_patch(PathPatch(_chemin(Polygon(t["forme"])), fc="none", ec="#7a3d1a", lw=1.3, ls=(0, (6, 4)), alpha=.75, zorder=3.2))
 
@@ -108,7 +112,7 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
     for z in d.get("zones", []):
         g, coul = z["genre"], ZONES.get(z["genre"], "#d0c49a")
         f = Polygon(z["forme"])
-        ax.add_patch(PathPatch(_chemin(f), fc=coul, ec=ENCRE, lw=.5, alpha=.88, zorder=3))
+        ax.add_patch(PathPatch(_chemin(f), fc=coul, ec=ENCRE if g != "trace" else "none", lw=.5, alpha=.88 if g != "trace" else .55, zorder=3 if g != "trace" else 2.9))
         if g not in vus:
             vus.append(g)
         if g in ("ble", "labour", "vigne", "potager", "lin", "foin", "colza"):
@@ -143,6 +147,12 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
                 ax.add_patch(plt.Circle((x, z), r0 * e, fc=("#3f6b35", "#4a7a3c", "#557f3f")[int(t * 3)] if geant else ("#6b9150", "#78995a", "#5f8a4c")[int(t * 3)],
                                         ec="#2f4a22", lw=.7, alpha=.95, zorder=3.1 + (geant * .05)))
                 ax.add_patch(plt.Circle((x - r0 * e * .25, z - r0 * e * .25), r0 * e * .5, fc="#ffffff", ec="none", alpha=.10, zorder=3.2))
+
+    for q in d.get("lignes_eau", []):
+        a = np.array(q["axe"], float)
+        ax.plot(a[:, 0], a[:, 1], color="white", lw=2.6, ls=(0, (5, 4)), alpha=.85, zorder=2.6)
+        for u in q.get("arrets", []):
+            ax.plot(*u, "o", ms=13, mfc="#1f6f8a", mec="white", mew=2, zorder=7.4)
 
     # Rues : une bordure sombre, puis la chaussée.
     ordre = sorted(d["rues"].items(), key=lambda q: (q[1].get("niveau", 0), q[1]["largeur"]))
@@ -182,8 +192,13 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
         zo = 5 + (l.get("niveau", 0) > 0) * 1.7
         coul = "#b9ab8c" if l.get("decor") else ETATS[m.etat]
         ax.add_patch(PathPatch(_chemin(f), fc=coul, ec=ENCRE if not l.get("unique") else "#000000", lw=2.4 if l.get("unique") else .9, zorder=zo,
-                               alpha=.55 if l.get("sur_rue") and f.area > 9000 else 1))
+                               alpha=.55 if l.get("sur_rue") and f.area > 9000 and not m.contour else 1))
         a, b = m.monde(l["x"], l["z"], l["lacet"], (m.x0, m.z1)), m.monde(l["x"], l["z"], l["lacet"], (m.x1, m.z1))
+        if m.contour and m.largeur > 100:
+            a = b
+        elif m.contour:  # rond : un simple trait devant la porte
+            w = m.largeur * .16
+            a, b = (m.monde(l["x"], l["z"], l["lacet"], (q, max(c_[1] for c_ in m.contour))) for q in (-w, w))
         ax.plot(*zip(a, b), color="#ffe27a", lw=2.6, zorder=zo + .05, solid_capstyle="butt")
         o = m.monde(l["x"], l["z"], l["lacet"], m.porte)
         ax.plot(*o, "o", ms=max(2.5, 3.2 * k), color="#1d120a", zorder=zo + .06)
@@ -264,7 +279,7 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
     ax.text(nx, nz + 32 / k, "N", fontsize=15, weight="bold", ha="center", va="center", zorder=11)
 
     # Titre
-    a2 = fig.add_axes([0, hh / T, 1, tete / T])
+    a2 = fig.add_axes([0, (hh + bande) / T, 1, tete / T])
     a2.set_xlim(0, W), a2.set_ylim(0, tete), a2.axis("off")
     a2.add_patch(plt.Rectangle((0, 0), W, tete, fc=ENCRE))
     a2.text(34, 60, d["nom"], fontsize=36, color=IVOIRE, weight="bold", va="center", family="DejaVu Serif")
@@ -274,7 +289,7 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
             fontsize=14, color="#d8cbb0", va="center", ha="right")
 
     # Légende
-    a3 = fig.add_axes([lw / W, 0, colonne / W, hh / T])
+    a3 = fig.add_axes([lw / W, bande / T, colonne / W, hh / T])
     ns_ = sum(bool(l.get("unique") and not l.get("decor")) for l in p.lots)
     ek = min(1.42, max(1.0, hh / (ns_ * 27 + 900)))  # peu de bâtiments uniques : la légende grossit
     hh, colonne = hh / ek, colonne / ek
@@ -319,6 +334,11 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
         a3.text(62 + (i % 4) * pq, y[0], NOMS_ZONES.get(g, g), fontsize=13, va="center", color=ENCRE)
         if i % 4 == 3 or i == len(vus) - 1:
             y[0] += 25
+    if d.get("lignes_eau"):
+        a3.plot([28, 62], [y[0], y[0]], color="#1f6f8a", lw=5), a3.plot([28, 62], [y[0], y[0]], color="white", lw=2.4, ls=(0, (3, 2)))
+        a3.plot(41 + pc, y[0], "o", ms=12, mfc="#1f6f8a", mec="white", mew=2)
+        a3.text(72, y[0], "ligne de barques", fontsize=12.5, va="center", color=ENCRE), a3.text(62 + pc, y[0], "arrêt de barque", fontsize=12.5, va="center", color=ENCRE)
+        y[0] += 27
     if d.get("arbres"):
         a3.plot(41, y[0], "o", ms=15, mfc="#4a7a3c", mec="#2f4a22")
         a3.plot(41 + pc, y[0], "o", ms=11, mfc="#78995a", mec="#2f4a22")
@@ -373,7 +393,7 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
     return im.size
 
 
-NOMS_ZONES = {"ble": "blé", "pature": "pâture", "arbre_geant": "futaie", "marche": "marché", "cimetiere": "cimetière", "sechoir": "séchoirs",
+NOMS_ZONES = {"trace": "ancien camp", "ble": "blé", "pature": "pâture", "arbre_geant": "futaie", "marche": "marché", "cimetiere": "cimetière", "sechoir": "séchoirs",
               "greve": "grève", "roseliere": "roselière", "carriere": "carrière", "place_libre": "sol libre", "foire": "fête"}
 
 

@@ -46,13 +46,13 @@ class Plan:
     def __init__(self, d, releve, travaux=True):
         self.d = d
         self.R = Relief(releve)
-        self.creux = [Polygon(t["forme"]).buffer(0) for t in d.get("relief", []) if t["genre"] == "eau_a_creuser"]
+        self.creux = [Polygon(t["forme"], t.get("trous")).buffer(0) for t in d.get("relief", []) if t["genre"] == "eau_a_creuser"]
         for t in d.get("relief", []):
             appliquer(self.R, t)
         self.M = dict(modeles.catalogue())
         for n, f in d.get("modeles_a_faire", {}).items():
             self.M[n] = modeles.proposer(n, f["largeur"], f["profondeur"], f["hauteur"], f["role"], f["description"], f["priorite"],
-                                         porte=tuple(f["porte"]) if f.get("porte") else None)
+                                         porte=tuple(f["porte"]) if f.get("porte") else None, ronde=f.get("ronde", False))
         self.M.setdefault("reserve", modeles.proposer("reserve", 46, 40, 30, "réserve", ""))
         self.lots = d["lots"]
         self.formes = [Polygon(self.M[l["nom"]].coins(l["x"], l["z"], l["lacet"])) for l in self.lots]
@@ -97,7 +97,7 @@ def vues(p, points=None, limite=1.0):
         x0, z0, x1, z1 = place.bounds
         points = [q for q in ((x, z) for x in np.linspace(x0, x1, 7) for z in np.linspace(z0, z1, 7)) if place.contains(Point(q))]
     arbre, R, C = STRtree(p.formes), p.R, continent()
-    cibles = [(n, x, z, C.h(x, z) + h, "monde") for n, x, z, h in REPERES]
+    cibles = [(n, x, z, C.h(x, z) + h, "monde") for n, x, z, h in REPERES if n not in p.d.get("reperes_absents", [])]
     for r in p.d.get("reperes_locaux", []):
         cibles.append((r["nom"], r["x"], r["z"], R.h(r["x"], r["z"]) + r["hauteur"], "local"))
     sorties = []
