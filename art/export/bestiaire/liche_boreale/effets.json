@@ -1,0 +1,17 @@
+{
+ "attack_liche_boreale": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Machoire", "texture": "spark", "size": 0.9, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [87, 227, 155], "color2": [180, 108, 255]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Machoire", "repere": "impact", "texture": "spark", "size": 0.53, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [87, 227, 155], "color2": [180, 108, 255]}
+ ]},
+ "special_liche_boreale": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 11.2, "duration": 0.6, "offset": [0, 0, 0], "color": [87, 227, 155], "color2": [180, 108, 255]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "orb", "size": 0.6, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [87, 227, 155], "color2": [180, 108, 255]}
+ ]},
+ "death_liche_boreale": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "spark", "size": 0.9, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [87, 227, 155], "color2": [180, 108, 255]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "spark", "size": 0.53, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [87, 227, 155], "color2": [180, 108, 255]}
+ ]},
+ "aura_liche_boreale": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Corps", "texture": "spark", "size": 0.25, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [87, 227, 155], "color2": [180, 108, 255]}
+ ]}
+}

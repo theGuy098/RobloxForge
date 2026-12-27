@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 87 sur 127
+# Monstres des fiches prêts à installer : 90 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -91,3 +91,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `omega_9` | Confins Brisés et Fêlure | boss | Bipede | 15 | 13718 | 27 | coup_poing, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/omega_9.png), [poses](../../art/preview/bestiaire/omega_9_poses.jpg) | 27/12 |  |
 | `phalene_astrale` | Confins Brisés et Fêlure | légendaire | Volant | 9 | 8922 | 24 | griffes, glissant, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/phalene_astrale.png), [poses](../../art/preview/bestiaire/phalene_astrale_poses.jpg) | 27/12 |  |
 | `meduse_du_neant` | Confins Brisés et Fêlure | légendaire | Flottant | 10 | 6754 | 10 | tentacule, glissant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/meduse_du_neant.png), [poses](../../art/preview/bestiaire/meduse_du_neant_poses.jpg) | 27/12 |  |
+| `liche_boreale` | Couronne Blanche | elite | Flottant | 7.5 | 8077 | 16 | crachat, glissant, rayon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/liche_boreale.png), [poses](../../art/preview/bestiaire/liche_boreale_poses.jpg) | 27/12 |  |
+| `dragon_de_givre` | Couronne Blanche | legendaire | Volant | 9 | 7156 | 14 | morsure, glissant, souffle, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/dragon_de_givre.png), [poses](../../art/preview/bestiaire/dragon_de_givre_poses.jpg) | 27/12 |  |
+| `dragon_roi_des_cimes` | Steppes d'Ocre et cimes | boss | BipedeBestial | 15 | 13504 | 30 | griffes, lourd, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/dragon_roi_des_cimes.png), [poses](../../art/preview/bestiaire/dragon_roi_des_cimes_poses.jpg) | 27/12 |  |

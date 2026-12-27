@@ -1,0 +1,18 @@
+{
+ "id": "dragon_de_givre",
+ "morphotype": "Volant",
+ "taille": 9,
+ "rang": "legendaire",
+ "style": {
+  "m1": "morsure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "souffle",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "plongeon",
+   "effet": "gel"
+  }
+ }
+}

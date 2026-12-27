@@ -1,0 +1,37 @@
+{
+ "id": "dragon_de_givre",
+ "morphotype": "Volant",
+ "rang": "legendaire",
+ "hauteur": 9,
+ "triangles": 7156,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 3.1597, -0.7962], "c0": [0.0, 3.1597, -0.7962]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 6.5967, -2.4309], "c0": [0.0, 3.437, -1.6347]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.7125, 3.998, -1.2992], "c0": [-0.7125, 0.8383, -0.503]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.7125, 3.998, -1.2992], "c0": [0.7125, 0.8383, -0.503]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.6706, 2.9921, 0.2516], "c0": [-0.6706, -0.1676, 1.0478]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.6706, 2.9921, 0.2516], "c0": [0.6706, -0.1676, 1.0478]},
+  {"nom": "Queue", "parent": "Corps", "pivot": [0.0, 2.9083, 0.7965], "c0": [0.0, -0.2514, 1.5927]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-2.7663, 6.2614, -0.7124], "c0": [-2.0538, 2.2634, 0.5868]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [2.7663, 6.2614, -0.7124], "c0": [2.0538, 2.2634, 0.5868]},
+  {"nom": "Machoire", "parent": "Tete", "pivot": [0.0, 6.5762, -2.7377], "c0": [0.0, -0.0205, -0.3068]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_dragon_de_givre__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 104, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [1.971, 5.0431, -0.5599], "taille": [2.96, 3.444, 2.0083]},
+  {"nom": "Monstre_dragon_de_givre__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 104, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [-1.971, 5.0431, -0.5599], "taille": [2.96, 3.444, 2.0083]},
+  {"nom": "Monstre_dragon_de_givre__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 547, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [4.9351, 5.4709, -0.4097], "taille": [4.6219, 4.8797, 1.759]},
+  {"nom": "Monstre_dragon_de_givre__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 547, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [-4.9351, 5.4709, -0.4097], "taille": [4.6219, 4.8797, 1.759]},
+  {"nom": "Monstre_dragon_de_givre__Corps__lueur", "articulation": "Corps", "role": "lueur", "triangles": 228, "materiau": "Neon", "couleur": [183, 241, 255], "centre": [0.0, 5.2788, -1.1383], "taille": [1.0219, 3.6252, 3.6349]},
+  {"nom": "Monstre_dragon_de_givre__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2732, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [0.0, 3.4706, -1.0904], "taille": [3.2216, 6.8876, 4.3822]},
+  {"nom": "Monstre_dragon_de_givre__Machoire__lueur", "articulation": "Machoire", "role": "lueur", "triangles": 66, "materiau": "Neon", "couleur": [183, 241, 255], "centre": [-0.0069, 5.5497, -3.4719], "taille": [0.9809, 1.5735, 1.4388]},
+  {"nom": "Monstre_dragon_de_givre__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 223, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [0.0, 6.032, -3.4843], "taille": [0.8064, 1.4541, 2.1245]},
+  {"nom": "Monstre_dragon_de_givre__Queue__lueur", "articulation": "Queue", "role": "lueur", "triangles": 124, "materiau": "Neon", "couleur": [183, 241, 255], "centre": [-1.2487, 2.9556, 2.8288], "taille": [2.7916, 1.5753, 4.0403]},
+  {"nom": "Monstre_dragon_de_givre__Queue__peau", "articulation": "Queue", "role": "peau", "triangles": 617, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [-1.0079, 2.9211, 2.6929], "taille": [3.5159, 2.2198, 4.5893]},
+  {"nom": "Monstre_dragon_de_givre__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 520, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [1.083, 1.6386, 0.139], "taille": [1.437, 3.2772, 2.0097]},
+  {"nom": "Monstre_dragon_de_givre__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 520, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [-1.087, 1.6347, 0.139], "taille": [1.4081, 3.2694, 2.0097]},
+  {"nom": "Monstre_dragon_de_givre__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [183, 241, 255], "centre": [0.0, 7.596, -3.2833], "taille": [1.9249, 1.2581, 0.9723]},
+  {"nom": "Monstre_dragon_de_givre__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 788, "materiau": "SmoothPlastic", "texture": "dragon_de_givre.png", "centre": [0.0, 7.5655, -2.2263], "taille": [3.8862, 2.8691, 5.5225]}
+ ]
+}

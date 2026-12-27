@@ -1,4 +1,4 @@
-"""Kitsune sakura (fiche 03, boss) : renard blanc assis, neuf queues en éventail à pointes roses, masque porté de côté, corde rouge et blanche à grelot."""
+"""Kitsune sakura (fiche 03, boss) : renard rose tendre assis, neuf queues en éventail à pointes roses, masque porté de côté, corde rouge et blanche à grelot."""
 import math
 
 from outils_express import *
@@ -6,13 +6,14 @@ from outils_express import *
 ID, MORPHOTYPE, HAUTEUR, TRIANGLES, RANG = "kitsune_sakura", "Quadrupede", 8, 8400, "boss"
 ARTICULATIONS_EN_PLUS = {"QueuesG": "Queue1", "QueuesD": "Queue1"}
 MATIERES = {
-    "blanc": {"hex": "#FFF4F1", "matiere": "peau"},
+    "robe": {"hex": "#FFC6D6", "matiere": "peau"},
+    "blanc": {"hex": "#FFF6EC", "matiere": "peau"},
     "masque": {"hex": "#FFF4F1", "matiere": "os"},
-    "rose": {"hex": "#FF9EBB", "matiere": "peau"},
+    "rose": {"hex": "#F26C92", "matiere": "peau"},
     "framboise": {"hex": "#C93C63", "matiere": "tissu"},
     "nuit": {"hex": "#2E2A4F", "matiere": "cuir"},
     "or": {"hex": "#E8B54A", "matiere": "metal"},
-    "iris": {"hex": "#D98E16", "matiere": "cristal"},
+    "iris": {"hex": "#E8A01C", "matiere": "cristal"},
     "feu": {"hex": "#7FE3FF", "matiere": "lueur"},
     "ivoire": {"hex": "#FFFFFF", "matiere": "os"},
 }
@@ -25,61 +26,73 @@ def peau(m, x, z, dec=0.0):
 
 def tete(m):
     with m.art("Tete"):
-        L(m, courbe([((0, -.05, 5.6), .65, .62), ((0, -.55, 5.68), 1.22, 1.05), ((0, -1.15, 5.62), 1.22, .98), ((0, -1.7, 5.34), .94, .68), ((0, -2.15, 5.13), .54, .39),
-                     ((0, -2.5, 5.1), .25, .21), ((0, -2.68, 5.11), .1, .1)], k=2), "blanc", n=12, cote=(1, 0, 0), fin="rond")
-        m.bloc("nuit", (0, -2.72, 5.22), (.19, .14, .14), n=8)
-        # sourire : ligne sombre relevée aux commissures
+        # crâne rond et gros : rose tendre dessus, crème dessous
+        L(m, courbe([((0, .2, 5.75), .55, .55), ((0, -.3, 5.85), 1.28, 1.14), ((0, -.95, 5.86), 1.48, 1.22), ((0, -1.55, 5.76), 1.28, 1.04), ((0, -1.93, 5.62), .76, .66),
+                     ((0, -2.07, 5.55), .2, .2)], k=2), lambda f: "blanc" if f.h < -.45 else "robe", n=12, cote=(1, 0, 0), fin="rond")
+        # joues pleines
         with m.miroir():
-            tube(m, "nuit", [(0, -2.68, 4.98), (.17, -2.5, 4.9), (.38, -2.25, 4.9), (.56, -1.98, 5.03)], [.045, .045, .04, .012], n=4)
-            # joues en mèches pointues
-            for base, d, lg, larg in (((.95, -.85, 5.35), (1, .15, -.12), 1.05, .34), ((.9, -.75, 5.05), (.85, .15, -.55), .9, .3), ((.62, -.85, 4.85), (.45, -.1, -.9), .7, .24),
-                                      ((1.0, -.6, 5.75), (1, .5, .1), .75, .27)):
+            m.bloc("blanc", (.86, -1.27, 5.23), (.66, .6, .42), n=8, k=3)
+            for base, d, lg, larg in (((1.25, -1.0, 5.35), (1, .2, -.05), .78, .34), ((1.1, -.95, 5.05), (.85, .2, -.5), .66, .28)):
                 meche(m, "blanc", base, d, lg, larg, .17, leve=.08, n=4)
-            # oeil doré en amande, grand, cerné de sombre et étiré vers la tempe
-            y = sur_peau(m, (.6, -7, 5.72), (0, 1, 0))[0]
-            m.oeil((.6, y.y - .02, 5.72), (.3, -1, .08), .36, .4, incl=.14, iris="iris", contour="nuit", pupille="nuit", reflet="ivoire", fente=False, cerne=1.22)
-            m.bloc("ivoire", peau(m, .52, 5.84, .14), (.09, .05, .09), n=6)
-            tube(m, "framboise", [peau(m, .9, 5.86, .06), peau(m, 1.04, 6.0, .06), peau(m, 1.14, 6.13, .03)], [.075, .055, .01], n=4)
-            tube(m, "nuit", [peau(m, .2, 6.06, .05), peau(m, .5, 6.21, .06), peau(m, .9, 6.2, .05)], [.015, .045, .012], n=4)
-            # fard rose sous les yeux : deux traits
-            for k in range(2):
-                tube(m, "rose", [peau(m, .72 + .2 * k, 5.34 - .02 * k, .02), peau(m, .86 + .2 * k, 5.2 - .02 * k, .02)], [.06, .025], n=5)
-        # losange rose du front
-        c = peau(m, 0, 6.3, .05)
-        m.plaque("rose", [c + V((0, -.04, .36)), c + V((.15, 0, .02)), c + V((0, -.08, -.26)), c + V((-.15, 0, .02))], .07, normale=(0, -1, .45))
-        # mèches du toupet et de la nuque
-        for x, z, lg in ((0, 6.62, .6), (-.35, 6.55, .45), (.35, 6.55, .45)):
-            meche(m, "blanc", (x, -.45, z), (x * .5, .7, .6), lg, .22, .14, n=5)
-        # grandes oreilles triangulaires à coeur rose
+        # museau court
+        m.bloc("blanc", (0, -1.98, 5.27), (.55, .55, .34), n=10, k=3)
+        m.bloc("nuit", (0, -2.52, 5.45), (.17, .12, .12), n=8)
+        # grands yeux ronds ambre, reflets blancs, paupière douce
+        for sg in (1, -1):
+            n_ = V((sg * .3, -1, .04)).normalized()
+            t = sur_peau(m, (sg * .66, -7, 5.92), (0, 1, 0))
+            c = V((sg * .66, t[0].y if t else -2.0, 5.92))
+            u = V((0, 0, 1)) - n_ * n_.z
+            u.normalize()
+            x = u.cross(n_) * sg
+            if x.x * sg < 0:
+                x = -x
+            revolution(m, ["nuit", "nuit", "iris", "nuit"], [(.41, -.2), (.41, .07), (.35, .13), (.23, .17), (0, .19)], n=12, axe=n_, centre=c)
+            m.bloc("ivoire", c + n_ * .21 + u * .13 + x * .11, (.11, .08, .11), n=7)
+            m.bloc("ivoire", c + n_ * .2 - u * .13 - x * .1, (.055, .05, .055), n=5)
+            Q = lambda a, rr, d: c + x * math.cos(a) * rr + u * math.sin(a) * rr + n_ * d
+            tube(m, "nuit", [Q(2.7, .4, .1), Q(2.0, .42, .14), Q(1.2, .41, .16), Q(.55, .44, .13), Q(.25, .62, .0)], [.02, .05, .065, .075, .012], n=5)
         with m.miroir():
-            L(m, [((.68, -.55, 6.35), .56, .3), ((.9, -.52, 6.95), .46, .24), ((1.14, -.45, 7.55), .25, .14), ((1.34, -.4, 8.1), .02, .02)], "blanc", n=8, debut="plat", fin="pointe")
-            m.plaque("rose", [(.5, -.92, 6.62), (1.0, -.9, 6.62), (1.13, -.7, 7.3), (1.27, -.52, 7.88), (.85, -.74, 7.3)], .08, normale=(.1, -1, .2))
-            m.plaque("framboise", [(.68, -.99, 6.68), (.92, -.98, 6.68), (1.03, -.82, 7.22)], .05, normale=(.1, -1, .2))
-            meche(m, "blanc", (.62, -.88, 6.5), (.3, -.1, 1), .55, .16, .1, n=4)
+            # fard rose sous les yeux
+            tube(m, "rose", [peau(m, .72, 5.43, .03), peau(m, .9, 5.4, .04), peau(m, 1.08, 5.42, .02)], [.04, .085, .03], n=5)
+        # petit sourire
+        tube(m, "nuit", [peau(m, 0, 5.36, .02), peau(m, 0, 5.2, .02)], [.03, .03], n=4)
+        with m.miroir():
+            tube(m, "nuit", [peau(m, 0, 5.2, .02), peau(m, .13, 5.11, .02), peau(m, .25, 5.14, .02), peau(m, .33, 5.23, .02)], [.035, .038, .032, .012], n=4)
+        # losange rose du front
+        c = peau(m, 0, 6.6, .05)
+        m.plaque("rose", [c + V((0, -.02, .3)), c + V((.14, 0, 0)), c + V((0, -.08, -.22)), c + V((-.14, 0, 0))], .07, normale=(0, -1, .5))
+        # toupet
+        for x, z, lg in ((0, 6.98, .55), (-.35, 6.9, .42), (.35, 6.9, .42)):
+            meche(m, "robe", (x, -.6, z), (x * .5, .6, .6), lg, .22, .14, n=4)
+        # grandes oreilles à coeur rose
+        with m.miroir():
+            L(m, [((.78, -.7, 6.7), .58, .3), ((1.05, -.66, 7.3), .47, .23), ((1.32, -.6, 7.88), .26, .14), ((1.52, -.55, 8.4), .02, .02)], "robe", n=8, debut="plat", fin="pointe")
+            m.plaque("rose", [(.62, -1.08, 6.98), (1.12, -1.04, 6.98), (1.3, -.84, 7.62), (1.45, -.67, 8.18), (.99, -.9, 7.64)], .08, normale=(.1, -1, .2))
+            meche(m, "blanc", (.74, -1.08, 6.85), (.3, -.1, 1), .58, .17, .1, n=4)
         # bandeau rouge du masque
-        pts = []
-        for x, z in ((-1.18, 5.98), (-.9, 6.3), (-.5, 6.52), (0, 6.68), (.4, 6.7), (.75, 6.62)):
-            pts.append(peau(m, x, z, .06))
-        tube(m, "framboise", [V((-1.2, -.5, 5.9))] + pts, .085, n=5, cote=(0, 0, 1))
-    m.pivot("Machoire", (0, -1.4, 4.95))
+        pts = [peau(m, x, z, .06) for x, z in ((-1.3, 6.35), (-.95, 6.68), (-.5, 6.86), (0, 6.94), (.45, 6.93), (.85, 6.8))]
+        tube(m, "framboise", [V((-1.42, -.7, 6.2))] + pts, .08, n=5, cote=(0, 0, 1))
+    m.pivot("Machoire", (0, -1.4, 5.1))
     with m.art("Machoire"):
-        L(m, [((0, -1.3, 4.86), .52, .2), ((0, -1.9, 4.86), .34, .16), ((0, -2.36, 4.92), .15, .09)], "blanc", n=8, cote=(1, 0, 0))
+        L(m, [((0, -1.35, 4.96), .55, .22), ((0, -1.9, 4.98), .36, .17), ((0, -2.22, 5.02), .16, .1)], "blanc", n=8, cote=(1, 0, 0))
 
 
 def masque(m):
     """Masque de renard porté de biais sur le côté gauche du crâne."""
-    N = V((.34, -1, .24)).normalized()
-    X = V((1, .34, 0))
+    N = V((.5, -1, .34)).normalized()
+    X = V((1, .5, 0))
     X = (X - N * X.dot(N)).normalized()
     Z = X.cross(N).normalized()
     if Z.z < 0:
         Z = -Z
-    r = -.3
+    r = -.38
     X, Z = X * math.cos(r) + Z * math.sin(r), Z * math.cos(r) - X * math.sin(r)
-    c = V((1.12, -1.7, 6.78))
+    c = V((1.36, -1.5, 7.28))
     P = lambda u, v, d=0.0: c + X * u * 1.28 + Z * v * 1.22 + N * d
     with m.art("Tete"):
         tour = [(-.66, .42), (-.34, .56), (0, .5), (.34, .56), (.66, .42), (.7, -.02), (.42, -.4), (.14, -.74), (0, -.8), (-.14, -.74), (-.42, -.4), (-.7, -.02)]
+        m.plaque("framboise", [P(u * 1.11, v * 1.09, -.1) for u, v in tour], .16, normale=N)
         m.plaque("masque", [P(u, v) for u, v in tour], .3, normale=N)
         m.plaque("masque", [P(u * .8, v * .8, .2) for u, v in tour], .14, normale=N)
         for s in (1, -1):
@@ -101,7 +114,7 @@ def corde(m):
     """Corde sacrée torsadée autour du cou, noeud sur le côté droit, grelot d'or."""
     centre = lambda a: V((math.cos(a) * 1.0, -.72 + math.sin(a) * .92, 4.52 + math.sin(a) * .34))
     with m.art("Cou"):
-        N = 34
+        N = 30
         for k, role in ((0, "framboise"), (1, "blanc")):
             pts = []
             for i in range(N + 1):
@@ -131,7 +144,7 @@ def corde(m):
 def corps(m):
     with m.art("Poitrine"):
         L(m, courbe([((0, -.35, 2.3), .72, .7), ((0, -.62, 3.15), .98, .92), ((0, -.62, 3.95), .86, .8), ((0, -.62, 4.6), .66, .62), ((0, -.75, 5.1), .55, .52)], k=2),
-          "blanc", n=12, cote=(1, 0, 0))
+          "robe", n=12, cote=(1, 0, 0))
         # poitrail en touffes à chevrons
         for z, rx, nb, lg, y in ((4.1, .7, 5, .95, -1.28), (3.6, .66, 4, .9, -1.45), (3.1, .45, 3, .8, -1.42)):
             for i in range(nb):
@@ -140,20 +153,21 @@ def corps(m):
     with m.art("Cou"):
         collerette(m, "blanc", (0, -.62, 4.8), (0, .3, -1), .72, .7, 9, .5, .22, .12, ouverture=.6, n=4)
     with m.art("Colonne"):
-        L(m, courbe([((0, .85, 1.3), .8, .75), ((0, .4, 2.05), .86, .82), ((0, -.2, 2.85), .8, .8), ((0, -.55, 3.4), .72, .72)], k=2), "blanc", n=12, cote=(1, 0, 0))
+        L(m, courbe([((0, .85, 1.3), .8, .75), ((0, .4, 2.05), .86, .82), ((0, -.2, 2.85), .8, .8), ((0, -.55, 3.4), .72, .72)], k=2), "robe", n=12, cote=(1, 0, 0))
     with m.art("Bassin"):
-        m.bloc("blanc", (0, .85, 1.35), (1.02, 1.0, .95), n=12, k=4)
+        m.bloc("robe", (0, .85, 1.35), (1.02, 1.0, .95), n=12, k=4)
 
 
 def pattes(m):
     with m.miroir():
         e, k, p = V((.62, -.95, 3.2)), V((.68, -1.3, 1.75)), V((.72, -1.42, .42))
         with m.art("EpauleAvG"):
-            L(m, [(e + V((-.1, .25, .45)), .3, .34), (e, .46, .52), (e.lerp(k, .5), .36, .4), (k, .35, .37)], "blanc", n=10)
-            meche(m, "blanc", e + V((.3, 0, -.2)), (.4, .25, -.9), .9, .26, .14, n=5)
+            L(m, [(e + V((-.1, .25, .45)), .3, .34), (e, .46, .52), (e.lerp(k, .5), .36, .4), (k, .35, .37)], "robe", n=10)
+            meche(m, "robe", e + V((.3, 0, -.2)), (.4, .25, -.9), .9, .26, .14, n=5)
         with m.art("CoudeAvG"):
+            m.bloc("robe", k, (.37, .39, .39), n=8)
             L(m, [(k + V((0, 0, .15)), .35, .37), (k.lerp(p, .5), .32, .34), (p, .31, .33)],
-              lambda f: "rose" if f.t > .7 else "blanc", n=10)
+              lambda f: "rose" if f.t > .45 else "robe", n=10)
             for z, role in ((.93, "or"), (.78, "framboise")):
                 q = k.lerp(p, (k.z - z) / (k.z - p.z))
                 tube(m, role, [q + V((math.cos(a) * .36, math.sin(a) * .37, 0)) for a in [i / 10 * math.tau for i in range(11)]], .075, n=4, cote=(0, 0, 1))
@@ -163,11 +177,11 @@ def pattes(m):
                 meche(m, "rose", (.72 + (i - 1) * .2, -1.6, .5), ((i - 1) * .1, .05, 1), .42 if i == 1 else .3, .12, .1, n=4)
         h, g = V((.82, .72, 1.6)), V((1.16, -.05, 1.15))
         with m.art("HancheAr" + "G"):
-            L(m, courbe([(h + V((-.15, .25, .45)), .35, .45), (h, .58, .85), (h.lerp(g, .55) + V((.1, 0, -.1)), .55, .75), (g, .34, .45)], k=2), "blanc", n=10)
+            L(m, courbe([(h + V((-.15, .25, .45)), .35, .45), (h, .58, .85), (h.lerp(g, .55) + V((.1, 0, -.1)), .55, .75), (g, .34, .45)], k=2), "robe", n=10)
             for i, (dz, dy) in enumerate(((.55, .5), (.05, .65), (-.45, .55))):
-                meche(m, "blanc", h + V((.25, dy, dz)), (.35, .9, -.25), .65, .24, .14, n=5)
+                meche(m, "robe", h + V((.25, dy, dz)), (.35, .9, -.25), .65, .24, .14, n=5)
         with m.art("GenouArG"):
-            L(m, [(g, .34, .4), (V((1.12, .15, .5)), .28, .3), (V((1.1, -.35, .32)), .24, .25)], "blanc", n=9)
+            L(m, [(g, .34, .4), (V((1.12, .15, .5)), .28, .3), (V((1.1, -.35, .32)), .24, .25)], "robe", n=9)
         with m.art("PatteArG"):
             m.patte("rose", (1.1, -.62, 0), .34, .95, .5, griffes="framboise", doigts=3, gl=.18)
 
@@ -181,15 +195,13 @@ def queue(m, ang, lg, dy, gros=1.0):
         n = -n
     b = V((0, 1.25, 1.55))
     Q = lambda t, w, y: b + d * lg * t + n * w + V((0, y, 0))
-    pts = [(Q(0, 0, 0), .25), (Q(.2, -.18, dy * .5), .36), (Q(.42, -.28, dy), .58 * gros), (Q(.62, -.12, dy), .72 * gros),
-           (Q(.8, .14, dy), .6 * gros), (Q(.93, .42, dy), .32 * gros), (Q(1.02, .74, dy), .02)]
-    pts = [(p, q * (1.1 if q > .1 else 1)) for p, q in pts]
-    S = courbe([(p, r, r * .72) for p, r in pts], k=2)
+    pts = [(Q(0, 0, 0), .28), (Q(.2, -.18, dy * .5), .46), (Q(.42, -.26, dy), .78 * gros), (Q(.62, -.12, dy), .96 * gros),
+           (Q(.8, .12, dy), .82 * gros), (Q(.93, .38, dy), .44 * gros), (Q(1.02, .7, dy), .02)]
+    S = courbe([(p, r, r * .84) for p, r in pts], k=2)
     nb = len(S) - 1
-    L(m, S, lambda f: "rose" if f.t > .68 else "blanc", n=8, debut="rond", fin="pointe", cote=(0, 1, 0))
+    L(m, S, lambda f: "rose" if f.t > .86 else "blanc" if f.t > .68 or (f.t > .62 and f.i % 2) else "robe", n=8, debut="rond", fin="pointe", cote=(0, 1, 0))
     # deux mèches roses qui débordent à la pointe
-    meche(m, "rose", Q(.8, .14 + .45 * gros, dy), d + n * .45, lg * .2, .22, .12, cote=n, n=4)
-    meche(m, "blanc", Q(.6, -.14 - .4 * gros, dy), d - n * .2, lg * .2, .22, .12, cote=n, n=4)
+    meche(m, "blanc", Q(.8, .12 + .65 * gros, dy), d + n * .45, lg * .2, .22, .12, cote=n, n=4)
 
 
 def queues(m):
@@ -198,7 +210,7 @@ def queues(m):
     m.pivot("QueuesG", (.5, 1.6, 1.8))
     m.pivot("QueuesD", (-.5, 1.6, 1.8))
     with m.art("Queue1"):
-        m.bloc("blanc", (0, 1.45, 1.6), (.7, .6, .65), n=10)
+        m.bloc("robe", (0, 1.45, 1.6), (.7, .6, .65), n=10)
     with m.art("Queue2"):
         queue(m, 90, 4.9, 1.0, 1.0)
         queue(m, 67, 4.8, .55)
@@ -241,6 +253,22 @@ def modele(m):
     corde(m)
     queues(m)
     feux(m)
+    ramasser(m)
+
+
+def bas(z):
+    """Pattes avant plus courtes d'un quart : les jambes se tassent, le buste et la tête descendent d'autant."""
+    return z if z < .6 else .6 + (z - .6) * .7 if z < 3.2 else z - .78
+
+
+def ramasser(m):
+    for (art, _), bm in m.groupes.items():
+        if not art.startswith("Queue"):
+            for v in bm.verts:
+                v.co.z = bas(v.co.z)
+    for nom, p in m.pivots.items():
+        if not nom.startswith("Queue"):
+            p.z = bas(p.z)
 
 
 THEME = "nature"

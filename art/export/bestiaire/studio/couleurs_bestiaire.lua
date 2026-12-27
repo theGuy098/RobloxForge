@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 87 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 90 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -99,6 +99,15 @@ return {
 		lueur_graine = { 0.4863, 1, 0.698, "Neon", 0 },
 		lueur_graine_ombre = { 0.298, 0.7961, 0.5333, "Neon", 0 },
 	},
+	dragon_de_givre = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.7176, 0.9451, 1, "Neon", 0 },
+	},
+	dragon_roi_des_cimes = {
+		lueur_eclair = { 0.4, 0.9098, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
 	drake_amethyste = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.4353, 0.8471, "Neon", 0 },
@@ -187,6 +196,11 @@ return {
 	lanterne_des_abysses = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.2196, 0.8824, 0.8157, "Neon", 0 },
+	},
+	liche_boreale = {
+		lueur_vert = { 0.3412, 0.8902, 0.6078, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_violet = { 0.7059, 0.4235, 1, "Neon", 0 },
 	},
 	licorne_noire = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

@@ -1,0 +1,17 @@
+{
+ "attack_dragon_de_givre": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Machoire", "texture": "shard", "size": 1.08, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [160, 212, 240], "color2": [236, 248, 255]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Machoire", "repere": "impact", "texture": "shard", "size": 0.63, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [160, 212, 240], "color2": [236, 248, 255]}
+ ]},
+ "special_dragon_de_givre": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "shard", "size": 13.5, "duration": 0.6, "offset": [0, 0, 0], "color": [160, 212, 240], "color2": [236, 248, 255]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "shard", "size": 0.72, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [160, 212, 240], "color2": [236, 248, 255]}
+ ]},
+ "death_dragon_de_givre": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "shard", "size": 1.08, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [160, 212, 240], "color2": [236, 248, 255]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "shard", "size": 0.63, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [160, 212, 240], "color2": [236, 248, 255]}
+ ]},
+ "aura_dragon_de_givre": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Corps", "texture": "shard", "size": 0.45, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [160, 212, 240], "color2": [236, 248, 255]}
+ ]}
+}

@@ -1,0 +1,18 @@
+{
+ "id": "liche_boreale",
+ "morphotype": "Flottant",
+ "taille": 7.5,
+ "rang": "elite",
+ "style": {
+  "m1": "crachat",
+  "allure": "glissant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "plongeon",
+   "effet": "gel"
+  }
+ }
+}

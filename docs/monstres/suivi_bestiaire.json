@@ -2148,5 +2148,80 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "liche_boreale",
+  "nom": "LICHE BORÉALE",
+  "region": "Couronne Blanche",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 7.5,
+  "triangles": 8077,
+  "pieces": 16,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "gel"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_de_givre",
+  "nom": "DRAGON DE GIVRE-CIME",
+  "region": "Couronne Blanche",
+  "rang": "legendaire",
+  "morphotype": "Volant",
+  "hauteur": 9,
+  "triangles": 7156,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "gel"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_roi_des_cimes",
+  "nom": "ORAGEON, ROI DES CIMES",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 15,
+  "triangles": 13504,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]
