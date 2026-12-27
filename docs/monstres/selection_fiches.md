@@ -1,8 +1,8 @@
 # Tri des fiches de monstres (27 décembre 2026)
 
-143 fiches reçues du créateur (140 en texte, 62 en image, dont 3 sans texte). **83 retenues, 28 en réserve, 32 écartées.**
+143 fiches reçues du créateur (140 en texte, 62 en image, dont 3 sans texte). **127 retenues, 16 écartées.**
 
-Règle du tri : le monstre doit avoir une place dans une région ou un lieu d'Orrevane, un ton sérieux, et ne pas doubler un monstre existant. Une fiche en réserve reste possible : il suffit de le demander.
+Règle du créateur (27 décembre) : on garde les styles cosmiques et mythologiques (Omega-9, Kitsune Sakura…), et **aucune fiche n'est écartée parce qu'elle ressemble à un monstre existant : la nouvelle version remplace l'ancienne** (table : `docs/monstres/remplacements.md`). Ne restent écartées que les fiches comiques ou modernes sans lien avec le cosmique ou les mythes.
 
 Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs restent à valider ; certains noms de fiches viennent de mythes réels ou ressemblent à ceux d'autres jeux, or la bible demande des noms originaux.
 
@@ -22,6 +22,8 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 36 | `reine_mycelienne` | Mycélia | Boss | 11000 | 12 | oui |  |
 | 55 | `cerf_lunaire` | Cerf lunaire | Légendaire | 6500 | 8 | oui |  |
 | 56 | `tronc_grincheux` | Tronc grincheux | Commun | 3900 | 5 | oui |  |
+| X46 | `archidruide_ancien` | Sylvanis | Boss | 11500 | 13 | oui |  |
+| 70 | `licorne_noire` | Licorne des sucres noirs | Légendaire | 6400 | 8 | texte seul | tirer vers la légende sombre : corne d'os et braises roses, aucune sucrerie |
 
 ## 2. Val d'Aube et champs
 
@@ -44,6 +46,10 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 89 | `basilic_tourbeux` | Basilic tourbeux | Élite | 6400 | 5 | texte seul |  |
 | 90 | `passeur_sans_rive` | Passeur sans rive | Élite | 7200 | 6.5 | texte seul | ne pas confondre avec la faction des Passeurs : nom de jeu à revoir |
 | 91 | `mere_des_bourbiers` | Morvrane, mère des bourbiers | Boss | 11600 | 11 | texte seul |  |
+| 34 | `titan_dos` | Nécrolithe | Boss | 11500 | 14 | oui |  |
+| 21 | `comte_nocturne` | Comte nocturne | Boss | 7600 | 9 | oui |  |
+| 85 | `tetard_vaseux` | Tétard vaseux | Commun | 4100 | 3.5 | texte seul |  |
+| 86 | `sangsue_lanterne` | Sangsue lanterne | Commun | 3600 | 5.5 | texte seul |  |
 
 ## 4. Côte des Brisants
 
@@ -58,6 +64,11 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 118 | `murene_des_epaves` | Murène des épaves | Rare | 5800 | 6 | texte seul |  |
 | 119 | `sirene_abyssale` | Sirène abyssale | Élite | 6600 | 7.5 | texte seul |  |
 | 121 | `crabe_au_temple` | Leviacrabe atlante | Légendaire | 7600 | 7.5 | texte seul |  |
+| 15 | `crabe_aux_lames` | Kanidono | Boss | 7800 | 7 | oui |  |
+| 115 | `crevette_de_corail` | Crevette boxeuse corail | Commun | 3700 | 5 | texte seul |  |
+| 116 | `poisson_globe` | Poisson-globe épineux | Commun | 4500 | 4 | texte seul |  |
+| 120 | `requin_cuirasse` | Requin-cuirassé brise-coque | Élite | 6100 | 6.5 | texte seul |  |
+| 122 | `souverain_des_fosses` | Abyssarque nérëon | Boss | 13600 | 14.5 | texte seul |  |
 
 ## 5. Steppes d'Ocre et cimes
 
@@ -68,6 +79,11 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 80 | `griffon_bourrasque` | Griffon bourrasque | Rare | 5000 | 6 | texte seul |  |
 | 82 | `golem_menhir` | Golem-menhir runique | Élite | 6800 | 8 | texte seul |  |
 | 84 | `dragon_roi_des_cimes` | Orageon, roi des cimes | Boss | 13000 | 15 | texte seul |  |
+| 35 | `djinn_des_tempetes` | Zéphyrion | Boss | 10500 | 12 | oui |  |
+| 67 | `yack_caravanier` | Yack caravanier | Rare | 5800 | 7 | texte seul |  |
+| 78 | `jeune_wyverne` | Wyvernon des falaises | Commun | 3700 | 5 | texte seul |  |
+| 81 | `lancier_drakeide` | Lancier drakéide | Rare | 5800 | 7 | texte seul |  |
+| 132 | `pegase_foudroye` | Pégase foudroyé | Rare | 5700 | 6.5 | texte seul |  |
 
 ## 6. Mines de Cruxmont
 
@@ -78,6 +94,10 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 124 | `scarabee_geode` | Scarabée géode | Commun | 3600 | 3.5 | texte seul |  |
 | 128 | `tunnelier_adamantin` | Tunnelier adamantin | Élite | 7000 | 4 | texte seul |  |
 | 129 | `matriarche_prismatique` | Matriarche prismatique | Boss | 12200 | 11.5 | texte seul |  |
+| 123 | `chauve_cristal` | Chauve-cristal écho | Commun | 4100 | 5.5 | texte seul |  |
+| 125 | `kobold_prospecteur` | Kobold prospecteur | Commun | 4400 | 4.5 | texte seul |  |
+| 126 | `drake_amethyste` | Drake améthyste | Rare | 5300 | 4.5 | texte seul |  |
+| 127 | `gorgonite` | Gorgonite | Rare | 4800 | 7 | texte seul |  |
 
 ## 7. Mer de Sable
 
@@ -91,6 +111,11 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 99 | `sphinge_des_enigmes` | Sphinge des énigmes | Légendaire | 7600 | 8 | texte seul |  |
 | 100 | `serpent_devoreur_daurore` | Apophis, le dévoreur d’aurore | Boss | 14000 | 15 | texte seul |  |
 | X44 | `chronovore` | Chronovore | Boss | 12000 | 13 | oui |  |
+| 07 | `pharaon_scarabee` | Pharaon scarabion | Boss | 8200 | 9 | oui |  |
+| 38 | `guerrier_crocodile` | Anubarak sobek | Boss | 10500 | 12 | oui |  |
+| 93 | `chacal_sentinelle` | Chacal sentinelle | Commun | 4000 | 6.5 | texte seul |  |
+| 94 | `vautour_couronne` | Vautour rapace-roi | Commun | 3500 | 6 | texte seul |  |
+| 95 | `momie_archiviste` | Momie archiviste | Rare | 5700 | 5.5 | texte seul |  |
 
 ## 8. Couronne Blanche
 
@@ -104,6 +129,9 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 105 | `ours_glacerune` | Ours glacerune | Élite | 6200 | 7 | texte seul |  |
 | 106 | `liche_boreale` | Liche boréale | Élite | 7100 | 7.5 | texte seul |  |
 | 107 | `loup_devoreur_dhiver` | Fenrhyn, le dévoreur d’hiver | Boss | 12600 | 11 | texte seul |  |
+| 101 | `lievre_givrepointe` | Lièvre givrepointe | Commun | 4300 | 5.5 | texte seul |  |
+| 102 | `morse_brise_banquise` | Morse brise-banquise | Commun | 3800 | 4.5 | texte seul |  |
+| 103 | `harfang_spectral` | Harfang spectral | Rare | 5600 | 5.5 | texte seul |  |
 
 ## 9. Verte Démesure
 
@@ -113,6 +141,7 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 42 | `tortue_cite` | Titanotortue babylone | Boss | 13500 | 14 | oui |  |
 | 44 | `mandragore_imperatrice` | Mandragore impératrice | Boss | 10000 | 12 | texte seul |  |
 | 61 | `gardien_jade` | Gardien jade | Élite | 6300 | 6 | oui |  |
+| 50 | `tete_de_pierre` | Moai grognon | Élite | 5600 | 7 | oui | garder le sérieux d'une statue oubliée |
 
 ## 10. Terres de Braise
 
@@ -125,6 +154,9 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 111 | `forgeronne_infernale` | Forgeronne infernale | Rare | 5400 | 7 | texte seul |  |
 | 112 | `phenix_cendre` | Phénix cendré | Légendaire | 8200 | 9 | texte seul |  |
 | 114 | `montagne_eveillee` | Vulkragor, la montagne éveillée | Boss | 11200 | 11.5 | texte seul |  |
+| 65 | `crapaud_forgeron` | Crapaud bûcheron de lave | Commun | 4400 | 5 | texte seul |  |
+| 108 | `salamandrin` | Salamandrin | Commun | 3400 | 2.5 | texte seul |  |
+| 113 | `ifrit_des_caldeiras` | Ifrit des caldeiras | Légendaire | 7900 | 9.5 | texte seul |  |
 
 ## 11. Confins Brisés et Fêlure
 
@@ -136,6 +168,17 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 138 | `archonte_solaire` | Archonte solmira, l’aube jugeuse | Boss | 10800 | 14 | texte seul |  |
 | 139 | `gargouillon_dombre` | Gargouillon d’ombre | Commun | 4300 | 3 | texte seul |  |
 | 140 | `heraut_du_vide` | Héraut du vide xal’thuun | Boss | 13300 | 15.5 | texte seul |  |
+| 03 | `kitsune_sakura` | Kitsune sakura | Boss | 8400 | 8 | oui |  |
+| 30 | `parasite_orbital` | Parasite orbital | Légendaire | 7900 | 9 | oui |  |
+| 37 | `omega_9` | Omega-9 | Boss | 14000 | 15 | oui |  |
+| 43 | `devoreur_de_mondes` | Voraxis | Boss | 12500 | 15 | oui |  |
+| 45 | `demon_general` | Shogun raijin-oni | Boss | 11000 | 12 | texte seul |  |
+| 130 | `cherubin_mecanique` | Chérubin mécanique | Commun | 4000 | 4.5 | texte seul |  |
+| 131 | `belouga_des_nuees` | Bélouga des nuées | Commun | 3500 | 4.5 | texte seul |  |
+| 133 | `sentinelle_astrolabe` | Sentinelle astrolabe | Rare | 5200 | 6.5 | texte seul |  |
+| 135 | `gardienne_des_balances` | Gardienne des balances | Élite | 6500 | 8 | texte seul |  |
+| 136 | `lion_solaire` | Lion solaire aurion | Élite | 6000 | 5.5 | texte seul |  |
+| X47 | `souverain_des_etoiles` | Astralis | Boss | 12500 | 13 | oui |  |
 
 ## 12. Grande Bibliothèque, Cathédrale et cryptes
 
@@ -146,76 +189,28 @@ Les identifiants ci-dessous servent aux fichiers. Les noms montrés aux joueurs 
 | 23 | `coffre_mimique` | Mimique festive | Rare | 5000 | 5 | oui | sans le côté fête : un vrai coffre de donjon |
 | 27 | `gargouille_vitrail` | Gargouille vitrail | Élite | 7500 | 8 | oui |  |
 | 33 | `seraphel` | Séraphel | Boss | 12000 | 12 | oui |  |
-| 34 | `titan_dos` | Nécrolithe | Boss | 11500 | 14 | oui |  |
 | 52 | `armure_vide` | Armure vide | Élite | 6000 | 8 | oui |  |
 | 57 | `sablier_errant` | Sablier errant | Élite | 5200 | 6 | oui |  |
-
-## En réserve
-
-| Fiche | Nom | Pourquoi |
-|---|---|---|
-| 07 | Pharaon scarabion | Égypte déjà bien couverte par 97 à 100 |
-| 21 | Comte nocturne | boss gothique, à placer quand la prison aura son boss |
-| 41 | La tisseuse de rêves | à garder pour une histoire de rêves |
-| 67 | Yack caravanier | plutôt une monture ou un marchand |
-| 78 | Wyvernon des falaises | proche du griffon (80) |
-| 81 | Lancier drakéide | peuple à inventer d'abord |
-| 85 | Tétard vaseux | proche du Crapaud de tourbe |
-| 86 | Sangsue lanterne | proche de la Sangsue géante |
-| 93 | Chacal sentinelle | proche du Chacal vitreux |
-| 95 | Momie archiviste | proche de la Momie de sel |
-| 101 | Lièvre givrepointe | deuxième vague de la neige |
-| 102 | Morse brise-banquise | deuxième vague de la neige |
-| 103 | Harfang spectral | proche du Harfang tranchant |
-| 108 | Salamandrin | proche de la Salamandre |
-| 113 | Ifrit des caldeiras | proche du Djinn au soleil noir |
-| 115 | Crevette boxeuse corail | deuxième vague de la côte |
-| 116 | Poisson-globe épineux | deuxième vague de la côte |
-| 120 | Requin-cuirassé brise-coque | deuxième vague de la côte |
-| 122 | Abyssarque nérëon | fait double emploi avec le léviathan (32) |
-| 123 | Chauve-cristal écho | proche de la Chauve-souris géode |
-| 125 | Kobold prospecteur | proche du Gobelin mineur |
-| 126 | Drake améthyste | deuxième vague des mines |
-| 127 | Gorgonite | deuxième vague des mines |
-| 133 | Sentinelle astrolabe | proche de l'armure vide (52) |
-| 134 | Scribe constellé | proche du Scribe mécanique existant |
-| 135 | Gardienne des balances | deuxième vague de la Fêlure |
-| X46 | Sylvanis | trois grands boss de forêt déjà retenus |
-| X47 | Astralis | quatre géants du ciel déjà retenus |
+| 41 | `tisseuse_de_reves` | La tisseuse de rêves | Boss | 10000 | 13 | oui |  |
+| 134 | `scribe_constelle` | Scribe constellé | Rare | 4700 | 7 | texte seul |  |
 
 ## Écartées
 
 | Fiche | Nom | Pourquoi |
 |---|---|---|
-| 03 | Kitsune sakura | Japon : pas de région pour lui, et un kitsune existe déjà |
 | 06 | Roi gélatine | confiserie : trop comique |
 | 09 | Loup néon | cyberpunk |
-| 15 | Kanidono | Japon féodal : pas de région |
 | 17 | Sheriff saguaro | Far West |
 | 19 | Colosse ferraille | robot de décharge |
 | 28 | Cavalier échiquier | jeu d'échecs |
 | 29 | Ogre pain d’épices | Noël et pâtisserie : trop comique |
-| 30 | Parasite orbital | science-fiction |
-| 35 | Zéphyrion | un djinn et un oni aux tambours existent déjà |
-| 37 | Omega-9 | robot de guerre |
-| 38 | Anubarak sobek | vrai dieu, et nom proche d'un personnage d'un autre jeu |
 | 39 | Kraken forain | fête foraine |
-| 43 | Voraxis | science-fiction, double le Héraut du vide |
-| 45 | Shogun raijin-oni | Japon féodal : pas de région, un oni existe déjà |
 | 47 | Théière hantée | théière à pattes : trop comique |
-| 50 | Moai grognon | vraie statue de l'île de Pâques, ton comique |
 | 51 | Pingouin artificier | feux d'artifice : trop comique |
 | 59 | Frigo sauvage | frigo : moderne |
 | 62 | Calmar encrier | peintre en béret : trop comique |
 | 63 | Buggy scarabot | voiture : moderne |
 | 64 | Golem origami | papier plié : casse le style |
-| 65 | Crapaud bûcheron de lave | double le cendrelin et la forgeronne |
 | 66 | Pot-au-cactus carnivore | trop comique |
 | 68 | Neuro-slime | laboratoire futuriste |
 | 69 | Faucheur de blé | robot agricole |
-| 70 | Licorne des sucres noirs | sucreries |
-| 94 | Vautour rapace-roi | un Vautour des ruines existe déjà |
-| 130 | Chérubin mécanique | chérubin à trompette : ton comique |
-| 131 | Bélouga des nuées | trop doux pour un monstre |
-| 132 | Pégase foudroyé | proche du griffon et du bélier |
-| 136 | Lion solaire aurion | proche du gardien de jade |
