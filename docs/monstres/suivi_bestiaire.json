@@ -1,0 +1,18 @@
+[
+ {
+  "id": "sylvain_ronceux",
+  "rang": "commun",
+  "hauteur": 5.5,
+  "triangles": 3906,
+  "animations": [
+   "repos",
+   "marche",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort"
+  ],
+  "date": "27/12",
+  "note": "parties lumineuses en pièces __lueur séparées"
+ }
+]
