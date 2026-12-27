@@ -1,6 +1,20 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Maison au jardin refaite",
+  "domaine": "val_daube_maisons_c",
+  "modeles": [
+   "maison_veuve_au_jardin",
+   "maison_veuve_au_jardin_porte"
+  ],
+  "apercus": [
+   "art/preview/carte/val_daube_maisons_c_lot3.png"
+  ],
+  "date": "27/12",
+  "note": "arbre fleuri à poser par Studio au point arbre"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Charron, herboriste, maison jumelle, grande chaumière, boulangerie meublée",
   "domaine": "val_daube_maisons_c",
   "modeles": [
