@@ -199,13 +199,13 @@ Lignes de `docs/chantiers/DEMANDES_3D.md` : 22, 25, 30. Les trois `arbre_pilier_
 
 | P | Modèle | Emprise | Haut. | Nb |
 |---|---|---|---|---|
-| 1 | `feuillancre_maison_nid` | 26 x 26 | 24 | 32 |
-| 1 | `feuillancre_maison_racine` | 30 x 28 | 24 | 30 |
-| 1 | `feuillancre_maison_goutte` | 24 x 24 | 34 | 19 |
-| 1 | `feuillancre_maison_teinturier` | 30 x 26 | 24 | 16 |
-| 1 | `feuillancre_maison_bambou` | 28 x 24 | 28 | 14 |
+| 1 | `feuillancre_maison_nid` | 26 x 26 | 24 | 33 |
+| 1 | `feuillancre_maison_goutte` | 24 x 24 | 34 | 20 |
+| 1 | `feuillancre_maison_bambou` | 28 x 24 | 28 | 17 |
+| 1 | `feuillancre_maison_racine` | 30 x 28 | 24 | 15 |
 | 1 | `arbre_pilier_a` | 28 x 28 | 168 | 13 |
 | 1 | `arbre_pilier_b` | 34 x 34 | 190 | 13 |
+| 1 | `feuillancre_maison_teinturier` | 30 x 26 | 24 | 13 |
 | 1 | `feuillancre_maison_feuille` | 28 x 26 | 26 | 12 |
 | 1 | `arbre_pilier_c` | 24 x 24 | 150 | 11 |
 | 1 | `feuillancre_maison_etages` | 24 x 24 | 42 | 9 |
@@ -218,14 +218,14 @@ Lignes de `docs/chantiers/DEMANDES_3D.md` : 22, 25, 30. Les trois `arbre_pilier_
 | 1 | `guet_de_la_tige` | 28 x 26 | 48 | 1 |
 | 1 | `halle_aux_encres` | 62 x 36 | 36 | 1 |
 | 1 | `maison_etreinte` | 34 x 32 | 36 | 1 |
-| 2 | `feuillancre_appentis` | 18 x 14 | 16 | 21 |
-| 2 | `feuillancre_maison_cosse` | 30 x 26 | 22 | 19 |
-| 2 | `feuillancre_maison_cordier` | 34 x 22 | 22 | 17 |
+| 2 | `feuillancre_appentis` | 18 x 14 | 16 | 27 |
+| 2 | `feuillancre_maison_cordier` | 34 x 22 | 22 | 13 |
 | 2 | `feuillancre_maison_ruche` | 26 x 26 | 30 | 13 |
-| 2 | `feuillancre_maison_double` | 42 x 24 | 26 | 12 |
+| 2 | `feuillancre_maison_cosse` | 30 x 26 | 22 | 10 |
+| 2 | `feuillancre_maison_double` | 42 x 24 | 26 | 8 |
 | 2 | `feuillancre_maison_serre` | 28 x 26 | 28 | 8 |
 | 2 | `maison_des_baumes` | 40 x 32 | 30 | 1 |
-| 3 | `feuillancre_maison_champignon` | 26 x 26 | 30 | 19 |
+| 3 | `feuillancre_maison_champignon` | 26 x 26 | 30 | 9 |
 | 3 | `tribune_floraison` | 40 x 16 | 14 | 1 |
 
 Déjà livrés et posés dans le plan :

@@ -5,7 +5,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from moteur import Ville, tache, troncon
+from moteur import Ville, lisser, tache, troncon
 
 CX, CZ = 24690, -8238  # la fleur, au bout de la Route des Racines
 SOL = 12.0
@@ -45,7 +45,7 @@ def nervure(s):
 
 def dessiner():
     v = Ville("feuillancre", "Feuillancre", 29, flane=.4)
-    v.fourchette = (250, 400)
+    v.fourchette = (200, 400)
     v.teintes = {"Wood": [[110, 82, 54], [92, 74, 52], [128, 98, 66]], "Leaf": [[47, 107, 62], [78, 128, 70], [120, 140, 74], [150, 96, 84]]}
     for n, (a, b, h, pr, t, *rond) in MAISONS.items():
         v.proposer(n, a, b, h, "maison" if "maison" in n else "dépendance", t, pr, ronde=bool(rond))
@@ -193,7 +193,6 @@ def bâtir(v, noeuds, cotes, planchers, vide, pont):
     pied = route.interpolate(d0)
     haut = base[3].exterior.interpolate(base[3].exterior.project(Point(pied.x, pied.y)))
     rampe = [(pied.x, pied.y), (pied.x + (haut.x - pied.x) * .35 + 14, pied.y + (haut.y - pied.y) * .35 + 14), (haut.x, haut.y), (haut.x + (base[0] - haut.x) * .2, haut.y + (base[1] - haut.y) * .2)]
-    from moteur import lisser
     rampe = lisser(rampe, 1.5, 9)
     L = LineString(rampe)
     v.ajouter_rue("Le Tronc Couché", rampe, 14, "rampe", "tronc aplani, lattes tous les 4 studs", etage=2, hauteurs=[round(SOL + (y - SOL) * min(1, L.project(Point(q)) / (L.length - 8)), 1) for q in rampe])
@@ -211,8 +210,6 @@ def bâtir(v, noeuds, cotes, planchers, vide, pont):
     r3 = lisser([bas, vers(8, 110, x, z), (q.x, q.y), (q.x + (x - q.x) * .2, q.y + (z - q.y) * .2)], 1.5, 9)
     L = LineString(r3)
     v.ajouter_rue("La Racine aux Marches", r3, 10, "rampe", "racine taillée en marches basses", etage=2, hauteurs=[round(SOL + (y - SOL) * min(1, L.project(Point(c)) / (L.length - 6)), 1) for c in r3])
-    v.monter(1)
-    v.ajouter_rue("La Lisière", lisser([bas, vers(48, 190, x, z), (CX + 330, CZ - 330), (CX + 420, CZ - 120), (CX + 330, CZ + 190), (pied.x, pied.y)], 2, 9), 6, "sentier", "terre et feuilles", etage=0)
     v.monter(1)
 
     # Maisons : une couronne par plancher.
@@ -255,12 +252,125 @@ def bâtir(v, noeuds, cotes, planchers, vide, pont):
     U("ecurie_des_racines", pied.x + 40, pied.y + 60, vers="rue", raison="au pied du Tronc Couché : on laisse sa monture ici", service="ecurie", titre="Écurie des Racines", recherche=150)
     U("forge_du_sol", pied.x - 60, pied.y + 60, vers="rue", raison="au sol, près de la route : pas de feu dans les arbres", service="forge", titre="Forge du Sol", recherche=170)
     ici = Point(CX, CZ).buffer(900)
-    v.ajouter_rue("La Lisière du Couchant", lisser([(pied.x, pied.y), vers(178, 520), vers(215, 640), vers(250, 700), vers(285, 690), vers(318, 610)], 2, 9), 6, "sentier", "terre et feuilles", etage=0)
-    v.border(["Route des Racines", "La Lisière", "La Lisière du Couchant"], {"feuillancre_maison_racine": 3, "feuillancre_maison_cosse": 1.4, "feuillancre_appentis": 1, "feuillancre_maison_champignon": 1, "feuillancre_maison_nid": 1,
-             "feuillancre_maison_cordier": 1, "feuillancre_maison_bambou": 1, "feuillancre_maison_teinturier": 1, "feuillancre_maison_double": .7}, ecart=(4, 18), retrait=(3, 9),
-             tourne=14, forme=ici, doublon=70, essais=7, quartier="Le Dessous", limite=108)
+    v.border(["Route des Racines"], PALETTE_SOL, ecart=(4, 18), retrait=(3, 9), tourne=14, forme=ici, doublon=70, essais=7, quartier="Le Dessous", limite=108)
+    # Sous les planchers hauts, on peut bâtir ; sous les bas, non.
+    v.zones = [z for z in v.zones if z["genre"] != "ombre_bois"]
+    for n, g, y in P:
+        if y < SOL + 32:
+            v.zone("", "ombre_bois", Polygon(g.exterior), ferme=True)
+    for r in list(v.rues.values()):
+        if r.get("etage") == 1 and min(r.get("hauteurs") or [99]) < SOL + 32:
+            v.zone("", "ombre_bois", LineString(r["axe"]).buffer(r["largeur"] / 2 + 4), ferme=True)
+    hameaux(v, pied, bas)
     v.zones = [z for z in v.zones if z["genre"] != "ombre_bois"]
     return finir(v, noeuds, cotes, pied, P)
+
+
+PALETTE_SOL = {"feuillancre_maison_racine": 3, "feuillancre_maison_cosse": 1.4, "feuillancre_appentis": 1, "feuillancre_maison_nid": 1,
+               "feuillancre_maison_cordier": 1, "feuillancre_maison_bambou": 1, "feuillancre_maison_teinturier": 1, "feuillancre_maison_double": .7}
+
+
+def hameaux(v, pied, bas):
+    """Au sol : de petites cours entre les racines, sous les planchers, chacune reliée à une montée par une ruelle."""
+    troncs = [f for f, l in zip(v.formes, v.lots) if l.get("decor")] + [v.forme("fleur_mere", CX, CZ, 0)]
+
+    def libre(axe):
+        b = LineString(axe).buffer(4)
+        return not any(b.intersects(f) for f in troncs) and not any(b.intersects(f) for f, l in zip(v.formes, v.lots) if l.get("etage") == 0)
+
+    def cases():
+        """Au sol, on peut bâtir sous une maison perchée assez haut : elle ne compte pas."""
+        v._cases = {}
+        for i, (f, l) in enumerate(zip(v.formes, v.lots)):
+            if l.get("etage") != 1 or l["sol"] < SOL + 32:
+                v._inscrire(i, f)
+
+    def couronne(nom, x, z, limite):
+        """Les maisons en rond autour de la cour, façade vers elle."""
+        faites = 0
+        for cap in range(0, 360, 6):
+            ordre = sorted(PALETTE_SOL, key=lambda n: (sum(l["nom"] == n for l in v.lots if l.get("etage") == 0) + 1) / PALETTE_SOL[n] * v.alea.uniform(.7, 1.4))
+            for m, d in ((m, d) for m in ordre for d in (25, 28, 32)):
+                hx, hz = vers(cap, d + v.M[m].z1, x, z)
+                if any(l["nom"] == m and math.dist((l["x"], l["z"]), (hx, hz)) < 56 for l in v.lots):
+                    continue
+                lacet = math.degrees(math.atan2(x - hx, z - hz))
+                ok = v.libre(m, hx, hz, lacet, .8, eau=True)
+                if ok:
+                    lot = v.poser(m, hx, hz, lacet, *ok, rue=nom, quartier="Le Dessous")
+                    v._teinter(lot)
+                    v._doubles.setdefault(m, []).append(lot)
+                    faites += 1
+                    break
+            if faites >= limite:
+                return
+
+    cases()
+    reseau = []  # points au sol d'où l'on rejoint une montée
+
+    def relier(nom, x, z):
+        cibles = sorted(reseau, key=lambda q: math.dist(q, (x, z)))
+        for q in cibles:
+            for k in (0, 30, -30, 60, -60, 110, -110):
+                L = math.dist(q, (x, z)) or 1
+                m = ((q[0] + x) / 2 - (z - q[1]) / L * k, (q[1] + z) / 2 + (x - q[0]) / L * k)
+                axe = lisser([(x, z), m, q], 1.2, 9)
+                if libre(axe):
+                    v.ajouter_rue(nom, axe, 6, "sentier", "terre, racines et mousse", etage=0)
+                    l = LineString(axe)
+                    reseau.extend(l.interpolate(d).coords[0] for d in range(0, int(l.length), 25))
+                    return True
+        return False
+
+    route = LineString(v.rues["Route des Racines"]["axe"])
+    reseau += [route.interpolate(d).coords[0] for d in range(0, 700, 20)]
+    reseau += [vers(c, 36) for c in range(0, 360, 30)]
+    assert relier("Sente de la Racine", *bas), "La Racine aux Marches n'est pas reliée"
+    ancres = [("Hameau du Tronc", (pied.x + 70, pied.y - 30)), ("Hameau des Lattes", (pied.x - 110, pied.y - 20)),
+              ("Hameau de la Vrille", vers(262, 150)), ("Hameau de la Fleur", vers(55, 150)), ("Hameau des Rideaux", vers(188, 260)),
+              ("Hameau du Miel", vers(350, 270)), ("Hameau des Marches", (bas[0] + 30, bas[1] + 70)), ("Hameau des Copistes", vers(300, 320))]
+    for k, (nom, (ax, az)) in enumerate(ancres):
+        fait = False
+        for r, a in ((r, a) for r in range(0, 200, 10) for a in range(0, 360, 30)):
+            x, z = vers(a, r, ax, az)
+            cour = tache(x, z, 26, 24, a, n=14, irr=.06, graine=k + 40)
+            tour = Point(x, z).buffer(48)
+            if any(tour.intersects(f) for f, l in zip(v.formes, v.lots) if l.get("etage") == 0) or any(cour.buffer(4).intersects(f) for f in troncs):
+                continue
+            if cour.distance(v.voirie) < 6:
+                continue
+            v.refus = {}
+            avant = len(reseau)
+            if not relier("Ruelle du " + nom, x, z):
+                continue
+            v.places_en_plus(nom, cour)
+            v.places_au_sol.add(nom)
+            v._voirie = None
+            debut = len(v.lots)
+            couronne(nom, x, z, 12)
+            v.border(["Ruelle du " + nom], PALETTE_SOL, ecart=(1, 8), retrait=(1.5, 4), tourne=8, marge=1, doublon=52, essais=8, eau=True, debut=4, limite=max(0, 11 - (len(v.lots) - debut)), quartier="Le Dessous")
+            n = len(v.lots) - debut
+            if n < 7:  # trop serré ici : on défait et on cherche à côté
+                del v.lots[len(v.lots) - n:], v.formes[len(v.formes) - n:]
+                v.places.pop(nom)
+                v.places_au_sol.discard(nom)
+                v.rues.pop("Ruelle du " + nom)
+                del reseau[avant:]
+                v._voirie, v._doubles_init = None, None
+                cases()
+                for l in v.lots:
+                    if not l.get("unique") and not l.get("decor"):
+                        v._doubles.setdefault(l["nom"], []).append(l)
+                continue
+            fx, fz = next(q for q in (vers(c, d, x, z) for d in range(0, 30, 4) for c in range(0, 360, 30)) if not any(f.buffer(1).contains(Point(q)) for f in v.formes))
+            v.point("lumiere" if k % 2 == 0 else "bassin", fx, fz, "feu de hameau" if k % 2 == 0 else "bassin de hameau")
+            v.infos["places_au_sol"].append(nom)
+            fait = True
+            break
+        print("  ", nom, n if fait else "pas de place")
+    v._cases = {}
+    for i, f in enumerate(v.formes):
+        v._inscrire(i, f)
 
 
 def reparer(v):
@@ -281,13 +391,15 @@ def reparer(v):
         if not mauvais(l["nom"], v.formes[k]):
             continue
         ancien = v.M[l["nom"]]
-        choix = [l["nom"]] + [n for n in (MAISONS if l.get("etage") == 0 else maisons) if n != l["nom"]]
+        choix = [l["nom"]] + [n for n in (PALETTE_SOL if l.get("etage") == 0 else maisons) if n != l["nom"]]
         for nom, (dx, dz) in ((n, d) for d in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3), (5, 5), (-5, -5), (5, -5), (-5, 5)) for n in choix):
             m = v.M[nom]
             if m.largeur > ancien.largeur + 2 or m.profondeur > ancien.profondeur + 2:
                 continue
             f = v.forme(nom, l["x"] + dx, l["z"] + dz, l["lacet"])
             if mauvais(nom, f) or any(v.formes[j].intersects(f) for j in voisins(f) if v.lots[j].get("etage") == l.get("etage") and abs(v.lots[j]["sol"] - l["sol"]) < 25):
+                continue
+            if l.get("etage") == 0 and any(v.lots[j].get("etage") == 1 and v.lots[j]["sol"] - l["sol"] < m.h + 4.5 and v.formes[j].intersects(f) for j in voisins(f)):
                 continue
             l.update(nom=nom, x=round(l["x"] + dx, 1), z=round(l["z"] + dz, 1))
             v.formes[k] = f
@@ -323,12 +435,12 @@ def finir(v, noeuds, cotes, pied, P):
             {"nom": "Passerelles", "genre": "tabliers de planches sur deux câbles de liane d'acier", "largeur": 18, "note": "nervures de 6 à 18 de large, ancrées de plancher à plancher ; flèche de 1 stud au milieu, garde-corps de 5, filet dessous ; au-delà de 150 studs, ajouter un tronc ou une liane de suspension au milieu"},
             {"nom": "Le Tronc Couché (montée principale)", "genre": "rampe sur un tronc abattu", "largeur": 14, "note": "de la Route des Racines au Plancher de la Tige, à pied, sans saut ni échelle"},
             {"nom": "La Vrille", "genre": "rampe de bois vivant en spirale", "largeur": 11, "note": "un tour autour de la Fleur-Mère, du Pied de la Fleur à la Corolle, 40 studs de haut"},
-            {"nom": "La Racine aux Marches", "genre": "racine taillée", "largeur": 10, "note": "troisième montée, depuis la Lisière, du côté nord"}]})
+            {"nom": "La Racine aux Marches", "genre": "racine taillée", "largeur": 10, "note": "troisième montée, au nord, au bout de la Sente de la Racine"}]})
     v.textes = {
         "pourquoi": "Au sol, la forêt noie tout et les bêtes rôdent. Quarante studs plus haut, l'air est sec, les feuilles sèchent, l'encre prend. La ville s'est posée autour de la Fleur-Mère, qui s'ouvre à cette hauteur une fois l'an.",
         "arrivee": "On arrive par en dessous : la Route des Racines, les maisons entre les racines, puis les planchers qui cachent le ciel et la montée par le Tronc Couché. En haut, la fleur est au milieu d'un puits de lumière.",
         "place": "La Corolle est un anneau de planches autour de la Fleur-Mère. À la **Grande Floraison**, la fleur s'ouvre face aux gradins et les nervures s'allument.",
-        "quartiers": ["**La grande nervure** : de la Tige à la Pointe, l'axe de la ville.", "**Les nervures de côté** : un métier chacune (soie, teintures, miel, cordes, orchidées, plumes, encres).", "**Le Dessous** : au sol, forge, écurie et maisons de racine ; tout ce qui est lourd, chaud ou bête."],
+        "quartiers": ["**La grande nervure** : de la Tige à la Pointe, l'axe de la ville.", "**Les nervures de côté** : un métier chacune (soie, teintures, miel, cordes, orchidées, plumes, encres).", "**Le Dessous** : au sol, forge, écurie, la route et huit hameaux entre les racines, chacun avec sa cour, son feu ou son bassin, et une ruelle vers une montée."],
         "matieres": "Bois vivant, bambou, soie, feuilles géantes en guise de toits, liane d'acier. Pas de pierre ni de feu en haut.",
         "porte_fermee": "La Maison étreinte, seule au bout du dernier plancher : une liane la serre tout entière et une lampe brûle dedans.",
         "histoire": ["`c7_02` : l'Atelier d'Ombeline, sur le Plancher des Copistes."],
