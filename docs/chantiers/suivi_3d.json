@@ -1,6 +1,68 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Brèchemoulin complet",
+  "domaine": "brechemoulin",
+  "modeles": [
+   "grand_moulin",
+   "grand_moulin_ailes",
+   "grand_moulin_gouvernail",
+   "grand_moulin_interieur",
+   "grand_moulin_rouet",
+   "grand_moulin_arbre",
+   "grand_moulin_porte",
+   "grand_moulin_porte_droite",
+   "grand_moulin_porte_galerie",
+   "cave_entree",
+   "halle_au_grain",
+   "halle_au_grain_interieur",
+   "maison_meuniere",
+   "maison_meuniere_interieur",
+   "maison_meuniere_porte",
+   "maison_du_four",
+   "maison_du_four_porte",
+   "maison_ancien_moulin",
+   "maison_ancien_moulin_porte",
+   "maison_au_pigeonnier",
+   "maison_au_pigeonnier_porte",
+   "maison_charretier",
+   "maison_charretier_interieur",
+   "maison_charretier_porte",
+   "maison_des_toiles",
+   "maison_des_toiles_porte",
+   "maison_des_toiles_porte_haute",
+   "maison_des_girouettes",
+   "maison_des_girouettes_porte",
+   "maison_grainetiere",
+   "maison_grainetiere_porte",
+   "pile_de_sacs",
+   "bascule_a_grain",
+   "grenier_sur_pilotis",
+   "girouette_coq",
+   "girouette_epi",
+   "girouette_chat",
+   "girouette_moulinet",
+   "maison_des_veilleurs",
+   "maison_des_veilleurs_interieur",
+   "maison_des_veilleurs_porte",
+   "maison_longue",
+   "maison_longue_porte",
+   "maison_haute",
+   "maison_haute_porte",
+   "maison_du_tailleur_de_meules",
+   "maison_du_tailleur_de_meules_porte"
+  ],
+  "apercus": [
+   "art/preview/carte/brechemoulin_lot1.png",
+   "art/preview/carte/brechemoulin_lot2.png",
+   "art/preview/carte/brechemoulin_lot3.png",
+   "art/preview/carte/brechemoulin_lot4.png"
+  ],
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Choux et vignes refaits",
   "domaine": "val_daube_champs",
   "modeles": [
@@ -250,28 +312,6 @@
   ],
   "date": "26/12",
   "note": "a : école (classe meublée), b : charretier, c : pêcheur. Pour réparer : changer le modèle ET ses collisions, garder la porte et l'intérieur. Le battant de b sort à 0,6 % à la grille par défaut, 0 % à la grille 480 : faux positif"
- },
- {
-  "statut": "PRÊT",
-  "lot": "Grand moulin visitable, ses machines, et entrée de la cave",
-  "domaine": "brechemoulin",
-  "modeles": [
-   "grand_moulin",
-   "grand_moulin_ailes",
-   "grand_moulin_gouvernail",
-   "grand_moulin_interieur",
-   "grand_moulin_rouet",
-   "grand_moulin_arbre",
-   "grand_moulin_porte",
-   "grand_moulin_porte_droite",
-   "grand_moulin_porte_galerie",
-   "cave_entree"
-  ],
-  "apercus": [
-   "brechemoulin_lot1.png"
-  ],
-  "date": "26/12",
-  "note": "Ailes, gouvernail, rouet et arbre sont séparés pour tourner : axes dans le manifeste. LOD1 et LOD2 pour les repères. Les autres modèles du dossier ne sont pas encore relus"
  },
  {
   "statut": "PRÊT",

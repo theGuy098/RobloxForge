@@ -101,6 +101,8 @@ def main():
         P = P[P[:, 2] > .3]
         d = distance(P, boites) if boites else np.full(len(P), 9.0)
         mou = d > 1.0
+        if e["nom"].startswith("girouette_"):                  # la girouette tourne au bout de son mât : seul le mât est solide
+            mou &= P[:, 2] < 8
         # murs invisibles : la surface des boîtes est à moins d'un stud et demi de la matière
         pas = 1.0
         S = np.concatenate([echantillons(t, .5) for h in (G, G2) for t in h.values()])
