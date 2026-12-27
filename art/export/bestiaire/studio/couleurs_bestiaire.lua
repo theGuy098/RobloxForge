@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 116 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 120 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -76,6 +76,10 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 1, 1, "Neon", 0 },
 	},
+	cherubin_mecanique = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.4, 0.949, 1, "Neon", 0 },
+	},
 	chronovore = {
 		lueur_cyan = { 0.149, 0.7765, 0.8549, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -115,6 +119,17 @@ return {
 	},
 	crevette_de_corail = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	demon_general = {
+		lueur = { 0.2275, 0.4824, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	devoreur_de_mondes = {
+		lueur_cyan = { 0.3294, 0.9412, 1, "Neon", 0 },
+		lueur_rose = { 1, 0.3647, 0.6353, "Neon", 0 },
+		lueur_violet = { 0.4824, 0.1843, 0.9686, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_or = { 1, 0.7843, 0.3412, "Neon", 0 },
 	},
 	djinn_des_tempetes = {
 		lueur_eclair = { 1, 0.8471, 0.2392, "Neon", 0 },
@@ -443,6 +458,10 @@ return {
 	seigneur_a_ramure = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3608, 1, 0.8157, "Neon", 0 },
+	},
+	sentinelle_astrolabe = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.498, 0.8588, 1, "Neon", 0 },
 	},
 	serpent_a_plumes_solaire = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

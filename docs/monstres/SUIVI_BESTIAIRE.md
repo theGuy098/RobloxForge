@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 116 sur 127
+# Monstres des fiches prêts à installer : 120 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -120,3 +120,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `parasite_orbital` | Confins Brisés et Fêlure | legendaire | Bipede | 9 | 8770 | 25 | griffes, glissant, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/parasite_orbital.png), [poses](../../art/preview/bestiaire/parasite_orbital_poses.jpg) | 27/12 |  |
 | `scaramecanique` | Grande Bibliothèque, Cathédrale et cryptes | elite | Hexapode | 6 | 5926 | 17 | corne, trot, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scaramecanique.png), [poses](../../art/preview/bestiaire/scaramecanique_poses.jpg) | 27/12 |  |
 | `tortue_cite` | Verte Démesure | boss | Quadrupede | 14 | 12509 | 20 | morsure, lourd, onde, roulade | celles du jeu | [planche](../../art/preview/bestiaire/tortue_cite.png), [poses](../../art/preview/bestiaire/tortue_cite_poses.jpg) | 27/12 |  |
+| `sentinelle_astrolabe` | Confins Brisés et Fêlure | rare | Flottant | 6.5 | 5580 | 11 | lame, glissant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sentinelle_astrolabe.png), [poses](../../art/preview/bestiaire/sentinelle_astrolabe_poses.jpg) | 27/12 |  |
+| `cherubin_mecanique` | Confins Brisés et Fêlure | commun | Volant | 4.5 | 3796 | 17 | coup_poing, bondissant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/cherubin_mecanique.png), [poses](../../art/preview/bestiaire/cherubin_mecanique_poses.jpg) | 27/12 |  |
+| `demon_general` | Confins Brisés et Fêlure | boss | BipedeBestial | 12 | 11909 | 25 | coup_poing, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/demon_general.png), [poses](../../art/preview/bestiaire/demon_general_poses.jpg) | 27/12 |  |
+| `devoreur_de_mondes` | Confins Brisés et Fêlure | boss | Flottant | 15 | 12391 | 19 | coup_poing, glissant, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/devoreur_de_mondes.png), [poses](../../art/preview/bestiaire/devoreur_de_mondes_poses.jpg) | 27/12 |  |

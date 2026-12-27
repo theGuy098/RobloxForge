@@ -1,0 +1,37 @@
+{
+ "id": "devoreur_de_mondes",
+ "morphotype": "Flottant",
+ "rang": "boss",
+ "hauteur": 15,
+ "triangles": 12391,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0099, 6.7852, -0.0955], "c0": [0.0099, 6.7852, -0.0955]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0099, 10.9881, -0.0955], "c0": [0.0, 4.2029, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-3.0945, 10.1284, 0.0], "c0": [-3.1044, 3.3432, 0.0955]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [3.1143, 10.1284, 0.0], "c0": [3.1044, 3.3432, 0.0955]},
+  {"nom": "Disque", "parent": "Corps", "pivot": [0.0099, 6.0688, 0.0], "c0": [0.0, -0.7164, 0.0955]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_devoreur_de_mondes__BrasD__lueur_cyan", "articulation": "BrasD", "role": "lueur_cyan", "triangles": 8, "materiau": "Neon", "couleur": [84, 240, 255], "centre": [3.1621, 10.7493, -1.2609], "taille": [0.1337, 0.2006, 0.1337]},
+  {"nom": "Monstre_devoreur_de_mondes__BrasD__lueur_rose", "articulation": "BrasD", "role": "lueur_rose", "triangles": 8, "materiau": "Neon", "couleur": [255, 93, 162], "centre": [3.783, 10.1284, -1.003], "taille": [0.1337, 0.2006, 0.1337]},
+  {"nom": "Monstre_devoreur_de_mondes__BrasD__lueur_violet", "articulation": "BrasD", "role": "lueur_violet", "triangles": 48, "materiau": "Neon", "couleur": [123, 47, 247], "centre": [5.3113, 7.5493, -2.111], "taille": [0.5731, 0.6495, 0.1337]},
+  {"nom": "Monstre_devoreur_de_mondes__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 1716, "materiau": "SmoothPlastic", "texture": "devoreur_de_mondes.png", "centre": [4.8737, 9.2299, -1.0524], "taille": [5.871, 6.4777, 4.6433]},
+  {"nom": "Monstre_devoreur_de_mondes__BrasG__lueur_cyan", "articulation": "BrasG", "role": "lueur_cyan", "triangles": 8, "materiau": "Neon", "couleur": [84, 240, 255], "centre": [-3.1423, 10.7493, -1.2609], "taille": [0.1337, 0.2006, 0.1337]},
+  {"nom": "Monstre_devoreur_de_mondes__BrasG__lueur_rose", "articulation": "BrasG", "role": "lueur_rose", "triangles": 8, "materiau": "Neon", "couleur": [255, 93, 162], "centre": [-3.7632, 10.1284, -1.003], "taille": [0.1337, 0.2006, 0.1337]},
+  {"nom": "Monstre_devoreur_de_mondes__BrasG__lueur_violet", "articulation": "BrasG", "role": "lueur_violet", "triangles": 48, "materiau": "Neon", "couleur": [123, 47, 247], "centre": [-5.2915, 7.5493, -2.111], "taille": [0.5731, 0.6495, 0.1337]},
+  {"nom": "Monstre_devoreur_de_mondes__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 1716, "materiau": "SmoothPlastic", "texture": "devoreur_de_mondes.png", "centre": [-4.8638, 9.2287, -1.0524], "taille": [5.8908, 6.48, 4.6433]},
+  {"nom": "Monstre_devoreur_de_mondes__Corps__lueur_cyan", "articulation": "Corps", "role": "lueur_cyan", "triangles": 260, "materiau": "Neon", "couleur": [84, 240, 255], "centre": [-0.2289, 5.7201, -0.0955], "taille": [3.3241, 9.7814, 4.0501]},
+  {"nom": "Monstre_devoreur_de_mondes__Corps__lueur_rose", "articulation": "Corps", "role": "lueur_rose", "triangles": 346, "materiau": "Neon", "couleur": [255, 93, 162], "centre": [0.3893, 6.4944, -0.1646], "taille": [3.3868, 7.1269, 4.0928]},
+  {"nom": "Monstre_devoreur_de_mondes__Corps__lueur_violet", "articulation": "Corps", "role": "lueur_violet", "triangles": 450, "materiau": "Neon", "couleur": [123, 47, 247], "centre": [0.0105, 5.3836, -0.8154], "taille": [3.6918, 10.375, 3.0751]},
+  {"nom": "Monstre_devoreur_de_mondes__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 3307, "materiau": "SmoothPlastic", "texture": "devoreur_de_mondes.png", "centre": [0.0099, 5.6755, -0.1215], "taille": [5.4626, 11.3509, 5.019]},
+  {"nom": "Monstre_devoreur_de_mondes__Disque__lueur_cyan", "articulation": "Disque", "role": "lueur_cyan", "triangles": 508, "materiau": "Neon", "couleur": [84, 240, 255], "centre": [0.0097, 8.8157, 0.0], "taille": [13.1712, 8.6744, 12.7087]},
+  {"nom": "Monstre_devoreur_de_mondes__Disque__lueur_or", "articulation": "Disque", "role": "lueur_or", "triangles": 700, "materiau": "Neon", "couleur": [255, 200, 87], "centre": [-1.3562, 9.193, 0.3805], "taille": [11.1131, 7.8366, 8.2727]},
+  {"nom": "Monstre_devoreur_de_mondes__Disque__lueur_rose", "articulation": "Disque", "role": "lueur_rose", "triangles": 322, "materiau": "Neon", "couleur": [255, 93, 162], "centre": [0.0099, 6.0622, -0.5873], "taille": [8.7735, 2.2279, 9.746]},
+  {"nom": "Monstre_devoreur_de_mondes__Disque__lueur_violet", "articulation": "Disque", "role": "lueur_violet", "triangles": 322, "materiau": "Neon", "couleur": [123, 47, 247], "centre": [0.0099, 6.1568, 0.0], "taille": [10.49, 2.6241, 10.2004]},
+  {"nom": "Monstre_devoreur_de_mondes__Disque__peau", "articulation": "Disque", "role": "peau", "triangles": 1650, "materiau": "SmoothPlastic", "texture": "devoreur_de_mondes.png", "centre": [-0.0064, 9.021, 0.4357], "taille": [13.6905, 8.6198, 11.1562]},
+  {"nom": "Monstre_devoreur_de_mondes__Tete__lueur_violet", "articulation": "Tete", "role": "lueur_violet", "triangles": 124, "materiau": "Neon", "couleur": [123, 47, 247], "centre": [0.0099, 13.6176, -0.9935], "taille": [3.9303, 1.7908, 1.0888]},
+  {"nom": "Monstre_devoreur_de_mondes__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 842, "materiau": "SmoothPlastic", "texture": "devoreur_de_mondes.png", "centre": [0.0099, 12.7205, -0.2982], "taille": [4.4201, 4.559, 2.3217]}
+ ]
+}

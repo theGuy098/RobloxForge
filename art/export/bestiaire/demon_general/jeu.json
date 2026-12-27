@@ -1,0 +1,17 @@
+{
+ "id": "demon_general",
+ "morphotype": "BipedeBestial",
+ "taille": 12,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

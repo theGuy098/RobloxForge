@@ -2848,5 +2848,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "sentinelle_astrolabe",
+  "nom": "SENTINELLE ASTROLABE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 6.5,
+  "triangles": 5580,
+  "pieces": 11,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cherubin_mecanique",
+  "nom": "CHÉRUBIN MÉCANIQUE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 4.5,
+  "triangles": 3796,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "demon_general",
+  "nom": "SHOGUN RAIJIN-ONI",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 12,
+  "triangles": 11909,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "devoreur_de_mondes",
+  "nom": "VORAXIS",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 15,
+  "triangles": 12391,
+  "pieces": 19,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

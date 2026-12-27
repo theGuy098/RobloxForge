@@ -1,0 +1,17 @@
+{
+ "id": "cherubin_mecanique",
+ "morphotype": "Volant",
+ "taille": 4.5,
+ "rang": "commun",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

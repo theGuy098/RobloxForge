@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 116 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 120 monstres.
 -- Articulations et maillages, comme rigs_fiches.lua, plus `squelette` (articulations ajoutées comprises). 1 unité = 1 stud.
 return {
 	abeille_ouvriere = {
@@ -1496,6 +1496,80 @@ return {
 			},
 		},
 	},
+	cherubin_mecanique = {
+		morphotype = "Volant",
+		hauteur = 4.5,
+		style = "coup_poing",
+		allure = "bondissant",
+		squelette = {
+			{ "Corps", "Racine" },
+			{ "Tete", "Corps" },
+			{ "AileG", "Corps" },
+			{ "AileD", "Corps" },
+			{ "SerreG", "Corps" },
+			{ "SerreD", "Corps" },
+			{ "BrasG", "Corps" },
+			{ "BrasD", "Corps" },
+			{ "BoutAileG", "AileG" },
+			{ "BoutAileD", "AileD" },
+			{ "Halo", "Tete" },
+		},
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Corps = { 0, 0.5467, 1.6497 },
+			Tete = { 0, 0.4973, 2.3416 },
+			AileG = { 0.4448, 1.0409, 2.1439 },
+			AileD = { -0.4448, 1.0409, 2.1439 },
+			SerreG = { 0.3163, 0.5467, 1.0072 },
+			SerreD = { -0.3163, 0.5467, 1.0072 },
+			BrasG = { 0.6721, 0.4973, 1.9956 },
+			BrasD = { -0.6721, 0.4973, 1.9956 },
+			BoutAileG = { 1.3343, 1.1398, 2.5393 },
+			BoutAileD = { -1.3343, 1.1398, 2.5393 },
+			Halo = { 0, 0.5961, 4.0713 },
+		},
+		parties = {
+			AileD = {
+				peau = { -1.1924, 1.0511, 1.9075 },
+			},
+			AileG = {
+				peau = { 1.1924, 1.0511, 1.9075 },
+			},
+			BoutAileD = {
+				lueur = { -1.3343, 0.9025, 2.5393 },
+				peau = { -1.9647, 1.1027, 3.0591 },
+			},
+			BoutAileG = {
+				lueur = { 1.3343, 0.9025, 2.5393 },
+				peau = { 1.9647, 1.1027, 3.0591 },
+			},
+			BrasD = {
+				lueur = { -0.8619, -0.7014, 2.1753 },
+				peau = { -1.03, -0.4349, 1.9668 },
+			},
+			BrasG = {
+				peau = { 0.8402, 0.27, 1.6627 },
+			},
+			Corps = {
+				lueur = { 0, -0.0661, 1.8276 },
+				peau = { -0.0015, 0.7543, 1.6522 },
+			},
+			Halo = {
+				lueur = { 0, 0.5617, 4.1533 },
+				peau = { 0, 0.5961, 3.9489 },
+			},
+			SerreD = {
+				peau = { -0.3855, 0.4782, 0.5522 },
+			},
+			SerreG = {
+				peau = { 0.3855, 0.4782, 0.5522 },
+			},
+			Tete = {
+				lueur = { 0, -0.2398, 3.1444 },
+				peau = { 0, 0.2817, 2.9291 },
+			},
+		},
+	},
 	chronovore = {
 		morphotype = "BipedeBestial",
 		hauteur = 13,
@@ -2436,6 +2510,164 @@ return {
 			},
 			Tete = {
 				peau = { 0, -0.3485, 3.7489 },
+			},
+		},
+	},
+	demon_general = {
+		morphotype = "BipedeBestial",
+		hauteur = 12,
+		style = "coup_poing",
+		allure = "lourd",
+		squelette = {
+			{ "Bassin", "Racine" },
+			{ "Poitrine", "Bassin" },
+			{ "HancheG", "Bassin" },
+			{ "HancheD", "Bassin" },
+			{ "Cou", "Poitrine" },
+			{ "EpauleG", "Poitrine" },
+			{ "EpauleD", "Poitrine" },
+			{ "GenouG", "HancheG" },
+			{ "GenouD", "HancheD" },
+			{ "Tete", "Cou" },
+			{ "CoudeG", "EpauleG" },
+			{ "CoudeD", "EpauleD" },
+			{ "PiedG", "GenouG" },
+			{ "PiedD", "GenouD" },
+			{ "Machoire", "Tete" },
+			{ "MainG", "CoudeG" },
+			{ "MainD", "CoudeD" },
+		},
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Bassin = { -0.1077, 0.2311, 4.115 },
+			Poitrine = { -0.1077, 0.2311, 5.2001 },
+			HancheG = { 0.7687, 0.2311, 4.0316 },
+			HancheD = { -0.9842, 0.2311, 4.0316 },
+			Cou = { -0.1077, 0.1476, 7.8711 },
+			EpauleG = { 2.0207, 0.2311, 7.2868 },
+			EpauleD = { -2.2362, 0.2311, 7.2868 },
+			GenouG = { 1.186, 0.0224, 2.2787 },
+			GenouD = { -1.4015, 0.0224, 2.2787 },
+			Tete = { -0.1077, 0.0224, 8.2885 },
+			CoudeG = { 2.8554, 0.2728, 5.8679 },
+			CoudeD = { -3.0709, 0.2728, 5.8679 },
+			PiedG = { 1.3112, 0.1894, 0.6928 },
+			PiedD = { -1.5267, 0.1894, 0.6928 },
+			Machoire = { -0.1077, -0.228, 8.4971 },
+			MainG = { 3.1893, -0.4784, 4.4906 },
+			MainD = { -3.4882, -0.687, 4.6993 },
+		},
+		parties = {
+			Bassin = {
+				lueur = { -0.1077, -1.0042, 4.5324 },
+				peau = { -0.1077, 0.2179, 3.9581 },
+			},
+			Cou = {
+				peau = { -0.1077, 0.1866, 8.0153 },
+			},
+			CoudeD = {
+				lueur = { -3.1483, -0.5955, 5.6252 },
+				peau = { -3.293, -0.1856, 5.3403 },
+			},
+			CoudeG = {
+				lueur = { 2.9129, -0.5435, 5.5732 },
+				peau = { 3.0224, -0.1041, 5.2775 },
+			},
+			EpauleD = {
+				lueur = { -2.9518, -0.1273, 6.7081 },
+				peau = { -2.8193, 0.2311, 7.4239 },
+			},
+			EpauleG = {
+				lueur = { 2.7364, -0.1273, 6.7081 },
+				peau = { 2.6134, 0.2311, 7.4239 },
+			},
+			GenouD = {
+				peau = { -1.4578, -0.0729, 1.7009 },
+			},
+			GenouG = {
+				peau = { 1.2424, -0.0729, 1.7009 },
+			},
+			HancheD = {
+				peau = { -1.2213, 0.1163, 3.1377 },
+			},
+			HancheG = {
+				peau = { 1.0058, 0.1163, 3.1377 },
+			},
+			Machoire = {
+				peau = { -0.1077, -0.6258, 8.4783 },
+			},
+			MainD = {
+				peau = { -3.5864, -0.8071, 6.6093 },
+			},
+			MainG = {
+				lueur = { 3.5649, -0.9792, 4.0316 },
+				peau = { 3.0342, -1.0007, 3.6029 },
+			},
+			PiedD = {
+				peau = { -1.5684, -0.3323, 0.4323 },
+			},
+			PiedG = {
+				peau = { 1.353, -0.3323, 0.4323 },
+			},
+			Poitrine = {
+				lueur = { -0.1333, -1.4717, 7.0855 },
+				peau = { -0.105, 0.2481, 8.2106 },
+			},
+			Tete = {
+				lueur = { -0.1077, -1.018, 9.6629 },
+				peau = { -0.1077, 0.3916, 9.8164 },
+			},
+		},
+	},
+	devoreur_de_mondes = {
+		morphotype = "Flottant",
+		hauteur = 15,
+		style = "coup_poing",
+		allure = "glissant",
+		squelette = {
+			{ "Corps", "Racine" },
+			{ "Tete", "Corps" },
+			{ "BrasG", "Corps" },
+			{ "BrasD", "Corps" },
+			{ "Disque", "Corps" },
+		},
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Corps = { -0.0099, -0.0955, 6.7852 },
+			Tete = { -0.0099, -0.0955, 10.9881 },
+			BrasG = { 3.0945, 0, 10.1284 },
+			BrasD = { -3.1143, 0, 10.1284 },
+			Disque = { -0.0099, 0, 6.0688 },
+		},
+		parties = {
+			BrasD = {
+				lueur_cyan = { -3.1621, -1.2609, 10.7493 },
+				lueur_rose = { -3.783, -1.003, 10.1284 },
+				lueur_violet = { -5.3113, -2.111, 7.5493 },
+				peau = { -4.8737, -1.0524, 9.2299 },
+			},
+			BrasG = {
+				lueur_cyan = { 3.1423, -1.2609, 10.7493 },
+				lueur_rose = { 3.7632, -1.003, 10.1284 },
+				lueur_violet = { 5.2915, -2.111, 7.5493 },
+				peau = { 4.8638, -1.0524, 9.2287 },
+			},
+			Corps = {
+				lueur_cyan = { 0.2289, -0.0955, 5.7201 },
+				lueur_rose = { -0.3893, -0.1646, 6.4944 },
+				lueur_violet = { -0.0105, -0.8154, 5.3836 },
+				peau = { -0.0099, -0.1215, 5.6755 },
+			},
+			Disque = {
+				lueur_cyan = { -0.0097, 0, 8.8157 },
+				lueur_or = { 1.3562, 0.3805, 9.193 },
+				lueur_rose = { -0.0099, -0.5873, 6.0622 },
+				lueur_violet = { -0.0099, 0, 6.1568 },
+				peau = { 0.0064, 0.4357, 9.021 },
+			},
+			Tete = {
+				lueur_violet = { -0.0099, -0.9935, 13.6176 },
+				peau = { -0.0099, -0.2982, 12.7205 },
 			},
 		},
 	},
@@ -9088,6 +9320,58 @@ return {
 			Tete = {
 				lueur = { 0, -0.5421, 7.2169 },
 				peau = { 0, -0.4131, 8.0853 },
+			},
+		},
+	},
+	sentinelle_astrolabe = {
+		morphotype = "Flottant",
+		hauteur = 6.5,
+		style = "lame",
+		allure = "glissant",
+		squelette = {
+			{ "Corps", "Racine" },
+			{ "Tete", "Corps" },
+			{ "BrasG", "Corps" },
+			{ "BrasD", "Corps" },
+			{ "AnneauA", "Corps" },
+			{ "AnneauB", "Corps" },
+			{ "AnneauC", "Corps" },
+		},
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Corps = { 0.0143, -0.024, 3.2543 },
+			Tete = { 0.0143, -0.024, 4.7958 },
+			BrasG = { 1.6843, -0.024, 4.2819 },
+			BrasD = { -1.6556, -0.024, 4.2819 },
+			AnneauA = { 0.0143, -0.024, 3.2543 },
+			AnneauB = { 0.0143, -0.024, 3.2543 },
+			AnneauC = { 0.0143, -0.024, 3.2543 },
+		},
+		parties = {
+			AnneauA = {
+				peau = { 0.0346, -0.024, 3.2543 },
+			},
+			AnneauB = {
+				peau = { 0.0143, -0.024, 3.2543 },
+			},
+			AnneauC = {
+				peau = { 0.0052, -0.0297, 3.2615 },
+			},
+			BrasD = {
+				lueur = { -1.9597, -0.6835, 4.469 },
+				peau = { -1.8018, -0.1504, 3.1901 },
+			},
+			BrasG = {
+				lueur = { 1.9326, -0.5978, 3.7182 },
+				peau = { 1.8161, -0.0688, 3.621 },
+			},
+			Corps = {
+				lueur = { 0.5609, 0.1216, 2.5301 },
+				peau = { 0.1875, 0, 2.4148 },
+			},
+			Tete = {
+				lueur = { 0.0143, -0.7605, 5.4638 },
+				peau = { 0.0143, -0.0613, 5.5511 },
 			},
 		},
 	},

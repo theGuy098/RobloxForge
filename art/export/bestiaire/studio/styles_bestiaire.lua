@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 116 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 120 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -180,6 +180,17 @@ return {
 			variante = "plongeon",
 		},
 	},
+	cherubin_mecanique = {
+		m1 = "coup_poing",
+		allure = "bondissant",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	chronovore = {
 		m1 = "lame",
 		allure = "standard",
@@ -280,6 +291,28 @@ return {
 		charge = {
 			variante = "bond",
 			effet = "repousse",
+		},
+	},
+	demon_general = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	devoreur_de_mondes = {
+		m1 = "coup_poing",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "attire",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	djinn_des_tempetes = {
@@ -1068,6 +1101,17 @@ return {
 		allure = "lourd",
 		cone = {
 			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	sentinelle_astrolabe = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
 			effet = "etourdit",
 		},
 		charge = {
