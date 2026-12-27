@@ -66,6 +66,16 @@ local LieuxVisite: { Lieu } = {
 		z = 6215,
 		vers = { x = -2160, z = 6060 },
 	},
+	{
+		id = "essai_sols",
+		fr = "Essai des sols (photo SVP)",
+		en = "Ground test (photo please)",
+		region = "val_d_aube",
+		dossier = "Banc_sols",
+		x = -560,
+		z = 7270,
+		vers = { x = -560, z = 7240 },
+	},
 }
 
 return LieuxVisite

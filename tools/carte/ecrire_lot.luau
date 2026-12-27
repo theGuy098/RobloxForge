@@ -20,7 +20,7 @@ racine.Name = "Lot"
 for _, f in serde.decode("json", fs.readFile(process.args[1])) do
 	local m = Instance.new("Model")
 	m.Name = f.nom
-	m:SetAttribute("Numero", f.id)
+	m:SetAttribute("Numero", string.format("%d", f.id)) -- texte : Lune écrit les nombres sur 32 bits
 	m:SetAttribute("Empreinte", f.empreinte)
 	m:SetAttribute("Sol", f.sol)
 	m:SetAttribute("Genre", f.genre)

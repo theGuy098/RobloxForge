@@ -176,11 +176,17 @@ put(cf & (slope < 0.25) & (nB > -0.3), "champ_bataille_ancien")
 put(cf & (nC > 1.1), "foret_petrifiee")
 
 # --- 3. relief et eau : sommets, glaciers, lacs, rivières, côtes, salines, oasis -------------------------
-put(h > 2000, "hauts_pics_enneiges")
+# La neige tient dès 1 000 studs du jeu, 1 400 dans les pays chauds : plus bas, leurs cimes ont leur propre sol.
+doux = r["verte_demesure"] | r["basses_fanges"] | r["steppes_d_ocre"] | r["mer_de_sable"]
+put(h > np.where(doux, 2800, 2000), "hauts_pics_enneiges")
 # Les hautes vallées des chaînes froides portent la glace ; les crêtes et les versants raides, la neige.
-put((temp < 0.34) & (h > 1100) & (slope < 0.6) & (tpi < 60) & ~r["terres_de_braise"], "glacier")
+langue = np.load(os.path.join(SORTIE, "aire.npy")) > 9.0  # là où l'érosion rassemble les eaux d'une haute vallée
+langue = ndi.binary_dilation(langue & (h > 900) & (r["couronne_blanche"]), iterations=2) & (h > 800) & (slope < 0.95)
 put(np.hypot(X - vx, Z - vz) < 4300, "volcan_actif")
-put((slope > 0.6) & (h > 1300), "hauts_pics_enneiges")
+put((slope > 0.6) & (h > 1300) & ~doux, "hauts_pics_enneiges")
+put((slope > 0.6) & (h > 1100) & (vd | bf) & (h < 2800), "foret_nuages")
+put((slope > 0.6) & (h > 900) & (st | ds) & (h < 2800), "canyons_mesas")
+put(langue & (np.hypot(X - 19000, Z + 33000) > 3300), "glacier")  # pas sur la terrasse de la cathédrale
 cote = (dist_coast < 6000) & land
 put(cote & cb & (slope > 0.25), "fjords")
 put((dist_coast < 4200) & (slope > 0.2) & ~cb & ~vd, "cote_rocheuse")

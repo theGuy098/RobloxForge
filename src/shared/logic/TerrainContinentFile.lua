@@ -15,6 +15,8 @@ export type Reglages = {
 	plafond: number,
 	vitesseMonture: number,
 	sculptees: { { x0: number, x1: number, z0: number, z1: number } },
+	-- Morceaux entiers déjà dans la place, le long des routes : « i,k0,k1;... ».
+	couloirs: string,
 }
 export type Joueur = { x: number, z: number, vx: number, vz: number }
 -- Endroit à préparer avant l'arrivée d'un joueur : passe devant tout le reste.
@@ -27,6 +29,7 @@ export type File = {
 	rayon: number,
 	charges: { [number]: Morceau },
 	nombre: number,
+	sculptes: { [number]: boolean },
 }
 
 local TOUR = 4096 -- plus que le nombre de morceaux d'un bord à l'autre (68 000 / 128 = 531)
@@ -36,12 +39,24 @@ local BAISSE, HAUSSE = 0.85, 1.06
 
 local TerrainContinentFile = {}
 
-function TerrainContinentFile.new(reglages: Reglages): File
-	return { reglages = reglages, rayon = reglages.rayonMax, charges = {}, nombre = 0 }
-end
-
 function TerrainContinentFile.cle(i: number, k: number): number
 	return (i + TOUR / 2) * TOUR + k + TOUR / 2
+end
+
+function TerrainContinentFile.new(reglages: Reglages): File
+	local sculptes: { [number]: boolean } = {}
+	for i, k0, k1 in string.gmatch(reglages.couloirs, "([^,;]+),([^,;]+),([^,;]+)") do
+		for k = tonumber(k0) :: number, tonumber(k1) :: number do
+			sculptes[TerrainContinentFile.cle(tonumber(i) :: number, k)] = true
+		end
+	end
+	return {
+		reglages = reglages,
+		rayon = reglages.rayonMax,
+		charges = {},
+		nombre = 0,
+		sculptes = sculptes,
+	}
 end
 
 function TerrainContinentFile.indices(file: File, x: number, z: number): (number, number)
@@ -82,7 +97,11 @@ function TerrainContinentFile.parties(reglages: Reglages, i: number, k: number):
 end
 
 -- Entièrement sculpté, ou hors du continent : rien à écrire.
-function TerrainContinentFile.dispense(reglages: Reglages, i: number, k: number): boolean
+function TerrainContinentFile.dispense(file: File, i: number, k: number): boolean
+	if file.sculptes[TerrainContinentFile.cle(i, k)] then
+		return true
+	end
+	local reglages = file.reglages
 	local cote, bord = reglages.morceau, reglages.bord
 	local x0, z0 = i * cote, k * cote
 	if x0 >= bord or z0 >= bord or x0 + cote <= -bord or z0 + cote <= -bord then
@@ -103,7 +122,7 @@ function TerrainContinentFile.pret(file: File, x: number, z: number, rayon: numb
 		for k = (z - rayon) // cote, (z + rayon) // cote do
 			if
 				not file.charges[TerrainContinentFile.cle(i, k)]
-				and not TerrainContinentFile.dispense(file.reglages, i, k)
+				and not TerrainContinentFile.dispense(file, i, k)
 			then
 				return false
 			end
@@ -135,7 +154,7 @@ function TerrainContinentFile.classer(
 		local deja = vus[cle]
 		if deja then
 			deja.cout = math.min(deja.cout, cout)
-		elseif not TerrainContinentFile.dispense(reglages, i, k) then
+		elseif not TerrainContinentFile.dispense(file, i, k) then
 			local demande = { i = i, k = k, cout = cout }
 			vus[cle] = demande
 			table.insert(liste, demande)

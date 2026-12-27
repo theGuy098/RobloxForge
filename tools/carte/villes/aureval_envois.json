@@ -1,0 +1,22 @@
+{
+ "premium/villes/ville_01.glb": {
+  "numero": 95760686708426,
+  "sha256": "2ed9ec28e06e2ff3f515ccfbf9709e364fe293ff9265625d6fc63ece01a70899"
+ },
+ "premium/villes/ville_02.glb": {
+  "numero": 139150616927165,
+  "sha256": "d7750f3a0775ab2702190630353a7ae8d93438e2eb5acf12670a8e4d67551f36"
+ },
+ "premium/villes/ville_03.glb": {
+  "numero": 112918958763326,
+  "sha256": "06f0c7ef47655802e406804339890b31cc37c25da62f48d0d913dbaf55dfa8a8"
+ },
+ "premium/villes/ville_04.glb": {
+  "numero": 97470371002591,
+  "sha256": "1679c7aa4622fd60ca07f5022a5eb36385e9cc6c40f70bdc19541aaccca868bd"
+ },
+ "premium/villes/ville_05.glb": {
+  "numero": 90589343858407,
+  "sha256": "0aae5b49e2f6458805edbfe8dfb1d49b2440097850bf211da9f25ea122f2d1e4"
+ }
+}

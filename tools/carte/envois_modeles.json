@@ -11,6 +11,432 @@
    "sha256": "2864b3064c7f10bff9aa253b4c7b2b945a6e4c8951e9a4093ea4b93cc64db4ce",
    "triangles": 32182
   },
+  "cote_port/anse_chapelle.glb": {
+   "envers": [
+    "Accent",
+    "Roof",
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 2.5 % de l'image montre l'envers, vue (0, 0, -1) : Roof (67 %), Wood (25 %), Stone (6 %)"
+   ],
+   "pieces": 7,
+   "sha256": "9624336bd3ec43f274915a383e4813818edf081fe558535c6eff58a565055799",
+   "triangles": 7948
+  },
+  "cote_port/anse_dune_a.glb": {
+   "envers": [
+    "Moss"
+   ],
+   "erreurs": [
+    "faces : 7.9 % de l'image montre l'envers, vue (1, 0, 0) : Moss (100 %)"
+   ],
+   "pieces": 2,
+   "sha256": "22d05330fc273384edf00c098343ec6f8c6d3817ab58ae972f229e654c31d842",
+   "triangles": 1414
+  },
+  "cote_port/anse_dune_b.glb": {
+   "envers": [
+    "Moss"
+   ],
+   "erreurs": [
+    "faces : 10.9 % de l'image montre l'envers, vue (1, 0, 0) : Moss (100 %)"
+   ],
+   "pieces": 2,
+   "sha256": "47b1276cb4e48721b2d8aee55e4e1c8d42a3aa63b698c8c0862edb74e00c2806",
+   "triangles": 868
+  },
+  "cote_port/anse_fumoir.glb": {
+   "envers": [
+    "Roof",
+    "WoodB"
+   ],
+   "erreurs": [
+    "faces : 1.0 % de l'image montre l'envers, vue (0, 1, 1) : WoodB (97 %), Roof (3 %)"
+   ],
+   "pieces": 6,
+   "sha256": "a77fc60dc85913c2a3e1f93075f1df64601d5aec59af6d730ccd653beee7d93e",
+   "triangles": 5042
+  },
+  "cote_port/anse_maison_1.glb": {
+   "envers": [
+    "Stone",
+    "Wood",
+    "WoodB"
+   ],
+   "erreurs": [
+    "faces : 7.3 % de l'image montre l'envers, vue (0, 0, -1) : Wood (58 %), WoodB (42 %)"
+   ],
+   "pieces": 6,
+   "sha256": "99a00d419340fad0080d156d5e4f14c2d887883aa6bd3b88a10d7836b00ff795",
+   "triangles": 8186
+  },
+  "cote_port/anse_maison_2.glb": {
+   "envers": [
+    "Wood",
+    "WoodB"
+   ],
+   "erreurs": [
+    "faces : 4.6 % de l'image montre l'envers, vue (0, 0, -1) : Wood (59 %), WoodB (41 %)"
+   ],
+   "pieces": 6,
+   "sha256": "39572dc7da17bce1914188c2c1d4fdf3250b02f93b5a0f05e335432f5ee38601",
+   "triangles": 9516
+  },
+  "cote_port/anse_maison_3.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "3cb9f517b8b5ca7a66fc4024573b416436e840b03713e16039dd3ba3da2cc450",
+   "triangles": 8624
+  },
+  "cote_port/anse_maison_4.glb": {
+   "envers": [
+    "Accent",
+    "Roof",
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.5 % de l'image montre l'envers, vue (0, 0, 1) : Stone (52 %), Accent (42 %), Roof (4 %)"
+   ],
+   "pieces": 6,
+   "sha256": "fd808826e48bedd2f8e936c7f03ae02b1c6a4e6d5631c85270541a556fd7f0d8",
+   "triangles": 7218
+  },
+  "cote_port/anse_maison_5.glb": {
+   "envers": [
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.6 % de l'image montre l'envers, vue (-1, 0, 1) : Wood (99 %), Glow (1 %)"
+   ],
+   "pieces": 6,
+   "sha256": "b3b7a094cb90ce21dc3a330411c8e933cb508292d9198dc1ee17aea90f670840",
+   "triangles": 7464
+  },
+  "cote_port/anse_sechoir_filets.glb": {
+   "envers": [
+    "Rope"
+   ],
+   "erreurs": [
+    "faces : 16.7 % de l'image montre l'envers, vue (0, 1, 0) : Rope (100 %)"
+   ],
+   "pieces": 3,
+   "sha256": "004aa557b92ba4feae4d671cd1f72ae590c0b0c2ab0292d830a2b3e571131721",
+   "triangles": 3200
+  },
+  "cote_port/anse_sechoir_poisson.glb": {
+   "envers": [
+    "Accent",
+    "Rope",
+    "Sail"
+   ],
+   "erreurs": [
+    "faces : 1.1 % de l'image montre l'envers, vue (1, 0, 1) : Sail (65 %), Accent (28 %), Rope (8 %)"
+   ],
+   "pieces": 4,
+   "sha256": "ac06d5742a91a386d37b22d80b3797abb2eba3d733a69f99c6d9b31f07d936eb",
+   "triangles": 1716
+  },
+  "cote_port/auberge_ancre.glb": {
+   "envers": [
+    "Glass",
+    "Roof",
+    "Wood",
+    "WoodB"
+   ],
+   "erreurs": [
+    "faces : 0.5 % de l'image montre l'envers, vue (-1, 0, 0) : WoodB (89 %), Wood (10 %), Roof (2 %)"
+   ],
+   "pieces": 8,
+   "sha256": "8023d7e086fdaaf98c5ddda8103a0bb6073157ad03f3283f1de5cd3049367e96",
+   "triangles": 19041
+  },
+  "cote_port/auberge_ancre_interieur.glb": {
+   "envers": [
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 86.7 % de l'image montre l'envers, vue (0, 1, 0) : Wood (100 %)"
+   ],
+   "pieces": 8,
+   "sha256": "7d937f4fdc372decad0af4b32e2c6830c5a0aa189f2b2370893caa1a3372baa9",
+   "triangles": 26330
+  },
+  "cote_port/capitainerie.glb": {
+   "envers": [
+    "Accent",
+    "Glass",
+    "Roof",
+    "Stone",
+    "Wall",
+    "WoodB"
+   ],
+   "erreurs": [
+    "faces : 1.1 % de l'image montre l'envers, vue (0, 0, 1) : Glass (96 %), Roof (2 %), Stone (2 %)"
+   ],
+   "pieces": 8,
+   "sha256": "c622c36b572d5115c9ca6ba8253208c9070a7b18da431a0e3ef209ecf5e60442",
+   "triangles": 17360
+  },
+  "cote_port/capitainerie_interieur.glb": {
+   "envers": [
+    "Sail",
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 77.6 % de l'image montre l'envers, vue (0, 1, 0) : Wood (100 %), Stone (0 %), Sail (0 %)"
+   ],
+   "pieces": 8,
+   "sha256": "05f18147674a04e24bd568dabe66262465688265d4300a745b20e6fd5cbee362",
+   "triangles": 16232
+  },
+  "cote_port/chaine_tour_cloche.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "591835253f5142c3f9141c66ef422c8bf4ed831c9ede9ae011903e174e4bfb5f",
+   "triangles": 6382
+  },
+  "cote_port/chaine_tour_treuil.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "94af699bfb162c54e2e9546f74e2eb114c6c5ff04222c1c5665ab344e857ba63",
+   "triangles": 9102
+  },
+  "cote_port/chaine_travee.glb": {
+   "envers": [
+    "Moss"
+   ],
+   "erreurs": [
+    "faces : 0.6 % de l'image montre l'envers, vue (1, 0, 0) : Moss (100 %)"
+   ],
+   "pieces": 4,
+   "sha256": "883b53b7f084064750560d047486af79d9c3e91d741d65858e87b5560ee69f6e",
+   "triangles": 4498
+  },
+  "cote_port/chantier_naval_coque.glb": {
+   "envers": [
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.7 % de l'image montre l'envers, vue (-1, 0, 0) : Wood (100 %)"
+   ],
+   "pieces": 2,
+   "sha256": "c27c8f0ae78467b0e4122569b2e1923b29cf5d5df55078cd686392ae1c2810f7",
+   "triangles": 6696
+  },
+  "cote_port/chantier_naval_halle.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "7c364f46cd3e466e3aea3058771c3791ddc0bb2278507fda0007b424ba160d25",
+   "triangles": 10396
+  },
+  "cote_port/mareval_entrepot.glb": {
+   "envers": [
+    "Roof",
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.5 % de l'image montre l'envers, vue (0, 0, -1) : Stone (55 %), Roof (45 %)"
+   ],
+   "pieces": 8,
+   "sha256": "d595627e365d90e5c8046a91fb02f25770ccb66b6e671d0dc091b752f58e812b",
+   "triangles": 19366
+  },
+  "cote_port/mareval_grande_grue.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "79f67676ec403f12874eb445c3b4eb585c6fd673bb6af1d5fe419a975dac676a",
+   "triangles": 12992
+  },
+  "cote_port/mareval_maison_1_redents.glb": {
+   "envers": [
+    "Roof",
+    "Stone",
+    "Wall",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.5 % de l'image montre l'envers, vue (0, 0, 1) : Wall (75 %), Wood (22 %), Roof (3 %)"
+   ],
+   "pieces": 6,
+   "sha256": "831a73e2853164e26400b3c4c79c77e1248e24093eea7891316efbb34b327ec5",
+   "triangles": 8474
+  },
+  "cote_port/mareval_maison_2_ardoise.glb": {
+   "envers": [
+    "Accent",
+    "Roof",
+    "Wall"
+   ],
+   "erreurs": [
+    "faces : 0.9 % de l'image montre l'envers, vue (-1, 0, -1) : Roof (94 %), Wall (6 %)"
+   ],
+   "pieces": 6,
+   "sha256": "9992ca27837d92f5e36b9c349aa3289c270290940c9f2e9a23308d3f99c459db",
+   "triangles": 8785
+  },
+  "cote_port/mareval_maison_3_accastilleur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "0bfd2b2b6f463c3c5d79fee5ad251cbfa5b8555cc413811379cb83204540ca96",
+   "triangles": 7128
+  },
+  "cote_port/mareval_maison_3_interieur.glb": {
+   "envers": [
+    "Sail",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 79.1 % de l'image montre l'envers, vue (0, 1, 0) : Wood (100 %)"
+   ],
+   "pieces": 8,
+   "sha256": "28bcec9b602fff1ee39853b2a32885402491c5a43357ceb5399b8b55582b4675",
+   "triangles": 23806
+  },
+  "cote_port/mareval_maison_4_poupe.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "3061404666302b8143818cde9ba97dab242855910d85e045e1d01b8807fd0b00",
+   "triangles": 10890
+  },
+  "cote_port/mareval_maison_5_interieur.glb": {
+   "envers": [
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 77.6 % de l'image montre l'envers, vue (0, 1, 0) : Wood (100 %)"
+   ],
+   "pieces": 8,
+   "sha256": "89f79cb342b0534800891f88eac87f6c2528ad9e203b3f1bc2fa00ecc8b07f7d",
+   "triangles": 11366
+  },
+  "cote_port/mareval_maison_5_tilda.glb": {
+   "envers": [
+    "Glass",
+    "Roof",
+    "Wall",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.7 % de l'image montre l'envers, vue (0, 0, 1) : Glass (96 %), Roof (2 %), Wood (2 %)"
+   ],
+   "pieces": 6,
+   "sha256": "54d514db02fcaf5641e07b1835fe03e2418ff6f7862ae8150e9da0d6e2162697",
+   "triangles": 9387
+  },
+  "cote_port/mareval_maison_6_vigie.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "24450ffc0303704a014b173ac9e891974fe923af03c4d88eca4cf05d0c67795b",
+   "triangles": 7544
+  },
+  "cote_port/mareval_maison_7_passage.glb": {
+   "envers": [
+    "Accent",
+    "Roof",
+    "Stone",
+    "Wall"
+   ],
+   "erreurs": [
+    "faces : 0.6 % de l'image montre l'envers, vue (0, 0, -1) : Wall (100 %)"
+   ],
+   "pieces": 6,
+   "sha256": "700298d67e2e8bbc7cc0b83883ece3bd5fe90f2527371a7ed8147f82e872d6a9",
+   "triangles": 8537
+  },
+  "cote_port/mareval_maison_8_flotte.glb": {
+   "envers": [
+    "Accent",
+    "Roof",
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.6 % de l'image montre l'envers, vue (0, 0, -1) : Roof (55 %), Stone (26 %), Wood (18 %)"
+   ],
+   "pieces": 6,
+   "sha256": "41352394e3aa206a65ef584835c3a0a7ea2fa28c35aa85af0d5ef13f56c160d4",
+   "triangles": 8988
+  },
+  "cote_port/quai_cale.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 5,
+   "sha256": "dddc73ff76d948fc650d149fc6dbaf89ed6c8196efceaf26dfe0846ad64e8323",
+   "triangles": 2844
+  },
+  "cote_port/quai_coin.glb": {
+   "envers": [
+    "Moss",
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 0.8 % de l'image montre l'envers, vue (0, 1, 0) : Stone (80 %), Moss (20 %)"
+   ],
+   "pieces": 8,
+   "sha256": "34811f74171403d95512a1cd7892a95dc646eb1d12a49c0ca4ce92e44eeba643",
+   "triangles": 3352
+  },
+  "cote_port/quai_droit.glb": {
+   "envers": [
+    "Moss",
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 1.0 % de l'image montre l'envers, vue (0, 1, 0) : Stone (85 %), Moss (15 %)"
+   ],
+   "pieces": 6,
+   "sha256": "ba0eaa2465c138d07d0f1337c144638408f05b53618806fc20f5358500f19e36",
+   "triangles": 3452
+  },
+  "cote_port/quai_escalier.glb": {
+   "envers": [
+    "Moss",
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 1.0 % de l'image montre l'envers, vue (0, 1, 0) : Stone (88 %), Moss (12 %)"
+   ],
+   "pieces": 8,
+   "sha256": "cd21c6476c77bfec8b8c2859351b4565f3228534c8214062a906090879743bb1",
+   "triangles": 2868
+  },
+  "cote_port/semaphore_indicateur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "fdc12aeb2b71d9367266a226bcf704b10b43516a8bc5f1bf86bf4c1715517222",
+   "triangles": 494
+  },
+  "cote_port/semaphore_regulateur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "3902e8c1d2cfc708cda4cb9f29134a65436a77ca621de2a090d1f00ba86e3c11",
+   "triangles": 580
+  },
+  "cote_port/semaphore_tour.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "b8d751f27bc195bac4c0ba09fb699adc0835d754d69b88fb1cd97352ad6c1826",
+   "triangles": 10032
+  },
   "couronne_confins/vigile_maison_1_foyer.glb": {
    "erreurs": [],
    "pieces": 6,
@@ -605,24 +1031,32 @@
    "sha256": "155e246adecb44eb0320a929c549a1318e5768262817b122e1be99eab8300b94"
   },
   "val_daube_village/auberge_lueur.glb": {
-   "numero": 122012403647542,
-   "sha256": "be8c7e110697a8e47956f4b99ca5a6d9e0b44e6d9968b558eca34c1986f9936e"
+   "numero": 103757538195587,
+   "sha256": "44f6ba43741107aaa9074438a409189323b3e88bdf14fe2cebc89a415c268dad"
   },
   "val_daube_village/auberge_lueur_etage.glb": {
-   "numero": 102321783995919,
-   "sha256": "8aede9ec348aff58a823dd8a39f2aa1d64d6b2016ff35263e949de7b2c87765e"
+   "numero": 77754725262397,
+   "sha256": "1331196eb7bd45f5f31c480a7f574e7a9ae76b5261dc094eb11ff597104b2f34"
+  },
+  "val_daube_village/auberge_lueur_etage_porte.glb": {
+   "numero": 137170746415705,
+   "sha256": "db816355a1e3c83ddb5b1d67308ad1ed5696f5dc1877bb40daf58365f0429478"
+  },
+  "val_daube_village/auberge_lueur_porte.glb": {
+   "numero": 132402192805629,
+   "sha256": "0bff7634079c2ad6cbd7f2ebae8a0f2d4ebb391c806835fa9b08697074af9d06"
   },
   "val_daube_village/auberge_lueur_salle.glb": {
-   "numero": 110112185225517,
-   "sha256": "1d6ee528370a308f548ca15f17c8274b8e781345850829275e169c0eca5fc108"
+   "numero": 75919692456523,
+   "sha256": "7adf7d27e3e2c7a580370bc2249910932441e34ac42429c23b802e8d34ac2404"
   },
   "val_daube_village/banc_fete.glb": {
    "numero": 111594631872718,
    "sha256": "55c645413a1893aca26f5d5779b5a87cbe365e020f97136eb9d7d646136feae2"
   },
   "val_daube_village/cloche_felee.glb": {
-   "numero": 107640099138267,
-   "sha256": "52f955c9e690e2ec1de7c39e1f76be669bc568c00cbb3eec381c4ae6c716c888"
+   "numero": 116737188432876,
+   "sha256": "14cabafb40ac65950f866c11859999c72186b8d0fb13877f72ef1ec22531575f"
   },
   "val_daube_village/estrade_musiciens.glb": {
    "numero": 103911941916289,
@@ -649,16 +1083,24 @@
    "sha256": "bb51961b119a245707d7325e49307b908261cda38a2a7344a9c58d5b8595210b"
   },
   "val_daube_village/forge_haldren.glb": {
-   "numero": 74490953093437,
-   "sha256": "0004042958ee4a1b744c0decb2041214345e1a775d1e0463376094e0a49a07b9"
+   "numero": 132027709652969,
+   "sha256": "32660afcb840c92ef8cddacd403d159e23ac9560fd1053f560550b1795ab5b2e"
   },
   "val_daube_village/forge_haldren_atelier.glb": {
-   "numero": 82822226137063,
-   "sha256": "55631b841cfbe5c05850d14ee62d21442e8c3794633a29a17370cb62845c3d3c"
+   "numero": 70630564853501,
+   "sha256": "497826ea797f22bb5641ea880e0bc969d7ba635488ea8a5422b77035790278ed"
   },
   "val_daube_village/forge_haldren_chambre.glb": {
-   "numero": 107693813874913,
-   "sha256": "44ccecafbc155d26c8df1f047000f26ddda017e0aa9c87d1db2212911f99a861"
+   "numero": 85700376804044,
+   "sha256": "7566f6c1e849bc9d61c58dc8cdef1dc091b391500862ebaaef8dbb4f4f21d02e"
+  },
+  "val_daube_village/forge_haldren_chambre_porte.glb": {
+   "numero": 73961832654076,
+   "sha256": "51a8f1e904ea9c4b5445f9eb029b9768a05d501337d0df3ea99b3089470c1f51"
+  },
+  "val_daube_village/forge_haldren_porte.glb": {
+   "numero": 111986876024628,
+   "sha256": "a33f14d5e8ef2ee448e9b9b054abbcf8f34370847f3279af8ee01cc43ed5e19c"
   },
   "val_daube_village/guirlande_24.glb": {
    "numero": 76786222477410,
@@ -669,8 +1111,8 @@
    "sha256": "ac6e112c5d98a300e5979bdab08dae579ff91641479ccec3c17d244de079a90a"
   },
   "val_daube_village/halle_marche.glb": {
-   "numero": 74061014024253,
-   "sha256": "afcddcb0e0a0a1ddd106e6be0ff0cdbba6e64f04ee3671b4aacd9280f26427ec"
+   "numero": 97475324293779,
+   "sha256": "d66013010d1cf28269e263b12406dd81945b155ca02300eee4fcecc729dddbe9"
   },
   "val_daube_village/lanterne_portee_allumee.glb": {
    "numero": 124179909631812,
@@ -681,32 +1123,64 @@
    "sha256": "9b67772eaab0afcb86bc7e684b8b30e6f605bb9dcc64bc84321b70fe0fb344d0"
   },
   "val_daube_village/maison_colombage.glb": {
-   "numero": 132659868800946,
-   "sha256": "751354c43e939c74b5ff10a8f291dd872dd82cb594702d738e9e3a7085450e33"
+   "numero": 118554157225474,
+   "sha256": "e245e99c48ee547ee85bd9ab59631ba2527c252b11dfe3b5e7c6a594a0fbe4bf"
   },
   "val_daube_village/maison_colombage_interieur.glb": {
-   "numero": 90641241966874,
-   "sha256": "b6485c77a0a195a475d6dd0f0fb82b2792095cd32af4bcf7ca601d5fcd556559"
+   "numero": 86925569079507,
+   "sha256": "3d4b1b6be1bf16dbe0fad4727c65f3b3c64404cb02ab1d883d2bf89770b1fb22"
+  },
+  "val_daube_village/maison_colombage_porte.glb": {
+   "numero": 115048826577219,
+   "sha256": "c282613d2d7d80080cd62444ef51de07ca576a68eb2423e642c067311c0eb72b"
   },
   "val_daube_village/maison_longere.glb": {
-   "numero": 104667561809363,
-   "sha256": "2629c1871a6d64f897cf3c7ec99d623b3eafe1127ba26e6824ca2330e34b9010"
+   "numero": 82459265313332,
+   "sha256": "5af074407e0db2b4db9303e9ebeca4eed2dbfccd25cb8218caea20cd7a3879a2"
   },
   "val_daube_village/maison_longere_interieur.glb": {
-   "numero": 131781341185540,
-   "sha256": "214e9db0ad3075990fa61a18677421c92376ab741ad18c93c0c987d3ce025a02"
+   "numero": 94620345114494,
+   "sha256": "8fb066ae9560e75b6be7258fbdd803d33434fcefb27d471ab4de10bf622e1591"
+  },
+  "val_daube_village/maison_longere_porte.glb": {
+   "numero": 102099344576959,
+   "sha256": "82ee9bc47044a40eea5925a0feeb06558d576e4a57629c1bf1b71a6d854265d1"
+  },
+  "val_daube_village/maison_longere_porte_2.glb": {
+   "numero": 137503666365357,
+   "sha256": "0df455745a9b04364819e0de899c3071cb5fbdff65d48c25575fe690bdcfd854"
   },
   "val_daube_village/maison_perron.glb": {
-   "numero": 75717830756319,
-   "sha256": "796adf1cfd281e8d98cd6cfc632dda6116315eeac95a09f0f61c3ce11ae3ab2c"
+   "numero": 128082110646205,
+   "sha256": "cc58f63aa3ad30418314329e5ac2aa863384ab94d64b67c81fb895eb3aa0e6b6"
+  },
+  "val_daube_village/maison_perron_porte.glb": {
+   "numero": 137829321117307,
+   "sha256": "63001617087e284cad2bdadc9e8839bfd56dede3eb370ace4bfae2d1cbf68f08"
+  },
+  "val_daube_village/maison_perron_porte_2.glb": {
+   "numero": 94101199153604,
+   "sha256": "9a97ae54a50f46675612ee4347cd30bbafa3dab0003d84a73676ae805b0af780"
   },
   "val_daube_village/maison_ronde.glb": {
-   "numero": 128299352091456,
-   "sha256": "1550f9f70b439fa5da778f929ef5154f674e365a3677dee2db8ce65f9316ac69"
+   "numero": 89789393346191,
+   "sha256": "d676b88b0b0ad80912322eceef980ba8912ba042f634b08b0df1b6a7fefb1da2"
+  },
+  "val_daube_village/maison_ronde_porte.glb": {
+   "numero": 137044033449553,
+   "sha256": "fca85ffdc0472413b9ff9b9b1d64d41b91909316dce9545ccd3c8f868d99a776"
   },
   "val_daube_village/maison_tisserands.glb": {
-   "numero": 80350155549665,
-   "sha256": "87b1c9ba5b706b89829144580d0870b849c2ee8496f2016147473a9cb3b72130"
+   "numero": 76474530565183,
+   "sha256": "05f5d1727ad1baf63df3eecf37bdf9b91fd9bd63d5e559623f15587f52ad45b3"
+  },
+  "val_daube_village/maison_tisserands_porte.glb": {
+   "numero": 108176142462277,
+   "sha256": "0da149aab1e12ec64193e39ddb63566be21bef0d282dc141c4fddc8785e6ffa4"
+  },
+  "val_daube_village/maison_tisserands_porte_2.glb": {
+   "numero": 106435805336722,
+   "sha256": "b57745bc5b9cdae4336c9fdf83e3178c215742551e20fc54e1ddd5c415e00def"
   },
   "val_daube_village/mat_lanternes.glb": {
    "numero": 121448803118042,
@@ -717,8 +1191,8 @@
    "sha256": "70fadb6b3aae8e9fa6b340787a6467fde5b6f169d7506fad8c580793af6ff233"
   },
   "val_daube_village/tour_cloche.glb": {
-   "numero": 119907692252834,
-   "sha256": "de21462427fce208b80ddc39f2b3fc7734550c99ea2c9c7a9966295ecef25ac3"
+   "numero": 110363873990561,
+   "sha256": "06a84dae7707801f87594c93c3cb5893371940134e0abb8fc9d502ae67716eda"
   }
  }
 }

@@ -16,6 +16,7 @@ Usage : dans la chaîne tools/carte/chaine.py, juste après relief.py (jamais se
 import heapq
 import json
 import math
+import multiprocessing
 import os
 
 import numpy as np
@@ -182,7 +183,7 @@ def lacets(officiel, pente, pied, sommet):
         return adoucir(np.vstack([chercher(a, b, np.array([a, b])) for a, b in zip(points[:-1], points[1:])]), 7)
     debut = relier(np.vstack([officiel[:pied + 1], bas[:2]]) if np.hypot(*(officiel[pied] - bas[:2])) > 30 else officiel[:pied + 1])
     fin = relier(np.vstack([haut[:2], officiel[sommet:]]))
-    return egaliser(np.vstack([debut[:-1], p, fin[1:]]), 14.0)
+    return egaliser(egaliser(np.vstack([debut[:-1], p, fin[1:]]), 14.0), 14.0)
 
 
 def egaliser(p, pas):
@@ -221,6 +222,7 @@ def profil(p, autres, pente_max=PENTE, attaches=()):
     d = pente_max * np.abs(s[:, None] - s[None, :])
     y = 0.5 * ((h[None, :] + d).min(axis=1) + (h[None, :] - d).max(axis=1))
     y = ndi.gaussian_filter1d(y, 2.5, mode="nearest")
+    y = 0.5 * ((y[None, :] + d).min(axis=1) + (y[None, :] - d).max(axis=1))  # le lissage a pu raidir un virage serré
     besoin = np.where(eau < 50, niveau + 2.2, -1e9)
     y = np.maximum(y, (besoin[None, :] - d).max(axis=1))  # rampe douce jusqu'au niveau des berges
     # Rejoindre une route déjà tracée à son altitude, sans marche : une borne de pente autour de chaque contact.
@@ -237,28 +239,26 @@ def dans_val(p, marge):
     return (p[:, 0] > VAL[0] - marge) & (p[:, 0] < VAL[1] + marge) & (p[:, 1] > VAL[2] - marge) & (p[:, 1] < VAL[3] + marge)
 
 
-def tracer(nom, officiel, graine, autres):
-    """Tracé (x, z), altitude, masque des points figés."""
+def dessiner(nom, officiel, graine):
+    """Tracé en plan d'une route : liste de (points, altitudes figées ou None, tranche utile, attaches)."""
     figee = FIGEES.get(nom)
     if figee is None:
         p = adoucir(chercher(officiel[0], officiel[-1], officiel), graine)
-        y, _, _ = profil(p, autres)
         assert not dans_val(p, 100).any(), f"{nom} traverse le Val d'Aube"
-        return p, y, np.zeros(len(p), bool)
+        return [(p, None, slice(None), [])]
     q = np.array(figee["points"])
     garde = dans_val(q, MARGE_VAL)
     # Le tronçon figé s'arrête sur un point du tracé réduit : dans le jeu, sa ligne brisée reste exactement la même.
-    noeuds = np.flatnonzero((q[:, None, :2] == reduire_route(figee["points"], figee["largeur"])[None, :, :2]).all(axis=2).any(axis=1))
+    noeuds = np.flatnonzero((q[:, None, :] == reduire_route(figee["points"], figee["largeur"])[None, :, :3]).all(axis=2).any(axis=1))
     for k in np.flatnonzero(np.diff(garde.astype(int))):
         if garde[k]:
             garde[k:noeuds[noeuds > k].min(initial=len(q) - 1) + 1] = True
         else:
             garde[noeuds[noeuds <= k].max(initial=0):k + 1] = True
-    coupes = np.flatnonzero(np.diff(garde.astype(int))) + 1
     morceaux = []
-    for g in np.split(np.arange(len(q)), coupes):
+    for g in np.split(np.arange(len(q)), np.flatnonzero(np.diff(garde.astype(int))) + 1):
         if garde[g[0]]:
-            morceaux.append((q[g, :2], q[g, 2], np.ones(len(g), bool)))
+            morceaux.append((q[g, :2], q[g, 2], slice(None), []))
             continue
         a = g[0] - 1 if g[0] > 0 else g[0]
         b = g[-1] + 1 if g[-1] < len(q) - 1 else g[-1]
@@ -268,10 +268,19 @@ def tracer(nom, officiel, graine, autres):
         etapes = [q[a, :2], *elan, *arrivee, q[b, :2]]
         t = adoucir(np.vstack([chercher(u, v, guide) for u, v in zip(etapes[:-1], etapes[1:])]), graine)
         attaches = ([(0, q[a, 2])] if elan else []) + ([(len(t) - 1, q[b, 2])] if arrivee else [])
-        y, _, _ = profil(t, autres, attaches=attaches)
-        s = np.s_[1 if elan else 0:len(t) - 1 if arrivee else len(t)]
-        morceaux.append((t[s], y[s], np.zeros(len(t), bool)[s]))
-    return tuple(np.concatenate([m[k] for m in morceaux]) for k in range(3))
+        morceaux.append((t, None, slice(1 if elan else 0, len(t) - 1 if arrivee else len(t)), attaches))
+    return morceaux
+
+
+def tracer(morceaux, autres):
+    """Altitude du sol fini : tracé (x, z), altitude, masque des points figés."""
+    fait = []
+    for p, y, utile, attaches in morceaux:
+        fige = np.full(len(p), y is not None)
+        if y is None:
+            y = profil(p, autres, attaches=attaches)[0]
+        fait.append((p[utile], y[utile], fige[utile]))
+    return tuple(np.concatenate([m[k] for m in fait]) for k in range(3))
 
 
 def abords(sortie):
@@ -292,12 +301,20 @@ def abords(sortie):
 
 
 def main():
-    sortie, autres = {}, []
+    # Une fois publiée par figer_villes.py, une route ne bouge plus : la ville et le terrain écrit s'appuient dessus.
+    sortie, autres = {k: v for k, v in FIGEES.items() if "reduit" in v}, []
+    print(f"{len(sortie)} routes figées reprises telles quelles")
     officiels = {r["id"]: np.array(r["points"], float) for r in OFFICIEL["routes"]}
-    for rang, (nom, (genre, large)) in enumerate(ROUTES.items()):
-        p, y, fige = tracer(nom, officiels.get(nom), 100 + rang, autres)
+    equipe = multiprocessing.Pool(5)  # la recherche de chemin prend une minute par route : cinq à la fois
+    plans = {nom: equipe.apply_async(dessiner, (nom, officiels.get(nom), 100 + rang)) for rang, nom in enumerate(ROUTES) if "reduit" not in FIGEES.get(nom, {})}
+    for nom, (genre, large) in ROUTES.items():
+        if "reduit" in FIGEES.get(nom, {}):
+            continue
+        p, y, fige = tracer(plans[nom].get(), autres)
         ranger(sortie, autres, nom, genre, large, p, y, fige)
     for nom, (genre, large, pente, pied, sommet) in LACETS.items():
+        if "reduit" in FIGEES.get(nom, {}):
+            continue
         p = lacets(officiels[nom], pente, pied, sommet)
         y, _, _ = profil(p, autres, pente * MARGE_PENTE)
         ranger(sortie, autres, nom, genre, large, p, y)

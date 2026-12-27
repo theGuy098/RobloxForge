@@ -12,6 +12,7 @@ export type Profile = {
 	menu: boolean, -- menu d'arrivée avant d'entrer dans le monde
 	slimeIntro: boolean, -- ancienne scène d'accueil du slime
 	oldWorld: boolean, -- charge l'ancien monde de 3 072 studs (server/AncienMonde.lua, hors de la place)
+	cycleSeconds: number?, -- durée d'un jour de jeu en secondes réelles ; nil = celle de DayNight (40 min)
 	storeName: string?, -- sauvegarde à part ; nil = celle du jeu
 }
 
@@ -212,10 +213,12 @@ ServerConfig.profiles = {
 		services = { "AntiCheatService", "ErrorTelemetryService" },
 		controllers = {
 			"ExplorationController",
+			"CarteController",
 			"MapAnimController",
 			"LightQualityController",
 			"MovementController",
 		},
+		cycleSeconds = 960, -- 16 min : un coucher de soleil à chaque essai, sans attendre
 		menu = false,
 		slimeIntro = false,
 		oldWorld = false,

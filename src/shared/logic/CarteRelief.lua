@@ -310,7 +310,9 @@ function CarteRelief.new(data: Data): Reader
 				inLake = inLake or out < 0
 				shore = math.min(shore, out)
 				-- Loin des rives, un fond plus haut que l'eau est une île dessinée (Tour de la Guilde).
-				if out < -ISLAND and ground > lake.y - 3 then
+				-- Plus près, seule une vraie butte compte : la rive pleine de la grille n'est pas une île.
+				local isle = if out < -ISLAND - lake.r * 0.2 then -3 else 5
+				if out < -ISLAND and ground > lake.y + isle then
 					if h < lake.y then
 						level, kind = lake.y, "lac"
 					else

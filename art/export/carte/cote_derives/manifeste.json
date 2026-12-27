@@ -1,0 +1,279 @@
+{
+ "version": 1,
+ "domaine": "cote_derives",
+ "modeles": [
+  {
+   "nom": "barque",
+   "source": "cotes/barque_pecheur_12",
+   "fichier": "barque.glb",
+   "couleurs_defaut": {
+    "Wood": [
+     150,
+     126,
+     98
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Accent": [
+     150,
+     92,
+     78
+    ]
+   },
+   "notes": "Barque de 12 studs, sans sa butte. À flot : base à 1,5 stud sous l'eau.",
+   "triangles": {
+    "total": 5282
+   }
+  },
+  {
+   "nom": "tonneaux",
+   "source": "cotes/tonneaux_port",
+   "fichier": "tonneaux.glb",
+   "couleurs_defaut": {
+    "Wood": [
+     150,
+     122,
+     90
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ]
+   },
+   "notes": "Tonneaux sur leur plancher.",
+   "triangles": {
+    "total": 6952
+   }
+  },
+  {
+   "nom": "caisses",
+   "source": "cotes/caisses_port",
+   "fichier": "caisses.glb",
+   "couleurs_defaut": {
+    "Wood": [
+     168,
+     150,
+     126
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Accent": [
+     120,
+     142,
+     140
+    ],
+    "Wall": [
+     226,
+     214,
+     190
+    ]
+   },
+   "notes": "Caisses, filet et sac.",
+   "triangles": {
+    "total": 3129
+   }
+  },
+  {
+   "nom": "ponton",
+   "source": "cotes/ponton_droit_16",
+   "fichier": "ponton.glb",
+   "couleurs_defaut": {
+    "Wood": [
+     168,
+     150,
+     126
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Moss": [
+     96,
+     118,
+     70
+    ]
+   },
+   "notes": "Ponton de 16 studs.",
+   "triangles": {
+    "total": 5544
+   }
+  },
+  {
+   "nom": "escalier",
+   "source": "couronne_confins/montee_escalier_volee",
+   "fichier": "escalier.glb",
+   "couleurs_defaut": {
+    "Stone": [
+     226,
+     216,
+     196
+    ],
+    "Wood": [
+     150,
+     134,
+     112
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ]
+   },
+   "notes": "Volée de 10 de large, +9 sur 14, sans neige.",
+   "triangles": {
+    "total": 1464
+   },
+   "collisions": [
+    {
+     "nom": "rampe",
+     "type": "rampe",
+     "centre": [
+      0.0,
+      0.0,
+      4.5
+     ],
+     "taille": [
+      10.0,
+      14.0,
+      9.0
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.65,
+      -6.3,
+      3.2
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.65,
+      -0.0,
+      6.8
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      -4.65,
+      6.3,
+      11.3
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.65,
+      -6.3,
+      3.2
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.65,
+      -0.0,
+      6.8
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    },
+    {
+     "nom": "poteau",
+     "centre": [
+      4.65,
+      6.3,
+      11.3
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      4.6
+     ],
+     "rot_z": 0.0
+    }
+   ]
+  },
+  {
+   "nom": "quai_nu",
+   "source": "cote_port/quai_droit",
+   "fichier": "quai_nu.glb",
+   "couleurs_defaut": {
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "notes": "Quai droit sans cordages : deux modules sur trois.",
+   "triangles": {
+    "total": 2010
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "taille": [
+      24,
+      16,
+      12.0
+     ],
+     "rz": 0.0,
+     "pente": 0.0
+    }
+   ]
+  }
+ ]
+}

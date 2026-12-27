@@ -41,9 +41,15 @@ export type Reglages = {
 	vitesseMonture: number,
 	passeurRayon: number,
 	passeurDelai: number,
+	fond: number,
+	sommet: number,
+	retraitsParPlan: number,
 	sculptees: { Zone },
+	couloirs: string,
 	vides: { Vide },
 }
+
+local Couloirs = require("./carte/Couloirs") :: any
 
 local Data: Reglages = {
 	voxel = 4,
@@ -65,10 +71,14 @@ local Data: Reglages = {
 	vitesseMonture = 35,
 	passeurRayon = 320, -- sol prêt autour de l'arrivée avant d'ouvrir les yeux du voyageur
 	passeurDelai = 10,
+	fond = -512, -- tranche effacée quand un morceau part : du fond marin au plus haut sommet
+	sommet = 3072,
+	retraitsParPlan = 6, -- morceaux effacés au plus par passage : effacer coûte autant qu'écrire
 	-- Déjà dans la place : jamais écrit, jamais effacé. Bords alignés sur 4 studs.
 	sculptees = {
 		{ id = "val_d_aube", x0 = -4900, x1 = 1748, z0 = 1652, z1 = 9152 },
 	},
+	couloirs = Couloirs,
 	vides = {},
 }
 

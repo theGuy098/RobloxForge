@@ -45,8 +45,8 @@ if REGLAGES.mode == "installer" then
 		Terrain:SetMaterialSlot(
 			c.numero,
 			Enum.Material[m.base],
-			Sols.PREFIXE .. c.matiere,
-			Color3.fromRGB(table.unpack(c.teinte))
+			if Sols.VARIANTES then Sols.PREFIXE .. c.matiere else "", -- images blanches sur téléphone, voir SolsData
+			Color3.fromRGB(table.unpack(if Sols.VARIANTES then c.teinte else c.secours))
 		)
 	end
 	return "matières et cases installées"

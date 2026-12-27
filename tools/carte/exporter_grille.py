@@ -28,6 +28,7 @@ DEST = os.path.join(RACINE, "src", "shared", "data", "carte")
 JEU = 0.5            # échelle du jeu / échelle du dessin
 PAS = 0.5            # précision des hauteurs (studs)
 BASE_H = -400.0      # hauteur du code 0 (studs)
+PAS_HORIZON = 64     # précision des reliefs lointains (studs) : 45 niveaux jusqu'à 2 800
 MAX_CAR = 175_000    # Roblox refuse un script de plus de 200 000 caractères
 ALPHABET = "".join(chr(c) for c in range(32, 127) if chr(c) not in '"\\')
 ZERO, SUITE, ABSOLU, SAUT = 44, 89, 90, 46
@@ -195,6 +196,12 @@ def main():
     texte_b = coder_suites(biomes)
     assert len(texte_b) < 180_000 and biomes.max() < SAUT
     ecrire("Biomes.lua", f'{ENTETE}return "{texte_b}"\n')
+
+    # Horizon lointain (logic/Horizon) : le point haut de chaque bloc de 4 x 4 cases, en pas de 64 studs.
+    m = n // 4
+    hauts = h[:m * 4, :m * 4].reshape(m, 4, m, 4).max(axis=(1, 3))
+    niveaux = np.clip(np.round(hauts / PAS_HORIZON), 0, SAUT - 1).astype(np.int64)
+    ecrire("Horizon.lua", ENTETE + f'return {{\n\ttaille = {m},\n\tetendue = {etendue:g},\n\tpas = {PAS_HORIZON},\n\tbase = 0,\n\ttexte = "{coder_suites(niveaux)}",\n}}\n')
 
     lignes = [f'\t{{ id = "{nom}", points = "{ecrire_points(p)}" }},' for nom, p in lire_rivieres()]
     lacs = [f'\t{{ id = "{k}", x = {v["c"][0] * JEU:g}, z = {v["c"][1] * JEU:g}, r = {v["r"] * JEU:g}, y = {v["niveau"] * JEU:g} }},'

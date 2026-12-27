@@ -14,6 +14,9 @@ local Demarrage = require(Shared.logic.Demarrage)
 local START_WAIT_SECONDS = 12
 
 local profile = ServerConfig.profiles[ServerConfig.profile]
+if profile.cycleSeconds ~= nil then
+	require(Shared.logic.DayNight).DEFAULT_CONFIG.cycleSeconds = profile.cycleSeconds
+end
 local wanted = Demarrage.set(profile.controllers)
 local launcher = Demarrage.new({
 	spawn = task.spawn :: any,
@@ -179,6 +182,9 @@ task.spawn(function()
 	end)
 	controller("ExplorationController", function()
 		return require(script.controllers.ExplorationController)
+	end)
+	controller("CarteController", function()
+		return require(script.controllers.CarteController)
 	end)
 
 	-- 4. Fonctions à drapeau.

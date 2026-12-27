@@ -62,11 +62,13 @@ return function(reglages: { mode: string, budget: number?, debut: number?, sols:
 			v.MaterialPattern, v.Parent = Enum.MaterialPattern.Organic, MaterialService
 		end
 		for _, c in Sols.cases do
-			local teinte = Color3.fromRGB(table.unpack(c.teinte))
+			local teinte =
+				Color3.fromRGB(table.unpack(if Sols.VARIANTES then c.teinte else c.secours))
+			local variante = if Sols.VARIANTES then Sols.PREFIXE .. c.matiere else ""
 			Terrain:SetMaterialSlot(
 				c.numero,
 				Enum.Material[Sols.matieres[c.matiere].base],
-				Sols.PREFIXE .. c.matiere,
+				variante,
 				teinte
 			)
 		end

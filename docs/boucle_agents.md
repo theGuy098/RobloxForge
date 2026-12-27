@@ -378,4 +378,6 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Après la carte : ouverture a2296dc0130409b8a, prologue afa93e7c6ac0af29e, crime a7e0e20daeec1bb24, marche ae89f2c07d278f1ad, guilde a05e178d0db1536bf, reputation a1258bb0517c797e4, forge af5bab2d4c0deab2d (écran), sons ab8bd7710e53d05b3.
 - À BRANCHER par le pilote : habitants, monstres_val, recolte, cuisine (.claude/branchement/*.md).
 - Réveil suivant : 11 h 02.
+- **6 h 35, SIXIÈME PUBLICATION PRIVÉE** : PREMIER VRAI CODE dans la place (profil balade, 205 modules, 2 459 737 octets vérifiés) : minicarte, grande carte avec téléportation (6 lieux dont le banc d'essai des sols), jour et nuit en 16 min, météo, eau, vent. Les 9 bâtiments refaits par Atelier, fentes du terrain corrigées. JAMAIS lancé en Play par le pilote : essai du créateur attendu. Roue de secours : ServerScriptService.Provisoire et StarterGui.ProvisoireVoyage (éteints, s'allument si « Minicarte » n'apparaît pas en 25 s).
+- MÉTHODE D'ENVOI DU CODE (sans HTTP, réglages de sécurité intacts) : `python tools/studio/envoyer_code.py balade` ; copier .claude/envoi/balade/code_balade.rbxm dans art/export/envoi/code ; POST assetType Model ; InsertService:LoadAsset(id) ; compter modules et octets ; déplacer dans les services ; activer Server et Client. Dernier : asset 104817145546194.
 

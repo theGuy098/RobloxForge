@@ -21,16 +21,17 @@ def flou(a, sigma, masque=None):
     return ndi.gaussian_filter(a * m, sigma) / np.maximum(ndi.gaussian_filter(m, sigma), 1e-6)
 
 
-def receveurs(h, base):
-    """Indice de la case vers laquelle chaque case s'écoule, et distance en cases. Une base s'écoule en elle-même."""
+def receveurs(h, base, gout):
+    """Indice de la case vers laquelle chaque case s'écoule, et distance en cases. Une base s'écoule en elle-même.
+    `gout` : attrait fixe et inégal de chaque voisine, sans quoi l'eau court en lignes droites selon la grille."""
     n, p = h.shape
     ici = np.arange(n * p).reshape(n, p)
     pente, rec, pas = np.zeros((n, p)), ici.copy(), np.ones((n, p))
-    for di, dj in VOISINS:
+    for k, (di, dj) in enumerate(VOISINS):
         long_ = np.hypot(di, dj)
         s = np.s_[max(-di, 0):n - max(di, 0), max(-dj, 0):p - max(dj, 0)]
         t = np.s_[max(di, 0):n - max(-di, 0), max(dj, 0):p - max(-dj, 0)]
-        chute = (h[s] - h[t]) / long_
+        chute = (h[s] - h[t]) / long_ * gout[k][s]
         mieux = chute > pente[s]
         pente[s] = np.where(mieux, chute, pente[s])
         rec[s] = np.where(mieux, ici[t], rec[s])
@@ -101,14 +102,16 @@ def niveaux(rec):
     return np.split(ordre, bornes)
 
 
-def eroder(h, cible, base, force, pente_max, poids, bas, haut, passes, rappel=0.18, sigma=7.0, diffusion=None):
+def eroder(h, cible, base, force, pente_max, poids, bas, haut, passes, rappel=0.18, sigma=7.0, diffusion=None, tortueux=0.12):
     """h, cible : studs ; base : cases dont l'altitude ne bouge pas ; force : creusement ; pente_max : studs par CASE ;
     poids : 0 = terrain d'origine gardé, 1 = libre ; bas, haut : enveloppe à respecter (routes, berges)."""
     depart, terre = h.copy(), ~base
+    alea = np.random.default_rng(20261227)
+    gout = np.exp(tortueux * ndi.gaussian_filter(alea.standard_normal((8, *h.shape)), (0, 1.6, 1.6)) / 0.176)
     for passe in range(passes):
         h = h + rappel * flou(cible - h, sigma) * terre
         h = np.where(base, depart, np.clip(h, bas, haut))
-        rec, pas = receveurs(h, base)
+        rec, pas = receveurs(h, base, gout)
         rec = deborder(h, rec, base)
         etages = niveaux(rec)
         aire = np.ones(rec.size)

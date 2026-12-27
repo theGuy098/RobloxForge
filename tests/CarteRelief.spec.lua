@@ -165,7 +165,8 @@ return function()
 					local x, z = tonumber(sx), tonumber(sz)
 					local h, water, _, _, shore, axis, half, way = reader.sample(x, z)
 					expect(way).to.be.ok()
-					expect(axis < 3).to.equal(true)
+					-- Au croisement de deux routes, la plus large l'emporte : on est sur son pavé.
+					expect(axis < math.max(3, half + 1)).to.equal(true)
 					-- Loin de l'eau : aux ponts, le lit de la rivière l'emporte.
 					if water == nil and shore > 40 then
 						if before then

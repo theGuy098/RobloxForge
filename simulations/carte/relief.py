@@ -473,6 +473,8 @@ walk_studs = lambda cells: cells * CELL  # noqa: E731
 flat = (slope < 0.045) & land & (water == 0)
 for b_ in OFFICIEL["batiments_geants"]:  # l'assise d'un bâtiment géant n'est pas une plaine : elle sera bâtie
     flat &= rectangle(b_["x"], b_["z"], b_["emprise"][0] + 400, b_["emprise"][1] + 400) > 0
+for v_ in OFFICIEL["villes"]:  # ni le sol d'une ville
+    flat &= np.hypot(X * JEU - v_["x"], Z * JEU - v_["z"]) > v_["rayon"]
 flat_share = float(flat.sum() / land_cells * 100)
 # Zone plate continue : diamètre du plus grand disque entièrement inscrit dans le terrain quasi plat
 # (transformée de distance), en minutes de marche.

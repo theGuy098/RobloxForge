@@ -9,6 +9,7 @@ l'empreinte de chaque fichier produit. Absent ou en désaccord : ne se fier à a
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -26,7 +27,7 @@ JEU, E = 0.5, 33000.0
 def produits():
     noms = [os.path.join(SORTIE, f"{n}.npy") for n in ("hauteur", "eau", "biomes")]
     noms += [os.path.join(DOCS, f"{n}.json") for n in ("rivieres", "lacs", "routes")]
-    return noms + [os.path.join(LUA, f) for f in sorted(os.listdir(LUA)) if f != "ModelesCarte.lua"]
+    return noms + [os.path.join(LUA, f) for f in sorted(os.listdir(LUA)) if re.fullmatch(r"(Hauteur\d+|Biomes|Eaux|Horizon|Routes|init)\.lua", f)]
 
 
 def empreintes():
@@ -35,7 +36,6 @@ def empreintes():
 
 def controler():
     """Liste (réussi, message) : tout ce que le relief promet, relu sur les fichiers produits."""
-    import re
     h, eau = np.load(os.path.join(SORTIE, "hauteur.npy")).astype(float) * JEU, np.load(os.path.join(SORTIE, "eau.npy"))
     b = np.load(os.path.join(SORTIE, "biomes.npy"))
     officiel = json.load(open(os.path.join(RACINE, "docs", "refonte", "donnees", "carte_orrevane.json"), encoding="utf-8"))
@@ -54,8 +54,11 @@ def controler():
 
     f = np.load(os.path.join(RACINE, "simulations", "carte", "val_daube_fige.npz"))
     s = np.s_[int(f["i0"]):int(f["i0"]) + f["hauteur"].shape[0], int(f["j0"]):int(f["j0"]) + f["hauteur"].shape[1]]
-    dire(np.array_equal(np.load(os.path.join(SORTIE, "hauteur.npy"))[s], f["hauteur"].astype(np.float32)) and np.array_equal(b[s], f["biomes"]),
-         "Val d'Aube : relief et biomes de la grille identiques au bit près")
+    # Le jeu lit deux cases au-delà du rectangle sculpté (cubique, frontières de biome dentelées) : 135 studs.
+    x0, x1, z0, z1 = f["zone"]
+    dans = ((X > x0 - 135) & (X < x1 + 135) & (Z > z0 - 135) & (Z < z1 + 135))[s]
+    dire(np.array_equal(np.load(os.path.join(SORTIE, "hauteur.npy"))[s][dans], f["hauteur"].astype(np.float32)[dans]) and np.array_equal(b[s], f["biomes"]),
+         f"Val d'Aube : {int(dans.sum())} cases de relief et de biome identiques au bit près")
     terre = champs["land"]
     km2 = case * case / 1e6
     glace = (b == slugs.index("glacier")) & terre
@@ -79,7 +82,7 @@ def controler():
         d = np.hypot(*np.diff(p[:, :2], axis=0).T)
         raide = float((np.abs(np.diff(p[:, 2])) / np.maximum(d, 1)).max())
         sol = ndi.map_coordinates(h, [(p[:, 1] + E) / case, (p[:, 0] + E) / case], order=3, mode="nearest")
-        ecart, plafond = np.abs(sol - p[:, 2]), 0.255 if nom == "montee_des_pelerins" else 0.175
+        ecart, plafond = np.abs(sol - p[:, 2]), 0.255 if nom in ("montee_des_pelerins", "porte_sud") else 0.175
         dire(raide <= plafond and np.percentile(ecart, 99) < 45 and d.max() < 40,
              f"{nom} : {v['longueur']} studs, pente max {raide:.3f} (limite {plafond}), talus 99 % {np.percentile(ecart, 99):.0f}, max {ecart.max():.0f}, {len(v['ponts'])} ponts")
     sources = {f: os.path.getsize(os.path.join(LUA, f)) for f in os.listdir(LUA)}

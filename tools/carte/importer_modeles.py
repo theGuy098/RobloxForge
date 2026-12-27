@@ -84,6 +84,11 @@ def manifeste(domaine):
     """Manifeste du domaine. Un vantail décrit seulement dans les `portes` de son bâtiment devient un modèle à part."""
     d = lire_json(CARTE / domaine / "manifeste.json")
     connus = {m["nom"] for m in d["modeles"]}
+    for m in d["modeles"]:
+        if m.get("porte_de"):
+            m["vantail_de"] = m["porte_de"]
+        if m.get("interieur"):
+            m["interieur"] = str(m["interieur"]).removesuffix(".glb")
     for m in list(d["modeles"]):
         liste = m.get("portes") or []
         for q in liste if isinstance(liste, list) else []:
@@ -308,7 +313,8 @@ def points(domaine, m):
     sortie = [(str(p.get("type") or p.get("genre")), versroblox(p.get("pos") or p["position"]), angle(domaine, p),
                p.get("portee", 0), "") for p in bruts]
     for x in m.get("lumieres", []):
-        sortie.append(("lumiere", versroblox(x["position"]), 0.0, x["portee"],
+        ou = x.get("position") or m["points"][x["point"]]
+        sortie.append(("lumiere", versroblox(ou), 0.0, x["portee"],
                        f',{n(x["intensite"])},{{{liste(x["couleur"])}}}'))
     portes = m.get("portes") or m.get("porte") or []
     if isinstance(portes, dict):
@@ -415,7 +421,7 @@ def generer():
     for domaine in sorted({k.split("/")[0] for k in r}):
         for m in manifeste(domaine)["modeles"]:
             x = r.get(f"{domaine}/{m['fichier']}")
-            if not x:
+            if not x or x.get("fondu"):  # réuni avec d'autres : lu par la bibliothèque, pas par numéro
                 continue
             extra = "".join(
                 f", {cle} = {r[f'{domaine}/{m[champ]}']['numero']}"
@@ -461,5 +467,4 @@ def main():
     return poser(o.cibles[0])
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+i

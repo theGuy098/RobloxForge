@@ -39,3 +39,12 @@
 ## Pas encore vérifié
 
 Montée avec un vrai personnage, rendu des variantes `RF_`, versions lointaines SLIM en jeu, poids sur téléphone.
+
+## 27 décembre : village refait, lot par lot
+
+| Lot | Modèles | État dans la place | Remarques pour Atelier |
+|---|---|---|---|
+| 1 | auberge (salle, étage, 4 vantaux), forge (atelier, chambre, 2 vantaux), halle, clocher, cloche fêlée | **POSÉ** | 0 pièce traversable, 0 mur invisible, portes libres. Plus de poteau dans la porte, `Wood` à l'endroit : la double face a été retirée. Superbe. |
+| 2 | colombage, longère, perron, ronde, tisserands et leurs vantaux | **POSÉ** | 0 pièce traversable. **À CORRIGER** : longère, pignon de façade latérale (−X) : le mur s'arrête à 18,9 studs, on voit le ciel entre lui et le chaume (capture `docs/captures/pose/9643_longere_et_ronde.jpg`). |
+
+Ce qui marche bien : vantaux au pivot, `ouvrable`, embrasures libres, une matière par pièce. Boîtes ajoutées par Studio là où le manifeste laissait un trou : chaînes d'angle, seuils, sillons du potager (12 à l'auberge, 26 à la forge, 25 au colombage, 15 à la longère). Pas besoin de les écrire, `tools/carte/lots_village.py` les calcule.

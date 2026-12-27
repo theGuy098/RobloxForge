@@ -25,12 +25,14 @@ REGIONS = {"couronne_blanche": (1.0, 1.0, 0.62), "verte_demesure": (1.0, 0.85, 0
 PIED, GAIN = 450.0, 1.0        # altitude où l'accentuation commence (studs), gain au-dessus
 SOMMET = 2800.0                # plus haut point du continent
 PENTE_VILLE, PALIER = 0.10, 0.45  # pente du sol d'une ville (une rue suit la pente sans peine), part rangée en paliers
+AMPLEUR = 75.0                 # écart d'altitude au plus entre le centre d'une ville et ses quartiers (studs)
+PERCHEES = ("cruxmont", "brasillon")  # villes de falaise : l'eau et le lac sont en contrebas, pas au bout d'une pente
 QUAI = 5.0                     # altitude d'un quai au bord de la mer
 VILLES_FIGEES = os.path.join(ICI, "villes_figees.npz")  # écrit par tools/carte/figer_villes.py ; repris à l'identique
 PASSES = 70                    # passes d'érosion
 FORCE = 0.10                   # creusement d'une case qui ne draine qu'elle-même
 VOLCAN = {"x": 11000.0, "z": 5250.0, "haut": 2350.0, "large": 1750.0, "levre": 330.0, "fond": 1500.0}
-PELERINS = {"bas": (11000.0, -19390.0, 30.0), "haut": (11060.0, -17110.0, 2000.0), "demi": 470.0}  # x, z, y du versant
+PELERINS = {"bas": (11000.0, -19390.0, 220.0), "haut": (11060.0, -17110.0, 2000.0), "demi": 470.0}  # x, z, y du versant
 CATHEDRALE_Y = 2000.0          # au-dessus de la mer de nuages (1 400 à 1 600)
 BIBLIOTHEQUE_Y = 103.0         # altitude officielle du quartier des Savoirs
 PENTE_ROUTE = 0.11             # pente du couloir ménagé pour une route ; la route elle-même peut monter à 0,16
@@ -84,6 +86,11 @@ def retoucher(h, c):
     def lire(a, x, z):
         return ndi.map_coordinates(a, [(np.asarray(z, float) + E) / case, (np.asarray(x, float) + E) / case], order=1, mode="nearest")
 
+    def bruit(sigma, graine):
+        """Bosses rondes d'une taille donnée (en cases), écart-type 1."""
+        b = ndi.gaussian_filter(np.random.default_rng(graine).standard_normal((N, N)), sigma, mode="wrap")
+        return b / b.std()
+
     def plus_proche(p):
         d, k = cKDTree(p).query(grille)
         return d.reshape(N, N), k.reshape(N, N)
@@ -95,7 +102,7 @@ def retoucher(h, c):
 
     fige = np.load(os.path.join(ICI, "val_daube_fige.npz"))
     zx0, zx1, zz0, zz1 = fige["zone"]
-    libre = lisse01(200.0, 1500.0, rectangle((zx0 + zx1) / 2, (zz0 + zz1) / 2, zx1 - zx0, zz1 - zz0))
+    libre = lisse01(135.0, 1100.0, rectangle((zx0 + zx1) / 2, (zz0 + zz1) / 2, zx1 - zx0, zz1 - zz0))
     fleuves = np.vstack([np.column_stack([c["river_paths"][k] * JEU, c["river_bed"][k] * JEU]) for k in c["river_paths"]])
     d_eau, k_eau = plus_proche(fleuves[:, :2])  # un point de fleuve tous les 50 studs
     lit = fleuves[k_eau, 2]
@@ -121,12 +128,39 @@ def retoucher(h, c):
             continue
         y = c["river_bed"][nom] * JEU
         vers = np.minimum(y, np.where(lire(d_lac, *(p * JEU).T) < 60, y, lire(creux, *(p * JEU).T) - 3.0))
-        c["river_bed"][nom] = np.maximum(np.minimum.accumulate(ndi.gaussian_filter1d(vers, 2, mode="nearest")), y[-1]) / JEU
+        vers = np.maximum(np.minimum.accumulate(ndi.gaussian_filter1d(vers, 2, mode="nearest")), y[-1])
+        pas = np.hypot(*np.diff(p * JEU, axis=0).T)
+        for i in range(1, len(vers)):  # une cascade, pas un gouffre : la sortie d'un lac garde sa rive
+            vers[i] = max(vers[i], vers[i - 1] - 0.16 * pas[i - 1])
+        c["river_bed"][nom] = np.minimum(vers, y) / JEU
+    # En ville haut perchée, la rivière reste au niveau des rues, puis tombe en cascades au-delà du bord.
+    for ville, nom in (("cruxmont", "riviere_verte"), ("brasillon", "riviere_de_braise")):
+        v = next(q for q in OFFICIEL["villes"] if q["id"] == ville)
+        p, ancien = c["river_paths"][nom] * JEU, c["river_bed"][nom] * JEU
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+        r = np.hypot(p[:, 0] - v["x"], p[:, 1] - v["z"])
+        dedans = r < v["rayon"] * 0.95
+        milieu = s[r.argmin()]
+        y = ancien.copy()
+        y[dedans] = v["altitude"] - 12.0 - 0.05 * (s[dedans] - milieu)
+        for i in range(np.flatnonzero(dedans)[-1] + 1, len(y)):
+            y[i] = max(ancien[i], y[i - 1] - 0.55 * (s[i] - s[i - 1]))
+        c["river_bed"][nom] = np.maximum(np.minimum.accumulate(y), ancien[-1]) / JEU
     lit = np.concatenate([c["river_bed"][k] * JEU for k in c["river_paths"]])[k_eau]
+
+    # Côte : des baies et des caps, taillés dans la terre seulement ; ports, lieux, routes et embouchures sont épargnés.
+    d_officiel = plus_proche(np.vstack([courbe(r["points"], 40.0) for r in OFFICIEL["routes"] if r["id"] != "montee_des_pelerins"]))[0]
+    entaille = 900.0 * np.clip(0.8 * bruit(15, 1) + 0.4 * bruit(5, 2) + 0.12 * bruit(2, 3) - 0.1, 0, 2.2) * villes * lisse01(100, 700, d_eau) * lisse01(250, 1100, d_officiel) * lieux
+    baie = land & (cote_mer < entaille) & (libre >= 1)
+    nappe, _ = ndi.label(baie | ~land)  # une baie touche la mer : pas de mare isolée
+    baie &= nappe == nappe[0, 0]
+    g = np.where(baie, -6.0 - np.minimum((entaille - cote_mer) * 0.05, 24.0), g)
+    land = land & ~baie
+    c["water"][baie] = 1
+    cote_mer = np.minimum(cote_mer, ndi.distance_transform_edt(~baie) * case)
 
     # 1. Grande forme : les chaînes montent, le volcan et le massif de la cathédrale s'ajoutent.
     masse = ndi.gaussian_filter(g, 3.0)
-    d_officiel = plus_proche(np.vstack([courbe(r["points"], 40.0) for r in OFFICIEL["routes"] if r["id"] != "montee_des_pelerins"]))[0]
     calme = libre * lieux * villes * lisse01(150.0, 1300.0, d_officiel) * lisse01(60.0, 700.0, d_eau)
     hausse = par_region(0) * GAIN * np.maximum(masse - PIED * 0.75, 0) * lisse01(PIED * 0.75, 800.0, masse)
     g = g + ndi.gaussian_filter(hausse * calme, 1.4) * (calme > 0)
@@ -136,7 +170,19 @@ def retoucher(h, c):
     d_cath = rectangle(cath["x"], cath["z"], cath["emprise"][0] + 200, cath["emprise"][1] + 200, 500.0)
     massif = CATHEDRALE_Y * np.exp(-(np.maximum(d_cath, 0) / 1500.0) ** 1.25)
     g = np.where(d_cath < 4200, np.maximum(np.minimum(g, CATHEDRALE_Y + 200 + 0.6 * np.maximum(d_cath, 0)), massif), g)
-    cible = np.where(land, flou(g, 4.5, land), g)
+    # Versant de la Montée des Pèlerins : 2 000 studs de montée sur 2 300 de distance, face ravinée de couloirs.
+    (ax_, az_, ay_), (bx_, bz_, by_) = PELERINS["bas"], PELERINS["haut"]
+    longue = math.hypot(bx_ - ax_, bz_ - az_)
+    ux_, uz_ = (bx_ - ax_) / longue, (bz_ - az_) / longue
+    avance = ((xw - ax_) * ux_ + (zw - az_) * uz_) / longue
+    travers = (xw - ax_) * uz_ - (zw - az_) * ux_
+    couloirs = 20.0 * np.sin(travers / 71.0 + 1.6 * fbm(2.0, 6, 40, 94)) * np.sin(np.pi * np.clip(avance, 0, 1)) ** 0.5
+    plan_ = ay_ + (by_ - ay_) * np.clip(avance, 0, 1) + couloirs
+    hors = np.maximum(np.abs(travers) - PELERINS["demi"] - 40.0, 0) + longue * np.maximum(np.maximum(-avance, avance - 1.0), 0)
+    g = np.where(hors < 2500, np.maximum(g, plan_ - 60.0 - hors * 0.85), g)
+    # Bosses moyennes : elles brouillent les grandes pentes, l'eau y trouve des chemins tortueux.
+    g = g + land * libre * 0.10 * np.clip(g, 0, 900) * bruit(3.5, 4) * villes
+    cible = np.where(land, flou(g, 3.6, land), g)
 
     # Rives des lacs : pleines tout autour, doux glacis. La rive exacte, irrégulière, est dessinée par CarteRelief.
     bas, plafond = np.full((N, N), -1e9), np.full((N, N), 1e9)
@@ -144,8 +190,8 @@ def retoucher(h, c):
         r_, niveau = lk["r"] * JEU, lk["niveau"] * JEU
         d = np.hypot(xw - lk["c"][0] * JEU, zw - lk["c"][1] * JEU) - r_
         anneau = (d > -0.12 * r_) & land
-        bas = np.where(anneau & (d < 0.12 * r_ + 900), np.maximum(bas, niveau + 2.0 - np.maximum(0, d - 0.12 * r_ - 100) * 0.05), bas)
-        plafond = np.where(anneau, np.minimum(plafond, niveau + 4.0 + np.maximum(0, d - 0.10 * r_) * 0.20 + np.maximum(0, d - 1200.0) * 1.0), plafond)
+        bas = np.where(anneau, np.maximum(bas, niveau + 2.0 - np.maximum(0, d - 0.12 * r_ - 100) * 0.25), bas)
+        plafond = np.where(anneau, np.minimum(plafond, niveau + 4.0 + np.maximum(0, d - 0.10 * r_) * 0.20 + np.maximum(0, d - 0.10 * r_ - 200.0) * 1.2), plafond)
         d_lac = np.where(np.abs(d) < 0.12 * r_ + 1, np.where(anneau, np.maximum(d_lac, 1.0), d_lac), d_lac)
 
     # 2. Villes : un sol où l'on bâtit. Pente bornée partout, paliers doux, port au ras de l'eau, altitude officielle
@@ -161,27 +207,32 @@ def retoucher(h, c):
         ci, cj = int((v["z"] + E) / case), int((v["x"] + E) / case)
         f = np.s_[max(ci - k, 0):ci + k + 1, max(cj - k, 0):cj + k + 1]
         y0 = float(v["altitude"])
-        a = y0 + (cible[f] - lire(cible, [v["x"]], [v["z"]])[0]) * garde
+        a = (cible[f] - lire(cible, [v["x"]], [v["z"]])[0]) * garde
+        a = y0 + AMPLEUR * np.tanh(ndi.gaussian_filter(a, 2.0) / AMPLEUR)  # de vraies ondulations, pas un cône
         # Terre seule : la côte est une borne basse, pas une pente à respecter.
-        mer = cote_mer[f]
-        a = np.where(land[f], np.minimum(a, QUAI + mer * 0.10), QUAI)
-        a = np.clip(a, bas[f], plafond[f])
-        a = borner_pente(a, PENTE_VILLE * case)
-        a = np.minimum(a, np.where(d_eau[f] < 900, lit[f] + 4.0 + np.maximum(0, d_eau[f] - 45.0) * PENTE_VILLE, 1e9))
-        a = np.maximum(a, np.where(d_eau[f] < 500, lit[f] + 3.0, -1e9))
-        a = np.clip(a, bas[f], plafond[f])
+        a = np.where(land[f], np.minimum(a, QUAI + cote_mer[f] * 0.10), QUAI)
+        perchee = v["id"] in PERCHEES
+        berge = np.where(d_eau[f] < 900, lit[f] + 4.0 + np.maximum(0, d_eau[f] - 45.0) * (0.9 if perchee else 0.14), 1e9)
+        for _ in range(2):  # l'eau commande : la pente se règle, l'eau reprend sa place, la pente se règle encore
+            if not perchee:
+                a = np.minimum(np.clip(a, bas[f], plafond[f]), berge)
+            a = borner_pente(a, PENTE_VILLE * case)
+        a = np.minimum(np.clip(a, bas[f], plafond[f]), berge)
+        a = np.maximum(a, np.where(d_eau[f] < 500, lit[f] + 3.0 - np.maximum(0, d_eau[f] - 120.0) * 0.3, -1e9))
         if v["id"] == "aureval":
             a = np.where(d_bib[f] < 1500, np.clip(a, BIBLIOTHEQUE_Y - d_bib[f] * PENTE_VILLE, BIBLIOTHEQUE_Y + d_bib[f] * PENTE_VILLE), a)
-        a = borner_pente(a, PENTE_VILLE * case)
-        a = ndi.gaussian_filter(a, 0.8)
+        if not perchee:
+            a = borner_pente(a, PENTE_VILLE * case)
+            a = ndi.gaussian_filter(a, 0.8)
         a += (y0 - float(a[ci - f[0].start, cj - f[1].start])) * np.exp(-(r[f] / 350.0) ** 2)
         q = (a - y0) / marche  # paliers : la moitié de la montée se fait sur la moitié du chemin
         e = q - np.round(q)
         a = y0 + marche * (np.round(q) + e * (1 - PALIER) + PALIER * 0.5 * np.sign(e) * lisse01(0.12, 0.5, np.abs(e)))
         a = np.maximum(a, 3.0)
-        dedans = v["rayon"] * 0.95
+        # Le terrain bâti s'arrête à un bord irrégulier ; au-delà, la montagne reprend vite ses droits.
+        dedans = v["rayon"] * 0.95 * (1 + np.clip(0.11 * bruit(9, 10)[f] + 0.05 * bruit(3, 11)[f], -0.08, 0.35))
         ouvert = np.maximum(0, r[f] - dedans)
-        jeu = ouvert * 0.40 + (1 - libre[f]) * 1e4
+        jeu = ouvert * 0.35 + np.maximum(0, ouvert - 250) * 1.2 + (1 - libre[f]) ** 2 * 400
         cible[f] = np.where(land[f], cible[f] + (a - cible[f]) * (1 - lisse01(dedans, dedans * 1.6, r[f])) * (libre[f] > 0), cible[f])
         sel = land[f] & (r[f] < dedans + 1500)
         bas[f] = np.where(sel, np.maximum(bas[f], a - jeu), bas[f])
@@ -192,18 +243,19 @@ def retoucher(h, c):
     haut = lisse01(300.0, 1000.0, cible)
     force = FORCE * par_region(1, 8) * (rugueux * (1 - haut) + haut * 1.5)
     versant = par_region(2, 8) * (0.85 + 0.25 * rugueux.clip(0, 1.6))
-    pente = (versant * (1 - haut) + 1.12 * haut) * (1 + 0.13 * fbm(1.6, 24, 110, 82))
+    pente = (versant * (1 - haut) + 1.12 * haut) * (1 + 0.13 * fbm(1.6, 24, 110, 82)) * (1 + 0.10 * bruit(1.2, 5)).clip(0.7, 1.4)
     eau_fixe = land & (d_eau < 0.75 * case) & (libre > 0)
     base = ~land | eau_fixe | (d_lac < 0)
     # Enveloppe : berges au-dessus de l'eau, puis un couloir à pente douce le long de chaque route.
     bas = np.maximum(bas, np.where((d_eau < 700) & (d_lac > 0), lit + 2.0 - 900.0 * (d_eau / 700.0) ** 4, -1e9))
     trajets = []
     for r in OFFICIEL["routes"]:
-        if r["id"] == "montee_des_pelerins":
-            continue
-        p = courbe(r["points"], 40.0)
+        montee = r["id"] == "montee_des_pelerins"
+        p = courbe(r["points"][:5] if montee else r["points"], 40.0)
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
         y = profil_doux(lire(cible, p[:, 0], p[:, 1]), s, PENTE_ROUTE)
+        if montee:  # la Montée arrive au pied de son versant
+            y = np.clip(y, PELERINS["bas"][2] - 0.13 * (s[-1] - s), PELERINS["bas"][2] + 0.13 * (s[-1] - s))
         for q in trajets:  # une route qui en rejoint une autre la rejoint à son altitude
             d, k = cKDTree(q[:, :2]).query(p)
             for i in np.flatnonzero(d < 60)[::3]:
@@ -212,19 +264,10 @@ def retoucher(h, c):
     tout = np.vstack(trajets)
     d_route, k_route = plus_proche(tout[:, :2])
     y_route = tout[k_route, 2]
-    ecart = 4.0 + np.maximum(0, d_route - 70.0) * 0.42 + np.maximum(0, d_route - 500.0) * 1.5 + (1 - libre) * 1e4 + (1 - villes) * 1e4
+    ecart = 4.0 + np.maximum(0, d_route - 70.0) * 0.42 + np.maximum(0, d_route - 400.0) * 1.5 + (1 - libre) ** 2 * 400 + (1 - villes) * 400
     bas = np.maximum(bas, np.minimum(y_route - ecart, plafond))
     plafond = np.maximum(np.minimum(plafond, y_route + ecart), bas)
-    # Versant de la Montée des Pèlerins : 2 000 studs de montée sur 2 300 de distance, face ravinée de couloirs.
-    (ax_, az_, ay_), (bx_, bz_, by_) = PELERINS["bas"], PELERINS["haut"]
-    longue = math.hypot(bx_ - ax_, bz_ - az_)
-    ux_, uz_ = (bx_ - ax_) / longue, (bz_ - az_) / longue
-    avance = ((xw - ax_) * ux_ + (zw - az_) * uz_) / longue
-    travers = (xw - ax_) * uz_ - (zw - az_) * ux_
-    couloirs = 20.0 * np.sin(travers / 71.0 + 1.6 * fbm(2.0, 6, 40, 94)) * np.sin(np.pi * np.clip(avance, 0, 1)) ** 0.5
-    plan_ = ay_ + (by_ - ay_) * np.clip(avance, 0, 1) + couloirs
-    hors = np.maximum(np.abs(travers) - PELERINS["demi"] - 40.0, 0) + longue * np.maximum(np.maximum(-avance, avance - 1.0), 0)
-    jeu = np.where(hors < 1200, 10.0 + hors * np.clip(0.8 + 0.25 * fbm(1.8, 14, 60, 96), 0.45, 1.3), 1e9)
+    jeu = np.where(hors < 1500, 10.0 + hors * np.clip(1.3 + 0.4 * fbm(1.8, 14, 60, 96), 0.7, 2.2) + np.maximum(0, hors - 300) * 1.5, 1e9)
     bas = np.maximum(bas, plan_ - jeu)
     plafond = np.maximum(np.minimum(plafond, plan_ + jeu), bas)
     json.dump(PELERINS, open(os.path.join(ICI, "..", "..", "docs", "carte", "versant_pelerins.json"), "w", encoding="utf-8"))
@@ -232,9 +275,16 @@ def retoucher(h, c):
     bas, plafond = np.where(fixe, -1e9, bas), np.where(fixe, 1e9, plafond)
     depart = avant * (1 - libre) + cible * libre
     depart = np.where(eau_fixe, np.minimum(depart, lit + 1.0), depart)
-    depart = np.where(~land | (d_lac < 0), avant, np.where(base, depart, np.clip(depart, bas, plafond)))
-    g, c["aire"] = eroder(depart, cible, base, force, pente * case, np.where(fixe, 0.0, libre * (0.35 + 0.65 * lieux)), bas, plafond, PASSES,
+    depart = np.where(~land | (d_lac < 0), np.where(baie, g, avant), np.where(base, depart, np.clip(depart, bas, plafond)))
+    g, c["aire"] = eroder(depart, cible, base, force, pente * case, 1 - (1 - libre * (0.35 + 0.65 * lieux)) ** 3, bas, plafond, PASSES,
                           diffusion=0.10 * (1 - haut) * libre)
+
+    # Les lignes d'eau et de crête serpentent : le relief libre est lu à côté de sa place, d'une à deux cases.
+    souple = libre * lieux * villes * lisse01(150.0, 700.0, d_route) * lisse01(100.0, 400.0, d_eau) * lisse01(50, 400, d_lac) * lisse01(80.0, 500.0, cote_mer) * lisse01(300.0, 700.0, hors)
+    ii, jj = np.mgrid[0:N, 0:N].astype(float)
+    ii += souple * (1.4 * bruit(5, 6) + 0.6 * bruit(1.8, 7))
+    jj += souple * (1.4 * bruit(5, 8) + 0.6 * bruit(1.8, 9))
+    g = np.where(souple > 0, ndi.map_coordinates(g, [ii, jj], order=1, mode="nearest"), g)
 
     # 4. Pièces taillées. Les sommets s'étirent jusqu'à SOMMET : les crêtes s'affinent sans que les versants grossissent.
     loin = libre * villes * lieux * lisse01(200.0, 900.0, d_route)
@@ -270,9 +320,10 @@ def retoucher(h, c):
     vague = np.where(f < 0.7, lisse01(0, 0.7, f), 1 - lisse01(0.7, 1.0, f))
     g = g + DUNES["hauteur"] * np.clip(0.75 + 0.4 * fbm(2.0, 14, 60, 88), 0.15, 1.4) * (vague - 0.35) * erg * corridor
     np.save(os.path.join(ICI, "sortie", "erg.npy"), (erg * corridor > 0.4))
+    np.save(os.path.join(ICI, "sortie", "aire.npy"), c["aire"].astype(np.float32))
 
     # 5. Val d'Aube, puis villes figées : reprises à l'identique.
-    out = np.where(land, np.maximum(g / JEU, 1.0), h).astype(np.float32)
+    out = np.where(land, np.maximum(g / JEU, 1.0), np.where(baie, g / JEU, h)).astype(np.float32)
     out[(d_lac < 0) & land] = h[(d_lac < 0) & land]
     s = np.s_[int(fige["i0"]):int(fige["i0"]) + fige["hauteur"].shape[0], int(fige["j0"]):int(fige["j0"]) + fige["hauteur"].shape[1]]
     # Au-delà de deux cases du Val, plus aucune case ne pèse sur lui : la bordure de l'extrait peut se raccorder.

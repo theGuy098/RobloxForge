@@ -99,9 +99,7 @@ local function distance(v: any, x: number, y: number, z: number): number
 	if v.type == "capsule" then
 		local ax, ay, az = v.x2 - v.x, v.y2 - v.y, v.z2 - v.z
 		local carre = ax * ax + ay * ay + az * az
-		local t = if carre > 0
-			then math.clamp((px * ax + py * ay + pz * az) / carre, 0, 1)
-			else 0
+		local t = if carre > 0 then math.clamp((px * ax + py * ay + pz * az) / carre, 0, 1) else 0
 		px, py, pz = px - ax * t, py - ay * t, pz - az * t
 	end
 	return math.sqrt(px * px + py * py + pz * pz) - v.r

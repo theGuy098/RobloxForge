@@ -29,6 +29,7 @@ local HudLayout = require(Shared.logic.HudLayout)
 local LocalMapGrid = require(Shared.logic.LocalMapGrid)
 local MapMath = require(Shared.logic.MapMath)
 local Relief = require(Shared.logic.Relief)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
@@ -309,6 +310,13 @@ end
 Minimap.open = function() end
 
 function Minimap.start()
+	-- Le vrai continent a sa propre carte ; ce fichier ne dessine plus que l'ancien monde.
+	if not ServerConfig.profiles[ServerConfig.profile].oldWorld then
+		local controllers = script.Parent.Parent.controllers
+		require(controllers.CarteController).start()
+		Minimap.open = require(script.Parent.CartePage).ouvrir
+		return
+	end
 	local player = Players.LocalPlayer
 	local alive = true
 	-- Monde chargé : continent (attribut posé sur Workspace.World) ou monde local de la place.
