@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 63 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 64 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -181,6 +181,11 @@ return {
 		lueur_eclat = { 0.9608, 0.9412, 1, "Neon", 0 },
 		lueur_oeil = { 1, 0.4824, 0.8353, "Neon", 0 },
 		lueur_oeuf = { 0.3373, 0.902, 0.8784, "Neon", 0 },
+	},
+	momie_archiviste = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_oeil = { 0.4118, 0.9412, 0.7686, "Neon", 0 },
+		lueur_reflet = { 1, 1, 1, "Neon", 0 },
 	},
 	morse_brise_banquise = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

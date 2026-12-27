@@ -1,0 +1,17 @@
+{
+ "id": "momie_archiviste",
+ "morphotype": "Bipede",
+ "taille": 5.5,
+ "rang": "rare",
+ "style": {
+  "m1": "tentacule",
+  "allure": "boiteux",
+  "cone": {
+   "variante": "attrape",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

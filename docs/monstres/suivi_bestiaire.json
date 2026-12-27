@@ -1572,5 +1572,29 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "momie_archiviste",
+  "nom": "MOMIE ARCHIVISTE",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 5.5,
+  "triangles": 6326,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "tentacule",
+   "allure": "boiteux",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

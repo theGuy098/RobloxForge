@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 63 sur 127
+# Monstres des fiches prêts à installer : 64 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -67,3 +67,4 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `lievre_givrepointe` | Couronne Blanche | commun | Quadrupede | 5.5 | 3900 | 21 | coup_queue, bondissant, balayage, bond | celles du jeu | [planche](../../art/preview/bestiaire/lievre_givrepointe.png), [poses](../../art/preview/bestiaire/lievre_givrepointe_poses.jpg) | 27/12 |  |
 | `morse_brise_banquise` | Couronne Blanche | commun | Quadrupede | 4.5 | 3705 | 22 | corne, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/morse_brise_banquise.png), [poses](../../art/preview/bestiaire/morse_brise_banquise_poses.jpg) | 27/12 |  |
 | `mammouth_glacier` | Couronne Blanche | boss | Quadrupede | 10 | 8952 | 22 | corne, lourd, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/mammouth_glacier.png), [poses](../../art/preview/bestiaire/mammouth_glacier_poses.jpg) | 27/12 |  |
+| `momie_archiviste` | Mer de Sable | rare | Bipede | 5.5 | 6326 | 20 | tentacule, boiteux, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/momie_archiviste.png), [poses](../../art/preview/bestiaire/momie_archiviste_poses.jpg) | 27/12 |  |

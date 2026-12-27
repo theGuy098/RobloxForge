@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 63 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 64 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -446,6 +446,17 @@ return {
 		cone = {
 			variante = "rayon",
 			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	momie_archiviste = {
+		m1 = "tentacule",
+		allure = "boiteux",
+		cone = {
+			variante = "attrape",
+			effet = "attire",
 		},
 		charge = {
 			variante = "ruee",
