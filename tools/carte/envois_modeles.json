@@ -1059,6 +1059,236 @@
    "numero": 83546335028563,
    "sha256": "2864b3064c7f10bff9aa253b4c7b2b945a6e4c8951e9a4093ea4b93cc64db4ce"
   },
+  "brechemoulin/pile_de_sacs.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "a5d403ffb2ab3693c758ee5e57e232d5f6e07a7ba7af890252e1d3924e893a9a"
+  },
+  "cote_derives/barque.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "8682f42efbc52639236adc409b41b72980ff28abf26622b3c6a6d5bcd3b4f65f"
+  },
+  "cote_derives/caisses.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "a3318d8ad7f232c3e175eae2a94f8692d9fc59e5d2d610eec4f8a9cd70d20527"
+  },
+  "cote_derives/escalier.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "d1469c91304da99118db9ee18693105b3ed3fc107dbfb94a4648b9552615b8d1"
+  },
+  "cote_derives/ponton.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "6e1b2359dced8c61265c2760f574bec07762f67caef041f8aa213abcf049686b"
+  },
+  "cote_derives/quai_nu.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "e7c7a812b1349fca4322f58f020fc75672f43644d1133c5c3ebc9d58330d3d61"
+  },
+  "cote_derives/tonneaux.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "19816cd7ccccf770cf273989450e45afad48503fa1b28fbb32a9323ad40714ed"
+  },
+  "cote_port/anse_chapelle.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "9624336bd3ec43f274915a383e4813818edf081fe558535c6eff58a565055799"
+  },
+  "cote_port/anse_dune_a.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "22d05330fc273384edf00c098343ec6f8c6d3817ab58ae972f229e654c31d842"
+  },
+  "cote_port/anse_dune_b.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "47b1276cb4e48721b2d8aee55e4e1c8d42a3aa63b698c8c0862edb74e00c2806"
+  },
+  "cote_port/anse_fumoir.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "a77fc60dc85913c2a3e1f93075f1df64601d5aec59af6d730ccd653beee7d93e"
+  },
+  "cote_port/anse_maison_1.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "99a00d419340fad0080d156d5e4f14c2d887883aa6bd3b88a10d7836b00ff795"
+  },
+  "cote_port/anse_maison_2.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "39572dc7da17bce1914188c2c1d4fdf3250b02f93b5a0f05e335432f5ee38601"
+  },
+  "cote_port/anse_maison_3.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "3cb9f517b8b5ca7a66fc4024573b416436e840b03713e16039dd3ba3da2cc450"
+  },
+  "cote_port/anse_maison_4.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "fd808826e48bedd2f8e936c7f03ae02b1c6a4e6d5631c85270541a556fd7f0d8"
+  },
+  "cote_port/anse_maison_5.glb": {
+   "fondu": "cote_7",
+   "numero": 95871411047659,
+   "sha256": "b3b7a094cb90ce21dc3a330411c8e933cb508292d9198dc1ee17aea90f670840"
+  },
+  "cote_port/anse_sechoir_filets.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "004aa557b92ba4feae4d671cd1f72ae590c0b0c2ab0292d830a2b3e571131721"
+  },
+  "cote_port/anse_sechoir_poisson.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "ac06d5742a91a386d37b22d80b3797abb2eba3d733a69f99c6d9b31f07d936eb"
+  },
+  "cote_port/auberge_ancre.glb": {
+   "fondu": "cote_3",
+   "numero": 75327174750070,
+   "sha256": "8023d7e086fdaaf98c5ddda8103a0bb6073157ad03f3283f1de5cd3049367e96"
+  },
+  "cote_port/auberge_ancre_interieur.glb": {
+   "fondu": "cote_3",
+   "numero": 75327174750070,
+   "sha256": "7d937f4fdc372decad0af4b32e2c6830c5a0aa189f2b2370893caa1a3372baa9"
+  },
+  "cote_port/capitainerie.glb": {
+   "fondu": "cote_3",
+   "numero": 75327174750070,
+   "sha256": "c622c36b572d5115c9ca6ba8253208c9070a7b18da431a0e3ef209ecf5e60442"
+  },
+  "cote_port/capitainerie_interieur.glb": {
+   "fondu": "cote_3",
+   "numero": 75327174750070,
+   "sha256": "05f18147674a04e24bd568dabe66262465688265d4300a745b20e6fd5cbee362"
+  },
+  "cote_port/chaine_tour_cloche.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "591835253f5142c3f9141c66ef422c8bf4ed831c9ede9ae011903e174e4bfb5f"
+  },
+  "cote_port/chaine_tour_treuil.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "94af699bfb162c54e2e9546f74e2eb114c6c5ff04222c1c5665ab344e857ba63"
+  },
+  "cote_port/chaine_travee.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "883b53b7f084064750560d047486af79d9c3e91d741d65858e87b5560ee69f6e"
+  },
+  "cote_port/chantier_naval_coque.glb": {
+   "fondu": "cote_4",
+   "numero": 84913170121338,
+   "sha256": "c27c8f0ae78467b0e4122569b2e1923b29cf5d5df55078cd686392ae1c2810f7"
+  },
+  "cote_port/chantier_naval_halle.glb": {
+   "fondu": "cote_4",
+   "numero": 84913170121338,
+   "sha256": "7c364f46cd3e466e3aea3058771c3791ddc0bb2278507fda0007b424ba160d25"
+  },
+  "cote_port/mareval_entrepot.glb": {
+   "fondu": "cote_4",
+   "numero": 84913170121338,
+   "sha256": "d595627e365d90e5c8046a91fb02f25770ccb66b6e671d0dc091b752f58e812b"
+  },
+  "cote_port/mareval_grande_grue.glb": {
+   "fondu": "cote_4",
+   "numero": 84913170121338,
+   "sha256": "79f67676ec403f12874eb445c3b4eb585c6fd673bb6af1d5fe419a975dac676a"
+  },
+  "cote_port/mareval_maison_1_redents.glb": {
+   "fondu": "cote_1",
+   "numero": 102492453218347,
+   "sha256": "831a73e2853164e26400b3c4c79c77e1248e24093eea7891316efbb34b327ec5"
+  },
+  "cote_port/mareval_maison_2_ardoise.glb": {
+   "fondu": "cote_1",
+   "numero": 102492453218347,
+   "sha256": "9992ca27837d92f5e36b9c349aa3289c270290940c9f2e9a23308d3f99c459db"
+  },
+  "cote_port/mareval_maison_3_accastilleur.glb": {
+   "fondu": "cote_1",
+   "numero": 102492453218347,
+   "sha256": "0bfd2b2b6f463c3c5d79fee5ad251cbfa5b8555cc413811379cb83204540ca96"
+  },
+  "cote_port/mareval_maison_3_interieur.glb": {
+   "fondu": "cote_1",
+   "numero": 102492453218347,
+   "sha256": "28bcec9b602fff1ee39853b2a32885402491c5a43357ceb5399b8b55582b4675"
+  },
+  "cote_port/mareval_maison_4_poupe.glb": {
+   "fondu": "cote_1",
+   "numero": 102492453218347,
+   "sha256": "3061404666302b8143818cde9ba97dab242855910d85e045e1d01b8807fd0b00"
+  },
+  "cote_port/mareval_maison_5_interieur.glb": {
+   "fondu": "cote_2",
+   "numero": 97770385022983,
+   "sha256": "89f79cb342b0534800891f88eac87f6c2528ad9e203b3f1bc2fa00ecc8b07f7d"
+  },
+  "cote_port/mareval_maison_5_tilda.glb": {
+   "fondu": "cote_2",
+   "numero": 97770385022983,
+   "sha256": "54d514db02fcaf5641e07b1835fe03e2418ff6f7862ae8150e9da0d6e2162697"
+  },
+  "cote_port/mareval_maison_6_vigie.glb": {
+   "fondu": "cote_2",
+   "numero": 97770385022983,
+   "sha256": "24450ffc0303704a014b173ac9e891974fe923af03c4d88eca4cf05d0c67795b"
+  },
+  "cote_port/mareval_maison_7_passage.glb": {
+   "fondu": "cote_2",
+   "numero": 97770385022983,
+   "sha256": "700298d67e2e8bbc7cc0b83883ece3bd5fe90f2527371a7ed8147f82e872d6a9"
+  },
+  "cote_port/mareval_maison_8_flotte.glb": {
+   "fondu": "cote_2",
+   "numero": 97770385022983,
+   "sha256": "41352394e3aa206a65ef584835c3a0a7ea2fa28c35aa85af0d5ef13f56c160d4"
+  },
+  "cote_port/quai_cale.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "dddc73ff76d948fc650d149fc6dbaf89ed6c8196efceaf26dfe0846ad64e8323"
+  },
+  "cote_port/quai_coin.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "34811f74171403d95512a1cd7892a95dc646eb1d12a49c0ca4ce92e44eeba643"
+  },
+  "cote_port/quai_droit.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "ba0eaa2465c138d07d0f1337c144638408f05b53618806fc20f5358500f19e36"
+  },
+  "cote_port/quai_escalier.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "cd21c6476c77bfec8b8c2859351b4565f3228534c8214062a906090879743bb1"
+  },
+  "cote_port/semaphore_indicateur.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "fdc12aeb2b71d9367266a226bcf704b10b43516a8bc5f1bf86bf4c1715517222"
+  },
+  "cote_port/semaphore_regulateur.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "3902e8c1d2cfc708cda4cb9f29134a65436a77ca621de2a090d1f00ba86e3c11"
+  },
+  "cote_port/semaphore_tour.glb": {
+   "fondu": "cote_5",
+   "numero": 119935054890576,
+   "sha256": "b8d751f27bc195bac4c0ba09fb699adc0835d754d69b88fb1cd97352ad6c1826"
+  },
   "couronne_confins/vigile_maison_1_foyer.glb": {
    "numero": 138223550023339,
    "sha256": "589c6f4c7f8f6c88ddd07e72eb7f7dee669e9ce0c02f201200b865b7ed6c9a24"
@@ -1079,6 +1309,26 @@
    "numero": 88827124036706,
    "sha256": "46fbe5c295798453bcb559ac52b474c32a93eb98d286252c72d5e025cd5a3968"
   },
+  "val_daube_champs/muret_droit_16.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "51a4859567472dd2a8eb3df52ccd23c386365eb0f24b904385d2985f71d57dd7"
+  },
+  "val_daube_champs/tas_de_bois.glb": {
+   "fondu": "cote_6",
+   "numero": 83356827973134,
+   "sha256": "55fc46aef6135c894a19333e94965364063598448ec3720711fb9489117017c7"
+  },
+  "val_daube_maisons_b/maison_apiculteur.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "458fec459f39ce705c7eda969316a5039e4a2a01adc469e885a0101d36c20bf9"
+  },
+  "val_daube_maisons_b/maison_apiculteur_porte.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "b53d0b2ac76620ed8e74c3820d9dba1eb1247d4d04d0b34ff3e03fc1b6edb093"
+  },
   "val_daube_maisons_b/maison_doyenne.glb": {
    "fondu": "vda_3",
    "numero": 80347598455417,
@@ -1093,6 +1343,31 @@
    "fondu": "vda_3",
    "numero": 80347598455417,
    "sha256": "39a055a294e4c39f01d22a88185ef38ad9b14b4349027b662891b8fbbbef98af"
+  },
+  "val_daube_maisons_b/maison_potier.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "beacbe5eab67e29dffccd032588614a279da7e856a631693906af7545ebe6968"
+  },
+  "val_daube_maisons_b/maison_potier_interieur.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "c044b032efdec7dba750c2c9a3c7afc0f102813923483df7719bbc8311e9f34b"
+  },
+  "val_daube_maisons_b/maison_potier_porte.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "40c7bf831d2d17d4dc0e69048aeed6d3c816d83e02f48bff9388c173c07f18aa"
+  },
+  "val_daube_maisons_b/maison_sabotier.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "6288d6da54a824bb383e9a4776658cb2ec1afdbfc92a578e023705042f9a0a38"
+  },
+  "val_daube_maisons_b/maison_sabotier_porte.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "34f526d5c9255929aa9781eca3742dea8f28d337d1fe342a83ac30aaa56fb9ca"
   },
   "val_daube_maisons_b/maison_toit_a_abimee.glb": {
    "fondu": "vda_3",
@@ -1109,6 +1384,36 @@
    "numero": 80347598455417,
    "sha256": "2b18b1b0ed5203212886721aee9e384fd973c2c999d7a3162a6060410331ede6"
   },
+  "val_daube_maisons_b/maison_toit_b_abimee.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "509de4553ec0ea93eea5a9fdce1b22b1cc2d769bfb3175bbe15d296a48eabb00"
+  },
+  "val_daube_maisons_b/maison_toit_b_abimee_porte.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "4fe302f0783610d0a1404efd0a0aa4b79b705a64ca162c50e54214c251f69631"
+  },
+  "val_daube_maisons_b/maison_toit_c_abimee.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "3f86155f07e0eac843ac7d6e36995426b1bef3247e44359c424aad368a63bb71"
+  },
+  "val_daube_maisons_b/maison_toit_c_abimee_porte.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "ab9b459f54f3499e99b5bb5d54609204fc764bd04e08cd99321fd5373d596142"
+  },
+  "val_daube_maisons_c/maison_berger.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "735b8b3db9df6c351fb47595c65e994e50347ffa935655b1b4aefa56d17ff13b"
+  },
+  "val_daube_maisons_c/maison_berger_porte.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "680d8715631e3595d93f44b8ad4180fc860bed6569617f58eac1f16c8ef18929"
+  },
   "val_daube_maisons_c/maison_boulanger.glb": {
    "fondu": "vda_3",
    "numero": 80347598455417,
@@ -1124,6 +1429,41 @@
    "numero": 80347598455417,
    "sha256": "9192d1abee84136a2e70198a442b88ea99dbc8cdc0d2f56563425975c692d6eb"
   },
+  "val_daube_maisons_c/maison_charron.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "2899074ce140353930a591ef7fedb6439bb4b8f1ebbe1a380c221d52b2bb4a2c"
+  },
+  "val_daube_maisons_c/maison_charron_interieur.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "0a6d3a4141da48111c007ce3d3e4071987f6c897d2e2faaca7935e0f575c0eda"
+  },
+  "val_daube_maisons_c/maison_charron_porte_d.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "c64786e311c2124a869ae0e6b33bfcc99b6674c46526c61660b46ed6f3ce333d"
+  },
+  "val_daube_maisons_c/maison_charron_porte_g.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "3802fbeeed533b8dc28d95e21f78d35430bd1d2dd50aa060d7699d45851a39ad"
+  },
+  "val_daube_maisons_c/maison_chaume_haute.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "53f9e9040a6165d35646548186df225469a52b5386ddc18a16b625502ac984a6"
+  },
+  "val_daube_maisons_c/maison_chaume_haute_porte.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "56d8f8d648c31ae58b2f32373a56ed333086e15cf328e28aa08ecdd8b2e25cec"
+  },
+  "val_daube_maisons_c/maison_chaume_haute_porte_etage.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "0a797e4b581021e9726340ec6f2d8736302cf6bdb290ea518c9e6858a9827046"
+  },
   "val_daube_maisons_c/maison_herboriste.glb": {
    "fondu": "vda_3",
    "numero": 80347598455417,
@@ -1133,6 +1473,41 @@
    "fondu": "vda_3",
    "numero": 80347598455417,
    "sha256": "60ef85196dae3ca2a5cfd41172c9f0439ccc40a9dc425cc62cea3a76080021b7"
+  },
+  "val_daube_maisons_c/maison_jumelle.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "32254c76bf84dab52be707b7afadd62c67cbf16fc6f87698f656f5c00c2bae8f"
+  },
+  "val_daube_maisons_c/maison_jumelle_porte_droite.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "d35433c79d65a83a3f573c3833b1f9b2fadcd44658693d96980db232d0d44c08"
+  },
+  "val_daube_maisons_c/maison_jumelle_porte_gauche.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "0c17e26e8109545b7bf15220f0718592d1103a36e86dee5771213141a2c0631d"
+  },
+  "val_daube_maisons_c/maison_lavandiere.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "3b13f1c0de26318ca05f4e1b4b6e1e57883e1b576a4923b7243ff1866f65fe45"
+  },
+  "val_daube_maisons_c/maison_lavandiere_porte.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "f10d2b1fa12b8c5c9d742db9bf2bfa3b2ae1b667767fd6c36227d8f7a2c93a1e"
+  },
+  "val_daube_maisons_c/maison_veuve_au_jardin.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "a94cb6533798ecf24c0d245d32920c88878d25dc131a95804dbc4b8d59616ff8"
+  },
+  "val_daube_maisons_c/maison_veuve_au_jardin_porte.glb": {
+   "fondu": "vda_4",
+   "numero": 93816965396689,
+   "sha256": "8a585565d0eafe61171891442dcb4c7eb268a4fd7740eaa3667d581d4b7f3a1f"
   },
   "val_daube_nature/colosse_bas.glb": {
    "numero": 134346045813529,
@@ -1270,6 +1645,36 @@
    "numero": 115048826577219,
    "sha256": "c282613d2d7d80080cd62444ef51de07ca576a68eb2423e642c067311c0eb72b"
   },
+  "val_daube_village/maison_equerre.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "1ea96bc2fccce1bebef5a712b19ea7f5b1d74117f40d676ded3cbedaa75086fe"
+  },
+  "val_daube_village/maison_equerre_porte.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "a32dd4971544d05ef4f7e7a1fa02e2e09ca7bd8243a37a9c4383f96166dd5855"
+  },
+  "val_daube_village/maison_grande_ferme.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "c8bd84be782664b42768dea727f7b24f03c863660dcae431a8bbc8b22d739028"
+  },
+  "val_daube_village/maison_grande_ferme_porte.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "b2b35b41710920deeb7d571a3fd342019414dec60ba395d73f169e0fc8265bcc"
+  },
+  "val_daube_village/maison_grande_ferme_porte_2.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "66c2274af47bac32dbb43e912e1c314ef014add5be4d5b65e5dd3d21b360d86e"
+  },
+  "val_daube_village/maison_grande_ferme_porte_3.glb": {
+   "fondu": "vda_6",
+   "numero": 78671007306263,
+   "sha256": "619ae936c9a940aca44c3ae7f3f0e25d10b133ee8d0a337cf7b7af83329c0132"
+  },
   "val_daube_village/maison_longere.glb": {
    "numero": 82459265313332,
    "sha256": "5af074407e0db2b4db9303e9ebeca4eed2dbfccd25cb8218caea20cd7a3879a2"
@@ -1297,6 +1702,16 @@
   "val_daube_village/maison_perron_porte_2.glb": {
    "numero": 94101199153604,
    "sha256": "9a97ae54a50f46675612ee4347cd30bbafa3dab0003d84a73676ae805b0af780"
+  },
+  "val_daube_village/maison_pigeonnier.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "20632511cc25de8e515c0dbb5be1e797305168cf65800230ecee7afa0600ffce"
+  },
+  "val_daube_village/maison_pigeonnier_porte.glb": {
+   "fondu": "vda_5",
+   "numero": 74988535648575,
+   "sha256": "2373dee7767838517d33f81bb55ca612fe71e86524a97ec3f0a168883949cbe0"
   },
   "val_daube_village/maison_ronde.glb": {
    "numero": 89789393346191,

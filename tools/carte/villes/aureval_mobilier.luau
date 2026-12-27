@@ -5,11 +5,10 @@ local VilleGeo = require("../../../src/shared/logic/VilleGeo")
 
 local ETALS =
 	{ "etal_fruits", "etal_tissus", "etal_poisson", "etal_herbes", "etal_boulanger", "etal_armes" }
-local PAS_LAMPE = { 60, 84 } -- studs entre deux lampadaires, par rang de rue
+local PAS_LAMPE = { 60, 84, false, 52 } -- studs entre deux lampadaires, par rang de rue
 -- Centre de place et compositions propres à chaque quartier : { nom, x, z, yaw }.
 local PROPRES = {
 	portes = {
-		{ "abreuvoir", -1040, 1456, 15 },
 		{ "charrette_foin", -1062, 1510, 60 },
 		{ "charrette", -724, 1452, -40 },
 		{ "puits_couvert", -590, 1420, 0 },
@@ -85,7 +84,7 @@ return function(lieu, plan, tailles)
 	-- 1. Place : au centre une fontaine ou une statue, un anneau d'étals ouvert au droit des rues, des bancs.
 	local cz = place.z
 	if lieu.id == "grand_marche" then
-		cz = place.z + 14 -- la halle réservée occupe le nord de la place
+		cz = place.z - 16 -- la halle réservée occupe le sud-est de la place
 	end
 	if lieu.id ~= "enclumes" then
 		poser(CENTRE[lieu.id], place.x, cz, 180, nil, true)
@@ -146,7 +145,7 @@ return function(lieu, plan, tailles)
 	-- 2. Rues : lampadaires en quinconce contre le bord de la chaussée, de temps en temps un banc ou une jardinière.
 	for numero, rue in plan.rues do
 		local pas = PAS_LAMPE[rue.rang]
-		if pas == nil then
+		if not pas then
 			continue
 		end
 		local s, prochain, cote, rang = 0, pas * 0.4, 1, 0

@@ -60,7 +60,17 @@ return function()
 				expect(water).to.equal(nil)
 				expect(h > lake.y + 4).to.equal(true)
 			end
-			expect(reader.height(870, 11300) < 640).to.equal(true) -- Pas des Roseaux
+			-- Pas des Roseaux : la route franchit la chaîne par une gorge, pas par une crête.
+			local col = 0
+			for _, route in Carte.routes do
+				for sx, sz, sy in string.gmatch(route.points, "([^,;]+),([^,;]+),([^,;]+),[^,;]+") do
+					local dx, dz = tonumber(sx) - 900, tonumber(sz) - 11300
+					if route.id == "route_des_roseaux" and dx * dx + dz * dz < 1500 * 1500 then
+						col = math.max(col, tonumber(sy))
+					end
+				end
+			end
+			expect(col > 300 and col < 640).to.equal(true)
 			expect(reader.height(600, -17200) < 400).to.equal(true) -- Col Gelé
 		end)
 

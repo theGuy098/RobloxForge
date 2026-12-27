@@ -240,6 +240,7 @@ def profil(p, autres, pente_max=PENTE, attaches=()):
         reste = np.array([proche[j] for j in i]) - y[i]
         m = np.abs(s[:, None] - s[None, i]).argmin(axis=1)
         y = y + reste[m] * np.exp(-((s - s[i[m]]) / 130.0) ** 2)
+        y = 0.5 * ((y[None, :] + d).min(axis=1) + (y[None, :] - d).max(axis=1))
     for i, v in attaches:
         y = np.clip(y, v - d[i], v + d[i])
     return y, s, eau
@@ -277,9 +278,32 @@ def dessiner(nom, officiel, graine):
         arrivee = [q[max(b - 6, a), :2]] if b > g[-1] else []
         etapes = [q[a, :2], *elan, *arrivee, q[b, :2]]
         t = adoucir(np.vstack([chercher(u, v, guide) for u, v in zip(etapes[:-1], etapes[1:])]), graine)
+        if elan:
+            t[0] = q[a, :2]  # la recherche arrondit à sa maille : le raccord, lui, est exact
+        if arrivee:
+            t[-1] = q[b, :2]
         attaches = ([(0, q[a, 2])] if elan else []) + ([(len(t) - 1, q[b, 2])] if arrivee else [])
         morceaux.append((t, None, slice(1 if elan else 0, len(t) - 1 if arrivee else len(t)), attaches))
     return morceaux
+
+
+def rejoindre(p, autres, tenus):
+    """Deux routes à moins d'une largeur de talus n'en font qu'une : la nouvelle prend l'axe de l'ancienne, puis s'en
+    écarte en fourche. `tenus` : bouts qui ne bougent pas (raccord à un tronçon figé)."""
+    s = np.arange(len(p)) * 14.0
+    libre = np.ones(len(p))
+    if tenus[0]:
+        libre = np.minimum(libre, np.clip(s / 120, 0, 1))
+    if tenus[1]:
+        libre = np.minimum(libre, np.clip((s[-1] - s) / 120, 0, 1))
+    for q in autres:
+        fin = egaliser(q[:, :2], 3.0)
+        ecart, k = cKDTree(fin).query(p)
+        if ecart.min() < 70:
+            t = np.clip((70 - ecart) / 40, 0, 1)
+            w = (t * t * (3 - 2 * t) * libre)[:, None]
+            p = p + (fin[k] - p) * w
+    return egaliser(egaliser(p, 14.0), 14.0)
 
 
 def tracer(morceaux, autres):
@@ -288,7 +312,12 @@ def tracer(morceaux, autres):
     for p, y, utile, attaches in morceaux:
         fige = np.full(len(p), y is not None)
         if y is None:
+            n = len(p)
+            p = rejoindre(p, autres, (utile.start == 1, utile.stop is not None and utile.stop < n))
+            attaches = [(0 if i == 0 else len(p) - 1, v) for i, v in attaches]
+            utile = slice(utile.start, len(p) - 1 if utile.stop is not None and utile.stop < n else len(p))
             y = profil(p, autres, attaches=attaches)[0]
+            fige = np.zeros(len(p), bool)
         fait.append((p[utile], y[utile], fige[utile]))
     return tuple(np.concatenate([m[k] for m in fait]) for k in range(3))
 
@@ -325,15 +354,26 @@ def main():
     for nom, (genre, large, pente, pied, sommet) in LACETS.items():
         if "reduit" in FIGEES.get(nom, {}):
             continue
-        p = lacets(officiels[nom], pente, pied, sommet)
+        p = rejoindre(lacets(officiels[nom], pente, pied, sommet), autres, (False, False))
         y, _, _ = profil(p, autres, pente * MARGE_PENTE)
         ranger(sortie, autres, nom, genre, large, p, y)
     json.dump(sortie, open(os.path.join(RACINE, "docs", "carte", "routes.json"), "w", encoding="utf-8"), ensure_ascii=False)
     abords(sortie)
 
 
-def alleger(nom, p, y, fige, large):
-    """Tracé réduit pour le jeu. Un tronçon figé garde les points de sa réduction d'origine."""
+def alleger(nom, p, y, fige, large, autres):
+    """Tracé réduit pour le jeu, en un ou plusieurs morceaux. Un tronçon figé garde les points de sa réduction d'origine ;
+    un tronçon commun avec une route déjà tracée n'est pas répété : une seule chaussée, sans dévers."""
+    commun = np.zeros(len(p), bool)
+    for q in autres:
+        commun |= cKDTree(egaliser(q[:, :2], 3.0)).query(p)[0] < 7
+    commun &= ~fige
+    commun = ndi.binary_erosion(commun, iterations=2)  # un pas de recouvrement à chaque fourche
+    suites = [g for g in np.split(np.arange(len(p)), np.flatnonzero(np.diff(commun.astype(int))) + 1) if not commun[g[0]] and len(g) > 1]
+    return [alleger_suite(nom, p[g], y[g], fige[g], large) for g in suites]
+
+
+def alleger_suite(nom, p, y, fige, large):
     morceaux, tout = [], np.column_stack([p, y])
     ancien = reduire_route(FIGEES[nom]["points"], FIGEES[nom]["largeur"]) if fige.any() else None
     for g in np.split(np.arange(len(p)), np.flatnonzero(np.diff(fige.astype(int))) + 1):
@@ -358,7 +398,7 @@ def ranger(sortie, autres, nom, genre, large, p, y, fige=None):
         ponts = [q for q in ponts if not dans_val(np.array([[q["x"], q["z"]]], float), 0).any()]
         ponts = [q for q in figee["ponts"] if dans_val(np.array([[q["x"], q["z"]]], float), 0).any()] + ponts
     sortie[nom] = {"type": genre, "largeur": large, "longueur": round(float(s[-1])), "ponts": ponts,
-                   "reduit": [[round(float(a), 2) for a in q] for q in alleger(nom, p, y, np.zeros(len(p), bool) if fige is None else fige, large)],
+                   "reduit": [[[round(float(a), 2) for a in q] for q in suite] for suite in alleger(nom, p, y, np.zeros(len(p), bool) if fige is None else fige, large, autres)],
                    "points": [[round(float(a), 1), round(float(b), 1), round(float(c), 2)] for (a, b), c in zip(p, y)]}
     autres.append(np.column_stack([p, y]))
     print(f"{nom:24} {genre:10} {s[-1]:7.0f} studs, pente max {pente.max():.2f}, moyenne {pente.mean():.3f}, déblai max {np.max(base - y):.0f}, "

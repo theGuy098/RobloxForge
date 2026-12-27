@@ -29,7 +29,7 @@ MER, FOND = 0.0, -14.0
 NIVEAUX = (5.0, 23.0, 41.0, 59.0)        # terrasses
 FINS = (84.0, 157.0, 230.0)              # fin de chaque terrasse (d) ; le talus suit
 TALUS = 16.0
-RUES = ((8.0, 44.0), (100.0, 119.0), (173.0, 192.0), (246.0, 268.0))   # chaussées (d)
+RUES = ((8.0, 44.0), (100.0, 119.0), (173.0, 192.0), (246.0, 268.0), (322.0, 339.0))   # chaussées (d)
 FRONTS = (47.0, 120.0, 193.0, 270.0)     # nu des façades (d)
 CAP = [(-4, 4), (2, 4), (14, 1), (26, 1), (36, 1), (45, 1), (54, 1), (64, 1), (76, 1), (88, 6), (100, 1), (112, 1), (122, 1),
        (131, 1), (140, 1), (151, 1), (164, 1), (177, 6)]  # cap du quai (0 = est, 90 = sud), modules de 24 studs
@@ -190,42 +190,95 @@ MURS = [(236, 230, 216), (226, 206, 172), (222, 194, 180), (200, 208, 208), (202
 PIERRES = [(240, 231, 210), (222, 214, 198), (232, 218, 190), (212, 208, 200)]
 TOITS = [(74, 92, 104), (62, 78, 89), (92, 88, 92), (84, 104, 108), (104, 92, 84)]
 VOLETS = [(138, 158, 146), (92, 124, 148), (150, 92, 78), (110, 134, 104), (176, 150, 104), (108, 104, 128)]
-# (terrasse, s du départ, « maisons », angle du groupe, avancée). Écrit à la main : groupes de 1 à 4, jamais une rangée.
-GROUPES = [
-    (0, 131, "3", 0, 0), (0, 172, "61", -3, 2), (0, 571, "72", 3, 0), (0, 632, "81", -2, 2), (0, 662, "6", 5, 0),
-    (1, 20, "17", 2, 0), (1, 84, "826", -3, 0), (1, 178, "5", 0, 0), (1, 268, "214", 2, 0), (1, 326, "71", 3, 0),
-    (1, 360, "268", -2, 0), (1, 397, "18", 2, 1), (1, 514, "17", -3, 0), (1, 566, "862", 3, 0),
-    (1, 644, "716", -3, 0), (1, 682, "82", 3, 0), (1, 730, "26", -2, 2), (1, 786, "81", 3, 0),
-    (2, 36, "62", 3, 0), (2, 96, "18", -2, 0), (2, 304, "24", 3, 0), (2, 344, "426", 2, 0),
-    (2, 396, "61", -3, 0), (2, 516, "82", -4, 4), (2, 562, "71", -4, 0), (2, 624, "18", 3, 0), (2, 666, "87", 2, 0),
-    (2, 770, "26", -3, 0),
-    (3, 334, "26", 6, 8), (3, 392, "81", -3, 0), (3, 424, "7", 3, 2), (3, 506, "28", -3, 4), (3, 566, "162", 5, 2),
-    (3, 650, "18", -5, 6)]
+# Rangées mitoyennes : (terrasse, premier s, dernier s, nu de façade, décalage du sol). La haute ville a deux rues.
+RANGEES = [(0, 128, 846, FRONTS[0]), (0, 360, 440, 54.0), (1, 4, 852, FRONTS[1]), (2, 4, 852, FRONTS[2]), (3, 20, 850, FRONTS[3]), (4, 268, 800, 340.0)]
+NIVEAU_HAUT = 62.0                        # seconde rue de la haute ville
+VUE = 36.0                                # demi-largeur gardée libre devant le Grand Degré
+MEME = 62.0                               # studs au moins entre deux maisons du même modèle
+VISITABLES = {"3": 4, "5": 4}             # leur porte est ouverte : chaque copie porte son intérieur, donc peu de copies
+# Lots gardés vides pour les services qui n'ont pas encore de modèle : (nom, s, d, largeur, profondeur)
+RESERVES = [("forge", 652, 66, 40, 34), ("ecurie", 536, 288, 48, 36), ("hospice", 330, 288, 44, 34), ("garde", 436, 288, 26, 30)]
 
 
-def maisons():
+def boite(x, z, nx, nz, larg, avant, arriere):
+    """Rectangle d'une maison : (nx, nz) va de la façade vers le fond."""
+    tx, tz = -nz, nx
+    return Polygon([(x + tx * a + nx * b, z + tz * a + nz * b)
+                    for a, b in ((-larg / 2, -avant), (larg / 2, -avant), (larg / 2, arriere), (-larg / 2, arriere))])
+
+
+def maisons(lire):
+    """Remplit chaque rangée de groupes serrés de 2 à 5 maisons. `lire(x, z)` : sol avant les maisons (fleuve, rampes)."""
     alea = np.random.default_rng(27)
-    for t, s0, chiffres, angle, avance in GROUPES:
-        noms = [M[c] for c in chiffres]
-        total = sum(LARGEUR[n] for n in noms)
-        d = FRONTS[t] - avance
-        p0, n = Q.point(Q.arc(s0, d + 16, total / 2), d)
-        a = math.radians(angle)
-        n = np.array([n[0] * math.cos(a) - n[1] * math.sin(a), n[0] * math.sin(a) + n[1] * math.cos(a)])
-        tang = np.array([-n[1], n[0]])
-        cours = -total / 2
-        for nom in noms:
-            larg = LARGEUR[nom]
-            recul = 16.5 + (alea.integers(0, 4) if len(noms) > 1 else 0)
-            p = p0 + tang * (cours + larg / 2) + n * recul
-            cours += larg
-            couleurs = {k: [int(v) for v in table[alea.integers(len(table))]]
-                        for k, table in (("Wall", MURS), ("Stone", PIERRES), ("Roof", TOITS), ("Accent", VOLETS))}
-            f = fiche(CP + nom)
-            dedans = {"interieur": CP + INTERIEURS[nom]} if nom in INTERIEURS else {}
-            poser(CP + nom, p[0], p[1], NIVEAUX[t], lacet_vers(-n[0], -n[1]),
-                  emprise=(-larg / 2, larg / 2, f["bas"][2], f["haut"][2]),
-                  groupe=f"maisons_{t + 1}_{s0}", couleurs=couleurs, **dedans)
+    pris = [e[1].buffer(1.0) for e in EMPRISES if e[2] > 1]
+    for s, nb in ESCALIERS:
+        p0, n = Q.point(s, 0)
+        demi = VUE if s == AXE else nb * LARGEUR_VOLEE / 2 + 2.5
+        pris.append(LineString([tuple(p0 + n * 46), tuple(p0 + n * 420)]).buffer(demi, cap_style=2))
+    for haut, bas, t in RAMPES:
+        d, sens = FINS[t - 1] + TALUS / 2, math.copysign(1, bas - haut)
+        pris.append(LineString([tuple(Q.point(s, d)[0]) for s in np.linspace(haut, bas + 6 * sens, 30)]).buffer(6.0, cap_style=2))
+        pris.append(LineString([tuple(Q.point(bas + 6 * sens, d)[0]), tuple(Q.point(bas + 6 * sens, FRONTS[t - 1] - 6)[0])]).buffer(8.5, cap_style=2))
+    for nom, s, d, larg, prof in RESERVES:
+        p, n = Q.point(s, d)
+        pris.append(boite(p[0], p[1], n[0], n[1], larg, prof / 2, prof / 2))
+    places, compte, murs = [], {}, []
+
+    def choisir(x, z, reste):
+        """Le modèle le plus loin de ses semblables, parmi ceux qui tiennent."""
+        notes = []
+        for c, nom in M.items():
+            if LARGEUR[nom] > reste or compte.get(c, 0) >= VISITABLES.get(c, 99):
+                continue
+            pres = min((math.hypot(x - a, z - b) for q, a, b in places if q == c), default=400.0)
+            if pres >= MEME * (1.5 if c == "4" else 1.0):
+                notes.append((min(pres, 200) * (0.6 + 0.8 * alea.random()), c))
+        return max(notes)[1] if notes else None
+
+    for rang, (t, s, fin, nu) in enumerate(RANGEES):
+        y = NIVEAU_HAUT if t == 4 else NIVEAUX[t]
+        while s < fin:
+            courbe = abs(Q.cap[min(int(s) + 20, Q.long - 1)] - Q.cap[int(np.clip(s - 4, 0, Q.long - 1))]) > 0.12
+            vise = int(alea.integers(2, 4 if courbe else 6))
+            angle, avance = math.radians(alea.uniform(-3.5, 3.5)), float(alea.integers(0, 3))
+            p0, n0 = Q.point(s, nu - avance)
+            centre = Q.arc(s, nu + 16, vise * 9.5)
+            n = Q.point(centre, nu)[1]
+            n = np.array([n[0] * math.cos(angle) - n[1] * math.sin(angle), n[0] * math.sin(angle) + n[1] * math.cos(angle)])
+            tang, cours, poses, bandes = np.array([-n[1], n[0]]), 0.0, 0, []
+            for _ in range(vise):
+                p = p0 + tang * (cours + 10)
+                c = choisir(p[0], p[1], 24)
+                if c is None:
+                    break
+                nom, larg = M[c], LARGEUR[M[c]]
+                recul = 16.5 + int(alea.integers(0, 4))
+                p = p0 + tang * (cours + larg / 2) + n * recul
+                corps = boite(p[0], p[1], n[0], n[1], larg - 0.3, 14.2, 14.2)
+                sols = [lire(a, b) - y for a, b in list(corps.exterior.coords)[:4] + [tuple(p)]]
+                if min(sols) < -4.5 or max(sols) > 13 or any(corps.intersects(q) for q in pris):
+                    break
+                teinte = {}
+                for k, table in (("Wall", MURS), ("Stone", PIERRES), ("Roof", TOITS), ("Accent", VOLETS)):
+                    libres = [v for v in table if v not in murs[-2:]] or table
+                    teinte[k] = [int(v) for v in libres[alea.integers(len(libres))]]
+                    if k == "Wall":
+                        murs.append(tuple(teinte[k]))
+                f = fiche(CP + nom)
+                dedans = {"interieur": CP + INTERIEURS[nom]} if nom in INTERIEURS else {}
+                poser(CP + nom, p[0], p[1], y, lacet_vers(-n[0], -n[1]), emprise=(-larg / 2, larg / 2, -14.0, f["haut"][2]),
+                      groupe=f"maisons_{rang}", couleurs=teinte, **dedans)
+                places.append((c, p[0], p[1]))
+                compte[c] = compte.get(c, 0) + 1
+                bandes.append(boite(p[0], p[1], n[0], n[1], larg, 14.2, 14.2))
+                cours += larg
+                poses += 1
+            pris += bandes
+            if poses:  # une ruelle, parfois une cour
+                s = Q.arc(s, nu + 16, cours + (22 if alea.random() < 0.16 else float(alea.uniform(5, 9))))
+            else:
+                s += 2.5
+    print("maisons par modèle :", dict(sorted(compte.items())))
 
 
 SEMAPHORE = (-28262.0, 742.0)
@@ -285,11 +338,10 @@ def decor():
         au_quai(DER + "barque", s, d, MER - 1.5, a, couleurs={"Accent": teintes[int(s) % 4]})
     for s, d, a in ((143, 36, 8), (44, 30, -6)):
         au_quai("val_daube_champs/tas_de_bois", s, d, y, a)
-    au_quai("brechemoulin/pile_de_sacs", 776, 20, y, 20)
+    au_quai("brechemoulin/pile_de_sacs", 730, 14, y, 20)
     au_quai("brechemoulin/pile_de_sacs", 407, 32, y + 0.4, 50, solide=False)
     au_quai(CP + "anse_sechoir_filets", 186, 18, y, 0)
     au_quai(CP + "anse_sechoir_poisson", 618, 20, y, 6)
-    au_quai(CP + "anse_sechoir_poisson", 352, 60, y, 0)
     # Parapets du belvédère, au-dessus du Grand Degré
     p0, n = Q.point(AXE, 0)
     t = np.array([-n[1], n[0]])
@@ -356,8 +408,9 @@ def relief(nat):
     T = np.full(X.shape, NIVEAUX[0])
     for k, fin in enumerate(FINS):
         T += (NIVEAUX[k + 1] - NIVEAUX[k]) * np.clip((D - fin - 1 + 1.2 * onde) / (TALUS - 2), 0, 1)
+    T += (NIVEAU_HAUT - NIVEAUX[3]) * lisse(300, 322, D)
     bout = lisse(-20, 150, X - Q.pts[0][0] + 26 * onde - 0.25 * np.clip(D - 60, 0, 300)) + (D < 50) * lisse(-24, 0, X - Q.pts[0][0])
-    poids = np.where(D > 2, (1 - lisse(300, 450, D)) * np.clip(bout, 0, 1), 0)
+    poids = np.where(D > 2, (1 - lisse(385, 540, D)) * np.clip(bout, 0, 1), 0)
     H = H + (T - H) * poids
     # Sous les modules de quai (16 studs de large) : vide côté eau, plein côté terre.
     q = (D > -4) & (D < 13) & (X > Q.pts[0][0] - 4)
@@ -384,7 +437,7 @@ def relief(nat):
     lv, demi = np.interp(ech, cumul, [q[2] for q in fl]), np.interp(ech, cumul, [q[3] / 2 for q in fl])
     dr, k = cKDTree(axe).query(np.column_stack([X.ravel(), Z.ravel()]))
     dr, lv, demi = dr.reshape(X.shape), lv[k].reshape(X.shape), demi[k].reshape(X.shape)
-    en_ville = (D < 460) & (D > -30)
+    en_ville = (D < 545) & (D > -30)
     lit = lv - 7.5 * (1 - 0.8 * np.clip(dr / demi, 0, 1) ** 2)
     berge = lv + 2.2 + np.clip(dr - demi - 3, 0, None) * (1.45 + 0.25 * onde)
     H = np.where(en_ville, np.minimum(H, np.where(dr < demi, lit, berge)), H)
@@ -393,7 +446,7 @@ def relief(nat):
     # Matières de la ville
     ville = poids > 0.5
     pente = np.hypot(*np.gradient(H, PAS))
-    vieux = (D < 340) & (D > 0) & ((sol == "Cobblestone") | (sol == "Ground"))
+    vieux = (D < 400) & (D > 0) & ((sol == "Cobblestone") | (sol == "Ground"))
     sol[((poids > 0.55 + 0.12 * onde) & ville) | (vieux & (poids > 0))] = "Grass"
     for a_, b_ in RUES:
         sol[(poids > 0.8) & (D > a_ - 1) & (D < b_ + 1.5 * onde)] = "Cobblestone"
@@ -439,7 +492,7 @@ def relief(nat):
     # Les deux routes, de leur tracé naturel jusqu'à la haute ville. Celle d'Auréval franchit la crête du belvédère,
     # face au Grand Degré : c'est là que le port se découvre.
     p0, n = Q.point(AXE, 0)
-    arrivees = {"route_de_l_ouest": [(*(p0 + n * 350), 61.5), (*(p0 + n * 305), 60.5), (*(p0 + n * 258), 59.0)],
+    arrivees = {"route_de_l_ouest": [(*(p0 + n * 392), 62.0), (*(p0 + n * 330), 62.0), (*(p0 + n * 300), 60.0), (*(p0 + n * 258), 59.0)],
                 "corniche_des_brisants": [(*Q.point(716, 258)[0], 59.0), (*Q.point(690, 257)[0], 59.0)]}
     for route in nat["routes"]:
         if route["id"] not in arrivees:
@@ -451,7 +504,7 @@ def relief(nat):
             trace.reverse()  # du dehors vers la ville
         dehors = []
         for q in trace:
-            if math.dist(q[:2], fin[0][:2]) < 130 or Q.reperer([q[0]], [q[1]])[1][0] < 330:
+            if math.dist(q[:2], fin[0][:2]) < 130 or Q.reperer([q[0]], [q[1]])[1][0] < 400:
                 break
             dehors.append(tuple(q[:3]))
         ligne = LineString([q[:2] for q in dehors + fin])  # coudes adoucis
@@ -567,9 +620,9 @@ def planche(X, Z, H, sol, niveau, sortie, cadre, ech, titre):
 
 
 # ------------------------------------------------------------------------------------------------- contrôles
-def controler(H, X, Z):
+def controler(H, X, Z, seules=None):
     fautes = []
-    hautes = [e for e in EMPRISES if e[2] > 1]
+    hautes = [e for e in seules or EMPRISES if e[2] > 1]
 
     def ici(e):
         return f"{e[0]} ({e[1].centroid.x:.0f}, {e[1].centroid.y:.0f})"
@@ -579,11 +632,11 @@ def controler(H, X, Z):
             aire = hautes[a][1].buffer(-0.8).intersection(hautes[b][1].buffer(-0.8)).area
             if aire > 3:
                 fautes.append(f"{ici(hautes[a])} mord {ici(hautes[b])} de {aire:.0f}")
-    for s, nb in ESCALIERS:
+    for s, nb in [] if seules else ESCALIERS:
         p0, n = Q.point(s, 0)
         couloir = LineString([tuple(p0 + n * 48), tuple(p0 + n * 268)]).buffer(nb * LARGEUR_VOLEE / 2 + 1, cap_style=2)
         fautes += [f"{ici(e)} bouche l'escalier {s:.0f}" for e in hautes if e[1].intersects(couloir)]
-    for haut, bas, t in RAMPES:
+    for haut, bas, t in [] if seules else RAMPES:
         d = FINS[t - 1] + TALUS / 2
         ligne = LineString([tuple(Q.point(s, d)[0]) for s in np.linspace(haut, bas, 30)])
         print(f"rampe {t} : {ligne.length:.0f} studs, pente {18 / ligne.length:.2f}")
@@ -602,8 +655,17 @@ def controler(H, X, Z):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     nat = json.loads((ENVOI / "mareval_nat.json").read_text())
-    for f in (quais, escaliers, uniques, maisons, decor):
+    for f in (quais, escaliers, uniques):
         f()
+    X, Z, H, sol, niveau = relief(nat)
+    maisons(lambda x, z: float(H[int((z - nat["z0"]) / PAS), int((x - nat["x0"]) / PAS)]))
+    decor()
+    X, Z, H, sol, niveau = relief(nat)
+    # Une maison que la route laisse en l'air est retirée, puis le sol est refait.
+    bancales = [k for k, e in enumerate(EMPRISES) if "maison_" in e[0] and "sol de" in "".join(controler(H, X, Z, [e]))]
+    for k in reversed(bancales):
+        c = EMPRISES.pop(k)[1].centroid
+        POSES.remove(min((p for p in POSES if "mareval_maison" in p["cle"]), key=lambda p: math.hypot(p["x"] - c.x, p["z"] - c.y)))
     X, Z, H, sol, niveau = relief(nat)
     semaphore(lambda x, z: round(float(H[int((z - nat["z0"]) / PAS), int((x - nat["x0"]) / PAS)]), 1))
     print("\n".join(controler(H, X, Z)) or "aucune faute")

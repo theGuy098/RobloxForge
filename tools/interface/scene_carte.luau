@@ -69,6 +69,24 @@ scene("balade_tourne", function(w)
 	w.player:SetAttribute("CarteTourne", true)
 	w.avance(0.5)
 end, { vide = true })
+-- Noms les plus longs sous la minicarte : ils tiennent dans la largeur du rond.
+for _, lieu in
+	{ { "mouettes", -25300, 11950 }, { "mareval", -27450, 1000 }, { "auberge", -316, 7134 } }
+do
+	scene("balade_" .. lieu[1], function(w)
+		local racine = w.character:FindFirstChild("HumanoidRootPart")
+		w.placeInitiale = w.placeInitiale or racine.Position
+		racine.Position = w.env.Vector3.new(lieu[2], 75, lieu[3])
+		w.avance(1.2)
+	end, { vide = true })
+end
+scene("roue", function(w)
+	w.fait(function()
+		w.module("src/client/ui/MarkMenu.lua").press("menu", 60, 100)
+		w.module("src/client/ui/MarkMenu.lua").release()
+	end)
+	w.avance(1)
+end, { menu = true })
 scene("carte_ouverte", ouvre, { fenetre = true })
 scene("carte_lieu_choisi", function(w)
 	ouvre(w)
@@ -178,6 +196,9 @@ local function repos(w)
 	end)
 	w.player:SetAttribute("CarteTourne", nil)
 	w.reponses.VoyageAller = nil
+	if w.placeInitiale ~= nil then
+		w.character:FindFirstChild("HumanoidRootPart").Position = w.placeInitiale
+	end
 	w.avance(0.5)
 end
 

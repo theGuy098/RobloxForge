@@ -392,3 +392,6 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Réveil suivant : 16 h 02.
 
 - 11 h 20 : `inventaire` ac0b570b0f6ae1dd8 : seuls les 24 arbres à petites feuilles (12 essences) sont A ; buissons_a/b/c à 7-7,5 ; tout le reste écarté. vegetation ab3897c20fb123809 relancé : replanter le Val d'Aube, herbe, puis conifères au niveau A (attendus par Hautépine). Sept agents actifs.
+- 11 h 45 : TERRAIN DES 14 VILLES ET 18 ROUTES FIGÉ (docs/refonte/RELIEF_VILLES.md), relief accepté 9/10. carte_ui RENDU (minicarte affinée, à renvoyer avec le prochain code : CartePageMini, CarteVue, HudLayout, ExplorationController). inventaire RENDU (INVENTAIRE_MODELES.md : 224 modèles A jamais posés). Relancés : ville_braise a327c5a4ad871cfc7, ville_nord aa1eceb1da912b531. Reste à relancer : routes a3eaf75dc3628ddb7, carte_ui acc2673b0f7cb85ae (tuiles des villes).
+- OBJETS (question du créateur) : 2 294 matériaux, tous avec modèle 3D, icône, stats, usage et provenance, dans « nouveautés à intégrer/materiaux » (modeles 55 GLB, icones 144 planches). RIEN n'est envoyé sur Roblox : MaterialIcons.lua est vide, l'interface montre des pictogrammes. 249 consommables sans modèle ni icône (demandés à Atelier). À FAIRE après la carte : envoyer les 144 planches d'icônes et remplir MaterialIcons.
+

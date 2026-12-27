@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-27 11:24",
+ "empreintes": {
+  "simulations/carte/sortie/hauteur.npy": "e7ceb5dad2e02f96",
+  "simulations/carte/sortie/eau.npy": "4d40a641b651e4fe",
+  "simulations/carte/sortie/biomes.npy": "de8c06294139ee9b",
+  "docs/carte/rivieres.json": "6c2d91f2bbd3c553",
+  "docs/carte/lacs.json": "ded9acb580a66c85",
+  "docs/carte/routes.json": "ef1391cf845081a1",
+  "src/shared/data/carte/Biomes.lua": "16e1b907dbc6457d",
+  "src/shared/data/carte/Eaux.lua": "2f2ee776bad75a05",
+  "src/shared/data/carte/Hauteur1.lua": "c551c6fb26888fef",
+  "src/shared/data/carte/Hauteur2.lua": "164708b1dbbc7ed7",
+  "src/shared/data/carte/Hauteur3.lua": "c3d6a39843203ce8",
+  "src/shared/data/carte/Hauteur4.lua": "267755c0e9d7bf8b",
+  "src/shared/data/carte/Hauteur5.lua": "6bb0f96080da5098",
+  "src/shared/data/carte/Horizon.lua": "ecb34c457ee31432",
+  "src/shared/data/carte/Routes.lua": "a9e9953dc4dd1b78",
+  "src/shared/data/carte/init.lua": "0d6a610fb9ed9f81"
+ }
+}

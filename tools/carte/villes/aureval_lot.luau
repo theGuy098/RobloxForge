@@ -35,8 +35,10 @@ local envois = serde.decode("json", fs.readFile("tools/carte/villes/aureval_envo
 -- Tous les plans : rues, bâtiments, places.
 local rues, batis, places = VilleGeo.index(24), VilleGeo.index(40), {}
 local lieu, plan
+local plans = {}
 for _, l in Donnees.lieux do
 	local p = serde.decode("json", fs.readFile(`{dossier}/plan_{l.id}.json`)).plan
+	table.insert(plans, { lieu = l, plan = p })
 	if l.id == voulu then
 		lieu, plan = l, p
 	end
@@ -57,6 +59,8 @@ for _, l in Donnees.lieux do
 		table.insert(places, { x = q.x, z = q.z, r = q.r, pave = q.pave })
 	end
 end
+
+sol = Sol.niveler(plans, sol) -- même sol que celui des plans
 
 local noms, numeros = {}, {}
 local function case(nom)
@@ -102,7 +106,12 @@ local function colonne(x, z)
 	end
 	if bord < 0.6 + 0.8 * grain then
 		return h,
-			case(if rang == 1 then PAVE elseif rang == 2 then PAVE_USE else PAVES_RANG3[id]),
+			case(
+				if rang == 1 or rang == 4
+					then PAVE
+					elseif rang == 2 then PAVE_USE
+					else PAVES_RANG3[id]
+			),
 			nil
 	elseif ecart < 2.5 then
 		return h, case(BATTUE), nil

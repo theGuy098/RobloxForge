@@ -32,6 +32,9 @@ local PIXELS_MIN = 14
 local PRES_POINT, PRES_VILLE = 130, 1500
 local PAS_NOM = 0.5 -- secondes entre deux recherches de nom
 local ANNEAU = 9 -- largeur du cadre (px)
+-- Dessins du téléphone et de l'ordinateur (px) : points utiles, puis flèche du joueur.
+local POINT_TACTILE, POINT_BUREAU, FLECHE_TACTILE, FLECHE_BUREAU = 18, 24, 22, 32
+local CORPS_NOM, CORPS_NOM_MIN = 14, 12
 
 type Marque = { x: number, z: number, objet: GuiObject, garder: boolean }
 
@@ -82,9 +85,13 @@ function CartePageMini.start()
 	nom.AutomaticSize = Enum.AutomaticSize.None
 	nom.TextStrokeColor3 = Theme.night.panel
 	nom.TextStrokeTransparency = 0.25
-	nom.TextWrapped = false
-	nom.TextXAlignment = Enum.TextXAlignment.Right
+	nom.TextScaled = true
+	nom.TextXAlignment = Enum.TextXAlignment.Center
 	nom.TextYAlignment = Enum.TextYAlignment.Top
+	local corps = Instance.new("UITextSizeConstraint")
+	corps.MaxTextSize = CORPS_NOM
+	corps.MinTextSize = CORPS_NOM_MIN
+	corps.Parent = nom
 	if tactile then
 		TouchMode.place(bouton, "minicarte")
 		TouchMode.place(nom, "minicarte_nom")
@@ -94,7 +101,7 @@ function CartePageMini.start()
 		bouton.Position = UDim2.new(1, -MARGE_BUREAU, 0, MARGE_BUREAU)
 		nom.AnchorPoint = Vector2.new(1, 0)
 		nom.Position = UDim2.new(1, -MARGE_BUREAU, 0, MARGE_BUREAU + cote + 4)
-		nom.Size = UDim2.fromOffset(cote, 20)
+		nom.Size = UDim2.fromOffset(cote, 34)
 	end
 
 	-- Le monde : une image ronde, tournée sur elle-même.
@@ -121,7 +128,8 @@ function CartePageMini.start()
 		Theme.stroke(bouton, Theme.night.trim, 3)
 	end
 
-	local fleche = CartePage.icone(bouton, "fleche", if tactile then 26 else 32)
+	local fleche =
+		CartePage.icone(bouton, "fleche", if tactile then FLECHE_TACTILE else FLECHE_BUREAU)
 	fleche.Name = "Joueur"
 	fleche.Position = UDim2.fromScale(0.5, 0.5)
 	fleche.ZIndex = 5
@@ -142,6 +150,7 @@ function CartePageMini.start()
 	bouton.Activated:Connect(CartePage.ouvrir)
 
 	-- Points utiles, lieux ouverts et repère : refaits quand la grande carte change quelque chose.
+	local taille = if tactile then POINT_TACTILE else POINT_BUREAU
 	local marques: { Marque } = {}
 	local proches: { CarteNoms.Lieu } = {}
 	local neuf = true
@@ -151,7 +160,6 @@ function CartePageMini.start()
 		end
 		table.clear(marques)
 		proches = table.clone(CarteNoms.points)
-		local taille = if tactile then 20 else 24
 		local function ajouter(x: number, z: number, dessin: string, garder: boolean)
 			local objet = CartePage.icone(bouton, dessin, taille)
 			objet.Name = "Point_" .. dessin
@@ -202,11 +210,17 @@ function CartePageMini.start()
 		monde.ImageRectSize = Vector2.new(large, large)
 		monde.Rotation = tour
 		fleche.Rotation = if fleche:IsA("ImageLabel") then cap + tour else 45
-		for _, marque in marques do
+		local points = table.create(#marques) :: { CarteVue.Dessin }
+		for rang, marque in marques do
 			local px, py, dedans =
 				CarteVue.surMinicarte(marque.x - x, marque.z - z, rayon, demi, tour, ANNEAU + 8)
-			marque.objet.Visible = dedans or marque.garder
-			marque.objet.Position = UDim2.new(0.5, px, 0.5, py)
+			points[rang] =
+				{ x = px, y = py, voulu = dedans or marque.garder, garder = marque.garder }
+		end
+		-- Deux dessins ne se touchent jamais : le plus proche du joueur reste.
+		for rang, visible in CarteVue.eclaircir(points, taille, demi / 3.5) do
+			marques[rang].objet.Visible = visible
+			marques[rang].objet.Position = UDim2.new(0.5, points[rang].x, 0.5, points[rang].y)
 		end
 		local nx, ny = CarteVue.surMinicarte(0, -1e6, rayon, demi, tour, ANNEAU + 2)
 		nord.Position = UDim2.new(0.5, nx, 0.5, ny)

@@ -7,7 +7,7 @@
 --   "actualiser" : repose les arbres déjà remplacés avec la bibliothèque du moment (tous, ou ceux d'une ESSENCE)
 local ACTION, ESSENCE = "compter", "erable"
 local LOTS = { 119904687502522, 78643302779465, 90194650657122 } -- arbres_lot1 à 3
-local PLANCHE_A, PLANCHE_B = "rbxassetid://81409918042641", "rbxassetid://76156909838240"
+local PLANCHE_A, PLANCHE_B = "rbxassetid://135679401955712", "rbxassetid://76677331821771"
 local ECORCE, RELIEF = "rbxassetid://120981039626918", "rbxassetid://103077911287513"
 local MAT = "rbxassetid://122044125330147" -- image blanche : rugosité 1
 local PRES_ROUTE, PRES_VILLAGE = 70, 300 -- studs : version moyenne en deçà
@@ -116,7 +116,7 @@ if ACTION == "bibliotheque" then
 end
 
 -- Nuance d'un arbre : même calcul que ColorationArbres.varier, palette val_d_aube (écorce : gris brun, plus d'orange).
-local OMBRE, MILIEU, LUMIERE = { 28, 74, 44 }, { 74, 118, 52 }, { 138, 164, 74 }
+local OMBRE, MILIEU, LUMIERE = { 28, 74, 44 }, { 74, 118, 52 }, { 116, 146, 64 }
 local TRONC, FLEURS, CLAIRE = { 128, 112, 94 }, { 214, 194, 184 }, { 238, 232, 222 }
 local function mixer(a, b, t)
 	return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t }

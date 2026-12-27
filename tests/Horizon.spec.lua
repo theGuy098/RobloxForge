@@ -40,12 +40,18 @@ return function()
 			expect(cretes[3].pente[s] > 0.1).to.equal(true)
 		end)
 
-		it("tient en moins de 10 ms et ne plonge pas sous la mer", function()
+		it("lit cinq secteurs, la dose d'un passage, en moins de 3 ms", function()
 			local clock = os.clock()
 			for _ = 1, 10 do
 				Horizon.regarder(lecteur, -250, 90, 7150, 72, PLANS)
 			end
-			expect((os.clock() - clock) / 10 < 0.01).to.equal(true)
+			local duree = (os.clock() - clock) / 10 / 72 * 5
+			if duree >= 0.003 then
+				error(`{duree * 1000} ms`)
+			end
+		end)
+
+		it("ne descend jamais sous la mer", function()
 			local mer = Horizon.regarder(lecteur, -32500, 10, 0, 72, PLANS)
 			for s = 1, 72 do
 				expect(mer[3].sommet[s] >= 0).to.equal(true)

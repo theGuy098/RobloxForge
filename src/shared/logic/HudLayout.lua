@@ -111,9 +111,8 @@ local MINIMAP_SIZE = 115
 local ZONE_LABEL_HEIGHT = 16
 -- Minicarte du vrai continent, en haut à droite, sous la barre de Roblox. Elle partage ce coin avec la grappe de combat et
 -- s'efface dès que l'arme est en main (ui/CartePageMini) : d'où son groupe « transient ».
-local MINICARTE_SIZE = 104
-local MINICARTE_LABEL_WIDTH = 168
-local MINICARTE_LABEL_HEIGHT = 20
+local MINICARTE_SIZE = 90
+local MINICARTE_LABEL_HEIGHT = 34 -- deux lignes : le nom ne dépasse jamais du rond
 -- Le guide de quête occupe la bande du haut, entre la minimap et les compétences de combat.
 local GUIDE_X = MENU_X + MENU_SIZE + MARGIN + MINIMAP_SIZE + MARGIN
 local GUIDE_WIDTH = 200
@@ -222,7 +221,7 @@ local list: { Element } = {
 		0,
 		MARGIN,
 		MARGIN + MINICARTE_SIZE + 4,
-		MINICARTE_LABEL_WIDTH,
+		MINICARTE_SIZE,
 		MINICARTE_LABEL_HEIGHT,
 		false
 	),

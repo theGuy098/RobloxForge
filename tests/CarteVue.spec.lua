@@ -120,6 +120,22 @@ return function()
 			pres(px, 42, 1e-6)
 		end)
 
+		it("n'affiche jamais deux dessins l'un sur l'autre", function()
+			local dessins = {
+				{ x = 40, y = 0, voulu = true, garder = false },
+				{ x = 30, y = 4, voulu = true, garder = false }, -- plus proche : c'est lui qui reste
+				{ x = 3, y = 2, voulu = true, garder = false }, -- sous la flèche du joueur
+				{ x = -30, y = 0, voulu = true, garder = false },
+				{ x = -34, y = 6, voulu = true, garder = true }, -- le repère passe avant tout
+				{ x = 0, y = -35, voulu = false, garder = false }, -- hors du rond
+				{ x = 0, y = 35, voulu = true, garder = false },
+			}
+			local vus = CarteVue.eclaircir(dessins, 18, 13)
+			for rang, attendu in { false, true, false, false, true, false, true } do
+				expect(rang .. tostring(vus[rang])).to.equal(rang .. tostring(attendu))
+			end
+		end)
+
 		it("ne recouvre que la grappe de combat, qui la remplace", function()
 			for _, ecran in HudLayout.screens do
 				for _, id in { "minicarte", "minicarte_nom" } do

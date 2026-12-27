@@ -265,6 +265,37 @@ function CarteVue.surMinicarte(
 	return px * limite / loin, py * limite / loin, false
 end
 
+export type Dessin = { x: number, y: number, voulu: boolean, garder: boolean }
+
+-- Dessins de la minicarte à montrer : du plus proche du joueur au plus lointain, chacun écarté des précédents d'au moins
+-- `taille` pixels, et de la flèche du joueur (`flèche` pixels autour du milieu). Un dessin « garder » passe avant tous.
+function CarteVue.eclaircir(dessins: { Dessin }, taille: number, fleche: number): { boolean }
+	local function loin(d: Dessin): number
+		return if d.garder then -1 else d.x * d.x + d.y * d.y
+	end
+	local ordre = {}
+	for rang in dessins do
+		table.insert(ordre, rang)
+	end
+	table.sort(ordre, function(a, b)
+		local da, db = loin(dessins[a]), loin(dessins[b])
+		return if da ~= db then da < db else a < b
+	end)
+	local visibles = table.create(#dessins, false)
+	for _, rang in ordre do
+		local d = dessins[rang]
+		local libre = d.voulu and (d.garder or loin(d) >= fleche * fleche)
+		for autre, visible in visibles do
+			local o = dessins[autre]
+			if libre and visible and (o.x - d.x) ^ 2 + (o.y - d.y) ^ 2 < taille * taille then
+				libre = false
+			end
+		end
+		visibles[rang] = libre
+	end
+	return visibles
+end
+
 -- Rang du lieu le plus proche et sa distance (studs) ; 0 si la liste est vide.
 function CarteVue.proche(lieux: { Point }, x: number, z: number): (number, number)
 	local meilleur, distance = 0, math.huge

@@ -29,7 +29,7 @@ TOITS = [[74, 92, 104], [62, 78, 89], [92, 88, 92]]
 MAISONS = [
     (1, -25492, 11868, 12), (3, -25510, 11918, -14), (4, -25444, 11902, 8), (2, -25428, 11838, -18), (5, -25392, 11884, 16),
     (3, -25500, 12036, 10), (2, -25446, 12028, 22), (1, -25408, 11978, -24), (4, -25392, 12058, -8), (5, -25462, 12090, 6),
-    (2, -25340, 11906, 26), (4, -25306, 12030, 14), (1, -25344, 12092, -12), (3, -25268, 11918, 20), (4, -25478, 11800, -10)]
+    (2, -25318, 11856, 26), (4, -25306, 12030, 14), (1, -25344, 12092, -12), (3, -25268, 11918, 20), (4, -25478, 11800, -10)]
 
 
 def poses():
@@ -78,9 +78,9 @@ def relief(nat):
     H = N + 0.35 * fin * cp.lisse(1, 4, N) + 0.8 * np.clip(large, -1, 2) * cp.lisse(3, 5, N + 1)
     cx, cz, ax, az = CRIQUE
     # Crique : plage en pente douce jusqu'à l'eau, puis des fonds de 9 studs.
-    r = (np.hypot((X - cx) / ax, (Z - cz) / az) - 1) * ax + 7 * large
-    H = np.where(X < cx, H, np.minimum(H, np.where(r < 0, np.maximum(-9.0, 0.11 * r - 0.6), -0.6 + 0.085 * r + 0.2 * fin)))
-    H = np.where((X >= cx) & (r < 14), np.where(r < 0, np.maximum(-9.0, 0.11 * r - 0.6), -0.6 + 0.085 * r), H)
+    r = (np.hypot(np.maximum(X - cx, 0) / ax, (Z - cz) / az) - 1) * ax + 7 * large
+    fond = np.where(r < 0, np.maximum(-9.0, 0.11 * r - 0.6), -0.6 + 0.085 * r + 0.2 * fin)
+    H = np.where((X >= cx) & (r < 14), fond, np.minimum(H, fond))
     # Cordon de dunes de part et d'autre du village
     dune = np.exp(-((r - 66) / 20) ** 2) * cp.lisse(70, 130, np.abs(Z - cz)) * (3.4 + 1.8 * large) * (X > cx)
     H += np.clip(dune, 0, 8)
@@ -89,7 +89,7 @@ def relief(nat):
     H = np.maximum(H, TERTRE[2] - np.clip(d - 26, 0, None) * np.where(X < TERTRE[0] - 10, 0.42, 0.2))
     # Récif au nord de l'anse
     for x, z, y, s in ((-25640, 11762, 5, 16), (-25672, 11780, 3, 12), (-25700, 11750, 7, 20), (-25628, 12196, 6, 18), (-25664, 12214, 9, 20)):
-        d = np.hypot(X - x, Z - z) + 4 * fin
+        d = np.hypot(X - x, Z - z) + 5 * fin + 6 * large
         t = y - np.clip(d - s, 0, None) * 1.1
         sol[(t > H) & (t > -9)] = "Rock"
         H = np.maximum(H, np.where(d < s + 22, t, -99))
@@ -100,7 +100,7 @@ def relief(nat):
     sol[herbe & (0.8 * large + 0.6 * fin <= -0.35)] = "Sand"
     pente = np.hypot(*np.gradient(H, PAS))
     for x, z, y, s in ((-25640, 11762, 5, 16), (-25672, 11780, 3, 12), (-25700, 11750, 7, 20), (-25628, 12196, 6, 18), (-25664, 12214, 9, 20)):
-        sol[(np.hypot(X - x, Z - z) + 4 * fin < s + 8) & (H > -4)] = "Rock"
+        sol[(np.hypot(X - x, Z - z) + 5 * fin + 6 * large < s + 8) & (H > -4)] = "Rock"
     sol[(pente > 0.75) & (H > 1)] = "Limestone"
     cp.aplanir(H, X, Z, 1.5, 12.0)
 
@@ -123,7 +123,7 @@ def relief(nat):
         cp.chemin(H, X, Z, sol, [tuple(q[:3]) for q in trace] + [(*PLACE, lire(*PLACE))], 6.0, "Ground", 14.0)
     sentier([PLACE, (-25370, 11962), (-25424, 11944), (-25480, 11958), (-25524, 11962)], 5.0, "Ground")
     sentier([(-25424, 11944), (-25440, 11874), (-25462, 11842), (-25500, 11832), (-25528, 11850)], 3.6, "Ground")
-    sentier([(-25424, 11946), (-25424, 12000), (-25420, 12080), (-25424, 12130), (-25444, 12154)], 3.6, "Ground")
+    sentier([(-25424, 11946), (-25432, 11990), (-25418, 12024), (-25428, 12066), (-25418, 12108), (-25428, 12136), (-25444, 12154)], 3.6, "Ground")
     sentier([PLACE, (-25318, 11942), (-25306, 11936), (-25268, 11944)], 3.6, "Ground")
     sentier([PLACE, (-25330, 12050), (-25348, 12116)], 3.6, "Ground")
     r2 = np.hypot(X - PLACE[0], Z - PLACE[1]) + 4 * fin

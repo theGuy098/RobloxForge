@@ -74,16 +74,19 @@ def annoncer(h, figees, routes, X, Z, case):
     lacs = json.load(open(os.path.join(DOCS, "lacs.json"), encoding="utf-8"))
     pente = np.hypot(*np.gradient(h, case))
     t = ["# Relief : ce qui est FIGÉ (écrit par tools/carte/figer_villes.py)", "",
-         "Studs du jeu. Un lieu marqué FIGÉ ne bougera plus : terrain, eau et routes dans son rectangle. Lire le sol exact avec",
+         "Studs du jeu. Tableau en tête, détail ensuite. Un lieu marqué FIGÉ ne bougera plus : terrain, eau et routes dans son rectangle. Lire le sol exact avec",
          "`CarteRelief` (`src/shared/data/carte`), jamais les altitudes de `carte_orrevane.json`. Le bruit du sol est presque effacé",
          "(22 %) dans une ville. Écrire le terrain : `python tools/carte/exporter_grille.py --zone X0 X1 Z0 Z1 FICHIER`, puis",
          "`tools/monde_gen/40_zone_terrain.luau` avec les mêmes bords (épaisseur : 24 cases). `pose` : au Val d'Aube, rien à réécrire.", *OUTIL, ""]
+    resume = ["| Lieu | État | x | z | centre | altitude | écart dans le rayon | pente médiane | pente à 95 % |", "|---|---|---|---|---|---|---|---|---|"]
+    tete = len(t)
     for nom, (x0, x1, z0, z1) in {"brechemoulin": (-4900, -2252, 4300, 6100), **figees}.items():
         v = next((q for q in officiel["villes"] if q["id"] == nom), None)
         dans = (X >= x0) & (X <= x1) & (Z >= z0) & (Z <= z1) & (eau == 0) & (h > 1)
         cx, cz, r = (v["x"], v["z"], v["rayon"]) if v else (9500, -16500, 1100)
         disque = dans & (np.hypot(X - cx, Z - cz) < r * 0.9)
         y = float(ndi.map_coordinates(h, [[(cz + E) / case], [(cx + E) / case]], order=3)[0])
+        resume.append(f"| {nom} | FIGÉ | {x0} à {x1} | {z0} à {z1} | {cx}, {cz} | {y:.0f} | {h[disque].min():.0f} à {h[disque].max():.0f} | {np.median(pente[disque]):.2f} | {np.percentile(pente[disque], 95):.2f} |")
         t += [f"## {nom} : FIGÉ", f"- rectangle x [{x0}, {x1}], z [{z0}, {z1}] ; centre ({cx}, {cz}), rayon {r}, altitude au centre {y:.0f}, "
               f"de {h[disque].min():.0f} à {h[disque].max():.0f} dans le rayon",
               f"- pente dans le rayon : médiane {np.median(pente[disque]):.2f}, {(pente[disque] <= 0.15).mean() * 100:.0f} % du sol à 0,15 ou moins, 99 % sous {np.percentile(pente[disque], 99):.2f}"]
@@ -118,10 +121,15 @@ def annoncer(h, figees, routes, X, Z, case):
         if eaux:
             t.append("- eau : " + " ; ".join(eaux))
         t.append("")
+    attendent = [n for n in RECTANGLES if n not in figees]
+    t[tete:tete] = [*resume, "", "Pas encore figés : " + (", ".join(attendent) or "aucun") + ".", ""]
+    t += ["## La Cave qui respire", "Entrée tranchée par le pilote : (-2864, 4992), sous le grand moulin de Brèchemoulin (sol du Val d'Aube, inchangé). "
+          "La position (-3150, 5300) de `carte_orrevane.json` est périmée.", ""]
     t += ["## Routes", "Les 18 routes et la bretelle `porte_sud` sont figées : `docs/carte/routes.json` (`points` : x, z, y du sol fini tous les 14 studs ;",
           "`ponts` : milieu, tablier, portée ; `largeur`). Le même tracé est dans `src/shared/data/carte/Routes.lua`.", ""]
-    with open(os.path.join(RACINE, ".claude", "branchement", "relief.md"), "w", encoding="utf-8", newline="") as f:
-        f.write("\n".join(t))
+    for chemin in ((".claude", "branchement", "relief.md"), ("docs", "refonte", "RELIEF_VILLES.md")):  # Atelier lit le second
+        with open(os.path.join(RACINE, *chemin), "w", encoding="utf-8", newline="") as f:
+            f.write("\n".join(t))
     print("\n".join(t))
 
 

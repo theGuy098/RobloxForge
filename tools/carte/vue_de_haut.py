@@ -30,7 +30,7 @@ MODULE = RACINE / "src/shared/data/carte/CarteImages.lua"
 REGISTRE = SORTIE / "ids.json"
 PLAN = RACINE / "docs/refonte/donnees/plan_val_daube.json"
 RELEVE = ICI / "vue_de_haut_val_daube.json"
-GLB = [RACINE / "art/export/carte/val_daube_village", RACINE / "art/export/carte/val_daube_nature"]
+GLB = RACINE / "art/export/carte"  # un dossier par lot de modèles, chacun avec son manifeste
 PIXELS = 1024
 SURE = 2  # peinte à ce nombre de fois sa taille, puis réduite : bords doux
 
@@ -65,11 +65,20 @@ CACHEES = {"montee_des_pelerins"}
 BARDEAUX = np.array((1.2, 0.86, 0.7))
 
 
-def bruit(n, grain, graine):
-    """Bruit doux de moyenne 0, écart 1, dont les taches font `grain` pixels."""
-    petit = np.random.default_rng(graine).normal(size=(max(4, int(n / grain) + 3),) * 2)
-    grand = cv2.resize(petit, (n, n), interpolation=cv2.INTER_CUBIC)
-    return grand / (grand.std() + 1e-9)
+def bruit(x0, z0, cote, n, grain, graine):
+    """Bruit doux de moyenne 0, écart 1, en taches de `grain` studs (2 pixels au moins). Il dépend du lieu, pas de la
+    tuile : deux images voisines se prolongent sans couture."""
+    grain = max(grain, 2 * cote / n)
+    i0, j0 = math.floor(x0 / grain) - 2, math.floor(z0 / grain) - 2
+    m = int(cote / grain) + 6
+    i, j = np.meshgrid(np.arange(i0, i0 + m, dtype=np.int64), np.arange(j0, j0 + m, dtype=np.int64))
+    h = (i * 374761393 + j * 668265263 + graine * 1274126177) & 0xFFFFFFFF
+    h = ((h ^ (h >> 13)) * 1103515245) & 0xFFFFFFFF
+    treillis = ((h ^ (h >> 16)) & 0xFFFF).astype(np.float32) / 32768 - 1
+    pas = cote / n
+    u = ((x0 + (np.arange(n) + 0.5) * pas) / grain - i0).astype(np.float32)
+    v = ((z0 + (np.arange(n) + 0.5) * pas) / grain - j0).astype(np.float32)
+    return cv2.remap(treillis, *np.meshgrid(u, v), cv2.INTER_CUBIC) / 0.42
 
 
 def releve_sol(x0, z0, cote, n):
@@ -118,7 +127,10 @@ def peindre_sol(x0, z0, cote, n):
     eau = cv2.resize(grille["eau"].astype(np.float32), (n, n), interpolation=cv2.INTER_LINEAR)
     # Nuances de prairie : grandes taches, puis grain de papier.
     ech = n / cote
-    image *= 1 + 0.035 * bruit(n, max(3, 90 * ech), 3)[..., None] + (0.02 if ech > 0.1 else 0.008) * bruit(n, max(2, 14 * ech), 5)[..., None]
+    def grain(taille, graine):
+        return bruit(x0, z0, cote, n, taille, graine)
+
+    image *= 1 + (0.035 * grain(90, 3) + (0.02 if ech > 0.1 else 0.008) * grain(14, 5))[..., None]
     route = grille["route"]
     if cote > 20000:
         image = tracer_routes(image, x0, z0, ech)
@@ -126,7 +138,7 @@ def peindre_sol(x0, z0, cote, n):
     else:
         for rang, couleur in ((1, ROUTE), (2, ROUTE), (3, PAVE)):
             m = cv2.resize((route == rang).astype(np.float32), (n, n), interpolation=cv2.INTER_LINEAR)
-            m = np.clip(ndi.gaussian_filter(m, 0.8 * ech) * (1 + 0.12 * bruit(n, max(2, 7 * ech), 8)), 0, 1)
+            m = np.clip(ndi.gaussian_filter(m, 0.8 * ech) * (1 + 0.12 * grain(7, 8)), 0, 1)
             image = melanger(image, np.array(couleur, float), m * 0.78)
         mer = np.clip(eau / 9, 0, 1)
     if cote > 20000:  # une case fait 64 studs : l'eau y est, ou n'y est pas
@@ -135,7 +147,7 @@ def peindre_sol(x0, z0, cote, n):
     else:
         dans = np.clip(eau * 2.5 / max(1, pas) + 0.5, 0, 1)
     couleur = EAU_BORD + (EAU_FOND - EAU_BORD) * np.sqrt(mer)[..., None]
-    couleur *= 1 + 0.025 * bruit(n, max(2, 10 * ech), 11)[..., None]
+    couleur *= 1 + 0.025 * grain(10, 11)[..., None]
     image = image * (1 - dans[..., None]) + couleur * dans[..., None]
     # Trait clair de rive.
     rive = np.clip(1 - np.abs(ndi.gaussian_filter(dans, max(0.8, 0.8 * ech)) - 0.5) * 2.4, 0, 1)
@@ -187,7 +199,7 @@ class Toile:
             cv2.polylines(rues, [trait], False, 255, max(1, round(rue["largeur"] * 0.8 * self.ech)), cv2.LINE_AA)
         u, v = self.px(*np.array(plan["place"], float).T)
         cv2.fillPoly(place, [np.stack([u, v], -1).round().astype(np.int32)], 255, cv2.LINE_AA)
-        irregulier = 1 + 0.1 * bruit(self.n, max(2, 8 * self.ech), 21)
+        irregulier = 1 + 0.1 * bruit(self.x0, self.z0, self.n / self.ech, self.n, 8, 21)
         for m, couleur in ((rues, ROUTE), (place, PAVE)):
             doux = np.clip(ndi.gaussian_filter(m / 255.0, 1.1 * self.ech) * irregulier, 0, 1)
             self.image = melanger(self.image, couleur, doux * 0.85)
@@ -197,17 +209,17 @@ class Toile:
         self.image = melanger(self.image, OMBRE, np.clip(ndi.gaussian_filter(m, max(0.5, flou * self.ech)), 0, 1) * force)
 
     def modele(self, nom, x, z, lacet, teintes):
-        """Un modèle vu de haut : ses triangles, du plus bas au plus haut."""
+        """Un modèle vu de haut : en chaque pixel, sa surface la plus haute."""
         if not self.dedans(x, z, 230):
             return
-        pieces, couleurs = lire_modele(nom)
+        pieces, couleurs, bois = lire_modele(nom)
         c, s = math.cos(math.radians(lacet)), math.sin(math.radians(lacet))
         tris, teinte = [], []
-        rng = np.random.default_rng(abs(hash((round(x), round(z)))) % 2**32)
+        rng = np.random.default_rng((round(x) + 40000) * 100003 + round(z) + 40000)
         for piece, t in pieces.items():
             base = piece.rstrip("0123456789")
             couleur = np.array(teintes.get(base) or couleurs.get(piece) or couleurs.get(base) or (150, 140, 120), float)
-            if base == "Roof" and couleur[1] < 0.8 * couleur[0]:
+            if base == "Roof" and bois:
                 couleur = np.clip(couleur * BARDEAUX, 0, 255)
             tris.append(t)
             teinte.append(np.clip(couleur * rng.normal(1, 0.045, (len(t), 1)), 0, 255))
@@ -223,9 +235,7 @@ class Toile:
         a0, b0 = np.floor(plan.reshape(-1, 2).min(0)).astype(int) - 2
         a1, b1 = np.ceil(plan.reshape(-1, 2).max(0)).astype(int) + 3
         cadre = np.zeros((b1 - b0, a1 - a0, 4), np.uint8)
-        ici = ((plan - (a0, b0)) * 16).round().astype(np.int32)
-        for k in np.argsort(monde[..., 1].max(1)):
-            cv2.fillConvexPoly(cadre, ici[k], (*teinte[k].tolist(), 255), cv2.LINE_8, 4)
+        remplir(cadre, plan - (a0, b0), monde[..., 1], teinte)
         # Collage, avec un cerne brun qui détache le toit de l'herbe.
         x0, y0 = max(a0, 0), max(b0, 0)
         x1, y1 = min(a1, self.n), min(b1, self.n)
@@ -244,7 +254,6 @@ class Toile:
 
     def arbres(self, arbres, especes):
         """Chaque arbre : une ombre au sol, puis une boule de feuilles éclairée par le nord-ouest."""
-        rng = np.random.default_rng(7)
         u, v = self.px([a[1] for a in arbres], [a[2] for a in arbres])
         rayons = np.array([a[3] for a in arbres]) * 0.47 * self.ech
         marge = 40 * self.ech
@@ -264,6 +273,7 @@ class Toile:
 
         for k in garde:
             r, x, y = rayons[k], u[k], v[k]
+            rng = np.random.default_rng((arbres[k][1] + 40000) * 100003 + arbres[k][2] + 40000)  # le même sur chaque tuile
             couleurs = especes[str(arbres[k][0])][1]
             clair = np.array(couleurs.get("Feuilles_lumiere", (139, 166, 75)), float) * rng.normal(1, 0.05)
             sombre = np.array(couleurs.get("Feuilles_ombre", (33, 79, 45)), float) * 1.25
@@ -282,19 +292,40 @@ class Toile:
         self.image = toile.astype(float)
 
 
+def remplir(cadre, plan, hauteur, teinte):
+    """Triangles (pixels, hauteur, couleur) vus de haut, avec un tampon de hauteur."""
+    haut = np.full(cadre.shape[:2], -np.inf)
+    for p, y, couleur in zip(plan, hauteur, teinte):
+        (ax, ay), (bx, by), (cx, cy) = p
+        aire = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+        if abs(aire) < 1e-3:
+            continue  # paroi vue par la tranche
+        u0, v0 = math.floor(p[:, 0].min()), math.floor(p[:, 1].min())
+        u1, v1 = math.ceil(p[:, 0].max()) + 1, math.ceil(p[:, 1].max()) + 1
+        gu, gv = np.meshgrid(np.arange(u0, u1) + 0.5, np.arange(v0, v1) + 0.5)
+        w1 = ((gu - ax) * (cy - ay) - (gv - ay) * (cx - ax)) / aire
+        w2 = ((bx - ax) * (gv - ay) - (by - ay) * (gu - ax)) / aire
+        z = y[0] + w1 * (y[1] - y[0]) + w2 * (y[2] - y[0])
+        zone = haut[v0:v1, u0:u1]
+        m = (w1 >= -1e-3) & (w2 >= -1e-3) & (w1 + w2 <= 1.001) & (z > zone)
+        zone[m] = z[m]
+        cadre[v0:v1, u0:u1][m] = (*couleur, 255)
+
+
 _modeles = {}
 
 
 def lire_modele(nom):
-    """Triangles par pièce (axes Roblox) et couleurs du manifeste."""
+    """Triangles par pièce (axes Roblox), couleurs du manifeste, et vrai si le toit est en bardeaux."""
     if nom not in _modeles:
         sys.path.insert(0, str(ICI))
         import couverture
-        dossier = next(d for d in GLB if (d / f"{nom}.glb").exists())
+        dossier = next(GLB.glob(f"*/{nom}.glb")).parent
         manifeste = json.loads((dossier / "manifeste.json").read_text(encoding="utf8"))
         fiche = next(m for m in manifeste["modeles"] if m["nom"] == nom)
         couleurs = fiche.get("couleurs_defaut") or {p: v["couleur"] for p, v in fiche["pieces"].items()}
-        _modeles[nom] = couverture.triangles(dossier / f"{nom}.glb"), couleurs
+        _modeles[nom] = (couverture.triangles(dossier / f"{nom}.glb"), couleurs,
+                         fiche.get("textures", {}).get("Roof") == "RF_bois")
     return _modeles[nom]
 
 

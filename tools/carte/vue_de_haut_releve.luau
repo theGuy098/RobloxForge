@@ -8,8 +8,10 @@ for _, dossier in { racine:FindFirstChild("Village") } do
 	for _, modele in dossier:GetChildren() do
 		local pose = modele:GetPivot()
 		local _, lacet = pose:ToOrientation()
-		-- « maison_ronde_-57_7087 » : le nom du modèle, puis sa place.
-		local nom = string.match(modele.Name, "^(.-)_%-?%d+_%-?%d+$") or modele.Name
+		-- L'outil de pose note le vrai modèle ; à défaut, « maison_ronde_-57_7087 » le porte dans son nom.
+		local nom = modele:GetAttribute("Modele")
+			or string.match(modele.Name, "^(.-)_%-?%d+_%-?%d+$")
+			or modele.Name
 		table.insert(batiments, { nom, pose.X, pose.Z, math.deg(lacet) })
 	end
 end

@@ -35,6 +35,7 @@ local MARCHE = 160 -- distance parcourue avant de recalculer les crêtes (studs)
 local MONTEE = 45 -- pareil en hauteur
 local FONDU = 1.2 -- durée du passage d'une forme à la suivante (secondes)
 local SUIVI = 1 / 20 -- l'horizon suit la caméra vingt fois par seconde
+local PAR_PAS = 5 -- secteurs lus à chaque passage : un tour d'horizon prend moins d'une seconde
 local TEINTE = 1 -- secondes entre deux accords de couleur
 
 local HorizonController = {}
@@ -47,8 +48,10 @@ local cadres: { CFrame } = {}
 local hauteurs: { { number } } = {} -- crêtes affichées, par anneau (studs au-dessus de l'oeil)
 local cibles: { { number } } = {}
 local neiges: { { number } } = {}
-local vu: Vector3? = nil
-local depuisSuivi, depuisTeinte, fondu = 0, 0, 0
+local vues: { Horizon.Crete } = {}
+local vu: Vector3? = nil -- d'où l'on a regardé la dernière fois
+local secteur = 0 -- secteur en cours de lecture, 0 quand rien n'est en cours
+local depuisSuivi, depuisTeinte, fondu, plan = 0, 0, 0, 1
 
 local function nouvellePiece(classe: string, parent: Instance): BasePart
 	local p = Instance.new(classe) :: BasePart
@@ -87,16 +90,9 @@ local function former(n: number, s: number)
 	cadres[index + 1] = face * CFrame.new(0, bas + saut / 2, 0) * sens
 end
 
-local function regarder(oeil: Vector3)
-	local cretes = Horizon.regarder(
-		lecteur :: Horizon.Lecteur,
-		oeil.X,
-		oeil.Y,
-		oeil.Z,
-		SECTEURS,
-		ANNEAUX :: any
-	)
-	for n, crete in cretes do
+-- Fin d'un tour d'horizon : les crêtes vues deviennent les formes à atteindre.
+local function viser()
+	for n, crete in vues do
 		for s = 1, SECTEURS do
 			local pente = crete.pente[s]
 			cibles[n][s] = math.max(if pente > 0 then pente * RELIEF else pente, -0.4)
@@ -104,8 +100,13 @@ local function regarder(oeil: Vector3)
 			neiges[n][s] = math.clamp((crete.sommet[s] - NEIGE_DE) / (NEIGE_A - NEIGE_DE), 0, 1)
 		end
 	end
-	vu = oeil
 	fondu = FONDU
+end
+
+local function regarder(s: number)
+	local oeil = vu :: Vector3
+	local l = lecteur :: Horizon.Lecteur
+	Horizon.secteur(l, oeil.X, oeil.Y, oeil.Z, s, SECTEURS, ANNEAUX :: any, vues)
 end
 
 local function teindre()
@@ -137,17 +138,34 @@ local function battre(dt: number)
 	depuisSuivi = 0
 	local oeil = camera.CFrame.Position
 	local avant = vu
-	if
-		not avant
-		or (Vector3.new(oeil.X, 0, oeil.Z) - Vector3.new(avant.X, 0, avant.Z)).Magnitude > MARCHE
-		or math.abs(oeil.Y - avant.Y) > MONTEE
-	then
-		regarder(oeil)
-		if not avant then
-			for n in ANNEAUX do
-				hauteurs[n] = table.clone(cibles[n])
+	if not avant then
+		vu = oeil
+		for s = 1, SECTEURS do
+			regarder(s)
+		end
+		viser()
+		for n in ANNEAUX do
+			hauteurs[n] = table.clone(cibles[n])
+		end
+	elseif secteur > 0 then
+		for _ = 1, PAR_PAS do
+			regarder(secteur)
+			secteur = (secteur + 1) % (SECTEURS + 1)
+			if secteur == 0 then
+				viser()
+				break
 			end
 		end
+	elseif
+		fondu <= 0
+		and (
+			(Vector3.new(oeil.X, 0, oeil.Z) - Vector3.new(avant.X, 0, avant.Z)).Magnitude
+				> MARCHE
+			or math.abs(oeil.Y - avant.Y) > MONTEE
+		)
+	then
+		vu = oeil
+		secteur = 1
 	end
 	if fondu > 0 then
 		local part = math.min(pas / fondu, 1)
@@ -156,12 +174,20 @@ local function battre(dt: number)
 				hauteurs[n][s] += (cibles[n][s] - hauteurs[n][s]) * part
 			end
 		end
-		for n in ANNEAUX do
+		fondu -= pas
+		if fondu <= 0 or not avant then
+			for n in ANNEAUX do
+				for s = 1, SECTEURS do
+					former(n, s)
+				end
+			end
+		else
+			-- Un plan par passage : la forme bouge lentement, personne ne voit l'alternance.
+			plan = plan % #ANNEAUX + 1
 			for s = 1, SECTEURS do
-				former(n, s)
+				former(plan, s)
 			end
 		end
-		fondu -= pas
 	end
 	if depuisTeinte >= TEINTE then
 		depuisTeinte = 0
@@ -192,7 +218,8 @@ function HorizonController.start()
 	end
 	parent.Parent = Workspace
 	dossier = parent
-	vu, depuisSuivi, depuisTeinte = nil, SUIVI, TEINTE
+	vues = Horizon.cretes(SECTEURS, ANNEAUX :: any)
+	vu, secteur, fondu, depuisSuivi, depuisTeinte = nil, 0, 0, SUIVI, TEINTE
 	connection = RunService.RenderStepped:Connect(battre)
 end
 

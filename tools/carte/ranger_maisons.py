@@ -27,23 +27,24 @@ POSES = [(A, "tour_cloche", -192, 7112, 0), (A, "auberge_lueur", -316, 7134, 82)
          (A, "maison_longere", -48.2, 7132.9, -26), (A, "maison_tisserands", -6, 7081.4, 166)]
 # Maisons neuves : emplacement de départ et raison d'habiter là.
 NEUVES = [
-    (B, "maison_doyenne", -226.5, 7019.4, 80),  # la plus ancienne, contre la place
-    (C, "maison_herboriste", -108.9, 7103.2, -160),  # au centre, près du ruisseau
+    # Vue gardée de la place vers la Tour (relecture d'Atelier) : seulement des toits bas de ce côté.
+    (B, "maison_potier", -226.5, 7019.4, 80),
+    (C, "maison_veuve_au_jardin", -264.9, 6973.3, -62),
+    (B, "maison_toit_c_abimee", -285.5, 6923.3, -61),  # pêcheur : la route descend à la rivière
+    (B, "maison_doyenne", -108.9, 7103.2, -160),  # la plus ancienne, contre la place
     (B, "maison_toit_a_abimee", -299.1, 7049.3, 113),  # école, à deux pas de la place
     (C, "maison_boulanger", -320.7, 6999.8, 114),  # sur la route, le pain se sent de loin
     (B, "maison_apiculteur", -356.0, 7052.1, 4),  # côté vergers
-    (C, "maison_chaume_haute", -264.9, 6973.3, -62),
-    (C, "maison_veuve_au_jardin", -378.3, 7115.9, -174),  # à l'écart, au fond de son jardin
+    (C, "maison_chaume_haute", -378.3, 7115.9, -174),
     (C, "maison_lavandiere", -137.2, 6947.6, -108),  # vers la berge
     (B, "maison_sabotier", -54.7, 6924.8, -8),
-    (B, "maison_toit_b_abimee", -285.5, 6923.3, -61),  # charretier, sur la grande route
     (C, "maison_jumelle", -417.5, 7054.4, -10),
     (A, "maison_pigeonnier", -1.9, 6936.4, -10),
     (A, "maison_equerre", 63.3, 7025.6, -85),
-    (B, "maison_potier", 53.9, 7085.5, 176),  # four à l'écart des chaumes
+    (C, "maison_herboriste", 53.9, 7085.5, 176),
     (C, "maison_berger", -471.1, 7046.8, -16),  # dernière maison avant les prés
-    (B, "maison_toit_c_abimee", -363.1, 6853.7, -52),  # pêcheur, vers la rivière
-    (C, "maison_charron", -417.5, 6892.5, 131),  # sur la route, loin du charretier
+    (B, "maison_toit_b_abimee", -363.1, 6853.7, -52),  # charretier, à l'entrée du village
+    (C, "maison_charron", -417.5, 6892.5, 131),
     (A, "maison_grande_ferme", -545.0, 7122.0, 177),  # hors du village, au bout du chemin
 ]
 JEU, MARGE_RUE, PAS, LOIN = 3, 1.5, 2, 26  # studs

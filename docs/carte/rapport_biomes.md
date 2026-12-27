@@ -66,7 +66,7 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 
 ## Mélange des transitions
 
-- Part de cellules de transition (second biome > 20 %) : 22.1 %
+- Part de cellules de transition (second biome > 20 %) : 22.2 %
 
 ## À surveiller
 

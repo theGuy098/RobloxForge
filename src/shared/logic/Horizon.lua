@@ -15,7 +15,7 @@ export type Crete = {
 export type Lecteur = { hauteur: (x: number, z: number) -> number }
 
 local SYMBOLS, REPEAT = 93, 46 -- codage de tools/carte/exporter_grille.py (biomes) : valeur, ou valeur + 46 et longueur
-local PAS_RELATIF = 0.045 -- pas du regard, en part de la distance : fin près, large au loin
+local PAS_RELATIF = 0.06 -- pas du regard, en part de la distance : fin près, large au loin
 local MER = 0
 
 local VALUE = table.create(256, 0)
@@ -67,15 +67,7 @@ function Horizon.new(data: Data): Lecteur
 	}
 end
 
--- Crêtes vues depuis (x, y, z), secteur par secteur (le premier plein nord, puis vers l'est).
-function Horizon.regarder(
-	lecteur: Lecteur,
-	x: number,
-	y: number,
-	z: number,
-	secteurs: number,
-	plans: { Plan }
-): { Crete }
+function Horizon.cretes(secteurs: number, plans: { Plan }): { Crete }
 	local cretes: { Crete } = {}
 	for index in plans do
 		cretes[index] = {
@@ -84,22 +76,50 @@ function Horizon.regarder(
 			loin = table.create(secteurs, 0),
 		}
 	end
-	for s = 1, secteurs do
-		local angle = (s - 1) / secteurs * 2 * math.pi
-		local dx, dz = math.sin(angle), -math.cos(angle)
-		for index, plan in plans do
-			local d, mieux, sommet, loin = plan.de, -math.huge, 0, plan.de
-			while d < plan.a do
-				local h = math.max(lecteur.hauteur(x + dx * d, z + dz * d), MER)
-				local pente = (h - y) / d
-				if pente > mieux then
-					mieux, sommet, loin = pente, h, d
-				end
-				d *= 1 + PAS_RELATIF
+	return cretes
+end
+
+-- Regarde depuis (x, y, z) dans le secteur `s` (le premier plein nord, puis vers l'est) et range ce qui se voit dans
+-- `cretes`. Un secteur à la fois : le code d'un téléphone n'est pas compilé, le tour complet prendrait une image entière.
+function Horizon.secteur(
+	lecteur: Lecteur,
+	x: number,
+	y: number,
+	z: number,
+	s: number,
+	secteurs: number,
+	plans: { Plan },
+	cretes: { Crete }
+)
+	local angle = (s - 1) / secteurs * 2 * math.pi
+	local dx, dz = math.sin(angle), -math.cos(angle)
+	for index, plan in plans do
+		local d, mieux, sommet, loin = plan.de, -math.huge, 0, plan.de
+		while d < plan.a do
+			local h = math.max(lecteur.hauteur(x + dx * d, z + dz * d), MER)
+			local pente = (h - y) / d
+			if pente > mieux then
+				mieux, sommet, loin = pente, h, d
 			end
-			local crete = cretes[index]
-			crete.pente[s], crete.sommet[s], crete.loin[s] = mieux, sommet, loin
+			d *= 1 + PAS_RELATIF
 		end
+		local crete = cretes[index]
+		crete.pente[s], crete.sommet[s], crete.loin[s] = mieux, sommet, loin
+	end
+end
+
+-- Tour complet, pour les tests et la première image.
+function Horizon.regarder(
+	lecteur: Lecteur,
+	x: number,
+	y: number,
+	z: number,
+	secteurs: number,
+	plans: { Plan }
+): { Crete }
+	local cretes = Horizon.cretes(secteurs, plans)
+	for s = 1, secteurs do
+		Horizon.secteur(lecteur, x, y, z, s, secteurs, plans, cretes)
 	end
 	return cretes
 end

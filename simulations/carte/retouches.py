@@ -36,6 +36,7 @@ PELERINS = {"bas": (11000.0, -19390.0, 220.0), "haut": (11060.0, -17110.0, 2000.
 CATHEDRALE_Y = 2000.0          # au-dessus de la mer de nuages (1 400 à 1 600)
 BIBLIOTHEQUE_Y = 103.0         # altitude officielle du quartier des Savoirs
 COLS_BAS = {"pas_des_roseaux": 560.0, "col_gele": 300.0}  # altitude du chemin au col (studs)
+PHARE = (-27000.0, 3500.0)
 PENTE_ROUTE = 0.11             # pente du couloir ménagé pour une route ; la route elle-même peut monter à 0,16
 DUNES = {"part": 0.29, "longueur": 430.0, "hauteur": 40.0, "vent": math.radians(28)}  # part de la Mer de Sable
 MESAS = {"palier": 95.0, "part": 0.55}  # hauteur d'une table de grès (studs), part des Steppes d'Ocre qui en porte
@@ -131,7 +132,9 @@ def retoucher(h, c):
         vers = np.minimum(y, np.where(lire(d_lac, *(p * JEU).T) < 60, y, lire(creux, *(p * JEU).T) - 3.0))
         vers = np.maximum(np.minimum.accumulate(ndi.gaussian_filter1d(vers, 2, mode="nearest")), y[-1])
         pas = np.hypot(*np.diff(p * JEU, axis=0).T)
-        vers = np.where(lire(d_lac, *(p * JEU).T) < 150, y, vers)
+        pres_lac = lire(d_lac, *(p * JEU).T) < 150
+        tete = np.logical_and.accumulate(pres_lac)  # la source, tant qu'elle n'a pas quitté son lac
+        vers = np.where(tete, y, vers)
         for i in range(1, len(vers)):  # une cascade, pas un gouffre : la sortie d'un lac garde sa rive
             vers[i] = max(vers[i], vers[i - 1] - 0.16 * pas[i - 1])
         c["river_bed"][nom] = np.minimum(vers, y) / JEU
@@ -240,6 +243,21 @@ def retoucher(h, c):
         bas[f] = np.where(sel, np.maximum(bas[f], a - jeu), bas[f])
         plafond[f] = np.where(sel, np.maximum(np.minimum(plafond[f], a + jeu), bas[f]), plafond[f])
 
+    # Auréval touche au Val d'Aube, dont les bosses serrées s'arrêtent net à z = 1 652. Au nord de cette ligne, seul
+    # l'écart d'altitude est rattrapé, en pente douce : des rues descendent de la porte sud, au lieu de murs.
+    ib = int(np.flatnonzero(zw[:, 0] <= zz0 - 135)[-1])
+    colonnes = lisse01(zx0 - 100, zx0 + 400, xw[0]) * (1 - lisse01(zx1 - 400, zx1 + 100, xw[0]))
+    saut = avant[ib + 1] - cible[ib + 1]
+    accord = avant.copy()
+    for i in range(ib, ib - int(1500 / case), -1):
+        loin_ = (ib + 1 - i) * case
+        reste = ndi.gaussian_filter1d(saut, 0.45 * (ib + 1 - i)) * (1 - lisse01(0.0, 1300.0, loin_))
+        pente_douce = cible[i] + reste
+        accord[i] = avant[i] + (pente_douce - avant[i]) * colonnes
+        large = 3.0 + (1 - colonnes) * 1e4
+        bas[i] = np.where(d_eau[i] > 160, np.maximum(bas[i], accord[i] - large), bas[i])
+        plafond[i] = np.where(colonnes > 0.5, np.maximum(np.where(d_eau[i] > 160, accord[i] + large, plafond[i]), bas[i]), plafond[i])
+
     # 3. Érosion. Rugosité inégale : de vraies plaines à côté de pays très découpés, jamais un grain uniforme.
     rugueux = np.exp(0.8 * np.clip(fbm(2.6, 2, 11, 80), -1.8, 1.5))
     haut = lisse01(300.0, 1000.0, cible)
@@ -279,7 +297,7 @@ def retoucher(h, c):
     json.dump(PELERINS, open(os.path.join(ICI, "..", "..", "docs", "carte", "versant_pelerins.json"), "w", encoding="utf-8"))
     fixe = libre <= 0
     bas, plafond = np.where(fixe, -1e9, bas), np.where(fixe, 1e9, plafond)
-    depart = avant * (1 - libre) + cible * libre
+    depart = accord * (1 - libre) + cible * libre
     depart = np.where(eau_fixe, np.minimum(depart, lit + 1.0), depart)
     depart = np.where(~land | (d_lac < 0), np.where(baie, g, avant), np.where(base, depart, np.clip(depart, bas, plafond)))
     g, c["aire"] = eroder(depart, cible, base, force, pente * case, 1 - (1 - libre * (0.35 + 0.65 * lieux)) ** 3, bas, plafond, PASSES,
@@ -297,6 +315,8 @@ def retoucher(h, c):
     etire = lisse01(0.0, 1500.0, d_cath) * loin * lisse01(300.0, 900.0, hors)
     k = (SOMMET - 1100.0) / max(float((g * (etire > 0.9)).max()) - 1100.0, 1.0)
     g = np.where(g > 1100, g + (g - 1100) * (k - 1) * etire, g)
+    # Colline du Phare des Brisants : relevée pour que le feu se voie des quais de Mareval.
+    g = g + 60.0 * np.exp(-(np.hypot(xw - PHARE[0], zw - PHARE[1]) / 270.0) ** 2) * land
     # Cratère : une lèvre ébréchée, un fond plat.
     levre = VOLCAN["levre"] * (1 + 0.18 * fbm(1.8, 20, 80, 98))
     g = np.where(rv < VOLCAN["levre"] * 2.2, np.minimum(g, VOLCAN["fond"] + 380.0 * np.clip(rv / levre, 0, 2.4) ** 2.4), g)

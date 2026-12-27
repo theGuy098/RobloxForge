@@ -116,7 +116,8 @@ def lire_routes():
     """Type, largeur et tracé (x, z, altitude du sol fini) de chaque route, réduit par tracer_routes.py : la réduction
     des tronçons du Val d'Aube reste celle qui a servi à les sculpter."""
     for nom, r in json.load(open(os.path.join(DOCS, "routes.json"), encoding="utf-8")).items():
-        yield nom, r["type"], np.array(r["reduit"])
+        for suite in r["reduit"]:
+            yield nom, r["type"], np.array(suite)
 
 
 def lire_calmes():
