@@ -34,7 +34,7 @@ def veilleurs_dedans(m):
         m.bc("Wood", -4.4, -.5, .9, 4.0, 1.0, .3), m.col((-4.4, -.5, 1.6), (4.2, 1.2, 3))
     # deux lits de repos, derrière un paravent de toile
     lit(m, 10.2, -3.2, .3, 180, "AccentB"), m.coffre(6.4, -5.6, .3, 0, (3.4, 1.8, 1.8))
-    m.armoire(-1.4, -5.7, .3, 180, 4.6, 7.8), m.tonneau(-9.4, 7.4, .3, .95, 2.5), m.caisse(-6.8, 7.6, .3, (2.4, 1.8, 1.6), 5), m.sac(-9.6, 4.8, .3)
+    m.armoire(-2.7, -5.7, .3, 180, 4.6, 7.8), m.tonneau(-9.4, 7.4, .3, .95, 2.5), m.caisse(-6.8, 7.6, .3, (2.4, 1.8, 1.6), 5), m.sac(-9.6, 4.8, .3)
     m.etagere(-7.4, y1 - .02, 6.0, 5.4, 2)
     m.pendus(-2.6, 5.6, 13.6, 5, "herbes"), m.panier(12.0, -.8, .3, "Pain")
     plafonnier(m, 1.6, .4, 13.4), plafonnier(m, -7.8, 5.4, 13.4, 1.8)
@@ -82,7 +82,7 @@ def veilleurs(m):
         m.falot(2.4)
     m.lumiere(X - 2.4, Y, TH + 7, 46, 1.8)
     cheminee(m, 12.2, 3.4, 16, 28.4, 3.0, 2.8, 2)
-    m.banc(7.4, -10.2, 5.2), m.pile_sacs(12.6, -10.4, 0, 1, 2), m.tonneau(-4.6, -10.0), m.caisse(-19.0, -6.6, 0, (2, 1.8, 1.6), 10), m.tas_farine(1.2, -12.4, .02, 2.0, .14), pot(m, 4.8, -9.8, 0, .9)
+    m.banc(8.6, -10.2, 4.6), m.pile_sacs(12.6, -10.4, 0, 1, 2), m.tonneau(-4.6, -10.0), m.caisse(-19.0, -6.6, 0, (2, 1.8, 1.6), 10), m.tas_farine(1.2, -12.4, .02, 2.0, .14), pot(m, -1.6, -9.8, 0, .9)
     with m.a(-5.6, -9.4, 0):
         m.poutre("Wood", (0, 0, -1.5), (0, 0, 7.6), .4), m.col((0, 0, 3.8), (.5, .5, 7.6)), m.poutre("Wood", (-.2, 0, 7.2), (0, -1.6, 7.2), .28)
         with m.a(0, -1.4, 7.0):
@@ -110,17 +110,17 @@ def longue(m):
         m.poutre("Wood", (-18, -6.0, 8.55), (16.2, -6.0, 8.55), .5, .55)
         for i in range(4):
             m.poutre("WoodB", (-18.0, -.9 - i * 1.5, 9.85 - i * .18), (16.2, -.9 - i * 1.5, 9.85 - i * .18), .22)
-        for _ in range(120 if not m.lod else 0):                                                    # glycine : feuillage serré par bouquets
+        for _ in range(330 if not m.lod else 0):                                                    # glycine : feuillage serré par bouquets
             x, y = m.u(-17.6, 15.8), m.u(-6.6, -.5)
-            if B.O.noise.noise(B.O.Vector((x * .3, y * .3, 3.1))) > -.18:
-                m.feuille(m.rng.choice(("Foliage", "Foliage", "FoliageB")), (x, y, 10.15 + .12 * y + m.u(-.3, .3)), (m.u(-1, 1), m.u(-1, 1), m.u(-.5, .1)), (.1, .1, 1), m.u(.6, .95), .6)
-        for i in range(22 if not m.lod else 0):                                                     # grappes bleu lavande
+            if B.O.noise.noise(B.O.Vector((x * .3, y * .3, 3.1))) > -.3:
+                m.feuille(m.rng.choice(("Foliage", "Foliage", "FoliageB")), (x, y, 10.15 + .12 * y + m.u(-.3, .3)), (m.u(-1, 1), m.u(-1, 1), m.u(-.5, .1)), (.1, .1, 1), m.u(.8, 1.2), .75)
+        for i in range(38 if not m.lod else 0):                                                     # grappes bleu lavande
             x, y = m.u(-17, 15.4), m.u(-6.4, -1.0)
             m.tour("AccentC", [(.03, 0), (.2, .5), (.3, 1.1), (.12, 1.5)], 5, x, y, 8.0 + .1 * y)
         m.table(9.0, -3.4, 6, 2.6), m.banc(12.8, -3.4, 2.4, 90), m.cruche(8.4, -3.4, 3.2, .7), m.miche(9.8, -3.2, 3.2, .48)
     cheminee(m, -9.0, 5.4, 13, 22.6, 3.0, 2.7, 2), cheminee(m, 10.8, 5.4, 13, 21.8, 2.6, 2.5, 1)
     m.girouette(-17.8, 2, 20.8, 1.1, "fleche", 26), m.sac(1.8, -6.6, 0), m.sac(3.2, -7.2, 0, .95, "Farine"), m.banc(-10.4, -6.6, 5)
-    linge(m, (17.4, 2.0, 9.0), (17.4 + 2.6, -10.4, 8.0), 4), m.poutre("Wood", (20, -10.4, -1.5), (20, -10.4, 8.3), .42), m.col((20, -10.4, 4), (.5, .5, 8))
+    linge(m, (17.4, 2.0, 9.0), (18.5, -10.4, 8.0), 4), m.poutre("Wood", (18.5, -10.4, -1.5), (18.5, -10.4, 8.3), .42), m.col((18.5, -10.4, 4), (.5, .5, 8))
     for x in (-16, -13.4):
         pot(m, x, -8.0, 0, .9)
     m.tas_farine(-2, -13.4, .02, 2.0, .14), m.point("habitant", -1.4, -9, 0)

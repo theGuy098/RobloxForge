@@ -10,6 +10,7 @@ import sys
 
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.geometry import tessellate_polygon
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
@@ -57,13 +58,65 @@ INTERIEUR = dict(UNIQUE, Glow="Glow", Glass="Glow", Cuivre="Trim", Wall="Stone",
 INTERIEUR_MAISON = INTERIEUR
 
 
+def decoupe(poly):
+    """Triangles d'un contour, même creux, tous tournés dans le sens direct."""
+    T = []
+    for t in tessellate_polygon([[Vector((x, z, 0)) for x, z in poly]]):
+        a, b, c = (poly[i] for i in t)
+        k = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        if abs(k) > 1e-9:
+            T.append(tuple(t) if k > 0 else tuple(t)[::-1])
+    return T
+
+
+# modèles dont les feuilles, les fleurs et les armoires sont fermées (les autres passent verifier_faces tels quels)
+FERMES = {"maison_meuniere_interieur", "maison_des_veilleurs_interieur", "maison_longue"}
+
+
 class Modele(O.Modele):
     prof = 3.0
 
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
         self.vantaux = {}            # nom -> (largeur, hauteur, teinte, style)
+        self.posees = set()
         self.post = {}               # pièce -> fonction(sommets) = facteurs de couleur ajoutés après peinture
+
+    def poutre(self, cle, a, b, w, h=None, **k):
+        """Comme le socle, mais une pièce déjà posée au même endroit n'est pas doublée (deux poteaux confondus se noircissent)."""
+        q = tuple(round(c, 1) for p in (a, b) for c in self.T @ Vector(p))
+        c = (cle, *sorted((q[:3], q[3:])), round(w, 1))
+        if c in self.posees:
+            return None
+        self.posees.add(c)
+        return super().poutre(cle, a, b, w, h, **k)
+
+    # ------------------------------------------------------------ volumes fermés (tools/verifier_faces.py)
+    def feuille(self, cle, p, d, nor, lg, la):
+        """Feuille pleine : quatre faces fermées autour du pli, autant de triangles que les deux faces du socle."""
+        if self.nom not in FERMES:
+            return super().feuille(cle, p, d, nor, lg, la)
+        p, d, nor = Vector(p), Vector(d).normalized(), Vector(nor).normalized()
+        s = d.cross(nor).normalized() * la / 2
+        mil = p + d * lg * .5 + nor * lg * .08
+        self.ajoute(cle, [tuple(p), tuple(mil + s), tuple(p + d * lg), tuple(mil - s)], ((0, 2, 1), (0, 3, 2), (0, 1, 3), (1, 2, 3)))
+
+    def fleur(self, p, r, cle="Fleur"):
+        """Corolle pleine : un dos derrière les cinq pétales."""
+        if self.nom not in FERMES:
+            return super().fleur(p, r, cle)
+        p, d = Vector(p), Vector((self.u(-.4, .4), -.8, .7)).normalized()
+        s = d.orthogonal().normalized()
+        q = d.cross(s)
+        P = [tuple(p + d * r * .5), tuple(p - d * r * .3)] + [tuple(p + (s * math.cos(TAU * i / 5) + q * math.sin(TAU * i / 5)) * r) for i in range(5)]
+        self.ajoute(cle, P, [f for i in range(5) for f in ((0, i + 2, (i + 1) % 5 + 2), (1, (i + 1) % 5 + 2, i + 2))])
+
+    def armoire(self, x, y, z=0.0, rz=0.0, w=4.6, h=7.4, d=1.9, cle="WoodB"):
+        """L'armoire du socle, avec un dessus : sa corniche était ouverte vers le haut."""
+        super().armoire(x, y, z, rz, w, h, d, cle)
+        if self.nom in FERMES:
+            with self.a(x, y, z, rz):
+                self.bc("Wood", 0, 0, h + .57, w + 1.04, d + 1.04, .14)
 
     # ------------------------------------------------------------ finition : le sol est à z = 0, les fondations dessous
     def finir(self, plafond=None, couleurs=None):
@@ -124,7 +177,9 @@ class Modele(O.Modele):
         """Silhouette découpée [(x, z)], épaisse le long de Y."""
         n = len(poly)
         P = [(x, y, z) for y in (-ep / 2, ep / 2) for x, z in poly]
-        F = [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i + n, (i + 1) % n + n, (i + 1) % n, i) for i in range(n)]
+        T = decoupe(poly)
+        s = 1 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1])) > 0 else -1
+        F = T + [tuple(i + n for i in t[::-1]) for t in T] + [(i, i + n, (i + 1) % n + n, (i + 1) % n)[::s] for i in range(n)]
         with self.a(m=m or Matrix.Identity(4)):
             self.ajoute(cle, P, F)
 
@@ -228,7 +283,7 @@ class Modele(O.Modele):
             coin = (x0, zs + f) if cote == 0 else (x1, zs + f)
             poly = [coin] + (Q if cote == 0 else Q)
             m_ = len(poly)
-            self.ajoute(mur, [(x, y, z) for y in (.02, t - .02) for x, z in poly], [tuple(range(m_)), tuple(range(m_, 2 * m_))[::-1]] + [(i, i + m_, (i + 1) % m_ + m_, (i + 1) % m_) for i in range(m_)])
+            self.ajoute(mur, [(x, y, z) for y in (.02, t - .02) for x, z in poly], [f for i in range(1, m_ - 1) for f in ((0, i, i + 1), (m_, m_ + i + 1, m_ + i))] + [(i, i + m_, (i + 1) % m_ + m_, (i + 1) % m_) for i in range(m_)])
         if self.lod:
             return zs + f
         for i in range(n):
@@ -460,6 +515,8 @@ class Modele(O.Modele):
             self.encadrement(*l, appui=False)
             self.porte(*l, t, **{k: v for k, v in op.items()})
         elif genre == "a":
+            if z < 1:                                          # seuil de pierre, un doigt au-dessus du sol
+                self.bx("StoneB", l[0] - .1, -.42, -self.prof, w + .2, t + .84, z + self.prof + .08)
             fl = op.get("fleche", w * .4)
             self.arc(l[0], l[1], l[3] - fl, t, fleche=fl, n=op.get("n", 9), mur=op.get("mur", "Stone"))
             for q in (l[0], l[1]):

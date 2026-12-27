@@ -1,0 +1,4727 @@
+{
+ "version": 1,
+ "domaine": "hautepine",
+ "hauteur_passerelles": 6.0,
+ "angles": "degres",
+ "portes": "GLB à part : pivot sur l'axe des gonds, au sol ; fermé = rot_z ; ouvert = rot_z + angle_ouvert",
+ "collisions": "boîtes : rot_z autour de Z, puis pente autour de l'axe X local ; aucune ne bouche une porte ouverte",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y, base à z = 0 (GLB : Y haut, façade vers +Z)",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct). Sans couleurs de sommet, prendre couleurs_moyennes.",
+ "textures_source": "art/export/carte/val_daube_village/textures et art/export/batiments/textures",
+ "mobiles": "GLB à part : pivot sur l'axe ; `axe` et `vitesse` (tours par minute) dans le repère du modèle ; raccords : position du milieu du bord, au dessus du plancher, `rot_z` = direction de sortie",
+ "modeles": [
+  {
+   "nom": "scierie_maelis",
+   "groupe": "scierie_maelis",
+   "lot": 1,
+   "fichier": "scierie_maelis.glb",
+   "facade": "-Y",
+   "metier": "bûcheron et scieur",
+   "triangles": {
+    "total": 30618,
+    "Stone": 1992,
+    "Rondin": 8076,
+    "Wood": 7100,
+    "Glass": 400,
+    "Metal": 1856,
+    "Divers": 1682,
+    "Roof": 9512
+   },
+   "taille": [
+    54.94,
+    55.71,
+    44.21
+   ],
+   "emprise": {
+    "min": [
+     -31.58,
+     -25.64,
+     -3.0
+    ],
+    "max": [
+     23.35,
+     30.08,
+     41.21
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     134,
+     134,
+     122
+    ],
+    "Rondin": [
+     187,
+     147,
+     99
+    ],
+    "Wood": [
+     124,
+     95,
+     69
+    ],
+    "Glass": [
+     197,
+     226,
+     191
+    ],
+    "Metal": [
+     129,
+     131,
+     131
+    ],
+    "Divers": [
+     236,
+     224,
+     194
+    ],
+    "Roof": [
+     123,
+     131,
+     107
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     85,
+     91,
+     74
+    ],
+    "Rondin": [
+     106,
+     87,
+     62
+    ],
+    "Wood": [
+     67,
+     53,
+     41
+    ],
+    "Glass": [
+     127,
+     158,
+     124
+    ],
+    "Metal": [
+     55,
+     55,
+     55
+    ],
+    "Divers": [
+     161,
+     148,
+     123
+    ],
+    "Roof": [
+     80,
+     87,
+     67
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "Rondin": "Wood",
+    "Wood": "Wood",
+    "Glass": "Glass",
+    "Metal": "Metal",
+    "Divers": "SmoothPlastic",
+    "Roof": "Wood"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "Rondin": "RF_ecorce",
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele",
+    "Roof": "RF_bois"
+   },
+   "biomes": [
+    "marches_sylvestres"
+   ],
+   "notes": "Scierie du bûcheron : halle ouverte sous un très haut pignon, grande scie ronde, roue à augets et son arbre (pièces mobiles), tronc géant brisé pris dans l'angle, logis de rondins, tas de grumes. Logis et outils dans scierie_maelis_interieur.",
+   "visitable": true,
+   "interieur": "scierie_maelis_interieur",
+   "porte": [
+    -21.0,
+    -8.5,
+    0.5
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      -21.0,
+      -8.5,
+      0.5
+     ],
+     "largeur": 4.8,
+     "hauteur": 8.7,
+     "vantail": "scierie_maelis_porte.glb",
+     "pivot": [
+      -23.34,
+      -5.46,
+      0.53
+     ],
+     "rot_z": 0.0,
+     "sens": 1,
+     "angle_ouvert": 100,
+     "couleurs_defaut": {
+      "Wood": [
+       91,
+       87,
+       70
+      ],
+      "Metal": [
+       64,
+       65,
+       66
+      ],
+      "Divers": [
+       185,
+       175,
+       150
+      ]
+     },
+     "matieres": {
+      "Wood": "Wood",
+      "Metal": "Metal",
+      "Divers": "SmoothPlastic"
+     },
+     "textures": {
+      "Wood": "RF_bois",
+      "Metal": "RF_metal_martele"
+     },
+     "triangles": 348
+    }
+   ],
+   "emprise_sol": {
+    "min": [
+     -28,
+     -12
+    ],
+    "max": [
+     14,
+     14
+    ],
+    "note": "murs seuls ; le reste de l'emprise est du jardin ou des dépendances"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -0.0,
+      1.01,
+      -1.25
+     ],
+     "taille": [
+      29.7,
+      27.7,
+      3.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.0,
+      2.0,
+      -1.25
+     ],
+     "taille": [
+      15.7,
+      17.7,
+      3.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.37,
+      -11.25,
+      5.85
+     ],
+     "taille": [
+      7.05,
+      1.5,
+      10.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.3,
+      -11.15,
+      5.85
+     ],
+     "taille": [
+      7.05,
+      1.5,
+      10.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.4,
+      -11.5,
+      -0.5
+     ],
+     "taille": [
+      2.22,
+      2.22,
+      3.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.42,
+      -11.5,
+      3.0
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      4.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.4,
+      -11.41,
+      7.6
+     ],
+     "taille": [
+      1.68,
+      1.68,
+      5.22
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.4,
+      -11.5,
+      -0.5
+     ],
+     "taille": [
+      2.22,
+      2.22,
+      3.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.41,
+      -11.47,
+      3.0
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      4.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.42,
+      -11.39,
+      7.6
+     ],
+     "taille": [
+      1.68,
+      1.68,
+      5.22
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -11.5,
+      10.84
+     ],
+     "taille": [
+      28.0,
+      1.7,
+      1.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.01,
+      -11.64,
+      13.59
+     ],
+     "taille": [
+      24.48,
+      0.7,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.03,
+      -11.5,
+      17.87
+     ],
+     "taille": [
+      19.04,
+      0.7,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.07,
+      -11.55,
+      22.16
+     ],
+     "taille": [
+      14.51,
+      0.7,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.03,
+      -11.63,
+      26.7
+     ],
+     "taille": [
+      9.97,
+      0.7,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.19,
+      -11.66,
+      31.3
+     ],
+     "taille": [
+      5.44,
+      0.7,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.21,
+      -11.72,
+      35.18
+     ],
+     "taille": [
+      0.91,
+      0.7,
+      3.15
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.07,
+      -15.25,
+      19.64
+     ],
+     "taille": [
+      0.9,
+      6.8,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.3,
+      1.0,
+      5.85
+     ],
+     "taille": [
+      27.7,
+      1.4,
+      10.7
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.32,
+      10.29,
+      5.85
+     ],
+     "taille": [
+      9.05,
+      1.4,
+      10.7
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.3,
+      3.3,
+      10.18
+     ],
+     "taille": [
+      5.0,
+      1.4,
+      1.8
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.33,
+      -6.04,
+      5.85
+     ],
+     "taille": [
+      13.65,
+      1.4,
+      10.7
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.11,
+      13.27,
+      5.85
+     ],
+     "taille": [
+      29.7,
+      1.4,
+      10.7
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      13.65,
+      13.4
+     ],
+     "taille": [
+      24.48,
+      0.7,
+      4.6
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      13.56,
+      17.68
+     ],
+     "taille": [
+      19.04,
+      0.7,
+      4.6
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.03,
+      13.62,
+      21.97
+     ],
+     "taille": [
+      14.51,
+      0.7,
+      4.6
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.05,
+      13.66,
+      26.5
+     ],
+     "taille": [
+      9.97,
+      0.7,
+      4.6
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.05,
+      13.56,
+      31.1
+     ],
+     "taille": [
+      5.44,
+      0.7,
+      4.6
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      13.5,
+      35.08
+     ],
+     "taille": [
+      0.91,
+      0.7,
+      3.35
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.0,
+      11.21
+     ],
+     "taille": [
+      27.0,
+      25.0,
+      0.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -26.13,
+      -5.4,
+      6.35
+     ],
+     "taille": [
+      5.45,
+      1.2,
+      11.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.0,
+      -5.4,
+      10.64
+     ],
+     "taille": [
+      4.8,
+      1.2,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.3,
+      -5.4,
+      6.35
+     ],
+     "taille": [
+      4.6,
+      1.2,
+      11.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.42,
+      1.86,
+      6.05
+     ],
+     "taille": [
+      17.7,
+      1.2,
+      11.1
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.6,
+      2.0,
+      13.1
+     ],
+     "taille": [
+      15.6,
+      0.8,
+      3.4
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.59,
+      2.02,
+      16.5
+     ],
+     "taille": [
+      11.44,
+      0.8,
+      3.4
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.5,
+      2.03,
+      19.9
+     ],
+     "taille": [
+      7.8,
+      0.8,
+      3.4
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.44,
+      1.99,
+      23.3
+     ],
+     "taille": [
+      4.68,
+      0.8,
+      3.4
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.44,
+      1.92,
+      26.65
+     ],
+     "taille": [
+      1.56,
+      0.8,
+      3.3
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.51,
+      9.3,
+      6.35
+     ],
+     "taille": [
+      14.85,
+      1.2,
+      11.7
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.6,
+      2.0,
+      11.31
+     ],
+     "taille": [
+      13.6,
+      14.8,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.53,
+      0.2,
+      9.28
+     ],
+     "taille": [
+      31.2,
+      3.77,
+      0.64
+     ],
+     "rot_z": 90.0,
+     "pente": 57.99
+    },
+    {
+     "centre": [
+      11.66,
+      0.33,
+      15.87
+     ],
+     "taille": [
+      31.2,
+      12.4,
+      0.64
+     ],
+     "rot_z": 90.0,
+     "pente": 60.54
+    },
+    {
+     "centre": [
+      4.41,
+      0.19,
+      28.85
+     ],
+     "taille": [
+      31.2,
+      18.34,
+      0.64
+     ],
+     "rot_z": 90.0,
+     "pente": 63.43
+    },
+    {
+     "centre": [
+      -15.53,
+      0.2,
+      9.28
+     ],
+     "taille": [
+      31.2,
+      3.77,
+      0.64
+     ],
+     "rot_z": 270.0,
+     "pente": 57.99
+    },
+    {
+     "centre": [
+      -11.46,
+      0.26,
+      15.87
+     ],
+     "taille": [
+      31.2,
+      12.4,
+      0.64
+     ],
+     "rot_z": 270.0,
+     "pente": 60.54
+    },
+    {
+     "centre": [
+      -4.31,
+      0.2,
+      28.85
+     ],
+     "taille": [
+      31.2,
+      18.34,
+      0.64
+     ],
+     "rot_z": 270.0,
+     "pente": 63.43
+    },
+    {
+     "centre": [
+      -18.65,
+      -7.61,
+      11.16
+     ],
+     "taille": [
+      22.3,
+      3.12,
+      0.64
+     ],
+     "rot_z": 0.0,
+     "pente": 50.19
+    },
+    {
+     "centre": [
+      -18.66,
+      -4.64,
+      15.48
+     ],
+     "taille": [
+      22.3,
+      7.62,
+      0.64
+     ],
+     "rot_z": 0.0,
+     "pente": 60.07
+    },
+    {
+     "centre": [
+      -18.55,
+      -0.46,
+      23.24
+     ],
+     "taille": [
+      22.3,
+      10.56,
+      0.64
+     ],
+     "rot_z": 0.0,
+     "pente": 64.16
+    },
+    {
+     "centre": [
+      -18.65,
+      11.61,
+      11.16
+     ],
+     "taille": [
+      22.3,
+      3.12,
+      0.64
+     ],
+     "rot_z": 180.0,
+     "pente": 50.19
+    },
+    {
+     "centre": [
+      -18.59,
+      8.65,
+      15.48
+     ],
+     "taille": [
+      22.3,
+      7.62,
+      0.64
+     ],
+     "rot_z": 180.0,
+     "pente": 60.07
+    },
+    {
+     "centre": [
+      -18.5,
+      4.52,
+      23.24
+     ],
+     "taille": [
+      22.3,
+      10.56,
+      0.64
+     ],
+     "rot_z": 180.0,
+     "pente": 64.16
+    },
+    {
+     "centre": [
+      -21.0,
+      -8.65,
+      11.92
+     ],
+     "taille": [
+      7.6,
+      5.6,
+      0.62
+     ],
+     "rot_z": 0.0,
+     "pente": 34.82
+    },
+    {
+     "centre": [
+      -29.37,
+      1.96,
+      2.5
+     ],
+     "taille": [
+      3.4,
+      7.4,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -29.41,
+      1.92,
+      9.5
+     ],
+     "taille": [
+      3.2,
+      5.8,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -29.25,
+      2.01,
+      22.2
+     ],
+     "taille": [
+      3.15,
+      3.78,
+      22.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.6,
+      -10.5,
+      -0.75
+     ],
+     "taille": [
+      4.92,
+      4.92,
+      3.52
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.6,
+      -10.5,
+      -0.75
+     ],
+     "taille": [
+      4.92,
+      4.92,
+      3.52
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.71,
+      -10.25,
+      3.5
+     ],
+     "taille": [
+      4.46,
+      4.46,
+      5.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.71,
+      -10.25,
+      3.5
+     ],
+     "taille": [
+      4.46,
+      4.46,
+      5.02
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.01,
+      -9.81,
+      9.91
+     ],
+     "taille": [
+      3.88,
+      3.88,
+      8.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.01,
+      -9.81,
+      9.91
+     ],
+     "taille": [
+      3.88,
+      3.88,
+      8.02
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.13,
+      -9.18,
+      17.54
+     ],
+     "taille": [
+      3.46,
+      3.46,
+      8.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.13,
+      -9.18,
+      17.54
+     ],
+     "taille": [
+      3.46,
+      3.46,
+      8.02
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.82,
+      -9.14,
+      24.75
+     ],
+     "taille": [
+      3.05,
+      3.05,
+      7.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.82,
+      -9.14,
+      24.75
+     ],
+     "taille": [
+      3.05,
+      3.05,
+      7.02
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.03,
+      0.05,
+      3.9
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      0.0,
+      2.7
+     ],
+     "taille": [
+      8.8,
+      0.8,
+      0.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.0,
+      0.0,
+      4.4
+     ],
+     "taille": [
+      1.1,
+      5.4,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.4,
+      0.0,
+      6.5
+     ],
+     "taille": [
+      4.0,
+      1.3,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.58,
+      0.04,
+      6.5
+     ],
+     "taille": [
+      3.6,
+      13.6,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.58,
+      0.04,
+      6.5
+     ],
+     "taille": [
+      3.6,
+      13.6,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 45.0
+    },
+    {
+     "centre": [
+      18.58,
+      0.04,
+      6.5
+     ],
+     "taille": [
+      3.6,
+      13.6,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 90.0
+    },
+    {
+     "centre": [
+      18.58,
+      0.04,
+      6.5
+     ],
+     "taille": [
+      3.6,
+      13.6,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 135.0
+    },
+    {
+     "centre": [
+      21.79,
+      0.02,
+      1.6
+     ],
+     "taille": [
+      1.5,
+      3.6,
+      9.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      19.04,
+      -9.61,
+      -1.15
+     ],
+     "taille": [
+      7.2,
+      1.4,
+      3.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.96,
+      9.61,
+      -1.15
+     ],
+     "taille": [
+      7.2,
+      1.4,
+      3.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      22.8,
+      -0.01,
+      -1.1
+     ],
+     "taille": [
+      0.9,
+      19.0,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.62,
+      15.6,
+      14.67
+     ],
+     "taille": [
+      3.3,
+      28.8,
+      2.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.73,
+      10.49,
+      7.05
+     ],
+     "taille": [
+      4.6,
+      0.9,
+      14.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.7,
+      19.43,
+      7.05
+     ],
+     "taille": [
+      4.6,
+      0.9,
+      14.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.52,
+      28.44,
+      7.05
+     ],
+     "taille": [
+      4.6,
+      0.9,
+      14.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.0,
+      -17.6,
+      0.28
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      0.55
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.0,
+      -7.3,
+      2.6
+     ],
+     "taille": [
+      3.5,
+      12.8,
+      4.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.39,
+      -17.6,
+      1.05
+     ],
+     "taille": [
+      13.4,
+      7.04,
+      2.1
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.38,
+      -17.59,
+      3.05
+     ],
+     "taille": [
+      13.4,
+      4.69,
+      2.1
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -27.41,
+      -17.57,
+      5.05
+     ],
+     "taille": [
+      13.4,
+      2.35,
+      2.1
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.01,
+      -19.98,
+      0.75
+     ],
+     "taille": [
+      9.4,
+      4.9,
+      1.49
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.03,
+      -19.94,
+      2.14
+     ],
+     "taille": [
+      9.4,
+      3.26,
+      1.49
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.56,
+      -13.58,
+      1.3
+     ],
+     "taille": [
+      7.5,
+      2.9,
+      2.6
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.41,
+      -21.59,
+      1.1
+     ],
+     "taille": [
+      7.5,
+      2.9,
+      2.2
+     ],
+     "rot_z": 84.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.62,
+      -17.41,
+      1.15
+     ],
+     "taille": [
+      2.12,
+      2.12,
+      2.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.62,
+      -17.41,
+      1.15
+     ],
+     "taille": [
+      2.0,
+      2.0,
+      2.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.7,
+      16.44,
+      2.0
+     ],
+     "taille": [
+      9.0,
+      2.2,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     -29.4,
+     2.0,
+     35.0
+    ],
+    "maelis_scie": [
+     -4.6,
+     -4.0,
+     0.5
+    ],
+    "maelis_cour": [
+     -4.6,
+     -18.0,
+     0.0
+    ],
+    "logis_seuil": [
+     -21.0,
+     -11.0,
+     0.0
+    ],
+    "grumes": [
+     -22.4,
+     -18.0,
+     0.0
+    ],
+    "fond_halle": [
+     -4.0,
+     9.0,
+     0.5
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -17.0,
+      -7.49,
+      7.25
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 20.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -18.4,
+      -14.8,
+      11.51
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 30.599999999999998,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -7.19,
+      -14.41,
+      7.6
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 24.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      7.21,
+      -14.4,
+      7.6
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 24.0,
+     "intensite": 1.1
+    }
+   ],
+   "eau": [
+    {
+     "nom": "fosse",
+     "centre": [
+      19.0,
+      0,
+      -0.9
+     ],
+     "taille": [
+      6.6,
+      18,
+      0.3
+     ]
+    },
+    {
+     "nom": "chenal",
+     "centre": [
+      18.6,
+      16.4,
+      14.7
+     ],
+     "taille": [
+      2.2,
+      28,
+      0.3
+     ]
+    }
+   ],
+   "mobiles": [
+    {
+     "nom": "scie",
+     "fichier": "scierie_maelis_scie.glb",
+     "pivot": [
+      2.0,
+      0.0,
+      2.7
+     ],
+     "rot_z": 0.0,
+     "axe": "X",
+     "vitesse": -11.5,
+     "note": "lame, arbre et pignon ; entraînée par le rouet de la roue",
+     "couleurs_defaut": {
+      "Metal": [
+       145,
+       151,
+       155
+      ],
+      "Rondin": [
+       163,
+       127,
+       88
+      ],
+      "Wood": [
+       117,
+       92,
+       67
+      ]
+     },
+     "matieres": {
+      "Metal": "Metal",
+      "Rondin": "Wood",
+      "Wood": "Wood"
+     },
+     "textures": {
+      "Metal": "RF_metal_martele",
+      "Rondin": "RF_ecorce",
+      "Wood": "RF_bois"
+     },
+     "triangles": 730
+    },
+    {
+     "nom": "roue",
+     "fichier": "scierie_maelis_roue.glb",
+     "pivot": [
+      18.6,
+      0.0,
+      6.5
+     ],
+     "rot_z": 0.0,
+     "axe": "X",
+     "vitesse": 4,
+     "note": "tourne avec son arbre et le grand rouet",
+     "couleurs_defaut": {
+      "Wood": [
+       123,
+       95,
+       69
+      ],
+      "Rondin": [
+       180,
+       139,
+       93
+      ],
+      "Metal": [
+       61,
+       61,
+       61
+      ]
+     },
+     "matieres": {
+      "Wood": "Wood",
+      "Rondin": "Wood",
+      "Metal": "Metal"
+     },
+     "textures": {
+      "Wood": "RF_bois",
+      "Rondin": "RF_ecorce",
+      "Metal": "RF_metal_martele"
+     },
+     "triangles": 1838
+    }
+   ]
+  },
+  {
+   "nom": "scierie_maelis_interieur",
+   "groupe": "scierie_maelis",
+   "lot": 1,
+   "fichier": "scierie_maelis_interieur.glb",
+   "facade": "-Y",
+   "metier": null,
+   "triangles": {
+    "total": 7324,
+    "Wood": 1960,
+    "Stone": 300,
+    "Rondin": 440,
+    "Glass": 416,
+    "Metal": 1458,
+    "Divers": 1646,
+    "Tissu": 452,
+    "Peau": 652
+   },
+   "taille": [
+    28.06,
+    22.02,
+    10.99
+   ],
+   "emprise": {
+    "min": [
+     -26.95,
+     -9.67,
+     0.41
+    ],
+    "max": [
+     1.1,
+     12.35,
+     11.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     156,
+     119,
+     84
+    ],
+    "Stone": [
+     140,
+     136,
+     121
+    ],
+    "Rondin": [
+     177,
+     134,
+     93
+    ],
+    "Glass": [
+     232,
+     226,
+     192
+    ],
+    "Metal": [
+     155,
+     160,
+     162
+    ],
+    "Divers": [
+     225,
+     208,
+     176
+    ],
+    "Tissu": [
+     203,
+     194,
+     170
+    ],
+    "Peau": [
+     183,
+     171,
+     148
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     100,
+     76,
+     54
+    ],
+    "Stone": [
+     85,
+     87,
+     76
+    ],
+    "Rondin": [
+     120,
+     95,
+     66
+    ],
+    "Glass": [
+     158,
+     138,
+     90
+    ],
+    "Metal": [
+     54,
+     54,
+     55
+    ],
+    "Divers": [
+     143,
+     111,
+     78
+    ],
+    "Tissu": [
+     160,
+     151,
+     130
+    ],
+    "Peau": [
+     83,
+     76,
+     68
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Stone": "Cobblestone",
+    "Rondin": "Wood",
+    "Glass": "Glass",
+    "Metal": "Metal",
+    "Divers": "SmoothPlastic",
+    "Tissu": "Fabric",
+    "Peau": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Stone": "RF_pierre_champs",
+    "Rondin": "RF_ecorce",
+    "Metal": "RF_metal_martele",
+    "Tissu": "RF_tapis",
+    "Peau": "RF_fourrure"
+   },
+   "biomes": [
+    "marches_sylvestres"
+   ],
+   "notes": "Logis du bûcheron (âtre de galets, table, deux lits dont un petit, fait et vide) et mur d'outils de la halle.",
+   "visitable": true,
+   "collisions": [
+    {
+     "centre": [
+      -25.49,
+      1.87,
+      5.98
+     ],
+     "taille": [
+      5.2,
+      2.7,
+      10.84
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.0,
+      6.0,
+      1.76
+     ],
+     "taille": [
+      3.8,
+      6.8,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -25.02,
+      6.69,
+      1.76
+     ],
+     "taille": [
+      2.6,
+      4.2,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.81,
+      8.0,
+      1.16
+     ],
+     "taille": [
+      2.4,
+      1.2,
+      1.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.9,
+      0.4,
+      2.06
+     ],
+     "taille": [
+      4.6,
+      2.6,
+      3.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.7,
+      1.5,
+      1.51
+     ],
+     "taille": [
+      1.3,
+      1.3,
+      1.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.6,
+      -0.7,
+      1.31
+     ],
+     "taille": [
+      0.99,
+      0.99,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.6,
+      -4.2,
+      6.0
+     ],
+     "taille": [
+      3.0,
+      1.1,
+      1.2
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -24.6,
+      -4.2,
+      7.7
+     ],
+     "taille": [
+      3.0,
+      1.1,
+      1.2
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.1,
+      0.4,
+      4.06
+     ],
+     "taille": [
+      3.4,
+      1.7,
+      7.0
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.7,
+      -2.9,
+      4.01
+     ],
+     "taille": [
+      1.2,
+      3.6,
+      6.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.6,
+      10.96,
+      2.1
+     ],
+     "taille": [
+      9.0,
+      2.6,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.59,
+      12.21,
+      6.6
+     ],
+     "taille": [
+      9.6,
+      0.5,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.55,
+      11.07,
+      1.8
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.43,
+      10.89,
+      1.05
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.51,
+      4.97,
+      5.55
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      10.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.62,
+      -8.21,
+      1.49
+     ],
+     "taille": [
+      1.65,
+      1.65,
+      1.98
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.22,
+      -8.81,
+      1.31
+     ],
+     "taille": [
+      1.35,
+      1.35,
+      1.62
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "maelis_logis": [
+     -22.8,
+     0.2,
+     0.56
+    ],
+    "petit_lit": [
+     -22.4,
+     5.8,
+     0.56
+    ],
+    "etabli": [
+     -7.0,
+     8.6,
+     0.5
+    ],
+    "entree": [
+     -21.0,
+     -3.6,
+     0.56
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -25.45,
+      1.97,
+      2.46
+     ],
+     "couleur": [
+      255,
+      160,
+      80
+     ],
+     "portee": 30,
+     "intensite": 2.2
+    },
+    {
+     "position": [
+      -18.9,
+      0.99,
+      4.76
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -20.4,
+      -0.61,
+      8.88
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 22.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -6.51,
+      2.87,
+      7.51
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 22.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -24.61,
+      1.94,
+      3.6
+     ],
+     "couleur": [
+      255,
+      170,
+      96
+     ],
+     "portee": 24,
+     "intensite": 1.8
+    },
+    {
+     "position": [
+      -19.01,
+      6.48,
+      8.0
+     ],
+     "couleur": [
+      255,
+      170,
+      96
+     ],
+     "portee": 18,
+     "intensite": 1.0
+    },
+    {
+     "position": [
+      -5.0,
+      2.98,
+      8.93
+     ],
+     "couleur": [
+      255,
+      170,
+      96
+     ],
+     "portee": 24,
+     "intensite": 0.8
+    }
+   ]
+  },
+  {
+   "nom": "pavillon_chasse",
+   "groupe": "pavillon_chasse",
+   "lot": 1,
+   "fichier": "pavillon_chasse.glb",
+   "facade": "-Y",
+   "metier": "chasseurs, contrats",
+   "triangles": {
+    "total": 34682,
+    "Stone": 2156,
+    "Wood": 8648,
+    "Rondin": 7344,
+    "Glass": 512,
+    "Metal": 1820,
+    "Roof": 8744,
+    "Peau": 1896,
+    "Divers": 3562
+   },
+   "taille": [
+    58.55,
+    44.98,
+    49.53
+   ],
+   "emprise": {
+    "min": [
+     -32.89,
+     -28.55,
+     -3.0
+    ],
+    "max": [
+     25.66,
+     16.43,
+     46.53
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     145,
+     143,
+     129
+    ],
+    "Wood": [
+     116,
+     89,
+     67
+    ],
+    "Rondin": [
+     186,
+     144,
+     98
+    ],
+    "Glass": [
+     196,
+     229,
+     194
+    ],
+    "Metal": [
+     70,
+     70,
+     70
+    ],
+    "Roof": [
+     125,
+     134,
+     109
+    ],
+    "Peau": [
+     188,
+     160,
+     122
+    ],
+    "Divers": [
+     237,
+     221,
+     187
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     90,
+     96,
+     79
+    ],
+    "Wood": [
+     68,
+     55,
+     42
+    ],
+    "Rondin": [
+     108,
+     87,
+     62
+    ],
+    "Glass": [
+     128,
+     159,
+     125
+    ],
+    "Metal": [
+     48,
+     48,
+     48
+    ],
+    "Roof": [
+     82,
+     89,
+     69
+    ],
+    "Peau": [
+     85,
+     70,
+     56
+    ],
+    "Divers": [
+     172,
+     157,
+     127
+    ]
+   },
+   "matieres": {
+    "Stone": "Cobblestone",
+    "Wood": "Wood",
+    "Rondin": "Wood",
+    "Glass": "Glass",
+    "Metal": "Metal",
+    "Roof": "Wood",
+    "Peau": "Fabric",
+    "Divers": "SmoothPlastic"
+   },
+   "textures": {
+    "Stone": "RF_pierre_champs",
+    "Wood": "RF_bois",
+    "Rondin": "RF_ecorce",
+    "Metal": "RF_metal_martele",
+    "Roof": "RF_bois",
+    "Peau": "RF_fourrure"
+   },
+   "biomes": [
+    "marches_sylvestres"
+   ],
+   "notes": "Grande salle des chasseurs sur pilotis et pierre moussue : porche à deux troncs croisés et grand massacre, tour-souche à flèche ronde, énorme cheminée, tableau des contrats, terrasse aux peaux tendues. Salle meublée dans pavillon_chasse_interieur.",
+   "visitable": true,
+   "interieur": "pavillon_chasse_interieur",
+   "porte": [
+    3.0,
+    -10.5,
+    6.0
+   ],
+   "portes": [
+    {
+     "nom": "porte",
+     "position": [
+      3.0,
+      -10.5,
+      6.0
+     ],
+     "largeur": 5.2,
+     "hauteur": 8.9,
+     "vantail": "pavillon_chasse_porte.glb",
+     "pivot": [
+      0.46,
+      -7.415,
+      6.03
+     ],
+     "rot_z": 0.0,
+     "sens": 1,
+     "angle_ouvert": 100,
+     "couleurs_defaut": {
+      "Wood": [
+       86,
+       90,
+       70
+      ],
+      "Metal": [
+       66,
+       66,
+       68
+      ],
+      "Glass": [
+       201,
+       162,
+       95
+      ],
+      "Divers": [
+       214,
+       208,
+       182
+      ]
+     },
+     "matieres": {
+      "Wood": "Wood",
+      "Metal": "Metal",
+      "Glass": "Glass",
+      "Divers": "SmoothPlastic"
+     },
+     "textures": {
+      "Wood": "RF_bois",
+      "Metal": "RF_metal_martele"
+     },
+     "triangles": 300
+    }
+   ],
+   "emprise_sol": {
+    "min": [
+     -27,
+     -8
+    ],
+    "max": [
+     17,
+     12
+    ],
+    "note": "murs seuls ; le reste de l'emprise est du jardin ou des dépendances"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -0.0,
+      1.99,
+      0.95
+     ],
+     "taille": [
+      34.4,
+      20.4,
+      7.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.01,
+      1.87,
+      5.4
+     ],
+     "taille": [
+      34.8,
+      20.8,
+      1.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.52,
+      -12.94,
+      5.5
+     ],
+     "taille": [
+      37.0,
+      8.95,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.33,
+      0.32,
+      5.5
+     ],
+     "taille": [
+      7.55,
+      17.4,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.01,
+      -16.39,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.0,
+      -16.4,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.6,
+      -16.42,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.6,
+      -16.4,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.63,
+      -16.39,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -16.4,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.01,
+      -16.37,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.0,
+      -16.4,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.0,
+      -16.36,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.0,
+      -16.4,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.04,
+      -7.94,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.0,
+      -8.0,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.01,
+      0.01,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.0,
+      -0.0,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      23.97,
+      8.0,
+      2.15
+     ],
+     "taille": [
+      1.12,
+      1.12,
+      6.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.0,
+      8.0,
+      -0.12
+     ],
+     "taille": [
+      1.86,
+      1.86,
+      1.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.59,
+      -16.34,
+      2.94
+     ],
+     "taille": [
+      0.4,
+      7.83,
+      0.4
+     ],
+     "rot_z": 270.0,
+     "pente": 26.55
+    },
+    {
+     "centre": [
+      20.41,
+      -16.34,
+      2.94
+     ],
+     "taille": [
+      0.4,
+      7.83,
+      0.4
+     ],
+     "rot_z": 90.0,
+     "pente": 26.55
+    },
+    {
+     "centre": [
+      24.04,
+      -3.87,
+      2.93
+     ],
+     "taille": [
+      0.4,
+      8.73,
+      0.4
+     ],
+     "rot_z": 0.0,
+     "pente": 23.62
+    },
+    {
+     "centre": [
+      24.04,
+      -4.02,
+      2.93
+     ],
+     "taille": [
+      0.4,
+      8.73,
+      0.4
+     ],
+     "rot_z": 180.0,
+     "pente": 23.62
+    },
+    {
+     "centre": [
+      23.99,
+      4.08,
+      2.93
+     ],
+     "taille": [
+      0.4,
+      8.73,
+      0.4
+     ],
+     "rot_z": 0.0,
+     "pente": 23.62
+    },
+    {
+     "centre": [
+      23.99,
+      3.92,
+      2.93
+     ],
+     "taille": [
+      0.4,
+      8.73,
+      0.4
+     ],
+     "rot_z": 180.0,
+     "pente": 23.62
+    },
+    {
+     "centre": [
+      -1.07,
+      -24.88,
+      2.7
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.01,
+      -21.93,
+      4.7
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.96,
+      -19.01,
+      6.7
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.14,
+      -24.89,
+      2.7
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.16,
+      -21.92,
+      4.7
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.18,
+      -18.99,
+      6.7
+     ],
+     "taille": [
+      0.45,
+      3.0,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.04,
+      -21.93,
+      2.58
+     ],
+     "taille": [
+      8.4,
+      11.32,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 32.01
+    },
+    {
+     "centre": [
+      -6.47,
+      -17.08,
+      7.7
+     ],
+     "taille": [
+      10.4,
+      0.45,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.99,
+      -16.95,
+      7.7
+     ],
+     "taille": [
+      17.2,
+      0.45,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.64,
+      -12.73,
+      7.7
+     ],
+     "taille": [
+      8.2,
+      0.45,
+      3.4
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.81,
+      -9.08,
+      7.7
+     ],
+     "taille": [
+      15.6,
+      0.45,
+      3.4
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      24.71,
+      7.0,
+      7.7
+     ],
+     "taille": [
+      3.2,
+      0.45,
+      3.4
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.14,
+      8.67,
+      7.7
+     ],
+     "taille": [
+      7.0,
+      0.45,
+      3.4
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.85,
+      -7.37,
+      12.6
+     ],
+     "taille": [
+      18.45,
+      1.3,
+      13.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.96,
+      -7.35,
+      16.74
+     ],
+     "taille": [
+      5.2,
+      1.3,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.87,
+      -7.36,
+      12.61
+     ],
+     "taille": [
+      12.45,
+      1.3,
+      13.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.02,
+      11.37,
+      12.57
+     ],
+     "taille": [
+      36.1,
+      1.3,
+      13.5
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.37,
+      2.01,
+      11.64
+     ],
+     "taille": [
+      22.1,
+      1.3,
+      11.4
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.53,
+      2.03,
+      19.76
+     ],
+     "taille": [
+      19.4,
+      0.8,
+      5.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.53,
+      1.98,
+      24.59
+     ],
+     "taille": [
+      14.87,
+      0.8,
+      5.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.56,
+      1.97,
+      29.42
+     ],
+     "taille": [
+      10.35,
+      0.8,
+      5.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.65,
+      1.97,
+      34.42
+     ],
+     "taille": [
+      5.82,
+      0.8,
+      5.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.65,
+      2.01,
+      39.35
+     ],
+     "taille": [
+      1.94,
+      0.8,
+      4.85
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.36,
+      2.0,
+      11.64
+     ],
+     "taille": [
+      22.1,
+      1.3,
+      11.4
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.64,
+      1.98,
+      19.76
+     ],
+     "taille": [
+      19.4,
+      0.8,
+      5.0
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.62,
+      2.04,
+      24.59
+     ],
+     "taille": [
+      14.87,
+      0.8,
+      5.0
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.66,
+      2.0,
+      29.42
+     ],
+     "taille": [
+      10.35,
+      0.8,
+      5.0
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.68,
+      2.02,
+      34.42
+     ],
+     "taille": [
+      5.82,
+      0.8,
+      5.0
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.64,
+      2.03,
+      39.35
+     ],
+     "taille": [
+      1.94,
+      0.8,
+      4.85
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.64,
+      -10.43,
+      16.04
+     ],
+     "taille": [
+      38.6,
+      3.28,
+      0.64
+     ],
+     "rot_z": 0.0,
+     "pente": 52.43
+    },
+    {
+     "centre": [
+      0.67,
+      -6.92,
+      22.08
+     ],
+     "taille": [
+      38.6,
+      11.54,
+      0.64
+     ],
+     "rot_z": 0.0,
+     "pente": 64.32
+    },
+    {
+     "centre": [
+      0.53,
+      -1.3,
+      34.11
+     ],
+     "taille": [
+      38.6,
+      15.86,
+      0.64
+     ],
+     "rot_z": 0.0,
+     "pente": 66.99
+    },
+    {
+     "centre": [
+      0.81,
+      14.52,
+      16.04
+     ],
+     "taille": [
+      38.6,
+      3.28,
+      0.64
+     ],
+     "rot_z": 180.0,
+     "pente": 52.43
+    },
+    {
+     "centre": [
+      0.86,
+      11.01,
+      22.08
+     ],
+     "taille": [
+      38.6,
+      11.54,
+      0.64
+     ],
+     "rot_z": 180.0,
+     "pente": 64.32
+    },
+    {
+     "centre": [
+      0.58,
+      5.4,
+      34.11
+     ],
+     "taille": [
+      38.6,
+      15.86,
+      0.64
+     ],
+     "rot_z": 180.0,
+     "pente": 66.99
+    },
+    {
+     "centre": [
+      -4.52,
+      -14.02,
+      15.45
+     ],
+     "taille": [
+      6.36,
+      5.09,
+      0.64
+     ],
+     "rot_z": 270.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      -2.53,
+      -12.75,
+      19.63
+     ],
+     "taille": [
+      8.77,
+      5.09,
+      0.64
+     ],
+     "rot_z": 270.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      -0.45,
+      -11.61,
+      23.82
+     ],
+     "taille": [
+      11.18,
+      5.09,
+      0.64
+     ],
+     "rot_z": 270.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      1.61,
+      -10.49,
+      28.02
+     ],
+     "taille": [
+      13.59,
+      5.09,
+      0.64
+     ],
+     "rot_z": 270.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      10.52,
+      -14.11,
+      15.51
+     ],
+     "taille": [
+      6.36,
+      5.09,
+      0.64
+     ],
+     "rot_z": 90.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      8.4,
+      -12.83,
+      19.71
+     ],
+     "taille": [
+      8.77,
+      5.09,
+      0.64
+     ],
+     "rot_z": 90.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      6.31,
+      -11.6,
+      23.89
+     ],
+     "taille": [
+      11.18,
+      5.09,
+      0.64
+     ],
+     "rot_z": 90.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      4.2,
+      -10.46,
+      28.06
+     ],
+     "taille": [
+      13.59,
+      5.09,
+      0.64
+     ],
+     "rot_z": 90.0,
+     "pente": 65.18
+    },
+    {
+     "centre": [
+      -4.32,
+      -16.02,
+      8.4
+     ],
+     "taille": [
+      1.93,
+      1.93,
+      5.22
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.16,
+      -15.87,
+      15.61
+     ],
+     "taille": [
+      1.61,
+      1.61,
+      10.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.04,
+      -15.93,
+      26.65
+     ],
+     "taille": [
+      1.11,
+      1.11,
+      13.62
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.68,
+      -11.26,
+      10.0
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.52,
+      -15.37,
+      8.4
+     ],
+     "taille": [
+      1.93,
+      1.93,
+      5.22
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.12,
+      -15.39,
+      15.65
+     ],
+     "taille": [
+      1.61,
+      1.61,
+      10.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.84,
+      -15.34,
+      26.67
+     ],
+     "taille": [
+      1.11,
+      1.11,
+      13.62
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.75,
+      -11.24,
+      10.0
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.97,
+      -15.44,
+      15.01
+     ],
+     "taille": [
+      12.0,
+      1.1,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.9,
+      -14.81,
+      20.86
+     ],
+     "taille": [
+      7.0,
+      0.6,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.4,
+      5.0,
+      -0.55
+     ],
+     "taille": [
+      10.43,
+      10.43,
+      4.12
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.4,
+      5.0,
+      -0.55
+     ],
+     "taille": [
+      10.43,
+      10.43,
+      4.12
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.34,
+      5.01,
+      4.25
+     ],
+     "taille": [
+      9.59,
+      9.59,
+      5.52
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.34,
+      5.01,
+      4.25
+     ],
+     "taille": [
+      9.59,
+      9.59,
+      5.52
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.37,
+      5.01,
+      10.49
+     ],
+     "taille": [
+      8.76,
+      8.76,
+      7.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.37,
+      5.01,
+      10.49
+     ],
+     "taille": [
+      8.76,
+      8.76,
+      7.02
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.39,
+      4.92,
+      17.6
+     ],
+     "taille": [
+      8.68,
+      8.68,
+      7.42
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.39,
+      4.92,
+      17.6
+     ],
+     "taille": [
+      8.68,
+      8.68,
+      7.42
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.4,
+      4.94,
+      20.06
+     ],
+     "taille": [
+      10.37,
+      10.37,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.4,
+      4.94,
+      20.06
+     ],
+     "taille": [
+      10.37,
+      10.37,
+      2.8
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.37,
+      5.0,
+      23.42
+     ],
+     "taille": [
+      8.02,
+      8.02,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.37,
+      5.0,
+      23.42
+     ],
+     "taille": [
+      8.02,
+      8.02,
+      4.0
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.39,
+      5.03,
+      27.37
+     ],
+     "taille": [
+      5.91,
+      5.91,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.39,
+      5.03,
+      27.37
+     ],
+     "taille": [
+      5.91,
+      5.91,
+      4.0
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.43,
+      5.0,
+      32.08
+     ],
+     "taille": [
+      3.67,
+      3.67,
+      5.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.43,
+      5.0,
+      32.08
+     ],
+     "taille": [
+      3.67,
+      3.67,
+      5.5
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.46,
+      5.03,
+      37.58
+     ],
+     "taille": [
+      1.28,
+      1.28,
+      5.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.11,
+      13.79,
+      5.5
+     ],
+     "taille": [
+      9.6,
+      4.4,
+      17.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.94,
+      13.91,
+      15.62
+     ],
+     "taille": [
+      7.6,
+      4.2,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.1,
+      13.62,
+      30.17
+     ],
+     "taille": [
+      5.25,
+      3.99,
+      26.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.6,
+      -9.49,
+      9.5
+     ],
+     "taille": [
+      6.4,
+      0.7,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.09,
+      4.78,
+      8.8
+     ],
+     "taille": [
+      4.0,
+      0.6,
+      5.6
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.69,
+      -4.53,
+      8.8
+     ],
+     "taille": [
+      3.6,
+      0.6,
+      5.6
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      22.48,
+      -13.47,
+      8.8
+     ],
+     "taille": [
+      3.4,
+      0.6,
+      5.6
+     ],
+     "rot_z": 60.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.78,
+      -9.45,
+      7.05
+     ],
+     "taille": [
+      5.0,
+      1.1,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.77,
+      -8.63,
+      9.05
+     ],
+     "taille": [
+      5.0,
+      0.4,
+      1.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.77,
+      -9.77,
+      7.2
+     ],
+     "taille": [
+      2.04,
+      2.04,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      23.23,
+      7.28,
+      7.45
+     ],
+     "taille": [
+      1.98,
+      1.98,
+      2.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.85,
+      7.47,
+      7.3
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.55,
+      -26.18,
+      3.7
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.65,
+      -26.2,
+      3.7
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.01,
+      -12.5,
+      0.49
+     ],
+     "taille": [
+      5.4,
+      3.06,
+      0.97
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.02,
+      -12.5,
+      1.36
+     ],
+     "taille": [
+      5.4,
+      2.04,
+      0.97
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.0,
+      -2.49,
+      0.49
+     ],
+     "taille": [
+      5.4,
+      3.06,
+      0.97
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.02,
+      -2.48,
+      1.36
+     ],
+     "taille": [
+      5.4,
+      2.04,
+      0.97
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "fumee": [
+     -3.0,
+     13.6,
+     46.5
+    ],
+    "redan_contrats": [
+     -7.6,
+     -11.4,
+     6.0
+    ],
+    "porche": [
+     3.0,
+     -13.0,
+     6.0
+    ],
+    "terrasse_peaux": [
+     21.6,
+     -4.6,
+     6.0
+    ],
+    "banc": [
+     13.6,
+     -11.0,
+     6.0
+    ],
+    "escalier_bas": [
+     3.0,
+     -28.4,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      3.0,
+      -14.24,
+      12.85
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 39.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -13.62,
+      -9.84,
+      12.92
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 23.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      15.46,
+      -9.84,
+      12.94
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 23.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -1.5,
+      -27.74,
+      6.11
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 22.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      7.68,
+      -27.81,
+      6.11
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 22.0,
+     "intensite": 1.1
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      25.0,
+      2.0,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "largeur": 6.0
+    }
+   ]
+  },
+  {
+   "nom": "pavillon_chasse_interieur",
+   "groupe": "pavillon_chasse",
+   "lot": 1,
+   "fichier": "pavillon_chasse_interieur.glb",
+   "facade": "-Y",
+   "metier": null,
+   "triangles": {
+    "total": 12616,
+    "Wood": 2056,
+    "Stone": 444,
+    "Rondin": 744,
+    "Glass": 704,
+    "Metal": 2046,
+    "Divers": 3818,
+    "Peau": 2624,
+    "Tissu": 180
+   },
+   "taille": [
+    32.63,
+    19.13,
+    35.54
+   ],
+   "emprise": {
+    "min": [
+     -16.51,
+     -7.91,
+     5.94
+    ],
+    "max": [
+     16.12,
+     11.21,
+     41.48
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     158,
+     122,
+     86
+    ],
+    "Stone": [
+     134,
+     137,
+     128
+    ],
+    "Rondin": [
+     187,
+     147,
+     103
+    ],
+    "Glass": [
+     255,
+     229,
+     194
+    ],
+    "Metal": [
+     181,
+     105,
+     72
+    ],
+    "Divers": [
+     240,
+     224,
+     194
+    ],
+    "Peau": [
+     224,
+     206,
+     175
+    ],
+    "Tissu": [
+     218,
+     204,
+     174
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     97,
+     75,
+     54
+    ],
+    "Stone": [
+     94,
+     96,
+     85
+    ],
+    "Rondin": [
+     130,
+     102,
+     73
+    ],
+    "Glass": [
+     178,
+     137,
+     81
+    ],
+    "Metal": [
+     80,
+     62,
+     52
+    ],
+    "Divers": [
+     175,
+     159,
+     130
+    ],
+    "Peau": [
+     103,
+     85,
+     70
+    ],
+    "Tissu": [
+     177,
+     166,
+     143
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Stone": "Cobblestone",
+    "Rondin": "Wood",
+    "Glass": "Glass",
+    "Metal": "Metal",
+    "Divers": "SmoothPlastic",
+    "Peau": "Fabric",
+    "Tissu": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Stone": "RF_pierre_champs",
+    "Rondin": "RF_ecorce",
+    "Metal": "RF_metal_martele",
+    "Peau": "RF_fourrure",
+    "Tissu": "RF_tapis"
+   },
+   "biomes": [
+    "marches_sylvestres"
+   ],
+   "notes": "Salle des chasseurs : âtre géant, deux longues tables, trophées, lustres de bois de cerf, râtelier d'arcs, comptoir des contrats, peaux au sol.",
+   "visitable": true,
+   "collisions": [
+    {
+     "centre": [
+      -2.89,
+      8.94,
+      17.99
+     ],
+     "taille": [
+      9.4,
+      3.8,
+      24.92
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.71,
+      2.03,
+      16.67
+     ],
+     "taille": [
+      1.2,
+      18.0,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.49,
+      2.1,
+      16.64
+     ],
+     "taille": [
+      1.2,
+      18.0,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.08,
+      -2.66,
+      7.68
+     ],
+     "taille": [
+      10.5,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.09,
+      -0.35,
+      7.13
+     ],
+     "taille": [
+      9.0,
+      1.1,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.06,
+      -4.97,
+      7.13
+     ],
+     "taille": [
+      9.0,
+      1.1,
+      2.1
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.58,
+      2.14,
+      7.68
+     ],
+     "taille": [
+      8.0,
+      3.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.54,
+      4.42,
+      7.13
+     ],
+     "taille": [
+      6.5,
+      1.1,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.57,
+      -0.16,
+      7.13
+     ],
+     "taille": [
+      6.5,
+      1.1,
+      2.1
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.22,
+      -4.56,
+      7.83
+     ],
+     "taille": [
+      6.5,
+      1.9,
+      3.5
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.99,
+      -0.95,
+      9.78
+     ],
+     "taille": [
+      8.4,
+      1.0,
+      7.4
+     ],
+     "rot_z": 270.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.42,
+      -5.17,
+      7.43
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      2.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.51,
+      5.38,
+      7.28
+     ],
+     "taille": [
+      2.9,
+      2.4,
+      2.4
+     ],
+     "rot_z": 40.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.12,
+      6.12,
+      9.93
+     ],
+     "taille": [
+      2.7,
+      0.7,
+      2.9
+     ],
+     "rot_z": 40.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.26,
+      8.74,
+      7.08
+     ],
+     "taille": [
+      3.4,
+      2.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.83,
+      9.11,
+      6.98
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      8.89,
+      6.58
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "contrats_comptoir": [
+     11.4,
+     -4.6,
+     6.08
+    ],
+    "atre": [
+     -3.0,
+     4.4,
+     6.08
+    ],
+    "table_ouest": [
+     -8.0,
+     1.4,
+     6.08
+    ],
+    "table_est": [
+     3.6,
+     2.2,
+     6.08
+    ],
+    "ratelier": [
+     -12.8,
+     6.6,
+     6.08
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -3.06,
+      8.75,
+      7.98
+     ],
+     "couleur": [
+      255,
+      160,
+      80
+     ],
+     "portee": 30,
+     "intensite": 2.2
+    },
+    {
+     "position": [
+      -7.09,
+      -2.56,
+      10.45
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      10.58,
+      2.31,
+      10.45
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      13.97,
+      -6.98,
+      10.55
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      -9.66,
+      2.01,
+      13.0
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 39.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      7.45,
+      2.02,
+      12.98
+     ],
+     "couleur": [
+      150,
+      240,
+      200
+     ],
+     "portee": 39.0,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      -3.02,
+      5.53,
+      9.08
+     ],
+     "couleur": [
+      255,
+      170,
+      96
+     ],
+     "portee": 32,
+     "intensite": 2.0
+    },
+    {
+     "position": [
+      9.04,
+      -2.99,
+      12.91
+     ],
+     "couleur": [
+      255,
+      170,
+      96
+     ],
+     "portee": 24,
+     "intensite": 1.0
+    },
+    {
+     "position": [
+      -11.05,
+      -3.0,
+      12.92
+     ],
+     "couleur": [
+      255,
+      170,
+      96
+     ],
+     "portee": 24,
+     "intensite": 1.0
+    }
+   ]
+  }
+ ]
+}

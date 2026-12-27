@@ -1,0 +1,71 @@
+--!nocheck
+local Loader = (require :: any)(
+	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
+)
+local Bestiary = Loader.load("data", "Bestiary")
+local Remplacements = Loader.load("data", "monstres/remplacements")
+
+-- Boss de l'histoire refaits à part : jamais remplacés par une fiche.
+local BOSS_GARDES = { "souvenir_du_premier_forgeron", "statue_veilleuse", "contremaitre_de_fer" }
+
+local function especes()
+	local connues = {}
+	for _, zone in Bestiary.zones do
+		for _, espece in zone.species do
+			connues[espece.id] = true
+		end
+		for _, boss in zone.bosses do
+			connues[boss.id] = true
+		end
+	end
+	return connues
+end
+
+return function()
+	describe("Remplacements des anciens monstres", function()
+		it("ne cite que des espèces du bestiaire", function()
+			local connues = especes()
+			for ancien in Remplacements.modeles do
+				expect(connues[ancien]).to.equal(true)
+			end
+		end)
+
+		it("ne donne jamais à un nouveau modèle le nom d'une ancienne espèce", function()
+			local connues = especes()
+			for _, nouveau in Remplacements.modeles do
+				expect(connues[nouveau]).to.equal(nil)
+			end
+		end)
+
+		it("ne liste en ajout que des modèles qui ne remplacent personne, sans doublon", function()
+			local utilises, vus = {}, {}
+			for _, nouveau in Remplacements.modeles do
+				utilises[nouveau] = true
+			end
+			for _, ajout in Remplacements.ajouts do
+				expect(utilises[ajout]).to.equal(nil)
+				expect(vus[ajout]).to.equal(nil)
+				vus[ajout] = true
+			end
+		end)
+
+		it("ne déclare prêt qu'un modèle prévu", function()
+			local prevus = {}
+			for _, nouveau in Remplacements.modeles do
+				prevus[nouveau] = true
+			end
+			for _, ajout in Remplacements.ajouts do
+				prevus[ajout] = true
+			end
+			for id in Remplacements.prets do
+				expect(prevus[id]).to.equal(true)
+			end
+		end)
+
+		it("laisse en place les boss de l'histoire", function()
+			for _, id in BOSS_GARDES do
+				expect(Remplacements.modeles[id]).to.equal(nil)
+			end
+		end)
+	end)
+end

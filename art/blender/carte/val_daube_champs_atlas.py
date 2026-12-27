@@ -156,13 +156,34 @@ def grappe(d, rng):
         d.ellipse([x - r * 0.48, y - r * 0.55, x - r * 0.08, y - r * 0.15], fill=gris(1.0))
 
 
+def pampre(d, rng):
+    """Rameau de vigne clair et ajouré : sarment et feuilles à cinq lobes, pied en bas."""
+    W = C * SS
+    d.line([(W * 0.5, W), (W * 0.46, W * 0.6), (W * 0.55, W * 0.3), (W * 0.5, W * 0.1)], fill=gris(0.55), width=7 * SS, joint="curve")
+    places = [(0.50, 0.13), (0.30, 0.22), (0.70, 0.20), (0.47, 0.34), (0.20, 0.42), (0.74, 0.40), (0.38, 0.52), (0.62, 0.55),
+              (0.83, 0.62), (0.17, 0.66), (0.44, 0.71), (0.68, 0.76), (0.28, 0.82), (0.53, 0.86)]
+    for x, y in places:
+        x, y = W * (x + rng.uniform(-0.03, 0.03)), W * (y + rng.uniform(-0.03, 0.03))
+        r, a0, t = W * rng.uniform(0.11, 0.14), rng.uniform(-0.6, 0.6), rng.uniform(0.78, 0.98)
+        q = []
+        for i in range(40):
+            a = i / 40 * math.tau
+            k = 0.78 + 0.22 * abs(math.cos(a * 2.5)) ** 0.6 + 0.04 * (i % 2)
+            if abs(a - math.pi) < 0.35:
+                k *= 0.45
+            q.append((x + r * k * math.sin(a + a0), y - r * k * math.cos(a + a0)))
+        d.polygon(q, fill=gris(t), outline=gris(t * 0.68), width=3 * SS)
+        for b in (-1.9, -0.9, 0.0, 0.9, 1.9):
+            d.line([(x, y), (x + r * 0.72 * math.sin(a0 + b), y - r * 0.72 * math.cos(a0 + b))], fill=gris(min(1.0, t * 1.14)), width=3 * SS)
+
+
 def potager():
-    """potager.png : case 0 feuille de chou, case 1 grappe de raisin."""
+    """potager.png : case 0 feuille de chou, case 1 grappe de raisin, case 2 rameau de vigne."""
     out = Image.new("RGBA", (C * 2, C * 2), (170, 170, 170, 0))
-    for i, f in enumerate((feuille_chou, grappe)):
+    for i, f in enumerate((feuille_chou, grappe, pampre)):
         im = Image.new("RGBA", (C * SS, C * SS), (170, 170, 170, 0))
         f(ImageDraw.Draw(im), random.Random(21 + i))
-        out.paste(im.resize((C, C), Image.LANCZOS), (C * i, 0))
+        out.paste(im.resize((C, C), Image.LANCZOS), (C * (i % 2), C * (i // 2)))
     out.save(os.path.join(SORTIE, "potager.png"), optimize=True)
 
 

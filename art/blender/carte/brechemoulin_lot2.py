@@ -127,8 +127,8 @@ def halle_dedans(m):
         for s in (-1, 1):
             m.poutre("Wood", (x, s * 16, 28.0), (x, 0, 38.0), .6, .8), m.col_rampe((x, s * 16, 28.4), (x, 0, 38.4), .7, .9)
     m.echelle((20.0, -3, HZ), (20.0, -.2, 27.6))
-    for x, y in ((-12, 0), (0, 0), (12, 0)):
-        plafonnier(m, x, y, 27.0, 1.8)
+    for x, y in ((-12, -6), (0, 0), (12, 6), (12, -8), (-12, 8)):
+        plafonnier(m, x, y, 27.0 if y == 0 else 32.4, 1.8 if y == 0 else 7.0)
     m.point("peseur", 8.6, 4.6, .3), m.point("grenier", 0, 0, HZ)
 
 
@@ -181,7 +181,7 @@ def meuniere_dedans(m):
     m.tour("WoodB", [(1.3, 0), (1.5, .5), (1.6, 1.3), (1.48, 1.3), (1.4, .5)], 12, -15.0, 1.2, 14.3), m.sac(-15.4, -5.2, 14.3, .9)
     with m.a(-3.4, y0 + .02, 0, 180):
         m.etagere(0, 0, 21.0, 5, 1)
-    with m.a(x0, -1.6, 0, 90):
+    with m.a(x0, 4.6, 0, 90):
         m.tour("WoodB", [(1.05, 0), (1.2, 0), (1.2, .5), (1.05, .5), (1.05, 0)], 16, 0, -.05, 21.5, m=RX, bouchons=False), m.tour("Cloth", [(1.08, .1), (1.08, .2)], 14, 0, -.05, 21.5, m=RX)
     plafonnier(m, -2, 0, 25.4, 1.6)
     m.point("habitante", -3.4, 4.0, .3), m.point("lit", 3.8, 4.6, 14.3)
@@ -282,12 +282,14 @@ def ancien(m):
                 continue
             with m.a(0, 0, 0, a):
                 m.pierre(m.rng.choice(("Stone", "StoneB", "StoneC", "StoneD")), (0, -rr(z) + .06, z), (m.u(1.4, 2.6), .5, m.u(.8, 1.2)), 0, .05)
-    with m.a(0, -r0 - .1):
-        m.bc("Stone", 0, .9, 5.0, 7.6, 2.4, 10.4), m.col((0, .6, 5), (7.8, 2.2, 10.4))
+    with m.a(0, -r0 - 1.0):
+        for q in (-1, 1):
+            m.bc("Stone", q * 3.3, .9, 3.7, 1.4, 2.4, 13.4, g=.04)
+        m.bc("Stone", 0, .9, 9.9, 8.0, 2.4, 1.2, g=.04), m.col((0, .75, 5), (8, 2.1, 10.4))
         with m.a(0, -.35):
             m.encadrement(-2.6, 2.6, .35, 9.25, appui=False)
             m.porte(-2.6, 2.6, .35, 9.25, .9, cle="AccentC", seuil=True)
-            m.bx("Charbon", -2.6, .5, .35, 5.2, .2, 8.9)
+            m.bx("Charbon", -2.7, .7, 0, 5.4, .2, 9.4)
         m.meule(0, -.75, 0, 1.6, .5, Matrix.Translation((0, 0, 12.6)) @ RX)
     for a, z, w, hh in ((0, 16.2, 3.0, 4.6), (48, 8.5, 2.6, 4.0), (-52, 18.0, 2.6, 4.2), (120, 7, 2.6, 4), (150, 17.5, 2.6, 4), (-120, 12, 2.6, 4), (65, 19.4, 2.4, 3.6)):
         with m.a(0, 0, 0, a), m.a(0, -rr(z + hh / 2) - .12):
@@ -358,10 +360,10 @@ def pigeonnier_maison(m):
             m.poutre("Wood", (x, -5.6, -1.5), (x, -5.6, 9.6), .45, g=.05), m.col((x, -5.6, 4.8), (.5, .5, 9.6)), m.poutre("Wood", (x, .2, 10.4), (x, -6.4, 9.6), .4, .5)
         for i in range(5):
             m.poutre("WoodB", (.2, -.8 - i * 1.25, 10.55 - i * .15), (13.0, -.8 - i * 1.25, 10.55 - i * .15), .22)
-        for _ in range(40 if not m.lod else 0):
+        for _ in range(24 if not m.lod else 0):
             x, y = m.u(.4, 12.8), m.u(-6.2, -.6)
             m.feuille(m.rng.choice(("Foliage", "Foliage", "FoliageB")), (x, y, 10.75 + .12 * y + m.u(-.5, .25)), (m.u(-1, 1), m.u(-1, 1), m.u(-.7, .1)), (.1, .1, 1), m.u(.45, .75), .5)
-        for i in range(5 if not m.lod else 0):
+        for i in range(2 if not m.lod else 0):
             x, y = m.u(1, 12), m.u(-5.6, -1.2)
             for k in range(5):
                 m.tour("Fleur", [(.02, 0), (.16, .12), (.14, .28), (.02, .36)], 5, x + .13 * math.cos(k * 2.4), y + .13 * math.sin(k * 2.4), 10.0 + .12 * y - k * .2)

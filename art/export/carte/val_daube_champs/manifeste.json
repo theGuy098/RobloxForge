@@ -3439,6 +3439,147 @@
    "notes": "Blé mûr, hauteur 3 studs ; on le traverse."
   },
   {
+   "nom": "parcelle_choux",
+   "lot": 4,
+   "fichier": "parcelle_choux.glb",
+   "triangles": {
+    "Earth": 302,
+    "Legume": 1800,
+    "Foliage_B": 4640,
+    "Foliage": 2160,
+    "total": 8902
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    32.0,
+    32.0,
+    5.2
+   ],
+   "emprise": {
+    "min": [
+     -16.0,
+     -16.0
+    ],
+    "max": [
+     16.0,
+     16.0
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      108,
+      82,
+      56
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Legume": {
+     "couleur": [
+      162,
+      196,
+      136
+     ],
+     "matiere": "SmoothPlastic",
+     "variante": null
+    },
+    "Foliage_B": {
+     "couleur": [
+      178,
+      214,
+      158
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/potager.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage": {
+     "couleur": [
+      124,
+      176,
+      150
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/potager.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.62
+     ],
+     "taille": [
+      32.0,
+      32.0,
+      3.25
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      -16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Cinq rangs serrés de choux pommés (trois choux types répétés)."
+  },
+  {
    "nom": "parcelle_lin",
    "lot": 4,
    "fichier": "parcelle_lin.glb",
@@ -3681,6 +3822,171 @@
    ],
    "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
    "notes": "Sillons frais, mottes et cailloux."
+  },
+  {
+   "nom": "parcelle_vignes",
+   "lot": 4,
+   "fichier": "parcelle_vignes.glb",
+   "triangles": {
+    "Earth": 358,
+    "Wood": 1032,
+    "Trim": 96,
+    "Foliage": 288,
+    "Foliage_B": 288,
+    "Fleur_grappe": 816,
+    "total": 2878
+   },
+   "niveau_sol": 3.0,
+   "taille": [
+    32.0,
+    32.0,
+    6.9
+   ],
+   "emprise": {
+    "min": [
+     -16.0,
+     -16.0
+    ],
+    "max": [
+     16.0,
+     16.0
+    ]
+   },
+   "pieces": {
+    "Earth": {
+     "couleur": [
+      132,
+      102,
+      70
+     ],
+     "matiere": "Ground",
+     "variante": "RF_terre"
+    },
+    "Wood": {
+     "couleur": [
+      136,
+      108,
+      80
+     ],
+     "matiere": "Wood",
+     "variante": "RF_poutre"
+    },
+    "Trim": {
+     "couleur": [
+      72,
+      68,
+      64
+     ],
+     "matiere": "Metal",
+     "variante": "RF_metal_martele"
+    },
+    "Foliage": {
+     "couleur": [
+      156,
+      204,
+      84
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/potager.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Foliage_B": {
+     "couleur": [
+      200,
+      232,
+      104
+     ],
+     "matiere": "Grass",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/potager.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    },
+    "Fleur_grappe": {
+     "couleur": [
+      128,
+      74,
+      146
+     ],
+     "matiere": "SmoothPlastic",
+     "variante": null,
+     "atlas": "art/export/carte/val_daube_champs/textures/potager.png",
+     "alpha": true,
+     "cartes": true,
+     "collision": false
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.58
+     ],
+     "taille": [
+      32.0,
+      32.0,
+      3.16
+     ],
+     "rot_z": 0
+    }
+   ],
+   "raccords": [
+    {
+     "position": [
+      -16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      16.0,
+      0,
+      3.0
+     ],
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      -16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "position": [
+      0,
+      16.0,
+      3.0
+     ],
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "facade": "-Y (Blender) ; Roblox = (x, z, -y)",
+   "notes": "Six rangs de vigne basse sur piquets et fils, grappes qui pendent."
   },
   {
    "nom": "ruches",

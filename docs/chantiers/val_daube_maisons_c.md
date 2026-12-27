@@ -16,7 +16,7 @@ Planches : `art/preview/carte/val_daube_maisons_c_{lot1,lot2,lot3,interieurs}.pn
 | `maison_charron_interieur` | 12 668 | atelier, poêle, roue au palan, mezzanine habitée | |
 | `maison_herboriste` | 19 716 | flèche tordue, lucarne-séchoir, serre, carrés de simples | `_porte` |
 | `maison_jumelle` | 19 805 | deux pignons, deux familles, une cheminée, corde à panier | `_porte_gauche`, `_porte_droite` |
-| `maison_veuve_au_jardin` | 18 942 | petite chaumière à paupière, banc rond, deux chaises | `_porte` |
+| `maison_veuve_au_jardin` | 23 944 | petite chaumière à paupière, banc rond, deux chaises | `_porte` |
 | `maison_chaume_haute` | 14 662 | meule de chaume à trois rangs, escalier extérieur | `_porte`, `_porte_etage` |
 
 6 pièces au plus (`Wall`, `Stone`, `Roof`, `Wood`, `Glass`, `Divers`), 10 000 triangles au plus par pièce, 40 x 44 studs au plus au sol.
