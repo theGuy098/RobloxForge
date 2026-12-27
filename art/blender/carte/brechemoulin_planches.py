@@ -43,6 +43,11 @@ PLANCHES = {
           lambda V: petit(V, (0, -34, 7), (0, 0, 8), 30, ("girouette_coq", -10, 0), ("girouette_epi", -3.4, 0), ("girouette_chat", 3.4, 0), ("girouette_moulinet", 10, 0))],
     "4": [lambda V: seul(V, "maison_des_veilleurs", (24, -60, 22), (-2, 0, 22), 31), lambda V: seul(V, "maison_des_veilleurs", (11.6, -5.6, 7), (-4, 5, 5.4), 16, True, .9, 12), lambda V: seul(V, "maison_longue", (-20, -46, 14), (0, 0, 8), 32),
           lambda V: seul(V, "maison_haute", (-26, -62, 18), (0, 0, 24), 31), lambda V: seul(V, "maison_du_tailleur_de_meules", (30, -52, 17), (3, 0, 13), 33), lambda V: seul(V, "maison_haute", (15, -26, 9), (-1, -8, 13), 26)],
+    "services": [
+          lambda V: seul(V, "auberge_de_la_meule", (-34, -68, 17), (0, -1, 18), 34), lambda V: seul(V, "auberge_de_la_meule", (58, -44, 24), (0, 0, 18), 34), lambda V: seul(V, "auberge_de_la_meule", (9.6, -6.8, 9), (-9, 2.5, 3.6), 16, True, 1.0, 12),
+          lambda V: seul(V, "forge_du_rhabilleur", (-36, -56, 15), (0, -1, 17), 34), lambda V: seul(V, "forge_du_rhabilleur", (46, -48, 22), (-1, 0, 17), 34), lambda V: seul(V, "forge_du_rhabilleur", (7.6, -.6, 9), (-8, 9, 3.6), 16, True, 1.0, 12),
+          lambda V: seul(V, "ecurie_de_nell", (-36, -62, 15), (-2, 0, 15), 34), lambda V: seul(V, "ecurie_de_nell", (42, -52, 24), (-1, 0, 14), 34), lambda V: seul(V, "ecurie_de_nell", (3.0, -10, 10), (-4, 8, 3.6), 16, True, 1.1, 12),
+          lambda V: seul(V, "poste_d_ulric", (-32, -58, 16), (1, -2, 18), 34), lambda V: seul(V, "poste_d_ulric", (48, -46, 26), (1, 0, 16), 34), lambda V: seul(V, "poste_d_ulric", (2.8, 2.6, 10.6), (-8, -2.4, 2.4), 15, True, 1.0, 12)],
 }
 
 
@@ -70,7 +75,8 @@ def composer(cle, Vue, opt):
     s.pixels.foreach_set(T.ravel())
     s.filepath_raw, s.file_format = os.path.join(B.BROUILLON, f"planche_{cle}.png"), "PNG"             # grande, pour l'œil de l'atelier
     s.save()
-    s.scale(800, 180 * lig)
-    s.filepath_raw, s.file_format = os.path.join(B.APERCU, f"brechemoulin_lot{cle}.png"), "PNG"
+    nom = f"brechemoulin_lot{cle}.png" if cle.isdigit() else f"brechemoulin_{cle}.png"
+    s.scale(800, 180 * lig) if cle.isdigit() else s.scale(1440, 324 * lig)
+    s.filepath_raw, s.file_format = os.path.join(B.APERCU, nom), "PNG"
     s.save()
     print("PLANCHE", s.filepath_raw)

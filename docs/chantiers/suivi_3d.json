@@ -1,6 +1,22 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Services de Brèchemoulin : auberge, forge, écurie de Nell, poste d'Ulric",
+  "domaine": "brechemoulin",
+  "modeles": [
+   "auberge_de_la_meule",
+   "forge_du_rhabilleur",
+   "ecurie_de_nell",
+   "poste_d_ulric"
+  ],
+  "apercus": [
+   "brechemoulin_services.png"
+  ],
+  "date": "27/12",
+  "note": "Positions dans docs/chantiers/brechemoulin.md"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Muraille d'Auréval : travée, angle et tour",
   "domaine": "aureval_portes",
   "modeles": [
