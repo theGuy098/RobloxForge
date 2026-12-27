@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 104 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 108 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -15,6 +15,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_gemme = { 0.6471, 0.9608, 0.6902, "Neon", 0 },
 		lueur_oeil = { 0.6118, 1, 0.5412, "Neon", 0 },
+	},
+	archonte_solaire = {
+		lueur_cyan = { 0.5608, 0.9647, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_feu = { 0.8863, 0.4392, 0.1725, "Neon", 0 },
 	},
 	basilic_tourbeux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -107,6 +112,11 @@ return {
 		lueur_fumee = { 0.498, 0.8784, 0.251, "Neon", 0 },
 		lueur_verre = { 0.6118, 1, 0.3412, "Neon", 0 },
 	},
+	dragon_astral = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_astre = { 1, 0.8471, 0.4196, "Neon", 0 },
+		lueur_cyan = { 0.3725, 1, 1, "Neon", 0 },
+	},
 	dragon_coeur_racine = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_nervure = { 0.6078, 0.8275, 0.3529, "Neon", 0 },
@@ -148,6 +158,11 @@ return {
 	gardien_jade = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
+	gargouillon_dombre = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_lilas = { 0.7529, 0.549, 1, "Neon", 0 },
+		lueur_rose = { 1, 0.2392, 0.498, "Neon", 0 },
+	},
 	golem_menhir = {
 		lueur_rune = { 0.2471, 0.8157, 0.9098, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -179,6 +194,12 @@ return {
 		lueur_givre = { 0.7412, 0.9647, 1, "Neon", 0 },
 		lueur_or = { 1, 0.8314, 0.2784, "Neon", 0 },
 		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
+	heraut_du_vide = {
+		lueur_cyan = { 0.4902, 0.9765, 1, "Neon", 0 },
+		lueur_eclat = { 0.698, 0.2314, 0.8196, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_braise = { 1, 0.1843, 0.4314, "Neon", 0 },
 	},
 	herisson_orageux = {
 		lueur_pointe = { 1, 0.8824, 0.2314, "Neon", 0 },

@@ -2560,5 +2560,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "gargouillon_dombre",
+  "nom": "GARGOUILLON D’OMBRE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "commun",
+  "morphotype": "Flottant",
+  "hauteur": 3,
+  "triangles": 3887,
+  "pieces": 6,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "heraut_du_vide",
+  "nom": "HÉRAUT DU VIDE XAL’THUUN",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 15.5,
+  "triangles": 13991,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "archonte_solaire",
+  "nom": "ARCHONTE SOLMIRA, L’AUBE JUGEUSE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 14,
+  "triangles": 12261,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_astral",
+  "nom": "DRAGON ASTRAL NYXAR",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "legendaire",
+  "morphotype": "Serpentiforme",
+  "hauteur": 9.5,
+  "triangles": 8745,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

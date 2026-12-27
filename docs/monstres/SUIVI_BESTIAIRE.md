@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 104 sur 127
+# Monstres des fiches prêts à installer : 108 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -108,3 +108,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `murene_des_epaves` | Côte des Brisants | rare | Serpentiforme | 6 | 5462 | 9 | morsure, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/murene_des_epaves.png), [poses](../../art/preview/bestiaire/murene_des_epaves_poses.jpg) | 27/12 |  |
 | `leviathan_couronne` | Côte des Brisants | boss | BipedeBestial | 13 | 10905 | 13 | lame, glissant, jet, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/leviathan_couronne.png), [poses](../../art/preview/bestiaire/leviathan_couronne_poses.jpg) | 27/12 |  |
 | `souverain_des_fosses` | Côte des Brisants | boss | Bipede | 14.5 | 14529 | 12 | lame, glissant, attrape, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/souverain_des_fosses.png), [poses](../../art/preview/bestiaire/souverain_des_fosses_poses.jpg) | 27/12 |  |
+| `gargouillon_dombre` | Confins Brisés et Fêlure | commun | Flottant | 3 | 3887 | 6 | griffes, tremblant, onde, bond | celles du jeu | [planche](../../art/preview/bestiaire/gargouillon_dombre.png), [poses](../../art/preview/bestiaire/gargouillon_dombre_poses.jpg) | 27/12 |  |
+| `heraut_du_vide` | Confins Brisés et Fêlure | boss | Flottant | 15.5 | 13991 | 17 | coup_poing, glissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/heraut_du_vide.png), [poses](../../art/preview/bestiaire/heraut_du_vide_poses.jpg) | 27/12 |  |
+| `archonte_solaire` | Confins Brisés et Fêlure | boss | Flottant | 14 | 12261 | 23 | lame, glissant, rayon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/archonte_solaire.png), [poses](../../art/preview/bestiaire/archonte_solaire_poses.jpg) | 27/12 |  |
+| `dragon_astral` | Confins Brisés et Fêlure | legendaire | Serpentiforme | 9.5 | 8745 | 25 | morsure, glissant, tourbillon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/dragon_astral.png), [poses](../../art/preview/bestiaire/dragon_astral_poses.jpg) | 27/12 |  |

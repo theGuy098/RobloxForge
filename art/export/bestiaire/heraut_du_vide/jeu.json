@@ -1,0 +1,17 @@
+{
+ "id": "heraut_du_vide",
+ "morphotype": "Flottant",
+ "taille": 15.5,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

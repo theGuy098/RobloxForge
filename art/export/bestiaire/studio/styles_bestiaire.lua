@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 104 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 108 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -33,6 +33,17 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	archonte_solaire = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	basilic_tourbeux = {
@@ -261,6 +272,17 @@ return {
 			variante = "bond",
 		},
 	},
+	dragon_astral = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "attire",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	dragon_coeur_racine = {
 		m1 = "morsure",
 		allure = "lourd",
@@ -363,6 +385,17 @@ return {
 			variante = "bond",
 		},
 	},
+	gargouillon_dombre = {
+		m1 = "griffes",
+		allure = "tremblant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
 	golem_menhir = {
 		m1 = "coup_poing",
 		allure = "lourd",
@@ -438,6 +471,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	heraut_du_vide = {
+		m1 = "coup_poing",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "attire",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	herisson_orageux = {

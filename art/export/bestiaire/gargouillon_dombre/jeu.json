@@ -1,0 +1,17 @@
+{
+ "id": "gargouillon_dombre",
+ "morphotype": "Flottant",
+ "taille": 3,
+ "rang": "commun",
+ "style": {
+  "m1": "griffes",
+  "allure": "tremblant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

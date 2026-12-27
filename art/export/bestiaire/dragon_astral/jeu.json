@@ -1,0 +1,17 @@
+{
+ "id": "dragon_astral",
+ "morphotype": "Serpentiforme",
+ "taille": 9.5,
+ "rang": "legendaire",
+ "style": {
+  "m1": "morsure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}
