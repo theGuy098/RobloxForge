@@ -1788,5 +1788,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "ours_glacerune",
+  "nom": "OURS GLACERUNE",
+  "region": "Couronne Blanche",
+  "rang": "elite",
+  "morphotype": "BipedeBestial",
+  "hauteur": 7,
+  "triangles": 6485,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "cri",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "guerriere_des_glaciers",
+  "nom": "VALKYRE DES GLACIERS",
+  "region": "Couronne Blanche",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6,
+  "triangles": 5817,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "balayage",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chauve_glace",
+  "nom": "CHAUVE-GLACE",
+  "region": "Couronne Blanche",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 4,
+  "triangles": 3744,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "cri",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "harfang_spectral",
+  "nom": "HARFANG SPECTRAL",
+  "region": "Couronne Blanche",
+  "rang": "rare",
+  "morphotype": "Volant",
+  "hauteur": 5.5,
+  "triangles": 6126,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

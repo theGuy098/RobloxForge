@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 72 sur 127
+# Monstres des fiches prêts à installer : 76 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -76,3 +76,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `sphinge_des_enigmes` | Mer de Sable | legendaire | Quadrupede | 8 | 7182 | 25 | griffes, standard, onde, bond | celles du jeu | [planche](../../art/preview/bestiaire/sphinge_des_enigmes.png), [poses](../../art/preview/bestiaire/sphinge_des_enigmes_poses.jpg) | 27/12 |  |
 | `serpent_devoreur_daurore` | Mer de Sable | boss | Serpentiforme | 15 | 13908 | 12 | morsure, glissant, souffle, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/serpent_devoreur_daurore.png), [poses](../../art/preview/bestiaire/serpent_devoreur_daurore_poses.jpg) | 27/12 |  |
 | `pharaon_scarabee` | Mer de Sable | boss | Flottant | 9 | 9420 | 8 | lame, glissant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/pharaon_scarabee.png), [poses](../../art/preview/bestiaire/pharaon_scarabee_poses.jpg) | 27/12 |  |
+| `ours_glacerune` | Couronne Blanche | elite | BipedeBestial | 7 | 6485 | 23 | griffes, lourd, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/ours_glacerune.png), [poses](../../art/preview/bestiaire/ours_glacerune_poses.jpg) | 27/12 |  |
+| `guerriere_des_glaciers` | Couronne Blanche | rare | Bipede | 6 | 5817 | 26 | lame, standard, balayage, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/guerriere_des_glaciers.png), [poses](../../art/preview/bestiaire/guerriere_des_glaciers_poses.jpg) | 27/12 |  |
+| `chauve_glace` | Couronne Blanche | commun | Volant | 4 | 3744 | 9 | morsure, tremblant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/chauve_glace.png), [poses](../../art/preview/bestiaire/chauve_glace_poses.jpg) | 27/12 |  |
+| `harfang_spectral` | Couronne Blanche | rare | Volant | 5.5 | 6126 | 14 | griffes, glissant, tourbillon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/harfang_spectral.png), [poses](../../art/preview/bestiaire/harfang_spectral_poses.jpg) | 27/12 |  |

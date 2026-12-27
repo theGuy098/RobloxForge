@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 72 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 76 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -57,6 +57,10 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_cyan = { 0.3608, 0.949, 1, "Neon", 0 },
 		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
+	chauve_glace = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 1, 1, "Neon", 0 },
 	},
 	cobra_oracle = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -128,6 +132,17 @@ return {
 	guerrier_crocodile = {
 		lueur = { 0.3255, 0.8784, 0.7529, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	guerriere_des_glaciers = {
+		lueur_neon = { 0.498, 0.9412, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
+	harfang_spectral = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_givre = { 0.7412, 0.9647, 1, "Neon", 0 },
+		lueur_or = { 1, 0.8314, 0.2784, "Neon", 0 },
+		lueur_reflet = { 1, 1, 1, "Neon", 0 },
 	},
 	herisson_orageux = {
 		lueur_pointe = { 1, 0.8824, 0.2314, "Neon", 0 },
@@ -206,6 +221,10 @@ return {
 	morse_brise_banquise = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.2863, 0.7137, 0.9098, "Neon", 0 },
+	},
+	ours_glacerune = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.3608, 0.8392, 1, "Neon", 0 },
 	},
 	pegase_foudroye = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
