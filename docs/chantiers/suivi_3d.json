@@ -1,6 +1,25 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Navires et barques de Mareval et de Croquevase",
+  "domaine": "navires",
+  "modeles": [
+   "trois_mats_passeurs",
+   "cogue_marchande",
+   "sloop_peche",
+   "barque_rames",
+   "barque_mat",
+   "barque_tableau",
+   "barque_plate_croquevase"
+  ],
+  "apercus": [
+   "navires.png"
+  ],
+  "date": "27/12",
+  "note": "marche sur les ponts à essayer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Conifères du monde : 13 arbres",
   "domaine": "coniferes",
   "modeles": [
