@@ -1,6 +1,26 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Hautépine, lot 1 : scierie et pavillon de chasse",
+  "domaine": "hautepine",
+  "modeles": [
+   "scierie_maelis",
+   "scierie_maelis_interieur",
+   "scierie_maelis_porte",
+   "scierie_maelis_roue",
+   "scierie_maelis_scie",
+   "pavillon_chasse",
+   "pavillon_chasse_interieur",
+   "pavillon_chasse_porte"
+  ],
+  "apercus": [
+   "hautepine_lot1.png"
+  ],
+  "date": "27/12",
+  "note": "amener l'eau au chenal et à la fosse ; fermer le trou de 6,8 studs de la rambarde du pavillon jusqu'aux passerelles du lot 4"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Brèchemoulin complet",
   "domaine": "brechemoulin",
   "modeles": [
