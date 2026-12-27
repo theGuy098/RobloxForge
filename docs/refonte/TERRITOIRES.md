@@ -60,7 +60,7 @@ Le créateur a demandé beaucoup d'agents en même temps, **sans qu'ils se march
 | `ville_cote` | `Cote` | `.../cote*` | Port-de-Mareval (-27450, 1000), Anse-aux-Mouettes (-25300, 11950) |
 | `ville_nord` | `Nord` | `.../nord*` | Vigile-sur-Neige (5850, -21900), Montée des Pèlerins (la cathédrale est à `geants`) |
 | `ville_braise` | `Braise` | `.../braise*` | Brasillon (13700, 8350), Cruxmont (16700, -4850), Porte et muraille |
-| `routes` | `Routes` | `tools/carte/routes_decor*`, `tools/studio/villes/routes*`, `data/carte/DecorRoutes` | ponts, bornes, relais, repères et hameaux le long des 18 routes |
+| `routes` | `Routes` | `tools/carte/routes_decor*`, `tools/studio/villes/routes*`, `data/carte/DecorRoutes` | bornes, relais, repères et hameaux des 18 routes ; au Val d'Aube : champs, haies, murets, Champ des Lueurs, ferme brûlée, Tour de Haute-Garde, pont cassé, voiture blanche (les ponts du Festival et du Midi restent à `pose`) |
 | `geants` | `Geants` | `tools/carte/villes/geants*`, `tools/studio/villes/geants*` | Bibliothèque (700, -2600), Tour (-3800, -5400), cathédrale (9500, -16500) et leurs abords |
 | `ville_sylve` | `Sylve`, `Fanges`, `Steppes` | `.../sylve*` | Hautépine, Croquevase, Selvent |
 | `carte_ui` | aucun | `Minimap.lua`, `MapRender.lua`, `CartePage*`, `CarteImages*`, `tools/carte/vue_de_haut*` | minicarte et grande carte |
