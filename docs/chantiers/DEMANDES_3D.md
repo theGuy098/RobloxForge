@@ -13,14 +13,14 @@ Exigences communes : niveau de détail final, aucune forme simple ; solide, boî
 | 2 | 1 | Sapin, épicéa, pin, cèdre : 2 ou 3 formes chacun | Hautépine (874 arbres au plan), Vigile, Montée | niveau des 24 arbres à petites feuilles (`art/blender/vegetation/serie2.py`, `plantes_gen.py`) : cartes de rameaux de 15 à 40 aiguilles ou touffes, vraie écorce, tronc solide, versions moyenne (2 000 triangles) et loin (500) | vegetation | PRÊT : `carte/coniferes`, note `docs/chantiers/coniferes.md` |
 | 3 | 1 | Auberge, forge, écurie de Nell, poste d'Ulric | Brèchemoulin | relevés par ta relecture §4 | pose | PRÊT (`docs/chantiers/brechemoulin.md`, lot 5) |
 | 4 | 1 | Écurie du passeur, poste de garde | Val d'Aube, (-545, 7045) et (-500, 6775) | ta relecture §1 | pose | PRÊT (`val_daube_maisons_c`) |
-| 5 | 1 | Douze maisons de port, une vraie criée | Port-de-Mareval | aujourd'hui 8 modèles pour 71 maisons | ville_cote | EN COURS (Atelier, `mareval_ville`) |
-| 6 | 1 | Forge, écurie, hospice, poste de garde, maison d'Oreline | Port-de-Mareval | ta relecture §3 | ville_cote | EN COURS (Atelier, `mareval_ville`) |
+| 5 | 1 | Douze maisons de port, une vraie criée | Port-de-Mareval | aujourd'hui 8 modèles pour 71 maisons | ville_cote | PRÊT : `carte/mareval_ville`, note `docs/chantiers/mareval_ville.md` |
+| 6 | 1 | Forge, écurie, hospice, poste de garde, maison d'Oreline | Port-de-Mareval | ta relecture §3 | ville_cote | PRÊT : `carte/mareval_ville`, note `docs/chantiers/mareval_ville.md` |
 | 7 | 2 | Halle du Grand Marché (Halle des Échos) | Auréval | | ville_aureval | PRÊT : `carte/reperes_villes`, note `docs/chantiers/reperes_villes.md` |
 | 8 | 2 | Tour de la Guilde, Bibliothèque, cathédrale : extérieurs allégés | Auréval, Montée | 60 000 triangles au plus, version très lointaine | ville_aureval, ville_nord | À FAIRE |
 | 9 | 2 | Bords des immeubles `ville_*` à refermer | Auréval | déjà « à corriger » chez toi | ville_aureval | À FAIRE |
 | 10 | 2 | Pin maritime, tamaris, oliviers | Mareval, Anse, Corniche | même niveau que la ligne 2 | vegetation | PRÊT : `carte/arbres_cote_givre`, note `docs/chantiers/arbres_cote_givre.md` |
 | 11 | 2 | Arbres de givre, sapins enneigés | Couronne Blanche | même niveau | vegetation | PRÊT : `carte/arbres_cote_givre`, note `docs/chantiers/arbres_cote_givre.md` |
-| 12 | 2 | Touffes d'herbe et plantes de pré : 8 à 12 familles | tout le Val d'Aube | brins fins, hauteurs variées, fleurs ; carreaux de 8 studs, 250 à 1 300 triangles, 4 os de vent (V1 à V4) si possible ; essai de départ : `art/export/vegetation/herbe.glb` | vegetation | À FAIRE |
+| 12 | 2 | Touffes d'herbe et plantes de pré : 8 à 12 familles | tout le Val d'Aube | brins fins, hauteurs variées, fleurs ; carreaux de 8 studs, 250 à 1 300 triangles, 4 os de vent (V1 à V4) si possible ; essai de départ : `art/export/vegetation/herbe.glb` | vegetation | EN COURS (Atelier, `plantes_pre`) |
 | 13 | 2 | Galets, cailloux enfoncés, plaques, mottes, éclats de falaise, racines | bords des chemins, rives, pied des parois | petites pièces partagées, 50 à 300 triangles, 4 à 6 formes chacune | sols | À FAIRE (Studio, voir A_FAIRE_DANS_STUDIO.md) |
 | 14 | 3 | Palmiers, arbres tropicaux, cyprès, acacias | Mer de Sable, Verte Démesure, Steppes | même niveau que la ligne 2 | vegetation | À FAIRE |
 | 15 | 3 | Buissons au niveau A | partout | les séries `buissons_a/b/c` sont à 7-7,5 : les reprendre plus tard | vegetation | À FAIRE |
