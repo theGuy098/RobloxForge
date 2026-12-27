@@ -42,12 +42,21 @@ return function()
 			expect(CarteVue.glisser(vue, -1e9, 0).x).to.equal(CarteVue.ETENDUE - 420)
 		end)
 
-		it("cadre tous les lieux ouverts", function()
-			local cadree = CarteVue.cadrer(LieuxVisite, 420, 290, 70)
-			for _, lieu in LieuxVisite do
+		it("s'ouvre sur les lieux autour du joueur, tous visibles", function()
+			local voisins = CarteVue.voisins(LieuxVisite, -250, 7150, 5000)
+			expect(#voisins >= 5 and #voisins < #LieuxVisite).to.equal(true)
+			local cadree = CarteVue.cadrer(voisins, 420, 290, 70)
+			for _, lieu in voisins do
 				local px, py = CarteVue.versEcran(cadree, lieu.x, lieu.z)
 				expect(px >= 69 and px <= 351 and py >= 69 and py <= 221).to.equal(true)
 			end
+		end)
+
+		it("garde le lieu le plus proche quand aucun n'est à portée", function()
+			local seul = CarteVue.voisins(LieuxVisite, -30000, 1000, 100)
+			expect(#seul).to.equal(1)
+			expect(seul[1].id).to.equal("mareval")
+			expect(#CarteVue.voisins({}, 0, 0, 100)).to.equal(0)
 		end)
 
 		it("place les étiquettes sans qu'aucune n'en touche une autre", function()

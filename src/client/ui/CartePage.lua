@@ -38,6 +38,7 @@ local MARGE_CADRAGE = 70 -- place des pastilles autour des lieux à l'ouverture 
 local GLISSE, LONG = 9, 0.55
 local PAS_ZOOM = 1.8
 local TROP_FIN = 5 -- une image est demandée à partir de ce nombre de ses pixels par pixel d'écran
+local VOISINAGE = 5000 -- la carte s'ouvre sur les lieux à cette distance du joueur (studs)
 local VUE_LIEU = 1.6 -- zoom sur un lieu choisi dans la liste (studs par pixel)
 -- Zooms (studs par pixel) où s'écrivent les villes et les régions.
 local VILLES_DE, VILLES_A, REGIONS_DE = 9, 70, 22
@@ -759,16 +760,21 @@ local function construire(): ScreenGui
 	return ecran
 end
 
--- À l'ouverture : tous les lieux ouverts d'un coup d'oeil ; sans aucun lieu, les alentours du joueur.
+-- À l'ouverture : les lieux ouverts autour du joueur (les autres sont dans la liste) ; sans aucun lieu, les alentours du joueur.
 local function cadrer()
 	local points: { CarteVue.Point } = {}
 	for _, lieu in lieuxAffiches() do
 		table.insert(points, { x = lieu.x, z = lieu.z })
 	end
 	local corps = racine()
-	if #points == 0 and corps ~= nil then
+	if corps ~= nil then
 		local x, z = corps.Position.X, corps.Position.Z
-		points = { { x = x - 400, z = z - 400 }, { x = x + 400, z = z + 400 } }
+		if #points == 0 then
+			points = { { x = x - 400, z = z - 400 }, { x = x + 400, z = z + 400 } }
+		else
+			points = CarteVue.voisins(points, x, z, VOISINAGE)
+			table.insert(points, { x = x, z = z })
+		end
 	end
 	-- La colonne des commandes, à droite, ne compte pas dans la place libre.
 	local colonne = CIBLE + 2 * GAP

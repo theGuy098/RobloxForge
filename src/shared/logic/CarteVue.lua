@@ -89,6 +89,26 @@ function CarteVue.zoomer(vue: Vue, facteur: number, px: number, py: number): Vue
 	return CarteVue.borner(autre)
 end
 
+-- Points à moins de `rayon` studs de (x, z) ; le plus proche seul si aucun n'est à portée. Les villes sont à des
+-- dizaines de milliers de studs : tout cadrer d'un coup rendrait chaque lieu illisible.
+function CarteVue.voisins(points: { Point }, x: number, z: number, rayon: number): { Point }
+	local garde: { Point } = {}
+	local premier: Point?, distance = nil, math.huge
+	for _, point in points do
+		local d = math.sqrt((point.x - x) ^ 2 + (point.z - z) ^ 2)
+		if d <= rayon then
+			table.insert(garde, point)
+		end
+		if d < distance then
+			premier, distance = point, d
+		end
+	end
+	if #garde == 0 and premier ~= nil then
+		garde = { premier }
+	end
+	return garde
+end
+
 -- Vue la plus proche qui montre tous les points, avec `marge` pixels autour.
 function CarteVue.cadrer(points: { Point }, w: number, h: number, marge: number): Vue
 	if #points == 0 then
