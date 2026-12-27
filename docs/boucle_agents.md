@@ -358,3 +358,12 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - PILOTE : envoyer le profil « balade » dans la place (code_balade.rbxm en modèle privé), après relance de `python tools/studio/envoyer_code.py balade` et essai Lune ; relire et publier par étapes. En attente : `eau` (écume des ponts, retour téléphone), `interface_mobile` (captures Studio, écrans neufs), `groupe`, `textes`.
 - Réveil suivant : dimanche 27, 1 h 02, puis toutes les 5 h.
 
+## Dimanche 27 décembre, 1 h 15 (semaine à 15 %)
+- Les 17 agents avaient vidé la limite de 5 h en 30 minutes : désormais DIX À LA FOIS environ, les autres dès qu'une place se libère.
+- Vague 1, relancée : vegetation ab3897c20fb123809, sols a58e51505e98210bc, pose aa4c3e0ff9b977935, lumiere_monde a52acfca8573658cd, habitants aad2ee9cee19ff812, monstres_val a2c6dcbcff59d9858, recolte ad6f729aa86cad958, forge af5bab2d4c0deab2d, cuisine a30b36fa49b5dd524, ouverture a2296dc0130409b8a.
+- Vague 2, À RELANCER dès qu'une place se libère : prologue afa93e7c6ac0af29e, crime a7e0e20daeec1bb24, terrain_monde a7bb659f6ce8c8c24, marche ae89f2c07d278f1ad, guilde a05e178d0db1536bf, reputation a1258bb0517c797e4, sons ab8bd7710e53d05b3 (musique).
+- donjons TERMINÉ, branché et éteint (1ce95b3).
+- ATELIER a repris le 26 au soir et livré : 9 bâtiments refaits avec portes et collisions, 13 maisons nouvelles, champs, lieux du Val d'Aube, grand moulin. Fusionné (151282f), `pose` les installe. Il signale que GitHub affiche le dépôt en privé : garder les mêmes précautions.
+- PILOTE : envoyer les sons (3 bandes et boucles, art/export/audio) après contrôle du nombre d'envois gratuits ; `sons` a refusé de le faire sans l'accord direct du créateur, qui a autorisé les envois d'assets le 23 décembre.
+- Réveil suivant : 6 h 02.
+
