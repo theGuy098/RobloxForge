@@ -59,3 +59,8 @@ Avant de rendre, écris `art/export/bestiaire/<id>/fidelite.md` : une ligne par 
 Est refusé d'office : silhouette différente de la fiche, détail signature absent ou discret, nombre de pièces faux, visage sans expression, matière qui ressemble à du plastique uni, pièces posées sans se fondre, couleurs hors palette, animation raide ou sans poids, pieds qui glissent, effet qui cache le monstre.
 
 La session principale regarde ensuite chaque planche et chaque film à côté de la fiche. Ce qui n'est pas au niveau est renvoyé, autant de fois qu'il faut. Mieux vaut un monstre parfait que trois moyens. Si le kit n'est pas encore prêt quand ta forme est finie, continue à la perfectionner ou passe à la forme du monstre suivant ; ne rends la main que s'il ne te reste rien à faire sans lui.
+
+## 11. Réponses de Studio (27 décembre, 6 h 20)
+- **Texture** : une seule image par monstre, `MeshPart.TextureID`, 1024 × 1024 au plus. Pas de SurfaceAppearance, sauf boss qui en a vraiment besoin.
+- **Animations** : Studio lit `animations.json`. `animations.rbxmx` reste une copie de secours, jamais publiée.
+- **Boss** : 14 000 triangles acceptés, avec en plus une version lointaine `<id>_loin.glb` de 3 000 triangles au plus (mêmes noms de pièces, même rig).
