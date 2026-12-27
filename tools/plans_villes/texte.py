@@ -38,7 +38,7 @@ def page(d, s, avis):
         l.append("- Aucun grand travail.")
     n3 = s["deniveles_plus_de_3"]
     m = f"{s['denivele_max']:.1f}".replace(".", ",")
-    l.append(f"- Asseoir chaque maison à la hauteur `sol` du plan. Dénivelé le plus fort sous une maison : {m} studs" + (f" ; {n3} maisons dépassent 3 studs et demandent un muret du côté bas." if n3 else ", aucun muret à prévoir."))
+    l.append(f"- Asseoir chaque maison à la hauteur `sol` du plan. Dénivelé le plus fort sous une maison : {m} studs" + (f" ; {n3} maisons dépassent 3 studs et demandent {d.get('calage', 'un muret du côté bas')}." if n3 else ", aucun muret à prévoir."))
     if avis:
         l.append("- Marches à construire : " + " ; ".join(a[1].split(" :")[0] for a in avis[:6]) + (f" et {len(avis) - 6} autres" if len(avis) > 6 else "") + ".")
     if d.get("arbres"):

@@ -45,7 +45,7 @@ Une lanterne verte tous les 90 studs sur les routes, tous les 120 sur les chemin
 | forge | 8 `forge_seve` (Forge à la sève) | -955, -10715 | +45, +35 |
 | écurie du passeur | 9 `ecurie_brume` (Écurie de la Brume) | -1068, -10586 | -68, +164 |
 | poste de garde | 10 `poste_forestiers` (Poste des forestiers) | -1188, -10344 | -188, +406 |
-| guérisseur | 11 `hospice_mousses` (Maison des Mousses) | -720, -10680 | +280, +70 |
+| guérisseur | 11 `hospice_mousses` (Maison des Mousses) | -738, -10652 | +262, +98 |
 | porte fermée | 12 `maison_des_dix_lits` (Maison des dix lits) | -470, -10800 | +530, -50 |
 
 ## Relief à préparer par Studio
@@ -53,23 +53,23 @@ Une lanterne verte tous les 90 studs sur les routes, tous les 120 sur les chemin
 - Asseoir chaque maison à la hauteur `sol` du plan. Dénivelé le plus fort sous une maison : 2,7 studs, aucun muret à prévoir.
 
 ## Arbres
-- 874 arbres placés un par un dans `arbres` (x, z, lacet, échelle), aucun dans une vue à garder ni devant une porte.
-- `Arbre_chataignier_01` : 155.
-- `Arbre_chataignier_02` : 147.
-- `Arbre_frene_01` : 96.
-- `Arbre_orme_03` : 94.
-- `Arbre_pin_noir_v2_02` : 179.
-- `hautepine_grand_arbre_a` : 121.
-- `hautepine_grand_arbre_b` : 14.
-- `hautepine_grand_arbre_c` : 68.
+- 873 arbres placés un par un dans `arbres` (x, z, lacet, échelle), aucun dans une vue à garder ni devant une porte.
+- `Arbre_chataignier_01` : 163.
+- `Arbre_chataignier_02` : 148.
+- `Arbre_frene_01` : 104.
+- `Arbre_orme_03` : 113.
+- `Arbre_pin_noir_v2_02` : 154.
+- `hautepine_grand_arbre_a` : 107.
+- `hautepine_grand_arbre_b` : 13.
+- `hautepine_grand_arbre_c` : 71.
 
 ## Ouvrages
 - Bief des Hérons : aqueduc de bois sur pieux, largeur 4. Part d'une source à créer sur le versant, sol à 60, passe la rivière et arrive au chenal de la scierie (`eau` du manifeste).
-- Pont du Gel : pont de bois couvert, largeur 18. Route du Gel ; la rivière fait 60 studs de large ici, vers (-990, -11600).
+- Pont du Gel : pont de bois couvert, largeur 18. Route du Gel ; tablier à 45, portée 56, milieu (-991, -11610) dans `RELIEF_VILLES.md`.
 
 ## Contrôle
 - Centre : (-1000, -10750), sol à 41. Dans `plan.json`, `x`, `z` sont absolus ; `rx`, `rz` et `axe_rel` partent du centre.
-- 257 bâtiments (attendu 250 à 400), 37 modèles ; le plus répété : `hautepine_maison_fougeres`, 23 fois.
-- 48 rues, 11760 studs ; 26 % sur deux directions (60 % serait une grille).
+- 258 bâtiments (attendu 250 à 400), 30 modèles ; le plus répété : `hautepine_maison_archer`, 18 fois.
+- 48 rues, 11756 studs ; 25 % sur deux directions (60 % serait une grille).
 - Repères vus de la place, avec les bâtiments du plan, sans les arbres : Le Vieux Chêne (30 studs), Clocher à brume (120 studs), Cime des Hérons (2,3 km), Tour de la Guilde (6,1 km), Cathédrale (flèche) (12,0 km).
 - Refaire : `python tools/plans_villes/fabriquer.py hautepine`.

@@ -117,10 +117,17 @@ class Ville:
                        "raccord": raccord, "raison": raison or f"banquette de « {nom} »"})
 
     def creuser(self, nom, forme, profondeur, niveau=None, raison=""):
+        """Eau à creuser. Les trous du polygone sont des îlots : ils restent à sec."""
+        if isinstance(forme, MultiPolygon):
+            for q in forme.geoms:
+                if q.area > 300:
+                    self.creuser(nom, q, profondeur, niveau, raison)
+            return
         p = polygone(forme)
         niveau = round(self._alt(p)[0] - .5, 1) if niveau is None else niveau
         self.eaux_a_creuser.append(p)
         self.travaux.append({"genre": "eau_a_creuser", "nom": nom, "forme": [list(map(round, c)) for c in p.exterior.coords[:-1]],
+                             **({"trous": [[list(map(round, c)) for c in t.coords[:-1]] for t in p.interiors]} if p.interiors else {}),
                              "niveau_eau": niveau, "profondeur": profondeur, "raison": raison})
 
     # --- tracé -----------------------------------------------------------------------------------------------------
@@ -379,7 +386,7 @@ class Ville:
             return self._non("zone fermée")
         if any(c.intersects(p) for c in self.parvis):
             return self._non("parvis")
-        if not eau and any(c["_p"].intersects(p) for c in self.perspectives):
+        if not (eau and niveau == 0 and self.M[nom].h < 34) and any(c["_p"].intersects(p) for c in self.perspectives):
             return self._non("perspective à garder libre")
         m = self.M[nom]
         bas, haut = self.sol(nom, x, z, lacet)
@@ -459,7 +466,7 @@ class Ville:
         return lot
 
     def border(self, rues, palette, retrait=(2, 7), ecart=(4, 14), tourne=6, forme=None, marge=2.5, doublon=130, denivele=DENIVELE_MAX, cotes=(-1, 1),
-               saut=0.0, debut=8, limite=9999, eau=False, quartier=None, rang=False, niveau=0, essais=5):
+               saut=0.0, debut=8, limite=9999, eau=False, quartier=None, rang=False, niveau=0, essais=5, pilotis=None):
         """Maisons le long des rues, façade vers la rue. `palette` : {modèle: poids}. `rang` : façades jointives."""
         forme = polygone(forme) if forme is not None else None
         fp = prep(forme) if forme is not None else None
@@ -503,6 +510,8 @@ class Ville:
                         if not ok:
                             continue
                         lot = self.poser(nom, x, z, lacet, *ok, rue=rue, quartier=quartier, niveau=niveau or None)
+                        if pilotis is not None:  # plancher au-dessus de l'eau, quel que soit le fond
+                            lot.update(sol=pilotis, denivele=0, sur_pilotis=True, eau=True)
                         self._teinter(lot)
                         self._doubles.setdefault(nom, []).append(lot)
                         compte[nom] += 1
@@ -543,6 +552,20 @@ class Ville:
         for l in self.lots[-n:] if n else []:
             l["rue"] = nom
         return n
+
+    def assortiment(self, palette, combien, vedettes=(), graine=0):
+        """Sous-ensemble de la palette, propre à un quartier : on ne revoit pas deux fois le même groupe de maisons."""
+        r = random.Random(f"{self.id}{graine}")
+        reste = [n for n in palette if n not in vedettes]
+        r.shuffle(reste)
+        self.ensembles = getattr(self, "ensembles", set())
+        for _ in range(60):
+            choix = frozenset(vedettes) | frozenset(reste[:max(0, combien - len(vedettes))])
+            if choix not in self.ensembles:
+                break
+            r.shuffle(reste)
+        self.ensembles.add(choix)
+        return {n: palette[n] * (2.4 if n in vedettes else r.uniform(.6, 1.4)) for n in palette if n in choix}
 
     # --- alentours -------------------------------------------------------------------------------------------------
     def zone(self, nom, genre, forme, ferme=False, note=""):
@@ -680,7 +703,7 @@ class Ville:
             "etat": "PROPOSITION d'Atelier, rien n'est posé",
             "repere": "Roblox, studs ; lacet en degrés, façade vers +z à 0, vers +x à 90 ; avant_modele « -z » : ajouter 180 au lacet",
             "centre": {"x": cx, "z": cz, "altitude": round(float(self.R.h(cx, cz)), 1),
-                       "note": "rx, rz, axe_rel : par rapport à ce centre ; le reste est en coordonnées du monde. Relief relu dans origin/studio b6b1b8b"},
+                       "note": "rx, rz, axe_rel : par rapport à ce centre ; le reste est en coordonnées du monde. Relief figé le 27/12, docs/refonte/RELIEF_VILLES.md"},
             "ville": self.id, "nom": self.nom,
             "place": [list(map(round, c)) for c in self.place.exterior.coords[:-1]], "nom_place": self.nom_place,
             "places": {k: [list(map(round, c)) for c in p.exterior.coords[:-1]] for k, p in self.places.items()},
@@ -692,7 +715,7 @@ class Ville:
                        **({"note": z["note"]} if z["note"] else {})} for z in self.zones],
             "points": [{**q, "rx": round(q["x"] - cx, 1), "rz": round(q["z"] - cz, 1)} for q in self.points], "relief": self.travaux, "reperes_locaux": self.reperes_locaux,
             "modeles_a_faire": {n: {"largeur": m.largeur, "profondeur": m.profondeur, "hauteur": m.h, "role": m.fiche[0], "description": m.fiche[1],
-                                    "priorite": m.fiche[2], "porte": list(m.porte)} for n, m in self.nouveaux.items()},
+                                    "priorite": m.fiche[2], "porte": list(m.porte), **({"ronde": True} if m.contour else {})} for n, m in self.nouveaux.items()},
             "perspectives": [{"vers": c["vers"], "forme": [list(map(round, q)) for q in c["_p"].exterior.coords[:-1]]} for c in self.perspectives],
             "textes": self.textes,
             **self.infos,
@@ -728,7 +751,7 @@ def routes_studio():
 def troncon(nom, depuis, longueur, saut=0.0, sens=1):
     """Morceau d'une route de Studio, à partir du point le plus proche de `depuis`, sur `longueur` studs dans un sens."""
     from shapely.ops import substring
-    l = LineString(routes_studio()[nom]["points"])
+    l = min((LineString(m) for m in routes_studio()[nom]["morceaux"] if len(m) > 1), key=lambda m: (round(m.distance(Point(depuis))), -m.length))
     s = l.project(Point(depuis))
     a, b = s + sens * saut, s + sens * (saut + longueur)
     c = substring(l, max(0, min(a, b)), min(l.length, max(a, b)))

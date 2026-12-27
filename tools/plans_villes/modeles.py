@@ -32,6 +32,8 @@ class Modele:
     avant: str = "+z"
     mitoyen: bool = False
     fiche: tuple = ()  # role, description, priorité (modèles à faire)
+    contour: tuple = ()  # emprise ronde ou découpée : points (x, z) ; vide = rectangle
+    murs: tuple = ()  # (x0, x1, z0, z1) des murs seuls, sans jardin ni débords (`emprise_sol` du manifeste)
     raccords: tuple = ()  # (x, hauteur, z) : bouts de terrasse où se branche une passerelle
 
     @property
@@ -45,6 +47,9 @@ class Modele:
     def coins(self, x, z, lacet, marge=0.0):
         t = math.radians(lacet)
         c, s = math.cos(t), math.sin(t)
+        if self.contour:
+            k = 1 + marge / max(1.0, min(self.largeur, self.profondeur) / 2)
+            return [(x + a * k * c + b * k * s, z - a * k * s + b * k * c) for a, b in self.contour]
         return [(x + a * c + b * s, z - a * s + b * c) for a, b in
                 ((self.x0 - marge, self.z0 - marge), (self.x1 + marge, self.z0 - marge),
                  (self.x1 + marge, self.z1 + marge), (self.x0 - marge, self.z1 + marge))]
@@ -53,6 +58,14 @@ class Modele:
         t = math.radians(lacet)
         c, s = math.cos(t), math.sin(t)
         return x + p[0] * c + p[1] * s, z - p[0] * s + p[1] * c
+
+
+def rond(rx, rz=None, n=16):
+    return tuple((round(rx * math.cos(2 * math.pi * i / n), 1), round((rz or rx) * math.sin(2 * math.pi * i / n), 1)) for i in range(n))
+
+
+# Repères creux : l'emprise du manifeste compte branches et racines, voici ce qui bloque vraiment le sol.
+CONTOURS = {"souche_noyee": rond(108, 108, 20), "yourte_nomade_a": rond(9), "yourte_nomade_b": rond(11)}
 
 
 def _emprise(m):
@@ -102,6 +115,8 @@ def catalogue():
         domaine = f.parent.name
         d = json.loads(f.read_text(encoding="utf-8"))
         for m in d["modeles"]:
+            if not m.get("taille"):
+                continue
             e = _emprise(m)
             p = _porte(m, e[0], e[1], e[3])
             if domaine in ANCIENS:
@@ -110,6 +125,8 @@ def catalogue():
             etat = "ancien" if domaine in ANCIENS else "a_corriger" if s and s != "PRÊT" else "pret"
             r[m["nom"]] = Modele(m["nom"], *(round(v, 1) for v in e), round(m["taille"][2], 1), p, etat, f"carte/{domaine}",
                                  bool(m.get("visitable")), mitoyen=m["nom"].startswith("mareval_maison"),
+                                 murs=(m["emprise_sol"]["min"][0], m["emprise_sol"]["max"][0], -m["emprise_sol"]["max"][1], -m["emprise_sol"]["min"][1]) if m.get("emprise_sol") else (),
+                                 contour=CONTOURS.get(m["nom"], ()),
                                  raccords=tuple((q["position"][0], q["position"][2], -q["position"][1]) for q in m.get("raccords") or ()))
     f = RACINE / "art/export/premium/mobilier_premium/manifeste.json"
     for m in json.loads(f.read_text(encoding="utf-8"))["modeles"]:
@@ -125,11 +142,11 @@ def catalogue():
     return r
 
 
-def proposer(nom, largeur, profondeur, hauteur, role, description, priorite="P2", porte=None, mitoyen=False, visitable=False):
+def proposer(nom, largeur, profondeur, hauteur, role, description, priorite="P2", porte=None, mitoyen=False, visitable=False, ronde=False):
     """Fiche d'un modèle à faire ; emprise centrée, porte au milieu de la façade sauf avis contraire."""
     return Modele(nom, -largeur / 2, largeur / 2, -profondeur / 2, profondeur / 2, hauteur,
                   porte or (0.0, profondeur / 2), "a_faire", "à fabriquer", visitable, mitoyen=mitoyen,
-                  fiche=(role, description, priorite))
+                  fiche=(role, description, priorite), contour=rond(largeur / 2, profondeur / 2) if ronde else ())
 
 
 if __name__ == "__main__":
