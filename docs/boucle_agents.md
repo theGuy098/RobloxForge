@@ -395,3 +395,11 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - 11 h 45 : TERRAIN DES 14 VILLES ET 18 ROUTES FIGÉ (docs/refonte/RELIEF_VILLES.md), relief accepté 9/10. carte_ui RENDU (minicarte affinée, à renvoyer avec le prochain code : CartePageMini, CarteVue, HudLayout, ExplorationController). inventaire RENDU (INVENTAIRE_MODELES.md : 224 modèles A jamais posés). Relancés : ville_braise a327c5a4ad871cfc7, ville_nord aa1eceb1da912b531. Reste à relancer : routes a3eaf75dc3628ddb7, carte_ui acc2673b0f7cb85ae (tuiles des villes).
 - OBJETS (question du créateur) : 2 294 matériaux, tous avec modèle 3D, icône, stats, usage et provenance, dans « nouveautés à intégrer/materiaux » (modeles 55 GLB, icones 144 planches). RIEN n'est envoyé sur Roblox : MaterialIcons.lua est vide, l'interface montre des pictogrammes. 249 consommables sans modèle ni icône (demandés à Atelier). À FAIRE après la carte : envoyer les 144 planches d'icônes et remplir MaterialIcons.
 
+## Dimanche 27 décembre, 16 h 10 (semaine à 53 %)
+- **16 h 01, HUITIÈME PUBLICATION PRIVÉE** : 27 bâtiments au Val d'Aube, minicarte affinée et entrée Carte dans la roue. Code asset 85237217159539, 205 modules, 2 465 406 octets.
+- Atelier : plans de Hautépine, Croquevase et Selvent, premier monstre (sylvain ronceux), fusionnés (ce9fe56a). Creusement de Croquevase ACCEPTÉ : à appliquer par terrain_monde.
+- Relancés : pose aa4c3e0ff9b977935, vegetation ab3897c20fb123809, ville_aureval ad956f1eef6e8b967, ville_cote a7c934ab8db20841e, ville_nord aa1eceb1da912b531, ville_braise a327c5a4ad871cfc7. Ensuite : terrain_monde a7bb659f6ce8c8c24 (couloirs, Croquevase, TerrainContinent), routes a3eaf75dc3628ddb7, carte_ui acc2673b0f7cb85ae.
+- À CHAQUE VILLE POSÉE : ajouter son entrée à LieuxVisite (dossier sous Workspace.Carte), renvoyer le code, publier.
+- Ne jamais supprimer en bloc le contenu de .claude/studio.file (refusé par la sécurité) : les tickets expirent seuls en 2 min 30.
+- Relances du créateur : 27 à 21 h 01 ; 28 à 2 h 01, 7 h 01, 12 h 01, 17 h 01. Sons : 29 à 19 h 17. Photo des dalles 11 à 13 toujours attendue.
+
