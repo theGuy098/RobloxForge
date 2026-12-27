@@ -1,9 +1,13 @@
 [
  {
   "id": "sylvain_ronceux",
+  "nom": "SYLVAIN RONCEUX",
+  "region": "Marches Sylvestres",
   "rang": "commun",
+  "morphotype": "BipedeBestial",
   "hauteur": 5.5,
   "triangles": 3906,
+  "pieces": 28,
   "animations": [
    "repos",
    "marche",
@@ -12,7 +16,279 @@
    "touche",
    "mort"
   ],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
   "date": "27/12",
-  "note": "parties lumineuses en pièces __lueur séparées"
+  "note": ""
+ },
+ {
+  "id": "lynx_mousseux",
+  "nom": "LYNX MOUSSEUX",
+  "region": "Marches Sylvestres",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.0,
+  "triangles": 4785,
+  "pieces": 26,
+  "animations": [
+   "repos",
+   "marche",
+   "attaque",
+   "speciale",
+   "touche"
+  ],
+  "style": {
+   "m1": "griffes",
+   "allure": "furtif",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chaman_cepe",
+  "nom": "CHAMAN CÈPE",
+  "region": "Marches Sylvestres",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6.5,
+  "triangles": 6170,
+  "pieces": 26,
+  "animations": [
+   "repos",
+   "marche",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort"
+  ],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "seigneur_a_ramure",
+  "nom": "CERNUNN",
+  "region": "Marches Sylvestres",
+  "rang": "legendaire",
+  "morphotype": "BipedeBestial",
+  "hauteur": 10.0,
+  "triangles": 8491,
+  "pieces": 30,
+  "animations": [
+   "repos",
+   "marche",
+   "course",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort"
+  ],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "reine_mycelienne",
+  "nom": "MYCÉLIA",
+  "region": "Marches Sylvestres",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 12.0,
+  "triangles": 12542,
+  "pieces": 45,
+  "animations": [
+   "repos",
+   "marche",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort",
+   "apparition",
+   "ultime",
+   "colere",
+   "repos_colere"
+  ],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_coeur_racine",
+  "nom": "YGGDRAKHAN, CŒUR-RACINE",
+  "region": "Marches Sylvestres",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 12.5,
+  "triangles": 11843,
+  "pieces": 45,
+  "animations": [
+   "repos",
+   "marche",
+   "course",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort",
+   "apparition",
+   "ultime",
+   "colere"
+  ],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tronc_grincheux",
+  "nom": "TRONC GRINCHEUX",
+  "region": "Marches Sylvestres",
+  "rang": "commun",
+  "morphotype": "Massif",
+  "hauteur": 5.0,
+  "triangles": 4178,
+  "pieces": 29,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dryade_sauvageonne",
+  "nom": "DRYADE SAUVAGEONNE",
+  "region": "Marches Sylvestres",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6.0,
+  "triangles": 6201,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "jet",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "hibou_augure",
+  "nom": "HIBOU AUGURE",
+  "region": "Marches Sylvestres",
+  "rang": "rare",
+  "morphotype": "Volant",
+  "hauteur": 6.5,
+  "triangles": 5243,
+  "pieces": 15,
+  "animations": [],
+  "style": {
+   "m1": "bec",
+   "allure": "standard",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sanglier_chenelame",
+  "nom": "SANGLIER CHÊNELAME",
+  "region": "Marches Sylvestres",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.0,
+  "triangles": 6575,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

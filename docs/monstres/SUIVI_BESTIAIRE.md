@@ -1,9 +1,16 @@
-# Monstres des fiches : ceux qui sont prêts
+# Monstres des fiches prêts à installer : 10 sur 127
 
-Écrit à chaque monstre accepté : planche et film comparés à la fiche, contrôles sans erreur. **Rien n'a été essayé dans Roblox Studio ici.**
-Fichiers : `art/export/bestiaire/<id>/` (`<id>.glb`, texture `<id>.png`, `rig.json`, `animations.json`, `effets.json`, `fidelite.md`). Script : `art/blender/bestiaire/<id>.py`.
-Une fois un monstre installé dans la place, Studio l'ajoute à `prets` dans `src/shared/data/monstres/remplacements.lua`.
+Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
-| Monstre | Rang | Hauteur | Triangles | Animations | Aperçus | Date | Remarque |
-|---|---|---|---|---|---|---|---|
-| `sylvain_ronceux` | commun | 5.5 | 3906 | repos, marche, attaque, speciale, touche, mort | [planche](../../art/preview/bestiaire/sylvain_ronceux.png), [film](../../art/preview/bestiaire/sylvain_ronceux.gif) | 27/12 | parties lumineuses en pièces __lueur séparées |
+| Monstre | Région | Rang | Morphotype | Hauteur | Triangles | Pièces | Style (coup, allure, cône, charge) | Animations faites à la main | Aperçus | Date | Remarque |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `sylvain_ronceux` | Marches Sylvestres | commun | BipedeBestial | 5.5 | 3906 | 28 | griffes, lourd, attrape, ruee | repos, marche, attaque, speciale, touche, mort | [planche](../../art/preview/bestiaire/sylvain_ronceux.png), [poses](../../art/preview/bestiaire/sylvain_ronceux_poses.jpg) | 27/12 |  |
+| `lynx_mousseux` | Marches Sylvestres | commun | Quadrupede | 5.0 | 4785 | 26 | griffes, furtif, balayage, bond | repos, marche, attaque, speciale, touche | [planche](../../art/preview/bestiaire/lynx_mousseux.png), [poses](../../art/preview/bestiaire/lynx_mousseux_poses.jpg) | 27/12 |  |
+| `chaman_cepe` | Marches Sylvestres | rare | Bipede | 6.5 | 6170 | 26 | lame, standard, souffle, bond | repos, marche, attaque, speciale, touche, mort | [planche](../../art/preview/bestiaire/chaman_cepe.png), [poses](../../art/preview/bestiaire/chaman_cepe_poses.jpg) | 27/12 |  |
+| `seigneur_a_ramure` | Marches Sylvestres | legendaire | BipedeBestial | 10.0 | 8491 | 30 | lame, lourd, onde, ruee | repos, marche, course, attaque, speciale, touche, mort | [planche](../../art/preview/bestiaire/seigneur_a_ramure.png), [poses](../../art/preview/bestiaire/seigneur_a_ramure_poses.jpg) | 27/12 |  |
+| `reine_mycelienne` | Marches Sylvestres | boss | Bipede | 12.0 | 12542 | 45 | griffes, glissant, souffle, ruee | repos, marche, attaque, speciale, touche, mort, apparition, ultime, colere, repos_colere | [planche](../../art/preview/bestiaire/reine_mycelienne.png), [poses](../../art/preview/bestiaire/reine_mycelienne_poses.jpg) | 27/12 |  |
+| `dragon_coeur_racine` | Marches Sylvestres | boss | Quadrupede | 12.5 | 11843 | 45 | morsure, lourd, souffle, ruee | repos, marche, course, attaque, speciale, touche, mort, apparition, ultime, colere | [planche](../../art/preview/bestiaire/dragon_coeur_racine.png), [poses](../../art/preview/bestiaire/dragon_coeur_racine_poses.jpg) | 27/12 |  |
+| `tronc_grincheux` | Marches Sylvestres | commun | Massif | 5.0 | 4178 | 29 | ecrasement, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/tronc_grincheux.png), [poses](../../art/preview/bestiaire/tronc_grincheux_poses.jpg) | 27/12 |  |
+| `dryade_sauvageonne` | Marches Sylvestres | rare | Bipede | 6.0 | 6201 | 30 | lame, standard, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/dryade_sauvageonne.png), [poses](../../art/preview/bestiaire/dryade_sauvageonne_poses.jpg) | 27/12 |  |
+| `hibou_augure` | Marches Sylvestres | rare | Volant | 6.5 | 5243 | 15 | bec, standard, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/hibou_augure.png), [poses](../../art/preview/bestiaire/hibou_augure_poses.jpg) | 27/12 |  |
+| `sanglier_chenelame` | Marches Sylvestres | elite | Quadrupede | 5.0 | 6575 | 26 | corne, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sanglier_chenelame.png), [poses](../../art/preview/bestiaire/sanglier_chenelame_poses.jpg) | 27/12 |  |

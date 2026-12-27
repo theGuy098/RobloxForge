@@ -1,0 +1,17 @@
+{
+ "attack_sanglier_chenelame": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Tete", "texture": "flame", "size": 0.6, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [240, 122, 40], "color2": [255, 214, 120]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Tete", "repere": "impact", "texture": "flame", "size": 0.35, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [240, 122, 40], "color2": [255, 214, 120]}
+ ]},
+ "special_sanglier_chenelame": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "flame", "size": 7.5, "duration": 0.6, "offset": [0, 0, 0], "color": [240, 122, 40], "color2": [255, 214, 120]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "flame", "size": 0.4, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [240, 122, 40], "color2": [255, 214, 120]}
+ ]},
+ "death_sanglier_chenelame": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "smoke", "size": 0.6, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [240, 122, 40], "color2": [255, 214, 120]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "flame", "size": 0.35, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [240, 122, 40], "color2": [255, 214, 120]}
+ ]},
+ "aura_sanglier_chenelame": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "flame", "size": 0.25, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [240, 122, 40], "color2": [255, 214, 120]}
+ ]}
+}

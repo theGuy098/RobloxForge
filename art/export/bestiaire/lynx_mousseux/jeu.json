@@ -1,0 +1,17 @@
+{
+ "id": "lynx_mousseux",
+ "morphotype": "Quadrupede",
+ "taille": 5.0,
+ "rang": "commun",
+ "style": {
+  "m1": "griffes",
+  "allure": "furtif",
+  "cone": {
+   "variante": "balayage",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

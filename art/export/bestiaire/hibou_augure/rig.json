@@ -1,0 +1,41 @@
+{
+ "id": "hibou_augure",
+ "morphotype": "Volant",
+ "rang": "rare",
+ "hauteur": 6.5,
+ "triangles": 5243,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 2.1343, -0.0599], "c0": [0.0, 2.1343, -0.0599]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 3.7351, -0.1084], "c0": [0.0, 1.6008, -0.0485]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.9216, 3.347, 0.0856], "c0": [-0.9216, 1.2127, 0.1455]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.9216, 3.347, 0.0856], "c0": [0.9216, 1.2127, 0.1455]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.5821, 1.2612, -0.1084], "c0": [-0.5821, -0.8731, -0.0485]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.5821, 1.2612, -0.1084], "c0": [0.5821, -0.8731, -0.0485]},
+  {"nom": "Queue", "parent": "Corps", "pivot": [0.0, 1.6493, 0.5707], "c0": [0.0, -0.485, 0.6306]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-2.2799, 3.6866, 0.561], "c0": [-1.3583, 0.3396, 0.4754]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [2.2799, 3.6866, 0.561], "c0": [1.3583, 0.3396, 0.4754]},
+  {"nom": "Machoire", "parent": "Tete", "pivot": [0.0, 4.1716, -0.9816], "c0": [0.0, 0.4365, -0.8732]},
+  {"nom": "Paupiere", "parent": "Tete", "pivot": [0.0, 5.3843, -1.0107], "c0": [0.0, 1.6492, -0.9023]},
+  {"nom": "AigretteG", "parent": "Tete", "pivot": [-0.7276, 5.1418, -0.351], "c0": [-0.7276, 1.4067, -0.2426]},
+  {"nom": "AigretteD", "parent": "Tete", "pivot": [0.7276, 5.1418, -0.351], "c0": [0.7276, 1.4067, -0.2426]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_hibou_augure__AigretteD__peau", "articulation": "AigretteD", "role": "peau", "triangles": 226, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [1.1926, 5.7333, -0.3517], "taille": [1.502, 1.5334, 0.3536]},
+  {"nom": "Monstre_hibou_augure__AigretteG__peau", "articulation": "AigretteG", "role": "peau", "triangles": 226, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [-1.1926, 5.7333, -0.3517], "taille": [1.502, 1.5334, 0.3536]},
+  {"nom": "Monstre_hibou_augure__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 304, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [1.5344, 2.6262, 0.2521], "taille": [2.0337, 2.8075, 1.0357]},
+  {"nom": "Monstre_hibou_augure__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 304, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [-1.5344, 2.6262, 0.2521], "taille": [2.0337, 2.8075, 1.0357]},
+  {"nom": "Monstre_hibou_augure__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 256, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [2.9851, 2.6742, 0.1762], "taille": [1.7134, 2.4767, 1.1681]},
+  {"nom": "Monstre_hibou_augure__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 256, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [-2.9851, 2.6742, 0.1762], "taille": [1.7134, 2.4767, 1.1681]},
+  {"nom": "Monstre_hibou_augure__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 1478, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [0.0, 2.5299, 0.0205], "taille": [2.444, 3.4077, 2.3117]},
+  {"nom": "Monstre_hibou_augure__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 18, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [0.0, 4.1175, -1.1478], "taille": [0.291, 0.241, 0.3467]},
+  {"nom": "Monstre_hibou_augure__Paupiere__peau", "articulation": "Paupiere", "role": "peau", "triangles": 12, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [0.0, 5.5396, -1.1261], "taille": [0.5821, 0.2134, 0.2308]},
+  {"nom": "Monstre_hibou_augure__Queue__peau", "articulation": "Queue", "role": "peau", "triangles": 100, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [0.0, 1.062, 1.0031], "taille": [2.1169, 1.5808, 1.2113]},
+  {"nom": "Monstre_hibou_augure__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 394, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [0.6791, 0.8663, -0.5161], "taille": [1.1832, 1.7326, 1.5713]},
+  {"nom": "Monstre_hibou_augure__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 394, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [-0.6791, 0.8663, -0.5161], "taille": [1.1832, 1.7326, 1.5713]},
+  {"nom": "Monstre_hibou_augure__Tete__lueur_oeil", "articulation": "Tete", "role": "lueur_oeil", "triangles": 100, "materiau": "Neon", "couleur": [233, 178, 60], "centre": [0.0, 4.5209, -1.2387], "taille": [1.5328, 0.5351, 0.1067]},
+  {"nom": "Monstre_hibou_augure__Tete__lueur_rune", "articulation": "Tete", "role": "lueur_rune", "triangles": 4, "materiau": "Neon", "couleur": [111, 231, 200], "centre": [0.0, 5.103, -1.2581], "taille": [0.3687, 0.5821, 0.1067]},
+  {"nom": "Monstre_hibou_augure__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1171, "materiau": "SmoothPlastic", "texture": "hibou_augure.png", "centre": [0.0, 4.7028, -0.3661], "taille": [2.8866, 2.6806, 2.4853]}
+ ]
+}

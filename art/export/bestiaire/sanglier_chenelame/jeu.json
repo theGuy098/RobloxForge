@@ -1,0 +1,18 @@
+{
+ "id": "sanglier_chenelame",
+ "morphotype": "Quadrupede",
+ "taille": 5.0,
+ "rang": "elite",
+ "style": {
+  "m1": "corne",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "repousse"
+  }
+ }
+}

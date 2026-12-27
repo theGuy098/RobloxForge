@@ -1,0 +1,17 @@
+{
+ "id": "sylvain_ronceux",
+ "morphotype": "BipedeBestial",
+ "taille": 5.5,
+ "rang": "commun",
+ "style": {
+  "m1": "griffes",
+  "allure": "lourd",
+  "cone": {
+   "variante": "attrape",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

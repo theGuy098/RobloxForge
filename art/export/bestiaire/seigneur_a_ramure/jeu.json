@@ -1,0 +1,17 @@
+{
+ "id": "seigneur_a_ramure",
+ "morphotype": "BipedeBestial",
+ "taille": 10.0,
+ "rang": "legendaire",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}
