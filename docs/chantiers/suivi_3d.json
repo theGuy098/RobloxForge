@@ -1,6 +1,31 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Ponts de Croquevase, brise-vent de Selvent, escaliers de Mareval",
+  "domaine": "ouvrages",
+  "modeles": [
+   "pont_dos_d_ane_29",
+   "pont_dos_d_ane_34",
+   "pont_dos_d_ane_41",
+   "brise_vent_gauche",
+   "brise_vent_milieu",
+   "brise_vent_droit",
+   "cale_de_yourte",
+   "escalier_depart",
+   "escalier_volee",
+   "escalier_palier",
+   "mur_soutenement",
+   "mur_angle",
+   "parapet"
+  ],
+  "apercus": [
+   "ouvrages.png"
+  ],
+  "date": "27/12",
+  "note": "docs/chantiers/ouvrages.md"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Services de Brèchemoulin : auberge, forge, écurie de Nell, poste d'Ulric",
   "domaine": "brechemoulin",
   "modeles": [

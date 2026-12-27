@@ -1,0 +1,158 @@
+{
+ "brise_vent_droit": {
+  "pieces": 4,
+  "triangles": 3368,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "brise_vent_droit_LOD1": {
+  "pieces": 4,
+  "triangles": 604,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "brise_vent_gauche": {
+  "pieces": 4,
+  "triangles": 3040,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "brise_vent_gauche_LOD1": {
+  "pieces": 4,
+  "triangles": 560,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "brise_vent_milieu": {
+  "pieces": 4,
+  "triangles": 3628,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "brise_vent_milieu_LOD1": {
+  "pieces": 4,
+  "triangles": 606,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cale_de_yourte": {
+  "pieces": 4,
+  "triangles": 2900,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cale_de_yourte_LOD1": {
+  "pieces": 3,
+  "triangles": 636,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "escalier_depart": {
+  "pieces": 2,
+  "triangles": 1588,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "escalier_depart_LOD1": {
+  "pieces": 2,
+  "triangles": 660,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "escalier_palier": {
+  "pieces": 2,
+  "triangles": 3656,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "escalier_palier_LOD1": {
+  "pieces": 2,
+  "triangles": 1128,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "escalier_volee": {
+  "pieces": 2,
+  "triangles": 4196,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "escalier_volee_LOD1": {
+  "pieces": 2,
+  "triangles": 1380,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mur_angle": {
+  "pieces": 2,
+  "triangles": 1732,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mur_angle_LOD1": {
+  "pieces": 2,
+  "triangles": 692,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "mur_soutenement": {
+  "pieces": 4,
+  "triangles": 2740,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mur_soutenement_LOD1": {
+  "pieces": 3,
+  "triangles": 1000,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "parapet": {
+  "pieces": 2,
+  "triangles": 1596,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "parapet_LOD1": {
+  "pieces": 2,
+  "triangles": 828,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "pont_dos_d_ane_29": {
+  "pieces": 3,
+  "triangles": 4424,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_dos_d_ane_29_LOD1": {
+  "pieces": 3,
+  "triangles": 1400,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_dos_d_ane_34": {
+  "pieces": 3,
+  "triangles": 4600,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_dos_d_ane_34_LOD1": {
+  "pieces": 3,
+  "triangles": 1412,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_dos_d_ane_41": {
+  "pieces": 3,
+  "triangles": 5724,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_dos_d_ane_41_LOD1": {
+  "pieces": 3,
+  "triangles": 1704,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}
