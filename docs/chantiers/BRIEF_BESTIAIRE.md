@@ -64,3 +64,11 @@ La session principale regarde ensuite chaque planche et chaque film à côté de
 - **Texture** : une seule image par monstre, `MeshPart.TextureID`, 1024 × 1024 au plus. Pas de SurfaceAppearance, sauf boss qui en a vraiment besoin.
 - **Animations** : Studio lit `animations.json`. `animations.rbxmx` reste une copie de secours, jamais publiée.
 - **Boss** : 14 000 triangles acceptés, avec en plus une version lointaine `<id>_loin.glb` de 3 000 triangles au plus (mêmes noms de pièces, même rig).
+
+## 12. Défauts vus à la relecture : à vérifier avant de rendre un monstre
+- **Mort** : jamais de corps qui flotte pendant la chute (0,1 stud au plus, sans compter liane, queue ou cape). À la dernière image, tout repose : tête, membres et queue posés, rien de tendu et raide en l'air, ombre collée au corps. Les genoux ou les pattes cèdent d'abord.
+- **Lueurs** : elles s'éteignent ou se cachent à la mort ; sinon, le noter pour Studio dans `fidelite.md`.
+- **Profil** : aucun élément lumineux ne dépasse comme une plaque collée.
+- **Jointures** : aucun cylindre nu visible aux chevilles, poignets et cou.
+- **Attaque** : la pose de contact se lit en une image (membre tendu vers la cible, corps engagé).
+- **Contrôle maison** : extraire 12 images de la mort et 12 de l'attaque, et les regarder en grand avant de rendre.
