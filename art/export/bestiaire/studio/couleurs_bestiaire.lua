@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 90 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 91 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -183,6 +183,10 @@ return {
 	jeune_wyverne = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.9412, 0.7059, 0.1608, "Neon", 0 },
+	},
+	kitsune_sakura = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.498, 0.8902, 1, "Neon", 0 },
 	},
 	kobold_prospecteur = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

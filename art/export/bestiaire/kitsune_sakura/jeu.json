@@ -1,0 +1,17 @@
+{
+ "id": "kitsune_sakura",
+ "morphotype": "Quadrupede",
+ "taille": 8,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "balayage",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

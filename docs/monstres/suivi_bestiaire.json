@@ -2223,5 +2223,29 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "kitsune_sakura",
+  "nom": "KITSUNE SAKURA",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 9604,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

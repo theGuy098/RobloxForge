@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 90 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 91 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -449,6 +449,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	kitsune_sakura = {
+		m1 = "morsure",
+		allure = "bondissant",
+		cone = {
+			variante = "balayage",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "bond",
 		},
 	},
 	kobold_prospecteur = {
