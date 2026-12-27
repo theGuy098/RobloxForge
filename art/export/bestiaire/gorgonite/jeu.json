@@ -1,0 +1,17 @@
+{
+ "id": "gorgonite",
+ "morphotype": "Flottant",
+ "taille": 7,
+ "rang": "rare",
+ "style": {
+  "m1": "crachat",
+  "allure": "glissant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

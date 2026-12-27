@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 40 sur 127
+# Monstres des fiches prêts à installer : 44 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -44,3 +44,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `taupe_mineuse` | Mines de Cruxmont | commun | Bipede | 5 | 4062 | 18 | griffes, trot, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/taupe_mineuse.png), [poses](../../art/preview/bestiaire/taupe_mineuse_poses.jpg) | 27/12 |  |
 | `scarabee_geode` | Mines de Cruxmont | commun | Hexapode | 3.5 | 3270 | 17 | corne, lourd, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scarabee_geode.png), [poses](../../art/preview/bestiaire/scarabee_geode_poses.jpg) | 27/12 |  |
 | `chauve_cristal` | Mines de Cruxmont | commun | Volant | 5.5 | 4260 | 10 | morsure, tremblant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/chauve_cristal.png), [poses](../../art/preview/bestiaire/chauve_cristal_poses.jpg) | 27/12 |  |
+| `kobold_prospecteur` | Mines de Cruxmont | commun | Bipede | 4.5 | 4862 | 20 | lame, trot, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/kobold_prospecteur.png), [poses](../../art/preview/bestiaire/kobold_prospecteur_poses.jpg) | 27/12 |  |
+| `gorgonite` | Mines de Cruxmont | rare | Flottant | 7 | 5419 | 8 | crachat, glissant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/gorgonite.png), [poses](../../art/preview/bestiaire/gorgonite_poses.jpg) | 27/12 |  |
+| `scorpionceau_des_dunes` | Mer de Sable | commun | Octopode | 4.5 | 4508 | 23 | piqure, trot, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scorpionceau_des_dunes.png), [poses](../../art/preview/bestiaire/scorpionceau_des_dunes_poses.jpg) | 27/12 |  |
+| `guerrier_crocodile` | Mer de Sable | boss | BipedeBestial | 12 | 10928 | 29 | lame, lourd, balayage, bond | celles du jeu | [planche](../../art/preview/bestiaire/guerrier_crocodile.png), [poses](../../art/preview/bestiaire/guerrier_crocodile_poses.jpg) | 27/12 |  |

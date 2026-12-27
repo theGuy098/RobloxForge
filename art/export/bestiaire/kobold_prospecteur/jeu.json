@@ -1,0 +1,17 @@
+{
+ "id": "kobold_prospecteur",
+ "morphotype": "Bipede",
+ "taille": 4.5,
+ "rang": "commun",
+ "style": {
+  "m1": "lame",
+  "allure": "trot",
+  "cone": {
+   "variante": "jet",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

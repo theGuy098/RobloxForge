@@ -1017,5 +1017,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "kobold_prospecteur",
+  "nom": "KOBOLD PROSPECTEUR",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 4.5,
+  "triangles": 4862,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "trot",
+   "cone": {
+    "variante": "jet",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gorgonite",
+  "nom": "GORGONITE",
+  "region": "Mines de Cruxmont",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 5419,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scorpionceau_des_dunes",
+  "nom": "SCORPIONCEAU DES DUNES",
+  "region": "Mer de Sable",
+  "rang": "commun",
+  "morphotype": "Octopode",
+  "hauteur": 4.5,
+  "triangles": 4508,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "trot",
+   "cone": {
+    "variante": "balayage",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "guerrier_crocodile",
+  "nom": "ANUBARAK SOBEK",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 12,
+  "triangles": 10928,
+  "pieces": 29,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

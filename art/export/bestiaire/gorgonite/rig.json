@@ -1,0 +1,25 @@
+{
+ "id": "gorgonite",
+ "morphotype": "Flottant",
+ "rang": "rare",
+ "hauteur": 7,
+ "triangles": 5419,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [-0.2351, 2.8498, -0.0551], "c0": [-0.2351, 2.8498, -0.0551]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [-0.2351, 5.061, -0.2516], "c0": [0.0, 2.2112, -0.1965]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.0016, 4.4713, -0.2025], "c0": [-0.7665, 1.6215, -0.1474]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [0.5315, 4.4713, -0.2025], "c0": [0.7666, 1.6215, -0.1474]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_gorgonite__BrasD__lueur", "articulation": "BrasD", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [214, 255, 77], "centre": [1.0965, 3.8855, -1.04], "taille": [0.6978, 1.6218, 1.1185]},
+  {"nom": "Monstre_gorgonite__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 828, "materiau": "SmoothPlastic", "texture": "gorgonite.png", "centre": [0.889, 3.8817, -0.8583], "taille": [0.9949, 4.0048, 1.6956]},
+  {"nom": "Monstre_gorgonite__BrasG__lueur", "articulation": "BrasG", "role": "lueur", "triangles": 48, "materiau": "Neon", "couleur": [214, 255, 77], "centre": [-1.532, 3.9144, -0.6939], "taille": [0.1359, 0.356, 0.739]},
+  {"nom": "Monstre_gorgonite__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 577, "materiau": "SmoothPlastic", "texture": "gorgonite.png", "centre": [-1.292, 3.9583, -0.7173], "taille": [0.8767, 1.3915, 1.4531]},
+  {"nom": "Monstre_gorgonite__Corps__lueur", "articulation": "Corps", "role": "lueur", "triangles": 12, "materiau": "Neon", "couleur": [214, 255, 77], "centre": [-0.2351, 3.2232, -0.7774], "taille": [0.2088, 0.2088, 0.1474]},
+  {"nom": "Monstre_gorgonite__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 1798, "materiau": "SmoothPlastic", "texture": "gorgonite.png", "centre": [0.0, 2.676, 0.0], "taille": [4.0979, 5.3521, 3.5498]},
+  {"nom": "Monstre_gorgonite__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 176, "materiau": "Neon", "couleur": [214, 255, 77], "centre": [-0.2351, 6.1079, -0.3758], "taille": [3.4863, 1.7484, 1.3264]},
+  {"nom": "Monstre_gorgonite__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1912, "materiau": "SmoothPlastic", "texture": "gorgonite.png", "centre": [-0.2351, 5.8159, -0.3194], "taille": [3.4553, 2.3682, 2.1341]}
+ ]
+}

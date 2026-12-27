@@ -1,0 +1,17 @@
+{
+ "id": "scorpionceau_des_dunes",
+ "morphotype": "Octopode",
+ "taille": 4.5,
+ "rang": "commun",
+ "style": {
+  "m1": "piqure",
+  "allure": "trot",
+  "cone": {
+   "variante": "balayage",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

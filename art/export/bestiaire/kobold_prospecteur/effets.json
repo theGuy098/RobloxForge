@@ -1,0 +1,17 @@
+{
+ "attack_kobold_prospecteur": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "MainD", "texture": "shard", "size": 0.54, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [168, 120, 230], "color2": [232, 212, 255]},
+  {"kind": "burst", "anchor": "weapon", "joint": "MainD", "repere": "impact", "texture": "shard", "size": 0.32, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [168, 120, 230], "color2": [232, 212, 255]}
+ ]},
+ "special_kobold_prospecteur": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 6.8, "duration": 0.6, "offset": [0, 0, 0], "color": [168, 120, 230], "color2": [232, 212, 255]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "orb", "size": 0.36, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [168, 120, 230], "color2": [232, 212, 255]}
+ ]},
+ "death_kobold_prospecteur": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "shard", "size": 0.54, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [168, 120, 230], "color2": [232, 212, 255]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "shard", "size": 0.32, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [168, 120, 230], "color2": [232, 212, 255]}
+ ]},
+ "aura_kobold_prospecteur": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "shard", "size": 0.25, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [168, 120, 230], "color2": [232, 212, 255]}
+ ]}
+}

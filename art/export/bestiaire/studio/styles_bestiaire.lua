@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 40 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 44 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -184,12 +184,34 @@ return {
 			variante = "bond",
 		},
 	},
+	gorgonite = {
+		m1 = "crachat",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	grenouille_alambic = {
 		m1 = "crachat",
 		allure = "bondissant",
 		cone = {
 			variante = "jet",
 			effet = "poison",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
+	guerrier_crocodile = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "balayage",
+			effet = "saignement",
 		},
 		charge = {
 			variante = "bond",
@@ -223,6 +245,17 @@ return {
 		cone = {
 			variante = "jet",
 			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	kobold_prospecteur = {
+		m1 = "lame",
+		allure = "trot",
+		cone = {
+			variante = "jet",
+			effet = "etourdit",
 		},
 		charge = {
 			variante = "ruee",
@@ -336,6 +369,17 @@ return {
 		cone = {
 			variante = "jet",
 			effet = "saignement",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	scorpionceau_des_dunes = {
+		m1 = "piqure",
+		allure = "trot",
+		cone = {
+			variante = "balayage",
+			effet = "poison",
 		},
 		charge = {
 			variante = "ruee",
