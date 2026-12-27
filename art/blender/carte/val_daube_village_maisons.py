@@ -128,11 +128,11 @@ def longere(m):
         m.crete(longere_hf, -14.5, 14.5)
     # fermes de charpente visibles de l'intérieur
     for x in (-13, -3.5, 6):
-        m.poutre("Wood", (x, y0 + .8, h - .3), (x, y1 - .8, h - .3), .9, 1.0, g=.05)
+        m.poutre("Wood", (x, y0 + .8, h - .3), (x, y1 - .8, h - .3), .9, 1.0, g=.05, col=True)
         for s in (-1, 1):
-            m.poutre("Wood", (x, s * 9, h), (x, 0, 23.8), .7, .9, haut=(1, 0, 0))
+            m.poutre("Wood", (x, s * 9, h), (x, 0, 23.8), .7, .9, haut=(1, 0, 0), col=True)
             m.poutre("Wood", (x, s * .4, h + 3), (x, s * 5.4, 15.2), .5)
-        m.poutre("Wood", (x, 0, h), (x, 0, 22), .8)
+        m.poutre("Wood", (x, 0, h), (x, 0, 22), .8, col=True)
     m.cheminee(-19.6, 0, 13, 31, 4.2, 3.6)
     # étable accolée
     a0, a1, b0, b1 = 15, 28, -8, 8.5
@@ -146,10 +146,14 @@ def longere(m):
             m.poutre("Wood", (x, .1, 0), (x, .1, 8), .7)
         m.poutre("Wood", (3.2, .1, 7.9), (10.3, .1, 7.9), .8, .9, g=.04)
         m.bx("Charbon", po[0], .95, .3, 5.5, .1, 7.3)
-        for i in range(4):
-            m.bx("WoodB", po[0] + .1 + i * 1.33, .1, .4, 1.27, .28, 3.9 + m.u(0, .2))
-        for z in (1.2, 3.4):
-            m.bx("Trim", po[0] + .1, .02, z, 4.4, .09, .26)
+
+        def demi(v):        # battant du bas, le haut reste ouvert sur l'ombre et la paille
+            for i in range(4):
+                v.bx("WoodB", .05 + i * 1.33, 0, .1, 1.27, .28, 3.9 + v.u(0, .2))
+            v.bx("WoodB", .05, .2, .5, 5.2, .1, .6), v.bx("WoodB", .05, .2, 2.9, 5.2, .1, .6)
+            for z in (.9, 3.1):
+                v.bx("Trim", .05, -.08, z, 4.4, .09, .26)
+        m.vantail("etable", po[0] + .05, .1, po[2], 5.4, 4.1, 1, demi, ouvrable=False)
         for k in range(26 if not m.lod else 0):
             m.feuille("Paille", (m.u(4, 9.4), .5, .4), (m.u(-1, 1), m.u(-1.4, -.2), m.u(.05, .5)), (0, 0, 1), m.u(.8, 1.5), .13)
     with cote(m, "E", a0, a1, b0, b1) as L:
@@ -362,7 +366,7 @@ def colombage(m):
     dalles(m, [(0, -14.4, 1.4), (.8, -17.4, 1.2)])
 
 
-@modele("maison_colombage_interieur", "Haute maison : cuisine et table en bas, escalier, chambre et métier à l'étage.", dict(AccentB=(196, 150, 70), _alias=ALIAS_INTERIEUR), "maison_colombage", False)
+@modele("maison_colombage_interieur", "Haute maison : cuisine et table en bas, escalier, chambre et métier à l'étage.", dict(AccentB=(196, 150, 70), _alias=dict(ALIAS_INTERIEUR, Accent="Cloth")), "maison_colombage", False)
 def colombage_int(m):
     _haute_def(m)
     tr = (5.6, 9.6, -8.5, 6.8)
@@ -402,8 +406,8 @@ def colombage_int(m):
         metier(m, 1.8, -7.6, 0)
         m.etagere(4.6, 11.5, 5, 4, 1)
     # charpente et sous-pente fermée
-    m.plafond(-11.6, 11.6, -11.6, 11.6, 28.6, 4.6, 1.0, col=False)
-    m.point("habitant_table", -5.6, 1.8, .6)
+    m.plafond(-11.6, 11.6, -11.6, 11.6, 28.6, 4.6, 1.0)
+    m.point("habitant_table", -4.2, -2.6, .6)
     m.point("etage", 0, -4, 15)
     m.point("metier", 1.8, -4.4, 15)
 
@@ -436,7 +440,7 @@ def equerre(m):
     h = 13
     # corps principal, long de X
     A = (-16, 16, -2, 14)
-    m.col((0, 6, 9), (32, 16, 18)), m.col((-8, -9, 9), (16, 18, 18))
+    m.col((0, 6, 6.6), (32, 16, 13.2)), m.col((-8, -10, 6.4), (16, 16, 12.8))
     m.masse = True
     po, f1 = (20.5, 25.2, .5, 9), (27, 30.6, 4, 8)
     with cote(m, "S", *A) as L:
@@ -478,13 +482,13 @@ def equerre(m):
         m.deux_pans(-18, 5, -8, 8, h - .2, 27, 2, 1.9)
     # galerie d'angle
     m.versant((0, -9.6, 9.6), (17.4, -9.6, 9.6), (17.4, -1.6, 13.2), (0, -1.6, 13.2), 1.8, 2)
-    m.bx("StoneB", 0, -8.6, 0, 16.4, 6.8, .5)
+    m.bx("StoneB", 0, -8.6, 0, 16.4, 6.8, .5), m.col((8.2, -5.2, .2), (16.4, 6.8, .6))
     for x in (5.2, 10.6, 16):
-        m.poutre("Wood", (x, -8.4, .4), (x, -8.4, 9.6), .75, g=.04)
+        m.poutre("Wood", (x, -8.4, .4), (x, -8.4, 9.6), .75, g=.04, col=True)
         m.poutre("Wood", (x, -8.4, 7), (x - 2, -8.4, 9.5), .4)
         m.poutre("Wood", (x, -8.4, 7), (x + (2 if x < 16 else 0), -8.4, 9.5), .4)
         m.pierre("Stone", (x, -8.4, .5), (1.5, 1.5, 1))
-    m.poutre("Wood", (0, -8.4, 9.7), (17, -8.4, 9.7), .7, .8)
+    m.poutre("Wood", (0, -8.4, 9.7), (17, -8.4, 9.7), .7, .8, col=True)
     m.banc(13.4, -3.4, 4.6, 0, True, .5)
     m.tonneau(1.6, -4, .5), m.panier(13, -3.4, 2.6, "Fleur", .7)
     with m.a(8, -8.6, 9.2):
@@ -492,7 +496,7 @@ def equerre(m):
     # lucarne à fronton
     with m.a(9.5, -2.2, 0):
         f = (-1.7, 1.7, 15.6, 19)
-        m.mur("Wall", -2.6, 2.6, 13.6, 20, 5, [f])
+        m.mur("Wall", -2.6, 2.6, 13.6, 20, 5, [f]), m.col((0, 2.5, 16.8), (5.2, 5, 6.4))
         m.fenetre(*f), m.pignon("Wall", -2.6, 2.6, 20, 23, 4)
         with m.a(0, 0, 0, 90):
             m.deux_pans(0, 7, -2.6, 2.6, 20, 23.2, 1, 1, rang=1.4, larg=1.5, chevrons=False)
@@ -513,7 +517,7 @@ def perron(m):
     m.deforme = penche(20, .6, 15, .25, 11)
     A, h, e = (-14, 14, -10, 10), 22, 9
     m.masse = True
-    m.col((0, 0, 14), (28, 20, 28))
+    m.col((0, 0, h / 2), (28, 20, h))
     po, ca = (17, 21.6, e, e + 8.6), (4, 9.4, 0, 6.2)
     fs = [(4.6, 8.6, e + 3.4, e + 8), (11, 14.4, e + 3.4, e + 8)]
     with cote(m, "S", *A) as L:
@@ -531,17 +535,22 @@ def perron(m):
         for s in (-1, 1):
             for k in range(3):
                 m.bx("StoneB", cx + s * (r + .55) - .6, -.35, k * 1.2, 1.2, .8, 1.14, .04)
-        for i in range(5):
-            m.bx("Wood", ca[0] + i * 1.08, .55, 0, 1.02, .3, 6.1)
-        m.poutre("WoodB", (ca[0] - .1, .35, 2.3), (ca[1] + .1, .35, 2.5), .35, .65, g=.04)
-        for i in range(12):
-            m.anneau("Trim", (4.6 + i * .37, .12 - .06 * (i % 2), 3.3 - .7 * math.sin(math.pi * i / 11)), .2, .055, 7, 4, "Y" if i % 2 else "Z")
-        m.bc("Trim", 6.7, .1, 2.35, .7, .3, .85)
+
+        def cave(v):        # gonds en (ca[0], .55)
+            for i in range(5):
+                v.bx("Wood", i * 1.08, 0, 0, 1.02, .3, 6.1)
+            v.bx("Wood", .02, .28, .02, 5.36, .1, 6.06)
+            v.poutre("WoodB", (-.1, -.2, 2.3), (5.5, -.2, 2.5), .35, .65, g=.04)
+            for i in range(12):
+                v.anneau("Trim", (.6 + i * .37, -.43 - .06 * (i % 2), 3.3 - .7 * math.sin(math.pi * i / 11)), .2, .055, 7, 4, "Y" if i % 2 else "Z")
+            v.bc("Trim", 2.7, -.45, 2.35, .7, .3, .85)
+        m.vantail("cave_barree", ca[0], .55, 0, 5.4, 6.1, 1, cave, ouvrable=False)
         # perron : palier et volée vers la droite
         m.bx("Stone", 15.4, -5, 0, 7.6, 5, e - .1), m.bx("StoneB", 15.2, -5.2, e - .3, 8, 5.2, .3)
         n = 9
         for i in range(n):
             z = e - (i + 1) * e / (n + 1)
+            m.col((23.75 + i * 1.5, -2.5, (z - .3) / 2), (1.5, 4.6, z - .3))
             m.bx("Stone", 23 + i * 1.5, -4.8, 0, 1.51, 4.6, z - .28), m.bx("StoneB", 22.95 + i * 1.5, -5.05, z - .3, 1.75, 4.9, .3, .03)
         m.col((19.2, -2.5, e / 2), (7.6, 5, e)), m.col_rampe((23 + n * 1.5 + .6, -2.6, 0), (23, -2.6, e), 4.6)
         for a, b in (((15.6, -4.8, e), (22.8, -4.8, e)), ((22.8, -4.8, e), (23 + n * 1.5, -4.8, .9))):
@@ -550,8 +559,8 @@ def perron(m):
             for i in range(k + 1):
                 p = a.lerp(b, i / k)
                 m.poutre("Wood", tuple(p), (p.x, p.y, p.z + 3.4), .34)
-            m.poutre("Wood", (a.x, a.y, a.z + 3.4), (b.x, b.y, b.z + 3.4), .3, .4)
-            m.poutre("Wood", (a.x, a.y, a.z + 1.8), (b.x, b.y, b.z + 1.8), .2, .3)
+            m.poutre("Wood", (a.x, a.y, a.z + 3.4), (b.x, b.y, b.z + 3.4), .3, .4, col=True)
+            m.poutre("Wood", (a.x, a.y, a.z + 1.8), (b.x, b.y, b.z + 1.8), .2, .3, col=True)
         m.tonneau(24.6, -6.6), m.panier(16.6, -4, e, "Fleur", .8)
     for c, fs in (("E", [(8, 12, e + 3.4, e + 8)]), ("N", [(5, 9, e + 3.4, e + 8), (19, 23, e + 3.4, e + 8)]), ("O", [(4, 8, e + 3.4, e + 8), (12, 14.4, 3, 5.6)])):
         with cote(m, c, *A) as L:
@@ -591,7 +600,7 @@ def ronde(m):
     n, R, h = 12, 10, 13
     w = 2 * R * math.tan(math.pi / n)
     m.masse = True
-    m.col((0, 0, 9), (18, 18, 18)), m.col((0, 0, 9), (18, 18, 18), 45)
+    [m.col((0, 0, 7.25), (w, 2 * R, 14.5), 30 * i) for i in range(n // 2)]
     for i in range(n):
         with m.a(0, 0, 0, 360 * i / n):
             with m.a(-w / 2, -R):
@@ -611,12 +620,13 @@ def ronde(m):
         return 31 - 1.42 * math.hypot(x, y, 1.6) + .35 * math.sin(math.atan2(y, x) * 3) + o
     m.chaume(13.2, 13.2, hf, 24, 24, 1.8, 13.1, fond=3.6)
     # bouquet de faîte lié
+    m.col((0, 0, 29.4), (3, 3, 4.6))
     m.tour("Paille", [(2.5, 27.2), (1.7, 28.9), (.8, 29.9), (.55, 30.6), (.95, 31.9), (.2, 32.2)], 12)
     m.anneau("Wood", (0, 0, 30.5), .62, .13, 10, 5), m.anneau("Wood", (0, 0, 28.7), 1.75, .1, 12, 4)
     for s in (-1, 1):   # porche
-        m.poutre("Wood", (s * 3.1, -13.4, 0), (s * 2.9, -13, 10.4), .6, g=.05)
-        m.poutre("Wood", (s * 3, -13.2, 10), (s * 3, -9.6, 10.2), .5)
-    m.poutre("Wood", (-3.6, -13.1, 10.3), (3.6, -13.1, 10.3), .6, .7, arc=.5)
+        m.poutre("Wood", (s * 3.1, -13.4, 0), (s * 2.9, -13, 10.4), .6, g=.05, col=True)
+        m.poutre("Wood", (s * 3, -13.2, 10), (s * 3, -9.6, 10.2), .5, col=True)
+    m.poutre("Wood", (-3.6, -13.1, 10.3), (3.6, -13.1, 10.3), .6, .7, arc=.5, col=True)
     with m.a(0, -13.1, 10.2):
         m.falot(1.15)
     m.cheminee(5.2, 5.2, 18, 31, 3, 2.8, 1)
@@ -628,7 +638,7 @@ def ronde(m):
         m.versant((-6.2, -2.2, 4.9), (6.2, -2.2, 4.9), (6.2, 1.8, 7.1), (-6.2, 1.8, 7.1), 1.4, 1.6, cle="WoodB", cle2="WoodB")
         for x in (-3.9, -1.3, 1.3, 3.9):
             ruche(m, x, 0, 2.5, .95)
-        m.col((0, 0, 3), (11.4, 2.4, 6))
+        m.col((0, 0, 2.2), (11.4, 2.4, 4.4))
     for x, y, r in ((7.6, -13.4, 1.6), (11.4, -9.4, 1.4), (-6.6, -14, 1.3)):
         m.touffe("Foliage", (x, y, .1), r, 34, 1.1, .8)
         for i in range(14 if not m.lod else 4):
@@ -645,7 +655,7 @@ def tisserands(m):
     m.deforme = penche(15, .7, 20, .28, 21)
     A, h1, h = (-18, 18, -6, 9), 13, 25.5
     m.masse = True
-    m.col((0, 1.5, 14), (36, 15, 28))
+    m.col((0, 1.5, h / 2 + .5), (36, 15, h + 1))
     po = (8, 12.8, .4, 8.8)
     fs = [(2, 6, 4, 8.4), (16, 20, 4, 8.4), (22, 26, 4, 8.4), (29, 33, 4, 8.4)]
     with cote(m, "S", *A) as L:
@@ -677,16 +687,16 @@ def tisserands(m):
     for x in (-17.4, 17.4):
         m.chaine(x, -5.4, 0, h1 - .4)
     # galerie
-    m.bx("WoodB", -18, -12, h1 - .5, 36, 6, .4)
+    m.bx("WoodB", -18, -12, h1 - .5, 36, 6, .4), m.col((0, -9, h1 - .5), (36, 6, .8))
     m.poutre("Wood", (-18.4, -11.6, h1 - 1), (18.4, -11.6, h1 - 1), .8, .9, g=.04)
     for i in range(6):
         x = lerp(-17.5, 17.5, i / 5)
-        m.poutre("Wood", (x, -11.6, 0), (x, -11.6, h - 3.3), .8, g=.04)
+        m.poutre("Wood", (x, -11.6, 0), (x, -11.6, h - 3.3), .8, g=.04, col=True)
         m.pierre("Stone", (x, -11.6, .5), (1.7, 1.7, 1.1))
         m.poutre("Wood", (x, -11.6, h - 6), (x + (2 if i < 5 else -2), -11.6, h - 3.4), .4, arc=.2)
         m.poutre("Wood", (x, -12.4, h1 - .9), (x, -5.8, h1 - .9), .5, .7)
     m.poutre("Wood", (-18.6, -11.6, h - 3.2), (18.6, -11.6, h - 3.2), .7, .8)
-    m.garde_corps((-10.5, -11.8), (17.6, -11.8), 3.4, h1 - .1, col=False, croix=True)
+    m.garde_corps((-10.5, -11.8), (17.6, -11.8), 3.4, h1 - .1, croix=True)
     # étoffes qui sèchent
     for i, cle in enumerate(("AccentB", "Cloth", "Accent", "AccentB", "Cloth", "AccentB")):
         x, wd, lg = -8.6 + i * 4.3, m.u(2.6, 3.4), m.u(6.4, 9.6)
@@ -702,6 +712,7 @@ def tisserands(m):
     for x, y, cle in ((-3, -17, "AccentB"), (1.6, -18.4, "Accent"), (5.8, -16.8, "Cloth")):
         m.tour("WoodB", [(1.5, 0), (1.85, 2.5), (1.65, 2.5), (1.6, 2.0)], 12, x, y)
         m.tour(cle, [(1.62, 2.12), (.02, 2.16)], 12, x, y, bouchons=False)
+        m.col((x, y, 1.25), (3.1, 3.1, 2.5))
         for q in (.5, 2.0):
             m.tour("Trim", [(1.53 + .13 * q, q - .1), (1.57 + .13 * q, q), (1.53 + .13 * q, q + .1)], 12, x, y, bouchons=False)
     m.poutre("WoodB", (1.2, -18.8, .8), (3, -17.4, 5.6), .16)
@@ -715,7 +726,9 @@ def ferme(m):
     m.deforme = penche(15, .8, 40, .3, 31)
     A, h1, h = (-36, -12, -9, 11), 13, 24
     m.masse = True
-    m.col((-24, 1, 13), (24, 20, 26)), m.col((8, 2, 11), (40, 22, 22))
+    m.col((-24, 1, h / 2), (24, 20, h))
+    # grange pleine, sauf un renfoncement de 4,5 studs derrière la porte charretière
+    m.col((8, 4.25, 7.75), (40, 17.5, 15.5)), m.col((-5.5, -6.75, 7.75), (13, 4.5, 15.5)), m.col((20.5, -6.75, 7.75), (15, 4.5, 15.5)), m.col((7, -6.75, 14.9), (12, 4.5, 1.6))
     po, fs = (9.6, 14.4, .5, 9), [(3, 7, 4.2, 8.6), (17, 21, 4.2, 8.6)]
     for c, f1, mo in (("S", [po] + fs, "croix"), ("O", [(4, 8, 4.2, 8.6), (12, 16, 4.2, 8.6)], "courbe"), ("N", [(4, 8, 4.2, 8.6), (15, 19, 4.2, 8.6)], "grille"), ("E", [], "echarpe")):
         with cote(m, c, *A) as L:
@@ -759,14 +772,17 @@ def ferme(m):
                 for x in (pc[0] - .4, pc[1] + .4):
                     m.poutre("Wood", (x, -.1, 0), (x, -.1, 14.6), 1.0, g=.05)
                 m.poutre("Wood", (pc[0] - 1.4, -.1, 14.6), (pc[1] + 1.4, -.1, 14.6), 1.1, 1.2, g=.05)
-                m.bx("Wood", pc[0], 4.5, 0, 12, .2, 14)
+                m.bx("Wood", pc[0], 4.5, 0, 12, .2, 14), m.bx("Wood", pc[0], .9, 14, 12, 3.8, .2)
+                m.bx("Wood", pc[0] - .2, .9, 0, .2, 3.8, 14), m.bx("Wood", pc[1], .9, 0, .2, 3.8, 14)
                 for s in (-1, 1):   # vantaux ouverts vers l'extérieur
-                    with m.a(pc[0] if s < 0 else pc[1], -.3, .3, -128 if s < 0 else -52):
+                    def grand(v, s=s):
                         for i in range(5):
-                            m.bx("Accent", .05 + i * 1.18, 0, m.u(0, .1), 1.12, .25, 13.3)
-                        for z in (2, 7, 12):
-                            m.bx("WoodB", .1, -.22 if s < 0 else .24, z, 5.7, .22, .7)
-                        m.poutre("WoodB", (.4, -.12 if s < 0 else .36, 2.4), (5.5, -.12 if s < 0 else .36, 11.8), .22, .6)
+                            v.bx("Accent", (.05 + i * 1.18) if s < 0 else -(.05 + i * 1.18) - 1.12, -.25, .3 + v.u(0, .1), 1.12, .25, 13.3)
+                        v.bx("Accent", .05 if s < 0 else -5.9, 0, .4, 5.85, .08, 13.1)
+                        for z in (2.3, 7.3, 12.3):
+                            v.bx("WoodB", .1 if s < 0 else -5.8, -.45, z, 5.7, .22, .7)
+                        v.poutre("WoodB", (-.4 * s, -.4, 2.7), (-5.5 * s, -.4, 12.1), .22, .6)
+                    m.vantail("grange_gauche" if s < 0 else "grange_droite", pc[0] if s < 0 else pc[1], -.3, 0, 5.95, 13.6, s, grand, 128, True, 6, 13.6, vers=-s)
                 m.touffe("Paille", (17, 2.4, 0), 2.6, 90, 1.5, 1.0), m.touffe("Paille", (21.6, 3, 0), 2.2, 60, 1.5, .9)
             if c == "E":
                 m.pignon("WoodB", 0, L, 14, 31, .8, coupe=23)
@@ -784,7 +800,7 @@ def ferme(m):
         return smin(33 - 1.2 * math.hypot(y, .9), 35 - 1.6 * max(0, x - 13), 3) + o
     m.mat["Chaume"] = ((182, 150, 100), "Grass", "chaume")
     with m.a(8, 2):
-        m.chaume(23, 14, hg, 38, 18, cle="Paille")
+        m.chaume(23, 14, hg, 38, 18, cle="Paille", dessous=True)
         m.crete(hg, -19.5, 13.5, cle="Paille")
     # cour : clôture, meule de foin, abreuvoir, charrette
     m.palissade([(-36, -11), (-36, -30), (-20, -30)], 3.4), m.palissade([(-8, -30), (28, -30), (28, -10)], 3.4)
@@ -792,9 +808,9 @@ def ferme(m):
         m.tour("Paille", [(4.0, 0), (4.6, 2), (4.2, 5), (2.6, 8), (.6, 9.8), (.1, 10.2)], 14, module=lambda a, t, z: 1 + .06 * math.sin(a * 5 + z))
         m.poutre("Wood", (0, 0, 9), (.2, 0, 12), .35)
         m.touffe("Paille", (0, 0, .2), 5, 50, 1.4, .25)
-        m.col((0, 0, 4), (7.4, 7.4, 8))
+        m.col((0, 0, 3), (7.2, 7.2, 6)), m.col((0, 0, 3), (7.2, 7.2, 6), 45), m.col((0, 0, 7.5), (4, 4, 3))
         m.echelle((-5.4, -1.4, 0), (-2.6, -.4, 7.4), 1.5, 6)
-    m.bc("StoneB", -28, -20, .9, 7, 2.6, 1.8, g=.08), m.bc("Trim", -28, -20, 1.75, 6.2, 1.8, .14)
+    m.col((-28, -20, .9), (7, 2.6, 1.8)), m.bc("StoneB", -28, -20, .9, 7, 2.6, 1.8, g=.08), m.bc("Trim", -28, -20, 1.75, 6.2, 1.8, .14)
     m.tonneau(-34, -11), m.sac(-21, -11), m.sac(-19.6, -11.6, 0, .9), m.caisse(-10.4, -11.4, 0, plein="Fleur")
     m.point("cour", 0, -20, 0), m.point("grange", 7, -11, 0)
 
@@ -814,7 +830,7 @@ def pigeonnier(m):
         return q
     m.deforme = d
     m.masse = True
-    m.col((8, .5, 9), (26, 17, 18)), m.col((-10.5, -1, 18), (11, 11, 36))
+    m.col((8, .5, 6.25), (26, 17, 12.5)), m.col((-10.5, -1, 10.6), (11, 11, 21.2)), m.col((-10.5, -1, 27.1), (11, 11, 11.8))
     po, fs = (4, 8.8, .5, 9), [(11.4, 15.4, 4, 8.4), (18.6, 22.6, 4, 8.4)]
     for c, ff in (("S", [po] + fs), ("E", [(6.5, 10.5, 4, 8.4)]), ("N", [(5, 9, 4, 8.4), (14, 18, 4, 8.4)])):
         with cote(m, c, *A) as L:
@@ -852,8 +868,9 @@ def pigeonnier(m):
     with m.a(21, 0, 0, 90):
         m.versant((-8.6, -8.2, 8.6), (9.6, -8.2, 8.6), (9.6, 0, 12), (-8.6, 0, 12), 1.8, 2)
         for x in (-7.6, .5, 8.6):
-            m.poutre("Wood", (x, -7.4, 0), (x, -7.4, 8.6), .7, g=.05)
+            m.poutre("Wood", (x, -7.4, 0), (x, -7.4, 8.6), .7, g=.05, col=True)
         m.poutre("Wood", (-8, -7.4, 8.5), (9.2, -7.4, 8.5), .6, .7)
+        m.col((0, -1, 4), (14, 1.7, 8))
         for z in (2, 4.4, 6.8):
             m.bc("WoodB", 0, -1, z, 14, 1.7, .22)
             for i in range(11 if not m.lod else 4):
@@ -875,7 +892,7 @@ def pigeonnier(m):
             a = math.pi * i / 6
             m.bc("StoneB", 1.35 * math.cos(a), -3.75, 2.0 + 1.35 * math.sin(a), .75, 1.0, .75, g=.06)
         m.bc("Trim", 0, -3.72, 2.1, 1.9, .5, 1.6), m.bc("Glow", 0, -3.95, 1.95, 1.3, .15, .8)
-        m.lumiere(0, -5, 2.4, 16, 1.2, (255, 150, 70)), m.col((0, 0, 3), (8, 8, 6)), m.point("fumee_four", 0, 0, 8)
+        m.lumiere(0, -5, 2.4, 16, 1.2, (255, 150, 70)), m.col((0, 0, 3), (6, 6, 6)), m.col((0, 0, 2), (6.6, 6.6, 4), 45), m.point("fumee_four", 0, 0, 8)
         m.buches(5, -1, 5, 3)
     m.tonneau(-3, -9.6), m.sac(19.4, -9.8), m.caisse(16.4, -10, plein="Cuivre")
     m.point("tour_de_potier", 25, -4, 0)

@@ -3,7 +3,7 @@
     sh tools/blender/file4.sh art/blender/carte/val_daube_nature.py -- --lot colosse            exporte un lot
     ... -- --only cloture_droite,meule_a        seulement ces modèles
     ... -- --vue colosse                        rendus de contrôle (dossier --dans, par défaut art/preview/carte)
-Lots : colosse, aube, sylve, campagne. Rendus lus depuis les GLB. Contrôle : val_daube_nature_controle.py.
+Lots : colosse, aube (tour, ferme, pont), lueurs, voiture, sylve. Rendus lus depuis les GLB. Contrôle : val_daube_nature_controle.py.
 """
 import os
 import sys
@@ -42,7 +42,7 @@ def lot_debout(only):
 
 
 LOTS = {"colosse": lot_colosse}
-for nom in ("lieux", "sylve", "campagne"):
+for nom in ("lieux", "lueurs", "voiture", "sylve", "campagne"):
     try:
         m = __import__(f"val_daube_nature_{nom}")
         LOTS.update(m.LOTS)
@@ -52,9 +52,12 @@ for nom in ("lieux", "sylve", "campagne"):
 if __name__ == "__main__":
     S.SORTIE = opt("--sortie", S.SORTIE)
     only = set(opt("--only").split(",")) if "--only" in A else None
-    if "--lot" in A or "--vue" not in A:
+    if "--lot" in A or not {"--vue", "--planche"} & set(A):
         for l in (opt("--lot").split(",") if "--lot" in A else LOTS):
             {**LOTS, "debout": lot_debout}[l](only)
     if "--vue" in A:
         import val_daube_nature_vues as VUES
         VUES.faire(opt("--vue").split(","), opt("--dans"))
+    if "--planche" in A:
+        import val_daube_nature_vues as VUES
+        VUES.planche_vues(opt("--planche").split(","), opt("--dans"))

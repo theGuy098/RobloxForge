@@ -1,0 +1,410 @@
+{
+ "abreuvoir_pre": {
+  "pieces": 6,
+  "triangles": 940,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bottes_foin": {
+  "pieces": 2,
+  "triangles": 7408,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "brouette_outils": {
+  "pieces": 6,
+  "triangles": 3091,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "cloture_bois_16": {
+  "pieces": 3,
+  "triangles": 1412,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "cloture_bois_16_LOD1": {
+  "pieces": 2,
+  "triangles": 228,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cloture_bois_16_LOD2": {
+  "pieces": 1,
+  "triangles": 228,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cloture_bois_32": {
+  "pieces": 3,
+  "triangles": 2620,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "cloture_bois_32_LOD1": {
+  "pieces": 2,
+  "triangles": 420,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cloture_bois_32_LOD2": {
+  "pieces": 1,
+  "triangles": 420,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cloture_bois_angle": {
+  "pieces": 3,
+  "triangles": 1114,
+  "envers": 0.0037,
+  "erreurs": []
+ },
+ "cloture_bois_angle_LOD1": {
+  "pieces": 2,
+  "triangles": 180,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "cloture_bois_angle_LOD2": {
+  "pieces": 1,
+  "triangles": 180,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "cloture_portail": {
+  "pieces": 4,
+  "triangles": 1256,
+  "envers": 0.0035,
+  "erreurs": []
+ },
+ "cloture_portail_LOD1": {
+  "pieces": 2,
+  "triangles": 192,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "cloture_portail_LOD2": {
+  "pieces": 1,
+  "triangles": 192,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cloture_portail_porte": {
+  "pieces": 3,
+  "triangles": 472,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cloture_portail_porte_LOD1": {
+  "pieces": 3,
+  "triangles": 280,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "cloture_portail_porte_LOD2": {
+  "pieces": 3,
+  "triangles": 196,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "cloture_tressee": {
+  "pieces": 3,
+  "triangles": 5232,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "cloture_tressee_LOD1": {
+  "pieces": 2,
+  "triangles": 1020,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cloture_tressee_LOD2": {
+  "pieces": 1,
+  "triangles": 12,
+  "envers": 0.0026,
+  "erreurs": []
+ },
+ "epouvantail_a": {
+  "pieces": 8,
+  "triangles": 5556,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "epouvantail_b": {
+  "pieces": 8,
+  "triangles": 5556,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "gerbes_ble": {
+  "pieces": 3,
+  "triangles": 2640,
+  "envers": 0.0026,
+  "erreurs": []
+ },
+ "haie_angle": {
+  "pieces": 6,
+  "triangles": 2592,
+  "envers": 0.0017,
+  "erreurs": []
+ },
+ "haie_angle_LOD1": {
+  "pieces": 4,
+  "triangles": 744,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "haie_angle_LOD2": {
+  "pieces": 3,
+  "triangles": 192,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "haie_bout": {
+  "pieces": 6,
+  "triangles": 1420,
+  "envers": 0.0021,
+  "erreurs": []
+ },
+ "haie_bout_LOD1": {
+  "pieces": 4,
+  "triangles": 400,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "haie_bout_LOD2": {
+  "pieces": 3,
+  "triangles": 124,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "haie_droite_32": {
+  "pieces": 6,
+  "triangles": 5296,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "haie_droite_32_LOD1": {
+  "pieces": 4,
+  "triangles": 1468,
+  "envers": 0.0025,
+  "erreurs": []
+ },
+ "haie_droite_32_LOD2": {
+  "pieces": 3,
+  "triangles": 352,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "haie_droite_a": {
+  "pieces": 6,
+  "triangles": 2536,
+  "envers": 0.0023,
+  "erreurs": []
+ },
+ "haie_droite_a_LOD1": {
+  "pieces": 4,
+  "triangles": 712,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "haie_droite_a_LOD2": {
+  "pieces": 3,
+  "triangles": 176,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "haie_droite_b": {
+  "pieces": 6,
+  "triangles": 2600,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "haie_droite_b_LOD1": {
+  "pieces": 4,
+  "triangles": 732,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "haie_droite_b_LOD2": {
+  "pieces": 3,
+  "triangles": 176,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "haie_trouee": {
+  "pieces": 6,
+  "triangles": 1748,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "haie_trouee_LOD1": {
+  "pieces": 4,
+  "triangles": 612,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "haie_trouee_LOD2": {
+  "pieces": 3,
+  "triangles": 192,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "meule_coiffee": {
+  "pieces": 5,
+  "triangles": 2480,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "meule_conique": {
+  "pieces": 4,
+  "triangles": 1628,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "meule_entamee": {
+  "pieces": 4,
+  "triangles": 1270,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "muret_angle": {
+  "pieces": 4,
+  "triangles": 5812,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "muret_angle_LOD1": {
+  "pieces": 2,
+  "triangles": 552,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_angle_LOD2": {
+  "pieces": 1,
+  "triangles": 24,
+  "envers": 0.0023,
+  "erreurs": []
+ },
+ "muret_bout": {
+  "pieces": 4,
+  "triangles": 2320,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "muret_bout_LOD1": {
+  "pieces": 2,
+  "triangles": 344,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_bout_LOD2": {
+  "pieces": 2,
+  "triangles": 92,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_droit_16": {
+  "pieces": 4,
+  "triangles": 5364,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "muret_droit_16_LOD1": {
+  "pieces": 2,
+  "triangles": 552,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_droit_16_LOD2": {
+  "pieces": 1,
+  "triangles": 12,
+  "envers": 0.0031,
+  "erreurs": []
+ },
+ "muret_droit_32": {
+  "pieces": 4,
+  "triangles": 10440,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "muret_droit_32_LOD1": {
+  "pieces": 2,
+  "triangles": 1044,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "muret_droit_32_LOD2": {
+  "pieces": 1,
+  "triangles": 12,
+  "envers": 0.0021,
+  "erreurs": []
+ },
+ "muret_echalier": {
+  "pieces": 5,
+  "triangles": 5768,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "muret_echalier_LOD1": {
+  "pieces": 3,
+  "triangles": 800,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "muret_echalier_LOD2": {
+  "pieces": 3,
+  "triangles": 272,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "parcelle_ble_coupe": {
+  "pieces": 5,
+  "triangles": 2166,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "parcelle_ble_mur": {
+  "pieces": 3,
+  "triangles": 1790,
+  "envers": 0.0022,
+  "erreurs": []
+ },
+ "parcelle_choux": {
+  "pieces": 3,
+  "triangles": 3742,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "parcelle_lin": {
+  "pieces": 3,
+  "triangles": 2710,
+  "envers": 0.0023,
+  "erreurs": []
+ },
+ "parcelle_sillons": {
+  "pieces": 2,
+  "triangles": 2620,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "parcelle_vignes": {
+  "pieces": 6,
+  "triangles": 3766,
+  "envers": 0.0021,
+  "erreurs": []
+ },
+ "ruches": {
+  "pieces": 6,
+  "triangles": 7024,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tas_de_bois": {
+  "pieces": 3,
+  "triangles": 9382,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

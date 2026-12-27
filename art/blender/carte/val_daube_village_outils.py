@@ -6,6 +6,8 @@ exports GLB, contrôle et rendus. Repère : 1 unité = 1 stud, Z vers le haut, f
 
 `teintes["_alias"] = {source: pièce}` fond plusieurs matières dans une seule pièce (un MeshPart). La couleur de chaque source est
 gardée aux sommets (COLOR_0, sRGB direct) : couleur vue = couleur de la pièce (manifeste) x couleur du sommet.
+`porte()` et `vantail()` ne soudent jamais un battant : il part dans `m.vantaux` et devient un GLB à part, origine sur les gonds, au sol.
+Murs, pans de toit, chaume, pignons et souches posent eux-mêmes leurs boîtes de collision ; `finir()` les décale comme le maillage.
 `finir()` retourne vers l'extérieur chaque îlot de faces ; tout ce qui est mince passe par `toile()`, qui lui donne une épaisseur.
 """
 import json
@@ -65,25 +67,28 @@ MATIERES = {
     "Or": ((236, 184, 74), "Metal", "metal_brosse", "or : une seule chose"),
     "Charbon": ((40, 37, 36), "Slate", "pierre_sombre", "charbon, suie"),
     "Bronze": ((150, 112, 62), "Metal", "metal_martele", "bronze de cloche"),
-    "Papier": ((240, 216, 168), "Fabric", None, "papier de lanterne"),
+    "Papier": ((240, 216, 168), "SmoothPlastic", None, "papier, cire, pages, pain, fleurs : tout ce qui n'a pas de trame"),
+    "Cire": ((222, 208, 180), "SmoothPlastic", None, "cire de bougie, feuilles de papier, pages, faïence"),
     "Pain": ((198, 138, 72), "SmoothPlastic", None, "pain, farine, fromage"),
 }
 
 # Fusions par matière (`teintes["_alias"]`), communes aux villages du Val d'Aube. La couleur propre de chaque source reste aux sommets.
-_TISSU = {k: "Foliage" for k in ("FoliageB", "Fleur", "Cloth", "AccentB", "Papier", "Pain", "Cuir")}
+_TISSU = {k: "Foliage" for k in ("FoliageB", "Fleur", "Cloth", "AccentB", "Papier", "Cire", "Pain", "Cuir")}
 _BASE = dict(StoneB="Stone", Charbon="Stone", WallB="Wall", Terre="Wall", RoofB="Roof", Glow="Glass")
 # maisons, six pièces : Stone, Wall, Roof, Wood, Foliage (plantes, fleurs, linge), Glass
 ALIAS_CHAUME = dict(_BASE, **_TISSU, Cuivre="Wall", Paille="Roof", WoodB="Wood", Accent="Wood", Trim="Wood", Etain="Wood", Sol="Wood")
 ALIAS_BARDEAU = dict(_BASE, **_TISSU, Cuivre="Wall", Paille="Foliage", WoodB="Roof", Accent="Roof", Trim="Wood", Etain="Wood", Sol="Roof")
-# intérieurs, six pièces : StoneB, WoodB, Wood, Trim (métaux), Cloth (tissus, pain, papier), Glow
+# intérieurs, sept pièces : StoneB, WoodB, Wood, Trim (métaux), Cloth (tissus, cuir, paille), Papier (papier, cire, pages, pain, plantes), Glow
 ALIAS_INTERIEUR = dict(Stone="StoneB", Charbon="StoneB", Wall="StoneB", WallB="StoneB", Sol="WoodB", Accent="WoodB", Roof="WoodB", RoofB="WoodB", Etain="Trim",
-                       Or="Trim", Cuivre="Trim", Glass="Glow", **{k: "Cloth" for k in ("AccentB", "Paille", "Pain", "Cuir", "Foliage", "FoliageB", "Fleur", "Papier", "Terre")})
+                       Or="Trim", Cuivre="Trim", Glass="Glow", **{k: "Cloth" for k in ("AccentB", "Paille", "Cuir", "Terre")},
+                       **{k: "Papier" for k in ("Cire", "Pain", "Foliage", "FoliageB", "Fleur")})
 # bâtiments uniques, huit pièces au plus : métaux (Trim) et tissus (Cloth) à part
-_UNIQUE = dict(Trim="Trim", Etain="Trim", Cuivre="Trim", AccentB="Cloth", Cuir="Cloth", Papier="Cloth", Cloth="Cloth")
+_UNIQUE = dict(Trim="Trim", Etain="Trim", Cuivre="Trim", AccentB="Cloth", Cuir="Cloth", Cloth="Cloth")
+LISSE = dict(Foliage=((92, 124, 62), "SmoothPlastic", None))      # Foliage reçoit aussi papier, cire et pains : pas de trame
 ALIAS_UNIQUE_CHAUME = {k: v for k, v in dict(ALIAS_CHAUME, **_UNIQUE).items() if k != v}
 ALIAS_UNIQUE_BARDEAU = {k: v for k, v in dict(ALIAS_BARDEAU, **_UNIQUE, Paille="Cloth").items() if k != v}
-# décors de fête, huit pièces au plus : Wood, Cloth, Trim, Foliage (plantes, fleurs, fruits, pains), Glow, Stone, Roof, Wall
-ALIAS_FETE = dict(StoneB="Stone", WallB="Wall", RoofB="Roof", WoodB="Wood", Terre="Wood", Accent="Cloth", AccentB="Cloth", Papier="Cloth", Paille="Cloth", Cuir="Cloth",
+# décors de fête, huit pièces au plus : Wood, Cloth, Trim, Foliage (plantes, fleurs, fruits, pains, papier, cire ; sans trame), Glow, Stone, Roof, Wall
+ALIAS_FETE = dict(StoneB="Stone", WallB="Wall", RoofB="Roof", WoodB="Wood", Terre="Wood", Accent="Cloth", AccentB="Cloth", Papier="Foliage", Cire="Foliage", Paille="Cloth", Cuir="Cloth",
                   Etain="Trim", Charbon="Trim", Cuivre="Trim", Pain="Foliage", Fleur="Foliage", FoliageB="Foliage", Glass="Glow")
 BARDEAU = dict(Roof=((132, 104, 78), "Wood", "bois"), RoofB=((108, 92, 72), "Wood", "bois"))
 
@@ -91,7 +96,7 @@ BARDEAU = dict(Roof=((132, 104, 78), "Wood", "bois"), RoofB=((108, 92, 72), "Woo
 FEUILLAGE = {"Foliage", "FoliageB", "Fleur"}     # cartes de feuilles : deux faces, sans épaisseur
 # nuance d'un îlot à l'autre (planche, bardeau, pierre) : rien n'est d'une seule couleur
 NUANCE = {"Roof": .2, "RoofB": .16, "Wood": .12, "WoodB": .18, "Stone": .16, "StoneB": .12, "Accent": .12, "Cloth": .06, "Foliage": .28,
-          "FoliageB": .2, "Fleur": .22, "Pain": .18, "Paille": .14, "Papier": .05, "Cuivre": .1, "Terre": .12}
+          "FoliageB": .2, "Fleur": .22, "Pain": .18, "Paille": .14, "Papier": .05, "Cire": .05, "Cuivre": .1, "Terre": .12}
 
 
 def smin(a, b, k):
@@ -114,7 +119,7 @@ class Modele:
         for k, v in teintes.items():
             self.mat[k] = v if isinstance(v[0], tuple) else (tuple(v), *self.mat[k][1:])
         self.groupes, self.T, self._pile = {}, Matrix.Identity(4), []
-        self.collisions, self.points, self.lumieres, self.portes = [], {}, [], []
+        self.collisions, self.points, self.lumieres, self.portes, self.vantaux = [], {}, [], [], []
         self.deforme = None
         self.masse = False  # vrai : les murs ne créent pas de collision (boîte unique posée à la main)
 
@@ -167,6 +172,7 @@ class Modele:
 
     def toile(self, cle, pts, faces, ep=0.09):
         """Nappe mince fermée (tissu, ruban, papier) : deux peaux et un ourlet. ep = épaisseur."""
+        ep = min(ep, .008) if self.lod > 1 else ep
         P = [Vector(p) for p in pts]
         N = [Vector() for _ in P]
         bord = {}
@@ -181,12 +187,13 @@ class Modele:
         k = len(P)
         Q = [tuple(p + n * ep / 2) for p, n in zip(P, N)] + [tuple(p - n * ep / 2) for p, n in zip(P, N)]
         F = [tuple(f) for f in faces] + [tuple(i + k for i in f)[::-1] for f in faces]
-        if self.lod < 2:
-            F += [(a + k, b + k, b, a) for a, b in bord if (b, a) not in bord]
+        ourlet = [(a + k, b + k, b, a) for a, b in bord if (b, a) not in bord]
+        F += ourlet if self.lod < 2 else ourlet[:1]     # au loin, un seul raccord : les deux peaux restent ou partent ensemble
         bm = self.bm(cle)
         vs = [bm.verts.new(self.T @ Vector(p)) for p in Q]
         for f in F:
-            bm.faces.new([vs[i] for i in f])
+            q = bm.faces.new([vs[i] for i in f])
+            q.tag = self.lod > 1        # sans ourlet, chaque peau garde son sens
         return vs
 
     def _echelle(self):
@@ -204,6 +211,67 @@ class Modele:
         rz, pente = math.atan2(-d.x, d.y), math.atan2(d.z, math.hypot(d.x, d.y))
         n = Matrix.Rotation(rz, 3, "Z") @ Matrix.Rotation(pente, 3, "X") @ Vector((0, 0, 1))
         self.collisions.append((tuple((a + b) / 2 - n * ep / 2), (largeur, d.length, ep), rz, pente))
+
+    def col_pan(self, e0, e1, r1, r0, ep=.8, monte=.33):
+        """Dalle inclinée sous un pan de toit (e0 -> e1 = égout, r0, r1 = haut) ; un trapèze est découpé en bandes."""
+        if self.lod:
+            return
+        e0, e1, r1, r0 = (self.T @ Vector(p) for p in (e0, e1, r1, r0))
+        x = (e1 - e0).normalized()
+        w0, w1 = (e1 - e0).length, (r1 - r0).length
+        n = max(1, math.ceil(abs(w0 - w1) / 4)) if abs(w0 - w1) > .6 else 1
+        v = ((r0 + r1) - (e0 + e1)) / 2
+        v -= x * v.dot(x)
+        rz, pente = math.atan2(x.y, x.x), math.atan2(v.z, math.hypot(v.x, v.y))
+        nor = x.cross(v).normalized() * self._echelle()
+        for i in range(n):
+            a, b = i / n, (i + 1) / n
+            t = (a + b) / 2
+            c = (e0.lerp(r0, t) + e1.lerp(r1, t)) / 2 + nor * monte
+            self.collisions.append((tuple(c), (lerp(w0, w1, t), v.length / n, ep * self._echelle()), rz, pente))
+
+    def col_champ(self, hf, lx, ly, ep=1.1, pas=4.2):
+        """Collision d'un toit défini par sa hauteur hf(x, y) sur ±lx, ±ly : dalles inclinées, réunies quand elles se prolongent."""
+        if self.lod:
+            return
+        nx, ny = max(4, round(2 * lx / pas)), 2 * max(2, round(ly / pas))
+        a, b = 2 * lx / nx, 2 * ly / ny
+        for j in range(ny):
+            suite = None
+            for i in range(nx + 1):
+                c = None
+                if i < nx:
+                    x, y = -lx + (i + .5) * a, -ly + (j + .5) * b
+                    h = [hf(x + p * a / 2, y + q * b / 2) for p, q in ((-1, 0), (1, 0), (0, -1), (0, 1))]
+                    c = (x, y, sum(h) / 4, (h[1] - h[0]) / a, (h[3] - h[2]) / b)
+                droit = c and abs(c[4]) >= 4 * abs(c[3])
+                if suite and droit and abs(c[2] - suite[2]) < .3 and abs(c[4] - suite[4]) < .12:
+                    suite[1] = c[0]
+                    continue
+                if suite:
+                    self._dalle((suite[0] + suite[1]) / 2, suite[3], suite[2], 0, suite[4], suite[1] - suite[0] + a, b, ep)
+                    suite = None
+                if droit:
+                    suite = [c[0], c[0], c[2], c[1], c[4]]
+                elif c:
+                    self._dalle(c[0], c[1], c[2], c[3], c[4], a, b, ep)
+
+    def _dalle(self, x, y, z, gx, gy, a, b, ep):
+        g = math.hypot(gx, gy)
+        if abs(gx) * 4 <= abs(gy):
+            gx = 0
+        elif abs(gy) * 4 <= abs(gx):
+            gy = 0
+        rz, p = (math.atan2(-gx, gy), math.atan(g)) if g > 1e-6 else (0.0, 0.0)
+        c, s = abs(math.cos(rz)), abs(math.sin(rz))
+        k = 1 if min(c, s) < 1e-3 else .8
+        n = Vector((math.sin(rz) * math.sin(p), -math.cos(rz) * math.sin(p), math.cos(p)))
+        self.col(Vector((x, y, z)) - n * ep / 2, ((a * c + b * s) * k, (a * s + b * c) * k / math.cos(p), ep), math.degrees(rz), p)
+
+    def col_seg(self, a, b, h, ep=.6, z=0.0):
+        """Boîte dressée le long d'un segment (barrière, mur bas)."""
+        d = (b[0] - a[0], b[1] - a[1])
+        self.col(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z + h / 2), (math.hypot(*d) + ep, ep, h), math.degrees(math.atan2(d[1], d[0])))
 
     def point(self, nom, x=0.0, y=0.0, z=0.0):
         self.points[nom] = [round(v, 2) for v in self.T @ Vector((x, y, z))]
@@ -237,8 +305,14 @@ class Modele:
             return self.bc(cle, *c, *t, rz)
         D.boite(self, cle, c, t, b, math.radians(rz), self.T, seg=1)
 
-    def poutre(self, cle, a, b, w, h=None, haut=(0, 0, 1), arc=0.0, g=0.0, n=None, fin=1.0):
-        """Pièce de bois de a vers b. arc = flèche (vers `haut`), fin = facteur de section au bout."""
+    def poutre(self, cle, a, b, w, h=None, haut=(0, 0, 1), arc=0.0, g=0.0, n=None, fin=1.0, col=False):
+        """Pièce de bois de a vers b. arc = flèche (vers `haut`), fin = facteur de section au bout. col = boîte de collision le long."""
+        if col and not self.lod:
+            A, B, e = self.T @ Vector(a), self.T @ Vector(b), self._echelle()
+            v = B - A
+            q = math.hypot(v.x, v.y)
+            rz, pente = (math.atan2(-v.x, v.y), math.atan2(v.z, q)) if q > .05 * v.length else (self.T.to_euler("XYZ").z, math.pi / 2)
+            self.collisions.append((tuple((A + B) / 2), (w * e, v.length, (h or w) * e), rz, pente))
         a, b, h = Vector(a), Vector(b), w if h is None else h
         d = b - a
         if d.length < 1e-4:
@@ -317,6 +391,9 @@ class Modele:
         mil = p + d * lg * 0.5 + Vector(nor).normalized() * lg * 0.08
         pts = [tuple(p), tuple(mil + s), tuple(p + d * lg), tuple(mil - s)]
         self.ajoute(cle, pts, ((0, 1, 2, 3),))
+        if cle not in FEUILLAGE:        # brins de paille : deux peaux à peine écartées
+            n = (Vector(pts[1]) - Vector(pts[0])).cross(Vector(pts[2]) - Vector(pts[0]))
+            pts = [tuple(Vector(q) - n.normalized() * .02) for q in pts]
         self.ajoute(cle, pts, ((3, 2, 1, 0),))
 
     def touffe(self, cle, c, r, n, taille, aplat=0.8):
@@ -406,9 +483,18 @@ class Modele:
         else:
             P = [(x0, z0), (x1, z0), (xf, zf)]
         n = len(P)
+        if not self.lod:        # bandes empilées
+            haut, wh = P[2][1], (P[2][0] - P[3][0]) if coupe else 0
+            k = max(2, math.ceil((x1 - x0 - wh) / 4.5))
+            for i in range(k):
+                q = (i + .5) / k
+                self.col(((lerp(x0, P[-1][0], q) + lerp(x1, P[2][0], q)) / 2, t / 2, lerp(z0, haut, q)), (lerp(x1 - x0, wh, q), t, (haut - z0) / k))
         pts = [(x, y, z) for y in (0, t) for x, z in P]
-        self.ajoute(cle, pts, [tuple(range(n))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)][1:])
-        self.ajoute(dedans or cle, pts[n:], [tuple(range(n))[::-1]])
+        F = [tuple(range(n))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
+        if self.lod or dedans in (None, cle):       # volume fermé d'un seul tenant
+            return self.ajoute(cle, pts, F + [tuple(range(n, 2 * n))[::-1]])
+        self.ajoute(cle, pts, F[:1] + F[2:])
+        self.ajoute(dedans, pts[n:], [tuple(range(n))[::-1]])
 
     def soubassement(self, x0, x1, h=1.6, saillie=0.45, cle="Stone", sauf=()):
         """Rang de grosses pierres au pied d'un mur (repère du mur), quelques-unes plus haut."""
@@ -418,8 +504,12 @@ class Modele:
         while x < x1 - 0.3:
             w = min(self.u(1.5, 3.2), x1 - x)
             hh = h * self.u(0.7, 1.15)
-            if not any(a - 0.2 < x + w / 2 < b + 0.2 for a, b in sauf):
-                self.pierre(cle, (x + w / 2, 0.05 - saillie * 0.35, hh / 2 - 0.05), (w * 0.99, saillie * 1.5, hh), g=0.07)
+            u, v = x, x + w
+            for a, b in sauf:       # rien ne déborde dans une porte
+                if u < b + .4 and v > a - .4:
+                    u, v = (u, a - .4) if a - .4 - u > v - b - .4 else (b + .4, v)
+            if v - u > .5:
+                self.pierre(cle, ((u + v) / 2, 0.05 - saillie * 0.35, hh / 2 - 0.05), ((v - u) * 0.99, saillie * 1.5, hh), g=0.07)
             x += w
 
     def chaine(self, x, y, z0, z1, l=1.7, cle="StoneB"):
@@ -440,8 +530,12 @@ class Modele:
 
         def piece(a, b, l=W, arc=0.0):
             self.poutre(cle, (a[0], -ep / 2 + 0.06, a[1]), (b[0], -ep / 2 + 0.06, b[1]), ep + 0.12 + self.u(-.05, .05), l * self.u(.9, 1.1), haut=(-(b[1] - a[1]), 0, b[0] - a[0]) if arc else (1, 0, 0) if abs(b[0] - a[0]) < 1e-3 else (0, 0, 1), arc=arc, g=0 if self.lod else g)
-        if bas:
-            piece((x0, z0 + W / 2), (x1, z0 + W / 2))
+        if bas:         # la sablière basse s'arrête aux portes
+            x = x0
+            for o in sorted(o for o in ouv if o[2] <= z0 + W * .8) + [(x1,)]:
+                if o[0] - x > .3:
+                    piece((x, z0 + W / 2), (o[0], z0 + W / 2))
+                x = o[1] if len(o) > 1 else x
         if haut:
             piece((x0, z1 - W / 2), (x1, z1 - W / 2), W * 1.15)
         zb, zt = z0 + (W if bas else 0), z1 - (W if haut else 0)
@@ -544,8 +638,8 @@ class Modele:
             self.bx(cle, .05, -.2 if s > 0 else .07, z - .16, w - .1, .13, .32)
             self.bx("Trim", 0, -.25 if s > 0 else .2, z - .06, w * .7, .06, .12)
 
-    def porte(self, x0, x1, z0, z1, t=1.0, cle="Accent", ouverte=0.0, seuil=True, gond=-1, nom="porte", marche=0.0, lanterne=True):
-        """Porte de planches ferrées ; ouverte = angle en degrés (vers l'intérieur)."""
+    def porte(self, x0, x1, z0, z1, t=1.0, cle="Accent", ouverte=0.0, seuil=True, gond=-1, nom="porte", marche=0.0, lanterne=True, ouvrable=None):
+        """Porte de planches ferrées ; ouverte = angle en degrés (vers l'intérieur). Le battant est livré à part (`vantail`)."""
         w, h = x1 - x0, z1 - z0
         f = 0.6
         if self.lod == 2:
@@ -555,27 +649,28 @@ class Modele:
         self.poutre("Wood", (x0 - .7, .1, z1 + .3), (x1 + .7, .1, z1 + .3), .8, .8, arc=0 if self.lod else .22, g=.03)
         if seuil:
             self.biseau("StoneB", ((x0 + x1) / 2, -.55, z0 - .16 + marche / 2), (w + 1.1, 2.0, .42), .1)
-        gx = x0 + .05 if gond < 0 else x1 - .05
-        with self.a(gx, t * .45, z0 + .06, (ouverte if gond < 0 else -ouverte)):
-            s = 1 if gond < 0 else -1
-            n = 1 if self.lod else 5
-            lw = w - .1
-            for i in range(n):
-                a = i * lw / n + .02
-                self.bx(cle, a if s > 0 else -a - lw / n + .04, -.14, self.u(0, .05), lw / n - .04, .28 + self.u(-.03, .03), h - .16)
-            if not self.lod:
-                for z in (h * .16, h * .5, h * .83):
-                    self.bx("Trim", 0 if s > 0 else -lw * .82, -.22, z - .13, lw * .82, .09, .26)
-                    self.bc("Trim", s * lw * .82, -.18, z, .34, .09, .34)
-                    for q in (.12, .4, .68):
-                        self.bc("Trim", s * lw * q, -.26, z, .13, .08, .13)
-                self.anneau("Trim", (s * lw * .86, -.32, h * .43), .26, .05, 8, 4, "Y")
-        if nom:
-            p = self.T @ Vector(((x0 + x1) / 2, -2.5, z0))
-            self.portes.append(dict(nom=nom, position=[round(v, 2) for v in p], largeur=round(w, 2), hauteur=round(h, 2)))
+        s = 1 if gond < 0 else -1
+        lw, lh = w - .1, h - .1
+        if not self.lod:        # garde le tirage au sort des versions précédentes
+            [self.u(0, 1) for _ in range(10)]
+        self.vantail(nom, x0 + .05 if gond < 0 else x1 - .05, t * .45, z0, lw, lh, s, lambda v: battant(v, cle, lw, lh, s), ouverte or 80, ouvrable, largeur=w, hauteur=h, forme=cle)
         if lanterne and not self.lod:
             with self.a(x1 + 1.5, 0, z0 + h * .82):
                 self.potence(1.3)
+
+    def vantail(self, nom, x, y, z, lw, lh, sens, dessin, angle=80, ouvrable=None, largeur=None, hauteur=None, rz=0.0, forme="", vers=None):
+        """Battant à part. Gonds en (x, y, z) du repère courant, z = sol. dessin(v) le dessine fermé, façade vers -Y, vers +X si sens > 0,
+        vers -X sinon. sens = signe de la rotation (vue de dessus, sens inverse des aiguilles) qui ouvre ; vers = côté du battant s'il diffère
+        (porte qui s'ouvre dehors). ouvrable=None : oui si le bâtiment se visite."""
+        vers = vers or sens
+        with self.a(x, y, z, rz):
+            if self.lod:
+                return dessin(self)
+            a = self.T.to_euler("XYZ").z
+            c = {k: tuple(v) for k, v in self.mat.items()}
+            self.vantaux.append(dict(nom=nom or "porte", pivot=self.T.translation.copy(), rz=a, sens=sens, vers=vers, angle=angle, dessin=dessin, mat=c, ouvrable=ouvrable,
+                                     cle=(round(lw, 2), round(lh, 2), vers, forme), largeur=largeur or lw, hauteur=hauteur or lh,
+                                     devant=self.T @ Vector((lw / 2 * (1 if vers > 0 else -1), -2.5 - y, 0))))
 
     def potence(self, lg=1.3, e=1.0):
         """Petite potence de fer et sa lanterne (repère du mur)."""
@@ -622,6 +717,7 @@ class Modele:
     # ---------------------------------------------------------------- toits
     def versant(self, e0, e1, r1, r0, rang=2.0, larg=2.2, ep=0.36, sous="WoodB", cle="Roof", cle2="RoofB", autre=0.16, epais=0.3):
         """Pan de bardeaux. e0 -> e1 = égout de gauche à droite vu du dehors ; r0, r1 = haut du pan au-dessus de e0, e1."""
+        self.col_pan(e0, e1, r1, r0)
         e0, e1, r1, r0 = (Vector(p) for p in (e0, e1, r1, r0))
         n = (e1 - e0).cross(((r0 + r1) - (e0 + e1)) / 2).normalized()
         L = (((r0 + r1) - (e0 + e1)) / 2).length
@@ -742,8 +838,16 @@ class Modele:
             self.faitage((a[0] - .3, ym, zf + .7), (b[0] + .3, ym, zf + .7), pente=(zf - ze) / (ym - y0))
         return zb
 
-    def chaume(self, lx, ly, hf, nx=38, ny=20, ep=1.7, coin=3.5, bruit=0.16, cle="Roof", meches=True, fond=3.2):
+    def chaume(self, lx, ly, hf, nx=38, ny=20, ep=1.7, coin=3.5, bruit=0.16, cle="Roof", meches=True, fond=3.2, dessous=False):
         """Toit de chaume : champ de hauteur hf(x, y) sur un rectangle aux coins ronds (demi-côtés lx, ly), bord épais et arrondi."""
+        if coin < .8 * min(lx, ly):
+            self.col_champ(hf, lx, ly)
+        else:       # toit rond : douze secteurs, quatre rangs
+            for i in range(12):
+                a, b = TAU * i / 12, TAU * (i + 1) / 12
+                for r0, r1 in ((1.04, .82), (.82, .6), (.6, .34), (.34, .06)):
+                    P = [(lx * r * math.cos(t), ly * r * math.sin(t)) for r, t in ((r0, a), (r0, b), (r1, b), (r1, a))]
+                    self.col_pan(*[(x, y, sum(hf(*q) for q in (P[:2] if k < 2 else P[2:])) / 2) for k, (x, y) in enumerate(P)], ep=1.5, monte=-.7)
         if self.lod:
             nx, ny = max(8, nx // 3), max(8, ny // 3)
         gr = Vector((self.u(0, 50), self.u(0, 50), 0))
@@ -790,6 +894,11 @@ class Modele:
                 q = (k + 1) % N
                 faces.append((an[k], an[q], prev[q], prev[k]))
             prev = an
+        if dessous:         # doublure sous la paille, de la sous-face jusqu'au faîte
+            f = [len(pts) + k for k in range(N)]
+            xm = max(abs(pts[k][0]) for k in prev) - .5
+            pts += [(max(-xm, min(xm, pts[k][0])), 0, hf(max(-xm, min(xm, pts[k][0])), 0) - ep) for k in prev]
+            faces += [(f[k], f[(k + 1) % N], prev[(k + 1) % N], prev[k]) for k in range(N)]
         self.ajoute(cle, pts, faces)
         if meches and not self.lod:
             for _ in range(int(N * 1.3)):
@@ -838,6 +947,7 @@ class Modele:
     def cheminee(self, x, y, z0, z1, w=3.4, d=3.0, pots=2, cle="Stone"):
         """Souche en assises irrégulières, dalle de couronnement et mitres de terre cuite."""
         z, i = z0, 0
+        self.col((x, y, (z0 + z1) / 2 + .2), (w * 1.02, d * 1.02, z1 - z0 + .4))
         n = 2 if self.lod else max(3, int((z1 - z0) / 2.2))
         for i in range(n):
             h = (z1 - z0) / n
@@ -861,6 +971,8 @@ class Modele:
     def tonneau(self, x, y, z=0.0, r=1.05, h=2.7, couche=0.0, plein=None):
         m = Matrix.Rotation(math.radians(90), 4, "X") if couche else Matrix.Identity(4)
         with self.a(x, y, z, couche, m):
+            if not couche:
+                self.col((0, 0, h / 2), (r * 1.7, r * 1.7, h))
             self.tour("WoodB", [(r * .8, 0), (r * .95, h * .25), (r, h * .5), (r * .95, h * .75), (r * .8, h), (r * .72, h), (r * .72, h - .12)], 12)
             if not self.lod:
                 for q in (.1, .3, .7, .9):
@@ -872,6 +984,7 @@ class Modele:
     def caisse(self, x, y, z=0.0, t=(2, 1.6, 1.5), rz=0.0, plein=None):
         with self.a(x, y, z, rz):
             a, b, c = t
+            self.col((0, 0, c / 2), (a, b, c))
             if self.lod:
                 return self.bc("WoodB", 0, 0, c / 2, a, b, c)
             self.bc("WoodB", 0, 0, .15, a - .1, b - .1, .2)
@@ -899,6 +1012,7 @@ class Modele:
     def sac(self, x, y, z=0.0, e=1.0, ouvert=None):
         with self.a(x, y, z, self.u(0, 360), e=e):
             j = [self.u(.9, 1.1) for _ in range(9)]
+            self.col((0, 0, .9), (1.5, 1.5, 1.8))
             self.tour("Cloth", [(.55, 0), (.85, .3), (.92, .9), (.72, 1.5), (.42 if not ouvert else .62, 1.8), (.52 if not ouvert else .7, 2.05)], 9,
                       module=lambda a, t, h: j[int(a / TAU * 9 + .5) % 9], bouchons=not ouvert)
             if ouvert:
@@ -925,6 +1039,7 @@ class Modele:
     def buches(self, x, y, w, h, prof=2.2, rz=0.0):
         """Bûcher : rangées de rondins, bouts clairs vers -Y."""
         with self.a(x, y, 0, rz):
+            self.col((w / 2, prof / 2, h / 2), (w + .6, prof, h))
             if self.lod:
                 return self.bx("Wood", 0, 0, 0, w, prof, h)
             r, z, k = .42, .42, 0
@@ -954,6 +1069,7 @@ class Modele:
     def clayonnage(self, pts, h=3.0, pas=1.5):
         """Clôture d'osier tressé le long d'une ligne brisée (chaque segment)."""
         for a, b in zip(pts, pts[1:]):
+            self.col_seg(a, b, h)
             a, b = Vector((*a, 0)), Vector((*b, 0))
             L = (b - a).length
             n = max(1, round(L / pas))
@@ -976,6 +1092,7 @@ class Modele:
         """Barrière rustique : pieux et deux lisses."""
         for a, b in zip(pts, pts[1:]):
             L = math.dist(a, b)
+            self.col_seg(a, b, h)
             n = max(1, round(L / 4))
             for i in range(n + 1):
                 x, y = lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n)
@@ -1017,6 +1134,7 @@ class Modele:
 
     def banc(self, x, y, lg=6, rz=0.0, dossier=False, z=0.0):
         with self.a(x, y, z, rz):
+            self.col((0, 0, 1.05), (lg, 1.1, 2.1))
             for k in ((-.28, .3) if not self.lod else (0,)):
                 self.bc("WoodB", 0, k, 2.0, lg, .52 if not self.lod else 1.1, .26, g=.025)
             for s in (-1, 1):
@@ -1050,6 +1168,7 @@ class Modele:
 
     def tabouret(self, x, y, z=0.0, h=1.9, r=.72):
         with self.a(x, y, z, self.u(0, 120)):
+            self.col((0, 0, h / 2), (r * 1.7, r * 1.7, h))
             self.tour("WoodB", [(r * .92, h - .26), (r, h - .16), (r, h - .04), (r * .9, h)], 10)
             for i in range(3):
                 a = TAU * i / 3
@@ -1057,6 +1176,7 @@ class Modele:
 
     def chaise(self, x, y, rz=0.0, z=0.0, cle="Paille"):
         with self.a(x, y, z, rz):
+            self.col((0, 0, 1.05), (1.6, 1.6, 2.1)), self.col((0, .82, 3.1), (1.6, .4, 2.2))
             for sx in (-1, 1):
                 self.poutre("Wood", (sx * .7, -.7, 0), (sx * .7, -.7, 1.9), .22)
                 self.poutre("Wood", (sx * .7, .7, 0), (sx * .72, .92, 4.3), .22)
@@ -1071,7 +1191,7 @@ class Modele:
             self.tour("Cuivre", [(r * .8, r * 1.18), (.02, r * 1.2)], 10, x, y, z, bouchons=False)
         self.anneau("Trim", (x, y, z + r * 1.3), r * .9, .05, 10, 4, "Y", 0, math.pi)
 
-    def bougie(self, x, y, z, h=.7, cle="Cloth", allume=True):
+    def bougie(self, x, y, z, h=.7, cle="Cire", allume=True):
         self.tour("Trim", [(.38, 0), (.4, .08), (.14, .12), (.14, .3)], 8, x, y, z)
         self.tour(cle, [(.13, .1), (.13, .1 + h), (.05, .14 + h)], 7, x, y, z)
         if allume:
@@ -1125,7 +1245,7 @@ class Modele:
                         g = self.rng.randrange(5)
                         p = (q, -prof * .5, zz + .1)
                         if g == 0:
-                            self.cruche(*p, self.u(.55, .8), self.rng.choice(("Cuivre", "Cloth", "StoneB")))
+                            self.cruche(*p, self.u(.55, .8), self.rng.choice(("Cuivre", "Cire", "StoneB")))
                         elif g == 1:
                             self.bol(*p, .36)
                             self.bol(p[0], p[1], p[2] + .16, .33, "WoodB")
@@ -1256,7 +1376,7 @@ class Modele:
             if b - a > .05 and d - c > .05:
                 self.bx(cle, a, c, z0, b - a, d - c, .35)
                 if col:
-                    self.col(((a + b) / 2, (c + d) / 2, z - .5), (b - a, d - c, 1))
+                    self.col(((a + b) / 2, (c + d) / 2, z - .5), (b - a + .3, d - c + .3, 1))      # recouvrement : la déformation écarte un peu les boîtes
         if axe == "Y":
             n = round((x1 - x0) / pas)
             for i in range(1, n):
@@ -1280,22 +1400,22 @@ class Modele:
             self.tour(papier, prof if not fin else prof[::2] + [prof[-1]], 8 if fin else 24,
                       module=None if fin else (lambda a, t, h: 1 - .07 * (1 - abs(math.cos(a * 4)) ** .6)), bouchons=False)
             if fin:
-                self.tour("Paille", [(.45, z - .05), (.48, z), (.45, z + .06)], 8, bouchons=False)
+                self.tour("Paille", [(.45, z - .12), (.5, z - .06), (.45, z - .015), (.4, z - .06), (.45, z - .12)], 8, bouchons=False)
                 return
             for i in range(8):
                 a = TAU * i / 8
-                self.tube("Paille", [((r + .012) * math.cos(a), (r + .012) * math.sin(a), h) for r, h in prof[:-1]], .022, 3)
-            self.anneau("Paille", (0, 0, z), .45, .05, 16, 5)
-            self.anneau("Paille", (0, 0, z + 1.15), .865, .02, 16, 3)
+                self.tube("Paille", [((r + .033) * math.cos(a), (r + .033) * math.sin(a), h) for r, h in prof[:-1]], .018, 3)      # osier posé sur le papier, sans le traverser
+            self.anneau("Paille", (0, 0, z - .065), .45, .05, 16, 5)
+            self.anneau("Paille", (0, 0, z + 1.15), .915, .018, 16, 3)
             for i in range(4):
                 a = TAU * i / 4 + .4
                 self.poutre("Trim", (.44 * math.cos(a), .44 * math.sin(a), z), (.13 * math.cos(a), .13 * math.sin(a), .16), .025)
             self.tour("Etain", [(.07, 0), (.17, .05), (.19, .17), (.15, .17), (.12, .09)], 10)
-            self.tour("Cloth", [(.14, .1), (.12, .2), (.02, .21)], 8, bouchons=False)
+            self.tour("Cire", [(.14, .1), (.12, .2), (.02, .21)], 8, bouchons=False)
             if allumee:
                 self.flamme(0, 0, .2, .3, .08)
             # couture d'étain : une déchirure recousue
-            P = [(.875 * math.cos(-1.9 + q * .25), .875 * math.sin(-1.9 + q * .25), z + .75 + q * .62 + .07 * math.sin(q * 9)) for q in (0, .2, .4, .6, .8, 1)]
+            P = [(.9 * math.cos(-1.9 + q * .25), .9 * math.sin(-1.9 + q * .25), z + .75 + q * .62 + .07 * math.sin(q * 9)) for q in (0, .2, .4, .6, .8, 1)]
             self.tube("Etain", P, .026, 4)
             for p in P[1:-1]:
                 self.poutre("Etain", (p[0], p[1], p[2] - .08), (p[0] * 1.01, p[1] * 1.01, p[2] + .08), .03)
@@ -1356,6 +1476,17 @@ class Modele:
     def finir(self, plafond=None, couleurs=None):
         """Oriente, déforme (murs et faîtes jamais droits), triangule, fond les matières par pièce. Rend {pièce: triangles}.
         plafond = triangles gardés (les plus petits îlots partent) ; couleurs = {pièce: rgb} imposées aux versions lointaines."""
+        if self.deforme:
+            def suit(c, t, a, p):       # une boîte droite garde ses deux bouts sur le maillage déformé
+                if c[2] <= .8:
+                    return c, t, a, p
+                if p:
+                    return tuple(self.deforme(Vector(c))), t, a, p
+                b, h = (self.deforme(Vector((c[0], c[1], c[2] + s * t[2] / 2))) for s in (-1, 1))
+                return tuple((b + h) / 2), (t[0], t[1], h.z - b.z), a, p
+            self.collisions = [suit(*q) for q in self.collisions]
+            for v in self.vantaux:
+                v["pivot"] = self.deforme(v["pivot"])
         lots = []
         rt = self.rng_teinte
         for cle, bm in list(self.groupes.items()):
@@ -1413,6 +1544,26 @@ class Modele:
             bm.normal_update()
             self.groupes[cle], r[cle] = bm, len(bm.faces)
         return r
+
+
+def battant(v, cle, lw, lh, s, n=5):
+    """Battant de planches ferrées, fermé : gonds à l'origine, au sol ; planches vers +X (s > 0) ou -X. Barres et clenche au dos."""
+    n = 1 if v.lod else n
+    for i in range(n):
+        a = i * lw / n + .02
+        v.bx(cle, a if s > 0 else -a - lw / n + .04, -.14, .06 + v.u(0, .05), lw / n - .04, .28 + v.u(-.03, .03), lh - .1)
+    if v.lod:
+        return
+    v.bx(cle, .03 if s > 0 else -lw + .03, .02, .14, lw - .06, .08, lh - .26)     # couvre-joint : pas de jour entre les planches
+    for z in (lh * .16, lh * .5, lh * .83):
+        v.bx("Trim", 0 if s > 0 else -lw * .82, -.22, z - .07, lw * .82, .09, .26)
+        v.bc("Trim", s * lw * .82, -.18, z + .06, .34, .09, .34)
+        for q in (.12, .4, .68):
+            v.bc("Trim", s * lw * q, -.26, z + .06, .13, .08, .13)
+    v.anneau("Trim", (s * lw * .86, -.32, lh * .43), .26, .05, 8, 4, "Y"), v.anneau("Trim", (s * lw * .86, .36, lh * .43), .24, .05, 8, 4, "Y")
+    v.bc("Trim", s * lw * .86, -.2, lh * .43 + .26, .2, .16, .2), v.bc("Trim", s * lw * .86, .22, lh * .43 + .26, .2, .22, .2)
+    for z in (lh * .2, lh * .79):
+        v.bx(cle, .15 if s > 0 else -lw + .15, .08, z - .3, lw - .3, .16, .6, .01)
 
 
 def penche(h0, creux=0.5, lx=20.0, dev=0.25, graine=0.0):

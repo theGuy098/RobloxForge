@@ -89,20 +89,274 @@
   "envers": 0.0102,
   "erreurs": []
  },
- "tour_haute_garde": {
+ "ferme_brulee": {
+  "pieces": 8,
+  "triangles": 27978,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "ferme_brulee_LOD1": {
+  "pieces": 8,
+  "triangles": 8023,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "ferme_brulee_LOD2": {
+  "pieces": 8,
+  "triangles": 1169,
+  "envers": 0.0083,
+  "erreurs": []
+ },
+ "lueurs_autel": {
+  "pieces": 8,
+  "triangles": 9676,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "lueurs_autel_LOD1": {
+  "pieces": 8,
+  "triangles": 4524,
+  "envers": 0.0024,
+  "erreurs": []
+ },
+ "lueurs_autel_LOD2": {
+  "pieces": 8,
+  "triangles": 2220,
+  "envers": 0.0069,
+  "erreurs": []
+ },
+ "lueurs_fleurs": {
+  "pieces": 3,
+  "triangles": 4500,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lueurs_fleurs_LOD1": {
+  "pieces": 3,
+  "triangles": 2017,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lueurs_fleurs_LOD2": {
+  "pieces": 3,
+  "triangles": 836,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lueurs_lanternes_tombees": {
   "pieces": 6,
-  "triangles": 28289,
-  "envers": 0.0102,
-  "erreurs": [
-   "envers visible 1.0% vers x=-2 y=6 z=73"
-  ]
+  "triangles": 3069,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lueurs_lanternes_tombees_LOD1": {
+  "pieces": 6,
+  "triangles": 2339,
+  "envers": 0.0037,
+  "erreurs": []
+ },
+ "lueurs_lanternes_tombees_LOD2": {
+  "pieces": 6,
+  "triangles": 1491,
+  "envers": 0.0055,
+  "erreurs": []
+ },
+ "lueurs_passerelle_coude": {
+  "pieces": 3,
+  "triangles": 2045,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "lueurs_passerelle_coude_LOD1": {
+  "pieces": 3,
+  "triangles": 918,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lueurs_passerelle_coude_LOD2": {
+  "pieces": 3,
+  "triangles": 446,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "lueurs_passerelle_droite": {
+  "pieces": 4,
+  "triangles": 2786,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lueurs_passerelle_droite_LOD1": {
+  "pieces": 4,
+  "triangles": 1255,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "lueurs_passerelle_droite_LOD2": {
+  "pieces": 4,
+  "triangles": 628,
+  "envers": 0.0039,
+  "erreurs": []
+ },
+ "lueurs_pierre_levee": {
+  "pieces": 6,
+  "triangles": 3303,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "lueurs_pierre_levee_LOD1": {
+  "pieces": 6,
+  "triangles": 1493,
+  "envers": 0.0032,
+  "erreurs": []
+ },
+ "lueurs_pierre_levee_LOD2": {
+  "pieces": 6,
+  "triangles": 732,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "lueurs_pierres_trio": {
+  "pieces": 4,
+  "triangles": 5106,
+  "envers": 0.0036,
+  "erreurs": []
+ },
+ "lueurs_pierres_trio_LOD1": {
+  "pieces": 4,
+  "triangles": 2288,
+  "envers": 0.003,
+  "erreurs": []
+ },
+ "lueurs_pierres_trio_LOD2": {
+  "pieces": 4,
+  "triangles": 1103,
+  "envers": 0.0018,
+  "erreurs": []
+ },
+ "lueurs_porte_pierres": {
+  "pieces": 8,
+  "triangles": 9421,
+  "envers": 0.004,
+  "erreurs": []
+ },
+ "lueurs_porte_pierres_LOD1": {
+  "pieces": 8,
+  "triangles": 4188,
+  "envers": 0.0045,
+  "erreurs": []
+ },
+ "lueurs_porte_pierres_LOD2": {
+  "pieces": 8,
+  "triangles": 2157,
+  "envers": 0.0046,
+  "erreurs": []
+ },
+ "pont_casse": {
+  "pieces": 5,
+  "triangles": 24218,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "pont_casse_LOD1": {
+  "pieces": 5,
+  "triangles": 6811,
+  "envers": 0.0023,
+  "erreurs": []
+ },
+ "pont_casse_LOD2": {
+  "pieces": 5,
+  "triangles": 1869,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "pont_casse_chantier": {
+  "pieces": 6,
+  "triangles": 23849,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "pont_casse_chantier_LOD1": {
+  "pieces": 6,
+  "triangles": 6569,
+  "envers": 0.0081,
+  "erreurs": []
+ },
+ "pont_casse_chantier_LOD2": {
+  "pieces": 6,
+  "triangles": 2842,
+  "envers": 0.0082,
+  "erreurs": []
+ },
+ "pont_casse_repare": {
+  "pieces": 7,
+  "triangles": 26420,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "pont_casse_repare_LOD1": {
+  "pieces": 7,
+  "triangles": 7423,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "pont_casse_repare_LOD2": {
+  "pieces": 7,
+  "triangles": 2038,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "tour_haute_garde": {
+  "pieces": 8,
+  "triangles": 27923,
+  "envers": 0.0016,
+  "erreurs": []
  },
  "tour_haute_garde_LOD1": {
-  "pieces": 6,
-  "triangles": 11094,
-  "envers": 0.0205,
-  "erreurs": [
-   "envers visible 2.0% vers x=1 y=2 z=62"
-  ]
+  "pieces": 8,
+  "triangles": 7285,
+  "envers": 0.0101,
+  "erreurs": []
+ },
+ "tour_haute_garde_LOD2": {
+  "pieces": 8,
+  "triangles": 1966,
+  "envers": 0.0063,
+  "erreurs": []
+ },
+ "voiture_blanche": {
+  "pieces": 8,
+  "triangles": 17107,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "voiture_blanche_LOD1": {
+  "pieces": 8,
+  "triangles": 6819,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "voiture_blanche_LOD2": {
+  "pieces": 8,
+  "triangles": 3410,
+  "envers": 0.0107,
+  "erreurs": []
+ },
+ "voiture_blanche_porte": {
+  "pieces": 4,
+  "triangles": 2182,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "voiture_blanche_porte_LOD1": {
+  "pieces": 4,
+  "triangles": 878,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "voiture_blanche_porte_LOD2": {
+  "pieces": 4,
+  "triangles": 447,
+  "envers": 0.005,
+  "erreurs": []
  }
 }

@@ -48,6 +48,15 @@ La répartition du travail est dans `docs/chantiers/REPARTITION_DU_TRAVAIL.md` :
 - **Trois distances** pour ce qui se répète ou se voit de loin : complet, `_LOD1` (environ 30 %), `_LOD2` (environ 5 %).
 - Manifeste : porte, collisions simples, points (PNJ, feu, lumière, enseigne), emprise au sol.
 - **Secret d'auteur** : aucun nom de fichier, de pièce ou de matière ne révèle l'histoire (PD §3) : jamais Séverin, Ysaline ni Sorel ; dire `ferme_brulee`, `voiture_blanche`.
+- **Tout doit être solide (26 décembre)** : on ne traverse rien, aucun mur invisible. Chaque bâtiment ouvert a des boîtes de collision exactes dans le manifeste (murs, sols, escaliers, toit, cheminée, pignon, bassin), avec l'embrasure de porte libre sur **4 studs de large et 8 de haut** au moins. Rien au milieu d'une porte, ni poteau ni meuble.
+- **Portes** : jamais un vantail fermé soudé au modèle. Le vantail est un GLB à part, `<nom>_porte.glb`, origine **sur l'axe des gonds, au sol** ; le manifeste du bâtiment donne `portes: [{nom, position, largeur, hauteur, vantail, pivot, sens}]`. Maison sans intérieur : le vantail fermé reste livré à part, et `visitable: false`.
+- `rot_z` **en degrés partout**, écrit dans le manifeste (`angles: "degres"`).
+- **Une matière par pièce** : papier de lanterne, bougie, page de livre ne se fondent pas dans le tissu.
+- Pas de reflet aveuglant : matières mates, sauf métal et verre.
+- Un grand modèle posé au sol prévoit 2 à 3 studs qui s'enfoncent, et 20 à 30 pour un géant couché.
+- Contrôle de Studio en plus du nôtre : `python3 tools/verifier_faces.py <fichiers.glb>`.
+- **Végétation** : c'est Studio qui la refait. Aucun nouvel arbre ni herbe ici ; un pot de fleurs ou du lierre, oui (feuilles de 0,2 à 0,5 stud).
+- **Budget** : la limite d'usage est courte. Images à 800 × 540 au plus, une planche qui réunit plusieurs vues plutôt que dix images, commandes de moins d'une minute si possible, sorties courtes. **Livre lot par lot** : un lot fini et contrôlé vaut mieux que trois commencés.
 - Niveau de référence : le Colosse, la Porte de Braise, Vigile-sur-Neige, l'Arbre aux Rubans.
 
 ## 5. Livrer

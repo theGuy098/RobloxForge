@@ -82,6 +82,8 @@ def bosse(x, c, l):
 # ------------------------------------------------------------------ mailles
 
 class Maille:
+    boite = None  # (matrice, taille) si la maille est une boîte : sa collision exacte
+
     def __init__(self, V, F):
         self.V = np.asarray(V, float).reshape(-1, 3)
         self.F = [tuple(int(i) for i in f) for f in F]
@@ -92,6 +94,8 @@ class Maille:
     def va(self, m):
         """Applique une matrice (4x4 ou 3x3)."""
         m = m.to_4x4()
+        if self.boite:
+            self.boite = (m @ self.boite[0], self.boite[1])
         a = np.array(m)
         self.V = self.V @ a[:3, :3].T + a[:3, 3]
         if m.determinant() < 0:
@@ -141,12 +145,23 @@ class Maille:
         n = self.triangles()
         if n <= cible:
             return self
+        def regle(o):
+            o.modifiers.new("d", "DECIMATE").ratio = cible / n
+        return self._modifie(regle)
+
+    def refaire(self, maille, cible):
+        """Refait la peau par voxels : plus aucun repli ni croisement (formes taillées puis bruitées), puis allège."""
+        def regle(o):
+            r = o.modifiers.new("r", "REMESH")
+            r.mode, r.voxel_size = "VOXEL", maille
+        return self._modifie(regle).alleger(cible)
+
+    def _modifie(self, regle):
         me = bpy.data.meshes.new("tmp")
         me.from_pydata(self.V.tolist(), [], self.F)
         o = bpy.data.objects.new("tmp", me)
         bpy.context.scene.collection.objects.link(o)
-        d = o.modifiers.new("d", "DECIMATE")
-        d.ratio = cible / n
+        regle(o)
         e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
         m2 = e.to_mesh()
         co = np.empty(len(m2.vertices) * 3)
@@ -285,7 +300,39 @@ def tour(profil, n=16, module=None):
 
 
 def boite(t, biseau=0.0):
-    """Boîte centrée ; biseau > 0 : arêtes abattues (44 triangles au lieu de 12)."""
+    """Boîte centrée ; biseau > 0 : arêtes abattues (44 triangles au lieu de 12). Garde sa boîte de collision."""
+    m = _boite(t, biseau)
+    m.boite = (Matrix.Identity(4), tuple(t))
+    return m
+
+
+def autour(m):
+    """(matrice, taille) de la boîte qui serre une maille quelconque : droite tournée autour de Z, ou selon l'axe long."""
+    if m.boite:
+        q = m.boite[0]
+        e = [q.to_3x3().col[i].length for i in range(3)]
+        r = q.to_3x3().normalized().to_4x4()
+        return Matrix.Translation(q.translation) @ r, [a * b for a, b in zip(m.boite[1], e)]
+    c = m.V.mean(0)
+    essais = [np.array(Matrix.Rotation(math.radians(a), 3, "Z")) for a in range(0, 90, 6)]
+    _, _, W = np.linalg.svd(m.V - c, full_matrices=False)
+    if np.linalg.det(W) < 0:
+        W[2] *= -1
+    essais.append(W.T)
+    mieux = None
+    for R in essais:
+        q = (m.V - c) @ R
+        a, b = q.min(0), q.max(0)
+        v = float(np.prod(b - a + 0.05))
+        if mieux is None or v < mieux[0] * 0.98:
+            mieux = (v, R, a, b)
+    _, R, a, b = mieux
+    M = Matrix(R.tolist()).to_4x4()
+    M.translation = Vector(c + R @ ((a + b) / 2))
+    return M, list(b - a)
+
+
+def _boite(t, biseau=0.0):
     x, y, z = t[0] / 2, t[1] / 2, t[2] / 2
     if biseau <= 0:
         V = [(a, b, c) for c in (-z, z) for a, b in ((-x, -y), (x, -y), (x, y), (-x, y))]
@@ -324,6 +371,16 @@ def boite(t, biseau=0.0):
             for sz in s:
                 f([idx[sx, sy, sz, 0], idx[sx, sy, sz, 1], idx[sx, sy, sz, 2]])
     return Maille(V, F)
+
+
+def pave(rng, l, w, h, b=0.14, jeu=0.05):
+    """Pierre taillée dont seules les arêtes du dessus sont abattues (20 triangles) : marches, dalles, corbeaux."""
+    x, y, z = l / 2, w / 2, h / 2
+    V = [(a, c, q) for q, r in ((-z, 0), (z - b, 0), (z, b)) for a, c in ((-x + r, -y + r), (x - r, -y + r), (x - r, y - r), (-x + r, y - r))]
+    m = Maille(V, [(3, 2, 1, 0), (8, 9, 10, 11)] + [(i + k, (i + 1) % 4 + k, (i + 1) % 4 + k + 4, i + k + 4) for k in (0, 4) for i in range(4)])
+    m.V += np.array([[rng.uniform(-jeu, jeu) for _ in range(3)] for _ in m.V])
+    m.boite = (Matrix.Identity(4), (l, w, h))
+    return m
 
 
 def planche(rng, l, w, ep, biseau=0.0, jeu=0.06):
@@ -385,8 +442,13 @@ def roche(rng, r, aplat=0.7, sub=2, rude=0.35, facettes=6, cible=None):
 def feuille(l, w, pli=0.25, courbe=0.3):
     """Feuille double face, pliée sur sa nervure, selon +X, dos vers le haut (8 triangles)."""
     V = [(0, 0, 0), (l * 0.45, w / 2, pli * w), (l * 0.45, -w / 2, pli * w), (l * 0.5, 0, 0), (l, 0, -courbe * l)]
-    F = [(0, 3, 1), (3, 4, 1), (0, 2, 3), (3, 2, 4)]
-    return Maille(V, F + [f[::-1] for f in F])
+    return deux_faces(V, [(0, 3, 1), (3, 4, 1), (0, 2, 3), (3, 2, 4)])
+
+
+def deux_faces(V, F):
+    """Carte à deux faces : l'envers a ses propres points, sinon Blender le retire comme un doublon."""
+    n = len(V)
+    return Maille(list(V) + list(V), F + [tuple(i + n for i in f[::-1]) for f in F])
 
 
 def brin(l, w, courbe=0.35, n=2):
@@ -400,7 +462,7 @@ def brin(l, w, courbe=0.35, n=2):
     for i in range(n - 1):
         F.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
     F.append((2 * n - 2, 2 * n - 1, 2 * n))
-    return Maille(V, F + [f[::-1] for f in F])
+    return deux_faces(V, F)
 
 
 # ------------------------------------------------------------------ faces étanches (Roblox ne dessine pas l'envers)
@@ -439,7 +501,7 @@ def epurer(m, diag, garde):
     return compacter(Maille(m.V, [f for k, f in zip(il, m.F) if k not in sauf])) if sauf else m
 
 
-def trianguler(m):
+def trianguler(m, cartes=False):
     me = bpy.data.meshes.new("t")
     me.from_pydata(m.V.tolist(), [], m.F)
     me.validate()
@@ -454,7 +516,8 @@ def trianguler(m):
     for f in bm.faces:
         cles.setdefault(frozenset(v for v in f.verts), []).append(f)
     seules = [l[0] for l in cles.values() if len(l) == 1]
-    bmesh.ops.recalc_face_normals(bm, faces=seules)
+    if not cartes:
+        bmesh.ops.recalc_face_normals(bm, faces=seules)
     bm.to_mesh(me)
     bm.free()
     me.validate()
@@ -463,7 +526,9 @@ def trianguler(m):
     T = np.empty(len(me.polygons) * 3, dtype=np.int64)
     me.polygons.foreach_get("vertices", T)
     bpy.data.meshes.remove(me)
-    return V.reshape(-1, 3), T.reshape(-1, 3)
+    V, T = V.reshape(-1, 3), T.reshape(-1, 3)
+    aire = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1)
+    return V, T[aire > 1e-6]
 
 
 def _dirs(m):
@@ -564,6 +629,8 @@ class Modele:
         self.rng = graine(nom)
         self.g = {}
         self.collisions, self.points, self.info = [], {}, {}
+        self.strict = False  # teste aussi chaque face des volumes fermés (formes bruitées qui se replient)
+        self.lointain = {}  # pièce -> maille simple qui la remplace dans la version _LOD2
 
     def met(self, piece, *mailles):
         assert piece in self.mats, piece
@@ -583,6 +650,36 @@ class Modele:
         self.collisions.append(dict(centre=[round(v, 2) for v in m.translation], taille=[round(v, 2) for v in t],
                                     quat_wxyz=[round(v, 4) for v in q]))
 
+    def solide(self, piece, *mailles, serre=0.0):
+        """Verse des mailles et leur boîte de collision exacte ; serre = retrait pour les formes rondes."""
+        for m in mailles:
+            self.met(piece, m)
+            q, t = autour(m)
+            self.colm(q, [max(0.2, v - serre) for v in t])
+        return mailles[0]
+
+    def zone(self, dedans, x0, y0, x1, y1, z, ep, pas=1.0):
+        """Sol plat (dessus à z) de forme quelconque : rectangles qui couvrent dedans(x, y)."""
+        nx, ny = round((x1 - x0) / pas), round((y1 - y0) / pas)
+        g = np.array([[dedans(x0 + (i + 0.5) * pas, y0 + (j + 0.5) * pas) for j in range(ny)] for i in range(nx)], bool)
+        while g.any():
+            mieux = (0,)
+            for i, j in np.argwhere(g):
+                h = ny
+                for k in range(i, nx):
+                    if not g[k, j]:
+                        break
+                    n = 0
+                    while n < h and j + n < ny and g[k, j + n]:
+                        n += 1
+                    h = n
+                    if (k - i + 1) * h > mieux[0]:
+                        mieux = ((k - i + 1) * h, i, j, k + 1, j + h)
+            _, i, j, k, h = mieux
+            g[i:k, j:h] = False
+            if mieux[0] * pas * pas >= 1.5:
+                self.col((x0 + (i + k) / 2 * pas, y0 + (j + h) / 2 * pas, z - ep / 2), ((k - i) * pas, (h - j) * pas, ep))
+
     def rampe(self, a, b, largeur, ep=1.0):
         """Rampe : la surface de marche passe par a et b."""
         a, b = Vector(a), Vector(b)
@@ -600,13 +697,16 @@ class Modele:
             m = self.piece(piece)
             if not m.F:
                 continue
+            if epure and piece in self.lointain:
+                G[piece] = trianguler(self.lointain[piece].copie())
+                continue
             n = m.triangles()
             if epure:
                 m = epurer(m, diag * epure, n * facteur * 0.6)
             if facteur < 1:
                 m.alleger(max(12, n * facteur))
-            G[piece] = trianguler(m)
-        etancher(G, self.info.get("niveau_sol", 0.0), diag, strict=facteur < 1)
+            G[piece] = trianguler(m, piece.startswith(DOUBLES))
+        etancher(G, self.info.get("niveau_sol", 0.0), diag, strict=self.strict or facteur < 1)
         r = {}
         for piece, (V, T) in G.items():
             n = len(T)
@@ -636,7 +736,7 @@ class Modele:
 
     def decaler(self, dz):
         vus = set()
-        for l in self.g.values():
+        for l in (*self.g.values(), list(self.lointain.values())):
             for m in l:
                 if id(m) not in vus:
                     m.V[:, 2] += dz
@@ -703,13 +803,14 @@ def ecrire_fiche(f):
     m = {x["nom"]: x for x in d.get("modeles", [])}
     m[f["nom"]] = f
     d = dict(domaine="val_daube_nature", unite="1 unité = 1 stud, Z haut dans Blender (GLB : Y haut) ; origine au centre de l'ancrage, base à z = 0",
-             repere="positions de ce fichier en repère Blender (x, y, z) ; Roblox = (x, z, -y)",
+             angles="degres", repere="positions de ce fichier en repère Blender (x, y, z) ; Roblox = (x, z, -y)",
              champs=dict(niveau_sol="hauteur, dans le modèle, où doit tomber le sol du terrain (0 si absent) : le reste est enterré",
                          variante="MaterialVariant installée par tools/studio (textures des bâtiments)",
                          collisions="boîtes invisibles : centre, taille, quat_wxyz (repère Blender)"),
              modeles=[m[k] for k in sorted(m)])
+    t = json.dumps(d, ensure_ascii=False, indent=1, default=float)      # le texte d'abord : un échec ne vide pas le fichier
     with open(chemin, "w", encoding="utf-8", newline="\n") as h:
-        json.dump(d, h, ensure_ascii=False, indent=1)
+        h.write(t)
 
 
 # ------------------------------------------------------------------ rendu (toujours depuis les GLB écrits)
@@ -735,9 +836,9 @@ def matiere(cle, rgb, matiere_, texture, brume=True):
     b.inputs["Base Color"].default_value = coul
     b.inputs["Roughness"].default_value = 0.8
     if matiere_ == "Neon":
-        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = coul, 5.0
+        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = coul, 1.8  # proche du néon de Roblox
     if matiere_ == "Glass":
-        b.inputs["Alpha"].default_value, b.inputs["Roughness"].default_value = 0.45, 0.15
+        b.inputs["Alpha"].default_value, b.inputs["Roughness"].default_value = 0.3, 0.15
     if texture:
         studs, force = textures.TEXTURES[texture][1:]
         co, ma = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeMapping")

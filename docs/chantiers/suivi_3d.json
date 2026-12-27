@@ -1,60 +1,293 @@
 [
  {
   "statut": "PRÊT",
-  "lot": "Village du Val d'Aube",
-  "domaine": "val_daube_village",
+  "lot": "Charron, herboriste, maison jumelle, grande chaumière, boulangerie meublée",
+  "domaine": "val_daube_maisons_c",
   "modeles": [
-   "maison_colombage",
-   "maison_colombage_interieur",
-   "maison_longere",
-   "maison_longere_interieur",
-   "maison_perron",
-   "maison_ronde",
-   "maison_tisserands"
+   "maison_boulanger",
+   "maison_boulanger_porte",
+   "maison_boulanger_interieur",
+   "maison_lavandiere",
+   "maison_lavandiere_porte",
+   "maison_berger",
+   "maison_berger_porte",
+   "maison_charron",
+   "maison_charron_porte_g",
+   "maison_charron_porte_d",
+   "maison_charron_interieur",
+   "maison_herboriste",
+   "maison_herboriste_porte",
+   "maison_jumelle",
+   "maison_jumelle_porte_gauche",
+   "maison_jumelle_porte_droite",
+   "maison_chaume_haute",
+   "maison_chaume_haute_porte",
+   "maison_chaume_haute_porte_etage"
   ],
   "apercus": [
-   "val_daube_village_planche.png"
+   "val_daube_maisons_c_lot1.png",
+   "val_daube_maisons_c_lot2.png",
+   "val_daube_maisons_c_interieurs.png"
   ],
-  "date": "23/12",
-  "note": ""
+  "date": "26/12",
+  "note": "Boulanger et charron se visitent : intérieurs prêts, la porte du boulanger peut s'ouvrir. Lot 1 réexporté, à reprendre. Placer le charron loin de maison_toit_b (charretier). maison_veuve_au_jardin est en reprise"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Village complet : huit maisons avec portes, lieux repris, fête des lanternes",
+  "domaine": "val_daube_village",
+  "modeles": [
+   "maison_longere",
+   "maison_longere_porte",
+   "maison_longere_porte_2",
+   "maison_longere_interieur",
+   "maison_colombage",
+   "maison_colombage_porte",
+   "maison_colombage_interieur",
+   "maison_equerre",
+   "maison_equerre_porte",
+   "maison_perron",
+   "maison_perron_porte",
+   "maison_perron_porte_2",
+   "maison_ronde",
+   "maison_ronde_porte",
+   "maison_tisserands",
+   "maison_tisserands_porte",
+   "maison_tisserands_porte_2",
+   "maison_grande_ferme",
+   "maison_grande_ferme_porte",
+   "maison_grande_ferme_porte_2",
+   "maison_grande_ferme_porte_3",
+   "maison_pigeonnier",
+   "maison_pigeonnier_porte",
+   "forge_haldren",
+   "forge_haldren_porte",
+   "forge_haldren_atelier",
+   "forge_haldren_chambre",
+   "forge_haldren_chambre_porte",
+   "auberge_lueur",
+   "auberge_lueur_porte",
+   "auberge_lueur_salle",
+   "auberge_lueur_etage",
+   "auberge_lueur_etage_porte",
+   "cloche_felee",
+   "cloche_refondue",
+   "tour_cloche",
+   "halle_marche",
+   "lanterne_portee_eteinte",
+   "lanterne_portee_allumee",
+   "lanterne_posee_eteinte",
+   "lanterne_posee_allumee",
+   "guirlande_24",
+   "guirlande_40",
+   "mat_lanternes",
+   "etal_lanternes",
+   "etal_soupe",
+   "etal_fruits_village",
+   "etal_jouets",
+   "etal_renverse",
+   "estrade_musiciens",
+   "banc_fete",
+   "table_fete",
+   "puits_village",
+   "four_a_pain"
+  ],
+  "apercus": [
+   "val_daube_village_lot1.png",
+   "val_daube_village_maisons.png",
+   "val_daube_village_fete.png"
+  ],
+  "date": "26/12",
+  "note": "Tout le dossier est à reprendre, lieux compris. Champ cote : côté du battant depuis les gonds. Les _LOD sont inutiles avec SLIM. etal_renverse : laisser Foliage en double face (0,9 %)"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Champs complets : cultures, meules, épouvantails, haies, murets et clôtures",
+  "domaine": "val_daube_champs",
+  "modeles": [
+   "abreuvoir_pre",
+   "bottes_foin",
+   "brouette_outils",
+   "cloture_bois_16",
+   "cloture_bois_32",
+   "cloture_bois_angle",
+   "cloture_portail",
+   "cloture_portail_porte",
+   "cloture_tressee",
+   "epouvantail_a",
+   "epouvantail_b",
+   "gerbes_ble",
+   "haie_angle",
+   "haie_bout",
+   "haie_droite_32",
+   "haie_droite_a",
+   "haie_droite_b",
+   "haie_trouee",
+   "meule_coiffee",
+   "meule_conique",
+   "meule_entamee",
+   "muret_angle",
+   "muret_bout",
+   "muret_droit_16",
+   "muret_droit_32",
+   "muret_echalier",
+   "parcelle_ble_coupe",
+   "parcelle_ble_mur",
+   "parcelle_lin",
+   "parcelle_sillons",
+   "ruches",
+   "tas_de_bois"
+  ],
+  "apercus": [
+   "val_daube_champs_lot1.png",
+   "val_daube_champs_lot2.png",
+   "val_daube_champs_lot3.png",
+   "val_daube_champs_lot4.png"
+  ],
+  "date": "26/12",
+  "note": "Tout le dossier est à reprendre : textures/cultures.png a changé. Choux et vignes suivent, en reprise. Le blé et le lin peuvent dépasser d'environ 0,6 stud"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Voiture blanche et sa portière",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "voiture_blanche",
+   "voiture_blanche_porte"
+  ],
+  "apercus": [
+   "val_daube_nature_voiture_blanche.png"
+  ],
+  "date": "26/12",
+  "note": "Portière commune aux deux côtés (pivot et vantail_rot_z). Glass à Transparency 0,7. Embrasure 3,9 x 7,35 : prévoir une invite pour monter"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Maisons du potier et du sabotier",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_potier",
+   "maison_potier_porte",
+   "maison_potier_interieur",
+   "maison_sabotier",
+   "maison_sabotier_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot3.png"
+  ],
+  "date": "26/12",
+  "note": "Moins de 20 000 triangles chacune. Le potier se visite, l'atelier du sabotier est ouvert mais sa porte est décorative"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Champ des Lueurs, huit modules",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "lueurs_pierre_levee",
+   "lueurs_pierres_trio",
+   "lueurs_porte_pierres",
+   "lueurs_autel",
+   "lueurs_lanternes_tombees",
+   "lueurs_passerelle_droite",
+   "lueurs_passerelle_coude",
+   "lueurs_fleurs"
+  ],
+  "apercus": [
+   "val_daube_nature_lueurs.png"
+  ],
+  "date": "26/12",
+  "note": "Étiquettes des lanternes vierges : points nom_* du manifeste. Passerelles : dessus à 1,4 stud, 6 de large, raccords au manifeste"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Trois maisons au toit crevé, abîmées et réparées",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_toit_a_abimee",
+   "maison_toit_a_abimee_porte",
+   "maison_toit_a_reparee",
+   "maison_toit_a_reparee_porte",
+   "maison_toit_b_abimee",
+   "maison_toit_b_abimee_porte",
+   "maison_toit_b_reparee",
+   "maison_toit_b_reparee_porte",
+   "maison_toit_c_abimee",
+   "maison_toit_c_abimee_porte",
+   "maison_toit_c_reparee",
+   "maison_toit_c_reparee_porte",
+   "maison_toit_a_interieur"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot2.png"
+  ],
+  "date": "26/12",
+  "note": "a : école (classe meublée), b : charretier, c : pêcheur. Pour réparer : changer le modèle ET ses collisions, garder la porte et l'intérieur. Le battant de b sort à 0,6 % à la grille par défaut, 0 % à la grille 480 : faux positif"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Grand moulin visitable, ses machines, et entrée de la cave",
+  "domaine": "brechemoulin",
+  "modeles": [
+   "grand_moulin",
+   "grand_moulin_ailes",
+   "grand_moulin_gouvernail",
+   "grand_moulin_interieur",
+   "grand_moulin_rouet",
+   "grand_moulin_arbre",
+   "grand_moulin_porte",
+   "grand_moulin_porte_droite",
+   "grand_moulin_porte_galerie",
+   "cave_entree"
+  ],
+  "apercus": [
+   "brechemoulin_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "Ailes, gouvernail, rouet et arbre sont séparés pour tourner : axes dans le manifeste. LOD1 et LOD2 pour les repères. Les autres modèles du dossier ne sont pas encore relus"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Ferme brûlée, pont cassé en trois états, tour corrigée",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "ferme_brulee",
+   "pont_casse",
+   "pont_casse_chantier",
+   "pont_casse_repare",
+   "tour_haute_garde"
+  ],
+  "apercus": [
+   "val_daube_nature_ferme_brulee.png",
+   "val_daube_nature_pont_casse.png",
+   "val_daube_nature_tour_haute_garde.png"
+  ],
+  "date": "26/12",
+  "note": "Tour à reprendre : lierre à deux faces, 274 boîtes au lieu de 383. Pont : trois états de même origine, à échanger sur place ; le cassé ne se traverse pas (voulu)"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Maison de la Doyenne (meublée) et maison de l'apiculteur",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_doyenne",
+   "maison_doyenne_interieur",
+   "maison_doyenne_porte",
+   "maison_apiculteur",
+   "maison_apiculteur_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
  },
  {
   "statut": "À CORRIGER",
   "lot": "Village du Val d'Aube",
   "domaine": "val_daube_village",
   "modeles": [
-   "auberge_lueur",
-   "auberge_lueur_etage",
-   "auberge_lueur_salle",
-   "banc_fete",
-   "cloche_felee",
-   "cloche_refondue",
-   "estrade_musiciens",
-   "etal_fruits_village",
-   "etal_jouets",
-   "etal_lanternes",
-   "etal_renverse",
-   "etal_soupe",
-   "forge_haldren",
-   "forge_haldren_atelier",
-   "forge_haldren_chambre",
-   "four_a_pain",
-   "guirlande_24",
-   "guirlande_40",
-   "halle_marche",
-   "lanterne_portee_allumee",
-   "lanterne_portee_eteinte",
-   "lanterne_posee_allumee",
-   "lanterne_posee_eteinte",
-   "maison_equerre",
-   "maison_grande_ferme",
-   "maison_pigeonnier",
-   "mat_lanternes",
    "moulin_brechemoulin",
-   "moulin_brechemoulin_ailes",
-   "puits_village",
-   "table_fete",
-   "tour_cloche"
+   "moulin_brechemoulin_ailes"
   ],
   "apercus": [
    "val_daube_village_planche.png"
@@ -79,20 +312,6 @@
   ],
   "date": "23/12",
   "note": ""
- },
- {
-  "statut": "À CORRIGER",
-  "lot": "Colosse tombé et Tour de Haute-Garde",
-  "domaine": "val_daube_nature",
-  "modeles": [
-   "tour_haute_garde"
-  ],
-  "apercus": [
-   "val_daube_nature_colosse.png",
-   "val_daube_nature_colosse_visage.png"
-  ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
  },
  {
   "statut": "PRÊT",

@@ -27,7 +27,7 @@ def _forge_def(m):
 
 
 @modele("forge_haldren", "Forge de Maître Haldren, lieu central de l'histoire : grande arche ouverte, cheminée géante, lanterneau rougeoyant, auge de source.",
-        dict(FT, _alias=O.ALIAS_UNIQUE_BARDEAU))
+        dict(FT, **O.LISSE, _alias=O.ALIAS_UNIQUE_BARDEAU))
 def forge(m):
     _forge_def(m)
     x0, x1, y0, y1 = FX
@@ -118,9 +118,9 @@ def forge(m):
     meule(m, 21.4, -11, 0, 90)
     m.buches(4, 15.6, 10, 5, 2.4)
     m.tonneau(-16.4, -16), m.tonneau(-14, -15.4, 0, .85, 2.1), m.caisse(-19.6, -13, 0, (2.4, 2, 1.8), 12)
-    m.banc(-9.6, -15.6, 4.4), dalles(m, [(-9.8, -18.4, 1.4), (-9, -21.4, 1.3)])
+    m.banc(-4.2, -15.4, 4.4), dalles(m, [(-9.8, -18.4, 1.4), (-9, -21.4, 1.3)])
     m.touffe("Foliage", (-20, -9, .1), 1.4, 34, 1.1, .8)
-    m.point("devant_forge", 9, -23, 0), m.point("banc", -9.6, -17.6, 0), m.point("enseigne", -2.2, -17.5, 11)
+    m.point("devant_forge", 9, -23, 0), m.point("banc", -4.2, -17.4, 0), m.point("enseigne", -2.2, -17.5, 11)
 
 
 def enclume_plate(m, s=1):
@@ -236,7 +236,7 @@ def soufflet(m, x, y, z, rz=0.0):
 
 @modele("forge_haldren_atelier", "Atelier : foyer et hotte, soufflet, grande enclume et petite enclume de gauchère, établi et lanternes à couture d'étain, table du maître, "
         "tablier au clou, étagère haute avec LA tasse d'enfant réparée à l'or (pièce `Or`, unique au jeu).",
-        dict(FT, WoodB=(140, 104, 70), _alias={k: v for k, v in O.ALIAS_INTERIEUR.items() if k != "Or"}), "forge_haldren", False)
+        dict(FT, WoodB=(140, 104, 70), _alias=dict({k: v for k, v in O.ALIAS_INTERIEUR.items() if k != "Or"}, Accent="Cloth")), "forge_haldren", False)
 def atelier(m):
     _forge_def(m)
     Z = .62
@@ -329,7 +329,7 @@ def atelier(m):
             m.tabouret(-1.4, -2.5), m.tabouret(1.2, 2.6)
             m.cruche(-1.8, .5, 3.32, .75), m.miche(-.6, .7, 3.32, .55), m.bol(1.3, -.7, 3.32, .42), m.bol(-1.2, -.8, 3.32, .42), m.bougie(.4, .1, 3.32)
             for i, k in enumerate(("Cuir", "AccentB", "Accent")):
-                m.bc(k, 1.7, .6, 3.42 + i * .24, 1.3 - i * .1, .95, .22, 12 * i - 8), m.bc("Cloth", 1.72, .58, 3.42 + i * .24, 1.22 - i * .1, .97, .14, 12 * i - 8)
+                m.bc(k, 1.7, .6, 3.42 + i * .24, 1.3 - i * .1, .95, .22, 12 * i - 8), m.bc("Cire", 1.72, .58, 3.42 + i * .24, 1.22 - i * .1, .97, .14, 12 * i - 8)
             tapis(m, 0, 0, 8.4, 6.6)
         m.tabouret(-15.4, -9.8, 0, 1.55, .6)                      # celui qu'on n'enlève pas
         m.armoire(-15.2, -1.2, 0, 90, 4.2, 7)
@@ -361,8 +361,8 @@ def atelier(m):
 def tasse(m, x, y, z):
     """Petite tasse d'enfant recollée à l'or."""
     with m.a(x, y, z):
-        m.tour("Cloth", [(.2, 0), (.24, .05), (.34, .3), (.36, .6), (.31, .6), (.28, .3), (.1, .1)], 14)
-        m.anneau("Cloth", (.42, 0, .32), .17, .045, 10, 6, "Y")
+        m.tour("Cire", [(.2, 0), (.24, .05), (.34, .3), (.36, .6), (.31, .6), (.28, .3), (.1, .1)], 14)
+        m.anneau("Cire", (.42, 0, .32), .17, .045, 10, 6, "Y")
         for a0, pts in ((-1.9, ((0, .58), (.18, .42), (.05, .28), (.3, .1))), (-1.1, ((0, .58), (-.2, .4), (-.62, .3)))):
             P = [((.355 - (.6 - h) * .17) * math.cos(a0 + d), (.355 - (.6 - h) * .17) * math.sin(a0 + d), h) for d, h in pts]
             m.tube("Or", P, .02, 5)
@@ -370,7 +370,7 @@ def tasse(m, x, y, z):
 
 
 @modele("forge_haldren_chambre", "Chambre de Haldren au-dessus de la forge, et porte close de l'ancienne chambre d'apprentie (ne s'ouvre pas).",
-        dict(FT, AccentB=(96, 104, 112), WoodB=(140, 104, 70), _alias=O.ALIAS_INTERIEUR), "forge_haldren", False)
+        dict(FT, AccentB=(96, 104, 112), WoodB=(140, 104, 70), _alias=dict(O.ALIAS_INTERIEUR, Accent="Cloth")), "forge_haldren", False)
 def chambre(m):
     _forge_def(m)
     # cloison et porte close
@@ -379,7 +379,7 @@ def chambre(m):
             L = 26.2
             po = (10.6, 15.2, 0, 8.7)
             m.mur("WallB", 0, L, 0, FH2 - FZ, .6, [po], portes=False), m.pans(0, L, 0, FH2 - FZ - .1, [po], "echarpe", ep=.2)
-            m.porte(*po, .6, "Accent", lanterne=False, seuil=False, nom=None)
+            m.porte(*po, .6, "Accent", lanterne=False, seuil=False, nom="chambre_close", ouvrable=False)
             m.anneau("Paille", (12.9, -.35, 6.4), .62, .1, 14, 5, "Y")
             for i in range(14):      # couronne de fleurs séchées
                 a = math.tau * i / 14
@@ -388,7 +388,7 @@ def chambre(m):
         m.garde_corps((-13.6, 6.5), (1, 6.5)), m.garde_corps((1, 6.5), (1, 11.6))
         m.lit(-14, -8.6), m.coffre(-9.4, -12.6, 0, 180)
         m.table(-3, -11.6, 4.8, 2.6, 0, 3.2), m.chaise(-3, -9.2, 0), m.bougie(-4.4, -11.8, 3.2)
-        m.bc("Cloth", -2.4, -11.4, 3.24, 1.5, 1.1, .04, 12), m.bc("Cloth", -2.0, -11.8, 3.27, 1.4, 1.0, .04, -18), m.cruche(-1.2, -11.9, 3.2, .6)
+        m.bc("Cire", -2.4, -11.4, 3.24, 1.5, 1.1, .04, 12), m.bc("Cire", -2.0, -11.8, 3.27, 1.4, 1.0, .04, -18), m.cruche(-1.2, -11.9, 3.2, .6)
         m.armoire(4.6, 2, 0, -90, 5, 7.6)
         tapis(m, -8, -4.6, 7, 5, "AccentB")
         with m.a(4.6, -5.2, 0, -90):     # petit poêle de fonte et son tuyau
@@ -404,12 +404,12 @@ def chambre(m):
             q = -2.6
             while q < 1.2:
                 ep, hh = m.u(.28, .5), m.u(1.2, 1.7)
-                D.livre(m, m.rng.choice(("Accent", "AccentB", "Cuivre")), "Cloth", "Paille", q, -1.0, .1, ep, hh, .8, m.T)
+                D.livre(m, m.rng.choice(("Accent", "AccentB", "Cuivre")), "Cire", "Paille", q, -1.0, .1, ep, hh, .8, m.T)
                 q += ep + .03
             with m.a(2.1, -.6, .1):
                 m.lanterne_ciel(False, e=.7)
-    m.plafond(-17, 17, -13.4, 12, FH2 + .5, 4.3, 1.0, col=False)
-    m.point("lit", -10.6, -7, FZ), m.point("fenetre_place", -8, -9.4, FZ), m.point("porte_close", 3.6, -.8, FZ), m.point("table", -3, -7, FZ)
+    m.plafond(-17, 17, -13.4, 12, FH2 + .5, 4.3, 1.0)
+    m.point("lit", -10.6, -7, FZ), m.point("fenetre_place", -8, -9.4, FZ), m.point("porte_close", 3, -2.4, FZ), m.point("table", -3, -7, FZ)
 
 
 # ================================================================================================= auberge
@@ -430,7 +430,7 @@ def tableau_contrats(m, w=9, h=5.2):
     for x in (-w / 2, w / 2):
         m.poutre("Wood", (x, -.35, -.2), (x, -.35, h + .3), .5, .5, haut=(1, 0, 0), g=.03)
     if m.lod:
-        return m.bx("Cloth", -w * .4, -.5, .6, w * .8, .05, h - 1.4)
+        return m.bx("Cire", -w * .4, -.5, .6, w * .8, .05, h - 1.4)
     occupe = []
     for i in range(60):
         a, b = m.u(.7, 1.25), m.u(.9, 1.5)
@@ -438,7 +438,7 @@ def tableau_contrats(m, w=9, h=5.2):
         if any(abs(x - p) < (a + q) / 2 * .86 and abs(z - r) < (b + s) / 2 * .86 for p, r, q, s in occupe):
             continue
         occupe.append((x, z, a, b))
-        k = "Cloth" if m.rng.random() < .8 else "Paille"
+        k = "Cire" if m.rng.random() < .8 else "Papier"
         t = m.u(-.12, .12)
         P = [(x + math.cos(t) * u * a / 2 - math.sin(t) * v * b / 2, -.47 - (.1 if v < 0 and u > 0 else 0), z + math.sin(t) * u * a / 2 + math.cos(t) * v * b / 2) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         m.ajoute(k, P, ((0, 1, 2, 3), (3, 2, 1, 0)))
@@ -450,7 +450,7 @@ def tableau_contrats(m, w=9, h=5.2):
 
 
 @modele("auberge_lueur", "Auberge de la Lueur : grand chaume à trois yeux, galerie couverte, tableau de contrats dehors, lanterne d'enseigne, cellier.",
-        dict(AT, _alias=dict({k: v for k, v in O.ALIAS_UNIQUE_CHAUME.items() if k != "WoodB"}, Accent="WoodB", Sol="WoodB", Cloth="Foliage")))
+        dict(AT, **O.LISSE, _alias=dict({k: v for k, v in O.ALIAS_UNIQUE_CHAUME.items() if k != "WoodB"}, Accent="WoodB", Sol="WoodB", Cloth="Foliage")))
 def auberge(m):
     _aub_def(m)
     m.bx("StoneB", -24.5, -13.5, 0, 49, 27, .5), m.col((0, -3.2, -.25), (50, 34.4, 1.5)), m.bx("StoneB", -24.6, -20.4, 0, 49.2, 7, .5)
@@ -559,7 +559,7 @@ def salle(m):
         m.poutre("Wood", (3, 11.2, .6), (14.4, 11.2, .6), .5, .6), m.poutre("Wood", (3, 9.6, .6), (14.4, 9.6, .6), .5, .6), m.col((8.7, 10.8, 2), (12, 3.6, 4))
         m.etagere(8.7, 12.5, 6.4, 11, 3, 2.0, 1.2)
         # tables garnies
-        for x, y, r, lg in ((-14, -7.4, 0, 8), (-4, -7.6, 0, 7), (-13.5, 8, 0, 8), (12, -7.6, 0, 7), (-4.4, 2.4, 90, 6)):
+        for x, y, r, lg in ((-15.4, -7.4, 0, 8), (-6.2, -4.6, 0, 5), (-13.5, 8, 0, 8), (12, -7.6, 0, 7), (-4.4, 2.4, 90, 6)):
             with m.a(x, y, 0, r):
                 m.table(0, 0, lg, 3)
                 m.banc(0, -2.7, lg - 1), m.banc(0, 2.7, lg - 1)
@@ -576,7 +576,7 @@ def salle(m):
             for i in range(8):
                 a = math.tau * i / 8
                 m.poutre("Wood", (0, 0, 0), (2.6 * math.cos(a), 2.6 * math.sin(a), 0), .2)
-                m.tour("Cloth", [(.15, .15), (.15, .8), (.05, .85)], 6, 2.6 * math.cos(a), 2.6 * math.sin(a)), m.flamme(2.6 * math.cos(a), 2.6 * math.sin(a), .85, .4)
+                m.tour("Cire", [(.15, .15), (.15, .8), (.05, .85)], 6, 2.6 * math.cos(a), 2.6 * math.sin(a)), m.flamme(2.6 * math.cos(a), 2.6 * math.sin(a), .85, .4)
             for i in range(4):
                 a = math.tau * (i + .5) / 4
                 m.poutre("Trim", (2.2 * math.cos(a), 2.2 * math.sin(a), .1), (0, 0, 3), .06)
@@ -588,15 +588,15 @@ def salle(m):
     m.plafond(-23.8, 23.8, -12.8, 12.8, AZ, 4.6, 1.1, trou=tr)
     m.escalier((21, 10.2, .62), (21, -5.2, AZ), 4.2, 15, (1,))
     for y in (-12.4, 12.4):
-        for x in (-12, 0):
-            m.poutre("Wood", (x, y, .6), (x, y, 14), .8, g=.03)
+        for x in (-12, 5):         # rien dans l'axe de la porte (x = -3 à 3)
+            m.poutre("Wood", (x, y, .6), (x, y, 14), .8, g=.03), m.col((x, y, 7.3), (.8, .8, 13.4))
     m.point("client_comptoir", 7, 1.8, .62)
-    m.point("atre", -17, 1, .62), m.point("table", -9, -7.4, .62), m.point("escalier", 21, 11.6, .62)
+    m.point("atre", -17, 1, .62), m.point("table", -8, -9.2, .62), m.point("escalier", 21, 11.6, .62)
 
 
 @modele("auberge_lueur_etage", "Étage de l'auberge : couloir sur la place et trois chambres meublées aux couleurs différentes.",
         dict(AT, AccentB=(150, 58, 44), Foliage=((96, 122, 86), "Fabric", "tapis"), Accent=((64, 92, 120), "Fabric", "tapis"),
-             _alias=O.ALIAS_INTERIEUR), "auberge_lueur", False)
+             _alias=dict(O.ALIAS_INTERIEUR, Foliage="Cloth", Accent="Cloth")), "auberge_lueur", False)
 def etage(m):
     _aub_def(m)
     h = 26 - AZ
@@ -604,8 +604,8 @@ def etage(m):
         P = [(3.6, 8.2, 0, 8.7), (17.6, 22.2, 0, 8.7), (31.6, 36.2, 0, 8.7)]
         with m.a(-23.8, -5.6):
             m.mur("WallB", 0, 42, 0, h, .7, P), m.pans(0, 42, 0, h, P, "courbe", ep=.2)
-            for p in P:
-                m.porte(*p, .7, "Accent", ouverte=82, seuil=False, lanterne=False, nom=None)
+            for i, p in enumerate(P):
+                m.porte(*p, .7, "Accent", ouverte=82, seuil=False, lanterne=False, nom=f"chambre_{i + 1}")
         for x in (-9.8, 4.2, 18.2):
             with m.a(x, 12.8, 0, -90):
                 m.mur("WallB", 0, 17.8, 0, h, .6), m.pans(0, 17.8, 0, h, [], "grille", ep=.2)
@@ -624,7 +624,7 @@ def etage(m):
             with m.a(x, -6.3, 7.4):
                 m.potence(.7, .8)
         m.bc("AccentB", -3, -9.4, .05, 38, 3, .08), m.bc("Paille", -3, -9.4, .03, 38.6, 3.5, .07)
-    m.plafond(-23.8, 23.8, -12.8, 12.8, 26.6, 4.6, 1.0, col=False)
+    m.plafond(-23.8, 23.8, -12.8, 12.8, 26.6, 4.6, 1.0)
     m.point("couloir", 0, -9.4, AZ), m.point("chambre_1", -17, .5, AZ), m.point("chambre_2", -3, .5, AZ), m.point("chambre_3", 11, .5, AZ)
 
 
@@ -640,7 +640,10 @@ def cloche(m, felee=True):
 
     def bord(j, i):     # la fente s'amincit vers le haut
         return .5 * (j / 9)
-    for q in (0, 1):
+    if m.lod:       # de loin : une seule paroi close, sans fêlure
+        k = 2 if m.lod == 1 else 4
+        m.tour("Bronze", prof[:-1][::k] + prof[-1:] + inte[:-1][::k][::-1] + prof[:1], 32 if m.lod == 1 else 16, bouchons=False)
+    for q in (0, 1) if not m.lod else ():
         for j in range(9):
             for i in range(n):
                 fendu = felee and not m.lod and (j + 1) in ligne and i == c0 + ligne[j + 1]
@@ -672,7 +675,10 @@ def cloche(m, felee=True):
                 m.tour("Bronze", [(.02, -.22), (.12, -.1), (.13, .06), (.02, .2)], 6, bouchons=False)
     for a in (0, math.pi / 2):   # anses
         m.anneau("Bronze", (0, 0, -.72), .42, .11, 10, 6, "Y" if a else "X", 0, math.pi)
-    m.poutre("Wood", (-2.9, 0, 0), (2.9, 0, 0), .8, .9, g=.03), m.bc("Trim", 0, 0, -.1, .5, 1.0, 1.1)
+    for a in (0, 45):
+        m.col((0, 0, -4.95), (4.7, 4.7, 1.6), a)
+    m.col((0, 0, -2.5), (3.0, 3.0, 3.3))
+    m.poutre("Wood", (-2.9, 0, 0), (2.9, 0, 0), .8, .9, g=.03, col=True), m.bc("Trim", 0, 0, -.1, .5, 1.0, 1.1)
     for s in (-1, 1):
         m.cyl("Trim", (s * 2.9, 0, 0), (s * 3.5, 0, 0), .16, n=8), m.bc("Trim", s * 1.4, 0, 0, .2, .9, 1.0)
     m.poutre("Trim", (0, 0, -1.1), (.25, 0, -4.9), .16), D.bille(m, "Trim", (.28, 0, -5.2), .42, 10, m.T)
@@ -691,7 +697,7 @@ def cloche_ref(m):
 
 
 @modele("tour_cloche", "Petite tour de la cloche au centre de la place : perron rond, quatre piles de pierre, chambre ouverte, flèche de bardeaux, crochets de guirlandes.",
-        dict(BARDEAU, Roof=((104, 96, 92), "Wood", "bois"), Stone=(184, 172, 150), _alias=O.ALIAS_UNIQUE_BARDEAU))
+        dict(BARDEAU, **O.LISSE, Roof=((104, 96, 92), "Wood", "bois"), Stone=(184, 172, 150), _alias=O.ALIAS_UNIQUE_BARDEAU))
 def tour(m):
     m.deforme = penche(30, .1, 10, .18, 71)
     for i, (r, h) in enumerate(((13, .9), (11.2, 1.8), (9.6, 2.7))):
@@ -714,23 +720,27 @@ def tour(m):
                 a = math.pi * (i + .5) / 11
                 with m.a(3.9 * math.cos(a), -q, 14.4 + 3.9 * math.sin(a), 0, Matrix.Rotation(math.pi / 2 - a, 4, "Y")):
                     m.bx("StoneB", -.56, -1.2, -.55, 1.12, 2.4, 1.3 + (.5 if i == 5 else 0), .05)
-            m.bx("Stone", -6.4, -6.0, 18.9, 12.8, 2.2, 3.2)
+                if i % 2 and not m.lod:
+                    m.col((4.0 * math.cos(a), -q, 14.5 + 4.0 * math.sin(a)), (1.9, 2.4, 1.6))
+            m.bx("Stone", -6.4, -6.0, 18.9, 12.8, 2.2, 3.2), m.col((0, -4.9, 20.4), (12.8, 2.3, 3.6))
             for i in range(5 if not m.lod else 0):
                 m.pierre("Stone", (m.u(-5, 5), -6.0, m.u(19.4, 21.6)), (m.u(1.2, 2.2), .6, m.u(.8, 1.3)))
             D.moulure(m, "StoneB", D.corniche(.9, .7, 3), [(-6.5, -6.1, 22.1), (6.5, -6.1, 22.1)], False, m.T)
             # chambre des cloches : charpente ouverte et garde-corps
-            m.poutre("Wood", (-5.4, -5.4, 23), (-5.4, -5.4, 34.5), 1.05, g=.04)
-            m.poutre("Wood", (-5.9, -5.4, 34.3), (5.9, -5.4, 34.3), .9, 1.0), m.poutre("Wood", (-5.9, -5.4, 23.4), (5.9, -5.4, 23.4), .9, .8)
+            m.poutre("Wood", (-5.4, -5.4, 23), (-5.4, -5.4, 34.5), 1.05, g=.04, col=True)
+            m.poutre("Wood", (-5.9, -5.4, 34.3), (5.9, -5.4, 34.3), .9, 1.0, col=True), m.poutre("Wood", (-5.9, -5.4, 23.4), (5.9, -5.4, 23.4), .9, .8, col=True)
             for s in (-1, 1):
                 m.poutre("Wood", (s * 5.2, -5.4, 30.6), (s * 1.9, -5.4, 33.9), .55, arc=.4)
-            m.garde_corps((-5, -5.4), (5, -5.4), 2.8, 23.5, col=False, croix=True)
+            m.garde_corps((-5, -5.4), (5, -5.4), 2.8, 23.5, croix=True)
             m.poutre("Wood", (0, -5.6, 21), (0, -8.2, 21), .5, .6), m.anneau("Trim", (0, -8.1, 20.4), .4, .08, 10, 5, "Y")
             m.point("guirlande_" + "SENO"[c], 0, -8.1, 20)
             with m.a(4.8, -6.6, 13.6):
                 m.poutre("Trim", (0, 1.4, .3), (0, 0, .3), .1), m.falot(1.1)
     m.bx("WoodB", -5.6, -5.6, 22.6, 4.2, 11.2, .4), m.bx("WoodB", 1.4, -5.6, 22.6, 4.2, 11.2, .4), m.bx("WoodB", -1.4, -5.6, 22.6, 2.8, 3.2, .4), m.bx("WoodB", -1.4, 2.4, 22.6, 2.8, 3.2, .4)
+    for s in (-1, 1):
+        m.col((s * 3.5, 0, 22.6), (4.2, 11.2, .8)), m.col((0, s * 4, 22.6), (2.8, 3.2, .8))
     for s in (-1, 1):       # beffroi intérieur
-        m.poutre("Wood", (s * 3.5, -4.6, 23), (s * 3.2, 0, 31.2), .6), m.poutre("Wood", (s * 3.5, 4.6, 23), (s * 3.2, 0, 31.2), .6), m.poutre("Wood", (s * 3.2, -5.2, 31.2), (s * 3.2, 5.2, 31.2), .7, .8)
+        m.poutre("Wood", (s * 3.5, -4.6, 23), (s * 3.2, 0, 31.2), .6, col=True), m.poutre("Wood", (s * 3.5, 4.6, 23), (s * 3.2, 0, 31.2), .6, col=True), m.poutre("Wood", (s * 3.2, -5.2, 31.2), (s * 3.2, 5.2, 31.2), .7, .8, col=True)
     m.point("pivot_cloche", 0, 0, 32)
     m.tube("WoodB", [(0, 0, 31.6), (.5, .2, 24), (.35, .1, 14), (.2, 0, 7.4)], .09, 5), m.tour("Accent", [(.1, 0), (.24, .3), (.2, 1.4), (.08, 1.8)], 8, .2, 0, 6.2)
     zb = m.croupe(-6, 6, -6, 6, 34.6, 40.6, 2.2, 5.2, 1.6, 1.8)
@@ -749,7 +759,7 @@ def tour(m):
 
 # ================================================================================================= halle du marché
 @modele("halle_marche", "Halle ouverte du marché : trois nefs de poteaux, grande croupe de bardeaux, lanternon, balance et mesures à grain.",
-        dict(BARDEAU, Roof=((146, 100, 72), "Wood", "bois"), RoofB=((116, 88, 66), "Wood", "bois"), _alias=O.ALIAS_UNIQUE_BARDEAU))
+        dict(BARDEAU, Roof=((146, 100, 72), "Wood", "bois"), RoofB=((116, 88, 66), "Wood", "bois"), **O.LISSE, _alias=O.ALIAS_UNIQUE_BARDEAU))
 def halle(m):
     m.deforme = penche(18, .8, 28, .25, 81)
     A = (-26, 26, -14, 14)
@@ -757,21 +767,24 @@ def halle(m):
     h, X = 14.5, [-25, -12.5, 0, 12.5, 25]
     for x in X:
         for y in (-13, -5, 5, 13):
-            g = abs(y) > 6
-            m.pierre("Stone", (x, y, 1.7), (2.5, 2.5, 1.6), 0, .04), m.poutre("Wood", (x, y, 2.3), (x, y, h if g else 23), 1.15 if g else 1.3, g=.05), m.col((x, y, 6), (1.5, 1.5, 11))
+            g = abs(y) > 6 or abs(x) > 20      # sous les croupes, les poteaux du milieu s'arrêtent plus bas
+            m.pierre("Stone", (x, y, 1.7), (2.5, 2.5, 1.6), 0, .04), m.poutre("Wood", (x, y, 2.3), (x, y, h if g else 23), 1.15 if g else 1.3, g=.05, col=True), m.col((x, y, 1.7), (2.2, 2.2, 1.6))
             if abs(x) < 20 or not g:
                 pass
             for s in (-1, 1):
                 if abs(x + s * 4) < 26:
                     m.poutre("Wood", (x + s * .4, y, (h if g else 23) - 4.4), (x + s * 4, y, (h if g else 23) - .3), .6, arc=.55)
-        m.poutre("Wood", (x, -13.6, h - .6), (x, 13.6, h - .6), .95, 1.15, g=.05), m.poutre("Wood", (x, -5.6, 22.8), (x, 5.6, 22.8), .85, 1.0)
+        m.poutre("Wood", (x, -13.6, h - .6), (x, 13.6, h - .6), .95, 1.15, g=.05, col=True)
+        if abs(x) < 14:
+            m.poutre("Wood", (x, -5.6, 22.8), (x, 5.6, 22.8), .85, 1.0, col=True)
         for s in (-1, 1):
-            m.poutre("Wood", (x, s * 13, h - 4), (x, s * 9.4, h - .9), .6, arc=.4), m.poutre("Wood", (x, s * 5, 18.4), (x, s * 1.6, 22.5), .55, arc=.4)
-            m.poutre("Wood", (x, s * 14.2, h), (x, 0, 32.4), .7, .9, haut=(1, 0, 0))
+            m.poutre("Wood", (x, s * 13, h - 4), (x, s * 9.4, h - .9), .6, arc=.4)
+            if abs(x) < 14:
+                m.poutre("Wood", (x, s * 5, 18.4), (x, s * 1.6, 22.5), .55, arc=.4), m.poutre("Wood", (x, s * 14.2, h), (x, 0, 32.4), .7, .9, haut=(1, 0, 0), col=True)
     for y in (-13, 13):
-        m.poutre("Wood", (-26.4, y, h), (26.4, y, h), 1.0, 1.1, g=.05)
+        m.poutre("Wood", (-26.4, y, h), (26.4, y, h), 1.0, 1.1, g=.05, col=True)
     for y in (-5, 5):
-        m.poutre("Wood", (-25.6, y, 23.4), (25.6, y, 23.4), .9, 1.0, g=.04)
+        m.poutre("Wood", (-20.5, y, 23.4), (20.5, y, 23.4), .9, 1.0, g=.04, col=True)
     m.croupe(*A, h + .5, 34, 3.0, 13, 2.1, 2.5)
     with m.a(0, 0, 33):       # lanternon
         for sx in (-1, 1):

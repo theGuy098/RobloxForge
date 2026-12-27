@@ -15,7 +15,7 @@ def maisons(Scene):
         s.poser(n, x, y, rz)
     s.finir(.5)
     O.sol()
-    O.rendre(png("_maisons"), (6, -205, 92), (-1, 2, 9), 38, ech=28)
+    O.rendre(png("_maisons"), (6, -205, 92), (-1, 2, 9), 31, (800, 540), ech=28)
 
 
 def lieux(Scene):
@@ -28,7 +28,7 @@ def lieux(Scene):
     s.poser("halle_marche", 60, -34, -8)
     s.finir(.5)
     O.sol()
-    O.rendre(png("_lieux"), (4, -190, 74), (-6, 4, 19), 38, ech=28)
+    O.rendre(png("_lieux"), (4, -190, 74), (-6, 4, 19), 38, (800, 540), ech=28)
 
 
 def fete(Scene):
@@ -43,7 +43,7 @@ def fete(Scene):
         pass
     s.finir(1.0, 70)
     O.sol(rgb=(116, 108, 76))
-    O.rendre(png("_fete"), (0, -74, 26), (0, 6, 7), 32, ech=36, expo=.55)
+    O.rendre(png("_fete"), (0, -74, 26), (0, 6, 7), 27, (800, 540), ech=36, expo=.55)
 
 
 PLANCHES = dict(maisons=maisons, lieux=lieux, fete=fete)

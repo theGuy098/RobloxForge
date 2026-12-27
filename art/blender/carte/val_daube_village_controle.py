@@ -58,7 +58,7 @@ def marche(cols, depart, points):
     for c in cols:
         cx, cy, cz = c["centre"]
         t = np.array(c["taille"]) / 2
-        a, p = c["rot_z"], c["pente"]
+        a, p = math.radians(c["rot_z"]), math.radians(c["pente"])
         Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
         Rx = np.array([[1, 0, 0], [0, math.cos(p), -math.sin(p)], [0, math.sin(p), math.cos(p)]])
         R = Rz @ Rx
@@ -141,19 +141,27 @@ def main():
                 err.append(f"{e[cle]} : pièces inconnues {set(r) - set(m['pieces'])}")
             if max(t.values()) > 10000:
                 err.append(f"{e[cle]} : pièce à {max(t.values())} triangles")
-            if len(t) > (6 if e["lot"] == "maisons" else PIECES_MAX):
+            if len(t) > (6 if e["lot"] == "maisons" and "interieur" not in e["nom"] else PIECES_MAX):
                 err.append(f"{e[cle]} : {len(t)} pièces")
-            if ko > 1536:
+            if ko > (2048 if e["lot"] == "lieux" else 1536):      # un bâtiment unique, posé une seule fois, peut peser un peu plus
                 err.append(f"{e[cle]} : {ko:.0f} Ko")
             mn, mx = np.min([v[1] for v in r.values()], 0), np.max([v[2] for v in r.values()], 0)
             if cle == "fichier":
                 T = mx - mn
                 if max(abs(T[0] - e["taille"][0]), abs(T[2] - e["taille"][1]), abs(T[1] - e["taille"][2])) > .05:
                     err.append(f"{e[cle]} : taille {T} au lieu de {e['taille']}")
-                if e["nom"] == e["groupe"] and not -.75 <= mn[1] <= .05 and "suspendu" not in e["notes"].lower():
+                if e["nom"] == e["groupe"] and not -.75 <= mn[1] <= .05 and "suspendu" not in e["notes"].lower() and not e.get("vantail_de"):
                     err.append(f"{e[cle]} : base à {mn[1]:.2f}")
                 if t and e.get("triangles_lod1") and e["triangles_lod1"]["total"] > .42 * e["triangles"]["total"] and e["triangles"]["total"] > 1500:
                     err.append(f"{e[cle]} : LOD1 trop lourd")
+    for e in m["modeles"]:
+        for p in e.get("portes", []):
+            if not e["nom"].startswith("moulin") and (not p.get("vantail") or p["vantail"] not in connus):      # moulin : autre agent
+                err.append(f"{e['nom']} : porte {p['nom']} sans battant")
+            elif p.get("ouvrable") and (p["largeur"] < 4.3 or p["hauteur"] < 8.1):
+                err.append(f"{e['nom']} : porte {p['nom']} trop petite {p['largeur']} x {p['hauteur']}")
+    if m.get("angles") != "degres":
+        err.append("angles : degrés attendus")
     for g, noms in m["groupes"].items():
         ms = [e for e in m["modeles"] if e["nom"] in noms]
         if len(ms) < 2 or not any(e.get("porte") for e in ms):
