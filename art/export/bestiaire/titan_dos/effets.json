@@ -1,0 +1,22 @@
+{
+ "attack_titan_dos": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Tete", "texture": "smoke", "size": 1.68, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Tete", "repere": "impact", "texture": "smoke", "size": 0.98, "duration": 0.5, "count": 18, "speed": 8, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]}
+ ]},
+ "special_titan_dos": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 21.0, "duration": 0.6, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "orb", "size": 1.12, "duration": 0.8, "count": 30, "speed": 10, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]}
+ ]},
+ "death_titan_dos": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "smoke", "size": 1.68, "duration": 1.2, "count": 27, "speed": 5, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "smoke", "size": 0.98, "duration": 1.6, "count": 18, "speed": 3, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]}
+ ]},
+ "aura_titan_dos": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Corps", "texture": "smoke", "size": 0.45, "duration": 2.4, "count": 12, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]}
+ ]},
+ "ultimate_titan_dos": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 30, "duration": 0.9, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]},
+  {"kind": "column", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 14, "duration": 1.2, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "smoke", "size": 1.4, "duration": 1.2, "count": 40, "speed": 16, "offset": [0, 0, 0], "color": [124, 255, 107], "color2": [106, 44, 122]}
+ ]}
+}

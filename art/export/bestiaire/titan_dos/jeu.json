@@ -1,0 +1,17 @@
+{
+ "id": "titan_dos",
+ "morphotype": "Flottant",
+ "taille": 14,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "balayage",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

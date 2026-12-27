@@ -1,0 +1,35 @@
+{
+ "id": "sangsue_lanterne",
+ "morphotype": "Serpentiforme",
+ "rang": "commun",
+ "hauteur": 5.5,
+ "triangles": 4071,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Tete", "parent": "Racine", "pivot": [0.1801, 3.9832, -0.7735], "c0": [0.1801, 3.9832, -0.7735]},
+  {"nom": "S1", "parent": "Tete", "pivot": [0.1801, 3.9832, -0.7735], "c0": [0.0, 0.0, 0.0]},
+  {"nom": "S2", "parent": "S1", "pivot": [0.1801, 3.5146, -0.5179], "c0": [0.0, -0.4686, 0.2556]},
+  {"nom": "S3", "parent": "S2", "pivot": [0.1801, 2.9607, -0.2623], "c0": [0.0, -0.5539, 0.2556]},
+  {"nom": "S4", "parent": "S3", "pivot": [0.1801, 2.3642, -0.0066], "c0": [0.0, -0.5965, 0.2557]},
+  {"nom": "S5", "parent": "S4", "pivot": [0.1801, 1.7251, 0.2064], "c0": [0.0, -0.6391, 0.213]},
+  {"nom": "S6", "parent": "S5", "pivot": [-0.2034, 1.0178, 0.4621], "c0": [-0.3835, -0.7073, 0.2557]},
+  {"nom": "S7", "parent": "S6", "pivot": [-0.5016, 0.8133, 1.1438], "c0": [-0.2982, -0.2045, 0.6817]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_sangsue_lanterne__S1__peau", "articulation": "S1", "role": "peau", "triangles": 373, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [0.1779, 3.7382, -0.3591], "taille": [1.3883, 1.2051, 1.7201]},
+  {"nom": "Monstre_sangsue_lanterne__S2__lueur", "articulation": "S2", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [198, 255, 94], "centre": [0.1801, 3.4592, -0.4923], "taille": [1.4247, 0.6766, 1.2936]},
+  {"nom": "Monstre_sangsue_lanterne__S2__peau", "articulation": "S2", "role": "peau", "triangles": 376, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [0.1726, 3.2373, -0.1157], "taille": [1.4547, 1.2977, 1.7998]},
+  {"nom": "Monstre_sangsue_lanterne__S3__lueur", "articulation": "S3", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [198, 255, 94], "centre": [0.1801, 2.901, -0.2367], "taille": [1.4622, 0.6594, 1.344]},
+  {"nom": "Monstre_sangsue_lanterne__S3__peau", "articulation": "S3", "role": "peau", "triangles": 421, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [0.1764, 2.7185, 0.1432], "taille": [1.512, 1.476, 1.871]},
+  {"nom": "Monstre_sangsue_lanterne__S4__lueur", "articulation": "S4", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [198, 255, 94], "centre": [0.1801, 2.3003, 0.0147], "taille": [1.5372, 0.583, 1.4583]},
+  {"nom": "Monstre_sangsue_lanterne__S4__peau", "articulation": "S4", "role": "peau", "triangles": 421, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [0.1801, 2.0848, 0.3758], "taille": [1.6068, 1.4895, 1.9948]},
+  {"nom": "Monstre_sangsue_lanterne__S5__lueur", "articulation": "S5", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [198, 255, 94], "centre": [0.1418, 1.6544, 0.232], "taille": [1.4697, 0.9302, 1.5515]},
+  {"nom": "Monstre_sangsue_lanterne__S5__peau", "articulation": "S5", "role": "peau", "triangles": 489, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [-0.1466, 1.0958, 0.4995], "taille": [2.0324, 2.1916, 2.1862]},
+  {"nom": "Monstre_sangsue_lanterne__S6__lueur", "articulation": "S6", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [198, 255, 94], "centre": [-0.2332, 0.9974, 0.5302], "taille": [1.6425, 1.7058, 0.8796]},
+  {"nom": "Monstre_sangsue_lanterne__S6__peau", "articulation": "S6", "role": "peau", "triangles": 373, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [-0.1864, 0.9817, 0.9153], "taille": [1.6319, 1.3749, 1.8658]},
+  {"nom": "Monstre_sangsue_lanterne__S7__peau", "articulation": "S7", "role": "peau", "triangles": 140, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [-0.3517, 0.7923, 1.3625], "taille": [0.8919, 0.7353, 0.9951]},
+  {"nom": "Monstre_sangsue_lanterne__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 252, "materiau": "Neon", "couleur": [198, 255, 94], "centre": [0.1801, 4.6199, -0.9037], "taille": [1.8406, 1.7601, 0.9591]},
+  {"nom": "Monstre_sangsue_lanterne__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 886, "materiau": "SmoothPlastic", "texture": "sangsue_lanterne.png", "centre": [0.1758, 4.2001, -0.9357], "taille": [1.9738, 2.2406, 1.8486]}
+ ]
+}

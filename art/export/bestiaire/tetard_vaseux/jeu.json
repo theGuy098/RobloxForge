@@ -1,0 +1,17 @@
+{
+ "id": "tetard_vaseux",
+ "morphotype": "BipedeBestial",
+ "taille": 3.5,
+ "rang": "commun",
+ "style": {
+  "m1": "crachat",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "herisson_orageux",
+ "morphotype": "Quadrupede",
+ "taille": 4,
+ "rang": "commun",
+ "style": {
+  "m1": "morsure",
+  "allure": "trot",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "roulade"
+  }
+ }
+}

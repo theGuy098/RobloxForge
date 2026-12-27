@@ -459,5 +459,442 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "archidruide_ancien",
+  "nom": "SYLVANIS",
+  "region": "Marches Sylvestres",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 13,
+  "triangles": 10872,
+  "pieces": 24,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "vieux_bayou",
+  "nom": "VIEUX BAYOU",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 9525,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "titan_dos",
+  "nom": "NÉCROLITHE",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 14,
+  "triangles": 10090,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "herisson_orageux",
+  "nom": "HÉRISSON ORAGEUX",
+  "region": "Val d'Aube et champs",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 4,
+  "triangles": 4564,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "trot",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "epouvantail_citrouille",
+  "nom": "ÉPOUVANTAIL CITROUILLE",
+  "region": "Val d'Aube et champs",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 8,
+  "triangles": 4583,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cerf_lunaire",
+  "nom": "CERF LUNAIRE",
+  "region": "Marches Sylvestres",
+  "rang": "legendaire",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 5877,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "licorne_noire",
+  "nom": "LICORNE DES SUCRES NOIRS",
+  "region": "Marches Sylvestres",
+  "rang": "legendaire",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 7215,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "trot",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "brulure"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "hippocampe_paladin",
+  "nom": "HIPPOCAMPE PALADIN",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 9,
+  "triangles": 7397,
+  "pieces": 4,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "lanterne_des_abysses",
+  "nom": "LANTERNE DES ABYSSES",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 5488,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sirene_abyssale",
+  "nom": "SIRÈNE ABYSSALE",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 7.5,
+  "triangles": 6376,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "tentacule",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crabe_au_temple",
+  "nom": "LEVIACRABE ATLANTE",
+  "region": "Côte des Brisants",
+  "rang": "legendaire",
+  "morphotype": "Crustace",
+  "hauteur": 7.5,
+  "triangles": 7105,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "pince",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crabe_aux_lames",
+  "nom": "KANIDONO",
+  "region": "Côte des Brisants",
+  "rang": "boss",
+  "morphotype": "Crustace",
+  "hauteur": 7,
+  "triangles": 7810,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crevette_de_corail",
+  "nom": "CREVETTE BOXEUSE CORAIL",
+  "region": "Côte des Brisants",
+  "rang": "commun",
+  "morphotype": "Crustace",
+  "hauteur": 5,
+  "triangles": 3422,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "poisson_globe",
+  "nom": "POISSON-GLOBE ÉPINEUX",
+  "region": "Côte des Brisants",
+  "rang": "commun",
+  "morphotype": "Flottant",
+  "hauteur": 4,
+  "triangles": 4318,
+  "pieces": 4,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "roulade",
+    "effet": "saignement"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tetard_vaseux",
+  "nom": "TÉTARD VASEUX",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "BipedeBestial",
+  "hauteur": 3.5,
+  "triangles": 3584,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sangsue_lanterne",
+  "nom": "SANGSUE LANTERNE",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "Serpentiforme",
+  "hauteur": 5.5,
+  "triangles": 4071,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "basilic_tourbeux",
+  "nom": "BASILIC TOURBEUX",
+  "region": "Basses-Fanges",
+  "rang": "elite",
+  "morphotype": "Hexapode",
+  "hauteur": 5,
+  "triangles": 7099,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "coup_queue",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sorciere_des_vases",
+  "nom": "SORCIÈRE DES VASES",
+  "region": "Basses-Fanges",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6,
+  "triangles": 5475,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "boiteux",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

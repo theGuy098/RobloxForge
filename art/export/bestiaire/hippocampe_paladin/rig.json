@@ -1,0 +1,21 @@
+{
+ "id": "hippocampe_paladin",
+ "morphotype": "Flottant",
+ "rang": "elite",
+ "hauteur": 9,
+ "triangles": 7397,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.193, 3.7142, -0.1506], "c0": [0.193, 3.7142, -0.1506]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.193, 5.8653, -0.1506], "c0": [0.0, 2.1511, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-0.7481, 4.9242, -0.2402], "c0": [-0.9411, 1.21, -0.0896]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.1341, 4.9242, -0.2402], "c0": [0.9411, 1.21, -0.0896]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_hippocampe_paladin__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 1291, "materiau": "SmoothPlastic", "texture": "hippocampe_paladin.png", "centre": [1.7797, 5.2955, -0.8457], "taille": [1.8765, 5.3265, 2.1437]},
+  {"nom": "Monstre_hippocampe_paladin__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 1320, "materiau": "SmoothPlastic", "texture": "hippocampe_paladin.png", "centre": [-1.3825, 4.2028, -1.0468], "taille": [2.671, 2.25, 2.5457]},
+  {"nom": "Monstre_hippocampe_paladin__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2926, "materiau": "SmoothPlastic", "texture": "hippocampe_paladin.png", "centre": [0.057, 2.8796, 0.3076], "taille": [4.4575, 5.7593, 4.0241]},
+  {"nom": "Monstre_hippocampe_paladin__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1860, "materiau": "SmoothPlastic", "texture": "hippocampe_paladin.png", "centre": [0.193, 7.1478, -0.7084], "taille": [3.6748, 3.7044, 2.9977]}
+ ]
+}

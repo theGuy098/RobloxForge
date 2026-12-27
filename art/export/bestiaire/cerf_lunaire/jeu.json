@@ -1,0 +1,17 @@
+{
+ "id": "cerf_lunaire",
+ "morphotype": "Quadrupede",
+ "taille": 8,
+ "rang": "legendaire",
+ "style": {
+  "m1": "corne",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

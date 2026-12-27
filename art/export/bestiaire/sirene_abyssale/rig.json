@@ -1,0 +1,25 @@
+{
+ "id": "sirene_abyssale",
+ "morphotype": "Flottant",
+ "rang": "elite",
+ "hauteur": 7.5,
+ "triangles": 6376,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 3.6407, -0.4972], "c0": [0.0, 3.6407, -0.4972]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 5.4052, -0.5462], "c0": [0.0, 1.7645, -0.049]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-0.6078, 4.8661, -0.4972], "c0": [-0.6078, 1.2254, 0.0]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [0.6078, 4.8661, -0.4972], "c0": [0.6078, 1.2254, 0.0]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_sirene_abyssale__BrasD__lueur_chant", "articulation": "BrasD", "role": "lueur_chant", "triangles": 140, "materiau": "Neon", "couleur": [124, 255, 228], "centre": [1.3773, 4.2677, -1.5755], "taille": [0.8528, 1.3798, 0.0588]},
+  {"nom": "Monstre_sirene_abyssale__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 1011, "materiau": "SmoothPlastic", "texture": "sirene_abyssale.png", "centre": [1.3379, 3.9883, -0.9371], "taille": [1.8333, 2.2425, 1.708]},
+  {"nom": "Monstre_sirene_abyssale__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 473, "materiau": "SmoothPlastic", "texture": "sirene_abyssale.png", "centre": [-1.0981, 4.035, -0.8606], "taille": [1.3536, 1.9865, 1.5549]},
+  {"nom": "Monstre_sirene_abyssale__Corps__lueur_chant", "articulation": "Corps", "role": "lueur_chant", "triangles": 12, "materiau": "Neon", "couleur": [124, 255, 228], "centre": [0.0, 4.5426, -0.9383], "taille": [0.1765, 0.1868, 0.1568]},
+  {"nom": "Monstre_sirene_abyssale__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2206, "materiau": "SmoothPlastic", "texture": "sirene_abyssale.png", "centre": [0.0, 2.6907, 0.2639], "taille": [3.6535, 5.3813, 3.0545]},
+  {"nom": "Monstre_sirene_abyssale__Tete__lueur_chant", "articulation": "Tete", "role": "lueur_chant", "triangles": 408, "materiau": "Neon", "couleur": [124, 255, 228], "centre": [0.0, 5.3317, 0.2184], "taille": [4.8344, 4.1668, 2.7644]},
+  {"nom": "Monstre_sirene_abyssale__Tete__lueur_oeil", "articulation": "Tete", "role": "lueur_oeil", "triangles": 36, "materiau": "Neon", "couleur": [124, 255, 228], "centre": [0.0, 6.1003, -1.0558], "taille": [0.8867, 0.2025, 0.0939]},
+  {"nom": "Monstre_sirene_abyssale__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 2090, "materiau": "SmoothPlastic", "texture": "sirene_abyssale.png", "centre": [-0.0011, 5.396, 0.1061], "taille": [4.7008, 4.2079, 2.8311]}
+ ]
+}

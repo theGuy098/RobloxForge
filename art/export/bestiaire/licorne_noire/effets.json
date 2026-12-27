@@ -1,0 +1,17 @@
+{
+ "attack_licorne_noire": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Tete", "texture": "smoke", "size": 0.96, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [255, 79, 163], "color2": [67, 48, 92]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Tete", "repere": "impact", "texture": "smoke", "size": 0.56, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [255, 79, 163], "color2": [67, 48, 92]}
+ ]},
+ "special_licorne_noire": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 12.0, "duration": 0.6, "offset": [0, 0, 0], "color": [255, 79, 163], "color2": [67, 48, 92]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "orb", "size": 0.64, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [255, 79, 163], "color2": [67, 48, 92]}
+ ]},
+ "death_licorne_noire": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "smoke", "size": 0.96, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [255, 79, 163], "color2": [67, 48, 92]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "smoke", "size": 0.56, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [255, 79, 163], "color2": [67, 48, 92]}
+ ]},
+ "aura_licorne_noire": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "smoke", "size": 0.45, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [255, 79, 163], "color2": [67, 48, 92]}
+ ]}
+}

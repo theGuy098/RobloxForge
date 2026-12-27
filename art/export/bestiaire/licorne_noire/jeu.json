@@ -1,0 +1,18 @@
+{
+ "id": "licorne_noire",
+ "morphotype": "Quadrupede",
+ "taille": 8,
+ "rang": "legendaire",
+ "style": {
+  "m1": "corne",
+  "allure": "trot",
+  "cone": {
+   "variante": "rayon",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "brulure"
+  }
+ }
+}
