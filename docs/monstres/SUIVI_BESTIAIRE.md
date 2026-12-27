@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 59 sur 127
+# Monstres des fiches prêts à installer : 63 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -63,3 +63,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `vautour_couronne` | Mer de Sable | commun | Volant | 6 | 3356 | 9 | bec, bondissant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/vautour_couronne.png), [poses](../../art/preview/bestiaire/vautour_couronne_poses.jpg) | 27/12 |  |
 | `cobra_oracle` | Mer de Sable | rare | Serpentiforme | 6 | 4202 | 13 | morsure, rampant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/cobra_oracle.png), [poses](../../art/preview/bestiaire/cobra_oracle_poses.jpg) | 27/12 |  |
 | `raie_des_dunes` | Mer de Sable | rare | Volant | 4 | 4734 | 14 | piqure, glissant, balayage, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/raie_des_dunes.png), [poses](../../art/preview/bestiaire/raie_des_dunes_poses.jpg) | 27/12 |  |
+| `loup_devoreur_dhiver` | Couronne Blanche | boss | Quadrupede | 11 | 12040 | 27 | morsure, lourd, cri, bond | celles du jeu | [planche](../../art/preview/bestiaire/loup_devoreur_dhiver.png), [poses](../../art/preview/bestiaire/loup_devoreur_dhiver_poses.jpg) | 27/12 |  |
+| `lievre_givrepointe` | Couronne Blanche | commun | Quadrupede | 5.5 | 3900 | 21 | coup_queue, bondissant, balayage, bond | celles du jeu | [planche](../../art/preview/bestiaire/lievre_givrepointe.png), [poses](../../art/preview/bestiaire/lievre_givrepointe_poses.jpg) | 27/12 |  |
+| `morse_brise_banquise` | Couronne Blanche | commun | Quadrupede | 4.5 | 3705 | 22 | corne, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/morse_brise_banquise.png), [poses](../../art/preview/bestiaire/morse_brise_banquise_poses.jpg) | 27/12 |  |
+| `mammouth_glacier` | Couronne Blanche | boss | Quadrupede | 10 | 8952 | 22 | corne, lourd, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/mammouth_glacier.png), [poses](../../art/preview/bestiaire/mammouth_glacier_poses.jpg) | 27/12 |  |

@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 59 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 63 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -153,6 +153,15 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.3098, 0.6392, "Neon", 0 },
 	},
+	lievre_givrepointe = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.6235, 0.9529, 1, "Neon", 0 },
+	},
+	loup_devoreur_dhiver = {
+		lueur_rune = { 0.498, 0.9137, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_oeil = { 1, 0.2314, 0.2314, "Neon", 0 },
+	},
 	luciole_lanternier = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_lanterne = { 0.9098, 1, 0.4157, "Neon", 0 },
@@ -164,11 +173,18 @@ return {
 		lueur_pollen = { 1, 0.7882, 0.2353, "Neon", 0 },
 		lueur_oeil = { 1, 0.7882, 0.2353, "Neon", 0 },
 	},
+	mammouth_glacier = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
 	matriarche_prismatique = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_eclat = { 0.9608, 0.9412, 1, "Neon", 0 },
 		lueur_oeil = { 1, 0.4824, 0.8353, "Neon", 0 },
 		lueur_oeuf = { 0.3373, 0.902, 0.8784, "Neon", 0 },
+	},
+	morse_brise_banquise = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.2863, 0.7137, 0.9098, "Neon", 0 },
 	},
 	pegase_foudroye = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

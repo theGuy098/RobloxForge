@@ -1,0 +1,17 @@
+{
+ "id": "lievre_givrepointe",
+ "morphotype": "Quadrupede",
+ "taille": 5.5,
+ "rang": "commun",
+ "style": {
+  "m1": "coup_queue",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "balayage",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

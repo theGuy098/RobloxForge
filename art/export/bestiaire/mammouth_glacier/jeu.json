@@ -1,0 +1,17 @@
+{
+ "id": "mammouth_glacier",
+ "morphotype": "Quadrupede",
+ "taille": 10,
+ "rang": "boss",
+ "style": {
+  "m1": "corne",
+  "allure": "lourd",
+  "cone": {
+   "variante": "souffle",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}
