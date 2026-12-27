@@ -1,0 +1,17 @@
+{
+ "id": "comte_nocturne",
+ "morphotype": "BipedeBestial",
+ "taille": 9,
+ "rang": "boss",
+ "style": {
+  "m1": "griffes",
+  "allure": "glissant",
+  "cone": {
+   "variante": "attrape",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

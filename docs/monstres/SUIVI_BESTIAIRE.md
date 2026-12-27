@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 92 sur 127
+# Monstres des fiches prêts à installer : 96 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -96,3 +96,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `dragon_roi_des_cimes` | Steppes d'Ocre et cimes | boss | BipedeBestial | 15 | 13504 | 30 | griffes, lourd, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/dragon_roi_des_cimes.png), [poses](../../art/preview/bestiaire/dragon_roi_des_cimes_poses.jpg) | 27/12 |  |
 | `kitsune_sakura` | Confins Brisés et Fêlure | boss | Quadrupede | 8 | 9604 | 23 | morsure, bondissant, balayage, bond | celles du jeu | [planche](../../art/preview/bestiaire/kitsune_sakura.png), [poses](../../art/preview/bestiaire/kitsune_sakura_poses.jpg) | 27/12 |  |
 | `roi_givre` | Couronne Blanche | boss | Bipede | 12 | 9384 | 26 | lame, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/roi_givre.png), [poses](../../art/preview/bestiaire/roi_givre_poses.jpg) | 27/12 |  |
+| `hydre_des_roseaux` | Basses-Fanges | rare | Quadrupede | 6 | 5724 | 30 | morsure, lourd, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/hydre_des_roseaux.png), [poses](../../art/preview/bestiaire/hydre_des_roseaux_poses.jpg) | 27/12 |  |
+| `passeur_sans_rive` | Basses-Fanges | elite | Flottant | 6.5 | 7315 | 8 | lame, glissant, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/passeur_sans_rive.png), [poses](../../art/preview/bestiaire/passeur_sans_rive_poses.jpg) | 27/12 |  |
+| `mere_des_bourbiers` | Basses-Fanges | boss | Massif | 11 | 12668 | 19 | coup_poing, lourd, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/mere_des_bourbiers.png), [poses](../../art/preview/bestiaire/mere_des_bourbiers_poses.jpg) | 27/12 |  |
+| `comte_nocturne` | Basses-Fanges | boss | BipedeBestial | 9 | 6979 | 22 | griffes, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/comte_nocturne.png), [poses](../../art/preview/bestiaire/comte_nocturne_poses.jpg) | 27/12 |  |

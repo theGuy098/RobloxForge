@@ -2272,5 +2272,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "hydre_des_roseaux",
+  "nom": "HYDRE DES ROSEAUX",
+  "region": "Basses-Fanges",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 5724,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "passeur_sans_rive",
+  "nom": "PASSEUR SANS RIVE",
+  "region": "Basses-Fanges",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 6.5,
+  "triangles": 7315,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "mere_des_bourbiers",
+  "nom": "MORVRANE, MÈRE DES BOURBIERS",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 11,
+  "triangles": 12668,
+  "pieces": 19,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "comte_nocturne",
+  "nom": "COMTE NOCTURNE",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 9,
+  "triangles": 6979,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

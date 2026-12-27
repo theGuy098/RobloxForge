@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 92 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 96 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -153,6 +153,17 @@ return {
 		cone = {
 			variante = "rayon",
 			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	comte_nocturne = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "saignement",
 		},
 		charge = {
 			variante = "ruee",
@@ -429,6 +440,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	hydre_des_roseaux = {
+		m1 = "morsure",
+		allure = "lourd",
+		cone = {
+			variante = "jet",
+			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	ifrit_des_caldeiras = {
 		m1 = "lame",
 		allure = "glissant",
@@ -619,6 +641,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	mere_des_bourbiers = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "jet",
+			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	momie_archiviste = {
 		m1 = "tentacule",
 		allure = "boiteux",
@@ -658,6 +691,17 @@ return {
 		cone = {
 			variante = "cri",
 			effet = "gel",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	passeur_sans_rive = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "cri",
+			effet = "attire",
 		},
 		charge = {
 			variante = "ruee",
