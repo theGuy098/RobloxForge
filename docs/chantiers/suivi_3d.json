@@ -53,10 +53,10 @@
    "maison_du_tailleur_de_meules_porte"
   ],
   "apercus": [
-   "art/preview/carte/brechemoulin_lot1.png",
-   "art/preview/carte/brechemoulin_lot2.png",
-   "art/preview/carte/brechemoulin_lot3.png",
-   "art/preview/carte/brechemoulin_lot4.png"
+   "brechemoulin_lot1.png",
+   "brechemoulin_lot2.png",
+   "brechemoulin_lot3.png",
+   "brechemoulin_lot4.png"
   ],
   "date": "27/12",
   "note": ""
@@ -70,7 +70,7 @@
    "parcelle_vignes"
   ],
   "apercus": [
-   "art/preview/carte/val_daube_champs_lot4.png"
+   "val_daube_champs_lot4.png"
   ],
   "date": "27/12",
   "note": ""
@@ -84,7 +84,7 @@
    "maison_veuve_au_jardin_porte"
   ],
   "apercus": [
-   "art/preview/carte/val_daube_maisons_c_lot3.png"
+   "val_daube_maisons_c_lot3.png"
   ],
   "date": "27/12",
   "note": "arbre fleuri à poser par Studio au point arbre"
