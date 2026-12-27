@@ -1,0 +1,17 @@
+{
+ "id": "montagne_eveillee",
+ "morphotype": "Quadrupede",
+ "taille": 11.5,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "lourd",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

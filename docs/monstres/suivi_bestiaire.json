@@ -2368,5 +2368,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "dragon_forge",
+  "nom": "IGNAROK",
+  "region": "Terres de Braise",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 14,
+  "triangles": 11432,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "coup_queue",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "montagne_eveillee",
+  "nom": "VULKRAGOR, LA MONTAGNE ÉVEILLÉE",
+  "region": "Terres de Braise",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 11.5,
+  "triangles": 10816,
+  "pieces": 33,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "colosse_ensable",
+  "nom": "COLOSSE ENSABLÉ",
+  "region": "Mer de Sable",
+  "rang": "elite",
+  "morphotype": "Bipede",
+  "hauteur": 8.5,
+  "triangles": 6943,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chronovore",
+  "nom": "CHRONOVORE",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 13,
+  "triangles": 12009,
+  "pieces": 36,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

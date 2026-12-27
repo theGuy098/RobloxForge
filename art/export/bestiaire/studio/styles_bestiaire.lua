@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 96 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 100 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -147,11 +147,33 @@ return {
 			variante = "plongeon",
 		},
 	},
+	chronovore = {
+		m1 = "lame",
+		allure = "standard",
+		cone = {
+			variante = "tourbillon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	cobra_oracle = {
 		m1 = "morsure",
 		allure = "rampant",
 		cone = {
 			variante = "rayon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	colosse_ensable = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "tourbillon",
 			effet = "etourdit",
 		},
 		charge = {
@@ -261,6 +283,17 @@ return {
 		charge = {
 			variante = "plongeon",
 			effet = "gel",
+		},
+	},
+	dragon_forge = {
+		m1 = "coup_queue",
+		allure = "lourd",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	dragon_roi_des_cimes = {
@@ -658,6 +691,17 @@ return {
 		cone = {
 			variante = "attrape",
 			effet = "attire",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	montagne_eveillee = {
+		m1 = "morsure",
+		allure = "lourd",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
 		},
 		charge = {
 			variante = "ruee",

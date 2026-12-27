@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 96 sur 127
+# Monstres des fiches prêts à installer : 100 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -100,3 +100,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `passeur_sans_rive` | Basses-Fanges | elite | Flottant | 6.5 | 7315 | 8 | lame, glissant, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/passeur_sans_rive.png), [poses](../../art/preview/bestiaire/passeur_sans_rive_poses.jpg) | 27/12 |  |
 | `mere_des_bourbiers` | Basses-Fanges | boss | Massif | 11 | 12668 | 19 | coup_poing, lourd, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/mere_des_bourbiers.png), [poses](../../art/preview/bestiaire/mere_des_bourbiers_poses.jpg) | 27/12 |  |
 | `comte_nocturne` | Basses-Fanges | boss | BipedeBestial | 9 | 6979 | 22 | griffes, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/comte_nocturne.png), [poses](../../art/preview/bestiaire/comte_nocturne_poses.jpg) | 27/12 |  |
+| `dragon_forge` | Terres de Braise | boss | BipedeBestial | 14 | 11432 | 28 | coup_queue, lourd, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/dragon_forge.png), [poses](../../art/preview/bestiaire/dragon_forge_poses.jpg) | 27/12 |  |
+| `montagne_eveillee` | Terres de Braise | boss | Quadrupede | 11.5 | 10816 | 33 | morsure, lourd, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/montagne_eveillee.png), [poses](../../art/preview/bestiaire/montagne_eveillee_poses.jpg) | 27/12 |  |
+| `colosse_ensable` | Mer de Sable | elite | Bipede | 8.5 | 6943 | 20 | lame, lourd, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/colosse_ensable.png), [poses](../../art/preview/bestiaire/colosse_ensable_poses.jpg) | 27/12 |  |
+| `chronovore` | Mer de Sable | boss | BipedeBestial | 13 | 12009 | 36 | lame, standard, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/chronovore.png), [poses](../../art/preview/bestiaire/chronovore_poses.jpg) | 27/12 |  |

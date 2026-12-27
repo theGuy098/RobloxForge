@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 96 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 100 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -62,9 +62,19 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 1, 1, "Neon", 0 },
 	},
+	chronovore = {
+		lueur_cyan = { 0.149, 0.7765, 0.8549, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_clair = { 0.7137, 0.9569, 0.9804, "Neon", 0 },
+		lueur_sablier = { 1, 0.9137, 0.6902, "Neon", 0 },
+	},
 	cobra_oracle = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.3098, 0.6392, "Neon", 0 },
+	},
+	colosse_ensable = {
+		lueur = { 1, 0.6667, 0.2, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
 	comte_nocturne = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -106,6 +116,12 @@ return {
 	dragon_de_givre = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.7176, 0.9451, 1, "Neon", 0 },
+	},
+	dragon_forge = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_bouche = { 1, 0.5412, 0.0784, "Neon", 0 },
+		lueur_feu = { 1, 0.4157, 0, "Neon", 0 },
+		lueur_or = { 1, 0.8235, 0.2471, "Neon", 0 },
 	},
 	dragon_roi_des_cimes = {
 		lueur_eclair = { 0.4, 0.9098, 1, "Neon", 0 },
@@ -269,6 +285,12 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_oeil = { 0.4118, 0.9412, 0.7686, "Neon", 0 },
 		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
+	montagne_eveillee = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_lave = { 1, 0.3529, 0.0392, "Neon", 0 },
+		lueur_or = { 1, 0.7843, 0.2392, "Neon", 0 },
+		lueur_bouche = { 0.9098, 0.2627, 0.0392, "Neon", 0 },
 	},
 	morse_brise_banquise = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
