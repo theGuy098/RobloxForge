@@ -1,0 +1,17 @@
+{
+ "id": "scribe_constelle",
+ "morphotype": "Flottant",
+ "taille": 7,
+ "rang": "rare",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 120 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 123 monstres.
 -- Articulations et maillages, comme rigs_fiches.lua, plus `squelette` (articulations ajoutées comprises). 1 unité = 1 stud.
 return {
 	abeille_ouvriere = {
@@ -8474,6 +8474,36 @@ return {
 			},
 		},
 	},
+	sablier_errant = {
+		morphotype = "Flottant",
+		hauteur = 6,
+		style = "griffes",
+		allure = "glissant",
+		squelette = { { "Corps", "Racine" }, { "Tete", "Corps" }, { "BrasG", "Corps" }, { "BrasD", "Corps" } },
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Corps = { 0.0353, 0, 3.0691 },
+			Tete = { 0.0353, -0.4934, 3.0691 },
+			BrasG = { 1.3676, 0.0987, 3.7599 },
+			BrasD = { -1.2969, 0.0987, 3.7599 },
+		},
+		parties = {
+			BrasD = {
+				peau = { -2.0125, -0.3805, 2.9935 },
+			},
+			BrasG = {
+				peau = { 2.0478, -0.3892, 2.9935 },
+			},
+			Corps = {
+				peau = { 0.2228, 0, 3 },
+			},
+			Tete = {
+				lueur_blanc = { 0.213, -0.977, 3.2368 },
+				lueur_iris = { 0.0353, -0.8289, 3.0691 },
+				peau = { 0.0353, -0.4342, 3.151 },
+			},
+		},
+	},
 	salamandrin = {
 		morphotype = "Quadrupede",
 		hauteur = 2.5,
@@ -9175,6 +9205,41 @@ return {
 			},
 			Tete = {
 				peau = { 0, -0.9633, 1.3512 },
+			},
+		},
+	},
+	scribe_constelle = {
+		morphotype = "Flottant",
+		hauteur = 7,
+		style = "lame",
+		allure = "glissant",
+		squelette = { { "Corps", "Racine" }, { "Tete", "Corps" }, { "BrasG", "Corps" }, { "BrasD", "Corps" } },
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Corps = { -0.0463, -0.0158, 2.6318 },
+			Tete = { -0.0463, -0.0158, 4.2275 },
+			BrasG = { 0.7516, -0.0158, 3.5793 },
+			BrasD = { -0.8441, -0.0158, 3.5793 },
+		},
+		parties = {
+			BrasD = {
+				lueur_cyan = { -1.6024, -0.7688, 3.2326 },
+				peau = { -1.2933, -0.3433, 3.4593 },
+			},
+			BrasG = {
+				lueur_cyan = { 1.4497, -1.0131, 3.6291 },
+				lueur_etoile = { 1.4497, -1.2126, 3.6291 },
+				peau = { 1.0535, -0.4746, 3.1975 },
+			},
+			Corps = {
+				lueur_cyan = { -0.1209, -0.9223, 2.1357 },
+				lueur_etoile = { -0.0064, -0.8613, 1.5897 },
+				peau = { 0, 0, 2.3903 },
+			},
+			Tete = {
+				lueur_cyan = { -0.0463, -0.864, 4.791 },
+				lueur_etoile = { -0.0463, -0.5942, 6.1822 },
+				peau = { -0.0463, 0.0177, 5.3778 },
 			},
 		},
 	},
@@ -10371,6 +10436,39 @@ return {
 			},
 			Tete = {
 				peau = { 0, 0.2908, 6.1664 },
+			},
+		},
+	},
+	tisseuse_de_reves = {
+		morphotype = "Flottant",
+		hauteur = 13,
+		style = "griffes",
+		allure = "glissant",
+		squelette = { { "Corps", "Racine" }, { "Tete", "Corps" }, { "BrasG", "Corps" }, { "BrasD", "Corps" } },
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Corps = { 0, -1.0378, 6.5957 },
+			Tete = { 0, -1.0378, 9.1873 },
+			BrasG = { 0.9469, -0.9382, 8.4896 },
+			BrasD = { -0.9469, -0.9382, 8.4896 },
+		},
+		parties = {
+			BrasD = {
+				lueur_fil_eau = { -3.8563, -1.9792, 7.0903 },
+				lueur_fil_or = { -3.6613, -2.229, 6.974 },
+				peau = { -2.9307, -1.8144, 8.18 },
+			},
+			BrasG = {
+				lueur_fil_eau = { 3.67, -1.9792, 6.9741 },
+				lueur_fil_or = { 3.865, -2.229, 7.0903 },
+				peau = { 2.9307, -1.8144, 8.18 },
+			},
+			Corps = {
+				lueur_fil_eau = { 1.9033, 0.1149, 7.6452 },
+				peau = { 0.608, 0, 6.4875 },
+			},
+			Tete = {
+				peau = { 0, -0.8672, 11.0438 },
 			},
 		},
 	},

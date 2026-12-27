@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 120 sur 127
+# Monstres des fiches prêts à installer : 123 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -124,3 +124,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `cherubin_mecanique` | Confins Brisés et Fêlure | commun | Volant | 4.5 | 3796 | 17 | coup_poing, bondissant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/cherubin_mecanique.png), [poses](../../art/preview/bestiaire/cherubin_mecanique_poses.jpg) | 27/12 |  |
 | `demon_general` | Confins Brisés et Fêlure | boss | BipedeBestial | 12 | 11909 | 25 | coup_poing, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/demon_general.png), [poses](../../art/preview/bestiaire/demon_general_poses.jpg) | 27/12 |  |
 | `devoreur_de_mondes` | Confins Brisés et Fêlure | boss | Flottant | 15 | 12391 | 19 | coup_poing, glissant, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/devoreur_de_mondes.png), [poses](../../art/preview/bestiaire/devoreur_de_mondes_poses.jpg) | 27/12 |  |
+| `sablier_errant` | Grande Bibliothèque, Cathédrale et cryptes | elite | Flottant | 6 | 5002 | 6 | griffes, glissant, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sablier_errant.png), [poses](../../art/preview/bestiaire/sablier_errant_poses.jpg) | 27/12 |  |
+| `scribe_constelle` | Grande Bibliothèque, Cathédrale et cryptes | rare | Flottant | 7 | 4675 | 11 | lame, glissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scribe_constelle.png), [poses](../../art/preview/bestiaire/scribe_constelle_poses.jpg) | 27/12 |  |
+| `tisseuse_de_reves` | Grande Bibliothèque, Cathédrale et cryptes | boss | Flottant | 13 | 10371 | 9 | griffes, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/tisseuse_de_reves.png), [poses](../../art/preview/bestiaire/tisseuse_de_reves_poses.jpg) | 27/12 |  |

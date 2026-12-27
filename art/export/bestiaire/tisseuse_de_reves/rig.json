@@ -1,0 +1,26 @@
+{
+ "id": "tisseuse_de_reves",
+ "morphotype": "Flottant",
+ "rang": "boss",
+ "hauteur": 13,
+ "triangles": 10371,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 6.5957, -1.0378], "c0": [0.0, 6.5957, -1.0378]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 9.1873, -1.0378], "c0": [0.0, 2.5916, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-0.9469, 8.4896, -0.9382], "c0": [-0.9469, 1.8939, 0.0996]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [0.9469, 8.4896, -0.9382], "c0": [0.9469, 1.8939, 0.0996]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_tisseuse_de_reves__BrasD__lueur_fil_eau", "articulation": "BrasD", "role": "lueur_fil_eau", "triangles": 84, "materiau": "Neon", "couleur": [95, 225, 230], "centre": [3.8563, 7.0903, -1.9792], "taille": [1.165, 6.9442, 1.1463]},
+  {"nom": "Monstre_tisseuse_de_reves__BrasD__lueur_fil_or", "articulation": "BrasD", "role": "lueur_fil_or", "triangles": 84, "materiau": "Neon", "couleur": [255, 226, 122], "centre": [3.6613, 6.974, -2.229], "taille": [3.0049, 5.726, 1.2471]},
+  {"nom": "Monstre_tisseuse_de_reves__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 2160, "materiau": "SmoothPlastic", "texture": "tisseuse_de_reves.png", "centre": [2.9307, 8.18, -1.8144], "taille": [4.3797, 5.4352, 2.3505]},
+  {"nom": "Monstre_tisseuse_de_reves__BrasG__lueur_fil_eau", "articulation": "BrasG", "role": "lueur_fil_eau", "triangles": 84, "materiau": "Neon", "couleur": [95, 225, 230], "centre": [-3.67, 6.9741, -1.9792], "taille": [2.9875, 5.7261, 1.1463]},
+  {"nom": "Monstre_tisseuse_de_reves__BrasG__lueur_fil_or", "articulation": "BrasG", "role": "lueur_fil_or", "triangles": 84, "materiau": "Neon", "couleur": [255, 226, 122], "centre": [-3.865, 7.0903, -2.229], "taille": [1.1476, 6.9443, 1.2471]},
+  {"nom": "Monstre_tisseuse_de_reves__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 2160, "materiau": "SmoothPlastic", "texture": "tisseuse_de_reves.png", "centre": [-2.9307, 8.18, -1.8144], "taille": [4.3797, 5.4352, 2.3505]},
+  {"nom": "Monstre_tisseuse_de_reves__Corps__lueur_fil_eau", "articulation": "Corps", "role": "lueur_fil_eau", "triangles": 144, "materiau": "Neon", "couleur": [95, 225, 230], "centre": [-1.9033, 7.6452, 0.1149], "taille": [2.4028, 4.8235, 1.8069]},
+  {"nom": "Monstre_tisseuse_de_reves__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 3223, "materiau": "SmoothPlastic", "texture": "tisseuse_de_reves.png", "centre": [-0.608, 6.4875, 0.0], "taille": [7.7348, 12.975, 6.8752]},
+  {"nom": "Monstre_tisseuse_de_reves__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 2348, "materiau": "SmoothPlastic", "texture": "tisseuse_de_reves.png", "centre": [0.0, 11.0438, -0.8672], "taille": [2.8308, 3.9124, 2.5493]}
+ ]
+}

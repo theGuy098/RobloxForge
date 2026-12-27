@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 120 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 123 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -423,6 +423,11 @@ return {
 		lueur = { 0.5608, 0.9647, 1, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
+	sablier_errant = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_blanc = { 1, 0.9569, 0.8392, "Neon", 0 },
+		lueur_iris = { 0.7098, 0.5216, 0.9098, "Neon", 0 },
+	},
 	salamandrin = {
 		lueur_ambre = { 1, 0.6549, 0.149, "Neon", 0 },
 		lueur_jaune = { 1, 0.8863, 0.5412, "Neon", 0 },
@@ -454,6 +459,11 @@ return {
 	scorpionceau_des_dunes = {
 		lueur = { 1, 0.3608, 0.2235, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	scribe_constelle = {
+		lueur_cyan = { 0.4196, 0.9608, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_etoile = { 1, 0.9686, 0.8549, "Neon", 0 },
 	},
 	seigneur_a_ramure = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -512,6 +522,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_ivoire = { 0.9137, 1, 0.9843, "Neon", 0 },
 		lueur_oeil = { 0.3725, 0.8275, 0.7765, "Neon", 0 },
+	},
+	tisseuse_de_reves = {
+		lueur_fil_eau = { 0.3725, 0.8824, 0.902, "Neon", 0 },
+		lueur_fil_or = { 1, 0.8863, 0.4784, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
 	titan_dos = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

@@ -2944,5 +2944,77 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "sablier_errant",
+  "nom": "SABLIER ERRANT",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 6,
+  "triangles": 5002,
+  "pieces": 6,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scribe_constelle",
+  "nom": "SCRIBE CONSTELLÉ",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 4675,
+  "pieces": 11,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tisseuse_de_reves",
+  "nom": "LA TISSEUSE DE RÊVES",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 13,
+  "triangles": 10371,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

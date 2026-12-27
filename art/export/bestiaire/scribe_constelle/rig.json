@@ -1,0 +1,28 @@
+{
+ "id": "scribe_constelle",
+ "morphotype": "Flottant",
+ "rang": "rare",
+ "hauteur": 7,
+ "triangles": 4675,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0463, 2.6318, -0.0158], "c0": [0.0463, 2.6318, -0.0158]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0463, 4.2275, -0.0158], "c0": [0.0, 1.5957, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-0.7516, 3.5793, -0.0158], "c0": [-0.7979, 0.9475, 0.0]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [0.8441, 3.5793, -0.0158], "c0": [0.7978, 0.9475, 0.0]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_scribe_constelle__BrasD__lueur_cyan", "articulation": "BrasD", "role": "lueur_cyan", "triangles": 50, "materiau": "Neon", "couleur": [107, 245, 255], "centre": [1.6024, 3.2326, -0.7688], "taille": [0.3595, 5.7883, 0.2493]},
+  {"nom": "Monstre_scribe_constelle__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 496, "materiau": "SmoothPlastic", "texture": "scribe_constelle.png", "centre": [1.2933, 3.4593, -0.3433], "taille": [1.804, 5.317, 1.2514]},
+  {"nom": "Monstre_scribe_constelle__BrasG__lueur_cyan", "articulation": "BrasG", "role": "lueur_cyan", "triangles": 16, "materiau": "Neon", "couleur": [107, 245, 255], "centre": [-1.4497, 3.6291, -1.0131], "taille": [0.2992, 0.2992, 0.2992]},
+  {"nom": "Monstre_scribe_constelle__BrasG__lueur_etoile", "articulation": "BrasG", "role": "lueur_etoile", "triangles": 8, "materiau": "Neon", "couleur": [255, 247, 218], "centre": [-1.4497, 3.6291, -1.2126], "taille": [0.5984, 0.5984, 0.0598]},
+  {"nom": "Monstre_scribe_constelle__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 321, "materiau": "SmoothPlastic", "texture": "scribe_constelle.png", "centre": [-1.0535, 3.1975, -0.4746], "taille": [1.5095, 1.2546, 1.5139]},
+  {"nom": "Monstre_scribe_constelle__Corps__lueur_cyan", "articulation": "Corps", "role": "lueur_cyan", "triangles": 104, "materiau": "Neon", "couleur": [107, 245, 255], "centre": [0.1209, 2.1357, -0.9223], "taille": [1.629, 3.0267, 0.5725]},
+  {"nom": "Monstre_scribe_constelle__Corps__lueur_etoile", "articulation": "Corps", "role": "lueur_etoile", "triangles": 144, "materiau": "Neon", "couleur": [255, 247, 218], "centre": [0.0064, 1.5897, -0.8613], "taille": [2.0744, 2.2439, 0.8353]},
+  {"nom": "Monstre_scribe_constelle__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2462, "materiau": "SmoothPlastic", "texture": "scribe_constelle.png", "centre": [0.0, 2.3903, 0.0], "taille": [4.9324, 4.7805, 4.608]},
+  {"nom": "Monstre_scribe_constelle__Tete__lueur_cyan", "articulation": "Tete", "role": "lueur_cyan", "triangles": 22, "materiau": "Neon", "couleur": [107, 245, 255], "centre": [0.0463, 4.791, -0.864], "taille": [0.8577, 0.4288, 0.0964]},
+  {"nom": "Monstre_scribe_constelle__Tete__lueur_etoile", "articulation": "Tete", "role": "lueur_etoile", "triangles": 16, "materiau": "Neon", "couleur": [255, 247, 218], "centre": [0.0463, 6.1822, -0.5942], "taille": [0.5984, 1.6356, 0.7579]},
+  {"nom": "Monstre_scribe_constelle__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1036, "materiau": "SmoothPlastic", "texture": "scribe_constelle.png", "centre": [0.0463, 5.3778, 0.0177], "taille": [2.8399, 3.1982, 2.0576]}
+ ]
+}
