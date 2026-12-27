@@ -1980,5 +1980,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "gardien_jade",
+  "nom": "GARDIEN JADE",
+  "region": "Verte Démesure",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 7032,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tete_de_pierre",
+  "nom": "MOAI GROGNON",
+  "region": "Verte Démesure",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 7,
+  "triangles": 4778,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "mandragore_imperatrice",
+  "nom": "MANDRAGORE IMPÉRATRICE",
+  "region": "Verte Démesure",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 12,
+  "triangles": 11278,
+  "pieces": 16,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "cri",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "serpent_a_plumes_solaire",
+  "nom": "QUETZAL SOLAIRE",
+  "region": "Verte Démesure",
+  "rang": "boss",
+  "morphotype": "Serpentiforme",
+  "hauteur": 9,
+  "triangles": 8296,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

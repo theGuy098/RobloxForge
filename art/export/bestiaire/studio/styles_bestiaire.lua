@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 80 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 84 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -284,6 +284,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	gardien_jade = {
+		m1 = "griffes",
+		allure = "bondissant",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
 	golem_menhir = {
 		m1 = "coup_poing",
 		allure = "lourd",
@@ -528,6 +539,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	mandragore_imperatrice = {
+		m1 = "morsure",
+		allure = "lourd",
+		cone = {
+			variante = "cri",
+			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	matriarche_prismatique = {
 		m1 = "lame",
 		allure = "standard",
@@ -718,6 +740,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	serpent_a_plumes_solaire = {
+		m1 = "morsure",
+		allure = "rampant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
 	serpent_devoreur_daurore = {
 		m1 = "morsure",
 		allure = "glissant",
@@ -804,6 +837,17 @@ return {
 		},
 		charge = {
 			variante = "bond",
+		},
+	},
+	tete_de_pierre = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "rayon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	titan_dos = {

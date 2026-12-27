@@ -1,0 +1,31 @@
+{
+ "id": "serpent_a_plumes_solaire",
+ "morphotype": "Serpentiforme",
+ "rang": "boss",
+ "hauteur": 9,
+ "triangles": 8296,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Tete", "parent": "Racine", "pivot": [0.0, 6.2673, -0.6152], "c0": [0.0, 6.2673, -0.6152]},
+  {"nom": "S1", "parent": "Tete", "pivot": [0.0, 6.2673, -0.6152], "c0": [0.0, 0.0, 0.0]},
+  {"nom": "Machoire", "parent": "Tete", "pivot": [0.0, 6.3569, -0.5704], "c0": [0.0, 0.0896, 0.0448]},
+  {"nom": "S2", "parent": "S1", "pivot": [0.0, 4.4306, -0.436], "c0": [0.0, -1.8367, 0.1792]},
+  {"nom": "S3", "parent": "S2", "pivot": [0.0, 2.9522, -1.1528], "c0": [0.0, -1.4784, -0.7168]},
+  {"nom": "S4", "parent": "S3", "pivot": [0.0, 1.5634, -0.1672], "c0": [0.0, -1.3888, 0.9856]},
+  {"nom": "S5", "parent": "S4", "pivot": [-1.502, 1.0131, 0.513], "c0": [-1.502, -0.5503, 0.6802]},
+  {"nom": "S6", "parent": "S5", "pivot": [0.0503, 0.7443, -2.1185], "c0": [1.5523, -0.2688, -2.6315]},
+  {"nom": "S7", "parent": "S6", "pivot": [1.8388, 0.6099, 1.3895], "c0": [1.7885, -0.1344, 3.508]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_serpent_a_plumes_solaire__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 320, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [0.0, 5.9365, -1.3521], "taille": [1.1971, 0.9871, 2.11]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__S1__peau", "articulation": "S1", "role": "peau", "triangles": 830, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [0.0017, 5.2036, -0.0625], "taille": [1.2331, 2.8443, 1.9834]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__S2__peau", "articulation": "S2", "role": "peau", "triangles": 1892, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [0.0, 4.3862, -0.7336], "taille": [9.9972, 3.9242, 2.0997]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__S3__peau", "articulation": "S3", "role": "peau", "triangles": 328, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [0.0, 2.1706, -0.5256], "taille": [1.3645, 2.3252, 2.5102]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__S4__peau", "articulation": "S4", "role": "peau", "triangles": 536, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [-0.646, 1.2847, 0.4761], "taille": [2.7547, 1.8543, 2.2333]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__S5__peau", "articulation": "S5", "role": "peau", "triangles": 612, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [-1.0571, 1.0598, -0.8783], "taille": [3.0714, 1.9412, 3.793]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__S6__peau", "articulation": "S6", "role": "peau", "triangles": 688, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [1.3147, 0.8691, -0.4665], "taille": [3.1855, 1.7336, 4.5982]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__S7__peau", "articulation": "S7", "role": "peau", "triangles": 706, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [-0.473, 1.4084, 1.2183], "taille": [5.6399, 2.8169, 3.1129]},
+  {"nom": "Monstre_serpent_a_plumes_solaire__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 2384, "materiau": "SmoothPlastic", "texture": "serpent_a_plumes_solaire.png", "centre": [-0.0404, 6.727, -0.9825], "taille": [4.3982, 4.5461, 2.7058]}
+ ]
+}

@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 80 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 84 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -116,6 +116,9 @@ return {
 		lueur = { 1, 0.6902, 0.1216, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
+	gardien_jade = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
 	golem_menhir = {
 		lueur_rune = { 0.2471, 0.8157, 0.9098, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -217,6 +220,10 @@ return {
 	mammouth_glacier = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
+	mandragore_imperatrice = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.8471, 0.2902, "Neon", 0 },
+	},
 	matriarche_prismatique = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_eclat = { 0.9608, 0.9412, 1, "Neon", 0 },
@@ -294,6 +301,9 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3608, 1, 0.8157, "Neon", 0 },
 	},
+	serpent_a_plumes_solaire = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
 	serpent_devoreur_daurore = {
 		lueur = { 1, 0.3529, 0.1216, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -331,6 +341,11 @@ return {
 	tetard_vaseux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.7882, 0.8392, 0.4196, "Neon", 0 },
+	},
+	tete_de_pierre = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_ivoire = { 0.9137, 1, 0.9843, "Neon", 0 },
+		lueur_oeil = { 0.3725, 0.8275, 0.7765, "Neon", 0 },
 	},
 	titan_dos = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

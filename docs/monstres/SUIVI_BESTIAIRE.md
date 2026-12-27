@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 80 sur 127
+# Monstres des fiches prêts à installer : 84 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -84,3 +84,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `forgeronne_infernale` | Terres de Braise | rare | Bipede | 7 | 4924 | 21 | lame, standard, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/forgeronne_infernale.png), [poses](../../art/preview/bestiaire/forgeronne_infernale_poses.jpg) | 27/12 |  |
 | `phenix_cendre` | Terres de Braise | legendaire | Volant | 9 | 8832 | 12 | bec, standard, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/phenix_cendre.png), [poses](../../art/preview/bestiaire/phenix_cendre_poses.jpg) | 27/12 |  |
 | `ifrit_des_caldeiras` | Terres de Braise | legendaire | Flottant | 9.5 | 8274 | 19 | lame, glissant, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/ifrit_des_caldeiras.png), [poses](../../art/preview/bestiaire/ifrit_des_caldeiras_poses.jpg) | 27/12 |  |
+| `gardien_jade` | Verte Démesure | elite | Quadrupede | 6 | 7032 | 20 | griffes, bondissant, cri, bond | celles du jeu | [planche](../../art/preview/bestiaire/gardien_jade.png), [poses](../../art/preview/bestiaire/gardien_jade_poses.jpg) | 27/12 |  |
+| `tete_de_pierre` | Verte Démesure | elite | Massif | 7 | 4778 | 17 | coup_poing, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/tete_de_pierre.png), [poses](../../art/preview/bestiaire/tete_de_pierre_poses.jpg) | 27/12 |  |
+| `mandragore_imperatrice` | Verte Démesure | boss | Massif | 12 | 11278 | 16 | morsure, lourd, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/mandragore_imperatrice.png), [poses](../../art/preview/bestiaire/mandragore_imperatrice_poses.jpg) | 27/12 |  |
+| `serpent_a_plumes_solaire` | Verte Démesure | boss | Serpentiforme | 9 | 8296 | 9 | morsure, rampant, rayon, bond | celles du jeu | [planche](../../art/preview/bestiaire/serpent_a_plumes_solaire.png), [poses](../../art/preview/bestiaire/serpent_a_plumes_solaire_poses.jpg) | 27/12 |  |
