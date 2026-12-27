@@ -34,7 +34,7 @@ function Transport.new(source: any): Transport
 		if type(itemKey) ~= "string" then
 			return nil
 		end
-		local kind = string.match(itemKey, "^(%a+):[%w_%-]+$")
+		local kind = string.match(itemKey, "^(%a+):[%w_%-@]+$")
 		if kind == nil then
 			return nil
 		end

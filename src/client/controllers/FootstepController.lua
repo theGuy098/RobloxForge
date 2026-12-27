@@ -94,6 +94,12 @@ local function playStep(root: BasePart, family: string, step: number)
 	local sound = Instance.new("Sound")
 	sound.Name = id
 	sound.SoundId = asset
+	-- Bande de pas : on démarre à la région du son et on coupe à sa fin.
+	local stepName = AudioAssets.stepName(id)
+	local region = if data == nil and stepName then AudioAssets.region(stepName) else nil
+	if region then
+		sound.TimePosition = region.from
+	end
 	sound.PlaybackSpeed = variation.pitch
 
 	-- Le groupe « Effects » applique déjà le réglage du joueur. Sans lui, on applique le réglage des effets ici.
@@ -117,7 +123,7 @@ local function playStep(root: BasePart, family: string, step: number)
 		sound:Destroy()
 	end
 	sound.Ended:Connect(finish)
-	task.delay(MAX_STEP_SECONDS, finish)
+	task.delay(if region then region.to - region.from else MAX_STEP_SECONDS, finish)
 	sound:Play()
 end
 

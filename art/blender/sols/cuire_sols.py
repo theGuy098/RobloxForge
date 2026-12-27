@@ -106,6 +106,27 @@ def tige(name, longueur, r, pas, onde):
     return v, f
 
 
+def touffe(name):
+    """Brins courts rabattus par les pas : lames effilées en étoile, peu dressées."""
+    v, f = [], []
+    for _ in range(11):
+        a, l, w = rng.random() * 6.283, rng.uniform(0.55, 1.0), rng.uniform(0.045, 0.085)
+        mont, tourne = rng.uniform(0.25, 0.75), rng.normal(0, 0.5)
+        x0, y0, b0 = rng.normal(0, 0.16), rng.normal(0, 0.16), len(v)
+        for i in range(6):
+            s = i / 5
+            aa = a + tourne * s
+            px, py = x0 + l * s * math.cos(aa), y0 + l * s * math.sin(aa)
+            z, e = mont * l * (s * 1.7 - 1.25 * s * s), w * (1 - s) ** 0.7 + 0.004
+            for c in (-1, 0, 1):
+                v.append((px - math.sin(aa) * e * c, py + math.cos(aa) * e * c, z - 0.35 * e * (c == 0)))
+        for i in range(5):
+            for c in range(2):
+                q = b0 + i * 3 + c
+                f.append((q, q + 1, q + 4, q + 3))
+    return maillage(name, v, f)
+
+
 def sol(x, y):
     return h[int(y / S * G) % G, int(x / S * G) % G]
 
@@ -113,12 +134,13 @@ def sol(x, y):
 pierres = [caillou(f"pierre{k}", 13, 1.0) for k in range(12)]
 galets = [caillou(f"galet{k}", 5, 0.55) for k in range(10)]
 feuilles = [feuille(f"feuille{k}") for k in range(8)]
+touffes = [touffe(f"touffe{k}") for k in range(10)] if (pieces[:, 0] == 6).any() else []
 for forme, x, y, z, r, aplati, ang, hasard in pieces:
     forme = int(forme)
     h2 = rng.random()
-    masque = [1.0, 1.0, 0.0, 2.0, 3.0, 3.0][forme]  # 1 pierre, 2 feuille, 3 bois
+    masque = [1.0, 1.0, 0.0, 2.0, 3.0, 3.0, 3.0][forme]  # 1 pierre, 2 feuille, 3 bois ou brins
     couleur = (masque / 4, hasard, h2, 1)
-    if forme >= 4:
+    if forme in (4, 5):
         v, f = tige("t", aplati, r, max(0.05, r * 1.2), 0.10 if forme == 4 else 0.05)
         ca, sa, w = math.cos(ang), math.sin(ang), []
         for px, py, pz in v:
@@ -135,8 +157,8 @@ for forme, x, y, z, r, aplati, ang, hasard in pieces:
                     if hi[0] + sx > -MARGE * S and lo[0] + sx < S * (1 + MARGE) and hi[1] + dy > -MARGE * S and lo[1] + dy < S * (1 + MARGE):
                         poser(me, Matrix.Translation((sx, dy, 0)), couleur)
         continue
-    if forme == 3:
-        me = feuilles[rng.integers(8)]
+    if forme in (3, 6):
+        me = touffes[rng.integers(10)] if forme == 6 else feuilles[rng.integers(8)]
         incl = Matrix.Rotation(rng.normal(0, 0.16), 4, "X") @ Matrix.Rotation(rng.normal(0, 0.16), 4, "Y")
         ech = Matrix.Diagonal((r, r, r, 1))
     else:

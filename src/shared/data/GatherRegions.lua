@@ -1,0 +1,260 @@
+--!strict
+-- Récolte par région (données réutilisables) : où chaque ressource pousse, quels matériaux elle donne (identifiants
+-- de MaterialCatalog, jamais inventés), comment le geste se joue, et les plafonds anti-abus. Une nouvelle région
+-- n'est qu'une entrée de `regions` : GatherSpots et GatherRules ne connaissent aucun nom de lieu.
+-- Les chiffres d'expérience viennent de simulations/params.json (section « activites », ligne « recolte ») :
+-- tests/Recolte.spec.lua vérifie qu'ils restent d'accord.
+
+export type Gesture = {
+	-- Durée de la jauge, en secondes (le marqueur va d'un bout à l'autre).
+	duration: number,
+	-- Zone idéale : position (0 à 1) du centre tirée dans [sweetMin, sweetMax], demi-largeur `width` (fraction).
+	sweetMin: number,
+	sweetMax: number,
+	width: number,
+}
+
+export type Entry = {
+	id: string,
+	weight: number,
+	-- Niveau de gisement minimal pour que ce matériau sorte.
+	minLevel: number?,
+	-- Fenêtre d'heures de jeu [de, à[ ; passe minuit si de > à.
+	hours: { number }?,
+	-- Biomes où l'entrée sort ; absent : partout où la sorte pousse.
+	biomes: { string }?,
+}
+
+export type Kind = {
+	tool: string, -- pioche, hache, panier, faucille
+	respawn: number, -- secondes avant la repousse
+	stock: number, -- unités d'un gisement neuf
+	biomes: { [string]: number }, -- poids de placement par biome
+	slope: { number }, -- pente (gradient) minimale et maximale
+	shore: { number }, -- distance à l'eau (studs) minimale et maximale
+	gesture: Gesture,
+	-- Heures où la sorte est plus abondante (poids x boost).
+	boostHours: { number }?,
+	boost: number?,
+	pool: { Entry },
+}
+
+export type Region = {
+	region: string, -- identifiant de logic/Region
+	center: { number }, -- x, z : le gisement est d'autant plus haut niveau qu'on s'en éloigne
+	levelStep: number, -- studs par niveau de gisement
+	levels: { number }, -- niveau minimal et maximal
+	cell: number,
+	attempts: number,
+	chance: number,
+	roadMargin: number, -- studs entre un gisement et le bord de route
+	waterMargin: number, -- studs entre un gisement et l'eau
+	keepOut: { { number } }, -- zones sans gisement : x, z, rayon
+	kinds: { [string]: Kind },
+	order: { string },
+}
+
+local GatherRegions = {}
+
+-- Règles communes à toutes les régions.
+GatherRegions.rules = {
+	promptDistance = 11, -- studs : distance de geste (sol à sol)
+	slack = 4, -- tolérance de latence ajoutée à la distance, studs
+	height = 14, -- écart vertical maximal, studs
+	minGap = 0.8, -- secondes entre deux débuts de geste d'un même joueur
+	maxPerMinute = 30, -- débuts de geste par minute
+	minElapsed = 0.45, -- part de la durée avant laquelle une fin de geste est refusée
+	grace = 2.5, -- secondes après la durée avant que la session expire
+	hideRadius = 70, -- studs : un gisement ne repousse pas sous les yeux d'un joueur
+	-- Plafonds glissants sur une heure.
+	hourSeconds = 3600,
+	unitsPerHour = 132, -- 120 unités par heure (params) + 10 %
+	xpMinutesPerHour = 66, -- 60 minutes de combat + 10 % : au-delà, un geste ne donne plus d'expérience
+	-- Unités par qualité : brut, soigné, fin (le fin gagne en rareté, pas en quantité).
+	units = { 1, 2, 2 },
+	fineRarityBoost = 2,
+	-- Qualité : précision >= fineAt donne « fin », >= 0 « soigné », sinon « brut » ; mode simple : toujours « soigné ».
+	fineAt = 0.6,
+	-- Niveau minimal de gisement pour les matériaux de niveau 2 ou 3 (voir Entry.minLevel).
+	levelOfMaterial = { 1, 6, 12 },
+}
+
+-- Expérience d'un geste, en minutes de combat équivalentes (params.json, activites.lignes.recolte.xp_par_geste).
+GatherRegions.xpMinutesPerGesture = 0.95
+
+local function entry(id: string, weight: number, minLevel: number?, hours: { number }?): Entry
+	return { id = id, weight = weight, minLevel = minLevel, hours = hours }
+end
+
+local regions: { [string]: Region } = {
+	val_d_aube = {
+		region = "val_d_aube",
+		center = { -250, 7150 },
+		levelStep = 450,
+		levels = { 1, 20 },
+		cell = 150,
+		attempts = 3,
+		chance = 0.5,
+		roadMargin = 10,
+		waterMargin = 3,
+		-- Place du village et Colosse : on n'y plante rien.
+		keepOut = { { -250, 7150, 130 }, { -100, 7450, 90 } },
+		order = { "arbre", "verger", "herbe", "champignon", "champ", "berge", "minerai" },
+		kinds = {
+			arbre = {
+				tool = "hache",
+				respawn = 240,
+				stock = 4,
+				biomes = {
+					foret_feuillus = 4,
+					bocage_agricole = 1.2,
+					vallee_fluviale = 1,
+					prairie_vallonnee = 0.4,
+				},
+				slope = { 0, 0.5 },
+				shore = { 3, 1000 },
+				gesture = { duration = 2.2, sweetMin = 0.5, sweetMax = 0.8, width = 0.14 },
+				pool = {
+					entry("bois_bois_de_orme_des_rives", 4),
+					entry("bois_bois_de_chene_des_rives", 5),
+					entry("bois_bois_de_frene_des_rives", 4),
+					entry("bois_bois_de_tilleul_des_rives", 3),
+					entry("bois_bois_de_hetre_des_rives", 3),
+					entry("bois_bois_de_erable_des_rives", 2),
+					entry("bois_bois_de_bouleau_des_rives", 2),
+					entry("bois_bois_de_noyer_des_rives", 0.5),
+					entry("bois_bois_de_if_des_rives", 0.4),
+					entry("bois_ench_bois_de_orme_marin", 0.6, 12),
+				},
+			},
+			verger = {
+				tool = "panier",
+				respawn = 200,
+				stock = 4,
+				biomes = { bocage_agricole = 3, prairie_vallonnee = 0.5 },
+				slope = { 0, 0.3 },
+				shore = { 6, 1000 },
+				gesture = { duration = 1.6, sweetMin = 0.45, sweetMax = 0.75, width = 0.16 },
+				pool = {
+					entry("fruit_pomme_des_rives", 6),
+					entry("fruit_noix_des_rives", 3),
+					entry("fruit_melon_des_rives", 1),
+				},
+			},
+			herbe = {
+				tool = "faucille",
+				respawn = 150,
+				stock = 3,
+				biomes = {
+					prairie_vallonnee = 3,
+					bocage_agricole = 1.5,
+					vallee_fluviale = 1.5,
+					lande_bruyere = 2,
+					foret_feuillus = 0.6,
+				},
+				slope = { 0, 0.6 },
+				shore = { 3, 1000 },
+				-- La rosée du matin : les plantes sont plus nombreuses à l'aube.
+				boostHours = { 5, 9 },
+				boost = 1.6,
+				gesture = { duration = 1.4, sweetMin = 0.4, sweetMax = 0.75, width = 0.17 },
+				pool = {
+					entry("herbe_sauge_des_rives", 5),
+					entry("herbe_achillee_des_rives", 5),
+					entry("herbe_pissenlit_des_rives", 5),
+					entry("herbe_melisse_des_rives", 4),
+					entry("herbe_millepertuis_des_rives", 3),
+					entry("fleur_rose_sauvage", 2),
+					entry("fleur_violette", 2),
+					entry("herbe_aconit_des_rives", 0.6),
+					entry("herbe_sang_de_dragon_herbe_des_rives", 0.15, 8, { 5, 8 }),
+					entry("fleur_fleur_lunaire", 0.4, nil, { 20, 5 }),
+				},
+			},
+			champignon = {
+				tool = "panier",
+				respawn = 180,
+				stock = 3,
+				biomes = { foret_feuillus = 4, vallee_fluviale = 0.8, bocage_agricole = 0.3 },
+				slope = { 0, 0.5 },
+				shore = { 4, 1000 },
+				boostHours = { 17, 22 },
+				boost = 1.5,
+				gesture = { duration = 1.5, sweetMin = 0.45, sweetMax = 0.8, width = 0.15 },
+				pool = {
+					entry("champi_lycoperdon", 5),
+					entry("champi_amanite_tue_mouches", 3),
+				},
+			},
+			champ = {
+				tool = "faucille",
+				respawn = 200,
+				stock = 4,
+				biomes = { bocage_agricole = 4, prairie_vallonnee = 0.8 },
+				slope = { 0, 0.25 },
+				shore = { 8, 1000 },
+				gesture = { duration = 1.6, sweetMin = 0.5, sweetMax = 0.8, width = 0.16 },
+				pool = {
+					entry("cereale_ble", 6),
+					entry("cereale_orge", 4),
+					entry("fibre_lin_brut", 3),
+					entry("legume_carotte", 4),
+					entry("legume_navet", 3),
+					entry("legume_poireau", 3),
+					entry("legume_oignon", 3),
+					entry("cereale_avoine", 2, 6),
+				},
+			},
+			berge = {
+				tool = "faucille",
+				respawn = 160,
+				stock = 3,
+				biomes = { vallee_fluviale = 4, prairie_vallonnee = 0.6, bocage_agricole = 0.6 },
+				slope = { 0, 0.5 },
+				shore = { 3, 40 },
+				gesture = { duration = 1.5, sweetMin = 0.4, sweetMax = 0.75, width = 0.16 },
+				pool = {
+					entry("fibre_lin_brut", 5),
+					entry("herbe_millepertuis_des_rives", 2),
+					entry("herbe_melisse_des_rives", 2),
+					entry("fibre_chanvre_brut", 2, 6),
+					entry("fibre_jute_brut", 1.5, 6),
+				},
+			},
+			minerai = {
+				tool = "pioche",
+				respawn = 300,
+				stock = 4,
+				biomes = {
+					hauts_pics_enneiges = 3,
+					lande_bruyere = 2.5,
+					foret_feuillus = 0.25,
+					prairie_vallonnee = 0.25,
+				},
+				slope = { 0.25, 1.6 },
+				shore = { 6, 1000 },
+				gesture = { duration = 2.4, sweetMin = 0.55, sweetMax = 0.82, width = 0.12 },
+				pool = {
+					entry("minerai_minerai_de_fer", 6),
+					entry("minerai_minerai_de_cuivre", 5),
+					entry("minerai_minerai_de_etain", 4),
+					entry("pierre_bloc_de_granit", 5),
+					entry("pierre_bloc_de_ardoise", 4),
+					entry("pierre_bloc_de_marbre", 1),
+					entry("minerai_minerai_de_zinc", 2, 6),
+					entry("pierre_bloc_de_calcaire", 2, 6),
+					entry("gemme_amethyste_brute", 0.5),
+					entry("gemme_topaze_brut", 0.3, 8),
+				},
+			},
+		},
+	},
+}
+GatherRegions.regions = regions
+
+-- Région de récolte par identifiant de Region.regionAt ; nil si la région n'a pas de table (l'ancien plan reste).
+function GatherRegions.get(regionId: string): Region?
+	return regions[regionId]
+end
+
+return GatherRegions

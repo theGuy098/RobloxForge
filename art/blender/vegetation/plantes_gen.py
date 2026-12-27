@@ -114,15 +114,17 @@ def carte(pl, role, base, y, nf, L, H, case, g, teinte, centre, dehors, s, soupl
     nf = unit(croix(x, y))
     if float(nf @ dehors) < 0:
         nf, x = -nf, -x
-    q = []
-    for sy, sx in ((0, -1), (0, 1), (1, 1), (1, -1)):
-        pos = base + x * sx * L / 2 + y * sy * H + nf * vrille * L * sx * (1 if sy else -1)
+    q, bombe = [], pl.niveau == 1  # moyen : carte bombée au milieu, qui ne se réduit plus à un trait vue par la tranche
+    for sy, sx in ((0, -1), (0, 1)) + (((0.5, 1), (0.5, -1)) if bombe else ()) + ((1, 1), (1, -1)):
+        pos = base + x * sx * L / 2 + y * sy * H + nf * (vrille * L * sx * (2 * sy - 1) + (0.17 * H if sy == 0.5 else 0))
         rond = unit(unit(pos - centre) * 0.9 + dehors * 0.45 + HAUT * 0.5)
         f = g * (0.87 + 0.08 * sy + 0.10 * lisse(-0.5, 0.9, rond[2]))
         q.append(sommet(p, pos, rond, [min(1.0, f * t) for t in teinte],
                         uv_case(case, 0.5 + (-sx if miroir else sx) / 2, 1 - sy), feuilles_os(s, souple * sy)))
-    p.tri(q[0], q[1], q[2], nf)
-    p.tri(q[0], q[2], q[3], nf)
+    for i in range(0, len(q) - 2, 2):
+        a, b, c, d = q[i : i + 4] if i == 0 else (q[i + 1], q[i], q[i + 2], q[i + 3])
+        p.tri(a, b, c, nf)
+        p.tri(a, c, d, nf)
 
 
 # demi-contours simples de vraies feuilles : (largeur, hauteur), base en bas
@@ -305,6 +307,14 @@ def feuillu(pl, e, rng):
                 b = c * GOLD + j + a
                 autour = unit(lat * math.cos(b) + unit(croix(d2, lat)) * math.sin(b))
                 feuilles.append((q + (fin - q) * k, unit(d2 * (0.55 + 0.4 * k) + autour * rng.uniform(0.45, 0.95) + HAUT * 0.22), k, s, q + d2 * L2 * 0.62, max(1.2, L2 * 0.85), t))
+    # 5. la flèche et le haut des maîtresses portent aussi des rameaux : ni bâton nu, ni cime détachée du houppier
+    for i, (g0, rr, s) in enumerate(axes):
+        for j, t in enumerate(np.linspace(0.36 if i == 0 else 0.62, 1.0, 9 if i == 0 else 5)):
+            q, vers = interpole(g0, float(t)), unit(g0[-1] - g0[-2])
+            for c in range(3):
+                b = (3 * j + c) * GOLD + ph[1]
+                d2 = unit(np.array([math.cos(b), math.sin(b), 0.30]) + vers * (1.6 if t > 0.97 else 0.2))
+                feuilles.append((q + d2 * R * 0.10 * (1 + c * 0.5) * (1.25 - 0.8 * t), d2, 0.8, s, q, R * 0.18, 0.9))
     if e.get("lanieres"):
         rideaux(pl, e, feuilles, rng, z0, H)
     poser_feuilles(pl, e, feuilles, rng, z0, H, R)
@@ -484,7 +494,7 @@ ESPECES = {
     "peuplier": dict(genre="feuillu", hauteur=36, couronne=4.6, rayon=4.0, profil=[0.70, 0.95, 1.0, 0.85, 0.45], tronc=0.66, ecorce="fissuree", fourche=6.0, ecart=0.9,
                      branches=34, secondes=3, rameaux=3, montee=2.2, retombe=-0.05, trous=2, racines=5, penche=0.4, carte=2.4, couches=3, cases=dict(mur=CASES["peuplier"], jeune=CASES["peuplier"], masse=CASES["peuplier_masse"])),
     "cerisier": dict(genre="feuillu", hauteur=9.5, couronne=2.7, rayon=5.0, profil=[0.85, 1.0, 0.90, 0.60], tronc=0.30, ecorce="lisse", fourche=2.0, ecart=1.9,
-                     branches=13, secondes=4, rameaux=3, montee=0.55, retombe=0.10, trous=3, racines=4, penche=0.5, carte=1.9, couches=3, fleurs=0.42, cases=dict(mur=CASES["ovale"], jeune=CASES["ovale"], masse=CASES["ovale_masse"], fleur=CASES["cerisier_fleur"])),
+                     branches=13, secondes=4, rameaux=3, montee=0.55, retombe=0.10, trous=3, racines=4, penche=0.5, carte=1.9, couches=3, fleurs=0.30, cases=dict(mur=CASES["ovale"], jeune=CASES["ovale"], masse=CASES["ovale_masse"], fleur=CASES["cerisier_fleur"])),
     "pommier": dict(genre="feuillu", hauteur=8.6, couronne=2.5, rayon=4.6, profil=[0.92, 1.0, 0.90, 0.60], tronc=0.32, ecorce="fissuree", fourche=1.8, ecart=1.8,
                     branches=12, secondes=4, rameaux=3, montee=0.45, retombe=0.14, trous=3, racines=4, penche=0.7, carte=1.9, couches=3, cases=dict(mur=CASES["ovale"], jeune=CASES["ovale"], masse=CASES["ovale_masse"])),
     "noisetier": dict(genre="arbuste", hauteur=8.2, rayon=4.6, tronc=0.16, ecorce="lisse", cannes=11, secondes=4, rameaux=2, arque=0.20, nu=0.22, carte=1.9, couches=4, jeunes=0.5,

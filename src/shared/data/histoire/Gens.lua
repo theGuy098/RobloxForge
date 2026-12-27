@@ -1,18 +1,24 @@
 --!strict
--- Personnages de l'histoire : noms affichés quand ils parlent, et ceux que l'histoire ajoute au monde.
--- `gens` : même forme que NpcData.npcs, en plus court (voir Recit). x, z : décalage depuis le centre du lieu.
--- Positions choisies sur plan, jamais vérifiées en Studio : à ajuster avec la nouvelle carte.
+-- Personnages du prologue : noms affichés quand ils parlent, et ceux que l'histoire ajoute au monde. Chaque chapitre
+-- suivant apporte les siens. Positions sur le continent réel, contrôlées par tests/HistoireLieux.spec.lua ; jamais vues
+-- en place. Si la carte connaît déjà un identifiant, c'est elle qui gagne (NpcService.addPeople).
 
 export type Person = {
 	id: string,
+	-- Lieu habité (Lieux.centres).
 	place: string,
 	name: string,
 	title: string,
 	role: string,
 	forge: boolean?,
 	female: boolean?,
-	x: number,
-	z: number,
+	-- Même écriture qu'un point de Lieux : en clair, ou dans un bâtiment.
+	x: number?,
+	z: number?,
+	dans: string?,
+	ici: { number }?,
+	-- Point regardé : par défaut le centre du lieu.
+	vers: { number }?,
 	-- Ce qu'il dit quand aucune scène ne l'attend.
 	hello: { fr: string, en: string },
 }
@@ -32,25 +38,19 @@ Gens.noms = {
 	ulric = { "Sergent Ulric", "Sergeant Ulric" },
 	nell = { "Charretière Nell", "Nell the Carter" },
 	garde = { "Garde de la porte", "Gate Guard" },
-	brune = { "Commandante Brune Estoc", "Commander Brune Estoc" },
-	pelagie = { "Greffière Pélagie", "Pélagie the Registrar" },
-	maelis = { "Bûcheron Maëlis", "Maëlis the Woodcutter" },
-	redan = { "Chasseuse Rédan", "Rédan the Hunter" },
-	morvane = { "Prévôt Morvane", "Provost Morvane" },
-	lison = { "Lison", "Lison" },
-	aubin = { "Aubin", "Aubin" },
 } :: { [string]: { string } }
 
 Gens.gens = {
 	{
 		id = "val_daube_forgeron",
-		place = "anse_aux_mouettes",
+		place = "val_daube",
 		name = "Maître Haldren",
 		title = "Forgeron",
 		role = "habitant",
 		forge = true,
-		x = 34,
-		z = 18,
+		dans = "forge_haldren",
+		ici = { 5.2, 0.6, 2.6 },
+		vers = { -10, 7031 },
 		hello = {
 			fr = "Je t'écoute. Mes mains aussi, mais elles travaillent.",
 			en = "I'm listening. So are my hands. They're just busy.",
@@ -58,13 +58,14 @@ Gens.gens = {
 	},
 	{
 		id = "val_daube_doyenne",
-		place = "anse_aux_mouettes",
+		place = "val_daube",
 		name = "Doyenne Odile",
 		title = "Doyenne",
 		role = "habitant",
 		female = true,
-		x = 14,
-		z = -26,
+		x = -240,
+		z = 7108,
+		vers = { -248, 7118 },
 		hello = {
 			fr = "Tu as mangé ? On parle mieux après.",
 			en = "Have you eaten? Talking goes better after.",
@@ -72,59 +73,25 @@ Gens.gens = {
 	},
 	{
 		id = "val_daube_nils",
-		place = "anse_aux_mouettes",
+		place = "val_daube",
 		name = "Nils",
 		title = "Enfant",
 		role = "habitant",
-		x = 28,
-		z = 30,
+		dans = "forge_haldren",
+		ici = { 9, 0, 27 },
+		vers = { -30, 7008 },
 		hello = {
 			fr = "Je tiens le soufflet dans ma tête. Pour m'entraîner.",
 			en = "I'm working the bellows in my head. For practice.",
 		},
 	},
-	{
-		id = "tour_commandante",
-		place = "aureval",
-		name = "Commandante Brune Estoc",
-		title = "Commandante",
-		role = "habitant",
-		female = true,
-		x = 58,
-		z = -44,
-		hello = {
-			fr = "Tu pars ? Alors tu me dois un retour.",
-			en = "Heading out? Then you owe me a coming back.",
-		},
-	},
-	{
-		id = "tour_greffiere",
-		place = "aureval",
-		name = "Greffière Pélagie",
-		title = "Greffière",
-		role = "habitant",
-		female = true,
-		x = 66,
-		z = -38,
-		hello = {
-			fr = "Votre dossier est à jour. C'est rare. Merci.",
-			en = "Your file is up to date. That's rare. Thank you.",
-		},
-	},
-	{
-		id = "cathedrale_prevot",
-		place = "hautepine",
-		name = "Prévôt Morvane",
-		title = "Prévôt",
-		role = "habitant",
-		female = true,
-		x = -36,
-		z = 40,
-		hello = {
-			fr = "Prenez soin de vous. Je le dis à tout le monde, et je le pense chaque fois.",
-			en = "Do look after yourself. I say it to everyone, and I mean it every time.",
-		},
-	},
 } :: { Person }
+
+-- Personnages de la carte (NpcData) que le récit fait parler : où les trouver tant que leur ville n'est pas posée.
+Gens.postes = {
+	brechemoulin_habitant = { x = -2884, z = 5004, nom = "jorna" },
+	brechemoulin_donneur = { x = -2912, z = 5062, nom = "ulric" },
+	brechemoulin_passeur = { x = -2962, z = 5018, nom = "nell" },
+} :: { [string]: { x: number, z: number, nom: string } }
 
 return Gens

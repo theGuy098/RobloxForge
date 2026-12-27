@@ -16,6 +16,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AudioAmbiance = require(Shared.logic.AudioAmbiance)
 local AudioAmbianceData = require(Shared.data.AudioAmbianceData)
 local AudioAssets = require(Shared.data.AudioAssets)
+local AudioEvents = require(Shared.logic.AudioEvents)
 local SfxData = require(Shared.data.SfxData)
 local Wind = require(Shared.logic.Wind)
 
@@ -124,6 +125,10 @@ local function ringBell(from: Vector3)
 	emitter.Parent = attachment
 	local player = Instance.new("AudioPlayer")
 	player.Asset = asset
+	local region = AudioAssets.region(file)
+	if region then
+		player.PlaybackRegion = NumberRange.new(region.from, region.to)
+	end
 	player.Volume = AudioAmbianceData.bell.volume * effectsVolume()
 	player.Parent = attachment
 	wire(player, emitter)
@@ -212,6 +217,78 @@ function AudioBaladeController.ringBell()
 	if part then
 		ringBell(part.Position)
 	end
+end
+
+local EVENT_VOICES = { pc = 8, mobile = 5 }
+local EVENT_MAX_SECONDS = 8
+local activeEvents = 0
+local lastEvent: { [string]: number } = {}
+
+-- Joue un événement nommé (AudioEventsData). `position` nil : son à plat (joueur, interface).
+-- Fichier envoyé s'il existe, sinon son officiel de repli, sinon rien (pas natifs du moteur).
+function AudioBaladeController.event(name: string, position: Vector3?)
+	local group = folder
+	local device = output
+	if not running or group == nil or device == nil then
+		return
+	end
+	local resolved = AudioEvents.resolve(name, math.random())
+	local now = os.clock()
+	local mobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	if
+		resolved.kind == "none"
+		or resolved.kind == "native"
+		or now - (lastEvent[name] or -math.huge) < resolved.cooldown
+		or activeEvents >= (if mobile then EVENT_VOICES.mobile else EVENT_VOICES.pc)
+	then
+		return
+	end
+	local asset: string? = nil
+	local region: { from: number, to: number }? = nil
+	if resolved.kind == "file" and resolved.file then
+		asset = AudioAssets.asset(resolved.file)
+		region = AudioAssets.region(resolved.file)
+	elseif resolved.sound then
+		local entry = SfxData.sounds[resolved.sound]
+		asset = if entry then entry.asset else nil
+	end
+	local volume = resolved.volume * effectsVolume()
+	if asset == nil or volume <= MIN_VOLUME then
+		return
+	end
+	lastEvent[name] = now
+	activeEvents += 1
+	local holder: Instance? = nil
+	local target: Instance = device
+	if position then
+		local attachment = Instance.new("Attachment")
+		attachment.Parent = Workspace.Terrain
+		attachment.WorldPosition = position
+		local emitter = Instance.new("AudioEmitter")
+		emitter.Parent = attachment
+		holder, target = attachment, emitter
+	end
+	local player = Instance.new("AudioPlayer")
+	player.Asset = asset
+	player.Volume = volume
+	player.PlaybackSpeed = resolved.pitch or 1
+	if region then
+		player.PlaybackRegion = NumberRange.new(region.from, region.to)
+	end
+	player.Parent = holder or group
+	wire(player, target)
+	local done = false
+	local function finish()
+		if done then
+			return
+		end
+		done = true
+		activeEvents -= 1
+		(holder or player):Destroy()
+	end
+	player.Ended:Once(finish)
+	task.delay(if region then region.to - region.from + 0.2 else EVENT_MAX_SECONDS, finish)
+	player:Play()
 end
 
 return AudioBaladeController

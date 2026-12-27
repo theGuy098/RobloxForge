@@ -5,6 +5,8 @@
 -- non plus, et Morvane est sincère. Aucun texte ne la rend inquiétante.
 
 local Ecriture = require("./Ecriture")
+local Gens = require("./Gens")
+local Lieux = require("./Lieux")
 
 local Chapitre1 = {}
 
@@ -760,5 +762,103 @@ local scenes: { [string]: Ecriture.Scene } = {
 
 Chapitre1.quests = quests
 Chapitre1.scenes = scenes
+
+-- Ce chapitre apporte ses gens et ses lieux : absent de la place, il n'y laisse aucune trace. Positions relevées sur
+-- le relief dessiné (tests/HistoireLieux.spec.lua), à revoir quand Hautépine sera posée.
+Chapitre1.noms = {
+	brune = { "Commandante Brune Estoc", "Commander Brune Estoc" },
+	pelagie = { "Greffière Pélagie", "Pélagie the Registrar" },
+	maelis = { "Bûcheron Maëlis", "Maëlis the Woodcutter" },
+	redan = { "Chasseuse Rédan", "Rédan the Hunter" },
+	morvane = { "Prévôt Morvane", "Provost Morvane" },
+	lison = { "Lison", "Lison" },
+	aubin = { "Aubin", "Aubin" },
+}
+
+Chapitre1.gens = {
+	{
+		id = "tour_commandante",
+		place = "aureval",
+		name = "Commandante Brune Estoc",
+		title = "Commandante",
+		role = "habitant",
+		female = true,
+		x = -942,
+		z = -1044,
+		hello = {
+			fr = "Tu pars ? Alors tu me dois un retour.",
+			en = "Heading out? Then you owe me a coming back.",
+		},
+	},
+	{
+		id = "tour_greffiere",
+		place = "aureval",
+		name = "Greffière Pélagie",
+		title = "Greffière",
+		role = "habitant",
+		female = true,
+		x = -934,
+		z = -1038,
+		hello = {
+			fr = "Votre dossier est à jour. C'est rare. Merci.",
+			en = "Your file is up to date. That's rare. Thank you.",
+		},
+	},
+	{
+		id = "cathedrale_prevot",
+		place = "hautepine",
+		name = "Prévôt Morvane",
+		title = "Prévôt",
+		role = "habitant",
+		female = true,
+		x = -1036,
+		z = -10710,
+		hello = {
+			fr = "Prenez soin de vous. Je le dis à tout le monde, et je le pense chaque fois.",
+			en = "Do look after yourself. I say it to everyone, and I mean it every time.",
+		},
+	},
+} :: { Gens.Person }
+
+Chapitre1.postes = {
+	hautepine_habitant = { x = -964, z = -10696, nom = "maelis" },
+	hautepine_donneur = { x = -1030, z = -10780, nom = "redan" },
+} :: { [string]: { x: number, z: number, nom: string } }
+
+local function at(x: number, z: number, geste: string, fr: string, en: string): Lieux.Point
+	return { x = x, z = z, geste = geste, fr = fr, en = en }
+end
+
+Chapitre1.points = {
+	-- Route de la Sylve et Hautépine
+	borne_de_la_sylve = at(-420, -4740, "regarder", "Borne de la Sylve", "Greywood waystone"),
+	cloche_1 = at(-290, -5400, "ecouter", "Cloche à brume", "Fog bell"),
+	cloche_2 = at(-230, -6350, "ecouter", "Cloche à brume", "Fog bell"),
+	cloche_3 = at(-220, -7000, "ecouter", "Cloche à brume", "Fog bell"),
+	cloche_muette = at(-500, -7540, "ecouter", "Cloche muette", "Silent bell"),
+	dix_lits = at(-1058, -10716, "regarder", "Le dortoir", "The dormitory"),
+	trace_1 = at(-790, -10840, "suivre", "Traces de pas", "Footprints"),
+	trace_2 = at(-670, -10910, "suivre", "Traces de pas", "Footprints"),
+	trace_3 = at(-530, -10960, "suivre", "Lisière de brume", "Edge of the mist"),
+	vieux_chene = at(-910, -10670, "main", "Le vieux chêne", "The old oak"),
+	etabli_de_maelis = at(-960, -10692, "travailler", "Établi de Maëlis", "Maëlis's bench"),
+	affut = at(-560, -10950, "attendre", "L'affût de Rédan", "Rédan's hide"),
+	cerf_1 = at(-480, -11010, "suivre", "La bête blanche", "The white beast"),
+	cerf_2 = at(-390, -11080, "suivre", "La bête blanche", "The white beast"),
+	cerf_3 = at(-310, -11170, "suivre", "La bête blanche", "The white beast"),
+	clairiere = at(-260, -11250, "regarder", "La clairière", "The clearing"),
+	refuge_sous_les_racines = at(
+		-230,
+		-11290,
+		"regarder",
+		"Sous les racines",
+		"Beneath the roots"
+	),
+	vieille_souche = at(-1600, -9360, "regarder", "Vieille souche", "Old stump"),
+} :: { [string]: Lieux.Point }
+
+Chapitre1.reperes = {
+	souterrains_de_la_sylve = { x = -248, z = -11270, radius = 34 },
+}
 
 return Chapitre1

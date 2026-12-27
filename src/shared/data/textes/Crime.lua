@@ -38,6 +38,9 @@ return {
 		crime_evasion_prise = "La ronde ! Retour en cellule.",
 		crime_evasion_reussie = "Dehors ! Mais on te cherche.",
 		crime_libere = "Tu es libre.",
+		crime_objets_tombes = "Objets tombés",
+		crime_ramasser = "Ramasser",
+		crime_refus_not_warned = "Ce joueur vient d'entrer ici. Laisse-lui un instant.",
 	},
 	en = {
 		crime_mode_attaque = "Attack mode",
@@ -76,5 +79,8 @@ return {
 		crime_evasion_prise = "Guards! Back to your cell.",
 		crime_evasion_reussie = "You're out! And they're looking for you.",
 		crime_libere = "You're free.",
+		crime_objets_tombes = "Dropped items",
+		crime_ramasser = "Pick up",
+		crime_refus_not_warned = "That player only just stepped in. Give them a second.",
 	},
 }

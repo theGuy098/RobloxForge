@@ -58,6 +58,8 @@ export type Step = {
 	at: string?,
 	path: { string }?,
 	when: { string }?,
+	-- Domaine attendu et son remplaçant : voir StoryFlow.Objective et server/histoire/Attentes.
+	lien: string?,
 	standIn: any?,
 	note: string?,
 }

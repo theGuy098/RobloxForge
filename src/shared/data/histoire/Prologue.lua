@@ -4,7 +4,23 @@
 -- Écriture : 160 caractères au plus par réplique, dans les deux langues (vérifié par les tests).
 -- La voix ne ment jamais, n'explique rien, ne se nomme pas. Haldren évite les questions sur la marque.
 
-local BETES = { "rives", "zone_rives", "champs_de_sel", "zone_champs_de_sel" }
+-- Espèces du Val d'Aube, des plus douces aux plus dures (data/ReperesMonstresData). Les anciennes zones restent
+-- acceptées : les monstres déjà en place les annoncent encore.
+local PETITES_BETES = { "rainette_perlee", "mulot_meunier", "rives", "zone_rives" }
+local BETES = {
+	"gelatin",
+	"rainette_perlee",
+	"mulot_meunier",
+	"herisson_des_digues",
+	"corbeau_des_moulins",
+	"faucon_des_digues",
+	"loup_gris",
+	"epouvantail_cendre",
+	"rives",
+	"zone_rives",
+	"champs_de_sel",
+	"zone_champs_de_sel",
+}
 
 local Ecriture = require("./Ecriture")
 
@@ -96,8 +112,15 @@ local quests: { Ecriture.Quest } = {
 			{
 				type = "kill",
 				target = "gelatin",
-				also = { "rives", "zone_rives" },
+				-- Toute petite bête du Val compte : on ne laisse pas un joueur chercher la bonne.
+				also = PETITES_BETES,
 				count = 5,
+				lien = "monstres",
+				standIn = {
+					type = "interact",
+					target = "slime_1",
+					path = { "slime_1", "slime_2", "slime_3" },
+				},
 				label = { "Chasser les slimes attirés", "Drive off the slimes" },
 			},
 			{
@@ -109,6 +132,9 @@ local quests: { Ecriture.Quest } = {
 			{
 				type = "forge",
 				target = "arme",
+				lien = "forge",
+				-- Enclume absente : Haldren la forge avec toi (la scène suivante parle de l'arme).
+				standIn = { type = "interact", target = "enclume" },
 				label = { "Forger ta première arme", "Forge your first weapon" },
 			},
 			{
@@ -137,6 +163,12 @@ local quests: { Ecriture.Quest } = {
 				-- Toute herbe sauvage compte : la pâle ne pousse pas partout, et la quête ne doit pas bloquer.
 				kind = "herbe",
 				count = 6,
+				lien = "recolte",
+				standIn = {
+					type = "interact",
+					target = "herbe_1",
+					path = { "herbe_1", "herbe_2", "herbe_3" },
+				},
 				label = { "Cueillir six brins d'herbe", "Pick six sprigs of herbs" },
 			},
 			{
@@ -146,10 +178,24 @@ local quests: { Ecriture.Quest } = {
 				label = { "Préparer la soupe du village", "Make soup for the village" },
 			},
 			{
+				-- Le vrai geste de cuisine, au même chaudron (CuisineData.story.cookedAt).
+				type = "interact",
+				target = "marmite",
+				lien = "cuisine",
+				label = { "Cuisiner à la grande marmite", "Cook at the big pot" },
+			},
+			{
 				type = "interact",
 				target = "table_du_village",
 				scene = "c0_table",
 				label = { "Manger avec tout le monde", "Eat with everyone" },
+			},
+			{
+				-- Le vrai repas partagé, à la même table (CuisineData.story.ateAt).
+				type = "interact",
+				target = "table_du_village",
+				lien = "cuisine",
+				label = { "Partager le plat à table", "Share the dish at the table" },
 			},
 		},
 		reward = { xp = 330, ecus = 50, consumables = { ragout = 2 } },
@@ -242,15 +288,17 @@ local quests: { Ecriture.Quest } = {
 			{
 				type = "dungeon",
 				target = "cave_qui_respire",
-				-- Tant que le donjon n'existe pas : les bêtes attirées autour du moulin.
-				standIn = { type = "kill", target = "rives", also = BETES, count = 8 },
+				lien = "donjons",
+				-- Tant que le donjon n'existe pas : les bêtes attirées autour du moulin, puis la porte de la cave.
+				standIn = {
+					type = "kill",
+					target = "loup_gris",
+					also = BETES,
+					count = 8,
+					lien = "monstres",
+					standIn = { type = "interact", target = "porte_de_la_cave" },
+				},
 				label = { "Dégager la cave", "Clear the cellar" },
-			},
-			{
-				type = "interact",
-				target = "fond_de_la_cave",
-				scene = "c0_gamelle",
-				label = { "Regarder au fond", "Look at the back" },
 			},
 		},
 		reward = { xp = 310, ecus = 70 },
@@ -260,6 +308,14 @@ local quests: { Ecriture.Quest } = {
 		title = { "Le Dormeur", "The Sleeper" },
 		level = 12,
 		objectives = {
+			{
+				type = "interact",
+				target = "fond_de_la_cave",
+				scene = "c0_gamelle",
+				-- Choix déjà fait au fond du donjon : plus personne ne souffle derrière ce mur.
+				when = { "!flag:dormeur" },
+				label = { "Regarder au fond", "Look at the back" },
+			},
 			{
 				type = "choose",
 				target = "dormeur",

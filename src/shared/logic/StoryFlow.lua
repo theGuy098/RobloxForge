@@ -38,6 +38,9 @@ export type Objective = {
 	-- Points à franchir ou à toucher dans l'ordre (escorte, geste répété).
 	path: { string }?,
 	when: { string }?,
+	-- Domaine dont dépend l'objectif (forge, cuisine, donjons... : server/histoire/Attentes). Tant qu'il n'est pas
+	-- prêt, `standIn` prend la place de l'objectif ; sans `standIn`, l'objectif est sauté.
+	lien: string?,
 	standIn: Objective?,
 	label: string,
 }
@@ -121,6 +124,38 @@ function StoryFlow.required(objective: Objective): number
 	return objective.count or 1
 end
 
+-- Vrai si le domaine de l'objectif est prêt. `context.ready` : { [domaine] = vrai } ; absent, rien n'est dit prêt.
+local function linked(objective: Objective, context: any): boolean
+	local ready = context.ready
+	return objective.lien == nil or (type(ready) == "table" and ready[objective.lien] == true)
+end
+
+-- Objectif réellement demandé : le remplaçant (et le sien, au besoin) quand le domaine n'est pas prêt. Il garde le
+-- texte et les conditions de l'objectif écrit. Sans `context.ready`, l'objectif écrit accepte aussi son remplaçant.
+function StoryFlow.effective(objective: Objective, context: any): Objective
+	if type(context.ready) ~= "table" or objective.standIn == nil then
+		return objective
+	end
+	local actual = objective
+	while actual.standIn ~= nil and not linked(actual, context) do
+		actual = actual.standIn
+	end
+	local result = table.clone(actual)
+	result.label = objective.label
+	result.standIn = nil
+	return result
+end
+
+-- Plus grande quantité que l'objectif, ou l'un de ses remplaçants, peut demander.
+local function largest(objective: Objective): number
+	local most, step = 1, objective :: Objective?
+	while step ~= nil do
+		most = math.max(most, StoryFlow.required(step))
+		step = step.standIn
+	end
+	return most
+end
+
 local function copy(state: State): State
 	return {
 		current = state.current,
@@ -181,7 +216,10 @@ local function settle(story: Story, state: State, context: any, changes: { Chang
 			if following ~= nil then
 				table.insert(changes, { kind = "questStarted", questId = following })
 			end
-		elseif not DialogueTree.meets(objective.when, context) then
+		elseif
+			not DialogueTree.meets(objective.when, context)
+			or (objective.standIn == nil and not linked(objective, context))
+		then
 			state.index += 1
 			state.count = 0
 		elseif alreadyMet(objective, context) then
@@ -213,7 +251,7 @@ function StoryFlow.load(story: Story, saved: any): State
 	local objectives = story.byId[current].objectives
 	local index = math.clamp(whole(fields.index) or 1, 1, #objectives + 1)
 	local objective = objectives[index]
-	local limit = if objective ~= nil then math.max(0, StoryFlow.required(objective) - 1) else 0
+	local limit = if objective ~= nil then largest(objective) - 1 else 0
 	return {
 		current = current,
 		index = index,
@@ -247,7 +285,8 @@ function StoryFlow.current(
 	end
 	local locked = (context.level or 1) < quest.level
 	local coming = quest.coming == true
-	local objective = if locked or coming then nil else quest.objectives[state.index]
+	local written = if locked or coming then nil else quest.objectives[state.index]
+	local objective = if written ~= nil then StoryFlow.effective(written, context) else nil
 	return {
 		quest = quest,
 		objective = objective,
@@ -278,6 +317,10 @@ local function progressFor(objective: Objective, count: number, event: Event): n
 	end
 	if objective.scene ~= nil then
 		return if event.type == "scene" and event.target == objective.scene then 1 else 0
+	end
+	-- Donjon fini alors qu'il fallait encore « y aller » : on y est donc allé.
+	if objective.type == "reach" and event.type == "dungeon" and event.target == objective.target then
+		return 1
 	end
 	if event.type ~= objective.type then
 		return 0
@@ -319,18 +362,26 @@ function StoryFlow.advance(
 	local changes: { Change } = {}
 	settle(story, result, context, changes)
 	local moved = false
-	local now = StoryFlow.current(story, result, context)
-	if event ~= nil and now ~= nil and now.objective ~= nil then
+	-- Un donjon fini remplit « y aller », puis « le finir » : seul cas où un évènement compte deux fois.
+	for _ = 1, if event ~= nil and event.type == "dungeon" then 2 else 1 do
+		local now = StoryFlow.current(story, result, context)
+		if event == nil or now == nil or now.objective == nil then
+			break
+		end
 		local gain = progressFor(now.objective, result.count, event)
-		if gain > 0 then
-			moved = true
-			result.count = math.min(now.required, result.count + gain)
-			if result.count >= now.required then
-				result.index += 1
-				result.count = 0
-				table.insert(changes, { kind = "objectiveDone", questId = now.quest.id })
-				settle(story, result, context, changes)
-			end
+		if gain == 0 then
+			break
+		end
+		moved = true
+		result.count = math.min(now.required, result.count + gain)
+		if result.count >= now.required then
+			result.index += 1
+			result.count = 0
+			table.insert(changes, { kind = "objectiveDone", questId = now.quest.id })
+			settle(story, result, context, changes)
+		end
+		if now.objective.type ~= "reach" then
+			break
 		end
 	end
 	moved = moved
@@ -342,8 +393,16 @@ end
 
 -- Contexte du récit lu dans un profil : niveau, objets, drapeaux, états des quêtes. `extra` : drapeaux
 -- calculés, jamais enregistrés (voir `variant`).
-function StoryFlow.contextOf(state: State, data: any, extra: { [string]: string }?): any
-	return DialogueFlow.contextOf(data, StoryFlow.questStates(state), extra)
+-- `ready` : domaines prêts (voir `effective`).
+function StoryFlow.contextOf(
+	state: State,
+	data: any,
+	extra: { [string]: string }?,
+	ready: { [string]: boolean }?
+): any
+	local context: any = DialogueFlow.contextOf(data, StoryFlow.questStates(state), extra)
+	context.ready = ready
+	return context
 end
 
 -- Évènement du récit tiré d'un signal de quête (GameEventMap), ou nil s'il ne concerne pas l'histoire.
@@ -373,11 +432,12 @@ function StoryFlow.apply(
 	story: Story,
 	data: any,
 	event: Event?,
-	extra: { [string]: string }?
+	extra: { [string]: string }?,
+	ready: { [string]: boolean }?
 ): ({ Change }, boolean)
 	local state = StoryFlow.load(story, data.mainQuest)
 	local result, changes, moved =
-		StoryFlow.advance(story, state, event, StoryFlow.contextOf(state, data, extra))
+		StoryFlow.advance(story, state, event, StoryFlow.contextOf(state, data, extra, ready))
 	if moved then
 		data.mainQuest = StoryFlow.save(result)
 	end
@@ -538,8 +598,25 @@ function StoryFlow.validate(story: Story): { string }
 						end
 					end
 				end
-				if StoryFlow.required(objective) < 1 then
-					report(where .. " : quantité nulle")
+				local step = objective :: Objective?
+				while step ~= nil do
+					if StoryFlow.required(step) < 1 then
+						report(where .. " : quantité nulle")
+					end
+					if not StoryFlow.TYPES[step.type] then
+						report(where .. " : remplaçant de type inconnu")
+					end
+					for _, id in
+						step.path
+							or (if StoryFlow.GESTURES[step.type] and step.scene == nil
+								then { step.target }
+								else {})
+					do
+						if story.points[id] == nil then
+							report(where .. " : point absent « " .. id .. " »")
+						end
+					end
+					step = step.standIn
 				end
 			end
 		end

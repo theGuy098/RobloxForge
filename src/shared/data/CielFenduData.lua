@@ -18,8 +18,8 @@ export type Tier = {
 	angle: number,
 	-- Mises à jour de la lumière par seconde.
 	rate: number,
-	-- Le halo couvre aussi les branches.
-	haloBranches: boolean,
+	-- Petits éclats au bord du tronc.
+	spurs: boolean,
 	-- Éclats en cours au plus.
 	sparks: number,
 }
@@ -32,10 +32,10 @@ CielFenduData.radius = 2500
 
 -- Paliers de QualityPresets.
 CielFenduData.tiers = {
-	tres_bas = { core = 36, halo = 0, angle = 6, rate = 4, haloBranches = false, sparks = 0 },
-	bas = { core = 60, halo = 16, angle = 4, rate = 6, haloBranches = false, sparks = 1 },
-	moyen = { core = 96, halo = 32, angle = 2.6, rate = 10, haloBranches = true, sparks = 2 },
-	haut = { core = 150, halo = 50, angle = 1.6, rate = 15, haloBranches = true, sparks = 3 },
+	tres_bas = { core = 36, halo = 0, angle = 6, rate = 4, spurs = false, sparks = 0 },
+	bas = { core = 60, halo = 16, angle = 4, rate = 6, spurs = false, sparks = 1 },
+	moyen = { core = 96, halo = 34, angle = 2.6, rate = 10, spurs = true, sparks = 2 },
+	haut = { core = 150, halo = 56, angle = 1.6, rate = 15, spurs = true, sparks = 3 },
 } :: { [string]: Tier }
 
 CielFenduData.trace = {
@@ -43,23 +43,25 @@ CielFenduData.trace = {
 	trunkLevels = 2,
 	branchLevels = 3,
 	jag = 0.13,
-	-- Segments fins par tronçon : l'unité de l'allègement au loin.
-	chunk = 16,
+	-- Au plus tant de segments fins fondus en un seul ruban au loin (puissance de deux).
+	chunk = 64,
+	-- Éclats courts au bord du tronc : nombre et longueurs (studs).
+	spurs = { count = 14, short = 500, long = 1500 },
 	seed = 409,
 }
 
 CielFenduData.width = {
 	-- Largeur réelle (studs, à 9 000 d'altitude), puis bornes de la largeur vue (degrés). La borne basse garde un trait
 	-- d'au moins un pixel et demi sur un téléphone (12 pixels par degré).
-	trunk = 58,
-	branch = 34,
+	trunk = 84,
+	branch = 44,
 	minDegrees = 0.13,
-	maxDegrees = 0.46,
+	maxDegrees = 0.62,
 	-- Variation du trait le long de la ligne, et finesse des deux bouts.
 	low = 0.55,
 	high = 1.35,
 	tip = 0.35,
-	halo = 11, -- fois la largeur du trait
+	halo = 9, -- fois la largeur du trait
 }
 
 -- Près de l'horizon, la fêlure se perd dans la brume (degrés).

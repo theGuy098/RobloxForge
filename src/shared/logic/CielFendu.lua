@@ -1,12 +1,17 @@
 --!strict
+--!native
 -- Le ciel fendu, calcul pur : le tracé du continent, brisé finement, est projeté sur une sphère autour de la caméra et
 -- découpé en rubans. Le nombre de rubans suit la qualité ; loin, plusieurs brisures n'en font qu'une.
 -- Aucun appel Roblox : positions en nombres (x est, y haut, z sud), angles en degrés, temps en secondes.
 
 export type Line = {
 	index: number, -- 0 pour le tronc, 1 à 8 pour les branches
+	-- Éclat court au bord du tronc : absent des petits téléphones.
+	minor: boolean,
 	x: { number },
 	z: { number },
+	-- Longueur du segment qui part de chaque point (studs).
+	length: { number },
 	-- Largeur réelle en chaque point (studs), extrémités affinées.
 	width: { number },
 	-- Avancement (0 à 1) auquel ce point s'ouvre quand le ciel se fend.
@@ -15,6 +20,7 @@ export type Line = {
 
 export type Segment = {
 	line: number,
+	minor: boolean,
 	x0: number,
 	y0: number,
 	z0: number,
@@ -38,6 +44,10 @@ export type Light = {
 }
 
 local CielFendu = {}
+
+-- Pas d'allongement des rubans, et nombre d'essais (1,25 ^ 24 : largement de quoi tenir dans 36 rubans).
+local GROW, MAX_TRIES = 1.25, 24
+local SPUR_ALIGN = 8
 
 -- Suite de Park et Miller : même fêlure pour tous les joueurs, sous Lune comme sous Roblox.
 local function generator(seed: number): () -> number
@@ -90,7 +100,14 @@ function CielFendu.compile(trace: any, data: any): { Line }
 	local random = generator(settings.seed)
 	local lines: { Line } = {}
 
-	local function add(index: number, text: string, levels: number, base: number, openAt: number)
+	local function add(
+		index: number,
+		text: string,
+		levels: number,
+		base: number,
+		openAt: number,
+		minor: boolean?
+	)
 		local xs, zs = parse(text)
 		xs, zs = shatter(xs, zs, levels, settings.jag, random)
 		local lengths, total = { 0 }, 0
@@ -98,17 +115,27 @@ function CielFendu.compile(trace: any, data: any): { Line }
 			total += math.sqrt((xs[i] - xs[i - 1]) ^ 2 + (zs[i] - zs[i - 1]) ^ 2)
 			lengths[i] = total
 		end
-		local width, open = {}, {}
+		local width, open, length = {}, {}, {}
 		for i in xs do
 			local at = lengths[i] / total
 			-- Les bouts s'affinent ; une branche naît à la largeur de son tronc et ne s'affine qu'à la fin.
 			local tail = math.clamp((1 - at) / 0.35, 0, 1)
-			local head = if index == 0 then math.clamp(at / 0.03, 0, 1) else 1
+			local head = if index == 0 and not minor then math.clamp(at / 0.03, 0, 1) else 1
 			local taper = widths.tip + (1 - widths.tip) * math.min(tail, head)
 			width[i] = base * taper * (widths.low + (widths.high - widths.low) * random())
-			open[i] = openAt + (1 - openAt) * at
+			-- Un éclat s'ouvre presque d'un coup, derrière le trait.
+			open[i] = openAt + (if minor then 0.02 else 1 - openAt) * at
+			length[i] = (lengths[i + 1] or lengths[i]) - lengths[i]
 		end
-		table.insert(lines, { index = index, x = xs, z = zs, width = width, open = open })
+		table.insert(lines, {
+			index = index,
+			minor = minor == true,
+			x = xs,
+			z = zs,
+			length = length,
+			width = width,
+			open = open,
+		})
 	end
 
 	add(0, trace.tronc, settings.trunkLevels, widths.trunk, 0)
@@ -125,6 +152,27 @@ function CielFendu.compile(trace: any, data: any): { Line }
 			end
 		end
 		add(i, text, settings.branchLevels, widths.branch, math.min(openAt, 0.85))
+	end
+	-- Petits éclats au bord du tronc : ce qui fait lire une cassure plutôt qu'un fleuve de lumière.
+	local spurs = settings.spurs
+	for s = 1, spurs.count do
+		-- Accroché à un point que le tronc garde même allégé : jamais d'éclat qui flotte à côté du trait.
+		local j = 1
+			+ SPUR_ALIGN
+				* math.floor((s - 0.7 * random()) / spurs.count * (#trunk.x - 1) / SPUR_ALIGN)
+		j = math.clamp(j, 1 + SPUR_ALIGN, #trunk.x - SPUR_ALIGN)
+		local dx, dz = trunk.x[j + 4] - trunk.x[j - 4], trunk.z[j + 4] - trunk.z[j - 4]
+		local angle = math.atan2(dz, dx) + (if s % 2 == 0 then 1 else -1) * (0.35 + 0.5 * random())
+		local size = spurs.short + (spurs.long - spurs.short) * random()
+		local x, z = trunk.x[j], trunk.z[j]
+		local text = string.format(
+			"%.1f,%.1f;%.1f,%.1f",
+			x,
+			z,
+			x + math.cos(angle) * size,
+			z + math.sin(angle) * size
+		)
+		add(0, text, 2, trunk.width[j] * 0.5, trunk.open[j], true)
 	end
 	return lines
 end
@@ -144,28 +192,31 @@ export type View = {
 	closed: { [number]: boolean }?,
 }
 
--- Un trait au plus `limit` rubans. `angle` : longueur visée (degrés). `only` : tronc seul.
+-- Rubans pour une longueur visée `angle` (degrés) ; nil dès que `limit` est dépassé.
 local function cut(
 	lines: { Line },
 	view: View,
 	data: any,
 	altitude: number,
 	angle: number,
-	trunkOnly: boolean
-): { Segment }
+	limit: number,
+	minor: boolean
+): { Segment }?
 	local out: { Segment } = {}
-	local radius, widths, horizon = data.radius, data.width, data.horizon
+	local radius: number = data.radius
+	local widths, horizon = data.width, data.horizon
 	local up = altitude - view.y
-	local perStud = math.rad(angle)
 	local minWidth, maxWidth =
 		math.rad(widths.minDegrees) * radius, math.rad(widths.maxDegrees) * radius
 	local chunk = data.trace.chunk
 
 	for _, line in lines do
-		if line.index > 0 and (trunkOnly or (view.closed ~= nil and view.closed[line.index])) then
+		if (line.minor and not minor) or (view.closed ~= nil and view.closed[line.index]) then
 			continue
 		end
 		local n = #line.x
+		-- Le tronc garde ses cassures, les branches cèdent les premières.
+		local perStud = math.rad(if line.index == 0 then angle * 0.6 else angle * 1.3)
 		local px, py, pz, pw, pa, previous = 0, 0, 0, 0, 0, false
 		local i = 1
 		while i <= n do
@@ -179,8 +230,12 @@ local function cut(
 			local x, y, z = dx * k, up * k, dz * k
 			local w = math.clamp(line.width[i] * k, minWidth, maxWidth)
 			if previous and (alpha > 0 or pa > 0) then
-				table.insert(out, {
+				if #out >= limit then
+					return nil
+				end
+				local segment: Segment = {
 					line = line.index,
+					minor = line.minor,
 					x0 = px,
 					y0 = py,
 					z0 = pz,
@@ -192,17 +247,15 @@ local function cut(
 					alpha0 = pa,
 					alpha1 = alpha,
 					at = i / n,
-				})
+				}
+				table.insert(out, segment)
 			end
 			px, py, pz, pw, pa, previous = x, y, z, w, alpha, true
 			if i == n then
 				break
 			end
 			-- Pas : puissance de deux, aligné sur le tronçon ; un point commun reste donc toujours au même endroit.
-			local length = math.sqrt(
-				(line.x[i + 1] - line.x[i]) ^ 2 + (line.z[i + 1] - line.z[i]) ^ 2
-			)
-			local wanted = distance * perStud / math.max(length, 1)
+			local wanted = distance * perStud / math.max(line.length[i], 1)
 			local step = 1
 			while step * 2 <= chunk and step * 2 <= wanted and (i - 1) % (step * 2) == 0 do
 				step *= 2
@@ -213,33 +266,48 @@ local function cut(
 	return out
 end
 
--- Rubans à dessiner. `limit` n'est jamais dépassé : on allonge les rubans jusqu'à y tenir.
+-- Rubans à dessiner, et la longueur retenue. `limit` n'est jamais dépassé : on allonge les rubans jusqu'à y tenir.
+-- `angle` : longueur souhaitée ; `hint` : longueur retenue la fois d'avant (évite de tout recommencer).
 function CielFendu.segments(
 	lines: { Line },
 	view: View,
 	data: any,
 	altitude: number,
-	limit: number,
-	angle: number,
-	trunkOnly: boolean?
-): { Segment }
-	if limit <= 0 or view.growth <= 0 then
-		return {}
+	tier: { core: number, angle: number, spurs: boolean },
+	hint: number?
+): ({ Segment }, number)
+	if tier.core <= 0 or view.growth <= 0 then
+		return {}, tier.angle
 	end
-	local current = angle
-	local found = cut(lines, view, data, altitude, current, trunkOnly == true)
-	for _ = 1, 12 do
-		if #found <= limit then
-			return found
+	-- On retente un peu plus fin que la fois d'avant : la fêlure regagne ses détails quand on s'en rapproche.
+	local current = math.max(tier.angle, (hint or tier.angle) / GROW)
+	for _ = 1, MAX_TRIES do
+		local found = cut(lines, view, data, altitude, current, tier.core, tier.spurs)
+		if found ~= nil then
+			return found, current
 		end
-		current *= 1.35
-		found = cut(lines, view, data, altitude, current, trunkOnly == true)
+		current *= GROW
 	end
-	-- Encore trop (palier minuscule) : le tronc d'abord, dans l'ordre.
-	while #found > limit do
-		table.remove(found)
+	return {}, tier.angle
+end
+
+-- Rubans qui portent aussi un halo : ceux du tronc, les plus larges d'abord. Numéros dans la liste.
+function CielFendu.haloOf(segments: { Segment }, limit: number): { number }
+	local order: { number } = {}
+	for i, segment in segments do
+		if segment.line == 0 and not segment.minor then
+			table.insert(order, i)
+		end
 	end
-	return found
+	table.sort(order, function(a, b)
+		local wa, wb =
+			segments[a].width0 + segments[a].width1, segments[b].width0 + segments[b].width1
+		return if wa ~= wb then wa > wb else a < b
+	end)
+	for i = #order, limit + 1, -1 do
+		order[i] = nil
+	end
+	return order
 end
 
 local function luminance(c: { number }): number

@@ -1,13 +1,15 @@
 --!strict
 -- Point de rencontre du combat : les mondes déclarent leurs monstres, les compétences posent des
--- effets sur les joueurs, et tout coup reçu par un joueur passe ici (garde, bouclier, effet d'armure).
+-- effets sur les joueurs, et tout coup reçu par un joueur passe ici (esquive, garde, armure, bouclier).
 -- Les coups reçus par les monstres y sont signalés (interruption de leurs attaques).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArmorData = require(Shared.data.ArmorData)
 local CombatConfig = require(Shared.data.CombatConfig)
+local ArmorDefense = require(Shared.logic.ArmorDefense)
 local Attaques = require(Shared.logic.monstres.Attaques)
 local SkillData = require(Shared.data.SkillData)
 local SkillTargeting = require(Shared.logic.SkillTargeting)
@@ -15,6 +17,7 @@ local Skills = require(Shared.logic.Skills)
 local VfxRules = require(Shared.logic.VfxRules)
 local ProgressionService = require(script.Parent.ProgressionService)
 local VfxService = require(script.Parent.VfxService)
+local DataService = require(script.Parent.Parent.persistence.DataService)
 
 export type Foe = {
 	-- Identité stable du monstre (sert à suivre les effets dans la durée).
@@ -25,6 +28,10 @@ export type Foe = {
 	damage: (amount: number, player: Player) -> (),
 	-- Faux si le monstre n'a pas encore engagé le combat (attaque surprise à distance).
 	engaged: (() -> boolean)?,
+	-- Cible humaine (PvpService) : ni recul ni étourdissement posés de l'extérieur, `struck` décide de tout.
+	player: Player?,
+	-- Remplace `damage` quand la cible doit connaître la nature du coup.
+	struck: ((amount: number, player: Player, kind: HitKind) -> ())?,
 }
 
 -- "coup" : dégât direct ; "brulure" et "pulsation" : dégât dans la durée.
@@ -61,8 +68,20 @@ local providers: { () -> { Foe } } = {}
 local playerEffects: { [Player]: Skills.Effects } = {}
 local hitListeners: { (foe: Foe, kind: HitKind) -> () } = {}
 
+-- Dernier coup reçu par chaque joueur : la mort lit ici sa cause.
+export type Blow = { kind: "monster" | "player", userId: number?, at: number, lethal: boolean }
+local lastBlows: { [Player]: Blow } = {}
+
+type PlayerFoes = (attacker: Player, position: Vector3, radius: number) -> { Foe }
+local playerFoes: PlayerFoes? = nil
+
 function CombatService.registerFoes(provider: () -> { Foe })
 	table.insert(providers, provider)
+end
+
+-- Cibles humaines, fournies par PvpService et seulement par lui : sans fournisseur, aucun joueur n'en touche un autre.
+function CombatService.setPlayerFoes(provider: PlayerFoes?)
+	playerFoes = provider
 end
 
 function CombatService.onFoeHit(listener: (foe: Foe, kind: HitKind) -> ())
@@ -81,12 +100,18 @@ local function signalled(foe: Foe): Foe
 				listener(foe, kind)
 			end
 		end
-		foe.damage(amount, player)
+		local struck = foe.struck
+		if struck then
+			struck(amount, player, kind)
+		else
+			foe.damage(amount, player)
+		end
 	end
 	return copy
 end
 
-function CombatService.foesNear(position: Vector3, radius: number): { Foe }
+-- `attacker` : le joueur qui frappe. Sans lui, seuls les monstres sont renvoyés.
+function CombatService.foesNear(position: Vector3, radius: number, attacker: Player?): { Foe }
 	local list: { Foe } = {}
 	for _, provider in providers do
 		for _, foe in provider() do
@@ -99,6 +124,17 @@ function CombatService.foesNear(position: Vector3, radius: number): { Foe }
 			then
 				table.insert(list, signalled(foe))
 			end
+		end
+	end
+	if attacker and playerFoes then
+		-- Une panne du combat entre joueurs ne doit pas empêcher de frapper un monstre.
+		local ok, foes = pcall(playerFoes, attacker, position, radius)
+		if ok then
+			for _, foe in foes do
+				table.insert(list, signalled(foe))
+			end
+		else
+			warn("[CombatService] cibles joueurs : " .. tostring(foes))
 		end
 	end
 	return list
@@ -115,6 +151,11 @@ end
 
 function CombatService.forget(player: Player)
 	playerEffects[player] = nil
+	lastBlows[player] = nil
+end
+
+function CombatService.lastBlow(player: Player): Blow?
+	return lastBlows[player]
 end
 
 -- Nombre d'unités de stat que représente la barre de vie entière d'un joueur.
@@ -149,7 +190,7 @@ local function armorVfx(humanoid: Humanoid, event: string)
 	})
 end
 
--- `unavoidable` : l'invincibilité de l'esquive ne s'applique pas (M1 des monstres).
+-- `unavoidable` est ignoré depuis le blocage 10 du plan : l'esquive protège de toutes les attaques.
 type Source = { part: BasePart, effects: Skills.Effects, unavoidable: boolean? }
 local defense: ((player: Player, source: Source?) -> number)? = nil
 
@@ -158,37 +199,41 @@ function CombatService.setDefense(callback: (player: Player, source: Source?) ->
 	defense = callback
 end
 
-local function stunCount(effects: Skills.Effects): number
-	local count = 0
-	for _, active in effects do
-		if active.type == "stun" then
-			count += 1
-		end
-	end
-	return count
+-- Part des dégâts retirée par l'armure portée (0 à ArmorDefense.MAX).
+function CombatService.armorOf(player: Player): number
+	return ArmorDefense.reduction(DataService.get(player), ArmorData.piece)
 end
 
--- Coup d'un monstre : `fraction` des points de vie maximum, avant garde et bouclier.
+export type HitOptions = {
+	-- Points de vie au-dessous desquels ce coup ne descend pas (duel, arrestation).
+	floor: number?,
+	-- Le joueur qui frappe ; absent pour un monstre.
+	attacker: Player?,
+}
+
+-- Tout coup reçu par un joueur : `fraction` des points de vie maximum, avant esquive, garde, armure et bouclier.
+-- Renvoie les points de vie réellement perdus (0 : esquivé, paré, absorbé ou refusé).
 function CombatService.hitPlayer(
 	player: Player,
 	humanoid: Humanoid,
 	fraction: number,
-	source: Source?
-)
-	local stuns = if source then stunCount(source.effects) else 0
+	source: Source?,
+	options: HitOptions?
+): number
+	-- Un mort ne meurt pas deux fois, et un nombre abîmé ne vide pas une barre de vie.
+	if humanoid.Health <= 0 or fraction ~= fraction or fraction <= 0 or fraction == math.huge then
+		return 0
+	end
 	local multiplier = if defense then defense(player, source) else 1
 	if source then
-		-- Une défense nulle sans parade (la parade étourdit la source) vient de l'esquive.
-		if multiplier <= 0 and source.unavoidable and stunCount(source.effects) == stuns then
-			multiplier = 1
-		end
 		complete(source.effects)
 	end
 	if multiplier <= 0 then
 		armorVfx(humanoid, "block")
-		return
+		return 0
 	end
 	fraction *= multiplier * (1 - ProgressionService.destinyBonus(player, "defense"))
+	fraction *= 1 - CombatService.armorOf(player)
 	local effects = CombatService.effectsOf(player)
 	local now = os.clock()
 	local pool = CombatService.healthPool(player)
@@ -200,8 +245,21 @@ function CombatService.hitPlayer(
 		end
 	end
 	local taken = skills.mitigate(effects, incoming, now)
+	local before = humanoid.Health
+	local loss = SkillTargeting.toHealth(taken, pool, humanoid.MaxHealth)
+	local floor = options and options.floor
+	if floor then
+		loss = math.min(loss, math.max(0, before - floor))
+	end
 	-- TakeDamage respecte le champ de protection à la réapparition.
-	humanoid:TakeDamage(SkillTargeting.toHealth(taken, pool, humanoid.MaxHealth))
+	humanoid:TakeDamage(loss)
+	local attacker = options and options.attacker
+	lastBlows[player] = {
+		kind = if attacker then "player" else "monster",
+		userId = attacker and attacker.UserId,
+		at = now,
+		lethal = humanoid.Health <= 0,
+	}
 	local event = "hit"
 	if hadShield and taken > 0 then
 		event = "break"
@@ -209,6 +267,7 @@ function CombatService.hitPlayer(
 		event = "block"
 	end
 	armorVfx(humanoid, event)
+	return math.max(0, before - humanoid.Health)
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)

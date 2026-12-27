@@ -47,6 +47,8 @@ export type Claim = {
 
 export type Book = {
 	cityId: string,
+	-- Début des identifiants d'annonce ; la ville par défaut. Sert quand une ville a plusieurs carnets.
+	prefix: string?,
 	nextSeq: number,
 	orders: { [string]: Order },
 	claims: { [string]: Claim },
@@ -74,7 +76,7 @@ export type Result = {
 
 export type Market = {
 	newBook: (cityId: string) -> Book,
-	rates: (classId: string?, vip: boolean?) -> (number, number),
+	rates: (classId: string?, vip: boolean?, cityId: string?) -> (number, number),
 	saleTax: (gross: number, taxRate: number) -> number,
 	listingFee: (total: number, feeRate: number) -> number,
 	createSellOrder: (
@@ -155,7 +157,7 @@ function Market.new(data: any): Market
 		if type(itemKey) ~= "string" then
 			return nil
 		end
-		local kind = string.match(itemKey, "^(%a+):[%w_%-]+$")
+		local kind = string.match(itemKey, "^(%a+):[%w_%-@]+$")
 		if kind == nil or not (data.stackableKinds[kind] or data.uniqueKinds[kind]) then
 			return nil
 		end
@@ -172,9 +174,11 @@ function Market.new(data: any): Market
 		return { cityId = cityId, nextSeq = 1, orders = {}, claims = {}, burned = 0 }
 	end
 
-	-- Taux de taxe de vente et de frais d'annonce selon la classe et le statut VIP.
-	local function rates(classId: string?, vip: boolean?): (number, number)
-		local base = if vip then data.rates.vip else data.rates.standard
+	-- Taux de taxe de vente et de frais d'annonce selon la classe, le statut VIP et la ville (`cityRates`, facultatif).
+	local function rates(classId: string?, vip: boolean?, cityId: string?): (number, number)
+		local own = if cityId ~= nil and data.cityRates ~= nil then data.cityRates[cityId] else nil
+		local set = own or data.rates
+		local base = if vip then set.vip else set.standard
 		local bonus = if classId then data.classBonuses[classId] else nil
 		local factor = if bonus then 1 - bonus.taxReduction else 1
 		return base.saleTax * factor, base.listingFee * factor
@@ -388,7 +392,7 @@ function Market.new(data: any): Market
 	): string
 		local seq = book.nextSeq
 		book.nextSeq = seq + 1
-		local id = book.cityId .. "-" .. tostring(seq)
+		local id = (book.prefix or book.cityId) .. "-" .. tostring(seq)
 		book.orders[id] = {
 			id = id,
 			seq = seq,
@@ -429,7 +433,7 @@ function Market.new(data: any): Market
 		if not hasFreeSlot(book, trader) then
 			return refuse("order_limit")
 		end
-		local taxRate, feeRate = rates(trader.classId, trader.vip)
+		local taxRate, feeRate = rates(trader.classId, trader.vip, book.cityId)
 		local fee = listingFee(quantity * unitPrice, feeRate)
 		if wallet.ecus < fee then
 			return refuse("not_enough_ecus")
@@ -568,7 +572,7 @@ function Market.new(data: any): Market
 			return refuse(if ownSkipped then "own_order" else "no_offer")
 		end
 
-		local taxRate = rates(trader.classId, trader.vip)
+		local taxRate = rates(trader.classId, trader.vip, book.cityId)
 		local fills: { Fill } = {}
 		local left = quantity
 		for _, resting in buyers do

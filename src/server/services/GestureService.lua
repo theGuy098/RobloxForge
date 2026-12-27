@@ -25,15 +25,9 @@ local function rootOf(player: Player): BasePart?
 	return if character then character.PrimaryPart else nil
 end
 
-local function relay(player: Player, id: string)
-	-- « stop » passe toujours : la cadence du remote suffit.
-	if id ~= "stop" then
-		local now = os.clock()
-		if not GestureTimeline.canRelay(id, known, now, last[player]) then
-			return
-		end
-		last[player] = now
-	end
+-- Montre un geste aux joueurs proches. Pour un geste décidé par le serveur (la forge), aucune demande du client n'est
+-- nécessaire ; `id` : geste connu des clients, ou « stop ».
+function GestureService.show(player: Player, id: string)
 	local root = rootOf(player)
 	if root == nil then
 		return
@@ -44,6 +38,18 @@ local function relay(player: Player, id: string)
 			RemoteService.push(other, "GesturePlayed", { userId = player.UserId, id = id })
 		end
 	end
+end
+
+local function relay(player: Player, id: string)
+	-- « stop » passe toujours : la cadence du remote suffit.
+	if id ~= "stop" then
+		local now = os.clock()
+		if not GestureTimeline.canRelay(id, known, now, last[player]) then
+			return
+		end
+		last[player] = now
+	end
+	GestureService.show(player, id)
 end
 
 function GestureService.start()

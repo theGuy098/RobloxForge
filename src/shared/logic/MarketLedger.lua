@@ -19,7 +19,7 @@ local function copy(value: any): any
 end
 
 local function split(itemKey: string): (string?, string)
-	local kind, id = string.match(itemKey, "^(%a+):([%w_%-]+)$")
+	local kind, id = string.match(itemKey, "^(%a+):([%w_%-@]+)$")
 	return kind, id or ""
 end
 

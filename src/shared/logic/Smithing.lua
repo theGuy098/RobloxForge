@@ -48,6 +48,32 @@ function Smithing.statsBonus(category: string, entries: { any }): number
 	return Smithing.STATS_BONUS_MAX * sum / (100 * total)
 end
 
+-- Bonus de forge (rareté de l'objet) apporté par un matériau rare, épique ou légendaire.
+Smithing.MATERIAL_RARITY_FORGE = { rare = 4, epique = 12, legendaire = 30 } :: { [string]: number }
+
+export type Analysis = {
+	level: number, -- niveau moyen des matériaux
+	rarityBonus: number, -- forge ajoutée par les matériaux rares
+	quality: number, -- multiplicateur de forge effective (matériaux adaptés à la pièce)
+}
+
+-- Ce que valent des matériaux pour une pièce : même calcul pour la forge libre et la forge en cinq gestes.
+-- `entries` : { { level, rarity, stats?, count } }.
+function Smithing.analyse(category: string, entries: { any }): Analysis
+	local level, bonus, total = 0, 0, 0
+	for _, entry in entries do
+		level += entry.level * entry.count
+		bonus += (Smithing.MATERIAL_RARITY_FORGE[entry.rarity] or 0) * entry.count
+		total += entry.count
+	end
+	total = math.max(1, total)
+	return {
+		level = level / total,
+		rarityBonus = bonus / total,
+		quality = 1 + Smithing.statsBonus(category, entries),
+	}
+end
+
 Smithing.MAX_ENTRIES = 6
 Smithing.MAX_TOTAL = 50
 

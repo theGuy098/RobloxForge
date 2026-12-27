@@ -90,15 +90,45 @@ def rameau(img, forme, rng, ss, taille, noeuds, lateraux, ouvert=0.95, clair=1.0
         feuille(img, forme, x * T, y * T, a0 + rng.uniform(-0.2, 0.2), T * taille * 0.95, min(1, ton * clair), ss)
 
 
-def masse(img, forme, rng, ss, taille, n, rayon=0.40):
-    """Bouquet vu de loin : bord déchiqueté, trous, deux tons."""
+def masse(img, forme, rng, ss, taille, tiges=6, garni=0.86, ecart=0.95):
+    """Branche feuillue vue de loin : tiges, rameaux et ramilles, petites feuilles séparées, vides francs entre les ramilles.
+
+    Le moteur réduit la texture 4 à 16 fois et coupe la transparence à mi-valeur : seuls survivent les vides plus larges que
+    les feuilles et un écart de ton fort d'une feuille à sa voisine. Pas d'étoile autour du centre, pas de disque plein."""
     T = img.shape[0]
-    for ton, part in ((0.70, 0.45), (0.86, 0.35), (1.0, 0.20)):
-        for _ in range(int(n * part)):
-            a, q = rng.uniform(0, 6.283), rayon * math.sqrt(rng.random())
-            q *= 0.70 + 0.42 * math.sin(3 * a + 1.1) * math.sin(5 * a)  # contour lobé et déchiqueté
-            x, y = 0.5 + math.sin(a) * q, 0.5 - math.cos(a) * q - (0.05 if ton == 1.0 else 0)
-            feuille(img, forme, x * T, y * T, a + rng.uniform(-0.9, 0.9), T * taille * rng.uniform(0.75, 1.15), ton * rng.uniform(0.74, 1.0), ss)
+    ramilles = []  # (origine, angle, longueur, ton)
+    a0 = rng.uniform(0, 6.283)
+    for i in range(tiges):
+        a = a0 + i * 6.283 / tiges + rng.uniform(-0.35, 0.35)
+        L = rng.uniform(0.27, 0.37)
+        x0, y0 = 0.5 + rng.uniform(-0.08, 0.08), 0.5 + rng.uniform(-0.08, 0.08)
+        plie = rng.uniform(-0.5, 0.5)
+        axe = lambda k, x0=x0, y0=y0, a=a, L=L, plie=plie: (x0 + math.sin(a + plie * k) * L * k, y0 - math.cos(a + plie * k) * L * k)
+        for j in range(8):
+            p, q = axe(j / 8), axe((j + 1) / 8)
+            pf.tige(img, (p[0] * T, p[1] * T), (q[0] * T, q[1] * T), T * 0.007 * (1.3 - j / 9), 0.30)
+        ton = rng.choice((0.78, 0.90, 1.0))
+        ramilles.append((axe(0.45), a + plie * 0.7, L * 0.56, ton))
+        for j in range(5):
+            k, s = 0.10 + 0.19 * j + rng.uniform(-0.03, 0.03), 1 if j % 2 else -1
+            ramilles.append((axe(k), a + plie * k + s * rng.uniform(0.6, 1.15), 0.20 * (1.15 - 0.5 * k) * rng.uniform(0.75, 1.2), ton * rng.uniform(0.75, 1.0)))
+    ramilles.sort(key=lambda r: r[3])
+    pas = taille * 0.50 / garni
+    for (x0, y0), a, L, ton in ramilles:
+        pf.tige(img, (x0 * T, y0 * T), ((x0 + math.sin(a) * L) * T, (y0 - math.cos(a) * L) * T), T * 0.005, 0.32)
+        n = max(3, round(L / pas))
+        for passe in (0, 1):  # dessous sombre, puis dessus clair : une feuille se détache toujours de sa voisine
+            for j in range(n):
+                k = (j + 0.5 * passe + rng.uniform(0.1, 0.5)) / n
+                for s in (-1, 1):
+                    if rng.random() < 0.16:
+                        continue
+                    x, y = x0 + math.sin(a) * L * k, y0 - math.cos(a) * L * k
+                    b = a + s * ecart * rng.uniform(0.7, 1.45)
+                    d = taille * rng.uniform(0.05, 0.40)
+                    t = ton * (rng.uniform(0.40, 0.62) if passe == 0 else rng.uniform(0.74, 1.12))
+                    feuille(img, forme, (x + math.sin(b) * d) * T, (y - math.cos(b) * d) * T, b + rng.uniform(-0.35, 0.35), T * taille * rng.uniform(0.75, 1.15), min(1.0, t), ss)
+        feuille(img, forme, (x0 + math.sin(a) * L) * T, (y0 - math.cos(a) * L) * T, a, T * taille, min(1.0, ton * 1.05), ss)
 
 
 def lanieres(img, rng, ss, rangs, feuilles, long_, clair=1.0):
@@ -145,7 +175,7 @@ def lisse(a, b, x):
 
 
 def fleurs_aubepine(img, rng, ss):
-    rameau(img, "aubepine", rng, ss, 0.115, 8, 5, clair=0.70)
+    rameau(img, "aubepine", rng, ss, 0.085, 11, 8, clair=0.70)
     T = img.shape[0]
     for _ in range(9):
         cx, cy = rng.uniform(0.20, 0.80), rng.uniform(0.14, 0.78)
@@ -158,10 +188,10 @@ def fleurs_aubepine(img, rng, ss):
 
 
 DESSINS = {
-    0: lambda i, r, s: rameau(i, "erable", r, s, 0.140, 7, 6, vide=0.22),
-    1: lambda i, r, s: rameau(i, "erable", r, s, 0.130, 8, 7, vide=0.28),
-    2: lambda i, r, s: rameau(i, "erable", r, s, 0.130, 6, 4, ouvert=0.75, vide=0.20),
-    3: lambda i, r, s: masse(i, "erable", r, s, 0.085, 230, 0.46),
+    0: lambda i, r, s: rameau(i, "erable", r, s, 0.105, 9, 8, vide=0.24),
+    1: lambda i, r, s: rameau(i, "erable", r, s, 0.100, 10, 9, vide=0.28),
+    2: lambda i, r, s: rameau(i, "erable", r, s, 0.100, 8, 6, ouvert=0.75, vide=0.22),
+    3: lambda i, r, s: masse(i, "erable", r, s, 0.064, 5, 0.70),
     4: lambda i, r, s: lanieres(i, r, s, ((0.20, 0.76, 0.96), (0.76, 0.84, 0.86), (0.48, 1.0, 0.99), (0.34, 0.70, 0.7), (0.90, 0.80, 0.8)), 74, 0.076),
     5: lambda i, r, s: lanieres(i, r, s, ((0.32, 0.80, 0.90), (0.66, 0.98, 0.99), (0.10, 0.74, 0.8)), 78, 0.078),
     6: lambda i, r, s: rameau(i, "lame", r, s, 0.115, 24, 10, ouvert=0.62, vide=0.04),
@@ -170,15 +200,15 @@ DESSINS = {
     9: lambda i, r, s: aiguilles(i, r, s, 8, 0.072, 1.0, 0.6),
     10: lambda i, r, s: aiguilles(i, r, s, 6, 0.060, 1.08, 1.0),
     11: lambda i, r, s: aiguilles(i, r, s, 15, 0.045, 0.95, 0.4),
-    12: lambda i, r, s: rameau(i, "noisetier", r, s, 0.150, 7, 6, vide=0.22),
-    13: lambda i, r, s: rameau(i, "aubepine", r, s, 0.110, 10, 7, vide=0.20),
+    12: lambda i, r, s: rameau(i, "noisetier", r, s, 0.110, 9, 8, vide=0.24),
+    13: lambda i, r, s: rameau(i, "aubepine", r, s, 0.085, 12, 9, vide=0.22),
     14: fleurs_aubepine,
-    15: lambda i, r, s: masse(i, "noisetier", r, s, 0.095, 190, 0.46),
+    15: lambda i, r, s: masse(i, "noisetier", r, s, 0.064, 5, 0.70),
 }
 
 
 def fleurs_cerisier(img, rng, ss):
-    masse(img, "ovale", rng, ss, 0.075, 120, 0.44)
+    masse(img, "ovale", rng, ss, 0.056, garni=0.7)
     T = img.shape[0]
     for _ in range(17):
         a, q = rng.uniform(0, 6.283), 0.40 * math.sqrt(rng.random())
@@ -189,22 +219,22 @@ def fleurs_cerisier(img, rng, ss):
 
 
 DESSINS_B = {
-    0: lambda i, r, s: rameau(i, "chene", r, s, 0.145, 7, 6, vide=0.20),
-    1: lambda i, r, s: masse(i, "chene", r, s, 0.092, 250, 0.46),
-    2: lambda i, r, s: rameau(i, "chataignier", r, s, 0.160, 8, 7, vide=0.18),
-    3: lambda i, r, s: masse(i, "chataignier", r, s, 0.095, 340, 0.46),
-    4: lambda i, r, s: rameau(i, "ovale", r, s, 0.115, 9, 7, vide=0.18),
-    5: lambda i, r, s: masse(i, "ovale", r, s, 0.072, 330, 0.46),
+    0: lambda i, r, s: rameau(i, "chene", r, s, 0.105, 9, 8, vide=0.22),
+    1: lambda i, r, s: masse(i, "chene", r, s, 0.066, 5, 0.78),
+    2: lambda i, r, s: rameau(i, "chataignier", r, s, 0.120, 10, 8, vide=0.20),
+    3: lambda i, r, s: masse(i, "chataignier", r, s, 0.074),
+    4: lambda i, r, s: rameau(i, "ovale", r, s, 0.085, 12, 9, vide=0.20),
+    5: lambda i, r, s: masse(i, "ovale", r, s, 0.054),
     6: fleurs_cerisier,
-    7: lambda i, r, s: rameau(i, "peuplier", r, s, 0.110, 9, 7, vide=0.18),
-    8: lambda i, r, s: masse(i, "peuplier", r, s, 0.070, 330, 0.46),
-    9: lambda i, r, s: rameau(i, "c_frene", r, s, 0.23, 5, 5, vide=0.32),
-    10: lambda i, r, s: masse(i, "c_frene", r, s, 0.170, 105, 0.45),
-    11: lambda i, r, s: rameau(i, "bouleau", r, s, 0.088, 11, 8, vide=0.18),
-    12: lambda i, r, s: masse(i, "bouleau", r, s, 0.056, 480, 0.46),
-    13: lambda i, r, s: rameau(i, "c_noyer", r, s, 0.22, 5, 5, vide=0.35),
-    14: lambda i, r, s: masse(i, "c_noyer", r, s, 0.160, 80, 0.46),
-    15: lambda i, r, s: rameau(i, "bouleau", r, s, 0.110, 10, 7, ouvert=1.1, vide=0.16),
+    7: lambda i, r, s: rameau(i, "peuplier", r, s, 0.082, 12, 9, vide=0.20),
+    8: lambda i, r, s: masse(i, "peuplier", r, s, 0.052),
+    9: lambda i, r, s: rameau(i, "c_frene", r, s, 0.18, 6, 6, vide=0.30),
+    10: lambda i, r, s: masse(i, "c_frene", r, s, 0.125, garni=1.1),
+    11: lambda i, r, s: rameau(i, "bouleau", r, s, 0.068, 14, 10, vide=0.20),
+    12: lambda i, r, s: masse(i, "bouleau", r, s, 0.045),
+    13: lambda i, r, s: rameau(i, "c_noyer", r, s, 0.18, 6, 6, vide=0.32),
+    14: lambda i, r, s: masse(i, "c_noyer", r, s, 0.125, garni=1.0),
+    15: lambda i, r, s: rameau(i, "bouleau", r, s, 0.082, 13, 9, ouvert=1.1, vide=0.18),
 }
 
 
@@ -300,4 +330,6 @@ if __name__ == "__main__":
         sys.exit()
     if "ecorces" not in sys.argv[2:]:
         planche(os.path.join(ou, "rameaux.png"))
+    if "a" in sys.argv[2:]:
+        sys.exit()
     ecorces(ou)

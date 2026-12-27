@@ -6,6 +6,8 @@
 
 export type Entry = { asset: string?, loop: boolean }
 
+local AudioRegions = require("./AudioRegions")
+
 local FILES: { [string]: boolean } = {
 	amb_vent_herbe = true,
 	amb_vent_feuilles = true,
@@ -36,7 +38,8 @@ local STEP_FAMILIES = { "herbe", "terre", "pierre", "bois", "eau" }
 
 local AudioAssets = {}
 
--- Identifiants à renseigner après envoi (clé = nom du fichier sans extension).
+-- Identifiants à renseigner après envoi. Clé = nom de la boucle (amb_vent_herbe...) ou de la bande
+-- (bande_pas, bande_metier, bande_cloches) : voir art/export/audio/bandes/.
 AudioAssets.ids = {} :: { [string]: string }
 
 AudioAssets.files = {} :: { [string]: Entry }
@@ -49,22 +52,31 @@ for _, family in STEP_FAMILIES do
 	end
 end
 
--- Chemin Roblox d'un fichier, ou nil s'il n'est pas encore envoyé.
+-- Chemin Roblox d'un son, ou nil s'il n'est pas encore envoyé. Un son court est dans une bande :
+-- son identifiant est celui de la bande (ids["bande_pas"]), à lire par `region`.
 function AudioAssets.asset(name: string): string?
-	local id = AudioAssets.ids[name]
+	local region = AudioRegions[name]
+	local id = AudioAssets.ids[if region then region.band else name]
 	if id == nil or id == "" then
 		return nil
 	end
 	return id
 end
 
+-- Région de lecture (secondes) d'un son court dans sa bande ; nil pour une boucle envoyée seule.
+function AudioAssets.region(name: string): { from: number, to: number }?
+	return AudioRegions[name]
+end
+
 -- Même clé que Footsteps.soundId : step_<famille>_<1..4> pointe vers pas_<famille>_<1..4>.
-function AudioAssets.stepAsset(stepId: string): string?
+function AudioAssets.stepName(stepId: string): string?
 	local family, index = string.match(stepId, "^step_(%a+)_(%d)$")
-	if family == nil then
-		return nil
-	end
-	return AudioAssets.asset(`pas_{family}_{index}`)
+	return if family then `pas_{family}_{index}` else nil
+end
+
+function AudioAssets.stepAsset(stepId: string): string?
+	local name = AudioAssets.stepName(stepId)
+	return if name then AudioAssets.asset(name) else nil
 end
 
 return AudioAssets

@@ -24,6 +24,7 @@ local Stats = require(Shared.logic.Stats)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ArmorData = require(Shared.data.ArmorData)
 local DestinyService = require(script.Parent.DestinyService)
+local ForgeFeux = require(script.Parent.ForgeFeux)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
 local ItemHistory = require(Shared.logic.ItemHistory)
@@ -42,6 +43,9 @@ local stats =
 local random = Random.new()
 
 local FORGE_TAG = "Forge"
+-- Enclumes de la carte de la refonte : attaches étiquetées par l'agent `pose`, nommées d'après leur usage.
+local MAP_POINT_TAG = "PointCarte"
+local MAP_ANVIL = "enclume"
 local FORGE_RANGE = 12
 local FORGE_RANGE_TOLERANCE = 6
 local DEBUG_MATERIAL_AMOUNT = 50
@@ -64,8 +68,6 @@ for _, material in MaterialData.materials do
 end
 -- Forge d'armure : catégories « armure_<emplacement> » à côté des catégories d'armes.
 local ARMOR_PREFIX = "armure_"
--- Bonus de forge (rareté de l'objet) apporté par un matériau rare, épique ou légendaire.
-local MATERIAL_RARITY_FORGE: { [string]: number } = { rare = 4, epique = 12, legendaire = 30 }
 
 local weaponById: { [string]: any } = {}
 for _, weapon in WeaponCatalog.weapons do
@@ -82,21 +84,35 @@ local function sign(player: Player, item: any)
 	ItemHistory.sign(item, player.DisplayName, os.time() // 86400)
 end
 
-local function isNearForge(player: Player): boolean
+-- Enclume à portée du joueur (pièce ou attache), ou nil.
+local function nearestForge(player: Player): Instance?
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-	if root == nil then
-		return false
+	if root == nil or not root:IsA("BasePart") then
+		return nil
 	end
-	for _, station in CollectionService:GetTagged(FORGE_TAG) do
-		if
-			station:IsA("BasePart")
-			and ((station :: BasePart).Position - (root :: BasePart).Position).Magnitude
-				<= FORGE_RANGE + FORGE_RANGE_TOLERANCE
-		then
-			return true
+	local best: Instance?, bestGap = nil, FORGE_RANGE + FORGE_RANGE_TOLERANCE
+	local function consider(station: Instance, position: Vector3)
+		local gap = (position - root.Position).Magnitude
+		if gap <= bestGap then
+			best, bestGap = station, gap
 		end
 	end
-	return false
+	for _, station in CollectionService:GetTagged(FORGE_TAG) do
+		if station:IsA("BasePart") then
+			consider(station, station.Position)
+		end
+	end
+	for _, point in CollectionService:GetTagged(MAP_POINT_TAG) do
+		if point.Name == MAP_ANVIL and point:IsA("Attachment") then
+			consider(point, point.WorldPosition)
+		end
+	end
+	return best
+end
+ForgeService.nearestForge = nearestForge
+
+local function isNearForge(player: Player): boolean
+	return nearestForge(player) ~= nil
 end
 
 local function isInventoryFull(data: DataService.PlayerData): boolean
@@ -148,6 +164,10 @@ local function context(data: DataService.PlayerData): (number, number, number)
 	return effective, statScore(data), classes.affinity(data.classId, "craft")
 end
 
+-- Forge effective, score de stats et affinité : aussi pour la forge en cinq gestes.
+ForgeService.context = context
+ForgeService.forge = forge
+
 local function variantOf(defId: string): number
 	local piece = ArmorData.byId[defId]
 	if piece then
@@ -184,6 +204,8 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			history = item.history,
 			upgrade = item.upgrade,
 			storyItem = item.storyItem,
+			-- Qualités d'une lame faite en cinq gestes, calculées ici : le client ne connaît pas tous les feux.
+			lame = ForgeFeux.regles.fiche(item),
 			variant = variantOf(item.defId),
 		})
 	end
@@ -308,8 +330,6 @@ local function forgeFree(
 	if list == nil then
 		return { ok = false, reason = "invalid_materials", state = snapshot(data) }
 	end
-	local weightedLevel, total = 0, 0
-	local rarityBonus = 0
 	local families: { [string]: number } = {}
 	local used = {}
 	for _, entry in list do
@@ -320,16 +340,19 @@ local function forgeFree(
 		if (data.materials[entry.id] or 0) < entry.count then
 			return { ok = false, reason = "not_enough_materials", state = snapshot(data) }
 		end
-		table.insert(used, { stats = materialStats[baseId], count = entry.count })
-		weightedLevel += materialLevel[baseId] * entry.count
-		total += entry.count
-		table.insert(used, { stats = materialStats[baseId], count = entry.count })
-		rarityBonus += (MATERIAL_RARITY_FORGE[materialRarity] or 0) * entry.count
+		table.insert(used, {
+			stats = materialStats[baseId],
+			level = materialLevel[baseId],
+			rarity = materialRarity,
+			count = entry.count,
+		})
 		families[materialFamily[baseId]] = (families[materialFamily[baseId]] or 0) + entry.count
 	end
+	-- Des matériaux bien adaptés à la pièce donnent un peu plus de forge effective (5 % au plus).
+	local analysis = Smithing.analyse(category, used)
 	local effective, score, affinity = context(data)
 	local itemLevel = ItemStats.clampForgeLevel(requestedLevel, data.forgeLevel)
-	local target = forge.itemLevel(weightedLevel / total, data.forgeLevel)
+	local target = forge.itemLevel(analysis.level, data.forgeLevel)
 		+ (Smithing.hardness[category] or 0)
 
 	-- Les matériaux sont consommés dans tous les cas (réussite ou échec).
@@ -345,10 +368,8 @@ local function forgeFree(
 		return { ok = false, reason = "failed", state = snapshot(data) }
 	end
 
-	-- Des matériaux bien adaptés à la pièce donnent un peu plus de forge effective (5 % au plus).
-	local quality = 1 + Smithing.statsBonus(category, used)
 	local rarity = forge.rollRarity(
-		(effective + rarityBonus / math.max(1, total)) * quality,
+		(effective + analysis.rarityBonus) * analysis.quality,
 		function()
 			return random:NextNumber()
 		end

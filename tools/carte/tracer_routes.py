@@ -1,30 +1,32 @@
-"""Trace le lit des routes du continent à partir de leur tracé officiel.
+"""Trace le lit des 18 routes du continent à partir de leur tracé officiel.
 
 Entrées : docs/refonte/donnees/carte_orrevane.json (points de passage), simulations/carte/sortie/hauteur.npy,
-          docs/carte/rivieres.json, lacs.json. Sortie : docs/carte/routes.json (studs du jeu), lu par exporter_grille.py.
+          simulations/carte/routes_figees.json (tracés déjà sculptés au Val d'Aube), docs/carte/rivieres.json, lacs.json.
+Sorties : docs/carte/routes.json (studs du jeu), lu par exporter_grille.py ; hauteur.npy, dont les abords des routes
+          sont adoucis : une route passe dans un vallon ou sur une croupe, jamais dans une tranchée.
 Le tracé officiel donne une suite de points tous les kilomètres. Entre eux, la route cherche son chemin : elle évite
 les pentes et longe l'eau au lieu d'y entrer, sans s'éloigner de plus de 420 studs. Puis elle est adoucie, et son
 profil est limité à une pente praticable à cheval. Déterministe.
 
-La Montée des Pèlerins (LACETS) se trace autrement : 2 000 studs de dénivelé sur 2 700 de distance. relief.py y
-taille un versant régulier, que la route gravit en longs lacets à pente constante.
+Au Val d'Aube (déjà sculpté dans la place), les points viennent de routes_figees.json et ne bougent jamais.
+La Montée des Pèlerins (LACETS) se trace autrement : retouches.py taille un versant, qu'elle gravit en longs lacets.
 
-Usage : python tools/carte/tracer_routes.py           (tout retracer : le Val d'Aube, déjà sculpté, bougerait)
-        python tools/carte/tracer_routes.py --suite   (garde les routes existantes, remet leur altitude sur le relief
-                                                       hors du Val d'Aube, retrace les lacets)
+Usage : dans la chaîne tools/carte/chaine.py, juste après relief.py (jamais seul : les abords s'ajouteraient).
 """
 import heapq
 import json
 import math
 import os
-import sys
 
 import numpy as np
 from scipy import ndimage as ndi
+from scipy.spatial import cKDTree
 
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 JEU, E = 0.5, 33000.0
-H = np.load(os.path.join(RACINE, "simulations", "carte", "sortie", "hauteur.npy")).astype(float) * JEU
+HAUTEUR = os.path.join(RACINE, "simulations", "carte", "sortie", "hauteur.npy")
+H = np.load(HAUTEUR).astype(float) * JEU
+FIGEES = json.load(open(os.path.join(RACINE, "simulations", "carte", "routes_figees.json"), encoding="utf-8"))
 CASE = 2 * E / (H.shape[0] - 1)
 OFFICIEL = json.load(open(os.path.join(RACINE, "docs", "refonte", "donnees", "carte_orrevane.json"), encoding="utf-8"))
 RIVIERES = {k: np.column_stack([np.array(v["points"]), np.array(v["largeurs"])]) * JEU
@@ -35,23 +37,35 @@ LACS = json.load(open(os.path.join(RACINE, "docs", "carte", "lacs.json"), encodi
 PAS = 12.0        # maille de recherche (studs)
 COULOIR = 420.0   # écart maximal au tracé officiel (studs)
 RIVE = 30.0       # distance gardée entre la route et l'eau (studs)
+PORTEE_ABORDS, PENTE_ABORDS = 520.0, 0.62  # largeur de pays adoucie de part et d'autre (studs), pente des vallons
 PENTE = 0.16      # pente maximale du profil : un cheval la monte au trot
-# route : (type, largeur, points imposés). Types et largeurs : REFONTE_CARTE §7.7.
+# route : (type, largeur). Types et largeurs : REFONTE_CARTE §7.7. Dans l'ordre : une route qui en croise une autre
+# la rejoint à l'altitude de la première tracée.
 ROUTES = {
-    "route_de_la_farine": ("principale", 20.0, []),
-    "route_du_festival": ("secondaire", 13.0, []),
-    "route_du_midi": ("secondaire", 12.0, []),  # longe le fleuve, à portée du Pont-Cassé de l'Aube
-    "route_des_roseaux": ("secondaire", 12.0, []),
-    "route_des_caravanes": ("principale", 20.0, []),
+    "route_de_la_farine": ("principale", 20.0),
+    "route_du_festival": ("secondaire", 13.0),
+    "porte_sud": ("principale", 18.0),  # bretelle vers Auréval, entièrement figée
+    "route_du_midi": ("secondaire", 12.0),
+    "route_des_roseaux": ("secondaire", 12.0),
+    "route_des_caravanes": ("principale", 20.0),
+    "route_de_la_sylve": ("principale", 20.0),
+    "route_de_l_ouest": ("principale", 20.0),
+    "route_de_l_est": ("principale", 20.0),
+    "corniche_des_brisants": ("secondaire", 12.0),
+    "route_du_sel": ("secondaire", 12.0),
+    "piste_du_sel_brule": ("secondaire", 10.0),
+    "piste_du_mirage": ("secondaire", 10.0),
+    "route_du_gel": ("secondaire", 12.0),
+    "route_de_braise": ("secondaire", 12.0),
+    "route_du_fer": ("secondaire", 12.0),
+    "route_des_racines": ("secondaire", 10.0),
+    "sentier_du_dernier_feu": ("sentier", 6.0),
 }
-# Bretelle vers la porte sud d'Auréval : la carte officielle ne la relie à aucune route.
-BRETELLES = {"porte_sud": ("principale", 18.0, "route_de_la_farine", (-2030.0, 2350.0), [(-1500.0, 2330.0), (-700.0, 2200.0)])}
-
-
 # route : (type, largeur, pente des lacets, points du tracé officiel au pied et au sommet du versant)
-LACETS = {"montee_des_pelerins": ("sentier", 9.0, 0.24, 4, 6)}
-MARGE_PENTE = 1.3  # le profil fini peut dépasser d'autant la pente visée : il colle alors au terrain
+LACETS = {"montee_des_pelerins": ("sentier", 9.0, 0.22, 4, 6)}
+MARGE_PENTE = 1.15  # le profil fini peut dépasser d'autant la pente visée : il colle alors au terrain
 VAL = (-4900.0, 1748.0, 1652.0, 9152.0)  # déjà sculpté dans la place : aucune route n'y bouge
+MARGE_VAL = 300.0  # les tracés figés débordent d'autant : le relief d'origine est gardé jusqu'à 650 studs
 
 
 def hauteur(x, z):
@@ -195,88 +209,111 @@ def adoucir(p, graine):
     return egaliser(q * w + ligne * (1 - w), 14.0)
 
 
-def profil(p, autres, PENTE=PENTE):
+def profil(p, autres, pente_max=PENTE, attaches=()):
+    """Altitude du sol fini. attaches : (indice, altitude) imposées, là où la route touche un tronçon figé."""
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
     h = ndi.gaussian_filter1d(hauteur(p[:, 0], p[:, 1]), 3, mode="nearest")
     eau, niveau = distance_eau(p[:, 0], p[:, 1])
     h = np.where(eau < 25, np.maximum(h, niveau + 4.0), h)
     h = np.where(eau < 60, np.maximum(h, niveau + 2.5), h)  # jamais sous le niveau de la rivière qu'on longe
-    d = np.abs(s[:, None] - s[None, :])
-    y = 0.5 * ((h[None, :] + PENTE * d).min(axis=1) + (h[None, :] - PENTE * d).max(axis=1))
+    d = pente_max * np.abs(s[:, None] - s[None, :])
+    y = 0.5 * ((h[None, :] + d).min(axis=1) + (h[None, :] - d).max(axis=1))
     y = ndi.gaussian_filter1d(y, 2.5, mode="nearest")
     besoin = np.where(eau < 50, niveau + 2.2, -1e9)
-    y = np.maximum(y, (besoin[None, :] - PENTE * d).max(axis=1))  # rampe douce jusqu'au niveau des berges
-    # Rejoindre une route déjà tracée à son altitude, sans marche.
+    y = np.maximum(y, (besoin[None, :] - d).max(axis=1))  # rampe douce jusqu'au niveau des berges
+    # Rejoindre une route déjà tracée à son altitude, sans marche : une borne de pente autour de chaque contact.
+    pins = []
     for q in autres:
-        dist = np.hypot(p[:, None, 0] - q[None, :, 0], p[:, None, 1] - q[None, :, 1])
-        k, m = dist.argmin(axis=1), dist.min(axis=1)
-        i = np.where(m < 80)[0]
-        if i.size:
-            voisin = i[np.abs(s[:, None] - s[None, i]).argmin(axis=1)]
-            recul = np.exp(-((s - s[voisin]) / 200.0) ** 2)  # l'écart s'efface au-delà du tronçon commun
-            y = y + ndi.gaussian_filter1d((q[k[voisin], 2] - y[voisin]) * recul, 1.5, mode="nearest")
+        ecart, k = cKDTree(q[:, :2]).query(p)
+        pins += [(i, q[k[i], 2]) for i in np.flatnonzero(ecart < 45)]
+    for i, v in [*pins, *attaches]:
+        y = np.clip(y, v - d[i], v + d[i])
     return y, s, eau
 
 
-def suite():
-    """Garde le tracé des routes existantes ; hors du Val d'Aube, leur altitude suit le nouveau relief."""
-    chemin = os.path.join(RACINE, "docs", "carte", "routes.json")
-    sortie = json.load(open(chemin, encoding="utf-8"))
-    for nom, r in sortie.items():
-        if nom in LACETS:
+def dans_val(p, marge):
+    return (p[:, 0] > VAL[0] - marge) & (p[:, 0] < VAL[1] + marge) & (p[:, 1] > VAL[2] - marge) & (p[:, 1] < VAL[3] + marge)
+
+
+def tracer(nom, officiel, graine, autres):
+    """Tracé (x, z), altitude, masque des points figés."""
+    figee = FIGEES.get(nom)
+    if figee is None:
+        p = adoucir(chercher(officiel[0], officiel[-1], officiel), graine)
+        y, _, _ = profil(p, autres)
+        assert not dans_val(p, 100).any(), f"{nom} traverse le Val d'Aube"
+        return p, y, np.zeros(len(p), bool)
+    q = np.array(figee["points"])
+    garde = dans_val(q, MARGE_VAL)
+    coupes = np.flatnonzero(np.diff(garde.astype(int))) + 1
+    morceaux = []
+    for g in np.split(np.arange(len(q)), coupes):
+        if garde[g[0]]:
+            morceaux.append((q[g, :2], q[g, 2], np.ones(len(g), bool)))
             continue
-        p = np.array(r["points"])
-        d = np.maximum(np.maximum(VAL[0] - p[:, 0], p[:, 0] - VAL[1]), np.maximum(VAL[2] - p[:, 1], p[:, 1] - VAL[3]))
-        neuf = profil(p[:, :2], [])[0]
-        t = np.clip((d - 400) / 800, 0, 1)
-        y = p[:, 2] + (neuf - p[:, 2]) * t * t * (3 - 2 * t)
-        print(f"{nom:20} altitude reprise sur {int((np.abs(y - p[:, 2]) > 0.3).sum())} points sur {len(p)}, écart max {np.abs(y - p[:, 2]).max():.1f}")
-        r["points"] = [[a, b, c if w == 0 else round(float(v), 2)] for (a, b, c), v, w in zip(r["points"], y, t)]
-    for nom, (genre, large, pente, pied, sommet) in LACETS.items():
-        officiel = np.array(next(r for r in OFFICIEL["routes"] if r["id"] == nom)["points"], float)
-        p = lacets(officiel, pente, pied, sommet)
-        y, s, _ = profil(p, [], pente * MARGE_PENTE)
-        base = hauteur(p[:, 0], p[:, 1])
-        q = np.abs(np.diff(y)) / np.diff(s)
-        print(f"{nom:20} {s[-1]:.0f} studs (officiel {np.hypot(*np.diff(officiel, axis=0).T).sum():.0f}), pente max {q.max():.2f}, tranchée {np.max(base - y):.0f}, remblai {np.max(y - base):.0f}")
-        sortie[nom] = {"type": genre, "largeur": large, "longueur": round(float(s[-1])), "ponts": [],
-                       "points": [[round(float(a), 1), round(float(b), 1), round(float(c), 2)] for (a, b), c in zip(p, y)]}
-    json.dump(sortie, open(chemin, "w", encoding="utf-8"), ensure_ascii=False)
+        a = g[0] - 1 if g[0] > 0 else g[0]
+        b = g[-1] + 1 if g[-1] < len(q) - 1 else g[-1]
+        guide = q[np.unique([*range(a, b, 35), b]), :2]
+        elan = [q[min(a + 6, b), :2]] if a < g[0] else []
+        arrivee = [q[max(b - 6, a), :2]] if b > g[-1] else []
+        etapes = [q[a, :2], *elan, *arrivee, q[b, :2]]
+        t = adoucir(np.vstack([chercher(u, v, guide) for u, v in zip(etapes[:-1], etapes[1:])]), graine)
+        attaches = ([(0, q[a, 2])] if elan else []) + ([(len(t) - 1, q[b, 2])] if arrivee else [])
+        y, _, _ = profil(t, autres, attaches=attaches)
+        s = np.s_[1 if elan else 0:len(t) - 1 if arrivee else len(t)]
+        morceaux.append((t[s], y[s], np.zeros(len(t), bool)[s]))
+    return tuple(np.concatenate([m[k] for m in morceaux]) for k in range(3))
+
+
+def abords(sortie):
+    """Pays adouci autour des routes : à d studs du bas-côté, le sol ne s'écarte pas de plus de 3 + PENTE_ABORDS x d."""
+    n = H.shape[0]
+    Z, X = np.meshgrid(np.linspace(-E, E, n), np.linspace(-E, E, n), indexing="ij")
+    points = np.vstack([np.column_stack([np.array(r["points"]), np.full(len(r["points"]), r["largeur"] / 2), np.full(len(r["points"]), nom in LACETS)])
+                        for nom, r in sortie.items()])
+    d, k = cKDTree(points[:, :2]).query(np.column_stack([X.ravel(), Z.ravel()]), distance_upper_bound=PORTEE_ABORDS)
+    d, k = d.reshape(n, n), k.reshape(n, n)
+    pres = np.isfinite(d) & (H > 0.6) & ~dans_val(np.column_stack([X.ravel(), Z.ravel()]), 650.0).reshape(n, n)
+    y, demi, raide = (points[k[pres], c] for c in (2, 3, 4))
+    ecart = 3.0 + np.maximum(0, d[pres] - demi - 20.0) * np.where(raide > 0, 1.05, PENTE_ABORDS) + np.maximum(0, d[pres] - 0.6 * PORTEE_ABORDS) * 8.0
+    neuf = H.copy()
+    neuf[pres] = np.clip(H[pres], y - ecart, y + ecart)
+    np.save(HAUTEUR, (neuf / JEU).astype(np.float32))
+    print(f"abords : {int((np.abs(neuf - H) > 1).sum())} cases adoucies, au plus {np.abs(neuf - H).max():.0f} studs")
 
 
 def main():
     sortie, autres = {}, []
-    travaux = []
-    for r in OFFICIEL["routes"]:
-        if r["id"] in ROUTES:
-            travaux.append((r["id"], *ROUTES[r["id"]], np.array(r["points"], float)))
-    travaux.sort(key=lambda t: list(ROUTES).index(t[0]))
-    for nom, (genre, large, mere, pres, suite) in BRETELLES.items():
-        travaux.append((nom, genre, large, [], (mere, pres, suite)))
-    for rang, (nom, genre, large, vias, pts) in enumerate(travaux):
-        if isinstance(pts, tuple):
-            q = np.array(sortie[pts[0]]["points"])
-            pts = np.array([q[np.hypot(q[:, 0] - pts[1][0], q[:, 1] - pts[1][1]).argmin(), :2], *pts[2]])
-        etapes = [pts[0], *[np.array(v) for v in vias], pts[-1]]
-        troncons = []
-        for a, b in zip(etapes[:-1], etapes[1:]):
-            troncons.append(chercher(a, b, pts))
-        p = adoucir(np.vstack(troncons), 100 + rang)
-        y, s, eau = profil(p, autres)
-        pente = np.abs(np.diff(y)) / np.diff(s)
-        base = hauteur(p[:, 0], p[:, 1])
-        ponts, dedans = [], np.where(eau < 0)[0]
-        for g in np.split(dedans, np.where(np.diff(dedans) > 3)[0] + 1):
-            if g.size:
-                m = g[len(g) // 2]
-                ponts.append({"x": round(float(p[m, 0])), "z": round(float(p[m, 1])), "y": round(float(y[m]), 1), "portee": round(float(s[g[-1]] - s[g[0]]) + 14)})
-        sortie[nom] = {"type": genre, "largeur": large, "longueur": round(float(s[-1])), "ponts": ponts,
-                       "points": [[round(float(a), 1), round(float(b), 1), round(float(c), 2)] for (a, b), c in zip(p, y)]}
-        autres.append(np.column_stack([p, y]))
-        print(f"{nom:20} {genre:10} {s[-1]:7.0f} studs, pente max {pente.max():.2f}, moyenne {pente.mean():.3f}, déblai max {np.max(base - y):.0f}, "
-              f"remblai max {np.max(y - base):.0f}, écart au tracé {distance_ligne(p[:, 0], p[:, 1], pts).max():.0f}, ponts {[(q['x'], q['z'], q['portee']) for q in ponts]}")
+    officiels = {r["id"]: np.array(r["points"], float) for r in OFFICIEL["routes"]}
+    for rang, (nom, (genre, large)) in enumerate(ROUTES.items()):
+        p, y, fige = tracer(nom, officiels.get(nom), 100 + rang, autres)
+        ranger(sortie, autres, nom, genre, large, p, y)
+    for nom, (genre, large, pente, pied, sommet) in LACETS.items():
+        p = lacets(officiels[nom], pente, pied, sommet)
+        y, _, _ = profil(p, autres, pente * MARGE_PENTE)
+        ranger(sortie, autres, nom, genre, large, p, y)
     json.dump(sortie, open(os.path.join(RACINE, "docs", "carte", "routes.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    abords(sortie)
+
+
+def ranger(sortie, autres, nom, genre, large, p, y):
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+    pente, base, eau = np.abs(np.diff(y)) / np.maximum(np.diff(s), 1e-6), hauteur(p[:, 0], p[:, 1]), distance_eau(p[:, 0], p[:, 1])[0]
+    ponts, dedans = [], np.flatnonzero(eau < 0)
+    for g in np.split(dedans, np.flatnonzero(np.diff(dedans) > 3) + 1):
+        if g.size:
+            m = g[len(g) // 2]
+            ponts.append({"x": round(float(p[m, 0])), "z": round(float(p[m, 1])), "y": round(float(y[m]), 1), "portee": round(float(s[g[-1]] - s[g[0]]) + 14)})
+    figee = FIGEES.get(nom)
+    if figee:  # les ponts du Val gardent leurs chiffres exacts
+        ponts = [q for q in ponts if not dans_val(np.array([[q["x"], q["z"]]], float), 0).any()]
+        ponts = [q for q in figee["ponts"] if dans_val(np.array([[q["x"], q["z"]]], float), 0).any()] + ponts
+    sortie[nom] = {"type": genre, "largeur": large, "longueur": round(float(s[-1])), "ponts": ponts,
+                   "points": [[round(float(a), 1), round(float(b), 1), round(float(c), 2)] for (a, b), c in zip(p, y)]}
+    autres.append(np.column_stack([p, y]))
+    print(f"{nom:24} {genre:10} {s[-1]:7.0f} studs, pente max {pente.max():.2f}, moyenne {pente.mean():.3f}, déblai max {np.max(base - y):.0f}, "
+          f"remblai max {np.max(y - base):.0f}, ponts {[(q['x'], q['z'], q['portee']) for q in ponts]}", flush=True)
 
 
 if __name__ == "__main__":
-    suite() if "--suite" in sys.argv else main()
+    main()

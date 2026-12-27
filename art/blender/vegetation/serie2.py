@@ -16,8 +16,8 @@ LOTS = {
 DEUX = {"erable", "chene", "chataignier", "hetre", "frene", "bouleau"}
 SANS_JEUNE = {"cerisier", "pommier", "noyer", "peuplier", "frene", "saule"}  # aucun jeune dans le plan, ou déjà petits
 # longueur d'une feuille dessinée dans la case « masse », en part de case
-FEUILLE = dict(erable=0.085, chene=0.092, chataignier=0.095, orme=0.072, hetre=0.072, frene=0.058, bouleau=0.056, saule=0.052, cerisier=0.072, pommier=0.072, noyer=0.074, peuplier=0.070)
-MAX = {1: 2300, 2: 560}
+FEUILLE = dict(erable=0.064, chene=0.066, chataignier=0.074, orme=0.054, hetre=0.054, frene=0.043, bouleau=0.045, saule=0.052, cerisier=0.054, pommier=0.054, noyer=0.058, peuplier=0.052)
+MAX = {1: 4200, 2: 580}
 OUT = os.path.join(g.ICI, "..", "..", "export", "vegetation")
 
 
@@ -37,7 +37,7 @@ def lot(n):
                 taille = (5.0 if e == "saule" else carte) * FEUILLE[e]
                 print(f"{pl.nom:24s} {t:5d} tris  {h:5.1f} studs  feuille {taille:.2f}  {pl.tris()}")
                 assert t <= MAX[niv], (pl.nom, t)
-                assert taille <= 0.72, (pl.nom, taille)
+                assert taille <= 0.50, (pl.nom, taille)
                 out.append(pl)
     return out
 

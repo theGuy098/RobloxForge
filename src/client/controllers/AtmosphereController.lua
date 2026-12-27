@@ -375,9 +375,8 @@ local function step()
 	-- Une seule lecture de l'heure serveur par image : l'heure de jeu et la météo restent cohérentes.
 	local now = serverNow()
 	local tryHour = Lighting:GetAttribute(TRY_HOUR)
-	local light = DayNight.lighting(
-		if type(tryHour) == "number" then tryHour else DayNight.clockTime(now)
-	)
+	local light =
+		DayNight.lighting(if type(tryHour) == "number" then tryHour else DayNight.clockTime(now))
 	local region, position = playerRegion()
 	local weather = if region
 		then Weather.at(region, now, serverSeed())

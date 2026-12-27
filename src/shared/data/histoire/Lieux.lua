@@ -1,15 +1,23 @@
 --!strict
--- Lieux de l'histoire : objets à toucher, étapes à suivre, repères à atteindre.
--- C'est le seul fichier du récit qui contient des coordonnées. Elles valent pour la carte actuelle ; quand la
--- nouvelle carte sera posée, il suffira de changer `base` et les décalages. La hauteur est mesurée en jeu.
--- `base` : lieu habité (NpcData.places) ; dx, dz : décalage en studs. Sans `base`, dx et dz sont absolus.
+-- Lieux de l'histoire sur le continent réel : objets à toucher, étapes à suivre, repères à atteindre.
+-- x vers l'est, z vers le sud, en studs. Un point se donne en clair (`x`, `z`), ou dans un bâtiment posé (`dans`, et
+-- `ici` dans le repère du modèle, façade vers +z) : il suit alors le bâtiment, étage compris.
+-- Ce fichier ne contient que des positions écrites à la main, jamais tirées de l'ancien monde. Le sol, l'eau, les
+-- pentes et les trajets sont contrôlés sur le relief par tests/HistoireLieux.spec.lua ; la hauteur se mesure en jeu.
 
+export type Batiment = { x: number, z: number, lacet: number }
 export type Point = {
-	base: string?,
-	dx: number,
-	dz: number,
+	x: number?,
+	z: number?,
+	-- Bâtiment (Lieux.batiments) et place dans son repère : { x, hauteur, z }.
+	dans: string?,
+	ici: { number }?,
+	-- Donjon dont l'entrée sert de repère (Lieux.entrees) : `x` et `z` sont alors des décalages.
+	entree: string?,
 	-- Distance à laquelle le geste est accepté (studs) ; Lieux.reach par défaut.
 	radius: number?,
+	-- Écart de hauteur accepté, quand le geste doit marcher depuis l'étage du dessous (studs).
+	hauteur: number?,
 	fr: string,
 	en: string,
 	-- Verbe affiché : clé de Lieux.gestes.
@@ -21,6 +29,24 @@ local Lieux = {}
 Lieux.reach = 14
 -- Une étape de charrette se franchit de plus loin : on marche sur une route, pas sur un clou.
 Lieux.escortReach = 45
+
+-- Centres des lieux habités du récit (docs/refonte/donnees/carte_orrevane.json).
+Lieux.centres = {
+	val_daube = { x = -250, z = 7150, fr = "Val d'Aube", en = "Val d'Aube" },
+	brechemoulin = { x = -2950, z = 5050, fr = "Brèchemoulin", en = "Brèchemoulin" },
+	aureval = { x = -1000, z = -1000, fr = "Auréval", en = "Auréval" },
+	hautepine = { x = -1000, z = -10750, fr = "Hautépine", en = "Hautépine" },
+} :: { [string]: { x: number, z: number, fr: string, en: string } }
+
+-- Bâtiments posés (tools/studio/poser_village.luau) ou attendus à cet endroit (moulin, tour). Un bâtiment trouvé dans
+-- Workspace.Carte sous le même nom gagne sur ces nombres.
+Lieux.batiments = {
+	forge_haldren = { x = -30, z = 7008, lacet = 0 },
+	maison_colombage = { x = -180.4, z = 7176.9, lacet = 174 }, -- fournil de Mahaut
+	maison_longere = { x = -48.2, z = 7132.9, lacet = -26 }, -- Bastien
+	maison_ronde = { x = -57.1, z = 7087.5, lacet = -168 }, -- Nils
+	tour_haute_garde = { x = -3190, z = 3190, lacet = 0 },
+} :: { [string]: Batiment }
 
 Lieux.gestes = {
 	regarder = { "Regarder", "Look" },
@@ -36,121 +62,156 @@ Lieux.gestes = {
 	main = { "Poser la main", "Lay your hand" },
 	suivre = { "Suivre", "Follow" },
 	ecouter = { "Écouter", "Listen" },
+	cueillir = { "Cueillir", "Pick" },
+	chasser = { "Faire fuir", "Shoo away" },
 } :: { [string]: { string } }
 
-local function near(
-	base: string,
-	dx: number,
-	dz: number,
-	geste: string,
-	fr: string,
-	en: string
-): Point
-	return { base = base, dx = dx, dz = dz, geste = geste, fr = fr, en = en }
-end
+-- Entrées des donjons : remplies par le serveur (RecitComplet, StoryService) depuis server/donjons/DungeonEntrees, qui
+-- seul les connaît. Rien n'est recopié ici.
+Lieux.entrees = {} :: { [string]: { x: number, z: number } }
 
 local function at(x: number, z: number, geste: string, fr: string, en: string): Point
-	return { dx = x, dz = z, geste = geste, fr = fr, en = en }
+	return { x = x, z = z, geste = geste, fr = fr, en = en }
 end
 
-local VAL, MOULIN, PINE, CAPITALE = "anse_aux_mouettes", "brechemoulin", "hautepine", "aureval"
+local function dans(batiment: string, ici: { number }, geste: string, fr: string, en: string): Point
+	return { dans = batiment, ici = ici, geste = geste, fr = fr, en = en }
+end
+
+local function cave(x: number, z: number, geste: string, fr: string, en: string): Point
+	return { entree = "cave_qui_respire", x = x, z = z, geste = geste, fr = fr, en = en }
+end
+
+-- La chambre est au-dessus de l'atelier : le geste passe aussi depuis le bas de l'escalier.
+local function chambre(ici: { number }, geste: string, fr: string, en: string): Point
+	local point = dans("forge_haldren", ici, geste, fr, en)
+	point.hauteur = 20
+	return point
+end
 
 Lieux.points = {
-	-- Val d'Aube
-	lanterne_de_la_place = near(VAL, 4, -16, "lacher", "Ta lanterne", "Your lantern"),
-	four_de_mahaut = near(VAL, -18, -24, "aider", "Four de Mahaut", "Mahaut's oven"),
-	poulailler_de_bastien = near(VAL, -30, 6, "aider", "Poulailler de Bastien", "Bastien's coop"),
-	eclat_1 = near(VAL, 84, -52, "ramasser", "Éclat du colosse", "Shard of the colossus"),
-	eclat_2 = near(VAL, 112, -18, "ramasser", "Éclat du colosse", "Shard of the colossus"),
-	eclat_3 = near(VAL, 96, 26, "ramasser", "Éclat du colosse", "Shard of the colossus"),
-	marmite = near(VAL, 2, -32, "cuisiner", "La grande marmite", "The big pot"),
-	table_du_village = near(VAL, -8, -36, "asseoir", "La longue table", "The long table"),
-	toit_de_bastien = near(VAL, -36, 12, "travailler", "Toit de Bastien", "Bastien's roof"),
-	toit_de_mahaut = near(VAL, -24, -30, "travailler", "Toit du fournil", "Bakehouse roof"),
-	toit_de_nils = near(VAL, 38, 34, "travailler", "Toit de Nils", "Nils's roof"),
-	banc_de_la_place = near(VAL, 8, -10, "asseoir", "Banc de la place", "Bench on the square"),
-	lit_de_la_forge = near(
-		VAL,
-		40,
-		22,
+	-- Village du Val d'Aube
+	lanterne_de_la_place = at(-236, 7138, "lacher", "Ta lanterne", "Your lantern"),
+	four_de_mahaut = dans(
+		"maison_colombage",
+		{ 0, 0, 18 },
+		"aider",
+		"Four de Mahaut",
+		"Mahaut's oven"
+	),
+	poulailler_de_bastien = dans(
+		"maison_longere",
+		{ -13, 0, 21 },
+		"aider",
+		"Poulailler de Bastien",
+		"Bastien's coop"
+	),
+	-- Mêmes endroits que data/CuisineData.places : le vrai chaudron et la vraie table.
+	marmite = at(-248, 7118, "cuisiner", "La grande marmite", "The big pot"),
+	table_du_village = at(-258, 7114, "asseoir", "La longue table", "The long table"),
+	toit_de_bastien = dans(
+		"maison_longere",
+		{ 6, 0, 17 },
+		"travailler",
+		"Toit de Bastien",
+		"Bastien's roof"
+	),
+	toit_de_mahaut = dans(
+		"maison_colombage",
+		{ -14, 0, 21 },
+		"travailler",
+		"Toit du fournil",
+		"Bakehouse roof"
+	),
+	toit_de_nils = dans(
+		"maison_ronde",
+		{ 6, 0, 18 },
+		"travailler",
+		"Toit de Nils",
+		"Nils's roof"
+	),
+	enclume = dans("forge_haldren", { 5.2, 0.6, 2.6 }, "travailler", "Enclume", "Anvil"),
+	banc_de_la_place = at(-232, 7104, "asseoir", "Banc de la place", "Bench on the square"),
+	lit_de_la_forge = chambre(
+		{ -10.6, 15.5, 7 },
 		"dormir",
 		"Lit sous le toit de la forge",
 		"Bed in the forge loft"
 	),
-	fenetre_de_la_forge = near(
-		VAL,
-		44,
-		16,
+	fenetre_de_la_forge = chambre(
+		{ -8, 15.5, 9.4 },
 		"main",
 		"Le mur près de ton lit",
 		"The wall by your bed"
 	),
+	-- Pente du Colosse, côté village
+	eclat_1 = at(-175, 7318, "ramasser", "Éclat du colosse", "Shard of the colossus"),
+	eclat_2 = at(-110, 7300, "ramasser", "Éclat du colosse", "Shard of the colossus"),
+	eclat_3 = at(-55, 7312, "ramasser", "Éclat du colosse", "Shard of the colossus"),
+	-- Remplaçants (voir server/histoire/Attentes) : slimes et herbes, quand ces domaines sont éteints
+	slime_1 = at(-80, 7280, "chasser", "Slime attiré", "Drawn-in slime"),
+	slime_2 = at(-130, 7272, "chasser", "Slime attiré", "Drawn-in slime"),
+	slime_3 = at(-180, 7262, "chasser", "Slime attiré", "Drawn-in slime"),
+	herbe_1 = at(-150, 6884, "cueillir", "Herbe pâle", "Pale herb"),
+	herbe_2 = at(-118, 6870, "cueillir", "Herbe pâle", "Pale herb"),
+	herbe_3 = at(-176, 6862, "cueillir", "Herbe pâle", "Pale herb"),
 	-- Route du Festival
-	charrette_de_nell = near(VAL, 20, -44, "parler", "Charrette de Nell", "Nell's cart"),
-	route_1 = at(430, 57080, "suivre", "Route du Festival", "Festival Road"),
-	route_2 = at(150, 55400, "suivre", "Route du Festival", "Festival Road"),
-	route_3 = at(120, 53000, "suivre", "Relais des Salines", "Saltpan Waystation"),
-	route_4 = at(-200, 50600, "suivre", "Route du Festival", "Festival Road"),
-	route_5 = at(-40, 48540, "suivre", "Porte de Brèchemoulin", "Brèchemoulin gate"),
+	charrette_de_nell = at(-296, 6990, "parler", "Charrette de Nell", "Nell's cart"),
+	route_1 = at(-643, 6595, "suivre", "Route du Festival", "Festival Road"),
+	route_2 = at(-1424, 6529, "suivre", "Route du Festival", "Festival Road"),
+	route_3 = at(-2075, 6207, "suivre", "Route du Festival", "Festival Road"),
+	route_4 = at(-2459, 5573, "suivre", "Route du Festival", "Festival Road"),
+	route_5 = at(-2782, 5138, "suivre", "Porte de Brèchemoulin", "Brèchemoulin gate"),
 	-- Brèchemoulin
-	halle_aux_farines = near(MOULIN, 34, 30, "parler", "Halle aux farines", "Flour hall"),
-	fond_de_la_cave = near(MOULIN, 92, -64, "regarder", "Fond de la cave", "Back of the cellar"),
-	le_dormeur = near(MOULIN, 104, -72, "regarder", "Le Dormeur", "The Sleeper"),
-	-- Vers la capitale
-	tour_de_haute_garde = at(-300, 14000, "regarder", "Haut de la Tour", "Top of the tower"),
-	registre_de_la_porte = near(
-		CAPITALE,
-		120,
-		700,
-		"parler",
-		"Registre de la porte",
-		"Gate register"
-	),
-	grand_portrait = near(CAPITALE, 60, 420, "regarder", "Le grand portrait", "The great portrait"),
-	-- Route de la Sylve et Hautépine
-	borne_de_la_sylve = at(100, 29000, "regarder", "Borne de la Sylve", "Greywood waystone"),
-	cloche_1 = at(140, 30600, "ecouter", "Cloche à brume", "Fog bell"),
-	cloche_2 = at(190, 32300, "ecouter", "Cloche à brume", "Fog bell"),
-	cloche_3 = at(230, 34000, "ecouter", "Cloche à brume", "Fog bell"),
-	cloche_muette = at(270, 35600, "ecouter", "Cloche muette", "Silent bell"),
-	dix_lits = near(PINE, -58, 34, "regarder", "Le dortoir", "The dormitory"),
-	trace_1 = near(PINE, 210, -90, "suivre", "Traces de pas", "Footprints"),
-	trace_2 = near(PINE, 330, -160, "suivre", "Traces de pas", "Footprints"),
-	trace_3 = near(PINE, 470, -210, "suivre", "Lisière de brume", "Edge of the mist"),
-	vieux_chene = near(PINE, 90, 80, "main", "Le vieux chêne", "The old oak"),
-	etabli_de_maelis = near(PINE, 40, 58, "travailler", "Établi de Maëlis", "Maëlis's bench"),
-	affut = near(PINE, 440, -200, "attendre", "L'affût de Rédan", "Rédan's hide"),
-	cerf_1 = near(PINE, 520, -260, "suivre", "La bête blanche", "The white beast"),
-	cerf_2 = near(PINE, 610, -330, "suivre", "La bête blanche", "The white beast"),
-	cerf_3 = near(PINE, 690, -420, "suivre", "La bête blanche", "The white beast"),
-	clairiere = near(PINE, 740, -500, "regarder", "La clairière", "The clearing"),
-	refuge_sous_les_racines = near(
-		PINE,
-		770,
-		-540,
+	halle_aux_farines = at(-2925, 5035, "parler", "Halle aux farines", "Flour hall"),
+	-- La cave, autour de l'entrée du donjon : pour qui est sorti sans avoir tout vu. Pendant la partie, le donjon joue
+	-- ses propres repères.
+	porte_de_la_cave = cave(0, 0, "suivre", "Porte de la cave", "Cellar door"),
+	fond_de_la_cave = cave(-8, -10, "regarder", "Fond de la cave", "Back of the cellar"),
+	le_dormeur = cave(8, -10, "regarder", "Le Dormeur", "The Sleeper"),
+	-- Vers la capitale. Tour posée : on monte jusqu'en haut ; absente : on regarde depuis la colline.
+	tour_de_haute_garde = dans(
+		"tour_haute_garde",
+		{ 0, 61.8, 0 },
 		"regarder",
-		"Sous les racines",
-		"Beneath the roots"
+		"Haut de la Tour",
+		"Top of the tower"
 	),
-	vieille_souche = at(-200, 40200, "regarder", "Vieille souche", "Old stump"),
+	registre_de_la_porte = at(-786, 1918, "parler", "Registre de la porte", "Gate register"),
+	grand_portrait = at(-697, 2186, "regarder", "Le grand portrait", "The great portrait"),
 } :: { [string]: Point }
 
 -- Repères dont l'arrivée est signalée, en plus des villes et relais (NpcService.watchPlaces).
 Lieux.reperes = {
-	cave_qui_respire = { base = MOULIN, dx = 86, dz = -58, radius = 30 },
-	souterrains_de_la_sylve = { base = PINE, dx = 752, dz = -520, radius = 34 },
-} :: { [string]: { base: string?, dx: number, dz: number, radius: number } }
+	cave_qui_respire = { entree = "cave_qui_respire", x = 0, z = 0, radius = 40 },
+} :: { [string]: { x: number, z: number, radius: number, entree: string? } }
 
--- Position au sol d'un point ou d'un repère. `centers` : lieux habités (NpcData.places). Nil si la base manque.
-function Lieux.position(spot: any, centers: { [string]: any }): (number?, number?)
-	if spot.base == nil then
-		return spot.dx, spot.dz
+-- Place d'un point d'un bâtiment sur la carte. Un lacet positif tourne la façade (+z) vers +x, comme CFrame.Angles.
+function Lieux.dansLeMonde(batiment: Batiment, ici: { number }): (number, number)
+	local angle = math.rad(batiment.lacet)
+	local c, s = math.cos(angle), math.sin(angle)
+	return batiment.x + ici[1] * c + ici[3] * s, batiment.z - ici[1] * s + ici[3] * c
+end
+
+-- Position d'un point ou d'un repère, et sa hauteur au-dessus du sol (étage). Nil si le bâtiment ou l'entrée est
+-- inconnu.
+function Lieux.position(spot: any): (number?, number?, number)
+	if spot.entree ~= nil then
+		local porte = Lieux.entrees[spot.entree]
+		if porte == nil then
+			return nil, nil, 0
+		end
+		return porte.x + spot.x, porte.z + spot.z, 0
 	end
-	local center = centers[spot.base]
-	if center == nil then
-		return nil, nil
+	if spot.dans == nil then
+		return spot.x, spot.z, 0
 	end
-	return center.x + spot.dx, center.z + spot.dz
+	local batiment = Lieux.batiments[spot.dans]
+	if batiment == nil then
+		return nil, nil, 0
+	end
+	local x, z = Lieux.dansLeMonde(batiment, spot.ici)
+	return x, z, spot.ici[2]
 end
 
 return Lieux

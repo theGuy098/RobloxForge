@@ -29,6 +29,10 @@ export type Record = {
 	frac: number,
 	-- Chasseur : contrat en cours et paies passées.
 	hunt: any,
+	-- Dernière seconde (Unix) où le prisonnier a été vu : son absence compte dans la peine.
+	seenAt: number,
+	-- Objets tombés, pas encore ramassés (voir DeathDrops).
+	fallen: any,
 }
 
 local Crime = {}
@@ -101,6 +105,8 @@ function Crime.read(data: any): Record
 		owed = count(raw.owed),
 		frac = part(raw.frac),
 		hunt = if type(raw.hunt) == "table" then raw.hunt else nil,
+		seenAt = if finite(raw.seenAt) then math.max(0, raw.seenAt) else 0,
+		fallen = if type(raw.fallen) == "table" then raw.fallen else nil,
 	}
 end
 
@@ -110,12 +116,12 @@ function Crime.write(data: any, record: Record)
 	end
 end
 
--- Efface le mandat (la mémoire du chasseur reste).
+-- Efface le mandat (la mémoire du chasseur et les objets tombés restent).
 function Crime.clear(record: Record)
 	record.state = "innocent"
 	record.bounty, record.deposit, record.sentence = 0, 0, 0
 	record.suspectLeft, record.decay, record.sentenceTotal = 0, 0, 0
-	record.worked, record.owed, record.frac = 0, 0, 0
+	record.worked, record.owed, record.frac, record.seenAt = 0, 0, 0, 0
 end
 
 export type Witness = {

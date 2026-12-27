@@ -123,6 +123,34 @@
    "sha256": "93c1ef1aa24982268e1fb0446dffc75c94a3035c34cdec7d05559da163d700db",
    "triangles": 14189
   },
+  "val_daube_route/charrette_nell.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "bfc863a43d6b23410362d5a251f0e129ddbb8a16e868c0b646ce081d7d4cf33d",
+   "triangles": 4704
+  },
+  "val_daube_route/charrette_nell_roue.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "a1cc5dfd422d1fb1c41e9076ed9502de5f1f152c0fbb80ad8174d05bd5182223",
+   "triangles": 1980
+  },
+  "val_daube_route/pont_festival.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "1a0ea0b7222874c7d1f7673cee549ee41d8f7fe38fcc798c4283c57fae0117b0",
+   "triangles": 20448
+  },
+  "val_daube_route/pont_midi.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "155e246adecb44eb0320a929c549a1318e5768262817b122e1be99eab8300b94",
+   "triangles": 23000
+  },
   "val_daube_village/auberge_lueur.glb": {
    "envers": [
     "Wood"
