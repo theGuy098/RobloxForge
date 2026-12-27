@@ -107,11 +107,32 @@ def lire_rivieres():
         yield nom, reduire(p, np.array([1.5, 1.5, 0.25, 3.0]))
 
 
+def reduire_route(points, largeur):
+    return reduire(np.column_stack([np.array(points), np.full(len(points), largeur)]), np.array([1.6, 1.6, 0.5, 1.0]))
+
+
 def lire_routes():
-    """Type, largeur et tracé (x, z, altitude du sol fini) de chaque route : voir tracer_routes.py."""
+    """Type, largeur et tracé (x, z, altitude du sol fini) de chaque route, réduit par tracer_routes.py : la réduction
+    des tronçons du Val d'Aube reste celle qui a servi à les sculpter."""
     for nom, r in json.load(open(os.path.join(DOCS, "routes.json"), encoding="utf-8")).items():
-        p = np.column_stack([np.array(r["points"]), np.full(len(r["points"]), r["largeur"])])
-        yield nom, r["type"], reduire(p, np.array([1.6, 1.6, 0.5, 1.0]))
+        yield nom, r["type"], np.array(r["reduit"])
+
+
+def lire_calmes():
+    """Rectangles à bâtir (villes, bâtiments géants) : les petites bosses du sol y sont effacées. Jamais au Val d'Aube."""
+    officiel = json.load(open(os.path.join(RACINE, "docs", "refonte", "donnees", "carte_orrevane.json"), encoding="utf-8"))
+    for v in officiel["villes"]:
+        if v["id"] in ("val_daube", "brechemoulin"):
+            continue
+        r = v["rayon"] + 100
+        yield v["x"] - r, v["x"] + r, v["z"] - r, min(v["z"] + r, 1652) if v["id"] == "aureval" else v["z"] + r
+    for b in officiel["batiments_geants"]:
+        a, c = b["emprise"][0] / 2 + 400, b["emprise"][1] / 2 + 400
+        yield b["x"] - a, b["x"] + a, b["z"] - c, b["z"] + c
+
+
+def texte_calmes():
+    return "{" + ",".join(f"{{x0={a:g},x1={b:g},z0={c:g},z1={d:g}}}" for a, b, c, d in lire_calmes()) + "}"
 
 
 def ecrire_points(p):
@@ -146,7 +167,7 @@ def exporter_zone(q, etendue, x0, x1, z0, z1, fichier):
     texte = (f'return{{taille={j1 - j0 + 1},lignes={i1 - i0 + 1},case={case:.6f},gauche={-etendue + j0 * case:.4f},haut={-etendue + i0 * case:.4f},'
              f'etendue={etendue:g},pas={PAS:g},base={BASE_H:g},\nhauteurs={{\n' + "".join(f'"{ch[i:i + 200]}",\n' for i in range(0, len(ch), 200)) + '},\n'
              f'biomes="{coder_suites(np.searchsorted(pb, biomes[s]))}",\n'
-             f'eaux={{rivieres={{{",".join(rivieres)}}},lacs={{{",".join(lacs)}}}}},\nroutes={{{",".join(routes)}}},\n'
+             f'eaux={{rivieres={{{",".join(rivieres)}}},lacs={{{",".join(lacs)}}}}},\nroutes={{{",".join(routes)}}},\ncalmes={texte_calmes()},\n'
              f'nomsBiomes={{{",".join(chr(34) + slugs[b - 1] + chr(34) for b in pb[1:])}}}}}\n')
     with open(fichier, "w", encoding="utf-8", newline="") as f:
         f.write(texte)
@@ -193,6 +214,8 @@ def main():
            + "\n".join(f'\t\trequire("./carte/Hauteur{i}"),' for i in range(1, len(morceaux) + 1))
            + '\n\t},\n\tbiomes = require("./carte/Biomes"),\n'
            "\teaux = require(\"./carte/Eaux\"),\n\troutes = require(\"./carte/Routes\"),\n"
+           "\t-- Terrains à bâtir : le détail fin du sol s'y efface.\n\tcalmes = {\n"
+           + "".join(f"\t\t{{ x0 = {a:g}, x1 = {b:g}, z0 = {c:g}, z1 = {d:g} }},\n" for a, b, c, d in lire_calmes()) + "\t},\n"
            f"\tnomsBiomes = {{\n{liste}\n\t}},\n}}\n")
     # Un ancien morceau en trop serait envoyé aux joueurs pour rien.
     for f in os.listdir(DEST):

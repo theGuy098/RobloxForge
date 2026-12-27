@@ -22,7 +22,6 @@ FRAIS = ((40, 70, 26), (128, 164, 66))
 SOMBRE = ((34, 56, 28), (84, 118, 54))
 SEC = ((92, 88, 44), (192, 172, 100))
 BLEUTE = ((44, 66, 40), (118, 146, 92))
-TERRE = ((92, 72, 50), (124, 98, 68))
 
 
 class Tapis:
@@ -155,8 +154,8 @@ def dactyle(T, r, c):
     touffe(T, r, c, 9, r.uniform(1.5, 2.2), 0.22, 0.095, VERT, (0.15, 0.5), 0.28, 3)
     for _ in range(3 if not T.loin else 1):
         b = brin(T, r, c + r.normal(0, 0.12, 3) * [1, 1, 0], r.uniform(0, 6.28), r.uniform(2.2, 3.0), r.uniform(0.08, 0.25), 0.045, (VERT[0], SEC[1]))
-        for j in range(3 if not T.loin else 1):
-            losange(T, b - UP * 0.16 * j + r.normal(0, 0.04, 3), UP + r.normal(0, 0.5, 3), 0.24, 0.055, (176, 156, 104))
+        for j in range(2 if not T.loin else 1):
+            losange(T, b - UP * 0.17 * j + r.normal(0, 0.03, 3), UP + r.normal(0, 0.4, 3), 0.20, 0.034, (158, 144, 96))
 
 
 def folle(T, r, c):
@@ -164,8 +163,8 @@ def folle(T, r, c):
     touffe(T, r, c, 6, r.uniform(1.0, 1.5), 0.25, 0.07, SEC, (0.2, 0.6), 0.2)
     for _ in range(3 if not T.loin else 2):
         b = brin(T, r, c + r.normal(0, 0.15, 3) * [1, 1, 0], r.uniform(0, 6.28), r.uniform(2.0, 2.8), r.uniform(0.2, 0.4), 0.04, SEC)
-        for j in range(4 if not T.loin else 1):
-            losange(T, b - UP * 0.13 * j + r.normal(0, 0.07, 3), -UP + r.normal(0, 0.35, 3), 0.22, 0.04, (206, 184, 116))
+        for j in range(3 if not T.loin else 1):
+            losange(T, b - UP * 0.14 * j + r.normal(0, 0.07, 3), -UP + r.normal(0, 0.35, 3), 0.17, 0.028, (206, 184, 116))
 
 
 def bleutee(T, r, c):
@@ -187,7 +186,7 @@ def plantain(T, r, c):
     if not T.loin:
         for _ in range(2):
             b = tige_fleur(T, r, c, r.uniform(1.1, 1.6), VERT)
-            losange(T, b - UP * 0.15, UP, 0.42, 0.055, (120, 104, 66))
+            losange(T, b - UP * 0.15, UP, 0.30, 0.030, (112, 104, 66))
 
 
 def pissenlit(T, r, c):
@@ -202,7 +201,7 @@ def marguerite(T, r, c):
     touffe(T, r, c, 5, 0.8, 0.2, 0.07, VERT)
     for _ in range(3 if not T.loin else 2):
         p = c + r.normal(0, 0.28, 3) * [1, 1, 0]
-        corolle(T, r, tige_fleur(T, r, p, r.uniform(1.0, 1.7), VERT), 0.23, 8 if not T.loin else 5, (236, 232, 218), (222, 176, 62), 0.35)
+        corolle(T, r, tige_fleur(T, r, p, r.uniform(1.0, 1.7), VERT), 0.17, 8 if not T.loin else 5, (230, 226, 212), (222, 176, 62), 0.35)
 
 
 def scabieuse(T, r, c):
@@ -227,7 +226,7 @@ def jonc(T, r, c):
     if not T.loin and r.random() < 0.6:
         for _ in range(2):
             b = brin(T, r, c + r.normal(0, 0.2, 3) * [1, 1, 0], r.uniform(0, 6.28), r.uniform(3.0, 3.8), 0.08, 0.06, SOMBRE)
-            losange(T, b - UP * 0.45, UP, 0.75, 0.095, (98, 68, 44))
+            losange(T, b - UP * 0.45, UP, 0.60, 0.060, (98, 74, 50))
 
 
 def fougere(T, r, c):
@@ -260,17 +259,6 @@ def caillou(T, r, c):
         T.t(h, b[i], b[(i + 1) % m])
 
 
-def terre(T, r, c):
-    """Plaque de terre nue, bombée, au bord irrégulier : elle couvre le sol entre les touffes."""
-    k, a0, m = r.uniform(0.7, 1.3), r.uniform(0, 6.28), 8
-    h = T.s(c + UP * 0.16, UP, TERRE[1], 0)
-    b = [T.s(c + np.array([math.cos(a0 + i * 0.7854), math.sin(a0 + i * 0.7854), 0]) * k * r.uniform(0.65, 1.15) - UP * 0.06, UP, [v * r.uniform(0.9, 1.05) for v in TERRE[0]], 0) for i in range(m)]
-    for i in range(m):
-        T.t(h, b[i], b[(i + 1) % m])
-    for _ in range(2):
-        caillou(T, r, c + np.array([r.normal(0, k * 0.4), r.normal(0, k * 0.4), 0.06]))
-
-
 # ------------------------------------------------------------------------------------------------ compositions
 def paquerette(T, r, c):
     """Pâquerette rase : rosette et deux ou trois petites fleurs."""
@@ -301,16 +289,16 @@ def ortie(T, r, c):
 # gazon : brins par stud carré, hauteur, couleurs ; touffes et plantes par carreau : (nombre, {famille: poids}) ; part de trouées
 COMPOSITIONS = {
     "rase": dict(brins=8.0, haut=(0.28, 0.62), tons=(VERT, FRAIS, VERT), touffes=(9, {fetuque: 5, bleutee: 1}), plantes=(8, {trefle: 4, paquerette: 3, plantain: 2, pissenlit: 1.4}), vide=0.22),
-    "bord": dict(brins=3.2, haut=(0.25, 0.70), tons=(VERT, SEC, VERT), touffes=(11, {fetuque: 5, raygrass: 1, bleutee: 2}), plantes=(5, {plantain: 3, pissenlit: 2, trefle: 2, ortie: 0.6}), vide=0.45, terre=1),
+    "bord": dict(brins=3.2, haut=(0.25, 0.70), tons=(VERT, SEC, VERT), touffes=(11, {fetuque: 5, raygrass: 1, bleutee: 2}), plantes=(5, {plantain: 3, pissenlit: 2, trefle: 2, ortie: 0.6}), vide=0.45),
     "pre": dict(brins=8.5, haut=(0.55, 1.15), tons=(VERT, FRAIS, VERT, BLEUTE), touffes=(20, {fetuque: 4, raygrass: 6, bleutee: 2}), plantes=(5, {trefle: 2, bouton_or: 2, marguerite: 0.8, plantain: 1, achillee: 0.5}), vide=0.12),
     "fleurie": dict(brins=7.5, haut=(0.55, 1.20), tons=(FRAIS, VERT, VERT), touffes=(15, {raygrass: 5, fetuque: 3, bleutee: 1}), plantes=(11, {marguerite: 3, scabieuse: 2, bouton_or: 3, achillee: 1.4, trefle: 1}), vide=0.12),
-    "haute": dict(brins=7.0, haut=(0.9, 1.7), tons=(VERT, FRAIS, VERT, SEC), touffes=(20, {dactyle: 5, raygrass: 4, folle: 2, bleutee: 1.5}), plantes=(4, {achillee: 1, scabieuse: 1, marguerite: 1, ortie: 0.8}), vide=0.08),
-    "seche": dict(brins=5.5, haut=(0.5, 1.1), tons=(SEC, VERT, SEC, BLEUTE), touffes=(16, {folle: 4, bleutee: 4, fetuque: 3}), plantes=(3, {achillee: 1, plantain: 1}), vide=0.30, terre=1),
+    "haute": dict(brins=7.0, haut=(0.9, 1.7), tons=(VERT, FRAIS, VERT, SEC), touffes=(16, {dactyle: 5, raygrass: 4, folle: 2, bleutee: 1.5}), plantes=(4, {achillee: 1, scabieuse: 1, marguerite: 1, ortie: 0.8}), vide=0.08),
+    "seche": dict(brins=5.5, haut=(0.5, 1.1), tons=(SEC, VERT, SEC, BLEUTE), touffes=(16, {folle: 4, bleutee: 4, fetuque: 3}), plantes=(3, {achillee: 1, plantain: 1}), vide=0.30),
     "rive": dict(brins=6.0, haut=(0.6, 1.3), tons=(SOMBRE, VERT, FRAIS), touffes=(14, {jonc: 4, raygrass: 4, dactyle: 2}), plantes=(4, {scabieuse: 1, bouton_or: 1, ortie: 1}), vide=0.15),
-    "sousbois": dict(brins=2.6, haut=(0.3, 0.7), tons=(SOMBRE, VERT), touffes=(7, {fetuque: 4, bleutee: 2}), plantes=(7, {fougere: 4, trefle: 3, ortie: 0.6}), vide=0.35, terre=1),
+    "sousbois": dict(brins=2.6, haut=(0.3, 0.7), tons=(SOMBRE, VERT), touffes=(7, {fetuque: 4, bleutee: 2}), plantes=(7, {fougere: 4, trefle: 3, ortie: 0.6}), vide=0.35),
 }
 VARIANTES = 3
-BORNES = {False: (650, 1900), True: (90, 420)}  # triangles par carreau de 8 studs
+BORNES = {False: (650, 2200), True: (90, 420)}  # triangles par carreau de 8 studs
 
 
 def carreau(nom, var, loin):
@@ -348,8 +336,6 @@ def carreau(nom, var, loin):
             f = coeurs[int(np.argmin([np.hypot(*(q - c)) for c, _ in coeurs]))][1] if rr.random() < 0.6 else fam[int(rr.choice(len(fam), p=w / w.sum()))]
             f(T, rr, case(q))
     if not loin:
-        for c, k in trous[: 2 * C.get("terre", 0)]:
-            terre(T, r, case(np.clip(c, -3.2, 3.2)))
         for _ in range(2):
             caillou(T, r, case(r.uniform(-3.7, 3.7, 2)))
     return T

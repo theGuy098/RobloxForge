@@ -27,27 +27,32 @@ end
 
 return function()
 	describe("LightingMoods : données", function()
-		it("couvre les dix régions du plan, Cruxmont, et toute la météo sauf le ciel clair", function()
-			for _, id in {
-				"val_d_aube",
-				"marches_sylvestres",
-				"cote_des_brisants",
-				"basses_fanges",
-				"steppes_d_ocre",
-				"mer_de_sable",
-				"couronne_blanche",
-				"verte_demesure",
-				"cruxmont",
-				"terres_de_braise",
-				"confins_brises",
-			} do
-				expect(Data.regions[id] ~= nil).to.equal(true)
-				expect(Data.regions[id].glow ~= nil).to.equal(true)
+		it(
+			"couvre les dix régions du plan, Cruxmont, et toute la météo sauf le ciel clair",
+			function()
+				for _, id in
+					{
+						"val_d_aube",
+						"marches_sylvestres",
+						"cote_des_brisants",
+						"basses_fanges",
+						"steppes_d_ocre",
+						"mer_de_sable",
+						"couronne_blanche",
+						"verte_demesure",
+						"cruxmont",
+						"terres_de_braise",
+						"confins_brises",
+					}
+				do
+					expect(Data.regions[id] ~= nil).to.equal(true)
+					expect(Data.regions[id].glow ~= nil).to.equal(true)
+				end
+				for id in WeatherData.states do
+					expect(id == "clair" or Data.weather[id] ~= nil).to.equal(true)
+				end
 			end
-			for id in WeatherData.states do
-				expect(id == "clair" or Data.weather[id] ~= nil).to.equal(true)
-			end
-		end)
+		)
 
 		it("n'utilise que des champs connus de la lumière de l'heure", function()
 			local light = DayNight.lighting(12)
@@ -78,15 +83,26 @@ return function()
 			expect(light.atmosphereColor[1]).to.equal(before)
 		end)
 
-		it("garde la lisibilité : chaque région à chaque heure garde l'ombre de la base", function()
-			for _, hour in HOURS do
-				local light = DayNight.lighting(hour)
-				for _, mood in Data.regions do
-					local out = Moods.apply(light, mood, 1)
-					expect(luma(out.outdoorAmbient) >= luma(light.outdoorAmbient) * 0.9).to.equal(true)
-					expect(out.brightness >= light.brightness * 0.8).to.equal(true)
-					expect(out.exposure >= light.exposure - 0.15).to.equal(true)
+		it(
+			"garde la lisibilité : chaque région à chaque heure garde l'ombre de la base",
+			function()
+				for _, hour in HOURS do
+					local light = DayNight.lighting(hour)
+					for _, mood in Data.regions do
+						local out = Moods.apply(light, mood, 1)
+						expect(luma(out.outdoorAmbient) >= luma(light.outdoorAmbient) * 0.9).to.equal(
+							true
+						)
+						expect(out.brightness >= light.brightness * 0.8).to.equal(true)
+						expect(out.exposure >= light.exposure - 0.15).to.equal(true)
+					end
 				end
+			end
+		)
+
+		it("donne à chaque région un climat connu de la météo", function()
+			for id in Data.regions do
+				expect(WeatherData.weights[Data.climates[id]] ~= nil).to.equal(true)
 			end
 		end)
 
@@ -122,7 +138,10 @@ return function()
 					for _, weather in Data.weather do
 						local goals = LightingRig.goals(light, {
 							visibility = 0.5,
-							moods = { { mood = region, weight = 1 }, { mood = weather, weight = 1 } },
+							moods = {
+								{ mood = region, weight = 1 },
+								{ mood = weather, weight = 1 },
+							},
 						})
 						expect(goals.clouds.Cover >= 0 and goals.clouds.Cover <= 1).to.equal(true)
 						expect(goals.atmosphere.Density <= 1).to.equal(true)

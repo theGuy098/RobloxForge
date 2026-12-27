@@ -370,3 +370,12 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - SONS : envoi refusé par Roblox le 27 à 1 h 20, limite de 100 sons par 30 jours atteinte, libérée le 29 décembre à 19 h 14 (gratuit). Réveil prévu le 29 à 19 h 17 : 3 bandes et 5 boucles. Ne pas renvoyer avant.
 - **1 h 30 : PRIORITÉ DU CRÉATEUR = LA CARTE** (villes, routes, bâtiments déjà modélisés, minicarte), le reste ensuite. Équipe carte dans TERRITOIRES.md. EN PAUSE : ouverture, forge, cuisine, recolte, monstres_val, prologue, crime, marche, guilde, reputation, sons. habitants TERMINÉ (43 habitants, .claude/branchement/habitants.md à intégrer par le pilote).
 
+## Dimanche 27 décembre, 6 h 10 (semaine à 28 %)
+- CINQUIÈME PUBLICATION PRIVÉE à 1 h 22 : place et ruelles pavées, sols sans variante (remède au blanc), cycle jour et nuit provisoire (ServerScriptService.Provisoire), bouton « Voyager » à cinq lieux (StarterGui.ProvisoireVoyage). Regardée dans Studio le matin : belle. Scripts provisoires JAMAIS exécutés par le pilote (pas de Play). À retirer quand le vrai profil « balade » sera envoyé.
+- RETOUR DU CRÉATEUR (essai de jeudi sur téléphone) : variantes de matière du TERRAIN toutes blanches. Règle : aucune variante sur le terrain tant que la cause n'est pas prouvée ; `sols` prépare un banc d'essai. L'eau et les feuilles s'affichent bien sur son téléphone.
+- Vague carte, SIX à la fois : terrain_monde a7bb659f6ce8c8c24, pose aa4c3e0ff9b977935, carte_ui acc2673b0f7cb85ae, sols a58e51505e98210bc, ville_aureval ad956f1eef6e8b967, ville_cote a7c934ab8db20841e.
+- Ensuite, dès qu'une place se libère : ville_braise a327c5a4ad871cfc7, ville_nord aa1eceb1da912b531, routes a3eaf75dc3628ddb7, vegetation ab3897c20fb123809 (herbe), lumiere_monde a52acfca8573658cd.
+- Après la carte : ouverture a2296dc0130409b8a, prologue afa93e7c6ac0af29e, crime a7e0e20daeec1bb24, marche ae89f2c07d278f1ad, guilde a05e178d0db1536bf, reputation a1258bb0517c797e4, forge af5bab2d4c0deab2d (écran), sons ab8bd7710e53d05b3.
+- À BRANCHER par le pilote : habitants, monstres_val, recolte, cuisine (.claude/branchement/*.md).
+- Réveil suivant : 11 h 02.
+

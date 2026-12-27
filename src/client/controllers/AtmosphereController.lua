@@ -48,8 +48,10 @@ local CAVE_AMBIENT_ATTRIBUTE = "GrotteFacteurAmbiance"
 local CAVE_FOG_ATTRIBUTE = "GrotteFacteurBrouillard"
 -- Couvert forestier publié par LightShaftsController (0 = terrain ouvert, 1 = sous-bois dense).
 local FOREST_ATTRIBUTE = "SousBoisFacteur"
--- Région posée par la carte (identifiant de LightingMoodsData.regions) ; absente : celle de l'ancien continent.
+-- Région posée par la carte (identifiant de LightingMoodsData.regions). Absente : la région par défaut si la nouvelle
+-- carte est là (Workspace.Carte), sinon celle de l'ancien continent.
 local REGION_ATTRIBUTE = "RegionLumiere"
+local MAP_FOLDER = "Carte"
 -- Attributs d'essai, sur Lighting.
 local TRY_REGION, TRY_WEATHER, TRY_INTERIOR, TRY_HOUR =
 	"EssaiRegion", "EssaiMeteo", "EssaiInterieur", "EssaiHeure"
@@ -254,6 +256,11 @@ local function playerRegion(): (string?, Vector3?)
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if root == nil or not root:IsA("BasePart") then
 		return nil, nil
+	end
+	if Workspace:FindFirstChild(MAP_FOLDER) ~= nil then
+		local placed = Lighting:GetAttribute(REGION_ATTRIBUTE)
+		local id = LightingMoods.regionId(if type(placed) == "string" then placed else nil)
+		return LightingMoodsData.climates[id], root.Position
 	end
 	local continent = WorldPlaces.isContinent(Workspace:FindFirstChild("World"))
 	local x, z =

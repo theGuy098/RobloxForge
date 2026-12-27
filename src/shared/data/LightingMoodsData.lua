@@ -61,7 +61,12 @@ LightingMoodsData.regions = {
 		shadow = { 104, 130, 156, 0.35 },
 		sun = { 255, 242, 218, 0.25 },
 		water = { 12, 92, 114, 0.8 },
-		add = { atmosphereDensity = 0.02, cloudCover = 0.08, environmentSpecular = 0.12, waterWaves = 0.25 },
+		add = {
+			atmosphereDensity = 0.02,
+			cloudCover = 0.08,
+			environmentSpecular = 0.12,
+			waterWaves = 0.25,
+		},
 		glow = { 232, 162, 74 },
 	},
 	basses_fanges = {
@@ -113,7 +118,12 @@ LightingMoodsData.regions = {
 		water = { 20, 70, 108, 0.7 },
 		tint = { 244, 248, 255, 0.6 },
 		-- La neige renvoie beaucoup de lumière : exposition baissée, sinon elle brûle à midi.
-		add = { exposure = -0.12, atmosphereDensity = 0.02, gradeContrast = 0.03, cloudCover = 0.05 },
+		add = {
+			exposure = -0.12,
+			atmosphereDensity = 0.02,
+			gradeContrast = 0.03,
+			cloudCover = 0.05,
+		},
 		glow = { 217, 181, 109 },
 	},
 	verte_demesure = {
@@ -181,6 +191,21 @@ LightingMoodsData.legacy = {
 	antique_couronne = "val_d_aube",
 } :: { [string]: string }
 
+-- Climat de chaque région de la nouvelle carte : clé de WeatherData.weights, qui ne connaît que l'ancien continent.
+LightingMoodsData.climates = {
+	val_d_aube = "rives",
+	marches_sylvestres = "sylve_grise",
+	cote_des_brisants = "champs_de_sel",
+	basses_fanges = "brume_noire",
+	steppes_d_ocre = "rives",
+	mer_de_sable = "sablerune",
+	couronne_blanche = "couronne_blanche",
+	verte_demesure = "sylve_grise",
+	cruxmont = "col_noir",
+	terres_de_braise = "cendres_vives",
+	confins_brises = "brume_noire",
+} :: { [string]: string }
+
 -- Météo, à pleine intensité. La perte de vue (densité, luminosité) vient déjà de WeatherData.visibility : ici, la couleur.
 LightingMoodsData.weather = {
 	nuageux = {
@@ -195,7 +220,12 @@ LightingMoodsData.weather = {
 		cloud = { 150, 160, 184, 0.7 },
 		tint = { 242, 247, 255, 0.7 },
 		-- Tout est mouillé : les reflets montent, les couleurs foncent au lieu de blanchir.
-		add = { cloudCover = 0.36, environmentSpecular = 0.2, gradeContrast = 0.04, waterWaves = 0.12 },
+		add = {
+			cloudCover = 0.36,
+			environmentSpecular = 0.2,
+			gradeContrast = 0.04,
+			waterWaves = 0.12,
+		},
 		mul = { brightness = 0.62, atmosphereStart = 0.5, bloomIntensity = 0.8 },
 	},
 	orage = {

@@ -22,6 +22,8 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 
+from exporter_grille import reduire_route
+
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 JEU, E = 0.5, 33000.0
 HAUTEUR = os.path.join(RACINE, "simulations", "carte", "sortie", "hauteur.npy")
@@ -65,7 +67,7 @@ ROUTES = {
 LACETS = {"montee_des_pelerins": ("sentier", 9.0, 0.22, 4, 6)}
 MARGE_PENTE = 1.15  # le profil fini peut dépasser d'autant la pente visée : il colle alors au terrain
 VAL = (-4900.0, 1748.0, 1652.0, 9152.0)  # déjà sculpté dans la place : aucune route n'y bouge
-MARGE_VAL = 300.0  # les tracés figés débordent d'autant : le relief d'origine est gardé jusqu'à 650 studs
+MARGE_VAL = 120.0  # portée d'une route sur le sol (talus compris) : les tracés figés débordent d'autant
 
 
 def hauteur(x, z):
@@ -245,6 +247,13 @@ def tracer(nom, officiel, graine, autres):
         return p, y, np.zeros(len(p), bool)
     q = np.array(figee["points"])
     garde = dans_val(q, MARGE_VAL)
+    # Le tronçon figé s'arrête sur un point du tracé réduit : dans le jeu, sa ligne brisée reste exactement la même.
+    noeuds = np.flatnonzero((q[:, None, :2] == reduire_route(figee["points"], figee["largeur"])[None, :, :2]).all(axis=2).any(axis=1))
+    for k in np.flatnonzero(np.diff(garde.astype(int))):
+        if garde[k]:
+            garde[k:noeuds[noeuds > k].min(initial=len(q) - 1) + 1] = True
+        else:
+            garde[noeuds[noeuds <= k].max(initial=0):k + 1] = True
     coupes = np.flatnonzero(np.diff(garde.astype(int))) + 1
     morceaux = []
     for g in np.split(np.arange(len(q)), coupes):
@@ -273,7 +282,7 @@ def abords(sortie):
                         for nom, r in sortie.items()])
     d, k = cKDTree(points[:, :2]).query(np.column_stack([X.ravel(), Z.ravel()]), distance_upper_bound=PORTEE_ABORDS)
     d, k = d.reshape(n, n), k.reshape(n, n)
-    pres = np.isfinite(d) & (H > 0.6) & ~dans_val(np.column_stack([X.ravel(), Z.ravel()]), 650.0).reshape(n, n)
+    pres = np.isfinite(d) & (H > 0.6) & ~dans_val(np.column_stack([X.ravel(), Z.ravel()]), 200.0).reshape(n, n)
     y, demi, raide = (points[k[pres], c] for c in (2, 3, 4))
     ecart = 3.0 + np.maximum(0, d[pres] - demi - 20.0) * np.where(raide > 0, 1.05, PENTE_ABORDS) + np.maximum(0, d[pres] - 0.6 * PORTEE_ABORDS) * 8.0
     neuf = H.copy()
@@ -287,7 +296,7 @@ def main():
     officiels = {r["id"]: np.array(r["points"], float) for r in OFFICIEL["routes"]}
     for rang, (nom, (genre, large)) in enumerate(ROUTES.items()):
         p, y, fige = tracer(nom, officiels.get(nom), 100 + rang, autres)
-        ranger(sortie, autres, nom, genre, large, p, y)
+        ranger(sortie, autres, nom, genre, large, p, y, fige)
     for nom, (genre, large, pente, pied, sommet) in LACETS.items():
         p = lacets(officiels[nom], pente, pied, sommet)
         y, _, _ = profil(p, autres, pente * MARGE_PENTE)
@@ -296,7 +305,20 @@ def main():
     abords(sortie)
 
 
-def ranger(sortie, autres, nom, genre, large, p, y):
+def alleger(nom, p, y, fige, large):
+    """Tracé réduit pour le jeu. Un tronçon figé garde les points de sa réduction d'origine."""
+    morceaux, tout = [], np.column_stack([p, y])
+    ancien = reduire_route(FIGEES[nom]["points"], FIGEES[nom]["largeur"]) if fige.any() else None
+    for g in np.split(np.arange(len(p)), np.flatnonzero(np.diff(fige.astype(int))) + 1):
+        if fige[g[0]]:
+            a, b = (np.flatnonzero((ancien[:, :2] == p[i]).all(axis=1))[0] for i in (g[0], g[-1]))
+            morceaux.append(ancien[a:b + 1])
+        else:
+            morceaux.append(reduire_route(tout[g], large))
+    return np.vstack(morceaux)
+
+
+def ranger(sortie, autres, nom, genre, large, p, y, fige=None):
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
     pente, base, eau = np.abs(np.diff(y)) / np.maximum(np.diff(s), 1e-6), hauteur(p[:, 0], p[:, 1]), distance_eau(p[:, 0], p[:, 1])[0]
     ponts, dedans = [], np.flatnonzero(eau < 0)
@@ -309,6 +331,7 @@ def ranger(sortie, autres, nom, genre, large, p, y):
         ponts = [q for q in ponts if not dans_val(np.array([[q["x"], q["z"]]], float), 0).any()]
         ponts = [q for q in figee["ponts"] if dans_val(np.array([[q["x"], q["z"]]], float), 0).any()] + ponts
     sortie[nom] = {"type": genre, "largeur": large, "longueur": round(float(s[-1])), "ponts": ponts,
+                   "reduit": [[round(float(a), 2) for a in q] for q in alleger(nom, p, y, np.zeros(len(p), bool) if fige is None else fige, large)],
                    "points": [[round(float(a), 1), round(float(b), 1), round(float(c), 2)] for (a, b), c in zip(p, y)]}
     autres.append(np.column_stack([p, y]))
     print(f"{nom:24} {genre:10} {s[-1]:7.0f} studs, pente max {pente.max():.2f}, moyenne {pente.mean():.3f}, déblai max {np.max(base - y):.0f}, "

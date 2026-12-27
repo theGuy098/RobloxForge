@@ -161,7 +161,7 @@ def retoucher(h, c):
         ci, cj = int((v["z"] + E) / case), int((v["x"] + E) / case)
         f = np.s_[max(ci - k, 0):ci + k + 1, max(cj - k, 0):cj + k + 1]
         y0 = float(v["altitude"])
-        a = y0 + (cible[f] - lire(cible, v["x"], v["z"])) * garde
+        a = y0 + (cible[f] - lire(cible, [v["x"]], [v["z"]])[0]) * garde
         # Terre seule : la côte est une borne basse, pas une pente à respecter.
         mer = cote_mer[f]
         a = np.where(land[f], np.minimum(a, QUAI + mer * 0.10), QUAI)

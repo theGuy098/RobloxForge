@@ -38,7 +38,7 @@ local TITLE_SIZE = 54
 -- Anneau brisé du titre : trois arcs, des traits courts bout à bout.
 local RING, RING_PIECES, RING_WIDTH, RING_GAP = 74, 11, 5, 16
 
-local fond: ScreenGui? = nil
+local fond: any = nil
 local avant: any = nil
 local voile: Frame
 local lueur: Frame

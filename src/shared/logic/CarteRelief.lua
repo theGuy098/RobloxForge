@@ -28,6 +28,8 @@ export type Data = {
 		lacs: { { id: string, x: number, z: number, r: number, y: number } },
 	},
 	routes: { Line }?,
+	-- Terrains à bâtir : les petites bosses du sol s'y effacent.
+	calmes: { { x0: number, x1: number, z0: number, z1: number } }?,
 	nomsBiomes: { string },
 }
 
@@ -58,6 +60,9 @@ local LEVEE = 40 -- largeur où la berge reste garantie au-dessus de l'eau (stud
 local FREEBOARD = 1.2 -- hauteur minimale de la berge au-dessus de l'eau (studs)
 local LAKE_WARP, RIVER_WARP = 26, 7 -- rives irrégulières (studs)
 local RIVER_DEPTH = 6 -- fond minimal au milieu (studs) : moins profonde, l'eau disparaît vue de loin
+local BAY, BAY_SCALE = 0.09, 0.55 -- grandes anses d'un lac, en part de son rayon : jamais un cercle parfait
+local CALM_EDGE = 250 -- bordure où le sol d'une ville reprend ses bosses (studs)
+local CALM = 0.22 -- part des bosses gardée sous une ville
 local ISLAND = 150 -- distance à la rive au-delà de laquelle une terre émergée est une île (studs)
 local SHOULDER = 90 -- talus de route le plus large (studs)
 local BIOME_WARP = 60 -- frontières de biome dentelées, environ une case de grille (studs)
@@ -206,6 +211,7 @@ function CarteRelief.new(data: Data): Reader
 	local rivers = indexLines(data.eaux.rivieres, BANK + RIVER_WARP)
 	local ways = indexLines(data.routes or {}, SHOULDER + 4)
 	local lakes = data.eaux.lacs
+	local calm = data.calmes or {}
 	local step, base, last = data.pas, data.base, n - 1
 	local lastRow = rows - 1
 
@@ -226,6 +232,18 @@ function CarteRelief.new(data: Data): Reader
 		local k2 = 2 * a - 5 * b + 4 * c - d
 		local k3 = 3 * (b - c) + d - a
 		return b + 0.5 * t * (k1 + t * (k2 + t * k3)), 0.5 * (k1 + t * (2 * k2 + 3 * t * k3))
+	end
+
+	-- 1 en pleine nature, CALM au milieu d'une ville.
+	local function rough(x: number, z: number): number
+		local inside = 0
+		for _, r in calm do
+			local depth = math.min(x - r.x0, r.x1 - x, z - r.z0, r.z1 - z)
+			if depth > inside then
+				inside = depth
+			end
+		end
+		return if inside > 0 then 1 - (1 - CALM) * smooth(0, CALM_EDGE, inside) else 1
 	end
 
 	-- Grille seule : hauteur et pente. Hors de la carte, la mer du bord se prolonge.
@@ -275,17 +293,20 @@ function CarteRelief.new(data: Data): Reader
 	): (number, number?, WaterKind?, number, number, number, number, WayKind?)
 		local ground, slope = raw(x, z)
 		-- Le détail s'éteint au rivage : la ligne de côte dessinée reste la ligne de côte.
-		local h = ground + detail(x, z, slope) * smooth(1, 14, math.abs(ground))
+		local h = ground + detail(x, z, slope) * smooth(1, 14, math.abs(ground)) * rough(x, z)
 		local level: number?, kind: WaterKind? = nil, nil
 		local inLake, shore = false, math.huge
 
 		for _, lake in lakes do
 			local dx, dz = x - lake.x, z - lake.z
-			local reach = lake.r + BANK + LAKE_WARP
+			local reach = lake.r * (1 + BAY) + BANK + LAKE_WARP
 			if dx * dx + dz * dz < reach * reach then
 				local out = math.sqrt(dx * dx + dz * dz)
 					- lake.r
 					+ LAKE_WARP * math.noise(x / 190, z / 190, 3.3)
+					+ lake.r
+						* BAY
+						* math.noise(x / (lake.r * BAY_SCALE), z / (lake.r * BAY_SCALE), 13.7)
 				inLake = inLake or out < 0
 				shore = math.min(shore, out)
 				-- Loin des rives, un fond plus haut que l'eau est une île dessinée (Tour de la Guilde).

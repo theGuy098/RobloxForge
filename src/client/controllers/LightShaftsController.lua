@@ -332,7 +332,7 @@ local function toVec(v: Vector3): LightShafts.Vec
 	return { x = v.X, y = v.Y, z = v.Z }
 end
 
--- Villages de la carte : centre et rayon tirés des bâtiments présents (peu nombreux, lus tous les RESCAN_DISTANCE studs).
+-- Villages de la carte : un lieu sans rayon par bâtiment, CITY_MARGIN suffit à écarter les rayons des façades.
 local function mapPlaces(map: Instance): { LightShafts.Place }
 	local places: { LightShafts.Place } = {}
 	for _, region in map:GetChildren() do
@@ -340,7 +340,10 @@ local function mapPlaces(map: Instance): { LightShafts.Place }
 		for _, house in if village then village:GetChildren() else {} do
 			if house:IsA("Model") then
 				local position = house:GetPivot().Position
-				table.insert(places, { id = house.Name, x = position.X, z = position.Z, radius = 0 })
+				table.insert(
+					places,
+					{ id = house.Name, x = position.X, z = position.Z, radius = 0 }
+				)
 			end
 		end
 	end

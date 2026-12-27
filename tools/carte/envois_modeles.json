@@ -152,39 +152,39 @@
    "triangles": 23000
   },
   "val_daube_village/auberge_lueur.glb": {
-   "envers": [
-    "Wood"
-   ],
-   "erreurs": [
-    "faces : 20.9 % de l'image montre l'envers, vue (-1, 0, 0) : Wood (100 %), WoodB (0 %), Accent (0 %)"
-   ],
+   "envers": [],
+   "erreurs": [],
    "pieces": 8,
-   "sha256": "be8c7e110697a8e47956f4b99ca5a6d9e0b44e6d9968b558eca34c1986f9936e",
-   "triangles": 31018
+   "sha256": "44f6ba43741107aaa9074438a409189323b3e88bdf14fe2cebc89a415c268dad",
+   "triangles": 32340
   },
   "val_daube_village/auberge_lueur_etage.glb": {
-   "envers": [
-    "Wood",
-    "WoodB"
-   ],
-   "erreurs": [
-    "faces : 47.3 % de l'image montre l'envers, vue (-1, 0, 1) : Wood (98 %), WoodB (2 %), Trim (0 %)"
-   ],
-   "pieces": 8,
-   "sha256": "8aede9ec348aff58a823dd8a39f2aa1d64d6b2016ff35263e949de7b2c87765e",
-   "triangles": 9300
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "1331196eb7bd45f5f31c480a7f574e7a9ae76b5261dc094eb11ff597104b2f34",
+   "triangles": 8472
+  },
+  "val_daube_village/auberge_lueur_etage_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "db816355a1e3c83ddb5b1d67308ad1ed5696f5dc1877bb40daf58365f0429478",
+   "triangles": 428
+  },
+  "val_daube_village/auberge_lueur_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "0bff7634079c2ad6cbd7f2ebae8a0f2d4ebb391c806835fa9b08697074af9d06",
+   "triangles": 428
   },
   "val_daube_village/auberge_lueur_salle.glb": {
-   "envers": [
-    "Wood",
-    "WoodB"
-   ],
-   "erreurs": [
-    "faces : 41.3 % de l'image montre l'envers, vue (1, 0, 1) : Wood (97 %), WoodB (2 %), Trim (1 %)"
-   ],
-   "pieces": 8,
-   "sha256": "1d6ee528370a308f548ca15f17c8274b8e781345850829275e169c0eca5fc108",
-   "triangles": 20002
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "7adf7d27e3e2c7a580370bc2249910932441e34ac42429c23b802e8d34ac2404",
+   "triangles": 20058
   },
   "val_daube_village/banc_fete.glb": {
    "envers": [
@@ -199,14 +199,14 @@
   },
   "val_daube_village/cloche_felee.glb": {
    "envers": [
-    "Wood"
+    "Bronze"
    ],
    "erreurs": [
-    "faces : 21.8 % de l'image montre l'envers, vue (0, 1, 1) : Wood (97 %), Bronze (3 %), Trim (0 %)"
+    "faces : 0.4 % de l'image montre l'envers, vue (0, 1, 1) : Bronze (100 %)"
    ],
    "pieces": 3,
-   "sha256": "52f955c9e690e2ec1de7c39e1f76be669bc568c00cbb3eec381c4ae6c716c888",
-   "triangles": 4494
+   "sha256": "14cabafb40ac65950f866c11859999c72186b8d0fb13877f72ef1ec22531575f",
+   "triangles": 4602
   },
   "val_daube_village/estrade_musiciens.glb": {
    "envers": [
@@ -276,40 +276,45 @@
    "triangles": 3680
   },
   "val_daube_village/forge_haldren.glb": {
-   "envers": [
-    "Wood"
-   ],
-   "erreurs": [
-    "faces : 22.1 % de l'image montre l'envers, vue (-1, 0, 0) : Wood (100 %), WoodB (0 %), Roof (0 %)"
-   ],
-   "pieces": 8,
-   "sha256": "0004042958ee4a1b744c0decb2041214345e1a775d1e0463376094e0a49a07b9",
-   "triangles": 18658
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "32660afcb840c92ef8cddacd403d159e23ac9560fd1053f560550b1795ab5b2e",
+   "triangles": 19146
   },
   "val_daube_village/forge_haldren_atelier.glb": {
    "envers": [
-    "Etain",
-    "Wood",
-    "WoodB"
+    "Cloth",
+    "Trim",
+    "Wood"
    ],
    "erreurs": [
-    "faces : 29.3 % de l'image montre l'envers, vue (-1, 0, 1) : Wood (94 %), WoodB (3 %), Etain (3 %)"
+    "faces : 0.5 % de l'image montre l'envers, vue (-1, 0, -1) : Cloth (77 %), Wood (23 %)"
    ],
-   "pieces": 9,
-   "sha256": "55631b841cfbe5c05850d14ee62d21442e8c3794633a29a17370cb62845c3d3c",
-   "triangles": 19974
+   "pieces": 8,
+   "sha256": "497826ea797f22bb5641ea880e0bc969d7ba635488ea8a5422b77035790278ed",
+   "triangles": 20454
   },
   "val_daube_village/forge_haldren_chambre.glb": {
-   "envers": [
-    "Wood",
-    "WoodB"
-   ],
-   "erreurs": [
-    "faces : 41.7 % de l'image montre l'envers, vue (-1, 0, -1) : Wood (88 %), WoodB (12 %), Trim (0 %)"
-   ],
+   "envers": [],
+   "erreurs": [],
    "pieces": 7,
-   "sha256": "44ccecafbc155d26c8df1f047000f26ddda017e0aa9c87d1db2212911f99a861",
-   "triangles": 6154
+   "sha256": "7566f6c1e849bc9d61c58dc8cdef1dc091b391500862ebaaef8dbb4f4f21d02e",
+   "triangles": 6144
+  },
+  "val_daube_village/forge_haldren_chambre_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "51a8f1e904ea9c4b5445f9eb029b9768a05d501337d0df3ea99b3089470c1f51",
+   "triangles": 428
+  },
+  "val_daube_village/forge_haldren_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "a33f14d5e8ef2ee448e9b9b054abbcf8f34370847f3279af8ee01cc43ed5e19c",
+   "triangles": 428
   },
   "val_daube_village/four_a_pain.glb": {
    "envers": [
@@ -348,15 +353,11 @@
    "triangles": 4508
   },
   "val_daube_village/halle_marche.glb": {
-   "envers": [
-    "Wood"
-   ],
-   "erreurs": [
-    "faces : 32.7 % de l'image montre l'envers, vue (1, 0, 0) : Wood (100 %), Paille (0 %)"
-   ],
-   "pieces": 8,
-   "sha256": "afcddcb0e0a0a1ddd106e6be0ff0cdbba6e64f04ee3671b4aacd9280f26427ec",
-   "triangles": 16548
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "d66013010d1cf28269e263b12406dd81945b155ca02300eee4fcecc729dddbe9",
+   "triangles": 16264
   },
   "val_daube_village/lanterne_portee_allumee.glb": {
    "envers": [
@@ -386,8 +387,8 @@
    "envers": [],
    "erreurs": [],
    "pieces": 6,
-   "sha256": "751354c43e939c74b5ff10a8f291dd872dd82cb594702d738e9e3a7085450e33",
-   "triangles": 14140
+   "sha256": "e245e99c48ee547ee85bd9ab59631ba2527c252b11dfe3b5e7c6a594a0fbe4bf",
+   "triangles": 14344
   },
   "val_daube_village/maison_colombage_interieur.glb": {
    "envers": [
@@ -397,21 +398,28 @@
    "erreurs": [
     "faces : 0.6 % de l'image montre l'envers, vue (-1, 1, -1) : Wood (86 %), Cloth (14 %)"
    ],
-   "pieces": 6,
-   "sha256": "b6485c77a0a195a475d6dd0f0fb82b2792095cd32af4bcf7ca601d5fcd556559",
+   "pieces": 7,
+   "sha256": "3d4b1b6be1bf16dbe0fad4727c65f3b3c64404cb02ab1d883d2bf89770b1fb22",
    "triangles": 11696
+  },
+  "val_daube_village/maison_colombage_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "c282613d2d7d80080cd62444ef51de07ca576a68eb2423e642c067311c0eb72b",
+   "triangles": 428
   },
   "val_daube_village/maison_longere.glb": {
    "envers": [
     "Roof",
-    "Wood"
+    "Stone"
    ],
    "erreurs": [
-    "faces : 0.9 % de l'image montre l'envers, vue (1, 0, 0) : Roof (86 %), Wood (12 %), Wall (1 %)"
+    "faces : 0.8 % de l'image montre l'envers, vue (1, 0, 0) : Roof (98 %), Wall (2 %)"
    ],
    "pieces": 6,
-   "sha256": "2629c1871a6d64f897cf3c7ec99d623b3eafe1127ba26e6824ca2330e34b9010",
-   "triangles": 16476
+   "sha256": "5af074407e0db2b4db9303e9ebeca4eed2dbfccd25cb8218caea20cd7a3879a2",
+   "triangles": 17186
   },
   "val_daube_village/maison_longere_interieur.glb": {
    "envers": [
@@ -422,30 +430,79 @@
    "erreurs": [
     "faces : 0.6 % de l'image montre l'envers, vue (0, 0, -1) : Wood (100 %)"
    ],
-   "pieces": 6,
-   "sha256": "214e9db0ad3075990fa61a18677421c92376ab741ad18c93c0c987d3ce025a02",
-   "triangles": 8814
+   "pieces": 7,
+   "sha256": "8fb066ae9560e75b6be7258fbdd803d33434fcefb27d471ab4de10bf622e1591",
+   "triangles": 8906
+  },
+  "val_daube_village/maison_longere_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "82ee9bc47044a40eea5925a0feeb06558d576e4a57629c1bf1b71a6d854265d1",
+   "triangles": 428
+  },
+  "val_daube_village/maison_longere_porte_2.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "0df455745a9b04364819e0de899c3071cb5fbdff65d48c25575fe690bdcfd854",
+   "triangles": 96
   },
   "val_daube_village/maison_perron.glb": {
    "envers": [],
    "erreurs": [],
    "pieces": 6,
-   "sha256": "796adf1cfd281e8d98cd6cfc632dda6116315eeac95a09f0f61c3ce11ae3ab2c",
-   "triangles": 11302
+   "sha256": "cc58f63aa3ad30418314329e5ac2aa863384ab94d64b67c81fb895eb3aa0e6b6",
+   "triangles": 10358
+  },
+  "val_daube_village/maison_perron_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "63001617087e284cad2bdadc9e8839bfd56dede3eb370ace4bfae2d1cbf68f08",
+   "triangles": 428
+  },
+  "val_daube_village/maison_perron_porte_2.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "9a97ae54a50f46675612ee4347cd30bbafa3dab0003d84a73676ae805b0af780",
+   "triangles": 768
   },
   "val_daube_village/maison_ronde.glb": {
    "envers": [],
    "erreurs": [],
    "pieces": 6,
-   "sha256": "1550f9f70b439fa5da778f929ef5154f674e365a3677dee2db8ce65f9316ac69",
-   "triangles": 9902
+   "sha256": "d676b88b0b0ad80912322eceef980ba8912ba042f634b08b0df1b6a7fefb1da2",
+   "triangles": 9722
+  },
+  "val_daube_village/maison_ronde_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "fca85ffdc0472413b9ff9b9b1d64d41b91909316dce9545ccd3c8f868d99a776",
+   "triangles": 428
   },
   "val_daube_village/maison_tisserands.glb": {
    "envers": [],
    "erreurs": [],
    "pieces": 6,
-   "sha256": "87b1c9ba5b706b89829144580d0870b849c2ee8496f2016147473a9cb3b72130",
-   "triangles": 14900
+   "sha256": "05f5d1727ad1baf63df3eecf37bdf9b91fd9bd63d5e559623f15587f52ad45b3",
+   "triangles": 14280
+  },
+  "val_daube_village/maison_tisserands_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "0da149aab1e12ec64193e39ddb63566be21bef0d282dc141c4fddc8785e6ffa4",
+   "triangles": 428
+  },
+  "val_daube_village/maison_tisserands_porte_2.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "b57745bc5b9cdae4336c9fdf83e3178c215742551e20fc54e1ddd5c415e00def",
+   "triangles": 428
   },
   "val_daube_village/mat_lanternes.glb": {
    "envers": [
@@ -483,16 +540,11 @@
    "triangles": 5324
   },
   "val_daube_village/tour_cloche.glb": {
-   "envers": [
-    "Wood",
-    "WoodB"
-   ],
-   "erreurs": [
-    "faces : 25.8 % de l'image montre l'envers, vue (-1, 0, 0) : Wood (94 %), WoodB (5 %), StoneB (0 %)"
-   ],
-   "pieces": 8,
-   "sha256": "de21462427fce208b80ddc39f2b3fc7734550c99ea2c9c7a9966295ecef25ac3",
-   "triangles": 7557
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "06a84dae7707801f87594c93c3cb5893371940134e0abb8fc9d502ae67716eda",
+   "triangles": 7602
   }
  },
  "fichiers": {

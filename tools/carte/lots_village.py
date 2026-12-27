@@ -116,6 +116,7 @@ def cadre(rot, centre):
 def fiche(domaine, m, etat, boites, interieurs):
     tout = imp.registre()
     cle = f"{domaine}/{m['fichier']}"
+    sha, connu = imp.empreinte(imp.CARTE / cle), tout["fichiers"].get(cle, {})
     pieces, _ = imp.pieces_glb(imp.CARTE / domaine / m["fichier"])
     mat = imp.matieres(domaine, m)
     envers = tout["controles"].get(cle, {}).get("envers", [])
@@ -141,7 +142,7 @@ def fiche(domaine, m, etat, boites, interieurs):
         if "couleur" in x:
             pt |= {"intensite": x["intensite"], "couleur": x["couleur"]}
     return {
-        "nom": m["nom"], "id": tout["fichiers"].get(cle, {}).get("numero", 0), "empreinte": imp.empreinte(imp.CARTE / cle)[:12],
+        "nom": m["nom"], "id": connu["numero"] if connu.get("sha256") == sha else 0, "empreinte": sha[:12],
         "sol": m.get("niveau_sol", 0), "triangles": sum(x["triangles"] for x in pieces.values()),
         "genre": "vantail" if m.get("vantail_de") else "interieur" if interieurs is None else "batiment",
         "interieurs": interieurs or [], "portes": portes, "points": points,
