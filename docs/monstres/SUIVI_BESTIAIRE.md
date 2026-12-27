@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 91 sur 127
+# Monstres des fiches prêts à installer : 92 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -95,3 +95,4 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `dragon_de_givre` | Couronne Blanche | legendaire | Volant | 9 | 7156 | 14 | morsure, glissant, souffle, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/dragon_de_givre.png), [poses](../../art/preview/bestiaire/dragon_de_givre_poses.jpg) | 27/12 |  |
 | `dragon_roi_des_cimes` | Steppes d'Ocre et cimes | boss | BipedeBestial | 15 | 13504 | 30 | griffes, lourd, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/dragon_roi_des_cimes.png), [poses](../../art/preview/bestiaire/dragon_roi_des_cimes_poses.jpg) | 27/12 |  |
 | `kitsune_sakura` | Confins Brisés et Fêlure | boss | Quadrupede | 8 | 9604 | 23 | morsure, bondissant, balayage, bond | celles du jeu | [planche](../../art/preview/bestiaire/kitsune_sakura.png), [poses](../../art/preview/bestiaire/kitsune_sakura_poses.jpg) | 27/12 |  |
+| `roi_givre` | Couronne Blanche | boss | Bipede | 12 | 9384 | 26 | lame, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/roi_givre.png), [poses](../../art/preview/bestiaire/roi_givre_poses.jpg) | 27/12 |  |

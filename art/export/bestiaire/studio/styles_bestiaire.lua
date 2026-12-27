@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 91 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 92 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -740,6 +740,18 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	roi_givre = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "gel",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "gel",
 		},
 	},
 	salamandrin = {

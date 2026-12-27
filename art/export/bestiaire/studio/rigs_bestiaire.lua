@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 91 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 92 monstres.
 -- Articulations et maillages, comme rigs_fiches.lua, plus `squelette` (articulations ajoutées comprises). 1 unité = 1 stud.
 return {
 	abeille_ouvriere = {
@@ -6373,6 +6373,117 @@ return {
 			Tete = {
 				lueur = { 0, -1.2391, 8.781 },
 				peau = { 0, -0.4548, 8.8562 },
+			},
+		},
+	},
+	roi_givre = {
+		morphotype = "Bipede",
+		hauteur = 12,
+		style = "lame",
+		allure = "lourd",
+		squelette = {
+			{ "Bassin", "Racine" },
+			{ "Poitrine", "Bassin" },
+			{ "HancheG", "Bassin" },
+			{ "HancheD", "Bassin" },
+			{ "Cou", "Poitrine" },
+			{ "EpauleG", "Poitrine" },
+			{ "EpauleD", "Poitrine" },
+			{ "GenouG", "HancheG" },
+			{ "GenouD", "HancheD" },
+			{ "Loup", "Poitrine" },
+			{ "Cape", "Poitrine" },
+			{ "Tete", "Cou" },
+			{ "CoudeG", "EpauleG" },
+			{ "CoudeD", "EpauleD" },
+			{ "PiedG", "GenouG" },
+			{ "PiedD", "GenouD" },
+			{ "MainG", "CoudeG" },
+			{ "MainD", "CoudeD" },
+		},
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Bassin = { 0.021, -0.2472, 4.8394 },
+			Poitrine = { 0.021, -0.2472, 5.8339 },
+			HancheG = { 0.9049, -0.2472, 4.7842 },
+			HancheD = { -0.863, -0.2472, 4.7842 },
+			Cou = { 0.021, -0.2472, 7.8228 },
+			EpauleG = { 2.2861, -0.2472, 7.436 },
+			EpauleD = { -2.2441, -0.2472, 7.436 },
+			GenouG = { 1.1812, -0.3577, 2.6848 },
+			GenouD = { -1.1392, -0.3577, 2.6848 },
+			Loup = { 3.2916, -0.1368, 9.7011 },
+			Cape = { 0.021, 0.7472, 7.9332 },
+			Tete = { 0.021, -0.2472, 8.1542 },
+			CoudeG = { 2.8386, -0.3025, 6.0549 },
+			CoudeD = { -3.0176, -0.634, 6.1101 },
+			PiedG = { 1.3469, -0.192, 0.8617 },
+			PiedD = { -1.3049, -0.192, 0.8617 },
+			MainG = { 3.0043, -0.7445, 5.0052 },
+			MainD = { -2.9071, -1.6284, 6.4416 },
+		},
+		parties = {
+			Bassin = {
+				lueur = { 0.021, -1.6892, 5.5024 },
+				peau = { 0.021, -0.3025, 4.1406 },
+			},
+			Cape = {
+				peau = { 0.021, 0.6611, 4.9472 },
+			},
+			Cou = {
+				peau = { 0.021, -0.2472, 7.9746 },
+			},
+			CoudeD = {
+				peau = { -3.0204, -1.0893, 6.3518 },
+			},
+			CoudeG = {
+				peau = { 2.9629, -0.6046, 5.5624 },
+			},
+			EpauleD = {
+				lueur = { -2.3929, -1.4883, 7.861 },
+				peau = { -2.5039, -0.375, 7.8093 },
+			},
+			EpauleG = {
+				lueur = { 2.4349, -1.4883, 7.861 },
+				peau = { 2.5458, -0.3764, 7.8009 },
+			},
+			GenouD = {
+				lueur = { -1.1392, -1.4848, 2.74 },
+				peau = { -1.4028, -0.4075, 1.9789 },
+			},
+			GenouG = {
+				lueur = { 1.1812, -1.4848, 2.74 },
+				peau = { 1.4448, -0.4075, 1.981 },
+			},
+			HancheD = {
+				peau = { -0.9459, -0.2961, 3.8647 },
+			},
+			HancheG = {
+				peau = { 1.0519, -0.2594, 3.8586 },
+			},
+			Loup = {
+				peau = { 0.4241, 0.1716, 9.564 },
+			},
+			MainD = {
+				lueur = { -2.7966, -2.4295, 3.214 },
+				peau = { -2.7966, -1.9546, 4.4251 },
+			},
+			MainG = {
+				peau = { 3.0702, -0.8942, 4.7145 },
+			},
+			PiedD = {
+				peau = { -1.327, -0.7729, 0.5867 },
+			},
+			PiedG = {
+				peau = { 1.369, -0.7729, 0.5867 },
+			},
+			Poitrine = {
+				lueur = { 0.021, -1.7452, 7.6764 },
+				peau = { 0.021, -0.326, 6.8615 },
+			},
+			Tete = {
+				lueur = { 0.0305, -0.3516, 9.5353 },
+				peau = { 0.021, -0.3404, 9.7074 },
 			},
 		},
 	},
