@@ -123,7 +123,7 @@ if MODE == "poser" then
 end
 T:WriteVoxelChannels(zone, V, { SolidMaterialIndex = index, SolidOccupancy = lu.SolidOccupancy })
 if MODE == "retirer" then
-	for i, d in DALLES do
+	for _, d in DALLES do
 		if d[3] and MS:FindFirstChild(d[2]) then
 			MS[d[2]]:Destroy()
 		end

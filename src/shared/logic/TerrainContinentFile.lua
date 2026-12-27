@@ -34,6 +34,9 @@ export type File = {
 
 local TOUR = 4096 -- plus que le nombre de morceaux d'un bord à l'autre (68 000 / 128 = 531)
 local URGENT = -1e6
+local HORS = 2048 -- marge au-delà du bord où une position reste plausible (studs)
+local PORTEE_MAX = 2048 -- plus grande demi-portée admise par appel (studs)
+local DEMANDES_MAX = 6000 -- morceaux demandés au plus par passage : 24 joueurs seuls à pleine portée
 local TENDU, CALME = 3, 1 -- secondes de travail en attente qui font baisser ou remonter la portée
 local BAISSE, HAUSSE = 0.85, 1.06
 
@@ -57,6 +60,20 @@ function TerrainContinentFile.new(reglages: Reglages): File
 		nombre = 0,
 		sculptes = sculptes,
 	}
+end
+
+-- Vrai si la position peut être celle d'un joueur : finie, et sur le continent ou tout près. Le client commande la
+-- physique de son personnage : NaN, infini ou 1e9 arrivent jusqu'ici, et une boucle dessus ne finirait jamais.
+function TerrainContinentFile.plausible(reglages: Reglages, x: number, z: number): boolean
+	local limite = reglages.bord + HORS
+	-- NaN rend toute comparaison fausse : il est refusé sans cas particulier.
+	return x >= -limite and x <= limite and z >= -limite and z <= limite
+end
+
+local function portee(rayon: number): number
+	return if rayon >= 0 and rayon <= PORTEE_MAX
+		then rayon
+		else (if rayon > PORTEE_MAX then PORTEE_MAX else 0)
 end
 
 function TerrainContinentFile.indices(file: File, x: number, z: number): (number, number)
@@ -117,6 +134,11 @@ end
 
 -- Tous les morceaux qui touchent le carré de demi-côté `rayon` sont écrits (ou déjà dans la place).
 function TerrainContinentFile.pret(file: File, x: number, z: number, rayon: number): boolean
+	-- Hors du continent, aucun sol ne viendra jamais : ce n'est pas prêt, et il n'y a rien à parcourir.
+	if not TerrainContinentFile.plausible(file.reglages, x, z) then
+		return false
+	end
+	rayon = portee(rayon)
 	local cote = file.reglages.morceau
 	for i = (x - rayon) // cote, (x + rayon) // cote do
 		for k = (z - rayon) // cote, (z + rayon) // cote do
@@ -154,7 +176,7 @@ function TerrainContinentFile.classer(
 		local deja = vus[cle]
 		if deja then
 			deja.cout = math.min(deja.cout, cout)
-		elseif not TerrainContinentFile.dispense(file, i, k) then
+		elseif #liste < DEMANDES_MAX and not TerrainContinentFile.dispense(file, i, k) then
 			local demande = { i = i, k = k, cout = cout }
 			vus[cle] = demande
 			table.insert(liste, demande)
@@ -162,21 +184,32 @@ function TerrainContinentFile.classer(
 	end
 
 	for _, interet in interets do
-		for i = (interet.x - interet.rayon) // cote, (interet.x + interet.rayon) // cote do
-			for k = (interet.z - interet.rayon) // cote, (interet.z + interet.rayon) // cote do
+		if not TerrainContinentFile.plausible(reglages, interet.x, interet.z) then
+			continue
+		end
+		local r = portee(interet.rayon)
+		for i = (interet.x - r) // cote, (interet.x + r) // cote do
+			for k = (interet.z - r) // cote, (interet.z + r) // cote do
 				local dx, dz = (i + 0.5) * cote - interet.x, (k + 0.5) * cote - interet.z
 				demander(i, k, URGENT + math.sqrt(dx * dx + dz * dz))
 			end
 		end
 	end
 	for _, joueur in joueurs do
+		if not TerrainContinentFile.plausible(reglages, joueur.x, joueur.z) then
+			continue
+		end
 		local vitesse = math.sqrt(joueur.vx * joueur.vx + joueur.vz * joueur.vz)
+		-- Vitesse truquée (NaN, infinie) : le joueur compte comme immobile.
+		if not (vitesse >= 0 and vitesse < 1e6) then
+			vitesse = 0
+		end
 		local elan = math.min(vitesse / reglages.vitesseMonture, 1)
 		local ux, uz = 0, 0
 		if vitesse > 1 then
 			ux, uz = joueur.vx / vitesse, joueur.vz / vitesse
 		end
-		local loin = rayon * (1 + avance * elan)
+		local loin = portee(rayon * (1 + avance * elan))
 		for i = (joueur.x - loin) // cote, (joueur.x + loin) // cote do
 			for k = (joueur.z - loin) // cote, (joueur.z + loin) // cote do
 				local dx, dz = (i + 0.5) * cote - joueur.x, (k + 0.5) * cote - joueur.z

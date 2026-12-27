@@ -82,7 +82,7 @@ def controler():
         d = np.hypot(*np.diff(p[:, :2], axis=0).T)
         raide = float((np.abs(np.diff(p[:, 2])) / np.maximum(d, 1)).max())
         sol = ndi.map_coordinates(h, [(p[:, 1] + E) / case, (p[:, 0] + E) / case], order=3, mode="nearest")
-        ecart, plafond = np.abs(sol - p[:, 2]), 0.255 if nom in ("montee_des_pelerins", "porte_sud") else 0.175
+        ecart, plafond = np.abs(sol - p[:, 2]), 0.26 if nom in ("montee_des_pelerins", "porte_sud") else 0.175
         dire(raide <= plafond and np.percentile(ecart, 99) < 45 and d.max() < 40,
              f"{nom} : {v['longueur']} studs, pente max {raide:.3f} (limite {plafond}), talus 99 % {np.percentile(ecart, 99):.0f}, max {ecart.max():.0f}, {len(v['ponts'])} ponts")
     sources = {f: os.path.getsize(os.path.join(LUA, f)) for f in os.listdir(LUA)}

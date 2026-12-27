@@ -109,6 +109,47 @@ local lieux = {
 		points = pts(-2900, -840), frontDense = 0.35, camps = {},
 		champs = 0, moulins = 0, granges = 0, batiments = { 130, 320 }, doublon = 75,
 	},
+	-- FAUBOURGS : l'avenue plantée qui relie les Portes au Grand Marché, maisons à jardin et vergers.
+	{
+		id = "faubourg_sud", genre = "ville", graine = "aureval-faubourg-s2",
+		centre = { x = -745, z = 890 }, rayon = 285, aplati = 0.95, contour = { 0.03, 0.05 },
+		place = { nom = "Place de la Halte", x = -765, z = 850, r = 34 },
+		familles = { ville = 1 }, exclus = {}, largeurs = { 20, 14, 10 },
+		publics = { "halle" },
+		axes = { "Grande Descente", "Avenue des Tilleuls" },
+		voies = {
+			{ nom = "Grande Descente", rang = 1, points = pts(-750, 1160, -725, 1070, -740, 960, -765, 850) },
+			{ nom = "Avenue des Tilleuls", rang = 1, points = pts(-765, 850, -750, 740, -720, 660, -735, 600) },
+			{ nom = "Rue des Vergers", rang = 2, points = pts(-765, 850, -850, 830, -940, 850) },
+			{ nom = "Rue des Potiers", rang = 2, points = pts(-765, 850, -670, 870, -580, 840) },
+		},
+		parvis = {}, parcs = { { nom = "Verger de la Halte", x = -865, z = 930, r = 32 } },
+		quartiers = {
+			{ id = "faubourg", x = -745, z = 890, styles = { "colombage", "marchand" }, ecart = 3.5, isole = 0, maille = { 130, 140 }, retrait = 4 },
+		},
+		fixes = {}, points = pts(-765, 850), frontDense = 0.6, camps = {},
+		champs = 0, moulins = 0, granges = 0, batiments = { 40, 140 }, doublon = 75,
+	},
+	{
+		id = "faubourg_nord", genre = "ville", graine = "aureval-faubourg-n2",
+		centre = { x = -725, z = 310 }, rayon = 290, aplati = 0.95, contour = { 0.04, 0.03 },
+		place = { nom = "Place des Tilleuls", x = -735, z = 340, r = 30 },
+		familles = { ville = 1 }, exclus = {}, largeurs = { 20, 14, 10 },
+		publics = {},
+		axes = { "Avenue des Tilleuls", "Grande Descente" },
+		voies = {
+			{ nom = "Avenue des Tilleuls", rang = 1, points = pts(-735, 600, -750, 520, -715, 430, -735, 340) },
+			{ nom = "Grande Descente", rang = 1, points = pts(-735, 340, -755, 240, -730, 130, -715, 20) },
+			{ nom = "Rue du Moulin Bas", rang = 2, points = pts(-735, 340, -830, 325, -920, 345) },
+			{ nom = "Rue des Brodeuses", rang = 2, points = pts(-735, 340, -640, 360, -550, 325) },
+		},
+		parvis = {}, parcs = { { nom = "Clos des Tilleuls", x = -640, z = 260, r = 30 } },
+		quartiers = {
+			{ id = "faubourg", x = -725, z = 310, styles = { "marchand", "colombage" }, ecart = 3, isole = 0, maille = { 125, 140 }, retrait = 4 },
+		},
+		fixes = {}, points = pts(-735, 340), frontDense = 0.6, camps = {},
+		champs = 0, moulins = 0, granges = 0, batiments = { 40, 140 }, doublon = 75,
+	},
 }
 -- stylua: ignore end
 

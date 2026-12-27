@@ -18,7 +18,8 @@ local function profil(points, hauteur, fixes)
 	local s, y = { 0 }, {}
 	for i = 1, n do
 		if i > 1 then
-			s[i] = s[i - 1] + VilleGeo.dist(points[i].x, points[i].z, points[i - 1].x, points[i - 1].z)
+			s[i] = s[i - 1]
+				+ VilleGeo.dist(points[i].x, points[i].z, points[i - 1].x, points[i - 1].z)
 		end
 		y[i] = hauteur(points[i].x, points[i].z)
 	end
@@ -62,7 +63,11 @@ function M.creer(lieu, hauteur)
 			end
 			local y = profil(points, doux, fixes)
 			for i, p in points do
-				index.ajouter(p.x, p.z, { x = p.x, z = p.z, y = y[i], demi = lieu.largeurs[voie.rang] / 2 })
+				index.ajouter(
+					p.x,
+					p.z,
+					{ x = p.x, z = p.z, y = y[i], demi = lieu.largeurs[voie.rang] / 2 }
+				)
 			end
 		end
 	end
@@ -94,6 +99,15 @@ function M.creer(lieu, hauteur)
 		end
 		return h
 	end
+end
+
+-- Sol commun à toute la ville : chaque lieu taille le sol laissé par les précédents. Les plans sont calculés dessus.
+function M.composer(lieux, hauteur)
+	local sol = hauteur
+	for _, lieu in lieux do
+		sol = M.creer(lieu, sol)
+	end
+	return sol
 end
 
 return M

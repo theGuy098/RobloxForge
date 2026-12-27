@@ -229,8 +229,18 @@ def profil(p, autres, pente_max=PENTE, attaches=()):
     pins = []
     for q in autres:
         ecart, k = cKDTree(q[:, :2]).query(p)
-        pins += [(i, q[k[i], 2]) for i in np.flatnonzero(ecart < 45)]
-    for i, v in [*pins, *attaches]:
+        pins += [(ecart[i], i, q[k[i], 2]) for i in np.flatnonzero(ecart < 45)]
+    for _, i, v in sorted(pins, reverse=True):  # le contact le plus serré a le dernier mot
+        y = np.clip(y, v - d[i], v + d[i])
+    if pins:  # sur le tronçon commun, exactement la même altitude ; l'écart restant s'efface en 200 studs
+        proche = {}
+        for e, i, v in sorted(pins, reverse=True):
+            proche[i] = v
+        i = np.array(sorted(proche))
+        reste = np.array([proche[j] for j in i]) - y[i]
+        m = np.abs(s[:, None] - s[None, i]).argmin(axis=1)
+        y = y + reste[m] * np.exp(-((s - s[i[m]]) / 130.0) ** 2)
+    for i, v in attaches:
         y = np.clip(y, v - d[i], v + d[i])
     return y, s, eau
 

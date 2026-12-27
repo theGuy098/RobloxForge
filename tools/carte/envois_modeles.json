@@ -11,6 +11,73 @@
    "sha256": "2864b3064c7f10bff9aa253b4c7b2b945a6e4c8951e9a4093ea4b93cc64db4ce",
    "triangles": 32182
   },
+  "brechemoulin/pile_de_sacs.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "a5d403ffb2ab3693c758ee5e57e232d5f6e07a7ba7af890252e1d3924e893a9a",
+   "triangles": 3402
+  },
+  "cote_derives/barque.glb": {
+   "envers": [
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 5.9 % de l'image montre l'envers, vue (1, 1, 0) : Wood (99 %), Trim (1 %)"
+   ],
+   "pieces": 3,
+   "sha256": "8682f42efbc52639236adc409b41b72980ff28abf26622b3c6a6d5bcd3b4f65f",
+   "triangles": 5282
+  },
+  "cote_derives/caisses.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "a3318d8ad7f232c3e175eae2a94f8692d9fc59e5d2d610eec4f8a9cd70d20527",
+   "triangles": 3129
+  },
+  "cote_derives/escalier.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "d1469c91304da99118db9ee18693105b3ed3fc107dbfb94a4648b9552615b8d1",
+   "triangles": 1464
+  },
+  "cote_derives/ponton.glb": {
+   "envers": [
+    "Moss",
+    "Trim",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 1.1 % de l'image montre l'envers, vue (0, 1, -1) : Wood (68 %), Trim (27 %), Moss (5 %)"
+   ],
+   "pieces": 3,
+   "sha256": "6e1b2359dced8c61265c2760f574bec07762f67caef041f8aa213abcf049686b",
+   "triangles": 5544
+  },
+  "cote_derives/quai_nu.glb": {
+   "envers": [
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 0.8 % de l'image montre l'envers, vue (0, 1, 0) : Stone (100 %)"
+   ],
+   "pieces": 3,
+   "sha256": "e7c7a812b1349fca4322f58f020fc75672f43644d1133c5c3ebc9d58330d3d61",
+   "triangles": 2010
+  },
+  "cote_derives/tonneaux.glb": {
+   "envers": [
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 2.0 % de l'image montre l'envers, vue (0, 1, -1) : Trim (100 %)"
+   ],
+   "pieces": 2,
+   "sha256": "19816cd7ccccf770cf273989450e45afad48503fa1b28fbb32a9323ad40714ed",
+   "triangles": 6952
+  },
   "cote_port/anse_chapelle.glb": {
    "envers": [
     "Accent",
@@ -488,6 +555,20 @@
    "pieces": 5,
    "sha256": "46fbe5c295798453bcb559ac52b474c32a93eb98d286252c72d5e025cd5a3968",
    "triangles": 22354
+  },
+  "val_daube_champs/muret_droit_16.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "51a4859567472dd2a8eb3df52ccd23c386365eb0f24b904385d2985f71d57dd7",
+   "triangles": 5364
+  },
+  "val_daube_champs/tas_de_bois.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "55fc46aef6135c894a19333e94965364063598448ec3720711fb9489117017c7",
+   "triangles": 9382
   },
   "val_daube_nature/colosse_bas.glb": {
    "envers": [

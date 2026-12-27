@@ -1,0 +1,73 @@
+{
+ "village": {
+  "operation": "f6cceb42-a0a1-4284-86db-38eeeb108335",
+  "id": "113049419970057",
+  "empreinte": "fcc95b1e54545e9b"
+ },
+ "bois": {
+  "operation": "22089b52-ba0e-43d2-87f1-f054f3197426",
+  "id": "LOCAL_bois",
+  "empreinte": "b7ff897d541e5b24"
+ },
+ "val": {
+  "operation": "f1503124-7e58-4c18-86f1-4fd970b0fd1b",
+  "id": "LOCAL_val",
+  "empreinte": "eaef69d566f2caff"
+ },
+ "continent": {
+  "operation": "a06dfc8d-3db4-4207-bb81-84adb5a8367a",
+  "id": "LOCAL_continent",
+  "empreinte": "b3c6dcd99cbd6bde"
+ },
+ "val_00": {
+  "operation": "0ad7131b-f587-4bdc-9e5a-c7e41aef3094",
+  "id": "LOCAL_val_00",
+  "empreinte": "01af834ed79efcd6"
+ },
+ "val_01": {
+  "operation": "87e5b9cb-89eb-4537-9e24-8ca5fd069911",
+  "id": "LOCAL_val_01",
+  "empreinte": "48ebd0fa1991b24f"
+ },
+ "val_02": {
+  "operation": "6f608e23-b328-48b3-8467-f8f97c8c4ad5",
+  "id": "LOCAL_val_02",
+  "empreinte": "abea33bc63607d33"
+ },
+ "val_10": {
+  "operation": "afa58458-db15-4b1a-ae80-7d5099f0288d",
+  "id": "LOCAL_val_10",
+  "empreinte": "ef0f9939b5bae067"
+ },
+ "val_11": {
+  "operation": "1d7cab8f-f996-4462-8341-c2fdee35db1c",
+  "id": "LOCAL_val_11",
+  "empreinte": "5c2bb0592a4a37fb"
+ },
+ "val_12": {
+  "operation": "4707bd23-7f01-4926-a1a7-ff8f6a84b95e",
+  "id": "LOCAL_val_12",
+  "empreinte": "f3c62457290e393c"
+ },
+ "val_20": {
+  "operation": "992d03fc-fc98-47cd-b5cd-e29e0ad3ea56",
+  "id": "LOCAL_val_20",
+  "empreinte": "f6b9abf8cbe2ffa0"
+ },
+ "val_21": {
+  "operation": "d050b599-77d1-4b5c-8ad1-b28949be7e96",
+  "id": "LOCAL_val_21",
+  "empreinte": "23cdc7b056447ded"
+ },
+ "val_22": {
+  "operation": "8af2c04d-a152-462c-9e59-7a1388edefbb",
+  "id": "LOCAL_val_22",
+  "empreinte": "53c6d0fd58ea4f96"
+ },
+ "cadre": {
+  "id": "LOCAL_cadre"
+ },
+ "icones": {
+  "id": "LOCAL_icones"
+ }
+}

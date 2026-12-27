@@ -13,15 +13,27 @@ export type Tuile = {
 
 -- stylua: ignore
 local tuiles: { Tuile } = {
-	{ id = "continent", image = "", x0 = -33000, z0 = -33000, cote = 66000, pixels = 1024 },
+	{ id = "continent", image = "rbxassetid://LOCAL_continent", x0 = -33000, z0 = -33000, cote = 66000, pixels = 1024 },
+	{ id = "val", image = "rbxassetid://LOCAL_val", x0 = -3700, z0 = 4000, cote = 6144, pixels = 1024 },
+	{ id = "val_00", image = "rbxassetid://LOCAL_val_00", x0 = -3000, z0 = 4500, cote = 2048, pixels = 1024 },
+	{ id = "val_01", image = "rbxassetid://LOCAL_val_01", x0 = -3000, z0 = 6100, cote = 2048, pixels = 1024 },
+	{ id = "val_02", image = "rbxassetid://LOCAL_val_02", x0 = -3000, z0 = 7700, cote = 2048, pixels = 1024 },
+	{ id = "val_10", image = "rbxassetid://LOCAL_val_10", x0 = -1300, z0 = 4500, cote = 2048, pixels = 1024 },
+	{ id = "val_11", image = "rbxassetid://LOCAL_val_11", x0 = -1300, z0 = 6100, cote = 2048, pixels = 1024 },
+	{ id = "val_12", image = "rbxassetid://LOCAL_val_12", x0 = -1300, z0 = 7700, cote = 2048, pixels = 1024 },
+	{ id = "val_20", image = "rbxassetid://LOCAL_val_20", x0 = 400, z0 = 4500, cote = 2048, pixels = 1024 },
+	{ id = "val_21", image = "rbxassetid://LOCAL_val_21", x0 = 400, z0 = 6100, cote = 2048, pixels = 1024 },
+	{ id = "val_22", image = "rbxassetid://LOCAL_val_22", x0 = 400, z0 = 7700, cote = 2048, pixels = 1024 },
+	{ id = "bois", image = "rbxassetid://LOCAL_bois", x0 = -2597, z0 = 5703, cote = 1024, pixels = 1024 },
+	{ id = "village", image = "rbxassetid://113049419970057", x0 = -764, z0 = 6580, cote = 1024, pixels = 1024 },
 }
 
 return {
 	tuiles = tuiles,
-	cadre = "",
+	cadre = "rbxassetid://LOCAL_cadre",
 	-- Planche d'icônes : place de chaque dessin, en cases de `cote` pixels.
 	icones = {
-		image = "",
+		image = "rbxassetid://LOCAL_icones",
 		cote = 128,
 		places = {
 			fleche = { 0, 0 },

@@ -28,6 +28,9 @@ for z = z0, z1, pas do
 end
 fs.writeFile(
 	a[1],
-	serde.encode("json", { x0 = x0, z0 = z0, pas = pas, nx = nx, nz = nz, h = h, eau = eau, route = route })
+	serde.encode(
+		"json",
+		{ x0 = x0, z0 = z0, pas = pas, nx = nx, nz = nz, h = h, eau = eau, route = route }
+	)
 )
 print(nx, nz)

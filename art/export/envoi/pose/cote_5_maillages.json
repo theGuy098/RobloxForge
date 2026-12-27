@@ -1,0 +1,12 @@
+{
+ "cote_port/quai_droit.glb": "ba0eaa2465c138d07d0f1337c144638408f05b53618806fc20f5358500f19e36",
+ "cote_port/quai_coin.glb": "34811f74171403d95512a1cd7892a95dc646eb1d12a49c0ca4ce92e44eeba643",
+ "cote_port/quai_escalier.glb": "cd21c6476c77bfec8b8c2859351b4565f3228534c8214062a906090879743bb1",
+ "cote_port/quai_cale.glb": "dddc73ff76d948fc650d149fc6dbaf89ed6c8196efceaf26dfe0846ad64e8323",
+ "cote_port/chaine_tour_treuil.glb": "94af699bfb162c54e2e9546f74e2eb114c6c5ff04222c1c5665ab344e857ba63",
+ "cote_port/chaine_tour_cloche.glb": "591835253f5142c3f9141c66ef422c8bf4ed831c9ede9ae011903e174e4bfb5f",
+ "cote_port/chaine_travee.glb": "883b53b7f084064750560d047486af79d9c3e91d741d65858e87b5560ee69f6e",
+ "cote_port/semaphore_tour.glb": "b8d751f27bc195bac4c0ba09fb699adc0835d754d69b88fb1cd97352ad6c1826",
+ "cote_port/semaphore_regulateur.glb": "3902e8c1d2cfc708cda4cb9f29134a65436a77ca621de2a090d1f00ba86e3c11",
+ "cote_port/semaphore_indicateur.glb": "fdc12aeb2b71d9367266a226bcf704b10b43516a8bc5f1bf86bf4c1715517222"
+}

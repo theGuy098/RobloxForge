@@ -35,6 +35,7 @@ VOLCAN = {"x": 11000.0, "z": 5250.0, "haut": 2350.0, "large": 1750.0, "levre": 3
 PELERINS = {"bas": (11000.0, -19390.0, 220.0), "haut": (11060.0, -17110.0, 2000.0), "demi": 470.0}  # x, z, y du versant
 CATHEDRALE_Y = 2000.0          # au-dessus de la mer de nuages (1 400 à 1 600)
 BIBLIOTHEQUE_Y = 103.0         # altitude officielle du quartier des Savoirs
+COLS_BAS = {"pas_des_roseaux": 560.0, "col_gele": 300.0}  # altitude du chemin au col (studs)
 PENTE_ROUTE = 0.11             # pente du couloir ménagé pour une route ; la route elle-même peut monter à 0,16
 DUNES = {"part": 0.29, "longueur": 430.0, "hauteur": 40.0, "vent": math.radians(28)}  # part de la Mer de Sable
 MESAS = {"palier": 95.0, "part": 0.55}  # hauteur d'une table de grès (studs), part des Steppes d'Ocre qui en porte
@@ -102,7 +103,7 @@ def retoucher(h, c):
 
     fige = np.load(os.path.join(ICI, "val_daube_fige.npz"))
     zx0, zx1, zz0, zz1 = fige["zone"]
-    libre = lisse01(135.0, 1100.0, rectangle((zx0 + zx1) / 2, (zz0 + zz1) / 2, zx1 - zx0, zz1 - zz0))
+    libre = lisse01(135.0, 1100.0, np.maximum(np.abs(xw - (zx0 + zx1) / 2) - (zx1 - zx0) / 2, np.abs(zw - (zz0 + zz1) / 2) - (zz1 - zz0) / 2))
     fleuves = np.vstack([np.column_stack([c["river_paths"][k] * JEU, c["river_bed"][k] * JEU]) for k in c["river_paths"]])
     d_eau, k_eau = plus_proche(fleuves[:, :2])  # un point de fleuve tous les 50 studs
     lit = fleuves[k_eau, 2]
@@ -130,6 +131,7 @@ def retoucher(h, c):
         vers = np.minimum(y, np.where(lire(d_lac, *(p * JEU).T) < 60, y, lire(creux, *(p * JEU).T) - 3.0))
         vers = np.maximum(np.minimum.accumulate(ndi.gaussian_filter1d(vers, 2, mode="nearest")), y[-1])
         pas = np.hypot(*np.diff(p * JEU, axis=0).T)
+        vers = np.where(lire(d_lac, *(p * JEU).T) < 150, y, vers)
         for i in range(1, len(vers)):  # une cascade, pas un gouffre : la sortie d'un lac garde sa rive
             vers[i] = max(vers[i], vers[i - 1] - 0.16 * pas[i - 1])
         c["river_bed"][nom] = np.minimum(vers, y) / JEU
@@ -254,6 +256,10 @@ def retoucher(h, c):
         p = courbe(r["points"][:5] if montee else r["points"], 40.0)
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
         y = profil_doux(lire(cible, p[:, 0], p[:, 1]), s, PENTE_ROUTE)
+        for col in OFFICIEL["cols"]:  # cols taillés par relief.py : la route n'en remonte pas le fond
+            k = int(np.hypot(p[:, 0] - col["x"], p[:, 1] - col["z"]).argmin())
+            if col["id"] in COLS_BAS and np.hypot(p[k, 0] - col["x"], p[k, 1] - col["z"]) < 700:
+                y = np.minimum(y, COLS_BAS[col["id"]] + PENTE_ROUTE * 1.3 * np.abs(s - s[k]))
         if montee:  # la Montée arrive au pied de son versant
             y = np.clip(y, PELERINS["bas"][2] - 0.13 * (s[-1] - s), PELERINS["bas"][2] + 0.13 * (s[-1] - s))
         for q in trajets:  # une route qui en rejoint une autre la rejoint à son altitude

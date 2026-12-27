@@ -119,6 +119,70 @@ return function()
 			expect(file.nombre).to.equal(1)
 		end)
 
+		it("refuse les positions impossibles sans jamais boucler", function()
+			local file = File.new(Data)
+			local nan, inf = 0 / 0, math.huge
+			local clock = os.clock()
+			for _, v in { nan, inf, -inf, 1e9, -1e9, 1e308 } do
+				for _, p in { { v, 0 }, { 0, v }, { v, v } } do
+					expect(File.plausible(Data, p[1], p[2])).to.equal(false)
+					expect(File.pret(file, p[1], p[2], 8)).to.equal(false)
+					expect(#File.classer(file, { { x = p[1], z = p[2], vx = 0, vz = 0 } }, {}, 0)).to.equal(
+						0
+					)
+					local voyage = { { x = p[1], z = p[2], rayon = 320 } }
+					expect(#File.classer(file, {}, voyage, 0)).to.equal(0)
+				end
+				-- Position honnête, vitesse ou rayon truqués.
+				local truque = { { x = 10000, z = -10000, vx = v, vz = nan } }
+				expect(#File.classer(file, truque, {}, 0) < 400).to.equal(true)
+				File.pret(file, 10000, -10000, v)
+				expect(#File.classer(file, {}, { { x = 10000, z = 0, rayon = v } }, 0) < 1200).to.equal(
+					true
+				)
+			end
+			expect(os.clock() - clock < 0.5).to.equal(true)
+		end)
+
+		it(
+			"borne le travail quand des joueurs sautent d'un bord à l'autre à chaque passage",
+			function()
+				local file = File.new(Data)
+				local pire = 0
+				for passage = 1, 60 do
+					local joueurs = {}
+					for j = 1, 50 do
+						local signe = if (passage + j) % 2 == 0 then 1 else -1
+						table.insert(joueurs, {
+							x = signe * (Data.bord - j * 137),
+							z = -signe * (j * 1301 % Data.bord),
+							vx = signe * 1e5,
+							vz = 0,
+						})
+					end
+					local clock = os.clock()
+					local liste = File.classer(file, joueurs, {}, passage * Data.replanifier)
+					File.ajuster(file, #liste * 0.03 / (Data.budget * 60))
+					-- Le service écrit au plus ce que son budget permet : le saut n'en ajoute pas.
+					for rang = 1, math.min(8, #liste) do
+						File.poser(file, liste[rang].i, liste[rang].k, passage * Data.replanifier)
+					end
+					File.perimes(file, joueurs, {}, passage * Data.replanifier)
+					pire = math.max(pire, os.clock() - clock)
+					expect(#liste <= 6000).to.equal(true)
+				end
+				expect(file.nombre <= 60 * 8).to.equal(true)
+				-- Un passage a lieu deux fois par seconde ; Lune et la machine chargée comptent double.
+				expect(pire < 0.05).to.equal(true)
+				print(
+					string.format(
+						"      pire passage, 50 joueurs qui sautent : %.1f ms",
+						pire * 1000
+					)
+				)
+			end
+		)
+
 		it("raccorde deux morceaux voisins à la même surface que la carte", function()
 			local x0, z0 = -1024, -7040
 			local a = batir({ x0 = x0, x1 = x0 + 128, z0 = z0, z1 = z0 + 128 })

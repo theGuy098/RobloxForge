@@ -23,6 +23,8 @@ local TENU = "TerrainContinentTenu"
 local ENTREE_MARGE = 6 -- hauteur ajoutée quand un joueur est reposé sur un sol écrit sous lui (studs)
 local SOUS_LE_SOL = 12 -- plus bas que le sol d'autant : le joueur est tombé avant l'écriture (studs)
 
+local ALTITUDE_MIN, ALTITUDE_MAX = -2000, 20000 -- hors de là, la position d'un joueur n'est pas croyable (studs)
+
 type Ouvrage = {
 	i: number,
 	k: number,
@@ -41,6 +43,7 @@ export type Mesures = {
 	calculMs: number, -- coût moyen d'un morceau
 	ecritureMs: number, -- dont l'appel à WriteVoxelChannels
 	pireImageMs: number, -- plus longue image de travail
+	refus: number, -- positions impossibles ramenées au dernier point sûr
 	retards: number, -- fois où un joueur est arrivé avant son sol
 }
 
@@ -65,8 +68,11 @@ local mesures: Mesures = {
 	calculMs = 0,
 	ecritureMs = 0,
 	pireImageMs = 0,
+	refus = 0,
 	retards = 0,
 }
+-- Dernier endroit où chaque joueur avait un sol sous lui.
+local surs: { [Player]: CFrame } = setmetatable({}, { __mode = "k" }) :: any
 local ecritureTotale, calculTotal = 0, 0
 
 local function racine(player: Player): BasePart?
@@ -75,11 +81,17 @@ local function racine(player: Player): BasePart?
 	return if root and root:IsA("BasePart") then root else nil
 end
 
+-- Position utilisable d'un joueur, ou nil. Le client commande la physique de son personnage : tout peut arriver ici.
+local function croyable(root: BasePart): boolean
+	local p = root.Position
+	return File.plausible(Data, p.X, p.Z) and p.Y > ALTITUDE_MIN and p.Y < ALTITUDE_MAX
+end
+
 local function positions(): { File.Joueur }
 	local liste: { File.Joueur } = {}
 	for _, player in Players:GetPlayers() do
 		local root = racine(player)
-		if root then
+		if root and croyable(root) then
 			local p, v = root.Position, root.AssemblyLinearVelocity
 			table.insert(liste, { x = p.X, z = p.Z, vx = v.X, vz = v.Z })
 		end
@@ -181,6 +193,14 @@ local function tenir()
 		if not root then
 			continue
 		end
+		if not croyable(root) then
+			local retour = surs[player] or CFrame.new(Data.repli.x, Data.repli.y, Data.repli.z)
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.AssemblyAngularVelocity = Vector3.zero;
+			(root.Parent :: Model):PivotTo(retour)
+			mesures.refus += 1
+			continue
+		end
 		local p = root.Position
 		local pret = File.pret(f, p.X, p.Z, 8)
 		if not pret and not root.Anchored then
@@ -197,6 +217,8 @@ local function tenir()
 			root.AssemblyLinearVelocity = Vector3.zero
 			root:SetAttribute(TENU, nil)
 			root.Anchored = false
+		elseif pret then
+			surs[player] = CFrame.new(p)
 		end
 	end
 end
@@ -290,6 +312,9 @@ function TerrainContinent.preparer(x: number, z: number): boolean
 	local f = file
 	if not connection or not f then
 		return true
+	end
+	if not File.plausible(Data, x, z) then
+		return false
 	end
 	if File.pret(f, x, z, Data.passeurRayon) then
 		return true

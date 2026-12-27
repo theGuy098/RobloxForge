@@ -41,6 +41,7 @@ export type Reglages = {
 	vitesseMonture: number,
 	passeurRayon: number,
 	passeurDelai: number,
+	repli: { x: number, y: number, z: number },
 	fond: number,
 	sommet: number,
 	retraitsParPlan: number,
@@ -71,6 +72,7 @@ local Data: Reglages = {
 	vitesseMonture = 35,
 	passeurRayon = 320, -- sol prêt autour de l'arrivée avant d'ouvrir les yeux du voyageur
 	passeurDelai = 10,
+	repli = { x = -250, y = 80, z = 7150 }, -- place du Val d'Aube : retour d'un joueur sans aucun point sûr connu
 	fond = -512, -- tranche effacée quand un morceau part : du fond marin au plus haut sommet
 	sommet = 3072,
 	retraitsParPlan = 6, -- morceaux effacés au plus par passage : effacer coûte autant qu'écrire

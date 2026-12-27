@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENTREE, SORTIE = map(pathlib.Path, sys.argv[1:3])
 T, SUR = 1400, 2
-TITRES = {"portes": "Quartier des Portes", "grand_marche": "Grand Marché", "enclumes": "Quartier des Enclumes"}
+TITRES = {"portes": "Quartier des Portes", "grand_marche": "Grand Marché", "enclumes": "Quartier des Enclumes", "faubourg_sud": "Faubourg de la Halte", "faubourg_nord": "Faubourg des Tilleuls"}
 TOITS = {"colombage": "#b5563c", "marchand": "#3f8f7c", "forge": "#6b5a6e", "noble": "#4d6fb0"}
 STYLE = {b["id"]: b["style"] for b in json.load(open("art/export/premium/villes/ville.json", encoding="utf8"))["batiments"]}
 

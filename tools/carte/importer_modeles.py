@@ -467,4 +467,5 @@ def main():
     return poser(o.cibles[0])
 
 
-i
+if __name__ == "__main__":
+    sys.exit(main())
