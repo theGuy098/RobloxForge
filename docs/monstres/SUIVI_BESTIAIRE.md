@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 48 sur 127
+# Monstres des fiches prêts à installer : 52 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -52,3 +52,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `jeune_wyverne` | Steppes d'Ocre et cimes | commun | Volant | 5 | 3569 | 9 | morsure, bondissant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/jeune_wyverne.png), [poses](../../art/preview/bestiaire/jeune_wyverne_poses.jpg) | 27/12 |  |
 | `bouquetin_gravelame` | Steppes d'Ocre et cimes | commun | Quadrupede | 5.5 | 4078 | 21 | corne, bondissant, onde, bond | celles du jeu | [planche](../../art/preview/bestiaire/bouquetin_gravelame.png), [poses](../../art/preview/bestiaire/bouquetin_gravelame_poses.jpg) | 27/12 |  |
 | `belier_foudre` | Steppes d'Ocre et cimes | elite | Quadrupede | 8 | 7276 | 22 | corne, bondissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/belier_foudre.png), [poses](../../art/preview/bestiaire/belier_foudre_poses.jpg) | 27/12 |  |
+| `griffon_bourrasque` | Steppes d'Ocre et cimes | rare | Quadrupede | 6 | 5638 | 22 | griffes, trot, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/griffon_bourrasque.png), [poses](../../art/preview/bestiaire/griffon_bourrasque_poses.jpg) | 27/12 |  |
+| `djinn_des_tempetes` | Steppes d'Ocre et cimes | boss | Flottant | 12 | 9837 | 10 | coup_poing, glissant, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/djinn_des_tempetes.png), [poses](../../art/preview/bestiaire/djinn_des_tempetes_poses.jpg) | 27/12 |  |
+| `lancier_drakeide` | Steppes d'Ocre et cimes | rare | BipedeBestial | 7 | 5886 | 21 | lame, standard, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/lancier_drakeide.png), [poses](../../art/preview/bestiaire/lancier_drakeide_poses.jpg) | 27/12 |  |
+| `pegase_foudroye` | Steppes d'Ocre et cimes | rare | Quadrupede | 6.5 | 5974 | 28 | ecrasement, trot, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/pegase_foudroye.png), [poses](../../art/preview/bestiaire/pegase_foudroye_poses.jpg) | 27/12 |  |

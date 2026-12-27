@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 48 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 52 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -60,6 +60,11 @@ return {
 	crevette_de_corail = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
+	djinn_des_tempetes = {
+		lueur_eclair = { 1, 0.8471, 0.2392, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_oeil = { 0.9176, 0.9647, 1, "Neon", 0 },
+	},
 	docteur_corbin = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_fumee = { 0.498, 0.8784, 0.251, "Neon", 0 },
@@ -94,6 +99,9 @@ return {
 		lueur_bulle = { 0.8471, 1, 0.949, "Neon", 0 },
 		lueur_liquide = { 0.2824, 0.9098, 0.7059, "Neon", 0 },
 	},
+	griffon_bourrasque = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
 	guerrier_crocodile = {
 		lueur = { 0.3255, 0.8784, 0.7529, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -121,6 +129,10 @@ return {
 		lueur_gemme = { 0.2471, 0.8784, 0.7725, "Neon", 0 },
 		lueur_flamme = { 1, 0.7608, 0.2275, "Neon", 0 },
 	},
+	lancier_drakeide = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.7882, 0.2353, "Neon", 0 },
+	},
 	lanterne_des_abysses = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.2196, 0.8824, 0.8157, "Neon", 0 },
@@ -139,6 +151,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_pollen = { 1, 0.7882, 0.2353, "Neon", 0 },
 		lueur_oeil = { 1, 0.7882, 0.2353, "Neon", 0 },
+	},
+	pegase_foudroye = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_azur = { 0.3608, 0.8824, 1, "Neon", 0 },
+		lueur_eclair = { 1, 0.8235, 0.2471, "Neon", 0 },
 	},
 	poisson_globe = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

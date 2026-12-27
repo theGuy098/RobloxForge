@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 48 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 52 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -150,6 +150,18 @@ return {
 			effet = "repousse",
 		},
 	},
+	djinn_des_tempetes = {
+		m1 = "coup_poing",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "etourdit",
+		},
+	},
 	docteur_corbin = {
 		m1 = "ecrasement",
 		allure = "standard",
@@ -228,6 +240,17 @@ return {
 			variante = "bond",
 		},
 	},
+	griffon_bourrasque = {
+		m1 = "griffes",
+		allure = "trot",
+		cone = {
+			variante = "onde",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	guerrier_crocodile = {
 		m1 = "lame",
 		allure = "lourd",
@@ -294,6 +317,18 @@ return {
 			variante = "ruee",
 		},
 	},
+	lancier_drakeide = {
+		m1 = "lame",
+		allure = "standard",
+		cone = {
+			variante = "balayage",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "saignement",
+		},
+	},
 	lanterne_des_abysses = {
 		m1 = "morsure",
 		allure = "glissant",
@@ -337,6 +372,18 @@ return {
 		},
 		charge = {
 			variante = "bond",
+		},
+	},
+	pegase_foudroye = {
+		m1 = "ecrasement",
+		allure = "trot",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "etourdit",
 		},
 	},
 	poisson_globe = {

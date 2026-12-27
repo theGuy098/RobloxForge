@@ -1209,5 +1209,104 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "griffon_bourrasque",
+  "nom": "GRIFFON BOURRASQUE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 5638,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "trot",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "djinn_des_tempetes",
+  "nom": "ZÉPHYRION",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 12,
+  "triangles": 9837,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "lancier_drakeide",
+  "nom": "LANCIER DRAKÉIDE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "BipedeBestial",
+  "hauteur": 7,
+  "triangles": 5886,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "saignement"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "pegase_foudroye",
+  "nom": "PÉGASE FOUDROYÉ",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 6.5,
+  "triangles": 5974,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "trot",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]
