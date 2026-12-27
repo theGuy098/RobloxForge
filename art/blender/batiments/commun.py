@@ -273,7 +273,7 @@ class Batiment:
         modules = [("Base", "\n".join(base))]
         poses, cols = {}, {}
         for nom, x, y, z, rot, e in self.placements:
-            poses.setdefault(self.secteur(x, y), []).append((nom, ",".join(map(n, (x, z, -y, rot, e)))))
+            poses.setdefault(self.secteur(x, y), []).append((nom, ",".join([*map(n, (x, z, -y, rot)), n(e, 4)])))
         for c, t, rz, p, s in self.toutes_collisions():
             cols.setdefault(s, []).append(
                 ",".join(map(n, (c[0], c[2], -c[1], t[0], t[2], t[1], math.degrees(rz), math.degrees(p)))))
@@ -518,8 +518,8 @@ def _coins(me):
     return [co.min(0), co.max(0)]
 
 
-def _nombre(v):
-    s = f"{v:.2f}".rstrip("0").rstrip(".")
+def _nombre(v, d=2):
+    s = f"{v:.{d}f}".rstrip("0").rstrip(".")
     return "0" if s in ("-0", "") else s
 
 
