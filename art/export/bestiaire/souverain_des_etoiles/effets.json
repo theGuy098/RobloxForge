@@ -1,0 +1,22 @@
+{
+ "attack_souverain_des_etoiles": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "MainD", "texture": "spark", "size": 1.56, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]},
+  {"kind": "burst", "anchor": "weapon", "joint": "MainD", "repere": "impact", "texture": "spark", "size": 0.91, "duration": 0.5, "count": 18, "speed": 8, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]}
+ ]},
+ "special_souverain_des_etoiles": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 19.5, "duration": 0.6, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "orb", "size": 1.04, "duration": 0.8, "count": 30, "speed": 10, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]}
+ ]},
+ "death_souverain_des_etoiles": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "spark", "size": 1.56, "duration": 1.2, "count": 27, "speed": 5, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "spark", "size": 0.91, "duration": 1.6, "count": 18, "speed": 3, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]}
+ ]},
+ "aura_souverain_des_etoiles": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "spark", "size": 0.45, "duration": 2.4, "count": 12, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]}
+ ]},
+ "ultimate_souverain_des_etoiles": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 30, "duration": 0.9, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]},
+  {"kind": "column", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 13, "duration": 1.2, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "spark", "size": 1.3, "duration": 1.2, "count": 40, "speed": 16, "offset": [0, 0, 0], "color": [255, 213, 79], "color2": [224, 64, 251]}
+ ]}
+}

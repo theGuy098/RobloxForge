@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 123 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 127 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -451,6 +451,17 @@ return {
 			variante = "bond",
 		},
 	},
+	gardienne_des_balances = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	gargouille_vitrail = {
 		m1 = "griffes",
 		allure = "lourd",
@@ -727,6 +738,17 @@ return {
 		},
 		charge = {
 			variante = "bond",
+		},
+	},
+	lion_solaire = {
+		m1 = "griffes",
+		allure = "standard",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	loup_devoreur_dhiver = {
@@ -1140,6 +1162,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	seraphel = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	serpent_a_plumes_solaire = {
 		m1 = "morsure",
 		allure = "rampant",
@@ -1179,6 +1212,17 @@ return {
 		cone = {
 			variante = "tourbillon",
 			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	souverain_des_etoiles = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "rayon",
+			effet = "etourdit",
 		},
 		charge = {
 			variante = "ruee",

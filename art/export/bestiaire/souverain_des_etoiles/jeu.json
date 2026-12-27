@@ -1,0 +1,17 @@
+{
+ "id": "souverain_des_etoiles",
+ "morphotype": "Bipede",
+ "taille": 13,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

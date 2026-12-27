@@ -3016,5 +3016,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "lion_solaire",
+  "nom": "LION SOLAIRE AURION",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.5,
+  "triangles": 5120,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "standard",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gardienne_des_balances",
+  "nom": "GARDIENNE DES BALANCES",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 8,
+  "triangles": 7469,
+  "pieces": 13,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "seraphel",
+  "nom": "SÉRAPHEL",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 12,
+  "triangles": 13311,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "souverain_des_etoiles",
+  "nom": "ASTRALIS",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 13,
+  "triangles": 13885,
+  "pieces": 31,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

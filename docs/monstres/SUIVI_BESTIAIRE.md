@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 123 sur 127
+# Monstres des fiches prêts à installer : 127 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -127,3 +127,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `sablier_errant` | Grande Bibliothèque, Cathédrale et cryptes | elite | Flottant | 6 | 5002 | 6 | griffes, glissant, jet, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sablier_errant.png), [poses](../../art/preview/bestiaire/sablier_errant_poses.jpg) | 27/12 |  |
 | `scribe_constelle` | Grande Bibliothèque, Cathédrale et cryptes | rare | Flottant | 7 | 4675 | 11 | lame, glissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scribe_constelle.png), [poses](../../art/preview/bestiaire/scribe_constelle_poses.jpg) | 27/12 |  |
 | `tisseuse_de_reves` | Grande Bibliothèque, Cathédrale et cryptes | boss | Flottant | 13 | 10371 | 9 | griffes, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/tisseuse_de_reves.png), [poses](../../art/preview/bestiaire/tisseuse_de_reves_poses.jpg) | 27/12 |  |
+| `lion_solaire` | Confins Brisés et Fêlure | elite | Quadrupede | 5.5 | 5120 | 28 | griffes, standard, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/lion_solaire.png), [poses](../../art/preview/bestiaire/lion_solaire_poses.jpg) | 27/12 |  |
+| `gardienne_des_balances` | Confins Brisés et Fêlure | elite | Flottant | 8 | 7469 | 13 | lame, glissant, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/gardienne_des_balances.png), [poses](../../art/preview/bestiaire/gardienne_des_balances_poses.jpg) | 27/12 |  |
+| `seraphel` | Grande Bibliothèque, Cathédrale et cryptes | boss | Flottant | 12 | 13311 | 21 | griffes, glissant, rayon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/seraphel.png), [poses](../../art/preview/bestiaire/seraphel_poses.jpg) | 27/12 |  |
+| `souverain_des_etoiles` | Confins Brisés et Fêlure | boss | Bipede | 13 | 13885 | 31 | lame, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/souverain_des_etoiles.png), [poses](../../art/preview/bestiaire/souverain_des_etoiles_poses.jpg) | 27/12 |  |

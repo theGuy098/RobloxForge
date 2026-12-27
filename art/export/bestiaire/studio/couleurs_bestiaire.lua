@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 123 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 127 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -187,6 +187,11 @@ return {
 	gardien_jade = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
+	gardienne_des_balances = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_braise = { 1, 0.3922, 0.4706, "Neon", 0 },
+		lueur_cyan = { 0.6235, 0.9686, 1, "Neon", 0 },
+	},
 	gargouille_vitrail = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.9569, 0.949, 1, "Neon", 0 },
@@ -302,6 +307,11 @@ return {
 	lievre_givrepointe = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.6235, 0.9529, 1, "Neon", 0 },
+	},
+	lion_solaire = {
+		lueur_feu = { 1, 0.8314, 0.3529, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_cyan = { 0.3725, 0.8471, 1, "Neon", 0 },
 	},
 	loup_devoreur_dhiver = {
 		lueur_rune = { 0.498, 0.9137, 1, "Neon", 0 },
@@ -473,6 +483,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.498, 0.8588, 1, "Neon", 0 },
 	},
+	seraphel = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_cyan = { 0.498, 0.9412, 1, "Neon", 0 },
+		lueur_rose = { 1, 0.2392, 0.498, "Neon", 0 },
+	},
 	serpent_a_plumes_solaire = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
@@ -488,6 +503,13 @@ return {
 	sorciere_des_vases = {
 		lueur = { 0.6157, 1, 0.3412, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	souverain_des_etoiles = {
+		lueur_blanc = { 0.9608, 0.9686, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_cyan = { 0.502, 0.8706, 0.9176, "Neon", 0 },
+		lueur_orange = { 1, 0.8118, 0.7529, "Neon", 0 },
+		lueur_rose = { 0.8784, 0.251, 0.9843, "Neon", 0 },
 	},
 	souverain_des_fosses = {
 		lueur = { 0.4118, 1, 0.9412, "Neon", 0 },
