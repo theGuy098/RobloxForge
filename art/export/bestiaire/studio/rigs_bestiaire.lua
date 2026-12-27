@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 58 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 59 monstres.
 -- Articulations et maillages, comme rigs_fiches.lua, plus `squelette` (articulations ajoutées comprises). 1 unité = 1 stud.
 return {
 	abeille_ouvriere = {
@@ -3797,6 +3797,77 @@ return {
 			},
 			Tete = {
 				peau = { 0, -2.0864, 1.9556 },
+			},
+		},
+	},
+	raie_des_dunes = {
+		morphotype = "Volant",
+		hauteur = 4,
+		style = "piqure",
+		allure = "glissant",
+		squelette = {
+			{ "Corps", "Racine" },
+			{ "Tete", "Corps" },
+			{ "AileG", "Corps" },
+			{ "AileD", "Corps" },
+			{ "SerreG", "Corps" },
+			{ "SerreD", "Corps" },
+			{ "Queue1", "Corps" },
+			{ "BoutAileG", "AileG" },
+			{ "BoutAileD", "AileD" },
+			{ "Queue2", "Queue1" },
+			{ "Machoire", "Tete" },
+		},
+		pivots = {
+			Racine = { 0, 0, 0 },
+			Corps = { 0, -1.273, 1.1548 },
+			Tete = { 0, -2.2157, 1.2138 },
+			AileG = { 1.5909, -1.3908, 1.1548 },
+			AileD = { -1.5909, -1.3908, 1.1548 },
+			SerreG = { 0.766, 0.3768, 0.9192 },
+			SerreD = { -0.766, 0.3768, 0.9192 },
+			Queue1 = { 0, 0.7303, 1.1548 },
+			BoutAileG = { 3.7709, -1.0373, 1.2138 },
+			BoutAileD = { -3.7709, -1.0373, 1.2138 },
+			Queue2 = { 0, 2.4979, 1.6851 },
+			Machoire = { 0, -2.2157, 1.0959 },
+		},
+		parties = {
+			AileD = {
+				peau = { -2.5696, -1.2514, 1.321 },
+			},
+			AileG = {
+				peau = { 2.5696, -1.2514, 1.321 },
+			},
+			BoutAileD = {
+				peau = { -5.2439, -1.1139, 2.1842 },
+			},
+			BoutAileG = {
+				peau = { 5.2439, -1.1139, 2.1842 },
+			},
+			Corps = {
+				lueur = { 0, -0.7645, 2.7483 },
+				peau = { 0, -0.7376, 1.8408 },
+			},
+			Machoire = {
+				peau = { 0, -2.896, 0.7362 },
+			},
+			Queue1 = {
+				peau = { 0, 1.7099, 1.3186 },
+			},
+			Queue2 = {
+				lueur = { 0, 4.0446, 3.3445 },
+				peau = { 0, 3.491, 2.7544 },
+			},
+			SerreD = {
+				peau = { -0.9722, 0.7303, 0.865 },
+			},
+			SerreG = {
+				peau = { 0.9722, 0.7303, 0.865 },
+			},
+			Tete = {
+				lueur = { 0, -3.7243, 2.5503 },
+				peau = { 0, -3.1047, 1.5998 },
 			},
 		},
 	},

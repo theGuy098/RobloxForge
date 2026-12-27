@@ -1,0 +1,17 @@
+{
+ "id": "raie_des_dunes",
+ "morphotype": "Volant",
+ "taille": 4,
+ "rang": "rare",
+ "style": {
+  "m1": "piqure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "balayage",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

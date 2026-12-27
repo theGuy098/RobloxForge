@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 58 sur 127
+# Monstres des fiches prêts à installer : 59 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -62,3 +62,4 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `chacal_sentinelle` | Mer de Sable | commun | BipedeBestial | 6.5 | 4548 | 20 | lame, standard, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/chacal_sentinelle.png), [poses](../../art/preview/bestiaire/chacal_sentinelle_poses.jpg) | 27/12 |  |
 | `vautour_couronne` | Mer de Sable | commun | Volant | 6 | 3356 | 9 | bec, bondissant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/vautour_couronne.png), [poses](../../art/preview/bestiaire/vautour_couronne_poses.jpg) | 27/12 |  |
 | `cobra_oracle` | Mer de Sable | rare | Serpentiforme | 6 | 4202 | 13 | morsure, rampant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/cobra_oracle.png), [poses](../../art/preview/bestiaire/cobra_oracle_poses.jpg) | 27/12 |  |
+| `raie_des_dunes` | Mer de Sable | rare | Volant | 4 | 4734 | 14 | piqure, glissant, balayage, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/raie_des_dunes.png), [poses](../../art/preview/bestiaire/raie_des_dunes_poses.jpg) | 27/12 |  |

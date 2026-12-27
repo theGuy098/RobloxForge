@@ -1452,5 +1452,29 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "raie_des_dunes",
+  "nom": "RAIE DES DUNES",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Volant",
+  "hauteur": 4,
+  "triangles": 4734,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "balayage",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]
