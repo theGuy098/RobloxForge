@@ -1,0 +1,30 @@
+{
+ "id": "vautour_couronne",
+ "morphotype": "Volant",
+ "rang": "commun",
+ "hauteur": 6,
+ "triangles": 3356,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 2.2364, 0.7509], "c0": [0.0, 2.2364, 0.7509]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 3.0746, -0.0873], "c0": [0.0, 0.8382, -0.8382]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.8382, 2.9267, 0.5537], "c0": [-0.8382, 0.6903, -0.1972]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.8382, 2.9267, 0.5537], "c0": [0.8382, 0.6903, -0.1972]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.5423, 1.201, 0.603], "c0": [-0.5423, -1.0354, -0.1479]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.5423, 1.201, 0.603], "c0": [0.5423, -1.0354, -0.1479]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-1.8242, 2.6309, 0.8988], "c0": [-0.986, -0.2958, 0.3451]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [1.8242, 2.6309, 0.8988], "c0": [0.986, -0.2958, 0.3451]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_vautour_couronne__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 232, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [1.5294, 2.196, 0.8854], "taille": [1.9428, 2.2138, 1.4179]},
+  {"nom": "Monstre_vautour_couronne__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 232, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [-1.5294, 2.196, 0.8854], "taille": [1.9428, 2.2138, 1.4179]},
+  {"nom": "Monstre_vautour_couronne__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 143, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [2.5722, 1.8914, 1.1318], "taille": [1.886, 2.3896, 0.7855]},
+  {"nom": "Monstre_vautour_couronne__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 143, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [-2.5722, 1.8914, 1.1318], "taille": [1.886, 2.3896, 0.7855]},
+  {"nom": "Monstre_vautour_couronne__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 334, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [0.0, 2.2047, 1.0263], "taille": [2.0116, 2.1653, 3.4209]},
+  {"nom": "Monstre_vautour_couronne__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 360, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [0.6097, 0.9931, 0.3367], "taille": [0.882, 1.9862, 1.6566]},
+  {"nom": "Monstre_vautour_couronne__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 360, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [-0.6097, 0.9931, 0.3367], "taille": [0.882, 1.9862, 1.6566]},
+  {"nom": "Monstre_vautour_couronne__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 90, "materiau": "Neon", "couleur": [83, 208, 224], "centre": [0.182, 5.4294, -0.4151], "taille": [0.871, 0.4269, 0.6277]},
+  {"nom": "Monstre_vautour_couronne__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1462, "materiau": "SmoothPlastic", "texture": "vautour_couronne.png", "centre": [0.0065, 4.367, -0.9557], "taille": [1.8877, 3.266, 3.562]}
+ ]
+}

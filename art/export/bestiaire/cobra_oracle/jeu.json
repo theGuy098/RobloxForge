@@ -1,0 +1,17 @@
+{
+ "id": "cobra_oracle",
+ "morphotype": "Serpentiforme",
+ "taille": 6,
+ "rang": "rare",
+ "style": {
+  "m1": "morsure",
+  "allure": "rampant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

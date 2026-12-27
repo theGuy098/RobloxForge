@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 55 sur 127
+# Monstres des fiches prêts à installer : 58 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -59,3 +59,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `drake_amethyste` | Mines de Cruxmont | rare | Quadrupede | 4.5 | 4834 | 21 | morsure, standard, souffle, roulade | celles du jeu | [planche](../../art/preview/bestiaire/drake_amethyste.png), [poses](../../art/preview/bestiaire/drake_amethyste_poses.jpg) | 27/12 |  |
 | `tunnelier_adamantin` | Mines de Cruxmont | elite | Quadrupede | 4 | 6906 | 22 | griffes, lourd, onde, roulade | celles du jeu | [planche](../../art/preview/bestiaire/tunnelier_adamantin.png), [poses](../../art/preview/bestiaire/tunnelier_adamantin_poses.jpg) | 27/12 |  |
 | `matriarche_prismatique` | Mines de Cruxmont | boss | Hexapode | 11.5 | 10689 | 20 | lame, standard, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/matriarche_prismatique.png), [poses](../../art/preview/bestiaire/matriarche_prismatique_poses.jpg) | 27/12 |  |
+| `chacal_sentinelle` | Mer de Sable | commun | BipedeBestial | 6.5 | 4548 | 20 | lame, standard, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/chacal_sentinelle.png), [poses](../../art/preview/bestiaire/chacal_sentinelle_poses.jpg) | 27/12 |  |
+| `vautour_couronne` | Mer de Sable | commun | Volant | 6 | 3356 | 9 | bec, bondissant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/vautour_couronne.png), [poses](../../art/preview/bestiaire/vautour_couronne_poses.jpg) | 27/12 |  |
+| `cobra_oracle` | Mer de Sable | rare | Serpentiforme | 6 | 4202 | 13 | morsure, rampant, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/cobra_oracle.png), [poses](../../art/preview/bestiaire/cobra_oracle_poses.jpg) | 27/12 |  |

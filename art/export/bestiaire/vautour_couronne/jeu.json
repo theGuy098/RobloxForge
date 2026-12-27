@@ -1,0 +1,17 @@
+{
+ "id": "vautour_couronne",
+ "morphotype": "Volant",
+ "taille": 6,
+ "rang": "commun",
+ "style": {
+  "m1": "bec",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

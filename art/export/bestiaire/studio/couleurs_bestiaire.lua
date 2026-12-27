@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 55 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 58 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -40,6 +40,10 @@ return {
 		lueur_flamme = { 0.9608, 0.8431, 0.4784, "Neon", 0 },
 		lueur_oeil = { 0.6235, 0.9608, 1, "Neon", 0 },
 	},
+	chacal_sentinelle = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.5412, 0.1686, "Neon", 0 },
+	},
 	chaman_cepe = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.7137, 1, 0.4784, "Neon", 0 },
@@ -48,6 +52,10 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_cyan = { 0.3608, 0.949, 1, "Neon", 0 },
 		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
+	cobra_oracle = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.3098, 0.6392, "Neon", 0 },
 	},
 	crabe_au_temple = {
 		lueur = { 0.3725, 1, 0.9412, "Neon", 0 },
@@ -248,6 +256,10 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_oeil = { 0.3529, 0.8902, 1, "Neon", 0 },
 		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
+	vautour_couronne = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.3255, 0.8157, 0.8784, "Neon", 0 },
 	},
 	vieux_bayou = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

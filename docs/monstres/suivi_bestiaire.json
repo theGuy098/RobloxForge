@@ -1380,5 +1380,77 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "chacal_sentinelle",
+  "nom": "CHACAL SENTINELLE",
+  "region": "Mer de Sable",
+  "rang": "commun",
+  "morphotype": "BipedeBestial",
+  "hauteur": 6.5,
+  "triangles": 4548,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "vautour_couronne",
+  "nom": "VAUTOUR RAPACE-ROI",
+  "region": "Mer de Sable",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 6,
+  "triangles": 3356,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "bec",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cobra_oracle",
+  "nom": "DJEBA LA COBRA-ORACLE",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Serpentiforme",
+  "hauteur": 6,
+  "triangles": 4202,
+  "pieces": 13,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]
