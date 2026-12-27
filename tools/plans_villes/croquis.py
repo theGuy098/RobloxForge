@@ -6,6 +6,7 @@ Réglage dans plan.json : `croquis: {x, z, cap, titre}` ; par défaut, le milieu
 import math
 
 import numpy as np
+import shapely
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import to_rgb
 from shapely import STRtree
@@ -66,7 +67,7 @@ def dessiner(d, p, ax):
         x, z = np.asarray(x, float), np.asarray(z, float)
         dedans = (x > R.x0) & (x < R.x1) & (z > R.z0) & (z < R.z1)
         return np.where(dedans, R.h(x, z), C.h(x, z))
-    oeil = float(sol(x0, z0)) + OEIL + q.get("niveau", 0)
+    oeil = d.get("plancher_place", float(sol(x0, z0))) + OEIL + q.get("niveau", 0)
     ax.set_xlim(-CHAMP / 2, CHAMP / 2), ax.set_ylim(BAS, BAS + HAUT), ax.axis("off")
 
     def proj(x, z, y):
@@ -101,17 +102,36 @@ def dessiner(d, p, ax):
     for r in ANNEAUX:
         objets.append((r * 1.02, lambda r=r: anneau(r)))
 
+    # Planchers dans les arbres : on dessine leur dessus par bandes, de loin en près.
+    for q in d.get("planchers", []):
+        f = Polygon(q["forme"]).buffer(0)
+        for v_ in d.get("vides", []):
+            f = f.difference(Polygon(v_["forme"]).buffer(0))
+        shapely.prepare(f)
+        loin = max(math.dist((x0, z0), c_) for c_ in Polygon(q["forme"]).exterior.coords)
+        r, pas = 4.0, 1.06
+        while r < loin:
+            X, Z = x0 + r * np.sin(az), z0 - r * np.cos(az)
+            w = shapely.contains(f, shapely.points(X, Z))
+            if w.any():
+                def bande(r=r, w=w, y=q["y"]):
+                    a_, b_ = (math.degrees(math.atan2(y - oeil, s)) for s in (r, r * pas * 1.02))
+                    e = math.degrees(math.atan2(y - 2.5 - oeil, r))
+                    ax.fill_between(A, min(a_, e), b_ if b_ > a_ else a_, where=w, color=_mel("#8a6238", haze, min(r / 1600, .7)), lw=0, zorder=2)
+                objets.append((r, bande))
+            r *= pas
+
     rues = []
     for nom, a in p.axes.items():
         e = d["rues"][nom]
-        if e.get("niveau", 0) > 0 or e["genre"] in ("pont", "passerelle"):
+        if e.get("niveau", 0) > 0 or e.get("etage") or e["genre"] in ("pont", "passerelle"):
             rues.append((a, e))
     for a, e in rues:
         n = max(2, int(a.length / 12))
         pts = [a.interpolate(i / n, normalized=True) for i in range(n + 1)]
         X, Z = np.array([u.x for u in pts]), np.array([u.y for u in pts])
         s = np.interp([a.project(u) for u in pts], [a.project(Point(w)) for w in e["axe"]], e["profil"]) if e.get("profil") else sol(X, Z)
-        Y = s + e.get("niveau", 2)
+        Y = s + (0 if e.get("etage") else e.get("niveau", 2))
         for i in range(n):
             u, v, r = proj(X[i:i + 2], Z[i:i + 2], Y[i:i + 2])
             if abs(u[0] - u[1]) < 40 and min(r) > 9:
@@ -129,14 +149,17 @@ def dessiner(d, p, ax):
         x0_, x1_, z0_, z1_ = m.murs or (m.x0, m.x1, m.z0, m.z1)
         coins = np.array(m.coins(l["x"], l["z"], l["lacet"]) if m.contour else [m.monde(l["x"], l["z"], l["lacet"], c_) for c_ in ((x0_, z0_), (x1_, z0_), (x1_, z1_), (x0_, z1_))])
         tour = m.h > 1.7 * min(x1_ - x0_, z1_ - z0_)
-        egout = m.h * (.74 if tour else .5)
+        plat = d.get("toits") == "plat" and not m.contour
+        egout = m.h * (.93 if plat else .74 if tour else .5)
 
         def f():
             a, b, _ = proj(coins[:, 0], coins[:, 1], np.full(len(coins), base - 2))
             if a.max() - a.min() > 170 or a.max() < -CHAMP / 2 - 5 or a.min() > CHAMP / 2 + 5:
                 return
             a2, b2, _ = proj(coins[:, 0], coins[:, 1], np.full(len(coins), base + egout))
-            if m.contour or tour:
+            if plat:  # terrasse : le toit reste à la hauteur du mur
+                f_ = [m.monde(l["x"], l["z"], l["lacet"], c_) for c_ in ((x0_, z0_), (x1_, z0_), (x1_, z1_), (x0_, z1_))]
+            elif m.contour or tour:
                 f_ = [m.monde(l["x"], l["z"], l["lacet"], ((x0_ + x1_) / 2 * (not m.contour), (z0_ + z1_) / 2 * (not m.contour)))]
             else:
                 cz = (z0_ + z1_) / 2
@@ -181,16 +204,23 @@ def dessiner(d, p, ax):
         if l["nom"] in FORMES or (m.fiche and "forme" in d.get("formes", {}).get(l["nom"], {})):
             f = FORMES.get(l["nom"]) or d["formes"][l["nom"]]["forme"]
             r = math.hypot(l["x"] - x0, l["z"] - z0)
+            parts = d.get("formes", {}).get(l["nom"], {}).get("parts") or [{"forme": f}]
+            if l.get("tronc") and r < 60:
+                continue
 
-            def special(l=l, m=m, f=f, r=r):
+            def special(l=l, m=m, parts=parts, r=r):
                 b, w = l["sol"] + l.get("niveau", 0), m.largeur / 2
                 (a,), _, _ = proj([l["x"]], [l["z"]], [b])
                 if abs(a) > CHAMP / 2 + 50:
                     return
-                pts = [(a + math.degrees(math.atan2(u * w, r)), math.degrees(math.atan2(b + v * m.h - oeil, r))) for u, v in f]
-                brume = min((r / 5200) ** .55, .85)
-                masques.append((r, Polygon(pts).buffer(0)))
-                ax.fill(*zip(*pts), fc=_mel(d.get("couleurs", {}).get("special", "#4a3a2c"), haze, brume), ec=_mel("#1a120c", haze, brume), lw=1, zorder=2)
+                brume = min((r / 5200) ** .55, .85) if not l.get("tronc") else min((r / 1500) ** .7, .85)
+                for t in parts:
+                    pts = [(a + math.degrees(math.atan2(u * w, r)), math.degrees(math.atan2(b + v * m.h - oeil, r))) for u, v in t["forme"]]
+                    if not l.get("tronc"):
+                        masques.append((r, Polygon(pts).buffer(0)))
+                    ax.fill(*zip(*pts), fc=_mel(t.get("couleur") or d.get("couleurs", {}).get("special", "#4a3a2c"), haze, brume), ec=_mel("#1a120c", haze, brume) if not l.get("tronc") else "none", lw=1, zorder=2)
+                if l.get("tronc"):
+                    return
                 etiquettes.append((a, max(q[1] for q in pts) + .5, l.get("titre") or l["nom"], r, "#2a1a0e", None))
             objets.append((r, special))
             continue

@@ -24,7 +24,7 @@ from relief import Relief, appliquer
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 SERVICES = ("auberge", "forge", "halle", "coffre", "ecurie", "hospice", "garde", "maitre", "porte_fermee")
 LARGEURS = {"principale": (18, 24), "secondaire": (10, 14), "ruelle": (6, 10), "sentier": (4, 6), "escalier": (5, 24),
-            "passerelle": (4, 12), "quai": (10, 40), "pont": (6, 26)}
+            "passerelle": (4, 12), "rampe": (8, 16), "quai": (10, 40), "pont": (6, 26)}
 # Sommet au-dessus du sol : mêmes valeurs que simulations/carte/lieux.py.
 REPERES = [("Tour de la Guilde", -3800, -5400, 1764), ("Bibliothèque (dôme)", 700, -2600, 530), ("Cathédrale (flèche)", 9500, -16500, 1230),
            ("Mont Ardent", 11000, 5250, 900), ("Pic Sans-Nom", 1000, -22750, 450), ("Phare des Brisants", -27000, 3500, 240),
@@ -62,6 +62,11 @@ class Plan:
         air = {k for k, r in d["rues"].items() if r.get("genre") == "passerelle" and r.get("niveau", 0) > 0}  # au-dessus du sol
         self.voirie = unary_union([*[b for k, b in self.bandes.items() if k not in air], *self.places])
         self.air = air
+        self.etages = any("etage" in l for l in self.lots)
+        if self.etages:  # 0 : au sol, 1 : dans les arbres, 2 : rampe entre les deux
+            bas = set(d.get("places_au_sol", []))
+            pl = dict(zip([None, *d.get("places", {})], self.places))
+            self.voiries = {e: unary_union([*[b for k, b in self.bandes.items() if d["rues"][k].get("etage", 0) in (e, 2)], *[q for k, q in pl.items() if (k in bas) == (e == 0)]]) for e in (0, 1)}
         self.niveau = [l.get("niveau", 0) for l in self.lots]
 
     def nom(self, i):
@@ -81,7 +86,7 @@ def chevauchements(p):
     arbre, r = STRtree(p.formes), []
     for i, f in enumerate(p.formes):
         for j in arbre.query(f):
-            if j > i and abs(p.niveau[i] - p.niveau[j]) < 25:
+            if j > i and abs(p.niveau[i] - p.niveau[j]) < 25 and not (p.etages and {p.lots[i].get("etage"), p.lots[int(j)].get("etage")} == {0, 1}):
                 k = f.intersection(p.formes[j])
                 if k.area > 1 and not k.buffer(-.25).is_empty:
                     q = k.minimum_rotated_rectangle
@@ -92,7 +97,7 @@ def chevauchements(p):
 
 def vues(p, points=None, limite=1.0):
     """Repères vus de la place : part des points de la place d'où la pointe se voit (sol + bâtiments du plan)."""
-    place = p.places[0]
+    place, d_ = p.places[0], p.d
     if points is None:
         x0, z0, x1, z1 = place.bounds
         points = [q for q in ((x, z) for x in np.linspace(x0, x1, 7) for z in np.linspace(z0, z1, 7)) if place.contains(Point(q))]
@@ -104,7 +109,7 @@ def vues(p, points=None, limite=1.0):
     for nom, cx, cz, haut, genre in cibles:
         vu, d = 0, math.hypot(cx - place.centroid.x, cz - place.centroid.y)
         for x, z in points:
-            oeil = float(R.h(x, z)) + 5
+            oeil = d_.get("plancher_place", float(R.h(x, z))) + 5
             L = math.hypot(cx - x, cz - z)
             t = np.linspace(0, 1, max(12, int(L / 60)))[1:-1]
             X, Z = x + (cx - x) * t, z + (cz - z) * t
@@ -150,7 +155,7 @@ def controler(p, services=SERVICES, portee=32):
     haut = 0
     for i, l in enumerate(p.lots):
         if not l.get("sur_rue") and l.get("niveau", 0) == 0:
-            k = p.formes[i].buffer(-.5).intersection(p.voirie)
+            k = p.formes[i].buffer(-.5).intersection(p.voiries[l["etage"]] if l.get("etage") in (0, 1) else p.voirie)
             if k.area > 1:
                 qui = [n for n, b in p.bandes.items() if b.intersection(p.formes[i]).area > 1] or ["la place"]
                 E.append(("sur la rue", f"{p.nom(i)} couvre {k.area:.0f} studs² de {', '.join(qui)}"))
@@ -173,6 +178,8 @@ def controler(p, services=SERVICES, portee=32):
         l = p.lots[i]
         m = p.M[l["nom"]]
         q = Point(m.monde(l["x"], l["z"], l["lacet"], m.porte))
+        if p.etages:
+            bandes = p.voiries.get(l.get("etage"), p.voirie)
         n = nearest_points(bandes, q)[0]
         # On sort droit devant la porte, puis on rejoint la rue la plus proche.
         s = Point(m.monde(l["x"], l["z"], l["lacet"], (m.porte[0], m.z1 + 3)))
@@ -184,7 +191,7 @@ def controler(p, services=SERVICES, portee=32):
             continue
         ferme = []
         for c in chemins:
-            genant = [k for k in arbre.query(c) if k != i and p.niveau[k] == p.niveau[i] and p.formes[k].buffer(-.6).intersects(c)]
+            genant = [k for k in arbre.query(c) if k != i and p.lots[k].get("etage") == l.get("etage") and p.niveau[k] == p.niveau[i] and p.formes[k].buffer(-.6).intersects(c)]
             ferme.append(genant)
         if all(ferme) and not l.get("isole"):
             E.append(("porte bouchée", f"{p.nom(i)} par {p.nom(ferme[0][0])}"))
@@ -209,6 +216,17 @@ def controler(p, services=SERVICES, portee=32):
         for g in petits:
             c = g.representative_point()
             E.append(("rue isolée", f"morceau de {g.area:.0f} studs² autour de ({c.x:.0f}, {c.y:.0f})"))
+    if p.etages:
+        for e, v in p.voiries.items():
+            for g in sorted(getattr(v.buffer(1.0), "geoms", [v]), key=lambda g: g.area)[:-1]:
+                c = g.representative_point()
+                E.append(("rue isolée", f"étage {e}, morceau de {g.area:.0f} studs² autour de ({c.x:.0f}, {c.y:.0f})"))
+        for i in batis:  # rien de haut sous un plancher
+            l = p.lots[i]
+            if l.get("etage") == 0:
+                for k in arbre.query(p.formes[i]):
+                    if p.lots[k].get("etage") == 1 and p.formes[k].intersects(p.formes[i]) and p.lots[k]["sol"] - l["sol"] < p.M[l["nom"]].h + 4:
+                        E.append(("sous un plancher", f"{p.nom(i)} sous {p.nom(int(k))}"))
     # On ne passe pas debout sous une passerelle basse.
     for k, a in p.axes.items():
         if d["rues"][k].get("genre") == "passerelle" and 0 < d["rues"][k].get("niveau", 0) < 10:
@@ -216,7 +234,13 @@ def controler(p, services=SERVICES, portee=32):
                 if d["rues"][q].get("genre") not in ("passerelle", "pont") and b.intersection(p.bandes[k]).area > 6:
                     c = b.intersection(p.bandes[k]).centroid
                     E.append(("passerelle trop basse", f"{k} à {d['rues'][k]['niveau']} studs au-dessus de {q} vers ({c.x:.0f}, {c.y:.0f})"))
-    raides = []
+    raides, hautes = [], [k for k in p.axes if d["rues"][k].get("etage") == 1]
+    for k in hautes:  # marcher sans sauter : jamais plus de 30 % dans les arbres
+        r = d["rues"][k]
+        x = [p.axes[k].project(Point(q)) for q in r["axe"]]
+        v = max((abs(b - a) / max(t - s, .5) for a, b, s, t in zip(r["profil"], r["profil"][1:], x, x[1:]) if t - s > 4), default=0)
+        if v > .3:
+            E.append(("passerelle trop raide", f"{k} : {100 * v:.0f} %"))
     for k, a in p.axes.items():
         r = d["rues"][k]
         genre = r.get("genre")
@@ -233,7 +257,7 @@ def controler(p, services=SERVICES, portee=32):
             if r.get("profil"):
                 h = np.interp(s, [a.project(Point(q)) for q in r["axe"]], h)
             pente = np.abs(h[2:] - h[:-2]) / 20
-            if genre not in ("passerelle",):
+            if genre not in ("passerelle",) or r.get("etage"):
                 raides.append((float(pente.max()), k, genre, float((pente > .35).mean() * a.length)))
     for v, k, genre, L in sorted(raides, reverse=True):
         if v > 1.0:
