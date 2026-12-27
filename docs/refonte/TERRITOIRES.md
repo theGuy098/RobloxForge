@@ -64,6 +64,7 @@ Le créateur a demandé beaucoup d'agents en même temps, **sans qu'ils se march
 | `carte_ui` | aucun | `Minimap.lua`, `MapRender.lua`, `CartePage*`, `CarteImages*`, `tools/carte/vue_de_haut*` | minicarte et grande carte |
 
 Règles de l'équipe carte :
+- **MODÈLE 3D MANQUANT (règle du créateur, 27 décembre)** : on ne le fabrique JAMAIS ici. On cherche dans `INVENTAIRE_MODELES.md` ; s'il n'existe pas, on ajoute une ligne à `docs/chantiers/DEMANDES_3D.md`, on garde l'emplacement libre et on passe à la suite. Vaut pour tous les agents, sans exception (arbres, herbe, cailloux, mobilier, bâtiments).
 - **Relief** : `terrain_monde` écrit `.claude/branchement/relief.md` et y note « FIGÉ » pour chaque ville dès que son terrain ne bougera plus, villes d'abord. Avant ce mot : plan, bibliothèque, envois. Après : terrain de la ville, puis pose. Le terrain d'une ville est écrit par l'agent de la ville, dans son rectangle seulement, depuis CarteRelief (`40_zone_terrain.luau` avec ses paramètres ; interdit au Val d'Aube).
 - **Seulement des modèles au niveau de détail final.** Un modèle d'une ancienne version qui n'y est pas reste au placard ; un lieu sans modèle garde un emplacement libre, noté pour Atelier.
 - **Tout est solide**, sans mur invisible (`tools/studio/verifier_collisions.luau`), portes libres, trois distances ou SLIM, instances partagées. Zones denses : 500 000 triangles et 500 appels de dessin au plus vus d'une rue.
