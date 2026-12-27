@@ -50,3 +50,12 @@ Puis **tes yeux** : ouvre la planche et des images du film, note silhouette, vis
 - Le kit est partagé : n'y touche pas si tu n'en es pas l'auteur ; signale ce qui manque.
 - Tes essais vont dans `/tmp/claude-0/s/466780341681/scratchpad/bestiaire/<id>/`. Images à 800 px au plus, sorties courtes.
 - Message final, 15 lignes au plus : monstres finis, triangles, pièces, résultats réels des contrôles, notes, écarts avec la référence, ce qui n'est pas vérifié. Rien ici n'est essayé dans Roblox Studio : ne dis jamais le contraire.
+
+## 10. Consigne du créateur : ne pas s'arrêter avant le premium
+**Tu ne rends pas un monstre tant qu'il n'est pas premium ET fidèle à sa fiche de conception.** Aucun nombre de tours maximum. « C'est correct » ou « le contrôle passe » ne suffit pas.
+
+Avant de rendre, écris `art/export/bestiaire/<id>/fidelite.md` : une ligne par pièce de la fiche (toutes), avec attendu (nombre, forme, couleur, détail signature), fait, et oui ou non. Ajoute une ligne par vue (face, profil, dos, dessus), par pose dessinée, et par animation et effet demandés. **Un seul « non » : tu continues.** Les seuls écarts permis sont ceux de la consigne du tri et ceux que le jeu impose, avec la raison.
+
+Est refusé d'office : silhouette différente de la fiche, détail signature absent ou discret, nombre de pièces faux, visage sans expression, matière qui ressemble à du plastique uni, pièces posées sans se fondre, couleurs hors palette, animation raide ou sans poids, pieds qui glissent, effet qui cache le monstre.
+
+La session principale regarde ensuite chaque planche et chaque film à côté de la fiche. Ce qui n'est pas au niveau est renvoyé, autant de fois qu'il faut. Mieux vaut un monstre parfait que trois moyens. Si le kit n'est pas encore prêt quand ta forme est finie, continue à la perfectionner ou passe à la forme du monstre suivant ; ne rends la main que s'il ne te reste rien à faire sans lui.
