@@ -1,0 +1,2219 @@
+{
+ "nom": "temple_colosse",
+ "titre": "Temple-Colosse",
+ "emprise_studs": [
+  2400,
+  2400
+ ],
+ "emprise_metres": [
+  672.0,
+  672.0
+ ],
+ "total": {
+  "kits": 204,
+  "meshes_uniques": 703,
+  "poses": 7101,
+  "meshparts": 23654,
+  "triangles_poses": 10949449,
+  "collisions": 4226,
+  "lumieres": 337
+ },
+ "secteurs": {
+  "A1": {
+   "poses": 686,
+   "meshparts": 2396,
+   "triangles": 1355141
+  },
+  "A2": {
+   "poses": 748,
+   "meshparts": 2523,
+   "triangles": 1214260
+  },
+  "A3": {
+   "poses": 971,
+   "meshparts": 3289,
+   "triangles": 1594277
+  },
+  "B1": {
+   "poses": 148,
+   "meshparts": 421,
+   "triangles": 306660
+  },
+  "B2": {
+   "poses": 754,
+   "meshparts": 2451,
+   "triangles": 1350979
+  },
+  "B3": {
+   "poses": 1661,
+   "meshparts": 5495,
+   "triangles": 2036583
+  },
+  "C1": {
+   "poses": 571,
+   "meshparts": 1855,
+   "triangles": 745613
+  },
+  "C2": {
+   "poses": 619,
+   "meshparts": 2033,
+   "triangles": 855284
+  },
+  "C3": {
+   "poses": 943,
+   "meshparts": 3191,
+   "triangles": 1490652
+  }
+ },
+ "fichiers_kit": {
+  "murs": [
+   "par_relief_v",
+   "par_anneau_v",
+   "par_niche_v",
+   "par_tuyaux_v",
+   "par_scene0_v",
+   "par_scene1_v",
+   "par_scene2_v",
+   "par_ruine_v",
+   "par_porte_v",
+   "par_grande_v",
+   "par_breche_v",
+   "par_relief_g",
+   "par_anneau_g",
+   "par_niche_g",
+   "par_tuyaux_g",
+   "par_scene0_g",
+   "par_scene1_g",
+   "par_scene2_g",
+   "par_ruine_g",
+   "par_porte_g",
+   "par_grande_g",
+   "par_breche_g",
+   "haut14_v",
+   "haut60_v",
+   "haut14_g",
+   "haut60_g",
+   "haut100_g"
+  ],
+  "dehors": [
+   "ext_0",
+   "ext_1",
+   "ext_2",
+   "ext_porte",
+   "ext_grande",
+   "exthaut14",
+   "exthaut60",
+   "exthaut100",
+   "couronne_mur",
+   "toit_0",
+   "toit_1",
+   "toit_2",
+   "socle",
+   "perron",
+   "perron_large",
+   "main_escalier",
+   "main_place",
+   "poignet",
+   "pont_du_pouce",
+   "terrasses",
+   "escalier_terrasse",
+   "porte_tablier",
+   "bassin_eau",
+   "pierres_gue",
+   "bordure_allee"
+  ],
+  "structure": [
+   "pilier50_v",
+   "pilier64_v",
+   "pilier110_v",
+   "pilier50_g",
+   "pilier64_g",
+   "pilier110_g",
+   "pilier150_g",
+   "sol_a",
+   "sol_b",
+   "sol_c",
+   "sol_use",
+   "sol_ronge",
+   "plafond_a",
+   "plafond_b",
+   "plafond_troue",
+   "garde_20",
+   "sol_demi",
+   "plafond_demi",
+   "sol_puits",
+   "plafond_puits",
+   "giron_puits",
+   "cadre_corps",
+   "escalier_noble",
+   "escalier_citerne"
+  ],
+  "mobilier": [
+   "enclume",
+   "etabli",
+   "ratelier",
+   "creuset",
+   "creuset_renverse",
+   "moule",
+   "lingots",
+   "table_longue",
+   "banc_geant",
+   "lit",
+   "jouets",
+   "foyer",
+   "brasero",
+   "caisses",
+   "jarres",
+   "coffre",
+   "casiers",
+   "lutrin",
+   "socle_outil",
+   "main_serment",
+   "doigts_ratelier"
+  ],
+  "decor": [
+   "enclume_geante",
+   "marteau_geant",
+   "engrenage",
+   "palan",
+   "cadre_levage",
+   "lustre",
+   "jarre_geante",
+   "socle_vide",
+   "gravats",
+   "colonne_brisee",
+   "main_ouverte",
+   "main_poing",
+   "main_index",
+   "visage_0",
+   "masque_0",
+   "visage_1",
+   "masque_1",
+   "visage_2",
+   "masque_2",
+   "gardien",
+   "gardien_grand",
+   "gardien_tombe",
+   "inacheve_0",
+   "inacheve_1",
+   "bloc_taille",
+   "traineau",
+   "vanne",
+   "tuyaux",
+   "miroir",
+   "cadran",
+   "bassin_trempe",
+   "grille_vapeur",
+   "grue",
+   "jambe_bronze",
+   "champignons",
+   "banniere",
+   "rotules",
+   "eau_citerne",
+   "soufflet",
+   "foyer_froid",
+   "anneau_coeur",
+   "chute_coeur"
+  ],
+  "jungle": [
+   "lianes",
+   "plantes",
+   "racines_mur",
+   "nid_racines",
+   "racine_coeur",
+   "arbre_a",
+   "arbre_b",
+   "arbre_c",
+   "buisson_0",
+   "buisson_1",
+   "buisson_2",
+   "fougeres_0",
+   "fougeres_1",
+   "rideau_0",
+   "rideau_1",
+   "rideau_2",
+   "coussin_0",
+   "coussin_1",
+   "rocher_0",
+   "rocher_1",
+   "rocher_2",
+   "tertre_a",
+   "nenuphars"
+  ],
+  "corps": [
+   "helice",
+   "helice_plate",
+   "puits_mur",
+   "puits_racine",
+   "puits_bande",
+   "puits_porte",
+   "tambour_mur",
+   "tambour_porte",
+   "chambre_rein_o",
+   "chambre_rein_e",
+   "chambre_cordages",
+   "chambre_soufflet_e",
+   "chambre_soufflet_o",
+   "forge_sol",
+   "forge_paroi",
+   "forge_balcon",
+   "forge_volees",
+   "epaules_sol",
+   "epaules_paroi",
+   "helice_garde",
+   "tete_sol",
+   "tete_paroi",
+   "tete_estrade",
+   "tete_couronne"
+  ],
+  "colosse": [
+   "peau_tete",
+   "peau_buste",
+   "peau_bassin",
+   "peau_epaules",
+   "peau_bras_d",
+   "peau_bras_g",
+   "peau_main",
+   "peau_jambe_d",
+   "peau_jambe_g",
+   "peau_nimbe",
+   "grandes_racines",
+   "passerelle_ouest",
+   "voliere_sol",
+   "voliere_cage",
+   "perchoir",
+   "passerelle_est",
+   "jardin_epaule",
+   "arbre_epaule"
+  ]
+ },
+ "kits": {
+  "par_relief_v": {
+   "poses": 100,
+   "triangles": 626,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Relief"
+   ]
+  },
+  "par_anneau_v": {
+   "poses": 53,
+   "triangles": 2120,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "par_niche_v": {
+   "poses": 50,
+   "triangles": 1252,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Poli",
+    "Sombre",
+    "Frise"
+   ]
+  },
+  "par_tuyaux_v": {
+   "poses": 11,
+   "triangles": 2464,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Relief",
+    "Poli"
+   ]
+  },
+  "par_scene0_v": {
+   "poses": 22,
+   "triangles": 2226,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Verte",
+    "Bronze"
+   ]
+  },
+  "par_scene1_v": {
+   "poses": 10,
+   "triangles": 1434,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Verte",
+    "Bronze"
+   ]
+  },
+  "par_scene2_v": {
+   "poses": 12,
+   "triangles": 1094,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Verte",
+    "Bronze"
+   ]
+  },
+  "par_ruine_v": {
+   "poses": 64,
+   "triangles": 4562,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Verte",
+    "Racine",
+    "Feuille"
+   ]
+  },
+  "par_porte_v": {
+   "poses": 35,
+   "triangles": 1232,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Poli",
+    "Relief"
+   ]
+  },
+  "par_grande_v": {
+   "poses": 39,
+   "triangles": 1064,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Poli"
+   ]
+  },
+  "par_breche_v": {
+   "poses": 16,
+   "triangles": 3358,
+   "pieces": [
+    "Verte",
+    "Racine",
+    "Feuille",
+    "Mousse"
+   ]
+  },
+  "par_relief_g": {
+   "poses": 78,
+   "triangles": 626,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Frise"
+   ]
+  },
+  "par_anneau_g": {
+   "poses": 16,
+   "triangles": 2120,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "par_niche_g": {
+   "poses": 14,
+   "triangles": 1252,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Poli",
+    "Sombre",
+    "Relief"
+   ]
+  },
+  "par_tuyaux_g": {
+   "poses": 62,
+   "triangles": 2464,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Frise",
+    "Poli"
+   ]
+  },
+  "par_scene0_g": {
+   "poses": 5,
+   "triangles": 2226,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Grise",
+    "Bronze"
+   ]
+  },
+  "par_scene1_g": {
+   "poses": 9,
+   "triangles": 1434,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Grise",
+    "Bronze"
+   ]
+  },
+  "par_scene2_g": {
+   "poses": 8,
+   "triangles": 1094,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Grise",
+    "Bronze"
+   ]
+  },
+  "par_ruine_g": {
+   "poses": 24,
+   "triangles": 4562,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Grise",
+    "Racine",
+    "Feuille"
+   ]
+  },
+  "par_porte_g": {
+   "poses": 28,
+   "triangles": 1232,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Poli",
+    "Frise"
+   ]
+  },
+  "par_grande_g": {
+   "poses": 31,
+   "triangles": 1064,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Poli"
+   ]
+  },
+  "par_breche_g": {
+   "poses": 1,
+   "triangles": 3446,
+   "pieces": [
+    "Grise",
+    "Racine",
+    "Feuille",
+    "Mousse"
+   ]
+  },
+  "ext_0": {
+   "poses": 116,
+   "triangles": 4010,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "FeuilleB",
+    "Feuille",
+    "Mousse"
+   ]
+  },
+  "ext_1": {
+   "poses": 117,
+   "triangles": 4270,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "FeuilleB",
+    "Feuille",
+    "Mousse"
+   ]
+  },
+  "ext_2": {
+   "poses": 87,
+   "triangles": 4478,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Racine",
+    "FeuilleB",
+    "Feuille",
+    "Mousse"
+   ]
+  },
+  "ext_porte": {
+   "poses": 7,
+   "triangles": 864,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Poli",
+    "Relief",
+    "Sombre"
+   ]
+  },
+  "ext_grande": {
+   "poses": 21,
+   "triangles": 776,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Poli",
+    "Sombre"
+   ]
+  },
+  "exthaut14": {
+   "poses": 298,
+   "triangles": 176,
+   "pieces": [
+    "Verte"
+   ]
+  },
+  "exthaut60": {
+   "poses": 118,
+   "triangles": 1012,
+   "pieces": [
+    "Verte"
+   ]
+  },
+  "exthaut100": {
+   "poses": 26,
+   "triangles": 1760,
+   "pieces": [
+    "Verte"
+   ]
+  },
+  "couronne_mur": {
+   "poses": 301,
+   "triangles": 1256,
+   "pieces": [
+    "Claire",
+    "Verte",
+    "Bronze",
+    "Mousse",
+    "Racine",
+    "FeuilleB"
+   ]
+  },
+  "haut14_v": {
+   "poses": 156,
+   "triangles": 40,
+   "pieces": [
+    "Frise",
+    "Claire"
+   ]
+  },
+  "haut60_v": {
+   "poses": 162,
+   "triangles": 774,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Sombre",
+    "Relief"
+   ]
+  },
+  "haut14_g": {
+   "poses": 122,
+   "triangles": 40,
+   "pieces": [
+    "Relief",
+    "Claire"
+   ]
+  },
+  "haut60_g": {
+   "poses": 42,
+   "triangles": 774,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Sombre",
+    "Frise"
+   ]
+  },
+  "haut100_g": {
+   "poses": 26,
+   "triangles": 1038,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Sombre",
+    "Frise"
+   ]
+  },
+  "pilier50_v": {
+   "poses": 3,
+   "triangles": 820,
+   "pieces": [
+    "Claire",
+    "Verte",
+    "Bronze",
+    "Relief"
+   ]
+  },
+  "pilier64_v": {
+   "poses": 27,
+   "triangles": 820,
+   "pieces": [
+    "Claire",
+    "Verte",
+    "Bronze",
+    "Relief"
+   ]
+  },
+  "pilier110_v": {
+   "poses": 15,
+   "triangles": 940,
+   "pieces": [
+    "Claire",
+    "Verte",
+    "Bronze",
+    "Relief"
+   ]
+  },
+  "pilier50_g": {
+   "poses": 1,
+   "triangles": 820,
+   "pieces": [
+    "Claire",
+    "Grise",
+    "Bronze",
+    "Frise"
+   ]
+  },
+  "pilier64_g": {
+   "poses": 41,
+   "triangles": 820,
+   "pieces": [
+    "Claire",
+    "Grise",
+    "Bronze",
+    "Frise"
+   ]
+  },
+  "pilier110_g": {
+   "poses": 3,
+   "triangles": 940,
+   "pieces": [
+    "Claire",
+    "Grise",
+    "Bronze",
+    "Frise"
+   ]
+  },
+  "pilier150_g": {
+   "poses": 6,
+   "triangles": 1000,
+   "pieces": [
+    "Claire",
+    "Grise",
+    "Bronze",
+    "Frise"
+   ]
+  },
+  "sol_a": {
+   "poses": 225,
+   "triangles": 10,
+   "pieces": [
+    "Dalles",
+    "Claire"
+   ]
+  },
+  "sol_b": {
+   "poses": 96,
+   "triangles": 676,
+   "pieces": [
+    "DallesB",
+    "Claire",
+    "Bronze",
+    "Sombre"
+   ]
+  },
+  "sol_c": {
+   "poses": 67,
+   "triangles": 150,
+   "pieces": [
+    "Dalles",
+    "Claire",
+    "Sombre",
+    "Bronze"
+   ]
+  },
+  "sol_use": {
+   "poses": 253,
+   "triangles": 3259,
+   "pieces": [
+    "Dalles",
+    "Claire",
+    "Mousse",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "sol_ronge": {
+   "poses": 319,
+   "triangles": 5702,
+   "pieces": [
+    "Terre",
+    "Dalles",
+    "Mousse",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "plafond_a": {
+   "poses": 416,
+   "triangles": 902,
+   "pieces": [
+    "Claire",
+    "Sombre",
+    "Bronze"
+   ]
+  },
+  "plafond_b": {
+   "poses": 30,
+   "triangles": 820,
+   "pieces": [
+    "Claire",
+    "Relief",
+    "Bronze"
+   ]
+  },
+  "plafond_troue": {
+   "poses": 99,
+   "triangles": 3178,
+   "pieces": [
+    "Claire",
+    "Sombre",
+    "Racine",
+    "FeuilleB",
+    "Feuille"
+   ]
+  },
+  "toit_0": {
+   "poses": 45,
+   "triangles": 4000,
+   "pieces": [
+    "Mousse",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "toit_1": {
+   "poses": 66,
+   "triangles": 4176,
+   "pieces": [
+    "Mousse",
+    "Feuille",
+    "FeuilleB",
+    "Verte"
+   ]
+  },
+  "toit_2": {
+   "poses": 59,
+   "triangles": 4216,
+   "pieces": [
+    "Mousse",
+    "Feuille",
+    "FeuilleB",
+    "Verte"
+   ]
+  },
+  "garde_20": {
+   "poses": 56,
+   "triangles": 352,
+   "pieces": [
+    "Claire",
+    "Verte",
+    "Bronze"
+   ]
+  },
+  "sol_demi": {
+   "poses": 8,
+   "triangles": 2,
+   "pieces": [
+    "Dalles"
+   ]
+  },
+  "plafond_demi": {
+   "poses": 8,
+   "triangles": 90,
+   "pieces": [
+    "Sombre",
+    "Claire"
+   ]
+  },
+  "sol_puits": {
+   "poses": 1,
+   "triangles": 1216,
+   "pieces": [
+    "DallesB",
+    "Dalles",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "plafond_puits": {
+   "poses": 1,
+   "triangles": 1912,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "socle": {
+   "poses": 152,
+   "triangles": 88,
+   "pieces": [
+    "Sombre",
+    "Grise"
+   ]
+  },
+  "perron": {
+   "poses": 8,
+   "triangles": 660,
+   "pieces": [
+    "Claire",
+    "Verte",
+    "Bronze",
+    "Mousse"
+   ]
+  },
+  "perron_large": {
+   "poses": 2,
+   "triangles": 360,
+   "pieces": [
+    "Claire",
+    "Mousse"
+   ]
+  },
+  "enclume": {
+   "poses": 15,
+   "triangles": 190,
+   "pieces": [
+    "Bois",
+    "Fer"
+   ]
+  },
+  "enclume_geante": {
+   "poses": 3,
+   "triangles": 188,
+   "pieces": [
+    "Sombre",
+    "Fer",
+    "Bronze"
+   ]
+  },
+  "etabli": {
+   "poses": 65,
+   "triangles": 520,
+   "pieces": [
+    "Bois",
+    "Fer",
+    "Claire"
+   ]
+  },
+  "ratelier": {
+   "poses": 24,
+   "triangles": 746,
+   "pieces": [
+    "Bois",
+    "Fer"
+   ]
+  },
+  "marteau_geant": {
+   "poses": 11,
+   "triangles": 248,
+   "pieces": [
+    "Fer",
+    "Bois",
+    "Bronze"
+   ]
+  },
+  "creuset": {
+   "poses": 38,
+   "triangles": 324,
+   "pieces": [
+    "Fer",
+    "Bronze"
+   ]
+  },
+  "creuset_renverse": {
+   "poses": 4,
+   "triangles": 266,
+   "pieces": [
+    "Fer",
+    "Bronze"
+   ]
+  },
+  "moule": {
+   "poses": 12,
+   "triangles": 496,
+   "pieces": [
+    "Grise",
+    "Sombre",
+    "Bronze"
+   ]
+  },
+  "lingots": {
+   "poses": 54,
+   "triangles": 392,
+   "pieces": [
+    "Bronze",
+    "Poli",
+    "Fer"
+   ]
+  },
+  "engrenage": {
+   "poses": 39,
+   "triangles": 588,
+   "pieces": [
+    "Bronze",
+    "Fer"
+   ]
+  },
+  "palan": {
+   "poses": 23,
+   "triangles": 2580,
+   "pieces": [
+    "Bronze",
+    "Fer"
+   ]
+  },
+  "cadre_levage": {
+   "poses": 5,
+   "triangles": 312,
+   "pieces": [
+    "Bois",
+    "Corde",
+    "Ebauche"
+   ]
+  },
+  "table_longue": {
+   "poses": 7,
+   "triangles": 1050,
+   "pieces": [
+    "Bois",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "banc_geant": {
+   "poses": 11,
+   "triangles": 132,
+   "pieces": [
+    "Bois"
+   ]
+  },
+  "lit": {
+   "poses": 21,
+   "triangles": 220,
+   "pieces": [
+    "Bois",
+    "Tissu",
+    "Papier"
+   ]
+  },
+  "jouets": {
+   "poses": 14,
+   "triangles": 496,
+   "pieces": [
+    "Bois",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "foyer": {
+   "poses": 1,
+   "triangles": 772,
+   "pieces": [
+    "Sombre",
+    "Bois",
+    "Flamme"
+   ]
+  },
+  "brasero": {
+   "poses": 90,
+   "triangles": 336,
+   "pieces": [
+    "Sombre",
+    "Bronze",
+    "Flamme"
+   ]
+  },
+  "lustre": {
+   "poses": 45,
+   "triangles": 700,
+   "pieces": [
+    "Bronze",
+    "Flamme"
+   ]
+  },
+  "caisses": {
+   "poses": 94,
+   "triangles": 264,
+   "pieces": [
+    "Bois",
+    "Fer"
+   ]
+  },
+  "jarres": {
+   "poses": 90,
+   "triangles": 432,
+   "pieces": [
+    "Tissu"
+   ]
+  },
+  "jarre_geante": {
+   "poses": 26,
+   "triangles": 380,
+   "pieces": [
+    "Tissu",
+    "Bronze"
+   ]
+  },
+  "coffre": {
+   "poses": 28,
+   "triangles": 276,
+   "pieces": [
+    "Bois",
+    "Bronze"
+   ]
+  },
+  "casiers": {
+   "poses": 38,
+   "triangles": 2330,
+   "pieces": [
+    "Bois",
+    "Papier",
+    "Bronze"
+   ]
+  },
+  "lutrin": {
+   "poses": 19,
+   "triangles": 248,
+   "pieces": [
+    "Sombre",
+    "Bois",
+    "Papier"
+   ]
+  },
+  "socle_outil": {
+   "poses": 38,
+   "triangles": 290,
+   "pieces": [
+    "Claire",
+    "Bronze",
+    "Poli"
+   ]
+  },
+  "socle_vide": {
+   "poses": 2,
+   "triangles": 600,
+   "pieces": [
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "main_serment": {
+   "poses": 6,
+   "triangles": 308,
+   "pieces": [
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "gravats": {
+   "poses": 198,
+   "triangles": 528,
+   "pieces": [
+    "Grise",
+    "Mousse"
+   ]
+  },
+  "colonne_brisee": {
+   "poses": 98,
+   "triangles": 348,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Feuille"
+   ]
+  },
+  "main_ouverte": {
+   "poses": 3,
+   "triangles": 784,
+   "pieces": [
+    "Sombre",
+    "Ebauche",
+    "Bronze"
+   ]
+  },
+  "main_poing": {
+   "poses": 2,
+   "triangles": 784,
+   "pieces": [
+    "Sombre",
+    "Ebauche",
+    "Bronze"
+   ]
+  },
+  "main_index": {
+   "poses": 5,
+   "triangles": 784,
+   "pieces": [
+    "Sombre",
+    "Ebauche",
+    "Bronze"
+   ]
+  },
+  "doigts_ratelier": {
+   "poses": 30,
+   "triangles": 1372,
+   "pieces": [
+    "Bois",
+    "Ebauche",
+    "Bronze"
+   ]
+  },
+  "visage_0": {
+   "poses": 6,
+   "triangles": 400,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Mousse"
+   ]
+  },
+  "masque_0": {
+   "poses": 21,
+   "triangles": 308,
+   "pieces": [
+    "Os",
+    "Sombre"
+   ]
+  },
+  "visage_1": {
+   "poses": 9,
+   "triangles": 400,
+   "pieces": [
+    "Sombre",
+    "Ebauche",
+    "Mousse"
+   ]
+  },
+  "masque_1": {
+   "poses": 12,
+   "triangles": 308,
+   "pieces": [
+    "Bronze",
+    "Sombre"
+   ]
+  },
+  "visage_2": {
+   "poses": 11,
+   "triangles": 400,
+   "pieces": [
+    "Sombre",
+    "Claire",
+    "Mousse"
+   ]
+  },
+  "masque_2": {
+   "poses": 17,
+   "triangles": 308,
+   "pieces": [
+    "Os",
+    "Sombre"
+   ]
+  },
+  "gardien": {
+   "poses": 24,
+   "triangles": 1046,
+   "pieces": [
+    "Sombre",
+    "Grise",
+    "Bronze",
+    "Ambre",
+    "Fer"
+   ]
+  },
+  "gardien_grand": {
+   "poses": 4,
+   "triangles": 1020,
+   "pieces": [
+    "Sombre",
+    "Verte",
+    "Bronze",
+    "Ambre",
+    "Claire"
+   ]
+  },
+  "gardien_tombe": {
+   "poses": 3,
+   "triangles": 936,
+   "pieces": [
+    "Grise",
+    "Bronze",
+    "Ambre",
+    "Mousse"
+   ]
+  },
+  "inacheve_0": {
+   "poses": 3,
+   "triangles": 880,
+   "pieces": [
+    "Ebauche",
+    "Roche",
+    "Bois"
+   ]
+  },
+  "inacheve_1": {
+   "poses": 2,
+   "triangles": 880,
+   "pieces": [
+    "Ebauche",
+    "Roche",
+    "Bois"
+   ]
+  },
+  "bloc_taille": {
+   "poses": 85,
+   "triangles": 324,
+   "pieces": [
+    "Roche",
+    "Bronze"
+   ]
+  },
+  "traineau": {
+   "poses": 61,
+   "triangles": 508,
+   "pieces": [
+    "Bois",
+    "Ebauche",
+    "Bronze"
+   ]
+  },
+  "vanne": {
+   "poses": 20,
+   "triangles": 724,
+   "pieces": [
+    "Fer",
+    "Bronze",
+    "Sombre"
+   ]
+  },
+  "tuyaux": {
+   "poses": 37,
+   "triangles": 765,
+   "pieces": [
+    "Bronze",
+    "Fer",
+    "Sombre"
+   ]
+  },
+  "miroir": {
+   "poses": 16,
+   "triangles": 820,
+   "pieces": [
+    "Sombre",
+    "Bronze",
+    "Poli"
+   ]
+  },
+  "cadran": {
+   "poses": 2,
+   "triangles": 820,
+   "pieces": [
+    "Bronze",
+    "Claire",
+    "Poli"
+   ]
+  },
+  "bassin_trempe": {
+   "poses": 8,
+   "triangles": 306,
+   "pieces": [
+    "Verte",
+    "Eau",
+    "Bronze"
+   ]
+  },
+  "grille_vapeur": {
+   "poses": 15,
+   "triangles": 242,
+   "pieces": [
+    "Sombre",
+    "Fer",
+    "Lueur"
+   ]
+  },
+  "grue": {
+   "poses": 22,
+   "triangles": 192,
+   "pieces": [
+    "Bois",
+    "Corde",
+    "Fer"
+   ]
+  },
+  "jambe_bronze": {
+   "poses": 1,
+   "triangles": 328,
+   "pieces": [
+    "Bronze",
+    "Fer"
+   ]
+  },
+  "champignons": {
+   "poses": 91,
+   "triangles": 1026,
+   "pieces": [
+    "Os",
+    "Lueur"
+   ]
+  },
+  "lianes": {
+   "poses": 38,
+   "triangles": 1210,
+   "pieces": [
+    "Racine",
+    "FeuilleB",
+    "Feuille"
+   ]
+  },
+  "plantes": {
+   "poses": 228,
+   "triangles": 2024,
+   "pieces": [
+    "Feuille",
+    "FeuilleB",
+    "Fleur"
+   ]
+  },
+  "racines_mur": {
+   "poses": 62,
+   "triangles": 1206,
+   "pieces": [
+    "Racine",
+    "Feuille"
+   ]
+  },
+  "banniere": {
+   "poses": 50,
+   "triangles": 574,
+   "pieces": [
+    "Bronze",
+    "Tissu",
+    "Poli"
+   ]
+  },
+  "rotules": {
+   "poses": 14,
+   "triangles": 606,
+   "pieces": [
+    "Bronze",
+    "Fer"
+   ]
+  },
+  "nid_racines": {
+   "poses": 1,
+   "triangles": 3304,
+   "pieces": [
+    "Racine",
+    "Feuille",
+    "Fleur"
+   ]
+  },
+  "eau_citerne": {
+   "poses": 70,
+   "triangles": 2,
+   "pieces": [
+    "Eau"
+   ]
+  },
+  "soufflet": {
+   "poses": 1,
+   "triangles": 358,
+   "pieces": [
+    "Tissu",
+    "Bois",
+    "Bronze"
+   ]
+  },
+  "foyer_froid": {
+   "poses": 1,
+   "triangles": 916,
+   "pieces": [
+    "Sombre",
+    "Bronze",
+    "Ambre"
+   ]
+  },
+  "anneau_coeur": {
+   "poses": 1,
+   "triangles": 1368,
+   "pieces": [
+    "Bronze",
+    "Ambre",
+    "Fer"
+   ]
+  },
+  "racine_coeur": {
+   "poses": 1,
+   "triangles": 6440,
+   "pieces": [
+    "Racine",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "chute_coeur": {
+   "poses": 6,
+   "triangles": 112,
+   "pieces": [
+    "Cascade"
+   ]
+  },
+  "helice": {
+   "poses": 42,
+   "triangles": 912,
+   "pieces": [
+    "Claire",
+    "Dalles",
+    "Sombre",
+    "Verte",
+    "Bronze"
+   ]
+  },
+  "helice_plate": {
+   "poses": 9,
+   "triangles": 816,
+   "pieces": [
+    "Dalles",
+    "Sombre",
+    "Verte",
+    "Bronze",
+    "Claire"
+   ]
+  },
+  "puits_mur": {
+   "poses": 55,
+   "triangles": 296,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Relief"
+   ]
+  },
+  "puits_racine": {
+   "poses": 30,
+   "triangles": 1100,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Relief",
+    "Racine",
+    "Feuille"
+   ]
+  },
+  "puits_bande": {
+   "poses": 11,
+   "triangles": 16,
+   "pieces": [
+    "Relief"
+   ]
+  },
+  "puits_porte": {
+   "poses": 10,
+   "triangles": 752,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Poli"
+   ]
+  },
+  "tambour_mur": {
+   "poses": 6,
+   "triangles": 416,
+   "pieces": [
+    "Grise",
+    "Frise",
+    "Relief",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "tambour_porte": {
+   "poses": 2,
+   "triangles": 1412,
+   "pieces": [
+    "Grise",
+    "Claire",
+    "Bronze",
+    "Poli"
+   ]
+  },
+  "chambre_rein_o": {
+   "poses": 1,
+   "triangles": 3112,
+   "pieces": [
+    "Sombre",
+    "DallesB",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "chambre_rein_e": {
+   "poses": 1,
+   "triangles": 3050,
+   "pieces": [
+    "Sombre",
+    "DallesB",
+    "Claire",
+    "Bronze"
+   ]
+  },
+  "chambre_cordages": {
+   "poses": 1,
+   "triangles": 3112,
+   "pieces": [
+    "Grise",
+    "DallesB",
+    "Claire",
+    "Sombre",
+    "Bronze"
+   ]
+  },
+  "chambre_soufflet_e": {
+   "poses": 1,
+   "triangles": 3172,
+   "pieces": [
+    "Grise",
+    "DallesB",
+    "Claire",
+    "Sombre",
+    "Bronze"
+   ]
+  },
+  "chambre_soufflet_o": {
+   "poses": 1,
+   "triangles": 3220,
+   "pieces": [
+    "Grise",
+    "DallesB",
+    "Claire",
+    "Sombre",
+    "Bronze"
+   ]
+  },
+  "forge_sol": {
+   "poses": 1,
+   "triangles": 2288,
+   "pieces": [
+    "Dalles",
+    "Claire",
+    "Verte"
+   ]
+  },
+  "forge_paroi": {
+   "poses": 1,
+   "triangles": 2304,
+   "pieces": [
+    "Sombre",
+    "Verte"
+   ]
+  },
+  "forge_balcon": {
+   "poses": 1,
+   "triangles": 10044,
+   "pieces": [
+    "Dalles",
+    "Sombre",
+    "Claire",
+    "Verte"
+   ]
+  },
+  "forge_volees": {
+   "poses": 1,
+   "triangles": 5488,
+   "pieces": [
+    "Claire",
+    "Dalles",
+    "Verte",
+    "Bronze"
+   ]
+  },
+  "epaules_sol": {
+   "poses": 1,
+   "triangles": 4484,
+   "pieces": [
+    "DallesB",
+    "Claire",
+    "Bronze",
+    "Sombre",
+    "Verte"
+   ]
+  },
+  "epaules_paroi": {
+   "poses": 1,
+   "triangles": 1296,
+   "pieces": [
+    "Verte",
+    "Sombre"
+   ]
+  },
+  "helice_garde": {
+   "poses": 3,
+   "triangles": 536,
+   "pieces": [
+    "Claire",
+    "Bronze",
+    "Verte"
+   ]
+  },
+  "tete_sol": {
+   "poses": 1,
+   "triangles": 2392,
+   "pieces": [
+    "DallesB",
+    "Sombre",
+    "Claire",
+    "Verte"
+   ]
+  },
+  "tete_paroi": {
+   "poses": 1,
+   "triangles": 6792,
+   "pieces": [
+    "Sombre",
+    "Verte"
+   ]
+  },
+  "tete_estrade": {
+   "poses": 1,
+   "triangles": 2640,
+   "pieces": [
+    "Dalles",
+    "Verte",
+    "Claire"
+   ]
+  },
+  "tete_couronne": {
+   "poses": 1,
+   "triangles": 5748,
+   "pieces": [
+    "Dalles",
+    "Sombre",
+    "Claire",
+    "Verte",
+    "Bronze"
+   ]
+  },
+  "peau_tete": {
+   "poses": 1,
+   "triangles": 52483,
+   "pieces": [
+    "Peau",
+    "Peau_b",
+    "Peau_c",
+    "Peau_d",
+    "Bronze",
+    "PeauB",
+    "PeauB_b"
+   ]
+  },
+  "peau_buste": {
+   "poses": 1,
+   "triangles": 20942,
+   "pieces": [
+    "Bronze",
+    "Peau",
+    "Peau_b",
+    "PeauB"
+   ]
+  },
+  "peau_bassin": {
+   "poses": 1,
+   "triangles": 3044,
+   "pieces": [
+    "PeauB",
+    "Bronze"
+   ]
+  },
+  "peau_epaules": {
+   "poses": 1,
+   "triangles": 14824,
+   "pieces": [
+    "Peau",
+    "Bronze",
+    "PeauB"
+   ]
+  },
+  "peau_bras_d": {
+   "poses": 1,
+   "triangles": 24083,
+   "pieces": [
+    "Bronze",
+    "Peau",
+    "Peau_b",
+    "PeauB",
+    "Poli"
+   ]
+  },
+  "peau_bras_g": {
+   "poses": 1,
+   "triangles": 39940,
+   "pieces": [
+    "Bronze",
+    "Peau",
+    "Peau_b",
+    "Peau_c",
+    "PeauB",
+    "PeauB_b",
+    "Poli"
+   ]
+  },
+  "peau_main": {
+   "poses": 1,
+   "triangles": 15783,
+   "pieces": [
+    "Peau",
+    "Peau_b",
+    "Bronze",
+    "PeauB"
+   ]
+  },
+  "peau_jambe_d": {
+   "poses": 1,
+   "triangles": 28978,
+   "pieces": [
+    "Peau",
+    "Peau_b",
+    "PeauB",
+    "PeauB_b",
+    "Bronze"
+   ]
+  },
+  "peau_jambe_g": {
+   "poses": 1,
+   "triangles": 28978,
+   "pieces": [
+    "Peau",
+    "Peau_b",
+    "PeauB",
+    "PeauB_b",
+    "Bronze"
+   ]
+  },
+  "peau_nimbe": {
+   "poses": 1,
+   "triangles": 2844,
+   "pieces": [
+    "PeauB",
+    "Bronze"
+   ]
+  },
+  "main_escalier": {
+   "poses": 1,
+   "triangles": 6368,
+   "pieces": [
+    "Dalles",
+    "Claire",
+    "Verte",
+    "Bronze",
+    "Flamme",
+    "Mousse"
+   ]
+  },
+  "main_place": {
+   "poses": 1,
+   "triangles": 14294,
+   "pieces": [
+    "Dalles",
+    "Claire",
+    "Sombre",
+    "Bronze",
+    "Verte",
+    "Mousse",
+    "Feuille",
+    "Flamme"
+   ]
+  },
+  "poignet": {
+   "poses": 1,
+   "triangles": 2726,
+   "pieces": [
+    "Sombre",
+    "DallesB",
+    "Dalles",
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Poli",
+    "Fer",
+    "Ambre"
+   ]
+  },
+  "pont_du_pouce": {
+   "poses": 1,
+   "triangles": 5626,
+   "pieces": [
+    "Dalles",
+    "Verte",
+    "Sombre",
+    "Claire",
+    "Bronze",
+    "Racine",
+    "Feuille"
+   ]
+  },
+  "terrasses": {
+   "poses": 1,
+   "triangles": 22356,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Dalles",
+    "Grise",
+    "Eau",
+    "Cascade",
+    "Feuille",
+    "Fleur",
+    "FeuilleB",
+    "Mousse"
+   ]
+  },
+  "escalier_terrasse": {
+   "poses": 6,
+   "triangles": 1144,
+   "pieces": [
+    "Claire",
+    "Verte"
+   ]
+  },
+  "porte_tablier": {
+   "poses": 1,
+   "triangles": 6100,
+   "pieces": [
+    "Verte",
+    "Claire",
+    "Bronze",
+    "Relief",
+    "Poli",
+    "Frise",
+    "Racine",
+    "FeuilleB",
+    "Feuille"
+   ]
+  },
+  "arbre_a": {
+   "poses": 21,
+   "triangles": 6180,
+   "pieces": [
+    "Racine",
+    "FeuilleB",
+    "Feuille"
+   ]
+  },
+  "arbre_b": {
+   "poses": 8,
+   "triangles": 8172,
+   "pieces": [
+    "Racine",
+    "FeuilleB",
+    "Feuille",
+    "Fleur"
+   ]
+  },
+  "arbre_c": {
+   "poses": 19,
+   "triangles": 5268,
+   "pieces": [
+    "Racine",
+    "FeuilleB",
+    "Feuille"
+   ]
+  },
+  "buisson_0": {
+   "poses": 54,
+   "triangles": 900,
+   "pieces": [
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "buisson_1": {
+   "poses": 32,
+   "triangles": 900,
+   "pieces": [
+    "FeuilleB",
+    "Feuille"
+   ]
+  },
+  "buisson_2": {
+   "poses": 30,
+   "triangles": 1668,
+   "pieces": [
+    "Feuille",
+    "FeuilleB",
+    "Fleur"
+   ]
+  },
+  "fougeres_0": {
+   "poses": 27,
+   "triangles": 3552,
+   "pieces": [
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "fougeres_1": {
+   "poses": 58,
+   "triangles": 3552,
+   "pieces": [
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "rideau_0": {
+   "poses": 13,
+   "triangles": 1882,
+   "pieces": [
+    "Racine",
+    "FeuilleB",
+    "Feuille"
+   ]
+  },
+  "rideau_1": {
+   "poses": 25,
+   "triangles": 1882,
+   "pieces": [
+    "Racine",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "rideau_2": {
+   "poses": 13,
+   "triangles": 2092,
+   "pieces": [
+    "Racine",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "coussin_0": {
+   "poses": 25,
+   "triangles": 1860,
+   "pieces": [
+    "Mousse",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "coussin_1": {
+   "poses": 48,
+   "triangles": 1860,
+   "pieces": [
+    "Mousse",
+    "Feuille",
+    "FeuilleB"
+   ]
+  },
+  "rocher_0": {
+   "poses": 31,
+   "triangles": 2544,
+   "pieces": [
+    "Roche",
+    "Mousse",
+    "Feuille"
+   ]
+  },
+  "rocher_1": {
+   "poses": 21,
+   "triangles": 2544,
+   "pieces": [
+    "Roche",
+    "Mousse",
+    "Feuille"
+   ]
+  },
+  "rocher_2": {
+   "poses": 8,
+   "triangles": 2544,
+   "pieces": [
+    "Roche",
+    "Mousse",
+    "Feuille"
+   ]
+  },
+  "grandes_racines": {
+   "poses": 1,
+   "triangles": 36970,
+   "pieces": [
+    "Racine",
+    "Racine_b",
+    "Racine_c",
+    "Racine_d"
+   ]
+  },
+  "passerelle_ouest": {
+   "poses": 1,
+   "triangles": 3588,
+   "pieces": [
+    "Bois",
+    "Bronze"
+   ]
+  },
+  "voliere_sol": {
+   "poses": 1,
+   "triangles": 21498,
+   "pieces": [
+    "Bois",
+    "Bois_b",
+    "Sombre",
+    "Bronze",
+    "Claire",
+    "Verte"
+   ]
+  },
+  "voliere_cage": {
+   "poses": 1,
+   "triangles": 3840,
+   "pieces": [
+    "Bronze",
+    "Claire"
+   ]
+  },
+  "perchoir": {
+   "poses": 5,
+   "triangles": 2022,
+   "pieces": [
+    "Racine",
+    "Os",
+    "Feuille"
+   ]
+  },
+  "passerelle_est": {
+   "poses": 1,
+   "triangles": 3808,
+   "pieces": [
+    "Bois",
+    "Bronze"
+   ]
+  },
+  "jardin_epaule": {
+   "poses": 1,
+   "triangles": 752,
+   "pieces": [
+    "Dalles",
+    "Sombre",
+    "Verte",
+    "Mousse"
+   ]
+  },
+  "arbre_epaule": {
+   "poses": 1,
+   "triangles": 27618,
+   "pieces": [
+    "Racine",
+    "FeuilleB",
+    "FeuilleB_b",
+    "Feuille",
+    "Fleur"
+   ]
+  },
+  "giron_puits": {
+   "poses": 1,
+   "triangles": 88,
+   "pieces": [
+    "Dalles"
+   ]
+  },
+  "cadre_corps": {
+   "poses": 3,
+   "triangles": 668,
+   "pieces": [
+    "Claire",
+    "Bronze",
+    "Poli"
+   ]
+  },
+  "tertre_a": {
+   "poses": 14,
+   "triangles": 252,
+   "pieces": [
+    "Mousse"
+   ]
+  },
+  "bassin_eau": {
+   "poses": 1,
+   "triangles": 42,
+   "pieces": [
+    "Eau",
+    "Claire"
+   ]
+  },
+  "nenuphars": {
+   "poses": 13,
+   "triangles": 1170,
+   "pieces": [
+    "FeuilleB",
+    "Fleur",
+    "Feuille"
+   ]
+  },
+  "pierres_gue": {
+   "poses": 7,
+   "triangles": 366,
+   "pieces": [
+    "Dalles"
+   ]
+  },
+  "bordure_allee": {
+   "poses": 12,
+   "triangles": 128,
+   "pieces": [
+    "Claire",
+    "Verte"
+   ]
+  },
+  "escalier_noble": {
+   "poses": 2,
+   "triangles": 2816,
+   "pieces": [
+    "Claire",
+    "Verte"
+   ]
+  },
+  "escalier_citerne": {
+   "poses": 2,
+   "triangles": 3696,
+   "pieces": [
+    "Claire",
+    "Verte"
+   ]
+  }
+ }
+}
