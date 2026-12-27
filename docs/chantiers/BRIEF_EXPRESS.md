@@ -58,6 +58,13 @@ En cas d'erreur sur un outil, lis sa définition avec `grep -n -A20 "def nom" ar
 
 Triangles : la cible de la fiche à 15 % près. Trop peu : ajoute les détails de la fiche (plaques, mèches, écailles), pas des côtés invisibles. Proportions des planches : **grosse tête, yeux bien visibles, mains et pieds généreux, formes simples et nettes**.
 
+Pièges déjà payés :
+- `HAUTEUR` = celle de `docs/monstres/selection_fiches.md`, sinon la livraison est refusée.
+- Tube ou volume qui fait un **arc** : ajoute `cote=` la direction perpendiculaire au plan de l'arc (arc vu de face : `cote=(0, 1, 0)`), sinon la moitié se retourne (« PERCÉ »).
+- Pas de socle, de nuage sous les pattes ni d'anneau magique figé : ce sont des effets du jeu.
+- Style `m1` « ecrasement » : pas pour un Bipede, il se plie en deux ; prends `lame` ou `griffes`.
+- Le visage d'abord : des yeux, oreilles ou un museau deux fois trop gros changent l'animal.
+
 ## Commandes
 ```
 sh tools/blender/file4.sh art/blender/bestiaire/kit.py -- <id> --apercu     # rendu 1 et 2 : /tmp/claude-0/s/466780341681/scratchpad/bestiaire/<id>/apercu.png (la référence est à côté)

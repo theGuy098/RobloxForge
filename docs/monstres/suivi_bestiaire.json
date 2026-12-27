@@ -896,5 +896,30 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "belier_foudre",
+  "nom": "BÉLIER FOUDRE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 7312,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

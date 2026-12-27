@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 35 sur 127
+# Monstres des fiches prêts à installer : 36 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -39,3 +39,4 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `sangsue_lanterne` | Basses-Fanges | commun | Serpentiforme | 5.5 | 4071 | 14 | morsure, rampant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sangsue_lanterne.png), [poses](../../art/preview/bestiaire/sangsue_lanterne_poses.jpg) | 27/12 |  |
 | `basilic_tourbeux` | Basses-Fanges | elite | Hexapode | 5 | 7099 | 18 | coup_queue, lourd, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/basilic_tourbeux.png), [poses](../../art/preview/bestiaire/basilic_tourbeux_poses.jpg) | 27/12 |  |
 | `sorciere_des_vases` | Basses-Fanges | rare | Bipede | 6 | 5475 | 20 | crachat, boiteux, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sorciere_des_vases.png), [poses](../../art/preview/bestiaire/sorciere_des_vases_poses.jpg) | 27/12 |  |
+| `belier_foudre` | Steppes d'Ocre et cimes | elite | Quadrupede | 8 | 7312 | 22 | corne, bondissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/belier_foudre.png), [poses](../../art/preview/bestiaire/belier_foudre_poses.jpg) | 27/12 |  |
