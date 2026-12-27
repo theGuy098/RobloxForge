@@ -1308,5 +1308,77 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "drake_amethyste",
+  "nom": "DRAKE AMÉTHYSTE",
+  "region": "Mines de Cruxmont",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 4.5,
+  "triangles": 4834,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tunnelier_adamantin",
+  "nom": "TUNNELIER ADAMANTIN",
+  "region": "Mines de Cruxmont",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 4,
+  "triangles": 6906,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "matriarche_prismatique",
+  "nom": "MATRIARCHE PRISMATIQUE",
+  "region": "Mines de Cruxmont",
+  "rang": "boss",
+  "morphotype": "Hexapode",
+  "hauteur": 11.5,
+  "triangles": 10689,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

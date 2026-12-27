@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 52 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 55 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -76,6 +76,10 @@ return {
 		lueur_graine = { 0.4863, 1, 0.698, "Neon", 0 },
 		lueur_graine_ombre = { 0.298, 0.7961, 0.5333, "Neon", 0 },
 	},
+	drake_amethyste = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.4353, 0.8471, "Neon", 0 },
+	},
 	dryade_sauvageonne = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_seve = { 1, 0.9412, 0.7608, "Neon", 0 },
@@ -151,6 +155,12 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_pollen = { 1, 0.7882, 0.2353, "Neon", 0 },
 		lueur_oeil = { 1, 0.7882, 0.2353, "Neon", 0 },
+	},
+	matriarche_prismatique = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_eclat = { 0.9608, 0.9412, 1, "Neon", 0 },
+		lueur_oeil = { 1, 0.4824, 0.8353, "Neon", 0 },
+		lueur_oeuf = { 0.3373, 0.902, 0.8784, "Neon", 0 },
 	},
 	pegase_foudroye = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -233,6 +243,11 @@ return {
 		lueur_braise = { 0.8863, 0.2902, 0.2, "Neon", 0 },
 		lueur_jaune = { 1, 0.8353, 0.3529, "Neon", 0 },
 		lueur_orange = { 0.9608, 0.5412, 0.2, "Neon", 0 },
+	},
+	tunnelier_adamantin = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_oeil = { 0.3529, 0.8902, 1, "Neon", 0 },
+		lueur_reflet = { 1, 1, 1, "Neon", 0 },
 	},
 	vieux_bayou = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

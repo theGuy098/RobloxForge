@@ -1,0 +1,17 @@
+{
+ "id": "tunnelier_adamantin",
+ "morphotype": "Quadrupede",
+ "taille": 4,
+ "rang": "elite",
+ "style": {
+  "m1": "griffes",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "roulade"
+  }
+ }
+}

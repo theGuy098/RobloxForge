@@ -1,0 +1,17 @@
+{
+ "id": "matriarche_prismatique",
+ "morphotype": "Hexapode",
+ "taille": 11.5,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "standard",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

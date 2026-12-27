@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 52 sur 127
+# Monstres des fiches prêts à installer : 55 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -56,3 +56,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `djinn_des_tempetes` | Steppes d'Ocre et cimes | boss | Flottant | 12 | 9837 | 10 | coup_poing, glissant, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/djinn_des_tempetes.png), [poses](../../art/preview/bestiaire/djinn_des_tempetes_poses.jpg) | 27/12 |  |
 | `lancier_drakeide` | Steppes d'Ocre et cimes | rare | BipedeBestial | 7 | 5886 | 21 | lame, standard, balayage, ruee | celles du jeu | [planche](../../art/preview/bestiaire/lancier_drakeide.png), [poses](../../art/preview/bestiaire/lancier_drakeide_poses.jpg) | 27/12 |  |
 | `pegase_foudroye` | Steppes d'Ocre et cimes | rare | Quadrupede | 6.5 | 5974 | 28 | ecrasement, trot, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/pegase_foudroye.png), [poses](../../art/preview/bestiaire/pegase_foudroye_poses.jpg) | 27/12 |  |
+| `drake_amethyste` | Mines de Cruxmont | rare | Quadrupede | 4.5 | 4834 | 21 | morsure, standard, souffle, roulade | celles du jeu | [planche](../../art/preview/bestiaire/drake_amethyste.png), [poses](../../art/preview/bestiaire/drake_amethyste_poses.jpg) | 27/12 |  |
+| `tunnelier_adamantin` | Mines de Cruxmont | elite | Quadrupede | 4 | 6906 | 22 | griffes, lourd, onde, roulade | celles du jeu | [planche](../../art/preview/bestiaire/tunnelier_adamantin.png), [poses](../../art/preview/bestiaire/tunnelier_adamantin_poses.jpg) | 27/12 |  |
+| `matriarche_prismatique` | Mines de Cruxmont | boss | Hexapode | 11.5 | 10689 | 20 | lame, standard, rayon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/matriarche_prismatique.png), [poses](../../art/preview/bestiaire/matriarche_prismatique_poses.jpg) | 27/12 |  |
