@@ -1,0 +1,18 @@
+{
+ "id": "djinn_des_tempetes",
+ "morphotype": "Flottant",
+ "taille": 12,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "glissant",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "etourdit"
+  }
+ }
+}

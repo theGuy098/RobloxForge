@@ -1,0 +1,31 @@
+{
+ "id": "chauve_cristal",
+ "morphotype": "Volant",
+ "rang": "commun",
+ "hauteur": 5.5,
+ "triangles": 4260,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 1.4121, -0.0244], "c0": [0.0, 1.4121, -0.0244]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 2.1029, -0.1231], "c0": [0.0, 0.6908, -0.0987]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.6414, 1.8562, 0.1236], "c0": [-0.6414, 0.4441, 0.148]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.6414, 1.8562, 0.1236], "c0": [0.6414, 0.4441, 0.148]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.3947, 0.8201, -0.0737], "c0": [-0.3947, -0.592, -0.0493]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.3947, 0.8201, -0.0737], "c0": [0.3947, -0.592, -0.0493]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-2.2202, 2.5963, 0.173], "c0": [-1.5788, 0.7401, 0.0494]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [2.2202, 2.5963, 0.173], "c0": [1.5788, 0.7401, 0.0494]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_chauve_cristal__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 305, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [1.3938, 1.7329, 0.1112], "taille": [1.8403, 2.1749, 0.4192]},
+  {"nom": "Monstre_chauve_cristal__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 305, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [-1.3938, 1.7329, 0.1112], "taille": [1.8403, 2.1749, 0.4192]},
+  {"nom": "Monstre_chauve_cristal__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 339, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [3.2937, 2.1049, 0.125], "taille": [2.4847, 2.3817, 0.4709]},
+  {"nom": "Monstre_chauve_cristal__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 339, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [-3.2937, 2.1049, 0.125], "taille": [2.4847, 2.3817, 0.4709]},
+  {"nom": "Monstre_chauve_cristal__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 710, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [0.0, 1.4578, 0.2025], "taille": [1.9772, 2.0553, 2.2963]},
+  {"nom": "Monstre_chauve_cristal__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 219, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [0.4584, 0.5278, -0.3211], "taille": [0.6987, 1.0557, 0.9762]},
+  {"nom": "Monstre_chauve_cristal__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 219, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [-0.4584, 0.5278, -0.3211], "taille": [0.6987, 1.0557, 0.9762]},
+  {"nom": "Monstre_chauve_cristal__Tete__lueur_cyan", "articulation": "Tete", "role": "lueur_cyan", "triangles": 120, "materiau": "Neon", "couleur": [92, 242, 255], "centre": [0.0, 2.9219, -1.0112], "taille": [1.4802, 0.5819, 0.296]},
+  {"nom": "Monstre_chauve_cristal__Tete__lueur_reflet", "articulation": "Tete", "role": "lueur_reflet", "triangles": 72, "materiau": "Neon", "couleur": [255, 255, 255], "centre": [0.0, 3.0502, -1.1789], "taille": [1.2729, 0.1538, 0.0789]},
+  {"nom": "Monstre_chauve_cristal__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1632, "materiau": "SmoothPlastic", "texture": "chauve_cristal.png", "centre": [0.0, 3.7292, -0.1177], "taille": [3.4606, 3.5416, 2.4658]}
+ ]
+}

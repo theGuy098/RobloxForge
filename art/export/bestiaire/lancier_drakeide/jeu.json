@@ -1,0 +1,18 @@
+{
+ "id": "lancier_drakeide",
+ "morphotype": "BipedeBestial",
+ "taille": 7,
+ "rang": "rare",
+ "style": {
+  "m1": "lame",
+  "allure": "standard",
+  "cone": {
+   "variante": "balayage",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "saignement"
+  }
+ }
+}

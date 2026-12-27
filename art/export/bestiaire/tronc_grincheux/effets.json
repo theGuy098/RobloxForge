@@ -1,0 +1,17 @@
+{
+ "attack_tronc_grincheux": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "PoingD", "texture": "leaf", "size": 0.6, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]},
+  {"kind": "burst", "anchor": "weapon", "joint": "PoingD", "repere": "impact", "texture": "leaf", "size": 0.35, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]},
+ "special_tronc_grincheux": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "leaf", "size": 7.5, "duration": 0.6, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "leaf", "size": 0.4, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]},
+ "death_tronc_grincheux": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "leaf", "size": 0.6, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "leaf", "size": 0.35, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]},
+ "aura_tronc_grincheux": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "leaf", "size": 0.25, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]}
+}

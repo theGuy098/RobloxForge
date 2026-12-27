@@ -1,0 +1,17 @@
+{
+ "id": "epouvantail_citrouille",
+ "morphotype": "Bipede",
+ "taille": 8,
+ "rang": "commun",
+ "style": {
+  "m1": "lame",
+  "allure": "tremblant",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

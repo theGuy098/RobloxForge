@@ -1,0 +1,30 @@
+{
+ "id": "abeille_ouvriere",
+ "morphotype": "Volant",
+ "rang": "commun",
+ "hauteur": 5,
+ "triangles": 4122,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 2.3263, -0.498], "c0": [0.0, 2.3263, -0.498]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 2.9991, -0.812], "c0": [0.0, 0.6728, -0.314]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.4485, 2.8196, -0.1392], "c0": [-0.4485, 0.4933, 0.3588]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.4485, 2.8196, -0.1392], "c0": [0.4485, 0.4933, 0.3588]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.4485, 1.3395, -0.498], "c0": [-0.4485, -0.9868, 0.0]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.4485, 1.3395, -0.498], "c0": [0.4485, -0.9868, 0.0]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-1.4532, 3.627, 0.0851], "c0": [-1.0047, 0.8074, 0.2243]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [1.4532, 3.627, 0.0851], "c0": [1.0047, 0.8074, 0.2243]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_abeille_ouvriere__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 236, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [1.2478, 3.1315, 0.1673], "taille": [1.7328, 1.9118, 0.8745]},
+  {"nom": "Monstre_abeille_ouvriere__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 236, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [-1.2478, 3.1315, 0.1673], "taille": [1.7328, 1.9118, 0.8745]},
+  {"nom": "Monstre_abeille_ouvriere__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 76, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [1.6895, 3.7117, 0.1142], "taille": [1.84, 1.2807, 0.4433]},
+  {"nom": "Monstre_abeille_ouvriere__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 76, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [-1.6895, 3.7117, 0.1142], "taille": [1.84, 1.2807, 0.4433]},
+  {"nom": "Monstre_abeille_ouvriere__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2234, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [0.0, 1.9586, 0.0], "taille": [2.3144, 2.6192, 4.9244]},
+  {"nom": "Monstre_abeille_ouvriere__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 236, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [0.6939, 0.8325, -0.3207], "taille": [0.8572, 1.6651, 1.6693]},
+  {"nom": "Monstre_abeille_ouvriere__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 236, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [-0.7191, 0.8343, -0.3194], "taille": [0.8582, 1.6626, 1.6688]},
+  {"nom": "Monstre_abeille_ouvriere__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 104, "materiau": "Neon", "couleur": [255, 255, 255], "centre": [-0.0039, 3.6175, -1.6241], "taille": [1.7043, 0.4155, 0.1076]},
+  {"nom": "Monstre_abeille_ouvriere__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 688, "materiau": "SmoothPlastic", "texture": "abeille_ouvriere.png", "centre": [0.0, 3.8985, -0.9392], "taille": [1.9647, 2.2031, 1.5393]}
+ ]
+}

@@ -20,10 +20,11 @@ import val_daube_maisons_c_socle as S  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 O = S.O
-for n_ in (1, 2, 3):
+for n_ in (1, 2, 3, 4):
     if os.path.exists(os.path.join(O.ICI, f"val_daube_maisons_c_lot{n_}.py")):
         importlib.import_module(f"val_daube_maisons_c_lot{n_}")
 import val_daube_maisons_c_interieurs  # noqa: E402,F401  (s'ajoute aux MODELES)
+import val_daube_maisons_c_lot4_interieurs  # noqa: E402,F401
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
 
@@ -134,6 +135,7 @@ def vues():
     for nom in opt("--vues").split(","):
         e = d[nom]
         for ang in (opt("--angles") or "face,arriere,haut").split(","):
+            suf, ang = ang.split("@", 1) if "@" in ang else (opt("--suffixe"), ang)      # nom@cam:... : plusieurs vues libres par lancement
             cam_ = ang.startswith("cam:")
             scene(e, d, soir, "--ouvert" in ARGS or cam_, cam_)
             mn, mx = Vector(e["emprise"]["min"]), Vector(e["emprise"]["max"])
@@ -153,7 +155,7 @@ def vues():
             if soir or cam_:
                 l = [(Vector(q["position"]), q) for q in e["lumieres"] + (d.get(nom + "_interieur", {}).get("lumieres", []) if cam_ else [])]
                 O.lampes(sorted(l, key=lambda q: (q[0] - cam).length), 1.0, 14)
-            O.rendre(os.path.join(O.BROUILLON, f"{nom}_{opt('--suffixe') or ang.split(':')[0]}.png"), cam, cible, foc, (640, 432), 8, expo=float(opt('--expo', .3 if soir else 0)))
+            O.rendre(os.path.join(O.BROUILLON, f"{nom}_{suf or ang.split(':')[0]}.png"), cam, cible, foc, (640, 432), 8, expo=float(opt('--expo', .3 if soir else 0)))
 
 
 # ------------------------------------------------------------------------------------------------- contrôle des collisions

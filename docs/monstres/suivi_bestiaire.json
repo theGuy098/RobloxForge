@@ -1,9 +1,13 @@
 [
  {
   "id": "sylvain_ronceux",
+  "nom": "SYLVAIN RONCEUX",
+  "region": "Marches Sylvestres",
   "rang": "commun",
+  "morphotype": "BipedeBestial",
   "hauteur": 5.5,
   "triangles": 3906,
+  "pieces": 28,
   "animations": [
    "repos",
    "marche",
@@ -12,7 +16,2137 @@
    "touche",
    "mort"
   ],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
   "date": "27/12",
-  "note": "parties lumineuses en pièces __lueur séparées"
+  "note": ""
+ },
+ {
+  "id": "lynx_mousseux",
+  "nom": "LYNX MOUSSEUX",
+  "region": "Marches Sylvestres",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.0,
+  "triangles": 4785,
+  "pieces": 26,
+  "animations": [
+   "repos",
+   "marche",
+   "attaque",
+   "speciale",
+   "touche"
+  ],
+  "style": {
+   "m1": "griffes",
+   "allure": "furtif",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chaman_cepe",
+  "nom": "CHAMAN CÈPE",
+  "region": "Marches Sylvestres",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6.5,
+  "triangles": 6170,
+  "pieces": 26,
+  "animations": [
+   "repos",
+   "marche",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort"
+  ],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "seigneur_a_ramure",
+  "nom": "CERNUNN",
+  "region": "Marches Sylvestres",
+  "rang": "legendaire",
+  "morphotype": "BipedeBestial",
+  "hauteur": 10.0,
+  "triangles": 8491,
+  "pieces": 30,
+  "animations": [
+   "repos",
+   "marche",
+   "course",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort"
+  ],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "reine_mycelienne",
+  "nom": "MYCÉLIA",
+  "region": "Marches Sylvestres",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 12.0,
+  "triangles": 12542,
+  "pieces": 45,
+  "animations": [
+   "repos",
+   "marche",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort",
+   "apparition",
+   "ultime",
+   "colere",
+   "repos_colere"
+  ],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_coeur_racine",
+  "nom": "YGGDRAKHAN, CŒUR-RACINE",
+  "region": "Marches Sylvestres",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 12.5,
+  "triangles": 11843,
+  "pieces": 45,
+  "animations": [
+   "repos",
+   "marche",
+   "course",
+   "attaque",
+   "speciale",
+   "touche",
+   "mort",
+   "apparition",
+   "ultime",
+   "colere"
+  ],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tronc_grincheux",
+  "nom": "TRONC GRINCHEUX",
+  "region": "Marches Sylvestres",
+  "rang": "commun",
+  "morphotype": "Massif",
+  "hauteur": 5.0,
+  "triangles": 4178,
+  "pieces": 29,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dryade_sauvageonne",
+  "nom": "DRYADE SAUVAGEONNE",
+  "region": "Marches Sylvestres",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6.0,
+  "triangles": 6201,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "jet",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "hibou_augure",
+  "nom": "HIBOU AUGURE",
+  "region": "Marches Sylvestres",
+  "rang": "rare",
+  "morphotype": "Volant",
+  "hauteur": 6.5,
+  "triangles": 5243,
+  "pieces": 15,
+  "animations": [],
+  "style": {
+   "m1": "bec",
+   "allure": "standard",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sanglier_chenelame",
+  "nom": "SANGLIER CHÊNELAME",
+  "region": "Marches Sylvestres",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.0,
+  "triangles": 6575,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "triton_harponneur",
+  "nom": "TRITON HARPONNEUR",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6.5,
+  "triangles": 5278,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": "queue de poisson, pas de jambes"
+ },
+ {
+  "id": "abeille_ouvriere",
+  "nom": "ABEILLE OUVRIÈRE ROYALE",
+  "region": "Val d'Aube et champs",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5,
+  "triangles": 4122,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "grenouille_alambic",
+  "nom": "GRENOUILLE ALAMBIC",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 5510,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "luciole_lanternier",
+  "nom": "LUCIOLE LANTERNIER",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5,
+  "triangles": 4120,
+  "pieces": 11,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "bernard_canon",
+  "nom": "BERNARD CANON",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Crustace",
+  "hauteur": 5,
+  "triangles": 5954,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "pince",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "archidruide_ancien",
+  "nom": "SYLVANIS",
+  "region": "Marches Sylvestres",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 13,
+  "triangles": 10872,
+  "pieces": 24,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "vieux_bayou",
+  "nom": "VIEUX BAYOU",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 9525,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "titan_dos",
+  "nom": "NÉCROLITHE",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 14,
+  "triangles": 10090,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "herisson_orageux",
+  "nom": "HÉRISSON ORAGEUX",
+  "region": "Val d'Aube et champs",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 4,
+  "triangles": 4564,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "trot",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "epouvantail_citrouille",
+  "nom": "ÉPOUVANTAIL CITROUILLE",
+  "region": "Val d'Aube et champs",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 8,
+  "triangles": 4583,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cerf_lunaire",
+  "nom": "CERF LUNAIRE",
+  "region": "Marches Sylvestres",
+  "rang": "legendaire",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 5877,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "licorne_noire",
+  "nom": "LICORNE DES SUCRES NOIRS",
+  "region": "Marches Sylvestres",
+  "rang": "legendaire",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 7215,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "trot",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "brulure"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "hippocampe_paladin",
+  "nom": "HIPPOCAMPE PALADIN",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 9,
+  "triangles": 7397,
+  "pieces": 4,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "lanterne_des_abysses",
+  "nom": "LANTERNE DES ABYSSES",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 5488,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sirene_abyssale",
+  "nom": "SIRÈNE ABYSSALE",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 7.5,
+  "triangles": 6376,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "tentacule",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crabe_au_temple",
+  "nom": "LEVIACRABE ATLANTE",
+  "region": "Côte des Brisants",
+  "rang": "legendaire",
+  "morphotype": "Crustace",
+  "hauteur": 7.5,
+  "triangles": 7105,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "pince",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crabe_aux_lames",
+  "nom": "KANIDONO",
+  "region": "Côte des Brisants",
+  "rang": "boss",
+  "morphotype": "Crustace",
+  "hauteur": 7,
+  "triangles": 7810,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crevette_de_corail",
+  "nom": "CREVETTE BOXEUSE CORAIL",
+  "region": "Côte des Brisants",
+  "rang": "commun",
+  "morphotype": "Crustace",
+  "hauteur": 5,
+  "triangles": 3422,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond",
+    "effet": "repousse"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "poisson_globe",
+  "nom": "POISSON-GLOBE ÉPINEUX",
+  "region": "Côte des Brisants",
+  "rang": "commun",
+  "morphotype": "Flottant",
+  "hauteur": 4,
+  "triangles": 4318,
+  "pieces": 4,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "roulade",
+    "effet": "saignement"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tetard_vaseux",
+  "nom": "TÉTARD VASEUX",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "BipedeBestial",
+  "hauteur": 3.5,
+  "triangles": 3584,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sangsue_lanterne",
+  "nom": "SANGSUE LANTERNE",
+  "region": "Basses-Fanges",
+  "rang": "commun",
+  "morphotype": "Serpentiforme",
+  "hauteur": 5.5,
+  "triangles": 4071,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "basilic_tourbeux",
+  "nom": "BASILIC TOURBEUX",
+  "region": "Basses-Fanges",
+  "rang": "elite",
+  "morphotype": "Hexapode",
+  "hauteur": 5,
+  "triangles": 7099,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "coup_queue",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sorciere_des_vases",
+  "nom": "SORCIÈRE DES VASES",
+  "region": "Basses-Fanges",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6,
+  "triangles": 5475,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "boiteux",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "arachne_prisme",
+  "nom": "ARACHNE PRISME",
+  "region": "Mines de Cruxmont",
+  "rang": "elite",
+  "morphotype": "Octopode",
+  "hauteur": 6,
+  "triangles": 7242,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "standard",
+   "cone": {
+    "variante": "jet",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "taupe_mineuse",
+  "nom": "TAUPE MINEUSE",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 5,
+  "triangles": 4062,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "trot",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scarabee_geode",
+  "nom": "SCARABÉE GÉODE",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Hexapode",
+  "hauteur": 3.5,
+  "triangles": 3270,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chauve_cristal",
+  "nom": "CHAUVE-CRISTAL ÉCHO",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5.5,
+  "triangles": 4260,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "kobold_prospecteur",
+  "nom": "KOBOLD PROSPECTEUR",
+  "region": "Mines de Cruxmont",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 4.5,
+  "triangles": 4862,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "trot",
+   "cone": {
+    "variante": "jet",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gorgonite",
+  "nom": "GORGONITE",
+  "region": "Mines de Cruxmont",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 5419,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scorpionceau_des_dunes",
+  "nom": "SCORPIONCEAU DES DUNES",
+  "region": "Mer de Sable",
+  "rang": "commun",
+  "morphotype": "Octopode",
+  "hauteur": 4.5,
+  "triangles": 4508,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "trot",
+   "cone": {
+    "variante": "balayage",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "guerrier_crocodile",
+  "nom": "ANUBARAK SOBEK",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 12,
+  "triangles": 10928,
+  "pieces": 29,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "golem_menhir",
+  "nom": "GOLEM-MENHIR RUNIQUE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 8,
+  "triangles": 6882,
+  "pieces": 29,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "yack_caravanier",
+  "nom": "YACK CARAVANIER",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 7,
+  "triangles": 6588,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "jeune_wyverne",
+  "nom": "WYVERNON DES FALAISES",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 5,
+  "triangles": 3569,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "bouquetin_gravelame",
+  "nom": "BOUQUETIN GRAVELAME",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.5,
+  "triangles": 4078,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "belier_foudre",
+  "nom": "BÉLIER FOUDRE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 7276,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "griffon_bourrasque",
+  "nom": "GRIFFON BOURRASQUE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 5638,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "trot",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "djinn_des_tempetes",
+  "nom": "ZÉPHYRION",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 12,
+  "triangles": 9837,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "lancier_drakeide",
+  "nom": "LANCIER DRAKÉIDE",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "BipedeBestial",
+  "hauteur": 7,
+  "triangles": 5886,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "saignement"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "pegase_foudroye",
+  "nom": "PÉGASE FOUDROYÉ",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 6.5,
+  "triangles": 5974,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "trot",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "drake_amethyste",
+  "nom": "DRAKE AMÉTHYSTE",
+  "region": "Mines de Cruxmont",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 4.5,
+  "triangles": 4834,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tunnelier_adamantin",
+  "nom": "TUNNELIER ADAMANTIN",
+  "region": "Mines de Cruxmont",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 4,
+  "triangles": 6906,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "matriarche_prismatique",
+  "nom": "MATRIARCHE PRISMATIQUE",
+  "region": "Mines de Cruxmont",
+  "rang": "boss",
+  "morphotype": "Hexapode",
+  "hauteur": 11.5,
+  "triangles": 10689,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chacal_sentinelle",
+  "nom": "CHACAL SENTINELLE",
+  "region": "Mer de Sable",
+  "rang": "commun",
+  "morphotype": "BipedeBestial",
+  "hauteur": 6.5,
+  "triangles": 4548,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "vautour_couronne",
+  "nom": "VAUTOUR RAPACE-ROI",
+  "region": "Mer de Sable",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 6,
+  "triangles": 3356,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "bec",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cobra_oracle",
+  "nom": "DJEBA LA COBRA-ORACLE",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Serpentiforme",
+  "hauteur": 6,
+  "triangles": 4202,
+  "pieces": 13,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "raie_des_dunes",
+  "nom": "RAIE DES DUNES",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Volant",
+  "hauteur": 4,
+  "triangles": 4734,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "piqure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "balayage",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "loup_devoreur_dhiver",
+  "nom": "FENRHYN, LE DÉVOREUR D’HIVER",
+  "region": "Couronne Blanche",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 11,
+  "triangles": 12040,
+  "pieces": 27,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "cri",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "lievre_givrepointe",
+  "nom": "LIÈVRE GIVREPOINTE",
+  "region": "Couronne Blanche",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.5,
+  "triangles": 3900,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "coup_queue",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "balayage",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "morse_brise_banquise",
+  "nom": "MORSE BRISE-BANQUISE",
+  "region": "Couronne Blanche",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 4.5,
+  "triangles": 3705,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "mammouth_glacier",
+  "nom": "MAMMOUTH GLACIER",
+  "region": "Couronne Blanche",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 10,
+  "triangles": 8952,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "momie_archiviste",
+  "nom": "MOMIE ARCHIVISTE",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 5.5,
+  "triangles": 6326,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "tentacule",
+   "allure": "boiteux",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "magmaroc",
+  "nom": "MAGMAROC",
+  "region": "Terres de Braise",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 9,
+  "triangles": 7589,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cendrelin",
+  "nom": "CENDRELIN",
+  "region": "Terres de Braise",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 4,
+  "triangles": 4442,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crapaud_forgeron",
+  "nom": "CRAPAUD BÛCHERON DE LAVE",
+  "region": "Terres de Braise",
+  "rang": "commun",
+  "morphotype": "BipedeBestial",
+  "hauteur": 5,
+  "triangles": 4871,
+  "pieces": 24,
+  "animations": [],
+  "style": {
+   "m1": "pince",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "salamandrin",
+  "nom": "SALAMANDRIN",
+  "region": "Terres de Braise",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 2.5,
+  "triangles": 3474,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "trot",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "docteur_corbin",
+  "nom": "DOCTEUR CORBIN",
+  "region": "Basses-Fanges",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 8,
+  "triangles": 6393,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scaphandrier_noye",
+  "nom": "SCAPHANDRIER NOYÉ",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 8,
+  "triangles": 7702,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "ver_fouisseur",
+  "nom": "VER FOUISSEUR DE SABLE",
+  "region": "Mer de Sable",
+  "rang": "rare",
+  "morphotype": "Serpentiforme",
+  "hauteur": 7,
+  "triangles": 5458,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sphinge_des_enigmes",
+  "nom": "SPHINGE DES ÉNIGMES",
+  "region": "Mer de Sable",
+  "rang": "legendaire",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 7182,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "standard",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "serpent_devoreur_daurore",
+  "nom": "APOPHIS, LE DÉVOREUR D’AURORE",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "Serpentiforme",
+  "hauteur": 15,
+  "triangles": 13908,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "pharaon_scarabee",
+  "nom": "PHARAON SCARABION",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 9,
+  "triangles": 9420,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "ours_glacerune",
+  "nom": "OURS GLACERUNE",
+  "region": "Couronne Blanche",
+  "rang": "elite",
+  "morphotype": "BipedeBestial",
+  "hauteur": 7,
+  "triangles": 6485,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "cri",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "guerriere_des_glaciers",
+  "nom": "VALKYRE DES GLACIERS",
+  "region": "Couronne Blanche",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 6,
+  "triangles": 5817,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "balayage",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chauve_glace",
+  "nom": "CHAUVE-GLACE",
+  "region": "Couronne Blanche",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 4,
+  "triangles": 3744,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "cri",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "harfang_spectral",
+  "nom": "HARFANG SPECTRAL",
+  "region": "Couronne Blanche",
+  "rang": "rare",
+  "morphotype": "Volant",
+  "hauteur": 5.5,
+  "triangles": 6126,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "taureau_dobsidienne",
+  "nom": "TAUREAU D’OBSIDIENNE",
+  "region": "Terres de Braise",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 5,
+  "triangles": 4226,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "forgeronne_infernale",
+  "nom": "FORGERONNE INFERNALE",
+  "region": "Terres de Braise",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 7,
+  "triangles": 4924,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "phenix_cendre",
+  "nom": "PHÉNIX CENDRÉ",
+  "region": "Terres de Braise",
+  "rang": "legendaire",
+  "morphotype": "Volant",
+  "hauteur": 9,
+  "triangles": 8832,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "bec",
+   "allure": "standard",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "ifrit_des_caldeiras",
+  "nom": "IFRIT DES CALDEIRAS",
+  "region": "Terres de Braise",
+  "rang": "legendaire",
+  "morphotype": "Flottant",
+  "hauteur": 9.5,
+  "triangles": 8274,
+  "pieces": 19,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gardien_jade",
+  "nom": "GARDIEN JADE",
+  "region": "Verte Démesure",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 7032,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tete_de_pierre",
+  "nom": "MOAI GROGNON",
+  "region": "Verte Démesure",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 7,
+  "triangles": 4778,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "mandragore_imperatrice",
+  "nom": "MANDRAGORE IMPÉRATRICE",
+  "region": "Verte Démesure",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 12,
+  "triangles": 11278,
+  "pieces": 16,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "cri",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "serpent_a_plumes_solaire",
+  "nom": "QUETZAL SOLAIRE",
+  "region": "Verte Démesure",
+  "rang": "boss",
+  "morphotype": "Serpentiforme",
+  "hauteur": 9,
+  "triangles": 8296,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "omega_9",
+  "nom": "OMEGA-9",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 15,
+  "triangles": 13718,
+  "pieces": 27,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "phalene_astrale",
+  "nom": "PHALÈNE ASTRALE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "légendaire",
+  "morphotype": "Volant",
+  "hauteur": 9,
+  "triangles": 8922,
+  "pieces": 24,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "meduse_du_neant",
+  "nom": "MÉDUSE DU NÉANT",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "légendaire",
+  "morphotype": "Flottant",
+  "hauteur": 10,
+  "triangles": 6754,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "tentacule",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

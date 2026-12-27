@@ -1,0 +1,21 @@
+{
+ "id": "poisson_globe",
+ "morphotype": "Flottant",
+ "rang": "commun",
+ "hauteur": 4,
+ "triangles": 4318,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 1.6396, -0.5028], "c0": [0.0, 1.6396, -0.5028]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 1.7552, -1.312], "c0": [0.0, 0.1156, -0.8092]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.5258, 1.3507, -0.6184], "c0": [-1.5258, -0.2889, -0.1156]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.5258, 1.3507, -0.6184], "c0": [1.5258, -0.2889, -0.1156]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_poisson_globe__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 112, "materiau": "SmoothPlastic", "texture": "poisson_globe.png", "centre": [2.0517, 1.4429, -0.5028], "taille": [1.1734, 1.2849, 0.8514]},
+  {"nom": "Monstre_poisson_globe__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 112, "materiau": "SmoothPlastic", "texture": "poisson_globe.png", "centre": [-2.0517, 1.4429, -0.5028], "taille": [1.1734, 1.2849, 0.8514]},
+  {"nom": "Monstre_poisson_globe__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2898, "materiau": "SmoothPlastic", "texture": "poisson_globe.png", "centre": [0.0, 2.0, 0.2259], "taille": [4.6748, 4.0, 4.6689]},
+  {"nom": "Monstre_poisson_globe__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1196, "materiau": "SmoothPlastic", "texture": "poisson_globe.png", "centre": [0.0, 1.9556, -2.0864], "taille": [2.6388, 2.1807, 0.9478]}
+ ]
+}

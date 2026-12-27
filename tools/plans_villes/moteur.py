@@ -59,6 +59,13 @@ def lisser(pts, sigma=2.2, pas=9.0):
     return [tuple(p) for p in ndi.gaussian_filter1d(q - droite, sigma, axis=0, mode="constant") * 1.0 + droite]
 
 
+def reporter(axe, hauteurs, vers):
+    """Hauteurs données le long de `axe`, relues aux points de `vers` (axe simplifié)."""
+    l = LineString(axe)
+    s = [l.project(Point(q)) for q in axe]
+    return [round(float(np.interp(l.project(Point(q)), s, hauteurs)), 1) for q in vers]
+
+
 def arrondir(axe, tol=1.0):
     s = LineString(axe).simplify(tol)
     r = [[int(round(x)), int(round(z))] for x, z in s.coords]
@@ -214,6 +221,10 @@ class Ville:
                 if pp.contains(Point(self.gx[j], self.gz[i])):
                     self.gobst[i, j] = True
 
+    def monter(self, etage):
+        """Ville à deux étages (0 : au sol, 1 : dans les arbres). Rues, places et maisons de l'autre étage ne gênent plus."""
+        self.etage, self._voirie = etage, None
+
     def en_l_air(self, nom):
         r = self.rues[nom]
         return r.get("genre") == "passerelle" and r.get("niveau", 0) > 0
@@ -222,7 +233,9 @@ class Ville:
     def voirie(self):
         if getattr(self, "_voirie", None) is None:
             self._bandes = {k: LineString(r["axe"]).buffer(r["largeur"] / 2) for k, r in self.rues.items()}
-            self._voirie = unary_union([*[b for k, b in self._bandes.items() if not self.en_l_air(k)], *([self.place] if self.place else []), *self.places.values()])
+            e, bas = getattr(self, "etage", None), getattr(self, "places_au_sol", ())
+            self._voirie = unary_union([*[b for k, b in self._bandes.items() if not self.en_l_air(k) and (e is None or self.rues[k].get("etage", 0) in (e, 2))],
+                                        *([self.place] if self.place and e != 0 else []), *[q for k, q in self.places.items() if e is None or (k in bas) == (e == 0)]])
             self._voirie_p = prep(self._voirie)
         return self._voirie
 
@@ -378,6 +391,8 @@ class Ville:
             return self._non("passerelle")
         q = p.buffer(marge, join_style="mitre") if marge else p.buffer(-.3)
         for k in self._voisins(q):
+            if self.lots[k].get("etage", 9) != 9 and getattr(self, "etage", None) == 1 and self.lots[k]["etage"] == 0:
+                continue
             if abs(self.lots[k].get("niveau", 0) - niveau) < 30 and self.formes[k].intersects(q):
                 return self._non(self.lots[k]["nom"])
         if forme is not None and not forme.contains(Point(x, z)):
@@ -402,6 +417,8 @@ class Ville:
         x, z = round(x, 1), round(z, 1)
         lot = {"nom": nom, "x": x, "z": z, "lacet": int(round((lacet + 180) % 360 - 180)), "sol": round((bas + haut) / 2, 1),
                "denivele": round(haut - bas, 1), **{a: b for a, b in k.items() if b not in (None, "")}}
+        if getattr(self, "etage", None) is not None and "etage" not in lot:
+            lot["etage"] = self.etage
         if self.M[nom].avant == "-z":
             lot["avant_modele"] = "-z"
         self.lots.append(lot)
@@ -553,6 +570,48 @@ class Ville:
             l["rue"] = nom
         return n
 
+    def cours(self, noms, forme, rayon, largeur=6, ecart=105, libre=24, sol="", genre="ruelle", recul=0):
+        """Petites cours au milieu des îlots, reliées par une impasse : la maison donne sur l'eau, pas sur la rue."""
+        import shapely
+        p = polygone(forme)
+        x0, z0, x1, z1 = p.bounds
+        X, Z = (a.ravel() for a in np.meshgrid(np.arange(x0, x1, 7), np.arange(z0, z1, 7)))
+        pts = shapely.points(X, Z)
+        d = shapely.distance(self.voirie, pts)
+        murs = shapely.distance(unary_union(self.formes + [c["_p"] for c in self.perspectives]), pts)
+        bon = shapely.contains(p.buffer(-rayon - libre), pts) & (murs > rayon + 6) & ~self.R.mouille(X, Z)
+        faites = []
+        note = np.where(bon, d, 0)
+        if recul:  # au plus près de la rue permis, pour laisser la place d'une rangée devant
+            note = np.where(bon & (d >= recul), 1e4 - abs(d - recul) - 40 * self.np_alea.random(d.shape), 0)
+        for k in np.argsort(-note):
+            if len(faites) == len(noms) or not bon[k] or d[k] < max(rayon + 13, recul):
+                break
+            if any(math.hypot(X[k] - a, Z[k] - b) < ecart for a, b in faites):
+                continue
+            nom, c = noms[len(faites)], Point(X[k], Z[k])
+            q = nearest_points(self.voirie, c)[0]
+            axe = [(q.x, q.y), (c.x, c.y)]
+            if self._bute(axe, largeur):
+                continue
+            L = c.distance(q)
+            q = Point(q.x - (c.x - q.x) / L * 3, q.y - (c.y - q.y) / L * 3)
+            self.ajouter_rue("Passage " + nom[5:] if nom.startswith("Cour ") else "Passage, " + nom, [(q.x, q.y), (c.x, c.y)], largeur, genre, sol)
+            self.places_en_plus(nom, tache(c.x, c.y, rayon, rayon * self.alea.uniform(.78, .95), self.alea.randrange(0, 180, 15), n=14, irr=.06, graine=len(faites) + 3))
+            faites.append((c.x, c.y))
+        return noms[:len(faites)]
+
+    def combler(self, forme, genre, note, retrait=6, mini=260):
+        """Ce qui reste vide entre les maisons devient un clos : aucun terrain vague dans une ville serrée."""
+        reste = polygone(forme).difference(unary_union([self.voirie.buffer(2.5)] + [f.buffer(2) for f in self.formes] + [q.buffer(3) for q in self.parvis] + [c["_p"] for c in self.perspectives]))
+        reste = reste.buffer(-retrait).buffer(retrait - .8)
+        n = 0
+        for g in getattr(reste, "geoms", [reste]):
+            if g.area > mini:
+                self.zone("", genre, Polygon(g.exterior).simplify(1), ferme=True, note=note)
+                n += 1
+        return n
+
     def assortiment(self, palette, combien, vedettes=(), graine=0):
         """Sous-ensemble de la palette, propre à un quartier : on ne revoit pas deux fois le même groupe de maisons."""
         r = random.Random(f"{self.id}{graine}")
@@ -692,8 +751,8 @@ class Ville:
         rues = {}
         for k, r in self.rues.items():
             axe = arrondir(r["axe"])
-            rues[k] = {"largeur": r["largeur"], "axe": axe, "genre": r["genre"], "axe_rel": [[x - cx, z - cz] for x, z in axe], "profil": self.profil(axe),
-                       **{a: b for a, b in r.items() if a in ("sol", "pont", "niveau", "exterieure", "libre")}}
+            rues[k] = {"largeur": r["largeur"], "axe": axe, "genre": r["genre"], "axe_rel": [[x - cx, z - cz] for x, z in axe], "profil": reporter(r["axe"], r["hauteurs"], axe) if r.get("hauteurs") else self.profil(axe),
+                       **{a: b for a, b in r.items() if a in ("sol", "pont", "niveau", "exterieure", "libre", "etage")}}
         lots = []
         for i, l in enumerate(self.lots, 1):
             m = self.M[l["nom"]]

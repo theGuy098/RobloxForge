@@ -1,0 +1,21 @@
+{
+ "attack_lynx_mousseux": {"layers": [
+  {"kind": "sweep", "anchor": "caster", "joint": "Poitrine", "offset": [0, -0.3, -1.8], "color": [242, 235, 216], "size": 2.4, "duration": 0.2, "repere": "impact"},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "offset": [0, -1.4, -1.4], "color": [156, 194, 90], "size": 0.45, "duration": 0.5, "repere": "impact", "texture": "leaf", "count": 14, "speed": 7, "color2": [79, 122, 52]},
+  {"kind": "shockwave", "anchor": "ground", "joint": "Poitrine", "offset": [0, -2.0, -1.2], "color": [242, 235, 216], "size": 4.5, "duration": 0.35, "repere": "impact", "texture": "smoke"}
+ ]},
+ "special_lynx_mousseux": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Colonne", "offset": [0, 0.5, 0], "color": [156, 194, 90], "size": 0.6, "duration": 0.9, "repere": "impact", "texture": "leaf", "count": 28, "speed": 5, "color2": [79, 122, 52]},
+  {"kind": "burst", "anchor": "caster", "joint": "Colonne", "offset": [0, 0.2, 0], "color": [79, 122, 52], "size": 1.1, "duration": 0.9, "repere": "impact", "texture": "smoke", "count": 12, "speed": 2.5},
+  {"kind": "ring", "anchor": "ground", "joint": "Colonne", "offset": [0, 0, 0], "color": [156, 194, 90], "size": 5.5, "duration": 1.0, "repere": "impact", "texture": "spark"},
+  {"kind": "burst", "anchor": "caster", "joint": "Colonne", "offset": [0, 0.4, 0], "color": [255, 201, 60], "size": 0.2, "duration": 1.2, "repere": "impact", "texture": "spark", "count": 16, "speed": 3}
+ ]},
+ "death_lynx_mousseux": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Colonne", "offset": [0, 0.3, 0], "color": [255, 201, 60], "size": 0.25, "duration": 1.4, "texture": "spark", "count": 30, "speed": 4, "delay": 0.9},
+  {"kind": "burst", "anchor": "caster", "joint": "Colonne", "offset": [0, 0, 0], "color": [79, 122, 52], "size": 0.5, "duration": 1.1, "texture": "leaf", "count": 18, "speed": 4, "color2": [156, 194, 90], "delay": 0.9},
+  {"kind": "burst", "anchor": "caster", "joint": "Bassin", "offset": [0, -1.6, 0], "color": [242, 235, 216], "size": 1.0, "duration": 0.7, "texture": "smoke", "count": 10, "speed": 3, "delay": 0.95}
+ ]},
+ "aura_lynx_mousseux": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Colonne", "offset": [0, 0.2, 0], "color": [255, 201, 60], "size": 0.2, "duration": 2.0, "texture": "spark", "count": 4, "speed": 0.5, "loop": true}
+ ]}
+}

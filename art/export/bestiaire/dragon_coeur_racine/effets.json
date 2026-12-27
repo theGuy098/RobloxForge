@@ -1,0 +1,47 @@
+{
+ "aura_dragon_coeur_racine": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Graine", "offset": [0, 0, 0], "texture": "orb", "color": [124, 255, 178], "size": 0.7, "duration": 2.6, "color2": [155, 211, 90], "count": 8, "speed": 1.2, "loop": true},
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "offset": [0, 3.0, 1.0], "texture": "leaf", "color": [155, 211, 90], "size": 0.5, "duration": 4.0, "color2": [60, 110, 55], "count": 5, "speed": 1.5, "loop": true}
+ ]},
+ "attack_dragon_coeur_racine": {"layers": [
+  {"kind": "flash", "anchor": "caster", "joint": "Graine", "offset": [0, 0, 0], "repere": "prepare", "texture": "orb", "color": [124, 255, 178], "size": 5, "duration": 0.9, "delay": 0.2},
+  {"kind": "burst", "anchor": "caster", "joint": "Tete", "offset": [0, -1.5, -7.5], "repere": "impact", "texture": "smoke", "color": [155, 211, 90], "size": 2.2, "duration": 1.0, "color2": [60, 110, 55], "count": 26, "speed": 8},
+  {"kind": "projectile", "anchor": "caster", "joint": "Machoire", "offset": [0, -0.2, -2.4], "repere": "impact", "texture": "orb", "color": [124, 255, 178], "size": 2.4, "duration": 0.5, "color2": [155, 211, 90], "count": 20, "speed": 40},
+  {"kind": "decal", "anchor": "target", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "smoke", "color": [60, 110, 55], "size": 12, "duration": 1.8, "delay": 0.35}
+ ]},
+ "special_dragon_coeur_racine": {"motif": {"family": "seisme", "variant": "crater", "color": [109, 76, 47], "color2": [155, 211, 90], "tempo": 0.8, "big": true, "boss": true}, "layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "prepare", "texture": "rune", "color": [155, 211, 90], "size": 22, "duration": 1.35},
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "smoke", "color": [109, 76, 47], "size": 26, "duration": 0.7},
+  {"kind": "burst", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "shard", "color": [53, 36, 26], "size": 2.4, "duration": 0.9, "color2": [109, 76, 47], "count": 44, "speed": 22},
+  {"kind": "burst", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "leaf", "color": [155, 211, 90], "size": 1.0, "duration": 1.2, "color2": [60, 110, 55], "delay": 0.12, "count": 20, "speed": 14},
+  {"kind": "shake", "anchor": "caster", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "smoke", "color": [109, 76, 47], "size": 1.2, "duration": 0.45}
+ ]},
+ "ultimate_dragon_coeur_racine": {"motif": {"family": "pluie", "variant": "eclats", "color": [124, 255, 178], "color2": [155, 211, 90], "tempo": 1.4, "big": true, "boss": true, "ultimate": true}, "layers": [
+  {"kind": "flash", "anchor": "caster", "joint": "Graine", "offset": [0, 0, 0], "repere": "impact", "texture": "orb", "color": [124, 255, 178], "size": 7, "duration": 0.5},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "offset": [0, 3, 0], "repere": "impact", "texture": "leaf", "color": [155, 211, 90], "size": 1.3, "duration": 1.6, "color2": [60, 110, 55], "count": 50, "speed": 20},
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "rune", "color": [124, 255, 178], "size": 30, "duration": 2.6},
+  {"kind": "burst", "anchor": "area", "joint": "Racine", "offset": [0, 11, -9], "repere": "pluie", "texture": "orb", "color": [124, 255, 178], "size": 1.6, "duration": 1.4, "color2": [155, 211, 90], "count": 30, "speed": 12},
+  {"kind": "shockwave", "anchor": "target", "joint": "Racine", "offset": [0, 0, 0], "repere": "pluie", "texture": "spark", "color": [155, 211, 90], "size": 10, "duration": 0.6, "delay": 0.5}
+ ]},
+ "death_dragon_coeur_racine": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "smoke", "color": [109, 76, 47], "size": 20, "duration": 0.8},
+  {"kind": "burst", "anchor": "caster", "joint": "Bassin", "offset": [0, 2, 0], "repere": "impact", "texture": "leaf", "color": [214, 120, 52], "size": 1.1, "duration": 2.2, "color2": [60, 110, 55], "count": 36, "speed": 8},
+  {"kind": "flash", "anchor": "caster", "joint": "Graine", "offset": [0, 0, 0], "repere": "graine", "texture": "orb", "color": [124, 255, 178], "size": 6, "duration": 0.5},
+  {"kind": "column", "anchor": "caster", "joint": "Graine", "offset": [0, 0, 0], "repere": "arbre", "texture": "orb", "color": [124, 255, 178], "size": 4, "duration": 1.6, "color2": [155, 211, 90]},
+  {"kind": "burst", "anchor": "caster", "joint": "Graine", "offset": [0, 1.5, 0], "repere": "arbre", "texture": "leaf", "color": [155, 211, 90], "size": 0.8, "duration": 1.8, "color2": [124, 255, 178], "count": 24, "speed": 4}
+ ]},
+ "entree_dragon_coeur_racine": {"animation": "apparition", "layers": [
+  {"kind": "burst", "anchor": "ground", "joint": "PatteAvG", "offset": [0, 0, 0], "repere": "arrache_g", "texture": "smoke", "color": [109, 76, 47], "size": 2.4, "duration": 0.9, "color2": [53, 36, 26], "count": 18, "speed": 9},
+  {"kind": "burst", "anchor": "ground", "joint": "PatteAvD", "offset": [0, 0, 0], "repere": "arrache_d", "texture": "smoke", "color": [109, 76, 47], "size": 2.4, "duration": 0.9, "color2": [53, 36, 26], "count": 18, "speed": 9},
+  {"kind": "burst", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "shard", "color": [53, 36, 26], "size": 1.8, "duration": 1.0, "color2": [109, 76, 47], "count": 30, "speed": 18},
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "smoke", "color": [109, 76, 47], "size": 28, "duration": 0.9},
+  {"kind": "shake", "anchor": "caster", "joint": "Racine", "offset": [0, 0, 0], "repere": "impact", "texture": "smoke", "color": [109, 76, 47], "size": 1.5, "duration": 0.8}
+ ]},
+ "colere_dragon_coeur_racine": {"animation": "colere", "layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "BoutAileG", "offset": [-2, 0, 0], "repere": "prepare", "texture": "leaf", "color": [176, 58, 40], "size": 1.0, "duration": 2.4, "color2": [214, 120, 52], "delay": 0.5, "count": 26, "speed": 6},
+  {"kind": "burst", "anchor": "caster", "joint": "BoutAileD", "offset": [2, 0, 0], "repere": "prepare", "texture": "leaf", "color": [176, 58, 40], "size": 1.0, "duration": 2.4, "color2": [214, 120, 52], "delay": 0.5, "count": 26, "speed": 6},
+  {"kind": "flash", "anchor": "caster", "joint": "Graine", "offset": [0, 0, 0], "repere": "impact", "texture": "orb", "color": [214, 120, 52], "size": 6, "duration": 0.5},
+  {"kind": "shockwave", "anchor": "ground", "joint": "PatteAvD", "offset": [0, 0, 0], "repere": "martele", "texture": "smoke", "color": [109, 76, 47], "size": 16, "duration": 0.6},
+  {"kind": "shake", "anchor": "caster", "joint": "Racine", "offset": [0, 0, 0], "repere": "martele", "texture": "smoke", "color": [109, 76, 47], "size": 1.3, "duration": 0.4}
+ ]}
+}

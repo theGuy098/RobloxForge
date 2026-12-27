@@ -1,0 +1,17 @@
+{
+ "attack_lanterne_des_abysses": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Machoire", "texture": "drop", "size": 0.84, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [56, 225, 208], "color2": [233, 247, 201]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Machoire", "repere": "impact", "texture": "drop", "size": 0.49, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [56, 225, 208], "color2": [233, 247, 201]}
+ ]},
+ "special_lanterne_des_abysses": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "drop", "size": 10.5, "duration": 0.6, "offset": [0, 0, 0], "color": [56, 225, 208], "color2": [233, 247, 201]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "drop", "size": 0.56, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [56, 225, 208], "color2": [233, 247, 201]}
+ ]},
+ "death_lanterne_des_abysses": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "smoke", "size": 0.84, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [56, 225, 208], "color2": [233, 247, 201]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "drop", "size": 0.49, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [56, 225, 208], "color2": [233, 247, 201]}
+ ]},
+ "aura_lanterne_des_abysses": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Corps", "texture": "drop", "size": 0.25, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [56, 225, 208], "color2": [233, 247, 201]}
+ ]}
+}

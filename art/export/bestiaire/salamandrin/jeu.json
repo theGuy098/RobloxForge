@@ -1,0 +1,17 @@
+{
+ "id": "salamandrin",
+ "morphotype": "Quadrupede",
+ "taille": 2.5,
+ "rang": "commun",
+ "style": {
+  "m1": "crachat",
+  "allure": "trot",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "guerrier_crocodile",
+ "morphotype": "BipedeBestial",
+ "taille": 12,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "balayage",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

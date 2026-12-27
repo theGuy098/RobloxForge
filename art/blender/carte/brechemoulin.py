@@ -24,7 +24,7 @@ from mathutils import Matrix, Vector  # noqa: E402
 O = B.O
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 REGISTRE = []
-for n_lot in (1, 2, 3, 4):
+for n_lot in (1, 2, 3, 4, 5):
     if os.path.exists(os.path.join(B.ICI, f"brechemoulin_lot{n_lot}.py")):
         for r_ in importlib.import_module(f"brechemoulin_lot{n_lot}").MODELES:
             REGISTRE.append(dict(dict(groupe=r_["nom"], teintes=B.teintes(), lod=False, prof=3.0, visitable=False, maxi=20000, pieces=6), lot=n_lot, **r_))

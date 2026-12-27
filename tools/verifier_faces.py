@@ -134,6 +134,7 @@ def main():
     ap.add_argument("--seuil", type=float, default=0.4)
     ap.add_argument("--grille", type=int, default=160)
     ap.add_argument("--detail", action="store_true")
+    ap.add_argument("--sans-dessous", action="store_true", help="ignore les vues par en dessous (monstre ou meuble posé au sol)")
     o = ap.parse_args()
     mauvais = 0
     for f in o.fichiers:
@@ -144,6 +145,8 @@ def main():
             piece = np.concatenate([np.full(len(t), i) for i, (_, t) in enumerate(pieces)])
             pire, vue, total = 0.0, None, np.zeros(len(pieces))
             for cle, d in vues():
+                if o.sans_dessous and cle[1] < 0:
+                    continue
                 n, vus = regarder(tri, piece, d, o.grille)
                 taux = 100 * n.sum() / max(vus, 1)
                 total += np.pad(n, (0, len(pieces) - len(n)))

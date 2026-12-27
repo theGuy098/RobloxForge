@@ -1,0 +1,17 @@
+{
+ "id": "taupe_mineuse",
+ "morphotype": "Bipede",
+ "taille": 5,
+ "rang": "commun",
+ "style": {
+  "m1": "griffes",
+  "allure": "trot",
+  "cone": {
+   "variante": "balayage",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

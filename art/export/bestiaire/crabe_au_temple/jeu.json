@@ -1,0 +1,18 @@
+{
+ "id": "crabe_au_temple",
+ "morphotype": "Crustace",
+ "taille": 7.5,
+ "rang": "legendaire",
+ "style": {
+  "m1": "pince",
+  "allure": "lourd",
+  "cone": {
+   "variante": "jet",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "etourdit"
+  }
+ }
+}

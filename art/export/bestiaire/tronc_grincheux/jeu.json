@@ -1,0 +1,17 @@
+{
+ "id": "tronc_grincheux",
+ "morphotype": "Massif",
+ "taille": 5.0,
+ "rang": "commun",
+ "style": {
+  "m1": "ecrasement",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

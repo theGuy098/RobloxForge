@@ -1,0 +1,17 @@
+{
+ "id": "chacal_sentinelle",
+ "morphotype": "BipedeBestial",
+ "taille": 6.5,
+ "rang": "commun",
+ "style": {
+  "m1": "lame",
+  "allure": "standard",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

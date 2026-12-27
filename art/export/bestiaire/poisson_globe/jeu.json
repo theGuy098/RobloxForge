@@ -1,0 +1,18 @@
+{
+ "id": "poisson_globe",
+ "morphotype": "Flottant",
+ "taille": 4,
+ "rang": "commun",
+ "style": {
+  "m1": "morsure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "roulade",
+   "effet": "saignement"
+  }
+ }
+}

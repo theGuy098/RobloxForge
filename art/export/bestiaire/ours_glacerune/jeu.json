@@ -1,0 +1,17 @@
+{
+ "id": "ours_glacerune",
+ "morphotype": "BipedeBestial",
+ "taille": 7,
+ "rang": "elite",
+ "style": {
+  "m1": "griffes",
+  "allure": "lourd",
+  "cone": {
+   "variante": "cri",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

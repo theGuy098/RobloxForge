@@ -1,0 +1,17 @@
+{
+ "id": "forgeronne_infernale",
+ "morphotype": "Bipede",
+ "taille": 7,
+ "rang": "rare",
+ "style": {
+  "m1": "lame",
+  "allure": "standard",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

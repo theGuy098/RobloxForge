@@ -20,13 +20,13 @@ import croquis
 
 ENCRE, IVOIRE, OR = "#33261a", "#f6efdf", "#b8801f"
 GENRES = {"principale": "#fff6dc", "secondaire": "#fbeecb", "ruelle": "#f3e2b9", "sentier": "#dcc596", "escalier": "#f7d9b0",
-          "passerelle": "#a9713c", "pont": "#c08a4e", "quai": "#d9c7a6"}
+          "passerelle": "#a9713c", "rampe": "#e2a35a", "pont": "#c08a4e", "quai": "#d9c7a6"}
 ZONES = {"ble": "#e3c363", "labour": "#a97f56", "colza": "#ddc94a", "pature": "#a5bf6c", "potager": "#7fa05a", "verger": "#8fb06a",
          "vigne": "#8f8a4e", "bosquet": "#5f8a4c", "arbre_geant": "#4e7a3f", "foin": "#cfc27a", "marche": "#ead3a4", "foire": "#e8cd98",
          "cour": "#e6d8b8", "ruine": "#9a8f80", "cimetiere": "#b9b79b", "sechoir": "#cdbb8e", "greve": "#eadcae", "roche": "#9b9084",
          "enclos": "#c9b27a", "piste": "#d8b483", "jardin": "#9cc07a", "bassin": "#7fb3c4", "lave": "#e0601f", "tourbe": "#7a6a4a",
          "roseliere": "#a7a861", "sel": "#f0ece0", "neige": "#ffffff", "carriere": "#b3a28d", "tente": "#d8a878", "lin": "#a9b9d6",
-         "dalle": "#d8cdb8", "place_libre": "#eadfc4", "trace": "#dcc08c"}
+         "dalle": "#d8cdb8", "place_libre": "#eadfc4", "trace": "#dcc08c", "rempart": "#8a5a3c", "palmeraie": "#8fae6a", "ombre": "#8d83a0", "cadran": "#d9b56a", "clos": "#c3a272", "vide": "#2b2533"}
 ETATS = {"pret": "#b4583a", "a_corriger": "#cf8b45", "ancien": "#8d6f9c", "a_faire": "#4d7ba6"}
 NOMS_ETATS = {"pret": "modèle prêt", "a_corriger": "modèle livré, à corriger", "ancien": "modèle ancien, à refaire", "a_faire": "modèle à fabriquer"}
 
@@ -158,15 +158,24 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
     ordre = sorted(d["rues"].items(), key=lambda q: (q[1].get("niveau", 0), q[1]["largeur"]))
     for nom, r in ordre:
         q = p.bandes[nom]
-        zo = 6.4 if r["genre"] in ("passerelle", "pont") else 4
+        zo = 2.9 if p.etages and r.get("etage", 0) == 0 else 6.4 if r["genre"] in ("passerelle", "pont", "rampe") else 4
         ax.add_patch(PathPatch(_chemin(q.buffer(1.1)), fc="#6b5236", ec="none", zorder=zo, alpha=.9))
+    for q in d.get("planchers", []):  # planches dans les arbres : plus clair quand c'est plus haut
+        f, t = Polygon(q["forme"]), (q["y"] - d["planchers_y"][0]) / max(1, d["planchers_y"][1] - d["planchers_y"][0])
+        ax.add_patch(PathPatch(_chemin(f), fc="#1c2a1c", ec="none", alpha=.35, zorder=3.5, transform=ax.transData))
+        ax.add_patch(PathPatch(_chemin(f), fc=plt.cm.colors.to_hex(np.array([.50, .36, .22]) * (1 - t) + np.array([.90, .74, .50]) * t), ec="#3a2716", lw=1.6, zorder=3.6))
     for f in p.places:
         ax.add_patch(PathPatch(_chemin(f.buffer(1.2)), fc="#6b5236", ec="none", zorder=4))
+    for q in d.get("vides", []):
+        ax.add_patch(PathPatch(_chemin(Polygon(q["forme"])), fc=q.get("couleur", "#27402c"), ec="#2a1a0e", lw=2.2, zorder=4.35))
     for nom, r in ordre:
-        zo = 6.5 if r["genre"] in ("passerelle", "pont") else 4.2
+        zo = 2.95 if p.etages and r.get("etage", 0) == 0 else 6.5 if r["genre"] in ("passerelle", "pont", "rampe") else 4.2
         ax.add_patch(PathPatch(_chemin(p.bandes[nom]), fc=GENRES.get(r["genre"], "#f3e2b9"), ec="none", zorder=zo))
     for f in p.places:
         ax.add_patch(PathPatch(_chemin(f), fc="#ffe9b3", ec="none", zorder=4.3))
+    for o in d.get("ouvrages", []):
+        for t in o.get("traits", []):
+            ax.plot(*zip(*t), color=o.get("couleur", "#b8702a"), lw=o.get("epaisseur", 2.4), solid_capstyle="round", zorder=4.6)
     # Marches : là où la rue monte de plus de 35 %.
     traits = []
     for nom, r in d["rues"].items():
@@ -191,6 +200,11 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
         f, m = p.formes[i], p.M[l["nom"]]
         zo = 5 + (l.get("niveau", 0) > 0) * 1.7
         coul = "#b9ab8c" if l.get("decor") else ETATS[m.etat]
+        if l.get("tronc"):
+            q, w = f.centroid, m.largeur / 2
+            for s, c_ in ((1.0, "#2c1d12"), (.86, "#5b4028"), (.45, "#7a5a3a")):
+                ax.add_patch(plt.Circle((q.x, q.y), w * s, fc=c_, ec="none", zorder=5.2))
+            continue
         ax.add_patch(PathPatch(_chemin(f), fc=coul, ec=ENCRE if not l.get("unique") else "#000000", lw=2.4 if l.get("unique") else .9, zorder=zo,
                                alpha=.55 if l.get("sur_rue") and f.area > 9000 and not m.contour else 1))
         a, b = m.monde(l["x"], l["z"], l["lacet"], (m.x0, m.z1)), m.monde(l["x"], l["z"], l["lacet"], (m.x1, m.z1))
@@ -238,7 +252,7 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
             break
     for nom, f in [(d["nom_place"], p.places[0]), *[(n, p.places[1 + i]) for i, n in enumerate(d.get("places", {}))]]:
         q = f.representative_point() if not f.contains(f.centroid) else f.centroid
-        _halo(ax.text(q.x, q.y, nom, fontsize=15 if nom == d["nom_place"] else 12, weight="bold", color="#7a1f0c", ha="center", va="center", zorder=9), 3.2)
+        _halo(ax.text(q.x, q.y, nom, fontsize=15 if nom == d["nom_place"] else 12 if f.area > 1800 else 9.5, weight="bold", color="#7a1f0c", ha="center", va="center", zorder=9), 3.2)
     for e in d.get("etiquettes", []):
         _halo(ax.text(e["x"], e["z"], e["texte"], fontsize=e.get("taille", 14), style="italic", color=e.get("couleur", ENCRE), ha="center", va="center", zorder=9), 3)
 
@@ -393,7 +407,7 @@ def dessiner(d, sortie, releve=None, numeros=True, hauteur_px=2600):
     return im.size
 
 
-NOMS_ZONES = {"trace": "ancien camp", "ble": "blé", "pature": "pâture", "arbre_geant": "futaie", "marche": "marché", "cimetiere": "cimetière", "sechoir": "séchoirs",
+NOMS_ZONES = {"clos": "cour murée", "rempart": "rempart", "ombre": "voiles d'ombre", "trace": "ancien camp", "ble": "blé", "pature": "pâture", "arbre_geant": "futaie", "marche": "marché", "cimetiere": "cimetière", "sechoir": "séchoirs",
               "greve": "grève", "roseliere": "roselière", "carriere": "carrière", "place_libre": "sol libre", "foire": "fête"}
 
 

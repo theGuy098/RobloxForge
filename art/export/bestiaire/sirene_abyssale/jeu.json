@@ -1,0 +1,17 @@
+{
+ "id": "sirene_abyssale",
+ "morphotype": "Flottant",
+ "taille": 7.5,
+ "rang": "elite",
+ "style": {
+  "m1": "tentacule",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

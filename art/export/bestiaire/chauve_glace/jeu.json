@@ -1,0 +1,17 @@
+{
+ "id": "chauve_glace",
+ "morphotype": "Volant",
+ "taille": 4,
+ "rang": "commun",
+ "style": {
+  "m1": "morsure",
+  "allure": "tremblant",
+  "cone": {
+   "variante": "cri",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

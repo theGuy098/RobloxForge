@@ -1,0 +1,18 @@
+{
+ "id": "crevette_de_corail",
+ "morphotype": "Crustace",
+ "taille": 5,
+ "rang": "commun",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "bond",
+   "effet": "repousse"
+  }
+ }
+}

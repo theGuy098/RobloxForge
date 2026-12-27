@@ -1,0 +1,17 @@
+{
+ "attack_hibou_augure": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Tete", "texture": "leaf", "size": 0.78, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Tete", "repere": "impact", "texture": "leaf", "size": 0.46, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]},
+ "special_hibou_augure": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "leaf", "size": 9.8, "duration": 0.6, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "leaf", "size": 0.52, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]},
+ "death_hibou_augure": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "leaf", "size": 0.78, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "leaf", "size": 0.46, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]},
+ "aura_hibou_augure": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Corps", "texture": "leaf", "size": 0.25, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [122, 176, 74], "color2": [214, 226, 150]}
+ ]}
+}

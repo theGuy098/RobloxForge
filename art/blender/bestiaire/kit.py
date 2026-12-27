@@ -1,6 +1,6 @@
 """Kit commun du bestiaire : construit, peint, exporte, anime, filme et contrôle un monstre décrit par `<id>.py` (mode d'emploi :
 docs/monstres/kit_bestiaire.md).
-    sh tools/blender/file4.sh art/blender/bestiaire/kit.py -- <id> [--apercu | --texture | --anim | --tout] [options]"""
+    sh tools/blender/file4.sh art/blender/bestiaire/kit.py -- <id> [--apercu | --express | --texture | --anim | --tout] [options]"""
 import argparse
 import importlib
 import json
@@ -138,6 +138,7 @@ def main():
     ap.add_argument("--apercu", action="store_true", help="forme et peinture directe, sans texture ni export (défaut)")
     ap.add_argument("--texture", action="store_true", help="dépliage, cuisson, GLB, rig.json, planche")
     ap.add_argument("--anim", action="store_true", help="animations, effets, film (sur le modèle déjà cuit s'il existe)")
+    ap.add_argument("--express", action="store_true", help="voie rapide : --texture, effets du thème, jeu.json et planche des poses du jeu (sans animation à la main)")
     ap.add_argument("--tout", action="store_true", help="tout, avec tous les contrôles")
     ap.add_argument("--vues", help="aperçu : vues au choix « lacet,tangage[,Art+Art] ... »")
     ap.add_argument("--px", type=int, default=0, help="taille des images d'essai")
@@ -145,6 +146,7 @@ def main():
     ap.add_argument("--seulement", help="--anim : ne filme que ces animations (a,b)")
     ap.add_argument("--images", type=int, default=0, help="--anim : planche de n images par animation au lieu du film")
     o = ap.parse_args(argv)
+    o.texture = o.texture or o.express
     if not (o.texture or o.anim or o.tout):
         o.apercu = True
     dire = Rapport()
@@ -174,10 +176,14 @@ def main():
             planche(mod, S, m, os.path.join(essais, "apercu.png"), occ=occ, taille=o.px or 800, px=px)
     if o.texture or o.tout:
         import kit_export
+        kit_export.EXPRESS = o.express
         kit_export.exporter(mod, S, m, squelette, pieces, cote_tex, px, RACINE, dire, etape)
         planche(mod, S, m, os.path.join(RACINE, "art", "preview", "bestiaire", f"{o.id}.png"), texture=S.texture)
         if o.vues:
             vues_libres(mod, S, o.vues, os.path.join(essais, "vues.png"), None, px, o.px or 400, texture=S.texture)
+    if o.express:
+        import kit_express
+        kit_express.livrer(mod, S, m, squelette, RACINE, essais, dire)
     if o.anim or o.tout:
         import kit_anim
         import kit_effets

@@ -1,0 +1,17 @@
+{
+ "id": "reine_mycelienne",
+ "morphotype": "Bipede",
+ "taille": 12.0,
+ "rang": "boss",
+ "style": {
+  "m1": "griffes",
+  "allure": "glissant",
+  "cone": {
+   "variante": "souffle",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

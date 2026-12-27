@@ -1,0 +1,45 @@
+{
+ "aura_reine_mycelienne": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "spark", "color": [125, 255, 138], "size": 0.4, "duration": 3.0, "count": 5, "speed": 1.8, "loop": true, "color2": [214, 255, 200], "offset": [0, 1.2, 1.6]},
+  {"kind": "orbit", "anchor": "caster", "joint": "Spores", "texture": "orb", "color": [125, 255, 138], "size": 4.0, "duration": 4.0, "count": 8, "speed": 1, "loop": true, "color2": [214, 255, 200]},
+  {"kind": "aura", "anchor": "ground", "joint": "Souche", "texture": "spark", "color": [125, 255, 138], "size": 0.45, "duration": 2.5, "count": 6, "speed": 1.0, "loop": true, "color2": [214, 255, 200]}
+ ]},
+ "attack_reine_mycelienne": {"layers": [
+  {"kind": "decal", "anchor": "ground", "joint": "Souche", "texture": "rune", "color": [125, 255, 138], "size": 14, "duration": 0.9, "repere": "prepare"},
+  {"kind": "burst", "anchor": "ground", "joint": "Souche", "texture": "shard", "color": [90, 62, 43], "size": 1.3, "duration": 0.7, "count": 26, "speed": 17, "repere": "impact", "color2": [148, 112, 79]},
+  {"kind": "burst", "anchor": "ground", "joint": "Souche", "texture": "spark", "color": [125, 255, 138], "size": 0.9, "duration": 0.8, "count": 22, "speed": 13, "repere": "impact", "color2": [214, 255, 200]},
+  {"kind": "shockwave", "anchor": "ground", "joint": "Souche", "texture": "smoke", "color": [125, 255, 138], "size": 15, "duration": 0.55, "repere": "impact"},
+  {"kind": "shake", "anchor": "caster", "joint": "Souche", "texture": "spark", "color": [125, 255, 138], "size": 0.6, "duration": 0.3, "repere": "impact"}
+ ]},
+ "special_reine_mycelienne": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "DosG", "texture": "orb", "color": [255, 109, 182], "size": 0.9, "duration": 1.3, "count": 20, "speed": 9, "repere": "impact", "color2": [178, 58, 122], "offset": [-1.6, 4.4, 0.4]},
+  {"kind": "burst", "anchor": "caster", "joint": "DosD", "texture": "orb", "color": [125, 255, 138], "size": 0.9, "duration": 1.3, "count": 20, "speed": 9, "repere": "impact", "color2": [214, 255, 200], "offset": [1.6, 4.4, 0.4]},
+  {"kind": "projectile", "anchor": "caster", "joint": "DosC", "texture": "orb", "color": [125, 255, 138], "size": 1.6, "duration": 1.0, "repere": "impact", "color2": [255, 109, 182], "offset": [0, 2.2, 0.5]},
+  {"kind": "decal", "anchor": "target", "joint": "Souche", "texture": "drop", "color": [125, 255, 138], "size": 8, "duration": 6.0, "delay": 1.0, "repere": "impact"},
+  {"kind": "burst", "anchor": "target", "joint": "Souche", "texture": "smoke", "color": [90, 190, 105], "size": 1.8, "duration": 1.4, "delay": 1.0, "count": 10, "speed": 4, "repere": "impact"}
+ ]},
+ "ultimate_reine_mycelienne": {"layers": [
+  {"kind": "orbit", "anchor": "ground", "joint": "Souche", "texture": "orb", "color": [255, 109, 182], "size": 5.6, "duration": 2.4, "count": 8, "speed": 0, "repere": "prepare", "color2": [125, 255, 138], "offset": [0, 0.8, 0]},
+  {"kind": "decal", "anchor": "ground", "joint": "Souche", "texture": "rune", "color": [178, 58, 122], "size": 16, "duration": 2.4, "repere": "prepare"},
+  {"kind": "burst", "anchor": "caster", "joint": "Bassin", "texture": "spark", "color": [255, 109, 182], "size": 1.3, "duration": 1.2, "count": 36, "speed": 18, "repere": "impact", "color2": [125, 255, 138]},
+  {"kind": "shockwave", "anchor": "ground", "joint": "Souche", "texture": "spark", "color": [255, 109, 182], "size": 26, "duration": 0.8, "repere": "impact"},
+  {"kind": "shake", "anchor": "caster", "joint": "Souche", "texture": "spark", "color": [255, 109, 182], "size": 1.0, "duration": 0.5, "repere": "impact"}
+ ]},
+ "death_reine_mycelienne": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "smoke", "color": [111, 52, 127], "size": 1.8, "duration": 1.6, "delay": 0.9, "count": 12, "speed": 3, "color2": [90, 62, 43]},
+  {"kind": "burst", "anchor": "caster", "joint": "Spores", "texture": "spark", "color": [125, 255, 138], "size": 0.7, "duration": 1.8, "delay": 0.3, "count": 18, "speed": 5, "color2": [214, 255, 200]},
+  {"kind": "burst", "anchor": "caster", "joint": "Bassin", "texture": "spark", "color": [242, 215, 192], "size": 0.6, "duration": 1.8, "delay": 2.6, "count": 24, "speed": 5, "color2": [255, 159, 67]}
+ ]},
+ "apparition_reine_mycelienne": {"animation": "apparition", "layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Souche", "texture": "smoke", "color": [120, 200, 130], "size": 2.6, "duration": 1.8, "count": 26, "speed": 9, "repere": "impact", "color2": [214, 255, 200], "offset": [0, 4.5, 0]},
+  {"kind": "burst", "anchor": "caster", "joint": "Souche", "texture": "spark", "color": [125, 255, 138], "size": 0.9, "duration": 1.8, "count": 34, "speed": 12, "repere": "impact", "color2": [214, 255, 200], "offset": [0, 5, 0]},
+  {"kind": "shockwave", "anchor": "ground", "joint": "Souche", "texture": "spark", "color": [125, 255, 138], "size": 18, "duration": 0.8, "repere": "impact"},
+  {"kind": "shake", "anchor": "caster", "joint": "Souche", "texture": "spark", "color": [125, 255, 138], "size": 0.6, "duration": 0.4, "repere": "impact"}
+ ]},
+ "colere_reine_mycelienne": {"animation": "colere", "layers": [
+  {"kind": "flash", "anchor": "caster", "joint": "Gueule", "texture": "spark", "color": [255, 109, 182], "size": 5, "duration": 0.6, "repere": "impact", "offset": [0, -0.5, -1.0]},
+  {"kind": "burst", "anchor": "caster", "joint": "Gueule", "texture": "spark", "color": [255, 109, 182], "size": 0.9, "duration": 1.2, "count": 30, "speed": 12, "repere": "impact", "color2": [178, 58, 122], "offset": [0, -0.5, -1.0]},
+  {"kind": "shockwave", "anchor": "ground", "joint": "Souche", "texture": "spark", "color": [255, 109, 182], "size": 18, "duration": 0.7, "repere": "impact"},
+  {"kind": "shake", "anchor": "caster", "joint": "Souche", "texture": "spark", "color": [255, 109, 182], "size": 0.8, "duration": 0.5, "repere": "impact"}
+ ]}
+}

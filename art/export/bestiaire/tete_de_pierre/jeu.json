@@ -1,0 +1,17 @@
+{
+ "id": "tete_de_pierre",
+ "morphotype": "Massif",
+ "taille": 7,
+ "rang": "elite",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "lourd",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

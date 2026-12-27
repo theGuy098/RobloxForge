@@ -16,8 +16,9 @@ Les trois : 0 erreur au contrôle, `plan.json`, `plan.png` avec une vue depuis l
 - Accord de Studio pour Croquevase : creuser le marais (5 studs) et le bassin de la Souche (6 studs), hors du fleuve, des routes et des ponts, qui ne bougent pas.
 
 ## Reste
-- Cantelame, Feuillancre, Dernier-Feu.
-- `docs/plans_villes/ASSETS_MANQUANTS.md`, 14 lieux, avec renvoi aux lignes de `docs/chantiers/DEMANDES_3D.md`. En attendant, chaque `plan.json` porte sa liste dans `modeles_a_faire`.
+- Les six plans d'Atelier sont faits, 0 erreur au contrôle : Hautépine, Croquevase, Selvent, Cantelame (255 bâtiments, acceptée), Feuillancre (225 bâtiments, huit hameaux au sol à la place de la route de ceinture, reprise à relire) et Dernier-Feu (61 bâtiments, acceptée).
+- `docs/plans_villes/ASSETS_MANQUANTS.md` : écrit pour ces six lieux, avec renvoi à `DEMANDES_3D.md` et la part de Studio. À compléter quand les huit plans de Studio existeront.
+- À faire : voir les plans dans Roblox Studio, puis fabriquer les modèles (priorité 1 d'abord).
 
 ## À savoir
 - Terrain figé : `docs/refonte/RELIEF_VILLES.md`. Les relevés du 27/12 y correspondent. S'il bouge, relancer `tools/plans_villes/relief.py`, puis `fabriquer.py`.

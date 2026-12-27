@@ -1,0 +1,17 @@
+{
+ "id": "yack_caravanier",
+ "morphotype": "Quadrupede",
+ "taille": 7,
+ "rang": "rare",
+ "style": {
+  "m1": "corne",
+  "allure": "lourd",
+  "cone": {
+   "variante": "balayage",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

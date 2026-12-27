@@ -1,0 +1,17 @@
+{
+ "id": "dryade_sauvageonne",
+ "morphotype": "Bipede",
+ "taille": 6.0,
+ "rang": "rare",
+ "style": {
+  "m1": "lame",
+  "allure": "standard",
+  "cone": {
+   "variante": "jet",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

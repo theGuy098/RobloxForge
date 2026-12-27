@@ -60,3 +60,15 @@ Ajouter une maison : une fonction décorée par `@modele(nom, notes, teintes, me
 - `maison_veuve_au_jardin` est livrée **sans arbre** : Studio le pose au point `arbre` (détails dans `a_poser` du manifeste : 22 studs de haut,
   fleurs roses et blanches, tronc de 1,4 stud de rayon au plus dans le banc rond, houppier de 8 studs de rayon au plus).
 - La série B a déjà un charron (`maison_toit_b`, tour carrée et hangar à roues) : à éloigner de celui-ci, ou à renommer d'un côté.
+
+## Lot 4 : écurie du passeur et poste de garde (27/12, hors Studio)
+| Modèle | Triangles | Vantaux | Intérieur |
+|---|---|---|---|
+| `ecurie_passeur` | 21 812 | `_porte_g`, `_porte_d` (demi-battants ouverts) | `ecurie_passeur_interieur` (15 928) |
+| `poste_de_garde` | 14 560 | `_porte` | `poste_de_garde_interieur` (3 312) : salle de garde, armurerie, escalier du guet |
+
+- Planche : `art/preview/carte/val_daube_maisons_c_lot4.png`. À poser vers (-545, 7045) et (-500, 6775).
+- `controle_studio` : 0 erreur. `verifier_faces` : 0 objet au-dessus de 0,4 %.
+- `--collisions` : poste de garde ok. L'écurie reste en « ERREUR » : maille sans boîte 2,3 % et 2,4 % (seuil 2 %), faîte et charpente hors d'atteinte ; portes libres.
+- L'écurie dépasse le budget (21 812 pour 20 000) et l'emprise en profondeur (-23 pour -22).
+- L'escalier du guet est dans l'intérieur : sans lui, on ne monte pas. Marche dans l'escalier non vérifiée (ni par calcul ni dans Roblox).

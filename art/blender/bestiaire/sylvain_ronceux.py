@@ -603,3 +603,6 @@ def couronne(m):
                 h = V((math.sin(a), -math.cos(a), 0))
                 e = math.radians(el + (i % 2) * 8)
                 pose(role, V((h.x * r, -0.5 + h.y * r, z)), h * math.cos(e) + V((0, 0, math.sin(e))), h * 0.7 + V((0, 0, 0.7)), L, 0.21)
+
+THEME = "nature"
+JEU = {"m1": "griffes", "allure": "lourd", "cone": {"variante": "attrape", "effet": "saignement"}, "charge": {"variante": "ruee"}}

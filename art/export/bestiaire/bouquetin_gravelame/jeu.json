@@ -1,0 +1,17 @@
+{
+ "id": "bouquetin_gravelame",
+ "morphotype": "Quadrupede",
+ "taille": 5.5,
+ "rang": "commun",
+ "style": {
+  "m1": "corne",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

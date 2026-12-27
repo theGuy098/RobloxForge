@@ -1,0 +1,17 @@
+{
+ "id": "meduse_du_neant",
+ "morphotype": "Flottant",
+ "taille": 10,
+ "rang": "légendaire",
+ "style": {
+  "m1": "tentacule",
+  "allure": "glissant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "vieux_bayou",
+ "morphotype": "Quadrupede",
+ "taille": 8,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "rampant",
+  "cone": {
+   "variante": "attrape",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "roulade"
+  }
+ }
+}

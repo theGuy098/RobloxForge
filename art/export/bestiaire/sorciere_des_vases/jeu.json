@@ -1,0 +1,17 @@
+{
+ "id": "sorciere_des_vases",
+ "morphotype": "Bipede",
+ "taille": 6,
+ "rang": "rare",
+ "style": {
+  "m1": "crachat",
+  "allure": "boiteux",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

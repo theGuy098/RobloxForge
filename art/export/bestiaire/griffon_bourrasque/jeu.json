@@ -1,0 +1,17 @@
+{
+ "id": "griffon_bourrasque",
+ "morphotype": "Quadrupede",
+ "taille": 6,
+ "rang": "rare",
+ "style": {
+  "m1": "griffes",
+  "allure": "trot",
+  "cone": {
+   "variante": "onde",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "sangsue_lanterne",
+ "morphotype": "Serpentiforme",
+ "taille": 5.5,
+ "rang": "commun",
+ "style": {
+  "m1": "morsure",
+  "allure": "rampant",
+  "cone": {
+   "variante": "attrape",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

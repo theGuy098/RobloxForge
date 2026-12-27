@@ -1,0 +1,18 @@
+{
+ "id": "crabe_aux_lames",
+ "morphotype": "Crustace",
+ "taille": 7,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "balayage",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "repousse"
+  }
+ }
+}

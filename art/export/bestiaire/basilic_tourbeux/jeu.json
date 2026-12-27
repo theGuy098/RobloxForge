@@ -1,0 +1,17 @@
+{
+ "id": "basilic_tourbeux",
+ "morphotype": "Hexapode",
+ "taille": 5,
+ "rang": "elite",
+ "style": {
+  "m1": "coup_queue",
+  "allure": "lourd",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

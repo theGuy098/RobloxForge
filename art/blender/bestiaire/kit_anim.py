@@ -299,9 +299,10 @@ def _tenir(sq, R, T, main, tenues, objets, glisse, t, sorties):
 def preparer(mod, S, m, squelette, dire):
     sq = Squelette(S, m, squelette)
     sq.anims = {}
-    # parties souples déclarées (début du nom) : elles ne portent pas le corps ; MOUS = ancien nom de SOUPLES
-    sq.souples = tuple(x for n in ("SOUPLES", "MOUS") if isinstance(getattr(mod, n, None), (tuple, list)) for x in getattr(mod, n))
-    sq.mous += sq.souples
+    # SOUPLES (début des noms : liane, queue, cape...) : ne portent pas le corps, ni pour « coller » ni pour le contrôle ; MOUS : pour le contrôle seul
+    liste = lambda n: tuple(getattr(mod, n, ())) if isinstance(getattr(mod, n, ()), (tuple, list)) else ()
+    sq.souples = liste("SOUPLES")
+    sq.mous += sq.souples + liste("MOUS")
     source = getattr(mod, "ANIMATIONS", {}) or {}
     if not source:
         dire("ERREUR", "aucune animation dans ANIMATIONS")

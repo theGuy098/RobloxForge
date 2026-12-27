@@ -1,0 +1,17 @@
+{
+ "id": "abeille_ouvriere",
+ "morphotype": "Volant",
+ "taille": 5,
+ "rang": "commun",
+ "style": {
+  "m1": "piqure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

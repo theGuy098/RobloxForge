@@ -434,7 +434,7 @@ def pavillon_int(m):
     m.bx("Sol", CX0 + 1.3, CY0 + 1.3, P - .06, 31.4, 17.4, .12)
     for i in range(1, 12):
         m.bx("Wood", CX0 + 1.3, CY0 + 1.3 + i * 1.45, P, 31.4, .05, .11)
-    m.atre_bois(-3, CY1 - 1.3, z, 0, 31, 9.4, 3.8, marmite=False, rang=1.6, n=6)
+    m.atre_bois(-3, CY1 - 1.3, z, 0, 31, 9.4, 3.8, marmite=False, rang=2.1, n=6)
     yb = CY1 - 1.3 - 3.8 * .5                                     # potence de fer, crémaillère et chaudron noirci
     m.poutre("Trim", (-7.0, yb, z + 5.0), (1.0, yb, z + 5.0), .16)
     m.chaudron(-3, yb, z + 2.75, 1.0, z + 5.1)
@@ -483,9 +483,9 @@ def pavillon_int(m):
     m.bois_cerf(-3, CY1 - 5.5, z + 8.4, 1.8, 0, 14, 5)
     # peaux au sol, fauteuils d'âtre
     R = Matrix.Rotation(-math.pi / 2, 4, "X")
-    m.peau("FourB", -3, 4.2, z + .12, 3.0, 7.0, R, 8, 0, "FourN"), m.peau("FourC", CXP, -4.6, z + .12, 2.2, 5.0, R, 90, 0, "FourG"), m.peau("FourG", 8.8, 7.6, z + .12, 2.2, 5.2, R, 70, 0)
+    m.peau("FourB", -3, 4.2, z + .12, 3.0, 7.0, R, 8, 0, "FourN"), m.peau("FourC", CXP, -4.6, z + .12, 2.2, 5.0, R, 90, 0), m.peau("FourG", 8.8, 7.6, z + .12, 2.2, 5.2, R, 70, 0)
     m.fauteuil(-8.4, 5.4, z, -140 + 180, "FourB")
     lustre_bois(m, -9.6, 2, CH - 3.2, 2.3, 2.6), lustre_bois(m, 7.4, 2, CH - 3.2, 2.3, 2.6)
-    m.coffre(12.2, 8.8, z, 0, (3.4, 2.0, 2.0)), m.sac(8.8, 9.2, z, 1.0), m.panier(6.6, 9.0, z, "Pain", 1.2), m.bloc(6.6, 9.0, z, z + 1.0, 1.7, 1.7)
+    m.coffre(12.2, 8.8, z, 0, (3.4, 2.0, 2.0)), m.sac(8.8, 9.2, z, 1.0), m.panier(6.6, 9.0, z, None, 1.2), m.bloc(6.6, 9.0, z, z + 1.0, 1.7, 1.7)
     m.lumiere(-3, 5.6, z + 3, 32, 2.0, H.ORANGE), m.lumiere(9, -3, z + 7, 24, 1.0, H.ORANGE), m.lumiere(-11, -3, z + 7, 24, 1.0, H.ORANGE)
     m.point("contrats_comptoir", 11.4, -4.6, z), m.point("atre", -3, 4.4, z), m.point("table_ouest", -8, -6.0 + 7.4, z), m.point("table_est", 3.6, 2.2, z), m.point("ratelier", -12.8, 6.6, z)

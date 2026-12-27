@@ -1,0 +1,17 @@
+{
+ "id": "guerriere_des_glaciers",
+ "morphotype": "Bipede",
+ "taille": 6,
+ "rang": "rare",
+ "style": {
+  "m1": "lame",
+  "allure": "standard",
+  "cone": {
+   "variante": "balayage",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

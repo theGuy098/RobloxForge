@@ -1,0 +1,30 @@
+{
+ "id": "ver_fouisseur",
+ "morphotype": "Serpentiforme",
+ "rang": "rare",
+ "hauteur": 7,
+ "triangles": 5458,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Tete", "parent": "Racine", "pivot": [-0.0519, 4.5728, -0.3152], "c0": [-0.0519, 4.5728, -0.3152]},
+  {"nom": "S1", "parent": "Tete", "pivot": [-0.0519, 4.5728, -0.3152], "c0": [0.0, 0.0, 0.0]},
+  {"nom": "S2", "parent": "S1", "pivot": [-0.0519, 4.0611, 0.026], "c0": [0.0, -0.5117, 0.3412]},
+  {"nom": "S3", "parent": "S2", "pivot": [-0.0519, 3.4641, 0.4097], "c0": [0.0, -0.597, 0.3837]},
+  {"nom": "S4", "parent": "S3", "pivot": [-0.0519, 2.7819, 0.7082], "c0": [0.0, -0.6822, 0.2985]},
+  {"nom": "S5", "parent": "S4", "pivot": [-0.0519, 2.0144, 0.8787], "c0": [0.0, -0.7675, 0.1705]},
+  {"nom": "S6", "parent": "S5", "pivot": [-0.0519, 1.2469, 0.8361], "c0": [0.0, -0.7675, -0.0426]},
+  {"nom": "S7", "parent": "S6", "pivot": [-0.0519, 0.5647, 0.6229], "c0": [0.0, -0.6822, -0.2132]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_ver_fouisseur__S1__peau", "articulation": "S1", "role": "peau", "triangles": 407, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [-0.0517, 4.4435, 0.1387], "taille": [2.5163, 1.8057, 2.5349]},
+  {"nom": "Monstre_ver_fouisseur__S2__peau", "articulation": "S2", "role": "peau", "triangles": 407, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [-0.0517, 3.8668, 0.5024], "taille": [2.5802, 1.8751, 2.6091]},
+  {"nom": "Monstre_ver_fouisseur__S3__peau", "articulation": "S3", "role": "peau", "triangles": 407, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [-0.0517, 3.1979, 0.8357], "taille": [2.6601, 1.7172, 2.8599]},
+  {"nom": "Monstre_ver_fouisseur__S4__peau", "articulation": "S4", "role": "peau", "triangles": 407, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [-0.0517, 2.4338, 1.0558], "taille": [2.7559, 1.4324, 3.0738]},
+  {"nom": "Monstre_ver_fouisseur__S5__peau", "articulation": "S5", "role": "peau", "triangles": 407, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [-0.0517, 1.6087, 1.0731], "taille": [2.8678, 1.0671, 3.1868]},
+  {"nom": "Monstre_ver_fouisseur__S6__peau", "articulation": "S6", "role": "peau", "triangles": 407, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [-0.0517, 0.8035, 0.8874], "taille": [3.0276, 1.607, 3.2223]},
+  {"nom": "Monstre_ver_fouisseur__S7__peau", "articulation": "S7", "role": "peau", "triangles": 840, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [0.0, 0.6738, 0.6433], "taille": [4.4812, 0.9353, 4.2759]},
+  {"nom": "Monstre_ver_fouisseur__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [255, 224, 138], "centre": [-0.0519, 4.7753, -0.3342], "taille": [0.6822, 0.5328, 0.3703]},
+  {"nom": "Monstre_ver_fouisseur__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 2140, "materiau": "SmoothPlastic", "texture": "ver_fouisseur.png", "centre": [-0.0519, 5.4159, -1.1236], "taille": [3.2201, 3.1683, 3.3153]}
+ ]
+}

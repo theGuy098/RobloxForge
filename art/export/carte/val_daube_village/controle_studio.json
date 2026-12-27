@@ -457,8 +457,8 @@
  },
  "maison_longere": {
   "pieces": 6,
-  "triangles": 17186,
-  "envers": 0.0019,
+  "triangles": 17546,
+  "envers": 0.0005,
   "erreurs": []
  },
  "maison_longere_LOD1": {

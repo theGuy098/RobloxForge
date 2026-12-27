@@ -1,0 +1,22 @@
+{
+ "attack_mandragore_imperatrice": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Tete", "texture": "leaf", "size": 1.44, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Tete", "repere": "impact", "texture": "leaf", "size": 0.84, "duration": 0.5, "count": 18, "speed": 8, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]}
+ ]},
+ "special_mandragore_imperatrice": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "leaf", "size": 18.0, "duration": 0.6, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "leaf", "size": 0.96, "duration": 0.8, "count": 30, "speed": 10, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]}
+ ]},
+ "death_mandragore_imperatrice": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "leaf", "size": 1.44, "duration": 1.2, "count": 27, "speed": 5, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "leaf", "size": 0.84, "duration": 1.6, "count": 18, "speed": 3, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]}
+ ]},
+ "aura_mandragore_imperatrice": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "leaf", "size": 0.45, "duration": 2.4, "count": 12, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]}
+ ]},
+ "ultimate_mandragore_imperatrice": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "leaf", "size": 30, "duration": 0.9, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]},
+  {"kind": "column", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "leaf", "size": 12, "duration": 1.2, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "leaf", "size": 1.2, "duration": 1.2, "count": 40, "speed": 16, "offset": [0, 0, 0], "color": [255, 216, 74], "color2": [232, 40, 90]}
+ ]}
+}

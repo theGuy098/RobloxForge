@@ -1,0 +1,17 @@
+{
+ "id": "mandragore_imperatrice",
+ "morphotype": "Massif",
+ "taille": 12,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "lourd",
+  "cone": {
+   "variante": "cri",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

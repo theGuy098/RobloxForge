@@ -1,0 +1,18 @@
+{
+ "id": "bernard_canon",
+ "morphotype": "Crustace",
+ "taille": 5,
+ "rang": "rare",
+ "style": {
+  "m1": "pince",
+  "allure": "lourd",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "repousse"
+  }
+ }
+}

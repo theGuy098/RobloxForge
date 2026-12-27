@@ -1,0 +1,36 @@
+{
+ "id": "harfang_spectral",
+ "morphotype": "Volant",
+ "rang": "rare",
+ "hauteur": 5.5,
+ "triangles": 6126,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 1.8638, -0.1488], "c0": [0.0, 1.8638, -0.1488]},
+  {"nom": "Halo", "parent": "Racine", "pivot": [0.0, 2.5147, -0.1488], "c0": [0.0, 2.5147, -0.1488]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 2.8401, -0.2302], "c0": [0.0, 0.9763, -0.0814]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.5695, 2.5147, -0.0268], "c0": [-0.5695, 0.6509, 0.122]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.5695, 2.5147, -0.0268], "c0": [0.5695, 0.6509, 0.122]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.3661, 1.213, -0.2302], "c0": [-0.3661, -0.6508, -0.0814]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.3661, 1.213, -0.2302], "c0": [0.3661, -0.6508, -0.0814]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-1.9525, 2.9215, 0.0139], "c0": [-1.383, 0.4068, 0.0407]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [1.9525, 2.9215, 0.0139], "c0": [1.383, 0.4068, 0.0407]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_harfang_spectral__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 484, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [1.4296, 2.4776, -0.0674], "taille": [2.1289, 1.9069, 0.4875]},
+  {"nom": "Monstre_harfang_spectral__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 484, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [-1.4296, 2.4776, -0.0674], "taille": [2.1289, 1.9069, 0.4875]},
+  {"nom": "Monstre_harfang_spectral__BoutAileD__lueur_givre", "articulation": "BoutAileD", "role": "lueur_givre", "triangles": 80, "materiau": "Neon", "couleur": [189, 246, 255], "centre": [3.4275, 2.9928, 0.0465], "taille": [1.5796, 2.7212, 0.1139]},
+  {"nom": "Monstre_harfang_spectral__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 232, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [2.7756, 3.1422, -0.0081], "taille": [1.919, 2.026, 0.2977]},
+  {"nom": "Monstre_harfang_spectral__BoutAileG__lueur_givre", "articulation": "BoutAileG", "role": "lueur_givre", "triangles": 80, "materiau": "Neon", "couleur": [189, 246, 255], "centre": [-3.4275, 2.9928, 0.0465], "taille": [1.5796, 2.7212, 0.1139]},
+  {"nom": "Monstre_harfang_spectral__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 232, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [-2.7756, 3.1422, -0.0081], "taille": [1.919, 2.026, 0.2977]},
+  {"nom": "Monstre_harfang_spectral__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 760, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [0.0, 1.6295, 0.0397], "taille": [1.7083, 2.9213, 2.0041]},
+  {"nom": "Monstre_harfang_spectral__Halo__lueur_givre", "articulation": "Halo", "role": "lueur_givre", "triangles": 1656, "materiau": "Neon", "couleur": [189, 246, 255], "centre": [-0.0016, 2.8604, 0.2783], "taille": [4.4138, 5.2791, 1.6569]},
+  {"nom": "Monstre_harfang_spectral__Halo__peau", "articulation": "Halo", "role": "peau", "triangles": 60, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [-0.0047, 2.8651, 0.2783], "taille": [3.9252, 4.6981, 1.7166]},
+  {"nom": "Monstre_harfang_spectral__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 320, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [0.4044, 0.793, -0.3168], "taille": [0.671, 1.5861, 1.0066]},
+  {"nom": "Monstre_harfang_spectral__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 320, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [-0.4044, 0.793, -0.3168], "taille": [0.671, 1.5861, 1.0066]},
+  {"nom": "Monstre_harfang_spectral__Tete__lueur_or", "articulation": "Tete", "role": "lueur_or", "triangles": 144, "materiau": "Neon", "couleur": [255, 212, 71], "centre": [0.0, 3.6293, -0.9054], "taille": [1.0332, 0.3661, 0.0814]},
+  {"nom": "Monstre_harfang_spectral__Tete__lueur_reflet", "articulation": "Tete", "role": "lueur_reflet", "triangles": 72, "materiau": "Neon", "couleur": [255, 255, 255], "centre": [0.0, 3.7106, -0.9624], "taille": [0.8494, 0.093, 0.0407]},
+  {"nom": "Monstre_harfang_spectral__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1202, "materiau": "SmoothPlastic", "texture": "harfang_spectral.png", "centre": [0.0, 3.6984, -0.3167], "taille": [2.1308, 1.6567, 1.6399]}
+ ]
+}

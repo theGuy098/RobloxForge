@@ -1,0 +1,22 @@
+{
+ "attack_serpent_devoreur_daurore": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Machoire", "texture": "smoke", "size": 1.8, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Machoire", "repere": "impact", "texture": "smoke", "size": 1.05, "duration": 0.5, "count": 18, "speed": 8, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]}
+ ]},
+ "special_serpent_devoreur_daurore": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 22.5, "duration": 0.6, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]},
+  {"kind": "burst", "anchor": "caster", "joint": "S3", "repere": "impact", "texture": "orb", "size": 1.2, "duration": 0.8, "count": 30, "speed": 10, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]}
+ ]},
+ "death_serpent_devoreur_daurore": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "S3", "texture": "smoke", "size": 1.8, "duration": 1.2, "count": 27, "speed": 5, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]},
+  {"kind": "burst", "anchor": "caster", "joint": "S3", "texture": "smoke", "size": 1.05, "duration": 1.6, "count": 18, "speed": 3, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]}
+ ]},
+ "aura_serpent_devoreur_daurore": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "S3", "texture": "smoke", "size": 0.45, "duration": 2.4, "count": 12, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]}
+ ]},
+ "ultimate_serpent_devoreur_daurore": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 30, "duration": 0.9, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]},
+  {"kind": "column", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "orb", "size": 15, "duration": 1.2, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]},
+  {"kind": "burst", "anchor": "caster", "joint": "S3", "repere": "impact", "texture": "smoke", "size": 1.5, "duration": 1.2, "count": 40, "speed": 16, "offset": [0, 0, 0], "color": [255, 90, 31], "color2": [90, 30, 74]}
+ ]}
+}

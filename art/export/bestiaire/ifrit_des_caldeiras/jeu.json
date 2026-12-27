@@ -1,0 +1,17 @@
+{
+ "id": "ifrit_des_caldeiras",
+ "morphotype": "Flottant",
+ "taille": 9.5,
+ "rang": "legendaire",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

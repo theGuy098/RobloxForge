@@ -1,0 +1,17 @@
+{
+ "id": "morse_brise_banquise",
+ "morphotype": "Quadrupede",
+ "taille": 4.5,
+ "rang": "commun",
+ "style": {
+  "m1": "corne",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

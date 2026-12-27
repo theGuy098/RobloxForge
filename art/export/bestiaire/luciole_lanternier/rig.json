@@ -1,0 +1,32 @@
+{
+ "id": "luciole_lanternier",
+ "morphotype": "Volant",
+ "rang": "commun",
+ "hauteur": 5,
+ "triangles": 4120,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 2.6616, -0.4763], "c0": [0.0, 2.6616, -0.4763]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 3.0525, -1.2581], "c0": [0.0, 0.3909, -0.7818]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.5864, 3.4923, -0.574], "c0": [-0.5864, 0.8307, -0.0977]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.5864, 3.4923, -0.574], "c0": [0.5864, 0.8307, -0.0977]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.6353, 2.2707, -0.574], "c0": [-0.6353, -0.3909, -0.0977]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.6353, 2.2707, -0.574], "c0": [0.6353, -0.3909, -0.0977]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-1.9547, 4.196, -0.6033], "c0": [-1.3683, 0.7037, -0.0293]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [1.9547, 4.196, -0.6033], "c0": [1.3683, 0.7037, -0.0293]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_luciole_lanternier__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 408, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [1.9741, 3.7363, -0.3156], "taille": [2.961, 1.0607, 1.5459]},
+  {"nom": "Monstre_luciole_lanternier__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 408, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [-1.9741, 3.7363, -0.3156], "taille": [2.961, 1.0607, 1.5459]},
+  {"nom": "Monstre_luciole_lanternier__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 136, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [2.694, 4.5685, -0.5448], "taille": [1.5259, 0.8126, 1.1042]},
+  {"nom": "Monstre_luciole_lanternier__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 136, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [-2.694, 4.5685, -0.5448], "taille": [1.5259, 0.8126, 1.1042]},
+  {"nom": "Monstre_luciole_lanternier__Corps__lueur_lanterne", "articulation": "Corps", "role": "lueur_lanterne", "triangles": 110, "materiau": "Neon", "couleur": [232, 255, 106], "centre": [0.0, 2.3201, 1.3239], "taille": [2.2096, 2.2222, 2.3812]},
+  {"nom": "Monstre_luciole_lanternier__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 1700, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [0.0, 2.0154, 0.2126], "taille": [3.7713, 4.0248, 5.1947]},
+  {"nom": "Monstre_luciole_lanternier__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 172, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [1.2876, 1.239, -0.6758], "taille": [1.5867, 2.478, 0.6384]},
+  {"nom": "Monstre_luciole_lanternier__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 172, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [-1.2876, 1.239, -0.6758], "taille": [1.5867, 2.478, 0.6384]},
+  {"nom": "Monstre_luciole_lanternier__Tete__lueur_oeil", "articulation": "Tete", "role": "lueur_oeil", "triangles": 84, "materiau": "Neon", "couleur": [200, 255, 112], "centre": [0.0, 3.1893, -2.1573], "taille": [1.9156, 0.8575, 0.6646]},
+  {"nom": "Monstre_luciole_lanternier__Tete__lueur_reflet", "articulation": "Tete", "role": "lueur_reflet", "triangles": 48, "materiau": "Neon", "couleur": [255, 255, 255], "centre": [0.0, 3.3457, -2.4798], "taille": [1.5637, 0.1759, 0.0977]},
+  {"nom": "Monstre_luciole_lanternier__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 746, "materiau": "SmoothPlastic", "texture": "luciole_lanternier.png", "centre": [0.0, 3.6321, -1.8502], "taille": [2.3456, 2.7359, 1.9196]}
+ ]
+}

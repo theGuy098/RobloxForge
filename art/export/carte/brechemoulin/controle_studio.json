@@ -1,4 +1,34 @@
 {
+ "auberge_de_la_meule": {
+  "pieces": 8,
+  "triangles": 28847,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "auberge_de_la_meule_LOD1": {
+  "pieces": 8,
+  "triangles": 5734,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "auberge_de_la_meule_LOD2": {
+  "pieces": 7,
+  "triangles": 1440,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "auberge_de_la_meule_interieur": {
+  "pieces": 6,
+  "triangles": 13186,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "auberge_de_la_meule_porte": {
+  "pieces": 2,
+  "triangles": 460,
+  "envers": 0.0004,
+  "erreurs": []
+ },
  "bascule_a_grain": {
   "pieces": 2,
   "triangles": 1474,
@@ -21,6 +51,72 @@
   "pieces": 2,
   "triangles": 775,
   "envers": 0.0,
+  "erreurs": []
+ },
+ "ecurie_de_nell": {
+  "pieces": 8,
+  "triangles": 20664,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "ecurie_de_nell_LOD1": {
+  "pieces": 8,
+  "triangles": 4540,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ecurie_de_nell_LOD2": {
+  "pieces": 7,
+  "triangles": 1028,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ecurie_de_nell_interieur": {
+  "pieces": 5,
+  "triangles": 6094,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ecurie_de_nell_porte": {
+  "pieces": 2,
+  "triangles": 436,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "ecurie_de_nell_porte_droite": {
+  "pieces": 2,
+  "triangles": 436,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "forge_du_rhabilleur": {
+  "pieces": 7,
+  "triangles": 19078,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "forge_du_rhabilleur_LOD1": {
+  "pieces": 7,
+  "triangles": 3688,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "forge_du_rhabilleur_LOD2": {
+  "pieces": 6,
+  "triangles": 952,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "forge_du_rhabilleur_interieur": {
+  "pieces": 6,
+  "triangles": 4068,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "forge_du_rhabilleur_porte": {
+  "pieces": 2,
+  "triangles": 448,
+  "envers": 0.0002,
   "erreurs": []
  },
  "girouette_chat": {
@@ -315,6 +411,36 @@
   "pieces": 2,
   "triangles": 3402,
   "envers": 0.0,
+  "erreurs": []
+ },
+ "poste_d_ulric": {
+  "pieces": 8,
+  "triangles": 16765,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "poste_d_ulric_LOD1": {
+  "pieces": 8,
+  "triangles": 4416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poste_d_ulric_LOD2": {
+  "pieces": 6,
+  "triangles": 832,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poste_d_ulric_interieur": {
+  "pieces": 5,
+  "triangles": 5448,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poste_d_ulric_porte": {
+  "pieces": 2,
+  "triangles": 448,
+  "envers": 0.0003,
   "erreurs": []
  }
 }

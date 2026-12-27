@@ -1,0 +1,17 @@
+{
+ "id": "luciole_lanternier",
+ "morphotype": "Volant",
+ "taille": 5,
+ "rang": "commun",
+ "style": {
+  "m1": "piqure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

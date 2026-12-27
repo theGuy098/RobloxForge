@@ -1,0 +1,25 @@
+{
+ "id": "lanterne_des_abysses",
+ "morphotype": "Flottant",
+ "rang": "rare",
+ "hauteur": 7,
+ "triangles": 5488,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0006, 2.9246, -0.5686], "c0": [0.0006, 2.9246, -0.5686]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0006, 2.9246, -0.9582], "c0": [0.0, 0.0, -0.3896]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-2.1909, 2.535, -0.9582], "c0": [-2.1915, -0.3896, -0.3896]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [2.1922, 2.535, -0.9582], "c0": [2.1916, -0.3896, -0.3896]},
+  {"nom": "Machoire", "parent": "Tete", "pivot": [0.0006, 1.9506, -1.0556], "c0": [0.0, -0.974, -0.0974]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_lanterne_des_abysses__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 264, "materiau": "SmoothPlastic", "texture": "lanterne_des_abysses.png", "centre": [2.9068, 2.6084, -0.7458], "taille": [2.0099, 2.5217, 1.2041]},
+  {"nom": "Monstre_lanterne_des_abysses__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 264, "materiau": "SmoothPlastic", "texture": "lanterne_des_abysses.png", "centre": [-2.9061, 2.6077, -0.7458], "taille": [2.0112, 2.5224, 1.2041]},
+  {"nom": "Monstre_lanterne_des_abysses__Corps__lueur", "articulation": "Corps", "role": "lueur", "triangles": 48, "materiau": "Neon", "couleur": [56, 225, 208], "centre": [0.0006, 3.0103, 1.6328], "taille": [1.8117, 0.4038, 0.8182]},
+  {"nom": "Monstre_lanterne_des_abysses__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 740, "materiau": "SmoothPlastic", "texture": "lanterne_des_abysses.png", "centre": [0.0006, 2.4347, 1.675], "taille": [3.7412, 3.938, 4.7028]},
+  {"nom": "Monstre_lanterne_des_abysses__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 580, "materiau": "SmoothPlastic", "texture": "lanterne_des_abysses.png", "centre": [0.0006, 1.1214, -2.0576], "taille": [4.1467, 2.2428, 3.9377]},
+  {"nom": "Monstre_lanterne_des_abysses__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 984, "materiau": "Neon", "couleur": [56, 225, 208], "centre": [0.2254, 4.6346, -1.7575], "taille": [5.1496, 3.0595, 4.1474]},
+  {"nom": "Monstre_lanterne_des_abysses__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 2608, "materiau": "SmoothPlastic", "texture": "lanterne_des_abysses.png", "centre": [0.0118, 4.1863, -0.9291], "taille": [4.9899, 5.6274, 5.7075]}
+ ]
+}

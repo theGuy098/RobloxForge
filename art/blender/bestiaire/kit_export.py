@@ -318,6 +318,9 @@ def exporter(mod, S, m, squelette, pieces, cote, px, racine, dire, etape):
     verifier_glb(glb, S, m, racine, dire)
 
 
+EXPRESS = False                                                   # voie rapide : pièces en DoubleSided dans Roblox, petits jours tolérés
+
+
 def verifier_glb(glb, S, m, racine, dire):
     """Relit le GLB : noms, triangles, position des pivots, hauteur ; puis tools/verifier_faces.py."""
     import re
@@ -339,7 +342,7 @@ def verifier_glb(glb, S, m, racine, dire):
         ecart = max(ecart, np.abs(t - [p[0], p[2], -p[1]]).max())
     ok = tris == len(S) and not mal and ecart < 1e-3 and len(j.get("images", [])) == 1
     dire("ok" if ok else "ERREUR", f"GLB relu : {tris} triangles, noms faux {len(mal)}, écart des pivots {ecart:.4f}, images {len(j.get('images', []))}")
-    r = subprocess.run(["python3", os.path.join(racine, "tools", "verifier_faces.py"), "--detail", glb], capture_output=True, text=True)
+    r = subprocess.run(["python3", os.path.join(racine, "tools", "verifier_faces.py"), "--detail", *(["--sans-dessous", "--seuil", "3"] if EXPRESS else []), glb], capture_output=True, text=True)
     s = [l.strip() for l in r.stdout.splitlines() if "%" in l and not l.startswith("0 objet")]
     dire("ok" if r.returncode == 0 else "ERREUR", "faces : " + (" | ".join(s)[:300] or r.stderr[-300:]))
 

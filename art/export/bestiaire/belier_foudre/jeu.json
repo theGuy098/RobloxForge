@@ -1,0 +1,18 @@
+{
+ "id": "belier_foudre",
+ "morphotype": "Quadrupede",
+ "taille": 8,
+ "rang": "elite",
+ "style": {
+  "m1": "corne",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "etourdit"
+  }
+ }
+}

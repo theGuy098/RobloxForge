@@ -1,0 +1,17 @@
+{
+ "id": "serpent_a_plumes_solaire",
+ "morphotype": "Serpentiforme",
+ "taille": 9,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "rampant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

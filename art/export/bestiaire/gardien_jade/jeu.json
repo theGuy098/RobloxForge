@@ -1,0 +1,17 @@
+{
+ "id": "gardien_jade",
+ "morphotype": "Quadrupede",
+ "taille": 6,
+ "rang": "elite",
+ "style": {
+  "m1": "griffes",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

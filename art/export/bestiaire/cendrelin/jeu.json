@@ -1,0 +1,17 @@
+{
+ "id": "cendrelin",
+ "morphotype": "Bipede",
+ "taille": 4,
+ "rang": "commun",
+ "style": {
+  "m1": "lame",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

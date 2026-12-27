@@ -1,0 +1,17 @@
+{
+ "id": "hippocampe_paladin",
+ "morphotype": "Flottant",
+ "taille": 9,
+ "rang": "elite",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

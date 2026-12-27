@@ -1,0 +1,24 @@
+{
+ "id": "titan_dos",
+ "morphotype": "Flottant",
+ "rang": "boss",
+ "hauteur": 14,
+ "triangles": 10090,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [-1.225, 2.9486, 0.8337], "c0": [-1.225, 2.9486, 0.8337]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [-1.225, 10.7091, 0.6372], "c0": [0.0, 7.7605, -0.1965]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-4.3194, 10.3653, 0.7845], "c0": [-3.0944, 7.4167, -0.0492]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.8694, 10.3653, 0.7845], "c0": [3.0944, 7.4167, -0.0492]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_titan_dos__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 2097, "materiau": "SmoothPlastic", "texture": "titan_dos.png", "centre": [4.0249, 6.6684, -0.781], "taille": [5.647, 13.1777, 4.467]},
+  {"nom": "Monstre_titan_dos__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 1441, "materiau": "SmoothPlastic", "texture": "titan_dos.png", "centre": [-5.2371, 6.2559, -0.3606], "taille": [3.1714, 9.4894, 3.6263]},
+  {"nom": "Monstre_titan_dos__Corps__lueur_ame", "articulation": "Corps", "role": "lueur_ame", "triangles": 160, "materiau": "Neon", "couleur": [124, 255, 107], "centre": [-1.2074, 8.0866, -0.4925], "taille": [2.0861, 2.691, 1.3395]},
+  {"nom": "Monstre_titan_dos__Corps__lueur_ame_c", "articulation": "Corps", "role": "lueur_ame_c", "triangles": 40, "materiau": "Neon", "couleur": [214, 255, 200], "centre": [-1.2454, 7.5999, -1.0937], "taille": [0.7837, 1.2085, 0.6719]},
+  {"nom": "Monstre_titan_dos__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 4968, "materiau": "SmoothPlastic", "texture": "titan_dos.png", "centre": [-1.1755, 6.9106, 0.8225], "taille": [11.346, 13.8212, 4.384]},
+  {"nom": "Monstre_titan_dos__Tete__lueur_oeil", "articulation": "Tete", "role": "lueur_oeil", "triangles": 36, "materiau": "Neon", "couleur": [124, 255, 107], "centre": [-1.225, 12.0367, -0.8651], "taille": [1.4204, 0.3089, 0.0653]},
+  {"nom": "Monstre_titan_dos__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1348, "materiau": "SmoothPlastic", "texture": "titan_dos.png", "centre": [-1.2258, 12.0009, 0.3101], "taille": [2.5791, 3.9982, 2.784]}
+ ]
+}

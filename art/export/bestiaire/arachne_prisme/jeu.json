@@ -1,0 +1,17 @@
+{
+ "id": "arachne_prisme",
+ "morphotype": "Octopode",
+ "taille": 6,
+ "rang": "elite",
+ "style": {
+  "m1": "morsure",
+  "allure": "standard",
+  "cone": {
+   "variante": "jet",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

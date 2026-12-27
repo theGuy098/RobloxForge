@@ -1,0 +1,17 @@
+{
+ "id": "archidruide_ancien",
+ "morphotype": "Bipede",
+ "taille": 13,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}
