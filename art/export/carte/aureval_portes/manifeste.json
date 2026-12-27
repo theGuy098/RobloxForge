@@ -423,7 +423,7 @@
     }
    ],
    "nom": "muraille_travee",
-   "triangles_total": 2556,
+   "triangles_total": 2544,
    "lod": []
   },
   {
@@ -468,7 +468,7 @@
     }
    ],
    "nom": "muraille_angle",
-   "triangles_total": 2898,
+   "triangles_total": 3494,
    "lod": []
   },
   {
@@ -518,7 +518,7 @@
     }
    ],
    "nom": "muraille_tour",
-   "triangles_total": 4296,
+   "triangles_total": 4452,
    "lod": []
   }
  ],
@@ -4132,6 +4132,1338 @@
    ],
    "points": {},
    "lumieres": []
+  },
+  {
+   "nom": "muraille_travee",
+   "lot": 3,
+   "type": "muraille",
+   "fichier": "muraille_travee.glb",
+   "facade": "-Y",
+   "visitable": true,
+   "triangles": {
+    "total": 2544,
+    "Stone": 1216,
+    "StoneB": 1148,
+    "Or": 12,
+    "Roof": 168
+   },
+   "taille": [
+    48.02,
+    18.91,
+    75.9
+   ],
+   "emprise": {
+    "min": [
+     -24.01,
+     -11.05,
+     -20.0
+    ],
+    "max": [
+     24.01,
+     7.86,
+     55.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     255,
+     243,
+     202
+    ],
+    "StoneB": [
+     255,
+     248,
+     215
+    ],
+    "Or": [
+     239,
+     188,
+     76
+    ],
+    "Roof": [
+     78,
+     103,
+     147
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     210,
+     192,
+     156
+    ],
+    "StoneB": [
+     207,
+     195,
+     168
+    ],
+    "Or": [
+     215,
+     169,
+     68
+    ],
+    "Roof": [
+     68,
+     90,
+     127
+    ]
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "StoneB": "Limestone",
+    "Or": "Metal",
+    "Roof": "Slate"
+   },
+   "textures": {
+    "Stone": "RF_pierre_taille",
+    "StoneB": "RF_pierre_lisse",
+    "Or": "RF_metal_brosse",
+    "Roof": "RF_ardoise"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "notes": "Travée droite de 48 studs, dehors -Y. Chemin de ronde à 48.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -6.6,
+      49.4
+     ],
+     "taille": [
+      48.0,
+      2.2,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.57,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.66,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.71,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.66,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.86,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.66,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.66,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.86,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.66,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.71,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.66,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.57,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.66,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.75,
+      49.8
+     ],
+     "taille": [
+      48.0,
+      0.9,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -0.5,
+      29.0
+     ],
+     "taille": [
+      48.0,
+      15.0,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -1.2,
+      -4.0
+     ],
+     "taille": [
+      48.0,
+      17.6,
+      32.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "muraille_travee_LOD1.glb",
+     "triangles": 1164,
+     "pieces": 4
+    },
+    {
+     "fichier": "muraille_travee_LOD2.glb",
+     "triangles": 656,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "muraille_angle",
+   "lot": 3,
+   "type": "muraille",
+   "fichier": "muraille_angle.glb",
+   "facade": "-Y",
+   "visitable": true,
+   "triangles": {
+    "total": 3494,
+    "Stone": 1468,
+    "StoneB": 1692,
+    "Or": 50,
+    "Roof": 284
+   },
+   "taille": [
+    45.21,
+    45.21,
+    90.0
+   ],
+   "emprise": {
+    "min": [
+     -32.01,
+     -13.2,
+     -20.0
+    ],
+    "max": [
+     13.2,
+     32.01,
+     70.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     255,
+     241,
+     198
+    ],
+    "StoneB": [
+     255,
+     255,
+     224
+    ],
+    "Or": [
+     254,
+     196,
+     78
+    ],
+    "Roof": [
+     99,
+     127,
+     170
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     202,
+     184,
+     151
+    ],
+    "StoneB": [
+     208,
+     197,
+     171
+    ],
+    "Or": [
+     214,
+     166,
+     67
+    ],
+    "Roof": [
+     69,
+     92,
+     129
+    ]
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "StoneB": "Limestone",
+    "Or": "Metal",
+    "Roof": "Slate"
+   },
+   "textures": {
+    "Stone": "RF_pierre_taille",
+    "StoneB": "RF_pierre_lisse",
+    "Or": "RF_metal_brosse",
+    "Roof": "RF_ardoise"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "notes": "Angle sortant à 90 degrés (dehors -Y puis +X), tourelle sur l'arête.",
+   "collisions": [
+    {
+     "centre": [
+      -13.1,
+      -6.6,
+      49.4
+     ],
+     "taille": [
+      37.8,
+      2.2,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -28.22,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.66,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.1,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.54,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.02,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -19.3,
+      6.75,
+      49.8
+     ],
+     "taille": [
+      25.4,
+      0.9,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.2,
+      -0.5,
+      29.0
+     ],
+     "taille": [
+      39.6,
+      15.0,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.2,
+      -1.2,
+      -4.0
+     ],
+     "taille": [
+      39.6,
+      17.6,
+      32.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      13.1,
+      49.4
+     ],
+     "taille": [
+      37.8,
+      2.2,
+      4.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      -2.02,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      5.54,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      13.1,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      20.66,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      28.22,
+      52.9
+     ],
+     "taille": [
+      5.14,
+      1.9,
+      3.8
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.75,
+      19.3,
+      49.8
+     ],
+     "taille": [
+      25.4,
+      0.9,
+      3.6
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.5,
+      12.2,
+      29.0
+     ],
+     "taille": [
+      39.6,
+      15.0,
+      38.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.2,
+      12.2,
+      -4.0
+     ],
+     "taille": [
+      39.6,
+      17.6,
+      32.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.0,
+      -8.0,
+      18.0
+     ],
+     "taille": [
+      6.4,
+      6.4,
+      76.0
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "muraille_angle_LOD1.glb",
+     "triangles": 1940,
+     "pieces": 4
+    },
+    {
+     "fichier": "muraille_angle_LOD2.glb",
+     "triangles": 1180,
+     "pieces": 4
+    }
+   ]
+  },
+  {
+   "nom": "muraille_tour",
+   "lot": 3,
+   "type": "muraille",
+   "fichier": "muraille_tour.glb",
+   "facade": "-Y",
+   "visitable": true,
+   "triangles": {
+    "total": 4452,
+    "Stone": 2020,
+    "StoneB": 1364,
+    "Or": 264,
+    "Roof": 412,
+    "Glow": 64,
+    "Bronze": 116,
+    "Cloth": 212
+   },
+   "taille": [
+    48.02,
+    31.2,
+    120.0
+   ],
+   "emprise": {
+    "min": [
+     -24.01,
+     -15.6,
+     -20.0
+    ],
+    "max": [
+     24.01,
+     15.6,
+     100.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     255,
+     245,
+     202
+    ],
+    "StoneB": [
+     255,
+     253,
+     221
+    ],
+    "Or": [
+     253,
+     195,
+     78
+    ],
+    "Roof": [
+     92,
+     120,
+     163
+    ],
+    "Glow": [
+     229,
+     181,
+     110
+    ],
+    "Bronze": [
+     142,
+     139,
+     113
+    ],
+    "Cloth": [
+     245,
+     235,
+     205
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     202,
+     184,
+     151
+    ],
+    "StoneB": [
+     212,
+     201,
+     175
+    ],
+    "Or": [
+     207,
+     161,
+     64
+    ],
+    "Roof": [
+     80,
+     104,
+     143
+    ],
+    "Glow": [
+     191,
+     154,
+     95
+    ],
+    "Bronze": [
+     99,
+     97,
+     79
+    ],
+    "Cloth": [
+     126,
+     131,
+     138
+    ]
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "StoneB": "Limestone",
+    "Or": "Metal",
+    "Roof": "Slate",
+    "Glow": "Neon",
+    "Bronze": "CorrodedMetal",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Stone": "RF_pierre_taille",
+    "StoneB": "RF_pierre_lisse",
+    "Or": "RF_metal_brosse",
+    "Roof": "RF_ardoise",
+    "Bronze": "RF_cuivre",
+    "Cloth": "RF_tapis"
+   },
+   "biomes": [
+    "prairie_vallonnee",
+    "bocage_agricole"
+   ],
+   "notes": "Tour ronde de 48 studs de raccord à raccord ; le chemin de ronde la traverse.",
+   "collisions": [
+    {
+     "centre": [
+      -18.1,
+      -6.6,
+      49.4
+     ],
+     "taille": [
+      11.8,
+      2.2,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -21.05,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.01,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.15,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.01,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.1,
+      6.75,
+      49.8
+     ],
+     "taille": [
+      11.8,
+      0.9,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.0,
+      -0.5,
+      29.0
+     ],
+     "taille": [
+      16.0,
+      15.0,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.0,
+      -1.2,
+      -4.0
+     ],
+     "taille": [
+      16.0,
+      17.6,
+      32.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.1,
+      -6.6,
+      49.4
+     ],
+     "taille": [
+      11.8,
+      2.2,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.15,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.01,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      21.05,
+      -6.6,
+      52.9
+     ],
+     "taille": [
+      4.01,
+      1.9,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.1,
+      6.75,
+      49.8
+     ],
+     "taille": [
+      11.8,
+      0.9,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.0,
+      -0.5,
+      29.0
+     ],
+     "taille": [
+      16.0,
+      15.0,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.0,
+      -1.2,
+      -4.0
+     ],
+     "taille": [
+      16.0,
+      17.6,
+      32.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.51,
+      13.3,
+      -6.0
+     ],
+     "taille": [
+      3.6,
+      2.3,
+      28.0
+     ],
+     "rot_z": 67.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.51,
+      13.3,
+      -6.0
+     ],
+     "taille": [
+      3.6,
+      2.3,
+      28.0
+     ],
+     "rot_z": 112.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.51,
+      -13.3,
+      -6.0
+     ],
+     "taille": [
+      3.6,
+      2.3,
+      28.0
+     ],
+     "rot_z": 247.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.51,
+      -13.3,
+      -6.0
+     ],
+     "taille": [
+      3.6,
+      2.3,
+      28.0
+     ],
+     "rot_z": 292.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -6.0
+     ],
+     "taille": [
+      24.25,
+      14.28,
+      28.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -6.0
+     ],
+     "taille": [
+      24.25,
+      14.28,
+      28.0
+     ],
+     "rot_z": 60.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -6.0
+     ],
+     "taille": [
+      24.25,
+      14.28,
+      28.0
+     ],
+     "rot_z": 120.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      28.0
+     ],
+     "taille": [
+      21.65,
+      12.75,
+      40.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      28.0
+     ],
+     "taille": [
+      21.65,
+      12.75,
+      40.0
+     ],
+     "rot_z": 60.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      28.0
+     ],
+     "taille": [
+      21.65,
+      12.75,
+      40.0
+     ],
+     "rot_z": 120.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.3,
+      6.18,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 126.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.48,
+      8.78,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 148.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.92,
+      10.17,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 169.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.92,
+      10.17,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 190.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.48,
+      8.78,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 212.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.3,
+      6.18,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 233.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.3,
+      -6.18,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 306.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.48,
+      -8.78,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 328.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.92,
+      -10.17,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 349.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.92,
+      -10.17,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 370.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.48,
+      -8.78,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 392.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.3,
+      -6.18,
+      55.5
+     ],
+     "taille": [
+      3.98,
+      3.7,
+      15.0
+     ],
+     "rot_z": 413.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      65.0
+     ],
+     "taille": [
+      23.56,
+      13.87,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      65.0
+     ],
+     "taille": [
+      23.56,
+      13.87,
+      6.0
+     ],
+     "rot_z": 60.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      65.0
+     ],
+     "taille": [
+      23.56,
+      13.87,
+      6.0
+     ],
+     "rot_z": 120.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [
+    {
+     "position": [
+      -6.6,
+      0.0,
+      56.0
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 26,
+     "intensite": 1.2
+    },
+    {
+     "position": [
+      6.6,
+      0.0,
+      56.0
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 26,
+     "intensite": 1.2
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "muraille_tour_LOD1.glb",
+     "triangles": 2176,
+     "pieces": 7
+    },
+    {
+     "fichier": "muraille_tour_LOD2.glb",
+     "triangles": 1356,
+     "pieces": 6
+    }
+   ]
   }
  ]
 }

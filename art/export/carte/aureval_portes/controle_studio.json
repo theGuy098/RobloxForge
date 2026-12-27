@@ -1,56 +1,56 @@
 {
  "muraille_angle": {
   "pieces": 4,
-  "triangles": 2308,
-  "envers": 0.0007,
+  "triangles": 3494,
+  "envers": 0.0006,
   "erreurs": []
  },
  "muraille_angle_LOD1": {
   "pieces": 4,
-  "triangles": 1324,
-  "envers": 0.0011,
+  "triangles": 1940,
+  "envers": 0.0004,
   "erreurs": []
  },
  "muraille_angle_LOD2": {
   "pieces": 4,
-  "triangles": 805,
-  "envers": 0.0007,
+  "triangles": 1180,
+  "envers": 0.0018,
   "erreurs": []
  },
  "muraille_tour": {
   "pieces": 7,
-  "triangles": 3949,
-  "envers": 0.0013,
+  "triangles": 4452,
+  "envers": 0.0011,
   "erreurs": []
  },
  "muraille_tour_LOD1": {
   "pieces": 7,
-  "triangles": 2038,
-  "envers": 0.0017,
+  "triangles": 2176,
+  "envers": 0.0011,
   "erreurs": []
  },
  "muraille_tour_LOD2": {
   "pieces": 6,
-  "triangles": 1291,
-  "envers": 0.0026,
+  "triangles": 1356,
+  "envers": 0.002,
   "erreurs": []
  },
  "muraille_travee": {
   "pieces": 4,
-  "triangles": 2044,
-  "envers": 0.0021,
+  "triangles": 2544,
+  "envers": 0.0031,
   "erreurs": []
  },
  "muraille_travee_LOD1": {
   "pieces": 4,
-  "triangles": 975,
-  "envers": 0.0044,
+  "triangles": 1164,
+  "envers": 0.0027,
   "erreurs": []
  },
  "muraille_travee_LOD2": {
   "pieces": 2,
-  "triangles": 601,
-  "envers": 0.0044,
+  "triangles": 656,
+  "envers": 0.0035,
   "erreurs": []
  },
  "porte_sud_LOD1": {

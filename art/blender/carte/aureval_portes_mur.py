@@ -50,7 +50,7 @@ def dallage(m, x0, x1):
             m.bx(m.rng.choice(("StoneD", "StoneC", "Stone")), a - .01, y0 - .01, ZC - .5, b - a + .02, y1 - y0 + .02, .5 + m.u(-.07, .05))
 
 
-def arcature(m, x0, x1, baies, hz=43.0, naissance=29.0, or_=True):
+def arcature(m, x0, x1, baies, hz=43.0, naissance=29.0, or_=True, bout=0.0):
     """Grandes arcades aveugles côté campagne ; pilastres qui descendent jusqu'au pied, ligne d'or sous la corniche."""
     L = (x1 - x0) / baies
     for i in range(baies):
@@ -64,12 +64,16 @@ def arcature(m, x0, x1, baies, hz=43.0, naissance=29.0, or_=True):
             x = x0 + i * L
             a, b = max(x0, x - 1.5), min(x1, x + 1.5)
             if b - a > .4:
+                if bout:                          # pilastre et imposte de bout en retrait de la tranche d'arcade
+                    a, b = a + (bout if a <= x0 else 0), b - (bout if b >= x1 else 0)
                 a, b = a - (.07 if a > x0 else 0), b + (.07 if b < x1 else 0)       # jamais dans le plan du montant d'arcade
                 P = [(nu(z) - 1.05, z) for z in (-20, 0, 8, 18, 26)]
                 Q = [(x_, y, z) for x_ in (a, b) for y, z in P + [(ME + .3, 26), (nu(-20) + .5, -20)]]
                 n = 7
                 m.ajoute("Stone", Q, [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(j, j + n, (j + 1) % n + n, (j + 1) % n) for j in range(n)])
-                m.bx("StoneB", a - (.25 if a > x0 else 0), ME - 1.4, naissance - 1.4, b - a + (.25 if a > x0 else 0) + (.25 if b < x1 else 0), 1.6, 1.3)
+                if bout:
+                    a, b = a + (bout if a <= x0 + bout else 0), b - (bout if b >= x1 - bout else 0)
+                m.bx("StoneB", a - (.25 if a > x0 + 2 * bout else 0), ME - 1.4, naissance - 1.4, b - a + (.25 if a > x0 + 2 * bout else 0) + (.25 if b < x1 - 2 * bout else 0), 1.6, 1.3)
 
 
 def couronnement(m, x0, x1, casse=None):
@@ -99,10 +103,10 @@ def collision(m, x0, x1):
     m.col((c, -1.2, -4), (L, 17.6, 32))                # z -20 à 12
 
 
-def courtine(m, x0, x1, baies=None, casse=None, dehors=None, dedans=None, decor=True):
+def courtine(m, x0, x1, baies=None, casse=None, dehors=None, dedans=None, decor=True, jeu=0.0):
     corps(m, x0, x1)
-    arcature(m, x0, x1, baies or max(1, round((x1 - x0) / 16)))
-    couronnement(m, x0, x1, casse)
+    arcature(m, x0 + jeu, x1 - jeu, baies or max(1, round((x1 - x0) / 16)), bout=jeu)    # jeu : bouts hors du plan du bout du mur (fentes noires)
+    couronnement(m, x0 + 1.6 * jeu, x1 - 1.6 * jeu, casse)
     dallage(m, x0, x1)
     parapets(m, x0, x1, dehors, dedans)
     collision(m, x0, x1)

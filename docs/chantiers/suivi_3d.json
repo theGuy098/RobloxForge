@@ -1,6 +1,21 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Muraille d'Auréval : travée, angle et tour",
+  "domaine": "aureval_portes",
+  "modeles": [
+   "muraille_travee",
+   "muraille_angle",
+   "muraille_tour"
+  ],
+  "apercus": [
+   "aureval_portes_muraille.png"
+  ],
+  "date": "27/12",
+  "note": "Raccords dans docs/chantiers/aureval_portes.md ; contre la porte, travée à x = ±88"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Val d'Aube : écurie du passeur, poste de garde et pignon de la longère",
   "domaine": "val_daube_maisons_c",
   "modeles": [

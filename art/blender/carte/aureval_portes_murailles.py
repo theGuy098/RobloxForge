@@ -15,7 +15,7 @@ def entier(m):
 
 def travee(m):
     entier(m)
-    MUR.courtine(m, -24, 24, 3)
+    MUR.courtine(m, -24, 24, 3, jeu=.03)
 
 
 def angle(m):
@@ -26,10 +26,10 @@ def angle(m):
     pts = [(-32, o, z) for o, z in P] + [(-o, o, z) for o, z in P] + [(-o, 32, z) for o, z in P]
     F = [(i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j) for i in range(2) for j in range(k)]
     m.ajoute("Stone", pts, F + [tuple(range(k))[::-1], tuple(2 * k + j for j in range(k))])
-    for rz, x0, x1, dehors, dedans, bay in ((0, -32, 7.6, (-32, 5.8), (-32, -6.6), (-30, -6)), (90, -7.6, 32, (-5.8, 32), (6.6, 32), (6, 30))):
+    for rz, x0, x1, dehors, dedans, bay in ((0, -32, 7.6, (-32, 5.8), (-32, -6.6), (-31.97, 6)), (90, -7.6, 32, (-5.8, 32), (6.6, 32), (-6, 31.97))):
         with m.a(0, 0, 0, rz):
-            MUR.arcature(m, *bay, 1)
-            MUR.couronnement(m, *((x0, 6.6) if rz == 0 else (-6.6, x1)))
+            MUR.arcature(m, *bay, 2, bout=.03)
+            MUR.couronnement(m, *((x0 + .05, 6.6) if rz == 0 else (-6.6, x1 - .05)))
             MUR.dallage(m, *((x0, -5.8) if rz == 0 else (6.6, x1)))
             MUR.parapets(m, x0, x1, dehors, dedans)
             MUR.collision(m, x0, x1)
@@ -52,9 +52,9 @@ def angle(m):
 def tour(m):
     """Tour ronde à cheval sur la courtine ; le chemin de ronde la traverse par deux portes."""
     entier(m)
-    for a, b in ((-24, -R + 1.4), (R - 1.4, 24)):
+    for a, b in ((-24, -R + 4), (R - 4, 24)):                # bouts noyés dans la tour
         d = (a, -12.2) if a < 0 else (12.2, b)
-        MUR.courtine(m, a, b, 1, None, d, d)
+        MUR.courtine(m, a, b, 1, None, d, d, jeu=.03)
     m.tour("Stone", [(15.6, -20), (15.6, 0), (13.6, 8), (12.4, 18), (R, 30), (R, 47.4)], 20)
     m.tour("StoneD", [(.1, 47.4), (R - .2, 47.4), (R - .2, 48), (.1, 48)], 20)
     portes = [(-24, 24, 48, 58), (156, 204, 48, 58)]

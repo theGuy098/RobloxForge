@@ -9,9 +9,9 @@ Faits : lot 1 (**porte sud**) et lot 3 (**muraille** : travée, angle, tour). Re
 ## Muraille (`aureval_portes_murailles.py`, `--lot 3`, `--planche muraille`)
 | Modèle | Raccords (studs, au sol) | Triangles |
 |---|---|---|
-| `muraille_travee` | x = ±24 | 2 044 |
-| `muraille_angle` (90°, dehors -Y puis +X) | (-32, 0) et (0, 32) | 2 308 |
-| `muraille_tour` | x = ±24, chemin de ronde traversant | 3 949 |
+| `muraille_travee` | x = ±24 | 2 544 |
+| `muraille_angle` (90°, dehors -Y puis +X) | (-32, 0) et (0, 32) | 3 494 |
+| `muraille_tour` | x = ±24, chemin de ronde traversant | 4 452 |
 
 Même `profil_mur` que la porte, chemin de ronde à 48 ; contre la porte, poser le centre d'une travée à x = ±88.
 
