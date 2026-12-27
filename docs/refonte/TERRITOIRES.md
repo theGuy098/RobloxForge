@@ -66,7 +66,12 @@ Le créateur a demandé beaucoup d'agents en même temps, **sans qu'ils se march
 | `carte_ui` | aucun | `Minimap.lua`, `MapRender.lua`, `CartePage*`, `CarteImages*`, `tools/carte/vue_de_haut*` | minicarte et grande carte |
 
 Règles de l'équipe carte :
-- **MODÈLE 3D MANQUANT (règle du créateur, 27 décembre)** : on ne le fabrique JAMAIS ici. On cherche dans `INVENTAIRE_MODELES.md` ; s'il n'existe pas, on ajoute une ligne à `docs/chantiers/DEMANDES_3D.md`, on garde l'emplacement libre et on passe à la suite. Vaut pour tous les agents, sans exception (arbres, herbe, cailloux, mobilier, bâtiments).
+- **MODÈLES 3D : ON LES PREND, ON NE LES FABRIQUE PAS (créateur, 27 décembre, répété deux fois).** Vaut pour tous les agents et pour tout : bâtiments, arbres, herbe, cailloux, ponts, escaliers, murets, mobilier. Ni Blender, ni générateur, ni modèle assemblé avec des pièces simples dans Studio.
+  1. **Chercher dans le dépôt GitHub** : `docs/refonte/INVENTAIRE_MODELES.md`, `docs/chantiers/SUIVI_3D.md`, les lignes `PRÊT` de `docs/chantiers/DEMANDES_3D.md`, `docs/plans_villes/ASSETS_MANQUANTS.md` (partie « Déjà livrés »), puis `art/export/carte/`.
+  2. **S'il existe** : l'importer, le poser, l'habiller avec ses textures. Le redimensionner, le tourner, le répéter ou changer sa teinte est permis.
+  3. **S'il n'existe pas** : une ligne dans `docs/chantiers/DEMANDES_3D.md` ET un message `docs/messages/AAAA-MM-JJ_HHhMM_studio_<agent>_modeles.md` (`Pour : Atelier`) avec, pour chaque modèle : nom, lieu et coordonnées, emprise et hauteur en studs, style, ce qui doit s'ouvrir ou bouger, priorité 1 à 3. Un seul message par agent et par séance, complété au besoin. Le pilote le pousse.
+  4. **Garder l'emplacement libre** et passer tout de suite à la suite, sans bouche-trou.
+  Restent faits ici : terrain et sols, eau, lumières, fumées et particules, collisions, pose.
 - **Relief** : `terrain_monde` écrit `.claude/branchement/relief.md` et y note « FIGÉ » pour chaque ville dès que son terrain ne bougera plus, villes d'abord. Avant ce mot : plan, bibliothèque, envois. Après : terrain de la ville, puis pose. Le terrain d'une ville est écrit par l'agent de la ville, dans son rectangle seulement, depuis CarteRelief (`40_zone_terrain.luau` avec ses paramètres ; interdit au Val d'Aube).
 - **Seulement des modèles au niveau de détail final.** Un modèle d'une ancienne version qui n'y est pas reste au placard ; un lieu sans modèle garde un emplacement libre, noté pour Atelier.
 - **Tout est solide**, sans mur invisible (`tools/studio/verifier_collisions.luau`), portes libres, trois distances ou SLIM, instances partagées. Zones denses : 500 000 triangles et 500 appels de dessin au plus vus d'une rue.

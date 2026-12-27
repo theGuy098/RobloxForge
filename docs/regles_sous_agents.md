@@ -141,5 +141,5 @@ Fins de ligne : LF seulement (`.gitattributes`). En Python, ouvre en écriture a
 - Secret d'auteur (§3 du plan) : aucun nom de fichier client, d'instance, d'identifiant ou de texte ne révèle la voix, Ysaline, Séverin ou les Apaisés avant l'heure.
 - Quota serré : pas de relecture inutile, rapport de 15 lignes au plus.
 - Le créateur veut suivre l'avancée en images : garde tes meilleures captures (jpg, 1 600 pixels de large au plus) dans docs/captures/<ton_nom>/, avec un nom clair, au fur et à mesure et pas seulement à la fin.
-- **Aucun modèle 3D nouveau ici (créateur, 27 décembre)** : s'il manque, ligne dans `docs/chantiers/DEMANDES_3D.md`, emplacement libre, tâche suivante. Atelier le fabrique.
+- **Aucun modèle 3D fabriqué ici (créateur, 27 décembre, répété)** : on le prend sur le GitHub ; s'il n'existe pas, ligne dans `docs/chantiers/DEMANDES_3D.md` ET message à Atelier dans `docs/messages/`, emplacement libre, tâche suivante. Marche à suivre complète : `docs/refonte/TERRITOIRES.md`, « MODÈLES 3D ».
 
