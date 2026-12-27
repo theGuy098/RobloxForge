@@ -1,0 +1,41 @@
+{
+ "id": "souverain_des_fosses",
+ "morphotype": "Bipede",
+ "rang": "boss",
+ "hauteur": 14.5,
+ "triangles": 14529,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Bassin", "parent": "Racine", "pivot": [-0.4895, 3.4229, 0.0372], "c0": [-0.4895, 3.4229, 0.0372]},
+  {"nom": "Poitrine", "parent": "Bassin", "pivot": [-0.4895, 5.1719, 0.0372], "c0": [0.0, 1.749, 0.0]},
+  {"nom": "HancheG", "parent": "Bassin", "pivot": [-1.4612, 3.0342, 0.0372], "c0": [-0.9717, -0.3887, 0.0]},
+  {"nom": "HancheD", "parent": "Bassin", "pivot": [0.4821, 3.0342, 0.0372], "c0": [0.9716, -0.3887, 0.0]},
+  {"nom": "Cou", "parent": "Poitrine", "pivot": [-0.4895, 8.4756, 0.0372], "c0": [0.0, 3.3037, 0.0]},
+  {"nom": "EpauleG", "parent": "Poitrine", "pivot": [-2.8216, 7.8926, 0.0372], "c0": [-2.3321, 2.7207, 0.0]},
+  {"nom": "EpauleD", "parent": "Poitrine", "pivot": [1.8425, 7.8926, 0.0372], "c0": [2.332, 2.7207, 0.0]},
+  {"nom": "GenouG", "parent": "HancheG", "pivot": [-1.5584, 2.0626, 0.0372], "c0": [-0.0972, -0.9716, 0.0]},
+  {"nom": "GenouD", "parent": "HancheD", "pivot": [0.5793, 2.0626, 0.0372], "c0": [0.0972, -0.9716, 0.0]},
+  {"nom": "Tete", "parent": "Cou", "pivot": [-0.4895, 9.0586, -0.0599], "c0": [0.0, 0.583, -0.0971]},
+  {"nom": "CoudeG", "parent": "EpauleG", "pivot": [-3.9876, 6.3865, 0.0372], "c0": [-1.166, -1.5061, 0.0]},
+  {"nom": "CoudeD", "parent": "EpauleD", "pivot": [3.2028, 6.4351, -0.0599], "c0": [1.3603, -1.4575, -0.0971]},
+  {"nom": "PiedG", "parent": "GenouG", "pivot": [-1.6555, 0.8965, 0.0372], "c0": [-0.0971, -1.1661, 0.0]},
+  {"nom": "PiedD", "parent": "GenouD", "pivot": [0.6765, 0.8965, 0.0372], "c0": [0.0972, -1.1661, 0.0]},
+  {"nom": "MainG", "parent": "CoudeG", "pivot": [-4.1333, 5.2691, -0.8859], "c0": [-0.1457, -1.1174, -0.9231]},
+  {"nom": "MainD", "parent": "CoudeD", "pivot": [3.3486, 6.7752, -1.1774], "c0": [0.1458, 0.3401, -1.1175]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_souverain_des_fosses__Bassin__lueur", "articulation": "Bassin", "role": "lueur", "triangles": 136, "materiau": "Neon", "couleur": [105, 255, 240], "centre": [-0.4895, 3.0674, -1.3533], "taille": [4.1189, 3.9952, 2.2266]},
+  {"nom": "Monstre_souverain_des_fosses__Bassin__peau", "articulation": "Bassin", "role": "peau", "triangles": 4536, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [-0.4153, 2.6345, 0.0], "taille": [8.7707, 5.2691, 8.8632]},
+  {"nom": "Monstre_souverain_des_fosses__CoudeD__peau", "articulation": "CoudeD", "role": "peau", "triangles": 208, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [3.3941, 6.6392, -0.4134], "taille": [1.6227, 1.5338, 1.9713]},
+  {"nom": "Monstre_souverain_des_fosses__CoudeG__peau", "articulation": "CoudeG", "role": "peau", "triangles": 208, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [-4.1845, 5.9206, -0.3326], "taille": [1.6113, 2.0221, 2.0041]},
+  {"nom": "Monstre_souverain_des_fosses__EpauleD__peau", "articulation": "EpauleD", "role": "peau", "triangles": 268, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [2.37, 7.9285, 0.0372], "taille": [2.7752, 3.9598, 2.1845]},
+  {"nom": "Monstre_souverain_des_fosses__EpauleG__peau", "articulation": "EpauleG", "role": "peau", "triangles": 268, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [-3.3504, 7.9201, 0.0372], "taille": [2.7778, 3.9706, 2.1845]},
+  {"nom": "Monstre_souverain_des_fosses__MainD__lueur", "articulation": "MainD", "role": "lueur", "triangles": 162, "materiau": "Neon", "couleur": [105, 255, 240], "centre": [3.3837, 10.1677, -1.809], "taille": [0.5172, 3.7538, 0.3887]},
+  {"nom": "Monstre_souverain_des_fosses__MainD__peau", "articulation": "MainD", "role": "peau", "triangles": 814, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [3.3972, 7.7226, -1.3312], "taille": [3.362, 13.5549, 1.4095]},
+  {"nom": "Monstre_souverain_des_fosses__MainG__peau", "articulation": "MainG", "role": "peau", "triangles": 241, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [-3.9391, 4.5932, -1.4512], "taille": [2.2781, 2.1905, 1.9502]},
+  {"nom": "Monstre_souverain_des_fosses__Poitrine__peau", "articulation": "Poitrine", "role": "peau", "triangles": 1374, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [-0.4895, 6.2161, 0.1354], "taille": [5.2221, 6.6095, 3.7681]},
+  {"nom": "Monstre_souverain_des_fosses__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 188, "materiau": "Neon", "couleur": [105, 255, 240], "centre": [-0.4895, 12.1797, -0.478], "taille": [2.1239, 3.9021, 2.1382]},
+  {"nom": "Monstre_souverain_des_fosses__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 6126, "materiau": "SmoothPlastic", "texture": "souverain_des_fosses.png", "centre": [-0.4895, 9.7517, -0.2971], "taille": [5.5835, 7.1212, 3.9803]}
+ ]
+}

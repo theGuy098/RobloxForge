@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 100 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 104 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -551,6 +551,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	leviathan_couronne = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "jet",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	liche_boreale = {
 		m1 = "crachat",
 		allure = "glissant",
@@ -718,6 +729,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	murene_des_epaves = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "saignement",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	omega_9 = {
 		m1 = "coup_poing",
 		allure = "lourd",
@@ -825,6 +847,17 @@ return {
 		cone = {
 			variante = "souffle",
 			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	requin_cuirasse = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "saignement",
 		},
 		charge = {
 			variante = "ruee",
@@ -962,6 +995,17 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	souverain_des_fosses = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "attire",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	sphinge_des_enigmes = {

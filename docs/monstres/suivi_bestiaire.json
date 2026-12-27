@@ -2464,5 +2464,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "requin_cuirasse",
+  "nom": "REQUIN-CUIRASSÉ BRISE-COQUE",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 6.5,
+  "triangles": 5764,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "murene_des_epaves",
+  "nom": "MURÈNE DES ÉPAVES",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Serpentiforme",
+  "hauteur": 6,
+  "triangles": 5462,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "leviathan_couronne",
+  "nom": "THALASSOR",
+  "region": "Côte des Brisants",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 13,
+  "triangles": 10905,
+  "pieces": 13,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "souverain_des_fosses",
+  "nom": "ABYSSARQUE NÉRËON",
+  "region": "Côte des Brisants",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 14.5,
+  "triangles": 14529,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

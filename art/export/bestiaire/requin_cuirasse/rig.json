@@ -1,0 +1,26 @@
+{
+ "id": "requin_cuirasse",
+ "morphotype": "Flottant",
+ "rang": "elite",
+ "hauteur": 6.5,
+ "triangles": 5764,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 2.4775, 0.1614], "c0": [0.0, 2.4775, 0.1614]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 2.4775, -0.6529], "c0": [0.0, 0.0, -0.8143]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.4542, 1.6632, -0.5365], "c0": [-1.4542, -0.8143, -0.6979]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.4542, 1.6632, -0.5365], "c0": [1.4542, -0.8143, -0.6979]},
+  {"nom": "Queue", "parent": "Corps", "pivot": [0.0, 2.5938, 2.3718], "c0": [0.0, 0.1163, 2.2104]},
+  {"nom": "Machoire", "parent": "Tete", "pivot": [0.0, 1.954, -0.5947], "c0": [0.0, -0.5235, 0.0582]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_requin_cuirasse__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 138, "materiau": "SmoothPlastic", "texture": "requin_cuirasse.png", "centre": [2.5687, 1.0837, -0.3587], "taille": [3.0638, 2.1673, 2.4956]},
+  {"nom": "Monstre_requin_cuirasse__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 138, "materiau": "SmoothPlastic", "texture": "requin_cuirasse.png", "centre": [-2.5687, 1.0837, -0.3587], "taille": [3.0638, 2.1673, 2.4956]},
+  {"nom": "Monstre_requin_cuirasse__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 3764, "materiau": "SmoothPlastic", "texture": "requin_cuirasse.png", "centre": [0.0, 3.6165, 0.5593], "taille": [4.1263, 5.7669, 4.7882]},
+  {"nom": "Monstre_requin_cuirasse__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 304, "materiau": "SmoothPlastic", "texture": "requin_cuirasse.png", "centre": [0.0, 1.3211, -1.4925], "taille": [2.8951, 2.1521, 3.5725]},
+  {"nom": "Monstre_requin_cuirasse__Queue__peau", "articulation": "Queue", "role": "peau", "triangles": 322, "materiau": "SmoothPlastic", "texture": "requin_cuirasse.png", "centre": [0.0, 2.9429, 4.1778], "taille": [1.8613, 5.1688, 3.8854]},
+  {"nom": "Monstre_requin_cuirasse__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [255, 62, 62], "centre": [0.0, 3.3615, -2.8804], "taille": [3.5128, 0.5102, 0.8971]},
+  {"nom": "Monstre_requin_cuirasse__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1062, "materiau": "SmoothPlastic", "texture": "requin_cuirasse.png", "centre": [0.0, 2.8045, -2.8397], "taille": [3.7122, 2.8734, 6.5615]}
+ ]
+}

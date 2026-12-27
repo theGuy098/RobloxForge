@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 100 sur 127
+# Monstres des fiches prêts à installer : 104 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -104,3 +104,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `montagne_eveillee` | Terres de Braise | boss | Quadrupede | 11.5 | 10816 | 33 | morsure, lourd, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/montagne_eveillee.png), [poses](../../art/preview/bestiaire/montagne_eveillee_poses.jpg) | 27/12 |  |
 | `colosse_ensable` | Mer de Sable | elite | Bipede | 8.5 | 6943 | 20 | lame, lourd, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/colosse_ensable.png), [poses](../../art/preview/bestiaire/colosse_ensable_poses.jpg) | 27/12 |  |
 | `chronovore` | Mer de Sable | boss | BipedeBestial | 13 | 12009 | 36 | lame, standard, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/chronovore.png), [poses](../../art/preview/bestiaire/chronovore_poses.jpg) | 27/12 |  |
+| `requin_cuirasse` | Côte des Brisants | elite | Flottant | 6.5 | 5764 | 7 | morsure, glissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/requin_cuirasse.png), [poses](../../art/preview/bestiaire/requin_cuirasse_poses.jpg) | 27/12 |  |
+| `murene_des_epaves` | Côte des Brisants | rare | Serpentiforme | 6 | 5462 | 9 | morsure, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/murene_des_epaves.png), [poses](../../art/preview/bestiaire/murene_des_epaves_poses.jpg) | 27/12 |  |
+| `leviathan_couronne` | Côte des Brisants | boss | BipedeBestial | 13 | 10905 | 13 | lame, glissant, jet, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/leviathan_couronne.png), [poses](../../art/preview/bestiaire/leviathan_couronne_poses.jpg) | 27/12 |  |
+| `souverain_des_fosses` | Côte des Brisants | boss | Bipede | 14.5 | 14529 | 12 | lame, glissant, attrape, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/souverain_des_fosses.png), [poses](../../art/preview/bestiaire/souverain_des_fosses_poses.jpg) | 27/12 |  |
