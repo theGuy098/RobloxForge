@@ -1,0 +1,17 @@
+{
+ "id": "crapaud_forgeron",
+ "morphotype": "BipedeBestial",
+ "taille": 5,
+ "rang": "commun",
+ "style": {
+  "m1": "pince",
+  "allure": "lourd",
+  "cone": {
+   "variante": "jet",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

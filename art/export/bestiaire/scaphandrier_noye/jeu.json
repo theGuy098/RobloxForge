@@ -4,7 +4,7 @@
  "taille": 8,
  "rang": "elite",
  "style": {
-  "m1": "ecrasement",
+  "m1": "coup_poing",
   "allure": "glissant",
   "cone": {
    "variante": "attrape",

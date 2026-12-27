@@ -152,4 +152,4 @@ def modele(m):
 
 THEME = "eau"
 COULEURS_EFFET = ((124, 255, 210), (220, 255, 244))
-JEU = {"m1": "ecrasement", "allure": "glissant", "cone": {"variante": "attrape", "effet": "etourdit"}, "charge": {"variante": "ruee"}}
+JEU = {"m1": "coup_poing", "allure": "glissant", "cone": {"variante": "attrape", "effet": "etourdit"}, "charge": {"variante": "ruee"}}

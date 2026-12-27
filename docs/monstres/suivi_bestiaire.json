@@ -292,54 +292,6 @@
   "note": ""
  },
  {
-  "id": "docteur_corbin",
-  "nom": "DOCTEUR CORBIN",
-  "region": "Basses-Fanges",
-  "rang": "rare",
-  "morphotype": "Bipede",
-  "hauteur": 8,
-  "triangles": 6393,
-  "pieces": 18,
-  "animations": [],
-  "style": {
-   "m1": "ecrasement",
-   "allure": "standard",
-   "cone": {
-    "variante": "souffle",
-    "effet": "poison"
-   },
-   "charge": {
-    "variante": "bond"
-   }
-  },
-  "date": "27/12",
-  "note": ""
- },
- {
-  "id": "scaphandrier_noye",
-  "nom": "SCAPHANDRIER NOYÉ",
-  "region": "Côte des Brisants",
-  "rang": "elite",
-  "morphotype": "Massif",
-  "hauteur": 8,
-  "triangles": 7702,
-  "pieces": 20,
-  "animations": [],
-  "style": {
-   "m1": "ecrasement",
-   "allure": "glissant",
-   "cone": {
-    "variante": "attrape",
-    "effet": "etourdit"
-   },
-   "charge": {
-    "variante": "ruee"
-   }
-  },
-  "date": "27/12",
-  "note": ""
- },
- {
   "id": "triton_harponneur",
   "nom": "TRITON HARPONNEUR",
   "region": "Côte des Brisants",
@@ -1589,6 +1541,150 @@
    "cone": {
     "variante": "attrape",
     "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "magmaroc",
+  "nom": "MAGMAROC",
+  "region": "Terres de Braise",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 9,
+  "triangles": 7589,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cendrelin",
+  "nom": "CENDRELIN",
+  "region": "Terres de Braise",
+  "rang": "commun",
+  "morphotype": "Bipede",
+  "hauteur": 4,
+  "triangles": 4442,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "crapaud_forgeron",
+  "nom": "CRAPAUD BÛCHERON DE LAVE",
+  "region": "Terres de Braise",
+  "rang": "commun",
+  "morphotype": "BipedeBestial",
+  "hauteur": 5,
+  "triangles": 4871,
+  "pieces": 24,
+  "animations": [],
+  "style": {
+   "m1": "pince",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "salamandrin",
+  "nom": "SALAMANDRIN",
+  "region": "Terres de Braise",
+  "rang": "commun",
+  "morphotype": "Quadrupede",
+  "hauteur": 2.5,
+  "triangles": 3474,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "trot",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "docteur_corbin",
+  "nom": "DOCTEUR CORBIN",
+  "region": "Basses-Fanges",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 8,
+  "triangles": 6393,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scaphandrier_noye",
+  "nom": "SCAPHANDRIER NOYÉ",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Massif",
+  "hauteur": 8,
+  "triangles": 7702,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "etourdit"
    },
    "charge": {
     "variante": "ruee"

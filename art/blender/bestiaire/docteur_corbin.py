@@ -123,4 +123,4 @@ def modele(m):
 
 THEME = "poison"
 COULEURS_EFFET = ((156, 255, 87), (222, 255, 190))
-JEU = {"m1": "ecrasement", "allure": "standard", "cone": {"variante": "souffle", "effet": "poison"}, "charge": {"variante": "bond"}}
+JEU = {"m1": "lame", "allure": "standard", "cone": {"variante": "souffle", "effet": "poison"}, "charge": {"variante": "bond"}}

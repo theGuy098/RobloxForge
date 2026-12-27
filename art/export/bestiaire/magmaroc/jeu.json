@@ -1,0 +1,17 @@
+{
+ "id": "magmaroc",
+ "morphotype": "Massif",
+ "taille": 9,
+ "rang": "elite",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

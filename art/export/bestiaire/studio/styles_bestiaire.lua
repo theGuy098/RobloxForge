@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 64 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 68 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -76,6 +76,17 @@ return {
 		cone = {
 			variante = "onde",
 			effet = "repousse",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
+	cendrelin = {
+		m1 = "lame",
+		allure = "bondissant",
+		cone = {
+			variante = "jet",
+			effet = "brulure",
 		},
 		charge = {
 			variante = "bond",
@@ -160,6 +171,17 @@ return {
 			effet = "repousse",
 		},
 	},
+	crapaud_forgeron = {
+		m1 = "pince",
+		allure = "lourd",
+		cone = {
+			variante = "jet",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
 	crevette_de_corail = {
 		m1 = "coup_poing",
 		allure = "bondissant",
@@ -185,7 +207,7 @@ return {
 		},
 	},
 	docteur_corbin = {
-		m1 = "ecrasement",
+		m1 = "lame",
 		allure = "standard",
 		cone = {
 			variante = "souffle",
@@ -429,6 +451,17 @@ return {
 			variante = "bond",
 		},
 	},
+	magmaroc = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	mammouth_glacier = {
 		m1 = "corne",
 		allure = "lourd",
@@ -519,6 +552,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	salamandrin = {
+		m1 = "crachat",
+		allure = "trot",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	sanglier_chenelame = {
 		m1 = "corne",
 		allure = "lourd",
@@ -543,7 +587,7 @@ return {
 		},
 	},
 	scaphandrier_noye = {
-		m1 = "ecrasement",
+		m1 = "coup_poing",
 		allure = "glissant",
 		cone = {
 			variante = "attrape",

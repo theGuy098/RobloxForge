@@ -62,7 +62,7 @@ Pièges déjà payés :
 - `HAUTEUR` = celle de `docs/monstres/selection_fiches.md`, sinon la livraison est refusée.
 - Tube ou volume qui fait un **arc** : ajoute `cote=` la direction perpendiculaire au plan de l'arc (arc vu de face : `cote=(0, 1, 0)`), sinon la moitié se retourne (« PERCÉ »).
 - Pas de socle, de nuage sous les pattes ni d'anneau magique figé : ce sont des effets du jeu.
-- Style `m1` « ecrasement » : pas pour un Bipede, il se plie en deux ; prends `lame` ou `griffes`.
+- Style `m1` « ecrasement » : jamais pour un Bipede ni un Massif, il se plie en deux bras en l'air ; prends `coup_poing`, `lame` ou `griffes`.
 - Le visage d'abord : des yeux, oreilles ou un museau deux fois trop gros changent l'animal.
 
 ## Commandes

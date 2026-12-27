@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 64 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 68 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -33,6 +33,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3098, 0.6392, 0.7804, "Neon", 0 },
 	},
+	cendrelin = {
+		lueur_braise = { 1, 0.5804, 0.2, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_oeil = { 1, 0.8667, 0.3333, "Neon", 0 },
+	},
 	cerf_lunaire = {
 		lueur_etoile = { 0.8627, 0.9098, 1, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -64,6 +69,12 @@ return {
 	crabe_aux_lames = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.8235, 0.2471, "Neon", 0 },
+	},
+	crapaud_forgeron = {
+		lueur_feu = { 1, 0.5412, 0.1647, "Neon", 0 },
+		lueur_ventre = { 1, 0.8314, 0.3529, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_oeil = { 1, 0.8314, 0.3529, "Neon", 0 },
 	},
 	crevette_de_corail = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -173,6 +184,11 @@ return {
 		lueur_pollen = { 1, 0.7882, 0.2353, "Neon", 0 },
 		lueur_oeil = { 1, 0.7882, 0.2353, "Neon", 0 },
 	},
+	magmaroc = {
+		lueur_or = { 1, 0.7137, 0.1529, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_lave = { 1, 0.3529, 0.1216, "Neon", 0 },
+	},
 	mammouth_glacier = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
@@ -207,6 +223,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_rose = { 1, 0.4275, 0.7137, "Neon", 0 },
 		lueur = { 0.4902, 1, 0.5412, "Neon", 0 },
+	},
+	salamandrin = {
+		lueur_ambre = { 1, 0.6549, 0.149, "Neon", 0 },
+		lueur_jaune = { 1, 0.8863, 0.5412, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
 	sanglier_chenelame = {
 		lueur_braise = { 1, 0.6235, 0.1098, "Neon", 0 },

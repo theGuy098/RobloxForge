@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 64 sur 127
+# Monstres des fiches prêts à installer : 68 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -14,8 +14,6 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `dryade_sauvageonne` | Marches Sylvestres | rare | Bipede | 6.0 | 6201 | 30 | lame, standard, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/dryade_sauvageonne.png), [poses](../../art/preview/bestiaire/dryade_sauvageonne_poses.jpg) | 27/12 |  |
 | `hibou_augure` | Marches Sylvestres | rare | Volant | 6.5 | 5243 | 15 | bec, standard, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/hibou_augure.png), [poses](../../art/preview/bestiaire/hibou_augure_poses.jpg) | 27/12 |  |
 | `sanglier_chenelame` | Marches Sylvestres | elite | Quadrupede | 5.0 | 6575 | 26 | corne, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/sanglier_chenelame.png), [poses](../../art/preview/bestiaire/sanglier_chenelame_poses.jpg) | 27/12 |  |
-| `docteur_corbin` | Basses-Fanges | rare | Bipede | 8 | 6393 | 18 | ecrasement, standard, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/docteur_corbin.png), [poses](../../art/preview/bestiaire/docteur_corbin_poses.jpg) | 27/12 |  |
-| `scaphandrier_noye` | Côte des Brisants | elite | Massif | 8 | 7702 | 20 | ecrasement, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scaphandrier_noye.png), [poses](../../art/preview/bestiaire/scaphandrier_noye_poses.jpg) | 27/12 |  |
 | `triton_harponneur` | Côte des Brisants | rare | Bipede | 6.5 | 5278 | 12 | lame, glissant, attrape, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/triton_harponneur.png), [poses](../../art/preview/bestiaire/triton_harponneur_poses.jpg) | 27/12 | queue de poisson, pas de jambes |
 | `abeille_ouvriere` | Val d'Aube et champs | commun | Volant | 5 | 4122 | 9 | piqure, glissant, jet, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/abeille_ouvriere.png), [poses](../../art/preview/bestiaire/abeille_ouvriere_poses.jpg) | 27/12 |  |
 | `grenouille_alambic` | Basses-Fanges | commun | Quadrupede | 6 | 5510 | 22 | crachat, bondissant, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/grenouille_alambic.png), [poses](../../art/preview/bestiaire/grenouille_alambic_poses.jpg) | 27/12 |  |
@@ -68,3 +66,9 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `morse_brise_banquise` | Couronne Blanche | commun | Quadrupede | 4.5 | 3705 | 22 | corne, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/morse_brise_banquise.png), [poses](../../art/preview/bestiaire/morse_brise_banquise_poses.jpg) | 27/12 |  |
 | `mammouth_glacier` | Couronne Blanche | boss | Quadrupede | 10 | 8952 | 22 | corne, lourd, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/mammouth_glacier.png), [poses](../../art/preview/bestiaire/mammouth_glacier_poses.jpg) | 27/12 |  |
 | `momie_archiviste` | Mer de Sable | rare | Bipede | 5.5 | 6326 | 20 | tentacule, boiteux, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/momie_archiviste.png), [poses](../../art/preview/bestiaire/momie_archiviste_poses.jpg) | 27/12 |  |
+| `magmaroc` | Terres de Braise | elite | Massif | 9 | 7589 | 30 | coup_poing, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/magmaroc.png), [poses](../../art/preview/bestiaire/magmaroc_poses.jpg) | 27/12 |  |
+| `cendrelin` | Terres de Braise | commun | Bipede | 4 | 4442 | 20 | lame, bondissant, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/cendrelin.png), [poses](../../art/preview/bestiaire/cendrelin_poses.jpg) | 27/12 |  |
+| `crapaud_forgeron` | Terres de Braise | commun | BipedeBestial | 5 | 4871 | 24 | pince, lourd, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/crapaud_forgeron.png), [poses](../../art/preview/bestiaire/crapaud_forgeron_poses.jpg) | 27/12 |  |
+| `salamandrin` | Terres de Braise | commun | Quadrupede | 2.5 | 3474 | 28 | crachat, trot, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/salamandrin.png), [poses](../../art/preview/bestiaire/salamandrin_poses.jpg) | 27/12 |  |
+| `docteur_corbin` | Basses-Fanges | rare | Bipede | 8 | 6393 | 18 | lame, standard, souffle, bond | celles du jeu | [planche](../../art/preview/bestiaire/docteur_corbin.png), [poses](../../art/preview/bestiaire/docteur_corbin_poses.jpg) | 27/12 |  |
+| `scaphandrier_noye` | Côte des Brisants | elite | Massif | 8 | 7702 | 20 | coup_poing, glissant, attrape, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scaphandrier_noye.png), [poses](../../art/preview/bestiaire/scaphandrier_noye_poses.jpg) | 27/12 |  |
