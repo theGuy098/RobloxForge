@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 76 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 80 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -273,6 +273,17 @@ return {
 			variante = "bond",
 		},
 	},
+	forgeronne_infernale = {
+		m1 = "lame",
+		allure = "standard",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	golem_menhir = {
 		m1 = "coup_poing",
 		allure = "lourd",
@@ -378,6 +389,17 @@ return {
 		cone = {
 			variante = "jet",
 			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	ifrit_des_caldeiras = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "brulure",
 		},
 		charge = {
 			variante = "ruee",
@@ -573,6 +595,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	phenix_cendre = {
+		m1 = "bec",
+		allure = "standard",
+		cone = {
+			variante = "onde",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	poisson_globe = {
 		m1 = "morsure",
 		allure = "glissant",
@@ -746,6 +779,17 @@ return {
 		cone = {
 			variante = "balayage",
 			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	taureau_dobsidienne = {
+		m1 = "corne",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "brulure",
 		},
 		charge = {
 			variante = "ruee",

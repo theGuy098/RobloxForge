@@ -1,0 +1,37 @@
+{
+ "id": "ifrit_des_caldeiras",
+ "morphotype": "Flottant",
+ "rang": "legendaire",
+ "hauteur": 9.5,
+ "triangles": 8274,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 4.178, 0.0763], "c0": [0.0, 4.178, 0.0763]},
+  {"nom": "Vasque", "parent": "Racine", "pivot": [0.0, 0.199, 0.0763], "c0": [0.0, 0.199, 0.0763]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 6.6152, -0.0729], "c0": [0.0, 2.4372, -0.1492]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.4921, 5.8691, 0.0266], "c0": [-1.4921, 1.6911, -0.0497]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.4921, 5.8691, 0.0266], "c0": [1.4921, 1.6911, -0.0497]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasD__lueur_clair", "articulation": "BrasD", "role": "lueur_clair", "triangles": 8, "materiau": "Neon", "couleur": [255, 233, 168], "centre": [3.9242, 6.6581, -1.5466], "taille": [1.4859, 2.9086, 1.0244]},
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasD__lueur_feu", "articulation": "BrasD", "role": "lueur_feu", "triangles": 44, "materiau": "Neon", "couleur": [255, 91, 20], "centre": [3.6741, 6.5975, -1.5023], "taille": [1.3267, 2.2007, 0.7848]},
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasD__lueur_or", "articulation": "BrasD", "role": "lueur_or", "triangles": 152, "materiau": "Neon", "couleur": [255, 181, 46], "centre": [3.208, 5.9776, -0.8389], "taille": [2.9184, 4.2697, 2.4397]},
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 620, "materiau": "SmoothPlastic", "texture": "ifrit_des_caldeiras.png", "centre": [2.8656, 6.0652, -0.7326], "taille": [3.6032, 4.0944, 2.7319]},
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasG__lueur_clair", "articulation": "BrasG", "role": "lueur_clair", "triangles": 8, "materiau": "Neon", "couleur": [255, 233, 168], "centre": [-3.9242, 6.6581, -1.5466], "taille": [1.4859, 2.9086, 1.0244]},
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasG__lueur_feu", "articulation": "BrasG", "role": "lueur_feu", "triangles": 44, "materiau": "Neon", "couleur": [255, 91, 20], "centre": [-3.6741, 6.5975, -1.5023], "taille": [1.3267, 2.2007, 0.7848]},
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasG__lueur_or", "articulation": "BrasG", "role": "lueur_or", "triangles": 152, "materiau": "Neon", "couleur": [255, 181, 46], "centre": [-3.2167, 5.9776, -0.8425], "taille": [2.9009, 4.2697, 2.4326]},
+  {"nom": "Monstre_ifrit_des_caldeiras__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 620, "materiau": "SmoothPlastic", "texture": "ifrit_des_caldeiras.png", "centre": [-2.8836, 6.0636, -0.7326], "taille": [3.5671, 4.0975, 2.7319]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Corps__lueur_clair", "articulation": "Corps", "role": "lueur_clair", "triangles": 132, "materiau": "Neon", "couleur": [255, 233, 168], "centre": [0.0, 4.2647, -0.9085], "taille": [1.2136, 2.4016, 0.6565]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Corps__lueur_feu", "articulation": "Corps", "role": "lueur_feu", "triangles": 534, "materiau": "Neon", "couleur": [255, 91, 20], "centre": [0.0331, 3.7783, 0.1963], "taille": [2.4639, 6.3702, 2.5388]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Corps__lueur_or", "articulation": "Corps", "role": "lueur_or", "triangles": 192, "materiau": "Neon", "couleur": [255, 181, 46], "centre": [-0.0744, 2.415, 0.1016], "taille": [2.6282, 3.2817, 2.2275]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 3490, "materiau": "SmoothPlastic", "texture": "ifrit_des_caldeiras.png", "centre": [0.0, 4.8809, -0.0398], "taille": [3.0838, 4.0081, 2.2745]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Tete__lueur_clair", "articulation": "Tete", "role": "lueur_clair", "triangles": 52, "materiau": "Neon", "couleur": [255, 233, 168], "centre": [0.0, 7.0031, -1.0975], "taille": [1.2534, 1.7707, 0.5372]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Tete__lueur_feu", "articulation": "Tete", "role": "lueur_feu", "triangles": 102, "materiau": "Neon", "couleur": [255, 91, 20], "centre": [0.0, 7.5105, -0.1058], "taille": [1.8304, 3.0838, 1.8564]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Tete__lueur_or", "articulation": "Tete", "role": "lueur_or", "triangles": 330, "materiau": "Neon", "couleur": [255, 181, 46], "centre": [0.0, 7.0861, -0.5331], "taille": [2.5876, 2.8319, 1.4959]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 568, "materiau": "SmoothPlastic", "texture": "ifrit_des_caldeiras.png", "centre": [0.0, 7.8522, -0.2535], "taille": [3.1895, 3.2956, 1.5864]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Vasque__lueur_feu", "articulation": "Vasque", "role": "lueur_feu", "triangles": 726, "materiau": "Neon", "couleur": [255, 91, 20], "centre": [0.0, 0.7467, 0.0763], "taille": [3.6551, 0.8066, 3.4972]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Vasque__lueur_or", "articulation": "Vasque", "role": "lueur_or", "triangles": 14, "materiau": "Neon", "couleur": [255, 181, 46], "centre": [0.0, 0.945, 0.0763], "taille": [2.8667, 0.0597, 2.8667]},
+  {"nom": "Monstre_ifrit_des_caldeiras__Vasque__peau", "articulation": "Vasque", "role": "peau", "triangles": 486, "materiau": "SmoothPlastic", "texture": "ifrit_des_caldeiras.png", "centre": [-0.0023, 0.7291, 0.0763], "taille": [4.1825, 1.4582, 4.0445]}
+ ]
+}

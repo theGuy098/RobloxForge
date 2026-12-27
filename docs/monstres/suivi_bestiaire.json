@@ -1884,5 +1884,101 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "taureau_dobsidienne",
+  "nom": "TAUREAU D’OBSIDIENNE",
+  "region": "Terres de Braise",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 5,
+  "triangles": 4226,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "forgeronne_infernale",
+  "nom": "FORGERONNE INFERNALE",
+  "region": "Terres de Braise",
+  "rang": "rare",
+  "morphotype": "Bipede",
+  "hauteur": 7,
+  "triangles": 4924,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "phenix_cendre",
+  "nom": "PHÉNIX CENDRÉ",
+  "region": "Terres de Braise",
+  "rang": "legendaire",
+  "morphotype": "Volant",
+  "hauteur": 9,
+  "triangles": 8832,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "bec",
+   "allure": "standard",
+   "cone": {
+    "variante": "onde",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "ifrit_des_caldeiras",
+  "nom": "IFRIT DES CALDEIRAS",
+  "region": "Terres de Braise",
+  "rang": "legendaire",
+  "morphotype": "Flottant",
+  "hauteur": 9.5,
+  "triangles": 8274,
+  "pieces": 19,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

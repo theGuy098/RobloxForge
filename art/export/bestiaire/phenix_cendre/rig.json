@@ -1,0 +1,33 @@
+{
+ "id": "phenix_cendre",
+ "morphotype": "Volant",
+ "rang": "legendaire",
+ "hauteur": 9,
+ "triangles": 8832,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 4.0716, -0.6915], "c0": [0.0, 4.0716, -0.6915]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 5.6623, -2.133], "c0": [0.0, 1.5907, -1.4415]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.7953, 4.867, -0.7909], "c0": [-0.7953, 0.7954, -0.0994]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.7953, 4.867, -0.7909], "c0": [0.7953, 0.7954, -0.0994]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.5468, 3.1769, -0.7909], "c0": [-0.5468, -0.8947, -0.0994]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.5468, 3.1769, -0.7909], "c0": [0.5468, -0.8947, -0.0994]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-3.5789, 6.1594, -0.4927], "c0": [-2.7836, 1.2924, 0.2982]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [3.5789, 6.1594, -0.4927], "c0": [2.7836, 1.2924, 0.2982]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_phenix_cendre__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 1024, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [2.6412, 4.4573, -0.6227], "taille": [4.3424, 4.1779, 1.0523]},
+  {"nom": "Monstre_phenix_cendre__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 1024, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [-2.6412, 4.4573, -0.6227], "taille": [4.3424, 4.1779, 1.0523]},
+  {"nom": "Monstre_phenix_cendre__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 1168, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [5.3475, 6.381, -0.3442], "taille": [4.0045, 4.8424, 0.8529]},
+  {"nom": "Monstre_phenix_cendre__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 1168, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [-5.3475, 6.381, -0.3442], "taille": [4.0045, 4.8424, 0.8529]},
+  {"nom": "Monstre_phenix_cendre__Corps__lueur_creme", "articulation": "Corps", "role": "lueur_creme", "triangles": 160, "materiau": "Neon", "couleur": [255, 246, 213], "centre": [0.0, 2.7505, 0.6481], "taille": [4.4722, 5.1898, 6.231]},
+  {"nom": "Monstre_phenix_cendre__Corps__lueur_or", "articulation": "Corps", "role": "lueur_or", "triangles": 420, "materiau": "Neon", "couleur": [255, 210, 63], "centre": [0.0, 3.2299, 0.85], "taille": [4.8162, 6.193, 6.3073]},
+  {"nom": "Monstre_phenix_cendre__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2608, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [0.0, 2.9592, 0.8998], "taille": [5.2293, 5.9184, 6.7414]},
+  {"nom": "Monstre_phenix_cendre__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 208, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [0.6222, 2.8839, -0.92], "taille": [0.7275, 1.6012, 1.0343]},
+  {"nom": "Monstre_phenix_cendre__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 208, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [-0.6222, 2.8839, -0.92], "taille": [0.7275, 1.6012, 1.0343]},
+  {"nom": "Monstre_phenix_cendre__Tete__lueur_creme", "articulation": "Tete", "role": "lueur_creme", "triangles": 60, "materiau": "Neon", "couleur": [255, 246, 213], "centre": [0.0, 7.0634, -2.9538], "taille": [1.5393, 0.2597, 0.3825]},
+  {"nom": "Monstre_phenix_cendre__Tete__lueur_or", "articulation": "Tete", "role": "lueur_or", "triangles": 170, "materiau": "Neon", "couleur": [255, 210, 63], "centre": [0.0, 7.3828, -2.5358], "taille": [1.5708, 3.2344, 1.591]},
+  {"nom": "Monstre_phenix_cendre__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 614, "materiau": "SmoothPlastic", "texture": "phenix_cendre.png", "centre": [0.0, 6.8328, -2.7185], "taille": [1.7041, 3.5262, 3.104]}
+ ]
+}

@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 76 sur 127
+# Monstres des fiches prêts à installer : 80 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -80,3 +80,7 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `guerriere_des_glaciers` | Couronne Blanche | rare | Bipede | 6 | 5817 | 26 | lame, standard, balayage, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/guerriere_des_glaciers.png), [poses](../../art/preview/bestiaire/guerriere_des_glaciers_poses.jpg) | 27/12 |  |
 | `chauve_glace` | Couronne Blanche | commun | Volant | 4 | 3744 | 9 | morsure, tremblant, cri, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/chauve_glace.png), [poses](../../art/preview/bestiaire/chauve_glace_poses.jpg) | 27/12 |  |
 | `harfang_spectral` | Couronne Blanche | rare | Volant | 5.5 | 6126 | 14 | griffes, glissant, tourbillon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/harfang_spectral.png), [poses](../../art/preview/bestiaire/harfang_spectral_poses.jpg) | 27/12 |  |
+| `taureau_dobsidienne` | Terres de Braise | rare | Quadrupede | 5 | 4226 | 30 | corne, lourd, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/taureau_dobsidienne.png), [poses](../../art/preview/bestiaire/taureau_dobsidienne_poses.jpg) | 27/12 |  |
+| `forgeronne_infernale` | Terres de Braise | rare | Bipede | 7 | 4924 | 21 | lame, standard, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/forgeronne_infernale.png), [poses](../../art/preview/bestiaire/forgeronne_infernale_poses.jpg) | 27/12 |  |
+| `phenix_cendre` | Terres de Braise | legendaire | Volant | 9 | 8832 | 12 | bec, standard, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/phenix_cendre.png), [poses](../../art/preview/bestiaire/phenix_cendre_poses.jpg) | 27/12 |  |
+| `ifrit_des_caldeiras` | Terres de Braise | legendaire | Flottant | 9.5 | 8274 | 19 | lame, glissant, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/ifrit_des_caldeiras.png), [poses](../../art/preview/bestiaire/ifrit_des_caldeiras_poses.jpg) | 27/12 |  |

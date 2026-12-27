@@ -1,0 +1,17 @@
+{
+ "id": "phenix_cendre",
+ "morphotype": "Volant",
+ "taille": 9,
+ "rang": "legendaire",
+ "style": {
+  "m1": "bec",
+  "allure": "standard",
+  "cone": {
+   "variante": "onde",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

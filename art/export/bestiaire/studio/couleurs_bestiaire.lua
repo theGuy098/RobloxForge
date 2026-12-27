@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 76 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 80 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -112,6 +112,10 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.898, 0.3608, "Neon", 0 },
 	},
+	forgeronne_infernale = {
+		lueur = { 1, 0.6902, 0.1216, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
 	golem_menhir = {
 		lueur_rune = { 0.2471, 0.8157, 0.9098, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -156,6 +160,12 @@ return {
 		lueur_rune = { 0.4353, 0.9059, 0.7843, "Neon", 0 },
 	},
 	hippocampe_paladin = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	ifrit_des_caldeiras = {
+		lueur_clair = { 1, 0.9137, 0.6588, "Neon", 0 },
+		lueur_feu = { 1, 0.3569, 0.0784, "Neon", 0 },
+		lueur_or = { 1, 0.7098, 0.1804, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
 	jeune_wyverne = {
@@ -235,6 +245,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.302, 0.2392, "Neon", 0 },
 	},
+	phenix_cendre = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_creme = { 1, 0.9647, 0.8353, "Neon", 0 },
+		lueur_or = { 1, 0.8235, 0.2471, "Neon", 0 },
+	},
 	poisson_globe = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
@@ -307,6 +322,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_braise = { 1, 0.6078, 0.1804, "Neon", 0 },
 		lueur_flamme = { 1, 0.902, 0.4275, "Neon", 0 },
+	},
+	taureau_dobsidienne = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_lave = { 1, 0.3059, 0.0902, "Neon", 0 },
+		lueur_or = { 1, 0.7608, 0.2353, "Neon", 0 },
 	},
 	tetard_vaseux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
