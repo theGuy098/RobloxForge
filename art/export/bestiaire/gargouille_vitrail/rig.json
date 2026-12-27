@@ -1,0 +1,30 @@
+{
+ "id": "gargouille_vitrail",
+ "morphotype": "Volant",
+ "rang": "elite",
+ "hauteur": 8,
+ "triangles": 8368,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 2.7057, 0.1439], "c0": [0.0, 2.7057, 0.1439]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 4.3631, -0.5006], "c0": [0.0, 1.6574, -0.6445]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.6906, 4.0868, 0.6503], "c0": [-0.6906, 1.3811, 0.5064]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.6906, 4.0868, 0.6503], "c0": [0.6906, 1.3811, 0.5064]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.6906, 2.1533, 0.6043], "c0": [-0.6906, -0.5524, 0.4604]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.6906, 2.1533, 0.6043], "c0": [0.6906, -0.5524, 0.4604]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-2.5781, 7.1253, 0.8805], "c0": [-1.8875, 3.0385, 0.2302]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [2.5781, 7.1253, 0.8805], "c0": [1.8875, 3.0385, 0.2302]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_gargouille_vitrail__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 596, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [2.2527, 4.6864, 0.7145], "taille": [3.6891, 5.1785, 0.7728]},
+  {"nom": "Monstre_gargouille_vitrail__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 596, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [-2.2527, 4.6864, 0.7145], "taille": [3.6891, 5.1785, 0.7728]},
+  {"nom": "Monstre_gargouille_vitrail__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 1011, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [4.1362, 4.9647, 0.8805], "taille": [3.5731, 6.0705, 0.5524]},
+  {"nom": "Monstre_gargouille_vitrail__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 1011, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [-4.1362, 4.9647, 0.8805], "taille": [3.5731, 6.0705, 0.5524]},
+  {"nom": "Monstre_gargouille_vitrail__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2498, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [-0.545, 2.3624, 0.0], "taille": [5.8778, 4.7247, 5.1132]},
+  {"nom": "Monstre_gargouille_vitrail__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 487, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [1.4129, 1.3673, -0.072], "taille": [2.2416, 2.6321, 2.1828]},
+  {"nom": "Monstre_gargouille_vitrail__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 487, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [-1.4129, 1.3673, -0.072], "taille": [2.2416, 2.6321, 2.1828]},
+  {"nom": "Monstre_gargouille_vitrail__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 32, "materiau": "Neon", "couleur": [244, 242, 255], "centre": [0.0, 5.3206, -1.6653], "taille": [1.1911, 0.2918, 0.2252]},
+  {"nom": "Monstre_gargouille_vitrail__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1650, "materiau": "SmoothPlastic", "texture": "gargouille_vitrail.png", "centre": [0.0, 5.2458, -1.1189], "taille": [4.0888, 3.1466, 1.9041]}
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "armure_vide",
+ "morphotype": "Bipede",
+ "taille": 8,
+ "rang": "elite",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 108 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 116 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -21,6 +21,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_feu = { 0.8863, 0.4392, 0.1725, "Neon", 0 },
 	},
+	armure_vide = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_flamme = { 0.2824, 0.8784, 1, "Neon", 0 },
+		lueur_coeur = { 0.851, 0.9843, 1, "Neon", 0 },
+	},
 	basilic_tourbeux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.9098, 1, 0.2275, "Neon", 0 },
@@ -28,6 +33,10 @@ return {
 	belier_foudre = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.4353, 0.8471, 1, "Neon", 0 },
+	},
+	belouga_des_nuees = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.4941, 0.9412, 0.902, "Neon", 0 },
 	},
 	bernard_canon = {
 		lueur_feu = { 1, 0.7098, 0.1804, "Neon", 0 },
@@ -76,6 +85,11 @@ return {
 	cobra_oracle = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.3098, 0.6392, "Neon", 0 },
+	},
+	coffre_mimique = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_blanc = { 0.9098, 0.9843, 1, "Neon", 0 },
+		lueur_cyan = { 0.3098, 0.8196, 1, "Neon", 0 },
 	},
 	colosse_ensable = {
 		lueur = { 1, 0.6667, 0.2, "Neon", 0 },
@@ -158,6 +172,10 @@ return {
 	gardien_jade = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
+	gargouille_vitrail = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.9569, 0.949, 1, "Neon", 0 },
+	},
 	gargouillon_dombre = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_lilas = { 0.7529, 0.549, 1, "Neon", 0 },
@@ -179,6 +197,12 @@ return {
 	},
 	griffon_bourrasque = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+	},
+	grimoire_vorace = {
+		lueur_violet = { 0.5412, 0.3608, 1, "Neon", 0 },
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_blanc = { 1, 0.9647, 0.8784, "Neon", 0 },
+		lueur_iris = { 0.7059, 0.549, 1, "Neon", 0 },
 	},
 	guerrier_crocodile = {
 		lueur = { 0.3255, 0.8784, 0.7529, "Neon", 0 },
@@ -335,6 +359,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3608, 0.8392, 1, "Neon", 0 },
 	},
+	parasite_orbital = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_vert = { 0.7137, 1, 0.2314, "Neon", 0 },
+		lueur_reflet = { 1, 1, 1, "Neon", 0 },
+	},
 	passeur_sans_rive = {
 		lueur = { 0.3725, 1, 0.8784, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -403,6 +432,10 @@ return {
 		lueur_ambre = { 1, 0.702, 0.2784, "Neon", 0 },
 		lueur_reflet = { 1, 1, 1, "Neon", 0 },
 	},
+	scaramecanique = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.4784, 0.1843, "Neon", 0 },
+	},
 	scorpionceau_des_dunes = {
 		lueur = { 1, 0.3608, 0.2235, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -466,6 +499,9 @@ return {
 		lueur_ame = { 0.4863, 1, 0.4196, "Neon", 0 },
 		lueur_ame_c = { 0.8392, 1, 0.7843, "Neon", 0 },
 		lueur_oeil = { 0.4863, 1, 0.4196, "Neon", 0 },
+	},
+	tortue_cite = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 	},
 	triton_harponneur = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

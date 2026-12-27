@@ -1,4 +1,4 @@
-# Monstres des fiches prêts à installer : 108 sur 127
+# Monstres des fiches prêts à installer : 116 sur 127
 
 Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en données : `suivi_bestiaire.json`. **Rien n'a été essayé dans Roblox Studio ici.**
 
@@ -112,3 +112,11 @@ Mode d'emploi : `docs/monstres/INSTALLER_LES_MONSTRES.md`. Même liste en donné
 | `heraut_du_vide` | Confins Brisés et Fêlure | boss | Flottant | 15.5 | 13991 | 17 | coup_poing, glissant, onde, ruee | celles du jeu | [planche](../../art/preview/bestiaire/heraut_du_vide.png), [poses](../../art/preview/bestiaire/heraut_du_vide_poses.jpg) | 27/12 |  |
 | `archonte_solaire` | Confins Brisés et Fêlure | boss | Flottant | 14 | 12261 | 23 | lame, glissant, rayon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/archonte_solaire.png), [poses](../../art/preview/bestiaire/archonte_solaire_poses.jpg) | 27/12 |  |
 | `dragon_astral` | Confins Brisés et Fêlure | legendaire | Serpentiforme | 9.5 | 8745 | 25 | morsure, glissant, tourbillon, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/dragon_astral.png), [poses](../../art/preview/bestiaire/dragon_astral_poses.jpg) | 27/12 |  |
+| `coffre_mimique` | Grande Bibliothèque, Cathédrale et cryptes | rare | Quadrupede | 5 | 5626 | 21 | morsure, bondissant, onde, bond | celles du jeu | [planche](../../art/preview/bestiaire/coffre_mimique.png), [poses](../../art/preview/bestiaire/coffre_mimique_poses.jpg) | 27/12 |  |
+| `grimoire_vorace` | Grande Bibliothèque, Cathédrale et cryptes | rare | Flottant | 7 | 4846 | 10 | morsure, glissant, tourbillon, ruee | celles du jeu | [planche](../../art/preview/bestiaire/grimoire_vorace.png), [poses](../../art/preview/bestiaire/grimoire_vorace_poses.jpg) | 27/12 |  |
+| `armure_vide` | Grande Bibliothèque, Cathédrale et cryptes | elite | Bipede | 8 | 6279 | 26 | lame, lourd, cri, ruee | celles du jeu | [planche](../../art/preview/bestiaire/armure_vide.png), [poses](../../art/preview/bestiaire/armure_vide_poses.jpg) | 27/12 |  |
+| `gargouille_vitrail` | Grande Bibliothèque, Cathédrale et cryptes | elite | Volant | 8 | 8368 | 9 | griffes, lourd, onde, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/gargouille_vitrail.png), [poses](../../art/preview/bestiaire/gargouille_vitrail_poses.jpg) | 27/12 |  |
+| `belouga_des_nuees` | Confins Brisés et Fêlure | commun | Flottant | 4.5 | 3195 | 7 | coup_queue, glissant, souffle, plongeon | celles du jeu | [planche](../../art/preview/bestiaire/belouga_des_nuees.png), [poses](../../art/preview/bestiaire/belouga_des_nuees_poses.jpg) | 27/12 |  |
+| `parasite_orbital` | Confins Brisés et Fêlure | legendaire | Bipede | 9 | 8770 | 25 | griffes, glissant, jet, bond | celles du jeu | [planche](../../art/preview/bestiaire/parasite_orbital.png), [poses](../../art/preview/bestiaire/parasite_orbital_poses.jpg) | 27/12 |  |
+| `scaramecanique` | Grande Bibliothèque, Cathédrale et cryptes | elite | Hexapode | 6 | 5926 | 17 | corne, trot, souffle, ruee | celles du jeu | [planche](../../art/preview/bestiaire/scaramecanique.png), [poses](../../art/preview/bestiaire/scaramecanique_poses.jpg) | 27/12 |  |
+| `tortue_cite` | Verte Démesure | boss | Quadrupede | 14 | 12509 | 20 | morsure, lourd, onde, roulade | celles du jeu | [planche](../../art/preview/bestiaire/tortue_cite.png), [poses](../../art/preview/bestiaire/tortue_cite_poses.jpg) | 27/12 |  |

@@ -2656,5 +2656,197 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "coffre_mimique",
+  "nom": "MIMIQUE FESTIVE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 5,
+  "triangles": 5626,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "grimoire_vorace",
+  "nom": "GRIMOIRE VORACE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 4846,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "armure_vide",
+  "nom": "ARMURE VIDE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Bipede",
+  "hauteur": 8,
+  "triangles": 6279,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gargouille_vitrail",
+  "nom": "GARGOUILLE VITRAIL",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Volant",
+  "hauteur": 8,
+  "triangles": 8368,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "belouga_des_nuees",
+  "nom": "BÉLOUGA DES NUÉES",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "commun",
+  "morphotype": "Flottant",
+  "hauteur": 4.5,
+  "triangles": 3195,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "coup_queue",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "parasite_orbital",
+  "nom": "PARASITE ORBITAL",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "legendaire",
+  "morphotype": "Bipede",
+  "hauteur": 9,
+  "triangles": 8770,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scaramecanique",
+  "nom": "SCARAMÉCANIQUE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Hexapode",
+  "hauteur": 6,
+  "triangles": 5926,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "trot",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tortue_cite",
+  "nom": "TITANOTORTUE BABYLONE",
+  "region": "Verte Démesure",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 14,
+  "triangles": 12509,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

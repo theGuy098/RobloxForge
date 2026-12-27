@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 108 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 116 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -46,6 +46,17 @@ return {
 			variante = "plongeon",
 		},
 	},
+	armure_vide = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	basilic_tourbeux = {
 		m1 = "coup_queue",
 		allure = "lourd",
@@ -67,6 +78,17 @@ return {
 		charge = {
 			variante = "ruee",
 			effet = "etourdit",
+		},
+	},
+	belouga_des_nuees = {
+		m1 = "coup_queue",
+		allure = "glissant",
+		cone = {
+			variante = "souffle",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	bernard_canon = {
@@ -178,6 +200,17 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	coffre_mimique = {
+		m1 = "morsure",
+		allure = "bondissant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
 		},
 	},
 	colosse_ensable = {
@@ -385,6 +418,17 @@ return {
 			variante = "bond",
 		},
 	},
+	gargouille_vitrail = {
+		m1 = "griffes",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	gargouillon_dombre = {
 		m1 = "griffes",
 		allure = "tremblant",
@@ -438,6 +482,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	grimoire_vorace = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "saignement",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	guerrier_crocodile = {
@@ -806,6 +861,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	parasite_orbital = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "jet",
+			effet = "poison",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
 	passeur_sans_rive = {
 		m1 = "lame",
 		allure = "glissant",
@@ -975,6 +1041,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	scaramecanique = {
+		m1 = "corne",
+		allure = "trot",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	scorpionceau_des_dunes = {
 		m1 = "piqure",
 		allure = "trot",
@@ -1127,6 +1204,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	tortue_cite = {
+		m1 = "morsure",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "roulade",
 		},
 	},
 	triton_harponneur = {
