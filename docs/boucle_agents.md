@@ -382,3 +382,12 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - MÉTHODE D'ENVOI DU CODE (sans HTTP, réglages de sécurité intacts) : `python tools/studio/envoyer_code.py balade` ; copier .claude/envoi/balade/code_balade.rbxm dans art/export/envoi/code ; POST assetType Model ; InsertService:LoadAsset(id) ; compter modules et octets ; déplacer dans les services ; activer Server et Client. Dernier : asset 104817145546194.
 
 - 6 h 40, sols RENDU (a58e51505e98210bc) : cause du blanc non prouvée ; piste principale = « TexturePack » refusés par quota (35 le 23/12, 18 le 24/12, journal de Studio). RISQUE : les variantes RF_ des bâtiments pourraient aussi être blanches sur téléphone. Attendre la capture du banc par le créateur : 1 base ; 2 Sol_pave ; 3 sans rugosité ; 4 tout 1024 ; 5 Regular ; 6 couleur seule ; 7 tout 512 ; 8 RF_pave ; 9 Sol_pave sur Part ; 10 RF_pave sur Part (8 et 10 claires par nature : regarder les joints). Rappel : ne pas créer de variantes en masse le même jour qu'une publication. À garder : Workspace.Carte.Sous_sol. Suite de sols : lecture du banc, ruelles pincées, micro-relief en géométrie.
+
+## Dimanche 27 décembre, 11 h 10 (semaine à 40 %)
+- RETOUR DU CRÉATEUR sur la version de 6 h 31 : minicarte et téléportation MARCHENT sur téléphone. Sols : toute variante de matière sur le TERRAIN est blanche (dalles 2 à 8), les mêmes sur des pièces sont bonnes (9, 10). Arbres en boules vus en jeu : ancien générateur de VegetationController, coupé (OLD_PLANTS), ainsi que les insectes en formes simples de MapAnimController.
+- **11 h 03, SEPTIÈME PUBLICATION PRIVÉE** : boules retirées, vue de haut de la carte (15 images), banc d'essai étendu : dalles 11 à 13 = SetBaseMaterialOverride (Pavement, Limestone, Salt). Si elles s'affichent sur le téléphone, passer tous les sols à cette méthode (aucune pièce n'utilise ces matières sans variante). Autre piste : « Expanded Terrain » activé à la main dans Workspace, avec redémarrage de la place. Code : asset 112897292904099, 205 modules, 2 463 340 octets.
+- Relancés : terrain_monde, pose, carte_ui, ville_aureval, ville_cote, et `inventaire` (sonnet, demande du créateur : tout ce que le GitHub contient d'utilisable, arbres d'abord).
+- Entrée de la Cave tranchée : (-2864, 4992). Atelier : relecture des villes et plan de Hautépine fusionnés (5bf83658).
+- Ensuite : ville_braise, ville_nord, routes, vegetation (planter les arbres et buissons A de l'inventaire, puis herbe), sols (selon la photo), lumiere_monde.
+- Réveil suivant : 16 h 02.
+
