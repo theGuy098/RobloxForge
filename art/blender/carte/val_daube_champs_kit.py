@@ -42,6 +42,7 @@ MATS = {
     "Water": ((86, 128, 140), "Glass", None),
     "Legume": ((150, 180, 122), "SmoothPlastic", None),
     "Grape": ((106, 62, 108), "SmoothPlastic", None),
+    "Fleur_grappe": ((128, 74, 146), "SmoothPlastic", None),
     "Foliage": ((106, 140, 62), "Grass", None),
     "Foliage_B": ((158, 188, 76), "Grass", None),
     "Fleur": ((255, 253, 242), "Grass", None),
@@ -99,7 +100,8 @@ class Modele(S.Modele):
         pas, m = 1 / grille, 0.003
         uv = [(col * pas + m + s * (pas - 2 * m), 1 - (lig + 1) * pas + m + t * (pas - 2 * m)) for s, t in st]
         c = self.cartes.setdefault(piece, {"atlas": atlas, "q": []})
-        c["q"].append(([Vector(p) for p in P], uv, Vector(normale).normalized()))
+        n = [Vector(v).normalized() for v in normale] if isinstance(normale, list) else Vector(normale).normalized()
+        c["q"].append(([Vector(p) for p in P], uv, n))
 
     def boite_col(self, x0, x1, y0, y1, z0, z1):
         self.collisions.append(dict(centre=[round((x0 + x1) / 2, 2), round((y0 + y1) / 2, 2), round((z0 + z1) / 2, 2)],
@@ -121,11 +123,11 @@ def objets_cartes(racine, M, dz):
     for piece, c in M.cartes.items():
         V, F, UV, N = [], [], [], []
         for P, uv, n in c["q"]:
-            for sens in ((0, 1, 2, 3), (3, 2, 1, 0)):
+            for sens in ((0, 1, 2, 3), (0, 3, 2, 1)):  # même diagonale des deux côtés, même sur une carte vrillée
                 k = len(V)
                 V += [(P[i][0], P[i][1], P[i][2] + dz) for i in sens]
                 UV += [uv[i] for i in sens]
-                N += [tuple(n)] * 4
+                N += [tuple(n[i]) for i in sens] if isinstance(n, list) else [tuple(n)] * 4
                 F.append((k, k + 1, k + 2, k + 3))
         me = bpy.data.meshes.new(piece)
         me.from_pydata(V, [], F)
@@ -251,7 +253,7 @@ def mat_carte(rgb, atlas):
     out = [s for s in mul.outputs if s.type == "RGBA"][0]
     li.new(out, b.inputs["Base Color"])
     li.new(out, b.inputs["Emission Color"])
-    b.inputs["Emission Strength"].default_value = 0.18 if min(rgb) > 220 or "cultures" in atlas else 0.08 if "potager" in atlas else 0.0
+    b.inputs["Emission Strength"].default_value = 0.18 if min(rgb) > 220 or "cultures" in atlas else 0.12 if "potager" in atlas else 0.0
     seuil = n.new("ShaderNodeMath")
     seuil.operation = "GREATER_THAN"
     seuil.inputs[1].default_value = 0.4

@@ -1,6 +1,20 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Choux et vignes refaits",
+  "domaine": "val_daube_champs",
+  "modeles": [
+   "parcelle_choux",
+   "parcelle_vignes"
+  ],
+  "apercus": [
+   "art/preview/carte/val_daube_champs_lot4.png"
+  ],
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Maison au jardin refaite",
   "domaine": "val_daube_maisons_c",
   "modeles": [

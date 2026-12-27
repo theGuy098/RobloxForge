@@ -27,7 +27,7 @@ def sol(M, rng, rangs_, amp, niveau=0.18, nx=4):
     F = list(m.F)
     bord = [i for i in range(nx + 1)] + [j * (nx + 1) + nx for j in range(1, n)] + [(n - 1) * (nx + 1) + i for i in range(nx - 1, -1, -1)] + [j * (nx + 1) for j in range(n - 2, 0, -1)]
     base = len(V)
-    V += [(V[i][0], V[i][1], -FOND) for i in bord]
+    V += [(V[i][0] * 0.99, V[i][1] * 0.99, -FOND) for i in bord]  # flancs à peine rentrants : pas de rayon rasant sous la dalle
     k = len(bord)
     for a in range(k):
         b = (a + 1) % k
@@ -111,7 +111,7 @@ def ble_coupe():
     return lambda: exporter("parcelle_ble_coupe", construire, 4, "Chaume après la moisson, deux andains et quatre moyettes.")
 
 
-def feuille_chou_q(M, piece, rangs_, up):
+def feuille_chou_q(M, piece, rangs_, up, centre=None):
     """Feuille en carte pliée : rangs_ = [[points] ...] du pied à la pointe, même nombre de points par rang."""
     nt, ns = len(rangs_), len(rangs_[0])
     for j in range(nt - 1):
@@ -119,7 +119,8 @@ def feuille_chou_q(M, piece, rangs_, up):
             P = [rangs_[j][i], rangs_[j][i + 1], rangs_[j + 1][i + 1], rangs_[j + 1][i]]
             st = [(i / (ns - 1), j / (nt - 1)), ((i + 1) / (ns - 1), j / (nt - 1)), ((i + 1) / (ns - 1), (j + 1) / (nt - 1)), (i / (ns - 1), (j + 1) / (nt - 1))]
             n = (Vector(P[1]) - Vector(P[0])).cross(Vector(P[3]) - Vector(P[0]))
-            M.quad(piece, POTAGER, 0, 2, P, st, (n if n.dot(Vector(up)) > 0 else -n) + Vector((0, 0, 0.6)))
+            nm = [Vector(p) - centre for p in P] if centre else (n if n.dot(Vector(up)) > 0 else -n) + Vector((0, 0, 0.6))
+            M.quad(piece, POTAGER, 0, 2, P, st, nm)
 
 
 def modele_chou(rng):
@@ -142,17 +143,17 @@ def modele_chou(rng):
         dehors.append((rangs_, u))
     enveloppes = []
     a0 = rng.uniform(0, 6)
-    for k in range(2):
-        am = a0 + k * 2.7
+    for k in range(2):  # deux grandes feuilles rondes qui se recouvrent autour de la pomme
+        am = a0 + k * math.pi + rng.uniform(-.2, .2)
         rangs_ = []
-        for el, r, demi in ((-0.95, 0.40, 0.5), (0.0, 0.62, 1.15), (0.95 - 0.25 * k, 0.60, 0.7)):
+        for el, r, demi in ((-0.9, 0.66, 0.7), (-0.1, 0.74, 1.72), (0.65, 0.73, 1.6), (1.28 - 0.12 * k, 0.68, 0.95)):
             ligne = []
-            for i in range(3):
-                az = am + demi * (i - 1)
-                rr = r + 0.02 + 0.02 * k
-                ligne.append(Vector((rr * math.cos(el) * math.cos(az), rr * math.cos(el) * math.sin(az), 0.66 + rr * math.sin(el))))
+            for i in range(4):
+                az = am + demi * (i / 1.5 - 1)
+                rr = r + 0.035 * k + (0.035 * (i % 2))
+                ligne.append(Vector((rr * math.cos(el) * math.cos(az), rr * math.cos(el) * math.sin(az), 0.64 + rr * math.sin(el))))
             rangs_.append(ligne)
-        enveloppes.append((rangs_, Vector((math.cos(am), math.sin(am), 0))))
+        enveloppes.append((rangs_, Vector((math.cos(am), math.sin(am), 0.3))))
     return dehors, enveloppes
 
 
@@ -164,24 +165,24 @@ def choux():
         types = [modele_chou(rng) for _ in range(3)]
         for j in range(5):
             y = -C + pas * (j + 0.5)
-            for i in range(11):
-                x = -C + 2 * C / 11 * (i + 0.5) + rng.uniform(-.2, .2)
+            for i in range(10):
+                x = -C + 2 * C / 10 * (i + 0.5) + rng.uniform(-.2, .2)
                 yy = y + rng.uniform(-.3, .3)
-                e = rng.uniform(0.84, 1.12)
+                e = rng.uniform(0.86, 1.16)
                 t = rng.randrange(3)
-                R = Matrix.Translation((x, yy, 0.45)) @ Matrix.Rotation(rng.uniform(0, TAU), 4, "Z") @ Matrix.Diagonal((e, e, e, 1))
+                R = Matrix.Translation((x, yy, 0.62)) @ Matrix.Rotation(rng.uniform(0, TAU), 4, "Z") @ Matrix.Diagonal((e, e, e, 1))
                 R3 = R.to_3x3()
                 dehors, enveloppes = types[t]
                 for n, (rangs_, u) in enumerate(dehors):
                     feuille_chou_q(M, "Foliage_B" if (n + t) % 3 == 0 else "Foliage", [[R @ p for p in l] for l in rangs_], (0, 0, 1))
                 for rangs_, u in enveloppes:
-                    feuille_chou_q(M, "Foliage_B", [[R @ p for p in l] for l in rangs_], R3 @ u)
-                pomme = tour([(0.01, 0.12), (0.46, 0.28), (0.62, 0.62), (0.52, 0.98), (0.27, 1.19), (0.01, 1.25)], 7)
+                    feuille_chou_q(M, "Foliage_B", [[R @ p for p in l] for l in rangs_], R3 @ u, R @ Vector((0, 0, 0.62)))
+                pomme = tour([(0.005, 0.02), (0.46, 0.42), (0.43, 0.94), (0.005, 1.13)], 6)
                 M.met("Legume", pomme.va(R))
         M.mats["Earth"] = ((108, 82, 56), "Ground", "terre")
-        M.mats["Foliage"] = ((104, 158, 132), "Grass", None)
-        M.mats["Foliage_B"] = ((150, 192, 138), "Grass", None)
-        M.mats["Legume"] = ((176, 206, 146), "SmoothPlastic", None)
+        M.mats["Foliage"] = ((124, 176, 150), "Grass", None)
+        M.mats["Foliage_B"] = ((178, 214, 158), "Grass", None)
+        M.mats["Legume"] = ((162, 196, 136), "SmoothPlastic", None)
         return M
     return lambda: exporter("parcelle_choux", construire, 4, "Cinq rangs serrés de choux pommés (trois choux types répétés).")
 
@@ -202,10 +203,13 @@ def vignes():
                 x = -C + 4 * (i + 0.5) + rng.uniform(-.3, .3)
                 pts = [(x, y, -0.2), (x + rng.uniform(-.35, .35), y + rng.uniform(-.2, .2), 1.0), (x + rng.uniform(-.35, .35), y, 1.9)]
                 M.met("Wood", tube(pts, [0.21, 0.14, 0.1], 3, True))
-            for i in range(30):  # haie de feuillage continue le long des fils
-                x = -C + 1.15 + (2 * C - 2.3) * i / 29 + rng.uniform(-.25, .25)
-                carte_debout(M, rng, "Foliage_B" if i % 2 else "Foliage", 12 if i % 3 else 15, x, y + rng.uniform(-.28, .28),
-                             1.55 + rng.uniform(-.1, .3), 2.1, 1.9 + rng.uniform(-.2, .3), rng.uniform(-.45, .45), 0.22, RAMEAUX)
+            for i in range(24):  # rideau de feuillage léger, ajouré, le long des fils
+                x = -C + 1.15 + (2 * C - 2.3) * i / 23 + rng.uniform(-.25, .25)
+                a = rng.uniform(-.45, .45)
+                nx_, ny_ = -math.sin(a), math.cos(a)
+                M.carte("Foliage_B" if i % 2 else "Foliage", POTAGER, 2, 2, (x, y + rng.uniform(-.28, .28), 1.5 + rng.uniform(-.1, .3)),
+                        (math.cos(a), math.sin(a), 0), (0, rng.uniform(-.2, .2), 1), 1.95, 1.8 + rng.uniform(-.2, .3),
+                        (nx_ * 0.25, ny_ * 0.25, 1), rng.random() < 0.5)
             for i in range(17):  # grappes qui pendent sous le feuillage, des deux côtés
                 x = -C + 1.2 + (2 * C - 2.4) * i / 16 + rng.uniform(-.4, .4)
                 s = 1 if i % 2 else -1
@@ -213,11 +217,10 @@ def vignes():
                 z = rng.uniform(0.7, 0.95)
                 a = rng.uniform(-.4, .4)
                 for da in (0.0, math.pi / 2):
-                    M.carte("Grape", POTAGER, 1, 2, (x, y + s * 0.42, z), (math.cos(a + da), math.sin(a + da), 0), (0, 0, 1), l, h, (0, s, 0.5))
+                    M.carte("Fleur_grappe", POTAGER, 1, 2, (x, y + s * 0.42, z), (math.cos(a + da), math.sin(a + da), 0), (0, 0, 1), l, h, (0, s, 0.5))
         M.mats["Earth"] = ((132, 102, 70), "Ground", "terre")
-        M.mats["Foliage"] = ((140, 178, 76), "Grass", None)
-        M.mats["Foliage_B"] = ((184, 214, 96), "Grass", None)
-        M.mats["Grape"] = ((128, 74, 146), "SmoothPlastic", None)
+        M.mats["Foliage"] = ((156, 204, 84), "Grass", None)
+        M.mats["Foliage_B"] = ((200, 232, 104), "Grass", None)
         return M
     return lambda: exporter("parcelle_vignes", construire, 4, "Six rangs de vigne basse sur piquets et fils, grappes qui pendent.")
 

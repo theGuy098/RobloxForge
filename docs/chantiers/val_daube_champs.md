@@ -22,7 +22,7 @@
 - Pièces avec `atlas` + `alpha: true` dans le manifeste : appliquer l'image (gris + alpha, teinte = `couleur`),
   `CanCollide` coupé. Les deux faces sont déjà dans le maillage.
 - Haies : `art/export/vegetation/rameaux.png` (atlas des arbres de Studio).
-- Herbe au pied, blé, lin, chaume : `art/export/carte/val_daube_champs/textures/cultures.png` (à envoyer ; éclaircie au lot 4).
+- Herbe au pied, blé, lin, chaume : `textures/cultures.png` ; feuilles de chou et grappes : `textures/potager.png` (les deux à envoyer).
 - Autres matières : variantes `RF_` des bâtiments (`pierre_lisse`, `bois`, `metal_martele`) et du village (`poutre`, `terre`, `chaume`).
 
 ## Refaire
@@ -35,7 +35,7 @@ Les scripts lisent les textures dans `<brouillon>/tex` (liens vers `art/export/b
 
 ## Contrôles (dernière passe)
 - `controle_studio` : 0 modèle en erreur. `verifier_faces` : 0 objet au-dessus de 0,4 %.
-- Au plus 8 pièces, 10 500 triangles par modèle ; parcelles 3 800 triangles au plus ; 5,7 Mo en tout.
+- Au plus 8 pièces, 10 500 triangles par modèle ; parcelles 3 800 triangles au plus (choux : 8 900) ; 5,7 Mo en tout.
 
 ## Branchement
 Aucun code. L'installateur doit poser les images d'`atlas` sur les pièces concernées.

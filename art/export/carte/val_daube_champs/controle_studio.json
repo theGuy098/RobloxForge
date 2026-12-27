@@ -372,9 +372,9 @@
   "erreurs": []
  },
  "parcelle_choux": {
-  "pieces": 3,
-  "triangles": 3742,
-  "envers": 0.0029,
+  "pieces": 4,
+  "triangles": 8902,
+  "envers": 0.0013,
   "erreurs": []
  },
  "parcelle_lin": {
@@ -391,8 +391,8 @@
  },
  "parcelle_vignes": {
   "pieces": 6,
-  "triangles": 3766,
-  "envers": 0.0021,
+  "triangles": 2878,
+  "envers": 0.0016,
   "erreurs": []
  },
  "ruches": {
