@@ -1,6 +1,26 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Mât des Rubans et Halle des Échos",
+  "domaine": "reperes_villes",
+  "modeles": [
+   "mat_des_rubans",
+   "mat_des_rubans_pied",
+   "mat_des_rubans_rubans_bas",
+   "mat_des_rubans_rubans_haut",
+   "halle_des_echos",
+   "halle_des_echos_toit",
+   "halle_des_echos_etals",
+   "halle_des_echos_decor"
+  ],
+  "apercus": [
+   "reperes_villes.png"
+  ],
+  "date": "27/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Arbres de la côte et de givre : 9 arbres",
   "domaine": "arbres_cote_givre",
   "modeles": [
