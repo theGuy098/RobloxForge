@@ -1,0 +1,270 @@
+{
+ "cedre_grand": {
+  "pieces": 4,
+  "triangles": 10176,
+  "envers": 0.0072,
+  "erreurs": [
+   "envers visible 0.7% vers x=2 y=0 z=9"
+  ]
+ },
+ "cedre_grand_LOD1": {
+  "pieces": 4,
+  "triangles": 928,
+  "envers": 0.0079,
+  "erreurs": []
+ },
+ "cedre_grand_LOD2": {
+  "pieces": 3,
+  "triangles": 162,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cedre_jeune": {
+  "pieces": 4,
+  "triangles": 6106,
+  "envers": 0.0052,
+  "erreurs": [
+   "envers visible 0.5% vers x=1 y=-0 z=9"
+  ]
+ },
+ "cedre_jeune_LOD1": {
+  "pieces": 4,
+  "triangles": 800,
+  "envers": 0.0128,
+  "erreurs": [
+   "envers visible 1.3% vers x=0 y=-0 z=10"
+  ]
+ },
+ "cedre_jeune_LOD2": {
+  "pieces": 3,
+  "triangles": 146,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "conifere_mort": {
+  "pieces": 2,
+  "triangles": 3976,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "conifere_mort_LOD1": {
+  "pieces": 2,
+  "triangles": 594,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "conifere_mort_LOD2": {
+  "pieces": 2,
+  "triangles": 172,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "epicea_elance": {
+  "pieces": 4,
+  "triangles": 16632,
+  "envers": 0.0212,
+  "erreurs": [
+   "envers visible 2.1% vers x=-0 y=0 z=17"
+  ]
+ },
+ "epicea_elance_LOD1": {
+  "pieces": 4,
+  "triangles": 1936,
+  "envers": 0.0078,
+  "erreurs": []
+ },
+ "epicea_elance_LOD2": {
+  "pieces": 3,
+  "triangles": 500,
+  "envers": 0.0069,
+  "erreurs": []
+ },
+ "epicea_grand": {
+  "pieces": 4,
+  "triangles": 18720,
+  "envers": 0.0134,
+  "erreurs": [
+   "envers visible 1.3% vers x=-0 y=-1 z=12"
+  ]
+ },
+ "epicea_grand_LOD1": {
+  "pieces": 4,
+  "triangles": 2000,
+  "envers": 0.0088,
+  "erreurs": []
+ },
+ "epicea_grand_LOD2": {
+  "pieces": 3,
+  "triangles": 452,
+  "envers": 0.0111,
+  "erreurs": []
+ },
+ "epicea_moyen": {
+  "pieces": 4,
+  "triangles": 14604,
+  "envers": 0.0193,
+  "erreurs": [
+   "envers visible 1.9% vers x=-1 y=-1 z=11"
+  ]
+ },
+ "epicea_moyen_LOD1": {
+  "pieces": 4,
+  "triangles": 1814,
+  "envers": 0.0119,
+  "erreurs": []
+ },
+ "epicea_moyen_LOD2": {
+  "pieces": 3,
+  "triangles": 488,
+  "envers": 0.0129,
+  "erreurs": [
+   "envers visible 1.3% vers x=0 y=0 z=22"
+  ]
+ },
+ "melese_dore": {
+  "pieces": 4,
+  "triangles": 13226,
+  "envers": 0.0217,
+  "erreurs": [
+   "envers visible 2.2% vers x=0 y=-0 z=20"
+  ]
+ },
+ "melese_dore_LOD1": {
+  "pieces": 4,
+  "triangles": 1528,
+  "envers": 0.0098,
+  "erreurs": []
+ },
+ "melese_dore_LOD2": {
+  "pieces": 3,
+  "triangles": 476,
+  "envers": 0.0095,
+  "erreurs": []
+ },
+ "pin_sylvestre_droit": {
+  "pieces": 4,
+  "triangles": 5286,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "pin_sylvestre_droit_LOD1": {
+  "pieces": 4,
+  "triangles": 860,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "pin_sylvestre_droit_LOD2": {
+  "pieces": 3,
+  "triangles": 282,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "pin_sylvestre_tordu": {
+  "pieces": 4,
+  "triangles": 4476,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "pin_sylvestre_tordu_LOD1": {
+  "pieces": 4,
+  "triangles": 722,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "pin_sylvestre_tordu_LOD2": {
+  "pieces": 3,
+  "triangles": 222,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "sapin_grand": {
+  "pieces": 4,
+  "triangles": 13012,
+  "envers": 0.0128,
+  "erreurs": [
+   "envers visible 1.3% vers x=0 y=0 z=19"
+  ]
+ },
+ "sapin_grand_LOD1": {
+  "pieces": 4,
+  "triangles": 1624,
+  "envers": 0.0093,
+  "erreurs": []
+ },
+ "sapin_grand_LOD2": {
+  "pieces": 3,
+  "triangles": 500,
+  "envers": 0.0142,
+  "erreurs": [
+   "envers visible 1.4% vers x=-0 y=0 z=17"
+  ]
+ },
+ "sapin_jeune": {
+  "pieces": 4,
+  "triangles": 7544,
+  "envers": 0.0415,
+  "erreurs": [
+   "envers visible 4.1% vers x=0 y=0 z=6"
+  ]
+ },
+ "sapin_jeune_LOD1": {
+  "pieces": 4,
+  "triangles": 1036,
+  "envers": 0.0207,
+  "erreurs": [
+   "envers visible 2.1% vers x=0 y=0 z=6"
+  ]
+ },
+ "sapin_jeune_LOD2": {
+  "pieces": 3,
+  "triangles": 424,
+  "envers": 0.0303,
+  "erreurs": [
+   "envers visible 3.0% vers x=0 y=0 z=4"
+  ]
+ },
+ "sapin_neige_grand": {
+  "pieces": 5,
+  "triangles": 12782,
+  "envers": 0.0123,
+  "erreurs": [
+   "envers visible 1.2% vers x=-0 y=0 z=18"
+  ]
+ },
+ "sapin_neige_grand_LOD1": {
+  "pieces": 5,
+  "triangles": 1520,
+  "envers": 0.0114,
+  "erreurs": []
+ },
+ "sapin_neige_grand_LOD2": {
+  "pieces": 4,
+  "triangles": 492,
+  "envers": 0.011,
+  "erreurs": []
+ },
+ "sapin_neige_petit": {
+  "pieces": 5,
+  "triangles": 10264,
+  "envers": 0.0242,
+  "erreurs": [
+   "envers visible 2.4% vers x=-0 y=0 z=9"
+  ]
+ },
+ "sapin_neige_petit_LOD1": {
+  "pieces": 5,
+  "triangles": 1194,
+  "envers": 0.0199,
+  "erreurs": [
+   "envers visible 2.0% vers x=-0 y=-0 z=8"
+  ]
+ },
+ "sapin_neige_petit_LOD2": {
+  "pieces": 4,
+  "triangles": 440,
+  "envers": 0.021,
+  "erreurs": [
+   "envers visible 2.1% vers x=-0 y=-0 z=12"
+  ]
+ }
+}

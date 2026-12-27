@@ -1,0 +1,1441 @@
+{
+ "version": 1,
+ "domaine": "coniferes",
+ "unite": "1 unité = 1 stud, Z haut, pied à z = 0 (GLB : Y haut)",
+ "couleurs": "Couleur vue = couleurs_defaut x texture (gris + alpha, coupure à 0,5) x couleur de sommet (COLOR_0, sRGB direct).",
+ "textures_source": "art/export/vegetation (rameaux_c.png, ecorces_couleur.png, ecorces_relief.png)",
+ "distances": "proche (avec os) jusqu'à 60 studs ; _LOD1 jusqu'à 180 ; _LOD2 au-delà",
+ "modeles": [
+  {
+   "nom": "epicea_grand",
+   "fichier": "epicea_grand.glb",
+   "lods": [
+    "epicea_grand_LOD1.glb",
+    "epicea_grand_LOD2.glb"
+   ],
+   "poids": 3,
+   "taille": [
+    18.07,
+    17.41,
+    44.4
+   ],
+   "hauteur": 43.8,
+   "triangles": {
+    "proche": {
+     "total": 18720,
+     "Tronc": 6880,
+     "Feuilles_ombre": 2810,
+     "Feuilles_milieu": 5654,
+     "Feuilles_lumiere": 3376
+    },
+    "moyen": {
+     "total": 2000,
+     "Tronc": 680,
+     "Feuilles_milieu": 580,
+     "Feuilles_ombre": 254,
+     "Feuilles_lumiere": 486
+    },
+    "loin": {
+     "total": 452,
+     "Tronc": 40,
+     "Feuilles_lumiere": 218,
+     "Feuilles_ombre": 194
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     150,
+     204,
+     104
+    ],
+    "Feuilles_milieu": [
+     88,
+     158,
+     96
+    ],
+    "Feuilles_ombre": [
+     56,
+     116,
+     90
+    ],
+    "Tronc": [
+     148,
+     118,
+     98
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      5.5
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      11.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      16.5
+     ],
+     "taille": [
+      1.47,
+      1.47,
+      11.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      27.5
+     ],
+     "taille": [
+      1.13,
+      1.13,
+      11.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "epicea_moyen",
+   "fichier": "epicea_moyen.glb",
+   "lods": [
+    "epicea_moyen_LOD1.glb",
+    "epicea_moyen_LOD2.glb"
+   ],
+   "poids": 3,
+   "taille": [
+    14.77,
+    15.22,
+    32.08
+   ],
+   "hauteur": 31.05,
+   "triangles": {
+    "proche": {
+     "total": 14604,
+     "Tronc": 5246,
+     "Feuilles_ombre": 2280,
+     "Feuilles_milieu": 4512,
+     "Feuilles_lumiere": 2566
+    },
+    "moyen": {
+     "total": 1814,
+     "Tronc": 458,
+     "Feuilles_milieu": 570,
+     "Feuilles_lumiere": 582,
+     "Feuilles_ombre": 204
+    },
+    "loin": {
+     "total": 488,
+     "Tronc": 40,
+     "Feuilles_lumiere": 256,
+     "Feuilles_ombre": 192
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     134,
+     192,
+     144
+    ],
+    "Feuilles_milieu": [
+     80,
+     146,
+     122
+    ],
+    "Feuilles_ombre": [
+     52,
+     108,
+     104
+    ],
+    "Tronc": [
+     142,
+     120,
+     106
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      3.88
+     ],
+     "taille": [
+      1.3,
+      1.3,
+      7.75
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      11.62
+     ],
+     "taille": [
+      1.06,
+      1.06,
+      7.75
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      19.38
+     ],
+     "taille": [
+      0.81,
+      0.81,
+      7.75
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "epicea_elance",
+   "fichier": "epicea_elance.glb",
+   "lods": [
+    "epicea_elance_LOD1.glb",
+    "epicea_elance_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    10.68,
+    10.75,
+    36.42
+   ],
+   "hauteur": 35.82,
+   "triangles": {
+    "proche": {
+     "total": 16632,
+     "Tronc": 5568,
+     "Feuilles_ombre": 2690,
+     "Feuilles_milieu": 5140,
+     "Feuilles_lumiere": 3234
+    },
+    "moyen": {
+     "total": 1936,
+     "Tronc": 296,
+     "Feuilles_milieu": 674,
+     "Feuilles_ombre": 260,
+     "Feuilles_lumiere": 706
+    },
+    "loin": {
+     "total": 500,
+     "Tronc": 40,
+     "Feuilles_lumiere": 258,
+     "Feuilles_ombre": 202
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     150,
+     204,
+     104
+    ],
+    "Feuilles_milieu": [
+     88,
+     158,
+     96
+    ],
+    "Feuilles_ombre": [
+     56,
+     116,
+     90
+    ],
+    "Tronc": [
+     148,
+     118,
+     98
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      4.5
+     ],
+     "taille": [
+      1.19,
+      1.19,
+      9.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      13.5
+     ],
+     "taille": [
+      0.97,
+      0.97,
+      9.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      22.5
+     ],
+     "taille": [
+      0.74,
+      0.74,
+      9.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "sapin_grand",
+   "fichier": "sapin_grand.glb",
+   "lods": [
+    "sapin_grand_LOD1.glb",
+    "sapin_grand_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    17.86,
+    16.25,
+    38.63
+   ],
+   "hauteur": 38.03,
+   "triangles": {
+    "proche": {
+     "total": 13012,
+     "Tronc": 4870,
+     "Feuilles_ombre": 1904,
+     "Feuilles_milieu": 3890,
+     "Feuilles_lumiere": 2348
+    },
+    "moyen": {
+     "total": 1624,
+     "Tronc": 520,
+     "Feuilles_ombre": 184,
+     "Feuilles_milieu": 476,
+     "Feuilles_lumiere": 444
+    },
+    "loin": {
+     "total": 500,
+     "Tronc": 40,
+     "Feuilles_lumiere": 284,
+     "Feuilles_ombre": 176
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     118,
+     188,
+     112
+    ],
+    "Feuilles_milieu": [
+     68,
+     144,
+     98
+    ],
+    "Feuilles_ombre": [
+     44,
+     108,
+     86
+    ],
+    "Tronc": [
+     152,
+     130,
+     114
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      4.75
+     ],
+     "taille": [
+      1.71,
+      1.71,
+      9.5
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      14.25
+     ],
+     "taille": [
+      1.39,
+      1.39,
+      9.5
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      23.75
+     ],
+     "taille": [
+      1.07,
+      1.07,
+      9.5
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "sapin_neige_grand",
+   "fichier": "sapin_neige_grand.glb",
+   "lods": [
+    "sapin_neige_grand_LOD1.glb",
+    "sapin_neige_grand_LOD2.glb"
+   ],
+   "poids": 0,
+   "taille": [
+    14.63,
+    17.05,
+    34.65
+   ],
+   "hauteur": 34.05,
+   "triangles": {
+    "proche": {
+     "total": 12782,
+     "Tronc": 4262,
+     "Feuilles_ombre": 1502,
+     "Feuilles_milieu": 3078,
+     "Feuilles_neige": 1968,
+     "Feuilles_lumiere": 1972
+    },
+    "moyen": {
+     "total": 1520,
+     "Tronc": 436,
+     "Feuilles_milieu": 332,
+     "Feuilles_neige": 564,
+     "Feuilles_ombre": 154,
+     "Feuilles_lumiere": 34
+    },
+    "loin": {
+     "total": 492,
+     "Tronc": 40,
+     "Feuilles_neige": 216,
+     "Feuilles_ombre": 148,
+     "Feuilles_lumiere": 88
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     148,
+     190,
+     166
+    ],
+    "Feuilles_milieu": [
+     94,
+     144,
+     126
+    ],
+    "Feuilles_neige": [
+     242,
+     248,
+     255
+    ],
+    "Feuilles_ombre": [
+     66,
+     112,
+     108
+    ],
+    "Tronc": [
+     138,
+     116,
+     104
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_neige": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_neige": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      4.25
+     ],
+     "taille": [
+      1.53,
+      1.53,
+      8.5
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      12.75
+     ],
+     "taille": [
+      1.25,
+      1.25,
+      8.5
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      21.25
+     ],
+     "taille": [
+      0.96,
+      0.96,
+      8.5
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "sapin_neige_petit",
+   "fichier": "sapin_neige_petit.glb",
+   "lods": [
+    "sapin_neige_petit_LOD1.glb",
+    "sapin_neige_petit_LOD2.glb"
+   ],
+   "poids": 0,
+   "taille": [
+    10.91,
+    10.72,
+    20.78
+   ],
+   "hauteur": 20.18,
+   "triangles": {
+    "proche": {
+     "total": 10264,
+     "Tronc": 3030,
+     "Feuilles_ombre": 1306,
+     "Feuilles_milieu": 2598,
+     "Feuilles_neige": 1712,
+     "Feuilles_lumiere": 1618
+    },
+    "moyen": {
+     "total": 1194,
+     "Tronc": 256,
+     "Feuilles_milieu": 266,
+     "Feuilles_neige": 486,
+     "Feuilles_ombre": 156,
+     "Feuilles_lumiere": 30
+    },
+    "loin": {
+     "total": 440,
+     "Tronc": 40,
+     "Feuilles_neige": 190,
+     "Feuilles_ombre": 154,
+     "Feuilles_lumiere": 56
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     148,
+     190,
+     166
+    ],
+    "Feuilles_milieu": [
+     94,
+     144,
+     126
+    ],
+    "Feuilles_neige": [
+     242,
+     248,
+     255
+    ],
+    "Feuilles_ombre": [
+     66,
+     112,
+     108
+    ],
+    "Tronc": [
+     138,
+     116,
+     104
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_neige": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_neige": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      2.5
+     ],
+     "taille": [
+      0.83,
+      0.83,
+      5.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      7.5
+     ],
+     "taille": [
+      0.67,
+      0.67,
+      5.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      12.5
+     ],
+     "taille": [
+      0.52,
+      0.52,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "melese_dore",
+   "fichier": "melese_dore.glb",
+   "lods": [
+    "melese_dore_LOD1.glb",
+    "melese_dore_LOD2.glb"
+   ],
+   "poids": 1,
+   "taille": [
+    12.57,
+    13.05,
+    33.55
+   ],
+   "hauteur": 32.95,
+   "triangles": {
+    "proche": {
+     "total": 13226,
+     "Tronc": 4930,
+     "Feuilles_ombre": 1928,
+     "Feuilles_milieu": 3952,
+     "Feuilles_lumiere": 2416
+    },
+    "moyen": {
+     "total": 1528,
+     "Tronc": 372,
+     "Feuilles_ombre": 206,
+     "Feuilles_milieu": 494,
+     "Feuilles_lumiere": 456
+    },
+    "loin": {
+     "total": 476,
+     "Tronc": 40,
+     "Feuilles_ombre": 180,
+     "Feuilles_lumiere": 256
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     255,
+     240,
+     112
+    ],
+    "Feuilles_milieu": [
+     255,
+     208,
+     58
+    ],
+    "Feuilles_ombre": [
+     248,
+     172,
+     44
+    ],
+    "Tronc": [
+     148,
+     116,
+     94
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c_clair.png",
+    "Feuilles_milieu": "rameaux_c_clair.png",
+    "Feuilles_ombre": "rameaux_c_clair.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      4.12
+     ],
+     "taille": [
+      1.26,
+      1.26,
+      8.25
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      12.38
+     ],
+     "taille": [
+      1.03,
+      1.03,
+      8.25
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      20.62
+     ],
+     "taille": [
+      0.79,
+      0.79,
+      8.25
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "sapin_jeune",
+   "fichier": "sapin_jeune.glb",
+   "lods": [
+    "sapin_jeune_LOD1.glb",
+    "sapin_jeune_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    7.07,
+    7.55,
+    12.31
+   ],
+   "hauteur": 11.71,
+   "triangles": {
+    "proche": {
+     "total": 7544,
+     "Tronc": 2258,
+     "Feuilles_ombre": 1410,
+     "Feuilles_milieu": 2484,
+     "Feuilles_lumiere": 1392
+    },
+    "moyen": {
+     "total": 1036,
+     "Tronc": 240,
+     "Feuilles_milieu": 338,
+     "Feuilles_lumiere": 318,
+     "Feuilles_ombre": 140
+    },
+    "loin": {
+     "total": 424,
+     "Tronc": 40,
+     "Feuilles_lumiere": 218,
+     "Feuilles_ombre": 166
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     152,
+     200,
+     90
+    ],
+    "Feuilles_milieu": [
+     88,
+     154,
+     78
+    ],
+    "Feuilles_ombre": [
+     52,
+     112,
+     72
+    ],
+    "Tronc": [
+     138,
+     112,
+     94
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      1.44
+     ],
+     "taille": [
+      0.47,
+      0.47,
+      2.88
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      4.31
+     ],
+     "taille": [
+      0.38,
+      0.38,
+      2.88
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      7.19
+     ],
+     "taille": [
+      0.29,
+      0.29,
+      2.88
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "pin_sylvestre_droit",
+   "fichier": "pin_sylvestre_droit.glb",
+   "lods": [
+    "pin_sylvestre_droit_LOD1.glb",
+    "pin_sylvestre_droit_LOD2.glb"
+   ],
+   "poids": 2,
+   "taille": [
+    17.56,
+    18.7,
+    35.27
+   ],
+   "hauteur": 34.67,
+   "triangles": {
+    "proche": {
+     "total": 5286,
+     "Tronc": 2906,
+     "Feuilles_lumiere": 324,
+     "Feuilles_milieu": 966,
+     "Feuilles_ombre": 1090
+    },
+    "moyen": {
+     "total": 860,
+     "Tronc": 572,
+     "Feuilles_lumiere": 50,
+     "Feuilles_milieu": 102,
+     "Feuilles_ombre": 136
+    },
+    "loin": {
+     "total": 282,
+     "Tronc": 180,
+     "Feuilles_lumiere": 36,
+     "Feuilles_ombre": 66
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     184,
+     224,
+     126
+    ],
+    "Feuilles_milieu": [
+     128,
+     188,
+     114
+    ],
+    "Feuilles_ombre": [
+     92,
+     150,
+     108
+    ],
+    "Tronc": [
+     204,
+     136,
+     90
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      4.5
+     ],
+     "taille": [
+      1.71,
+      1.71,
+      9.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      13.5
+     ],
+     "taille": [
+      1.39,
+      1.39,
+      9.0
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      22.5
+     ],
+     "taille": [
+      1.07,
+      1.07,
+      9.0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "pin_sylvestre_tordu",
+   "fichier": "pin_sylvestre_tordu.glb",
+   "lods": [
+    "pin_sylvestre_tordu_LOD1.glb",
+    "pin_sylvestre_tordu_LOD2.glb"
+   ],
+   "poids": 1,
+   "taille": [
+    21.76,
+    18.33,
+    27.6
+   ],
+   "hauteur": 27.0,
+   "triangles": {
+    "proche": {
+     "total": 4476,
+     "Tronc": 2578,
+     "Feuilles_lumiere": 280,
+     "Feuilles_milieu": 760,
+     "Feuilles_ombre": 858
+    },
+    "moyen": {
+     "total": 722,
+     "Tronc": 484,
+     "Feuilles_lumiere": 44,
+     "Feuilles_milieu": 90,
+     "Feuilles_ombre": 104
+    },
+    "loin": {
+     "total": 222,
+     "Tronc": 140,
+     "Feuilles_lumiere": 36,
+     "Feuilles_ombre": 46
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     184,
+     224,
+     126
+    ],
+    "Feuilles_milieu": [
+     128,
+     188,
+     114
+    ],
+    "Feuilles_ombre": [
+     92,
+     150,
+     108
+    ],
+    "Tronc": [
+     204,
+     136,
+     90
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      3.38
+     ],
+     "taille": [
+      1.44,
+      1.44,
+      6.75
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      10.12
+     ],
+     "taille": [
+      1.17,
+      1.17,
+      6.75
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      16.88
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.75
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "cedre_grand",
+   "fichier": "cedre_grand.glb",
+   "lods": [
+    "cedre_grand_LOD1.glb",
+    "cedre_grand_LOD2.glb"
+   ],
+   "poids": 1,
+   "taille": [
+    21.53,
+    24.1,
+    33.5
+   ],
+   "hauteur": 32.9,
+   "triangles": {
+    "proche": {
+     "total": 10176,
+     "Tronc": 3122,
+     "Feuilles_milieu": 3268,
+     "Feuilles_ombre": 1214,
+     "Feuilles_lumiere": 2572
+    },
+    "moyen": {
+     "total": 928,
+     "Tronc": 554,
+     "Feuilles_milieu": 238,
+     "Feuilles_ombre": 58,
+     "Feuilles_lumiere": 78
+    },
+    "loin": {
+     "total": 162,
+     "Tronc": 40,
+     "Feuilles_lumiere": 60,
+     "Feuilles_ombre": 62
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     172,
+     214,
+     180
+    ],
+    "Feuilles_milieu": [
+     108,
+     168,
+     148
+    ],
+    "Feuilles_ombre": [
+     66,
+     124,
+     120
+    ],
+    "Tronc": [
+     156,
+     120,
+     102
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      4.25
+     ],
+     "taille": [
+      2.43,
+      2.43,
+      8.5
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      12.75
+     ],
+     "taille": [
+      1.98,
+      1.98,
+      8.5
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      21.25
+     ],
+     "taille": [
+      1.52,
+      1.52,
+      8.5
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "cedre_jeune",
+   "fichier": "cedre_jeune.glb",
+   "lods": [
+    "cedre_jeune_LOD1.glb",
+    "cedre_jeune_LOD2.glb"
+   ],
+   "poids": 1,
+   "taille": [
+    16.47,
+    19.49,
+    21.52
+   ],
+   "hauteur": 20.92,
+   "triangles": {
+    "proche": {
+     "total": 6106,
+     "Tronc": 2938,
+     "Feuilles_milieu": 1444,
+     "Feuilles_ombre": 700,
+     "Feuilles_lumiere": 1024
+    },
+    "moyen": {
+     "total": 800,
+     "Tronc": 514,
+     "Feuilles_milieu": 166,
+     "Feuilles_ombre": 50,
+     "Feuilles_lumiere": 70
+    },
+    "loin": {
+     "total": 146,
+     "Tronc": 40,
+     "Feuilles_lumiere": 52,
+     "Feuilles_ombre": 54
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     172,
+     214,
+     180
+    ],
+    "Feuilles_milieu": [
+     108,
+     168,
+     148
+    ],
+    "Feuilles_ombre": [
+     66,
+     124,
+     120
+    ],
+    "Tronc": [
+     156,
+     120,
+     102
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      2.62
+     ],
+     "taille": [
+      1.19,
+      1.19,
+      5.25
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      7.88
+     ],
+     "taille": [
+      0.97,
+      0.97,
+      5.25
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      13.12
+     ],
+     "taille": [
+      0.74,
+      0.74,
+      5.25
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "conifere_mort",
+   "fichier": "conifere_mort.glb",
+   "lods": [
+    "conifere_mort_LOD1.glb",
+    "conifere_mort_LOD2.glb"
+   ],
+   "poids": 1,
+   "taille": [
+    8.77,
+    11.79,
+    29.78
+   ],
+   "hauteur": 29.18,
+   "triangles": {
+    "proche": {
+     "total": 3976,
+     "Tronc": 3884,
+     "Feuilles_lichen": 92
+    },
+    "moyen": {
+     "total": 594,
+     "Tronc": 562,
+     "Feuilles_lichen": 32
+    },
+    "loin": {
+     "total": 172,
+     "Tronc": 160,
+     "Feuilles_lichen": 12
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lichen": [
+     156,
+     176,
+     128
+    ],
+    "Tronc": [
+     196,
+     188,
+     174
+    ]
+   },
+   "matieres": {
+    "Feuilles_lichen": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lichen": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0,
+      0,
+      3.62
+     ],
+     "taille": [
+      1.66,
+      1.66,
+      7.25
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      10.88
+     ],
+     "taille": [
+      1.35,
+      1.35,
+      7.25
+     ]
+    },
+    {
+     "centre": [
+      0,
+      0,
+      18.12
+     ],
+     "taille": [
+      1.04,
+      1.04,
+      7.25
+     ]
+    }
+   ]
+  }
+ ]
+}

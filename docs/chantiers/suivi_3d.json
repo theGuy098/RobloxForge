@@ -1,6 +1,31 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Conifères du monde : 13 arbres",
+  "domaine": "coniferes",
+  "modeles": [
+   "epicea_grand",
+   "epicea_moyen",
+   "epicea_elance",
+   "sapin_grand",
+   "sapin_neige_grand",
+   "sapin_neige_petit",
+   "melese_dore",
+   "sapin_jeune",
+   "pin_sylvestre_droit",
+   "pin_sylvestre_tordu",
+   "cedre_grand",
+   "cedre_jeune",
+   "conifere_mort"
+  ],
+  "apercus": [
+   "coniferes.png"
+  ],
+  "date": "27/12",
+  "note": "textures rameaux_c.png et rameaux_c_clair.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Ponts de Croquevase, brise-vent de Selvent, escaliers de Mareval",
   "domaine": "ouvrages",
   "modeles": [
