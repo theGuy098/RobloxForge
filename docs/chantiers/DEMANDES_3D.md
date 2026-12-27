@@ -10,9 +10,9 @@ Exigences communes : niveau de détail final, aucune forme simple ; solide, boî
 | N° | P. | Modèle | Pour quoi, où | Précisions | Demandé par | État |
 |---|---|---|---|---|---|---|
 | 1 | 1 | Porte sud d'Auréval (bas et haut) | entrée de la capitale, (-850, 1899) | emprises réservées 128 × 63 et 105 × 37 | ville_aureval | EN COURS (Atelier) |
-| 2 | 1 | Sapin, épicéa, pin, cèdre : 2 ou 3 formes chacun | Hautépine (874 arbres au plan), Vigile, Montée | niveau des 24 arbres à petites feuilles (`art/blender/vegetation/serie2.py`, `plantes_gen.py`) : cartes de rameaux de 15 à 40 aiguilles ou touffes, vraie écorce, tronc solide, versions moyenne (2 000 triangles) et loin (500) | vegetation | À FAIRE |
+| 2 | 1 | Sapin, épicéa, pin, cèdre : 2 ou 3 formes chacun | Hautépine (874 arbres au plan), Vigile, Montée | niveau des 24 arbres à petites feuilles (`art/blender/vegetation/serie2.py`, `plantes_gen.py`) : cartes de rameaux de 15 à 40 aiguilles ou touffes, vraie écorce, tronc solide, versions moyenne (2 000 triangles) et loin (500) | vegetation | EN COURS (Atelier) |
 | 3 | 1 | Auberge, forge, écurie de Nell, poste d'Ulric | Brèchemoulin | relevés par ta relecture §4 | pose | À FAIRE |
-| 4 | 1 | Écurie du passeur, poste de garde | Val d'Aube, (-545, 7045) et (-500, 6775) | ta relecture §1 | pose | À FAIRE |
+| 4 | 1 | Écurie du passeur, poste de garde | Val d'Aube, (-545, 7045) et (-500, 6775) | ta relecture §1 | pose | EN COURS (Atelier) |
 | 5 | 1 | Douze maisons de port, une vraie criée | Port-de-Mareval | aujourd'hui 8 modèles pour 71 maisons | ville_cote | À FAIRE |
 | 6 | 1 | Forge, écurie, hospice, poste de garde, maison d'Oreline | Port-de-Mareval | ta relecture §3 | ville_cote | À FAIRE |
 | 7 | 2 | Halle du Grand Marché (Halle des Échos) | Auréval | | ville_aureval | À FAIRE |
@@ -32,7 +32,7 @@ Exigences communes : niveau de détail final, aucune forme simple ; solide, boî
 | 21 | 2 | Maisons de village au niveau A : maisons de sable, souk, badgir, cité troglodyte | Cantelame (Mer de Sable) | aujourd'hui `archi_b/sable_*` à 6 | inventaire | À FAIRE |
 | 22 | 2 | Maisons de village au niveau A : bambou et pierre moussue, ateliers, escaliers | Feuillancre (Verte Démesure) | aujourd'hui `archi_b/verte_*` à 6 ; Cruxmont est déjà A | inventaire | À FAIRE |
 | 23 | 3 | Camp du Dernier-Feu : tentes, palissade, foyer central, tour de guet | Dernier-Feu (Confins Brisés) | aucun modèle ; les ruines de `ruines_bataille` (B) peuvent servir de décor | inventaire | À FAIRE |
-| 24 | 2 | Maisons de Hautépine au-delà de la scierie et du pavillon : 8 à 10 maisons de bois, boutique, auberge, scierie noire | Hautépine, Marches Sylvestres | `sylvestres_*` (archi_a) est à 8 en pièces modulaires ; manquent des maisons entières avec portes et intérieurs | inventaire | À FAIRE |
+| 24 | 2 | Maisons de Hautépine au-delà de la scierie et du pavillon : 8 à 10 maisons de bois, boutique, auberge, scierie noire | Hautépine, Marches Sylvestres | `sylvestres_*` (archi_a) est à 8 en pièces modulaires ; manquent des maisons entières avec portes et intérieurs | inventaire | EN COURS (Atelier) : scierie et pavillon livrés, auberge, fourreur et clocher en cours |
 | 25 | 2 | Intérieurs meublés des maisons, auberges et boutiques | Auréval, Hautépine, Croquevase, Selvent, Cantelame, Feuillancre | A seulement pour Val d'Aube, Brèchemoulin, Mareval, Vigile, Brasillon, Cruxmont | inventaire | À FAIRE |
 | 26 | 2 | Ponts de route au niveau A : arc de pierre, bois couvert, suspendu à pylônes, gué avec pierres, pont de lianes, radeau-bac | les 18 routes (priorité route_de_l_ouest, route_de_la_sylve, route_des_caravanes) | seuls `pont_festival`, `pont_midi`, `pont_basalte`, `pont_grille` et `pont_casse*` sont A ; `mobilier/pont_*` est à 7,5 sans texture | inventaire | À FAIRE |
 | 27 | 2 | Rochers au niveau A, texturés : falaises, blocs, aiguilles, mesas, arches | 10 régions (reliefs et bords de route) | tous les rochers (`rochers`, `volcan`, `glace_cristaux`) sont B à 7-7,5, sans texture ; à refaire dans le style des maisons A | inventaire | À FAIRE |
