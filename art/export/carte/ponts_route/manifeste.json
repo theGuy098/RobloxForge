@@ -1,0 +1,8099 @@
+{
+ "version": 1,
+ "domaine": "ponts_route",
+ "unite": "1 unité = 1 stud, Z haut, axe des ponts le long de X (GLB : Y haut). z = 0 au niveau de la route ; bac et gué : champ `eau`.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale ; pente tourne ensuite autour de l'axe X local de la boîte.",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct).",
+ "assemblages": {
+  "arc_pierre": {
+   "40": [
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "80": [
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "120": [
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "160": [
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      -80.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_culee",
+     "position": [
+      80.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_arc_travee",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  "bois_couvert": {
+   "40": [
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "60": [
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "80": [
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "100": [
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "120": [
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "140": [
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      -70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      70.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "160": [
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      -80.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_culee",
+     "position": [
+      80.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_couvert_travee",
+     "position": [
+      70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  "suspendu": {
+   "40": [
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_cables_40",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "80": [
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_cables_80",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "120": [
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_cables_120",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "160": [
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      -80.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_pylone",
+     "position": [
+      80.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_travee",
+     "position": [
+      70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "pont_suspendu_cables_160",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  "gue": {
+   "40": [
+    {
+     "piece": "gue_rampe",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_rampe",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "60": [
+    {
+     "piece": "gue_rampe",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_rampe",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "80": [
+    {
+     "piece": "gue_rampe",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_rampe",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "100": [
+    {
+     "piece": "gue_rampe",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_rampe",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "120": [
+    {
+     "piece": "gue_rampe",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_rampe",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "140": [
+    {
+     "piece": "gue_rampe",
+     "position": [
+      -70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_rampe",
+     "position": [
+      70.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "160": [
+    {
+     "piece": "gue_rampe",
+     "position": [
+      -80.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_rampe",
+     "position": [
+      80.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "gue_travee",
+     "position": [
+      70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  "lianes": {
+   "40": [
+    {
+     "piece": "pont_lianes_40",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "80": [
+    {
+     "piece": "pont_lianes_80",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "120": [
+    {
+     "piece": "pont_lianes_120",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "160": [
+    {
+     "piece": "pont_lianes_160",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  "bac": {
+   "20": [
+    {
+     "piece": "bac_embarcadere_depart",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_embarcadere_arrivee",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "radeau_bac",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      0.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "40": [
+    {
+     "piece": "bac_embarcadere_depart",
+     "position": [
+      -20.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_embarcadere_arrivee",
+     "position": [
+      20.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "radeau_bac",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "80": [
+    {
+     "piece": "bac_embarcadere_depart",
+     "position": [
+      -40.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_embarcadere_arrivee",
+     "position": [
+      40.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "radeau_bac",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "120": [
+    {
+     "piece": "bac_embarcadere_depart",
+     "position": [
+      -60.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_embarcadere_arrivee",
+     "position": [
+      60.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "radeau_bac",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "160": [
+    {
+     "piece": "bac_embarcadere_depart",
+     "position": [
+      -80.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_embarcadere_arrivee",
+     "position": [
+      80.0,
+      0,
+      0
+     ],
+     "rot_z": 180
+    },
+    {
+     "piece": "radeau_bac",
+     "position": [
+      -70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      -10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      10.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      30.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      50.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    },
+    {
+     "piece": "bac_cable",
+     "position": [
+      70.0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ]
+  }
+ },
+ "modeles": [
+  {
+   "nom": "pont_arc_travee",
+   "type": "arc_pierre",
+   "fichier": "pont_arc_travee.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 13840,
+    "Pierre": 4864,
+    "Pave": 8976
+   },
+   "taille": [
+    40.0,
+    25.8,
+    28.3
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -12.9,
+     -24.0
+    ],
+    "max": [
+     20.0,
+     12.9,
+     4.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     249,
+     239,
+     217
+    ],
+    "Pave": [
+     161,
+     151,
+     134
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     173,
+     165,
+     146
+    ],
+    "Pave": [
+     104,
+     98,
+     88
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Pave": "Cobblestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Pave": "RF_pierre_champs"
+   },
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "notes": "Travée en arc de 40, tablier pavé de 16 à z = 0, demi-pile à chaque bout : répéter tous les 40 studs. Piles jusqu'à z = -24.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -8.6,
+      2.0
+     ],
+     "taille": [
+      40.0,
+      1.4,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.6,
+      2.0
+     ],
+     "taille": [
+      40.0,
+      1.4,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -1.5
+     ],
+     "taille": [
+      40.0,
+      18.4,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.5,
+      0.0,
+      -13.5
+     ],
+     "taille": [
+      3.0,
+      18.0,
+      21.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.5,
+      0.0,
+      -13.5
+     ],
+     "taille": [
+      3.0,
+      18.0,
+      21.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.88,
+      0.0,
+      -5.54
+     ],
+     "taille": [
+      4.25,
+      18.0,
+      5.07
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.62,
+      0.0,
+      -4.15
+     ],
+     "taille": [
+      4.25,
+      18.0,
+      2.31
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.62,
+      0.0,
+      -4.15
+     ],
+     "taille": [
+      4.25,
+      18.0,
+      2.31
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.88,
+      0.0,
+      -5.54
+     ],
+     "taille": [
+      4.25,
+      18.0,
+      5.07
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "largeur": 16.0,
+   "lod": [
+    {
+     "fichier": "pont_arc_travee_LOD1.glb",
+     "triangles": 1192
+    }
+   ]
+  },
+  {
+   "nom": "pont_arc_culee",
+   "type": "arc_pierre",
+   "fichier": "pont_arc_culee.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 3996,
+    "Pierre": 1752,
+    "Pave": 2244
+   },
+   "taille": [
+    11.2,
+    21.0,
+    30.95
+   ],
+   "emprise": {
+    "min": [
+     -11.2,
+     -10.5,
+     -24.0
+    ],
+    "max": [
+     0.0,
+     10.5,
+     6.95
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     243,
+     236,
+     212
+    ],
+    "Pave": [
+     158,
+     150,
+     137
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     177,
+     169,
+     150
+    ],
+    "Pave": [
+     105,
+     99,
+     89
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Pave": "Cobblestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Pave": "RF_pierre_champs"
+   },
+   "raccords": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     -10,
+     0,
+     0
+    ]
+   ],
+   "notes": "Culée : raccord à la travée en x = 0, s'étend de 10 vers la berge (-X). La tourner de 180 à l'autre bout.",
+   "collisions": [
+    {
+     "centre": [
+      -4.5,
+      -8.6,
+      2.0
+     ],
+     "taille": [
+      9.0,
+      1.4,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.6,
+      -8.9,
+      2.5
+     ],
+     "taille": [
+      2.6,
+      2.6,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.5,
+      8.6,
+      2.0
+     ],
+     "taille": [
+      9.0,
+      1.4,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.6,
+      8.9,
+      2.5
+     ],
+     "taille": [
+      2.6,
+      2.6,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      0.0,
+      -1.5
+     ],
+     "taille": [
+      10.0,
+      18.4,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      0.0,
+      -13.0
+     ],
+     "taille": [
+      6.0,
+      18.0,
+      20.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 10.0,
+   "largeur": 16.0,
+   "lod": [
+    {
+     "fichier": "pont_arc_culee_LOD1.glb",
+     "triangles": 584
+    }
+   ]
+  },
+  {
+   "nom": "pont_couvert_travee",
+   "type": "bois_couvert",
+   "fichier": "pont_couvert_travee.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 8732,
+    "Planches": 1980,
+    "Bois": 904,
+    "Fer": 152,
+    "Glow": 64,
+    "Toit": 5632
+   },
+   "taille": [
+    20.12,
+    22.95,
+    45.9
+   ],
+   "emprise": {
+    "min": [
+     -10.06,
+     -11.45,
+     -24.0
+    ],
+    "max": [
+     10.06,
+     11.51,
+     21.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     166,
+     127,
+     88
+    ],
+    "Bois": [
+     112,
+     82,
+     57
+    ],
+    "Fer": [
+     81,
+     78,
+     78
+    ],
+    "Glow": [
+     250,
+     194,
+     107
+    ],
+    "Toit": [
+     138,
+     97,
+     70
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     123,
+     94,
+     64
+    ],
+    "Bois": [
+     79,
+     58,
+     42
+    ],
+    "Fer": [
+     65,
+     62,
+     63
+    ],
+    "Glow": [
+     208,
+     160,
+     88
+    ],
+    "Toit": [
+     100,
+     70,
+     51
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon",
+    "Toit": "WoodPlanks"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toit": "RF_bois"
+   },
+   "raccords": [
+    [
+     -10,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     0
+    ]
+   ],
+   "notes": "Travée couverte de 20 : tablier de 16 à z = 0, hauteur libre 13, palée de pieux au milieu. Répéter tous les 20 studs.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -8.6,
+      2.2
+     ],
+     "taille": [
+      20.0,
+      0.8,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -7.4,
+      -13.0
+     ],
+     "taille": [
+      2.2,
+      2.2,
+      22.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.6,
+      2.2
+     ],
+     "taille": [
+      20.0,
+      0.8,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      7.4,
+      -13.0
+     ],
+     "taille": [
+      2.2,
+      2.2,
+      22.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -0.75
+     ],
+     "taille": [
+      20.0,
+      17.4,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 20.0,
+   "largeur": 16.0,
+   "lod": [
+    {
+     "fichier": "pont_couvert_travee_LOD1.glb",
+     "triangles": 1236
+    }
+   ]
+  },
+  {
+   "nom": "pont_couvert_culee",
+   "type": "bois_couvert",
+   "fichier": "pont_couvert_culee.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 4388,
+    "Planches": 940,
+    "Pierre": 808,
+    "Bois": 312,
+    "Fer": 152,
+    "Glow": 64,
+    "Toit": 2112
+   },
+   "taille": [
+    8.66,
+    23.1,
+    45.9
+   ],
+   "emprise": {
+    "min": [
+     -8.6,
+     -11.55,
+     -24.0
+    ],
+    "max": [
+     0.06,
+     11.55,
+     21.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     169,
+     128,
+     87
+    ],
+    "Pierre": [
+     235,
+     230,
+     207
+    ],
+    "Bois": [
+     100,
+     73,
+     53
+    ],
+    "Fer": [
+     84,
+     80,
+     83
+    ],
+    "Glow": [
+     237,
+     181,
+     99
+    ],
+    "Toit": [
+     137,
+     95,
+     68
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     116,
+     88,
+     60
+    ],
+    "Pierre": [
+     171,
+     163,
+     144
+    ],
+    "Bois": [
+     77,
+     56,
+     41
+    ],
+    "Fer": [
+     67,
+     65,
+     67
+    ],
+    "Glow": [
+     194,
+     147,
+     80
+    ],
+    "Toit": [
+     102,
+     71,
+     51
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon",
+    "Toit": "WoodPlanks"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toit": "RF_bois"
+   },
+   "raccords": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     -8,
+     0,
+     0
+    ]
+   ],
+   "notes": "Portail et culée : raccord en x = 0, s'étend de 8 vers la berge (-X). La tourner de 180 à l'autre bout.",
+   "collisions": [
+    {
+     "centre": [
+      -3.5,
+      -8.6,
+      2.2
+     ],
+     "taille": [
+      7.0,
+      0.8,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.0,
+      -8.9,
+      7.2
+     ],
+     "taille": [
+      1.8,
+      2.0,
+      14.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.5,
+      8.6,
+      2.2
+     ],
+     "taille": [
+      7.0,
+      0.8,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      8.75,
+      9.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.0,
+      8.9,
+      7.2
+     ],
+     "taille": [
+      1.8,
+      2.0,
+      14.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.0,
+      0.0,
+      -0.75
+     ],
+     "taille": [
+      8.0,
+      17.4,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      0.0,
+      -12.0
+     ],
+     "taille": [
+      5.0,
+      18.0,
+      22.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.95,
+      0.0,
+      17.0
+     ],
+     "taille": [
+      0.6,
+      14.0,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 8.0,
+   "largeur": 16.0,
+   "lod": [
+    {
+     "fichier": "pont_couvert_culee_LOD1.glb",
+     "triangles": 964
+    }
+   ]
+  },
+  {
+   "nom": "pont_suspendu_travee",
+   "type": "suspendu",
+   "fichier": "pont_suspendu_travee.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 1364,
+    "Planches": 764,
+    "Bois": 600
+   },
+   "taille": [
+    20.0,
+    18.6,
+    6.4
+   ],
+   "emprise": {
+    "min": [
+     -10.0,
+     -9.3,
+     -1.9
+    ],
+    "max": [
+     10.0,
+     9.3,
+     4.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     161,
+     124,
+     85
+    ],
+    "Bois": [
+     114,
+     84,
+     59
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     120,
+     93,
+     64
+    ],
+    "Bois": [
+     87,
+     64,
+     45
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "raccords": [
+    [
+     -10,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     0
+    ]
+   ],
+   "notes": "Tablier de 20 (largeur 16, z = 0), garde-corps à croisillons. Répéter entre les deux pylônes (portées multiples de 40 pour les câbles).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -8.5,
+      2.2
+     ],
+     "taille": [
+      20.0,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.5,
+      2.2
+     ],
+     "taille": [
+      20.0,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -0.75
+     ],
+     "taille": [
+      20.0,
+      17.4,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 20.0,
+   "largeur": 16.0,
+   "lod": [
+    {
+     "fichier": "pont_suspendu_travee_LOD1.glb",
+     "triangles": 684
+    }
+   ]
+  },
+  {
+   "nom": "pont_suspendu_pylone",
+   "type": "suspendu",
+   "fichier": "pont_suspendu_pylone.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 5156,
+    "Pave": 1980,
+    "Pierre": 1512,
+    "Bois": 840,
+    "Fer": 760,
+    "Corde": 64
+   },
+   "taille": [
+    23.96,
+    25.95,
+    51.55
+   ],
+   "emprise": {
+    "min": [
+     -21.0,
+     -12.98,
+     -24.0
+    ],
+    "max": [
+     2.96,
+     12.98,
+     27.55
+    ]
+   },
+   "couleurs_defaut": {
+    "Pave": [
+     164,
+     153,
+     136
+    ],
+    "Pierre": [
+     250,
+     238,
+     210
+    ],
+    "Bois": [
+     110,
+     81,
+     57
+    ],
+    "Fer": [
+     81,
+     79,
+     80
+    ],
+    "Corde": [
+     209,
+     175,
+     118
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pave": [
+     119,
+     112,
+     101
+    ],
+    "Pierre": [
+     190,
+     182,
+     161
+    ],
+    "Bois": [
+     88,
+     65,
+     46
+    ],
+    "Fer": [
+     61,
+     59,
+     61
+    ],
+    "Corde": [
+     162,
+     135,
+     91
+    ]
+   },
+   "matieres": {
+    "Pave": "Cobblestone",
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Pave": "RF_pierre_champs",
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     -10,
+     0,
+     0
+    ]
+   ],
+   "notes": "Pylônes, haubans de retenue et massifs d'ancrage : raccord en x = 0 (axe des pylônes), berge vers -X sur 22. Tourner de 180 à l'autre bout.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -10.4,
+      -10.15
+     ],
+     "taille": [
+      4.8,
+      4.2,
+      27.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -10.4,
+      15.0
+     ],
+     "taille": [
+      2.8,
+      1.6,
+      23.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.5,
+      -10.4,
+      -0.6
+     ],
+     "taille": [
+      5.0,
+      4.0,
+      6.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      -8.5,
+      2.2
+     ],
+     "taille": [
+      10.0,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      10.4,
+      -10.15
+     ],
+     "taille": [
+      4.8,
+      4.2,
+      27.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      10.4,
+      15.0
+     ],
+     "taille": [
+      2.8,
+      1.6,
+      23.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.5,
+      10.4,
+      -0.6
+     ],
+     "taille": [
+      5.0,
+      4.0,
+      6.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      8.5,
+      2.2
+     ],
+     "taille": [
+      10.0,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      0.0,
+      -1.0
+     ],
+     "taille": [
+      10.0,
+      17.4,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.0,
+      0.0,
+      -13.0
+     ],
+     "taille": [
+      4.0,
+      17.0,
+      22.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 10.0,
+   "largeur": 16.0,
+   "lod": [
+    {
+     "fichier": "pont_suspendu_pylone_LOD1.glb",
+     "triangles": 1488
+    }
+   ]
+  },
+  {
+   "nom": "pont_suspendu_cables_40",
+   "type": "suspendu",
+   "fichier": "pont_suspendu_cables_40.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 1920,
+    "Corde": 448,
+    "Fer": 1472
+   },
+   "taille": [
+    40.72,
+    22.02,
+    27.25
+   ],
+   "emprise": {
+    "min": [
+     -20.35,
+     -11.01,
+     -1.25
+    ],
+    "max": [
+     20.37,
+     11.01,
+     26.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Corde": [
+     223,
+     188,
+     128
+    ],
+    "Fer": [
+     79,
+     78,
+     82
+    ]
+   },
+   "couleurs_moyennes": {
+    "Corde": [
+     172,
+     147,
+     101
+    ],
+    "Fer": [
+     61,
+     60,
+     61
+    ]
+   },
+   "matieres": {
+    "Corde": "Fabric",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     -20.0,
+     0,
+     0
+    ],
+    [
+     20.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Câbles porteurs et suspentes pour une portée de 40, centrés sur le pont (aucune collision).",
+   "collisions": [],
+   "longueur": 40.0,
+   "lod": [
+    {
+     "fichier": "pont_suspendu_cables_40_LOD1.glb",
+     "triangles": 128
+    }
+   ]
+  },
+  {
+   "nom": "pont_suspendu_cables_80",
+   "type": "suspendu",
+   "fichier": "pont_suspendu_cables_80.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 3824,
+    "Corde": 880,
+    "Fer": 2944
+   },
+   "taille": [
+    80.54,
+    22.02,
+    27.33
+   ],
+   "emprise": {
+    "min": [
+     -40.27,
+     -11.01,
+     -1.25
+    ],
+    "max": [
+     40.27,
+     11.01,
+     26.08
+    ]
+   },
+   "couleurs_defaut": {
+    "Corde": [
+     216,
+     182,
+     129
+    ],
+    "Fer": [
+     82,
+     79,
+     81
+    ]
+   },
+   "couleurs_moyennes": {
+    "Corde": [
+     179,
+     154,
+     107
+    ],
+    "Fer": [
+     62,
+     60,
+     62
+    ]
+   },
+   "matieres": {
+    "Corde": "Fabric",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     -40.0,
+     0,
+     0
+    ],
+    [
+     40.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Câbles porteurs et suspentes pour une portée de 80, centrés sur le pont (aucune collision).",
+   "collisions": [],
+   "longueur": 80.0,
+   "lod": [
+    {
+     "fichier": "pont_suspendu_cables_80_LOD1.glb",
+     "triangles": 192
+    }
+   ]
+  },
+  {
+   "nom": "pont_suspendu_cables_120",
+   "type": "suspendu",
+   "fichier": "pont_suspendu_cables_120.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 5728,
+    "Corde": 1312,
+    "Fer": 4416
+   },
+   "taille": [
+    120.44,
+    22.02,
+    27.38
+   ],
+   "emprise": {
+    "min": [
+     -60.22,
+     -11.01,
+     -1.25
+    ],
+    "max": [
+     60.22,
+     11.01,
+     26.13
+    ]
+   },
+   "couleurs_defaut": {
+    "Corde": [
+     206,
+     177,
+     123
+    ],
+    "Fer": [
+     83,
+     80,
+     82
+    ]
+   },
+   "couleurs_moyennes": {
+    "Corde": [
+     168,
+     145,
+     100
+    ],
+    "Fer": [
+     62,
+     60,
+     62
+    ]
+   },
+   "matieres": {
+    "Corde": "Fabric",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     -60.0,
+     0,
+     0
+    ],
+    [
+     60.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Câbles porteurs et suspentes pour une portée de 120, centrés sur le pont (aucune collision).",
+   "collisions": [],
+   "longueur": 120.0,
+   "lod": [
+    {
+     "fichier": "pont_suspendu_cables_120_LOD1.glb",
+     "triangles": 268
+    }
+   ]
+  },
+  {
+   "nom": "pont_suspendu_cables_160",
+   "type": "suspendu",
+   "fichier": "pont_suspendu_cables_160.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 7632,
+    "Corde": 1744,
+    "Fer": 5888
+   },
+   "taille": [
+    160.36,
+    22.02,
+    27.41
+   ],
+   "emprise": {
+    "min": [
+     -80.18,
+     -11.01,
+     -1.25
+    ],
+    "max": [
+     80.18,
+     11.01,
+     26.16
+    ]
+   },
+   "couleurs_defaut": {
+    "Corde": [
+     189,
+     165,
+     117
+    ],
+    "Fer": [
+     83,
+     80,
+     82
+    ]
+   },
+   "couleurs_moyennes": {
+    "Corde": [
+     165,
+     143,
+     100
+    ],
+    "Fer": [
+     61,
+     60,
+     62
+    ]
+   },
+   "matieres": {
+    "Corde": "Fabric",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     -80.0,
+     0,
+     0
+    ],
+    [
+     80.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Câbles porteurs et suspentes pour une portée de 160, centrés sur le pont (aucune collision).",
+   "collisions": [],
+   "longueur": 160.0,
+   "lod": [
+    {
+     "fichier": "pont_suspendu_cables_160_LOD1.glb",
+     "triangles": 356
+    }
+   ]
+  },
+  {
+   "nom": "gue_travee",
+   "type": "gue",
+   "fichier": "gue_travee.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 3644,
+    "Pave": 2564,
+    "Pierre": 528,
+    "Bois": 240,
+    "Corde": 312
+   },
+   "taille": [
+    20.08,
+    24.69,
+    9.23
+   ],
+   "emprise": {
+    "min": [
+     -10.03,
+     -12.33,
+     -5.5
+    ],
+    "max": [
+     10.05,
+     12.35,
+     3.73
+    ]
+   },
+   "couleurs_defaut": {
+    "Pave": [
+     160,
+     149,
+     134
+    ],
+    "Pierre": [
+     218,
+     207,
+     182
+    ],
+    "Bois": [
+     112,
+     85,
+     60
+    ],
+    "Corde": [
+     216,
+     184,
+     130
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pave": [
+     113,
+     106,
+     95
+    ],
+    "Pierre": [
+     162,
+     155,
+     136
+    ],
+    "Bois": [
+     96,
+     72,
+     50
+    ],
+    "Corde": [
+     175,
+     150,
+     103
+    ]
+   },
+   "matieres": {
+    "Pave": "Cobblestone",
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Pave": "RF_pierre_champs",
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois"
+   },
+   "raccords": [
+    [
+     -10,
+     0,
+     -1.2
+    ],
+    [
+     10,
+     0,
+     -1.2
+    ]
+   ],
+   "notes": "Gué de 20 : lit dallé de 16 à z = -1,2 (eau à z = -0,4), pas japonais à y = -5 (dessus z = 0,15). Répéter tous les 20.",
+   "collisions": [
+    {
+     "centre": [
+      -8.0,
+      -5.0,
+      -0.52
+     ],
+     "taille": [
+      2.9,
+      2.9,
+      1.35
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.0,
+      -5.0,
+      -0.52
+     ],
+     "taille": [
+      2.9,
+      2.9,
+      1.35
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -5.0,
+      -0.52
+     ],
+     "taille": [
+      2.9,
+      2.9,
+      1.35
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.0,
+      -5.0,
+      -0.52
+     ],
+     "taille": [
+      2.9,
+      2.9,
+      1.35
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.0,
+      -5.0,
+      -0.52
+     ],
+     "taille": [
+      2.9,
+      2.9,
+      1.35
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -8.7,
+      1.1
+     ],
+     "taille": [
+      20.0,
+      0.8,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.7,
+      1.1
+     ],
+     "taille": [
+      20.0,
+      0.8,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -2.7
+     ],
+     "taille": [
+      20.0,
+      18.4,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 20.0,
+   "largeur": 16.0,
+   "eau": -0.4,
+   "lod": [
+    {
+     "fichier": "gue_travee_LOD1.glb",
+     "triangles": 864
+    }
+   ]
+  },
+  {
+   "nom": "gue_rampe",
+   "type": "gue",
+   "fichier": "gue_rampe.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 1820,
+    "Pave": 1420,
+    "Pierre": 144,
+    "Bois": 120,
+    "Corde": 136
+   },
+   "taille": [
+    10.46,
+    19.85,
+    9.18
+   ],
+   "emprise": {
+    "min": [
+     -10.41,
+     -10.02,
+     -5.5
+    ],
+    "max": [
+     0.05,
+     9.83,
+     3.68
+    ]
+   },
+   "couleurs_defaut": {
+    "Pave": [
+     157,
+     148,
+     133
+    ],
+    "Pierre": [
+     224,
+     214,
+     188
+    ],
+    "Bois": [
+     104,
+     78,
+     55
+    ],
+    "Corde": [
+     209,
+     181,
+     126
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pave": [
+     114,
+     107,
+     95
+    ],
+    "Pierre": [
+     171,
+     163,
+     143
+    ],
+    "Bois": [
+     96,
+     71,
+     50
+    ],
+    "Corde": [
+     173,
+     150,
+     104
+    ]
+   },
+   "matieres": {
+    "Pave": "Cobblestone",
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Pave": "RF_pierre_champs",
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois"
+   },
+   "raccords": [
+    [
+     0,
+     0,
+     -1.2
+    ],
+    [
+     -10,
+     0,
+     0
+    ]
+   ],
+   "notes": "Descente de 10 du gué : raccord au lit en x = 0 (z = -1,2), rive en x = -10 (z = 0). La tourner de 180 à l'autre bout.",
+   "collisions": [
+    {
+     "centre": [
+      -6.0,
+      -5.0,
+      -0.17
+     ],
+     "taille": [
+      2.9,
+      2.9,
+      0.63
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.0,
+      -5.0,
+      -0.41
+     ],
+     "taille": [
+      2.9,
+      2.9,
+      1.11
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      -8.7,
+      1.1
+     ],
+     "taille": [
+      10.0,
+      0.8,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      8.7,
+      1.1
+     ],
+     "taille": [
+      10.0,
+      0.8,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.18,
+      0.0,
+      -2.09
+     ],
+     "taille": [
+      18.4,
+      10.07,
+      3.0
+     ],
+     "rot_z": -90.0,
+     "pente": -6.84
+    }
+   ],
+   "longueur": 10.0,
+   "largeur": 16.0,
+   "eau": -0.4,
+   "lod": [
+    {
+     "fichier": "gue_rampe_LOD1.glb",
+     "triangles": 412
+    }
+   ]
+  },
+  {
+   "nom": "pont_lianes_40",
+   "type": "lianes",
+   "fichier": "pont_lianes_40.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 5136,
+    "Planches": 1408,
+    "Liane": 1688,
+    "Corde": 1768,
+    "Bois": 272
+   },
+   "taille": [
+    53.12,
+    15.62,
+    12.66
+   ],
+   "emprise": {
+    "min": [
+     -26.56,
+     -7.93,
+     -7.04
+    ],
+    "max": [
+     26.56,
+     7.7,
+     5.63
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     163,
+     125,
+     85
+    ],
+    "Liane": [
+     120,
+     156,
+     74
+    ],
+    "Corde": [
+     209,
+     178,
+     123
+    ],
+    "Bois": [
+     115,
+     85,
+     60
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     118,
+     90,
+     62
+    ],
+    "Liane": [
+     92,
+     115,
+     57
+    ],
+    "Corde": [
+     158,
+     135,
+     94
+    ],
+    "Bois": [
+     98,
+     73,
+     51
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Liane": "Fabric",
+    "Corde": "Fabric",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "raccords": [
+    [
+     -20.0,
+     0,
+     0
+    ],
+    [
+     20.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Pont de lianes de 40, tablier de 8, flèche 1.8 ; amarres aux deux bouts.",
+   "collisions": [
+    {
+     "centre": [
+      -20.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.56,
+      0.0,
+      -0.79
+     ],
+     "taille": [
+      8.6,
+      5.06,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -9.04
+    },
+    {
+     "centre": [
+      -17.85,
+      -4.45,
+      1.43
+     ],
+     "taille": [
+      0.5,
+      5.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -8.38
+    },
+    {
+     "centre": [
+      -17.85,
+      4.45,
+      1.43
+     ],
+     "taille": [
+      0.5,
+      5.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -8.38
+    },
+    {
+     "centre": [
+      -12.55,
+      0.0,
+      -1.48
+     ],
+     "taille": [
+      8.6,
+      5.03,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.48
+    },
+    {
+     "centre": [
+      -12.75,
+      -4.45,
+      0.73
+     ],
+     "taille": [
+      0.5,
+      5.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.01
+    },
+    {
+     "centre": [
+      -12.75,
+      4.45,
+      0.73
+     ],
+     "taille": [
+      0.5,
+      5.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.01
+    },
+    {
+     "centre": [
+      -7.53,
+      0.0,
+      -1.93
+     ],
+     "taille": [
+      8.6,
+      5.01,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.9
+    },
+    {
+     "centre": [
+      -7.65,
+      -4.45,
+      0.27
+     ],
+     "taille": [
+      0.5,
+      5.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.61
+    },
+    {
+     "centre": [
+      -7.65,
+      4.45,
+      0.27
+     ],
+     "taille": [
+      0.5,
+      5.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.61
+    },
+    {
+     "centre": [
+      -2.51,
+      0.0,
+      -2.16
+     ],
+     "taille": [
+      8.6,
+      5.0,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.3
+    },
+    {
+     "centre": [
+      -2.55,
+      -4.45,
+      0.04
+     ],
+     "taille": [
+      0.5,
+      5.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.21
+    },
+    {
+     "centre": [
+      -2.55,
+      4.45,
+      0.04
+     ],
+     "taille": [
+      0.5,
+      5.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.21
+    },
+    {
+     "centre": [
+      2.51,
+      -0.0,
+      -2.16
+     ],
+     "taille": [
+      8.6,
+      5.0,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.3
+    },
+    {
+     "centre": [
+      2.55,
+      -4.45,
+      0.04
+     ],
+     "taille": [
+      0.5,
+      5.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.21
+    },
+    {
+     "centre": [
+      2.55,
+      4.45,
+      0.04
+     ],
+     "taille": [
+      0.5,
+      5.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.21
+    },
+    {
+     "centre": [
+      7.53,
+      -0.0,
+      -1.93
+     ],
+     "taille": [
+      8.6,
+      5.01,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.9
+    },
+    {
+     "centre": [
+      7.65,
+      -4.45,
+      0.27
+     ],
+     "taille": [
+      0.5,
+      5.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.61
+    },
+    {
+     "centre": [
+      7.65,
+      4.45,
+      0.27
+     ],
+     "taille": [
+      0.5,
+      5.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.61
+    },
+    {
+     "centre": [
+      12.55,
+      -0.0,
+      -1.48
+     ],
+     "taille": [
+      8.6,
+      5.03,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.48
+    },
+    {
+     "centre": [
+      12.75,
+      -4.45,
+      0.73
+     ],
+     "taille": [
+      0.5,
+      5.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.01
+    },
+    {
+     "centre": [
+      12.75,
+      4.45,
+      0.73
+     ],
+     "taille": [
+      0.5,
+      5.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.01
+    },
+    {
+     "centre": [
+      17.56,
+      -0.0,
+      -0.79
+     ],
+     "taille": [
+      8.6,
+      5.06,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 9.04
+    },
+    {
+     "centre": [
+      17.85,
+      -4.45,
+      1.43
+     ],
+     "taille": [
+      0.5,
+      5.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 8.38
+    },
+    {
+     "centre": [
+      17.85,
+      4.45,
+      1.43
+     ],
+     "taille": [
+      0.5,
+      5.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 8.38
+    }
+   ],
+   "longueur": 40.0,
+   "largeur": 8.0,
+   "lod": [
+    {
+     "fichier": "pont_lianes_40_LOD1.glb",
+     "triangles": 1276
+    }
+   ]
+  },
+  {
+   "nom": "pont_lianes_80",
+   "type": "lianes",
+   "fichier": "pont_lianes_80.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 8664,
+    "Planches": 2816,
+    "Liane": 2688,
+    "Corde": 2888,
+    "Bois": 272
+   },
+   "taille": [
+    93.12,
+    15.73,
+    13.63
+   ],
+   "emprise": {
+    "min": [
+     -46.56,
+     -7.93,
+     -8.0
+    ],
+    "max": [
+     46.56,
+     7.79,
+     5.63
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     164,
+     127,
+     88
+    ],
+    "Liane": [
+     119,
+     158,
+     75
+    ],
+    "Corde": [
+     200,
+     171,
+     119
+    ],
+    "Bois": [
+     109,
+     81,
+     57
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     121,
+     93,
+     64
+    ],
+    "Liane": [
+     93,
+     117,
+     58
+    ],
+    "Corde": [
+     162,
+     139,
+     96
+    ],
+    "Bois": [
+     96,
+     71,
+     49
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Liane": "Fabric",
+    "Corde": "Fabric",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "raccords": [
+    [
+     -40.0,
+     0,
+     0
+    ],
+    [
+     40.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Pont de lianes de 80, tablier de 8, flèche 3.6 ; amarres aux deux bouts.",
+   "collisions": [
+    {
+     "centre": [
+      -40.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      40.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -40.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      40.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -36.99,
+      0.0,
+      -0.91
+     ],
+     "taille": [
+      8.6,
+      6.24,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -9.53
+    },
+    {
+     "centre": [
+      -37.3,
+      -4.45,
+      1.31
+     ],
+     "taille": [
+      0.5,
+      6.63,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -8.96
+    },
+    {
+     "centre": [
+      -37.3,
+      4.45,
+      1.31
+     ],
+     "taille": [
+      0.5,
+      6.63,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -8.96
+    },
+    {
+     "centre": [
+      -30.82,
+      0.0,
+      -1.86
+     ],
+     "taille": [
+      8.6,
+      6.21,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -7.96
+    },
+    {
+     "centre": [
+      -31.08,
+      -4.45,
+      0.36
+     ],
+     "taille": [
+      0.5,
+      6.61,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -7.48
+    },
+    {
+     "centre": [
+      -31.08,
+      4.45,
+      0.36
+     ],
+     "taille": [
+      0.5,
+      6.61,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -7.48
+    },
+    {
+     "centre": [
+      -24.66,
+      0.0,
+      -2.64
+     ],
+     "taille": [
+      8.6,
+      6.19,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.38
+    },
+    {
+     "centre": [
+      -24.87,
+      -4.45,
+      -0.42
+     ],
+     "taille": [
+      0.5,
+      6.59,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.0
+    },
+    {
+     "centre": [
+      -24.87,
+      4.45,
+      -0.42
+     ],
+     "taille": [
+      0.5,
+      6.59,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.0
+    },
+    {
+     "centre": [
+      -18.49,
+      0.0,
+      -3.24
+     ],
+     "taille": [
+      8.6,
+      6.18,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.8
+    },
+    {
+     "centre": [
+      -18.65,
+      -4.45,
+      -1.03
+     ],
+     "taille": [
+      0.5,
+      6.57,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.51
+    },
+    {
+     "centre": [
+      -18.65,
+      4.45,
+      -1.03
+     ],
+     "taille": [
+      0.5,
+      6.57,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.51
+    },
+    {
+     "centre": [
+      -12.33,
+      0.0,
+      -3.67
+     ],
+     "taille": [
+      8.6,
+      6.16,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.2
+    },
+    {
+     "centre": [
+      -12.43,
+      -4.45,
+      -1.47
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.01
+    },
+    {
+     "centre": [
+      -12.43,
+      4.45,
+      -1.47
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.01
+    },
+    {
+     "centre": [
+      -6.17,
+      0.0,
+      -3.93
+     ],
+     "taille": [
+      8.6,
+      6.16,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.6
+    },
+    {
+     "centre": [
+      -6.22,
+      -4.45,
+      -1.73
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.5
+    },
+    {
+     "centre": [
+      -6.22,
+      4.45,
+      -1.73
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.5
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -4.01
+     ],
+     "taille": [
+      8.6,
+      6.15,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -4.45,
+      -1.81
+     ],
+     "taille": [
+      0.5,
+      6.55,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      4.45,
+      -1.81
+     ],
+     "taille": [
+      0.5,
+      6.55,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.17,
+      -0.0,
+      -3.93
+     ],
+     "taille": [
+      8.6,
+      6.16,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.6
+    },
+    {
+     "centre": [
+      6.22,
+      -4.45,
+      -1.73
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.5
+    },
+    {
+     "centre": [
+      6.22,
+      4.45,
+      -1.73
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.5
+    },
+    {
+     "centre": [
+      12.33,
+      -0.0,
+      -3.67
+     ],
+     "taille": [
+      8.6,
+      6.16,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.2
+    },
+    {
+     "centre": [
+      12.43,
+      -4.45,
+      -1.47
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.01
+    },
+    {
+     "centre": [
+      12.43,
+      4.45,
+      -1.47
+     ],
+     "taille": [
+      0.5,
+      6.56,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.01
+    },
+    {
+     "centre": [
+      18.49,
+      -0.0,
+      -3.24
+     ],
+     "taille": [
+      8.6,
+      6.18,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.8
+    },
+    {
+     "centre": [
+      18.65,
+      -4.45,
+      -1.03
+     ],
+     "taille": [
+      0.5,
+      6.57,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.51
+    },
+    {
+     "centre": [
+      18.65,
+      4.45,
+      -1.03
+     ],
+     "taille": [
+      0.5,
+      6.57,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.51
+    },
+    {
+     "centre": [
+      24.66,
+      -0.0,
+      -2.64
+     ],
+     "taille": [
+      8.6,
+      6.19,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.38
+    },
+    {
+     "centre": [
+      24.87,
+      -4.45,
+      -0.42
+     ],
+     "taille": [
+      0.5,
+      6.59,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.0
+    },
+    {
+     "centre": [
+      24.87,
+      4.45,
+      -0.42
+     ],
+     "taille": [
+      0.5,
+      6.59,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.0
+    },
+    {
+     "centre": [
+      30.82,
+      -0.0,
+      -1.86
+     ],
+     "taille": [
+      8.6,
+      6.21,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 7.96
+    },
+    {
+     "centre": [
+      31.08,
+      -4.45,
+      0.36
+     ],
+     "taille": [
+      0.5,
+      6.61,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 7.48
+    },
+    {
+     "centre": [
+      31.08,
+      4.45,
+      0.36
+     ],
+     "taille": [
+      0.5,
+      6.61,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 7.48
+    },
+    {
+     "centre": [
+      36.99,
+      -0.0,
+      -0.91
+     ],
+     "taille": [
+      8.6,
+      6.24,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 9.53
+    },
+    {
+     "centre": [
+      37.3,
+      -4.45,
+      1.31
+     ],
+     "taille": [
+      0.5,
+      6.63,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 8.96
+    },
+    {
+     "centre": [
+      37.3,
+      4.45,
+      1.31
+     ],
+     "taille": [
+      0.5,
+      6.63,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 8.96
+    }
+   ],
+   "longueur": 80.0,
+   "largeur": 8.0,
+   "lod": [
+    {
+     "fichier": "pont_lianes_80_LOD1.glb",
+     "triangles": 1764
+    }
+   ]
+  },
+  {
+   "nom": "pont_lianes_120",
+   "type": "lianes",
+   "fichier": "pont_lianes_120.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 7728,
+    "Planches": 852,
+    "Liane": 3716,
+    "Corde": 2888,
+    "Bois": 272
+   },
+   "taille": [
+    133.12,
+    15.01,
+    13.63
+   ],
+   "emprise": {
+    "min": [
+     -66.56,
+     -7.93,
+     -8.0
+    ],
+    "max": [
+     66.56,
+     7.08,
+     5.63
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     167,
+     127,
+     87
+    ],
+    "Liane": [
+     119,
+     158,
+     75
+    ],
+    "Corde": [
+     200,
+     172,
+     120
+    ],
+    "Bois": [
+     119,
+     87,
+     60
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     128,
+     98,
+     67
+    ],
+    "Liane": [
+     93,
+     117,
+     58
+    ],
+    "Corde": [
+     160,
+     137,
+     94
+    ],
+    "Bois": [
+     99,
+     73,
+     51
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Liane": "Fabric",
+    "Corde": "Fabric",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "raccords": [
+    [
+     -60.0,
+     0,
+     0
+    ],
+    [
+     60.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Pont de lianes de 120, tablier de 8, flèche 5.0 ; amarres aux deux bouts.",
+   "collisions": [
+    {
+     "centre": [
+      -60.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      60.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -60.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      60.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -57.06,
+      0.0,
+      -0.87
+     ],
+     "taille": [
+      8.6,
+      6.07,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -9.0
+    },
+    {
+     "centre": [
+      -57.35,
+      -4.45,
+      1.35
+     ],
+     "taille": [
+      0.5,
+      6.47,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -8.44
+    },
+    {
+     "centre": [
+      -57.35,
+      4.45,
+      1.35
+     ],
+     "taille": [
+      0.5,
+      6.47,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -8.44
+    },
+    {
+     "centre": [
+      -51.06,
+      0.0,
+      -1.77
+     ],
+     "taille": [
+      8.6,
+      6.06,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -8.06
+    },
+    {
+     "centre": [
+      -51.32,
+      -4.45,
+      0.45
+     ],
+     "taille": [
+      0.5,
+      6.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -7.57
+    },
+    {
+     "centre": [
+      -51.32,
+      4.45,
+      0.45
+     ],
+     "taille": [
+      0.5,
+      6.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -7.57
+    },
+    {
+     "centre": [
+      -45.05,
+      0.0,
+      -2.57
+     ],
+     "taille": [
+      8.6,
+      6.05,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -7.13
+    },
+    {
+     "centre": [
+      -45.28,
+      -4.45,
+      -0.36
+     ],
+     "taille": [
+      0.5,
+      6.44,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.68
+    },
+    {
+     "centre": [
+      -45.28,
+      4.45,
+      -0.36
+     ],
+     "taille": [
+      0.5,
+      6.44,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.68
+    },
+    {
+     "centre": [
+      -39.04,
+      0.0,
+      -3.27
+     ],
+     "taille": [
+      8.6,
+      6.04,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.18
+    },
+    {
+     "centre": [
+      -39.24,
+      -4.45,
+      -1.06
+     ],
+     "taille": [
+      0.5,
+      6.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.8
+    },
+    {
+     "centre": [
+      -39.24,
+      4.45,
+      -1.06
+     ],
+     "taille": [
+      0.5,
+      6.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.8
+    },
+    {
+     "centre": [
+      -33.04,
+      0.0,
+      -3.87
+     ],
+     "taille": [
+      8.6,
+      6.03,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.24
+    },
+    {
+     "centre": [
+      -33.21,
+      -4.45,
+      -1.67
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.91
+    },
+    {
+     "centre": [
+      -33.21,
+      4.45,
+      -1.67
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.91
+    },
+    {
+     "centre": [
+      -27.03,
+      0.0,
+      -4.37
+     ],
+     "taille": [
+      8.6,
+      6.02,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.29
+    },
+    {
+     "centre": [
+      -27.17,
+      -4.45,
+      -2.17
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.02
+    },
+    {
+     "centre": [
+      -27.17,
+      4.45,
+      -2.17
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.02
+    },
+    {
+     "centre": [
+      -21.02,
+      0.0,
+      -4.77
+     ],
+     "taille": [
+      8.6,
+      6.01,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.34
+    },
+    {
+     "centre": [
+      -21.13,
+      -4.45,
+      -2.57
+     ],
+     "taille": [
+      0.5,
+      6.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.13
+    },
+    {
+     "centre": [
+      -21.13,
+      4.45,
+      -2.57
+     ],
+     "taille": [
+      0.5,
+      6.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.13
+    },
+    {
+     "centre": [
+      -15.02,
+      0.0,
+      -5.07
+     ],
+     "taille": [
+      8.6,
+      6.01,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.39
+    },
+    {
+     "centre": [
+      -15.09,
+      -4.45,
+      -2.87
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.24
+    },
+    {
+     "centre": [
+      -15.09,
+      4.45,
+      -2.87
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.24
+    },
+    {
+     "centre": [
+      -9.01,
+      0.0,
+      -5.27
+     ],
+     "taille": [
+      8.6,
+      6.0,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.43
+    },
+    {
+     "centre": [
+      -9.06,
+      -4.45,
+      -3.07
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.34
+    },
+    {
+     "centre": [
+      -9.06,
+      4.45,
+      -3.07
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.34
+    },
+    {
+     "centre": [
+      -3.0,
+      0.0,
+      -5.37
+     ],
+     "taille": [
+      8.6,
+      6.0,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.48
+    },
+    {
+     "centre": [
+      -3.02,
+      -4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.45
+    },
+    {
+     "centre": [
+      -3.02,
+      4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.45
+    },
+    {
+     "centre": [
+      3.0,
+      -0.0,
+      -5.37
+     ],
+     "taille": [
+      8.6,
+      6.0,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.48
+    },
+    {
+     "centre": [
+      3.02,
+      -4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.45
+    },
+    {
+     "centre": [
+      3.02,
+      4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.45
+    },
+    {
+     "centre": [
+      9.01,
+      -0.0,
+      -5.27
+     ],
+     "taille": [
+      8.6,
+      6.0,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.43
+    },
+    {
+     "centre": [
+      9.06,
+      -4.45,
+      -3.07
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.34
+    },
+    {
+     "centre": [
+      9.06,
+      4.45,
+      -3.07
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.34
+    },
+    {
+     "centre": [
+      15.02,
+      -0.0,
+      -5.07
+     ],
+     "taille": [
+      8.6,
+      6.01,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.39
+    },
+    {
+     "centre": [
+      15.09,
+      -4.45,
+      -2.87
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.24
+    },
+    {
+     "centre": [
+      15.09,
+      4.45,
+      -2.87
+     ],
+     "taille": [
+      0.5,
+      6.4,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.24
+    },
+    {
+     "centre": [
+      21.02,
+      -0.0,
+      -4.77
+     ],
+     "taille": [
+      8.6,
+      6.01,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.34
+    },
+    {
+     "centre": [
+      21.13,
+      -4.45,
+      -2.57
+     ],
+     "taille": [
+      0.5,
+      6.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.13
+    },
+    {
+     "centre": [
+      21.13,
+      4.45,
+      -2.57
+     ],
+     "taille": [
+      0.5,
+      6.41,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.13
+    },
+    {
+     "centre": [
+      27.03,
+      -0.0,
+      -4.37
+     ],
+     "taille": [
+      8.6,
+      6.02,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.29
+    },
+    {
+     "centre": [
+      27.17,
+      -4.45,
+      -2.17
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.02
+    },
+    {
+     "centre": [
+      27.17,
+      4.45,
+      -2.17
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.02
+    },
+    {
+     "centre": [
+      33.04,
+      -0.0,
+      -3.87
+     ],
+     "taille": [
+      8.6,
+      6.03,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.24
+    },
+    {
+     "centre": [
+      33.21,
+      -4.45,
+      -1.67
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.91
+    },
+    {
+     "centre": [
+      33.21,
+      4.45,
+      -1.67
+     ],
+     "taille": [
+      0.5,
+      6.42,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.91
+    },
+    {
+     "centre": [
+      39.04,
+      -0.0,
+      -3.27
+     ],
+     "taille": [
+      8.6,
+      6.04,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.18
+    },
+    {
+     "centre": [
+      39.24,
+      -4.45,
+      -1.06
+     ],
+     "taille": [
+      0.5,
+      6.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.8
+    },
+    {
+     "centre": [
+      39.24,
+      4.45,
+      -1.06
+     ],
+     "taille": [
+      0.5,
+      6.43,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.8
+    },
+    {
+     "centre": [
+      45.05,
+      -0.0,
+      -2.57
+     ],
+     "taille": [
+      8.6,
+      6.05,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 7.13
+    },
+    {
+     "centre": [
+      45.28,
+      -4.45,
+      -0.36
+     ],
+     "taille": [
+      0.5,
+      6.44,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.68
+    },
+    {
+     "centre": [
+      45.28,
+      4.45,
+      -0.36
+     ],
+     "taille": [
+      0.5,
+      6.44,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.68
+    },
+    {
+     "centre": [
+      51.06,
+      -0.0,
+      -1.77
+     ],
+     "taille": [
+      8.6,
+      6.06,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 8.06
+    },
+    {
+     "centre": [
+      51.32,
+      -4.45,
+      0.45
+     ],
+     "taille": [
+      0.5,
+      6.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 7.57
+    },
+    {
+     "centre": [
+      51.32,
+      4.45,
+      0.45
+     ],
+     "taille": [
+      0.5,
+      6.46,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 7.57
+    },
+    {
+     "centre": [
+      57.06,
+      -0.0,
+      -0.87
+     ],
+     "taille": [
+      8.6,
+      6.07,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 9.0
+    },
+    {
+     "centre": [
+      57.35,
+      -4.45,
+      1.35
+     ],
+     "taille": [
+      0.5,
+      6.47,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 8.44
+    },
+    {
+     "centre": [
+      57.35,
+      4.45,
+      1.35
+     ],
+     "taille": [
+      0.5,
+      6.47,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 8.44
+    }
+   ],
+   "longueur": 120.0,
+   "largeur": 8.0,
+   "lod": [
+    {
+     "fichier": "pont_lianes_120_LOD1.glb",
+     "triangles": 2276
+    }
+   ]
+  },
+  {
+   "nom": "pont_lianes_160",
+   "type": "lianes",
+   "fichier": "pont_lianes_160.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 9792,
+    "Planches": 1128,
+    "Liane": 4776,
+    "Corde": 3616,
+    "Bois": 272
+   },
+   "taille": [
+    173.12,
+    15.49,
+    13.63
+   ],
+   "emprise": {
+    "min": [
+     -86.56,
+     -7.83,
+     -8.0
+    ],
+    "max": [
+     86.56,
+     7.66,
+     5.63
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     167,
+     130,
+     90
+    ],
+    "Liane": [
+     120,
+     157,
+     74
+    ],
+    "Corde": [
+     198,
+     169,
+     117
+    ],
+    "Bois": [
+     115,
+     85,
+     59
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     129,
+     99,
+     68
+    ],
+    "Liane": [
+     93,
+     117,
+     57
+    ],
+    "Corde": [
+     160,
+     137,
+     95
+    ],
+    "Bois": [
+     99,
+     73,
+     51
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Liane": "Fabric",
+    "Corde": "Fabric",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "raccords": [
+    [
+     -80.0,
+     0,
+     0
+    ],
+    [
+     80.0,
+     0,
+     0
+    ]
+   ],
+   "notes": "Pont de lianes de 160, tablier de 8, flèche 5.0 ; amarres aux deux bouts.",
+   "collisions": [
+    {
+     "centre": [
+      -80.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      80.55,
+      -5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -80.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      80.55,
+      5.3,
+      -0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      12.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -77.08,
+      0.0,
+      -0.75
+     ],
+     "taille": [
+      8.6,
+      5.97,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.86
+    },
+    {
+     "centre": [
+      -77.31,
+      -4.45,
+      1.46
+     ],
+     "taille": [
+      0.5,
+      6.37,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.43
+    },
+    {
+     "centre": [
+      -77.31,
+      4.45,
+      1.46
+     ],
+     "taille": [
+      0.5,
+      6.37,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.43
+    },
+    {
+     "centre": [
+      -71.16,
+      0.0,
+      -1.44
+     ],
+     "taille": [
+      8.6,
+      5.96,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -6.34
+    },
+    {
+     "centre": [
+      -71.36,
+      -4.45,
+      0.77
+     ],
+     "taille": [
+      0.5,
+      6.36,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.94
+    },
+    {
+     "centre": [
+      -71.36,
+      4.45,
+      0.77
+     ],
+     "taille": [
+      0.5,
+      6.36,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.94
+    },
+    {
+     "centre": [
+      -65.23,
+      0.0,
+      -2.07
+     ],
+     "taille": [
+      8.6,
+      5.96,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.82
+    },
+    {
+     "centre": [
+      -65.41,
+      -4.45,
+      0.14
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.45
+    },
+    {
+     "centre": [
+      -65.41,
+      4.45,
+      0.14
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.45
+    },
+    {
+     "centre": [
+      -59.3,
+      0.0,
+      -2.65
+     ],
+     "taille": [
+      8.6,
+      5.95,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -5.29
+    },
+    {
+     "centre": [
+      -59.47,
+      -4.45,
+      -0.44
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.96
+    },
+    {
+     "centre": [
+      -59.47,
+      4.45,
+      -0.44
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.96
+    },
+    {
+     "centre": [
+      -53.37,
+      0.0,
+      -3.17
+     ],
+     "taille": [
+      8.6,
+      5.95,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.76
+    },
+    {
+     "centre": [
+      -53.52,
+      -4.45,
+      -0.96
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.46
+    },
+    {
+     "centre": [
+      -53.52,
+      4.45,
+      -0.96
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.46
+    },
+    {
+     "centre": [
+      -47.44,
+      0.0,
+      -3.64
+     ],
+     "taille": [
+      8.6,
+      5.94,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -4.24
+    },
+    {
+     "centre": [
+      -47.57,
+      -4.45,
+      -1.43
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.97
+    },
+    {
+     "centre": [
+      -47.57,
+      4.45,
+      -1.43
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.97
+    },
+    {
+     "centre": [
+      -41.51,
+      0.0,
+      -4.05
+     ],
+     "taille": [
+      8.6,
+      5.94,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.71
+    },
+    {
+     "centre": [
+      -41.63,
+      -4.45,
+      -1.84
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.47
+    },
+    {
+     "centre": [
+      -41.63,
+      4.45,
+      -1.84
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.47
+    },
+    {
+     "centre": [
+      -35.58,
+      0.0,
+      -4.4
+     ],
+     "taille": [
+      8.6,
+      5.94,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -3.18
+    },
+    {
+     "centre": [
+      -35.68,
+      -4.45,
+      -2.2
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.98
+    },
+    {
+     "centre": [
+      -35.68,
+      4.45,
+      -2.2
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.98
+    },
+    {
+     "centre": [
+      -29.65,
+      0.0,
+      -4.71
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.65
+    },
+    {
+     "centre": [
+      -29.73,
+      -4.45,
+      -2.51
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.48
+    },
+    {
+     "centre": [
+      -29.73,
+      4.45,
+      -2.51
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.48
+    },
+    {
+     "centre": [
+      -23.72,
+      0.0,
+      -4.95
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -2.12
+    },
+    {
+     "centre": [
+      -23.79,
+      -4.45,
+      -2.75
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.99
+    },
+    {
+     "centre": [
+      -23.79,
+      4.45,
+      -2.75
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.99
+    },
+    {
+     "centre": [
+      -17.79,
+      0.0,
+      -5.15
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.59
+    },
+    {
+     "centre": [
+      -17.84,
+      -4.45,
+      -2.95
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.49
+    },
+    {
+     "centre": [
+      -17.84,
+      4.45,
+      -2.95
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.49
+    },
+    {
+     "centre": [
+      -11.86,
+      0.0,
+      -5.28
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -1.06
+    },
+    {
+     "centre": [
+      -11.89,
+      -4.45,
+      -3.08
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.99
+    },
+    {
+     "centre": [
+      -11.89,
+      4.45,
+      -3.08
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.99
+    },
+    {
+     "centre": [
+      -5.93,
+      0.0,
+      -5.37
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.53
+    },
+    {
+     "centre": [
+      -5.95,
+      -4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.5
+    },
+    {
+     "centre": [
+      -5.95,
+      4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": -0.5
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -5.39
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -4.45,
+      -3.19
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      4.45,
+      -3.19
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.93,
+      -0.0,
+      -5.37
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.53
+    },
+    {
+     "centre": [
+      5.95,
+      -4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.5
+    },
+    {
+     "centre": [
+      5.95,
+      4.45,
+      -3.17
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.5
+    },
+    {
+     "centre": [
+      11.86,
+      -0.0,
+      -5.28
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.06
+    },
+    {
+     "centre": [
+      11.89,
+      -4.45,
+      -3.08
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.99
+    },
+    {
+     "centre": [
+      11.89,
+      4.45,
+      -3.08
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.99
+    },
+    {
+     "centre": [
+      17.79,
+      -0.0,
+      -5.15
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.59
+    },
+    {
+     "centre": [
+      17.84,
+      -4.45,
+      -2.95
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.49
+    },
+    {
+     "centre": [
+      17.84,
+      4.45,
+      -2.95
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.49
+    },
+    {
+     "centre": [
+      23.72,
+      -0.0,
+      -4.95
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.12
+    },
+    {
+     "centre": [
+      23.79,
+      -4.45,
+      -2.75
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.99
+    },
+    {
+     "centre": [
+      23.79,
+      4.45,
+      -2.75
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 1.99
+    },
+    {
+     "centre": [
+      29.65,
+      -0.0,
+      -4.71
+     ],
+     "taille": [
+      8.6,
+      5.93,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.65
+    },
+    {
+     "centre": [
+      29.73,
+      -4.45,
+      -2.51
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.48
+    },
+    {
+     "centre": [
+      29.73,
+      4.45,
+      -2.51
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.48
+    },
+    {
+     "centre": [
+      35.58,
+      -0.0,
+      -4.4
+     ],
+     "taille": [
+      8.6,
+      5.94,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.18
+    },
+    {
+     "centre": [
+      35.68,
+      -4.45,
+      -2.2
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.98
+    },
+    {
+     "centre": [
+      35.68,
+      4.45,
+      -2.2
+     ],
+     "taille": [
+      0.5,
+      6.33,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 2.98
+    },
+    {
+     "centre": [
+      41.51,
+      -0.0,
+      -4.05
+     ],
+     "taille": [
+      8.6,
+      5.94,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.71
+    },
+    {
+     "centre": [
+      41.63,
+      -4.45,
+      -1.84
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.47
+    },
+    {
+     "centre": [
+      41.63,
+      4.45,
+      -1.84
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.47
+    },
+    {
+     "centre": [
+      47.44,
+      -0.0,
+      -3.64
+     ],
+     "taille": [
+      8.6,
+      5.94,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.24
+    },
+    {
+     "centre": [
+      47.57,
+      -4.45,
+      -1.43
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.97
+    },
+    {
+     "centre": [
+      47.57,
+      4.45,
+      -1.43
+     ],
+     "taille": [
+      0.5,
+      6.34,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 3.97
+    },
+    {
+     "centre": [
+      53.37,
+      -0.0,
+      -3.17
+     ],
+     "taille": [
+      8.6,
+      5.95,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.76
+    },
+    {
+     "centre": [
+      53.52,
+      -4.45,
+      -0.96
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.46
+    },
+    {
+     "centre": [
+      53.52,
+      4.45,
+      -0.96
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.46
+    },
+    {
+     "centre": [
+      59.3,
+      -0.0,
+      -2.65
+     ],
+     "taille": [
+      8.6,
+      5.95,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.29
+    },
+    {
+     "centre": [
+      59.47,
+      -4.45,
+      -0.44
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.96
+    },
+    {
+     "centre": [
+      59.47,
+      4.45,
+      -0.44
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 4.96
+    },
+    {
+     "centre": [
+      65.23,
+      -0.0,
+      -2.07
+     ],
+     "taille": [
+      8.6,
+      5.96,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.82
+    },
+    {
+     "centre": [
+      65.41,
+      -4.45,
+      0.14
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.45
+    },
+    {
+     "centre": [
+      65.41,
+      4.45,
+      0.14
+     ],
+     "taille": [
+      0.5,
+      6.35,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.45
+    },
+    {
+     "centre": [
+      71.16,
+      -0.0,
+      -1.44
+     ],
+     "taille": [
+      8.6,
+      5.96,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.34
+    },
+    {
+     "centre": [
+      71.36,
+      -4.45,
+      0.77
+     ],
+     "taille": [
+      0.5,
+      6.36,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.94
+    },
+    {
+     "centre": [
+      71.36,
+      4.45,
+      0.77
+     ],
+     "taille": [
+      0.5,
+      6.36,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 5.94
+    },
+    {
+     "centre": [
+      77.08,
+      -0.0,
+      -0.75
+     ],
+     "taille": [
+      8.6,
+      5.97,
+      0.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.86
+    },
+    {
+     "centre": [
+      77.31,
+      -4.45,
+      1.46
+     ],
+     "taille": [
+      0.5,
+      6.37,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.43
+    },
+    {
+     "centre": [
+      77.31,
+      4.45,
+      1.46
+     ],
+     "taille": [
+      0.5,
+      6.37,
+      4.8
+     ],
+     "rot_z": -90.0,
+     "pente": 6.43
+    }
+   ],
+   "longueur": 160.0,
+   "largeur": 8.0,
+   "lod": [
+    {
+     "fichier": "pont_lianes_160_LOD1.glb",
+     "triangles": 2824
+    }
+   ]
+  },
+  {
+   "nom": "radeau_bac",
+   "type": "bac",
+   "fichier": "radeau_bac.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 2948,
+    "Bois": 1416,
+    "Planches": 780,
+    "Corde": 592,
+    "Fer": 160
+   },
+   "taille": [
+    20.0,
+    19.33,
+    6.72
+   ],
+   "emprise": {
+    "min": [
+     -10.0,
+     -10.11,
+     -1.32
+    ],
+    "max": [
+     10.0,
+     9.22,
+     5.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     120,
+     89,
+     62
+    ],
+    "Planches": [
+     169,
+     129,
+     87
+    ],
+    "Corde": [
+     197,
+     169,
+     118
+    ],
+    "Fer": [
+     81,
+     79,
+     80
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     84,
+     62,
+     43
+    ],
+    "Planches": [
+     130,
+     99,
+     68
+    ],
+    "Corde": [
+     152,
+     131,
+     90
+    ],
+    "Fer": [
+     68,
+     66,
+     68
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Planches": "WoodPlanks",
+    "Corde": "Fabric",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Planches": "RF_parquet",
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     -10,
+     0,
+     1.0
+    ],
+    [
+     10,
+     0,
+     1.0
+    ]
+   ],
+   "notes": "Radeau de 20 x 16, pont à z = 1 (eau à z = 0). Avance le long de X ; le câble passe à y = -9,4, z = 4,5. Bouts ouverts pour monter.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -7.9,
+      3.2
+     ],
+     "taille": [
+      18.8,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      7.9,
+      3.2
+     ],
+     "taille": [
+      18.8,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      6.2,
+      1.9
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.6,
+      6.6,
+      1.9
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "taille": [
+      20.0,
+      17.0,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 20.0,
+   "largeur": 16.0,
+   "eau": 0.0,
+   "lod": [
+    {
+     "fichier": "radeau_bac_LOD1.glb",
+     "triangles": 1416
+    }
+   ]
+  },
+  {
+   "nom": "bac_embarcadere_depart",
+   "type": "bac",
+   "fichier": "bac_embarcadere_depart.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 2868,
+    "Planches": 792,
+    "Bois": 1616,
+    "Corde": 364,
+    "Fer": 64,
+    "Glow": 32
+   },
+   "taille": [
+    21.94,
+    18.73,
+    18.6
+   ],
+   "emprise": {
+    "min": [
+     -21.97,
+     -10.33,
+     -10.0
+    ],
+    "max": [
+     -0.03,
+     8.4,
+     8.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     178,
+     134,
+     92
+    ],
+    "Bois": [
+     121,
+     88,
+     62
+    ],
+    "Corde": [
+     204,
+     176,
+     123
+    ],
+    "Fer": [
+     81,
+     78,
+     80
+    ],
+    "Glow": [
+     224,
+     172,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     133,
+     101,
+     69
+    ],
+    "Bois": [
+     87,
+     64,
+     45
+    ],
+    "Corde": [
+     160,
+     138,
+     95
+    ],
+    "Fer": [
+     70,
+     67,
+     68
+    ],
+    "Glow": [
+     197,
+     151,
+     83
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Bois": "Wood",
+    "Corde": "Fabric",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     -22,
+     0,
+     0
+    ]
+   ],
+   "notes": "Embarcadère avec lanterne et caisses : bord du radeau en x = 0, rive en x = -22 (z = 0), pont à z = 1. Celui d'en face se tourne de 180.",
+   "collisions": [
+    {
+     "centre": [
+      -15.0,
+      0.0,
+      -4.8
+     ],
+     "taille": [
+      1.4,
+      15.8,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      0.0,
+      -4.8
+     ],
+     "taille": [
+      1.4,
+      15.8,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.0,
+      0.0,
+      -4.8
+     ],
+     "taille": [
+      1.4,
+      15.8,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.2,
+      -7.9,
+      3.2
+     ],
+     "taille": [
+      15.6,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.2,
+      7.9,
+      3.2
+     ],
+     "taille": [
+      15.6,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -9.4,
+      1.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.6,
+      6.5,
+      2.6
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      0.0,
+      0.3
+     ],
+     "taille": [
+      16.0,
+      17.0,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.92,
+      -0.0,
+      0.01
+     ],
+     "taille": [
+      16.6,
+      6.08,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 9.46
+    }
+   ],
+   "longueur": 22.0,
+   "largeur": 16.0,
+   "eau": 0.0,
+   "lod": [
+    {
+     "fichier": "bac_embarcadere_depart_LOD1.glb",
+     "triangles": 1380
+    }
+   ]
+  },
+  {
+   "nom": "bac_embarcadere_arrivee",
+   "type": "bac",
+   "fichier": "bac_embarcadere_arrivee.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 3216,
+    "Planches": 828,
+    "Bois": 1280,
+    "Corde": 748,
+    "Fer": 360
+   },
+   "taille": [
+    21.94,
+    18.73,
+    15.4
+   ],
+   "emprise": {
+    "min": [
+     -21.97,
+     -10.33,
+     -10.0
+    ],
+    "max": [
+     -0.03,
+     8.4,
+     5.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     182,
+     138,
+     93
+    ],
+    "Bois": [
+     115,
+     86,
+     61
+    ],
+    "Corde": [
+     211,
+     177,
+     121
+    ],
+    "Fer": [
+     70,
+     67,
+     68
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     138,
+     106,
+     72
+    ],
+    "Bois": [
+     88,
+     65,
+     45
+    ],
+    "Corde": [
+     152,
+     130,
+     89
+    ],
+    "Fer": [
+     57,
+     55,
+     56
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Bois": "Wood",
+    "Corde": "Fabric",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "raccords": [
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     -22,
+     0,
+     0
+    ]
+   ],
+   "notes": "Embarcadère avec tonneaux et cordages : bord du radeau en x = 0, rive en x = -22 (z = 0), pont à z = 1. Celui d'en face se tourne de 180.",
+   "collisions": [
+    {
+     "centre": [
+      -15.0,
+      0.0,
+      -4.8
+     ],
+     "taille": [
+      1.4,
+      15.8,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      0.0,
+      -4.8
+     ],
+     "taille": [
+      1.4,
+      15.8,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.0,
+      0.0,
+      -4.8
+     ],
+     "taille": [
+      1.4,
+      15.8,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.2,
+      -7.9,
+      3.2
+     ],
+     "taille": [
+      15.6,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.2,
+      7.9,
+      3.2
+     ],
+     "taille": [
+      15.6,
+      0.7,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -9.4,
+      1.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.0,
+      5.9,
+      2.0
+     ],
+     "taille": [
+      3.6,
+      3.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      0.0,
+      0.3
+     ],
+     "taille": [
+      16.0,
+      17.0,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.92,
+      -0.0,
+      0.01
+     ],
+     "taille": [
+      16.6,
+      6.08,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 9.46
+    }
+   ],
+   "longueur": 22.0,
+   "largeur": 16.0,
+   "eau": 0.0,
+   "lod": [
+    {
+     "fichier": "bac_embarcadere_arrivee_LOD1.glb",
+     "triangles": 1632
+    }
+   ]
+  },
+  {
+   "nom": "bac_cable",
+   "type": "bac",
+   "fichier": "bac_cable.glb",
+   "facade": "-Y",
+   "axe": "X",
+   "visitable": false,
+   "triangles": {
+    "total": 176,
+    "Corde": 176
+   },
+   "taille": [
+    20.02,
+    0.76,
+    0.82
+   ],
+   "emprise": {
+    "min": [
+     -10.01,
+     -9.78,
+     3.89
+    ],
+    "max": [
+     10.01,
+     -9.02,
+     4.71
+    ]
+   },
+   "couleurs_defaut": {
+    "Corde": [
+     211,
+     182,
+     126
+    ]
+   },
+   "couleurs_moyennes": {
+    "Corde": [
+     180,
+     155,
+     108
+    ]
+   },
+   "matieres": {
+    "Corde": "Fabric"
+   },
+   "textures": {},
+   "raccords": [
+    [
+     -10,
+     -9.4,
+     4.5
+    ],
+    [
+     10,
+     -9.4,
+     4.5
+    ]
+   ],
+   "notes": "Tronçon de câble de 20, à y = -9,4, z = 4,5 : répéter entre les deux amarres (aucune collision).",
+   "collisions": [],
+   "longueur": 20.0,
+   "eau": 0.0,
+   "lod": [
+    {
+     "fichier": "bac_cable_LOD1.glb",
+     "triangles": 92
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "bac_cable": {
+  "pieces": 1,
+  "triangles": 176,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bac_cable_LOD1": {
+  "pieces": 1,
+  "triangles": 92,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bac_embarcadere_arrivee": {
+  "pieces": 4,
+  "triangles": 3216,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bac_embarcadere_arrivee_LOD1": {
+  "pieces": 4,
+  "triangles": 1632,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bac_embarcadere_depart": {
+  "pieces": 5,
+  "triangles": 2868,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bac_embarcadere_depart_LOD1": {
+  "pieces": 5,
+  "triangles": 1380,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gue_rampe": {
+  "pieces": 4,
+  "triangles": 1820,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gue_rampe_LOD1": {
+  "pieces": 4,
+  "triangles": 412,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gue_travee": {
+  "pieces": 4,
+  "triangles": 3644,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gue_travee_LOD1": {
+  "pieces": 4,
+  "triangles": 864,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_arc_culee": {
+  "pieces": 2,
+  "triangles": 3996,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_arc_culee_LOD1": {
+  "pieces": 2,
+  "triangles": 584,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_arc_travee": {
+  "pieces": 2,
+  "triangles": 13840,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_arc_travee_LOD1": {
+  "pieces": 2,
+  "triangles": 1192,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "pont_couvert_culee": {
+  "pieces": 6,
+  "triangles": 4388,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_couvert_culee_LOD1": {
+  "pieces": 6,
+  "triangles": 964,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_couvert_travee": {
+  "pieces": 5,
+  "triangles": 8732,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_couvert_travee_LOD1": {
+  "pieces": 5,
+  "triangles": 1236,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_120": {
+  "pieces": 4,
+  "triangles": 7728,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_120_LOD1": {
+  "pieces": 4,
+  "triangles": 2276,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_160": {
+  "pieces": 4,
+  "triangles": 9792,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_160_LOD1": {
+  "pieces": 4,
+  "triangles": 2824,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_40": {
+  "pieces": 4,
+  "triangles": 5136,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_40_LOD1": {
+  "pieces": 4,
+  "triangles": 1276,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_80": {
+  "pieces": 4,
+  "triangles": 8664,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_lianes_80_LOD1": {
+  "pieces": 4,
+  "triangles": 1764,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_120": {
+  "pieces": 2,
+  "triangles": 5728,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_120_LOD1": {
+  "pieces": 1,
+  "triangles": 268,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_160": {
+  "pieces": 2,
+  "triangles": 7632,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_160_LOD1": {
+  "pieces": 1,
+  "triangles": 356,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_40": {
+  "pieces": 2,
+  "triangles": 1920,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_40_LOD1": {
+  "pieces": 1,
+  "triangles": 128,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_80": {
+  "pieces": 2,
+  "triangles": 3824,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_cables_80_LOD1": {
+  "pieces": 1,
+  "triangles": 192,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_pylone": {
+  "pieces": 5,
+  "triangles": 5156,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pont_suspendu_pylone_LOD1": {
+  "pieces": 5,
+  "triangles": 1488,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "pont_suspendu_travee": {
+  "pieces": 2,
+  "triangles": 1364,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "pont_suspendu_travee_LOD1": {
+  "pieces": 2,
+  "triangles": 684,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "radeau_bac": {
+  "pieces": 4,
+  "triangles": 2948,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "radeau_bac_LOD1": {
+  "pieces": 4,
+  "triangles": 1416,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}
