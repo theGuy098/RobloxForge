@@ -1,6 +1,27 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Réparations : Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "anse_maison_1",
+   "anse_maison_2",
+   "anse_maison_5",
+   "anse_fumoir",
+   "anse_chapelle",
+   "anse_sechoir_poisson",
+   "anse_sechoir_filets",
+   "anse_dune_a",
+   "anse_dune_b"
+  ],
+  "apercus": [
+   "reparations.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Réparations : Cruxmont et immeubles d'Auréval",
   "domaine": "braise_cruxmont",
   "modeles": [
@@ -1587,27 +1608,6 @@
   ],
   "date": "23/12",
   "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
- },
- {
-  "statut": "À CORRIGER",
-  "lot": "Mareval et Anse aux Mouettes",
-  "domaine": "cote_port",
-  "modeles": [
-   "anse_chapelle",
-   "anse_dune_a",
-   "anse_dune_b",
-   "anse_fumoir",
-   "anse_maison_1",
-   "anse_maison_2",
-   "anse_maison_5",
-   "anse_sechoir_filets",
-   "anse_sechoir_poisson"
-  ],
-  "apercus": [
-   "cote_port_planche.png"
-  ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
  },
  {
   "statut": "PRÊT",
