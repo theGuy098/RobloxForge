@@ -435,6 +435,34 @@
  },
  {
   "statut": "PRÊT",
+  "lot": "Arbres et plantes des régions : désert, steppes, jungle, marais, braise, confins",
+  "domaine": "arbres_regions",
+  "modeles": [
+   "palmier_dattier",
+   "palmier_penche",
+   "cypres_fin",
+   "acacia_parasol",
+   "acacia_bas",
+   "arbre_contreforts",
+   "fromager_lianes",
+   "bambous_geants",
+   "bambous_petits",
+   "paletuvier",
+   "arbre_marais_mousses",
+   "nenuphars",
+   "joncs_iris",
+   "arbre_brule",
+   "souche_brulee",
+   "arbre_corrompu"
+  ],
+  "apercus": [
+   "arbres_regions.png"
+  ],
+  "date": "28/12",
+  "note": "texture rameaux_e.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Navires et barques de Mareval et de Croquevase",
   "domaine": "navires",
   "modeles": [

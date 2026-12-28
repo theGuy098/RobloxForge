@@ -1,0 +1,298 @@
+{
+ "acacia_bas": {
+  "pieces": 4,
+  "triangles": 5356,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "acacia_bas_LOD1": {
+  "pieces": 4,
+  "triangles": 948,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "acacia_bas_LOD2": {
+  "pieces": 3,
+  "triangles": 208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "acacia_parasol": {
+  "pieces": 4,
+  "triangles": 8624,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "acacia_parasol_LOD1": {
+  "pieces": 4,
+  "triangles": 1598,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "acacia_parasol_LOD2": {
+  "pieces": 3,
+  "triangles": 344,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_brule": {
+  "pieces": 2,
+  "triangles": 8432,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "arbre_brule_LOD1": {
+  "pieces": 2,
+  "triangles": 1578,
+  "envers": 0.0018,
+  "erreurs": []
+ },
+ "arbre_brule_LOD2": {
+  "pieces": 2,
+  "triangles": 346,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "arbre_contreforts": {
+  "pieces": 5,
+  "triangles": 8698,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "arbre_contreforts_LOD1": {
+  "pieces": 5,
+  "triangles": 1616,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "arbre_contreforts_LOD2": {
+  "pieces": 3,
+  "triangles": 416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_corrompu": {
+  "pieces": 5,
+  "triangles": 7648,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "arbre_corrompu_LOD1": {
+  "pieces": 5,
+  "triangles": 1580,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "arbre_corrompu_LOD2": {
+  "pieces": 4,
+  "triangles": 290,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "arbre_marais_mousses": {
+  "pieces": 5,
+  "triangles": 7276,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_marais_mousses_LOD1": {
+  "pieces": 5,
+  "triangles": 1300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_marais_mousses_LOD2": {
+  "pieces": 4,
+  "triangles": 294,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bambous_geants": {
+  "pieces": 4,
+  "triangles": 7660,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "bambous_geants_LOD1": {
+  "pieces": 4,
+  "triangles": 868,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "bambous_geants_LOD2": {
+  "pieces": 3,
+  "triangles": 232,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "bambous_petits": {
+  "pieces": 4,
+  "triangles": 5510,
+  "envers": 0.0048,
+  "erreurs": [
+   "envers visible 0.5% vers x=0 y=-0 z=5"
+  ]
+ },
+ "bambous_petits_LOD1": {
+  "pieces": 4,
+  "triangles": 1000,
+  "envers": 0.0034,
+  "erreurs": []
+ },
+ "bambous_petits_LOD2": {
+  "pieces": 3,
+  "triangles": 290,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "cypres_fin": {
+  "pieces": 4,
+  "triangles": 5484,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "cypres_fin_LOD1": {
+  "pieces": 4,
+  "triangles": 916,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "cypres_fin_LOD2": {
+  "pieces": 3,
+  "triangles": 212,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "fromager_lianes": {
+  "pieces": 5,
+  "triangles": 8692,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fromager_lianes_LOD1": {
+  "pieces": 5,
+  "triangles": 1648,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fromager_lianes_LOD2": {
+  "pieces": 4,
+  "triangles": 420,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "joncs_iris": {
+  "pieces": 8,
+  "triangles": 4182,
+  "envers": 0.01,
+  "erreurs": [
+   "envers visible 1.0% vers x=-2 y=2 z=1"
+  ]
+ },
+ "joncs_iris_LOD1": {
+  "pieces": 8,
+  "triangles": 906,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "joncs_iris_LOD2": {
+  "pieces": 8,
+  "triangles": 316,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "nenuphars": {
+  "pieces": 7,
+  "triangles": 3588,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "nenuphars_LOD1": {
+  "pieces": 5,
+  "triangles": 720,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "nenuphars_LOD2": {
+  "pieces": 5,
+  "triangles": 88,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "paletuvier": {
+  "pieces": 4,
+  "triangles": 5638,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "paletuvier_LOD1": {
+  "pieces": 4,
+  "triangles": 1152,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "paletuvier_LOD2": {
+  "pieces": 3,
+  "triangles": 264,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "palmier_dattier": {
+  "pieces": 6,
+  "triangles": 8850,
+  "envers": 0.0056,
+  "erreurs": [
+   "envers visible 0.6% vers x=0 y=-1 z=26"
+  ]
+ },
+ "palmier_dattier_LOD1": {
+  "pieces": 6,
+  "triangles": 1232,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "palmier_dattier_LOD2": {
+  "pieces": 5,
+  "triangles": 208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "palmier_penche": {
+  "pieces": 6,
+  "triangles": 8850,
+  "envers": 0.0097,
+  "erreurs": [
+   "envers visible 1.0% vers x=9 y=0 z=21"
+  ]
+ },
+ "palmier_penche_LOD1": {
+  "pieces": 6,
+  "triangles": 1232,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "palmier_penche_LOD2": {
+  "pieces": 5,
+  "triangles": 208,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "souche_brulee": {
+  "pieces": 2,
+  "triangles": 4274,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "souche_brulee_LOD1": {
+  "pieces": 2,
+  "triangles": 892,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "souche_brulee_LOD2": {
+  "pieces": 2,
+  "triangles": 282,
+  "envers": 0.0001,
+  "erreurs": []
+ }
+}
