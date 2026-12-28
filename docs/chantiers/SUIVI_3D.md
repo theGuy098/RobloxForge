@@ -7,6 +7,7 @@ Dossier : `art/export/carte/`. Triangles : somme des modèles complets, sans les
 
 | État | Lot | Fichiers | Modèles | Triangles | Aperçus | Date | Note |
 |---|---|---|---|---|---|---|---|
+| **PRÊT** | Selvent : neuf autres tentes et yourtes | `selvent/` : `selvent_yourte_auvent`, `selvent_sellier`, `selvent_feutrier`, `selvent_tente_perches`, `selvent_tente_longue`, `tente_des_contes`, `yourte_blanche_interieur`, `yourte_blanche`, `selvent_yourte_guerrier`, `selvent_sechoir_viande` | 10 | 75 k | [1](../../art/preview/carte/selvent_lot4.png) | 28/12 | jamais vu dans Roblox |
 | **PRÊT** | Buissons et massifs : 16 modèles | `buissons_pre/` : `buisson_rond_a`, `buisson_rond_b`, `buisson_haut`, `noisetier`, `ronces_mures`, `genet`, `hortensia`, `rosier_eglantine`, `fougere_massif_a`, `fougere_massif_b`, `houx_givre`, `buisson_sec_steppe`, `epineux_desert`, `massif_jungle`, `buisson_corrompu`, `haie_taillee` | 16 | 16 k | [1](../../art/preview/carte/buissons_pre.png) | 28/12 | texture buissons_pre.png à envoyer ; jamais vu dans Roblox |
 | **PRÊT** | Selvent complétée : enclos de clan | `selvent/` : `selvent_enclos_clan` | 1 | 8 k | [1](../../art/preview/carte/cantelame_lot3.png) | 28/12 | jamais vu dans Roblox |
 | **PRÊT** | Cantelame complétée : maison à cour, parc des dromadaires, souk refermé | `cantelame/` : `cantelame_maison_cour`, `cantelame_maison_cour_porte`, `parc_des_dromadaires`, `souk_des_lentilles`, `souk_des_lentilles_etals` | 5 | 81 k | [1](../../art/preview/carte/cantelame_lot3.png) | 28/12 | jamais vu dans Roblox |

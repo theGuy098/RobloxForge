@@ -1,6 +1,28 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Selvent : neuf autres tentes et yourtes",
+  "domaine": "selvent",
+  "modeles": [
+   "selvent_yourte_auvent",
+   "selvent_sellier",
+   "selvent_feutrier",
+   "selvent_tente_perches",
+   "selvent_tente_longue",
+   "tente_des_contes",
+   "yourte_blanche_interieur",
+   "yourte_blanche",
+   "selvent_yourte_guerrier",
+   "selvent_sechoir_viande"
+  ],
+  "apercus": [
+   "selvent_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Buissons et massifs : 16 modèles",
   "domaine": "buissons_pre",
   "modeles": [

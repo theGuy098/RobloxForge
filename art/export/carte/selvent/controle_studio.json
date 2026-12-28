@@ -179,6 +179,84 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "selvent_feutrier": {
+  "pieces": 5,
+  "triangles": 8292,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_feutrier_LOD1": {
+  "pieces": 4,
+  "triangles": 2732,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_feutrier_LOD2": {
+  "pieces": 4,
+  "triangles": 492,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_sechoir_viande": {
+  "pieces": 4,
+  "triangles": 4032,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "selvent_sechoir_viande_LOD1": {
+  "pieces": 3,
+  "triangles": 1324,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_sechoir_viande_LOD2": {
+  "pieces": 1,
+  "triangles": 296,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "selvent_sellier": {
+  "pieces": 5,
+  "triangles": 4922,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "selvent_sellier_LOD1": {
+  "pieces": 4,
+  "triangles": 1624,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "selvent_sellier_LOD2": {
+  "pieces": 3,
+  "triangles": 296,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_longue": {
+  "pieces": 5,
+  "triangles": 5172,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_longue_LOD1": {
+  "pieces": 3,
+  "triangles": 1700,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_longue_LOD2": {
+  "pieces": 3,
+  "triangles": 308,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "selvent_tente_longue_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0016,
+  "erreurs": []
+ },
  "selvent_tente_noire": {
   "pieces": 5,
   "triangles": 6388,
@@ -198,6 +276,30 @@
   "erreurs": []
  },
  "selvent_tente_noire_porte": {
+  "pieces": 4,
+  "triangles": 448,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_perches": {
+  "pieces": 4,
+  "triangles": 4184,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_perches_LOD1": {
+  "pieces": 4,
+  "triangles": 1372,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_perches_LOD2": {
+  "pieces": 3,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_perches_porte": {
   "pieces": 4,
   "triangles": 448,
   "envers": 0.0,
@@ -225,6 +327,30 @@
   "pieces": 4,
   "triangles": 448,
   "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_auvent": {
+  "pieces": 6,
+  "triangles": 9446,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_auvent_LOD1": {
+  "pieces": 6,
+  "triangles": 3112,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_auvent_LOD2": {
+  "pieces": 4,
+  "triangles": 564,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_auvent_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0016,
   "erreurs": []
  },
  "selvent_yourte_chef": {
@@ -323,6 +449,48 @@
   "envers": 0.0016,
   "erreurs": []
  },
+ "selvent_yourte_guerrier": {
+  "pieces": 5,
+  "triangles": 9676,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_guerrier_LOD1": {
+  "pieces": 5,
+  "triangles": 3192,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_guerrier_LOD2": {
+  "pieces": 3,
+  "triangles": 580,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_guerrier_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "tente_des_contes": {
+  "pieces": 7,
+  "triangles": 8558,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "tente_des_contes_LOD1": {
+  "pieces": 6,
+  "triangles": 2824,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "tente_des_contes_LOD2": {
+  "pieces": 3,
+  "triangles": 508,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "tour_de_guet_pliante": {
   "pieces": 8,
   "triangles": 8660,
@@ -339,6 +507,42 @@
   "pieces": 2,
   "triangles": 516,
   "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_blanche": {
+  "pieces": 4,
+  "triangles": 7444,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_blanche_LOD1": {
+  "pieces": 4,
+  "triangles": 2456,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_blanche_LOD2": {
+  "pieces": 3,
+  "triangles": 444,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_blanche_interieur": {
+  "pieces": 7,
+  "triangles": 13670,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_blanche_interieur_LOD1": {
+  "pieces": 7,
+  "triangles": 4784,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_blanche_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0016,
   "erreurs": []
  },
  "yourte_du_serment": {
