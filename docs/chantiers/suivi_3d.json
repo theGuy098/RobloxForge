@@ -1,6 +1,42 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "24 meubles pour les maisons des six villes",
+  "domaine": "meubles_villes",
+  "modeles": [
+   "comptoir_bois",
+   "etagere_taverne",
+   "etagere_marchandises",
+   "etagere_fioles",
+   "armoire_chene",
+   "vaisselier",
+   "lit_bois",
+   "lit_fourrures",
+   "couchage_feutre",
+   "banquette_coussins",
+   "hamac_liane",
+   "lit_roseaux",
+   "poele_fonte",
+   "foyer_marmite",
+   "coffre_ferre",
+   "coffre_peint",
+   "table_ronde",
+   "chaise_bois",
+   "table_basse_plateau",
+   "tapis_tisse",
+   "tapis_feutre",
+   "vaisselle_table",
+   "jarres_provisions",
+   "pupitre_ecriture"
+  ],
+  "apercus": [
+   "meubles_villes.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Quai nu et mur de soutènement de 24",
   "domaine": "ouvrages",
   "modeles": [

@@ -1,0 +1,290 @@
+{
+ "armoire_chene": {
+  "pieces": 2,
+  "triangles": 736,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "armoire_chene_LOD1": {
+  "pieces": 2,
+  "triangles": 258,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "banquette_coussins": {
+  "pieces": 2,
+  "triangles": 894,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "banquette_coussins_LOD1": {
+  "pieces": 2,
+  "triangles": 399,
+  "envers": 0.0018,
+  "erreurs": []
+ },
+ "chaise_bois": {
+  "pieces": 2,
+  "triangles": 447,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "chaise_bois_LOD1": {
+  "pieces": 2,
+  "triangles": 196,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "coffre_ferre": {
+  "pieces": 2,
+  "triangles": 494,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "coffre_ferre_LOD1": {
+  "pieces": 2,
+  "triangles": 180,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "coffre_peint": {
+  "pieces": 3,
+  "triangles": 546,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "coffre_peint_LOD1": {
+  "pieces": 3,
+  "triangles": 242,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "comptoir_bois": {
+  "pieces": 2,
+  "triangles": 610,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "comptoir_bois_LOD1": {
+  "pieces": 2,
+  "triangles": 212,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "couchage_feutre": {
+  "pieces": 2,
+  "triangles": 763,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "couchage_feutre_LOD1": {
+  "pieces": 2,
+  "triangles": 342,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "etagere_fioles": {
+  "pieces": 4,
+  "triangles": 2125,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "etagere_fioles_LOD1": {
+  "pieces": 3,
+  "triangles": 951,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "etagere_marchandises": {
+  "pieces": 4,
+  "triangles": 1496,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "etagere_marchandises_LOD1": {
+  "pieces": 3,
+  "triangles": 647,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "etagere_taverne": {
+  "pieces": 4,
+  "triangles": 2485,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "etagere_taverne_LOD1": {
+  "pieces": 3,
+  "triangles": 1117,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "foyer_marmite": {
+  "pieces": 4,
+  "triangles": 808,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "foyer_marmite_LOD1": {
+  "pieces": 3,
+  "triangles": 360,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hamac_liane": {
+  "pieces": 3,
+  "triangles": 899,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hamac_liane_LOD1": {
+  "pieces": 3,
+  "triangles": 402,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "jarres_provisions": {
+  "pieces": 3,
+  "triangles": 1192,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "jarres_provisions_LOD1": {
+  "pieces": 3,
+  "triangles": 521,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lit_bois": {
+  "pieces": 2,
+  "triangles": 546,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lit_bois_LOD1": {
+  "pieces": 2,
+  "triangles": 245,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lit_fourrures": {
+  "pieces": 2,
+  "triangles": 683,
+  "envers": 0.003,
+  "erreurs": []
+ },
+ "lit_fourrures_LOD1": {
+  "pieces": 2,
+  "triangles": 304,
+  "envers": 0.0037,
+  "erreurs": []
+ },
+ "lit_roseaux": {
+  "pieces": 3,
+  "triangles": 987,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "lit_roseaux_LOD1": {
+  "pieces": 3,
+  "triangles": 441,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "poele_fonte": {
+  "pieces": 3,
+  "triangles": 1190,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "poele_fonte_LOD1": {
+  "pieces": 3,
+  "triangles": 528,
+  "envers": 0.0054,
+  "erreurs": []
+ },
+ "pupitre_ecriture": {
+  "pieces": 4,
+  "triangles": 744,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "pupitre_ecriture_LOD1": {
+  "pieces": 2,
+  "triangles": 326,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "table_basse_plateau": {
+  "pieces": 4,
+  "triangles": 1320,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "table_basse_plateau_LOD1": {
+  "pieces": 4,
+  "triangles": 594,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "table_ronde": {
+  "pieces": 2,
+  "triangles": 859,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "table_ronde_LOD1": {
+  "pieces": 1,
+  "triangles": 330,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tapis_feutre": {
+  "pieces": 1,
+  "triangles": 859,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tapis_feutre_LOD1": {
+  "pieces": 1,
+  "triangles": 386,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tapis_tisse": {
+  "pieces": 1,
+  "triangles": 461,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "tapis_tisse_LOD1": {
+  "pieces": 1,
+  "triangles": 202,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "vaisselier": {
+  "pieces": 3,
+  "triangles": 2457,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "vaisselier_LOD1": {
+  "pieces": 2,
+  "triangles": 1080,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "vaisselle_table": {
+  "pieces": 3,
+  "triangles": 1403,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "vaisselle_table_LOD1": {
+  "pieces": 3,
+  "triangles": 630,
+  "envers": 0.0017,
+  "erreurs": []
+ }
+}
