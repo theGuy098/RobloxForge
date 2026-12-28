@@ -1,4 +1,82 @@
 {
+ "bureau_inscription": {
+  "pieces": 8,
+  "triangles": 6470,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "bureau_inscription_LOD1": {
+  "pieces": 8,
+  "triangles": 2265,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "bureau_inscription_LOD2": {
+  "pieces": 6,
+  "triangles": 640,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "bureau_inscription_interieur": {
+  "pieces": 8,
+  "triangles": 9682,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bureau_inscription_porte_droit": {
+  "pieces": 2,
+  "triangles": 208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bureau_inscription_porte_gauche": {
+  "pieces": 2,
+  "triangles": 208,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "corps_de_garde_aureval": {
+  "pieces": 7,
+  "triangles": 4698,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "corps_de_garde_aureval_LOD1": {
+  "pieces": 7,
+  "triangles": 1749,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "corps_de_garde_aureval_LOD2": {
+  "pieces": 6,
+  "triangles": 465,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "corps_de_garde_aureval_interieur": {
+  "pieces": 8,
+  "triangles": 5793,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "corps_de_garde_aureval_porte_cellule": {
+  "pieces": 1,
+  "triangles": 208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "corps_de_garde_aureval_porte_droit": {
+  "pieces": 2,
+  "triangles": 208,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "corps_de_garde_aureval_porte_gauche": {
+  "pieces": 2,
+  "triangles": 208,
+  "envers": 0.0003,
+  "erreurs": []
+ },
  "muraille_angle": {
   "pieces": 4,
   "triangles": 3494,
@@ -51,6 +129,114 @@
   "pieces": 2,
   "triangles": 656,
   "envers": 0.0035,
+  "erreurs": []
+ },
+ "porte_nord_LOD1": {
+  "pieces": 7,
+  "triangles": 7317,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "porte_nord_LOD2": {
+  "pieces": 7,
+  "triangles": 2200,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "porte_nord_bas": {
+  "pieces": 7,
+  "triangles": 7941,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "porte_nord_haut": {
+  "pieces": 8,
+  "triangles": 7288,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "porte_nord_herse_basse": {
+  "pieces": 3,
+  "triangles": 272,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "porte_nord_herse_haute": {
+  "pieces": 2,
+  "triangles": 172,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "porte_nord_vantail_droit": {
+  "pieces": 3,
+  "triangles": 416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_nord_vantail_gauche": {
+  "pieces": 3,
+  "triangles": 416,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "porte_ouest_LOD1": {
+  "pieces": 7,
+  "triangles": 7870,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "porte_ouest_LOD2": {
+  "pieces": 6,
+  "triangles": 2200,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "porte_ouest_bas": {
+  "pieces": 8,
+  "triangles": 14417,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "porte_ouest_haut": {
+  "pieces": 8,
+  "triangles": 4574,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "porte_ouest_herse_droit": {
+  "pieces": 3,
+  "triangles": 288,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_ouest_herse_gauche": {
+  "pieces": 3,
+  "triangles": 288,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_ouest_vantail_droit_droit": {
+  "pieces": 3,
+  "triangles": 416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_ouest_vantail_droit_gauche": {
+  "pieces": 3,
+  "triangles": 416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_ouest_vantail_gauche_droit": {
+  "pieces": 3,
+  "triangles": 416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_ouest_vantail_gauche_gauche": {
+  "pieces": 3,
+  "triangles": 416,
+  "envers": 0.0,
   "erreurs": []
  },
  "porte_sud_LOD1": {

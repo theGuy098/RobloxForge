@@ -1,6 +1,41 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Auréval : portes nord et ouest, corps de garde et bureau d'inscription",
+  "domaine": "aureval_portes",
+  "modeles": [
+   "porte_nord_bas",
+   "porte_nord_haut",
+   "porte_ouest_bas",
+   "porte_ouest_haut",
+   "porte_nord_vantail_gauche",
+   "porte_ouest_vantail_gauche_gauche",
+   "porte_ouest_vantail_droit_gauche",
+   "porte_nord_vantail_droit",
+   "porte_ouest_vantail_gauche_droit",
+   "porte_ouest_vantail_droit_droit",
+   "porte_nord_herse_basse",
+   "porte_nord_herse_haute",
+   "porte_ouest_herse_gauche",
+   "porte_ouest_herse_droit",
+   "corps_de_garde_aureval",
+   "corps_de_garde_aureval_interieur",
+   "corps_de_garde_aureval_porte_gauche",
+   "corps_de_garde_aureval_porte_droit",
+   "corps_de_garde_aureval_porte_cellule",
+   "bureau_inscription",
+   "bureau_inscription_interieur",
+   "bureau_inscription_porte_gauche",
+   "bureau_inscription_porte_droit"
+  ],
+  "apercus": [
+   "aureval_portes_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Ruines, épaves et vestiges de géants : 24 modèles",
   "domaine": "ruines_champs",
   "modeles": [

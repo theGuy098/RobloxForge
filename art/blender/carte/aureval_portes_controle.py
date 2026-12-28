@@ -173,12 +173,11 @@ def main():
             G[n] = {k: v @ M.T + t for k, v in lire(os.path.join(DOS, m[n]["fichier"])).items()}
         tout = np.concatenate([echantillons(t, .35) for g in G.values() for t in g.values()])
         # 1. passages : couloir libre, dans les formes et dans les boîtes
-        P = E.get("passage")
-        if P:
-            w, h, (y0, y1) = P["largeur"] / 2, P["hauteur"], P["y"]
+        for P in E.get("passages") or [q for q in [E.get("passage")] if q]:
+            w, h, (y0, y1), cx = P["largeur"] / 2, P["hauteur"], P["y"], P.get("x", 0.0)
             zmax = P.get("naissance", h)
-            k = (np.abs(tout[:, 0]) < w - .02) & (tout[:, 1] > y0) & (tout[:, 1] < y1) & (tout[:, 2] > .75) & (tout[:, 2] < h)
-            sous = tout[k]
+            k = (np.abs(tout[:, 0] - cx) < w - .02) & (tout[:, 1] > y0) & (tout[:, 1] < y1) & (tout[:, 2] > .75) & (tout[:, 2] < h)
+            sous = tout[k] - [cx, 0, 0]
             gab = P.get("gabarit")                            # gabarit d'arche : demi-largeur admise à la hauteur z
             if gab and len(sous):
                 sous = sous[np.abs(sous[:, 0]) < np.interp(sous[:, 2], [q[0] for q in gab], [q[1] for q in gab]) - .05]
@@ -187,6 +186,7 @@ def main():
             g = np.stack(np.meshgrid(np.linspace(-w, w, 27), np.arange(y0, y1, 1.0), np.arange(1.0, h, 1.5), indexing="ij"), -1).reshape(-1, 3)
             if gab:
                 g = g[np.abs(g[:, 0]) < np.interp(g[:, 2], [q[0] for q in gab], [q[1] for q in gab]) - .05]
+            g = g + [cx, 0, 0]
             q = distance(g, boites) < -.05
             if q.any():
                 err.append(f"passage bouché par une boîte vers {g[q][0].round(1).tolist()}")
@@ -202,6 +202,15 @@ def main():
                 if s > 1.6:
                     err.append(f"point {n} {p} non atteint (écart {s:.1f})")
             par["parcours"] = f"{len(vu)} places, {len(pts)} points"
+        if E.get("points_hauts"):                                  # niveaux sans escalier depuis le sol : départ au premier point
+            pts = list(E["points_hauts"].items())
+            vu2 = Monde(boites).parcours(pts[0][1], E.get("borne", (90, 80)))
+            W = np.array([(i * PAS, j * PAS, h) for i, j, h in vu2]) if vu2 else np.zeros((0, 3))
+            for n, p in pts:
+                s = np.linalg.norm(W - np.array(p), axis=1).min() if len(W) else 99
+                if s > 1.6:
+                    err.append(f"point haut {n} {p} non atteint (écart {s:.1f})")
+            par["parcours_haut"] = f"{len(vu2)} places, {len(pts)} points"
         # 3. solidité : la matière dure est à moins d'un stud d'une boîte ; et à portée du joueur
         P_ = np.concatenate([echantillons(t) for n in fixes for k, t in G[n].items() if k not in MOUS])
         P_ = P_[P_[:, 2] > .4]

@@ -1,6 +1,6 @@
 # Portes et enceinte d'Auréval
 
-Faits : lot 1 (**porte sud**) et lot 3 (**muraille** : travée, angle, tour). Restent : bureau d'inscription, corps de garde, portes nord et ouest, halle.
+Faits : lot 1 (**porte sud**) lot 3 (**muraille**) et lot 4 (**portes nord et ouest, corps de garde, bureau d'inscription**, voir plus bas). Reste : la halle.
 
 ## État (27/12)
 - Porte sud exportée avec ses versions lointaines ; muraille exportée. `aureval_portes_controle.py` : 4 ensembles sans erreur ; `controle_studio.py -- aureval_portes` : 0 ; `verifier_faces.py` sur tous les GLB : 0 objet au-dessus de 0,4 %.
@@ -58,3 +58,21 @@ Parcours : sol, porte de la tour droite côté ville, 48 marches, salle des treu
 - Les textures `RF_*` sont projetées en boîte dans l'aperçu ; il n'y a pas d'UV dans les GLB.
 - Les deux volets de la herse coulissent dans une rainure ; le mécanisme des treuils n'est pas animé.
 - La place des autres portes et la forme de l'enceinte ne sont écrites nulle part.
+
+## Lot 4 (`aureval_portes_lot2.py` ; `aureval_portes_autres.py` le déclare à `aureval_portes.py`)
+Emprises choisies ici (aucune n'était écrite). Raccords des portes à x = ±64, `profil_mur`, chemin de ronde à 48.
+| Ensemble | Emprise (studs) | Passage libre | Triangles |
+|---|---|---|---|
+| `porte_nord` | 128 x 45, haut 152 | 20 x 22 (28 au milieu) | 16 505 |
+| `porte_ouest` | 128 x 42, haut 77 | deux de 18 x 20, x = ±13 | 21 231 |
+| `corps_de_garde_aureval` | 34 x 26 | porte 9 x 12, cellule 6 x 9 | 4 698 + 5 793 intérieur |
+| `bureau_inscription` | 44 x 36 | porte 10 x 14 | 6 470 + 9 682 intérieur |
+
+- Portes : `_bas` et `_haut` au même point ; vantaux et herses à part (`portes`, `mobiles`) ; `_LOD1`, `_LOD2` en un fichier.
+- Bâtiments : extérieur (avec LOD) et `_interieur` au même point, socle de 3 studs, plancher à z = 0,5 ; battants à part, livrés ouverts.
+- Manifeste : `points` (au sol), `points_hauts` (chemin de ronde, galerie), `assises`, `lumieres` par modèle, `passages` (porte ouest).
+- Relancer : `sh tools/blender/file4.sh art/blender/carte/aureval_portes_lot2.py --` ; planche : ajouter `--planche lot2`.
+- Contrôles : `aureval_portes_controle.py` (lit désormais `passages` et `points_hauts`), `controle_studio.py`, `verifier_faces.py` : 0 erreur.
+- Limites : rien d'essayé dans Studio. Aucun escalier du sol au chemin de ronde dans les portes nord et ouest (le parcours
+  haut part du chemin de ronde ; la montée reste celle de la porte sud). Tours nord et tourelles ouest pleines.
+
