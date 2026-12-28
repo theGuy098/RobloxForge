@@ -35,9 +35,12 @@ def cour(m):
     C.bloc(m, N_, 0, 20.5, dict(S=f((-5, 5), 4.0) + f((-5, 5), 11.0) + f((-12, 12), 15.0), N=f((0,), 12.0)), cle="Rose", briques=.03)
     C.bloc(m, E_, 0, 18.5, dict(E=f((0,), 4.5) + f((-4, 4), 11.5), O=f((-3, 3), 4.0) + f((0,), 11.0)), briques=.03, sauf="SN", angles=False)
     C.bloc(m, O_, 0, 18.5, dict(O=f((0,), 4.5) + f((-4, 4), 11.5), E=f((-3, 3), 4.0) + f((0,), 11.0)), briques=.03, sauf="SN", angles=False)
-    for b, z, cotes in ((S_, 16.0, "SENO"), (N_, 20.5, "SENO"), (E_, 18.5, "EO"), (O_, 18.5, "EO")):
+    for b, z, cotes in ((S_, 16.0, "SENO"), (N_, 20.5, "SENO"), (E_, 18.5, "SEO"), (O_, 18.5, "SEO")):
         C.corniche(m, b, z, True, cotes=cotes)
         C.parapet(m, b, z + .4, 1.5, merlons=False, trous=[(c, -99, 99) for c in "SN" if c not in cotes])
+    for b in (E_, O_):                                       # pignons sud : les ailes dépassent le corps de façade
+        with m.cote(b, "S") as d:
+            C.mur_perce(m, d, 15.9, 18.5, .9, (), "Wall", "WallB", False, 0, False)
     # galerie de cèdre autour de la cour
     z = 10.2
     for rz, lg in ((0, 8.5), (180, 8.5), (90, 8.5), (-90, 8.5)):

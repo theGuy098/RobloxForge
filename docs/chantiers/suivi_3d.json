@@ -1,6 +1,47 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Cantelame : fentes des terrasses refermées sur 26 modèles",
+  "domaine": "cantelame",
+  "modeles": [
+   "atelier_mina",
+   "cantelame_echoppe",
+   "cantelame_maison_angle",
+   "cantelame_maison_arcade",
+   "cantelame_maison_badgir",
+   "cantelame_maison_colombier",
+   "cantelame_maison_cour",
+   "cantelame_maison_double",
+   "cantelame_maison_ecrasee",
+   "cantelame_maison_graveur",
+   "cantelame_maison_marchand",
+   "cantelame_maison_moucharabieh",
+   "cantelame_maison_porteur",
+   "cantelame_maison_terrasse",
+   "cantelame_maison_tour",
+   "cantelame_maison_verrier",
+   "caravanserail_cantelame",
+   "citerne_aux_marches",
+   "comptoir_de_l_eau",
+   "forge_cantelame",
+   "maison_de_la_huitieme_heure",
+   "maison_des_ombres",
+   "porte_des_dunes",
+   "porte_du_pont",
+   "souk_des_lentilles",
+   "tour_de_midi_sommet"
+  ],
+  "apercus": [
+   "cantelame_lot1.png",
+   "cantelame_lot2.png",
+   "cantelame_lot3.png",
+   "cantelame_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Croquevase complète : huit maisons, dépendances et maison des draps",
   "domaine": "croquevase",
   "modeles": [
@@ -174,26 +215,16 @@
   "lot": "Cantelame : sept autres maisons et trois lieux",
   "domaine": "cantelame",
   "modeles": [
-   "cantelame_maison_angle",
    "cantelame_maison_angle_porte",
-   "cantelame_maison_arcade",
    "cantelame_maison_arcade_porte",
-   "cantelame_maison_badgir",
    "cantelame_maison_badgir_porte",
-   "cantelame_maison_colombier",
    "cantelame_maison_colombier_porte",
-   "cantelame_maison_ecrasee",
    "cantelame_maison_ecrasee_porte",
-   "cantelame_maison_marchand",
    "cantelame_maison_marchand_porte",
-   "cantelame_maison_porteur",
    "cantelame_maison_porteur_porte",
-   "comptoir_de_l_eau",
    "comptoir_de_l_eau_interieur",
    "comptoir_de_l_eau_porte",
-   "maison_des_ombres",
-   "maison_des_ombres_porte",
-   "porte_des_dunes"
+   "maison_des_ombres_porte"
   ],
   "apercus": [
    "cantelame_lot4.png"
@@ -269,10 +300,8 @@
   "lot": "Cantelame complétée : maison à cour, parc des dromadaires, souk refermé",
   "domaine": "cantelame",
   "modeles": [
-   "cantelame_maison_cour",
    "cantelame_maison_cour_porte",
    "parc_des_dromadaires",
-   "souk_des_lentilles",
    "souk_des_lentilles_etals"
   ],
   "apercus": [
@@ -358,40 +387,26 @@
   "lot": "Cantelame : 7 maisons et 8 lieux de la ville du désert",
   "domaine": "cantelame",
   "modeles": [
-   "atelier_mina",
    "atelier_mina_interieur",
    "atelier_mina_porte",
-   "cantelame_echoppe",
    "cantelame_echoppe_interieur",
    "cantelame_echoppe_porte",
-   "cantelame_maison_double",
    "cantelame_maison_double_porte_est",
    "cantelame_maison_double_porte_ouest",
-   "cantelame_maison_graveur",
    "cantelame_maison_graveur_porte",
-   "cantelame_maison_moucharabieh",
    "cantelame_maison_moucharabieh_porte",
-   "cantelame_maison_terrasse",
    "cantelame_maison_terrasse_interieur",
    "cantelame_maison_terrasse_porte",
-   "cantelame_maison_tour",
    "cantelame_maison_tour_porte",
-   "cantelame_maison_verrier",
    "cantelame_maison_verrier_porte",
-   "caravanserail_cantelame",
    "caravanserail_cantelame_galeries",
    "caravanserail_cantelame_porte_droit",
    "caravanserail_cantelame_porte_gauche",
-   "citerne_aux_marches",
-   "forge_cantelame",
    "forge_cantelame_porte",
-   "maison_de_la_huitieme_heure",
    "maison_de_la_huitieme_heure_porte",
-   "porte_du_pont",
    "tour_de_midi",
    "tour_de_midi_interieur",
-   "tour_de_midi_porte",
-   "tour_de_midi_sommet"
+   "tour_de_midi_porte"
   ],
   "apercus": [
    "cantelame_lot1.png",

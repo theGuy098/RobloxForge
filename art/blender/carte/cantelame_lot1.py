@@ -273,7 +273,7 @@ def bloc(m, boite, z0, z1, ouv=None, t=1.2, creux=False, cle="Wall", briques=.14
         for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
             m.tour(cle, [(.85, z0 - (3 if z0 == 0 else 0)), (.62, z1 * .97 + .1), (.5, z1 + .05)], 8, x + (.3 if x == x0 else -.3), y + (.3 if y == y0 else -.3), 0)
     if toit:
-        m.bx("StoneD", x0 + .4, y0 + .4, z1 - .7, x1 - x0 - .8, y1 - y0 - .8, .7)
+        m.bx("StoneD", x0 + .4, y0 + .4, z1 - .7, x1 - x0 - .8, y1 - y0 - .8, .66)      # sous le dessus des murs : pas de faces confondues
         if creux:
             m.col(((x0 + x1) / 2, (y0 + y1) / 2, z1 - .35), (x1 - x0, y1 - y0, .7))
 
@@ -308,7 +308,7 @@ def parapet(m, boite, z, h=2.4, t=.9, trous=(), merlons=True, cle="Wall"):
             for s0, s1 in pl:
                 if s1 - s0 < .2:
                     continue
-                m.bx(cle, s0, 0, z - .05, s1 - s0, t, h, g=.03)
+                m.bx(cle, s0, .02, z - .5, s1 - s0, t - .02, h + .45, g=.03)        # descend jusqu'au toit : pas de fente dessous
                 m.biseau("StoneB", ((s0 + s1) / 2, t / 2, z + h + .1), (s1 - s0 + .1, t + .35, .35), .1)
                 m.col(((s0 + s1) / 2, t / 2, z + (h + .3) / 2), (s1 - s0, t, h + .3))
                 if merlons and not m.lod:
