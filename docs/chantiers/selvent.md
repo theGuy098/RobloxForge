@@ -7,6 +7,8 @@
   `marche_sous_la_voile`, `puits_a_sec`, `tour_de_guet_pliante`, `chariot_cousu`.
 - Chaque modèle : LOD1, LOD2, collisions, points, lumières. Vantaux en GLB à part (`<nom>_porte*.glb`), intérieurs en `<nom>_interieur.glb` (même origine).
 - Planches : `art/preview/carte/selvent_lot1.png`, `selvent_lot2.png`.
+- Lot 3 (`selvent_lot3.py`) : `selvent_enclos_clan`, ovale de branches tressées 43,8 x 33,2 (fiche 42 x 34), entrée de 16 studs en façade ;
+  vu dans `art/preview/carte/cantelame_lot3.png`.
 
 ## Pose dans Studio
 - Façade -Y (GLB : +Z), sol à z = 0, plancher des yourtes à 0,3 ; les pilotis descendent jusqu'à 3 studs sous le sol.
@@ -21,6 +23,6 @@
 
 ## Non vérifié, reste
 - Rien n'a été vu dans Roblox Studio.
-- Non fait ici : `mat_des_rubans` (autre agent), `selvent_enclos_clan` (priorité 1, hors de la liste des sept), priorités 2 et 3.
+- Non fait ici : `mat_des_rubans` (autre agent), priorités 2 et 3.
 - Cale de yourte et brise-vent : déjà dans `art/export/carte/ouvrages/`.
 - La pente du plan (jusqu'à 6,5 studs) dépasse les 3 studs de pilotis : ajouter `cale_de_yourte` sous les yourtes concernées.

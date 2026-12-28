@@ -53,6 +53,30 @@
   "envers": 0.0003,
   "erreurs": []
  },
+ "cantelame_maison_cour": {
+  "pieces": 6,
+  "triangles": 24556,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_cour_LOD1": {
+  "pieces": 5,
+  "triangles": 6588,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_cour_LOD2": {
+  "pieces": 5,
+  "triangles": 5008,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_cour_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0001,
+  "erreurs": []
+ },
  "cantelame_maison_double": {
   "pieces": 6,
   "triangles": 18980,
@@ -293,6 +317,18 @@
   "envers": 0.0003,
   "erreurs": []
  },
+ "parc_des_dromadaires": {
+  "pieces": 6,
+  "triangles": 17544,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "parc_des_dromadaires_LOD1": {
+  "pieces": 6,
+  "triangles": 6704,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "porte_du_pont": {
   "pieces": 7,
   "triangles": 18924,
@@ -307,13 +343,13 @@
  },
  "souk_des_lentilles": {
   "pieces": 8,
-  "triangles": 25848,
+  "triangles": 25944,
   "envers": 0.0,
   "erreurs": []
  },
  "souk_des_lentilles_LOD1": {
   "pieces": 8,
-  "triangles": 7464,
+  "triangles": 7560,
   "envers": 0.0,
   "erreurs": []
  },

@@ -30,7 +30,8 @@ python3 tools/verifier_faces.py --sans-dessous --seuil 3 art/export/carte/cantel
 personnage simulé). Rien n'est vu ni marché dans Roblox Studio.
 
 ## Écarts et réserves
-- Non faits : `cantelame_maison_cour` (P1, 8e maison) et `parc_des_dromadaires` (P1, 9e lieu, écurie du passeur).
+- Lot 3 (`cantelame_lot3.py`, planche `cantelame_lot3.png`) : `cantelame_maison_cour` (porte fermée, façade à y = -17, pièce `Volet` à recolorer)
+  et `parc_des_dromadaires` (on y marche, LOD1). Piliers du souk refermés.
 - Emprises dépassées de quelques studs : loge du moucharabieh (environ 4,5 sur la ruelle), auvents, congères,
   jarres ; `maison_double`, `maison_terrasse` et `graveur` environ 2 à 4 studs. Voir `emprise` au manifeste
   avant de poser dans une ruelle étroite.

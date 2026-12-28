@@ -364,6 +364,9 @@ def souk(m):
     arcs = [("a", x, 0, 8.4, 13.4, dict(fl=3.2)) for x in AILES]
     with m.cote(b, "S") as d:
         C.mur_perce(m, d, 0, 18.0, 1.6, arcs, col=True, briques=.04, assise=False)
+        # un chapiteau d'un seul tenant par pilier : les retombées de deux arcs voisins ne laissent aucune ouverture noire
+        for a_, c_ in [(x + 3.55, x + 6.45) for x in AILES[:-1]] + [(-35.3, -33.55), (33.55, 35.3)]:
+            m.bx("StoneB", a_, -.42, 9.45, c_ - a_, 2.44, 1.7)
         for x in AILES:
             passage(m, f"arcade_{int(x)}", x, .8, .3, 0, 7.0, 10.0)
     for c, ouv in (("E", [("a", -6, 0, 8.4, 13.4, dict(fl=3.2))]), ("O", [("a", 6, 0, 8.4, 13.4, dict(fl=3.2))]), ("N", [("f", x, 9, 2.6, 4.6) for x in AILES])):

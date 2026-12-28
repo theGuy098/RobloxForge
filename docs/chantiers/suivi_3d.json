@@ -1,6 +1,23 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Cantelame complétée : maison à cour, parc des dromadaires, souk refermé",
+  "domaine": "cantelame",
+  "modeles": [
+   "cantelame_maison_cour",
+   "cantelame_maison_cour_porte",
+   "parc_des_dromadaires",
+   "souk_des_lentilles",
+   "souk_des_lentilles_etals"
+  ],
+  "apercus": [
+   "cantelame_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Dernier-Feu : le camp des survivants, 17 modèles et sa palissade",
   "domaine": "dernier_feu",
   "modeles": [
@@ -138,8 +155,6 @@
    "maison_de_la_huitieme_heure",
    "maison_de_la_huitieme_heure_porte",
    "porte_du_pont",
-   "souk_des_lentilles",
-   "souk_des_lentilles_etals",
    "tour_de_midi",
    "tour_de_midi_interieur",
    "tour_de_midi_porte",
