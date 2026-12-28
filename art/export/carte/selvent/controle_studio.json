@@ -161,6 +161,24 @@
   "envers": 0.0012,
   "erreurs": []
  },
+ "selvent_enclos_clan": {
+  "pieces": 3,
+  "triangles": 8036,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_enclos_clan_LOD1": {
+  "pieces": 3,
+  "triangles": 2410,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_enclos_clan_LOD2": {
+  "pieces": 2,
+  "triangles": 480,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "selvent_tente_noire": {
   "pieces": 5,
   "triangles": 6388,

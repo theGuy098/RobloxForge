@@ -1,6 +1,19 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Selvent complétée : enclos de clan",
+  "domaine": "selvent",
+  "modeles": [
+   "selvent_enclos_clan"
+  ],
+  "apercus": [
+   "cantelame_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Cantelame complétée : maison à cour, parc des dromadaires, souk refermé",
   "domaine": "cantelame",
   "modeles": [
