@@ -16,11 +16,11 @@ Exigences communes : niveau de détail final, aucune forme simple ; solide, boî
 | 5 | 1 | Douze maisons de port, une vraie criée | Port-de-Mareval | aujourd'hui 8 modèles pour 71 maisons | ville_cote | PRÊT : `carte/mareval_ville`, note `docs/chantiers/mareval_ville.md` |
 | 6 | 1 | Forge, écurie, hospice, poste de garde, maison d'Oreline | Port-de-Mareval | ta relecture §3 | ville_cote | PRÊT : `carte/mareval_ville`, note `docs/chantiers/mareval_ville.md` |
 | 7 | 2 | Halle du Grand Marché (Halle des Échos) | Auréval | | ville_aureval | PRÊT : `carte/reperes_villes`, note `docs/chantiers/reperes_villes.md` |
-| 8 | 2 | Tour de la Guilde, Bibliothèque, cathédrale : extérieurs allégés | Auréval, Montée | 60 000 triangles au plus, version très lointaine | ville_aureval, ville_nord | À FAIRE |
+| 8 | 2 | Tour de la Guilde, Bibliothèque, cathédrale : extérieurs allégés | Auréval, Montée | 60 000 triangles au plus, version très lointaine | ville_aureval, ville_nord | EN COURS (Atelier, `batiments/*_loin`) |
 | 9 | 2 | Bords des immeubles `ville_*` à refermer | Auréval | déjà « à corriger » chez toi | ville_aureval | À FAIRE |
 | 10 | 2 | Pin maritime, tamaris, oliviers | Mareval, Anse, Corniche | même niveau que la ligne 2 | vegetation | PRÊT : `carte/arbres_cote_givre`, note `docs/chantiers/arbres_cote_givre.md` |
 | 11 | 2 | Arbres de givre, sapins enneigés | Couronne Blanche | même niveau | vegetation | PRÊT : `carte/arbres_cote_givre`, note `docs/chantiers/arbres_cote_givre.md` |
-| 12 | 2 | Touffes d'herbe et plantes de pré : 8 à 12 familles | tout le Val d'Aube | brins fins, hauteurs variées, fleurs ; carreaux de 8 studs, 250 à 1 300 triangles, 4 os de vent (V1 à V4) si possible ; essai de départ : `art/export/vegetation/herbe.glb` | vegetation | EN COURS (Atelier, `plantes_pre`) |
+| 12 | 2 | Touffes d'herbe et plantes de pré : 8 à 12 familles | tout le Val d'Aube | brins fins, hauteurs variées, fleurs ; carreaux de 8 studs, 250 à 1 300 triangles, 4 os de vent (V1 à V4) si possible ; essai de départ : `art/export/vegetation/herbe.glb` | vegetation | PRÊT : `carte/plantes_pre`, note `docs/chantiers/plantes_pre.md` |
 | 13 | 2 | Galets, cailloux enfoncés, plaques, mottes, éclats de falaise, racines | bords des chemins, rives, pied des parois | petites pièces partagées, 50 à 300 triangles, 4 à 6 formes chacune | sols | À FAIRE (Studio, voir A_FAIRE_DANS_STUDIO.md) |
 | 14 | 3 | Palmiers, arbres tropicaux, cyprès, acacias | Mer de Sable, Verte Démesure, Steppes | même niveau que la ligne 2 | vegetation | À FAIRE |
 | 15 | 3 | Buissons au niveau A | partout | les séries `buissons_a/b/c` sont à 7-7,5 : les reprendre plus tard | vegetation | À FAIRE |

@@ -1,0 +1,501 @@
+{
+ "version": 1,
+ "domaine": "plantes_pre",
+ "unite": "1 unité = 1 stud, Z haut, sol à z = 0, 0,5 enterré (GLB : Y haut)",
+ "pose": "carreaux de 8 x 8 studs côte à côte, rotation de 0, 90, 180 ou 270 degrés ; CanCollide, CanQuery et CastShadow faux",
+ "couleurs": "Couleur vue = couleur de sommet (COLOR_0, sRGB direct) x texture (gris + alpha, coupure à 0,5). Pièce blanche, DoubleSided.",
+ "textures_source": "art/export/vegetation/plantes_pre.png",
+ "os": "Racine, V1 (-2,-2), V2 (-2,+2), V3 (+2,-2), V4 (+2,+2) ; version proche seulement",
+ "distances": "proche jusqu'à 40 studs ; _LOD1 jusqu'à 100 ; _LOD2 jusqu'à 200, rien au-delà",
+ "modeles": [
+  {
+   "nom": "herbe_courte",
+   "ou": "fond de tous les prés (60 à 70 % des carreaux)",
+   "hauteur": 1.13,
+   "taille": [
+    9.46,
+    9.15,
+    1.63
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 768,
+     "total": 768
+    },
+    "moyen": {
+     "feuillage": 256,
+     "total": 256
+    },
+    "loin": {
+     "feuillage": 92,
+     "total": 92
+    }
+   }
+  },
+  {
+   "nom": "herbe_haute",
+   "ou": "nappes dans les prés, lisières",
+   "hauteur": 3.29,
+   "taille": [
+    9.67,
+    9.79,
+    3.79
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 732,
+     "total": 732
+    },
+    "moyen": {
+     "feuillage": 292,
+     "total": 292
+    },
+    "loin": {
+     "feuillage": 88,
+     "total": 88
+    }
+   }
+  },
+  {
+   "nom": "herbe_seche",
+   "ou": "hauts de coteaux, bords de chemin secs",
+   "hauteur": 2.46,
+   "taille": [
+    9.24,
+    10.26,
+    2.96
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 532,
+     "total": 532
+    },
+    "moyen": {
+     "feuillage": 212,
+     "total": 212
+    },
+    "loin": {
+     "feuillage": 64,
+     "total": 64
+    }
+   }
+  },
+  {
+   "nom": "graminees_epis",
+   "ou": "prés de fauche, abords des champs",
+   "hauteur": 3.0,
+   "taille": [
+    10.07,
+    10.05,
+    3.5
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 576,
+     "total": 576
+    },
+    "moyen": {
+     "feuillage": 232,
+     "total": 232
+    },
+    "loin": {
+     "feuillage": 68,
+     "total": 68
+    }
+   }
+  },
+  {
+   "nom": "trefles_pissenlits",
+   "ou": "abords des villages et des fermes",
+   "hauteur": 1.32,
+   "taille": [
+    9.81,
+    9.63,
+    1.83
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 598,
+     "total": 598
+    },
+    "moyen": {
+     "feuillage": 238,
+     "total": 238
+    },
+    "loin": {
+     "feuillage": 72,
+     "total": 72
+    }
+   }
+  },
+  {
+   "nom": "marguerites",
+   "ou": "prés fleuris, taches de 3 à 8 carreaux",
+   "hauteur": 1.9,
+   "taille": [
+    8.87,
+    9.24,
+    2.41
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 568,
+     "total": 568
+    },
+    "moyen": {
+     "feuillage": 230,
+     "total": 230
+    },
+    "loin": {
+     "feuillage": 68,
+     "total": 68
+    }
+   }
+  },
+  {
+   "nom": "coquelicots_bleuets",
+   "ou": "bords de champs de blé",
+   "hauteur": 2.49,
+   "taille": [
+    8.94,
+    9.02,
+    3.0
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 460,
+     "total": 460
+    },
+    "moyen": {
+     "feuillage": 184,
+     "total": 184
+    },
+    "loin": {
+     "feuillage": 56,
+     "total": 56
+    }
+   }
+  },
+  {
+   "nom": "lavande_sauge",
+   "ou": "talus secs, jardins, pieds de murets",
+   "hauteur": 2.3,
+   "taille": [
+    9.0,
+    8.82,
+    2.8
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 548,
+     "total": 548
+    },
+    "moyen": {
+     "feuillage": 220,
+     "total": 220
+    },
+    "loin": {
+     "feuillage": 66,
+     "total": 66
+    }
+   }
+  },
+  {
+   "nom": "fougere",
+   "ou": "sous-bois et lisières",
+   "hauteur": 1.41,
+   "taille": [
+    11.13,
+    12.44,
+    1.91
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 832,
+     "total": 832
+    },
+    "moyen": {
+     "feuillage": 332,
+     "total": 332
+    },
+    "loin": {
+     "feuillage": 100,
+     "total": 100
+    }
+   }
+  },
+  {
+   "nom": "orties",
+   "ou": "sous-bois, pieds de clôtures",
+   "hauteur": 2.57,
+   "taille": [
+    9.08,
+    8.82,
+    3.07
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 644,
+     "total": 644
+    },
+    "moyen": {
+     "feuillage": 260,
+     "total": 260
+    },
+    "loin": {
+     "feuillage": 76,
+     "total": 76
+    }
+   }
+  },
+  {
+   "nom": "roseaux",
+   "ou": "berges et mares",
+   "hauteur": 6.22,
+   "taille": [
+    9.84,
+    9.46,
+    6.72
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 496,
+     "total": 496
+    },
+    "moyen": {
+     "feuillage": 200,
+     "total": 200
+    },
+    "loin": {
+     "feuillage": 60,
+     "total": 60
+    }
+   }
+  },
+  {
+   "nom": "fleurs_aube",
+   "ou": "lieux rares : clairières, sanctuaires (1 à 3 %)",
+   "hauteur": 2.15,
+   "taille": [
+    9.51,
+    9.47,
+    2.66
+   ],
+   "couleurs_defaut": {
+    "feuillage": [
+     255,
+     255,
+     255
+    ],
+    "lueur": [
+     255,
+     215,
+     178
+    ]
+   },
+   "matieres": {
+    "feuillage": "Grass",
+    "lueur": "Neon"
+   },
+   "textures": {
+    "feuillage": "plantes_pre.png"
+   },
+   "double_face": true,
+   "collisions": [],
+   "ombres": false,
+   "triangles": {
+    "proche": {
+     "feuillage": 376,
+     "lueur": 360,
+     "total": 736
+    },
+    "moyen": {
+     "feuillage": 152,
+     "lueur": 144,
+     "total": 296
+    },
+    "loin": {
+     "feuillage": 30,
+     "lueur": 56,
+     "total": 86
+    }
+   }
+  }
+ ]
+}

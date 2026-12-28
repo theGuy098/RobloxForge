@@ -1,6 +1,30 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Herbes, fleurs et plantes de pré : 12 carreaux",
+  "domaine": "plantes_pre",
+  "modeles": [
+   "herbe_courte",
+   "herbe_haute",
+   "herbe_seche",
+   "graminees_epis",
+   "trefles_pissenlits",
+   "marguerites",
+   "coquelicots_bleuets",
+   "lavande_sauge",
+   "fougere",
+   "orties",
+   "roseaux",
+   "fleurs_aube"
+  ],
+  "apercus": [
+   "plantes_pre.png"
+  ],
+  "date": "28/12",
+  "note": "texture plantes_pre.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Croquevase : 6 maisons et 8 lieux des marais",
   "domaine": "croquevase",
   "modeles": [

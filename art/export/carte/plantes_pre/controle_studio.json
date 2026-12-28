@@ -1,0 +1,218 @@
+{
+ "coquelicots_bleuets": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "coquelicots_bleuets_LOD1": {
+  "pieces": 1,
+  "triangles": 184,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "coquelicots_bleuets_LOD2": {
+  "pieces": 1,
+  "triangles": 56,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fleurs_aube": {
+  "pieces": 2,
+  "triangles": 736,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fleurs_aube_LOD1": {
+  "pieces": 2,
+  "triangles": 296,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fleurs_aube_LOD2": {
+  "pieces": 2,
+  "triangles": 86,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fougere": {
+  "pieces": 1,
+  "triangles": 832,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fougere_LOD1": {
+  "pieces": 1,
+  "triangles": 332,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fougere_LOD2": {
+  "pieces": 1,
+  "triangles": 100,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "graminees_epis": {
+  "pieces": 1,
+  "triangles": 576,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "graminees_epis_LOD1": {
+  "pieces": 1,
+  "triangles": 232,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "graminees_epis_LOD2": {
+  "pieces": 1,
+  "triangles": 68,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_courte": {
+  "pieces": 1,
+  "triangles": 768,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_courte_LOD1": {
+  "pieces": 1,
+  "triangles": 256,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_courte_LOD2": {
+  "pieces": 1,
+  "triangles": 92,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_haute": {
+  "pieces": 1,
+  "triangles": 732,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_haute_LOD1": {
+  "pieces": 1,
+  "triangles": 292,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_haute_LOD2": {
+  "pieces": 1,
+  "triangles": 88,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_seche": {
+  "pieces": 1,
+  "triangles": 532,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_seche_LOD1": {
+  "pieces": 1,
+  "triangles": 212,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "herbe_seche_LOD2": {
+  "pieces": 1,
+  "triangles": 64,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lavande_sauge": {
+  "pieces": 1,
+  "triangles": 548,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lavande_sauge_LOD1": {
+  "pieces": 1,
+  "triangles": 220,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lavande_sauge_LOD2": {
+  "pieces": 1,
+  "triangles": 66,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "marguerites": {
+  "pieces": 1,
+  "triangles": 568,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "marguerites_LOD1": {
+  "pieces": 1,
+  "triangles": 230,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "marguerites_LOD2": {
+  "pieces": 1,
+  "triangles": 68,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "orties": {
+  "pieces": 1,
+  "triangles": 644,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "orties_LOD1": {
+  "pieces": 1,
+  "triangles": 260,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "orties_LOD2": {
+  "pieces": 1,
+  "triangles": 76,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "roseaux": {
+  "pieces": 1,
+  "triangles": 496,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "roseaux_LOD1": {
+  "pieces": 1,
+  "triangles": 200,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "roseaux_LOD2": {
+  "pieces": 1,
+  "triangles": 60,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "trefles_pissenlits": {
+  "pieces": 1,
+  "triangles": 598,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "trefles_pissenlits_LOD1": {
+  "pieces": 1,
+  "triangles": 238,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "trefles_pissenlits_LOD2": {
+  "pieces": 1,
+  "triangles": 72,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}
