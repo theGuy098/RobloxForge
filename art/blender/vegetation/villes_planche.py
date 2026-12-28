@@ -47,6 +47,7 @@ def assembler(dossier, sortie):
         return Image.open(os.path.join(dossier, n + ".png")).convert("RGB")
 
     man = json.load(open(os.path.join(rp["D"], "manifeste.json")))["modeles"]
+    man = [m for m in man if m["ville"] != "legendaire"]  # leur planche : legendaires_planche.py
     W = 1600
     cw, ch = W // 3, W // 3 * 4 // 3
     police = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)

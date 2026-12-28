@@ -1,4 +1,112 @@
 {
+ "arbre_aux_rubans": {
+  "pieces": 3,
+  "triangles": 7080,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_LOD1": {
+  "pieces": 3,
+  "triangles": 2248,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_LOD2": {
+  "pieces": 3,
+  "triangles": 392,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_couronne": {
+  "pieces": 3,
+  "triangles": 2468,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_couronne_LOD1": {
+  "pieces": 3,
+  "triangles": 1584,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_couronne_LOD2": {
+  "pieces": 2,
+  "triangles": 90,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_rubans": {
+  "pieces": 6,
+  "triangles": 2444,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_rubans_LOD1": {
+  "pieces": 6,
+  "triangles": 816,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arbre_aux_rubans_rubans_LOD2": {
+  "pieces": 5,
+  "triangles": 64,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ceiba_mere": {
+  "pieces": 5,
+  "triangles": 14014,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "ceiba_mere_LOD1": {
+  "pieces": 4,
+  "triangles": 5442,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ceiba_mere_LOD2": {
+  "pieces": 3,
+  "triangles": 187,
+  "envers": 0.0034,
+  "erreurs": []
+ },
+ "ceiba_mere_couronne": {
+  "pieces": 5,
+  "triangles": 5638,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ceiba_mere_couronne_LOD1": {
+  "pieces": 5,
+  "triangles": 2810,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ceiba_mere_couronne_LOD2": {
+  "pieces": 3,
+  "triangles": 264,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ceiba_mere_vie": {
+  "pieces": 6,
+  "triangles": 5278,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ceiba_mere_vie_LOD1": {
+  "pieces": 5,
+  "triangles": 1544,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ceiba_mere_vie_LOD2": {
+  "pieces": 3,
+  "triangles": 142,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "croquevase_aulne_noye": {
   "pieces": 2,
   "triangles": 3706,
