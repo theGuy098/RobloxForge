@@ -2,6 +2,8 @@
 -- Bibliothèque de bâtiments : assemble un lot (tools/carte/lots_village.py) et ses GLB déjà en ligne en modèles prêts à
 -- poser. Module ServerStorage._Outils_carte.Fabrique ; en Edit, sous verrou. Mode d'emploi : tools/studio/LISEZMOI_POSE.md.
 --   require(game.ServerStorage._Outils_carte.Fabrique:Clone())(numéro du lot, { secondes = 100, bib = "ModelesVillage" })
+-- Sans numéro (liaison coupée) : numéro = nom du lot, `lot` = le lot lu sur le disque, `brut` = ses maillages passés par
+-- l'importateur 3D de Studio. Ces deux objets sont laissés intacts.
 -- Relançable : un modèle au même contenu (attribut Empreinte) est gardé, un ancien est rangé dans
 -- ServerStorage.Anciens_<bib>. Résultat, pivot à l'origine et façade vers +Z :
 --   ServerStorage.<bib>.<nom> { Visuel (maillages), Collisions (boîtes), Points (attaches), Portes (réglages) }
@@ -24,8 +26,8 @@ return function(numero, reglages)
 	local nomBib = reglages.bib or "ModelesVillage"
 	local bib = enfant(ServerStorage, nomBib, "Folder")
 	local debut, notes, faits, restent = os.clock(), {}, 0, 0
-	local source = InsertService:LoadAsset(numero)
-	local lot = source:FindFirstChild("Lot", true)
+	local source = if reglages.lot then nil else InsertService:LoadAsset(numero)
+	local lot = if source then source:FindFirstChild("Lot", true) else reglages.lot:Clone()
 	local charges = {} -- un même envoi peut contenir les maillages de plusieurs modèles (« modèle__pièce »)
 	for _, fiche in lot:GetChildren() do
 		local ancien = bib:FindFirstChild(fiche.Name)
@@ -42,7 +44,7 @@ return function(numero, reglages)
 			continue
 		end
 		local num, ok = tonumber(fiche:GetAttribute("Numero")), true
-		local brut = charges[num]
+		local brut = reglages.brut or charges[num]
 		if not brut then
 			ok, brut = pcall(InsertService.LoadAsset, InsertService, num)
 			charges[num] = ok and brut or nil
@@ -150,7 +152,7 @@ return function(numero, reglages)
 		faits += 1
 		task.wait()
 	end
-	source:Destroy()
+	(source or lot):Destroy()
 	for _, brut in charges do
 		brut:Destroy()
 	end
