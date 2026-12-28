@@ -414,3 +414,10 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Limite de 5 h à 79 %, semaine à 75 %. Relancés SANS Studio : lumiere_monde et terrain_monde (deux tests rouges qui bloquent la prochaine version). À relancer après reconnexion, un ou deux à la fois : ville_cote (Mareval, prochaine publication), sols, pose, ville_aureval, puis les autres.
 - LieuxVisite : Port-de-Mareval et pont du Midi ajoutés, banc des sols retiré ; la carte s'ouvre autour du joueur (CarteVue.voisins). Pas encore envoyé dans la place.
 
+
+## Lundi 28 décembre, 2 h 10 (limite de 5 h neuve, semaine à 78 %)
+- Studio est ouvert sur Orrevane (depuis 1 h 09), mais la liaison Roblox_Studio de Claude n'est PAS revenue : ni pose, ni capture, ni envoi, ni publication. Le créateur doit taper /mcp et reconnecter Roblox_Studio (Studio ouvert).
+- Peu d'agents tant que Studio n'est pas relié : la semaine n'a plus que 22 %, à garder pour la pose. terrain_monde seul, hors Studio.
+- Test des ciels vert (45/45). Les ciels restent À VOIR avant tout envoi.
+- GitHub : `git fetch` d'Atelier est long (gros modèles) ; « invalid index-pack output » = commande coupée trop tôt. Le lancer en fond, sans limite de temps.
+- DÈS LA LIAISON REVENUE : 1 capture de Mareval, des ciels et du Val d'Aube ; 2 envoi du code (balade) avec cycle 6 + 2, ciels, préchargement des feuilles, carte, TerrainContinent si vert ; 3 publication privée ; 4 ville_cote, sols, pose, ville_aureval.

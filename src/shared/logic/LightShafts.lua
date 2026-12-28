@@ -209,9 +209,9 @@ function LightShafts.layers(textured: boolean): { Data.Layer }
 	return if textured then Data.texturedLayers else Data.layers
 end
 
--- Nombre de Beam posés pour ce palier (pour le budget).
+-- Nombre de Beam posés pour ce palier (pour le budget). Les rayons d'ouverture s'y ajouteront quand ils seront posés.
 function LightShafts.beamCount(tier: Data.Tier, textured: boolean?): number
-	return (tier.shafts + tier.openings) * #LightShafts.layers(textured == true)
+	return tier.shafts * #LightShafts.layers(textured == true)
 end
 
 local function seedOf(id: string): number

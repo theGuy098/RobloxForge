@@ -14,6 +14,16 @@ local Demarrage = require(Shared.logic.Demarrage)
 local START_WAIT_SECONDS = 12
 
 local profile = ServerConfig.profiles[ServerConfig.profile]
+-- Feuilles et écorce d'abord : tant que ces images manquent, chaque carte de feuilles s'affiche pleine et l'arbre
+-- ressemble à une boule (vu par le créateur sur téléphone).
+task.spawn(function()
+	game:GetService("ContentProvider"):PreloadAsync({
+		"rbxassetid://135679401955712",
+		"rbxassetid://76677331821771",
+		"rbxassetid://122044125330147",
+		"rbxassetid://120981039626918",
+	})
+end)
 if profile.cycleSeconds ~= nil then
 	local clock = require(Shared.logic.DayNight).DEFAULT_CONFIG
 	clock.cycleSeconds = profile.cycleSeconds

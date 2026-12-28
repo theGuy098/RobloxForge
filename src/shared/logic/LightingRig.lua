@@ -29,6 +29,7 @@ export type Goals = {
 	rays: { [string]: Value },
 	clouds: { [string]: Value },
 	water: { [string]: Value },
+	sky: { [string]: Value },
 }
 
 -- Ce que chaque palier de qualité autorise (QualityPresets : tres_bas, bas, moyen, haut).
@@ -67,6 +68,7 @@ export type Rig = {
 	dof: DepthOfFieldEffect,
 	tonemapper: ColorGradingEffect,
 	clouds: Clouds?,
+	sky: Sky?,
 	terrain: Terrain?,
 }
 
@@ -195,6 +197,8 @@ function LightingRig.goals(hourly: any, options: Options?): Goals
 			WaterReflectance = light.waterReflectance,
 			WaterWaveSize = light.waterWaves,
 		},
+		-- StarCount ne varie jamais : le changer redessine toutes les étoiles, elles sauteraient.
+		sky = { SunAngularSize = light.sunSize },
 	}
 end
 
@@ -263,6 +267,7 @@ function LightingRig.ensure(): (Rig, { Instance })
 		dof = ensureIn(lighting, "DepthOfFieldEffect", DOF_NAME, created),
 		tonemapper = ensureIn(lighting, "ColorGradingEffect", nil, created),
 		clouds = if terrain then ensureIn(terrain, "Clouds", nil, created) else nil,
+		sky = lighting:FindFirstChildOfClass("Sky"),
 		terrain = terrain,
 	}
 	return rig, created
@@ -295,6 +300,7 @@ function LightingRig.applyStatic(rig: Rig)
 	if existing == nil then
 		sky.Parent = lighting
 	end
+	rig.sky = sky
 	sky.SunAngularSize = s.sunAngularSize
 	sky.MoonAngularSize = s.moonAngularSize
 	sky.CelestialBodiesShown = true
@@ -337,6 +343,9 @@ function LightingRig.targets(
 			list,
 			{ object = rig.clouds :: Instance, goals = LightingRig.resolve(goals.clouds) }
 		)
+	end
+	if rig.sky then
+		table.insert(list, { object = rig.sky :: Instance, goals = LightingRig.resolve(goals.sky) })
 	end
 	if rig.terrain then
 		table.insert(

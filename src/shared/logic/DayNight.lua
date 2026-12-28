@@ -72,6 +72,8 @@ export type Lighting = {
 	waterColor: RGB,
 	waterReflectance: number,
 	waterWaves: number,
+	-- Taille du disque du soleil, en degrés.
+	sunSize: number,
 	-- Hauteur du soleil en degrés (-75,5 à 75,5 à la latitude choisie) : informative (UI, sons), Roblox règle le soleil via ClockTime.
 	sunElevation: number,
 }
@@ -110,6 +112,7 @@ local NUMBER_FIELDS = {
 	"cloudDensity",
 	"waterReflectance",
 	"waterWaves",
+	"sunSize",
 }
 local COLOR_FIELDS = {
 	"colorShift",

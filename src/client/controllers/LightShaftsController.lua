@@ -337,7 +337,8 @@ local function mapPlaces(map: Instance): { LightShafts.Place }
 	local places: { LightShafts.Place } = {}
 	for _, region in map:GetChildren() do
 		local village = region:FindFirstChild(MAP_VILLAGE)
-		for _, house in if village then village:GetChildren() else {} do
+		local houses: { Instance } = if village then village:GetChildren() else {}
+		for _, house in houses do
 			if house:IsA("Model") then
 				local position = house:GetPivot().Position
 				table.insert(
