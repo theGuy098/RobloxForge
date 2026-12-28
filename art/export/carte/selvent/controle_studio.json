@@ -1,0 +1,368 @@
+{
+ "auberge_des_essieux": {
+  "pieces": 8,
+  "triangles": 33970,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "auberge_des_essieux_LOD1": {
+  "pieces": 8,
+  "triangles": 11208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "auberge_des_essieux_LOD2": {
+  "pieces": 5,
+  "triangles": 2032,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "chariot_cousu": {
+  "pieces": 5,
+  "triangles": 15476,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "chariot_cousu_LOD1": {
+  "pieces": 5,
+  "triangles": 5106,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "chariot_cousu_LOD2": {
+  "pieces": 3,
+  "triangles": 922,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "forge_de_la_khane": {
+  "pieces": 8,
+  "triangles": 16394,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "forge_de_la_khane_LOD1": {
+  "pieces": 8,
+  "triangles": 5400,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "forge_de_la_khane_LOD2": {
+  "pieces": 5,
+  "triangles": 980,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "forge_de_la_khane_porte": {
+  "pieces": 4,
+  "triangles": 448,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "haras_bairek": {
+  "pieces": 8,
+  "triangles": 19892,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "haras_bairek_LOD1": {
+  "pieces": 5,
+  "triangles": 6564,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "haras_bairek_LOD2": {
+  "pieces": 4,
+  "triangles": 1192,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "marche_sous_la_voile": {
+  "pieces": 8,
+  "triangles": 23996,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "marche_sous_la_voile_LOD1": {
+  "pieces": 7,
+  "triangles": 7916,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "marche_sous_la_voile_LOD2": {
+  "pieces": 5,
+  "triangles": 1432,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "puits_a_sec": {
+  "pieces": 4,
+  "triangles": 11730,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "puits_a_sec_LOD1": {
+  "pieces": 4,
+  "triangles": 3870,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "puits_a_sec_LOD2": {
+  "pieces": 2,
+  "triangles": 696,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_chariot_maison": {
+  "pieces": 6,
+  "triangles": 10718,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "selvent_chariot_maison_LOD1": {
+  "pieces": 6,
+  "triangles": 3536,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_chariot_maison_LOD2": {
+  "pieces": 5,
+  "triangles": 640,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_chariot_maison_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "selvent_chariot_yourte": {
+  "pieces": 5,
+  "triangles": 12742,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_chariot_yourte_LOD1": {
+  "pieces": 5,
+  "triangles": 4204,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_chariot_yourte_LOD2": {
+  "pieces": 3,
+  "triangles": 760,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "selvent_chariot_yourte_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "selvent_tente_noire": {
+  "pieces": 5,
+  "triangles": 6388,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_noire_LOD1": {
+  "pieces": 4,
+  "triangles": 2108,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_noire_LOD2": {
+  "pieces": 3,
+  "triangles": 380,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_tente_noire_porte": {
+  "pieces": 4,
+  "triangles": 448,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_aieule": {
+  "pieces": 5,
+  "triangles": 11880,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_aieule_LOD1": {
+  "pieces": 5,
+  "triangles": 3920,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_aieule_LOD2": {
+  "pieces": 4,
+  "triangles": 712,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_aieule_porte": {
+  "pieces": 4,
+  "triangles": 448,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_chef": {
+  "pieces": 6,
+  "triangles": 13408,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_chef_LOD1": {
+  "pieces": 5,
+  "triangles": 4418,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_chef_LOD2": {
+  "pieces": 3,
+  "triangles": 798,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_chef_interieur": {
+  "pieces": 7,
+  "triangles": 20136,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_chef_interieur_LOD1": {
+  "pieces": 6,
+  "triangles": 7044,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_chef_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "selvent_yourte_double": {
+  "pieces": 5,
+  "triangles": 15100,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_double_LOD1": {
+  "pieces": 4,
+  "triangles": 4976,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "selvent_yourte_double_LOD2": {
+  "pieces": 3,
+  "triangles": 904,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_double_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "selvent_yourte_famille": {
+  "pieces": 5,
+  "triangles": 7816,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_famille_LOD1": {
+  "pieces": 5,
+  "triangles": 2504,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_famille_LOD2": {
+  "pieces": 4,
+  "triangles": 468,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_famille_interieur": {
+  "pieces": 6,
+  "triangles": 12854,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_famille_interieur_LOD1": {
+  "pieces": 5,
+  "triangles": 4496,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "selvent_yourte_famille_porte": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "tour_de_guet_pliante": {
+  "pieces": 8,
+  "triangles": 8660,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tour_de_guet_pliante_LOD1": {
+  "pieces": 5,
+  "triangles": 2852,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tour_de_guet_pliante_LOD2": {
+  "pieces": 2,
+  "triangles": 516,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_du_serment": {
+  "pieces": 7,
+  "triangles": 21916,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_du_serment_LOD1": {
+  "pieces": 6,
+  "triangles": 7230,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_du_serment_LOD2": {
+  "pieces": 4,
+  "triangles": 1312,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_du_serment_interieur": {
+  "pieces": 6,
+  "triangles": 22106,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_du_serment_interieur_LOD1": {
+  "pieces": 4,
+  "triangles": 7736,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "yourte_du_serment_porte_droite": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "yourte_du_serment_porte_gauche": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0014,
+  "erreurs": []
+ }
+}

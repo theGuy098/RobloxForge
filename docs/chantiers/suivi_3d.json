@@ -1,6 +1,37 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Selvent : 7 habitations et 8 lieux de la ville de tentes",
+  "domaine": "selvent",
+  "modeles": [
+   "selvent_yourte_famille_interieur",
+   "selvent_yourte_famille",
+   "selvent_yourte_aieule",
+   "selvent_yourte_chef_interieur",
+   "selvent_yourte_chef",
+   "selvent_yourte_double",
+   "selvent_tente_noire",
+   "selvent_chariot_maison",
+   "selvent_chariot_yourte",
+   "yourte_du_serment_interieur",
+   "yourte_du_serment",
+   "auberge_des_essieux",
+   "forge_de_la_khane",
+   "haras_bairek",
+   "marche_sous_la_voile",
+   "puits_a_sec",
+   "tour_de_guet_pliante",
+   "chariot_cousu"
+  ],
+  "apercus": [
+   "selvent_lot1.png",
+   "selvent_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Ponts de route : six familles, portées de 40 à 160",
   "domaine": "ponts_route",
   "modeles": [
