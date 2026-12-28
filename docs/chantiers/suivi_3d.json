@@ -1,6 +1,38 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Hautépine complète : maisons, hospice, tribune, passerelles et palissade",
+  "domaine": "hautepine",
+  "modeles": [
+   "hautepine_maison_archer",
+   "hautepine_maison_miel",
+   "hautepine_maison_cordiere",
+   "hautepine_maison_tronc",
+   "hautepine_maison_tanneur",
+   "hautepine_fumoir",
+   "hautepine_remise",
+   "hospice_mousses",
+   "hospice_mousses_interieur",
+   "hautepine_maison_conteuse",
+   "hautepine_maison_trois_toits",
+   "hautepine_maison_veilleur",
+   "tribune_grande_chasse",
+   "hautepine_passerelle_droite",
+   "hautepine_passerelle_courte",
+   "hautepine_passerelle_plateforme",
+   "hautepine_passerelle_escalier",
+   "hautepine_palissade",
+   "hautepine_palissade_poteau"
+  ],
+  "apercus": [
+   "hautepine_lot5.png",
+   "hautepine_lot6.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Feuillancre : Fleur-Mère, atelier d'Ombeline et quatre lieux ; feuilles nuancées",
   "domaine": "feuillancre",
   "modeles": [

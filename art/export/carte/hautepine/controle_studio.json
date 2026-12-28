@@ -101,6 +101,54 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "hautepine_fumoir": {
+  "pieces": 5,
+  "triangles": 6726,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "hautepine_fumoir_LOD1": {
+  "pieces": 5,
+  "triangles": 2014,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "hautepine_fumoir_LOD2": {
+  "pieces": 5,
+  "triangles": 336,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_fumoir_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_archer": {
+  "pieces": 6,
+  "triangles": 23438,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_archer_LOD1": {
+  "pieces": 6,
+  "triangles": 7030,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_archer_LOD2": {
+  "pieces": 5,
+  "triangles": 1168,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_archer_porte": {
+  "pieces": 3,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "hautepine_maison_bardeaux": {
   "pieces": 6,
   "triangles": 21330,
@@ -185,6 +233,54 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "hautepine_maison_conteuse": {
+  "pieces": 6,
+  "triangles": 14172,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_conteuse_LOD1": {
+  "pieces": 5,
+  "triangles": 4250,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_conteuse_LOD2": {
+  "pieces": 5,
+  "triangles": 708,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_conteuse_porte": {
+  "pieces": 3,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_cordiere": {
+  "pieces": 6,
+  "triangles": 19656,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "hautepine_maison_cordiere_LOD1": {
+  "pieces": 6,
+  "triangles": 5894,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_cordiere_LOD2": {
+  "pieces": 5,
+  "triangles": 976,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_cordiere_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "hautepine_maison_double": {
   "pieces": 6,
   "triangles": 19716,
@@ -210,6 +306,30 @@
   "erreurs": []
  },
  "hautepine_maison_double_porte2": {
+  "pieces": 2,
+  "triangles": 348,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_miel": {
+  "pieces": 6,
+  "triangles": 16726,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_miel_LOD1": {
+  "pieces": 6,
+  "triangles": 5014,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_miel_LOD2": {
+  "pieces": 6,
+  "triangles": 836,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_miel_porte": {
   "pieces": 2,
   "triangles": 348,
   "envers": 0.0,
@@ -260,6 +380,216 @@
  "hautepine_maison_racines_porte": {
   "pieces": 2,
   "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_tanneur": {
+  "pieces": 6,
+  "triangles": 18240,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "hautepine_maison_tanneur_LOD1": {
+  "pieces": 6,
+  "triangles": 5462,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_tanneur_LOD2": {
+  "pieces": 5,
+  "triangles": 912,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_tanneur_porte": {
+  "pieces": 2,
+  "triangles": 348,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_trois_toits": {
+  "pieces": 6,
+  "triangles": 24228,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_trois_toits_LOD1": {
+  "pieces": 5,
+  "triangles": 7264,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_trois_toits_LOD2": {
+  "pieces": 5,
+  "triangles": 1208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_trois_toits_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_tronc": {
+  "pieces": 6,
+  "triangles": 10736,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "hautepine_maison_tronc_LOD1": {
+  "pieces": 5,
+  "triangles": 3218,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_tronc_LOD2": {
+  "pieces": 5,
+  "triangles": 532,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_tronc_porte": {
+  "pieces": 3,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_veilleur": {
+  "pieces": 6,
+  "triangles": 20984,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_veilleur_LOD1": {
+  "pieces": 5,
+  "triangles": 6288,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_maison_veilleur_LOD2": {
+  "pieces": 5,
+  "triangles": 1048,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_maison_veilleur_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_palissade": {
+  "pieces": 3,
+  "triangles": 1852,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_palissade_LOD1": {
+  "pieces": 2,
+  "triangles": 552,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_palissade_poteau": {
+  "pieces": 4,
+  "triangles": 578,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_palissade_poteau_LOD1": {
+  "pieces": 3,
+  "triangles": 102,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_passerelle_courte": {
+  "pieces": 3,
+  "triangles": 1046,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_passerelle_courte_LOD1": {
+  "pieces": 2,
+  "triangles": 304,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_passerelle_droite": {
+  "pieces": 4,
+  "triangles": 2360,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_passerelle_droite_LOD1": {
+  "pieces": 3,
+  "triangles": 696,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_passerelle_escalier": {
+  "pieces": 3,
+  "triangles": 1264,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "hautepine_passerelle_escalier_LOD1": {
+  "pieces": 3,
+  "triangles": 372,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_passerelle_plateforme": {
+  "pieces": 3,
+  "triangles": 844,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "hautepine_passerelle_plateforme_LOD1": {
+  "pieces": 2,
+  "triangles": 248,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_remise": {
+  "pieces": 6,
+  "triangles": 10878,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hautepine_remise_LOD1": {
+  "pieces": 5,
+  "triangles": 3254,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "hautepine_remise_LOD2": {
+  "pieces": 4,
+  "triangles": 536,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "hospice_mousses": {
+  "pieces": 6,
+  "triangles": 26054,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hospice_mousses_LOD1": {
+  "pieces": 6,
+  "triangles": 7816,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hospice_mousses_interieur": {
+  "pieces": 7,
+  "triangles": 13852,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "hospice_mousses_porte": {
+  "pieces": 2,
+  "triangles": 348,
   "envers": 0.0,
   "erreurs": []
  },
@@ -362,6 +692,18 @@
  "scierie_maelis_scie": {
   "pieces": 3,
   "triangles": 730,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tribune_grande_chasse": {
+  "pieces": 6,
+  "triangles": 11214,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "tribune_grande_chasse_LOD1": {
+  "pieces": 5,
+  "triangles": 3364,
   "envers": 0.0,
   "erreurs": []
  }

@@ -64,3 +64,11 @@ Lot 3 (six maisons), lot 4 (passerelles, porte, palissade, petit mobilier).
 - Contrôles : `controle_studio` 0 erreur ; `verifier_faces --sans-dessous` 0 objet au-dessus de 3 % ; `hautepine_parcours.py` : 17 modèles ok.
 - Emprises du plan respectées à 0,6 stud près. Pilotis : passerelles à brancher sur les points `passerelle_*` (rambarde fermée, à ouvrir en Studio ou dans le script).
 - Reste : passerelles, palissade longue, petit mobilier ; maisons P2 et P3, arbres géants, vieux chêne, hospice, dépendances, tribune.
+
+## Lots 5 et 6 : faits le 28/12 (hors Studio)
+- `hautepine_lot5.py` : maisons `archer`, `miel`, `cordiere`, `tronc`, `tanneur`, `hautepine_fumoir`, `hautepine_remise`, `hospice_mousses` (+ `_interieur`, visitable).
+- `hautepine_lot6.py` : maisons `conteuse`, `trois_toits`, `veilleur`, `tribune_grande_chasse`, passerelles (`_droite` 16, `_courte` 8, `_plateforme`, `_escalier`), `hautepine_palissade` (24) et `_palissade_poteau`.
+- Passerelles : tablier à 6, largeur 6, à assembler par les `raccords`. La plateforme n'a pas de garde-corps ; les angles de `rues` autres que 90 degrés restent à ajuster en Studio.
+- Planches `hautepine_lot5.png`, `_lot6.png`. Produire avec les six modules (`--modules hautepine_lot1,...,hautepine_lot6 --lot 5`), sinon le manifeste perd des entrées.
+- Contrôles : `controle_studio` 0 erreur ; `verifier_faces` 0 objet au-dessus de 3 % ; pas de ciel sous les toits visités ; `hautepine_parcours.py` ok, sauf les trois travées isolées (à 6 studs, atteintes une fois assemblées à l'escalier).
+- Reste : petit mobilier. Les arbres géants et le vieux chêne sont dans `carte/arbres_villes`.
