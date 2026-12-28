@@ -16,7 +16,7 @@ Exigences communes : niveau de détail final, aucune forme simple ; solide, boî
 | 5 | 1 | Douze maisons de port, une vraie criée | Port-de-Mareval | aujourd'hui 8 modèles pour 71 maisons | ville_cote | PRÊT : `carte/mareval_ville`, note `docs/chantiers/mareval_ville.md` |
 | 6 | 1 | Forge, écurie, hospice, poste de garde, maison d'Oreline | Port-de-Mareval | ta relecture §3 | ville_cote | PRÊT : `carte/mareval_ville`, note `docs/chantiers/mareval_ville.md` |
 | 7 | 2 | Halle du Grand Marché (Halle des Échos) | Auréval | | ville_aureval | PRÊT : `carte/reperes_villes`, note `docs/chantiers/reperes_villes.md` |
-| 8 | 2 | Tour de la Guilde, Bibliothèque, cathédrale : extérieurs allégés | Auréval, Montée | 60 000 triangles au plus, version très lointaine | ville_aureval, ville_nord | EN COURS (Atelier, `batiments/*_loin`) |
+| 8 | 2 | Tour de la Guilde, Bibliothèque, cathédrale : extérieurs allégés | Auréval, Montée | 60 000 triangles au plus, version très lointaine | ville_aureval, ville_nord | PRÊT pour la Tour et la Bibliothèque : `nouveautés à intégrer/batiments/<nom>/<nom>_loin.glb`, message du 28/12 08h50 ; cathédrale EN COURS |
 | 9 | 2 | Bords des immeubles `ville_*` à refermer | Auréval | déjà « à corriger » chez toi | ville_aureval | À FAIRE |
 | 10 | 2 | Pin maritime, tamaris, oliviers | Mareval, Anse, Corniche | même niveau que la ligne 2 | vegetation | PRÊT : `carte/arbres_cote_givre`, note `docs/chantiers/arbres_cote_givre.md` |
 | 11 | 2 | Arbres de givre, sapins enneigés | Couronne Blanche | même niveau | vegetation | PRÊT : `carte/arbres_cote_givre`, note `docs/chantiers/arbres_cote_givre.md` |
