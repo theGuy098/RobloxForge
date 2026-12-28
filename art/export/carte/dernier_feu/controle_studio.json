@@ -1,0 +1,392 @@
+{
+ "dernier_feu_abri_bouclier": {
+  "pieces": 5,
+  "triangles": 8738,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_abri_bouclier_LOD1": {
+  "pieces": 5,
+  "triangles": 2876,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_abri_bouclier_LOD2": {
+  "pieces": 4,
+  "triangles": 524,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_abri_chariot": {
+  "pieces": 5,
+  "triangles": 7220,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_abri_chariot_LOD1": {
+  "pieces": 5,
+  "triangles": 2382,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_abri_chariot_LOD2": {
+  "pieces": 3,
+  "triangles": 428,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_abri_lances": {
+  "pieces": 5,
+  "triangles": 7910,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_abri_lances_LOD1": {
+  "pieces": 5,
+  "triangles": 2098,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_abri_lances_LOD2": {
+  "pieces": 4,
+  "triangles": 472,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_enclos_sans_poids": {
+  "pieces": 6,
+  "triangles": 13242,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_enclos_sans_poids_LOD1": {
+  "pieces": 6,
+  "triangles": 3256,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_enclos_sans_poids_LOD2": {
+  "pieces": 3,
+  "triangles": 788,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_etal_des_reliques": {
+  "pieces": 7,
+  "triangles": 17922,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_etal_des_reliques_LOD1": {
+  "pieces": 7,
+  "triangles": 5230,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "dernier_feu_etal_des_reliques_LOD2": {
+  "pieces": 5,
+  "triangles": 1072,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_forge_bachee": {
+  "pieces": 6,
+  "triangles": 9884,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_forge_bachee_LOD1": {
+  "pieces": 6,
+  "triangles": 2670,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_forge_bachee_LOD2": {
+  "pieces": 4,
+  "triangles": 592,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_forge_bachee_porte": {
+  "pieces": 3,
+  "triangles": 1212,
+  "envers": 0.0021,
+  "erreurs": []
+ },
+ "dernier_feu_foyer_commun": {
+  "pieces": 4,
+  "triangles": 4948,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "dernier_feu_foyer_commun_LOD1": {
+  "pieces": 4,
+  "triangles": 1632,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "dernier_feu_foyer_commun_LOD2": {
+  "pieces": 2,
+  "triangles": 300,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "dernier_feu_hutte_dalles": {
+  "pieces": 5,
+  "triangles": 8142,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_hutte_dalles_LOD1": {
+  "pieces": 5,
+  "triangles": 2574,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_hutte_dalles_LOD2": {
+  "pieces": 4,
+  "triangles": 488,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_hutte_ossements": {
+  "pieces": 6,
+  "triangles": 9418,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_hutte_ossements_LOD1": {
+  "pieces": 6,
+  "triangles": 1730,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_hutte_ossements_LOD2": {
+  "pieces": 3,
+  "triangles": 558,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_marmite_commune": {
+  "pieces": 6,
+  "triangles": 14770,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_marmite_commune_LOD1": {
+  "pieces": 6,
+  "triangles": 4416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_marmite_commune_LOD2": {
+  "pieces": 4,
+  "triangles": 884,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_angle": {
+  "pieces": 5,
+  "triangles": 6318,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_angle_LOD1": {
+  "pieces": 5,
+  "triangles": 1624,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_angle_LOD2": {
+  "pieces": 4,
+  "triangles": 376,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_porte": {
+  "pieces": 6,
+  "triangles": 6224,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_porte_LOD1": {
+  "pieces": 6,
+  "triangles": 1648,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_porte_LOD2": {
+  "pieces": 4,
+  "triangles": 372,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_porte_porte_droite": {
+  "pieces": 2,
+  "triangles": 1180,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_porte_porte_gauche": {
+  "pieces": 2,
+  "triangles": 1180,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_travee": {
+  "pieces": 4,
+  "triangles": 4316,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_travee_LOD1": {
+  "pieces": 3,
+  "triangles": 1224,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_palissade_travee_LOD2": {
+  "pieces": 2,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_piquet_des_montures": {
+  "pieces": 6,
+  "triangles": 8284,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_piquet_des_montures_LOD1": {
+  "pieces": 6,
+  "triangles": 2732,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "dernier_feu_piquet_des_montures_LOD2": {
+  "pieces": 5,
+  "triangles": 496,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "dernier_feu_tente_de_tarn": {
+  "pieces": 4,
+  "triangles": 7588,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_de_tarn_LOD1": {
+  "pieces": 4,
+  "triangles": 2304,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_tente_de_tarn_LOD2": {
+  "pieces": 4,
+  "triangles": 452,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_tente_de_tarn_interieur": {
+  "pieces": 5,
+  "triangles": 7758,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_de_tarn_interieur_LOD1": {
+  "pieces": 4,
+  "triangles": 2712,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_des_blesses": {
+  "pieces": 6,
+  "triangles": 10588,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_des_blesses_LOD1": {
+  "pieces": 6,
+  "triangles": 3488,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_des_blesses_LOD2": {
+  "pieces": 4,
+  "triangles": 632,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_longue": {
+  "pieces": 6,
+  "triangles": 8362,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_longue_LOD1": {
+  "pieces": 6,
+  "triangles": 2162,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tente_longue_LOD2": {
+  "pieces": 3,
+  "triangles": 500,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_tente_rapiecee": {
+  "pieces": 5,
+  "triangles": 6126,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_tente_rapiecee_LOD1": {
+  "pieces": 5,
+  "triangles": 1558,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_tente_rapiecee_LOD2": {
+  "pieces": 2,
+  "triangles": 364,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "dernier_feu_tour_de_guet": {
+  "pieces": 6,
+  "triangles": 12090,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tour_de_guet_LOD1": {
+  "pieces": 6,
+  "triangles": 3512,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_tour_de_guet_LOD2": {
+  "pieces": 5,
+  "triangles": 724,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_yourte_grise": {
+  "pieces": 5,
+  "triangles": 9064,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_yourte_grise_LOD1": {
+  "pieces": 5,
+  "triangles": 2886,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "dernier_feu_yourte_grise_LOD2": {
+  "pieces": 2,
+  "triangles": 540,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

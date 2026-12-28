@@ -1,0 +1,10209 @@
+{
+ "version": 1,
+ "domaine": "dernier_feu",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y (GLB : Y haut, -Y devient +Z). z = 0 au sol ; les planchers descendent de 3 sous le sol.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale ; pente tourne ensuite autour de l'axe X local de la boîte.",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct). La pièce Glow est un Neon (le feu, seule chaleur du camp).",
+ "modeles": [
+  {
+   "nom": "dernier_feu_marmite_commune",
+   "type": "auberge",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Auvent ouvert : marmite sur trépied, paillasses au fond, tables, réserve de bois et planche aux contrats (feuilles vierges).",
+   "fichier": "dernier_feu_marmite_commune.glb",
+   "triangles": {
+    "total": 14770,
+    "Pierre": 276,
+    "Bois": 3704,
+    "Tissu": 5484,
+    "Fer": 3092,
+    "Toile": 1796,
+    "Glow": 418
+   },
+   "taille": [
+    44.0,
+    32.0,
+    23.0
+   ],
+   "emprise": {
+    "min": [
+     -22.0,
+     -16.0,
+     -3.0
+    ],
+    "max": [
+     22.0,
+     16.0,
+     20.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     129,
+     120,
+     108
+    ],
+    "Bois": [
+     145,
+     123,
+     98
+    ],
+    "Tissu": [
+     205,
+     178,
+     148
+    ],
+    "Fer": [
+     151,
+     129,
+     136
+    ],
+    "Toile": [
+     192,
+     187,
+     171
+    ],
+    "Glow": [
+     236,
+     138,
+     52
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     88,
+     80,
+     72
+    ],
+    "Bois": [
+     90,
+     76,
+     61
+    ],
+    "Tissu": [
+     93,
+     79,
+     62
+    ],
+    "Fer": [
+     87,
+     72,
+     62
+    ],
+    "Toile": [
+     108,
+     95,
+     83
+    ],
+    "Glow": [
+     175,
+     101,
+     34
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Bois": "Wood",
+    "Tissu": "Fabric",
+    "Fer": "Metal",
+    "Toile": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Bois": "RF_bois",
+    "Tissu": "RF_tapis",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -20.5,
+      -9.6,
+      5.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      11.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.5,
+      11.0,
+      4.3
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      8.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.2,
+      -9.6,
+      5.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      11.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.2,
+      11.0,
+      4.3
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      8.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -9.6,
+      5.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      11.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      11.0,
+      4.3
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      8.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.2,
+      -9.6,
+      5.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      11.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.2,
+      11.0,
+      4.3
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      8.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.5,
+      -9.6,
+      5.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      11.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.5,
+      11.0,
+      4.3
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      8.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.5,
+      1.4,
+      8.6
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      17.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.5,
+      1.4,
+      8.6
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      17.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.7,
+      5.7,
+      4.0
+     ],
+     "taille": [
+      0.6,
+      13.4,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.7,
+      5.7,
+      4.0
+     ],
+     "taille": [
+      0.6,
+      13.4,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      12.4,
+      4.0
+     ],
+     "taille": [
+      41.0,
+      0.6,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -4.91,
+      13.82
+     ],
+     "taille": [
+      43.0,
+      14.49,
+      0.4
+     ],
+     "rot_z": -0.0,
+     "pente": 27.98
+    },
+    {
+     "centre": [
+      -0.0,
+      6.77,
+      12.55
+     ],
+     "taille": [
+      43.0,
+      14.47,
+      0.4
+     ],
+     "rot_z": -180.0,
+     "pente": 40.52
+    },
+    {
+     "centre": [
+      -10.0,
+      -4.6,
+      2.8
+     ],
+     "taille": [
+      5.8,
+      5.8,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -5.6,
+      1.5
+     ],
+     "taille": [
+      9.0,
+      2.8,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -8.0,
+      0.8
+     ],
+     "taille": [
+      7.6,
+      1.3,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -3.2,
+      0.8
+     ],
+     "taille": [
+      7.6,
+      1.3,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      0.8,
+      1.5
+     ],
+     "taille": [
+      9.0,
+      2.8,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -1.6,
+      0.8
+     ],
+     "taille": [
+      7.6,
+      1.3,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      3.2,
+      0.8
+     ],
+     "taille": [
+      7.6,
+      1.3,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.4,
+      8.0,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.8,
+      8.0,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.2,
+      8.0,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.0,
+      8.0,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.0,
+      8.0,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.0,
+      -12.4,
+      1.5
+     ],
+     "taille": [
+      6.0,
+      2.6,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -19.0,
+      3.0,
+      1.3
+     ],
+     "taille": [
+      6.0,
+      2.6,
+      2.6
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.6,
+      7.6,
+      1.35
+     ],
+     "taille": [
+      1.89,
+      1.89,
+      2.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.2,
+      9.6,
+      1.2
+     ],
+     "taille": [
+      1.62,
+      1.62,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.2,
+      4.6,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.0,
+      9.8,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      9.8,
+      1.1
+     ],
+     "taille": [
+      1.87,
+      1.87,
+      2.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.2,
+      10.4,
+      0.9
+     ],
+     "taille": [
+      1.53,
+      1.53,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.4,
+      -1.4,
+      3.6
+     ],
+     "taille": [
+      6.8,
+      0.7,
+      7.2
+     ],
+     "rot_z": -74.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu": [
+     -10.0,
+     -4.6,
+     1.0
+    ],
+    "fumee": [
+     -10.0,
+     -4.6,
+     6.5
+    ],
+    "aubergiste": [
+     -5.6,
+     -4.0,
+     0.0
+    ],
+    "contrats": [
+     15.09,
+     -2.06,
+     0.0
+    ],
+    "habitant": [
+     4.0,
+     -13.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -10.0,
+      -8.2,
+      3.4
+     ],
+     "couleur": [
+      255,
+      138,
+      56
+     ],
+     "portee": 34,
+     "intensite": 2.0
+    },
+    {
+     "position": [
+      0.0,
+      -4.0,
+      10.8
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    },
+    {
+     "position": [
+      0.0,
+      7.0,
+      9.4
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.6
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -17,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -6
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     -8,
+     3
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_marmite_commune_LOD1.glb",
+     "triangles": 4416
+    },
+    {
+     "fichier": "dernier_feu_marmite_commune_LOD2.glb",
+     "triangles": 884
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_etal_des_reliques",
+   "type": "marche",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Table longue sous bâche, reliques étiquetées (étiquettes vierges), coffre cerclé enchaîné à un os géant.",
+   "fichier": "dernier_feu_etal_des_reliques.glb",
+   "triangles": {
+    "total": 17922,
+    "Pierre": 192,
+    "Bois": 4224,
+    "Tissu": 3876,
+    "Toile": 984,
+    "Fer": 7516,
+    "Os": 808,
+    "Glow": 322
+   },
+   "taille": [
+    38.0,
+    24.0,
+    21.6
+   ],
+   "emprise": {
+    "min": [
+     -19.0,
+     -12.0,
+     -3.0
+    ],
+    "max": [
+     19.0,
+     12.0,
+     18.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     98,
+     88,
+     78
+    ],
+    "Bois": [
+     149,
+     118,
+     94
+    ],
+    "Tissu": [
+     185,
+     173,
+     145
+    ],
+    "Toile": [
+     155,
+     141,
+     124
+    ],
+    "Fer": [
+     146,
+     143,
+     150
+    ],
+    "Os": [
+     229,
+     215,
+     184
+    ],
+    "Glow": [
+     255,
+     189,
+     71
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     69,
+     62,
+     55
+    ],
+    "Bois": [
+     93,
+     77,
+     62
+    ],
+    "Tissu": [
+     99,
+     83,
+     66
+    ],
+    "Toile": [
+     104,
+     93,
+     81
+    ],
+    "Fer": [
+     92,
+     81,
+     73
+    ],
+    "Os": [
+     175,
+     166,
+     144
+    ],
+    "Glow": [
+     201,
+     113,
+     38
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Bois": "Wood",
+    "Tissu": "Fabric",
+    "Toile": "Fabric",
+    "Fer": "Metal",
+    "Os": "Limestone",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Bois": "RF_bois",
+    "Tissu": "RF_tapis",
+    "Toile": "RF_torchis",
+    "Fer": "RF_metal_martele",
+    "Os": "RF_pierre_lisse"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -16.0,
+      -6.8,
+      5.8
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      11.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.0,
+      6.6,
+      7.0
+     ],
+     "taille": [
+      0.84,
+      0.84,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      -6.8,
+      5.8
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      11.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      6.6,
+      7.0
+     ],
+     "taille": [
+      0.84,
+      0.84,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      -6.8,
+      5.8
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      11.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      6.6,
+      7.0
+     ],
+     "taille": [
+      0.84,
+      0.84,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.0,
+      -6.8,
+      5.8
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      11.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.0,
+      6.6,
+      7.0
+     ],
+     "taille": [
+      0.84,
+      0.84,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      11.1,
+      3.7
+     ],
+     "taille": [
+      33.4,
+      0.6,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -1.16,
+      12.9
+     ],
+     "taille": [
+      35.0,
+      17.57,
+      0.4
+     ],
+     "rot_z": -0.0,
+     "pente": 11.82
+    },
+    {
+     "centre": [
+      0.0,
+      -3.6,
+      1.5
+     ],
+     "taille": [
+      22.0,
+      3.8,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.4,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.7,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 9.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 18.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.3,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 27.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 36.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      9.3,
+      3.0
+     ],
+     "taille": [
+      9.2,
+      1.8,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.6,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.3,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 9.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.0,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 18.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.7,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 27.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.4,
+      9.3,
+      3.2
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      1.0
+     ],
+     "rot_z": 36.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.0,
+      9.3,
+      3.0
+     ],
+     "taille": [
+      9.2,
+      1.8,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.6,
+      1.6,
+      1.6
+     ],
+     "taille": [
+      5.0,
+      3.0,
+      3.0
+     ],
+     "rot_z": -14.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.1,
+      1.4,
+      3.6
+     ],
+     "taille": [
+      2.4,
+      2.4,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.0,
+      -0.6,
+      0.8
+     ],
+     "taille": [
+      2.8,
+      2.8,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.6,
+      5.6,
+      1.0
+     ],
+     "taille": [
+      2.6,
+      2.2,
+      2.0
+     ],
+     "rot_z": 10.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.4,
+      7.6,
+      1.0
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.0,
+      8.0,
+      1.2
+     ],
+     "taille": [
+      1.62,
+      1.62,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.4,
+      -9.8,
+      0.96
+     ],
+     "taille": [
+      2.24,
+      2.24,
+      1.92
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "coffre": [
+     12.2,
+     -1.4,
+     0.0
+    ],
+    "marchand": [
+     -2.0,
+     0.6,
+     0.0
+    ],
+    "feu_3": [
+     -13.4,
+     -9.8,
+     1.76
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -8.0,
+      -1.0,
+      9.2
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    },
+    {
+     "position": [
+      8.0,
+      -1.0,
+      9.2
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    },
+    {
+     "position": [
+      -13.4,
+      -9.8,
+      2.72
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 22,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -13,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -7
+    ],
+    [
+     -13,
+     1
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_etal_des_reliques_LOD1.glb",
+     "triangles": 5230
+    },
+    {
+     "fichier": "dernier_feu_etal_des_reliques_LOD2.glb",
+     "triangles": 1072
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_forge_bachee",
+   "type": "porte_fermee",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Forge entière sous une bâche cordée (four, soufflet, enclume, outils). Le pan d'entrée est un vantail fermé par défaut ; suie et braises tièdes.",
+   "fichier": "dernier_feu_forge_bachee.glb",
+   "triangles": {
+    "total": 9884,
+    "Pierre": 2108,
+    "Toile": 2296,
+    "Tissu": 2240,
+    "Bois": 1688,
+    "Glow": 36,
+    "Fer": 1516
+   },
+   "taille": [
+    29.78,
+    25.74,
+    22.05
+   ],
+   "emprise": {
+    "min": [
+     -14.89,
+     -13.24,
+     -2.6
+    ],
+    "max": [
+     14.89,
+     12.5,
+     19.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     122,
+     118,
+     106
+    ],
+    "Toile": [
+     139,
+     124,
+     108
+    ],
+    "Tissu": [
+     158,
+     136,
+     100
+    ],
+    "Bois": [
+     142,
+     121,
+     97
+    ],
+    "Glow": [
+     225,
+     115,
+     37
+    ],
+    "Fer": [
+     130,
+     130,
+     134
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     49,
+     44,
+     41
+    ],
+    "Toile": [
+     78,
+     68,
+     61
+    ],
+    "Tissu": [
+     60,
+     51,
+     41
+    ],
+    "Bois": [
+     92,
+     78,
+     63
+    ],
+    "Glow": [
+     178,
+     92,
+     30
+    ],
+    "Fer": [
+     72,
+     67,
+     66
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Tissu": "Fabric",
+    "Bois": "Wood",
+    "Glow": "Neon",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Tissu": "RF_tapis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -12.25,
+      0.6,
+      3.7
+     ],
+     "taille": [
+      0.7,
+      18.4,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.88,
+      0.6,
+      11.6
+     ],
+     "taille": [
+      18.4,
+      14.92,
+      0.5
+     ],
+     "rot_z": -90.0,
+     "pente": 36.14
+    },
+    {
+     "centre": [
+      12.25,
+      0.6,
+      3.7
+     ],
+     "taille": [
+      0.7,
+      18.4,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.88,
+      0.6,
+      11.6
+     ],
+     "taille": [
+      18.4,
+      14.92,
+      0.5
+     ],
+     "rot_z": 90.0,
+     "pente": 36.14
+    },
+    {
+     "centre": [
+      -8.1,
+      -8.6,
+      3.7
+     ],
+     "taille": [
+      8.2,
+      0.5,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.1,
+      -8.6,
+      3.7
+     ],
+     "taille": [
+      8.2,
+      0.5,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -8.6,
+      12.1
+     ],
+     "taille": [
+      8.0,
+      0.5,
+      4.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      9.8,
+      3.7
+     ],
+     "taille": [
+      24.4,
+      0.5,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      7.3,
+      2.1
+     ],
+     "taille": [
+      10.0,
+      3.0,
+      4.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.6,
+      6.4,
+      1.6
+     ],
+     "taille": [
+      6.0,
+      2.4,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.4,
+      0.6,
+      1.85
+     ],
+     "taille": [
+      2.6,
+      2.0,
+      3.7
+     ],
+     "rot_z": 20.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.4,
+      4.8,
+      3.2
+     ],
+     "taille": [
+      4.2,
+      0.8,
+      6.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.1,
+      0.6,
+      0.85
+     ],
+     "taille": [
+      3.9,
+      2.1,
+      1.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -4.4,
+      0.6
+     ],
+     "taille": [
+      2.2,
+      2.2,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.4,
+      -3.6,
+      1.0
+     ],
+     "taille": [
+      2.6,
+      2.4,
+      2.0
+     ],
+     "rot_z": -12.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.8,
+      0.6,
+      1.25
+     ],
+     "taille": [
+      1.71,
+      1.71,
+      2.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.2,
+      -10.4,
+      1.2
+     ],
+     "taille": [
+      8.4,
+      3.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.8,
+      -11.4,
+      1.2
+     ],
+     "taille": [
+      6.6,
+      2.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.8,
+      -10.6,
+      1.35
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      2.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "braises_tiedes": [
+     0.0,
+     6.6,
+     4.3
+    ],
+    "habitant": [
+     4.6,
+     -11.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      4.4,
+      4.6
+     ],
+     "couleur": [
+      255,
+      120,
+      50
+     ],
+     "portee": 16,
+     "intensite": 0.7
+    }
+   ],
+   "marche": [
+    [
+     0,
+     -4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "portes": [
+    {
+     "nom": "bache",
+     "position": [
+      0.0,
+      -8.6,
+      0.0
+     ],
+     "rot_z": 0,
+     "largeur": 8.0,
+     "hauteur": 9.6,
+     "vantail": "dernier_feu_forge_bachee_porte.glb",
+     "pivot": [
+      -4.0,
+      -8.6,
+      0.0
+     ],
+     "sens": "ouvre vers l'extérieur ; rot_z du vantail -90 degrés autour du pivot pour ouvrir",
+     "triangles": 1212,
+     "couleurs_defaut": {
+      "Toile": [
+       151,
+       128,
+       108
+      ],
+      "Bois": [
+       110,
+       89,
+       72
+      ],
+      "Fer": [
+       80,
+       79,
+       83
+      ]
+     },
+     "matieres": {
+      "Toile": "Fabric",
+      "Bois": "Wood",
+      "Fer": "Metal"
+     }
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "dernier_feu_forge_bachee_LOD1.glb",
+     "triangles": 2670
+    },
+    {
+     "fichier": "dernier_feu_forge_bachee_LOD2.glb",
+     "triangles": 592
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_piquet_des_montures",
+   "type": "ecurie",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Cordes tendues entre des lames plantées, auge de bouclier retourné, foin et selles.",
+   "fichier": "dernier_feu_piquet_des_montures.glb",
+   "triangles": {
+    "total": 8284,
+    "Pierre": 264,
+    "Fer": 2942,
+    "Tissu": 3788,
+    "Bois": 748,
+    "Toile": 308,
+    "Glow": 234
+   },
+   "taille": [
+    46.22,
+    27.0,
+    15.11
+   ],
+   "emprise": {
+    "min": [
+     -23.45,
+     -13.5,
+     -3.0
+    ],
+    "max": [
+     22.77,
+     13.5,
+     12.11
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     108,
+     102,
+     93
+    ],
+    "Fer": [
+     145,
+     145,
+     148
+    ],
+    "Tissu": [
+     180,
+     156,
+     110
+    ],
+    "Bois": [
+     128,
+     112,
+     100
+    ],
+    "Toile": [
+     161,
+     147,
+     126
+    ],
+    "Glow": [
+     232,
+     160,
+     60
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     72,
+     66,
+     60
+    ],
+    "Fer": [
+     87,
+     71,
+     64
+    ],
+    "Tissu": [
+     113,
+     93,
+     69
+    ],
+    "Bois": [
+     77,
+     71,
+     62
+    ],
+    "Toile": [
+     113,
+     99,
+     85
+    ],
+    "Glow": [
+     185,
+     106,
+     36
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Fer": "Metal",
+    "Tissu": "Fabric",
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Fer": "RF_metal_martele",
+    "Tissu": "RF_tapis",
+    "Bois": "RF_bois",
+    "Toile": "RF_torchis"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -20.0,
+      -7.0,
+      4.24
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      8.48
+     ],
+     "rot_z": 8.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.6,
+      7.4,
+      4.64
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      9.28
+     ],
+     "rot_z": -12.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.0,
+      8.0,
+      4.0
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      8.0
+     ],
+     "rot_z": 5.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.6,
+      7.6,
+      4.72
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      9.44
+     ],
+     "rot_z": -6.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.0,
+      7.0,
+      4.16
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      8.32
+     ],
+     "rot_z": 14.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.6,
+      -7.2,
+      4.48
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      8.96
+     ],
+     "rot_z": -8.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      1.6,
+      1.2
+     ],
+     "taille": [
+      8.0,
+      8.0,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.0,
+      2.0,
+      0.9
+     ],
+     "taille": [
+      4.0,
+      4.0,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.0,
+      3.6,
+      0.72
+     ],
+     "taille": [
+      3.2,
+      3.2,
+      1.44
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.0,
+      2.4,
+      0.63
+     ],
+     "taille": [
+      2.8,
+      2.8,
+      1.26
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.0,
+      -8.6,
+      4.1
+     ],
+     "taille": [
+      0.64,
+      0.64,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.0,
+      -8.6,
+      4.1
+     ],
+     "taille": [
+      0.64,
+      0.64,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -6.6,
+      2.4
+     ],
+     "taille": [
+      10.0,
+      2.6,
+      4.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      19.0,
+      -4.6,
+      1.0
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.0,
+      -9.0,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.0,
+      -9.4,
+      0.9
+     ],
+     "taille": [
+      5.0,
+      2.6,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.6,
+      -11.2,
+      0.96
+     ],
+     "taille": [
+      2.24,
+      2.24,
+      1.92
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "monture_1": [
+     -15.0,
+     3.6,
+     0.0
+    ],
+    "monture_2": [
+     -3.0,
+     3.6,
+     0.0
+    ],
+    "monture_3": [
+     9.0,
+     3.6,
+     0.0
+    ],
+    "monture_4": [
+     16.0,
+     3.6,
+     0.0
+    ],
+    "auge": [
+     -9.0,
+     -3.4,
+     0.0
+    ],
+    "feu_1": [
+     -6.6,
+     -11.2,
+     1.76
+    ],
+    "passeur": [
+     3.0,
+     -9.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -6.6,
+      -11.2,
+      2.72
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 22,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -14,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_piquet_des_montures_LOD1.glb",
+     "triangles": 2732
+    },
+    {
+     "fichier": "dernier_feu_piquet_des_montures_LOD2.glb",
+     "triangles": 496
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_tente_de_tarn_interieur",
+   "type": "interieur",
+   "lot": 1,
+   "facade": "-Y",
+   "notes": "Intérieur, même origine que dernier_feu_tente_de_tarn.",
+   "fichier": "dernier_feu_tente_de_tarn_interieur.glb",
+   "triangles": {
+    "total": 7758,
+    "Toile": 2928,
+    "Bois": 1276,
+    "Fer": 3196,
+    "Pierre": 36,
+    "Glow": 322
+   },
+   "taille": [
+    25.64,
+    22.3,
+    12.4
+   ],
+   "emprise": {
+    "min": [
+     -12.82,
+     -9.0,
+     0.0
+    ],
+    "max": [
+     12.82,
+     13.3,
+     12.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Toile": [
+     174,
+     163,
+     139
+    ],
+    "Bois": [
+     153,
+     122,
+     99
+    ],
+    "Fer": [
+     143,
+     143,
+     145
+    ],
+    "Pierre": [
+     41,
+     37,
+     36
+    ],
+    "Glow": [
+     255,
+     158,
+     59
+    ]
+   },
+   "couleurs_moyennes": {
+    "Toile": [
+     85,
+     74,
+     73
+    ],
+    "Bois": [
+     98,
+     83,
+     67
+    ],
+    "Fer": [
+     91,
+     73,
+     61
+    ],
+    "Pierre": [
+     36,
+     32,
+     30
+    ],
+    "Glow": [
+     201,
+     110,
+     37
+    ]
+   },
+   "matieres": {
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Pierre": "Slate",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Toile": "RF_torchis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_champs"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -11.8,
+      4.6,
+      3.2
+     ],
+     "taille": [
+      11.0,
+      1.8,
+      6.4
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.8,
+      4.6,
+      3.2
+     ],
+     "taille": [
+      11.0,
+      1.8,
+      6.4
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.4,
+      11.2,
+      0.9
+     ],
+     "taille": [
+      7.6,
+      3.8,
+      1.6
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      11.6,
+      1.2
+     ],
+     "taille": [
+      4.0,
+      2.2,
+      2.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.8,
+      3.0,
+      0.87
+     ],
+     "taille": [
+      3.52,
+      3.52,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.6,
+      2.0,
+      1.01
+     ],
+     "taille": [
+      2.24,
+      2.24,
+      1.92
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_1": [
+     -2.6,
+     2.0,
+     1.81
+    ],
+    "veuve": [
+     2.6,
+     6.4,
+     0.0
+    ],
+    "histoire": [
+     7.6,
+     4.6,
+     3.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -2.6,
+      2.0,
+      2.77
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 24,
+     "intensite": 1.5
+    },
+    {
+     "position": [
+      -5.0,
+      7.0,
+      9.4
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    },
+    {
+     "position": [
+      5.0,
+      -2.0,
+      9.4
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "dernier_feu_tente_de_tarn_interieur_LOD1.glb",
+     "triangles": 2712
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_tente_de_tarn",
+   "type": "maison",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Tente sombre sous une bannière déchirée ; dedans, des objets cassés rangés sur des étagères.",
+   "fichier": "dernier_feu_tente_de_tarn.glb",
+   "triangles": {
+    "total": 7588,
+    "Pierre": 156,
+    "Toile": 5120,
+    "Bois": 784,
+    "Fer": 1528
+   },
+   "taille": [
+    34.58,
+    28.4,
+    25.1
+   ],
+   "emprise": {
+    "min": [
+     -17.29,
+     -13.5,
+     -3.0
+    ],
+    "max": [
+     17.29,
+     14.9,
+     22.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     103,
+     92,
+     80
+    ],
+    "Toile": [
+     166,
+     146,
+     123
+    ],
+    "Bois": [
+     127,
+     108,
+     101
+    ],
+    "Fer": [
+     137,
+     141,
+     146
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     81,
+     72,
+     63
+    ],
+    "Toile": [
+     74,
+     62,
+     52
+    ],
+    "Bois": [
+     79,
+     73,
+     66
+    ],
+    "Fer": [
+     99,
+     88,
+     83
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -13.25,
+      1.7,
+      3.8
+     ],
+     "taille": [
+      0.7,
+      23.4,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.38,
+      1.7,
+      12.2
+     ],
+     "taille": [
+      23.4,
+      16.2,
+      0.5
+     ],
+     "rot_z": -90.0,
+     "pente": 36.34
+    },
+    {
+     "centre": [
+      13.25,
+      1.7,
+      3.8
+     ],
+     "taille": [
+      0.7,
+      23.4,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.38,
+      1.7,
+      12.2
+     ],
+     "taille": [
+      23.4,
+      16.2,
+      0.5
+     ],
+     "rot_z": 90.0,
+     "pente": 36.34
+    },
+    {
+     "centre": [
+      -8.2,
+      -10.0,
+      3.8
+     ],
+     "taille": [
+      10.0,
+      0.5,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.2,
+      -10.0,
+      3.8
+     ],
+     "taille": [
+      10.0,
+      0.5,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -10.0,
+      12.6
+     ],
+     "taille": [
+      6.4,
+      0.5,
+      5.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      13.4,
+      3.8
+     ],
+     "taille": [
+      26.4,
+      0.5,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.6,
+      -12.4,
+      3.44
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      6.88
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.6,
+      -12.4,
+      3.44
+     ],
+     "taille": [
+      1.9,
+      0.8,
+      6.88
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      -12.2,
+      1.12
+     ],
+     "taille": [
+      1.52,
+      1.52,
+      2.24
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      -12.2,
+      1.12
+     ],
+     "taille": [
+      1.52,
+      1.52,
+      2.24
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.6,
+      -11.4,
+      0.9
+     ],
+     "taille": [
+      2.6,
+      2.0,
+      1.8
+     ],
+     "rot_z": 8.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "porte": [
+    0,
+    -12.4,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -8
+    ],
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "portes": [],
+   "interieur": "dernier_feu_tente_de_tarn_interieur.glb",
+   "lod": [
+    {
+     "fichier": "dernier_feu_tente_de_tarn_LOD1.glb",
+     "triangles": 2304
+    },
+    {
+     "fichier": "dernier_feu_tente_de_tarn_LOD2.glb",
+     "triangles": 452
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_tour_de_guet",
+   "type": "garde",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": false,
+   "notes": "Tour de hampes de lances liées, plate-forme couverte à 38 studs, cloche fêlée ; échelle (TrussPart à poser dans Studio).",
+   "fichier": "dernier_feu_tour_de_guet.glb",
+   "triangles": {
+    "total": 12090,
+    "Bois": 2804,
+    "Fer": 2856,
+    "Pierre": 228,
+    "Tissu": 5504,
+    "Toile": 420,
+    "Glow": 278
+   },
+   "taille": [
+    21.38,
+    21.57,
+    59.0
+   ],
+   "emprise": {
+    "min": [
+     -10.71,
+     -11.22,
+     -3.0
+    ],
+    "max": [
+     10.67,
+     10.35,
+     56.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     155,
+     124,
+     98
+    ],
+    "Fer": [
+     148,
+     148,
+     154
+    ],
+    "Pierre": [
+     128,
+     125,
+     118
+    ],
+    "Tissu": [
+     184,
+     168,
+     142
+    ],
+    "Toile": [
+     150,
+     142,
+     126
+    ],
+    "Glow": [
+     254,
+     177,
+     64
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     92,
+     76,
+     62
+    ],
+    "Fer": [
+     99,
+     93,
+     90
+    ],
+    "Pierre": [
+     64,
+     60,
+     57
+    ],
+    "Tissu": [
+     109,
+     91,
+     68
+    ],
+    "Toile": [
+     107,
+     95,
+     83
+    ],
+    "Glow": [
+     202,
+     113,
+     38
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Pierre": "Slate",
+    "Tissu": "Fabric",
+    "Toile": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_champs",
+    "Tissu": "RF_tapis",
+    "Toile": "RF_torchis"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -6.2,
+      -6.2,
+      19.0
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.2,
+      6.2,
+      19.0
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.2,
+      -6.2,
+      19.0
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.2,
+      6.2,
+      19.0
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      38.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      37.75
+     ],
+     "taille": [
+      12.2,
+      12.2,
+      0.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.2,
+      -6.0,
+      39.8
+     ],
+     "taille": [
+      3.6,
+      0.4,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.2,
+      -6.0,
+      39.8
+     ],
+     "taille": [
+      3.6,
+      0.4,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.0,
+      0.0,
+      39.8
+     ],
+     "taille": [
+      0.4,
+      12.0,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.0,
+      39.8
+     ],
+     "taille": [
+      12.0,
+      0.4,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.0,
+      0.0,
+      39.8
+     ],
+     "taille": [
+      0.4,
+      12.0,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.6,
+      -10.2,
+      0.84
+     ],
+     "taille": [
+      1.96,
+      1.96,
+      1.68
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "echelle_bas": [
+     0.0,
+     -11.0,
+     0.0
+    ],
+    "echelle_haut": [
+     0.0,
+     -5.0,
+     38.0
+    ],
+    "guetteur": [
+     2.5,
+     -3.0,
+     38.0
+    ],
+    "cloche": [
+     0.0,
+     -4.6,
+     43.0
+    ],
+    "feu_2": [
+     -8.6,
+     -10.2,
+     1.54
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      4.4,
+      -4.4,
+      43.6
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    },
+    {
+     "position": [
+      -8.6,
+      -10.2,
+      2.38
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 18,
+     "intensite": 1.5
+    }
+   ],
+   "porte": [
+    0,
+    -11,
+    0
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_tour_de_guet_LOD1.glb",
+     "triangles": 3512
+    },
+    {
+     "fichier": "dernier_feu_tour_de_guet_LOD2.glb",
+     "triangles": 724
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_tente_rapiecee",
+   "type": "abri",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Tente faite de dix toiles, trous laissés dans les parois, brasero devant ; ouverte, garnie.",
+   "fichier": "dernier_feu_tente_rapiecee.glb",
+   "triangles": {
+    "total": 6126,
+    "Pierre": 192,
+    "Toile": 4676,
+    "Bois": 408,
+    "Fer": 572,
+    "Glow": 278
+   },
+   "taille": [
+    21.78,
+    18.85,
+    18.59
+   ],
+   "emprise": {
+    "min": [
+     -10.89,
+     -9.35,
+     -2.6
+    ],
+    "max": [
+     10.89,
+     9.5,
+     15.99
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     116,
+     99,
+     83
+    ],
+    "Toile": [
+     168,
+     158,
+     134
+    ],
+    "Bois": [
+     136,
+     115,
+     91
+    ],
+    "Fer": [
+     142,
+     103,
+     80
+    ],
+    "Glow": [
+     233,
+     158,
+     59
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     77,
+     66,
+     56
+    ],
+    "Toile": [
+     80,
+     72,
+     62
+    ],
+    "Bois": [
+     91,
+     76,
+     62
+    ],
+    "Fer": [
+     92,
+     69,
+     56
+    ],
+    "Glow": [
+     186,
+     105,
+     36
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -8.25,
+      1.6,
+      2.8
+     ],
+     "taille": [
+      0.7,
+      13.2,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.84,
+      1.6,
+      9.63
+     ],
+     "taille": [
+      13.2,
+      11.63,
+      0.5
+     ],
+     "rot_z": -90.0,
+     "pente": 46.22
+    },
+    {
+     "centre": [
+      8.25,
+      1.6,
+      2.8
+     ],
+     "taille": [
+      0.7,
+      13.2,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.84,
+      1.6,
+      9.63
+     ],
+     "taille": [
+      13.2,
+      11.63,
+      0.5
+     ],
+     "rot_z": 90.0,
+     "pente": 46.22
+    },
+    {
+     "centre": [
+      -5.7,
+      -5.0,
+      2.8
+     ],
+     "taille": [
+      5.0,
+      0.5,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.7,
+      -5.0,
+      2.8
+     ],
+     "taille": [
+      5.0,
+      0.5,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -5.0,
+      10.9
+     ],
+     "taille": [
+      6.4,
+      0.5,
+      2.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.2,
+      2.8
+     ],
+     "taille": [
+      16.4,
+      0.5,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      3.6,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      3.6,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.9,
+      -2.6,
+      0.85
+     ],
+     "taille": [
+      2.2,
+      2.0,
+      1.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.2,
+      -2.8,
+      1.0
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.8,
+      1.26
+     ],
+     "taille": [
+      1.71,
+      1.71,
+      2.52
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.0,
+      -7.9,
+      1.2
+     ],
+     "taille": [
+      2.8,
+      2.8,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.6,
+      -6.9,
+      0.95
+     ],
+     "taille": [
+      1.61,
+      1.61,
+      1.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_2": [
+     7.0,
+     -7.9,
+     2.2
+    ],
+    "habitant": [
+     -4.5,
+     -7.5,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      2.0,
+      9.8
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      7.0,
+      -7.9,
+      3.4
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 22,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -10,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_tente_rapiecee_LOD1.glb",
+     "triangles": 1558
+    },
+    {
+     "fichier": "dernier_feu_tente_rapiecee_LOD2.glb",
+     "triangles": 364
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_abri_bouclier",
+   "type": "abri",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Éclat de bouclier géant en toit sur deux perches et des pierres ; nattes et paillasses dessous.",
+   "fichier": "dernier_feu_abri_bouclier.glb",
+   "triangles": {
+    "total": 8738,
+    "Pierre": 480,
+    "Bois": 1650,
+    "Fer": 3002,
+    "Toile": 3372,
+    "Glow": 234
+   },
+   "taille": [
+    27.78,
+    21.0,
+    19.46
+   ],
+   "emprise": {
+    "min": [
+     -13.89,
+     -10.45,
+     -3.0
+    ],
+    "max": [
+     13.89,
+     10.54,
+     16.46
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     133,
+     123,
+     111
+    ],
+    "Bois": [
+     152,
+     142,
+     119
+    ],
+    "Fer": [
+     166,
+     154,
+     161
+    ],
+    "Toile": [
+     177,
+     147,
+     121
+    ],
+    "Glow": [
+     241,
+     170,
+     62
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     87,
+     80,
+     73
+    ],
+    "Bois": [
+     85,
+     75,
+     66
+    ],
+    "Fer": [
+     103,
+     91,
+     82
+    ],
+    "Toile": [
+     102,
+     86,
+     65
+    ],
+    "Glow": [
+     193,
+     111,
+     38
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Toile": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -9.16,
+      -4.4,
+      6.51
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      13.02
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.47,
+      -6.21,
+      6.54
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      13.08
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.4,
+      6.0,
+      5.15
+     ],
+     "taille": [
+      2.8,
+      2.4,
+      10.29
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      8.48,
+      4.99
+     ],
+     "taille": [
+      2.8,
+      2.4,
+      9.99
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.2,
+      8.44,
+      5.04
+     ],
+     "taille": [
+      2.8,
+      2.4,
+      10.09
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.2,
+      6.15,
+      5.11
+     ],
+     "taille": [
+      2.8,
+      2.4,
+      10.22
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.2,
+      2.6,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.8,
+      2.4,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": -10.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.4,
+      0.6,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.6,
+      -1.6,
+      0.98
+     ],
+     "taille": [
+      1.33,
+      1.33,
+      1.96
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.8,
+      -0.8,
+      0.8
+     ],
+     "taille": [
+      2.2,
+      2.0,
+      1.6
+     ],
+     "rot_z": 14.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.0,
+      -5.6,
+      1.08
+     ],
+     "taille": [
+      2.52,
+      2.52,
+      2.16
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_1": [
+     1.0,
+     -5.6,
+     1.98
+    ],
+    "habitant": [
+     -6.0,
+     -5.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      1.0,
+      -5.6,
+      3.06
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 22,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -11,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -4
+    ],
+    [
+     -2,
+     2
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_abri_bouclier_LOD1.glb",
+     "triangles": 2876
+    },
+    {
+     "fichier": "dernier_feu_abri_bouclier_LOD2.glb",
+     "triangles": 524
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_hutte_ossements",
+   "type": "abri",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Côtes de titan plantées en arceaux, peaux tendues entre elles ; on y entre, foyer et couches.",
+   "fichier": "dernier_feu_hutte_ossements.glb",
+   "triangles": {
+    "total": 9418,
+    "Pierre": 264,
+    "Toile": 6152,
+    "Os": 2248,
+    "Bois": 284,
+    "Glow": 198,
+    "Fer": 272
+   },
+   "taille": [
+    23.0,
+    22.82,
+    22.45
+   ],
+   "emprise": {
+    "min": [
+     -11.5,
+     -11.41,
+     -3.0
+    ],
+    "max": [
+     11.5,
+     11.41,
+     19.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     130,
+     126,
+     118
+    ],
+    "Toile": [
+     164,
+     150,
+     128
+    ],
+    "Os": [
+     234,
+     219,
+     187
+    ],
+    "Bois": [
+     136,
+     118,
+     96
+    ],
+    "Glow": [
+     245,
+     175,
+     65
+    ],
+    "Fer": [
+     140,
+     89,
+     60
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     80,
+     74,
+     67
+    ],
+    "Toile": [
+     99,
+     84,
+     65
+    ],
+    "Os": [
+     156,
+     145,
+     122
+    ],
+    "Bois": [
+     89,
+     76,
+     62
+    ],
+    "Glow": [
+     184,
+     109,
+     37
+    ],
+    "Fer": [
+     107,
+     68,
+     45
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Os": "Limestone",
+    "Bois": "Wood",
+    "Glow": "Neon",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Os": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      4.83,
+      -9.1,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 27.94,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.39,
+      -7.18,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 45.83,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.24,
+      -4.56,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 63.72,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.19,
+      -1.5,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 81.61,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.16,
+      1.7,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 99.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.15,
+      4.74,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 117.39,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.25,
+      7.32,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 135.28,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.65,
+      9.19,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 153.17,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.6,
+      10.17,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 171.06,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.6,
+      10.17,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 188.94,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.65,
+      9.19,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 206.83,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.25,
+      7.32,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 224.72,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.15,
+      4.74,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 242.61,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.16,
+      1.7,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 260.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.19,
+      -1.5,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 278.39,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.24,
+      -4.56,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 296.28,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.39,
+      -7.18,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 314.17,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.83,
+      -9.1,
+      4.7
+     ],
+     "taille": [
+      3.45,
+      0.8,
+      9.4
+     ],
+     "rot_z": 332.06,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      2.44,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": 108.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      4.63,
+      6.38,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": 144.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      -0.0,
+      7.88,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": 180.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      -4.63,
+      6.38,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": -144.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      -7.5,
+      2.44,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": -108.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      -7.5,
+      -2.44,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": -72.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      -4.63,
+      -6.38,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": -36.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      -0.0,
+      -7.88,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": -0.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      4.63,
+      -6.38,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": 36.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      7.5,
+      -2.44,
+      11.67
+     ],
+     "taille": [
+      6.16,
+      6.59,
+      0.7
+     ],
+     "rot_z": 72.0,
+     "pente": 49.3
+    },
+    {
+     "centre": [
+      3.16,
+      1.03,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": 108.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      1.95,
+      2.69,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": 144.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      -0.0,
+      3.32,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": 180.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      -1.95,
+      2.69,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": -144.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      -3.16,
+      1.03,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": -108.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      -3.16,
+      -1.03,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": -72.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      -1.95,
+      -2.69,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": -36.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      -0.0,
+      -3.32,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": -0.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      1.95,
+      -2.69,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": 36.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      3.16,
+      -1.03,
+      15.6
+     ],
+     "taille": [
+      3.59,
+      5.83,
+      0.7
+     ],
+     "rot_z": 72.0,
+     "pente": 30.96
+    },
+    {
+     "centre": [
+      -4.55,
+      -10.8,
+      3.6
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.55,
+      -10.8,
+      3.6
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.7
+     ],
+     "taille": [
+      4.0,
+      4.0,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.0,
+      1.6,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.0,
+      1.6,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.6,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      -4.6,
+      0.85
+     ],
+     "taille": [
+      2.2,
+      2.0,
+      1.7
+     ],
+     "rot_z": 30.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      -4.6,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.9,
+      -3.0,
+      0.98
+     ],
+     "taille": [
+      1.33,
+      1.33,
+      1.96
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.2,
+      6.2,
+      0.9
+     ],
+     "taille": [
+      1.53,
+      1.53,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      6.0,
+      1.0
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu": [
+     0.0,
+     0.0,
+     0.8
+    ],
+    "habitant": [
+     4.0,
+     -13.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.0,
+      3.0
+     ],
+     "couleur": [
+      255,
+      140,
+      62
+     ],
+     "portee": 30,
+     "intensite": 1.6
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -11,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -6
+    ],
+    [
+     0,
+     -4
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_hutte_ossements_LOD1.glb",
+     "triangles": 1730
+    },
+    {
+     "fichier": "dernier_feu_hutte_ossements_LOD2.glb",
+     "triangles": 558
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_abri_chariot",
+   "type": "abri",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Chariot de guerre sans roues, bâche tendue devant, linge de l'autre côté ; couches sous la bâche.",
+   "fichier": "dernier_feu_abri_chariot.glb",
+   "triangles": {
+    "total": 7220,
+    "Pierre": 240,
+    "Bois": 1344,
+    "Fer": 2282,
+    "Toile": 3120,
+    "Glow": 234
+   },
+   "taille": [
+    27.8,
+    17.25,
+    17.2
+   ],
+   "emprise": {
+    "min": [
+     -14.0,
+     -9.0,
+     -3.0
+    ],
+    "max": [
+     13.8,
+     8.25,
+     14.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     96,
+     84,
+     77
+    ],
+    "Bois": [
+     139,
+     120,
+     96
+    ],
+    "Fer": [
+     143,
+     147,
+     152
+    ],
+    "Toile": [
+     193,
+     179,
+     159
+    ],
+    "Glow": [
+     223,
+     158,
+     59
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     69,
+     62,
+     55
+    ],
+    "Bois": [
+     96,
+     76,
+     61
+    ],
+    "Fer": [
+     92,
+     85,
+     84
+    ],
+    "Toile": [
+     100,
+     85,
+     70
+    ],
+    "Glow": [
+     186,
+     106,
+     36
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Toile": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -2.3,
+      3.8,
+      2.2
+     ],
+     "taille": [
+      16.6,
+      6.0,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.3,
+      6.6,
+      5.6
+     ],
+     "taille": [
+      16.6,
+      0.6,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.6,
+      -7.8,
+      5.1
+     ],
+     "taille": [
+      0.68,
+      0.68,
+      10.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.0,
+      -7.8,
+      5.1
+     ],
+     "taille": [
+      0.68,
+      0.68,
+      10.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.6,
+      -1.8,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.6,
+      -1.8,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.0,
+      -3.6,
+      1.2
+     ],
+     "taille": [
+      1.62,
+      1.62,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.0,
+      -5.6,
+      1.12
+     ],
+     "taille": [
+      1.52,
+      1.52,
+      2.24
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      -3.4,
+      0.75
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      1.5
+     ],
+     "rot_z": 12.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.0,
+      -6.0,
+      4.1
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.0,
+      6.0,
+      4.1
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.2,
+      1.0,
+      1.26
+     ],
+     "taille": [
+      1.71,
+      1.71,
+      2.52
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.4,
+      -6.6,
+      1.02
+     ],
+     "taille": [
+      2.38,
+      2.38,
+      2.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_1": [
+     10.4,
+     -6.6,
+     1.87
+    ],
+    "habitant": [
+     0.0,
+     -10.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      10.4,
+      -6.6,
+      2.89
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 22,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -9,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -4
+    ],
+    [
+     -3,
+     -2
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_abri_chariot_LOD1.glb",
+     "triangles": 2382
+    },
+    {
+     "fichier": "dernier_feu_abri_chariot_LOD2.glb",
+     "triangles": 428
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_foyer_commun",
+   "type": "feu",
+   "lot": 1,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Grand foyer de pierres de ruine et bancs de troncs en anneau : le seul point chaud du camp.",
+   "fichier": "dernier_feu_foyer_commun.glb",
+   "triangles": {
+    "total": 4948,
+    "Pierre": 1604,
+    "Bois": 1796,
+    "Glow": 1092,
+    "Fer": 456
+   },
+   "taille": [
+    26.0,
+    26.0,
+    8.21
+   ],
+   "emprise": {
+    "min": [
+     -13.0,
+     -13.0,
+     -0.5
+    ],
+    "max": [
+     13.0,
+     13.0,
+     7.71
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     140,
+     132,
+     120
+    ],
+    "Bois": [
+     139,
+     119,
+     95
+    ],
+    "Glow": [
+     244,
+     170,
+     62
+    ],
+    "Fer": [
+     143,
+     109,
+     78
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     73,
+     67,
+     62
+    ],
+    "Bois": [
+     91,
+     77,
+     63
+    ],
+    "Glow": [
+     178,
+     100,
+     34
+    ],
+    "Fer": [
+     113,
+     85,
+     59
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Bois": "Wood",
+    "Glow": "Neon",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      5.2,
+      0.0,
+      0.74
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.69
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.8,
+      1.99,
+      0.7
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.59
+     ],
+     "rot_z": 112.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.68,
+      3.68,
+      0.52
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.24
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.99,
+      4.8,
+      0.6
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.41
+     ],
+     "rot_z": 157.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      5.2,
+      0.52
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.25
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.99,
+      4.8,
+      0.78
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.76
+     ],
+     "rot_z": -157.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.68,
+      3.68,
+      0.83
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.87
+     ],
+     "rot_z": -135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.8,
+      1.99,
+      0.73
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.67
+     ],
+     "rot_z": -112.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.2,
+      0.0,
+      0.71
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.62
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.8,
+      -1.99,
+      0.75
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.7
+     ],
+     "rot_z": -67.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.68,
+      -3.68,
+      0.5
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.2
+     ],
+     "rot_z": -45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.99,
+      -4.8,
+      0.74
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.68
+     ],
+     "rot_z": -22.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      -5.2,
+      0.51
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.23
+     ],
+     "rot_z": -0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.99,
+      -4.8,
+      0.65
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.49
+     ],
+     "rot_z": 22.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.68,
+      -3.68,
+      0.52
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.25
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.8,
+      -1.99,
+      0.56
+     ],
+     "taille": [
+      2.0,
+      1.5,
+      1.31
+     ],
+     "rot_z": 67.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.5
+     ],
+     "taille": [
+      7.0,
+      7.0,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.5
+     ],
+     "taille": [
+      7.0,
+      7.0,
+      5.0
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.14,
+      -6.43,
+      1.0
+     ],
+     "taille": [
+      5.53,
+      1.8,
+      1.8
+     ],
+     "rot_z": 48.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.61,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      5.53,
+      1.8,
+      1.8
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.8,
+      6.8,
+      1.0
+     ],
+     "taille": [
+      5.53,
+      1.8,
+      1.8
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      9.61,
+      1.0
+     ],
+     "taille": [
+      5.53,
+      1.8,
+      1.8
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.14,
+      6.43,
+      1.0
+     ],
+     "taille": [
+      5.53,
+      1.8,
+      1.8
+     ],
+     "rot_z": -132.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.61,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      5.53,
+      1.8,
+      1.8
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.14,
+      -6.43,
+      1.0
+     ],
+     "taille": [
+      5.53,
+      1.8,
+      1.8
+     ],
+     "rot_z": -48.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.76,
+      4.35,
+      0.8
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.35,
+      10.76,
+      0.8
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.76,
+      -4.35,
+      0.8
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.15,
+      -7.75,
+      0.95
+     ],
+     "taille": [
+      4.6,
+      2.6,
+      1.9
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu": [
+     0.0,
+     0.0,
+     1.5
+    ],
+    "fumee": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "veillee": [
+     0.0,
+     -8.0,
+     0.0
+    ],
+    "assise_1": [
+     7.43,
+     -6.69,
+     1.9
+    ],
+    "assise_2": [
+     10.0,
+     0.0,
+     1.9
+    ],
+    "assise_3": [
+     7.07,
+     7.07,
+     1.9
+    ],
+    "assise_4": [
+     0.0,
+     10.0,
+     1.9
+    ],
+    "assise_5": [
+     -7.43,
+     6.69,
+     1.9
+    ],
+    "assise_6": [
+     -10.0,
+     0.0,
+     1.9
+    ],
+    "assise_7": [
+     -7.43,
+     -6.69,
+     1.9
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "couleur": [
+      255,
+      138,
+      56
+     ],
+     "portee": 60,
+     "intensite": 2.6
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -13,
+    0
+   ],
+   "ronde": true,
+   "marche": [
+    [
+     0,
+     -7
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_foyer_commun_LOD1.glb",
+     "triangles": 1632
+    },
+    {
+     "fichier": "dernier_feu_foyer_commun_LOD2.glb",
+     "triangles": 300
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_abri_lances",
+   "type": "abri",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Faisceau de lances brisées, toile enroulée autour comme un cornet ; on y entre.",
+   "fichier": "dernier_feu_abri_lances.glb",
+   "triangles": {
+    "total": 7910,
+    "Pierre": 276,
+    "Toile": 5152,
+    "Bois": 780,
+    "Fer": 1424,
+    "Glow": 278
+   },
+   "taille": [
+    25.22,
+    24.19,
+    25.18
+   ],
+   "emprise": {
+    "min": [
+     -12.51,
+     -11.5,
+     -3.0
+    ],
+    "max": [
+     12.71,
+     12.69,
+     22.18
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     119,
+     115,
+     108
+    ],
+    "Toile": [
+     165,
+     148,
+     124
+    ],
+    "Bois": [
+     128,
+     112,
+     119
+    ],
+    "Fer": [
+     151,
+     151,
+     159
+    ],
+    "Glow": [
+     255,
+     184,
+     69
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     81,
+     72,
+     64
+    ],
+    "Toile": [
+     96,
+     81,
+     65
+    ],
+    "Bois": [
+     83,
+     80,
+     72
+    ],
+    "Fer": [
+     95,
+     84,
+     78
+    ],
+    "Glow": [
+     208,
+     117,
+     39
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      5.18,
+      -8.08,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 32.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.35,
+      -6.17,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 50.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.86,
+      -3.7,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 67.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.56,
+      -0.89,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 84.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.39,
+      2.0,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 102.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.37,
+      4.7,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 119.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.59,
+      6.98,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 136.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.21,
+      8.63,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 154.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.45,
+      9.49,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 171.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.45,
+      9.49,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 188.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.21,
+      8.63,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 206.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.59,
+      6.98,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 223.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.37,
+      4.7,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 240.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.39,
+      2.0,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 258.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.56,
+      -0.89,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 275.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.86,
+      -3.7,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 292.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.35,
+      -6.17,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 310.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.18,
+      -8.08,
+      2.0
+     ],
+     "taille": [
+      3.14,
+      0.8,
+      4.0
+     ],
+     "rot_z": 327.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.1,
+      -5.64,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 42.11,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.47,
+      -3.99,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 58.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.33,
+      -2.02,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 74.56,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.6,
+      0.1,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 90.78,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.27,
+      2.22,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 107.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.36,
+      4.16,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 123.22,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.94,
+      5.77,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 139.44,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.13,
+      6.92,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 155.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.07,
+      7.52,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 171.89,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.07,
+      7.52,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 188.11,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.13,
+      6.92,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 204.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.94,
+      5.77,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 220.56,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.36,
+      4.16,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 236.78,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.27,
+      2.22,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 253.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.6,
+      0.1,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 269.22,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.33,
+      -2.02,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 285.44,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.47,
+      -3.99,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 301.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.1,
+      -5.64,
+      6.8
+     ],
+     "taille": [
+      2.39,
+      0.8,
+      5.6
+     ],
+     "rot_z": 317.89,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.49,
+      1.13,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": 108.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      2.16,
+      2.97,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": 144.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -0.0,
+      3.67,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": 180.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -2.16,
+      2.97,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": -144.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -3.49,
+      1.13,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": -108.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -3.49,
+      -1.13,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": -72.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -2.16,
+      -2.97,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": -36.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -0.0,
+      -3.67,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": -0.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      2.16,
+      -2.97,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": 36.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      3.49,
+      -1.13,
+      11.62
+     ],
+     "taille": [
+      3.16,
+      5.13,
+      0.7
+     ],
+     "rot_z": 72.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      1.09,
+      0.36,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": 108.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      0.68,
+      0.93,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": 144.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -0.0,
+      1.15,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": 180.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -0.68,
+      0.93,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": -144.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -1.09,
+      0.36,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": -108.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -1.09,
+      -0.36,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": -72.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -0.68,
+      -0.93,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": -36.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -0.0,
+      -1.15,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": -0.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      0.68,
+      -0.93,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": 36.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      1.09,
+      -0.36,
+      15.82
+     ],
+     "taille": [
+      1.58,
+      4.66,
+      0.7
+     ],
+     "rot_z": 72.0,
+     "pente": 59.04
+    },
+    {
+     "centre": [
+      -4.8,
+      1.8,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.8,
+      1.8,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.6,
+      1.19
+     ],
+     "taille": [
+      1.61,
+      1.61,
+      2.38
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.6,
+      6.6,
+      0.9
+     ],
+     "taille": [
+      1.53,
+      1.53,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.8,
+      6.4,
+      0.75
+     ],
+     "taille": [
+      2.0,
+      1.8,
+      1.5
+     ],
+     "rot_z": 20.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.0,
+      -9.6,
+      0.9
+     ],
+     "taille": [
+      2.1,
+      2.1,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_2": [
+     8.0,
+     -9.6,
+     1.65
+    ],
+    "habitant": [
+     -4.0,
+     -13.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.5,
+      9.4
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.9
+    },
+    {
+     "position": [
+      8.0,
+      -9.6,
+      2.55
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 18,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -12,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -5
+    ],
+    [
+     0,
+     -1
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_abri_lances_LOD1.glb",
+     "triangles": 2098
+    },
+    {
+     "fichier": "dernier_feu_abri_lances_LOD2.glb",
+     "triangles": 472
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_yourte_grise",
+   "type": "abri",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Yourte de feutre gris cendre, affaissée d'un côté et laissée ainsi ; portière relevée, couches dedans.",
+   "fichier": "dernier_feu_yourte_grise.glb",
+   "triangles": {
+    "total": 9064,
+    "Toile": 6964,
+    "Bois": 1612,
+    "Pierre": 36,
+    "Fer": 408,
+    "Glow": 44
+   },
+   "taille": [
+    23.59,
+    22.8,
+    19.9
+   ],
+   "emprise": {
+    "min": [
+     -11.67,
+     -11.16,
+     -3.0
+    ],
+    "max": [
+     11.92,
+     11.64,
+     16.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Toile": [
+     152,
+     133,
+     109
+    ],
+    "Bois": [
+     169,
+     148,
+     123
+    ],
+    "Pierre": [
+     127,
+     125,
+     118
+    ],
+    "Fer": [
+     154,
+     117,
+     82
+    ],
+    "Glow": [
+     208,
+     110,
+     37
+    ]
+   },
+   "couleurs_moyennes": {
+    "Toile": [
+     76,
+     65,
+     55
+    ],
+    "Bois": [
+     90,
+     74,
+     57
+    ],
+    "Pierre": [
+     91,
+     87,
+     82
+    ],
+    "Fer": [
+     91,
+     71,
+     58
+    ],
+    "Glow": [
+     194,
+     103,
+     34
+    ]
+   },
+   "matieres": {
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Pierre": "Slate",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Toile": "RF_torchis",
+    "Bois": "RF_bois",
+    "Pierre": "RF_pierre_champs",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -1.35
+     ],
+     "taille": [
+      18.85,
+      7.81,
+      3.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -1.35
+     ],
+     "taille": [
+      18.85,
+      7.81,
+      3.3
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -1.35
+     ],
+     "taille": [
+      18.85,
+      7.81,
+      3.3
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -1.35
+     ],
+     "taille": [
+      18.85,
+      7.81,
+      3.3
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.12,
+      -8.59,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 30.8,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.47,
+      -6.65,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 48.35,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.13,
+      -4.08,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 65.91,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.93,
+      -1.14,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 83.46,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.82,
+      1.91,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 101.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.78,
+      4.78,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 118.57,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.93,
+      7.21,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 136.12,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.44,
+      8.96,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 153.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.53,
+      9.88,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 171.22,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.53,
+      9.88,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 188.78,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.44,
+      8.96,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 206.33,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.93,
+      7.21,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 223.88,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.78,
+      4.78,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 241.43,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.82,
+      1.91,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 258.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.93,
+      -1.14,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 276.54,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.13,
+      -4.08,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 294.09,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.47,
+      -6.65,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 311.65,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.12,
+      -8.59,
+      5.15
+     ],
+     "taille": [
+      3.3,
+      0.8,
+      9.7
+     ],
+     "rot_z": 329.2,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.83,
+      2.87,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": 108.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      5.46,
+      7.51,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": 144.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      -0.0,
+      9.28,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": 180.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      -5.46,
+      7.51,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": -144.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      -8.83,
+      2.87,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": -108.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      -8.83,
+      -2.87,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": -72.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      -5.46,
+      -7.51,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": -36.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      -0.0,
+      -9.28,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": -0.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      5.46,
+      -7.51,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": 36.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      8.83,
+      -2.87,
+      10.45
+     ],
+     "taille": [
+      6.58,
+      3.81,
+      0.7
+     ],
+     "rot_z": 72.0,
+     "pente": 38.12
+    },
+    {
+     "centre": [
+      6.09,
+      1.98,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": 108.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      3.76,
+      5.18,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": 144.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      -0.0,
+      6.4,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": 180.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      -3.76,
+      5.18,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": -144.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      -6.09,
+      1.98,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": -108.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      -6.09,
+      -1.98,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": -72.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      -3.76,
+      -5.18,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": -36.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      -0.0,
+      -6.4,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": -0.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      3.76,
+      -5.18,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": 36.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      6.09,
+      -1.98,
+      12.57
+     ],
+     "taille": [
+      4.78,
+      3.39,
+      0.7
+     ],
+     "rot_z": 72.0,
+     "pente": 34.22
+    },
+    {
+     "centre": [
+      3.17,
+      1.03,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": 108.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      1.96,
+      2.7,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": 144.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      -0.0,
+      3.34,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": 180.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      -1.96,
+      2.7,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": -144.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      -3.17,
+      1.03,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": -108.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      -3.17,
+      -1.03,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": -72.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      -1.96,
+      -2.7,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": -36.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      -0.0,
+      -3.34,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": -0.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      1.96,
+      -2.7,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": 36.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      3.17,
+      -1.03,
+      14.39
+     ],
+     "taille": [
+      3.11,
+      3.84,
+      0.7
+     ],
+     "rot_z": 72.0,
+     "pente": 27.79
+    },
+    {
+     "centre": [
+      -5.6,
+      1.6,
+      0.75
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      1.4,
+      0.75
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      7.4,
+      1.3
+     ],
+     "taille": [
+      3.6,
+      2.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.6,
+      6.8,
+      1.42
+     ],
+     "taille": [
+      1.52,
+      1.52,
+      2.24
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "habitant": [
+     -4.0,
+     -13.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      1.0,
+      9.0
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.9
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -11,
+    0
+   ],
+   "ronde": true,
+   "marche": [
+    [
+     0,
+     -4
+    ],
+    [
+     0,
+     -2
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_yourte_grise_LOD1.glb",
+     "triangles": 2886
+    },
+    {
+     "fichier": "dernier_feu_yourte_grise_LOD2.glb",
+     "triangles": 540
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_hutte_dalles",
+   "type": "abri",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Murs de pierres de ruine empilées sans mortier, toit d'une bannière de guerre ; on y entre.",
+   "fichier": "dernier_feu_hutte_dalles.glb",
+   "triangles": {
+    "total": 8142,
+    "Pierre": 2180,
+    "Toile": 3296,
+    "Bois": 1156,
+    "Fer": 1276,
+    "Glow": 234
+   },
+   "taille": [
+    23.0,
+    21.84,
+    16.87
+   ],
+   "emprise": {
+    "min": [
+     -11.5,
+     -10.8,
+     -1.0
+    ],
+    "max": [
+     11.5,
+     11.04,
+     15.87
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     170,
+     159,
+     144
+    ],
+    "Toile": [
+     173,
+     162,
+     136
+    ],
+    "Bois": [
+     150,
+     120,
+     96
+    ],
+    "Fer": [
+     149,
+     148,
+     152
+    ],
+    "Glow": [
+     232,
+     158,
+     58
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     100,
+     94,
+     86
+    ],
+    "Toile": [
+     90,
+     74,
+     62
+    ],
+    "Bois": [
+     93,
+     77,
+     59
+    ],
+    "Fer": [
+     97,
+     85,
+     78
+    ],
+    "Glow": [
+     179,
+     102,
+     35
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -6.1,
+      -8.0,
+      5.2
+     ],
+     "taille": [
+      5.8,
+      1.6,
+      10.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.1,
+      -8.0,
+      5.2
+     ],
+     "taille": [
+      5.8,
+      1.6,
+      10.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -8.0,
+      9.8
+     ],
+     "taille": [
+      6.4,
+      1.6,
+      1.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.4,
+      5.2
+     ],
+     "taille": [
+      18.0,
+      1.6,
+      10.4
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.0,
+      0.2,
+      5.2
+     ],
+     "taille": [
+      15.0,
+      1.6,
+      10.4
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      0.2,
+      5.2
+     ],
+     "taille": [
+      15.0,
+      1.6,
+      10.4
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -4.61,
+      12.72
+     ],
+     "taille": [
+      19.8,
+      11.0,
+      0.4
+     ],
+     "rot_z": -0.0,
+     "pente": 27.03
+    },
+    {
+     "centre": [
+      -0.0,
+      5.01,
+      12.72
+     ],
+     "taille": [
+      19.8,
+      11.0,
+      0.4
+     ],
+     "rot_z": -180.0,
+     "pente": 27.03
+    },
+    {
+     "centre": [
+      -8.9,
+      0.2,
+      11.8
+     ],
+     "taille": [
+      0.5,
+      12.0,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.9,
+      0.2,
+      11.8
+     ],
+     "taille": [
+      0.5,
+      12.0,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      2.4,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      2.4,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      5.6,
+      1.3
+     ],
+     "taille": [
+      4.6,
+      2.0,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      -4.6,
+      0.84
+     ],
+     "taille": [
+      1.96,
+      1.96,
+      1.68
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.8,
+      -5.2,
+      0.85
+     ],
+     "taille": [
+      2.2,
+      2.0,
+      1.7
+     ],
+     "rot_z": 8.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.6,
+      -9.2,
+      0.95
+     ],
+     "taille": [
+      4.6,
+      2.6,
+      1.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_1": [
+     -5.6,
+     -4.6,
+     1.54
+    ],
+    "habitant": [
+     4.0,
+     -13.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -5.6,
+      -4.6,
+      2.38
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 20,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -11,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -4
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_hutte_dalles_LOD1.glb",
+     "triangles": 2574
+    },
+    {
+     "fichier": "dernier_feu_hutte_dalles_LOD2.glb",
+     "triangles": 488
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_tente_longue",
+   "type": "abri",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Dortoir de voyageurs : six paillasses, un seul pan relevé sur deux perches.",
+   "fichier": "dernier_feu_tente_longue.glb",
+   "triangles": {
+    "total": 8362,
+    "Pierre": 192,
+    "Toile": 2224,
+    "Tissu": 3768,
+    "Bois": 740,
+    "Fer": 1116,
+    "Glow": 322
+   },
+   "taille": [
+    35.0,
+    20.19,
+    18.9
+   ],
+   "emprise": {
+    "min": [
+     -17.5,
+     -9.9,
+     -3.0
+    ],
+    "max": [
+     17.5,
+     10.29,
+     15.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     107,
+     93,
+     79
+    ],
+    "Toile": [
+     157,
+     144,
+     128
+    ],
+    "Tissu": [
+     174,
+     161,
+     134
+    ],
+    "Bois": [
+     134,
+     114,
+     91
+    ],
+    "Fer": [
+     142,
+     105,
+     84
+    ],
+    "Glow": [
+     255,
+     167,
+     63
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     72,
+     63,
+     54
+    ],
+    "Toile": [
+     111,
+     97,
+     82
+    ],
+    "Tissu": [
+     78,
+     67,
+     55
+    ],
+    "Bois": [
+     86,
+     72,
+     58
+    ],
+    "Fer": [
+     82,
+     68,
+     59
+    ],
+    "Glow": [
+     194,
+     108,
+     36
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Tissu": "Fabric",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Tissu": "RF_tapis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -4.6,
+      -9.5,
+      4.75
+     ],
+     "taille": [
+      0.52,
+      0.52,
+      9.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      -9.5,
+      4.75
+     ],
+     "taille": [
+      0.52,
+      0.52,
+      9.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.35,
+      0.4,
+      4.8
+     ],
+     "taille": [
+      0.6,
+      15.2,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.35,
+      0.4,
+      4.8
+     ],
+     "taille": [
+      0.6,
+      15.2,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.0,
+      4.8
+     ],
+     "taille": [
+      32.8,
+      0.6,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.4,
+      -7.2,
+      4.8
+     ],
+     "taille": [
+      12.0,
+      0.6,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -3.28,
+      12.14
+     ],
+     "taille": [
+      32.8,
+      9.32,
+      0.4
+     ],
+     "rot_z": -0.0,
+     "pente": 35.39
+    },
+    {
+     "centre": [
+      10.4,
+      -7.2,
+      4.8
+     ],
+     "taille": [
+      12.0,
+      0.6,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      4.08,
+      12.14
+     ],
+     "taille": [
+      32.8,
+      9.32,
+      0.4
+     ],
+     "rot_z": -180.0,
+     "pente": 35.39
+    },
+    {
+     "centre": [
+      -13.4,
+      3.2,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.2,
+      3.2,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      3.2,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.0,
+      3.2,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.2,
+      3.2,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.4,
+      3.2,
+      0.45
+     ],
+     "taille": [
+      3.4,
+      6.6,
+      0.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.4,
+      0.9
+     ],
+     "taille": [
+      3.4,
+      1.8,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.6,
+      -4.8,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.4,
+      -4.6,
+      1.1
+     ],
+     "taille": [
+      1.87,
+      1.87,
+      2.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.6,
+      -5.2,
+      0.9
+     ],
+     "taille": [
+      1.53,
+      1.53,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.0,
+      -5.0,
+      1.15
+     ],
+     "taille": [
+      1.53,
+      1.53,
+      2.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.0,
+      -4.6,
+      1.05
+     ],
+     "taille": [
+      5.0,
+      1.1,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.0,
+      -9.0,
+      0.72
+     ],
+     "taille": [
+      1.68,
+      1.68,
+      1.44
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_3": [
+     9.0,
+     -9.0,
+     1.32
+    ],
+    "habitant": [
+     -8.0,
+     -11.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -8.4,
+      0.4,
+      9.6
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    },
+    {
+     "position": [
+      8.4,
+      0.4,
+      9.6
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.8
+    },
+    {
+     "position": [
+      9.0,
+      -9.0,
+      2.04
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 16,
+     "intensite": 1.5
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -10,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -4
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -6,
+     -3
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_tente_longue_LOD1.glb",
+     "triangles": 2162
+    },
+    {
+     "fichier": "dernier_feu_tente_longue_LOD2.glb",
+     "triangles": 500
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_enclos_sans_poids",
+   "type": "curiosite",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Enclos de chaînes : des pierres flottent à hauteur d'homme, chacune tenue par une corde à un pieu.",
+   "fichier": "dernier_feu_enclos_sans_poids.glb",
+   "triangles": {
+    "total": 13242,
+    "Pierre": 1556,
+    "Os": 604,
+    "Bois": 536,
+    "Toile": 2518,
+    "Fer": 7984,
+    "Glow": 44
+   },
+   "taille": [
+    39.5,
+    35.58,
+    17.2
+   ],
+   "emprise": {
+    "min": [
+     -19.9,
+     -17.5,
+     -3.0
+    ],
+    "max": [
+     19.6,
+     18.08,
+     14.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     142,
+     132,
+     120
+    ],
+    "Os": [
+     233,
+     224,
+     196
+    ],
+    "Bois": [
+     110,
+     91,
+     75
+    ],
+    "Toile": [
+     175,
+     163,
+     139
+    ],
+    "Fer": [
+     124,
+     96,
+     87
+    ],
+    "Glow": [
+     228,
+     119,
+     39
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     94,
+     89,
+     83
+    ],
+    "Os": [
+     176,
+     167,
+     144
+    ],
+    "Bois": [
+     83,
+     69,
+     57
+    ],
+    "Toile": [
+     125,
+     102,
+     75
+    ],
+    "Fer": [
+     68,
+     66,
+     67
+    ],
+    "Glow": [
+     200,
+     104,
+     34
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Os": "Limestone",
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Os": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Toile": "RF_torchis",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -4.6,
+      -16.0,
+      4.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.02,
+      -16.02,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.01,
+      -15.21,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.9,
+      -5.4,
+      3.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.4,
+      5.2,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.9,
+      15.47,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.21,
+      16.05,
+      3.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.12,
+      16.25,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.97,
+      15.52,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.1,
+      5.71,
+      3.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.22,
+      -4.9,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.86,
+      -15.3,
+      3.0
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.88,
+      -15.97,
+      3.6
+     ],
+     "taille": [
+      0.9,
+      0.9,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      -16.0,
+      4.5
+     ],
+     "taille": [
+      1.4,
+      1.4,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.24,
+      -16.0,
+      2.5
+     ],
+     "taille": [
+      7.28,
+      0.5,
+      5.0
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.94,
+      -15.6,
+      2.5
+     ],
+     "taille": [
+      6.17,
+      0.5,
+      5.0
+     ],
+     "rot_z": 172.55,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.0,
+      -10.3,
+      2.5
+     ],
+     "taille": [
+      9.8,
+      0.5,
+      5.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.15,
+      -0.1,
+      2.5
+     ],
+     "taille": [
+      10.6,
+      0.5,
+      5.0
+     ],
+     "rot_z": 91.62,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -18.15,
+      10.3,
+      2.5
+     ],
+     "taille": [
+      10.2,
+      0.5,
+      5.0
+     ],
+     "rot_z": 88.32,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.1,
+      15.7,
+      2.5
+     ],
+     "taille": [
+      11.82,
+      0.5,
+      5.0
+     ],
+     "rot_z": 2.91,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.1,
+      16.15,
+      2.5
+     ],
+     "taille": [
+      12.2,
+      0.5,
+      5.0
+     ],
+     "rot_z": 1.41,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.0,
+      15.95,
+      2.5
+     ],
+     "taille": [
+      12.02,
+      0.5,
+      5.0
+     ],
+     "rot_z": -3.34,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.0,
+      10.6,
+      2.5
+     ],
+     "taille": [
+      10.0,
+      0.5,
+      5.0
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.15,
+      0.3,
+      2.5
+     ],
+     "taille": [
+      10.6,
+      0.5,
+      5.0
+     ],
+     "rot_z": -88.38,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.15,
+      -10.2,
+      2.5
+     ],
+     "taille": [
+      10.4,
+      0.5,
+      5.0
+     ],
+     "rot_z": -91.65,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.94,
+      -15.7,
+      2.5
+     ],
+     "taille": [
+      6.15,
+      0.5,
+      5.0
+     ],
+     "rot_z": -174.4,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.24,
+      -16.0,
+      2.5
+     ],
+     "taille": [
+      7.28,
+      0.5,
+      5.0
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.0,
+      -7.0,
+      6.0
+     ],
+     "taille": [
+      4.08,
+      3.4,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.0,
+      10.0,
+      5.4
+     ],
+     "taille": [
+      3.36,
+      2.8,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.0,
+      -6.6,
+      6.8
+     ],
+     "taille": [
+      3.12,
+      2.6,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.6,
+      1.0,
+      4.6
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "histoire": [
+     0.0,
+     -8.0,
+     0.0
+    ],
+    "veilleur": [
+     7.0,
+     -19.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -4.4,
+      -16.2,
+      6.6
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.7
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -18,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -8
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_enclos_sans_poids_LOD1.glb",
+     "triangles": 3256
+    },
+    {
+     "fichier": "dernier_feu_enclos_sans_poids_LOD2.glb",
+     "triangles": 788
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_tente_des_blesses",
+   "type": "guerisseur",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": true,
+   "notes": "Toile claire, trois lits, eau qui chauffe ; on y entre.",
+   "fichier": "dernier_feu_tente_des_blesses.glb",
+   "triangles": {
+    "total": 10588,
+    "Pierre": 312,
+    "Toile": 2088,
+    "Tissu": 3708,
+    "Bois": 1744,
+    "Fer": 2414,
+    "Glow": 322
+   },
+   "taille": [
+    35.58,
+    25.08,
+    21.21
+   ],
+   "emprise": {
+    "min": [
+     -17.79,
+     -12.58,
+     -2.6
+    ],
+    "max": [
+     17.79,
+     12.5,
+     18.61
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     141,
+     136,
+     124
+    ],
+    "Toile": [
+     207,
+     196,
+     175
+    ],
+    "Tissu": [
+     183,
+     171,
+     146
+    ],
+    "Bois": [
+     194,
+     177,
+     145
+    ],
+    "Fer": [
+     148,
+     142,
+     144
+    ],
+    "Glow": [
+     226,
+     142,
+     54
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     85,
+     77,
+     68
+    ],
+    "Toile": [
+     141,
+     134,
+     119
+    ],
+    "Tissu": [
+     83,
+     73,
+     59
+    ],
+    "Bois": [
+     99,
+     85,
+     69
+    ],
+    "Fer": [
+     91,
+     79,
+     73
+    ],
+    "Glow": [
+     180,
+     100,
+     34
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Toile": "Fabric",
+    "Tissu": "Fabric",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_champs",
+    "Toile": "RF_torchis",
+    "Tissu": "RF_tapis",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -14.25,
+      0.9,
+      4.1
+     ],
+     "taille": [
+      0.7,
+      20.6,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.9,
+      0.9,
+      12.19
+     ],
+     "taille": [
+      20.6,
+      16.37,
+      0.5
+     ],
+     "rot_z": -90.0,
+     "pente": 30.87
+    },
+    {
+     "centre": [
+      14.25,
+      0.9,
+      4.1
+     ],
+     "taille": [
+      0.7,
+      20.6,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.9,
+      0.9,
+      12.19
+     ],
+     "taille": [
+      20.6,
+      16.37,
+      0.5
+     ],
+     "rot_z": 90.0,
+     "pente": 30.87
+    },
+    {
+     "centre": [
+      -8.85,
+      -9.4,
+      4.1
+     ],
+     "taille": [
+      10.7,
+      0.5,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.85,
+      -9.4,
+      4.1
+     ],
+     "taille": [
+      10.7,
+      0.5,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -9.4,
+      12.3
+     ],
+     "taille": [
+      7.0,
+      0.5,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      11.2,
+      4.1
+     ],
+     "taille": [
+      28.4,
+      0.5,
+      8.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      4.6,
+      1.2
+     ],
+     "taille": [
+      3.6,
+      7.2,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.6,
+      1.2
+     ],
+     "taille": [
+      3.6,
+      7.2,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.0,
+      4.6,
+      1.2
+     ],
+     "taille": [
+      3.6,
+      7.2,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.6,
+      7.1,
+      4.0
+     ],
+     "taille": [
+      0.5,
+      5.6,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      7.1,
+      4.0
+     ],
+     "taille": [
+      0.5,
+      5.6,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      -4.4,
+      1.2
+     ],
+     "taille": [
+      2.8,
+      2.8,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.6,
+      -4.4,
+      1.5
+     ],
+     "taille": [
+      6.0,
+      2.4,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.4,
+      -1.6,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.4,
+      -0.6,
+      1.2
+     ],
+     "taille": [
+      1.62,
+      1.62,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.6,
+      -11.0,
+      1.4
+     ],
+     "taille": [
+      1.9,
+      1.9,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.6,
+      -11.2,
+      0.9
+     ],
+     "taille": [
+      4.6,
+      2.6,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "feu_1": [
+     -9.0,
+     -4.4,
+     2.2
+    ],
+    "vapeur": [
+     -9.0,
+     -4.4,
+     5.2
+    ],
+    "guerisseur": [
+     3.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -9.0,
+      -4.4,
+      3.4
+     ],
+     "couleur": [
+      255,
+      140,
+      60
+     ],
+     "portee": 26,
+     "intensite": 1.5
+    },
+    {
+     "position": [
+      0.0,
+      -2.0,
+      10.4
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 1.1
+    },
+    {
+     "position": [
+      0.0,
+      7.0,
+      11.0
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.7
+    }
+   ],
+   "ouvert": true,
+   "porte": [
+    0,
+    -13,
+    0
+   ],
+   "marche": [
+    [
+     0,
+     -6
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_tente_des_blesses_LOD1.glb",
+     "triangles": 3488
+    },
+    {
+     "fichier": "dernier_feu_tente_des_blesses_LOD2.glb",
+     "triangles": 632
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_palissade_travee",
+   "type": "rempart",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": false,
+   "notes": "Palissade de récupération : travée de 24, à répéter bout à bout (axe X, dehors vers -Y).",
+   "fichier": "dernier_feu_palissade_travee.glb",
+   "triangles": {
+    "total": 4316,
+    "Bois": 1836,
+    "Toile": 296,
+    "Fer": 2136,
+    "Pierre": 48
+   },
+   "taille": [
+    24.19,
+    8.15,
+    14.88
+   ],
+   "emprise": {
+    "min": [
+     -12.19,
+     -3.25,
+     -3.0
+    ],
+    "max": [
+     12.0,
+     4.9,
+     11.88
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     163,
+     126,
+     112
+    ],
+    "Toile": [
+     154,
+     132,
+     97
+    ],
+    "Fer": [
+     147,
+     149,
+     154
+    ],
+    "Pierre": [
+     129,
+     124,
+     114
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     94,
+     78,
+     64
+    ],
+    "Toile": [
+     116,
+     100,
+     74
+    ],
+    "Fer": [
+     98,
+     94,
+     93
+    ],
+    "Pierre": [
+     91,
+     87,
+     81
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "Fer": "Metal",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Toile": "RF_torchis",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_champs"
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "taille": [
+      24.0,
+      1.4,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "module": 24,
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_palissade_travee_LOD1.glb",
+     "triangles": 1224
+    },
+    {
+     "fichier": "dernier_feu_palissade_travee_LOD2.glb",
+     "triangles": 300
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_palissade_angle",
+   "type": "rempart",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": false,
+   "notes": "Angle de palissade : deux bras de 12 (vers -X et vers +Y), origine au coin.",
+   "fichier": "dernier_feu_palissade_angle.glb",
+   "triangles": {
+    "total": 6318,
+    "Bois": 2184,
+    "Toile": 832,
+    "Fer": 2904,
+    "Pierre": 96,
+    "Os": 302
+   },
+   "taille": [
+    16.08,
+    15.25,
+    16.51
+   ],
+   "emprise": {
+    "min": [
+     -12.83,
+     -3.25,
+     -3.0
+    ],
+    "max": [
+     3.25,
+     12.01,
+     13.51
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     150,
+     124,
+     99
+    ],
+    "Toile": [
+     166,
+     140,
+     100
+    ],
+    "Fer": [
+     147,
+     146,
+     150
+    ],
+    "Pierre": [
+     132,
+     127,
+     118
+    ],
+    "Os": [
+     207,
+     192,
+     162
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     91,
+     76,
+     60
+    ],
+    "Toile": [
+     114,
+     97,
+     70
+    ],
+    "Fer": [
+     96,
+     91,
+     90
+    ],
+    "Pierre": [
+     89,
+     84,
+     77
+    ],
+    "Os": [
+     164,
+     154,
+     132
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "Fer": "Metal",
+    "Pierre": "Slate",
+    "Os": "Limestone"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Toile": "RF_torchis",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_champs",
+    "Os": "RF_pierre_lisse"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -6.0,
+      0.0,
+      5.0
+     ],
+     "taille": [
+      12.0,
+      1.4,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      6.0,
+      5.0
+     ],
+     "taille": [
+      1.4,
+      12.0,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "module": 12,
+   "portes": [],
+   "lod": [
+    {
+     "fichier": "dernier_feu_palissade_angle_LOD1.glb",
+     "triangles": 1624
+    },
+    {
+     "fichier": "dernier_feu_palissade_angle_LOD2.glb",
+     "triangles": 376
+    }
+   ]
+  },
+  {
+   "nom": "dernier_feu_palissade_porte",
+   "type": "rempart",
+   "lot": 2,
+   "facade": "-Y",
+   "visitable": false,
+   "notes": "Porte de palissade (travée de 24) : ouverture de 10 x 10, deux vantaux livrés à part, linteau de lances.",
+   "fichier": "dernier_feu_palissade_porte.glb",
+   "triangles": {
+    "total": 6224,
+    "Bois": 1376,
+    "Os": 604,
+    "Toile": 1608,
+    "Fer": 2500,
+    "Pierre": 48,
+    "Glow": 88
+   },
+   "taille": [
+    24.17,
+    4.51,
+    18.19
+   ],
+   "emprise": {
+    "min": [
+     -12.0,
+     -3.24,
+     -3.0
+    ],
+    "max": [
+     12.17,
+     1.27,
+     15.19
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     154,
+     124,
+     100
+    ],
+    "Os": [
+     231,
+     219,
+     189
+    ],
+    "Toile": [
+     188,
+     177,
+     149
+    ],
+    "Fer": [
+     145,
+     147,
+     152
+    ],
+    "Pierre": [
+     121,
+     114,
+     104
+    ],
+    "Glow": [
+     254,
+     132,
+     44
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     91,
+     76,
+     62
+    ],
+    "Os": [
+     167,
+     158,
+     137
+    ],
+    "Toile": [
+     117,
+     99,
+     73
+    ],
+    "Fer": [
+     98,
+     92,
+     89
+    ],
+    "Pierre": [
+     82,
+     78,
+     74
+    ],
+    "Glow": [
+     211,
+     109,
+     35
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Os": "Limestone",
+    "Toile": "Fabric",
+    "Fer": "Metal",
+    "Pierre": "Slate",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Os": "RF_pierre_lisse",
+    "Toile": "RF_torchis",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_champs"
+   },
+   "collisions": [
+    {
+     "centre": [
+      -9.1,
+      0.0,
+      5.0
+     ],
+     "taille": [
+      5.8,
+      1.4,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.9,
+      0.0,
+      6.5
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      13.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.1,
+      0.0,
+      5.0
+     ],
+     "taille": [
+      5.8,
+      1.4,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.9,
+      0.0,
+      6.5
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      13.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "garde": [
+     7.5,
+     -3.6,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -4.3,
+      -1.0,
+      9.4
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.7
+    },
+    {
+     "position": [
+      4.3,
+      -1.0,
+      9.4
+     ],
+     "couleur": [
+      255,
+      186,
+      110
+     ],
+     "portee": 26,
+     "intensite": 0.7
+    }
+   ],
+   "module": 24,
+   "marche": [
+    [
+     0,
+     4
+    ]
+   ],
+   "portes": [
+    {
+     "nom": "porte_gauche",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_z": 0,
+     "largeur": 10.0,
+     "hauteur": 10.0,
+     "vantail": "dernier_feu_palissade_porte_porte_gauche.glb",
+     "pivot": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "sens": "ouvre vers l'extérieur ; rot_z du vantail -90 degrés autour du pivot pour ouvrir",
+     "triangles": 1180,
+     "couleurs_defaut": {
+      "Bois": [
+       153,
+       130,
+       110
+      ],
+      "Fer": [
+       146,
+       146,
+       150
+      ]
+     },
+     "matieres": {
+      "Bois": "Wood",
+      "Fer": "Metal"
+     }
+    },
+    {
+     "nom": "porte_droite",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_z": 0,
+     "largeur": 10.0,
+     "hauteur": 10.0,
+     "vantail": "dernier_feu_palissade_porte_porte_droite.glb",
+     "pivot": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "sens": "ouvre vers l'extérieur ; rot_z du vantail 90 degrés autour du pivot pour ouvrir",
+     "triangles": 1180,
+     "couleurs_defaut": {
+      "Bois": [
+       152,
+       128,
+       114
+      ],
+      "Fer": [
+       158,
+       157,
+       159
+      ]
+     },
+     "matieres": {
+      "Bois": "Wood",
+      "Fer": "Metal"
+     }
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "dernier_feu_palissade_porte_LOD1.glb",
+     "triangles": 1648
+    },
+    {
+     "fichier": "dernier_feu_palissade_porte_LOD2.glb",
+     "triangles": 372
+    }
+   ]
+  }
+ ],
+ "textures_source": "art/export/batiments/textures"
+}
