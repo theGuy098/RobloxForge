@@ -516,6 +516,91 @@ def aulne(pl, e, niv, part):
         c.rideau(pl, "Feuilles_mousse", p0 - lt * larg / 2, p0 + lt * larg / 2, ll, ll * r.uniform(0.8, 1.1), v3(0, 0, 0), rg.C_MOUSSE, r.uniform(0.75, 1.0), g.nuance(r, 0.2), croix(HAUT, lt), s, r.random() < 0.5)
 
 
+def aulne_blanchi(pl, e, niv, part):
+    """Les deux autres formes du plan, bois blanchi : « penche » (fourche haute) et « brise » (court, racines hautes)."""
+    H, r0, brise = e["hauteur"], e["tronc"], e["forme"] == "brise"
+    rng = np.random.default_rng(e["graine"])
+    col = COLONNES["crevassee"]
+    if brise:
+        pied = 4.5  # le fût commence haut, porté par ses racines
+        pts = [[0, 0, pied - 2.0], [0, 0, pied], [-0.4, 0.2, H * 0.34], [0.5, 0.3, H * 0.62], [0.1, -0.2, H * 0.84]]
+    else:
+        pts = [[-1.6, 0, -1], [-1.4, 0, 1.5], [-0.3, 0.2, H * 0.22], [1.5, 0.4, H * 0.40], [3.2, 0.2, H * 0.55]]
+    axe = courbe(pts, (18, 8, 4)[niv])
+    zs = [q[2] for q in axe]
+    ray = [r0 * max(0.45, 1.15 - 0.55 * max(0, z) / H + 0.4 * math.exp(-max(0, z) / 3)) for z in zs]
+
+    def forme(i, a):
+        k = 1 + 0.10 * math.sin(4 * a + zs[i] * 0.4) + 0.06 * math.sin(9 * a) + 0.28 * math.exp(-max(0, zs[i] - zs[0]) / 3) * max(0, math.cos(5 * a)) ** 3
+        return k, 0.70 + 0.30 * max(0, math.sin(4 * a + zs[i] * 0.4))
+
+    def eau(d0):
+        teinter(pl, d0, lambda q, n: (lambda k: (1 - 0.62 * k, 1 - 0.55 * k, 1 - 0.66 * k))(1 - lisse(0.5, 3.2, q[2] + 0.5 * math.sin(q[0] * 3 + q[1] * 2))))
+
+    d0 = len(pl.piece("Tronc").P)
+    rg.fut(pl, axe, ray, (18, 9, 5)[niv], col, lambda i: melange("Base", "Haut", lisse(0.2, 0.9, zs[i] / H)), forme, 2 if niv < 2 else 1)
+    n = (9, 6, 4)[niv]
+    for i in range(n):
+        r = np.random.default_rng(e["graine"] * 13 + i)
+        d = dirz(i * 2 * math.pi / n + r.uniform(-0.25, 0.25))
+        pz = axe[0] * v3(1, 1, 0)
+        if brise:  # échasses hautes
+            ec, z = r.uniform(6.5, 10.0), r.uniform(5.0, 8.5)
+            chemin = [d * r0 * 0.4 + HAUT * z, d * ec * 0.48 + HAUT * (z * 0.90 + 0.6), d * ec * 0.84 + HAUT * z * 0.48, d * ec - HAUT]
+        else:
+            ec, z = r.uniform(5.0, 9.0), r.uniform(2.8, 5.0)
+            chemin = [pz + d * r0 * 0.5 + HAUT * z, pz + d * ec * 0.55 + HAUT * z * 0.6, pz + d * ec * 0.82 + HAUT * 0.6, pz + d * ec - HAUT]
+        bois(pl, chemin, r.uniform(0.6, 0.9), 0.24, col, 0, r, niv, (6, 4, 3), (7, 3, 2), 0.8, lambda k: {"Base": 1.0})
+    eau(d0)
+    pivots(pl, H * 0.45)
+    bouts = []
+
+    def charpente(p0, d, L, ep, s, r):
+        lat = croix(HAUT, unit(d * v3(1, 1, 0) + v3(1e-3, 0, 0)))
+        ax = bois(pl, [p0, p0 + d * L * 0.45 + lat * r.uniform(-1.4, 1.4) + HAUT * r.uniform(-0.5, 1.5), p0 + d * L * 0.78 + lat * r.uniform(-1.4, 1.4) + HAUT * r.uniform(0, 2.5),
+                       p0 + d * L + HAUT * r.uniform(-0.5, 3.0)], ep, ep * 0.35, col, s, r, niv, (7, 4, 3), (7, 3, 2), 0.9)
+        bouts.append((ax, s))
+        for j, t in enumerate((0.45, 0.75)):
+            q = le(ax, t)
+            fin = q + unit(d * 0.3 + lat * (1 if j else -1) * r.uniform(0.5, 1.0) + HAUT * r.uniform(0.0, 1.1)) * L * r.uniform(0.25, 0.45)
+            if niv == 0 or (niv == 1 and j == 0):
+                bouts.append((bois(pl, [q, (q + fin) / 2 + r.normal(0, 0.5, 3), fin], ep * 0.3, 0.03, col, s, r, niv, (4, 3, 3), (3, 2, 1), 0.85), s))
+
+    def esquilles(p, rr, nb, h, r):
+        for i in range(nb):
+            d = dirz(i * 2 * math.pi / nb + 0.4)
+            hh = h * r.uniform(0.35, 1.0)
+            c.tube(pl, [p - HAUT * 1.4 + d * rr * 0.55, p + HAUT * hh * 0.5 + d * rr * 0.75, p + HAUT * hh + d * rr * r.uniform(0.6, 1.4)], [rr * 0.62, rr * 0.30, 0.02],
+                   (5, 4, 3)[niv], col, lambda k: {"B1": 1.0}, r, gris=0.95)
+
+    top = axe[-1]
+    if brise:
+        esquilles(top, ray[-1], 6, 6.5, rng)
+        for i, (t, a, L) in enumerate(((0.35, 0.3, 8.5), (0.58, 2.8, 9.0), (0.76, 4.6, 7.0), (0.90, 1.6, 5.0))):
+            r = np.random.default_rng(e["graine"] * 100 + i)
+            charpente(le(axe, t), unit(dirz(a) + HAUT * r.uniform(0.15, 0.6)), L, 0.80 - 0.1 * i, i % S + 1, r)
+    else:  # fourche haute : deux mâts qui s'écartent
+        for k, (dx, dy, haut) in enumerate(((-0.55, -0.15, H * 0.96), (0.50, 0.20, H * 0.84))):
+            r = np.random.default_rng(e["graine"] * 100 + k)
+            h = haut - top[2]
+            mat = bois(pl, [top - HAUT * 1.2, top + v3(dx * h * 0.30, dy * h * 0.3, h * 0.42), top + v3(dx * h * 0.38, dy * h * 0.4, h)], ray[-1] * 0.82, 0.34, col, k + 1, r, niv, (10, 5, 4), (9, 4, 2), 0.9)
+            esquilles(mat[-1] - HAUT * 0.2, 0.42, 2, 2.6, r)
+            for i, t in enumerate((0.35, 0.68)):
+                charpente(le(mat, t), unit(dirz(math.atan2(dy, dx) + (-1.2 if i else 0.9)) + HAUT * r.uniform(0.2, 0.7)), 6.5 - 1.2 * i, 0.55 - 0.12 * i, k + 1, r)
+        r = np.random.default_rng(e["graine"] * 300)
+        charpente(le(axe, 0.62), unit(v3(-0.8, -0.5, 0.35)), 7.0, 0.65, 3, r)
+    nm = max(6, int((34, 16, 9)[niv] * part))
+    for i in range(nm):
+        r = np.random.default_rng(e["graine"] * 500 + i)
+        ax, s = bouts[(i * 5) % len(bouts)]
+        u = r.uniform(0.3, 0.95)
+        p0 = le(ax, u) + HAUT * 0.1
+        lt = unit((le(ax, u + 0.15) - le(ax, u - 0.15) + r.normal(0, 0.3, 3)) * v3(1, 1, 0.3))
+        larg = r.uniform(1.0, 2.0) * (1, 1.5, 2.0)[niv]
+        ll = min(r.uniform(1.6, 4.5) * (1, 1.1, 1.25)[niv], p0[2] - 2)
+        c.rideau(pl, "Feuilles_mousse", p0 - lt * larg / 2, p0 + lt * larg / 2, ll, ll * r.uniform(0.8, 1.1), v3(0, 0, 0), rg.C_MOUSSE, r.uniform(0.75, 1.0), g.nuance(r, 0.2), croix(HAUT, lt), s, r.random() < 0.5)
+
+
 # ================================================================================================ fiches
 CHENE = dict(Tronc=(142, 118, 96), Feuilles_ombre=(48, 94, 58), Feuilles_milieu=(80, 130, 62), Feuilles_lumiere=(132, 170, 70))
 FUT = dict(Tronc=(158, 136, 112), Feuilles_ombre=(54, 102, 62), Feuilles_milieu=(90, 142, 66), Feuilles_lumiere=(146, 184, 74))
@@ -530,7 +615,11 @@ FORMES = {
     "vieux_chene_hautepine": dict(genre="chene", ville="hautepine", emprise=46, hauteur=128.0, tronc=13.0, graine=617, couleurs=CHENE_R, atlas="rameaux_b.png", cas=(0, 1), carte=8.6, densite=0.55, loin=3, poids=1, budget=(9000, 2100, 248)),
     "croquevase_aulne_noye": dict(genre="aulne", ville="croquevase", emprise=24, hauteur=52.0, tronc=1.9, graine=619, couleurs=AULNE, atlas="rameaux_e.png", poids=3, budget=(4500, 900, 248)),
 }
-GENRES = {"futaie": futaie, "hetre": hetre, "sapin": sapin, "chene": vieux_chene, "aulne": aulne}
+BLANCHI = dict(Tronc=(206, 198, 182), Feuilles_mousse=(150, 166, 128))
+for _n, _f, _h, _g in (("croquevase_aulne_noye_b", "penche", 52.0, 631), ("croquevase_aulne_noye_c", "brise", 36.0, 641)):
+    FORMES[_n] = dict(genre="aulne_blanchi", forme=_f, ville="croquevase", emprise=24, hauteur=_h, tronc=1.8 if _f == "penche" else 2.2, graine=_g, couleurs=BLANCHI,
+                      atlas="rameaux_e.png", poids=2, budget=(3700, 800, 248))
+GENRES = {"aulne_blanchi": aulne_blanchi, "futaie": futaie, "hetre": hetre, "sapin": sapin, "chene": vieux_chene, "aulne": aulne}
 MATIERES = {"Tronc": "Wood", "Lanternes": "Neon", "Rubans_rouges": "Fabric", "Rubans_blancs": "Fabric", "Bois_coupe": "WoodPlanks"}
 
 
@@ -566,6 +655,10 @@ def collisions(e):
         return [carre(4.8, 0, 8), carre(3.4, 8, 56)]
     if g_ == "hetre":
         return [carre(3.6, 0, 6), boite(-7, -1, -2.5, 2.5, 6, 40), boite(1, 7, -2.5, 2.5, 6, 40)]
+    if g_ == "aulne_blanchi":
+        if e["forme"] == "brise":
+            return [carre(4.0, 0, 7), carre(2.0, 7, 30)]
+        return [boite(-3.8, 0.8, -2.3, 2.3, 0, 8), boite(-1.6, 3.0, -1.8, 1.8, 8, 20), boite(1.2, 5.0, -1.6, 1.6, 20, 30)]
     return [carre(2.4, 0, 8), carre(1.5, 8, 34)]
 
 

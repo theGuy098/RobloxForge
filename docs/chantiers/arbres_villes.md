@@ -1,6 +1,6 @@
 # Arbres des villes (Hautepine, Croquevase)
 
-## Avancement : terminé côté Blender (5 modèles), pas vu dans Roblox
+## Avancement : terminé côté Blender (7 modèles), pas vu dans Roblox
 
 Planche : `art/preview/carte/arbres_villes.png`. Modèles et manifeste : `art/export/carte/arbres_villes/`.
 Sources : `art/blender/vegetation/villes_gen.py` (`glb [nom...]`), `villes_planche.py`. Atlas existants `rameaux_b`, `_c`, `_e`.
@@ -11,7 +11,9 @@ Sources : `art/blender/vegetation/villes_gen.py` (`glb [nom...]`), `villes_planc
 | `hautepine_grand_arbre_b` | 113 | 7658 / 960 / 212 | 38 x 38 ; branches dès 26 |
 | `hautepine_grand_arbre_c` | 74 | 4462 / 886 / 248 | 36 x 36 ; deux troncs |
 | `vieux_chene_hautepine` | 127 | 8928 / 2080 / 230 | 46 x 46 ; creux, coup de hache, rubans, lanternes |
-| `croquevase_aulne_noye` | 54 | 3706 / 708 / 234 | 24 x 24 ; eau à z = 0 |
+| `croquevase_aulne_noye` | 54 | 3706 / 708 / 234 | 24 x 24 ; eau à z = 0 ; bois sombre |
+| `croquevase_aulne_noye_b` | 52 | 2618 / 600 / 226 | 24 x 24 ; blanchi, penché vers +X, fourche haute |
+| `croquevase_aulne_noye_c` | 36 | 2158 / 520 / 208 | 24 x 24 ; blanchi, tronc brisé, racines hautes |
 
 ## Branchement
 
@@ -24,5 +26,6 @@ Sources : `art/blender/vegetation/villes_gen.py` (`glb [nom...]`), `villes_planc
 
 - `verifier_faces.py --sans-dessous --seuil 3` : 0 objet au-dessus du seuil.
 - `controle_studio.py` : `hautepine_grand_arbre_b` signalé (0,6 %), rameaux contre des branches fines, même cause que le lot précédent.
-- Aulne en écorce sombre comme demandé ; le plan dit « blanchi » et « trois formes » : une seule forme livrée.
+- Aulnes : les trois formes du plan sont là ; la première reste sombre, `b` et `c` sont blanchies. Les trois passent `controle_studio`.
+- Les 99 aulnes du plan visent `croquevase_aulne_noye` : à répartir entre les trois formes au moment de la pose.
 - Au loin : couronnes pleines mais plus lisses et plus claires que de près (chêne surtout), sapin en cônes étagés, sans lanternes.

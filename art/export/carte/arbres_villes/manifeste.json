@@ -662,6 +662,210 @@
      ]
     }
    ]
+  },
+  {
+   "nom": "croquevase_aulne_noye_b",
+   "ville": "croquevase",
+   "fichier": "croquevase_aulne_noye_b.glb",
+   "lods": [
+    "croquevase_aulne_noye_b_LOD1.glb",
+    "croquevase_aulne_noye_b_LOD2.glb"
+   ],
+   "poids": 2,
+   "facade": "-Y",
+   "taille": [
+    18.53,
+    15.25,
+    53.3
+   ],
+   "hauteur": 52.3,
+   "enfoncement": 1.0,
+   "emprise_plan": [
+    24,
+    24
+   ],
+   "emprise_au_sol": [
+    [
+     -8.57,
+     -7.22
+    ],
+    [
+     6.44,
+     8.03
+    ]
+   ],
+   "triangles": {
+    "proche": {
+     "total": 2618,
+     "Tronc": 2550,
+     "Feuilles_mousse": 68
+    },
+    "moyen": {
+     "total": 600,
+     "Tronc": 568,
+     "Feuilles_mousse": 32
+    },
+    "loin": {
+     "total": 226,
+     "Tronc": 208,
+     "Feuilles_mousse": 18
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_mousse": [
+     150,
+     166,
+     128
+    ],
+    "Tronc": [
+     206,
+     198,
+     182
+    ]
+   },
+   "matieres": {
+    "Feuilles_mousse": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_mousse": "rameaux_e.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      -1.5,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      4.6,
+      4.6,
+      8
+     ]
+    },
+    {
+     "centre": [
+      0.7,
+      0.0,
+      14.0
+     ],
+     "taille": [
+      4.6,
+      3.6,
+      12
+     ]
+    },
+    {
+     "centre": [
+      3.1,
+      0.0,
+      25.0
+     ],
+     "taille": [
+      3.8,
+      3.2,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "croquevase_aulne_noye_c",
+   "ville": "croquevase",
+   "fichier": "croquevase_aulne_noye_c.glb",
+   "lods": [
+    "croquevase_aulne_noye_c_LOD1.glb",
+    "croquevase_aulne_noye_c_LOD2.glb"
+   ],
+   "poids": 2,
+   "facade": "-Y",
+   "taille": [
+    15.92,
+    17.06,
+    36.63
+   ],
+   "hauteur": 35.63,
+   "enfoncement": 1.0,
+   "emprise_plan": [
+    24,
+    24
+   ],
+   "emprise_au_sol": [
+    [
+     -8.78,
+     -8.2
+    ],
+    [
+     6.45,
+     8.86
+    ]
+   ],
+   "triangles": {
+    "proche": {
+     "total": 2158,
+     "Tronc": 2090,
+     "Feuilles_mousse": 68
+    },
+    "moyen": {
+     "total": 520,
+     "Tronc": 488,
+     "Feuilles_mousse": 32
+    },
+    "loin": {
+     "total": 208,
+     "Tronc": 190,
+     "Feuilles_mousse": 18
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_mousse": [
+     150,
+     166,
+     128
+    ],
+    "Tronc": [
+     206,
+     198,
+     182
+    ]
+   },
+   "matieres": {
+    "Feuilles_mousse": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_mousse": "rameaux_e.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.5
+     ],
+     "taille": [
+      8.0,
+      8.0,
+      7
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      18.5
+     ],
+     "taille": [
+      4.0,
+      4.0,
+      23
+     ]
+    }
+   ]
   }
  ]
 }

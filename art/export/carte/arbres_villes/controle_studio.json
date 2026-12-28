@@ -17,6 +17,42 @@
   "envers": 0.0001,
   "erreurs": []
  },
+ "croquevase_aulne_noye_b": {
+  "pieces": 2,
+  "triangles": 2618,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "croquevase_aulne_noye_b_LOD1": {
+  "pieces": 2,
+  "triangles": 600,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "croquevase_aulne_noye_b_LOD2": {
+  "pieces": 2,
+  "triangles": 226,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "croquevase_aulne_noye_c": {
+  "pieces": 2,
+  "triangles": 2158,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "croquevase_aulne_noye_c_LOD1": {
+  "pieces": 2,
+  "triangles": 520,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "croquevase_aulne_noye_c_LOD2": {
+  "pieces": 2,
+  "triangles": 208,
+  "envers": 0.0004,
+  "erreurs": []
+ },
  "hautepine_grand_arbre_a": {
   "pieces": 4,
   "triangles": 4374,
