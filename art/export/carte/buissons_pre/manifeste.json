@@ -1,0 +1,1003 @@
+{
+ "version": 1,
+ "domaine": "buissons_pre",
+ "unite": "1 unité = 1 stud, Z haut, sol à z = 0, 0,5 enterré (GLB : Y haut)",
+ "pose": "pivot au sol au centre ; rotation libre (haie : par quart de tour, pas de 8 studs sur X) ; CanCollide et CanQuery faux",
+ "couleurs": "Couleur vue = couleur de sommet (COLOR_0, sRGB direct) x texture (gris + alpha, coupure à 0,5). Pièces blanches. teintes = [dominante, seconde], repli si les couleurs de sommet se perdent.",
+ "textures_source": "art/export/vegetation/buissons_pre.png",
+ "distances": "proche jusqu'à 50 studs ; _LOD1 jusqu'à 140 ; _LOD2 au-delà",
+ "modeles": [
+  {
+   "nom": "buisson_rond_a",
+   "ou": "prés, lisières, abords des chemins",
+   "hauteur": 4.68,
+   "taille": [
+    7.23,
+    5.5,
+    5.29
+   ],
+   "teintes": [
+    [
+     100,
+     152,
+     56
+    ],
+    [
+     112,
+     80,
+     56
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 856,
+     "bois": 72,
+     "total": 928
+    },
+    "moyen": {
+     "ramure": 288,
+     "bois": 18,
+     "total": 306
+    },
+    "loin": {
+     "ramure": 108,
+     "bois": 3,
+     "total": 111
+    }
+   }
+  },
+  {
+   "nom": "buisson_rond_b",
+   "ou": "prés, pieds de murets",
+   "hauteur": 3.71,
+   "taille": [
+    7.46,
+    5.43,
+    4.45
+   ],
+   "teintes": [
+    [
+     138,
+     165,
+     64
+    ],
+    [
+     112,
+     80,
+     56
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 900,
+     "bois": 72,
+     "total": 972
+    },
+    "moyen": {
+     "ramure": 304,
+     "bois": 18,
+     "total": 322
+    },
+    "loin": {
+     "ramure": 112,
+     "bois": 3,
+     "total": 115
+    }
+   }
+  },
+  {
+   "nom": "buisson_haut",
+   "ou": "lisières, angles de maisons",
+   "hauteur": 7.42,
+   "taille": [
+    5.87,
+    4.92,
+    8.01
+   ],
+   "teintes": [
+    [
+     74,
+     120,
+     54
+    ],
+    [
+     112,
+     80,
+     56
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 920,
+     "bois": 90,
+     "total": 1010
+    },
+    "moyen": {
+     "ramure": 312,
+     "bois": 27,
+     "total": 339
+    },
+    "loin": {
+     "ramure": 116,
+     "bois": 3,
+     "total": 119
+    }
+   }
+  },
+  {
+   "nom": "noisetier",
+   "ou": "lisières, haies libres, bords de ruisseau",
+   "hauteur": 8.86,
+   "taille": [
+    9.78,
+    7.24,
+    9.44
+   ],
+   "teintes": [
+    [
+     132,
+     169,
+     58
+    ],
+    [
+     138,
+     108,
+     80
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 1044,
+     "bois": 135,
+     "total": 1179
+    },
+    "moyen": {
+     "ramure": 336,
+     "bois": 54,
+     "total": 390
+    },
+    "loin": {
+     "ramure": 124,
+     "bois": 6,
+     "total": 130
+    }
+   }
+  },
+  {
+   "nom": "ronces_mures",
+   "ou": "friches, ruines, fossés",
+   "hauteur": 3.85,
+   "taille": [
+    9.16,
+    8.02,
+    4.54
+   ],
+   "teintes": [
+    [
+     92,
+     112,
+     52
+    ],
+    [
+     58,
+     22,
+     62
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 1008,
+     "bois": 180,
+     "total": 1188
+    },
+    "moyen": {
+     "ramure": 352,
+     "bois": 45,
+     "total": 397
+    },
+    "loin": {
+     "ramure": 136,
+     "bois": 6,
+     "total": 142
+    }
+   }
+  },
+  {
+   "nom": "genet",
+   "ou": "coteaux secs, talus, landes",
+   "hauteur": 5.17,
+   "taille": [
+    7.03,
+    5.23,
+    5.75
+   ],
+   "teintes": [
+    [
+     252,
+     212,
+     34
+    ],
+    [
+     96,
+     142,
+     58
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 780,
+     "bois": 108,
+     "total": 888
+    },
+    "moyen": {
+     "ramure": 264,
+     "bois": 36,
+     "total": 300
+    },
+    "loin": {
+     "ramure": 100,
+     "bois": 3,
+     "total": 103
+    }
+   }
+  },
+  {
+   "nom": "hortensia",
+   "ou": "jardins sauvages, sous-bois frais, seuils",
+   "hauteur": 4.37,
+   "taille": [
+    7.21,
+    5.12,
+    4.97
+   ],
+   "teintes": [
+    [
+     150,
+     140,
+     232
+    ],
+    [
+     64,
+     118,
+     56
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 812,
+     "bois": 72,
+     "total": 884
+    },
+    "moyen": {
+     "ramure": 268,
+     "bois": 27,
+     "total": 295
+    },
+    "loin": {
+     "ramure": 96,
+     "bois": 3,
+     "total": 99
+    }
+   }
+  },
+  {
+   "nom": "rosier_eglantine",
+   "ou": "haies, abords des villages",
+   "hauteur": 4.86,
+   "taille": [
+    7.19,
+    7.03,
+    5.47
+   ],
+   "teintes": [
+    [
+     90,
+     134,
+     62
+    ],
+    [
+     255,
+     180,
+     206
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 960,
+     "bois": 171,
+     "total": 1131
+    },
+    "moyen": {
+     "ramure": 328,
+     "bois": 45,
+     "total": 373
+    },
+    "loin": {
+     "ramure": 120,
+     "bois": 6,
+     "total": 126
+    }
+   }
+  },
+  {
+   "nom": "fougere_massif_a",
+   "ou": "sous-bois, pieds de rochers",
+   "hauteur": 2.55,
+   "taille": [
+    8.56,
+    7.02,
+    3.09
+   ],
+   "teintes": [
+    [
+     98,
+     160,
+     58
+    ],
+    [
+     132,
+     96,
+     52
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 768,
+     "bois": 108,
+     "total": 876
+    },
+    "moyen": {
+     "ramure": 232,
+     "bois": 63,
+     "total": 295
+    },
+    "loin": {
+     "ramure": 88,
+     "bois": 15,
+     "total": 103
+    }
+   }
+  },
+  {
+   "nom": "fougere_massif_b",
+   "ou": "sous-bois humide, berges",
+   "hauteur": 3.9,
+   "taille": [
+    9.63,
+    8.29,
+    4.44
+   ],
+   "teintes": [
+    [
+     68,
+     130,
+     62
+    ],
+    [
+     132,
+     96,
+     52
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 800,
+     "bois": 108,
+     "total": 908
+    },
+    "moyen": {
+     "ramure": 240,
+     "bois": 63,
+     "total": 303
+    },
+    "loin": {
+     "ramure": 92,
+     "bois": 15,
+     "total": 107
+    }
+   }
+  },
+  {
+   "nom": "houx_givre",
+   "ou": "Couronne Blanche, bois d'hiver",
+   "hauteur": 6.57,
+   "taille": [
+    5.93,
+    5.63,
+    7.14
+   ],
+   "teintes": [
+    [
+     110,
+     156,
+     148
+    ],
+    [
+     214,
+     34,
+     36
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 1080,
+     "bois": 72,
+     "total": 1152
+    },
+    "moyen": {
+     "ramure": 352,
+     "bois": 27,
+     "total": 379
+    },
+    "loin": {
+     "ramure": 124,
+     "bois": 3,
+     "total": 127
+    }
+   }
+  },
+  {
+   "nom": "buisson_sec_steppe",
+   "ou": "steppe, bords de piste",
+   "hauteur": 3.28,
+   "taille": [
+    5.98,
+    5.42,
+    3.85
+   ],
+   "teintes": [
+    [
+     192,
+     156,
+     100
+    ],
+    [
+     138,
+     108,
+     80
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 736,
+     "bois": 135,
+     "total": 871
+    },
+    "moyen": {
+     "ramure": 248,
+     "bois": 45,
+     "total": 293
+    },
+    "loin": {
+     "ramure": 96,
+     "bois": 6,
+     "total": 102
+    }
+   }
+  },
+  {
+   "nom": "epineux_desert",
+   "ou": "désert, éboulis",
+   "hauteur": 5.4,
+   "taille": [
+    6.85,
+    5.44,
+    6.0
+   ],
+   "teintes": [
+    [
+     168,
+     160,
+     112
+    ],
+    [
+     150,
+     112,
+     84
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 696,
+     "bois": 252,
+     "total": 948
+    },
+    "moyen": {
+     "ramure": 220,
+     "bois": 81,
+     "total": 301
+    },
+    "loin": {
+     "ramure": 92,
+     "bois": 9,
+     "total": 101
+    }
+   }
+  },
+  {
+   "nom": "massif_jungle",
+   "ou": "jungle, abords des bassins",
+   "hauteur": 4.67,
+   "taille": [
+    9.45,
+    7.93,
+    5.26
+   ],
+   "teintes": [
+    [
+     62,
+     144,
+     62
+    ],
+    [
+     255,
+     106,
+     38
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 720,
+     "bois": 378,
+     "total": 1098
+    },
+    "moyen": {
+     "ramure": 180,
+     "bois": 189,
+     "total": 369
+    },
+    "loin": {
+     "ramure": 76,
+     "bois": 51,
+     "total": 127
+    }
+   }
+  },
+  {
+   "nom": "buisson_corrompu",
+   "ou": "Terres corrompues",
+   "hauteur": 4.68,
+   "taille": [
+    6.77,
+    5.49,
+    5.28
+   ],
+   "teintes": [
+    [
+     100,
+     48,
+     132
+    ],
+    [
+     232,
+     84,
+     255
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 880,
+     "bois": 246,
+     "total": 1126
+    },
+    "moyen": {
+     "ramure": 300,
+     "bois": 63,
+     "total": 363
+    },
+    "loin": {
+     "ramure": 116,
+     "bois": 6,
+     "total": 122
+    }
+   }
+  },
+  {
+   "nom": "haie_taillee",
+   "ou": "jardins, villes ; travées de 8 studs bout à bout sur X",
+   "hauteur": 4.54,
+   "taille": [
+    9.41,
+    3.29,
+    5.12
+   ],
+   "teintes": [
+    [
+     84,
+     130,
+     50
+    ],
+    [
+     112,
+     82,
+     58
+    ]
+   ],
+   "couleurs_defaut": {
+    "ramure": [
+     255,
+     255,
+     255
+    ],
+    "bois": [
+     255,
+     255,
+     255
+    ]
+   },
+   "matieres": {
+    "ramure": "Grass",
+    "bois": "Wood"
+   },
+   "textures": {
+    "ramure": "buissons_pre.png",
+    "bois": "buissons_pre.png"
+   },
+   "double_face": false,
+   "collisions": [],
+   "ombres": true,
+   "triangles": {
+    "proche": {
+     "ramure": 700,
+     "bois": 189,
+     "total": 889
+    },
+    "moyen": {
+     "ramure": 236,
+     "bois": 54,
+     "total": 290
+    },
+    "loin": {
+     "ramure": 96,
+     "bois": 6,
+     "total": 102
+    }
+   }
+  }
+ ]
+}

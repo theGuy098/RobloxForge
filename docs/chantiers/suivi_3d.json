@@ -1,6 +1,34 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Buissons et massifs : 16 modèles",
+  "domaine": "buissons_pre",
+  "modeles": [
+   "buisson_rond_a",
+   "buisson_rond_b",
+   "buisson_haut",
+   "noisetier",
+   "ronces_mures",
+   "genet",
+   "hortensia",
+   "rosier_eglantine",
+   "fougere_massif_a",
+   "fougere_massif_b",
+   "houx_givre",
+   "buisson_sec_steppe",
+   "epineux_desert",
+   "massif_jungle",
+   "buisson_corrompu",
+   "haie_taillee"
+  ],
+  "apercus": [
+   "buissons_pre.png"
+  ],
+  "date": "28/12",
+  "note": "texture buissons_pre.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Selvent complétée : enclos de clan",
   "domaine": "selvent",
   "modeles": [
