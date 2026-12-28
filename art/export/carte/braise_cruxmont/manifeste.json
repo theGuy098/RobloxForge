@@ -5467,12 +5467,12 @@
    "categorie": "maison",
    "unique": false,
    "triangles": {
-    "Glow": 124,
-    "Roof": 1164,
-    "Stone": 286,
-    "Trim": 3472,
+    "Glow": 129,
+    "Roof": 2004,
+    "Stone": 352,
+    "Trim": 2520,
     "Wood": 4764,
-    "total": 9810
+    "total": 9769
    },
    "taille": [
     52.0,
@@ -5620,12 +5620,21 @@
    "adosse": "falaise de 62 studs ; roche de y = 0 à +16",
    "lod_fichier": "cruxmont_maison_encorbellement_LOD1.glb",
    "triangles_lod1": {
-    "Glow": 76,
+    "Glow": 97,
     "Roof": 192,
-    "Stone": 112,
-    "Trim": 758,
+    "Stone": 150,
+    "Trim": 710,
     "Wood": 1188,
-    "total": 2326
+    "total": 2337
+   },
+   "lod2_fichier": "cruxmont_maison_encorbellement_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 14,
+    "Roof": 72,
+    "Stone": 60,
+    "Trim": 44,
+    "Wood": 354,
+    "total": 544
    }
   },
   {
@@ -5637,12 +5646,12 @@
    "unique": false,
    "triangles": {
     "Glow": 168,
-    "Roof": 1196,
-    "Stone": 508,
-    "Trim": 4336,
+    "Roof": 1996,
+    "Stone": 580,
+    "Trim": 3426,
     "Wall": 564,
     "Wood": 6332,
-    "total": 13104
+    "total": 13066
    },
    "taille": [
     48.0,
@@ -5866,13 +5875,23 @@
    "adosse": "falaise de 66 studs ; roche de y = 0 à +17",
    "lod_fichier": "cruxmont_maison_echelles_LOD1.glb",
    "triangles_lod1": {
-    "Glow": 96,
+    "Glow": 118,
     "Roof": 196,
-    "Stone": 206,
-    "Trim": 654,
+    "Stone": 252,
+    "Trim": 630,
     "Wall": 130,
     "Wood": 1680,
-    "total": 2962
+    "total": 3006
+   },
+   "lod2_fichier": "cruxmont_maison_echelles_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 36,
+    "Roof": 46,
+    "Stone": 101,
+    "Trim": 36,
+    "Wall": 78,
+    "Wood": 366,
+    "total": 663
    }
   },
   {
@@ -6256,28 +6275,28 @@
    "unique": false,
    "triangles": {
     "Glow": 180,
-    "Roof": 1476,
-    "Stone": 424,
-    "Trim": 4942,
+    "Roof": 1559,
+    "Stone": 495,
+    "Trim": 4803,
     "Wall": 616,
     "Wood": 3188,
-    "total": 10826
+    "total": 10841
    },
    "taille": [
-    63.5,
+    62.5,
     33.9,
-    44.4
+    44.6
    ],
    "emprise": {
     "min": [
-     -33.5,
+     -32.5,
      -14.9,
      0.0
     ],
     "max": [
      30.0,
      19.0,
-     44.4
+     44.6
     ]
    },
    "couleurs_defaut": {
@@ -6464,13 +6483,22 @@
    "adosse": "falaise de 44 studs avec surplomb ; roche de y = +5 à +19",
    "lod_fichier": "cruxmont_maison_wagons_LOD1.glb",
    "triangles_lod1": {
-    "Glow": 96,
-    "Roof": 442,
-    "Stone": 260,
-    "Trim": 1602,
+    "Glow": 98,
+    "Roof": 468,
+    "Stone": 299,
+    "Trim": 1642,
     "Wall": 12,
-    "Wood": 752,
-    "total": 3164
+    "Wood": 753,
+    "total": 3272
+   },
+   "lod2_fichier": "cruxmont_maison_wagons_LOD2.glb",
+   "triangles_lod2": {
+    "Roof": 102,
+    "Stone": 96,
+    "Trim": 124,
+    "Wall": 12,
+    "Wood": 216,
+    "total": 550
    }
   },
   {
@@ -6481,13 +6509,13 @@
    "categorie": "maison",
    "unique": false,
    "triangles": {
-    "Glow": 148,
-    "Roof": 1312,
-    "Stone": 878,
-    "Trim": 3842,
+    "Glow": 151,
+    "Roof": 2194,
+    "Stone": 1332,
+    "Trim": 2965,
     "Wall": 1430,
     "Wood": 3476,
-    "total": 11086
+    "total": 11548
    },
    "taille": [
     72.0,
@@ -6660,13 +6688,23 @@
    "adosse": "falaise de 52 studs ; l'escalier central mène à un palier ou à une galerie du terrain, z = 13",
    "lod_fichier": "cruxmont_maison_double_LOD1.glb",
    "triangles_lod1": {
-    "Glow": 100,
+    "Glow": 104,
     "Roof": 244,
-    "Stone": 652,
+    "Stone": 838,
     "Trim": 608,
     "Wall": 444,
-    "Wood": 888,
-    "total": 2936
+    "Wood": 889,
+    "total": 3127
+   },
+   "lod2_fichier": "cruxmont_maison_double_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 44,
+    "Roof": 46,
+    "Stone": 150,
+    "Trim": 12,
+    "Wall": 218,
+    "Wood": 120,
+    "total": 590
    }
   },
   {
@@ -6677,23 +6715,23 @@
    "categorie": "bâtiment unique",
    "unique": true,
    "triangles": {
-    "Glow": 976,
-    "Roof": 4336,
+    "Glow": 1427,
+    "Roof": 7738,
     "Stone": 956,
-    "Trim": 15038,
-    "Wall": 3066,
-    "Wood": 3152,
-    "total": 27524
+    "Trim": 9994,
+    "Wall": 3067,
+    "Wood": 2704,
+    "total": 25886
    },
    "taille": [
     115.7,
-    89.8,
+    89.9,
     79.0
    ],
    "emprise": {
     "min": [
      -45.8,
-     -37.2,
+     -37.3,
      0.0
     ],
     "max": [
@@ -7168,13 +7206,23 @@
    },
    "lod_fichier": "cruxmont_fonderie_oda_LOD1.glb",
    "triangles_lod1": {
-    "Glow": 366,
+    "Glow": 523,
     "Roof": 624,
     "Stone": 292,
-    "Trim": 3356,
+    "Trim": 3092,
     "Wall": 688,
     "Wood": 900,
-    "total": 6226
+    "total": 6119
+   },
+   "lod2_fichier": "cruxmont_fonderie_oda_LOD2.glb",
+   "triangles_lod2": {
+    "Glow": 162,
+    "Roof": 98,
+    "Stone": 104,
+    "Trim": 361,
+    "Wall": 401,
+    "Wood": 258,
+    "total": 1384
    }
   },
   {

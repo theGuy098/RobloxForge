@@ -1,6 +1,23 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Réparations : Cruxmont et immeubles d'Auréval",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "cruxmont_maison_encorbellement",
+   "cruxmont_maison_echelles",
+   "cruxmont_maison_wagons",
+   "cruxmont_maison_double",
+   "cruxmont_fonderie_oda"
+  ],
+  "apercus": [
+   "reparations.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Feuillancre complète : dernières maisons, baumes et tribune",
   "domaine": "feuillancre",
   "modeles": [
@@ -1516,25 +1533,6 @@
   ],
   "date": "23/12",
   "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
- },
- {
-  "statut": "À CORRIGER",
-  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
-  "domaine": "braise_cruxmont",
-  "modeles": [
-   "cruxmont_fonderie_oda",
-   "cruxmont_maison_double",
-   "cruxmont_maison_echelles",
-   "cruxmont_maison_encorbellement",
-   "cruxmont_maison_wagons"
-  ],
-  "apercus": [
-   "braise_cruxmont_villes.png",
-   "braise_cruxmont_porte_fermee.png",
-   "braise_cruxmont_porte_ouverte.png"
-  ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
  },
  {
   "statut": "PRÊT",
