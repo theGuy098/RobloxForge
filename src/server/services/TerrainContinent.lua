@@ -22,6 +22,7 @@ local TERRAIN = Workspace.Terrain
 local TENU = "TerrainContinentTenu"
 local ECRIT = "TerrainEcrit" -- attribut du terrain : morceaux déjà dans la place
 local ENTREE_MARGE = 6 -- hauteur ajoutée quand un joueur est reposé sur un sol écrit sous lui (studs)
+local LECTURE = 0.15 -- attente après l'écriture d'un sol, avant d'y chercher un appui (s)
 local SOUS_LE_SOL = 12 -- plus bas que le sol d'autant : le joueur est tombé avant l'écriture (studs)
 
 local ALTITUDE_MIN, ALTITUDE_MAX = -2000, 20000 -- hors de là, la position d'un joueur n'est pas croyable (studs)
@@ -471,6 +472,8 @@ function TerrainContinent.preparer(qui: Player, x: number, z: number): boolean
 		end
 		task.wait()
 	end
+	-- Un sol tout juste écrit n'arrête pas encore les rayons (mesuré dans Studio) : SafeTeleport ne trouverait rien.
+	task.wait(LECTURE)
 	return true
 end
 

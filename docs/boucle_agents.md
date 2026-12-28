@@ -435,3 +435,9 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - 7 h 45 : MAREVAL V2 PRÊTE hors Studio, acceptée sur plan (docs/captures/ville_cote/plan_mareval.jpg) : 400 poses, 190 maisons, 20 modèles, contrôle sans faute. Ordre des envois et de la pose : .claude/branchement/ville_cote.md. DÉCISION : Limestone, Pavement et Asphalt reçoivent leur image pour toute la carte (M.textures). Fenêtres et lanternes branchées (NightLightsData.ROOTS), paquet balade refait.
 - AVANT DE PUBLIER MAREVAL V2 : mesurer les triangles vus d'une rue (plafond 500 000) ; 2,2 millions en tout au plus près.
 - 9 h 55 : liaison Studio toujours coupée (semaine à 87 %). Plans de Vigile, Brasillon et Hautépine relus et acceptés (Hautépine : forêt carrée corrigée, 356 poses, 1 887 arbres). Il ne reste à préparer hors Studio que les lots et le poseur de Hautépine.
+
+## Lundi 28 décembre, 10 h 09 : DIXIÈME PUBLICATION PRIVÉE (version 334)
+- Studio piloté à l'écran (computer use, demandé par le créateur) : la liaison Roblox_Studio reste coupée. Lecture par la barre de commande et le journal de Studio ; fichiers `.rbxm` par `StudioService:PromptImportFileAsync` puis `SerializationService:DeserializeInstancesAsync` (dossier art/export/envoi, pas .claude) ; publication par Fichier > Publier (SavePlaceAsync refusé : portée asset:write).
+- Place retrouvée intacte. Code balade installé : 224 modules, 3 588 194 octets. Ancien code (205 modules) gardé dans ServerStorage._Code_avant.
+- Ciels VUS dans Studio et acceptés : docs/captures/ciels/planche_ciels_studio.jpg.
+- TerrainContinent MESURÉ dans Studio (édition, 63 morceaux au bord est du Val d'Aube, retirés ensuite) : 8,7 ms par morceau, 15 ms au pire, 924 points sans trou, couture invisible, écart de hauteur 3 studs au plus. Le sol n'arrête les rayons qu'après un instant : attente de 0,15 s ajoutée dans `preparer`. Jamais essayé en jeu.
