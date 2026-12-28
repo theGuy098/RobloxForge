@@ -108,6 +108,12 @@ def _centrer(e, porte):
     return (e[0] - cx, e[1] - cx, e[2] - cz, e[3] - cz), (porte[0] - cx, porte[1] - cz)
 
 
+def _raccord(q):
+    """Deux écritures dans les manifestes : {"position": [x, y, z]} ou [x, y, z]. Rend (x, hauteur, z du jeu)."""
+    x, y, z = q["position"] if isinstance(q, dict) else q
+    return x, z, -y
+
+
 @functools.lru_cache(None)
 def catalogue():
     r, suivi = {}, _suivi()
@@ -127,7 +133,7 @@ def catalogue():
                                  bool(m.get("visitable")), mitoyen=m["nom"].startswith("mareval_maison"),
                                  murs=(m["emprise_sol"]["min"][0], m["emprise_sol"]["max"][0], -m["emprise_sol"]["max"][1], -m["emprise_sol"]["min"][1]) if m.get("emprise_sol") else (),
                                  contour=CONTOURS.get(m["nom"], ()),
-                                 raccords=tuple((q["position"][0], q["position"][2], -q["position"][1]) for q in m.get("raccords") or ()))
+                                 raccords=tuple(_raccord(q) for q in m.get("raccords") or ()))
     f = RACINE / "art/export/premium/mobilier_premium/manifeste.json"
     for m in json.loads(f.read_text(encoding="utf-8"))["modeles"]:
         x0, x1, y0, y1, _, h = m["bbox"]

@@ -319,6 +319,9 @@ def hautepine():
             futaie[v.case(x, z)] += 1
     futaie = ndi.gaussian_filter(futaie, 5)
     futaie /= futaie.max()
+    # Le tapis d'aiguilles s'éteint par taches avec la distance, au lieu de s'arrêter au cadre.
+    bord = hors_clairiere(v, p["cadre"])
+    futaie = np.maximum(futaie, 0.22 * lisse(-60, 0, bord)) * (1 - lisse(-40, 330, bord + 45 * n1))
     v.sol[nature] = "hp_mousse"
     v.sol[nature & (n1 * 0.6 + n2 * 0.5 + 0.35 * v.grain + 2.2 * futaie > 1.05)] = "hp_aiguilles"
     v.adoucir_rues()
@@ -389,10 +392,12 @@ def hautepine():
     pris = []
     for essence, liste in p["arbres"].items():
         for i, (x, z, l, s) in enumerate(liste):
+            if bord[v.case(x, z)] > 30 + 170 * v.alea.random():  # coins du cadre : on éclaircit
+                continue
             choix = noms.get(essence, (essence,))
             if v.libre(x, z, 5) and v.arbre(choix[i % len(choix)], x, z, l, s * (1.25 if essence in noms else 1), attend=essence not in noms):
                 pris.append((x, z))
-    lisiere(v, p["cadre"], pris, 1150, 24)
+    lisiere(v, p["cadre"], pris, 1400, 24)
     v.ecrire()
     v.planche(HP_COULEURS)
 
@@ -424,10 +429,18 @@ def cultures(v, zone, parcelles, cloture):
     return k
 
 
-def lisiere(v, cadre, pris, combien, ecart):
-    """Forêt autour de la ville : dense près du cadre du plan et le long des routes, clairsemée ensuite, avec des trouées."""
+def hors_clairiere(v, cadre):
+    """Distance au bord d'une ville ronde aux contours irréguliers (négative dedans). Le cadre du plan est un rectangle :
+    le suivre donne un carré de forêt, visible du ciel et de la carte."""
     x0, z0, x1, z1 = cadre
-    dehors = np.hypot(np.maximum(np.maximum(x0 - v.X, v.X - x1), 0), np.maximum(np.maximum(z0 - v.Z, v.Z - z1), 0))
+    a, b = (x1 - x0) / 2, (z1 - z0) / 2
+    r = np.hypot((v.X - x0 - a) / a, (v.Z - z0 - b) / b) * min(a, b)
+    return r - min(a, b) + 58 * v.bruit(28, 21) + 24 * v.bruit(9, 22) + 6 * v.grain
+
+
+def lisiere(v, cadre, pris, combien, ecart):
+    """Forêt autour de la ville : dense près des maisons et le long des routes, clairsemée ensuite, avec des trouées."""
+    dehors = np.maximum(hors_clairiere(v, cadre), 0)
     route = np.full_like(v.H, 900.0)
     for r in v.routes:
         f, d = v.distance_axe([q[:2] for q in r["points"] if v.x0 - 300 < q[0] < v.x0 + v.w * PAS + 300 and v.z0 - 300 < q[1] < v.z0 + v.d * PAS + 300], 900)
@@ -454,7 +467,7 @@ def lisiere(v, cadre, pris, combien, ecart):
             continue
         jeune = v.alea.random() < 0.16
         m = (JEUNES if jeune else FORET)[int(v.alea.integers(5 if jeune else len(FORET)))]
-        if v.arbre(m, x, z, v.alea.integers(360), v.alea.uniform(0.9, 1.45), moyen=0):
+        if v.libre(x, z, 8) and v.arbre(m, x, z, v.alea.integers(360), v.alea.uniform(0.9, 1.45), moyen=0):
             boites.setdefault((a, b), []).append((x, z))
             n += 1
     v.route = route
