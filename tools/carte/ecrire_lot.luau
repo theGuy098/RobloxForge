@@ -26,6 +26,7 @@ for _, f in serde.decode("json", fs.readFile(process.args[1])) do
 	m:SetAttribute("Genre", f.genre)
 	m:SetAttribute("Triangles", f.triangles)
 	m:SetAttribute("Interieurs", table.concat(f.interieurs, ","))
+	m:SetAttribute("Mobiles", table.concat(f.mobiles, " "))
 	local pieces = dossier("Pieces", m)
 	for _, p in f.pieces do
 		local d = dossier(p.nom, pieces)
@@ -36,6 +37,7 @@ for _, f in serde.decode("json", fs.readFile(process.args[1])) do
 		d:SetAttribute("Variante", p.variante)
 		d:SetAttribute("Solidite", p.solidite)
 		d:SetAttribute("Double", p.double)
+		d:SetAttribute("Transparence", p.transparence)
 	end
 	local portes = dossier("Portes", m)
 	for _, p in f.portes do

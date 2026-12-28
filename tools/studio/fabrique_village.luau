@@ -115,6 +115,10 @@ return function(numero, reglages)
 				q.MaterialVariant = variante
 			end
 			q.Transparency = if d.Name == VERRE then VERRE_FONDU else 0
+			local fondu = d:GetAttribute("Transparence")
+			if fondu and fondu >= 0 then
+				q.Transparency = fondu
+			end
 			q.DoubleSided, q.CastShadow = d:GetAttribute("Double"), not SANS_OMBRE[d.Name]
 			q.Anchored, q.CanCollide, q.CanTouch, q.CanQuery = true, maillage, false, maillage
 			q:SetAttribute("Solidite", d:GetAttribute("Solidite"))

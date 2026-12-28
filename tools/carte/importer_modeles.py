@@ -89,6 +89,10 @@ def manifeste(domaine):
             m["vantail_de"] = m["porte_de"]
         if m.get("interieur"):
             m["interieur"] = str(m["interieur"]).removesuffix(".glb")
+    for m in d["modeles"]:  # « type: vantail » : retrouver le bâtiment par ses portes
+        if m.get("type") == "vantail":
+            m["vantail_de"] = next((b["nom"] for b in d["modeles"] for q in (b.get("portes") or [])
+                                    if isinstance(q, dict) and q.get("vantail") == m["fichier"]), m.get("groupe", "?"))
     for m in list(d["modeles"]):
         liste = m.get("portes") or []
         for q in liste if isinstance(liste, list) else []:

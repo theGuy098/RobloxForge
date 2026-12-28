@@ -134,9 +134,11 @@ def lire_calmes():
 
 
 def lire_figes():
-    """Rectangles au sol définitif (figer_villes.py) et Val d'Aube : la rive d'un lac n'y change plus."""
-    liste = os.path.join(RACINE, "simulations", "carte", "villes_figees.json")
-    return [(-4900, 1748, 1652, 9152), *(json.load(open(liste, encoding="utf-8")).values() if os.path.exists(liste) else [])]
+    """Rectangles au sol définitif et bords de route : la rive d'un lac n'y change plus (simulations/carte/rives.py)."""
+    sys.path.insert(0, os.path.join(RACINE, "simulations", "carte"))
+    import rives
+    lacs = json.load(open(os.path.join(DOCS, "lacs.json"), encoding="utf-8")).values()
+    return rives.rectangles([(v["c"][0] * JEU, v["c"][1] * JEU, v["r"] * JEU) for v in lacs])
 
 
 def texte_rects(liste):

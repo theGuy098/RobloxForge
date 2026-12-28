@@ -64,7 +64,7 @@ while temps < minutes * 60 do
 	if plan >= Data.replanifier then
 		plan = 0
 		demandes, suivante = File.classer(file, joueurs, {}, temps), 1
-		local attente = #demandes * cout / 1000 / (Data.budget * 60)
+		local attente = #demandes * cout / 1000 / (Data.budgetLointain * 60)
 		attenteMax = math.max(attenteMax, if temps > 120 then attente else 0)
 		File.ajuster(file, attente)
 		for index, m in File.perimes(file, joueurs, {}, temps) do
@@ -74,7 +74,9 @@ while temps < minutes * 60 do
 		end
 		if temps > 120 then rayonMin = math.min(rayonMin, file.rayon) end
 	end
-	travail += Data.budget * 1000
+	-- Comme le service : tout le budget pour un sol nécessaire, moins pour le lointain.
+	local tete = demandes[suivante]
+	travail += (if tete and File.pressant(tete) then Data.budget else Data.budgetLointain) * 1000
 	while travail >= cout do
 		local d = demandes[suivante]
 		if not d then travail = 0 break end

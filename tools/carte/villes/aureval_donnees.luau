@@ -26,7 +26,7 @@ local lieux = {
 		departs = { ["Montée de la Porte"] = 193, ["Bretelle de la Porte"] = 53.5 },
 		arrivees = { ["Bretelle de la Porte"] = 193 },
 		banquettes = { ["Bretelle de la Porte"] = 5 },
-		plateaux = { { x = -850, z = 1899, w = 150, d = 74, yaw = 0, y = 193 }, { x = -800, z = 1806, w = 62, d = 62, yaw = 0, y = 189 } },
+		plateaux = { { x = -850, z = 1899, w = 330, d = 74, yaw = 0, y = 193 }, { x = -800, z = 1806, w = 62, d = 62, yaw = 0, y = 189 } },
 		rectangle = { x0 = -1920, x1 = -128, z0 = 896, z1 = 2432 },
 		voies = {
 			-- Trois branches à 12 % au plus, chacune sur sa terrasse.
@@ -50,11 +50,11 @@ local lieux = {
 			{ id = "ecuries", x = -1150, z = 1430, styles = { "colombage", "forge" }, ecart = 2.5, isole = 0, maille = { 110, 150 }, retrait = 3 },
 			{ id = "lanterniers", x = -540, z = 1460, styles = { "colombage", "marchand" }, ecart = 1.5, isole = 4, maille = { 95, 140 }, retrait = 2.5 },
 		},
-		-- Porte monumentale (Atelier, porte_sud_bas 128 x 63) à cheval sur l'arrivée, et les deux pans de mur.
+		-- Porte sud d'Atelier (façade au sud), puis de chaque côté une travée de muraille et une tour.
 		fixes = {
-			{ nom = "PorteSud_reserve", x = -850, z = 1899, w = 128, d = 63, yaw = 0 },
-			{ nom = "MurOuest_reserve", x = -944, z = 1905, w = 60, d = 14, yaw = -8 },
-			{ nom = "MurEst_reserve", x = -757, z = 1905, w = 58, d = 14, yaw = 8 },
+			{ nom = "PorteSud", x = -850, z = 1899, w = 128, d = 63, yaw = 0 },
+			{ nom = "MurailleOuest", x = -962, z = 1899, w = 100, d = 26, yaw = 0 },
+			{ nom = "MurailleEst", x = -738, z = 1899, w = 100, d = 26, yaw = 0 },
 		},
 		points = pts(-760, 1450, -790, 1470, -850, 1860), frontDense = 0.35, camps = {},
 		champs = 0, moulins = 0, granges = 0, batiments = { 110, 300 }, doublon = 120,

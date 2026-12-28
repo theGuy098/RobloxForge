@@ -25,7 +25,8 @@ return function(lot, options)
 	end
 	local cases = {}
 	for nom in string.gmatch(lot:GetAttribute("Cases"), "[^,]+") do
-		local numero = tonumber(nom) or origine[nom]
+		-- « garder » : colonne déjà sculptée par un autre agent, ni effacée ni réécrite.
+		local numero = if nom == "garder" then 0 else tonumber(nom) or origine[nom]
 		if numero == nil then
 			return "REFUSÉ : matière sans case : " .. nom
 		end
@@ -69,8 +70,31 @@ return function(lot, options)
 					math.max(high, h[a][b], eau[(ci + a - 1) * nz + ck + b - 1] or -math.huge)
 			end
 		end
+		local gardees = 0
+		for a = 1, w do
+			for b = 1, d do
+				gardees += if m[a][b] == 0 then 1 else 0
+			end
+		end
+		if gardees == w * d then
+			task.wait()
+			continue
+		end
+		local x, z = x0 + ci * VOXEL, z0 + ck * VOXEL
 		local y0 = math.floor(low / VOXEL) - EPAISSEUR
 		local tall = math.ceil(high / VOXEL) + 2 - y0
+		local zone = Region3.new(
+			Vector3.new(x, y0 * VOXEL, z),
+			Vector3.new(x + w * VOXEL, (y0 + tall) * VOXEL, z + d * VOXEL)
+		)
+		local avant = nil
+		if gardees > 0 then
+			avant = Terrain:ReadVoxelChannels(
+				zone,
+				VOXEL,
+				{ "SolidMaterialIndex", "SolidOccupancy", "LiquidOccupancy" }
+			)
+		end
 		local indices, solides, liquides = table.create(w), table.create(w), table.create(w)
 		for a = 1, w do
 			local pi, ps, pl = table.create(tall), table.create(tall), table.create(tall)
@@ -78,6 +102,14 @@ return function(lot, options)
 				pi[y], ps[y], pl[y] = table.create(d, 0), table.create(d, 0), table.create(d, 0)
 			end
 			for b = 1, d do
+				if m[a][b] == 0 then
+					for y = 1, tall do
+						pi[y][b] = avant.SolidMaterialIndex[a][y][b]
+						ps[y][b] = avant.SolidOccupancy[a][y][b]
+						pl[y][b] = avant.LiquidOccupancy[a][y][b]
+					end
+					continue
+				end
 				local hauteur, niveau = h[a][b], eau[(ci + a - 1) * nz + ck + b - 1]
 				local surface = math.floor(hauteur / VOXEL) - y0 + 1
 				for y = math.max(1, surface - EPAISSEUR), tall do
@@ -98,12 +130,37 @@ return function(lot, options)
 			end
 			indices[a], solides[a], liquides[a] = pi, ps, pl
 		end
-		local x, z = x0 + ci * VOXEL, z0 + ck * VOXEL
-		Terrain:FillBlock(
-			CFrame.new(x + w * VOXEL / 2, (BAS + HAUT) / 2, z + d * VOXEL / 2),
-			Vector3.new(w * VOXEL, HAUT - BAS, d * VOXEL),
-			Enum.Material.Air
-		)
+		-- L'ancien sol est effacé sur toute la tranche, sauf sous les colonnes gardées.
+		if gardees == 0 then
+			Terrain:FillBlock(
+				CFrame.new(x + w * VOXEL / 2, (BAS + HAUT) / 2, z + d * VOXEL / 2),
+				Vector3.new(w * VOXEL, HAUT - BAS, d * VOXEL),
+				Enum.Material.Air
+			)
+		else
+			for a = 1, w do
+				local b = 1
+				while b <= d do
+					local fin = b
+					if m[a][b] ~= 0 then
+						while fin < d and m[a][fin + 1] ~= 0 do
+							fin += 1
+						end
+						local n = fin - b + 1
+						Terrain:FillBlock(
+							CFrame.new(
+								x + (a - 0.5) * VOXEL,
+								(BAS + HAUT) / 2,
+								z + (b - 1 + n / 2) * VOXEL
+							),
+							Vector3.new(VOXEL, HAUT - BAS, n * VOXEL),
+							Enum.Material.Air
+						)
+					end
+					b = fin + 1
+				end
+			end
+		end
 		Terrain:WriteVoxelChannels(
 			Region3.new(
 				Vector3.new(x, y0 * VOXEL, z),

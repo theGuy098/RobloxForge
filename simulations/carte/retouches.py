@@ -12,6 +12,7 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 
+import rives
 from erosion import eroder, flou
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -192,9 +193,8 @@ def retoucher(h, c):
     # Rives des lacs : pleines tout autour, doux glacis. La rive exacte, irrégulière, est dessinée par CarteRelief.
     # Loin des terrains figés, cette rive s'écarte davantage du cercle (WIDE_BAY) : l'anneau de rive y est plus large.
     bas, plafond = np.full((N, N), -1e9), np.full((N, N), 1e9)
-    liste = os.path.join(ICI, "villes_figees.json")
-    figees = json.load(open(liste, encoding="utf-8")) if os.path.exists(liste) else {}
-    d_fige = np.min([np.maximum(np.maximum(a - xw, xw - b), np.maximum(e - zw, zw - f_)) for a, b, e, f_ in [(zx0, zx1, zz0, zz1), *figees.values()]], axis=0)
+    tenus = rives.rectangles([(lk["c"][0] * JEU, lk["c"][1] * JEU, lk["r"] * JEU) for lk in c["LACS"]])
+    d_fige = np.min([np.maximum(np.maximum(a - xw, xw - b), np.maximum(e - zw, zw - f_)) for a, b, e, f_ in tenus], axis=0)
     rive_libre = lisse01(0.0, 900.0, d_fige)
     for lk in c["LACS"]:
         r_, niveau = lk["r"] * JEU, lk["niveau"] * JEU

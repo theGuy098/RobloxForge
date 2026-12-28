@@ -84,12 +84,16 @@ def complements(domaine, m, boites, pieces, alea):
     return [((a + b) / 2, np.maximum(b - a, 0.1), np.eye(3), "bloc") for a, b, _ in neuves]
 
 
+def libres(m):
+    return cv.LIBRES | set(m.get("sans_collision") or [])
+
+
 def solidite(domaine, m, voisines, ouvert):
     """({pièce: solidité}, boîtes ajoutées, lignes à relire). `voisines` : boîtes du bâtiment qui l'abrite."""
     alea, siennes, notes = np.random.default_rng(3), imp.boites(domaine, m), []
     boites = siennes + voisines
     r = cv.bilan(domaine, m, boites, alea)
-    trous = {k for k, x in r.items() if x[0] > cv.PART_MAX and k not in cv.LIBRES}
+    trous = {k for k, x in r.items() if x[0] > cv.PART_MAX and k not in libres(m)}
     neuves, murs = [], (trous & MURS) if ouvert and siennes else set()
     if murs:
         neuves = complements(domaine, m, boites, murs, alea)
@@ -99,7 +103,7 @@ def solidite(domaine, m, voisines, ouvert):
         r = cv.bilan(domaine, m, boites + neuves, alea)
     etat = {}
     for k, x in r.items():
-        if k in cv.LIBRES:
+        if k in libres(m):
             etat[k] = "libre"
         elif x[0] <= cv.PART_MAX and siennes:
             etat[k] = "boites"
@@ -135,7 +139,7 @@ def fiche(domaine, m, etat, boites, interieurs):
         if v and q.get("pivot"):
             ouvert = q.get("sens", 1) if isinstance(q.get("sens", 1), (int, float)) else 1
             portes.append({"nom": q.get("nom", "porte"), "vantail": v, "pivot": imp.versroblox(q["pivot"]).tolist(),
-                           "lacet": q.get("rot_z", 0), "ouvert": ouvert * abs(q.get("angle_ouvert", 90)),
+                           "lacet": q.get("rot_z", 0), "ouvert": ouvert * abs(q.get("angle_ouvert", 95)),
                            "ouvrable": bool(q.get("ouvrable", m.get("visitable", False)))})
     points = []
     for nom, p, a, portee, _ in imp.points(domaine, m):
@@ -146,11 +150,15 @@ def fiche(domaine, m, etat, boites, interieurs):
     return {
         "nom": m["nom"], "id": connu["numero"] if connu.get("sha256") == sha else 0, "empreinte": sha[:12],
         "sol": m.get("niveau_sol", 0), "triangles": sum(x["triangles"] for x in pieces.values()),
-        "genre": "vantail" if m.get("vantail_de") else "interieur" if interieurs is None else "batiment",
+        "genre": "vantail" if m.get("vantail_de") else "mobile" if m.get("type") == "piece_mobile" else "interieur" if interieurs is None else "batiment",
+        # « nom:x,y,z:axe:tours par minute:angle de départ », axes et angles déjà en repère Roblox (Y et Z échangés).
+        "mobiles": [f"{pathlib.Path(q['fichier']).stem}:{imp.liste(imp.versroblox(q['pivot']))}:"
+                    + f"{ {'X': 'X', 'Y': 'Z', 'Z': 'Y'}[q['axe']] }:".replace(" ", "")
+                    + f"{q.get('tours_minute', 4 * q.get('rapport', 1)):g}:{q.get('angle', 0):g}" for q in m.get("mobiles", [])],
         "interieurs": interieurs or [], "portes": portes, "points": points,
         "pieces": [{"nom": k, "centre": x["centre"].tolist(), "taille": x["taille"].tolist(), "couleur": list(mat[k][0]),
                     "matiere": mat[k][1], "variante": mat[k][2] or "", "solidite": etat.get(k, "maillage"),
-                    "double": k in envers} for k, x in sorted(pieces.items())],
+                    "double": k in envers, "transparence": (m.get("transparence") or {}).get(k, -1)} for k, x in sorted(pieces.items())],
         "boites": [{"cadre": cadre(rot, c), "taille": [round(float(x), 3) for x in t], "rampe": genre == "rampe"}
                    for c, t, rot, genre in boites]}
 
@@ -220,10 +228,10 @@ def noter_maillages(lot, numero):
 def preparer(lot, cles):
     fiches, manque, vus = [], [], set()
     for domaine, m in imp.modeles(cles):
-        if m.get("vantail_de"):
+        if m.get("vantail_de") or m.get("type") == "piece_mobile":
             continue
         groupe = famille(domaine, m)
-        dedans = [x for x in groupe[1:] if not x.get("vantail_de")]
+        dedans = [x for x in groupe[1:] if not x.get("vantail_de") and x.get("type") != "piece_mobile"]
         ouvert = bool(m.get("visitable") or dedans or any(q.get("ouvrable") for q in cv.portes(m)))
         abri = []
         for x in groupe:

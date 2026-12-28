@@ -1,5 +1,80 @@
 {
  "controles": {
+  "aureval_portes/muraille_angle.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "78f586658247f77c89d04274ed9e30678fd83a0c4c8da935a97a6e3bd87739da",
+   "triangles": 3494
+  },
+  "aureval_portes/muraille_tour.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "b93cf59f4d24e534d96f59e12894b3c27218832a30ae738e197c586417d1793f",
+   "triangles": 4452
+  },
+  "aureval_portes/muraille_travee.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "456609a92196aa8a276c6f6f5fb2a9267a30ca6eab9cb0d6de5046ed9abbc390",
+   "triangles": 2544
+  },
+  "aureval_portes/porte_sud_bas.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "81397ae5ac78e4dc3c7f12faa5facddfc944c1554b6bfb264e7c3f624ffd45c2",
+   "triangles": 22486
+  },
+  "aureval_portes/porte_sud_haut.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "c1de990890a7f1942b01ed6b4f41cc509c7f79fb7ce98dcd685d1e508a6b2b46",
+   "triangles": 20625
+  },
+  "aureval_portes/porte_sud_herse_basse.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "4686fa9af9e2cd3e75506b8eb765de180a8afe0435b9cd7e5c07a46bd849f04a",
+   "triangles": 602
+  },
+  "aureval_portes/porte_sud_herse_haute.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "7accae2e2538774ed8b87fb363bc9b0f45d36f6c4b433685a6c069b4eb8c63e1",
+   "triangles": 492
+  },
+  "aureval_portes/porte_sud_interieur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "63cf47b93e1d2f7311d0d12f349e043358a8632b69baa8d2b64262c93c278f98",
+   "triangles": 9769
+  },
+  "aureval_portes/porte_sud_vantail_droit.glb": {
+   "envers": [
+    "Bronze",
+    "Or"
+   ],
+   "erreurs": [
+    "faces : 1.6 % de l'image montre l'envers, vue (-1, 0, 0) : Or (100 %)"
+   ],
+   "pieces": 3,
+   "sha256": "9796c6e865a6584e854602d796ddaa8e38335eec0bea9394bedd0dc4d4da5be0",
+   "triangles": 1026
+  },
+  "aureval_portes/porte_sud_vantail_gauche.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "9f5962d97894fcf13e3e68dd5b6465d2188b70cf5e3c8dbf7ca6f7a35750e9b1",
+   "triangles": 1026
+  },
   "braise_cruxmont/brasillon_bains.glb": {
    "envers": [],
    "erreurs": [],
@@ -7,12 +82,38 @@
    "sha256": "a362ed7952c287456aaf25cdb9ab1a0c521147a5013e7f90158fa140eec77528",
    "triangles": 24534
   },
+  "braise_cruxmont/brasillon_bains_interieur.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 1.5 % de l'image montre l'envers, vue (0, 0, 1) : Stone (73 %), Glow (27 %)"
+   ],
+   "pieces": 6,
+   "sha256": "4a248bb798969c42ec9df38e0bf51f5fcaa9f0560da93913c7ce9aa68e30bc29",
+   "triangles": 11795
+  },
   "braise_cruxmont/brasillon_forge_kolven.glb": {
    "envers": [],
    "erreurs": [],
    "pieces": 6,
    "sha256": "a5ffc20f9743aad58b1240c578168f61644b16434835d0ae28fd4a4b1100b623",
    "triangles": 25131
+  },
+  "braise_cruxmont/brasillon_forge_kolven_interieur.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 0.7 % de l'image montre l'envers, vue (0, 0, -1) : Glow (42 %), Trim (36 %), Accent (21 %)"
+   ],
+   "pieces": 6,
+   "sha256": "29ec74072343cb51decb127bcf92bf51a038fb38bfbc79780d8564dcf0e29a19",
+   "triangles": 21840
   },
   "braise_cruxmont/brasillon_halle_enclumes.glb": {
    "envers": [
@@ -40,6 +141,19 @@
    "pieces": 6,
    "sha256": "94ae79f2b18e23ecd54600d052e4d8d6cac2a40f49fe01fe39be98067c358a7c",
    "triangles": 19851
+  },
+  "braise_cruxmont/brasillon_maison_forgeron_interieur.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 0.9 % de l'image montre l'envers, vue (0, 0, -1) : Glow (57 %), Accent (22 %), Trim (21 %)"
+   ],
+   "pieces": 6,
+   "sha256": "fa7692e4a9a12fe1352f32b37e2a17779996f1c723e98a8ffc6d7a2fd23d66a3",
+   "triangles": 13185
   },
   "braise_cruxmont/brasillon_maison_haute.glb": {
    "envers": [],
@@ -75,6 +189,19 @@
    "pieces": 6,
    "sha256": "6ee36dac10ceffac3352ba4097695edd60b02d59a32bfb0ff75fb7b83f395bdf",
    "triangles": 19555
+  },
+  "braise_cruxmont/brasillon_maison_tablee_interieur.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 1.1 % de l'image montre l'envers, vue (-1, 0, 0) : Accent (98 %), Glow (1 %), Trim (1 %)"
+   ],
+   "pieces": 6,
+   "sha256": "caf8e19ba8ba7a906140e8161fdc07bdfaa0244f3679319a3ecdfa7af203317e",
+   "triangles": 14200
   },
   "braise_cruxmont/canal_chute.glb": {
    "envers": [
@@ -164,6 +291,18 @@
    "sha256": "73b7b0142034523bf47c42b91124945e8cd0d5a4a6841d8e26c78a516b7af866",
    "triangles": 15884
   },
+  "braise_cruxmont/cruxmont_maison_chevalement_interieur.glb": {
+   "envers": [
+    "Accent",
+    "Trim"
+   ],
+   "erreurs": [
+    "faces : 0.6 % de l'image montre l'envers, vue (-1, 0, 0) : Trim (100 %)"
+   ],
+   "pieces": 6,
+   "sha256": "3bb50f5b6dd9422ded166bfbce8d3a563354ad51e9b2ed333c6aa801dd50d619",
+   "triangles": 11850
+  },
   "braise_cruxmont/cruxmont_maison_double.glb": {
    "envers": [
     "Glow",
@@ -193,6 +332,17 @@
    "pieces": 6,
    "sha256": "c72fa2e5414f3254ade2394c5ba95001d3b0b033a6dc60eeed7d21b364abb37b",
    "triangles": 9069
+  },
+  "braise_cruxmont/cruxmont_maison_encastree_interieur.glb": {
+   "envers": [
+    "Stone"
+   ],
+   "erreurs": [
+    "faces : 29.4 % de l'image montre l'envers, vue (0, 0, 1) : Stone (100 %), Accent (0 %)"
+   ],
+   "pieces": 6,
+   "sha256": "36fe15a325e3d7adde71c1788da365b355304640e9bfffa4bda04a29abb49b20",
+   "triangles": 10316
   },
   "braise_cruxmont/cruxmont_maison_encorbellement.glb": {
    "envers": [
@@ -859,6 +1009,369 @@
    "sha256": "589c6f4c7f8f6c88ddd07e72eb7f7dee669e9ce0c02f201200b865b7ed6c9a24",
    "triangles": 21526
   },
+  "hautepine/pavillon_chasse.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "0c86a36e89ce046e8c7aa1cb7bfb7bc0455d46e8eb635ea5ec7def127f9afddf",
+   "triangles": 34682
+  },
+  "hautepine/pavillon_chasse_interieur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "c1c7ef0d00fb39bc436c9f62e994e3d79972f1aef0be1c0ecf28bebeaeb37cdc",
+   "triangles": 12616
+  },
+  "hautepine/pavillon_chasse_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "14078e78146b4c2581491b2f2fca96a01b914cfdd2cb34241295787790fabdab",
+   "triangles": 300
+  },
+  "hautepine/scierie_maelis.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "4583a3f8d2c59a4a0c744bf78698f6524ff8a1be7cdfe7733d3a0e7991a67ba7",
+   "triangles": 30618
+  },
+  "hautepine/scierie_maelis_interieur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "71e4a103896c88b03e2f6fd9282f2c61c7ab8a4e8d09f9038d556494b649bc76",
+   "triangles": 7324
+  },
+  "hautepine/scierie_maelis_porte.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "f235e13750e38d546a702774f28de92423f7cd3e87f3fae84b71987ad2e3412a",
+   "triangles": 348
+  },
+  "mareval_ville/mareval_criee.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "eee7fb499af2d9afcbc0b51aa6aee8a08f1ff130ddd808b0af1d9f2545bbc40c",
+   "triangles": 17362
+  },
+  "mareval_ville/mareval_ecurie.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "2d7cb850a7d571aa8f6dbea28aa474a45e9ff8c72bda70a8f603db2139de4763",
+   "triangles": 6732
+  },
+  "mareval_ville/mareval_forge.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "91b7fe9862307850783b94774a93d3e2538cbec2e572e871b870a5054d59b5ca",
+   "triangles": 8034
+  },
+  "mareval_ville/mareval_hospice.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "99a7f5a6eff3eef1453f5c0435d7791c9c2c5096273b0d8af5e38a94402d8a41",
+   "triangles": 10332
+  },
+  "mareval_ville/mareval_maison_09_voilerie.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "5be116f3407f881b759c41693e5c0629b7c85fa5fffeaed304497c045ec73b7f",
+   "triangles": 6663
+  },
+  "mareval_ville/mareval_maison_10_lanternes.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "1e6de3434cca74499861c22aab2eb09c1a79b6e9ee025e2aea8ec07201058dfc",
+   "triangles": 8996
+  },
+  "mareval_ville/mareval_maison_11_saleur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "e7a3d93967c12cb710bebebb01588c13dd35e16731092305b2b45cbd40d51b36",
+   "triangles": 8524
+  },
+  "mareval_ville/mareval_maison_12_escalier.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "a00baccf605c4324b671be67799fdf2e3f824059c66502bd4cad5607b5cee4b1",
+   "triangles": 6564
+  },
+  "mareval_ville/mareval_maison_13_herboriste.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "0eda8566f75b5f6263a85d278c33c57aa3194adff020014d53d703fdffd744a2",
+   "triangles": 6458
+  },
+  "mareval_ville/mareval_maison_14_boulange.glb": {
+   "envers": [
+    "Glow",
+    "Roof"
+   ],
+   "erreurs": [
+    "faces : 1.2 % de l'image montre l'envers, vue (0, 0, 1) : Glow (93 %), Roof (7 %)"
+   ],
+   "pieces": 6,
+   "sha256": "bdce0020c5fd2663cddbd38bc1eb93070b0f6f53f39ac15a1c12eb08698ab95f",
+   "triangles": 7332
+  },
+  "mareval_ville/mareval_maison_15_tonnelier.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "2f008a2714ec067f634b72591e401a68d7ae21a84c373fe8f71da206fcb6a3fc",
+   "triangles": 6738
+  },
+  "mareval_ville/mareval_maison_16_tourelle.glb": {
+   "envers": [
+    "Roof",
+    "Stone",
+    "Wall",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.4 % de l'image montre l'envers, vue (1, 0, 1) : Wood (50 %), Wall (50 %)"
+   ],
+   "pieces": 6,
+   "sha256": "1c56b176cbb75951766bfe73b876e3e333727743d95bb4159c90cff4c7d64844",
+   "triangles": 6697
+  },
+  "mareval_ville/mareval_maison_17_galerie.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "8b54a4f1ad05657231d056c28afe656dd486775c7332d451f8606988619295ba",
+   "triangles": 8048
+  },
+  "mareval_ville/mareval_maison_18_mareyeur.glb": {
+   "envers": [
+    "Glow",
+    "Roof",
+    "Stone",
+    "Wood"
+   ],
+   "erreurs": [
+    "faces : 0.9 % de l'image montre l'envers, vue (0, 0, 1) : Glow (92 %), Roof (5 %), Wood (3 %)"
+   ],
+   "pieces": 6,
+   "sha256": "cb1330668d7504c0004b9d878b17b9d99fddd3c37a58173d820e078b5980a8f1",
+   "triangles": 5826
+  },
+  "mareval_ville/mareval_maison_19_tisserande.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Roof",
+    "Stone",
+    "Wall"
+   ],
+   "erreurs": [
+    "faces : 1.0 % de l'image montre l'envers, vue (0, 0, 1) : Glow (96 %), Accent (3 %), Roof (1 %)"
+   ],
+   "pieces": 6,
+   "sha256": "a45953314ebaf5d146b04b0b064af8227b858da7e8c5661bdc2a1384d564c03a",
+   "triangles": 7063
+  },
+  "mareval_ville/mareval_maison_20_pignons_jumeaux.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "e0296bdfb3bce58a831da5fda18f7178e3c9c29bdc87831a1b0fec433c48440f",
+   "triangles": 9306
+  },
+  "mareval_ville/mareval_maison_oreline.glb": {
+   "envers": [
+    "Accent",
+    "Glow",
+    "Roof"
+   ],
+   "erreurs": [
+    "faces : 1.3 % de l'image montre l'envers, vue (0, 0, 1) : Glow (95 %), Roof (4 %), Accent (1 %)"
+   ],
+   "pieces": 7,
+   "sha256": "a16aa4daa67a359cdf90eccdbc31b5738afec1cbddb3f3e35d8f5b925438ba73",
+   "triangles": 9423
+  },
+  "mareval_ville/mareval_poste_de_garde.glb": {
+   "envers": [
+    "Glow",
+    "Stone",
+    "Wall"
+   ],
+   "erreurs": [
+    "faces : 0.8 % de l'image montre l'envers, vue (-1, 1, 0) : Wall (100 %)"
+   ],
+   "pieces": 7,
+   "sha256": "da408c37bdaec4f4da533545ff9fc8f63846598c1a0e2326853aaf5803ff50e0",
+   "triangles": 4350
+  },
+  "mobilier_ville/abreuvoir.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "36c6ae0e6bc534f69aeab556ac2d54fd0d31dc466708db5eaf08d4d6fe9874be",
+   "triangles": 580
+  },
+  "mobilier_ville/banc_pierre.glb": {
+   "envers": [
+    "Pierre"
+   ],
+   "erreurs": [
+    "faces : 0.8 % de l'image montre l'envers, vue (0, 1, 0) : Pierre (100 %)"
+   ],
+   "pieces": 1,
+   "sha256": "86c12c8152e8c7c77c92e2a073600bac58f19c66723f769af1ef3372328ab924",
+   "triangles": 524
+  },
+  "mobilier_ville/borne_pierre.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "48417ea16e39807b2020cbe5749ef5978ed75c2416c9d8c30930d7aacb0cb916",
+   "triangles": 288
+  },
+  "mobilier_ville/charrette.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "068a609a05272df8add59e1848ca4809903bb0d75605ac6ecbc060623782be12",
+   "triangles": 2490
+  },
+  "mobilier_ville/etal_etoffes.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "7d517b763c92c081dd30c63c222fb968b3a38abfe4447e5d03d9b43c36dd1cba",
+   "triangles": 2212
+  },
+  "mobilier_ville/etal_fruits.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "779a9b0bb773a9dde8a2fcc47c14c1183788ccf09bff8445fe649725e97f5fe2",
+   "triangles": 2500
+  },
+  "mobilier_ville/etal_poteries.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "f4ea263230f3b481bfc70039dcbcb01040a932d4cb85a56a428196acc1bc5f0d",
+   "triangles": 2366
+  },
+  "mobilier_ville/lampadaire_pierre_fer.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "dc72c68c2a87fe3e3f51e01fb895b232545a63999562a15f3e8e8ab35f3820b8",
+   "triangles": 732
+  },
+  "mobilier_ville/poteau_indicateur.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "986ee2db022ef22abc1fc71e76ca1e8e56f1c109fda557179362c45215d71227",
+   "triangles": 480
+  },
+  "mobilier_ville/tonneaux_caisses.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "5af628364d52c3cd890a6e10c193b99e57550217b2bdd180483c1dd7cf38b406",
+   "triangles": 2198
+  },
+  "navires/barque_mat.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "34b2eec5d6dcac18cb06bf5a5f1e3cbf5bfa796cfa3ab7085bce35fc6c5a9c4e",
+   "triangles": 2988
+  },
+  "navires/barque_rames.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 7,
+   "sha256": "ebd5e95f0f9b1eca99e43d687747d9d0eec7ec3231af3e6372b1cc11e3dd8314",
+   "triangles": 2638
+  },
+  "navires/barque_tableau.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "41e74b6f0bd702e465b1f57592916e100de0f4fae3cf2da048f75b482fcd9147",
+   "triangles": 2972
+  },
+  "navires/cogue_marchande.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "a2b9714c47d33f23dee90f6c6ccc161296e7f8e81687733aa0bc9f1ade7c51cb",
+   "triangles": 17576
+  },
+  "navires/sloop_peche.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "4b5ab30039cbcb4e3e6272af7816d87cfdca8960ebbada106dd02c78394bd957",
+   "triangles": 11242
+  },
+  "navires/trois_mats_passeurs.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 8,
+   "sha256": "035765b1522154a6729d6400bf5912b3e0a7fda8b4749e464a52a1c241e47b18",
+   "triangles": 29860
+  },
+  "ouvrages/escalier_palier.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "33f8588f95b5a7cf3f4eaf0e5a341a81bd4a001243eccb0a5fff381cc1e17ed0",
+   "triangles": 3656
+  },
+  "ouvrages/escalier_volee.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "fdaab512de272fe977ec2b9894a5bd14b4d665885c1f622d5c6e2750cf7de033",
+   "triangles": 4196
+  },
+  "ouvrages/mur_soutenement.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "deb4287a790563d7394ad28b7d7d1ba3033555c904f9e2cde0682efc0426fe15",
+   "triangles": 2740
+  },
+  "ouvrages/parapet.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "dcbf76b56579eeebac0373386060f5285a03802fa56643a85be7de9db8c789dc",
+   "triangles": 1596
+  },
+  "steppe_desert/acacia_parasol_a.glb": {
+   "envers": [
+    "Foliage_A",
+    "Foliage_B"
+   ],
+   "erreurs": [
+    "faces : 5.8 % de l'image montre l'envers, vue (1, 0, -1) : Foliage_B (76 %), Foliage_A (24 %)"
+   ],
+   "pieces": 3,
+   "sha256": "dba2200737371bb2bf30c6082f12e0c9c4cfcf303193912b09c2bb0a8d327d54",
+   "triangles": 17450
+  },
   "steppe_desert/arbre_aux_rubans.glb": {
    "envers": [
     "Trunk",
@@ -905,12 +1418,125 @@
    "sha256": "46fbe5c295798453bcb559ac52b474c32a93eb98d286252c72d5e025cd5a3968",
    "triangles": 22354
   },
+  "steppe_desert/epineux_a.glb": {
+   "envers": [
+    "Foliage_A",
+    "Foliage_B"
+   ],
+   "erreurs": [
+    "faces : 1.0 % de l'image montre l'envers, vue (-1, 0, -1) : Foliage_B (62 %), Foliage_A (38 %)"
+   ],
+   "pieces": 3,
+   "sha256": "14444c3d359651e05b7571e332c477423f1b3cb5dfb1e0d71f76d04b7a49d070",
+   "triangles": 9792
+  },
+  "steppe_desert/herbes_steppe_a.glb": {
+   "envers": [
+    "Foliage_A",
+    "Foliage_B"
+   ],
+   "erreurs": [
+    "faces : 3.0 % de l'image montre l'envers, vue (0, 0, 1) : Foliage_B (71 %), Foliage_A (29 %)"
+   ],
+   "pieces": 2,
+   "sha256": "acea4f758b6f2e717f22b8462fd9e9752a9b7e72c3f27cc64d49c927b1220afb",
+   "triangles": 3240
+  },
+  "steppe_desert/herbes_steppe_b.glb": {
+   "envers": [
+    "Foliage_A",
+    "Foliage_B"
+   ],
+   "erreurs": [
+    "faces : 4.0 % de l'image montre l'envers, vue (0, 0, 1) : Foliage_B (64 %), Foliage_A (36 %)"
+   ],
+   "pieces": 2,
+   "sha256": "5182ca610e6dc6cc98e3db1ae5930ed0039764a86b5206fa3151d02baffa25b4",
+   "triangles": 3420
+  },
+  "val_daube_champs/abreuvoir_pre.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "a1a9f3507a11df1c6a2dd606c040e7123f573af44a139889a9c146951317ba22",
+   "triangles": 940
+  },
+  "val_daube_champs/bottes_foin.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "9f9a3d6d0701aa342987524d33a9724c1ffcf5f9ce8690fe4204256ae9a8498a",
+   "triangles": 7408
+  },
+  "val_daube_champs/brouette_outils.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "874c6bb135ce4766e8b46c9201e82f175afae0f2e8ae61effca6ef67917cc6c9",
+   "triangles": 3091
+  },
+  "val_daube_champs/cloture_bois_16.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "5a9fe044aadbda674d789117bde2404e732cf1aa7a4ebf197fdd0e73b613e400",
+   "triangles": 1412
+  },
+  "val_daube_champs/cloture_bois_32.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "e045f85ae530f7de63a871dd4285971df3bdedb71b9a77656a0ad946f9c08e47",
+   "triangles": 2620
+  },
+  "val_daube_champs/cloture_bois_angle.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "3e861689d6b7d9851a6488246bfe0ac4bbb746d383ef5ac0b72fc028e4320650",
+   "triangles": 1114
+  },
+  "val_daube_champs/cloture_portail.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "83badc5f116552f215037a1fbc0a0b0f172b657d5dcc9fe4b8987f09024d1f29",
+   "triangles": 1256
+  },
+  "val_daube_champs/cloture_tressee.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 3,
+   "sha256": "d86c38bee91d0f9ee0e99dc5b9f4caee8666691647667bf24fabf9d49e42fa8d",
+   "triangles": 5232
+  },
+  "val_daube_champs/meule_conique.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "fe5c7b497378e8dc96edd049b7b7b71a57e1cc00f5540543b286c07236c417f7",
+   "triangles": 1628
+  },
   "val_daube_champs/muret_droit_16.glb": {
    "envers": [],
    "erreurs": [],
    "pieces": 4,
    "sha256": "51a4859567472dd2a8eb3df52ccd23c386365eb0f24b904385d2985f71d57dd7",
    "triangles": 5364
+  },
+  "val_daube_champs/parcelle_choux.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "38ada6cedcb88a5904dac639fffe47a85523193f660a0ead29bd2b819490a613",
+   "triangles": 8902
+  },
+  "val_daube_champs/parcelle_sillons.glb": {
+   "envers": [],
+   "erreurs": [],
+   "pieces": 2,
+   "sha256": "f5a719921322d2d649e21aad92aef3c6c061e819099944c12273f87fe2a507a0",
+   "triangles": 2620
   },
   "val_daube_champs/tas_de_bois.glb": {
    "envers": [],
@@ -1076,15 +1702,11 @@
    "triangles": 7186
   },
   "val_daube_village/etal_fruits_village.glb": {
-   "envers": [
-    "Wood"
-   ],
-   "erreurs": [
-    "faces : 47.4 % de l'image montre l'envers, vue (1, 0, 0) : Wood (99 %), Paille (1 %)"
-   ],
-   "pieces": 10,
-   "sha256": "f35254927cbcdaf4ec35bc570f77ed188bcdd48889b68070f9b74b189cb525e9",
-   "triangles": 6198
+   "envers": [],
+   "erreurs": [],
+   "pieces": 4,
+   "sha256": "9517574e079d9a6ccb77b3cb134df635eac248de0d66b91020588486af98d323",
+   "triangles": 6572
   },
   "val_daube_village/etal_jouets.glb": {
    "envers": [
@@ -1121,15 +1743,11 @@
    "triangles": 2846
   },
   "val_daube_village/etal_soupe.glb": {
-   "envers": [
-    "Wood"
-   ],
-   "erreurs": [
-    "faces : 44.8 % de l'image montre l'envers, vue (1, 0, 0) : Wood (97 %), Trim (1 %), WoodB (1 %)"
-   ],
-   "pieces": 10,
-   "sha256": "bb51961b119a245707d7325e49307b908261cda38a2a7344a9c58d5b8595210b",
-   "triangles": 3680
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "078ea9c2e2972b4cd8a04576c752ebd7c6291e48f21c148dcf56d03c8cd772af",
+   "triangles": 4020
   },
   "val_daube_village/forge_haldren.glb": {
    "envers": [],
@@ -1373,27 +1991,18 @@
    "triangles": 22118
   },
   "val_daube_village/puits_village.glb": {
-   "envers": [
-    "Trim",
-    "Wood"
-   ],
-   "erreurs": [
-    "faces : 45.5 % de l'image montre l'envers, vue (1, 0, 0) : Wood (99 %), Trim (1 %), Paille (0 %)"
-   ],
-   "pieces": 12,
-   "sha256": "d2fccc497649481de3339c29e79d3350df066ee56e9d1cf5f2c8c029fe09b668",
-   "triangles": 3536
+   "envers": [],
+   "erreurs": [],
+   "pieces": 6,
+   "sha256": "95721fe0afe5c24aad7c681f289ad516bd254ed8b62035cb4e4180e8acc83ee7",
+   "triangles": 3700
   },
   "val_daube_village/table_fete.glb": {
-   "envers": [
-    "Wood"
-   ],
-   "erreurs": [
-    "faces : 51.0 % de l'image montre l'envers, vue (1, 0, 0) : Wood (100 %), Trim (0 %), Cuivre (0 %)"
-   ],
-   "pieces": 10,
-   "sha256": "70fadb6b3aae8e9fa6b340787a6467fde5b6f169d7506fad8c580793af6ff233",
-   "triangles": 5324
+   "envers": [],
+   "erreurs": [],
+   "pieces": 5,
+   "sha256": "cb985ad79eac4eac54c15e96148c5c429baa50a7e539646797e10620cd3bfd33",
+   "triangles": 5480
   },
   "val_daube_village/tour_cloche.glb": {
    "envers": [],
@@ -1407,6 +2016,56 @@
   "braise_cruxmont/porte_braise_fermee.glb": {
    "numero": 83546335028563,
    "sha256": "2864b3064c7f10bff9aa253b4c7b2b945a6e4c8951e9a4093ea4b93cc64db4ce"
+  },
+  "brechemoulin/cave_entree.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "2b03f175ce3b0b2f7da85c392294a82503a722a4452f4102afbbb78b3738b67e"
+  },
+  "brechemoulin/grand_moulin.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "055996de915463241139d6f69a78d8f1bdd9990bdf9b787faa654473585af8c6"
+  },
+  "brechemoulin/grand_moulin_ailes.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "df6b119620ee2ec9f139247953b4a18a5adad736611342ecc016b6e3b073aeed"
+  },
+  "brechemoulin/grand_moulin_arbre.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "1faf80daf3e9a039bd116c5e770d02da56e8ac71e468531b812a1a796879f08a"
+  },
+  "brechemoulin/grand_moulin_gouvernail.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "d68e7185c03c8f1146692f31a17eb020e5489f1838afd0123155dbb58b13628e"
+  },
+  "brechemoulin/grand_moulin_interieur.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "16334bda8aa8c86ddd38ce116454fbad6be110e99911db110c9d62ea880e1a36"
+  },
+  "brechemoulin/grand_moulin_porte.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "50e30a4d06c158c9864914d3141bf36c60b49a3cc6f80f91636ac9824ea88a46"
+  },
+  "brechemoulin/grand_moulin_porte_droite.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "f0625dc8f9d8a54e24274ef6d8d406197e5600c95c4705122f91c7e7311a55e3"
+  },
+  "brechemoulin/grand_moulin_porte_galerie.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "f6fa05727deff4d075dc2923de27935f558c19e64f68ae0a64490b5decbdff3c"
+  },
+  "brechemoulin/grand_moulin_rouet.glb": {
+   "fondu": "brm_1",
+   "numero": 119467245235119,
+   "sha256": "62e38614b44b5d43440cf64b6b5190d6b2122abf3a44304170c388d4a67e9cc5"
   },
   "brechemoulin/pile_de_sacs.glb": {
    "fondu": "cote_6",
@@ -1638,9 +2297,125 @@
    "numero": 119935054890576,
    "sha256": "b8d751f27bc195bac4c0ba09fb699adc0835d754d69b88fb1cd97352ad6c1826"
   },
+  "couronne_confins/montee_chapelle_col.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "9c1a500963c651a682f3e4eb74a606141ee3cecebc4e4cc14052fd26b7fa633e"
+  },
+  "couronne_confins/montee_chaussures_adultes.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "79406f4f0e9eca2e0ac2e59525f723f3f0c822d64214311620dd52d8a2351d41"
+  },
+  "couronne_confins/montee_chaussures_enfants.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "f946ec372e2cceb3614e4bf06f2963b05d5dfecb4759174b68a41a61674e307c"
+  },
+  "couronne_confins/montee_chaussures_jeunes.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "4be621d1c676bf07d233e3e1683a89234af3921d62693ccb34d49f234b4bdfb4"
+  },
+  "couronne_confins/montee_escalier_palier.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "52d417776a659ebfc64d7bd35007c3491e07e9923d08b5691b4639ad37afb486"
+  },
+  "couronne_confins/montee_escalier_virage.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "c28a51830075e99dc2ddf5740e513e885687af35d7b8061fcd5a23124065b8b5"
+  },
+  "couronne_confins/montee_escalier_volee.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "b463241f62950dca958d4cf57cbd7d46db294ce568b2f9a0f5932d6cc36aa1dc"
+  },
+  "couronne_confins/montee_mat_cloches_a.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "717fca80942b6decad5547c249dd73aa7660d5e1690dec6fd60671c12200e024"
+  },
+  "couronne_confins/montee_mat_cloches_b.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "7936ffc03c243a19bf332f92a6289cfe08c06d08862ddfb0e3ca16a3bc63f7d6"
+  },
+  "couronne_confins/montee_mat_cloches_c.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "ebb5c2a0e7727b93c5d189de70c2118e581934dcb2fb904c12934e3fe07b5f9b"
+  },
+  "couronne_confins/montee_refuge_trois_feux.glb": {
+   "fondu": "nord_3",
+   "numero": 74895373273426,
+   "sha256": "0c8fb7247053d8a4cc56971e141b34845f49998523da4def63f09b7f5012ac77"
+  },
+  "couronne_confins/vigile_bains_vapeur.glb": {
+   "fondu": "nord_2",
+   "numero": 70579015655030,
+   "sha256": "5895697e5a014ced48152a4e7aa2c9cc9fc989f4e70003c2a02dddccaddcc29f"
+  },
+  "couronne_confins/vigile_galerie_angle.glb": {
+   "fondu": "nord_2",
+   "numero": 70579015655030,
+   "sha256": "a3d89b1a8424d3238dd4477842ee16927edcafc7400ccc1278785869450e95fa"
+  },
+  "couronne_confins/vigile_galerie_droite.glb": {
+   "fondu": "nord_2",
+   "numero": 70579015655030,
+   "sha256": "e5f264114f472daaca6f7386463ddc2c5c227f04843d1ac721fac75f1ba3127e"
+  },
+  "couronne_confins/vigile_galerie_escalier.glb": {
+   "fondu": "nord_2",
+   "numero": 70579015655030,
+   "sha256": "b030a4a42162191f43c8e3f58ac3fc3a58e1bfaeb78f4a02b13552f2c1df0d61"
+  },
   "couronne_confins/vigile_maison_1_foyer.glb": {
-   "numero": 138223550023339,
-   "sha256": "589c6f4c7f8f6c88ddd07e72eb7f7dee669e9ce0c02f201200b865b7ed6c9a24"
+   "fondu": "nord_1",
+   "numero": 100378959393644,
+   "sha256": "13917dbab945176cade0855cbf46f97b2463b7b0881a2335c10643211a8cd475"
+  },
+  "couronne_confins/vigile_maison_2_tisserande.glb": {
+   "fondu": "nord_1",
+   "numero": 100378959393644,
+   "sha256": "159eaf6f64cd36e3acffe332e74bc16d429ad76465ff28695cf0d521e1f8e420"
+  },
+  "couronne_confins/vigile_maison_3_tourelle.glb": {
+   "fondu": "nord_1",
+   "numero": 100378959393644,
+   "sha256": "6f1f0ce5210e3bcc41d0c82af046e652b68c477023ebd5b5199175e332ca9c3c"
+  },
+  "couronne_confins/vigile_maison_4_croupe.glb": {
+   "fondu": "nord_1",
+   "numero": 100378959393644,
+   "sha256": "925217a950caf51b45e6ef82b1a884621f8e04b6813adea090d37fc52207d508"
+  },
+  "couronne_confins/vigile_maison_5_en_l.glb": {
+   "fondu": "nord_1",
+   "numero": 100378959393644,
+   "sha256": "5f55b693483a6c253f4a11f874a7585fde9844e8ec35b1edd4926240169e3180"
+  },
+  "couronne_confins/vigile_maison_6_caves.glb": {
+   "fondu": "nord_1",
+   "numero": 100378959393644,
+   "sha256": "1316049f489bf32f5b268fbb8402acf5043e9fca554c79a337ee5a67d2b619b3"
+  },
+  "couronne_confins/vigile_maison_7_doyenne.glb": {
+   "fondu": "nord_1",
+   "numero": 100378959393644,
+   "sha256": "c90d7ad10910362616535af93bf25e51a6de5e9876f5182559d3e17bd2ff6b74"
+  },
+  "couronne_confins/vigile_maison_soins_lunne.glb": {
+   "fondu": "nord_2",
+   "numero": 70579015655030,
+   "sha256": "53f5bb69e201c7f6686e574a86204e05f8813db2f0bb47aa61d5b98c75674046"
+  },
+  "couronne_confins/vigile_poste_veilleurs.glb": {
+   "fondu": "nord_2",
+   "numero": 70579015655030,
+   "sha256": "d56889d3f1d2d3644c2c2fa65ed16ff033d5d49182f31aa7ecf157c38589a68a"
   },
   "steppe_desert/arbre_aux_rubans.glb": {
    "numero": 83807045222269,

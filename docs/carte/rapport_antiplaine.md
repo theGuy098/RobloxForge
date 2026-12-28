@@ -2,7 +2,7 @@
 
 Généré par `simulations/carte/relief.py` (graine 20261215). Grille 1024 x 1024, cellule 129 studs. Pente = dz/dx, quasi plat si pente < 4,5 % (environ 2,6 degrés).
 
-- OK : terrain quasi plat : 9.6 % de la terre (limite 30 %)
+- OK : terrain quasi plat : 9.5 % de la terre (limite 30 %)
 - **ÉCHEC** : plus grande zone plate continue : environ 4.0 min de marche (limite 3 min)
 - OK : plage d'altitude utilisée : 100 % de 20 tranches de 0 à 4,038 studs (limite 70 %)
 - OK : bordure côtière en montagne : 1 % (le continent est bordé de côtes)

@@ -18,5 +18,9 @@
  "premium/villes/ville_05.glb": {
   "numero": 90589343858407,
   "sha256": "0aae5b49e2f6458805edbfe8dfb1d49b2440097850bf211da9f25ea122f2d1e4"
+ },
+ "mobilier_aureval": {
+  "numero": 75109867340461,
+  "sha256": "0d0acc67796e728fc763c137808948895e031121c37d61b04389bafdc7efcccf"
  }
 }

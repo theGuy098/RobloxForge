@@ -114,11 +114,13 @@ function M.creer(lieu, hauteur)
 				print(string.format("   axe %s : %.0f %%", nom, pente * 100))
 			end
 			for i, p in points do
-				index.ajouter(
-					p.x,
-					p.z,
-					{ x = p.x, z = p.z, y = y[i], demi = lieu.largeurs[voie.rang] / 2 }
-				)
+				index.ajouter(p.x, p.z, {
+					x = p.x,
+					z = p.z,
+					y = y[i],
+					demi = lieu.largeurs[voie.rang] / 2,
+					banquette = lieu.banquettes and lieu.banquettes[nom],
+				})
 			end
 		end
 	end
@@ -190,13 +192,7 @@ function M.niveler(plans, sol)
 				)
 			end
 			for i, p in rue.points do
-				index.ajouter(p.x, p.z, {
-					x = p.x,
-					z = p.z,
-					y = y[i],
-					demi = lieu.largeurs[voie.rang] / 2,
-					banquette = lieu.banquettes and lieu.banquettes[nom],
-				})
+				index.ajouter(p.x, p.z, { x = p.x, z = p.z, y = y[i], demi = rue.largeur / 2 })
 			end
 		end
 	end

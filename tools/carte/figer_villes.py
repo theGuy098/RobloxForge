@@ -34,7 +34,10 @@ RECTANGLES = {
 }
 
 
-OUTIL = []  # mode d'emploi de l'outil installé dans Studio, une fois la carte envoyée
+# Mode d'emploi de l'outil installé dans Studio.
+OUTIL = ["", "**Dans Studio**, plus simple, sans rien exporter : `ServerStorage._Outils_carte.Monde` contient la carte et l'écrivain.",
+         "`return require(game.ServerStorage._Outils_carte.Monde.Ecrivain:Clone()).zone({ x0 = , x1 = , z0 = , z1 = , secondes = 100 })`, à relancer",
+         "avec `debut` tant qu'il rend « à suivre ». Le sol écrit là n'est jamais réécrit en jeu par TerrainContinent."]
 
 
 def main():

@@ -1,0 +1,9 @@
+Rue des Lisières : y 119, 280 studs, 3 tronçons
+Rue Haute : y 108, 750 studs, 4 tronçons
+Rue des Galeries : y 86, 1409 studs, 7 tronçons
+Rue des Vapeurs : y 75, 1712 studs, 7 tronçons
+120 poses {'vigile_poste_veilleurs': 1, 'vigile_maison_soins_lunne': 1, 'vigile_maison_7_doyenne': 16, 'montee_mat_cloches_a': 1, 'vigile_maison_1_foyer': 14, 'vigile_maison_2_tisserande': 14, 'vigile_maison_4_croupe': 18, 'vigile_maison_3_tourelle': 15, 'vigile_maison_5_en_l': 13, 'vigile_maison_6_caves': 15, 'vigile_bains_vapeur': 1, 'montee_escalier_volee': 6, 'vigile_galerie_angle': 1, 'vigile_galerie_escalier': 2, 'vigile_galerie_droite': 2}
+parcelles libres [('forge', 6005.82, -22076.45), ('halle', 5966.05, -21789.87)]
+route_du_gel pente max 0.12
+montee_des_pelerins pente max 0.14
+fautes 0 | terrassement : au plus 8.5 studs

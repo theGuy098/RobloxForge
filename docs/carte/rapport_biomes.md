@@ -12,7 +12,7 @@ Généré par `simulations/carte/biomes.py` (graine 20261216). Chaque biome de s
 | bocage_agricole | 354 | 9.3 | OK |
 | foret_feuillus | 695 | 8.2 | OK |
 | foret_coniferes | 45 | 1.7 | petit (< 4 min) |
-| vallee_fluviale | 348 | 6.6 | OK |
+| vallee_fluviale | 349 | 6.6 | OK |
 | marais_tempere | 380 | 9.4 | OK |
 | lande_bruyere | 333 | 5.9 | OK |
 | falaises_calcaires | 53 | 4.4 | OK |

@@ -9,7 +9,8 @@
 -- Chaque appel rend « à suivre : debut = N » tant qu'il reste du travail. Bords arrondis à 4 studs. Refuse tout ce qui
 -- touche au Val d'Aube. Ce qui est écrit s'inscrit dans l'attribut `TerrainEcrit` de workspace.Terrain : en jeu,
 -- TerrainContinent ne réécrit ni n'efface jamais ces morceaux. Rejouable : ce qui se trouvait là est remplacé. À faire AVANT de poser ou d'aplanir.
-local Monde = script.Parent or game:GetService("ServerStorage")._Outils_carte.Monde
+-- Un module cloné n'a plus de parent : on retrouve la carte par son chemin.
+local Monde = game:GetService("ServerStorage")._Outils_carte.Monde
 local CarteRelief = require(Monde.CarteRelief)
 local CarteSols = require(Monde.CarteSols)
 local Morceau = require(Monde.TerrainContinentMorceau)

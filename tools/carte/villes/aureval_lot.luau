@@ -17,6 +17,7 @@ local Instance = roblox.Instance
 local VOXEL, BANDE = 4, 32
 local SEUIL_CASE = 128 -- studs : bords du rectangle calés sur les morceaux de TerrainContinent
 local PAVE, PAVE_USE, BATTUE, LISIERE = 27, 28, 30, 29 -- cases de SolsData, sans variante
+local DEJA_SCULPTE = 1652 -- z (studs) à partir duquel la place contient déjà le terrain du Val d'Aube
 local RACCORD = 9 -- studs entre la dalle d'un bâtiment et le sol voisin
 local PAVES_RANG3 = {
 	grand_marche = PAVE_USE,
@@ -73,9 +74,14 @@ local function case(nom)
 end
 local function colonne(x, z)
 	local h, niveau, _, _, rive, axe, demi, genre = lecteur.sample(x, z)
+	-- Au sud, la rivière et le sol du Val d'Aube sont déjà sculptés dans la place : on n'y touche que là où on taille.
+	local ancien = z >= DEJA_SCULPTE
 	if niveau then
-		return h, case(SolsData.cases.val_rive.numero), niveau
+		return h,
+			case(if ancien then "garder" else SolsData.cases.val_rive.numero),
+			if ancien then nil else niveau
 	end
+	local brut = h
 	h = sol(x, z)
 	local grain = math.noise(x * 0.31, z * 0.29, 9.1)
 	-- Rue la plus proche, comptée depuis son bord.
@@ -117,6 +123,9 @@ local function colonne(x, z)
 		return h, case(BATTUE), nil
 	elseif bord < 5 + 4 * grain or ecart < 7 + 6 * grain then
 		return h, case(if grain > 0.12 then BATTUE else LISIERE), nil
+	end
+	if ancien and math.abs(h - brut) < 0.05 then
+		return h, case("garder"), nil
 	end
 	local dx = (sol(x + 4, z) - sol(x - 4, z)) / 8
 	local dz = (sol(x, z + 4) - sol(x, z - 4)) / 8

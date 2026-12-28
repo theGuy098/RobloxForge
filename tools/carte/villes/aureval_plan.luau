@@ -25,6 +25,13 @@ for _, f in serde.decode("json", fs.readFile("art/export/premium/villes/ville.js
 end
 local lecteur = CarteRelief.new(carte)
 local sortie, seul = process.args[1], process.args[2]
+if process.args[3] == "vite" then -- essai d'un seul lieu : sans ses voisins, donc jamais pour une pose
+	for i = #Donnees.lieux, 1, -1 do
+		if Donnees.lieux[i].id ~= seul then
+			table.remove(Donnees.lieux, i)
+		end
+	end
+end
 local sol = Sol.composer(Donnees.lieux, lecteur.height)
 
 -- Ce que les lieux déjà tracés occupent : bâtiments, puis tronçons de rue. Un lieu voisin les contourne.

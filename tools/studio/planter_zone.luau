@@ -60,7 +60,7 @@ if ACTION == "buissons" then
 	for _, id in LOTS do
 		local charge = game:GetService("InsertService"):LoadAsset(id)
 		for _, d in charge:GetDescendants() do
-			local nom = d.Name
+			local nom = string.gsub(d.Name, "^Carte_", "")
 			local plante = string.sub(nom, 1, 7) == "Buisson"
 			local roche = string.sub(nom, 1, 7) == "rocher_" or nom == "dalles_empilees"
 			if
@@ -73,14 +73,10 @@ if ACTION == "buissons" then
 			end
 			local m = Instance.new("Model")
 			m.Name = nom
+			local pied, bas = Vector3.zero, math.huge -- les lots rangent les modèles en grille : le pied est au tronc
 			for _, q in d:GetDescendants() do
 				if q:IsA("MeshPart") then
-					local role = string.match(q.Name, "(%a+_?%a?)$")
-					for r in TONS do
-						if string.sub(q.Name, -#r) == r then
-							role = r
-						end
-					end
+					local role = string.gsub(q.Name, "%d+$", "")
 					local ton = TONS[role]
 					if ton == nil then
 						ton = TONS.Foliage_B
@@ -102,10 +98,19 @@ if ACTION == "buissons" then
 					p.CastShadow = roche or role == "Foliage_B"
 					p.RenderFidelity = Enum.RenderFidelity.Automatic
 					p.Parent = m
+					bas = math.min(bas, p.Position.Y - p.Size.Y / 2)
+					if
+						role == "Trunk"
+						or role == "Rock"
+						or (pied == Vector3.zero and role == "Foliage_A")
+					then
+						pied = Vector3.new(p.Position.X, 0, p.Position.Z)
+					end
 				end
 			end
 			if #m:GetChildren() > 0 then
-				m.WorldPivot = CFrame.identity
+				m.WorldPivot = CFrame.new(pied + Vector3.yAxis * (math.max(bas, -0.3) + 0.2))
+				m:PivotTo(CFrame.identity)
 				m.Parent = rang
 				n += 1
 			end

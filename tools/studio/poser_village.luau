@@ -4,6 +4,7 @@
 --   require(game.ServerStorage._Outils_carte.Poseur:Clone())({ dossier = "Nord.Vigile", poses = [[ ... ]] })
 -- Une pose par ligne : « nom x z lacet [clé=valeur ...] », façade vers +Z à 0°, vers +X à 90°. Clés facultatives :
 --   y=70.5 (sinon la hauteur médiane du sol) · sol=garder (terrain intact) · mur=238,222,188 · toit=150,112,78
+--   raccord=44 (studs de talus pour cette pose)
 --   cle=ecole (nom de l'instance, sinon <nom>_<x>_<z>) · avec=cloche_felee@0,32,0 (modèle ajouté dedans)
 -- Pour chaque pose : arbres gênants rangés, sol mis à plat sous l'emprise avec un raccord doux (sans changer ses
 -- matières), bâtiment, intérieurs (étiquette InterieurCarte), vantaux (étiquette PorteCarte), points (PointCarte).
@@ -129,7 +130,10 @@ return function(reglages)
 	end
 	local morceaux = {}
 	for _, l in assis do -- morceaux de grille touchés, chacun une seule fois
-		local r = math.max(-l.a, l.b, -l.c, l.d) * 1.42 + PLAT + RACCORD + VOXEL
+		local r = math.max(-l.a, l.b, -l.c, l.d) * 1.42
+			+ PLAT
+			+ (tonumber(l.raccord) or RACCORD)
+			+ VOXEL
 		local cote = MORCEAU * VOXEL
 		for cx = math.floor((l.x - r) / cote), math.floor((l.x + r) / cote) do
 			for cz = math.floor((l.z - r) / cote), math.floor((l.z + r) / cote) do
@@ -147,7 +151,12 @@ return function(reglages)
 				local x, z = cx + (a - 0.5) * VOXEL, cz + (b - 0.5) * VOXEL
 				local fort, somme, poids = 0, 0, 0
 				for _, l in assis do
-					local t = 1 - math.clamp((ecart(l, x, z) - PLAT) / RACCORD, 0, 1)
+					local t = 1
+						- math.clamp(
+							(ecart(l, x, z) - PLAT) / (tonumber(l.raccord) or RACCORD),
+							0,
+							1
+						)
 					if t > 0 then
 						t = t * t * (3 - 2 * t)
 						fort = math.max(fort, t)
@@ -255,6 +264,34 @@ return function(reglages)
 		end
 		portes:Destroy()
 	end
+	-- Ailes, rouages : posés au pivot donné, étiquette PieceMobile (Axe local, ToursMinute) pour le code qui les tourne.
+	local function mobiles(parent)
+		for _, texte in string.split(parent:GetAttribute("Mobiles") or "", " ") do
+			local nom, ou, axe, tours, angle =
+				string.match(texte, "^([%w_]+):([^:]+):(%u):([^:]+):([^:]+)$")
+			local source = nom and bib:FindFirstChild(nom)
+			if source then
+				local i = source:Clone()
+				for cle in i:GetAttributes() do
+					i:SetAttribute(cle, nil)
+				end
+				if i:FindFirstChild("Portes") then
+					i.Portes:Destroy()
+				end
+				i:SetAttribute("Axe", axe)
+				i:SetAttribute("ToursMinute", tonumber(tours))
+				local tour = CFrame.fromAxisAngle(
+					Vector3.FromAxis(Enum.Axis[axe]),
+					math.rad(tonumber(angle))
+				)
+				i:PivotTo(CFrame.new(nombres(ou)) * tour)
+				CollectionService:AddTag(i, "PieceMobile")
+				i.Parent = parent
+			elseif nom then
+				table.insert(rapport, "pièce mobile absente : " .. nom)
+			end
+		end
+	end
 	for _, l in lots do
 		local vieux = dossier:FindFirstChild(l.cle)
 		if vieux then
@@ -279,12 +316,14 @@ return function(reglages)
 			table.insert(dedans, l.avec)
 		end
 		vantaux(m, m.Portes)
+		mobiles(m)
 		for _, texte in dedans do
 			local nom, ou = string.match(texte, "^([%w_]+)@?(.*)$")
 			local source = nom and bib:FindFirstChild(nom)
 			if source then
 				local i = source:Clone()
 				vantaux(i, i.Portes)
+				mobiles(i)
 				if ou ~= "" then
 					i:PivotTo(CFrame.new(nombres(ou)))
 				else

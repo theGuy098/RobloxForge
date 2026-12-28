@@ -1,0 +1,969 @@
+{
+ "poses": [
+  {
+   "nom": "vigile_poste_veilleurs",
+   "x": 5852.0,
+   "z": -21968.0,
+   "lacet": 0,
+   "y": 97.0,
+   "cle": "poste_veilleurs"
+  },
+  {
+   "nom": "vigile_maison_soins_lunne",
+   "x": 5796.0,
+   "z": -21919.0,
+   "lacet": 90,
+   "y": 97.0,
+   "cle": "maison_soins"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5906.0,
+   "z": -21923.0,
+   "lacet": 270,
+   "y": 97.0,
+   "cle": "maison_doyenne"
+  },
+  {
+   "nom": "montee_mat_cloches_a",
+   "x": 5884.0,
+   "z": -21879.0,
+   "lacet": 0,
+   "y": 97.0,
+   "cle": "mat_place"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5940.45,
+   "z": -22389.17,
+   "lacet": 282.21,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5950.25,
+   "z": -22339.11,
+   "lacet": 282.21,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5883.93,
+   "z": -22373.26,
+   "lacet": 102.21,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5990.27,
+   "z": -22325.19,
+   "lacet": 346.03,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5935.94,
+   "z": -22268.74,
+   "lacet": 166.03,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5978.92,
+   "z": -22265.88,
+   "lacet": 166.03,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 6026.45,
+   "z": -22354.07,
+   "lacet": 47.93,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 6048.6,
+   "z": -22287.87,
+   "lacet": 227.93,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 6076.8,
+   "z": -22320.6,
+   "lacet": 227.93,
+   "y": 119.0,
+   "rue": "Rue des Lisi\u00e8res"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5809.36,
+   "z": -22377.44,
+   "lacet": 275.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5805.78,
+   "z": -22334.91,
+   "lacet": 275.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5811.18,
+   "z": -22277.16,
+   "lacet": 275.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5815.42,
+   "z": -22227.34,
+   "lacet": 275.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5818.63,
+   "z": -22170.38,
+   "lacet": 275.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5734.07,
+   "z": -22370.67,
+   "lacet": 95.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5746.76,
+   "z": -22323.86,
+   "lacet": 95.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5750.5,
+   "z": -22278.21,
+   "lacet": 95.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5753.36,
+   "z": -22237.6,
+   "lacet": 95.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5758.45,
+   "z": -22194.69,
+   "lacet": 95.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5762.71,
+   "z": -22151.0,
+   "lacet": 95.44,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5858.96,
+   "z": -22144.24,
+   "lacet": 330.7,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5898.35,
+   "z": -22110.21,
+   "lacet": 330.7,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5792.54,
+   "z": -22103.54,
+   "lacet": 150.7,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5830.34,
+   "z": -22083.02,
+   "lacet": 150.7,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5868.71,
+   "z": -22059.65,
+   "lacet": 150.7,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5947.11,
+   "z": -22118.22,
+   "lacet": 28.82,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5990.04,
+   "z": -22141.84,
+   "lacet": 28.82,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5953.93,
+   "z": -22056.24,
+   "lacet": 208.82,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 6015.97,
+   "z": -22170.42,
+   "lacet": 46.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 6049.35,
+   "z": -22207.66,
+   "lacet": 46.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 6093.53,
+   "z": -22252.46,
+   "lacet": 46.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 6134.11,
+   "z": -22292.55,
+   "lacet": 46.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 6052.46,
+   "z": -22110.05,
+   "lacet": 226.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 6078.16,
+   "z": -22148.6,
+   "lacet": 226.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 6132.72,
+   "z": -22206.97,
+   "lacet": 226.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 6167.53,
+   "z": -22232.87,
+   "lacet": 226.86,
+   "y": 108.0,
+   "rue": "Rue Haute"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5576.7,
+   "z": -22323.16,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5577.11,
+   "z": -22265.09,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5582.52,
+   "z": -22216.32,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5585.17,
+   "z": -22170.39,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5587.67,
+   "z": -22114.44,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5592.15,
+   "z": -22062.61,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5593.98,
+   "z": -22011.64,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5596.69,
+   "z": -21962.71,
+   "lacet": 273.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5519.41,
+   "z": -22315.87,
+   "lacet": 93.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5519.4,
+   "z": -22267.4,
+   "lacet": 93.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5514.07,
+   "z": -22224.34,
+   "lacet": 93.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5524.91,
+   "z": -22177.06,
+   "lacet": 93.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5525.8,
+   "z": -22132.14,
+   "lacet": 93.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5529.19,
+   "z": -22089.07,
+   "lacet": 93.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5537.44,
+   "z": -21990.87,
+   "lacet": 93.18,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5615.45,
+   "z": -21928.41,
+   "lacet": 296.25,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5647.13,
+   "z": -21881.6,
+   "lacet": 296.25,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5658.89,
+   "z": -21840.57,
+   "lacet": 296.25,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5549.83,
+   "z": -21926.49,
+   "lacet": 116.25,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5568.26,
+   "z": -21885.51,
+   "lacet": 116.25,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5588.27,
+   "z": -21847.21,
+   "lacet": 116.25,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5611.35,
+   "z": -21806.75,
+   "lacet": 116.25,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5684.46,
+   "z": -21805.38,
+   "lacet": 318.58,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5722.99,
+   "z": -21774.99,
+   "lacet": 318.58,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5636.91,
+   "z": -21760.39,
+   "lacet": 138.58,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5673.73,
+   "z": -21738.04,
+   "lacet": 138.58,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5830.69,
+   "z": -21788.6,
+   "lacet": 12.24,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5784.93,
+   "z": -21717.48,
+   "lacet": 192.24,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5840.88,
+   "z": -21727.98,
+   "lacet": 192.24,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5880.42,
+   "z": -21817.78,
+   "lacet": 29.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 5928.14,
+   "z": -21845.13,
+   "lacet": 29.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5972.84,
+   "z": -21879.73,
+   "lacet": 29.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 6016.8,
+   "z": -21895.57,
+   "lacet": 29.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 6061.07,
+   "z": -21922.89,
+   "lacet": 29.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5909.24,
+   "z": -21767.91,
+   "lacet": 209.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 6011.35,
+   "z": -21823.44,
+   "lacet": 209.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 6049.35,
+   "z": -21845.42,
+   "lacet": 209.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 6090.2,
+   "z": -21860.05,
+   "lacet": 209.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 6123.16,
+   "z": -21887.78,
+   "lacet": 209.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 6116.16,
+   "z": -21955.7,
+   "lacet": 36.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 6156.77,
+   "z": -21988.22,
+   "lacet": 36.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 6198.14,
+   "z": -22018.06,
+   "lacet": 36.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 6170.95,
+   "z": -21925.57,
+   "lacet": 216.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 6211.26,
+   "z": -21952.49,
+   "lacet": 216.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 6250.02,
+   "z": -21971.99,
+   "lacet": 216.92,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 6229.05,
+   "z": -22046.86,
+   "lacet": 50.79,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 6264.92,
+   "z": -22089.87,
+   "lacet": 50.79,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 6296.55,
+   "z": -22131.17,
+   "lacet": 50.79,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 6277.18,
+   "z": -22010.3,
+   "lacet": 230.79,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 6304.4,
+   "z": -22048.1,
+   "lacet": 230.79,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 6337.09,
+   "z": -22083.89,
+   "lacet": 230.79,
+   "y": 86.0,
+   "rue": "Rue des Galeries"
+  },
+  {
+   "nom": "vigile_bains_vapeur",
+   "x": 5633.99,
+   "z": -21640.9,
+   "lacet": 295.85,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5692.85,
+   "z": -21570.32,
+   "lacet": 311.64,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5718.78,
+   "z": -21542.66,
+   "lacet": 311.64,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5755.54,
+   "z": -21565.54,
+   "lacet": 12.9,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_5_en_l",
+   "x": 5793.14,
+   "z": -21599.6,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 5831.8,
+   "z": -21615.75,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 5865.46,
+   "z": -21637.0,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_1_foyer",
+   "x": 5924.29,
+   "z": -21677.31,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_2_tisserande",
+   "x": 5958.75,
+   "z": -21698.61,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 5998.14,
+   "z": -21720.97,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 6032.0,
+   "z": -21746.29,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_6_caves",
+   "x": 6065.53,
+   "z": -21768.29,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 6102.15,
+   "z": -21788.85,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 6156.58,
+   "z": -21824.37,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 6211.01,
+   "z": -21859.9,
+   "lacet": 33.13,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_4_croupe",
+   "x": 6266.45,
+   "z": -21900.52,
+   "lacet": 42.65,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_3_tourelle",
+   "x": 6330.97,
+   "z": -21963.61,
+   "lacet": 42.65,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "vigile_maison_7_doyenne",
+   "x": 6363.89,
+   "z": -21993.26,
+   "lacet": 42.65,
+   "y": 75.0,
+   "rue": "Rue des Vapeurs"
+  },
+  {
+   "nom": "montee_escalier_volee",
+   "x": 5850.67,
+   "z": -22307.98,
+   "lacet": 275.44,
+   "y": 110.0
+  },
+  {
+   "nom": "montee_escalier_volee",
+   "x": 6056.44,
+   "z": -22241.35,
+   "lacet": 46.86,
+   "y": 110.0
+  },
+  {
+   "nom": "montee_escalier_volee",
+   "x": 5489.8,
+   "z": -22018.38,
+   "lacet": 281.69,
+   "y": 77.0
+  },
+  {
+   "nom": "montee_escalier_volee",
+   "x": 6169.03,
+   "z": -21865.78,
+   "lacet": 33.13,
+   "y": 77.0
+  },
+  {
+   "nom": "montee_escalier_volee",
+   "x": 5894.55,
+   "z": -22003.33,
+   "lacet": 338.15,
+   "y": 99.0
+  },
+  {
+   "nom": "montee_escalier_volee",
+   "x": 5789.72,
+   "z": -21842.61,
+   "lacet": 12.24,
+   "y": 88.0
+  },
+  {
+   "nom": "vigile_galerie_angle",
+   "x": 5825.0,
+   "z": -21940.0,
+   "lacet": 90,
+   "y": 97.0
+  },
+  {
+   "nom": "vigile_galerie_escalier",
+   "x": 5841.0,
+   "z": -21940.0,
+   "lacet": 0,
+   "y": 97.0
+  },
+  {
+   "nom": "vigile_galerie_escalier",
+   "x": 5825.0,
+   "z": -21924.0,
+   "lacet": 270,
+   "y": 97.0
+  },
+  {
+   "nom": "vigile_galerie_droite",
+   "x": 5556.03,
+   "z": -22294.97,
+   "lacet": 273.18,
+   "y": 86.0
+  },
+  {
+   "nom": "vigile_galerie_droite",
+   "x": 5914.9,
+   "z": -21812.01,
+   "lacet": 29.92,
+   "y": 86.0
+  }
+ ],
+ "reserves": [
+  {
+   "nom": "reserve_forge",
+   "x": 6005.82,
+   "z": -22076.45,
+   "lacet": 208.82,
+   "y": 108.0
+  },
+  {
+   "nom": "reserve_halle",
+   "x": 5966.05,
+   "z": -21789.87,
+   "lacet": 209.92,
+   "y": 86.0
+  }
+ ]
+}

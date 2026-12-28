@@ -17,6 +17,7 @@ local GROUPES = {
 	{ "R", "rays" },
 	{ "N", "clouds" },
 	{ "E", "water" },
+	{ "S", "sky" },
 }
 local function texte(v)
 	if type(v) == "table" then
