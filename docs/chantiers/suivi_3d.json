@@ -1412,7 +1412,7 @@
   "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
  },
  {
-  "statut": "À CORRIGER",
+  "statut": "PRÊT",
   "lot": "Village du Val d'Aube",
   "domaine": "val_daube_village",
   "modeles": [
@@ -1422,8 +1422,8 @@
   "apercus": [
    "val_daube_village_planche.png"
   ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+  "date": "28/12",
+  "note": "réparé, faces refermées, 0 erreur ; à réimporter ; jamais vu dans Roblox"
  },
  {
   "statut": "PRÊT",

@@ -1,0 +1,86 @@
+{
+ "maison_boulanger": {
+  "boites": 112,
+  "maille_nue": 0.001,
+  "boites_dans_le_vide": 0.0,
+  "portes_libres": true
+ },
+ "maison_boulanger_interieur": {
+  "boites": 34,
+  "maille_nue": 0.0123,
+  "boites_dans_le_vide": 0.0007,
+  "portes_libres": true
+ },
+ "maison_lavandiere": {
+  "boites": 88,
+  "maille_nue": 0.0047,
+  "boites_dans_le_vide": 0.0,
+  "portes_libres": true
+ },
+ "maison_berger": {
+  "boites": 97,
+  "maille_nue": 0.006,
+  "boites_dans_le_vide": 0.0,
+  "portes_libres": true
+ },
+ "maison_charron": {
+  "boites": 52,
+  "maille_nue": 0.0008,
+  "boites_dans_le_vide": 0.008,
+  "portes_libres": true
+ },
+ "maison_charron_interieur": {
+  "boites": 49,
+  "maille_nue": 0.016,
+  "boites_dans_le_vide": 0.001,
+  "portes_libres": true
+ },
+ "maison_herboriste": {
+  "boites": 79,
+  "maille_nue": 0.0175,
+  "boites_dans_le_vide": 0.0016,
+  "portes_libres": true
+ },
+ "maison_jumelle": {
+  "boites": 111,
+  "maille_nue": 0.0018,
+  "boites_dans_le_vide": 0.0,
+  "portes_libres": true
+ },
+ "maison_veuve_au_jardin": {
+  "boites": 61,
+  "maille_nue": 0.0132,
+  "boites_dans_le_vide": 0.0118,
+  "portes_libres": true
+ },
+ "maison_chaume_haute": {
+  "boites": 81,
+  "maille_nue": 0.005,
+  "boites_dans_le_vide": 0.0151,
+  "portes_libres": true
+ },
+ "poste_de_garde": {
+  "boites": 107,
+  "maille_nue": 0.013,
+  "boites_dans_le_vide": 0.0003,
+  "portes_libres": true
+ },
+ "poste_de_garde_interieur": {
+  "boites": 28,
+  "maille_nue": 0.003,
+  "boites_dans_le_vide": 0.0,
+  "portes_libres": true
+ },
+ "ecurie_passeur": {
+  "boites": 108,
+  "maille_nue": 0.0227,
+  "boites_dans_le_vide": 0.0114,
+  "portes_libres": true
+ },
+ "ecurie_passeur_interieur": {
+  "boites": 116,
+  "maille_nue": 0.0243,
+  "boites_dans_le_vide": 0.0002,
+  "portes_libres": true
+ }
+}
