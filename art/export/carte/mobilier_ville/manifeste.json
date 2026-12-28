@@ -1,0 +1,3835 @@
+{
+ "version": 1,
+ "domaine": "mobilier_ville",
+ "unite": "1 unité = 1 stud, Z haut, avant vers -Y (GLB : Y haut). z = 0 au sol ; `enterre` = profondeur sous le sol.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale ; pente tourne ensuite autour de l'axe X local de la boîte.",
+ "couleurs": "Couleur vue = couleur de la pièce (habillages.a ou .b) x couleur de sommet (COLOR_0, sRGB direct). Glow est un Neon, Eau en Glass (transparence 0,35).",
+ "assemblages": {
+  "muret": [
+   "muret_travee",
+   "muret_angle",
+   "muret_bout"
+  ],
+  "barriere": [
+   "barriere_champ"
+  ]
+ },
+ "modeles": [
+  {
+   "nom": "fontaine_vasques",
+   "lot": 1,
+   "type": "fontaine",
+   "fichier": "fontaine_vasques.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2660,
+    "Pierre": 1744,
+    "Eau": 916
+   },
+   "taille": [
+    14.8,
+    14.8,
+    10.8
+   ],
+   "emprise": {
+    "min": [
+     -7.4,
+     -7.4,
+     0.0
+    ],
+    "max": [
+     7.4,
+     7.4,
+     10.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     218,
+     206,
+     180
+    ],
+    "Eau": [
+     123,
+     193,
+     210
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Eau": "Glass"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Bassin octogonal, deux vasques et jets. Au centre d'une place (diamètre 14).",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      218,
+      206,
+      180
+     ],
+     "Eau": [
+      123,
+      193,
+      210
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Eau": [
+      96,
+      160,
+      150
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.1
+     ],
+     "taille": [
+      12.57,
+      5.21,
+      2.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.1
+     ],
+     "taille": [
+      12.57,
+      5.21,
+      2.2
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.1
+     ],
+     "taille": [
+      12.57,
+      5.21,
+      2.2
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.1
+     ],
+     "taille": [
+      12.57,
+      5.21,
+      2.2
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.1
+     ],
+     "taille": [
+      2.4,
+      1.0,
+      5.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.1
+     ],
+     "taille": [
+      2.4,
+      1.0,
+      5.8
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.1
+     ],
+     "taille": [
+      2.4,
+      1.0,
+      5.8
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      5.1
+     ],
+     "taille": [
+      2.4,
+      1.0,
+      5.8
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "son_eau": [
+     0.0,
+     0.0,
+     4.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "fontaine_vasques_LOD1.glb",
+     "triangles": 832
+    }
+   ]
+  },
+  {
+   "nom": "fontaine_murale",
+   "lot": 1,
+   "type": "fontaine",
+   "fichier": "fontaine_murale.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 1908,
+    "Pierre": 1656,
+    "Fer": 108,
+    "Eau": 144
+   },
+   "taille": [
+    7.3,
+    3.83,
+    9.88
+   ],
+   "emprise": {
+    "min": [
+     -3.65,
+     -3.78,
+     -1.0
+    ],
+    "max": [
+     3.65,
+     0.05,
+     8.88
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     228,
+     217,
+     194
+    ],
+    "Fer": [
+     79,
+     77,
+     82
+    ],
+    "Eau": [
+     105,
+     161,
+     171
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Fer": "Metal",
+    "Eau": "Glass"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Fontaine adossée : dos au plan y = 0, coquille sculptée et bec de bronze. Contre un mur.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      228,
+      217,
+      194
+     ],
+     "Fer": [
+      79,
+      77,
+      82
+     ],
+     "Eau": [
+      105,
+      161,
+      171
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ],
+     "Eau": [
+      96,
+      160,
+      150
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.6,
+      4.0
+     ],
+     "taille": [
+      7.3,
+      1.3,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -3.2,
+      1.05
+     ],
+     "taille": [
+      5.6,
+      0.8,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.75,
+      -1.9,
+      1.05
+     ],
+     "taille": [
+      0.7,
+      2.2,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.75,
+      -1.9,
+      1.05
+     ],
+     "taille": [
+      0.7,
+      2.2,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "son_eau": [
+     0.0,
+     -2.3,
+     2.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "fontaine_murale_LOD1.glb",
+     "triangles": 778
+    }
+   ]
+  },
+  {
+   "nom": "puits_couvert",
+   "lot": 1,
+   "type": "puits",
+   "fichier": "puits_couvert.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 1854,
+    "Pierre": 596,
+    "Eau": 36,
+    "Bois": 1028,
+    "Fer": 194
+   },
+   "taille": [
+    7.4,
+    5.94,
+    10.79
+   ],
+   "emprise": {
+    "min": [
+     -3.7,
+     -2.97,
+     -1.0
+    ],
+    "max": [
+     3.7,
+     2.97,
+     9.79
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     228,
+     221,
+     198
+    ],
+    "Eau": [
+     80,
+     127,
+     139
+    ],
+    "Bois": [
+     193,
+     162,
+     110
+    ],
+    "Fer": [
+     86,
+     82,
+     85
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Eau": "Glass",
+    "Bois": "Wood",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Margelle de pierre, treuil, seau et petit toit de bardeaux.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      228,
+      221,
+      198
+     ],
+     "Eau": [
+      80,
+      127,
+      139
+     ],
+     "Bois": [
+      193,
+      162,
+      110
+     ],
+     "Fer": [
+      86,
+      82,
+      85
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Eau": [
+      96,
+      160,
+      150
+     ],
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "taille": [
+      5.45,
+      2.26,
+      2.45
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "taille": [
+      5.45,
+      2.26,
+      2.45
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "taille": [
+      5.45,
+      2.26,
+      2.45
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "taille": [
+      5.45,
+      2.26,
+      2.45
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.55,
+      0.0,
+      4.9
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.55,
+      0.0,
+      4.9
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      8.4
+     ],
+     "taille": [
+      7.2,
+      5.0,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "puits_couvert_LOD1.glb",
+     "triangles": 680
+    }
+   ]
+  },
+  {
+   "nom": "statue_gardien",
+   "lot": 1,
+   "type": "statue",
+   "fichier": "statue_gardien.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2296,
+    "Pierre": 2208,
+    "Fer": 88
+   },
+   "taille": [
+    5.3,
+    5.3,
+    14.5
+   ],
+   "emprise": {
+    "min": [
+     -2.65,
+     -2.65,
+     0.0
+    ],
+    "max": [
+     2.65,
+     2.65,
+     14.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     216,
+     206,
+     184
+    ],
+    "Fer": [
+     81,
+     78,
+     80
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Gardien à la lance et à l'écu (motif d'anneaux inventé) sur piédestal.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      216,
+      206,
+      184
+     ],
+     "Fer": [
+      81,
+      78,
+      80
+     ]
+    },
+    "b": {
+     "Pierre": [
+      112,
+      148,
+      128
+     ],
+     "Fer": [
+      186,
+      150,
+      84
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.8
+     ],
+     "taille": [
+      4.7,
+      4.7,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      7.8
+     ],
+     "taille": [
+      3.8,
+      2.2,
+      8.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "statue_gardien_LOD1.glb",
+     "triangles": 772
+    }
+   ]
+  },
+  {
+   "nom": "statue_musicienne",
+   "lot": 1,
+   "type": "statue",
+   "fichier": "statue_musicienne.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2334,
+    "Pierre": 2306,
+    "Fer": 28
+   },
+   "taille": [
+    6.4,
+    6.4,
+    10.42
+   ],
+   "emprise": {
+    "min": [
+     -3.2,
+     -3.2,
+     0.0
+    ],
+    "max": [
+     3.2,
+     3.2,
+     10.42
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     226,
+     214,
+     189
+    ],
+    "Fer": [
+     79,
+     76,
+     79
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Musicienne à la flûte traversière, longue robe et châle, sur piédestal rond.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      226,
+      214,
+      189
+     ],
+     "Fer": [
+      79,
+      76,
+      79
+     ]
+    },
+    "b": {
+     "Pierre": [
+      112,
+      148,
+      128
+     ],
+     "Fer": [
+      186,
+      150,
+      84
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      5.54,
+      2.3,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      5.54,
+      2.3,
+      3.2
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      5.54,
+      2.3,
+      3.2
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      5.54,
+      2.3,
+      3.2
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      6.8
+     ],
+     "taille": [
+      2.8,
+      2.2,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "statue_musicienne_LOD1.glb",
+     "triangles": 780
+    }
+   ]
+  },
+  {
+   "nom": "lampadaire_pierre_fer",
+   "lot": 1,
+   "type": "lampadaire",
+   "fichier": "lampadaire_pierre_fer.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 732,
+    "Pierre": 208,
+    "Fer": 504,
+    "Glow": 20
+   },
+   "taille": [
+    2.0,
+    3.72,
+    11.58
+   ],
+   "emprise": {
+    "min": [
+     -1.0,
+     -2.72,
+     -1.0
+    ],
+    "max": [
+     1.0,
+     1.0,
+     10.58
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     230,
+     217,
+     190
+    ],
+    "Fer": [
+     89,
+     87,
+     91
+    ],
+    "Glow": [
+     198,
+     150,
+     80
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Fût de pierre, crosse de fer et lanterne suspendue.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      230,
+      217,
+      190
+     ],
+     "Fer": [
+      89,
+      87,
+      91
+     ],
+     "Glow": [
+      198,
+      150,
+      80
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ],
+     "Glow": [
+      196,
+      224,
+      196
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -2.1,
+      8.09
+     ],
+     "couleur": [
+      255,
+      188,
+      110
+     ],
+     "portee": 24,
+     "intensite": 1.1
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "lampadaire_pierre_fer_LOD1.glb",
+     "triangles": 406
+    }
+   ]
+  },
+  {
+   "nom": "lanterne_murale",
+   "lot": 1,
+   "type": "lanterne",
+   "fichier": "lanterne_murale.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 552,
+    "Fer": 532,
+    "Glow": 20
+   },
+   "taille": [
+    1.51,
+    2.4,
+    3.6
+   ],
+   "emprise": {
+    "min": [
+     -0.76,
+     -2.4,
+     0.0
+    ],
+    "max": [
+     0.76,
+     0.0,
+     3.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     85,
+     82,
+     85
+    ],
+    "Glow": [
+     206,
+     154,
+     81
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Potence murale : dos au plan y = 0 ; poser le bas à 6 studs du sol.",
+   "habillages": {
+    "a": {
+     "Fer": [
+      85,
+      82,
+      85
+     ],
+     "Glow": [
+      206,
+      154,
+      81
+     ]
+    },
+    "b": {
+     "Fer": [
+      88,
+      100,
+      92
+     ],
+     "Glow": [
+      196,
+      224,
+      196
+     ]
+    }
+   },
+   "collisions": [],
+   "points": {
+    "fixation": [
+     0.0,
+     0.0,
+     2.3
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -1.75,
+      0.79
+     ],
+     "couleur": [
+      255,
+      188,
+      110
+     ],
+     "portee": 18,
+     "intensite": 1.1
+    }
+   ],
+   "hauteur_pose": 6.0,
+   "lod": [
+    {
+     "fichier": "lanterne_murale_LOD1.glb",
+     "triangles": 222
+    }
+   ]
+  },
+  {
+   "nom": "lanterne_bois",
+   "lot": 1,
+   "type": "lanterne",
+   "fichier": "lanterne_bois.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 484,
+    "Pierre": 36,
+    "Bois": 56,
+    "Fer": 372,
+    "Glow": 20
+   },
+   "taille": [
+    2.2,
+    3.32,
+    9.1
+   ],
+   "emprise": {
+    "min": [
+     -1.01,
+     -2.37,
+     -1.0
+    ],
+    "max": [
+     1.19,
+     0.95,
+     8.1
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     177,
+     166,
+     145
+    ],
+    "Bois": [
+     131,
+     95,
+     63
+    ],
+    "Fer": [
+     86,
+     83,
+     87
+    ],
+    "Glow": [
+     210,
+     161,
+     87
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Lanterne sur poteau de bois à bras, pour ruelles et villages.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      177,
+      166,
+      145
+     ],
+     "Bois": [
+      131,
+      95,
+      63
+     ],
+     "Fer": [
+      86,
+      83,
+      87
+     ],
+     "Glow": [
+      210,
+      161,
+      87
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ],
+     "Glow": [
+      196,
+      224,
+      196
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.8
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -1.75,
+      5.07
+     ],
+     "couleur": [
+      255,
+      188,
+      110
+     ],
+     "portee": 18,
+     "intensite": 1.1
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "lanterne_bois_LOD1.glb",
+     "triangles": 320
+    }
+   ]
+  },
+  {
+   "nom": "banc_pierre",
+   "lot": 1,
+   "type": "banc",
+   "fichier": "banc_pierre.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 524,
+    "Pierre": 524
+   },
+   "taille": [
+    7.2,
+    2.1,
+    2.0
+   ],
+   "emprise": {
+    "min": [
+     -3.6,
+     -1.05,
+     0.0
+    ],
+    "max": [
+     3.6,
+     1.05,
+     2.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     225,
+     214,
+     190
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Banc de pierre à pieds sculptés, trois places.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      225,
+      214,
+      190
+     ]
+    },
+    "b": {
+     "Pierre": [
+      196,
+      160,
+      136
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      7.2,
+      2.1,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -2.2,
+     0.0,
+     2.0
+    ],
+    "assise_2": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "assise_3": [
+     2.2,
+     0.0,
+     2.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "banc_pierre_LOD1.glb",
+     "triangles": 108
+    }
+   ]
+  },
+  {
+   "nom": "banc_bois",
+   "lot": 1,
+   "type": "banc",
+   "fichier": "banc_bois.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 484,
+    "Fer": 316,
+    "Bois": 168
+   },
+   "taille": [
+    6.61,
+    2.48,
+    4.03
+   ],
+   "emprise": {
+    "min": [
+     -3.31,
+     -1.09,
+     0.0
+    ],
+    "max": [
+     3.31,
+     1.39,
+     4.03
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     86,
+     83,
+     86
+    ],
+    "Bois": [
+     164,
+     128,
+     87
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Bois": "RF_bois"
+   },
+   "notes": "Banc à dossier : lattes de chêne sur piètements de fer.",
+   "habillages": {
+    "a": {
+     "Fer": [
+      86,
+      83,
+      86
+     ],
+     "Bois": [
+      164,
+      128,
+      87
+     ]
+    },
+    "b": {
+     "Fer": [
+      96,
+      82,
+      70
+     ],
+     "Bois": [
+      88,
+      112,
+      96
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      6.6,
+      2.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.1,
+      3.0
+     ],
+     "taille": [
+      6.6,
+      0.5,
+      2.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -2.2,
+     -0.1,
+     2.05
+    ],
+    "assise_2": [
+     0.0,
+     -0.1,
+     2.05
+    ],
+    "assise_3": [
+     2.2,
+     -0.1,
+     2.05
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "banc_bois_LOD1.glb",
+     "triangles": 180
+    }
+   ]
+  },
+  {
+   "nom": "etal_fruits",
+   "lot": 1,
+   "type": "etal",
+   "fichier": "etal_fruits.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2500,
+    "Bois": 988,
+    "Toile": 176,
+    "ToileB": 176,
+    "Marchandise": 1160
+   },
+   "taille": [
+    9.2,
+    6.32,
+    8.38
+   ],
+   "emprise": {
+    "min": [
+     -4.6,
+     -3.87,
+     0.0
+    ],
+    "max": [
+     4.6,
+     2.45,
+     8.38
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     163,
+     125,
+     84
+    ],
+    "Toile": [
+     195,
+     80,
+     64
+    ],
+    "ToileB": [
+     244,
+     228,
+     195
+    ],
+    "Marchandise": [
+     222,
+     184,
+     112
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "ToileB": "Fabric",
+    "Marchandise": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Étal de fruits et légumes sous auvent rayé.",
+   "habillages": {
+    "a": {
+     "Bois": [
+      163,
+      125,
+      84
+     ],
+     "Toile": [
+      195,
+      80,
+      64
+     ],
+     "ToileB": [
+      244,
+      228,
+      195
+     ],
+     "Marchandise": [
+      222,
+      184,
+      112
+     ]
+    },
+    "b": {
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Toile": [
+      70,
+      106,
+      148
+     ],
+     "ToileB": [
+      222,
+      198,
+      130
+     ],
+     "Marchandise": [
+      236,
+      236,
+      214
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.7,
+      1.5
+     ],
+     "taille": [
+      8.4,
+      2.7,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.9,
+      2.0,
+      4.0
+     ],
+     "taille": [
+      0.45,
+      0.45,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.9,
+      2.0,
+      4.0
+     ],
+     "taille": [
+      0.45,
+      0.45,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "vendeur": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "client": [
+     0.0,
+     -4.2,
+     0.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "etal_fruits_LOD1.glb",
+     "triangles": 1532
+    }
+   ]
+  },
+  {
+   "nom": "etal_etoffes",
+   "lot": 1,
+   "type": "etal",
+   "fichier": "etal_etoffes.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2212,
+    "Bois": 524,
+    "Toile": 176,
+    "ToileB": 176,
+    "Marchandise": 1336
+   },
+   "taille": [
+    9.2,
+    6.4,
+    8.38
+   ],
+   "emprise": {
+    "min": [
+     -4.6,
+     -3.95,
+     0.0
+    ],
+    "max": [
+     4.6,
+     2.45,
+     8.38
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     161,
+     122,
+     82
+    ],
+    "Toile": [
+     191,
+     80,
+     66
+    ],
+    "ToileB": [
+     241,
+     231,
+     201
+    ],
+    "Marchandise": [
+     242,
+     189,
+     160
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "ToileB": "Fabric",
+    "Marchandise": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Étal d'étoffes : rouleaux empilés et lés suspendus.",
+   "habillages": {
+    "a": {
+     "Bois": [
+      161,
+      122,
+      82
+     ],
+     "Toile": [
+      191,
+      80,
+      66
+     ],
+     "ToileB": [
+      241,
+      231,
+      201
+     ],
+     "Marchandise": [
+      242,
+      189,
+      160
+     ]
+    },
+    "b": {
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Toile": [
+      94,
+      132,
+      92
+     ],
+     "ToileB": [
+      224,
+      176,
+      120
+     ],
+     "Marchandise": [
+      236,
+      236,
+      214
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.7,
+      1.5
+     ],
+     "taille": [
+      8.4,
+      2.7,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.9,
+      2.0,
+      4.0
+     ],
+     "taille": [
+      0.45,
+      0.45,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.9,
+      2.0,
+      4.0
+     ],
+     "taille": [
+      0.45,
+      0.45,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "vendeur": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "client": [
+     0.0,
+     -4.2,
+     0.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "etal_etoffes_LOD1.glb",
+     "triangles": 1172
+    }
+   ]
+  },
+  {
+   "nom": "etal_poteries",
+   "lot": 1,
+   "type": "etal",
+   "fichier": "etal_poteries.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2366,
+    "Bois": 384,
+    "Toile": 176,
+    "ToileB": 176,
+    "Marchandise": 1630
+   },
+   "taille": [
+    9.2,
+    6.45,
+    8.38
+   ],
+   "emprise": {
+    "min": [
+     -4.6,
+     -4.0,
+     0.0
+    ],
+    "max": [
+     4.6,
+     2.45,
+     8.38
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     163,
+     123,
+     82
+    ],
+    "Toile": [
+     193,
+     83,
+     68
+    ],
+    "ToileB": [
+     246,
+     231,
+     199
+    ],
+    "Marchandise": [
+     215,
+     198,
+     163
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "ToileB": "Fabric",
+    "Marchandise": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Étal de potier : jarres, cruches, bols et étagère.",
+   "habillages": {
+    "a": {
+     "Bois": [
+      163,
+      123,
+      82
+     ],
+     "Toile": [
+      193,
+      83,
+      68
+     ],
+     "ToileB": [
+      246,
+      231,
+      199
+     ],
+     "Marchandise": [
+      215,
+      198,
+      163
+     ]
+    },
+    "b": {
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Toile": [
+      96,
+      130,
+      100
+     ],
+     "ToileB": [
+      214,
+      196,
+      160
+     ],
+     "Marchandise": [
+      236,
+      236,
+      214
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.7,
+      1.5
+     ],
+     "taille": [
+      8.4,
+      2.7,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.9,
+      2.0,
+      4.0
+     ],
+     "taille": [
+      0.45,
+      0.45,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.9,
+      2.0,
+      4.0
+     ],
+     "taille": [
+      0.45,
+      0.45,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "vendeur": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "client": [
+     0.0,
+     -4.2,
+     0.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "etal_poteries_LOD1.glb",
+     "triangles": 1408
+    }
+   ]
+  },
+  {
+   "nom": "panneau_affichage",
+   "lot": 1,
+   "type": "panneau",
+   "fichier": "panneau_affichage.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 1280,
+    "Pierre": 88,
+    "Bois": 880,
+    "Papier": 156,
+    "Fer": 156
+   },
+   "taille": [
+    8.2,
+    3.03,
+    9.89
+   ],
+   "emprise": {
+    "min": [
+     -4.1,
+     -1.52,
+     -1.0
+    ],
+    "max": [
+     4.1,
+     1.51,
+     8.89
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     176,
+     166,
+     147
+    ],
+    "Bois": [
+     160,
+     112,
+     74
+    ],
+    "Papier": [
+     224,
+     211,
+     175
+    ],
+    "Fer": [
+     80,
+     76,
+     78
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Papier": "SmoothPlastic",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Panneau d'avis couvert, feuilles sans texte (le jeu pose les annonces par-dessus : point `affiche`).",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      176,
+      166,
+      147
+     ],
+     "Bois": [
+      160,
+      112,
+      74
+     ],
+     "Papier": [
+      224,
+      211,
+      175
+     ],
+     "Fer": [
+      80,
+      76,
+      78
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Papier": [
+      214,
+      222,
+      214
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      7.2,
+      0.7,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "affiche": [
+     0.0,
+     -0.3,
+     4.7
+    ],
+    "lecteur": [
+     0.0,
+     -3.0,
+     0.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "panneau_affichage_LOD1.glb",
+     "triangles": 420
+    }
+   ]
+  },
+  {
+   "nom": "borne_pierre",
+   "lot": 2,
+   "type": "borne",
+   "fichier": "borne_pierre.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 288,
+    "Pierre": 212,
+    "Peint": 76
+   },
+   "taille": [
+    3.56,
+    3.05,
+    4.32
+   ],
+   "emprise": {
+    "min": [
+     -1.74,
+     -1.53,
+     -1.0
+    ],
+    "max": [
+     1.82,
+     1.52,
+     3.32
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     204,
+     195,
+     174
+    ],
+    "Peint": [
+     227,
+     216,
+     183
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Peint": "SmoothPlastic"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Borne de route à tête ronde, repère gravé (chevrons et pastille).",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      204,
+      195,
+      174
+     ],
+     "Peint": [
+      227,
+      216,
+      183
+     ]
+    },
+    "b": {
+     "Pierre": [
+      184,
+      146,
+      122
+     ],
+     "Peint": [
+      122,
+      168,
+      160
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      1.9,
+      1.3,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "borne_pierre_LOD1.glb",
+     "triangles": 208
+    }
+   ]
+  },
+  {
+   "nom": "poteau_indicateur",
+   "lot": 2,
+   "type": "panneau",
+   "fichier": "poteau_indicateur.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 480,
+    "Pierre": 60,
+    "Bois": 92,
+    "Fer": 96,
+    "Peint": 232
+   },
+   "taille": [
+    6.37,
+    6.05,
+    9.85
+   ],
+   "emprise": {
+    "min": [
+     -2.67,
+     -3.25,
+     -1.0
+    ],
+    "max": [
+     3.7,
+     2.8,
+     8.85
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     158,
+     146,
+     127
+    ],
+    "Bois": [
+     187,
+     141,
+     93
+    ],
+    "Fer": [
+     77,
+     76,
+     81
+    ],
+    "Peint": [
+     254,
+     236,
+     193
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Peint": "SmoothPlastic"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Trois flèches à pictogrammes (maison, montagne, eau) : tourner chaque direction au manifeste (`fleches`).",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      158,
+      146,
+      127
+     ],
+     "Bois": [
+      187,
+      141,
+      93
+     ],
+     "Fer": [
+      77,
+      76,
+      81
+     ],
+     "Peint": [
+      254,
+      236,
+      193
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ],
+     "Peint": [
+      214,
+      160,
+      86
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.2
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      8.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "fleches": [
+    {
+     "pictogramme": "maison",
+     "angle": 0,
+     "hauteur": 7.4
+    },
+    {
+     "pictogramme": "montagne",
+     "angle": 140,
+     "hauteur": 6.1
+    },
+    {
+     "pictogramme": "eau",
+     "angle": -115,
+     "hauteur": 4.8
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "poteau_indicateur_LOD1.glb",
+     "triangles": 396
+    }
+   ]
+  },
+  {
+   "nom": "abri_voyageur",
+   "lot": 2,
+   "type": "abri",
+   "fichier": "abri_voyageur.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 1968,
+    "Pierre": 176,
+    "Bois": 1528,
+    "Fer": 244,
+    "Glow": 20
+   },
+   "taille": [
+    13.6,
+    8.67,
+    12.09
+   ],
+   "emprise": {
+    "min": [
+     -6.8,
+     -4.32,
+     -1.0
+    ],
+    "max": [
+     6.8,
+     4.34,
+     11.09
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     168,
+     158,
+     140
+    ],
+    "Bois": [
+     157,
+     112,
+     75
+    ],
+    "Fer": [
+     85,
+     83,
+     87
+    ],
+    "Glow": [
+     222,
+     162,
+     83
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Abri de relais : banc, demi-cloisons, toit de bardeaux et lanterne.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      168,
+      158,
+      140
+     ],
+     "Bois": [
+      157,
+      112,
+      75
+     ],
+     "Fer": [
+      85,
+      83,
+      87
+     ],
+     "Glow": [
+      222,
+      162,
+      83
+     ]
+    },
+    "b": {
+     "Pierre": [
+      164,
+      170,
+      180
+     ],
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ],
+     "Glow": [
+      196,
+      224,
+      196
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      3.05,
+      4.2
+     ],
+     "taille": [
+      11.8,
+      0.5,
+      8.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      0.0,
+      1.9
+     ],
+     "taille": [
+      0.5,
+      6.0,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      -3.0,
+      4.2
+     ],
+     "taille": [
+      0.65,
+      0.65,
+      8.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      0.0,
+      1.9
+     ],
+     "taille": [
+      0.5,
+      6.0,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      -3.0,
+      4.2
+     ],
+     "taille": [
+      0.65,
+      0.65,
+      8.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      2.05,
+      1.0
+     ],
+     "taille": [
+      10.4,
+      1.5,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      9.4
+     ],
+     "taille": [
+      13.4,
+      8.2,
+      0.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -3.2,
+     1.9,
+     2.05
+    ],
+    "assise_2": [
+     0.0,
+     1.9,
+     2.05
+    ],
+    "assise_3": [
+     3.2,
+     1.9,
+     2.05
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -3.0,
+      6.39
+     ],
+     "couleur": [
+      255,
+      188,
+      110
+     ],
+     "portee": 18,
+     "intensite": 1.1
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "abri_voyageur_LOD1.glb",
+     "triangles": 768
+    }
+   ]
+  },
+  {
+   "nom": "abreuvoir",
+   "lot": 2,
+   "type": "abreuvoir",
+   "fichier": "abreuvoir.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 580,
+    "Pierre": 396,
+    "Eau": 56,
+    "Bois": 64,
+    "Fer": 64
+   },
+   "taille": [
+    8.86,
+    2.88,
+    5.9
+   ],
+   "emprise": {
+    "min": [
+     -5.05,
+     -1.44,
+     -1.0
+    ],
+    "max": [
+     3.81,
+     1.44,
+     4.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     232,
+     218,
+     189
+    ],
+    "Eau": [
+     106,
+     171,
+     189
+    ],
+    "Bois": [
+     138,
+     100,
+     67
+    ],
+    "Fer": [
+     75,
+     73,
+     77
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Eau": "Glass",
+    "Bois": "Wood",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Auge de pierre alimentée par un bec de bois.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      232,
+      218,
+      189
+     ],
+     "Eau": [
+      106,
+      171,
+      189
+     ],
+     "Bois": [
+      138,
+      100,
+      67
+     ],
+     "Fer": [
+      75,
+      73,
+      77
+     ]
+    },
+    "b": {
+     "Pierre": [
+      184,
+      146,
+      122
+     ],
+     "Eau": [
+      96,
+      160,
+      150
+     ],
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.25
+     ],
+     "taille": [
+      7.6,
+      2.9,
+      2.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.5,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "abreuvoir_LOD1.glb",
+     "triangles": 234
+    }
+   ]
+  },
+  {
+   "nom": "tas_de_bois",
+   "lot": 2,
+   "type": "tas_bois",
+   "fichier": "tas_de_bois.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2374,
+    "Bois": 2362,
+    "Fer": 12
+   },
+   "taille": [
+    9.93,
+    4.92,
+    4.33
+   ],
+   "emprise": {
+    "min": [
+     -3.83,
+     -3.21,
+     0.0
+    ],
+    "max": [
+     6.1,
+     1.71,
+     4.33
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     207,
+     165,
+     113
+    ],
+    "Fer": [
+     75,
+     74,
+     78
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Bûches empilées entre pieux, billot et hache.",
+   "habillages": {
+    "a": {
+     "Bois": [
+      207,
+      165,
+      113
+     ],
+     "Fer": [
+      75,
+      74,
+      78
+     ]
+    },
+    "b": {
+     "Bois": [
+      150,
+      130,
+      112
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.1
+     ],
+     "taille": [
+      7.6,
+      3.1,
+      4.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.9,
+      -1.2,
+      0.7
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "tas_de_bois_LOD1.glb",
+     "triangles": 544
+    }
+   ]
+  },
+  {
+   "nom": "charrette",
+   "lot": 2,
+   "type": "charrette",
+   "fichier": "charrette.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2490,
+    "Bois": 1314,
+    "Fer": 636,
+    "ToileB": 540
+   },
+   "taille": [
+    6.6,
+    11.74,
+    5.3
+   ],
+   "emprise": {
+    "min": [
+     -3.3,
+     -7.63,
+     0.0
+    ],
+    "max": [
+     3.3,
+     4.11,
+     5.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     174,
+     147,
+     103
+    ],
+    "Fer": [
+     76,
+     75,
+     80
+    ],
+    "ToileB": [
+     192,
+     163,
+     115
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "ToileB": "Fabric"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Charrette à bras dételée, chargée de sacs ; brancards posés sur une chambrière.",
+   "habillages": {
+    "a": {
+     "Bois": [
+      174,
+      147,
+      103
+     ],
+     "Fer": [
+      76,
+      75,
+      80
+     ],
+     "ToileB": [
+      192,
+      163,
+      115
+     ]
+    },
+    "b": {
+     "Bois": [
+      120,
+      130,
+      120
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ],
+     "ToileB": [
+      172,
+      150,
+      118
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.4,
+      2.8
+     ],
+     "taille": [
+      6.0,
+      7.8,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -5.4,
+      2.0
+     ],
+     "taille": [
+      3.2,
+      4.0,
+      0.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "charrette_LOD1.glb",
+     "triangles": 1420
+    }
+   ]
+  },
+  {
+   "nom": "barriere_champ",
+   "lot": 2,
+   "type": "barriere",
+   "fichier": "barriere_champ.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 264,
+    "Bois": 108,
+    "Fer": 156
+   },
+   "taille": [
+    10.09,
+    1.04,
+    5.58
+   ],
+   "emprise": {
+    "min": [
+     -5.05,
+     -0.56,
+     -1.0
+    ],
+    "max": [
+     5.04,
+     0.48,
+     4.58
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     181,
+     137,
+     91
+    ],
+    "Fer": [
+     84,
+     80,
+     83
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Travée de 10 studs (x = -5 à 5), à répéter : un poteau à gauche seulement.",
+   "habillages": {
+    "a": {
+     "Bois": [
+      181,
+      137,
+      91
+     ],
+     "Fer": [
+      84,
+      80,
+      83
+     ]
+    },
+    "b": {
+     "Bois": [
+      176,
+      164,
+      146
+     ],
+     "Fer": [
+      88,
+      100,
+      92
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      10.0,
+      0.9,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "raccords": [
+    [
+     -5,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "barriere_champ_LOD1.glb",
+     "triangles": 124
+    }
+   ]
+  },
+  {
+   "nom": "muret_travee",
+   "lot": 2,
+   "type": "muret",
+   "fichier": "muret_travee.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 2288,
+    "Pierre": 2288
+   },
+   "taille": [
+    16.0,
+    2.06,
+    4.66
+   ],
+   "emprise": {
+    "min": [
+     -8.0,
+     -1.04,
+     -1.0
+    ],
+    "max": [
+     8.0,
+     1.02,
+     3.66
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     209,
+     199,
+     178
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Muret de pierres sèches, travée de 16 (x = -8 à 8), hauteur 3,4.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      209,
+      199,
+      178
+     ]
+    },
+    "b": {
+     "Pierre": [
+      176,
+      150,
+      128
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.7
+     ],
+     "taille": [
+      16.0,
+      1.9,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "raccords": [
+    [
+     -8,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "muret_travee_LOD1.glb",
+     "triangles": 624
+    }
+   ]
+  },
+  {
+   "nom": "muret_angle",
+   "lot": 2,
+   "type": "muret",
+   "fichier": "muret_angle.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 1200,
+    "Pierre": 1200
+   },
+   "taille": [
+    5.14,
+    5.0,
+    4.94
+   ],
+   "emprise": {
+    "min": [
+     -4.0,
+     -1.0,
+     -1.0
+    ],
+    "max": [
+     1.14,
+     4.0,
+     3.94
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     207,
+     197,
+     176
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Angle à 90 degrés : entrée en x = -4, sortie en y = 4.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      207,
+      197,
+      176
+     ]
+    },
+    "b": {
+     "Pierre": [
+      176,
+      150,
+      128
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -1.55,
+      0.0,
+      1.7
+     ],
+     "taille": [
+      4.9,
+      1.9,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      2.45,
+      1.7
+     ],
+     "taille": [
+      1.9,
+      3.1,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "raccords": [
+    [
+     -4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "muret_angle_LOD1.glb",
+     "triangles": 336
+    }
+   ]
+  },
+  {
+   "nom": "muret_bout",
+   "lot": 2,
+   "type": "muret",
+   "fichier": "muret_bout.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 452,
+    "Pierre": 452
+   },
+   "taille": [
+    5.14,
+    3.18,
+    5.35
+   ],
+   "emprise": {
+    "min": [
+     -2.0,
+     -1.8,
+     -1.0
+    ],
+    "max": [
+     3.14,
+     1.38,
+     4.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     205,
+     197,
+     176
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Bout de muret : raccord en x = -2, grosse pierre dressée à l'extrémité.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      205,
+      197,
+      176
+     ]
+    },
+    "b": {
+     "Pierre": [
+      176,
+      150,
+      128
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.2,
+      0.0,
+      1.7
+     ],
+     "taille": [
+      4.4,
+      2.0,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "raccords": [
+    [
+     -2,
+     0,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "muret_bout_LOD1.glb",
+     "triangles": 164
+    }
+   ]
+  },
+  {
+   "nom": "autel_route",
+   "lot": 2,
+   "type": "autel",
+   "fichier": "autel_route.glb",
+   "facade": "-Y",
+   "enterre": 1.0,
+   "triangles": {
+    "total": 1470,
+    "Pierre": 756,
+    "Bois": 456,
+    "Toile": 226,
+    "Glow": 32
+   },
+   "taille": [
+    4.1,
+    3.41,
+    8.29
+   ],
+   "emprise": {
+    "min": [
+     -2.05,
+     -1.65,
+     -1.0
+    ],
+    "max": [
+     2.05,
+     1.76,
+     7.29
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     216,
+     206,
+     183
+    ],
+    "Bois": [
+     163,
+     97,
+     70
+    ],
+    "Toile": [
+     165,
+     68,
+     55
+    ],
+    "Glow": [
+     217,
+     161,
+     84
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Bois": "Wood",
+    "Toile": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois"
+   },
+   "notes": "Petit autel de bord de route : niche, anneau à la graine (motif inventé), offrandes.",
+   "habillages": {
+    "a": {
+     "Pierre": [
+      216,
+      206,
+      183
+     ],
+     "Bois": [
+      163,
+      97,
+      70
+     ],
+     "Toile": [
+      165,
+      68,
+      55
+     ],
+     "Glow": [
+      217,
+      161,
+      84
+     ]
+    },
+    "b": {
+     "Pierre": [
+      184,
+      146,
+      122
+     ],
+     "Bois": [
+      108,
+      82,
+      66
+     ],
+     "Toile": [
+      92,
+      140,
+      132
+     ],
+     "Glow": [
+      196,
+      224,
+      196
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.6
+     ],
+     "taille": [
+      3.4,
+      2.6,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "priere": [
+     0.0,
+     -3.0,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.6,
+      -0.6,
+      4.0
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 10,
+     "intensite": 0.8
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "autel_route_LOD1.glb",
+     "triangles": 620
+    }
+   ]
+  },
+  {
+   "nom": "tonneaux_caisses",
+   "lot": 2,
+   "type": "decor",
+   "fichier": "tonneaux_caisses.glb",
+   "facade": "-Y",
+   "enterre": 0.0,
+   "triangles": {
+    "total": 2198,
+    "Bois": 1006,
+    "Fer": 1056,
+    "ToileB": 136
+   },
+   "taille": [
+    7.12,
+    4.47,
+    4.34
+   ],
+   "emprise": {
+    "min": [
+     -3.53,
+     -2.24,
+     0.0
+    ],
+    "max": [
+     3.59,
+     2.23,
+     4.34
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     175,
+     150,
+     106
+    ],
+    "Fer": [
+     83,
+     81,
+     85
+    ],
+    "ToileB": [
+     182,
+     159,
+     114
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "ToileB": "Fabric"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Groupe de tonneaux, caisses et sac.",
+   "habillages": {
+    "a": {
+     "Bois": [
+      175,
+      150,
+      106
+     ],
+     "Fer": [
+      83,
+      81,
+      85
+     ],
+     "ToileB": [
+      182,
+      159,
+      114
+     ]
+    },
+    "b": {
+     "Bois": [
+      108,
+      92,
+      82
+     ],
+     "Fer": [
+      150,
+      110,
+      70
+     ],
+     "ToileB": [
+      156,
+      168,
+      140
+     ]
+    }
+   },
+   "collisions": [
+    {
+     "centre": [
+      -2.0,
+      0.5,
+      1.35
+     ],
+     "taille": [
+      1.89,
+      1.89,
+      2.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.1,
+      1.2,
+      1.23
+     ],
+     "taille": [
+      1.71,
+      1.71,
+      2.45
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.3,
+      0.6,
+      0.95
+     ],
+     "taille": [
+      2.3,
+      2.2,
+      1.9
+     ],
+     "rot_z": 8.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.2,
+      0.7,
+      2.6
+     ],
+     "taille": [
+      1.6,
+      1.6,
+      1.4
+     ],
+     "rot_z": -16.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.9,
+      -1.2,
+      0.6
+     ],
+     "taille": [
+      1.7,
+      1.5,
+      1.2
+     ],
+     "rot_z": -9.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.05,
+      0.85,
+      3.49
+     ],
+     "taille": [
+      1.3,
+      1.3,
+      1.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.6,
+      -1.3,
+      0.8
+     ],
+     "taille": [
+      1.6,
+      1.6,
+      1.6
+     ],
+     "rot_z": 25.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "tonneaux_caisses_LOD1.glb",
+     "triangles": 836
+    }
+   ]
+  }
+ ]
+}

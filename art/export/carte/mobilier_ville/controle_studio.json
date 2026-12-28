@@ -1,0 +1,314 @@
+{
+ "abreuvoir": {
+  "pieces": 4,
+  "triangles": 580,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "abreuvoir_LOD1": {
+  "pieces": 4,
+  "triangles": 234,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "abri_voyageur": {
+  "pieces": 4,
+  "triangles": 1968,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "abri_voyageur_LOD1": {
+  "pieces": 4,
+  "triangles": 768,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "autel_route": {
+  "pieces": 4,
+  "triangles": 1470,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "autel_route_LOD1": {
+  "pieces": 4,
+  "triangles": 620,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "banc_bois": {
+  "pieces": 2,
+  "triangles": 484,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "banc_bois_LOD1": {
+  "pieces": 2,
+  "triangles": 180,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "banc_pierre": {
+  "pieces": 1,
+  "triangles": 524,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "banc_pierre_LOD1": {
+  "pieces": 1,
+  "triangles": 108,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "barriere_champ": {
+  "pieces": 2,
+  "triangles": 264,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "barriere_champ_LOD1": {
+  "pieces": 1,
+  "triangles": 124,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "borne_pierre": {
+  "pieces": 2,
+  "triangles": 288,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "borne_pierre_LOD1": {
+  "pieces": 2,
+  "triangles": 208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "charrette": {
+  "pieces": 3,
+  "triangles": 2490,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "charrette_LOD1": {
+  "pieces": 3,
+  "triangles": 1420,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "etal_etoffes": {
+  "pieces": 4,
+  "triangles": 2212,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "etal_etoffes_LOD1": {
+  "pieces": 4,
+  "triangles": 1172,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "etal_fruits": {
+  "pieces": 4,
+  "triangles": 2500,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "etal_fruits_LOD1": {
+  "pieces": 4,
+  "triangles": 1532,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "etal_poteries": {
+  "pieces": 4,
+  "triangles": 2366,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "etal_poteries_LOD1": {
+  "pieces": 4,
+  "triangles": 1408,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fontaine_murale": {
+  "pieces": 3,
+  "triangles": 1908,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fontaine_murale_LOD1": {
+  "pieces": 3,
+  "triangles": 778,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fontaine_vasques": {
+  "pieces": 2,
+  "triangles": 2660,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fontaine_vasques_LOD1": {
+  "pieces": 2,
+  "triangles": 832,
+  "envers": 0.0019,
+  "erreurs": []
+ },
+ "lampadaire_pierre_fer": {
+  "pieces": 3,
+  "triangles": 732,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "lampadaire_pierre_fer_LOD1": {
+  "pieces": 3,
+  "triangles": 406,
+  "envers": 0.0024,
+  "erreurs": []
+ },
+ "lanterne_bois": {
+  "pieces": 4,
+  "triangles": 484,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "lanterne_bois_LOD1": {
+  "pieces": 4,
+  "triangles": 320,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "lanterne_murale": {
+  "pieces": 2,
+  "triangles": 552,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "lanterne_murale_LOD1": {
+  "pieces": 2,
+  "triangles": 222,
+  "envers": 0.0026,
+  "erreurs": []
+ },
+ "muret_angle": {
+  "pieces": 1,
+  "triangles": 1200,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_angle_LOD1": {
+  "pieces": 1,
+  "triangles": 336,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "muret_bout": {
+  "pieces": 1,
+  "triangles": 452,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_bout_LOD1": {
+  "pieces": 1,
+  "triangles": 164,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_travee": {
+  "pieces": 1,
+  "triangles": 2288,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "muret_travee_LOD1": {
+  "pieces": 1,
+  "triangles": 624,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "panneau_affichage": {
+  "pieces": 4,
+  "triangles": 1280,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "panneau_affichage_LOD1": {
+  "pieces": 3,
+  "triangles": 420,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "poteau_indicateur": {
+  "pieces": 4,
+  "triangles": 480,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poteau_indicateur_LOD1": {
+  "pieces": 3,
+  "triangles": 396,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "puits_couvert": {
+  "pieces": 4,
+  "triangles": 1854,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "puits_couvert_LOD1": {
+  "pieces": 4,
+  "triangles": 680,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "statue_gardien": {
+  "pieces": 2,
+  "triangles": 2296,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "statue_gardien_LOD1": {
+  "pieces": 2,
+  "triangles": 772,
+  "envers": 0.0037,
+  "erreurs": []
+ },
+ "statue_musicienne": {
+  "pieces": 2,
+  "triangles": 2334,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "statue_musicienne_LOD1": {
+  "pieces": 2,
+  "triangles": 780,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "tas_de_bois": {
+  "pieces": 2,
+  "triangles": 2374,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tas_de_bois_LOD1": {
+  "pieces": 2,
+  "triangles": 544,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tonneaux_caisses": {
+  "pieces": 3,
+  "triangles": 2198,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tonneaux_caisses_LOD1": {
+  "pieces": 3,
+  "triangles": 836,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

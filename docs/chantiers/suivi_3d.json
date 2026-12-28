@@ -1,6 +1,44 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Mobilier de ville et bords de route : 26 modèles",
+  "domaine": "mobilier_ville",
+  "modeles": [
+   "fontaine_vasques",
+   "fontaine_murale",
+   "puits_couvert",
+   "statue_gardien",
+   "statue_musicienne",
+   "lampadaire_pierre_fer",
+   "lanterne_murale",
+   "lanterne_bois",
+   "banc_pierre",
+   "banc_bois",
+   "etal_fruits",
+   "etal_etoffes",
+   "etal_poteries",
+   "panneau_affichage",
+   "borne_pierre",
+   "poteau_indicateur",
+   "abri_voyageur",
+   "abreuvoir",
+   "tas_de_bois",
+   "charrette",
+   "barriere_champ",
+   "muret_travee",
+   "muret_angle",
+   "muret_bout",
+   "autel_route",
+   "tonneaux_caisses"
+  ],
+  "apercus": [
+   "mobilier_ville.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Feuillancre : maisons, arbres-piliers, auberge et passerelles",
   "domaine": "feuillancre",
   "modeles": [
