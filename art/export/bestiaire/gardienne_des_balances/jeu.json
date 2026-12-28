@@ -1,0 +1,17 @@
+{
+ "id": "gardienne_des_balances",
+ "morphotype": "Flottant",
+ "taille": 8,
+ "rang": "elite",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

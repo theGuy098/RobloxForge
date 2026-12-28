@@ -1,0 +1,18 @@
+{
+ "id": "dragon_roi_des_cimes",
+ "morphotype": "BipedeBestial",
+ "taille": 15,
+ "rang": "boss",
+ "style": {
+  "m1": "griffes",
+  "allure": "lourd",
+  "cone": {
+   "variante": "souffle",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "bond",
+   "effet": "etourdit"
+  }
+ }
+}

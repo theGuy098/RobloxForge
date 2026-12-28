@@ -2148,5 +2148,969 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "liche_boreale",
+  "nom": "LICHE BORÉALE",
+  "region": "Couronne Blanche",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 7.5,
+  "triangles": 8077,
+  "pieces": 16,
+  "animations": [],
+  "style": {
+   "m1": "crachat",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "gel"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_de_givre",
+  "nom": "DRAGON DE GIVRE-CIME",
+  "region": "Couronne Blanche",
+  "rang": "legendaire",
+  "morphotype": "Volant",
+  "hauteur": 9,
+  "triangles": 7156,
+  "pieces": 14,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "gel"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_roi_des_cimes",
+  "nom": "ORAGEON, ROI DES CIMES",
+  "region": "Steppes d'Ocre et cimes",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 15,
+  "triangles": 13504,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond",
+    "effet": "etourdit"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "kitsune_sakura",
+  "nom": "KITSUNE SAKURA",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 8,
+  "triangles": 9604,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "balayage",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "roi_givre",
+  "nom": "VALGRIM",
+  "region": "Couronne Blanche",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 12,
+  "triangles": 9384,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "gel"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "gel"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "hydre_des_roseaux",
+  "nom": "HYDRE DES ROSEAUX",
+  "region": "Basses-Fanges",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 6,
+  "triangles": 5724,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "passeur_sans_rive",
+  "nom": "PASSEUR SANS RIVE",
+  "region": "Basses-Fanges",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 6.5,
+  "triangles": 7315,
+  "pieces": 8,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "mere_des_bourbiers",
+  "nom": "MORVRANE, MÈRE DES BOURBIERS",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 11,
+  "triangles": 12668,
+  "pieces": 19,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "comte_nocturne",
+  "nom": "COMTE NOCTURNE",
+  "region": "Basses-Fanges",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 9,
+  "triangles": 6979,
+  "pieces": 22,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_forge",
+  "nom": "IGNAROK",
+  "region": "Terres de Braise",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 14,
+  "triangles": 11432,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "coup_queue",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "montagne_eveillee",
+  "nom": "VULKRAGOR, LA MONTAGNE ÉVEILLÉE",
+  "region": "Terres de Braise",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 11.5,
+  "triangles": 10816,
+  "pieces": 33,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "colosse_ensable",
+  "nom": "COLOSSE ENSABLÉ",
+  "region": "Mer de Sable",
+  "rang": "elite",
+  "morphotype": "Bipede",
+  "hauteur": 8.5,
+  "triangles": 6943,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "chronovore",
+  "nom": "CHRONOVORE",
+  "region": "Mer de Sable",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 13,
+  "triangles": 12009,
+  "pieces": 36,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "standard",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "requin_cuirasse",
+  "nom": "REQUIN-CUIRASSÉ BRISE-COQUE",
+  "region": "Côte des Brisants",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 6.5,
+  "triangles": 5764,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "murene_des_epaves",
+  "nom": "MURÈNE DES ÉPAVES",
+  "region": "Côte des Brisants",
+  "rang": "rare",
+  "morphotype": "Serpentiforme",
+  "hauteur": 6,
+  "triangles": 5462,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "leviathan_couronne",
+  "nom": "THALASSOR",
+  "region": "Côte des Brisants",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 13,
+  "triangles": 10905,
+  "pieces": 13,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "souverain_des_fosses",
+  "nom": "ABYSSARQUE NÉRËON",
+  "region": "Côte des Brisants",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 14.5,
+  "triangles": 14529,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gargouillon_dombre",
+  "nom": "GARGOUILLON D’OMBRE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "commun",
+  "morphotype": "Flottant",
+  "hauteur": 3,
+  "triangles": 3887,
+  "pieces": 6,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "tremblant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "heraut_du_vide",
+  "nom": "HÉRAUT DU VIDE XAL’THUUN",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 15.5,
+  "triangles": 13991,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "archonte_solaire",
+  "nom": "ARCHONTE SOLMIRA, L’AUBE JUGEUSE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 14,
+  "triangles": 12261,
+  "pieces": 23,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "dragon_astral",
+  "nom": "DRAGON ASTRAL NYXAR",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "legendaire",
+  "morphotype": "Serpentiforme",
+  "hauteur": 9.5,
+  "triangles": 8745,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "coffre_mimique",
+  "nom": "MIMIQUE FESTIVE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "rare",
+  "morphotype": "Quadrupede",
+  "hauteur": 5,
+  "triangles": 5626,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "grimoire_vorace",
+  "nom": "GRIMOIRE VORACE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 4846,
+  "pieces": 10,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "saignement"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "armure_vide",
+  "nom": "ARMURE VIDE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Bipede",
+  "hauteur": 8,
+  "triangles": 6279,
+  "pieces": 26,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gargouille_vitrail",
+  "nom": "GARGOUILLE VITRAIL",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Volant",
+  "hauteur": 8,
+  "triangles": 8368,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "belouga_des_nuees",
+  "nom": "BÉLOUGA DES NUÉES",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "commun",
+  "morphotype": "Flottant",
+  "hauteur": 4.5,
+  "triangles": 3195,
+  "pieces": 7,
+  "animations": [],
+  "style": {
+   "m1": "coup_queue",
+   "allure": "glissant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "parasite_orbital",
+  "nom": "PARASITE ORBITAL",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "legendaire",
+  "morphotype": "Bipede",
+  "hauteur": 9,
+  "triangles": 8770,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "poison"
+   },
+   "charge": {
+    "variante": "bond"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scaramecanique",
+  "nom": "SCARAMÉCANIQUE",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Hexapode",
+  "hauteur": 6,
+  "triangles": 5926,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "corne",
+   "allure": "trot",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tortue_cite",
+  "nom": "TITANOTORTUE BABYLONE",
+  "region": "Verte Démesure",
+  "rang": "boss",
+  "morphotype": "Quadrupede",
+  "hauteur": 14,
+  "triangles": 12509,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "roulade"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sentinelle_astrolabe",
+  "nom": "SENTINELLE ASTROLABE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 6.5,
+  "triangles": 5580,
+  "pieces": 11,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "cherubin_mecanique",
+  "nom": "CHÉRUBIN MÉCANIQUE",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "commun",
+  "morphotype": "Volant",
+  "hauteur": 4.5,
+  "triangles": 3796,
+  "pieces": 17,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "bondissant",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "demon_general",
+  "nom": "SHOGUN RAIJIN-ONI",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "BipedeBestial",
+  "hauteur": 12,
+  "triangles": 11909,
+  "pieces": 25,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "devoreur_de_mondes",
+  "nom": "VORAXIS",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 15,
+  "triangles": 12391,
+  "pieces": 19,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "glissant",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "attire"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "sablier_errant",
+  "nom": "SABLIER ERRANT",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 6,
+  "triangles": 5002,
+  "pieces": 6,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "jet",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "scribe_constelle",
+  "nom": "SCRIBE CONSTELLÉ",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "rare",
+  "morphotype": "Flottant",
+  "hauteur": 7,
+  "triangles": 4675,
+  "pieces": 11,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "tisseuse_de_reves",
+  "nom": "LA TISSEUSE DE RÊVES",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 13,
+  "triangles": 10371,
+  "pieces": 9,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "attrape",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "lion_solaire",
+  "nom": "LION SOLAIRE AURION",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "elite",
+  "morphotype": "Quadrupede",
+  "hauteur": 5.5,
+  "triangles": 5120,
+  "pieces": 28,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "standard",
+   "cone": {
+    "variante": "cri",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "gardienne_des_balances",
+  "nom": "GARDIENNE DES BALANCES",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "elite",
+  "morphotype": "Flottant",
+  "hauteur": 8,
+  "triangles": 7469,
+  "pieces": 13,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "glissant",
+   "cone": {
+    "variante": "onde",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "seraphel",
+  "nom": "SÉRAPHEL",
+  "region": "Grande Bibliothèque, Cathédrale et cryptes",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 12,
+  "triangles": 13311,
+  "pieces": 21,
+  "animations": [],
+  "style": {
+   "m1": "griffes",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "id": "souverain_des_etoiles",
+  "nom": "ASTRALIS",
+  "region": "Confins Brisés et Fêlure",
+  "rang": "boss",
+  "morphotype": "Bipede",
+  "hauteur": 13,
+  "triangles": 13885,
+  "pieces": 31,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "rayon",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "27/12",
+  "note": ""
  }
 ]

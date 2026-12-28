@@ -1,0 +1,23 @@
+{
+ "id": "sablier_errant",
+ "morphotype": "Flottant",
+ "rang": "elite",
+ "hauteur": 6,
+ "triangles": 5002,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [-0.0353, 3.0691, 0.0], "c0": [-0.0353, 3.0691, 0.0]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [-0.0353, 3.0691, -0.4934], "c0": [0.0, 0.0, -0.4934]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.3676, 3.7599, 0.0987], "c0": [-1.3323, 0.6908, 0.0987]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.2969, 3.7599, 0.0987], "c0": [1.3322, 0.6908, 0.0987]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_sablier_errant__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 393, "materiau": "SmoothPlastic", "texture": "sablier_errant.png", "centre": [2.0125, 2.9935, -0.3805], "taille": [2.2189, 2.8394, 1.5445]},
+  {"nom": "Monstre_sablier_errant__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 393, "materiau": "SmoothPlastic", "texture": "sablier_errant.png", "centre": [-2.0478, 2.9935, -0.3892], "taille": [2.1482, 2.8394, 1.5619]},
+  {"nom": "Monstre_sablier_errant__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 3740, "materiau": "SmoothPlastic", "texture": "sablier_errant.png", "centre": [-0.2228, 3.0, 0.0], "taille": [4.2237, 6.0, 3.3331]},
+  {"nom": "Monstre_sablier_errant__Tete__lueur_blanc", "articulation": "Tete", "role": "lueur_blanc", "triangles": 36, "materiau": "Neon", "couleur": [255, 244, 214], "centre": [-0.213, 3.2368, -0.977], "taille": [0.1776, 0.1538, 0.0789]},
+  {"nom": "Monstre_sablier_errant__Tete__lueur_iris", "articulation": "Tete", "role": "lueur_iris", "triangles": 48, "materiau": "Neon", "couleur": [181, 133, 232], "centre": [-0.0353, 3.0691, -0.8289], "taille": [0.7509, 0.7509, 0.2763]},
+  {"nom": "Monstre_sablier_errant__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 392, "materiau": "SmoothPlastic", "texture": "sablier_errant.png", "centre": [-0.0353, 3.151, -0.4342], "taille": [1.9318, 1.5306, 1.1645]}
+ ]
+}

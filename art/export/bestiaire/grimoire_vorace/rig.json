@@ -1,0 +1,27 @@
+{
+ "id": "grimoire_vorace",
+ "morphotype": "Flottant",
+ "rang": "rare",
+ "hauteur": 7,
+ "triangles": 4846,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 3.5245, 1.1506], "c0": [0.0, 3.5245, 1.1506]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 3.5245, 1.1506], "c0": [0.0, 0.0, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-3.5583, 2.6349, -0.8064], "c0": [-3.5583, -0.8896, -1.957]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [3.5583, 2.6349, -0.8064], "c0": [3.5583, -0.8896, -1.957]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_grimoire_vorace__BrasD__lueur_violet", "articulation": "BrasD", "role": "lueur_violet", "triangles": 165, "materiau": "Neon", "couleur": [138, 92, 255], "centre": [3.4351, 2.9652, -0.9282], "taille": [1.556, 2.2847, 1.3527]},
+  {"nom": "Monstre_grimoire_vorace__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 460, "materiau": "SmoothPlastic", "texture": "grimoire_vorace.png", "centre": [3.472, 2.978, -0.862], "taille": [1.6804, 2.3179, 1.1842]},
+  {"nom": "Monstre_grimoire_vorace__BrasG__lueur_violet", "articulation": "BrasG", "role": "lueur_violet", "triangles": 165, "materiau": "Neon", "couleur": [138, 92, 255], "centre": [-3.4351, 2.9652, -0.9282], "taille": [1.556, 2.2847, 1.3527]},
+  {"nom": "Monstre_grimoire_vorace__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 460, "materiau": "SmoothPlastic", "texture": "grimoire_vorace.png", "centre": [-3.472, 2.978, -0.862], "taille": [1.6804, 2.3179, 1.1842]},
+  {"nom": "Monstre_grimoire_vorace__Corps__lueur_violet", "articulation": "Corps", "role": "lueur_violet", "triangles": 36, "materiau": "Neon", "couleur": [138, 92, 255], "centre": [0.0, 1.9533, 0.3326], "taille": [0.3025, 0.2619, 0.3025]},
+  {"nom": "Monstre_grimoire_vorace__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 2306, "materiau": "SmoothPlastic", "texture": "grimoire_vorace.png", "centre": [0.168, 3.5, 0.0], "taille": [6.9266, 7.0, 4.0232]},
+  {"nom": "Monstre_grimoire_vorace__Tete__lueur_blanc", "articulation": "Tete", "role": "lueur_blanc", "triangles": 36, "materiau": "Neon", "couleur": [255, 246, 224], "centre": [-0.1779, 5.7762, -1.4535], "taille": [0.1601, 0.1387, 0.0712]},
+  {"nom": "Monstre_grimoire_vorace__Tete__lueur_iris", "articulation": "Tete", "role": "lueur_iris", "triangles": 48, "materiau": "Neon", "couleur": [180, 140, 255], "centre": [0.0, 5.5802, -1.1516], "taille": [0.9565, 0.8829, 0.427]},
+  {"nom": "Monstre_grimoire_vorace__Tete__lueur_violet", "articulation": "Tete", "role": "lueur_violet", "triangles": 76, "materiau": "Neon", "couleur": [138, 92, 255], "centre": [0.0, 5.4382, -0.4583], "taille": [0.618, 0.947, 1.8842]},
+  {"nom": "Monstre_grimoire_vorace__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1094, "materiau": "SmoothPlastic", "texture": "grimoire_vorace.png", "centre": [0.0, 5.1932, 0.0404], "taille": [5.7644, 3.2834, 3.304]}
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "halle_des_echos": {
+  "pieces": 8,
+  "triangles": 32544,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "halle_des_echos_LOD1": {
+  "pieces": 7,
+  "triangles": 11228,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "halle_des_echos_LOD2": {
+  "pieces": 6,
+  "triangles": 4500,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "halle_des_echos_decor": {
+  "pieces": 7,
+  "triangles": 16188,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "halle_des_echos_decor_LOD1": {
+  "pieces": 7,
+  "triangles": 4860,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "halle_des_echos_decor_LOD2": {
+  "pieces": 7,
+  "triangles": 2420,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "halle_des_echos_etals": {
+  "pieces": 8,
+  "triangles": 43176,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "halle_des_echos_etals_LOD1": {
+  "pieces": 6,
+  "triangles": 10992,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "halle_des_echos_etals_LOD2": {
+  "pieces": 2,
+  "triangles": 432,
+  "envers": 0.0021,
+  "erreurs": []
+ },
+ "halle_des_echos_toit": {
+  "pieces": 6,
+  "triangles": 16954,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "halle_des_echos_toit_LOD1": {
+  "pieces": 6,
+  "triangles": 5800,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "halle_des_echos_toit_LOD2": {
+  "pieces": 6,
+  "triangles": 2324,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans": {
+  "pieces": 6,
+  "triangles": 21380,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_LOD1": {
+  "pieces": 6,
+  "triangles": 4452,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_LOD2": {
+  "pieces": 6,
+  "triangles": 1162,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_pied": {
+  "pieces": 8,
+  "triangles": 13496,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mat_des_rubans_pied_LOD1": {
+  "pieces": 8,
+  "triangles": 8120,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_pied_LOD2": {
+  "pieces": 2,
+  "triangles": 1652,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_rubans_bas": {
+  "pieces": 6,
+  "triangles": 8640,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_rubans_bas_LOD1": {
+  "pieces": 6,
+  "triangles": 2260,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mat_des_rubans_rubans_bas_LOD2": {
+  "pieces": 4,
+  "triangles": 350,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_rubans_haut": {
+  "pieces": 6,
+  "triangles": 9920,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_rubans_haut_LOD1": {
+  "pieces": 6,
+  "triangles": 2620,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_des_rubans_rubans_haut_LOD2": {
+  "pieces": 4,
+  "triangles": 392,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

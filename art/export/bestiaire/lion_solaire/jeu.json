@@ -1,0 +1,17 @@
+{
+ "id": "lion_solaire",
+ "morphotype": "Quadrupede",
+ "taille": 5.5,
+ "rang": "elite",
+ "style": {
+  "m1": "griffes",
+  "allure": "standard",
+  "cone": {
+   "variante": "cri",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

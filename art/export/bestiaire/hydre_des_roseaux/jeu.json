@@ -1,0 +1,17 @@
+{
+ "id": "hydre_des_roseaux",
+ "morphotype": "Quadrupede",
+ "taille": 6,
+ "rang": "rare",
+ "style": {
+  "m1": "morsure",
+  "allure": "lourd",
+  "cone": {
+   "variante": "jet",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

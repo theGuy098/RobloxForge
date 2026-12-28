@@ -1,0 +1,476 @@
+{
+ "mareval_criee": {
+  "pieces": 7,
+  "triangles": 17362,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "mareval_criee_LOD1": {
+  "pieces": 7,
+  "triangles": 5546,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "mareval_criee_LOD2": {
+  "pieces": 6,
+  "triangles": 1304,
+  "envers": 0.0017,
+  "erreurs": []
+ },
+ "mareval_ecurie": {
+  "pieces": 7,
+  "triangles": 6732,
+  "envers": 0.0035,
+  "erreurs": []
+ },
+ "mareval_ecurie_LOD1": {
+  "pieces": 7,
+  "triangles": 1418,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "mareval_ecurie_LOD2": {
+  "pieces": 7,
+  "triangles": 432,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mareval_ecurie_interieur": {
+  "pieces": 6,
+  "triangles": 4758,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_forge": {
+  "pieces": 7,
+  "triangles": 8034,
+  "envers": 0.003,
+  "erreurs": []
+ },
+ "mareval_forge_LOD1": {
+  "pieces": 7,
+  "triangles": 2068,
+  "envers": 0.0031,
+  "erreurs": []
+ },
+ "mareval_forge_LOD2": {
+  "pieces": 6,
+  "triangles": 392,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mareval_forge_interieur": {
+  "pieces": 5,
+  "triangles": 6444,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_hospice": {
+  "pieces": 7,
+  "triangles": 10332,
+  "envers": 0.0029,
+  "erreurs": []
+ },
+ "mareval_hospice_LOD1": {
+  "pieces": 7,
+  "triangles": 2326,
+  "envers": 0.0051,
+  "erreurs": []
+ },
+ "mareval_hospice_LOD2": {
+  "pieces": 6,
+  "triangles": 506,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_hospice_interieur": {
+  "pieces": 6,
+  "triangles": 8396,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_hospice_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_maison_09_voilerie": {
+  "pieces": 6,
+  "triangles": 6663,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_maison_09_voilerie_LOD1": {
+  "pieces": 6,
+  "triangles": 1737,
+  "envers": 0.0031,
+  "erreurs": []
+ },
+ "mareval_maison_09_voilerie_LOD2": {
+  "pieces": 6,
+  "triangles": 441,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_09_voilerie_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_maison_10_lanternes": {
+  "pieces": 6,
+  "triangles": 8996,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "mareval_maison_10_lanternes_LOD1": {
+  "pieces": 6,
+  "triangles": 1984,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "mareval_maison_10_lanternes_LOD2": {
+  "pieces": 6,
+  "triangles": 324,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_maison_10_lanternes_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_maison_11_saleur": {
+  "pieces": 6,
+  "triangles": 8524,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "mareval_maison_11_saleur_LOD1": {
+  "pieces": 6,
+  "triangles": 1806,
+  "envers": 0.0035,
+  "erreurs": []
+ },
+ "mareval_maison_11_saleur_LOD2": {
+  "pieces": 6,
+  "triangles": 318,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_11_saleur_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_12_escalier": {
+  "pieces": 6,
+  "triangles": 6564,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "mareval_maison_12_escalier_LOD1": {
+  "pieces": 6,
+  "triangles": 1768,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "mareval_maison_12_escalier_LOD2": {
+  "pieces": 6,
+  "triangles": 364,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_12_escalier_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "mareval_maison_12_escalier_porte2": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "mareval_maison_13_herboriste": {
+  "pieces": 6,
+  "triangles": 6458,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "mareval_maison_13_herboriste_LOD1": {
+  "pieces": 6,
+  "triangles": 1532,
+  "envers": 0.0022,
+  "erreurs": []
+ },
+ "mareval_maison_13_herboriste_LOD2": {
+  "pieces": 6,
+  "triangles": 346,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "mareval_maison_13_herboriste_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_14_boulange": {
+  "pieces": 6,
+  "triangles": 7332,
+  "envers": 0.0033,
+  "erreurs": []
+ },
+ "mareval_maison_14_boulange_LOD1": {
+  "pieces": 6,
+  "triangles": 1460,
+  "envers": 0.0047,
+  "erreurs": []
+ },
+ "mareval_maison_14_boulange_LOD2": {
+  "pieces": 6,
+  "triangles": 374,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mareval_maison_14_boulange_interieur": {
+  "pieces": 7,
+  "triangles": 6588,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_14_boulange_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_maison_15_tonnelier": {
+  "pieces": 6,
+  "triangles": 6738,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "mareval_maison_15_tonnelier_LOD1": {
+  "pieces": 6,
+  "triangles": 1558,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "mareval_maison_15_tonnelier_LOD2": {
+  "pieces": 6,
+  "triangles": 234,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "mareval_maison_15_tonnelier_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mareval_maison_16_tourelle": {
+  "pieces": 6,
+  "triangles": 6697,
+  "envers": 0.0008,
+  "erreurs": []
+ },
+ "mareval_maison_16_tourelle_LOD1": {
+  "pieces": 6,
+  "triangles": 1341,
+  "envers": 0.0044,
+  "erreurs": []
+ },
+ "mareval_maison_16_tourelle_LOD2": {
+  "pieces": 6,
+  "triangles": 495,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "mareval_maison_16_tourelle_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "mareval_maison_17_galerie": {
+  "pieces": 6,
+  "triangles": 8048,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_17_galerie_LOD1": {
+  "pieces": 6,
+  "triangles": 2036,
+  "envers": 0.0013,
+  "erreurs": []
+ },
+ "mareval_maison_17_galerie_LOD2": {
+  "pieces": 6,
+  "triangles": 478,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_17_galerie_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "mareval_maison_18_mareyeur": {
+  "pieces": 6,
+  "triangles": 5826,
+  "envers": 0.0023,
+  "erreurs": []
+ },
+ "mareval_maison_18_mareyeur_LOD1": {
+  "pieces": 6,
+  "triangles": 1364,
+  "envers": 0.0044,
+  "erreurs": []
+ },
+ "mareval_maison_18_mareyeur_LOD2": {
+  "pieces": 6,
+  "triangles": 408,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_18_mareyeur_interieur": {
+  "pieces": 7,
+  "triangles": 7310,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_18_mareyeur_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "mareval_maison_19_tisserande": {
+  "pieces": 6,
+  "triangles": 7063,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "mareval_maison_19_tisserande_LOD1": {
+  "pieces": 6,
+  "triangles": 1584,
+  "envers": 0.005,
+  "erreurs": []
+ },
+ "mareval_maison_19_tisserande_LOD2": {
+  "pieces": 6,
+  "triangles": 529,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "mareval_maison_19_tisserande_interieur": {
+  "pieces": 7,
+  "triangles": 5430,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_19_tisserande_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "mareval_maison_20_pignons_jumeaux": {
+  "pieces": 6,
+  "triangles": 9306,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "mareval_maison_20_pignons_jumeaux_LOD1": {
+  "pieces": 6,
+  "triangles": 1872,
+  "envers": 0.0041,
+  "erreurs": []
+ },
+ "mareval_maison_20_pignons_jumeaux_LOD2": {
+  "pieces": 6,
+  "triangles": 370,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "mareval_maison_20_pignons_jumeaux_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "mareval_maison_20_pignons_jumeaux_porte2": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_oreline": {
+  "pieces": 7,
+  "triangles": 9423,
+  "envers": 0.0031,
+  "erreurs": []
+ },
+ "mareval_maison_oreline_LOD1": {
+  "pieces": 7,
+  "triangles": 2108,
+  "envers": 0.004,
+  "erreurs": []
+ },
+ "mareval_maison_oreline_LOD2": {
+  "pieces": 6,
+  "triangles": 356,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "mareval_maison_oreline_interieur": {
+  "pieces": 7,
+  "triangles": 10536,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_maison_oreline_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "mareval_poste_de_garde": {
+  "pieces": 7,
+  "triangles": 4350,
+  "envers": 0.0024,
+  "erreurs": []
+ },
+ "mareval_poste_de_garde_LOD1": {
+  "pieces": 7,
+  "triangles": 1384,
+  "envers": 0.0041,
+  "erreurs": []
+ },
+ "mareval_poste_de_garde_LOD2": {
+  "pieces": 7,
+  "triangles": 554,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "mareval_poste_de_garde_interieur": {
+  "pieces": 6,
+  "triangles": 4566,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mareval_poste_de_garde_porte": {
+  "pieces": 2,
+  "triangles": 250,
+  "envers": 0.0002,
+  "erreurs": []
+ }
+}

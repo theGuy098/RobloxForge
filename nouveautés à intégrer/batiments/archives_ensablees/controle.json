@@ -1,0 +1,27 @@
+{
+ "marche": "91/91",
+ "inaccessibles": [],
+ "mesures": {
+  "kits": 222,
+  "meshparts": 25029,
+  "triangles": 14759622,
+  "lumieres": 667,
+  "loin_triangles": 30356
+ },
+ "plafonds": {
+  "kits": 240,
+  "meshparts": 32000,
+  "triangles": 18000000,
+  "lumieres": 700,
+  "loin_triangles": 60000
+ },
+ "depassements": {},
+ "collisions": 6758,
+ "pieces_hors_limites": [],
+ "loin": {
+  "triangles": 30356,
+  "matieres_par_quart": 46,
+  "envers": 0.0022,
+  "erreurs": []
+ }
+}

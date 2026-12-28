@@ -56,4 +56,4 @@ Tant que `MaterialIcons.lua` est vide, l'interface garde ses pictogrammes : rien
 
 ## 4. Bâtiments
 
-`batiments/<nom>/` contient les pièces (`kit_*.glb`) et le plan d'assemblage, `batiments/textures/` les 164 images. Marche à suivre : `INTEGRATION.md`, étapes 3, 5 et 6. Les versions de secours et les fichiers Blender sont seulement dans les zips remis au créateur.
+`batiments/<nom>/` contient les pièces (`kit_*.glb`) et le plan d'assemblage, `batiments/textures/` les 252 images. Deux donjons s'ajoutent aux trois bâtiments : les Archives Ensablées (`docs/chantiers/archives_ensablees.md`) et le Temple-Colosse (`docs/chantiers/temple_colosse.md`). Marche à suivre : `INTEGRATION.md`, étapes 3, 5 et 6. Les versions de secours et les fichiers Blender sont seulement dans les zips remis au créateur.

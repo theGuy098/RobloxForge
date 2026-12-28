@@ -1,0 +1,17 @@
+{
+ "id": "parasite_orbital",
+ "morphotype": "Bipede",
+ "taille": 9,
+ "rang": "legendaire",
+ "style": {
+  "m1": "griffes",
+  "allure": "glissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

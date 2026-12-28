@@ -1,0 +1,25 @@
+{
+ "id": "belouga_des_nuees",
+ "morphotype": "Flottant",
+ "rang": "commun",
+ "hauteur": 4.5,
+ "triangles": 3195,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 1.6839, -0.5813], "c0": [0.0, 1.6839, -0.5813]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 1.7976, -1.3776], "c0": [0.0, 0.1137, -0.7963]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.365, 1.0583, -1.0932], "c0": [-1.365, -0.6256, -0.5119]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.365, 1.0583, -1.0932], "c0": [1.365, -0.6256, -0.5119]},
+  {"nom": "Queue", "parent": "Corps", "pivot": [0.0, 1.6839, 1.125], "c0": [0.0, 0.0, 1.7063]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_belouga_des_nuees__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 124, "materiau": "SmoothPlastic", "texture": "belouga_des_nuees.png", "centre": [2.1806, 0.6945, -0.8679], "taille": [2.1464, 1.2783, 1.3925]},
+  {"nom": "Monstre_belouga_des_nuees__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 124, "materiau": "SmoothPlastic", "texture": "belouga_des_nuees.png", "centre": [-2.1806, 0.6945, -0.8679], "taille": [2.1464, 1.2783, 1.3925]},
+  {"nom": "Monstre_belouga_des_nuees__Corps__lueur", "articulation": "Corps", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [126, 240, 230], "centre": [0.0, 3.1594, -0.496], "taille": [0.455, 0.197, 0.5005]},
+  {"nom": "Monstre_belouga_des_nuees__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 1176, "materiau": "SmoothPlastic", "texture": "belouga_des_nuees.png", "centre": [0.0005, 1.8373, -0.0301], "taille": [4.3623, 3.6745, 2.7797]},
+  {"nom": "Monstre_belouga_des_nuees__Queue__peau", "articulation": "Queue", "role": "peau", "triangles": 194, "materiau": "SmoothPlastic", "texture": "belouga_des_nuees.png", "centre": [0.0, 1.921, 2.4018], "taille": [3.2988, 2.2008, 3.0757]},
+  {"nom": "Monstre_belouga_des_nuees__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 300, "materiau": "Neon", "couleur": [126, 240, 230], "centre": [0.0, 3.843, -1.8553], "taille": [1.6904, 1.3139, 0.6825]},
+  {"nom": "Monstre_belouga_des_nuees__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1241, "materiau": "SmoothPlastic", "texture": "belouga_des_nuees.png", "centre": [0.0, 1.7273, -1.4927], "taille": [3.1395, 3.2347, 4.894]}
+ ]
+}

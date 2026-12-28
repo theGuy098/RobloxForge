@@ -1,0 +1,36 @@
+{
+ "id": "heraut_du_vide",
+ "morphotype": "Flottant",
+ "rang": "boss",
+ "hauteur": 15.5,
+ "triangles": 13991,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 5.2991, 0.8938], "c0": [0.0, 5.2991, 0.8938]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 9.1852, 0.2756], "c0": [0.0, 3.8861, -0.6182]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-2.4288, 8.8319, 0.5405], "c0": [-2.4288, 3.5328, -0.3533]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [2.4288, 8.8319, 0.5405], "c0": [2.4288, 3.5328, -0.3533]},
+  {"nom": "MasqueG", "parent": "Corps", "pivot": [-3.1795, 10.245, 0.1872], "c0": [-3.1795, 4.9459, -0.7066]},
+  {"nom": "MasqueD", "parent": "Corps", "pivot": [3.1795, 10.245, 0.1872], "c0": [3.1795, 4.9459, -0.7066]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_heraut_du_vide__BrasD__lueur_cyan", "articulation": "BrasD", "role": "lueur_cyan", "triangles": 36, "materiau": "Neon", "couleur": [125, 249, 255], "centre": [4.99, 5.0519, -2.2239], "taille": [0.5299, 0.6425, 0.1413]},
+  {"nom": "Monstre_heraut_du_vide__BrasD__lueur_eclat", "articulation": "BrasD", "role": "lueur_eclat", "triangles": 318, "materiau": "Neon", "couleur": [178, 59, 209], "centre": [4.8403, 3.1118, -2.1068], "taille": [3.2334, 3.1253, 0.5767]},
+  {"nom": "Monstre_heraut_du_vide__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 1107, "materiau": "SmoothPlastic", "texture": "heraut_du_vide.png", "centre": [4.7918, 4.0947, -1.4803], "taille": [3.5248, 7.0014, 2.7025]},
+  {"nom": "Monstre_heraut_du_vide__BrasG__lueur_cyan", "articulation": "BrasG", "role": "lueur_cyan", "triangles": 36, "materiau": "Neon", "couleur": [125, 249, 255], "centre": [-4.99, 5.0519, -2.2239], "taille": [0.5299, 0.6425, 0.1413]},
+  {"nom": "Monstre_heraut_du_vide__BrasG__lueur_eclat", "articulation": "BrasG", "role": "lueur_eclat", "triangles": 318, "materiau": "Neon", "couleur": [178, 59, 209], "centre": [-4.853, 3.1118, -2.1068], "taille": [3.2081, 3.1253, 0.5767]},
+  {"nom": "Monstre_heraut_du_vide__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 1107, "materiau": "SmoothPlastic", "texture": "heraut_du_vide.png", "centre": [-4.7918, 4.0947, -1.4829], "taille": [3.5248, 7.0014, 2.7077]},
+  {"nom": "Monstre_heraut_du_vide__Corps__lueur_cyan", "articulation": "Corps", "role": "lueur_cyan", "triangles": 96, "materiau": "Neon", "couleur": [125, 249, 255], "centre": [0.0, 7.1097, -0.2234], "taille": [1.5613, 1.5613, 1.1393]},
+  {"nom": "Monstre_heraut_du_vide__Corps__lueur_eclat", "articulation": "Corps", "role": "lueur_eclat", "triangles": 618, "materiau": "Neon", "couleur": [178, 59, 209], "centre": [-0.011, 6.2128, 1.1146], "taille": [8.3157, 10.2004, 3.4444]},
+  {"nom": "Monstre_heraut_du_vide__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 6385, "materiau": "SmoothPlastic", "texture": "heraut_du_vide.png", "centre": [0.0, 5.9032, 0.9565], "taille": [9.3986, 11.8065, 3.7606]},
+  {"nom": "Monstre_heraut_du_vide__MasqueD__lueur_cyan", "articulation": "MasqueD", "role": "lueur_cyan", "triangles": 228, "materiau": "Neon", "couleur": [125, 249, 255], "centre": [3.2205, 10.4388, -0.5869], "taille": [1.2126, 2.0838, 0.495]},
+  {"nom": "Monstre_heraut_du_vide__MasqueD__peau", "articulation": "MasqueD", "role": "peau", "triangles": 860, "materiau": "SmoothPlastic", "texture": "heraut_du_vide.png", "centre": [3.2236, 10.5243, 0.0757], "taille": [2.255, 3.6807, 1.6333]},
+  {"nom": "Monstre_heraut_du_vide__MasqueG__lueur_braise", "articulation": "MasqueG", "role": "lueur_braise", "triangles": 12, "materiau": "Neon", "couleur": [255, 47, 110], "centre": [-3.2236, 9.5975, -0.732], "taille": [0.5724, 0.2551, 0.0859]},
+  {"nom": "Monstre_heraut_du_vide__MasqueG__lueur_cyan", "articulation": "MasqueG", "role": "lueur_cyan", "triangles": 184, "materiau": "Neon", "couleur": [125, 249, 255], "centre": [-3.2236, 10.6094, -0.6902], "taille": [1.5713, 1.7426, 0.264]},
+  {"nom": "Monstre_heraut_du_vide__MasqueG__peau", "articulation": "MasqueG", "role": "peau", "triangles": 884, "materiau": "SmoothPlastic", "texture": "heraut_du_vide.png", "centre": [-3.2236, 10.5268, 0.0628], "taille": [2.255, 3.6757, 1.6075]},
+  {"nom": "Monstre_heraut_du_vide__Tete__lueur_braise", "articulation": "Tete", "role": "lueur_braise", "triangles": 12, "materiau": "Neon", "couleur": [255, 47, 110], "centre": [0.0, 11.791, -1.0595], "taille": [0.2777, 0.5686, 0.1707]},
+  {"nom": "Monstre_heraut_du_vide__Tete__lueur_cyan", "articulation": "Tete", "role": "lueur_cyan", "triangles": 290, "materiau": "Neon", "couleur": [125, 249, 255], "centre": [-0.0135, 11.1591, -0.304], "taille": [3.1929, 2.8354, 1.8657]},
+  {"nom": "Monstre_heraut_du_vide__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1500, "materiau": "SmoothPlastic", "texture": "heraut_du_vide.png", "centre": [0.0, 12.1368, 0.0778], "taille": [7.4986, 6.7263, 2.6148]}
+ ]
+}

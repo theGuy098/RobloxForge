@@ -1,0 +1,17 @@
+{
+ "id": "mere_des_bourbiers",
+ "morphotype": "Massif",
+ "taille": 11,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "lourd",
+  "cone": {
+   "variante": "jet",
+   "effet": "poison"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "belouga_des_nuees",
+ "morphotype": "Flottant",
+ "taille": 4.5,
+ "rang": "commun",
+ "style": {
+  "m1": "coup_queue",
+  "allure": "glissant",
+  "cone": {
+   "variante": "souffle",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

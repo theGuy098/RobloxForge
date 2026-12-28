@@ -1,0 +1,17 @@
+{
+ "id": "tortue_cite",
+ "morphotype": "Quadrupede",
+ "taille": 14,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "roulade"
+  }
+ }
+}

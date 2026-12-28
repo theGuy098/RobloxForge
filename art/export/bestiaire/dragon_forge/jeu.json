@@ -1,0 +1,17 @@
+{
+ "id": "dragon_forge",
+ "morphotype": "BipedeBestial",
+ "taille": 14,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_queue",
+  "allure": "lourd",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

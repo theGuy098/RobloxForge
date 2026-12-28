@@ -1,0 +1,17 @@
+{
+ "id": "passeur_sans_rive",
+ "morphotype": "Flottant",
+ "taille": 6.5,
+ "rang": "elite",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "cri",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

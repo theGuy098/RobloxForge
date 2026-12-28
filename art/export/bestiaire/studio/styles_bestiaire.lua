@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 87 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 127 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -35,6 +35,28 @@ return {
 			variante = "ruee",
 		},
 	},
+	archonte_solaire = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	armure_vide = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	basilic_tourbeux = {
 		m1 = "coup_queue",
 		allure = "lourd",
@@ -56,6 +78,17 @@ return {
 		charge = {
 			variante = "ruee",
 			effet = "etourdit",
+		},
+	},
+	belouga_des_nuees = {
+		m1 = "coup_queue",
+		allure = "glissant",
+		cone = {
+			variante = "souffle",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	bernard_canon = {
@@ -147,12 +180,67 @@ return {
 			variante = "plongeon",
 		},
 	},
+	cherubin_mecanique = {
+		m1 = "coup_poing",
+		allure = "bondissant",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	chronovore = {
+		m1 = "lame",
+		allure = "standard",
+		cone = {
+			variante = "tourbillon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	cobra_oracle = {
 		m1 = "morsure",
 		allure = "rampant",
 		cone = {
 			variante = "rayon",
 			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	coffre_mimique = {
+		m1 = "morsure",
+		allure = "bondissant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
+	colosse_ensable = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "tourbillon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	comte_nocturne = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "saignement",
 		},
 		charge = {
 			variante = "ruee",
@@ -205,6 +293,28 @@ return {
 			effet = "repousse",
 		},
 	},
+	demon_general = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	devoreur_de_mondes = {
+		m1 = "coup_poing",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "attire",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	djinn_des_tempetes = {
 		m1 = "coup_poing",
 		allure = "glissant",
@@ -228,6 +338,17 @@ return {
 			variante = "bond",
 		},
 	},
+	dragon_astral = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "attire",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	dragon_coeur_racine = {
 		m1 = "morsure",
 		allure = "lourd",
@@ -238,6 +359,41 @@ return {
 		charge = {
 			variante = "ruee",
 			effet = "repousse",
+		},
+	},
+	dragon_de_givre = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "souffle",
+			effet = "gel",
+		},
+		charge = {
+			variante = "plongeon",
+			effet = "gel",
+		},
+	},
+	dragon_forge = {
+		m1 = "coup_queue",
+		allure = "lourd",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	dragon_roi_des_cimes = {
+		m1 = "griffes",
+		allure = "lourd",
+		cone = {
+			variante = "souffle",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
+			effet = "etourdit",
 		},
 	},
 	drake_amethyste = {
@@ -295,6 +451,39 @@ return {
 			variante = "bond",
 		},
 	},
+	gardienne_des_balances = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	gargouille_vitrail = {
+		m1 = "griffes",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	gargouillon_dombre = {
+		m1 = "griffes",
+		allure = "tremblant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
 	golem_menhir = {
 		m1 = "coup_poing",
 		allure = "lourd",
@@ -339,6 +528,17 @@ return {
 			variante = "plongeon",
 		},
 	},
+	grimoire_vorace = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "tourbillon",
+			effet = "saignement",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	guerrier_crocodile = {
 		m1 = "lame",
 		allure = "lourd",
@@ -370,6 +570,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	heraut_du_vide = {
+		m1 = "coup_poing",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "attire",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	herisson_orageux = {
@@ -405,6 +616,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	hydre_des_roseaux = {
+		m1 = "morsure",
+		allure = "lourd",
+		cone = {
+			variante = "jet",
+			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	ifrit_des_caldeiras = {
 		m1 = "lame",
 		allure = "glissant",
@@ -425,6 +647,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	kitsune_sakura = {
+		m1 = "morsure",
+		allure = "bondissant",
+		cone = {
+			variante = "balayage",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "bond",
 		},
 	},
 	kobold_prospecteur = {
@@ -461,6 +694,29 @@ return {
 			variante = "ruee",
 		},
 	},
+	leviathan_couronne = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "jet",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
+	liche_boreale = {
+		m1 = "crachat",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "gel",
+		},
+		charge = {
+			variante = "plongeon",
+			effet = "gel",
+		},
+	},
 	licorne_noire = {
 		m1 = "corne",
 		allure = "trot",
@@ -482,6 +738,17 @@ return {
 		},
 		charge = {
 			variante = "bond",
+		},
+	},
+	lion_solaire = {
+		m1 = "griffes",
+		allure = "standard",
+		cone = {
+			variante = "cri",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
 		},
 	},
 	loup_devoreur_dhiver = {
@@ -572,6 +839,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	mere_des_bourbiers = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "jet",
+			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	momie_archiviste = {
 		m1 = "tentacule",
 		allure = "boiteux",
@@ -583,12 +861,34 @@ return {
 			variante = "ruee",
 		},
 	},
+	montagne_eveillee = {
+		m1 = "morsure",
+		allure = "lourd",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	morse_brise_banquise = {
 		m1 = "corne",
 		allure = "lourd",
 		cone = {
 			variante = "onde",
 			effet = "gel",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	murene_des_epaves = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "saignement",
 		},
 		charge = {
 			variante = "ruee",
@@ -611,6 +911,28 @@ return {
 		cone = {
 			variante = "cri",
 			effet = "gel",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	parasite_orbital = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "jet",
+			effet = "poison",
+		},
+		charge = {
+			variante = "bond",
+		},
+	},
+	passeur_sans_rive = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "cri",
+			effet = "attire",
 		},
 		charge = {
 			variante = "ruee",
@@ -695,6 +1017,40 @@ return {
 			variante = "ruee",
 		},
 	},
+	requin_cuirasse = {
+		m1 = "morsure",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "saignement",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	roi_givre = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "gel",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "gel",
+		},
+	},
+	sablier_errant = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "jet",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	salamandrin = {
 		m1 = "crachat",
 		allure = "trot",
@@ -751,12 +1107,34 @@ return {
 			variante = "ruee",
 		},
 	},
+	scaramecanique = {
+		m1 = "corne",
+		allure = "trot",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	scorpionceau_des_dunes = {
 		m1 = "piqure",
 		allure = "trot",
 		cone = {
 			variante = "balayage",
 			effet = "poison",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	scribe_constelle = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "onde",
+			effet = "etourdit",
 		},
 		charge = {
 			variante = "ruee",
@@ -771,6 +1149,28 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	sentinelle_astrolabe = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	seraphel = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	serpent_a_plumes_solaire = {
@@ -815,6 +1215,28 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	souverain_des_etoiles = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "rayon",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
+	souverain_des_fosses = {
+		m1 = "lame",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "attire",
+		},
+		charge = {
+			variante = "plongeon",
 		},
 	},
 	sphinge_des_enigmes = {
@@ -883,6 +1305,17 @@ return {
 			variante = "ruee",
 		},
 	},
+	tisseuse_de_reves = {
+		m1 = "griffes",
+		allure = "glissant",
+		cone = {
+			variante = "attrape",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	titan_dos = {
 		m1 = "lame",
 		allure = "lourd",
@@ -892,6 +1325,17 @@ return {
 		},
 		charge = {
 			variante = "plongeon",
+		},
+	},
+	tortue_cite = {
+		m1 = "morsure",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "roulade",
 		},
 	},
 	triton_harponneur = {

@@ -1,0 +1,17 @@
+{
+ "id": "scaramecanique",
+ "morphotype": "Hexapode",
+ "taille": 6,
+ "rang": "elite",
+ "style": {
+  "m1": "corne",
+  "allure": "trot",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

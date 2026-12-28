@@ -1,0 +1,17 @@
+{
+ "id": "sentinelle_astrolabe",
+ "morphotype": "Flottant",
+ "taille": 6.5,
+ "rang": "rare",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

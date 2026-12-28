@@ -1,0 +1,31 @@
+{
+ "id": "sentinelle_astrolabe",
+ "morphotype": "Flottant",
+ "rang": "rare",
+ "hauteur": 6.5,
+ "triangles": 5580,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [-0.0143, 3.2543, -0.024], "c0": [-0.0143, 3.2543, -0.024]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [-0.0143, 4.7958, -0.024], "c0": [0.0, 1.5415, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-1.6843, 4.2819, -0.024], "c0": [-1.67, 1.0276, 0.0]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [1.6556, 4.2819, -0.024], "c0": [1.6699, 1.0276, 0.0]},
+  {"nom": "AnneauA", "parent": "Corps", "pivot": [-0.0143, 3.2543, -0.024], "c0": [0.0, 0.0, 0.0]},
+  {"nom": "AnneauB", "parent": "Corps", "pivot": [-0.0143, 3.2543, -0.024], "c0": [0.0, 0.0, 0.0]},
+  {"nom": "AnneauC", "parent": "Corps", "pivot": [-0.0143, 3.2543, -0.024], "c0": [0.0, 0.0, 0.0]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_sentinelle_astrolabe__AnneauA__peau", "articulation": "AnneauA", "role": "peau", "triangles": 380, "materiau": "SmoothPlastic", "texture": "sentinelle_astrolabe.png", "centre": [-0.0346, 3.2543, -0.024], "taille": [2.8837, 2.9515, 0.7086]},
+  {"nom": "Monstre_sentinelle_astrolabe__AnneauB__peau", "articulation": "AnneauB", "role": "peau", "triangles": 344, "materiau": "SmoothPlastic", "texture": "sentinelle_astrolabe.png", "centre": [-0.0143, 3.2543, -0.024], "taille": [2.3462, 2.1016, 1.1624]},
+  {"nom": "Monstre_sentinelle_astrolabe__AnneauC__peau", "articulation": "AnneauC", "role": "peau", "triangles": 308, "materiau": "SmoothPlastic", "texture": "sentinelle_astrolabe.png", "centre": [-0.0052, 3.2615, -0.0297], "taille": [1.8735, 1.4918, 1.1843]},
+  {"nom": "Monstre_sentinelle_astrolabe__BrasD__lueur", "articulation": "BrasD", "role": "lueur", "triangles": 104, "materiau": "Neon", "couleur": [127, 219, 255], "centre": [1.9597, 4.469, -0.6835], "taille": [0.6594, 2.7261, 0.3083]},
+  {"nom": "Monstre_sentinelle_astrolabe__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 974, "materiau": "SmoothPlastic", "texture": "sentinelle_astrolabe.png", "centre": [1.8018, 3.1901, -0.1504], "taille": [1.5061, 6.1232, 1.3231]},
+  {"nom": "Monstre_sentinelle_astrolabe__BrasG__lueur", "articulation": "BrasG", "role": "lueur", "triangles": 72, "materiau": "Neon", "couleur": [127, 219, 255], "centre": [-1.9326, 3.7182, -0.5978], "taille": [0.5481, 1.2245, 0.137]},
+  {"nom": "Monstre_sentinelle_astrolabe__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 672, "materiau": "SmoothPlastic", "texture": "sentinelle_astrolabe.png", "centre": [-1.8161, 3.621, -0.0688], "taille": [1.4774, 2.7777, 1.1601]},
+  {"nom": "Monstre_sentinelle_astrolabe__Corps__lueur", "articulation": "Corps", "role": "lueur", "triangles": 206, "materiau": "Neon", "couleur": [127, 219, 255], "centre": [-0.5609, 2.5301, 0.1216], "taille": [2.1876, 3.893, 2.3465]},
+  {"nom": "Monstre_sentinelle_astrolabe__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 1884, "materiau": "SmoothPlastic", "texture": "sentinelle_astrolabe.png", "centre": [-0.1875, 2.4148, 0.0], "taille": [4.3197, 4.8296, 2.9459]},
+  {"nom": "Monstre_sentinelle_astrolabe__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 64, "materiau": "Neon", "couleur": [127, 219, 255], "centre": [-0.0143, 5.4638, -0.7605], "taille": [0.8564, 0.8564, 0.137]},
+  {"nom": "Monstre_sentinelle_astrolabe__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 572, "materiau": "SmoothPlastic", "texture": "sentinelle_astrolabe.png", "centre": [-0.0143, 5.5511, -0.0613], "taille": [2.0316, 1.8978, 1.3727]}
+ ]
+}

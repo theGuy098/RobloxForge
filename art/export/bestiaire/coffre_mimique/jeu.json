@@ -1,0 +1,17 @@
+{
+ "id": "coffre_mimique",
+ "morphotype": "Quadrupede",
+ "taille": 5,
+ "rang": "rare",
+ "style": {
+  "m1": "morsure",
+  "allure": "bondissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "bond"
+  }
+ }
+}

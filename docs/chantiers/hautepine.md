@@ -57,3 +57,10 @@ Lot 3 (six maisons), lot 4 (passerelles, porte, palissade, petit mobilier).
 - Corrigé : plafond de la grande salle de l'auberge sans face inférieure (trou dans Roblox) ; comptoir ajusté pour que la place de l'aubergiste soit atteignable.
 - `controle_studio` : 0 erreur. `hautepine_parcours.py` : 5 modèles ok, tous les points atteints. `verifier_faces --sans-dessous` : 0 objet au-dessus de 0,4 %
   (vu par dessous, seul `clocher_brume_LOD2` dépasse : 3,7 %).
+
+## Lots 3 et 4 : faits le 27/12 (hors Studio ; remplacent « Reste » ci-dessus)
+- `hautepine_lot3.py` : maisons `hautepine_maison_{pilotis,double,bardeaux,charbonnier,bucheron,racines}` (6 pièces, LOD1 et LOD2, portes `_porte`, `_porte2`) ; visitables : charbonnier, bucheron (`_interieur`).
+- `hautepine_lot4.py` : `ecurie_brume`, `forge_seve`, `halle_aux_bois`, `maison_des_dix_lits` (+ `_interieur`, ruban noué sur le vantail), `porte_hautepine`, `poste_forestiers` (LOD1). Planches `hautepine_lot3.png`, `_lot4.png`.
+- Contrôles : `controle_studio` 0 erreur ; `verifier_faces --sans-dessous` 0 objet au-dessus de 3 % ; `hautepine_parcours.py` : 17 modèles ok.
+- Emprises du plan respectées à 0,6 stud près. Pilotis : passerelles à brancher sur les points `passerelle_*` (rambarde fermée, à ouvrir en Studio ou dans le script).
+- Reste : passerelles, palissade longue, petit mobilier ; maisons P2 et P3, arbres géants, vieux chêne, hospice, dépendances, tribune.

@@ -1,0 +1,17 @@
+{
+ "attack_parasite_orbital": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "MainD", "texture": "drop", "size": 1.08, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [182, 255, 59], "color2": [107, 31, 168]},
+  {"kind": "burst", "anchor": "weapon", "joint": "MainD", "repere": "impact", "texture": "drop", "size": 0.63, "duration": 0.5, "count": 12, "speed": 8, "offset": [0, 0, 0], "color": [182, 255, 59], "color2": [107, 31, 168]}
+ ]},
+ "special_parasite_orbital": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "smoke", "size": 13.5, "duration": 0.6, "offset": [0, 0, 0], "color": [182, 255, 59], "color2": [107, 31, 168]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "smoke", "size": 0.72, "duration": 0.8, "count": 20, "speed": 10, "offset": [0, 0, 0], "color": [182, 255, 59], "color2": [107, 31, 168]}
+ ]},
+ "death_parasite_orbital": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "smoke", "size": 1.08, "duration": 1.2, "count": 18, "speed": 5, "offset": [0, 0, 0], "color": [182, 255, 59], "color2": [107, 31, 168]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "drop", "size": 0.63, "duration": 1.6, "count": 12, "speed": 3, "offset": [0, 0, 0], "color": [182, 255, 59], "color2": [107, 31, 168]}
+ ]},
+ "aura_parasite_orbital": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "drop", "size": 0.45, "duration": 2.4, "count": 6, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [182, 255, 59], "color2": [107, 31, 168]}
+ ]}
+}

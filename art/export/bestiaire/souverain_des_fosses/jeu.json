@@ -1,0 +1,17 @@
+{
+ "id": "souverain_des_fosses",
+ "morphotype": "Bipede",
+ "taille": 14.5,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "attrape",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

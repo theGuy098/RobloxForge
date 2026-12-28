@@ -1,0 +1,382 @@
+[
+ {
+  "zone": "Aile des Caravanes",
+  "monstre": "scorpionceau_des_dunes",
+  "niveaux": [
+   70,
+   76
+  ],
+  "salle": "Grand Caravansérail",
+  "points": [
+   {
+    "x": -760.0,
+    "y": -78,
+    "z": 190.0,
+    "nombre": 4
+   },
+   {
+    "x": -520.0,
+    "y": -78,
+    "z": 190.0,
+    "nombre": 4
+   },
+   {
+    "x": -760.0,
+    "y": -78,
+    "z": -190.0,
+    "nombre": 4
+   },
+   {
+    "x": -520.0,
+    "y": -78,
+    "z": -190.0,
+    "nombre": 4
+   }
+  ],
+  "repaire": "Nid des Scorpions"
+ },
+ {
+  "zone": "Aile des Potiers",
+  "monstre": "chacal_sentinelle",
+  "niveaux": [
+   74,
+   80
+  ],
+  "salle": "Grande Salle des Tablettes",
+  "points": [
+   {
+    "x": 530.0,
+    "y": -78,
+    "z": 190.0,
+    "nombre": 4
+   },
+   {
+    "x": 750.0,
+    "y": -78,
+    "z": 190.0,
+    "nombre": 3
+   },
+   {
+    "x": 530.0,
+    "y": -78,
+    "z": -190.0,
+    "nombre": 3
+   },
+   {
+    "x": 750.0,
+    "y": -78,
+    "z": -190.0,
+    "nombre": 4
+   }
+  ],
+  "repaire": "Fosse des Sentinelles"
+ },
+ {
+  "zone": "Aile des Rouleaux",
+  "monstre": "momie_archiviste",
+  "niveaux": [
+   80,
+   86
+  ],
+  "salle": "Nef des Rouleaux",
+  "points": [
+   {
+    "x": -850.0,
+    "y": -182,
+    "z": 130.0,
+    "nombre": 3
+   },
+   {
+    "x": -680.0,
+    "y": -182,
+    "z": -140.0,
+    "nombre": 3
+   },
+   {
+    "x": -510.0,
+    "y": -182,
+    "z": 130.0,
+    "nombre": 3
+   },
+   {
+    "x": -510.0,
+    "y": -182,
+    "z": -130.0,
+    "nombre": 3
+   }
+  ],
+  "repaire": "Tombeau des Scribes"
+ },
+ {
+  "zone": "Aile des Verriers",
+  "monstre": "sablier_errant",
+  "niveaux": [
+   84,
+   90
+  ],
+  "salle": "Grande Verrerie",
+  "points": [
+   {
+    "x": 510.0,
+    "y": -182,
+    "z": -120.0,
+    "nombre": 3
+   },
+   {
+    "x": 510.0,
+    "y": -182,
+    "z": 120.0,
+    "nombre": 3
+   },
+   {
+    "x": 850.0,
+    "y": -182,
+    "z": -120.0,
+    "nombre": 3
+   },
+   {
+    "x": 850.0,
+    "y": -182,
+    "z": 120.0,
+    "nombre": 3
+   }
+  ],
+  "repaire": "Chambre du Silence"
+ },
+ {
+  "zone": "Aile des Citernes",
+  "monstre": "ver_fouisseur",
+  "niveaux": [
+   90,
+   95
+  ],
+  "salle": "Grande Citerne",
+  "points": [
+   {
+    "x": -840.0,
+    "y": -312,
+    "z": 190.0,
+    "nombre": 2
+   },
+   {
+    "x": -520.0,
+    "y": -312,
+    "z": 190.0,
+    "nombre": 2
+   },
+   {
+    "x": -840.0,
+    "y": -312,
+    "z": -190.0,
+    "nombre": 2
+   },
+   {
+    "x": -520.0,
+    "y": -312,
+    "z": -190.0,
+    "nombre": 2
+   },
+   {
+    "x": -680.0,
+    "y": -312,
+    "z": -0.0,
+    "nombre": 1
+   }
+  ],
+  "repaire": "Le Siphon"
+ },
+ {
+  "zone": "Aile du Jardin",
+  "monstre": "cobra_oracle",
+  "niveaux": [
+   94,
+   99
+  ],
+  "salle": "Jardin de Verre",
+  "points": [
+   {
+    "x": 520.0,
+    "y": -312,
+    "z": 190.0,
+    "nombre": 2
+   },
+   {
+    "x": 840.0,
+    "y": -312,
+    "z": 190.0,
+    "nombre": 2
+   },
+   {
+    "x": 520.0,
+    "y": -312,
+    "z": -190.0,
+    "nombre": 2
+   },
+   {
+    "x": 840.0,
+    "y": -312,
+    "z": -190.0,
+    "nombre": 2
+   }
+  ],
+  "repaire": "Pavillon de l'Oracle"
+ },
+ {
+  "zone": "Aile des Carriers",
+  "monstre": "colosse_ensable",
+  "niveaux": [
+   98,
+   103
+  ],
+  "salle": "Carrière des Colosses",
+  "points": [
+   {
+    "x": -830.0,
+    "y": -442,
+    "z": 180.0,
+    "nombre": 1
+   },
+   {
+    "x": -530.0,
+    "y": -442,
+    "z": 180.0,
+    "nombre": 1
+   },
+   {
+    "x": -830.0,
+    "y": -442,
+    "z": -180.0,
+    "nombre": 1
+   },
+   {
+    "x": -530.0,
+    "y": -442,
+    "z": -180.0,
+    "nombre": 1
+   }
+  ],
+  "repaire": "Le Colosse Couché"
+ },
+ {
+  "zone": "Aile des Questions",
+  "monstre": "sphinge_des_enigmes",
+  "niveaux": [
+   101,
+   105
+  ],
+  "salle": "Galerie des Énigmes",
+  "points": [
+   {
+    "x": 520.0,
+    "y": -442,
+    "z": 190.0,
+    "nombre": 1
+   },
+   {
+    "x": 840.0,
+    "y": -442,
+    "z": 190.0,
+    "nombre": 1
+   },
+   {
+    "x": 680.0,
+    "y": -442,
+    "z": -190.0,
+    "nombre": 1
+   }
+  ],
+  "repaire": "Trône de la Sphinge"
+ },
+ {
+  "zone": "Donjon",
+  "monstre": "momie_archiviste",
+  "niveaux": [
+   92,
+   96
+  ],
+  "salle": "Salle des Pupitres Renversés",
+  "points": [
+   {
+    "x": -150.0,
+    "y": -182,
+    "z": -540.0,
+    "nombre": 3
+   },
+   {
+    "x": 150.0,
+    "y": -182,
+    "z": -540.0,
+    "nombre": 3
+   },
+   {
+    "x": 0.0,
+    "y": -182,
+    "z": -690.0,
+    "nombre": 2
+   }
+  ]
+ },
+ {
+  "zone": "Donjon",
+  "monstre": "colosse_ensable",
+  "niveaux": [
+   96,
+   98
+  ],
+  "salle": "Salle du Contrepoids",
+  "points": [
+   {
+    "x": 400.0,
+    "y": -182,
+    "z": -1020.0,
+    "nombre": 1
+   }
+  ]
+ },
+ {
+  "zone": "Donjon",
+  "monstre": "scorpionceau_des_dunes",
+  "niveaux": [
+   95,
+   98
+  ],
+  "salle": "Réserve Effondrée",
+  "points": [
+   {
+    "x": 350.0,
+    "y": -312,
+    "z": -830.0,
+    "nombre": 4
+   },
+   {
+    "x": 530.0,
+    "y": -312,
+    "z": -1010.0,
+    "nombre": 4
+   }
+  ]
+ },
+ {
+  "zone": "Donjon",
+  "monstre": "chacal_sentinelle",
+  "niveaux": [
+   98,
+   101
+  ],
+  "salle": "Galerie des Verrous",
+  "points": [
+   {
+    "x": 400.0,
+    "y": -442,
+    "z": -540.0,
+    "nombre": 2
+   },
+   {
+    "x": 400.0,
+    "y": -442,
+    "z": -690.0,
+    "nombre": 2
+   }
+  ]
+ }
+]

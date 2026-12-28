@@ -1,0 +1,17 @@
+{
+ "id": "grimoire_vorace",
+ "morphotype": "Flottant",
+ "taille": 7,
+ "rang": "rare",
+ "style": {
+  "m1": "morsure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "requin_cuirasse",
+ "morphotype": "Flottant",
+ "taille": 6.5,
+ "rang": "elite",
+ "style": {
+  "m1": "morsure",
+  "allure": "glissant",
+  "cone": {
+   "variante": "onde",
+   "effet": "saignement"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

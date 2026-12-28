@@ -1,0 +1,128 @@
+{
+ "barque_mat": {
+  "pieces": 8,
+  "triangles": 2988,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "barque_mat_LOD1": {
+  "pieces": 6,
+  "triangles": 984,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "barque_mat_LOD2": {
+  "pieces": 4,
+  "triangles": 164,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "barque_plate_croquevase": {
+  "pieces": 8,
+  "triangles": 2602,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "barque_plate_croquevase_LOD1": {
+  "pieces": 3,
+  "triangles": 856,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "barque_plate_croquevase_LOD2": {
+  "pieces": 3,
+  "triangles": 148,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "barque_rames": {
+  "pieces": 7,
+  "triangles": 2638,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "barque_rames_LOD1": {
+  "pieces": 5,
+  "triangles": 860,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "barque_rames_LOD2": {
+  "pieces": 2,
+  "triangles": 144,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "barque_tableau": {
+  "pieces": 8,
+  "triangles": 2972,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "barque_tableau_LOD1": {
+  "pieces": 6,
+  "triangles": 972,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "barque_tableau_LOD2": {
+  "pieces": 2,
+  "triangles": 160,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cogue_marchande": {
+  "pieces": 8,
+  "triangles": 17576,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cogue_marchande_LOD1": {
+  "pieces": 7,
+  "triangles": 5800,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cogue_marchande_LOD2": {
+  "pieces": 4,
+  "triangles": 964,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "sloop_peche": {
+  "pieces": 8,
+  "triangles": 11242,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "sloop_peche_LOD1": {
+  "pieces": 8,
+  "triangles": 3708,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "sloop_peche_LOD2": {
+  "pieces": 4,
+  "triangles": 612,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "trois_mats_passeurs": {
+  "pieces": 8,
+  "triangles": 29860,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "trois_mats_passeurs_LOD1": {
+  "pieces": 8,
+  "triangles": 9852,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "trois_mats_passeurs_LOD2": {
+  "pieces": 5,
+  "triangles": 1640,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "roi_givre",
+ "morphotype": "Bipede",
+ "taille": 12,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "gel"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "gel"
+  }
+ }
+}

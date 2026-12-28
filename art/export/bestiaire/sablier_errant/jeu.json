@@ -1,0 +1,17 @@
+{
+ "id": "sablier_errant",
+ "morphotype": "Flottant",
+ "taille": 6,
+ "rang": "elite",
+ "style": {
+  "m1": "griffes",
+  "allure": "glissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

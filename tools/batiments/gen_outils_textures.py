@@ -10,6 +10,8 @@ from xml.sax.saxutils import escape
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "art/blender/batiments"))
 from textures import TEXTURES  # noqa: E402
+import archives_textures  # noqa: E402,F401  (ajoute les matières des Archives Ensablées)
+import temple_colosse_textures  # noqa: E402,F401  (ajoute les matières du Temple-Colosse)
 
 f = pathlib.Path(sys.argv[1])
 ids = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}

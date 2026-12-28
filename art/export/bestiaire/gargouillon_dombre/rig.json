@@ -1,0 +1,23 @@
+{
+ "id": "gargouillon_dombre",
+ "morphotype": "Flottant",
+ "rang": "commun",
+ "hauteur": 3,
+ "triangles": 3887,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [-0.0047, 1.0045, -0.4909], "c0": [-0.0047, 1.0045, -0.4909]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [-0.0047, 1.0955, -0.4909], "c0": [0.0, 0.091, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-0.6605, 1.5965, -0.4909], "c0": [-0.6558, 0.592, 0.0]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [0.6511, 1.5965, -0.4909], "c0": [0.6558, 0.592, 0.0]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_gargouillon_dombre__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 448, "materiau": "SmoothPlastic", "texture": "gargouillon_dombre.png", "centre": [1.0804, 0.8528, -0.8459], "taille": [1.077, 1.7056, 1.4757]},
+  {"nom": "Monstre_gargouillon_dombre__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 448, "materiau": "SmoothPlastic", "texture": "gargouillon_dombre.png", "centre": [-1.0851, 0.8528, -0.8459], "taille": [1.0676, 1.7056, 1.4757]},
+  {"nom": "Monstre_gargouillon_dombre__Corps__lueur_lilas", "articulation": "Corps", "role": "lueur_lilas", "triangles": 470, "materiau": "Neon", "couleur": [192, 140, 255], "centre": [-0.0119, 1.1156, -0.2109], "taille": [1.8861, 1.0283, 1.1539]},
+  {"nom": "Monstre_gargouillon_dombre__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 1321, "materiau": "SmoothPlastic", "texture": "gargouillon_dombre.png", "centre": [-0.0047, 1.2311, 0.2929], "taille": [1.822, 1.5827, 2.5816]},
+  {"nom": "Monstre_gargouillon_dombre__Tete__lueur_rose", "articulation": "Tete", "role": "lueur_rose", "triangles": 188, "materiau": "Neon", "couleur": [255, 61, 127], "centre": [-0.0047, 1.5225, -1.1304], "taille": [1.0432, 1.1318, 0.4515]},
+  {"nom": "Monstre_gargouillon_dombre__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1012, "materiau": "SmoothPlastic", "texture": "gargouillon_dombre.png", "centre": [-0.0047, 1.8689, -0.5228], "taille": [2.1189, 2.2622, 2.0676]}
+ ]
+}

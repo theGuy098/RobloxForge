@@ -1,0 +1,3959 @@
+{
+ "version": 1,
+ "domaine": "ouvrages",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y (GLB : Y haut, façade vers +Z). z = 0 au sol ; les fondations descendent dessous.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale ; pente tourne ensuite autour de l'axe X local de la boîte.",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct). Brise-vent : changer la couleur de la pièce `Bande` seule.",
+ "ponts_croquevase": [
+  {
+   "pont": "Pont 1",
+   "longueur": 29.07,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.002,
+   "milieu_plan": [
+    17800.0,
+    16340.5
+   ],
+   "cap_plan": 40.8,
+   "berges": [
+    19.1,
+    19.1
+   ]
+  },
+  {
+   "pont": "Pont 2",
+   "longueur": 29.68,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.024,
+   "milieu_plan": [
+    17831.0,
+    16800.5
+   ],
+   "cap_plan": -57.4,
+   "berges": [
+    15.7,
+    16.0
+   ]
+  },
+  {
+   "pont": "Pont 3",
+   "longueur": 29.41,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.014,
+   "milieu_plan": [
+    17884.0,
+    16353.5
+   ],
+   "cap_plan": -35.3,
+   "berges": [
+    19.7,
+    19.8
+   ]
+  },
+  {
+   "pont": "Pont 4",
+   "longueur": 29.15,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.005,
+   "milieu_plan": [
+    18002.5,
+    16817.5
+   ],
+   "cap_plan": 67.8,
+   "berges": [
+    16.5,
+    16.3
+   ]
+  },
+  {
+   "pont": "Pont 5",
+   "longueur": 28.16,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 0.971,
+   "milieu_plan": [
+    17638.5,
+    16365.0
+   ],
+   "cap_plan": 83.9,
+   "berges": [
+    20.8,
+    20.7
+   ]
+  },
+  {
+   "pont": "Pont 6",
+   "longueur": 29.21,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.007,
+   "milieu_plan": [
+    17907.5,
+    16413.0
+   ],
+   "cap_plan": 38.0,
+   "berges": [
+    19.2,
+    19.1
+   ]
+  },
+  {
+   "pont": "Pont 7",
+   "longueur": 29.43,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.015,
+   "milieu_plan": [
+    17858.5,
+    16970.5
+   ],
+   "cap_plan": 9.8,
+   "berges": [
+    14.9,
+    14.9
+   ]
+  },
+  {
+   "pont": "Pont 8",
+   "longueur": 28.79,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 0.993,
+   "milieu_plan": [
+    17776.5,
+    16237.0
+   ],
+   "cap_plan": -20.3,
+   "berges": [
+    20.2,
+    20.1
+   ]
+  },
+  {
+   "pont": "Pont 9",
+   "longueur": 28.44,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 0.981,
+   "milieu_plan": [
+    18001.0,
+    16923.5
+   ],
+   "cap_plan": -10.1,
+   "berges": [
+    14.4,
+    14.4
+   ]
+  },
+  {
+   "pont": "Pont 10",
+   "longueur": 29.43,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.015,
+   "milieu_plan": [
+    18035.5,
+    16655.5
+   ],
+   "cap_plan": -80.2,
+   "berges": [
+    19.0,
+    19.1
+   ]
+  },
+  {
+   "pont": "Pont 11",
+   "longueur": 29.02,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.001,
+   "milieu_plan": [
+    17784.5,
+    16431.5
+   ],
+   "cap_plan": 2.0,
+   "berges": [
+    18.5,
+    18.5
+   ]
+  },
+  {
+   "pont": "Pont 12",
+   "longueur": 29.27,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.009,
+   "milieu_plan": [
+    17912.0,
+    16665.5
+   ],
+   "cap_plan": 82.1,
+   "berges": [
+    17.3,
+    17.2
+   ]
+  },
+  {
+   "pont": "Pont 13",
+   "longueur": 29.61,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.021,
+   "milieu_plan": [
+    17806.5,
+    16735.0
+   ],
+   "cap_plan": -11.7,
+   "berges": [
+    17.1,
+    17.1
+   ]
+  },
+  {
+   "pont": "Pont 14",
+   "longueur": 29.61,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.021,
+   "milieu_plan": [
+    18064.5,
+    16382.0
+   ],
+   "cap_plan": -11.7,
+   "berges": [
+    25.1,
+    25.7
+   ]
+  },
+  {
+   "pont": "Pont 15",
+   "longueur": 29.68,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.024,
+   "milieu_plan": [
+    17802.0,
+    16801.5
+   ],
+   "cap_plan": 57.4,
+   "berges": [
+    16.0,
+    15.8
+   ]
+  },
+  {
+   "pont": "Pont 16",
+   "longueur": 29.12,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.004,
+   "milieu_plan": [
+    17957.0,
+    16627.0
+   ],
+   "cap_plan": -15.9,
+   "berges": [
+    17.8,
+    17.9
+   ]
+  },
+  {
+   "pont": "Pont 17",
+   "longueur": 29.41,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.014,
+   "milieu_plan": [
+    17971.5,
+    16822.0
+   ],
+   "cap_plan": -72.2,
+   "berges": [
+    16.0,
+    16.2
+   ]
+  },
+  {
+   "pont": "Pont 18",
+   "longueur": 29.07,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.002,
+   "milieu_plan": [
+    18057.0,
+    16502.5
+   ],
+   "cap_plan": -86.1,
+   "berges": [
+    23.1,
+    23.3
+   ]
+  },
+  {
+   "pont": "Pont 19",
+   "longueur": 28.79,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 0.993,
+   "milieu_plan": [
+    17982.5,
+    16481.0
+   ],
+   "cap_plan": -20.3,
+   "berges": [
+    20.1,
+    20.4
+   ]
+  },
+  {
+   "pont": "Pont 20",
+   "longueur": 29.15,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.005,
+   "milieu_plan": [
+    17868.5,
+    16528.5
+   ],
+   "cap_plan": -67.8,
+   "berges": [
+    17.9,
+    17.9
+   ]
+  },
+  {
+   "pont": "Pont 21",
+   "longueur": 28.84,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 0.995,
+   "milieu_plan": [
+    17974.0,
+    16398.0
+   ],
+   "cap_plan": 56.3,
+   "berges": [
+    21.2,
+    21.1
+   ]
+  },
+  {
+   "pont": "Pont 22",
+   "longueur": 29.61,
+   "modele": "pont_dos_d_ane_29",
+   "echelle_longueur": 1.021,
+   "milieu_plan": [
+    18056.5,
+    16688.0
+   ],
+   "cap_plan": 11.7,
+   "berges": [
+    19.4,
+    19.7
+   ]
+  },
+  {
+   "pont": "Passage du Nord",
+   "longueur": 40.61,
+   "modele": "pont_dos_d_ane_41",
+   "echelle_longueur": 1.0,
+   "milieu_plan": [
+    17616.0,
+    16470.5
+   ],
+   "cap_plan": -9.9,
+   "berges": [
+    21.3,
+    20.5
+   ]
+  },
+  {
+   "pont": "Passage du Sud",
+   "longueur": 33.54,
+   "modele": "pont_dos_d_ane_34",
+   "echelle_longueur": 1.001,
+   "milieu_plan": [
+    17664.5,
+    16741.0
+   ],
+   "cap_plan": 10.3,
+   "berges": [
+    20.8,
+    19.1
+   ]
+  },
+  {
+   "pont": "Ponton de la Souche",
+   "longueur": 50.91,
+   "modele": null,
+   "note": "ponton du modèle souche_noyee"
+  }
+ ],
+ "couleurs_clans": {
+  "Clan de la Corne": {
+   "couleur": "prune",
+   "hex": "#6E3F5C",
+   "centre_plan": [
+    -15219.0,
+    11692.0
+   ]
+  },
+  "Clan du Lait": {
+   "couleur": "ocre",
+   "hex": "#C98B4A",
+   "centre_plan": [
+    -14936.0,
+    11610.0
+   ]
+  },
+  "Clan des Poulains": {
+   "couleur": "safran",
+   "hex": "#D9A43B",
+   "centre_plan": [
+    -14746.0,
+    11741.0
+   ]
+  },
+  "Clan des Tisserandes": {
+   "couleur": "brique",
+   "hex": "#A5432F",
+   "centre_plan": [
+    -14855.0,
+    12054.0
+   ]
+  },
+  "Clan du Milan": {
+   "couleur": "indigo",
+   "hex": "#35507A",
+   "centre_plan": [
+    -15084.0,
+    12108.0
+   ]
+  },
+  "Clan des Roues": {
+   "couleur": "brique",
+   "hex": "#A5432F",
+   "centre_plan": [
+    -15326.0,
+    11756.0
+   ]
+  },
+  "Clan du Sel": {
+   "couleur": "safran",
+   "hex": "#D9A43B",
+   "centre_plan": [
+    -15271.0,
+    11440.0
+   ]
+  },
+  "Clan des Longues-Nattes": {
+   "couleur": "olive",
+   "hex": "#6F7A3A",
+   "centre_plan": [
+    -14959.0,
+    11440.0
+   ]
+  },
+  "Clan du Loup maigre": {
+   "couleur": "indigo",
+   "hex": "#35507A",
+   "centre_plan": [
+    -14625.0,
+    11619.0
+   ]
+  },
+  "Clan des Bergers": {
+   "couleur": "ocre",
+   "hex": "#C98B4A",
+   "centre_plan": [
+    -14539.0,
+    11836.0
+   ]
+  },
+  "Clan de l'Herbe": {
+   "couleur": "olive",
+   "hex": "#6F7A3A",
+   "centre_plan": [
+    -14608.0,
+    12058.0
+   ]
+  },
+  "Clan des Archers montés": {
+   "couleur": "turquoise",
+   "hex": "#4C8C8A",
+   "centre_plan": [
+    -14778.0,
+    12210.0
+   ]
+  },
+  "Clan du Tambour": {
+   "couleur": "prune",
+   "hex": "#6E3F5C",
+   "centre_plan": [
+    -14997.0,
+    12273.0
+   ]
+  },
+  "Clan des Arrivants": {
+   "couleur": "ocre",
+   "hex": "#C98B4A",
+   "centre_plan": [
+    -15220.0,
+    12219.0
+   ]
+  }
+ },
+ "assemblages": {
+  "brise_vent": [
+   {
+    "piece": "brise_vent_gauche",
+    "position": [
+     -20.25,
+     -4.81,
+     0.0
+    ],
+    "rot_z": 26.74
+   },
+   {
+    "piece": "brise_vent_milieu",
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot_z": -0.0
+   },
+   {
+    "piece": "brise_vent_droit",
+    "position": [
+     20.25,
+     -4.81,
+     0.0
+    ],
+    "rot_z": -26.74
+   }
+  ],
+  "escalier_exemple": [
+   {
+    "piece": "escalier_depart",
+    "position": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "escalier_volee",
+    "position": [
+     0,
+     3,
+     1.5
+    ]
+   },
+   {
+    "piece": "escalier_palier",
+    "position": [
+     0,
+     21,
+     10.5
+    ]
+   },
+   {
+    "piece": "mur_soutenement",
+    "position": [
+     -30.45,
+     21,
+     1.0
+    ]
+   },
+   {
+    "piece": "mur_soutenement",
+    "position": [
+     30.45,
+     21,
+     1.0
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     -12.45,
+     22.45,
+     10.5
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     -24.45,
+     22.45,
+     10.5
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     -36.45,
+     22.45,
+     10.5
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     -48.45,
+     22.45,
+     10.5
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     12.45,
+     22.45,
+     10.5
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     24.45,
+     22.45,
+     10.5
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     36.45,
+     22.45,
+     10.5
+    ]
+   },
+   {
+    "piece": "parapet",
+    "position": [
+     48.45,
+     22.45,
+     10.5
+    ]
+   }
+  ]
+ },
+ "modeles": [
+  {
+   "nom": "pont_dos_d_ane_29",
+   "type": "pont",
+   "fichier": "pont_dos_d_ane_29.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 4424,
+    "Planches": 1672,
+    "Bois": 1512,
+    "Corde": 1240
+   },
+   "taille": [
+    30.49,
+    8.61,
+    16.55
+   ],
+   "emprise": {
+    "min": [
+     -15.24,
+     -4.31,
+     -9.82
+    ],
+    "max": [
+     15.24,
+     4.31,
+     6.73
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     188,
+     149,
+     102
+    ],
+    "Bois": [
+     125,
+     90,
+     64
+    ],
+    "Corde": [
+     217,
+     186,
+     132
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     146,
+     116,
+     80
+    ],
+    "Bois": [
+     96,
+     70,
+     49
+    ],
+    "Corde": [
+     171,
+     148,
+     104
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "notes": "Pont en dos d'âne en bois, portée 29.0, flèche 3.2, tablier 7. Axe le long de X, origine au milieu, z = 0 au niveau des deux berges.",
+   "collisions": [
+    {
+     "centre": [
+      -12.51,
+      -0.0,
+      0.23
+     ],
+     "taille": [
+      7.0,
+      3.89,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 21.12
+    },
+    {
+     "centre": [
+      -12.11,
+      -3.8,
+      2.41
+     ],
+     "taille": [
+      0.4,
+      3.89,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 21.12
+    },
+    {
+     "centre": [
+      -12.11,
+      3.8,
+      2.41
+     ],
+     "taille": [
+      0.4,
+      3.89,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 21.12
+    },
+    {
+     "centre": [
+      -8.93,
+      -0.0,
+      1.42
+     ],
+     "taille": [
+      7.0,
+      3.76,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 15.42
+    },
+    {
+     "centre": [
+      -8.64,
+      -3.8,
+      3.56
+     ],
+     "taille": [
+      0.4,
+      3.76,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 15.42
+    },
+    {
+     "centre": [
+      -8.64,
+      3.8,
+      3.56
+     ],
+     "taille": [
+      0.4,
+      3.76,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 15.42
+    },
+    {
+     "centre": [
+      -5.36,
+      -0.0,
+      2.21
+     ],
+     "taille": [
+      7.0,
+      3.67,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 9.4
+    },
+    {
+     "centre": [
+      -5.18,
+      -3.8,
+      4.32
+     ],
+     "taille": [
+      0.4,
+      3.67,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 9.4
+    },
+    {
+     "centre": [
+      -5.18,
+      3.8,
+      4.32
+     ],
+     "taille": [
+      0.4,
+      3.67,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 9.4
+    },
+    {
+     "centre": [
+      -1.78,
+      -0.0,
+      2.6
+     ],
+     "taille": [
+      7.0,
+      3.63,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 3.16
+    },
+    {
+     "centre": [
+      -1.72,
+      -3.8,
+      4.7
+     ],
+     "taille": [
+      0.4,
+      3.63,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 3.16
+    },
+    {
+     "centre": [
+      -1.72,
+      3.8,
+      4.7
+     ],
+     "taille": [
+      0.4,
+      3.63,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 3.16
+    },
+    {
+     "centre": [
+      1.78,
+      0.0,
+      2.6
+     ],
+     "taille": [
+      7.0,
+      3.63,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -3.16
+    },
+    {
+     "centre": [
+      1.72,
+      -3.8,
+      4.7
+     ],
+     "taille": [
+      0.4,
+      3.63,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -3.16
+    },
+    {
+     "centre": [
+      1.72,
+      3.8,
+      4.7
+     ],
+     "taille": [
+      0.4,
+      3.63,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -3.16
+    },
+    {
+     "centre": [
+      5.36,
+      0.0,
+      2.21
+     ],
+     "taille": [
+      7.0,
+      3.67,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -9.4
+    },
+    {
+     "centre": [
+      5.18,
+      -3.8,
+      4.32
+     ],
+     "taille": [
+      0.4,
+      3.67,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -9.4
+    },
+    {
+     "centre": [
+      5.18,
+      3.8,
+      4.32
+     ],
+     "taille": [
+      0.4,
+      3.67,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -9.4
+    },
+    {
+     "centre": [
+      8.93,
+      0.0,
+      1.42
+     ],
+     "taille": [
+      7.0,
+      3.76,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -15.42
+    },
+    {
+     "centre": [
+      8.64,
+      -3.8,
+      3.56
+     ],
+     "taille": [
+      0.4,
+      3.76,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -15.42
+    },
+    {
+     "centre": [
+      8.64,
+      3.8,
+      3.56
+     ],
+     "taille": [
+      0.4,
+      3.76,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -15.42
+    },
+    {
+     "centre": [
+      12.51,
+      0.0,
+      0.23
+     ],
+     "taille": [
+      7.0,
+      3.89,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -21.12
+    },
+    {
+     "centre": [
+      12.11,
+      -3.8,
+      2.41
+     ],
+     "taille": [
+      0.4,
+      3.89,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -21.12
+    },
+    {
+     "centre": [
+      12.11,
+      3.8,
+      2.41
+     ],
+     "taille": [
+      0.4,
+      3.89,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -21.12
+    },
+    {
+     "centre": [
+      -5.8,
+      -2.8,
+      -4.26
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.09
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.8,
+      2.8,
+      -4.26
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.09
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.8,
+      -2.8,
+      -4.26
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.09
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.8,
+      2.8,
+      -4.26
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.09
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.75,
+      0.0,
+      -0.6
+     ],
+     "taille": [
+      0.9,
+      8.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.75,
+      0.0,
+      -0.6
+     ],
+     "taille": [
+      0.9,
+      8.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "entree_ouest": [
+     -14.5,
+     0.0,
+     0.0
+    ],
+    "entree_est": [
+     14.5,
+     0.0,
+     0.0
+    ],
+    "sommet": [
+     0.0,
+     0.0,
+     3.2
+    ]
+   },
+   "longueur": 29.0,
+   "fleche": 3.2,
+   "largeur": 7.0,
+   "axe": "X",
+   "lod": [
+    {
+     "fichier": "pont_dos_d_ane_29_LOD1.glb",
+     "triangles": 1400
+    }
+   ]
+  },
+  {
+   "nom": "pont_dos_d_ane_34",
+   "type": "pont",
+   "fichier": "pont_dos_d_ane_34.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 4600,
+    "Planches": 1848,
+    "Bois": 1512,
+    "Corde": 1240
+   },
+   "taille": [
+    34.99,
+    9.61,
+    17.13
+   ],
+   "emprise": {
+    "min": [
+     -17.49,
+     -4.81,
+     -9.82
+    ],
+    "max": [
+     17.49,
+     4.81,
+     7.31
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     185,
+     145,
+     99
+    ],
+    "Bois": [
+     119,
+     87,
+     62
+    ],
+    "Corde": [
+     224,
+     190,
+     132
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     144,
+     114,
+     79
+    ],
+    "Bois": [
+     95,
+     70,
+     49
+    ],
+    "Corde": [
+     172,
+     149,
+     105
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "notes": "Pont en dos d'âne en bois, portée 33.5, flèche 3.8, tablier 8. Axe le long de X, origine au milieu, z = 0 au niveau des deux berges.",
+   "collisions": [
+    {
+     "centre": [
+      -14.47,
+      -0.0,
+      0.37
+     ],
+     "taille": [
+      8.0,
+      4.51,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 21.65
+    },
+    {
+     "centre": [
+      -14.07,
+      -4.3,
+      2.54
+     ],
+     "taille": [
+      0.4,
+      4.51,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 21.65
+    },
+    {
+     "centre": [
+      -14.07,
+      4.3,
+      2.54
+     ],
+     "taille": [
+      0.4,
+      4.51,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 21.65
+    },
+    {
+     "centre": [
+      -10.33,
+      -0.0,
+      1.78
+     ],
+     "taille": [
+      8.0,
+      4.35,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 15.83
+    },
+    {
+     "centre": [
+      -10.03,
+      -4.3,
+      3.92
+     ],
+     "taille": [
+      0.4,
+      4.35,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 15.83
+    },
+    {
+     "centre": [
+      -10.03,
+      4.3,
+      3.92
+     ],
+     "taille": [
+      0.4,
+      4.35,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 15.83
+    },
+    {
+     "centre": [
+      -6.2,
+      -0.0,
+      2.71
+     ],
+     "taille": [
+      8.0,
+      4.25,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 9.66
+    },
+    {
+     "centre": [
+      -6.01,
+      -4.3,
+      4.83
+     ],
+     "taille": [
+      0.4,
+      4.25,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 9.66
+    },
+    {
+     "centre": [
+      -6.01,
+      4.3,
+      4.83
+     ],
+     "taille": [
+      0.4,
+      4.25,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 9.66
+    },
+    {
+     "centre": [
+      -2.07,
+      -0.0,
+      3.18
+     ],
+     "taille": [
+      8.0,
+      4.19,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 3.25
+    },
+    {
+     "centre": [
+      -2.0,
+      -4.3,
+      5.28
+     ],
+     "taille": [
+      0.4,
+      4.19,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 3.25
+    },
+    {
+     "centre": [
+      -2.0,
+      4.3,
+      5.28
+     ],
+     "taille": [
+      0.4,
+      4.19,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 3.25
+    },
+    {
+     "centre": [
+      2.07,
+      0.0,
+      3.18
+     ],
+     "taille": [
+      8.0,
+      4.19,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -3.25
+    },
+    {
+     "centre": [
+      2.0,
+      -4.3,
+      5.28
+     ],
+     "taille": [
+      0.4,
+      4.19,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -3.25
+    },
+    {
+     "centre": [
+      2.0,
+      4.3,
+      5.28
+     ],
+     "taille": [
+      0.4,
+      4.19,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -3.25
+    },
+    {
+     "centre": [
+      6.2,
+      0.0,
+      2.71
+     ],
+     "taille": [
+      8.0,
+      4.25,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -9.66
+    },
+    {
+     "centre": [
+      6.01,
+      -4.3,
+      4.83
+     ],
+     "taille": [
+      0.4,
+      4.25,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -9.66
+    },
+    {
+     "centre": [
+      6.01,
+      4.3,
+      4.83
+     ],
+     "taille": [
+      0.4,
+      4.25,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -9.66
+    },
+    {
+     "centre": [
+      10.33,
+      0.0,
+      1.78
+     ],
+     "taille": [
+      8.0,
+      4.35,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -15.83
+    },
+    {
+     "centre": [
+      10.03,
+      -4.3,
+      3.92
+     ],
+     "taille": [
+      0.4,
+      4.35,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -15.83
+    },
+    {
+     "centre": [
+      10.03,
+      4.3,
+      3.92
+     ],
+     "taille": [
+      0.4,
+      4.35,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -15.83
+    },
+    {
+     "centre": [
+      14.47,
+      0.0,
+      0.37
+     ],
+     "taille": [
+      8.0,
+      4.51,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -21.65
+    },
+    {
+     "centre": [
+      14.07,
+      -4.3,
+      2.54
+     ],
+     "taille": [
+      0.4,
+      4.51,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -21.65
+    },
+    {
+     "centre": [
+      14.07,
+      4.3,
+      2.54
+     ],
+     "taille": [
+      0.4,
+      4.51,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -21.65
+    },
+    {
+     "centre": [
+      -6.7,
+      -3.3,
+      -4.0
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.59
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.7,
+      3.3,
+      -4.0
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.59
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.7,
+      -3.3,
+      -4.0
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.59
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.7,
+      3.3,
+      -4.0
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      11.59
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.0,
+      0.0,
+      -0.6
+     ],
+     "taille": [
+      0.9,
+      9.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.0,
+      0.0,
+      -0.6
+     ],
+     "taille": [
+      0.9,
+      9.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "entree_ouest": [
+     -16.75,
+     0.0,
+     0.0
+    ],
+    "entree_est": [
+     16.75,
+     0.0,
+     0.0
+    ],
+    "sommet": [
+     0.0,
+     0.0,
+     3.8
+    ]
+   },
+   "longueur": 33.5,
+   "fleche": 3.8,
+   "largeur": 8.0,
+   "axe": "X",
+   "lod": [
+    {
+     "fichier": "pont_dos_d_ane_34_LOD1.glb",
+     "triangles": 1412
+    }
+   ]
+  },
+  {
+   "nom": "pont_dos_d_ane_41",
+   "type": "pont",
+   "fichier": "pont_dos_d_ane_41.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 5724,
+    "Planches": 2332,
+    "Bois": 1776,
+    "Corde": 1616
+   },
+   "taille": [
+    42.09,
+    9.61,
+    17.98
+   ],
+   "emprise": {
+    "min": [
+     -21.04,
+     -4.81,
+     -9.82
+    ],
+    "max": [
+     21.04,
+     4.81,
+     8.16
+    ]
+   },
+   "couleurs_defaut": {
+    "Planches": [
+     186,
+     145,
+     99
+    ],
+    "Bois": [
+     124,
+     90,
+     63
+    ],
+    "Corde": [
+     219,
+     188,
+     132
+    ]
+   },
+   "couleurs_moyennes": {
+    "Planches": [
+     145,
+     115,
+     79
+    ],
+    "Bois": [
+     95,
+     70,
+     49
+    ],
+    "Corde": [
+     176,
+     152,
+     107
+    ]
+   },
+   "matieres": {
+    "Planches": "WoodPlanks",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Planches": "RF_parquet",
+    "Bois": "RF_bois"
+   },
+   "notes": "Pont en dos d'âne en bois, portée 40.6, flèche 4.6, tablier 8. Axe le long de X, origine au milieu, z = 0 au niveau des deux berges.",
+   "collisions": [
+    {
+     "centre": [
+      -17.58,
+      -0.0,
+      0.54
+     ],
+     "taille": [
+      8.0,
+      5.46,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 21.63
+    },
+    {
+     "centre": [
+      -17.17,
+      -4.3,
+      2.72
+     ],
+     "taille": [
+      0.4,
+      5.46,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 21.63
+    },
+    {
+     "centre": [
+      -17.17,
+      4.3,
+      2.72
+     ],
+     "taille": [
+      0.4,
+      5.46,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 21.63
+    },
+    {
+     "centre": [
+      -12.55,
+      -0.0,
+      2.25
+     ],
+     "taille": [
+      8.0,
+      5.27,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 15.81
+    },
+    {
+     "centre": [
+      -12.25,
+      -4.3,
+      4.39
+     ],
+     "taille": [
+      0.4,
+      5.27,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 15.81
+    },
+    {
+     "centre": [
+      -12.25,
+      4.3,
+      4.39
+     ],
+     "taille": [
+      0.4,
+      5.27,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 15.81
+    },
+    {
+     "centre": [
+      -7.53,
+      -0.0,
+      3.39
+     ],
+     "taille": [
+      8.0,
+      5.15,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 9.65
+    },
+    {
+     "centre": [
+      -7.34,
+      -4.3,
+      5.5
+     ],
+     "taille": [
+      0.4,
+      5.15,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 9.65
+    },
+    {
+     "centre": [
+      -7.34,
+      4.3,
+      5.5
+     ],
+     "taille": [
+      0.4,
+      5.15,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 9.65
+    },
+    {
+     "centre": [
+      -2.51,
+      -0.0,
+      3.96
+     ],
+     "taille": [
+      8.0,
+      5.08,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": 3.24
+    },
+    {
+     "centre": [
+      -2.45,
+      -4.3,
+      6.06
+     ],
+     "taille": [
+      0.4,
+      5.08,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 3.24
+    },
+    {
+     "centre": [
+      -2.45,
+      4.3,
+      6.06
+     ],
+     "taille": [
+      0.4,
+      5.08,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": 3.24
+    },
+    {
+     "centre": [
+      2.51,
+      0.0,
+      3.96
+     ],
+     "taille": [
+      8.0,
+      5.08,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -3.24
+    },
+    {
+     "centre": [
+      2.45,
+      -4.3,
+      6.06
+     ],
+     "taille": [
+      0.4,
+      5.08,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -3.24
+    },
+    {
+     "centre": [
+      2.45,
+      4.3,
+      6.06
+     ],
+     "taille": [
+      0.4,
+      5.08,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -3.24
+    },
+    {
+     "centre": [
+      7.53,
+      0.0,
+      3.39
+     ],
+     "taille": [
+      8.0,
+      5.15,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -9.65
+    },
+    {
+     "centre": [
+      7.34,
+      -4.3,
+      5.5
+     ],
+     "taille": [
+      0.4,
+      5.15,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -9.65
+    },
+    {
+     "centre": [
+      7.34,
+      4.3,
+      5.5
+     ],
+     "taille": [
+      0.4,
+      5.15,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -9.65
+    },
+    {
+     "centre": [
+      12.55,
+      0.0,
+      2.25
+     ],
+     "taille": [
+      8.0,
+      5.27,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -15.81
+    },
+    {
+     "centre": [
+      12.25,
+      -4.3,
+      4.39
+     ],
+     "taille": [
+      0.4,
+      5.27,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -15.81
+    },
+    {
+     "centre": [
+      12.25,
+      4.3,
+      4.39
+     ],
+     "taille": [
+      0.4,
+      5.27,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -15.81
+    },
+    {
+     "centre": [
+      17.58,
+      0.0,
+      0.54
+     ],
+     "taille": [
+      8.0,
+      5.46,
+      1.0
+     ],
+     "rot_z": -90.0,
+     "pente": -21.63
+    },
+    {
+     "centre": [
+      17.17,
+      -4.3,
+      2.72
+     ],
+     "taille": [
+      0.4,
+      5.46,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -21.63
+    },
+    {
+     "centre": [
+      17.17,
+      4.3,
+      2.72
+     ],
+     "taille": [
+      0.4,
+      5.46,
+      3.2
+     ],
+     "rot_z": -90.0,
+     "pente": -21.63
+    },
+    {
+     "centre": [
+      -8.12,
+      -3.3,
+      -3.67
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      12.26
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.12,
+      3.3,
+      -3.67
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      12.26
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.12,
+      -3.3,
+      -3.67
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      12.26
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.12,
+      3.3,
+      -3.67
+     ],
+     "taille": [
+      1.1,
+      1.1,
+      12.26
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -20.55,
+      0.0,
+      -0.6
+     ],
+     "taille": [
+      0.9,
+      9.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.55,
+      0.0,
+      -0.6
+     ],
+     "taille": [
+      0.9,
+      9.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "entree_ouest": [
+     -20.3,
+     0.0,
+     0.0
+    ],
+    "entree_est": [
+     20.3,
+     0.0,
+     0.0
+    ],
+    "sommet": [
+     0.0,
+     0.0,
+     4.6
+    ]
+   },
+   "longueur": 40.6,
+   "fleche": 4.6,
+   "largeur": 8.0,
+   "axe": "X",
+   "lod": [
+    {
+     "fichier": "pont_dos_d_ane_41_LOD1.glb",
+     "triangles": 1704
+    }
+   ]
+  },
+  {
+   "nom": "brise_vent_gauche",
+   "type": "brise_vent",
+   "fichier": "brise_vent_gauche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3040,
+    "Feutre": 1056,
+    "Bande": 240,
+    "Bois": 528,
+    "Corde": 1216
+   },
+   "taille": [
+    25.22,
+    8.67,
+    18.35
+   ],
+   "emprise": {
+    "min": [
+     -16.27,
+     -6.42,
+     -2.0
+    ],
+    "max": [
+     8.95,
+     2.24,
+     16.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Feutre": [
+     237,
+     218,
+     183
+    ],
+    "Bande": [
+     206,
+     140,
+     74
+    ],
+    "Bois": [
+     120,
+     87,
+     61
+    ],
+    "Corde": [
+     223,
+     189,
+     131
+    ]
+   },
+   "couleurs_moyennes": {
+    "Feutre": [
+     128,
+     109,
+     89
+    ],
+    "Bande": [
+     176,
+     120,
+     63
+    ],
+    "Bois": [
+     95,
+     70,
+     49
+    ],
+    "Corde": [
+     154,
+     132,
+     93
+    ]
+   },
+   "matieres": {
+    "Feutre": "Fabric",
+    "Bande": "Fabric",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Brise-vent de feutre courbé (rayon 45, haut 16), concave vers -Y (le feu). La pièce `Bande` porte la couleur du clan.",
+   "collisions": [
+    {
+     "centre": [
+      -5.85,
+      -1.39,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": 7.64,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      -1.0,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.85,
+      -1.39,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": -7.64,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.78,
+      -1.71,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": 11.46,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.94,
+      -0.92,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": 3.82,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.94,
+      -0.92,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": -3.82,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -14.03,
+      -6.01,
+      0.5
+     ],
+     "taille": [
+      0.7,
+      0.7,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.62,
+      1.83,
+      0.5
+     ],
+     "taille": [
+      0.7,
+      0.7,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "joint_gauche": [
+     -8.94,
+     -0.9,
+     0.0
+    ],
+    "joint_droit": [
+     8.94,
+     -0.9,
+     0.0
+    ]
+   },
+   "lod": [
+    {
+     "fichier": "brise_vent_gauche_LOD1.glb",
+     "triangles": 560
+    }
+   ]
+  },
+  {
+   "nom": "brise_vent_milieu",
+   "type": "brise_vent",
+   "fichier": "brise_vent_milieu.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3628,
+    "Feutre": 1408,
+    "Bande": 320,
+    "Bois": 544,
+    "Corde": 1356
+   },
+   "taille": [
+    24.14,
+    4.18,
+    18.35
+   ],
+   "emprise": {
+    "min": [
+     -12.27,
+     -3.63,
+     -2.0
+    ],
+    "max": [
+     11.88,
+     0.55,
+     16.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Feutre": [
+     230,
+     214,
+     187
+    ],
+    "Bande": [
+     211,
+     149,
+     81
+    ],
+    "Bois": [
+     118,
+     87,
+     61
+    ],
+    "Corde": [
+     214,
+     187,
+     133
+    ]
+   },
+   "couleurs_moyennes": {
+    "Feutre": [
+     126,
+     108,
+     88
+    ],
+    "Bande": [
+     176,
+     122,
+     65
+    ],
+    "Bois": [
+     97,
+     71,
+     50
+    ],
+    "Corde": [
+     150,
+     129,
+     91
+    ]
+   },
+   "matieres": {
+    "Feutre": "Fabric",
+    "Bande": "Fabric",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Brise-vent de feutre courbé (rayon 45, haut 16), concave vers -Y (le feu). La pièce `Bande` porte la couleur du clan.",
+   "collisions": [
+    {
+     "centre": [
+      -8.74,
+      -1.88,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": 11.46,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.93,
+      -1.1,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": 3.82,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.93,
+      -1.1,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": -3.82,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.74,
+      -1.88,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": -11.46,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.64,
+      -2.39,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": 15.28,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.87,
+      -1.22,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": 7.64,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -0.83,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.87,
+      -1.22,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": -7.64,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "joint_gauche": [
+     -11.86,
+     -1.59,
+     0.0
+    ],
+    "joint_droit": [
+     11.86,
+     -1.59,
+     0.0
+    ]
+   },
+   "lod": [
+    {
+     "fichier": "brise_vent_milieu_LOD1.glb",
+     "triangles": 606
+    }
+   ]
+  },
+  {
+   "nom": "brise_vent_droit",
+   "type": "brise_vent",
+   "fichier": "brise_vent_droit.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3368,
+    "Feutre": 1056,
+    "Bande": 240,
+    "Bois": 664,
+    "Corde": 1408
+   },
+   "taille": [
+    25.61,
+    8.67,
+    18.35
+   ],
+   "emprise": {
+    "min": [
+     -9.35,
+     -6.42,
+     -2.0
+    ],
+    "max": [
+     16.27,
+     2.24,
+     16.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Feutre": [
+     239,
+     221,
+     193
+    ],
+    "Bande": [
+     228,
+     154,
+     80
+    ],
+    "Bois": [
+     124,
+     89,
+     62
+    ],
+    "Corde": [
+     217,
+     188,
+     134
+    ]
+   },
+   "couleurs_moyennes": {
+    "Feutre": [
+     129,
+     110,
+     90
+    ],
+    "Bande": [
+     182,
+     125,
+     66
+    ],
+    "Bois": [
+     96,
+     70,
+     49
+    ],
+    "Corde": [
+     151,
+     131,
+     92
+    ]
+   },
+   "matieres": {
+    "Feutre": "Fabric",
+    "Bande": "Fabric",
+    "Bois": "Wood",
+    "Corde": "Fabric"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Brise-vent de feutre courbé (rayon 45, haut 16), concave vers -Y (le feu). La pièce `Bande` porte la couleur du clan.",
+   "collisions": [
+    {
+     "centre": [
+      -5.85,
+      -1.39,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": 7.64,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.0,
+      -1.0,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.85,
+      -1.39,
+      7.6
+     ],
+     "taille": [
+      6.1,
+      0.9,
+      15.2
+     ],
+     "rot_z": -7.64,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.78,
+      -1.71,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": 11.46,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.94,
+      -0.92,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": 3.82,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.94,
+      -0.92,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": -3.82,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.78,
+      -1.71,
+      7.85
+     ],
+     "taille": [
+      0.8,
+      1.6,
+      15.7
+     ],
+     "rot_z": -11.46,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.03,
+      -6.01,
+      0.5
+     ],
+     "taille": [
+      0.7,
+      0.7,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.62,
+      1.83,
+      0.5
+     ],
+     "taille": [
+      0.7,
+      0.7,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "joint_gauche": [
+     -8.94,
+     -0.9,
+     0.0
+    ],
+    "joint_droit": [
+     8.94,
+     -0.9,
+     0.0
+    ]
+   },
+   "lod": [
+    {
+     "fichier": "brise_vent_droit_LOD1.glb",
+     "triangles": 604
+    }
+   ]
+  },
+  {
+   "nom": "cale_de_yourte",
+   "type": "cale",
+   "fichier": "cale_de_yourte.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2900,
+    "Bois": 840,
+    "Planches": 1064,
+    "Corde": 840,
+    "Galets": 156
+   },
+   "taille": [
+    10.18,
+    5.76,
+    6.02
+   ],
+   "emprise": {
+    "min": [
+     -4.98,
+     -2.96,
+     -3.0
+    ],
+    "max": [
+     5.21,
+     2.8,
+     3.02
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     120,
+     88,
+     62
+    ],
+    "Planches": [
+     181,
+     140,
+     95
+    ],
+    "Corde": [
+     206,
+     176,
+     123
+    ],
+    "Galets": [
+     164,
+     154,
+     140
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     92,
+     67,
+     48
+    ],
+    "Planches": [
+     141,
+     111,
+     77
+    ],
+    "Corde": [
+     151,
+     130,
+     90
+    ],
+    "Galets": [
+     127,
+     120,
+     109
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Planches": "WoodPlanks",
+    "Corde": "Fabric",
+    "Galets": "Limestone"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Planches": "RF_parquet",
+    "Galets": "RF_pierre_lisse"
+   },
+   "notes": "Cale de bois sous le bord aval d'une yourte en pente : dessus plat à z = 3, pieds enterrés de 3. -Y vers le bas de la pente.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "taille": [
+      8.6,
+      5.0,
+      5.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -2.45,
+      0.0
+     ],
+     "taille": [
+      8.8,
+      0.8,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "dessus": [
+     0.0,
+     0.0,
+     3.0
+    ]
+   },
+   "lod": [
+    {
+     "fichier": "cale_de_yourte_LOD1.glb",
+     "triangles": 636
+    }
+   ]
+  },
+  {
+   "nom": "escalier_volee",
+   "type": "escalier",
+   "fichier": "escalier_volee.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 4196,
+    "Pierre": 4004,
+    "Couvertine": 192
+   },
+   "taille": [
+    12.9,
+    18.15,
+    15.4
+   ],
+   "emprise": {
+    "min": [
+     -6.45,
+     -0.15,
+     -3.0
+    ],
+    "max": [
+     6.45,
+     18.0,
+     12.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     233,
+     223,
+     206
+    ],
+    "Couvertine": [
+     255,
+     253,
+     231
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     157,
+     152,
+     140
+    ],
+    "Couvertine": [
+     211,
+     203,
+     184
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Couvertine": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Couvertine": "RF_pierre_lisse"
+   },
+   "notes": "Volée de 12 marches (0,75 x 1,5 x 10), monte de 9 sur 18 vers +Y. Origine au pied, au milieu ; sortie en (0, 18, 9).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      8.7,
+      3.61
+     ],
+     "taille": [
+      10.0,
+      20.12,
+      2.0
+     ],
+     "rot_z": -0.0,
+     "pente": 26.57
+    },
+    {
+     "centre": [
+      0.0,
+      17.6,
+      8.0
+     ],
+     "taille": [
+      10.0,
+      0.8,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      9.98,
+      5.93
+     ],
+     "taille": [
+      1.2,
+      20.12,
+      4.4
+     ],
+     "rot_z": -0.0,
+     "pente": 26.57
+    },
+    {
+     "centre": [
+      -5.6,
+      12.0,
+      0.2
+     ],
+     "taille": [
+      1.2,
+      12.0,
+      6.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      9.98,
+      5.93
+     ],
+     "taille": [
+      1.2,
+      20.12,
+      4.4
+     ],
+     "rot_z": -0.0,
+     "pente": 26.57
+    },
+    {
+     "centre": [
+      5.6,
+      12.0,
+      0.2
+     ],
+     "taille": [
+      1.2,
+      12.0,
+      6.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "entree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sortie": [
+     0.0,
+     18.0,
+     9.0
+    ]
+   },
+   "sortie": [
+    0,
+    18,
+    9
+   ],
+   "largeur": 12.9,
+   "lod": [
+    {
+     "fichier": "escalier_volee_LOD1.glb",
+     "triangles": 1380
+    }
+   ]
+  },
+  {
+   "nom": "escalier_palier",
+   "type": "escalier",
+   "fichier": "escalier_palier.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3656,
+    "Pierre": 3560,
+    "Couvertine": 96
+   },
+   "taille": [
+    12.9,
+    8.0,
+    15.4
+   ],
+   "emprise": {
+    "min": [
+     -6.45,
+     0.0,
+     -12.0
+    ],
+    "max": [
+     6.45,
+     8.0,
+     3.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     245,
+     239,
+     219
+    ],
+    "Couvertine": [
+     255,
+     250,
+     228
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     166,
+     160,
+     146
+    ],
+    "Couvertine": [
+     214,
+     208,
+     189
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Couvertine": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Couvertine": "RF_pierre_lisse"
+   },
+   "notes": "Palier de 8 x 10, dessus à z = 0, massif qui descend de 12 (une volée et ses fondations). Sortie en (0, 8, 0).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      4.0,
+      -6.0
+     ],
+     "taille": [
+      10.0,
+      8.0,
+      12.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.6,
+      4.0,
+      -4.3
+     ],
+     "taille": [
+      1.2,
+      8.0,
+      15.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.6,
+      4.0,
+      -4.3
+     ],
+     "taille": [
+      1.2,
+      8.0,
+      15.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "entree": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sortie": [
+     0.0,
+     8.0,
+     0.0
+    ]
+   },
+   "sortie": [
+    0,
+    8,
+    0
+   ],
+   "largeur": 12.9,
+   "lod": [
+    {
+     "fichier": "escalier_palier_LOD1.glb",
+     "triangles": 1128
+    }
+   ]
+  },
+  {
+   "nom": "escalier_depart",
+   "type": "escalier",
+   "fichier": "escalier_depart.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1588,
+    "Pierre": 844,
+    "Couvertine": 744
+   },
+   "taille": [
+    14.0,
+    4.6,
+    10.5
+   ],
+   "emprise": {
+    "min": [
+     -7.0,
+     -1.6,
+     -3.0
+    ],
+    "max": [
+     7.0,
+     3.0,
+     7.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     247,
+     239,
+     226
+    ],
+    "Couvertine": [
+     255,
+     254,
+     227
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     182,
+     176,
+     162
+    ],
+    "Couvertine": [
+     211,
+     203,
+     182
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Couvertine": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Couvertine": "RF_pierre_lisse"
+   },
+   "notes": "Départ : deux marches évasées et deux piliers à boule. Monte de 1,5 sur 3 vers +Y ; sortie en (0, 3, 1,5), y poser la volée.",
+   "collisions": [
+    {
+     "centre": [
+      -5.75,
+      1.7,
+      2.0
+     ],
+     "taille": [
+      2.2,
+      2.2,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.75,
+      1.7,
+      2.0
+     ],
+     "taille": [
+      2.2,
+      2.2,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.29,
+      0.28
+     ],
+     "taille": [
+      10.0,
+      4.51,
+      1.0
+     ],
+     "rot_z": -0.0,
+     "pente": 19.44
+    },
+    {
+     "centre": [
+      0.0,
+      2.6,
+      0.75
+     ],
+     "taille": [
+      10.0,
+      0.8,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "entree": [
+     0.0,
+     -1.6,
+     0.0
+    ],
+    "sortie": [
+     0.0,
+     3.0,
+     1.5
+    ]
+   },
+   "sortie": [
+    0,
+    3,
+    1.5
+   ],
+   "largeur": 13.6,
+   "lod": [
+    {
+     "fichier": "escalier_depart_LOD1.glb",
+     "triangles": 660
+    }
+   ]
+  },
+  {
+   "nom": "mur_soutenement",
+   "type": "soutenement",
+   "fichier": "mur_soutenement.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2740,
+    "Pierre": 1484,
+    "Couvertine": 1184,
+    "Ombre": 36,
+    "Galets": 36
+   },
+   "taille": [
+    47.96,
+    3.55,
+    13.73
+   ],
+   "emprise": {
+    "min": [
+     -23.98,
+     -0.85,
+     -3.0
+    ],
+    "max": [
+     23.98,
+     2.7,
+     10.73
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     242,
+     233,
+     215
+    ],
+    "Couvertine": [
+     252,
+     246,
+     227
+    ],
+    "Ombre": [
+     62,
+     56,
+     48
+    ],
+    "Galets": [
+     132,
+     125,
+     114
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     178,
+     171,
+     155
+    ],
+    "Couvertine": [
+     198,
+     191,
+     173
+    ],
+    "Ombre": [
+     52,
+     47,
+     40
+    ],
+    "Galets": [
+     112,
+     105,
+     95
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Couvertine": "Limestone",
+    "Ombre": "Slate",
+    "Galets": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Couvertine": "RF_pierre_lisse",
+    "Galets": "RF_pierre_lisse"
+   },
+   "notes": "Mur de soutènement droit de 48 x 9 (couvertine à 9,5), fruit 5 %, pilastres tous les 24, barbacanes tous les 16. Raccords en x = -24 et +24.",
+   "collisions": [
+    {
+     "centre": [
+      -12.0,
+      0.1,
+      3.0
+     ],
+     "taille": [
+      3.0,
+      1.6,
+      12.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.0,
+      0.1,
+      3.0
+     ],
+     "taille": [
+      3.0,
+      1.6,
+      12.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.0,
+      -1.5
+     ],
+     "taille": [
+      48.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.08,
+      1.5
+     ],
+     "taille": [
+      48.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.23,
+      4.5
+     ],
+     "taille": [
+      48.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.38,
+      7.5
+     ],
+     "taille": [
+      48.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.45,
+      9.25
+     ],
+     "taille": [
+      48.0,
+      2.5,
+      0.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "parapet": [
+     0.0,
+     1.45,
+     9.5
+    ]
+   },
+   "longueur": 48.0,
+   "raccords": [
+    [
+     -24,
+     0,
+     0
+    ],
+    [
+     24,
+     0,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "mur_soutenement_LOD1.glb",
+     "triangles": 1000
+    }
+   ]
+  },
+  {
+   "nom": "mur_angle",
+   "type": "soutenement",
+   "fichier": "mur_angle.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1732,
+    "Pierre": 624,
+    "Couvertine": 1108
+   },
+   "taille": [
+    4.85,
+    4.85,
+    14.9
+   ],
+   "emprise": {
+    "min": [
+     -4.0,
+     -0.85,
+     -3.0
+    ],
+    "max": [
+     0.85,
+     4.0,
+     11.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     250,
+     242,
+     224
+    ],
+    "Couvertine": [
+     251,
+     240,
+     218
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     183,
+     177,
+     162
+    ],
+    "Couvertine": [
+     206,
+     200,
+     181
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Couvertine": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Couvertine": "RF_pierre_lisse"
+   },
+   "notes": "Angle sortant à 90° : bras de 4 vers -X (parement -Y) et vers +Y (parement +X). Un mur droit se colle en (-4, 0) ; le suivant, tourné de 90°, en (0, 4).",
+   "collisions": [
+    {
+     "centre": [
+      -2.0,
+      1.0,
+      -1.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.0,
+      1.08,
+      1.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.0,
+      1.23,
+      4.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.0,
+      1.38,
+      7.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.0,
+      2.0,
+      -1.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.07,
+      2.0,
+      1.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.22,
+      2.0,
+      4.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.37,
+      2.0,
+      7.5
+     ],
+     "taille": [
+      4.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.7,
+      0.7,
+      3.4
+     ],
+     "taille": [
+      2.7,
+      2.7,
+      12.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "raccords": [
+    [
+     -4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "mur_angle_LOD1.glb",
+     "triangles": 692
+    }
+   ]
+  },
+  {
+   "nom": "parapet",
+   "type": "parapet",
+   "fichier": "parapet.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1596,
+    "Pierre": 1536,
+    "Couvertine": 60
+   },
+   "taille": [
+    12.0,
+    1.7,
+    3.05
+   ],
+   "emprise": {
+    "min": [
+     -6.0,
+     -0.85,
+     0.0
+    ],
+    "max": [
+     6.0,
+     0.85,
+     3.05
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     213,
+     208,
+     192
+    ],
+    "Couvertine": [
+     243,
+     237,
+     216
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     175,
+     170,
+     155
+    ],
+    "Couvertine": [
+     214,
+     207,
+     188
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Couvertine": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Couvertine": "RF_pierre_lisse"
+   },
+   "notes": "Balustrade de craie de 12 x 3 (épaisseur 1,2), à poser sur une couvertine (z = 9,5 sur le mur) ou au bord d'une terrasse. Demi-potelets aux bouts.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "taille": [
+      12.0,
+      1.2,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "longueur": 12.0,
+   "raccords": [
+    [
+     -6,
+     0,
+     0
+    ],
+    [
+     6,
+     0,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "parapet_LOD1.glb",
+     "triangles": 828
+    }
+   ]
+  }
+ ]
+}

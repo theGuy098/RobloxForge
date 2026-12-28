@@ -1,0 +1,17 @@
+{
+ "id": "tisseuse_de_reves",
+ "morphotype": "Flottant",
+ "taille": 13,
+ "rang": "boss",
+ "style": {
+  "m1": "griffes",
+  "allure": "glissant",
+  "cone": {
+   "variante": "attrape",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

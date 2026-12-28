@@ -1,0 +1,17 @@
+{
+ "id": "chronovore",
+ "morphotype": "BipedeBestial",
+ "taille": 13,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "standard",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

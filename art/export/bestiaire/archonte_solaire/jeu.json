@@ -1,0 +1,17 @@
+{
+ "id": "archonte_solaire",
+ "morphotype": "Flottant",
+ "taille": 14,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

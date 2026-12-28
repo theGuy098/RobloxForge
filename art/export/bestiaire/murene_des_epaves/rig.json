@@ -1,0 +1,32 @@
+{
+ "id": "murene_des_epaves",
+ "morphotype": "Serpentiforme",
+ "rang": "rare",
+ "hauteur": 6,
+ "triangles": 5462,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Tete", "parent": "Racine", "pivot": [0.8372, 4.4662, -0.3868], "c0": [0.8372, 4.4662, -0.3868]},
+  {"nom": "Canon", "parent": "Racine", "pivot": [0.4763, 1.0827, 1.0568], "c0": [0.4763, 1.0827, 1.0568]},
+  {"nom": "S1", "parent": "Tete", "pivot": [0.8372, 4.1053, 0.0192], "c0": [0.0, -0.3609, 0.406]},
+  {"nom": "Machoire", "parent": "Tete", "pivot": [0.8372, 4.3489, -0.3868], "c0": [0.0, -0.1173, 0.0]},
+  {"nom": "S2", "parent": "S1", "pivot": [0.8372, 3.4286, -0.0259], "c0": [0.0, -0.6767, -0.0451]},
+  {"nom": "S3", "parent": "S2", "pivot": [0.8372, 2.7519, -0.6575], "c0": [0.0, -0.6767, -0.6316]},
+  {"nom": "S4", "parent": "S3", "pivot": [0.8372, 1.8947, -0.7026], "c0": [0.0, -0.8572, -0.0451]},
+  {"nom": "S5", "parent": "S4", "pivot": [1.0628, 1.3082, 0.2448], "c0": [0.2256, -0.5865, 0.9474]},
+  {"nom": "S6", "parent": "S5", "pivot": [-0.6064, 1.0827, 2.4553], "c0": [-1.6692, -0.2255, 2.2105]},
+  {"nom": "S7", "parent": "S6", "pivot": [-1.4636, 0.9022, 1.9591], "c0": [-0.8572, -0.1805, -0.4962]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_murene_des_epaves__Canon__peau", "articulation": "Canon", "role": "peau", "triangles": 3086, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.0, 1.3547, 1.2411], "taille": [4.0762, 2.7093, 3.6843]},
+  {"nom": "Monstre_murene_des_epaves__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 232, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.8372, 3.8618, -0.9994], "taille": [1.0878, 1.1938, 2.1647]},
+  {"nom": "Monstre_murene_des_epaves__S1__peau", "articulation": "S1", "role": "peau", "triangles": 256, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.8215, 4.3721, 0.1392], "taille": [1.2648, 1.5436, 1.9816]},
+  {"nom": "Monstre_murene_des_epaves__S2__peau", "articulation": "S2", "role": "peau", "triangles": 250, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.826, 3.0867, -0.0347], "taille": [1.3524, 1.9784, 2.1058]},
+  {"nom": "Monstre_murene_des_epaves__S3__peau", "articulation": "S3", "role": "peau", "triangles": 262, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.8257, 2.4605, -0.5475], "taille": [1.4303, 1.7099, 1.8917]},
+  {"nom": "Monstre_murene_des_epaves__S4__peau", "articulation": "S4", "role": "peau", "triangles": 262, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.9345, 1.677, -0.4825], "taille": [1.6139, 1.9114, 1.8004]},
+  {"nom": "Monstre_murene_des_epaves__S5__peau", "articulation": "S5", "role": "peau", "triangles": 98, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.8312, 1.3486, 0.4578], "taille": [1.719, 1.4492, 1.6521]},
+  {"nom": "Monstre_murene_des_epaves__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 44, "materiau": "Neon", "couleur": [255, 71, 71], "centre": [0.8372, 4.9646, -1.2814], "taille": [1.9046, 0.4106, 0.4632]},
+  {"nom": "Monstre_murene_des_epaves__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 972, "materiau": "SmoothPlastic", "texture": "murene_des_epaves.png", "centre": [0.8372, 4.9254, -1.2388], "taille": [1.9972, 2.1492, 3.6889]}
+ ]
+}

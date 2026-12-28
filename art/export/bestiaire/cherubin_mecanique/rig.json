@@ -1,0 +1,41 @@
+{
+ "id": "cherubin_mecanique",
+ "morphotype": "Volant",
+ "rang": "commun",
+ "hauteur": 4.5,
+ "triangles": 3796,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 1.6497, 0.5467], "c0": [0.0, 1.6497, 0.5467]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 2.3416, 0.4973], "c0": [0.0, 0.6919, -0.0494]},
+  {"nom": "AileG", "parent": "Corps", "pivot": [-0.4448, 2.1439, 1.0409], "c0": [-0.4448, 0.4942, 0.4942]},
+  {"nom": "AileD", "parent": "Corps", "pivot": [0.4448, 2.1439, 1.0409], "c0": [0.4448, 0.4942, 0.4942]},
+  {"nom": "SerreG", "parent": "Corps", "pivot": [-0.3163, 1.0072, 0.5467], "c0": [-0.3163, -0.6425, 0.0]},
+  {"nom": "SerreD", "parent": "Corps", "pivot": [0.3163, 1.0072, 0.5467], "c0": [0.3163, -0.6425, 0.0]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-0.6721, 1.9956, 0.4973], "c0": [-0.6721, 0.3459, -0.0494]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [0.6721, 1.9956, 0.4973], "c0": [0.6721, 0.3459, -0.0494]},
+  {"nom": "BoutAileG", "parent": "AileG", "pivot": [-1.3343, 2.5393, 1.1398], "c0": [-0.8895, 0.3954, 0.0989]},
+  {"nom": "BoutAileD", "parent": "AileD", "pivot": [1.3343, 2.5393, 1.1398], "c0": [0.8895, 0.3954, 0.0989]},
+  {"nom": "Halo", "parent": "Tete", "pivot": [0.0, 4.0713, 0.5961], "c0": [0.0, 1.7297, 0.0988]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_cherubin_mecanique__AileD__peau", "articulation": "AileD", "role": "peau", "triangles": 136, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [1.1924, 1.9075, 1.0511], "taille": [1.7554, 1.5666, 0.3115]},
+  {"nom": "Monstre_cherubin_mecanique__AileG__peau", "articulation": "AileG", "role": "peau", "triangles": 136, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [-1.1924, 1.9075, 1.0511], "taille": [1.7554, 1.5666, 0.3115]},
+  {"nom": "Monstre_cherubin_mecanique__BoutAileD__lueur", "articulation": "BoutAileD", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [102, 242, 255], "centre": [1.3343, 2.5393, 0.9025], "taille": [0.2174, 0.1883, 0.1186]},
+  {"nom": "Monstre_cherubin_mecanique__BoutAileD__peau", "articulation": "BoutAileD", "role": "peau", "triangles": 148, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [1.9647, 3.0591, 1.1027], "taille": [1.6143, 1.4222, 0.4003]},
+  {"nom": "Monstre_cherubin_mecanique__BoutAileG__lueur", "articulation": "BoutAileG", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [102, 242, 255], "centre": [-1.3343, 2.5393, 0.9025], "taille": [0.2174, 0.1883, 0.1186]},
+  {"nom": "Monstre_cherubin_mecanique__BoutAileG__peau", "articulation": "BoutAileG", "role": "peau", "triangles": 148, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [-1.9647, 3.0591, 1.1027], "taille": [1.6143, 1.4222, 0.4003]},
+  {"nom": "Monstre_cherubin_mecanique__BrasD__lueur", "articulation": "BrasD", "role": "lueur", "triangles": 24, "materiau": "Neon", "couleur": [102, 242, 255], "centre": [0.8619, 2.1753, -0.7014], "taille": [0.3598, 0.2032, 0.5116]},
+  {"nom": "Monstre_cherubin_mecanique__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 478, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [1.03, 1.9668, -0.4349], "taille": [1.2101, 1.0902, 2.3783]},
+  {"nom": "Monstre_cherubin_mecanique__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 192, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [-0.8402, 1.6627, 0.27], "taille": [0.6943, 1.1395, 0.9686]},
+  {"nom": "Monstre_cherubin_mecanique__Corps__lueur", "articulation": "Corps", "role": "lueur", "triangles": 48, "materiau": "Neon", "couleur": [102, 242, 255], "centre": [0.0, 1.8276, -0.0661], "taille": [0.3361, 0.3361, 0.1779]},
+  {"nom": "Monstre_cherubin_mecanique__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 868, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [0.0015, 1.6522, 0.7543], "taille": [1.4104, 1.5515, 1.7396]},
+  {"nom": "Monstre_cherubin_mecanique__Halo__lueur", "articulation": "Halo", "role": "lueur", "triangles": 32, "materiau": "Neon", "couleur": [102, 242, 255], "centre": [0.0, 4.1533, 0.5617], "taille": [1.0778, 0.49, 1.003]},
+  {"nom": "Monstre_cherubin_mecanique__Halo__peau", "articulation": "Halo", "role": "peau", "triangles": 268, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [0.0, 3.9489, 0.5961], "taille": [1.8938, 1.1022, 1.7914]},
+  {"nom": "Monstre_cherubin_mecanique__SerreD__peau", "articulation": "SerreD", "role": "peau", "triangles": 230, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [0.3855, 0.5522, 0.4782], "taille": [0.533, 1.1045, 0.6093]},
+  {"nom": "Monstre_cherubin_mecanique__SerreG__peau", "articulation": "SerreG", "role": "peau", "triangles": 230, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [-0.3855, 0.5522, 0.4782], "taille": [0.533, 1.1045, 0.6093]},
+  {"nom": "Monstre_cherubin_mecanique__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 116, "materiau": "Neon", "couleur": [102, 242, 255], "centre": [0.0, 3.1444, -0.2398], "taille": [0.9235, 0.6754, 0.3218]},
+  {"nom": "Monstre_cherubin_mecanique__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 670, "materiau": "SmoothPlastic", "texture": "cherubin_mecanique.png", "centre": [0.0, 2.9291, 0.2817], "taille": [1.7, 1.645, 1.676]}
+ ]
+}

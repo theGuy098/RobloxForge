@@ -1,0 +1,17 @@
+{
+ "id": "devoreur_de_mondes",
+ "morphotype": "Flottant",
+ "taille": 15,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "glissant",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "attire"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

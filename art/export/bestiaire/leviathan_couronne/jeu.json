@@ -1,0 +1,17 @@
+{
+ "id": "leviathan_couronne",
+ "morphotype": "BipedeBestial",
+ "taille": 13,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "glissant",
+  "cone": {
+   "variante": "jet",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}
