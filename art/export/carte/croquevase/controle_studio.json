@@ -23,6 +23,48 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "croquevase_hangar_barque": {
+  "pieces": 4,
+  "triangles": 6882,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "croquevase_hangar_barque_LOD1": {
+  "pieces": 4,
+  "triangles": 2032,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_hangar_barque_LOD2": {
+  "pieces": 2,
+  "triangles": 344,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_alambic": {
+  "pieces": 6,
+  "triangles": 10160,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "croquevase_maison_alambic_LOD1": {
+  "pieces": 6,
+  "triangles": 3048,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_alambic_LOD2": {
+  "pieces": 5,
+  "triangles": 508,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_alambic_porte": {
+  "pieces": 3,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "croquevase_maison_anguilles": {
   "pieces": 6,
   "triangles": 15442,
@@ -77,6 +119,30 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "croquevase_maison_champignon": {
+  "pieces": 6,
+  "triangles": 6844,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "croquevase_maison_champignon_LOD1": {
+  "pieces": 5,
+  "triangles": 2052,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_champignon_LOD2": {
+  "pieces": 4,
+  "triangles": 340,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_champignon_porte": {
+  "pieces": 3,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "croquevase_maison_double": {
   "pieces": 6,
   "triangles": 16472,
@@ -107,6 +173,54 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "croquevase_maison_equerre": {
+  "pieces": 6,
+  "triangles": 16396,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "croquevase_maison_equerre_LOD1": {
+  "pieces": 6,
+  "triangles": 4916,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "croquevase_maison_equerre_LOD2": {
+  "pieces": 5,
+  "triangles": 816,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "croquevase_maison_equerre_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_galerie": {
+  "pieces": 6,
+  "triangles": 17456,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "croquevase_maison_galerie_LOD1": {
+  "pieces": 6,
+  "triangles": 5232,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_galerie_LOD2": {
+  "pieces": 5,
+  "triangles": 872,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_galerie_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "croquevase_maison_haute": {
   "pieces": 6,
   "triangles": 10788,
@@ -131,6 +245,54 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "croquevase_maison_noyee": {
+  "pieces": 6,
+  "triangles": 8082,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_noyee_LOD1": {
+  "pieces": 6,
+  "triangles": 2418,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_noyee_LOD2": {
+  "pieces": 5,
+  "triangles": 400,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "croquevase_maison_noyee_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_penchee": {
+  "pieces": 6,
+  "triangles": 7444,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "croquevase_maison_penchee_LOD1": {
+  "pieces": 5,
+  "triangles": 2228,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_penchee_LOD2": {
+  "pieces": 5,
+  "triangles": 364,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_penchee_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "croquevase_maison_pilotis": {
   "pieces": 5,
   "triangles": 14884,
@@ -150,6 +312,54 @@
   "erreurs": []
  },
  "croquevase_maison_pilotis_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_souche": {
+  "pieces": 5,
+  "triangles": 9162,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "croquevase_maison_souche_LOD1": {
+  "pieces": 4,
+  "triangles": 2748,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "croquevase_maison_souche_LOD2": {
+  "pieces": 3,
+  "triangles": 456,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_souche_porte": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_tourbier": {
+  "pieces": 6,
+  "triangles": 11292,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "croquevase_maison_tourbier_LOD1": {
+  "pieces": 6,
+  "triangles": 2622,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_tourbier_LOD2": {
+  "pieces": 5,
+  "triangles": 564,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_maison_tourbier_porte": {
   "pieces": 2,
   "triangles": 252,
   "envers": 0.0,
@@ -182,6 +392,24 @@
  "croquevase_maison_vannier_porte": {
   "pieces": 2,
   "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_sechoir": {
+  "pieces": 5,
+  "triangles": 8980,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "croquevase_sechoir_LOD1": {
+  "pieces": 5,
+  "triangles": 2686,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "croquevase_sechoir_LOD2": {
+  "pieces": 2,
+  "triangles": 448,
   "envers": 0.0,
   "erreurs": []
  },
@@ -230,6 +458,30 @@
  "halle_aux_remedes_LOD1": {
   "pieces": 8,
   "triangles": 11088,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_draps": {
+  "pieces": 7,
+  "triangles": 18884,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_des_draps_LOD1": {
+  "pieces": 7,
+  "triangles": 5664,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_des_draps_interieur": {
+  "pieces": 5,
+  "triangles": 7820,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_draps_porte": {
+  "pieces": 3,
+  "triangles": 300,
   "envers": 0.0,
   "erreurs": []
  },

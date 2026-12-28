@@ -1,6 +1,30 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Croquevase complète : huit maisons, dépendances et maison des draps",
+  "domaine": "croquevase",
+  "modeles": [
+   "croquevase_maison_souche",
+   "croquevase_maison_champignon",
+   "croquevase_maison_alambic",
+   "croquevase_maison_equerre",
+   "croquevase_maison_penchee",
+   "croquevase_maison_tourbier",
+   "croquevase_maison_galerie",
+   "croquevase_maison_noyee",
+   "croquevase_hangar_barque",
+   "croquevase_sechoir",
+   "maison_des_draps",
+   "maison_des_draps_interieur"
+  ],
+  "apercus": [
+   "croquevase_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Hautépine complète : maisons, hospice, tribune, passerelles et palissade",
   "domaine": "hautepine",
   "modeles": [
