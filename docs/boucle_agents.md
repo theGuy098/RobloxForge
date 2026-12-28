@@ -421,3 +421,5 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Test des ciels vert (45/45). Les ciels restent À VOIR avant tout envoi.
 - GitHub : `git fetch` d'Atelier est long (gros modèles) ; « invalid index-pack output » = commande coupée trop tôt. Le lancer en fond, sans limite de temps.
 - DÈS LA LIAISON REVENUE : 1 capture de Mareval, des ciels et du Val d'Aube ; 2 envoi du code (balade) avec cycle 6 + 2, ciels, préchargement des feuilles, carte, TerrainContinent si vert ; 3 publication privée ; 4 ville_cote, sols, pose, ville_aureval.
+- Nuit du 28 : ATELIER FUSIONNÉ (edf7a642). NOUVEAU À POSER : Mareval (art/export/carte/mareval_ville, navires, ouvrages) ; conifères (coniferes) et arbres de côte et de givre (arbres_cote_givre) ; Hautépine 17 bâtiments ; Mât des Rubans et Halle des Échos (reperes_villes) ; ponts de Croquevase, brise-vent (ouvrages) ; 127 monstres sur 127 ; donjons Archives Ensablées et Temple-Colosse (silhouettes seules sur la carte).
+- À DEMANDER AU CRÉATEUR, pas avant que la carte avance : creuser le terrain pour ces deux donjons (sans retour) ou les mettre dans une place à part.
