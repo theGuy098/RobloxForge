@@ -5,6 +5,10 @@ Studs du jeu. Tableau en tête, détail ensuite. Un lieu marqué FIGÉ ne bouger
 (22 %) dans une ville. Écrire le terrain : `python tools/carte/exporter_grille.py --zone X0 X1 Z0 Z1 FICHIER`, puis
 `tools/monde_gen/40_zone_terrain.luau` avec les mêmes bords (épaisseur : 24 cases). `pose` : au Val d'Aube, rien à réécrire.
 
+**Dans Studio**, plus simple, sans rien exporter : `ServerStorage._Outils_carte.Monde` contient la carte et l'écrivain.
+`return require(game.ServerStorage._Outils_carte.Monde.Ecrivain:Clone()).zone({ x0 = , x1 = , z0 = , z1 = , secondes = 100 })`, à relancer
+avec `debut` tant qu'il rend « à suivre ». Le sol écrit là n'est jamais réécrit en jeu par TerrainContinent.
+
 | Lieu | État | x | z | centre | altitude | écart dans le rayon | pente médiane | pente à 95 % |
 |---|---|---|---|---|---|---|---|---|
 | brechemoulin | FIGÉ | -4900 à -2252 | 4300 à 6100 | -2950, 5050 | 74 | 47 à 116 | 0.14 | 0.26 |
@@ -117,11 +121,3 @@ Entrée tranchée par le pilote : (-2864, 4992), sous le grand moulin de Brèche
 ## Routes
 Les 18 routes et la bretelle `porte_sud` sont figées : `docs/carte/routes.json` (`points` : x, z, y du sol fini tous les 14 studs ;
 `ponts` : milieu, tablier, portée ; `largeur`). Le même tracé est dans `src/shared/data/carte/Routes.lua`.
-
-## Porte sud d'Auréval : altitudes du sol (agent ville_aureval)
-Sol taillé par le plan de la ville (`tools/carte/villes/aureval_donnees.luau`), pas par CarteRelief. Écrit à la main : à garder si ce fichier est régénéré.
-- **Seuil : y 193**, centre (-850, 1899), axe nord-sud (on entre par le sud, z 1936, on sort au nord, z 1862). Esplanade plate de 150 (est-ouest) sur 74 (nord-sud), tout à y 193 : le bas de `porte_sud_bas` (128 × 63) se pose à **193 partout**, sans marche entre l'avant et l'arrière.
-- La porte ferme un col taillé dans la crête : au-delà de l'esplanade, le talus monte à l'est vers 224 et plus.
-- Côté campagne : la bretelle part de la Route de la Farine en (-1883, 2392), **y 53,5**, et monte à 11,5 % sur 1 216 studs jusqu'à (-852, 1936), y 193.
-- Côté ville : la Montée de la Porte descend à 11,5 % au plus depuis (-850, 1866), y 193.
-- L'altitude du haut (`porte_sud_haut`) dépend de la hauteur de `porte_sud_bas`, donnée par Atelier : 193 + cette hauteur.

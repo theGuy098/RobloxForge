@@ -18,8 +18,8 @@ export type Lieu = { id: string, fr: string, en: string, x: number, z: number }
 
 local CarteVoyage = {}
 
--- Le serveur attend le décor 6 s au plus : au-delà de ce délai, la réponse ne viendra plus.
-local ATTENTE_MAX = 14
+-- Le serveur attend le sol 10 s, puis le décor 6 s au plus : au-delà de ce délai, la réponse ne viendra plus.
+local ATTENTE_MAX = 20
 local VOILE = 0.04 -- transparence du voile posé : le monde qui se charge ne se voit pas
 local FONDU_ALLER, FONDU_RETOUR = 0.18, 0.45
 -- Caméra à l'arrivée : derrière le joueur, un peu au-dessus (studs).

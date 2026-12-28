@@ -240,7 +240,7 @@ function CarteRelief.new(data: Data): Reader
 
 	local frozen: { { x0: number, x1: number, z0: number, z1: number } } = data.figes or {}
 	-- Écart d'une rive au cercle dessiné : une grande houle, et une seconde plus courte.
-	local function shoreline(x: number, z: number, r: number): number
+	local function shoreline(x: number, z: number, r: number): (number, number)
 		local scale = r * BAY_SCALE
 		local wave = BAY * math.noise(x / scale, z / scale, 13.7)
 		local away = math.huge
@@ -257,7 +257,7 @@ function CarteRelief.new(data: Data): Reader
 				27.9
 			))
 		end
-		return r * wave
+		return r * wave, free
 	end
 
 	-- 1 en pleine nature, CALM au milieu d'une ville.
@@ -327,15 +327,16 @@ function CarteRelief.new(data: Data): Reader
 			local dx, dz = x - lake.x, z - lake.z
 			local reach = lake.r * (1 + BAY + WIDE_BAY * 1.3) + BANK + LAKE_WARP
 			if dx * dx + dz * dz < reach * reach then
+				local swell, free = shoreline(x, z, lake.r)
 				local out = math.sqrt(dx * dx + dz * dz)
 					- lake.r
 					+ LAKE_WARP * math.noise(x / 190, z / 190, 3.3)
-					+ shoreline(x, z, lake.r)
+					+ swell
 				inLake = inLake or out < 0
 				shore = math.min(shore, out)
 				-- Loin des rives, un fond plus haut que l'eau est une île dessinée (Tour de la Guilde).
 				-- Plus près, seule une vraie butte compte : la rive pleine de la grille n'est pas une île.
-				local isle = if out < -ISLAND - lake.r * 0.35 then -3 else 5
+				local isle = if out < -ISLAND - lake.r * (0.2 + 0.15 * free) then -3 else 5 + 5 * free
 				if out < -ISLAND and ground > lake.y + isle then
 					if h < lake.y then
 						level, kind = lake.y, "lac"
@@ -428,8 +429,35 @@ function CarteRelief.new(data: Data): Reader
 		return buffer.readu8(biomes, i * n + j)
 	end
 
+	-- 1 : toutes les cases à portée du bruit ont le même biome ; 2 : non ; 0 : pas encore regardé.
+	local uniform = buffer.create(n * rows)
+	local around = math.ceil((BIOME_WARP + 14 + BIOME_MELT) / cell + 0.5)
+	local function plain(x: number, z: number): boolean
+		local j = math.clamp(math.round((x - left) / cell), 0, last)
+		local i = math.clamp(math.round((z - top) / cell), 0, lastRow)
+		local at = i * n + j
+		local known = buffer.readu8(uniform, at)
+		if known == 0 then
+			known = 1
+			local value = buffer.readu8(biomes, at)
+			for ii = math.max(i - around, 0), math.min(i + around, lastRow) do
+				for jj = math.max(j - around, 0), math.min(j + around, last) do
+					if buffer.readu8(biomes, ii * n + jj) ~= value then
+						known = 2
+					end
+				end
+			end
+			buffer.writeu8(uniform, at, known)
+		end
+		return known == 1
+	end
+
 	-- Frontières dentelées : le point lu est déplacé par un bruit. Sur terre, jamais « mer » par accident.
+	-- Loin de toute frontière, le bruit ne peut pas changer de biome : la réponse est directe, et identique.
 	local function biome(x: number, z: number): string?
+		if plain(x, z) then
+			return data.nomsBiomes[biomeCell(x, z)]
+		end
 		local wx = x
 			+ BIOME_WARP * math.noise(x / 110, z / 110, 41.3)
 			+ 14 * math.noise(x / 23, z / 23, 47.9)

@@ -10,6 +10,8 @@ export type Reglages = {
 	rayonMax: number,
 	rayonMin: number,
 	avance: number,
+	surete: number, -- demi-côté du carré où le sol doit toujours exister (studs)
+	prevision: number, -- secondes de galop prévues : le sol demandé d'avance passe devant le lointain
 	garde: number,
 	oubli: number,
 	plafond: number,
@@ -33,7 +35,8 @@ export type File = {
 }
 
 local TOUR = 4096 -- plus que le nombre de morceaux d'un bord à l'autre (68 000 / 128 = 531)
-local URGENT = -1e6
+local URGENT = -1e6 -- voyages : devant tout
+local SURETE = -1e5 -- sol nécessaire sous peu à un joueur : devant le lointain, derrière les voyages
 local HORS = 2048 -- marge au-delà du bord où une position reste plausible (studs)
 local PORTEE_MAX = 2048 -- plus grande demi-portée admise par appel (studs)
 local DEMANDES_MAX = 6000 -- morceaux demandés au plus par passage : 24 joueurs seuls à pleine portée
@@ -113,6 +116,42 @@ function TerrainContinentFile.parties(reglages: Reglages, i: number, k: number):
 	return reste
 end
 
+-- Retire de `rects` les cases de `maille` studs où il y a déjà du sol (`occupe`, au centre de la case). Rend les
+-- parties libres, et vrai si tout l'était : le morceau n'appartient alors à personne d'autre.
+function TerrainContinentFile.libres(
+	rects: { Rect },
+	maille: number,
+	occupe: (x: number, z: number) -> boolean
+): ({ Rect }, boolean)
+	local reste: { Rect } = {}
+	local pris = false
+	for _, r in rects do
+		for x = r.x0, r.x1 - 1, maille do
+			local x1 = math.min(x + maille, r.x1)
+			local depuis: number? = nil
+			for z = r.z0, r.z1 - 1, maille do
+				local z1 = math.min(z + maille, r.z1)
+				if occupe((x + x1) / 2, (z + z1) / 2) then
+					pris = true
+					if depuis then
+						table.insert(reste, { x0 = x, x1 = x1, z0 = depuis, z1 = z })
+						depuis = nil
+					end
+				elseif not depuis then
+					depuis = z
+				end
+			end
+			if depuis then
+				table.insert(reste, { x0 = x, x1 = x1, z0 = depuis, z1 = r.z1 })
+			end
+		end
+	end
+	if not pris then
+		return rects, true
+	end
+	return reste, false
+end
+
 -- Entièrement sculpté, ou hors du continent : rien à écrire.
 function TerrainContinentFile.dispense(file: File, i: number, k: number): boolean
 	if file.sculptes[TerrainContinentFile.cle(i, k)] then
@@ -153,7 +192,43 @@ function TerrainContinentFile.pret(file: File, x: number, z: number, rayon: numb
 	return true
 end
 
--- Morceaux manquants, du plus urgent au moins urgent. Devant un joueur qui avance, un morceau compte pour plus
+-- Secondes avant que le morceau (i, k) entre dans le carré de sûreté d'un joueur qui va tout droit ; nil s'il n'y entre
+-- pas avant `prevision`.
+local function echeance(
+	reglages: Reglages,
+	i: number,
+	k: number,
+	x: number,
+	z: number,
+	vx: number,
+	vz: number
+): number?
+	local cote, surete = reglages.morceau, reglages.surete
+	local entree, sortie = 0, reglages.prevision
+	for axe = 1, 2 do
+		local bas = (if axe == 1 then i * cote - x else k * cote - z) - surete
+		local haut = bas + cote + 2 * surete
+		local v = if axe == 1 then vx else vz
+		if math.abs(v) < 1 then
+			if bas > 0 or haut < 0 then
+				return nil
+			end
+		else
+			local t0, t1 = bas / v, haut / v
+			entree = math.max(entree, math.min(t0, t1))
+			sortie = math.min(sortie, math.max(t0, t1))
+		end
+	end
+	return if entree <= sortie then entree else nil
+end
+
+-- Vrai si la demande touche un voyage ou le sol nécessaire à un joueur ; faux pour le paysage lointain.
+function TerrainContinentFile.pressant(demande: Demande): boolean
+	return demande.cout < 0
+end
+
+-- Morceaux manquants, du plus urgent au moins urgent : voyages, puis sol nécessaire dans les secondes qui viennent (par
+-- échéance), puis le lointain. Devant un joueur qui avance, un morceau compte pour plus
 -- proche qu'il n'est ; derrière lui, pour plus loin.
 function TerrainContinentFile.classer(
 	file: File,
@@ -209,13 +284,19 @@ function TerrainContinentFile.classer(
 		if vitesse > 1 then
 			ux, uz = joueur.vx / vitesse, joueur.vz / vitesse
 		end
+		-- Allure bornée : une vitesse truquée ne rend pas pressant un ruban de morceaux à l'autre bout de la carte.
+		local allure = math.min(vitesse, reglages.vitesseMonture)
+		local vx, vz = ux * allure, uz * allure
 		local loin = portee(rayon * (1 + avance * elan))
 		for i = (joueur.x - loin) // cote, (joueur.x + loin) // cote do
 			for k = (joueur.z - loin) // cote, (joueur.z + loin) // cote do
 				local dx, dz = (i + 0.5) * cote - joueur.x, (k + 0.5) * cote - joueur.z
 				local d = math.sqrt(dx * dx + dz * dz)
 				local face = if d > cote then (dx * ux + dz * uz) / d * elan else 0
-				if d <= rayon * (1 + avance * face) then
+				local delai = echeance(reglages, i, k, joueur.x, joueur.z, vx, vz)
+				if delai then
+					demander(i, k, SURETE + delai * cote + d / cote)
+				elseif d <= rayon * (1 + avance * face) then
 					demander(i, k, d * (1 - 0.55 * face))
 				end
 			end
@@ -290,10 +371,11 @@ function TerrainContinentFile.perimes(
 	return liste
 end
 
--- `attente` : secondes de travail dans la file. Trop de cavaliers dispersés : la portée baisse, jamais la sûreté.
+-- `attente` : secondes de travail dans la file. Trop de cavaliers dispersés : la portée baisse, jamais la sûreté. Elle baisse aussi
+-- quand trop de morceaux sont gardés : on écrirait plus vite qu'on ne retire.
 function TerrainContinentFile.ajuster(file: File, attente: number)
 	local reglages = file.reglages
-	if attente > TENDU then
+	if attente > TENDU or file.nombre > reglages.plafond then
 		file.rayon = math.max(file.rayon * BAISSE, reglages.rayonMin)
 	elseif attente < CALME then
 		file.rayon = math.min(file.rayon * HAUSSE, reglages.rayonMax)

@@ -14,6 +14,8 @@ local BALADE_FLAGS = {
 	"settingsScreen",
 	"audioBalade",
 	"footsteps",
+	"terrainContinent",
+	"horizon",
 	"voyageLibre",
 }
 
@@ -56,6 +58,8 @@ local RISKY_FLAGS = {
 	"water",
 	"audioBalade",
 	"dungeons",
+	"terrainContinent",
+	"horizon",
 	"voyageLibre",
 }
 
@@ -114,6 +118,8 @@ local EXPECTED_FLAGS = {
 	"water",
 	"audioBalade",
 	"dungeons",
+	"terrainContinent",
+	"horizon",
 	"voyageLibre",
 }
 

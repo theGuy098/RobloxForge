@@ -696,7 +696,8 @@ end
 -- Distance (studs) au bord du chemin le plus proche, négative sur le chemin.
 function PlanVegetation.versChemin(zone: Zone, x: number, z: number): number
 	local mieux = LOIN
-	for _, r in zone.routes or {} do
+	local routes: { { demi: number, axe: { number } } } = zone.routes or {}
+	for _, r in routes do
 		local axe = r.axe
 		for i = 1, #axe - 3, 2 do
 			local ax, az, dx, dz = axe[i], axe[i + 1], axe[i + 2] - axe[i], axe[i + 3] - axe[i + 1]

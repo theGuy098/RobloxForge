@@ -72,6 +72,137 @@ return function()
 			expect(#demandes).to.equal(0)
 		end)
 
+		it("laisse intact un sol posé par quelqu'un d'autre, même sans déclaration", function()
+			local morceau = { { x0 = 0, x1 = 128, z0 = 0, z1 = 128 } }
+			local vide, seul = File.libres(morceau, 16, function()
+				return false
+			end)
+			expect(seul).to.equal(true)
+			expect(vide).to.equal(morceau)
+			expect(#File.libres(morceau, 16, function()
+				return true
+			end)).to.equal(0)
+			-- Une ville s'arrête à x = 48 : seul le reste est à nous, sans recouvrement ni trou.
+			local reste, tout = File.libres(morceau, 16, function(x)
+				return x < 48
+			end)
+			expect(tout).to.equal(false)
+			local aire = 0
+			for _, r in reste do
+				expect(r.x0 >= 48).to.equal(true)
+				aire += (r.x1 - r.x0) * (r.z1 - r.z0)
+			end
+			expect(aire).to.equal(80 * 128)
+		end)
+
+		it("prépare une arrivée à l'autre bout du monde avant tout le reste", function()
+			local file = File.new(Data)
+			local depart, arrivee = { x = -27450, z = 1000 }, { x = 24700, z = -8250 }
+			local joueur = { x = depart.x, z = depart.z, vx = 35, vz = 0 }
+			local interet = { x = arrivee.x, z = arrivee.z, rayon = Data.passeurRayon }
+			expect(File.pret(file, arrivee.x, arrivee.z, Data.passeurRayon)).to.equal(false)
+			local ecrits = 0
+			while not File.pret(file, arrivee.x, arrivee.z, Data.passeurRayon) do
+				local d = File.classer(file, { joueur }, { interet }, 0)[1]
+				-- Rien d'autre ne passe avant l'arrivée, et chaque écriture la rapproche.
+				expect(
+					math.abs(d.i * 128 - arrivee.x) < 600 and math.abs(d.k * 128 - arrivee.z) < 600
+				).to.equal(true)
+				File.poser(file, d.i, d.k, 0)
+				ecrits += 1
+				expect(ecrits <= 49).to.equal(true)
+			end
+			expect(File.pret(file, arrivee.x, arrivee.z, Data.passeurRayon)).to.equal(true)
+			-- Tant que l'arrivée est attendue, elle ne peut pas être retirée.
+			local partis = File.perimes(file, { joueur }, { interet }, Data.oubli * 3)
+			expect(#partis).to.equal(0)
+		end)
+
+		it("garde un sol devant 1 à 10 cavaliers, au budget du service", function()
+			local COUT = 0.035 -- secondes par morceau, large : la mesure de Studio est plus basse
+			for _, nombre in { 1, 2, 5, 10 } do
+				local file = File.new(Data)
+				local joueurs = {}
+				for j = 1, nombre do
+					local angle = j / nombre * 2 * math.pi
+					table.insert(joueurs, {
+						x = math.cos(angle) * 17000,
+						z = math.sin(angle) * 17000 - 3000,
+						vx = -math.sin(angle) * 35,
+						vz = math.cos(angle) * 35,
+					})
+				end
+				local travail, manques = 0, 0
+				for passage = 1, 240 do -- deux minutes, un passage par demi-seconde
+					local t = passage * Data.replanifier
+					local liste = File.classer(file, joueurs, {}, t)
+					File.ajuster(file, #liste * COUT / (Data.budget * 60))
+					travail += Data.budget * 60 * Data.replanifier
+					for _, d in liste do
+						if travail < COUT then
+							break
+						end
+						travail -= COUT
+						File.poser(file, d.i, d.k, t)
+					end
+					travail = math.min(travail, COUT)
+					for _, joueur in joueurs do
+						if t > 15 and not File.pret(file, joueur.x, joueur.z, Data.surete) then
+							manques += 1
+						end
+						joueur.x += joueur.vx * Data.replanifier
+						joueur.z += joueur.vz * Data.replanifier
+					end
+				end
+				if manques > 0 then
+					error(`{nombre} joueurs : {manques} fois sans sol à {Data.surete} studs`)
+				end
+			end
+		end)
+
+		it("écrit le sol nécessaire au cavalier avant tout paysage lointain", function()
+			local file = File.new(Data)
+			local x, z, v = 10000, -10000, Data.vitesseMonture
+			local cavalier = { x = x, z = z, vx = v, vz = 0 }
+			local voyage = { x = 0, z = -20000, rayon = 200 }
+			local rang = 0 -- 1 voyage, 2 sol nécessaire, 3 lointain
+			for _, d in File.classer(file, { cavalier }, { voyage }, 0) do
+				local suivant = if d.k * 128 < -19000 then 1 elseif File.pressant(d) then 2 else 3
+				expect(suivant >= rang).to.equal(true)
+				rang = suivant
+				if suivant < 3 then
+					File.poser(file, d.i, d.k, 0)
+				end
+			end
+			expect(rang).to.equal(3)
+			-- Sans le lointain, le carré de sûreté est déjà complet, et le reste pendant toute la prévision.
+			for t = 0, Data.prevision do
+				expect(File.pret(file, x + v * t, z, Data.surete)).to.equal(true)
+			end
+			-- Une vitesse truquée ne rend pas pressant plus de sol qu'un galop.
+			local truque = { x = x, z = z + 6400, vx = 1e5, vz = 0 }
+			local presses = 0
+			for _, d in File.classer(file, { truque }, {}, 0) do
+				presses += if File.pressant(d) then 1 else 0
+			end
+			expect(presses > 0 and presses <= 25).to.equal(true)
+		end)
+
+		it("ne demande rien dans Port-de-Mareval, déjà posée", function()
+			local file = File.new(Data)
+			local x0, x1, z0, z1 = -29696, -25600, -1024, 2944
+			local bords = { { x0, z0 }, { x1, z1 }, { (x0 + x1) / 2, (z0 + z1) / 2 } }
+			for _, p in bords do
+				for _, d in File.classer(file, { { x = p[1], z = p[2], vx = 0, vz = 0 } }, {}, 0) do
+					for _, r in File.parties(Data, d.i, d.k) do
+						local dedans = r.x0 < x1 and r.x1 > x0 and r.z0 < z1 and r.z1 > z0
+						expect(dedans).to.equal(false)
+					end
+				end
+			end
+			expect(File.pret(file, -27462, 1111, Data.passeurRayon)).to.equal(true)
+		end)
+
 		it("respecte les couloirs déjà écrits le long des routes", function()
 			local reglages = table.clone(Data)
 			reglages.couloirs = "80,80,82;81,80,80"

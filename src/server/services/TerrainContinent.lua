@@ -31,6 +31,7 @@ type Ouvrage = {
 	k: number,
 	rects: { File.Rect },
 	rang: number,
+	pressant: boolean, -- sol nécessaire à quelqu'un, et non paysage lointain
 	chantier: Morceau.Chantier?,
 	debut: number,
 }
@@ -62,7 +63,9 @@ local voyages: Suite = { liste = {}, rang = 1 }
 local tour = 0
 local arriere = 0 -- joueurs qui attendent leur classement
 local ouvrage: Ouvrage? = nil
-local interets: { File.Interet } = {}
+-- Arrivées à préparer, gardées jusqu'à `fin`.
+type Arrivee = { x: number, z: number, rayon: number, fin: number }
+local interets: { Arrivee } = {}
 local depuisPlan = math.huge
 local moyenne = 0.03 -- secondes par morceau, affinée en marche
 local mesures: Mesures = {
@@ -80,6 +83,12 @@ local mesures: Mesures = {
 -- Dernier endroit où chaque joueur avait un sol sous lui.
 local surs: { [Player]: CFrame } = setmetatable({}, { __mode = "k" }) :: any
 local ecritureTotale, calculTotal = 0, 0
+-- Morceaux à moitié sculptés par quelqu'un d'autre : seules ces parties sont à nous, à l'écriture comme au retrait.
+local partages: { [number]: { File.Rect } } = {}
+local rayon = RaycastParams.new()
+rayon.FilterType = Enum.RaycastFilterType.Include
+rayon.FilterDescendantsInstances = { TERRAIN }
+rayon.IgnoreWater = false
 
 local function racine(player: Player): BasePart?
 	local character = player.Character
@@ -140,6 +149,28 @@ local function prendre(): File.Demande?
 	return demande
 end
 
+-- Temps permis dans cette image, selon ce qui attend : tout pour un voyage, beaucoup pour un sol nécessaire à un joueur,
+-- peu pour le paysage lointain. Un serveur qui peine garde de quoi écrire sous les pieds.
+local function permis(tendu: boolean): number
+	if tete(voyages) then
+		return Data.budget
+	end
+	local presse = ouvrage ~= nil and ouvrage.pressant
+	if not presse then
+		for _, suite in suites do
+			local demande = tete(suite)
+			if demande and File.pressant(demande) then
+				presse = true
+				break
+			end
+		end
+	end
+	if presse then
+		return if tendu then Data.budgetLointain else Data.budget
+	end
+	return if tendu then Data.budgetTendu else Data.budgetLointain
+end
+
 local function enAttente(): number
 	local total = math.max(#voyages.liste - voyages.rang + 1, 0)
 	for _, suite in suites do
@@ -171,9 +202,30 @@ local function ecrire(r: Morceau.Resultat)
 	)
 end
 
+local function occupe(x: number, z: number): boolean
+	local depart = Vector3.new(x, Data.sommet, z)
+	return Workspace:Raycast(depart, Vector3.new(0, Data.fond - Data.sommet, 0), rayon) ~= nil
+end
+
+-- Parties d'un morceau à écrire. Un sol déjà là, que nous n'avons pas écrit, est une ville ou un chantier posé dans
+-- Studio : on n'y touche pas, même si personne ne l'a déclaré.
+local function partiesLibres(i: number, k: number): { File.Rect }
+	local f = file :: File.File
+	local rects, seul = File.libres(File.parties(Data, i, k), Data.maille, occupe)
+	if #rects == 0 then
+		f.sculptes[File.cle(i, k)] = true
+	elseif not seul then
+		partages[File.cle(i, k)] = rects
+	end
+	return rects
+end
+
 -- Efface un morceau par ses seules parties : une zone sculptée voisine n'est jamais touchée.
 local function effacer(i: number, k: number)
-	for _, rect in File.parties(Data, i, k) do
+	local cle = File.cle(i, k)
+	local rects = partages[cle] or File.parties(Data, i, k)
+	partages[cle] = nil
+	for _, rect in rects do
 		TERRAIN:FillBlock(
 			CFrame.new(
 				(rect.x0 + rect.x1) / 2,
@@ -195,13 +247,16 @@ local function avancer(maintenant: number): boolean
 		if not demande then
 			return false
 		end
+		local clock = os.clock()
+		local rects = partiesLibres(demande.i, demande.k)
 		ouvrage = {
 			i = demande.i,
 			k = demande.k,
-			rects = File.parties(Data, demande.i, demande.k),
+			rects = rects,
 			rang = 1,
+			pressant = File.pressant(demande),
 			chantier = nil,
-			debut = 0,
+			debut = os.clock() - clock,
 		}
 		return true
 	end
@@ -270,7 +325,12 @@ end
 local function planifier(maintenant: number)
 	local f = file :: File.File
 	local joueurs = positions()
-	voyages = { liste = File.classer(f, {}, interets, maintenant), rang = 1 }
+	for index = #interets, 1, -1 do
+		if interets[index].fin < maintenant then
+			table.remove(interets, index)
+		end
+	end
+	voyages = { liste = File.classer(f, {}, interets :: any, maintenant), rang = 1 }
 	for player in suites do
 		if player.Parent ~= Players then
 			suites[player] = nil
@@ -278,9 +338,9 @@ local function planifier(maintenant: number)
 	end
 	arriere = math.max(#Players:GetPlayers(), 1)
 	local reste = if ouvrage then 1 else 0
-	-- Part de temps réellement disponible par seconde, à soixante images.
-	File.ajuster(f, (enAttente() + reste) * moyenne / (Data.budget * 60))
-	local retraits = File.perimes(f, joueurs, interets, maintenant)
+	-- Secondes de travail en attente, au rythme du lointain et à soixante images : la portée se règle sur le temps calme.
+	File.ajuster(f, (enAttente() + reste) * moyenne / (Data.budgetLointain * 60))
+	local retraits = File.perimes(f, joueurs, interets :: any, maintenant)
 	for index, morceau in retraits do
 		if index > Data.retraitsParPlan then
 			break
@@ -313,18 +373,14 @@ local function battre(dt: number)
 		planifier(maintenant)
 	end
 	tenir()
-	local budget = if #interets > 0
-		then Data.budgetPasseur
-		elseif dt > Data.imageTendue then Data.budgetTendu
-		else Data.budget
-	local fin = maintenant + budget
-	-- Assez de joueurs par image pour en faire le tour entre deux plans, au plus la moitié du temps permis.
+	local tendu = dt > Data.imageTendue
+	-- Assez de joueurs par image pour en faire le tour entre deux plans, au plus la moitié du temps du lointain.
 	local quota = math.ceil(#Players:GetPlayers() * dt / Data.replanifier)
-	while arriere > 0 and quota > 0 and os.clock() < maintenant + budget / 2 do
+	while arriere > 0 and quota > 0 and os.clock() < maintenant + Data.budgetLointain / 2 do
 		quota -= 1
 		classerSuivant(maintenant)
 	end
-	while os.clock() < fin do
+	while os.clock() < maintenant + permis(tendu) do
 		if not avancer(maintenant) then
 			break
 		end
@@ -376,14 +432,17 @@ function TerrainContinent.stop()
 	end
 	suites, voyages, ouvrage, file = {}, { liste = {}, rang = 1 }, nil, nil
 	table.clear(interets)
+	table.clear(partages)
 end
 
 function TerrainContinent.actif(): boolean
 	return connection ~= nil
 end
 
--- Attend que le sol existe autour de (x, z), avant d'y déplacer un joueur. Vrai si tout est prêt ; faux si le délai
--- est passé : l'appelant ne déplace alors personne. Sans service démarré, seules les zones sculptées comptent.
+-- Attend que le sol existe autour de (x, z), avant d'y déplacer un joueur. Vrai si tout est prêt, ou si le service est
+-- éteint (le terrain de la place suffit alors) ; faux si le point est hors du continent, si trop de voyages attendent ou
+-- si le délai est passé : l'appelant ne déplace alors personne, et le travail fait reste acquis pour l'essai suivant.
+-- Bloque le fil appelant, `passeurDelai` secondes au plus.
 function TerrainContinent.preparer(x: number, z: number): boolean
 	local f = file
 	if not connection or not f then
@@ -395,21 +454,35 @@ function TerrainContinent.preparer(x: number, z: number): boolean
 	if File.pret(f, x, z, Data.passeurRayon) then
 		return true
 	end
-	local interet = { x = x, z = z, rayon = Data.passeurRayon }
-	table.insert(interets, interet)
-	depuisPlan = math.huge
+	-- Plusieurs voyageurs vers la même place, ou le même qui insiste : une seule arrivée à préparer.
+	local arrivee: any = nil
+	for _, autre in interets do
+		if autre.x == x and autre.z == z then
+			arrivee = autre
+			break
+		end
+	end
+	if not arrivee then
+		if #interets >= Data.voyagesMax then
+			return false
+		end
+		arrivee = { x = x, z = z, rayon = Data.passeurRayon, fin = 0 }
+		table.insert(interets, arrivee)
+		depuisPlan = math.huge
+	end
 	local limite = os.clock() + Data.passeurDelai
-	while not File.pret(f, x, z, Data.passeurRayon) and os.clock() < limite and connection do
+	-- Gardée après l'attente : le voyageur n'est pas encore là, le retrait ne doit pas passer avant lui.
+	arrivee.fin = limite + Data.passeurDelai
+	while not File.pret(f, x, z, Data.passeurRayon) do
+		if file ~= f then
+			return true -- service arrêté pendant l'attente
+		end
+		if os.clock() >= limite then
+			return false
+		end
 		task.wait()
 	end
-	-- Gardé quelques secondes : le voyageur n'est pas encore là, le retrait ne doit pas passer avant lui.
-	task.delay(Data.passeurDelai, function()
-		local index = table.find(interets, interet)
-		if index then
-			table.remove(interets, index)
-		end
-	end)
-	return File.pret(f, x, z, Data.passeurRayon)
+	return true
 end
 
 -- Altitude du sol de la carte, même là où rien n'est écrit.

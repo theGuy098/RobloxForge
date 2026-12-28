@@ -11,6 +11,7 @@ local LieuxVisite = require(Shared.data.carte.LieuxVisite)
 local SafeGround = require(Shared.logic.SafeGround)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local SafeTeleport = require(script.Parent.SafeTeleport)
+local TerrainContinent = require(script.Parent.TerrainContinent)
 
 -- Le continent monte à 2 800 studs : le rayon qui cherche le sol part au-dessus du plus haut sommet.
 local CAST_TOP = 3200
@@ -21,6 +22,8 @@ local STREAM_TIMEOUT = 6 -- secondes d'attente du décor avant l'arrivée
 local VoyageLibreService = {}
 
 local lastTrip: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
+-- Joueurs dont l'arrivée se prépare : l'attente (10 s au plus) dépasse le délai entre deux voyages.
+local enRoute: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 
 local function folderOf(path: string): Instance?
 	local current: Instance? = Workspace:FindFirstChild("Carte")
@@ -50,7 +53,7 @@ end
 
 local function travel(player: Player, x: number, z: number, toward: { x: number, z: number }?): any
 	local now = os.clock()
-	if now - (lastTrip[player] or -COOLDOWN) < COOLDOWN then
+	if enRoute[player] or now - (lastTrip[player] or -COOLDOWN) < COOLDOWN then
 		return { ok = false, reason = "attente" }
 	end
 	local character = player.Character
@@ -58,11 +61,21 @@ local function travel(player: Player, x: number, z: number, toward: { x: number,
 	if character == nil or humanoid == nil or humanoid.Health <= 0 then
 		return { ok = false, reason = "perso" }
 	end
+	-- Le sol de l'arrivée d'abord : sans lui, SafeTeleport ne trouve rien et répond « vide ».
+	enRoute[player] = true
+	local appel, pret = pcall(TerrainContinent.preparer, x, z)
+	enRoute[player] = nil
+	if not appel or not pret then
+		return { ok = false, reason = "attente" }
+	end
+	if player.Character ~= character or humanoid.Health <= 0 then
+		return { ok = false, reason = "perso" }
+	end
 	local feet, reason = SafeTeleport.find(x, z)
 	if feet == nil then
 		return { ok = false, reason = reasonOf(reason) }
 	end
-	lastTrip[player] = now
+	lastTrip[player] = os.clock()
 	humanoid.Sit = false
 	-- Le téléphone reçoit d'abord le décor de l'arrivée : ni chute, ni village qui apparaît sous les pieds.
 	pcall(function()

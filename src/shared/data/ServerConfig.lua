@@ -112,6 +112,8 @@ local ServerConfig: ServerConfig = {
 		guide = false,
 		lightShafts = false, -- rayons entre les arbres et lueurs de forêt la nuit
 		-- Téléportation depuis la carte, pour visiter vite pendant les essais : profil balade seulement, jamais dans le jeu.
+		terrainContinent = false, -- sol du continent écrit autour des joueurs (TerrainContinent)
+		horizon = false, -- montagnes lointaines (HorizonController)
 		voyageLibre = false,
 		dungeons = false, -- donjons : la Cave qui respire ; jamais vue dans Studio, à valider avant d'allumer
 		audioBalade = false, -- ambiance sonore du Val d'Aube (AudioBaladeController), muette sans identifiants de sons
@@ -211,6 +213,8 @@ ServerConfig.profiles = {
 			"settingsScreen",
 			"audioBalade",
 			"footsteps",
+			"terrainContinent",
+			"horizon",
 			"voyageLibre",
 		},
 		services = { "AntiCheatService", "ErrorTelemetryService" },

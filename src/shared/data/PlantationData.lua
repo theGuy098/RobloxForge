@@ -1,14 +1,7 @@
 --!strict
 -- Pays à planter, un par région : limites, lieux à laisser libres, perspectives à garder, foyers de bois.
 -- Lu par PlanVegetation (hors ligne : tools/carte/plan_arbres.py ; Studio : tools/studio/planter_zone.luau).
--- x croît vers l'est, z vers le sud. Aucune logique ici.
-
-local PlanVegetation = (require :: any)(
-	if game ~= nil
-		then (script :: any).Parent.Parent.logic.PlanVegetation
-		else "../logic/PlanVegetation"
-)
-export type Zone = PlanVegetation.Zone
+-- x croît vers l'est, z vers le sud. Aucune logique ici ; forme : PlanVegetation.Zone.
 
 local PlantationData = {}
 
@@ -18,7 +11,7 @@ PlantationData.val_d_aube = {
 	z0 = 4600,
 	z1 = 9112,
 	graine = 4107,
-	partBoisee = 0.098,
+	partBoisee = 0.092,
 	village = { x = -225, z = 7050, r = 380 },
 	place = { { -262, 7150 }, { -166, 7104 }, { -226, 7082 } },
 	-- Maisons posées (Studio, 27 décembre) : centre et rayon de l'emprise.
@@ -94,6 +87,6 @@ PlantationData.val_d_aube = {
 		{ x1 = -215, z1 = 7110, x2 = -100, z2 = 7440, l = 60 }, -- la place vers le Colosse
 		{ x1 = -215, z1 = 7100, x2 = -390, z2 = 6500, l = 40 }, -- la place vers la Tour de la Guilde
 	},
-} :: Zone
+}
 
 return PlantationData
