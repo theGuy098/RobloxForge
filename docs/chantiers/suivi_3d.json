@@ -1,6 +1,39 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Croquevase : 6 maisons et 8 lieux des marais",
+  "domaine": "croquevase",
+  "modeles": [
+   "croquevase_maison_barque",
+   "croquevase_maison_barque_interieur",
+   "croquevase_maison_vannier",
+   "croquevase_maison_vannier_interieur",
+   "croquevase_maison_anguilles",
+   "croquevase_maison_double",
+   "croquevase_maison_haute",
+   "croquevase_maison_pilotis",
+   "auberge_croquevase",
+   "auberge_croquevase_interieur",
+   "embarcadere_passeur",
+   "forge_croquevase",
+   "forge_croquevase_interieur",
+   "halle_aux_remedes",
+   "officine_ysme",
+   "officine_ysme_interieur",
+   "poste_de_la_levee",
+   "poste_de_la_levee_interieur",
+   "maison_sans_pont",
+   "tour_aux_roseaux"
+  ],
+  "apercus": [
+   "croquevase_lot1.png",
+   "croquevase_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Port-de-Mareval : 12 maisons, criée et services",
   "domaine": "mareval_ville",
   "modeles": [
