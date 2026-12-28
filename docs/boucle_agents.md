@@ -441,3 +441,11 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Place retrouvée intacte. Code balade installé : 224 modules, 3 588 194 octets. Ancien code (205 modules) gardé dans ServerStorage._Code_avant.
 - Ciels VUS dans Studio et acceptés : docs/captures/ciels/planche_ciels_studio.jpg.
 - TerrainContinent MESURÉ dans Studio (édition, 63 morceaux au bord est du Val d'Aube, retirés ensuite) : 8,7 ms par morceau, 15 ms au pire, 924 points sans trou, couture invisible, écart de hauteur 3 studs au plus. Le sol n'arrête les rayons qu'après un instant : attente de 0,15 s ajoutée dans `preparer`. Jamais essayé en jeu.
+
+## Lundi 28 décembre, 10 h 33 : ONZIÈME PUBLICATION PRIVÉE (Port-de-Mareval v2)
+- Jeu vérifié privé juste avant. 400 poses (190 maisons), aucun modèle absent, aucun bateau hors de l'eau, aucun reste d'essai.
+- VU dans Studio sous sept angles : docs/captures/mareval_v2/. Marche calculée (PathfindingService, en édition) : arrivée vers quais 289 studs, quais vers halle 90, arrivée vers rue haute 441, sans blocage. Jamais essayé en jeu.
+- COULEUR DES SOLS : Roblox exagère les tons chauds des cases dont la matière a une image (pavé en plaques orange, terre rose). RÈGLE : teintes presque grises (cote_poseur.luau). Herbe de la ville verdie dans la place : (98, 120, 82).
+- POIDS : 846 837 triangles vus du quai (458 appels d'affichage) contre 790 465 sur la place du village déjà en ligne. Au-dessus du plafond visé de 500 000 : versions lointaines à poser.
+- RESTE à Mareval : un talus pavé presque vertical vers (-27575, 53, 1391) devrait être en craie ; rues hautes encore très herbeuses.
+- INVENTAIRES : docs/chantiers/INVENTAIRE_DECOR.md et INVENTAIRE_CREATURES_OBJETS.md. 5 545 modèles comptés (3 952 créatures et objets, 1 593 décors) ; grands oublis en cours chez des agents : végétation du continent (prête hors Studio), rochers et ruines, monstres du bestiaire, icônes des potions, Hautépine, services de Brèchemoulin, ponts et champs.

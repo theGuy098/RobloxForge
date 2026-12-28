@@ -23,14 +23,15 @@ local LIFT = 2 -- la surface affichée passe une demi-case plus haut que le plei
 local BAS, HAUT = -512, 3072
 local OCTETS = 4 -- par colonne : hauteur (2), matière (1), niveau d'eau (1)
 
--- case : matière de base, couleur affichée, base et teinte quand son image est posée (M.textures)
+-- case : matière de base, couleur affichée, base et teinte quand son image est posée (M.textures).
+-- Teintes d'images presque grises : Roblox exagère les tons chauds (pavé orange, terre rose vus le 28/12).
 local CASES = {
-	Cobblestone = { 40, "Cobblestone", { 126, 116, 100 }, "Pavement", { 196, 184, 164 } },
-	Limestone = { 41, "Limestone", { 206, 194, 168 }, "Limestone", { 250, 240, 218 } },
+	Cobblestone = { 40, "Cobblestone", { 126, 116, 100 }, "Pavement", { 186, 186, 185 } },
+	Limestone = { 41, "Limestone", { 206, 194, 168 }, "Limestone", { 214, 210, 204 } },
 	Rock = { 42, "Rock", { 138, 134, 126 } },
 	Sand = { 43, "Sand", { 204, 182, 138 } },
-	Ground = { 44, "Ground", { 128, 106, 78 }, "Asphalt", { 226, 220, 208 } },
-	Grass = { 45, "Grass", { 112, 124, 68 } },
+	Ground = { 44, "Ground", { 128, 106, 78 }, "Asphalt", { 104, 98, 90 } },
+	Grass = { 45, "Grass", { 98, 120, 82 } },
 	LeafyGrass = { 46, "LeafyGrass", { 84, 106, 58 } },
 	Mud = { 47, "Mud", { 104, 92, 74 } },
 }
@@ -45,11 +46,17 @@ local VITRE_JOUR = Color3.fromRGB(84, 78, 68)
 
 local M = {}
 
+-- Vrai si la matière porte déjà la bonne image, même posée sous un autre nom (Base_pavement, Base_limestone de `sols`).
+local function imagee(base)
+	local nom = MaterialService:GetBaseMaterialOverride(Enum.Material[base])
+	local v = MaterialService:FindFirstChild(nom)
+	return nom == TEXTURES[base][1]
+		or (v ~= nil and string.match(v.ColorMap, "%d+$") == tostring(TEXTURES[base][2]))
+end
+
 function M.cases()
 	for _, c in CASES do
-		local texture = c[4] and TEXTURES[c[4]]
-		local pose = texture
-			and MaterialService:GetBaseMaterialOverride(Enum.Material[c[4]]) == texture[1]
+		local pose = c[4] and imagee(c[4])
 		local couleur = if pose then c[5] else c[3]
 		Terrain:SetMaterialSlot(
 			c[1],
@@ -66,6 +73,10 @@ function M.textures()
 	for base, t in TEXTURES do
 		local matiere = Enum.Material[base]
 		local pris = MaterialService:GetBaseMaterialOverride(matiere)
+		if imagee(base) then
+			table.insert(dits, base .. " = " .. pris)
+			continue
+		end
 		if pris ~= "" and pris ~= base and pris ~= t[1] then
 			table.insert(dits, base .. " déjà remplacée par " .. pris)
 			continue

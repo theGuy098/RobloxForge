@@ -1,6 +1,6 @@
 --!strict
 -- Icône d'objet : miniature fixe (modèle 3D vu sous un angle automatique, jamais rotative) pour les
--- armes et armures, pictogramme coloré pour les matériaux et consommables, contour de rareté,
+-- armes et armures, image de planche (sinon pictogramme coloré) pour les matériaux et consommables, contour,
 -- niveau et quantité. Utilisée par l'inventaire, les boutiques, le marché et la forge.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,6 +8,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
 local ArmorBuilder = require(Shared.logic.ArmorBuilder)
+local ConsumableIcons = require(Shared.data.ConsumableIcons)
+local IconSheets = require(Shared.logic.IconSheets)
 local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local MaterialIcons = require(Shared.data.MaterialIcons)
@@ -96,20 +98,19 @@ function ItemIcon.materialRarity(key: string): string
 		else variant
 end
 
--- Image du matériau découpée dans une planche (data/MaterialIcons) ; false si elle n'existe pas.
-local function materialImage(parent: Instance, id: string): boolean
-	local entry = MaterialIcons.index[id]
-	local sheet = if entry then MaterialIcons.planches[entry.planche or entry[1]] else nil
-	if sheet == nil then
+-- Image découpée dans une planche (matériaux ou consommables) ; false tant qu'elle n'est pas en ligne.
+local function sheetImage(parent: Instance, sheets: IconSheets.Sheets, id: string): boolean
+	local cut = IconSheets.find(sheets, id)
+	if cut == nil then
 		return false
 	end
 	local image = Instance.new("ImageLabel")
 	image.Name = "Image"
 	image.BackgroundTransparency = 1
 	image.Size = UDim2.fromScale(1, 1)
-	image.Image = sheet
-	image.ImageRectSize = Vector2.new(MaterialIcons.taille, MaterialIcons.taille)
-	image.ImageRectOffset = Vector2.new(entry.x or entry[2], entry.y or entry[3])
+	image.Image = cut.image
+	image.ImageRectSize = Vector2.new(cut.size, cut.size)
+	image.ImageRectOffset = Vector2.new(cut.x, cut.y)
 	image.Parent = parent
 	return true
 end
@@ -245,7 +246,7 @@ function ItemIcon.create(parent: Instance, spec: Spec, size: number): Frame
 	elseif spec.kind == "material" then
 		local base = ItemStats.parseMaterialKey(spec.id)
 		rarity = ItemIcon.materialRarity(spec.id)
-		if not materialImage(content, base) then
+		if not sheetImage(content, MaterialIcons, base) then
 			local family = familyById[base] or ""
 			glyphTile(
 				content,
@@ -253,7 +254,7 @@ function ItemIcon.create(parent: Instance, spec: Spec, size: number): Frame
 				Theme.family[family] or Theme.family.defaut
 			)
 		end
-	else
+	elseif not sheetImage(content, ConsumableIcons, spec.id) then
 		glyphTile(content, "Po", Theme.family.consommable)
 	end
 

@@ -49,6 +49,9 @@ for name, mid in list(byname.items()):
 SALT = byname["Sel gris"]
 HERB = [k for k, r in rows.items() if r[1] == "herbe"]
 def food(fid, name, amount, cd, price): foods.append((fid, name, amount, cd, price))
+# poissons et fruits de mer au féminin, pour accorder « grillé »
+FEMININS = {"carpe", "truite", "perche", "anguille", "sardine", "morue", "dorade", "sole", "raie", "tanche",
+            "lamproie", "crevette", "moule", "huître", "méduse", "algue", "perle d'huître"}
 for mid, r in rows.items():
     fam, level, name = r[1], r[2], r[3]
     if fam == "viande":
@@ -60,8 +63,9 @@ for mid, r in rows.items():
         food(fid2, f"Brochette de {base}" if base[0] not in "aeiouéèh" else f"Brochette d'{base}", 0.2 + 0.04 * level, 8 + level, 25 + 15 * level)
         rec(fid2, "cuisine", lv(level), [(mid, 1)], "consumable")
     elif fam == "poisson":
+        # mid[9:] ôte la première lettre du poisson : ne pas corriger, l'identifiant est dans les sauvegardes
         fid = "plat_grille_" + mid[9:]
-        food(fid, f"{name} grillé", 0.22 + 0.04 * level, 10 + level, 30 + 18 * level)
+        food(fid, f"{name} grillée" if name.lower() in FEMININS else f"{name} grillé", 0.22 + 0.04 * level, 10 + level, 30 + 18 * level)
         rec(fid, "cuisine", lv(level), [(mid, 2)], "consumable")
     elif fam == "legume":
         fid = "plat_soupe_" + mid[7:]
@@ -90,13 +94,13 @@ recipes = [r for r in recipes if not (r[0] in seen or seen.add(r[0]))]
 fids = {f[0] for f in foods}
 recipes = [r for r in recipes if r[4] == "material" or r[5] in fids]
 
-with open(os.path.join(DATA, "CraftRecipeCatalog.lua"), "w", encoding="utf-8") as f:
+with open(os.path.join(DATA, "CraftRecipeCatalog.lua"), "w", encoding="utf-8", newline="\n") as f:
     f.write("--!strict\n-- GÉNÉRÉ par tools/gen/gen_recipes.py : ne pas modifier à la main.\n-- Colonnes : id, station, niveau, entrées { {matériau, nombre} }, genre de sortie, sortie, nombre.\n\nexport type Row = { any }\n\nlocal rows: { Row } = {\n")
     for rid, st, level, inputs, kind, out, cnt in recipes:
         ins = ", ".join('{ "%s", %d }' % (m, c) for m, c in inputs)
         f.write(f'\t{{ "{rid}", "{st}", {level}, {{ {ins} }}, "{kind}", "{out}", {cnt} }},\n')
     f.write("}\n\nreturn rows\n")
-with open(os.path.join(DATA, "ConsumableCatalog.lua"), "w", encoding="utf-8") as f:
+with open(os.path.join(DATA, "ConsumableCatalog.lua"), "w", encoding="utf-8", newline="\n") as f:
     f.write("--!strict\n-- GÉNÉRÉ par tools/gen/gen_recipes.py : ne pas modifier à la main.\n-- Colonnes : id, nom, part de vie rendue, délai, prix.\n\nexport type Row = { any }\n\nlocal rows: { Row } = {\n")
     for fid, name, amount, cd, price in foods:
         n = name.replace('"', '\\"')
