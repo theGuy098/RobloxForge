@@ -1,0 +1,667 @@
+{
+ "version": 1,
+ "domaine": "arbres_villes",
+ "unite": "1 unité = 1 stud, Z haut, sol à z = 0 (GLB : Y haut)",
+ "angles": "degres",
+ "couleurs": "Couleur vue = couleurs_defaut x texture (gris + alpha, coupure à 0,5) x couleur de sommet (COLOR_0, sRGB direct).",
+ "textures_source": "art/export/vegetation (rameaux_b.png, rameaux_c.png, rameaux_e.png, ecorces_couleur.png, ecorces_relief.png)",
+ "distances": "proche (avec os) jusqu'à 80 studs ; _LOD1 jusqu'à 260 ; _LOD2 au-delà",
+ "modeles": [
+  {
+   "nom": "hautepine_grand_arbre_a",
+   "ville": "hautepine",
+   "fichier": "hautepine_grand_arbre_a.glb",
+   "lods": [
+    "hautepine_grand_arbre_a_LOD1.glb",
+    "hautepine_grand_arbre_a_LOD2.glb"
+   ],
+   "poids": 3,
+   "facade": "-Y",
+   "taille": [
+    48.56,
+    51.19,
+    98.11
+   ],
+   "hauteur": 97.11,
+   "enfoncement": 1.0,
+   "emprise_plan": [
+    44,
+    44
+   ],
+   "emprise_au_sol": [
+    [
+     -14.49,
+     -17.62
+    ],
+    [
+     15.64,
+     19.39
+    ]
+   ],
+   "triangles": {
+    "proche": {
+     "total": 4374,
+     "Tronc": 2644,
+     "Feuilles_ombre": 780,
+     "Feuilles_lumiere": 246,
+     "Feuilles_milieu": 704
+    },
+    "moyen": {
+     "total": 1074,
+     "Tronc": 498,
+     "Feuilles_ombre": 236,
+     "Feuilles_milieu": 316,
+     "Feuilles_lumiere": 24
+    },
+    "loin": {
+     "total": 184,
+     "Tronc": 48,
+     "Feuilles_ombre": 72,
+     "Feuilles_milieu": 64
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     146,
+     184,
+     74
+    ],
+    "Feuilles_milieu": [
+     90,
+     142,
+     66
+    ],
+    "Feuilles_ombre": [
+     54,
+     102,
+     62
+    ],
+    "Tronc": [
+     158,
+     136,
+     112
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_b.png",
+    "Feuilles_milieu": "rameaux_b.png",
+    "Feuilles_ombre": "rameaux_b.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      11.2,
+      11.2,
+      8
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      34.0
+     ],
+     "taille": [
+      8.8,
+      8.8,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "hautepine_grand_arbre_b",
+   "ville": "hautepine",
+   "fichier": "hautepine_grand_arbre_b.glb",
+   "lods": [
+    "hautepine_grand_arbre_b_LOD1.glb",
+    "hautepine_grand_arbre_b_LOD2.glb"
+   ],
+   "poids": 1,
+   "facade": "-Y",
+   "taille": [
+    35.11,
+    36.32,
+    114.0
+   ],
+   "hauteur": 113.0,
+   "enfoncement": 1.0,
+   "emprise_plan": [
+    38,
+    38
+   ],
+   "emprise_au_sol": [
+    [
+     -14.32,
+     -11.66
+    ],
+    [
+     12.83,
+     14.2
+    ]
+   ],
+   "triangles": {
+    "proche": {
+     "total": 7658,
+     "Tronc": 5156,
+     "Feuilles_ombre": 686,
+     "Feuilles_milieu": 1236,
+     "Feuilles_lichen": 190,
+     "Feuilles_lumiere": 390
+    },
+    "moyen": {
+     "total": 960,
+     "Tronc": 352,
+     "Feuilles_ombre": 232,
+     "Feuilles_lichen": 52,
+     "Feuilles_milieu": 268,
+     "Feuilles_lumiere": 56
+    },
+    "loin": {
+     "total": 212,
+     "Tronc": 40,
+     "Feuilles_ombre": 142,
+     "Feuilles_lumiere": 26,
+     "Feuilles_milieu": 4
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lichen": [
+     182,
+     198,
+     150
+    ],
+    "Feuilles_lumiere": [
+     100,
+     154,
+     90
+    ],
+    "Feuilles_milieu": [
+     58,
+     118,
+     82
+    ],
+    "Feuilles_ombre": [
+     36,
+     84,
+     72
+    ],
+    "Tronc": [
+     196,
+     108,
+     76
+    ]
+   },
+   "matieres": {
+    "Feuilles_lichen": "Grass",
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lichen": "rameaux_e.png",
+    "Feuilles_lumiere": "rameaux_c.png",
+    "Feuilles_milieu": "rameaux_c.png",
+    "Feuilles_ombre": "rameaux_c.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      9.6,
+      9.6,
+      8
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      32.0
+     ],
+     "taille": [
+      6.8,
+      6.8,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "hautepine_grand_arbre_c",
+   "ville": "hautepine",
+   "fichier": "hautepine_grand_arbre_c.glb",
+   "lods": [
+    "hautepine_grand_arbre_c_LOD1.glb",
+    "hautepine_grand_arbre_c_LOD2.glb"
+   ],
+   "poids": 2,
+   "facade": "-Y",
+   "taille": [
+    38.22,
+    27.28,
+    74.7
+   ],
+   "hauteur": 73.7,
+   "enfoncement": 1.0,
+   "emprise_plan": [
+    36,
+    36
+   ],
+   "emprise_au_sol": [
+    [
+     -12.24,
+     -11.26
+    ],
+    [
+     12.42,
+     10.8
+    ]
+   ],
+   "triangles": {
+    "proche": {
+     "total": 4462,
+     "Tronc": 3840,
+     "Feuilles_milieu": 368,
+     "Feuilles_lumiere": 120,
+     "Feuilles_ombre": 134
+    },
+    "moyen": {
+     "total": 886,
+     "Tronc": 502,
+     "Feuilles_milieu": 284,
+     "Feuilles_lumiere": 60,
+     "Feuilles_ombre": 40
+    },
+    "loin": {
+     "total": 248,
+     "Tronc": 112,
+     "Feuilles_ombre": 72,
+     "Feuilles_milieu": 64
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_lumiere": [
+     204,
+     214,
+     108
+    ],
+    "Feuilles_milieu": [
+     150,
+     184,
+     84
+    ],
+    "Feuilles_ombre": [
+     104,
+     146,
+     76
+    ],
+    "Tronc": [
+     176,
+     176,
+     168
+    ]
+   },
+   "matieres": {
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_lumiere": "rameaux_b.png",
+    "Feuilles_milieu": "rameaux_b.png",
+    "Feuilles_ombre": "rameaux_b.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.0
+     ],
+     "taille": [
+      7.2,
+      7.2,
+      6
+     ]
+    },
+    {
+     "centre": [
+      -4.0,
+      0.0,
+      23.0
+     ],
+     "taille": [
+      6,
+      5.0,
+      34
+     ]
+    },
+    {
+     "centre": [
+      4.0,
+      0.0,
+      23.0
+     ],
+     "taille": [
+      6,
+      5.0,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "vieux_chene_hautepine",
+   "ville": "hautepine",
+   "fichier": "vieux_chene_hautepine.glb",
+   "lods": [
+    "vieux_chene_hautepine_LOD1.glb",
+    "vieux_chene_hautepine_LOD2.glb"
+   ],
+   "poids": 1,
+   "facade": "-Y",
+   "taille": [
+    92.03,
+    94.24,
+    127.87
+   ],
+   "hauteur": 126.87,
+   "enfoncement": 1.0,
+   "emprise_plan": [
+    46,
+    46
+   ],
+   "emprise_au_sol": [
+    [
+     -19.73,
+     -17.55
+    ],
+    [
+     19.75,
+     20.74
+    ]
+   ],
+   "triangles": {
+    "proche": {
+     "total": 8928,
+     "Tronc": 5524,
+     "Feuilles_ombre": 938,
+     "Feuilles_lumiere": 218,
+     "Feuilles_milieu": 704,
+     "Bois_coupe": 96,
+     "Rubans_blancs": 428,
+     "Rubans_rouges": 300,
+     "Lanternes": 720
+    },
+    "moyen": {
+     "total": 2080,
+     "Tronc": 754,
+     "Feuilles_ombre": 516,
+     "Feuilles_milieu": 376,
+     "Feuilles_lumiere": 36,
+     "Bois_coupe": 32,
+     "Rubans_blancs": 102,
+     "Rubans_rouges": 48,
+     "Lanternes": 216
+    },
+    "loin": {
+     "total": 230,
+     "Tronc": 128,
+     "Feuilles_ombre": 64,
+     "Feuilles_milieu": 38
+    }
+   },
+   "couleurs_defaut": {
+    "Bois_coupe": [
+     206,
+     164,
+     108
+    ],
+    "Feuilles_lumiere": [
+     132,
+     170,
+     70
+    ],
+    "Feuilles_milieu": [
+     80,
+     130,
+     62
+    ],
+    "Feuilles_ombre": [
+     48,
+     94,
+     58
+    ],
+    "Lanternes": [
+     130,
+     214,
+     110
+    ],
+    "Rubans_blancs": [
+     232,
+     222,
+     196
+    ],
+    "Rubans_rouges": [
+     188,
+     52,
+     44
+    ],
+    "Tronc": [
+     142,
+     118,
+     96
+    ]
+   },
+   "matieres": {
+    "Bois_coupe": "WoodPlanks",
+    "Feuilles_lumiere": "Grass",
+    "Feuilles_milieu": "Grass",
+    "Feuilles_ombre": "Grass",
+    "Lanternes": "Neon",
+    "Rubans_blancs": "Fabric",
+    "Rubans_rouges": "Fabric",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Bois_coupe": "rameaux_b.png",
+    "Feuilles_lumiere": "rameaux_b.png",
+    "Feuilles_milieu": "rameaux_b.png",
+    "Feuilles_ombre": "rameaux_b.png",
+    "Lanternes": "rameaux_b.png",
+    "Rubans_blancs": "rameaux_b.png",
+    "Rubans_rouges": "rameaux_b.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      3.75,
+      7.0
+     ],
+     "taille": [
+      24,
+      16.5,
+      14
+     ]
+    },
+    {
+     "centre": [
+      -7.75,
+      -8.25,
+      7.0
+     ],
+     "taille": [
+      6.5,
+      7.5,
+      14
+     ]
+    },
+    {
+     "centre": [
+      7.75,
+      -8.25,
+      7.0
+     ],
+     "taille": [
+      6.5,
+      7.5,
+      14
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      29.0
+     ],
+     "taille": [
+      22,
+      22,
+      30
+     ]
+    }
+   ],
+   "points": [
+    {
+     "nom": "creux",
+     "position": [
+      0,
+      -7,
+      0
+     ]
+    },
+    {
+     "nom": "coup_de_hache",
+     "position": [
+      12.16,
+      -5.87,
+      6.4
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "croquevase_aulne_noye",
+   "ville": "croquevase",
+   "fichier": "croquevase_aulne_noye.glb",
+   "lods": [
+    "croquevase_aulne_noye_LOD1.glb",
+    "croquevase_aulne_noye_LOD2.glb"
+   ],
+   "poids": 3,
+   "facade": "-Y",
+   "taille": [
+    21.55,
+    19.21,
+    54.56
+   ],
+   "hauteur": 53.56,
+   "enfoncement": 1.0,
+   "emprise_plan": [
+    24,
+    24
+   ],
+   "emprise_au_sol": [
+    [
+     -10.52,
+     -10.63
+    ],
+    [
+     8.32,
+     6.51
+    ]
+   ],
+   "triangles": {
+    "proche": {
+     "total": 3706,
+     "Tronc": 3586,
+     "Feuilles_mousse": 120
+    },
+    "moyen": {
+     "total": 708,
+     "Tronc": 660,
+     "Feuilles_mousse": 48
+    },
+    "loin": {
+     "total": 234,
+     "Tronc": 210,
+     "Feuilles_mousse": 24
+    }
+   },
+   "couleurs_defaut": {
+    "Feuilles_mousse": [
+     138,
+     154,
+     118
+    ],
+    "Tronc": [
+     98,
+     86,
+     80
+    ]
+   },
+   "matieres": {
+    "Feuilles_mousse": "Grass",
+    "Tronc": "Wood"
+   },
+   "textures": {
+    "Feuilles_mousse": "rameaux_e.png",
+    "Tronc": "ecorces_couleur.png"
+   },
+   "double_face": true,
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      4.8,
+      4.8,
+      8
+     ]
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      21.0
+     ],
+     "taille": [
+      3.0,
+      3.0,
+      26
+     ]
+    }
+   ]
+  }
+ ]
+}

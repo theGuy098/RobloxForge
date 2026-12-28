@@ -39,3 +39,8 @@ personnage simulé). Rien n'est vu ni marché dans Roblox Studio.
 - Citerne : 18 de haut avec les coupolettes (16 demandés). Huitième Heure : 40,5 (38).
 - Maisons fermées : une seule boîte de collision ; fenêtres sur fond sombre, sans lumière.
 - LOD : maisons LOD1 et LOD2, lieux LOD1 ; pas de LOD pour intérieurs, étals et vantaux.
+
+## Lot 4 (`cantelame_lot4.py`, planche `cantelame_lot4.png`)
+- Maisons `porteur`, `colombier`, `arcade`, `badgir`, `angle`, `ecrasee`, `marchand` (façades fermées) ; `comptoir_de_l_eau` (on y entre,
+  intérieur à part), `maison_des_ombres`, `porte_des_dunes` (passage de 11 studs, battants intégrés au modèle, fixes).
+- Colombier 45 de haut pour 42, badgir 47,6 pour 48 ; portiques, auvents et perches débordent un peu : voir `emprise`.

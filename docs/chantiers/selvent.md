@@ -7,6 +7,9 @@
   `marche_sous_la_voile`, `puits_a_sec`, `tour_de_guet_pliante`, `chariot_cousu`.
 - Chaque modèle : LOD1, LOD2, collisions, points, lumières. Vantaux en GLB à part (`<nom>_porte*.glb`), intérieurs en `<nom>_interieur.glb` (même origine).
 - Planches : `art/preview/carte/selvent_lot1.png`, `selvent_lot2.png`.
+- Lot 4 (`selvent_lot4.py`, planche `selvent_lot4.png`) : `selvent_yourte_auvent`, `selvent_sellier`, `selvent_feutrier`,
+  `selvent_tente_perches`, `selvent_tente_longue`, `selvent_yourte_guerrier`, `selvent_sechoir_viande` (fermés ou ouverts, sans intérieur),
+  `tente_des_contes` (ouverte) et `yourte_blanche` (visitable, trois lits).
 - Lot 3 (`selvent_lot3.py`) : `selvent_enclos_clan`, ovale de branches tressées 43,8 x 33,2 (fiche 42 x 34), entrée de 16 studs en façade ;
   vu dans `art/preview/carte/cantelame_lot3.png`.
 

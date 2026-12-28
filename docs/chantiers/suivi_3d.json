@@ -519,6 +519,23 @@
  },
  {
   "statut": "PRÊT",
+  "lot": "Grands arbres de Hautépine et aulne de Croquevase",
+  "domaine": "arbres_villes",
+  "modeles": [
+   "hautepine_grand_arbre_a",
+   "hautepine_grand_arbre_b",
+   "hautepine_grand_arbre_c",
+   "vieux_chene_hautepine",
+   "croquevase_aulne_noye"
+  ],
+  "apercus": [
+   "arbres_villes.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Navires et barques de Mareval et de Croquevase",
   "domaine": "navires",
   "modeles": [
