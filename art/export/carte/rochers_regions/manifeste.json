@@ -1,0 +1,9767 @@
+{
+ "version": 1,
+ "domaine": "rochers_regions",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y (GLB : Y haut, façade vers +Z). z = 0 au sol ; le pied descend à -3.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale.",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct).",
+ "modeles": [
+  {
+   "nom": "rocher_calcaire_bloc",
+   "type": "bloc",
+   "roche": "calcaire",
+   "fichier": "rocher_calcaire_bloc.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2960,
+    "Rock": 2960
+   },
+   "taille": [
+    25.62,
+    21.15,
+    16.79
+   ],
+   "emprise": {
+    "min": [
+     -13.46,
+     -10.21,
+     -3.0
+    ],
+    "max": [
+     12.17,
+     10.94,
+     13.79
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     222,
+     212,
+     184
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     191,
+     182,
+     158
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Grand bloc isolé, pied évasé enterré de 3.",
+   "collisions": [
+    {
+     "centre": [
+      -1.84,
+      0.16,
+      -0.9
+     ],
+     "taille": [
+      17.06,
+      11.72,
+      4.2
+     ],
+     "rot_z": 161.89,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.17,
+      0.01,
+      -0.9
+     ],
+     "taille": [
+      11.42,
+      11.95,
+      4.2
+     ],
+     "rot_z": 206.89,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.36,
+      1.12,
+      3.3
+     ],
+     "taille": [
+      18.12,
+      12.63,
+      4.2
+     ],
+     "rot_z": 169.41,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.96,
+      0.7,
+      3.3
+     ],
+     "taille": [
+      12.6,
+      13.7,
+      4.2
+     ],
+     "rot_z": 214.41,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.54,
+      0.47,
+      7.49
+     ],
+     "taille": [
+      17.31,
+      12.75,
+      4.2
+     ],
+     "rot_z": 162.4,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.64,
+      -0.79,
+      7.49
+     ],
+     "taille": [
+      12.73,
+      13.34,
+      4.2
+     ],
+     "rot_z": 207.4,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.86,
+      -0.64,
+      11.69
+     ],
+     "taille": [
+      15.35,
+      8.92,
+      4.2
+     ],
+     "rot_z": 164.26,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.61,
+      -0.53,
+      11.69
+     ],
+     "taille": [
+      11.12,
+      11.14,
+      4.2
+     ],
+     "rot_z": 209.26,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_calcaire_bloc_LOD1.glb",
+     "triangles": 860
+    }
+   ]
+  },
+  {
+   "nom": "rocher_gres_bloc",
+   "type": "bloc",
+   "roche": "gres",
+   "fichier": "rocher_gres_bloc.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2960,
+    "Rock": 2960
+   },
+   "taille": [
+    25.1,
+    21.74,
+    20.43
+   ],
+   "emprise": {
+    "min": [
+     -12.48,
+     -10.98,
+     -3.0
+    ],
+    "max": [
+     12.62,
+     10.76,
+     17.44
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     214,
+     146,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     186,
+     126,
+     78
+    ]
+   },
+   "matieres": {
+    "Rock": "Sandstone"
+   },
+   "textures": {
+    "Rock": "RF_gres_strates"
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ],
+   "notes": "Grand bloc isolé, pied évasé enterré de 3.",
+   "collisions": [
+    {
+     "centre": [
+      0.77,
+      0.12,
+      -0.96
+     ],
+     "taille": [
+      13.67,
+      12.79,
+      4.09
+     ],
+     "rot_z": 159.58,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.71,
+      -0.07,
+      -0.96
+     ],
+     "taille": [
+      11.95,
+      11.5,
+      4.09
+     ],
+     "rot_z": 204.58,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.23,
+      0.14,
+      3.13
+     ],
+     "taille": [
+      15.74,
+      12.66,
+      4.09
+     ],
+     "rot_z": 170.36,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.75,
+      0.2,
+      3.13
+     ],
+     "taille": [
+      12.56,
+      12.71,
+      4.09
+     ],
+     "rot_z": 215.36,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.22,
+      0.05,
+      7.22
+     ],
+     "taille": [
+      13.88,
+      11.09,
+      4.09
+     ],
+     "rot_z": 169.36,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.57,
+      0.1,
+      7.22
+     ],
+     "taille": [
+      10.93,
+      11.38,
+      4.09
+     ],
+     "rot_z": 214.36,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.24,
+      0.47,
+      11.31
+     ],
+     "taille": [
+      11.42,
+      10.2,
+      4.09
+     ],
+     "rot_z": -160.54,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.58,
+      0.84,
+      11.31
+     ],
+     "taille": [
+      9.77,
+      9.45,
+      4.09
+     ],
+     "rot_z": -115.54,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.42,
+      0.61,
+      15.39
+     ],
+     "taille": [
+      12.03,
+      9.97,
+      4.09
+     ],
+     "rot_z": 169.68,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.54,
+      0.31,
+      15.39
+     ],
+     "taille": [
+      9.49,
+      10.59,
+      4.09
+     ],
+     "rot_z": 214.68,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_gres_bloc_LOD1.glb",
+     "triangles": 860
+    }
+   ]
+  },
+  {
+   "nom": "rocher_granit_bloc",
+   "type": "bloc",
+   "roche": "granit",
+   "fichier": "rocher_granit_bloc.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2960,
+    "Rock": 2473,
+    "Moss": 487
+   },
+   "taille": [
+    24.75,
+    21.5,
+    15.19
+   ],
+   "emprise": {
+    "min": [
+     -12.41,
+     -10.9,
+     -3.0
+    ],
+    "max": [
+     12.34,
+     10.59,
+     12.19
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     156,
+     152,
+     144
+    ],
+    "Moss": [
+     106,
+     130,
+     68
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     132,
+     128,
+     121
+    ],
+    "Moss": [
+     96,
+     118,
+     62
+    ]
+   },
+   "matieres": {
+    "Rock": "Granite",
+    "Moss": "LeafyGrass"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Moss": "RF_forgeron_mousse"
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "Grand bloc isolé, pied évasé enterré de 3.",
+   "collisions": [
+    {
+     "centre": [
+      2.57,
+      0.44,
+      -1.12
+     ],
+     "taille": [
+      17.01,
+      13.08,
+      3.76
+     ],
+     "rot_z": -158.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.61,
+      1.14,
+      -1.12
+     ],
+     "taille": [
+      14.15,
+      13.13,
+      3.76
+     ],
+     "rot_z": -113.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.89,
+      0.98,
+      2.64
+     ],
+     "taille": [
+      17.82,
+      13.81,
+      3.76
+     ],
+     "rot_z": -150.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.55,
+      0.66,
+      2.64
+     ],
+     "taille": [
+      13.75,
+      12.78,
+      3.76
+     ],
+     "rot_z": -105.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.09,
+      0.93,
+      6.41
+     ],
+     "taille": [
+      16.0,
+      12.75,
+      3.76
+     ],
+     "rot_z": -137.13,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.58,
+      0.48,
+      6.41
+     ],
+     "taille": [
+      11.8,
+      11.94,
+      3.76
+     ],
+     "rot_z": -92.13,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.97,
+      0.73,
+      10.17
+     ],
+     "taille": [
+      11.48,
+      8.81,
+      3.76
+     ],
+     "rot_z": -136.29,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.17,
+      0.92,
+      10.17
+     ],
+     "taille": [
+      8.48,
+      8.91,
+      3.76
+     ],
+     "rot_z": -91.29,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_granit_bloc_LOD1.glb",
+     "triangles": 860
+    }
+   ]
+  },
+  {
+   "nom": "rocher_givre_bloc",
+   "type": "bloc",
+   "roche": "givre",
+   "fichier": "rocher_givre_bloc.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2960,
+    "Rock": 2475,
+    "Snow": 485
+   },
+   "taille": [
+    24.65,
+    21.74,
+    16.82
+   ],
+   "emprise": {
+    "min": [
+     -12.13,
+     -10.89,
+     -3.0
+    ],
+    "max": [
+     12.52,
+     10.84,
+     13.82
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     134,
+     148,
+     170
+    ],
+    "Snow": [
+     238,
+     243,
+     250
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     113,
+     124,
+     143
+    ],
+    "Snow": [
+     214,
+     218,
+     224
+    ]
+   },
+   "matieres": {
+    "Rock": "Slate",
+    "Snow": "Snow"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree"
+   ],
+   "notes": "Grand bloc isolé, pied évasé enterré de 3.",
+   "collisions": [
+    {
+     "centre": [
+      -0.78,
+      -0.45,
+      -0.92
+     ],
+     "taille": [
+      17.22,
+      8.62,
+      4.17
+     ],
+     "rot_z": -168.43,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.74,
+      -0.64,
+      -0.92
+     ],
+     "taille": [
+      12.01,
+      11.94,
+      4.17
+     ],
+     "rot_z": -123.43,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.55,
+      -0.57,
+      3.25
+     ],
+     "taille": [
+      17.28,
+      9.02,
+      4.17
+     ],
+     "rot_z": -165.15,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.22,
+      -0.7,
+      3.25
+     ],
+     "taille": [
+      11.93,
+      12.61,
+      4.17
+     ],
+     "rot_z": -120.15,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.25,
+      -0.11,
+      7.42
+     ],
+     "taille": [
+      13.27,
+      9.36,
+      4.17
+     ],
+     "rot_z": -167.02,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.38,
+      0.2,
+      7.42
+     ],
+     "taille": [
+      9.58,
+      9.28,
+      4.17
+     ],
+     "rot_z": -122.02,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.22,
+      0.19,
+      11.59
+     ],
+     "taille": [
+      8.82,
+      7.88,
+      4.17
+     ],
+     "rot_z": 66.94,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.67,
+      0.13,
+      11.59
+     ],
+     "taille": [
+      7.68,
+      7.93,
+      4.17
+     ],
+     "rot_z": 111.94,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_givre_bloc_LOD1.glb",
+     "triangles": 860
+    }
+   ]
+  },
+  {
+   "nom": "rocher_calcaire_amas",
+   "type": "amas",
+   "roche": "calcaire",
+   "fichier": "rocher_calcaire_amas.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3136,
+    "Rock": 3136
+   },
+   "taille": [
+    29.04,
+    19.06,
+    9.83
+   ],
+   "emprise": {
+    "min": [
+     -15.1,
+     -9.82,
+     -2.99
+    ],
+    "max": [
+     13.94,
+     9.24,
+     6.83
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     222,
+     212,
+     184
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     182,
+     174,
+     151
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Amas moyen de rochers serrés.",
+   "collisions": [
+    {
+     "centre": [
+      -5.82,
+      0.02,
+      -1.36
+     ],
+     "taille": [
+      9.1,
+      8.01,
+      3.28
+     ],
+     "rot_z": -168.58,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.1,
+      0.03,
+      -1.36
+     ],
+     "taille": [
+      7.78,
+      7.54,
+      3.28
+     ],
+     "rot_z": -123.58,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.01,
+      0.12,
+      1.92
+     ],
+     "taille": [
+      10.68,
+      8.55,
+      3.28
+     ],
+     "rot_z": -162.42,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.94,
+      0.07,
+      1.92
+     ],
+     "taille": [
+      8.92,
+      9.0,
+      3.28
+     ],
+     "rot_z": -117.42,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.88,
+      -0.15,
+      5.2
+     ],
+     "taille": [
+      10.37,
+      7.78,
+      3.28
+     ],
+     "rot_z": -142.68,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.02,
+      0.15,
+      5.2
+     ],
+     "taille": [
+      8.04,
+      7.88,
+      3.28
+     ],
+     "rot_z": -97.68,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.63,
+      3.2,
+      -1.6
+     ],
+     "taille": [
+      8.71,
+      7.88,
+      2.79
+     ],
+     "rot_z": 100.97,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.14,
+      2.92,
+      -1.6
+     ],
+     "taille": [
+      6.74,
+      7.04,
+      2.79
+     ],
+     "rot_z": 145.97,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.59,
+      3.14,
+      1.19
+     ],
+     "taille": [
+      9.75,
+      8.44,
+      2.79
+     ],
+     "rot_z": 100.88,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.12,
+      2.93,
+      1.19
+     ],
+     "taille": [
+      7.59,
+      7.7,
+      2.79
+     ],
+     "rot_z": 145.88,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.88,
+      3.53,
+      3.99
+     ],
+     "taille": [
+      8.81,
+      6.66,
+      2.79
+     ],
+     "rot_z": 73.2,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.43,
+      3.63,
+      3.99
+     ],
+     "taille": [
+      7.16,
+      7.01,
+      2.79
+     ],
+     "rot_z": 118.2,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.26,
+      -5.0,
+      -1.41
+     ],
+     "taille": [
+      7.1,
+      5.51,
+      3.18
+     ],
+     "rot_z": 50.74,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.96,
+      -5.27,
+      -1.41
+     ],
+     "taille": [
+      5.23,
+      5.44,
+      3.18
+     ],
+     "rot_z": 95.74,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.07,
+      -5.19,
+      1.77
+     ],
+     "taille": [
+      6.65,
+      5.28,
+      3.18
+     ],
+     "rot_z": 50.19,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.93,
+      -5.39,
+      1.77
+     ],
+     "taille": [
+      5.31,
+      4.88,
+      3.18
+     ],
+     "rot_z": 95.19,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.92,
+      -0.79,
+      -1.56
+     ],
+     "taille": [
+      6.76,
+      5.87,
+      2.88
+     ],
+     "rot_z": -155.51,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.71,
+      -0.93,
+      -1.56
+     ],
+     "taille": [
+      5.25,
+      5.66,
+      2.88
+     ],
+     "rot_z": -110.51,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.25,
+      -1.08,
+      1.32
+     ],
+     "taille": [
+      5.5,
+      5.21,
+      2.88
+     ],
+     "rot_z": 159.48,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.58,
+      -0.82,
+      1.32
+     ],
+     "taille": [
+      4.75,
+      4.78,
+      2.88
+     ],
+     "rot_z": 204.48,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_calcaire_amas_LOD1.glb",
+     "triangles": 904
+    }
+   ]
+  },
+  {
+   "nom": "rocher_gres_amas",
+   "type": "amas",
+   "roche": "gres",
+   "fichier": "rocher_gres_amas.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3136,
+    "Rock": 3136
+   },
+   "taille": [
+    27.56,
+    20.01,
+    11.37
+   ],
+   "emprise": {
+    "min": [
+     -12.89,
+     -10.38,
+     -2.21
+    ],
+    "max": [
+     14.67,
+     9.63,
+     9.16
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     214,
+     146,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     180,
+     122,
+     75
+    ]
+   },
+   "matieres": {
+    "Rock": "Sandstone"
+   },
+   "textures": {
+    "Rock": "RF_gres_strates"
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ],
+   "notes": "Amas moyen de rochers serrés.",
+   "collisions": [
+    {
+     "centre": [
+      -4.54,
+      0.62,
+      -1.48
+     ],
+     "taille": [
+      8.33,
+      7.15,
+      3.04
+     ],
+     "rot_z": 160.12,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.42,
+      0.94,
+      -1.48
+     ],
+     "taille": [
+      6.52,
+      6.44,
+      3.04
+     ],
+     "rot_z": 205.12,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.29,
+      1.0,
+      1.56
+     ],
+     "taille": [
+      10.29,
+      8.88,
+      3.04
+     ],
+     "rot_z": 147.54,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.09,
+      1.3,
+      1.56
+     ],
+     "taille": [
+      8.27,
+      7.63,
+      3.04
+     ],
+     "rot_z": 192.54,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.87,
+      1.38,
+      4.6
+     ],
+     "taille": [
+      8.92,
+      7.11,
+      3.04
+     ],
+     "rot_z": 175.08,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.09,
+      0.96,
+      4.6
+     ],
+     "taille": [
+      7.25,
+      6.95,
+      3.04
+     ],
+     "rot_z": 220.08,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.87,
+      1.07,
+      7.64
+     ],
+     "taille": [
+      9.45,
+      7.91,
+      3.04
+     ],
+     "rot_z": -176.12,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.08,
+      0.45,
+      7.64
+     ],
+     "taille": [
+      7.57,
+      7.55,
+      3.04
+     ],
+     "rot_z": -131.12,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.26,
+      -1.51,
+      -1.45
+     ],
+     "taille": [
+      7.6,
+      6.47,
+      3.09
+     ],
+     "rot_z": -177.17,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.1,
+      -1.46,
+      -1.45
+     ],
+     "taille": [
+      5.74,
+      6.45,
+      3.09
+     ],
+     "rot_z": -132.17,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.45,
+      -1.24,
+      1.64
+     ],
+     "taille": [
+      8.39,
+      8.08,
+      3.09
+     ],
+     "rot_z": 83.15,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.56,
+      -1.51,
+      1.64
+     ],
+     "taille": [
+      7.1,
+      6.55,
+      3.09
+     ],
+     "rot_z": 128.15,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.72,
+      -1.5,
+      4.73
+     ],
+     "taille": [
+      6.8,
+      5.9,
+      3.09
+     ],
+     "rot_z": 93.84,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.41,
+      -1.37,
+      4.73
+     ],
+     "taille": [
+      5.74,
+      5.77,
+      3.09
+     ],
+     "rot_z": 138.84,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.04,
+      5.98,
+      -1.56
+     ],
+     "taille": [
+      6.24,
+      5.45,
+      2.88
+     ],
+     "rot_z": 161.04,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.08,
+      6.08,
+      -1.56
+     ],
+     "taille": [
+      5.2,
+      5.29,
+      2.88
+     ],
+     "rot_z": 206.04,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.39,
+      5.94,
+      1.32
+     ],
+     "taille": [
+      6.78,
+      5.25,
+      2.88
+     ],
+     "rot_z": 160.15,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.49,
+      5.85,
+      1.32
+     ],
+     "taille": [
+      5.4,
+      5.16,
+      2.88
+     ],
+     "rot_z": 205.15,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_gres_amas_LOD1.glb",
+     "triangles": 906
+    }
+   ]
+  },
+  {
+   "nom": "rocher_granit_amas",
+   "type": "amas",
+   "roche": "granit",
+   "fichier": "rocher_granit_amas.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3136,
+    "Rock": 2694,
+    "Moss": 442
+   },
+   "taille": [
+    27.87,
+    20.3,
+    13.39
+   ],
+   "emprise": {
+    "min": [
+     -15.11,
+     -10.44,
+     -2.92
+    ],
+    "max": [
+     12.77,
+     9.86,
+     10.47
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     156,
+     152,
+     144
+    ],
+    "Moss": [
+     106,
+     130,
+     68
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     130,
+     126,
+     120
+    ],
+    "Moss": [
+     94,
+     115,
+     60
+    ]
+   },
+   "matieres": {
+    "Rock": "Granite",
+    "Moss": "LeafyGrass"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Moss": "RF_forgeron_mousse"
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "Amas moyen de rochers serrés.",
+   "collisions": [
+    {
+     "centre": [
+      -4.57,
+      0.6,
+      -1.27
+     ],
+     "taille": [
+      10.44,
+      9.09,
+      3.46
+     ],
+     "rot_z": 114.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.58,
+      0.11,
+      -1.27
+     ],
+     "taille": [
+      8.48,
+      9.06,
+      3.46
+     ],
+     "rot_z": 159.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.68,
+      0.6,
+      2.18
+     ],
+     "taille": [
+      10.02,
+      9.21,
+      3.46
+     ],
+     "rot_z": 97.06,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.81,
+      0.71,
+      2.18
+     ],
+     "taille": [
+      8.69,
+      8.18,
+      3.46
+     ],
+     "rot_z": 142.06,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.21,
+      1.02,
+      5.64
+     ],
+     "taille": [
+      9.04,
+      7.92,
+      3.46
+     ],
+     "rot_z": 70.93,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.47,
+      0.95,
+      5.64
+     ],
+     "taille": [
+      7.35,
+      7.55,
+      3.46
+     ],
+     "rot_z": 115.93,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.63,
+      1.84,
+      -1.53
+     ],
+     "taille": [
+      10.34,
+      7.61,
+      2.93
+     ],
+     "rot_z": 96.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.71,
+      2.45,
+      -1.53
+     ],
+     "taille": [
+      7.42,
+      8.16,
+      2.93
+     ],
+     "rot_z": 141.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.34,
+      1.77,
+      1.4
+     ],
+     "taille": [
+      9.64,
+      8.67,
+      2.93
+     ],
+     "rot_z": 108.57,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.28,
+      2.29,
+      1.4
+     ],
+     "taille": [
+      7.34,
+      8.23,
+      2.93
+     ],
+     "rot_z": 153.57,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.31,
+      1.86,
+      4.34
+     ],
+     "taille": [
+      7.49,
+      8.34,
+      2.93
+     ],
+     "rot_z": 132.16,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.71,
+      1.81,
+      4.34
+     ],
+     "taille": [
+      6.43,
+      6.56,
+      2.93
+     ],
+     "rot_z": 177.16,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.14,
+      -5.75,
+      -1.28
+     ],
+     "taille": [
+      7.32,
+      6.93,
+      3.43
+     ],
+     "rot_z": 104.92,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.93,
+      -6.14,
+      -1.28
+     ],
+     "taille": [
+      6.59,
+      6.03,
+      3.43
+     ],
+     "rot_z": 149.92,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.38,
+      -5.65,
+      2.15
+     ],
+     "taille": [
+      6.95,
+      6.0,
+      3.43
+     ],
+     "rot_z": 112.6,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.11,
+      -6.07,
+      2.15
+     ],
+     "taille": [
+      5.76,
+      5.35,
+      3.43
+     ],
+     "rot_z": 157.6,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.1,
+      2.34,
+      2.0
+     ],
+     "taille": [
+      2.29,
+      0.95,
+      3.33
+     ],
+     "rot_z": 84.39,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.06,
+      2.34,
+      2.0
+     ],
+     "taille": [
+      1.65,
+      1.5,
+      3.33
+     ],
+     "rot_z": 129.39,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.69,
+      3.04,
+      5.33
+     ],
+     "taille": [
+      6.35,
+      5.67,
+      3.33
+     ],
+     "rot_z": 83.12,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.62,
+      2.83,
+      5.33
+     ],
+     "taille": [
+      5.06,
+      4.82,
+      3.33
+     ],
+     "rot_z": 128.12,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.65,
+      3.2,
+      8.66
+     ],
+     "taille": [
+      6.29,
+      5.72,
+      3.33
+     ],
+     "rot_z": 78.24,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.55,
+      2.87,
+      8.66
+     ],
+     "taille": [
+      5.08,
+      4.92,
+      3.33
+     ],
+     "rot_z": 123.24,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_granit_amas_LOD1.glb",
+     "triangles": 904
+    }
+   ]
+  },
+  {
+   "nom": "rocher_givre_amas",
+   "type": "amas",
+   "roche": "givre",
+   "fichier": "rocher_givre_amas.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3136,
+    "Rock": 2622,
+    "Snow": 514
+   },
+   "taille": [
+    28.12,
+    20.9,
+    11.46
+   ],
+   "emprise": {
+    "min": [
+     -13.59,
+     -11.07,
+     -3.0
+    ],
+    "max": [
+     14.53,
+     9.83,
+     8.46
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     134,
+     148,
+     170
+    ],
+    "Snow": [
+     238,
+     243,
+     250
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     110,
+     121,
+     139
+    ],
+    "Snow": [
+     215,
+     220,
+     226
+    ]
+   },
+   "matieres": {
+    "Rock": "Slate",
+    "Snow": "Snow"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree"
+   ],
+   "notes": "Amas moyen de rochers serrés.",
+   "collisions": [
+    {
+     "centre": [
+      -5.57,
+      0.15,
+      -1.58
+     ],
+     "taille": [
+      9.32,
+      6.51,
+      2.83
+     ],
+     "rot_z": -158.9,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.69,
+      0.2,
+      -1.58
+     ],
+     "taille": [
+      6.74,
+      6.68,
+      2.83
+     ],
+     "rot_z": -113.9,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.56,
+      0.29,
+      1.25
+     ],
+     "taille": [
+      8.84,
+      6.12,
+      2.83
+     ],
+     "rot_z": -162.71,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.94,
+      0.38,
+      1.25
+     ],
+     "taille": [
+      6.64,
+      6.41,
+      2.83
+     ],
+     "rot_z": -117.71,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.92,
+      0.18,
+      4.08
+     ],
+     "taille": [
+      7.74,
+      5.92,
+      2.83
+     ],
+     "rot_z": -155.14,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.84,
+      -0.06,
+      4.08
+     ],
+     "taille": [
+      6.29,
+      6.54,
+      2.83
+     ],
+     "rot_z": -110.14,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.92,
+      -0.2,
+      6.91
+     ],
+     "taille": [
+      6.22,
+      5.05,
+      2.83
+     ],
+     "rot_z": -164.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.95,
+      -0.38,
+      6.91
+     ],
+     "taille": [
+      5.41,
+      5.58,
+      2.83
+     ],
+     "rot_z": -119.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.61,
+      1.22,
+      -1.4
+     ],
+     "taille": [
+      6.91,
+      6.45,
+      3.2
+     ],
+     "rot_z": 143.9,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.18,
+      1.3,
+      -1.4
+     ],
+     "taille": [
+      6.32,
+      6.21,
+      3.2
+     ],
+     "rot_z": 188.9,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.93,
+      1.33,
+      1.8
+     ],
+     "taille": [
+      7.49,
+      7.95,
+      3.2
+     ],
+     "rot_z": -153.24,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.34,
+      1.95,
+      1.8
+     ],
+     "taille": [
+      6.35,
+      6.72,
+      3.2
+     ],
+     "rot_z": -108.24,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.63,
+      1.92,
+      5.0
+     ],
+     "taille": [
+      7.4,
+      6.92,
+      3.2
+     ],
+     "rot_z": 54.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.72,
+      2.29,
+      5.0
+     ],
+     "taille": [
+      6.49,
+      6.23,
+      3.2
+     ],
+     "rot_z": 99.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.19,
+      -4.65,
+      -1.26
+     ],
+     "taille": [
+      7.19,
+      6.97,
+      3.49
+     ],
+     "rot_z": -147.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.19,
+      -4.54,
+      -1.26
+     ],
+     "taille": [
+      6.45,
+      6.19,
+      3.49
+     ],
+     "rot_z": -102.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.3,
+      -4.47,
+      2.23
+     ],
+     "taille": [
+      6.62,
+      5.32,
+      3.49
+     ],
+     "rot_z": -141.35,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.38,
+      -4.16,
+      2.23
+     ],
+     "taille": [
+      5.32,
+      5.32,
+      3.49
+     ],
+     "rot_z": -96.35,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.35,
+      -0.21,
+      -1.54
+     ],
+     "taille": [
+      7.71,
+      5.31,
+      2.92
+     ],
+     "rot_z": -143.94,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.3,
+      0.13,
+      -1.54
+     ],
+     "taille": [
+      6.03,
+      5.76,
+      2.92
+     ],
+     "rot_z": -98.94,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.16,
+      0.19,
+      1.39
+     ],
+     "taille": [
+      6.59,
+      3.68,
+      2.92
+     ],
+     "rot_z": -153.8,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.22,
+      0.12,
+      1.39
+     ],
+     "taille": [
+      4.73,
+      5.08,
+      2.92
+     ],
+     "rot_z": -108.8,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_givre_amas_LOD1.glb",
+     "triangles": 904
+    }
+   ]
+  },
+  {
+   "nom": "rocher_calcaire_dalle",
+   "type": "dalle",
+   "roche": "calcaire",
+   "fichier": "rocher_calcaire_dalle.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1978,
+    "Rock": 1978
+   },
+   "taille": [
+    28.97,
+    20.07,
+    11.44
+   ],
+   "emprise": {
+    "min": [
+     -13.79,
+     -10.79,
+     -3.0
+    ],
+    "max": [
+     15.18,
+     9.28,
+     8.44
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     222,
+     212,
+     184
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     187,
+     179,
+     155
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Grande dalle basculée sur un sabot, à longer ou à grimper.",
+   "collisions": [
+    {
+     "centre": [
+      -0.19,
+      0.92,
+      -1.57
+     ],
+     "taille": [
+      20.1,
+      10.06,
+      2.86
+     ],
+     "rot_z": 179.22,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.38,
+      0.73,
+      -1.57
+     ],
+     "taille": [
+      14.88,
+      15.54,
+      2.86
+     ],
+     "rot_z": 224.22,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.63,
+      0.52,
+      1.29
+     ],
+     "taille": [
+      19.84,
+      11.53,
+      2.86
+     ],
+     "rot_z": 179.68,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.48,
+      0.32,
+      1.29
+     ],
+     "taille": [
+      15.19,
+      14.89,
+      2.86
+     ],
+     "rot_z": 224.68,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.16,
+      0.36,
+      4.15
+     ],
+     "taille": [
+      18.87,
+      12.39,
+      2.86
+     ],
+     "rot_z": 172.36,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.29,
+      0.47,
+      4.15
+     ],
+     "taille": [
+      14.25,
+      14.81,
+      2.86
+     ],
+     "rot_z": 217.36,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.34,
+      0.81,
+      7.01
+     ],
+     "taille": [
+      11.73,
+      9.47,
+      2.86
+     ],
+     "rot_z": 160.19,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.55,
+      0.24,
+      7.01
+     ],
+     "taille": [
+      10.19,
+      9.69,
+      2.86
+     ],
+     "rot_z": 205.19,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.83,
+      -6.73,
+      -1.6
+     ],
+     "taille": [
+      7.78,
+      5.49,
+      2.79
+     ],
+     "rot_z": 146.61,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.9,
+      -6.84,
+      -1.6
+     ],
+     "taille": [
+      5.54,
+      6.07,
+      2.79
+     ],
+     "rot_z": 191.61,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.83,
+      -7.02,
+      1.19
+     ],
+     "taille": [
+      6.5,
+      4.88,
+      2.79
+     ],
+     "rot_z": 170.61,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.74,
+      -7.23,
+      1.19
+     ],
+     "taille": [
+      4.83,
+      5.15,
+      2.79
+     ],
+     "rot_z": 215.61,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_calcaire_dalle_LOD1.glb",
+     "triangles": 568
+    }
+   ]
+  },
+  {
+   "nom": "rocher_granit_dalle",
+   "type": "dalle",
+   "roche": "granit",
+   "fichier": "rocher_granit_dalle.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1980,
+    "Rock": 1794,
+    "Moss": 186
+   },
+   "taille": [
+    17.21,
+    16.77,
+    23.79
+   ],
+   "emprise": {
+    "min": [
+     -8.18,
+     -8.73,
+     -3.0
+    ],
+    "max": [
+     9.03,
+     8.03,
+     20.79
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     156,
+     152,
+     144
+    ],
+    "Moss": [
+     106,
+     130,
+     68
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     131,
+     128,
+     121
+    ],
+    "Moss": [
+     94,
+     115,
+     60
+    ]
+   },
+   "matieres": {
+    "Rock": "Granite",
+    "Moss": "LeafyGrass"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Moss": "RF_forgeron_mousse"
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "Dalle dressée et fendue, moussue sur le dessus.",
+   "collisions": [
+    {
+     "centre": [
+      -1.83,
+      0.39,
+      -1.03
+     ],
+     "taille": [
+      6.8,
+      6.37,
+      3.94
+     ],
+     "rot_z": 130.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.91,
+      0.42,
+      -1.03
+     ],
+     "taille": [
+      5.88,
+      5.27,
+      3.94
+     ],
+     "rot_z": 175.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.35,
+      0.53,
+      2.91
+     ],
+     "taille": [
+      5.92,
+      5.34,
+      3.94
+     ],
+     "rot_z": -171.86,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.97,
+      0.51,
+      2.91
+     ],
+     "taille": [
+      5.02,
+      5.19,
+      3.94
+     ],
+     "rot_z": -126.86,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.41,
+      -0.01,
+      6.85
+     ],
+     "taille": [
+      6.12,
+      5.88,
+      3.94
+     ],
+     "rot_z": 164.11,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.32,
+      -0.04,
+      6.85
+     ],
+     "taille": [
+      5.3,
+      5.33,
+      3.94
+     ],
+     "rot_z": 209.11,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.8,
+      -0.04,
+      10.79
+     ],
+     "taille": [
+      7.46,
+      7.05,
+      3.94
+     ],
+     "rot_z": 152.38,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.96,
+      0.11,
+      10.79
+     ],
+     "taille": [
+      5.98,
+      5.77,
+      3.94
+     ],
+     "rot_z": 197.38,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.13,
+      0.08,
+      14.74
+     ],
+     "taille": [
+      6.78,
+      6.24,
+      3.94
+     ],
+     "rot_z": -163.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.91,
+      0.01,
+      14.74
+     ],
+     "taille": [
+      6.09,
+      5.91,
+      3.94
+     ],
+     "rot_z": -118.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.11,
+      -0.32,
+      18.68
+     ],
+     "taille": [
+      6.21,
+      5.03,
+      3.94
+     ],
+     "rot_z": -146.2,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.1,
+      0.03,
+      18.68
+     ],
+     "taille": [
+      4.99,
+      4.91,
+      3.94
+     ],
+     "rot_z": -101.2,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.49,
+      0.7,
+      -1.2
+     ],
+     "taille": [
+      6.04,
+      5.47,
+      3.61
+     ],
+     "rot_z": -151.57,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.37,
+      0.88,
+      -1.2
+     ],
+     "taille": [
+      4.53,
+      4.49,
+      3.61
+     ],
+     "rot_z": -106.57,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.27,
+      0.68,
+      2.41
+     ],
+     "taille": [
+      5.11,
+      4.57,
+      3.61
+     ],
+     "rot_z": -135.04,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.82,
+      0.59,
+      2.41
+     ],
+     "taille": [
+      4.15,
+      4.44,
+      3.61
+     ],
+     "rot_z": -90.04,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.58,
+      0.67,
+      6.02
+     ],
+     "taille": [
+      4.65,
+      3.66,
+      3.61
+     ],
+     "rot_z": 53.44,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.59,
+      0.75,
+      6.02
+     ],
+     "taille": [
+      3.66,
+      3.71,
+      3.61
+     ],
+     "rot_z": 98.44,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.54,
+      0.04,
+      9.62
+     ],
+     "taille": [
+      4.87,
+      3.83,
+      3.61
+     ],
+     "rot_z": 176.51,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.82,
+      -0.35,
+      9.62
+     ],
+     "taille": [
+      3.79,
+      3.91,
+      3.61
+     ],
+     "rot_z": 221.51,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.05,
+      0.43,
+      13.23
+     ],
+     "taille": [
+      4.85,
+      3.2,
+      3.61
+     ],
+     "rot_z": -160.91,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.01,
+      0.33,
+      13.23
+     ],
+     "taille": [
+      3.42,
+      3.61,
+      3.61
+     ],
+     "rot_z": -115.91,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.06,
+      -2.91,
+      -1.4
+     ],
+     "taille": [
+      11.33,
+      8.85,
+      3.2
+     ],
+     "rot_z": 157.97,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.21,
+      -2.93,
+      -1.4
+     ],
+     "taille": [
+      8.7,
+      8.18,
+      3.2
+     ],
+     "rot_z": 202.97,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.18,
+      -2.92,
+      1.8
+     ],
+     "taille": [
+      10.98,
+      8.65,
+      3.2
+     ],
+     "rot_z": 179.58,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.14,
+      -2.8,
+      1.8
+     ],
+     "taille": [
+      8.72,
+      8.76,
+      3.2
+     ],
+     "rot_z": 224.58,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_granit_dalle_LOD1.glb",
+     "triangles": 570
+    }
+   ]
+  },
+  {
+   "nom": "rocher_gres_aiguille",
+   "type": "aiguille",
+   "roche": "gres",
+   "fichier": "rocher_gres_aiguille.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2278,
+    "Rock": 2278
+   },
+   "taille": [
+    22.43,
+    21.29,
+    37.57
+   ],
+   "emprise": {
+    "min": [
+     -10.72,
+     -11.39,
+     -3.0
+    ],
+    "max": [
+     11.71,
+     9.9,
+     34.57
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     214,
+     146,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     187,
+     127,
+     78
+    ]
+   },
+   "matieres": {
+    "Rock": "Sandstone"
+   },
+   "textures": {
+    "Rock": "RF_gres_strates"
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ],
+   "notes": "Cheminée de grès aux chapeaux débordants.",
+   "collisions": [
+    {
+     "centre": [
+      -0.01,
+      0.24,
+      -0.91
+     ],
+     "taille": [
+      11.88,
+      10.92,
+      4.17
+     ],
+     "rot_z": 104.06,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.41,
+      0.2,
+      -0.91
+     ],
+     "taille": [
+      10.1,
+      9.93,
+      4.17
+     ],
+     "rot_z": 149.06,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.06,
+      0.43,
+      3.26
+     ],
+     "taille": [
+      9.35,
+      8.15,
+      4.17
+     ],
+     "rot_z": 104.76,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.52,
+      0.7,
+      3.26
+     ],
+     "taille": [
+      8.3,
+      7.37,
+      4.17
+     ],
+     "rot_z": 149.76,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.04,
+      0.07,
+      7.44
+     ],
+     "taille": [
+      6.94,
+      6.67,
+      4.17
+     ],
+     "rot_z": 89.16,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.45,
+      0.23,
+      7.44
+     ],
+     "taille": [
+      6.36,
+      5.46,
+      4.17
+     ],
+     "rot_z": 134.16,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.35,
+      -0.25,
+      11.61
+     ],
+     "taille": [
+      7.23,
+      6.17,
+      4.17
+     ],
+     "rot_z": 90.8,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.27,
+      -0.15,
+      11.61
+     ],
+     "taille": [
+      6.05,
+      5.62,
+      4.17
+     ],
+     "rot_z": 135.8,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.24,
+      -0.25,
+      15.78
+     ],
+     "taille": [
+      9.77,
+      8.43,
+      4.17
+     ],
+     "rot_z": 110.76,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.32,
+      -0.08,
+      15.78
+     ],
+     "taille": [
+      7.94,
+      7.3,
+      4.17
+     ],
+     "rot_z": 155.76,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.02,
+      -0.19,
+      19.96
+     ],
+     "taille": [
+      6.33,
+      5.78,
+      4.17
+     ],
+     "rot_z": 111.14,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.01,
+      -0.08,
+      19.96
+     ],
+     "taille": [
+      5.05,
+      5.04,
+      4.17
+     ],
+     "rot_z": 156.14,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.5,
+      0.39,
+      24.13
+     ],
+     "taille": [
+      5.8,
+      5.8,
+      4.17
+     ],
+     "rot_z": 131.77,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.12,
+      0.43,
+      24.13
+     ],
+     "taille": [
+      4.57,
+      4.74,
+      4.17
+     ],
+     "rot_z": 176.77,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.7,
+      0.18,
+      28.31
+     ],
+     "taille": [
+      4.89,
+      3.6,
+      4.17
+     ],
+     "rot_z": 154.94,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.86,
+      0.03,
+      28.31
+     ],
+     "taille": [
+      3.97,
+      3.64,
+      4.17
+     ],
+     "rot_z": 199.94,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.62,
+      -0.15,
+      32.48
+     ],
+     "taille": [
+      8.05,
+      6.76,
+      4.17
+     ],
+     "rot_z": 177.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.91,
+      -0.29,
+      32.48
+     ],
+     "taille": [
+      6.55,
+      6.32,
+      4.17
+     ],
+     "rot_z": 222.67,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.22,
+      4.45,
+      -0.82
+     ],
+     "taille": [
+      6.05,
+      5.84,
+      4.36
+     ],
+     "rot_z": -151.08,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.09,
+      4.32,
+      -0.82
+     ],
+     "taille": [
+      4.99,
+      5.1,
+      4.36
+     ],
+     "rot_z": -106.08,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.1,
+      3.85,
+      3.54
+     ],
+     "taille": [
+      4.85,
+      3.74,
+      4.36
+     ],
+     "rot_z": -136.09,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.89,
+      3.86,
+      3.54
+     ],
+     "taille": [
+      3.74,
+      3.88,
+      4.36
+     ],
+     "rot_z": -91.09,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_gres_aiguille_LOD1.glb",
+     "triangles": 658
+    }
+   ]
+  },
+  {
+   "nom": "rocher_givre_aiguille",
+   "type": "aiguille",
+   "roche": "givre",
+   "fichier": "rocher_givre_aiguille.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2360,
+    "Rock": 2017,
+    "Snow": 343
+   },
+   "taille": [
+    22.21,
+    24.0,
+    40.67
+   ],
+   "emprise": {
+    "min": [
+     -12.09,
+     -12.02,
+     -3.0
+    ],
+    "max": [
+     10.12,
+     11.97,
+     37.67
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     134,
+     148,
+     170
+    ],
+    "Snow": [
+     238,
+     243,
+     250
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     114,
+     126,
+     145
+    ],
+    "Snow": [
+     211,
+     215,
+     221
+    ]
+   },
+   "matieres": {
+    "Rock": "Slate",
+    "Snow": "Snow"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree"
+   ],
+   "notes": "Aiguilles de glace et de roche, neige sur les épaules.",
+   "collisions": [
+    {
+     "centre": [
+      0.49,
+      0.56,
+      -0.47
+     ],
+     "taille": [
+      11.88,
+      9.49,
+      5.07
+     ],
+     "rot_z": 163.97,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.43,
+      0.55,
+      -0.47
+     ],
+     "taille": [
+      9.47,
+      8.83,
+      5.07
+     ],
+     "rot_z": 208.97,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.82,
+      0.64,
+      4.6
+     ],
+     "taille": [
+      11.02,
+      9.51,
+      5.07
+     ],
+     "rot_z": 159.76,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.84,
+      0.54,
+      4.6
+     ],
+     "taille": [
+      8.1,
+      8.55,
+      5.07
+     ],
+     "rot_z": 204.76,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.59,
+      0.38,
+      9.66
+     ],
+     "taille": [
+      7.13,
+      6.32,
+      5.07
+     ],
+     "rot_z": 105.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.78,
+      0.44,
+      9.66
+     ],
+     "taille": [
+      5.46,
+      5.42,
+      5.07
+     ],
+     "rot_z": 150.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.27,
+      -0.34,
+      14.73
+     ],
+     "taille": [
+      6.89,
+      5.73,
+      5.07
+     ],
+     "rot_z": 97.68,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.32,
+      -0.16,
+      14.73
+     ],
+     "taille": [
+      5.68,
+      5.1,
+      5.07
+     ],
+     "rot_z": 142.68,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.1,
+      -0.83,
+      19.8
+     ],
+     "taille": [
+      4.21,
+      3.53,
+      5.07
+     ],
+     "rot_z": 154.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.09,
+      -0.85,
+      19.8
+     ],
+     "taille": [
+      3.25,
+      3.32,
+      5.07
+     ],
+     "rot_z": 199.99,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.15,
+      -0.02,
+      24.86
+     ],
+     "taille": [
+      4.13,
+      2.28,
+      5.07
+     ],
+     "rot_z": -169.13,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.07,
+      0.1,
+      24.86
+     ],
+     "taille": [
+      2.84,
+      2.8,
+      5.07
+     ],
+     "rot_z": -124.13,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.07,
+      0.28,
+      29.93
+     ],
+     "taille": [
+      2.01,
+      1.57,
+      5.07
+     ],
+     "rot_z": 50.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.18,
+      0.33,
+      29.93
+     ],
+     "taille": [
+      1.7,
+      1.76,
+      5.07
+     ],
+     "rot_z": 95.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.22,
+      0.44,
+      34.99
+     ],
+     "taille": [
+      3.59,
+      2.87,
+      5.07
+     ],
+     "rot_z": 156.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.32,
+      0.46,
+      34.99
+     ],
+     "taille": [
+      2.7,
+      2.62,
+      5.07
+     ],
+     "rot_z": 201.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.82,
+      -2.53,
+      -0.35
+     ],
+     "taille": [
+      5.78,
+      5.3,
+      5.3
+     ],
+     "rot_z": -163.1,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.84,
+      -2.51,
+      -0.35
+     ],
+     "taille": [
+      4.62,
+      4.75,
+      5.3
+     ],
+     "rot_z": -118.1,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.46,
+      -2.0,
+      4.94
+     ],
+     "taille": [
+      5.63,
+      4.9,
+      5.3
+     ],
+     "rot_z": 86.4,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.45,
+      -2.29,
+      4.94
+     ],
+     "taille": [
+      4.59,
+      4.56,
+      5.3
+     ],
+     "rot_z": 131.4,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.51,
+      -1.87,
+      10.24
+     ],
+     "taille": [
+      4.39,
+      3.6,
+      5.3
+     ],
+     "rot_z": 83.56,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.7,
+      -2.03,
+      10.24
+     ],
+     "taille": [
+      4.15,
+      3.29,
+      5.3
+     ],
+     "rot_z": 128.56,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.38,
+      2.6,
+      -0.04
+     ],
+     "taille": [
+      4.69,
+      3.72,
+      5.92
+     ],
+     "rot_z": 161.44,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.38,
+      2.7,
+      -0.04
+     ],
+     "taille": [
+      3.58,
+      3.52,
+      5.92
+     ],
+     "rot_z": 206.44,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.78,
+      2.95,
+      5.88
+     ],
+     "taille": [
+      4.24,
+      4.0,
+      5.92
+     ],
+     "rot_z": 143.16,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.07,
+      3.02,
+      5.88
+     ],
+     "taille": [
+      3.13,
+      3.3,
+      5.92
+     ],
+     "rot_z": 188.16,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_givre_aiguille_LOD1.glb",
+     "triangles": 678
+    }
+   ]
+  },
+  {
+   "nom": "arche_gres",
+   "type": "arche",
+   "roche": "gres",
+   "fichier": "arche_gres.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3960,
+    "Rock": 3960
+   },
+   "taille": [
+    58.59,
+    20.1,
+    34.26
+   ],
+   "emprise": {
+    "min": [
+     -29.06,
+     -10.46,
+     -3.0
+    ],
+    "max": [
+     29.53,
+     9.64,
+     31.26
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     214,
+     146,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     190,
+     129,
+     80
+    ]
+   },
+   "matieres": {
+    "Rock": "Sandstone"
+   },
+   "textures": {
+    "Rock": "RF_gres_strates"
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ],
+   "notes": "Arche de grès : passage libre d'environ 20 de large et 19 de haut, axe du passage le long de Y.",
+   "collisions": [
+    {
+     "centre": [
+      -17.88,
+      0.0,
+      -1.25
+     ],
+     "taille": [
+      8.16,
+      10.2,
+      7.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.62,
+      0.0,
+      2.25
+     ],
+     "taille": [
+      8.16,
+      10.2,
+      7.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.25,
+      0.0,
+      5.75
+     ],
+     "taille": [
+      6.72,
+      8.71,
+      6.05
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.75,
+      0.0,
+      9.25
+     ],
+     "taille": [
+      6.72,
+      8.71,
+      6.05
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -16.0,
+      0.0,
+      12.75
+     ],
+     "taille": [
+      5.76,
+      7.86,
+      5.18
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -15.0,
+      0.0,
+      16.25
+     ],
+     "taille": [
+      5.76,
+      7.86,
+      5.18
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.5,
+      0.0,
+      19.38
+     ],
+     "taille": [
+      5.44,
+      7.44,
+      4.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.5,
+      0.0,
+      22.12
+     ],
+     "taille": [
+      5.44,
+      7.44,
+      4.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      0.0,
+      24.25
+     ],
+     "taille": [
+      5.28,
+      6.8,
+      4.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.0,
+      0.0,
+      25.75
+     ],
+     "taille": [
+      5.28,
+      6.8,
+      4.75
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.88,
+      0.0,
+      26.75
+     ],
+     "taille": [
+      4.99,
+      6.38,
+      4.49
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.38,
+      0.0,
+      27.25
+     ],
+     "taille": [
+      4.99,
+      6.38,
+      4.49
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.62,
+      0.0,
+      27.0
+     ],
+     "taille": [
+      5.15,
+      6.8,
+      4.64
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.88,
+      0.0,
+      26.0
+     ],
+     "taille": [
+      5.15,
+      6.8,
+      4.64
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.75,
+      0.0,
+      24.25
+     ],
+     "taille": [
+      5.6,
+      7.44,
+      5.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.25,
+      0.0,
+      21.75
+     ],
+     "taille": [
+      5.6,
+      7.44,
+      5.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.25,
+      0.0,
+      18.75
+     ],
+     "taille": [
+      5.92,
+      7.86,
+      5.33
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      15.75,
+      0.0,
+      15.25
+     ],
+     "taille": [
+      5.92,
+      7.86,
+      5.33
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.75,
+      0.0,
+      11.62
+     ],
+     "taille": [
+      6.56,
+      8.5,
+      5.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.25,
+      0.0,
+      7.88
+     ],
+     "taille": [
+      6.56,
+      8.5,
+      5.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.75,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      8.32,
+      9.99,
+      7.49
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.25,
+      0.0,
+      0.0
+     ],
+     "taille": [
+      8.32,
+      9.99,
+      7.49
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "arche_gres_LOD1.glb",
+     "triangles": 1140
+    },
+    {
+     "fichier": "arche_gres_LOD2.glb",
+     "triangles": 270
+    }
+   ]
+  },
+  {
+   "nom": "mesa_gres",
+   "type": "mesa",
+   "roche": "gres",
+   "fichier": "mesa_gres.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3870,
+    "Rock": 3870
+   },
+   "taille": [
+    76.24,
+    62.71,
+    42.88
+   ],
+   "emprise": {
+    "min": [
+     -41.21,
+     -30.29,
+     -3.0
+    ],
+    "max": [
+     35.03,
+     32.42,
+     39.88
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     214,
+     146,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     188,
+     128,
+     79
+    ]
+   },
+   "matieres": {
+    "Rock": "Sandstone"
+   },
+   "textures": {
+    "Rock": "RF_gres_strates"
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ],
+   "notes": "Mesa de grès : talus, falaise à strates, corniche et dessus plat (z environ 36).",
+   "collisions": [
+    {
+     "centre": [
+      -0.1,
+      -0.9,
+      0.06
+     ],
+     "taille": [
+      55.14,
+      44.39,
+      6.13
+     ],
+     "rot_z": -173.62,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.35,
+      -0.24,
+      0.06
+     ],
+     "taille": [
+      44.46,
+      47.71,
+      6.13
+     ],
+     "rot_z": -128.62,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.83,
+      0.03,
+      6.19
+     ],
+     "taille": [
+      54.57,
+      39.5,
+      6.13
+     ],
+     "rot_z": 166.51,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.11,
+      -0.79,
+      6.19
+     ],
+     "taille": [
+      37.45,
+      40.82,
+      6.13
+     ],
+     "rot_z": 211.51,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.8,
+      -0.02,
+      12.31
+     ],
+     "taille": [
+      55.14,
+      39.17,
+      6.13
+     ],
+     "rot_z": 162.23,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.12,
+      -1.27,
+      12.31
+     ],
+     "taille": [
+      35.15,
+      39.18,
+      6.13
+     ],
+     "rot_z": 207.23,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.65,
+      -0.06,
+      18.44
+     ],
+     "taille": [
+      50.05,
+      36.87,
+      6.13
+     ],
+     "rot_z": 166.16,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.1,
+      0.06,
+      18.44
+     ],
+     "taille": [
+      33.6,
+      36.69,
+      6.13
+     ],
+     "rot_z": 211.16,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.54,
+      -0.32,
+      24.57
+     ],
+     "taille": [
+      45.8,
+      34.76,
+      6.13
+     ],
+     "rot_z": 171.65,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.78,
+      1.53,
+      24.57
+     ],
+     "taille": [
+      32.36,
+      34.41,
+      6.13
+     ],
+     "rot_z": 216.65,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.47,
+      -0.11,
+      30.69
+     ],
+     "taille": [
+      42.3,
+      34.48,
+      6.13
+     ],
+     "rot_z": 179.14,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.34,
+      0.05,
+      30.69
+     ],
+     "taille": [
+      34.63,
+      34.24,
+      6.13
+     ],
+     "rot_z": 224.14,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.02,
+      -0.32,
+      36.82
+     ],
+     "taille": [
+      38.51,
+      30.29,
+      6.13
+     ],
+     "rot_z": -176.51,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.23,
+      0.25,
+      36.82
+     ],
+     "taille": [
+      31.84,
+      32.52,
+      6.13
+     ],
+     "rot_z": -131.51,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "mesa_gres_LOD1.glb",
+     "triangles": 1124
+    },
+    {
+     "fichier": "mesa_gres_LOD2.glb",
+     "triangles": 282
+    }
+   ]
+  },
+  {
+   "nom": "rocher_basalte_bloc",
+   "type": "bloc",
+   "roche": "basalte",
+   "fichier": "rocher_basalte_bloc.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2668,
+    "Rock": 2668
+   },
+   "taille": [
+    24.29,
+    20.03,
+    20.42
+   ],
+   "emprise": {
+    "min": [
+     -12.29,
+     -9.71,
+     -3.0
+    ],
+    "max": [
+     12.0,
+     10.32,
+     17.42
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     96,
+     90,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     73,
+     68,
+     71
+    ]
+   },
+   "matieres": {
+    "Rock": "Basalt"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Gerbe d'orgues basaltiques en gradins.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "taille": [
+      18.0,
+      12.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "taille": [
+      11.0,
+      8.0,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "taille": [
+      12.0,
+      15.0,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_basalte_bloc_LOD1.glb",
+     "triangles": 1000
+    }
+   ]
+  },
+  {
+   "nom": "rocher_basalte_amas",
+   "type": "amas",
+   "roche": "basalte",
+   "fichier": "rocher_basalte_amas.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2180,
+    "Rock": 2180
+   },
+   "taille": [
+    25.71,
+    20.81,
+    10.96
+   ],
+   "emprise": {
+    "min": [
+     -12.81,
+     -10.31,
+     -3.0
+    ],
+    "max": [
+     12.9,
+     10.5,
+     7.96
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     96,
+     90,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     75,
+     70,
+     73
+    ]
+   },
+   "matieres": {
+    "Rock": "Basalt"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Trois paquets d'orgues bas, marches naturelles.",
+   "collisions": [
+    {
+     "centre": [
+      -6.0,
+      0.0,
+      1.65
+     ],
+     "taille": [
+      10.2,
+      8.1,
+      9.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.0,
+      3.0,
+      0.6
+     ],
+     "taille": [
+      8.5,
+      6.75,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.0,
+      -6.0,
+      -0.28
+     ],
+     "taille": [
+      6.8,
+      5.4,
+      5.45
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_basalte_amas_LOD1.glb",
+     "triangles": 1100
+    }
+   ]
+  },
+  {
+   "nom": "rocher_basalte_aiguille",
+   "type": "aiguille",
+   "roche": "basalte",
+   "fichier": "rocher_basalte_aiguille.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1660,
+    "Rock": 1660
+   },
+   "taille": [
+    17.55,
+    14.27,
+    39.27
+   ],
+   "emprise": {
+    "min": [
+     -8.51,
+     -7.19,
+     -3.0
+    ],
+    "max": [
+     9.04,
+     7.08,
+     36.27
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     96,
+     90,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     75,
+     70,
+     73
+    ]
+   },
+   "matieres": {
+    "Rock": "Basalt"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Faisceau d'orgues dressé.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      9.0,
+      8.0,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      17.0
+     ],
+     "taille": [
+      6.0,
+      5.5,
+      12.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      28.0
+     ],
+     "taille": [
+      3.5,
+      3.5,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "rocher_basalte_aiguille_LOD1.glb",
+     "triangles": 520
+    }
+   ]
+  },
+  {
+   "nom": "falaise_basalte",
+   "type": "falaise",
+   "roche": "basalte",
+   "fichier": "falaise_basalte.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 5392,
+    "Rock": 5392
+   },
+   "taille": [
+    40.0,
+    18.26,
+    47.09
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -10.26,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     44.09
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     96,
+     90,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     73,
+     68,
+     71
+    ]
+   },
+   "matieres": {
+    "Rock": "Basalt"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -7.15,
+      3.26
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      12.53
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      -4.7,
+      8.29
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      22.59
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.2,
+      18.02
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      42.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -7.15,
+      3.82
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      13.64
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -4.7,
+      7.61
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      21.22
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.2,
+      12.47
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      30.93
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -7.15,
+      2.55
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      11.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -4.7,
+      7.02
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      20.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      2.2,
+      14.82
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      35.64
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -7.15,
+      2.77
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      11.55
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -4.7,
+      6.53
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      19.06
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      2.2,
+      15.53
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      37.05
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -7.15,
+      3.58
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      13.17
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -4.7,
+      9.45
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      24.91
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      2.2,
+      14.81
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      35.63
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -7.15,
+      3.61
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      13.22
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -4.7,
+      8.57
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      23.15
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      2.2,
+      12.51
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      31.01
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -7.15,
+      3.02
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      12.05
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -4.7,
+      7.25
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      20.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      2.2,
+      12.58
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      31.17
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -7.15,
+      2.52
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      11.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -4.7,
+      7.78
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      21.56
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.2,
+      16.58
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      39.16
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "a",
+   "lod": [
+    {
+     "fichier": "falaise_basalte_LOD1.glb",
+     "triangles": 1432
+    },
+    {
+     "fichier": "falaise_basalte_LOD2.glb",
+     "triangles": 756
+    }
+   ]
+  },
+  {
+   "nom": "falaise_basalte_b",
+   "type": "falaise",
+   "roche": "basalte",
+   "fichier": "falaise_basalte_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 5284,
+    "Rock": 5284
+   },
+   "taille": [
+    40.0,
+    19.01,
+    45.74
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -11.01,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     42.74
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     96,
+     90,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     73,
+     68,
+     72
+    ]
+   },
+   "matieres": {
+    "Rock": "Basalt"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -7.15,
+      3.26
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      12.53
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      -4.7,
+      8.29
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      22.59
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.2,
+      18.02
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      42.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -7.15,
+      2.69
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      11.38
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -4.7,
+      6.19
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      18.39
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.2,
+      12.28
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      30.55
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -7.15,
+      3.82
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      13.65
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -4.7,
+      9.57
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      25.15
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      2.2,
+      17.49
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      40.98
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -7.15,
+      2.68
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      11.37
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -4.7,
+      6.47
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      18.93
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      2.2,
+      11.88
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      29.76
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -7.15,
+      1.26
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      8.52
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -4.7,
+      3.08
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      12.16
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      2.2,
+      8.1
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      22.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -7.15,
+      2.19
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      10.38
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -4.7,
+      5.96
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      17.93
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      2.2,
+      11.08
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      28.16
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -7.15,
+      2.46
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      10.93
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -4.7,
+      6.34
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      18.67
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      2.2,
+      13.41
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      32.82
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -7.15,
+      2.52
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      11.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -4.7,
+      7.78
+     ],
+     "taille": [
+      5.0,
+      2.2,
+      21.56
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.2,
+      16.58
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      39.16
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "b",
+   "lod": [
+    {
+     "fichier": "falaise_basalte_b_LOD1.glb",
+     "triangles": 1432
+    },
+    {
+     "fichier": "falaise_basalte_b_LOD2.glb",
+     "triangles": 756
+    }
+   ]
+  },
+  {
+   "nom": "falaise_calcaire",
+   "type": "falaise",
+   "roche": "calcaire",
+   "fichier": "falaise_calcaire.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3504,
+    "Rock": 3504
+   },
+   "taille": [
+    40.0,
+    23.76,
+    46.53
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -15.76,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     43.53
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     222,
+     212,
+     184
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     195,
+     186,
+     162
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -0.32,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.64,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      1.85,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.3,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.39,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.21,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.88,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.23,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -0.06,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      16.12,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.13,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.75,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      3.72,
+      29.79
+     ],
+     "taille": [
+      5.0,
+      8.55,
+      11.58
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -0.72,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.44,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      1.03,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      13.95,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.59,
+      31.72
+     ],
+     "taille": [
+      5.0,
+      6.81,
+      15.43
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      1.24,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      13.53,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.15,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      9.7,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.25,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.49,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      4.22,
+      30.44
+     ],
+     "taille": [
+      5.0,
+      7.56,
+      12.88
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      0.58,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      14.83,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      1.81,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.38,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      3.46,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.08,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      4.03,
+      30.42
+     ],
+     "taille": [
+      5.0,
+      7.94,
+      12.84
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -2.43,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      20.87,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.84,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.69,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.06,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      16.13,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.83,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      8.34,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -0.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.27,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      13.46,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      2.65,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.7,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      4.15,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      7.69,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.36,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.73,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      1.84,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.32,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.15,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.7,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.85,
+      28.66
+     ],
+     "taille": [
+      5.0,
+      8.31,
+      9.32
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "a",
+   "lod": [
+    {
+     "fichier": "falaise_calcaire_LOD1.glb",
+     "triangles": 894
+    },
+    {
+     "fichier": "falaise_calcaire_LOD2.glb",
+     "triangles": 260
+    }
+   ]
+  },
+  {
+   "nom": "falaise_calcaire_b",
+   "type": "falaise",
+   "roche": "calcaire",
+   "fichier": "falaise_calcaire_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3504,
+    "Rock": 3504
+   },
+   "taille": [
+    40.0,
+    23.11,
+    45.09
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -15.11,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     42.09
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     222,
+     212,
+     184
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     195,
+     186,
+     161
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "falaises_calcaires",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -0.36,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.72,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      1.84,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.32,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.31,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.38,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.86,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.28,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -0.92,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.84,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.97,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.06,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      3.84,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      8.32,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      0.1,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      15.8,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      2.14,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.71,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.88,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      6.24,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.8,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      6.4,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -2.16,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      20.31,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -0.66,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.31,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      2.09,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.83,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.55,
+      29.15
+     ],
+     "taille": [
+      5.0,
+      8.91,
+      10.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -1.05,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.09,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -0.03,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      16.06,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      3.5,
+      28.88
+     ],
+     "taille": [
+      5.0,
+      8.99,
+      9.76
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.15,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.31,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      2.37,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.26,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.7,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      8.6,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.35,
+      29.37
+     ],
+     "taille": [
+      5.0,
+      9.3,
+      10.74
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -0.18,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      16.37,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.57,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      12.85,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      3.21,
+      29.92
+     ],
+     "taille": [
+      5.0,
+      9.58,
+      11.85
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.32,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.63,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      1.84,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.32,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.41,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.17,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.51,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.98,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "b",
+   "lod": [
+    {
+     "fichier": "falaise_calcaire_b_LOD1.glb",
+     "triangles": 894
+    },
+    {
+     "fichier": "falaise_calcaire_b_LOD2.glb",
+     "triangles": 260
+    }
+   ]
+  },
+  {
+   "nom": "falaise_gres",
+   "type": "falaise",
+   "roche": "gres",
+   "fichier": "falaise_gres.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3430,
+    "Rock": 3430
+   },
+   "taille": [
+    40.0,
+    24.36,
+    46.61
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -16.36,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     43.61
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     214,
+     146,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     191,
+     130,
+     80
+    ]
+   },
+   "matieres": {
+    "Rock": "Sandstone"
+   },
+   "textures": {
+    "Rock": "RF_gres_strates"
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -0.22,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.44,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      1.91,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.18,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.86,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.28,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.71,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.57,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      0.01,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      15.98,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.69,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.63,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      3.43,
+      29.79
+     ],
+     "taille": [
+      5.0,
+      9.15,
+      11.58
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -1.56,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      19.13,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      1.0,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      14.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      3.55,
+      31.72
+     ],
+     "taille": [
+      5.0,
+      8.9,
+      15.43
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      0.83,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      14.35,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      2.95,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      10.09,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.54,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      8.91,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.52,
+      30.44
+     ],
+     "taille": [
+      5.0,
+      8.95,
+      12.88
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      0.18,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      15.63,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      1.12,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      13.77,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      3.0,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.99,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      3.89,
+      30.42
+     ],
+     "taille": [
+      5.0,
+      8.22,
+      12.84
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.9,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.8,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.95,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      17.9,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      4.07,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      7.87,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -0.88,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.77,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      0.77,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      14.46,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.6,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      12.8,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      3.76,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      8.48,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.23,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.46,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      1.98,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.03,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.84,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.33,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.69,
+      28.66
+     ],
+     "taille": [
+      5.0,
+      8.61,
+      9.32
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "a",
+   "lod": [
+    {
+     "fichier": "falaise_gres_LOD1.glb",
+     "triangles": 894
+    },
+    {
+     "fichier": "falaise_gres_LOD2.glb",
+     "triangles": 260
+    }
+   ]
+  },
+  {
+   "nom": "falaise_gres_b",
+   "type": "falaise",
+   "roche": "gres",
+   "fichier": "falaise_gres_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3430,
+    "Rock": 3430
+   },
+   "taille": [
+    40.0,
+    23.54,
+    45.02
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -15.54,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     42.02
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     214,
+     146,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     190,
+     129,
+     79
+    ]
+   },
+   "matieres": {
+    "Rock": "Sandstone"
+   },
+   "textures": {
+    "Rock": "RF_gres_strates"
+   },
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -0.25,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.49,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      1.99,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.03,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.86,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.28,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.67,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.67,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -0.72,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.44,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.2,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      3.55,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      8.91,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -0.73,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.47,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      1.55,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.91,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.44,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      7.12,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.48,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      7.03,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -1.2,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.39,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      2.02,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.95,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.58,
+      29.15
+     ],
+     "taille": [
+      5.0,
+      8.84,
+      10.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -1.64,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      19.29,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      0.58,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      14.83,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      3.41,
+      28.88
+     ],
+     "taille": [
+      5.0,
+      9.18,
+      9.76
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.73,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.47,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      1.88,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.25,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.87,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      8.27,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.27,
+      29.37
+     ],
+     "taille": [
+      5.0,
+      9.47,
+      10.74
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -0.71,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.41,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.71,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      12.57,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      3.34,
+      29.92
+     ],
+     "taille": [
+      5.0,
+      9.31,
+      11.85
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.22,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.44,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      1.09,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      13.82,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.39,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.21,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.28,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      9.44,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "b",
+   "lod": [
+    {
+     "fichier": "falaise_gres_b_LOD1.glb",
+     "triangles": 894
+    },
+    {
+     "fichier": "falaise_gres_b_LOD2.glb",
+     "triangles": 260
+    }
+   ]
+  },
+  {
+   "nom": "falaise_granit",
+   "type": "falaise",
+   "roche": "granit",
+   "fichier": "falaise_granit.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 4966,
+    "Rock": 3452,
+    "Moss": 1514
+   },
+   "taille": [
+    40.0,
+    24.06,
+    46.6
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -16.06,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     43.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     156,
+     152,
+     144
+    ],
+    "Moss": [
+     106,
+     130,
+     68
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     139,
+     136,
+     129
+    ],
+    "Moss": [
+     96,
+     118,
+     61
+    ]
+   },
+   "matieres": {
+    "Rock": "Granite",
+    "Moss": "LeafyGrass"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Moss": "RF_forgeron_mousse"
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      0.01,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      15.98,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.1,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.81,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.2,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.59,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      4.21,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      7.58,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -0.11,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      16.23,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.37,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.27,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      4.29,
+      29.79
+     ],
+     "taille": [
+      5.0,
+      7.42,
+      11.58
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -1.11,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.23,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      0.68,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      14.64,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.14,
+      31.72
+     ],
+     "taille": [
+      5.0,
+      7.72,
+      15.43
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      0.97,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      14.06,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.0,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      10.01,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      2.97,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.06,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      4.13,
+      30.44
+     ],
+     "taille": [
+      5.0,
+      7.73,
+      12.88
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      0.31,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      15.39,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      1.56,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.89,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      3.16,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.68,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      4.6,
+      30.42
+     ],
+     "taille": [
+      5.0,
+      6.81,
+      12.84
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.67,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.34,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.21,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      16.41,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.62,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      8.75,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -0.97,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.95,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.23,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      13.54,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      2.39,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.23,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      4.36,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      7.28,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.01,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.01,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.01,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.98,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.88,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.24,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      4.2,
+      28.66
+     ],
+     "taille": [
+      5.0,
+      7.6,
+      9.32
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "a",
+   "lod": [
+    {
+     "fichier": "falaise_granit_LOD1.glb",
+     "triangles": 1270
+    },
+    {
+     "fichier": "falaise_granit_LOD2.glb",
+     "triangles": 340
+    }
+   ]
+  },
+  {
+   "nom": "falaise_granit_b",
+   "type": "falaise",
+   "roche": "granit",
+   "fichier": "falaise_granit_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 4946,
+    "Rock": 3538,
+    "Moss": 1408
+   },
+   "taille": [
+    40.0,
+    23.3,
+    45.13
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -15.3,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     42.13
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     156,
+     152,
+     144
+    ],
+    "Moss": [
+     106,
+     130,
+     68
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     139,
+     135,
+     128
+    ],
+    "Moss": [
+     96,
+     117,
+     61
+    ]
+   },
+   "matieres": {
+    "Rock": "Granite",
+    "Moss": "LeafyGrass"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Moss": "RF_forgeron_mousse"
+   },
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -0.03,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.05,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.11,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.78,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.0,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.01,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      4.2,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      7.61,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -0.9,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.79,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.57,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.86,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      3.78,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      8.43,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -0.38,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.76,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      1.87,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.27,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.44,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      7.13,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.98,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      6.03,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -1.05,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.11,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      1.69,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      12.63,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      4.05,
+      29.15
+     ],
+     "taille": [
+      5.0,
+      7.91,
+      10.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -1.03,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.07,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      0.12,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      15.76,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      4.21,
+      28.88
+     ],
+     "taille": [
+      5.0,
+      7.58,
+      9.76
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.65,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.3,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      2.44,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.12,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.79,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      8.42,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.91,
+      29.37
+     ],
+     "taille": [
+      5.0,
+      8.17,
+      10.74
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -0.01,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      16.01,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.55,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      12.91,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      3.77,
+      29.92
+     ],
+     "taille": [
+      5.0,
+      8.46,
+      11.85
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      0.01,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      15.99,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      1.76,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      12.47,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.13,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.73,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.64,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.72,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "b",
+   "lod": [
+    {
+     "fichier": "falaise_granit_b_LOD1.glb",
+     "triangles": 1242
+    },
+    {
+     "fichier": "falaise_granit_b_LOD2.glb",
+     "triangles": 384
+    }
+   ]
+  },
+  {
+   "nom": "falaise_givre",
+   "type": "falaise",
+   "roche": "givre",
+   "fichier": "falaise_givre.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 5008,
+    "Rock": 3428,
+    "Snow": 1580
+   },
+   "taille": [
+    40.0,
+    23.57,
+    46.55
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -15.57,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     43.55
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     134,
+     148,
+     170
+    ],
+    "Snow": [
+     238,
+     243,
+     250
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     117,
+     130,
+     149
+    ],
+    "Snow": [
+     213,
+     218,
+     224
+    ]
+   },
+   "matieres": {
+    "Rock": "Slate",
+    "Snow": "Snow"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -0.83,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.67,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.45,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.09,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.44,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.13,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.72,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.56,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -0.63,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      17.26,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.45,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.1,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      3.9,
+      29.79
+     ],
+     "taille": [
+      5.0,
+      8.19,
+      11.58
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -1.41,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.82,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      0.93,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      14.14,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.31,
+      31.72
+     ],
+     "taille": [
+      5.0,
+      7.39,
+      15.43
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      1.04,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      13.92,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.24,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      9.52,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      2.87,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      10.26,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      3.84,
+      30.44
+     ],
+     "taille": [
+      5.0,
+      8.33,
+      12.88
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      0.12,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      15.77,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      1.37,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      13.27,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      3.15,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.7,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      4.15,
+      30.42
+     ],
+     "taille": [
+      5.0,
+      7.71,
+      12.84
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -1.04,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.08,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.0,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      16.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      3.77,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      8.47,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -1.13,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      18.27,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.0,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      13.99,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      3.01,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.98,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      4.2,
+      28.35
+     ],
+     "taille": [
+      5.0,
+      7.6,
+      8.71
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.89,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.77,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.07,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.86,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.44,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.13,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.68,
+      28.66
+     ],
+     "taille": [
+      5.0,
+      8.64,
+      9.32
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "a",
+   "lod": [
+    {
+     "fichier": "falaise_givre_LOD1.glb",
+     "triangles": 1250
+    },
+    {
+     "fichier": "falaise_givre_LOD2.glb",
+     "triangles": 368
+    }
+   ]
+  },
+  {
+   "nom": "falaise_givre_b",
+   "type": "falaise",
+   "roche": "givre",
+   "fichier": "falaise_givre_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 5032,
+    "Rock": 3500,
+    "Snow": 1532
+   },
+   "taille": [
+    40.0,
+    24.17,
+    45.17
+   ],
+   "emprise": {
+    "min": [
+     -20.0,
+     -16.17,
+     -3.0
+    ],
+    "max": [
+     20.0,
+     8.0,
+     42.17
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     134,
+     148,
+     170
+    ],
+    "Snow": [
+     238,
+     243,
+     250
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     117,
+     129,
+     149
+    ],
+    "Snow": [
+     213,
+     217,
+     223
+    ]
+   },
+   "matieres": {
+    "Rock": "Slate",
+    "Snow": "Snow"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree"
+   ],
+   "notes": "Module de falaise 40 de large, façade vers -Y ; raccords x = -20 et +20 communs à `a` et `_b` : les alterner.",
+   "collisions": [
+    {
+     "centre": [
+      -17.5,
+      -0.88,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.76,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      2.43,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.14,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.49,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      9.03,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -17.5,
+      3.67,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      8.66,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      -1.48,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.96,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      2.39,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.22,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.5,
+      3.95,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      8.1,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -0.37,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.74,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      1.48,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      13.04,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      4.24,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      7.52,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      5.23,
+      29.11
+     ],
+     "taille": [
+      5.0,
+      5.55,
+      10.23
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -2.36,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      20.71,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      -1.44,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.88,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      1.38,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      13.24,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.5,
+      4.41,
+      29.15
+     ],
+     "taille": [
+      5.0,
+      7.17,
+      10.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      -1.35,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      18.7,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      0.6,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      14.79,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.5,
+      4.2,
+      28.88
+     ],
+     "taille": [
+      5.0,
+      7.59,
+      9.76
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      -0.44,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      16.88,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      2.37,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.26,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      4.06,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      7.89,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.5,
+      4.12,
+      29.37
+     ],
+     "taille": [
+      5.0,
+      7.76,
+      10.74
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -2.5,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      21.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -0.38,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      16.76,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      1.77,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      12.45,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      3.79,
+      29.92
+     ],
+     "taille": [
+      5.0,
+      8.41,
+      11.85
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      -0.85,
+      1.5
+     ],
+     "taille": [
+      5.0,
+      17.7,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.06,
+      10.5
+     ],
+     "taille": [
+      5.0,
+      11.89,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      2.2,
+      19.5
+     ],
+     "taille": [
+      5.0,
+      11.6,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      17.5,
+      3.46,
+      28.67
+     ],
+     "taille": [
+      5.0,
+      9.08,
+      9.34
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "longueur": 40.0,
+   "raccords": [
+    [
+     -20,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     0
+    ]
+   ],
+   "variante": "b",
+   "lod": [
+    {
+     "fichier": "falaise_givre_b_LOD1.glb",
+     "triangles": 1234
+    },
+    {
+     "fichier": "falaise_givre_b_LOD2.glb",
+     "triangles": 416
+    }
+   ]
+  }
+ ]
+}
