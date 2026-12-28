@@ -1,0 +1,10867 @@
+{
+ "potion_soin": {
+  "nom": "Potion de soin",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "potion_soin",
+  "planche": "icones/planche_001.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "potion_soin",
+  "palier": null,
+  "triangles": 482,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     196,
+     70,
+     76
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     250,
+     232,
+     208
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_soin_sup": {
+  "nom": "Potion de soin supérieure",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "potion_soin_sup",
+  "planche": "icones/planche_001.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "potion_soin_sup",
+  "palier": null,
+  "triangles": 486,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     180,
+     59,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     154,
+     66,
+     60
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   }
+  ]
+ },
+ "pain_cuit": {
+  "nom": "Pain cuit",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "pain_cuit",
+  "planche": "icones/planche_001.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "pain_cuit",
+  "palier": null,
+  "triangles": 416,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     198,
+     142,
+     82
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     246,
+     222,
+     164
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     218,
+     180,
+     99
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "ragout": {
+  "nom": "Ragoût",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "ragout",
+  "planche": "icones/planche_001.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "ragout",
+  "palier": null,
+  "triangles": 828,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     164,
+     95,
+     60
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     220,
+     149,
+     79
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_soin_majeure": {
+  "nom": "Potion de soin majeure",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "potion_soin_majeure",
+  "planche": "icones/planche_001.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "potion_soin_majeure",
+  "palier": null,
+  "triangles": 834,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     160,
+     50,
+     64
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     214,
+     170,
+     80
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     250,
+     226,
+     190
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "elixir_vital": {
+  "nom": "Élixir vital",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "elixir_vital",
+  "planche": "icones/planche_001.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "elixir_vital",
+  "palier": null,
+  "triangles": 504,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     201,
+     64,
+     87
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     97,
+     151,
+     104
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "panacee": {
+  "nom": "Panacée",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "panacee",
+  "planche": "icones/planche_001.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "panacee",
+  "palier": null,
+  "triangles": 634,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     249,
+     213,
+     109
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     244,
+     244,
+     250
+    ],
+    "fini": "brillant"
+   }
+  ]
+ },
+ "festin": {
+  "nom": "Festin",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "festin",
+  "planche": "icones/planche_001.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "festin",
+  "palier": null,
+  "triangles": 888,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     112,
+     68
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     222,
+     177,
+     105
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "banquet": {
+  "nom": "Banquet",
+  "modele": "modeles/consommables_base_01.glb",
+  "noeud": "banquet",
+  "planche": "icones/planche_001.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "banquet",
+  "palier": null,
+  "triangles": 878,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     165,
+     80,
+     62
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     246,
+     214,
+     130
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_sauge_des_rives": {
+  "nom": "Potion de sauge des rives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_sauge_des_rives",
+  "planche": "icones/planche_001.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 478,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     126,
+     168,
+     130
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     168,
+     190,
+     150
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_sauge_des_brumes": {
+  "nom": "Potion de sauge des brumes",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_sauge_des_brumes",
+  "planche": "icones/planche_001.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "fiole_carree",
+  "palier": 2,
+  "triangles": 528,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     126,
+     168,
+     130
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     168,
+     190,
+     150
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_menthe_des_salines": {
+  "nom": "Potion de menthe des salines",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_menthe_des_salines",
+  "planche": "icones/planche_001.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 494,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     90,
+     165,
+     151
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     88,
+     146,
+     94
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_menthe_des_cendres_vives": {
+  "nom": "Potion de menthe des cendres vives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_menthe_des_cendres_vives",
+  "planche": "icones/planche_001.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "flacon_ailes",
+  "palier": 6,
+  "triangles": 676,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     90,
+     165,
+     151
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     88,
+     146,
+     94
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_thym_de_la_sylve_grise": {
+  "nom": "Potion de thym de la sylve grise",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_thym_de_la_sylve_grise",
+  "planche": "icones/planche_001.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "fiole_haute",
+  "palier": 1,
+  "triangles": 506,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     169,
+     150,
+     82
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     154,
+     66,
+     60
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     128,
+     137,
+     94
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_romarin_des_brumes": {
+  "nom": "Potion de romarin des brumes",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_romarin_des_brumes",
+  "planche": "icones/planche_001.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "fiole_carree",
+  "palier": 2,
+  "triangles": 600,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     88,
+     126,
+     146
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     68,
+     106,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_romarin_de_la_couronne_blanche": {
+  "nom": "Potion de romarin de la couronne blanche",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_romarin_de_la_couronne_blanche",
+  "planche": "icones/planche_001.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "flacon_cage",
+  "palier": 5,
+  "triangles": 790,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     88,
+     126,
+     146
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     68,
+     106,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_camomille_du_col_noir": {
+  "nom": "Potion de camomille du col noir",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_camomille_du_col_noir",
+  "planche": "icones/planche_002.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "flacon_goutte",
+  "palier": 3,
+  "triangles": 724,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     227,
+     194,
+     90
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     250,
+     246,
+     226
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_camomille_des_salines": {
+  "nom": "Potion de camomille des salines",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_camomille_des_salines",
+  "planche": "icones/planche_002.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 622,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     227,
+     194,
+     90
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     250,
+     246,
+     226
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_valeriane_des_sables_runiques": {
+  "nom": "Potion de valériane des sables runiques",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_valeriane_des_sables_runiques",
+  "planche": "icones/planche_002.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "flacon_hexagone",
+  "palier": 4,
+  "triangles": 470,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     195,
+     134,
+     169
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     240,
+     200,
+     214
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_achillee_de_la_couronne_blanche": {
+  "nom": "Potion de achillée de la couronne blanche",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_achillee_de_la_couronne_blanche",
+  "planche": "icones/planche_002.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "flacon_cage",
+  "palier": 5,
+  "triangles": 890,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     214,
+     190,
+     150
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     248,
+     240,
+     220
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_achillee_des_rives": {
+  "nom": "Potion de achillée des rives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_achillee_des_rives",
+  "planche": "icones/planche_002.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 650,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     214,
+     190,
+     150
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     248,
+     240,
+     220
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_plantain_des_cendres_vives": {
+  "nom": "Potion de plantain des cendres vives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_plantain_des_cendres_vives",
+  "planche": "icones/planche_002.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "flacon_ailes",
+  "palier": 6,
+  "triangles": 844,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     131,
+     145,
+     83
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     176,
+     146,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_plantain_du_col_noir": {
+  "nom": "Potion de plantain du col noir",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_plantain_du_col_noir",
+  "planche": "icones/planche_002.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "flacon_goutte",
+  "palier": 3,
+  "triangles": 764,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     131,
+     145,
+     83
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     176,
+     146,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_ortie_de_l_antique_couronne": {
+  "nom": "Potion de ortie de l'antique couronne",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_ortie_de_l_antique_couronne",
+  "planche": "icones/planche_002.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "flacon_couronne",
+  "palier": 7,
+  "triangles": 830,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     83,
+     129,
+     77
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     98,
+     140,
+     81
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_millepertuis_des_rives": {
+  "nom": "Potion de millepertuis des rives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_millepertuis_des_rives",
+  "planche": "icones/planche_002.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 634,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     211,
+     132,
+     72
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     199,
+     77
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_millepertuis_des_brumes": {
+  "nom": "Potion de millepertuis des brumes",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_millepertuis_des_brumes",
+  "planche": "icones/planche_002.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "fiole_carree",
+  "palier": 2,
+  "triangles": 684,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     211,
+     132,
+     72
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     199,
+     77
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_consoude_des_salines": {
+  "nom": "Potion de consoude des salines",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_consoude_des_salines",
+  "planche": "icones/planche_002.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 564,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     133,
+     110,
+     170
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     155,
+     125,
+     184
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_consoude_des_cendres_vives": {
+  "nom": "Potion de consoude des cendres vives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_consoude_des_cendres_vives",
+  "planche": "icones/planche_002.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "flacon_ailes",
+  "palier": 6,
+  "triangles": 746,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     133,
+     110,
+     170
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     155,
+     125,
+     184
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_bardane_de_la_sylve_grise": {
+  "nom": "Potion de bardane de la sylve grise",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_bardane_de_la_sylve_grise",
+  "planche": "icones/planche_002.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "fiole_haute",
+  "palier": 1,
+  "triangles": 546,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     150,
+     100,
+     90
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     154,
+     66,
+     60
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     153,
+     90,
+     128
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_gentiane_des_brumes": {
+  "nom": "Potion de gentiane des brumes",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_gentiane_des_brumes",
+  "planche": "icones/planche_002.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "fiole_carree",
+  "palier": 2,
+  "triangles": 614,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     89,
+     107,
+     165
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     99,
+     116,
+     179
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_gentiane_de_la_couronne_blanche": {
+  "nom": "Potion de gentiane de la couronne blanche",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_gentiane_de_la_couronne_blanche",
+  "planche": "icones/planche_002.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "flacon_cage",
+  "palier": 5,
+  "triangles": 804,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     89,
+     107,
+     165
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     99,
+     116,
+     179
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_arnica_du_col_noir": {
+  "nom": "Potion de arnica du col noir",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_arnica_du_col_noir",
+  "planche": "icones/planche_002.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "flacon_goutte",
+  "palier": 3,
+  "triangles": 724,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     223,
+     157,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     231,
+     179,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_arnica_des_salines": {
+  "nom": "Potion de arnica des salines",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_arnica_des_salines",
+  "planche": "icones/planche_003.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 622,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     223,
+     157,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     231,
+     179,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_lavande_des_sables_runiques": {
+  "nom": "Potion de lavande des sables runiques",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_lavande_des_sables_runiques",
+  "planche": "icones/planche_003.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "flacon_hexagone",
+  "palier": 4,
+  "triangles": 482,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     153,
+     132,
+     203
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     142,
+     118,
+     183
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_melisse_de_la_couronne_blanche": {
+  "nom": "Potion de mélisse de la couronne blanche",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_melisse_de_la_couronne_blanche",
+  "planche": "icones/planche_003.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "flacon_cage",
+  "palier": 5,
+  "triangles": 734,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     160,
+     185,
+     110
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     144,
+     173,
+     102
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_melisse_des_rives": {
+  "nom": "Potion de mélisse des rives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_melisse_des_rives",
+  "planche": "icones/planche_003.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 494,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     160,
+     185,
+     110
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     144,
+     173,
+     102
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_verveine_des_cendres_vives": {
+  "nom": "Potion de verveine des cendres vives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_verveine_des_cendres_vives",
+  "planche": "icones/planche_003.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "flacon_ailes",
+  "palier": 6,
+  "triangles": 844,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     190,
+     170,
+     220
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     200,
+     180,
+     230
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_verveine_du_col_noir": {
+  "nom": "Potion de verveine du col noir",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_verveine_du_col_noir",
+  "planche": "icones/planche_003.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "flacon_goutte",
+  "palier": 3,
+  "triangles": 764,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     190,
+     170,
+     220
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     200,
+     180,
+     230
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_reine_des_pres_de_l_antique_couronne": {
+  "nom": "Potion de reine-des-prés de l'antique couronne",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_reine_des_pres_de_l_antique_couronne",
+  "planche": "icones/planche_003.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "flacon_couronne",
+  "palier": 7,
+  "triangles": 830,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     226,
+     214,
+     170
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     246,
+     234,
+     190
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_pissenlit_des_rives": {
+  "nom": "Potion de pissenlit des rives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_pissenlit_des_rives",
+  "planche": "icones/planche_003.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 574,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     233,
+     204,
+     77
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     237,
+     213,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_pissenlit_des_brumes": {
+  "nom": "Potion de pissenlit des brumes",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_pissenlit_des_brumes",
+  "planche": "icones/planche_003.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "fiole_carree",
+  "palier": 2,
+  "triangles": 624,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     233,
+     204,
+     77
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     237,
+     213,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_trefle_des_salines": {
+  "nom": "Potion de trèfle des salines",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_trefle_des_salines",
+  "planche": "icones/planche_003.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 550,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     102,
+     159,
+     109
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     92,
+     140,
+     87
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_trefle_des_cendres_vives": {
+  "nom": "Potion de trèfle des cendres vives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_trefle_des_cendres_vives",
+  "planche": "icones/planche_003.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "flacon_ailes",
+  "palier": 6,
+  "triangles": 732,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     102,
+     159,
+     109
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     92,
+     140,
+     87
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_fougere_de_la_sylve_grise": {
+  "nom": "Potion de fougère de la sylve grise",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_fougere_de_la_sylve_grise",
+  "planche": "icones/planche_003.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "fiole_haute",
+  "palier": 1,
+  "triangles": 514,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     58,
+     102,
+     89
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     154,
+     66,
+     60
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     81,
+     124,
+     80
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_ail_des_ours_des_brumes": {
+  "nom": "Potion de ail des ours des brumes",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_ail_des_ours_des_brumes",
+  "planche": "icones/planche_003.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "fiole_carree",
+  "palier": 2,
+  "triangles": 624,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     196,
+     220,
+     170
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     248,
+     250,
+     236
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_ail_des_ours_de_la_couronne_blanche": {
+  "nom": "Potion de ail des ours de la couronne blanche",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_ail_des_ours_de_la_couronne_blanche",
+  "planche": "icones/planche_003.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "flacon_cage",
+  "palier": 5,
+  "triangles": 814,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     196,
+     220,
+     170
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     248,
+     250,
+     236
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_belladone_du_col_noir": {
+  "nom": "Potion de belladone du col noir",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_belladone_du_col_noir",
+  "planche": "icones/planche_003.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "flacon_goutte",
+  "palier": 3,
+  "triangles": 644,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     89,
+     58,
+     102
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     47,
+     37,
+     58
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_belladone_des_salines": {
+  "nom": "Potion de belladone des salines",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_belladone_des_salines",
+  "planche": "icones/planche_003.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 542,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     89,
+     58,
+     102
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     47,
+     37,
+     58
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_digitale_des_sables_runiques": {
+  "nom": "Potion de digitale des sables runiques",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_digitale_des_sables_runiques",
+  "planche": "icones/planche_004.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "flacon_hexagone",
+  "palier": 4,
+  "triangles": 384,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     183,
+     105,
+     146
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     201,
+     126,
+     166
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_aconit_de_la_couronne_blanche": {
+  "nom": "Potion de aconit de la couronne blanche",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_aconit_de_la_couronne_blanche",
+  "planche": "icones/planche_004.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "flacon_cage",
+  "palier": 5,
+  "triangles": 748,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     88,
+     80,
+     136
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     103,
+     94,
+     155
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_aconit_des_rives": {
+  "nom": "Potion de aconit des rives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_aconit_des_rives",
+  "planche": "icones/planche_004.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 662,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     88,
+     80,
+     136
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     103,
+     94,
+     155
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_mandragore_des_cendres_vives": {
+  "nom": "Potion de mandragore des cendres vives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_mandragore_des_cendres_vives",
+  "planche": "icones/planche_004.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "flacon_ailes",
+  "palier": 6,
+  "triangles": 722,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     147,
+     87,
+     61
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     200,
+     156,
+     100
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_mandragore_du_col_noir": {
+  "nom": "Potion de mandragore du col noir",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_mandragore_du_col_noir",
+  "planche": "icones/planche_004.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "flacon_goutte",
+  "palier": 3,
+  "triangles": 642,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     147,
+     87,
+     61
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     200,
+     156,
+     100
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_lotus_de_l_antique_couronne": {
+  "nom": "Potion de lotus de l'antique couronne",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_lotus_de_l_antique_couronne",
+  "planche": "icones/planche_004.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "flacon_couronne",
+  "palier": 7,
+  "triangles": 882,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     149,
+     172
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     250,
+     190,
+     210
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_sang_de_dragon_herbe_des_rives": {
+  "nom": "Potion de sang-de-dragon (herbe) des rives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_sang_de_dragon_herbe_des_rives",
+  "planche": "icones/planche_004.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 558,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     162,
+     52,
+     56
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     190,
+     75,
+     65
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_sang_de_dragon_herbe_des_brumes": {
+  "nom": "Potion de sang-de-dragon (herbe) des brumes",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_sang_de_dragon_herbe_des_brumes",
+  "planche": "icones/planche_004.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "fiole_carree",
+  "palier": 2,
+  "triangles": 608,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     162,
+     52,
+     56
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     190,
+     75,
+     65
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "potion_mousse_luisante_des_salines": {
+  "nom": "Potion de mousse luisante des salines",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_mousse_luisante_des_salines",
+  "planche": "icones/planche_004.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "fiole_ronde",
+  "palier": 0,
+  "triangles": 614,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     128,
+     210,
+     179
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     156,
+     104
+    ],
+    "fini": "mat"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     143,
+     225,
+     171
+    ],
+    "fini": "lueur"
+   }
+  ]
+ },
+ "potion_mousse_luisante_des_cendres_vives": {
+  "nom": "Potion de mousse luisante des cendres vives",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_mousse_luisante_des_cendres_vives",
+  "planche": "icones/planche_004.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "flacon_ailes",
+  "palier": 6,
+  "triangles": 796,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     128,
+     210,
+     179
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     143,
+     225,
+     171
+    ],
+    "fini": "lueur"
+   }
+  ]
+ },
+ "potion_lichen_des_cimes_de_la_sylve_grise": {
+  "nom": "Potion de lichen des cimes de la sylve grise",
+  "modele": "modeles/consommables_potions_01.glb",
+  "noeud": "potion_lichen_des_cimes_de_la_sylve_grise",
+  "planche": "icones/planche_004.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "fiole_haute",
+  "palier": 1,
+  "triangles": 602,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     160,
+     200,
+     214
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     154,
+     66,
+     60
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     196,
+     214,
+     196
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_cepe": {
+  "nom": "Poêlée de cèpe",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_cepe",
+  "planche": "icones/planche_004.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "poelee_fonte",
+  "palier": 1,
+  "triangles": 706,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     147,
+     100,
+     62
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     232,
+     214,
+     172
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_girolle": {
+  "nom": "Poêlée de girolle",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_girolle",
+  "planche": "icones/planche_004.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "poelee_cuivre",
+  "palier": 6,
+  "triangles": 800,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     226,
+     177,
+     71
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     232,
+     195,
+     97
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_morille": {
+  "nom": "Poêlée de morille",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_morille",
+  "planche": "icones/planche_004.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "poelee_fonte",
+  "palier": 2,
+  "triangles": 716,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     149,
+     117,
+     72
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     226,
+     208,
+     166
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_truffe": {
+  "nom": "Poêlée de truffe",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_truffe",
+  "planche": "icones/planche_004.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "poelee_cuivre",
+  "palier": 7,
+  "triangles": 852,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     66,
+     50,
+     44
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     186,
+     166,
+     140
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_chanterelle": {
+  "nom": "Poêlée de chanterelle",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_chanterelle",
+  "planche": "icones/planche_004.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "poelee_fonte",
+  "palier": 3,
+  "triangles": 882,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     154,
+     72
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     240,
+     200,
+     104
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_amanite_tue_mouches": {
+  "nom": "Poêlée de amanite tue-mouches",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_amanite_tue_mouches",
+  "planche": "icones/planche_005.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "poelee_fonte",
+  "palier": 0,
+  "triangles": 758,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     201,
+     69,
+     64
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     246,
+     240,
+     224
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_pied_de_mouton": {
+  "nom": "Poêlée de pied-de-mouton",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_pied_de_mouton",
+  "planche": "icones/planche_005.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "poelee_cuivre",
+  "palier": 4,
+  "triangles": 712,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     188,
+     134
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     242,
+     224,
+     188
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_trompette_de_la_mort": {
+  "nom": "Poêlée de trompette de la mort",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_trompette_de_la_mort",
+  "planche": "icones/planche_005.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "poelee_fonte",
+  "palier": 0,
+  "triangles": 686,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     58,
+     50,
+     58
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     110,
+     100,
+     104
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_champignon_luisant": {
+  "nom": "Poêlée de champignon luisant",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_champignon_luisant",
+  "planche": "icones/planche_005.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "poelee_cuivre",
+  "palier": 5,
+  "triangles": 692,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     119,
+     204,
+     169
+    ],
+    "fini": "lueur"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     232,
+     214
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_champignon_des_cavernes": {
+  "nom": "Poêlée de champignon des cavernes",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_champignon_des_cavernes",
+  "planche": "icones/planche_005.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "poelee_fonte",
+  "palier": 1,
+  "triangles": 646,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     172,
+     168,
+     196
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     214,
+     208,
+     224
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_bolet_pourpre": {
+  "nom": "Poêlée de bolet pourpre",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_bolet_pourpre",
+  "planche": "icones/planche_005.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "poelee_cuivre",
+  "palier": 6,
+  "triangles": 756,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     117,
+     62,
+     93
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     226,
+     172,
+     130
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_oreille_de_brume": {
+  "nom": "Poêlée de oreille de brume",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_oreille_de_brume",
+  "planche": "icones/planche_005.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "poelee_fonte",
+  "palier": 2,
+  "triangles": 846,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     160,
+     186,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     216,
+     224
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_champignon_de_cendre": {
+  "nom": "Poêlée de champignon de cendre",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_champignon_de_cendre",
+  "planche": "icones/planche_005.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "poelee_cuivre",
+  "palier": 7,
+  "triangles": 830,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     100,
+     104
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     225,
+     135,
+     75
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_mycelium_ancien": {
+  "nom": "Poêlée de mycélium ancien",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_mycelium_ancien",
+  "planche": "icones/planche_005.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "poelee_fonte",
+  "palier": 3,
+  "triangles": 862,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     180,
+     224,
+     200
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     226,
+     218,
+     190
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_lycoperdon": {
+  "nom": "Poêlée de lycoperdon",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_lycoperdon",
+  "planche": "icones/planche_005.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "poelee_fonte",
+  "palier": 0,
+  "triangles": 842,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     238,
+     228,
+     200
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     160,
+     132,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_coulemelle": {
+  "nom": "Poêlée de coulemelle",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_coulemelle",
+  "planche": "icones/planche_005.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "poelee_cuivre",
+  "palier": 4,
+  "triangles": 880,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     198,
+     162,
+     118
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     232,
+     218,
+     190
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_pleurote": {
+  "nom": "Poêlée de pleurote",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_pleurote",
+  "planche": "icones/planche_005.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "poelee_fonte",
+  "palier": 0,
+  "triangles": 746,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     158,
+     148,
+     156
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     232,
+     224,
+     208
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_vesse_de_loup": {
+  "nom": "Poêlée de vesse-de-loup",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_vesse_de_loup",
+  "planche": "icones/planche_005.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "poelee_cuivre",
+  "palier": 5,
+  "triangles": 688,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     234,
+     226
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     150,
+     122,
+     92
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_russule": {
+  "nom": "Poêlée de russule",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_russule",
+  "planche": "icones/planche_005.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "poelee_fonte",
+  "palier": 1,
+  "triangles": 682,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     204,
+     85,
+     107
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     246,
+     236,
+     220
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_poele_champignon_cristallin": {
+  "nom": "Poêlée de champignon cristallin",
+  "modele": "modeles/consommables_poelees_01.glb",
+  "noeud": "plat_poele_champignon_cristallin",
+  "planche": "icones/planche_005.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "poelee_cuivre",
+  "palier": 6,
+  "triangles": 896,
+  "parties": [
+   {
+    "partie": "C",
+    "rgb": [
+     187,
+     117,
+     84
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "A",
+    "rgb": [
+     158,
+     203,
+     235
+    ],
+    "fini": "lueur"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     214,
+     232,
+     250
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_carotte": {
+  "nom": "Soupe de carotte",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_carotte",
+  "planche": "icones/planche_005.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "soupe_bol_bois",
+  "palier": 0,
+  "triangles": 830,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     222,
+     142,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     98,
+     136,
+     80
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_navet": {
+  "nom": "Soupe de navet",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_navet",
+  "planche": "icones/planche_006.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "soupe_bol_bois",
+  "palier": 0,
+  "triangles": 538,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     232,
+     220,
+     180
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     145,
+     97,
+     145
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_poireau": {
+  "nom": "Soupe de poireau",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_poireau",
+  "planche": "icones/planche_006.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "soupe_bol_bois",
+  "palier": 0,
+  "triangles": 764,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     165,
+     184,
+     120
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     90,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_oignon": {
+  "nom": "Soupe de oignon",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_oignon",
+  "planche": "icones/planche_006.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "soupe_bol_bois",
+  "palier": 0,
+  "triangles": 710,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     209,
+     162,
+     92
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     210,
+     150
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_ail": {
+  "nom": "Soupe de ail",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_ail",
+  "planche": "icones/planche_006.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 638,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     226,
+     208,
+     150
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     180,
+     130,
+     160
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_chou": {
+  "nom": "Soupe de chou",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_chou",
+  "planche": "icones/planche_006.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 496,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     172,
+     188,
+     127
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     206,
+     222,
+     160
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_betterave": {
+  "nom": "Soupe de betterave",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_betterave",
+  "planche": "icones/planche_006.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 682,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     138,
+     68,
+     93
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     174,
+     68,
+     84
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_radis": {
+  "nom": "Soupe de radis",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_radis",
+  "planche": "icones/planche_006.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 568,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     230,
+     150,
+     150
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     107,
+     146,
+     88
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_courge": {
+  "nom": "Soupe de courge",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_courge",
+  "planche": "icones/planche_006.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "soupe_ecuelle",
+  "palier": 2,
+  "triangles": 710,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     167,
+     103,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     215,
+     176,
+     82
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     107,
+     114,
+     71
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_potiron": {
+  "nom": "Soupe de potiron",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_potiron",
+  "planche": "icones/planche_006.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "soupe_ecuelle",
+  "palier": 2,
+  "triangles": 728,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     167,
+     103,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     216,
+     128,
+     68
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     97,
+     104,
+     63
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_pomme_de_terre": {
+  "nom": "Soupe de pomme de terre",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_pomme_de_terre",
+  "planche": "icones/planche_006.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "soupe_ecuelle",
+  "palier": 2,
+  "triangles": 688,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     167,
+     103,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     222,
+     196,
+     130
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     149,
+     113,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_panais": {
+  "nom": "Soupe de panais",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_panais",
+  "planche": "icones/planche_006.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "soupe_ecuelle",
+  "palier": 2,
+  "triangles": 706,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     167,
+     103,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     226,
+     208,
+     160
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     105,
+     139,
+     85
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_celeri": {
+  "nom": "Soupe de céleri",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_celeri",
+  "planche": "icones/planche_006.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "soupe_ecuelle",
+  "palier": 3,
+  "triangles": 826,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     167,
+     103,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     186,
+     197,
+     135
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     106,
+     143,
+     82
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_haricot": {
+  "nom": "Soupe de haricot",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_haricot",
+  "planche": "icones/planche_006.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "soupe_ecuelle",
+  "palier": 3,
+  "triangles": 838,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     167,
+     103,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     143,
+     157,
+     98
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     222,
+     200,
+     140
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_pois": {
+  "nom": "Soupe de pois",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_pois",
+  "planche": "icones/planche_006.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "soupe_ecuelle",
+  "palier": 3,
+  "triangles": 852,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     167,
+     103,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     129,
+     159,
+     92
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     153,
+     181,
+     109
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_lentille": {
+  "nom": "Soupe de lentille",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_lentille",
+  "planche": "icones/planche_006.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 4,
+  "triangles": 890,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     166,
+     115,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     200,
+     144,
+     87
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_feve": {
+  "nom": "Soupe de fève",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_feve",
+  "planche": "icones/planche_006.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 4,
+  "triangles": 714,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     152,
+     161,
+     102
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     183,
+     191,
+     128
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_aubergine": {
+  "nom": "Soupe de aubergine",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_aubergine",
+  "planche": "icones/planche_007.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 4,
+  "triangles": 742,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     150,
+     108,
+     112
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     99,
+     124,
+     80
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_poivron": {
+  "nom": "Soupe de poivron",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_poivron",
+  "planche": "icones/planche_007.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 4,
+  "triangles": 874,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     203,
+     100,
+     70
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     100,
+     129,
+     77
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_tomate": {
+  "nom": "Soupe de tomate",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_tomate",
+  "planche": "icones/planche_007.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 5,
+  "triangles": 846,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     202,
+     81,
+     68
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     88,
+     119,
+     69
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_concombre": {
+  "nom": "Soupe de concombre",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_concombre",
+  "planche": "icones/planche_007.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 5,
+  "triangles": 894,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     190,
+     219,
+     157
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     214,
+     232,
+     180
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_epinard": {
+  "nom": "Soupe de épinard",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_epinard",
+  "planche": "icones/planche_007.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 5,
+  "triangles": 898,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     85,
+     120,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     105,
+     139,
+     85
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_laitue": {
+  "nom": "Soupe de laitue",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_laitue",
+  "planche": "icones/planche_007.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "soupe_bol_sur_pied",
+  "palier": 5,
+  "triangles": 854,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     177,
+     200,
+     136
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     195,
+     216,
+     146
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_artichaut": {
+  "nom": "Soupe de artichaut",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_artichaut",
+  "planche": "icones/planche_007.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "soupe_soupiere",
+  "palier": 6,
+  "triangles": 792,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     159,
+     162,
+     110
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     148,
+     103,
+     130
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_asperge": {
+  "nom": "Soupe de asperge",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_asperge",
+  "planche": "icones/planche_007.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 686,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     169,
+     187,
+     121
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     140,
+     110,
+     150
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_fenouil": {
+  "nom": "Soupe de fenouil",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_fenouil",
+  "planche": "icones/planche_007.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 642,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     210,
+     220,
+     164
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     123,
+     156,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_topinambour": {
+  "nom": "Soupe de topinambour",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_topinambour",
+  "planche": "icones/planche_007.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 600,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     178,
+     130
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     231,
+     198,
+     91
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_patate_douce": {
+  "nom": "Soupe de patate douce",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_patate_douce",
+  "planche": "icones/planche_007.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 576,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     213,
+     134,
+     82
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     222,
+     148,
+     84
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_salsifis": {
+  "nom": "Soupe de salsifis",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_salsifis",
+  "planche": "icones/planche_007.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 636,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     204,
+     190,
+     150
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     130,
+     152,
+     99
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_soupe_rutabaga": {
+  "nom": "Soupe de rutabaga",
+  "modele": "modeles/consommables_soupes_01.glb",
+  "noeud": "plat_soupe_rutabaga",
+  "planche": "icones/planche_007.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "soupe_bol_bois",
+  "palier": 1,
+  "triangles": 682,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     225,
+     184,
+     100
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     132,
+     83,
+     118
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_pomme_des_rives": {
+  "nom": "Tarte : pomme des rives",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_pomme_des_rives",
+  "planche": "icones/planche_007.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 480,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     194,
+     73,
+     69
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_poire_des_salines": {
+  "nom": "Tarte : poire des salines",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_poire_des_salines",
+  "planche": "icones/planche_007.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 480,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     199,
+     192,
+     84
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_prune_de_la_sylve_grise": {
+  "nom": "Tarte : prune de la sylve grise",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_prune_de_la_sylve_grise",
+  "planche": "icones/planche_007.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "tarte_galette",
+  "palier": 1,
+  "triangles": 532,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     107,
+     70,
+     119
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_cerise_des_brumes": {
+  "nom": "Tarte : cerise des brumes",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_cerise_des_brumes",
+  "planche": "icones/planche_008.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "tarte_cannelee",
+  "palier": 2,
+  "triangles": 696,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     166,
+     49,
+     67
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_peche_du_col_noir": {
+  "nom": "Tarte : pêche du col noir",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_peche_du_col_noir",
+  "planche": "icones/planche_008.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "tarte_cannelee",
+  "palier": 3,
+  "triangles": 740,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     242,
+     153,
+     109
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_abricot_des_sables_runiques": {
+  "nom": "Tarte : abricot des sables runiques",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_abricot_des_sables_runiques",
+  "planche": "icones/planche_008.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "tarte_croisillons",
+  "palier": 4,
+  "triangles": 748,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     227,
+     165,
+     75
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_raisin_de_la_couronne_blanche": {
+  "nom": "Tarte : raisin de la couronne blanche",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_raisin_de_la_couronne_blanche",
+  "planche": "icones/planche_008.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "tarte_croisillons",
+  "palier": 5,
+  "triangles": 876,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     115,
+     74,
+     121
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_figue_des_cendres_vives": {
+  "nom": "Tarte : figue des cendres vives",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_figue_des_cendres_vives",
+  "planche": "icones/planche_008.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "tarte_sur_pied",
+  "palier": 6,
+  "triangles": 846,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     95,
+     58,
+     88
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_datte_de_l_antique_couronne": {
+  "nom": "Tarte : datte de l'antique couronne",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_datte_de_l_antique_couronne",
+  "planche": "icones/planche_008.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "tarte_sur_pied",
+  "palier": 7,
+  "triangles": 862,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     133,
+     82,
+     52
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_orange_des_rives": {
+  "nom": "Tarte : orange des rives",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_orange_des_rives",
+  "planche": "icones/planche_008.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 610,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     226,
+     151,
+     68
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_citron_des_salines": {
+  "nom": "Tarte : citron des salines",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_citron_des_salines",
+  "planche": "icones/planche_008.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 642,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     234,
+     212,
+     82
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_grenade_de_la_sylve_grise": {
+  "nom": "Tarte : grenade de la sylve grise",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_grenade_de_la_sylve_grise",
+  "planche": "icones/planche_008.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "tarte_galette",
+  "palier": 1,
+  "triangles": 548,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     177,
+     58,
+     74
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_mure_des_brumes": {
+  "nom": "Tarte : mûre des brumes",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_mure_des_brumes",
+  "planche": "icones/planche_008.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "tarte_cannelee",
+  "palier": 2,
+  "triangles": 888,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     51,
+     34,
+     56
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_framboise_du_col_noir": {
+  "nom": "Tarte : framboise du col noir",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_framboise_du_col_noir",
+  "planche": "icones/planche_008.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "tarte_cannelee",
+  "palier": 3,
+  "triangles": 874,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     171,
+     87,
+     109
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_myrtille_des_sables_runiques": {
+  "nom": "Tarte : myrtille des sables runiques",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_myrtille_des_sables_runiques",
+  "planche": "icones/planche_008.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "tarte_croisillons",
+  "palier": 4,
+  "triangles": 826,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     85,
+     94,
+     143
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_fraise_de_la_couronne_blanche": {
+  "nom": "Tarte : fraise de la couronne blanche",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_fraise_de_la_couronne_blanche",
+  "planche": "icones/planche_008.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "tarte_croisillons",
+  "palier": 5,
+  "triangles": 756,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     207,
+     69,
+     72
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_groseille_des_cendres_vives": {
+  "nom": "Tarte : groseille des cendres vives",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_groseille_des_cendres_vives",
+  "planche": "icones/planche_008.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "tarte_sur_pied",
+  "palier": 6,
+  "triangles": 746,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     217,
+     75,
+     75
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_cassis_de_l_antique_couronne": {
+  "nom": "Tarte : cassis de l'antique couronne",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_cassis_de_l_antique_couronne",
+  "planche": "icones/planche_008.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "tarte_sur_pied",
+  "palier": 7,
+  "triangles": 876,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     46,
+     33,
+     51
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_noix_des_rives": {
+  "nom": "Tarte : noix des rives",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_noix_des_rives",
+  "planche": "icones/planche_008.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 476,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     161,
+     115,
+     71
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_noisette_des_salines": {
+  "nom": "Tarte : noisette des salines",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_noisette_des_salines",
+  "planche": "icones/planche_009.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 604,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     171,
+     111,
+     67
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_chataigne_de_la_sylve_grise": {
+  "nom": "Tarte : châtaigne de la sylve grise",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_chataigne_de_la_sylve_grise",
+  "planche": "icones/planche_009.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "tarte_galette",
+  "palier": 1,
+  "triangles": 592,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     121,
+     70,
+     48
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_amande_des_brumes": {
+  "nom": "Tarte : amande des brumes",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_amande_des_brumes",
+  "planche": "icones/planche_009.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "tarte_cannelee",
+  "palier": 2,
+  "triangles": 656,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     158,
+     101
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_baie_de_genievre_du_col_noir": {
+  "nom": "Tarte : baie de genièvre du col noir",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_baie_de_genievre_du_col_noir",
+  "planche": "icones/planche_009.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "tarte_cannelee",
+  "palier": 3,
+  "triangles": 880,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     86,
+     95,
+     127
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_baie_de_sureau_des_sables_runiques": {
+  "nom": "Tarte : baie de sureau des sables runiques",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_baie_de_sureau_des_sables_runiques",
+  "planche": "icones/planche_009.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "tarte_croisillons",
+  "palier": 4,
+  "triangles": 850,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     63,
+     46,
+     77
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     242,
+     222,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_eglantine_de_la_couronne_blanche": {
+  "nom": "Tarte : églantine de la couronne blanche",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_eglantine_de_la_couronne_blanche",
+  "planche": "icones/planche_009.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "tarte_croisillons",
+  "palier": 5,
+  "triangles": 892,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     217,
+     102,
+     83
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_mirabelle_des_cendres_vives": {
+  "nom": "Tarte : mirabelle des cendres vives",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_mirabelle_des_cendres_vives",
+  "planche": "icones/planche_009.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "tarte_sur_pied",
+  "palier": 6,
+  "triangles": 894,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     235,
+     194,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_coing_de_l_antique_couronne": {
+  "nom": "Tarte : coing de l'antique couronne",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_coing_de_l_antique_couronne",
+  "planche": "icones/planche_009.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "tarte_sur_pied",
+  "palier": 7,
+  "triangles": 862,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     225,
+     172,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     226,
+     204,
+     88
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_melon_des_rives": {
+  "nom": "Tarte : melon des rives",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_melon_des_rives",
+  "planche": "icones/planche_009.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 804,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     237,
+     168,
+     100
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_pasteque_des_salines": {
+  "nom": "Tarte : pastèque des salines",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_pasteque_des_salines",
+  "planche": "icones/planche_009.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "tarte_galette",
+  "palier": 0,
+  "triangles": 604,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     214,
+     80,
+     90
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_tarte_kaki_de_la_sylve_grise": {
+  "nom": "Tarte : kaki de la sylve grise",
+  "modele": "modeles/consommables_tartes_01.glb",
+  "noeud": "plat_tarte_kaki_de_la_sylve_grise",
+  "planche": "icones/planche_009.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "tarte_galette",
+  "palier": 1,
+  "triangles": 536,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     220,
+     175,
+     105
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     223,
+     128,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     111,
+     132,
+     83
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_sanglier": {
+  "nom": "Rôti de sanglier",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_sanglier",
+  "planche": "icones/planche_009.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "roti_cotes",
+  "palier": 0,
+  "triangles": 682,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     136,
+     77,
+     58
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     240,
+     228,
+     196
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_sanglier": {
+  "nom": "Brochette de sanglier",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_sanglier",
+  "planche": "icones/planche_009.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "brochette_cotes",
+  "palier": 0,
+  "triangles": 380,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     136,
+     77,
+     58
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     240,
+     228,
+     196
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_cerf": {
+  "nom": "Rôti de cerf",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_cerf",
+  "planche": "icones/planche_009.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "roti_gigot",
+  "palier": 1,
+  "triangles": 740,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     139,
+     69,
+     57
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     178,
+     134,
+     87
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_cerf": {
+  "nom": "Brochette de cerf",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_cerf",
+  "planche": "icones/planche_009.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "brochette_gigot",
+  "palier": 1,
+  "triangles": 464,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     139,
+     69,
+     57
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     178,
+     134,
+     87
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_biche": {
+  "nom": "Rôti de biche",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_biche",
+  "planche": "icones/planche_009.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "roti_gigot",
+  "palier": 1,
+  "triangles": 708,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     155,
+     87,
+     66
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     196,
+     144,
+     97
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_biche": {
+  "nom": "Brochette de biche",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_biche",
+  "planche": "icones/planche_010.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "brochette_gigot",
+  "palier": 1,
+  "triangles": 408,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     155,
+     87,
+     66
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     196,
+     144,
+     97
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_lapin": {
+  "nom": "Rôti de lapin",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_lapin",
+  "planche": "icones/planche_010.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "roti_ficele",
+  "palier": 0,
+  "triangles": 658,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     201,
+     141,
+     92
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     222,
+     206,
+     184
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_lapin": {
+  "nom": "Brochette de lapin",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_lapin",
+  "planche": "icones/planche_010.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "brochette_ficele",
+  "palier": 0,
+  "triangles": 504,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     201,
+     141,
+     92
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     222,
+     206,
+     184
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_lievre": {
+  "nom": "Rôti de lièvre",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_lievre",
+  "planche": "icones/planche_010.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "roti_ficele",
+  "palier": 0,
+  "triangles": 658,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     169,
+     109,
+     74
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     164,
+     122,
+     82
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_lievre": {
+  "nom": "Brochette de lièvre",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_lievre",
+  "planche": "icones/planche_010.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "brochette_ficele",
+  "palier": 0,
+  "triangles": 504,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     169,
+     109,
+     74
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     164,
+     122,
+     82
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_renard_roux": {
+  "nom": "Rôti de renard roux",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_renard_roux",
+  "planche": "icones/planche_010.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "roti_ficele",
+  "palier": 1,
+  "triangles": 822,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     160,
+     89,
+     64
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     209,
+     122,
+     68
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_renard_roux": {
+  "nom": "Brochette de renard roux",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_renard_roux",
+  "planche": "icones/planche_010.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "brochette_ficele",
+  "palier": 1,
+  "triangles": 616,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     160,
+     89,
+     64
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     209,
+     122,
+     68
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_loup_gris": {
+  "nom": "Rôti de loup gris",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_loup_gris",
+  "planche": "icones/planche_010.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "roti_gigot",
+  "palier": 2,
+  "triangles": 804,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     119,
+     66,
+     53
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     130,
+     134,
+     142
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_loup_gris": {
+  "nom": "Brochette de loup gris",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_loup_gris",
+  "planche": "icones/planche_010.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "brochette_gigot",
+  "palier": 2,
+  "triangles": 532,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     119,
+     66,
+     53
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     130,
+     134,
+     142
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_ours_brun": {
+  "nom": "Rôti d'ours brun",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_ours_brun",
+  "planche": "icones/planche_010.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "roti_cotes",
+  "palier": 4,
+  "triangles": 796,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     105,
+     58,
+     44
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     218,
+     180
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_ours_brun": {
+  "nom": "Brochette d'ours brun",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_ours_brun",
+  "planche": "icones/planche_010.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "brochette_cotes",
+  "palier": 4,
+  "triangles": 792,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     105,
+     58,
+     44
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     218,
+     180
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_blaireau": {
+  "nom": "Rôti de blaireau",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_blaireau",
+  "planche": "icones/planche_010.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "roti_ficele",
+  "palier": 1,
+  "triangles": 822,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     146,
+     86,
+     66
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     70,
+     70,
+     74
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_blaireau": {
+  "nom": "Brochette de blaireau",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_blaireau",
+  "planche": "icones/planche_010.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "brochette_ficele",
+  "palier": 1,
+  "triangles": 616,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     146,
+     86,
+     66
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     70,
+     70,
+     74
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_chevre_sauvage": {
+  "nom": "Rôti de chèvre sauvage",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_chevre_sauvage",
+  "planche": "icones/planche_010.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "roti_gigot",
+  "palier": 1,
+  "triangles": 740,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     165,
+     99,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     206,
+     190,
+     160
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_chevre_sauvage": {
+  "nom": "Brochette de chèvre sauvage",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_chevre_sauvage",
+  "planche": "icones/planche_010.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "brochette_gigot",
+  "palier": 1,
+  "triangles": 452,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     165,
+     99,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     206,
+     190,
+     160
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_mouflon": {
+  "nom": "Rôti de mouflon",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_mouflon",
+  "planche": "icones/planche_010.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "roti_gigot",
+  "palier": 2,
+  "triangles": 756,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     147,
+     84,
+     61
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     172,
+     140,
+     100
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_mouflon": {
+  "nom": "Brochette de mouflon",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_mouflon",
+  "planche": "icones/planche_011.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "brochette_gigot",
+  "palier": 2,
+  "triangles": 704,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     147,
+     84,
+     61
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     172,
+     140,
+     100
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_bouquetin": {
+  "nom": "Rôti de bouquetin",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_bouquetin",
+  "planche": "icones/planche_011.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "roti_gigot",
+  "palier": 3,
+  "triangles": 720,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     138,
+     76,
+     60
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     120,
+     96,
+     70
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_bouquetin": {
+  "nom": "Brochette de bouquetin",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_bouquetin",
+  "planche": "icones/planche_011.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "brochette_gigot",
+  "palier": 3,
+  "triangles": 836,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     138,
+     76,
+     60
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     120,
+     96,
+     70
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_daim": {
+  "nom": "Rôti de daim",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_daim",
+  "planche": "icones/planche_011.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "roti_cotes",
+  "palier": 1,
+  "triangles": 736,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     157,
+     81,
+     67
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     224,
+     196,
+     150
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_daim": {
+  "nom": "Brochette de daim",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_daim",
+  "planche": "icones/planche_011.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "brochette_cotes",
+  "palier": 1,
+  "triangles": 464,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     157,
+     81,
+     67
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     224,
+     196,
+     150
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_elan": {
+  "nom": "Rôti d'élan",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_elan",
+  "planche": "icones/planche_011.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "roti_cotes",
+  "palier": 3,
+  "triangles": 826,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     120,
+     62,
+     50
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     149,
+     109,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_elan": {
+  "nom": "Brochette d'élan",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_elan",
+  "planche": "icones/planche_011.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "brochette_cotes",
+  "palier": 3,
+  "triangles": 848,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     120,
+     62,
+     50
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     149,
+     109,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_bison": {
+  "nom": "Rôti de bison",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_bison",
+  "planche": "icones/planche_011.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "roti_cotes",
+  "palier": 3,
+  "triangles": 798,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     110,
+     56,
+     45
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     64,
+     52,
+     46
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_bison": {
+  "nom": "Brochette de bison",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_bison",
+  "planche": "icones/planche_011.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "brochette_cotes",
+  "palier": 3,
+  "triangles": 816,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     110,
+     56,
+     45
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     64,
+     52,
+     46
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_aurochs": {
+  "nom": "Rôti d'aurochs",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_aurochs",
+  "planche": "icones/planche_011.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "roti_cotes",
+  "palier": 4,
+  "triangles": 832,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     99,
+     47,
+     41
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     236,
+     222,
+     190
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_aurochs": {
+  "nom": "Brochette d'aurochs",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_aurochs",
+  "planche": "icones/planche_011.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "brochette_cotes",
+  "palier": 4,
+  "triangles": 876,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     99,
+     47,
+     41
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     236,
+     222,
+     190
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_mouton_sauvage": {
+  "nom": "Rôti de mouton sauvage",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_mouton_sauvage",
+  "planche": "icones/planche_011.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "roti_gigot",
+  "palier": 1,
+  "triangles": 860,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     173,
+     106,
+     76
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     224,
+     204
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_mouton_sauvage": {
+  "nom": "Brochette de mouton sauvage",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_mouton_sauvage",
+  "planche": "icones/planche_011.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "brochette_gigot",
+  "palier": 1,
+  "triangles": 596,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     173,
+     106,
+     76
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     224,
+     204
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_cheval_sauvage": {
+  "nom": "Rôti de cheval sauvage",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_cheval_sauvage",
+  "planche": "icones/planche_011.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "roti_gigot",
+  "palier": 2,
+  "triangles": 804,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     130,
+     61,
+     54
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     95,
+     64,
+     44
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_cheval_sauvage": {
+  "nom": "Brochette de cheval sauvage",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_cheval_sauvage",
+  "planche": "icones/planche_011.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "brochette_gigot",
+  "palier": 2,
+  "triangles": 532,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     130,
+     61,
+     54
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     95,
+     64,
+     44
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_ecureuil": {
+  "nom": "Rôti d'écureuil",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_ecureuil",
+  "planche": "icones/planche_011.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "roti_ficele",
+  "palier": 0,
+  "triangles": 670,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     182,
+     118,
+     78
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     176,
+     95,
+     63
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_ecureuil": {
+  "nom": "Brochette d'écureuil",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_ecureuil",
+  "planche": "icones/planche_012.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "brochette_ficele",
+  "palier": 0,
+  "triangles": 520,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     182,
+     118,
+     78
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     176,
+     95,
+     63
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_belette": {
+  "nom": "Rôti de belette",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_belette",
+  "planche": "icones/planche_012.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "roti_ficele",
+  "palier": 0,
+  "triangles": 670,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     192,
+     129,
+     88
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     211,
+     161,
+     103
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_belette": {
+  "nom": "Brochette de belette",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_belette",
+  "planche": "icones/planche_012.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "brochette_ficele",
+  "palier": 0,
+  "triangles": 520,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     192,
+     129,
+     88
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     211,
+     161,
+     103
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_herisson": {
+  "nom": "Rôti d'hérisson",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_herisson",
+  "planche": "icones/planche_012.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "roti_ficele",
+  "palier": 0,
+  "triangles": 702,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     159,
+     104,
+     74
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     130,
+     104,
+     80
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_herisson": {
+  "nom": "Brochette d'hérisson",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_herisson",
+  "planche": "icones/planche_012.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "brochette_ficele",
+  "palier": 0,
+  "triangles": 544,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     159,
+     104,
+     74
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     130,
+     104,
+     80
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_putois": {
+  "nom": "Rôti de putois",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_putois",
+  "planche": "icones/planche_012.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "roti_ficele",
+  "palier": 1,
+  "triangles": 822,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     149,
+     94,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     46,
+     38,
+     36
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_putois": {
+  "nom": "Brochette de putois",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_putois",
+  "planche": "icones/planche_012.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "brochette_ficele",
+  "palier": 1,
+  "triangles": 616,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     149,
+     94,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     46,
+     38,
+     36
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_lynx": {
+  "nom": "Rôti de lynx",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_lynx",
+  "planche": "icones/planche_012.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "roti_gigot",
+  "palier": 3,
+  "triangles": 884,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     166,
+     98,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     204,
+     164,
+     110
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_lynx": {
+  "nom": "Brochette de lynx",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_lynx",
+  "planche": "icones/planche_012.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "brochette_gigot",
+  "palier": 3,
+  "triangles": 800,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     166,
+     98,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     204,
+     164,
+     110
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_puma": {
+  "nom": "Rôti de puma",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_puma",
+  "planche": "icones/planche_012.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "roti_gigot",
+  "palier": 4,
+  "triangles": 880,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     146,
+     76,
+     58
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     206,
+     164,
+     108
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_puma": {
+  "nom": "Brochette de puma",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_puma",
+  "planche": "icones/planche_012.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "brochette_gigot",
+  "palier": 4,
+  "triangles": 792,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     146,
+     76,
+     58
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     206,
+     164,
+     108
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_faisan": {
+  "nom": "Rôti de faisan",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_faisan",
+  "planche": "icones/planche_012.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "roti_volaille",
+  "palier": 0,
+  "triangles": 474,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     205,
+     145,
+     81
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     171,
+     92,
+     62
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_faisan": {
+  "nom": "Brochette de faisan",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_faisan",
+  "planche": "icones/planche_012.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "brochette_volaille",
+  "palier": 0,
+  "triangles": 220,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     205,
+     145,
+     81
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     171,
+     92,
+     62
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_perdrix": {
+  "nom": "Rôti de perdrix",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_perdrix",
+  "planche": "icones/planche_012.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "roti_volaille",
+  "palier": 0,
+  "triangles": 474,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     216,
+     159,
+     92
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     156,
+     136,
+     120
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_perdrix": {
+  "nom": "Brochette de perdrix",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_perdrix",
+  "planche": "icones/planche_012.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "brochette_volaille",
+  "palier": 0,
+  "triangles": 220,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     216,
+     159,
+     92
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     156,
+     136,
+     120
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_canard_colvert": {
+  "nom": "Rôti de canard colvert",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_canard_colvert",
+  "planche": "icones/planche_012.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "roti_volaille",
+  "palier": 0,
+  "triangles": 474,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     183,
+     117,
+     69
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     66,
+     117,
+     97
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_canard_colvert": {
+  "nom": "Brochette de canard colvert",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_canard_colvert",
+  "planche": "icones/planche_013.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "brochette_volaille",
+  "palier": 0,
+  "triangles": 220,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     183,
+     117,
+     69
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     66,
+     117,
+     97
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_oie_sauvage": {
+  "nom": "Rôti d'oie sauvage",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_oie_sauvage",
+  "planche": "icones/planche_013.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "roti_volaille",
+  "palier": 1,
+  "triangles": 722,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     198,
+     137,
+     77
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     172,
+     176,
+     184
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_oie_sauvage": {
+  "nom": "Brochette d'oie sauvage",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_oie_sauvage",
+  "planche": "icones/planche_013.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "brochette_volaille",
+  "palier": 1,
+  "triangles": 316,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     198,
+     137,
+     77
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     172,
+     176,
+     184
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_corbeau": {
+  "nom": "Rôti de corbeau",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_corbeau",
+  "planche": "icones/planche_013.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "roti_volaille",
+  "palier": 1,
+  "triangles": 722,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     147,
+     88,
+     62
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     43,
+     43,
+     62
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_corbeau": {
+  "nom": "Brochette de corbeau",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_corbeau",
+  "planche": "icones/planche_013.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "brochette_volaille",
+  "palier": 1,
+  "triangles": 316,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     147,
+     88,
+     62
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     43,
+     43,
+     62
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_buse": {
+  "nom": "Rôti de buse",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_buse",
+  "planche": "icones/planche_013.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "roti_volaille",
+  "palier": 2,
+  "triangles": 534,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     164,
+     104,
+     65
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     130,
+     91,
+     57
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_buse": {
+  "nom": "Brochette de buse",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_buse",
+  "planche": "icones/planche_013.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "brochette_volaille",
+  "palier": 2,
+  "triangles": 424,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     164,
+     104,
+     65
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     130,
+     91,
+     57
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_faucon": {
+  "nom": "Rôti de faucon",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_faucon",
+  "planche": "icones/planche_013.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "roti_volaille",
+  "palier": 3,
+  "triangles": 614,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     173,
+     108,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     103,
+     121,
+     148
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_faucon": {
+  "nom": "Brochette de faucon",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_faucon",
+  "planche": "icones/planche_013.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "brochette_volaille",
+  "palier": 3,
+  "triangles": 808,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     173,
+     108,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     103,
+     121,
+     148
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_aigle": {
+  "nom": "Rôti d'aigle",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_aigle",
+  "planche": "icones/planche_013.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "roti_volaille",
+  "palier": 4,
+  "triangles": 778,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     154,
+     94,
+     60
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     99,
+     68,
+     45
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_aigle": {
+  "nom": "Brochette d'aigle",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_aigle",
+  "planche": "icones/planche_013.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "brochette_volaille",
+  "palier": 4,
+  "triangles": 856,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     154,
+     94,
+     60
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     99,
+     68,
+     45
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_hibou": {
+  "nom": "Rôti d'hibou",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_hibou",
+  "planche": "icones/planche_013.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "roti_volaille",
+  "palier": 2,
+  "triangles": 534,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     167,
+     109,
+     71
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     198,
+     164,
+     112
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_hibou": {
+  "nom": "Brochette d'hibou",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_hibou",
+  "planche": "icones/planche_013.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "brochette_volaille",
+  "palier": 2,
+  "triangles": 424,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     167,
+     109,
+     71
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     198,
+     164,
+     112
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_pigeon_ramier": {
+  "nom": "Rôti de pigeon ramier",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_pigeon_ramier",
+  "planche": "icones/planche_013.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "roti_volaille",
+  "palier": 0,
+  "triangles": 474,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     212,
+     150,
+     93
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     131,
+     141,
+     185
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_pigeon_ramier": {
+  "nom": "Brochette de pigeon ramier",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_pigeon_ramier",
+  "planche": "icones/planche_013.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "brochette_volaille",
+  "palier": 0,
+  "triangles": 220,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     212,
+     150,
+     93
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     131,
+     141,
+     185
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_d_heron_cendre": {
+  "nom": "Rôti d'héron cendré",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_d_heron_cendre",
+  "planche": "icones/planche_013.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "roti_volaille",
+  "palier": 1,
+  "triangles": 722,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     192,
+     131,
+     82
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     120,
+     146,
+     166
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_d_heron_cendre": {
+  "nom": "Brochette d'héron cendré",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_d_heron_cendre",
+  "planche": "icones/planche_014.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "brochette_volaille",
+  "palier": 1,
+  "triangles": 316,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     192,
+     131,
+     82
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     120,
+     146,
+     166
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_mouette": {
+  "nom": "Rôti de mouette",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_mouette",
+  "planche": "icones/planche_014.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "roti_volaille",
+  "palier": 0,
+  "triangles": 474,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     223,
+     169,
+     104
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     246,
+     246,
+     240
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_mouette": {
+  "nom": "Brochette de mouette",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_mouette",
+  "planche": "icones/planche_014.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "brochette_volaille",
+  "palier": 0,
+  "triangles": 220,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     223,
+     169,
+     104
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     246,
+     246,
+     240
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_dinde_sauvage": {
+  "nom": "Rôti de dinde sauvage",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_dinde_sauvage",
+  "planche": "icones/planche_014.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "roti_volaille",
+  "palier": 1,
+  "triangles": 722,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     121,
+     69
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     128,
+     67,
+     55
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_dinde_sauvage": {
+  "nom": "Brochette de dinde sauvage",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_dinde_sauvage",
+  "planche": "icones/planche_014.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "brochette_volaille",
+  "palier": 1,
+  "triangles": 316,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     82,
+     82,
+     90
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     121,
+     69
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     128,
+     67,
+     55
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_grue": {
+  "nom": "Rôti de grue",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_grue",
+  "planche": "icones/planche_014.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "roti_volaille",
+  "palier": 2,
+  "triangles": 534,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     183,
+     119,
+     75
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     214,
+     214,
+     220
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_grue": {
+  "nom": "Brochette de grue",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_grue",
+  "planche": "icones/planche_014.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "brochette_volaille",
+  "palier": 2,
+  "triangles": 424,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     183,
+     119,
+     75
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     214,
+     214,
+     220
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_vautour": {
+  "nom": "Rôti de vautour",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_vautour",
+  "planche": "icones/planche_014.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "roti_volaille",
+  "palier": 4,
+  "triangles": 778,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     138,
+     84,
+     59
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     112,
+     100,
+     92
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_vautour": {
+  "nom": "Brochette de vautour",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_vautour",
+  "planche": "icones/planche_014.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "brochette_volaille",
+  "palier": 4,
+  "triangles": 856,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     138,
+     84,
+     59
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     112,
+     100,
+     92
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_roti_viande_de_cigogne": {
+  "nom": "Rôti de cigogne",
+  "modele": "modeles/consommables_rotis_01.glb",
+  "noeud": "plat_roti_viande_de_cigogne",
+  "planche": "icones/planche_014.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "roti_volaille",
+  "palier": 2,
+  "triangles": 534,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     194,
+     130,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     231,
+     116,
+     91
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_brochette_viande_de_cigogne": {
+  "nom": "Brochette de cigogne",
+  "modele": "modeles/consommables_brochettes_01.glb",
+  "noeud": "plat_brochette_viande_de_cigogne",
+  "planche": "icones/planche_014.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "brochette_volaille",
+  "palier": 2,
+  "triangles": 424,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     188,
+     151,
+     88
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     194,
+     130,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     231,
+     116,
+     91
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_ardon": {
+  "nom": "Gardon grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_ardon",
+  "planche": "icones/planche_014.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "grillade_fusele",
+  "palier": 0,
+  "triangles": 500,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     176,
+     188,
+     196
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     203,
+     92,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_arpe": {
+  "nom": "Carpe grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_arpe",
+  "planche": "icones/planche_014.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "grillade_fusele",
+  "palier": 0,
+  "triangles": 560,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     174,
+     140,
+     74
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     109,
+     77,
+     47
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_rochet": {
+  "nom": "Brochet grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_rochet",
+  "planche": "icones/planche_014.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "grillade_fusele",
+  "palier": 0,
+  "triangles": 624,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     116,
+     130,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     226,
+     214,
+     130
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_ruite": {
+  "nom": "Truite grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_ruite",
+  "planche": "icones/planche_014.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "grillade_fusele",
+  "palier": 0,
+  "triangles": 600,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     150,
+     150,
+     112
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     192,
+     86,
+     82
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_aumon": {
+  "nom": "Saumon grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_aumon",
+  "planche": "icones/planche_014.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "grillade_fusele",
+  "palier": 1,
+  "triangles": 792,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     235,
+     142,
+     110
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     96,
+     100,
+     112
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_erche": {
+  "nom": "Perche grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_erche",
+  "planche": "icones/planche_015.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "grillade_fusele",
+  "palier": 1,
+  "triangles": 724,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     149,
+     153,
+     90
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     53,
+     69,
+     46
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_nguille": {
+  "nom": "Anguille grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_nguille",
+  "planche": "icones/planche_015.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "grillade_long",
+  "palier": 1,
+  "triangles": 676,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     98,
+     105,
+     69
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     213,
+     190,
+     103
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_ardine": {
+  "nom": "Sardine grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_ardine",
+  "planche": "icones/planche_015.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "grillade_fusele",
+  "palier": 1,
+  "triangles": 692,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     157,
+     114,
+     74
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     150,
+     176,
+     206
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     67,
+     83,
+     112
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_areng": {
+  "nom": "Hareng grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_areng",
+  "planche": "icones/planche_015.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "grillade_fusele",
+  "palier": 2,
+  "triangles": 740,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     182,
+     198,
+     204
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     66,
+     101,
+     98
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_aquereau": {
+  "nom": "Maquereau grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_aquereau",
+  "planche": "icones/planche_015.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "grillade_fusele",
+  "palier": 2,
+  "triangles": 900,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     98,
+     144,
+     151
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     36,
+     44,
+     58
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_hon": {
+  "nom": "Thon grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_hon",
+  "planche": "icones/planche_015.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "grillade_fusele",
+  "palier": 2,
+  "triangles": 900,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     80,
+     93,
+     124
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     225,
+     193,
+     85
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_orue": {
+  "nom": "Morue grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_orue",
+  "planche": "icones/planche_015.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "grillade_fusele",
+  "palier": 2,
+  "triangles": 800,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     182,
+     162,
+     120
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     96,
+     82,
+     56
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_ar": {
+  "nom": "Bar grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_ar",
+  "planche": "icones/planche_015.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "grillade_fusele",
+  "palier": 3,
+  "triangles": 744,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     140,
+     156,
+     170
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     64,
+     72,
+     90
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_orade": {
+  "nom": "Dorade grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_orade",
+  "planche": "icones/planche_015.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "grillade_fusele",
+  "palier": 3,
+  "triangles": 858,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     196,
+     196,
+     188
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     220,
+     180,
+     79
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_ole": {
+  "nom": "Sole grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_ole",
+  "planche": "icones/planche_015.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "grillade_plat",
+  "palier": 3,
+  "triangles": 834,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     104,
+     73,
+     50
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     190,
+     150,
+     100
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     104,
+     75,
+     50
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_aie": {
+  "nom": "Raie grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_aie",
+  "planche": "icones/planche_015.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "grillade_raie",
+  "palier": 4,
+  "triangles": 662,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     150,
+     130,
+     112
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     86,
+     68,
+     60
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_sturgeon": {
+  "nom": "Esturgeon grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_sturgeon",
+  "planche": "icones/planche_015.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "grillade_fusele",
+  "palier": 4,
+  "triangles": 744,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     112,
+     108,
+     100
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     214,
+     204,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_ilure": {
+  "nom": "Silure grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_ilure",
+  "planche": "icones/planche_015.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "grillade_fusele",
+  "palier": 4,
+  "triangles": 604,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     92,
+     84,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     48,
+     42,
+     36
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_anche": {
+  "nom": "Tanche grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_anche",
+  "planche": "icones/planche_015.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "grillade_fusele",
+  "palier": 4,
+  "triangles": 604,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     152,
+     158
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     110,
+     114,
+     70
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     60,
+     56,
+     30
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_amproie": {
+  "nom": "Lamproie grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_amproie",
+  "planche": "icones/planche_015.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "grillade_long",
+  "palier": 5,
+  "triangles": 840,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     116,
+     90,
+     78
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     204,
+     124,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_rabe": {
+  "nom": "Crabe grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_rabe",
+  "planche": "icones/planche_015.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "grillade_crabe",
+  "palier": 5,
+  "triangles": 842,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     213,
+     109,
+     71
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     70,
+     38,
+     32
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_omard": {
+  "nom": "Homard grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_omard",
+  "planche": "icones/planche_016.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "grillade_homard",
+  "palier": 5,
+  "triangles": 830,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     193,
+     70,
+     64
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     88,
+     35,
+     33
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_revette": {
+  "nom": "Crevette grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_revette",
+  "planche": "icones/planche_016.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "grillade_crevette",
+  "palier": 5,
+  "triangles": 850,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     206,
+     210,
+     218
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     245,
+     146,
+     115
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     152,
+     73,
+     62
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_oule": {
+  "nom": "Moule grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_oule",
+  "planche": "icones/planche_016.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "grillade_moule",
+  "palier": 6,
+  "triangles": 862,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     60,
+     64,
+     93
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     230,
+     158,
+     80
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_uitre": {
+  "nom": "Huître grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_uitre",
+  "planche": "icones/planche_016.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "grillade_huitre",
+  "palier": 6,
+  "triangles": 894,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     158,
+     152,
+     136
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     232,
+     214,
+     178
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_almar": {
+  "nom": "Calmar grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_almar",
+  "planche": "icones/planche_016.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "grillade_calmar",
+  "palier": 6,
+  "triangles": 864,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     236,
+     186,
+     176
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     148,
+     67,
+     85
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_oulpe": {
+  "nom": "Poulpe grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_oulpe",
+  "planche": "icones/planche_016.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "grillade_poulpe",
+  "palier": 6,
+  "triangles": 820,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     187,
+     85,
+     109
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     244,
+     176,
+     170
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_eduse": {
+  "nom": "Méduse grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_eduse",
+  "planche": "icones/planche_016.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "grillade_meduse",
+  "palier": 7,
+  "triangles": 884,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     171,
+     154,
+     223
+    ],
+    "fini": "lueur"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     236,
+     170,
+     220
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_lgue": {
+  "nom": "Algue grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_lgue",
+  "planche": "icones/planche_016.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "grillade_algue",
+  "palier": 7,
+  "triangles": 900,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     76,
+     121,
+     83
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     137,
+     143,
+     82
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "plat_grille_erle_d_huitre": {
+  "nom": "Perle d'huître grillé",
+  "modele": "modeles/consommables_grillades_01.glb",
+  "noeud": "plat_grille_erle_d_huitre",
+  "planche": "icones/planche_016.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "grillade_perle",
+  "palier": 7,
+  "triangles": 760,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     224,
+     184,
+     91
+    ],
+    "fini": "metal"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     170,
+     160,
+     150
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     240,
+     240,
+     250
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "viande_herbe": {
+  "nom": "Lapin aux herbes de la place",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "viande_herbe",
+  "planche": "icones/planche_016.png",
+  "case": 10,
+  "x": 256,
+  "y": 512,
+  "forme": "village_roti",
+  "palier": null,
+  "triangles": 542,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     191,
+     124,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     117,
+     155,
+     94
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "viande_champignon": {
+  "nom": "Ragoût de lapin aux pleurotes",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "viande_champignon",
+  "planche": "icones/planche_016.png",
+  "case": 11,
+  "x": 512,
+  "y": 512,
+  "forme": "village_cocotte",
+  "palier": null,
+  "triangles": 832,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     148,
+     88,
+     67
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     125,
+     71,
+     47
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     214,
+     182,
+     146
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "viande_fruit": {
+  "nom": "Lapin aux pommes de la rive",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "viande_fruit",
+  "planche": "icones/planche_016.png",
+  "case": 12,
+  "x": 768,
+  "y": 512,
+  "forme": "village_roti",
+  "palier": null,
+  "triangles": 710,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     191,
+     124,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     195,
+     76,
+     70
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "viande_racine": {
+  "nom": "Lapin et carottes de Bastien",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "viande_racine",
+  "planche": "icones/planche_016.png",
+  "case": 13,
+  "x": 0,
+  "y": 768,
+  "forme": "village_roti",
+  "palier": null,
+  "triangles": 550,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     191,
+     124,
+     80
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     224,
+     138,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "poisson_herbe": {
+  "nom": "Truite à la mélisse",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "poisson_herbe",
+  "planche": "icones/planche_016.png",
+  "case": 14,
+  "x": 256,
+  "y": 768,
+  "forme": "village_truite",
+  "palier": null,
+  "triangles": 636,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     160,
+     108
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     117,
+     155,
+     94
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "poisson_champignon": {
+  "nom": "Truite aux pleurotes",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "poisson_champignon",
+  "planche": "icones/planche_016.png",
+  "case": 15,
+  "x": 512,
+  "y": 768,
+  "forme": "village_truite",
+  "palier": null,
+  "triangles": 750,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     160,
+     108
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     170,
+     128,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "poisson_fruit": {
+  "nom": "Truite aux pommes",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "poisson_fruit",
+  "planche": "icones/planche_016.png",
+  "case": 16,
+  "x": 768,
+  "y": 768,
+  "forme": "village_truite",
+  "palier": null,
+  "triangles": 804,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     160,
+     108
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     195,
+     76,
+     70
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "poisson_racine": {
+  "nom": "Truite et carottes fondantes",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "poisson_racine",
+  "planche": "icones/planche_017.png",
+  "case": 1,
+  "x": 0,
+  "y": 0,
+  "forme": "village_truite",
+  "palier": null,
+  "triangles": 644,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     188,
+     160,
+     108
+    ],
+    "fini": "brillant"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     224,
+     138,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "legumes_herbe": {
+  "nom": "La soupe d'Odile",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "legumes_herbe",
+  "planche": "icones/planche_017.png",
+  "case": 2,
+  "x": 256,
+  "y": 0,
+  "forme": "village_soupe",
+  "palier": null,
+  "triangles": 504,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     171,
+     187,
+     121
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     117,
+     155,
+     94
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "legumes_champignon": {
+  "nom": "Soupe de la brume",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "legumes_champignon",
+  "planche": "icones/planche_017.png",
+  "case": 3,
+  "x": 512,
+  "y": 0,
+  "forme": "village_soupe",
+  "palier": null,
+  "triangles": 532,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     164,
+     152,
+     138
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     170,
+     128,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "legumes_fruit": {
+  "nom": "Potée du premier gel",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "legumes_fruit",
+  "planche": "icones/planche_017.png",
+  "case": 4,
+  "x": 768,
+  "y": 0,
+  "forme": "village_potee",
+  "palier": null,
+  "triangles": 468,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     208,
+     145,
+     86
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     195,
+     76,
+     70
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "legumes_racine": {
+  "nom": "Potage du forgeron",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "legumes_racine",
+  "planche": "icones/planche_017.png",
+  "case": 5,
+  "x": 0,
+  "y": 256,
+  "forme": "village_soupe",
+  "palier": null,
+  "triangles": 560,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     223,
+     139,
+     72
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     101,
+     130,
+     80
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "farine_herbe": {
+  "nom": "Galette aux herbes",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "farine_herbe",
+  "planche": "icones/planche_017.png",
+  "case": 6,
+  "x": 256,
+  "y": 256,
+  "forme": "village_galette",
+  "palier": null,
+  "triangles": 612,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     206,
+     162,
+     92
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     117,
+     155,
+     94
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "farine_champignon": {
+  "nom": "Galette du sous-bois",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "farine_champignon",
+  "planche": "icones/planche_017.png",
+  "case": 7,
+  "x": 512,
+  "y": 256,
+  "forme": "village_galette",
+  "palier": null,
+  "triangles": 702,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     174,
+     128,
+     80
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     170,
+     128,
+     96
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "farine_fruit": {
+  "nom": "Tarte de la rive",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "farine_fruit",
+  "planche": "icones/planche_017.png",
+  "case": 8,
+  "x": 768,
+  "y": 256,
+  "forme": "village_tarte",
+  "palier": null,
+  "triangles": 776,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     217,
+     166,
+     95
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     195,
+     76,
+     70
+    ],
+    "fini": "satin"
+   }
+  ]
+ },
+ "farine_racine": {
+  "nom": "Pain doré aux carottes",
+  "modele": "modeles/consommables_cuisine_01.glb",
+  "noeud": "farine_racine",
+  "planche": "icones/planche_017.png",
+  "case": 9,
+  "x": 0,
+  "y": 512,
+  "forme": "village_pain",
+  "palier": null,
+  "triangles": 410,
+  "parties": [
+   {
+    "partie": "A",
+    "rgb": [
+     236,
+     226,
+     204
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "B",
+    "rgb": [
+     220,
+     155,
+     79
+    ],
+    "fini": "satin"
+   },
+   {
+    "partie": "C",
+    "rgb": [
+     224,
+     138,
+     72
+    ],
+    "fini": "satin"
+   }
+  ]
+ }
+}
