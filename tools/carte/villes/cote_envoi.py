@@ -37,14 +37,15 @@ def main():
         vus[cle] = vus.get(cle, 0) + 1
         if vus[cle] > 1:
             cle += f"_{vus[cle]}"
-        genre = ("Quais" if nom.startswith("quai") else "Maisons" if "maison" in nom else "Escaliers" if nom == "escalier"
-                 else "Decor" if p["cle"].startswith(("cote_derives", "val_daube_champs", "brechemoulin")) or "sechoir" in nom or "dune" in nom
+        genre = ("Quais" if nom.startswith("quai") else "Maisons" if "maison" in nom else "Navires" if p["cle"].startswith("navires/")
+                 else "Escaliers" if nom == "escalier" or p["cle"].startswith("ouvrages/")
+                 else "Decor" if p["cle"].startswith(("cote_derives", "mobilier_ville", "val_daube_champs", "brechemoulin")) or "sechoir" in nom or "dune" in nom
                  else "Lieux")
-        q = {k: p[k] for k in ("x", "y", "z", "lacet", "roulis", "couleurs") if k in p}
+        q = {k: p[k] for k in ("x", "y", "z", "lacet", "roulis", "couleurs", "flotte") if k in p}
         if "interieur" in p:
             q["interieurs"] = [p["interieur"].split("/")[1]]
         poses.append({"nom": nom, "cle": cle, "rang": genre, **q})
-    poses.sort(key=lambda p: ["Quais", "Escaliers", "Lieux", "Maisons", "Decor"].index(p["rang"]))
+    poses.sort(key=lambda p: ["Quais", "Escaliers", "Lieux", "Maisons", "Navires", "Decor"].index(p["rang"]))
     texte = couper(json.dumps(poses, ensure_ascii=False, separators=(",", ":")))
     paquet = {
         "source": (RACINE / "tools/studio/villes/cote_poseur.luau").read_text(encoding="utf-8"),

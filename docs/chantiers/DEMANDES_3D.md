@@ -49,3 +49,4 @@ Exigences communes : niveau de détail final, aucune forme simple ; solide, boî
 | 35 | 2 | Barque plate de transport | Croquevase, trois lignes d'eau | 6 × 16, quatre places, un rameur | plans des villes (Atelier) | PRÊT : `carte/navires`, note `docs/chantiers/navires.md` |
 | 36 | 2 | Pont en dos d'âne en bois | Croquevase, entre les îlots | large de 7, 7 studs libres dessous | plans des villes (Atelier) | PRÊT (`docs/chantiers/ouvrages.md`) |
 | 37 | 3 | Brise-vent de feutre | Selvent, près de chaque feu de clan | 60 × 6, haut 16, courbé | plans des villes (Atelier) | PRÊT (`docs/chantiers/ouvrages.md`) |
+| 38 | 3 | Module `quai_nu` : `quai_droit` de `cote_port` sans bollards, cordes ni ballots | Port-de-Mareval, tout le tour du bassin | 24 × 16, dessus à 12, mêmes raccords et même pierre ; remplace `cote_derives/quai_nu`, simple filtrage de `quai_droit` fait ici avant la règle | ville_cote | À FAIRE |

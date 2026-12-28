@@ -22,7 +22,8 @@ HABITS = {
 }
 # Volets et enseignes peints des maisons : le cuivre y serait faux une fois teintés.
 PEINTS = {"Accent": ("Wood", "RF_bois")}
-DOMAINES = {"cote_port", "cote_derives"}
+DOMAINES = {"cote_port", "cote_derives", "mareval_ville", "navires", "ouvrages", "mobilier_ville"}
+TELS_QUELS = {"navires", "ouvrages", "mobilier_ville"}  # leur manifeste donne déjà matières et textures
 
 
 def main():
@@ -35,12 +36,17 @@ def main():
             if f["nom"] not in ou:
                 continue
             for q in f["pieces"]:
-                table = HABITS | (PEINTS if f["nom"].startswith("mareval_maison") or ou[f["nom"]] == "cote_derives" else {})
+                table = {} if ou[f["nom"]] in TELS_QUELS else HABITS | (PEINTS if f["nom"].startswith("mareval_maison") or ou[f["nom"]] == "cote_derives" else {})
                 if q["nom"] in table:
                     q["matiere"], q["variante"] = table[q["nom"]]
                 # Cordes, voiles, mousse : trop minces pour arrêter quelqu'un, et la collision d'un filet coûte cher.
-                if q["nom"] in ("Rope", "Sail", "Moss", "Glow") and q["solidite"] == "maillage":
+                if q["nom"] in ("Rope", "Sail", "Moss", "Glow", "Corde", "Voile", "Fer") and q["solidite"] == "maillage":
                     q["solidite"] = "libre"
+        for f in fiches:  # collisions entières au manifeste : les maillages restent libres (rampe sur les marches, ponts)
+            if ou.get(f["nom"]) in ("navires", "ouvrages") and f["boites"]:
+                for q in f["pieces"]:
+                    if q["solidite"] == "maillage":
+                        q["solidite"] = "libre"
         sans = [f["nom"] for f in fiches if not f["id"]]
         imp.ecrire(p, json.dumps(fiches, ensure_ascii=False))
         if sans:

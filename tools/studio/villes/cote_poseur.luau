@@ -4,12 +4,17 @@
 --   local M = require(outil.Poseur)
 --   M.terrain(outil, { debut = 1, secondes = 100 })   relief, matières et eau du rectangle, morceau par morceau
 --   M.poses(outil, { debut = 1, secondes = 100 })     bâtiments, quais, décor ; la même clé est remplacée
--- Aucune variante de matière sur le terrain : elles s'affichent en blanc sur téléphone. Les teintes passent par les
--- cases 40 à 47 (Terrain:SetMaterialSlot), réservées à la Côte.
+--   M.vider(outil)                                    retire la pose précédente du lieu (Workspace.Carte.Cote.<lieu>)
+--   M.textures()                                      images du sol, voir TEXTURES
+-- Aucune variante dans les cases du terrain : elles s'affichent en blanc sur téléphone. Une image passe seulement par
+-- MaterialService:SetBaseMaterialOverride (dalles 11 à 13 du banc, bonnes sur téléphone le 27 décembre). Ce remplacement
+-- vaut pour TOUT le jeu : jamais une matière du Val d'Aube (Grass, LeafyGrass, Ground, Rock, Mud, Cobblestone).
+-- Cases 40 à 47 (Terrain:SetMaterialSlot) réservées à la Côte.
 local Workspace, ServerStorage = game:GetService("Workspace"), game:GetService("ServerStorage")
 local CollectionService, HttpService =
 	game:GetService("CollectionService"), game:GetService("HttpService")
-local EncodingService = game:GetService("EncodingService")
+local EncodingService, MaterialService =
+	game:GetService("EncodingService"), game:GetService("MaterialService")
 local Terrain = Workspace.Terrain
 local AIR = 1
 local VOXEL, CHUNK = 4, 64
@@ -18,24 +23,68 @@ local LIFT = 2 -- la surface affichée passe une demi-case plus haut que le plei
 local BAS, HAUT = -512, 3072
 local OCTETS = 4 -- par colonne : hauteur (2), matière (1), niveau d'eau (1)
 
--- case : matière de base, teinte (rapport à la couleur d'origine)
+-- case : matière de base, couleur affichée, base et teinte quand son image est posée (M.textures)
 local CASES = {
-	Cobblestone = { 40, "Cobblestone", { 255, 246, 228 } },
-	Limestone = { 41, "Limestone", { 255, 250, 238 } },
-	Rock = { 42, "Rock", { 214, 210, 200 } },
-	Sand = { 43, "Sand", { 246, 238, 220 } },
-	Ground = { 44, "Ground", { 214, 200, 182 } },
-	Grass = { 45, "Grass", { 226, 232, 206 } },
-	LeafyGrass = { 46, "LeafyGrass", { 220, 226, 200 } },
-	Mud = { 47, "Mud", { 220, 212, 198 } },
+	Cobblestone = { 40, "Cobblestone", { 126, 116, 100 }, "Pavement", { 196, 184, 164 } },
+	Limestone = { 41, "Limestone", { 206, 194, 168 }, "Limestone", { 250, 240, 218 } },
+	Rock = { 42, "Rock", { 138, 134, 126 } },
+	Sand = { 43, "Sand", { 204, 182, 138 } },
+	Ground = { 44, "Ground", { 128, 106, 78 }, "Asphalt", { 226, 220, 208 } },
+	Grass = { 45, "Grass", { 112, 124, 68 } },
+	LeafyGrass = { 46, "LeafyGrass", { 84, 106, 58 } },
+	Mud = { 47, "Mud", { 104, 92, 74 } },
 }
+-- matière remplacée -> images déjà en ligne (SolsData) et carreau en studs.
+local TEXTURES = {
+	Pavement = { "Cote_pave", 111151090652910, 81415108090536, 112990342850098, 13 },
+	Limestone = { "Cote_falaise", 139695974053590, 129627418071552, 114968807548623, 24 },
+	Asphalt = { "Cote_terre_battue", 137773354234812, 118098697408652, 115868563316267, 16 },
+}
+-- Fenêtres et lanternes de jour : verre éteint. NightLightsController les allume le soir (pièces « Glow »).
+local VITRE_JOUR = Color3.fromRGB(84, 78, 68)
 
 local M = {}
 
 function M.cases()
 	for _, c in CASES do
-		Terrain:SetMaterialSlot(c[1], Enum.Material[c[2]], "", Color3.fromRGB(table.unpack(c[3])))
+		local texture = c[4] and TEXTURES[c[4]]
+		local pose = texture
+			and MaterialService:GetBaseMaterialOverride(Enum.Material[c[4]]) == texture[1]
+		local couleur = if pose then c[5] else c[3]
+		Terrain:SetMaterialSlot(
+			c[1],
+			Enum.Material[if pose then c[4] else c[2]],
+			"",
+			Color3.fromRGB(table.unpack(couleur))
+		)
 	end
+end
+
+-- N'écrase jamais le remplacement d'un autre agent : il est rendu dans la liste, à trancher avec `sols`.
+function M.textures()
+	local dits = {}
+	for base, t in TEXTURES do
+		local matiere = Enum.Material[base]
+		local pris = MaterialService:GetBaseMaterialOverride(matiere)
+		if pris ~= "" and pris ~= base and pris ~= t[1] then
+			table.insert(dits, base .. " déjà remplacée par " .. pris)
+			continue
+		end
+		local v = MaterialService:FindFirstChild(t[1])
+		if not v then
+			v = Instance.new("MaterialVariant")
+			v.Name, v.BaseMaterial, v.StudsPerTile = t[1], matiere, t[5]
+			v.ColorMap = "rbxassetid://" .. t[2]
+			v.NormalMap = "rbxassetid://" .. t[3]
+			v.RoughnessMap = "rbxassetid://" .. t[4]
+			v.MaterialPattern = Enum.MaterialPattern.Organic
+			v.Parent = MaterialService
+		end
+		MaterialService:SetBaseMaterialOverride(matiere, t[1])
+		table.insert(dits, base .. " = " .. t[1])
+	end
+	M.cases()
+	return table.concat(dits, " ; ")
 end
 
 local function enfant(parent, nom, classe)
@@ -46,6 +95,29 @@ local function enfant(parent, nom, classe)
 		e.Parent = parent
 	end
 	return e
+end
+
+-- Case d'origine d'une matière (nom suivi de « @ » dans le plan : raccord avec le continent). Lue sur un cube écrit
+-- tout en bas du rectangle, que la suite efface.
+local function origine(info, nom)
+	local coin = Vector3.new(info.x0, BAS, info.z0)
+	local zone = Region3.new(coin, coin + Vector3.one * VOXEL)
+	Terrain:WriteVoxels(zone, VOXEL, { { { Enum.Material[nom] } } }, { { { 1 } } })
+	local case =
+		Terrain:ReadVoxelChannels(zone, VOXEL, { "SolidMaterialIndex" }).SolidMaterialIndex[1][1][1]
+	Terrain:WriteVoxels(zone, VOXEL, { { { Enum.Material.Air } } }, { { { 0 } } })
+	return case
+end
+
+function M.vider(outil)
+	local info = HttpService:JSONDecode(outil.Poses.Value)
+	local carte = Workspace:FindFirstChild("Carte")
+	local cote = carte and carte:FindFirstChild("Cote")
+	local vieux = cote and cote:FindFirstChild(info.lieu)
+	if vieux then
+		vieux:Destroy()
+	end
+	return if vieux then "ancienne pose retirée" else "rien à retirer"
 end
 
 function M.terrain(outil, reglages)
@@ -61,7 +133,8 @@ function M.terrain(outil, reglages)
 	local nx, nz = math.ceil(w / CHUNK), math.ceil(d / CHUNK)
 	local cases = {}
 	for i, nom in info.noms do
-		cases[i - 1] = CASES[nom][1]
+		local base = string.match(nom, "^(%a+)@$")
+		cases[i - 1] = if base then origine(info, base) else CASES[nom][1]
 	end
 	for index = reglages.debut or 1, nx * nz do
 		if os.clock() - depart > (reglages.secondes or 100) then
@@ -178,7 +251,10 @@ function M.poses(outil, reglages)
 	}
 	local dossier = enfant(enfant(Workspace, "Carte", "Folder"), "Cote", "Folder")
 	dossier = enfant(dossier, info.lieu, "Folder")
-	local manque, faits = {}, 0
+	local rayon = RaycastParams.new() -- l'eau affichée, pour les coques
+	rayon.FilterType, rayon.IgnoreWater = Enum.RaycastFilterType.Include, false
+	rayon.FilterDescendantsInstances = { Terrain }
+	local manque, faits, sansEau = {}, 0, 0
 	for index = reglages.debut or 1, #poses do
 		if os.clock() - depart > (reglages.secondes or 100) then
 			return string.format("à suivre : debut = %d sur %d", index, #poses)
@@ -205,6 +281,19 @@ function M.poses(outil, reglages)
 				piece.Color = Color3.fromRGB(c[1], c[2], c[3])
 			end
 		end
+		local vitres = m.Visuel:FindFirstChild("Glow")
+		if vitres then
+			vitres.Material, vitres.Color = Enum.Material.SmoothPlastic, VITRE_JOUR
+		end
+		local y = p.y
+		if p.flotte then
+			local vu = Workspace:Raycast(Vector3.new(p.x, y + 40, p.z), Vector3.yAxis * -60, rayon)
+			if vu and vu.Material == Enum.Material.Water and math.abs(vu.Position.Y - y) < 4 then
+				y = vu.Position.Y
+			else
+				sansEau += 1
+			end
+		end
 		vantaux(bib, m)
 		for _, nom in p.interieurs or {} do
 			local dedans = bib:FindFirstChild(nom)
@@ -226,7 +315,7 @@ function M.poses(outil, reglages)
 		end
 		m.WorldPivot = CFrame.identity
 		m:PivotTo(
-			CFrame.new(p.x, p.y, p.z)
+			CFrame.new(p.x, y, p.z)
 				* CFrame.Angles(0, math.rad(p.lacet), 0)
 				* CFrame.Angles(0, 0, math.rad(p.roulis or 0))
 		)
@@ -241,9 +330,10 @@ function M.poses(outil, reglages)
 		table.insert(absents, nom)
 	end
 	return string.format(
-		"%d poses en %d s ; absents : %s",
+		"%d poses en %d s ; bateaux sans eau dessous : %d ; absents : %s",
 		faits,
 		os.clock() - depart,
+		sansEau,
 		table.concat(absents, ", ")
 	)
 end

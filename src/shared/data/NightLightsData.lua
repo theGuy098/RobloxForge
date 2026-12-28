@@ -21,6 +21,11 @@ NightLightsData.SOLO_FADE = 0.2
 NightLightsData.ROOTS = {
 	{ path = { "World" }, map = false },
 	{ path = { "Carte", "ValDAube", "Village" }, map = true },
+	{ path = { "Carte", "Cote", "Mareval", "Maisons" }, map = true },
+	{ path = { "Carte", "Cote", "Mareval", "Lieux" }, map = true },
+	{ path = { "Carte", "Cote", "Mareval", "Quais" }, map = true },
+	{ path = { "Carte", "Cote", "Mareval", "Navires" }, map = true },
+	{ path = { "Carte", "Cote", "Mareval", "Decor" }, map = true },
 } :: { { path: { string }, map: boolean } }
 NightLightsData.LAMP_TAG = "PointCarte"
 NightLightsData.LAMP_NAMES = { lumiere = true } :: { [string]: boolean }
