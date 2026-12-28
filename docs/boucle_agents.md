@@ -426,3 +426,9 @@ Territoires et règles : `docs/refonte/TERRITOIRES.md`. Branchements demandés :
 - Nuit du 28 : TERRAIN DE TOUT LE CONTINENT branché (drapeaux terrainContinent et horizon, profil balade), tests verts, JAMAIS lancé dans Studio. Paquet de code prêt : .claude/envoi/balade/code_balade.rbxm (nombre de modules et octets dans manifeste.json). À l'installation : data/carte est maintenant un ModuleScript, plus un dossier.
 - AVANT DE PUBLIER : voir les dix ciels ; vérifier TerrainEcrit et le raccord de Mareval ; monde.rbxm à refaire et envoyer. À DIRE AU CRÉATEUR : le coût du terrain n'est pas mesuré, son essai sur téléphone le dira. Repli : retirer "terrainContinent" de profiles.balade.
 - Nuit du 28 : revue de sécurité traitée (TerrainContinent) : une arrivée par joueur, place rendue dès l'échec, délai même après un échec, un morceau sur deux aux joueurs présents. TerrainContinent 17/17. Paquet balade refait après cette correction.
+
+## Lundi 28 décembre, 7 h 01 (semaine à 83 %)
+- Liaison Roblox_Studio TOUJOURS coupée (le créateur doit faire /mcp, Reconnect). Paquet balade prêt (commit 52facd82), rien installé.
+- ville_cote seul relancé : Mareval v2 préparée hors Studio (plan, lots, table des textures du sol). Les autres attendent Studio, pour garder du quota à la pose.
+- ATELIER FUSIONNÉ (33d70c27). NOUVEAU : villes de Croquevase, Selvent, Cantelame, Feuillancre (première partie), Dernier-Feu ; portes nord et ouest d'Auréval, corps de garde, bureau d'inscription ; Tour de la Guilde et Bibliothèque DE LOIN (tour_guilde_loin.glb, bibliotheque_loin.glb : à poser en premier par geants) ; grands arbres de ville, arbres des régions, buissons, plantes de pré ; ponts de route ; rochers et falaises ; mobilier de ville ; ruines ; 265 icônes de potions et plats.
+- À FAIRE APRÈS LA CARTE : ItemIcon.lua doit lire data/ConsumableIcons ; noms affichés des 30 grillades à corriger (tools/gen/gen_recipes.py), identifiants gardés.
