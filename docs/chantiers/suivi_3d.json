@@ -1,6 +1,38 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Cantelame : sept autres maisons et trois lieux",
+  "domaine": "cantelame",
+  "modeles": [
+   "cantelame_maison_angle",
+   "cantelame_maison_angle_porte",
+   "cantelame_maison_arcade",
+   "cantelame_maison_arcade_porte",
+   "cantelame_maison_badgir",
+   "cantelame_maison_badgir_porte",
+   "cantelame_maison_colombier",
+   "cantelame_maison_colombier_porte",
+   "cantelame_maison_ecrasee",
+   "cantelame_maison_ecrasee_porte",
+   "cantelame_maison_marchand",
+   "cantelame_maison_marchand_porte",
+   "cantelame_maison_porteur",
+   "cantelame_maison_porteur_porte",
+   "comptoir_de_l_eau",
+   "comptoir_de_l_eau_interieur",
+   "comptoir_de_l_eau_porte",
+   "maison_des_ombres",
+   "maison_des_ombres_porte",
+   "porte_des_dunes"
+  ],
+  "apercus": [
+   "cantelame_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Selvent : neuf autres tentes et yourtes",
   "domaine": "selvent",
   "modeles": [

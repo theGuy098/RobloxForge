@@ -53,6 +53,102 @@
   "envers": 0.0003,
   "erreurs": []
  },
+ "cantelame_maison_angle": {
+  "pieces": 6,
+  "triangles": 9212,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_angle_LOD1": {
+  "pieces": 6,
+  "triangles": 3448,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_angle_LOD2": {
+  "pieces": 6,
+  "triangles": 2748,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_angle_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "cantelame_maison_arcade": {
+  "pieces": 6,
+  "triangles": 12060,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_arcade_LOD1": {
+  "pieces": 6,
+  "triangles": 3476,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_arcade_LOD2": {
+  "pieces": 6,
+  "triangles": 2752,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_arcade_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "cantelame_maison_badgir": {
+  "pieces": 6,
+  "triangles": 6484,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_badgir_LOD1": {
+  "pieces": 6,
+  "triangles": 2512,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cantelame_maison_badgir_LOD2": {
+  "pieces": 6,
+  "triangles": 2252,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cantelame_maison_badgir_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "cantelame_maison_colombier": {
+  "pieces": 6,
+  "triangles": 9384,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_colombier_LOD1": {
+  "pieces": 6,
+  "triangles": 3944,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cantelame_maison_colombier_LOD2": {
+  "pieces": 6,
+  "triangles": 1708,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cantelame_maison_colombier_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0002,
+  "erreurs": []
+ },
  "cantelame_maison_cour": {
   "pieces": 6,
   "triangles": 24556,
@@ -107,6 +203,30 @@
   "envers": 0.0002,
   "erreurs": []
  },
+ "cantelame_maison_ecrasee": {
+  "pieces": 6,
+  "triangles": 4540,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_ecrasee_LOD1": {
+  "pieces": 5,
+  "triangles": 1708,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_ecrasee_LOD2": {
+  "pieces": 5,
+  "triangles": 1468,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_ecrasee_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0002,
+  "erreurs": []
+ },
  "cantelame_maison_graveur": {
   "pieces": 6,
   "triangles": 9316,
@@ -131,6 +251,30 @@
   "envers": 0.0003,
   "erreurs": []
  },
+ "cantelame_maison_marchand": {
+  "pieces": 6,
+  "triangles": 13744,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_marchand_LOD1": {
+  "pieces": 6,
+  "triangles": 4356,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_marchand_LOD2": {
+  "pieces": 6,
+  "triangles": 3512,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_marchand_porte": {
+  "pieces": 1,
+  "triangles": 472,
+  "envers": 0.0001,
+  "erreurs": []
+ },
  "cantelame_maison_moucharabieh": {
   "pieces": 6,
   "triangles": 15440,
@@ -153,6 +297,30 @@
   "pieces": 1,
   "triangles": 460,
   "envers": 0.0003,
+  "erreurs": []
+ },
+ "cantelame_maison_porteur": {
+  "pieces": 6,
+  "triangles": 5932,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_porteur_LOD1": {
+  "pieces": 6,
+  "triangles": 2952,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "cantelame_maison_porteur_LOD2": {
+  "pieces": 6,
+  "triangles": 2652,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cantelame_maison_porteur_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0004,
   "erreurs": []
  },
  "cantelame_maison_terrasse": {
@@ -281,6 +449,30 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "comptoir_de_l_eau": {
+  "pieces": 7,
+  "triangles": 14568,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "comptoir_de_l_eau_LOD1": {
+  "pieces": 7,
+  "triangles": 4428,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "comptoir_de_l_eau_interieur": {
+  "pieces": 6,
+  "triangles": 7664,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "comptoir_de_l_eau_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0003,
+  "erreurs": []
+ },
  "forge_cantelame": {
   "pieces": 7,
   "triangles": 11340,
@@ -317,6 +509,24 @@
   "envers": 0.0003,
   "erreurs": []
  },
+ "maison_des_ombres": {
+  "pieces": 7,
+  "triangles": 9704,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_ombres_LOD1": {
+  "pieces": 7,
+  "triangles": 2636,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_ombres_porte": {
+  "pieces": 1,
+  "triangles": 460,
+  "envers": 0.0002,
+  "erreurs": []
+ },
  "parc_des_dromadaires": {
   "pieces": 6,
   "triangles": 17544,
@@ -326,6 +536,18 @@
  "parc_des_dromadaires_LOD1": {
   "pieces": 6,
   "triangles": 6704,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_des_dunes": {
+  "pieces": 6,
+  "triangles": 10332,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "porte_des_dunes_LOD1": {
+  "pieces": 6,
+  "triangles": 2836,
   "envers": 0.0,
   "erreurs": []
  },
