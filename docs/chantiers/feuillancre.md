@@ -1,7 +1,7 @@
 # Feuillancre, village suspendu : modèles 3D
 
-Scripts : `art/blender/carte/feuillancre_lot1.py` (formes communes et maisons), `feuillancre_lot2.py`, `feuillancre_lot3.py`. Lanceur et manifeste : ceux de `hautepine.py`.
-Exports : `art/export/carte/feuillancre/` (GLB, LOD, vantaux, `manifeste.json`). Planches : `art/preview/carte/feuillancre_lot1.png`, `lot2.png`, `lot3.png`.
+Scripts : `art/blender/carte/feuillancre_lot1.py` (formes communes et maisons), `feuillancre_lot2.py`, `feuillancre_lot3.py`, `feuillancre_lot4.py`. Lanceur et manifeste : ceux de `hautepine.py`.
+Exports : `art/export/carte/feuillancre/` (GLB, LOD, vantaux, `manifeste.json`). Planches : `art/preview/carte/feuillancre_lot1.png`, `lot2.png`, `lot3.png`, `lot4.png`.
 
 ## Livré
 - Lot 1 : `feuillancre_maison_` nid, goutte, bambou, racine, teinturier, feuille, etages, soie. Visitables : nid et bambou (`_interieur`).
@@ -9,6 +9,8 @@ Exports : `art/export/carte/feuillancre/` (GLB, LOD, vantaux, `manifeste.json`).
   `feuillancre_passerelle_18`, `feuillancre_passerelle_6`, `feuillancre_plancher`.
 - Lot 3 : `fleur_mere` (+ `_entrouverte`, `_ouverte`, `_epanouie` : même origine, on remplace l'un par l'autre ; la dernière fait 90 de large),
   `atelier_ombeline` (visitable, `_interieur`), `ecurie_des_racines`, `forge_du_sol` (seule maison de pierre), `guet_de_la_tige`, `maison_etreinte`.
+- Lot 4 : `feuillancre_appentis` (encres ; `_cordes`, `_paniers`), `feuillancre_maison_` cordier, ruche, cosse, double, serre, champignon (closes),
+  `maison_des_baumes` (on y entre, `_interieur`), `tribune_floraison` (on y monte). Vantaux du lot : entrées `type: vantail` au manifeste.
 - Feuilles des toits : couleurs de sommet (dégradé pied-pointe, nuance par feuille, nervures plus sombres), sans triangle de plus.
 
 ## Raccords (liaisons)
@@ -35,4 +37,6 @@ Exports : `art/export/carte/feuillancre/` (GLB, LOD, vantaux, `manifeste.json`).
 - Halle aux encres : coffre en cosse, fermé, sans pièce mobile. Balcon, hamacs : décor, pas de siège ni d'interaction.
 - Fleur-Mère : la rampe de la Vrille n'est pas fournie ; collision sur la tige et les racines seulement, on ne marche pas sur les pétales.
 - Guet : échelle et vigie en collision de rampe, non essayées. Porte de la maison étreinte : vantail derrière les nœuds, à laisser fermé.
-- Restent du plan : les modèles de priorités 2 et 3.
+- Lot 4 : dépassements d'environ 1 stud (appentis en profondeur, cosse et double en largeur, tribune) ; verrière de la serre à régler
+  en transparence dans Studio ; la console du champignon dépasse de 3 studs sous le plancher (à poser en bord de vide).
+- Les vantaux des lots 1 à 3 n'ont pas d'entrée `type: vantail` (entrées existantes laissées telles quelles).

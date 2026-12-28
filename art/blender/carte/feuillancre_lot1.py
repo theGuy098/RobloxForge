@@ -25,7 +25,7 @@ if __name__ == "__main__":                       # lancé seul : passe la main a
     lot = os.path.basename(__file__).split("_lot")[1][0]
     if "--vues" not in args and "--planche" not in args and "--lot" not in args:
         args += ["--lot", lot]
-    sys.argv = sys.argv[:1] + ["--", "--modules", "feuillancre_lot1,feuillancre_lot2,feuillancre_lot3"] + args
+    sys.argv = sys.argv[:1] + ["--", "--modules", "feuillancre_lot1,feuillancre_lot2,feuillancre_lot3,feuillancre_lot4"] + args
     runpy.run_path(os.path.join(ICI, "hautepine.py"), run_name="__main__")
     sys.exit(0)
 
