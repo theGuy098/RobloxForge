@@ -16,4 +16,6 @@ Dossier `art/export/carte/aureval_portes/`, planche `art/preview/carte/aureval_p
 - **Bureau d'inscription** : tableau de quêtes et comptoir ont leurs points au manifeste.
 - **Versions de loin** des portes : 44 % et 12 % du complet, un peu plus lourdes que prévu.
 
+- **Oubli réparé** : `porte_sud_LOD1.glb` et `porte_sud_LOD2.glb` étaient cités au manifeste mais absents du dépôt. Ils y sont, avec ceux des portes nord et ouest.
+
 Contrôles : 0 erreur, marche simulée réussie. Rien n'a été vu dans Roblox.
