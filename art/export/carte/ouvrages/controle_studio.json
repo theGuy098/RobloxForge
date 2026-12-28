@@ -101,6 +101,18 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "mur_soutenement_24": {
+  "pieces": 4,
+  "triangles": 1496,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mur_soutenement_24_LOD1": {
+  "pieces": 3,
+  "triangles": 548,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "mur_soutenement_LOD1": {
   "pieces": 3,
   "triangles": 1000,
@@ -153,6 +165,24 @@
   "pieces": 3,
   "triangles": 1704,
   "envers": 0.0,
+  "erreurs": []
+ },
+ "quai_nu": {
+  "pieces": 5,
+  "triangles": 2528,
+  "envers": 0.0026,
+  "erreurs": []
+ },
+ "quai_nu_LOD1": {
+  "pieces": 4,
+  "triangles": 518,
+  "envers": 0.0023,
+  "erreurs": []
+ },
+ "quai_nu_LOD2": {
+  "pieces": 2,
+  "triangles": 122,
+  "envers": 0.0009,
   "erreurs": []
  }
 }

@@ -1,1587 +1,1601 @@
 [
-  {
-    "statut": "PRÊT",
-    "lot": "Cantelame : fentes des terrasses refermées sur 26 modèles",
-    "domaine": "cantelame",
-    "modeles": [
-      "atelier_mina",
-      "cantelame_echoppe",
-      "cantelame_maison_angle",
-      "cantelame_maison_arcade",
-      "cantelame_maison_badgir",
-      "cantelame_maison_colombier",
-      "cantelame_maison_cour",
-      "cantelame_maison_double",
-      "cantelame_maison_ecrasee",
-      "cantelame_maison_graveur",
-      "cantelame_maison_marchand",
-      "cantelame_maison_moucharabieh",
-      "cantelame_maison_porteur",
-      "cantelame_maison_terrasse",
-      "cantelame_maison_tour",
-      "cantelame_maison_verrier",
-      "caravanserail_cantelame",
-      "citerne_aux_marches",
-      "comptoir_de_l_eau",
-      "forge_cantelame",
-      "maison_de_la_huitieme_heure",
-      "maison_des_ombres",
-      "porte_des_dunes",
-      "porte_du_pont",
-      "souk_des_lentilles",
-      "tour_de_midi_sommet"
-    ],
-    "apercus": [
-      "cantelame_lot1.png",
-      "cantelame_lot2.png",
-      "cantelame_lot3.png",
-      "cantelame_lot4.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Croquevase complète : huit maisons, dépendances et maison des draps",
-    "domaine": "croquevase",
-    "modeles": [
-      "croquevase_maison_souche",
-      "croquevase_maison_champignon",
-      "croquevase_maison_alambic",
-      "croquevase_maison_equerre",
-      "croquevase_maison_penchee",
-      "croquevase_maison_tourbier",
-      "croquevase_maison_galerie",
-      "croquevase_maison_noyee",
-      "croquevase_hangar_barque",
-      "croquevase_sechoir",
-      "maison_des_draps",
-      "maison_des_draps_interieur"
-    ],
-    "apercus": [
-      "croquevase_lot3.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Hautépine complète : maisons, hospice, tribune, passerelles et palissade",
-    "domaine": "hautepine",
-    "modeles": [
-      "hautepine_maison_archer",
-      "hautepine_maison_miel",
-      "hautepine_maison_cordiere",
-      "hautepine_maison_tronc",
-      "hautepine_maison_tanneur",
-      "hautepine_fumoir",
-      "hautepine_remise",
-      "hospice_mousses",
-      "hospice_mousses_interieur",
-      "hautepine_maison_conteuse",
-      "hautepine_maison_trois_toits",
-      "hautepine_maison_veilleur",
-      "tribune_grande_chasse",
-      "hautepine_passerelle_droite",
-      "hautepine_passerelle_courte",
-      "hautepine_passerelle_plateforme",
-      "hautepine_passerelle_escalier",
-      "hautepine_palissade",
-      "hautepine_palissade_poteau"
-    ],
-    "apercus": [
-      "hautepine_lot5.png",
-      "hautepine_lot6.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Feuillancre : Fleur-Mère, atelier d'Ombeline et quatre lieux ; feuilles nuancées",
-    "domaine": "feuillancre",
-    "modeles": [
-      "feuillancre_maison_nid",
-      "feuillancre_maison_nid_interieur",
-      "feuillancre_maison_goutte",
-      "feuillancre_maison_bambou",
-      "feuillancre_maison_bambou_interieur",
-      "feuillancre_maison_racine",
-      "feuillancre_maison_teinturier",
-      "feuillancre_maison_feuille",
-      "feuillancre_maison_etages",
-      "feuillancre_maison_soie",
-      "arbre_pilier_a",
-      "arbre_pilier_b",
-      "arbre_pilier_c",
-      "auberge_feuillancre",
-      "auberge_feuillancre_interieur",
-      "halle_aux_encres",
-      "feuillancre_passerelle_18",
-      "feuillancre_passerelle_6",
-      "feuillancre_plancher",
-      "fleur_mere",
-      "fleur_mere_entrouverte",
-      "fleur_mere_ouverte",
-      "fleur_mere_epanouie",
-      "atelier_ombeline",
-      "atelier_ombeline_interieur",
-      "ecurie_des_racines",
-      "forge_du_sol",
-      "guet_de_la_tige",
-      "maison_etreinte"
-    ],
-    "apercus": [
-      "feuillancre_lot1.png",
-      "feuillancre_lot2.png",
-      "feuillancre_lot3.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Auréval : portes nord et ouest, corps de garde et bureau d'inscription",
-    "domaine": "aureval_portes",
-    "modeles": [
-      "porte_nord_bas",
-      "porte_nord_haut",
-      "porte_ouest_bas",
-      "porte_ouest_haut",
-      "porte_nord_vantail_gauche",
-      "porte_ouest_vantail_gauche_gauche",
-      "porte_ouest_vantail_droit_gauche",
-      "porte_nord_vantail_droit",
-      "porte_ouest_vantail_gauche_droit",
-      "porte_ouest_vantail_droit_droit",
-      "porte_nord_herse_basse",
-      "porte_nord_herse_haute",
-      "porte_ouest_herse_gauche",
-      "porte_ouest_herse_droit",
-      "corps_de_garde_aureval",
-      "corps_de_garde_aureval_interieur",
-      "corps_de_garde_aureval_porte_gauche",
-      "corps_de_garde_aureval_porte_droit",
-      "corps_de_garde_aureval_porte_cellule",
-      "bureau_inscription",
-      "bureau_inscription_interieur",
-      "bureau_inscription_porte_gauche",
-      "bureau_inscription_porte_droit"
-    ],
-    "apercus": [
-      "aureval_portes_lot2.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Ruines, épaves et vestiges de géants : 24 modèles",
-    "domaine": "ruines_champs",
-    "modeles": [
-      "epave_couchee",
-      "epave_proue",
-      "epave_membrures",
-      "mat_brise",
-      "ancre_geante",
-      "tas_planches",
-      "lances_bouquet_a",
-      "lances_bouquet_b",
-      "lances_bouquet_c",
-      "epee_plantee_a",
-      "epee_plantee_b",
-      "etendard_dechire",
-      "bouclier_plante",
-      "chariot_renverse",
-      "tumulus_pierre",
-      "tombe_soldat_a",
-      "tombe_soldat_b",
-      "casque_geant",
-      "gantelet_geant",
-      "bouclier_geant",
-      "arche_brisee",
-      "colonne_tombee",
-      "mur_eboule",
-      "escalier_perdu"
-    ],
-    "apercus": [
-      "ruines_champs.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Cantelame : sept autres maisons et trois lieux",
-    "domaine": "cantelame",
-    "modeles": [
-      "cantelame_maison_angle_porte",
-      "cantelame_maison_arcade_porte",
-      "cantelame_maison_badgir_porte",
-      "cantelame_maison_colombier_porte",
-      "cantelame_maison_ecrasee_porte",
-      "cantelame_maison_marchand_porte",
-      "cantelame_maison_porteur_porte",
-      "comptoir_de_l_eau_interieur",
-      "comptoir_de_l_eau_porte",
-      "maison_des_ombres_porte"
-    ],
-    "apercus": [
-      "cantelame_lot4.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Selvent : neuf autres tentes et yourtes",
-    "domaine": "selvent",
-    "modeles": [
-      "selvent_yourte_auvent",
-      "selvent_sellier",
-      "selvent_feutrier",
-      "selvent_tente_perches",
-      "selvent_tente_longue",
-      "tente_des_contes",
-      "yourte_blanche_interieur",
-      "yourte_blanche",
-      "selvent_yourte_guerrier",
-      "selvent_sechoir_viande"
-    ],
-    "apercus": [
-      "selvent_lot4.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Buissons et massifs : 16 modèles",
-    "domaine": "buissons_pre",
-    "modeles": [
-      "buisson_rond_a",
-      "buisson_rond_b",
-      "buisson_haut",
-      "noisetier",
-      "ronces_mures",
-      "genet",
-      "hortensia",
-      "rosier_eglantine",
-      "fougere_massif_a",
-      "fougere_massif_b",
-      "houx_givre",
-      "buisson_sec_steppe",
-      "epineux_desert",
-      "massif_jungle",
-      "buisson_corrompu",
-      "haie_taillee"
-    ],
-    "apercus": [
-      "buissons_pre.png"
-    ],
-    "date": "28/12",
-    "note": "texture buissons_pre.png à envoyer ; jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Selvent complétée : enclos de clan",
-    "domaine": "selvent",
-    "modeles": [
-      "selvent_enclos_clan"
-    ],
-    "apercus": [
-      "cantelame_lot3.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Cantelame complétée : maison à cour, parc des dromadaires, souk refermé",
-    "domaine": "cantelame",
-    "modeles": [
-      "cantelame_maison_cour_porte",
-      "parc_des_dromadaires",
-      "souk_des_lentilles_etals"
-    ],
-    "apercus": [
-      "cantelame_lot3.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Dernier-Feu : le camp des survivants, 17 modèles et sa palissade",
-    "domaine": "dernier_feu",
-    "modeles": [
-      "dernier_feu_marmite_commune",
-      "dernier_feu_etal_des_reliques",
-      "dernier_feu_forge_bachee",
-      "dernier_feu_piquet_des_montures",
-      "dernier_feu_tente_de_tarn_interieur",
-      "dernier_feu_tente_de_tarn",
-      "dernier_feu_tour_de_guet",
-      "dernier_feu_tente_rapiecee",
-      "dernier_feu_abri_bouclier",
-      "dernier_feu_hutte_ossements",
-      "dernier_feu_abri_chariot",
-      "dernier_feu_foyer_commun",
-      "dernier_feu_abri_lances",
-      "dernier_feu_yourte_grise",
-      "dernier_feu_hutte_dalles",
-      "dernier_feu_tente_longue",
-      "dernier_feu_enclos_sans_poids",
-      "dernier_feu_tente_des_blesses",
-      "dernier_feu_palissade_travee",
-      "dernier_feu_palissade_angle",
-      "dernier_feu_palissade_porte"
-    ],
-    "apercus": [
-      "dernier_feu_lot1.png",
-      "dernier_feu_lot2.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Mobilier de ville et bords de route : 26 modèles",
-    "domaine": "mobilier_ville",
-    "modeles": [
-      "fontaine_vasques",
-      "fontaine_murale",
-      "puits_couvert",
-      "statue_gardien",
-      "statue_musicienne",
-      "lampadaire_pierre_fer",
-      "lanterne_murale",
-      "lanterne_bois",
-      "banc_pierre",
-      "banc_bois",
-      "etal_fruits",
-      "etal_etoffes",
-      "etal_poteries",
-      "panneau_affichage",
-      "borne_pierre",
-      "poteau_indicateur",
-      "abri_voyageur",
-      "abreuvoir",
-      "tas_de_bois",
-      "charrette",
-      "barriere_champ",
-      "muret_travee",
-      "muret_angle",
-      "muret_bout",
-      "autel_route",
-      "tonneaux_caisses"
-    ],
-    "apercus": [
-      "mobilier_ville.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Cantelame : 7 maisons et 8 lieux de la ville du désert",
-    "domaine": "cantelame",
-    "modeles": [
-      "atelier_mina_interieur",
-      "atelier_mina_porte",
-      "cantelame_echoppe_interieur",
-      "cantelame_echoppe_porte",
-      "cantelame_maison_double_porte_est",
-      "cantelame_maison_double_porte_ouest",
-      "cantelame_maison_graveur_porte",
-      "cantelame_maison_moucharabieh_porte",
-      "cantelame_maison_terrasse_interieur",
-      "cantelame_maison_terrasse_porte",
-      "cantelame_maison_tour_porte",
-      "cantelame_maison_verrier_porte",
-      "caravanserail_cantelame_galeries",
-      "caravanserail_cantelame_porte_droit",
-      "caravanserail_cantelame_porte_gauche",
-      "forge_cantelame_porte",
-      "maison_de_la_huitieme_heure_porte",
-      "tour_de_midi",
-      "tour_de_midi_interieur",
-      "tour_de_midi_porte"
-    ],
-    "apercus": [
-      "cantelame_lot1.png",
-      "cantelame_lot2.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Rochers des régions : cinq roches, falaises, arche et mesa",
-    "domaine": "rochers_regions",
-    "modeles": [
-      "rocher_calcaire_bloc",
-      "rocher_gres_bloc",
-      "rocher_granit_bloc",
-      "rocher_givre_bloc",
-      "rocher_calcaire_amas",
-      "rocher_gres_amas",
-      "rocher_granit_amas",
-      "rocher_givre_amas",
-      "rocher_calcaire_dalle",
-      "rocher_granit_dalle",
-      "rocher_gres_aiguille",
-      "rocher_givre_aiguille",
-      "arche_gres",
-      "mesa_gres",
-      "rocher_basalte_bloc",
-      "rocher_basalte_amas",
-      "rocher_basalte_aiguille",
-      "falaise_basalte",
-      "falaise_basalte_b",
-      "falaise_calcaire",
-      "falaise_calcaire_b",
-      "falaise_gres",
-      "falaise_gres_b",
-      "falaise_granit",
-      "falaise_granit_b",
-      "falaise_givre",
-      "falaise_givre_b"
-    ],
-    "apercus": [
-      "rochers_regions.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Selvent : 7 habitations et 8 lieux de la ville de tentes",
-    "domaine": "selvent",
-    "modeles": [
-      "selvent_yourte_famille_interieur",
-      "selvent_yourte_famille",
-      "selvent_yourte_aieule",
-      "selvent_yourte_chef_interieur",
-      "selvent_yourte_chef",
-      "selvent_yourte_double",
-      "selvent_tente_noire",
-      "selvent_chariot_maison",
-      "selvent_chariot_yourte",
-      "yourte_du_serment_interieur",
-      "yourte_du_serment",
-      "auberge_des_essieux",
-      "forge_de_la_khane",
-      "haras_bairek",
-      "marche_sous_la_voile",
-      "puits_a_sec",
-      "tour_de_guet_pliante",
-      "chariot_cousu"
-    ],
-    "apercus": [
-      "selvent_lot1.png",
-      "selvent_lot2.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Ponts de route : six familles, portées de 40 à 160",
-    "domaine": "ponts_route",
-    "modeles": [
-      "pont_arc_travee",
-      "pont_arc_culee",
-      "pont_couvert_travee",
-      "pont_couvert_culee",
-      "pont_suspendu_travee",
-      "pont_suspendu_pylone",
-      "pont_suspendu_cables_40",
-      "pont_suspendu_cables_80",
-      "pont_suspendu_cables_120",
-      "pont_suspendu_cables_160",
-      "gue_travee",
-      "gue_rampe",
-      "pont_lianes_40",
-      "pont_lianes_80",
-      "pont_lianes_120",
-      "pont_lianes_160",
-      "radeau_bac",
-      "bac_embarcadere_depart",
-      "bac_embarcadere_arrivee",
-      "bac_cable"
-    ],
-    "apercus": [
-      "ponts_route.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Herbes, fleurs et plantes de pré : 12 carreaux",
-    "domaine": "plantes_pre",
-    "modeles": [
-      "herbe_courte",
-      "herbe_haute",
-      "herbe_seche",
-      "graminees_epis",
-      "trefles_pissenlits",
-      "marguerites",
-      "coquelicots_bleuets",
-      "lavande_sauge",
-      "fougere",
-      "orties",
-      "roseaux",
-      "fleurs_aube"
-    ],
-    "apercus": [
-      "plantes_pre.png"
-    ],
-    "date": "28/12",
-    "note": "texture plantes_pre.png à envoyer ; jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Croquevase : 6 maisons et 8 lieux des marais",
-    "domaine": "croquevase",
-    "modeles": [
-      "croquevase_maison_barque",
-      "croquevase_maison_barque_interieur",
-      "croquevase_maison_vannier",
-      "croquevase_maison_vannier_interieur",
-      "croquevase_maison_anguilles",
-      "croquevase_maison_double",
-      "croquevase_maison_haute",
-      "croquevase_maison_pilotis",
-      "auberge_croquevase",
-      "auberge_croquevase_interieur",
-      "embarcadere_passeur",
-      "forge_croquevase",
-      "forge_croquevase_interieur",
-      "halle_aux_remedes",
-      "officine_ysme",
-      "officine_ysme_interieur",
-      "poste_de_la_levee",
-      "poste_de_la_levee_interieur",
-      "maison_sans_pont",
-      "tour_aux_roseaux"
-    ],
-    "apercus": [
-      "croquevase_lot1.png",
-      "croquevase_lot2.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Port-de-Mareval : 12 maisons, criée et services",
-    "domaine": "mareval_ville",
-    "modeles": [
-      "mareval_maison_09_voilerie",
-      "mareval_maison_09_voilerie_porte",
-      "mareval_maison_10_lanternes",
-      "mareval_maison_10_lanternes_porte",
-      "mareval_maison_11_saleur",
-      "mareval_maison_11_saleur_porte",
-      "mareval_maison_12_escalier",
-      "mareval_maison_12_escalier_porte",
-      "mareval_maison_12_escalier_porte2",
-      "mareval_maison_13_herboriste",
-      "mareval_maison_13_herboriste_porte",
-      "mareval_maison_14_boulange",
-      "mareval_maison_14_boulange_porte",
-      "mareval_maison_14_boulange_interieur",
-      "mareval_maison_15_tonnelier",
-      "mareval_maison_15_tonnelier_porte",
-      "mareval_maison_16_tourelle",
-      "mareval_maison_16_tourelle_porte",
-      "mareval_maison_17_galerie",
-      "mareval_maison_17_galerie_porte",
-      "mareval_maison_18_mareyeur",
-      "mareval_maison_18_mareyeur_porte",
-      "mareval_maison_18_mareyeur_interieur",
-      "mareval_maison_19_tisserande",
-      "mareval_maison_19_tisserande_porte",
-      "mareval_maison_19_tisserande_interieur",
-      "mareval_maison_20_pignons_jumeaux",
-      "mareval_maison_20_pignons_jumeaux_porte",
-      "mareval_maison_20_pignons_jumeaux_porte2",
-      "mareval_criee",
-      "mareval_forge",
-      "mareval_forge_interieur",
-      "mareval_ecurie",
-      "mareval_ecurie_interieur",
-      "mareval_hospice",
-      "mareval_hospice_porte",
-      "mareval_hospice_interieur",
-      "mareval_poste_de_garde",
-      "mareval_poste_de_garde_porte",
-      "mareval_poste_de_garde_interieur",
-      "mareval_maison_oreline",
-      "mareval_maison_oreline_porte",
-      "mareval_maison_oreline_interieur"
-    ],
-    "apercus": [
-      "mareval_ville_lotA.png",
-      "mareval_ville_lotB.png"
-    ],
-    "date": "27/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Hautépine, lots 3 et 4 : 6 maisons et 6 services",
-    "domaine": "hautepine",
-    "modeles": [
-      "hautepine_maison_pilotis",
-      "hautepine_maison_double",
-      "hautepine_maison_bardeaux",
-      "hautepine_maison_charbonnier",
-      "hautepine_maison_bucheron",
-      "hautepine_maison_racines",
-      "ecurie_brume",
-      "forge_seve",
-      "halle_aux_bois",
-      "maison_des_dix_lits",
-      "porte_hautepine",
-      "poste_forestiers"
-    ],
-    "apercus": [
-      "hautepine_lot3.png",
-      "hautepine_lot4.png"
-    ],
-    "date": "27/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Mât des Rubans et Halle des Échos",
-    "domaine": "reperes_villes",
-    "modeles": [
-      "mat_des_rubans",
-      "mat_des_rubans_pied",
-      "mat_des_rubans_rubans_bas",
-      "mat_des_rubans_rubans_haut",
-      "halle_des_echos",
-      "halle_des_echos_toit",
-      "halle_des_echos_etals",
-      "halle_des_echos_decor"
-    ],
-    "apercus": [
-      "reperes_villes.png"
-    ],
-    "date": "27/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Arbres de la côte et de givre : 9 arbres",
-    "domaine": "arbres_cote_givre",
-    "modeles": [
-      "pin_maritime_parasol",
-      "pin_maritime_penche",
-      "tamaris_fleur",
-      "tamaris_vert",
-      "olivier_vieux",
-      "olivier_jeune",
-      "givre_grand",
-      "givre_tordu",
-      "givre_buisson"
-    ],
-    "apercus": [
-      "arbres_cote_givre.png"
-    ],
-    "date": "28/12",
-    "note": "texture rameaux_d.png à envoyer ; jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Arbres et plantes des régions : désert, steppes, jungle, marais, braise, confins",
-    "domaine": "arbres_regions",
-    "modeles": [
-      "palmier_dattier",
-      "palmier_penche",
-      "cypres_fin",
-      "acacia_parasol",
-      "acacia_bas",
-      "arbre_contreforts",
-      "fromager_lianes",
-      "bambous_geants",
-      "bambous_petits",
-      "paletuvier",
-      "arbre_marais_mousses",
-      "nenuphars",
-      "joncs_iris",
-      "arbre_brule",
-      "souche_brulee",
-      "arbre_corrompu"
-    ],
-    "apercus": [
-      "arbres_regions.png"
-    ],
-    "date": "28/12",
-    "note": "texture rameaux_e.png à envoyer ; jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Grands arbres de Hautépine et aulne de Croquevase",
-    "domaine": "arbres_villes",
-    "modeles": [
-      "hautepine_grand_arbre_a",
-      "hautepine_grand_arbre_b",
-      "hautepine_grand_arbre_c",
-      "vieux_chene_hautepine",
-      "croquevase_aulne_noye",
-      "croquevase_aulne_noye_b",
-      "croquevase_aulne_noye_c"
-    ],
-    "apercus": [
-      "arbres_villes.png"
-    ],
-    "date": "28/12",
-    "note": "jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Arbres légendaires allégés : Ceiba-Mère et Arbre aux Rubans",
-    "domaine": "arbres_villes",
-    "modeles": [
-      "ceiba_mere",
-      "ceiba_mere_couronne",
-      "ceiba_mere_vie",
-      "arbre_aux_rubans",
-      "arbre_aux_rubans_couronne",
-      "arbre_aux_rubans_rubans"
-    ],
-    "apercus": [
-      "arbres_legendaires.png"
-    ],
-    "date": "28/12",
-    "note": "garder LOD1 au loin ; jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Navires et barques de Mareval et de Croquevase",
-    "domaine": "navires",
-    "modeles": [
-      "trois_mats_passeurs",
-      "cogue_marchande",
-      "sloop_peche",
-      "barque_rames",
-      "barque_mat",
-      "barque_tableau",
-      "barque_plate_croquevase"
-    ],
-    "apercus": [
-      "navires.png"
-    ],
-    "date": "27/12",
-    "note": "marche sur les ponts à essayer ; jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Conifères du monde : 13 arbres",
-    "domaine": "coniferes",
-    "modeles": [
-      "epicea_grand",
-      "epicea_moyen",
-      "epicea_elance",
-      "sapin_grand",
-      "sapin_neige_grand",
-      "sapin_neige_petit",
-      "melese_dore",
-      "sapin_jeune",
-      "pin_sylvestre_droit",
-      "pin_sylvestre_tordu",
-      "cedre_grand",
-      "cedre_jeune",
-      "conifere_mort"
-    ],
-    "apercus": [
-      "coniferes.png"
-    ],
-    "date": "27/12",
-    "note": "textures rameaux_c.png et rameaux_c_clair.png à envoyer ; jamais vu dans Roblox"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Ponts de Croquevase, brise-vent de Selvent, escaliers de Mareval",
-    "domaine": "ouvrages",
-    "modeles": [
-      "pont_dos_d_ane_29",
-      "pont_dos_d_ane_34",
-      "pont_dos_d_ane_41",
-      "brise_vent_gauche",
-      "brise_vent_milieu",
-      "brise_vent_droit",
-      "cale_de_yourte",
-      "escalier_depart",
-      "escalier_volee",
-      "escalier_palier",
-      "mur_soutenement",
-      "mur_angle",
-      "parapet"
-    ],
-    "apercus": [
-      "ouvrages.png"
-    ],
-    "date": "27/12",
-    "note": "docs/chantiers/ouvrages.md"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Services de Brèchemoulin : auberge, forge, écurie de Nell, poste d'Ulric",
-    "domaine": "brechemoulin",
-    "modeles": [
-      "auberge_de_la_meule",
-      "forge_du_rhabilleur",
-      "ecurie_de_nell",
-      "poste_d_ulric"
-    ],
-    "apercus": [
-      "brechemoulin_services.png"
-    ],
-    "date": "27/12",
-    "note": "Positions dans docs/chantiers/brechemoulin.md"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Muraille d'Auréval : travée, angle et tour",
-    "domaine": "aureval_portes",
-    "modeles": [
-      "muraille_travee",
-      "muraille_angle",
-      "muraille_tour"
-    ],
-    "apercus": [
-      "aureval_portes_muraille.png"
-    ],
-    "date": "27/12",
-    "note": "Raccords dans docs/chantiers/aureval_portes.md ; contre la porte, travée à x = ±88"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Val d'Aube : écurie du passeur, poste de garde et pignon de la longère",
-    "domaine": "val_daube_maisons_c",
-    "modeles": [
-      "ecurie_passeur",
-      "ecurie_passeur_interieur",
-      "ecurie_passeur_porte_d",
-      "ecurie_passeur_porte_g",
-      "poste_de_garde",
-      "poste_de_garde_interieur",
-      "poste_de_garde_porte"
-    ],
-    "apercus": [
-      "val_daube_maisons_c_lot4.png"
-    ],
-    "date": "27/12",
-    "note": "La longère corrigée est dans val_daube_village ; escalier du guet à essayer à pied"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Hautépine : auberge, fourreur Osvin et clocher de brume",
-    "domaine": "hautepine",
-    "modeles": [
-      "auberge_hautepine",
-      "auberge_hautepine_interieur",
-      "auberge_hautepine_porte",
-      "auberge_hautepine_porte2",
-      "fourreur_osvin",
-      "clocher_brume",
-      "clocher_brume_cloche",
-      "clocher_brume_porte"
-    ],
-    "apercus": [
-      "hautepine_lot2.png"
-    ],
-    "date": "27/12",
-    "note": "Brancher : docs/chantiers/hautepine.md"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Porte sud d'Auréval",
-    "domaine": "aureval_portes",
-    "modeles": [
-      "porte_sud_bas",
-      "porte_sud_haut",
-      "porte_sud_interieur",
-      "porte_sud_herse_basse",
-      "porte_sud_herse_haute",
-      "porte_sud_vantail_gauche",
-      "porte_sud_vantail_droit"
-    ],
-    "apercus": [
-      "aureval_portes_sud.png"
-    ],
-    "date": "27/12",
-    "note": "Brancher : docs/chantiers/aureval_portes.md ; façade à l'ouest, seuil à y 193"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Hautépine, lot 1 : scierie et pavillon de chasse",
-    "domaine": "hautepine",
-    "modeles": [
-      "scierie_maelis",
-      "scierie_maelis_interieur",
-      "scierie_maelis_porte",
-      "scierie_maelis_roue",
-      "scierie_maelis_scie",
-      "pavillon_chasse",
-      "pavillon_chasse_interieur",
-      "pavillon_chasse_porte"
-    ],
-    "apercus": [
-      "hautepine_lot1.png"
-    ],
-    "date": "27/12",
-    "note": "amener l'eau au chenal et à la fosse ; fermer le trou de 6,8 studs de la rambarde du pavillon jusqu'aux passerelles du lot 4"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Brèchemoulin complet",
-    "domaine": "brechemoulin",
-    "modeles": [
-      "grand_moulin",
-      "grand_moulin_ailes",
-      "grand_moulin_gouvernail",
-      "grand_moulin_interieur",
-      "grand_moulin_rouet",
-      "grand_moulin_arbre",
-      "grand_moulin_porte",
-      "grand_moulin_porte_droite",
-      "grand_moulin_porte_galerie",
-      "cave_entree",
-      "halle_au_grain",
-      "halle_au_grain_interieur",
-      "maison_meuniere",
-      "maison_meuniere_interieur",
-      "maison_meuniere_porte",
-      "maison_du_four",
-      "maison_du_four_porte",
-      "maison_ancien_moulin",
-      "maison_ancien_moulin_porte",
-      "maison_au_pigeonnier",
-      "maison_au_pigeonnier_porte",
-      "maison_charretier",
-      "maison_charretier_interieur",
-      "maison_charretier_porte",
-      "maison_des_toiles",
-      "maison_des_toiles_porte",
-      "maison_des_toiles_porte_haute",
-      "maison_des_girouettes",
-      "maison_des_girouettes_porte",
-      "maison_grainetiere",
-      "maison_grainetiere_porte",
-      "pile_de_sacs",
-      "bascule_a_grain",
-      "grenier_sur_pilotis",
-      "girouette_coq",
-      "girouette_epi",
-      "girouette_chat",
-      "girouette_moulinet",
-      "maison_des_veilleurs",
-      "maison_des_veilleurs_interieur",
-      "maison_des_veilleurs_porte",
-      "maison_longue",
-      "maison_longue_porte",
-      "maison_haute",
-      "maison_haute_porte",
-      "maison_du_tailleur_de_meules",
-      "maison_du_tailleur_de_meules_porte"
-    ],
-    "apercus": [
-      "brechemoulin_lot1.png",
-      "brechemoulin_lot2.png",
-      "brechemoulin_lot3.png",
-      "brechemoulin_lot4.png"
-    ],
-    "date": "27/12",
-    "note": ""
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Choux et vignes refaits",
-    "domaine": "val_daube_champs",
-    "modeles": [
-      "parcelle_choux",
-      "parcelle_vignes"
-    ],
-    "apercus": [
-      "val_daube_champs_lot4.png"
-    ],
-    "date": "27/12",
-    "note": ""
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Maison au jardin refaite",
-    "domaine": "val_daube_maisons_c",
-    "modeles": [
-      "maison_veuve_au_jardin",
-      "maison_veuve_au_jardin_porte"
-    ],
-    "apercus": [
-      "val_daube_maisons_c_lot3.png"
-    ],
-    "date": "27/12",
-    "note": "arbre fleuri à poser par Studio au point arbre"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Charron, herboriste, maison jumelle, grande chaumière, boulangerie meublée",
-    "domaine": "val_daube_maisons_c",
-    "modeles": [
-      "maison_boulanger",
-      "maison_boulanger_porte",
-      "maison_boulanger_interieur",
-      "maison_lavandiere",
-      "maison_lavandiere_porte",
-      "maison_berger",
-      "maison_berger_porte",
-      "maison_charron",
-      "maison_charron_porte_g",
-      "maison_charron_porte_d",
-      "maison_charron_interieur",
-      "maison_herboriste",
-      "maison_herboriste_porte",
-      "maison_jumelle",
-      "maison_jumelle_porte_gauche",
-      "maison_jumelle_porte_droite",
-      "maison_chaume_haute",
-      "maison_chaume_haute_porte",
-      "maison_chaume_haute_porte_etage"
-    ],
-    "apercus": [
-      "val_daube_maisons_c_lot1.png",
-      "val_daube_maisons_c_lot2.png",
-      "val_daube_maisons_c_interieurs.png"
-    ],
-    "date": "26/12",
-    "note": "Boulanger et charron se visitent : intérieurs prêts, la porte du boulanger peut s'ouvrir. Lot 1 réexporté, à reprendre. Placer le charron loin de maison_toit_b (charretier). maison_veuve_au_jardin est en reprise"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Village complet : huit maisons avec portes, lieux repris, fête des lanternes",
-    "domaine": "val_daube_village",
-    "modeles": [
-      "maison_longere",
-      "maison_longere_porte",
-      "maison_longere_porte_2",
-      "maison_longere_interieur",
-      "maison_colombage",
-      "maison_colombage_porte",
-      "maison_colombage_interieur",
-      "maison_equerre",
-      "maison_equerre_porte",
-      "maison_perron",
-      "maison_perron_porte",
-      "maison_perron_porte_2",
-      "maison_ronde",
-      "maison_ronde_porte",
-      "maison_tisserands",
-      "maison_tisserands_porte",
-      "maison_tisserands_porte_2",
-      "maison_grande_ferme",
-      "maison_grande_ferme_porte",
-      "maison_grande_ferme_porte_2",
-      "maison_grande_ferme_porte_3",
-      "maison_pigeonnier",
-      "maison_pigeonnier_porte",
-      "forge_haldren",
-      "forge_haldren_porte",
-      "forge_haldren_atelier",
-      "forge_haldren_chambre",
-      "forge_haldren_chambre_porte",
-      "auberge_lueur",
-      "auberge_lueur_porte",
-      "auberge_lueur_salle",
-      "auberge_lueur_etage",
-      "auberge_lueur_etage_porte",
-      "cloche_felee",
-      "cloche_refondue",
-      "tour_cloche",
-      "halle_marche",
-      "lanterne_portee_eteinte",
-      "lanterne_portee_allumee",
-      "lanterne_posee_eteinte",
-      "lanterne_posee_allumee",
-      "guirlande_24",
-      "guirlande_40",
-      "mat_lanternes",
-      "etal_lanternes",
-      "etal_soupe",
-      "etal_fruits_village",
-      "etal_jouets",
-      "etal_renverse",
-      "estrade_musiciens",
-      "banc_fete",
-      "table_fete",
-      "puits_village",
-      "four_a_pain"
-    ],
-    "apercus": [
-      "val_daube_village_lot1.png",
-      "val_daube_village_maisons.png",
-      "val_daube_village_fete.png"
-    ],
-    "date": "26/12",
-    "note": "Tout le dossier est à reprendre, lieux compris. Champ cote : côté du battant depuis les gonds. Les _LOD sont inutiles avec SLIM. etal_renverse : laisser Foliage en double face (0,9 %)"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Champs complets : cultures, meules, épouvantails, haies, murets et clôtures",
-    "domaine": "val_daube_champs",
-    "modeles": [
-      "abreuvoir_pre",
-      "bottes_foin",
-      "brouette_outils",
-      "cloture_bois_16",
-      "cloture_bois_32",
-      "cloture_bois_angle",
-      "cloture_portail",
-      "cloture_portail_porte",
-      "cloture_tressee",
-      "epouvantail_a",
-      "epouvantail_b",
-      "gerbes_ble",
-      "haie_angle",
-      "haie_bout",
-      "haie_droite_32",
-      "haie_droite_a",
-      "haie_droite_b",
-      "haie_trouee",
-      "meule_coiffee",
-      "meule_conique",
-      "meule_entamee",
-      "muret_angle",
-      "muret_bout",
-      "muret_droit_16",
-      "muret_droit_32",
-      "muret_echalier",
-      "parcelle_ble_coupe",
-      "parcelle_ble_mur",
-      "parcelle_lin",
-      "parcelle_sillons",
-      "ruches",
-      "tas_de_bois"
-    ],
-    "apercus": [
-      "val_daube_champs_lot1.png",
-      "val_daube_champs_lot2.png",
-      "val_daube_champs_lot3.png",
-      "val_daube_champs_lot4.png"
-    ],
-    "date": "26/12",
-    "note": "Tout le dossier est à reprendre : textures/cultures.png a changé. Choux et vignes suivent, en reprise. Le blé et le lin peuvent dépasser d'environ 0,6 stud"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Voiture blanche et sa portière",
-    "domaine": "val_daube_nature",
-    "modeles": [
-      "voiture_blanche",
-      "voiture_blanche_porte"
-    ],
-    "apercus": [
-      "val_daube_nature_voiture_blanche.png"
-    ],
-    "date": "26/12",
-    "note": "Portière commune aux deux côtés (pivot et vantail_rot_z). Glass à Transparency 0,7. Embrasure 3,9 x 7,35 : prévoir une invite pour monter"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Maisons du potier et du sabotier",
-    "domaine": "val_daube_maisons_b",
-    "modeles": [
-      "maison_potier",
-      "maison_potier_porte",
-      "maison_potier_interieur",
-      "maison_sabotier",
-      "maison_sabotier_porte"
-    ],
-    "apercus": [
-      "val_daube_maisons_b_lot3.png"
-    ],
-    "date": "26/12",
-    "note": "Moins de 20 000 triangles chacune. Le potier se visite, l'atelier du sabotier est ouvert mais sa porte est décorative"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Champ des Lueurs, huit modules",
-    "domaine": "val_daube_nature",
-    "modeles": [
-      "lueurs_pierre_levee",
-      "lueurs_pierres_trio",
-      "lueurs_porte_pierres",
-      "lueurs_autel",
-      "lueurs_lanternes_tombees",
-      "lueurs_passerelle_droite",
-      "lueurs_passerelle_coude",
-      "lueurs_fleurs"
-    ],
-    "apercus": [
-      "val_daube_nature_lueurs.png"
-    ],
-    "date": "26/12",
-    "note": "Étiquettes des lanternes vierges : points nom_* du manifeste. Passerelles : dessus à 1,4 stud, 6 de large, raccords au manifeste"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Trois maisons au toit crevé, abîmées et réparées",
-    "domaine": "val_daube_maisons_b",
-    "modeles": [
-      "maison_toit_a_abimee",
-      "maison_toit_a_abimee_porte",
-      "maison_toit_a_reparee",
-      "maison_toit_a_reparee_porte",
-      "maison_toit_b_abimee",
-      "maison_toit_b_abimee_porte",
-      "maison_toit_b_reparee",
-      "maison_toit_b_reparee_porte",
-      "maison_toit_c_abimee",
-      "maison_toit_c_abimee_porte",
-      "maison_toit_c_reparee",
-      "maison_toit_c_reparee_porte",
-      "maison_toit_a_interieur"
-    ],
-    "apercus": [
-      "val_daube_maisons_b_lot2.png"
-    ],
-    "date": "26/12",
-    "note": "a : école (classe meublée), b : charretier, c : pêcheur. Pour réparer : changer le modèle ET ses collisions, garder la porte et l'intérieur. Le battant de b sort à 0,6 % à la grille par défaut, 0 % à la grille 480 : faux positif"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Ferme brûlée, pont cassé en trois états, tour corrigée",
-    "domaine": "val_daube_nature",
-    "modeles": [
-      "ferme_brulee",
-      "pont_casse",
-      "pont_casse_chantier",
-      "pont_casse_repare",
-      "tour_haute_garde"
-    ],
-    "apercus": [
-      "val_daube_nature_ferme_brulee.png",
-      "val_daube_nature_pont_casse.png",
-      "val_daube_nature_tour_haute_garde.png"
-    ],
-    "date": "26/12",
-    "note": "Tour à reprendre : lierre à deux faces, 274 boîtes au lieu de 383. Pont : trois états de même origine, à échanger sur place ; le cassé ne se traverse pas (voulu)"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Maison de la Doyenne (meublée) et maison de l'apiculteur",
-    "domaine": "val_daube_maisons_b",
-    "modeles": [
-      "maison_doyenne",
-      "maison_doyenne_interieur",
-      "maison_doyenne_porte",
-      "maison_apiculteur",
-      "maison_apiculteur_porte"
-    ],
-    "apercus": [
-      "val_daube_maisons_b_lot1.png"
-    ],
-    "date": "26/12",
-    "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
-  },
-  {
-    "statut": "À CORRIGER",
-    "lot": "Village du Val d'Aube",
-    "domaine": "val_daube_village",
-    "modeles": [
-      "moulin_brechemoulin",
-      "moulin_brechemoulin_ailes"
-    ],
-    "apercus": [
-      "val_daube_village_planche.png"
-    ],
-    "date": "23/12",
-    "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Colosse tombé et Tour de Haute-Garde",
-    "domaine": "val_daube_nature",
-    "modeles": [
-      "colosse_bas",
-      "colosse_haut",
-      "colosse_main_fermee",
-      "colosse_main_ouverte",
-      "colosse_tete"
-    ],
-    "apercus": [
-      "val_daube_nature_colosse.png",
-      "val_daube_nature_colosse_visage.png"
-    ],
-    "date": "23/12",
-    "note": ""
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Vigile-sur-Neige et Montée des Trois Cents Marches",
-    "domaine": "couronne_confins",
-    "modeles": [
-      "montee_chapelle_col",
-      "montee_chaussures_adultes",
-      "montee_chaussures_enfants",
-      "montee_chaussures_jeunes",
-      "montee_escalier_palier",
-      "montee_escalier_virage",
-      "montee_escalier_volee",
-      "montee_mat_cloches_a",
-      "montee_mat_cloches_b",
-      "montee_mat_cloches_c",
-      "montee_refuge_trois_feux",
-      "vigile_bains_vapeur",
-      "vigile_galerie_angle",
-      "vigile_galerie_droite",
-      "vigile_galerie_escalier",
-      "vigile_maison_1_foyer",
-      "vigile_maison_2_tisserande",
-      "vigile_maison_3_tourelle",
-      "vigile_maison_4_croupe",
-      "vigile_maison_5_en_l",
-      "vigile_maison_6_caves",
-      "vigile_maison_7_doyenne",
-      "vigile_maison_soins_lunne",
-      "vigile_poste_veilleurs"
-    ],
-    "apercus": [
-      "couronne_confins_vigile.png",
-      "couronne_confins_montee.png"
-    ],
-    "date": "23/12",
-    "note": ""
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
-    "domaine": "braise_cruxmont",
-    "modeles": [
-      "brasillon_maison_canal",
-      "brasillon_maison_forgeron",
-      "brasillon_maison_forgeron_interieur",
-      "brasillon_maison_haute",
-      "brasillon_maison_jumelle",
-      "brasillon_maison_orgue",
-      "brasillon_maison_tablee",
-      "brasillon_maison_tablee_interieur",
-      "cruxmont_maison_chevalement",
-      "cruxmont_maison_encastree",
-      "muraille_cendre_a",
-      "muraille_cendre_b",
-      "muraille_cendre_c",
-      "pont_basalte",
-      "pont_grille",
-      "porte_braise_cadre",
-      "porte_braise_fermee",
-      "porte_braise_ouverte",
-      "porte_braise_vantail_droit",
-      "porte_braise_vantail_gauche",
-      "wagonnet_plein",
-      "wagonnet_renverse",
-      "wagonnet_vide"
-    ],
-    "apercus": [
-      "braise_cruxmont_villes.png",
-      "braise_cruxmont_porte_fermee.png",
-      "braise_cruxmont_porte_ouverte.png"
-    ],
-    "date": "23/12",
-    "note": ""
-  },
-  {
-    "statut": "À REGARDER",
-    "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
-    "domaine": "braise_cruxmont",
-    "modeles": [
-      "brasillon_bains",
-      "brasillon_bains_interieur",
-      "brasillon_forge_kolven",
-      "brasillon_forge_kolven_interieur",
-      "brasillon_halle_enclumes",
-      "canal_chute",
-      "canal_croix",
-      "canal_droit",
-      "canal_tete",
-      "canal_virage",
-      "cruxmont_ascenseur_cabine",
-      "cruxmont_ascenseur_contrepoids",
-      "cruxmont_ascenseur_tour",
-      "cruxmont_bouche_mine",
-      "cruxmont_fonderie_oda_interieur",
-      "cruxmont_maison_chevalement_interieur",
-      "cruxmont_maison_encastree_interieur",
-      "passerelle_droite",
-      "passerelle_escalier",
-      "passerelle_palier",
-      "passerelle_pont",
-      "rail_butoir",
-      "rail_courbe",
-      "rail_droit"
-    ],
-    "apercus": [
-      "braise_cruxmont_villes.png",
-      "braise_cruxmont_porte_fermee.png",
-      "braise_cruxmont_porte_ouverte.png"
-    ],
-    "date": "23/12",
-    "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
-  },
-  {
-    "statut": "À CORRIGER",
-    "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
-    "domaine": "braise_cruxmont",
-    "modeles": [
-      "cruxmont_fonderie_oda",
-      "cruxmont_maison_double",
-      "cruxmont_maison_echelles",
-      "cruxmont_maison_encorbellement",
-      "cruxmont_maison_wagons"
-    ],
-    "apercus": [
-      "braise_cruxmont_villes.png",
-      "braise_cruxmont_porte_fermee.png",
-      "braise_cruxmont_porte_ouverte.png"
-    ],
-    "date": "23/12",
-    "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Mareval et Anse aux Mouettes",
-    "domaine": "cote_port",
-    "modeles": [
-      "auberge_ancre",
-      "auberge_ancre_interieur",
-      "capitainerie",
-      "capitainerie_interieur",
-      "chaine_tour_cloche",
-      "chaine_tour_treuil",
-      "chaine_travee",
-      "chantier_naval_coque",
-      "chantier_naval_halle",
-      "mareval_entrepot",
-      "mareval_grande_grue",
-      "mareval_maison_1_redents",
-      "mareval_maison_2_ardoise",
-      "mareval_maison_3_accastilleur",
-      "mareval_maison_3_interieur",
-      "mareval_maison_4_poupe",
-      "mareval_maison_5_interieur",
-      "mareval_maison_5_tilda",
-      "mareval_maison_6_vigie",
-      "mareval_maison_7_passage",
-      "mareval_maison_8_flotte",
-      "semaphore_indicateur",
-      "semaphore_regulateur",
-      "semaphore_tour"
-    ],
-    "apercus": [
-      "cote_port_planche.png"
-    ],
-    "date": "23/12",
-    "note": ""
-  },
-  {
-    "statut": "À REGARDER",
-    "lot": "Mareval et Anse aux Mouettes",
-    "domaine": "cote_port",
-    "modeles": [
-      "anse_maison_3",
-      "anse_maison_4",
-      "quai_cale",
-      "quai_coin",
-      "quai_droit",
-      "quai_escalier"
-    ],
-    "apercus": [
-      "cote_port_planche.png"
-    ],
-    "date": "23/12",
-    "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
-  },
-  {
-    "statut": "À CORRIGER",
-    "lot": "Mareval et Anse aux Mouettes",
-    "domaine": "cote_port",
-    "modeles": [
-      "anse_chapelle",
-      "anse_dune_a",
-      "anse_dune_b",
-      "anse_fumoir",
-      "anse_maison_1",
-      "anse_maison_2",
-      "anse_maison_5",
-      "anse_sechoir_filets",
-      "anse_sechoir_poisson"
-    ],
-    "apercus": [
-      "cote_port_planche.png"
-    ],
-    "date": "23/12",
-    "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
-  },
-  {
-    "statut": "PRÊT",
-    "lot": "Végétation, Arbre aux Rubans, Ceiba-Mère",
-    "domaine": "steppe_desert",
-    "modeles": [
-      "acacia_parasol_a",
-      "arbre_aux_rubans_couronne",
-      "arbre_aux_rubans_offrandes",
-      "epineux_a",
-      "herbes_steppe_a",
-      "herbes_steppe_b",
-      "tapis_oasis_b"
-    ],
-    "apercus": [
-      "steppe_desert_lot1a.png",
-      "steppe_desert_lot1b.png",
-      "steppe_desert_rubans.png",
-      "steppe_desert_ceiba.png"
-    ],
-    "date": "23/12",
-    "note": ""
-  },
-  {
-    "statut": "À CORRIGER",
-    "lot": "Végétation, Arbre aux Rubans, Ceiba-Mère",
-    "domaine": "steppe_desert",
-    "modeles": [
-      "acacia_parasol_b",
-      "acacia_parasol_c",
-      "acacia_parasol_d",
-      "arbre_aux_rubans",
-      "arbre_aux_rubans_rubans",
-      "ceiba_mere",
-      "ceiba_mere_couronne",
-      "ceiba_mere_vie",
-      "dattier_fleurs_a",
-      "dattier_fleurs_b",
-      "epineux_b",
-      "epineux_c",
-      "herbes_steppe_c",
-      "palmier_bouquet",
-      "palmier_droit",
-      "palmier_jeune",
-      "palmier_mort",
-      "palmier_penche",
-      "tapis_oasis_a",
-      "tapis_oasis_c"
-    ],
-    "apercus": [
-      "steppe_desert_lot1a.png",
-      "steppe_desert_lot1b.png",
-      "steppe_desert_rubans.png",
-      "steppe_desert_ceiba.png"
-    ],
-    "date": "23/12",
-    "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
-  }
+ {
+  "statut": "PRÊT",
+  "lot": "Quai nu et mur de soutènement de 24",
+  "domaine": "ouvrages",
+  "modeles": [
+   "quai_nu",
+   "mur_soutenement_24"
+  ],
+  "apercus": [
+   "meubles_villes.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Cantelame : fentes des terrasses refermées sur 26 modèles",
+  "domaine": "cantelame",
+  "modeles": [
+   "atelier_mina",
+   "cantelame_echoppe",
+   "cantelame_maison_angle",
+   "cantelame_maison_arcade",
+   "cantelame_maison_badgir",
+   "cantelame_maison_colombier",
+   "cantelame_maison_cour",
+   "cantelame_maison_double",
+   "cantelame_maison_ecrasee",
+   "cantelame_maison_graveur",
+   "cantelame_maison_marchand",
+   "cantelame_maison_moucharabieh",
+   "cantelame_maison_porteur",
+   "cantelame_maison_terrasse",
+   "cantelame_maison_tour",
+   "cantelame_maison_verrier",
+   "caravanserail_cantelame",
+   "citerne_aux_marches",
+   "comptoir_de_l_eau",
+   "forge_cantelame",
+   "maison_de_la_huitieme_heure",
+   "maison_des_ombres",
+   "porte_des_dunes",
+   "porte_du_pont",
+   "souk_des_lentilles",
+   "tour_de_midi_sommet"
+  ],
+  "apercus": [
+   "cantelame_lot1.png",
+   "cantelame_lot2.png",
+   "cantelame_lot3.png",
+   "cantelame_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Croquevase complète : huit maisons, dépendances et maison des draps",
+  "domaine": "croquevase",
+  "modeles": [
+   "croquevase_maison_souche",
+   "croquevase_maison_champignon",
+   "croquevase_maison_alambic",
+   "croquevase_maison_equerre",
+   "croquevase_maison_penchee",
+   "croquevase_maison_tourbier",
+   "croquevase_maison_galerie",
+   "croquevase_maison_noyee",
+   "croquevase_hangar_barque",
+   "croquevase_sechoir",
+   "maison_des_draps",
+   "maison_des_draps_interieur"
+  ],
+  "apercus": [
+   "croquevase_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Hautépine complète : maisons, hospice, tribune, passerelles et palissade",
+  "domaine": "hautepine",
+  "modeles": [
+   "hautepine_maison_archer",
+   "hautepine_maison_miel",
+   "hautepine_maison_cordiere",
+   "hautepine_maison_tronc",
+   "hautepine_maison_tanneur",
+   "hautepine_fumoir",
+   "hautepine_remise",
+   "hospice_mousses",
+   "hospice_mousses_interieur",
+   "hautepine_maison_conteuse",
+   "hautepine_maison_trois_toits",
+   "hautepine_maison_veilleur",
+   "tribune_grande_chasse",
+   "hautepine_passerelle_droite",
+   "hautepine_passerelle_courte",
+   "hautepine_passerelle_plateforme",
+   "hautepine_passerelle_escalier",
+   "hautepine_palissade",
+   "hautepine_palissade_poteau"
+  ],
+  "apercus": [
+   "hautepine_lot5.png",
+   "hautepine_lot6.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Feuillancre : Fleur-Mère, atelier d'Ombeline et quatre lieux ; feuilles nuancées",
+  "domaine": "feuillancre",
+  "modeles": [
+   "feuillancre_maison_nid",
+   "feuillancre_maison_nid_interieur",
+   "feuillancre_maison_goutte",
+   "feuillancre_maison_bambou",
+   "feuillancre_maison_bambou_interieur",
+   "feuillancre_maison_racine",
+   "feuillancre_maison_teinturier",
+   "feuillancre_maison_feuille",
+   "feuillancre_maison_etages",
+   "feuillancre_maison_soie",
+   "arbre_pilier_a",
+   "arbre_pilier_b",
+   "arbre_pilier_c",
+   "auberge_feuillancre",
+   "auberge_feuillancre_interieur",
+   "halle_aux_encres",
+   "feuillancre_passerelle_18",
+   "feuillancre_passerelle_6",
+   "feuillancre_plancher",
+   "fleur_mere",
+   "fleur_mere_entrouverte",
+   "fleur_mere_ouverte",
+   "fleur_mere_epanouie",
+   "atelier_ombeline",
+   "atelier_ombeline_interieur",
+   "ecurie_des_racines",
+   "forge_du_sol",
+   "guet_de_la_tige",
+   "maison_etreinte"
+  ],
+  "apercus": [
+   "feuillancre_lot1.png",
+   "feuillancre_lot2.png",
+   "feuillancre_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Auréval : portes nord et ouest, corps de garde et bureau d'inscription",
+  "domaine": "aureval_portes",
+  "modeles": [
+   "porte_nord_bas",
+   "porte_nord_haut",
+   "porte_ouest_bas",
+   "porte_ouest_haut",
+   "porte_nord_vantail_gauche",
+   "porte_ouest_vantail_gauche_gauche",
+   "porte_ouest_vantail_droit_gauche",
+   "porte_nord_vantail_droit",
+   "porte_ouest_vantail_gauche_droit",
+   "porte_ouest_vantail_droit_droit",
+   "porte_nord_herse_basse",
+   "porte_nord_herse_haute",
+   "porte_ouest_herse_gauche",
+   "porte_ouest_herse_droit",
+   "corps_de_garde_aureval",
+   "corps_de_garde_aureval_interieur",
+   "corps_de_garde_aureval_porte_gauche",
+   "corps_de_garde_aureval_porte_droit",
+   "corps_de_garde_aureval_porte_cellule",
+   "bureau_inscription",
+   "bureau_inscription_interieur",
+   "bureau_inscription_porte_gauche",
+   "bureau_inscription_porte_droit"
+  ],
+  "apercus": [
+   "aureval_portes_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Ruines, épaves et vestiges de géants : 24 modèles",
+  "domaine": "ruines_champs",
+  "modeles": [
+   "epave_couchee",
+   "epave_proue",
+   "epave_membrures",
+   "mat_brise",
+   "ancre_geante",
+   "tas_planches",
+   "lances_bouquet_a",
+   "lances_bouquet_b",
+   "lances_bouquet_c",
+   "epee_plantee_a",
+   "epee_plantee_b",
+   "etendard_dechire",
+   "bouclier_plante",
+   "chariot_renverse",
+   "tumulus_pierre",
+   "tombe_soldat_a",
+   "tombe_soldat_b",
+   "casque_geant",
+   "gantelet_geant",
+   "bouclier_geant",
+   "arche_brisee",
+   "colonne_tombee",
+   "mur_eboule",
+   "escalier_perdu"
+  ],
+  "apercus": [
+   "ruines_champs.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Cantelame : sept autres maisons et trois lieux",
+  "domaine": "cantelame",
+  "modeles": [
+   "cantelame_maison_angle_porte",
+   "cantelame_maison_arcade_porte",
+   "cantelame_maison_badgir_porte",
+   "cantelame_maison_colombier_porte",
+   "cantelame_maison_ecrasee_porte",
+   "cantelame_maison_marchand_porte",
+   "cantelame_maison_porteur_porte",
+   "comptoir_de_l_eau_interieur",
+   "comptoir_de_l_eau_porte",
+   "maison_des_ombres_porte"
+  ],
+  "apercus": [
+   "cantelame_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Selvent : neuf autres tentes et yourtes",
+  "domaine": "selvent",
+  "modeles": [
+   "selvent_yourte_auvent",
+   "selvent_sellier",
+   "selvent_feutrier",
+   "selvent_tente_perches",
+   "selvent_tente_longue",
+   "tente_des_contes",
+   "yourte_blanche_interieur",
+   "yourte_blanche",
+   "selvent_yourte_guerrier",
+   "selvent_sechoir_viande"
+  ],
+  "apercus": [
+   "selvent_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Buissons et massifs : 16 modèles",
+  "domaine": "buissons_pre",
+  "modeles": [
+   "buisson_rond_a",
+   "buisson_rond_b",
+   "buisson_haut",
+   "noisetier",
+   "ronces_mures",
+   "genet",
+   "hortensia",
+   "rosier_eglantine",
+   "fougere_massif_a",
+   "fougere_massif_b",
+   "houx_givre",
+   "buisson_sec_steppe",
+   "epineux_desert",
+   "massif_jungle",
+   "buisson_corrompu",
+   "haie_taillee"
+  ],
+  "apercus": [
+   "buissons_pre.png"
+  ],
+  "date": "28/12",
+  "note": "texture buissons_pre.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Selvent complétée : enclos de clan",
+  "domaine": "selvent",
+  "modeles": [
+   "selvent_enclos_clan"
+  ],
+  "apercus": [
+   "cantelame_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Cantelame complétée : maison à cour, parc des dromadaires, souk refermé",
+  "domaine": "cantelame",
+  "modeles": [
+   "cantelame_maison_cour_porte",
+   "parc_des_dromadaires",
+   "souk_des_lentilles_etals"
+  ],
+  "apercus": [
+   "cantelame_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Dernier-Feu : le camp des survivants, 17 modèles et sa palissade",
+  "domaine": "dernier_feu",
+  "modeles": [
+   "dernier_feu_marmite_commune",
+   "dernier_feu_etal_des_reliques",
+   "dernier_feu_forge_bachee",
+   "dernier_feu_piquet_des_montures",
+   "dernier_feu_tente_de_tarn_interieur",
+   "dernier_feu_tente_de_tarn",
+   "dernier_feu_tour_de_guet",
+   "dernier_feu_tente_rapiecee",
+   "dernier_feu_abri_bouclier",
+   "dernier_feu_hutte_ossements",
+   "dernier_feu_abri_chariot",
+   "dernier_feu_foyer_commun",
+   "dernier_feu_abri_lances",
+   "dernier_feu_yourte_grise",
+   "dernier_feu_hutte_dalles",
+   "dernier_feu_tente_longue",
+   "dernier_feu_enclos_sans_poids",
+   "dernier_feu_tente_des_blesses",
+   "dernier_feu_palissade_travee",
+   "dernier_feu_palissade_angle",
+   "dernier_feu_palissade_porte"
+  ],
+  "apercus": [
+   "dernier_feu_lot1.png",
+   "dernier_feu_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Mobilier de ville et bords de route : 26 modèles",
+  "domaine": "mobilier_ville",
+  "modeles": [
+   "fontaine_vasques",
+   "fontaine_murale",
+   "puits_couvert",
+   "statue_gardien",
+   "statue_musicienne",
+   "lampadaire_pierre_fer",
+   "lanterne_murale",
+   "lanterne_bois",
+   "banc_pierre",
+   "banc_bois",
+   "etal_fruits",
+   "etal_etoffes",
+   "etal_poteries",
+   "panneau_affichage",
+   "borne_pierre",
+   "poteau_indicateur",
+   "abri_voyageur",
+   "abreuvoir",
+   "tas_de_bois",
+   "charrette",
+   "barriere_champ",
+   "muret_travee",
+   "muret_angle",
+   "muret_bout",
+   "autel_route",
+   "tonneaux_caisses"
+  ],
+  "apercus": [
+   "mobilier_ville.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Cantelame : 7 maisons et 8 lieux de la ville du désert",
+  "domaine": "cantelame",
+  "modeles": [
+   "atelier_mina_interieur",
+   "atelier_mina_porte",
+   "cantelame_echoppe_interieur",
+   "cantelame_echoppe_porte",
+   "cantelame_maison_double_porte_est",
+   "cantelame_maison_double_porte_ouest",
+   "cantelame_maison_graveur_porte",
+   "cantelame_maison_moucharabieh_porte",
+   "cantelame_maison_terrasse_interieur",
+   "cantelame_maison_terrasse_porte",
+   "cantelame_maison_tour_porte",
+   "cantelame_maison_verrier_porte",
+   "caravanserail_cantelame_galeries",
+   "caravanserail_cantelame_porte_droit",
+   "caravanserail_cantelame_porte_gauche",
+   "forge_cantelame_porte",
+   "maison_de_la_huitieme_heure_porte",
+   "tour_de_midi",
+   "tour_de_midi_interieur",
+   "tour_de_midi_porte"
+  ],
+  "apercus": [
+   "cantelame_lot1.png",
+   "cantelame_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Rochers des régions : cinq roches, falaises, arche et mesa",
+  "domaine": "rochers_regions",
+  "modeles": [
+   "rocher_calcaire_bloc",
+   "rocher_gres_bloc",
+   "rocher_granit_bloc",
+   "rocher_givre_bloc",
+   "rocher_calcaire_amas",
+   "rocher_gres_amas",
+   "rocher_granit_amas",
+   "rocher_givre_amas",
+   "rocher_calcaire_dalle",
+   "rocher_granit_dalle",
+   "rocher_gres_aiguille",
+   "rocher_givre_aiguille",
+   "arche_gres",
+   "mesa_gres",
+   "rocher_basalte_bloc",
+   "rocher_basalte_amas",
+   "rocher_basalte_aiguille",
+   "falaise_basalte",
+   "falaise_basalte_b",
+   "falaise_calcaire",
+   "falaise_calcaire_b",
+   "falaise_gres",
+   "falaise_gres_b",
+   "falaise_granit",
+   "falaise_granit_b",
+   "falaise_givre",
+   "falaise_givre_b"
+  ],
+  "apercus": [
+   "rochers_regions.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Selvent : 7 habitations et 8 lieux de la ville de tentes",
+  "domaine": "selvent",
+  "modeles": [
+   "selvent_yourte_famille_interieur",
+   "selvent_yourte_famille",
+   "selvent_yourte_aieule",
+   "selvent_yourte_chef_interieur",
+   "selvent_yourte_chef",
+   "selvent_yourte_double",
+   "selvent_tente_noire",
+   "selvent_chariot_maison",
+   "selvent_chariot_yourte",
+   "yourte_du_serment_interieur",
+   "yourte_du_serment",
+   "auberge_des_essieux",
+   "forge_de_la_khane",
+   "haras_bairek",
+   "marche_sous_la_voile",
+   "puits_a_sec",
+   "tour_de_guet_pliante",
+   "chariot_cousu"
+  ],
+  "apercus": [
+   "selvent_lot1.png",
+   "selvent_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Ponts de route : six familles, portées de 40 à 160",
+  "domaine": "ponts_route",
+  "modeles": [
+   "pont_arc_travee",
+   "pont_arc_culee",
+   "pont_couvert_travee",
+   "pont_couvert_culee",
+   "pont_suspendu_travee",
+   "pont_suspendu_pylone",
+   "pont_suspendu_cables_40",
+   "pont_suspendu_cables_80",
+   "pont_suspendu_cables_120",
+   "pont_suspendu_cables_160",
+   "gue_travee",
+   "gue_rampe",
+   "pont_lianes_40",
+   "pont_lianes_80",
+   "pont_lianes_120",
+   "pont_lianes_160",
+   "radeau_bac",
+   "bac_embarcadere_depart",
+   "bac_embarcadere_arrivee",
+   "bac_cable"
+  ],
+  "apercus": [
+   "ponts_route.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Herbes, fleurs et plantes de pré : 12 carreaux",
+  "domaine": "plantes_pre",
+  "modeles": [
+   "herbe_courte",
+   "herbe_haute",
+   "herbe_seche",
+   "graminees_epis",
+   "trefles_pissenlits",
+   "marguerites",
+   "coquelicots_bleuets",
+   "lavande_sauge",
+   "fougere",
+   "orties",
+   "roseaux",
+   "fleurs_aube"
+  ],
+  "apercus": [
+   "plantes_pre.png"
+  ],
+  "date": "28/12",
+  "note": "texture plantes_pre.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Croquevase : 6 maisons et 8 lieux des marais",
+  "domaine": "croquevase",
+  "modeles": [
+   "croquevase_maison_barque",
+   "croquevase_maison_barque_interieur",
+   "croquevase_maison_vannier",
+   "croquevase_maison_vannier_interieur",
+   "croquevase_maison_anguilles",
+   "croquevase_maison_double",
+   "croquevase_maison_haute",
+   "croquevase_maison_pilotis",
+   "auberge_croquevase",
+   "auberge_croquevase_interieur",
+   "embarcadere_passeur",
+   "forge_croquevase",
+   "forge_croquevase_interieur",
+   "halle_aux_remedes",
+   "officine_ysme",
+   "officine_ysme_interieur",
+   "poste_de_la_levee",
+   "poste_de_la_levee_interieur",
+   "maison_sans_pont",
+   "tour_aux_roseaux"
+  ],
+  "apercus": [
+   "croquevase_lot1.png",
+   "croquevase_lot2.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Port-de-Mareval : 12 maisons, criée et services",
+  "domaine": "mareval_ville",
+  "modeles": [
+   "mareval_maison_09_voilerie",
+   "mareval_maison_09_voilerie_porte",
+   "mareval_maison_10_lanternes",
+   "mareval_maison_10_lanternes_porte",
+   "mareval_maison_11_saleur",
+   "mareval_maison_11_saleur_porte",
+   "mareval_maison_12_escalier",
+   "mareval_maison_12_escalier_porte",
+   "mareval_maison_12_escalier_porte2",
+   "mareval_maison_13_herboriste",
+   "mareval_maison_13_herboriste_porte",
+   "mareval_maison_14_boulange",
+   "mareval_maison_14_boulange_porte",
+   "mareval_maison_14_boulange_interieur",
+   "mareval_maison_15_tonnelier",
+   "mareval_maison_15_tonnelier_porte",
+   "mareval_maison_16_tourelle",
+   "mareval_maison_16_tourelle_porte",
+   "mareval_maison_17_galerie",
+   "mareval_maison_17_galerie_porte",
+   "mareval_maison_18_mareyeur",
+   "mareval_maison_18_mareyeur_porte",
+   "mareval_maison_18_mareyeur_interieur",
+   "mareval_maison_19_tisserande",
+   "mareval_maison_19_tisserande_porte",
+   "mareval_maison_19_tisserande_interieur",
+   "mareval_maison_20_pignons_jumeaux",
+   "mareval_maison_20_pignons_jumeaux_porte",
+   "mareval_maison_20_pignons_jumeaux_porte2",
+   "mareval_criee",
+   "mareval_forge",
+   "mareval_forge_interieur",
+   "mareval_ecurie",
+   "mareval_ecurie_interieur",
+   "mareval_hospice",
+   "mareval_hospice_porte",
+   "mareval_hospice_interieur",
+   "mareval_poste_de_garde",
+   "mareval_poste_de_garde_porte",
+   "mareval_poste_de_garde_interieur",
+   "mareval_maison_oreline",
+   "mareval_maison_oreline_porte",
+   "mareval_maison_oreline_interieur"
+  ],
+  "apercus": [
+   "mareval_ville_lotA.png",
+   "mareval_ville_lotB.png"
+  ],
+  "date": "27/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Hautépine, lots 3 et 4 : 6 maisons et 6 services",
+  "domaine": "hautepine",
+  "modeles": [
+   "hautepine_maison_pilotis",
+   "hautepine_maison_double",
+   "hautepine_maison_bardeaux",
+   "hautepine_maison_charbonnier",
+   "hautepine_maison_bucheron",
+   "hautepine_maison_racines",
+   "ecurie_brume",
+   "forge_seve",
+   "halle_aux_bois",
+   "maison_des_dix_lits",
+   "porte_hautepine",
+   "poste_forestiers"
+  ],
+  "apercus": [
+   "hautepine_lot3.png",
+   "hautepine_lot4.png"
+  ],
+  "date": "27/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Mât des Rubans et Halle des Échos",
+  "domaine": "reperes_villes",
+  "modeles": [
+   "mat_des_rubans",
+   "mat_des_rubans_pied",
+   "mat_des_rubans_rubans_bas",
+   "mat_des_rubans_rubans_haut",
+   "halle_des_echos",
+   "halle_des_echos_toit",
+   "halle_des_echos_etals",
+   "halle_des_echos_decor"
+  ],
+  "apercus": [
+   "reperes_villes.png"
+  ],
+  "date": "27/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Arbres de la côte et de givre : 9 arbres",
+  "domaine": "arbres_cote_givre",
+  "modeles": [
+   "pin_maritime_parasol",
+   "pin_maritime_penche",
+   "tamaris_fleur",
+   "tamaris_vert",
+   "olivier_vieux",
+   "olivier_jeune",
+   "givre_grand",
+   "givre_tordu",
+   "givre_buisson"
+  ],
+  "apercus": [
+   "arbres_cote_givre.png"
+  ],
+  "date": "28/12",
+  "note": "texture rameaux_d.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Arbres et plantes des régions : désert, steppes, jungle, marais, braise, confins",
+  "domaine": "arbres_regions",
+  "modeles": [
+   "palmier_dattier",
+   "palmier_penche",
+   "cypres_fin",
+   "acacia_parasol",
+   "acacia_bas",
+   "arbre_contreforts",
+   "fromager_lianes",
+   "bambous_geants",
+   "bambous_petits",
+   "paletuvier",
+   "arbre_marais_mousses",
+   "nenuphars",
+   "joncs_iris",
+   "arbre_brule",
+   "souche_brulee",
+   "arbre_corrompu"
+  ],
+  "apercus": [
+   "arbres_regions.png"
+  ],
+  "date": "28/12",
+  "note": "texture rameaux_e.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Grands arbres de Hautépine et aulne de Croquevase",
+  "domaine": "arbres_villes",
+  "modeles": [
+   "hautepine_grand_arbre_a",
+   "hautepine_grand_arbre_b",
+   "hautepine_grand_arbre_c",
+   "vieux_chene_hautepine",
+   "croquevase_aulne_noye",
+   "croquevase_aulne_noye_b",
+   "croquevase_aulne_noye_c"
+  ],
+  "apercus": [
+   "arbres_villes.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Arbres légendaires allégés : Ceiba-Mère et Arbre aux Rubans",
+  "domaine": "arbres_villes",
+  "modeles": [
+   "ceiba_mere",
+   "ceiba_mere_couronne",
+   "ceiba_mere_vie",
+   "arbre_aux_rubans",
+   "arbre_aux_rubans_couronne",
+   "arbre_aux_rubans_rubans"
+  ],
+  "apercus": [
+   "arbres_legendaires.png"
+  ],
+  "date": "28/12",
+  "note": "garder LOD1 au loin ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Navires et barques de Mareval et de Croquevase",
+  "domaine": "navires",
+  "modeles": [
+   "trois_mats_passeurs",
+   "cogue_marchande",
+   "sloop_peche",
+   "barque_rames",
+   "barque_mat",
+   "barque_tableau",
+   "barque_plate_croquevase"
+  ],
+  "apercus": [
+   "navires.png"
+  ],
+  "date": "27/12",
+  "note": "marche sur les ponts à essayer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Conifères du monde : 13 arbres",
+  "domaine": "coniferes",
+  "modeles": [
+   "epicea_grand",
+   "epicea_moyen",
+   "epicea_elance",
+   "sapin_grand",
+   "sapin_neige_grand",
+   "sapin_neige_petit",
+   "melese_dore",
+   "sapin_jeune",
+   "pin_sylvestre_droit",
+   "pin_sylvestre_tordu",
+   "cedre_grand",
+   "cedre_jeune",
+   "conifere_mort"
+  ],
+  "apercus": [
+   "coniferes.png"
+  ],
+  "date": "27/12",
+  "note": "textures rameaux_c.png et rameaux_c_clair.png à envoyer ; jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Ponts de Croquevase, brise-vent de Selvent, escaliers de Mareval",
+  "domaine": "ouvrages",
+  "modeles": [
+   "pont_dos_d_ane_29",
+   "pont_dos_d_ane_34",
+   "pont_dos_d_ane_41",
+   "brise_vent_gauche",
+   "brise_vent_milieu",
+   "brise_vent_droit",
+   "cale_de_yourte",
+   "escalier_depart",
+   "escalier_volee",
+   "escalier_palier",
+   "mur_soutenement",
+   "mur_angle",
+   "parapet"
+  ],
+  "apercus": [
+   "ouvrages.png"
+  ],
+  "date": "27/12",
+  "note": "docs/chantiers/ouvrages.md"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Services de Brèchemoulin : auberge, forge, écurie de Nell, poste d'Ulric",
+  "domaine": "brechemoulin",
+  "modeles": [
+   "auberge_de_la_meule",
+   "forge_du_rhabilleur",
+   "ecurie_de_nell",
+   "poste_d_ulric"
+  ],
+  "apercus": [
+   "brechemoulin_services.png"
+  ],
+  "date": "27/12",
+  "note": "Positions dans docs/chantiers/brechemoulin.md"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Muraille d'Auréval : travée, angle et tour",
+  "domaine": "aureval_portes",
+  "modeles": [
+   "muraille_travee",
+   "muraille_angle",
+   "muraille_tour"
+  ],
+  "apercus": [
+   "aureval_portes_muraille.png"
+  ],
+  "date": "27/12",
+  "note": "Raccords dans docs/chantiers/aureval_portes.md ; contre la porte, travée à x = ±88"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Val d'Aube : écurie du passeur, poste de garde et pignon de la longère",
+  "domaine": "val_daube_maisons_c",
+  "modeles": [
+   "ecurie_passeur",
+   "ecurie_passeur_interieur",
+   "ecurie_passeur_porte_d",
+   "ecurie_passeur_porte_g",
+   "poste_de_garde",
+   "poste_de_garde_interieur",
+   "poste_de_garde_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_c_lot4.png"
+  ],
+  "date": "27/12",
+  "note": "La longère corrigée est dans val_daube_village ; escalier du guet à essayer à pied"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Hautépine : auberge, fourreur Osvin et clocher de brume",
+  "domaine": "hautepine",
+  "modeles": [
+   "auberge_hautepine",
+   "auberge_hautepine_interieur",
+   "auberge_hautepine_porte",
+   "auberge_hautepine_porte2",
+   "fourreur_osvin",
+   "clocher_brume",
+   "clocher_brume_cloche",
+   "clocher_brume_porte"
+  ],
+  "apercus": [
+   "hautepine_lot2.png"
+  ],
+  "date": "27/12",
+  "note": "Brancher : docs/chantiers/hautepine.md"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Porte sud d'Auréval",
+  "domaine": "aureval_portes",
+  "modeles": [
+   "porte_sud_bas",
+   "porte_sud_haut",
+   "porte_sud_interieur",
+   "porte_sud_herse_basse",
+   "porte_sud_herse_haute",
+   "porte_sud_vantail_gauche",
+   "porte_sud_vantail_droit"
+  ],
+  "apercus": [
+   "aureval_portes_sud.png"
+  ],
+  "date": "27/12",
+  "note": "Brancher : docs/chantiers/aureval_portes.md ; façade à l'ouest, seuil à y 193"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Hautépine, lot 1 : scierie et pavillon de chasse",
+  "domaine": "hautepine",
+  "modeles": [
+   "scierie_maelis",
+   "scierie_maelis_interieur",
+   "scierie_maelis_porte",
+   "scierie_maelis_roue",
+   "scierie_maelis_scie",
+   "pavillon_chasse",
+   "pavillon_chasse_interieur",
+   "pavillon_chasse_porte"
+  ],
+  "apercus": [
+   "hautepine_lot1.png"
+  ],
+  "date": "27/12",
+  "note": "amener l'eau au chenal et à la fosse ; fermer le trou de 6,8 studs de la rambarde du pavillon jusqu'aux passerelles du lot 4"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Brèchemoulin complet",
+  "domaine": "brechemoulin",
+  "modeles": [
+   "grand_moulin",
+   "grand_moulin_ailes",
+   "grand_moulin_gouvernail",
+   "grand_moulin_interieur",
+   "grand_moulin_rouet",
+   "grand_moulin_arbre",
+   "grand_moulin_porte",
+   "grand_moulin_porte_droite",
+   "grand_moulin_porte_galerie",
+   "cave_entree",
+   "halle_au_grain",
+   "halle_au_grain_interieur",
+   "maison_meuniere",
+   "maison_meuniere_interieur",
+   "maison_meuniere_porte",
+   "maison_du_four",
+   "maison_du_four_porte",
+   "maison_ancien_moulin",
+   "maison_ancien_moulin_porte",
+   "maison_au_pigeonnier",
+   "maison_au_pigeonnier_porte",
+   "maison_charretier",
+   "maison_charretier_interieur",
+   "maison_charretier_porte",
+   "maison_des_toiles",
+   "maison_des_toiles_porte",
+   "maison_des_toiles_porte_haute",
+   "maison_des_girouettes",
+   "maison_des_girouettes_porte",
+   "maison_grainetiere",
+   "maison_grainetiere_porte",
+   "pile_de_sacs",
+   "bascule_a_grain",
+   "grenier_sur_pilotis",
+   "girouette_coq",
+   "girouette_epi",
+   "girouette_chat",
+   "girouette_moulinet",
+   "maison_des_veilleurs",
+   "maison_des_veilleurs_interieur",
+   "maison_des_veilleurs_porte",
+   "maison_longue",
+   "maison_longue_porte",
+   "maison_haute",
+   "maison_haute_porte",
+   "maison_du_tailleur_de_meules",
+   "maison_du_tailleur_de_meules_porte"
+  ],
+  "apercus": [
+   "brechemoulin_lot1.png",
+   "brechemoulin_lot2.png",
+   "brechemoulin_lot3.png",
+   "brechemoulin_lot4.png"
+  ],
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Choux et vignes refaits",
+  "domaine": "val_daube_champs",
+  "modeles": [
+   "parcelle_choux",
+   "parcelle_vignes"
+  ],
+  "apercus": [
+   "val_daube_champs_lot4.png"
+  ],
+  "date": "27/12",
+  "note": ""
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Maison au jardin refaite",
+  "domaine": "val_daube_maisons_c",
+  "modeles": [
+   "maison_veuve_au_jardin",
+   "maison_veuve_au_jardin_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_c_lot3.png"
+  ],
+  "date": "27/12",
+  "note": "arbre fleuri à poser par Studio au point arbre"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Charron, herboriste, maison jumelle, grande chaumière, boulangerie meublée",
+  "domaine": "val_daube_maisons_c",
+  "modeles": [
+   "maison_boulanger",
+   "maison_boulanger_porte",
+   "maison_boulanger_interieur",
+   "maison_lavandiere",
+   "maison_lavandiere_porte",
+   "maison_berger",
+   "maison_berger_porte",
+   "maison_charron",
+   "maison_charron_porte_g",
+   "maison_charron_porte_d",
+   "maison_charron_interieur",
+   "maison_herboriste",
+   "maison_herboriste_porte",
+   "maison_jumelle",
+   "maison_jumelle_porte_gauche",
+   "maison_jumelle_porte_droite",
+   "maison_chaume_haute",
+   "maison_chaume_haute_porte",
+   "maison_chaume_haute_porte_etage"
+  ],
+  "apercus": [
+   "val_daube_maisons_c_lot1.png",
+   "val_daube_maisons_c_lot2.png",
+   "val_daube_maisons_c_interieurs.png"
+  ],
+  "date": "26/12",
+  "note": "Boulanger et charron se visitent : intérieurs prêts, la porte du boulanger peut s'ouvrir. Lot 1 réexporté, à reprendre. Placer le charron loin de maison_toit_b (charretier). maison_veuve_au_jardin est en reprise"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Village complet : huit maisons avec portes, lieux repris, fête des lanternes",
+  "domaine": "val_daube_village",
+  "modeles": [
+   "maison_longere",
+   "maison_longere_porte",
+   "maison_longere_porte_2",
+   "maison_longere_interieur",
+   "maison_colombage",
+   "maison_colombage_porte",
+   "maison_colombage_interieur",
+   "maison_equerre",
+   "maison_equerre_porte",
+   "maison_perron",
+   "maison_perron_porte",
+   "maison_perron_porte_2",
+   "maison_ronde",
+   "maison_ronde_porte",
+   "maison_tisserands",
+   "maison_tisserands_porte",
+   "maison_tisserands_porte_2",
+   "maison_grande_ferme",
+   "maison_grande_ferme_porte",
+   "maison_grande_ferme_porte_2",
+   "maison_grande_ferme_porte_3",
+   "maison_pigeonnier",
+   "maison_pigeonnier_porte",
+   "forge_haldren",
+   "forge_haldren_porte",
+   "forge_haldren_atelier",
+   "forge_haldren_chambre",
+   "forge_haldren_chambre_porte",
+   "auberge_lueur",
+   "auberge_lueur_porte",
+   "auberge_lueur_salle",
+   "auberge_lueur_etage",
+   "auberge_lueur_etage_porte",
+   "cloche_felee",
+   "cloche_refondue",
+   "tour_cloche",
+   "halle_marche",
+   "lanterne_portee_eteinte",
+   "lanterne_portee_allumee",
+   "lanterne_posee_eteinte",
+   "lanterne_posee_allumee",
+   "guirlande_24",
+   "guirlande_40",
+   "mat_lanternes",
+   "etal_lanternes",
+   "etal_soupe",
+   "etal_fruits_village",
+   "etal_jouets",
+   "etal_renverse",
+   "estrade_musiciens",
+   "banc_fete",
+   "table_fete",
+   "puits_village",
+   "four_a_pain"
+  ],
+  "apercus": [
+   "val_daube_village_lot1.png",
+   "val_daube_village_maisons.png",
+   "val_daube_village_fete.png"
+  ],
+  "date": "26/12",
+  "note": "Tout le dossier est à reprendre, lieux compris. Champ cote : côté du battant depuis les gonds. Les _LOD sont inutiles avec SLIM. etal_renverse : laisser Foliage en double face (0,9 %)"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Champs complets : cultures, meules, épouvantails, haies, murets et clôtures",
+  "domaine": "val_daube_champs",
+  "modeles": [
+   "abreuvoir_pre",
+   "bottes_foin",
+   "brouette_outils",
+   "cloture_bois_16",
+   "cloture_bois_32",
+   "cloture_bois_angle",
+   "cloture_portail",
+   "cloture_portail_porte",
+   "cloture_tressee",
+   "epouvantail_a",
+   "epouvantail_b",
+   "gerbes_ble",
+   "haie_angle",
+   "haie_bout",
+   "haie_droite_32",
+   "haie_droite_a",
+   "haie_droite_b",
+   "haie_trouee",
+   "meule_coiffee",
+   "meule_conique",
+   "meule_entamee",
+   "muret_angle",
+   "muret_bout",
+   "muret_droit_16",
+   "muret_droit_32",
+   "muret_echalier",
+   "parcelle_ble_coupe",
+   "parcelle_ble_mur",
+   "parcelle_lin",
+   "parcelle_sillons",
+   "ruches",
+   "tas_de_bois"
+  ],
+  "apercus": [
+   "val_daube_champs_lot1.png",
+   "val_daube_champs_lot2.png",
+   "val_daube_champs_lot3.png",
+   "val_daube_champs_lot4.png"
+  ],
+  "date": "26/12",
+  "note": "Tout le dossier est à reprendre : textures/cultures.png a changé. Choux et vignes suivent, en reprise. Le blé et le lin peuvent dépasser d'environ 0,6 stud"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Voiture blanche et sa portière",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "voiture_blanche",
+   "voiture_blanche_porte"
+  ],
+  "apercus": [
+   "val_daube_nature_voiture_blanche.png"
+  ],
+  "date": "26/12",
+  "note": "Portière commune aux deux côtés (pivot et vantail_rot_z). Glass à Transparency 0,7. Embrasure 3,9 x 7,35 : prévoir une invite pour monter"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Maisons du potier et du sabotier",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_potier",
+   "maison_potier_porte",
+   "maison_potier_interieur",
+   "maison_sabotier",
+   "maison_sabotier_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot3.png"
+  ],
+  "date": "26/12",
+  "note": "Moins de 20 000 triangles chacune. Le potier se visite, l'atelier du sabotier est ouvert mais sa porte est décorative"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Champ des Lueurs, huit modules",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "lueurs_pierre_levee",
+   "lueurs_pierres_trio",
+   "lueurs_porte_pierres",
+   "lueurs_autel",
+   "lueurs_lanternes_tombees",
+   "lueurs_passerelle_droite",
+   "lueurs_passerelle_coude",
+   "lueurs_fleurs"
+  ],
+  "apercus": [
+   "val_daube_nature_lueurs.png"
+  ],
+  "date": "26/12",
+  "note": "Étiquettes des lanternes vierges : points nom_* du manifeste. Passerelles : dessus à 1,4 stud, 6 de large, raccords au manifeste"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Trois maisons au toit crevé, abîmées et réparées",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_toit_a_abimee",
+   "maison_toit_a_abimee_porte",
+   "maison_toit_a_reparee",
+   "maison_toit_a_reparee_porte",
+   "maison_toit_b_abimee",
+   "maison_toit_b_abimee_porte",
+   "maison_toit_b_reparee",
+   "maison_toit_b_reparee_porte",
+   "maison_toit_c_abimee",
+   "maison_toit_c_abimee_porte",
+   "maison_toit_c_reparee",
+   "maison_toit_c_reparee_porte",
+   "maison_toit_a_interieur"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot2.png"
+  ],
+  "date": "26/12",
+  "note": "a : école (classe meublée), b : charretier, c : pêcheur. Pour réparer : changer le modèle ET ses collisions, garder la porte et l'intérieur. Le battant de b sort à 0,6 % à la grille par défaut, 0 % à la grille 480 : faux positif"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Ferme brûlée, pont cassé en trois états, tour corrigée",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "ferme_brulee",
+   "pont_casse",
+   "pont_casse_chantier",
+   "pont_casse_repare",
+   "tour_haute_garde"
+  ],
+  "apercus": [
+   "val_daube_nature_ferme_brulee.png",
+   "val_daube_nature_pont_casse.png",
+   "val_daube_nature_tour_haute_garde.png"
+  ],
+  "date": "26/12",
+  "note": "Tour à reprendre : lierre à deux faces, 274 boîtes au lieu de 383. Pont : trois états de même origine, à échanger sur place ; le cassé ne se traverse pas (voulu)"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Maison de la Doyenne (meublée) et maison de l'apiculteur",
+  "domaine": "val_daube_maisons_b",
+  "modeles": [
+   "maison_doyenne",
+   "maison_doyenne_interieur",
+   "maison_doyenne_porte",
+   "maison_apiculteur",
+   "maison_apiculteur_porte"
+  ],
+  "apercus": [
+   "val_daube_maisons_b_lot1.png"
+  ],
+  "date": "26/12",
+  "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Village du Val d'Aube",
+  "domaine": "val_daube_village",
+  "modeles": [
+   "moulin_brechemoulin",
+   "moulin_brechemoulin_ailes"
+  ],
+  "apercus": [
+   "val_daube_village_planche.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Colosse tombé et Tour de Haute-Garde",
+  "domaine": "val_daube_nature",
+  "modeles": [
+   "colosse_bas",
+   "colosse_haut",
+   "colosse_main_fermee",
+   "colosse_main_ouverte",
+   "colosse_tete"
+  ],
+  "apercus": [
+   "val_daube_nature_colosse.png",
+   "val_daube_nature_colosse_visage.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Vigile-sur-Neige et Montée des Trois Cents Marches",
+  "domaine": "couronne_confins",
+  "modeles": [
+   "montee_chapelle_col",
+   "montee_chaussures_adultes",
+   "montee_chaussures_enfants",
+   "montee_chaussures_jeunes",
+   "montee_escalier_palier",
+   "montee_escalier_virage",
+   "montee_escalier_volee",
+   "montee_mat_cloches_a",
+   "montee_mat_cloches_b",
+   "montee_mat_cloches_c",
+   "montee_refuge_trois_feux",
+   "vigile_bains_vapeur",
+   "vigile_galerie_angle",
+   "vigile_galerie_droite",
+   "vigile_galerie_escalier",
+   "vigile_maison_1_foyer",
+   "vigile_maison_2_tisserande",
+   "vigile_maison_3_tourelle",
+   "vigile_maison_4_croupe",
+   "vigile_maison_5_en_l",
+   "vigile_maison_6_caves",
+   "vigile_maison_7_doyenne",
+   "vigile_maison_soins_lunne",
+   "vigile_poste_veilleurs"
+  ],
+  "apercus": [
+   "couronne_confins_vigile.png",
+   "couronne_confins_montee.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "brasillon_maison_canal",
+   "brasillon_maison_forgeron",
+   "brasillon_maison_forgeron_interieur",
+   "brasillon_maison_haute",
+   "brasillon_maison_jumelle",
+   "brasillon_maison_orgue",
+   "brasillon_maison_tablee",
+   "brasillon_maison_tablee_interieur",
+   "cruxmont_maison_chevalement",
+   "cruxmont_maison_encastree",
+   "muraille_cendre_a",
+   "muraille_cendre_b",
+   "muraille_cendre_c",
+   "pont_basalte",
+   "pont_grille",
+   "porte_braise_cadre",
+   "porte_braise_fermee",
+   "porte_braise_ouverte",
+   "porte_braise_vantail_droit",
+   "porte_braise_vantail_gauche",
+   "wagonnet_plein",
+   "wagonnet_renverse",
+   "wagonnet_vide"
+  ],
+  "apercus": [
+   "braise_cruxmont_villes.png",
+   "braise_cruxmont_porte_fermee.png",
+   "braise_cruxmont_porte_ouverte.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À REGARDER",
+  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "brasillon_bains",
+   "brasillon_bains_interieur",
+   "brasillon_forge_kolven",
+   "brasillon_forge_kolven_interieur",
+   "brasillon_halle_enclumes",
+   "canal_chute",
+   "canal_croix",
+   "canal_droit",
+   "canal_tete",
+   "canal_virage",
+   "cruxmont_ascenseur_cabine",
+   "cruxmont_ascenseur_contrepoids",
+   "cruxmont_ascenseur_tour",
+   "cruxmont_bouche_mine",
+   "cruxmont_fonderie_oda_interieur",
+   "cruxmont_maison_chevalement_interieur",
+   "cruxmont_maison_encastree_interieur",
+   "passerelle_droite",
+   "passerelle_escalier",
+   "passerelle_palier",
+   "passerelle_pont",
+   "rail_butoir",
+   "rail_courbe",
+   "rail_droit"
+  ],
+  "apercus": [
+   "braise_cruxmont_villes.png",
+   "braise_cruxmont_porte_fermee.png",
+   "braise_cruxmont_porte_ouverte.png"
+  ],
+  "date": "23/12",
+  "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "cruxmont_fonderie_oda",
+   "cruxmont_maison_double",
+   "cruxmont_maison_echelles",
+   "cruxmont_maison_encorbellement",
+   "cruxmont_maison_wagons"
+  ],
+  "apercus": [
+   "braise_cruxmont_villes.png",
+   "braise_cruxmont_porte_fermee.png",
+   "braise_cruxmont_porte_ouverte.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Mareval et Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "auberge_ancre",
+   "auberge_ancre_interieur",
+   "capitainerie",
+   "capitainerie_interieur",
+   "chaine_tour_cloche",
+   "chaine_tour_treuil",
+   "chaine_travee",
+   "chantier_naval_coque",
+   "chantier_naval_halle",
+   "mareval_entrepot",
+   "mareval_grande_grue",
+   "mareval_maison_1_redents",
+   "mareval_maison_2_ardoise",
+   "mareval_maison_3_accastilleur",
+   "mareval_maison_3_interieur",
+   "mareval_maison_4_poupe",
+   "mareval_maison_5_interieur",
+   "mareval_maison_5_tilda",
+   "mareval_maison_6_vigie",
+   "mareval_maison_7_passage",
+   "mareval_maison_8_flotte",
+   "semaphore_indicateur",
+   "semaphore_regulateur",
+   "semaphore_tour"
+  ],
+  "apercus": [
+   "cote_port_planche.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À REGARDER",
+  "lot": "Mareval et Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "anse_maison_3",
+   "anse_maison_4",
+   "quai_cale",
+   "quai_coin",
+   "quai_droit",
+   "quai_escalier"
+  ],
+  "apercus": [
+   "cote_port_planche.png"
+  ],
+  "date": "23/12",
+  "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Mareval et Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "anse_chapelle",
+   "anse_dune_a",
+   "anse_dune_b",
+   "anse_fumoir",
+   "anse_maison_1",
+   "anse_maison_2",
+   "anse_maison_5",
+   "anse_sechoir_filets",
+   "anse_sechoir_poisson"
+  ],
+  "apercus": [
+   "cote_port_planche.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Végétation, Arbre aux Rubans, Ceiba-Mère",
+  "domaine": "steppe_desert",
+  "modeles": [
+   "acacia_parasol_a",
+   "arbre_aux_rubans_couronne",
+   "arbre_aux_rubans_offrandes",
+   "epineux_a",
+   "herbes_steppe_a",
+   "herbes_steppe_b",
+   "tapis_oasis_b"
+  ],
+  "apercus": [
+   "steppe_desert_lot1a.png",
+   "steppe_desert_lot1b.png",
+   "steppe_desert_rubans.png",
+   "steppe_desert_ceiba.png"
+  ],
+  "date": "23/12",
+  "note": ""
+ },
+ {
+  "statut": "À CORRIGER",
+  "lot": "Végétation, Arbre aux Rubans, Ceiba-Mère",
+  "domaine": "steppe_desert",
+  "modeles": [
+   "acacia_parasol_b",
+   "acacia_parasol_c",
+   "acacia_parasol_d",
+   "arbre_aux_rubans",
+   "arbre_aux_rubans_rubans",
+   "ceiba_mere",
+   "ceiba_mere_couronne",
+   "ceiba_mere_vie",
+   "dattier_fleurs_a",
+   "dattier_fleurs_b",
+   "epineux_b",
+   "epineux_c",
+   "herbes_steppe_c",
+   "palmier_bouquet",
+   "palmier_droit",
+   "palmier_jeune",
+   "palmier_mort",
+   "palmier_penche",
+   "tapis_oasis_a",
+   "tapis_oasis_c"
+  ],
+  "apercus": [
+   "steppe_desert_lot1a.png",
+   "steppe_desert_lot1b.png",
+   "steppe_desert_rubans.png",
+   "steppe_desert_ceiba.png"
+  ],
+  "date": "23/12",
+  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ }
 ]
