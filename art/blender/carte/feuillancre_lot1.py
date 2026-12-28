@@ -7,6 +7,7 @@ sh tools/blender/file4.sh art/blender/carte/feuillancre_lot1.py -- --marche     
 """
 import math
 import os
+import random
 import runpy
 import sys
 
@@ -24,7 +25,7 @@ if __name__ == "__main__":                       # lancé seul : passe la main a
     lot = os.path.basename(__file__).split("_lot")[1][0]
     if "--vues" not in args and "--planche" not in args and "--lot" not in args:
         args += ["--lot", lot]
-    sys.argv = sys.argv[:1] + ["--", "--modules", "feuillancre_lot1,feuillancre_lot2"] + args
+    sys.argv = sys.argv[:1] + ["--", "--modules", "feuillancre_lot1,feuillancre_lot2,feuillancre_lot3"] + args
     runpy.run_path(os.path.join(ICI, "hautepine.py"), run_name="__main__")
     sys.exit(0)
 
@@ -32,7 +33,7 @@ import bpy  # noqa: E402
 import hautepine_outils as H  # noqa: E402
 import hautepine_planches as PL  # noqa: E402
 import hautepine_socle as S  # noqa: E402
-from hautepine_socle import D, TAU, Matrix, Vector, cote, lerp  # noqa: E402
+from hautepine_socle import D, TAU, Matrix, Vector, cote, lerp, noise  # noqa: E402
 
 MODELES, modele = H.catalogue()
 H.PONT = 0.0
@@ -49,7 +50,7 @@ NOUVELLES = {
     "Palme": ((44, 146, 70), "SmoothPlastic", None, "grande feuille", "Roof"),
     "PalmeC": ((126, 190, 52), "SmoothPlastic", None, "feuille jeune", "Roof"),
     "PalmeT": ((28, 138, 122), "SmoothPlastic", None, "feuille bleutée", "Roof"),
-    "Nervure": ((214, 212, 108), "SmoothPlastic", None, "nervure", "Roof"),
+    "Nervure": ((108, 134, 44), "SmoothPlastic", None, "nervure, plus sombre que le limbe", "Roof"),
     "Mousse": ((100, 142, 50), "LeafyGrass", None, "mousse", "Roof"),
     "Vivant": ((112, 82, 54), "Wood", "ecorce", "bois vivant", "Wood"),
     "Osier": ((146, 100, 58), "Wood", None, "branches tressées", "Wood"),
@@ -104,6 +105,91 @@ def forme(fn):
     return fn
 
 
+# ------------------------------------------------------------------------------------------------- teintes des feuilles
+# Couleurs de sommet seules : dégradé pied-pointe, une nuance par feuille, bords brunis. Aucun tirage sur le hasard du modèle.
+VERTES = ("Palme", "PalmeC", "PalmeT")
+NUANCES = ((.44, None), (.62, (150, 184, 46)), (.76, (34, 114, 58)), (.87, (120, 134, 42)), (.94, (188, 164, 50)), (1.0, (146, 102, 48)))
+BRUN = (150, 112, 46)
+
+
+def melange(a, b, t):
+    return tuple(lerp(x, y, max(0.0, min(1.0, t))) for x, y in zip(a, b))
+
+
+def nuance(mat, cle, graine, brun=True):
+    """Couleur d'une feuille : la sienne (le plus souvent), jaune-vert, vert profond, olive, ambre ou brune."""
+    h = random.Random(graine)
+    base = mat[cle]
+    if cle in VERTES:
+        q = h.random() * (1.0 if brun else NUANCES[-2][0])
+        autre = next(c for seuil, c in NUANCES if q <= seuil)
+        if autre:
+            base = melange(base, autre, .45 if cle == "PalmeT" else .85)
+    k = h.uniform(.9, 1.1)
+    return tuple(c * k for c in base)
+
+
+def degrade(rgb, t):
+    """Pied sombre et froid, pointe claire et chaude."""
+    k = lerp(.66, 1.2, t)
+    return rgb[0] * k * (1 + .14 * t), rgb[1] * k, rgb[2] * k * (1.08 - .22 * t)
+
+
+@forme
+def teinter(self, sommets, cle, rgb):
+    """Note la couleur voulue de chaque sommet ; rgb = couleur ou liste de couleurs."""
+    if not hasattr(self, "_teintes"):
+        self._teintes = []
+    liste = rgb if isinstance(rgb, list) else [rgb] * len(sommets)
+    self._teintes += [(v.co.copy(), cle, c) for v, c in zip(sommets, liste)]
+
+
+_peindre = S.Modele._peindre
+
+
+def _peindre_feuilles(self, ilots, couleurs):
+    r = _peindre(self, ilots, couleurs)
+    if not getattr(self, "_teintes", None):
+        return r
+    voulu = {}
+    for co, cle, rgb in self._teintes:
+        p = self.deforme(co) if self.deforme else co.copy()
+        p.z = max(self.fond, p.z)
+        voulu[(self.piece(cle),) + tuple(round(v * 100) for v in p)] = (cle, rgb)
+    for piece, (P, F_, C, coul, moy) in self.mailles.items():
+        absolu = C * S.np.array(coul, float)
+        touche = False
+        for i, q in enumerate(P):
+            t = voulu.get((piece,) + tuple(round(v * 100) for v in q))
+            if t:
+                cle, rgb = t
+                absolu[i] *= S.np.array(rgb, float) / S.np.maximum(S.np.array(self.mat[cle], float), 1)
+                touche = True
+        if not touche:
+            continue
+        absolu = S.np.clip(absolu, 4, 255)
+        neuf = S.np.array(couleurs[piece], float) if couleurs and piece in couleurs else S.np.maximum(S.np.percentile(absolu, 99.5, axis=0), absolu.mean(0)).round()
+        self.mailles[piece] = (P, F_, S.np.clip(absolu / neuf, 0, 1), tuple(int(x) for x in neuf), tuple(int(x) for x in absolu.mean(0)))
+    return r
+
+
+S.Modele._peindre = _peindre_feuilles
+_feuille = S.Modele.feuille
+
+
+@forme
+def feuille(self, cle, p, d, nor, lg, la):
+    if cle not in VERTES + ("Violet", "Turquoise"):
+        return _feuille(self, cle, p, d, nor, lg, la)
+    bm = self.bm(cle)
+    avant = len(bm.verts)
+    _feuille(self, cle, p, d, nor, lg, la)
+    bm.verts.ensure_lookup_table()
+    vs = [bm.verts[i] for i in range(avant, len(bm.verts))]
+    rgb = nuance(self.mat, cle, f"{self.nom}:{p[0]:.2f}:{p[1]:.2f}:{p[2]:.2f}")
+    self.teinter(vs, cle, [degrade(rgb, t) for t in (0.0, .5, 1.0, .62)])
+
+
 # ------------------------------------------------------------------------------------------------- formes
 @forme
 def culm(self, a, b, r=.42, cle="Bambou", noeuds=2, n=6, r1=None):
@@ -156,7 +242,7 @@ def revolution(self, cle, profil, n=24, x=0.0, y=0.0, module=None, sy=1.0):
             f = module(a, z) if module else 1.0
             pts.append((x + r * f * math.cos(a), y + r * f * sy * math.sin(a), z))
     F = [(i * k + j, ((i + 1) % n) * k + j, ((i + 1) % n) * k + (j + 1) % k, i * k + (j + 1) % k) for i in range(n) for j in range(k)]
-    self.ajoute(cle, pts, F)
+    return self.ajoute(cle, pts, F)
 
 
 @forme
@@ -223,7 +309,21 @@ def limbe(self, f, w, cle="Palme", cle2=None, nu=12, nv=4, ep=.3, nervures=6, co
                 q = j * (nu + 1) + i
                 t = (q, q + 1, q + nu + 2, q + nu + 1)
                 faces.append(t if side < 0 else t[::-1])
-        self.toile(c, pts, faces, ep)
+        vs = self.toile(c, pts, faces, ep)
+        rgb = nuance(self.mat, c, f"{self.nom}:{pts[0]}:{side}", False)
+        teintes = []
+        for j in range(nv + 1):
+            for i in range(nu + 1):
+                u, v = i / nu, j / nv
+                q = Vector(pts[j * (nu + 1) + i])
+                n1, n2 = noise.noise(q * .23 + Vector((5, 1, 9))), noise.noise(q * .55 + Vector((2, 8, 3)))
+                col = melange(rgb, (158, 186, 46), n1 * 1.7)          # plaques plus jaunes
+                col = melange(col, (30, 104, 56), -n1 * 1.6)          # plaques plus profondes
+                if j == nv:
+                    col = melange(col, BRUN, .25 + n2 * 1.6)          # bord roussi
+                k = (1.0 if j else .72) * (1.0 + (.1 if i % 2 else -.06))  # pli central, côtes entre les nervures
+                teintes.append(tuple(x * k for x in degrade(col, u)))
+        self.teinter(vs, c, teintes * 2)
     haut = Vector((0, 0, ep * .7))
     self.liane([F(i / 10, 0) + haut for i in range(11)], rn, "Nervure", 6, rn * .2)
     for i in range(nervures):
@@ -515,7 +615,8 @@ def nid(m):
         m.liane([((R(z) + .35) * math.cos(a), (R(z) + .35) * math.sin(a), z) for z in (-.8, 4, 8, 12)] + [(10.5 * math.cos(a + .1), 10.5 * math.sin(a + .1), 14.8)], .36, "Vivant", 5, .18)
     # dôme : coque pleine, puis rangs de feuilles
     dome = [(11.5, 12.4), (10.8, 15.0), (8.6, 18.2), (5.0, 20.6), (1.6, 21.8), (.05, 22.2)]
-    m.revolution("Palme", dome + [(.05, 21.2), (1.5, 20.8), (4.8, 19.6), (8.0, 17.4), (9.9, 14.6), (10.4, 12.6)], 26)
+    v = m.revolution("Palme", dome + [(.05, 21.2), (1.5, 20.8), (4.8, 19.6), (8.0, 17.4), (9.9, 14.6), (10.4, 12.6)], 26)
+    m.teinter(v, "Palme", [degrade(melange(m.mat["Palme"], (130, 160, 44), noise.noise(q.co * .3) * 1.8), max(0, min(1, (q.co.z - 12) / 10))) for q in v])
     for a_, b_ in zip(dome, dome[1:]):
         for i in range(2):
             r, z = lerp(a_[0], b_[0], (i + .5) / 2), lerp(a_[1], b_[1], (i + .5) / 2)
@@ -610,7 +711,8 @@ def goutte(m):
     o = angle_porte(9.6)
     m.coque(R, .9, 11.4, .8, [(*o, 10.8)], "Vannerie", 26, 5, 0, Y)
     haut = [(R(z), z) for z in (11.3, 14, 17.4, 21.4, 24.8, 27.2)]
-    m.revolution("PalmeT", haut + [(.05, 27.6), (.05, 26.6)] + [(max(.05, r - .7), z - .2) for r, z in haut[::-1]], 24, 0, Y)
+    v = m.revolution("PalmeT", haut + [(.05, 27.6), (.05, 26.6)] + [(max(.05, r - .7), z - .2) for r, z in haut[::-1]], 24, 0, Y)
+    m.teinter(v, "PalmeT", [degrade(melange(m.mat["PalmeT"], (90, 160, 52), (q.co.z - 17) / 9), max(0, min(1, (q.co.z - 11) / 17))) for q in v])
     for z in (13, 17, 21):
         m.bloc(0, Y, z - 2, z + 2, 1.5 * R(z), 1.5 * R(z))
     m.tour("Vivant", [(.4, -.4), (5.8, .5), (5.6, 1.1), (.02, 1.1)], 16, 0, Y)

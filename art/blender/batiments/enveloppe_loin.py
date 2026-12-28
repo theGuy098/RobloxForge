@@ -7,6 +7,7 @@ personne ne voit du dehors reste plein. La surface du volume est simplifiée, d�
 import argparse
 import math
 import os
+import pickle
 import sys
 import tempfile
 
@@ -21,6 +22,8 @@ ap.add_argument("--pas", type=float, default=5)
 ap.add_argument("--tri", type=int, default=56000)
 ap.add_argument("--px", type=int, default=1400)
 ap.add_argument("--texture", type=int, default=1024)
+ap.add_argument("--fermer", type=int, default=0, help="bouche les creux plus étroits que 2 x ce nombre de cubes")
+ap.add_argument("--photos", help="fichier où garder les photos, pour refaire la suite sans les reprendre")
 o = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 DOSSIER = os.path.join(RACINE, "art", "export", "batiments", o.nom)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(DOSSIER, o.nom + ".blend"))
@@ -132,7 +135,10 @@ def lire(f):
 
 
 VUES = []
-for i, (az, el) in enumerate(ANGLES):
+if o.photos and os.path.exists(o.photos):                        # photos déjà prises : on ne refait que la suite
+    with open(o.photos, "rb") as fic:
+        VUES = pickle.load(fic)
+for i, (az, el) in enumerate([] if VUES else ANGLES):
     d = Vector((math.cos(math.radians(el)) * math.sin(math.radians(az)), -math.cos(math.radians(el)) * math.cos(math.radians(az)), math.sin(math.radians(el))))
     q = d.to_track_quat("Z", "Y").to_matrix()
     M = np.array(q)                                              # colonnes : droite, haut, vers l'oeil
@@ -152,6 +158,10 @@ for i, (az, el) in enumerate(ANGLES):
     os.remove(sc.render.filepath)
     VUES.append((M, centre, float(t.max()) / max(coul.shape[:2]), coul.astype(np.float32), prof.astype(np.float32)))
     print(f"vue {i + 1}/{len(ANGLES)} az {az:.0f} el {el:.0f}", coul.shape, round(float(prof[prof < 1e5].min()), 1), flush=True)
+
+if o.photos and not os.path.exists(o.photos):
+    with open(o.photos, "wb") as fic:
+        pickle.dump(VUES, fic)
 
 
 def viser(v, P):
@@ -181,6 +191,13 @@ for z in range(N[2]):
         x, y, d, ok = viser(v, P)
         f = np.maximum(f, np.where(ok, np.clip(v[4][y, x] - d, -T, T), T))
     F[:, :, z] = f.reshape(N[0], N[1])
+if o.fermer:                                                     # bouche les petits creux qui mangent le budget de triangles
+    from scipy import ndimage
+    n = 2 * o.fermer + 1
+    F = np.pad(F, o.fermer, constant_values=T)
+    F = ndimage.maximum_filter(ndimage.minimum_filter(F, n), n)[(slice(o.fermer, -o.fermer),) * 3]
+    q, _ = ndimage.label(F > 0)
+    F[(F > 0) & (q != q[N[0] // 2, N[1] // 2, -1])] = -pas         # poches fermées : pleines
 F[0], F[-1], F[:, 0], F[:, -1], F[:, :, -1] = T, T, T, T, T
 F[:, :, 0] = -T
 
