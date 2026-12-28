@@ -1,6 +1,42 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Ruines, épaves et vestiges de géants : 24 modèles",
+  "domaine": "ruines_champs",
+  "modeles": [
+   "epave_couchee",
+   "epave_proue",
+   "epave_membrures",
+   "mat_brise",
+   "ancre_geante",
+   "tas_planches",
+   "lances_bouquet_a",
+   "lances_bouquet_b",
+   "lances_bouquet_c",
+   "epee_plantee_a",
+   "epee_plantee_b",
+   "etendard_dechire",
+   "bouclier_plante",
+   "chariot_renverse",
+   "tumulus_pierre",
+   "tombe_soldat_a",
+   "tombe_soldat_b",
+   "casque_geant",
+   "gantelet_geant",
+   "bouclier_geant",
+   "arche_brisee",
+   "colonne_tombee",
+   "mur_eboule",
+   "escalier_perdu"
+  ],
+  "apercus": [
+   "ruines_champs.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Cantelame : sept autres maisons et trois lieux",
   "domaine": "cantelame",
   "modeles": [

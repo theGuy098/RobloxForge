@@ -1,0 +1,386 @@
+{
+ "ancre_geante": {
+  "pieces": 4,
+  "triangles": 3340,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ancre_geante_LOD1": {
+  "pieces": 4,
+  "triangles": 1100,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "ancre_geante_LOD2": {
+  "pieces": 3,
+  "triangles": 240,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arche_brisee": {
+  "pieces": 1,
+  "triangles": 7872,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arche_brisee_LOD1": {
+  "pieces": 1,
+  "triangles": 2364,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "arche_brisee_LOD2": {
+  "pieces": 1,
+  "triangles": 432,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bouclier_geant": {
+  "pieces": 3,
+  "triangles": 11748,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bouclier_geant_LOD1": {
+  "pieces": 3,
+  "triangles": 2218,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bouclier_geant_LOD2": {
+  "pieces": 3,
+  "triangles": 818,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bouclier_plante": {
+  "pieces": 4,
+  "triangles": 3196,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bouclier_plante_LOD1": {
+  "pieces": 4,
+  "triangles": 1066,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "casque_geant": {
+  "pieces": 3,
+  "triangles": 6328,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "casque_geant_LOD1": {
+  "pieces": 3,
+  "triangles": 1892,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "casque_geant_LOD2": {
+  "pieces": 2,
+  "triangles": 504,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "chariot_renverse": {
+  "pieces": 4,
+  "triangles": 5964,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "chariot_renverse_LOD1": {
+  "pieces": 3,
+  "triangles": 2016,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "chariot_renverse_LOD2": {
+  "pieces": 3,
+  "triangles": 476,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "colonne_tombee": {
+  "pieces": 2,
+  "triangles": 4616,
+  "envers": 0.0028,
+  "erreurs": []
+ },
+ "colonne_tombee_LOD1": {
+  "pieces": 2,
+  "triangles": 1528,
+  "envers": 0.0016,
+  "erreurs": []
+ },
+ "colonne_tombee_LOD2": {
+  "pieces": 2,
+  "triangles": 284,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_couchee": {
+  "pieces": 3,
+  "triangles": 6632,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_couchee_LOD1": {
+  "pieces": 2,
+  "triangles": 2248,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_couchee_LOD2": {
+  "pieces": 2,
+  "triangles": 524,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_membrures": {
+  "pieces": 3,
+  "triangles": 3240,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_membrures_LOD1": {
+  "pieces": 2,
+  "triangles": 1100,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_membrures_LOD2": {
+  "pieces": 2,
+  "triangles": 252,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_proue": {
+  "pieces": 3,
+  "triangles": 3800,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_proue_LOD1": {
+  "pieces": 2,
+  "triangles": 1288,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epave_proue_LOD2": {
+  "pieces": 2,
+  "triangles": 296,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epee_plantee_a": {
+  "pieces": 4,
+  "triangles": 1568,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epee_plantee_a_LOD1": {
+  "pieces": 4,
+  "triangles": 532,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epee_plantee_b": {
+  "pieces": 4,
+  "triangles": 2280,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epee_plantee_b_LOD1": {
+  "pieces": 4,
+  "triangles": 744,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "escalier_perdu": {
+  "pieces": 1,
+  "triangles": 9916,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "escalier_perdu_LOD1": {
+  "pieces": 1,
+  "triangles": 3360,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "escalier_perdu_LOD2": {
+  "pieces": 1,
+  "triangles": 792,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "etendard_dechire": {
+  "pieces": 5,
+  "triangles": 2064,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "etendard_dechire_LOD1": {
+  "pieces": 5,
+  "triangles": 676,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "etendard_dechire_LOD2": {
+  "pieces": 2,
+  "triangles": 136,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gantelet_geant": {
+  "pieces": 3,
+  "triangles": 9444,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gantelet_geant_LOD1": {
+  "pieces": 3,
+  "triangles": 3100,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gantelet_geant_LOD2": {
+  "pieces": 3,
+  "triangles": 740,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lances_bouquet_a": {
+  "pieces": 5,
+  "triangles": 3448,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lances_bouquet_a_LOD1": {
+  "pieces": 3,
+  "triangles": 1172,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lances_bouquet_b": {
+  "pieces": 6,
+  "triangles": 3436,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lances_bouquet_b_LOD1": {
+  "pieces": 4,
+  "triangles": 1166,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lances_bouquet_b_LOD2": {
+  "pieces": 3,
+  "triangles": 272,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lances_bouquet_c": {
+  "pieces": 5,
+  "triangles": 3888,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lances_bouquet_c_LOD1": {
+  "pieces": 4,
+  "triangles": 1320,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_brise": {
+  "pieces": 4,
+  "triangles": 2090,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_brise_LOD1": {
+  "pieces": 4,
+  "triangles": 710,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mat_brise_LOD2": {
+  "pieces": 2,
+  "triangles": 164,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "mur_eboule": {
+  "pieces": 2,
+  "triangles": 8760,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mur_eboule_LOD1": {
+  "pieces": 2,
+  "triangles": 2948,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "mur_eboule_LOD2": {
+  "pieces": 2,
+  "triangles": 700,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tas_planches": {
+  "pieces": 4,
+  "triangles": 3144,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tas_planches_LOD1": {
+  "pieces": 3,
+  "triangles": 1020,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tombe_soldat_a": {
+  "pieces": 2,
+  "triangles": 2556,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tombe_soldat_a_LOD1": {
+  "pieces": 2,
+  "triangles": 836,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tombe_soldat_b": {
+  "pieces": 4,
+  "triangles": 5296,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tombe_soldat_b_LOD1": {
+  "pieces": 4,
+  "triangles": 1792,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tumulus_pierre": {
+  "pieces": 2,
+  "triangles": 9516,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tumulus_pierre_LOD1": {
+  "pieces": 2,
+  "triangles": 2836,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tumulus_pierre_LOD2": {
+  "pieces": 2,
+  "triangles": 756,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

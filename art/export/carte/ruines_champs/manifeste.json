@@ -1,0 +1,4166 @@
+{
+ "version": 1,
+ "domaine": "ruines_champs",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y (GLB : Y haut, façade vers +Z). z = 0 au sol ; le pied descend sous le sol (4 au plus).",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale.",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct).",
+ "modeles": [
+  {
+   "nom": "epave_couchee",
+   "lieu": "nefs",
+   "type": "epave",
+   "fichier": "epave_couchee.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 6632,
+    "Bois": 4800,
+    "Fer": 1360,
+    "Sol": 472
+   },
+   "taille": [
+    60.38,
+    31.8,
+    16.74
+   ],
+   "emprise": {
+    "min": [
+     -32.24,
+     -19.18,
+     -3.24
+    ],
+    "max": [
+     28.14,
+     12.63,
+     13.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     186,
+     178,
+     160
+    ],
+    "Fer": [
+     203,
+     172,
+     157
+    ],
+    "Sol": [
+     208,
+     184,
+     140
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     139,
+     125,
+     107
+    ],
+    "Fer": [
+     135,
+     122,
+     111
+    ],
+    "Sol": [
+     170,
+     148,
+     111
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Sol": "Sand"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Sol": "RF_terre"
+   },
+   "notes": "Coque éventrée couchée sur le flanc, pont tourné vers -Y, brèche dans le bordé, membrures à nu.",
+   "points": {
+    "butin": [
+     0.0,
+     -8.0,
+     1.6
+    ]
+   },
+   "collisions": [
+    {
+     "centre": [
+      -3.0,
+      4.2,
+      4.5
+     ],
+     "taille": [
+      38.0,
+      4.0,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.0,
+      -1.5,
+      1.2
+     ],
+     "taille": [
+      40.0,
+      6.0,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      20.0,
+      2.0,
+      4.0
+     ],
+     "taille": [
+      8.0,
+      6.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "epave_couchee_LOD1.glb",
+     "triangles": 2248
+    },
+    {
+     "fichier": "epave_couchee_LOD2.glb",
+     "triangles": 524
+    }
+   ]
+  },
+  {
+   "nom": "epave_proue",
+   "lieu": "nefs",
+   "type": "epave",
+   "fichier": "epave_proue.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3800,
+    "Bois": 2684,
+    "Fer": 880,
+    "Sol": 236
+   },
+   "taille": [
+    31.25,
+    24.9,
+    33.28
+   ],
+   "emprise": {
+    "min": [
+     -15.48,
+     -11.28,
+     -4.0
+    ],
+    "max": [
+     15.77,
+     13.62,
+     29.28
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     187,
+     176,
+     159
+    ],
+    "Fer": [
+     185,
+     163,
+     149
+    ],
+    "Sol": [
+     209,
+     180,
+     133
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     126,
+     108,
+     90
+    ],
+    "Fer": [
+     118,
+     89,
+     74
+    ],
+    "Sol": [
+     176,
+     151,
+     112
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Sol": "Sand"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Sol": "RF_terre"
+   },
+   "notes": "Proue dressée hors du sable, cassée net à la base.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      -1.0,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      10.0,
+      13.0,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.0,
+      0.0,
+      11.0
+     ],
+     "taille": [
+      9.0,
+      9.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      10.0,
+      0.0,
+      17.0
+     ],
+     "taille": [
+      7.0,
+      4.0,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "epave_proue_LOD1.glb",
+     "triangles": 1288
+    },
+    {
+     "fichier": "epave_proue_LOD2.glb",
+     "triangles": 296
+    }
+   ]
+  },
+  {
+   "nom": "epave_membrures",
+   "lieu": "nefs",
+   "type": "epave",
+   "fichier": "epave_membrures.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3240,
+    "Bois": 2608,
+    "Fer": 160,
+    "Sol": 472
+   },
+   "taille": [
+    47.97,
+    27.43,
+    15.88
+   ],
+   "emprise": {
+    "min": [
+     -23.81,
+     -15.86,
+     -2.03
+    ],
+    "max": [
+     24.16,
+     11.56,
+     13.85
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     190,
+     180,
+     162
+    ],
+    "Fer": [
+     188,
+     165,
+     153
+    ],
+    "Sol": [
+     199,
+     174,
+     131
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     146,
+     132,
+     115
+    ],
+    "Fer": [
+     156,
+     137,
+     121
+    ],
+    "Sol": [
+     167,
+     145,
+     108
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Sol": "Sand"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Sol": "RF_terre"
+   },
+   "notes": "Carcasse nue : quille, étrave et couples en arcs, à traverser.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      -1.0,
+      -6.6,
+      4.0
+     ],
+     "taille": [
+      30.0,
+      1.2,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.0,
+      6.6,
+      4.0
+     ],
+     "taille": [
+      30.0,
+      1.2,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      -0.2
+     ],
+     "taille": [
+      38.0,
+      2.0,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "epave_membrures_LOD1.glb",
+     "triangles": 1100
+    },
+    {
+     "fichier": "epave_membrures_LOD2.glb",
+     "triangles": 252
+    }
+   ]
+  },
+  {
+   "nom": "mat_brise",
+   "lieu": "nefs",
+   "type": "mat",
+   "fichier": "mat_brise.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2090,
+    "Sol": 236,
+    "Bois": 870,
+    "Fer": 384,
+    "Toile": 600
+   },
+   "taille": [
+    24.97,
+    16.79,
+    30.24
+   ],
+   "emprise": {
+    "min": [
+     -13.17,
+     -8.74,
+     -2.7
+    ],
+    "max": [
+     11.79,
+     8.05,
+     27.54
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     207,
+     178,
+     130
+    ],
+    "Bois": [
+     200,
+     181,
+     159
+    ],
+    "Fer": [
+     201,
+     127,
+     89
+    ],
+    "Toile": [
+     170,
+     161,
+     138
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     178,
+     153,
+     112
+    ],
+    "Bois": [
+     151,
+     135,
+     109
+    ],
+    "Fer": [
+     143,
+     84,
+     51
+    ],
+    "Toile": [
+     148,
+     139,
+     118
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Toile": "Fabric"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis"
+   },
+   "notes": "Mât brisé planté de biais, vergue et voile en lambeaux, haubans retombés.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      1.2,
+      0.0,
+      4.0
+     ],
+     "taille": [
+      2.8,
+      2.4,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.4,
+      0.0,
+      16.0
+     ],
+     "taille": [
+      2.4,
+      2.0,
+      15.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "mat_brise_LOD1.glb",
+     "triangles": 710
+    },
+    {
+     "fichier": "mat_brise_LOD2.glb",
+     "triangles": 164
+    }
+   ]
+  },
+  {
+   "nom": "ancre_geante",
+   "lieu": "nefs",
+   "type": "ancre",
+   "fichier": "ancre_geante.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3340,
+    "Fer": 2568,
+    "Bois": 56,
+    "Sol": 236,
+    "Pierre": 480
+   },
+   "taille": [
+    27.88,
+    11.75,
+    21.19
+   ],
+   "emprise": {
+    "min": [
+     -17.24,
+     -5.99,
+     -1.22
+    ],
+    "max": [
+     10.64,
+     5.77,
+     19.97
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     215,
+     183,
+     166
+    ],
+    "Bois": [
+     144,
+     125,
+     105
+    ],
+    "Sol": [
+     220,
+     189,
+     139
+    ],
+    "Pierre": [
+     178,
+     173,
+     161
+    ]
+   },
+   "couleurs_moyennes": {
+    "Fer": [
+     150,
+     111,
+     88
+    ],
+    "Bois": [
+     104,
+     85,
+     68
+    ],
+    "Sol": [
+     185,
+     159,
+     117
+    ],
+    "Pierre": [
+     153,
+     149,
+     138
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Bois": "Wood",
+    "Sol": "Sand",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Bois": "RF_bois",
+    "Sol": "RF_terre",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Ancre géante rouillée, à demi plantée et penchée, bout de chaîne au sol.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      1.8,
+      0.0,
+      8.0
+     ],
+     "taille": [
+      3.0,
+      2.4,
+      17.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.5,
+      0.0,
+      2.0
+     ],
+     "taille": [
+      17.0,
+      2.6,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "ancre_geante_LOD1.glb",
+     "triangles": 1100
+    },
+    {
+     "fichier": "ancre_geante_LOD2.glb",
+     "triangles": 240
+    }
+   ]
+  },
+  {
+   "nom": "tas_planches",
+   "lieu": "nefs",
+   "type": "debris",
+   "fichier": "tas_planches.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3144,
+    "Sol": 236,
+    "Bois": 1980,
+    "Fer": 448,
+    "Pierre": 480
+   },
+   "taille": [
+    17.53,
+    13.62,
+    4.67
+   ],
+   "emprise": {
+    "min": [
+     -8.96,
+     -7.21,
+     -1.2
+    ],
+    "max": [
+     8.57,
+     6.41,
+     3.47
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     198,
+     176,
+     134
+    ],
+    "Bois": [
+     197,
+     181,
+     157
+    ],
+    "Fer": [
+     206,
+     164,
+     140
+    ],
+    "Pierre": [
+     178,
+     174,
+     162
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     152,
+     135,
+     103
+    ],
+    "Bois": [
+     152,
+     138,
+     115
+    ],
+    "Fer": [
+     166,
+     130,
+     105
+    ],
+    "Pierre": [
+     153,
+     149,
+     138
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Tas de planches, tonneau crevé, glènes de cordage et filin.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "taille": [
+      10.0,
+      8.0,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "tas_planches_LOD1.glb",
+     "triangles": 1020
+    }
+   ]
+  },
+  {
+   "nom": "lances_bouquet_a",
+   "lieu": "lances",
+   "type": "lances",
+   "fichier": "lances_bouquet_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3448,
+    "Sol": 1276,
+    "Bois": 1156,
+    "Fer": 352,
+    "Toile": 104,
+    "Pierre": 560
+   },
+   "taille": [
+    12.65,
+    11.05,
+    16.5
+   ],
+   "emprise": {
+    "min": [
+     -6.77,
+     -4.76,
+     -2.01
+    ],
+    "max": [
+     5.88,
+     6.29,
+     14.49
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     139,
+     112,
+     79
+    ],
+    "Bois": [
+     157,
+     138,
+     119
+    ],
+    "Fer": [
+     210,
+     169,
+     170
+    ],
+    "Toile": [
+     146,
+     77,
+     60
+    ],
+    "Pierre": [
+     147,
+     133,
+     110
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     96,
+     78,
+     55
+    ],
+    "Bois": [
+     115,
+     89,
+     68
+    ],
+    "Fer": [
+     150,
+     121,
+     107
+    ],
+    "Toile": [
+     126,
+     63,
+     49
+    ],
+    "Pierre": [
+     127,
+     114,
+     93
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Toile": "Fabric",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Bouquet serré de lances, en gerbe.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.0
+     ],
+     "taille": [
+      5.5,
+      5.0,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "lances_bouquet_a_LOD1.glb",
+     "triangles": 1172
+    }
+   ]
+  },
+  {
+   "nom": "lances_bouquet_b",
+   "lieu": "lances",
+   "type": "lances",
+   "fichier": "lances_bouquet_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3436,
+    "Sol": 1196,
+    "Bois": 1064,
+    "Fer": 288,
+    "Toile": 52,
+    "Os": 276,
+    "Pierre": 560
+   },
+   "taille": [
+    22.31,
+    8.19,
+    13.74
+   ],
+   "emprise": {
+    "min": [
+     -9.48,
+     -3.96,
+     -1.97
+    ],
+    "max": [
+     12.83,
+     4.22,
+     11.77
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     129,
+     106,
+     74
+    ],
+    "Bois": [
+     165,
+     135,
+     109
+    ],
+    "Fer": [
+     208,
+     168,
+     167
+    ],
+    "Toile": [
+     86,
+     93,
+     108
+    ],
+    "Os": [
+     222,
+     208,
+     179
+    ],
+    "Pierre": [
+     143,
+     129,
+     109
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     97,
+     79,
+     56
+    ],
+    "Bois": [
+     113,
+     87,
+     64
+    ],
+    "Fer": [
+     149,
+     117,
+     102
+    ],
+    "Toile": [
+     75,
+     84,
+     97
+    ],
+    "Os": [
+     170,
+     157,
+     131
+    ],
+    "Pierre": [
+     124,
+     110,
+     89
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Toile": "Fabric",
+    "Os": "Limestone",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis",
+    "Os": "RF_pierre_lisse",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Rangée de lances couchées par le vent, quelques hampes brisées.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      1.0,
+      0.0,
+      2.5
+     ],
+     "taille": [
+      13.0,
+      3.2,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "lances_bouquet_b_LOD1.glb",
+     "triangles": 1166
+    },
+    {
+     "fichier": "lances_bouquet_b_LOD2.glb",
+     "triangles": 272
+    }
+   ]
+  },
+  {
+   "nom": "lances_bouquet_c",
+   "lieu": "lances",
+   "type": "lances",
+   "fichier": "lances_bouquet_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3888,
+    "Sol": 876,
+    "Bois": 1148,
+    "Fer": 1172,
+    "Toile": 52,
+    "Pierre": 640
+   },
+   "taille": [
+    12.71,
+    9.96,
+    14.67
+   ],
+   "emprise": {
+    "min": [
+     -6.21,
+     -4.87,
+     -2.0
+    ],
+    "max": [
+     6.49,
+     5.08,
+     12.66
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     131,
+     108,
+     77
+    ],
+    "Bois": [
+     164,
+     141,
+     114
+    ],
+    "Fer": [
+     198,
+     154,
+     154
+    ],
+    "Toile": [
+     133,
+     69,
+     54
+    ],
+    "Pierre": [
+     147,
+     132,
+     113
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     96,
+     79,
+     56
+    ],
+    "Bois": [
+     111,
+     88,
+     66
+    ],
+    "Fer": [
+     136,
+     105,
+     85
+    ],
+    "Toile": [
+     117,
+     56,
+     43
+    ],
+    "Pierre": [
+     127,
+     113,
+     92
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Toile": "Fabric",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Lances croisées autour d'un vieux bouclier.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.5
+     ],
+     "taille": [
+      6.5,
+      4.5,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "lances_bouquet_c_LOD1.glb",
+     "triangles": 1320
+    }
+   ]
+  },
+  {
+   "nom": "epee_plantee_a",
+   "lieu": "lances",
+   "type": "epee",
+   "fichier": "epee_plantee_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1568,
+    "Sol": 316,
+    "Fer": 264,
+    "Bois": 348,
+    "Pierre": 640
+   },
+   "taille": [
+    7.24,
+    6.6,
+    11.45
+   ],
+   "emprise": {
+    "min": [
+     -3.79,
+     -3.32,
+     -1.84
+    ],
+    "max": [
+     3.46,
+     3.28,
+     9.61
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     125,
+     104,
+     75
+    ],
+    "Fer": [
+     195,
+     176,
+     173
+    ],
+    "Bois": [
+     127,
+     85,
+     62
+    ],
+    "Pierre": [
+     150,
+     138,
+     118
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     104,
+     86,
+     61
+    ],
+    "Fer": [
+     140,
+     125,
+     117
+    ],
+    "Bois": [
+     93,
+     63,
+     44
+    ],
+    "Pierre": [
+     126,
+     113,
+     92
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Fer": "Metal",
+    "Bois": "Wood",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Fer": "RF_metal_martele",
+    "Bois": "RF_bois",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Grande épée plantée droite, pierres au pied.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.5
+     ],
+     "taille": [
+      2.2,
+      1.4,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "epee_plantee_a_LOD1.glb",
+     "triangles": 532
+    }
+   ]
+  },
+  {
+   "nom": "epee_plantee_b",
+   "lieu": "lances",
+   "type": "epee",
+   "fichier": "epee_plantee_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2280,
+    "Sol": 396,
+    "Fer": 548,
+    "Bois": 696,
+    "Pierre": 640
+   },
+   "taille": [
+    9.24,
+    7.03,
+    8.92
+   ],
+   "emprise": {
+    "min": [
+     -4.69,
+     -3.54,
+     -1.83
+    ],
+    "max": [
+     4.55,
+     3.48,
+     7.08
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     128,
+     105,
+     74
+    ],
+    "Fer": [
+     202,
+     177,
+     173
+    ],
+    "Bois": [
+     131,
+     98,
+     76
+    ],
+    "Pierre": [
+     152,
+     136,
+     115
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     106,
+     87,
+     61
+    ],
+    "Fer": [
+     140,
+     116,
+     102
+    ],
+    "Bois": [
+     93,
+     65,
+     46
+    ],
+    "Pierre": [
+     128,
+     114,
+     93
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Fer": "Metal",
+    "Bois": "Wood",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Fer": "RF_metal_martele",
+    "Bois": "RF_bois",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Deux épées et une lame brisée, plantées de travers.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.0
+     ],
+     "taille": [
+      5.0,
+      2.4,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "epee_plantee_b_LOD1.glb",
+     "triangles": 744
+    }
+   ]
+  },
+  {
+   "nom": "etendard_dechire",
+   "lieu": "lances",
+   "type": "etendard",
+   "fichier": "etendard_dechire.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2064,
+    "Sol": 236,
+    "Bois": 540,
+    "Fer": 184,
+    "Toile": 464,
+    "Pierre": 640
+   },
+   "taille": [
+    12.19,
+    7.59,
+    20.33
+   ],
+   "emprise": {
+    "min": [
+     -3.95,
+     -3.81,
+     -2.03
+    ],
+    "max": [
+     8.24,
+     3.77,
+     18.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     125,
+     105,
+     75
+    ],
+    "Bois": [
+     193,
+     165,
+     122
+    ],
+    "Fer": [
+     184,
+     148,
+     151
+    ],
+    "Toile": [
+     137,
+     74,
+     58
+    ],
+    "Pierre": [
+     155,
+     140,
+     114
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     105,
+     88,
+     63
+    ],
+    "Bois": [
+     145,
+     124,
+     91
+    ],
+    "Fer": [
+     125,
+     104,
+     94
+    ],
+    "Toile": [
+     125,
+     60,
+     47
+    ],
+    "Pierre": [
+     126,
+     113,
+     92
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Toile": "Fabric",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Toile": "RF_torchis",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Étendard en lambeaux sur une hampe penchée, sans emblème.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.6,
+      0.0,
+      7.0
+     ],
+     "taille": [
+      1.6,
+      1.0,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "etendard_dechire_LOD1.glb",
+     "triangles": 676
+    },
+    {
+     "fichier": "etendard_dechire_LOD2.glb",
+     "triangles": 136
+    }
+   ]
+  },
+  {
+   "nom": "bouclier_plante",
+   "lieu": "lances",
+   "type": "bouclier",
+   "fichier": "bouclier_plante.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 3196,
+    "Sol": 316,
+    "Bois": 640,
+    "Fer": 1600,
+    "Pierre": 640
+   },
+   "taille": [
+    9.87,
+    7.13,
+    11.5
+   ],
+   "emprise": {
+    "min": [
+     -4.85,
+     -3.71,
+     -1.91
+    ],
+    "max": [
+     5.02,
+     3.42,
+     9.59
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     125,
+     101,
+     70
+    ],
+    "Bois": [
+     189,
+     161,
+     130
+    ],
+    "Fer": [
+     178,
+     148,
+     151
+    ],
+    "Pierre": [
+     150,
+     133,
+     108
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     102,
+     83,
+     57
+    ],
+    "Bois": [
+     134,
+     111,
+     85
+    ],
+    "Fer": [
+     130,
+     102,
+     85
+    ],
+    "Pierre": [
+     121,
+     109,
+     89
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Haut pavois planté de biais, fer rouillé, une lance contre lui.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.2
+     ],
+     "taille": [
+      4.8,
+      1.8,
+      6.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "bouclier_plante_LOD1.glb",
+     "triangles": 1066
+    }
+   ]
+  },
+  {
+   "nom": "chariot_renverse",
+   "lieu": "lances",
+   "type": "chariot",
+   "fichier": "chariot_renverse.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 5964,
+    "Sol": 316,
+    "Bois": 2732,
+    "Fer": 2356,
+    "Pierre": 560
+   },
+   "taille": [
+    23.49,
+    14.7,
+    8.07
+   ],
+   "emprise": {
+    "min": [
+     -10.78,
+     -7.6,
+     -1.2
+    ],
+    "max": [
+     12.71,
+     7.1,
+     6.87
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     127,
+     105,
+     75
+    ],
+    "Bois": [
+     168,
+     143,
+     111
+    ],
+    "Fer": [
+     177,
+     137,
+     125
+    ],
+    "Pierre": [
+     152,
+     135,
+     111
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     98,
+     81,
+     57
+    ],
+    "Bois": [
+     123,
+     101,
+     77
+    ],
+    "Fer": [
+     132,
+     101,
+     78
+    ],
+    "Pierre": [
+     127,
+     113,
+     91
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Chariot de guerre renversé sur le flanc, une roue en l'air, chargement répandu.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.9,
+      3.0
+     ],
+     "taille": [
+      12.4,
+      2.4,
+      6.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.6,
+      -1.9,
+      3.4
+     ],
+     "taille": [
+      6.6,
+      1.0,
+      6.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "chariot_renverse_LOD1.glb",
+     "triangles": 2016
+    },
+    {
+     "fichier": "chariot_renverse_LOD2.glb",
+     "triangles": 476
+    }
+   ]
+  },
+  {
+   "nom": "tumulus_pierre",
+   "lieu": "lances",
+   "type": "tumulus",
+   "fichier": "tumulus_pierre.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 9516,
+    "Sol": 316,
+    "Pierre": 9200
+   },
+   "taille": [
+    29.38,
+    27.13,
+    15.98
+   ],
+   "emprise": {
+    "min": [
+     -14.86,
+     -13.7,
+     -1.62
+    ],
+    "max": [
+     14.52,
+     13.43,
+     14.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     150,
+     120,
+     83
+    ],
+    "Pierre": [
+     182,
+     170,
+     149
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     123,
+     98,
+     68
+    ],
+    "Pierre": [
+     134,
+     123,
+     104
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Tertre herbu ras, ceinture de pierres, une pierre dressée au sommet.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.9
+     ],
+     "taille": [
+      21.0,
+      16.0,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      15.0,
+      12.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.4
+     ],
+     "taille": [
+      9.0,
+      8.0,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "taille": [
+      4.2,
+      2.2,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "tumulus_pierre_LOD1.glb",
+     "triangles": 2836
+    },
+    {
+     "fichier": "tumulus_pierre_LOD2.glb",
+     "triangles": 756
+    }
+   ]
+  },
+  {
+   "nom": "tombe_soldat_a",
+   "lieu": "lances",
+   "type": "tombe",
+   "fichier": "tombe_soldat_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2556,
+    "Sol": 236,
+    "Pierre": 2320
+   },
+   "taille": [
+    5.37,
+    8.84,
+    6.44
+   ],
+   "emprise": {
+    "min": [
+     -2.8,
+     -6.69,
+     -1.63
+    ],
+    "max": [
+     2.57,
+     2.14,
+     4.81
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     124,
+     103,
+     74
+    ],
+    "Pierre": [
+     169,
+     160,
+     147
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     102,
+     85,
+     61
+    ],
+    "Pierre": [
+     136,
+     125,
+     107
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Tombe simple : pierre levée et lit de cailloux, sans symbole.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      1.6,
+      2.3
+     ],
+     "taille": [
+      2.8,
+      1.2,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -2.3,
+      0.5
+     ],
+     "taille": [
+      3.2,
+      5.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "tombe_soldat_a_LOD1.glb",
+     "triangles": 836
+    }
+   ]
+  },
+  {
+   "nom": "tombe_soldat_b",
+   "lieu": "lances",
+   "type": "tombe",
+   "fichier": "tombe_soldat_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 5296,
+    "Sol": 236,
+    "Pierre": 3680,
+    "Bois": 432,
+    "Fer": 948
+   },
+   "taille": [
+    8.05,
+    7.49,
+    5.71
+   ],
+   "emprise": {
+    "min": [
+     -4.04,
+     -4.64,
+     -1.64
+    ],
+    "max": [
+     4.01,
+     2.85,
+     4.07
+    ]
+   },
+   "couleurs_defaut": {
+    "Sol": [
+     135,
+     113,
+     80
+    ],
+    "Pierre": [
+     166,
+     157,
+     138
+    ],
+    "Bois": [
+     174,
+     149,
+     114
+    ],
+    "Fer": [
+     168,
+     132,
+     116
+    ]
+   },
+   "couleurs_moyennes": {
+    "Sol": [
+     103,
+     86,
+     61
+    ],
+    "Pierre": [
+     131,
+     119,
+     98
+    ],
+    "Bois": [
+     140,
+     116,
+     88
+    ],
+    "Fer": [
+     134,
+     102,
+     79
+    ]
+   },
+   "matieres": {
+    "Sol": "Sand",
+    "Pierre": "Slate",
+    "Bois": "Wood",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Sol": "RF_terre",
+    "Pierre": "RF_pierre_lisse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Tombe simple : pierre penchée, sa compagne brisée et un vieux bouclier posé.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      -0.9,
+      1.0,
+      1.9
+     ],
+     "taille": [
+      2.4,
+      1.3,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.9,
+      1.3,
+      0.8
+     ],
+     "taille": [
+      1.7,
+      1.1,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "tombe_soldat_b_LOD1.glb",
+     "triangles": 1792
+    }
+   ]
+  },
+  {
+   "nom": "casque_geant",
+   "lieu": "geants",
+   "type": "casque",
+   "fichier": "casque_geant.glb",
+   "facade": "-Y",
+   "visitable": true,
+   "triangles": {
+    "total": 6328,
+    "Fer": 4020,
+    "Sol": 708,
+    "Pierre": 1600
+   },
+   "taille": [
+    36.22,
+    31.7,
+    24.28
+   ],
+   "emprise": {
+    "min": [
+     -18.4,
+     -14.13,
+     -3.08
+    ],
+    "max": [
+     17.83,
+     17.57,
+     21.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     198,
+     178,
+     179
+    ],
+    "Sol": [
+     132,
+     109,
+     77
+    ],
+    "Pierre": [
+     118,
+     124,
+     98
+    ]
+   },
+   "couleurs_moyennes": {
+    "Fer": [
+     127,
+     107,
+     93
+    ],
+    "Sol": [
+     105,
+     86,
+     60
+    ],
+    "Pierre": [
+     91,
+     101,
+     69
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Sol": "Sand",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Sol": "RF_terre",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Casque de géant à demi enterré ; on entre par l'ouverture du visage (10 de large, 10 de haut).",
+   "points": {
+    "interieur": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "entree": [
+     0.0,
+     -15.0,
+     0.0
+    ]
+   },
+   "collisions": [
+    {
+     "centre": [
+      -13.0,
+      -6.0,
+      1.25
+     ],
+     "taille": [
+      4.0,
+      3.5,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.5,
+      -7.0,
+      0.85
+     ],
+     "taille": [
+      2.72,
+      2.38,
+      2.04
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.0,
+      2.0,
+      1.05
+     ],
+     "taille": [
+      3.36,
+      2.94,
+      2.52
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.0,
+      14.0,
+      0.9
+     ],
+     "taille": [
+      2.88,
+      2.52,
+      2.16
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.5,
+      -12.0,
+      0.55
+     ],
+     "taille": [
+      1.76,
+      1.54,
+      1.32
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.49,
+      -9.16,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": -45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.09,
+      -4.96,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": -22.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.0,
+      0.0,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.09,
+      4.96,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 22.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.49,
+      9.16,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.59,
+      11.97,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 67.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      12.96,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.59,
+      11.97,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 112.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.49,
+      9.16,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 135.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.09,
+      4.96,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 157.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.0,
+      0.0,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 180.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -11.09,
+      -4.96,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 202.5,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.49,
+      -9.16,
+      5.5
+     ],
+     "taille": [
+      1.3,
+      4.9,
+      11.0
+     ],
+     "rot_z": 225.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.9,
+      -11.2,
+      5.0
+     ],
+     "taille": [
+      3.4,
+      2.0,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.9,
+      -11.2,
+      5.0
+     ],
+     "taille": [
+      3.4,
+      2.0,
+      10.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -10.5,
+      13.0
+     ],
+     "taille": [
+      11.0,
+      2.0,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      17.0
+     ],
+     "taille": [
+      13.0,
+      13.0,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -8.0,
+      13.6
+     ],
+     "taille": [
+      13.0,
+      4.5,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      8.0,
+      13.6
+     ],
+     "taille": [
+      13.0,
+      4.5,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.0,
+      0.0,
+      13.6
+     ],
+     "taille": [
+      13.0,
+      4.5,
+      2.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.0,
+      0.0,
+      13.6
+     ],
+     "taille": [
+      13.0,
+      4.5,
+      2.0
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "casque_geant_LOD1.glb",
+     "triangles": 1892
+    },
+    {
+     "fichier": "casque_geant_LOD2.glb",
+     "triangles": 504
+    }
+   ]
+  },
+  {
+   "nom": "gantelet_geant",
+   "lieu": "geants",
+   "type": "gantelet",
+   "fichier": "gantelet_geant.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 9444,
+    "Fer": 7692,
+    "Sol": 472,
+    "Pierre": 1280
+   },
+   "taille": [
+    23.28,
+    31.34,
+    10.23
+   ],
+   "emprise": {
+    "min": [
+     -10.95,
+     -15.84,
+     -1.53
+    ],
+    "max": [
+     12.33,
+     15.51,
+     8.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     193,
+     171,
+     171
+    ],
+    "Sol": [
+     141,
+     115,
+     80
+    ],
+    "Pierre": [
+     122,
+     124,
+     98
+    ]
+   },
+   "couleurs_moyennes": {
+    "Fer": [
+     124,
+     107,
+     85
+    ],
+    "Sol": [
+     115,
+     93,
+     65
+    ],
+    "Pierre": [
+     90,
+     99,
+     68
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Sol": "Sand",
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Sol": "RF_terre",
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Gantelet de géant posé paume contre terre, doigts enfoncés, manchette ouverte.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      8.5,
+      3.6
+     ],
+     "taille": [
+      10.5,
+      11.0,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.8
+     ],
+     "taille": [
+      9.5,
+      7.0,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -7.5,
+      2.4
+     ],
+     "taille": [
+      11.0,
+      7.5,
+      4.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.5,
+      -3.0,
+      1.8
+     ],
+     "taille": [
+      4.0,
+      8.0,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "gantelet_geant_LOD1.glb",
+     "triangles": 3100
+    },
+    {
+     "fichier": "gantelet_geant_LOD2.glb",
+     "triangles": 740
+    }
+   ]
+  },
+  {
+   "nom": "bouclier_geant",
+   "lieu": "geants",
+   "type": "bouclier",
+   "fichier": "bouclier_geant.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 11748,
+    "Fer": 5592,
+    "Pierre": 5920,
+    "Sol": 236
+   },
+   "taille": [
+    26.24,
+    20.58,
+    26.62
+   ],
+   "emprise": {
+    "min": [
+     -12.95,
+     -5.92,
+     -3.5
+    ],
+    "max": [
+     13.28,
+     14.66,
+     23.12
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     197,
+     177,
+     179
+    ],
+    "Pierre": [
+     145,
+     140,
+     128
+    ],
+    "Sol": [
+     128,
+     103,
+     72
+    ]
+   },
+   "couleurs_moyennes": {
+    "Fer": [
+     124,
+     102,
+     87
+    ],
+    "Pierre": [
+     102,
+     105,
+     83
+    ],
+    "Sol": [
+     103,
+     83,
+     58
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Pierre": "Slate",
+    "Sol": "Sand"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Pierre": "RF_pierre_lisse",
+    "Sol": "RF_terre"
+   },
+   "notes": "Écu de géant appuyé contre un rocher, fendu en haut, cerclage et umbo.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      1.5,
+      4.5
+     ],
+     "taille": [
+      15.0,
+      3.0,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      4.5,
+      14.0
+     ],
+     "taille": [
+      15.0,
+      3.0,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.0,
+      10.5,
+      5.5
+     ],
+     "taille": [
+      15.0,
+      7.0,
+      11.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "bouclier_geant_LOD1.glb",
+     "triangles": 2218
+    },
+    {
+     "fichier": "bouclier_geant_LOD2.glb",
+     "triangles": 818
+    }
+   ]
+  },
+  {
+   "nom": "arche_brisee",
+   "lieu": "geants",
+   "type": "arche",
+   "fichier": "arche_brisee.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 7872,
+    "Pierre": 7872
+   },
+   "taille": [
+    28.4,
+    13.96,
+    28.37
+   ],
+   "emprise": {
+    "min": [
+     -13.78,
+     -6.82,
+     -1.64
+    ],
+    "max": [
+     14.61,
+     7.13,
+     26.73
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     229,
+     218,
+     195
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     132,
+     133,
+     108
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Grande arche brisée au sommet : passage de 12 de large, claveaux tombés au sol.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      -8.5,
+      0.0,
+      8.35
+     ],
+     "taille": [
+      5.6,
+      5.2,
+      16.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.5,
+      0.0,
+      7.35
+     ],
+     "taille": [
+      5.6,
+      5.2,
+      14.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.45,
+      0.0,
+      17.59
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.08,
+      0.0,
+      19.33
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -7.36,
+      0.0,
+      20.95
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.32,
+      0.0,
+      22.39
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      0.0,
+      23.58
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.46,
+      0.0,
+      24.47
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.45,
+      0.0,
+      15.59
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.08,
+      0.0,
+      17.33
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.36,
+      0.0,
+      18.95
+     ],
+     "taille": [
+      3.2,
+      4.9,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.5,
+      -4.6,
+      0.7
+     ],
+     "taille": [
+      3.6,
+      3.4,
+      2.4
+     ],
+     "rot_z": 25.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -2.6,
+      4.8,
+      0.5
+     ],
+     "taille": [
+      3.2,
+      3.6,
+      2.2
+     ],
+     "rot_z": -40.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.2,
+      3.4,
+      0.4
+     ],
+     "taille": [
+      2.4,
+      2.8,
+      2.0
+     ],
+     "rot_z": 60.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.0,
+      -3.8,
+      0.5
+     ],
+     "taille": [
+      2.8,
+      2.2,
+      1.8
+     ],
+     "rot_z": -15.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "arche_brisee_LOD1.glb",
+     "triangles": 2364
+    },
+    {
+     "fichier": "arche_brisee_LOD2.glb",
+     "triangles": 432
+    }
+   ]
+  },
+  {
+   "nom": "colonne_tombee",
+   "lieu": "geants",
+   "type": "colonne",
+   "fichier": "colonne_tombee.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 4616,
+    "Pierre": 4380,
+    "Sol": 236
+   },
+   "taille": [
+    41.47,
+    16.08,
+    11.61
+   ],
+   "emprise": {
+    "min": [
+     -20.31,
+     -7.1,
+     -2.29
+    ],
+    "max": [
+     21.16,
+     8.98,
+     9.33
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     197,
+     193,
+     164
+    ],
+    "Sol": [
+     130,
+     107,
+     76
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     111,
+     117,
+     87
+    ],
+    "Sol": [
+     105,
+     86,
+     61
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Sol": "Sand"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Sol": "RF_terre"
+   },
+   "notes": "Colonne abattue : socle debout, tambours cannelés alignés au sol, chapiteau.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      -15.5,
+      0.0,
+      3.0
+     ],
+     "taille": [
+      7.0,
+      7.0,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.6,
+      0.2,
+      2.18
+     ],
+     "taille": [
+      5.6,
+      4.9,
+      4.9
+     ],
+     "rot_z": 3.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.1,
+      -0.6,
+      1.98
+     ],
+     "taille": [
+      6.4,
+      4.9,
+      4.9
+     ],
+     "rot_z": -6.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.5,
+      0.9,
+      1.78
+     ],
+     "taille": [
+      5.0,
+      4.9,
+      4.9
+     ],
+     "rot_z": 9.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.0,
+      2.2,
+      1.58
+     ],
+     "taille": [
+      4.6,
+      4.9,
+      4.9
+     ],
+     "rot_z": 22.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      18.0,
+      5.2,
+      2.0
+     ],
+     "taille": [
+      4.0,
+      7.0,
+      5.0
+     ],
+     "rot_z": 30.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "colonne_tombee_LOD1.glb",
+     "triangles": 1528
+    },
+    {
+     "fichier": "colonne_tombee_LOD2.glb",
+     "triangles": 284
+    }
+   ]
+  },
+  {
+   "nom": "mur_eboule",
+   "lieu": "geants",
+   "type": "mur",
+   "fichier": "mur_eboule.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 8760,
+    "Pierre": 8524,
+    "Sol": 236
+   },
+   "taille": [
+    29.29,
+    13.58,
+    18.22
+   ],
+   "emprise": {
+    "min": [
+     -13.64,
+     -6.77,
+     -2.13
+    ],
+    "max": [
+     15.65,
+     6.81,
+     16.09
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     211,
+     201,
+     181
+    ],
+    "Sol": [
+     120,
+     101,
+     73
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     125,
+     127,
+     102
+    ],
+    "Sol": [
+     98,
+     82,
+     59
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Sol": "Sand"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Sol": "RF_terre"
+   },
+   "notes": "Pan de mur à la crête éboulée, baie vide, blocs tombés.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      -7.45,
+      2.99,
+      0.39
+     ],
+     "taille": [
+      2.93,
+      2.78,
+      1.55
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.62,
+      -4.56,
+      0.35
+     ],
+     "taille": [
+      2.69,
+      2.28,
+      1.42
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.72,
+      -3.17,
+      0.41
+     ],
+     "taille": [
+      3.34,
+      2.09,
+      1.65
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.8,
+      5.31,
+      0.36
+     ],
+     "taille": [
+      2.21,
+      2.69,
+      1.46
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.46,
+      -4.42,
+      0.36
+     ],
+     "taille": [
+      3.01,
+      2.27,
+      1.43
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.83,
+      -4.94,
+      0.42
+     ],
+     "taille": [
+      3.35,
+      2.49,
+      1.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.7,
+      5.06,
+      0.4
+     ],
+     "taille": [
+      2.01,
+      2.52,
+      1.59
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.77,
+      -5.09,
+      0.33
+     ],
+     "taille": [
+      2.05,
+      1.86,
+      1.31
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.19,
+      -3.45,
+      0.43
+     ],
+     "taille": [
+      2.71,
+      1.79,
+      1.74
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.18,
+      3.18,
+      0.47
+     ],
+     "taille": [
+      2.45,
+      1.83,
+      1.89
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      6.98,
+      -3.13,
+      0.33
+     ],
+     "taille": [
+      3.28,
+      2.51,
+      1.31
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -9.0,
+      0.0,
+      6.5
+     ],
+     "taille": [
+      6.0,
+      3.4,
+      13.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.5,
+      0.0,
+      2.35
+     ],
+     "taille": [
+      5.0,
+      3.4,
+      4.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.0,
+      0.0,
+      7.0
+     ],
+     "taille": [
+      6.0,
+      3.4,
+      14.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.5,
+      0.0,
+      4.5
+     ],
+     "taille": [
+      7.0,
+      3.4,
+      9.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.5,
+      0.0,
+      11.5
+     ],
+     "taille": [
+      5.0,
+      3.6,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "mur_eboule_LOD1.glb",
+     "triangles": 2948
+    },
+    {
+     "fichier": "mur_eboule_LOD2.glb",
+     "triangles": 700
+    }
+   ]
+  },
+  {
+   "nom": "escalier_perdu",
+   "lieu": "geants",
+   "type": "escalier",
+   "fichier": "escalier_perdu.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 9916,
+    "Pierre": 9916
+   },
+   "taille": [
+    32.0,
+    17.33,
+    15.52
+   ],
+   "emprise": {
+    "min": [
+     -14.34,
+     -9.55,
+     -1.02
+    ],
+    "max": [
+     17.67,
+     7.77,
+     14.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     200,
+     191,
+     172
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     123,
+     125,
+     101
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse"
+   },
+   "notes": "Escalier de pierre qui monte dans le vide : marches praticables de 1 de haut, palier rompu.",
+   "points": {},
+   "collisions": [
+    {
+     "centre": [
+      -12.1,
+      0.0,
+      0.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.3,
+      0.0,
+      1.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.5,
+      0.0,
+      2.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -6.7,
+      0.0,
+      3.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.9,
+      0.0,
+      4.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.1,
+      0.0,
+      5.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.3,
+      0.0,
+      6.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.5,
+      0.0,
+      7.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.3,
+      0.0,
+      8.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.1,
+      0.0,
+      9.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.9,
+      0.0,
+      10.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.7,
+      0.0,
+      11.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      9.5,
+      0.0,
+      12.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.3,
+      0.0,
+      13.5
+     ],
+     "taille": [
+      1.8,
+      9.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.1,
+      0.0,
+      3.6
+     ],
+     "taille": [
+      3.6,
+      8.2,
+      7.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      11.3,
+      0.0,
+      5.6
+     ],
+     "taille": [
+      3.6,
+      8.2,
+      11.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.8,
+      -0.6,
+      13.45
+     ],
+     "taille": [
+      1.6,
+      7.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.1,
+      -4.05,
+      2.3
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -10.3,
+      -4.05,
+      3.3
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.5,
+      -4.05,
+      3.7
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.3,
+      -4.05,
+      8.3
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.5,
+      -4.05,
+      8.7
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.7,
+      -4.05,
+      13.3
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -12.1,
+      4.05,
+      2.3
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -8.5,
+      4.05,
+      3.7
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.3,
+      4.05,
+      8.3
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.5,
+      4.05,
+      8.7
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      7.7,
+      4.05,
+      13.3
+     ],
+     "taille": [
+      1.0,
+      0.9,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      16.41,
+      6.5,
+      0.34
+     ],
+     "taille": [
+      2.37,
+      2.17,
+      1.35
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.93,
+      -5.81,
+      0.34
+     ],
+     "taille": [
+      2.84,
+      1.86,
+      1.36
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.75,
+      6.54,
+      0.36
+     ],
+     "taille": [
+      1.83,
+      1.79,
+      1.43
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      14.21,
+      -6.93,
+      0.36
+     ],
+     "taille": [
+      2.38,
+      1.78,
+      1.46
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      12.55,
+      5.79,
+      0.3
+     ],
+     "taille": [
+      2.89,
+      2.4,
+      1.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.48,
+      -8.03,
+      0.36
+     ],
+     "taille": [
+      2.25,
+      2.23,
+      1.43
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.03,
+      6.44,
+      0.38
+     ],
+     "taille": [
+      2.3,
+      2.24,
+      1.54
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      8.11,
+      -7.46,
+      0.3
+     ],
+     "taille": [
+      2.66,
+      2.35,
+      1.21
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "escalier_perdu_LOD1.glb",
+     "triangles": 3360
+    },
+    {
+     "fichier": "escalier_perdu_LOD2.glb",
+     "triangles": 792
+    }
+   ]
+  }
+ ]
+}
