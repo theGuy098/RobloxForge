@@ -364,4 +364,45 @@ return function()
 			expect(r.solides[a][centre + 8][b]).to.equal(1)
 		end)
 	end)
+
+	describe("TerrainContinent : voyages et places partagées", function()
+		it("ne donne qu'une place à un joueur qui enchaîne les voyages", function()
+			local arrivees = {}
+			for essai = 1, 100 do
+				expect(File.reserver(arrivees, "a", essai * 500, 0, 320, 20, 3)).to.be.ok()
+			end
+			expect(#arrivees).to.equal(1)
+			expect(arrivees[1].x).to.equal(50000)
+			expect(File.reserver(arrivees, "b", 0, 0, 320, 20, 3)).to.be.ok()
+			expect(File.reserver(arrivees, "c", 0, 0, 320, 20, 3)).to.be.ok()
+			expect(File.reserver(arrivees, "d", 0, 0, 320, 20, 3)).never.to.be.ok()
+			expect(#arrivees).to.equal(3)
+		end)
+
+		it("rend la place dès l'abandon, sans toucher à celles des autres", function()
+			local arrivees = {}
+			File.reserver(arrivees, "a", 0, 0, 320, 20, 2)
+			File.reserver(arrivees, "b", 0, 0, 320, 20, 2)
+			File.liberer(arrivees, "a")
+			File.liberer(arrivees, "inconnu")
+			expect(#arrivees).to.equal(1)
+			expect(arrivees[1].qui).to.equal("b")
+			expect(File.reserver(arrivees, "c", 0, 0, 320, 20, 2)).to.be.ok()
+		end)
+
+		it("garde un morceau sur deux au joueur présent qui manque de sol", function()
+			local voyage, presse = { i = 0, k = 0, cout = -2 }, { i = 1, k = 0, cout = -1 }
+			local lointain = { i = 2, k = 0, cout = 300 }
+			local dernier, pris = false, 0
+			for _ = 1, 10 do
+				dernier = File.tourVoyage(voyage, presse, dernier)
+				pris += if dernier then 1 else 0
+			end
+			expect(pris).to.equal(5)
+			-- Le paysage lointain, lui, attend le voyageur.
+			expect(File.tourVoyage(voyage, lointain, true)).to.equal(true)
+			expect(File.tourVoyage(voyage, nil, true)).to.equal(true)
+			expect(File.tourVoyage(nil, lointain, false)).to.equal(false)
+		end)
+	end)
 end

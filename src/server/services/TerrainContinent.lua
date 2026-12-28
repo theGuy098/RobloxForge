@@ -64,8 +64,8 @@ local tour = 0
 local arriere = 0 -- joueurs qui attendent leur classement
 local ouvrage: Ouvrage? = nil
 -- Arrivées à préparer, gardées jusqu'à `fin`.
-type Arrivee = { x: number, z: number, rayon: number, fin: number }
-local interets: { Arrivee } = {}
+local interets: { File.Arrivee } = {}
+local dernierVoyage = false -- le dernier morceau pris était pour un voyage
 local depuisPlan = math.huge
 local moyenne = 0.03 -- secondes par morceau, affinée en marche
 local mesures: Mesures = {
@@ -134,14 +134,17 @@ end
 
 -- La demande la plus urgente de toutes, retirée de sa suite.
 local function prendre(): File.Demande?
-	local demande, suite = tete(voyages), voyages
-	if not demande then
-		for _, autre in suites do
-			local candidate = tete(autre)
-			if candidate and (not demande or candidate.cout < demande.cout) then
-				demande, suite = candidate, autre
-			end
+	local demande: File.Demande?, suite = nil, voyages
+	for _, autre in suites do
+		local candidate = tete(autre)
+		if candidate and (not demande or candidate.cout < demande.cout) then
+			demande, suite = candidate, autre
 		end
+	end
+	local voyage = tete(voyages)
+	dernierVoyage = File.tourVoyage(voyage, demande, dernierVoyage)
+	if dernierVoyage then
+		demande, suite = voyage, voyages
 	end
 	if demande then
 		suite.rang += 1
@@ -149,13 +152,10 @@ local function prendre(): File.Demande?
 	return demande
 end
 
--- Temps permis dans cette image, selon ce qui attend : tout pour un voyage, beaucoup pour un sol nécessaire à un joueur,
+-- Temps permis dans cette image, selon ce qui attend : beaucoup pour un voyage ou un sol nécessaire à un joueur,
 -- peu pour le paysage lointain. Un serveur qui peine garde de quoi écrire sous les pieds.
 local function permis(tendu: boolean): number
-	if tete(voyages) then
-		return Data.budget
-	end
-	local presse = ouvrage ~= nil and ouvrage.pressant
+	local presse = tete(voyages) ~= nil or (ouvrage ~= nil and ouvrage.pressant)
 	if not presse then
 		for _, suite in suites do
 			local demande = tete(suite)
@@ -442,8 +442,8 @@ end
 -- Attend que le sol existe autour de (x, z), avant d'y déplacer un joueur. Vrai si tout est prêt, ou si le service est
 -- éteint (le terrain de la place suffit alors) ; faux si le point est hors du continent, si trop de voyages attendent ou
 -- si le délai est passé : l'appelant ne déplace alors personne, et le travail fait reste acquis pour l'essai suivant.
--- Bloque le fil appelant, `passeurDelai` secondes au plus.
-function TerrainContinent.preparer(x: number, z: number): boolean
+-- Bloque le fil appelant, `passeurDelai` secondes au plus. `qui` : le voyageur ; une seule arrivée chacun.
+function TerrainContinent.preparer(qui: Player, x: number, z: number): boolean
 	local f = file
 	if not connection or not f then
 		return true
@@ -454,35 +454,29 @@ function TerrainContinent.preparer(x: number, z: number): boolean
 	if File.pret(f, x, z, Data.passeurRayon) then
 		return true
 	end
-	-- Plusieurs voyageurs vers la même place, ou le même qui insiste : une seule arrivée à préparer.
-	local arrivee: any = nil
-	for _, autre in interets do
-		if autre.x == x and autre.z == z then
-			arrivee = autre
-			break
-		end
-	end
-	if not arrivee then
-		if #interets >= Data.voyagesMax then
-			return false
-		end
-		arrivee = { x = x, z = z, rayon = Data.passeurRayon, fin = 0 }
-		table.insert(interets, arrivee)
-		depuisPlan = math.huge
-	end
 	local limite = os.clock() + Data.passeurDelai
-	-- Gardée après l'attente : le voyageur n'est pas encore là, le retrait ne doit pas passer avant lui.
-	arrivee.fin = limite + Data.passeurDelai
+	-- Gardée après une attente réussie : le voyageur n'est pas encore là, le retrait ne doit pas passer avant lui.
+	local fin = limite + Data.passeurDelai
+	if not File.reserver(interets, qui, x, z, Data.passeurRayon, fin, Data.voyagesMax) then
+		return false
+	end
+	depuisPlan = math.huge
 	while not File.pret(f, x, z, Data.passeurRayon) do
 		if file ~= f then
 			return true -- service arrêté pendant l'attente
 		end
 		if os.clock() >= limite then
+			TerrainContinent.annuler(qui)
 			return false
 		end
 		task.wait()
 	end
 	return true
+end
+
+-- Voyage abandonné ou refusé : la place revient aux autres tout de suite.
+function TerrainContinent.annuler(qui: Player)
+	File.liberer(interets, qui)
 end
 
 -- Altitude du sol de la carte, même là où rien n'est écrit.

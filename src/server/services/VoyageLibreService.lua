@@ -63,19 +63,22 @@ local function travel(player: Player, x: number, z: number, toward: { x: number,
 	end
 	-- Le sol de l'arrivée d'abord : sans lui, SafeTeleport ne trouve rien et répond « vide ».
 	enRoute[player] = true
-	local appel, pret = pcall(TerrainContinent.preparer, x, z)
+	local appel, pret = pcall(TerrainContinent.preparer, player, x, z)
 	enRoute[player] = nil
+	lastTrip[player] = os.clock() -- un voyage raté compte aussi : pas d'essais en rafale
 	if not appel or not pret then
+		TerrainContinent.annuler(player)
 		return { ok = false, reason = "attente" }
 	end
 	if player.Character ~= character or humanoid.Health <= 0 then
+		TerrainContinent.annuler(player)
 		return { ok = false, reason = "perso" }
 	end
 	local feet, reason = SafeTeleport.find(x, z)
 	if feet == nil then
+		TerrainContinent.annuler(player)
 		return { ok = false, reason = reasonOf(reason) }
 	end
-	lastTrip[player] = os.clock()
 	humanoid.Sit = false
 	-- Le téléphone reçoit d'abord le décor de l'arrivée : ni chute, ni village qui apparaît sous les pieds.
 	pcall(function()
@@ -83,6 +86,7 @@ local function travel(player: Player, x: number, z: number, toward: { x: number,
 	end)
 	local ok, moveReason = SafeTeleport.move(player, x, z)
 	if not ok then
+		TerrainContinent.annuler(player)
 		return { ok = false, reason = reasonOf(moveReason) }
 	end
 	local after = player.Character

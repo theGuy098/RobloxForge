@@ -23,6 +23,8 @@ export type Reglages = {
 export type Joueur = { x: number, z: number, vx: number, vz: number }
 -- Endroit à préparer avant l'arrivée d'un joueur : passe devant tout le reste.
 export type Interet = { x: number, z: number, rayon: number }
+-- Arrivée en préparation : `qui` l'a demandée, gardée jusqu'à `fin`.
+export type Arrivee = { qui: any, x: number, z: number, rayon: number, fin: number }
 export type Rect = { x0: number, x1: number, z0: number, z1: number }
 export type Demande = { i: number, k: number, cout: number }
 export type Morceau = { i: number, k: number, vu: number }
@@ -325,6 +327,47 @@ function TerrainContinentFile.oter(file: File, i: number, k: number)
 		file.charges[cle] = nil
 		file.nombre -= 1
 	end
+end
+
+-- Réserve la préparation d'une arrivée. Une seule par demandeur : la nouvelle remplace l'ancienne, un joueur ne peut donc
+-- pas occuper les places des autres. Rend nil quand toutes les places sont prises par d'autres.
+function TerrainContinentFile.reserver(
+	arrivees: { Arrivee },
+	qui: any,
+	x: number,
+	z: number,
+	rayon: number,
+	fin: number,
+	maximum: number
+): Arrivee?
+	TerrainContinentFile.liberer(arrivees, qui)
+	if #arrivees >= maximum then
+		return nil
+	end
+	local arrivee: Arrivee = { qui = qui, x = x, z = z, rayon = rayon, fin = fin }
+	table.insert(arrivees, arrivee)
+	return arrivee
+end
+
+function TerrainContinentFile.liberer(arrivees: { Arrivee }, qui: any)
+	for index = #arrivees, 1, -1 do
+		if arrivees[index].qui == qui then
+			table.remove(arrivees, index)
+		end
+	end
+end
+
+-- Vrai si le prochain morceau revient à un voyage. Quand un joueur présent manque aussi de sol, c'est un tour sur deux :
+-- des voyages en série ne privent personne du sol sous ses pieds.
+function TerrainContinentFile.tourVoyage(
+	voyage: Demande?,
+	joueur: Demande?,
+	dernierVoyage: boolean
+): boolean
+	if not voyage then
+		return false
+	end
+	return not (dernierVoyage and joueur ~= nil and TerrainContinentFile.pressant(joueur))
 end
 
 -- Morceaux à retirer : loin de tous les joueurs, et oubliés depuis longtemps ou en surnombre (les plus anciens
