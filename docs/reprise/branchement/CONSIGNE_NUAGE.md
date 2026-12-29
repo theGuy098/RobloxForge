@@ -15,7 +15,7 @@ Dossier : `/home/user/RobloxForge`. Le pilote est le seul à toucher à git, aux
 **Note de branchement** : `docs/reprise/branchement/<front>.md`, une page au plus : drapeau, lignes exactes à ajouter dans chaque fichier réservé et à quel endroit, tests à lancer, ce qu'il faut regarder dans Studio, ce qui n'est pas testé.
 
 **Contrôles avant de rendre** (tous les outils sont installés) :
-- `stylua <tes fichiers>` ; `selene` ne marche pas ici (il lui faut un hôte bloqué), GitHub le lancera : évite variables inutilisées et ombrées ; `bash tools/types_fichiers.sh <tes fichiers src/>` : aucune erreur nouvelle ;
+- `stylua <tes fichiers>` ; `selene <tes fichiers>`, zéro erreur et zéro avertissement (GitHub refuse même un avertissement ; `assert` veut toujours un message) ; `bash tools/types_fichiers.sh <tes fichiers src/>` : aucune erreur nouvelle ;
 - `lune run tools/lune/run_tests <Nom>` ou `--seulement <Nom>` : ciblé, jamais la suite complète. Lance tes essais indépendants en même temps, un seul processus lourd à la fois : la machine a 4 cœurs pour tout le monde ;
 - `lune run tools/lune/run_tests --seulement TextesEnDur` si tu écris de l'interface.
 - 3D : `blender -b -P script.py -- options` (Blender 5.3 sans fenêtre ni carte graphique : rendu Cycles au processeur, petites images, 2 threads au plus). Regarde vraiment tes images avec Read.
