@@ -88,7 +88,7 @@ local function meubler(source: Model, pose: MobilierServices.Pose, parent: Insta
 		invisible("Solide", cf, Vector3.new(b[4], b[5], b[6]), meuble)
 	end
 
-	for _, l in fiche.lumieres or {} do
+	for _, l in (fiche.lumieres or {}) :: { { number } } do
 		local support =
 			invisible("Lumiere", repere * CFrame.new(l[1], l[2], l[3]), Vector3.one, meuble)
 		support.CanCollide = false
@@ -131,7 +131,7 @@ local function poser()
 	for id, ville in ServicesVilleData.villes do
 		coffres[id] = ville.coffre
 	end
-	local plan = MobilierServices.plan(Data, reperes, CarteNoms.villes, coffres)
+	local plan = MobilierServices.plan(Data, reperes, CarteNoms.villes :: any, coffres)
 
 	-- Le sol du comptoir est cherché avant de poser quoi que ce soit.
 	for _, pose in plan do
