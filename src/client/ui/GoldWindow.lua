@@ -66,7 +66,7 @@ local function present(message: Message)
 	canvas.BackgroundTransparency = 0.14
 	canvas.GroupTransparency = 1
 	canvas.Position = UDim2.fromScale(0.5, HEIGHT_SHARE)
-	canvas.Size = UDim2.new(0.88, 0, 0, 0)
+	canvas.Size = UDim2.fromScale(0.88, 0)
 	canvas.Parent = gui
 	Theme.corner(canvas, 4)
 	local limit = Instance.new("UISizeConstraint")

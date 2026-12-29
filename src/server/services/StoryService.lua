@@ -114,7 +114,7 @@ local function groundAt(x: number, z: number, from: Vector3): number
 end
 
 -- Point de l'objectif en cours : identifiant, données, position au sol, distance. Nil s'il n'y en a pas.
-local function gesturePoint(player: Player, now: any): (string?, any, number?, number?)
+local function gesturePoint(_player: Player, now: any): (string?, any, number?, number?)
 	if now == nil or now.objective == nil then
 		return nil, nil, nil, nil
 	end

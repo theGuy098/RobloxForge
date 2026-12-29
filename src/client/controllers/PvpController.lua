@@ -63,7 +63,7 @@ local function show(lines: { string })
 	Theme.listLayout(panel, 6)
 	for _, line in lines do
 		local label = Theme.label(panel, line, 15)
-		label.Size = UDim2.new(1, 0, 0, 0)
+		label.Size = UDim2.fromScale(1, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
 		label.TextWrapped = true
 		label.TextXAlignment = Enum.TextXAlignment.Center

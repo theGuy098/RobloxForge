@@ -12,7 +12,7 @@ local Faux = { Vector3 = Vector3, CFrame = CFrame }
 local function signal()
 	local list = {}
 	local self = {}
-	function self:Connect(callback)
+	function self.Connect(_, callback)
 		local entry = { callback = callback }
 		table.insert(list, entry)
 		return {
@@ -24,7 +24,7 @@ local function signal()
 			end,
 		}
 	end
-	function self:Fire(...)
+	function self.Fire(_, ...)
 		for _, entry in table.clone(list) do
 			entry.callback(...)
 		end

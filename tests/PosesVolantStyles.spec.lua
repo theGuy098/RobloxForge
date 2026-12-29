@@ -229,10 +229,7 @@ end
 
 -- Copie des paramètres avec un champ de geste ajouté (style, allure ou variante).
 local function avec(base, champ, nom)
-	local p = {}
-	for k, v in base do
-		p[k] = v
-	end
+	local p = table.clone(base)
 	p[champ] = nom
 	return p
 end

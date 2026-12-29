@@ -28,7 +28,9 @@ return function()
 	local function batir(rect, vides)
 		outils.vides = vides or {}
 		local chantier = Morceau.ouvrir(outils, rect)
-		while not Morceau.avancer(chantier) do
+		local fini = false
+		while not fini do
+			fini = Morceau.avancer(chantier)
 		end
 		return chantier.resultat
 	end

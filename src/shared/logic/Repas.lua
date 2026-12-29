@@ -176,7 +176,7 @@ function Repas.sit(t: Table, userId: number, now: number): (boolean, string?, { 
 end
 
 -- Un joueur se lève (ou se déconnecte). Rien ne bloque : le repas continue sans lui.
-function Repas.leave(t: Table, userId: number, now: number): { Event }
+function Repas.leave(t: Table, userId: number, _now: number): { Event }
 	local events: { Event } = {}
 	for position, seat in t.seats do
 		if seat.userId == userId then

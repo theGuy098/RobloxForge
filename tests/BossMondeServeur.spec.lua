@@ -29,7 +29,7 @@ return function()
 						materials = {},
 						categories = { "epees" },
 					},
-					addMaterial = function(player, id, n)
+					addMaterial = function(player, _id, n)
 						materiaux[player.UserId] = (materiaux[player.UserId] or 0) + n
 						return true
 					end,
@@ -259,7 +259,7 @@ return function()
 	describe("BossMonde : boss de meute du continent", function()
 		it("tué, il ne revient pas parce que sa case a été vidée puis repeuplée", function()
 			-- Une case de meute tirée « boss » (WorldService.fillCell) et en campagne.
-			local monde, outils = mondeAvecCamp(nil, true)
+			local monde = mondeAvecCamp(nil, true)
 			local Spawning = (require :: any)("../src/shared/logic/Spawning")
 			local ContinentData = (require :: any)("../src/shared/data/ContinentData")
 			local spawning = Spawning.new(Bestiary, ContinentData)

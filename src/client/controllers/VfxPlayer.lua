@@ -783,7 +783,7 @@ function KINDS.sweep(build: Build)
 	local segments = 8
 	local step = arc / segments
 	local blades = {}
-	for i = 1, segments do
+	for _ = 1, segments do
 		local blade = neon(origin, Vector3.new(0.25, 0.25, range), build.color, 0.7)
 		blade.Name = "Sweep"
 		table.insert(blades, blade)
@@ -791,16 +791,16 @@ function KINDS.sweep(build: Build)
 	end
 	animate(build.duration, function(alpha)
 		local head = -arc / 2 + arc * alpha
-		local fade = 1 - alpha ^ 2
+		local faded = 1 - alpha ^ 2
 		for i, blade in blades do
 			local angle = head - (i - 1) * step
-			if angle < -arc / 2 or fade <= 0 then
+			if angle < -arc / 2 or faded <= 0 then
 				blade.Transparency = 1
 			else
 				local dir = CFrame.Angles(0, angle, 0):VectorToWorldSpace(flat)
 				local mid = origin + dir * (range / 2)
 				blade.CFrame = CFrame.lookAt(mid, mid + dir)
-				blade.Transparency = math.clamp(0.7 + (i - 1) * 0.04 + (1 - fade) * 0.3, 0, 1)
+				blade.Transparency = math.clamp(0.7 + (i - 1) * 0.04 + (1 - faded) * 0.3, 0, 1)
 			end
 		end
 		return nil

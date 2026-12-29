@@ -51,18 +51,6 @@ local VARIANTES_CONE = {
 	"rayon",
 }
 local VARIANTES_CHARGE = { "bond", "roulade", "plongeon" }
-local SECONDES = {
-	"repos",
-	"reaction",
-	"etourdi",
-	"mort",
-	"m1",
-	"charge_prepare",
-	"charge",
-	"charge_fin",
-	"cone_prepare",
-	"cone_frappe",
-}
 
 -- Valeurs à plat : "Corps.y" → 0.12. Un champ absent vaut 0 (voir v).
 local function plat(pose)

@@ -60,7 +60,7 @@ end
 
 local function line(parent: Instance, caption: string)
 	local label = Theme.label(parent, caption, 15)
-	label.Size = UDim2.new(1, 0, 0, 0)
+	label.Size = UDim2.fromScale(1, 0)
 	label.AutomaticSize = Enum.AutomaticSize.Y
 	label.TextWrapped = true
 end
@@ -74,7 +74,7 @@ local function announce(caption: string)
 	local box = Theme.frame(gui, Theme.colors.panel, UDim2.fromOffset(340, 0))
 	box.AutomaticSize = Enum.AutomaticSize.Y
 	box.AnchorPoint = Vector2.new(0.5, 0)
-	box.Position = UDim2.new(0.5, 0, 0.3, 0)
+	box.Position = UDim2.fromScale(0.5, 0.3)
 	Theme.corner(box, 8)
 	Theme.padding(box, 8)
 	Theme.listLayout(box, 4)

@@ -28,7 +28,7 @@ local function charger(reglages)
 
 	local essai = { monde = monde, listes = {}, zones = 0, sources = 0, charges = {} }
 	local horloge = 1000
-	local fils, delais = {}, {}
+	local fils = {}
 	local tache = {
 		spawn = function(f)
 			local fil = coroutine.create(f)
@@ -38,9 +38,7 @@ local function charger(reglages)
 		wait = function()
 			coroutine.yield()
 		end,
-		delay = function(_, f)
-			table.insert(delais, f)
-		end,
+		delay = function() end, -- réapparitions : jamais jouées ici
 	}
 	-- Un tour de chaque boucle, cinq secondes plus tard.
 	function essai.tourne(fois)

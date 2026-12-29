@@ -171,7 +171,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 		equippedUids[forge.equippedWeaponId] = true
 	end
 
-	local root = Theme.frame(parent, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 0))
+	local root = Theme.frame(parent, Theme.colors.panelAlt, UDim2.fromScale(1, 0))
 	root.AutomaticSize = Enum.AutomaticSize.Y
 	root.LayoutOrder = order
 	Theme.corner(root, 12)
@@ -261,7 +261,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 
 	-- Détail de l'objet choisi : fiche complète (niveau, stats, description, compétences).
 	local selected = if selectedId then items[selectedId] else nil
-	local detailHost = Theme.frame(root, nil, UDim2.new(1, 0, 0, 0))
+	local detailHost = Theme.frame(root, nil, UDim2.fromScale(1, 0))
 	detailHost.BackgroundTransparency = 1
 	detailHost.AutomaticSize = Enum.AutomaticSize.Y
 	detailHost.LayoutOrder = 2
@@ -308,7 +308,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 	local bagTitle = Theme.label(root, Texte.get("interfaces_sac_titre"), 16, Theme.colors.text)
 	bagTitle.Font = Theme.fonts.title
 	bagTitle.LayoutOrder = 3
-	local grid = Theme.frame(root, nil, UDim2.new(1, 0, 0, 0))
+	local grid = Theme.frame(root, nil, UDim2.fromScale(1, 0))
 	grid.BackgroundTransparency = 1
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	grid.LayoutOrder = 4

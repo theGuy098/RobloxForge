@@ -23,7 +23,7 @@ local ctx = {
 	categories = WeaponCatalog.categories,
 	armor = ArmorData.pieces,
 	priceMultiplier = EquipmentData.priceMultiplier,
-	materialValue = function(id)
+	materialValue = function(_id)
 		return 6
 	end,
 }

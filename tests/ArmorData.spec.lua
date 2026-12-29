@@ -56,8 +56,6 @@ return function()
 								.. tostring(effect.duration)
 						)
 					end
-					local key = string.sub(def.id, 1, #"armure.armure_tissu_casque_")
-						.. table.concat(parts, "|")
 					local group = string.match(def.id, "armure_%a+_%a+")
 						.. "|"
 						.. table.concat(parts, "|")

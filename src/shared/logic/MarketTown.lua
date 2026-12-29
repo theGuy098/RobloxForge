@@ -349,7 +349,7 @@ function MarketTown.new(data: any): Town
 	function town.search(
 		docs: { Doc },
 		filter: Filter,
-		player: string,
+		_player: string,
 		now: number
 	): ({ Market.Order }, number)
 		local wanted: { [string]: boolean }? = nil

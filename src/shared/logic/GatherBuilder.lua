@@ -51,7 +51,7 @@ local function build(kind: string, seed: number, tint: Color3): Model
 				Enum.Material.Slate
 			)
 		end
-		for i = 1, 5 do
+		for _ = 1, 5 do
 			part(
 				model,
 				Vector3.new(0.5, 0.9, 0.5),
@@ -107,7 +107,7 @@ local function build(kind: string, seed: number, tint: Color3): Model
 			end
 		end
 	elseif kind == "champignon" then
-		for i = 1, 5 do
+		for _ = 1, 5 do
 			local h = 0.8 + rng:NextNumber(0, 0.9)
 			local x, z = rng:NextNumber(-1.5, 1.5), rng:NextNumber(-1.5, 1.5)
 			part(model, Vector3.new(0.35, h, 0.35), at(x, h / 2, z), Color3.fromRGB(240, 236, 220))
