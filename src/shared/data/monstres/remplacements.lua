@@ -171,6 +171,7 @@ local Remplacements: { modeles: { [string]: string }, ajouts: { string }, prets:
 			-- Coulées de Brasillon (Terres de Braise)
 			salamandre = "salamandrin",
 			elementaire_de_lave = "magmaroc",
+			cendrier_premier = "golem_fournaise", -- boss, modèle fait exprès
 			forgeron_calcine = "forgeronne_infernale",
 			scarabee_braise = "taureau_dobsidienne",
 			scorie_bouillante = "cendrelin",
@@ -199,6 +200,7 @@ local Remplacements: { modeles: { [string]: string }, ajouts: { string }, prets:
 			barde_de_lave = "forgeronne_infernale",
 			serpent_des_fumerolles = "crapaud_forgeron",
 			-- Ruines de la Couronne (bibliothèque, cathédrale, Fêlure, Verte Démesure)
+			souvenir_du_premier_forgeron = "forgeron_spectral", -- boss, modèle fait exprès
 			sentinelle_de_pierre = "gargouille_vitrail",
 			ombre_des_archives = "grimoire_vorace",
 			gargouille_ebrechee = "gargouille_vitrail",

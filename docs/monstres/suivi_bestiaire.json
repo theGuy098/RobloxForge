@@ -3112,5 +3112,54 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "golem_fournaise",
+  "nom": "CENDRIER PREMIER",
+  "region": "Coulées de Brasillon",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 13,
+  "triangles": 5104,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "repousse"
+   }
+  },
+  "date": "29/12",
+  "note": ""
+ },
+ {
+  "id": "forgeron_spectral",
+  "nom": "SOUVENIR DU PREMIER FORGERON",
+  "region": "Ruines de la Couronne",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 13,
+  "triangles": 5187,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "29/12",
+  "note": ""
  }
 ]
