@@ -10,7 +10,7 @@ Drapeau : `atelier`, déjà déclaré, éteint. Services, page et remotes sont d
 Rien d'autre.
 
 ## Corrigé
-- Sur l'enclume, l'invite de la forge cachait celle de l'atelier : les deux sont visibles (celle de l'atelier 90 px au-dessus, touche N).
+- Sur l'enclume, l'invite de la forge cachait celle de l'atelier : les deux sont visibles (celle de l'atelier 90 px au-dessus, touche P).
 - Après une réparation, les écus à l'écran et les matières de l'établi n'étaient pas rafraîchis.
 - Réparation plafonnée à 5 minutes de revenu (un objet brisé en coûtait 25 à 60).
 - Usure visible dans la liste ; ce qui manque et comment l'obtenir ; réponse remontée en haut de page.

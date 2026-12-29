@@ -333,7 +333,7 @@ local function addPrompt(anvil: Instance)
 	-- L'enclume porte déjà l'invite de la forge : sans cela Roblox n'en montre qu'une des deux.
 	prompt.Exclusivity = Enum.ProximityPromptExclusivity.AlwaysShow
 	prompt.UIOffset = Vector2.new(0, -90)
-	prompt.KeyboardKeyCode = Enum.KeyCode.N -- E : la forge
+	prompt.KeyboardKeyCode = Enum.KeyCode.P -- E : la forge ; N : le Destin
 	prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
 	prompt.Triggered:Connect(AtelierController.open)
 	prompt.Parent = anvil
