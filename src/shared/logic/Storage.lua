@@ -6,9 +6,7 @@
 -- Capacité : le coffre compte des EMPLACEMENTS ; un emplacement contient jusqu'à `stackMax` objets
 -- identiques. Le sac n'a pas de limite ici. Les refus renvoient une raison, jamais d'erreur.
 
-local Transaction = if script ~= nil
-	then require((script :: any).Parent.Transaction)
-	else (require :: any)("./Transaction")
+local Transaction = require("./Transaction")
 
 local Storage = {}
 

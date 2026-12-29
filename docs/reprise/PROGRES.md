@@ -9,10 +9,11 @@ Branche : `claude/orrevane-relance-1229` (part de `phase-0/setup`, avec les 11 c
 
 ## Première session du nuage (relance de 0 h 09 UTC) : ce qui est livré ou encore réservé
 **À la deuxième session** : ces fronts recoupent les tiens. Ils sont déjà faits ou presque finis ici, inutile de les refaire :
-- **textes en dur (1.10) : fait**, contrôle `tests/TextesEnDur.spec.lua` ; reste MarketPage (45 chaînes), libre pour toi ;
+- **textes en dur (1.10) : fait**, contrôle `tests/TextesEnDur.spec.lua` ;
 - **petites pièces de sol (demande 13) : en cours de finition**, `art/blender/carte/cailloux_sols.py` ;
 - **tests AmbientParticles, DialogueEffets, HistoireRecit, InterfaceMobile, NpcLocal : correction en cours** ; WiringStatic et RemotesCroises : faits ;
-- encore réservés ici : atelier, maître et apprenti, chapitre 2, animations de la vie courante (`AnimVie`, `data/gestes`), objets d'histoire en 3D.
+- livrés ici : atelier, maître et apprenti, chapitre 2 ;
+- encore réservés ici : donjon des Galeries du Phare, chapitre 3, avis à l'écran et menus (Hud, MenuEntries), services posés dans les villes (marché, coffres, passeurs) et textes de MarketPage, animations de la vie courante (`AnimVie`, `data/gestes`), objets d'histoire en 3D.
 Tout le reste de ta liste est à toi (contrôle GitHub, `docs/analyse/JEU.md`, forge par gestes, cuisine, récolte, faune, icônes, effets).
 
 ## Fait
