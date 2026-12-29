@@ -3,7 +3,13 @@
 **Ce fichier est le seul suivi.** Il est sur GitHub ; toute session le met à jour et le pousse.
 
 Prochaine action exacte :
-- **PC** : copie de sécurité d'Orrevane dans `place/`, puis activer le MCP de Studio (`04_STUDIO_MCP.md` §3 et §4). Orrevane s'ouvre sur ce PC, mais en 25 minutes.
+- **PC** (29 décembre, 1 h 33, coupé par la limite d'usage) :
+  1. `place/Orrevane_2026-12-29_0120.rbxl` existe : contrôler sa taille avant de s'y fier.
+  2. Lots 04 à 18 : les fiches existent, mais une fiche peut être incomplète. Seul le lecteur du lot 09 a rendu son rapport. Vérifier les autres, reprendre celles qui sont coupées.
+  3. L'envoi sur GitHub attend que le créateur se connecte sur ce PC. Branche locale `reprise/session-studio`, jamais envoyée.
+  4. Activer le MCP de Studio (`04_STUDIO_MCP.md` §4). Un clic à la fois : un menu met jusqu'à 40 secondes à s'ouvrir.
+  5. Le créateur veut au moins 15 sous-agents actifs ; les lancer surtout dans le nuage, ce PC sature.
+  6. Session nuage du 29 décembre : branche `claude/orrevane-relance-1229`. Vérifier sa pull request.
 - **Nuage** : porte 1 de l'analyse (documents qui commandent, `docs/analyse/JEU.md`), puis la vague 1 de `08_PLAN.md`.
 
 ## Décisions du créateur, nuit du 28 au 29 décembre 2026 (elles passent avant le kit)
