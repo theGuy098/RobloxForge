@@ -16,16 +16,39 @@ local function load(group: string, name: string): any
 end
 
 local DayNight = load("logic", "DayNight")
+local ServerConfig = load("data", "ServerConfig")
 
 local GameClock = {}
 
+-- Réglage du cycle d'un profil de démarrage, comme le pose init.client.lua sur le client. Sans durée propre au
+-- profil : nil, donc DayNight.DEFAULT_CONFIG.
+local function cycleOf(profile: any): any
+	if profile.cycleSeconds == nil then
+		return nil
+	end
+	local config = table.clone(DayNight.DEFAULT_CONFIG)
+	config.cycleSeconds = profile.cycleSeconds
+	config.daySeconds, config.dayFrom, config.dayTo =
+		profile.daySeconds, profile.dayFrom, profile.dayTo
+	return config
+end
+
 -- Heure de jeu dans [0, 24[. `cycleActive` : ServerConfig.features.dayNightWeather ; `serverNow` :
 -- Workspace:GetServerTimeNow() ; `lightingClock` : Lighting.ClockTime, utilisée seulement sans cycle. Une valeur
--- non finie (NaN, infini) retombe sur minuit plutôt que de propager l'erreur.
-function GameClock.hour(cycleActive: boolean, serverNow: number, lightingClock: number): number
+-- non finie (NaN, infini) retombe sur minuit plutôt que de propager l'erreur. `profile` : par défaut le profil de
+-- démarrage en cours, pour que le serveur et le client lisent la même heure.
+function GameClock.hour(
+	cycleActive: boolean,
+	serverNow: number,
+	lightingClock: number,
+	profile: any?
+): number
 	local hour
 	if cycleActive then
-		hour = DayNight.clockTime(serverNow)
+		hour = DayNight.clockTime(
+			serverNow,
+			cycleOf(profile or ServerConfig.profiles[ServerConfig.profile])
+		)
 	else
 		hour = lightingClock
 	end

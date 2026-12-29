@@ -21,6 +21,11 @@ local MainMenu = {}
 local STEP = "MainMenuCamera"
 local BLOCK = "MainMenuBlock"
 
+-- Aucune attente sans fin : un personnage ou un fondu qui ne vient pas laisserait l'écran noir (secondes).
+local CHARACTER_WAIT_SECONDS = 10
+local TRAVEL_SECONDS = 1.7
+local FADE_OUT_SECONDS = 0.75
+
 -- Raccourcis du jeu neutralisés pendant le menu (les touches de navigation restent libres).
 local BLOCKED = {
 	Enum.KeyCode.I,
@@ -111,8 +116,17 @@ local function hideInterface(playerGui: Instance, own: ScreenGui): () -> ()
 end
 
 local function followCamera(camera: Camera): (() -> ())?
-	local character = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
-	local root = character:WaitForChild("HumanoidRootPart", 10)
+	local player = Players.LocalPlayer
+	local deadline = os.clock() + CHARACTER_WAIT_SECONDS
+	while player.Character == nil and os.clock() < deadline do
+		task.wait(0.1)
+	end
+	local character = player.Character
+	if character == nil then
+		camera.CameraType = Enum.CameraType.Custom
+		return nil
+	end
+	local root = character:WaitForChild("HumanoidRootPart", math.max(1, deadline - os.clock()))
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if root == nil or not root:IsA("BasePart") then
 		camera.CameraType = Enum.CameraType.Custom
@@ -127,12 +141,12 @@ local function followCamera(camera: Camera): (() -> ())?
 	camera.Focus = CFrame.new(focus)
 	local tween = TweenService:Create(
 		camera,
-		TweenInfo.new(1.7, Enum.EasingStyle.Cubic, Enum.EasingDirection.InOut),
+		TweenInfo.new(TRAVEL_SECONDS, Enum.EasingStyle.Cubic, Enum.EasingDirection.InOut),
 		{ CFrame = finish }
 	)
 	return function()
 		tween:Play()
-		tween.Completed:Wait()
+		task.wait(TRAVEL_SECONDS)
 		if humanoid then
 			camera.CameraSubject = humanoid
 		end
@@ -230,10 +244,9 @@ function MainMenu.show(onPlay: () -> ())
 			{ CFrame = scene.closeUp() }
 		):Play()
 		task.wait(0.55)
-		local fadeOut =
-			TweenService:Create(black, TweenInfo.new(0.75), { BackgroundTransparency = 0 })
-		fadeOut:Play()
-		fadeOut.Completed:Wait()
+		TweenService:Create(black, TweenInfo.new(FADE_OUT_SECONDS), { BackgroundTransparency = 0 })
+			:Play()
+		task.wait(FADE_OUT_SECONDS)
 
 		RunService:UnbindFromRenderStep(STEP)
 		scene.destroy()

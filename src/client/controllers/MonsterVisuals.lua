@@ -30,9 +30,12 @@ local Lecteur = require(script.Parent.monstres.Lecteur)
 local MonsterBuilder = require(script.Parent.monstres.MonsterBuilder)
 local ModelAnimator = require(script.Parent.ModelAnimator)
 local QualitySafe = require(script.Parent.QualitySafe)
--- Dossier des modèles importés (peut manquer tant que rien n'est importé dans Studio).
-local Templates: Instance = ReplicatedStorage:FindFirstChild("MonsterVisuals")
-	or Instance.new("Folder")
+-- Dossier des modèles importés : peut manquer au chargement, on le recherche à chaque demande.
+local Templates = {}
+function Templates.FindFirstChild(_: any, id: string): Instance?
+	local dossier = ReplicatedStorage:FindFirstChild("MonsterVisuals")
+	return if dossier then dossier:FindFirstChild(id) else nil
+end
 
 -- Espèces du bestiaire par identifiant (pour construire un modèle en Parts à défaut d'import).
 local Species: { [string]: MonsterBuilder.Spec } = {}
@@ -238,6 +241,9 @@ local function create(anchor: BasePart)
 		morphotype = if def then def.morphotype else "Generique"
 	end
 	local lecteur = Lecteur.nouveau(morphotype :: string, animParams, rig.hauteur, phase)
+	if rig.mesures then
+		(lecteur.params :: any).mesures = rig.mesures -- poses vivantes seulement (animMonstres) ; nil sinon
+	end
 	-- Coup reçu : le serveur passe le Part en blanc (0,08 s), invisible ici ; on le reporte sur le modèle.
 	local highlight = Instance.new("Highlight")
 	highlight.FillColor = WHITE

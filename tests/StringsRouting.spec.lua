@@ -131,6 +131,17 @@ return function()
 			end)
 		end)
 
+		describe("Strings : arguments incompatibles", function()
+			it("affiche le gabarit au lieu de planter, en français comme en anglais", function()
+				for _, code in { "fr", "en" } do
+					Strings.setLanguage(code)
+					local gabarit = Strings.get("hud_level")
+					expect(Strings.get("hud_level", "douze")).to.equal(gabarit)
+					expect(Strings.get("hud_level", {})).to.equal(gabarit)
+				end
+			end)
+		end)
+
 		describe("Strings : déterminisme", function()
 			it("renvoie toujours le même texte pour les mêmes entrées", function()
 				Strings.setLanguage("en")
