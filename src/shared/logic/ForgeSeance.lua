@@ -452,6 +452,8 @@ function ForgeSeance.new(deps: Deps)
 		end
 		-- Rien n'a rendu la main depuis le retrait des matières : le brouillon part dans la même sauvegarde.
 		garder(frais, nil)
+		-- L'arme existe : un nouvel envoi doit la retrouver, même si la suite de cette fonction tombait en panne.
+		courante.fini = { ok = true, itemId = resultat.itemId }
 		local item = resultat.item :: any
 		local reponse = {
 			ok = true,

@@ -588,11 +588,12 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	end
 	folder.Parent = Workspace
 
-	-- Sans gabarit dans la place, le client dessine un monstre de secours en Parts : on le signale.
+	-- Sans gabarit dans la place, le client dessine un monstre de secours en Parts : le journal d'audit le dit.
 	local gabarits = ReplicatedStorage:FindFirstChild(PLACE_TEMPLATES)
+	local sansModele: { string } = {}
 	for _, id in region.especes do
 		if gabarits == nil or gabarits:FindFirstChild(id) == nil then
-			Retires.avertir(`gabarit:{id}`, `« {id} » n'a pas de modèle dans la place`)
+			table.insert(sansModele, id)
 		end
 	end
 
@@ -610,10 +611,12 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	if ServerConfig.features.monsterModels then
 		streamModeles()
 	end
-	AuditLog.record(
-		"monstres_val_ready",
-		{ repaires = #placed, monstres = #monsters, traces = #traces }
-	)
+	AuditLog.record("monstres_val_ready", {
+		repaires = #placed,
+		monstres = #monsters,
+		traces = #traces,
+		sansModele = table.concat(sansModele, ","),
+	})
 	return placed
 end
 

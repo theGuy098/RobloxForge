@@ -81,6 +81,14 @@ local shopOffers = Smithing.shopOffers(WeaponCatalog.weapons, WeaponCatalog.cate
 local ForgeService = {}
 ForgeService.forgeTag = FORGE_TAG
 
+-- Drapeau `forgeGestes` allumé : seul ForgeGestesService crée une arme neuve ; tous les chemins d'ici la refusent.
+local function gestesSeuls(): boolean
+	return (ServerConfig.features :: any).forgeGestes == true
+end
+local function armeRefusee(defId: string): boolean
+	return gestesSeuls() and weaponById[defId] ~= nil
+end
+
 -- L'objet fabriqué porte le nom de son artisan (PD §15.5).
 local function sign(player: Player, item: any)
 	ItemHistory.sign(item, player.DisplayName, os.time() // 86400)
@@ -216,6 +224,9 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 	end)
 	local recipes = {}
 	for _, recipe in catalog.recipes() do
+		if armeRefusee(recipe.output) then
+			continue
+		end
 		table.insert(recipes, {
 			id = recipe.id,
 			output = recipe.output,
@@ -235,7 +246,7 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 		ecus = data.ecus,
 		equippedWeaponId = data.equippedWeaponId,
 		equipment = data.equipment or {},
-		shop = shopOffers,
+		shop = if gestesSeuls() then {} else shopOffers,
 		failureChance = forge.failureChance(effective, 1, score, affinity),
 	}
 end
@@ -279,7 +290,7 @@ ForgeService.lootContext = lootContext
 -- Donne un équipement tiré par Loot (arme ou armure). Renvoie false si le sac est plein.
 function ForgeService.grantDrop(player: Player, drop: Loot.Drop): boolean
 	local data = DataService.get(player)
-	if data == nil or isInventoryFull(data) then
+	if data == nil or armeRefusee(drop.defId) or isInventoryFull(data) then
 		return false
 	end
 	data.items[HttpService:GenerateGUID(false)] = {
@@ -324,6 +335,9 @@ local function forgeFree(
 		end
 	elseif not table.find(WeaponCatalog.categories, category) then
 		return { ok = false, reason = "unknown_category", state = snapshot(data) }
+	end
+	if armorSlot == nil and gestesSeuls() then
+		return { ok = false, reason = "forge_gestes", state = snapshot(data) }
 	end
 	if isInventoryFull(data) then
 		return { ok = false, reason = "inventory_full", state = snapshot(data) }
@@ -496,6 +510,9 @@ function ForgeService.start()
 		if offer == nil then
 			return { ok = false, reason = "not_for_sale", state = snapshot(data) }
 		end
+		if gestesSeuls() then
+			return { ok = false, reason = "forge_gestes", state = snapshot(data) }
+		end
 		if isInventoryFull(data) then
 			return { ok = false, reason = "inventory_full", state = snapshot(data) }
 		end
@@ -556,6 +573,9 @@ function ForgeService.start()
 		local recipe = catalog.recipe(recipeId)
 		if recipe == nil then
 			return { ok = false, reason = "unknown_recipe" }
+		end
+		if armeRefusee(recipe.output) then
+			return { ok = false, reason = "forge_gestes", state = snapshot(data) }
 		end
 		if not isNearForge(player) then
 			return { ok = false, reason = "too_far", state = snapshot(data) }

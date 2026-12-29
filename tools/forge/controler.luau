@@ -17,6 +17,27 @@ Faux.monde = function(ecran)
 			extra.en[key] = text
 		end
 	end
+	-- Le corps et les outils en 3D dépassent le faux moteur (poses vérifiées par tools/forge/apercu) : on les
+	-- remplace par des doubles, ce contrôle ne regarde que l'écran.
+	world.retouches["src/client/controllers/ForgeScene.lua"] = function(scene)
+		scene.ouvrir = function(character)
+			return { character = character, chaleur = 0 }
+		end
+		scene.attendre = function(s, etape)
+			s.geste = etape
+		end
+		scene.chauffer = function(s, chaleur)
+			s.chaleur = chaleur
+		end
+		scene.tour = function()
+			world.env.task.wait(0.3)
+			return true
+		end
+		scene.arreter = function() end
+		scene.active = function()
+			return nil
+		end
+	end
 	return world
 end
 
@@ -35,9 +56,27 @@ local PLEIN = {
 	bois_bois_de_bouleau_de_l_antique_couronne = 12,
 }
 local FEUX = {
-	{ id = "seve", code = "b", points = { souplesse = 2, durete = -1, eclat = -1 }, fr = "Sève", en = "Sap" },
-	{ id = "mer", code = "c", points = { durete = 2, eclat = -2 }, fr = "Eau de mer", en = "Seawater" },
-	{ id = "vase", code = "d", points = { poids = 2, tranchant = -1, eclat = -1 }, fr = "Vase noire", en = "Black mud" },
+	{
+		id = "seve",
+		code = "b",
+		points = { souplesse = 2, durete = -1, eclat = -1 },
+		fr = "Sève",
+		en = "Sap",
+	},
+	{
+		id = "mer",
+		code = "c",
+		points = { durete = 2, eclat = -2 },
+		fr = "Eau de mer",
+		en = "Seawater",
+	},
+	{
+		id = "vase",
+		code = "d",
+		points = { poids = 2, tranchant = -1, eclat = -1 },
+		fr = "Vase noire",
+		en = "Black mud",
+	},
 }
 
 local function atelier(w, plein)

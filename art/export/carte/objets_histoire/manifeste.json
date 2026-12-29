@@ -13,25 +13,25 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 192,
+    "total": 200,
     "Glow": 24,
-    "Or": 168
+    "Or": 176
    },
    "taille": [
-    1.614,
-    1.27,
-    4.292
+    1.665,
+    1.329,
+    4.422
    ],
    "emprise": {
     "min": [
-     -0.9,
-     -0.598,
-     0.135
+     -0.966,
+     -0.616,
+     0.075
     ],
     "max": [
-     0.714,
-     0.672,
-     4.427
+     0.699,
+     0.713,
+     4.497
     ]
    },
    "couleurs_defaut": {
@@ -42,8 +42,8 @@
     ],
     "Or": [
      255,
-     220,
-     125
+     223,
+     132
     ]
    },
    "couleurs_moyennes": {
@@ -53,18 +53,16 @@
      86
     ],
     "Or": [
-     195,
-     157,
-     75
+     188,
+     153,
+     77
     ]
    },
    "matieres": {
     "Glow": "Neon",
-    "Or": "Metal"
+    "Or": "SmoothPlastic"
    },
-   "textures": {
-    "Or": "RF_metal_brosse"
-   },
+   "textures": {},
    "notes": "Tombe du ciel, long et droit. Origine à la pointe basse.",
    "collisions": [],
    "etape": "ouverture",
@@ -76,25 +74,25 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 352,
+    "total": 380,
     "Glow": 44,
-    "Or": 308
+    "Or": 336
    },
    "taille": [
-    2.261,
-    1.213,
-    3.648
+    2.373,
+    1.153,
+    3.781
    ],
    "emprise": {
     "min": [
-     -0.754,
-     -0.596,
-     0.103
+     -0.768,
+     -0.579,
+     0.039
     ],
     "max": [
-     1.507,
-     0.618,
-     3.751
+     1.605,
+     0.575,
+     3.82
     ]
    },
    "couleurs_defaut": {
@@ -105,29 +103,27 @@
     ],
     "Or": [
      255,
-     218,
-     124
+     230,
+     139
     ]
    },
    "couleurs_moyennes": {
     "Glow": [
-     228,
-     183,
+     229,
+     184,
      85
     ],
     "Or": [
-     192,
-     152,
-     69
+     186,
+     149,
+     71
     ]
    },
    "matieres": {
     "Glow": "Neon",
-    "Or": "Metal"
+    "Or": "SmoothPlastic"
    },
-   "textures": {
-    "Or": "RF_metal_brosse"
-   },
+   "textures": {},
    "notes": "Tombe du ciel, double pointe. Origine à la pointe basse.",
    "collisions": [],
    "etape": "ouverture",
@@ -139,58 +135,56 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 224,
+    "total": 240,
     "Glow": 28,
-    "Or": 196
+    "Or": 212
    },
    "taille": [
-    2.178,
-    1.695,
-    3.002
+    2.328,
+    1.694,
+    3.038
    ],
    "emprise": {
     "min": [
-     -1.056,
-     -0.884,
-     0.085
+     -1.142,
+     -0.932,
+     0.03
     ],
     "max": [
-     1.122,
-     0.811,
-     3.087
+     1.186,
+     0.762,
+     3.068
     ]
    },
    "couleurs_defaut": {
     "Glow": [
-     242,
+     241,
      194,
      90
     ],
     "Or": [
      255,
-     222,
-     125
+     228,
+     135
     ]
    },
    "couleurs_moyennes": {
     "Glow": [
-     229,
-     184,
-     85
+     224,
+     180,
+     83
     ],
     "Or": [
-     199,
-     155,
-     67
+     187,
+     149,
+     70
     ]
    },
    "matieres": {
     "Glow": "Neon",
-    "Or": "Metal"
+    "Or": "SmoothPlastic"
    },
-   "textures": {
-    "Or": "RF_metal_brosse"
-   },
+   "textures": {},
    "notes": "Tombe du ciel, trapu et cassé de biais. Origine à la pointe basse.",
    "collisions": [],
    "etape": "ouverture",
@@ -202,25 +196,25 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 160,
+    "total": 176,
     "Glow": 20,
-    "Or": 140
+    "Or": 156
    },
    "taille": [
-    0.514,
-    0.418,
-    1.488
+    0.548,
+    0.436,
+    1.526
    ],
    "emprise": {
     "min": [
-     -0.253,
-     -0.213,
-     0.052
+     -0.269,
+     -0.212,
+     0.033
     ],
     "max": [
-     0.26,
-     0.205,
-     1.54
+     0.279,
+     0.225,
+     1.559
     ]
    },
    "couleurs_defaut": {
@@ -231,8 +225,8 @@
     ],
     "Or": [
      255,
-     219,
-     125
+     225,
+     134
     ]
    },
    "couleurs_moyennes": {
@@ -242,18 +236,16 @@
      85
     ],
     "Or": [
-     197,
-     156,
-     73
+     186,
+     148,
+     70
     ]
    },
    "matieres": {
     "Glow": "Neon",
-    "Or": "Metal"
+    "Or": "SmoothPlastic"
    },
-   "textures": {
-    "Or": "RF_metal_brosse"
-   },
+   "textures": {},
    "notes": "Le petit, qui vient vers la main : une aiguille d'un stud et demi. Origine à la pointe basse.",
    "collisions": [],
    "etape": "ouverture",
@@ -265,41 +257,41 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 664,
+    "total": 680,
     "Glow": 204,
-    "Or": 168,
+    "Or": 184,
     "Terre": 292
    },
    "taille": [
-    6.032,
-    6.56,
-    3.745
+    6.831,
+    6.767,
+    3.84
    ],
    "emprise": {
     "min": [
-     -3.171,
-     -3.044,
-     -0.654
+     -3.512,
+     -3.147,
+     -0.731
     ],
     "max": [
-     2.861,
-     3.516,
-     3.092
+     3.318,
+     3.62,
+     3.109
     ]
    },
    "couleurs_defaut": {
     "Glow": [
-     249,
+     250,
      202,
      95
     ],
     "Or": [
      255,
      217,
-     121
+     128
     ],
     "Terre": [
-     121,
+     122,
      139,
      82
     ]
@@ -307,13 +299,13 @@
    "couleurs_moyennes": {
     "Glow": [
      199,
-     160,
+     161,
      74
     ],
     "Or": [
-     188,
-     146,
-     63
+     185,
+     147,
+     68
     ],
     "Terre": [
      82,
@@ -323,11 +315,10 @@
    },
    "matieres": {
     "Glow": "Neon",
-    "Or": "Metal",
+    "Or": "SmoothPlastic",
     "Terre": "Ground"
    },
    "textures": {
-    "Or": "RF_metal_brosse",
     "Terre": "RF_terre"
    },
    "notes": "Le même après la chute : planté de biais, terre soulevée, fentes dorées dans le sol.",
@@ -428,14 +419,14 @@
     "Terre": 136
    },
    "taille": [
-    3.855,
-    3.223,
+    3.784,
+    3.259,
     4.568
    ],
    "emprise": {
     "min": [
-     -1.82,
-     -1.52,
+     -1.749,
+     -1.556,
      -0.943
     ],
     "max": [
@@ -446,9 +437,9 @@
    },
    "couleurs_defaut": {
     "Rock": [
-     213,
      206,
-     187
+     200,
+     181
     ],
     "Trim": [
      129,
@@ -468,8 +459,8 @@
    },
    "couleurs_moyennes": {
     "Rock": [
-     161,
-     155,
+     160,
+     154,
      140
     ],
     "Trim": [
@@ -485,7 +476,7 @@
     "Terre": [
      90,
      69,
-     49
+     50
     ]
    },
    "matieres": {
@@ -533,27 +524,27 @@
     "Terre": 136
    },
    "taille": [
-    4.371,
+    4.38,
     4.057,
     2.588
    ],
    "emprise": {
     "min": [
-     -2.013,
+     -1.963,
      -1.971,
      -0.562
     ],
     "max": [
-     2.358,
+     2.417,
      2.087,
      2.026
     ]
    },
    "couleurs_defaut": {
     "Rock": [
-     202,
-     195,
-     176
+     197,
+     191,
+     174
     ],
     "Trim": [
      134,
@@ -573,7 +564,7 @@
    },
    "couleurs_moyennes": {
     "Rock": [
-     153,
+     152,
      147,
      133
     ],
@@ -638,20 +629,20 @@
     "Terre": 136
    },
    "taille": [
-    4.326,
-    3.168,
-    2.191
+    4.401,
+    3.132,
+    2.231
    ],
    "emprise": {
     "min": [
-     -1.754,
-     -1.712,
+     -1.83,
+     -1.696,
      -0.5
     ],
     "max": [
      2.571,
-     1.457,
-     1.691
+     1.436,
+     1.731
     ]
    },
    "couleurs_defaut": {
@@ -678,24 +669,24 @@
    },
    "couleurs_moyennes": {
     "Rock": [
-     155,
-     147,
+     154,
+     146,
      130
     ],
     "Or": [
-     202,
-     156,
+     204,
+     157,
      63
     ],
     "Trim": [
-     110,
-     92,
+     109,
+     91,
      74
     ],
     "Terre": [
-     79,
-     61,
-     44
+     78,
+     60,
+     43
     ]
    },
    "matieres": {
@@ -736,9 +727,9 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 914,
+    "total": 916,
     "Terre": 136,
-    "Rock": 538,
+    "Rock": 540,
     "Wood": 240
    },
    "taille": [
@@ -765,9 +756,9 @@
      60
     ],
     "Rock": [
-     223,
-     211,
-     188
+     222,
+     210,
+     187
     ],
     "Wood": [
      153,
@@ -783,8 +774,8 @@
     ],
     "Rock": [
      146,
-     138,
-     123
+     139,
+     124
     ],
     "Wood": [
      98,
@@ -945,7 +936,7 @@
    "taille": [
     0.965,
     1.881,
-    1.599
+    1.582
    ],
    "emprise": {
     "min": [
@@ -956,7 +947,7 @@
     "max": [
      0.482,
      0.949,
-     1.606
+     1.59
     ]
    },
    "couleurs_defaut": {
@@ -993,13 +984,13 @@
    },
    "taille": [
     0.965,
-    2.443,
+    2.337,
     1.586
    ],
    "emprise": {
     "min": [
      -0.482,
-     -1.495,
+     -1.388,
      0.004
     ],
     "max": [
@@ -1010,14 +1001,14 @@
    },
    "couleurs_defaut": {
     "Decor": [
-     245,
-     233,
-     210
+     244,
+     232,
+     209
     ]
    },
    "couleurs_moyennes": {
     "Decor": [
-     163,
+     164,
      123,
      80
     ]
@@ -1043,7 +1034,7 @@
    "taille": [
     2.045,
     2.086,
-    1.446
+    1.43
    ],
    "emprise": {
     "min": [
@@ -1054,12 +1045,12 @@
     "max": [
      1.052,
      1.049,
-     1.446
+     1.43
     ]
    },
    "couleurs_defaut": {
     "Decor": [
-     241,
+     242,
      222,
      196
     ]
@@ -1068,7 +1059,7 @@
     "Decor": [
      150,
      112,
-     70
+     71
     ]
    },
    "matieres": {
@@ -1093,53 +1084,53 @@
    },
    "taille": [
     5.634,
-    2.384,
-    1.714
+    2.386,
+    2.051
    ],
    "emprise": {
     "min": [
      -2.699,
-     -1.189,
-     -0.56
+     -1.193,
+     -0.257
     ],
     "max": [
      2.935,
-     1.195,
-     1.153
+     1.194,
+     1.793
     ]
    },
    "couleurs_defaut": {
     "Rock": [
-     173,
-     161,
-     140
+     154,
+     143,
+     125
     ],
     "Wood": [
-     174,
-     142,
-     101
+     183,
+     149,
+     106
     ],
     "Trim": [
-     90,
-     86,
-     89
+     91,
+     88,
+     91
     ]
    },
    "couleurs_moyennes": {
     "Rock": [
-     135,
-     125,
-     109
+     129,
+     119,
+     104
     ],
     "Wood": [
-     109,
-     84,
-     57
+     118,
+     90,
+     62
     ],
     "Trim": [
+     76,
      73,
-     69,
-     71
+     74
     ]
    },
    "matieres": {
@@ -1156,14 +1147,14 @@
    "collisions": [
     {
      "centre": [
+      1.3,
       0.0,
-      0.0,
-      0.75
+      0.6
      ],
      "taille": [
-      5.2,
       2.4,
-      0.5
+      2.4,
+      1.3
      ],
      "rot_z": 0.0,
      "pente": 0.0
@@ -1311,19 +1302,20 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 1618,
-    "Decor": 1232,
-    "Cloth": 386
+    "total": 1674,
+    "Cuir": 336,
+    "Cloth": 394,
+    "Decor": 944
    },
    "taille": [
     2.26,
-    2.223,
+    2.173,
     2.064
    ],
    "emprise": {
     "min": [
      -1.23,
-     -1.219,
+     -1.169,
      0.0
     ],
     "max": [
@@ -1333,34 +1325,46 @@
     ]
    },
    "couleurs_defaut": {
-    "Decor": [
-     225,
-     197,
-     163
+    "Cuir": [
+     122,
+     86,
+     56
     ],
     "Cloth": [
-     184,
-     153,
-     106
+     194,
+     164,
+     113
+    ],
+    "Decor": [
+     227,
+     196,
+     164
     ]
    },
    "couleurs_moyennes": {
-    "Decor": [
-     152,
-     133,
-     85
+    "Cuir": [
+     99,
+     70,
+     45
     ],
     "Cloth": [
-     151,
-     119,
-     82
+     149,
+     117,
+     81
+    ],
+    "Decor": [
+     141,
+     127,
+     83
     ]
    },
    "matieres": {
-    "Decor": "SmoothPlastic",
-    "Cloth": "Fabric"
+    "Cuir": "Leather",
+    "Cloth": "Fabric",
+    "Decor": "SmoothPlastic"
    },
    "textures": {
+    "Cuir": "RF_cuir",
     "Cloth": "RF_tapis"
    },
    "notes": "Panier d'osier plein : carottes, oignons, botte d'herbe pâle.",
@@ -1453,10 +1457,10 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 1308,
+    "total": 1316,
     "Wood": 580,
     "Cloth": 184,
-    "Trim": 544
+    "Trim": 552
    },
    "taille": [
     6.655,
@@ -1504,9 +1508,9 @@
      92
     ],
     "Trim": [
+     118,
      119,
-     120,
-     124
+     123
     ]
    },
    "matieres": {
@@ -1664,24 +1668,24 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 1250,
-    "Wood": 730,
-    "Decor": 520
+    "total": 1258,
+    "Wood": 734,
+    "Decor": 524
    },
    "taille": [
-    4.416,
-    3.36,
+    4.435,
+    3.33,
     1.776
    ],
    "emprise": {
     "min": [
-     -1.646,
-     -1.671,
+     -1.665,
+     -1.665,
      0.0
     ],
     "max": [
      2.77,
-     1.689,
+     1.665,
      1.776
     ]
    },
@@ -1692,21 +1696,21 @@
      115
     ],
     "Decor": [
-     218,
-     204,
-     194
+     231,
+     226,
+     215
     ]
    },
    "couleurs_moyennes": {
     "Wood": [
-     100,
-     76,
-     51
+     103,
+     77,
+     52
     ],
     "Decor": [
-     168,
-     125,
-     86
+     179,
+     135,
+     94
     ]
    },
    "matieres": {
@@ -1742,11 +1746,11 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 520,
+    "total": 524,
     "Cuir": 264,
     "Decor": 48,
     "Trim": 184,
-    "Glow": 24
+    "Glow": 28
    },
    "taille": [
     1.849,
@@ -1782,9 +1786,9 @@
      89
     ],
     "Glow": [
-     225,
-     183,
-     86
+     230,
+     187,
+     88
     ]
    },
    "couleurs_moyennes": {
@@ -1801,11 +1805,11 @@
     "Trim": [
      105,
      89,
-     73
+     72
     ],
     "Glow": [
-     207,
-     168,
+     209,
+     170,
      79
     ]
    },
@@ -1982,15 +1986,15 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 850,
+    "total": 880,
     "Cuir": 24,
-    "Decor": 806,
+    "Decor": 836,
     "Cloth": 20
    },
    "taille": [
     2.362,
     1.984,
-    0.365
+    0.385
    ],
    "emprise": {
     "min": [
@@ -2001,7 +2005,7 @@
     "max": [
      1.181,
      0.86,
-     0.39
+     0.41
     ]
    },
    "couleurs_defaut": {
@@ -2011,9 +2015,9 @@
      61
     ],
     "Decor": [
-     251,
-     239,
-     210
+     244,
+     233,
+     206
     ],
     "Cloth": [
      153,
@@ -2028,14 +2032,14 @@
      49
     ],
     "Decor": [
-     88,
-     78,
-     74
+     91,
+     81,
+     76
     ],
     "Cloth": [
-     136,
-     55,
-     46
+     132,
+     54,
+     44
     ]
    },
    "matieres": {
@@ -2109,10 +2113,10 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 1024,
+    "total": 1032,
     "Wood": 120,
     "Decor": 644,
-    "Cloth": 260
+    "Cloth": 268
    },
    "taille": [
     3.005,
@@ -2140,7 +2144,7 @@
     "Decor": [
      237,
      214,
-     182
+     183
     ],
     "Cloth": [
      234,
@@ -2150,19 +2154,19 @@
    },
    "couleurs_moyennes": {
     "Wood": [
-     102,
+     103,
      76,
      52
     ],
     "Decor": [
-     169,
-     158,
-     138
+     171,
+     161,
+     141
     ],
     "Cloth": [
-     98,
-     114,
-     135
+     97,
+     113,
+     133
     ]
    },
    "matieres": {
@@ -2200,9 +2204,9 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 832,
+    "total": 752,
     "Wood": 280,
-    "Cloth": 236,
+    "Cloth": 156,
     "Decor": 172,
     "Trim": 144
    },
@@ -2230,9 +2234,9 @@
      107
     ],
     "Cloth": [
-     188,
-     156,
-     141
+     189,
+     157,
+     107
     ],
     "Decor": [
      107,
@@ -2248,13 +2252,13 @@
    "couleurs_moyennes": {
     "Wood": [
      120,
-     94,
+     95,
      66
     ],
     "Cloth": [
-     115,
-     69,
-     68
+     136,
+     62,
+     49
     ],
     "Decor": [
      49,
@@ -2262,9 +2266,9 @@
      27
     ],
     "Trim": [
-     127,
-     130,
-     134
+     128,
+     131,
+     136
     ]
    },
    "matieres": {
@@ -2516,8 +2520,8 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 2976,
-    "Decor": 2704,
+    "total": 2626,
+    "Decor": 2354,
     "Cloth": 192,
     "Glow": 80
    },
@@ -2541,8 +2545,8 @@
    "couleurs_defaut": {
     "Decor": [
      249,
-     242,
-     233
+     240,
+     232
     ],
     "Cloth": [
      151,
@@ -2557,8 +2561,8 @@
    },
    "couleurs_moyennes": {
     "Decor": [
-     170,
-     145,
+     166,
+     143,
      91
     ],
     "Cloth": [

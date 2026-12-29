@@ -204,7 +204,7 @@ local function coupTete(pose: Pose, c: Outils.Coup, a: number, L: number, style:
 		if avant then
 			-- Les antérieurs se posent devant : en l'air pendant la détente, au sol à l'impact.
 			local devant = if s == cote then 0.95 else 0.7
-			sol(pose, nom, s * 0.06 * L * (arme + frappe), 0.3 * L * math.sin(PI * frappe) * (if frappe < 1 then 1 else 0), -fente * devant * frappe, 0, 1)
+			sol(pose, nom, s * 0.06 * L * (arme + frappe), 0.3 * L * math.sin(PI * frappe), -fente * devant * frappe, 0, 1)
 		else
 			sol(pose, nom, s * 0.08 * L * arme, 0, 0, -0.55 * frappe, 1)
 		end
@@ -337,7 +337,7 @@ local function mort(t: number, params: any): Pose
 	else
 		ajoute(pose, "Racine", {
 			x = 0.3 * cote * chute,
-			y = -0.42 * L * cede * (1 - chute) + 0.16 * chute + 0.02 * rebond,
+			y = -0.42 * L * cede * (1 - chute) + 0.1 * chute + 0.02 * rebond,
 			rx = -0.14 * cede * (1 - chute),
 			rz = cote * (0.1 * cede * (1 - chute) + PI / 2 * chute - 0.13 * rebond),
 		})
@@ -354,20 +354,21 @@ local function mort(t: number, params: any): Pose
 			-- Pieds plantés tant que le corps est debout, puis pattes molles, repliées vers le ventre.
 			sol(pose, nom, s * 0.08 * L * cede, 0, (if avant then -0.05 else 0.05) * cede, 0, 1 - lisse(chute * 1.6))
 			local dessus = if s == -cote then 1 else 0 -- la patte du dessus retombe vers le sol
-			local mou = chute * (1 - 0.15 * rebond)
+			-- Les pattes sont déjà pliées quand le corps bascule : il tombe, il ne se redresse pas.
+			local mou = math.max(cede, chute) * (1 - 0.15 * rebond)
 			if avant then
 				ajoute(pose, "Epaule" .. nom, {
-					rx = (if dessus == 1 then 0.5 else 0.2) * mou,
+					rx = (if dessus == 1 then 0.75 else 0.5) * mou,
 					rz = -s * 0.16 * dessus * relache,
 				})
-				ajoute(pose, "Coude" .. nom, { rx = -0.75 * mou })
-				ajoute(pose, "Patte" .. nom, { rx = -0.45 * mou })
+				ajoute(pose, "Coude" .. nom, { rx = -1.15 * mou })
+				ajoute(pose, "Patte" .. nom, { rx = -0.3 * mou })
 			else
 				ajoute(pose, "Hanche" .. nom, {
-					rx = (if dessus == 1 then 0.1 else 0.45) * mou,
+					rx = (if dessus == 1 then 0.45 else 0.7) * mou,
 					rz = -s * 0.16 * dessus * relache,
 				})
-				ajoute(pose, "Genou" .. nom, { rx = -0.45 * mou })
+				ajoute(pose, "Genou" .. nom, { rx = -0.7 * mou })
 				ajoute(pose, "Patte" .. nom, { rx = -0.3 * mou })
 			end
 		end

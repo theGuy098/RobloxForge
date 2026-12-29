@@ -17,6 +17,7 @@ import petits_outils as P  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 O, TAU, lerp = P.O, math.tau, P.lerp
+P.Modele.poutre = O.Modele.poutre                                  # le tri des doublons arrondit à 0,1 stud : trop gros pour ces objets
 R = lambda d, axe: Matrix.Rotation(math.radians(d), 4, axe)  # noqa: E731
 
 TEINTES = dict(
@@ -43,7 +44,7 @@ REGISTRE = []
 
 def modele(nom, etape, notes, grain=2.2, **plus):
     def deco(fn):
-        REGISTRE.append(dict(nom=nom, fn=fn, notes=notes, prof=4.0, grain=grain, aretes=ARETES, plus=dict(etape=etape, **plus)))
+        REGISTRE.append(dict(nom=nom, teintes=CIEL if nom.startswith("fragment") else {}, fn=fn, notes=notes, prof=4.0, grain=grain, aretes=ARETES, plus=dict(etape=etape, **plus)))
         return fn
     return deco
 
@@ -77,6 +78,11 @@ def ruban(m, cle, pts, l, ep=.05, nor=(0, -1, 0)):
     m.ajoute(cle, [tuple(v) for v in V], F + [(3, 2, 1, 0), tuple((len(Q) - 1) * 4 + j for j in range(4))])
 
 
+def cercle(m, cle, profil, n, x=0.0, y=0.0, **k):
+    """Cerclage : profil bouclé, donc creux au milieu."""
+    m.tour(cle, profil + [profil[0]], n, x, y, 0, **k)
+
+
 def oval(cx, cz, a, b, n=16, ang=0.0):
     c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     return [(cx + a * math.cos(TAU * i / n) * c - b * math.sin(TAU * i / n) * s, cz + a * math.cos(TAU * i / n) * s + b * math.sin(TAU * i / n) * c) for i in range(n)]
@@ -93,8 +99,8 @@ def disque(m, x, y, r, h=.35, cle="Terre", n=14, plat=.55):
     m.tour(cle, [(r, -.5), (r * .96, .02), (r * .8, h * .55), (r * plat, h), (.05, h * .95)], n, x, y, 0, module=mod)
 
 
-def bloc(m, cle, c, t, tri, voxel, rz=0.0, incl=(0, 0), cuts=8, carre=.5):
-    V, F, N = P.fondre([P.eclat(m.rng, c, t, rz, cuts, carre, 4, incl, (.6, .9))], voxel)
+def bloc(m, cle, c, t, tri, voxel, rz=0.0, incl=(0, 0), cuts=11, carre=.42):
+    V, F, N = P.fondre([P.eclat(m.rng, c, t, rz, cuts, carre, 4, incl, (.52, .86))], voxel)
     g = Vector((m.u(0, 40), 5, 2))
     V = [p + n * voxel * .8 * noise.noise(p * 1.6 + g) for p, n in zip(V, N)]
     V, F = P.alleger(V, F, tri)
@@ -102,10 +108,13 @@ def bloc(m, cle, c, t, tri, voxel, rz=0.0, incl=(0, 0), cuts=8, carre=.5):
 
 
 # ================================================================================================ ouverture : ce qui tombe du ciel
-def cristal(m, lg, r, n=6, e=.17, pointe=(.3, .1), etages=((.30, 1.0), (.62, .82))):
+CIEL = dict(Or=((250, 196, 84), "Or"), OrB=((255, 222, 132), "Or"), OrC=((226, 160, 58), "Or"), _matieres=dict(Or=("SmoothPlastic", None)))   # or mat : reste clair le soir
+
+
+def cristal(m, lg, r, n=6, e=.10, pointe=(.55, .1), etages=((.30, 1.0), (.64, .74))):
     """Cristal cassé : un coeur lumineux sous des plaques d'or disjointes ; la lumière passe par les joints. Pointe basse à l'origine."""
     A = [TAU * i / n + m.u(-.22, .22) for i in range(n)]
-    an = [[Vector((math.cos(a) * r * k * m.u(.82, 1.14), math.sin(a) * r * k * m.u(.7, .95), lg * (t + m.u(-.045, .045)))) for a in A] for t, k in etages]
+    an = [[Vector((math.cos(a) * r * k * m.u(.74, 1.24), math.sin(a) * r * k * m.u(.62, 1.0), lg * (t + m.u(-.10, .10)))) for a in A] for t, k in etages]
     bas, haut = Vector((0, 0, 0)), Vector((pointe[0] * r, pointe[1] * r, lg))
     V = [bas] + [p for q in an for p in q] + [haut]
     k = len(an)
@@ -115,13 +124,16 @@ def cristal(m, lg, r, n=6, e=.17, pointe=(.3, .1), etages=((.30, 1.0), (.62, .82
     F += [(1 + (k - 1) * n + i, 1 + (k - 1) * n + (i + 1) % n, len(V) - 1) for i in range(n)]
     c = sum(V, Vector()) / len(V)
     m.ajoute("Glow", [tuple(c + (v - c) * .93) for v in V], F)
-    for f in F:
+    G = []
+    for f in F:                                                      # un pan sur deux se fend en biais
+        G += [(f[0], f[1], f[2]), (f[0], f[2], f[3])] if len(f) == 4 and m.u(0, 1) < .55 else [f]
+    for f in G:
         q = [V[i] for i in f]
         o = sum(q, Vector()) / len(q)
         nor = (q[1] - q[0]).cross(q[2] - q[0]).normalized()
         d = [p.lerp(o, e) for p in q]
         s = m.u(.0, .05) * r
-        W = [p + nor * s for p in d] + [p - nor * r * .22 for p in d]
+        W = [p + nor * s for p in d] + [p.lerp(bas.lerp(haut, p.z / lg), .30) for p in d]
         j = len(q)
         m.ajoute(m.rng.choice(("Or", "Or", "OrB", "OrC")), [tuple(p) for p in W],
                  [tuple(range(j)), tuple(range(j, 2 * j))[::-1]] + [(i + j, (i + 1) % j + j, (i + 1) % j, i) for i in range(j)])
@@ -137,19 +149,19 @@ def fr_a(m):
 
 @modele("fragment_b", OUV, "Tombe du ciel, double pointe. Origine à la pointe basse.")
 def fr_b(m):
-    cristal(m, 3.9, .80, 6, .17, (-.5, .2))
+    cristal(m, 3.9, .80, 6, .10, (-.8, .2))
     with m.a(.35, .1, .75, m=R(27, "Y")):
         cristal(m, 2.3, .48, 5)
 
 
 @modele("fragment_c", OUV, "Tombe du ciel, trapu et cassé de biais. Origine à la pointe basse.")
 def fr_c(m):
-    cristal(m, 3.1, 1.05, 7, .15, (.9, -.3), ((.34, 1.0), (.70, .72)))
+    cristal(m, 3.1, 1.05, 7, .10, (1.0, -.3), ((.34, 1.0), (.72, .66)))
 
 
 @modele("fragment_petit", OUV, "Le petit, qui vient vers la main : une aiguille d'un stud et demi. Origine à la pointe basse.", 4.0)
 def fr_p(m):
-    cristal(m, 1.6, .27, 5, .15, (.2, .1), ((.36, 1.0), (.58, .86)))
+    cristal(m, 1.6, .27, 5, .10, (.2, .1), ((.36, 1.0), (.58, .86)))
 
 
 @modele("fragment_plante", OUV, "Le même après la chute : planté de biais, terre soulevée, fentes dorées dans le sol.")
@@ -260,8 +272,8 @@ def ec_b(m):
 
 @modele("eclat_c", C2, "Éclats serrés : un bloc fendu par l'or, une lame de bronze tordue, trois débris.")
 def ec_c(m):
-    bloc(m, "Rock", (-.42, 0, .62), (1.5, 1.7, 2.1), 170, .1, 12, (0, -10), 7)
-    bloc(m, "Rock", (.78, .1, .45), (1.15, 1.5, 1.6), 140, .1, -8, (4, 13), 7)
+    bloc(m, "Rock", (-.42, 0, .62), (1.5, 1.7, 2.1), 170, .1, 12, (0, -10), 10)
+    bloc(m, "Rock", (.78, .1, .45), (1.15, 1.5, 1.6), 140, .1, -8, (4, 13), 10)
     P.tube_irregulier(m, "Or", [(.20, -.85, .0), (.24, -.72, .55), (.20, -.40, 1.05), (.28, .15, 1.22), (.24, .75, .7)], [.16, .20, .22, .18, .10], 6, .9, .2)
     ruban(m, "Bronze", [(1.2, -.95, -.1), (1.45, -.85, .6), (1.9, -.7, 1.1), (2.5, -.65, 1.2)], [.5, .52, .5, .34], .07, (-.7, -.2, .6))
     for x, y, t in ((-1.5, -.8, .6), (-.3, -1.35, .45), (1.0, -1.45, .38)):
@@ -353,14 +365,14 @@ def poule(m, c1, c2, tete=(0, -.62, 1.28), assise=False):
     corps = [(0, -.52, .80 + h), (0, -.42, .74 + h), (0, -.12, .70 + h), (0, .22, .76 + h), (0, .50, .95 + h), (0, .70, 1.16 + h)]
     P.tube_irregulier(m, c1, corps, [.12, .34, .44, .38, .22, .07], 9, 1.0, .04)
     t = Vector(tete) + Vector((0, 0, h))
-    P.tube_irregulier(m, c1, [(0, -.34, .78 + h), tuple(Vector((0, -.42, .84 + h)).lerp(t, .55)), tuple(t)], [.28, .19, .15], 7, 1.0, .03)
+    P.tube_irregulier(m, c1, [(0, -.34, .78 + h), tuple(Vector((0, -.42, .84 + h)).lerp(t, .55)), tuple(t)], [.28, .155, .15], 7, 1.0, .03)
     d = (t - Vector((0, -.40, .84 + h))).normalized()
     f = Vector((0, -1, -.25)) if d.z > 0 else Vector((0, -.45, -1))
     f.normalize()
     m.cyl("Bec", tuple(t + f * .10), tuple(t + f * .32), .075, .01, 4)
     ha = f.cross(Vector((1, 0, 0)))
     ha = ha if ha.dot(d) > 0 else -ha
-    for i, (a, b) in enumerate(((.10, .17), (0, .22), (-.10, .15))):
+    for i, (a, b) in enumerate(((.10, .12), (0, .16), (-.10, .11))):
         q = t + f * a + ha * .11
         ruban(m, "Crete", [tuple(q - ha * .03), tuple(q + ha * b)], [.15, .05], .03, (1, 0, 0))
     ruban(m, "Crete", [tuple(t + f * .12 - ha * .06), tuple(t + f * .13 - ha * .24)], [.07, .11], .035, (1, 0, 0))
@@ -391,9 +403,9 @@ def pl_a(m):
 
 @modele("poule_b", "c0_01", "Poule claire qui picore.", 4.0)
 def pl_b(m):
-    poule(m, "Plume", "PlumeB", (0, -.98, .36))
+    poule(m, "Plume", "PlumeB", (0, -.80, .42))
     for i in range(7):
-        boule(m, "Paille", m.u(-.3, .3), m.u(-1.5, -1.15), .04, .045, .8, 5)
+        boule(m, "Paille", m.u(-.3, .3), m.u(-1.4, -1.0), .04, .045, .8, 5)
 
 
 @modele("poule_c", "c0_01", "La septième : elle couve dans son nid de paille, deux oeufs devant.", 4.0)
@@ -412,8 +424,8 @@ def pl_c(m):
 
 @modele("planche_a", "c0_01", "Large planche cassée, posée sur une pierre : on la soulève (origine au sol, côté bas en -X).")
 def pc_a(m):
-    bloc(m, "RockB", (1.55, .1, .4), (1.2, 1.3, 1.15), 90, .1, 20)
-    with m.a(0, 0, .16, m=R(-15.5, "Y")):
+    bloc(m, "RockB", (1.55, .1, .45), (1.2, 1.3, 1.35), 90, .1, 20)
+    with m.a(0, 0, .80, m=R(-15.5, "Y")):
         for j, (y, l0, l1) in enumerate(((-.78, -2.7, 2.65), (0, -2.75, 2.35), (.78, -2.6, 2.75))):
             m.plaque("WoodB" if j != 1 else "WoodC", [(l0, -.36), (l1 - .3, -.36), (l1 + .15, -.12), (l1 - .2, .02), (l1 + .3, .2), (l1 - .15, .36), (l0 + .05, .36)], .17,
                      Matrix.Translation((0, y, .1)) @ R(90, "X"))
@@ -421,7 +433,7 @@ def pc_a(m):
             m.bc("WoodD", x, 0, .27, .42, 2.36, .17, 0, .015)
             for y in (-.78, 0, .78):
                 m.cyl("Trim", (x, y, .34), (x, y, .40), .07, .06, 5)
-    m.col((0, 0, .75), (5.2, 2.4, .5))
+    m.col((1.3, 0, .6), (2.4, 2.4, 1.3))
     m.point("saisir", 2.6, 0, 0)
 
 
@@ -469,14 +481,14 @@ def pa_a(m):
     n = 14
     for i in range(5):
         z, r = .12 + i * .20, .70 + .24 * math.sin(i / 4 * 1.4)
-        m.tour("Corde" if i % 2 else "Paille", [(r - .08, z - .10), (r + .06, z - .07), (r + .06, z + .07), (r - .08, z + .10)], n)
+        m.tour("Corde" if i % 2 else "CuirD", [(r - .08, z - .10), (r + .06, z - .07), (r + .06, z + .07), (r - .08, z + .10), (r - .08, z - .10)], n)
     m.tour("Paille", [(.66, .0), (.70, .10), (.05, .10)], n)
     m.tour("Encre", [(.86, .72), (.05, .78)], n)
     m.tour("Paille", [(.84, 1.0), (.99, .94), (1.03, 1.03), (.99, 1.12), (.86, 1.10), (.84, 1.0)], n)
     m.anneau("Corde", (0, 0, .98), .92, .075, 10, 5, "X", 0, math.pi)
     for i, (x, y, a) in enumerate(((-.42, -.38, 200), (-.12, -.55, 235), (.24, -.50, 270))):
         d = Vector((math.cos(math.radians(a)), math.sin(math.radians(a)), .28)).normalized()
-        o = Vector((x * .5, y * .4, 1.05))
+        o = Vector((x * .5, y * .3, 1.22))
         m.cyl("Carotte", tuple(o), tuple(o + d * 1.05), .17, .03, 7)
         for k in range(4):
             q = -d + Vector((m.u(-.4, .4), m.u(-.4, .4), m.u(.2, .7)))
@@ -527,7 +539,7 @@ def tb_a(m):
             boule(m, "Corde", 0, 0, z + .08, .11, .8, 6)
     m.tour("WoodB", [(.46, 0), (.58, .30), (.60, .55), (.55, .85), (.50, 1.05), (.44, 1.05), (.44, .85), (.05, .85)], 12, 1.85, -1.7, 0)
     for z, r in ((.20, .585), (.80, .59)):
-        m.tour("Trim", [(r - .06, z - .07), (r + .02, z - .06), (r + .02, z + .06), (r - .06, z + .07)], 12, 1.85, -1.7, 0)
+        cercle(m, "Trim", [(r - .06, z - .07), (r + .02, z - .06), (r + .02, z + .06), (r - .06, z + .07)], 12, 1.85, -1.7)
     for i in range(12):
         a, q = m.u(0, TAU), m.u(0, .30)
         p = Vector((1.85 + math.cos(a) * q, -1.7 + math.sin(a) * q, .84))
@@ -571,12 +583,12 @@ def ga_a(m):
     g = m.u(0, 40)
     mod = lambda a, t, h: 1 + .035 * noise.noise(Vector((math.cos(a) * 1.5 + g, math.sin(a) * 1.5, h)))  # noqa: E731
     m.tour("WoodB", [(.75, 0), (.86, .12), (1.35, .42), (1.62, .80), (1.66, .98), (1.52, 1.0), (1.42, .82), (1.10, .46), (.05, .30)], 20, module=mod)
-    m.tour("WoodD", [(1.50, .62), (1.60, .60), (1.68, .74), (1.58, .78)], 20, module=mod)
+    cercle(m, "WoodD", [(1.44, .60), (1.555, .58), (1.665, .72), (1.55, .78)], 20)
     m.tour("Farine", [(.90, .36), (.70, .47), (.42, .52), (.05, .50)], 12, .18, .1, 0, module=lambda a, t, h: 1 + .45 * noise.noise(Vector((math.cos(a) * 1.6, math.sin(a) * 1.6, 4))))
     m.tour("Miel", [(.42, .44), (.36, .58), (.05, .62)], 10, -.12, -.12, 0, module=lambda a, t, h: 1 + .5 * noise.noise(Vector((math.cos(a) * 1.3, math.sin(a) * 1.3, 9))))
     with m.a(2.15, -.35, 0):
         m.tour("Terrine", [(.38, 0), (.56, .28), (.58, .66), (.42, .98), (.48, 1.12), (.38, 1.12), (.34, .95)], 14)
-        m.tour("TerrineB", [(.52, .50), (.62, .56), (.62, .74), (.50, .80)], 14)
+        cercle(m, "TerrineB", [(.50, .50), (.62, .56), (.62, .74), (.48, .80)], 14)
         m.tour("Miel", [(.36, .96), (.05, .99)], 12)
         ruban(m, "Miel", [(-.26, -.38, 1.13), (-.31, -.46, 1.02), (-.36, -.53, .75), (-.36, -.53, .52)], [.14, .17, .14, .16], .05, (-.55, -.83, .1))
         m.cyl("WoodC", (.02, .05, .85), (.34, .34, 1.75), .05, .06, 6)
@@ -619,7 +631,7 @@ def li_a(m):
     def emb(m):
         m.anneau("Bronze", (0, 0, .015), .58, .045, 16, 4)
         aplat(m, "Bronze", [(0, -.42), (.24, -.30), (.32, -.06), (.22, .12), (.18, .0), (.10, .26), (-.04, .46), (-.08, .18), (-.20, .02), (-.30, -.06), (-.24, -.30)], .02)
-        aplat(m, "Glow", [(0, -.34), (.13, -.24), (.14, -.08), (.03, .16), (-.06, -.04), (-.14, -.12), (-.11, -.26)], .05)
+        aplat(m, "Glow", [(0, -.38), (.17, -.27), (.21, -.06), (.13, -.02), (.04, .28), (-.06, .02), (-.18, -.10), (-.15, -.28)], .05)
     livre(m, "Cuir", emb)
 
 
@@ -663,8 +675,8 @@ def lv_a(m):
     for i in range(5):
         y = .50 - i * .24
         ruban(m, "Encre", [(-.96, y, h(.96)), (-.62, y, h(.62)), (-.30 - m.u(0, .2), y, h(.4))], .035, .012, (0, 0, 1))
-    pts = [(-.02, -.76)] + [(.10 + .05 * ((i * 7) % 3), -.76 + i * .19) for i in range(9)] + [(-.02, .76)]
-    m.plaque("Papier", pts, .02, Matrix.Translation((0, 0, .30)) @ R(-24, "Y") @ R(-90, "X") @ Matrix.Scale(-1, 4, (0, 0, 1)))
+    dents = [.10, .19, .13, .22, .15, .11, .20, .12, .17]
+    coque(m, "TerrineB", lambda u, v, w: Vector((-.01 + u * dents[round(v * 8)], (v - .5) * 1.5, .25 + .03 * w + u * .13)), 1, 8)
     m.poutre("ClothC", (0, .70, .27), (.10, -1.12, .04), .09, .025, n=2)
 
 
@@ -696,12 +708,12 @@ def cu_a(m):
     for y in (-.70, .70):
         m.poutre("Wood", (-1.1, y, 2.42), (1.1, y, 2.42), .10, .28)
     m.tour("TerrineB", [(.36, 2.75), (.42, 2.82), (.80, 3.05), (.98, 3.30), (1.04, 3.34), (.96, 3.38), (.86, 3.22), (.70, 3.02), (.05, 2.86)], 18, -.28, -.05, 0)
-    m.tour("ClothB", [(.965, 3.24), (1.03, 3.29), (1.0, 3.325), (.95, 3.30)], 18, -.28, -.05, 0)
+    cercle(m, "ClothB", [(.90, 3.22), (.965, 3.235), (1.035, 3.30), (.96, 3.30)], 18, -.28, -.05)
     m.tour("Eau", [(.86, 3.20), (.84, 3.23), (.05, 3.235)], 16, -.28, -.05, 0)
     with m.a(1.02, .42, 2.75):
         m.tour("TerrineB", [(.22, 0), (.36, .24), (.34, .52), (.18, .80), (.25, 1.0), (.17, 1.0), (.13, .80)], 12)
         m.anneau("TerrineB", (.33, 0, .58), .21, .045, 8, 4, "Y", -1.4, 1.5)
-        m.tour("ClothB", [(.345, .36), (.375, .40), (.345, .44)], 12)
+        cercle(m, "ClothB", [(.32, .36), (.375, .40), (.32, .46)], 12)
     ruban(m, "Cloth", [(1.44, -.45, 2.76), (1.47, -.45, 2.70), (1.50, -.45, 2.3), (1.47, -.45, 1.55)], [.62, .62, .60, .64], .035, (1, 0, 0))
     ruban(m, "ClothB", [(1.52, -.45, 1.86), (1.515, -.45, 1.74)], [.615, .625], .032, (1, 0, 0))
     m.poutre("Cloth", (.95, -.45, 2.78), (1.45, -.45, 2.78), .62, .06)
@@ -722,14 +734,13 @@ def jo_a(m):
     for s in (-1, 1):
         m.plaque("WoodC", [(-.44, .92), (-.36, 1.10), (.10, 1.05), (.34, 1.12), (.44, .98), (.34, .80), (-.34, .78)], .05, Matrix.Translation((0, s * .20, 0)))
         boule(m, "Noir", .66, s * .185, 1.56, .045, 1, 6)
-        ruban(m, "Etain", [(-.06, s * .235, 1.13), (-.01, s * .235, 1.02), (-.10, s * .235, .92), (-.02, s * .235, .80), (-.08, s * .235, .70)], .055, .018)
+        ruban(m, "Etain", [(-.06, s * .235, 1.13), (-.01, s * .235, 1.02), (-.10, s * .235, .92), (-.02, s * .235, .80), (-.08, s * .235, .70)], .085, .022)
         for z, d in ((1.05, .02), (.93, -.08), (.79, -.02)):
-            ruban(m, "Etain", [(d - .10, s * .24, z - .02), (d + .10, s * .24, z + .02)], .045, .02)
+            ruban(m, "Etain", [(d - .12, s * .24, z - .02), (d + .12, s * .24, z + .02)], .055, .028)
     for i in range(5):
         t = i / 4
         m.bc("PlumeC", lerp(.18, .50, t), 0, lerp(1.26, 1.80, t), .17, .12, .20)
     m.poutre("Corde", (-.60, 0, 1.08), (-.92, 0, .66), .12, .12, fin=.5)
-    m.anneau("ClothB", (.0, 0, .93), .30, .035, 10, 4, "X")
 
 
 @modele("latte_a", "c0_09", "Latte soulevée sur un trou sombre du plancher. Poser à même le plancher, `jouet_a` sur le point `jouet`.")
@@ -825,7 +836,7 @@ def gt_a(m):
 REGISTRE[-1]["teintes"] = dict(
     Fond=((44, 62, 104), "Toile"), Fond_clair=((74, 100, 146), "Toile"), Fond_centre=((112, 142, 180), "Toile"), Robe=((240, 236, 224), "Toile"), Robe_ombre=((196, 194, 196), "Toile"),
     Etole=((150, 44, 48), "Toile"), Peau=((222, 178, 142), "Toile"), Peau_ombre=((184, 134, 104), "Toile"), Peau_claire=((240, 204, 170), "Toile"), Cheveux=((222, 220, 214), "Toile"),
-    Cheveux_ombre=((160, 160, 164), "Toile"), Levre=((186, 104, 90), "Toile"), Trait=((70, 48, 42), "Toile"), Blanc=((250, 248, 240), "Toile"), Iris=((96, 116, 96), "Toile"),
+    Cheveux_ombre=((160, 160, 164), "Toile"), Levre=((190, 122, 104), "Toile"), Trait=((70, 48, 42), "Toile"), Blanc=((250, 248, 240), "Toile"), Iris=((96, 116, 96), "Toile"),
     Dore=((232, 186, 92), "Or"), Bois_dore=((176, 128, 58), "Or"), _usure=.25, _ao=.25, _matieres=dict(Toile=("SmoothPlastic", None)))
 
 
@@ -844,11 +855,11 @@ def fl_a(m):
                 s = d.orthogonal().normalized()
                 t = d.cross(s)
                 V = [tuple(p + d * .05), tuple(p - d * .07)]
-                for k in range(10):
-                    ang, e = TAU * k / 10, rr if k % 2 == 0 else rr * .55
+                for k in range(8):
+                    ang, e = TAU * k / 8, rr if k % 2 == 0 else rr * .55
                     V.append(tuple(p + (s * math.cos(ang) + t * math.sin(ang)) * e + d * .05))
-                m.ajoute(c1 if i % 3 else c2, V, [f for k in range(10) for f in ((0, 2 + k, 2 + (k + 1) % 10), (1, 2 + (k + 1) % 10, 2 + k))])
-                boule(m, "FleurC" if c1 != "FleurC" else "Miel", *(p + d * .07), .06, .8, 5)
+                m.ajoute(c1 if i % 3 else c2, V, [f for k in range(8) for f in ((0, 2 + k, 2 + (k + 1) % 8), (1, 2 + (k + 1) % 8, 2 + k))])
+                boule(m, "FleurC" if c1 != "FleurC" else "Miel", *(p + d * .07), .06, .8, 4)
             for i in range(6):
                 a = TAU * i / 6 + .3
                 m.poutre("Feuille", (math.cos(a) * .3, math.sin(a) * .3, 1.1), (math.cos(a) * .85, math.sin(a) * .85, 1.32), .20, .04, fin=.2)
@@ -897,10 +908,10 @@ CASES = [
           (1, -19, 7.5), (1.2, 0, 1.6), 34, temoins=((9.6, 1.8),)),
     scene([("poule_a", -1.9, 0, 0, 35), ("poule_b", 0, -.3, 0, 60), ("poule_c", 1.9, 0, 0, 25)], (0, -6.0, 2.6), (0, 0, .7), 36, temoins=((3.6, 1.8),)),
     scene([("touffe_pale_a", -4.0, 0, 0, 0), ("touffe_pale_b", -1.3, 0, 0, 0), ("panier_a", 1.7, -.4, 0, 10), ("foyer_marmite", 5.0, 2.2, 0, 0, 1.4, dict(domaine="meubles_villes"))], (0, -11, 4.2), (.5, 0, 1.3), 34, temoins=((9.0, 2.0),)),
-    scene([("echelle_a", -4.6, .5, 0, 0), ("tas_bardeaux_a", 1.0, 0, 0, -6)], (0, -20, 8), (.5, 0, 4.6), 32, temoins=((6.2, 1.2),)),
-    scene([("ardoise_a", -2.9, 0, 0, 8), ("gamelle_a", 2.0, -.5, 0, 0)], (0, -12, 4.6), (.3, 0, 2.2), 32, temoins=((5.8, 1.0),)),
-    scene([("livre_a", -3.1, 0, 0, 12), ("livre_b", -1.0, -.1, 0, -8), ("livre_c", 1.0, 0, 0, 8), ("livret_a", 3.3, -.1, 0, -6)], (0, -5.6, 5.0), (.1, 0, .1), 36, herbe=(124, 92, 64), temoins=()),
-    scene([("montant_a", -4.6, 1, 0, 0), ("cuvette_a", -1.7, .5, 0, 12), ("latte_a", 2.2, 0, 0, 0), ("jouet_a", 2.3, 0, .05, 25)], (0, -11, 4.6), (.2, 0, 2.0), 34, herbe=(124, 92, 64), temoins=((5.6, 1.4),)),
+    scene([("echelle_a", -4.6, .5, 0, 0), ("tas_bardeaux_a", 1.0, 0, 0, -6)], (0, -26, 9), (.5, 0, 6.2), 34, temoins=((6.2, 1.2),)),
+    scene([("ardoise_a", -2.9, 0, 0, 8), ("gamelle_a", 2.0, -.5, 0, 0)], (0, -11, 6.6), (.3, 0, 1.9), 30, temoins=((5.8, 1.0),)),
+    scene([("livre_a", -3.1, 0, 0, 12), ("livre_b", -1.0, -.1, 0, -8), ("livre_c", 1.0, 0, 0, 8), ("livret_a", 3.3, -.1, 0, -6)], (0, -6.6, 6.0), (.1, 0, .1), 32, herbe=(124, 92, 64), temoins=()),
+    scene([("montant_a", -4.0, 1, 0, 0), ("cuvette_a", -1.7, .5, 0, 12), ("latte_a", 1.9, -.8, 0, 0), ("jouet_a", 4.2, -1.9, 0, -25)], (0, -11, 6.4), (.4, 0, 1.7), 31, herbe=(124, 92, 64), temoins=((5.8, 2.4),)),
     scene([("grand_tableau_a", 0, 0, 0, 0), ("fleurs_mot_a", 0, -5, 0, 0)], (16, -76, 9), (0, 0, 29), 30, temoins=((-6, -9), (6, -12))),
     scene([("fleurs_mot_a", 0, 0, 0, 0), ("jouet_a", -4.2, .2, 0, -20)], (.2, -7.8, 3.2), (-.5, 0, .8), 34, temoins=((4.2, 1.0),)),
 ]

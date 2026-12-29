@@ -322,12 +322,12 @@ function Arbre.depenses(noeuds: any): number
 	return total
 end
 
--- 1 point de compétence par niveau gagné.
+-- 1 point de compétence par niveau, le premier compris (guide §5.1 ; même règle que StatsAuto).
 function Arbre.gagnes(niveau: number): number
 	if type(niveau) ~= "number" or niveau ~= niveau or niveau < 1 then
 		return 0
 	end
-	return math.min(math.floor(niveau) - 1, 1000000)
+	return math.min(math.floor(niveau), 1000000)
 end
 
 -- Points libres. Négatif : dette (niveaux perdus) ; aucun nœud n'est jamais arraché.

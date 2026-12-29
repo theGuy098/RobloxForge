@@ -300,7 +300,9 @@ local function toileDeroulee(toile: TextButton, taille: Vector2)
 			for secteur = 1, ArbreMarque.SECTEURS do
 				for voie = 1, ArbreMarque.VOIES do
 					local x = colonne(secteur, voie)
-					if math.abs(ecart(x)) * case > centre.X or nNoeuds >= MAX_DESSINES then
+					-- Jamais à moitié hors de la toile sur les côtés.
+					local bord = centre.X - TAILLE.clef / 2
+					if math.abs(ecart(x)) * case > bord or nNoeuds >= MAX_DESSINES then
 						continue
 					end
 					local at = place(x, anneau)

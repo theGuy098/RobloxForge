@@ -20,14 +20,15 @@ exec(compile(_source, "dessiner.py", "exec"), dessiner.__dict__)
 
 W, H = 250, 210
 VUES = [("de trois quarts", (5.2, 1.4, -6.4), (0, -0.7, -0.5), 44), ("de dos", (3.4, 2.0, 7.4), (0, -0.7, -0.2), 44)]
-TETE_CACHEE = 3.0  # studs : même seuil que CameraGeste
+TETE_CACHEE = 3.0  # studs : mêmes seuils que PossessionCamera
+BUSTE_CACHE = 1.4
 
 
-def corps(canvas, shot, sans_tete):
+def corps(canvas, shot, sans_tete, sans_buste=False):
     parts = dict(shot, bones={})
     dessiner.person(canvas, dict(parts, parts=[]))
     for name, size in shot["tailles"].items():
-        if name == "Head" and sans_tete:
+        if (name == "Head" and sans_tete) or ("Torso" in name and sans_buste):
             continue
         f = shot["bones"][name]
         color = np.array(dessiner.COLORS[name.replace("Right", "").replace("Left", "")], float)
@@ -53,7 +54,7 @@ def corps(canvas, shot, sans_tete):
 def joueur(shot, w, h):
     cam = dessiner.Camera(shot["oeil"], shot["vers"], 70, w, h)
     canvas = dessiner.Canvas(cam)
-    corps(canvas, shot, shot["tete"] < TETE_CACHEE)
+    corps(canvas, shot, shot["tete"] < TETE_CACHEE, shot["marqueVue"] and shot["tete"] < BUSTE_CACHE)
     return canvas.image()
 
 

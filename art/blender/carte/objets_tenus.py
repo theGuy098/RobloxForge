@@ -23,8 +23,8 @@ O, TAU, lerp = P.O, math.tau, P.lerp
 P.Modele.poutre = O.Modele.poutre                                  # le tri des doublons arrondit à 0,1 stud : trop gros ici
 
 TEINTES = dict(
-    Bois=((158, 108, 66), "Bois"), BoisF=((104, 68, 42), "Bois"), BoisC=((196, 150, 98), "Bois"),
-    Fer=((132, 138, 150), "Fer"), FerF=((88, 92, 102), "Fer"), FerC=((214, 220, 230), "Fer"),
+    Bois=((176, 122, 76), "Bois"), BoisF=((118, 78, 48), "Bois"), BoisC=((196, 150, 98), "Bois"),
+    Fer=((150, 156, 166), "Fer"), FerF=((104, 106, 114), "Fer"), FerC=((214, 220, 230), "Fer"),
     Cuir=((142, 86, 50), "Cuir"), CuirF=((94, 58, 36), "Cuir"), CuirR=((140, 50, 42), "Cuir"), CuirB=((52, 72, 110), "Cuir"),
     Laiton=((214, 168, 86), "Laiton"), LaitonF=((164, 120, 56), "Laiton"),
     Toile=((206, 186, 146), "Toile"), ToileR=((168, 84, 58), "Toile"), Corde=((202, 174, 122), "Toile"), Ble=((226, 184, 92), "Toile"), BleC=((240, 210, 130), "Toile"),
@@ -146,10 +146,10 @@ def pioche(m):
             t = i / 7
             x = s * lerp(.12, 1.12, t)
             z = 1.60 - .40 * t ** 1.9
-            h = lerp(.15, .025, t ** 1.2)
-            e = lerp(.125, .02, t ** 1.3) if larg == "pointe" else lerp(.115, .20, t ** 1.5)
+            h = lerp(.18, .03, t ** 1.2)
+            e = lerp(.145, .022, t ** 1.3) if larg == "pointe" else lerp(.115, .20, t ** 1.5)
             if larg == "pic":
-                h = lerp(.15, .014, t)
+                h = lerp(.18, .016, t)
             R.append([(x, -e, z - h * .8), (x, e, z - h * .8), (x, e * .72, z + h), (x, -e * .72, z + h)])
         loft(m, "Fer", R[:6])
         loft(m, "FerC", R[5:])
@@ -214,13 +214,13 @@ def gerbe(m):
 
 def vannerie(m, garni):
     """Panier rond tressé ; origine sous le fond."""
-    n, rangs = 20, 7
+    n, rangs = 18, 6 if garni else 7
     pr = [(.36 + .15 * math.sin(math.pi / 2 * j / rangs), .03 + .50 * j / rangs) for j in range(rangs + 1)]
     V = lambda s: [[((r + s + (.022 if (i + j) % 2 else -.022) * (s >= 0)) * math.cos(TAU * i / n), (r + s + (.022 if (i + j) % 2 else -.022) * (s >= 0)) * math.sin(TAU * i / n), z) for i in range(n)] for j, (r, z) in enumerate(pr)]
     ext, inn = V(0), [[(.80 * r * math.cos(TAU * i / n), .80 * r * math.sin(TAU * i / n), z) for i in range(n)] for r, z in ((pr[-1][0] * 1.1, .50), (pr[1][0] * 1.05, .10))]
     loft(m, "Corde", ext + inn)
     for k in range(3):                                                             # bord tressé, trois brins
-        m.tube("Bois" if k else "BoisC", [((.52 + .03 * math.cos(a * 9 + k * TAU / 3)) * math.cos(a), (.52 + .03 * math.cos(a * 9 + k * TAU / 3)) * math.sin(a), .54 + .03 * math.sin(a * 9 + k * TAU / 3)) for a in (TAU * i / 24 for i in range(25))], .024, 3)
+        m.tube("Bois" if k else "BoisC", [((.52 + .03 * math.cos(a * 7 + k * TAU / 3)) * math.cos(a), (.52 + .03 * math.cos(a * 7 + k * TAU / 3)) * math.sin(a), .54 + .03 * math.sin(a * 7 + k * TAU / 3)) for a in (TAU * i / 21 for i in range(22))], .024, 3)
     m.tour("Bois", [(.36, 0), (.40, .02), (.40, .06), (.36, .08)], 16)
     for k in range(2):                                                              # anse torsadée
         m.tube("BoisC" if k else "Bois", [(.50 * math.cos(a) + .022 * math.cos(a * 8 + k * math.pi), .022 * math.sin(a * 8 + k * math.pi), .48 + .70 * math.sin(a)) for a in (math.pi * i / 16 for i in range(17))], .032, 3)
@@ -231,8 +231,8 @@ def vannerie(m, garni):
             boule(m, "Rouge", (x, y, z), r, 7, (1, 1, .9))
             corde(m, [(x, y, z + r * .75), (x + .02, y, z + r * 1.15)], .014, 3, "BoisF")
         for x, y, z, r in ((.26, .12, .52, .15), (-.24, .16, .54, .13)):
-            m.tour("Creme", [(.05, 0), (.042, .12), (.05, .16)], 6, x, y, z - .06)
-            m.tour("Viande", [(r * .5, 0), (r, .015), (r * .85, .075), (r * .4, .12), (.012, .13)], 8, x, y, z + .08)
+            m.tour("Creme", [(.05, 0), (.05, .16)], 5, x, y, z - .06)
+            m.tour("Viande", [(r * .5, 0), (r, .02), (r * .75, .09), (.012, .13)], 8, x, y, z + .08)
         for i in range(5):
             a = i * 1.3
             m.tour("Vert", [(.012, 0), (.055, .12), (.012, .30)], 3, m=Matrix.Translation((.30 * math.cos(a), .30 * math.sin(a), .50)) @ Vector((math.cos(a) * .8, math.sin(a) * .8, .7)).to_track_quat("Z", "Y").to_matrix().to_4x4())
@@ -269,7 +269,7 @@ def canne(m):
     bloc(m, "LaitonF", .13, 0, .62, .16, .07, .22, .02)
     Y = Matrix.Translation((.27, 0, .62)) @ Matrix.Rotation(math.pi / 2, 4, "X")
     for s in (-1, 1):
-        m.tour("Laiton", [(.17, -.018), (.18, 0), (.17, .018)], 12, m=Y @ Matrix.Translation((0, 0, s * .10)))
+        m.tour("Laiton", [(.18, -.014), (.18, .014)], 12, m=Y @ Matrix.Translation((0, 0, s * .10)))
     m.tour("Toile", [(.11, -.09), (.135, -.05), (.135, .05), (.11, .09)], 10, m=Y)
     m.poutre("LaitonF", (.27, -.14, .62), (.40, -.14, .70), .035, .05)
     m.cyl("LaitonF", (.27, -.10, .62), (.27, -.16, .62), .03, n=6)
@@ -604,21 +604,21 @@ def boucle(m, x, y, z, w=.19, h=.16):
 
 @modele("sac_corps", "+Y", "+X", "Sac à dos de cuir : poche, sangles, gourde, natte roulée. Posé au sol, fond à y = -0,5 ; devant (poche) vers +Z.", grain=5.0)
 def sac_corps(m):
-    coussin(m, "Cuir", (0, 0, 0), (1.42, .74, 1.02), .42, 20, 9, .05, .03)
-    coussin(m, "CuirF", (0, 0, -.42), (1.46, .78, .20), .35, 16, 3, 0, .01)
+    coussin(m, "Cuir", (0, 0, 0), (1.42, .74, 1.02), .42, 16, 7, .05, .03)
+    coussin(m, "CuirF", (0, 0, -.42), (1.46, .78, .20), .35, 16, 2, 0, .01)
     # col de toile, froncé, avec le dedans sombre
-    pr = lambda e, z, k=1.0: [((.60 * k + e * math.cos(i * math.pi)) * math.copysign(abs(math.cos(a)) ** .55, math.cos(a)), (.275 * k + e * math.cos(i * math.pi)) * math.copysign(abs(math.sin(a)) ** .55, math.sin(a)), z) for i, a in ((i, TAU * (i + .5) / 24) for i in range(24))]
+    pr = lambda e, z, k=1.0: [((.60 * k + e * math.cos(i * math.pi)) * math.copysign(abs(math.cos(a)) ** .55, math.cos(a)), (.275 * k + e * math.cos(i * math.pi)) * math.copysign(abs(math.sin(a)) ** .55, math.sin(a)), z) for i, a in ((i, TAU * (i + .5) / 18) for i in range(18))]
     loft(m, "Toile", [pr(.01, .40), pr(.018, .52), pr(.03, .60), pr(.02, .615, .93), pr(.006, .50, .88)])
-    tr = [(math.copysign(abs(math.cos(a)) ** .55, math.cos(a)) * .53, math.copysign(abs(math.sin(a)) ** .55, math.sin(a)) * .235) for a in (TAU * (i + .5) / 24 for i in range(24))]
+    tr = [(math.copysign(abs(math.cos(a)) ** .55, math.cos(a)) * .53, math.copysign(abs(math.sin(a)) ** .55, math.sin(a)) * .235) for a in (TAU * (i + .5) / 16 for i in range(16))]
     loft(m, "CuirF", [[(x, y, z) for x, y in tr] for z in (.46, .515)])
-    corde(m, [(.62 * math.copysign(abs(math.cos(a)) ** .55, math.cos(a)), .30 * math.copysign(abs(math.sin(a)) ** .55, math.sin(a)), .505) for a in (TAU * (i + .5) / 20 for i in range(21))], .022, 4)
+    corde(m, [(.62 * math.copysign(abs(math.cos(a)) ** .55, math.cos(a)), .30 * math.copysign(abs(math.sin(a)) ** .55, math.sin(a)), .505) for a in (TAU * (i + .5) / 14 for i in range(15))], .024, 3)
     # poche de devant et son rabat
-    coussin(m, "Cuir", (0, -.40, -.17), (.72, .24, .46), .40, 12, 5, .06, .02)
+    coussin(m, "Cuir", (0, -.40, -.17), (.72, .24, .46), .40, 12, 4, .06, .02)
     loft(m, "CuirF", [[(-.36, y0, z), (.36, y0, z), (.36, y1, z), (-.36, y1, z)] for z, y0, y1 in ((.10, -.40, -.32), (.06, -.555, -.36), (-.05, -.575, -.49), (-.14, -.565, -.50))])
     boucle(m, 0, -.59, -.15, .15, .12)
     # coutures claires : grosses piqûres sellier
-    for i in range(9):
-        bloc(m, "Corde", -.32 + i * .08, -.585, -.095, .045, .012, .012, .002)
+    for i in range(5):
+        bloc(m, "Corde", -.32 + i * .16, -.585, -.095, .045, .012, .012, .002)
     # courroies verticales, au-dessus desquelles passe le rabat
     for x in (-.47, .47):
         sangle(m, [(x, -.385, .30), (x, -.405, .05), (x, -.41, -.25), (x, -.36, -.47)], .12, .035)
@@ -630,13 +630,13 @@ def sac_corps(m):
         bloc(m, "Laiton", s * .415, .535, -.02, .21, .05, .05, .012)
     m.tube("CuirF", [(-.14, .30, .56), (-.12, .33, .70), (0, .34, .74), (.12, .33, .70), (.14, .30, .56)], .038, 5)
     # natte roulée d'un côté, gourde de l'autre
-    m.tour("ToileR", [(.09, -.42), (.15, -.44), (.165, -.40), (.165, .40), (.15, .44), (.09, .42)], 10, -.80, .02, .02)
+    m.tour("ToileR", [(.11, -.44), (.165, -.41), (.165, .41), (.11, .44)], 10, -.80, .02, .02)
     m.tour("Toile", [(.05, .40), (.085, .425), (.085, .445), (.05, .45)], 8, -.80, .02, .02), m.tour("Toile", [(.05, -.45), (.085, -.445), (.085, -.425), (.05, -.40)], 8, -.80, .02, .02)
     for z in (-.22, .26):
-        m.anneau("CuirF", (-.80, .02, z), .168, .024, 10, 4)
+        m.anneau("CuirF", (-.80, .02, z), .172, .026, 8, 3)
     m.tour("CuirB", [(.10, -.36), (.17, -.30), (.19, -.12), (.15, .06), (.07, .16), (.06, .22)], 10, .82, 0, 0)
     m.tour("Bois", [(.05, .20), (.055, .30), (.04, .32)], 7, .82, 0, 0), m.tour("Laiton", [(.066, .15), (.08, .17), (.08, .20), (.066, .22)], 9, .82, 0, 0)
-    m.anneau("CuirF", (.82, 0, -.10), .19, .026, 10, 4)
+    m.anneau("CuirF", (.82, 0, -.10), .195, .028, 8, 3)
     sangle(m, [(.66, -.02, .30), (.74, -.03, .20), (.80, -.10, .10), (.82, -.18, .02)], .06, .03, cote=(0, 1, 0))
 
 
@@ -654,8 +654,8 @@ def sac_rabat(m):
         R.append(haut + bas)
     loft(m, "CuirF", R)
     for s in (-1, 1):                                                               # liseré clair cousu sur le bord
-        m.tube("Cuir", [(s * w * 1.0, y, z) for y, z, w in S], .034, 5)
-    m.tube("Cuir", [(x, -.775, -.375) for x in (-.56, -.2, .2, .56)], .034, 5)
+        m.tube("Cuir", [(s * w * 1.0, y, z) for y, z, w in S], .034, 4)
+    m.tube("Cuir", [(x, -.775, -.375) for x in (-.56, .56)], .034, 4)
     for x in (-.47, .47):
         sangle(m, [(x, -.05, .15), (x, -.32, .20), (x, -.60, .17), (x, -.765, .05), (x, -.82, -.15), (x, -.825, -.44)], .12, .035, "Cuir")
         bloc(m, "Laiton", x, -.828, -.43, .13, .05, .05, .01)
@@ -668,16 +668,16 @@ def sac_rabat(m):
 @modele("sac_contenu", "+Y", "+X", "Ce qui dépasse du sac ouvert : fiole, parchemin roulé, miche, couverture. Monte de 0,28 à l'ouverture.", grain=5.0)
 def sac_contenu(m):
     with m.a(-.33, .02, .10, m=Matrix.Rotation(.18, 4, "Y")):
-        m.tour("Rouge", [(.07, .0), (.13, .05), (.14, .13), (.055, .24), (.05, .30)], 10)
+        m.tour("Rouge", [(.07, .0), (.14, .06), (.055, .24), (.05, .30)], 8)
         m.tour("Laiton", [(.055, .26), (.068, .27), (.068, .30), (.055, .31)], 8), m.tour("Bois", [(.042, .30), (.052, .36), (.045, .39)], 7)
     with m.a(.34, .04, .10, m=Matrix.Rotation(-.45, 4, "Y") @ Matrix.Rotation(-.1, 4, "X")):
         m.tour("Papier", [(.06, -.05), (.085, -.05), (.085, .50), (.06, .50)], 10)
         m.anneau("Cire", (0, 0, .30), .088, .018, 9, 3)
     V = [(.23 * math.cos(math.pi * i / 6), .02, .26 + .13 * math.sin(math.pi * i / 6)) for i in range(7)]
-    boule(m, "Viande", (.02, .02, .24), .20, 10, (1.15, .8, .75))
+    boule(m, "Viande", (.02, .02, .24), .20, 8, (1.15, .8, .75))
     for x in (-.10, .02, .14):
         bloc(m, "Creme", x, .02, .385, .03, .16, .02, .006, 20)
-    coussin(m, "ToileR", (0, 0, .07), (.95, .40, .18), .5, 12, 4, 0, .06)
+    coussin(m, "ToileR", (0, 0, .07), (.95, .40, .18), .5, 10, 3, 0, .06)
 
 
 @modele("trousse_outils", "+Y", "+Z", "Trousse à outils en cuir, ouverte : marteau, pince, ciseau, lime. L'origine est la poignée. Une main, bras pendant.", grain=6.0)
@@ -908,7 +908,7 @@ def etal(noms, pas=1.6, h=3.0, focale=40, recul=11.0, cible=1.4, sol=(116, 108, 
         O.sol("Terre", sol, tex=None)
         n = len(noms)
         for i, q in enumerate(noms):
-            nom, z, rz, e = (tuple(q) + (0, 25, 1))[:4] if isinstance(q, tuple) else (q, None, 25, 1)
+            nom, z, rz, e = (*q, 1) if isinstance(q, tuple) else (q, 0, 25, 1)
             d = v.lot("objets_tenus")[nom]
             M = Matrix.Identity(4) if d["axe_outil"] == "+Y" else (RX @ repere(d["axe_outil"], d["axe_face"])).inverted()
             c = [M @ Vector([d["emprise"][k][j] for j, k in enumerate(b)]) for b in ((a, b_, c_) for a in ("min", "max") for b_ in ("min", "max") for c_ in ("min", "max"))]
@@ -923,12 +923,12 @@ def etal(noms, pas=1.6, h=3.0, focale=40, recul=11.0, cible=1.4, sol=(116, 108, 
 
 
 POSES = []
-CASES = [etal(["pioche", "hache", ("faucille", 0, 0), "gerbe"], 1.5, cible=1.35),
-         etal(["panier", "panier_garni", "seau", "chope", "bol", "gobelet"], 1.6, h=4.2, cible=.55, recul=11),
-         etal(["canne_a_peche", "broche", "louche", ("couteau_cuisine", 0, 0), "cuillere"], 1.2, cible=2.4, recul=14, h=3.4),
-         etal(["marteau_forge", ("marteau_fin", 0, 20), "pince_forge", "lame_ebauche", ("pierre_a_polir", 0, -20)], 1.05, cible=.85, recul=8, h=2.4),
-         etal([("carte_feuille", 0, -10), "carte_baton", ("carnet_droit", 0, 0), ("carnet_gauche", 0, 160), ("grimoire_droit", 0, 0), ("contrat", 0, 10)], 1.75, cible=.8, recul=13, h=2.6),
-         etal([("sac_corps", 0, 22), ("sac_rabat", 0, 22), ("sac_contenu", 0, 10), ("trousse_outils", 0, 60), "bourse", "lanterne_main"], 1.95, cible=.65, recul=13.5, h=3.2),
+CASES = [etal(["pioche", "hache", ("faucille", 0, 0), "gerbe"], 1.75, h=2.0, cible=1.45, recul=9),
+         etal(["panier", "panier_garni", "seau", "chope", "bol", "gobelet"], 1.25, h=3.0, cible=.62, recul=8.4),
+         etal(["broche", "louche", ("couteau_cuisine", 0, 0), "cuillere", ("carnet_droit", 0, 0), ("carnet_gauche", 0, 180), ("grimoire_droit", 0, 0), ("grimoire_gauche", 0, 180)], .98, h=2.0, cible=1.05, recul=9),
+         etal(["marteau_forge", ("marteau_fin", 0, 20), "pince_forge", "lame_ebauche", ("pierre_a_polir", 0, -20)], .95, h=1.7, cible=.8, recul=5.8),
+         etal([("carte_feuille", 0, -8), "carte_baton", ("contrat", 0, 10)], 1.75, h=1.8, cible=.95, recul=6.5),
+         etal([("sac_corps", 0, 22), ("sac_rabat", 0, 22), ("sac_contenu", 0, 10), ("trousse_outils", 0, 60), "bourse", "lanterne_main"], 1.6, h=2.6, cible=.65, recul=9.5),
          cadre([0, 1, 2]), cadre([3, 4, 5]), cadre([6, 7, 11]), cadre([8, 9, 10]), cadre([8, 9, 10], dos=True, cam=(1.5, -8.5, 3.4), cible=(0, 0, -.5))]
 
 
@@ -966,7 +966,7 @@ def completer():
 if __name__ == "__main__":
     if "--planche" in P.ARGS:
         POSES[:] = lune([f"{a}:{b}:{t}:{n}" for a, b, t, n in SCENES])
-        P.planche("objets_tenus", CASES, 3, (760, 500), 24)
+        P.planche("objets_tenus", CASES, 3, (720, 480), 14)
     else:
         P.produire("objets_tenus", REGISTRE, TEINTES, dict(petit=True))
         completer()

@@ -94,7 +94,13 @@ local function evaluate(curve: Curve, level: number, factor: number): number
 	return math.max(1, math.floor(value + 0.5))
 end
 
-function Spawning.new(bestiary: Bestiary, continent: Continent): Spawning
+-- `retiree` : règle des espèces écartées (par défaut la vraie). Les essais des données en passent une vide.
+function Spawning.new(
+	bestiary: Bestiary,
+	continent: Continent,
+	retiree: ((string) -> boolean)?
+): Spawning
+	local ecartee: (string) -> boolean = retiree or Retires.retiree
 	local zonesById: { [string]: Zone } = {}
 	local zonesByRegion: { [string]: Zone } = {}
 	local speciesById: { [string]: Species } = {}
@@ -160,7 +166,7 @@ function Spawning.new(bestiary: Bestiary, continent: Continent): Spawning
 		local pool: { Species } = {}
 		local total = 0
 		for _, species in zone.species do
-			if not Retires.retiree(species.id) then
+			if not ecartee(species.id) then
 				table.insert(pool, species)
 				total += species.weight or 1
 			end
@@ -188,7 +194,12 @@ function Spawning.new(bestiary: Bestiary, continent: Continent): Spawning
 		local zone = zonesById[zoneId]
 		if zone ~= nil then
 			for _, species in zone.bosses do
-				if not Retires.refuse(species.id, "boss de " .. zoneId) then
+				if ecartee(species.id) then
+					Retires.avertir(
+						species.id,
+						`boss retiré « {species.id} » : rien n'apparaît`
+					)
+				else
 					table.insert(list, spawnOf(species, bossLevel(zone), true))
 				end
 			end

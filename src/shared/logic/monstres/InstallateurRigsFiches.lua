@@ -277,16 +277,7 @@ function Installateur.monter(def, force)
 		return false,
 			string.format("pièces déplacées ou déformées (écart %.3f m)", sim.residu)
 	end
-	local modele = construire(
-		id,
-		rig,
-		squelette,
-		trouve,
-		sim,
-		def.couleurs,
-		def.echelle,
-		def.peau
-	)
+	local modele = construire(id, rig, squelette, trouve, sim, def.couleurs, def.echelle, def.peau)
 	asset:Destroy()
 	local h, attendu = hauteurModele(modele), rig.hauteur * def.echelle
 	modele.Parent = visuels

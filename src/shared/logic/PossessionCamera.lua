@@ -147,6 +147,16 @@ local YEUX_AVANT, YEUX_HAUT = 0.55, 0.15
 -- La caméra ne se prend pas si le joueur regarde son personnage de face : elle ferait un demi-tour en 0,3 s.
 PossessionCamera.FACE = -0.45
 
+-- Ce que le joueur voit de son propre corps, selon la distance entre la caméra et le centre de sa tête (studs, à
+-- l'échelle 1) : la tête et ses accessoires s'effacent les premiers ; puis le buste, seulement devant la marque (sinon il
+-- cache le bras). Les bras restent toujours là.
+PossessionCamera.TETE_CACHEE, PossessionCamera.BUSTE_CACHE = 3, 1.4
+local FONDU_CORPS = 1 -- distance sur laquelle un membre s'efface
+
+function PossessionCamera.efface(distance: number, seuil: number): number
+	return math.clamp(1 - (distance - seuil) / FONDU_CORPS, 0, 1)
+end
+
 -- Renvoie la position de la caméra et sa direction (unitaire). `avant`, `haut` : axes du personnage ; `a` : part de
 -- l'avancée finale (0 à 1).
 function PossessionCamera.cadrer(

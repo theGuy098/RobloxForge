@@ -29,25 +29,25 @@ local fake = {
 	end,
 }
 
-local function veteran(level)
-	local data = schema.default(1000)
-	data.level = level
-	data.stats.Force += level
-	data.unspentPoints = 3 * level - level
-	return data
-end
-
--- Le joueur équilibré : ses points de compétence (1,5 point de stat chacun) répartis sur les six stats.
-local function balanced(level)
-	local data = veteran(level)
-	expect(StatsAuto.convertir(data)).to.equal(true)
-	for _, name in NAMES do
-		data.arbre.noeuds[name] = 1.5 * level / #NAMES
-	end
-	return data
-end
-
 return function()
+	local function veteran(level)
+		local data = schema.default(1000)
+		data.level = level
+		data.stats.Force += level
+		data.unspentPoints = 3 * level - level
+		return data
+	end
+
+	-- Le joueur équilibré : ses points de compétence (1,5 point de stat chacun) répartis sur les six stats.
+	local function balanced(level)
+		local data = veteran(level)
+		expect(StatsAuto.convertir(data)).to.equal(true)
+		for _, name in NAMES do
+			data.arbre.noeuds[name] = 1.5 * level / #NAMES
+		end
+		return data
+	end
+
 	describe("StatsAuto", function()
 		beforeEach(function()
 			StatsAuto.arbreMarque = fake
@@ -174,6 +174,25 @@ return function()
 			expect(repaired.unspentPoints).to.equal(0)
 			expect(repaired.stats.Force).to.equal(10)
 			expect(schema.validate(repaired)).to.equal(true)
+		end)
+
+		it("s'accorde avec le vrai arbre de la marque", function()
+			StatsAuto.arbreMarque = nil
+			if StatsAuto.arbre() == nil then
+				return
+			end
+			local data = veteran(40)
+			expect(StatsAuto.convertir(data)).to.equal(true)
+			data.arbre.noeuds = { "1.1.1" }
+			expect(schema.validate(data)).to.equal(true)
+			local values = StatsAuto.stats(data)
+			local sum = 0
+			for _, name in NAMES do
+				sum += values[name] - StatsAuto.base(40)
+			end
+			expect(sum > 0).to.equal(true)
+			data.arbre.noeuds = { "9.9.9" }
+			expect(schema.validate(data)).to.equal(false)
 		end)
 
 		-- Dernier : rend le vrai arbre aux autres fichiers de test.

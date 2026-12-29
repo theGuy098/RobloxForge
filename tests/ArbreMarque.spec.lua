@@ -205,8 +205,8 @@ return function()
 		end)
 
 		it("vérifie l'achat : lien, points, doublon, identifiant", function()
-			local p = profil(3)
-			expect(Arbre.disponibles(3, {})).to.equal(2)
+			local p = profil(2)
+			expect(Arbre.disponibles(2, {})).to.equal(2)
 			expect(select(2, Arbre.acheter(p, "2.1.1"))).to.equal("pas_relie")
 			expect(select(2, Arbre.acheter(p, "01.1.1"))).to.equal("inconnu")
 			expect(select(2, Arbre.acheter(p, "1.13.1"))).to.equal("inconnu")
@@ -216,17 +216,17 @@ return function()
 			expect(Arbre.acheter(p, "2.1.1")).to.equal(true)
 			expect(select(2, Arbre.acheter(p, "1.1.2"))).to.equal("points")
 			expect(#p.arbre.noeuds).to.equal(2)
-			expect(Arbre.disponibles(3, p.arbre.noeuds)).to.equal(0)
+			expect(Arbre.disponibles(2, p.arbre.noeuds)).to.equal(0)
 			expect(select(2, Arbre.acheter({ level = 9, ecus = 0 }, "1.1.1"))).to.equal(
 				"indisponible"
 			)
 		end)
 
 		it("perte de niveau : une dette, aucun nœud arraché", function()
-			local p = profil(3)
+			local p = profil(2)
 			Arbre.acheter(p, "1.1.1")
 			Arbre.acheter(p, "2.1.1")
-			p.level = 2
+			p.level = 1
 			expect(Arbre.disponibles(p.level, p.arbre.noeuds)).to.equal(-1)
 			expect(#p.arbre.noeuds).to.equal(2)
 			expect(select(2, Arbre.acheter(p, "1.2.1"))).to.equal("points")
@@ -371,10 +371,7 @@ return function()
 				end
 				assert(Arbre.valider(liste))
 				-- Au moins un tiers des points en techniques : un joueur « à outils ».
-				assert(
-					enTechniques * 3 >= niveau - 1 - libres,
-					`techniques {enTechniques} au {niveau}`
-				)
+				assert(enTechniques * 3 >= niveau - libres, `techniques {enTechniques} au {niveau}`)
 				-- Équilibré : chaque point de compétence vaut 1,5 point de stat, partagé en six. Les points restés
 				-- libres ne donnent rien ici (cas le plus défavorable).
 				local arbre = Arbre.totalStats(liste)
@@ -389,7 +386,7 @@ return function()
 						"  niveau %d : %d points en techniques sur %d, puissance %.1f %%",
 						niveau,
 						enTechniques,
-						niveau - 1,
+						niveau,
 						puissance * 100
 					)
 				)

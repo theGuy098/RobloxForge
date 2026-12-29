@@ -286,7 +286,8 @@ DataSchema.LIMITS = {
 	-- Butin mis en attente sac plein.
 	waiting = 100,
 	fallenLots = 64,
-	treeNodes = 2000,
+	-- Au moins ArbreMarque.MAX_NOEUDS.
+	treeNodes = 3000,
 }
 
 local GOOD_KINDS = { item = true, book = true, material = true, consumable = true }

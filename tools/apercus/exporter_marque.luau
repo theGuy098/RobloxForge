@@ -75,10 +75,9 @@ local function resoudre(corps: Corps, pose: any)
 			a0 += vector.create(values[4], values[5], values[6])
 		end
 		frames[j.part] = {
-			pos = parent.pos + Vec.apply(parent.rot, a0) - Vec.apply(
-				r,
-				mul(j.a1, facteur(corps, j.part))
-			),
+			pos = parent.pos
+				+ Vec.apply(parent.rot, a0)
+				- Vec.apply(r, mul(j.a1, facteur(corps, j.part))),
 			rot = r,
 		}
 	end
@@ -144,6 +143,7 @@ local function image(corps: Corps, geste: any, objet: any, def: any, t: number, 
 	local dir = vector.normalize(jeu + (regard - jeu) * k)
 	shot.oeil, shot.vers, shot.k = v(pos), v(pos + dir), k
 	shot.tete = vector.magnitude(pos - bones.Head.pos)
+	shot.marqueVue = vue.cible == "marque"
 	shot.chapeau = corps.chapeau == true
 	return shot
 end

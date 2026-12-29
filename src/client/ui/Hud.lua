@@ -181,6 +181,13 @@ local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 			return require(script.Parent.pages.PasseurPage)
 		end,
 	},
+	{
+		flag = "cuisine",
+		name = "CuisinePage",
+		load = function()
+			return require(script.Parent.pages.CuisinePage)
+		end,
+	},
 }
 
 -- Chargement protégé : une erreur retire seulement ce panneau, le reste du HUD démarre normalement.

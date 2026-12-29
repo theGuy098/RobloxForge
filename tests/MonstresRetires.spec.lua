@@ -163,9 +163,9 @@ return function()
 			expect(Retires.gabaritAncien("gelatin", avec({ ModeleV2 = true }), "tranche")).to.equal(
 				false
 			)
-			expect(
-				Retires.gabaritAncien("chouette_grise", avec({ Bestiaire = "x" }), "tranche")
-			).to.equal(false)
+			expect(Retires.gabaritAncien("chouette_grise", avec({ Bestiaire = "x" }), "tranche")).to.equal(
+				false
+			)
 			expect(Retires.gabaritAncien("cerf_celeste", avec({}), "tranche")).to.equal(false)
 			expect(Retires.gabaritAncien("chouette_grise", avec({}), "ancien")).to.equal(false)
 		end)

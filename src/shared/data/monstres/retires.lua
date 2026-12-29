@@ -46,7 +46,10 @@ function Retires.refuse(id: string, lieu: string, profil: string?): boolean
 	if not Retires.retiree(id, profil) then
 		return false
 	end
-	Retires.avertir(id, `« {id} » est retirée (première génération) : rien n'apparaît ({lieu})`)
+	Retires.avertir(
+		id,
+		`« {id} » est retirée (première génération) : rien n'apparaît ({lieu})`
+	)
 	return true
 end
 
@@ -67,11 +70,7 @@ end
 -- Vrai si un gabarit de ReplicatedStorage.MonsterVisuals, rangé sous ce nom, date de la première génération.
 -- `attribut` lit un attribut du gabarit : ModeleV2 (installer_monstres_v2), Fiche (InstallateurRigsFiches),
 -- Bestiaire (InstallateurBestiaire).
-function Retires.gabaritAncien(
-	id: string,
-	attribut: (string) -> any,
-	profil: string?
-): boolean
+function Retires.gabaritAncien(id: string, attribut: (string) -> any, profil: string?): boolean
 	if Retires.chargementPermis(profil) then
 		return false
 	end

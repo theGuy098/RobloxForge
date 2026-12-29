@@ -41,7 +41,9 @@ local rigs = lireModule(`{STUDIO}/rigs_bestiaire.lua`)
 
 local assets = {}
 if fs.isFile(`{sortie}/bestiaire_assets.lua`) then
-	for id, numero in string.gmatch(fs.readFile(`{sortie}/bestiaire_assets.lua`), "\n\t([%w_]+) = (%d+),") do
+	for id, numero in
+		string.gmatch(fs.readFile(`{sortie}/bestiaire_assets.lua`), "\n\t([%w_]+) = (%d+),")
+	do
 		assets[id] = numero
 	end
 end

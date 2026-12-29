@@ -29,7 +29,12 @@ local PLACE_ATTRIBUTE = "Lieu"
 local random = Random.new()
 local started = false
 
+-- Un forgeron tombé ne forge plus : rien n'est pris tant qu'il n'est pas revenu à l'enclume.
 local function placeOf(player: Player): string?
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil or humanoid.Health <= 0 then
+		return nil
+	end
 	local node = ForgeService.nearestForge(player)
 	if node == nil then
 		return nil

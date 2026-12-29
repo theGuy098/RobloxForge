@@ -50,6 +50,8 @@ local PLI_NET = 0.12
 local TENDUE = 0.992
 -- Le corps peut s'abaisser d'autant (part de la longueur de patte) pour que le pied atteigne son appui.
 local BAISSE_MAX = 0.55
+-- Une patte ne se replie pas plus que cela (part de sa longueur) : au-delà la hanche se retourne d'une image à l'autre.
+local PLIEE = 0.5
 
 local function rotation(rx: number, ry: number, rz: number): Mat
 	local cx, sx, cy, sy, cz, sz =
@@ -188,6 +190,38 @@ local function cheville(m: Membre, tangage: number): (number, number)
 	return pied.bas - y, coin - z
 end
 
+-- Pièces mesurées par ModelAnimator.colle. Pieds posés par calcul : seul le tronc peut encore relever le corps.
+local TRONC: { [string]: boolean } =
+	{ Bassin = true, Colonne = true, Poitrine = true, Corps = true, Cou = true, Tete = true, Machoire = true }
+function Appuis.estTronc(articulation: string): boolean
+	return TRONC[articulation] == true
+end
+
+-- Mort : un chapeau, une lance ou une cape s'enfonce un peu dans l'herbe au lieu de tenir le corps en l'air.
+local MEMBRE = { "^Epaule", "^Coude", "^Main", "^Poing", "^Patte", "^Hanche", "^Genou", "^Pied", "^S%d$", "^Cuisse", "^Tarse" }
+function Appuis.compteMort(articulation: string): boolean
+	if TRONC[articulation] then
+		return true
+	end
+	for _, motif in MEMBRE do
+		if string.find(articulation, motif) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Vrai si la pose fait porter au moins un pied (poids de plus de la moitié).
+function Appuis.portent(app: Appuis, pose: Pose): boolean
+	for _, m in app.membres do
+		local s = pose[m.sol]
+		if s and (s.ry or 0) > 0.5 then
+			return true
+		end
+	end
+	return false
+end
+
 -- Renvoie la pose avec les angles des pattes qui posent les pieds. Sans entrée « Sol », la pose est rendue telle quelle.
 function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 	local utile = false
@@ -252,6 +286,12 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 		if poids > 1e-3 then
 			local pr = rot[m.parent]
 			local gx, gy, gz = inverse(pr, cible[1], cible[2] + baisse, cible[3])
+			-- Trop près de la hanche : le pied descend le long de la verticale jusqu'à la distance permise.
+			local mini = m.longueur * PLIEE
+			local lateral = gx * gx + gz * gz
+			if lateral + gy * gy < mini * mini then
+				gy = -math.sqrt(math.max(0, mini * mini - lateral))
+			end
 			local a, b = m.a, m.b
 			-- Genou : le seul angle (autour de X) qui donne la bonne distance hanche-cheville.
 			local A = a[2] * b[2] + a[3] * b[3]
@@ -300,6 +340,60 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 			melange(m.bas, px, py, pz)
 		end
 	end
+	return sortie
+end
+
+-- Chaînes accrochées par la tête (serpents : Racine > Tete > S1 ... S7) : remet l'anneau `nom` là où il était au repos
+-- en déplaçant toute la chaîne. Le corps reste ainsi au sol et c'est la tête qui bouge. Le décalage de Racine voulu
+-- par la pose s'applique ensuite au monstre entier. Lu dans l'entrée « Ancre<nom> » de la pose (ry : poids).
+function Appuis.ancrer(geo: Geometrie, pose: Pose, nom: string): Pose
+	local ancre = pose["Ancre" .. nom]
+	local poids = if ancre then ancre.ry or 0 else 0
+	if poids <= 1e-3 or geo.pivots[nom] == nil then
+		return pose
+	end
+	local H = geo.hauteur
+	local lignee: { string } = {}
+	local os: string? = nom
+	while os and geo.parents[os] do
+		table.insert(lignee, 1, os)
+		os = geo.parents[os]
+	end
+	local r: Mat = rotation(0, 0, 0)
+	local x, y, z = 0, 0, 0
+	for _, o in lignee do
+		local t: Transform = pose[o] or {}
+		local a, b = geo.pivots[o], geo.pivots[geo.parents[o]]
+		local dx, dy, dz = applique(
+			r,
+			a[1] - b[1] + (t.x or 0) * H,
+			a[2] - b[2] + (t.y or 0) * H,
+			a[3] - b[3] + (t.z or 0) * H
+		)
+		x, y, z = x + dx, y + dy, z + dz
+		r = produit(r, rotation(t.rx or 0, t.ry or 0, t.rz or 0))
+	end
+	-- Racine' = Racine voulue x (repos de l'anneau) x inverse(place de l'anneau).
+	local inv = transposee(r)
+	local ix, iy, iz = applique(inv, -x, -y, -z)
+	local p = geo.pivots[nom]
+	local racine: Transform = pose.Racine or {}
+	local m = rotation(racine.rx or 0, racine.ry or 0, racine.rz or 0)
+	local tx, ty, tz = applique(m, p[1] + ix, p[2] + iy, p[3] + iz)
+	local f = produit(m, inv)
+	local sortie: Pose = table.clone(pose)
+	local k = 1 - poids
+	local function melange(avant: number?, apres: number): number
+		return (avant or 0) * k + apres * poids
+	end
+	sortie.Racine = {
+		x = melange(racine.x, (racine.x or 0) + tx / H),
+		y = melange(racine.y, (racine.y or 0) + ty / H),
+		z = melange(racine.z, (racine.z or 0) + tz / H),
+		rx = melange(racine.rx, math.asin(math.clamp(-f[6], -1, 1))),
+		ry = melange(racine.ry, math.atan2(f[3], f[9])),
+		rz = melange(racine.rz, math.atan2(f[4], f[5])),
+	}
 	return sortie
 end
 

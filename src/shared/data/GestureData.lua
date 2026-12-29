@@ -1075,7 +1075,7 @@ local gestesMarque: { [string]: Gesture } = {
 		reveal = 0.4,
 		duration = 0.55,
 		closeOnHit = true,
-		camera = { debut = 0.03, fin = 0.36, cible = "marque", bas = 10, recul = 0.1, avancee = 0.14 },
+		camera = { debut = 0.03, fin = 0.36, cible = "marque", bas = 7, recul = 0, avancee = 0.22 },
 		keys = {
 			{ t = 0 },
 			-- Le bras part de la hanche : l'épaule charge.
@@ -1225,8 +1225,8 @@ do
 		ecart = { 0.44, 0.52 },
 		fondu = 0.08,
 		stations = {
-			{ t = 0.24, on = "UT", at = { 0.3, 0.2, 0.62 }, rot = { 180, 0, 8 } },
-			{ t = 0.27, on = "R", at = { 0, 0, -0.1 }, rot = { -90, 0, 0 } },
+			{ t = 0.2, on = "UT", at = { 0.3, 0.2, 0.62 }, rot = { 180, 0, 8 } },
+			{ t = 0.28, on = "R", at = { 0, 0, -0.1 }, rot = { -90, 0, 0 } },
 			{ t = 0.4, on = "R", at = { 0, 0, -0.1 }, rot = { -90, 0, 0 } },
 			{ t = 0.52, on = "mid", at = { 0, 0.05, 0.02 } },
 		},
