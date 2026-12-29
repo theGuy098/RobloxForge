@@ -109,6 +109,31 @@ function MarketLedger.wallet(data: any, itemKey: string?): any
 	return wallet
 end
 
+-- Met de côté des écus et des exemplaires (proposés dans un échange) : le marché ne les voit pas. Renvoie ce
+-- qui a réellement été retiré, à rendre par `release` avant `apply`.
+function MarketLedger.hold(
+	wallet: any,
+	itemKey: string,
+	ecus: number,
+	quantity: number
+): (number, number)
+	local heldEcus = math.clamp(ecus, 0, wallet.ecus)
+	local owned = wallet.goods[itemKey] or 0
+	local heldGoods = math.clamp(quantity, 0, owned)
+	wallet.ecus -= heldEcus
+	if heldGoods > 0 then
+		wallet.goods[itemKey] = if owned > heldGoods then owned - heldGoods else nil
+	end
+	return heldEcus, heldGoods
+end
+
+function MarketLedger.release(wallet: any, itemKey: string, heldEcus: number, heldGoods: number)
+	wallet.ecus += heldEcus
+	if heldGoods > 0 then
+		wallet.goods[itemKey] = (wallet.goods[itemKey] or 0) + heldGoods
+	end
+end
+
 -- Reporte sur le profil le portefeuille modifié par le marché.
 function MarketLedger.apply(data: any, wallet: any, itemKey: string?)
 	data.ecus = wallet.ecus

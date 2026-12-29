@@ -15,6 +15,7 @@ local Repair = require(Shared.logic.Repair)
 local Upgrade = require(Shared.logic.Upgrade)
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 export type Deps = {
 	getData: ((player: Player) -> any)?,
@@ -64,6 +65,15 @@ end
 
 local function fail(reason: string?): any
 	return { ok = false, reason = reason }
+end
+
+local function inTrade(player: Player, itemId: string): boolean
+	return TradeGel.frozenQuantity(player, "item:" .. itemId) > 0
+end
+
+-- Vrai si payer `price` entamerait les écus proposés (un manque d'écus ordinaire garde son motif).
+local function spendsFrozen(player: Player, data: any, price: number): boolean
+	return data.ecus >= price and data.ecus - TradeGel.frozenEcus(player) < price
 end
 
 -- Profil et objet du joueur près d'une forge, ou nil et la raison.
@@ -121,6 +131,10 @@ local function repair(player: Player, itemId: string, kind: string): any
 	if smith.kind ~= kind then
 		return fail("forge_too_low")
 	end
+	local price = Repair.quote(item, smith)
+	if inTrade(player, itemId) or (price ~= nil and spendsFrozen(player, data, price.price)) then
+		return fail("in_trade")
+	end
 	local result, why = Repair.apply(data, itemId, smith, today())
 	if result == nil then
 		return fail(why)
@@ -134,6 +148,9 @@ local function melt(player: Player, itemId: string): any
 	local data, item, reason = open(player, itemId)
 	if data == nil then
 		return fail(reason)
+	end
+	if inTrade(player, itemId) then
+		return fail("in_trade")
 	end
 	local gained, why = Melt.apply(data, itemId, kindOf(item), function()
 		return random:NextNumber()
@@ -154,6 +171,21 @@ local function upgrade(player: Player, itemId: string, target: number): any
 	end
 	if target ~= (item.upgrade or 0) + 1 then
 		return fail("changed")
+	end
+	if inTrade(player, itemId) then
+		return fail("in_trade")
+	end
+	local cost = Upgrade.quote(item, kindOf(item), selfSmith(player, data, item))
+	if cost ~= nil then
+		if spendsFrozen(player, data, cost.price) then
+			return fail("in_trade")
+		end
+		for material, count in cost.materials do
+			local frozen = TradeGel.frozenQuantity(player, "material:" .. material)
+			if frozen > 0 and (data.materials[material] or 0) - frozen < count then
+				return fail("in_trade")
+			end
+		end
 	end
 	local success, result = Upgrade.apply(
 		data,
@@ -193,6 +225,9 @@ local function rename(player: Player, itemId: string, text: string): any
 	if freshData == nil then
 		return fail(again)
 	end
+	if inTrade(player, itemId) then
+		return fail("in_trade")
+	end
 	local named, why = ItemHistory.setGivenName(item, filtered, today())
 	if not named then
 		return fail(why)
@@ -212,6 +247,9 @@ local function ask(player: Player, artisanId: number, itemId: string): any
 	local data, item, reason = open(player, itemId)
 	if data == nil then
 		return fail(reason)
+	end
+	if inTrade(player, itemId) then
+		return fail("in_trade")
 	end
 	local artisan = Players:GetPlayerByUserId(artisanId)
 	if artisan == nil or artisan == player or not together(player, artisan) then
@@ -264,6 +302,12 @@ local function accept(artisan: Player, ownerId: number): any
 	local price = Repair.quote(item, { kind = "artisan", forgeLevel = smithData.forgeLevel })
 	if price ~= nil and price.price > request.price then
 		return fail("price_changed")
+	end
+	if
+		inTrade(owner, request.itemId)
+		or (price ~= nil and spendsFrozen(owner, data, price.price))
+	then
+		return fail("in_trade")
 	end
 	local result, share =
 		Repair.applyFor(data, smithData, request.itemId, artisan.DisplayName, today())

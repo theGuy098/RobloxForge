@@ -28,11 +28,47 @@ local DIRECTIONS = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
 
 -- Index du catalogue par identifiant. Les identifiants doivent être uniques (voir les tests).
 local byId: { [string]: any } = {}
-local catalogIndex: { [string]: number } = {}
-for index, def in HouseData.items do
+for _, def in HouseData.items do
 	byId[def.id] = def
-	catalogIndex[def.id] = index
 end
+
+-- Compatibilité : les anciennes sauvegardes désignent un meuble par sa place dans le catalogue de l'époque.
+-- Cette liste fige cet ordre. Ne jamais la trier, l'allonger ni la modifier.
+local LEGACY_ORDER: { string } = {
+	"forge_etabli",
+	"forge_enclume",
+	"forge_fourneau",
+	"atelier_tannerie",
+	"atelier_alchimie",
+	"atelier_couture",
+	"coffre",
+	"coffre_grand",
+	"armoire",
+	"tonneau",
+	"caisse",
+	"rayonnage",
+	"mannequin_armure",
+	"etagere_armes",
+	"ratelier",
+	"porte_bouclier",
+	"lit",
+	"lit_baldaquin",
+	"table",
+	"chaise",
+	"banc",
+	"bibliotheque",
+	"tapis",
+	"tapis_fourrure",
+	"lampe",
+	"chandelier",
+	"plante",
+	"jardiniere",
+	"vitrail",
+	"horloge",
+	"trophee_boss",
+	"trophee_monstre",
+	"blason",
+}
 
 local function cellKey(x: number, z: number): number
 	return z * KEY_STRIDE + x
@@ -307,15 +343,12 @@ function HousePlan.validate(layout: Layout): (boolean, string?)
 	return true, nil
 end
 
--- Sérialisation compacte : "niveau;index,x,z,rot;..." où index est la position du meuble dans
--- HouseData.items. Environ 10 caractères par meuble : 60 meubles tiennent très loin sous 2 Ko.
+-- Sérialisation compacte : "niveau;identifiant,x,z,rot;...". 25 caractères par meuble au plus : 60 meubles
+-- tiennent sous 2 Ko. L'ancien format "niveau;numéro,x,z,rot;..." reste relu (voir LEGACY_ORDER).
 function HousePlan.encode(layout: Layout): string
 	local parts = { tostring(layout.tier) }
 	for _, item in layout.items do
-		table.insert(
-			parts,
-			string.format("%d,%d,%d,%d", catalogIndex[item.id] or 0, item.x, item.z, item.rot)
-		)
+		table.insert(parts, string.format("%s,%d,%d,%d", item.id, item.x, item.z, item.rot))
 	end
 	return table.concat(parts, ";")
 end
@@ -333,13 +366,16 @@ function HousePlan.decode(text: string): (Layout?, string?)
 	end
 	local items: { Item } = {}
 	for i = 2, #parts do
-		local index, x, z, rot = string.match(parts[i], "^(%d+),(%-?%d+),(%-?%d+),(%d)$")
-		if index == nil then
+		local ref, x, z, rot = string.match(parts[i], "^([%w_]+),(%-?%d+),(%-?%d+),(%d)$")
+		if ref == nil then
 			return nil, string.format("meuble %d illisible", i - 1)
 		end
-		local def = HouseData.items[tonumber(index) :: number]
+		-- Un nombre vient de l'ancien format.
+		local legacy = if string.match(ref, "^%d+$") then tonumber(ref) else nil
+		local id: string? = if legacy ~= nil then LEGACY_ORDER[legacy] else ref
+		local def = if id ~= nil then byId[id] else nil
 		if def == nil then
-			return nil, string.format("meuble %d : index inconnu", i - 1)
+			return nil, string.format("meuble %d : inconnu", i - 1)
 		end
 		table.insert(items, {
 			id = def.id,

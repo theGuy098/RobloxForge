@@ -464,6 +464,7 @@ function Faux.monde(options)
 	end
 	env = setmetatable({
 		game = game,
+		workspace = workspace,
 		task = task,
 		os = {
 			clock = function()

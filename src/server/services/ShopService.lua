@@ -26,6 +26,7 @@ local GameEvents = require(script.Parent.GameEvents)
 local NpcService = require(script.Parent.NpcService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local ShopService = {}
 
@@ -145,6 +146,9 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	local total = offer.price * count
 	if data.ecus < total then
 		return reply(player, npc, false, "not_enough_ecus")
+	end
+	if data.ecus - TradeGel.frozenEcus(player) < total then
+		return reply(player, npc, false, "in_trade")
 	end
 	-- Livraison d'abord (le sac peut être plein), paiement ensuite.
 	if offer.kind == "consumable" then

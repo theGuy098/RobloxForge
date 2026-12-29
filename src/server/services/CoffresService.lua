@@ -20,6 +20,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local transport = Transport.new(MarketData)
 local stats =
@@ -81,6 +82,12 @@ local function refreshPages(player: Player)
 	ClassService.pushInitial(player)
 end
 
+-- Vrai si le dépôt prendrait dans ce que le joueur propose à un échange.
+local function frozenForTrade(player: Player, data: any, itemKey: string, quantity: number): boolean
+	local frozen = TradeGel.frozenQuantity(player, itemKey)
+	return frozen > 0 and MarketLedger.count(data, itemKey) - frozen < quantity
+end
+
 local function move(
 	player: Player,
 	action: string,
@@ -93,8 +100,10 @@ local function move(
 		return nil
 	end
 	local here = townOf(player)
-	local ok, reason
-	if action == "deposit" then
+	local ok: boolean, reason: string?
+	if action == "deposit" and frozenForTrade(player, data, itemKey, quantity) then
+		ok, reason = false, "in_trade"
+	elseif action == "deposit" then
 		ok, reason = Coffres.deposit(data, town, here, itemKey, quantity, CoffresData)
 	else
 		local bonus = bonusOf(data)
