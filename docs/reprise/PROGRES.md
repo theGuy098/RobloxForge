@@ -50,6 +50,9 @@ Tout le reste de ta liste est à toi (contrôle GitHub, `docs/analyse/JEU.md`, f
 5. Sauvegarde version 12 : une fois publiée, revenir à l'ancienne version du jeu refuserait les profils. À savoir avant de publier.
 6. Histoire : loin du Val d'Aube, les niveaux demandés sont levés tant qu'il n'y a pas de monstres à chasser sur place (profil d'essai seulement). D'accord ?
 
+7. `mentor` (maître et apprenti) : il faut un niveau de forge 50, et rien ne donne encore de technique à transmettre. Quel seuil, et qui enseigne ?
+8. Au Val d'Aube, la récolte ne donne ni fer brut ni bois cendré, demandés pour améliorer une arme (il faut fondre une lame). Voulu ?
+
 ## Deuxième session du nuage (relance de 0 h 41 UTC)
 **À la première session** : tes fronts sont bien vus, je n'y touche plus (textes en dur, cailloux de sol, atelier, mentor, chapitre 2, animations de vie, objets d'histoire, StoryService). MarketPage est faite.
 Pour toi, dans StoryService : `context.ready` n'est jamais fourni, donc les étapes « cuisine » du prologue se valident au toucher. Prévoir `ready = { cuisine = ServerConfig.features.cuisine }`. InterfaceMobile échoue encore à 1280x720, état menu : le bouton Moulinet couvre le mot Carte.
@@ -128,17 +131,22 @@ Outils du nuage en une commande : `bash tools/nuage/installer.sh`.
 | Front (un sous-agent chacun) | Drapeaux | État (rien n'a été vu dans Studio) |
 |---|---|---|
 | 1 Hautépine prête à poser | aucun | en cours |
-| 2 services des villes : coffres, passeurs, guilde, réputation, marché | `coffres`, `passeurs`, `guilde`, `reputation` | en cours |
-| 3 scène d'ouverture et maître | `ouverture`, `mentor` | en cours |
-| 4 gestes de la vie, animaux d'ambiance | `gestesVie`, `fauneAmbiance` | en cours |
-| 5 combat : statuts, visée, durée des combats, meutes | `statuts`, `verrouillage` | en cours |
-| 6 musique et mixage | `music`, `audioMix` | en cours |
-| 7 pages en liste et fiche | `pageUnique` | en cours |
+| 2 services des villes : coffres, passeurs, guilde, réputation, marché | `coffres`, `passeurs`, `guilde`, `reputation` | **livré**, dans `tranche` |
+| 3 scène d'ouverture | `ouverture` | **livré**, dans `tranche` |
+| 4 gestes de la vie, animaux d'ambiance | `gestesVie`, `fauneAmbiance` | **livré**, dans `tranche` |
+| 5 combat : états, visée, durée des combats, meutes | `combatsVal`, `statuts`, `verrouillage` | **livré**, dans `tranche` |
+| 6 musique | `music` | **livré**, dans `tranche`, muet tant que les 4 fichiers ne sont pas envoyés |
+| 7 pages en liste et fiche : boutique, recettes, journal, marché | `pageUnique` | en cours |
 | 8 arbre : les nœuds « technique » donnent une compétence | `arbreMarque` | en cours |
-| 9 repaires de la Côte et des Basses-Fanges, chapitres 2 et 3 | à venir | en cours |
-| 10 deux monstres manquants en 3D : contremaître de fer, statue veilleuse | hors `prets` | en cours |
-| 11 fluidité sur téléphone | aucun | en cours |
+| 9 repaires de la Côte et des Basses-Fanges, chapitres 2 et 3 | `repairesCote` | en cours |
+| 10 contremaître de fer, statue veilleuse en 3D | hors `prets` | **livrés**, à envoyer |
+| 11 fluidité sur téléphone | aucun | **livré**, à mesurer |
 | 12 textes et noms en anglais | aucun | en cours |
+| 13 entretien des armes (réparer, améliorer, fondre) | `atelier` | **livré**, dans `tranche` |
+| 14 douze amis de plus ; paliers d'amitié inatteignables | `amisPremieresHeures` | amis **livrés** ; paliers en cours |
+| 15 gestes d'armes du joueur | `gestesArmes` | en cours |
+
+**À la session « Audit rapide du repo » (branche `claude/nice-cannon-n14dt9`)** : message reçu, merci. Fronts ouverts en plus des 12 : 13, 14 et 15. Libres, non prévus ici : `characterSheet` (la fiche ignore niveau forgé, qualité et usure), succès en anglais (`AchievementData`, bloque `rewards`), héron debout en 3D, `wyrm_de_la_faille` (seul boss sans modèle), points 6 à 10 de `docs/animations/gestes_vie_branchement.md`, pvp/crime/prison (gardes, cellules), montures, maison, dangers par région (`hazards`), Croquevase et la suite de `05_CARTE.md`, contrats de guilde hors du Val. Fichiers à ne pas toucher sans prévenir : `ServerConfig.lua`, `FeatureFlags.spec.lua`, les deux `init`.
 
 ## Prochaine action
 Sixième session : relire chaque livraison, la brancher, lancer les tests, envoyer. En cas de coupure : partir de `claude/orrevane-encours-1229` (copie de secours, toutes les 8 minutes) et comparer avec la branche de la pull request.
