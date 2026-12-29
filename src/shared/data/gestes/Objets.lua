@@ -45,6 +45,7 @@ end
 
 Objets.objets = {
 	pioche = {
+		modele = "pioche",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
@@ -68,6 +69,7 @@ Objets.objets = {
 		),
 	},
 	cognee = {
+		modele = "hache",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
@@ -80,6 +82,7 @@ Objets.objets = {
 		),
 	},
 	faucille = {
+		modele = "faucille",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -107,6 +110,7 @@ Objets.objets = {
 	},
 	-- Brassée de tiges dans la main gauche.
 	gerbe = {
+		modele = "gerbe",
 		appear = 0.55,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.14, -0.2, 0 } } },
@@ -118,6 +122,7 @@ Objets.objets = {
 		),
 	},
 	panier_sol = {
+		modele = "panier_garni",
 		appear = 0.3,
 		open = FERME,
 		stations = { { t = 0, on = "body", at = { -0.55, 0, -1.5 } } },
@@ -132,6 +137,7 @@ Objets.objets = {
 	},
 	-- Le panier pend au bras gauche.
 	panier_bras = {
+		modele = "panier_au_bras",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.62, 0.05, 0 }, rot = { 0, 0, -90 } } },
@@ -154,6 +160,7 @@ Objets.objets = {
 		),
 	},
 	champignon = {
+		modele = "champignon",
 		appear = 0.92,
 		gone = 1.66,
 		open = FERME,
@@ -166,6 +173,7 @@ Objets.objets = {
 		),
 	},
 	fruit = {
+		modele = "pomme",
 		appear = 0.9,
 		gone = 1.78,
 		open = FERME,
@@ -182,9 +190,16 @@ Objets.objets = {
 			{ size = { 0.05, 0.05, 0.2 }, color = "leather", pivot = { 0, 0.3, 0.1 } }
 		),
 	},
-	canne = { appear = 0, open = FERME, stations = { { t = 0, on = "mid" } }, parts = canne() },
+	canne = {
+		modele = "canne_a_peche",
+		appear = 0,
+		open = FERME,
+		stations = { { t = 0, on = "mid" } },
+		parts = canne(),
+	},
 	-- La prise : la canne passe des deux mains à la main droite.
 	canne_finie = {
+		modele = "canne_a_peche",
 		appear = 0,
 		gone = 2.55,
 		open = FERME,
@@ -196,6 +211,7 @@ Objets.objets = {
 		parts = canne(),
 	},
 	poisson = {
+		modele = "poisson",
 		appear = 0.5,
 		gone = 2.35,
 		open = FERME,
@@ -211,6 +227,7 @@ Objets.objets = {
 	},
 
 	couteau = {
+		modele = "couteau_cuisine",
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -223,6 +240,7 @@ Objets.objets = {
 	},
 	-- Longue cuillère : elle descend du côté du petit doigt, comme on tient une louche.
 	cuillere = {
+		modele = "louche",
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -234,6 +252,7 @@ Objets.objets = {
 		),
 	},
 	broche = {
+		modele = "broche",
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -268,6 +287,7 @@ Objets.objets = {
 		),
 	},
 	plat = {
+		modele = "plat_garni",
 		appear = 0.12,
 		gone = 0.88,
 		open = FERME,
@@ -291,6 +311,7 @@ Objets.objets = {
 		),
 	},
 	couvert = {
+		modele = "cuillere",
 		appear = 0.3,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.14, 0 } } },
@@ -303,6 +324,7 @@ Objets.objets = {
 	},
 	-- Gobelet tenu par le flanc, droit quand le pouce est en haut.
 	gobelet = {
+		modele = "gobelet",
 		appear = 0.2,
 		gone = 2.3,
 		open = FERME,
@@ -316,6 +338,7 @@ Objets.objets = {
 	},
 
 	marteau_fin = {
+		modele = "marteau_fin",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -328,6 +351,7 @@ Objets.objets = {
 	},
 	-- L'objet à réparer : une garde d'épée et son bout de lame.
 	piece = {
+		modele = "epee_brisee",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.12, -0.3, 0 } } },
@@ -528,6 +552,7 @@ Objets.objets = {
 		),
 	},
 	seau_bas = {
+		modele = "petit_seau",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "body", at = { 0, 0, -1.5 } } },

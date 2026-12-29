@@ -272,7 +272,7 @@ local quests: { Ecriture.Quest } = {
 	{
 		id = "c0_06",
 		title = { "La cave qui respire", "The Cellar That Breathes" },
-		level = 11,
+		level = 10,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -308,7 +308,7 @@ local quests: { Ecriture.Quest } = {
 	{
 		id = "c0_07",
 		title = { "Le Dormeur", "The Sleeper" },
-		level = 12,
+		level = 11,
 		chasse = "chasse_loin",
 		objectives = {
 			{

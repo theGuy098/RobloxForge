@@ -149,6 +149,9 @@ local ServerConfig: ServerConfig = {
 		animMonstres = false, -- poses vivantes des monstres (logic/monstres/poses/Vivant) : à voir en Studio
 		mobilierServices = false, -- meubles 3D autour des repères des services ; demande les modèles importés
 		reglagesSauves = false, -- langue, volumes, accessibilité et qualité gardés dans le profil (ReglagesService)
+		repairesRoute = false, -- monstres vers Brèchemoulin et la capitale ; à allumer avec repairesSylve et monstresVal
+		repairesSylve = false, -- monstres et bois autour de Hautépine
+		objets3D = false, -- vrais modèles en main et au prologue (ReplicatedStorage.ObjetsTenus, ObjetsHistoire) ; à voir en Studio
 		marqueAvantBras = false, -- marque sur l'avant-bras, caméra aux yeux, carte sortie du sac ; demande interfaceGestures et emotes
 	},
 	kickMessages = {
@@ -327,11 +330,14 @@ ServerConfig.profiles = {
 			"butinEnAttente",
 			"mobilierServices",
 			"reglagesSauves",
+			"objets3D",
 			"animMonstres",
 			"terrainContinent",
 			"dungeons",
 			"bossTelegraph",
 			"social",
+			"repairesRoute",
+			"repairesSylve",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
 		controllers = PLAYER_CONTROLLERS,

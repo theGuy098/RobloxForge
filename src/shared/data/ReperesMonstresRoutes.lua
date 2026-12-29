@@ -146,49 +146,46 @@ Routes.zones = {
 		}),
 	}),
 	-- La route de la capitale, au sud de la porte d'Auréval (histoire : niveaux 13 à 21).
-	zone(
-		{
-			id = "route_capitale",
-			drapeau = "repairesRoute",
-			centre = { x = -1500, z = 2800, r = 950 },
-			hauteurRef = 120,
-			-- L'emprise bâtie d'Auréval (data/carte, terrains calmes) : aucun repaire dans la ville.
-			rectangles = { { x0 = -5100, x1 = 3100, z0 = -5100, z1 = 1800 } },
-			-- Registre de la porte, grand portrait, Tour de Haute-Garde.
-			reserves = {
-				{ x = -786, z = 1918, r = 160 },
-				{ x = -697, z = 2186, r = 160 },
-				{ x = -3190, z = 3190, r = 220 },
-			},
+	zone({
+		id = "route_capitale",
+		drapeau = "repairesRoute",
+		centre = { x = -1500, z = 2800, r = 950 },
+		hauteurRef = 120,
+		-- L'emprise bâtie d'Auréval (data/carte, terrains calmes) : aucun repaire dans la ville.
+		rectangles = { { x0 = -5100, x1 = 3100, z0 = -5100, z1 = 1800 } },
+		-- Registre de la porte, grand portrait, Tour de Haute-Garde.
+		reserves = {
+			{ x = -786, z = 1918, r = 160 },
+			{ x = -697, z = 2186, r = 160 },
+			{ x = -3190, z = 3190, r = 220 },
 		},
-		{
-			fiche("herisson_des_digues", {
-				niveaux = { 14, 18 },
-				anneau = { 0, 950 },
-				biomes = CHAMPS,
-				reperes = { 7, 8 },
-				groupe = { 1, 2 },
-			}),
-			fiche("hibou_des_moulins", {
-				niveaux = { 17, 20 },
-				anneau = { 0, 950 },
-				biomes = CHAMPS,
-				reperes = { 6, 7 },
-				groupe = { 1, 2 },
-				comportement = HIBOU,
-				traces = PLUMES,
-			}),
-			fiche("sanglier_cuirasse", {
-				niveaux = { 18, 22 },
-				anneau = { 0, 950 },
-				biomes = CHAMPS,
-				reperes = { 6, 7 },
-				groupe = { 1, 2 },
-				comportement = SANGLIER,
-				traces = GRIFFES,
-			}),
-		}
-	),
+	}, {
+		fiche("herisson_des_digues", {
+			niveaux = { 14, 18 },
+			anneau = { 0, 950 },
+			biomes = CHAMPS,
+			reperes = { 7, 8 },
+			groupe = { 1, 2 },
+		}),
+		fiche("hibou_des_moulins", {
+			niveaux = { 17, 20 },
+			anneau = { 0, 950 },
+			biomes = CHAMPS,
+			reperes = { 6, 7 },
+			groupe = { 1, 2 },
+			comportement = HIBOU,
+			traces = PLUMES,
+		}),
+		fiche("sanglier_cuirasse", {
+			niveaux = { 18, 22 },
+			anneau = { 0, 950 },
+			biomes = CHAMPS,
+			reperes = { 6, 7 },
+			groupe = { 1, 2 },
+			comportement = SANGLIER,
+			traces = GRIFFES,
+		}),
+	}),
 	-- Autour de Hautépine, hors de la ville (histoire : niveaux 20 à 28).
 	zone({
 		id = "hautepine",

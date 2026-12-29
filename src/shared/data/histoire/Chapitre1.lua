@@ -1,5 +1,5 @@
 --!strict
--- Chapitre 1 : « Ce que la brume garde » (Auréval, Route de la Sylve, Hautépine, niveaux 20 à 30).
+-- Chapitre 1 : « Ce que la brume garde » (Auréval, Route de la Sylve, Hautépine, niveaux 19 à 27 ; réglés par tests/ParcoursTranche : jamais plus de 5 min de chasse)..
 -- La question : protéger quelqu'un, est-ce le cacher ?
 -- Ce que le joueur ne doit pas encore savoir : ce qu'on fait aux marqués là-haut. Personne ici ne le sait
 -- non plus, et Morvane est sincère. Aucun texte ne la rend inquiétante.
@@ -19,7 +19,7 @@ local quests: { Ecriture.Quest } = {
 	{
 		id = "c1_01",
 		title = { "Une carte de bois", "A Wooden Card" },
-		level = 20,
+		level = 18,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -39,7 +39,7 @@ local quests: { Ecriture.Quest } = {
 				target = "*",
 				count = 8,
 				-- Aucun repaire près d'Auréval (StoryFlow.readiness).
-				lien = "chasse_loin",
+				lien = "chasse_aureval",
 				standIn = {
 					type = "interact",
 					target = "contrat_1",
@@ -54,12 +54,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Revenir le dire à Brune", "Come back and tell Brune" },
 			},
 		},
-		reward = { xp = 570, ecus = 150 },
+		reward = { xp = 1300, ecus = 150 },
 	},
 	{
 		id = "c1_02",
 		title = { "Les cloches à brume", "The Fog Bells" },
-		level = 21,
+		level = 19,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -86,12 +86,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Gagner Hautépine", "Reach Hautépine" },
 			},
 		},
-		reward = { xp = 610, ecus = 120 },
+		reward = { xp = 1900, ecus = 120 },
 	},
 	{
 		id = "c1_03",
 		title = { "Dix lits vides", "Ten Empty Beds" },
-		level = 22,
+		level = 21,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -119,12 +119,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Suivre les traces en forêt", "Follow the tracks into the woods" },
 			},
 		},
-		reward = { xp = 640, ecus = 120 },
+		reward = { xp = 1200, ecus = 120 },
 	},
 	{
 		id = "c1_04",
 		title = { "Le feu de sève", "The Sap Fire" },
-		level = 23,
+		level = 22,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -164,7 +164,7 @@ local quests: { Ecriture.Quest } = {
 	{
 		id = "c1_05",
 		title = { "Le cerf qu'on ne chasse pas", "The Stag You Don't Hunt" },
-		level = 25,
+		level = 23,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -191,12 +191,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Entrer dans la clairière", "Step into the clearing" },
 			},
 		},
-		reward = { xp = 760, ecus = 150 },
+		reward = { xp = 1500, ecus = 150 },
 	},
 	{
 		id = "c1_06",
 		title = { "Les Souterrains de la Sylve", "Beneath the Greywood" },
-		level = 26,
+		level = 24,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -227,12 +227,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Voir ce que garde le cerf", "See what the stag is guarding" },
 			},
 		},
-		reward = { xp = 800, ecus = 180 },
+		reward = { xp = 1800, ecus = 180 },
 	},
 	{
 		id = "c1_07",
 		title = { "La dame en blanc", "The Lady in White" },
-		level = 27,
+		level = 25,
 		chasse = "chasse_loin",
 		objectives = {
 			{
@@ -249,12 +249,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Retourner voir Maëlis", "Go back to Maëlis" },
 			},
 		},
-		reward = { xp = 840, ecus = 200 },
+		reward = { xp = 2200, ecus = 200 },
 	},
 	{
 		id = "c1_08",
 		title = { "La souche", "The Stump" },
-		level = 28,
+		level = 26,
 		chasse = "chasse_loin",
 		objectives = {
 			{

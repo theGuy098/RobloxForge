@@ -31,4 +31,4 @@ Coût du calcul sous lune, par monstre et par image : quadrupède en marche 13 �
 4. Tuer chaque espèce sur une pente : le corps se pose sur un plan horizontal, pas sur la pente.
 
 **Pas testé** : Studio, téléphone, `ModelAnimator` et `MonsterVisuals` avec de vraies pièces (types vérifiés seulement ; les planches refont leur calcul). Animations de charge et de cône : inchangées.
-**Restes connus** : l'épouvantail finit jambes un peu relevées (il repose sur son chapeau) ; `faucon_des_digues` n'a toujours pas de modèle envoyé (`lot_e_01`).
+**Restes connus** : à la mort, un chapeau ou des bois s'enfoncent un peu dans le sol, exprès (sinon ils tiennent le corps en l'air) ; `faucon_des_digues` n'a toujours pas de modèle envoyé (`lot_e_01`).

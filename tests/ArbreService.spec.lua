@@ -95,5 +95,32 @@ return function()
 			expect(math.abs(perte({ ArbreEndurance = 0.03 }) - normal * 0.97) < 1e-6).to.equal(true)
 			expect(math.abs(perte({ ArbreSubis = 0.1 }) - normal * 1.1) < 1e-6).to.equal(true)
 		end)
+
+		it(
+			"Agilité : l'esquive revient plus vite ; Esprit : la vie revient hors combat seulement",
+			function()
+				local m = Faux.monde()
+				m.service("CombatActionService").start()
+				local j = m.joueur(7, (Faux.profil(1)))
+				j:SetAttribute("ArbreEsquive", 0.03)
+				m.appelle(j, "CombatIntent", "dodge", 0, 0, 0, 0, "front")
+				local recharge
+				for _, push in m.pushes do
+					if push.name == "CombatEvent" and push.payload.slot == "dodge" then
+						recharge = push.payload.duration
+					end
+				end
+				local Balance = require("../src/shared/data/combat/Balance")
+				expect(math.abs(recharge - Balance.dodge.cooldown * 0.97) < 1e-9).to.equal(true)
+
+				local humanoid = j.Character:FindFirstChildOfClass("Humanoid")
+				humanoid.Health = 50
+				j:SetAttribute("ArbreRegen", 0.1)
+				m.avance(4, 0.5) -- moins de 5 s après le geste : encore en combat
+				expect(humanoid.Health).to.equal(50)
+				m.avance(12, 0.5)
+				expect(humanoid.Health > 55 and humanoid.Health < 65).to.equal(true)
+			end
+		)
 	end)
 end

@@ -456,11 +456,17 @@ def main():
     if total > PLAFOND:
         fautes.append(f"{total} triangles dehors, plafond {PLAFOND}")
     DOSSIER.mkdir(parents=True, exist_ok=True)
-    lignes = []
-    for p in poses:
-        option = " y=94 raccord=44" if p.nom == "grand_moulin" else ""
-        lignes.append(f"{p.nom} {p.x:.1f} {p.z:.1f} {p.lacet:g}{option}")
+    # « y= » partout : le Poseur donne alors les mêmes hauteurs que celles contrôlées ici.
+    lignes = [f"{p.nom} {p.x:.1f} {p.z:.1f} {p.lacet:g} y={p.y:.1f}" + (" raccord=44" if p.nom == "grand_moulin" else "")
+              for p in poses]
     imp.ecrire(DOSSIER / "poses.txt", "\n".join(lignes) + "\n")
+    couloirs = "".join("\n\t\t{ " + f"{w / 2 + 2:g}, " + ", ".join(f"{x:.0f}, {z:.0f}" for x, z in a) + " },"
+                       for a, w in axes().values())
+    imp.ecrire(DOSSIER / "poser.luau", "-- Écrit par tools/carte/brechemoulin_ville.py. Tout en UN appel, sinon un talus peut "
+               "déchausser un voisin.\n-- Arbres à dégager : ajouter arbres = <leur dossier>, s'il y en a autour du bourg.\n"
+               "return require(game.ServerStorage._Outils_carte.Poseur:Clone())({\n\tdossier = \"Brechemoulin\",\n"
+               "\tbib = \"ModelesBrechemoulin\",\n\tcouloirs = {" + couloirs + "\n\t},\n\tposes = [[\n"
+               + "\n".join(lignes) + "\n\t]],\n})\n")
     dessiner(poses, mobilier, gx, gz, h, vu, eau)
     print("\n".join(f"{p.nom:30s} {p.x:8.1f} {p.z:8.1f} {p.lacet:7g}  y {p.y:5.1f}" for p in poses))
     print(f"{len(poses)} poses ; triangles dehors {total}, avec intérieurs, vantaux et ailes {total + dedans}, "

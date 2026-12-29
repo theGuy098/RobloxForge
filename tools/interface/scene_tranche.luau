@@ -104,10 +104,6 @@ local function scene(name, run, options)
 		-- Le panneau de récolte et le bouton de pêche ne se ferment pas avec Scenes.repos ; la chute du personnage
 		-- remet le contrôleur au repos (geste en cours oublié).
 		w.fire(w.player, "CharacterRemoving", w.character)
-		w.module("src/client/controllers/RecolteController.lua").stop()
-		w.fait(function()
-			w.module("src/client/controllers/RecolteController.lua").start()
-		end)
 		run(w)
 	end
 	table.insert(noms, entry.name)
@@ -172,6 +168,19 @@ end
 
 -- Exploration : rien que la marque, la minicarte et le nom du lieu.
 scene("exploration", function() end, { vide = true })
+-- Arme portée mais rangée : l'exploration ordinaire (Attaque et Esquive restent à l'écran, la minicarte aussi).
+scene("arme_au_fourreau", function(w)
+	-- Sans coup reçu : on attend la fin du combat de la scène précédente.
+	local catalogue = w.module("src/shared/data/WeaponCatalog.lua")
+	w.character:SetAttribute("WeaponCategory", catalogue.weapons[1].category)
+	w.avance(30, 0.25)
+end)
+scene("arme_rangee_apres_combat", function(w)
+	arme(w)
+	w.avance(1)
+	w.character:SetAttribute("Sheathed", true)
+	w.avance(0.5)
+end)
 scene("guidage", function(w)
 	guide(w)
 	w.avance(1)

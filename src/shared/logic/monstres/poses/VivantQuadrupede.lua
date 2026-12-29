@@ -103,7 +103,7 @@ local STYLES_DEUX_PATTES: { [string]: boolean } = { ecrasement = true, pince = t
 -- Mort : au-delà de cette largeur (part de la hauteur) le corps s'écrase sur le ventre au lieu de basculer.
 local ENVERGURE_VENTRE = 1.02
 local GARDE_DOS = 0.2 -- vide sous le ventre en dessous duquel ce corps large finit sur le dos
-local MORT_DOS = 2.65 -- rad : pas tout à fait à plat sur le dos
+local MORT_DOS = 3.05 -- rad : à plat sur le dos (de biais, les boîtes tournées des pièces tiendraient le corps en l'air)
 
 local ajoute, entre, lisse, sol = Outils.ajoute, Outils.entre, Outils.lisse, Outils.sol
 

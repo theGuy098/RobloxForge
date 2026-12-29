@@ -89,6 +89,46 @@ return function()
 	local filon = GatherRegions.get("val_d_aube").spots[1]
 
 	describe("récolte par région", function()
+		it("coupe du bois à Hautépine seulement avec le drapeau repairesSylve", function()
+			local arbre = GatherRegions.get("marches_sylvestres").spots[1]
+			local function poses(drapeaux)
+				local trouve, butins, faits
+				avec(drapeaux, function()
+					local m, f, b = monde()
+					local joueur = m.joueur(1, Faux.profil(1), arbre.x, 50, arbre.z)
+					local racine = joueur.Character.HumanoidRootPart
+					m.service("GatherRegionService").start()
+					m.avance(3)
+					local dossier = m.workspace:FindFirstChild("GatheringRegion")
+					for _, model in dossier:GetChildren() do
+						if model:GetAttribute("GatherId") == "marches_sylvestres/arbre:fixe:1" then
+							trouve = true
+							racine.Position = model.PrimaryPart.Position
+							local geste = m.appelle(
+								joueur,
+								"RecolteCommencer",
+								"marches_sylvestres/arbre:fixe:1",
+								false
+							)
+							expect(geste.ok).to.equal(true)
+							m.avance(2)
+							expect(m.appelle(joueur, "RecolteTerminer", geste.token).ok).to.equal(
+								true
+							)
+						end
+					end
+					butins, faits = b, f
+				end)
+				return trouve, butins, faits
+			end
+			expect(poses({ "recolte" })).to.never.be.ok()
+			local trouve, butins, faits = poses({ "recolte", "repairesSylve" })
+			expect(trouve).to.equal(true)
+			expect(butins[1].reward.materials[1].id:sub(1, 5)).to.equal("bois_")
+			expect(faits[1].name).to.equal("resourceGathered")
+			expect(faits[1].payload.kind).to.equal("arbre")
+		end)
+
 		it("reste éteinte sans le drapeau", function()
 			local m = monde()
 			local service = m.service("GatherRegionService")

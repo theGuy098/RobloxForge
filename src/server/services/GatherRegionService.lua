@@ -139,16 +139,19 @@ end
 
 -- Hors du Val d'Aube, les villes ne sont pas écartées en bloc : un gisement pris dans une pièce solide ne se pose pas.
 local function bati(node: GatherSpots.Node): boolean
-	local params = OverlapParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { (Workspace :: any).Terrain, folder :: any }
-	local at = Vector3.new(node.x, groundY(node) + 3, node.z)
-	for _, part in Workspace:GetPartBoundsInRadius(at, 3, params) do
-		if part.CanCollide and part.Size.Magnitude > 1.2 then
-			return true
+	local ok, found = pcall(function(): boolean
+		local params = OverlapParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { (Workspace :: any).Terrain, folder :: any }
+		local at = Vector3.new(node.x, groundY(node) + 3, node.z)
+		for _, part in Workspace:GetPartBoundsInRadius(at, 3, params) do
+			if part.CanCollide and part.Size.Magnitude > 1.2 then
+				return true
+			end
 		end
-	end
-	return false
+		return false
+	end)
+	return ok and found
 end
 
 local function spawnNode(region: GatherRegions.Region, node: GatherSpots.Node, hour: number)

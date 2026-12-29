@@ -112,7 +112,9 @@ function ReperesMonstres.horsLieux(region: Data.Region, x: number, z: number): b
 			return false
 		end
 	end
-	for _, r in region.rectangles or {} do
+	local rectangles: { { x0: number, x1: number, z0: number, z1: number } } = region.rectangles
+		or {}
+	for _, r in rectangles do
 		if x >= r.x0 and x <= r.x1 and z >= r.z0 and z <= r.z1 then
 			return false
 		end

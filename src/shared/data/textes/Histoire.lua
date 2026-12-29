@@ -20,6 +20,7 @@ local fr: { [string]: string } = {
 	hist_refus_book_limit = "Ton sac de livres est plein.",
 	hist_refus_choice_unavailable = "Ce n'est plus possible.",
 	hist_refus_autre = "Un instant... Réessaie.",
+	hist_retour = "Des charretiers te prennent avec eux. Le Val d'Aube, enfin.",
 }
 local en: { [string]: string } = {
 	hist_continuer = "Continue",
@@ -35,6 +36,7 @@ local en: { [string]: string } = {
 	hist_refus_book_limit = "Your book bag is full.",
 	hist_refus_choice_unavailable = "That's no longer possible.",
 	hist_refus_autre = "One moment... Try again.",
+	hist_retour = "Some carters give you a ride. Val d'Aube at last.",
 }
 for key, text in Recit.textes.fr do
 	fr[key] = text

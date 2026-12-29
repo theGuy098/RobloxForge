@@ -1,40 +1,36 @@
 # Parcours de la tranche : menu, tutoriel, prologue, chapitre 1 (drapeau `histoireSecours`)
 
-Test : `lune run tools/lune/run_tests ParcoursTranche` (moins de 10 s ; `PARCOURS_DETAIL=1` affiche les durées).
+Test : `lune run tools/lune/run_tests ParcoursTranche` (moins de 20 s ; `PARCOURS_DETAIL=1` affiche les durées).
 
 ## Blocages corrigés (tous derrière `histoireSecours`, déjà dans `tranche`)
 - Tutoriel « Ouvrir la carte » : jamais validé (la carte du nouveau monde est `CartePage`, pas « Expanded »).
 - Tutoriel : la ville (3 400 studs) retenait la fin ; elle devient facultative. Ordre faisable (`TutorialData.stepsFor`).
-- Aucun monstre ni gisement hors du Val d'Aube : contrat d'Auréval, bois de Hautépine, racines et moulin ont un
-  remplaçant à toucher (domaines `chasse_loin`, `bois_loin` de `StoryFlow.readiness`, à passer à vrai plus tard).
-- Verrous de niveau loin du Val (moulin, tout le chapitre 1, niveaux 11 à 28) : levés (`chasse = "chasse_loin"`).
-  **À dire au créateur** : sinon il fallait refaire des milliers de studs et des heures de chasse.
+- Sans `repairesRoute`/`repairesSylve` (ou près d'Auréval), rien à chasser ni à couper loin du Val : remplaçant à
+  toucher et pas de verrou de niveau (`chasse_loin`, `bois_loin`, `chasse_aureval` de `StoryFlow.readiness`).
+- Donjon sous le niveau demandé (Cave 8, Sylve 20) : remplaçant.
 
-## Donjons (`dungeons`, `bossTelegraph`, `social` allumés)
-- Cave (niveau 8 demandé) : atteinte au niveau 9 (le verrou de niveau 8 de `c0_05` le garantit). Sylve (20) : niveau 21,
-  marge d'un seul niveau. En dessous de la barrière, `StoryFlow` passe au remplaçant (jamais d'impasse).
-- La visite de la Cave compte 17 min ; son expérience n'est pas comptée dans les estimations.
-
-## Lignes à ajouter (pilote)
-- `ServerConfig.lua`, profil `tranche` : `"terrainContinent",` (sol entre les villes ; ne touche pas les zones déjà
-  sculptées). Sans lui, vérifier à pied la route, Auréval et Hautépine.
-- `Strings.lua` puis `StringsEn.lua`, textes du vieux port (le bandeau lit ces clés, pas `TutorialData`) :
-  - `ui_tuto_etape_pnj` = « Haldren se tient à sa forge, à l'est de la place du village. » / "Haldren is at his forge, east of the village square."
-  - `ui_tuto_etape_ville` = « La Route du Festival mène à Brèchemoulin, à l'ouest ; l'histoire t'y conduira. » / "The Festival Road leads west to Brèchemoulin; the story will take you there."
-  - `ui_tuto_etape_recolte` = « Touche l'invite, puis touche encore quand le trait est dans la zone claire. » / "Tap the prompt, then tap again when the line is in the bright zone."
+## Chasse et bois hors du Val (`repairesRoute`, `repairesSylve` : allumés dans `tranche`)
+- Le test joue les deux cas. Contrat d'Auréval : toujours le remplaçant (`chasse_aureval`), les bêtes sont à l'opposé.
+- Chapitre 1 : niveaux demandés 18 à 26, récompenses 1100 à 2200 (`Chapitre1.lua`) ; `c0_06` 11 -> 10, `c0_07` 12 -> 11.
+- Allumés : plus longue chasse d'affilée 4,9 min, chapitre 1 fini vers 2 h 30. Éteints : vers 1 h 55.
+- Cave atteinte au niveau 10 (éteints : 9), Sylve au niveau 24 (éteints : 23).
+- Retour : après la souche (`c1_08`), des charretiers ramènent au Val d'Aube (`Lieux.retours`, `StoryService`).
+- `recolte` : rien ne pousse dans Brèchemoulin (600) ni Auréval (4000 studs autour du centre).
 
 ## Durées estimées (marche 16 studs/s, scène 25 s, combat 6 s ; non mesurées en jeu)
 - Premier niveau 4 min, premier combat 6 min, première arme 9 min. Aucun trajet de plus de 2 min avant le combat.
-  L'ordre actuel tient donc la cible ; rien à déplacer dans le prologue.
-- Chasse imposée par les niveaux : environ 50 min (dont 40 entre les niveaux 10 et 17). Prologue fini vers 1 h 50,
-  chapitre 1 vers 2 h 55 (donjons compris). À régler avec l'agent d'équilibrage (récompenses de quêtes ou niveaux demandés).
-- Trajets de plus de 2 min après le combat : vers la capitale (2 à 4 min), Hautépine vers Val d'Aube (17 min, c1_08).
-  Un passeur ou un retour rapide manque.
+- Plus long trajet : 7 min au plus sans les repaires ni le retour ; aujourd'hui moins de 6 min partout.
+
+## Textes du vieux port (pilote, si pas déjà fait)
+`Strings.lua` et `StringsEn.lua` : `ui_tuto_etape_pnj`, `_ville`, `_recolte` (le bandeau lit ces clés).
+- « Haldren se tient à sa forge, à l'est de la place du village. » / "Haldren is at his forge, east of the village square."
+- « La Route du Festival mène à Brèchemoulin, à l'ouest. » / "The Festival Road leads west to Brèchemoulin."
+- « Touche l'invite, puis touche quand le trait est dans la zone claire. » / "Tap the prompt, then tap in the bright zone."
 
 ## À regarder dans Studio
-Carte ouverte (M et menu) coche le tutoriel ; « La prendre en main » coche « Équiper » ; points neufs posés au sol
-(Auréval, Hautépine) ; Haldren et les habitants présents la nuit ; sol partout.
+Carte ouverte coche le tutoriel ; « La prendre en main » coche « Équiper » ; arrivée au Val après la souche (sol,
+message) ; points neufs au sol (Auréval, Hautépine) ; bêtes et arbres de Hautépine posés ; sol partout.
 
 ## Non prouvé
-Services et interfaces Roblox (le test simule les services) ; reprise : le joueur réapparaît au Val d'Aube (position
-non sauvegardée dans le test), donc long retour à pied si c'est aussi le cas en jeu.
+Services et interfaces Roblox (simulés) ; le retour n'est contrôlé que par sa source ; combats réels de 8 à 12 s
+(les chasses dureraient un peu plus, voir `equilibrage.md`, dont les chiffres du chapitre 1 sont dépassés).

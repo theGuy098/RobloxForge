@@ -17,6 +17,7 @@ local TouchLayout = require(Shared.logic.TouchLayout)
 local State = require(script.Parent.Parent.controllers.State)
 local Fissure = require(script.Parent.Fissure)
 local LivingGold = require(script.Parent.LivingGold)
+local LootToast = require(script.Parent.LootToast)
 local PageManager = require(script.Parent.PageManager)
 local RadialMenuView = require(script.Parent.RadialMenuView)
 local Texte = require(script.Parent.Texte)
@@ -48,8 +49,6 @@ local HINT_OPENINGS = 3
 local AVANT_BRAS = (ServerConfig.features :: any).marqueAvantBras == true
 -- Un appui dans les premiers instants de la roue visait encore l'animation : à côté, il ne ferme rien (s).
 local TROP_TOT = 0.08
--- Montée de niveau (arbre de la marque) : durée des trois lignes (s).
-local ANNONCE = 6
 
 local wheels: { [string]: Wheel } = {}
 local state = RadialMenu.closed()
@@ -523,19 +522,7 @@ local function buildPoints(parent: ScreenGui)
 		badge = disc
 	end
 
-	local notice = Theme.label(parent, "", 16, Theme.night.text)
-	notice.Name = "NiveauArbre"
-	notice.AnchorPoint = Vector2.new(0.5, 0)
-	notice.Position = UDim2.new(0.5, 0, 0, 64)
-	notice.Size = UDim2.fromOffset(320, 0)
-	notice.AutomaticSize = Enum.AutomaticSize.Y
-	notice.BackgroundColor3 = Theme.night.panel
-	notice.BackgroundTransparency = 0.3
-	notice.TextXAlignment = Enum.TextXAlignment.Center
-	notice.Visible = false
-
 	local level: number? = nil
-	local seen = 0
 	local function check()
 		local player = State.player
 		if player == nil then
@@ -547,19 +534,10 @@ local function buildPoints(parent: ScreenGui)
 			badge.Visible = points > 0
 		end
 		if level ~= nil and player.level > level and player.converti == true then
-			notice.Text = table.concat({
-				Strings.get("arbre_niveau", player.level),
-				Strings.get("arbre_niveau_stats"),
-				Strings.get("arbre_niveau_point", points),
-			}, "\n")
-			notice.Visible = true
-			seen += 1
-			local mine = seen
-			task.delay(ANNONCE, function()
-				if mine == seen then
-					notice.Visible = false
-				end
-			end)
+			-- Dans la file du butin : aucune fenêtre, aucun bouton, et elle attend qu'une page soit fermée.
+			LootToast.announce(Strings.get("arbre_niveau", player.level))
+			LootToast.announce(Strings.get("arbre_niveau_stats"))
+			LootToast.announce(Strings.get("arbre_niveau_point", points))
 		end
 		level = player.level
 	end

@@ -575,8 +575,7 @@ local function poser(lointain: Lointain, folder: Instance)
 		-- Terrain pas encore écrit, eau, ou quelque chose a été bâti là : on retentera au prochain tour.
 		local ground = groundAt(membre.x, membre.y, membre.z)
 		if
-			ground == nil
-			or obstacle(membre.x, membre.z, ReperesData.degagement, ground, vivant)
+			ground == nil or obstacle(membre.x, membre.z, ReperesData.degagement, ground, vivant)
 		then
 			continue
 		end
@@ -644,8 +643,8 @@ local function preparerRoutes(graine: number, traces: { ReperesMonstres.Trace })
 		region.especes = Routes.especesPretes(zone)
 		-- MonsterService lit le comportement par espèce : on ajoute celles que le Val d'Aube ne connaît pas.
 		for _, id in region.especes do
-			if ReperesData.especes[id] == nil then
-				ReperesData.especes[id] = zone.fiches[id]
+			if (ReperesData.especes :: any)[id] == nil then
+				(ReperesData.especes :: any)[id] = (zone :: any).fiches[id]
 			end
 		end
 		if not zonesRoutes[zone.id] then

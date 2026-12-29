@@ -133,16 +133,20 @@ scene("arbre_niveau", function(w)
 		w.reponses.GetPlayerState = player
 		State.start()
 	end)
-	w.avance(0.5)
+	w.avance(3, 0.15)
 	local annonce = false
 	for _, e in w.controle.affiches(w) do
-		if e.node.Name == "NiveauArbre" then
+		if
+			e.node:IsA("TextLabel")
+			and e.node.Text == string.format(w.texte("arbre_niveau_point"), 1)
+		then
 			annonce = true
 		end
 	end
 	assert(annonce, "pas d'annonce de montée de niveau")
 	assert(w.pages.current() == nil, "une fenêtre s'est ouverte")
 end)
+Scenes.liste[#Scenes.liste].fenetre = false
 
 -- L'achat par appui maintenu : un appui court ne fait rien, un appui long envoie l'identifiant du nœud.
 scene("arbre_achat", function(w)

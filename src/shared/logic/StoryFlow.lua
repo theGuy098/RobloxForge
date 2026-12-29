@@ -189,6 +189,8 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 			and features.repairesSylve == true
 			and Routes.pret("repairesRoute")
 			and Routes.pret("repairesSylve"),
+		-- Auréval : les premières bêtes sont à trois minutes de la Tour, à l'opposé de la suite. Toujours le remplaçant.
+		chasse_aureval = false,
 		-- Bois de Hautépine : la récolte par région, avec la Sylve.
 		bois_loin = features.recolte == true and features.repairesSylve == true,
 	}
