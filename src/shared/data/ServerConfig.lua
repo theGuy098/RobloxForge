@@ -143,6 +143,11 @@ local ServerConfig: ServerConfig = {
 		cuisine = false, -- cuisine et repas (RepasService) : seul le bonus de force agit pour l'instant
 		fauneAmbiance = false, -- petits animaux d'ambiance ; sans leurs modèles, des boîtes et des boules
 		pageUnique = false, -- sac en liste et fiche, un seul bouton (PageListeFiche) : à voir sur téléphone
+		forgeGestes = false, -- forge en cinq gestes : seule façon de faire une arme (ForgeGestesService)
+		arbreMarque = false, -- stats automatiques et arbre de la marque ; la conversion du profil est définitive
+		butinEnAttente = false, -- sac plein : l'équipement gagné est gardé de côté au lieu d'être perdu
+		animMonstres = false, -- poses vivantes des monstres (logic/monstres/poses/Vivant) : à voir en Studio
+		mobilierServices = false, -- meubles 3D autour des repères des services ; demande les modèles importés
 		marqueAvantBras = false, -- marque sur l'avant-bras, caméra aux yeux, carte sortie du sac ; demande interfaceGestures et emotes
 	},
 	kickMessages = {
@@ -315,6 +320,11 @@ ServerConfig.profiles = {
 			"peche",
 			"pageUnique",
 			"marqueAvantBras",
+			"forgeGestes",
+			"arbreMarque",
+			"butinEnAttente",
+			"mobilierServices",
+			"animMonstres",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
 		controllers = PLAYER_CONTROLLERS,

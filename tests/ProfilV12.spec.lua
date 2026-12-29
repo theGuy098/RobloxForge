@@ -188,7 +188,12 @@ return function()
 			local data = schema.default(1000)
 			data.crime.fallen = {
 				l1 = lot({
-					{ kind = "book", id = "b1", count = 1, book = { classId = "disparue", state = "free" } },
+					{
+						kind = "book",
+						id = "b1",
+						count = 1,
+						book = { classId = "disparue", state = "free" },
+					},
 				}),
 			}
 			expect(schema.validate(data)).to.equal(true)

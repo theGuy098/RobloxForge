@@ -215,6 +215,9 @@ end)
 startFeature("guilde", "ServicesVilleService", function()
 	return require(script.services.ServicesVilleService)
 end)
+startFeature("mobilierServices", "MobilierServicesService", function()
+	return require(script.services.MobilierServicesService)
+end)
 startFeature("prison", "PrisonService", function()
 	return require(script.services.PrisonService)
 end)
@@ -279,12 +282,23 @@ end
 service("ProgressionService", function()
 	return require(script.services.ProgressionService)
 end)
+if wanted.ProgressionService then
+	startFeature("arbreMarque", "ArbreService", function()
+		return require(script.services.ArbreService)
+	end)
+end
 service("ClassService", function()
 	return require(script.services.ClassService)
 end)
 service("ForgeService", function()
 	return require(script.services.ForgeService)
 end)
+-- Seule façon de créer une arme quand elle tourne : ForgeService refuse alors les anciens chemins.
+if wanted.ForgeService then
+	startFeature("forgeGestes", "ForgeGestesService", function()
+		return require(script.services.ForgeGestesService)
+	end)
+end
 service("CraftingService", function()
 	return require(script.services.CraftingService)
 end)

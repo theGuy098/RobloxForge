@@ -102,8 +102,14 @@ Notes de branchement : `docs/reprise/branchement/`. État de chaque front : tabl
 | 14 objets tenus, 15 objets d'histoire | | en cours |
 | 16 échanges et meubles sauvegardés | `trade`, `house` | livré ; avant d'allumer `trade`, voir `branchement/echanges_maison.md` |
 
+## Cinquième session du nuage (relance de 15 h 41 UTC, 29 décembre)
+La quatrième session a été coupée : son travail non relu est repris ici (fusion de `claude/orrevane-encours-1229`), sur la même branche et la même pull request n° 3. Aucune autre session active.
+Branchés : `forgeGestes`, `arbreMarque`, `butinEnAttente`, `mobilierServices`, `animMonstres` (éteints ; allumés seulement dans le profil d'essai `tranche`).
+
+**Fronts ouverts, un sous-agent chacun** : sauvegarde 12 ; arbre ; forge et qualité ; meubles des services ; animations des monstres ; objets tenus et objets d'histoire ; sons ; parcours des dix premières minutes ; premier boss (la Cave) ; effets de la cuisine ; petits bugs de `JEU.md` §7 ; écrans sur téléphone ; deux boss d'histoire en 3D ; relecture sauvegarde et objets en double.
+
 ## Prochaine action
-Quatrième session : relire chaque livraison restante, la brancher (fichiers réservés au pilote), lancer les tests sur une copie propre, envoyer. Si elle est coupée : partir de `claude/orrevane-encours-1229`, comparer avec la branche de la pull request, finir les lignes « en cours » du tableau avec leur note de branchement.
+Cinquième session : relire chaque livraison, la brancher, lancer les tests, envoyer. En cas de coupure : partir de `claude/orrevane-encours-1229` (copie de secours) et comparer avec la branche de la pull request.
 
 ---
 # Suivi de la session du PC (repris de `reprise/session-studio`)

@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local GestureTimeline = require(Shared.logic.GestureTimeline)
+local Theme = require(script.Parent.Theme)
 
 local CombatPulse = {}
 
@@ -22,7 +23,7 @@ function CombatPulse.darken(button: GuiObject, on: boolean)
 	if dim == nil then
 		local created = Instance.new("Frame")
 		created.Name = "Dim"
-		created.BackgroundColor3 = Color3.new(0, 0, 0)
+		created.BackgroundColor3 = Theme.night.shade
 		created.BackgroundTransparency = 0.45
 		created.BorderSizePixel = 0
 		created.Size = UDim2.fromScale(1, 1)
@@ -50,7 +51,7 @@ function CombatPulse.flashReady(button: GuiObject)
 	end
 	local shine = Instance.new("Frame")
 	shine.Name = "Ready"
-	shine.BackgroundColor3 = Color3.fromRGB(255, 244, 214)
+	shine.BackgroundColor3 = Theme.night.select
 	shine.BackgroundTransparency = 0.15
 	shine.BorderSizePixel = 0
 	shine.Size = UDim2.fromScale(1, 1)

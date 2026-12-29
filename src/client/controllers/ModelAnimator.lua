@@ -545,8 +545,7 @@ function ModelAnimator.colle(rig: Rig, solY: number, descendre: boolean, complet
 		local ecart = membres - solY
 		if ecart < 0 or descendre then
 			local borne = rig.hauteur * CORRECTION_MAX_COMPLETE
-			rig.correction =
-				math.clamp(rig.correction - ecart * CORRECTION_VITESSE, -borne, borne)
+			rig.correction = math.clamp(rig.correction - ecart * CORRECTION_VITESSE, -borne, borne)
 		end
 		return
 	end
