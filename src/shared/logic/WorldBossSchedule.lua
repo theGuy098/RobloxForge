@@ -173,11 +173,16 @@ local function eventsOf(occurrence: Occurrence, killedAt: number?): { { kind: st
 	return events
 end
 
+local function minutes(seconds: number): string
+	local n = math.ceil(seconds / 60)
+	return if n > 1 then `{n} minutes` else `{n} minute`
+end
+
 local function messageFor(kind: string, def: Def): string
 	if kind == "prealerte" then
-		return `{def.name} apparaîtra dans 10 minutes.`
+		return `{def.name} apparaîtra dans {minutes(WorldBossSchedule.config.prealertSeconds)}.`
 	elseif kind == "alerte" then
-		return `{def.name} apparaîtra dans 1 minute !`
+		return `{def.name} apparaîtra dans {minutes(WorldBossSchedule.config.alertSeconds)} !`
 	elseif kind == "apparition" then
 		return `{def.name} est apparu dans {def.zone} : il restera {windowOf(def) // 60} minutes.`
 	elseif kind == "mort" then

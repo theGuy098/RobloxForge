@@ -3,6 +3,7 @@
 -- sur le relief réel, traces visibles autour des repaires, corps et combat des monstres. Ce service marche seul,
 -- sans WorldService : il crée les monstres, les inscrit à MonsterService (une seule boucle pour tous), fournit
 -- les cibles du combat et verse les récompenses par les services existants (butin, expérience, faits de jeu).
+-- Les monstres vont dans Workspace.Greybox, le seul dossier que le client regarde (visuels, combat, barre de boss).
 -- Sortie du village : aucun monstre dans le village ni à moins de 150 studs du point d'arrivée.
 
 local Players = game:GetService("Players")
@@ -21,23 +22,25 @@ local DungeonLedger = require(Shared.logic.DungeonLedger)
 local Reapparition = require(Shared.data.donjons.Reapparition)
 local ReperesData = require(Shared.data.ReperesMonstresData)
 local ReperesMonstres = require(Shared.logic.ReperesMonstres)
+local Activite = require(Shared.logic.ReperesMonstresActivite)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Veille = require(Shared.logic.MonsterAIVeille)
 local Spawning = require(Shared.logic.Spawning)
 local AuditLog = require(script.Parent.AuditLog)
 local CombatService = require(script.Parent.CombatService)
 local GameEvents = require(script.Parent.GameEvents)
 local LootService = require(script.Parent.LootService)
+local MonsterModelService = require(script.Parent.MonsterModelService)
 local MonsterService = require(script.Parent.MonsterService)
 local ProgressionService = require(script.Parent.ProgressionService)
 
 type Monster = MonsterService.Monster
 
-local FOLDER_MONSTERS = "MonstresVal"
+local FOLDER_MONSTERS = "Greybox" -- partagé avec les donjons : on n'y détruit que nos monstres
 local FOLDER_TRACES = "TracesMonstres"
-local RESPAWN_SECONDS = 45 -- délai d'un monstre ordinaire avant de revenir (jamais sous les yeux)
-local TRACE_SHOW = 220 -- studs : on pose les traces autour d'un joueur
-local TRACE_HIDE = 300 -- studs : on les retire au-delà
-local TRACE_PERIOD = 2 -- s
+local REGLAGES = ReperesData.reglages
+-- Modèles déjà posés dans la place : pour ces espèces, rien à télécharger.
+local PLACE_TEMPLATES = "MonsterVisuals"
 local TRACE_CELL = 128
 local OBSTACLE_MIN_SIZE = 1.2 -- studs : en dessous, une pièce n'est pas un obstacle (herbe, fleurs)
 local MIN_SPECIES_SIZE, MAX_SPECIES_SIZE = 2, 16
@@ -49,6 +52,12 @@ local reader: ReperesMonstres.Reader
 local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
 local random = Random.new()
 local running = false
+-- Change à chaque arrêt : les boucles d'un ancien démarrage s'arrêtent même si le service est relancé.
+local generation = 0
+-- Posés une seule fois, ils survivent à un arrêt.
+local zonesPosees = false
+local ciblesBranchees = false
+local traceFolder: Folder? = nil
 local repaires: { ReperesMonstres.Repaire } = {}
 local ledgers: { [Monster]: DungeonLedger.Ledger } = {}
 
@@ -224,7 +233,7 @@ local function kill(monster: Monster, player: Player)
 	MonsterService.reset(monster)
 	setVisible(monster.part, false)
 	local delay = Reapparition.bosses[monster.vfxId]
-	delay = if monster.body.boss then (delay or Reapparition.default) else RESPAWN_SECONDS
+	delay = if monster.body.boss then (delay or Reapparition.default) else REGLAGES.reapparition
 	MonsterService.respawnWhenUnseen(monster, delay, function()
 		monster.health = monster.maxHealth
 		setVisible(monster.part, true)
@@ -416,8 +425,9 @@ local function streamTraces(folder: Folder, list: { ReperesMonstres.Trace })
 	end
 	Veille.reconstruire(index, items)
 	local shown: { [ReperesMonstres.Trace]: Model } = {}
+	local mine = generation
 	task.spawn(function()
-		while running do
+		while running and mine == generation do
 			local points: { Veille.Point } = {}
 			for _, player in Players:GetPlayers() do
 				local root = player.Character
@@ -428,7 +438,7 @@ local function streamTraces(folder: Folder, list: { ReperesMonstres.Trace })
 				end
 			end
 			local wanted: { [ReperesMonstres.Trace]: boolean } = {}
-			for _, key in Veille.proches(index, points, TRACE_SHOW) do
+			for _, key in Veille.proches(index, points, REGLAGES.traceMontre) do
 				wanted[key :: ReperesMonstres.Trace] = true
 			end
 			for trace in wanted do
@@ -442,8 +452,8 @@ local function streamTraces(folder: Folder, list: { ReperesMonstres.Trace })
 					end
 				end
 			end
-			-- Retrait : au-delà de TRACE_HIDE de tout joueur.
-			local far = Veille.proches(index, points, TRACE_HIDE)
+			-- Retrait : au-delà de traceCache de tout joueur.
+			local far = Veille.proches(index, points, REGLAGES.traceCache)
 			local near: { [any]: boolean } = {}
 			for _, key in far do
 				near[key] = true
@@ -454,10 +464,60 @@ local function streamTraces(folder: Folder, list: { ReperesMonstres.Trace })
 					shown[trace] = nil
 				end
 			end
-			task.wait(TRACE_PERIOD)
+			task.wait(REGLAGES.tracePeriode)
 		end
 		for _, model in shown do
 			model:Destroy()
+		end
+	end)
+end
+
+-- ---------------------------------------------------------------------------------------------------------
+-- Modèles 3D (drapeau monsterModels) : on signale les espèces proches d'un joueur, puis on publie le modèle chargé.
+
+local function joueursProches(): { Activite.Point }
+	local points: { Activite.Point } = {}
+	for _, player in Players:GetPlayers() do
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if root then
+			local p = (root :: BasePart).Position
+			table.insert(points, { x = p.X, z = p.Z })
+		end
+	end
+	return points
+end
+
+local function signalerActivite()
+	local liste: { Activite.Monstre } = {}
+	for _, monster in monsters do
+		local p = monster.part.Position
+		table.insert(liste, { x = p.X, z = p.Z, espece = monster.vfxId })
+	end
+	local especes = Activite.especes(joueursProches(), liste, REGLAGES.modeleDistance)
+	local gabarits = ReplicatedStorage:FindFirstChild(PLACE_TEMPLATES)
+	for espece in especes do
+		-- Le modèle de la place (articulé) reste préféré ; un modèle déjà publié n'a plus à être chargé.
+		if
+			(gabarits and gabarits:FindFirstChild(espece)) or MonsterModelService.publier(espece)
+		then
+			especes[espece] = nil
+		end
+	end
+	MonsterModelService.definirActivite({ zones = {}, especes = especes })
+end
+
+local function streamModeles()
+	local mine = generation
+	task.spawn(function()
+		while running and mine == generation do
+			local ok, erreur = pcall(function(): any
+				signalerActivite()
+				return nil
+			end)
+			if not ok then
+				warn(`[ReperesMonstresService] modèles : {tostring(erreur)}`)
+			end
+			task.wait(REGLAGES.modelePeriode)
 		end
 	end)
 end
@@ -480,15 +540,18 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	running = true
 	reader = CarteRelief.new(Carte :: any) :: any
 
-	for _, village in region.villages do
-		MonsterService.addSafeZone(village.x, village.z, village.r)
-	end
-	for _, arrival in region.arrivees do
-		MonsterService.addSafeZone(
-			arrival.x,
-			arrival.z,
-			math.max(arrival.r, ReperesData.arriveeLibre)
-		)
+	if not zonesPosees then
+		zonesPosees = true
+		for _, village in region.villages do
+			MonsterService.addSafeZone(village.x, village.z, village.r)
+		end
+		for _, arrival in region.arrivees do
+			MonsterService.addSafeZone(
+				arrival.x,
+				arrival.z,
+				math.max(arrival.r, ReperesData.arriveeLibre)
+			)
+		end
 	end
 
 	local placed = ReperesMonstres.placer(
@@ -501,7 +564,8 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	)
 	repaires = placed
 
-	local folder = Instance.new("Folder")
+	local existant = Workspace:FindFirstChild(FOLDER_MONSTERS)
+	local folder: Instance = existant or Instance.new("Folder")
 	folder.Name = FOLDER_MONSTERS
 	local traces: { ReperesMonstres.Trace } = {}
 	for _, repaire in placed do
@@ -530,13 +594,20 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	end
 	folder.Parent = Workspace
 
-	CombatService.registerFoes(foes)
+	if not ciblesBranchees then
+		ciblesBranchees = true
+		CombatService.registerFoes(foes)
+	end
 	MonsterService.register(monsters, refreshAttributes)
 
-	local traceFolder = Instance.new("Folder")
-	traceFolder.Name = FOLDER_TRACES
-	traceFolder.Parent = Workspace
-	streamTraces(traceFolder, traces)
+	local marques = Instance.new("Folder")
+	marques.Name = FOLDER_TRACES
+	marques.Parent = Workspace
+	traceFolder = marques
+	streamTraces(marques, traces)
+	if ServerConfig.features.monsterModels then
+		streamModeles()
+	end
 	AuditLog.record(
 		"monstres_val_ready",
 		{ repaires = #placed, monstres = #monsters, traces = #traces }
@@ -544,8 +615,26 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	return placed
 end
 
+-- Arrête tout : monstres, traces et demandes de modèles. La liste reste la même table (MonsterService la garde).
 function ReperesMonstresService.stop()
+	if not running then
+		return
+	end
 	running = false
+	generation += 1
+	for _, monster in monsters do
+		MonsterService.reset(monster) -- annule l'attaque en cours et son marqueur au sol
+		monster.health = 0 -- plus une cible ; une réapparition en attente est abandonnée avec le corps
+		monster.part:Destroy()
+	end
+	table.clear(monsters)
+	table.clear(ledgers)
+	repaires = {}
+	if traceFolder then
+		traceFolder:Destroy()
+		traceFolder = nil
+	end
+	MonsterModelService.definirActivite({ zones = {}, especes = {} })
 end
 
 return ReperesMonstresService

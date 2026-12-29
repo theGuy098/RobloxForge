@@ -707,6 +707,10 @@ EmoteData.phrases = {
 	{ id = "danger", textKey = "interfaces_phrase_danger", emote = "montrer" },
 	{ id = "bravo", textKey = "interfaces_phrase_bravo", emote = "applaudir" },
 	{ id = "pardon", textKey = "interfaces_phrase_pardon", emote = "reverence" },
+	{ id = "soigneur", textKey = "interfaces_phrase_soigneur" },
+	{ id = "groupe", textKey = "interfaces_phrase_groupe", emote = "salut" },
+	{ id = "vends", textKey = "interfaces_phrase_vends" },
+	{ id = "echange", textKey = "interfaces_phrase_echange" },
 } :: { { id: string, textKey: string, emote: string? } }
 
 -- Durée d'une bulle (s).

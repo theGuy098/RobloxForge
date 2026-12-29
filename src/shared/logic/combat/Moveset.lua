@@ -198,7 +198,7 @@ function Moveset.brick(categoryId: string, name: string, params: { [string]: any
 
 	local brick = Bricks.build(moveset.family, name, full)
 	local duration = brick.duration
-	local cancelAt = duration * 0.85
+	local cancelAt = duration * Balance.skill.cancelAt
 	local trail = nil
 	if MELEE[moveset.family] then
 		local first = if brick.hits[1] then brick.hits[1].t else duration * 0.3

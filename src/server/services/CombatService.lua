@@ -13,6 +13,7 @@ local ArmorDefense = require(Shared.logic.ArmorDefense)
 local Attaques = require(Shared.logic.monstres.Attaques)
 local SkillData = require(Shared.data.SkillData)
 local SkillTargeting = require(Shared.logic.SkillTargeting)
+local Soin = require(Shared.logic.combat.Soin)
 local Skills = require(Shared.logic.Skills)
 local VfxRules = require(Shared.logic.VfxRules)
 local ProgressionService = require(script.Parent.ProgressionService)
@@ -110,6 +111,12 @@ local function signalled(foe: Foe): Foe
 	return copy
 end
 
+-- Annonce que le prochain dégât sur cette cible vient d'un effet dans la durée, pas d'un coup :
+-- il n'interrompt pas l'attaque du monstre.
+function CombatService.pulse(foe: Foe)
+	pulses[foe.effects] = "pulsation"
+end
+
 -- `attacker` : le joueur qui frappe. Sans lui, seuls les monstres sont renvoyés.
 function CombatService.foesNear(position: Vector3, radius: number, attacker: Player?): { Foe }
 	local list: { Foe } = {}
@@ -170,7 +177,7 @@ function CombatService.heal(player: Player, humanoid: Humanoid, units: number)
 	end
 	local amount =
 		SkillTargeting.toHealth(units, CombatService.healthPool(player), humanoid.MaxHealth)
-	humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + amount)
+	humanoid.Health = Soin.vie(humanoid.Health, humanoid.MaxHealth, amount)
 end
 
 local function armorVfx(humanoid: Humanoid, event: string)

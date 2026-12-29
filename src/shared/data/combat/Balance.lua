@@ -158,13 +158,27 @@ local Balance = {
 	sheathe = { after = 12, delay = 0.22 },
 	-- Réaction affichée selon la part de vie perdue d'un coup.
 	reaction = { light = 0.005, heavy = 0.12, knockback = 0.25 },
-	skill = { cooldown = 9, total = 3.2 },
+	-- cancelAt : marqueur d'annulation des briques de capacité, plus tardif que celui du combo.
+	skill = { cooldown = 9, total = 3.2, cancelAt = 0.85 },
 	ultimate = { cooldown = 40, total = 9 },
 	critical = { chance = 0.12, multiplier = 1.5 },
 	projectileSpeed = { arrow = 170, bolt = 210, magic = 110 },
 	aimAssist = 1.5, -- marge autour de la silhouette du monstre sous le viseur (studs)
 	rangedBonus = 1.15, -- dégâts des attaques normales à distance
 	surpriseMultiplier = 2, -- tir à distance sur un monstre qui n'a pas engagé le combat
+
+	-- Statut posé par le finisher, par catégorie d'arme (drapeau `statuts`). Les dégâts en pourcentage
+	-- de StatusData portent sur une vie de référence de `referenceHits` coups de base.
+	statuses = {
+		referenceHits = 12,
+		categories = {
+			batons_feu = "brulure",
+			batons_givre = "gel",
+			batons_damnes = "poison",
+			dagues = "saignement",
+			haches = "saignement",
+		} :: { [string]: string },
+	},
 
 	categories = categories,
 

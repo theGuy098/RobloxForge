@@ -128,6 +128,10 @@ local ServerConfig: ServerConfig = {
 		prison = false, -- peine, travail, évasion : attend les pièces étiquetées dans le monde
 		mentor = false, -- maître et apprenti (plan §17, champ mentor) : sans écran pour l'instant
 		water = false, -- nappes d'eau : courant, écume, éclats (EauController)
+		verrouillage = false, -- bouton tactile de visée verrouillée : à voir sur téléphone
+		statuts = false, -- brûlure, gel, poison, saignement posés par les finishers : à régler en Studio
+		postesValDAube = false, -- repères invisibles : forge, atelier, boutique, livres, feu du Val d'Aube
+		monstresVal = false, -- les 8 monstres du Val d'Aube (ReperesMonstresService) : à voir en Studio
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",

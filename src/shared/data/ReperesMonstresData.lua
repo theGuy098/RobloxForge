@@ -82,6 +82,16 @@ ReperesMonstresData.degagement = 3.5
 -- Tentatives par repaire avant d'y renoncer.
 ReperesMonstresData.essais = 220
 
+-- Réglages du service (server/services/ReperesMonstresService). Durées en secondes, distances en studs.
+ReperesMonstresData.reglages = {
+	reapparition = 45, -- un monstre ordinaire revient après ce délai (jamais sous les yeux)
+	traceMontre = 220, -- on pose les traces autour d'un joueur
+	traceCache = 300, -- on les retire au-delà
+	tracePeriode = 2,
+	modeleDistance = 300, -- sous cette distance, le modèle 3D de l'espèce est demandé
+	modelePeriode = 5,
+}
+
 ReperesMonstresData.regions = {
 	val_d_aube = {
 		id = "val_d_aube",

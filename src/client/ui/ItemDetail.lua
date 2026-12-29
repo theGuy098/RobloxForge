@@ -291,7 +291,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		head,
 		Strings.get("item_rarity_" .. iconRarity),
 		17,
-		RarityFrame.color(iconRarity)
+		RarityFrame.textColor(iconRarity)
 	)
 	rarityLabel.Font = Theme.fonts.title
 	rarityLabel.Position = UDim2.fromOffset(100, 56)

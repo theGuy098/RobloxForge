@@ -12,6 +12,7 @@ local Market = require(Shared.logic.Market)
 local MarketData = require(Shared.data.MarketData)
 local Strings = require(Shared.data.Strings)
 local Texts = require(Shared.data.MarketStrings)
+local TextsEn = require(Shared.data.MarketStringsEn)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local ItemIcon = require(script.Parent.Parent.ItemIcon)
@@ -25,37 +26,37 @@ local MarketPage = {}
 local CHIP_HEIGHT = if PageManager.touch then Theme.touchSize else 34
 
 local TABS = {
-	{ "sell", "Ventes" },
-	{ "buy", "Achats" },
-	{ "inventory", "Mon inventaire" },
-	{ "orders", "Mes annonces" },
-	{ "deposit", "Dépôt" },
+	{ "sell", "interfaces_marche_onglet_ventes" },
+	{ "buy", "interfaces_marche_onglet_achats" },
+	{ "inventory", "interfaces_marche_onglet_inventaire" },
+	{ "orders", "interfaces_marche_onglet_annonces" },
+	{ "deposit", "interfaces_marche_onglet_depot" },
 }
 local MAIN_FILTERS = {
-	{ "equipment", "Équipement" },
-	{ "consumable", "Consommables" },
-	{ "book", "Livres" },
-	{ "material", "Matériaux" },
+	{ "equipment", "interfaces_marche_filtre_equipement" },
+	{ "consumable", "interfaces_marche_filtre_consommables" },
+	{ "book", "interfaces_marche_filtre_livres" },
+	{ "material", "interfaces_marche_filtre_materiaux" },
 }
 local CATEGORY_NAMES = {
-	{ "epees", "Épées" },
-	{ "haches", "Haches" },
-	{ "lances", "Lances" },
-	{ "dagues", "Dagues" },
-	{ "arcs", "Arcs" },
-	{ "arbaletes", "Arbalètes" },
-	{ "masses", "Masses" },
-	{ "fleaux", "Fléaux" },
-	{ "batons_feu", "Bâtons de feu" },
-	{ "batons_givre", "Bâtons de givre" },
-	{ "batons_lumiere", "Bâtons de lumière" },
-	{ "batons_damnes", "Bâtons damnés" },
+	{ "epees", "category_epees" },
+	{ "haches", "category_haches" },
+	{ "lances", "category_lances" },
+	{ "dagues", "category_dagues" },
+	{ "arcs", "category_arcs" },
+	{ "arbaletes", "category_arbaletes" },
+	{ "masses", "category_masses" },
+	{ "fleaux", "category_fleaux" },
+	{ "batons_feu", "category_batons_feu" },
+	{ "batons_givre", "category_batons_givre" },
+	{ "batons_lumiere", "category_batons_lumiere" },
+	{ "batons_damnes", "category_batons_damnes" },
 }
 local RARITIES = {
-	{ "commun", "Commun" },
-	{ "rare", "Rare" },
-	{ "epique", "Épique" },
-	{ "legendaire", "Légendaire" },
+	{ "commun", "item_rarity_commun" },
+	{ "rare", "item_rarity_rare" },
+	{ "epique", "item_rarity_epique" },
+	{ "legendaire", "item_rarity_legendaire" },
 }
 local LEVEL_BANDS: { { any } } = {
 	{ "10-100", 1, 100 },
@@ -64,9 +65,9 @@ local LEVEL_BANDS: { { any } } = {
 	{ "310+", 301, 99999 },
 }
 local SORTS = {
-	{ "price_asc", "Prix ↑" },
-	{ "price_desc", "Prix ↓" },
-	{ "recent", "Récent" },
+	{ "price_asc", "interfaces_marche_tri_prix_haut" },
+	{ "price_desc", "interfaces_marche_tri_prix_bas" },
+	{ "recent", "interfaces_marche_tri_recent" },
 }
 
 local categoryOf: { [string]: string } = {}
@@ -90,6 +91,14 @@ local band: number? = nil
 local sort = "price_asc"
 local filtersOpen = false
 local nextOrder = 0
+
+-- Messages partagés du marché (data/MarketStrings) : en anglais, la table voisine MarketStringsEn.
+local function texte(key: string, ...: any): string
+	if Strings.getLanguage() == "en" and TextsEn[key] ~= nil then
+		return string.format(TextsEn[key], ...)
+	end
+	return Texts.get(key, ...)
+end
 
 local function refresh()
 	if PageManager.current() == "market" then
@@ -115,7 +124,7 @@ local function send(success: ((extra: any) -> string)?, remote: string, ...: any
 		local ok, result = RemoteClient.invoke(remote, table.unpack(args, 1, args.n))
 		busy = false
 		if not ok then
-			message = Texts.get("err_generic")
+			message = texte("err_generic")
 		else
 			snapshot = result.state
 			if result.ok then
@@ -123,7 +132,7 @@ local function send(success: ((extra: any) -> string)?, remote: string, ...: any
 				selected = nil
 			else
 				local key = "err_" .. tostring(result.reason)
-				message = Texts.get(if Texts.has(key) then key else "err_generic")
+				message = texte(if Texts.has(key) then key else "err_generic")
 			end
 		end
 		refresh()
@@ -141,9 +150,9 @@ local function nameOf(itemKey: string, detail: any): string
 	elseif kind == "consumable" then
 		return Strings.get("consumable_" .. (id :: string))
 	elseif kind == "book" and detail ~= nil then
-		return Texts.get("book_name", Strings.get("class_" .. detail.classId))
+		return texte("book_name", Strings.get("class_" .. detail.classId))
 	elseif kind == "item" and detail ~= nil then
-		local text = Texts.get(
+		local text = texte(
 			"item_name",
 			if ArmorData.byId[detail.defId]
 				then ArmorData.byId[detail.defId].name
@@ -151,7 +160,7 @@ local function nameOf(itemKey: string, detail: any): string
 			Strings.get("item_rarity_" .. detail.rarity),
 			detail.itemLevel
 		)
-		return if detail.damaged then text .. Texts.get("item_damaged") else text
+		return if detail.damaged then text .. texte("item_damaged") else text
 	end
 	return itemKey
 end
@@ -249,7 +258,8 @@ local function chips(
 		local active = entry[1] == current
 		local button = Theme.button(
 			line,
-			entry[2],
+			-- Les tranches de niveau sont des nombres, pas des clés.
+			if Strings.has(entry[2]) then Strings.get(entry[2]) else entry[2],
 			if active then Theme.colors.good else Theme.colors.accent,
 			UDim2.new(1 / count, -Theme.gap, 1, 0)
 		)
@@ -396,7 +406,7 @@ local function toggle(id: string, startQuantity: number, startPrice: number)
 end
 
 local function traded(extra: any): string
-	return Texts.get(if extra.posted then "done_posted" else "done_filled", extra.filled)
+	return texte(if extra.posted then "done_posted" else "done_filled", extra.filled)
 end
 
 -- Barre d'outils : recherche, bouton Filtres, tri.
@@ -409,7 +419,7 @@ local function toolbar(content: Instance)
 	box.Size = UDim2.new(0.5, -Theme.gap, 1, 0)
 	box.BackgroundColor3 = Theme.colors.panelAlt
 	box.TextColor3 = Theme.colors.text
-	box.PlaceholderText = "Rechercher…"
+	box.PlaceholderText = Strings.get("interfaces_marche_rechercher")
 	box.PlaceholderColor3 = Theme.colors.muted
 	box.Font = Theme.fonts.body
 	box.TextSize = 17
@@ -422,15 +432,17 @@ local function toolbar(content: Instance)
 		search = box.Text
 		refresh()
 	end)
-	local sortLabel = "Tri"
+	local sortLabel = Strings.get("interfaces_marche_tri")
 	for _, entry in SORTS do
 		if entry[1] == sort then
-			sortLabel = entry[2]
+			sortLabel = Strings.get(entry[2])
 		end
 	end
 	local filters = Theme.button(
 		line,
-		if filtersOpen then "Filtres ▲" else "Filtres ▼",
+		if filtersOpen
+			then Strings.get("interfaces_marche_filtres_ouverts")
+			else Strings.get("interfaces_marche_filtres_fermes"),
 		Theme.colors.accent,
 		UDim2.new(0.25, -Theme.gap, 1, 0)
 	)
@@ -465,7 +477,10 @@ local function filterPanel(content: Instance)
 	if main == "equipment" then
 		chips(
 			content,
-			{ { "weapon", "Armes" }, { "armor", "Armures (bientôt)" } },
+			{
+				{ "weapon", "interfaces_marche_filtre_armes" },
+				{ "armor", "interfaces_marche_filtre_armures" },
+			},
 			sub,
 			function(value)
 				sub = value
@@ -508,7 +523,7 @@ local function sellListings(content: Instance, state: any)
 		return entry.unitPrice
 	end)
 	if #rows == 0 then
-		note(content, "Aucune vente ne correspond.")
+		note(content, Strings.get("interfaces_marche_aucune_vente"))
 	end
 	for _, row in rows do
 		local listing = row.entry
@@ -516,22 +531,28 @@ local function sellListings(content: Instance, state: any)
 		local key = "L" .. listing.id
 		local text = row.name
 			.. "\n"
-			.. "x"
-			.. listing.remaining
-			.. " · "
-			.. listing.unitPrice
-			.. " écus"
+			.. Strings.get("interfaces_marche_ligne_vente", listing.remaining, listing.unitPrice)
 		if listing.owner then
-			entryRow(content, text .. " · ma vente", "Retirer", Theme.colors.bad, function()
-				send(function()
-					return "Annonce retirée."
-				end, "MarketCancel", listing.id)
-			end, listing.itemKey, listing.detail)
+			entryRow(
+				content,
+				Strings.get("interfaces_marche_ma_vente", text),
+				Strings.get("interfaces_marche_retirer"),
+				Theme.colors.bad,
+				function()
+					send(function()
+						return Strings.get("interfaces_marche_annonce_retiree")
+					end, "MarketCancel", listing.id)
+				end,
+				listing.itemKey,
+				listing.detail
+			)
 		else
 			entryRow(
 				content,
 				text,
-				if selected == key then "Fermer" else "Acheter",
+				if selected == key
+					then Strings.get("interfaces_marche_fermer")
+					else Strings.get("interfaces_marche_acheter"),
 				Theme.colors.good,
 				function()
 					toggle(key, 1, listing.unitPrice)
@@ -542,14 +563,24 @@ local function sellListings(content: Instance, state: any)
 		end
 		if selected == key and not listing.owner then
 			if not unique then
-				stepper(content, "Quantité", quantity, listing.remaining, function(n)
-					quantity = n
-				end)
+				stepper(
+					content,
+					Strings.get("interfaces_marche_quantite"),
+					quantity,
+					listing.remaining,
+					function(n)
+						quantity = n
+					end
+				)
 			end
 			local count = if unique then 1 else quantity
 			buttonRow(content, {
 				{
-					"Acheter " .. count .. " · " .. count * listing.unitPrice .. " écus",
+					Strings.get(
+						"interfaces_marche_acheter_total",
+						count,
+						count * listing.unitPrice
+					),
 					Theme.colors.good,
 					function()
 						send(
@@ -579,7 +610,7 @@ local function buyListings(content: Instance, state: any)
 		return entry.unitPrice
 	end)
 	if #rows == 0 then
-		note(content, "Aucun achat ne correspond.")
+		note(content, Strings.get("interfaces_marche_aucun_achat"))
 	end
 	for _, row in rows do
 		local listing = row.entry
@@ -587,22 +618,28 @@ local function buyListings(content: Instance, state: any)
 		local key = "B" .. listing.id
 		local text = row.name
 			.. "\n"
-			.. "demande x"
-			.. listing.remaining
-			.. " · "
-			.. listing.unitPrice
-			.. " écus"
+			.. Strings.get("interfaces_marche_ligne_demande", listing.remaining, listing.unitPrice)
 		if listing.owner then
-			entryRow(content, text .. " · ma demande", "Retirer", Theme.colors.bad, function()
-				send(function()
-					return "Demande retirée."
-				end, "MarketCancel", listing.id)
-			end, listing.itemKey, listing.detail)
+			entryRow(
+				content,
+				Strings.get("interfaces_marche_ma_demande", text),
+				Strings.get("interfaces_marche_retirer"),
+				Theme.colors.bad,
+				function()
+					send(function()
+						return Strings.get("interfaces_marche_demande_retiree")
+					end, "MarketCancel", listing.id)
+				end,
+				listing.itemKey,
+				listing.detail
+			)
 		else
 			entryRow(
 				content,
 				text,
-				if selected == key then "Fermer" else "Vendre",
+				if selected == key
+					then Strings.get("interfaces_marche_fermer")
+					else Strings.get("interfaces_marche_vendre"),
 				Theme.colors.accent,
 				function()
 					toggle(key, 1, listing.unitPrice)
@@ -613,14 +650,20 @@ local function buyListings(content: Instance, state: any)
 		end
 		if selected == key and not listing.owner then
 			if not unique then
-				stepper(content, "Quantité", quantity, listing.remaining, function(n)
-					quantity = n
-				end)
+				stepper(
+					content,
+					Strings.get("interfaces_marche_quantite"),
+					quantity,
+					listing.remaining,
+					function(n)
+						quantity = n
+					end
+				)
 			end
 			local count = if unique then 1 else quantity
 			buttonRow(content, {
 				{
-					"Vendre " .. count .. " · " .. count * listing.unitPrice .. " écus",
+					Strings.get("interfaces_marche_vendre_total", count, count * listing.unitPrice),
 					Theme.colors.accent,
 					function()
 						send(
@@ -641,7 +684,7 @@ end
 -- Mon inventaire : mettre en vente ou vendre tout de suite.
 local function inventoryTab(content: Instance, state: any)
 	if #state.inventory == 0 then
-		note(content, "Ton inventaire marchand est vide.")
+		note(content, Strings.get("interfaces_marche_inventaire_vide"))
 		return
 	end
 	local taxRate, feeRate = rules.rates(state.classId, state.vip)
@@ -649,20 +692,22 @@ local function inventoryTab(content: Instance, state: any)
 		return entry.bestSell or entry.bestBuy or 10
 	end)
 	if #rows == 0 then
-		note(content, "Aucun objet ne correspond.")
+		note(content, Strings.get("interfaces_marche_aucun_objet"))
 	end
 	for _, row in rows do
 		local owned = row.entry
 		local unique = kindOf(owned.itemKey) == "item" or kindOf(owned.itemKey) == "book"
 		local key = "I" .. owned.itemKey
-		local text = row.name .. "\n" .. "possédé : " .. owned.count
+		local text = row.name .. "\n" .. Strings.get("interfaces_marche_possede", owned.count)
 		if owned.buyQuantity > 0 then
-			text ..= " · demande " .. owned.bestBuy .. " écus"
+			text ..= Strings.get("interfaces_marche_demande_prix", owned.bestBuy)
 		end
 		entryRow(
 			content,
 			text,
-			if selected == key then "Fermer" else "Vendre",
+			if selected == key
+				then Strings.get("interfaces_marche_fermer")
+				else Strings.get("interfaces_marche_vendre"),
 			Theme.colors.accent,
 			function()
 				toggle(key, owned.count, owned.bestSell or owned.bestBuy or 10)
@@ -673,17 +718,29 @@ local function inventoryTab(content: Instance, state: any)
 		if selected == key then
 			if not unique and owned.count > 1 then
 				quantity = math.min(quantity, owned.count)
-				stepper(content, "Quantité", quantity, owned.count, function(n)
-					quantity = n
-				end)
+				stepper(
+					content,
+					Strings.get("interfaces_marche_quantite"),
+					quantity,
+					owned.count,
+					function(n)
+						quantity = n
+					end
+				)
 			end
-			stepper(content, "Prix unitaire", price, MarketData.maxUnitPrice, function(n)
-				price = n
-			end)
+			stepper(
+				content,
+				Strings.get("interfaces_marche_prix_unitaire"),
+				price,
+				MarketData.maxUnitPrice,
+				function(n)
+					price = n
+				end
+			)
 			local count = if unique then 1 else quantity
 			note(
 				content,
-				Texts.get(
+				texte(
 					"sell_hint",
 					rules.listingFee(count * price, feeRate),
 					math.floor(taxRate * 100 + 0.5)
@@ -691,7 +748,7 @@ local function inventoryTab(content: Instance, state: any)
 			)
 			local actions: { { any } } = {
 				{
-					"Mettre en vente",
+					Strings.get("interfaces_marche_mettre_en_vente"),
 					Theme.colors.accent,
 					function()
 						send(traded, "MarketTrade", "sell", owned.itemKey, count, price)
@@ -700,7 +757,7 @@ local function inventoryTab(content: Instance, state: any)
 			}
 			if owned.buyQuantity > 0 then
 				table.insert(actions, {
-					"Vendre à " .. owned.bestBuy,
+					Strings.get("interfaces_marche_vendre_a", owned.bestBuy) :: any,
 					Theme.colors.good,
 					function()
 						send(traded, "MarketTrade", "sellNow", owned.itemKey, count, owned.bestBuy)
@@ -713,25 +770,25 @@ local function inventoryTab(content: Instance, state: any)
 end
 
 local function ordersTab(content: Instance, state: any)
-	note(content, Texts.get("orders_count", state.orderCount, state.maxOrders))
+	note(content, texte("orders_count", state.orderCount, state.maxOrders))
 	if #state.orders == 0 then
-		note(content, Texts.get("orders_empty"))
+		note(content, texte("orders_empty"))
 	end
 	for _, order in state.orders do
 		entryRow(
 			content,
-			Texts.get(
+			texte(
 				if order.side == "sell" then "order_sell" else "order_buy",
 				nameOf(order.itemKey, order.detail),
 				order.remaining,
 				order.unitPrice,
 				math.ceil(order.expiresIn / 3600)
 			),
-			Texts.get("cancel"),
+			texte("cancel"),
 			Theme.colors.bad,
 			function()
 				send(function()
-					return Texts.get("done_cancel")
+					return texte("done_cancel")
 				end, "MarketCancel", order.id)
 			end,
 			order.itemKey,
@@ -741,19 +798,19 @@ local function ordersTab(content: Instance, state: any)
 end
 
 local function claimed(): string
-	return Texts.get("done_claim")
+	return texte("done_claim")
 end
 
 local function depositTab(content: Instance, state: any)
 	if state.depositEcus == 0 and #state.deposit == 0 then
-		note(content, Texts.get("deposit_empty"))
+		note(content, texte("deposit_empty"))
 		return
 	end
 	if state.depositEcus > 0 then
 		entryRow(
 			content,
-			Texts.get("deposit_ecus", state.depositEcus),
-			Texts.get("take_ecus"),
+			texte("deposit_ecus", state.depositEcus),
+			texte("take_ecus"),
 			Theme.colors.good,
 			function()
 				send(claimed, "MarketClaimEcus")
@@ -765,8 +822,8 @@ local function depositTab(content: Instance, state: any)
 		if stored.acceptable > 0 then
 			entryRow(
 				content,
-				Texts.get("deposit_goods", name, stored.count),
-				Texts.get("take", stored.acceptable),
+				texte("deposit_goods", name, stored.count),
+				texte("take", stored.acceptable),
 				Theme.colors.good,
 				function()
 					send(claimed, "MarketClaimGoods", stored.itemKey, stored.acceptable)
@@ -775,7 +832,7 @@ local function depositTab(content: Instance, state: any)
 				stored.detail
 			)
 		else
-			note(content, Texts.get("deposit_heavy", name, stored.count))
+			note(content, texte("deposit_heavy", name, stored.count))
 		end
 	end
 end
@@ -797,26 +854,20 @@ function MarketPage.build(content: ScrollingFrame)
 		PageManager.stateCard(
 			content,
 			"loading",
-			Texts.get("loading"),
+			texte("loading"),
 			Strings.get("ui_etat_chargement_indice")
 		)
 		return
 	end
 	if not state.inCity then
-		PageManager.stateCard(content, "error", Texts.get("not_in_city"), nil, 1)
-		buttonRow(content, { { Texts.get("retry"), Theme.colors.accent, fetch } })
+		PageManager.stateCard(content, "error", texte("not_in_city"), nil, 1)
+		buttonRow(content, { { texte("retry"), Theme.colors.accent, fetch } })
 		return
 	end
 	local header = place(
 		Theme.title(
 			content,
-			Texts.get(
-				"header",
-				Texts.get("city_" .. state.cityId),
-				state.ecus,
-				state.load,
-				state.capacity
-			)
+			texte("header", texte("city_" .. state.cityId), state.ecus, state.load, state.capacity)
 		)
 	)
 	header.TextSize = 20
@@ -825,10 +876,10 @@ function MarketPage.build(content: ScrollingFrame)
 	end
 
 	local tabs: { { any } } = {}
-	for index, entry in TABS do
+	for _, entry in TABS do
 		local id = entry[1]
 		table.insert(tabs, {
-			entry[2] :: any,
+			Strings.get(entry[2]) :: any,
 			if id == tab then Theme.colors.good else Theme.colors.accent,
 			function()
 				tab = id
@@ -838,7 +889,6 @@ function MarketPage.build(content: ScrollingFrame)
 				task.spawn(fetch)
 			end,
 		})
-		tabs[index][1] = entry[2]
 	end
 	buttonRow(content, tabs)
 

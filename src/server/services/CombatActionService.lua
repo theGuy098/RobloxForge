@@ -15,6 +15,8 @@ local Categories = require(Shared.data.combat.Categories)
 local ComboMachine = require(Shared.logic.combat.ComboMachine)
 local Hitbox = require(Shared.logic.combat.Hitbox)
 local Profiles = require(Shared.logic.combat.Profiles)
+local ServerConfig = require(Shared.data.ServerConfig)
+local Statuts = require(Shared.logic.combat.Statuts)
 local AuditLog = require(script.Parent.AuditLog)
 local CombatService = require(script.Parent.CombatService)
 local GameEvents = require(script.Parent.GameEvents)
@@ -53,6 +55,10 @@ local CombatActionService = {}
 local states: { [Player]: State } = {}
 local guardChanged: { [Player]: number } = {}
 local random = Random.new()
+
+-- Statuts des finishers sur les monstres : éteint tant que le drapeau `statuts` n'est pas allumé.
+local STATUS_PERIOD = 0.25
+local statusBoard = Statuts.new()
 
 local function newState(): State
 	return {
@@ -171,6 +177,45 @@ type Strike = {
 	finisher: boolean,
 }
 
+local function statusesOn(): boolean
+	return (ServerConfig.features :: any).statuts == true
+end
+
+local function tickStatuses()
+	local now = os.clock()
+	local states = Statuts.avancer(statusBoard, now, function(foe: CombatService.Foe): boolean
+		return foe.alive()
+	end)
+	for _, state in states do
+		local foe: CombatService.Foe = state.cible
+		for _, hurt in state.degats do
+			if hurt.auteur.Parent == Players and foe.alive() then
+				CombatService.pulse(foe)
+				foe.damage(hurt.montant, hurt.auteur)
+			end
+		end
+		if state.lenteur > 0 and foe.alive() then
+			-- Le ralentissement passe par les effets que les monstres lisent déjà.
+			local slow = {
+				type = "slow",
+				skillId = "statut",
+				magnitude = state.lenteur,
+				expiresAt = now + STATUS_PERIOD * 2,
+				amount = 0,
+				interval = 0,
+				nextTickAt = 0,
+			}
+			local index = #foe.effects + 1
+			for i, active in foe.effects do
+				if active.skillId == "statut" then
+					index = i
+				end
+			end
+			foe.effects[index] = slow
+		end
+	end
+end
+
 local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe })
 	if #targets == 0 then
 		return
@@ -202,6 +247,16 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 			)
 		end
 		foe.damage(amount, actor.player)
+		if statusesOn() and not foe.player and foe.alive() then
+			Statuts.frapper(statusBoard, foe.key, foe, {
+				category = actor.category,
+				finisher = strike.finisher,
+				boss = foe.part:GetAttribute("Boss") == true,
+				now = os.clock(),
+				auteur = actor.player,
+				coup = ProgressionService.damageOf(actor.player),
+			})
+		end
 		table.insert(
 			hits,
 			{ position = at, size = foe.part.Size.X, amount = amount, critical = isCritical }
@@ -662,8 +717,14 @@ function CombatActionService.start()
 	for _, player in Players:GetPlayers() do
 		watch(player)
 	end
-	local elapsed = 0
+	local elapsed, statusElapsed = 0, 0
 	RunService.Heartbeat:Connect(function(dt: number)
+		statusElapsed += dt
+		if statusElapsed >= STATUS_PERIOD then
+			statusElapsed = 0
+			-- Sans statut posé (drapeau éteint), la table est vide : rien à faire.
+			tickStatuses()
+		end
 		elapsed += dt
 		if elapsed < 0.5 then
 			return
