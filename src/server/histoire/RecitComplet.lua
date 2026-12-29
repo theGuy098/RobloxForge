@@ -60,11 +60,20 @@ local function complete(recit: any): any
 			coming(chapter.first, chapter.level, { { type = "talk", target = "suite" } })
 		end
 	end
+	-- Un chapitre déjà écrit (voir Chapitre2Recit) remplace son squelette.
+	local written: { [string]: boolean } = {}
+	for _, chapter in recit.chapters do
+		written[chapter.id] = true
+	end
 	for _, chapter in Suite.chapters do
-		table.insert(whole.chapters, { id = chapter.id, title = "hist_suite", coming = true })
+		if not written[chapter.id] then
+			table.insert(whole.chapters, { id = chapter.id, title = "hist_suite", coming = true })
+		end
 	end
 	for _, source in Suite.quests do
-		coming(source[1], source[2], source[5])
+		if recit.byId[source[1]] == nil then
+			coming(source[1], source[2], source[5])
+		end
 	end
 	return whole
 end

@@ -205,7 +205,7 @@ return function()
 		it("un coffre illisible n'est jamais effacé : le profil est refusé", function()
 			local old = legacy(10)
 			old.storage = "boum"
-			local repaired = DataHealth.repair(schema.migrate(old, 2000))
+			local repaired = DataHealth.repair((schema.migrate(old, 2000)))
 			expect(repaired.storage).to.equal("boum")
 			expect(schema.validate(repaired)).to.equal(false)
 		end)

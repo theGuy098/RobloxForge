@@ -15,11 +15,12 @@ do
 	-- La main droite tient bas, la gauche haut : la tête de l'outil est au sol.
 	local function balai(x: number): (any, any)
 		return manche(
-			{ 0.3 + x * 0.5, 2.55, -1.75 },
-			{ -0.1 - x * 0.12, 3.7, -1.38 },
+			{ 0.35 + x * 0.4, 3.08, -1.55 },
+			{ -0.1 - x * 0.12, 3.95, -1.25 },
 			true,
-			{ -0.6, 0, -0.8 },
-			{ 0.7, 0.1, -0.7 }
+			{ -0.4, -0.35, -0.8 },
+			{ 0.55, 0.2, -0.8 },
+			true
 		)
 	end
 	local r1, l1 = balai(0.9)
@@ -28,7 +29,7 @@ do
 		t = 0.5,
 		ease = DOUX,
 		hips = { y = -0.14, yaw = -6 },
-		chest = { lean = 15, yaw = -14 },
+		chest = { lean = 21, yaw = -14 },
 		head = { lean = 18, yaw = 8 },
 		R = r1,
 		L = l1,
@@ -38,7 +39,7 @@ do
 		t = 0.95,
 		ease = { "Quad", "InOut" },
 		hips = { y = -0.18, yaw = 6 },
-		chest = { lean = 19, yaw = 12 },
+		chest = { lean = 24, yaw = 12 },
 		head = { lean = 18, yaw = -4 },
 		R = r2,
 		L = l2,
@@ -60,7 +61,7 @@ do
 				t = 3.7,
 				ease = DOUX,
 				hips = { y = -0.06 },
-				chest = { lean = 5, yaw = 0 },
+				chest = { lean = 20, yaw = 0 },
 				head = { lean = 0, yaw = 20 },
 			},
 			pose(debut, 4.6),
@@ -70,6 +71,7 @@ end
 
 -- BÊCHER : le pied enfonce, le dos lève, la terre bascule à gauche.
 do
+	-- La gauche coiffe la poignée en T, paume dessus ; la droite glisse sur le manche.
 	local function beche(
 		rx: number,
 		ry: number,
@@ -78,24 +80,20 @@ do
 		ly: number,
 		lz: number
 	): (any, any)
-		return manche(
-			{ rx, ry, rz },
-			{ lx, ly, lz },
-			true,
-			{ -0.5, -0.1, -0.85 },
-			{ 0.6, -0.1, -0.8 }
-		)
+		local droite = manche({ rx, ry, rz }, { lx, ly, lz }, true, { -0.5, -0.1, -0.85 })
+		return droite,
+			{ world = { lx, ly, lz }, f = { 0.45, -0.25, -0.85 }, p = { 0.1, -0.95, 0.25 } }
 	end
-	local r1, l1 = beche(0.24, 2.35, -1.8, 0.06, 3.35, -1.5)
-	local r2, l2 = beche(0.24, 1.95, -1.9, 0.06, 2.95, -1.62)
-	local r3, l3 = beche(0.3, 2.2, -1.95, -0.05, 2.7, -1.2)
-	local r4, l4 = beche(-0.4, 2.5, -1.75, -0.05, 2.9, -0.95)
+	local r1, l1 = beche(0.24, 2.95, -1.6, 0.06, 3.8, -1.35)
+	local r2, l2 = beche(0.24, 2.45, -1.7, 0.06, 3.3, -1.45)
+	local r3, l3 = beche(0.3, 2.6, -1.85, -0.05, 2.9, -1.1)
+	local r4, l4 = beche(-0.1, 3.1, -1.7, 0.1, 3.3, -0.95)
 	local debut = {
 		t = 0.5,
 		ease = SORTIE,
 		hips = { y = -0.12 },
-		chest = { lean = 12, yaw = 0 },
-		head = { lean = 20, yaw = 0 },
+		chest = { lean = 20, yaw = 0 },
+		head = { lean = 14, yaw = 0 },
 		R = r1,
 		L = l1,
 		feet = { R = { 0.42, -0.85, -8, 0.5, 0 }, L = { -0.55, 0.12, 10, 0, 0 } },
@@ -113,12 +111,12 @@ do
 				t = 0.85,
 				ease = CHUTE,
 				hips = { y = -0.36, z = -0.12 },
-				chest = { lean = 20 },
+				chest = { lean = 28 },
 				R = r2,
 				L = l2,
 				feet = { R = { 0.42, -0.85, -8, 0.08, 0 } },
 			},
-			{ t = 1.1, ease = DOUX, chest = { lean = 18 } },
+			{ t = 1.1, ease = DOUX, chest = { lean = 26 } },
 			{
 				t = 1.6,
 				ease = DOUX,
@@ -146,7 +144,7 @@ end
 
 -- SEMER : une poignée prise au tablier, jetée en éventail.
 do
-	local tablier = { -0.38, -1.12, -0.78, f = { 0.6, -0.1, -0.8 }, p = { 0.2, 0.95, 0.1 } }
+	local tablier = { -0.38, -1.12, -0.78, f = { 0.5, 0.1, -0.85 }, true, p = { 0.2, 0.95, 0.1 } }
 	local debut = {
 		t = 0.45,
 		ease = DOUX,
@@ -247,8 +245,8 @@ do
 				chest = { lean = 19, tilt = 4 },
 				R = {
 					world = { 0.36, 2.66, -1.45 },
-					f = { -0.35, 0.65, -0.7 },
-					p = { -0.1, -0.7, -0.7 },
+					f = { -0.35, 0.45, -0.8 },
+					p = { -0.1, -0.85, -0.45 },
 				},
 				L = {
 					world = { -0.36, 2.54, -1.45 },
@@ -357,14 +355,14 @@ end
 -- PUISER : tirer la corde du puits, une main après l'autre, et tout le dos avec.
 do
 	local function mains(rh: number, lh: number): (any, any)
-		return { world = { 0.1, rh, -1.72 }, f = { -0.35, 0.35, -0.85 }, p = { -0.95, 0, 0.3 } }, {
-			world = { -0.08, lh, -1.68 },
+		return { world = { 0.1, rh, -1.48 }, f = { -0.35, 0.35, -0.85 }, p = { -0.95, 0, 0.3 } }, {
+			world = { -0.08, lh, -1.44 },
 			f = { 0.35, 0.35, -0.85 },
 			p = { 0.95, 0, 0.3 },
 		}
 	end
-	local r1, l1 = mains(4.85, 3.3)
-	local r2, l2 = mains(3.2, 4.8)
+	local r1, l1 = mains(4.6, 3.7)
+	local r2, l2 = mains(3.62, 4.55)
 	local debut = {
 		t = 0.5,
 		ease = SORTIE,
@@ -478,7 +476,7 @@ do
 				ease = DOUX,
 				chest = { yaw = 14 },
 				head = { lean = 10, yaw = 10 },
-				R = { -0.3, -0.05, -1.12, f = { -0.6, 0, -0.8 }, p = { -0.7, 0, 0.7 } },
+				R = { -0.3, -0.05, -1.12, f = { -0.4, -0.35, -0.8 }, p = { -0.7, 0, 0.7 } },
 			},
 			{
 				t = 2.2,
@@ -549,8 +547,8 @@ do
 		t = 0.7,
 		ease = DOUX,
 		hips = { y = -1.34, lean = 14, z = 0.2 },
-		chest = { lean = 28, yaw = 0 },
-		head = { lean = 0, yaw = 0 },
+		chest = { lean = 30, yaw = 0 },
+		head = { lean = -2, yaw = 0 },
 		R = { world = { 0.62, 1.45, -1.45 }, f = { -0.2, -0.45, -0.85 }, p = { -0.2, -0.9, 0.4 } },
 		L = { world = { -0.62, 1.95, -1.5 }, f = { 0.2, -0.45, -0.85 }, p = { 0.2, -0.9, 0.4 } },
 		feet = { R = { 0.55, 1.0, -14, 0.02, 48 }, L = { -0.55, -0.6, 8, 0, 0 } },
@@ -575,7 +573,7 @@ do
 				chest = { lean = 28 },
 				head = { lean = 0, yaw = -6 },
 				R = {
-					world = { 0.75, 0.62, -1.45 },
+					world = { 0.7, 1.2, -1.4 },
 					f = { 0, -0.8, -0.6 },
 					p = { -0.8, -0.2, 0.3 },
 				},
@@ -584,7 +582,7 @@ do
 				t = 4.0,
 				ease = DOUX,
 				chest = { lean = 36, yaw = 8 },
-				R = { world = { 0.22, 0.85, -1.75 }, f = { -0.2, -0.5, -0.85 } },
+				R = { world = { 0.24, 1.12, -1.68 }, f = { -0.2, -0.5, -0.85 } },
 			},
 			pose(debut, 5.0, { ease = DOUX }),
 		},

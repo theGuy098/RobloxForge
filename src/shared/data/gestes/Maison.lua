@@ -236,7 +236,7 @@ local ASSISE = { R = { 0.5, -0.62, -6, 0, 0 }, L = { -0.5, -0.72, 6, 0, 0 } }
 -- MANGER à table : la cuillère descend au bol, remonte, la tête vient à sa rencontre.
 do
 	local function cuillere(x: number, y: number, z: number, d: Base.Point): any
-		return outil(1, { x, y, z }, { -0.55, 0.1, -0.8 }, d, false)
+		return outil(1, { x, y, z }, { -0.5, -0.1, -0.85 }, d, false)
 	end
 	local debut = {
 		t = 0.55,
@@ -398,14 +398,14 @@ gestes.ramasser = {
 			chest = { lean = 40, yaw = 14 },
 			head = { lean = -6, yaw = -8 },
 			R = {
-				world = { 0.36, 0.55, -1.45 },
+				world = { 0.38, 0.74, -1.45 },
 				f = { -0.15, -0.85, -0.5 },
 				p = { -0.6, -0.2, 0.75 },
 			},
 			L = { world = { -0.62, 1.9, -1.35 }, f = { 0.2, -0.5, -0.85 }, p = { 0.3, -0.9, 0 } },
 			feet = { R = { 0.55, 0.78, -14, 0.02, 44 }, L = { -0.5, -0.6, 8, 0, 0 } },
 		},
-		{ t = 0.5, ease = DOUX, R = { world = { 0.36, 0.72, -1.4 } } },
+		{ t = 0.5, ease = DOUX, R = { world = { 0.38, 0.9, -1.4 } } },
 		{
 			t = 0.82,
 			ease = SORTIE,
@@ -581,7 +581,7 @@ do
 		L = { -0.4, -0.66, -1.28, f = { 0.1, 0.35, -0.95 }, p = { 0.1, -0.93, -0.35 } },
 		feet = { R = { 0.58, 1.08, -14, 0.02, 48 }, L = { -0.55, -0.5, 10, 0, 0 } },
 	}
-	local function frotte(z: number): any
+	local function frotte(z: number): (any, any)
 		return { 0.1, -0.7, -1.12 + z, f = { -0.3, 0.45, -0.85 }, p = { -1, -0.1, 0.3 } }, {
 			-0.1,
 			-0.7,

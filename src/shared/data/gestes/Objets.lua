@@ -10,6 +10,11 @@ local FERME = { 90, 90.1 } -- rien ne s'ouvre
 local TOUR = { 0, 0, 90 } -- cylindre debout
 local AVANT = { 0, 90, 0 } -- cylindre couché le long de z
 
+-- Des pièces de formes différentes dans une même liste.
+local function pieces(...: any): { any }
+	return { ... }
+end
+
 local function debout(
 	x: number,
 	y: number,
@@ -43,7 +48,7 @@ Objets.objets = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
-		parts = {
+		parts = pieces(
 			{ size = { 2.7, 0.15, 0.17 }, color = "wood", pivot = { 0.35, 0, 0 } },
 			{ size = { 0.4, 0.2, 0.22 }, color = "leatherDark", pivot = { -0.78, 0, 0 } },
 			{ size = { 0.26, 0.26, 0.5 }, color = "iron", pivot = { 1.6, 0, 0 } },
@@ -59,84 +64,78 @@ Objets.objets = {
 				color = "iron",
 				pivot = { 1.53, 0, -0.6 },
 				rot = { 0, 14, 0 },
-			},
-		},
+			}
+		),
 	},
 	cognee = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
-		parts = {
+		parts = pieces(
 			{ size = { 2.5, 0.15, 0.18 }, color = "wood", pivot = { 0.3, 0, 0 } },
 			{ size = { 0.4, 0.2, 0.23 }, color = "leatherDark", pivot = { -0.75, 0, 0 } },
 			{ size = { 0.36, 0.42, 0.2 }, color = "iron", pivot = { 1.42, 0.05, 0 } },
 			{ size = { 0.62, 0.34, 0.1 }, color = "iron", pivot = { 1.42, 0.4, 0 } },
-			{ size = { 0.74, 0.08, 0.05 }, color = "parchmentEdge", pivot = { 1.42, 0.6, 0 } },
-		},
+			{ size = { 0.74, 0.08, 0.05 }, color = "parchmentEdge", pivot = { 1.42, 0.6, 0 } }
+		),
 	},
 	faucille = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
-		parts = {
-			{ size = { 0.15, 0.15, 0.6 }, color = "wood" },
-			{
-				size = { 0.06, 0.12, 0.5 },
-				color = "iron",
-				pivot = { 0.02, 0, -0.52 },
-				rot = { 0, -18, 0 },
-			},
-			{
-				size = { 0.06, 0.13, 0.5 },
-				color = "iron",
-				pivot = { -0.02, 0, -0.92 },
-				rot = { 0, 24, 0 },
-			},
-			{
-				size = { 0.06, 0.12, 0.5 },
-				color = "iron",
-				pivot = { -0.32, 0, -1.2 },
-				rot = { 0, 68, 0 },
-			},
-			{
-				size = { 0.06, 0.09, 0.36 },
-				color = "iron",
-				pivot = { -0.68, 0, -1.2 },
-				rot = { 0, 112, 0 },
-			},
-		},
+		parts = pieces({ size = { 0.15, 0.15, 0.6 }, color = "wood" }, {
+			size = { 0.06, 0.12, 0.5 },
+			color = "iron",
+			pivot = { 0.02, 0, -0.52 },
+			rot = { 0, -18, 0 },
+		}, {
+			size = { 0.06, 0.13, 0.5 },
+			color = "iron",
+			pivot = { -0.02, 0, -0.92 },
+			rot = { 0, 24, 0 },
+		}, {
+			size = { 0.06, 0.12, 0.5 },
+			color = "iron",
+			pivot = { -0.32, 0, -1.2 },
+			rot = { 0, 68, 0 },
+		}, {
+			size = { 0.06, 0.09, 0.36 },
+			color = "iron",
+			pivot = { -0.68, 0, -1.2 },
+			rot = { 0, 112, 0 },
+		}),
 	},
 	-- Brassée de tiges dans la main gauche.
 	gerbe = {
 		appear = 0.55,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.14, -0.2, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.1, 0.1, 1.5 }, color = "rope", rot = { 5, 6, 0 } },
 			{ size = { 0.1, 0.1, 1.4 }, color = "parchmentEdge", rot = { -6, -5, 0 } },
 			{ size = { 0.1, 0.1, 1.55 }, color = "rope", rot = { 0, -9, 0 } },
-			{ size = { 0.34, 0.34, 0.3 }, color = "brass", pivot = { 0, 0, -0.76 } },
-		},
+			{ size = { 0.34, 0.34, 0.3 }, color = "brass", pivot = { 0, 0, -0.76 } }
+		),
 	},
 	panier_sol = {
 		appear = 0.3,
 		open = FERME,
 		stations = { { t = 0, on = "body", at = { -0.55, 0, -1.5 } } },
-		parts = {
+		parts = pieces(
 			debout(0, 0.32, 0, 1.0, 0.6, "rope"),
 			debout(0, 0.6, 0, 1.12, 0.12, "leather"),
 			debout(0, 0.66, 0, 0.9, 0.04, "woodDark"),
 			{ size = { 0.08, 0.08, 1.05 }, color = "leather", pivot = { 0, 1.2, 0 } },
 			{ size = { 0.08, 0.6, 0.08 }, color = "leather", pivot = { 0, 0.92, 0.5 } },
-			{ size = { 0.08, 0.6, 0.08 }, color = "leather", pivot = { 0, 0.92, -0.5 } },
-		},
+			{ size = { 0.08, 0.6, 0.08 }, color = "leather", pivot = { 0, 0.92, -0.5 } }
+		),
 	},
 	-- Le panier pend au bras gauche.
 	panier_bras = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.62, 0.05, 0 }, rot = { 0, 0, -90 } } },
-		parts = {
+		parts = pieces(
 			debout(0, 0, 0, 1.0, 0.55, "rope"),
 			debout(0, 0.28, 0, 1.1, 0.12, "leather"),
 			debout(0, 0.33, 0, 0.9, 0.04, "woodDark"),
@@ -151,27 +150,27 @@ Objets.objets = {
 				shape = "ball",
 				color = "wax",
 				pivot = { -0.14, 0.38, -0.12 },
-			},
-		},
+			}
+		),
 	},
 	champignon = {
 		appear = 0.92,
 		gone = 1.66,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { -0.14, -0.34, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.14, 0.32, 0.14 }, color = "page" },
 			{ size = { 0.42, 0.14, 0.42 }, color = "wax", pivot = { 0, 0.18, 0 } },
 			{ size = { 0.3, 0.1, 0.3 }, color = "wax", pivot = { 0, 0.28, 0 } },
-			{ size = { 0.1, 0.05, 0.1 }, color = "page", pivot = { 0.08, 0.34, 0 } },
-		},
+			{ size = { 0.1, 0.05, 0.1 }, color = "page", pivot = { 0.08, 0.34, 0 } }
+		),
 	},
 	fruit = {
 		appear = 0.9,
 		gone = 1.78,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { -0.22, -0.2, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.4, 0.4, 0.4 }, shape = "ball", color = "wax" },
 			{
 				size = { 0.12, 0.32, 0.32 },
@@ -180,8 +179,8 @@ Objets.objets = {
 				pivot = { -0.15, 0.05, 0 },
 			},
 			{ size = { 0.05, 0.2, 0.05 }, color = "woodDark", pivot = { 0, 0.24, 0 } },
-			{ size = { 0.05, 0.05, 0.2 }, color = "leather", pivot = { 0, 0.3, 0.1 } },
-		},
+			{ size = { 0.05, 0.05, 0.2 }, color = "leather", pivot = { 0, 0.3, 0.1 } }
+		),
 	},
 	canne = { appear = 0, open = FERME, stations = { { t = 0, on = "mid" } }, parts = canne() },
 	-- La prise : la canne passe des deux mains à la main droite.
@@ -201,57 +200,57 @@ Objets.objets = {
 		gone = 2.35,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.05, -0.3, 0 } } },
-		parts = {
+		parts = pieces(
 			-- Tenu par la ligne : il pend sous le poing (axe z de la main).
 			{ size = { 0.03, 0.03, 0.4 }, color = "page", pivot = { 0, 0, 0.3 } },
 			{ size = { 0.24, 0.42, 1.0 }, color = "leatherBlue", pivot = { 0, 0, 1.0 } },
 			{ size = { 0.2, 0.3, 0.9 }, color = "page", pivot = { 0, -0.1, 1.0 } },
 			{ size = { 0.18, 0.3, 0.3 }, color = "leatherBlue", pivot = { 0, 0, 0.42 } },
-			{ size = { 0.06, 0.56, 0.3 }, color = "iron", pivot = { 0, 0, 1.62 } },
-		},
+			{ size = { 0.06, 0.56, 0.3 }, color = "iron", pivot = { 0, 0, 1.62 } }
+		),
 	},
 
 	couteau = {
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.13, 0.15, 0.45 }, color = "woodDark" },
 			{ size = { 0.15, 0.17, 0.06 }, color = "brass", pivot = { 0, 0, -0.24 } },
 			{ size = { 0.05, 0.3, 0.72 }, color = "iron", pivot = { 0, -0.08, -0.62 } },
-			{ size = { 0.05, 0.18, 0.2 }, color = "iron", pivot = { 0, -0.02, -1.06 } },
-		},
+			{ size = { 0.05, 0.18, 0.2 }, color = "iron", pivot = { 0, -0.02, -1.06 } }
+		),
 	},
 	-- Longue cuillère : elle descend du côté du petit doigt, comme on tient une louche.
 	cuillere = {
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.11, 0.11, 1.7 }, color = "wood", pivot = { 0, 0, 0.55 } },
 			{ size = { 0.15, 0.15, 0.2 }, color = "leatherDark", pivot = { 0, 0, -0.32 } },
 			{ size = { 0.34, 0.12, 0.42 }, color = "wood", pivot = { 0, 0, 1.5 } },
-			{ size = { 0.24, 0.05, 0.3 }, color = "woodDark", pivot = { 0, -0.07, 1.5 } },
-		},
+			{ size = { 0.24, 0.05, 0.3 }, color = "woodDark", pivot = { 0, -0.07, 1.5 } }
+		),
 	},
 	broche = {
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.07, 0.07, 2.2 }, color = "iron", pivot = { 0, 0, -0.8 } },
 			{ size = { 0.15, 0.15, 0.5 }, color = "wood", pivot = { 0, 0, 0.1 } },
 			{ size = { 0.42, 0.46, 0.4 }, color = "leather", pivot = { 0, 0, -0.95 } },
 			{ size = { 0.36, 0.38, 0.32 }, color = "cloth", pivot = { 0, 0, -1.34 } },
-			{ size = { 0.38, 0.42, 0.34 }, color = "leather", pivot = { 0, 0, -1.7 } },
-		},
+			{ size = { 0.38, 0.42, 0.34 }, color = "leather", pivot = { 0, 0, -1.7 } }
+		),
 	},
 	sel = {
 		appear = 0.55,
 		gone = 1.15,
 		open = { 0.6, 1.1 },
 		stations = { { t = 0, on = "R", at = { 0, -0.36, 0 }, rot = { 0, 0, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.1, 0.1, 0.1 }, color = "page" },
 			{ size = { 0.05, 0.05, 0.05 }, color = "page", openAt = { 0.05, -0.55, 0.06 } },
 			{
@@ -265,15 +264,15 @@ Objets.objets = {
 				color = "page",
 				openAt = { 0.02, -0.6, -0.08 },
 				delay = 0.12,
-			},
-		},
+			}
+		),
 	},
 	plat = {
 		appear = 0.12,
 		gone = 0.88,
 		open = FERME,
 		stations = { { t = 0, on = "mid", at = { 0, 0.08, 0 }, rot = { 50, 0, 0 } } },
-		parts = {
+		parts = pieces(
 			debout(0, 0, 0, 1.15, 0.1, "woodDark"),
 			debout(0, 0.1, 0, 0.85, 0.2, "brass"),
 			debout(0, 0.2, 0, 0.72, 0.08, "leather"),
@@ -288,19 +287,19 @@ Objets.objets = {
 				shape = "ball",
 				color = "beer",
 				pivot = { -0.15, 0.26, -0.08 },
-			},
-		},
+			}
+		),
 	},
 	couvert = {
 		appear = 0.3,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.14, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.07, 0.07, 0.6 }, color = "wood", pivot = { 0, 0, -0.15 } },
 			{ size = { 0.18, 0.08, 0.22 }, color = "wood", pivot = { 0, 0, -0.52 } },
 			{ size = { 0.13, 0.06, 0.15 }, color = "beer", pivot = { 0, 0.04, -0.52 } },
-			{ size = { 0.09, 0.09, 0.12 }, color = "woodDark", pivot = { 0, 0, 0.18 } },
-		},
+			{ size = { 0.09, 0.09, 0.12 }, color = "woodDark", pivot = { 0, 0, 0.18 } }
+		),
 	},
 	-- Gobelet tenu par le flanc, droit quand le pouce est en haut.
 	gobelet = {
@@ -308,36 +307,36 @@ Objets.objets = {
 		gone = 2.3,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { -0.24, -0.16, 0 }, rot = { -90, 0, 0 } } },
-		parts = {
+		parts = pieces(
 			debout(0, 0, 0, 0.42, 0.55, "wood"),
 			debout(0, 0.2, 0, 0.46, 0.07, "brass"),
 			debout(0, -0.2, 0, 0.46, 0.07, "brass"),
-			debout(0, 0.26, 0, 0.36, 0.06, "beer"),
-		},
+			debout(0, 0.26, 0, 0.36, 0.06, "beer")
+		),
 	},
 
 	marteau_fin = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.1, 0.1, 0.95 }, color = "wood", pivot = { 0, 0, -0.25 } },
 			{ size = { 0.14, 0.14, 0.24 }, color = "leatherDark", pivot = { 0, 0, 0.12 } },
 			{ size = { 0.2, 0.46, 0.2 }, color = "iron", pivot = { 0, 0, -0.74 } },
-			{ size = { 0.23, 0.08, 0.23 }, color = "brass", pivot = { 0, -0.22, -0.74 } },
-		},
+			{ size = { 0.23, 0.08, 0.23 }, color = "brass", pivot = { 0, -0.22, -0.74 } }
+		),
 	},
 	-- L'objet à réparer : une garde d'épée et son bout de lame.
 	piece = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.12, -0.3, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.1, 0.32, 1.1 }, color = "iron", pivot = { 0, 0, -0.5 } },
 			{ size = { 0.14, 0.72, 0.14 }, color = "brass", pivot = { 0, 0, 0.1 } },
 			{ size = { 0.14, 0.14, 0.42 }, color = "leatherDark", pivot = { 0, 0, 0.36 } },
-			{ size = { 0.2, 0.2, 0.14 }, color = "brass", pivot = { 0, 0, 0.62 } },
-		},
+			{ size = { 0.2, 0.2, 0.14 }, color = "brass", pivot = { 0, 0, 0.62 } }
+		),
 	},
 
 	-- La marque s'allume dans la paume, une fois, puis s'éteint.
@@ -347,35 +346,30 @@ Objets.objets = {
 		open = { 0.1, 0.4 },
 		light = 7,
 		stations = { { t = 0, on = "L", at = { 0.24, -0.02, 0 } } },
-		parts = {
-			{
-				size = { 0.04, 0.16, 0.16 },
-				color = "markCore",
-				openSize = { 0.05, 0.3, 0.3 },
-				glow = true,
-			},
-			{
-				size = { 0.03, 0.04, 0.04 },
-				color = "mark",
-				openSize = { 0.03, 0.06, 0.62 },
-				rot = { 35, 0, 0 },
-				glow = true,
-			},
-			{
-				size = { 0.03, 0.04, 0.04 },
-				color = "mark",
-				openSize = { 0.03, 0.05, 0.52 },
-				rot = { -50, 0, 0 },
-				glow = true,
-			},
-			{
-				size = { 0.03, 0.04, 0.04 },
-				color = "mark",
-				openSize = { 0.03, 0.05, 0.46 },
-				rot = { 95, 0, 0 },
-				glow = true,
-			},
-		},
+		parts = pieces({
+			size = { 0.04, 0.16, 0.16 },
+			color = "markCore",
+			openSize = { 0.05, 0.3, 0.3 },
+			glow = true,
+		}, {
+			size = { 0.03, 0.04, 0.04 },
+			color = "mark",
+			openSize = { 0.03, 0.06, 0.62 },
+			rot = { 35, 0, 0 },
+			glow = true,
+		}, {
+			size = { 0.03, 0.04, 0.04 },
+			color = "mark",
+			openSize = { 0.03, 0.05, 0.52 },
+			rot = { -50, 0, 0 },
+			glow = true,
+		}, {
+			size = { 0.03, 0.04, 0.04 },
+			color = "mark",
+			openSize = { 0.03, 0.05, 0.46 },
+			rot = { 95, 0, 0 },
+			glow = true,
+		}),
 	},
 	lueur_mort = {
 		appear = 2.4,
@@ -383,7 +377,7 @@ Objets.objets = {
 		open = { 2.45, 2.7 },
 		light = 9,
 		stations = { { t = 0, on = "L", at = { 0.24, -0.02, 0 } } },
-		parts = {
+		parts = pieces(
 			{
 				size = { 0.05, 0.16, 0.16 },
 				color = "markCore",
@@ -413,8 +407,8 @@ Objets.objets = {
 				openAt = { 0, -1.1, 0 },
 				openClear = 0.45,
 				glow = true,
-			},
-		},
+			}
+		),
 	},
 	-- L'éclat flotte au-dessus de la paume, puis la main le prend : il n'en reste que la marque.
 	eclat = {
@@ -423,115 +417,105 @@ Objets.objets = {
 		open = { 1.3, 1.46 },
 		light = 10,
 		stations = { { t = 0, on = "L", at = { 0.42, -0.05, 0 } } },
-		parts = {
-			{
-				size = { 0.62, 0.2, 0.24 },
-				color = "mark",
-				rot = { 0, 20, 14 },
-				openSize = { 0.04, 0.3, 0.3 },
-				openAt = { -0.2, 0, 0 },
-				openRot = { 0, 0, 0 },
-				glow = true,
-			},
-			{
-				size = { 0.4, 0.13, 0.15 },
-				color = "markCore",
-				rot = { 0, 20, 14 },
-				openSize = { 0.05, 0.2, 0.2 },
-				openAt = { -0.2, 0, 0 },
-				openRot = { 0, 0, 0 },
-				glow = true,
-			},
-			{
-				size = { 0.04, 0.04, 0.04 },
-				color = "mark",
-				openSize = { 0.03, 0.06, 0.66 },
-				at = { -0.18, 0, 0 },
-				rot = { 35, 0, 0 },
-				glow = true,
-			},
-			{
-				size = { 0.04, 0.04, 0.04 },
-				color = "mark",
-				openSize = { 0.03, 0.05, 0.56 },
-				at = { -0.18, 0, 0 },
-				rot = { -50, 0, 0 },
-				glow = true,
-			},
-		},
+		parts = pieces({
+			size = { 0.62, 0.2, 0.24 },
+			color = "mark",
+			rot = { 0, 20, 14 },
+			openSize = { 0.04, 0.3, 0.3 },
+			openAt = { -0.2, 0, 0 },
+			openRot = { 0, 0, 0 },
+			glow = true,
+		}, {
+			size = { 0.4, 0.13, 0.15 },
+			color = "markCore",
+			rot = { 0, 20, 14 },
+			openSize = { 0.05, 0.2, 0.2 },
+			openAt = { -0.2, 0, 0 },
+			openRot = { 0, 0, 0 },
+			glow = true,
+		}, {
+			size = { 0.04, 0.04, 0.04 },
+			color = "mark",
+			openSize = { 0.03, 0.06, 0.66 },
+			at = { -0.18, 0, 0 },
+			rot = { 35, 0, 0 },
+			glow = true,
+		}, {
+			size = { 0.04, 0.04, 0.04 },
+			color = "mark",
+			openSize = { 0.03, 0.05, 0.56 },
+			at = { -0.18, 0, 0 },
+			rot = { -50, 0, 0 },
+			glow = true,
+		}),
 	},
 
 	balai = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
-		parts = {
-			{ size = { 3.3, 0.12, 0.12 }, color = "wood", pivot = { 0.45, 0, 0 } },
-			{ size = { 0.22, 0.4, 0.26 }, color = "rope", pivot = { 2.0, 0, 0 } },
-			{ size = { 0.85, 0.7, 0.3 }, color = "parchmentEdge", pivot = { 2.5, 0, 0 } },
-			{ size = { 0.4, 0.9, 0.26 }, color = "brass", pivot = { 2.75, 0, 0 } },
-		},
+		parts = pieces(
+			{ size = { 3.7, 0.12, 0.12 }, color = "wood", pivot = { 0.7, 0, 0 } },
+			{ size = { 0.22, 0.4, 0.26 }, color = "rope", pivot = { 2.45, 0, 0 } },
+			{ size = { 0.85, 0.7, 0.3 }, color = "parchmentEdge", pivot = { 2.95, 0, 0 } },
+			{ size = { 0.4, 0.9, 0.26 }, color = "brass", pivot = { 3.2, 0, 0 } }
+		),
 	},
 	beche = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
-		parts = {
-			{ size = { 2.6, 0.13, 0.13 }, color = "wood", pivot = { 0.3, 0, 0 } },
+		parts = pieces(
+			{ size = { 3.1, 0.13, 0.13 }, color = "wood", pivot = { 0.6, 0, 0 } },
 			{ size = { 0.13, 0.55, 0.13 }, color = "wood", pivot = { -1.0, 0, 0 } },
-			{ size = { 0.3, 0.2, 0.2 }, color = "iron", pivot = { 1.6, 0, 0 } },
-			{ size = { 0.85, 0.66, 0.08 }, color = "iron", pivot = { 2.1, 0, 0 } },
-		},
+			{ size = { 0.3, 0.2, 0.2 }, color = "iron", pivot = { 2.15, 0, 0 } },
+			{ size = { 0.85, 0.66, 0.08 }, color = "iron", pivot = { 2.65, 0, 0 } }
+		),
 	},
 	besace = {
 		appear = 0.08,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.35, -0.05, 0 }, rot = { 0, 0, -90 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.9, 0.5, 0.8 }, color = "clothFold" },
 			{ size = { 1.0, 0.12, 0.9 }, color = "cloth", pivot = { 0, 0.26, 0 } },
 			{ size = { 0.78, 0.06, 0.68 }, color = "brass", pivot = { 0, 0.31, 0 } },
-			{ size = { 0.5, 0.1, 0.42 }, color = "rope", pivot = { 0, 0.34, 0 } },
-		},
+			{ size = { 0.5, 0.1, 0.42 }, color = "rope", pivot = { 0, 0.34, 0 } }
+		),
 	},
 	-- Drap tendu entre les deux poings.
 	linge = {
 		appear = 0.2,
 		open = FERME,
 		stations = { { t = 0, on = "mid", at = { 0, -0.1, 0 } } },
-		parts = {
-			{ size = { 0.5, 0.2, 0.22 }, color = "page", stretch = 1.1 },
-			{
-				size = { 0.4, 0.42, 0.12 },
-				color = "pageEdge",
-				stretch = 0.8,
-				pivot = { 0, -0.22, 0.05 },
-			},
-			{ size = { 0.3, 0.4, 0.1 }, color = "page", stretch = 0.55, pivot = { 0, -0.5, 0 } },
-			{
-				size = { 0.22, 0.26, 0.2 },
-				color = "pageEdge",
-				along = 0.5,
-				pivot = { 0, -0.14, 0 },
-			},
-		},
+		parts = pieces({ size = { 0.5, 0.2, 0.22 }, color = "page", stretch = 1.1 }, {
+			size = { 0.4, 0.42, 0.12 },
+			color = "pageEdge",
+			stretch = 0.8,
+			pivot = { 0, -0.22, 0.05 },
+		}, { size = { 0.3, 0.4, 0.1 }, color = "page", stretch = 0.55, pivot = { 0, -0.5, 0 } }, {
+			size = { 0.22, 0.26, 0.2 },
+			color = "pageEdge",
+			along = 0.5,
+			pivot = { 0, -0.14, 0 },
+		}),
 	},
 	scie = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.14, 0.18, 0.62 }, color = "wood" },
 			{ size = { 0.05, 1.0, 0.44 }, color = "iron", pivot = { 0, -0.55, 0.02 } },
 			{ size = { 0.05, 1.0, 0.3 }, color = "iron", pivot = { 0, -1.45, 0.08 } },
-			{ size = { 0.07, 1.9, 0.05 }, color = "parchmentEdge", pivot = { 0, -1.0, 0.24 } },
-		},
+			{ size = { 0.07, 1.9, 0.05 }, color = "parchmentEdge", pivot = { 0, -1.0, 0.24 } }
+		),
 	},
 	etoffe = {
 		appear = 0.5,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.16, -0.1, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.1, 0.9, 0.8 }, color = "leatherBlue" },
 			{
 				size = { 0.12, 0.5, 0.95 },
@@ -540,25 +524,25 @@ Objets.objets = {
 				rot = { 0, 0, 20 },
 			},
 			{ size = { 0.12, 0.92, 0.08 }, color = "brass", pivot = { 0.01, 0, -0.38 } },
-			{ size = { 0.12, 0.3, 0.06 }, color = "page", pivot = { 0.02, -0.1, 0 } },
-		},
+			{ size = { 0.12, 0.3, 0.06 }, color = "page", pivot = { 0.02, -0.1, 0 } }
+		),
 	},
 	seau_bas = {
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "body", at = { 0, 0, -1.5 } } },
-		parts = {
+		parts = pieces(
 			debout(0, 0.5, 0, 1.0, 0.95, "wood"),
 			debout(0, 0.25, 0, 1.06, 0.1, "iron"),
 			debout(0, 0.8, 0, 1.06, 0.1, "iron"),
-			debout(0, 0.95, 0, 0.86, 0.05, "page"),
-		},
+			debout(0, 0.95, 0, 0.86, 0.05, "page")
+		),
 	},
 	plateau = {
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.3, 0, 0 }, rot = { 0, 0, -90 } } },
-		parts = {
+		parts = pieces(
 			debout(0, 0, 0, 1.6, 0.08, "woodDark"),
 			debout(0, 0.04, 0, 1.66, 0.05, "brass"),
 			debout(0.35, 0.3, 0.2, 0.36, 0.5, "wood"),
@@ -566,20 +550,20 @@ Objets.objets = {
 			debout(0, 0.3, -0.35, 0.36, 0.5, "wood"),
 			debout(0.35, 0.57, 0.2, 0.34, 0.08, "foam"),
 			debout(-0.3, 0.57, 0.3, 0.34, 0.08, "foam"),
-			debout(0, 0.57, -0.35, 0.34, 0.08, "foam"),
-		},
+			debout(0, 0.57, -0.35, 0.34, 0.08, "foam")
+		),
 	},
 	hampe = {
 		appear = 0.2,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
-		parts = {
+		parts = pieces(
 			{ size = { 0.14, 0.14, 6.6 }, color = "wood", pivot = { 0, 0, -0.35 } },
 			{ size = { 0.2, 0.2, 0.24 }, color = "brass", pivot = { 0, 0, -3.65 } },
 			{ size = { 0.07, 0.34, 0.7 }, color = "iron", pivot = { 0, 0, -4.1 } },
 			{ size = { 0.06, 0.18, 0.36 }, color = "iron", pivot = { 0, 0, -4.6 } },
-			{ size = { 0.18, 0.18, 0.5 }, color = "leatherDark", pivot = { 0, 0, 0 } },
-		},
+			{ size = { 0.18, 0.18, 0.5 }, color = "leatherDark", pivot = { 0, 0, 0 } }
+		),
 	},
 } :: { [string]: any }
 
@@ -663,8 +647,8 @@ Objets.decor = {
 		bloc(1.0, 1.0, -1.9, 0.2, 2.0, 0.7, "woodDark"),
 	}),
 	puits = pose({
-		debout(0, 1.1, -2.75, 1.9, 2.2, "iron"),
-		bloc(0, 4.2, -1.76, 0.08, 4.4, 0.08, "rope"),
+		debout(0, 1.1, -2.5, 1.9, 2.2, "iron"),
+		bloc(0, 4.2, -1.5, 0.08, 4.4, 0.08, "rope"),
 	}),
 } :: { [string]: any }
 

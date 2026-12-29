@@ -241,12 +241,14 @@ function AnimVie.horsLimites(pose: { [string]: { number } }): { string }
 		borne(cote .. "Hip", pose[cote .. "Hip"][1], l.hanche.min, l.hanche.max)
 		borne(cote .. "Ankle", angle(pose[cote .. "Ankle"]), 0, l.cheville)
 	end
-	for nom, borneDe in { Waist = l.taille, Neck = l.cou } do
+	local function tronc(nom: string, limite: typeof(l.taille))
 		local rot = pose[nom]
-		borne(nom .. " avant", rot[1], -borneDe.avant, borneDe.arriere)
-		borne(nom .. " lacet", rot[2], -borneDe.lacet, borneDe.lacet)
-		borne(nom .. " côté", rot[3], -borneDe.cote, borneDe.cote)
+		borne(nom .. " avant", rot[1], -limite.avant, limite.arriere)
+		borne(nom .. " lacet", rot[2], -limite.lacet, limite.lacet)
+		borne(nom .. " côté", rot[3], -limite.cote, limite.cote)
 	end
+	tronc("Waist", l.taille)
+	tronc("Neck", l.cou)
 	return erreurs
 end
 

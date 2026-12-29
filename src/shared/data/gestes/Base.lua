@@ -53,14 +53,18 @@ function Base.outil(cote: number, at: Point, f: Point, d: Point, sol: boolean?):
 end
 
 -- Deux mains sur un même manche, la droite du côté de la tête de l'outil. `fd`, `fg` : direction des doigts.
+-- `pend` : l'outil pend vers le sol (balai, bêche) ; les pouces regardent alors le haut du manche, pas le fer.
 function Base.manche(
 	droite: Point,
 	gauche: Point,
 	sol: boolean?,
 	fd: Point?,
-	fg: Point?
+	fg: Point?,
+	pend: boolean?
 ): (any, any)
-	local d = { droite[1] - gauche[1], droite[2] - gauche[2], droite[3] - gauche[3] }
+	local s = if pend then -1 else 1
+	local d =
+		{ (droite[1] - gauche[1]) * s, (droite[2] - gauche[2]) * s, (droite[3] - gauche[3]) * s }
 	return Base.outil(1, droite, fd or { -0.35, -0.3, -0.9 }, d, sol),
 		Base.outil(-1, gauche, fg or { 0.35, -0.3, -0.9 }, d, sol)
 end

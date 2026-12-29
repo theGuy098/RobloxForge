@@ -72,10 +72,7 @@ function Rangs.lire(data: any): Carnet
 		local id, fait, pris =
 			string.match(texte(flags[`tour_c{index}`]), "^([%w%.]+)|(%d+)|(%d+)$")
 		if id ~= nil then
-			table.insert(
-				enCours,
-				{ id = id, fait = entier(fait, 1e6), pris = entier(pris, 1e11) }
-			)
+			table.insert(enCours, { id = id, fait = entier(fait, 1e6), pris = entier(pris, 1e11) })
 		end
 	end
 	local rj, re, rt = string.match(texte(flags.tour_rumeurs), "^(%d+),(%x+),(%x+)$")

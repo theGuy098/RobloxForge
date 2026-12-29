@@ -1331,7 +1331,7 @@
    "textures": {
     "Terre": "RF_terre",
     "Herbe": "RF_gazon",
-    "Bois": "RF_ecorce"
+    "Bois": "RF_bois"
    },
    "notes": "Motte retournée par une chute : l'herbe sur le flanc, les radicelles en l'air.",
    "collisions": [],
@@ -1918,7 +1918,7 @@
     "Bois": "Wood"
    },
    "textures": {
-    "Bois": "RF_ecorce"
+    "Bois": "RF_bois"
    },
    "notes": "Une racine en travers du chemin, haute de 0,7.",
    "collisions": [],
@@ -1969,7 +1969,7 @@
     "Bois": "Wood"
    },
    "textures": {
-    "Bois": "RF_ecorce"
+    "Bois": "RF_bois"
    },
    "notes": "Arche : elle quitte le sol d'un stud et replonge.",
    "collisions": [],
@@ -2020,7 +2020,7 @@
     "Bois": "Wood"
    },
    "textures": {
-    "Bois": "RF_ecorce"
+    "Bois": "RF_bois"
    },
    "notes": "Patte de trois racines, à glisser au pied d'un tronc (départ en +Y).",
    "collisions": [],
@@ -2071,7 +2071,7 @@
     "Bois": "Wood"
    },
    "textures": {
-    "Bois": "RF_ecorce"
+    "Bois": "RF_bois"
    },
    "notes": "Racine fourchue qui serpente à fleur de terre.",
    "collisions": [],
@@ -2084,24 +2084,24 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 344,
-    "Bois": 344
+    "total": 396,
+    "Bois": 396
    },
    "taille": [
-    2.85,
-    1.0,
-    3.53
+    3.88,
+    1.02,
+    3.52
    ],
    "emprise": {
     "min": [
-     -1.42,
-     -0.44,
+     -1.99,
+     -0.47,
      -0.32
     ],
     "max": [
-     1.43,
-     0.56,
-     3.21
+     1.89,
+     0.54,
+     3.2
     ]
    },
    "couleurs_defaut": {
@@ -2113,16 +2113,16 @@
    },
    "couleurs_moyennes": {
     "Bois": [
-     121,
-     100,
-     73
+     126,
+     103,
+     76
     ]
    },
    "matieres": {
     "Bois": "Wood"
    },
    "textures": {
-    "Bois": "RF_ecorce"
+    "Bois": "RF_bois"
    },
    "notes": "Racines pendantes d'un talus ou d'une berge, à fixer contre une paroi en +Y.",
    "collisions": [],
@@ -2173,7 +2173,7 @@
     "Bois": "Wood"
    },
    "textures": {
-    "Bois": "RF_ecorce"
+    "Bois": "RF_bois"
    },
    "notes": "Lacis de racines mortes, blanchies, sur une berge.",
    "collisions": [],

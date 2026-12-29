@@ -4,7 +4,7 @@
 
 local Base = require("./Base")
 
-local SORTIE, CHUTE, DOUX, RESSORT = Base.SORTIE, Base.CHUTE, Base.DOUX, Base.RESSORT
+local SORTIE, CHUTE, DOUX = Base.SORTIE, Base.CHUTE, Base.DOUX
 local pose, repos = Base.pose, Base.repos
 
 local gestes: { [string]: Base.Geste } = {}

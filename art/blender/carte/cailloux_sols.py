@@ -33,7 +33,7 @@ ROCHES = dict(
 )
 TEINTES = dict(Galet=((214, 206, 188), "Galet"), Rock=((222, 212, 184), "Rock"), Terre=((134, 104, 74), "Terre"), Herbe=((142, 164, 84), "Herbe"), Bois=((172, 138, 104), "Bois"),
                _matieres=dict(Galet=("Limestone", "pierre_lisse"), Rock=("Limestone", "pierre_lisse"), Terre=("Ground", "terre"), Herbe=("Grass", "gazon"),
-                              Bois=("Wood", "ecorce")), _mousse=0.0, _usure=.35, _ao=.62)
+                              Bois=("Wood", "bois")), _mousse=0.0, _usure=.35, _ao=.62)
 ARETES = dict(Galet=.10, Rock=.34, Terre=.22, Bois=.26)
 REGISTRE = []
 
@@ -498,8 +498,9 @@ def ra_d(m):
 
 @modele("racine_e", "racines", "Racines pendantes d'un talus ou d'une berge, à fixer contre une paroi en +Y.")
 def ra_e(m):
-    for x, h, d, r in ((-1.2, 2.6, .4, .22), (-.35, 3.0, -.3, .30), (.5, 2.7, .35, .24), (1.3, 2.4, -.5, .17)):
-        racine(m, [(x, .5, h), (x + d * .3, -.05, h - .25), (x + d, -.25, h * .55), (x + d * .4, -.1, h * .28), (x + d * .9, -.35, -.3)], r, .05, 5, .35)
+    for x, h, d, e, r in ((-1.25, 2.5, -.45, -.25, .20), (-.5, 3.0, .15, -.35, .28), (.35, 2.8, .30, .55, .25), (1.2, 2.3, .15, .50, .15)):
+        racine(m, [(x, .5, h), (x + d * .3, -.05, h - .2), (x + d, -.28, h * .62), (x + d * .7 + e * .3, -.12, h * .32), (x + d + e, -.4, -.3)], r, .05, 5, .35)
+    racine(m, [(-.45, -.1, 2.3), (-.9, -.35, 1.7), (-1.0, -.3, 1.0), (-.75, -.45, .6)], .11, .03, 4)
     peindre_racine(m)
 
 
@@ -512,7 +513,7 @@ def ra_f(m):
 
 
 # ================================================================================================ planche
-def rangee(noms, pas, sol, teinte=None, temoin=(0, 0), haut=6.5, recul=15.0, cible=.5, focale=48, z=0.0):
+def rangee(noms, pas, sol, teinte=None, temoin=(0, 0), haut=6.5, recul=15.0, cible=.5, focale=39, z=0.0, talus=False):
     def f(v):
         O.ciel(False)
         O.sol("Terre", sol, tex="terre")
@@ -520,6 +521,12 @@ def rangee(noms, pas, sol, teinte=None, temoin=(0, 0), haut=6.5, recul=15.0, cib
         for i, nom in enumerate(noms):
             c, r = i % 3, i // 3
             v.poser(nom, (c - 1) * pas + (r % 2) * pas * .18, r * pas * .72, z, i * 23 % 40 - 20, rgb=teinte)
+        if talus:
+            m = P.Modele("talus", {"Terre": ((134, 104, 74), "Terre"), "_ao": 0})
+            m.prof = 1
+            m.bx("Terre", (4 % 3 - 1) * pas + pas * .18 - 2.4, pas * .72 + .35, -.5, 4.8, 2, 3.7, .12)
+            m.finir()
+            O.poser("talus", O.vers_meshes(m))
         v.temoin(*temoin)
         return (0, -recul, haut), (0, pas * .30, cible), focale
     return f
@@ -559,7 +566,7 @@ CASES = [rangee(noms_de("galet"), 3.6, (150, 140, 110), temoin=(6.0, 3.4), recul
          rangee(noms_de("plaque"), 6.4, (120, 130, 84), temoin=(9.2, 5), recul=17, haut=8),
          rangee(noms_de("motte"), 5.4, (132, 126, 84), temoin=(8.0, 4)),
          rangee(noms_de("eclat"), 7.4, (138, 142, 96), temoin=(10.2, 5), recul=20, haut=7.5),
-         rangee(noms_de("racine"), 6.6, (104, 104, 70), temoin=(9.4, 5), recul=18, haut=7.5),
+         rangee(noms_de("racine"), 6.6, (104, 104, 70), temoin=(9.0, 6), recul=18, haut=7.5, talus=True),
          situation]
 
 
