@@ -13,6 +13,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GestureData = require(Shared.data.GestureData)
 local GestureTimeline = require(Shared.logic.GestureTimeline)
+local ServerConfig = require(Shared.data.ServerConfig)
 local AnimDef = require(Shared.logic.combat.AnimDef)
 local Ik = require(Shared.logic.combat.Ik)
 local ui = script.Parent.Parent.ui
@@ -20,6 +21,8 @@ local CombatPulse = require(ui.CombatPulse)
 local HeldObjects = require(ui.HeldObjects)
 local PageManager = require(ui.PageManager)
 local AnimPlayer = require(script.Parent.combat.AnimPlayer)
+local CameraGeste = require(script.Parent.CameraGeste)
+local MarqueBras = require(script.Parent.MarqueBras)
 
 local InterfaceGestures = {}
 
@@ -32,6 +35,10 @@ local GRACE = 0.06
 local STILL = 0.1
 -- Le menu se rouvre sans arrêt : son geste est déjà bref, il ne compte pas dans les ouvertures rapprochées.
 local UNCOUNTED = { menu = true }
+-- La marque se lit sur l'avant-bras et la caméra va aux yeux : le menu a alors une vraie version longue, comptée à part.
+local AVANT_BRAS = (ServerConfig.features :: any).marqueAvantBras == true
+-- Instants du geste `menu` où la lumière court dans la marque (s).
+local ALLUMAGE = { 0.15, 0.4 }
 
 type Set = { main: GestureTimeline.Def, hold: GestureTimeline.Def }
 
@@ -52,6 +59,7 @@ type Active = {
 local sets: { [string]: Set } = {}
 local active: Active? = nil
 local history: GestureTimeline.History = {}
+local menuHistory: GestureTimeline.History = {}
 local started = false
 
 -- Prévient les joueurs proches. Sans attendre : si le remote n'est pas déclaré, le geste reste simplement local.
@@ -104,7 +112,9 @@ function InterfaceGestures.free(): (Model?, Humanoid?)
 end
 
 local function reduced(): boolean
-	return GuiService.ReducedMotionEnabled or not PageManager.animationsEnabled
+	return GuiService.ReducedMotionEnabled
+		or not PageManager.animationsEnabled
+		or (AVANT_BRAS and Players.LocalPlayer:GetAttribute("ReducedMotion") == true)
 end
 
 -- Rectangle de l'écran qui entoure des points du monde.
@@ -133,7 +143,45 @@ local function restingHand(character: Model, main: GestureTimeline.Def): PageMan
 	return onScreen({ at })
 end
 
+-- Où est la marque : à l'écran tout de suite, ou là où elle sera quand le bras et la caméra seront arrivés.
+local function marqueOrigin(entry: Active): PageManager.Rect?
+	local character = entry.character
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local arm, head = character:FindFirstChild("LeftLowerArm"), character:FindFirstChild("Head")
+	if
+		root == nil
+		or arm == nil
+		or head == nil
+		or not (root:IsA("BasePart") and arm:IsA("BasePart") and head:IsA("BasePart"))
+	then
+		return nil
+	end
+	local at, eyes = arm.Position, head.Position
+	local t = GestureTimeline.animTime(entry.run, os.clock(), entry.gesture.duration)
+	if t < entry.gesture.reveal - 0.02 then
+		local main = setFor(entry.gesture).main
+		local bones = Ik.solve(AnimDef.sample(main, main.duration) :: any)
+		local scale = HeldObjects.scale(character)
+		at = root.CFrame:PointToWorldSpace((bones.LeftLowerArm.pos * scale) :: any)
+		eyes = root.CFrame:PointToWorldSpace((bones.Head.pos * scale) :: any)
+	end
+	local seen = CameraGeste.projeter(at, character, eyes)
+	if seen ~= nil then
+		return { x = seen.X, y = seen.Y, w = 1, h = 1 }
+	end
+	return onScreen({ at })
+end
+
+-- Lumière de la marque pendant le geste `menu` ; `away` : part du rangement déjà faite.
+local function lightMark(entry: Active, t: number, away: number)
+	if AVANT_BRAS and entry.page == "menu" then
+		local k = math.clamp((t - ALLUMAGE[1]) / (ALLUMAGE[2] - ALLUMAGE[1]), 0, 1)
+		MarqueBras.allumer(entry.character, k * (1 - away))
+	end
+end
+
 local function release(entry: Active)
+	lightMark(entry, 0, 1)
 	if entry.held ~= nil then
 		HeldObjects.destroy(entry.held)
 		entry.held = nil
@@ -156,11 +204,16 @@ local function reveal(entry: Active)
 	entry.proceed = nil
 	local origin: PageManager.Rect? = nil
 	if entry.page == "menu" then
-		origin = restingHand(entry.character, setFor(entry.gesture).main)
+		origin = if AVANT_BRAS
+			then marqueOrigin(entry)
+			else restingHand(entry.character, setFor(entry.gesture).main)
 	elseif entry.held ~= nil and not entry.dropped then
 		origin = onScreen(
 			HeldObjects.update(entry.held, entry.character, objectTime(entry, os.clock()), 0)
 		)
+	end
+	if AVANT_BRAS then
+		CameraGeste.eclaircir()
 	end
 	proceed(origin)
 end
@@ -169,6 +222,13 @@ end
 local function putAway(entry: Active, hurried: boolean)
 	if entry.awayAt ~= nil then
 		return
+	end
+	if AVANT_BRAS then
+		if hurried then
+			CameraGeste.couper()
+		else
+			CameraGeste.relacher()
+		end
 	end
 	local now = os.clock()
 	entry.proceed = nil
@@ -210,15 +270,20 @@ local function open(page: string, proceed: (origin: PageManager.Rect?) -> ())
 	local now = os.clock()
 	local character, humanoid = InterfaceGestures.free()
 	local combat = CombatPulse.active()
+	local counted = not UNCOUNTED[page]
+	local past = if counted then history elseif AVANT_BRAS then menuHistory else {}
 	local version: GestureTimeline.Version = GestureTimeline.choose(true, {
 		now = now,
 		inCombat = combat,
 		reduced = reduced(),
-		moving = humanoid ~= nil and humanoid.MoveDirection.Magnitude > STILL,
+		moving = (humanoid ~= nil and humanoid.MoveDirection.Magnitude > STILL)
+			or (AVANT_BRAS and Players.LocalPlayer:GetAttribute("Mounted") ~= nil),
 		free = character ~= nil,
-	}, if UNCOUNTED[page] then {} else history)
-	if not UNCOUNTED[page] then
+	}, past)
+	if counted then
 		history = GestureTimeline.record(history, now)
+	elseif AVANT_BRAS then
+		menuHistory = GestureTimeline.record(menuHistory, now)
 	end
 	if version == "none" or character == nil then
 		proceed(nil)
@@ -250,6 +315,9 @@ local function open(page: string, proceed: (origin: PageManager.Rect?) -> ())
 		dropped = false,
 	}
 	active = entry
+	if AVANT_BRAS and version == "long" and gesture.camera ~= nil then
+		CameraGeste.demander(character, gesture.camera, gesture.duration)
+	end
 	InterfaceGestures.send(gesture.id)
 end
 
@@ -265,6 +333,9 @@ end
 local function interrupted(reason: string)
 	local entry = active
 	if entry == nil or entry.awayAt ~= nil then
+		if AVANT_BRAS then
+			CameraGeste.couper() -- elle revenait doucement : elle est rendue tout de suite
+		end
 		return
 	end
 	if reason == "hit" and not entry.gesture.closeOnHit then
@@ -293,6 +364,7 @@ local function step()
 	local awayAt = entry.awayAt
 	if awayAt ~= nil then
 		local a = (now - awayAt) / entry.awayTime
+		lightMark(entry, entry.awayFrom, math.clamp(a, 0, 1))
 		if a >= 1 or entry.dropped then
 			release(entry)
 		elseif entry.held ~= nil then
@@ -315,8 +387,18 @@ local function step()
 			reveal(entry)
 		end
 		entry.dropped = true
+		if AVANT_BRAS then
+			CameraGeste.relacher()
+		end
 		InterfaceGestures.send("stop")
 		AnimPlayer.stop(entry.character, 0.18, TAG)
+	end
+	if AVANT_BRAS and entry.page == "menu" then
+		lightMark(entry, objectTime(entry, now), 0)
+		-- Un pas rend sa caméra au joueur ; la roue reste ouverte.
+		if humanoid ~= nil and humanoid.MoveDirection.Magnitude > STILL then
+			CameraGeste.relacher()
+		end
 	end
 
 	local show, done = GestureTimeline.step(entry.run, now)
@@ -354,6 +436,11 @@ function InterfaceGestures.start()
 		return
 	end
 	started = true
+	if AVANT_BRAS then
+		GestureData.installerMarque()
+		CameraGeste.start()
+		MarqueBras.start()
+	end
 	CombatPulse.start()
 	PageManager.setGate({ open = open, closed = closed })
 	CombatPulse.onHit(function()

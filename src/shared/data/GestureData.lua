@@ -6,6 +6,8 @@
 -- commence à prendre la place de l'objet. `object` : objet tenu, dessiné par client/ui/HeldObjects.
 -- Repères utiles : sol à 4,7 sous les épaules, ceinture vers y = -1,9, yeux vers y = +0,9 ; bras tendu 1,8.
 
+local PossessionCamera = require("../logic/PossessionCamera")
+
 local GestureData = {}
 
 export type Gesture = {
@@ -15,6 +17,7 @@ export type Gesture = {
 	duration: number,
 	closeOnHit: boolean, -- un joueur attaqué range tout d'un coup
 	keys: { any },
+	camera: PossessionCamera.Vue?, -- version longue : la caméra va aux yeux (drapeau marqueAvantBras)
 }
 
 -- Forme lâche de GestureTimeline.Object : les pièces n'ont pas toutes les mêmes champs.
@@ -22,6 +25,8 @@ export type Object = {
 	appear: number,
 	gone: number?,
 	open: { number },
+	ecart: { number }?,
+	fondu: number?,
 	light: number?,
 	stations: { any },
 	parts: { any },
@@ -1057,6 +1062,189 @@ local objects: { [string]: Object } = {
 GestureData.objects = objects
 
 GestureData.gestures = gestures
+
+---------------------------------------------------------------------------------------------------
+-- Drapeau `marqueAvantBras` : la marque se lit sur l'avant-bras, la carte sort du sac. Mêmes identifiants que les
+-- gestes qu'ils remplacent : le serveur et les autres joueurs n'ont rien à apprendre.
+
+local gestesMarque: { [string]: Gesture } = {
+	-- L'avant-bras gauche monte devant les yeux, l'autre main vient toucher la marque.
+	menu = {
+		id = "menu",
+		object = "marqueBras",
+		reveal = 0.4,
+		duration = 0.55,
+		closeOnHit = true,
+		camera = { debut = 0.03, fin = 0.36, cible = "marque", bas = 7, recul = 0, avancee = 0.22 },
+		keys = {
+			{ t = 0 },
+			-- Le bras part de la hanche : l'épaule charge.
+			{
+				t = 0.07,
+				ease = { "Quad", "Out" },
+				hips = { y = -0.09 },
+				chest = { yaw = -6, lean = 6 },
+				head = { yaw = -4, lean = 6 },
+				L = { -0.92, -1.5, -0.6, f = { 0.1, -0.5, -1 }, p = { 0.9, 0.2, 0.4 } },
+			},
+			{
+				t = 0.24,
+				ease = { "Cubic", "Out" },
+				hips = { y = -0.02 },
+				chest = { yaw = -8, lean = -2, tilt = 2 },
+				head = { yaw = 16, lean = 8 },
+				L = { 0.12, 0.02, -1.5, f = { 0.55, 0.75, -0.45 }, p = { 0, 0.5, 0.9 } },
+				R = { 0.7, -1.2, -0.8, f = { -0.4, -0.2, -1 }, p = { -0.9, 0, 0.2 } },
+			},
+			-- La main droite arrive sur la marque : le bras cède un peu sous le doigt.
+			{
+				t = 0.42,
+				ease = { "Cubic", "Out" },
+				hips = { y = -0.04 },
+				chest = { yaw = -12, lean = 2, tilt = 0 },
+				head = { yaw = 20, lean = 18 },
+				L = { 0.08, -0.2, -1.46 },
+				R = { 0.42, -0.62, -1.08, f = { -0.85, 0.35, -0.3 }, p = { -0.2, -0.6, -0.8 } },
+			},
+			{
+				t = 0.55,
+				ease = { "Sine", "InOut" },
+				L = { 0.08, -0.17, -1.46 },
+				R = { 0.5, -0.68, -1.04 },
+			},
+		},
+	},
+
+	-- La main droite passe par-dessus l'épaule, tire le rouleau du sac ; les deux poings le déroulent.
+	map = {
+		id = "map",
+		object = "rouleauSac",
+		reveal = 0.78,
+		duration = 0.9,
+		closeOnHit = true,
+		camera = { debut = 0.34, fin = 0.74, cible = "mains", bas = 0, recul = 0.85, avancee = 0.1 },
+		keys = {
+			{ t = 0 },
+			{
+				t = 0.1,
+				ease = { "Quad", "Out" },
+				hips = { y = -0.1 },
+				chest = { yaw = 8, lean = 8, tilt = 0 },
+				head = { yaw = -8, lean = 4 },
+				R = { 1.15, -0.5, -0.75, f = { 0.2, 0.6, -0.8 }, p = { -0.9, 0.1, -0.3 } },
+			},
+			-- La main plonge dans le sac, derrière l'épaule.
+			{
+				t = 0.26,
+				ease = { "Quad", "InOut" },
+				hips = { yaw = -4, y = -0.06 },
+				chest = { yaw = -16, lean = 6, tilt = -5 },
+				head = { yaw = -20, lean = 8 },
+				R = { 0.72, 0.62, 0.42, f = { 0, -0.2, 1 }, p = { -0.9, -0.3, 0 } },
+				L = { -0.85, -1.2, -0.75, f = { 0.2, -0.4, -1 }, p = { 1, 0, 0 } },
+			},
+			-- Le rouleau vient, haut, puis passe devant.
+			{
+				t = 0.36,
+				ease = { "Back", "Out" },
+				chest = { yaw = -8, lean = 0, tilt = -2 },
+				head = { yaw = -8, lean = 4 },
+				R = { 0.92, 0.98, -0.3, f = { 0, 1, 0 }, p = { -1, 0, 0 } },
+			},
+			{
+				t = 0.52,
+				ease = { "Cubic", "InOut" },
+				hips = { yaw = 0, y = -0.13 },
+				chest = { yaw = 0, lean = 8, tilt = 0 },
+				head = { yaw = 0, lean = 14 },
+				R = { 0.2, -0.42, -1.14, f = GRIP_F, p = { -1, 0, 0 } },
+				L = { -0.2, -0.42, -1.14, f = GRIP_F, p = { 1, 0, 0 } },
+			},
+			{
+				t = 0.76,
+				ease = { "Back", "Out" },
+				hips = { y = -0.02 },
+				chest = { lean = -6 },
+				head = { lean = 4 },
+				R = { 1.16, 0.16, -1.2 },
+				L = { -1.16, 0.16, -1.2 },
+			},
+			{
+				t = 0.9,
+				hips = { y = -0.05 },
+				chest = { lean = 1 },
+				head = { lean = 9 },
+				R = { 1.08, 0.06, -1.22 },
+				L = { -1.08, 0.06, -1.22 },
+			},
+		},
+	},
+}
+
+local objetsMarque: { [string]: Object } = {
+	-- Seulement la lueur du cœur : les traits sont posés par MarqueBras (six dessins).
+	marqueBras = {
+		appear = 0.1,
+		open = { 0.16, 0.42 },
+		light = 6,
+		stations = { { t = 0, on = "LA", at = { 0, -0.42, -0.27 } } },
+		parts = {
+			{
+				size = { 0.02, 0.02, 0.02 },
+				openSize = { 0.09, 0.09, 0.03 },
+				rot = { 0, 0, 45 },
+				color = "mark",
+				openColor = "markCore",
+				glow = true,
+			},
+		},
+	},
+}
+
+-- Le sac reste au dos le temps du geste ; le rouleau est celui de la carte, sorti par le haut.
+do
+	local parts: { any } = {}
+	for _, piece in objects.scroll.parts do
+		table.insert(parts, table.clone(piece))
+	end
+	local function sac(piece: any)
+		piece.on = "UT"
+		table.insert(parts, piece)
+	end
+	sac({ size = { 1.05, 1.15, 0.42 }, at = { 0, -0.1, 0.66 }, color = "leather" })
+	sac({ size = { 1.12, 0.42, 0.48 }, at = { 0, 0.36, 0.67 }, color = "leatherDark" })
+	sac({ size = { 0.72, 0.42, 0.16 }, at = { 0, -0.34, 0.93 }, color = "leatherDark" })
+	sac({ size = { 0.14, 0.18, 0.06 }, at = { 0, 0.12, 0.93 }, color = "brass" })
+	sac({ size = { 0.14, 1.5, 0.06 }, at = { 0.5, 0.05, -0.46 }, color = "leatherDark" })
+	sac({ size = { 0.14, 1.5, 0.06 }, at = { -0.5, 0.05, -0.46 }, color = "leatherDark" })
+	sac({ size = { 0.14, 0.06, 1 }, at = { 0.5, 0.8, 0.02 }, color = "leatherDark" })
+	sac({ size = { 0.14, 0.06, 1 }, at = { -0.5, 0.8, 0.02 }, color = "leatherDark" })
+	objetsMarque.rouleauSac = {
+		appear = 0,
+		open = { 0.52, 0.76 },
+		ecart = { 0.44, 0.52 },
+		fondu = 0.08,
+		stations = {
+			{ t = 0.2, on = "UT", at = { 0.3, 0.2, 0.62 }, rot = { 180, 0, 8 } },
+			{ t = 0.28, on = "R", at = { 0, 0, -0.1 }, rot = { -90, 0, 0 } },
+			{ t = 0.4, on = "R", at = { 0, 0, -0.1 }, rot = { -90, 0, 0 } },
+			{ t = 0.52, on = "mid", at = { 0, 0.05, 0.02 } },
+		},
+		parts = parts,
+	}
+end
+
+GestureData.marque = { gestes = gestesMarque, objets = objetsMarque }
+
+-- Remplace les gestes `menu` et `map`. Appelé une fois au démarrage, seulement si le drapeau est allumé.
+function GestureData.installerMarque()
+	for id, geste in gestesMarque do
+		gestures[id] = geste
+	end
+	for id, objet in objetsMarque do
+		objects[id] = objet
+	end
+end
 
 -- Page ou interface → geste. Une page absente s'ouvre sans geste (réglages, test, arsenal).
 GestureData.byPage = {

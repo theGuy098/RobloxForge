@@ -143,6 +143,7 @@ local ServerConfig: ServerConfig = {
 		cuisine = false, -- cuisine et repas (RepasService) : seul le bonus de force agit pour l'instant
 		fauneAmbiance = false, -- petits animaux d'ambiance ; sans leurs modèles, des boîtes et des boules
 		pageUnique = false, -- sac en liste et fiche, un seul bouton (PageListeFiche) : à voir sur téléphone
+		marqueAvantBras = false, -- marque sur l'avant-bras, caméra aux yeux, carte sortie du sac ; demande interfaceGestures et emotes
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",
@@ -313,6 +314,7 @@ ServerConfig.profiles = {
 			"recolte",
 			"peche",
 			"pageUnique",
+			"marqueAvantBras",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
 		controllers = PLAYER_CONTROLLERS,

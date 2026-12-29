@@ -34,7 +34,7 @@ local MATERIALS: { [string]: Enum.Material } = {
 	parchment = Enum.Material.Cardboard,
 	parchmentEdge = Enum.Material.Cardboard,
 }
-local LIMBS = { "RightHand", "LeftHand", "Head" }
+local LIMBS = { "RightHand", "LeftHand", "Head", "LeftLowerArm", "UpperTorso" }
 local LIGHT_BRIGHTNESS = 1.6
 
 function HeldObjects.create(object: GestureTimeline.Object, name: string): Held
