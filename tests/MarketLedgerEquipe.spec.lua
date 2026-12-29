@@ -1,6 +1,10 @@
 --!nocheck
 local Loader = (require :: any)("./support/Loader")
 local MarketLedger = Loader.load("logic", "MarketLedger")
+local MarketDepot = Loader.load("logic", "MarketDepot")
+local MarketOutbox = Loader.load("logic", "MarketOutbox")
+local Market = Loader.load("logic", "Market")
+local MarketData = Loader.load("data", "MarketData")
 return function()
 	describe("MarketLedger : objets qui ne se vendent pas", function()
 		local function data()
@@ -53,5 +57,48 @@ return function()
 				expect(d.items.arme ~= nil).to.equal(true)
 			end
 		)
+
+		-- Constat 8 du plan (§24.1) : les trois sorties possibles du sac.
+		it("ne se met pas en vente", function()
+			local market = Market.new(MarketData)
+			for _, id in { "arme", "casque", "histoire" } do
+				local d = data()
+				local key = "item:" .. id
+				local result = market.createSellOrder(
+					market.newBook("aureval"),
+					MarketLedger.wallet(d, key),
+					{ playerId = "a" },
+					key,
+					1,
+					100,
+					0
+				)
+				expect(result.ok).to.equal(false)
+				expect(d.items[id] ~= nil).to.equal(true)
+			end
+		end)
+
+		it("ne se dépose ni ne s'engage dans une opération de marché", function()
+			local rules =
+				{ maxPending = 8, maxQuantity = 99, maxUnitPrice = 999, maxOrderValue = 9999 }
+			for _, id in { "arme", "casque", "histoire" } do
+				local d = data()
+				d.ecus = 50
+				expect((MarketDepot.take(d, "item:" .. id, 1))).to.equal(false)
+				for _, kind in { "sell", "sellNow" } do
+					local op = MarketOutbox.begin(d, "a", {
+						kind = kind,
+						town = "aureval",
+						shard = 0,
+						itemKey = "item:" .. id,
+						quantity = 1,
+						unitPrice = 10,
+					}, rules, 0)
+					expect(op).to.equal(nil)
+				end
+				expect(d.items[id] ~= nil).to.equal(true)
+				expect(d.ecus).to.equal(50)
+			end
+		end)
 	end)
 end

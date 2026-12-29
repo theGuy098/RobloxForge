@@ -61,6 +61,16 @@ local RISKY_FLAGS = {
 	"terrainContinent",
 	"horizon",
 	"voyageLibre",
+	"coffres",
+	"passeurs",
+	"bossEchelle",
+	"guilde",
+	"reputation",
+	"ouverture",
+	"pvp",
+	"crime",
+	"prison",
+	"mentor",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -121,6 +131,16 @@ local EXPECTED_FLAGS = {
 	"terrainContinent",
 	"horizon",
 	"voyageLibre",
+	"coffres",
+	"passeurs",
+	"bossEchelle",
+	"guilde",
+	"reputation",
+	"ouverture",
+	"pvp",
+	"crime",
+	"prison",
+	"mentor",
 }
 
 local function keysOf(map: { [string]: any }): { string }

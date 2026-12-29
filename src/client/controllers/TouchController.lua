@@ -18,6 +18,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local TouchLayout = require(Shared.logic.TouchLayout)
 local PageManager = require(script.Parent.Parent.ui.PageManager)
 local TouchButtons = require(script.Parent.Parent.ui.TouchButtons)
@@ -254,7 +255,7 @@ function TouchController.start()
 	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local created = TouchButtons.create(playerGui, onInput)
 	handle = created
-	TouchButtons.setCaption(created, "attack", "Attaque")
+	TouchButtons.setCaption(created, "attack", Strings.get("interfaces_combat_attaque"))
 
 	created.gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
 	Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(watchViewport)

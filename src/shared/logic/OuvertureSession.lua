@@ -64,6 +64,12 @@ function OuvertureSession.recevoir(
 		session.lieu, session.protege = "arrivee", true
 		return { { genre = "deplacer", lieu = "arrivee" }, { genre = "partir" } }, nil
 	end
+	if message == "echec" then
+		-- La scène n'a pas pu se jouer chez lui (même avant d'avoir reçu le départ) : il est libre, et elle
+		-- reviendra à la prochaine connexion.
+		session.phase = "finie"
+		return { { genre = "liberer" } }, nil
+	end
 	if session.phase ~= "jeu" then
 		return {}, "pas commencée"
 	end
@@ -97,10 +103,6 @@ function OuvertureSession.recevoir(
 		if not session.rejouee then
 			return {}, "jamais vue"
 		end
-		session.phase = "finie"
-		return { { genre = "liberer" } }, nil
-	elseif message == "echec" then
-		-- La scène n'a pas pu se jouer chez lui : il est libre, et elle reviendra à la prochaine connexion.
 		session.phase = "finie"
 		return { { genre = "liberer" } }, nil
 	end

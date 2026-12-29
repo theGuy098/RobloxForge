@@ -25,6 +25,8 @@ export type Fighter = {
 	sanctuary: boolean?,
 	-- Identifiant du duel en cours, partagé par les deux duellistes.
 	duelWith: number?,
+	-- Instant où il est sorti d'un lieu sûr.
+	enteredAt: number?,
 }
 
 export type Aggression = { [string]: number }
@@ -86,6 +88,53 @@ function Pvp.zoneAt(x: number, z: number, onRoad: boolean?): string
 	return "sauvage"
 end
 
+export type Route = { type: string, points: string }
+
+-- « Ce point est-il sur une grande route ? » à partir des tracés (data/carte/Routes : « x,z,altitude,largeur; »).
+function Pvp.roadFinder(routes: { Route }): (x: number, z: number) -> boolean
+	local CELL = 256
+	local grid: { [string]: { { number } } } = {}
+	for _, route in routes do
+		if not PvpData.roadTypes[route.type] then
+			continue
+		end
+		local lastX: number?, lastZ: number? = nil, nil
+		for x, z, width in string.gmatch(route.points, "([^,;]+),([^,;]+),[^,;]+,([^,;]+)") do
+			local bx, bz = tonumber(x) :: number, tonumber(z) :: number
+			local reach = (tonumber(width) :: number) / 2 + PvpData.roadMargin
+			if lastX ~= nil and lastZ ~= nil then
+				local segment = { lastX, lastZ, bx, bz, reach }
+				for i = (math.min(lastX, bx) - reach) // CELL, (math.max(lastX, bx) + reach) // CELL do
+					for j = (math.min(lastZ, bz) - reach) // CELL, (math.max(lastZ, bz) + reach) // CELL do
+						local key = i .. ":" .. j
+						grid[key] = grid[key] or {}
+						table.insert(grid[key], segment)
+					end
+				end
+			end
+			lastX, lastZ = bx, bz
+		end
+	end
+	return function(x: number, z: number): boolean
+		if not finite(x) or not finite(z) then
+			return false
+		end
+		local near: { { number } } = grid[(x // CELL) .. ":" .. (z // CELL)] or {}
+		for _, s in near do
+			local dx, dz = s[3] - s[1], s[4] - s[2]
+			local length = dx * dx + dz * dz
+			local t = if length > 0
+				then math.clamp(((x - s[1]) * dx + (z - s[2]) * dz) / length, 0, 1)
+				else 0
+			local ox, oz = x - s[1] - dx * t, z - s[2] - dz * t
+			if ox * ox + oz * oz <= s[5] * s[5] then
+				return true
+			end
+		end
+		return false
+	end
+end
+
 local function pairKey(a: number, b: number): string
 	return string.format("%.0f>%.0f", a, b)
 end
@@ -124,7 +173,7 @@ local function valid(fighter: any): boolean
 end
 
 -- Renvoie (true, nil, info) ou (false, raison). Raisons : invalid, self, dead, prison, duel, safe_zone,
--- low_level, group, guild, arrival_attacker, arrival_victim, peaceful.
+-- low_level, group, guild, arrival_attacker, arrival_victim, not_warned, peaceful.
 function Pvp.canHit(attacker: Fighter, victim: Fighter, ctx: Context): (boolean, string?, Info?)
 	if not valid(attacker) or not valid(victim) or type(ctx) ~= "table" or not finite(ctx.now) then
 		return false, "invalid"
@@ -172,6 +221,16 @@ function Pvp.canHit(attacker: Fighter, victim: Fighter, ctx: Context): (boolean,
 		if at ~= nil and finite(at) and ctx.now - at < PvpData.arrivalSeconds then
 			return false, if index == 1 then "arrival_attacker" else "arrival_victim"
 		end
+	end
+	local entered = victim.enteredAt
+	if
+		entered ~= nil
+		and finite(entered)
+		and ctx.now - entered < PvpData.enterSeconds
+		and victim.hostile ~= true
+		and not selfDefense
+	then
+		return false, "not_warned"
 	end
 	if attacker.hostile ~= true and not selfDefense then
 		return false, "peaceful"

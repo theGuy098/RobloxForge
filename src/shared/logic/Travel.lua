@@ -10,7 +10,12 @@ export type Travel = {
 	cost: (fromId: string, toId: string) -> number?,
 	discover: (discovered: { [string]: boolean }, x: number, z: number) -> { string },
 	destinations: (discovered: { [string]: boolean }, fromId: string) -> { Destination },
-	pay: (traveller: Traveller, fromId: string, toId: string) -> (boolean, string?, number),
+	pay: (
+		traveller: Traveller,
+		fromId: string,
+		toId: string,
+		extra: number?
+	) -> (boolean, string?, number),
 }
 
 local Travel = {}
@@ -82,11 +87,13 @@ function Travel.new(
 		return list
 	end
 
-	-- Vérifie la destination et débite le prix. Renvoie (succès, raison, prix).
+	-- Vérifie la destination et débite le prix, plus `extra` (supplément déjà calculé, au poids par exemple).
+	-- Renvoie (succès, raison, prix).
 	local function pay(
 		traveller: Traveller,
 		fromId: string,
-		toId: string
+		toId: string,
+		extra: number?
 	): (boolean, string?, number)
 		local price = cost(fromId, toId)
 		if price == nil then
@@ -98,6 +105,7 @@ function Travel.new(
 		if not traveller.discovered[toId] then
 			return false, "not_discovered", 0
 		end
+		price += extra or 0
 		if traveller.ecus < price then
 			return false, "not_enough_ecus", price
 		end

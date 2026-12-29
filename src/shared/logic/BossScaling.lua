@@ -95,4 +95,27 @@ function BossScaling.lootShare(
 	return shares
 end
 
+-- Découpe un total entier selon des parts (somme 1) : plus forts restes, l'ordre de la liste départage.
+-- La somme rendue vaut toujours `total` : un partage ne crée ni ne perd rien.
+function BossScaling.split(total: number, shares: { number }): { number }
+	local amounts, rests = {}, {}
+	local given = 0
+	for index, share in shares do
+		local exact = total * share
+		amounts[index] = math.floor(exact + 1e-9)
+		given += amounts[index]
+		table.insert(rests, { index = index, rest = exact - amounts[index] })
+	end
+	table.sort(rests, function(a, b)
+		if math.abs(a.rest - b.rest) > 1e-9 then
+			return a.rest > b.rest
+		end
+		return a.index < b.index
+	end)
+	for rank = 1, math.min(total - given, #rests) do
+		amounts[rests[rank].index] += 1
+	end
+	return amounts
+end
+
 return BossScaling

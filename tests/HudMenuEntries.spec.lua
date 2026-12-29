@@ -106,9 +106,28 @@ return function()
 
 		it("ignore les autres drapeaux de ServerConfig", function()
 			local entrees =
-				MenuEntries.optional({ social = true, cinematics = true, dialogue = true })
+				MenuEntries.optional({ death = true, cinematics = true, dialogue = true })
 			expect(#entrees).to.equal(0)
 		end)
+
+		it(
+			"ouvre groupe, échange, liens et guilde chacun par son seul drapeau, sans touche",
+			function()
+				for feature, id in
+					{
+						social = "groupe",
+						trade = "echange",
+						reputation = "liens",
+						guilde = "guilde",
+					} :: any
+				do
+					local entrees = MenuEntries.optional({ [feature] = true })
+					expect(#entrees).to.equal(1)
+					expect(entrees[1].id).to.equal(id)
+					expect(entrees[1].shortcut).to.equal("Unknown")
+				end
+			end
+		)
 
 		it("indique le drapeau de chaque entrée", function()
 			local entrees = MenuEntries.optional({ quests = true, rewards = true })

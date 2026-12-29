@@ -25,6 +25,11 @@ local packs: { [string]: Pack } = {
 	Crime = optional("Crime", "crime"),
 	Histoire = optional("Histoire", "story"),
 	Donjon = optional("Donjon", "dungeons"),
+	Marche = optional("Marche", "coffres"),
+	Guilde = optional("Guilde", "guilde"),
+	Reputation = optional("Reputation", "reputation"),
+	Ouverture = optional("Ouverture", "ouverture"),
+	Groupe = require("./textes/Groupe"),
 }
 
 local fr: TextTable = {}

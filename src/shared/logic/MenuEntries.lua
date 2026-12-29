@@ -19,6 +19,10 @@ local SPECS: { Spec } = {
 	{ id = "quests", key = "menu_quests", shortcut = "L", feature = "quests" },
 	{ id = "achievements", key = "menu_achievements", shortcut = "U", feature = "rewards" },
 	{ id = "characterSheet", key = "menu_fiche", shortcut = "P", feature = "characterSheet" },
+	{ id = "groupe", key = "groupe_titre", shortcut = "Unknown", feature = "social" },
+	{ id = "echange", key = "echange_titre", shortcut = "Unknown", feature = "trade" },
+	{ id = "liens", key = "liens_titre", shortcut = "Unknown", feature = "reputation" },
+	{ id = "guilde", key = "guilde_titre", shortcut = "Unknown", feature = "guilde" },
 	-- Réglages : pas de touche, on y va par le menu en rond.
 	{
 		id = "settings",
@@ -37,6 +41,10 @@ local WHEEL_ORDER = {
 	"characterSheet",
 	"quests",
 	"map",
+	"groupe",
+	"echange",
+	"liens",
+	"guilde",
 	"achievements",
 	"emotes",
 	"settings",

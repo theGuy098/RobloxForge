@@ -2,6 +2,7 @@
 -- Le vrai DungeonService, joué sous Lune avec un hôte factice : entrée, coupure, retour, mort, choix, récompenses.
 -- Ne tourne pas dans Studio (le service y a ses vraies dépendances).
 local HORS_ROBLOX = game == nil
+local SYLVE = "souterrains_de_la_sylve"
 
 local function charger(hote)
 	local fs = require("@lune/fs")
@@ -9,6 +10,7 @@ local function charger(hote)
 	local monde =
 		{ now = 1000, wall = 1800000000, pousses = {}, remotes = {}, faits = {}, objets = {} }
 	monde.xp, monde.joueurs, monde.data = {}, {}, {}
+	monde.marques = {}
 	local doublures = {
 		["src/server/services/AuditLog"] = { record = function() end },
 		["src/server/remotes/RemoteService"] = {
@@ -112,7 +114,12 @@ local function charger(hote)
 			monde.choixPose = true
 		end,
 		door = vide,
-		mark = vide,
+		mark = function(_, cle, etat)
+			monde.marques[cle] = etat
+		end,
+		chant = function(_, cles)
+			monde.chant = cles
+		end,
 		breath = vide,
 		push = vide,
 		boss = vide,
@@ -203,7 +210,9 @@ local function charger(hote)
 				end
 				local rangee = table.find(monde.plan.path, salle)
 				if monde.plan.byId[salle].puzzle then
-					for _, cle in monde.plan.byId[salle].puzzle.keys do
+					local enigme = monde.plan.byId[salle].puzzle
+					-- Une suite ne se joue qu'après l'avoir entendue.
+					for _, cle in (if enigme.chant then monde.chant or {} else enigme.keys) do
 						monde.appels.used(joueurs[1], "repere", cle)
 					end
 				elseif salle == monde.plan.boss then
@@ -442,6 +451,92 @@ return function()
 			expect(m.service.isInside(joueur)).to.equal(false)
 			m.ou[1] = nil
 			expect(m.service.request(joueur, "cave_qui_respire", "histoire").ok).to.equal(true)
+		end)
+
+		for _, nombre in { 1, 3, 5 } do
+			it(
+				`Sylve à {nombre} : défaite, reprise, départ, récompense et choix une fois`,
+				function()
+					local m = charger()
+					m.groupe = {}
+					local joueurs = {}
+					for i = 1, nombre do
+						m.groupe[i] = "g"
+						joueurs[i] = m.arrive(i, {
+							level = 24,
+							storyFlags = {},
+							consumables = {},
+							mainQuest = { done = { c1_05 = true } },
+						})
+						expect(m.service.request(joueurs[i], SYLVE, "histoire").ok).to.equal(true)
+					end
+					-- Tout le monde tombe dans la première salle de combat.
+					m.avance(1)
+					for _, joueur in joueurs do
+						m.ou[joueur.UserId] = m.plan.path[2]
+					end
+					m.avance(2)
+					expect(next(m.ennemis) ~= nil).to.equal(true)
+					for _, joueur in joueurs do
+						m.service.deathCounts(joueur, "corps" .. joueur.UserId)
+					end
+					expect(next(m.ennemis)).to.equal(nil)
+					expect(m.service.salleFinie(m.id, m.plan.path[2])).to.equal(false)
+					m.avance(8)
+					expect(m.ou[1]).to.equal(m.plan.path[1])
+					-- Le dernier s'en va (à plusieurs) ; les autres reprennent et finissent.
+					if nombre > 1 then
+						m.service.leave(table.remove(joueurs), "abandon")
+					end
+					m.finir(joueurs)
+					expect(m.chant ~= nil and #m.chant == 4).to.equal(true)
+					for _, joueur in joueurs do
+						local id = joueur.UserId
+						expect(m.compte("dungeonCleared", id)).to.equal(1)
+						expect(m.butin(id, "donjon")).to.equal(1)
+						m.appels.used(joueur, "choix", "tue") -- issue d'un autre donjon
+						expect(m.data[id].storyFlags.cerf_sylve).to.equal(nil)
+						m.appels.used(joueur, "choix", "bois")
+						m.appels.used(joueur, "choix", "veille")
+						expect(m.data[id].storyFlags.cerf_sylve).to.equal("bois")
+						expect(m.butin(id, "donjon_choix")).to.equal(1)
+						expect(m.data[id].storyFlags.dormeur).to.equal(nil)
+					end
+					if nombre > 1 then
+						expect(m.compte("dungeonCleared", nombre)).to.equal(0)
+					end
+					m.avance(5)
+					expect(m.compte("dungeonCleared")).to.equal(#joueurs)
+				end
+			)
+		end
+
+		it("Sylve : une fausse note éteint toutes les pierres", function()
+			local m = charger()
+			local joueur = m.arrive(1)
+			m.data[1].level = 24
+			m.service.request(joueur, SYLVE, "histoire")
+			m.avance(1)
+			for _, salle in m.plan.path do
+				m.ou[1] = salle
+				m.avance(1)
+				if m.plan.byId[salle].puzzle then
+					break
+				end
+				for _ = 1, 10 do
+					for cle in table.clone(m.ennemis) do
+						m.ennemis[cle] = nil
+						m.appels.foeDown(cle, { 1 })
+					end
+					m.avance(2)
+				end
+			end
+			m.avance(4)
+			local suite = m.chant
+			m.appels.used(joueur, "repere", suite[1])
+			expect(m.marques[suite[1]]).to.equal("allume")
+			m.appels.used(joueur, "repere", suite[3])
+			expect(m.marques[suite[1]]).to.equal("eteint")
 		end)
 	end)
 end

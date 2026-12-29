@@ -57,7 +57,7 @@ end
 local function showMenu(finished: () -> boolean)
 	local MainMenu = require(script.ui.MainMenu)
 	MainMenu.show(function()
-		if not profile.slimeIntro then
+		if not profile.slimeIntro or ServerConfig.features.ouverture then
 			return
 		end
 		task.spawn(function()
@@ -260,6 +260,12 @@ task.spawn(function()
 	startOptional("death", "DeathController", function()
 		return require(script.controllers.DeathController)
 	end)
+	startOptional("pvp", "PvpController", function()
+		return require(script.controllers.PvpController)
+	end)
+	startOptional("crime", "CrimeController", function()
+		return require(script.controllers.CrimeController)
+	end)
 	startOptional("interfaceGestures", "InterfaceGestures", function()
 		return require(script.controllers.InterfaceGestures)
 	end)
@@ -294,6 +300,9 @@ task.spawn(function()
 	startOptional("social", "SocialController", function()
 		return require(script.controllers.SocialController)
 	end)
+	startOptional("trade", "TradeController", function()
+		return require(script.controllers.TradeController)
+	end)
 	startOptional("liveOps", "LiveOpsController", function()
 		return require(script.controllers.LiveOpsController)
 	end)
@@ -303,6 +312,10 @@ task.spawn(function()
 	end)
 	startOptional("worldEvents", "WorldEventBanner", function()
 		return require(script.ui.WorldEventBanner)
+	end)
+	-- Attend seul la fermeture du menu ; démarre aussi le ciel fendu (CielFenduController).
+	startOptional("ouverture", "OuvertureController", function()
+		return require(script.controllers.OuvertureController)
 	end)
 	startupDone = true
 	print(

@@ -46,6 +46,7 @@ local function create(class)
 		hidden.rotation = CFrame.new()
 		values.Size = Vector3.new(2, 2, 1)
 		values.AssemblyLinearVelocity = Vector3.zero
+		values.Destroying = signal()
 	elseif class == "ProximityPrompt" then
 		values.Triggered = signal()
 	end
@@ -329,6 +330,10 @@ function Faux.monde(options)
 			end,
 		},
 	}
+	-- Services en plus, pour les essais qui lancent le monde (Lighting, Debris...).
+	for name, service in options.services or {} do
+		simple[name] = service
+	end
 	local game = {
 		JobId = "essai",
 		GetService = function(_, name)
@@ -439,6 +444,9 @@ function Faux.monde(options)
 		local name = string.match(path, "([^/]+)$")
 		if services[path] then
 			return services[path]
+		elseif options.doubles and options.doubles[name] then
+			-- Un double demandé par le test l'emporte aussi sur un module partagé (ceux qui veulent Color3).
+			return options.doubles[name]
 		elseif string.sub(path, 1, 11) == "src/shared/" then
 			return (require :: any)("../../" .. path)
 		elseif doubles[name] then
@@ -467,6 +475,7 @@ function Faux.monde(options)
 		Vector3 = Vector3,
 		CFrame = CFrame,
 		Color3 = roblox.Color3,
+		UDim2 = roblox.UDim2,
 		Enum = roblox.Enum,
 		RaycastParams = {
 			new = function()

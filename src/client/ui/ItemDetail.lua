@@ -156,7 +156,7 @@ local function skillRow(parent: Instance, name: string, text: string)
 	button.Size = UDim2.new(1, 0, 0, ROW_HEIGHT)
 	button.BackgroundColor3 = Theme.colors.panel
 	button.AutoButtonColor = false
-	button.Text = "  " .. name .. "   (maintenir pour lire)"
+	button.Text = Strings.get("interfaces_objet_lire", name)
 	button.Font = Theme.fonts.body
 	button.TextSize = 16
 	button.TextColor3 = Theme.colors.text
@@ -196,7 +196,11 @@ local function materialSheet(root: Instance, material: any, order: number)
 		return
 	end
 	add(
-		`Rareté propre : {Strings.get("item_rarity_" .. material.rarity)}  ·  Élément : {MaterialInfo.ELEMENTS[material.element or ""] or "aucun"}`,
+		Strings.get(
+			"interfaces_objet_rarete_element",
+			Strings.get("item_rarity_" .. material.rarity),
+			MaterialInfo.ELEMENTS[material.element or ""] or Strings.get("interfaces_objet_aucun")
+		),
 		nil,
 		15
 	)
@@ -205,7 +209,7 @@ local function materialSheet(root: Instance, material: any, order: number)
 		table.insert(stats, `{entry[2]} {material.stats[entry[1]]}`)
 	end
 	add(table.concat(stats, "  ·  "))
-	add(`Poids : {material.weight}  ·  Valeur : {material.value} écus`)
+	add(Strings.get("interfaces_objet_poids_valeur", material.weight, material.value))
 	local sources = {}
 	for _, code in material.provenance do
 		table.insert(
@@ -215,12 +219,12 @@ local function materialSheet(root: Instance, material: any, order: number)
 			end)
 		)
 	end
-	add("Provenance : " .. table.concat(sources, " ; "))
+	add(Strings.get("interfaces_objet_provenance", table.concat(sources, " ; ")))
 	local usages = {}
 	for _, usage in material.usages do
 		table.insert(usages, MaterialInfo.USAGES[usage] or usage)
 	end
-	add("Usages : " .. table.concat(usages, ", "))
+	add(Strings.get("interfaces_objet_usages", table.concat(usages, ", ")))
 	local outputs, seen = {}, {}
 	for _, recipe in recipesUsing(material.id) do
 		local kind = if recipe.output.kind == "material" then "material_" else "consumable_"
@@ -231,7 +235,10 @@ local function materialSheet(root: Instance, material: any, order: number)
 		end
 	end
 	if #outputs > 0 then
-		add("Permet de fabriquer : " .. table.concat(outputs, ", "), Theme.colors.muted)
+		add(
+			Strings.get("interfaces_objet_fabrique", table.concat(outputs, ", ")),
+			Theme.colors.muted
+		)
 	end
 end
 
@@ -274,7 +281,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		name = if weapon then weapon.name else spec.id
 	end
 	if spec.damaged then
-		name ..= " (abîmé)"
+		name = Strings.get("interfaces_objet_abime", name)
 	end
 	local title = Theme.label(head, name, 20, Theme.colors.text)
 	title.Font = Theme.fonts.title
@@ -294,12 +301,17 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		local itemLevel = spec.itemLevel or ItemStats.MIN_LEVEL
 		local variant = if piece then piece.level elseif weapon then weapon.itemLevel else 1
 		local usable = ItemStats.canEquip(playerLevel, itemLevel)
-		line(root, `Niveau de l'objet : {itemLevel}`, Theme.colors.text, 16).LayoutOrder = 2
+		line(root, Strings.get("interfaces_objet_niveau", itemLevel), Theme.colors.text, 16).LayoutOrder =
+			2
 		local req = line(
 			root,
 			if usable
-				then `Équipable (niveau requis : {ItemStats.minEquipLevel(itemLevel)})`
-				else `Niveau requis : {ItemStats.minEquipLevel(itemLevel)} (vous : {playerLevel})`,
+				then Strings.get("interfaces_objet_equipable", ItemStats.minEquipLevel(itemLevel))
+				else Strings.get(
+					"interfaces_objet_requis",
+					ItemStats.minEquipLevel(itemLevel),
+					playerLevel
+				),
 			if usable then Theme.colors.good else Theme.colors.bad,
 			15
 		)
@@ -308,15 +320,19 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		local capped = itemLevel > playerLevel
 		line(
 			root,
-			`Puissance : {math.floor(power + 0.5)}`
-				.. if capped then `  (bridée à votre niveau {playerLevel})` else "",
+			Strings.get("interfaces_objet_puissance", math.floor(power + 0.5))
+				.. if capped then Strings.get("interfaces_objet_limitee", playerLevel) else "",
 			Theme.colors.text,
 			16
 		).LayoutOrder =
 			4
 		line(
 			root,
-			`Bonus du modèle : +{math.floor((ItemStats.variantBonus(variant) - 1) * 100 + 0.5)} %  ·  Rareté : x{ItemStats.rarityMultiplier[rarity] or 1}`,
+			Strings.get(
+				"interfaces_objet_bonus_modele",
+				math.floor((ItemStats.variantBonus(variant) - 1) * 100 + 0.5),
+				tostring(ItemStats.rarityMultiplier[rarity] or 1)
+			),
 			Theme.colors.muted,
 			14
 		).LayoutOrder =
@@ -333,13 +349,14 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 			end
 			local category = Categories.byId[weapon.category]
 			if category then
-				local heading = line(root, "Compétences", Theme.colors.text, 16)
+				local heading =
+					line(root, Strings.get("interfaces_objet_competences"), Theme.colors.text, 16)
 				heading.Font = Theme.fonts.title
 				heading.LayoutOrder = order
 				order += 1
 				for _, skill in category.skills do
 					local text = ItemLore.skills[weapon.category .. "." .. skill.id]
-						or "Une technique propre à cette arme."
+						or Strings.get("interfaces_objet_technique")
 					local holder = Theme.frame(root, nil, UDim2.new(1, 0, 0, ROW_HEIGHT))
 					holder.BackgroundTransparency = 1
 					holder.LayoutOrder = order
@@ -350,13 +367,19 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		elseif piece then
 			line(
 				root,
-				`{piece.name} — {piece.material}, thème {piece.theme}.`,
+				Strings.get(
+					"interfaces_objet_armure_theme",
+					piece.name,
+					piece.material,
+					piece.theme
+				),
 				Theme.colors.text,
 				15
 			).LayoutOrder =
 				order
 			order += 1
-			local heading = line(root, "Compétence", Theme.colors.text, 16)
+			local heading =
+				line(root, Strings.get("interfaces_objet_competence"), Theme.colors.text, 16)
 			heading.Font = Theme.fonts.title
 			heading.LayoutOrder = order
 			order += 1
@@ -369,18 +392,18 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	elseif spec.kind == "material" then
 		local material = materialById[base]
 		local text = loreOf(base)
-			or (
-				"Un matériau de niveau "
-				.. tostring(if material then material.level else 1)
-				.. ". Sert à l'artisanat."
+			or Strings.get(
+				"interfaces_objet_materiau_niveau",
+				if material then material.level else 1
 			)
 		line(root, text, Theme.colors.text, 15).LayoutOrder = 2
 		if materialRarity ~= "commun" then
 			line(
 				root,
-				"Variante "
-					.. Strings.get("item_rarity_" .. materialRarity):lower()
-					.. " : elle remplace sans souci le matériau commun et relève la rareté en forge libre.",
+				Strings.get(
+					"interfaces_objet_variante",
+					Strings.get("item_rarity_" .. materialRarity):lower()
+				),
 				Theme.colors.muted,
 				14
 			).LayoutOrder =
@@ -394,7 +417,11 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 		if consumable then
 			line(
 				root,
-				`Rend {math.floor(consumable.amount * 100 + 0.5)} % de la vie maximale. Délai entre deux usages : {consumable.cooldown} s.`,
+				Strings.get(
+					"interfaces_objet_soin",
+					math.floor(consumable.amount * 100 + 0.5),
+					consumable.cooldown
+				),
 				Theme.colors.text,
 				15
 			).LayoutOrder =

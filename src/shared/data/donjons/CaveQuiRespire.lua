@@ -1,6 +1,7 @@
 --!strict
 -- La Cave qui respire, sous le moulin de Brèchemoulin : plan des salles, énigme, ennemis, gestes du Dormeur.
 -- Dimensions intérieures en studs : w (largeur, est-ouest), d (profondeur, sens de la marche), h (hauteur).
+-- `texts` : repère et phrases de l'énigme.
 -- `piece` : nom de la pièce attendue d'Atelier (art/export/donjons/<piece>.glb), origine au sol, au centre de la porte
 -- d'entrée ; la porte de sortie est au milieu du mur opposé. En attendant, DungeonLocalHost bâtit un gabarit.
 
@@ -38,6 +39,12 @@ return {
 	levelMin = 8,
 	levelMax = 20,
 	theme = "cave",
+	texts = {
+		action = "donjon_allumer",
+		object = "donjon_lampe",
+		enigme = "donjon_enigme",
+		indice = "donjon_indice",
+	},
 	-- Le souffle : la bête inspire, retient, expire, se repose. Tout le lieu suit ce rythme.
 	breath = { inspire = 4, retient = 3, expire = 4, repos = 1.5, push = 13 },
 
@@ -153,7 +160,7 @@ return {
 		-- La salle à voie : un four muré dont la fissure est réparée à l'étain. Seule la Forge sait la rouvrir.
 		four_mure = room("four_mure", "voie", 28, 26, 14, { way = "Forge" }),
 		-- Dernier repos : l'eau, un banc, une rangée de grandes écuelles vides.
-		ecuelles = room("ecuelles", "repos", 34, 30, 16),
+		ecuelles = room("ecuelles", "repos", 34, 30, 16, { bowls = true }),
 		-- La chambre : plus grande que le moulin. Une vieille grille au fond, de la terre derrière.
 		chambre = room("chambre", "boss", 124, 112, 48, { gate = { 0, 104 } }),
 	},
@@ -162,6 +169,7 @@ return {
 		id = "dormeur",
 		species = "rongeur_gris_creme",
 		nameKey = "donjon_cave_boss",
+		calmText = "donjon_cave_calme",
 		-- Longueur voulue en studs, et taille du volume touché par les armes.
 		scale = 9,
 		size = { 18, 14, 26 },

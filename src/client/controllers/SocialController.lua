@@ -6,7 +6,8 @@
 
 local RemoteClient = require(script.Parent.RemoteClient)
 
-export type Member = { userId: number, name: string }
+-- health : vie de 0 à 1, nil si le membre n'a pas de personnage.
+export type Member = { userId: number, name: string, health: number? }
 
 export type PartyView = {
 	inParty: boolean,
@@ -69,6 +70,7 @@ local function toPartyView(payload: any): PartyView?
 				table.insert(members, {
 					userId = entry.userId,
 					name = if type(entry.name) == "string" then entry.name else "",
+					health = if type(entry.health) == "number" then entry.health else nil,
 				})
 			end
 		end
@@ -181,6 +183,11 @@ end
 
 function SocialController.kick(targetUserId: number): boolean
 	return send("PartyKick", targetUserId)
+end
+
+-- Passe la direction à un membre (réservé au chef).
+function SocialController.promote(targetUserId: number): boolean
+	return send("PartyPromote", targetUserId)
 end
 
 -- Envoie un message de chat. Le texte vide n'est pas envoyé ; le serveur valide et filtre le reste.

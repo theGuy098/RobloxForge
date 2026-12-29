@@ -14,6 +14,19 @@ local readyCallbacks: { (player: Player, data: PlayerData) -> () } = {}
 local leavingCallbacks: { (player: Player) -> () } = {}
 local started = false
 
+-- Fournis par PvpService seulement : un joueur qui quitte en plein combat laisse son corps un moment, et son
+-- profil n'est rendu qu'après. Sans fournisseur, le profil est rendu tout de suite.
+local holder: ((player: Player, release: () -> ()) -> boolean)? = nil
+local reclaimer: ((userId: number) -> ())? = nil
+
+function PlayerService.setHolder(callback: (player: Player, release: () -> ()) -> boolean)
+	holder = callback
+end
+
+function PlayerService.setReclaimer(callback: (userId: number) -> ())
+	reclaimer = callback
+end
+
 function PlayerService.onReady(callback: (player: Player, data: PlayerData) -> ())
 	table.insert(readyCallbacks, callback)
 end
@@ -24,6 +37,10 @@ end
 
 local function handleJoin(player: Player)
 	task.spawn(function()
+		if reclaimer then
+			pcall(reclaimer, player.UserId)
+			task.wait()
+		end
 		local data = DataService.loadAsync(player)
 		if data == nil or player.Parent ~= Players then
 			return
@@ -49,7 +66,16 @@ local function handleLeave(player: Player)
 	for _, callback in leavingCallbacks do
 		pcall(callback, player)
 	end
-	DataService.release(player)
+	local function release()
+		DataService.release(player)
+	end
+	if holder then
+		local ok, kept = pcall(holder, player, release)
+		if ok and kept then
+			return
+		end
+	end
+	release()
 end
 
 function PlayerService.start()

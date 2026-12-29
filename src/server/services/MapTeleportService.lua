@@ -7,6 +7,7 @@ local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local NpcData = require(Shared.data.NpcData)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local AntiCheatService = require(script.Parent.AntiCheatService)
@@ -14,8 +15,8 @@ local SafeTeleport = require(script.Parent.SafeTeleport)
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
-local TEXT_UNAVAILABLE = "Téléportation impossible pour le moment."
-local TEXT_UNKNOWN_PLACE = "Lieu inconnu."
+local TEXT_UNAVAILABLE = "interfaces_voyage_impossible"
+local TEXT_UNKNOWN_PLACE = "interfaces_voyage_inconnu"
 
 -- Grâce anti-triche accordée avant le déplacement (secondes ; plafonnée par le détecteur).
 local TELEPORT_GRACE = 3
@@ -63,12 +64,12 @@ local function onTeleport(player: Player, placeId: string): any
 			{ userId = player.UserId, reason = "unknown_place" },
 			"warn"
 		)
-		return { ok = false, message = TEXT_UNKNOWN_PLACE }
+		return { ok = false, message = Strings.get(TEXT_UNKNOWN_PLACE) }
 	end
 
 	local character, root = livingCharacter(player)
 	if character == nil or root == nil or busy[player] then
-		return { ok = false, message = TEXT_UNAVAILABLE }
+		return { ok = false, message = Strings.get(TEXT_UNAVAILABLE) }
 	end
 
 	-- Le garde-fou commun vérifie le sol (hors eau, hors mur, 5 studs libres) : sans sol sûr, personne ne bouge.
@@ -88,7 +89,7 @@ local function onTeleport(player: Player, placeId: string): any
 			{ userId = player.UserId, place = city.id, reason = reason or "no_ground" },
 			"warn"
 		)
-		return { ok = false, message = TEXT_UNAVAILABLE }
+		return { ok = false, message = Strings.get(TEXT_UNAVAILABLE) }
 	end
 	AuditLog.record("map_teleport", { userId = player.UserId, place = city.id })
 	return { ok = true, message = placeName(city.id) }

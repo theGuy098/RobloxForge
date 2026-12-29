@@ -27,6 +27,14 @@ export type Transport = {
 
 local Transport = {}
 
+-- Bonus de capacité apporté par la Force : part du plafond de points atteint, au plus `maxStatBonus`.
+function Transport.statBonus(points: number?, cap: number, maxStatBonus: number): number
+	if cap <= 0 then
+		return 0
+	end
+	return maxStatBonus * math.clamp((points or 0) / cap, 0, 1)
+end
+
 function Transport.new(source: any): Transport
 	local config = source.transport
 

@@ -11,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local SafeInsets = require(ReplicatedStorage:WaitForChild("Shared").logic.SafeInsets)
+local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
 
 local MenuView = {}
 
@@ -22,27 +23,27 @@ export type View = {
 	destroy: () -> (),
 }
 
-local TEXT = {
-	title = "ORREVANE",
-	play = "Jouer",
-	customize = "Personnalisation",
-	soon = "bientôt",
-	options = "Options",
-	credits = "Crédits",
-	back = "Retour",
-	music = "Musique",
-	effects = "Effets sonores",
-	quality = "Qualité des effets",
-	high = "Haute",
-	low = "Basse",
-	shake = "Secousse de caméra",
-	yes = "Oui",
-	no = "Non",
-	creditsBody = "Orrevane\n\nUn jeu de rôle fantasy original.\n\n"
-		.. "Conception et direction : le créateur d'Orrevane\n"
-		.. "Programmation et décors : réalisés avec l'aide d'assistants IA\n\n"
-		.. "Merci de faire partie des premiers voyageurs.",
-}
+-- Lus à la construction du menu, dans la langue alors choisie.
+local function textes()
+	return {
+		title = "ORREVANE",
+		play = Strings.get("interfaces_accueil_jouer"),
+		customize = Strings.get("interfaces_accueil_perso"),
+		soon = Strings.get("interfaces_accueil_bientot"),
+		options = Strings.get("interfaces_accueil_options"),
+		credits = Strings.get("interfaces_accueil_credits"),
+		back = Strings.get("interfaces_accueil_retour"),
+		music = Strings.get("interfaces_accueil_musique"),
+		effects = Strings.get("interfaces_accueil_effets"),
+		quality = Strings.get("interfaces_accueil_qualite"),
+		high = Strings.get("interfaces_accueil_haute"),
+		low = Strings.get("interfaces_accueil_basse"),
+		shake = Strings.get("interfaces_accueil_secousse"),
+		yes = Strings.get("ui_reglages_oui"),
+		no = Strings.get("ui_reglages_non"),
+		creditsBody = Strings.get("interfaces_accueil_credits_texte"),
+	}
+end
 
 local player = Players.LocalPlayer
 -- Sur mobile : mise en page recalibrée (cibles >= 44 px à l'écran, colonne plus large).
@@ -143,6 +144,7 @@ local function volume(name: string, default: number): number
 end
 
 function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: boolean) -> ()): View
+	local TEXT = textes()
 	local connections: { RBXScriptConnection } = {}
 	local closed = false
 

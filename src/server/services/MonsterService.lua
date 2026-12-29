@@ -464,7 +464,7 @@ local function applyEffect(monster: Monster, item: Seen, effet: string?)
 		* item.root.CFrame.Rotation
 end
 
--- M1 : portée et angle vérifiés à l'instant de l'impact ; l'esquive ne protège pas.
+-- M1 : portée et angle vérifiés à l'instant de l'impact ; l'esquive en protège comme des autres attaques.
 local function strikeM1(monster: Monster)
 	local body, part = monster.body, monster.part
 	local item = findSeen(lookAround(), body.targetId)

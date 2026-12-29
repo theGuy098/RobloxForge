@@ -9,4 +9,10 @@ return {
 		-- plus proche.
 		attente = { x = -600, z = 7055 },
 	},
+	souterrains_de_la_sylve = {
+		-- À l'orée, au nord de Hautépine (centre : -1000, -10750).
+		lieu = { x = -1000, z = -10830 },
+		-- À côté de l'entrée provisoire de la Cave (sol à vérifier dans Studio).
+		attente = { x = -600, z = 7095 },
+	},
 } :: { [string]: { lieu: { x: number, z: number }, attente: { x: number, z: number } } }

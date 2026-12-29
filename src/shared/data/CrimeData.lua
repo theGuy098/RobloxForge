@@ -53,4 +53,12 @@ return {
 	-- Écus de primes au plus par jour, en heures de gain du chasseur.
 	ecusPerDayHours = 2,
 	boardSize = 20,
+
+	-- Temps de jeu compté par pas de ce nombre de secondes, si le joueur a bougé ou agi.
+	tickSeconds = 5,
+	-- Le tableau de la Tour de la Guilde (ou toute pièce étiquetée « TableauDesPrimes »).
+	boardSpot = { x = -3800, z = -5400 },
+	boardRadius = 250,
+	-- Distance à une pièce étiquetée (poste de garde, tableau).
+	postRadius = 16,
 }

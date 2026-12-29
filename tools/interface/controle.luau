@@ -156,6 +156,23 @@ local function related(a, b)
 	return a:IsDescendantOf(b) or b:IsDescendantOf(a)
 end
 
+-- Calque voulu : un décor (jamais un bouton) posé exprès sous ou sur les éléments de son propre parent, comme l'image
+-- et le cadre du disque de la minicarte ou les images de la carte. Il se déclare dans le code de l'écran par
+-- l'attribut « CalqueVoulu » ; rien hors de ce parent, ni deux éléments ordinaires, n'en profite.
+local function underlay(a, b)
+	if a.button then
+		return false
+	end
+	local node = a.node
+	while node and node.ClassName ~= "ScreenGui" do
+		if node:GetAttribute("CalqueVoulu") then
+			return b.node:IsDescendantOf(node.Parent) and not b.node:IsDescendantOf(node)
+		end
+		node = node.Parent
+	end
+	return false
+end
+
 -- Place réellement occupée par un élément : l'encre d'un texte nu, sinon son cadre.
 local function footprint(e)
 	if e.text and not e.solid and not e.button then
@@ -419,6 +436,8 @@ function Controle.fautes(world, scene, Faux)
 					not veil
 					and not shadow
 					and not (touchArea and sameParent)
+					and not underlay(a, b)
+					and not underlay(b, a)
 					and not (pair and pairs_[pair])
 				then
 					if pair then

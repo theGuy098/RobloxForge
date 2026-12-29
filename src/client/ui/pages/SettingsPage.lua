@@ -3,8 +3,7 @@
 -- par AudioMixController ; les options sont gardées en attributs du joueur (« Acces_<option> ») et les
 -- touches en « Touche_<action> ». Toutes les cibles font au moins Theme.touchSize pixels (tactile).
 --
--- Enregistrement : PageManager.register(gui, SettingsPage.id, <clé de titre>, SettingsPage.build). Le
--- titre est fixé ici en français, car la clé de titre passe par Strings.
+-- Enregistrement : PageManager.register(gui, SettingsPage.id, <clé de titre>, SettingsPage.build).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,6 +12,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Accessibility = require(Shared.logic.Accessibility)
 local AccessibilityData = require(Shared.data.AccessibilityData)
+local Strings = require(Shared.data.Strings)
 local AudioMixController = require(script.Parent.Parent.Parent.controllers.AudioMixController)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
@@ -21,15 +21,14 @@ local SettingsPage = {}
 
 SettingsPage.id = "settings"
 
-local TITLE = "Réglages"
 local BINDING_PREFIX = "Touche_"
-local VOLUME_LABELS: { [string]: string } = {
-	master = "Volume général",
-	music = "Musique",
-	effects = "Effets sonores",
-	voices = "Voix des PNJ",
-	ambience = "Ambiance",
-	ui = "Interface",
+local VOLUME_KEYS: { [string]: string } = {
+	master = "ui_reglages_volume_general",
+	music = "ui_reglages_volume_musique",
+	effects = "ui_reglages_volume_effets",
+	voices = "ui_reglages_volume_voix",
+	ambience = "ui_reglages_volume_ambiance",
+	ui = "ui_reglages_volume_interface",
 }
 local VOLUME_ORDER = { "master", "music", "effects", "voices", "ambience", "ui" }
 -- Un clic sur « - » ou « + » change le volume de 10 %.
@@ -55,7 +54,7 @@ local function percent(volume: number): string
 end
 
 local function yesNo(value: boolean): string
-	return if value then "Oui" else "Non"
+	return Strings.get(if value then "ui_reglages_oui" else "ui_reglages_non")
 end
 
 -- Lit les options d'accessibilité : valeurs absentes ou invalides deviennent les valeurs par défaut.
@@ -116,20 +115,20 @@ local function startListening(action: string)
 		end
 		if input.KeyCode == Enum.KeyCode.Escape then
 			stopListening()
-			message = "Changement annulé."
+			message = Strings.get("interfaces_touche_annulee")
 		elseif input.KeyCode.Name == "Unknown" then
-			message = "Cette touche ne peut pas être utilisée."
+			message = Strings.get("interfaces_touche_interdite")
 		else
 			local map, conflict = Accessibility.rebind(readBindings(), current, input.KeyCode.Name)
 			if map ~= nil then
 				saveBindings(map)
 				stopListening()
-				message = `{labelOf(current)} : touche {input.KeyCode.Name}`
-			elseif conflict ~= nil then
 				message =
-					`Touche déjà utilisée par « {labelOf(conflict)} ». Choisis-en une autre.`
+					Strings.get("interfaces_touche_choisie", labelOf(current), input.KeyCode.Name)
+			elseif conflict ~= nil then
+				message = Strings.get("interfaces_touche_prise", labelOf(conflict))
 			else
-				message = "Cette touche ne peut pas être utilisée."
+				message = Strings.get("interfaces_touche_interdite")
 			end
 		end
 		PageManager.refresh()
@@ -144,7 +143,7 @@ local function volumeRow(content: ScrollingFrame, order: number, group: string)
 	frame.LayoutOrder = order
 	Theme.corner(frame)
 
-	local name = Theme.label(frame, VOLUME_LABELS[group], 16, Theme.colors.text)
+	local name = Theme.label(frame, Strings.get(VOLUME_KEYS[group]), 16, Theme.colors.text)
 	name.Position = UDim2.fromOffset(12, 0)
 	name.Size = UDim2.new(0.5, -12, 1, 0)
 	name.AutomaticSize = Enum.AutomaticSize.None
@@ -249,36 +248,42 @@ function SettingsPage.build(content: ScrollingFrame)
 		return order
 	end
 
-	heading(content, nextOrder(), TITLE)
+	heading(content, nextOrder(), Strings.get("ui_reglages_titre"))
 	if message ~= "" then
 		note(content, nextOrder(), message, Theme.colors.warn)
 	end
 
-	heading(content, nextOrder(), "Volumes")
+	heading(content, nextOrder(), Strings.get("ui_reglages_volumes"))
 	for _, group in VOLUME_ORDER do
 		volumeRow(content, nextOrder(), group)
 	end
 
 	local options = readOptions()
-	heading(content, nextOrder(), "Accessibilité")
+	heading(content, nextOrder(), Strings.get("ui_reglages_accessibilite"))
 	choiceRow(
 		content,
 		nextOrder(),
-		"Daltonisme",
+		Strings.get("ui_reglages_daltonisme"),
 		AccessibilityData.modeLabels[options.colorblind],
 		function()
 			setOption("colorblind", Accessibility.nextMode(options.colorblind))
 			PageManager.refresh()
 		end
 	)
-	choiceRow(content, nextOrder(), "Taille du texte", percent(options.textScale), function()
-		setOption("textScale", Accessibility.nextTextScale(options.textScale))
-		PageManager.refresh()
-	end)
 	choiceRow(
 		content,
 		nextOrder(),
-		"Réduire les mouvements",
+		Strings.get("ui_reglages_taille_texte"),
+		percent(options.textScale),
+		function()
+			setOption("textScale", Accessibility.nextTextScale(options.textScale))
+			PageManager.refresh()
+		end
+	)
+	choiceRow(
+		content,
+		nextOrder(),
+		Strings.get("ui_reglages_reduire_mouvements"),
 		yesNo(options.reduceMotion),
 		function()
 			local reduced = not options.reduceMotion
@@ -288,31 +293,51 @@ function SettingsPage.build(content: ScrollingFrame)
 			PageManager.refresh()
 		end
 	)
-	choiceRow(content, nextOrder(), "Sous-titres des voix", yesNo(options.subtitles), function()
-		setOption("subtitles", not options.subtitles)
-		PageManager.refresh()
-	end)
-	choiceRow(content, nextOrder(), "Contraste élevé", yesNo(options.highContrast), function()
-		setOption("highContrast", not options.highContrast)
-		PageManager.refresh()
-	end)
+	choiceRow(
+		content,
+		nextOrder(),
+		Strings.get("interfaces_sous_titres"),
+		yesNo(options.subtitles),
+		function()
+			setOption("subtitles", not options.subtitles)
+			PageManager.refresh()
+		end
+	)
+	choiceRow(
+		content,
+		nextOrder(),
+		Strings.get("interfaces_contraste"),
+		yesNo(options.highContrast),
+		function()
+			setOption("highContrast", not options.highContrast)
+			PageManager.refresh()
+		end
+	)
 
 	-- Les touches ne se règlent qu'au clavier : sur tactile, la section n'apparaît pas.
 	if UserInputService.KeyboardEnabled then
 		local bindings = readBindings()
-		heading(content, nextOrder(), "Touches")
+		heading(content, nextOrder(), Strings.get("interfaces_touches"))
 		for _, action in AccessibilityData.actionOrder do
-			local caption = if listening == action then "Appuie..." else bindings[action]
+			local caption = if listening == action
+				then Strings.get("interfaces_touche_appuie")
+				else bindings[action]
 			choiceRow(content, nextOrder(), labelOf(action), caption, function()
 				startListening(action)
 			end)
 		end
-		choiceRow(content, nextOrder(), "Touches par défaut", "Rétablir", function()
-			stopListening()
-			saveBindings(Accessibility.defaultBindings())
-			message = "Touches rétablies."
-			PageManager.refresh()
-		end)
+		choiceRow(
+			content,
+			nextOrder(),
+			Strings.get("interfaces_touches_defaut"),
+			Strings.get("interfaces_touches_retablir"),
+			function()
+				stopListening()
+				saveBindings(Accessibility.defaultBindings())
+				message = Strings.get("interfaces_touches_retablies")
+				PageManager.refresh()
+			end
+		)
 	end
 end
 

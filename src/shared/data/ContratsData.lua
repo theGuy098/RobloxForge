@@ -1,6 +1,6 @@
 --!strict
 -- Contrats de la Tour de la Guilde (plan §8.1, §18.1) : 5 à 15 minutes, toujours utiles à quelqu'un, pour toutes les
--- vies. Ce fichier ne contient que les règles d'écriture ; les cibles viennent des données du jeu (ContratsSources)
+-- vies. Ce fichier ne contient que les règles d'écriture ; les cibles viennent des données du jeu (logic/Contrats)
 -- et les phrases de textes/Guilde.lua. Un contrat = une situation (`contrat_<vie>_<n>`) + quelqu'un qui en a besoin
 -- (`contrat_pour_<vie>_<rôle>`) : jamais une liste de courses.
 
@@ -36,6 +36,16 @@ ContratsData.joursPourFinir = 2 -- le jour de l'affichage et le lendemain
 -- Au-dessous de ce nombre de contrats différents, une situation est laissée de côté (elle reviendrait trop vite).
 ContratsData.joursSansDoublon = 30
 
+-- Régions ouvertes au tableau, et vies proposées. L'escorte attend son convoi (aucun fait serveur ne la suit).
+ContratsData.region = "val_d_aube"
+ContratsData.vies = { "chasse", "recolte", "artisanat", "exploration" }
+-- Rang de la Tour demandé pour prendre un contrat de chaque palier (1 : Bois). Proposition à valider.
+ContratsData.rangParPalier = { 1, 1, 2 }
+-- Ce qu'on demande par minute de contrat : bêtes abattues, gestes de récolte, objets fabriqués. À régler en jeu.
+ContratsData.quantites = { monstre = 1.5, recolte = 0.5, artisanat = 0.5 }
+-- Part du revenu horaire (ProgressionData.economy) versée en écus pour le temps payé.
+ContratsData.partEcus = 1
+
 -- Ce que l'activité paie déjà elle-même, en minutes de combat (simulations/params.json, « activites ») : le contrat ne
 -- paie que le reste, pour qu'une heure de contrats vaille une heure.
 ContratsData.gestes = {
@@ -43,6 +53,7 @@ ContratsData.gestes = {
 	recolte = 0.95,
 	gestesParHeure = 63,
 	unitesParGeste = 1.5,
+	artisanat = 0.5,
 }
 -- Temps payé, au plus, par minute écoulée depuis la prise (ou depuis le dernier paiement) : trois contrats menés de
 -- front ou un voyage par passeur ne multiplient pas le revenu. Même valeur que `multiplicateur_quete_combat`.

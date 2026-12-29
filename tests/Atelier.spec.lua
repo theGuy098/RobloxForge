@@ -147,6 +147,27 @@ return function()
 			end
 		end)
 
+		it(
+			"une arme des cinq gestes ne rend jamais plus que la moitié de ses six matières",
+			function()
+				for _, rarity in { "commun", "legendaire" } do
+					local data = profile({ rarity = rarity, itemLevel = 200 })
+					data.items.a.history = { "forge|1|Kaïn||signature" }
+					local gained = Melt.apply(data, "a", "arme", function()
+						return 0.999
+					end)
+					local total = 0
+					for _, count in gained do
+						total += count
+					end
+					expect(total <= 3).to.equal(true)
+				end
+				expect(Melt.units(item({ itemLevel = 200, history = { "forge|1|Kaïn|" } }))).to.equal(
+					46
+				)
+			end
+		)
+
 		it("refuse un objet porté ou d'histoire", function()
 			local data = profile({ storyItem = true })
 			expect(select(2, Melt.apply(data, "a", "arme", seeded(1)))).to.equal("story_item")

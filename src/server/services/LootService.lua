@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
+local BossScaling = require(Shared.logic.BossScaling)
+local LootShare = require(Shared.logic.LootShare)
 local CreatureLoot = require(Shared.logic.CreatureLoot)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
@@ -103,8 +105,52 @@ function LootService.apply(
 	return given
 end
 
--- Butin d'un boss : ses matériaux (Bestiary et drops uniques) et un équipement de son niveau.
-function LootService.bossDrop(player: Player, speciesId: string, level: number)
+export type Winner = { player: Player, share: number }
+
+-- Un seul butin pour plusieurs vainqueurs (boss) : écus et matériaux découpés selon leurs parts, chaque équipement
+-- donné à un seul d'entre eux, à tour de rôle (LootShare). Rien n'est copié.
+function LootService.sharedDrop(winners: { Winner }, source: string, reward: Loot.ChestReward)
+	if #winners == 1 then
+		LootService.apply(winners[1].player, source, reward)
+		return
+	end
+	local shares, participants, byId = {}, {}, {}
+	local parts: { Loot.ChestReward } = {}
+	for index, winner in winners do
+		local userId = winner.player.UserId
+		shares[index] = winner.share
+		parts[index] = { ecus = 0, materials = {}, equipment = {} }
+		byId[userId] = parts[index]
+		table.insert(participants, { userId = userId, damage = winner.share, support = 0 })
+	end
+	for index, amount in BossScaling.split(reward.ecus, shares) do
+		parts[index].ecus = amount
+	end
+	for _, material in reward.materials do
+		for index, amount in BossScaling.split(material.count, shares) do
+			if amount > 0 then
+				table.insert(parts[index].materials, { id = material.id, count = amount })
+			end
+		end
+	end
+	local drops = {}
+	for index in reward.equipment do
+		table.insert(drops, { id = tostring(index) })
+	end
+	local seed = random:NextInteger(0, 1000)
+	for _, assignment in (LootShare.assign(drops, participants, "tour", nil, seed)) do
+		local part = byId[assignment.userId :: number]
+		table.insert(part.equipment, reward.equipment[tonumber(assignment.dropId) :: number])
+	end
+	for index, part in parts do
+		if part.ecus > 0 or #part.materials > 0 or #part.equipment > 0 then
+			LootService.apply(winners[index].player, source, part)
+		end
+	end
+end
+
+-- Tirage du butin d'un boss : ses matériaux (Bestiary et drops uniques) et un équipement de son niveau.
+function LootService.bossReward(speciesId: string, level: number): Loot.ChestReward
 	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
 	local species = bossSpecies[speciesId]
 	if species then
@@ -134,7 +180,11 @@ function LootService.bossDrop(player: Player, speciesId: string, level: number)
 		end
 		chance *= 0.4
 	end
-	return LootService.apply(player, "boss", reward)
+	return reward
+end
+
+function LootService.bossDrop(player: Player, speciesId: string, level: number)
+	return LootService.apply(player, "boss", LootService.bossReward(speciesId, level))
 end
 
 -- Matériaux de chasse par animal et de monstre par silhouette (MaterialData).
@@ -192,13 +242,13 @@ end
 -- `rare` : créature rare (absente de la table des espèces), le matériau de silhouette est garanti et
 -- l'essence bien plus fréquente. Camps compris : la même fonction sert tous les monstres non boss.
 local RARE_ESSENCE_CHANCE = 0.35
-function LootService.monsterDrop(
+function LootService.monsterReward(
 	player: Player,
 	speciesId: string,
 	silhouette: string,
 	level: number,
 	rare: boolean?
-): { [string]: any }?
+): Loot.ChestReward?
 	local tier = math.clamp(math.ceil(level / 25), 1, 8)
 	local tuned = lootTuningEnabled()
 	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
@@ -247,7 +297,18 @@ function LootService.monsterDrop(
 	if #reward.materials == 0 and #reward.equipment == 0 then
 		return nil
 	end
-	return LootService.apply(player, "monstre", reward)
+	return reward
+end
+
+function LootService.monsterDrop(
+	player: Player,
+	speciesId: string,
+	silhouette: string,
+	level: number,
+	rare: boolean?
+): { [string]: any }?
+	local reward = LootService.monsterReward(player, speciesId, silhouette, level, rare)
+	return if reward then LootService.apply(player, "monstre", reward) else nil
 end
 
 return LootService
