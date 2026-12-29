@@ -52,12 +52,13 @@ AnimVieData.parOutil = {
 	canne = "pecher_attendre",
 } :: { [string]: string }
 
--- Phase de pêche (remote PecheEtat) -> geste. `prise` et l'échec finissent la scène.
+-- Phase de pêche (remote PecheEtat) -> geste qui la commence. Le lancer finit en attente et le ferrage en traction
+-- (`vers`, enchaîné par GesteVieController) ; pendant la touche on attend encore : c'est le joueur qui ferre. Une phase
+-- absente (casse, fuite) finit la scène.
 AnimVieData.parPeche = {
-	lancer = "pecher_lancer",
-	attente = "pecher_attendre",
-	touche = "pecher_ferrer",
-	combat = "pecher_tirer",
+	attente = "pecher_lancer",
+	touche = "pecher_attendre",
+	combat = "pecher_ferrer",
 	prise = "pecher_prise",
 } :: { [string]: string }
 

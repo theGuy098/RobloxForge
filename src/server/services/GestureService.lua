@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AnimVieData = require(Shared.data.AnimVieData)
 local EmoteData = require(Shared.data.EmoteData)
 local GestureData = require(Shared.data.GestureData)
 local GestureTimeline = require(Shared.logic.GestureTimeline)
@@ -88,6 +89,11 @@ function GestureService.start()
 	end
 	for _, phrase in EmoteData.phrases do
 		known[phrase.id] = true
+	end
+	if (ServerConfig.features :: any).gestesVie == true then
+		for id in AnimVieData.gestes do
+			known["vie_" .. id] = true
+		end
 	end
 	RemoteService.on("PlayGesture", relay)
 	if (ServerConfig.features :: any).marqueAvantBras == true then

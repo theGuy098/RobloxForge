@@ -143,7 +143,7 @@ local ServerConfig: ServerConfig = {
 		recolte = false, -- gisements du Val d'Aube (GatherRegionService) ; jamais avec GatherService
 		peche = false, -- pêche au Val d'Aube (PecheService)
 		cuisine = false, -- cuisine et repas (RepasService) : dégâts, défense, expérience, vie rendue
-		fauneAmbiance = false, -- petits animaux d'ambiance ; sans leurs modèles, des boîtes et des boules
+		fauneAmbiance = false, -- petits animaux d'ambiance ; une espèce sans modèle installé ne paraît pas
 		pageUnique = false, -- sac en liste et fiche, un seul bouton (PageListeFiche) : à voir sur téléphone
 		forgeGestes = false, -- forge en cinq gestes : seule façon de faire une arme (ForgeGestesService)
 		arbreMarque = false, -- stats automatiques et arbre de la marque ; la conversion du profil est définitive
@@ -351,6 +351,8 @@ ServerConfig.profiles = {
 			"verrouillage",
 			"amisPremieresHeures",
 			"atelier",
+			"gestesVie",
+			"fauneAmbiance",
 		},
 		services = with(
 			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },

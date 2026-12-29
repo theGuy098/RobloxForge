@@ -14,6 +14,8 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AnimVie = require(Shared.logic.AnimVie)
+local AnimVieData = require(Shared.data.AnimVieData)
 local Carte = require(Shared.data.carte)
 local CarteRelief = require(Shared.logic.CarteRelief)
 local Peche = require(Shared.logic.Peche)
@@ -27,6 +29,11 @@ local CombatPulse = require(script.Parent.Parent.ui.CombatPulse)
 local HudCurtain = require(script.Parent.Parent.ui.HudCurtain)
 local LootToast = require(script.Parent.Parent.ui.LootToast)
 local Theme = require(script.Parent.Parent.ui.Theme)
+
+-- Drapeau `gestesVie` : le corps récolte et pêche. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 local RecolteController = {}
 
@@ -124,7 +131,8 @@ local function showResult(text: string)
 	LootToast.announce(text)
 end
 
-local function gather(nodeId: string)
+-- `source` : l'invite du gisement (son genre et sa place servent au geste du corps).
+local function gather(nodeId: string, source: ProximityPrompt)
 	if busy or fishing then
 		return
 	end
@@ -137,6 +145,18 @@ local function gather(nodeId: string)
 		return
 	end
 	local duration: number = answer.duration
+	if Geste ~= nil then
+		local lieu = source.Parent
+		-- Le geste remplit la jauge en tours entiers, puis finit seul : l'appui n'arrête jamais l'outil en l'air.
+		Geste.jouer(
+			AnimVie.pourGisement(source:GetAttribute("GatherKind") :: string?, answer.tool)
+				or "cueillir",
+			{
+				duree = duration,
+				face = if lieu ~= nil and lieu:IsA("BasePart") then lieu.Position else nil,
+			}
+		)
+	end
 	local panel = openPanel(if easy then 130 else 150)
 	message(panel, t(if easy then "recolte_geste_simple" else "recolte_geste_consigne"))
 	local track = Theme.frame(panel, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 26))
@@ -252,6 +272,9 @@ end
 local function closeFishing()
 	if fishing then
 		RemoteClient.fire("PecheAnnuler")
+		if Geste ~= nil then
+			Geste.finir()
+		end
 	end
 	fishing = false
 	fishButton, fishInfo, setTension, setFatigue = nil, nil, nil, nil
@@ -359,11 +382,26 @@ local function watchWater()
 	end)
 end
 
+-- Le corps suit les temps de la pêche ; l'état du combat arrive quatre fois par seconde, seul un vrai changement compte.
+local function fishGesture(phase: string)
+	if Geste == nil or phase == fishPhase and phase == "combat" then
+		return
+	end
+	local id = AnimVieData.parPeche[phase]
+	if id == nil then
+		Geste.finir()
+	elseif phase ~= "touche" or Geste.actuel() == nil then
+		-- À la touche, un pêcheur déjà en place ne bouge pas : c'est le joueur qui ferre.
+		Geste.jouer(id)
+	end
+end
+
 local function onFishState(payload: any)
 	if type(payload) ~= "table" or not fishing then
 		return
 	end
 	local phase = payload.phase
+	fishGesture(phase)
 	if phase == "attente" then
 		setFishPhase("attente", t("peche_attente"))
 	elseif phase == "touche" then
@@ -435,7 +473,7 @@ function RecolteController.start()
 			function(prompt: ProximityPrompt, player: Player)
 				local id = prompt:GetAttribute("GatherId")
 				if player == localPlayer and type(id) == "string" then
-					gather(id)
+					gather(id, prompt)
 				end
 			end
 		)
