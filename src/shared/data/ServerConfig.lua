@@ -136,6 +136,13 @@ local ServerConfig: ServerConfig = {
 		monstresVal = false, -- les 8 monstres du Val d'Aube (ReperesMonstresService) : à voir en Studio
 		sonsActions = false, -- un son net par action (SfxController)
 		barresVivantes = false, -- vie et énergie en rubans à côté des personnages (BarresVivantesController) : à voir en Studio
+		histoireSecours = false, -- l'histoire ne bloque jamais : remplace ou saute ce qui ne tourne pas (StoryFlow.readiness)
+		retoursCombat = false, -- expérience qui vole vers la marque, gros impacts, recharges lisibles (RetoursCombatController)
+		recolte = false, -- gisements du Val d'Aube (GatherRegionService) ; jamais avec GatherService
+		peche = false, -- pêche au Val d'Aube (PecheService)
+		cuisine = false, -- cuisine et repas (RepasService) : seul le bonus de force agit pour l'instant
+		fauneAmbiance = false, -- petits animaux d'ambiance ; sans leurs modèles, des boîtes et des boules
+		pageUnique = false, -- sac en liste et fiche, un seul bouton (PageListeFiche) : à voir sur téléphone
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",
@@ -301,6 +308,11 @@ ServerConfig.profiles = {
 			"tutorialHints",
 			"sonsActions",
 			"barresVivantes",
+			"histoireSecours",
+			"retoursCombat",
+			"recolte",
+			"peche",
+			"pageUnique",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
 		controllers = PLAYER_CONTROLLERS,

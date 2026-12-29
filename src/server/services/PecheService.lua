@@ -2,7 +2,7 @@
 -- Pêche côté serveur : le joueur lance (le serveur trouve l'eau dans l'axe du regard), attend, ferre quand ça mord,
 -- puis tire et lâche pendant que le serveur simule la tension. Le poisson est choisi au lancer d'après l'heure, la
 -- météo et l'endroit de l'eau ; la prise ne paie qu'après un combat gagné, avec le plafond partagé de la récolte.
--- Éteint par défaut : drapeau ServerConfig.features.peche. Branchement : .claude/branchement/recolte.md.
+-- Éteint par défaut : drapeau ServerConfig.features.peche. Branchement : docs/reprise/branchement/recolte.md.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -31,7 +31,6 @@ local REGION_ID = "val_d_aube"
 local TICK = 0.1 -- secondes entre deux pas de simulation
 local PUSH_EVERY = 0.25 -- secondes entre deux envois d'état pendant le combat
 local FISH_LEVEL = 10 -- niveau de référence de la rivière pour l'écart de niveau de l'expérience
-local ANGLES = { 0, 12, -12, 24, -24, 35, -35 } -- degrés autour du regard
 
 local region = PecheData.get(REGION_ID) :: PecheData.Region
 local rules = PecheData.rules
@@ -40,6 +39,7 @@ local random = Random.new()
 local states: { [number]: Peche.State } = {}
 local pushedAt: { [number]: number } = {}
 local rods: { [number]: Model } = {}
+local castFrom: { [number]: Vector3 } = {}
 local started = false
 
 local function stateOf(player: Player): Peche.State
@@ -93,33 +93,20 @@ local function finishState(player: Player, phase: string)
 	push(player, { phase = phase })
 end
 
--- Eau dans l'axe du regard : le premier point d'eau, du plus proche au plus loin, en balayant un cône étroit.
-local function findWater(root: BasePart): (number?, number?, string?, number?)
-	local reader = GatherShared.reader()
-	local look = root.CFrame.LookVector
-	local base = math.atan2(look.X, look.Z)
-	for _, degrees in ANGLES do
-		local angle = base + math.rad(degrees)
-		local dx, dz = math.sin(angle), math.cos(angle)
-		local d = rules.castMin
-		while d <= rules.castMax do
-			local x, z = root.Position.X + dx * d, root.Position.Z + dz * d
-			local h, level, kind = reader.sample(x, z)
-			if level ~= nil and (kind == "riviere" or kind == "lac") then
-				return x, z, kind, level - h
-			end
-			d += rules.castStep
-		end
-	end
-	return nil, nil, nil, nil
-end
-
 local function cast(player: Player, easy: boolean): { [string]: any }
 	local root = GatherShared.root(player)
 	if root == nil or DataService.get(player) == nil then
 		return { ok = false, reason = "mort" }
 	end
-	local x, z, kind, depth = findWater(root)
+	local look = root.CFrame.LookVector
+	local x, z, kind, depth = Peche.findWater(
+		GatherShared.reader(),
+		rules,
+		root.Position.X,
+		root.Position.Z,
+		look.X,
+		look.Z
+	)
 	if x == nil or z == nil or kind == nil or depth == nil then
 		return { ok = false, reason = "pas_d_eau" }
 	end
@@ -140,6 +127,7 @@ local function cast(player: Player, easy: boolean): { [string]: any }
 	if not ok then
 		return { ok = false, reason = why }
 	end
+	castFrom[player.UserId] = root.Position
 	holdRod(player)
 	push(player, { phase = "attente" })
 	return { ok = true }
@@ -210,7 +198,13 @@ local function tick()
 		if state == nil or state.phase == "idle" then
 			continue
 		end
-		if not GatherShared.alive(player) then
+		local root = GatherShared.root(player)
+		local from: Vector3? = castFrom[player.UserId]
+		if
+			not GatherShared.alive(player)
+			or root == nil
+			or (from ~= nil and (root.Position - from).Magnitude > rules.moveMax)
+		then
 			finishState(player, "echappe")
 			continue
 		end
@@ -263,6 +257,7 @@ function PecheService.start()
 		dropRod(player)
 		states[player.UserId] = nil
 		pushedAt[player.UserId] = nil
+		castFrom[player.UserId] = nil
 		GatherShared.forget(player)
 	end)
 	task.spawn(function()

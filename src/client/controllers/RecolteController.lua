@@ -2,10 +2,10 @@
 -- Récolte et pêche côté client : n'affiche que ce que le serveur annonce et n'envoie que des intentions.
 --   * Gisement : l'invite (appui court) lance le geste ; une jauge très courte, un seul bouton large ; la qualité
 --     vient de l'instant de l'appui, jugé par le serveur. Version simple : un seul appui, sans viser.
---   * Pêche : touche F (ou `RecolteController.openFishing()` depuis un bouton de l'interface) ; un seul bouton :
+--   * Pêche : un bouton « Pêcher » paraît près de l'eau (ou touche L) ; un seul bouton :
 --     Lancer, Ferrer !, puis Tirer (maintenu), avec la tension et la fatigue du poisson.
 -- Aucun élément permanent : les écrans naissent avec le geste et disparaissent avec lui. Place de l'écran de
--- pêche : bas du centre, au-dessus de la barre de compétences (voir .claude/branchement/recolte.md).
+-- pêche : bas du centre, au-dessus de la barre de compétences (voir docs/reprise/branchement/recolte.md).
 
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
@@ -14,6 +14,11 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Carte = require(Shared.data.carte)
+local CarteRelief = require(Shared.logic.CarteRelief)
+local Peche = require(Shared.logic.Peche)
+local PecheData = require(Shared.data.PecheData)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local Textes = require(Shared.data.textes.Recolte)
 local RemoteClient = require(script.Parent.RemoteClient)
@@ -22,13 +27,17 @@ local Theme = require(script.Parent.Parent.ui.Theme)
 local RecolteController = {}
 
 local localPlayer = Players.LocalPlayer
-local FISH_KEY = Enum.KeyCode.F
+local FISH_KEY = Enum.KeyCode.L -- F sert déjà à une compétence
+local WATER_CHECK = 0.5 -- secondes entre deux recherches d'eau pour le bouton « Pêcher »
 local RESULT_SECONDS = 2.2
 local EASY_READY = 0.5 -- part de la durée avant laquelle l'appui est permis en version simple
 local PANEL_WIDTH = 360
 
 local gui: ScreenGui? = nil
 local busy = false
+local fishing = false
+local running = false
+local waterGui: ScreenGui? = nil
 local connections: { RBXScriptConnection } = {}
 
 -- Texte : table partagée si la clé y est, sinon directement le module de textes (une clé ne s'affiche jamais brute).
@@ -115,7 +124,7 @@ local function showResult(text: string)
 end
 
 local function gather(nodeId: string)
-	if busy then
+	if busy or fishing then
 		return
 	end
 	busy = true
@@ -209,7 +218,6 @@ end
 
 -- Pêche ----------------------------------------------------------------------------------------------------------
 
-local fishing = false
 local fishButton: TextButton? = nil
 local fishInfo: TextLabel? = nil
 local setTension: ((ratio: number) -> ())? = nil
@@ -253,6 +261,9 @@ local function openFishing()
 		return
 	end
 	fishing = true
+	if waterGui ~= nil then
+		waterGui.Enabled = false
+	end
 	local panel = openPanel(210)
 	fishInfo = message(panel, "")
 	local tensionBar, tension = Theme.bar(panel, Theme.colors.warn, 14)
@@ -284,15 +295,64 @@ local function openFishing()
 			end
 		end
 	end)
-	-- Combat : maintenir tire, relâcher lâche.
-	button.MouseButton1Down:Connect(function()
-		if fishPhase == "combat" then
+	-- Combat : maintenir tire, relâcher lâche. Le relâcher est suivi partout : le doigt peut glisser hors du bouton.
+	local reeling = false
+	local function isPress(input: InputObject): boolean
+		return input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+	end
+	button.InputBegan:Connect(function(input: InputObject)
+		if isPress(input) and fishPhase == "combat" then
+			reeling = true
 			RemoteClient.fire("PecheTirer", true)
 		end
 	end)
-	button.MouseButton1Up:Connect(function()
-		if fishPhase == "combat" then
+	local released: RBXScriptConnection
+	released = UserInputService.InputEnded:Connect(function(input: InputObject)
+		if reeling and isPress(input) then
+			reeling = false
 			RemoteClient.fire("PecheTirer", false)
+		end
+	end)
+	button.Destroying:Connect(function()
+		released:Disconnect()
+	end)
+end
+
+-- Bouton « Pêcher » : seulement quand il y a de l'eau à portée dans l'axe du regard (même recherche que le serveur).
+local function watchWater()
+	local screen = Instance.new("ScreenGui")
+	screen.Name = "PecheBouton"
+	screen.ResetOnSpawn = false
+	screen.Enabled = false
+	screen.DisplayOrder = 19
+	screen.Parent = localPlayer:WaitForChild("PlayerGui")
+	waterGui = screen
+	local button =
+		Theme.button(screen, t("peche_bouton"), Theme.colors.accent, UDim2.fromOffset(150, 56))
+	button.AnchorPoint = Vector2.new(0.5, 1)
+	button.Position = UDim2.new(0.5, 0, 1, -110)
+	button.TextSize = 20
+	button.Activated:Connect(openFishing)
+	local reader = CarteRelief.new(Carte :: any)
+	task.spawn(function()
+		while waterGui == screen do
+			local character = localPlayer.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			local near = false
+			if not fishing and not busy and root ~= nil and root:IsA("BasePart") then
+				local look = root.CFrame.LookVector
+				near = Peche.findWater(
+					reader,
+					PecheData.rules,
+					root.Position.X,
+					root.Position.Z,
+					look.X,
+					look.Z
+				) ~= nil
+			end
+			screen.Enabled = near
+			task.wait(WATER_CHECK)
 		end
 	end)
 end
@@ -353,9 +413,20 @@ function RecolteController.stop()
 	end
 	table.clear(connections)
 	closeGui()
+	if waterGui ~= nil then
+		waterGui:Destroy()
+		waterGui = nil
+	end
+	running = false
 end
 
+-- Démarré par le drapeau `recolte` ou `peche` : un second appel est sans effet.
 function RecolteController.start()
+	if running then
+		return
+	end
+	running = true
+	local features = (ServerConfig :: any).features
 	table.insert(
 		connections,
 		ProximityPromptService.PromptTriggered:Connect(
@@ -376,7 +447,7 @@ function RecolteController.start()
 	table.insert(
 		connections,
 		UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
-			if not processed and input.KeyCode == FISH_KEY then
+			if not processed and input.KeyCode == FISH_KEY and features.peche == true then
 				if fishing then
 					closeFishing()
 				else
@@ -385,6 +456,9 @@ function RecolteController.start()
 			end
 		end)
 	)
+	if features.peche == true then
+		watchWater()
+	end
 	-- L'attente du remote peut durer (pêche éteinte côté serveur) : hors du démarrage.
 	task.spawn(function()
 		local listener = RemoteClient.listen("PecheEtat", onFishState)

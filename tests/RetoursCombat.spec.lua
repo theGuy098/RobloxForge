@@ -1,0 +1,68 @@
+--!nocheck
+local Loader = (require :: any)(
+	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
+)
+local R = Loader.load("logic", "RetoursCombat")
+local VfxRules = Loader.load("logic", "VfxRules")
+local Textes = Loader.load("data", "textes/RetoursCombat")
+
+return function()
+	describe("retours de combat", function()
+		it("ne coupe plus à 2,5 s un effet qui doit durer plus", function()
+			expect(R.debrisLife(2.7)).to.equal(2.7)
+			expect(R.debrisLife(7.5)).to.equal(7.5)
+			expect(R.debrisLife(0.4)).to.equal(0.4)
+			expect(R.debrisLife(math.huge)).to.equal(R.MAX_EFFECT_SECONDS)
+			expect(R.debrisLife(0 / 0)).to.equal(R.MAX_EFFECT_SECONDS)
+			-- La plus longue couche ponctuelle plus sa traîne tient sous le garde-fou.
+			local _, duration = VfxRules.clampLayer(0, 60, VfxRules.ultimateLimit)
+			expect(R.debrisLife(duration + 1.5)).to.equal(duration + 1.5)
+		end)
+
+		it("calcule l'expérience gagnée, montée de niveau comprise", function()
+			expect(R.xpGain(3, 10, 100, 3, 22)).to.equal(12)
+			expect(R.xpGain(3, 90, 100, 4, 5)).to.equal(15)
+			expect(R.xpGain(3, 10, 100, 3, 10)).to.equal(0)
+			expect(R.xpGain(4, 10, 100, 3, 50)).to.equal(0)
+		end)
+
+		it("ne fait jamais voler plus de 6 icônes", function()
+			expect(R.iconCount(0, 0)).to.equal(0)
+			expect(R.iconCount(1, 0)).to.equal(2)
+			expect(R.iconCount(1e9, 0)).to.equal(6)
+			expect(R.iconCount(1e9, 4)).to.equal(2)
+			expect(R.iconCount(12, 6)).to.equal(0)
+		end)
+
+		it("fait partir l'icône du coup et la pose sur la marque", function()
+			local x, y = R.flight(0, 10, 20, 300, 200, 1)
+			expect(x).to.equal(10)
+			expect(y).to.equal(20)
+			x, y = R.flight(1, 10, 20, 300, 200, 1)
+			expect(x).to.be.near(300)
+			expect(y).to.be.near(200)
+		end)
+
+		it("donne au plus 2 éclats par seconde", function()
+			local limiter = R.newLimiter(R.FLASHES_PER_SECOND)
+			expect(limiter.allow(10)).to.equal(true)
+			expect(limiter.allow(10.1)).to.equal(true)
+			expect(limiter.allow(10.9)).to.equal(false)
+			expect(limiter.allow(11)).to.equal(true)
+			expect(limiter.allow(11.05)).to.equal(false)
+		end)
+
+		it("réserve le gros impact aux critiques forts", function()
+			expect(R.strongCritical(false, 500, 100, true)).to.equal(false)
+			expect(R.strongCritical(true, 5, 1000, false)).to.equal(false)
+			expect(R.strongCritical(true, 100, 1000, false)).to.equal(true)
+			expect(R.strongCritical(true, 5, nil, false)).to.equal(false)
+			expect(R.strongCritical(true, 5, nil, true)).to.equal(true)
+		end)
+
+		it("a ses textes dans les deux langues", function()
+			expect(string.format(Textes.fr.retours_experience, 12)).to.equal("+12 expérience")
+			expect(string.format(Textes.en.retours_experience, 12)).to.equal("+12 experience")
+		end)
+	end)
+end

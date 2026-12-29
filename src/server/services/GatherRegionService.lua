@@ -3,7 +3,7 @@
 -- (GatherSpots), garde le stock et la repousse de chacun, et ne donne rien sans les contrôles de GatherRules
 -- (distance, délai, cadence, plafonds). Le client lance le geste et le termine ; la qualité, les unités, le matériau
 -- et l'expérience sont décidés ici. Éteint par défaut : drapeau ServerConfig.features.recolte.
--- Branchement : .claude/branchement/recolte.md.
+-- Branchement : docs/reprise/branchement/recolte.md.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -119,10 +119,11 @@ local function releaseSession(player: Player)
 end
 
 -- Hauteur du sol réel sous le gisement : la carte donne la hauteur prévue, le terrain posé fait foi (±15 studs).
+-- Seul le terrain compte : un toit ou un feuillage ne soulève pas le gisement.
 local function groundY(node: GatherSpots.Node): number
 	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { folder :: Folder }
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { (Workspace :: any).Terrain }
 	local hit =
 		Workspace:Raycast(Vector3.new(node.x, node.y + 40, node.z), Vector3.new(0, -80, 0), params)
 	if
@@ -198,6 +199,16 @@ local function stream()
 	for _, p in positions do
 		if Region.regionAt(p.X, p.Z) ~= REGION_ID then
 			continue
+		end
+		for _, node in GatherSpots.fixed(ctx) do
+			if
+				nodes[node.id] == nil
+				and (failedUntil[node.id] or 0) <= now
+				and (node.x - p.X) ^ 2 + (node.z - p.Z) ^ 2 <= LOAD_RADIUS ^ 2
+			then
+				spawnNode(node, hour)
+				count += 1
+			end
 		end
 		for _, c in GatherSpots.cellsAround(region, p.X, p.Z, LOAD_RADIUS) do
 			for _, node in GatherSpots.cell(ctx, c[1], c[2]) do
@@ -386,6 +397,14 @@ end
 
 function GatherRegionService.start()
 	if started or (ServerConfig :: any).features.recolte ~= true then
+		return
+	end
+	-- L'ancienne récolte (GatherService) et celle-ci ne tournent jamais ensemble : deux sources sans plafond commun.
+	local config = ServerConfig :: any
+	if table.find(config.profiles[config.profile].services, "GatherService") ~= nil then
+		warn(
+			"[GatherRegionService] GatherService est dans ce profil : récolte par région non démarrée"
+		)
 		return
 	end
 	started = true

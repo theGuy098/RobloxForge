@@ -10,6 +10,8 @@ local ArmorData = require(Shared.data.ArmorData)
 local HudCurtain = require(script.Parent.HudCurtain)
 local HudLayout = require(Shared.logic.HudLayout)
 local ItemIcon = require(script.Parent.ItemIcon)
+local RetoursCombat = require(Shared.logic.RetoursCombat)
+local RetoursTextes = require(Shared.data.textes.RetoursCombat)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
@@ -23,6 +25,17 @@ local LootToast = {}
 local LINE_DELAY = 0.35
 
 local COLORS = Theme.night.rarity
+
+-- Comme ui/Texte : tant que textes/RetoursCombat n'est pas inscrit dans StringsExtra, lecture directe.
+local function retoursText(key: string, ...: any): string
+	if Strings.has(key) then
+		return Strings.get(key, ...)
+	end
+	local pack: { [string]: string } = if Strings.getLanguage() == "en"
+		then RetoursTextes.en
+		else RetoursTextes.fr
+	return string.format(pack[key] or key, ...)
+end
 
 local function itemName(defId: string): string
 	local piece = ArmorData.byId[defId]
@@ -43,6 +56,16 @@ local function materialName(id: string): string
 end
 
 local announceLine: ((text: string, color: Color3) -> ())? = nil
+
+local announceGroup: ((key: string, amount: number, textKey: string) -> ())? = nil
+
+-- Ligne groupée (« +12 expérience ») : les gains proches s'ajoutent à la même ligne. `textKey` est une clé
+-- de textes/RetoursCombat. Sans effet avant le démarrage.
+function LootToast.group(key: string, amount: number, textKey: string)
+	if announceGroup ~= nil and amount > 0 then
+		announceGroup(key, amount, textKey)
+	end
+end
 
 -- Annonce d'une ligne (passeur, quête...) dans la même file que le butin. Sans effet avant le démarrage.
 function LootToast.announce(text: string)
@@ -91,7 +114,7 @@ function LootToast.start()
 		return HudLayout.lootRoom(gui.AbsoluteSize.Y, boss)
 	end
 
-	local function line(text: string, color: Color3)
+	local function line(text: string, color: Color3): TextLabel
 		counter += 1
 		local label = Instance.new("TextLabel")
 		label.LayoutOrder = counter
@@ -127,9 +150,12 @@ function LootToast.start()
 			tween.Completed:Wait()
 			label:Destroy()
 		end)
+		return label
 	end
 
-	local pending: { { text: string, color: Color3 } } = {}
+	type Group = { total: number, at: number, created: number, label: TextLabel?, entry: any }
+	local groups: { [string]: Group } = {}
+	local pending: { { text: string, color: Color3, group: Group? } } = {}
 	local flowing = false
 	local function flow()
 		if flowing then
@@ -141,8 +167,12 @@ function LootToast.start()
 			-- Une fenêtre ouverte cache le butin : il attend qu'on puisse le lire.
 			local free = not touch or layout.AbsoluteContentSize.Y + HudLayout.LOOT_LINE <= room()
 			if free and not HudCurtain.covered() then
-				local nextLine = table.remove(pending, 1) :: { text: string, color: Color3 }
-				line(nextLine.text, nextLine.color)
+				local nextLine = table.remove(pending, 1) :: any
+				local label = line(nextLine.text, nextLine.color)
+				local group: Group? = nextLine.group
+				if group then
+					group.label, group.entry, group.created = label, nil, os.clock()
+				end
 			end
 			task.wait(if touch or HudCurtain.covered() then LINE_DELAY else 0)
 		end
@@ -158,6 +188,37 @@ function LootToast.start()
 	end
 	local function say(text: string, color: Color3)
 		table.insert(pending, { text = text, color = color })
+	end
+	announceGroup = function(key: string, amount: number, textKey: string)
+		local now = os.clock()
+		local group = groups[key]
+		if group then
+			local label = group.label
+			local alive = group.entry ~= nil
+				or (
+					label ~= nil
+					and label.Parent ~= nil
+					and now - group.created < RetoursCombat.GROUP_MAX_AGE
+				)
+			if alive and now - group.at < RetoursCombat.GROUP_SECONDS then
+				group.total += amount
+				group.at = now
+				local text = retoursText(textKey, group.total)
+				if group.entry then
+					group.entry.text = text
+				elseif label then
+					label.Text = text
+				end
+				return
+			end
+		end
+		local fresh: Group = { total = amount, at = now, created = now, label = nil, entry = nil }
+		local entry =
+			{ text = retoursText(textKey, amount), color = Theme.night.warn, group = fresh }
+		fresh.entry = entry
+		groups[key] = fresh
+		table.insert(pending, entry)
+		task.spawn(flow)
 	end
 	announceLine = function(text: string, color: Color3)
 		say(text, color)

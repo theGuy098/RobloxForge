@@ -14,6 +14,7 @@ local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
 local HudLayout = require(Shared.logic.HudLayout)
+local ServerConfig = require(Shared.data.ServerConfig)
 local HudCurtain = require(script.Parent.HudCurtain)
 local CombatPulse = require(script.Parent.CombatPulse)
 local HudFade = require(script.Parent.HudFade)
@@ -63,6 +64,7 @@ function SkillBar.start()
 	-- HudLayout.spec garantit qu'aucun bouton de combat ne la recouvre.
 	local side = if touch then HudLayout.SKILL_SIDE else 66
 	local style = HudLayout.style
+	local retours = (ServerConfig.features :: any).retoursCombat == true
 	local caster = skills.newCaster(os.clock())
 	local busy = false
 	local messageId = 0
@@ -250,7 +252,17 @@ function SkillBar.start()
 		if slot.state == state then
 			return
 		end
+		local before = slot.state
 		slot.state = state
+		if retours then
+			CombatPulse.darken(slot.button, state == "cooling")
+			slot.timer.TextColor3 = if state == "cooling"
+				then Theme.night.bad
+				else Theme.colors.text
+			if before == "cooling" then
+				CombatPulse.flashReady(slot.button)
+			end
+		end
 		local unavailable = state == "energy" or state == "locked"
 		slot.shade.BackgroundTransparency = if unavailable
 			then style.unavailableTransparency

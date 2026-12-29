@@ -14,6 +14,8 @@ local Categories = require(Shared.data.combat.Categories)
 local Profiles = require(Shared.logic.combat.Profiles)
 local CombatController = require(script.Parent.Parent.controllers.combat.CombatController)
 local HudLayout = require(Shared.logic.HudLayout)
+local ServerConfig = require(Shared.data.ServerConfig)
+local CombatPulse = require(script.Parent.CombatPulse)
 local HudCurtain = require(script.Parent.HudCurtain)
 local HudFade = require(script.Parent.HudFade)
 local PageManager = require(script.Parent.PageManager)
@@ -157,6 +159,7 @@ end
 function CombatHud.start()
 	local player = Players.LocalPlayer
 	local touch = TouchMode.isTouch()
+	local retours = (ServerConfig.features :: any).retoursCombat == true
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "CombatHud"
@@ -332,6 +335,10 @@ function CombatHud.start()
 			if remaining > 0 and duration > 0 then
 				slot.wasCooling = true
 				slot.caption.Visible = false
+				if retours then
+					CombatPulse.darken(slot.button, true)
+					slot.timer.TextColor3 = Theme.night.bad
+				end
 				slot.shade.Size = UDim2.fromScale(1, remaining / duration)
 				slot.timer.Text = if remaining >= 1
 					then tostring(math.ceil(remaining))
@@ -342,6 +349,10 @@ function CombatHud.start()
 				slot.shade.Size = UDim2.fromScale(1, 0)
 				slot.timer.Text = ""
 				pulse(slot.button, 1.18)
+				if retours then
+					CombatPulse.darken(slot.button, false)
+					CombatPulse.flashReady(slot.button)
+				end
 			end
 		end
 		local now = os.clock()

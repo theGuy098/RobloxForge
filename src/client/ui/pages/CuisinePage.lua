@@ -3,8 +3,7 @@
 -- résultat qui se resserre, les plats prêts à poser, la table (s'asseoir, manger ensemble) et le carnet des plats
 -- découverts. Le serveur décide de tout ; la page n'envoie que des intentions.
 --
--- Branchement : PageManager.register(gui, CuisinePage.id, CuisinePage.titleKey, CuisinePage.build) dans Hud (menu caché),
--- puis CuisinePage.hook() une fois (voir .claude/branchement/cuisine.md).
+-- Branchement : une entrée dans PLACE_PAGES de Hud (voir docs/reprise/branchement/recolte.md) ; `start` fait le reste.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -408,6 +407,13 @@ function CuisinePage.hook()
 			PageManager.refresh()
 		end
 	end)
+end
+
+-- Appelé par Hud quand le drapeau « cuisine » est allumé.
+function CuisinePage.start()
+	CuisinePage.hook()
+	-- Le contrôleur attend les remotes : hors du démarrage du HUD.
+	task.spawn(CuisineController.start)
 end
 
 return CuisinePage

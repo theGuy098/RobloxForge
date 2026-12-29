@@ -32,6 +32,11 @@ local packs: { [string]: Pack } = {
 	Groupe = require("./textes/Groupe"),
 	NpcRoles = optional("NpcRoles", "reputation"),
 	Mentor = optional("Mentor", "mentor"),
+	Recolte = optional("Recolte", "recolte"),
+	PageUnique = require("./textes/PageUnique"),
+	EchangeGel = optional("EchangeGel", "trade"),
+	Cuisine = optional("Cuisine", "cuisine"),
+	RetoursCombat = optional("RetoursCombat", "retoursCombat"),
 }
 
 local fr: TextTable = {}
