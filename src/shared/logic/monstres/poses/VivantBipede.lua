@@ -61,7 +61,7 @@ local function deplacement(t: number, params: any, allure: typeof(MARCHE)): Pose
 	ajoute(pose, "Bassin", { rz = -0.07 * poids * appuiG })
 	ajoute(pose, "Poitrine", {
 		rz = 0.08 * poids * appuiG,
-		rx = (if estCourse then -0.14 else -0.05)
+		rx = (if estCourse then -0.05 else -0.03)
 			- 0.03 * poids * math.cos(2 * (w - TAU * (allure.depart + 0.08))),
 	})
 	ajoute(pose, "Tete", { rx = if estCourse then 0.2 else 0.05, rz = -0.03 * poids * appuiG })
@@ -105,10 +105,41 @@ local function m1(t: number, params: any): Pose
 	local style = params.style or "coup_poing"
 	local deux = style == "ecrasement"
 	local pose: Pose = {}
-	-- Deuxième coup d'un enchaînement de griffes : l'autre main.
-	local premier = if style == "griffes" and c.numero > 1 then frappe else 0
-	Bipede.gesteM1(pose :: any, a, style, arme, frappe, premier)
-	local torsion = if deux or STYLES_TETE[style] then 0 else 1
+	local droitier = c.numero % 2 == 1 or style ~= "griffes"
+	if style == "griffes" or style == "lame" then
+		-- Le bras monte haut et en dehors, puis fauche en travers, tendu à l'impact.
+		local bras, autre = if droitier then "D" else "G", if droitier then "G" else "D"
+		local s = SIGNE[bras]
+		ajoute(pose, "Epaule" .. bras, {
+			rx = a * (2.15 * arme + 1.15 * frappe),
+			rz = s * a * (0.55 * arme - 0.45 * frappe),
+		})
+		ajoute(pose, "Coude" .. bras, { rx = 0.75 * arme + 0.08 * frappe })
+		ajoute(
+			pose,
+			"Epaule" .. autre,
+			{ rx = 0.6 * arme - 0.55 * frappe, rz = -s * 0.3 * (arme + frappe) }
+		)
+		ajoute(pose, "Coude" .. autre, { rx = 0.6 * (arme + frappe) })
+	elseif style == "coup_poing" then
+		-- Poing ramené derrière la hanche, coude plié, puis bras tendu droit devant.
+		ajoute(
+			pose,
+			"EpauleD",
+			{ rx = a * (-0.85 * arme + 1.5 * frappe), rz = 0.35 * arme - 0.15 * frappe }
+		)
+		ajoute(pose, "CoudeD", { rx = 1.7 * arme + 0.05 * frappe })
+		ajoute(
+			pose,
+			"EpauleG",
+			{ rx = a * (0.8 * arme - 0.5 * frappe), rz = -0.2 * (arme + frappe) }
+		)
+		ajoute(pose, "CoudeG", { rx = 0.9 * arme + 0.7 * frappe })
+	else
+		Bipede.gesteM1(pose :: any, a, style, arme, frappe, 0)
+	end
+	local tourne = if droitier then 1 else -1
+	local torsion = if deux or STYLES_TETE[style] then 0 else tourne
 	ajoute(pose, "Racine", {
 		z = L * (0.26 * arme - 0.55 * frappe),
 		y = -L * (0.1 * arme + 0.14 * frappe),
@@ -116,7 +147,7 @@ local function m1(t: number, params: any): Pose
 	})
 	ajoute(pose, "Bassin", { ry = torsion * (-0.2 * arme + 0.25 * frappe) })
 	ajoute(pose, "Poitrine", {
-		rx = a * ((if deux then 0.24 else 0.16) * arme - (if deux then 0.34 else 0.26) * frappe),
+		rx = a * ((if deux then 0.24 else 0.16) * arme - (if deux then 0.3 else 0.2) * frappe),
 		ry = torsion * a * (-0.55 * arme + 0.55 * frappe),
 	})
 	-- La tête reste tournée vers la cible.
@@ -158,7 +189,7 @@ local function mort(t: number, params: any): Pose
 		else 0
 	local relache = entre(t, CHOC - 0.05, CHOC + 0.3)
 	local pose: Pose = {}
-	pose.Vie = { x = Outils.borne((t - 0.15) / 0.8) }
+	pose.Vie = { x = Outils.borne((t - 0.15) / 0.8), y = chute }
 	if mes.tete > TETE_ENORME then
 		-- Affaissé : à genoux, buste plié vers l'avant, tête au sol.
 		ajoute(pose, "Racine", {
@@ -188,7 +219,7 @@ local function mort(t: number, params: any): Pose
 	ajoute(pose, "Cou", { rx = -0.2 * genoux * (1 - chute) + 0.15 * chute * (1 - relache) })
 	ajoute(pose, "Tete", {
 		rx = -0.3 * genoux * (1 - chute) + 0.35 * chute * (1 - relache) + 0.1 * relache,
-		ry = 0.45 * cote * relache,
+		rz = 0.2 * cote * relache,
 	})
 	ajoute(pose, "Machoire", { rx = -0.3 * relache })
 	for _, c in COTES do

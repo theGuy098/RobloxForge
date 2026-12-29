@@ -112,17 +112,13 @@ local function plusBas(monde, e, garde)
 end
 
 local function jouer(vivant, anim, duree)
-	local params = Poses.params(
-		rig.morphotype,
-		{
-			vitesse = 1,
-			amplitude = rig.amplitude,
-			posture = rig.posture,
-			style = rig.style,
-			allure = rig.allure,
-		},
-		0
-	)
+	local params = Poses.params(rig.morphotype, {
+		vitesse = 1,
+		amplitude = rig.amplitude,
+		posture = rig.posture,
+		style = rig.style,
+		allure = rig.allure,
+	}, 0)
 	params.vivant = vivant
 	params.mesures = if vivant then rig.mesures else nil
 	local appuis = if vivant then Appuis.preparer(geo) else nil
@@ -175,8 +171,14 @@ local function jouer(vivant, anim, duree)
 			correction += (math.max(0, correction - tronc) - correction) * 0.8
 			ecart = 0
 		else
-			ecart =
-				plusBas(monde, eprec, if vivant and anim == "mort" then Appuis.compteMort else nil)
+			if vivant and anim == "mort" then
+				local membres = plusBas(monde, eprec, Appuis.compteMort)
+				local tronc = plusBas(monde, eprec, Appuis.estTronc)
+				local couche = derniere.Vie.y or 0
+				ecart = if tronc == math.huge then membres else membres + (tronc - membres) * couche
+			else
+				ecart = plusBas(monde, eprec)
+			end
 		end
 		if poses then
 			poses = false

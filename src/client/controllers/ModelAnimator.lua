@@ -50,6 +50,7 @@ type Vivant = {
 	corps: { BasePart }, -- mesuré à la mort : sans chapeau, cape ni arme
 	lueurs: { { part: BasePart, transparence: number } },
 	porte: boolean, -- la dernière pose posait les pieds
+	couche: number, -- mort : 0 debout, 1 couché (le tronc porte)
 	eteint: number, -- 0 : vivant, 1 : lueurs éteintes
 	horloge: number, -- dernier passage, pour le retard des suiveurs
 }
@@ -364,6 +365,7 @@ local function mesurer(rig: Rig, repere: CFrame, racine: BasePart)
 		corps = corps,
 		lueurs = lueurs,
 		porte = false,
+		couche = 0,
 		eteint = 0,
 		horloge = os.clock(),
 	}
@@ -512,6 +514,14 @@ local function basDe(part: BasePart): number
 			/ 2
 end
 
+local function plusBasDe(parts: { BasePart }): number
+	local bas = math.huge
+	for _, part in parts do
+		bas = math.min(bas, basDe(part))
+	end
+	return bas
+end
+
 -- Pose le monstre sur le sol d'après la dernière image : le point le plus bas de ses pièces basses doit toucher
 -- `solY`. Toujours relevé s'il s'enfonce ; abaissé seulement si `descendre` (repos, marche, coups, mort : pas
 -- les bonds, les charges ni les vols, qui quittent le sol exprès). À appeler avant `apply`, une fois par image.
@@ -520,20 +530,29 @@ function ModelAnimator.colle(rig: Rig, solY: number, descendre: boolean, complet
 	local vivant = rig.vivant
 	if vivant and vivant.porte then
 		-- Pieds posés par calcul : le corps n'est relevé que si le tronc touche le sol, sinon il revient à zéro.
-		local tronc = math.huge
-		for _, part in vivant.tronc do
-			tronc = math.min(tronc, basDe(part))
-		end
+		local tronc = plusBasDe(vivant.tronc)
 		local voulue =
 			math.clamp(rig.correction - (tronc - solY), 0, rig.hauteur * CORRECTION_MAX_COMPLETE)
 		rig.correction += (voulue - rig.correction) * CORRECTION_VITESSE
 		return
 	end
+	if vivant and vivant.eteint > 0 and #vivant.corps > 0 then
+		-- Mort : le corps repose sur ses membres, puis sur son tronc une fois couché.
+		local membres, tronc = plusBasDe(vivant.corps), plusBasDe(vivant.tronc)
+		if tronc < math.huge then
+			membres += (tronc - membres) * vivant.couche
+		end
+		local ecart = membres - solY
+		if ecart < 0 or descendre then
+			local borne = rig.hauteur * CORRECTION_MAX_COMPLETE
+			rig.correction =
+				math.clamp(rig.correction - ecart * CORRECTION_VITESSE, -borne, borne)
+		end
+		return
+	end
 	local suivies = rig.suivies
 	local liste: { BasePart } = rig.bas
-	if vivant and vivant.eteint > 0 and #vivant.corps > 0 then
-		liste = vivant.corps
-	elseif not complete and suivies ~= nil then
+	if not complete and suivies ~= nil then
 		liste = suivies
 	end
 	local plusBas = math.huge
@@ -603,6 +622,7 @@ local function animerVivant(v: Vivant, pose: Types.Pose): Types.Pose
 	v.horloge = now
 	local vie = pose.Vie
 	local eteint = if vie then vie.x or 0 else 0
+	v.couche = if vie then vie.y or 0 else 0
 	if eteint ~= v.eteint then
 		v.eteint = eteint
 		for _, lueur in v.lueurs do

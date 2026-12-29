@@ -145,7 +145,7 @@ local function mortVolant(t: number, params: any): Pose
 	local chute = q * q
 	local rebond = math.sin(PI * Outils.borne((t - OISEAU_CHOC) / 0.28))
 	local mou = entre(t, OISEAU_CHOC, OISEAU_CHOC + 0.35)
-	local pose: Pose = { Vie = { x = Outils.borne((t - 0.1) / 0.8) } }
+	local pose: Pose = { Vie = { x = Outils.borne((t - 0.1) / 0.8), y = chute } }
 	local bascule = if m.couche then 0.12 else PI / 2
 	ajoute(pose, "Racine", {
 		y = 0.06 * sursaut + (if m.couche then -m.garde else 0.12) * chute + 0.04 * rebond,
@@ -194,7 +194,7 @@ local function flottant(anim: string, t: number, params: any): (Pose?, Echelle?)
 		local rebond = math.sin(PI * Outils.borne((t - 0.95) / 0.28))
 		local mou = entre(t, 0.9, 1.25)
 		return {
-			Vie = { x = Outils.borne((t - 0.1) / 0.8) },
+			Vie = { x = Outils.borne((t - 0.1) / 0.8), y = bascule },
 			Corps = {
 				y = depart * (1 - chute) + 0.05 * sursaut + 0.1 * bascule + 0.02 * rebond,
 				z = 0.25 * bascule,

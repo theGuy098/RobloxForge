@@ -230,7 +230,8 @@ function Appuis.estTronc(articulation: string): boolean
 	return TRONC[articulation] == true
 end
 
--- Mort : un chapeau, une lance ou une cape s'enfonce un peu dans l'herbe au lieu de tenir le corps en l'air.
+-- Mort : le corps repose d'abord sur ses membres, puis, couché (Vie.y vers 1), sur son tronc seul. Un chapeau, une lance
+-- ou une cape s'enfonce un peu dans l'herbe au lieu de tenir le corps en l'air.
 local MEMBRE = {
 	"^Epaule",
 	"^Coude",

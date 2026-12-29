@@ -38,9 +38,9 @@
  "carnet_page": {
   "pieces": 1,
   "triangles": 36,
-  "envers": 0.0056,
+  "envers": 0.0047,
   "erreurs": [
-   "envers visible 0.6% vers x=-0 y=-0 z=0"
+   "envers visible 0.5% vers x=-0 y=-0 z=0"
   ]
  },
  "carte_baton": {
@@ -51,7 +51,7 @@
  },
  "carte_feuille": {
   "pieces": 1,
-  "triangles": 812,
+  "triangles": 876,
   "envers": 0.0,
   "erreurs": []
  },
@@ -81,7 +81,7 @@
  },
  "faucille": {
   "pieces": 3,
-  "triangles": 584,
+  "triangles": 592,
   "envers": 0.0006,
   "erreurs": []
  },
@@ -112,9 +112,9 @@
  "grimoire_page": {
   "pieces": 1,
   "triangles": 36,
-  "envers": 0.005,
+  "envers": 0.0055,
   "erreurs": [
-   "envers visible 0.5% vers x=-0 y=-0 z=0"
+   "envers visible 0.5% vers x=-0 y=-0 z=-0"
   ]
  },
  "hache": {
@@ -137,8 +137,8 @@
  },
  "louche": {
   "pieces": 4,
-  "triangles": 864,
-  "envers": 0.0003,
+  "triangles": 872,
+  "envers": 0.0002,
   "erreurs": []
  },
  "marteau_fin": {
@@ -161,7 +161,7 @@
  },
  "panier_garni": {
   "pieces": 4,
-  "triangles": 1514,
+  "triangles": 1486,
   "envers": 0.0,
   "erreurs": []
  },

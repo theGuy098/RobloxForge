@@ -159,6 +159,8 @@ for v in ("avant", "apres"):
                     if e > saut:
                         saut, ou = e, f"{n} a {im['t']:.2f} s"
             prec_os = im["os"]
+        if anim == "mort":
+            print(f"{v:6s} mort    corps au repos a {bas[-1]/H*100:+.1f} % H du sol")
         g = 100 * glisse / max(1, contact) / d["vitesse"] if d["vitesse"] else None
         cad = d["vitesse"] / d["foulee"] if d["foulee"] else 0
         print(f"{v:6s} {anim:7s} point le plus bas {min(bas[15:])/H*100:+.1f} a {max(bas[15:])/H*100:+.1f} % H ({coupable})"
