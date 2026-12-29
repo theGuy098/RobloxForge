@@ -1,0 +1,20 @@
+À ENVOYER PAR LE PC (type Audio). Tant que la clé est vide, le jeu reste muet ou joue le son de repli, sans erreur.
+Après l'envoi, ajouter dans src/shared/data/AudioAssets.lua, sous « AudioAssets.ids = {} » :
+    AudioAssets.ids["<clé>"] = "rbxassetid://<numéro>"
+
+1. Nouveaux bruitages d'action (art/export/audio/<clé>.ogg), drapeau sonsActions
+   act_soufflet    forge : soufflet        (repli : souffle Roblox)
+   act_polissage   forge : polissage       (repli : lame tirée)
+   act_refus       action refusée          (repli : bip grave)
+   act_boire       boire une potion        (repli : eau)
+   act_grille      cuisine : griller       (aucun repli, muet)
+   act_manger      repas : manger          (aucun repli, muet)
+   act_trinquer    repas : trinquer        (aucun repli, muet)
+
+2. Déjà dans le dépôt, jamais envoyés (art/export/audio)
+   bande_pas, bande_metier, bande_cloches      bandes/<clé>.ogg (20 pas, forge, gouttes, cloches)
+   amb_vent_herbe, amb_vent_feuilles, amb_riviere_loin, amb_riviere_pres, amb_feu,
+   amb_forge_braise, amb_nuit_grillons, amb_cave_air, amb_colosse     <clé>.ogg (boucles)
+
+3. 584 sons de combat (art/audio/sfx/*.ogg), jamais envoyés : autre chemin
+   python3 tools/assets/upload.py audio   puis   python3 tools/sfx/export_lua.py
