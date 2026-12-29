@@ -17,14 +17,8 @@ end
 local function monte(w, vue, niveau)
 	w.reponses.ArbreEtat = { ok = true, vue = vue }
 	w.fait(function()
-		if not w.arbrePret then
-			w.arbrePret = true
-			local gui = w.playerGui:FindFirstChild("Hud")
-			local page = w.module("src/client/ui/pages/ArbrePage.lua")
-			w.pages.register(gui, page.id, page.titleKey, page.build)
-			page.start()
-		end
-		w.module("src/client/controllers/State.lua").player.level = niveau
+		local player = w.module("src/client/controllers/State.lua").player
+		player.level, player.converti = niveau, true
 	end)
 	w.fait(function()
 		w.pages.open("arbre")
@@ -69,6 +63,56 @@ scene("arbre_choix_dette", function(w)
 	monte(w, vue(noeuds(), 300), 10)
 	toucher(w, w.texte("arbre_proche"))
 	toucher(w, w.texte("arbre_recentrer"))
+end)
+
+-- La page du personnage d'un profil converti renvoie à l'arbre : plus de saisie ni de réattribution.
+scene("arbre_personnage", function(w)
+	monte(w, vue({}, 2), 2)
+	w.fait(function()
+		w.pages.open("character")
+	end)
+	w.avance(0.8)
+	for _, e in w.controle.affiches(w) do
+		assert(not e.node:IsA("TextBox"), "saisie de points encore affichée")
+	end
+	toucher(w, w.texte("arbre_ouvrir"))
+	assert(w.pages.current() == "arbre", "le bouton n'ouvre pas l'arbre")
+end)
+
+-- Niveau 1, arbre vide : le premier anneau est à l'écran, un toucher montre le gain et le bouton.
+scene("arbre_premier", function(w)
+	monte(w, vue({}, 1), 1)
+	toucher(w, w.texte("arbre_proche"))
+	toucher(w, w.texte("arbre_recentrer"))
+	local toile
+	for _, e in w.controle.affiches(w) do
+		if e.node.Name == "Toile" then
+			toile = e.node
+		end
+	end
+	local cadre = toile.AbsolutePosition
+	local bas = cadre.Y + toile.AbsoluteSize.Y
+	local premier
+	for _, e in w.controle.affiches(w) do
+		local n = e.node
+		if n:IsA("TextButton") and n.Parent.Parent and n.Parent.Parent.Name == "Toile" then
+			local y = n.AbsolutePosition.Y
+			if
+				y + n.AbsoluteSize.Y <= bas and (premier == nil or y > premier.AbsolutePosition.Y)
+			then
+				premier = n
+			end
+		end
+	end
+	w.fire(premier, "Activated")
+	w.avance(0.3)
+	local achat = false
+	for _, e in w.controle.affiches(w) do
+		if e.node:IsA("TextLabel") and e.node.Text == w.texte("arbre_acheter") then
+			achat = true
+		end
+	end
+	assert(achat, "aucun nœud du premier anneau achetable à l'écran")
 end)
 
 -- L'achat par appui maintenu : un appui court ne fait rien, un appui long envoie l'identifiant du nœud.

@@ -8,6 +8,7 @@
 -- cadence, critique, statuts), sont injectées par l'appelant.
 
 local ItemStats = require("./ItemStats")
+local StatsAuto = require("./StatsAuto")
 local ItemCompare = require("./ItemCompare")
 local StatusEffects = require("./StatusEffects")
 local ArmorData = require("../data/ArmorData")
@@ -99,15 +100,17 @@ function CharacterSheet.build(
 	-- Attributs : valeur de chaque stat = valeur effective (Stats) x bonus de classe, comme dans BalanceSim.
 	local attributes: { Line } = {}
 	local values: { [string]: number } = {}
+	-- Profil converti : les points viennent du niveau et de l'arbre, pas de la base.
+	local repartis = StatsAuto.stats(profile)
 	for _, stat in ProgressionData.stats.names do
-		local points = profile.stats[stat] or 0
+		local points = repartis[stat] or 0
 		local bonus = classes.statBonus(classId, stat)
 		local value = statsModule.effectiveValue(level, stat, points) * (1 + bonus)
 		values[stat] = value
 		table.insert(attributes, {
 			label = Strings.get(`stat_{stat}`),
 			value = ItemCompare.formatNumber(value, 0),
-			tooltip = `{points} point(s) réparti(s), bonus de classe +{ItemCompare.formatNumber(
+			tooltip = `{ItemCompare.formatNumber(points, 2)} point(s) réparti(s), bonus de classe +{ItemCompare.formatNumber(
 				bonus * 100
 			)} %`,
 		})

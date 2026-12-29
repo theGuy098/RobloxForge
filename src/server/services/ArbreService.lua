@@ -12,6 +12,7 @@ local AuditLog = require(script.Parent.AuditLog)
 local ProgressionService = require(script.Parent.ProgressionService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local ArbreService = {}
 
@@ -75,6 +76,10 @@ function ArbreService.reinitialiser(player: Player, secteur: number): any
 		return { ok = false, reason = "indisponible" }
 	end
 	local cout = prix(data.level, secteur ~= 0)
+	-- Des écus proposés dans un échange ne se dépensent pas.
+	if data.ecus - TradeGel.frozenEcus(player) < cout then
+		return reponse(data, false, "in_trade")
+	end
 	local ok, reason, rendus = ArbreMarque.reinitialiser(data, secteur, cout)
 	if ok then
 		AuditLog.record(

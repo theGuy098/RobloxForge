@@ -7,6 +7,7 @@ local Arbre = Loader.load("logic", "ArbreMarque")
 local Ecrit = Loader.load("data", "ArbreConstellations")
 local Textes = Loader.load("data", "textes/Arbre")
 local ProgressionData = Loader.load("data", "ProgressionData")
+local StatsAuto = Loader.load("logic", "StatsAuto")
 
 local NOMS = ProgressionData.stats.names
 local METIER = { Force = true, Intelligence = true, Concentration = true }
@@ -89,7 +90,10 @@ return function()
 								assert(a == anneau - 1, parent)
 							end
 						end
-						assert(Arbre.noeud(anneau, secteur, voie).valeur <= 1.5 * 5)
+						assert(
+							Arbre.noeud(anneau, secteur, voie).valeur <= 1.5 * 5,
+							"valeur trop forte"
+						)
 						local fiche = Arbre.fiche(anneau, secteur, voie)
 						assert(somme(fiche.effets) <= 1.5 * fiche.cout + 1e-9, fiche.id)
 						assert(somme(fiche.effets) > 0, fiche.id)
@@ -160,8 +164,8 @@ return function()
 					end
 				end
 			end
-			assert(metier.notable * 3 >= tous.notable)
-			assert(metier.clef * 3 >= tous.clef)
+			assert(metier.notable * 3 >= tous.notable, "trop peu de grands nœuds de métier")
+			assert(metier.clef * 3 >= tous.clef, "trop peu de clefs de métier")
 		end)
 
 		it("donne à chaque clef un gain et un défaut", function()
@@ -176,7 +180,7 @@ return function()
 						perte -= points
 					end
 				end
-				assert(gain > 0 and perte > 0)
+				assert(gain > 0 and perte > 0, "clef sans gain ou sans défaut")
 				expect(gain - perte).to.equal(7.5)
 			end
 		end)
@@ -202,6 +206,17 @@ return function()
 			for cle in Textes.en do
 				assert(Textes.fr[cle], cle)
 			end
+		end)
+
+		it("accorde les mêmes points que StatsAuto : un par niveau, le premier compris", function()
+			expect(Arbre.gagnes(1)).to.equal(1)
+			for niveau = 1, 600 do
+				assert(
+					Arbre.gagnes(niveau) == StatsAuto.pointsCompetence(niveau),
+					`niveau {niveau}`
+				)
+			end
+			expect(Arbre.disponibles(1, {})).to.equal(1)
 		end)
 
 		it("vérifie l'achat : lien, points, doublon, identifiant", function()

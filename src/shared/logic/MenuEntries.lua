@@ -16,6 +16,7 @@ export type Spec = {
 -- et chaque touche doit rester libre : ni le HUD ni le combat (G = ultime, R, V, Z, X, Y, etc.) ne l'utilisent.
 -- Les pages optionnelles s'insèrent après « Classes » : c'est la boucle de Hud qui les place.
 local SPECS: { Spec } = {
+	{ id = "arbre", key = "arbre_titre", shortcut = "Unknown", feature = "arbreMarque" },
 	{ id = "quests", key = "menu_quests", shortcut = "L", feature = "quests" },
 	{ id = "achievements", key = "menu_achievements", shortcut = "U", feature = "rewards" },
 	{ id = "characterSheet", key = "menu_fiche", shortcut = "P", feature = "characterSheet" },
@@ -40,6 +41,7 @@ local SPECS: { Spec } = {
 local WHEEL_ORDER = {
 	"inventory",
 	"character",
+	"arbre",
 	"destiny",
 	"classes",
 	"characterSheet",
