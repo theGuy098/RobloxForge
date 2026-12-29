@@ -82,7 +82,10 @@ return function()
 				duration = 1,
 				keys = { { t = 0 }, Base.repos(1) },
 			})
-			assert(distance(AnimDef.sample(def, 0), AnimDef.sample(def, 1)) < 0.12)
+			assert(
+				distance(AnimDef.sample(def, 0), AnimDef.sample(def, 1)) < 0.12,
+				"saut dans la boucle"
+			)
 		end)
 
 		it("chaque geste est complet, atteint ses cibles, et chaque version est valide", function()
@@ -135,7 +138,7 @@ return function()
 						assert(AnimVie.pourGisement(genre, regle.tool), genre)
 					end
 				end
-				assert(genres > 0)
+				assert(genres > 0, "aucun genre de gisement lu")
 				for id in CuisineData.gestures do
 					assert(AnimVieData.parCuisine[id], id)
 				end
