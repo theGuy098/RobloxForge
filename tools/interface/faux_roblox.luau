@@ -629,6 +629,7 @@ function Faux.monde(options)
 			child:Destroy()
 		end
 	end
+	function methods:SetTextureOffset() end -- Beam
 	function methods:Clone()
 		local d, copy = data(self), new(data(self).class)
 		local c = data(copy)
