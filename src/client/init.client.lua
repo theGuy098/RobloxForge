@@ -269,10 +269,12 @@ task.spawn(function()
 	startOptional("recolte", "RecolteController", function()
 		return require(script.controllers.RecolteController)
 	end)
-	-- Le même contrôleur sert aux deux : son second démarrage est sans effet.
-	startOptional("peche", "RecolteController", function()
-		return require(script.controllers.RecolteController)
-	end)
+	-- Le même contrôleur sert à la récolte et à la pêche : un seul démarrage.
+	if not ServerConfig.features.recolte then
+		startOptional("peche", "RecolteController", function()
+			return require(script.controllers.RecolteController)
+		end)
+	end
 	startOptional("fauneAmbiance", "FauneAmbianceController", function()
 		return require(script.controllers.FauneAmbianceController)
 	end)

@@ -22,6 +22,7 @@ local ProgressionData = require(Shared.data.ProgressionData)
 local TradeData = require(Shared.data.TradeData)
 local InventoryTransfer = require(Shared.logic.InventoryTransfer)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local TradeFlow = require(Shared.logic.TradeFlow)
 local TradeSession = require(Shared.logic.TradeSession)
@@ -562,7 +563,11 @@ end
 local function capacityOf(data: any): number
 	local cap = stats.maxPointsPerStat(data.level)
 	local bonus = if cap > 0
-		then MarketData.transport.maxStatBonus * math.clamp((data.stats.Force or 0) / cap, 0, 1)
+		then MarketData.transport.maxStatBonus * math.clamp(
+			(StatsAuto.stats(data).Force or 0) / cap,
+			0,
+			1
+		)
 		else 0
 	return transport.capacity(data.classId, bonus)
 end

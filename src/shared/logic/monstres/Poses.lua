@@ -244,11 +244,7 @@ local function choixAttaque(morphotype: string, e: Entree): Choix?
 		-- durée (préparation, intervalles, récupération), même quand le ralenti les étire tous.
 		local m1 = Equilibrage.m1
 		local reste = a.duree - prep
-		local coups = math.clamp(
-			1 + math.round((reste - m1.recuperation) / m1.intervalle),
-			1,
-			3
-		)
+		local coups = math.clamp(1 + math.round((reste - m1.recuperation) / m1.intervalle), 1, 3)
 		return {
 			anim = "m1",
 			t = a.depuis,

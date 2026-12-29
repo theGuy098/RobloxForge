@@ -87,8 +87,7 @@ def pied(n):
     if n not in par_os:
         return None
     v = par_os[n] - np.array(pivots[n])
-    semelle = v[v[:, 1] < v[:, 1].min() + 0.15 * max(0.2, np.ptp(v[:, 1]))]
-    return {"avant": float(semelle[:, 2].min()), "arriere": float(semelle[:, 2].max()), "bas": float(v[:, 1].min())}
+    return {"avant": float(v[:, 2].min()), "arriere": float(v[:, 2].max()), "bas": float(v[:, 1].min())}
 
 
 PIEDS = [n for n in ("PatteAvG", "PatteAvD", "PatteArG", "PatteArD", "PiedG", "PiedD") if n in par_os]
@@ -139,11 +138,14 @@ for v in ("avant", "apres"):
         ims = d["images"]
         bas, glisse, contact, saut, prec, prec_os, ou = [], 0.0, 0, 0.0, {}, None, ""
         for k, im in enumerate(ims):
-            bas.append(min(float(place(im, o.name, repos[o.name])[:, 1].min()) for o in parts))
+            plus_bas = min((float(place(im, o.name, repos[o.name])[:, 1].min()), os_de(o.name)) for o in parts)
+            if k >= 15 and plus_bas[0] < min(bas[15:], default=9e9):
+                coupable = f"{plus_bas[1]} a {im['t']:.2f} s"
+            bas.append(plus_bas[0])
             for n in PIEDS:
                 q = place(im, n, par_os[n])
                 if anim in ("marche", "course") and n in prec and k > 20:
-                    touche = (q[:, 1] < 0.025 * H) & (prec[n][:, 1] < 0.025 * H)
+                    touche = (q[:, 1] < 0.008 * H) & (prec[n][:, 1] < 0.008 * H)
                     if touche.sum() >= 3:
                         dep = q[touche] - prec[n][touche]
                         dz = np.median(dep[:, 2]) - d["vitesse"] / 60
@@ -159,7 +161,7 @@ for v in ("avant", "apres"):
             prec_os = im["os"]
         g = 100 * glisse / max(1, contact) / d["vitesse"] if d["vitesse"] else None
         cad = d["vitesse"] / d["foulee"] if d["foulee"] else 0
-        print(f"{v:6s} {anim:7s} point le plus bas {min(bas[15:])/H*100:+.1f} a {max(bas[15:])/H*100:+.1f} % H"
+        print(f"{v:6s} {anim:7s} point le plus bas {min(bas[15:])/H*100:+.1f} a {max(bas[15:])/H*100:+.1f} % H ({coupable})"
               + (f" ; glissement {g:.0f} % de la vitesse ; {cad:.1f} cycles/s" if g is not None else "")
               + f" ; plus grand pas par image {saut*100:.1f} % H ({ou})")
 if "--mesures" in args:

@@ -184,6 +184,38 @@ return function()
 			expect(schema.validate(data)).to.equal(true)
 		end)
 
+		it("un livre de classe inconnue reste dans le lot", function()
+			local data = schema.default(1000)
+			data.crime.fallen = {
+				l1 = lot({
+					{ kind = "book", id = "b1", count = 1, book = { classId = "disparue", state = "free" } },
+				}),
+			}
+			expect(schema.validate(data)).to.equal(true)
+			expect(DeathDrops.giveBack(data)).to.equal(0)
+			expect(data.books.b1).to.equal(nil)
+			expect(schema.validate(data)).to.equal(true)
+		end)
+
+		it("retire avec une note ce que le schéma refuserait, hors du sac", function()
+			local long = string.rep("r", 65)
+			local data = schema.default(1000)
+			local a, b, c = good("x1"), good("x2"), good("x3")
+			a.item.rarity = long
+			b.item.defId = long
+			c.item.rarity = long
+			data.crime.fallen = { l1 = lot({ a, b }) }
+			data.attente = {
+				items = { x3 = c.item, [long] = item() },
+				books = { [long] = { classId = PlayerDefaults.classIds[1], state = "free" } },
+			}
+			local repaired, repairs = loaded(data)
+			expect(#repairs >= 5).to.equal(true)
+			expect(#repaired.crime.fallen.l1.goods).to.equal(0)
+			expect(next(repaired.attente.items)).to.equal(nil)
+			expect(next(repaired.attente.books)).to.equal(nil)
+		end)
+
 		it("un livre racheté entre-temps ne fait pas refuser le profil", function()
 			local data = schema.default(1000)
 			local class = PlayerDefaults.classIds[1]

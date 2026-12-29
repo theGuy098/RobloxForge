@@ -255,6 +255,7 @@ local function toileDeroulee(toile: TextButton, taille: Vector2)
 		button.BorderSizePixel = 0
 		button.Font = Theme.fonts.body
 		button.TextSize = 15
+		button:SetAttribute("PressFeedback", true)
 		button.Parent = dessus
 		contours[button] = trait(button)
 		coins[button] = rond(button, UDim.new(0.5, 0))
@@ -758,6 +759,8 @@ function ArbrePage.build(content: ScrollingFrame)
 
 	local toile = Instance.new("TextButton")
 	toile.Name = "Toile"
+	-- Ni la toile ni les nœuds ne reculent sous le doigt : ils glissent. (PressFeedback ignore un bouton marqué.)
+	toile:SetAttribute("PressFeedback", true)
 	toile.Text = ""
 	toile.AutoButtonColor = false
 	toile.BorderSizePixel = 0

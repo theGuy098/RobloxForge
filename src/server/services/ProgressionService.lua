@@ -126,6 +126,8 @@ function ProgressionService.damageOf(player: Player): number
 	return stats.effectiveValue(data.level, "Force", points.Force or 0)
 		* (1 + classes.statBonus(data.classId, "Force"))
 		* (1 + destiny.bonus(data.destiny, "degats"))
+		-- Repas partagé (RepasService) : attribut posé par le serveur seul.
+		* (1 + (tonumber(player:GetAttribute("RepasForce")) or 0))
 end
 
 function ProgressionService.levelOf(player: Player): number

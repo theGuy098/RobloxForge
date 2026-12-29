@@ -16,6 +16,7 @@ export type Geometrie = {
 	pivots: { [string]: { number } }, -- repos, repère du modèle, studs
 	parents: { [string]: string },
 	pieds: { [string]: Pied },
+	reduits: { [string]: number }?, -- part de l'angle que ModelAnimator garde (logic/monstres/Pivots)
 }
 
 type Membre = {
@@ -32,26 +33,42 @@ type Membre = {
 	sens: number, -- côté où plie le genou
 	pied: Pied?,
 }
-export type Appuis = { hauteur: number, chaine: { string }, parents: { [string]: string }, pivots: { [string]: { number } }, membres: { Membre } }
+export type Appuis = {
+	hauteur: number,
+	chaine: { string },
+	parents: { [string]: string },
+	pivots: { [string]: { number } },
+	reduits: { [string]: number },
+	membres: { Membre },
+}
 
 local Appuis = {}
 
-local MEMBRES = {
-	{ "AvG", "EpauleAvG", "CoudeAvG", "PatteAvG", -1 },
-	{ "AvD", "EpauleAvD", "CoudeAvD", "PatteAvD", -1 },
-	{ "ArG", "HancheArG", "GenouArG", "PatteArG", 1 },
-	{ "ArD", "HancheArD", "GenouArD", "PatteArD", 1 },
-	{ "G", "HancheG", "GenouG", "PiedG", 1 },
-	{ "D", "HancheD", "GenouD", "PiedD", 1 },
+type Patte = { sol: string, haut: string, milieu: string, bas: string, sens: number }
+
+local MEMBRES: { Patte } = {
+	{ sol = "AvG", haut = "EpauleAvG", milieu = "CoudeAvG", bas = "PatteAvG", sens = -1 },
+	{ sol = "AvD", haut = "EpauleAvD", milieu = "CoudeAvD", bas = "PatteAvD", sens = -1 },
+	{ sol = "ArG", haut = "HancheArG", milieu = "GenouArG", bas = "PatteArG", sens = 1 },
+	{ sol = "ArD", haut = "HancheArD", milieu = "GenouArD", bas = "PatteArD", sens = 1 },
+	{ sol = "G", haut = "HancheG", milieu = "GenouG", bas = "PiedG", sens = 1 },
+	{ sol = "D", haut = "HancheD", milieu = "GenouD", bas = "PiedD", sens = 1 },
 }
 -- En dessous de cet angle au repos, la patte est droite : le genou plie du côté anatomique donné par MEMBRES.
 local PLI_NET = 0.12
 -- Une patte n'est jamais tendue à fond : le genou garderait un claquement.
 local TENDUE = 0.992
+-- Le corps s'abaisse pour garder ce reste de pli dans les pattes : près de la patte raide, le genou bouge par à-coups.
+local SOUPLE = 0.965
 -- Le corps peut s'abaisser d'autant (part de la longueur de patte) pour que le pied atteigne son appui.
 local BAISSE_MAX = 0.55
 -- Une patte ne se replie pas plus que cela (part de sa longueur) : au-delà la hanche se retourne d'une image à l'autre.
-local PLIEE = 0.5
+local PLIEE = 0.3
+-- Patte qui porte : le corps ne descend pas plus bas que ce pli, au lieu d'enfoncer le pied.
+local PLIEE_PORTE = 0.42
+-- Hauteur dont le talon peut monter en roulant sur la pointe, en part de la longueur de patte : un long pied (jarret
+-- d'un félin) s'incline donc moins qu'un pied court.
+local TALON_MAX = 0.2
 
 local function rotation(rx: number, ry: number, rz: number): Mat
 	local cx, sx, cy, sy, cz, sz =
@@ -103,12 +120,17 @@ local function transposee(m: Mat): Mat
 	return { m[1], m[4], m[7], m[2], m[5], m[8], m[3], m[6], m[9] }
 end
 
+-- Angles (rx, ry, rz) d'une rotation, dans l'ordre de CFrame.fromOrientation.
+local function angles(m: Mat): (number, number, number)
+	return math.asin(math.clamp(-m[6], -1, 1)), math.atan2(m[3], m[9]), math.atan2(m[4], m[5])
+end
+
 -- Prépare un modèle : nil s'il n'a aucune patte à trois segments. `exclure` : pattes à ne pas toucher.
 function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appuis?
 	local membres: { Membre } = {}
 	local voulus: { [string]: boolean } = {}
 	for _, m in MEMBRES do
-		local sol, haut, milieu, bas = m[1] :: string, m[2] :: string, m[3] :: string, m[4] :: string
+		local sol, haut, milieu, bas = m.sol, m.haut, m.milieu, m.bas
 		local h, g, c = geo.pivots[haut], geo.pivots[milieu], geo.pivots[bas]
 		local parent = geo.parents[haut]
 		local p = if parent then geo.pivots[parent] else nil
@@ -137,7 +159,7 @@ function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appui
 				b = b,
 				cheville = c,
 				longueur = longueur,
-				sens = if math.abs(phi) >= PLI_NET then math.sign(phi) else m[5] :: number,
+				sens = if math.abs(phi) >= PLI_NET then math.sign(phi) else m.sens,
 				pied = geo.pieds[bas],
 			})
 			local nom: string? = parent
@@ -172,33 +194,56 @@ function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appui
 		chaine = chaine,
 		parents = geo.parents,
 		pivots = geo.pivots,
+		reduits = geo.reduits or {},
 		membres = membres,
 	}
 end
 
 -- Place de la cheville quand le pied, incliné, garde son point de contact (pointe ou talon) là où il est.
-local function cheville(m: Membre, tangage: number): (number, number)
+-- Renvoie aussi l'inclinaison retenue.
+local function cheville(m: Membre, voulu: number): (number, number, number)
 	local pied = m.pied
-	if pied == nil or tangage == 0 then
-		return 0, 0
+	if pied == nil or voulu == 0 then
+		return 0, 0, voulu
 	end
-	local c, s = math.cos(tangage), math.sin(tangage)
 	-- Pointe en l'air : le talon porte ; talon en l'air : la pointe porte.
-	local coin = if tangage > 0 then pied.arriere else pied.avant
+	local coin = if voulu > 0 then pied.arriere else pied.avant
+	local maxi = math.asin(math.min(0.9, TALON_MAX * m.longueur / math.max(1e-3, math.abs(coin))))
+	local tangage = math.clamp(voulu, -maxi, maxi)
+	local c, s = math.cos(tangage), math.sin(tangage)
 	local y = pied.bas * c - coin * s
 	local z = pied.bas * s + coin * c
-	return pied.bas - y, coin - z
+	return pied.bas - y, coin - z, tangage
 end
 
 -- Pièces mesurées par ModelAnimator.colle. Pieds posés par calcul : seul le tronc peut encore relever le corps.
-local TRONC: { [string]: boolean } =
-	{ Bassin = true, Colonne = true, Poitrine = true, Corps = true, Cou = true, Tete = true, Machoire = true }
+local TRONC: { [string]: boolean } = {
+	Bassin = true,
+	Colonne = true,
+	Poitrine = true,
+	Corps = true,
+	Cou = true,
+	Tete = true,
+	Machoire = true,
+}
 function Appuis.estTronc(articulation: string): boolean
 	return TRONC[articulation] == true
 end
 
 -- Mort : un chapeau, une lance ou une cape s'enfonce un peu dans l'herbe au lieu de tenir le corps en l'air.
-local MEMBRE = { "^Epaule", "^Coude", "^Main", "^Poing", "^Patte", "^Hanche", "^Genou", "^Pied", "^S%d$", "^Cuisse", "^Tarse" }
+local MEMBRE = {
+	"^Epaule",
+	"^Coude",
+	"^Main",
+	"^Poing",
+	"^Patte",
+	"^Hanche",
+	"^Genou",
+	"^Pied",
+	"^S%d$",
+	"^Cuisse",
+	"^Tarse",
+}
 function Appuis.compteMort(articulation: string): boolean
 	if TRONC[articulation] then
 		return true
@@ -211,11 +256,11 @@ function Appuis.compteMort(articulation: string): boolean
 	return false
 end
 
--- Vrai si la pose fait porter au moins un pied (poids de plus de la moitié).
+-- Vrai si les pieds de la pose portent tout le poids : le contact au sol est alors exact par calcul.
 function Appuis.portent(app: Appuis, pose: Pose): boolean
 	for _, m in app.membres do
 		local s = pose[m.sol]
-		if s and (s.ry or 0) > 0.5 then
+		if s and (s.ry or 0) > 0.98 then
 			return true
 		end
 	end
@@ -240,7 +285,8 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 	local pos: { [string]: { number } } = {}
 	for _, nom in app.chaine do
 		local t: Transform = pose[nom] or {}
-		local r = rotation(t.rx or 0, t.ry or 0, t.rz or 0)
+		local garde = app.reduits[nom] or 1
+		local r = rotation((t.rx or 0) * garde, (t.ry or 0) * garde, (t.rz or 0) * garde)
 		local parent = app.parents[nom]
 		local x, y, z = (t.x or 0) * H, (t.y or 0) * H, (t.z or 0) * H
 		if parent then
@@ -257,25 +303,32 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 
 	-- Vecteur hanche -> cheville voulu, et abaissement du corps nécessaire pour l'atteindre.
 	local cibles: { { number } } = {}
-	local baisse = 0
+	local baisse, monte = 0, 0
 	for i, m in app.membres do
 		local s: Transform = pose[m.sol] or {}
 		local poids = s.ry or 0
-		local dy, dz = cheville(m, s.rx or 0)
+		local dy, dz, tangage = cheville(m, s.rx or 0)
 		local pr, pp = rot[m.parent], pos[m.parent]
 		local hx, hy, hz = applique(pr, m.hanche[1], m.hanche[2], m.hanche[3])
 		local x = m.cheville[1] + (s.x or 0) * H - pp[1] - hx
 		local y = m.cheville[2] + (s.y or 0) * H + dy - pp[2] - hy
 		local z = m.cheville[3] + (s.z or 0) * H + dz - pp[3] - hz
-		cibles[i] = { x, y, z, poids }
-		local portee = m.longueur * TENDUE
+		cibles[i] = { x, y, z, poids, tangage }
+		local portee = m.longueur * SOUPLE
 		local plat = x * x + z * z
 		local haut = math.sqrt(math.max(0, portee * portee - plat))
 		baisse = math.max(baisse, math.min(-y - haut, BAISSE_MAX * m.longueur) * poids)
+		if (s.y or 0) < 1e-3 then
+			local pliee = PLIEE_PORTE * m.longueur
+			monte = math.max(monte, (math.sqrt(math.max(0, pliee * pliee - plat)) + y) * poids)
+		end
+	end
+	if baisse == 0 then
+		baisse = -monte
 	end
 
 	local sortie: Pose = table.clone(pose)
-	if baisse > 0 then
+	if baisse ~= 0 then
 		local r: Transform = table.clone(pose.Racine or {})
 		r.y = (r.y or 0) - baisse / H
 		sortie.Racine = r
@@ -297,32 +350,26 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 			local A = a[2] * b[2] + a[3] * b[3]
 			local B = a[3] * b[2] - a[2] * b[3]
 			local d2 = math.min(gx * gx + gy * gy + gz * gz, (m.longueur * TENDUE) ^ 2)
-			local C = (
-				d2
-				- (a[1] ^ 2 + a[2] ^ 2 + a[3] ^ 2)
-				- (b[1] ^ 2 + b[2] ^ 2 + b[3] ^ 2)
-			)
-					/ 2
+			local C = (d2 - (a[1] ^ 2 + a[2] ^ 2 + a[3] ^ 2) - (b[1] ^ 2 + b[2] ^ 2 + b[3] ^ 2)) / 2
 				- a[1] * b[1]
 			local R = math.sqrt(A * A + B * B)
 			local genou = math.atan2(B, A) - m.sens * math.acos(math.clamp(C / R, -1, 1))
 			genou = math.atan2(math.sin(genou), math.cos(genou))
 			local cg, sg = math.cos(genou), math.sin(genou)
-			local vx, vy, vz = a[1] + b[1], a[2] + b[2] * cg - b[3] * sg, a[3] + b[2] * sg + b[3] * cg
-			-- Hanche : roulis pour l'écart latéral, puis tangage vers la cible.
-			local plan = math.max(1e-6, math.sqrt(vx * vx + vy * vy))
-			local roulis = -math.acos(math.clamp(gx / plan, -1, 1)) - math.atan2(vy, vx)
-			roulis = math.atan2(math.sin(roulis), math.cos(roulis))
-			local wy = vx * math.sin(roulis) + vy * math.cos(roulis)
-			local tangage = math.atan2(gz, gy) - math.atan2(vz, wy)
-			tangage = math.atan2(math.sin(tangage), math.cos(tangage))
+			local vx, vy, vz =
+				a[1] + b[1], a[2] + b[2] * cg - b[3] * sg, a[3] + b[2] * sg + b[3] * cg
+			-- Hanche : tangage qui met la patte à la bonne avance, puis roulis pour l'écart latéral. La patte pointe
+			-- toujours vers le bas : pas de retournement quand elle est très repliée.
+			local r2 = vy * vy + vz * vz
+			local fz = math.clamp(gz, -0.98 * math.sqrt(r2), 0.98 * math.sqrt(r2))
+			local fy = -math.sqrt(math.max(1e-9, r2 - fz * fz))
+			local tangage = math.atan2(fz, fy) - math.atan2(vz, vy)
+			local roulis = math.atan2(math.min(gy, -1e-3), gx) - math.atan2(fy, vx)
+			local hanche = produit(rotation(0, 0, roulis), rotation(tangage, 0, 0))
 			-- Pied : garde l'inclinaison voulue par rapport au sol.
-			local s: Transform = pose[m.sol] or {}
-			local jambe = produit(pr, produit(rotation(tangage, 0, roulis), rotation(genou, 0, 0)))
-			local f = produit(transposee(jambe), rotation(s.rx or 0, 0, 0))
-			local px = math.asin(math.clamp(-f[6], -1, 1))
-			local py = math.atan2(f[3], f[9])
-			local pz = math.atan2(f[4], f[5])
+			local jambe = produit(pr, produit(hanche, rotation(genou, 0, 0)))
+			local px, py, pz = angles(produit(transposee(jambe), rotation(cible[5], 0, 0)))
+			local hx, hy, hz = angles(hanche)
 			local function melange(nom: string, rx: number, ry: number, rz: number)
 				local t: Transform = pose[nom] or {}
 				local k = 1 - poids
@@ -335,7 +382,7 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 					rz = (t.rz or 0) * k + rz * poids,
 				}
 			end
-			melange(m.haut, tangage, 0, roulis)
+			melange(m.haut, hx, hy, hz)
 			melange(m.milieu, genou, 0, 0)
 			melange(m.bas, px, py, pz)
 		end

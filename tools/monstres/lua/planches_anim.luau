@@ -12,7 +12,8 @@ local Secondaires = require("../../../src/shared/logic/monstres/poses/Secondaire
 local rig = serde.decode("json", fs.readFile(process.args[1]))
 local H = rig.hauteur
 local DT = 1 / 60
-local AU_SOL = { repos = true, marche = true, reaction = true, etourdi = true, mort = true, m1 = true }
+local AU_SOL =
+	{ repos = true, marche = true, reaction = true, etourdi = true, mort = true, m1 = true }
 local EN_L_AIR = { Volant = true, Flottant = true }
 
 local geo = { hauteur = H, pivots = rig.pivots, parents = rig.parents, pieds = rig.pieds }
@@ -113,13 +114,21 @@ end
 local function jouer(vivant, anim, duree)
 	local params = Poses.params(
 		rig.morphotype,
-		{ vitesse = 1, amplitude = rig.amplitude, posture = rig.posture, style = rig.style, allure = rig.allure },
+		{
+			vitesse = 1,
+			amplitude = rig.amplitude,
+			posture = rig.posture,
+			style = rig.style,
+			allure = rig.allure,
+		},
 		0
 	)
 	params.vivant = vivant
 	params.mesures = if vivant then rig.mesures else nil
 	local appuis = if vivant then Appuis.preparer(geo) else nil
-	local suiveurs = if vivant then Secondaires.preparer(H, rig.pivots, rig.parents, rig.centres) else nil
+	local suiveurs = if vivant
+		then Secondaires.preparer(H, rig.pivots, rig.parents, rig.centres)
+		else nil
 	local vitesse = if anim == "marche" then rig.vitesseMarche elseif anim == "course" then 12 else 0
 	local foulee = Poses.foulee(rig.morphotype, anim, H, params)
 	local prep, attaque = rig.prep, rig.prep + 0.25 * rig.coups
@@ -166,7 +175,8 @@ local function jouer(vivant, anim, duree)
 			correction += (math.max(0, correction - tronc) - correction) * 0.8
 			ecart = 0
 		else
-			ecart = plusBas(monde, eprec, if vivant and anim == "mort" then Appuis.compteMort else nil)
+			ecart =
+				plusBas(monde, eprec, if vivant and anim == "mort" then Appuis.compteMort else nil)
 		end
 		if poses then
 			poses = false

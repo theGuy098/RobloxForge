@@ -5,7 +5,7 @@
  "angles": "degres",
  "rotation": "rot_z tourne autour de la verticale.",
  "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct).",
- "pose": "Pièce `Glow` en Neon. `collisions` vide = CanCollide faux. Ne plus afficher au-delà de 200 studs, sauf grand_tableau_a.",
+ "pose": "Pièce `Lueur` en Neon. `collisions` vide = CanCollide faux. Ne plus afficher au-delà de 200 studs, sauf grand_tableau_a.",
  "modeles": [
   {
    "nom": "fragment_a",
@@ -14,7 +14,7 @@
    "visitable": false,
    "triangles": {
     "total": 200,
-    "Glow": 24,
+    "Lueur": 24,
     "Or": 176
    },
    "taille": [
@@ -35,31 +35,31 @@
     ]
    },
    "couleurs_defaut": {
-    "Glow": [
+    "Lueur": [
      233,
      191,
      90
     ],
     "Or": [
      255,
-     223,
-     132
+     224,
+     133
     ]
    },
    "couleurs_moyennes": {
-    "Glow": [
+    "Lueur": [
      224,
      183,
      86
     ],
     "Or": [
-     188,
-     153,
-     77
+     180,
+     147,
+     74
     ]
    },
    "matieres": {
-    "Glow": "Neon",
+    "Lueur": "Neon",
     "Or": "SmoothPlastic"
    },
    "textures": {},
@@ -75,7 +75,7 @@
    "visitable": false,
    "triangles": {
     "total": 380,
-    "Glow": 44,
+    "Lueur": 44,
     "Or": 336
    },
    "taille": [
@@ -96,31 +96,31 @@
     ]
    },
    "couleurs_defaut": {
-    "Glow": [
+    "Lueur": [
      255,
      211,
      99
     ],
     "Or": [
      255,
-     230,
-     139
+     229,
+     138
     ]
    },
    "couleurs_moyennes": {
-    "Glow": [
-     229,
-     184,
+    "Lueur": [
+     228,
+     183,
      85
     ],
     "Or": [
-     186,
-     149,
-     71
+     180,
+     144,
+     69
     ]
    },
    "matieres": {
-    "Glow": "Neon",
+    "Lueur": "Neon",
     "Or": "SmoothPlastic"
    },
    "textures": {},
@@ -136,7 +136,7 @@
    "visitable": false,
    "triangles": {
     "total": 240,
-    "Glow": 28,
+    "Lueur": 28,
     "Or": 212
    },
    "taille": [
@@ -157,31 +157,31 @@
     ]
    },
    "couleurs_defaut": {
-    "Glow": [
+    "Lueur": [
      241,
      194,
      90
     ],
     "Or": [
-     255,
-     228,
-     135
+     250,
+     220,
+     132
     ]
    },
    "couleurs_moyennes": {
-    "Glow": [
-     224,
-     180,
-     83
+    "Lueur": [
+     226,
+     181,
+     84
     ],
     "Or": [
-     187,
-     149,
-     70
+     183,
+     146,
+     68
     ]
    },
    "matieres": {
-    "Glow": "Neon",
+    "Lueur": "Neon",
     "Or": "SmoothPlastic"
    },
    "textures": {},
@@ -197,7 +197,7 @@
    "visitable": false,
    "triangles": {
     "total": 176,
-    "Glow": 20,
+    "Lueur": 20,
     "Or": 156
    },
    "taille": [
@@ -218,31 +218,31 @@
     ]
    },
    "couleurs_defaut": {
-    "Glow": [
+    "Lueur": [
      242,
      195,
      91
     ],
     "Or": [
-     255,
-     225,
-     134
+     254,
+     222,
+     133
     ]
    },
    "couleurs_moyennes": {
-    "Glow": [
+    "Lueur": [
      228,
      184,
      85
     ],
     "Or": [
-     186,
-     148,
-     70
+     183,
+     146,
+     69
     ]
    },
    "matieres": {
-    "Glow": "Neon",
+    "Lueur": "Neon",
     "Or": "SmoothPlastic"
    },
    "textures": {},
@@ -258,7 +258,7 @@
    "visitable": false,
    "triangles": {
     "total": 680,
-    "Glow": 204,
+    "Lueur": 204,
     "Or": 184,
     "Terre": 292
    },
@@ -280,15 +280,15 @@
     ]
    },
    "couleurs_defaut": {
-    "Glow": [
+    "Lueur": [
      250,
      202,
      95
     ],
     "Or": [
      255,
-     217,
-     128
+     216,
+     127
     ],
     "Terre": [
      122,
@@ -297,15 +297,15 @@
     ]
    },
    "couleurs_moyennes": {
-    "Glow": [
-     199,
+    "Lueur": [
+     200,
      161,
      74
     ],
     "Or": [
-     185,
-     147,
-     68
+     180,
+     143,
+     66
     ],
     "Terre": [
      82,
@@ -314,7 +314,7 @@
     ]
    },
    "matieres": {
-    "Glow": "Neon",
+    "Lueur": "Neon",
     "Or": "SmoothPlastic",
     "Terre": "Ground"
    },
@@ -364,7 +364,7 @@
    "visitable": false,
    "triangles": {
     "total": 176,
-    "Glow": 176
+    "Lueur": 176
    },
    "taille": [
     1.141,
@@ -384,21 +384,21 @@
     ]
    },
    "couleurs_defaut": {
-    "Glow": [
+    "Lueur": [
      255,
      206,
      97
     ]
    },
    "couleurs_moyennes": {
-    "Glow": [
+    "Lueur": [
      205,
      165,
      77
     ]
    },
    "matieres": {
-    "Glow": "Neon"
+    "Lueur": "Neon"
    },
    "textures": {},
    "notes": "Petite étoile de lignes d'or, à plat, 1 stud. À fixer dans la paume (l'agrandir ou la réduire à la main).",
@@ -1668,9 +1668,9 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 1258,
+    "total": 1446,
     "Wood": 734,
-    "Decor": 524
+    "Decor": 712
    },
    "taille": [
     4.435,
@@ -1691,26 +1691,26 @@
    },
    "couleurs_defaut": {
     "Wood": [
-     188,
-     158,
+     191,
+     159,
      115
     ],
     "Decor": [
-     231,
-     226,
+     232,
+     227,
      215
     ]
    },
    "couleurs_moyennes": {
     "Wood": [
-     103,
-     77,
-     52
+     105,
+     79,
+     53
     ],
     "Decor": [
-     179,
-     135,
-     94
+     182,
+     150,
+     118
     ]
    },
    "matieres": {
@@ -1750,7 +1750,7 @@
     "Cuir": 264,
     "Decor": 48,
     "Trim": 184,
-    "Glow": 28
+    "Lueur": 28
    },
    "taille": [
     1.849,
@@ -1785,7 +1785,7 @@
      109,
      89
     ],
-    "Glow": [
+    "Lueur": [
      230,
      187,
      88
@@ -1807,7 +1807,7 @@
      89,
      72
     ],
-    "Glow": [
+    "Lueur": [
      209,
      170,
      79
@@ -1817,7 +1817,7 @@
     "Cuir": "Leather",
     "Decor": "SmoothPlastic",
     "Trim": "Metal",
-    "Glow": "Neon"
+    "Lueur": "Neon"
    },
    "textures": {
     "Cuir": "RF_cuir",
@@ -1986,9 +1986,9 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 880,
+    "total": 1024,
     "Cuir": 24,
-    "Decor": 836,
+    "Decor": 980,
     "Cloth": 20
    },
    "taille": [
@@ -2015,8 +2015,8 @@
      61
     ],
     "Decor": [
-     244,
-     233,
+     243,
+     232,
      206
     ],
     "Cloth": [
@@ -2032,14 +2032,14 @@
      49
     ],
     "Decor": [
-     91,
-     81,
-     76
+     86,
+     76,
+     71
     ],
     "Cloth": [
      132,
      54,
-     44
+     45
     ]
    },
    "matieres": {
@@ -2520,15 +2520,15 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 2626,
-    "Decor": 2354,
+    "total": 2446,
+    "Decor": 2174,
     "Cloth": 192,
-    "Glow": 80
+    "Lueur": 80
    },
    "taille": [
     4.987,
     2.8,
-    1.815
+    1.759
    ],
    "emprise": {
     "min": [
@@ -2539,47 +2539,47 @@
     "max": [
      2.67,
      1.401,
-     1.815
+     1.759
     ]
    },
    "couleurs_defaut": {
     "Decor": [
-     249,
-     240,
-     232
+     248,
+     247,
+     237
     ],
     "Cloth": [
      151,
      61,
      51
     ],
-    "Glow": [
-     236,
-     190,
-     89
+    "Lueur": [
+     251,
+     202,
+     94
     ]
    },
    "couleurs_moyennes": {
     "Decor": [
      166,
-     143,
-     91
+     144,
+     92
     ],
     "Cloth": [
      133,
      54,
      44
     ],
-    "Glow": [
-     212,
-     172,
-     80
+    "Lueur": [
+     225,
+     181,
+     84
     ]
    },
    "matieres": {
     "Decor": "SmoothPlastic",
     "Cloth": "Fabric",
-    "Glow": "Neon"
+    "Lueur": "Neon"
    },
    "textures": {
     "Cloth": "RF_tapis"

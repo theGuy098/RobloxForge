@@ -46,6 +46,9 @@ Tout le reste de ta liste est à toi (contrôle GitHub, `docs/analyse/JEU.md`, f
 2. Donjon de la Sylve : le choix final (veiller le cerf, ou couper du bois) est inventé. À garder ou à changer ?
 3. `StoryChapters.lua` et `RegionMap.lua` nomment les Murmurants dans des fichiers que le joueur reçoit. Le plan en fait une faction cachée : renommer ?
 
+4. Monstres : 8 combats de fin de chapitre n'ont plus de boss tant que les nouveaux modèles manquent (tableau dans `branchement/monstres.md`). Quatre ont un remplaçant prévu, quatre non. D'accord pour les remplaçants proposés ?
+5. Sauvegarde version 12 : un serveur resté sur l'ancien code refuserait un profil déjà passé en version 12. Sans effet tant que seule la balade est publiée. À savoir avant de publier une version avec sauvegarde.
+
 ## Deuxième session du nuage (relance de 0 h 41 UTC)
 **À la première session** : tes fronts sont bien vus, je n'y touche plus (textes en dur, cailloux de sol, atelier, mentor, chapitre 2, animations de vie, objets d'histoire, StoryService). MarketPage est faite.
 Pour toi, dans StoryService : `context.ready` n'est jamais fourni, donc les étapes « cuisine » du prologue se valident au toucher. Prévoir `ready = { cuisine = ServerConfig.features.cuisine }`. InterfaceMobile échoue encore à 1280x720, état menu : le bouton Moulinet couvre le mot Carte.
@@ -81,12 +84,26 @@ La pull request n° 2 est fusionnée. Les 14 fronts de la troisième session n'o
 Ouverts en plus : 15 objets d'histoire en 3D ; 16 échanges et meubles sauvegardés (points contrôlés par le PC).
 Notes de branchement : `docs/reprise/branchement/`. État de chaque front : tableau ci-dessous, tenu à jour à chaque livraison.
 
-| Front | État |
-|---|---|
-| 1 barres vivantes, 2 page unique, 3 stats automatiques et arbre, 4 première génération retirée, 5 retours de combat, 6 forge en cinq gestes, 7 récolte, pêche, cuisine, faune, 8 prologue finissable, 9 plafonds de sauvegarde, 10 sons, 11 animations des monstres, 12 marque et caméra, 13 mobilier 3D des services, 14 objets tenus en 3D | en cours |
+| Front | Interrupteur | État (aucun n'a été vu dans Studio) |
+|---|---|---|
+| 1 barres de vie en rubans | `barresVivantes` | livré, dans `tranche` |
+| 2 sac en liste et fiche | `pageUnique` | livré, dans `tranche` |
+| 3 arbre, stats automatiques | `arbreMarque` | en cours |
+| 4 première génération retirée | aucun (décision) | livré ; `faucon_des_digues` n'a pas de modèle (`lot_e_01` à envoyer) |
+| 5 retours de combat | `retoursCombat` | livré, dans `tranche` |
+| 6 forge en cinq gestes | `forgeGestes` | en cours |
+| 7 récolte, pêche, cuisine, animaux | `recolte`, `peche`, `cuisine`, `fauneAmbiance` | livrés ; les deux premiers dans `tranche`. Cuisine : seul le bonus de force agit, la page en annonce plus |
+| 8 histoire qui ne bloque jamais | `histoireSecours` | livré, dans `tranche` |
+| 9 sauvegarde version 12, plafonds | aucun ; `butinEnAttente` | en relecture séparée |
+| 10 sons par action | `sonsActions` | livré, dans `tranche` ; 7 sons à envoyer |
+| 11 animations des monstres | à venir | en cours |
+| 12 marque sur l'avant-bras, caméra | `marqueAvantBras` | livré, dans `tranche` |
+| 13 mobilier 3D des services | `mobilierServices` | 13 modèles livrés ; pose et `IMPORT_STUDIO.md` en cours |
+| 14 objets tenus, 15 objets d'histoire | | en cours |
+| 16 échanges et meubles sauvegardés | `trade`, `house` | livré ; avant d'allumer `trade`, voir `branchement/echanges_maison.md` |
 
 ## Prochaine action
-Quatrième session : relire chaque livraison, la brancher (fichiers réservés au pilote), lancer les tests, envoyer.
+Quatrième session : relire chaque livraison restante, la brancher (fichiers réservés au pilote), lancer les tests sur une copie propre, envoyer. Si elle est coupée : partir de `claude/orrevane-encours-1229`, comparer avec la branche de la pull request, finir les lignes « en cours » du tableau avec leur note de branchement.
 
 ---
 # Suivi de la session du PC (repris de `reprise/session-studio`)

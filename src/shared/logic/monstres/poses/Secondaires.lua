@@ -19,7 +19,12 @@ export type Suiveur = {
 	phase: number,
 	lent: { number }?, -- mouvement du parent, retardé
 }
-export type Suiveurs = { hauteur: number, pivots: { [string]: { number } }, liste: { Suiveur }, horloge: number }
+export type Suiveurs = {
+	hauteur: number,
+	pivots: { [string]: { number } },
+	liste: { Suiveur },
+	horloge: number,
+}
 
 local Secondaires = {}
 

@@ -61,7 +61,8 @@ local function deplacement(t: number, params: any, allure: typeof(MARCHE)): Pose
 	ajoute(pose, "Bassin", { rz = -0.07 * poids * appuiG })
 	ajoute(pose, "Poitrine", {
 		rz = 0.08 * poids * appuiG,
-		rx = (if estCourse then -0.14 else -0.05) - 0.03 * poids * math.cos(2 * (w - TAU * (allure.depart + 0.08))),
+		rx = (if estCourse then -0.14 else -0.05)
+			- 0.03 * poids * math.cos(2 * (w - TAU * (allure.depart + 0.08))),
 	})
 	ajoute(pose, "Tete", { rx = if estCourse then 0.2 else 0.05, rz = -0.03 * poids * appuiG })
 	local leve = allure.leve * L * (if lourd then 0.75 else 1)
@@ -90,7 +91,8 @@ end
 ---------------------------------------------------------------------------------------------------
 -- Attaque : le poids recule sur la jambe arrière, puis tout le corps fait un pas et suit le coup.
 
-local STYLES_TETE: { [string]: boolean } = { morsure = true, bec = true, corne = true, crachat = true }
+local STYLES_TETE: { [string]: boolean } =
+	{ morsure = true, bec = true, corne = true, crachat = true }
 
 local function m1(t: number, params: any): Pose
 	local duree = params.duree or 0.7
@@ -118,9 +120,21 @@ local function m1(t: number, params: any): Pose
 		ry = torsion * a * (-0.55 * arme + 0.55 * frappe),
 	})
 	-- La tête reste tournée vers la cible.
-	ajoute(pose, "Tete", { rx = 0.16 * frappe - 0.1 * arme, ry = torsion * a * (0.55 * arme - 0.5 * frappe) })
+	ajoute(
+		pose,
+		"Tete",
+		{ rx = 0.16 * frappe - 0.1 * arme, ry = torsion * a * (0.55 * arme - 0.5 * frappe) }
+	)
 	-- Jambe gauche : fait le pas (en l'air pendant la détente, au sol à l'impact). Jambe droite : pousse, talon levé.
-	sol(pose, "G", -0.08 * L * (arme + frappe), 0.28 * L * math.sin(PI * frappe), -0.85 * L * frappe, 0.15 * math.sin(PI * frappe), 1)
+	sol(
+		pose,
+		"G",
+		-0.08 * L * (arme + frappe),
+		0.28 * L * math.sin(PI * frappe),
+		-0.85 * L * frappe,
+		0.15 * math.sin(PI * frappe),
+		1
+	)
 	sol(pose, "D", 0.1 * L * (arme + frappe), 0, 0.12 * L * arme, -0.6 * frappe, 1)
 	return pose
 end
@@ -139,7 +153,9 @@ local function mort(t: number, params: any): Pose
 	local genoux = Outils.borne(t / GENOUX) ^ 1.6
 	local q = Outils.borne((t - GENOUX) / (CHOC - GENOUX))
 	local chute = q * q * (1.5 - 0.5 * q)
-	local rebond = if t > CHOC then math.sin(PI * Outils.borne((t - CHOC) / (REBOND_FIN - CHOC))) else 0
+	local rebond = if t > CHOC
+		then math.sin(PI * Outils.borne((t - CHOC) / (REBOND_FIN - CHOC)))
+		else 0
 	local relache = entre(t, CHOC - 0.05, CHOC + 0.3)
 	local pose: Pose = {}
 	pose.Vie = { x = Outils.borne((t - 0.15) / 0.8) }
@@ -179,7 +195,15 @@ local function mort(t: number, params: any): Pose
 		local s = SIGNE[c]
 		local dehors = if s == cote then 1 else 0
 		-- À genoux : pieds derrière, talons levés ; puis les jambes s'allongent mollement.
-		sol(pose, c, s * 0.06 * L * genoux, 0, 0.4 * L * genoux, -1.1 * genoux, 1 - lisse(chute * 1.5))
+		sol(
+			pose,
+			c,
+			s * 0.06 * L * genoux,
+			0,
+			0.4 * L * genoux,
+			-1.1 * genoux,
+			1 - lisse(chute * 1.5)
+		)
 		ajoute(pose, "Hanche" .. c, { rx = -0.05 * chute, rz = s * (0.1 + 0.08 * dehors) * chute })
 		ajoute(pose, "Genou" .. c, { rx = -(0.06 + 0.12 * dehors) * chute - 0.2 * rebond })
 		ajoute(pose, "Pied" .. c, { rx = -1.2 * chute })

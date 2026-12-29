@@ -124,10 +124,7 @@ function Outils.pas(
 	-- Retour en courbe d'Hermite : la vitesse du pied au décollage et à la pose est celle de l'appui.
 	local m = math.max(-2, -2 * (1 - appui) / appui)
 	local u2, u3 = u * u, u * u * u
-	local s = -(2 * u3 - 3 * u2 + 1)
-		+ (u3 - 2 * u2 + u) * m
-		+ (-2 * u3 + 3 * u2)
-		+ (u3 - u2) * m
+	local s = -(2 * u3 - 3 * u2 + 1) + (u3 - 2 * u2 + u) * m + (-2 * u3 + 3 * u2) + (u3 - u2) * m
 	local haut = math.sin(math.pi * u ^ 0.85)
 	local tangage = Outils.mix(-roule, pointe, Outils.entre(u, 0.3, 0.95))
 		- 0.35 * roule * math.sin(math.pi * u)

@@ -176,6 +176,16 @@ return function()
 			expect(schema.validate(repaired)).to.equal(true)
 		end)
 
+		it("profil converti au niveau illisible : reprend le niveau de la conversion", function()
+			for _, bad in { 0 / 0, -3, "x" } do
+				local data = balanced(40)
+				data.level = bad
+				local repaired = DataHealth.repair(data, PlayerDefaults)
+				expect(repaired.level).to.equal(40)
+				expect(schema.validate(repaired)).to.equal(true)
+			end
+		end)
+
 		it("s'accorde avec le vrai arbre de la marque", function()
 			StatsAuto.arbreMarque = nil
 			if StatsAuto.arbre() == nil then

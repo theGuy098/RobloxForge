@@ -33,7 +33,13 @@ end
 local function onde(pose: Pose, phase: number, a: number, ampleurCou: number)
 	for i = 1, 4 do
 		local s = math.sin(phase - i * RETARD)
-		cou(pose, i, 0.18 * a * math.sin(2 * (phase - i * RETARD)), 0.45 * a * s, ampleurCou * a * s)
+		cou(
+			pose,
+			i,
+			0.18 * a * math.sin(2 * (phase - i * RETARD)),
+			0.45 * a * s,
+			ampleurCou * a * s
+		)
 	end
 	-- La tête compense : elle regarde devant pendant que le corps ondule.
 	local bilan = 0
@@ -111,7 +117,13 @@ local function serpent(anim: string, t: number, params: any): Pose?
 		cou(pose, 1, 0.12 * sursaut, 0, cote * (0.62 * chute - 0.06 * rebond))
 		cou(pose, 2, 0.15 * sursaut - 0.1 * chute, 0, cote * (0.6 * chute - 0.05 * rebond))
 		cou(pose, 3, -0.15 * chute, 0, cote * (0.3 * chute - 0.05 * rebond))
-		cou(pose, 4, -0.1 * sursaut, 0.35 * cote * mou, cote * (-0.35 * chute * (1 - mou) + 0.05 * mou))
+		cou(
+			pose,
+			4,
+			-0.1 * sursaut,
+			0.35 * cote * mou,
+			cote * (-0.35 * chute * (1 - mou) + 0.05 * mou)
+		)
 		ajoute(pose, "Machoire", { rx = -0.4 * chute })
 		ajoute(pose, "S6", { ry = 0.2 * cote * chute })
 		ajoute(pose, "S7", { ry = 0.35 * cote * chute })
@@ -145,8 +157,16 @@ local function mortVolant(t: number, params: any): Pose
 	-- Pendant la chute l'air soulève les ailes ; au sol elles s'étalent, l'une plus que l'autre.
 	local leve = 0.7 * math.sin(PI * Outils.borne(t / OISEAU_CHOC))
 	local pend = if m.couche then 0.22 * mou else 0.12 * mou
-	ajoute(pose, "AileG", { rz = -leve + pend + (if cote == 1 then 0.12 * mou else 0) - 0.15 * rebond })
-	ajoute(pose, "AileD", { rz = leve - pend - (if cote == 1 then 0 else 0.12 * mou) + 0.15 * rebond })
+	ajoute(
+		pose,
+		"AileG",
+		{ rz = -leve + pend + (if cote == 1 then 0.12 * mou else 0) - 0.15 * rebond }
+	)
+	ajoute(
+		pose,
+		"AileD",
+		{ rz = leve - pend - (if cote == 1 then 0 else 0.12 * mou) + 0.15 * rebond }
+	)
 	ajoute(pose, "BoutAileG", { rz = -0.4 * leve + 0.15 * mou })
 	ajoute(pose, "BoutAileD", { rz = 0.4 * leve - 0.15 * mou })
 	ajoute(pose, "Tete", {
@@ -189,7 +209,9 @@ local function flottant(anim: string, t: number, params: any): (Pose?, Echelle?)
 	end
 	local pose = Flottant.sample(anim, t, params)
 	if anim == "repos" or anim == "marche" then
-		local w = if anim == "repos" then TAU * (t / 2.6 + params.phase) else TAU * (t + params.phase)
+		local w = if anim == "repos"
+			then TAU * (t / 2.6 + params.phase)
+			else TAU * (t + params.phase)
 		for i, c in { "G", "D" } do
 			local s = if i == 1 then -1 else 1
 			local d = if i == 1 then 0 else 0.9
@@ -203,7 +225,11 @@ local function flottant(anim: string, t: number, params: any): (Pose?, Echelle?)
 		local prep = params.duree or 0.3
 		local arme = lisse(t / prep) * (1 - entre(t, prep, prep + 0.12))
 		local frappe = entre(t, prep, prep + 0.12) * (1 - entre(t, prep + 0.17, prep + 0.62))
-		ajoute(pose, "BrasG", { rx = a * (-0.45 * arme + 1.25 * frappe), rz = -0.2 * arme + 0.1 * frappe })
+		ajoute(
+			pose,
+			"BrasG",
+			{ rx = a * (-0.45 * arme + 1.25 * frappe), rz = -0.2 * arme + 0.1 * frappe }
+		)
 		ajoute(pose, "BrasD", { rx = 0.25 * a * frappe, rz = 0.2 * arme - 0.05 * frappe })
 		ajoute(pose, "Tete", { rx = 0.12 * arme - 0.1 * frappe })
 	end

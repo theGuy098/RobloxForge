@@ -71,4 +71,56 @@ scene("arbre_choix_dette", function(w)
 	toucher(w, w.texte("arbre_recentrer"))
 end)
 
+-- L'achat par appui maintenu : un appui court ne fait rien, un appui long envoie l'identifiant du nœud.
+scene("arbre_achat", function(w)
+	monte(w, vue({ "1.1.2" }, 300), 300)
+	local achats = {}
+	w.reponses.ArbreAcheter = function(id)
+		table.insert(achats, id)
+		return { ok = true, vue = vue({ "1.1.2", id }, 300) }
+	end
+	toucher(w, w.texte("arbre_proche"))
+	toucher(w, w.texte("arbre_recentrer"))
+	local function appui(duree)
+		local bouton
+		for _, e in w.controle.affiches(w) do
+			local enfant = e.node:IsA("TextButton") and e.node:FindFirstChildOfClass("TextLabel")
+			if enfant and enfant.Text == w.texte("arbre_acheter") then
+				bouton = e.node
+			end
+		end
+		if bouton == nil then
+			return
+		end
+		local doigt = {
+			UserInputType = w.env.Enum.UserInputType.Touch,
+			Position = w.env.Vector3.new(0, 0, 0),
+			Changed = {
+				Connect = function()
+					return { Disconnect = function() end }
+				end,
+			},
+		}
+		w.fire(bouton, "InputBegan", doigt)
+		w.avance(duree)
+		w.fire(bouton, "InputEnded", doigt)
+		w.avance(0.3)
+	end
+	-- Un voisin du nœud acquis : un nœud visible qui fait apparaître le bouton d'achat.
+	for _, e in w.controle.affiches(w) do
+		local parent = e.node.Parent
+		if e.node:IsA("TextButton") and parent.Parent and parent.Parent.Name == "Toile" then
+			w.fire(e.node, "Activated")
+			w.avance(0.3)
+			appui(0.2)
+			assert(#achats == 0, "un appui court a acheté")
+			appui(1)
+			if #achats > 0 then
+				break
+			end
+		end
+	end
+	assert(#achats == 1, "achat par appui maintenu : " .. #achats)
+end)
+
 return noms

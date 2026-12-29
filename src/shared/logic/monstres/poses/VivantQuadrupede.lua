@@ -67,15 +67,21 @@ local TROT_ENVOL = 0.44
 local PAS_MAX = 0.3
 
 -- M1 : suite du geste après la fin de l'attaque du serveur, tant que le monstre ne bouge pas.
-local STYLES_PATTES: { [string]: boolean } =
-	{ griffes = true, ecrasement = true, coup_poing = true, lame = true, pince = true, tentacule = true }
+local STYLES_PATTES: { [string]: boolean } = {
+	griffes = true,
+	ecrasement = true,
+	coup_poing = true,
+	lame = true,
+	pince = true,
+	tentacule = true,
+}
 local STYLES_QUEUE: { [string]: boolean } = { coup_queue = true, piqure = true }
 local STYLES_DEUX_PATTES: { [string]: boolean } = { ecrasement = true, pince = true }
 
 -- Mort : au-delà de cette largeur (part de la hauteur) le corps s'écrase sur le ventre au lieu de basculer.
 local ENVERGURE_VENTRE = 1.02
 
-local ajoute, entre, lisse, mix, sol = Outils.ajoute, Outils.entre, Outils.lisse, Outils.mix, Outils.sol
+local ajoute, entre, lisse, sol = Outils.ajoute, Outils.entre, Outils.lisse, Outils.sol
 
 -- Pose de Quadrupede sans ses pattes.
 local function corpsDe(anim: string, t: number, params: any): (Pose, Echelle?)
@@ -132,7 +138,11 @@ local function marche(t: number, params: any): Pose
 	local epaules = math.cos(2 * (w - TAU * 0.05)) -- +1 : épaules hautes, au milieu d'un appui avant
 	local hanches = math.cos(2 * (w - TAU * 0.3))
 	ajoute(pose, "Racine", { x = -0.022 * a * cote, rz = 0.035 * a * cote })
-	ajoute(pose, "Bassin", { y = 0.012 * a * hanches, rz = -0.05 * a * cote, ry = 0.05 * a * math.sin(w) })
+	ajoute(
+		pose,
+		"Bassin",
+		{ y = 0.012 * a * hanches, rz = -0.05 * a * cote, ry = 0.05 * a * math.sin(w) }
+	)
 	ajoute(pose, "Poitrine", { y = 0.014 * a * epaules, rz = 0.05 * a * math.cos(w - TAU * 0.55) })
 	ajoute(pose, "Cou", { rx = -0.09 * a * epaules - 0.05, rz = -0.04 * a * cote })
 	ajoute(pose, "Tete", { rx = 0.05 * a * epaules + 0.04 })
@@ -204,7 +214,15 @@ local function coupTete(pose: Pose, c: Outils.Coup, a: number, L: number, style:
 		if avant then
 			-- Les antérieurs se posent devant : en l'air pendant la détente, au sol à l'impact.
 			local devant = if s == cote then 0.95 else 0.7
-			sol(pose, nom, s * 0.06 * L * (arme + frappe), 0.3 * L * math.sin(PI * frappe), -fente * devant * frappe, 0, 1)
+			sol(
+				pose,
+				nom,
+				s * 0.06 * L * (arme + frappe),
+				0.3 * L * math.sin(PI * frappe),
+				-fente * devant * frappe,
+				0,
+				1
+			)
 		else
 			sol(pose, nom, s * 0.08 * L * arme, 0, 0, -0.55 * frappe, 1)
 		end
@@ -268,7 +286,9 @@ local function m1(t: number, params: any): (Pose, Echelle?)
 	local echelle: Echelle? = nil
 	if style and STYLES_QUEUE[style] then
 		-- Le geste de queue d'origine, aux nouveaux instants : coup à la moitié de sa durée.
-		local u = if t < prep then 0.32 * c.arme + (if c.frappe > 0 then 0.32 * (1 - c.arme) + 0.18 * c.frappe else 0) else 0.5 + 0.5 * (1 - c.frappe)
+		local u = if t < prep
+			then 0.32 * c.arme + (if c.frappe > 0 then 0.32 * (1 - c.arme) + 0.18 * c.frappe else 0)
+			else 0.5 + 0.5 * (1 - c.frappe)
 		local p2 = table.clone(params)
 		p2.duree = 1
 		pose, echelle = corpsDe("m1", u, p2)
@@ -310,7 +330,9 @@ local function mort(t: number, params: any): Pose
 	local cede = entre(t, 0, CEDE_FIN)
 	local q = Outils.borne((t - CEDE_FIN * 0.75) / (CHOC - CEDE_FIN * 0.75))
 	local chute = q * q * (1.6 - 0.6 * q) -- accélère comme une chute
-	local rebond = if t > CHOC then math.sin(PI * Outils.borne((t - CHOC) / (REBOND_FIN - CHOC))) else 0
+	local rebond = if t > CHOC
+		then math.sin(PI * Outils.borne((t - CHOC) / (REBOND_FIN - CHOC)))
+		else 0
 	local relache = entre(t, CHOC - 0.05, CHOC + 0.3) -- la tête touche le sol après le corps
 	local pose: Pose = {}
 	pose.Vie = { x = Outils.borne((t - 0.15) / 0.8) }
@@ -324,7 +346,11 @@ local function mort(t: number, params: any): Pose
 			rz = cote * (0.05 * cede + 0.05 * chute),
 		})
 		ajoute(pose, "Colonne", { rx = -0.06 * cede + 0.03 * chute })
-		ajoute(pose, "Cou", { rx = 0.2 * cede * (1 - relache) - 0.4 * relache, ry = 0.25 * cote * relache })
+		ajoute(
+			pose,
+			"Cou",
+			{ rx = 0.2 * cede * (1 - relache) - 0.4 * relache, ry = 0.25 * cote * relache }
+		)
 		ajoute(pose, "Tete", { rx = 0.1 * relache, rz = 0.35 * cote * relache })
 		ajoute(pose, "AileG", { rz = 0.4 * chute + 0.12 * rebond })
 		ajoute(pose, "AileD", { rz = -0.4 * chute - 0.12 * rebond })
@@ -332,7 +358,7 @@ local function mort(t: number, params: any): Pose
 			local avant = string.sub(nom, 1, 2) == "Av"
 			local s = if string.sub(nom, 3) == "G" then -1 else 1
 			local k = 0.25 * cede + 0.75 * chute
-			sol(pose, nom, s * 0.5 * L * k, 0, (if avant then -0.55 else 0.45) * L * k, 0, 1)
+			sol(pose, nom, s * 0.55 * L * k, 0, (if avant then -0.9 else 0.85) * L * k, 0, 1)
 		end
 	else
 		ajoute(pose, "Racine", {
@@ -347,12 +373,24 @@ local function mort(t: number, params: any): Pose
 			rx = -0.4 * cede * (1 - 0.6 * relache),
 			rz = cote * (-0.4 * chute * (1 - relache) + 0.06 * relache),
 		})
-		ajoute(pose, "Tete", { rx = -0.2 * cede * (1 - relache), rz = cote * (-0.25 * chute * (1 - relache)) })
+		ajoute(
+			pose,
+			"Tete",
+			{ rx = -0.2 * cede * (1 - relache), rz = cote * (-0.25 * chute * (1 - relache)) }
+		)
 		for _, nom in PATTES do
 			local avant = string.sub(nom, 1, 2) == "Av"
 			local s = if string.sub(nom, 3) == "G" then -1 else 1
 			-- Pieds plantés tant que le corps est debout, puis pattes molles, repliées vers le ventre.
-			sol(pose, nom, s * 0.08 * L * cede, 0, (if avant then -0.05 else 0.05) * cede, 0, 1 - lisse(chute * 1.6))
+			sol(
+				pose,
+				nom,
+				s * 0.08 * L * cede,
+				0,
+				(if avant then -0.05 else 0.05) * cede,
+				0,
+				1 - lisse(chute * 1.6)
+			)
 			local dessus = if s == -cote then 1 else 0 -- la patte du dessus retombe vers le sol
 			-- Les pattes sont déjà pliées quand le corps bascule : il tombe, il ne se redresse pas.
 			local mou = math.max(cede, chute) * (1 - 0.15 * rebond)
@@ -374,7 +412,11 @@ local function mort(t: number, params: any): Pose
 		end
 	end
 	ajoute(pose, "Machoire", { rx = -0.35 * relache })
-	ajoute(pose, "Queue1", { rx = 0.35 * cede * (1 - relache) + 0.1 * relache, ry = -0.2 * cote * relache })
+	ajoute(
+		pose,
+		"Queue1",
+		{ rx = 0.35 * cede * (1 - relache) + 0.1 * relache, ry = -0.2 * cote * relache }
+	)
 	ajoute(pose, "Queue2", { rx = 0.25 * cede * (1 - relache), ry = -0.15 * cote * relache })
 	return pose
 end

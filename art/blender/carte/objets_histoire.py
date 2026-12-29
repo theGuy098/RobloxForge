@@ -20,10 +20,14 @@ O, TAU, lerp = P.O, math.tau, P.lerp
 P.Modele.poutre = O.Modele.poutre                                  # le tri des doublons arrondit à 0,1 stud : trop gros pour ces objets
 R = lambda d, axe: Matrix.Rotation(math.radians(d), 4, axe)  # noqa: E731
 
+# Le coeur lumineux est plein : `controle_studio` traverse les pièces nommées Glow (flammes minces), donc il s'appelle Lueur. À l'image, il brille pareil.
+_matiere = O.matiere_blender
+O.matiere_blender = lambda cle, *a, **k: _matiere("Glow" if cle == "Lueur" else cle, *a, **k)
+
 TEINTES = dict(
     # Pierre claire et bronze : les couleurs du géant de val_daube_nature. Or : celui du ciel.
     Rock=((214, 205, 184), "Rock"), RockB=((176, 164, 144), "Rock"), Bronze=((132, 112, 92), "Trim"), Trim=((92, 88, 90), "Trim"), Etain=((176, 180, 186), "Trim"),
-    Or=((244, 190, 78), "Or"), OrB=((255, 216, 122), "Or"), OrC=((214, 150, 52), "Or"), Glow=((255, 206, 96), "Glow"),
+    Or=((244, 190, 78), "Or"), OrB=((255, 216, 122), "Or"), OrC=((214, 150, 52), "Or"), Glow=((255, 206, 96), "Lueur"),
     Wood=((116, 82, 56), "Wood"), WoodB=((172, 130, 86), "Wood"), WoodC=((206, 170, 122), "Wood"), WoodD=((82, 58, 42), "Wood"),
     Terre=((112, 86, 62), "Terre"), Tapis=((124, 142, 84), "Terre"),
     Cloth=((226, 214, 188), "Cloth"), ClothB=((92, 116, 150), "Cloth"), ClothC=((172, 70, 58), "Cloth"), Corde=((190, 160, 110), "Cloth"),
@@ -35,7 +39,7 @@ TEINTES = dict(
     Oeuf=((246, 226, 200), "Decor"), Brin=((186, 204, 170), "Decor"), BrinB=((150, 178, 136), "Decor"), Fleur=((250, 250, 238), "Decor"), FleurB=((228, 118, 108), "Decor"),
     FleurC=((244, 200, 92), "Decor"), FleurD=((140, 128, 200), "Decor"), Feuille=((96, 136, 66), "Decor"), Carotte=((232, 126, 52), "Decor"), Oignon=((214, 168, 120), "Decor"),
     Terrine=((186, 112, 76), "Decor"), TerrineB=((226, 206, 176), "Decor"), Goutte=((96, 160, 210), "Decor"),
-    _matieres=dict(Rock=("Limestone", "pierre_lisse"), Trim=("Metal", "metal_martele"), Or=("Metal", "metal_brosse"), Glow=("Neon", None), Wood=("Wood", "bois"),
+    _matieres=dict(Rock=("Limestone", "pierre_lisse"), Trim=("Metal", "metal_martele"), Or=("Metal", "metal_brosse"), Lueur=("Neon", None), Wood=("Wood", "bois"),
                    Terre=("Ground", "terre"), Cloth=("Fabric", "tapis"), Cuir=("Leather", "cuir"), Decor=("SmoothPlastic", None)),
     _mousse=0.0, _usure=.55, _ao=.55)
 ARETES = dict(Rock=.30, Wood=.10, Terre=.18, Trim=.16)
@@ -133,7 +137,7 @@ def cristal(m, lg, r, n=6, e=.10, pointe=(.55, .1), etages=((.30, 1.0), (.64, .7
         nor = (q[1] - q[0]).cross(q[2] - q[0]).normalized()
         d = [p.lerp(o, e) for p in q]
         s = m.u(.0, .05) * r
-        W = [p + nor * s for p in d] + [p.lerp(bas.lerp(haut, p.z / lg), .30) for p in d]
+        W = [p + nor * s for p in d] + [p.lerp(c, .24) for p in d]
         j = len(q)
         m.ajoute(m.rng.choice(("Or", "Or", "OrB", "OrC")), [tuple(p) for p in W],
                  [tuple(range(j)), tuple(range(j, 2 * j))[::-1]] + [(i + j, (i + 1) % j + j, (i + 1) % j, i) for i in range(j)])
@@ -584,8 +588,19 @@ def ga_a(m):
     mod = lambda a, t, h: 1 + .035 * noise.noise(Vector((math.cos(a) * 1.5 + g, math.sin(a) * 1.5, h)))  # noqa: E731
     m.tour("WoodB", [(.75, 0), (.86, .12), (1.35, .42), (1.62, .80), (1.66, .98), (1.52, 1.0), (1.42, .82), (1.10, .46), (.05, .30)], 20, module=mod)
     cercle(m, "WoodD", [(1.44, .60), (1.555, .58), (1.665, .72), (1.55, .78)], 20)
-    m.tour("Farine", [(.90, .36), (.70, .47), (.42, .52), (.05, .50)], 12, .18, .1, 0, module=lambda a, t, h: 1 + .45 * noise.noise(Vector((math.cos(a) * 1.6, math.sin(a) * 1.6, 4))))
-    m.tour("Miel", [(.42, .44), (.36, .58), (.05, .62)], 10, -.12, -.12, 0, module=lambda a, t, h: 1 + .5 * noise.noise(Vector((math.cos(a) * 1.3, math.sin(a) * 1.3, 9))))
+    def dedans(r):
+        return float(P.np.interp(r, (0, 1.10, 1.42, 1.52), (.30, .46, .82, 1.0)))
+
+    def trainee(cle, pts, l, ep=.03):                                # suit le creux du bois
+        ruban(m, cle, [(r * math.cos(a), r * math.sin(a), dedans(r) + ep * .6) for a, r in pts], l, ep, (0, 0, 1))
+    trainee("Farine", [(.2, .15), (.5, .55), (.75, .85), (1.0, 1.08), (1.3, 1.16), (1.7, 1.10), (2.0, .96)], [.10, .42, .58, .50, .56, .34, .08])
+    trainee("Farine", [(3.2, .30), (3.5, .62), (3.8, .80), (4.2, .78)], [.10, .34, .28, .06])
+    trainee("Miel", [(2.5, 1.45), (2.55, 1.25), (2.66, 1.05), (2.9, .72), (3.6, .42), (5.0, .36)], [.10, .16, .15, .20, .24, .08], .045)
+    trainee("Miel", [(2.25, 1.42), (2.30, 1.22), (2.36, 1.10)], [.09, .12, .15], .045)
+    for i in range(16):
+        a, q = m.u(0, TAU), m.u(.4, 1.25)
+        with m.a(q * math.cos(a), q * math.sin(a), dedans(q) + .02, m.u(0, 90)):
+            m.bx("Farine", -.03, -.03, -.03, .07, .07, .06)
     with m.a(2.15, -.35, 0):
         m.tour("Terrine", [(.38, 0), (.56, .28), (.58, .66), (.42, .98), (.48, 1.12), (.38, 1.12), (.34, .95)], 14)
         cercle(m, "TerrineB", [(.50, .50), (.62, .56), (.62, .74), (.48, .80)], 14)
@@ -669,12 +684,12 @@ def lv_a(m):
     h = lambda x: .165 + .05 * abs(x) / 1.1 + .13 * math.sin(math.pi * min(1, abs(x) / 1.08 * 1.25 + .12)) * (1 - .4 * abs(x) / 1.08) - .02  # noqa: E731
     for i in range(9):
         x, y = .28 + (i % 3) * .31, .48 - (i // 3) * .46
-        m.anneau("Encre", (x, y, h(x)), .115, .018, 10, 3)
+        ruban(m, "Encre", [(x + .115 * math.cos(TAU * k / 9), y + .115 * math.sin(TAU * k / 9), h(x + .115 * math.cos(TAU * k / 9)) + .012) for k in range(10)], .036, .016, (0, 0, 1))
         if i == 0:
-            aplat(m, "Goutte", [(x + a * .8, y + b * .8) for a, b in ((0, .13), (.07, .01), (.075, -.05), (.03, -.10), (-.03, -.10), (-.075, -.05), (-.07, .01))], h(x) + .005, .03)
+            aplat(m, "Goutte", [(x + a * .8, y + b * .8) for a, b in ((0, .13), (.07, .01), (.075, -.05), (.03, -.10), (-.03, -.10), (-.075, -.05), (-.07, .01))], h(x) + .02, .05)
     for i in range(5):
         y = .50 - i * .24
-        ruban(m, "Encre", [(-.96, y, h(.96)), (-.62, y, h(.62)), (-.30 - m.u(0, .2), y, h(.4))], .035, .012, (0, 0, 1))
+        ruban(m, "Encre", [(-.96, y, h(.96) + .01), (-.62, y, h(.62)), (-.30 - m.u(0, .2), y, h(.4))], .035, .012, (0, 0, 1))
     dents = [.10, .19, .13, .22, .15, .11, .20, .12, .17]
     coque(m, "TerrineB", lambda u, v, w: Vector((-.01 + u * dents[round(v * 8)], (v - .5) * 1.5, .25 + .03 * w + u * .13)), 1, 8)
     m.poutre("ClothC", (0, .70, .27), (.10, -1.12, .04), .09, .025, n=2)
@@ -863,7 +878,7 @@ def fl_a(m):
             for i in range(6):
                 a = TAU * i / 6 + .3
                 m.poutre("Feuille", (math.cos(a) * .3, math.sin(a) * .3, 1.1), (math.cos(a) * .85, math.sin(a) * .85, 1.32), .20, .04, fin=.2)
-    bouquet(-1.55, .15, 10, "Fleur", "FleurB", 9), bouquet(0.0, .55, 70, "FleurD", "Fleur", 8), bouquet(1.55, .1, 130, "FleurC", "FleurB", 8)
+    bouquet(-1.55, .15, 10, "Fleur", "FleurB", 8), bouquet(0.0, .55, 70, "FleurD", "Fleur", 7), bouquet(1.55, .1, 130, "FleurC", "FleurB", 7)
     for x, y, h in ((-.72, -.62, .62), (2.35, -.55, .45)):
         m.tour("Terrine", [(.26, 0), (.32, .08), (.24, .12), (.05, .10)], 9, x, y, 0)
         m.tour("Papier", [(.14, .08), (.145, .1 + h), (.05, .13 + h)], 8, x, y, 0)
@@ -923,4 +938,4 @@ else:
         petit=True, unite="1 unité = 1 stud, Z haut, façade vers -Y (GLB : Y haut, façade vers +Z). z = 0 au niveau du sol ; le pied descend un peu dessous.",
         angles="degres", rotation="rot_z tourne autour de la verticale.",
         couleurs="Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct).",
-        pose="Pièce `Glow` en Neon. `collisions` vide = CanCollide faux. Ne plus afficher au-delà de 200 studs, sauf grand_tableau_a."))
+        pose="Pièce `Lueur` en Neon. `collisions` vide = CanCollide faux. Ne plus afficher au-delà de 200 studs, sauf grand_tableau_a."))

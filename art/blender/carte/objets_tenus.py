@@ -181,7 +181,7 @@ def faucille(m):
     manche(m, "Bois", [(0, -.36, .085, .075), (0, -.31, .10, .09), (0, -.20, .072, .066), (0, .0, .088, .078), (0, .16, .078, .07), (0, .28, .066, .062)])
     virole(m, .27, .075, .10, aplat=.95), virole(m, -.27, .082, .04, aplat=.92)
     rivet(m, 0, .06, .078, .028), rivet(m, 0, -.10, .078, .028)
-    loft(m, "FerF", [[(-.03, -.03, .28), (.03, -.03, .28), (.03, .03, .28), (-.03, .03, .28)], [(-.05, -.025, .46), (.04, -.025, .46), (.04, .025, .46), (-.05, .025, .46)]])
+    loft(m, "FerF", [[(-.03, -.03, .28), (.03, -.03, .28), (.03, .03, .28), (-.03, .03, .28)], [(-.055, -.028, .46), (.04, -.028, .46), (.04, .028, .46), (-.055, .028, .46)], [(-.06, -.03, .60), (.05, -.03, .57), (.05, .03, .57), (-.06, .03, .60)]])
     S, E = [], []
     c, R = Vector((.44, .92)), .60
     for i in range(13):
@@ -233,8 +233,8 @@ def vannerie(m, garni):
         for x, y, z, r in ((.26, .12, .52, .15), (-.24, .16, .54, .13)):
             m.tour("Creme", [(.05, 0), (.05, .16)], 5, x, y, z - .06)
             m.tour("Viande", [(r * .5, 0), (r, .02), (r * .75, .09), (.012, .13)], 8, x, y, z + .08)
-        for i in range(5):
-            a = i * 1.3
+        for i in range(3):
+            a = i * 2.1 + .3
             m.tour("Vert", [(.012, 0), (.055, .12), (.012, .30)], 3, m=Matrix.Translation((.30 * math.cos(a), .30 * math.sin(a), .50)) @ Vector((math.cos(a) * .8, math.sin(a) * .8, .7)).to_track_quat("Z", "Y").to_matrix().to_4x4())
 
 
@@ -283,7 +283,7 @@ def couteau(m):
     for z in (-.14, .0, .14):
         rivet(m, .01, z, .060, .024)
     bloc(m, "Laiton", .0, 0, .25, .17, .14, .07, .02)
-    S = [((-.06, .28), (.12, .28), (.18, .28)), ((-.075, .50), (.16, .50), (.235, .50)), ((-.07, .80), (.15, .80), (.225, .80)), ((-.045, 1.02), (.10, 1.02), (.165, 1.03)), ((.01, 1.18), (.045, 1.17), (.07, 1.19))]
+    S = [((-.06, .28), (.12, .28), (.18, .28)), ((-.075, .50), (.16, .50), (.235, .50)), ((-.07, .80), (.15, .80), (.225, .80)), ((-.05, 1.0), (.13, .98), (.205, .97)), ((.045, 1.19), (.058, 1.19), (.07, 1.185))]
     lame(m, S, [.06, .055, .05, .04, .02])
 
 
@@ -293,7 +293,7 @@ def louche(m):
     gaine(m, -.16, .20, .068, 5, aplat=.9, cle="CuirF")
     m.anneau("Fer", (0, 0, -.49), .065, .017, 9, 4, axe="Y")
     virole(m, .74, .056, .12, aplat=.9)
-    loft(m, "Fer", [[(x + a, b, z) for a, b in ((-w, -.018), (w, -.018), (w, .018), (-w, .018))] for x, z, w in ((0, .76, .035), (-.015, 1.0, .032), (-.07, 1.18, .045), (-.05, 1.27, .06))])
+    loft(m, "Fer", [[(x + a, b, z) for a, b in ((-w, -.018), (w, -.018), (w, .018), (-w, .018))] for x, z, w in ((0, .76, .035), (-.015, 1.0, .032), (-.05, 1.16, .045), (-.01, 1.27, .06), (.05, 1.34, .05))])
     R, e = .25, .03
     ext = [(max(.012, R * math.sin(a)), -R * .78 * math.cos(a)) for a in (math.pi / 2 * i / 5 for i in range(6))]
     inn = [(max(.012, (R - e) * math.sin(a)), -(R - e) * .78 * math.cos(a) + .004) for a in (math.pi / 2 * i / 4 for i in range(5))]
@@ -483,6 +483,10 @@ def carte_feuille(m):
         a, r = TAU * i / 8, .17 if i % 2 == 0 else .10
         c, s = math.cos(a), math.sin(a)
         tache(m, "Encre" if i % 2 == 0 else "Cire", [(-.78 - s * .03, -.42 + c * .03), (-.78 + s * .03, -.42 - c * .03), (-.78 + c * r, -.42 + s * r)][::1], -.034, .010)
+    for i in range(8):                                                                                              # au dos, ce que voient les autres : une rose tamponnée
+        a, r = TAU * i / 8, .40 if i % 2 == 0 else .24
+        c, s = math.cos(a), math.sin(a)
+        tache(m, "Cire" if i % 2 else "Encre", [(-s * .07, c * .07), (s * .07, -c * .07), (c * r, s * r)], .016, .012)
     for x in (-.985, .985):
         trait(m, [(x, -.68), (x, .68)], .014, -.028)
     for z in (-.68, .68):
@@ -548,7 +552,7 @@ def livre(nom, l, h, ep, cuir, gemme, notes):
 
     @modele(nom + "_page", "+Y", "+X", notes + " Une page qui tourne ; mêmes angles que la moitié gauche.", charniere=[0, 177, 0])
     def page(m):
-        loft(m, "Papier", [[(-l * .90 * t, .030 * math.sin(math.pi * t) - .006, z) for t in (0, .25, .5, .75, 1)] + [(-l * .90 * t, .030 * math.sin(math.pi * t) + .006, z) for t in (1, .75, .5, .25, 0)] for z in (-h * .45, h * .45)])
+        loft(m, "Papier", [[(-l * .90 * t, .030 * math.sin(math.pi * t) - .012, z) for t in (0, .25, .5, .75, 1)] + [(-l * .90 * t, .030 * math.sin(math.pi * t) + .012, z) for t in (1, .75, .5, .25, 0)] for z in (-h * .45, h * .45)])
 
 
 livre("carnet", .62, .86, .16, "CuirB", False, "Carnet de quêtes en cuir bleu.")
@@ -757,7 +761,7 @@ OBJETS = dict(
         scroll=[el("carte_feuille", etire_x=True), el("carte_baton", along=.5, amincit={"piece": "Papier", "x_z": .57}), el("carte_baton", along=-.5, amincit={"piece": "Papier", "x_z": .57})],
         satchel=[el("sac_corps"), el("sac_rabat", at=(0, .5, -.33), rot_ouvert=[-118, 0, 0]), el("sac_contenu", at_ouvert=[0, .28, 0])],
         journal=reliure("carnet"), grimoire=reliure("grimoire"), sheet=[el("contrat")],
-        hammer=[el("marteau_forge", at=(.48, .17, 0), rot=(0, 90, 90), chauffe=True)]),
+        hammer=[el("marteau_forge", at=(.48, .20, 0), rot=(0, 90, 90), chauffe=True)]),
     ForgeAnimData=dict(
         marteau=[el("marteau_forge")], pince=[el("pince_forge"), el("lame_ebauche", metal=True)], lame_plongee=[el("pince_forge"), el("lame_ebauche", metal=True)],
         pierre=[el("pierre_a_polir")], seau=[el("seau")]),
@@ -884,17 +888,17 @@ def tenir(v, shot, base=Matrix.Identity(4), chaleur=None):
 
 SCENES = [("AnimVieData", "miner", 1.0, "pioche"), ("AnimVieData", "couper", .9, "cognee"), ("AnimVieData", "faucille", .9, "faucille,gerbe"), ("AnimVieData", "pecher_attendre", 1.0, "canne"),
           ("AnimVieData", "cuisine_remuer", .8, "cuillere"), ("AnimVieData", "cuisine_couper", .6, "couteau"), ("ForgeAnimData", "frapper", .5, "marteau,pince"), ("AnimVieData", "reparer", .8, "marteau_fin"),
-          ("GestureData", "map", .9, "scroll"), ("GestureData", "inventory", .9, "satchel"), ("GestureData", "quests", .9, "journal"), ("EmoteData", "trinquer", 1.0, "mug")]
+          ("GestureData", "map", .9, "scroll"), ("GestureData", "inventory", .9, "satchel"), ("GestureData", "quests", .9, "journal"), ("GestureData", "classes", .9, "grimoire")]
 
 
-def cadre(liste, sol=(116, 120, 104), pas=4.6, cam=(1.9, -9.5, 2.0), cible=(0, 0, -.55), focale=40, dos=False):
-    """Trois personnages côte à côte, vus de trois quarts devant (ou de derrière, comme en jeu)."""
+def cadre(liste, sol=(116, 120, 104), pas=4.6, cam=(1.6, -10.8, 2.4), cible=(0, 0, -.75), focale=40, angle=208):
+    """Personnages côte à côte ; `angle` = lacet (208 : trois quarts devant)."""
     def f(v):
         O.ciel(False)
         O.sol("Terre", sol, tex=None, z=-3.733)
         for i, q in enumerate(liste):
             shot = POSES[q]
-            B = Matrix.Translation(((i - (len(liste) - 1) / 2) * pas, 0, 0)) @ Matrix.Rotation(math.radians(20 if dos else 180 + 28), 4, "Z")
+            B = Matrix.Translation(((i - (len(liste) - 1) / 2) * pas, 0, 0)) @ Matrix.Rotation(math.radians(angle), 4, "Z")
             corps(shot, B)
             tenir(v, shot, B, chaleur=True)
         return cam, cible, focale
@@ -917,19 +921,19 @@ def etal(noms, pas=1.6, h=3.0, focale=40, recul=11.0, cible=1.4, sol=(116, 108, 
         m = P.Modele("main", {"Peau": ((222, 178, 142), "Peau"), "_matieres": dict(Peau=("SmoothPlastic", None)), "_ao": 0, "_usure": 0})
         m.biseau("Peau", (0, 0, .275), (.4, .45, .55), .1)
         m.finir()
-        O.poser("main", O.vers_meshes(m), Matrix.Translation(((n / 2) * pas + .1, -.3, 0)))
+        O.poser("main", O.vers_meshes(m), Matrix.Translation(((n / 2) * pas + .22, -.3, 0)))
         return (.6, -recul, h), (0, 0, cible), focale
     return f
 
 
 POSES = []
 CASES = [etal(["pioche", "hache", ("faucille", 0, 0), "gerbe"], 1.75, h=2.0, cible=1.45, recul=9),
-         etal(["panier", "panier_garni", "seau", "chope", "bol", "gobelet"], 1.25, h=3.0, cible=.62, recul=8.4),
-         etal(["broche", "louche", ("couteau_cuisine", 0, 0), "cuillere", ("carnet_droit", 0, 0), ("carnet_gauche", 0, 180), ("grimoire_droit", 0, 0), ("grimoire_gauche", 0, 180)], .98, h=2.0, cible=1.05, recul=9),
-         etal(["marteau_forge", ("marteau_fin", 0, 20), "pince_forge", "lame_ebauche", ("pierre_a_polir", 0, -20)], .95, h=1.7, cible=.8, recul=5.8),
-         etal([("carte_feuille", 0, -8), "carte_baton", ("contrat", 0, 10)], 1.75, h=1.8, cible=.95, recul=6.5),
-         etal([("sac_corps", 0, 22), ("sac_rabat", 0, 22), ("sac_contenu", 0, 10), ("trousse_outils", 0, 60), "bourse", "lanterne_main"], 1.6, h=2.6, cible=.65, recul=9.5),
-         cadre([0, 1, 2]), cadre([3, 4, 5]), cadre([6, 7, 11]), cadre([8, 9, 10]), cadre([8, 9, 10], dos=True, cam=(1.5, -8.5, 3.4), cible=(0, 0, -.5))]
+         etal(["panier", "panier_garni", "seau", "chope", "bol", "gobelet"], 1.3, h=3.0, cible=.62, recul=10),
+         etal(["broche", "louche", ("couteau_cuisine", 0, 0), "cuillere", ("carnet_droit", 0, 0), ("carnet_gauche", 0, 180), ("grimoire_droit", 0, 0), ("grimoire_gauche", 0, 180)], .93, h=2.0, cible=1.05, recul=10.6),
+         etal(["marteau_forge", ("marteau_fin", 0, 20), "pince_forge", "lame_ebauche", ("pierre_a_polir", 0, -20)], .95, h=1.7, cible=.8, recul=6.4),
+         etal([("carte_feuille", 0, -8), "carte_baton", ("contrat", 0, 10)], 1.75, h=1.8, cible=.95, recul=7.2),
+         etal([("sac_corps", 0, 22), ("sac_rabat", 0, 22), ("sac_contenu", 0, 10), ("trousse_outils", 0, 60), "bourse", "lanterne_main"], 1.75, h=3.2, cible=.55, recul=13.5),
+         *(cadre(q) for q in ((0, 1), (2, 3), (4, 5), (6, 7), (8, 9))), cadre((10, 11), angle=285, cam=(0, -8.6, 4.6), cible=(.3, 0, -.2))]
 
 
 def completer():
