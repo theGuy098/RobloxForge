@@ -13,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local CarteRelief = require(Shared.logic.CarteRelief)
 local ContinentData = require(Shared.data.ContinentData)
 local Lieux = require(Shared.data.histoire.Lieux)
 local NpcData = require(Shared.data.NpcData)
@@ -57,7 +58,6 @@ local GESTURE_FACT = {
 
 local story: any = Recit
 local started = false
-local centers: { [string]: any } = {}
 -- Dernier point envoyé à chaque joueur, pour ne pousser qu'un changement.
 local shown: { [Player]: string } = {}
 -- Dernier affichage connu (quête, objectif, niveau suffisant) : le journal suit un gain de niveau.
@@ -123,7 +123,7 @@ local function gesturePoint(player: Player, now: any): (string?, any, number?, n
 	if point == nil then
 		return nil, nil, nil, nil
 	end
-	local x, z = Lieux.position(point, centers)
+	local x, z = Lieux.position(point)
 	return id, point, x, z
 end
 
@@ -336,7 +336,7 @@ local function watch(player: Player)
 	local objective = if now ~= nil then now.objective else nil
 	if objective ~= nil and objective.type == "escort" and root ~= nil then
 		local step = objective.path[now.count + 1]
-		local x, z = Lieux.position(story.points[step], centers)
+		local x, z = Lieux.position(story.points[step])
 		if x ~= nil and z ~= nil and flatDistance(root.Position, x, z) <= Lieux.escortReach then
 			GameEvents.emit(player, "escortStep", { target = objective.target, value = step })
 			return
@@ -387,7 +387,7 @@ local function targetOf(player: Player, data: any): any
 	end
 	local spot = StoryFlow.pointOf(story, objective, now.count) or story.reperes[objective.target]
 	if spot ~= nil then
-		local x, z = Lieux.position(spot, centers)
+		local x, z = Lieux.position(spot)
 		return if x ~= nil and z ~= nil then { x = x, z = z } else nil
 	end
 	local npc = NpcService.positionOfId(objective.at or objective.target)
@@ -402,10 +402,43 @@ local function targetOf(player: Player, data: any): any
 	return nil
 end
 
--- Personnages du récit absents de la carte. Un identifiant que la carte connaît déjà gagne (NpcService).
-local function people(): { any }
+-- Personnages du récit absents de la carte, avec les lieux qu'il faut déclarer pour eux. Un identifiant que la carte
+-- connaît déjà gagne (NpcService). Un lieu qui n'est pas une ville (le Val d'Aube) est déclaré à l'origine du monde,
+-- comme le fait NpcValDAubeService : les deux services s'accordent quel que soit l'ordre.
+local function people(): ({ any }, { any })
+	local places: { any } = {}
 	local list: { any } = {}
+	local ok, relief = pcall(function(): any
+		return CarteRelief.new((require :: any)(Shared.data.carte))
+	end)
+	-- `y` d'un lieu ou d'un personnage : le sol moins ContinentData.groundOffset (convention de NpcService).
+	local function level(x: number, z: number): number
+		return (if ok then relief.height(x, z) else 0) - ContinentData.groundOffset
+	end
+	local declared: { [string]: boolean } = {}
 	for _, person in Recit.people do
+		local known = NpcData.places[person.place]
+		local x, z, faceX, faceZ, up = Lieux.poste(
+			person,
+			if known ~= nil then known.x else 0,
+			if known ~= nil then known.z else 0
+		)
+		local centre = Lieux.centres[person.place]
+		local wx, wz = Lieux.position(person)
+		if x == nil or z == nil or wx == nil or wz == nil then
+			warn("[RobloxForge] Histoire : personnage sans place connue : " .. person.id)
+			continue
+		end
+		if known == nil and not declared[person.place] then
+			declared[person.place] = true
+			table.insert(places, {
+				id = person.place,
+				name = centre.fr,
+				x = 0,
+				y = level(centre.x, centre.z),
+				z = 0,
+			})
+		end
 		table.insert(list, {
 			id = person.id,
 			place = person.place,
@@ -415,17 +448,18 @@ local function people(): { any }
 			authored = true,
 			forge = person.forge,
 			female = person.female,
-			x = person.x,
-			z = person.z,
-			faceX = 0,
-			faceZ = 0,
+			x = x,
+			z = z,
+			y = level(wx, wz) + up,
+			faceX = faceX,
+			faceZ = faceZ,
 			look = NpcRoster.look(NpcLines, person.id, NpcData.outfits.habitant),
 			dialogue = {
 				start = { text = Strings.get("hist_salut_" .. person.id), choices = {} },
 			},
 		})
 	end
-	return list
+	return places, list
 end
 
 -- Pièces manquantes au câblage, ou nil si tout est là. L'histoire refuse de démarrer à moitié.
@@ -452,12 +486,11 @@ function StoryService.start()
 		return
 	end
 	started = true
-	centers = NpcData.places
 
-	NpcService.addPeople({}, people())
+	NpcService.addPeople(people())
 	local marks: { any } = {}
 	for id, spot in Recit.reperes do
-		local x, z = Lieux.position(spot, centers)
+		local x, z = Lieux.position(spot)
 		if x ~= nil and z ~= nil then
 			table.insert(marks, { id = id, x = x, z = z, radius = spot.radius })
 		end

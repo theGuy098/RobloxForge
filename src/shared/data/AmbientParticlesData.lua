@@ -404,7 +404,8 @@ AmbientParticlesData.kinds = {
 		enabled = true,
 		anchor = "ring",
 		grounds = { "Grass", "LeafyGrass", "Mud", "Ground", "Sand", "Water" },
-		hours = { from = 4.5, to = 8, fade = 1 },
+		-- Pleine dès avant 5 h 18, l'heure la plus brumeuse de l'aube (atmosphereHaze de LightingData).
+		hours = { from = 4.25, to = 8, fade = 1 },
 		maxSlots = 3,
 		priority = 6,
 		calmScale = 0.5,

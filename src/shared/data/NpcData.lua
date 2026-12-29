@@ -53,6 +53,8 @@ export type Npc = {
 	-- Position et point regardé, relatifs au centre du lieu.
 	x: number,
 	z: number,
+	-- Hauteur propre à ce personnage, au même sens que celle de son lieu (absente : celle du lieu).
+	y: number?,
 	faceX: number,
 	faceZ: number,
 	look: Look,
@@ -592,9 +594,10 @@ local NpcData = {
 	-- Portée de l'invite, et marge accordée au serveur (latence).
 	promptDistance = 10,
 	-- Touches de la seconde invite des PNJ de service (forge, atelier, marché). Ni E (invite « Parler »), ni H (menu
-	-- en rond), ni O (gestes et phrases) : toutes les lettres sont prises, d'où le 5 du clavier principal. Ni une
-	-- touche de combat, de menu ou de monture : tests/NpcLocal.spec.lua le vérifie contre KeyBindingData et le client.
-	servicePrompt = { key = "Five", gamepad = "ButtonL1" },
+	-- en rond), ni O (gestes et phrases) : toutes les lettres sont prises, d'où le 7 du clavier principal (5 et 6
+	-- choisissent une carte à l'écran de forge, L1 y change d'onglet ; manette : clic du stick gauche). Ni une touche
+	-- de combat, de menu ou de monture : tests/NpcLocal.spec.lua le vérifie contre KeyBindingData et le client.
+	servicePrompt = { key = "Seven", gamepad = "ButtonL3" },
 	rangeTolerance = 8,
 	-- Un PNJ apparaît à moins de spawnRadius d'un joueur et disparaît au-delà de despawnRadius ;
 	-- au plus maxPerPlayer autour de chacun, créés à raison de perFrame par image.

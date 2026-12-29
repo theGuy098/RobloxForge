@@ -208,4 +208,21 @@ function Lieux.position(spot: any): (number?, number?, number)
 	return x, z, spot.ici[2]
 end
 
+-- Poste d'un personnage de Gens, compté depuis l'origine (ox, oz) de son lieu chez NpcService (0, 0 si le lieu n'est
+-- pas une ville de la carte) : place, point regardé (`vers`, sinon le centre du lieu) et hauteur d'étage.
+-- Nil si le bâtiment ou le lieu est inconnu.
+function Lieux.poste(
+	person: any,
+	ox: number,
+	oz: number
+): (number?, number?, number?, number?, number)
+	local x, z, hauteur = Lieux.position(person)
+	local centre = Lieux.centres[person.place]
+	if x == nil or z == nil or centre == nil then
+		return nil, nil, nil, nil, 0
+	end
+	local vers = person.vers or { centre.x, centre.z }
+	return x - ox, z - oz, vers[1] - ox, vers[2] - oz, hauteur
+end
+
 return Lieux

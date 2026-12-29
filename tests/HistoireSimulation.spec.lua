@@ -37,7 +37,6 @@ local ProgressionData = Loader.load("data", "ProgressionData")
 local MaterialData = Loader.load("data", "MaterialData")
 local ConsumableData = Loader.load("data", "ConsumableData")
 local ContinentData = Loader.load("data", "ContinentData")
-local NpcData = Loader.load("data", "NpcData")
 local Bestiary = Loader.load("data", "Bestiary")
 
 local schema = DataSchema.new(PlayerDefaults)
@@ -75,7 +74,7 @@ for _, city in ContinentData.cities do
 	table.insert(watched, city)
 end
 for id, spot in Recit.reperes do
-	local x, z = Lieux.position(spot, NpcData.places)
+	local x, z = Lieux.position(spot)
 	table.insert(watched, { id = id, x = x, z = z, radius = spot.radius })
 end
 
